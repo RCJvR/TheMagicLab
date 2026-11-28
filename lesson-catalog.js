@@ -1659,6 +1659,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 4 — Ch 14 — Data Handling and Probability",
+      "lessons": [
+        {
+          "value": "Tally marks and tables",
+          "label": "Tally marks and tables",
+          "ref": "mm:4:1401"
+        },
+        {
+          "value": "Pictographs",
+          "label": "Pictographs",
+          "ref": "mm:4:1402"
+        },
+        {
+          "value": "Bar graphs",
+          "label": "Bar graphs",
+          "ref": "mm:4:1403"
+        },
+        {
+          "value": "Chance",
+          "label": "Chance",
+          "ref": "mm:4:1404"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

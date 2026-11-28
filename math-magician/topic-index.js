@@ -57,7 +57,11 @@ window.MM_TOPIC_INDEX = {
     1301: ["Analogue clocks",13],
     1302: ["24-hour time",13],
     1303: ["Time units",13],
-    1304: ["Time problems",13]
+    1304: ["Time problems",13],
+    1401: ["Tally marks and tables",14],
+    1402: ["Pictographs",14],
+    1403: ["Bar graphs",14],
+    1404: ["Chance",14]
   },
   8: {
     101: ["The four operations",1],
