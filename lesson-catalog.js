@@ -1634,6 +1634,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 4 — Ch 13 — Time",
+      "lessons": [
+        {
+          "value": "Analogue clocks",
+          "label": "Analogue clocks",
+          "ref": "mm:4:1301"
+        },
+        {
+          "value": "24-hour time",
+          "label": "24-hour time",
+          "ref": "mm:4:1302"
+        },
+        {
+          "value": "Time units",
+          "label": "Time units",
+          "ref": "mm:4:1303"
+        },
+        {
+          "value": "Time problems",
+          "label": "Time problems",
+          "ref": "mm:4:1304"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

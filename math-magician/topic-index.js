@@ -53,7 +53,11 @@ window.MM_TOPIC_INDEX = {
     1201: ["Number sequences",12],
     1202: ["Other number patterns",12],
     1203: ["Geometric patterns",12],
-    1204: ["Input and output",12]
+    1204: ["Input and output",12],
+    1301: ["Analogue clocks",13],
+    1302: ["24-hour time",13],
+    1303: ["Time units",13],
+    1304: ["Time problems",13]
   },
   8: {
     101: ["The four operations",1],
