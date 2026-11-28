@@ -45,7 +45,11 @@ window.MM_TOPIC_INDEX = {
     1001: ["What is a ratio?",10],
     1002: ["Ratio tables",10],
     1003: ["What is a rate?",10],
-    1004: ["Rate problems",10]
+    1004: ["Rate problems",10],
+    1101: ["Lines of symmetry",11],
+    1102: ["Tessellations",11],
+    1103: ["Views of objects",11],
+    1104: ["Position on a grid",11]
   },
   8: {
     101: ["The four operations",1],

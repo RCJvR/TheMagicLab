@@ -1584,6 +1584,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 4 — Ch 11 — Symmetry and Views of Objects",
+      "lessons": [
+        {
+          "value": "Lines of symmetry",
+          "label": "Lines of symmetry",
+          "ref": "mm:4:1101"
+        },
+        {
+          "value": "Tessellations",
+          "label": "Tessellations",
+          "ref": "mm:4:1102"
+        },
+        {
+          "value": "Views of objects",
+          "label": "Views of objects",
+          "ref": "mm:4:1103"
+        },
+        {
+          "value": "Position on a grid",
+          "label": "Position on a grid",
+          "ref": "mm:4:1104"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
