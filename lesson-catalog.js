@@ -1609,6 +1609,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 4 — Ch 12 — Patterns and Input-Output",
+      "lessons": [
+        {
+          "value": "Number sequences",
+          "label": "Number sequences",
+          "ref": "mm:4:1201"
+        },
+        {
+          "value": "Other number patterns",
+          "label": "Other number patterns",
+          "ref": "mm:4:1202"
+        },
+        {
+          "value": "Geometric patterns",
+          "label": "Geometric patterns",
+          "ref": "mm:4:1203"
+        },
+        {
+          "value": "Input and output",
+          "label": "Input and output",
+          "ref": "mm:4:1204"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

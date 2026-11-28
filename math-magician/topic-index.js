@@ -49,7 +49,11 @@ window.MM_TOPIC_INDEX = {
     1101: ["Lines of symmetry",11],
     1102: ["Tessellations",11],
     1103: ["Views of objects",11],
-    1104: ["Position on a grid",11]
+    1104: ["Position on a grid",11],
+    1201: ["Number sequences",12],
+    1202: ["Other number patterns",12],
+    1203: ["Geometric patterns",12],
+    1204: ["Input and output",12]
   },
   8: {
     101: ["The four operations",1],
