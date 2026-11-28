@@ -5,7 +5,7 @@
 
 create table if not exists public.mm_results (
   user_id    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
-  grade      smallint not null check (grade between 8 and 12),
+  grade      smallint not null check (grade between 4 and 12),
   data       jsonb not null default '{}'::jsonb check (jsonb_typeof(data) = 'object' and pg_column_size(data) < 200000),
   updated_at timestamptz not null default now(),
   primary key (user_id, grade)

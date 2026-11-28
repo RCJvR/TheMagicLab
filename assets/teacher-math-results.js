@@ -170,7 +170,8 @@
     // Start on the class's grade, else the grade with the most learners practising.
     const counts = {}; state.rows.forEach(r => { counts[r.grade] = (counts[r.grade] || 0) + 1; });
     const busiest = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
-    state.grade = cls.grade >= 8 && cls.grade <= 12 && (counts[cls.grade] || !busiest) ? cls.grade : busiest ? +busiest : (cls.grade >= 8 && cls.grade <= 12 ? cls.grade : 10);
+    const ok = [4, 8, 9, 10, 11, 12].includes(cls.grade);
+    state.grade = ok && (counts[cls.grade] || !busiest) ? cls.grade : busiest ? +busiest : (ok ? cls.grade : 10);
     render();
   }
 

@@ -86,7 +86,7 @@
       <div id="ml-grade-section">
         <label class="ml-label" style="margin-bottom:8px;">Grade</label>
         <div class="ml-grade-row" id="ml-grade-row">
-          ${[8,9,10,11,12].map(g => `<button class="ml-grade-btn" data-grade="${g}">Gr ${g}</button>`).join('')}
+          ${[4,8,9,10,11,12].map(g => `<button class="ml-grade-btn" data-grade="${g}">Gr ${g}</button>`).join('')}
         </div>
       </div>
 

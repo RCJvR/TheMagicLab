@@ -569,11 +569,11 @@
         else cta.textContent = card.dataset.progressState === 'done' ? t.reviewAgain : t.continueLink;
       });
       document.querySelectorAll('.path-item-title').forEach((el, i) => {
-        const g = [8,9,10,11,12][i];
+        const g = [4,8,9,10,11,12][i];
         el.textContent = `${t.gradeWord} ${g}`;
       });
       document.querySelectorAll('.path-item-sub').forEach((el, i) => {
-        const g = [8,9,10,11,12][i];
+        const g = [4,8,9,10,11,12][i];
         if (t.cards[g]) el.textContent = t.cards[g].tag;
       });
       document.documentElement.lang = currentLang;

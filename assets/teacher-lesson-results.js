@@ -212,7 +212,7 @@
     return { show, clear };
   }
 
-  window.TeacherScienceResults = card({ tool: 'science-sage', title: 'Science Sage', grades: [7, 8, 9, 10, 11, 12], index: 'SS_LESSON_INDEX', containerId: 'ss-class-results', prefix: 'ss' });
+  window.TeacherScienceResults = card({ tool: 'science-sage', title: 'Science Sage', grades: [4, 7, 8, 9, 10, 11, 12], index: 'SS_LESSON_INDEX', containerId: 'ss-class-results', prefix: 'ss' });
   window.TeacherTechResults = card({ tool: 'tech-tower', title: 'Tech Tower', grades: [8, 9], index: 'TT_LESSON_INDEX', containerId: 'tt-class-results', prefix: 'tt' });
   window.TeacherCodexResults = card({ tool: 'computer-codex', title: 'Computer Codex', grades: [8, 10, 11, 12], index: 'CC_LESSON_INDEX', containerId: 'cc-class-results', prefix: 'cc',
                                       gradeLabels: { 8: 'Gr 8–9' }, byTrack: true });
