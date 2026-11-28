@@ -102,12 +102,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Which unit do we use for the area of a page?",
      "options": [
-      "cm²",
       "cm",
       "kg",
-      "ml"
+      "ml",
+      "cm²"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Area"
     },
     {
@@ -137,12 +137,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Shape A is a rectangle 8 squares long and 1 square wide. Shape B is 4 squares long and 2 squares wide. Which is true?<div style=\"display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:flex-end\"><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"0 0 246 36\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"33\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"63\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"93\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"123\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"153\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"183\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"213\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/></svg>A</div><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"0 0 126 66\" style=\"display:block;width:100%;max-width:110px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"33\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"63\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"93\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"3\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"33\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"63\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"93\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/></svg>B</div></div>",
      "options": [
+      "Different area and different perimeter",
       "Same area, different perimeters",
       "Same perimeter, different areas",
-      "Same area and same perimeter",
-      "Different area and different perimeter"
+      "Same area and same perimeter"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Area"
     }
    ]
@@ -168,12 +168,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Which of these holds about 1 litre?",
      "options": [
+      "an egg cup",
       "a carton of milk",
       "a teaspoon",
-      "a bath",
-      "an egg cup"
+      "a bath"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Capacity"
     },
     {
@@ -210,11 +210,11 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "A tall, thin vase is filled with 3 cups of water. A short, wide bowl is filled with 5 of the same cups. Which holds more?",
      "options": [
+      "they hold the same",
       "the bowl",
-      "the vase",
-      "they hold the same"
+      "the vase"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Capacity"
     }
    ]
@@ -252,12 +252,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Which unit do we use for volume when we count 1 cm cubes?",
      "options": [
-      "cm³",
       "cm²",
       "cm",
-      "kg"
+      "kg",
+      "cm³"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Volume"
     },
     {
@@ -276,11 +276,11 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Which box has the bigger volume?<div style=\"display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:flex-end\"><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"-58 -66 141 146\" style=\"display:block;width:100%;max-width:150px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><polygon points=\"72.7,42.0 24.2,70.0 24.2,14.0 72.7,-14.0\" fill=\"#3b82f6\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"-48.5,28.0 24.2,70.0 24.2,14.0 -48.5,-28.0\" fill=\"#60a5fa\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-56.0 72.7,-14.0 24.2,14.0 -48.5,-28.0\" fill=\"#bfdbfe\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"48.5\" y1=\"56.0\" x2=\"48.5\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"-42.0\" x2=\"48.5\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"42.0\" x2=\"-24.2\" y2=\"-14.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"24.2\" y1=\"-42.0\" x2=\"-24.2\" y2=\"-14.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"0.0\" y1=\"56.0\" x2=\"0.0\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"48.5\" y1=\"-28.0\" x2=\"0.0\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"72.7\" y1=\"14.0\" x2=\"24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-48.5\" y1=\"0.0\" x2=\"24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/></svg>A</div><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"-83 -38 190 146\" style=\"display:block;width:100%;max-width:160px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><polygon points=\"97.0,56.0 24.2,98.0 24.2,70.0 97.0,28.0\" fill=\"#3b82f6\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"-72.7,42.0 24.2,98.0 24.2,70.0 -72.7,14.0\" fill=\"#60a5fa\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-28.0 97.0,28.0 24.2,70.0 -72.7,14.0\" fill=\"#bfdbfe\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"72.7\" y1=\"70.0\" x2=\"72.7\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"-14.0\" x2=\"72.7\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"48.5\" y1=\"84.0\" x2=\"48.5\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-48.5\" y1=\"0.0\" x2=\"48.5\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-48.5\" y1=\"56.0\" x2=\"-48.5\" y2=\"28.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"24.2\" y1=\"-14.0\" x2=\"-48.5\" y2=\"28.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"70.0\" x2=\"-24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"48.5\" y1=\"0.0\" x2=\"-24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"0.0\" y1=\"84.0\" x2=\"0.0\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"72.7\" y1=\"14.0\" x2=\"0.0\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/></svg>B</div></div>",
      "options": [
+      "B",
       "They are the same",
-      "A",
-      "B"
+      "A"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Volume"
     },
     {

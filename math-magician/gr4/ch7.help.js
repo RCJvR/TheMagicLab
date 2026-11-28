@@ -138,7 +138,7 @@ MMHelp.add(4, 7, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:3",
    "Area is measured in square units.",
    "Oppervlakte word in vierkante eenhede gemeet.",
    [
@@ -186,7 +186,7 @@ MMHelp.add(4, 7, {
   ],
   [
    "P",
-   "m4:0",
+   "m4:1",
    "Work out the area and the perimeter of each.",
    "Werk die oppervlakte en die omtrek van elkeen uit.",
    [
@@ -214,7 +214,7 @@ MMHelp.add(4, 7, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:1",
    "1 l = 1 000 ml, that is 4 cups.",
    "1 l = 1 000 ml, dit is 4 koppies.",
    [
@@ -286,7 +286,7 @@ MMHelp.add(4, 7, {
   ],
   [
    "P",
-   "m3:0",
+   "m3:1",
    "Compare the number of cups, not the height.",
    "Vergelyk die aantal koppies, nie die hoogte nie.",
    [
@@ -336,7 +336,7 @@ MMHelp.add(4, 7, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:3",
    "Cubes: cubic centimetres.",
    "Blokkies: kubieke sentimeter.",
    [
@@ -372,7 +372,7 @@ MMHelp.add(4, 7, {
   ],
   [
    "P",
-   "m3:0",
+   "m3:1",
    "Count the cubes in each box.",
    "Tel die blokkies in elke boks.",
    [

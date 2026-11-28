@@ -47,24 +47,24 @@ MathMagician.registerChapter(10, {
      "type": "mc",
      "text": "Wat is die verhouding van rooi krale tot AL die krale?<svg viewBox=\"0 0 284 40\" style=\"display:block;width:100%;max-width:288px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><line x1=\"2\" y1=\"20\" x2=\"282\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"20\" r=\"14\" fill=\"#ef4444\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/><circle cx=\"57\" cy=\"20\" r=\"14\" fill=\"#ef4444\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/><circle cx=\"91\" cy=\"20\" r=\"14\" fill=\"#ef4444\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/><circle cx=\"125\" cy=\"20\" r=\"14\" fill=\"#3b82f6\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/><circle cx=\"159\" cy=\"20\" r=\"14\" fill=\"#3b82f6\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/><circle cx=\"193\" cy=\"20\" r=\"14\" fill=\"#3b82f6\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/><circle cx=\"227\" cy=\"20\" r=\"14\" fill=\"#3b82f6\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/><circle cx=\"261\" cy=\"20\" r=\"14\" fill=\"#3b82f6\" stroke=\"rgba(255,255,255,.6)\" stroke-width=\"2\"/></svg>",
      "options": [
-      "3 : 8",
       "3 : 5",
       "5 : 8",
-      "8 : 3"
+      "8 : 3",
+      "3 : 8"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Wat is 'n verhouding?"
     },
     {
      "type": "mc",
      "text": "Wat is die verhouding van 1 cm tot 1 m?<svg viewBox=\"0 0 320 70\" style=\"display:block;width:100%;max-width:320px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"10\" y=\"10\" width=\"300\" height=\"30\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"30\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"160\" y1=\"10\" x2=\"160\" y2=\"30\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"190\" y1=\"10\" x2=\"190\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"220\" y1=\"10\" x2=\"220\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"250\" y1=\"10\" x2=\"250\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"280\" y1=\"10\" x2=\"280\" y2=\"22\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"310\" y1=\"10\" x2=\"310\" y2=\"30\" stroke=\"#92400e\" stroke-width=\"2\"/><rect x=\"10\" y=\"10\" width=\"3\" height=\"30\" fill=\"#ef4444\"/><text x=\"12\" y=\"60\" font-size=\"13\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">1 cm</text><text x=\"310\" y=\"60\" text-anchor=\"end\" font-size=\"13\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">1 m = 100 cm</text></svg>",
      "options": [
-      "1 : 100",
-      "1 : 10",
       "1 : 1 000",
-      "100 : 1"
+      "100 : 1",
+      "1 : 100",
+      "1 : 10"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Wat is 'n verhouding?"
     },
     {
@@ -120,12 +120,12 @@ MathMagician.registerChapter(10, {
      "type": "mc",
      "text": "Watter verhouding is gelykwaardig aan 3 : 5?",
      "options": [
+      "4 : 6",
       "6 : 10",
       "6 : 8",
-      "5 : 3",
-      "4 : 6"
+      "5 : 3"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Verhoudingstabelle"
     },
     {
@@ -187,12 +187,12 @@ MathMagician.registerChapter(10, {
      "type": "mc",
      "text": "Watter een is 'n koers?",
      "options": [
+      "7 : 12 (ouderdomme)",
       "R12 per kg",
       "3 : 5 (meisies tot seuns)",
-      "1 cm : 1 m",
-      "7 : 12 (ouderdomme)"
+      "1 cm : 1 m"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Wat is 'n koers?"
     },
     {
@@ -248,11 +248,11 @@ MathMagician.registerChapter(10, {
      "type": "mc",
      "text": "Watter een is die beter koop?<table style=\"border-collapse:collapse;margin:12px auto;font-size:18px\"><tr><td style=\"padding:6px 12px;text-align:center;border:1px solid rgba(148,163,184,.35);font-weight:800\">A</td><td style=\"padding:6px 12px;text-align:center;border:1px solid rgba(148,163,184,.35);\">4 rolletjies vir R12</td></tr><tr><td style=\"padding:6px 12px;text-align:center;border:1px solid rgba(148,163,184,.35);font-weight:800\">B</td><td style=\"padding:6px 12px;text-align:center;border:1px solid rgba(148,163,184,.35);\">6 rolletjies vir R15</td></tr></table>",
      "options": [
+      "Hulle kos ewe veel per rolletjie",
       "B: R2,50 per rolletjie",
-      "A: R3 per rolletjie",
-      "Hulle kos ewe veel per rolletjie"
+      "A: R3 per rolletjie"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Koersprobleme"
     },
     {

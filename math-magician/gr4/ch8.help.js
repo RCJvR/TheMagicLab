@@ -154,7 +154,7 @@ MMHelp.add(4, 8, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:2",
    "Start with the biggest coin that fits.",
    "Begin met die grootste munt wat pas.",
    [
@@ -190,7 +190,7 @@ MMHelp.add(4, 8, {
   ],
   [
    "P",
-   "m2:0",
+   "m2:1",
    "Add the price and the change.",
    "Tel die prys en die kleingeld bymekaar.",
    [
@@ -240,7 +240,7 @@ MMHelp.add(4, 8, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:1",
    "You make a profit when you sell for more than you paid.",
    "Jy maak 'n wins as jy vir meer verkoop as wat jy betaal het.",
    [
@@ -338,7 +338,7 @@ MMHelp.add(4, 8, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:3",
    "Add the two prices.",
    "Tel die twee pryse bymekaar.",
    [

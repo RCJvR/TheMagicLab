@@ -28,7 +28,7 @@ MMHelp.add(4, 5, {
   ],
   [
    "K",
-   "m3:1",
+   "m3:0",
    "× comes before +.",
    "× kom voor +.",
    [
@@ -88,7 +88,7 @@ MMHelp.add(4, 5, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:3",
    "Work each one out in the right order.",
    "Werk elkeen in die regte volgorde uit.",
    [
@@ -162,7 +162,7 @@ MMHelp.add(4, 5, {
   ],
   [
    "R",
-   "m2:1",
+   "m2:0",
    "Work out 9 × 4.",
    "Werk 9 × 4 uit.",
    [
@@ -200,7 +200,7 @@ MMHelp.add(4, 5, {
  "503": [
   [
    "R",
-   "m4:0",
+   "m4:1",
    "\"3 more than t\" means t + 3.",
    "\"3 meer as t\" beteken t + 3.",
    [
@@ -212,7 +212,7 @@ MMHelp.add(4, 5, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:1",
    "\"More than\" means add.",
    "\"Meer as\" beteken tel by.",
    [
@@ -272,7 +272,7 @@ MMHelp.add(4, 5, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:3",
    "The number comes first, then ÷ 6.",
    "Die getal kom eerste, dan ÷ 6.",
    [

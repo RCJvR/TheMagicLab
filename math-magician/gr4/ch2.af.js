@@ -17,35 +17,35 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Watter vorm het net geboë sye?",
      "options": [
-      "vierkant",
       "sirkel",
       "driehoek",
-      "reghoek"
+      "reghoek",
+      "vierkant"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "2D-vorms"
     },
     {
      "type": "mc",
      "text": "'n Halfsirkel het…",
      "options": [
+      "reguit en geboë sye",
       "net reguit sye",
-      "net geboë sye",
-      "reguit en geboë sye"
+      "net geboë sye"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "2D-vorms"
     },
     {
      "type": "mc",
      "text": "'n Deur het gewoonlik die vorm van 'n…",
      "options": [
+      "seshoek",
       "sirkel",
       "reghoek",
-      "driehoek",
-      "seshoek"
+      "driehoek"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "2D-vorms"
     },
     {
@@ -70,12 +70,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Watter vorm het net reguit sye?",
      "options": [
-      "ovaal",
       "halfsirkel",
       "vierkant",
-      "sirkel"
+      "sirkel",
+      "ovaal"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "2D-vorms"
     },
     {
@@ -88,11 +88,11 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Thandi teken 'n vorm met 2 reguit sye en 1 geboë sy. In watter groep is dit?",
      "options": [
-      "net reguit sye",
       "net geboë sye",
-      "reguit en geboë sye"
+      "reguit en geboë sye",
+      "net reguit sye"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "2D-vorms"
     }
    ]
@@ -112,12 +112,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "'n Veelhoek met 5 sye word 'n … genoem.",
      "options": [
-      "vierhoek",
-      "vyfhoek",
       "seshoek",
-      "driehoek"
+      "driehoek",
+      "vierhoek",
+      "vyfhoek"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Veelhoeke"
     },
     {
@@ -130,12 +130,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Watter vorm is NIE 'n veelhoek nie?",
      "options": [
+      "vyfhoek",
       "driehoek",
       "sirkel",
-      "vierkant",
-      "vyfhoek"
+      "vierkant"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Veelhoeke"
     },
     {
@@ -148,12 +148,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "'n Reghoek is 'n…",
      "options": [
+      "seshoek",
       "driehoek",
       "vierhoek",
-      "vyfhoek",
-      "seshoek"
+      "vyfhoek"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Veelhoeke"
     },
     {
@@ -209,23 +209,23 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Om 'n driehoek op kolletjiespapier te teken, verbind jy hoeveel kolletjies?",
      "options": [
-      "2",
-      "3",
       "4",
-      "5"
+      "5",
+      "2",
+      "3"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Veelhoeke teken"
     },
     {
      "type": "mc",
      "text": "Die sye van 'n veelhoek is altyd…",
      "options": [
-      "geboë",
       "reguit",
-      "geboë en reguit"
+      "geboë en reguit",
+      "geboë"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Veelhoeke teken"
     },
     {
@@ -238,12 +238,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Jy verbind 6 kolletjies om 'n geslote vorm te maak. Wat het jy geteken?",
      "options": [
+      "vierhoek",
       "vyfhoek",
       "seshoek",
-      "driehoek",
-      "vierhoek"
+      "driehoek"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Veelhoeke teken"
     },
     {
@@ -293,12 +293,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Watter vorm het die vlakke van 'n kubus?",
      "options": [
-      "driehoeke",
       "vierkante",
       "sirkels",
-      "vyfhoeke"
+      "vyfhoeke",
+      "driehoeke"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "3D-voorwerpe"
     },
     {
@@ -311,12 +311,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Watter voorwerp kan rol?",
      "options": [
-      "kubus",
       "sfeer",
       "vierkantige piramide",
-      "reghoekige prisma"
+      "reghoekige prisma",
+      "kubus"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "3D-voorwerpe"
     },
     {
@@ -329,12 +329,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "'n Blikkie bone het die vorm van 'n…",
      "options": [
-      "silinder",
       "sfeer",
       "kubus",
-      "piramide"
+      "piramide",
+      "silinder"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "3D-voorwerpe"
     },
     {
@@ -347,12 +347,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "'n Boks graankos het die vorm van 'n…",
      "options": [
-      "reghoekige prisma",
-      "driehoekige prisma",
       "silinder",
-      "sfeer"
+      "sfeer",
+      "reghoekige prisma",
+      "driehoekige prisma"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "3D-voorwerpe"
     }
    ]

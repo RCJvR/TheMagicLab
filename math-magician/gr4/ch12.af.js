@@ -29,12 +29,12 @@ MathMagician.registerChapter(12, {
      "type": "mc",
      "text": "Watter reël beskryf hierdie getalry?<div style=\"text-align:center;font-size:26px;font-weight:900;margin:12px 0;letter-spacing:.02em\">3 ; 6 ; 9 ; 12 ; …</div>",
      "options": [
-      "tel 6 by",
       "tel 3 by",
       "maal met 3",
-      "trek 3 af"
+      "trek 3 af",
+      "tel 6 by"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Getalrye"
     },
     {
@@ -108,12 +108,12 @@ MathMagician.registerChapter(12, {
      "type": "mc",
      "text": "Watter reël beskryf hierdie patroon?<div style=\"text-align:center;font-size:26px;font-weight:900;margin:12px 0;letter-spacing:.02em\">2 ; 6 ; 18 ; 54 ; …</div>",
      "options": [
+      "maal met 2",
       "tel 4 by",
       "tel 12 by",
-      "maal met 3",
-      "maal met 2"
+      "maal met 3"
      ],
-     "answer": 2,
+     "answer": 3,
      "topic": "Ander getalpatrone"
     },
     {
@@ -126,12 +126,12 @@ MathMagician.registerChapter(12, {
      "type": "mc",
      "text": "Watter getalry volg die reël \"verdubbel die getal elke keer\"?",
      "options": [
-      "3 ; 6 ; 9 ; 12",
       "3 ; 5 ; 7 ; 9",
       "3 ; 4 ; 6 ; 9",
-      "3 ; 6 ; 12 ; 24"
+      "3 ; 6 ; 12 ; 24",
+      "3 ; 6 ; 9 ; 12"
      ],
-     "answer": 3,
+     "answer": 2,
      "topic": "Ander getalpatrone"
     },
     {
@@ -242,12 +242,12 @@ MathMagician.registerChapter(12, {
      "type": "mc",
      "text": "Watter reël verander elke invoer in sy uitvoer?<svg viewBox=\"0 0 270 152\" style=\"display:block;width:100%;max-width:297px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><text x=\"40\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">invoer</text><rect x=\"8\" y=\"26\" width=\"64\" height=\"114\" rx=\"10\" fill=\"rgba(59,130,246,.14)\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"40\" y=\"54\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">3</text><text x=\"40\" y=\"92\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">5</text><text x=\"40\" y=\"130\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">8</text><line x1=\"72\" y1=\"87\" x2=\"94\" y2=\"87\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"92,81 102,87 92,93\" fill=\"currentColor\"/><rect x=\"102\" y=\"63\" width=\"66\" height=\"48\" rx=\"10\" fill=\"rgba(245,158,11,.18)\" stroke=\"#f59e0b\" stroke-width=\"2.5\"/><text x=\"135\" y=\"95\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">?</text><line x1=\"168\" y1=\"87\" x2=\"190\" y2=\"87\" stroke=\"currentColor\" stroke-width=\"2.5\"/><polygon points=\"188,81 198,87 188,93\" fill=\"currentColor\"/><text x=\"230\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">uitvoer</text><rect x=\"198\" y=\"26\" width=\"64\" height=\"114\" rx=\"10\" fill=\"rgba(34,197,94,.14)\" stroke=\"#22c55e\" stroke-width=\"2\"/><text x=\"230\" y=\"54\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">9</text><text x=\"230\" y=\"92\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">11</text><text x=\"230\" y=\"130\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">14</text></svg>",
      "options": [
-      "maal met 3",
-      "tel 3 by",
       "trek 6 af",
-      "tel 6 by"
+      "tel 6 by",
+      "maal met 3",
+      "tel 3 by"
      ],
-     "answer": 3,
+     "answer": 1,
      "topic": "Invoer en uitvoer"
     },
     {

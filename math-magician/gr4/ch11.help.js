@@ -28,7 +28,7 @@ MMHelp.add(4, 11, {
   ],
   [
    "C",
-   "m2:0",
+   "m2:1",
    "Fold a rectangle of paper along its diagonal. Do the corners meet?",
    "Vou 'n reghoek papier langs sy hoeklyn. Pas die hoeke?",
    [
@@ -56,7 +56,7 @@ MMHelp.add(4, 11, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:2",
    "Fold each letter top to bottom in your mind.",
    "Vou elke letter in jou gedagtes van bo na onder.",
    [
@@ -112,7 +112,7 @@ MMHelp.add(4, 11, {
  "1102": [
   [
    "K",
-   "m2:0",
+   "m2:1",
    "Look for gaps between the tiles.",
    "Soek gapings tussen die teëls.",
    [
@@ -124,7 +124,7 @@ MMHelp.add(4, 11, {
   ],
   [
    "K",
-   "m2:0",
+   "m2:1",
    "What are the red parts?",
    "Wat is die rooi dele?",
    [
@@ -212,7 +212,7 @@ MMHelp.add(4, 11, {
  "1103": [
   [
    "K",
-   "m4:0",
+   "m4:3",
    "Think of looking down into the tin.",
    "Dink daaraan om van bo in die blik af te kyk.",
    [
@@ -224,7 +224,7 @@ MMHelp.add(4, 11, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:2",
    "From the side the cone comes to a point at the top.",
    "Van die kant af kom die keël bo by 'n punt uit.",
    [
@@ -330,7 +330,7 @@ MMHelp.add(4, 11, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:2",
    "Find column E, then go up to row 2.",
    "Vind kolom E en gaan dan op na ry 2.",
    [
@@ -356,7 +356,7 @@ MMHelp.add(4, 11, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:1",
    "The zebra is in A1 and the kraal is in E4.",
    "Die sebra is in A1 en die kraal is in E4.",
    [
@@ -412,7 +412,7 @@ MMHelp.add(4, 11, {
   ],
   [
    "P",
-   "m4:2",
+   "m4:0",
    "The lion is in C4.",
    "Die leeu is in C4.",
    [

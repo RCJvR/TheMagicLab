@@ -113,12 +113,12 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "You must give 80c change. Which coins use the fewest coins?",
      "options": [
-      "50c + 20c + 10c",
-      "20c + 20c + 20c + 20c",
       "50c + 10c + 10c + 10c",
-      "eight 10c coins"
+      "eight 10c coins",
+      "50c + 20c + 10c",
+      "20c + 20c + 20c + 20c"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Giving change"
     },
     {
@@ -137,10 +137,10 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "Something costs R23,40. The customer pays with R50 and gets R26,60 change. Is the change correct?",
      "options": [
-      "Yes",
-      "No"
+      "No",
+      "Yes"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Giving change"
     }
    ]
@@ -178,12 +178,12 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "What does profit mean?",
      "options": [
+      "the price of one item",
       "selling price − cost price",
       "cost price − selling price",
-      "cost price + selling price",
-      "the price of one item"
+      "cost price + selling price"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Budgets and profit"
     },
     {
@@ -251,12 +251,12 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "Mpho has R20. A pie costs R14,50 and a juice costs R6. Can Mpho buy both?",
      "options": [
-      "No, R0,50 short",
       "Yes, with R0,50 left",
       "Yes, exactly enough",
-      "No, R1,50 short"
+      "No, R1,50 short",
+      "No, R0,50 short"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Money problems"
     },
     {

@@ -27,8 +27,22 @@ const W = {
   af: { check: 'Toets', next: 'Volgende', newQ: 'Nog een', again: 'Speel weer', score: (a, b) => 'Telling: ' + a + ' uit ' + b + '.' }
 };
 
+// The page shows MC options in the order given, so the right answer is moved to a spread-out position: options rotate (keeping
+// their order) so that the c-th MC question of the chapter has its answer at slot (3c + floor(c/4)) mod n: even, not obvious.
+// EN and AF rotate together. Options that are figure labels (A, B, C, D) are left alone: the figures fix which letter is right.
+function spread(TOPICS) {
+  let c = 0;
+  TOPICS.forEach(t => t.qs.forEach(q => {
+    if (!q.o || q.o[0].every(o => /^[A-F]$/.test(o))) return;
+    const n = q.o[0].length, to = (3 * c + Math.floor(c / 4)) % n, sh = (to - q.a + n) % n; c++;
+    q.o = q.o.map(opts => { const r = []; opts.forEach((o, j) => { r[(j + sh) % n] = o; }); return r; });
+    q.a = to;
+  }));
+}
+
 // TOPICS: [{ id, name:{en,af}, full:{en,af}, body: lang => html, qs:[{en,af,o?:[[en],[af]],a,lv,h:[en,af],s:[[en],[af]]}], wb:{en:[{t,p,m}],af:[...],ans:[[ans,noteEn,noteAf]]} }]
 function writeChapter(num, CH, TOPICS, OUT) {
+  spread(TOPICS);
   const SUB = { en: n => `Chapter ${num} · Topic ${n}`, af: n => `Hoofstuk ${num} · Onderwerp ${n}` };
   function chapter(lang) {
     const topics = TOPICS.map((t, i) => ({
@@ -59,4 +73,4 @@ function writeChapter(num, CH, TOPICS, OUT) {
   console.log(`wrote ch${num}.js, ch${num}.af.js, ch${num}.help.js; ${TOPICS.length} topics, ${TOPICS.reduce((a, t) => a + t.qs.length, 0)} questions`);
 }
 const OUT_DEFAULT = path.join(__dirname, '..', '..', 'math-magician', 'gr4');
-module.exports = { PRELUDE, stk, fp, ex, def, tip, hero, sim, W, writeChapter, OUT_DEFAULT };
+module.exports = { PRELUDE, spread, stk, fp, ex, def, tip, hero, sim, W, writeChapter, OUT_DEFAULT };

@@ -113,12 +113,12 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "Jy moet 80c kleingeld gee. Watter munte gebruik die minste munte?",
      "options": [
-      "50c + 20c + 10c",
-      "20c + 20c + 20c + 20c",
       "50c + 10c + 10c + 10c",
-      "agt 10c-munte"
+      "agt 10c-munte",
+      "50c + 20c + 10c",
+      "20c + 20c + 20c + 20c"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Kleingeld gee"
     },
     {
@@ -137,10 +137,10 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "Iets kos R23,40. Die klant betaal met R50 en kry R26,60 kleingeld. Is die kleingeld reg?",
      "options": [
-      "Ja",
-      "Nee"
+      "Nee",
+      "Ja"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Kleingeld gee"
     }
    ]
@@ -178,12 +178,12 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "Wat beteken wins?",
      "options": [
+      "die prys van een item",
       "verkoopprys − kosprys",
       "kosprys − verkoopprys",
-      "kosprys + verkoopprys",
-      "die prys van een item"
+      "kosprys + verkoopprys"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Begrotings en wins"
     },
     {
@@ -251,12 +251,12 @@ MathMagician.registerChapter(8, {
      "type": "mc",
      "text": "Mpho het R20. 'n Pastei kos R14,50 en 'n sap kos R6. Kan Mpho albei koop?",
      "options": [
-      "Nee, R0,50 kort",
       "Ja, met R0,50 oor",
       "Ja, presies genoeg",
-      "Nee, R1,50 kort"
+      "Nee, R1,50 kort",
+      "Nee, R0,50 kort"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Geldprobleme"
     },
     {

@@ -41,12 +41,12 @@ MathMagician.registerChapter(9, {
      "type": "mc",
      "text": "1 ÷ 8 = ?",
      "options": [
-      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>8</span></span>",
       "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">8</span><span>1</span></span>",
       "8",
-      "7"
+      "7",
+      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>8</span></span>"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Wat is 'n breuk?"
     },
     {
@@ -59,12 +59,12 @@ MathMagician.registerChapter(9, {
      "type": "mc",
      "text": "Watter prent wys <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>3</span></span>?",
      "options": [
-      "<svg viewBox=\"0 0 308 64\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"100\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"104\" y=\"4\" width=\"100\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"204\" y=\"4\" width=\"100\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
-      "<svg viewBox=\"0 0 308 64\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"60\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"64\" y=\"4\" width=\"80\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"144\" y=\"4\" width=\"160\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
       "<svg viewBox=\"0 0 128 128\" style=\"display:block;width:100%;max-width:90px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><path d=\"M64 64 L64.0 6.0 A58 58 0 0 1 114.2 93.0 Z\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L114.2 93.0 A58 58 0 0 1 13.8 93.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L13.8 93.0 A58 58 0 0 1 64.0 6.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
-      "<svg viewBox=\"0 0 308 64\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"60\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"64\" y=\"4\" width=\"60\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"124\" y=\"4\" width=\"60\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"184\" y=\"4\" width=\"60\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"244\" y=\"4\" width=\"60\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"
+      "<svg viewBox=\"0 0 308 64\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"60\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"64\" y=\"4\" width=\"60\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"124\" y=\"4\" width=\"60\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"184\" y=\"4\" width=\"60\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"244\" y=\"4\" width=\"60\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "<svg viewBox=\"0 0 308 64\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"100\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"104\" y=\"4\" width=\"100\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"204\" y=\"4\" width=\"100\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "<svg viewBox=\"0 0 308 64\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"60\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"64\" y=\"4\" width=\"80\" height=\"56\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"144\" y=\"4\" width=\"160\" height=\"56\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Wat is 'n breuk?"
     },
     {
@@ -142,34 +142,34 @@ MathMagician.registerChapter(9, {
      "type": "mc",
      "text": "Watter breuk is gelykwaardig aan <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>4</span></span>?<svg viewBox=\"0 0 352 74\" style=\"display:block;width:100%;max-width:360px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"44\" y=\"4\" width=\"75\" height=\"30\" fill=\"#22c55e33\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"119\" y=\"4\" width=\"75\" height=\"30\" fill=\"#22c55e33\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"194\" y=\"4\" width=\"75\" height=\"30\" fill=\"#22c55e33\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"269\" y=\"4\" width=\"75\" height=\"30\" fill=\"#22c55e33\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"36\" y=\"25\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">1/4</text><rect x=\"44\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"81.5\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"119\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"156.5\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"194\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"231.5\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"269\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"306.5\" y=\"38\" width=\"37.5\" height=\"30\" fill=\"#38bdf833\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"36\" y=\"59\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"currentColor\" font-family=\"sans-serif\">1/8</text></svg>",
      "options": [
-      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">6</span><span>8</span></span>",
       "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>8</span></span>",
       "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>3</span></span>",
-      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">6</span><span>4</span></span>"
+      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">6</span><span>4</span></span>",
+      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">6</span><span>8</span></span>"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Vergelyk breuke"
     },
     {
      "type": "mc",
      "text": "Thandi eet <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>4</span></span> van 'n pizza. Musa eet <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>6</span></span> van 'n pizza wat ewe groot is. Wie eet meer?<svg viewBox=\"0 0 128 128\" style=\"display:block;width:100%;max-width:110px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><path d=\"M64 64 L64.0 6.0 A58 58 0 0 1 122.0 64.0 Z\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L122.0 64.0 A58 58 0 0 1 64.0 122.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L64.0 122.0 A58 58 0 0 1 6.0 64.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L6.0 64.0 A58 58 0 0 1 64.0 6.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg><svg viewBox=\"0 0 128 128\" style=\"display:block;width:100%;max-width:110px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><path d=\"M64 64 L64.0 6.0 A58 58 0 0 1 114.2 35.0 Z\" fill=\"#f59e0b\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L114.2 35.0 A58 58 0 0 1 114.2 93.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L114.2 93.0 A58 58 0 0 1 64.0 122.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L64.0 122.0 A58 58 0 0 1 13.8 93.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L13.8 93.0 A58 58 0 0 1 13.8 35.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M64 64 L13.8 35.0 A58 58 0 0 1 64.0 6.0 Z\" fill=\"rgba(148,163,184,.12)\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
      "options": [
+      "Hulle eet ewe veel",
       "Thandi",
-      "Musa",
-      "Hulle eet ewe veel"
+      "Musa"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Vergelyk breuke"
     },
     {
      "type": "mc",
      "text": "Ben sê <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>7</span></span> is groter as <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>5</span></span> omdat 7 groter as 5 is. Is Ben reg?",
      "options": [
-      "Nee. Sewendes is kleiner dele as vyfdes.",
       "Ja. 7 is groter as 5.",
-      "Nee. Hulle is ewe groot."
+      "Nee. Hulle is ewe groot.",
+      "Nee. Sewendes is kleiner dele as vyfdes."
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Vergelyk breuke"
     }
    ]
@@ -201,12 +201,12 @@ MathMagician.registerChapter(9, {
      "type": "mc",
      "text": "Twee sewendes plus drie sewendes is …",
      "options": [
+      "een sewende",
       "vyf sewendes",
       "vyf veertiendes",
-      "ses sewendes",
-      "een sewende"
+      "ses sewendes"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Breuke optel"
     },
     {
@@ -237,12 +237,12 @@ MathMagician.registerChapter(9, {
      "type": "mc",
      "text": "Kim sê <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>4</span></span> + <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>4</span></span> = <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>8</span></span>. Watter fout het Kim gemaak?",
      "options": [
-      "Kim het die noemers ook bymekaargetel. Die antwoord is 3/4.",
       "Kim het die tellers bymekaargetel. Die antwoord is 1/4.",
       "Daar is geen fout nie.",
-      "Kim moes vermenigvuldig het. Die antwoord is 2/16."
+      "Kim moes vermenigvuldig het. Die antwoord is 2/16.",
+      "Kim het die noemers ook bymekaargetel. Die antwoord is 3/4."
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Breuke optel"
     },
     {
@@ -298,24 +298,24 @@ MathMagician.registerChapter(9, {
      "type": "mc",
      "text": "5 snye brood word gelykop tussen 4 vriende gedeel. Hoeveel brood kry elke vriend?<svg viewBox=\"0 0 316 66\" style=\"display:block;width:100%;max-width:320px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"3\"/><rect x=\"68\" y=\"6\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"3\"/><rect x=\"130\" y=\"6\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"3\"/><rect x=\"192\" y=\"6\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"3\"/><rect x=\"254\" y=\"6\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"3\"/><line x1=\"267.5\" y1=\"6\" x2=\"267.5\" y2=\"60\" stroke=\"#92400e\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><line x1=\"281\" y1=\"6\" x2=\"281\" y2=\"60\" stroke=\"#92400e\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><line x1=\"294.5\" y1=\"6\" x2=\"294.5\" y2=\"60\" stroke=\"#92400e\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/></svg>",
      "options": [
-      "1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>4</span></span> snye",
       "1 sny",
       "1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>2</span></span> snye",
-      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>5</span></span> van 'n sny"
+      "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>5</span></span> van 'n sny",
+      "1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>4</span></span> snye"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Breuke van hoeveelhede"
     },
     {
      "type": "mc",
      "text": "'n Bottel sê 1,5 ℓ. Hoeveel is dit?<svg viewBox=\"0 0 160 170\" style=\"display:block;width:100%;max-width:160px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><path d=\"M30 10 V160 H120 V10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><rect x=\"32\" y=\"49\" width=\"86\" height=\"109\" fill=\"#38bdf855\"/><line x1=\"120\" y1=\"160\" x2=\"134\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"138\" y=\"165\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" font-family=\"sans-serif\">0</text><line x1=\"120\" y1=\"122.5\" x2=\"134\" y2=\"122.5\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"138\" y=\"127.5\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" font-family=\"sans-serif\">½ ℓ</text><line x1=\"120\" y1=\"85\" x2=\"134\" y2=\"85\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"138\" y=\"90\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" font-family=\"sans-serif\">1 ℓ</text><line x1=\"120\" y1=\"47.5\" x2=\"134\" y2=\"47.5\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"138\" y=\"52.5\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" font-family=\"sans-serif\">1½ ℓ</text><line x1=\"120\" y1=\"10\" x2=\"134\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"138\" y=\"15\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" font-family=\"sans-serif\">2 ℓ</text></svg>",
      "options": [
-      "1½ ℓ",
-      "15 ℓ",
       "1 ℓ en 5 mℓ",
-      "5 ℓ"
+      "5 ℓ",
+      "1½ ℓ",
+      "15 ℓ"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Breuke van hoeveelhede"
     },
     {

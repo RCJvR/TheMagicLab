@@ -40,7 +40,7 @@ MMHelp.add(4, 3, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:3",
    "We can multiply in any order.",
    "Ons kan in enige volgorde vermenigvuldig.",
    [
@@ -76,7 +76,7 @@ MMHelp.add(4, 3, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:2",
    "3 groups of 5.",
    "3 groepe van 5.",
    [
@@ -102,7 +102,7 @@ MMHelp.add(4, 3, {
  "302": [
   [
    "R",
-   "m4:0",
+   "m4:1",
    "Count in 8s.",
    "Tel in 8'e.",
    [
@@ -150,7 +150,7 @@ MMHelp.add(4, 3, {
   ],
   [
    "K",
-   "m4:2",
+   "m4:0",
    "Look at the last digit.",
    "Kyk na die laaste syfer.",
    [
@@ -178,7 +178,7 @@ MMHelp.add(4, 3, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:3",
    "Count in 5s: 5, 10, 15, 20 …",
    "Tel in 5'e: 5, 10, 15, 20 …",
    [
@@ -264,7 +264,7 @@ MMHelp.add(4, 3, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:2",
    "The number gets 10 times bigger.",
    "Die getal word 10 keer groter.",
    [
@@ -302,7 +302,7 @@ MMHelp.add(4, 3, {
  "304": [
   [
    "K",
-   "m4:0",
+   "m4:2",
    "Which numbers divide into 6 exactly?",
    "Watter getalle deel presies in 6 in?",
    [
@@ -326,7 +326,7 @@ MMHelp.add(4, 3, {
   ],
   [
    "R",
-   "m4:2",
+   "m4:1",
    "Check each: does it divide 24 with nothing left over?",
    "Toets elkeen: deel dit 24 met niks oor nie?",
    [
@@ -452,7 +452,7 @@ MMHelp.add(4, 3, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:3",
    "Which word means the answer of a multiplication?",
    "Watter woord beteken die antwoord van 'n vermenigvuldiging?",
    [

@@ -4,7 +4,7 @@ MMHelp.add(4, 2, {
  "201": [
   [
    "K",
-   "m4:1",
+   "m4:0",
    "Which shape has no corners?",
    "Watter vorm het geen hoeke nie?",
    [
@@ -16,7 +16,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m3:2",
+   "m3:0",
    "Think of half a circle.",
    "Dink aan 'n halwe sirkel.",
    [
@@ -28,7 +28,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:2",
    "It has 4 straight sides and is taller than it is wide.",
    "Dit het 4 reguit sye en is hoër as wat dit breed is.",
    [
@@ -64,7 +64,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:2",
+   "m4:1",
    "Which one has corners and no curves?",
    "Watter een het hoeke en geen buigings nie?",
    [
@@ -90,7 +90,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "R",
-   "m3:2",
+   "m3:1",
    "It has some of each.",
    "Dit het van elk.",
    [
@@ -104,7 +104,7 @@ MMHelp.add(4, 2, {
  "202": [
   [
    "K",
-   "m4:1",
+   "m4:3",
    "5 sides, like the shape of a house drawing.",
    "5 sye, soos 'n tekening van 'n huis.",
    [
@@ -128,7 +128,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:2",
    "Polygons have only straight sides.",
    "Veelhoeke het net reguit sye.",
    [
@@ -152,7 +152,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "R",
-   "m4:1",
+   "m4:2",
    "Count the sides of a rectangle.",
    "Tel die sye van 'n reghoek.",
    [
@@ -222,7 +222,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:3",
    "A triangle has 3 corners.",
    "'n Driehoek het 3 hoeke.",
    [
@@ -234,7 +234,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m3:1",
+   "m3:0",
    "Use a ruler to draw them.",
    "Gebruik 'n liniaal om hulle te teken.",
    [
@@ -258,7 +258,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:2",
    "6 corners means 6 sides.",
    "6 hoeke beteken 6 sye.",
    [
@@ -322,7 +322,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:0",
    "All the edges are the same length.",
    "Al die rande is ewe lank.",
    [
@@ -346,7 +346,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:0",
    "Which one has a curved surface?",
    "Watter een het 'n geboë oppervlak?",
    [
@@ -370,7 +370,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:3",
    "It has two flat circles and a curved side.",
    "Dit het twee plat sirkels en 'n geboë kant.",
    [
@@ -394,7 +394,7 @@ MMHelp.add(4, 2, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:2",
    "All its faces are rectangles.",
    "Al sy vlakke is reghoeke.",
    [

@@ -100,12 +100,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Watter getal is onewe?",
      "options": [
+      "380",
       "376",
       "377",
-      "378",
-      "380"
+      "378"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Halveer, ewe en onewe"
     },
     {
@@ -118,12 +118,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Watter is die ewe getalle tussen 237 en 241?",
      "options": [
+      "net 240",
       "238; 240",
       "237; 239; 241",
-      "238; 239; 240",
-      "net 240"
+      "238; 239; 240"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Halveer, ewe en onewe"
     },
     {
@@ -209,12 +209,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Wat is die beste skatting vir 298 ÷ 3?",
      "options": [
-      "omtrent 10",
-      "omtrent 100",
       "omtrent 1 000",
-      "omtrent 300"
+      "omtrent 300",
+      "omtrent 10",
+      "omtrent 100"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Groter getalle deel"
     },
     {
@@ -240,12 +240,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "As 47 × 9 = 423, dan is 423 ÷ 9 = ?",
      "options": [
-      "47",
-      "9",
       "423",
-      "432"
+      "432",
+      "47",
+      "9"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Vermenigvuldiging en deling"
     },
     {
@@ -258,12 +258,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Watter feit hoort by die familie van 7 × 9 = 63?",
      "options": [
-      "63 ÷ 7 = 9",
-      "63 − 7 = 9",
       "9 ÷ 63 = 7",
-      "7 + 9 = 63"
+      "7 + 9 = 63",
+      "63 ÷ 7 = 9",
+      "63 − 7 = 9"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Vermenigvuldiging en deling"
     },
     {
@@ -294,12 +294,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "25 × 4 = 100. So 100 ÷ 25 = ?",
      "options": [
+      "75",
       "4",
       "25",
-      "100",
-      "75"
+      "100"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Vermenigvuldiging en deling"
     }
    ]
@@ -343,12 +343,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Watter woorde sê vir jou om te deel?",
      "options": [
-      "altesaam",
       "eweredig verdeel",
       "meer as",
-      "produk"
+      "produk",
+      "altesaam"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Deelprobleme"
     },
     {

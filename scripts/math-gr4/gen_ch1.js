@@ -278,6 +278,7 @@ TOPICS.push({
 });
 
 /* ───────────── Write the files ───────────── */
+require('./lib.js').spread(TOPICS);   // move each MC answer to a spread-out slot (see lib.js)
 const CH = { en: 'Whole Numbers', af: 'Heelgetalle' }, SUB = { en: (n) => 'Chapter 1 · Topic ' + n, af: (n) => 'Hoofstuk 1 · Onderwerp ' + n };
 function chapter(lang) {
   const topics = TOPICS.map((t, i) => ({

@@ -102,12 +102,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Watter eenheid gebruik ons vir die oppervlakte van 'n bladsy?",
      "options": [
-      "cm²",
       "cm",
       "kg",
-      "ml"
+      "ml",
+      "cm²"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Oppervlakte"
     },
     {
@@ -137,12 +137,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Vorm A is 'n reghoek 8 vierkantjies lank en 1 vierkantjie breed. Vorm B is 4 vierkantjies lank en 2 vierkantjies breed. Wat is waar?<div style=\"display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:flex-end\"><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"0 0 246 36\" style=\"display:block;width:100%;max-width:200px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"33\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"63\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"93\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"123\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"153\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"183\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"213\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/></svg>A</div><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"0 0 126 66\" style=\"display:block;width:100%;max-width:110px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"33\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"63\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"93\" y=\"3\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"3\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"33\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"63\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><rect x=\"93\" y=\"33\" width=\"30\" height=\"30\" fill=\"rgba(59,130,246,.45)\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/></svg>B</div></div>",
      "options": [
+      "Verskillende oppervlakte en verskillende omtrek",
       "Dieselfde oppervlakte, verskillende omtrekke",
       "Dieselfde omtrek, verskillende oppervlaktes",
-      "Dieselfde oppervlakte en dieselfde omtrek",
-      "Verskillende oppervlakte en verskillende omtrek"
+      "Dieselfde oppervlakte en dieselfde omtrek"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Oppervlakte"
     }
    ]
@@ -168,12 +168,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Watter een hiervan hou omtrent 1 liter?",
      "options": [
+      "'n eierkelkie",
       "'n karton melk",
       "'n teelepel",
-      "'n bad",
-      "'n eierkelkie"
+      "'n bad"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Inhoudsmaat"
     },
     {
@@ -210,11 +210,11 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "'n Hoë, dun blompot word met 3 koppies water gevul. 'n Kort, wye bak word met 5 van dieselfde koppies gevul. Watter een hou meer?",
      "options": [
+      "hulle hou dieselfde",
       "die bak",
-      "die blompot",
-      "hulle hou dieselfde"
+      "die blompot"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Inhoudsmaat"
     }
    ]
@@ -252,12 +252,12 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Watter eenheid gebruik ons vir volume as ons 1 cm-blokkies tel?",
      "options": [
-      "cm³",
       "cm²",
       "cm",
-      "kg"
+      "kg",
+      "cm³"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Volume"
     },
     {
@@ -276,11 +276,11 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Watter boks het die groter volume?<div style=\"display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:flex-end\"><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"-58 -66 141 146\" style=\"display:block;width:100%;max-width:150px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><polygon points=\"72.7,42.0 24.2,70.0 24.2,14.0 72.7,-14.0\" fill=\"#3b82f6\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"-48.5,28.0 24.2,70.0 24.2,14.0 -48.5,-28.0\" fill=\"#60a5fa\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-56.0 72.7,-14.0 24.2,14.0 -48.5,-28.0\" fill=\"#bfdbfe\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"48.5\" y1=\"56.0\" x2=\"48.5\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"-42.0\" x2=\"48.5\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"42.0\" x2=\"-24.2\" y2=\"-14.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"24.2\" y1=\"-42.0\" x2=\"-24.2\" y2=\"-14.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"0.0\" y1=\"56.0\" x2=\"0.0\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"48.5\" y1=\"-28.0\" x2=\"0.0\" y2=\"0.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"72.7\" y1=\"14.0\" x2=\"24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-48.5\" y1=\"0.0\" x2=\"24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/></svg>A</div><div style=\"text-align:center;font-weight:900\"><svg viewBox=\"-83 -38 190 146\" style=\"display:block;width:100%;max-width:160px;margin:12px auto\" role=\"img\" aria-hidden=\"true\"><polygon points=\"97.0,56.0 24.2,98.0 24.2,70.0 97.0,28.0\" fill=\"#3b82f6\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"-72.7,42.0 24.2,98.0 24.2,70.0 -72.7,14.0\" fill=\"#60a5fa\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"0.0,-28.0 97.0,28.0 24.2,70.0 -72.7,14.0\" fill=\"#bfdbfe\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"72.7\" y1=\"70.0\" x2=\"72.7\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"-14.0\" x2=\"72.7\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"48.5\" y1=\"84.0\" x2=\"48.5\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-48.5\" y1=\"0.0\" x2=\"48.5\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-48.5\" y1=\"56.0\" x2=\"-48.5\" y2=\"28.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"24.2\" y1=\"-14.0\" x2=\"-48.5\" y2=\"28.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"-24.2\" y1=\"70.0\" x2=\"-24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"48.5\" y1=\"0.0\" x2=\"-24.2\" y2=\"42.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"0.0\" y1=\"84.0\" x2=\"0.0\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/><line x1=\"72.7\" y1=\"14.0\" x2=\"0.0\" y2=\"56.0\" stroke=\"#1e3a8a\" stroke-width=\"1.4\"/></svg>B</div></div>",
      "options": [
+      "B",
       "Hulle is dieselfde",
-      "A",
-      "B"
+      "A"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Volume"
     },
     {

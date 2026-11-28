@@ -66,7 +66,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "m4:2",
+   "m4:0",
    "Look at the last digit only.",
    "Kyk net na die laaste syfer.",
    [
@@ -108,7 +108,7 @@ MMHelp.add(4, 1, {
  "102": [
   [
    "K",
-   "m4:2",
+   "m4:3",
    "Which place is the 3 in?",
    "In watter plek is die 3?",
    [
@@ -134,7 +134,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "R",
-   "m4:1",
+   "m4:2",
    "There are no tens, so the tens digit is 0.",
    "Daar is geen tiene nie, so die tiene-syfer is 0.",
    [
@@ -162,7 +162,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "m4:2",
+   "m4:1",
    "The tens place is second from the right.",
    "Die tiene-plek is tweede van regs af.",
    [
@@ -220,7 +220,7 @@ MMHelp.add(4, 1, {
  "103": [
   [
    "K",
-   "m3:0",
+   "m3:1",
    "Compare the thousands.",
    "Vergelyk die duisende.",
    [
@@ -234,7 +234,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:3",
    "The thousands and hundreds are the same, so compare the tens.",
    "Die duisende en honderde is dieselfde, so vergelyk die tiene.",
    [
@@ -248,7 +248,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "R",
-   "m4:1",
+   "m4:2",
    "Compare the hundreds digits: 0, 1 and 2.",
    "Vergelyk die honderde-syfers: 0, 1 en 2.",
    [
@@ -278,7 +278,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "R",
-   "m3:0",
+   "m3:2",
    "Compare the hundreds: 0 and 9.",
    "Vergelyk die honderde: 0 en 9.",
    [
@@ -304,7 +304,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:1",
    "Compare the hundreds, then the tens.",
    "Vergelyk die honderde, dan die tiene.",
    [
@@ -376,7 +376,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "R",
-   "m4:1",
+   "m4:0",
    "It is exactly halfway. What do we do then?",
    "Dit is presies halfpad. Wat doen ons dan?",
    [
@@ -404,7 +404,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "R",
-   "m4:2",
+   "m4:3",
    "Numbers from 450 to 549 round to 500.",
    "Getalle van 450 tot 549 rond af na 500.",
    [
@@ -432,7 +432,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "C",
-   "m4:1",
+   "m4:3",
    "Round each number first, then add.",
    "Rond eers elke getal af en tel dan bymekaar.",
    [
@@ -476,7 +476,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:2",
    "We can add in any order.",
    "Ons kan in enige volgorde optel.",
    [
@@ -634,7 +634,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "m2:1",
+   "m2:0",
    "Can we swap the numbers in a subtraction?",
    "Kan ons die getalle in 'n aftreksom omruil?",
    [
@@ -732,7 +732,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "m4:2",
+   "m4:3",
    "Which word means \"how far apart\"?",
    "Watter woord beteken \"hoe ver uitmekaar\"?",
    [
@@ -770,7 +770,7 @@ MMHelp.add(4, 1, {
   ],
   [
    "C",
-   "m4:1",
+   "m4:2",
    "Round each number to the nearest 1 000.",
    "Rond elke getal af tot die naaste 1 000.",
    [

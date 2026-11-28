@@ -41,12 +41,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "60 × 76 = 76 × ___",
      "options": [
-      "76",
-      "60",
       "136",
-      "16"
+      "16",
+      "76",
+      "60"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Multiplying"
     },
     {
@@ -65,12 +65,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Which shows 3 × 5 on a number line?",
      "options": [
-      "3 jumps of 5",
-      "5 jumps of 5",
       "3 jumps of 3",
-      "8 jumps of 1"
+      "8 jumps of 1",
+      "3 jumps of 5",
+      "5 jumps of 5"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Multiplying"
     },
     {
@@ -96,12 +96,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Which are the multiples of 8 between 30 and 60?",
      "options": [
+      "33; 41; 49; 57",
       "32; 40; 48; 56",
       "30; 40; 50; 60",
-      "38; 46; 54",
-      "33; 41; 49; 57"
+      "38; 46; 54"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Multiples"
     },
     {
@@ -132,12 +132,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "45 is a multiple of…",
      "options": [
-      "2",
-      "4",
       "5",
-      "7"
+      "7",
+      "2",
+      "4"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "Multiples"
     },
     {
@@ -150,12 +150,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Multiples of 5 always end in…",
      "options": [
-      "0 or 5",
       "5 only",
       "0 only",
-      "2 or 5"
+      "2 or 5",
+      "0 or 5"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Multiples"
     },
     {
@@ -211,12 +211,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "When you multiply by 10, each digit moves…",
      "options": [
-      "one place to the left",
-      "one place to the right",
       "two places to the left",
-      "nowhere"
+      "nowhere",
+      "one place to the left",
+      "one place to the right"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Doubling and ×10, ×100, ×1 000"
     },
     {
@@ -248,12 +248,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "What are the factors of 6?",
      "options": [
-      "1, 2, 3, 6",
-      "1, 6",
       "2, 3",
-      "6, 12, 18"
+      "6, 12, 18",
+      "1, 2, 3, 6",
+      "1, 6"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Factors and splitting"
     },
     {
@@ -266,12 +266,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Which number is NOT a factor of 24?",
      "options": [
-      "3",
       "4",
       "5",
-      "6"
+      "6",
+      "3"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "Factors and splitting"
     },
     {
@@ -351,12 +351,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Which word tells you to multiply?",
      "options": [
-      "difference",
-      "product",
       "left",
-      "less"
+      "less",
+      "difference",
+      "product"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Multiplication problems"
     },
     {

@@ -100,12 +100,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Which number is odd?",
      "options": [
+      "380",
       "376",
       "377",
-      "378",
-      "380"
+      "378"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Halving, even and odd"
     },
     {
@@ -118,12 +118,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Which are the even numbers between 237 and 241?",
      "options": [
+      "240 only",
       "238; 240",
       "237; 239; 241",
-      "238; 239; 240",
-      "240 only"
+      "238; 239; 240"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Halving, even and odd"
     },
     {
@@ -209,12 +209,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "What is the best estimate for 298 ÷ 3?",
      "options": [
-      "about 10",
-      "about 100",
       "about 1 000",
-      "about 300"
+      "about 300",
+      "about 10",
+      "about 100"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Dividing bigger numbers"
     },
     {
@@ -240,12 +240,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "If 47 × 9 = 423, then 423 ÷ 9 = ?",
      "options": [
-      "47",
-      "9",
       "423",
-      "432"
+      "432",
+      "47",
+      "9"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Multiplication and division"
     },
     {
@@ -258,12 +258,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Which fact belongs to the family of 7 × 9 = 63?",
      "options": [
-      "63 ÷ 7 = 9",
-      "63 − 7 = 9",
       "9 ÷ 63 = 7",
-      "7 + 9 = 63"
+      "7 + 9 = 63",
+      "63 ÷ 7 = 9",
+      "63 − 7 = 9"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Multiplication and division"
     },
     {
@@ -294,12 +294,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "25 × 4 = 100. So 100 ÷ 25 = ?",
      "options": [
+      "75",
       "4",
       "25",
-      "100",
-      "75"
+      "100"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Multiplication and division"
     }
    ]
@@ -343,12 +343,12 @@ MathMagician.registerChapter(4, {
      "type": "mc",
      "text": "Which words tell you to divide?",
      "options": [
-      "altogether",
       "share equally",
       "more than",
-      "product"
+      "product",
+      "altogether"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Sharing problems"
     },
     {

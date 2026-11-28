@@ -96,12 +96,12 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Which unit is best for the mass of a bag of potatoes?",
      "options": [
+      "km",
       "g",
       "kg",
-      "ml",
-      "km"
+      "ml"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Mass"
     },
     {
@@ -120,11 +120,11 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Which is heavier?",
      "options": [
+      "They have the same mass",
       "1 kg of feathers",
-      "1 kg of stones",
-      "They have the same mass"
+      "1 kg of stones"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "Mass"
     },
     {
@@ -204,12 +204,12 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Which container holds about 1 litre?",
      "options": [
-      "a teaspoon",
-      "a milk carton",
       "a bath",
-      "a swimming pool"
+      "a swimming pool",
+      "a teaspoon",
+      "a milk carton"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Capacity"
     },
     {
@@ -259,12 +259,12 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Which list is in order from shortest to longest?",
      "options": [
-      "80 cm; 1 m; 1 200 mm",
-      "1 m; 80 cm; 1 200 mm",
       "1 200 mm; 1 m; 80 cm",
-      "80 cm; 1 200 mm; 1 m"
+      "80 cm; 1 200 mm; 1 m",
+      "80 cm; 1 m; 1 200 mm",
+      "1 m; 80 cm; 1 200 mm"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Converting and problems"
     },
     {

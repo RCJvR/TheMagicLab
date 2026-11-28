@@ -30,7 +30,7 @@ MMHelp.add(4, 12, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:0",
    "Check the change between each pair of numbers.",
    "Kyk na die verandering tussen elke paar getalle.",
    [
@@ -162,7 +162,7 @@ MMHelp.add(4, 12, {
   ],
   [
    "C",
-   "m4:2",
+   "m4:3",
    "The gaps are not the same. Try multiplying.",
    "Die gapings is nie dieselfde nie. Probeer maal.",
    [
@@ -188,7 +188,7 @@ MMHelp.add(4, 12, {
   ],
   [
    "K",
-   "m4:3",
+   "m4:2",
    "Double means × 2.",
    "Verdubbel beteken × 2.",
    [
@@ -356,7 +356,7 @@ MMHelp.add(4, 12, {
   ],
   [
    "C",
-   "m4:3",
+   "m4:1",
    "Test the rule on every pair, not just the first.",
    "Toets die reël op elke paar, nie net die eerste nie.",
    [

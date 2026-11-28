@@ -52,7 +52,7 @@ MMHelp.add(4, 10, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:3",
    "How many beads are there altogether?",
    "Hoeveel krale is daar altesaam?",
    [
@@ -64,7 +64,7 @@ MMHelp.add(4, 10, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:2",
    "How many centimetres are in 1 m?",
    "Hoeveel sentimeter is in 1 m?",
    [
@@ -150,7 +150,7 @@ MMHelp.add(4, 10, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:1",
    "Multiply both numbers by the same number.",
    "Vermenigvuldig albei getalle met dieselfde getal.",
    [
@@ -248,7 +248,7 @@ MMHelp.add(4, 10, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:1",
    "A rate compares different kinds of things.",
    "'n Koers vergelyk verskillende soorte dinge.",
    [
@@ -334,7 +334,7 @@ MMHelp.add(4, 10, {
   ],
   [
    "C",
-   "m3:0",
+   "m3:1",
    "Find the price of one roll in each pack.",
    "Vind die prys van een rolletjie in elke pak.",
    [

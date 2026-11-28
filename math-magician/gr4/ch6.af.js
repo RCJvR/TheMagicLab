@@ -96,12 +96,12 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Watter eenheid is die beste vir die massa van 'n sak aartappels?",
      "options": [
+      "km",
       "g",
       "kg",
-      "ml",
-      "km"
+      "ml"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Massa"
     },
     {
@@ -120,11 +120,11 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Watter een is swaarder?",
      "options": [
+      "Hulle het dieselfde massa",
       "1 kg vere",
-      "1 kg klippe",
-      "Hulle het dieselfde massa"
+      "1 kg klippe"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "Massa"
     },
     {
@@ -204,12 +204,12 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Watter houer hou omtrent 1 liter?",
      "options": [
-      "'n teelepel",
-      "'n melkkarton",
       "'n bad",
-      "'n swembad"
+      "'n swembad",
+      "'n teelepel",
+      "'n melkkarton"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Inhoudsmaat"
     },
     {
@@ -259,12 +259,12 @@ MathMagician.registerChapter(6, {
      "type": "mc",
      "text": "Watter lys is in volgorde van kortste na langste?",
      "options": [
-      "80 cm; 1 m; 1 200 mm",
-      "1 m; 80 cm; 1 200 mm",
       "1 200 mm; 1 m; 80 cm",
-      "80 cm; 1 200 mm; 1 m"
+      "80 cm; 1 200 mm; 1 m",
+      "80 cm; 1 m; 1 200 mm",
+      "1 m; 80 cm; 1 200 mm"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Herlei en probleme"
     },
     {

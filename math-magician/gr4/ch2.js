@@ -17,35 +17,35 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Which shape has only curved sides?",
      "options": [
-      "square",
       "circle",
       "triangle",
-      "rectangle"
+      "rectangle",
+      "square"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "2-D shapes"
     },
     {
      "type": "mc",
      "text": "A semicircle has…",
      "options": [
+      "straight and curved sides",
       "only straight sides",
-      "only curved sides",
-      "straight and curved sides"
+      "only curved sides"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "2-D shapes"
     },
     {
      "type": "mc",
      "text": "A door is usually shaped like a…",
      "options": [
+      "hexagon",
       "circle",
       "rectangle",
-      "triangle",
-      "hexagon"
+      "triangle"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "2-D shapes"
     },
     {
@@ -70,12 +70,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Which shape has only straight sides?",
      "options": [
-      "oval",
       "semicircle",
       "square",
-      "circle"
+      "circle",
+      "oval"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "2-D shapes"
     },
     {
@@ -88,11 +88,11 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Thandi draws a shape with 2 straight sides and 1 curved side. Which group is it in?",
      "options": [
-      "only straight sides",
       "only curved sides",
-      "straight and curved sides"
+      "straight and curved sides",
+      "only straight sides"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "2-D shapes"
     }
    ]
@@ -112,12 +112,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "A polygon with 5 sides is called a…",
      "options": [
-      "quadrilateral",
-      "pentagon",
       "hexagon",
-      "triangle"
+      "triangle",
+      "quadrilateral",
+      "pentagon"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Polygons"
     },
     {
@@ -130,12 +130,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Which shape is NOT a polygon?",
      "options": [
+      "pentagon",
       "triangle",
       "circle",
-      "square",
-      "pentagon"
+      "square"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Polygons"
     },
     {
@@ -148,12 +148,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "A rectangle is a…",
      "options": [
+      "hexagon",
       "triangle",
       "quadrilateral",
-      "pentagon",
-      "hexagon"
+      "pentagon"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Polygons"
     },
     {
@@ -209,23 +209,23 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "To draw a triangle on dot paper, you join how many dots?",
      "options": [
-      "2",
-      "3",
       "4",
-      "5"
+      "5",
+      "2",
+      "3"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Drawing polygons"
     },
     {
      "type": "mc",
      "text": "The sides of a polygon are always…",
      "options": [
-      "curved",
       "straight",
-      "curved and straight"
+      "curved and straight",
+      "curved"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Drawing polygons"
     },
     {
@@ -238,12 +238,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "You join 6 dots to make a closed shape. What did you draw?",
      "options": [
+      "quadrilateral",
       "pentagon",
       "hexagon",
-      "triangle",
-      "quadrilateral"
+      "triangle"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Drawing polygons"
     },
     {
@@ -293,12 +293,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "What shape are the faces of a cube?",
      "options": [
-      "triangles",
       "squares",
       "circles",
-      "pentagons"
+      "pentagons",
+      "triangles"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "3-D objects"
     },
     {
@@ -311,12 +311,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "Which object can roll?",
      "options": [
-      "cube",
       "sphere",
       "square pyramid",
-      "rectangular prism"
+      "rectangular prism",
+      "cube"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "3-D objects"
     },
     {
@@ -329,12 +329,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "A tin of beans is shaped like a…",
      "options": [
-      "cylinder",
       "sphere",
       "cube",
-      "pyramid"
+      "pyramid",
+      "cylinder"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "3-D objects"
     },
     {
@@ -347,12 +347,12 @@ MathMagician.registerChapter(2, {
      "type": "mc",
      "text": "A box of cereal is shaped like a…",
      "options": [
-      "rectangular prism",
-      "triangular prism",
       "cylinder",
-      "sphere"
+      "sphere",
+      "rectangular prism",
+      "triangular prism"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "3-D objects"
     }
    ]

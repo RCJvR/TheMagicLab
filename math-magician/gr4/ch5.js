@@ -29,11 +29,11 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "In 5 + 4 × 3, what do you do first?",
      "options": [
-      "5 + 4",
       "4 × 3",
-      "either one"
+      "either one",
+      "5 + 4"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Which comes first?"
     },
     {
@@ -64,12 +64,12 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Which one equals 20?",
      "options": [
-      "(2 + 3) × 4",
       "2 + 3 × 4",
       "2 × 3 + 4",
-      "2 + 3 + 4"
+      "2 + 3 + 4",
+      "(2 + 3) × 4"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Which comes first?"
     }
    ]
@@ -119,10 +119,10 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Check by substitution: is □ = 9 correct for □ × 4 = 32?",
      "options": [
-      "Yes",
-      "No"
+      "No",
+      "Yes"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Missing numbers"
     },
     {
@@ -154,24 +154,24 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Which number sentence means \"a number is 3 more than t\"?",
      "options": [
+      "t = □ + 3",
       "□ = t + 3",
       "□ = t − 3",
-      "□ = 3 × t",
-      "t = □ + 3"
+      "□ = 3 × t"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Writing number sentences"
     },
     {
      "type": "mc",
      "text": "Which number sentence means \"eight more than a number is 20\"?",
      "options": [
+      "20 + 8 = □",
       "□ + 8 = 20",
       "□ − 8 = 20",
-      "8 × □ = 20",
-      "20 + 8 = □"
+      "8 × □ = 20"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Writing number sentences"
     },
     {
@@ -208,12 +208,12 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Which number sentence means \"a number divided by 6 is 7\"?",
      "options": [
-      "□ ÷ 6 = 7",
       "6 ÷ □ = 7",
       "□ × 6 = 7",
-      "□ − 6 = 7"
+      "□ − 6 = 7",
+      "□ ÷ 6 = 7"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Writing number sentences"
     },
     {

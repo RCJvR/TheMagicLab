@@ -47,12 +47,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Watter getal is <strong>onewe</strong>?",
      "options": [
-      "4 356",
-      "7 218",
       "5 093",
-      "1 000"
+      "1 000",
+      "4 356",
+      "7 218"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "Tel in intervalle"
     },
     {
@@ -84,12 +84,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Wat is die waarde van die syfer 3 in 4 371?",
      "options": [
+      "3 000",
       "3",
       "30",
-      "300",
-      "3 000"
+      "300"
      ],
-     "answer": 2,
+     "answer": 3,
      "topic": "Plekwaarde"
     },
     {
@@ -102,12 +102,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "5 000 + 400 + 7 = ?",
      "options": [
+      "547",
       "5 470",
       "5 407",
-      "5 047",
-      "547"
+      "5 047"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Plekwaarde"
     },
     {
@@ -120,12 +120,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Watter syfer is in die <strong>tiene</strong>-plek in 7 582?",
      "options": [
-      "7",
       "5",
       "8",
-      "2"
+      "2",
+      "7"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "Plekwaarde"
     },
     {
@@ -169,35 +169,35 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Watter teken maak dit waar? 4 261 ___ 5 261",
      "options": [
+      "=",
       "&lt;",
-      "&gt;",
-      "="
+      "&gt;"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Getallelyne en orden"
     },
     {
      "type": "mc",
      "text": "Watter getal is die <strong>grootste</strong>?",
      "options": [
-      "8 484",
       "8 476",
       "8 467",
-      "8 448"
+      "8 448",
+      "8 484"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Getallelyne en orden"
     },
     {
      "type": "mc",
      "text": "Watter lys is in <strong>stygende</strong> orde (klein na groot)?",
      "options": [
+      "3 102; 3 201; 3 021",
       "3 102; 3 021; 3 201",
       "3 021; 3 102; 3 201",
-      "3 201; 3 102; 3 021",
-      "3 102; 3 201; 3 021"
+      "3 201; 3 102; 3 021"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Getallelyne en orden"
     },
     {
@@ -210,11 +210,11 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Watter teken maak dit waar? 6 090 ___ 6 909",
      "options": [
-      "&lt;",
       "&gt;",
-      "="
+      "=",
+      "&lt;"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Getallelyne en orden"
     },
     {
@@ -227,12 +227,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Watter getal is die <strong>kleinste</strong>?",
      "options": [
+      "2 190",
       "2 019",
       "2 109",
-      "2 091",
-      "2 190"
+      "2 091"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Getallelyne en orden"
     },
     {
@@ -276,12 +276,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Rond 3 450 af tot die naaste 100.",
      "options": [
-      "3 400",
       "3 500",
       "3 000",
-      "3 450"
+      "3 450",
+      "3 400"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Afronding"
     },
     {
@@ -294,12 +294,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Watter getal rond af na 500 (naaste 100)?",
      "options": [
+      "560",
       "449",
       "551",
-      "470",
-      "560"
+      "470"
      ],
-     "answer": 2,
+     "answer": 3,
      "topic": "Afronding"
     },
     {
@@ -312,12 +312,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Skat 397 + 504 deur elke getal tot die naaste 100 af te rond.",
      "options": [
-      "800",
-      "900",
       "1 000",
-      "700"
+      "700",
+      "800",
+      "900"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Afronding"
     }
    ]
@@ -349,12 +349,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "26 + 19 = 19 + ___",
      "options": [
-      "26",
-      "19",
       "45",
-      "7"
+      "7",
+      "26",
+      "19"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Heelgetalle optel"
     },
     {
@@ -440,10 +440,10 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Waar of onwaar? 78 − 20 = 20 − 78",
      "options": [
-      "Waar",
-      "Onwaar"
+      "Onwaar",
+      "Waar"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Heelgetalle aftrek"
     },
     {
@@ -499,12 +499,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Watter woord sê vir jou om <strong>af te trek</strong>?",
      "options": [
+      "som",
       "altesaam",
       "totaal",
-      "verskil",
-      "som"
+      "verskil"
      ],
-     "answer": 2,
+     "answer": 3,
      "topic": "Probleemoplossing"
     },
     {
@@ -523,12 +523,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Wat is die beste skatting vir 4 980 − 2 010?",
      "options": [
+      "300",
       "2 000",
       "3 000",
-      "7 000",
-      "300"
+      "7 000"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Probleemoplossing"
     },
     {

@@ -29,11 +29,11 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Wat doen jy eerste in 5 + 4 × 3?",
      "options": [
-      "5 + 4",
       "4 × 3",
-      "enige een"
+      "enige een",
+      "5 + 4"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Wat kom eerste?"
     },
     {
@@ -64,12 +64,12 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Watter een is gelyk aan 20?",
      "options": [
-      "(2 + 3) × 4",
       "2 + 3 × 4",
       "2 × 3 + 4",
-      "2 + 3 + 4"
+      "2 + 3 + 4",
+      "(2 + 3) × 4"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Wat kom eerste?"
     }
    ]
@@ -119,10 +119,10 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Toets deur te vervang: is □ = 9 korrek vir □ × 4 = 32?",
      "options": [
-      "Ja",
-      "Nee"
+      "Nee",
+      "Ja"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Ontbrekende getalle"
     },
     {
@@ -154,24 +154,24 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Watter getallesin beteken \"'n getal is 3 meer as t\"?",
      "options": [
+      "t = □ + 3",
       "□ = t + 3",
       "□ = t − 3",
-      "□ = 3 × t",
-      "t = □ + 3"
+      "□ = 3 × t"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Getallesinne skryf"
     },
     {
      "type": "mc",
      "text": "Watter getallesin beteken \"agt meer as 'n getal is 20\"?",
      "options": [
+      "20 + 8 = □",
       "□ + 8 = 20",
       "□ − 8 = 20",
-      "8 × □ = 20",
-      "20 + 8 = □"
+      "8 × □ = 20"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Getallesinne skryf"
     },
     {
@@ -208,12 +208,12 @@ MathMagician.registerChapter(5, {
      "type": "mc",
      "text": "Watter getallesin beteken \"'n getal gedeel deur 6 is 7\"?",
      "options": [
-      "□ ÷ 6 = 7",
       "6 ÷ □ = 7",
       "□ × 6 = 7",
-      "□ − 6 = 7"
+      "□ − 6 = 7",
+      "□ ÷ 6 = 7"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Getallesinne skryf"
     },
     {

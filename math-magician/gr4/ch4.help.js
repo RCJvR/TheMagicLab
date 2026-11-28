@@ -130,7 +130,7 @@ MMHelp.add(4, 4, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:2",
    "Look at the last digit.",
    "Kyk na die laaste syfer.",
    [
@@ -154,7 +154,7 @@ MMHelp.add(4, 4, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:1",
    "Even numbers end in 0, 2, 4, 6 or 8.",
    "Ewe getalle eindig op 0, 2, 4, 6 of 8.",
    [
@@ -276,7 +276,7 @@ MMHelp.add(4, 4, {
   ],
   [
    "R",
-   "m4:1",
+   "m4:3",
    "Round 298 to 300.",
    "Rond 298 af na 300.",
    [
@@ -302,7 +302,7 @@ MMHelp.add(4, 4, {
  "404": [
   [
    "K",
-   "m4:0",
+   "m4:2",
    "Division undoes multiplication.",
    "Deling maak vermenigvuldiging ongedaan.",
    [
@@ -326,7 +326,7 @@ MMHelp.add(4, 4, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:2",
    "Start with the product, 63.",
    "Begin met die produk, 63.",
    [
@@ -386,7 +386,7 @@ MMHelp.add(4, 4, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:1",
    "Use the multiplication fact.",
    "Gebruik die vermenigvuldigingsfeit.",
    [
@@ -448,7 +448,7 @@ MMHelp.add(4, 4, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:0",
    "Which words are about sharing?",
    "Watter woorde gaan oor verdeel?",
    [

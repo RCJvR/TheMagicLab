@@ -47,12 +47,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Which number is <strong>odd</strong>?",
      "options": [
-      "4 356",
-      "7 218",
       "5 093",
-      "1 000"
+      "1 000",
+      "4 356",
+      "7 218"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "Counting in intervals"
     },
     {
@@ -84,12 +84,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "In 4 371, what is the value of the digit 3?",
      "options": [
+      "3 000",
       "3",
       "30",
-      "300",
-      "3 000"
+      "300"
      ],
-     "answer": 2,
+     "answer": 3,
      "topic": "Place value"
     },
     {
@@ -102,12 +102,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "5 000 + 400 + 7 = ?",
      "options": [
+      "547",
       "5 470",
       "5 407",
-      "5 047",
-      "547"
+      "5 047"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Place value"
     },
     {
@@ -120,12 +120,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Which digit is in the <strong>tens</strong> place in 7 582?",
      "options": [
-      "7",
       "5",
       "8",
-      "2"
+      "2",
+      "7"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "Place value"
     },
     {
@@ -169,35 +169,35 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Which sign makes this true? 4 261 ___ 5 261",
      "options": [
+      "=",
       "&lt;",
-      "&gt;",
-      "="
+      "&gt;"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Number lines and ordering"
     },
     {
      "type": "mc",
      "text": "Which number is the <strong>biggest</strong>?",
      "options": [
-      "8 484",
       "8 476",
       "8 467",
-      "8 448"
+      "8 448",
+      "8 484"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Number lines and ordering"
     },
     {
      "type": "mc",
      "text": "Which list is in <strong>ascending</strong> order (smallest to biggest)?",
      "options": [
+      "3 102; 3 201; 3 021",
       "3 102; 3 021; 3 201",
       "3 021; 3 102; 3 201",
-      "3 201; 3 102; 3 021",
-      "3 102; 3 201; 3 021"
+      "3 201; 3 102; 3 021"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Number lines and ordering"
     },
     {
@@ -210,11 +210,11 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Which sign makes this true? 6 090 ___ 6 909",
      "options": [
-      "&lt;",
       "&gt;",
-      "="
+      "=",
+      "&lt;"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Number lines and ordering"
     },
     {
@@ -227,12 +227,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Which number is the <strong>smallest</strong>?",
      "options": [
+      "2 190",
       "2 019",
       "2 109",
-      "2 091",
-      "2 190"
+      "2 091"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Number lines and ordering"
     },
     {
@@ -276,12 +276,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Round 3 450 off to the nearest 100.",
      "options": [
-      "3 400",
       "3 500",
       "3 000",
-      "3 450"
+      "3 450",
+      "3 400"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Rounding off"
     },
     {
@@ -294,12 +294,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Which number rounds to 500 (nearest 100)?",
      "options": [
+      "560",
       "449",
       "551",
-      "470",
-      "560"
+      "470"
      ],
-     "answer": 2,
+     "answer": 3,
      "topic": "Rounding off"
     },
     {
@@ -312,12 +312,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Estimate 397 + 504 by rounding each number to the nearest 100.",
      "options": [
-      "800",
-      "900",
       "1 000",
-      "700"
+      "700",
+      "800",
+      "900"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Rounding off"
     }
    ]
@@ -349,12 +349,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "26 + 19 = 19 + ___",
      "options": [
-      "26",
-      "19",
       "45",
-      "7"
+      "7",
+      "26",
+      "19"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Adding whole numbers"
     },
     {
@@ -440,10 +440,10 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "True or false? 78 − 20 = 20 − 78",
      "options": [
-      "True",
-      "False"
+      "False",
+      "True"
      ],
-     "answer": 1,
+     "answer": 0,
      "topic": "Subtracting whole numbers"
     },
     {
@@ -499,12 +499,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "Which word tells you to <strong>subtract</strong>?",
      "options": [
+      "sum",
       "altogether",
       "total",
-      "difference",
-      "sum"
+      "difference"
      ],
-     "answer": 2,
+     "answer": 3,
      "topic": "Problem solving"
     },
     {
@@ -523,12 +523,12 @@ MathMagician.registerChapter(1, {
      "type": "mc",
      "text": "What is the best estimate for 4 980 − 2 010?",
      "options": [
+      "300",
       "2 000",
       "3 000",
-      "7 000",
-      "300"
+      "7 000"
      ],
-     "answer": 1,
+     "answer": 2,
      "topic": "Problem solving"
     },
     {

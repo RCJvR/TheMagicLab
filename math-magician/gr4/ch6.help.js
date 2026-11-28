@@ -114,7 +114,7 @@ MMHelp.add(4, 6, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:2",
    "It is heavy.",
    "Dit is swaar.",
    [
@@ -150,7 +150,7 @@ MMHelp.add(4, 6, {
   ],
   [
    "C",
-   "m3:2",
+   "m3:0",
    "Look at the mass, not the material.",
    "Kyk na die massa, nie die materiaal nie.",
    [
@@ -260,7 +260,7 @@ MMHelp.add(4, 6, {
   ],
   [
    "K",
-   "m4:1",
+   "m4:3",
    "Think of what you buy at the shop.",
    "Dink aan wat jy by die winkel koop.",
    [
@@ -334,7 +334,7 @@ MMHelp.add(4, 6, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:2",
    "Change them all to mm.",
    "Verander hulle almal na mm.",
    [

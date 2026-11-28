@@ -41,12 +41,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "60 × 76 = 76 × ___",
      "options": [
-      "76",
-      "60",
       "136",
-      "16"
+      "16",
+      "76",
+      "60"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Vermenigvuldig"
     },
     {
@@ -65,12 +65,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Watter een wys 3 × 5 op 'n getallelyn?",
      "options": [
-      "3 spronge van 5",
-      "5 spronge van 5",
       "3 spronge van 3",
-      "8 spronge van 1"
+      "8 spronge van 1",
+      "3 spronge van 5",
+      "5 spronge van 5"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Vermenigvuldig"
     },
     {
@@ -96,12 +96,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Watter is die veelvoude van 8 tussen 30 en 60?",
      "options": [
+      "33; 41; 49; 57",
       "32; 40; 48; 56",
       "30; 40; 50; 60",
-      "38; 46; 54",
-      "33; 41; 49; 57"
+      "38; 46; 54"
      ],
-     "answer": 0,
+     "answer": 1,
      "topic": "Veelvoude"
     },
     {
@@ -132,12 +132,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "45 is 'n veelvoud van…",
      "options": [
-      "2",
-      "4",
       "5",
-      "7"
+      "7",
+      "2",
+      "4"
      ],
-     "answer": 2,
+     "answer": 0,
      "topic": "Veelvoude"
     },
     {
@@ -150,12 +150,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Veelvoude van 5 eindig altyd op…",
      "options": [
-      "0 of 5",
       "net 5",
       "net 0",
-      "2 of 5"
+      "2 of 5",
+      "0 of 5"
      ],
-     "answer": 0,
+     "answer": 3,
      "topic": "Veelvoude"
     },
     {
@@ -211,12 +211,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "As jy met 10 vermenigvuldig, skuif elke syfer…",
      "options": [
-      "een plek na links",
-      "een plek na regs",
       "twee plekke na links",
-      "nêrens nie"
+      "nêrens nie",
+      "een plek na links",
+      "een plek na regs"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Verdubbel en ×10, ×100, ×1 000"
     },
     {
@@ -248,12 +248,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Wat is die faktore van 6?",
      "options": [
-      "1, 2, 3, 6",
-      "1, 6",
       "2, 3",
-      "6, 12, 18"
+      "6, 12, 18",
+      "1, 2, 3, 6",
+      "1, 6"
      ],
-     "answer": 0,
+     "answer": 2,
      "topic": "Faktore en opbreek"
     },
     {
@@ -266,12 +266,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Watter getal is NIE 'n faktor van 24 nie?",
      "options": [
-      "3",
       "4",
       "5",
-      "6"
+      "6",
+      "3"
      ],
-     "answer": 2,
+     "answer": 1,
      "topic": "Faktore en opbreek"
     },
     {
@@ -351,12 +351,12 @@ MathMagician.registerChapter(3, {
      "type": "mc",
      "text": "Watter woord sê vir jou om te vermenigvuldig?",
      "options": [
-      "verskil",
-      "produk",
       "oor",
-      "minder"
+      "minder",
+      "verskil",
+      "produk"
      ],
-     "answer": 1,
+     "answer": 3,
      "topic": "Vermenigvuldigingsprobleme"
     },
     {

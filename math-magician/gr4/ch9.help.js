@@ -40,7 +40,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "R",
-   "m4:0",
+   "m4:3",
    "Share 1 whole into 8 equal parts.",
    "Deel 1 heel in 8 gelyke dele.",
    [
@@ -64,7 +64,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:2",
    "You need 3 EQUAL parts with 2 shaded.",
    "Jy het 3 GELYKE dele nodig waarvan 2 ingekleur is.",
    [
@@ -162,7 +162,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:3",
    "4 × 2 = 8. Multiply the top by 2 too.",
    "4 × 2 = 8. Vermenigvuldig die boonste getal ook met 2.",
    [
@@ -174,7 +174,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "C",
-   "m3:0",
+   "m3:1",
    "Which slice is bigger: a quarter or a sixth?",
    "Watter sny is groter: 'n kwart of 'n sesde?",
    [
@@ -186,7 +186,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "P",
-   "m3:0",
+   "m3:2",
    "Draw two bars of the same length: one in 7 parts, one in 5.",
    "Teken twee ewe lang stroke: een in 7 dele, een in 5.",
    [
@@ -224,7 +224,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:1",
    "The parts are sevenths. How many sevenths are there?",
    "Die dele is sewendes. Hoeveel sewendes is daar?",
    [
@@ -272,7 +272,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:3",
    "Should the denominator change when you add?",
    "Moet die noemer verander as jy optel?",
    [
@@ -358,7 +358,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "C",
-   "m4:0",
+   "m4:3",
    "Give everyone 1 slice first. Then share the slice that is left.",
    "Gee eers vir elkeen 1 sny. Deel dan die sny wat oorbly.",
    [
@@ -370,7 +370,7 @@ MMHelp.add(4, 9, {
   ],
   [
    "K",
-   "m4:0",
+   "m4:2",
    "0,5 means a half.",
    "0,5 beteken 'n half.",
    [
