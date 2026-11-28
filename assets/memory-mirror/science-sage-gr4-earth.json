@@ -1,0 +1,301 @@
+{
+ "id": "science-sage-gr4-earth",
+ "decks": [
+  {
+   "lesson": "planet-earth",
+   "title": {
+    "en": "Planet Earth",
+    "af": "Planeet Aarde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns14-01",
+     "q": "What shape is the Earth?",
+     "a": "Round like a ball: a sphere.",
+     "qAf": "Watter vorm het die Aarde?",
+     "aAf": "Rond soos 'n bal: 'n sfeer."
+    },
+    {
+     "id": "g4ns14-02",
+     "q": "What are the Earth's three main features?",
+     "a": "Land (rocks and soil), water and air.",
+     "qAf": "Wat is die Aarde se drie hoofkenmerke?",
+     "aAf": "Land (rotse en grond), water en lug."
+    },
+    {
+     "id": "g4ns14-03",
+     "q": "Name the 7 continents.",
+     "a": "Africa, Europe, Asia, North America, South America, Australia and Antarctica.",
+     "qAf": "Noem die 7 kontinente.",
+     "aAf": "Afrika, Europa, Asië, Noord-Amerika, Suid-Amerika, Australië en Antarktika."
+    },
+    {
+     "id": "g4ns14-04",
+     "q": "Name the 5 oceans.",
+     "a": "Atlantic, Pacific, Indian, Arctic and Southern.",
+     "qAf": "Noem die 5 oseane.",
+     "aAf": "Atlantiese, Stille, Indiese, Arktiese en Suidelike Oseaan."
+    },
+    {
+     "id": "g4ns14-05",
+     "q": "What is an island?",
+     "a": "Land with water all around it, like Madagascar.",
+     "qAf": "Wat is 'n eiland?",
+     "aAf": "Land met water rondom, soos Madagaskar."
+    },
+    {
+     "id": "g4ns14-06",
+     "q": "What is the difference between an island and a lake?",
+     "a": "An island is land with water all around; a lake is water with land all around.",
+     "qAf": "Wat is die verskil tussen 'n eiland en 'n meer?",
+     "aAf": "'n Eiland is land met water rondom; 'n meer is water met land rondom."
+    },
+    {
+     "id": "g4ns14-07",
+     "q": "How much of the Earth's surface is covered with water?",
+     "a": "About 70%: 7 parts out of 10.",
+     "qAf": "Hoeveel van die Aarde se oppervlak is met water bedek?",
+     "aAf": "Omtrent 70%: 7 dele uit 10."
+    },
+    {
+     "id": "g4ns14-08",
+     "q": "Where are the polar ice caps?",
+     "a": "At the North Pole and the South Pole.",
+     "qAf": "Waar is die poolyskappe?",
+     "aAf": "By die Noordpool en die Suidpool."
+    },
+    {
+     "id": "g4ns14-09",
+     "q": "What can we see in space from the Earth?",
+     "a": "The Sun, the Moon and the stars.",
+     "qAf": "Wat kan ons van die Aarde af in die ruimte sien?",
+     "aAf": "Die Son, die Maan en die sterre."
+    }
+   ]
+  },
+  {
+   "lesson": "sun-and-earth",
+   "title": {
+    "en": "The Sun and the Earth",
+    "af": "Die Son en die Aarde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns15-01",
+     "q": "What is the Sun?",
+     "a": "A star: a giant ball of hot, glowing gas that gives out heat and light.",
+     "qAf": "Wat is die Son?",
+     "aAf": "'n Ster: 'n reuse bal van warm, gloeiende gas wat hitte en lig afgee."
+    },
+    {
+     "id": "g4ns15-02",
+     "q": "How many Earths could fit side by side across the Sun?",
+     "a": "About 109.",
+     "qAf": "Hoeveel Aardes kan langs mekaar oor die Son pas?",
+     "aAf": "Omtrent 109."
+    },
+    {
+     "id": "g4ns15-03",
+     "q": "How far away is the Sun?",
+     "a": "About 150 million kilometres. Sunlight takes about 8 minutes to reach us.",
+     "qAf": "Hoe ver is die Son?",
+     "aAf": "Omtrent 150 miljoen kilometer. Sonlig neem omtrent 8 minute om ons te bereik."
+    },
+    {
+     "id": "g4ns15-04",
+     "q": "Why must you never look straight at the Sun?",
+     "a": "It can damage your eyes.",
+     "qAf": "Hoekom moet jy nooit reguit na die Son kyk nie?",
+     "aAf": "Dit kan jou oë beskadig."
+    },
+    {
+     "id": "g4ns15-05",
+     "q": "What is at the centre of the solar system?",
+     "a": "The Sun.",
+     "qAf": "Wat is in die middel van die sonnestelsel?",
+     "aAf": "Die Son."
+    },
+    {
+     "id": "g4ns15-06",
+     "q": "What is an orbit?",
+     "a": "The path a planet follows around the Sun.",
+     "qAf": "Wat is 'n wentelbaan?",
+     "aAf": "Die pad wat 'n planeet om die Son volg."
+    },
+    {
+     "id": "g4ns15-07",
+     "q": "How long does the Earth take to go around the Sun once?",
+     "a": "About 365 days: one year.",
+     "qAf": "Hoe lank neem die Aarde om een keer om die Son te gaan?",
+     "aAf": "Omtrent 365 dae: een jaar."
+    },
+    {
+     "id": "g4ns15-08",
+     "q": "Name the 8 planets in order from the Sun.",
+     "a": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+     "qAf": "Noem die 8 planete in volgorde van die Son af.",
+     "aAf": "Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+     "id": "g4ns15-09",
+     "q": "Why is the Earth just right for life?",
+     "a": "It gets the right amount of light and heat from the Sun: not too hot, not too cold, so water stays liquid.",
+     "qAf": "Hoekom is die Aarde net reg vir lewe?",
+     "aAf": "Dit kry die regte hoeveelheid lig en hitte van die Son: nie te warm en nie te koud nie, sodat water vloeibaar bly."
+    }
+   ]
+  },
+  {
+   "lesson": "the-moon",
+   "title": {
+    "en": "The Moon",
+    "af": "Die Maan"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns16-01",
+     "q": "What is the Moon made of?",
+     "a": "Rock: grey rock and dust, with round holes called craters.",
+     "qAf": "Waarvan is die Maan gemaak?",
+     "aAf": "Rots: grys rots en stof, met ronde gate wat kraters genoem word."
+    },
+    {
+     "id": "g4ns16-02",
+     "q": "Is there air or water on the Moon?",
+     "a": "No. Nothing can live there; astronauts must take air with them.",
+     "qAf": "Is daar lug of water op die Maan?",
+     "aAf": "Nee. Niks kan daar lewe nie; ruimtevaarders moet lug saamneem."
+    },
+    {
+     "id": "g4ns16-03",
+     "q": "How many Moons fit side by side across the Earth?",
+     "a": "About 4.",
+     "qAf": "Hoeveel Mane pas langs mekaar oor die Aarde?",
+     "aAf": "Omtrent 4."
+    },
+    {
+     "id": "g4ns16-04",
+     "q": "How far away is the Moon?",
+     "a": "About 384 000 km. The Sun is about 400 times further.",
+     "qAf": "Hoe ver is die Maan?",
+     "aAf": "Omtrent 384 000 km. Die Son is omtrent 400 keer verder."
+    },
+    {
+     "id": "g4ns16-05",
+     "q": "Does the Moon make its own light?",
+     "a": "No. The Sun's light shines on it, and we see the lit part.",
+     "qAf": "Maak die Maan sy eie lig?",
+     "aAf": "Nee. Die Son se lig skyn daarop, en ons sien die verligte deel."
+    },
+    {
+     "id": "g4ns16-06",
+     "q": "What are the phases of the Moon?",
+     "a": "The changing shape of the lit part we see: new moon, crescent, quarter, full moon.",
+     "qAf": "Wat is die fases van die Maan?",
+     "aAf": "Die veranderende vorm van die verligte deel wat ons sien: nuwemaan, sekelmaan, kwartier, volmaan."
+    },
+    {
+     "id": "g4ns16-07",
+     "q": "Why can we not see a new moon?",
+     "a": "Its lit side faces away from us.",
+     "qAf": "Hoekom kan ons nie 'n nuwemaan sien nie?",
+     "aAf": "Sy verligte kant wys weg van ons."
+    },
+    {
+     "id": "g4ns16-08",
+     "q": "How long does the pattern of Moon phases take?",
+     "a": "About 29½ days: about a month.",
+     "qAf": "Hoe lank neem die patroon van die maanfases?",
+     "aAf": "Omtrent 29½ dae: omtrent 'n maand."
+    },
+    {
+     "id": "g4ns16-09",
+     "q": "What have people used the Moon for, for thousands of years?",
+     "a": "To count months, plan planting and tell stories.",
+     "qAf": "Waarvoor gebruik mense al duisende jare die Maan?",
+     "aAf": "Om maande te tel, plantyd te beplan en stories te vertel."
+    }
+   ]
+  },
+  {
+   "lesson": "rocket-systems",
+   "title": {
+    "en": "Rocket systems",
+    "af": "Vuurpylstelsels"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns17-01",
+     "q": "What do rockets carry into space?",
+     "a": "People and satellites (which help with weather, phones and maps).",
+     "qAf": "Wat dra vuurpyle die ruimte in?",
+     "aAf": "Mense en satelliete (wat help met weer, fone en kaarte)."
+    },
+    {
+     "id": "g4ns17-02",
+     "q": "What was Sputnik 1?",
+     "a": "The first satellite, launched in 1957.",
+     "qAf": "Wat was Spoetnik 1?",
+     "aAf": "Die eerste satelliet, gelanseer in 1957."
+    },
+    {
+     "id": "g4ns17-03",
+     "q": "Who was the first person in space?",
+     "a": "Yuri Gagarin, in 1961.",
+     "qAf": "Wie was die eerste mens in die ruimte?",
+     "aAf": "Joeri Gagarin, in 1961."
+    },
+    {
+     "id": "g4ns17-04",
+     "q": "Who walked on the Moon in 1969?",
+     "a": "Neil Armstrong and Buzz Aldrin.",
+     "qAf": "Wie het in 1969 op die Maan geloop?",
+     "aAf": "Neil Armstrong en Buzz Aldrin."
+    },
+    {
+     "id": "g4ns17-05",
+     "q": "Who was the first South African in space?",
+     "a": "Mark Shuttleworth, in 2002.",
+     "qAf": "Wie was die eerste Suid-Afrikaner in die ruimte?",
+     "aAf": "Mark Shuttleworth, in 2002."
+    },
+    {
+     "id": "g4ns17-06",
+     "q": "What are the input, process and output of a rocket system?",
+     "a": "Input: fuel. Process: the fuel burns and hot gases are pushed out of the back. Output: the rocket moves up.",
+     "qAf": "Wat is die inset, proses en uitset van 'n vuurpylstelsel?",
+     "aAf": "Inset: brandstof. Proses: die brandstof brand en warm gasse word by die agterkant uitgestoot. Uitset: die vuurpyl beweeg op."
+    },
+    {
+     "id": "g4ns17-07",
+     "q": "Why does a rocket go up?",
+     "a": "It pushes hot gases out downwards, so the rocket moves the other way: up.",
+     "qAf": "Hoekom gaan 'n vuurpyl op?",
+     "aAf": "Dit stoot warm gasse afwaarts uit, so die vuurpyl beweeg die ander kant toe: op."
+    },
+    {
+     "id": "g4ns17-08",
+     "q": "How is a balloon like a rocket?",
+     "a": "Air rushes out one way and the balloon flies the other way.",
+     "qAf": "Hoe is 'n ballon soos 'n vuurpyl?",
+     "aAf": "Lug jaag een kant toe uit en die ballon vlieg die ander kant toe."
+    },
+    {
+     "id": "g4ns17-09",
+     "q": "How do you compare how far different balloon rockets travel?",
+     "a": "Measure each distance in metres and draw a bar graph.",
+     "qAf": "Hoe vergelyk jy hoe ver verskillende ballonvuurpyle beweeg?",
+     "aAf": "Meet elke afstand in meter en teken 'n staafgrafiek."
+    }
+   ]
+  }
+ ]
+}

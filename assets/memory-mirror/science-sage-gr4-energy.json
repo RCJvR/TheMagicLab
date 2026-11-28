@@ -1,0 +1,294 @@
+{
+ "id": "science-sage-gr4-energy",
+ "decks": [
+  {
+   "lesson": "energy-for-life",
+   "title": {
+    "en": "Energy for life",
+    "af": "Energie vir lewe"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns10-01",
+     "q": "What do we need energy for?",
+     "a": "Everything we do: moving, thinking, growing, breathing and even sleeping.",
+     "qAf": "Waarvoor het ons energie nodig?",
+     "aAf": "Vir alles wat ons doen: beweeg, dink, groei, asemhaal en selfs slaap."
+    },
+    {
+     "id": "g4ns10-02",
+     "q": "Where do we get our energy from?",
+     "a": "From food. Food is like fuel for our bodies.",
+     "qAf": "Waar kry ons ons energie vandaan?",
+     "aAf": "Van kos. Kos is soos brandstof vir ons liggame."
+    },
+    {
+     "id": "g4ns10-03",
+     "q": "Who needs more energy: an active person or a resting person?",
+     "a": "An active person. The more active we are, the more energy we need.",
+     "qAf": "Wie het meer energie nodig: 'n aktiewe persoon of iemand wat rus?",
+     "aAf": "'n Aktiewe persoon. Hoe meer aktief ons is, hoe meer energie het ons nodig."
+    },
+    {
+     "id": "g4ns10-04",
+     "q": "Where does the energy in our food come from?",
+     "a": "The Sun.",
+     "qAf": "Waar kom die energie in ons kos vandaan?",
+     "aAf": "Van die Son."
+    },
+    {
+     "id": "g4ns10-05",
+     "q": "How do plants get energy?",
+     "a": "They use sunlight to make their own food.",
+     "qAf": "Hoe kry plante energie?",
+     "aAf": "Hulle gebruik sonlig om hulle eie kos te maak."
+    },
+    {
+     "id": "g4ns10-06",
+     "q": "What is an energy chain?",
+     "a": "A chain that shows how energy moves from the Sun to plants and animals, e.g. Sun → grass → cow → person.",
+     "qAf": "Wat is 'n energieketting?",
+     "aAf": "'n Ketting wat wys hoe energie van die Son na plante en diere beweeg, bv. Son → gras → koei → mens."
+    },
+    {
+     "id": "g4ns10-07",
+     "q": "What do the arrows in an energy chain show?",
+     "a": "The direction the energy moves.",
+     "qAf": "Wat wys die pyle in 'n energieketting?",
+     "aAf": "Die rigting waarin die energie beweeg."
+    },
+    {
+     "id": "g4ns10-08",
+     "q": "Why do you feel tired before lunch?",
+     "a": "You have not eaten for a while, so you run low on energy.",
+     "qAf": "Hoekom voel jy moeg voor middagete?",
+     "aAf": "Jy het lanklaas geëet, so jou energie raak min."
+    }
+   ]
+  },
+  {
+   "lesson": "energy-around-us",
+   "title": {
+    "en": "Energy around us",
+    "af": "Energie rondom ons"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns11-01",
+     "q": "Name four ways we notice energy around us.",
+     "a": "Movement, heat, light and sound.",
+     "qAf": "Noem vier maniere waarop ons energie rondom ons opmerk.",
+     "aAf": "Beweging, hitte, lig en klank."
+    },
+    {
+     "id": "g4ns11-02",
+     "q": "Give an example of light energy.",
+     "a": "The sun, a light bulb or a torch.",
+     "qAf": "Gee 'n voorbeeld van ligenergie.",
+     "aAf": "Die son, 'n gloeilamp of 'n flits."
+    },
+    {
+     "id": "g4ns11-03",
+     "q": "Name five sources of stored energy.",
+     "a": "Food, wood, coal, oil products and natural gas.",
+     "qAf": "Noem vyf bronne van gestoorde energie.",
+     "aAf": "Kos, hout, steenkool, olieprodukte en aardgas."
+    },
+    {
+     "id": "g4ns11-04",
+     "q": "Name three products made from crude oil.",
+     "a": "Petrol, diesel, paraffin, jet fuel, candle wax (any three).",
+     "qAf": "Noem drie produkte wat van ruolie gemaak word.",
+     "aAf": "Petrol, diesel, paraffien, vliegtuigbrandstof, kerswas (enige drie)."
+    },
+    {
+     "id": "g4ns11-05",
+     "q": "What is input energy?",
+     "a": "The energy that goes into a machine to make it work, like electricity, petrol or movement.",
+     "qAf": "Wat is insetenergie?",
+     "aAf": "Die energie wat in 'n masjien ingaan om dit te laat werk, soos elektrisiteit, petrol of beweging."
+    },
+    {
+     "id": "g4ns11-06",
+     "q": "What is output energy?",
+     "a": "The useful energy that comes out of a machine: heat, light, sound or movement.",
+     "qAf": "Wat is uitsetenergie?",
+     "aAf": "Die nuttige energie wat uit 'n masjien kom: hitte, lig, klank of beweging."
+    },
+    {
+     "id": "g4ns11-07",
+     "q": "What are the input and output energy of a kettle?",
+     "a": "Input: electricity. Output: heat.",
+     "qAf": "Wat is die inset- en uitsetenergie van 'n ketel?",
+     "aAf": "Inset: elektrisiteit. Uitset: hitte."
+    },
+    {
+     "id": "g4ns11-08",
+     "q": "What is the input energy of a bicycle?",
+     "a": "Movement energy from your body (your legs).",
+     "qAf": "Wat is die insetenergie van 'n fiets?",
+     "aAf": "Bewegingsenergie van jou liggaam (jou bene)."
+    }
+   ]
+  },
+  {
+   "lesson": "musical-instruments",
+   "title": {
+    "en": "Musical instruments",
+    "af": "Musiekinstrumente"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns12-01",
+     "q": "Why is a musical instrument a system?",
+     "a": "We put in movement energy (input) and get sound out (output).",
+     "qAf": "Hoekom is 'n musiekinstrument 'n stelsel?",
+     "aAf": "Ons sit bewegingsenergie in (inset) en kry klank uit (uitset)."
+    },
+    {
+     "id": "g4ns12-02",
+     "q": "What are the four ways to put energy into an instrument?",
+     "a": "Blow, beat, pluck or shake.",
+     "qAf": "Wat is die vier maniere om energie in 'n instrument te sit?",
+     "aAf": "Blaas, slaan, tokkel of skud."
+    },
+    {
+     "id": "g4ns12-03",
+     "q": "How do you play a guitar or a thumb piano?",
+     "a": "Pluck it.",
+     "qAf": "Hoe speel jy 'n kitaar of 'n duimklavier?",
+     "aAf": "Tokkel dit."
+    },
+    {
+     "id": "g4ns12-04",
+     "q": "How do you play a drum or a marimba?",
+     "a": "Beat it.",
+     "qAf": "Hoe speel jy 'n trom of 'n marimba?",
+     "aAf": "Slaan dit."
+    },
+    {
+     "id": "g4ns12-05",
+     "q": "What does \"vibrate\" mean?",
+     "a": "Shake very fast.",
+     "qAf": "Wat beteken \"vibreer\"?",
+     "aAf": "Baie vinnig skud."
+    },
+    {
+     "id": "g4ns12-06",
+     "q": "Which part of a drum vibrates?",
+     "a": "The drum skin.",
+     "qAf": "Watter deel van 'n trom vibreer?",
+     "aAf": "Die tromvel."
+    },
+    {
+     "id": "g4ns12-07",
+     "q": "What vibrates in a flute or a horn?",
+     "a": "The air in the tube.",
+     "qAf": "Wat vibreer in 'n fluit of 'n horing?",
+     "aAf": "Die lug in die buis."
+    },
+    {
+     "id": "g4ns12-08",
+     "q": "Name three indigenous South African instruments.",
+     "a": "Musical bow, thumb piano, ngoma drum, kudu horn, leg rattles, marimba (any three).",
+     "qAf": "Noem drie inheemse Suid-Afrikaanse instrumente.",
+     "aAf": "Musiekboog, duimklavier, ngoma-trom, koedoehoring, beenratels, marimba (enige drie)."
+    },
+    {
+     "id": "g4ns12-09",
+     "q": "What are the steps for designing your own instrument?",
+     "a": "Research, design, make and evaluate.",
+     "qAf": "Wat is die stappe om jou eie instrument te ontwerp?",
+     "aAf": "Ondersoek, ontwerp, maak en evalueer."
+    }
+   ]
+  },
+  {
+   "lesson": "sound",
+   "title": {
+    "en": "Sound",
+    "af": "Klank"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns13-01",
+     "q": "What makes all sounds?",
+     "a": "Vibrations.",
+     "qAf": "Wat maak alle klanke?",
+     "aAf": "Vibrasies."
+    },
+    {
+     "id": "g4ns13-02",
+     "q": "What can sound travel through?",
+     "a": "Air, water and solids like wood and metal. It is fastest in solids.",
+     "qAf": "Waardeur kan klank beweeg?",
+     "aAf": "Lug, water en vaste stowwe soos hout en metaal. Dit is die vinnigste in vaste stowwe."
+    },
+    {
+     "id": "g4ns13-03",
+     "q": "What path does sound take through your ear?",
+     "a": "Outer ear → ear canal → eardrum → tiny bones → inner ear, then a nerve carries the message to the brain.",
+     "qAf": "Watter pad volg klank deur jou oor?",
+     "aAf": "Buiteoor → gehoorkanaal → trommelvlies → klein beentjies → binneoor, dan dra 'n senuwee die boodskap na die brein."
+    },
+    {
+     "id": "g4ns13-04",
+     "q": "What is volume?",
+     "a": "How loud or soft a sound is. Big vibrations make loud sounds.",
+     "qAf": "Wat is volume?",
+     "aAf": "Hoe hard of sag 'n klank is. Groot vibrasies maak harde klanke."
+    },
+    {
+     "id": "g4ns13-05",
+     "q": "What is pitch?",
+     "a": "How high or low a sound is. Fast vibrations make high sounds.",
+     "qAf": "Wat is toonhoogte?",
+     "aAf": "Hoe hoog of laag 'n klank is. Vinnige vibrasies maak hoë klanke."
+    },
+    {
+     "id": "g4ns13-06",
+     "q": "Which gives a lower note: a long string or a short string?",
+     "a": "A long string (slower vibrations).",
+     "qAf": "Watter een gee 'n laer noot: 'n lang snaar of 'n kort snaar?",
+     "aAf": "'n Lang snaar (stadiger vibrasies)."
+    },
+    {
+     "id": "g4ns13-07",
+     "q": "How do you make a drum sound softer?",
+     "a": "Tap it gently: small vibrations.",
+     "qAf": "Hoe maak jy 'n trom sagter?",
+     "aAf": "Tik dit saggies: klein vibrasies."
+    },
+    {
+     "id": "g4ns13-08",
+     "q": "What is noise pollution?",
+     "a": "Sound that is loud, unpleasant or harmful and goes on for a long time.",
+     "qAf": "Wat is geraasbesoedeling?",
+     "aAf": "Klank wat hard, onaangenaam of skadelik is en lank aanhou."
+    },
+    {
+     "id": "g4ns13-09",
+     "q": "How can you protect your ears from noise?",
+     "a": "Move away, turn it down, cover your ears, or wear earmuffs or earplugs.",
+     "qAf": "Hoe kan jy jou ore teen geraas beskerm?",
+     "aAf": "Beweeg weg, draai dit sagter, bedek jou ore, of dra oorskutte of oorproppe."
+    },
+    {
+     "id": "g4ns13-10",
+     "q": "What helps people who are hearing-impaired to hear better?",
+     "a": "Hearing aids.",
+     "qAf": "Wat help mense met gehoorgestremdheid om beter te hoor?",
+     "aAf": "Gehoorapparate."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "id": "science-sage-gr4-matter",
+ "decks": [
+  {
+   "lesson": "materials-around-us",
+   "title": {
+    "en": "Materials around us",
+    "af": "Materiale rondom ons"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns6-01",
+     "q": "What are the three states of materials?",
+     "a": "Solid, liquid and gas.",
+     "qAf": "Wat is die drie toestande van materiale?",
+     "aAf": "Vaste stof, vloeistof en gas."
+    },
+    {
+     "id": "g4ns6-02",
+     "q": "How does a solid behave?",
+     "a": "It keeps its shape (wood, stone, plastic).",
+     "qAf": "Hoe gedra 'n vaste stof hom?",
+     "aAf": "Dit behou sy vorm (hout, klip, plastiek)."
+    },
+    {
+     "id": "g4ns6-03",
+     "q": "How does a liquid behave?",
+     "a": "It flows and takes the shape of its container (water, juice, cooking oil).",
+     "qAf": "Hoe gedra 'n vloeistof hom?",
+     "aAf": "Dit vloei en neem die vorm van sy houer aan (water, sap, kookolie)."
+    },
+    {
+     "id": "g4ns6-04",
+     "q": "How does a gas behave?",
+     "a": "It spreads out and has no shape, but can be kept in a container (air in a balloon, cooking gas).",
+     "qAf": "Hoe gedra 'n gas hom?",
+     "aAf": "Dit versprei en het geen vorm nie, maar kan in 'n houer gehou word (lug in 'n ballon, kookgas)."
+    },
+    {
+     "id": "g4ns6-05",
+     "q": "What is melting?",
+     "a": "A solid changing into a liquid when heated: ice melts into water.",
+     "qAf": "Wat is smelt?",
+     "aAf": "'n Vaste stof wat in 'n vloeistof verander as dit verhit word: ys smelt tot water."
+    },
+    {
+     "id": "g4ns6-06",
+     "q": "What is evaporating?",
+     "a": "A liquid changing into a gas when heated: water turns into water vapour.",
+     "qAf": "Wat is verdamp?",
+     "aAf": "'n Vloeistof wat in 'n gas verander as dit verhit word: water word waterdamp."
+    },
+    {
+     "id": "g4ns6-07",
+     "q": "What is condensing?",
+     "a": "A gas changing into a liquid when cooled: drops form on a cold glass.",
+     "qAf": "Wat is kondenseer?",
+     "aAf": "'n Gas wat in 'n vloeistof verander as dit afkoel: druppels vorm op 'n koue glas."
+    },
+    {
+     "id": "g4ns6-08",
+     "q": "What is freezing?",
+     "a": "A liquid changing into a solid when cooled: water freezes into ice.",
+     "qAf": "Wat is vries?",
+     "aAf": "'n Vloeistof wat in 'n vaste stof verander as dit afkoel: water vries tot ys."
+    },
+    {
+     "id": "g4ns6-09",
+     "q": "What are the steps of the water cycle?",
+     "a": "Evaporate (the sun heats the sea), condense (clouds form), fall (rain or snow), flow back (rivers carry water to the sea).",
+     "qAf": "Wat is die stappe van die watersiklus?",
+     "aAf": "Verdamp (die son verhit die see), kondenseer (wolke vorm), val (reën of sneeu), vloei terug (riviere dra water terug see toe)."
+    },
+    {
+     "id": "g4ns6-10",
+     "q": "What is a cloud made of?",
+     "a": "Tiny drops of water that formed when water vapour cooled high up.",
+     "qAf": "Waarvan is 'n wolk gemaak?",
+     "aAf": "Klein waterdruppeltjies wat gevorm het toe waterdamp hoog bo afgekoel het."
+    }
+   ]
+  },
+  {
+   "lesson": "solid-materials",
+   "title": {
+    "en": "Solid materials",
+    "af": "Vaste materiale"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns7-01",
+     "q": "What is a raw material?",
+     "a": "A material that comes from nature, like sand, clay, wood or wool.",
+     "qAf": "Wat is 'n rou materiaal?",
+     "aAf": "'n Materiaal wat uit die natuur kom, soos sand, klei, hout of wol."
+    },
+    {
+     "id": "g4ns7-02",
+     "q": "What is a manufactured material?",
+     "a": "A material people make by changing raw materials, like glass, ceramics, plastic or paper.",
+     "qAf": "Wat is 'n vervaardigde materiaal?",
+     "aAf": "'n Materiaal wat mense maak deur rou materiale te verander, soos glas, keramiek, plastiek of papier."
+    },
+    {
+     "id": "g4ns7-03",
+     "q": "Which raw material is used to make glass?",
+     "a": "Sand (it is melted).",
+     "qAf": "Watter rou materiaal word gebruik om glas te maak?",
+     "aAf": "Sand (dit word gesmelt)."
+    },
+    {
+     "id": "g4ns7-04",
+     "q": "What is made from clay?",
+     "a": "Ceramics: mugs, plates and tiles (clay is shaped and baked).",
+     "qAf": "Wat word van klei gemaak?",
+     "aAf": "Keramiek: bekers, borde en teëls (klei word gevorm en gebak)."
+    },
+    {
+     "id": "g4ns7-05",
+     "q": "Which raw materials are used to make plastic?",
+     "a": "Coal and oil.",
+     "qAf": "Watter rou materiale word gebruik om plastiek te maak?",
+     "aAf": "Steenkool en olie."
+    },
+    {
+     "id": "g4ns7-06",
+     "q": "What is paper made from?",
+     "a": "Plant fibres, mostly from wood.",
+     "qAf": "Waarvan word papier gemaak?",
+     "aAf": "Plantvesels, meestal van hout."
+    },
+    {
+     "id": "g4ns7-07",
+     "q": "What are the steps of making paper?",
+     "a": "Cut logs into wood chips, mash them with water into pulp, spread thin, press and dry.",
+     "qAf": "Wat is die stappe om papier te maak?",
+     "aAf": "Sny stompe in houtspaanders, druk dit met water fyn tot pulp, sprei dit dun uit, pers en droog dit."
+    },
+    {
+     "id": "g4ns7-08",
+     "q": "Why should we recycle paper?",
+     "a": "Old paper can be made into new paper, which saves trees.",
+     "qAf": "Hoekom moet ons papier herwin?",
+     "aAf": "Ou papier kan nuwe papier word, en dit spaar bome."
+    },
+    {
+     "id": "g4ns7-09",
+     "q": "What are the properties of a material?",
+     "a": "What it is like: hard or soft, stiff or flexible, strong or weak, light or heavy, waterproof or absorbent.",
+     "qAf": "Wat is die eienskappe van 'n materiaal?",
+     "aAf": "Hoe dit is: hard of sag, styf of buigsaam, sterk of swak, lig of swaar, waterdig of absorberend."
+    },
+    {
+     "id": "g4ns7-10",
+     "q": "Which property must a raincoat material have?",
+     "a": "It must be waterproof.",
+     "qAf": "Watter eienskap moet 'n reënjasmateriaal hê?",
+     "aAf": "Dit moet waterdig wees."
+    }
+   ]
+  }
+ ]
+}

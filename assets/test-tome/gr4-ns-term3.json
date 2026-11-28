@@ -1,0 +1,373 @@
+{
+ "id": "gr4-ns-term3",
+ "rev": 1,
+ "title": "Grade 4 Natural Sciences & Technology: Term 3 Test",
+ "titleAf": "Graad 4 Natuurwetenskappe en Tegnologie: Kwartaal 3-toets",
+ "grade": 4,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "life": "Energy for life",
+  "around": "Energy around us",
+  "instruments": "Musical instruments",
+  "sound": "Sound"
+ },
+ "topicsAf": {
+  "life": "Energie vir lewe",
+  "around": "Energie rondom ons",
+  "instruments": "Musiekinstrumente",
+  "sound": "Klank"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "life",
+     "q": "Where do people get their energy from?",
+     "qAf": "Waar kry mense hulle energie vandaan?",
+     "options": [
+      "Food",
+      "Water only",
+      "Sleep only",
+      "Clothes"
+     ],
+     "optionsAf": [
+      "Kos",
+      "Net water",
+      "Net slaap",
+      "Klere"
+     ],
+     "answer": 0,
+     "explain": "Food is like fuel for our bodies.",
+     "explainAf": "Kos is soos brandstof vir ons liggame."
+    },
+    {
+     "type": "mcq",
+     "topic": "life",
+     "q": "Where does the energy in all our food first come from?",
+     "qAf": "Waar kom die energie in al ons kos eerste vandaan?",
+     "options": [
+      "The Sun",
+      "The soil",
+      "The Moon",
+      "The rain"
+     ],
+     "optionsAf": [
+      "Die Son",
+      "Die grond",
+      "Die Maan",
+      "Die reën"
+     ],
+     "answer": 0,
+     "explain": "Plants use sunlight to make food, and animals and people eat plants or animals that ate plants.",
+     "explainAf": "Plante gebruik sonlig om kos te maak, en diere en mense eet plante of diere wat plante geëet het."
+    },
+    {
+     "type": "mcq",
+     "topic": "around",
+     "q": "A torch gives out mainly which kind of energy?",
+     "qAf": "Watter soort energie gee 'n flits hoofsaaklik af?",
+     "options": [
+      "Light",
+      "Sound",
+      "Movement",
+      "Stored food energy"
+     ],
+     "optionsAf": [
+      "Lig",
+      "Klank",
+      "Beweging",
+      "Gestoorde kosenergie"
+     ],
+     "answer": 0,
+     "explain": "A torch is a source of light energy.",
+     "explainAf": "'n Flits is 'n bron van ligenergie."
+    },
+    {
+     "type": "mcq",
+     "topic": "around",
+     "skill": "application",
+     "q": "What is the input energy of an electric kettle?",
+     "qAf": "Wat is die insetenergie van 'n elektriese ketel?",
+     "options": [
+      "Electricity",
+      "Heat",
+      "Sound",
+      "Light"
+     ],
+     "optionsAf": [
+      "Elektrisiteit",
+      "Hitte",
+      "Klank",
+      "Lig"
+     ],
+     "answer": 0,
+     "explain": "Electricity goes in (input); heat comes out (output).",
+     "explainAf": "Elektrisiteit gaan in (inset); hitte kom uit (uitset)."
+    },
+    {
+     "type": "mcq",
+     "topic": "around",
+     "q": "Which of these stores energy?",
+     "qAf": "Watter een hiervan stoor energie?",
+     "options": [
+      "Coal",
+      "A glass of water",
+      "A stone",
+      "Sand"
+     ],
+     "optionsAf": [
+      "Steenkool",
+      "'n Glas water",
+      "'n Klip",
+      "Sand"
+     ],
+     "answer": 0,
+     "explain": "Coal stores energy: we burn it to get heat and light.",
+     "explainAf": "Steenkool stoor energie: ons brand dit om hitte en lig te kry."
+    },
+    {
+     "type": "mcq",
+     "topic": "instruments",
+     "q": "How do you put energy into a guitar?",
+     "qAf": "Hoe sit jy energie in 'n kitaar?",
+     "options": [
+      "Pluck the strings",
+      "Blow into it",
+      "Shake it",
+      "Fill it with water"
+     ],
+     "optionsAf": [
+      "Tokkel die snare",
+      "Blaas daarin",
+      "Skud dit",
+      "Vul dit met water"
+     ],
+     "answer": 0,
+     "explain": "Guitars and thumb pianos are plucked.",
+     "explainAf": "Kitare en duimklaviere word getokkel."
+    },
+    {
+     "type": "mcq",
+     "topic": "sound",
+     "skill": "application",
+     "q": "Which sound has the highest pitch?",
+     "qAf": "Watter klank het die hoogste toonhoogte?",
+     "options": [
+      "A bird singing",
+      "A lion's roar",
+      "A big drum",
+      "A long string"
+     ],
+     "optionsAf": [
+      "'n Voël wat sing",
+      "'n Leeu se brul",
+      "'n Groot trom",
+      "'n Lang snaar"
+     ],
+     "answer": 0,
+     "explain": "High sounds come from fast vibrations, like a bird or a whistle.",
+     "explainAf": "Hoë klanke kom van vinnige vibrasies, soos 'n voël of 'n fluitjie."
+    },
+    {
+     "type": "mcq",
+     "topic": "sound",
+     "skill": "application",
+     "q": "Which is the best way to protect your ears at a very loud place?",
+     "qAf": "Wat is die beste manier om jou ore by 'n baie harde plek te beskerm?",
+     "options": [
+      "Wear earmuffs or earplugs",
+      "Turn your headphones up",
+      "Stand closer to the noise",
+      "Shout louder"
+     ],
+     "optionsAf": [
+      "Dra oorskutte of oorproppe",
+      "Draai jou oorfone harder",
+      "Staan nader aan die geraas",
+      "Skree harder"
+     ],
+     "answer": 0,
+     "explain": "Move away, turn it down, cover your ears or wear earmuffs or earplugs.",
+     "explainAf": "Beweeg weg, draai dit sagter, bedek jou ore of dra oorskutte of oorproppe."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "life",
+     "q": "We use energy even while we sleep.",
+     "qAf": "Ons gebruik energie selfs terwyl ons slaap.",
+     "answer": true,
+     "explain": "All the life processes need energy, even while you sleep.",
+     "explainAf": "Al die lewensprosesse het energie nodig, selfs terwyl jy slaap."
+    },
+    {
+     "type": "tf",
+     "topic": "life",
+     "q": "In an energy chain, the arrows show the direction the energy moves.",
+     "qAf": "In 'n energieketting wys die pyle die rigting waarin die energie beweeg.",
+     "answer": true,
+     "explain": "Sun → grass → cow → person: the arrows point where the energy goes.",
+     "explainAf": "Son → gras → koei → mens: die pyle wys waarheen die energie gaan."
+    },
+    {
+     "type": "tf",
+     "topic": "instruments",
+     "q": "Instruments make sound because parts of them vibrate.",
+     "qAf": "Instrumente maak klank omdat dele van hulle vibreer.",
+     "answer": true,
+     "explain": "A drum skin, strings or the air in a tube vibrate to make sound.",
+     "explainAf": "'n Tromvel, snare of die lug in 'n buis vibreer om klank te maak."
+    },
+    {
+     "type": "tf",
+     "topic": "sound",
+     "q": "Sound cannot travel through water.",
+     "qAf": "Klank kan nie deur water beweeg nie.",
+     "answer": false,
+     "explain": "Sound travels through air, water and solids. It is fastest in solids.",
+     "explainAf": "Klank beweeg deur lug, water en vaste stowwe. Dit is die vinnigste in vaste stowwe."
+    },
+    {
+     "type": "tf",
+     "topic": "sound",
+     "q": "Loud noise that goes on for a long time can damage your hearing forever.",
+     "qAf": "Harde geraas wat lank aanhou, kan jou gehoor vir altyd beskadig.",
+     "answer": true,
+     "explain": "This is noise pollution. Protect your ears.",
+     "explainAf": "Dit is geraasbesoedeling. Beskerm jou ore."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry 'n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "instruments",
+     "q": "Match each instrument to how you put energy into it.",
+     "qAf": "Pas elke instrument by hoe jy energie daarin sit.",
+     "pairs": [
+      [
+       "Flute",
+       "Blow"
+      ],
+      [
+       "Drum",
+       "Beat"
+      ],
+      [
+       "Thumb piano",
+       "Pluck"
+      ],
+      [
+       "Leg rattles",
+       "Shake"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Fluit",
+       "Blaas"
+      ],
+      [
+       "Trom",
+       "Slaan"
+      ],
+      [
+       "Duimklavier",
+       "Tokkel"
+      ],
+      [
+       "Beenratels",
+       "Skud"
+      ]
+     ],
+     "explain": "The input energy is movement: blowing, beating, plucking or shaking. The output is sound.",
+     "explainAf": "Die insetenergie is beweging: blaas, slaan, tokkel of skud. Die uitset is klank."
+    },
+    {
+     "type": "order",
+     "topic": "sound",
+     "q": "Put the parts of the ear in the order the sound passes through them.",
+     "qAf": "Sit die dele van die oor in die volgorde waarin die klank daardeur beweeg.",
+     "steps": [
+      "Outer ear",
+      "Ear canal",
+      "Eardrum",
+      "Inner ear"
+     ],
+     "stepsAf": [
+      "Buiteoor",
+      "Gehoorkanaal",
+      "Trommelvlies",
+      "Binneoor"
+     ],
+     "explain": "Outer ear → ear canal → eardrum → tiny bones → inner ear; then a nerve carries the message to the brain.",
+     "explainAf": "Buiteoor → gehoorkanaal → trommelvlies → klein beentjies → binneoor; dan dra 'n senuwee die boodskap na die brein."
+    },
+    {
+     "type": "pairs",
+     "topic": "around",
+     "skill": "application",
+     "q": "Find the pairs: each machine and its useful output energy.",
+     "qAf": "Vind die pare: elke masjien en sy nuttige uitsetenergie.",
+     "pairs": [
+      [
+       "Kettle",
+       "Heat"
+      ],
+      [
+       "Torch",
+       "Light"
+      ],
+      [
+       "Radio",
+       "Sound"
+      ],
+      [
+       "Fan",
+       "Movement"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Ketel",
+       "Hitte"
+      ],
+      [
+       "Flits",
+       "Lig"
+      ],
+      [
+       "Radio",
+       "Klank"
+      ],
+      [
+       "Waaier",
+       "Beweging"
+      ]
+     ],
+     "explain": "Machines change input energy into a useful output: heat, light, sound or movement.",
+     "explainAf": "Masjiene verander insetenergie in 'n nuttige uitset: hitte, lig, klank of beweging."
+    }
+   ]
+  }
+ ]
+}

@@ -56,6 +56,76 @@
         "en": "Mathematics",
         "af": "Wiskunde"
       }
+    },
+    {
+      "id": "science-sage-gr4-life",
+      "file": "science-sage-gr4-life.json",
+      "path": "science-sage/gr4/life",
+      "grade": 4,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Life and Living",
+        "af": "Lewe en Lewende Dinge"
+      }
+    },
+    {
+      "id": "science-sage-gr4-structures",
+      "file": "science-sage-gr4-structures.json",
+      "path": "science-sage/gr4/structures",
+      "grade": 4,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Structures",
+        "af": "Strukture"
+      }
+    },
+    {
+      "id": "science-sage-gr4-matter",
+      "file": "science-sage-gr4-matter.json",
+      "path": "science-sage/gr4/matter",
+      "grade": 4,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Matter and Materials",
+        "af": "Materie en Materiale"
+      }
+    },
+    {
+      "id": "science-sage-gr4-energy",
+      "file": "science-sage-gr4-energy.json",
+      "path": "science-sage/gr4/energy",
+      "grade": 4,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Energy and Change",
+        "af": "Energie en Verandering"
+      }
+    },
+    {
+      "id": "science-sage-gr4-earth",
+      "file": "science-sage-gr4-earth.json",
+      "path": "science-sage/gr4/earth",
+      "grade": 4,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Planet Earth and Beyond",
+        "af": "Planeet Aarde en die Ruimte"
+      }
     }
   ]
 }

@@ -1,0 +1,213 @@
+{
+ "id": "science-sage-gr4-structures",
+ "decks": [
+  {
+   "lesson": "animal-shelters",
+   "title": {
+    "en": "Animal shelters",
+    "af": "Dierskuilings"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns5-01",
+     "q": "What does a shelter do for an animal?",
+     "a": "Keeps it safe, dry and comfortable: out of rain, wind and sun, and safe from danger.",
+     "qAf": "Wat doen 'n skuiling vir 'n dier?",
+     "aAf": "Hou dit veilig, droog en gemaklik: uit die reën, wind en son, en veilig teen gevaar."
+    },
+    {
+     "id": "g4ns5-02",
+     "q": "Give two examples of natural shelters.",
+     "a": "Bird nests, snail shells, hollow trees, wasp nests (any two).",
+     "qAf": "Gee twee voorbeelde van natuurlike skuilings.",
+     "aAf": "Voëlneste, slakdoppe, hol bome, perdebyneste (enige twee)."
+    },
+    {
+     "id": "g4ns5-03",
+     "q": "Give two examples of human-made shelters.",
+     "a": "Dog kennels, bird cages, kraals, stables (any two).",
+     "qAf": "Gee twee voorbeelde van mensgemaakte skuilings.",
+     "aAf": "Hondehokke, voëlhokke, krale, stalle (enige twee)."
+    },
+    {
+     "id": "g4ns5-04",
+     "q": "What is a shell structure?",
+     "a": "A hard, solid covering, hollow inside: an egg, a snail shell, a tortoise shell.",
+     "qAf": "Wat is 'n dopstruktuur?",
+     "aAf": "'n Harde, soliede bedekking, hol binne: 'n eier, 'n slakdop, 'n skilpaddop."
+    },
+    {
+     "id": "g4ns5-05",
+     "q": "What is a frame structure?",
+     "a": "Bars or poles joined together: a bird cage, a kraal fence, a tent.",
+     "qAf": "Wat is 'n raamstruktuur?",
+     "aAf": "Stawe of pale wat aan mekaar vas is: 'n voëlhok, 'n kraalheining, 'n tent."
+    },
+    {
+     "id": "g4ns5-06",
+     "q": "Is a bird cage a shell or a frame structure?",
+     "a": "A frame structure.",
+     "qAf": "Is 'n voëlhok 'n dop- of 'n raamstruktuur?",
+     "aAf": "'n Raamstruktuur."
+    },
+    {
+     "id": "g4ns5-07",
+     "q": "What do engineers do with a design?",
+     "a": "Design it, draw it and then evaluate (check) it.",
+     "qAf": "Wat doen ingenieurs met 'n ontwerp?",
+     "aAf": "Hulle ontwerp dit, teken dit en evalueer (toets) dit dan."
+    },
+    {
+     "id": "g4ns5-08",
+     "q": "What three things must you think about when you design a shelter?",
+     "a": "Its purpose, its shape and size, and its materials.",
+     "qAf": "Aan watter drie dinge moet jy dink as jy 'n skuiling ontwerp?",
+     "aAf": "Sy doel, sy vorm en grootte, en sy materiale."
+    },
+    {
+     "id": "g4ns5-09",
+     "q": "How big must an animal shelter be?",
+     "a": "Big enough for the animal to stand, turn and lie down.",
+     "qAf": "Hoe groot moet 'n dierskuiling wees?",
+     "aAf": "Groot genoeg vir die dier om te staan, te draai en te lê."
+    }
+   ]
+  },
+  {
+   "lesson": "strengthening-materials",
+   "title": {
+    "en": "Strengthening materials",
+    "af": "Materiale versterk"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns8-01",
+     "q": "How can you make a flat sheet of paper stronger?",
+     "a": "Fold it: folded edges or a zigzag make it much stiffer.",
+     "qAf": "Hoe kan jy 'n plat vel papier sterker maak?",
+     "aAf": "Vou dit: opgevoude kante of 'n sigsag maak dit baie stywer."
+    },
+    {
+     "id": "g4ns8-02",
+     "q": "Where do you find zigzag folds that make a material strong?",
+     "a": "Inside a cardboard box.",
+     "qAf": "Waar kry jy sigsagvoue wat 'n materiaal sterk maak?",
+     "aAf": "Binne-in 'n kartondoos."
+    },
+    {
+     "id": "g4ns8-03",
+     "q": "Which three shapes of hollow pillar can you fold from paper?",
+     "a": "Circular, triangular and square.",
+     "qAf": "Watter drie vorms hol pilare kan jy van papier vou?",
+     "aAf": "Rond, driehoekig en vierkantig."
+    },
+    {
+     "id": "g4ns8-04",
+     "q": "How do you make a fair test of three paper pillars?",
+     "a": "Use the same paper for each, add books one at a time, and count how many each holds.",
+     "qAf": "Hoe maak jy 'n regverdige toets van drie papierpilare?",
+     "aAf": "Gebruik dieselfde papier vir elkeen, sit boeke een op 'n slag bo-op, en tel hoeveel elkeen dra."
+    },
+    {
+     "id": "g4ns8-05",
+     "q": "How can you show the results of the pillar test?",
+     "a": "In a bar graph, so you can compare them.",
+     "qAf": "Hoe kan jy die resultate van die pilaartoets wys?",
+     "aAf": "In 'n staafgrafiek, sodat jy hulle kan vergelyk."
+    },
+    {
+     "id": "g4ns8-06",
+     "q": "What is a strut?",
+     "a": "A long, thin, strong and light tube (like rolled paper) that we join to build frames.",
+     "qAf": "Wat is 'n stut?",
+     "aAf": "'n Lang, dun, sterk en ligte buis (soos gerolde papier) wat ons aanmekaarlas om rame te bou."
+    },
+    {
+     "id": "g4ns8-07",
+     "q": "How do you roll a paper strut?",
+     "a": "Roll the sheet tightly around a pencil from one corner, tape the end and slide the pencil out.",
+     "qAf": "Hoe rol jy 'n papierstut?",
+     "aAf": "Rol die vel styf om 'n potlood van een hoek af, plak die punt vas en trek die potlood uit."
+    },
+    {
+     "id": "g4ns8-08",
+     "q": "How can you make a paper strut stronger?",
+     "a": "Roll it tighter and use more layers.",
+     "qAf": "Hoe kan jy 'n papierstut sterker maak?",
+     "aAf": "Rol dit stywer en gebruik meer lae."
+    }
+   ]
+  },
+  {
+   "lesson": "frame-structures",
+   "title": {
+    "en": "Frame structures",
+    "af": "Raamstrukture"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns9-01",
+     "q": "Which shape keeps its shape when you push it: a square or a triangle?",
+     "a": "A triangle. A square frame wobbles and squashes flat.",
+     "qAf": "Watter vorm behou sy vorm as jy daarteen druk: 'n vierkant of 'n driehoek?",
+     "aAf": "'n Driehoek. 'n Vierkantige raam wiebel en druk plat."
+    },
+    {
+     "id": "g4ns9-02",
+     "q": "How can you make a square frame strong?",
+     "a": "Add a strut across it (a diagonal) to make two triangles.",
+     "qAf": "Hoe kan jy 'n vierkantige raam sterk maak?",
+     "aAf": "Sit 'n stut dwarsoor ('n hoeklyn) om twee driehoeke te maak."
+    },
+    {
+     "id": "g4ns9-03",
+     "q": "Name three frame structures full of triangles.",
+     "a": "Roof trusses, bridges, cranes, pylons (any three).",
+     "qAf": "Noem drie raamstrukture vol driehoeke.",
+     "aAf": "Dakkappe, brûe, hyskrane, kragmaste (enige drie)."
+    },
+    {
+     "id": "g4ns9-04",
+     "q": "How is our skeleton like a frame structure?",
+     "a": "Our leg and arm bones are strong struts.",
+     "qAf": "Hoe is ons geraamte soos 'n raamstruktuur?",
+     "aAf": "Ons been- en armbene is sterk stutte."
+    },
+    {
+     "id": "g4ns9-05",
+     "q": "What holds up the roof of a house?",
+     "a": "Roof trusses: triangles of wood.",
+     "qAf": "Wat hou die dak van 'n huis op?",
+     "aAf": "Dakkappe: driehoeke van hout."
+    },
+    {
+     "id": "g4ns9-06",
+     "q": "How is a Zulu uguqa built?",
+     "a": "Bent saplings tied into a dome and covered with grass thatch.",
+     "qAf": "Hoe word 'n Zulu-uguqa gebou?",
+     "aAf": "Geboë jong boompies word tot 'n koepel vasgebind en met grasdak bedek."
+    },
+    {
+     "id": "g4ns9-07",
+     "q": "What is a Nama matjieshuis?",
+     "a": "A dome of bent branches covered with reed mats; it can be packed up and moved.",
+     "qAf": "Wat is 'n Nama-matjieshuis?",
+     "aAf": "'n Koepel van geboë takke wat met riete matte bedek is; dit kan opgepak en verskuif word."
+    },
+    {
+     "id": "g4ns9-08",
+     "q": "What are the three steps of a design project?",
+     "a": "Design, make and evaluate.",
+     "qAf": "Wat is die drie stappe van 'n ontwerpprojek?",
+     "aAf": "Ontwerp, maak en evalueer."
+    }
+   ]
+  }
+ ]
+}

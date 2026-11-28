@@ -154,7 +154,7 @@
         ['A starter or a plenary', 'Five minutes of cards on the board, with the class answering out loud.'],
         ['Printed packs', 'Print a topic as cut-out cards for learners without devices.'],
         ['Written from the lessons', 'Cards follow the Science Sage and Math Magician lessons, so they match what you teach.']] },
-    'test-tome': { name: 'Test Tome', grade: 'Grade 8–12', steps: [
+    'test-tome': { name: 'Test Tome', grade: 'Grade 4, 8–12', steps: [
         ['Choose a test', 'Practice tests are set out like the exam, in several versions.'],
         ['Answer and say how sure you are', 'Mark Sure, Not sure or Guessing for each answer.'],
         ['Submit for your mark', 'See your mark straight away, with an explanation for every answer.']],

@@ -1,0 +1,375 @@
+{
+ "id": "gr4-ns-term1",
+ "rev": 1,
+ "title": "Grade 4 Natural Sciences & Technology: Term 1 Test",
+ "titleAf": "Graad 4 Natuurwetenskappe en Tegnologie: Kwartaal 1-toets",
+ "grade": 4,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "living": "Living and non-living things",
+  "parts": "Structure of plants and animals",
+  "needs": "What plants need",
+  "habitats": "Habitats",
+  "shelters": "Animal shelters"
+ },
+ "topicsAf": {
+  "living": "Lewende en nie-lewende dinge",
+  "parts": "Struktuur van plante en diere",
+  "needs": "Wat plante nodig het",
+  "habitats": "Habitatte",
+  "shelters": "Dierskuilings"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "living",
+     "q": "Which of these is a life process?",
+     "qAf": "Watter een hiervan is 'n lewensproses?",
+     "options": [
+      "Growing",
+      "Shining",
+      "Rolling",
+      "Melting"
+     ],
+     "optionsAf": [
+      "Groei",
+      "Skyn",
+      "Rol",
+      "Smelt"
+     ],
+     "answer": 0,
+     "explain": "The 7 life processes are move, breathe, sense, grow, reproduce, excrete and feed.",
+     "explainAf": "Die 7 lewensprosesse is beweging, asemhaling, sensitiwiteit, groei, voortplanting, uitskeiding en voeding."
+    },
+    {
+     "type": "mcq",
+     "topic": "living",
+     "skill": "application",
+     "q": "A car moves and uses fuel. Why is it NOT living?",
+     "qAf": "'n Motor beweeg en gebruik brandstof. Hoekom is dit NIE lewend nie?",
+     "options": [
+      "It cannot grow or reproduce",
+      "It is made of metal",
+      "It is too big",
+      "It has wheels"
+     ],
+     "optionsAf": [
+      "Dit kan nie groei of voortplant nie",
+      "Dit is van metaal gemaak",
+      "Dit is te groot",
+      "Dit het wiele"
+     ],
+     "answer": 0,
+     "explain": "Something is living only if it does all 7 life processes. A car cannot grow or reproduce.",
+     "explainAf": "Iets is net lewend as dit al 7 lewensprosesse uitvoer. 'n Motor kan nie groei of voortplant nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "living",
+     "q": "Which of these was once living and is now dead?",
+     "qAf": "Watter een hiervan was eens lewend en is nou dood?",
+     "options": [
+      "A dry leaf",
+      "A rock",
+      "A plastic cup",
+      "Fire"
+     ],
+     "optionsAf": [
+      "'n Droë blaar",
+      "'n Rots",
+      "'n Plastiekbeker",
+      "Vuur"
+     ],
+     "answer": 0,
+     "explain": "A dry leaf was part of a living plant. Rocks, plastic and fire were never alive.",
+     "explainAf": "'n Droë blaar was deel van 'n lewende plant. Rotse, plastiek en vuur was nooit lewend nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "parts",
+     "q": "Which part of a plant takes in water and holds the plant in the soil?",
+     "qAf": "Watter deel van 'n plant neem water op en hou die plant in die grond vas?",
+     "options": [
+      "The roots",
+      "The leaves",
+      "The flower",
+      "The fruit"
+     ],
+     "optionsAf": [
+      "Die wortels",
+      "Die blare",
+      "Die blom",
+      "Die vrug"
+     ],
+     "answer": 0,
+     "explain": "Roots take in water and anchor the plant.",
+     "explainAf": "Wortels neem water op en hou die plant vas."
+    },
+    {
+     "type": "mcq",
+     "topic": "parts",
+     "q": "Fur, feathers and scales are examples of an animal's …",
+     "qAf": "Pels, vere en skubbe is voorbeelde van 'n dier se …",
+     "options": [
+      "body covering",
+      "limbs",
+      "sense organs",
+      "food"
+     ],
+     "optionsAf": [
+      "liggaamsbedekking",
+      "ledemate",
+      "sintuie",
+      "kos"
+     ],
+     "answer": 0,
+     "explain": "Fur, feathers and scales cover and protect the body.",
+     "explainAf": "Pels, vere en skubbe bedek en beskerm die lyf."
+    },
+    {
+     "type": "mcq",
+     "topic": "needs",
+     "skill": "application",
+     "q": "A plant is tall, thin and pale yellow. What does it need most?",
+     "qAf": "'n Plant is lank, dun en bleekgeel. Wat het dit die nodigste?",
+     "options": [
+      "More light",
+      "More water",
+      "Less air",
+      "A bigger pot"
+     ],
+     "optionsAf": [
+      "Meer lig",
+      "Meer water",
+      "Minder lug",
+      "'n Groter pot"
+     ],
+     "answer": 0,
+     "explain": "Plants that grow in the dark become tall, thin and pale. They need light to make food.",
+     "explainAf": "Plante wat in die donker groei, word lank, dun en bleek. Hulle het lig nodig om kos te maak."
+    },
+    {
+     "type": "mcq",
+     "topic": "habitats",
+     "skill": "application",
+     "q": "Why can a hippo hide in a river and still breathe?",
+     "qAf": "Hoekom kan 'n seekoei in 'n rivier wegkruip en steeds asemhaal?",
+     "options": [
+      "Its eyes and nose are on top of its head",
+      "It has gills like a fish",
+      "It does not need air",
+      "It has very long legs"
+     ],
+     "optionsAf": [
+      "Sy oë en neus is bo-op sy kop",
+      "Dit het kieue soos 'n vis",
+      "Dit het nie lug nodig nie",
+      "Dit het baie lang bene"
+     ],
+     "answer": 0,
+     "explain": "A hippo's eyes and nose are on top of its head, so it can stay almost under water.",
+     "explainAf": "'n Seekoei se oë en neus is bo-op sy kop, sodat dit amper heeltemal onder die water kan bly."
+    },
+    {
+     "type": "mcq",
+     "topic": "shelters",
+     "q": "Which of these is a frame structure?",
+     "qAf": "Watter een hiervan is 'n raamstruktuur?",
+     "options": [
+      "A bird cage",
+      "An egg",
+      "A snail shell",
+      "A tortoise shell"
+     ],
+     "optionsAf": [
+      "'n Voëlhok",
+      "'n Eier",
+      "'n Slakdop",
+      "'n Skilpaddop"
+     ],
+     "answer": 0,
+     "explain": "A bird cage is made of bars joined together. An egg and shells are shell structures.",
+     "explainAf": "'n Voëlhok is van stawe gemaak wat aanmekaar vas is. 'n Eier en doppe is dopstrukture."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "living",
+     "q": "Germs are living things.",
+     "qAf": "Kieme is lewende dinge.",
+     "answer": true,
+     "explain": "Germs are living, but so small that we need a microscope to see them.",
+     "explainAf": "Kieme is lewend, maar so klein dat ons 'n mikroskoop nodig het om hulle te sien."
+    },
+    {
+     "type": "tf",
+     "topic": "needs",
+     "q": "Seeds need water and warmth to start growing.",
+     "qAf": "Sade het water en warmte nodig om te begin groei.",
+     "answer": true,
+     "explain": "Water and warmth make a seed germinate.",
+     "explainAf": "Water en warmte laat 'n saad ontkiem."
+    },
+    {
+     "type": "tf",
+     "topic": "needs",
+     "q": "In a fair test you change everything at the same time.",
+     "qAf": "In 'n regverdige toets verander jy alles op dieselfde tyd.",
+     "answer": false,
+     "explain": "In a fair test you change only one thing and keep everything else the same.",
+     "explainAf": "In 'n regverdige toets verander jy net een ding en hou jy alles anders dieselfde."
+    },
+    {
+     "type": "tf",
+     "topic": "habitats",
+     "q": "The sea has fresh water.",
+     "qAf": "Die see het vars water.",
+     "answer": false,
+     "explain": "The sea has salty water. Rivers have fresh water.",
+     "explainAf": "Die see het sout water. Riviere het vars water."
+    },
+    {
+     "type": "tf",
+     "topic": "shelters",
+     "q": "A dog kennel is a human-made shelter.",
+     "qAf": "'n Hondehok is 'n mensgemaakte skuiling.",
+     "answer": true,
+     "explain": "People build kennels. Bird nests and hollow trees are natural shelters.",
+     "explainAf": "Mense bou hondehokke. Voëlneste en hol bome is natuurlike skuilings."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry 'n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "habitats",
+     "skill": "application",
+     "q": "Match each animal to the habitat it is suited to.",
+     "qAf": "Pas elke dier by die habitat waarby dit pas.",
+     "pairs": [
+      [
+       "Giraffe",
+       "Grassland"
+      ],
+      [
+       "Hippo",
+       "River"
+      ],
+      [
+       "Cape fur seal",
+       "Sea"
+      ],
+      [
+       "Chameleon",
+       "Forest"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Kameelperd",
+       "Grasveld"
+      ],
+      [
+       "Seekoei",
+       "Rivier"
+      ],
+      [
+       "Kaapse pelsrob",
+       "See"
+      ],
+      [
+       "Verkleurmannetjie",
+       "Woud"
+      ]
+     ],
+     "explain": "The giraffe reaches high leaves on the grassland, the hippo hides in the river, the seal's thick fur keeps it warm in the sea, and the chameleon climbs in the trees of the forest.",
+     "explainAf": "Die kameelperd bereik hoë blare op die grasveld, die seekoei kruip in die rivier weg, die rob se dik pels hou dit warm in die see, en die verkleurmannetjie klim in die bome van die woud."
+    },
+    {
+     "type": "order",
+     "topic": "needs",
+     "q": "Put the steps for growing a new plant from a cutting in order.",
+     "qAf": "Sit die stappe om 'n nuwe plant uit 'n steggie te kweek in volgorde.",
+     "steps": [
+      "Cut a piece of stem with a few leaves",
+      "Stand it in a jar of water",
+      "New roots grow from the stem",
+      "New leaves grow"
+     ],
+     "stepsAf": [
+      "Sny 'n stukkie stam met 'n paar blare af",
+      "Sit dit in 'n fles water",
+      "Nuwe wortels groei uit die stam",
+      "Nuwe blare groei"
+     ],
+     "explain": "A cutting first grows new roots, then new leaves.",
+     "explainAf": "'n Steggie kry eers nuwe wortels, dan nuwe blare."
+    },
+    {
+     "type": "pairs",
+     "topic": "parts",
+     "q": "Find the pairs: each plant part and its job.",
+     "qAf": "Vind die pare: elke plantdeel en sy werk.",
+     "pairs": [
+      [
+       "Leaves",
+       "Make food using sunlight"
+      ],
+      [
+       "Stem",
+       "Holds the plant up"
+      ],
+      [
+       "Flower",
+       "Makes the seeds"
+      ],
+      [
+       "Fruit",
+       "Protects the seeds"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Blare",
+       "Maak kos met sonlig"
+      ],
+      [
+       "Stam",
+       "Hou die plant regop"
+      ],
+      [
+       "Blom",
+       "Maak die sade"
+      ],
+      [
+       "Vrug",
+       "Beskerm die sade"
+      ]
+     ],
+     "explain": "Each part of a plant has its own job.",
+     "explainAf": "Elke deel van 'n plant het sy eie werk."
+    }
+   ]
+  }
+ ]
+}

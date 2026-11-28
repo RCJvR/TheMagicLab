@@ -1,0 +1,322 @@
+{
+ "id": "science-sage-gr4-life",
+ "decks": [
+  {
+   "lesson": "living-non-living",
+   "title": {
+    "en": "Living and non-living things",
+    "af": "Lewende en nie-lewende dinge"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns1-01",
+     "q": "What are the 7 life processes? (MRS GREN)",
+     "a": "Move, Respire (breathe), Sense, Grow, Reproduce, Excrete, Nutrition (feed).",
+     "qAf": "Wat is die 7 lewensprosesse?",
+     "aAf": "Beweging, asemhaling, sensitiwiteit, groei, voortplanting, uitskeiding en voeding."
+    },
+    {
+     "id": "g4ns1-02",
+     "q": "When is something living?",
+     "a": "Only when it does all 7 life processes.",
+     "qAf": "Wanneer is iets lewend?",
+     "aAf": "Net as dit al 7 lewensprosesse uitvoer."
+    },
+    {
+     "id": "g4ns1-03",
+     "q": "Is a car living? Why?",
+     "a": "No. It moves and uses fuel, but it cannot grow or reproduce.",
+     "qAf": "Is 'n motor lewend? Hoekom?",
+     "aAf": "Nee. Dit beweeg en gebruik brandstof, maar dit kan nie groei of voortplant nie."
+    },
+    {
+     "id": "g4ns1-04",
+     "q": "What does \"excrete\" mean?",
+     "a": "Get rid of waste.",
+     "qAf": "Wat beteken \"uitskeiding\"?",
+     "aAf": "Om van afval ontslae te raak."
+    },
+    {
+     "id": "g4ns1-05",
+     "q": "What does \"reproduce\" mean?",
+     "a": "Make babies or seeds.",
+     "qAf": "Wat beteken \"voortplanting\"?",
+     "aAf": "Om kleintjies te kry of sade te maak."
+    },
+    {
+     "id": "g4ns1-06",
+     "q": "What are the 3 groups everything fits into?",
+     "a": "Living; never alive; once living, now dead.",
+     "qAf": "In watter 3 groepe pas alles?",
+     "aAf": "Lewend; nooit lewend nie; eens lewend, nou dood."
+    },
+    {
+     "id": "g4ns1-07",
+     "q": "Give two examples of things that were never alive.",
+     "a": "Rocks, rivers, fire, plastic (any two).",
+     "qAf": "Gee twee voorbeelde van dinge wat nooit lewend was nie.",
+     "aAf": "Rotse, riviere, vuur, plastiek (enige twee)."
+    },
+    {
+     "id": "g4ns1-08",
+     "q": "Give two examples of things that were once living and are now dead.",
+     "a": "Dead wood, dry leaves, feathers, bones (any two).",
+     "qAf": "Gee twee voorbeelde van dinge wat eens lewend was en nou dood is.",
+     "aAf": "Dooie hout, droë blare, vere, bene (enige twee)."
+    },
+    {
+     "id": "g4ns1-09",
+     "q": "Are germs and bread mould living?",
+     "a": "Yes. Germs are so small that we need a microscope to see them.",
+     "qAf": "Is kieme en broodskimmel lewend?",
+     "aAf": "Ja. Kieme is so klein dat ons 'n mikroskoop nodig het om hulle te sien."
+    },
+    {
+     "id": "g4ns1-10",
+     "q": "A dry bean seed looks dead. What makes it start growing (germinate)?",
+     "a": "Water and warmth.",
+     "qAf": "'n Droë boontjiesaad lyk dood. Wat laat dit begin groei (ontkiem)?",
+     "aAf": "Water en warmte."
+    }
+   ]
+  },
+  {
+   "lesson": "plant-animal-parts",
+   "title": {
+    "en": "Structure of plants and animals",
+    "af": "Struktuur van plante en diere"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns2-01",
+     "q": "What are the main parts of a plant?",
+     "a": "Roots, stem, leaves, flowers, and fruit with seeds.",
+     "qAf": "Wat is die hoofdele van 'n plant?",
+     "aAf": "Wortels, 'n stam, blare, blomme, en vrugte met sade."
+    },
+    {
+     "id": "g4ns2-02",
+     "q": "What do roots do?",
+     "a": "Take in water and hold the plant in the soil.",
+     "qAf": "Wat doen wortels?",
+     "aAf": "Neem water op en hou die plant in die grond vas."
+    },
+    {
+     "id": "g4ns2-03",
+     "q": "What does the stem do?",
+     "a": "Holds the plant up and carries water.",
+     "qAf": "Wat doen die stam?",
+     "aAf": "Hou die plant regop en vervoer water."
+    },
+    {
+     "id": "g4ns2-04",
+     "q": "What do leaves do?",
+     "a": "Make food using sunlight.",
+     "qAf": "Wat doen blare?",
+     "aAf": "Maak kos met sonlig."
+    },
+    {
+     "id": "g4ns2-05",
+     "q": "What do the flower and the fruit do?",
+     "a": "The flower makes the seeds; the fruit holds and protects the seeds.",
+     "qAf": "Wat doen die blom en die vrug?",
+     "aAf": "Die blom maak die sade; die vrug hou en beskerm die sade."
+    },
+    {
+     "id": "g4ns2-06",
+     "q": "Which part of the plant is a carrot?",
+     "a": "The root.",
+     "qAf": "Watter deel van die plant is 'n wortel (groente)?",
+     "aAf": "Die wortel."
+    },
+    {
+     "id": "g4ns2-07",
+     "q": "How can plants of different kinds look different?",
+     "a": "Their parts have a different size, shape and colour.",
+     "qAf": "Hoe kan plante van verskillende soorte verskillend lyk?",
+     "aAf": "Hulle dele het 'n ander grootte, vorm en kleur."
+    },
+    {
+     "id": "g4ns2-08",
+     "q": "What are the main parts of an animal?",
+     "a": "Head, body, limbs, a tail and sense organs.",
+     "qAf": "Wat is die hoofdele van 'n dier?",
+     "aAf": "'n Kop, lyf, ledemate, 'n stert en sintuie."
+    },
+    {
+     "id": "g4ns2-09",
+     "q": "What are limbs? Give examples.",
+     "a": "Body parts that help an animal move: legs, wings or fins.",
+     "qAf": "Wat is ledemate? Gee voorbeelde.",
+     "aAf": "Liggaamsdele wat 'n dier help beweeg: bene, vlerke of vinne."
+    },
+    {
+     "id": "g4ns2-10",
+     "q": "Name three kinds of body covering.",
+     "a": "Fur, feathers and scales.",
+     "qAf": "Noem drie soorte liggaamsbedekking.",
+     "aAf": "Pels, vere en skubbe."
+    }
+   ]
+  },
+  {
+   "lesson": "what-plants-need",
+   "title": {
+    "en": "What plants need to grow",
+    "af": "Wat plante nodig het om te groei"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns3-01",
+     "q": "What do plants need to grow?",
+     "a": "Light, water and air.",
+     "qAf": "Wat het plante nodig om te groei?",
+     "aAf": "Lig, water en lug."
+    },
+    {
+     "id": "g4ns3-02",
+     "q": "What do seeds need to germinate (start growing)?",
+     "a": "Water and warmth.",
+     "qAf": "Wat het sade nodig om te ontkiem (te begin groei)?",
+     "aAf": "Water en warmte."
+    },
+    {
+     "id": "g4ns3-03",
+     "q": "A plant is droopy and its soil is dry. What does it need?",
+     "a": "Water.",
+     "qAf": "'n Plant hang slap en sy grond is droog. Wat het dit nodig?",
+     "aAf": "Water."
+    },
+    {
+     "id": "g4ns3-04",
+     "q": "A plant is tall, thin and pale yellow. What does it need?",
+     "a": "Light.",
+     "qAf": "'n Plant is lank, dun en bleekgeel. Wat het dit nodig?",
+     "aAf": "Lig."
+    },
+    {
+     "id": "g4ns3-05",
+     "q": "A plant has yellow leaves and soggy soil. What is wrong?",
+     "a": "It gets far too much water.",
+     "qAf": "'n Plant het geel blare en papnat grond. Wat is fout?",
+     "aAf": "Dit kry heeltemal te veel water."
+    },
+    {
+     "id": "g4ns3-06",
+     "q": "How do we measure how a plant grows?",
+     "a": "Measure the height of the stem in cm with a ruler and count the leaves every few days.",
+     "qAf": "Hoe meet ons hoe 'n plant groei?",
+     "aAf": "Meet die hoogte van die stam in cm met 'n liniaal en tel die blare elke paar dae."
+    },
+    {
+     "id": "g4ns3-07",
+     "q": "What is a fair test?",
+     "a": "A test where you change only one thing (like light or water) and keep everything else the same.",
+     "qAf": "Wat is 'n regverdige toets?",
+     "aAf": "'n Toets waar jy net een ding verander (soos lig of water) en alles anders dieselfde hou."
+    },
+    {
+     "id": "g4ns3-08",
+     "q": "What is a cutting?",
+     "a": "A piece of stem cut from a plant that can grow into a new plant.",
+     "qAf": "Wat is 'n steggie?",
+     "aAf": "'n Stukkie stam wat van 'n plant afgesny is en tot 'n nuwe plant kan groei."
+    },
+    {
+     "id": "g4ns3-09",
+     "q": "What grows first on a cutting standing in water?",
+     "a": "New roots, then new leaves.",
+     "qAf": "Wat groei eerste aan 'n steggie wat in water staan?",
+     "aAf": "Nuwe wortels, dan nuwe blare."
+    },
+    {
+     "id": "g4ns3-10",
+     "q": "Name two ways to grow new plants.",
+     "a": "From seeds and from cuttings.",
+     "qAf": "Noem twee maniere om nuwe plante te kweek.",
+     "aAf": "Uit sade en uit steggies."
+    }
+   ]
+  },
+  {
+   "lesson": "habitats",
+   "title": {
+    "en": "Habitats of animals",
+    "af": "Habitatte van diere"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g4ns4-01",
+     "q": "What is a habitat?",
+     "a": "The place where a plant or animal lives.",
+     "qAf": "Wat is 'n habitat?",
+     "aAf": "Die plek waar 'n plant of dier woon."
+    },
+    {
+     "id": "g4ns4-02",
+     "q": "What five things does an animal need from its habitat?",
+     "a": "Food, water, shelter, a safe place to have babies, and safety from danger.",
+     "qAf": "Watter vyf dinge het 'n dier van sy habitat nodig?",
+     "aAf": "Kos, water, skuiling, 'n veilige plek vir kleintjies, en veiligheid teen gevaar."
+    },
+    {
+     "id": "g4ns4-03",
+     "q": "Name four kinds of habitats.",
+     "a": "Grassland, forest, river and sea.",
+     "qAf": "Noem vier soorte habitatte.",
+     "aAf": "Grasveld, woud, rivier en see."
+    },
+    {
+     "id": "g4ns4-04",
+     "q": "Which habitat has salty water?",
+     "a": "The sea. Rivers have fresh water.",
+     "qAf": "Watter habitat het sout water?",
+     "aAf": "Die see. Riviere het vars water."
+    },
+    {
+     "id": "g4ns4-05",
+     "q": "How is a giraffe suited to the grassland?",
+     "a": "Its long neck reaches leaves high up in thorn trees.",
+     "qAf": "Hoe pas 'n kameelperd by die grasveld?",
+     "aAf": "Sy lang nek bereik blare hoog in die doringbome."
+    },
+    {
+     "id": "g4ns4-06",
+     "q": "How is a hippo suited to the river?",
+     "a": "Its eyes and nose are on top of its head, so it can hide in water and still see and breathe.",
+     "qAf": "Hoe pas 'n seekoei by die rivier?",
+     "aAf": "Sy oë en neus is bo-op sy kop, sodat dit in die water kan wegkruip en steeds kan sien en asemhaal."
+    },
+    {
+     "id": "g4ns4-07",
+     "q": "How is a Cape fur seal suited to the sea?",
+     "a": "Thick fur and fat keep it warm in the cold sea.",
+     "qAf": "Hoe pas 'n Kaapse pelsrob by die see?",
+     "aAf": "Dik pels en vet hou dit warm in die koue see."
+    },
+    {
+     "id": "g4ns4-08",
+     "q": "Where does a zebra live, and why?",
+     "a": "On the grassland: it eats grass.",
+     "qAf": "Waar woon 'n sebra, en hoekom?",
+     "aAf": "Op die grasveld: dit eet gras."
+    },
+    {
+     "id": "g4ns4-09",
+     "q": "What does a forest look like?",
+     "a": "Lots of tall trees growing close together.",
+     "qAf": "Hoe lyk 'n woud?",
+     "aAf": "Baie hoë bome wat dig bymekaar groei."
+    }
+   ]
+  }
+ ]
+}

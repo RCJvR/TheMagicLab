@@ -1,0 +1,372 @@
+{
+ "id": "gr4-ns-term2",
+ "rev": 1,
+ "title": "Grade 4 Natural Sciences & Technology: Term 2 Test",
+ "titleAf": "Graad 4 Natuurwetenskappe en Tegnologie: Kwartaal 2-toets",
+ "grade": 4,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "states": "Materials around us",
+  "solids": "Solid materials",
+  "strengthen": "Strengthening materials",
+  "frames": "Frame structures"
+ },
+ "topicsAf": {
+  "states": "Materiale rondom ons",
+  "solids": "Vaste materiale",
+  "strengthen": "Materiale versterk",
+  "frames": "Raamstrukture"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "states",
+     "q": "Which material is a liquid?",
+     "qAf": "Watter materiaal is 'n vloeistof?",
+     "options": [
+      "Cooking oil",
+      "Wood",
+      "Stone",
+      "Air"
+     ],
+     "optionsAf": [
+      "Kookolie",
+      "Hout",
+      "Klip",
+      "Lug"
+     ],
+     "answer": 0,
+     "explain": "Cooking oil flows and takes the shape of its container.",
+     "explainAf": "Kookolie vloei en neem die vorm van sy houer aan."
+    },
+    {
+     "type": "mcq",
+     "topic": "states",
+     "q": "Ice changes into water in the sun. What is this change called?",
+     "qAf": "Ys verander in die son in water. Wat noem ons hierdie verandering?",
+     "options": [
+      "Melting",
+      "Freezing",
+      "Condensing",
+      "Evaporating"
+     ],
+     "optionsAf": [
+      "Smelt",
+      "Vries",
+      "Kondenseer",
+      "Verdamp"
+     ],
+     "answer": 0,
+     "explain": "A solid turning into a liquid when it is heated is melting.",
+     "explainAf": "'n Vaste stof wat in 'n vloeistof verander as dit verhit word, is smelt."
+    },
+    {
+     "type": "mcq",
+     "topic": "states",
+     "skill": "application",
+     "q": "Drops of water form on the outside of a cold glass. Which change makes them?",
+     "qAf": "Waterdruppels vorm aan die buitekant van 'n koue glas. Watter verandering maak hulle?",
+     "options": [
+      "Condensing",
+      "Melting",
+      "Freezing",
+      "Evaporating"
+     ],
+     "optionsAf": [
+      "Kondenseer",
+      "Smelt",
+      "Vries",
+      "Verdamp"
+     ],
+     "answer": 0,
+     "explain": "Water vapour in the air cools on the cold glass and condenses into liquid drops.",
+     "explainAf": "Waterdamp in die lug koel af op die koue glas en kondenseer tot vloeistofdruppels."
+    },
+    {
+     "type": "mcq",
+     "topic": "states",
+     "q": "In the water cycle, what forms when water vapour cools high up in the sky?",
+     "qAf": "Wat vorm in die watersiklus as waterdamp hoog in die lug afkoel?",
+     "options": [
+      "Clouds",
+      "Rivers",
+      "Ice caps",
+      "Soil"
+     ],
+     "optionsAf": [
+      "Wolke",
+      "Riviere",
+      "Yskappe",
+      "Grond"
+     ],
+     "answer": 0,
+     "explain": "High up it is cold, so the vapour condenses into tiny drops: a cloud.",
+     "explainAf": "Hoog bo is dit koud, so die damp kondenseer tot klein druppeltjies: 'n wolk."
+    },
+    {
+     "type": "mcq",
+     "topic": "solids",
+     "q": "Which raw material is melted to make glass?",
+     "qAf": "Watter rou materiaal word gesmelt om glas te maak?",
+     "options": [
+      "Sand",
+      "Clay",
+      "Wool",
+      "Wood"
+     ],
+     "optionsAf": [
+      "Sand",
+      "Klei",
+      "Wol",
+      "Hout"
+     ],
+     "answer": 0,
+     "explain": "Glass is made by melting sand.",
+     "explainAf": "Glas word gemaak deur sand te smelt."
+    },
+    {
+     "type": "mcq",
+     "topic": "solids",
+     "skill": "application",
+     "q": "Which property makes a material good for a raincoat?",
+     "qAf": "Watter eienskap maak 'n materiaal goed vir 'n reënjas?",
+     "options": [
+      "Waterproof",
+      "Absorbent",
+      "Heavy",
+      "Hard"
+     ],
+     "optionsAf": [
+      "Waterdig",
+      "Absorberend",
+      "Swaar",
+      "Hard"
+     ],
+     "answer": 0,
+     "explain": "A raincoat must keep the rain out, so water must run off it.",
+     "explainAf": "'n Reënjas moet die reën uithou, so water moet daarvan afloop."
+    },
+    {
+     "type": "mcq",
+     "topic": "strengthen",
+     "skill": "application",
+     "q": "How can you make a sheet of paper strong enough to hold more coins as a bridge?",
+     "qAf": "Hoe kan jy 'n vel papier sterk genoeg maak om as 'n brug meer muntstukke te dra?",
+     "options": [
+      "Fold it into a zigzag",
+      "Make it wet",
+      "Cut it in half",
+      "Crumple it into a ball"
+     ],
+     "optionsAf": [
+      "Vou dit in 'n sigsag",
+      "Maak dit nat",
+      "Sny dit middeldeur",
+      "Frommel dit in 'n bal"
+     ],
+     "answer": 0,
+     "explain": "Folds, especially many zigzag folds, make paper much stiffer and stronger.",
+     "explainAf": "Voue, veral baie sigsagvoue, maak papier baie stywer en sterker."
+    },
+    {
+     "type": "mcq",
+     "topic": "frames",
+     "q": "Why do we add a strut across a square frame?",
+     "qAf": "Hoekom sit ons 'n stut dwarsoor 'n vierkantige raam?",
+     "options": [
+      "It makes two triangles, which keep their shape",
+      "It makes the frame lighter",
+      "It makes the frame wobble",
+      "It makes it look pretty"
+     ],
+     "optionsAf": [
+      "Dit maak twee driehoeke, wat hulle vorm behou",
+      "Dit maak die raam ligter",
+      "Dit laat die raam wiebel",
+      "Dit laat dit mooi lyk"
+     ],
+     "answer": 0,
+     "explain": "A square wobbles, but a triangle keeps its shape. One strut turns a square into two triangles.",
+     "explainAf": "'n Vierkant wiebel, maar 'n driehoek behou sy vorm. Een stut maak van 'n vierkant twee driehoeke."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "states",
+     "q": "A gas keeps its shape.",
+     "qAf": "'n Gas behou sy vorm.",
+     "answer": false,
+     "explain": "A gas spreads out and has no shape. A solid keeps its shape.",
+     "explainAf": "'n Gas versprei en het geen vorm nie. 'n Vaste stof behou sy vorm."
+    },
+    {
+     "type": "tf",
+     "topic": "solids",
+     "q": "Paper is made from plant fibres, mostly from wood.",
+     "qAf": "Papier word van plantvesels gemaak, meestal van hout.",
+     "answer": true,
+     "explain": "Wood chips are mashed with water into pulp, which is pressed and dried into paper.",
+     "explainAf": "Houtspaanders word met water tot pulp fyngedruk, wat tot papier gepers en gedroog word."
+    },
+    {
+     "type": "tf",
+     "topic": "solids",
+     "q": "Recycling old paper saves trees.",
+     "qAf": "Om ou papier te herwin, spaar bome.",
+     "answer": true,
+     "explain": "Old paper can be made into new paper, so fewer trees are cut down.",
+     "explainAf": "Ou papier kan nuwe papier word, so minder bome word afgekap."
+    },
+    {
+     "type": "tf",
+     "topic": "strengthen",
+     "q": "A tightly rolled paper strut with more layers is weaker than a loose one.",
+     "qAf": "'n Styf gerolde papierstut met meer lae is swakker as 'n los een.",
+     "answer": false,
+     "explain": "Tighter rolls and more layers make a stronger strut.",
+     "explainAf": "Stywer rolle en meer lae maak 'n sterker stut."
+    },
+    {
+     "type": "tf",
+     "topic": "frames",
+     "q": "Our leg and arm bones work like strong struts.",
+     "qAf": "Ons been- en armbene werk soos sterk stutte.",
+     "answer": true,
+     "explain": "Our skeleton is a frame: the limb bones are struts.",
+     "explainAf": "Ons geraamte is 'n raam: die ledemaatbene is stutte."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry 'n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "states",
+     "q": "Match each change of state to what happens.",
+     "qAf": "Pas elke toestandsverandering by wat gebeur.",
+     "pairs": [
+      [
+       "Melting",
+       "Solid to liquid"
+      ],
+      [
+       "Freezing",
+       "Liquid to solid"
+      ],
+      [
+       "Evaporating",
+       "Liquid to gas"
+      ],
+      [
+       "Condensing",
+       "Gas to liquid"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Smelt",
+       "Vaste stof na vloeistof"
+      ],
+      [
+       "Vries",
+       "Vloeistof na vaste stof"
+      ],
+      [
+       "Verdamp",
+       "Vloeistof na gas"
+      ],
+      [
+       "Kondenseer",
+       "Gas na vloeistof"
+      ]
+     ],
+     "explain": "Heating melts and evaporates; cooling condenses and freezes.",
+     "explainAf": "Verhitting smelt en verdamp; afkoeling kondenseer en vries."
+    },
+    {
+     "type": "order",
+     "topic": "solids",
+     "q": "Put the steps for making paper in order.",
+     "qAf": "Sit die stappe om papier te maak in volgorde.",
+     "steps": [
+      "Cut logs into tiny wood chips",
+      "Mash the chips with water into pulp",
+      "Spread the pulp in thin layers",
+      "Press and dry the layers"
+     ],
+     "stepsAf": [
+      "Sny stompe in klein houtspaanders",
+      "Druk die spaanders met water fyn tot pulp",
+      "Sprei die pulp in dun lae uit",
+      "Pers en droog die lae"
+     ],
+     "explain": "Trees → wood chips → pulp → thin layers → pressed and dried paper.",
+     "explainAf": "Bome → houtspaanders → pulp → dun lae → gepers en gedroog tot papier."
+    },
+    {
+     "type": "pairs",
+     "topic": "solids",
+     "q": "Find the pairs: each raw material and the manufactured material made from it.",
+     "qAf": "Vind die pare: elke rou materiaal en die vervaardigde materiaal wat daarvan gemaak word.",
+     "pairs": [
+      [
+       "Sand",
+       "Glass"
+      ],
+      [
+       "Clay",
+       "Ceramic mug"
+      ],
+      [
+       "Coal and oil",
+       "Plastic"
+      ],
+      [
+       "Wool",
+       "Fabric"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Sand",
+       "Glas"
+      ],
+      [
+       "Klei",
+       "Keramiekbeker"
+      ],
+      [
+       "Steenkool en olie",
+       "Plastiek"
+      ],
+      [
+       "Wol",
+       "Materiaal"
+      ]
+     ],
+     "explain": "People change raw materials from nature into manufactured materials.",
+     "explainAf": "Mense verander rou materiale uit die natuur in vervaardigde materiale."
+    }
+   ]
+  }
+ ]
+}

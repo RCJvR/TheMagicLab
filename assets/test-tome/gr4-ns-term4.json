@@ -1,0 +1,371 @@
+{
+ "id": "gr4-ns-term4",
+ "rev": 1,
+ "title": "Grade 4 Natural Sciences & Technology: Term 4 Test",
+ "titleAf": "Graad 4 Natuurwetenskappe en Tegnologie: Kwartaal 4-toets",
+ "grade": 4,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "earth": "Planet Earth",
+  "sun": "The Sun and the Earth",
+  "moon": "The Moon",
+  "rockets": "Rocket systems"
+ },
+ "topicsAf": {
+  "earth": "Planeet Aarde",
+  "sun": "Die Son en die Aarde",
+  "moon": "Die Maan",
+  "rockets": "Vuurpylstelsels"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "earth",
+     "q": "What shape is the Earth?",
+     "qAf": "Watter vorm het die Aarde?",
+     "options": [
+      "A sphere",
+      "A flat circle",
+      "A cube",
+      "A triangle"
+     ],
+     "optionsAf": [
+      "'n Sfeer",
+      "'n Plat sirkel",
+      "'n Kubus",
+      "'n Driehoek"
+     ],
+     "answer": 0,
+     "explain": "The Earth is round like a ball: a sphere.",
+     "explainAf": "Die Aarde is rond soos 'n bal: 'n sfeer."
+    },
+    {
+     "type": "mcq",
+     "topic": "earth",
+     "q": "About how much of the Earth's surface is covered with water?",
+     "qAf": "Omtrent hoeveel van die Aarde se oppervlak is met water bedek?",
+     "options": [
+      "About 7 parts out of 10",
+      "About 1 part out of 10",
+      "About half",
+      "All of it"
+     ],
+     "optionsAf": [
+      "Omtrent 7 dele uit 10",
+      "Omtrent 1 deel uit 10",
+      "Omtrent die helfte",
+      "Alles"
+     ],
+     "answer": 0,
+     "explain": "About 70% of the surface is water and about 30% is land.",
+     "explainAf": "Omtrent 70% van die oppervlak is water en omtrent 30% is land."
+    },
+    {
+     "type": "mcq",
+     "topic": "earth",
+     "q": "Madagascar is land with water all around it. What is it?",
+     "qAf": "Madagaskar is land met water rondom. Wat is dit?",
+     "options": [
+      "An island",
+      "A lake",
+      "A continent",
+      "An ocean"
+     ],
+     "optionsAf": [
+      "'n Eiland",
+      "'n Meer",
+      "'n Kontinent",
+      "'n Oseaan"
+     ],
+     "answer": 0,
+     "explain": "An island is land with water all around it. A lake is water with land all around it.",
+     "explainAf": "'n Eiland is land met water rondom. 'n Meer is water met land rondom."
+    },
+    {
+     "type": "mcq",
+     "topic": "sun",
+     "q": "What is the Sun?",
+     "qAf": "Wat is die Son?",
+     "options": [
+      "A star",
+      "A planet",
+      "A moon",
+      "A rock"
+     ],
+     "optionsAf": [
+      "'n Ster",
+      "'n Planeet",
+      "'n Maan",
+      "'n Rots"
+     ],
+     "answer": 0,
+     "explain": "The Sun is a star: a giant ball of hot, glowing gas.",
+     "explainAf": "Die Son is 'n ster: 'n reuse bal van warm, gloeiende gas."
+    },
+    {
+     "type": "mcq",
+     "topic": "sun",
+     "q": "How long does the Earth take to orbit the Sun once?",
+     "qAf": "Hoe lank neem die Aarde om een keer om die Son te wentel?",
+     "options": [
+      "About 365 days",
+      "One day",
+      "About 29½ days",
+      "One week"
+     ],
+     "optionsAf": [
+      "Omtrent 365 dae",
+      "Een dag",
+      "Omtrent 29½ dae",
+      "Een week"
+     ],
+     "answer": 0,
+     "explain": "One trip around the Sun takes about 365 days: one year.",
+     "explainAf": "Een rondte om die Son neem omtrent 365 dae: een jaar."
+    },
+    {
+     "type": "mcq",
+     "topic": "sun",
+     "skill": "application",
+     "q": "What would happen to the Earth if it were much closer to the Sun?",
+     "qAf": "Wat sou met die Aarde gebeur as dit baie nader aan die Son was?",
+     "options": [
+      "It would be too hot for life",
+      "It would be too cold for life",
+      "Nothing would change",
+      "It would have more water"
+     ],
+     "optionsAf": [
+      "Dit sou te warm wees vir lewe",
+      "Dit sou te koud wees vir lewe",
+      "Niks sou verander nie",
+      "Dit sou meer water hê"
+     ],
+     "answer": 0,
+     "explain": "The Earth is just the right distance from the Sun. Closer would be too hot; further would be too cold.",
+     "explainAf": "Die Aarde is net die regte afstand van die Son. Nader sou te warm wees; verder sou te koud wees."
+    },
+    {
+     "type": "mcq",
+     "topic": "moon",
+     "q": "Why does the Moon shine at night?",
+     "qAf": "Hoekom skyn die Maan snags?",
+     "options": [
+      "The Sun's light shines on it",
+      "It makes its own light",
+      "It is on fire",
+      "It reflects light from the Earth's cities"
+     ],
+     "optionsAf": [
+      "Die Son se lig skyn daarop",
+      "Dit maak sy eie lig",
+      "Dit brand",
+      "Dit weerkaats lig van die Aarde se stede"
+     ],
+     "answer": 0,
+     "explain": "The Moon does not make its own light. We see the part that sunlight shines on.",
+     "explainAf": "Die Maan maak nie sy eie lig nie. Ons sien die deel waarop sonlig skyn."
+    },
+    {
+     "type": "mcq",
+     "topic": "rockets",
+     "skill": "application",
+     "q": "Why does a rocket go up?",
+     "qAf": "Hoekom gaan 'n vuurpyl op?",
+     "options": [
+      "It pushes hot gases out of its back end, downwards",
+      "It is lighter than air",
+      "Its wings lift it",
+      "The Moon pulls it up"
+     ],
+     "optionsAf": [
+      "Dit stoot warm gasse by sy agterkant uit, afwaarts",
+      "Dit is ligter as lug",
+      "Sy vlerke lig dit op",
+      "Die Maan trek dit op"
+     ],
+     "answer": 0,
+     "explain": "The gases go down, so the rocket goes up, just like a balloon letting out air.",
+     "explainAf": "Die gasse gaan af, so die vuurpyl gaan op, net soos 'n ballon wat lug uitlaat."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "earth",
+     "q": "There are 7 continents on the Earth.",
+     "qAf": "Daar is 7 kontinente op die Aarde.",
+     "answer": true,
+     "explain": "Africa, Europe, Asia, North America, South America, Australia and Antarctica.",
+     "explainAf": "Afrika, Europa, Asië, Noord-Amerika, Suid-Amerika, Australië en Antarktika."
+    },
+    {
+     "type": "tf",
+     "topic": "sun",
+     "q": "It is safe to look straight at the Sun for a few minutes.",
+     "qAf": "Dit is veilig om 'n paar minute lank reguit na die Son te kyk.",
+     "answer": false,
+     "explain": "Never look straight at the Sun. It can damage your eyes.",
+     "explainAf": "Moet nooit reguit na die Son kyk nie. Dit kan jou oë beskadig."
+    },
+    {
+     "type": "tf",
+     "topic": "moon",
+     "q": "There is no air and no water on the Moon.",
+     "qAf": "Daar is geen lug en geen water op die Maan nie.",
+     "answer": true,
+     "explain": "Nothing can live on the Moon; astronauts must take air with them.",
+     "explainAf": "Niks kan op die Maan lewe nie; ruimtevaarders moet lug saamneem."
+    },
+    {
+     "type": "tf",
+     "topic": "moon",
+     "q": "The Moon is bigger than the Earth.",
+     "qAf": "Die Maan is groter as die Aarde.",
+     "answer": false,
+     "explain": "The Moon is smaller: about 4 Moons fit side by side across the Earth.",
+     "explainAf": "Die Maan is kleiner: omtrent 4 Mane pas langs mekaar oor die Aarde."
+    },
+    {
+     "type": "tf",
+     "topic": "rockets",
+     "q": "The input of a rocket system is fuel.",
+     "qAf": "Die inset van 'n vuurpylstelsel is brandstof.",
+     "answer": true,
+     "explain": "Input: fuel. Process: the fuel burns. Output: the rocket moves.",
+     "explainAf": "Inset: brandstof. Proses: die brandstof brand. Uitset: die vuurpyl beweeg."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry 'n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "moon",
+     "q": "Match each phase of the Moon to what we see.",
+     "qAf": "Pas elke fase van die Maan by wat ons sien.",
+     "pairs": [
+      [
+       "New moon",
+       "We cannot see the Moon"
+      ],
+      [
+       "Crescent",
+       "A thin curve of light"
+      ],
+      [
+       "Quarter",
+       "Half of the round face is lit"
+      ],
+      [
+       "Full moon",
+       "The whole round face is lit"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Nuwemaan",
+       "Ons kan die Maan nie sien nie"
+      ],
+      [
+       "Sekelmaan",
+       "'n Dun boog lig"
+      ],
+      [
+       "Kwartier",
+       "Die helfte van die ronde gesig is verlig"
+      ],
+      [
+       "Volmaan",
+       "Die hele ronde gesig is verlig"
+      ]
+     ],
+     "explain": "The phases repeat every 29½ days, about a month.",
+     "explainAf": "Die fases herhaal elke 29½ dae, omtrent 'n maand."
+    },
+    {
+     "type": "order",
+     "topic": "rockets",
+     "q": "Put these space events in order, from the earliest.",
+     "qAf": "Sit hierdie ruimtegebeure in volgorde, van die vroegste af.",
+     "steps": [
+      "Sputnik 1, the first satellite (1957)",
+      "Yuri Gagarin, the first person in space (1961)",
+      "Neil Armstrong and Buzz Aldrin walk on the Moon (1969)",
+      "Mark Shuttleworth, the first South African in space (2002)"
+     ],
+     "stepsAf": [
+      "Spoetnik 1, die eerste satelliet (1957)",
+      "Joeri Gagarin, die eerste mens in die ruimte (1961)",
+      "Neil Armstrong en Buzz Aldrin loop op die Maan (1969)",
+      "Mark Shuttleworth, die eerste Suid-Afrikaner in die ruimte (2002)"
+     ],
+     "explain": "1957 → 1961 → 1969 → 2002.",
+     "explainAf": "1957 → 1961 → 1969 → 2002."
+    },
+    {
+     "type": "pairs",
+     "topic": "sun",
+     "q": "Find the pairs: each word and its meaning.",
+     "qAf": "Vind die pare: elke woord en sy betekenis.",
+     "pairs": [
+      [
+       "Orbit",
+       "The path of a planet around the Sun"
+      ],
+      [
+       "Crater",
+       "A round hole on the Moon"
+      ],
+      [
+       "Satellite",
+       "Carried into space by a rocket; helps with weather and phones"
+      ],
+      [
+       "Sphere",
+       "Round like a ball"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Wentelbaan",
+       "Die pad van 'n planeet om die Son"
+      ],
+      [
+       "Krater",
+       "'n Ronde gat op die Maan"
+      ],
+      [
+       "Satelliet",
+       "Word deur 'n vuurpyl die ruimte in gedra; help met weer en fone"
+      ],
+      [
+       "Sfeer",
+       "Rond soos 'n bal"
+      ]
+     ],
+     "explain": "These words come from the Term 4 lessons on the Earth, the Sun, the Moon and rockets.",
+     "explainAf": "Hierdie woorde kom uit die Kwartaal 4-lesse oor die Aarde, die Son, die Maan en vuurpyle."
+    }
+   ]
+  }
+ ]
+}
