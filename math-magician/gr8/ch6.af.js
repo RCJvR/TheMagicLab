@@ -193,7 +193,10 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span><span class="math">−3y × (−5) = +15y</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Resultaat: <span class="math">−6y² + 15y</span></span></div>
           </div>
-          <div class="g8-sim" data-sim="604"></div>
+          <div class="def-box"><div class="def-box-title">📖 Kwadrate, derdemagte en wortels van enkelterme</div><p>Werk afsonderlik met die koëffisiënt en die veranderlike.<br>
+              <strong>Kwadraat of derdemag:</strong> verhef die koëffisiënt tot die mag en vermenigvuldig elke eksponent: <span class="math">(3x²)³ = 3³ × x⁶ = 27x⁶</span><br>
+              <strong>Vierkantswortel:</strong> trek die wortel van die koëffisiënt en <strong>halveer</strong> elke eksponent: <span class="math">√(16x⁴) = 4x²</span>, want <span class="math">(4x²)² = 16x⁴</span><br>
+              <strong>Derdemagswortel:</strong> trek die derdemagswortel van die koëffisiënt en <strong>deel</strong> elke eksponent deur 3: <span class="math">∛(27a⁶) = 3a²</span></p></div><div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span><span class="math">(−2y)³ = (−2)³ × y³ = −8y³</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">√(49m²n⁶) = 7mn³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">∛(−8p³) = −2p</span></span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer elke wortel deur jou antwoord te kwadreer of tot die derde mag te verhef.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> <span class="math">√(16x⁴)</span> is nie <span class="math">8x²</span> of <span class="math">4x⁴</span> nie: die wortel van 16 is 4, en die helfte van die eksponent 4 is 2.</span></div><div class="g8-sim" data-sim="604"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir <span class="math">aˣ × aʸ = aˣ⁺ʸ</span> — tel eksponente bymekaar wanneer jy dieselfde grondtal vermenigvuldig. Vir koëffisiënte, vermenigvuldig net normaalweg.</span></div>
         `
       },
@@ -206,6 +209,10 @@ MathMagician.registerChapter(6, {
         { type: "mc", text: "Vermenigvuldig uit: <span class='math'>−2x(x² − 3x + 5)</span>", options: ["−2x³ − 6x² − 10x", "−2x³ + 6x² − 10x", "2x³ − 6x² + 10x", "−2x³ + 6x² + 10x"], answer: 1, topic: "Uitdrukkings" },
         { type: "input", text: "Vermenigvuldig uit en vereenvoudig: <span class='math'>3x(2x − 5) − 2x(x + 4)</span>. Wat is die koëffisiënt van x in die antwoord?", answer: "-23", topic: "Uitdrukkings" },
         { type: "input", text: "'n Reghoek het lengte <span class='math'>2x</span> en breedte <span class='math'>(x + 3)</span>. Skryf 'n uitdrukking vir die oppervlakte, en bereken dan die oppervlakte as x = 4.", answer: "56", topic: "Uitdrukkings" },
+        {type: "mc", text: "Vereenvoudig: <span class='math'>√(16x⁴)</span>", options: ["8x²","16x²","4x⁴","4x²"], answer: 3, topic: "Uitdrukkings"},
+        {type: "input", text: "Vereenvoudig: <span class='math'>∛(27a⁶)</span>", answer: "3a^2", topic: "Uitdrukkings"},
+        {type: "mc", text: "Vereenvoudig: <span class='math'>(3y²)³</span>", options: ["9y⁶","27y⁵","27y⁶","3y⁶"], answer: 2, topic: "Uitdrukkings"},
+        {type: "input", text: "Vereenvoudig: <span class='math'>√(49m²n⁶)</span>", answer: "7mn^3", topic: "Uitdrukkings"},
       ]
     },
     {

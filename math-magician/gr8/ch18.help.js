@@ -8,7 +8,10 @@ MMHelp.add(8, 18, {
     ["R","m4:2","Reflecting in the y-axis changes the sign of x.","Refleksie in die y-as verander die teken van x.",["(x ; y) → (−x ; y)","(−2 ; 6) → (2 ; 6)"],["(x ; y) → (−x ; y)","(−2 ; 6) → (2 ; 6)"]],
     ["K","m4:0","A translation only slides the shape.","'n Translasie skuif die vorm net.",["Sliding does not turn, flip or resize the shape, so shape, size and orientation stay the same."],["Om te skuif draai, flip of verander nie die grootte van die vorm nie, dus bly vorm, grootte en oriëntasie dieselfde."]],
     ["C","i:2","Undo the translation.","Ontdoen die translasie.",["3 units down: y − 3 = −1","y = −1 + 3 = 2"],["3 eenhede af: y − 3 = −1","y = −1 + 3 = 2"]],
-    ["C","i:2.-2","Do the transformations in the given order.","Doen die transformasies in die gegewe volgorde.",["Reflect in the x-axis: (−2 ; 3) → (−2 ; −3)","Translate: (−2 + 4 ; −3 + 1) = (2 ; −2)"],["Reflekteer in die x-as: (−2 ; 3) → (−2 ; −3)","Transleer: (−2 + 4 ; −3 + 1) = (2 ; −2)"]]
+    ["C","i:2.-2","Do the transformations in the given order.","Doen die transformasies in die gegewe volgorde.",["Reflect in the x-axis: (−2 ; 3) → (−2 ; −3)","Translate: (−2 + 4 ; −3 + 1) = (2 ; −2)"],["Reflekteer in die x-as: (−2 ; 3) → (−2 ; −3)","Transleer: (−2 + 4 ; −3 + 1) = (2 ; −2)"]],
+    ["R","m4:3","Reflecting in y = x swaps the coordinates.","Spieëling in y = x ruil die koördinate om.",["(x ; y) → (y ; x)","(5 ; −2) → (−2 ; 5)"],["(x ; y) → (y ; x)","(5 ; −2) → (−2 ; 5)"]],
+    ["R","i:-3","Swap x and y.","Ruil x en y om.",["Q(−3 ; 1) → Q′(1 ; −3)","The y-coordinate of the image is −3."],["Q(−3 ; 1) → Q′(1 ; −3)","Die y-koördinaat van die beeld is −3."]],
+    ["C","m4:2","Which point is unchanged when x and y swap?","Watter punt verander nie as x en y omruil nie?",["Swapping x and y changes nothing only if x = y.","(3 ; 3) lies on the line y = x, so its image is (3 ; 3)."],["Om x en y om te ruil, verander niks net as x = y.","(3 ; 3) lê op die lyn y = x, dus is sy beeld (3 ; 3)."]]
   ],
   "1802": [
     ["R","m4:3","90° anticlockwise: (x ; y) → (−y ; x).","90° antikloksgewys: (x ; y) → (−y ; x).",["(2 ; 5) → (−5 ; 2)"],["(2 ; 5) → (−5 ; 2)"]],

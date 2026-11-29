@@ -129,6 +129,11 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span>Check: <span class="math">15/3 + 2 = 5 + 2 = 7 ✓</span></span></div>
           </div>
 
+          <div class="def-box"><div class="def-box-title">📖 Equations with exponents</div><p>
+              <strong>Unknown in the exponent:</strong> write both sides as powers of the <strong>same base</strong>; then the exponents must be equal.<br>
+              <span class="math">2ˣ = 32</span> → <span class="math">2ˣ = 2⁵</span> → <span class="math">x = 5</span><br>
+              <strong>Unknown in the base:</strong> undo the power with a root.<br>
+              <span class="math">x³ = 64</span> → <span class="math">x = ∛64 = 4</span> &nbsp;&nbsp; <span class="math">x² = 49</span> → <span class="math">x = 7</span> or <span class="math">x = −7</span></p></div><div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span><span class="math">3ˣ⁺¹ = 27</span> → <span class="math">3ˣ⁺¹ = 3³</span> → <span class="math">x + 1 = 3</span> → <span class="math">x = 2</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">5ˣ = 1</span> → <span class="math">5ˣ = 5⁰</span> → <span class="math">x = 0</span> (any base to the power 0 is 1)</span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">x³ = −8</span> → <span class="math">x = ∛(−8) = −2</span></span></div><div class="example-step"><span class="step-num">4</span><span>Check: <span class="math">3²⁺¹ = 3³ = 27</span> ✓</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Equation Solver</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:12px;">Type an equation in the form ax + b = c and see the step-by-step solution.</p>
@@ -208,6 +213,10 @@ MathMagician.registerChapter(7, {
         { type: "mc", text: "Solve: <span class='math'>−2x + 10 = 4</span>", options: ["3", "−7", "−3", "7"], answer: 0, topic: "Equations" },
         { type: "input", text: "Solve: <span class='math'>x/5 − 2 = 3</span>", answer: "25", topic: "Equations" },
         { type: "input", text: "Solve: <span class='math'>2(x/3 + 4) = 18</span>", answer: "15", topic: "Equations" },
+        {type: "input", text: "Solve: <span class='math'>2ˣ = 32</span>", answer: "5", topic: "Equations"},
+        {type: "input", text: "Solve: <span class='math'>3ˣ⁺¹ = 81</span>", answer: "3", topic: "Equations"},
+        {type: "mc", text: "Solve: <span class='math'>10ˣ = 1 000</span>", options: ["100","30","4","3"], answer: 3, topic: "Equations"},
+        {type: "input", text: "Solve: <span class='math'>x³ = −27</span>", answer: "-3", topic: "Equations"},
       ]
     },
     {

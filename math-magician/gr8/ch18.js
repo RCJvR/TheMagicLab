@@ -28,7 +28,8 @@ MathMagician.registerChapter(18, {
             <p>
               A <strong>reflection</strong> flips a shape over a <strong>mirror line</strong> (also called a line of symmetry). The image is a mirror image of the object — the same distance from the line, on the opposite side.<br><br>
               <strong>Reflection in the x-axis:</strong> <span class="math">(x ; y) → (x ; −y)</span><br>
-              <strong>Reflection in the y-axis:</strong> <span class="math">(x ; y) → (−x ; y)</span><br><br>
+              <strong>Reflection in the y-axis:</strong> <span class="math">(x ; y) → (−x ; y)</span><br>
+              <strong>Reflection in the line y = x:</strong> <span class="math">(x ; y) → (y ; x)</span> — the two coordinates swap places.<br><br>
               A reflection keeps the shape and size the same, but the orientation is "flipped" (like a mirror).
             </p>
           </div>
@@ -37,6 +38,7 @@ MathMagician.registerChapter(18, {
             <div class="example-step"><span class="step-num">1</span><span>Point A(2 ; 3) is translated 4 units left and 1 unit down. New point: <span class="math">(2 − 4 ; 3 − 1) = (−2 ; 2)</span></span></div>
             <div class="example-step"><span class="step-num">2</span><span>Point B(5 ; 1) is reflected in the x-axis: <span class="math">(5 ; 1) → (5 ; −1)</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Point C(−3 ; 4) is reflected in the y-axis: <span class="math">(−3 ; 4) → (3 ; 4)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Point D(4 ; −1) is reflected in the line y = x: <span class="math">(4 ; −1) → (−1 ; 4)</span>. The line y = x goes through (0 ; 0), (1 ; 1), (2 ; 2), … and D and its image are the same distance from it.</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Quick check: after a translation or reflection, the image is always <strong>congruent</strong> (same size and shape) to the object — only its position or orientation changes.</span></div>
 
@@ -50,6 +52,7 @@ MathMagician.registerChapter(18, {
                   <option value="trans">Translate by (a ; b)</option>
                   <option value="refX">Reflect in x-axis</option>
                   <option value="refY">Reflect in y-axis</option>
+                  <option value="refYX">Reflect in the line y = x</option>
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Point x</label><input id="g8tfX" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
@@ -75,6 +78,7 @@ MathMagician.registerChapter(18, {
               var ix,iy,rule,label;
               if(t==='trans'){ix=x+a;iy=y+b;rule='(x ; y) → (x'+(a>=0?'+':'')+a+' ; y'+(b>=0?'+':'')+b+')';label='Translation by ('+a+' ; '+b+')';}
               else if(t==='refX'){ix=x;iy=-y;rule='(x ; y) → (x ; -y)';label='Reflection in the x-axis';}
+              else if(t==='refYX'){ix=y;iy=x;rule='(x ; y) → (y ; x)';label='Reflection in the line y = x';}
               else{ix=-x;iy=y;rule='(x ; y) → (-x ; y)';label='Reflection in the y-axis';}
               var W=240,cx=120,cy=120,scale=20;
               var grid='';
@@ -85,6 +89,7 @@ MathMagician.registerChapter(18, {
               }
               grid+='<line x1="0" y1="'+cy+'" x2="'+W+'" y2="'+cy+'" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>';
               grid+='<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+W+'" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>';
+              if(t==='refYX')grid+='<line x1="0" y1="'+W+'" x2="'+W+'" y2="0" stroke="rgba(244,114,182,0.65)" stroke-width="1.4" stroke-dasharray="5,4"/><text x="'+(W-34)+'" y="14" font-size="10" fill="#f472b6">y = x</text>';
               var px=cx+x*scale,py=cy-y*scale;
               var px2=cx+ix*scale,py2=cy-iy*scale;
               grid+='<line x1="'+px+'" y1="'+py+'" x2="'+px2+'" y2="'+py2+'" stroke="rgba(245,158,11,0.40)" stroke-width="1" stroke-dasharray="4,3"/>';
@@ -117,6 +122,9 @@ MathMagician.registerChapter(18, {
         { type: "mc", text: "After a translation, which properties of a shape stay exactly the same?", options: ["Shape, size AND orientation", "Only the orientation", "Nothing stays the same", "Only the size"], answer: 0, topic: "Transformations" },
         { type: "input", text: "Point A is translated 5 units right and 3 units down, giving image A'(7 ; -1). Find the y-coordinate of the original point A.", answer: "2", topic: "Transformations" },
         { type: "input", text: "Point P(-2 ; 3) is first reflected in the x-axis, then translated 4 units right and 1 unit up. What are the final coordinates? (write as x,y)", answer: "2,-2", topic: "Transformations" },
+        {type: "mc", text: "Point (5 ; −2) is reflected in the line y = x. The image is:", options: ["(−5 ; 2)","(5 ; 2)","(2 ; −5)","(−2 ; 5)"], answer: 3, topic: "Transformations"},
+        {type: "input", text: "Point Q(−3 ; 1) is reflected in the line y = x. What is the y-coordinate of the image?", answer: "-3", topic: "Transformations"},
+        {type: "mc", text: "Which point stays in the same place when it is reflected in the line y = x?", options: ["(4 ; −4)","(0 ; 4)","(3 ; 3)","(4 ; 0)"], answer: 2, topic: "Transformations"},
       ]
     },
     {
@@ -220,6 +228,7 @@ MathMagician.registerChapter(18, {
               { label: "a)", text: "Translate the triangle 2 units left and 3 units up. Write the coordinates of A', B' and C'.", marks: 3 },
               { label: "b)", text: "Reflect the original triangle in the x-axis. Write the new coordinates.", marks: 3 },
               { label: "c)", text: "Reflect the original triangle in the y-axis. Write the new coordinates.", marks: 3 },
+              { label: "d)", text: "Reflect the original triangle in the line y = x. Write the new coordinates.", marks: 3 },
             ]
           },
         ]
@@ -249,6 +258,7 @@ MathMagician.registerChapter(18, {
           { num: "Q1a", ans: "A'(-1;4), B'(2;4), C'(2;6)", note: "-2 to x, +3 to y" },
           { num: "Q1b", ans: "A'(1;-1), B'(4;-1), C'(4;-3)", note: "y-coordinates negated" },
           { num: "Q1c", ans: "A'(-1;1), B'(-4;1), C'(-4;3)", note: "x-coordinates negated" },
+          { num: "Q1d", ans: "A'(1;1), B'(1;4), C'(3;4)", note: "(x;y)→(y;x): the coordinates swap; A lies on y = x, so it stays put" },
         ]
       },
       {

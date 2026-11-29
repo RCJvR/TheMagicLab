@@ -28,7 +28,8 @@ MathMagician.registerChapter(18, {
             <p>
               'n <strong>Spieëling</strong> flip 'n vorm oor 'n <strong>spieëllyn</strong> (ook 'n simmetrielyn genoem). Die beeld is 'n spieëlbeeld van die voorwerp — dieselfde afstand van die lyn, aan die teenoorgestelde kant.<br><br>
               <strong>Spieëling in die x-as:</strong> <span class="math">(x ; y) → (x ; −y)</span><br>
-              <strong>Spieëling in die y-as:</strong> <span class="math">(x ; y) → (−x ; y)</span><br><br>
+              <strong>Spieëling in die y-as:</strong> <span class="math">(x ; y) → (−x ; y)</span><br>
+              <strong>Spieëling in die lyn y = x:</strong> <span class="math">(x ; y) → (y ; x)</span> — die twee koördinate ruil plekke om.<br><br>
               'n Spieëling hou die vorm en grootte dieselfde, maar die oriëntasie word "omgedraai" (soos 'n spieël).
             </p>
           </div>
@@ -37,6 +38,7 @@ MathMagician.registerChapter(18, {
             <div class="example-step"><span class="step-num">1</span><span>Punt A(2 ; 3) word 4 eenhede links en 1 eenheid af getransleer. Nuwe punt: <span class="math">(2 − 4 ; 3 − 1) = (−2 ; 2)</span></span></div>
             <div class="example-step"><span class="step-num">2</span><span>Punt B(5 ; 1) word in die x-as gespieël: <span class="math">(5 ; 1) → (5 ; −1)</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Punt C(−3 ; 4) word in die y-as gespieël: <span class="math">(−3 ; 4) → (3 ; 4)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Punt D(4 ; −1) word in die lyn y = x gespieël: <span class="math">(4 ; −1) → (−1 ; 4)</span>. Die lyn y = x gaan deur (0 ; 0), (1 ; 1), (2 ; 2), … en D en sy beeld is ewe ver daarvan af.</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vinnige toets: na 'n translasie of spieëling is die beeld altyd <strong>kongruent</strong> (dieselfde grootte en vorm) aan die voorwerp — slegs die posisie of oriëntasie verander.</span></div>
 
@@ -50,6 +52,7 @@ MathMagician.registerChapter(18, {
                   <option value="trans">Transleer met (a ; b)</option>
                   <option value="refX">Spieël in x-as</option>
                   <option value="refY">Spieël in y-as</option>
+                  <option value="refYX">Spieël in die lyn y = x</option>
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Punt x</label><input id="g8tfX" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
@@ -75,6 +78,7 @@ MathMagician.registerChapter(18, {
               var ix,iy,rule,label;
               if(t==='trans'){ix=x+a;iy=y+b;rule='(x ; y) → (x'+(a>=0?'+':'')+a+' ; y'+(b>=0?'+':'')+b+')';label='Translasie met ('+a+' ; '+b+')';}
               else if(t==='refX'){ix=x;iy=-y;rule='(x ; y) → (x ; -y)';label='Spieëling in die x-as';}
+              else if(t==='refYX'){ix=y;iy=x;rule='(x ; y) → (y ; x)';label='Spieëling in die lyn y = x';}
               else{ix=-x;iy=y;rule='(x ; y) → (-x ; y)';label='Spieëling in die y-as';}
               var W=240,cx=120,cy=120,scale=20;
               var grid='';
@@ -85,6 +89,7 @@ MathMagician.registerChapter(18, {
               }
               grid+='<line x1="0" y1="'+cy+'" x2="'+W+'" y2="'+cy+'" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>';
               grid+='<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+W+'" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>';
+              if(t==='refYX')grid+='<line x1="0" y1="'+W+'" x2="'+W+'" y2="0" stroke="rgba(244,114,182,0.65)" stroke-width="1.4" stroke-dasharray="5,4"/><text x="'+(W-34)+'" y="14" font-size="10" fill="#f472b6">y = x</text>';
               var px=cx+x*scale,py=cy-y*scale;
               var px2=cx+ix*scale,py2=cy-iy*scale;
               grid+='<line x1="'+px+'" y1="'+py+'" x2="'+px2+'" y2="'+py2+'" stroke="rgba(245,158,11,0.40)" stroke-width="1" stroke-dasharray="4,3"/>';
@@ -117,6 +122,9 @@ MathMagician.registerChapter(18, {
         { type: "mc", text: "Na 'n translasie, watter eienskappe van 'n vorm bly presies dieselfde?", options: ["Vorm, grootte EN oriëntasie", "Slegs die oriëntasie", "Niks bly dieselfde nie", "Slegs die grootte"], answer: 0, topic: "Transformasies" },
         { type: "input", text: "Punt A word 5 eenhede regs en 3 eenhede af getransleer, wat beeld A'(7 ; -1) gee. Bereken die y-koördinaat van die oorspronklike punt A.", answer: "2", topic: "Transformasies" },
         { type: "input", text: "Punt P(-2 ; 3) word eers in die x-as gespieël, en dan 4 eenhede regs en 1 eenheid op getransleer. Wat is die finale koördinate? (skryf as x,y)", answer: "2,-2", topic: "Transformasies" },
+        {type: "mc", text: "Punt (5 ; −2) word in die lyn y = x gespieël. Die beeld is:", options: ["(−5 ; 2)","(5 ; 2)","(2 ; −5)","(−2 ; 5)"], answer: 3, topic: "Transformasies"},
+        {type: "input", text: "Punt Q(−3 ; 1) word in die lyn y = x gespieël. Wat is die y-koördinaat van die beeld?", answer: "-3", topic: "Transformasies"},
+        {type: "mc", text: "Watter punt bly op dieselfde plek as dit in die lyn y = x gespieël word?", options: ["(4 ; −4)","(0 ; 4)","(3 ; 3)","(4 ; 0)"], answer: 2, topic: "Transformasies"},
       ]
     },
     {
@@ -220,6 +228,7 @@ MathMagician.registerChapter(18, {
               { label: "a)", text: "Transleer die driehoek 2 eenhede links en 3 eenhede op. Skryf die koördinate van A', B' en C' neer.", marks: 3 },
               { label: "b)", text: "Spieël die oorspronklike driehoek in die x-as. Skryf die nuwe koördinate neer.", marks: 3 },
               { label: "c)", text: "Spieël die oorspronklike driehoek in die y-as. Skryf die nuwe koördinate neer.", marks: 3 },
+              { label: "d)", text: "Spieël die oorspronklike driehoek in die lyn y = x. Skryf die nuwe koördinate neer.", marks: 3 },
             ]
           },
         ]
@@ -249,6 +258,7 @@ MathMagician.registerChapter(18, {
           { num: "Q1a", ans: "A'(-1;4), B'(2;4), C'(2;6)", note: "-2 by x, +3 by y" },
           { num: "Q1b", ans: "A'(1;-1), B'(4;-1), C'(4;-3)", note: "y-koördinate genegeer" },
           { num: "Q1c", ans: "A'(-1;1), B'(-4;1), C'(-4;3)", note: "x-koördinate genegeer" },
+          { num: "Q1d", ans: "A'(1;1), B'(1;4), C'(3;4)", note: "(x;y)→(y;x): die koördinate ruil om; A lê op y = x, dus bly dit op sy plek" },
         ]
       },
       {

@@ -38,7 +38,11 @@ MMHelp.add(8, 6, {
     ["R","i:243","Multiply the numbers and add the exponents.","Vermenigvuldig die getalle en tel die eksponente op.",["2 × 3 × 4 = 24 and x² × x = x³","24x³"],["2 × 3 × 4 = 24 en x² × x = x³","24x³"]],
     ["R","m4:1","Watch the signs: −2x × −3x is positive.","Let op die tekens: −2x × −3x is positief.",["−2x × x² = −2x³","−2x × (−3x) = 6x²","−2x × 5 = −10x"],["−2x × x² = −2x³","−2x × (−3x) = 6x²","−2x × 5 = −10x"]],
     ["C","i:-23","Expand each part, then collect the x-terms.","Brei elke deel uit en versamel dan die x-terme.",["6x² − 15x − 2x² − 8x","= 4x² − 23x → coefficient −23"],["6x² − 15x − 2x² − 8x","= 4x² − 23x → koëffisiënt −23"]],
-    ["C","i:56","Area = length × width.","Oppervlakte = lengte × breedte.",["A = 2x(x + 3) = 2x² + 6x","x = 4: 2(16) + 6(4) = 32 + 24 = 56"],["A = 2x(x + 3) = 2x² + 6x","x = 4: 2(16) + 6(4) = 32 + 24 = 56"]]
+    ["C","i:56","Area = length × width.","Oppervlakte = lengte × breedte.",["A = 2x(x + 3) = 2x² + 6x","x = 4: 2(16) + 6(4) = 32 + 24 = 56"],["A = 2x(x + 3) = 2x² + 6x","x = 4: 2(16) + 6(4) = 32 + 24 = 56"]],
+    ["R","m4:3","Root of the coefficient, half of the exponent.","Wortel van die koëffisiënt, helfte van die eksponent.",["√16 = 4","x⁴ → x²","√(16x⁴) = 4x²"],["√16 = 4","x⁴ → x²","√(16x⁴) = 4x²"]],
+    ["R","i:32","Cube root of 27, and divide the exponent by 3.","Derdemagswortel van 27, en deel die eksponent deur 3.",["∛27 = 3","a⁶ → a²","∛(27a⁶) = 3a²"],["∛27 = 3","a⁶ → a²","∛(27a⁶) = 3a²"]],
+    ["R","m4:2","Cube the coefficient and multiply the exponent by 3.","Verhef die koëffisiënt tot die derde mag en vermenigvuldig die eksponent met 3.",["3³ = 27","(y²)³ = y⁶","(3y²)³ = 27y⁶"],["3³ = 27","(y²)³ = y⁶","(3y²)³ = 27y⁶"]],
+    ["C","i:73","Take the root of every factor.","Trek die wortel van elke faktor.",["√49 = 7","√m² = m and √n⁶ = n³","√(49m²n⁶) = 7mn³"],["√49 = 7","√m² = m en √n⁶ = n³","√(49m²n⁶) = 7mn³"]]
   ],
   "605": [
     ["R","m4:0","Divide the numbers; subtract the exponents.","Deel die getalle; trek die eksponente af.",["15 ÷ 5 = 3 and x⁴ ÷ x = x³","3x³"],["15 ÷ 5 = 3 en x⁴ ÷ x = x³","3x³"]],

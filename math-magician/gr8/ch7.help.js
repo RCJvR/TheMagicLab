@@ -24,7 +24,11 @@ MMHelp.add(8, 7, {
     ["R","i:-4","Subtract 12, then divide by 3.","Trek 12 af en deel dan deur 3.",["3x = −12","x = −4"],["3x = −12","x = −4"]],
     ["R","m4:0","Subtract 10, then divide by −2.","Trek 10 af en deel dan deur −2.",["−2x = −6","x = 3"],["−2x = −6","x = 3"]],
     ["R","i:25","Add 2, then multiply by 5.","Tel 2 by en vermenigvuldig dan met 5.",["x/5 = 5","x = 25"],["x/5 = 5","x = 25"]],
-    ["C","i:15","Divide both sides by 2 first.","Deel eers albei kante deur 2.",["x/3 + 4 = 9","x/3 = 5","x = 15"],["x/3 + 4 = 9","x/3 = 5","x = 15"]]
+    ["C","i:15","Divide both sides by 2 first.","Deel eers albei kante deur 2.",["x/3 + 4 = 9","x/3 = 5","x = 15"],["x/3 + 4 = 9","x/3 = 5","x = 15"]],
+    ["R","i:5","Write 32 as a power of 2.","Skryf 32 as ’n mag van 2.",["32 = 2 × 2 × 2 × 2 × 2 = 2⁵","2ˣ = 2⁵, so x = 5"],["32 = 2 × 2 × 2 × 2 × 2 = 2⁵","2ˣ = 2⁵, dus x = 5"]],
+    ["C","i:3","Write 81 as a power of 3, then make the exponents equal.","Skryf 81 as ’n mag van 3 en maak dan die eksponente gelyk.",["81 = 3⁴","x + 1 = 4","x = 3"],["81 = 3⁴","x + 1 = 4","x = 3"]],
+    ["R","m4:3","How many tens multiply to make 1 000?","Hoeveel tiene vermenigvuldig om 1 000 te maak?",["1 000 = 10 × 10 × 10 = 10³","x = 3"],["1 000 = 10 × 10 × 10 = 10³","x = 3"]],
+    ["R","i:-3","Undo the cube with a cube root.","Ontdoen die derdemag met ’n derdemagswortel.",["x = ∛(−27)","(−3)³ = −27, so x = −3"],["x = ∛(−27)","(−3)³ = −27, dus x = −3"]]
   ],
   "704": [
     ["R","i:4","Get the x-terms on one side.","Kry die x-terme aan een kant.",["5x − 3x = 11 − 3","2x = 8 → x = 4"],["5x − 3x = 11 − 3","2x = 8 → x = 4"]],
