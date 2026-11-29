@@ -63,6 +63,13 @@ window.MM_TOPIC_INDEX = {
     1403: ["Bar graphs",14],
     1404: ["Chance",14]
   },
+  5: {
+    101: ["Counting on and back",1],
+    102: ["Place value",1],
+    103: ["Compare and order",1],
+    104: ["Rounding off",1],
+    105: ["Odd and even",1]
+  },
   8: {
     101: ["The four operations",1],
     102: ["Properties of whole numbers",1],

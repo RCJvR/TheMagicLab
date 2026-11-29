@@ -1684,6 +1684,36 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 1 — Whole Numbers",
+      "lessons": [
+        {
+          "value": "Counting on and back",
+          "label": "Counting on and back",
+          "ref": "mm:5:101"
+        },
+        {
+          "value": "Place value",
+          "label": "Place value",
+          "ref": "mm:5:102"
+        },
+        {
+          "value": "Compare and order",
+          "label": "Compare and order",
+          "ref": "mm:5:103"
+        },
+        {
+          "value": "Rounding off",
+          "label": "Rounding off",
+          "ref": "mm:5:104"
+        },
+        {
+          "value": "Odd and even",
+          "label": "Odd and even",
+          "ref": "mm:5:105"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

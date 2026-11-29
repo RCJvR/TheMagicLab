@@ -1,0 +1,62 @@
+---
+name: gr5-math-chapter
+description: Build, fix or extend a Grade 5 Math Magician chapter (math-magician/gr5, CAPS 2011 Intermediate Phase) from the bilingual generator in scripts/math-gr5. Use for "do Grade 5 maths Chapter N", changes to a Gr 5 maths lesson, sim, practice question, workbook or answer key.
+---
+
+# Grade 5 Math Magician chapter recipe
+
+Grade 5 is built exactly like Grade 4. **Read `.claude/skills/gr4-math-chapter/SKILL.md` first**: its rules on sims, MC answers,
+workbook answers, typed answers, `same()`, Afrikaans terms, stickers, diagrams, build, verify and ship all apply.
+This file lists only what is different for Grade 5.
+
+## Files
+
+- Source: `scripts/math-gr5/gen_chN.js` + `sims_chN.js`. Output: `math-magician/gr5/chN.js`, `chN.af.js`, `chN.help.js` (never edit by hand).
+- **Model chapter: `gen_ch1.js` / `sims_ch1.js`** (5 topics, 40 questions).
+- `scripts/math-gr5/lib.js` re-exports the Grade 4 helpers with grade 5 and the gr5 output folder. Its `ex`, `def` and `tip`
+  also put a no-break space inside "427 315"-style numbers (text only, never inside tags), so 6-digit numbers do not wrap.
+- Sims keep the `.g4-*` classes and `window.G4` helpers; give sim boxes ids `g5-sNNN`. Topic ids `N01…N0k`.
+- Shell: `math-magician/gr5/index.html` (copy of gr4 with `GRADE = 5`; help, results, explore and assignments all read `GRADE`).
+  It has **no** Memory Mirror flashcards link: add it back (see gr4 shell, `lesson-next-btn` to `/memory-mirror.html`) only
+  when Grade 5 decks exist. The 16-chapter `CHAPTER_MANIFEST` sits at about line 617.
+- `scripts/build-math-topic-index.js` and `build-math-catalog.js` already include grade 5. The topic index assumes the chapter
+  files are contiguous (ch1…chN), so build chapters in order.
+
+## Curriculum (decided with the user 2026-11-29)
+
+- Official **2011 CAPS Gr 4–6** (`Downloads\CAPS IP  MATHEMATICS GR 4-6 web.pdf`), not the "Final Draft" Grade 4 used.
+  Grade 5 extract: `caps-gr5.txt` next to this file (local only, git-ignored). Term blocks: T1 lines 187–1950, T2 1951–3034,
+  T3 3035–4133, T4 4134–4873; grep inside the term for your topic. Re-extract with pypdf from PDF pages 127–216 if missing.
+- Grade 5 rules from CAPS: **no calculating with decimals** (½ ℓ = 0,5 ℓ only as reading off packaging); fractions are added
+  and subtracted with the **same denominator** only (related denominators are Grade 6); multiplication 2-digit × 2-digit (T1),
+  3-digit × 2-digit (T2–T3); division 3-digit ÷ 1-digit (T1), 3-digit ÷ 2-digit (T3), 4-digit ÷ 2-digit (T4);
+  place value to 6 digits; rounding to 5, 10, 100, 1 000; angles only as right / bigger / smaller than a right angle.
+
+| Ch | Name (EN / AF) | Terms |
+|---|---|---|
+| 1 | Whole Numbers / Heelgetalle — **live** | T1–T4 |
+| 2 | Addition and Subtraction / Optel en Aftrek (5-digit, columns, estimation, inverse check) | T1–T4 |
+| 3 | Multiplication and Division / Vermenigvuldiging en Deling (2×2, 3÷1, multiples, factors, properties) | T1 |
+| 4 | Number Sentences / Getallesinne | T1–T2 |
+| 5 | Time / Tyd | T1 |
+| 6 | 2-D Shapes and Angles / 2D-vorms en Hoeke | T1–T2 |
+| 7 | Length, Mass, Capacity and Temperature / Lengte, Massa, Inhoudsmaat en Temperatuur | T1–T3 |
+| 8 | Common Fractions / Gewone Breuke (fractions of wholes and collections, compare, equivalent, mixed numbers) | T2–T4 |
+| 9 | Adding and Subtracting Fractions / Breuke Optel en Aftrek (same denominator, mixed numbers) | T2–T4 |
+| 10 | Long Multiplication and Division / Lang Vermenigvuldiging en Deling (3×2, 3÷2, 4÷2) | T2–T4 |
+| 11 | Financial Mathematics / Finansiële Wiskunde (added at the user's request to match Grade 4; whole rand and cents) | — |
+| 12 | 3-D Objects and Views / 3D-voorwerpe en Aansigte | T2–T3 |
+| 13 | Symmetry, Transformations and Position / Simmetrie, Transformasies en Posisie | T2–T4 |
+| 14 | Numeric and Geometric Patterns / Getal- en Meetkundige Patrone | T1–T4 |
+| 15 | Perimeter, Area and Volume / Omtrek, Oppervlakte en Volume | T4 |
+| 16 | Data Handling and Probability / Datahantering en Waarskynlikheid | T1, T3–T4 |
+
+## Lessons learned on Chapter 1
+
+- **Phone-size drawings:** at 375 px a sim's SVG is only about 280 px wide. Draw number lines and diagrams about **400 units
+  wide** (not 640) with text of at least 19–24 units, or labels end up 8–10 px. Check `svg.getBoundingClientRect().width`.
+- **MC balance:** `spread()` rotates answers, but 2- and 3-option questions never land in slot D. Use 4 options where it is natural.
+- On the mobile layout there is no `.topic-item` list: drive the page with `selectTopic(id)` (e.g. `selectTopic(104)`).
+- Check help in the browser: a practice question must show the level label (e.g. ROETINE) and a 💡 hint button; a wrong
+  answer must show the worked steps. If it shows only "The correct answer is …", the help grade or fingerprint is wrong.
+- `same()` steps with words (e.g. "3 HTh, 7 TTh …") leak English into Afrikaans: write both languages.

@@ -3,3 +3,4 @@
 
 # npm build folders (see each folder's package.json)
 scripts/*/node_modules/
+.claude/skills/gr5-math-chapter/caps-gr5.txt

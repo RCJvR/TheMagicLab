@@ -1,4 +1,4 @@
-// Shared helpers for the Grade 4 Math Magician chapter generators (gen_chN.js).
+// Shared helpers for the Grade 4 Math Magician chapter generators (gen_chN.js). Grade 5 reuses them via scripts/math-gr5/lib.js.
 // A chapter is written as one bilingual source; writeChapter() emits chN.js, chN.af.js and chN.help.js.
 const fs = require('fs'), path = require('path');
 
@@ -41,7 +41,7 @@ function spread(TOPICS) {
 }
 
 // TOPICS: [{ id, name:{en,af}, full:{en,af}, body: lang => html, qs:[{en,af,o?:[[en],[af]],a,lv,h:[en,af],s:[[en],[af]]}], wb:{en:[{t,p,m}],af:[...],ans:[[ans,noteEn,noteAf]]} }]
-function writeChapter(num, CH, TOPICS, OUT) {
+function writeChapter(num, CH, TOPICS, OUT, grade = 4) {
   spread(TOPICS);
   const SUB = { en: n => `Chapter ${num} · Topic ${n}`, af: n => `Hoofstuk ${num} · Onderwerp ${n}` };
   function chapter(lang) {
@@ -64,12 +64,12 @@ function writeChapter(num, CH, TOPICS, OUT) {
     return { topics, workbook: { chapter: num, chapterName: CH[lang], topics: wbTopics }, answerKey: { chapter: num, chapterName: (lang === 'en' ? `Chapter ${num} — ` : `Hoofstuk ${num} — `) + CH[lang], topics: akTopics } };
   }
   for (const lang of ['en', 'af']) {
-    const head = `// Math Magician — Grade 4, Chapter ${num} (${CH[lang]})${lang === 'af' ? ' — Afrikaans' : ''}\n// Generated from one bilingual source (scripts/math-gr4/gen_ch${num}.js); edit both languages there.\n`;
+    const head = `// Math Magician — Grade ${grade}, Chapter ${num} (${CH[lang]})${lang === 'af' ? ' — Afrikaans' : ''}\n// Generated from one bilingual source (scripts/math-gr${grade}/gen_ch${num}.js); edit both languages there.\n`;
     fs.writeFileSync(path.join(OUT, lang === 'en' ? `ch${num}.js` : `ch${num}.af.js`), head + `MathMagician.registerChapter(${num}, ` + JSON.stringify(chapter(lang), null, 1) + ');\n');
   }
   const help = {};
   TOPICS.forEach(t => { help[t.id] = t.qs.map(q => [q.lv, fp(q.o ? { type: 'mc', options: q.o[0], answer: q.a } : { type: 'input', answer: q.a }), q.h[0], q.h[1], q.s[0], q.s[1]]); });
-  fs.writeFileSync(path.join(OUT, `ch${num}.help.js`), `/* Hints, worked solutions and CAPS cognitive levels for Grade 4, chapter ${num} practice questions.\n   Entry: [level, fingerprint, hint EN, hint AF, steps EN, steps AF]. Levels: K knowledge, R routine, C complex, P problem solving. */\nMMHelp.add(4, ${num}, ` + JSON.stringify(help, null, 1) + ');\n');
+  fs.writeFileSync(path.join(OUT, `ch${num}.help.js`), `/* Hints, worked solutions and CAPS cognitive levels for Grade ${grade}, chapter ${num} practice questions.\n   Entry: [level, fingerprint, hint EN, hint AF, steps EN, steps AF]. Levels: K knowledge, R routine, C complex, P problem solving. */\nMMHelp.add(${grade}, ${num}, ` + JSON.stringify(help, null, 1) + ');\n');
   console.log(`wrote ch${num}.js, ch${num}.af.js, ch${num}.help.js; ${TOPICS.length} topics, ${TOPICS.reduce((a, t) => a + t.qs.length, 0)} questions`);
 }
 const OUT_DEFAULT = path.join(__dirname, '..', '..', 'math-magician', 'gr4');
