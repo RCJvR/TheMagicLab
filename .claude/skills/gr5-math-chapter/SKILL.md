@@ -34,9 +34,9 @@ This file lists only what is different for Grade 5.
 
 | Ch | Name (EN / AF) | Terms |
 |---|---|---|
-| 1 | Whole Numbers / Heelgetalle — **live** | T1–T4 |
-| 2 | Addition and Subtraction / Optel en Aftrek (5-digit, columns, estimation, inverse check) | T1–T4 |
-| 3 | Multiplication and Division / Vermenigvuldiging en Deling (2×2, 3÷1, multiples, factors, properties) | T1 |
+| 1 | Whole Numbers / Heelgetalle — **built** | T1–T4 |
+| 2 | Addition and Subtraction / Optel en Aftrek — **built** | T1–T4 |
+| 3 | Multiplication and Division / Vermenigvuldiging en Deling — **built** | T1 |
 | 4 | Number Sentences / Getallesinne | T1–T2 |
 | 5 | Time / Tyd | T1 |
 | 6 | 2-D Shapes and Angles / 2D-vorms en Hoeke | T1–T2 |

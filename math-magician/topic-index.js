@@ -68,7 +68,16 @@ window.MM_TOPIC_INDEX = {
     102: ["Place value",1],
     103: ["Compare and order",1],
     104: ["Rounding off",1],
-    105: ["Odd and even",1]
+    105: ["Odd and even",1],
+    201: ["Clever calculating",2],
+    202: ["Adding in columns",2],
+    203: ["Subtracting in columns",2],
+    204: ["Estimate and check",2],
+    301: ["Multiplying with zeros",3],
+    302: ["Multiples and factors",3],
+    303: ["2-digit × 2-digit",3],
+    304: ["Division with remainders",3],
+    305: ["Word problems",3]
   },
   8: {
     101: ["The four operations",1],

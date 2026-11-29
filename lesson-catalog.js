@@ -1714,6 +1714,61 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 2 — Addition and Subtraction",
+      "lessons": [
+        {
+          "value": "Clever calculating",
+          "label": "Clever calculating",
+          "ref": "mm:5:201"
+        },
+        {
+          "value": "Adding in columns",
+          "label": "Adding in columns",
+          "ref": "mm:5:202"
+        },
+        {
+          "value": "Subtracting in columns",
+          "label": "Subtracting in columns",
+          "ref": "mm:5:203"
+        },
+        {
+          "value": "Estimate and check",
+          "label": "Estimate and check",
+          "ref": "mm:5:204"
+        }
+      ]
+    },
+    {
+      "group": "Grade 5 — Ch 3 — Multiplication and Division",
+      "lessons": [
+        {
+          "value": "Multiplying with zeros",
+          "label": "Multiplying with zeros",
+          "ref": "mm:5:301"
+        },
+        {
+          "value": "Multiples and factors",
+          "label": "Multiples and factors",
+          "ref": "mm:5:302"
+        },
+        {
+          "value": "2-digit × 2-digit",
+          "label": "2-digit × 2-digit",
+          "ref": "mm:5:303"
+        },
+        {
+          "value": "Division with remainders",
+          "label": "Division with remainders",
+          "ref": "mm:5:304"
+        },
+        {
+          "value": "Word problems",
+          "label": "Word problems",
+          "ref": "mm:5:305"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
