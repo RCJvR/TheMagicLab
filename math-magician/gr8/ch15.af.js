@@ -29,6 +29,7 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">1</span><span>Kubus s = 4 cm: <span class="math">O = 6 × 4² = 6 × 16 = 96 cm²</span></span></div>
             <div class="example-step"><span class="step-num">2</span><span>Boks 5 × 3 × 2: <span class="math">O = 2(5×3 + 5×2 + 3×2) = 2(15+10+6) = 2(31) = 62 cm²</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Boks het <strong>ses</strong> vlakke. As jy <span class="math">lb + lh + bh</span> bereken, het jy net drie van hulle — onthou om met 2 te vermenigvuldig.</span></div><div class="g8-sim" data-sim="1501"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Teken en benoem die uitslaanpatroon voordat jy bereken. Benoem elke vlak se afmetings — dit voorkom dat jy vlakke mis of verkeerde afmetings gebruik.</span></div>
         `
       },
@@ -68,6 +69,7 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">3</span><span>Omtrek van driehoek: <span class="math">3 + 4 + 5 = 12 cm</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><span class="math">O = 2(6) + 12 × 10 = 12 + 120 = 132 cm²</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="1502"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Bepaal altyd eers die omtrek van die driehoek-deursnee — dit gee die gekombineerde breedte van die drie reghoekige vlakke.</span></div>
         `
       },
@@ -110,6 +112,7 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">2</span><span>Boks 10 × 8 × 5: <span class="math">V = 400 cm³ = 0.4 liter</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Swembad 25 × 10 × 2 m: <span class="math">V = 500 m³ = 500 000 liter</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Volume en inhoudsmaat</div><div class="example-step"><span class="step-num">1</span><span>’n Vistenk is 50 cm lank, 30 cm breed en 40 cm hoog. Hoeveel liter hou dit?</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">V = 50 × 30 × 40 = 60 000 cm³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">1 cm³ = 1 ml</span> en <span class="math">1 000 ml = 1 ℓ</span>, dus <span class="math">60 000 cm³ = 60 ℓ</span></span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Volume- en Inhoudberekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px;">
@@ -177,6 +180,7 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">2</span><span>Area van driehoek: <span class="math">½ × 8 × 5 = 20 cm²</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">V = 20 × 12 = 240 cm³ = 240 ml = 0.24 liter</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="1504"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die "lengte" van 'n prisma is die afmeting wat deur die vorm loop — dit is loodreg op die deursneevlak. Moenie dit verwar met die sye van die driehoek nie.</span></div>
         `
       },
@@ -214,7 +218,8 @@ MathMagician.registerChapter(15, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wanneer jy al die afmetings verdubbel, vermenigvuldig die oppervlakte met 4 en die volume met 8. Gebruik die ondersoek-benadering: bereken beide die oorspronklike en geskaleerde vorms en vergelyk die resultate.</span></div>
-        <div class="tip-box" style="border-color:rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);"><span class="tip-icon">📚</span><span><strong>Graad 9:</strong> Die formele reël (O skaleer met k², Volume met k³) word in Graad 9 veralgemeen. In Graad 8 moet jy kan ondersoek en beskryf wat gebeur — nie die algebraïese reël noem nie.</span></div>
+        <div class="tip-box" style="border-color:rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);"><span class="tip-icon">📚</span><span><strong>Graad 9:</strong> Die formele reël (O skaleer met k², Volume met k³) word in Graad 9 veralgemeen. In Graad 8 moet jy kan ondersoek en beskryf wat gebeur — nie die algebraïese reël noem nie.</span></div><div class="g8-sim" data-sim="1505"></div>
+          
         `
       },
       questions: [

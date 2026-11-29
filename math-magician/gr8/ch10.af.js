@@ -186,7 +186,8 @@ MathMagician.registerChapter(10, {
               <text x="468" y="95" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.40)" font-family="DM Sans,sans-serif">een paar ∥ sye</text>
             </svg>
           </div>
-<div class="tip-box"><span class="tip-icon">💡</span><span>In 'n parallelogram: mede-binnehoeke (dieselfde kant) is supplementêr (tel op tot 180°), en opponerende hoeke is gelyk. Dit is die twee sleutelhoekfeite.</span></div>
+<div class="g8-sim" data-sim="1002"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>In 'n parallelogram: mede-binnehoeke (dieselfde kant) is supplementêr (tel op tot 180°), en opponerende hoeke is gelyk. Dit is die twee sleutelhoekfeite.</span></div>
         `
       },
       questions: [
@@ -226,6 +227,7 @@ MathMagician.registerChapter(10, {
               5. Kontroleer: tel al die hoeke in elke vorm korrek op?
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Gebruik die hoeksom van ’n vierhoek</div><div class="example-step"><span class="step-num">1</span><span>In vierhoek PQRS is <span class="math">∠P = 2x</span>, <span class="math">∠Q = 110°</span>, <span class="math">∠R = x + 20°</span> en <span class="math">∠S = 80°</span>. Vind x.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">2x + 110° + x + 20° + 80° = 360°</span> (∠-som van vierh.)</span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">3x + 210° = 360°</span>, dus <span class="math">3x = 150°</span></span></div><div class="example-step"><span class="step-num">4</span><span><span class="math">x = 50°</span>, wat <span class="math">∠P = 100°</span> en <span class="math">∠R = 70°</span> gee. Kontroleer: <span class="math">100 + 110 + 70 + 80 = 360</span> ✓</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Die hoeke van ’n vierhoek tel op tot <strong>360°</strong>, nie 180° nie. Teken een hoeklyn: die vierhoek verdeel in twee driehoeke, <span class="math">2 × 180° = 360°</span>.</span></div><div class="g8-sim" data-sim="1003"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wanneer 'n diagonaal 'n parallelogram of ruit verdeel, kry jy twee driehoeke — en al die driehoek-hoekreëls geld binne elkeen.</span></div>
         `
       },

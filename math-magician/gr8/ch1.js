@@ -140,7 +140,8 @@ S — Subtraction }</div>
           <div class="example-step"><span class="step-num">2</span><span>Split 53: <span class="math">7 × (50 + 3)</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span><span class="math">= 7×50 + 7×3 = 350 + 21 = 371</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>The distributive property is the foundation of mental mathematics and later algebra. Mastering it now saves enormous time.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Worked example — use the properties to calculate mentally</div><div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">4 × 37 × 25</span> without a calculator.</span></div><div class="example-step"><span class="step-num">2</span><span>Commutative property: swap the order → <span class="math">4 × 25 × 37</span></span></div><div class="example-step"><span class="step-num">3</span><span>Associative property: group the easy pair → <span class="math">(4 × 25) × 37 = 100 × 37</span></span></div><div class="example-step"><span class="step-num">4</span><span>= <strong>3 700</strong></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistakes</strong> <br>• Subtraction and division are <strong>not</strong> commutative: <span class="math">10 − 4 = 6</span> but <span class="math">4 − 10 = −6</span>; <span class="math">12 ÷ 3 = 4</span> but <span class="math">3 ÷ 12 = ¼</span>.<br>• <span class="math">a × 0 = 0</span>, but <span class="math">a ÷ 0</span> has no answer — division by zero is undefined.</span></div><div class="g8-sim" data-sim="102"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>The distributive property is the foundation of mental mathematics and later algebra. Mastering it now saves enormous time.</span></div>
       `
     },
     questions: [
@@ -182,7 +183,8 @@ S — Subtraction }</div>
           <div class="example-step"><span class="step-num">2</span><span>Round: <span class="math">500 × 20 = 10 000</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Actual answer (11 201) is close — estimate confirms no big error.</span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Always estimate before calculating. If your answer is far from your estimate, you've likely made an error.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Breaking up numbers</div><div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">46 × 5</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Multiplying by 5 is the same as multiplying by 10 and halving: <span class="math">46 × 10 = 460</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">460 ÷ 2 = 230</span>, so <span class="math">46 × 5 = 230</span></span></div><div class="example-step"><span class="step-num">4</span><span>Another split: <span class="math">46 × 5 = 40 × 5 + 6 × 5 = 200 + 30 = 230</span> ✓</span></div></div><div class="g8-sim" data-sim="103"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Always estimate before calculating. If your answer is far from your estimate, you've likely made an error.</span></div>
       `
     },
     questions: [
@@ -224,7 +226,8 @@ S — Subtraction }</div>
           <div class="example-step"><span class="step-num">2</span><span>HCF of 36 and 48 is 12: <span class="math">36÷12 = 3</span>, <span class="math">48÷12 = 4</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Result: <span class="math">3/4</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Look for pairs that multiply to a round number like 100, 1000, or a multiple of 10. These make mental calculation easy.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Factoring out a common factor</div><div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">34 × 17 + 34 × 3</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Both products contain the factor 34, so take it out: <span class="math">34 × (17 + 3)</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">= 34 × 20 = 680</span></span></div><div class="example-step"><span class="step-num">4</span><span>This is the distributive property used backwards — it turns two hard products into one easy one.</span></div></div><div class="g8-sim" data-sim="104"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Look for pairs that multiply to a round number like 100, 1000, or a multiple of 10. These make mental calculation easy.</span></div>
       `
     },
     questions: [
@@ -339,6 +342,7 @@ S — Subtraction }</div>
         </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Always check that your parts add up to the original total. This one step catches almost all ratio errors.</span></div>
       
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake — mixed units</strong> Before you simplify a ratio, write both quantities in the <strong>same unit</strong>. <span class="math">50 cm : 2 m</span> is not <span class="math">25 : 1</span>: first write <span class="math">2 m = 200 cm</span>, so <span class="math">50 : 200 = 1 : 4</span>.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Ratio Simplifier & Divider</div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
@@ -409,6 +413,7 @@ S — Subtraction }</div>
         </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Always write the units in your answer. <em>"90"</em> is incomplete — <em>"90 km/h"</em> is correct.</span></div>
       
+          <div class="example-box"><div class="example-box-title">✏️ Comparing rates — which is the better buy?</div><div class="example-step"><span class="step-num">1</span><span>A 2 kg bag of rice costs R34 and a 5 kg bag costs R80.</span></div><div class="example-step"><span class="step-num">2</span><span>Unit price of the 2 kg bag: <span class="math">R34 ÷ 2 = R17 per kg</span></span></div><div class="example-step"><span class="step-num">3</span><span>Unit price of the 5 kg bag: <span class="math">R80 ÷ 5 = R16 per kg</span></span></div><div class="example-step"><span class="step-num">4</span><span>R16 &lt; R17, so the <strong>5 kg bag</strong> is the better buy. Compare unit rates, never the totals.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Rate Calculator</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Select units, enter any two values, leave one blank — the third is calculated automatically.</p>

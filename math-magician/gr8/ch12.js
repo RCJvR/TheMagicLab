@@ -25,6 +25,7 @@ MathMagician.registerChapter(12, {
               <strong>Comparing decimals:</strong> align decimal points, compare digit by digit from left to right.
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Ordering decimals</div><div class="example-step"><span class="step-num">1</span><span>Arrange from smallest to biggest: 0.45; 0.405; 0.5; 0.054</span></div><div class="example-step"><span class="step-num">2</span><span>Give them all three decimal places: 0.450; 0.405; 0.500; 0.054</span></div><div class="example-step"><span class="step-num">3</span><span>Compare as whole numbers of thousandths: 54 &lt; 405 &lt; 450 &lt; 500</span></div><div class="example-step"><span class="step-num">4</span><span>Answer: <strong>0.054; 0.405; 0.45; 0.5</strong></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> A longer decimal is not automatically bigger: <span class="math">0.5 > 0.405</span>, because 5 tenths is more than 4 tenths.</span></div><div class="g8-sim" data-sim="1201"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>When comparing or ordering decimals, write them with the same number of decimal places by adding zeros. e.g. 0.3 = 0.300, which makes it clear that 0.300 > 0.299.</span></div>
         `
       },
@@ -62,6 +63,7 @@ MathMagician.registerChapter(12, {
             <div class="example-step"><span class="step-num">1</span><span><span class="math">12.34 + 5.7 + 0.056</span>: align → 12.340 + 5.700 + 0.056 = 18.096</span></div>
             <div class="example-step"><span class="step-num">2</span><span><span class="math">20 − 7.345</span>: write as 20.000 − 7.345 = 12.655</span></div>
           </div>
+          <div class="g8-sim" data-sim="1202"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The most common mistake is misaligning decimal points. Always write calculations vertically in an exam — it prevents errors and shows method.</span></div>
         `
       },
@@ -160,7 +162,7 @@ MathMagician.registerChapter(12, {
             <div class="def-box-title">📖 Key rules</div>
             <p>
               <strong>Square:</strong> multiply the decimal by itself.<br>
-              <span class="math">(0.4)² = 0.4 × 0.4 = 0.16</span> (2 d.p. + 2 d.p. = 4 d.p.? No — check: 4×4=16, 2 d.p. total → 0.16)<br><br>
+              <span class="math">(0.4)² = 0.4 × 0.4 = 0.16</span> (4 × 4 = 16; 1 decimal place + 1 decimal place = 2 decimal places)<br><br>
               <strong>Square root:</strong> <span class="math">√0.16 = 0.4</span> (half the decimal places)<br><br>
               <strong>Cube:</strong> <span class="math">(0.2)³ = 0.2 × 0.2 × 0.2 = 0.008</span><br><br>
               <strong>Cube root:</strong> <span class="math">∛0.008 = 0.2</span><br><br>
@@ -168,6 +170,7 @@ MathMagician.registerChapter(12, {
               0.1²=0.01, 0.2²=0.04, 0.3²=0.09, 0.4²=0.16, 0.5²=0.25
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ More examples</div><div class="example-step"><span class="step-num">1</span><span><span class="math">1.2² = 1.2 × 1.2 = 1.44</span> (12 × 12 = 144; 2 decimal places)</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">0.03² = 0.0009</span> (3 × 3 = 9; 2 + 2 = 4 decimal places)</span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">√1.69 = 1.3</span>, because <span class="math">1.3 × 1.3 = 1.69</span></span></div><div class="example-step"><span class="step-num">4</span><span><span class="math">∛0.027 = 0.3</span>, because <span class="math">0.3 × 0.3 × 0.3 = 0.027</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> <span class="math">0.3² = 0.09</span>, not <span class="math">0.9</span>. Squaring a number between 0 and 1 makes it <strong>smaller</strong>.</span></div><div class="g8-sim" data-sim="1204"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For √ of a decimal: pair the digits from the decimal point outward. Or convert to a fraction first — <span class="math">√0.36 = √(36/100) = 6/10 = 0.6</span>.</span></div>
         `
       },
@@ -209,6 +212,7 @@ MathMagician.registerChapter(12, {
             <div class="example-step"><span class="step-num">1</span><span>Estimate <span class="math">4.87 × 3.12</span>: round to <span class="math">5 × 3 = 15</span>. Actual ≈ 15.19 ✓</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Estimate <span class="math">√26.1</span>: nearest perfect square is 25 → estimate ≈ 5.1</span></div>
           </div>
+          <div class="g8-sim" data-sim="1205"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always estimate before calculating in exams — it tells you if your answer is in the right ballpark. If you get 150 when your estimate was 15, you made a decimal-point error.</span></div>
         `
       },

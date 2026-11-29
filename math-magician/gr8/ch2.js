@@ -29,7 +29,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">1</span><span>Count up in 3s from −9: <span class="math">−9, −6, −3, 0, 3, 6, 9</span></span></div>
           <div class="example-step"><span class="step-num">2</span><span>Count down in 4s from 8: <span class="math">8, 4, 0, −4, −8, −12</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Think of the number line as a thermometer. Numbers below zero are like temperatures below freezing.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Integers in context</div><div class="example-step"><span class="step-num">1</span><span>At 18:00 the temperature in Sutherland is 4 °C. It drops 2 °C every hour.</span></div><div class="example-step"><span class="step-num">2</span><span>Count down in 2s: <span class="math">4; 2; 0; −2; −4</span></span></div><div class="example-step"><span class="step-num">3</span><span>So at 22:00 (four hours later) it is <strong>−4 °C</strong>.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> When you count through zero, zero is a step too: counting down in 3s from 2 gives <span class="math">2; −1; −4</span>, not <span class="math">2; 1; −1</span>.</span></div><div class="g8-sim" data-sim="201"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Think of the number line as a thermometer. Numbers below zero are like temperatures below freezing.</span></div>
       `
     },
     questions: [
@@ -153,7 +154,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">2</span><span><span class="math">(−6) + (+10)</span> → different signs: <span class="math">10 − 6 = 4</span>, positive wins → <span class="math">+4</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span><span class="math">(+5) + (−5)</span> → opposites cancel → <span class="math">0</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Use a number line to visualise: positive = move right, negative = move left.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Adding three integers in context</div><div class="example-step"><span class="step-num">1</span><span>A diver is at −12 m. She rises 5 m, then sinks 8 m. Where is she?</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">(−12) + (+5) + (−8)</span></span></div><div class="example-step"><span class="step-num">3</span><span>Left to right: <span class="math">(−12) + 5 = −7</span>, then <span class="math">(−7) + (−8) = −15</span></span></div><div class="example-step"><span class="step-num">4</span><span>She is at <strong>−15 m</strong>.</span></div></div><div class="g8-sim" data-sim="203"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Use a number line to visualise: positive = move right, negative = move left.</span></div>
       `
     },
     questions: [
@@ -192,7 +194,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">2</span><span>Rewrite: <span class="math">3 + (+8)</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Result: <span class="math">11</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>"Minus a minus is a plus" — subtracting a negative means moving right on the number line, making the result bigger.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ More examples</div><div class="example-step"><span class="step-num">1</span><span><span class="math">−7 − 3 = −7 + (−3) = −10</span> (you move further left)</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">−2 − (−9) = −2 + 9 = 7</span> (subtracting a negative moves right)</span></div><div class="example-step"><span class="step-num">3</span><span><strong>Difference in temperature:</strong> from −3 °C to 5 °C the rise is <span class="math">5 − (−3) = 5 + 3 = 8</span> °C.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> Only the number being subtracted changes sign. In <span class="math">−4 − (−6)</span>, the −4 stays −4: <span class="math">−4 + 6 = 2</span>.</span></div><div class="g8-sim" data-sim="204"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>"Minus a minus is a plus" — subtracting a negative means moving right on the number line, making the result bigger.</span></div>
       `
     },
     questions: [
@@ -311,7 +314,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">2</span><span>Different signs → negative result</span></div>
           <div class="example-step"><span class="step-num">3</span><span><span class="math">48 ÷ 6 = 8</span>, so answer is <span class="math">−8</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Division and multiplication share the same sign rules. Mastering one means mastering the other.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ More than one step</div><div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">(−36) ÷ (−4) ÷ 3</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Left to right: <span class="math">(−36) ÷ (−4) = 9</span> (same signs → positive)</span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">9 ÷ 3 = 3</span></span></div><div class="example-step"><span class="step-num">4</span><span>Calculate <span class="math">(−8) × 6 ÷ (−12)</span>: <span class="math">(−8) × 6 = −48</span>, then <span class="math">(−48) ÷ (−12) = 4</span>.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Remember</strong> <span class="math">0 ÷ (−5) = 0</span>, but <span class="math">(−5) ÷ 0</span> is undefined — you can never divide by zero.</span></div><div class="g8-sim" data-sim="206"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Division and multiplication share the same sign rules. Mastering one means mastering the other.</span></div>
       `
     },
     questions: [
@@ -346,7 +350,8 @@ MathMagician.registerChapter(2, {
             <span class="math">= −12 + 6 = −6</span>
           </p>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Subtraction and division are not commutative or associative. Only use these properties for addition and multiplication.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Worked example — the distributive property with integers</div><div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">(−6) × 99</span> mentally.</span></div><div class="example-step"><span class="step-num">2</span><span>Write 99 as <span class="math">100 − 1</span>: <span class="math">(−6) × (100 − 1)</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">= (−6) × 100 − (−6) × 1 = −600 + 6</span></span></div><div class="example-step"><span class="step-num">4</span><span>= <strong>−594</strong></span></div><div class="example-step"><span class="step-num">5</span><span>Counter-example: <span class="math">(10 − 4) − 3 = 3</span> but <span class="math">10 − (4 − 3) = 9</span>, so subtraction is not associative.</span></div></div><div class="g8-sim" data-sim="207"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Subtraction and division are not commutative or associative. Only use these properties for addition and multiplication.</span></div>
       `
     },
     questions: [

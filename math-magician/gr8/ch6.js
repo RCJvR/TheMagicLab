@@ -47,6 +47,7 @@ MathMagician.registerChapter(6, {
               "The square of y less twice y" → <span class="math">y² − 2y</span>
             </p>
           </div>
+          <div class="g8-sim" data-sim="601"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The word "of" in algebra usually means multiply. "Half of x" = ½x = x/2.</span></div>
         `
       },
@@ -91,6 +92,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span>x terms: <span class="math">5x</span> and <span class="math">−3x</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Constants: <span class="math">4</span> and <span class="math">1</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Now simplify</div><div class="example-step"><span class="step-num">1</span><span>Simplify <span class="math">3x² + 5x − 2x² + 4 − 3x + 1</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Group like terms: <span class="math">(3x² − 2x²) + (5x − 3x) + (4 + 1)</span></span></div><div class="example-step"><span class="step-num">3</span><span>Add the coefficients in each group: <span class="math">x² + 2x + 5</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistakes</strong> <br>• <span class="math">3x + 2y</span> cannot be simplified — it is <strong>not</strong> <span class="math">5xy</span>.<br>• <span class="math">x² + x² = 2x²</span>, not <span class="math">x⁴</span>: when you add like terms, the exponent stays the same.</span></div><div class="g8-sim" data-sim="602"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Think of like terms like fruit: 3 apples + 5 apples = 8 apples. But 3 apples + 5 oranges stays as is — you can't combine them.</span></div>
         `
       },
@@ -138,6 +140,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span>Group: <span class="math">(4x²−2x²) + (−3x−x) + (1+5)</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Result: <span class="math">2x² − 4x + 6</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="603"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The most common error is forgetting to change the sign of every term when subtracting a bracket. Write out the distribution step explicitly every time.</span></div>
         `
       },
@@ -190,6 +193,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span><span class="math">−3y × (−5) = +15y</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Result: <span class="math">−6y² + 15y</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="604"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For <span class="math">aˣ × aʸ = aˣ⁺ʸ</span> — add exponents when multiplying same base. For coefficients, just multiply normally.</span></div>
         `
       },
@@ -244,6 +248,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">(8a³÷4a) − (12a²÷4a) + (4a÷4a)</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">2a² − 3a + 1</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="605"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Divide <strong>every</strong> term in the bracket by the monomial — a common error is forgetting to divide the last term or the constant.</span></div>
         `
       },

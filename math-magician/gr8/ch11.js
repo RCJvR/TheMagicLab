@@ -104,6 +104,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">3½ − 1¾</span>: convert → <span class="math">7/2 − 7/4 = 14/4 − 7/4 = 7/4 = 1¾</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">1/2 + 2/3 − 1/4</span>: LCD = 12 → <span class="math">6/12 + 8/12 − 3/12 = 11/12</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> Never add the denominators: <span class="math">1/2 + 1/3</span> is <strong>not</strong> <span class="math">2/5</span>. Half a pizza plus a third of a pizza is more than half a pizza, but <span class="math">2/5</span> is less than a half. Use the LCD: <span class="math">3/6 + 2/6 = 5/6</span>.</span></div><div class="g8-sim" data-sim="1102"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Find the LCD by listing multiples of each denominator until you find the first one they share. e.g. for 3 and 4: multiples of 4 are 4, 8, <strong>12</strong>; 12 ÷ 3 = 4 ✓</span></div>
         `
       },
@@ -145,6 +146,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">1½ × 2⅔</span>: convert → <span class="math">3/2 × 8/3 = 24/6 = 4</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Find ¾ of 40: <span class="math">3/4 × 40 = 120/4 = 30</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Good to know</strong> <br>• You do <strong>not</strong> need a common denominator to multiply — that is only for adding and subtracting.<br>• Multiplying by a proper fraction makes a number smaller: <span class="math">3/4 × 40 = 30</span>, which is less than 40.</span></div><div class="g8-sim" data-sim="1103"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>"Of" means multiply: "¾ of 24" = <span class="math">3/4 × 24 = 18</span>. This comes up constantly in word problems.</span></div>
         `
       },
@@ -184,6 +186,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">2½ ÷ 1¼</span>: → <span class="math">5/2 ÷ 5/4 = 5/2 × 4/5 = 20/10 = 2</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">6 ÷ 3/4 = 6/1 × 4/3 = 24/3 = 8</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> Flip only the <strong>second</strong> fraction (the divisor). <span class="math">2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6</span>. Flipping the first fraction gives a wrong answer.</span></div><div class="g8-sim" data-sim="1104"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Dividing by a fraction less than 1 gives a bigger answer (you're seeing how many times a small part fits into something). This is a good way to check: does my answer make sense?</span></div>
         `
       },
@@ -221,6 +224,7 @@ MathMagician.registerChapter(11, {
               <span class="math">∛(8/27) = 2/3</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span><span class="math">(3/5)² = 3²/5² = 9/25</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">√(25/36) = √25/√36 = 5/6</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">(2/5)³ = 2³/5³ = 8/125</span></span></div><div class="example-step"><span class="step-num">4</span><span>Mixed number: write it as an improper fraction first. <span class="math">(1½)² = (3/2)² = 9/4 = 2¼</span></span></div><div class="example-step"><span class="step-num">5</span><span><span class="math">√(2 7/9) = √(25/9) = 5/3 = 1⅔</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistakes</strong> <br>• <span class="math">(2/3)² = 4/9</span>, not <span class="math">4/3</span> — square the denominator too.<br>• <span class="math">(1½)²</span> is <strong>not</strong> <span class="math">1¼</span>: you cannot square the whole number and the fraction separately.</span></div><div class="g8-sim" data-sim="1105"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always square (or cube) both numerator and denominator separately. Don't square just one part of the fraction.</span></div>
         `
       },
@@ -258,6 +262,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">3</span><span>Multiply: <span class="math">¾ × 2/3 = 6/12 = 1/2</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Now add/subtract: <span class="math">1/2 + 1/2 − 1/16 = 1 − 1/16 = 15/16</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="1106"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Write every step — even if you can do parts mentally. One slip in a mixed calculation loses multiple marks, but clear working earns method marks even if the final answer is wrong.</span></div>
         `
       },
@@ -294,6 +299,7 @@ MathMagician.registerChapter(11, {
               2 km = 2000 m → <span class="math">600/2000 = 3/10</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ In context</div><div class="example-step"><span class="step-num">1</span><span>A class has 32 learners and 12 of them walk to school. What fraction walk?</span></div><div class="example-step"><span class="step-num">2</span><span>Part over whole: <span class="math">12/32</span></span></div><div class="example-step"><span class="step-num">3</span><span>HCF of 12 and 32 is 4: <span class="math">12/32 = 3/8</span></span></div><div class="example-step"><span class="step-num">4</span><span>So <strong>3/8</strong> of the class walk to school, and <span class="math">1 − 3/8 = 5/8</span> do not.</span></div></div><div class="g8-sim" data-sim="1107"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always convert to the <strong>same unit</strong> before writing one quantity as a fraction of another. Mixed units give the wrong answer.</span></div>
         `
       },
@@ -328,6 +334,7 @@ MathMagician.registerChapter(11, {
               e.g. 18 out of 25 = <span class="math">18/25 × 100 = 72%</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>Write <span class="math">3/8</span> as a percentage: <span class="math">3/8 × 100 = 300/8 = 37.5%</span></span></div><div class="example-step"><span class="step-num">2</span><span>A learner scores 42 out of 60. Percentage: <span class="math">42/60 × 100 = 70%</span></span></div><div class="example-step"><span class="step-num">3</span><span>Write 64% as a fraction in simplest form: <span class="math">64/100 = 16/25</span></span></div></div><div class="g8-sim" data-sim="1108"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>10% of any amount = divide by 10. From there: 5% = half of 10%, 20% = double 10%, 15% = 10% + 5%. Mental maths shortcuts save time in exams.</span></div>
         `
       },
@@ -364,6 +371,7 @@ MathMagician.registerChapter(11, {
               e.g. R200 decreased by 10%: <span class="math">200 × 0.90 = R180</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>A jacket's price goes up from R350 to R392. Find the percentage increase.</span></div><div class="example-step"><span class="step-num">2</span><span>Increase = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — always divide by the <strong>original</strong> amount.</span></div><div class="example-step"><span class="step-num">4</span><span>A R480 phone is on sale at 15% off. Sale price: <span class="math">480 × (1 − 0.15) = 480 × 0.85 = R408</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> An increase of 10% followed by a decrease of 10% does <strong>not</strong> bring you back to the start: <span class="math">R200 → R220 → R198</span>, because the second 10% is worked out on R220.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — % Change Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;margin-top:8px;">

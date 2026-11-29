@@ -25,6 +25,7 @@ MathMagician.registerChapter(12, {
               <strong>Vergelyking van desimale:</strong> belyn die desimale kommas, vergelyk syfer vir syfer van links na regs.
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Desimale getalle orden</div><div class="example-step"><span class="step-num">1</span><span>Rangskik van klein na groot: 0,45; 0,405; 0,5; 0,054</span></div><div class="example-step"><span class="step-num">2</span><span>Gee hulle almal drie desimale plekke: 0,450; 0,405; 0,500; 0,054</span></div><div class="example-step"><span class="step-num">3</span><span>Vergelyk as heelgetalle duisendstes: 54 &lt; 405 &lt; 450 &lt; 500</span></div><div class="example-step"><span class="step-num">4</span><span>Antwoord: <strong>0,054; 0,405; 0,45; 0,5</strong></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Langer desimale getal is nie outomaties groter nie: <span class="math">0,5 > 0,405</span>, want 5 tiendes is meer as 4 tiendes.</span></div><div class="g8-sim" data-sim="1201"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wanneer jy desimale vergelyk of orden, skryf hulle met dieselfde aantal desimale plekke deur nulle by te voeg. bv. 0.3 = 0.300, wat dit duidelik maak dat 0.300 > 0.299.</span></div>
         `
       },
@@ -62,6 +63,7 @@ MathMagician.registerChapter(12, {
             <div class="example-step"><span class="step-num">1</span><span><span class="math">12.34 + 5.7 + 0.056</span>: belyn → 12.340 + 5.700 + 0.056 = 18.096</span></div>
             <div class="example-step"><span class="step-num">2</span><span><span class="math">20 − 7.345</span>: skryf as 20.000 − 7.345 = 12.655</span></div>
           </div>
+          <div class="g8-sim" data-sim="1202"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die algemeenste fout is om die desimale kommas verkeerd te belyn. Skryf berekeninge altyd vertikaal in 'n eksamen — dit voorkom foute en wys jou metode.</span></div>
         `
       },
@@ -160,7 +162,7 @@ MathMagician.registerChapter(12, {
             <div class="def-box-title">📖 Sleutelreëls</div>
             <p>
               <strong>Kwadraat:</strong> vermenigvuldig die desimaal met homself.<br>
-              <span class="math">(0.4)² = 0.4 × 0.4 = 0.16</span> (2 d.p. + 2 d.p. = 4 d.p.? Nee — kontroleer: 4×4=16, 2 d.p. totaal → 0.16)<br><br>
+              <span class="math">(0.4)² = 0.4 × 0.4 = 0.16</span> (4 × 4 = 16; 1 desimale plek + 1 desimale plek = 2 desimale plekke)<br><br>
               <strong>Vierkantswortel:</strong> <span class="math">√0.16 = 0.4</span> (die helfte van die desimale plekke)<br><br>
               <strong>Kubus:</strong> <span class="math">(0.2)³ = 0.2 × 0.2 × 0.2 = 0.008</span><br><br>
               <strong>Derdemagswortel:</strong> <span class="math">∛0.008 = 0.2</span><br><br>
@@ -168,6 +170,7 @@ MathMagician.registerChapter(12, {
               0.1²=0.01, 0.2²=0.04, 0.3²=0.09, 0.4²=0.16, 0.5²=0.25
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Nog voorbeelde</div><div class="example-step"><span class="step-num">1</span><span><span class="math">1,2² = 1,2 × 1,2 = 1,44</span> (12 × 12 = 144; 2 desimale plekke)</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">0,03² = 0,0009</span> (3 × 3 = 9; 2 + 2 = 4 desimale plekke)</span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">√1,69 = 1,3</span>, want <span class="math">1,3 × 1,3 = 1,69</span></span></div><div class="example-step"><span class="step-num">4</span><span><span class="math">∛0,027 = 0,3</span>, want <span class="math">0,3 × 0,3 × 0,3 = 0,027</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> <span class="math">0,3² = 0,09</span>, nie <span class="math">0,9</span> nie. As jy ’n getal tussen 0 en 1 kwadreer, word dit <strong>kleiner</strong>.</span></div><div class="g8-sim" data-sim="1204"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir √ van 'n desimaal: groepeer die syfers in pare vanaf die desimale komma na buite. Of skakel eers om na 'n breuk — <span class="math">√0.36 = √(36/100) = 6/10 = 0.6</span>.</span></div>
         `
       },
@@ -209,6 +212,7 @@ MathMagician.registerChapter(12, {
             <div class="example-step"><span class="step-num">1</span><span>Skat <span class="math">4.87 × 3.12</span>: rond af tot <span class="math">5 × 3 = 15</span>. Werklik ≈ 15.19 ✓</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Skat <span class="math">√26.1</span>: naaste volkome kwadraat is 25 → skatting ≈ 5.1</span></div>
           </div>
+          <div class="g8-sim" data-sim="1205"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skat altyd voordat jy in eksamens bereken — dit wys jou of jou antwoord in die regte omgewing is. As jy 150 kry terwyl jou skatting 15 was, het jy 'n fout met die desimale komma gemaak.</span></div>
         `
       },

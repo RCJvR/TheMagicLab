@@ -29,6 +29,7 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">1</span><span>Cube s = 4 cm: <span class="math">SA = 6 × 4² = 6 × 16 = 96 cm²</span></span></div>
             <div class="example-step"><span class="step-num">2</span><span>Box 5 × 3 × 2: <span class="math">SA = 2(5×3 + 5×2 + 3×2) = 2(15+10+6) = 2(31) = 62 cm²</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> A box has <strong>six</strong> faces. Calculating <span class="math">lb + lh + bh</span> gives only three of them — remember to multiply by 2.</span></div><div class="g8-sim" data-sim="1501"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Draw and label the net before calculating. Label each face's dimensions — this prevents missing faces or using wrong dimensions.</span></div>
         `
       },
@@ -68,6 +69,7 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">3</span><span>Perimeter of triangle: <span class="math">3 + 4 + 5 = 12 cm</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><span class="math">SA = 2(6) + 12 × 10 = 12 + 120 = 132 cm²</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="1502"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always find the perimeter of the triangle cross-section first — this gives the combined width of the three rectangular faces.</span></div>
         `
       },
@@ -110,6 +112,7 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">2</span><span>Box 10 × 8 × 5: <span class="math">V = 400 cm³ = 0.4 litres</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Swimming pool 25 × 10 × 2 m: <span class="math">V = 500 m³ = 500 000 litres</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Volume and capacity</div><div class="example-step"><span class="step-num">1</span><span>A fish tank is 50 cm long, 30 cm wide and 40 cm high. How many litres does it hold?</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">V = 50 × 30 × 40 = 60 000 cm³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">1 cm³ = 1 ml</span> and <span class="math">1 000 ml = 1 ℓ</span>, so <span class="math">60 000 cm³ = 60 ℓ</span></span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Volume & Capacity Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px;">
@@ -190,7 +193,8 @@ MathMagician.registerChapter(15, {
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M10 18 L24 10 L38 18 L38 32 L24 40 L10 32 Z"/><path d="M10 18 L24 26 L38 18"/><path d="M24 26 L24 40"/></svg>
                 <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cube</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">side = s</div></div>
               </div>
-              <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
+              <div class="g8-sim" data-sim="1504"></div>
+          <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
                 <div class="math-block" style="margin:0 0 5px;padding:7px 10px;font-size:13px;">SA = 6s&sup2;</div>
                 <div class="math-block" style="margin:0;padding:7px 10px;font-size:13px;">V = s&sup3;</div>
@@ -270,7 +274,8 @@ MathMagician.registerChapter(15, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>When you double all dimensions, surface area multiplies by 4 and volume multiplies by 8. Use the investigation approach: calculate both the original and scaled shapes and compare the results.</span></div>
-        <div class="tip-box" style="border-color:rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);"><span class="tip-icon">📚</span><span><strong>Grade 9:</strong> The formal rule (SA scales by k², Volume by k³) is generalised in Grade 9. At Grade 8 you need to be able to investigate and describe what happens — not state the algebraic rule.</span></div>
+        <div class="tip-box" style="border-color:rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);"><span class="tip-icon">📚</span><span><strong>Grade 9:</strong> The formal rule (SA scales by k², Volume by k³) is generalised in Grade 9. At Grade 8 you need to be able to investigate and describe what happens — not state the algebraic rule.</span></div><div class="g8-sim" data-sim="1505"></div>
+          
         `
       },
       questions: [

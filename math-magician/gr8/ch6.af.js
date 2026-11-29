@@ -47,6 +47,7 @@ MathMagician.registerChapter(6, {
               "Die kwadraat van y min twee keer y" → <span class="math">y² − 2y</span>
             </p>
           </div>
+          <div class="g8-sim" data-sim="601"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die woord "van" in algebra beteken gewoonlik vermenigvuldig. "Die helfte van x" = ½x = x/2.</span></div>
         `
       },
@@ -91,6 +92,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span>x-terme: <span class="math">5x</span> en <span class="math">−3x</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Konstantes: <span class="math">4</span> en <span class="math">1</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Vereenvoudig nou</div><div class="example-step"><span class="step-num">1</span><span>Vereenvoudig <span class="math">3x² + 5x − 2x² + 4 − 3x + 1</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Groepeer gelyksoortige terme: <span class="math">(3x² − 2x²) + (5x − 3x) + (4 + 1)</span></span></div><div class="example-step"><span class="step-num">3</span><span>Tel die koëffisiënte in elke groep op: <span class="math">x² + 2x + 5</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene foute</strong> <br>• <span class="math">3x + 2y</span> kan nie vereenvoudig word nie — dit is <strong>nie</strong> <span class="math">5xy</span> nie.<br>• <span class="math">x² + x² = 2x²</span>, nie <span class="math">x⁴</span> nie: as jy gelyksoortige terme optel, bly die eksponent dieselfde.</span></div><div class="g8-sim" data-sim="602"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Dink aan gelyksoortige terme soos vrugte: 3 appels + 5 appels = 8 appels. Maar 3 appels + 5 lemoene bly soos dit is — jy kan hulle nie kombineer nie.</span></div>
         `
       },
@@ -138,6 +140,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span>Groepeer: <span class="math">(4x²−2x²) + (−3x−x) + (1+5)</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Resultaat: <span class="math">2x² − 4x + 6</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="603"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die algemeenste fout is om te vergeet om die teken van elke term te verander wanneer jy 'n hakie aftrek. Skryf die versprei-stap elke keer eksplisiet uit.</span></div>
         `
       },
@@ -190,6 +193,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span><span class="math">−3y × (−5) = +15y</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Resultaat: <span class="math">−6y² + 15y</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="604"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir <span class="math">aˣ × aʸ = aˣ⁺ʸ</span> — tel eksponente bymekaar wanneer jy dieselfde grondtal vermenigvuldig. Vir koëffisiënte, vermenigvuldig net normaalweg.</span></div>
         `
       },
@@ -244,6 +248,7 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">(8a³÷4a) − (12a²÷4a) + (4a÷4a)</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">2a² − 3a + 1</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="605"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Deel <strong>elke</strong> term in die hakie deur die monoom — 'n algemene fout is om te vergeet om die laaste term of die konstante te deel.</span></div>
         `
       },

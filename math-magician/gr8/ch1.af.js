@@ -140,7 +140,8 @@ S — Aftrekking }</div>
           <div class="example-step"><span class="step-num">2</span><span>Verdeel 53: <span class="math">7 × (50 + 3)</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span><span class="math">= 7×50 + 7×3 = 350 + 21 = 371</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Die distributiewe eienskap is die grondslag van hoofrekene en later algebra. As jy dit nou onder die knie kry, spaar dit later baie tyd.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld — gebruik die eienskappe om in jou kop te bereken</div><div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">4 × 37 × 25</span> sonder ’n sakrekenaar.</span></div><div class="example-step"><span class="step-num">2</span><span>Kommutatiewe eienskap: ruil die volgorde om → <span class="math">4 × 25 × 37</span></span></div><div class="example-step"><span class="step-num">3</span><span>Assosiatiewe eienskap: groepeer die maklike paar → <span class="math">(4 × 25) × 37 = 100 × 37</span></span></div><div class="example-step"><span class="step-num">4</span><span>= <strong>3 700</strong></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene foute</strong> <br>• Aftrekking en deling is <strong>nie</strong> kommutatief nie: <span class="math">10 − 4 = 6</span> maar <span class="math">4 − 10 = −6</span>; <span class="math">12 ÷ 3 = 4</span> maar <span class="math">3 ÷ 12 = ¼</span>.<br>• <span class="math">a × 0 = 0</span>, maar <span class="math">a ÷ 0</span> het geen antwoord nie — deling deur nul is ongedefinieer.</span></div><div class="g8-sim" data-sim="102"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Die distributiewe eienskap is die grondslag van hoofrekene en later algebra. As jy dit nou onder die knie kry, spaar dit later baie tyd.</span></div>
       `
     },
     questions: [
@@ -182,7 +183,8 @@ S — Aftrekking }</div>
           <div class="example-step"><span class="step-num">2</span><span>Rond af: <span class="math">500 × 20 = 10 000</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Die werklike antwoord (11 201) is naby — die skatting bevestig dat daar geen groot fout is nie.</span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Skat altyd voordat jy bereken. As jou antwoord ver van jou skatting af is, het jy waarskynlik 'n fout gemaak.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Getalle opbreek</div><div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">46 × 5</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Om met 5 te vermenigvuldig, is dieselfde as om met 10 te vermenigvuldig en te halveer: <span class="math">46 × 10 = 460</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">460 ÷ 2 = 230</span>, dus <span class="math">46 × 5 = 230</span></span></div><div class="example-step"><span class="step-num">4</span><span>Nog ’n opbreking: <span class="math">46 × 5 = 40 × 5 + 6 × 5 = 200 + 30 = 230</span> ✓</span></div></div><div class="g8-sim" data-sim="103"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Skat altyd voordat jy bereken. As jou antwoord ver van jou skatting af is, het jy waarskynlik 'n fout gemaak.</span></div>
       `
     },
     questions: [
@@ -224,7 +226,8 @@ S — Aftrekking }</div>
           <div class="example-step"><span class="step-num">2</span><span>GGD van 36 en 48 is 12: <span class="math">36÷12 = 3</span>, <span class="math">48÷12 = 4</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Antwoord: <span class="math">3/4</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Soek na pare wat vermenigvuldig tot 'n ronde getal soos 100, 1000, of 'n veelvoud van 10. Dit maak hoofrekene maklik.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ ’n Gemeenskaplike faktor uithaal</div><div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">34 × 17 + 34 × 3</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Albei produkte bevat die faktor 34, dus haal dit uit: <span class="math">34 × (17 + 3)</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">= 34 × 20 = 680</span></span></div><div class="example-step"><span class="step-num">4</span><span>Dit is die distributiewe eienskap agteruit gebruik — dit maak twee moeilike produkte een maklike produk.</span></div></div><div class="g8-sim" data-sim="104"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Soek na pare wat vermenigvuldig tot 'n ronde getal soos 100, 1000, of 'n veelvoud van 10. Dit maak hoofrekene maklik.</span></div>
       `
     },
     questions: [
@@ -339,6 +342,7 @@ S — Aftrekking }</div>
         </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Kontroleer altyd dat jou dele optel tot die oorspronklike totaal. Hierdie enkele stap vang byna alle foute met verhoudings.</span></div>
 
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout — gemengde eenhede</strong> Voordat jy ’n verhouding vereenvoudig, skryf albei hoeveelhede in <strong>dieselfde eenheid</strong>. <span class="math">50 cm : 2 m</span> is nie <span class="math">25 : 1</span> nie: skryf eers <span class="math">2 m = 200 cm</span>, dus <span class="math">50 : 200 = 1 : 4</span>.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Verhoudingvereenvoudiger & -verdeler</div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
@@ -409,6 +413,7 @@ S — Aftrekking }</div>
         </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Skryf altyd die eenhede in jou antwoord. <em>"90"</em> is onvolledig — <em>"90 km/h"</em> is korrek.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Tempo’s vergelyk — wat is die beter koop?</div><div class="example-step"><span class="step-num">1</span><span>’n Sak rys van 2 kg kos R34 en ’n sak van 5 kg kos R80.</span></div><div class="example-step"><span class="step-num">2</span><span>Eenheidsprys van die 2 kg-sak: <span class="math">R34 ÷ 2 = R17 per kg</span></span></div><div class="example-step"><span class="step-num">3</span><span>Eenheidsprys van die 5 kg-sak: <span class="math">R80 ÷ 5 = R16 per kg</span></span></div><div class="example-step"><span class="step-num">4</span><span>R16 &lt; R17, dus is die <strong>5 kg-sak</strong> die beter koop. Vergelyk eenheidstempo’s, nooit die totale nie.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Tempo-berekenaar</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Kies eenhede, voer enige twee waardes in, laat een oop — die derde word outomaties bereken.</p>

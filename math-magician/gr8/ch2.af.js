@@ -29,7 +29,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">1</span><span>Tel op in 3'e vanaf −9: <span class="math">−9, −6, −3, 0, 3, 6, 9</span></span></div>
           <div class="example-step"><span class="step-num">2</span><span>Tel af in 4'e vanaf 8: <span class="math">8, 4, 0, −4, −8, −12</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Dink aan die getallelyn soos 'n termometer. Getalle onder nul is soos temperature onder vriespunt.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Heelgetalle in konteks</div><div class="example-step"><span class="step-num">1</span><span>Om 18:00 is die temperatuur in Sutherland 4 °C. Dit daal elke uur met 2 °C.</span></div><div class="example-step"><span class="step-num">2</span><span>Tel af in 2’e: <span class="math">4; 2; 0; −2; −4</span></span></div><div class="example-step"><span class="step-num">3</span><span>Dus om 22:00 (vier uur later) is dit <strong>−4 °C</strong>.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> As jy deur nul tel, is nul ook ’n tree: as jy van 2 af in 3’e aftel, kry jy <span class="math">2; −1; −4</span>, nie <span class="math">2; 1; −1</span> nie.</span></div><div class="g8-sim" data-sim="201"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Dink aan die getallelyn soos 'n termometer. Getalle onder nul is soos temperature onder vriespunt.</span></div>
       `
     },
     questions: [
@@ -153,7 +154,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">2</span><span><span class="math">(−6) + (+10)</span> → verskillende tekens: <span class="math">10 − 6 = 4</span>, positief wen → <span class="math">+4</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span><span class="math">(+5) + (−5)</span> → teenoorgesteldes kanselleer → <span class="math">0</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Gebruik 'n getallelyn om te visualiseer: positief = beweeg regs, negatief = beweeg links.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Drie heelgetalle in konteks optel</div><div class="example-step"><span class="step-num">1</span><span>’n Duiker is op −12 m. Sy styg 5 m en sak dan 8 m. Waar is sy?</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">(−12) + (+5) + (−8)</span></span></div><div class="example-step"><span class="step-num">3</span><span>Van links na regs: <span class="math">(−12) + 5 = −7</span>, dan <span class="math">(−7) + (−8) = −15</span></span></div><div class="example-step"><span class="step-num">4</span><span>Sy is op <strong>−15 m</strong>.</span></div></div><div class="g8-sim" data-sim="203"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Gebruik 'n getallelyn om te visualiseer: positief = beweeg regs, negatief = beweeg links.</span></div>
       `
     },
     questions: [
@@ -192,7 +194,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">2</span><span>Herskryf: <span class="math">3 + (+8)</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Resultaat: <span class="math">11</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>"Minus 'n minus is 'n plus" — om 'n negatiewe getal af te trek beteken jy beweeg regs op die getallelyn, wat die resultaat groter maak.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Nog voorbeelde</div><div class="example-step"><span class="step-num">1</span><span><span class="math">−7 − 3 = −7 + (−3) = −10</span> (jy beweeg verder links)</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">−2 − (−9) = −2 + 9 = 7</span> (om ’n negatiewe getal af te trek, skuif jou regs)</span></div><div class="example-step"><span class="step-num">3</span><span><strong>Verskil in temperatuur:</strong> van −3 °C tot 5 °C is die styging <span class="math">5 − (−3) = 5 + 3 = 8</span> °C.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Net die getal wat afgetrek word, verander van teken. In <span class="math">−4 − (−6)</span> bly −4 net −4: <span class="math">−4 + 6 = 2</span>.</span></div><div class="g8-sim" data-sim="204"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>"Minus 'n minus is 'n plus" — om 'n negatiewe getal af te trek beteken jy beweeg regs op die getallelyn, wat die resultaat groter maak.</span></div>
       `
     },
     questions: [
@@ -311,7 +314,8 @@ MathMagician.registerChapter(2, {
           <div class="example-step"><span class="step-num">2</span><span>Verskillende tekens → negatiewe resultaat</span></div>
           <div class="example-step"><span class="step-num">3</span><span><span class="math">48 ÷ 6 = 8</span>, dus is die antwoord <span class="math">−8</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Deling en vermenigvuldiging deel dieselfde tekenreëls. As jy een baasraak, raak jy die ander ook baas.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Meer as een stap</div><div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">(−36) ÷ (−4) ÷ 3</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Van links na regs: <span class="math">(−36) ÷ (−4) = 9</span> (dieselfde tekens → positief)</span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">9 ÷ 3 = 3</span></span></div><div class="example-step"><span class="step-num">4</span><span>Bereken <span class="math">(−8) × 6 ÷ (−12)</span>: <span class="math">(−8) × 6 = −48</span>, dan <span class="math">(−48) ÷ (−12) = 4</span>.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Onthou</strong> <span class="math">0 ÷ (−5) = 0</span>, maar <span class="math">(−5) ÷ 0</span> is ongedefinieer — jy kan nooit deur nul deel nie.</span></div><div class="g8-sim" data-sim="206"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Deling en vermenigvuldiging deel dieselfde tekenreëls. As jy een baasraak, raak jy die ander ook baas.</span></div>
       `
     },
     questions: [
@@ -346,7 +350,8 @@ MathMagician.registerChapter(2, {
             <span class="math">= −12 + 6 = −6</span>
           </p>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Aftrekking en deling is nie kommutatief of assosiatief nie. Gebruik hierdie eienskappe slegs vir optelling en vermenigvuldiging.</span></div>
+        <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld — die distributiewe eienskap met heelgetalle</div><div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">(−6) × 99</span> in jou kop.</span></div><div class="example-step"><span class="step-num">2</span><span>Skryf 99 as <span class="math">100 − 1</span>: <span class="math">(−6) × (100 − 1)</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">= (−6) × 100 − (−6) × 1 = −600 + 6</span></span></div><div class="example-step"><span class="step-num">4</span><span>= <strong>−594</strong></span></div><div class="example-step"><span class="step-num">5</span><span>Teenvoorbeeld: <span class="math">(10 − 4) − 3 = 3</span> maar <span class="math">10 − (4 − 3) = 9</span>, dus is aftrekking nie assosiatief nie.</span></div></div><div class="g8-sim" data-sim="207"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Aftrekking en deling is nie kommutatief of assosiatief nie. Gebruik hierdie eienskappe slegs vir optelling en vermenigvuldiging.</span></div>
       `
     },
     questions: [

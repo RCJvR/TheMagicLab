@@ -164,6 +164,7 @@ y  |  1   3   5   7   9</div>
             <div class="example-step"><span class="step-num">4</span><span>Reël: <span class="math">y = 3x + 2</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Kontroleer x=4: <span class="math">3(4)+2 = 14 ✓</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="502"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die verskil tussen opeenvolgende y-waardes is altyd gelyk aan die koëffisiënt van x in die formule.</span></div>
         `
       },
@@ -213,6 +214,7 @@ y  |  2   5   8  11  14</div>
               Konvensie: gebruik <span class="math">x</span> vir toevoer en <span class="math">y</span> vir uitvoer.
             </p>
           </div>
+          <div class="g8-sim" data-sim="503"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Om vlot tussen woord-, tabel- en simboliese vorme te kan beweeg, is een van die belangrikste vaardighede in wiskunde.</span></div>
         `
       },
@@ -253,6 +255,7 @@ y  |  2   5   8  11  14</div>
             <div class="example-step"><span class="step-num">3</span><span>Deel albei kante deur 5: <span class="math">x = (y + 3) ÷ 5</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Kontroleer met x=4: <span class="math">y = 5(4)−3 = 17</span>, en <span class="math">x = (17+3)÷5 = 4 ✓</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Ekwivalent of nie?</div><div class="example-step"><span class="step-num">1</span><span>Is <span class="math">y = 2(x + 3)</span> en <span class="math">y = 2x + 3</span> ekwivalent?</span></div><div class="example-step"><span class="step-num">2</span><span>Brei die eerste uit: <span class="math">2(x + 3) = 2x + 6</span>, wat nie <span class="math">2x + 3</span> is nie.</span></div><div class="example-step"><span class="step-num">3</span><span>Toets met <span class="math">x = 1</span>: <span class="math">2(1 + 3) = 8</span> maar <span class="math">2(1) + 3 = 5</span>.</span></div><div class="example-step"><span class="step-num">4</span><span>Hulle is <strong>nie</strong> ekwivalent nie. Een waarde wat verskillende uitsette gee, is genoeg om dit te wys.</span></div></div><div class="g8-sim" data-sim="504"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wat jy ook al aan een kant van 'n vergelyking doen, moet jy aan die ander kant ook doen. Dit hou die balans.</span></div>
         `
       },

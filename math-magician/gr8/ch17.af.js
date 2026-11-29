@@ -322,6 +322,7 @@ G ─────────┤
             </p>
           </div>
 
+          <div class="g8-sim" data-sim="1704"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skryf altyd die uitkomsruimte uit jou boomdiagram <strong>neer</strong> — moenie net die takke tel nie. Om te lys laat jou toe om waarskynlikhede van spesifieke gebeurtenisse akkuraat te vind.</span></div>
         `
       },

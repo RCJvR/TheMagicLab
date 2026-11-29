@@ -28,7 +28,8 @@ MathMagician.registerChapter(20, {
   <div class="mf-fig" data-fig='{"t":"geo","free":true,"w":300,"h":190,"view":[0,-4,28,21],"pad":26,"axes":{"x":"time (h)","y":"°C","o":false,"tx":6,"ty":5},"fn":[{"f":"8+10*Math.sin((x-8)*Math.PI/12)","c":"ac","dom":[0,24]}],"pts":{"M":[14,18],"m":[2,-2]},"dots":true,"names":{"M":"max","m":"min"},"lab":{"M":"n","m":"s"}}'></div>
   <p>The curve is <strong>non-linear</strong> and <strong>continuous</strong>. It decreases to a minimum of −2 °C at 02:00, increases to a maximum of 18 °C at 14:00, then decreases again.</p>
 </div>
-<div class="tip-box"><span class="tip-icon">💡</span><span>Steeper means faster change. A flat section always means “no change”, never “stopped drawing”.</span></div>
+<div class="g8-sim" data-sim="2001"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Steeper means faster change. A flat section always means “no change”, never “stopped drawing”.</span></div>
         `
       },
       questions: [
@@ -61,7 +62,8 @@ MathMagician.registerChapter(20, {
   <div class="example-step"><span class="step-num">3</span><span>Parts: steady increase (straight line up), constant (flat), fast decrease (steep line down).</span></div>
   <div class="mf-fig" data-fig='{"t":"geo","free":true,"w":300,"h":170,"pad":26,"view":[0,0,10,10],"axes":{"x":"time","y":"level","o":false},"pts":{"A":[0,0],"B":[4,8],"C":[7,8],"D":[8.5,0]},"nolab":["A","B","C","D"],"seg":[["A","B","ac"],["B","C","ac"],["C","D","ac"]],"txt":[[2,6.5,"filling","mu"],[5.5,9,"full","mu"],[9.2,4.5,"draining","mu"]]}'></div>
 </div>
-<div class="tip-box"><span class="tip-icon">💡</span><span>Check your sketch by telling the story back from the graph. If the story does not match, change the graph.</span></div>
+<div class="g8-sim" data-sim="2002"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Check your sketch by telling the story back from the graph. If the story does not match, change the graph.</span></div>
         `
       },
       questions: [
@@ -96,7 +98,8 @@ y  │ 1   3   5   7</div>
   <div class="example-step"><span class="step-num">3</span><span>The points lie on a straight line, so the graph is <strong>linear</strong>. Join them with a ruler.</span></div>
   <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":260,"view":[-1,-1,4,8],"grid":1,"axes":{"ticks":1},"fn":[{"f":"2*x+1","c":"ac","dom":[-0.5,3.4]}],"pts":{"(0;1)":[0,1],"(1;3)":[1,3],"(2;5)":[2,5],"(3;7)":[3,7]},"dots":true,"lab":{"(0;1)":"nw","(1;3)":"nw","(2;5)":"nw","(3;7)":"nw"}}'></div>
 </div>
-<div class="tip-box"><span class="tip-icon">💡</span><span>x comes first, like the alphabet: walk along the corridor (x) before you go up the stairs (y).</span></div>
+<div class="g8-sim" data-sim="2003"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>x comes first, like the alphabet: walk along the corridor (x) before you go up the stairs (y).</span></div>
         `
       },
       questions: [

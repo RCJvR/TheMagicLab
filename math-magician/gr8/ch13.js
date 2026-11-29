@@ -113,6 +113,7 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">2</span><span>Height bisects base: half-base = 5.</span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">h² = 10² − 5² = 100 − 25 = 75 → h = √75 = 5√3 ≈ 8.66</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="1302"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In an isosceles triangle, the perpendicular height from the apex bisects the base exactly. In an equilateral triangle, it also bisects the base angle.</span></div>
         `
       },
@@ -149,6 +150,7 @@ MathMagician.registerChapter(13, {
               This is just Pythagoras applied to horizontal and vertical distances.
             </p>
           </div>
+          <div class="g8-sim" data-sim="1303"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Draw a diagram for every application problem. Label the right angle, identify the hypotenuse, and then apply c² = a² + b².</span></div>
         `
       },

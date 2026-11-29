@@ -122,6 +122,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Konstrueer die middelloodlyn van AB (stappe hierbo). Dit gaan deur P.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Die lyn vanaf P na die middelpunt van AB is loodreg op l.</span></div>
           </div>
+          <div class="g8-sim" data-sim="802"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vee nooit jou konstruksieboë uit nie — hulle is bewys van korrekte metode en verdien punte op hul eie.</span></div>
         `
       },
@@ -168,6 +169,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">2</span><span>Plaas die passer by P; trek 'n boog binne die hoek. Herhaal vanaf Q met dieselfde passerwydte. Laat die boë ontmoet by R.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Trek straal AR — dit is die hoekhalveerder. <span class="math">∠BAR = ∠RAC = ½∠BAC</span>.</span></div>
           </div>
+          <div class="g8-sim" data-sim="803"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Enige hoek wat 'n veelvoud van 15° is, kan gekonstrueer word deur kombinasies van 60° en 90° en hul halverings te gebruik: 15°, 30°, 45°, 60°, 75°, 90°, 120°, 135°, 150°.</span></div>
         `
       },
@@ -215,6 +217,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Merk R op die straal op 5 cm van Q.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Verbind PR. Benoem alle hoekpunte.</span></div>
           </div>
+          <div class="g8-sim" data-sim="804"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Meet en benoem die driehoek altyd na konstruksie om te verifieer. In eksamens kan jy gevra word om 'n spesifieke sy of hoek van jou voltooide konstruksie te meet.</span></div>
         `
       },
@@ -265,6 +268,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Konstrueer △ACD aan die ander kant van AC met sy metings.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Verbind die oorblywende sy (BD indien nodig). Benoem alle hoekpunte.</span></div>
           </div>
+          <div class="g8-sim" data-sim="805"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Gebruik vir spesiale vierhoeke altyd hul eienskappe as kortpaaie — bv. vir 'n ruit hoef jy net een sylengte te konstrueer en dit vir al vier sye te gebruik.</span></div>
         `
       },

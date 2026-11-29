@@ -29,6 +29,7 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">2</span><span>Circle r = 7: <span class="math">C = 2 × π × 7 = 43.98 cm</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Semicircle r = 10: <span class="math">P = π(10) + 2(10) = 31.42 + 20 = 51.42 cm</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Composite shape</div><div class="example-step"><span class="step-num">1</span><span>An L-shape is 10 cm wide and 7 cm high. The top part is 5 cm wide and the bottom part is 3 cm high.</span></div><div class="example-step"><span class="step-num">2</span><span>Find the two missing sides: <span class="math">10 − 5 = 5 cm</span> and <span class="math">7 − 3 = 4 cm</span></span></div><div class="example-step"><span class="step-num">3</span><span>Add all six outside edges: <span class="math">10 + 3 + 5 + 4 + 5 + 7 = 34 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Check: for an L-shape the perimeter equals that of the surrounding rectangle, <span class="math">2(10 + 7) = 34</span> ✓</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> Perimeter is a length, so its unit is cm or m — not cm². Do not add lines that are inside the shape.</span></div><div class="g8-sim" data-sim="1401"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For composite shapes (shapes made of multiple parts), find the perimeter of the outer boundary only — don't include any internal lines.</span></div>
         `
       },
@@ -63,6 +64,7 @@ MathMagician.registerChapter(14, {
               <strong>Circle:</strong> <span class="math">A = πr²</span>
             </p>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> The height of a triangle must be <strong>perpendicular</strong> to the base. Do not use the sloping side as the height: in <span class="math">A = ½ × b × h</span>, h meets the base at 90°.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Area Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;margin-top:8px;">
@@ -141,6 +143,7 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">3</span><span>Area of circle = 78.55 cm². Find radius.<br>
             <span class="math">78.55 = πr² → r² = 78.55/π = 25 → r = 5 cm</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Finding the height of a triangle</div><div class="example-step"><span class="step-num">1</span><span>A triangle has area <span class="math">36 cm²</span> and base <span class="math">8 cm</span>. Find its height.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">A = ½ × b × h</span> → <span class="math">36 = ½ × 8 × h</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">36 = 4h</span>, so <span class="math">h = 9 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Check: <span class="math">½ × 8 × 9 = 36</span> ✓</span></div></div><div class="g8-sim" data-sim="1403"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Treat area/perimeter formulas like equations with variables. Substitute what you know, then solve for the unknown using inverse operations.</span></div>
         `
       },
@@ -183,6 +186,7 @@ MathMagician.registerChapter(14, {
               e.g. 1 m = 100 cm → 1 m² = 100² cm² = 10 000 cm²
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span><span class="math">2.5 m² = 2.5 × 10 000 = 25 000 cm²</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">45 000 cm² = 45 000 ÷ 10 000 = 4.5 m²</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">3 ha = 3 × 10 000 = 30 000 m²</span></span></div><div class="example-step"><span class="step-num">4</span><span><span class="math">350 mm² = 350 ÷ 100 = 3.5 cm²</span></span></div></div><div class="g8-sim" data-sim="1404"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Area conversion factors are always the <em>square</em> of the length conversion. Students lose marks by using 100 instead of 10 000 when converting m² to cm².</span></div>
         `
       },

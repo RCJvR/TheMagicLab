@@ -322,6 +322,7 @@ G ─────────┤
             </p>
           </div>
 
+          <div class="g8-sim" data-sim="1704"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always <strong>list</strong> the sample space from your tree diagram — don't just count the branches. Listing lets you find probabilities of specific events accurately.</span></div>
         `
       },

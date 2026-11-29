@@ -164,6 +164,7 @@ y  |  1   3   5   7   9</div>
             <div class="example-step"><span class="step-num">4</span><span>Rule: <span class="math">y = 3x + 2</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Check x=4: <span class="math">3(4)+2 = 14 ✓</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="502"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The difference between consecutive y-values always equals the coefficient of x in the formula.</span></div>
         `
       },
@@ -213,6 +214,7 @@ y  |  2   5   8  11  14</div>
               Convention: use <span class="math">x</span> for input and <span class="math">y</span> for output.
             </p>
           </div>
+          <div class="g8-sim" data-sim="503"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Being able to move fluently between word, table, and symbolic forms is one of the most important skills in mathematics.</span></div>
         `
       },
@@ -253,6 +255,7 @@ y  |  2   5   8  11  14</div>
             <div class="example-step"><span class="step-num">3</span><span>Divide both sides by 5: <span class="math">x = (y + 3) ÷ 5</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Check with x=4: <span class="math">y = 5(4)−3 = 17</span>, and <span class="math">x = (17+3)÷5 = 4 ✓</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Equivalent or not?</div><div class="example-step"><span class="step-num">1</span><span>Are <span class="math">y = 2(x + 3)</span> and <span class="math">y = 2x + 3</span> equivalent?</span></div><div class="example-step"><span class="step-num">2</span><span>Expand the first: <span class="math">2(x + 3) = 2x + 6</span>, which is not <span class="math">2x + 3</span>.</span></div><div class="example-step"><span class="step-num">3</span><span>Test with <span class="math">x = 1</span>: <span class="math">2(1 + 3) = 8</span> but <span class="math">2(1) + 3 = 5</span>.</span></div><div class="example-step"><span class="step-num">4</span><span>They are <strong>not</strong> equivalent. One value that gives different outputs is enough to show it.</span></div></div><div class="g8-sim" data-sim="504"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Whatever you do to one side of an equation, you must do to the other. This keeps the balance.</span></div>
         `
       },

@@ -269,7 +269,8 @@ MathMagician.registerChapter(3, {
           <div class="example-step"><span class="step-num">3</span><span>×: <span class="math">9×(−1)=−9</span></span></div>
           <div class="example-step"><span class="step-num">4</span><span>+: <span class="math">−8 + (−9) = −17</span></span></div>
         </div>
-        <div class="tip-box"><span class="tip-icon">💡</span><span>Vereenvoudig alle magte na hul numeriese waardes voordat jy enige optelling of aftrekking doen. Dit voorkom verwarring met tekens.</span></div>
+        <div class="g8-sim" data-sim="303"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Vereenvoudig alle magte na hul numeriese waardes voordat jy enige optelling of aftrekking doen. Dit voorkom verwarring met tekens.</span></div>
       `
     },
     questions: [

@@ -29,6 +29,7 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">2</span><span>Sirkel r = 7: <span class="math">C = 2 × π × 7 = 43.98 cm</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Halfsirkel r = 10: <span class="math">P = π(10) + 2(10) = 31.42 + 20 = 51.42 cm</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Saamgestelde vorm</div><div class="example-step"><span class="step-num">1</span><span>’n L-vorm is 10 cm breed en 7 cm hoog. Die boonste deel is 5 cm breed en die onderste deel is 3 cm hoog.</span></div><div class="example-step"><span class="step-num">2</span><span>Vind die twee ontbrekende sye: <span class="math">10 − 5 = 5 cm</span> en <span class="math">7 − 3 = 4 cm</span></span></div><div class="example-step"><span class="step-num">3</span><span>Tel al ses buiterande op: <span class="math">10 + 3 + 5 + 4 + 5 + 7 = 34 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer: vir ’n L-vorm is die omtrek dieselfde as dié van die reghoek daarom, <span class="math">2(10 + 7) = 34</span> ✓</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Omtrek is ’n lengte, so die eenheid is cm of m — nie cm² nie. Moenie lyne binne die vorm byvoeg nie.</span></div><div class="g8-sim" data-sim="1401"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir saamgestelde vorms (vorms wat uit verskeie dele bestaan), bereken slegs die omtrek van die buitegrens — moenie enige binnelyne insluit nie.</span></div>
         `
       },
@@ -63,6 +64,7 @@ MathMagician.registerChapter(14, {
               <strong>Sirkel:</strong> <span class="math">A = πr²</span>
             </p>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Die hoogte van ’n driehoek moet <strong>loodreg</strong> op die basis wees. Moenie die skuins sy as die hoogte gebruik nie: in <span class="math">A = ½ × b × h</span> ontmoet h die basis teen 90°.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Oppervlakteberekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;margin-top:8px;">
@@ -141,6 +143,7 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">3</span><span>Oppervlakte van sirkel = 78.55 cm². Vind radius.<br>
             <span class="math">78.55 = πr² → r² = 78.55/π = 25 → r = 5 cm</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Vind die hoogte van ’n driehoek</div><div class="example-step"><span class="step-num">1</span><span>’n Driehoek het ’n oppervlakte van <span class="math">36 cm²</span> en ’n basis van <span class="math">8 cm</span>. Vind die hoogte.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">A = ½ × b × h</span> → <span class="math">36 = ½ × 8 × h</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">36 = 4h</span>, dus <span class="math">h = 9 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer: <span class="math">½ × 8 × 9 = 36</span> ✓</span></div></div><div class="g8-sim" data-sim="1403"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Hanteer oppervlakte-/omtrekformules soos vergelykings met veranderlikes. Vervang wat jy weet, en los dan die onbekende op deur inverse bewerkings te gebruik.</span></div>
         `
       },
@@ -183,6 +186,7 @@ MathMagician.registerChapter(14, {
               bv. 1 m = 100 cm → 1 m² = 100² cm² = 10 000 cm²
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span><span class="math">2,5 m² = 2,5 × 10 000 = 25 000 cm²</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">45 000 cm² = 45 000 ÷ 10 000 = 4,5 m²</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">3 ha = 3 × 10 000 = 30 000 m²</span></span></div><div class="example-step"><span class="step-num">4</span><span><span class="math">350 mm² = 350 ÷ 100 = 3,5 cm²</span></span></div></div><div class="g8-sim" data-sim="1404"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Oppervlakte-omskakelingsfaktore is altyd die <em>kwadraat</em> van die lengte-omskakeling. Leerders verloor punte deur 100 in plaas van 10 000 te gebruik wanneer hulle m² na cm² omskakel.</span></div>
         `
       },

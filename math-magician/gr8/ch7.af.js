@@ -40,6 +40,7 @@ MathMagician.registerChapter(7, {
               <strong>Formule:</strong> <span class="math">A = l × b</span> — 'n vergelyking wat 'n algemene reël toon.
             </p>
           </div>
+          <div class="g8-sim" data-sim="701"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Definieer altyd jou veranderlike eerste. Skryf "Laat x = ..." voordat jy die vergelyking opstel. Dit verdien punte in eksamens, selfs al gaan jou algebra verkeerd.</span></div>
         `
       },
@@ -79,6 +80,7 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">3</span><span><span class="math">x/3 = 5</span> → x = 15 (want 15/3 = 5)</span></div>
             <div class="example-step"><span class="step-num">4</span><span><span class="math">2x + 1 = 11</span> → 2x = 10 → x = 5</span></div>
           </div>
+          <div class="g8-sim" data-sim="702"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Kontroleer altyd jou antwoord deur dit terug te vervang. Skryf "Kontroleer: LK = ... = RK ✓" — dit is goeie eksamenpraktyk en verdien verifikasiepunte.</span></div>
         `
       },
@@ -239,6 +241,7 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span>Trek 12 af: <span class="math">x = 5</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Kontroleer: <span class="math">3(5+4) = 27</span> en <span class="math">2(5)+17 = 27 ✓</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ As die antwoord negatief is</div><div class="example-step"><span class="step-num">1</span><span>Los op: <span class="math">2x − 7 = 5x + 8</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Trek <span class="math">2x</span> van albei kante af (die kleiner x-term): <span class="math">−7 = 3x + 8</span></span></div><div class="example-step"><span class="step-num">3</span><span>Trek 8 van albei kante af: <span class="math">−15 = 3x</span></span></div><div class="example-step"><span class="step-num">4</span><span>Deel deur 3: <span class="math">x = −5</span></span></div><div class="example-step"><span class="step-num">5</span><span>Kontroleer: <span class="math">2(−5) − 7 = −17</span> en <span class="math">5(−5) + 8 = −17</span> ✓</span></div></div><div class="g8-sim" data-sim="704"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skuif die veranderlike-term met die kleiner koëffisiënt om negatiewes te vermy. bv. in <span class="math">5x = 2x + 9</span>, trek 2x af (nie 5x nie) om dit positief te hou.</span></div>
         `
       },
@@ -288,6 +291,7 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span><span class="math">4x + 6 = 38 → 4x = 32 → x = 8</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Breedte = 8 cm, Lengte = 11 cm. Kontroleer: <span class="math">2(8)+2(11) = 38 ✓</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="705"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Punte in eksamens word toegeken vir: die veranderlike definieer, die vergelyking opstel, dit oplos, en in konteks antwoord. Al vier dele tel.</span></div>
         `
       },

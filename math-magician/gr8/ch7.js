@@ -40,6 +40,7 @@ MathMagician.registerChapter(7, {
               <strong>Formula:</strong> <span class="math">A = l × b</span> — an equation showing a general rule.
             </p>
           </div>
+          <div class="g8-sim" data-sim="701"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always define your variable first. Write "Let x = ..." before setting up the equation. This earns marks in exams even if your algebra goes wrong.</span></div>
         `
       },
@@ -79,6 +80,7 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">3</span><span><span class="math">x/3 = 5</span> → x = 15 (because 15/3 = 5)</span></div>
             <div class="example-step"><span class="step-num">4</span><span><span class="math">2x + 1 = 11</span> → 2x = 10 → x = 5</span></div>
           </div>
+          <div class="g8-sim" data-sim="702"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always check your answer by substituting back. Write "Check: LHS = ... = RHS ✓" — this is good exam practice and earns verification marks.</span></div>
         `
       },
@@ -239,6 +241,7 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span>Subtract 12: <span class="math">x = 5</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">3(5+4) = 27</span> and <span class="math">2(5)+17 = 27 ✓</span></span></div>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ When the answer is negative</div><div class="example-step"><span class="step-num">1</span><span>Solve <span class="math">2x − 7 = 5x + 8</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Subtract <span class="math">2x</span> from both sides (the smaller x-term): <span class="math">−7 = 3x + 8</span></span></div><div class="example-step"><span class="step-num">3</span><span>Subtract 8 from both sides: <span class="math">−15 = 3x</span></span></div><div class="example-step"><span class="step-num">4</span><span>Divide by 3: <span class="math">x = −5</span></span></div><div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">2(−5) − 7 = −17</span> and <span class="math">5(−5) + 8 = −17</span> ✓</span></div></div><div class="g8-sim" data-sim="704"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Move the variable term with the smaller coefficient to avoid negatives. e.g. in <span class="math">5x = 2x + 9</span>, subtract 2x (not 5x) to keep it positive.</span></div>
         `
       },
@@ -288,6 +291,7 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span><span class="math">4x + 6 = 38 → 4x = 32 → x = 8</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Width = 8 cm, Length = 11 cm. Check: <span class="math">2(8)+2(11) = 38 ✓</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="705"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Marks in exams are awarded for: defining the variable, setting up the equation, solving it, and answering in context. All four parts matter.</span></div>
         `
       },

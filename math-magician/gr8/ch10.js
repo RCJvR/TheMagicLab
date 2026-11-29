@@ -186,7 +186,8 @@ MathMagician.registerChapter(10, {
               <text x="468" y="95" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.40)" font-family="DM Sans,sans-serif">one pair ∥ sides</text>
             </svg>
           </div>
-<div class="tip-box"><span class="tip-icon">💡</span><span>In a parallelogram: co-interior angles (same side) are supplementary (add to 180°), and opposite angles are equal. These are the two key angle facts.</span></div>
+<div class="g8-sim" data-sim="1002"></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>In a parallelogram: co-interior angles (same side) are supplementary (add to 180°), and opposite angles are equal. These are the two key angle facts.</span></div>
         `
       },
       questions: [
@@ -226,6 +227,7 @@ MathMagician.registerChapter(10, {
               5. Check: do all angles in each shape sum correctly?
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Using the angle sum of a quadrilateral</div><div class="example-step"><span class="step-num">1</span><span>In quadrilateral PQRS, <span class="math">∠P = 2x</span>, <span class="math">∠Q = 110°</span>, <span class="math">∠R = x + 20°</span> and <span class="math">∠S = 80°</span>. Find x.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">2x + 110° + x + 20° + 80° = 360°</span> (∠ sum of quad)</span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">3x + 210° = 360°</span>, so <span class="math">3x = 150°</span></span></div><div class="example-step"><span class="step-num">4</span><span><span class="math">x = 50°</span>, which gives <span class="math">∠P = 100°</span> and <span class="math">∠R = 70°</span>. Check: <span class="math">100 + 110 + 70 + 80 = 360</span> ✓</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> The angles of a quadrilateral add up to <strong>360°</strong>, not 180°. Draw one diagonal: the quadrilateral splits into two triangles, <span class="math">2 × 180° = 360°</span>.</span></div><div class="g8-sim" data-sim="1003"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>When a diagonal divides a parallelogram or rhombus, you get two triangles — and all the triangle angle rules apply inside each one.</span></div>
         `
       },

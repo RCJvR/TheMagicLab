@@ -122,6 +122,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Construct the perpendicular bisector of AB (steps above). It passes through P.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>The line from P to the midpoint of AB is perpendicular to l.</span></div>
           </div>
+          <div class="g8-sim" data-sim="802"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Never erase your construction arcs — they are evidence of correct method and earn marks on their own.</span></div>
         `
       },
@@ -168,6 +169,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">2</span><span>Place compass at P; draw an arc inside the angle. Repeat from Q with the same compass width. Let the arcs meet at R.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Draw ray AR — this is the angle bisector. <span class="math">∠BAR = ∠RAC = ½∠BAC</span>.</span></div>
           </div>
+          <div class="g8-sim" data-sim="803"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Any angle that is a multiple of 15° can be constructed using combinations of 60° and 90° and their bisections: 15°, 30°, 45°, 60°, 75°, 90°, 120°, 135°, 150°.</span></div>
         `
       },
@@ -215,6 +217,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Mark R on the ray at 5 cm from Q.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Join PR. Label all vertices.</span></div>
           </div>
+          <div class="g8-sim" data-sim="804"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>After constructing, always measure and label the triangle to verify. In exams you may be asked to measure a specific side or angle of your completed construction.</span></div>
         `
       },
@@ -265,6 +268,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Construct △ACD on the other side of AC using its measurements.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Join the remaining side (BD if needed). Label all vertices.</span></div>
           </div>
+          <div class="g8-sim" data-sim="805"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For special quadrilaterals, always use their properties as shortcuts — e.g. for a rhombus, you only need to construct one side length and use it for all four sides.</span></div>
         `
       },

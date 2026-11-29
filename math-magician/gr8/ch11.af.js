@@ -104,6 +104,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">3½ − 1¾</span>: skakel om → <span class="math">7/2 − 7/4 = 14/4 − 7/4 = 7/4 = 1¾</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">1/2 + 2/3 − 1/4</span>: KGN = 12 → <span class="math">6/12 + 8/12 − 3/12 = 11/12</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Moet nooit die noemers bytel nie: <span class="math">1/2 + 1/3</span> is <strong>nie</strong> <span class="math">2/5</span> nie. ’n Halwe pizza plus ’n derde van ’n pizza is meer as ’n halwe pizza, maar <span class="math">2/5</span> is minder as ’n half. Gebruik die KGN: <span class="math">3/6 + 2/6 = 5/6</span>.</span></div><div class="g8-sim" data-sim="1102"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Bepaal die KGN deur veelvoude van elke noemer te lys totdat jy die eerste een vind wat hulle deel. bv. vir 3 en 4: veelvoude van 4 is 4, 8, <strong>12</strong>; 12 ÷ 3 = 4 ✓</span></div>
         `
       },
@@ -145,6 +146,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">1½ × 2⅔</span>: skakel om → <span class="math">3/2 × 8/3 = 24/6 = 4</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Bepaal ¾ van 40: <span class="math">3/4 × 40 = 120/4 = 30</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Goed om te weet</strong> <br>• Jy het <strong>nie</strong> ’n gemene noemer nodig om te vermenigvuldig nie — dit is net vir optel en aftrek.<br>• As jy met ’n egte breuk vermenigvuldig, word die getal kleiner: <span class="math">3/4 × 40 = 30</span>, wat minder as 40 is.</span></div><div class="g8-sim" data-sim="1103"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>"Van" beteken vermenigvuldig: "¾ van 24" = <span class="math">3/4 × 24 = 18</span>. Dit kom gedurig in woordprobleme voor.</span></div>
         `
       },
@@ -184,6 +186,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">2½ ÷ 1¼</span>: → <span class="math">5/2 ÷ 5/4 = 5/2 × 4/5 = 20/10 = 2</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">6 ÷ 3/4 = 6/1 × 4/3 = 24/3 = 8</span></span></div>
           </div>
+          <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Draai net die <strong>tweede</strong> breuk (die deler) om. <span class="math">2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6</span>. As jy die eerste breuk omdraai, kry jy ’n verkeerde antwoord.</span></div><div class="g8-sim" data-sim="1104"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Om deur 'n breuk kleiner as 1 te deel, gee 'n groter antwoord (jy sien hoeveel keer 'n klein deel in iets pas). Dit is 'n goeie manier om te toets: maak my antwoord sin?</span></div>
         `
       },
@@ -221,6 +224,7 @@ MathMagician.registerChapter(11, {
               <span class="math">∛(8/27) = 2/3</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span><span class="math">(3/5)² = 3²/5² = 9/25</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">√(25/36) = √25/√36 = 5/6</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">(2/5)³ = 2³/5³ = 8/125</span></span></div><div class="example-step"><span class="step-num">4</span><span>Gemengde getal: skryf dit eers as ’n onegte breuk. <span class="math">(1½)² = (3/2)² = 9/4 = 2¼</span></span></div><div class="example-step"><span class="step-num">5</span><span><span class="math">√(2 7/9) = √(25/9) = 5/3 = 1⅔</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene foute</strong> <br>• <span class="math">(2/3)² = 4/9</span>, nie <span class="math">4/3</span> nie — kwadreer die noemer ook.<br>• <span class="math">(1½)²</span> is <strong>nie</strong> <span class="math">1¼</span> nie: jy kan nie die heelgetal en die breuk afsonderlik kwadreer nie.</span></div><div class="g8-sim" data-sim="1105"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Kwadreer (of kubeer) altyd die teller en noemer apart. Moenie net een deel van die breuk kwadreer nie.</span></div>
         `
       },
@@ -258,6 +262,7 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">3</span><span>Vermenigvuldig: <span class="math">¾ × 2/3 = 6/12 = 1/2</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Tel nou op/trek af: <span class="math">1/2 + 1/2 − 1/16 = 1 − 1/16 = 15/16</span></span></div>
           </div>
+          <div class="g8-sim" data-sim="1106"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skryf elke stap neer — selfs al kan jy dele in jou kop doen. Een foutjie in 'n gemengde berekening verloor veelvuldige punte, maar duidelike berekeninge verdien metodepunte selfs al is die finale antwoord verkeerd.</span></div>
         `
       },
@@ -294,6 +299,7 @@ MathMagician.registerChapter(11, {
               2 km = 2000 m → <span class="math">600/2000 = 3/10</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ In konteks</div><div class="example-step"><span class="step-num">1</span><span>’n Klas het 32 leerders en 12 van hulle stap skool toe. Watter breuk stap?</span></div><div class="example-step"><span class="step-num">2</span><span>Deel oor geheel: <span class="math">12/32</span></span></div><div class="example-step"><span class="step-num">3</span><span>GGF van 12 en 32 is 4: <span class="math">12/32 = 3/8</span></span></div><div class="example-step"><span class="step-num">4</span><span>Dus stap <strong>3/8</strong> van die klas skool toe, en <span class="math">1 − 3/8 = 5/8</span> nie.</span></div></div><div class="g8-sim" data-sim="1107"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skakel altyd om na <strong>dieselfde eenheid</strong> voordat jy een hoeveelheid as 'n breuk van 'n ander skryf. Gemengde eenhede gee die verkeerde antwoord.</span></div>
         `
       },
@@ -328,6 +334,7 @@ MathMagician.registerChapter(11, {
               bv. 18 uit 25 = <span class="math">18/25 × 100 = 72%</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span>Skryf <span class="math">3/8</span> as ’n persentasie: <span class="math">3/8 × 100 = 300/8 = 37,5%</span></span></div><div class="example-step"><span class="step-num">2</span><span>’n Leerder kry 42 uit 60. Persentasie: <span class="math">42/60 × 100 = 70%</span></span></div><div class="example-step"><span class="step-num">3</span><span>Skryf 64% as ’n breuk in eenvoudigste vorm: <span class="math">64/100 = 16/25</span></span></div></div><div class="g8-sim" data-sim="1108"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>10% van enige bedrag = deel deur 10. Van daar: 5% = die helfte van 10%, 20% = dubbel 10%, 15% = 10% + 5%. Kopwerk-kortpaaie spaar tyd in eksamens.</span></div>
         `
       },
@@ -364,6 +371,7 @@ MathMagician.registerChapter(11, {
               bv. R200 verminder met 10%: <span class="math">200 × 0.90 = R180</span>
             </p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span>’n Baadjie se prys styg van R350 na R392. Vind die persentasie toename.</span></div><div class="example-step"><span class="step-num">2</span><span>Toename = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — deel altyd deur die <strong>oorspronklike</strong> bedrag.</span></div><div class="example-step"><span class="step-num">4</span><span>’n Foon van R480 is te koop teen 15% afslag. Uitverkoopprys: <span class="math">480 × (1 − 0,15) = 480 × 0,85 = R408</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Toename van 10% gevolg deur ’n afname van 10% bring jou <strong>nie</strong> terug by die begin nie: <span class="math">R200 → R220 → R198</span>, want die tweede 10% word op R220 bereken.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — %-veranderingberekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;margin-top:8px;">
