@@ -292,7 +292,7 @@
 
       if (profile.role === 'student') {
         const row = document.getElementById('edit-grade-row');
-        row.innerHTML = [4,8,9,10,11,12].map(g =>
+        row.innerHTML = [4,5,8,9,10,11,12].map(g =>
           `<button type="button" class="ml-grade-btn" data-grade="${g}">Gr ${g}</button>`).join('');
         _selectedGrade = profile.grade || null;
         row.querySelectorAll('.ml-grade-btn').forEach(btn => {

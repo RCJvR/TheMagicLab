@@ -82,7 +82,7 @@
         ['Open the Teacher toolbox', 'Find circuit builders, motion and reaction graphs and more for the board.'],
         ['See what to reteach', 'Your dashboard shows the class\'s accuracy per lesson and the wrong answers learners share.'],
         ['Assign lessons', 'Set a lesson for a class, or only for the learners who need it.']] },
-    'math-magician': { name: 'Math Magician', grade: 'Grade 4, 8–12', steps: [
+    'math-magician': { name: 'Math Magician', grade: 'Grade 4–5, 8–12', steps: [
         ['Choose your grade, then a topic', 'Topics follow the CAPS order for your grade.'],
         ['Lesson, practice, workbook', 'Read the lesson with worked examples, practise with questions that mark themselves, then try the workbook.'],
         ['Watch your weak spots', 'Topics under 70% are marked, so you know what to practise next.']],
