@@ -408,7 +408,7 @@ MathMagician.registerChapter(8, {
         name: "Terminology and angle notation",
         answers: [
           { num: "Q1a", ans: "∠KLM or L̂", note: "Vertex always in the middle when using three-letter notation" },
-          { num: "Q1b", ans: "LM (side l, opposite K)", note: "Side opposite a vertex is labelled with the corresponding lowercase letter" },
+          { num: "Q1b", ans: "LM (side k, opposite K)", note: "Side opposite a vertex is labelled with the corresponding lowercase letter" },
           { num: "Q1c", ans: "Angle = 72°", note: "Let angle = x; complement = 90−x; x = 4(90−x) → x = 360−4x → 5x = 360 → x = 72°" },
           { num: "Q1d", ans: "x = 35; angles are 80° and 100°", note: "(2x+10)+(3x−5)=180 → 5x+5=180 → 5x=175 → x=35; 2(35)+10=80°; 3(35)−5=100°" },
         ]

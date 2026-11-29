@@ -329,12 +329,12 @@ MathMagician.registerChapter(3, {
           (function(){
             function convert(){
               const raw=document.getElementById('sciInput').value.trim();
-              const n=parseFloat(raw);
+              const n=parseFloat(raw.split(' ').join('').split(String.fromCharCode(160)).join('').replace(',','.'));
               const el=document.getElementById('sciOut');
               if(isNaN(n)){el.innerHTML='<span style="color:#fca5a5;">Enter a valid number.</span>';return;}
               const sci=n.toExponential();
               const parts=sci.split('e');
-              const coeff=parseFloat(parts[0]).toFixed(4).replace(/\.?0+$/,'');
+              const coeff=parseFloat(parts[0]).toFixed(4).replace(/\\.?0+$/,'');
               const exp=parseInt(parts[1]);
               const isLarge=exp>=0;
               el.innerHTML=[
@@ -392,7 +392,7 @@ MathMagician.registerChapter(3, {
       { type: "mc", text: "Write <span class='math'>0.000307</span> in correct scientific notation.", options: ["3.07 × 10⁻³", "3.07 × 10⁻⁴", "30.7 × 10⁻⁵", "0.307 × 10⁻³"], answer: 1, topic: "Scientific notation" },
       { type: "input", text: "Simplify: <span class='math'>x⁶ × x² ÷ (x²)³</span> (give as x^n)", answer: "x^2", topic: "Laws" },
       { type: "mc", text: "Which is the largest: <span class='math'>2⁷</span>, <span class='math'>3⁵</span>, <span class='math'>4⁴</span>, <span class='math'>5³</span>?", options: ["3⁵ = 243", "4⁴ = 256", "2⁷ = 128", "5³ = 125"], answer: 1, topic: "Mixed" },
-      { type: "input", text: "The mass of a proton is <span class='math'>1.67 × 10⁻²⁷</span> kg. Write the decimal form (use e notation, e.g. 1.67e-27)", answer: "1.67e-27", topic: "Scientific notation" },
+      { type: "input", text: "The mass of a proton is <span class='math'>1.67 × 10⁻²⁷</span> kg. Write it in calculator e-notation (e.g. 6.02 × 10²³ is 6.02e23)", answer: "1.67e-27", topic: "Scientific notation" },
       { type: "input", text: "Simplify and evaluate: <span class='math'>[(3²)² ÷ 3²] × (−1)⁵ + 2⁰</span>", answer: "-8", topic: "Mixed" },
     ]
   }

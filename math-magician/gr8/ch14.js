@@ -102,7 +102,7 @@ MathMagician.registerChapter(14, {
               const cfg=configs[shape];
               const vals=cfg.fields.map((_,i)=>parseFloat(document.getElementById('af'+i).value)||0);
               const area=cfg.calc(vals);
-              document.getElementById('areaOut').innerHTML='Area = '+cfg.formula+' = <strong>'+area.toFixed(3).replace(/\.?0+$/,'')+' units²</strong>';
+              document.getElementById('areaOut').innerHTML='Area = '+cfg.formula+' = <strong>'+area.toFixed(3).replace(/\\.?0+$/,'')+' units²</strong>';
             }
             document.getElementById('areaShape').addEventListener('change',function(){buildInputs(this.value);});
             document.getElementById('areaBtn').addEventListener('click',calc);

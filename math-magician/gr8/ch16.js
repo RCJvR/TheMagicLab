@@ -291,9 +291,9 @@ MathMagician.registerChapter(16, {
               const median=n%2===1?data[Math.floor(n/2)]:(data[n/2-1]+data[n/2])/2;
               const baseMean=base.reduce((a,b)=>a+b,0)/base.length;
               document.getElementById('outlierOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Without outlier:</span>mean=<span style="color:#fcd34d;">'+baseMean.toFixed(2)+'</span>, median=<span style="color:#6ee7b7;">11.5</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Without outlier:</span>mean=<span style="color:#fcd34d;">'+baseMean.toFixed(2)+'</span>, median=<span style="color:#6ee7b7;">12</span></div>',
                 '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">With outlier '+out+':</span>mean=<span style="color:#fca5a5;">'+mean.toFixed(2)+'</span>, median=<span style="color:#6ee7b7;">'+median+'</span></div>',
-                '<div style="margin-top:4px;font-size:11px;opacity:0.45;">Mean shifted by '+(mean-baseMean).toFixed(2)+' — median shifted by '+(median-11.5).toFixed(1)+'</div>',
+                '<div style="margin-top:4px;font-size:11px;opacity:0.45;">Mean shifted by '+(mean-baseMean).toFixed(2)+' — median shifted by '+(median-12).toFixed(1)+'</div>',
               ].join('');
             }
             document.getElementById('outlierVal').addEventListener('input',update);

@@ -291,9 +291,9 @@ MathMagician.registerChapter(16, {
               const median=n%2===1?data[Math.floor(n/2)]:(data[n/2-1]+data[n/2])/2;
               const baseMean=base.reduce((a,b)=>a+b,0)/base.length;
               document.getElementById('outlierOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Sonder uitskieter:</span>gemiddelde=<span style="color:#fcd34d;">'+baseMean.toFixed(2)+'</span>, mediaan=<span style="color:#6ee7b7;">11.5</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Sonder uitskieter:</span>gemiddelde=<span style="color:#fcd34d;">'+baseMean.toFixed(2)+'</span>, mediaan=<span style="color:#6ee7b7;">12</span></div>',
                 '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Met uitskieter '+out+':</span>gemiddelde=<span style="color:#fca5a5;">'+mean.toFixed(2)+'</span>, mediaan=<span style="color:#6ee7b7;">'+median+'</span></div>',
-                '<div style="margin-top:4px;font-size:11px;opacity:0.45;">Gemiddelde het verskuif met '+(mean-baseMean).toFixed(2)+' — mediaan het verskuif met '+(median-11.5).toFixed(1)+'</div>',
+                '<div style="margin-top:4px;font-size:11px;opacity:0.45;">Gemiddelde het verskuif met '+(mean-baseMean).toFixed(2)+' — mediaan het verskuif met '+(median-12).toFixed(1)+'</div>',
               ].join('');
             }
             document.getElementById('outlierVal').addEventListener('input',update);

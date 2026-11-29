@@ -188,7 +188,7 @@ S — Subtraction }</div>
     questions: [
       { type: "mc", text: "Round 3 478 to the nearest hundred.", options: ["3 400", "3 500", "3 000", "3 480"], answer: 1, topic: "Rounding" },
       { type: "input", text: "Use compensation to calculate <span class='math'>346 + 199</span>", answer: "545", topic: "Compensation" },
-      { type: "mc", text: "Estimate <span class='math'>612 × 48</span> by rounding each number to the nearest ten.", options: ["24 000", "30 000", "29 376", "25 000"], answer: 1, topic: "Estimation" },
+      { type: "mc", text: "Estimate <span class='math'>612 × 48</span> by rounding each number to the nearest ten.", options: ["24 000", "30 500", "29 376", "25 000"], answer: 1, topic: "Estimation" },
       { type: "input", text: "Round 7 849 to the nearest thousand.", answer: "8000", topic: "Rounding" },
       { type: "mc", text: "Which calculation uses the compensation method correctly for <span class='math'>157 + 98</span>?", options: ["160 + 100 − 5", "157 + 100 − 2", "155 + 100", "157 + 98"], answer: 1, topic: "Compensation" },
       { type: "mc", text: "Estimate <span class='math'>512 × 289 ÷ 48</span> by rounding each number to 1 significant figure. Which is closest?", options: ["3 000", "6 000", "1 500", "4 500"], answer: 0, topic: "Estimation" },

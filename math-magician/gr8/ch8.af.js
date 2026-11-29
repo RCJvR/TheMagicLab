@@ -408,7 +408,7 @@ MathMagician.registerChapter(8, {
         name: "Terminologie en hoeknotasie",
         answers: [
           { num: "Q1a", ans: "∠KLM of L̂", note: "Die hoekpunt is altyd in die middel wanneer drieletternotasie gebruik word" },
-          { num: "Q1b", ans: "LM (sy l, teenoor K)", note: "Die sy teenoor 'n hoekpunt word met die ooreenstemmende kleinletter benoem" },
+          { num: "Q1b", ans: "LM (sy k, teenoor K)", note: "Die sy teenoor 'n hoekpunt word met die ooreenstemmende kleinletter benoem" },
           { num: "Q1c", ans: "Hoek = 72°", note: "Laat hoek = x; komplement = 90−x; x = 4(90−x) → x = 360−4x → 5x = 360 → x = 72°" },
           { num: "Q1d", ans: "x = 35; hoeke is 80° en 100°", note: "(2x+10)+(3x−5)=180 → 5x+5=180 → 5x=175 → x=35; 2(35)+10=80°; 3(35)−5=100°" },
         ]

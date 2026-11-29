@@ -478,7 +478,7 @@ MathMagician.registerChapter(2, {
               const tok=[];
               let i=0;
               while(i<str.length){
-                if(/\s/.test(str[i])){i++;continue;}
+                if(/\\s/.test(str[i])){i++;continue;}
                 if(/[0-9.]/.test(str[i])){
                   let n='';
                   while(i<str.length&&/[0-9.]/.test(str[i]))n+=str[i++];
@@ -589,7 +589,7 @@ MathMagician.registerChapter(2, {
               const el=document.getElementById('bodOut');
               if(!raw){el.innerHTML='';return;}
               // Normalise friendly symbols to JS operators
-              const expr=raw.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**');
+              const expr=raw.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\\^/g,'**');
               try{
                 const steps=[];
                 const result=ev(parse(tokenise(expr)),steps);

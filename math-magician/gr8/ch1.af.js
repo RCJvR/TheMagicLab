@@ -188,7 +188,7 @@ S — Aftrekking }</div>
     questions: [
       { type: "mc", text: "Rond 3 478 af tot die naaste honderd.", options: ["3 400", "3 500", "3 000", "3 480"], answer: 1, topic: "Afronding" },
       { type: "input", text: "Gebruik kompensasie om <span class='math'>346 + 199</span> te bereken", answer: "545", topic: "Kompensasie" },
-      { type: "mc", text: "Skat <span class='math'>612 × 48</span> deur elke getal af te rond tot die naaste tiental.", options: ["24 000", "30 000", "29 376", "25 000"], answer: 1, topic: "Skatting" },
+      { type: "mc", text: "Skat <span class='math'>612 × 48</span> deur elke getal af te rond tot die naaste tiental.", options: ["24 000", "30 500", "29 376", "25 000"], answer: 1, topic: "Skatting" },
       { type: "input", text: "Rond 7 849 af tot die naaste duisend.", answer: "8000", topic: "Afronding" },
       { type: "mc", text: "Watter berekening gebruik die kompensasiemetode korrek vir <span class='math'>157 + 98</span>?", options: ["160 + 100 − 5", "157 + 100 − 2", "155 + 100", "157 + 98"], answer: 1, topic: "Kompensasie" },
       { type: "mc", text: "Skat <span class='math'>512 × 289 ÷ 48</span> deur elke getal af te rond tot 1 beduidende syfer. Watter een is die naaste?", options: ["3 000", "6 000", "1 500", "4 500"], answer: 0, topic: "Skatting" },

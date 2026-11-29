@@ -20,7 +20,7 @@ MMHelp.add(8, 1, {
   "103": [
     ["K","m4:1","Look at the tens digit to decide.","Kyk na die tiene-syfer om te besluit.",["The tens digit of 3 478 is 7, which is 5 or more.","Round up: 3 500"],["Die tiene-syfer van 3 478 is 7, wat 5 of meer is.","Rond op: 3 500"]],
     ["R","i:545","199 is 1 less than 200.","199 is 1 minder as 200.",["346 + 200 = 546","You added 1 too many: 546 − 1 = 545"],["346 + 200 = 546","Jy het 1 te veel bygetel: 546 − 1 = 545"]],
-    ["R","m4:1","Round 612 and 48 to the nearest ten first.","Rond eers 612 en 48 tot die naaste tien af.",["612 ≈ 610 and 48 ≈ 50","610 × 50 = 30 500 ≈ 30 000"],["612 ≈ 610 en 48 ≈ 50","610 × 50 = 30 500 ≈ 30 000"]],
+    ["R","m4:1","Round 612 and 48 to the nearest ten first.","Rond eers 612 en 48 tot die naaste tien af.",["612 ≈ 610 and 48 ≈ 50","610 × 50 = 30 500"],["612 ≈ 610 en 48 ≈ 50","610 × 50 = 30 500"]],
     ["K","i:8000","Look at the hundreds digit.","Kyk na die honderde-syfer.",["The hundreds digit of 7 849 is 8, which is 5 or more.","Round up: 8 000"],["Die honderde-syfer van 7 849 is 8, wat 5 of meer is.","Rond op: 8 000"]],
     ["R","m4:1","98 is 2 less than 100.","98 is 2 minder as 100.",["Add 100 instead of 98: 157 + 100 = 257","Take back the extra 2: 257 − 2 = 255"],["Tel 100 by in plaas van 98: 157 + 100 = 257","Trek die ekstra 2 af: 257 − 2 = 255"]],
     ["C","m4:0","One significant figure: 512 → 500, 289 → 300, 48 → 50.","Een beduidende syfer: 512 → 500, 289 → 300, 48 → 50.",["500 × 300 = 150 000","150 000 ÷ 50 = 3 000"],["500 × 300 = 150 000","150 000 ÷ 50 = 3 000"]]

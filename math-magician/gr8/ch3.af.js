@@ -329,12 +329,12 @@ MathMagician.registerChapter(3, {
           (function(){
             function convert(){
               const raw=document.getElementById('sciInput').value.trim();
-              const n=parseFloat(raw);
+              const n=parseFloat(raw.split(' ').join('').split(String.fromCharCode(160)).join('').replace(',','.'));
               const el=document.getElementById('sciOut');
               if(isNaN(n)){el.innerHTML='<span style="color:#fca5a5;">Voer ’n geldige getal in.</span>';return;}
               const sci=n.toExponential();
               const parts=sci.split('e');
-              const coeff=parseFloat(parts[0]).toFixed(4).replace(/\.?0+$/,'');
+              const coeff=parseFloat(parts[0]).toFixed(4).replace(/\\.?0+$/,'');
               const exp=parseInt(parts[1]);
               const isLarge=exp>=0;
               el.innerHTML=[
@@ -392,7 +392,7 @@ MathMagician.registerChapter(3, {
       { type: "mc", text: "Skryf <span class='math'>0.000307</span> in korrekte wetenskaplike notasie.", options: ["3.07 × 10⁻³", "3.07 × 10⁻⁴", "30.7 × 10⁻⁵", "0.307 × 10⁻³"], answer: 1, topic: "Wetenskaplike notasie" },
       { type: "input", text: "Vereenvoudig: <span class='math'>x⁶ × x² ÷ (x²)³</span> (gee as x^n)", answer: "x^2", topic: "Wette" },
       { type: "mc", text: "Watter een is die grootste: <span class='math'>2⁷</span>, <span class='math'>3⁵</span>, <span class='math'>4⁴</span>, <span class='math'>5³</span>?", options: ["3⁵ = 243", "4⁴ = 256", "2⁷ = 128", "5³ = 125"], answer: 1, topic: "Gemeng" },
-      { type: "input", text: "Die massa van 'n proton is <span class='math'>1.67 × 10⁻²⁷</span> kg. Skryf die desimale vorm (gebruik e-notasie, bv. 1.67e-27)", answer: "1.67e-27", topic: "Wetenskaplike notasie" },
+      { type: "input", text: "Die massa van 'n proton is <span class='math'>1.67 × 10⁻²⁷</span> kg. Skryf dit in sakrekenaar-e-notasie (bv. 6.02 × 10²³ is 6.02e23)", answer: "1.67e-27", topic: "Wetenskaplike notasie" },
       { type: "input", text: "Vereenvoudig en bereken: <span class='math'>[(3²)² ÷ 3²] × (−1)⁵ + 2⁰</span>", answer: "-8", topic: "Gemeng" },
     ]
   }
