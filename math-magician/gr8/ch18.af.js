@@ -110,11 +110,11 @@ MathMagician.registerChapter(18, {
         `
       },
       questions: [
-        { type: "mc", text: "'n Vorm word 4 eenhede regs en 3 eenhede op getransleer. Wat beskryf hierdie transformasie die beste?", options: ["'n Skuif", "'n Flip", "'n Draai", "'n Grootteverandering"], answer: 0, topic: "Transformasies" },
+        { type: "mc", text: "'n Vorm word 4 eenhede regs en 3 eenhede op getransleer. Wat beskryf hierdie transformasie die beste?", options: ["'n Grootteverandering", "'n Skuif", "'n Flip", "'n Draai"], answer: 1, topic: "Transformasies" },
         { type: "input", text: "Punt A(2 ; 5) word 3 eenhede links en 2 eenhede af getransleer. Wat is die x-koördinaat van die beeld?", answer: "-1", topic: "Transformasies" },
-        { type: "mc", text: "Punt (4 ; -3) word in die x-as gespieël. Die beeld is:", options: ["(-4 ; -3)", "(4 ; 3)", "(-4 ; 3)", "(4 ; -3)"], answer: 1, topic: "Transformasies" },
-        { type: "mc", text: "Punt (-2 ; 6) word in die y-as gespieël. Die beeld is:", options: ["(2 ; 6)", "(-2 ; -6)", "(2 ; -6)", "(6 ; -2)"], answer: 0, topic: "Transformasies" },
-        { type: "mc", text: "Na 'n translasie, watter eienskappe van 'n vorm bly presies dieselfde?", options: ["Slegs die grootte", "Vorm, grootte EN oriëntasie", "Slegs die oriëntasie", "Niks bly dieselfde nie"], answer: 1, topic: "Transformasies" },
+        { type: "mc", text: "Punt (4 ; -3) word in die x-as gespieël. Die beeld is:", options: ["(-4 ; 3)", "(4 ; -3)", "(-4 ; -3)", "(4 ; 3)"], answer: 3, topic: "Transformasies" },
+        { type: "mc", text: "Punt (-2 ; 6) word in die y-as gespieël. Die beeld is:", options: ["(2 ; -6)", "(6 ; -2)", "(2 ; 6)", "(-2 ; -6)"], answer: 2, topic: "Transformasies" },
+        { type: "mc", text: "Na 'n translasie, watter eienskappe van 'n vorm bly presies dieselfde?", options: ["Vorm, grootte EN oriëntasie", "Slegs die oriëntasie", "Niks bly dieselfde nie", "Slegs die grootte"], answer: 0, topic: "Transformasies" },
         { type: "input", text: "Punt A word 5 eenhede regs en 3 eenhede af getransleer, wat beeld A'(7 ; -1) gee. Bereken die y-koördinaat van die oorspronklike punt A.", answer: "2", topic: "Transformasies" },
         { type: "input", text: "Punt P(-2 ; 3) word eers in die x-as gespieël, en dan 4 eenhede regs en 1 eenheid op getransleer. Wat is die finale koördinate? (skryf as x,y)", answer: "2,-2", topic: "Transformasies" },
       ]
@@ -197,11 +197,11 @@ MathMagician.registerChapter(18, {
         `
       },
       questions: [
-        { type: "mc", text: "Om 'n vorm 90° antikloksgewys om die oorsprong te draai, verander punt (2 ; 5) na:", options: ["(-5 ; 2)", "(5 ; -2)", "(-2 ; -5)", "(5 ; 2)"], answer: 0, topic: "Transformasies" },
-        { type: "mc", text: "Om punt (3 ; -4) 180° om die oorsprong te draai, gee:", options: ["(3 ; 4)", "(-3 ; 4)", "(-3 ; -4)", "(4 ; -3)"], answer: 1, topic: "Transformasies" },
+        { type: "mc", text: "Om 'n vorm 90° antikloksgewys om die oorsprong te draai, verander punt (2 ; 5) na:", options: ["(5 ; -2)", "(-2 ; -5)", "(5 ; 2)", "(-5 ; 2)"], answer: 3, topic: "Transformasies" },
+        { type: "mc", text: "Om punt (3 ; -4) 180° om die oorsprong te draai, gee:", options: ["(4 ; -3)", "(3 ; 4)", "(-3 ; 4)", "(-3 ; -4)"], answer: 2, topic: "Transformasies" },
         { type: "input", text: "'n Vorm met sylengte 5 cm word met skaalfaktor 4 vergroot. Wat is die nuwe sylengte in cm?", answer: "20", topic: "Transformasies" },
         { type: "mc", text: "'n Skaalfaktor van 0,5 sal 'n vorm:", options: ["Groter maak", "Kleiner maak", "Dieselfde grootte hou", "Onderstebo draai"], answer: 1, topic: "Transformasies" },
-        { type: "mc", text: "Watter transformasie verander die GROOTTE van 'n vorm maar hou sy vorm (alle hoeke) dieselfde?", options: ["Translasie", "Spieëling", "Rotasie", "Vergroting"], answer: 3, topic: "Transformasies" },
+        { type: "mc", text: "Watter transformasie verander die GROOTTE van 'n vorm maar hou sy vorm (alle hoeke) dieselfde?", options: ["Vergroting", "Translasie", "Spieëling", "Rotasie"], answer: 0, topic: "Transformasies" },
         { type: "input", text: "'n Vorm word met skaalfaktor k vergroot. Sy oppervlakte styg van 12 cm² na 108 cm². Bepaal die skaalfaktor k wat vir die sylengtes gebruik is.", answer: "3", topic: "Transformasies" },
         { type: "input", text: "Punt B(4 ; -2) word eers 90° antikloksgewys om die oorsprong gedraai, en dan word die resulterende punt met skaalfaktor 3 vanaf die oorsprong vergroot. Bereken die finale koördinate. (skryf as x,y)", answer: "6,12", topic: "Transformasies" },
       ]

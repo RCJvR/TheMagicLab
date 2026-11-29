@@ -104,12 +104,12 @@ S — Aftrekking }</div>
         `
     },
     questions: [
-      { type: "mc", text: "Bereken: <span class='math'>5 + 3 × 4</span>", options: ["32", "17", "20", "27"], answer: 1, topic: "BODMAS" },
-      { type: "mc", text: "Wat is <span class='math'>(12 + 8) ÷ 4 − 2</span>?", options: ["3", "5", "7", "1"], answer: 0, topic: "BODMAS" },
+      { type: "mc", text: "Bereken: <span class='math'>5 + 3 × 4</span>", options: ["17", "20", "27", "32"], answer: 0, topic: "BODMAS" },
+      { type: "mc", text: "Wat is <span class='math'>(12 + 8) ÷ 4 − 2</span>?", options: ["7", "1", "3", "5"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Bereken: <span class='math'>3 × (4 + 6) − 5 × 2</span>", answer: "20", topic: "BODMAS" },
-      { type: "mc", text: "Watter bewerking word eerste uitgevoer in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Optelling", "Deling en vermenigvuldiging (van links na regs)", "Vermenigvuldiging", "Aftrekking"], answer: 1, topic: "BODMAS" },
+      { type: "mc", text: "Watter bewerking word eerste uitgevoer in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Aftrekking", "Optelling", "Deling en vermenigvuldiging (van links na regs)", "Vermenigvuldiging"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Bereken: <span class='math'>100 − 4² + (3 × 5)</span>", answer: "99", topic: "BODMAS" },
-      { type: "mc", text: "Voeg een paar hakies by <span class='math'>3 + 4 × 2 − 1</span> in sodat die antwoord gelyk is aan 13. Watter weergawe is korrek?", options: ["(3 + 4) × 2 − 1", "3 + (4 × 2 − 1)", "3 + 4 × (2 − 1)", "(3 + 4 × 2) − 1"], answer: 0, topic: "BODMAS" },
+      { type: "mc", text: "Voeg een paar hakies by <span class='math'>3 + 4 × 2 − 1</span> in sodat die antwoord gelyk is aan 13. Watter weergawe is korrek?", options: ["3 + (4 × 2 − 1)", "3 + 4 × (2 − 1)", "(3 + 4 × 2) − 1", "(3 + 4) × 2 − 1"], answer: 3, topic: "BODMAS" },
     ]
   },
   {
@@ -144,10 +144,10 @@ S — Aftrekking }</div>
       `
     },
     questions: [
-      { type: "mc", text: "Watter eienskap word hier getoon: <span class='math'>4 × (3 + 7) = 4×3 + 4×7</span>?", options: ["Kommutatief", "Assosiatief", "Distributief", "Identiteit"], answer: 2, topic: "Eienskappe" },
-      { type: "mc", text: "Wat is die identiteitselement vir vermenigvuldiging?", options: ["0", "1", "−1", "10"], answer: 1, topic: "Eienskappe" },
+      { type: "mc", text: "Watter eienskap word hier getoon: <span class='math'>4 × (3 + 7) = 4×3 + 4×7</span>?", options: ["Distributief", "Identiteit", "Kommutatief", "Assosiatief"], answer: 0, topic: "Eienskappe" },
+      { type: "mc", text: "Wat is die identiteitselement vir vermenigvuldiging?", options: ["10", "0", "1", "−1"], answer: 2, topic: "Eienskappe" },
       { type: "input", text: "Gebruik die distributiewe eienskap om <span class='math'>6 × 48</span> te bereken", answer: "288", topic: "Eienskappe" },
-      { type: "mc", text: "Watter vergelyking toon die kommutatiewe eienskap van optelling?", options: ["(2+3)+4 = 2+(3+4)", "5+0 = 5", "3+7 = 7+3", "3×(2+1) = 6+3"], answer: 2, topic: "Eienskappe" },
+      { type: "mc", text: "Watter vergelyking toon die kommutatiewe eienskap van optelling?", options: ["3×(2+1) = 6+3", "(2+3)+4 = 2+(3+4)", "5+0 = 5", "3+7 = 7+3"], answer: 3, topic: "Eienskappe" },
       { type: "input", text: "As <span class='math'>a × 0 = ?</span> vir enige heelgetal a, wat is die antwoord?", answer: "0", topic: "Eienskappe" },
       { type: "input", text: "Gebruik die distributiewe eienskap agteruit om <span class='math'>34 × 17 + 34 × 3</span> te vereenvoudig sonder om 34 × 17 direk te vermenigvuldig.", answer: "680", topic: "Eienskappe" },
     ]
@@ -188,10 +188,10 @@ S — Aftrekking }</div>
     questions: [
       { type: "mc", text: "Rond 3 478 af tot die naaste honderd.", options: ["3 400", "3 500", "3 000", "3 480"], answer: 1, topic: "Afronding" },
       { type: "input", text: "Gebruik kompensasie om <span class='math'>346 + 199</span> te bereken", answer: "545", topic: "Kompensasie" },
-      { type: "mc", text: "Skat <span class='math'>612 × 48</span> deur elke getal af te rond tot die naaste tiental.", options: ["24 000", "30 500", "29 376", "25 000"], answer: 1, topic: "Skatting" },
+      { type: "mc", text: "Skat <span class='math'>612 × 48</span> deur elke getal af te rond tot die naaste tiental.", options: ["30 500", "29 376", "25 000", "24 000"], answer: 0, topic: "Skatting" },
       { type: "input", text: "Rond 7 849 af tot die naaste duisend.", answer: "8000", topic: "Afronding" },
-      { type: "mc", text: "Watter berekening gebruik die kompensasiemetode korrek vir <span class='math'>157 + 98</span>?", options: ["160 + 100 − 5", "157 + 100 − 2", "155 + 100", "157 + 98"], answer: 1, topic: "Kompensasie" },
-      { type: "mc", text: "Skat <span class='math'>512 × 289 ÷ 48</span> deur elke getal af te rond tot 1 beduidende syfer. Watter een is die naaste?", options: ["3 000", "6 000", "1 500", "4 500"], answer: 0, topic: "Skatting" },
+      { type: "mc", text: "Watter berekening gebruik die kompensasiemetode korrek vir <span class='math'>157 + 98</span>?", options: ["157 + 98", "160 + 100 − 5", "157 + 100 − 2", "155 + 100"], answer: 2, topic: "Kompensasie" },
+      { type: "mc", text: "Skat <span class='math'>512 × 289 ÷ 48</span> deur elke getal af te rond tot 1 beduidende syfer. Watter een is die naaste?", options: ["4 500", "3 000", "6 000", "1 500"], answer: 1, topic: "Skatting" },
     ]
   },
   {
@@ -228,9 +228,9 @@ S — Aftrekking }</div>
       `
     },
     questions: [
-      { type: "mc", text: "Vereenvoudig <span class='math'>25 × 32 × 4</span> deur slim te herrangskik.", options: ["3 200", "3 600", "2 800", "3 000"], answer: 0, topic: "Vereenvoudiging" },
+      { type: "mc", text: "Vereenvoudig <span class='math'>25 × 32 × 4</span> deur slim te herrangskik.", options: ["3 600", "2 800", "3 000", "3 200"], answer: 3, topic: "Vereenvoudiging" },
       { type: "input", text: "Wat is die vereenvoudigde vorm van <span class='math'>72 ÷ 96</span>? Gee as 'n breuk (bv. 3/4)", answer: "3/4", topic: "Vereenvoudiging" },
-      { type: "mc", text: "Watter nuttige paar sien jy in <span class='math'>125 × 48 × 8</span>?", options: ["125 × 8 = 1000", "48 × 8 = 384", "125 × 48 = maklik", "Geen"], answer: 0, topic: "Vereenvoudiging" },
+      { type: "mc", text: "Watter nuttige paar sien jy in <span class='math'>125 × 48 × 8</span>?", options: ["Geen", "125 × 8 = 1000", "48 × 8 = 384", "125 × 48 = maklik"], answer: 1, topic: "Vereenvoudiging" },
       { type: "input", text: "Bereken <span class='math'>125 × 8 × 7</span> deur slim te groepeer.", answer: "7000", topic: "Vereenvoudiging" },
       { type: "input", text: "Vereenvoudig <span class='math'>45 × 8 ÷ 9</span> deur gemeenskaplike faktore te kanselleer voordat jy vermenigvuldig.", answer: "40", topic: "Vereenvoudiging" },
     ]
@@ -301,9 +301,9 @@ S — Aftrekking }</div>
         `
     },
     questions: [
-      { type: "mc", text: "Wat is die GGD van 24 en 36?", options: ["6", "12", "4", "9"], answer: 1, topic: "GGD/KGV" },
+      { type: "mc", text: "Wat is die GGD van 24 en 36?", options: ["9", "6", "12", "4"], answer: 2, topic: "GGD/KGV" },
       { type: "input", text: "Wat is die KGV van 8 en 12?", answer: "24", topic: "GGD/KGV" },
-      { type: "mc", text: "Watter een van die volgende is 'n priemgetal?", options: ["51", "57", "59", "55"], answer: 2, topic: "Priemgetalle" },
+      { type: "mc", text: "Watter een van die volgende is 'n priemgetal?", options: ["55", "51", "57", "59"], answer: 3, topic: "Priemgetalle" },
       { type: "mc", text: "Hoeveel faktore het 28?", options: ["4", "5", "6", "7"], answer: 2, topic: "Faktore" },
       { type: "input", text: "Skryf die priemfaktorisering van 60 (bv. 2x2x3x5)", answer: "2x2x3x5", topic: "Priemfaktore" },
       { type: "input", text: "Gebruik priemfaktorisering om die KGV van 90 en 126 te bepaal.", answer: "630", topic: "GGD/KGV" },
@@ -375,11 +375,11 @@ S — Aftrekking }</div>
         `
     },
     questions: [
-      { type: "mc", text: "Vereenvoudig die verhouding <span class='math'>36 : 48</span>", options: ["6 : 8", "3 : 4", "9 : 12", "4 : 3"], answer: 1, topic: "Verhoudings" },
+      { type: "mc", text: "Vereenvoudig die verhouding <span class='math'>36 : 48</span>", options: ["9 : 12", "4 : 3", "6 : 8", "3 : 4"], answer: 3, topic: "Verhoudings" },
       { type: "input", text: "Deel R 350 in die verhouding 2 : 5. Wat is die kleiner deel? (R)", answer: "100", topic: "Verhoudings" },
-      { type: "mc", text: "Watter verhouding is ekwivalent aan <span class='math'>4 : 6</span>?", options: ["8 : 10", "6 : 9", "2 : 4", "12 : 15"], answer: 1, topic: "Verhoudings" },
+      { type: "mc", text: "Watter verhouding is ekwivalent aan <span class='math'>4 : 6</span>?", options: ["6 : 9", "2 : 4", "12 : 15", "8 : 10"], answer: 0, topic: "Verhoudings" },
       { type: "input", text: "Die verhouding seuns tot meisies in 'n klas is 3 : 4. As daar 21 seuns is, hoeveel meisies is daar?", answer: "28", topic: "Verhoudings" },
-      { type: "mc", text: "Deel 180 in die verhouding 1 : 2 : 3. Wat is die grootste deel?", options: ["30", "60", "90", "120"], answer: 2, topic: "Verhoudings" },
+      { type: "mc", text: "Deel 180 in die verhouding 1 : 2 : 3. Wat is die grootste deel?", options: ["60", "90", "120", "30"], answer: 1, topic: "Verhoudings" },
     ]
   },
   {
@@ -555,7 +555,7 @@ S — Aftrekking }</div>
       { type: "input", text: "'n Kraan vul 120 liter in 8 minute. Wat is die tempo in liter per minuut?", answer: "15", topic: "Tempo's" },
       { type: "mc", text: "'n Motor ry 450 km in 5 uur. Wat is sy gemiddelde spoed?", options: ["80 km/h", "90 km/h", "95 km/h", "100 km/h"], answer: 1, topic: "Tempo's" },
       { type: "input", text: "Jy verdien R 630 vir 9 uur se werk. Wat is jou uurlikse tarief? (R)", answer: "70", topic: "Tempo's" },
-      { type: "mc", text: "Watter is die beter koop: 2 kg rys vir R34 of 5 kg vir R80?", options: ["2 kg-sak (R17/kg)", "5 kg-sak (R16/kg)", "Hulle is dieselfde", "Kan nie bepaal word nie"], answer: 1, topic: "Tempo's" },
+      { type: "mc", text: "Watter is die beter koop: 2 kg rys vir R34 of 5 kg vir R80?", options: ["Hulle is dieselfde", "Kan nie bepaal word nie", "2 kg-sak (R17/kg)", "5 kg-sak (R16/kg)"], answer: 3, topic: "Tempo's" },
       { type: "input", text: "'n Drukker druk 240 bladsye in 6 minute. Hoeveel bladsye per minuut?", answer: "40", topic: "Tempo's" },
     ]
   },
@@ -708,9 +708,9 @@ S — Aftrekking }</div>
     },
     questions: [
       { type: "input", text: "'n Winkel koop 'n hemp vir R80 en verkoop dit vir R120. Wat is die persentasiewins? (%)", answer: "50", topic: "Finansies" },
-      { type: "mc", text: "'n R 500-selfoon het 'n 30%-korting. Wat is die verkoopprys?", options: ["R 150", "R 300", "R 350", "R 450"], answer: 2, topic: "Finansies" },
+      { type: "mc", text: "'n R 500-selfoon het 'n 30%-korting. Wat is die verkoopprys?", options: ["R 450", "R 150", "R 300", "R 350"], answer: 3, topic: "Finansies" },
       { type: "input", text: "Bereken BTW (15%) op 'n R 200-item. Wat is die BTW-inklusiewe prys? (R)", answer: "230", topic: "Finansies" },
-      { type: "mc", text: "Enkelvoudige rente op R 1 500 teen 10% p.j. vir 2 jaar is:", options: ["R 150", "R 300", "R 330", "R 3 000"], answer: 1, topic: "Finansies" },
+      { type: "mc", text: "Enkelvoudige rente op R 1 500 teen 10% p.j. vir 2 jaar is:", options: ["R 3 000", "R 150", "R 300", "R 330"], answer: 2, topic: "Finansies" },
       { type: "input", text: "Jy belê R 4 000 teen 6% enkelvoudige rente per jaar. Hoeveel rente na 5 jaar? (R)", answer: "1200", topic: "Finansies" },
       { type: "input", text: "'n Yskas kos R 8 000 kontant. Op huurkoop betaal jy 'n deposito van R 800 en 12 maandelikse paaiemente van R 700. Wat is die totale huurkoopprys? (R)", answer: "9200", topic: "Finansies" },
       { type: "input", text: "'n Fiets kos R 3 000 kontant, of 'n deposito van R 300 plus 6 paaiemente van R 500 op huurkoop. Hoeveel ekstra kos huurkoop? (R)", answer: "300", topic: "Finansies" },
@@ -751,9 +751,9 @@ S — Aftrekking }</div>
     questions: [
       { type: "mc", text: "Bereken <span class='math'>5² + (18 ÷ 3) × 4 − 7</span>", options: ["42", "24", "60", "18"], answer: 0, topic: "Gemeng" },
       { type: "input", text: "Die GGD van twee getalle is 6 en hulle KGV is 72. Een getal is 24. Wat is die ander getal?", answer: "18", topic: "GGD/KGV" },
-      { type: "mc", text: "Deel R 480 in die verhouding 3 : 2 : 1. Wat is die grootste deel?", options: ["R 80", "R 240", "R 160", "R 120"], answer: 1, topic: "Verhoudings" },
+      { type: "mc", text: "Deel R 480 in die verhouding 3 : 2 : 1. Wat is die grootste deel?", options: ["R 240", "R 160", "R 120", "R 80"], answer: 0, topic: "Verhoudings" },
       { type: "input", text: "'n Motor gebruik 8 liter petrol per 100 km. Petrol kos R 22,50/liter. Wat kos dit om 350 km te ry? (R)", answer: "630", topic: "Tempo's/Finansies" },
-      { type: "mc", text: "Belê R 5 000 teen 7% enkelvoudige rente p.j. vir 4 jaar. Wat is die totale bedrag aan die einde?", options: ["R 6 400", "R 6 200", "R 6 500", "R 5 700"], answer: 0, topic: "Finansies" },
+      { type: "mc", text: "Belê R 5 000 teen 7% enkelvoudige rente p.j. vir 4 jaar. Wat is die totale bedrag aan die einde?", options: ["R 5 700", "R 6 400", "R 6 200", "R 6 500"], answer: 1, topic: "Finansies" },
     ]
   }
   ],

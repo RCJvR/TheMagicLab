@@ -51,11 +51,11 @@ MathMagician.registerChapter(6, {
         `
       },
       questions: [
-        { type: "mc", text: "Hoeveel terme het <span class='math'>4x² − 3x + 7</span>?", options: ["1", "2", "3", "4"], answer: 2, topic: "Uitdrukkings" },
-        { type: "mc", text: "Wat is die koëffisiënt van x in <span class='math'>−6x + 11</span>?", options: ["6", "11", "−6", "−11"], answer: 2, topic: "Uitdrukkings" },
+        { type: "mc", text: "Hoeveel terme het <span class='math'>4x² − 3x + 7</span>?", options: ["3", "4", "1", "2"], answer: 0, topic: "Uitdrukkings" },
+        { type: "mc", text: "Wat is die koëffisiënt van x in <span class='math'>−6x + 11</span>?", options: ["−11", "6", "11", "−6"], answer: 3, topic: "Uitdrukkings" },
         { type: "input", text: "Skryf as 'n uitdrukking: 'twee keer x in die kwadraat min drie'", answer: "2x^2-3", topic: "Uitdrukkings" },
-        { type: "mc", text: "Watter is 'n trinoom?", options: ["5x²", "3x − 4", "x² + 2x − 1", "7"], answer: 2, topic: "Uitdrukkings" },
-        { type: "mc", text: "Wat is die konstante term in <span class='math'>3x² − 5x + 9</span>?", options: ["3", "−5", "9", "x"], answer: 2, topic: "Uitdrukkings" },
+        { type: "mc", text: "Watter is 'n trinoom?", options: ["3x − 4", "x² + 2x − 1", "7", "5x²"], answer: 1, topic: "Uitdrukkings" },
+        { type: "mc", text: "Wat is die konstante term in <span class='math'>3x² − 5x + 9</span>?", options: ["−5", "9", "x", "3"], answer: 1, topic: "Uitdrukkings" },
         { type: "input", text: "'Die produk van 4 en y, verminder met 6' as 'n uitdrukking:", answer: "4y-6", topic: "Uitdrukkings" },
         { type: "input", text: "Skryf as 'n uitdrukking: 'Trek twee keer y af van die kwadraat van x, tel dan 5 by'", answer: "x^2-2y+5", topic: "Uitdrukkings" },
         { type: "input", text: "'n Getaltruuk: dink aan 'n getal x, verdubbel dit, tel 6 by, deel deur 2, trek dan die oorspronklike getal x af. Skryf dit as 'n vereenvoudigde uitdrukking in x — watter enkele getal kry jy altyd?", answer: "3", topic: "Uitdrukkings" },
@@ -95,11 +95,11 @@ MathMagician.registerChapter(6, {
         `
       },
       questions: [
-        { type: "mc", text: "Watter paar is gelyksoortige terme?", options: ["3x en 3x²", "4x en 4y", "5x² en −2x²", "7x en 7"], answer: 2, topic: "Uitdrukkings" },
-        { type: "mc", text: "Hoeveel pare gelyksoortige terme is daar in <span class='math'>3x + 2y − x + 5y − 4</span>?", options: ["1", "2", "3", "4"], answer: 1, topic: "Uitdrukkings" },
+        { type: "mc", text: "Watter paar is gelyksoortige terme?", options: ["5x² en −2x²", "7x en 7", "3x en 3x²", "4x en 4y"], answer: 0, topic: "Uitdrukkings" },
+        { type: "mc", text: "Hoeveel pare gelyksoortige terme is daar in <span class='math'>3x + 2y − x + 5y − 4</span>?", options: ["4", "1", "2", "3"], answer: 2, topic: "Uitdrukkings" },
         { type: "input", text: "Watter term(e) in <span class='math'>4a² + 3b − 2a² + b + 6</span> is gelyksoortig met <span class='math'>4a²</span>? (antwoord: -2a^2)", answer: "-2a^2", topic: "Uitdrukkings" },
-        { type: "mc", text: "Is <span class='math'>3xy</span> en <span class='math'>5yx</span> gelyksoortige terme?", options: ["Nee — verskillende volgorde", "Ja — vermenigvuldiging is kommutatief", "Nee — verskillende koëffisiënte", "Slegs as x = y"], answer: 1, topic: "Uitdrukkings" },
-        { type: "mc", text: "Watter uitdrukking het geen gelyksoortige terme om saam te voeg nie?", options: ["3x + 5x − 2", "4x² + 3x − x²", "2a + 3b + 4c", "5y − 2y + 1"], answer: 2, topic: "Uitdrukkings" },
+        { type: "mc", text: "Is <span class='math'>3xy</span> en <span class='math'>5yx</span> gelyksoortige terme?", options: ["Nee — verskillende koëffisiënte", "Slegs as x = y", "Nee — verskillende volgorde", "Ja — vermenigvuldiging is kommutatief"], answer: 3, topic: "Uitdrukkings" },
+        { type: "mc", text: "Watter uitdrukking het geen gelyksoortige terme om saam te voeg nie?", options: ["2a + 3b + 4c", "5y − 2y + 1", "3x + 5x − 2", "4x² + 3x − x²"], answer: 0, topic: "Uitdrukkings" },
         { type: "input", text: "Vereenvoudig deur gelyksoortige terme saam te voeg: <span class='math'>5x² + 3xy − 2x² + 4xy − x²</span>. Wat is die koëffisiënt van xy in die antwoord?", answer: "7", topic: "Uitdrukkings" },
         { type: "input", text: "<span class='math'>3x²y</span> en <span class='math'>3xy²</span> is NIE gelyksoortige terme nie. Vereenvoudig <span class='math'>3x²y + 2xy² − x²y + 5xy²</span> deur slegs die ware gelyksoortige terme saam te voeg. Wat is die koëffisiënt van xy² in die vereenvoudigde antwoord?", answer: "7", topic: "Uitdrukkings" },
       ]
@@ -145,9 +145,9 @@ MathMagician.registerChapter(6, {
         { type: "mc", text: "Vereenvoudig: <span class='math'>(5x + 3) + (2x − 7)</span>", options: ["7x − 4", "7x + 4", "3x − 4", "7x − 10"], answer: 0, topic: "Uitdrukkings" },
         { type: "mc", text: "Vereenvoudig: <span class='math'>(4x² − 3x) − (x² + 2x)</span>", options: ["3x² − x", "3x² − 5x", "5x² − x", "3x² + 5x"], answer: 1, topic: "Uitdrukkings" },
         { type: "input", text: "Vereenvoudig: <span class='math'>(3a + 2b − 1) + (a − 5b + 4)</span>. Koëffisiënt van b in die antwoord?", answer: "-3", topic: "Uitdrukkings" },
-        { type: "mc", text: "Vereenvoudig: <span class='math'>3x² + 5x − 2 − (x² − 3x + 4)</span>", options: ["2x² + 8x − 6", "2x² + 2x − 6", "4x² + 2x + 2", "2x² + 8x + 2"], answer: 0, topic: "Uitdrukkings" },
+        { type: "mc", text: "Vereenvoudig: <span class='math'>3x² + 5x − 2 − (x² − 3x + 4)</span>", options: ["2x² + 8x + 2", "2x² + 8x − 6", "2x² + 2x − 6", "4x² + 2x + 2"], answer: 1, topic: "Uitdrukkings" },
         { type: "input", text: "Vereenvoudig: <span class='math'>(6y² − 4y + 3) − (2y² + y − 8)</span>. Wat is die konstante term?", answer: "11", topic: "Uitdrukkings" },
-        { type: "mc", text: "Wat is <span class='math'>−(−3x + 5)</span>?", options: ["−3x + 5", "3x + 5", "3x − 5", "−3x − 5"], answer: 2, topic: "Uitdrukkings" },
+        { type: "mc", text: "Wat is <span class='math'>−(−3x + 5)</span>?", options: ["−3x − 5", "−3x + 5", "3x + 5", "3x − 5"], answer: 3, topic: "Uitdrukkings" },
         { type: "input", text: "Vereenvoudig: <span class='math'>(5x² − 3x + 7) − (2x² − x − 4) + (x² + 2x)</span>. Wat is die konstante term in die antwoord?", answer: "11", topic: "Uitdrukkings" },
         { type: "input", text: "'n Reghoek het lengte <span class='math'>(3x + 2)</span> en breedte <span class='math'>(x − 1)</span>. 'n Tweede reghoek het lengte <span class='math'>(2x − 3)</span> en breedte <span class='math'>(x + 4)</span>. Skryf en vereenvoudig 'n uitdrukking vir die som van die twee omtrekke. Wat is die koëffisiënt van x?", answer: "14", topic: "Uitdrukkings" },
       ]
@@ -195,9 +195,9 @@ MathMagician.registerChapter(6, {
       },
       questions: [
         { type: "mc", text: "Vereenvoudig: <span class='math'>3x² × 5x³</span>", options: ["15x⁵", "15x⁶", "8x⁵", "15x"], answer: 0, topic: "Uitdrukkings" },
-        { type: "mc", text: "Vermenigvuldig uit: <span class='math'>2x(3x + 4)</span>", options: ["6x + 8", "6x² + 8", "6x² + 8x", "5x² + 6x"], answer: 2, topic: "Uitdrukkings" },
+        { type: "mc", text: "Vermenigvuldig uit: <span class='math'>2x(3x + 4)</span>", options: ["5x² + 6x", "6x + 8", "6x² + 8", "6x² + 8x"], answer: 3, topic: "Uitdrukkings" },
         { type: "input", text: "Vermenigvuldig uit: <span class='math'>−3a(2a − 5)</span>. Wat is die koëffisiënt van a?", answer: "15", topic: "Uitdrukkings" },
-        { type: "mc", text: "Vermenigvuldig uit en vereenvoudig: <span class='math'>4x(x − 2) + 3x(x + 1)</span>", options: ["7x² − 5x", "7x² − 5", "7x² + 5x", "x² − 5x"], answer: 0, topic: "Uitdrukkings" },
+        { type: "mc", text: "Vermenigvuldig uit en vereenvoudig: <span class='math'>4x(x − 2) + 3x(x + 1)</span>", options: ["7x² + 5x", "x² − 5x", "7x² − 5x", "7x² − 5"], answer: 2, topic: "Uitdrukkings" },
         { type: "input", text: "Vereenvoudig: <span class='math'>2x² × 3x × 4</span>", answer: "24x^3", topic: "Uitdrukkings" },
         { type: "mc", text: "Vermenigvuldig uit: <span class='math'>−2x(x² − 3x + 5)</span>", options: ["−2x³ − 6x² − 10x", "−2x³ + 6x² − 10x", "2x³ − 6x² + 10x", "−2x³ + 6x² + 10x"], answer: 1, topic: "Uitdrukkings" },
         { type: "input", text: "Vermenigvuldig uit en vereenvoudig: <span class='math'>3x(2x − 5) − 2x(x + 4)</span>. Wat is die koëffisiënt van x in die antwoord?", answer: "-23", topic: "Uitdrukkings" },
@@ -250,9 +250,9 @@ MathMagician.registerChapter(6, {
       questions: [
         { type: "mc", text: "Vereenvoudig: <span class='math'>15x⁴ ÷ 5x</span>", options: ["3x³", "3x⁴", "10x³", "3x"], answer: 0, topic: "Deling" },
         { type: "input", text: "Vereenvoudig: <span class='math'>20a⁵ ÷ 4a²</span>. Gee slegs die koëffisiënt.", answer: "5", topic: "Deling" },
-        { type: "mc", text: "Vereenvoudig: <span class='math'>(6x² + 9x) ÷ 3x</span>", options: ["2x + 9", "2x + 3", "6x + 3", "2x² + 3"], answer: 1, topic: "Deling" },
+        { type: "mc", text: "Vereenvoudig: <span class='math'>(6x² + 9x) ÷ 3x</span>", options: ["2x + 3", "6x + 3", "2x² + 3", "2x + 9"], answer: 0, topic: "Deling" },
         { type: "input", text: "Vereenvoudig: <span class='math'>(12y³ − 8y² + 4y) ÷ 4y</span>. Wat is die konstante term?", answer: "1", topic: "Deling" },
-        { type: "mc", text: "Vereenvoudig: <span class='math'>18x³y² ÷ 6xy</span>", options: ["3x²y", "3x²y²", "12x²y", "3xy"], answer: 0, topic: "Deling" },
+        { type: "mc", text: "Vereenvoudig: <span class='math'>18x³y² ÷ 6xy</span>", options: ["3x²y²", "12x²y", "3xy", "3x²y"], answer: 3, topic: "Deling" },
         { type: "input", text: "Vereenvoudig: <span class='math'>(10a³b − 15a²b²) ÷ 5ab</span>. Wat is die koëffisiënt van die tweede term?", answer: "-3", topic: "Deling" },
         { type: "input", text: "Vereenvoudig: <span class='math'>(18x⁴ − 12x³ + 6x²) ÷ 6x²</span>. Wat is die koëffisiënt van x in die antwoord?", answer: "-2", topic: "Deling" },
         { type: "input", text: "'n Reghoek het oppervlakte <span class='math'>(12x³ + 8x²)</span> en breedte <span class='math'>4x²</span>. Bepaal 'n uitdrukking vir die lengte, en vind dan die lengte as x = 2.", answer: "8", topic: "Deling" },
@@ -341,9 +341,9 @@ MathMagician.registerChapter(6, {
         { type: "input", text: "As x = 3, evalueer <span class='math'>2x² − 5x + 1</span>", answer: "4", topic: "Substitusie" },
         { type: "mc", text: "As a = −2, wat is <span class='math'>a² − 3a</span>?", options: ["2", "10", "−2", "−10"], answer: 1, topic: "Substitusie" },
         { type: "input", text: "As x = 2 en y = −1, evalueer <span class='math'>3x + 4y − 2</span>", answer: "0", topic: "Substitusie" },
-        { type: "mc", text: "As p = −3, wat is <span class='math'>(p + 2)²</span>?", options: ["1", "−1", "25", "−25"], answer: 0, topic: "Substitusie" },
+        { type: "mc", text: "As p = −3, wat is <span class='math'>(p + 2)²</span>?", options: ["25", "−25", "1", "−1"], answer: 2, topic: "Substitusie" },
         { type: "input", text: "As x = 4, evalueer <span class='math'>x³ − 2x² + x</span>", answer: "36", topic: "Substitusie" },
-        { type: "mc", text: "Die formule vir die oppervlakte van 'n trapesium is <span class='math'>A = ½(a+b)h</span>. As a=5, b=9, h=4, dan is A = ?", options: ["28", "56", "18", "36"], answer: 0, topic: "Substitusie" },
+        { type: "mc", text: "Die formule vir die oppervlakte van 'n trapesium is <span class='math'>A = ½(a+b)h</span>. As a=5, b=9, h=4, dan is A = ?", options: ["18", "36", "28", "56"], answer: 2, topic: "Substitusie" },
         { type: "input", text: "As x = −2 en y = 3, evalueer <span class='math'>2x²y − 3xy + y²</span>", answer: "51", topic: "Substitusie" },
         { type: "input", text: "'n Reghoek het lengte <span class='math'>(x + 4)</span> en breedte <span class='math'>(x − 1)</span>. Skryf 'n vereenvoudigde uitdrukking vir sy omtrek <span class='math'>P = 2(l + b)</span>, en evalueer dan P as x = 5.", answer: "26", topic: "Substitusie" },
       ]
@@ -375,10 +375,10 @@ MathMagician.registerChapter(6, {
         `
       },
       questions: [
-        { type: "mc", text: "Vereenvoudig: <span class='math'>5x² − 3x + 2x² − x + 4</span>", options: ["7x² − 4x + 4", "7x² + 4x + 4", "3x² − 4x + 4", "7x² − 4x"], answer: 0, topic: "Gemeng" },
-        { type: "mc", text: "Vermenigvuldig uit en vereenvoudig: <span class='math'>3x(x − 2) − (x² − 4x)</span>", options: ["2x² − 2x", "2x² + 2x", "4x² − 2x", "2x² − 10x"], answer: 0, topic: "Gemeng" },
+        { type: "mc", text: "Vereenvoudig: <span class='math'>5x² − 3x + 2x² − x + 4</span>", options: ["7x² + 4x + 4", "3x² − 4x + 4", "7x² − 4x", "7x² − 4x + 4"], answer: 3, topic: "Gemeng" },
+        { type: "mc", text: "Vermenigvuldig uit en vereenvoudig: <span class='math'>3x(x − 2) − (x² − 4x)</span>", options: ["4x² − 2x", "2x² − 10x", "2x² − 2x", "2x² + 2x"], answer: 2, topic: "Gemeng" },
         { type: "input", text: "As a = −1 en b = 3, evalueer <span class='math'>2a² − ab + b²</span>", answer: "14", topic: "Gemeng" },
-        { type: "mc", text: "Vereenvoudig: <span class='math'>(3x² + x − 5) − (x² − 3x + 2)</span>", options: ["2x² − 2x − 3", "2x² + 4x − 7", "4x² + 4x − 7", "2x² + 4x − 3"], answer: 1, topic: "Gemeng" },
+        { type: "mc", text: "Vereenvoudig: <span class='math'>(3x² + x − 5) − (x² − 3x + 2)</span>", options: ["2x² + 4x − 3", "2x² − 2x − 3", "2x² + 4x − 7", "4x² + 4x − 7"], answer: 2, topic: "Gemeng" },
         { type: "input", text: "Vermenigvuldig uit: <span class='math'>−4x(2x² − 3x + 1)</span>. Wat is die koëffisiënt van x²?", answer: "12", topic: "Gemeng" },
         { type: "input", text: "Vereenvoudig: <span class='math'>2x(x − 3) − (x² − 5x + 6)</span>. Wat is die konstante term?", answer: "-6", topic: "Gemeng" },
         { type: "input", text: "'n Getaltruuk: dink aan 'n getal x, tel 4 by, vermenigvuldig met 3, trek 12 af, deel dan deur 3. Vereenvoudig die uitdrukking algebraïes — wat kry jy altyd terug?", answer: "x", topic: "Gemeng" },

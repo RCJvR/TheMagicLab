@@ -120,9 +120,9 @@ MathMagician.registerChapter(10, {
       },
       questions: [
         { type: "input", text: "Twee hoeke van 'n driehoek is 63° en 74°. Vind die derde hoek.", answer: "43", topic: "Driehoeke" },
-        { type: "mc", text: "'n Buitehoek van 'n driehoek is 115°. Een nie-aangrensende binnehoek is 52°. Vind die ander.", options: ["53°", "63°", "65°", "75°"], answer: 1, topic: "Driehoeke" },
+        { type: "mc", text: "'n Buitehoek van 'n driehoek is 115°. Een nie-aangrensende binnehoek is 52°. Vind die ander.", options: ["63°", "65°", "75°", "53°"], answer: 0, topic: "Driehoeke" },
         { type: "input", text: "'n Gelykbenige driehoek het 'n apekshoek van 50°. Wat is elke basishoek?", answer: "65", topic: "Driehoeke" },
-        { type: "mc", text: "Watter tipe driehoek het al sy hoeke gelyk aan 60°?", options: ["Gelykbenig", "Ongelyksydig", "Gelyksydig", "Reghoekig"], answer: 2, topic: "Driehoeke" },
+        { type: "mc", text: "Watter tipe driehoek het al sy hoeke gelyk aan 60°?", options: ["Reghoekig", "Gelykbenig", "Ongelyksydig", "Gelyksydig"], answer: 3, topic: "Driehoeke" },
         { type: "input", text: "In △ABC, â = 3x, b̂ = 2x, ĉ = x. Vind x.", answer: "30", topic: "Driehoeke" },
         { type: "input", text: "Die hoeke van 'n driehoek is in die verhouding 5 : 6 : 7. Vind die grootte van die kleinste hoek.", answer: "50", topic: "Driehoeke" },
         { type: "input", text: "'n Gelykbenige driehoek het elke basishoek presies twee keer die grootte van die apekshoek. Vind die grootte van die apekshoek.", answer: "36", topic: "Driehoeke" },
@@ -191,10 +191,10 @@ MathMagician.registerChapter(10, {
       },
       questions: [
         { type: "input", text: "Drie hoeke van 'n vierhoek is 85°, 110°, en 95°. Vind die vierde.", answer: "70", topic: "Vierhoeke" },
-        { type: "mc", text: "'n Parallelogram het een hoek van 72°. Wat is die aangrensende hoek?", options: ["72°", "108°", "118°", "288°"], answer: 1, topic: "Vierhoeke" },
+        { type: "mc", text: "'n Parallelogram het een hoek van 72°. Wat is die aangrensende hoek?", options: ["288°", "72°", "108°", "118°"], answer: 2, topic: "Vierhoeke" },
         { type: "mc", text: "Watter vierhoek het diagonale wat gelyk in lengte is EN mekaar by regte hoeke halveer?", options: ["Reghoek", "Ruit", "Vierkant", "Vlieër"], answer: 2, topic: "Vierhoeke" },
         { type: "input", text: "'n Ruit het een hoek van 54°. Wat is die opponerende hoek?", answer: "54", topic: "Vierhoeke" },
-        { type: "mc", text: "Watter vorm het presies EEN paar ewewydige sye?", options: ["Parallelogram", "Ruit", "Trapesium", "Reghoek"], answer: 2, topic: "Vierhoeke" },
+        { type: "mc", text: "Watter vorm het presies EEN paar ewewydige sye?", options: ["Trapesium", "Reghoek", "Parallelogram", "Ruit"], answer: 0, topic: "Vierhoeke" },
         { type: "input", text: "'n Vlieër het twee regte hoeke wat regoor mekaar is, en sy ander twee hoeke is x° en (x + 40)°. Vind x.", answer: "70", topic: "Vierhoeke" },
         { type: "input", text: "Vlieër ABCD het AB = AD en CB = CD, met diagonaal AC as sy simmetrie-as. In driehoek ABC, ∠BAC = 35° en ∠BCA = 55°. Bereken ∠ABC, en gebruik dan die vlieër se simmetrie om die grootte van ∠ADC te gee.", answer: "90", topic: "Vierhoeke" },
       ]
@@ -233,7 +233,7 @@ MathMagician.registerChapter(10, {
         { type: "input", text: "In parallelogram PQRS, ∠P = 4x + 10 en ∠Q = 2x + 20. Vind x.", answer: "25", topic: "Gemeng" },
         { type: "mc", text: "'n Diagonaal verdeel 'n reghoek in twee driehoeke. Watter tipe driehoeke is dit?", options: ["Gelyksydig", "Twee kongruente reghoekige driehoeke", "Twee skerphoekige driehoeke", "Stomphoekig gelykbenig"], answer: 1, topic: "Gemeng" },
         { type: "input", text: "ABCD is 'n parallelogram met ∠A = 50° en diagonaal BD. As ∠ADB = 70°, vind ∠ABD.", answer: "60", topic: "Gemeng" },
-        { type: "mc", text: "In ruit ABCD met diagonaal AC, as ∠BAC = 34°, wat is ∠BCA?", options: ["34°", "56°", "68°", "112°"], answer: 0, topic: "Gemeng" },
+        { type: "mc", text: "In ruit ABCD met diagonaal AC, as ∠BAC = 34°, wat is ∠BCA?", options: ["112°", "34°", "56°", "68°"], answer: 1, topic: "Gemeng" },
         { type: "input", text: "Die hoeke van 'n vierhoek is in die verhouding 2:3:4:3. Vind die grootste hoek.", answer: "120", topic: "Gemeng" },
         { type: "input", text: "ABCD is 'n parallelogram met diagonaal AC getrek. ∠DAC = 42° en ∠ACD = 38°. Vind eers ∠ADC, gebruik dan die eienskappe van 'n parallelogram om ∠ABC te vind.", answer: "100", topic: "Gemeng" },
       ]
@@ -429,10 +429,10 @@ MathMagician.registerChapter(10, {
         `
       },
       questions: [
-        { type: "mc", text: "Twee driehoeke het al drie sye gelyk. Watter kongruensievoorwaarde geld?", options: ["SHS", "HHS", "SSS", "RSS"], answer: 2, topic: "Kongruensie" },
-        { type: "mc", text: "△ABC ≅ △PQR met AB = PQ en ∠A = ∠P en ∠B = ∠Q. Watter voorwaarde is dit?", options: ["SSS", "SHS", "HHS", "RSS"], answer: 2, topic: "Kongruensie" },
+        { type: "mc", text: "Twee driehoeke het al drie sye gelyk. Watter kongruensievoorwaarde geld?", options: ["SSS", "RSS", "SHS", "HHS"], answer: 0, topic: "Kongruensie" },
+        { type: "mc", text: "△ABC ≅ △PQR met AB = PQ en ∠A = ∠P en ∠B = ∠Q. Watter voorwaarde is dit?", options: ["RSS", "SSS", "SHS", "HHS"], answer: 3, topic: "Kongruensie" },
         { type: "input", text: "△ABC ≅ △DEF. As AB = 9 cm, wat is DE in cm?", answer: "9", topic: "Kongruensie" },
-        { type: "mc", text: "Watter een is NIE 'n geldige driehoek-kongruensievoorwaarde nie?", options: ["SSS", "SHS", "HHH", "RSS"], answer: 2, topic: "Kongruensie" },
+        { type: "mc", text: "Watter een is NIE 'n geldige driehoek-kongruensievoorwaarde nie?", options: ["SHS", "HHH", "RSS", "SSS"], answer: 1, topic: "Kongruensie" },
         { type: "mc", text: "Twee reghoekige driehoeke het gelyke skuinssye en een gelyke regsysy. Watter voorwaarde geld?", options: ["SSS", "SHS", "HHS", "RSS"], answer: 3, topic: "Kongruensie" },
         { type: "input", text: "In driehoeke ABC en DEF, AB = (3x − 2) cm en DE = (x + 8) cm is ooreenstemmende sye wat bekend is om gelyk te wees. Los op vir x, en gee dan die lengte van AB in cm.", answer: "13", topic: "Kongruensie" },
         { type: "input", text: "△ABC ≅ △DEF deur SSS, met AB = (2x + 3) cm wat ooreenstem met DE = (4x − 7) cm, en AC = (3x − 1) cm wat ooreenstem met DF = (2x + 4) cm. Gebruik die AB/DE-paar om vir x op te los.", answer: "5", topic: "Kongruensie" },
@@ -630,9 +630,9 @@ MathMagician.registerChapter(10, {
       },
       questions: [
         { type: "input", text: "In △ABC, ∠A = 2x, ∠B = 3x − 10, ∠C = x + 10. Vind x.", answer: "30", topic: "Gemeng" },
-        { type: "mc", text: "△ABC ≅ △DEF deur SHS. Watter dele moet gelyk wees?", options: ["Al drie sye", "Twee sye en die ingeslote hoek", "Twee hoeke en enige sy", "Skuinssy en een regsysy"], answer: 1, topic: "Gemeng" },
+        { type: "mc", text: "△ABC ≅ △DEF deur SHS. Watter dele moet gelyk wees?", options: ["Twee sye en die ingeslote hoek", "Twee hoeke en enige sy", "Skuinssy en een regsysy", "Al drie sye"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "'n Vierhoek het hoeke x, 2x, 3x, en 4x. Vind die grootste hoek.", answer: "144", topic: "Gemeng" },
-        { type: "mc", text: "△ABC ∼ △PQR. AB = 5, PQ = 15, oppervlakte van △ABC = 12 cm². Vind oppervlakte van △PQR.", options: ["36 cm²", "108 cm²", "180 cm²", "48 cm²"], answer: 1, topic: "Gemeng" },
+        { type: "mc", text: "△ABC ∼ △PQR. AB = 5, PQ = 15, oppervlakte van △ABC = 12 cm². Vind oppervlakte van △PQR.", options: ["48 cm²", "36 cm²", "108 cm²", "180 cm²"], answer: 2, topic: "Gemeng" },
         { type: "input", text: "In 'n ruit is een hoek 3x en die aangrensende hoek is (x + 60)°. Vind x.", answer: "30", topic: "Gemeng" },
         { type: "input", text: "Die hoeke van 'n driehoek is in die verhouding 2 : 3 : 4. Vind die grootte van die kleinste hoek.", answer: "40", topic: "Gemeng" },
         { type: "input", text: "△ABC ∼ △DEF met oppervlakteverhouding 9 : 16 (ABC : DEF). Die omtrek van △DEF is 48 cm. Bereken die omtrek van △ABC.", answer: "36", topic: "Gemeng" },

@@ -104,12 +104,12 @@ S — Subtraction }</div>
         `
     },
     questions: [
-      { type: "mc", text: "Calculate: <span class='math'>5 + 3 × 4</span>", options: ["32", "17", "20", "27"], answer: 1, topic: "BODMAS" },
-      { type: "mc", text: "What is <span class='math'>(12 + 8) ÷ 4 − 2</span>?", options: ["3", "5", "7", "1"], answer: 0, topic: "BODMAS" },
+      { type: "mc", text: "Calculate: <span class='math'>5 + 3 × 4</span>", options: ["17", "20", "27", "32"], answer: 0, topic: "BODMAS" },
+      { type: "mc", text: "What is <span class='math'>(12 + 8) ÷ 4 − 2</span>?", options: ["7", "1", "3", "5"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Calculate: <span class='math'>3 × (4 + 6) − 5 × 2</span>", answer: "20", topic: "BODMAS" },
-      { type: "mc", text: "Which operation is performed first in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Addition", "Division and multiplication (left to right)", "Multiplication", "Subtraction"], answer: 1, topic: "BODMAS" },
+      { type: "mc", text: "Which operation is performed first in <span class='math'>8 ÷ 2 + 3 × 4</span>?", options: ["Subtraction", "Addition", "Division and multiplication (left to right)", "Multiplication"], answer: 2, topic: "BODMAS" },
       { type: "input", text: "Calculate: <span class='math'>100 − 4² + (3 × 5)</span>", answer: "99", topic: "BODMAS" },
-      { type: "mc", text: "Insert one pair of brackets into <span class='math'>3 + 4 × 2 − 1</span> so that the result equals 13. Which version is correct?", options: ["(3 + 4) × 2 − 1", "3 + (4 × 2 − 1)", "3 + 4 × (2 − 1)", "(3 + 4 × 2) − 1"], answer: 0, topic: "BODMAS" },
+      { type: "mc", text: "Insert one pair of brackets into <span class='math'>3 + 4 × 2 − 1</span> so that the result equals 13. Which version is correct?", options: ["3 + (4 × 2 − 1)", "3 + 4 × (2 − 1)", "(3 + 4 × 2) − 1", "(3 + 4) × 2 − 1"], answer: 3, topic: "BODMAS" },
     ]
   },
   {
@@ -144,10 +144,10 @@ S — Subtraction }</div>
       `
     },
     questions: [
-      { type: "mc", text: "Which property is shown: <span class='math'>4 × (3 + 7) = 4×3 + 4×7</span>?", options: ["Commutative", "Associative", "Distributive", "Identity"], answer: 2, topic: "Properties" },
-      { type: "mc", text: "What is the identity element for multiplication?", options: ["0", "1", "−1", "10"], answer: 1, topic: "Properties" },
+      { type: "mc", text: "Which property is shown: <span class='math'>4 × (3 + 7) = 4×3 + 4×7</span>?", options: ["Distributive", "Identity", "Commutative", "Associative"], answer: 0, topic: "Properties" },
+      { type: "mc", text: "What is the identity element for multiplication?", options: ["10", "0", "1", "−1"], answer: 2, topic: "Properties" },
       { type: "input", text: "Use the distributive property to calculate <span class='math'>6 × 48</span>", answer: "288", topic: "Properties" },
-      { type: "mc", text: "Which equation shows the commutative property of addition?", options: ["(2+3)+4 = 2+(3+4)", "5+0 = 5", "3+7 = 7+3", "3×(2+1) = 6+3"], answer: 2, topic: "Properties" },
+      { type: "mc", text: "Which equation shows the commutative property of addition?", options: ["3×(2+1) = 6+3", "(2+3)+4 = 2+(3+4)", "5+0 = 5", "3+7 = 7+3"], answer: 3, topic: "Properties" },
       { type: "input", text: "If <span class='math'>a × 0 = ?</span> for any whole number a, what is the answer?", answer: "0", topic: "Properties" },
       { type: "input", text: "Use the distributive property in reverse to simplify <span class='math'>34 × 17 + 34 × 3</span> without multiplying 34 × 17 directly.", answer: "680", topic: "Properties" },
     ]
@@ -188,10 +188,10 @@ S — Subtraction }</div>
     questions: [
       { type: "mc", text: "Round 3 478 to the nearest hundred.", options: ["3 400", "3 500", "3 000", "3 480"], answer: 1, topic: "Rounding" },
       { type: "input", text: "Use compensation to calculate <span class='math'>346 + 199</span>", answer: "545", topic: "Compensation" },
-      { type: "mc", text: "Estimate <span class='math'>612 × 48</span> by rounding each number to the nearest ten.", options: ["24 000", "30 500", "29 376", "25 000"], answer: 1, topic: "Estimation" },
+      { type: "mc", text: "Estimate <span class='math'>612 × 48</span> by rounding each number to the nearest ten.", options: ["30 500", "29 376", "25 000", "24 000"], answer: 0, topic: "Estimation" },
       { type: "input", text: "Round 7 849 to the nearest thousand.", answer: "8000", topic: "Rounding" },
-      { type: "mc", text: "Which calculation uses the compensation method correctly for <span class='math'>157 + 98</span>?", options: ["160 + 100 − 5", "157 + 100 − 2", "155 + 100", "157 + 98"], answer: 1, topic: "Compensation" },
-      { type: "mc", text: "Estimate <span class='math'>512 × 289 ÷ 48</span> by rounding each number to 1 significant figure. Which is closest?", options: ["3 000", "6 000", "1 500", "4 500"], answer: 0, topic: "Estimation" },
+      { type: "mc", text: "Which calculation uses the compensation method correctly for <span class='math'>157 + 98</span>?", options: ["157 + 98", "160 + 100 − 5", "157 + 100 − 2", "155 + 100"], answer: 2, topic: "Compensation" },
+      { type: "mc", text: "Estimate <span class='math'>512 × 289 ÷ 48</span> by rounding each number to 1 significant figure. Which is closest?", options: ["4 500", "3 000", "6 000", "1 500"], answer: 1, topic: "Estimation" },
     ]
   },
   {
@@ -228,9 +228,9 @@ S — Subtraction }</div>
       `
     },
     questions: [
-      { type: "mc", text: "Simplify <span class='math'>25 × 32 × 4</span> by rearranging smartly.", options: ["3 200", "3 600", "2 800", "3 000"], answer: 0, topic: "Simplifying" },
+      { type: "mc", text: "Simplify <span class='math'>25 × 32 × 4</span> by rearranging smartly.", options: ["3 600", "2 800", "3 000", "3 200"], answer: 3, topic: "Simplifying" },
       { type: "input", text: "What is the simplified form of <span class='math'>72 ÷ 96</span>? Give as a fraction (e.g. 3/4)", answer: "3/4", topic: "Simplifying" },
-      { type: "mc", text: "What useful pair do you spot in <span class='math'>125 × 48 × 8</span>?", options: ["125 × 8 = 1000", "48 × 8 = 384", "125 × 48 = easy", "None"], answer: 0, topic: "Simplifying" },
+      { type: "mc", text: "What useful pair do you spot in <span class='math'>125 × 48 × 8</span>?", options: ["None", "125 × 8 = 1000", "48 × 8 = 384", "125 × 48 = easy"], answer: 1, topic: "Simplifying" },
       { type: "input", text: "Calculate <span class='math'>125 × 8 × 7</span> using a smart grouping.", answer: "7000", topic: "Simplifying" },
       { type: "input", text: "Simplify <span class='math'>45 × 8 ÷ 9</span> by cancelling common factors before multiplying.", answer: "40", topic: "Simplifying" },
     ]
@@ -301,9 +301,9 @@ S — Subtraction }</div>
         `
     },
     questions: [
-      { type: "mc", text: "What is the HCF of 24 and 36?", options: ["6", "12", "4", "9"], answer: 1, topic: "HCF/LCM" },
+      { type: "mc", text: "What is the HCF of 24 and 36?", options: ["9", "6", "12", "4"], answer: 2, topic: "HCF/LCM" },
       { type: "input", text: "What is the LCM of 8 and 12?", answer: "24", topic: "HCF/LCM" },
-      { type: "mc", text: "Which of the following is a prime number?", options: ["51", "57", "59", "55"], answer: 2, topic: "Primes" },
+      { type: "mc", text: "Which of the following is a prime number?", options: ["55", "51", "57", "59"], answer: 3, topic: "Primes" },
       { type: "mc", text: "How many factors does 28 have?", options: ["4", "5", "6", "7"], answer: 2, topic: "Factors" },
       { type: "input", text: "Write the prime factorisation of 60 (e.g. 2x2x3x5)", answer: "2x2x3x5", topic: "Prime factors" },
       { type: "input", text: "Use prime factorisation to find the LCM of 90 and 126.", answer: "630", topic: "HCF/LCM" },
@@ -375,11 +375,11 @@ S — Subtraction }</div>
         `
     },
     questions: [
-      { type: "mc", text: "Simplify the ratio <span class='math'>36 : 48</span>", options: ["6 : 8", "3 : 4", "9 : 12", "4 : 3"], answer: 1, topic: "Ratios" },
+      { type: "mc", text: "Simplify the ratio <span class='math'>36 : 48</span>", options: ["9 : 12", "4 : 3", "6 : 8", "3 : 4"], answer: 3, topic: "Ratios" },
       { type: "input", text: "Share R 350 in the ratio 2 : 5. What is the smaller share? (R)", answer: "100", topic: "Ratios" },
-      { type: "mc", text: "Which ratio is equivalent to <span class='math'>4 : 6</span>?", options: ["8 : 10", "6 : 9", "2 : 4", "12 : 15"], answer: 1, topic: "Ratios" },
+      { type: "mc", text: "Which ratio is equivalent to <span class='math'>4 : 6</span>?", options: ["6 : 9", "2 : 4", "12 : 15", "8 : 10"], answer: 0, topic: "Ratios" },
       { type: "input", text: "The ratio of boys to girls in a class is 3 : 4. If there are 21 boys, how many girls are there?", answer: "28", topic: "Ratios" },
-      { type: "mc", text: "Share 180 in the ratio 1 : 2 : 3. What is the largest share?", options: ["30", "60", "90", "120"], answer: 2, topic: "Ratios" },
+      { type: "mc", text: "Share 180 in the ratio 1 : 2 : 3. What is the largest share?", options: ["60", "90", "120", "30"], answer: 1, topic: "Ratios" },
     ]
   },
   {
@@ -555,7 +555,7 @@ S — Subtraction }</div>
       { type: "input", text: "A tap fills 120 litres in 8 minutes. What is the rate in litres per minute?", answer: "15", topic: "Rates" },
       { type: "mc", text: "A car travels 450 km in 5 hours. What is its average speed?", options: ["80 km/h", "90 km/h", "95 km/h", "100 km/h"], answer: 1, topic: "Rates" },
       { type: "input", text: "You earn R 630 for 9 hours of work. What is your hourly rate? (R)", answer: "70", topic: "Rates" },
-      { type: "mc", text: "Which is the better buy: 2 kg of rice for R34 or 5 kg for R80?", options: ["2 kg bag (R17/kg)", "5 kg bag (R16/kg)", "They are the same", "Cannot determine"], answer: 1, topic: "Rates" },
+      { type: "mc", text: "Which is the better buy: 2 kg of rice for R34 or 5 kg for R80?", options: ["They are the same", "Cannot determine", "2 kg bag (R17/kg)", "5 kg bag (R16/kg)"], answer: 3, topic: "Rates" },
       { type: "input", text: "A printer prints 240 pages in 6 minutes. How many pages per minute?", answer: "40", topic: "Rates" },
     ]
   },
@@ -708,9 +708,9 @@ S — Subtraction }</div>
     },
     questions: [
       { type: "input", text: "A shop buys a shirt for R80 and sells it for R120. What is the percentage profit? (%)", answer: "50", topic: "Finance" },
-      { type: "mc", text: "A R 500 phone has a 30% discount. What is the sale price?", options: ["R 150", "R 300", "R 350", "R 450"], answer: 2, topic: "Finance" },
+      { type: "mc", text: "A R 500 phone has a 30% discount. What is the sale price?", options: ["R 450", "R 150", "R 300", "R 350"], answer: 3, topic: "Finance" },
       { type: "input", text: "Calculate VAT (15%) on a R 200 item. What is the VAT-inclusive price? (R)", answer: "230", topic: "Finance" },
-      { type: "mc", text: "Simple interest on R 1 500 at 10% p.a. for 2 years is:", options: ["R 150", "R 300", "R 330", "R 3 000"], answer: 1, topic: "Finance" },
+      { type: "mc", text: "Simple interest on R 1 500 at 10% p.a. for 2 years is:", options: ["R 3 000", "R 150", "R 300", "R 330"], answer: 2, topic: "Finance" },
       { type: "input", text: "You invest R 4 000 at 6% simple interest per year. How much interest after 5 years? (R)", answer: "1200", topic: "Finance" },
       { type: "input", text: "A fridge costs R 8 000 cash. On hire purchase you pay a R 800 deposit and 12 monthly instalments of R 700. What is the total hire purchase price? (R)", answer: "9200", topic: "Finance" },
       { type: "input", text: "A bicycle costs R 3 000 cash, or a R 300 deposit plus 6 instalments of R 500 on hire purchase. How much extra does hire purchase cost? (R)", answer: "300", topic: "Finance" },
@@ -751,9 +751,9 @@ S — Subtraction }</div>
     questions: [
       { type: "mc", text: "Calculate <span class='math'>5² + (18 ÷ 3) × 4 − 7</span>", options: ["42", "24", "60", "18"], answer: 0, topic: "Mixed" },
       { type: "input", text: "The HCF of two numbers is 6 and their LCM is 72. One number is 24. What is the other number?", answer: "18", topic: "HCF/LCM" },
-      { type: "mc", text: "Share R 480 in the ratio 3 : 2 : 1. What is the largest share?", options: ["R 80", "R 240", "R 160", "R 120"], answer: 1, topic: "Ratios" },
+      { type: "mc", text: "Share R 480 in the ratio 3 : 2 : 1. What is the largest share?", options: ["R 240", "R 160", "R 120", "R 80"], answer: 0, topic: "Ratios" },
       { type: "input", text: "A car uses 8 litres of petrol per 100 km. Petrol costs R 22,50/litre. What does it cost to travel 350 km? (R)", answer: "630", topic: "Rates/Finance" },
-      { type: "mc", text: "Invest R 5 000 at 7% simple interest p.a. for 4 years. Total amount at the end?", options: ["R 6 400", "R 6 200", "R 6 500", "R 5 700"], answer: 0, topic: "Finance" },
+      { type: "mc", text: "Invest R 5 000 at 7% simple interest p.a. for 4 years. Total amount at the end?", options: ["R 5 700", "R 6 400", "R 6 200", "R 6 500"], answer: 1, topic: "Finance" },
     ]
   }
   ],

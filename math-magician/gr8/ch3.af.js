@@ -104,13 +104,13 @@ MathMagician.registerChapter(3, {
     },
     questions: [
       { type: "input", text: "Skryf <span class='math'>5 × 5 × 5 × 5</span> in eksponensiële vorm (bv. 5^4)", answer: "5^4", topic: "Eksponente" },
-      { type: "mc", text: "Bereken <span class='math'>2⁶</span>", options: ["12", "32", "64", "36"], answer: 2, topic: "Eksponente" },
+      { type: "mc", text: "Bereken <span class='math'>2⁶</span>", options: ["64", "36", "12", "32"], answer: 0, topic: "Eksponente" },
       { type: "mc", text: "Wat is <span class='math'>(−4)⁰</span>?", options: ["0", "−1", "1", "4"], answer: 2, topic: "Eksponente" },
       { type: "input", text: "Bereken <span class='math'>(−3)⁴</span>", answer: "81", topic: "Eksponente" },
-      { type: "mc", text: "Watter een het 'n negatiewe waarde?", options: ["(−5)²", "(−2)⁴", "(−3)³", "(−1)¹⁰⁰"], answer: 2, topic: "Eksponente" },
+      { type: "mc", text: "Watter een het 'n negatiewe waarde?", options: ["(−1)¹⁰⁰", "(−5)²", "(−2)⁴", "(−3)³"], answer: 3, topic: "Eksponente" },
       { type: "input", text: "Bereken <span class='math'>10³</span>", answer: "1000", topic: "Eksponente" },
       { type: "input", text: "Bepaal watter een groter is, <span class='math'>2⁸</span> of <span class='math'>3⁵</span>, en bereken met hoeveel.", answer: "13", topic: "Eksponente" },
-      { type: "mc", text: "'n Hoeveelheid begin by 3 en verdubbel 6 keer agtereenvolgens. Watter uitdrukking gee die finale waarde?", options: ["3 × 2⁶", "3⁶ × 2", "6 × 2³", "2 × 3⁶"], answer: 0, topic: "Eksponente" },
+      { type: "mc", text: "'n Hoeveelheid begin by 3 en verdubbel 6 keer agtereenvolgens. Watter uitdrukking gee die finale waarde?", options: ["3⁶ × 2", "6 × 2³", "2 × 3⁶", "3 × 2⁶"], answer: 3, topic: "Eksponente" },
     ]
   },
   {
@@ -224,13 +224,13 @@ MathMagician.registerChapter(3, {
         `
     },
     questions: [
-      { type: "mc", text: "Vereenvoudig <span class='math'>4³ × 4⁵</span>", options: ["4¹⁵", "4⁸", "16⁸", "4²"], answer: 1, topic: "Wette van eksponente" },
+      { type: "mc", text: "Vereenvoudig <span class='math'>4³ × 4⁵</span>", options: ["4⁸", "16⁸", "4²", "4¹⁵"], answer: 0, topic: "Wette van eksponente" },
       { type: "input", text: "Vereenvoudig <span class='math'>2⁷ ÷ 2³</span>. Gee as 'n mag van 2 (bv. 2^4)", answer: "2^4", topic: "Wette van eksponente" },
-      { type: "mc", text: "Vereenvoudig <span class='math'>(3²)⁵</span>", options: ["3⁷", "3¹⁰", "9⁵", "3³"], answer: 1, topic: "Wette van eksponente" },
+      { type: "mc", text: "Vereenvoudig <span class='math'>(3²)⁵</span>", options: ["9⁵", "3³", "3⁷", "3¹⁰"], answer: 3, topic: "Wette van eksponente" },
       { type: "input", text: "Bereken <span class='math'>5⁴ ÷ 5⁴</span>", answer: "1", topic: "Wette van eksponente" },
-      { type: "mc", text: "Vereenvoudig <span class='math'>x⁴ × x³ ÷ x²</span>", options: ["x⁵", "x⁹", "x²⁴", "x⁻⁵"], answer: 0, topic: "Wette van eksponente" },
+      { type: "mc", text: "Vereenvoudig <span class='math'>x⁴ × x³ ÷ x²</span>", options: ["x⁻⁵", "x⁵", "x⁹", "x²⁴"], answer: 1, topic: "Wette van eksponente" },
       { type: "input", text: "Bereken <span class='math'>(2²)³</span>", answer: "64", topic: "Wette van eksponente" },
-      { type: "mc", text: "Vereenvoudig <span class='math'>(2 × 3)³</span>", options: ["2³ + 3³", "6³", "2 × 3³", "5³"], answer: 1, topic: "Wette van eksponente" },
+      { type: "mc", text: "Vereenvoudig <span class='math'>(2 × 3)³</span>", options: ["5³", "2³ + 3³", "6³", "2 × 3³"], answer: 2, topic: "Wette van eksponente" },
       { type: "input", text: "Vereenvoudig <span class='math'>(2³ × 2⁴)² ÷ 2¹⁰</span> en gee die numeriese antwoord.", answer: "16", topic: "Wette van eksponente" },
       { type: "input", text: "As <span class='math'>2ˣ = 32</span> en <span class='math'>3ʸ = 81</span>, bereken <span class='math'>x + y</span>.", answer: "9", topic: "Wette van eksponente" },
     ]
@@ -274,7 +274,7 @@ MathMagician.registerChapter(3, {
     },
     questions: [
       { type: "input", text: "Bereken: <span class='math'>2⁴ + 3³ − 5²</span>", answer: "18", topic: "Gemengde bewerkings" },
-      { type: "mc", text: "Wat is <span class='math'>(−1)⁷ × 2³ + 3²</span>?", options: ["1", "9", "−8", "17"], answer: 0, topic: "Gemengde bewerkings" },
+      { type: "mc", text: "Wat is <span class='math'>(−1)⁷ × 2³ + 3²</span>?", options: ["−8", "17", "1", "9"], answer: 2, topic: "Gemengde bewerkings" },
       { type: "input", text: "Bereken: <span class='math'>4² ÷ 2³ × (−1)⁴</span>", answer: "2", topic: "Gemengde bewerkings" },
       { type: "mc", text: "Vereenvoudig: <span class='math'>2³ × 2² − (2²)²</span>", options: ["−6", "16", "−3", "32"], answer: 1, topic: "Gemengde bewerkings" },
       { type: "input", text: "Bereken: <span class='math'>5² − (−2)³ × 3</span>", answer: "49", topic: "Gemengde bewerkings" },
@@ -352,7 +352,7 @@ MathMagician.registerChapter(3, {
         `
     },
     questions: [
-      { type: "mc", text: "Skryf <span class='math'>56 000</span> in wetenskaplike notasie.", options: ["5.6 × 10³", "56 × 10³", "5.6 × 10⁴", "0.56 × 10⁵"], answer: 2, topic: "Wetenskaplike notasie" },
+      { type: "mc", text: "Skryf <span class='math'>56 000</span> in wetenskaplike notasie.", options: ["5.6 × 10⁴", "0.56 × 10⁵", "5.6 × 10³", "56 × 10³"], answer: 0, topic: "Wetenskaplike notasie" },
       { type: "input", text: "Skryf <span class='math'>3.8 × 10⁵</span> as 'n gewone getal.", answer: "380000", topic: "Wetenskaplike notasie" },
       { type: "mc", text: "Watter een is korrekte wetenskaplike notasie vir <span class='math'>0.00042</span>?", options: ["4.2 × 10⁻³", "4.2 × 10⁻⁴", "42 × 10⁻⁵", "0.42 × 10⁻³"], answer: 1, topic: "Wetenskaplike notasie" },
       { type: "input", text: "Skryf <span class='math'>7 250 000</span> in wetenskaplike notasie (gebruik formaat soos 7.25e6 of 7.25 × 10^6)", answer: "7.25 × 10^6", topic: "Wetenskaplike notasie" },
@@ -387,11 +387,11 @@ MathMagician.registerChapter(3, {
       `
     },
     questions: [
-      { type: "mc", text: "Vereenvoudig: <span class='math'>2⁴ × 2³ ÷ (2²)²</span>", options: ["2³", "2⁵", "2¹¹", "2"], answer: 0, topic: "Gemeng" },
+      { type: "mc", text: "Vereenvoudig: <span class='math'>2⁴ × 2³ ÷ (2²)²</span>", options: ["2⁵", "2¹¹", "2", "2³"], answer: 3, topic: "Gemeng" },
       { type: "input", text: "Bereken: <span class='math'>(−2)⁴ + (−3)³ + 5⁰</span>", answer: "-10", topic: "Gemeng" },
       { type: "mc", text: "Skryf <span class='math'>0.000307</span> in korrekte wetenskaplike notasie.", options: ["3.07 × 10⁻³", "3.07 × 10⁻⁴", "30.7 × 10⁻⁵", "0.307 × 10⁻³"], answer: 1, topic: "Wetenskaplike notasie" },
       { type: "input", text: "Vereenvoudig: <span class='math'>x⁶ × x² ÷ (x²)³</span> (gee as x^n)", answer: "x^2", topic: "Wette" },
-      { type: "mc", text: "Watter een is die grootste: <span class='math'>2⁷</span>, <span class='math'>3⁵</span>, <span class='math'>4⁴</span>, <span class='math'>5³</span>?", options: ["3⁵ = 243", "4⁴ = 256", "2⁷ = 128", "5³ = 125"], answer: 1, topic: "Gemeng" },
+      { type: "mc", text: "Watter een is die grootste: <span class='math'>2⁷</span>, <span class='math'>3⁵</span>, <span class='math'>4⁴</span>, <span class='math'>5³</span>?", options: ["4⁴ = 256", "2⁷ = 128", "5³ = 125", "3⁵ = 243"], answer: 0, topic: "Gemeng" },
       { type: "input", text: "Die massa van 'n proton is <span class='math'>1.67 × 10⁻²⁷</span> kg. Skryf dit in sakrekenaar-e-notasie (bv. 6.02 × 10²³ is 6.02e23)", answer: "1.67e-27", topic: "Wetenskaplike notasie" },
       { type: "input", text: "Vereenvoudig en bereken: <span class='math'>[(3²)² ÷ 3²] × (−1)⁵ + 2⁰</span>", answer: "-8", topic: "Gemeng" },
     ]

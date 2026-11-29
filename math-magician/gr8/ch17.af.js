@@ -168,10 +168,10 @@ MathMagician.registerChapter(17, {
       },
       questions: [
         { type: "input", text: "'n Muntstuk word gegooi en 'n dobbelsteen word gegooi. Hoeveel uitkomste is in die uitkomsruimte?", answer: "12", topic: "Uitkomsruimte" },
-        { type: "mc", text: "Twee muntstukke word gegooi. Wat is P(albei munt)?", options: ["1/2", "1/4", "1/3", "3/4"], answer: 1, topic: "Uitkomsruimte" },
+        { type: "mc", text: "Twee muntstukke word gegooi. Wat is P(albei munt)?", options: ["1/4", "1/3", "3/4", "1/2"], answer: 0, topic: "Uitkomsruimte" },
         { type: "mc", text: "'n Sak het 3 hemde (rooi, blou, groen) en 2 mussies (pet, wintermus). Hoeveel drag-kombinasies is moontlik?", options: ["5", "6", "9", "3"], answer: 1, topic: "Uitkomsruimte" },
         { type: "input", text: "Twee dobbelstene word gegooi. Hoeveel uitkomste is in die uitkomsruimte?", answer: "36", topic: "Uitkomsruimte" },
-        { type: "mc", text: "Twee muntstukke word gegooi. P(ten minste een kop) = ?", options: ["1/4", "1/2", "1/3", "3/4"], answer: 3, topic: "Uitkomsruimte" },
+        { type: "mc", text: "Twee muntstukke word gegooi. P(ten minste een kop) = ?", options: ["1/2", "1/3", "3/4", "1/4"], answer: 2, topic: "Uitkomsruimte" },
         { type: "input", text: "Drie muntstukke word saam gegooi. Wat is P(presies twee koppe)? (breuk)", answer: "3/8", topic: "Uitkomsruimte" },
         { type: "input", text: "'n Restaurant bied 3 voorgeregte, 4 hoofgeregte, en 2 nagereg-opsies. 'n Resensent kies lukraak een volledige 3-gang-kombinasie. Wat is P(die maaltyd sluit een spesifieke hoofgereg in)? (breuk)", answer: "1/4", topic: "Uitkomsruimte" },
       ]
@@ -248,10 +248,10 @@ MathMagician.registerChapter(17, {
       },
       questions: [
         { type: "input", text: "'n Dobbelsteen word 60 keer gegooi. 'n 6 verskyn 8 keer. Wat is die eksperimentele P(6)? (breuk)", answer: "2/15", topic: "Relatiewe frekwensie" },
-        { type: "mc", text: "Teoretiese P(6) op 'n regverdige dobbelsteen is 1/6 ≈ 0.167. Eksperimentele P(6) = 8/60 ≈ 0.133. Wat kan jy aflei?", options: ["Die dobbelsteen is beslis bevooroordeeld", "Die dobbelsteen mag bevooroordeeld wees, of die verskil is te wyte aan toeval", "Die eksperiment was verkeerd", "Eksperimenteel en teoreties moet altyd ooreenstem"], answer: 1, topic: "Relatiewe frekwensie" },
-        { type: "mc", text: "Soos die aantal pogings toeneem, doen eksperimentele waarskynlikheid die volgende:", options: ["Beweeg verder van teoreties af", "Kom nader aan die teoretiese waarskynlikheid", "Bly dieselfde", "Word onmiddellik presies gelyk"], answer: 1, topic: "Relatiewe frekwensie" },
+        { type: "mc", text: "Teoretiese P(6) op 'n regverdige dobbelsteen is 1/6 ≈ 0.167. Eksperimentele P(6) = 8/60 ≈ 0.133. Wat kan jy aflei?", options: ["Eksperimenteel en teoreties moet altyd ooreenstem", "Die dobbelsteen is beslis bevooroordeeld", "Die dobbelsteen mag bevooroordeeld wees, of die verskil is te wyte aan toeval", "Die eksperiment was verkeerd"], answer: 2, topic: "Relatiewe frekwensie" },
+        { type: "mc", text: "Soos die aantal pogings toeneem, doen eksperimentele waarskynlikheid die volgende:", options: ["Bly dieselfde", "Word onmiddellik presies gelyk", "Beweeg verder van teoreties af", "Kom nader aan die teoretiese waarskynlikheid"], answer: 3, topic: "Relatiewe frekwensie" },
         { type: "input", text: "'n Muntstuk word 200 keer gegooi. Kop verskyn 95 keer. Wat is die eksperimentele P(kop) as 'n desimaal?", answer: "0.475", topic: "Relatiewe frekwensie" },
-        { type: "mc", text: "Eksperimentele P(rooi) van 'n wentelskyf = 0.42 na 50 draaie. Teoretiese P(rooi) = 0.40. Die beste verduideliking is:", options: ["Die wentelskyf is bevooroordeeld", "Die teoretiese waarskynlikheid is verkeerd", "Die verskil is waarskynlik te wyte aan toeval met slegs 50 pogings", "Rooi is meer waarskynlik as wat die teorie voorspel"], answer: 2, topic: "Relatiewe frekwensie" },
+        { type: "mc", text: "Eksperimentele P(rooi) van 'n wentelskyf = 0.42 na 50 draaie. Teoretiese P(rooi) = 0.40. Die beste verduideliking is:", options: ["Die verskil is waarskynlik te wyte aan toeval met slegs 50 pogings", "Rooi is meer waarskynlik as wat die teorie voorspel", "Die wentelskyf is bevooroordeeld", "Die teoretiese waarskynlikheid is verkeerd"], answer: 0, topic: "Relatiewe frekwensie" },
         { type: "input", text: "'n Wentelskyf word 150 keer gedraai. Dit land 54 keer op blou. Bereken die eksperimentele waarskynlikheid van blou as 'n persentasie.", answer: "36", topic: "Relatiewe frekwensie" },
         { type: "input", text: "'n Gehalte-beheertoetser toets 400 gloeilampe en vind dat 12 defek is. Skat, gebaseer op hierdie tempo, hoeveel defekte gloeilampe verwag sou word in 'n lot van 5 000.", answer: "150", topic: "Relatiewe frekwensie" },
       ]
@@ -328,10 +328,10 @@ G ─────────┤
       questions: [
         { type: "input", text: "'n Muntstuk word gegooi en 'n wentelskyf met 4 gelyke afdelings (1, 2, 3, 4) word gedraai. Hoeveel uitkomste is in die uitkomsruimte?", answer: "8", topic: "Boomdiagramme" },
         { type: "mc", text: "Twee muntstukke word gegooi. Met behulp van 'n boomdiagram, P(presies een kop) =", options: ["1/4", "1/2", "3/4", "1/3"], answer: 1, topic: "Boomdiagramme" },
-        { type: "mc", text: "'n Sak het 2 balle: rooi (R) en blou (B). 'n Bal word getrek, teruggesit, en weer getrek. Hoeveel uitkomste is in die uitkomsruimte?", options: ["2", "3", "4", "6"], answer: 2, topic: "Boomdiagramme" },
+        { type: "mc", text: "'n Sak het 2 balle: rooi (R) en blou (B). 'n Bal word getrek, teruggesit, en weer getrek. Hoeveel uitkomste is in die uitkomsruimte?", options: ["3", "4", "6", "2"], answer: 1, topic: "Boomdiagramme" },
         { type: "input", text: "'n Wentelskyf het 3 afdelings: rooi, blou, groen. Dit word twee keer gedraai. Hoeveel uitkomste is in die uitkomsruimte?", answer: "9", topic: "Boomdiagramme" },
-        { type: "mc", text: "Twee muntstukke word gegooi. Wat is P(ten minste een munt)?", options: ["1/4", "1/2", "3/4", "1"], answer: 2, topic: "Boomdiagramme" },
-        { type: "mc", text: "'n Boomdiagram vir die gooi van 'n muntstuk en die gooi van 'n dobbelsteen het hoeveel eindtakke?", options: ["6", "8", "12", "2"], answer: 2, topic: "Boomdiagramme" },
+        { type: "mc", text: "Twee muntstukke word gegooi. Wat is P(ten minste een munt)?", options: ["1", "1/4", "1/2", "3/4"], answer: 3, topic: "Boomdiagramme" },
+        { type: "mc", text: "'n Boomdiagram vir die gooi van 'n muntstuk en die gooi van 'n dobbelsteen het hoeveel eindtakke?", options: ["12", "2", "6", "8"], answer: 0, topic: "Boomdiagramme" },
         { type: "input", text: "'n Sak het 3 rooi en 2 blou balle. 'n Bal word getrek, aangeteken, teruggesit, en dan word 'n tweede bal getrek. Gebruik 'n boomdiagram-benadering om P(albei balle het dieselfde kleur) te bereken. (breuk)", answer: "13/25", topic: "Boomdiagramme" },
         { type: "input", text: "'n Gesin het 3 kinders. Neem aan elke kind is ewe waarskynlik 'n seun of dogter, gebruik 'n boomdiagram-benadering om P(ten minste 2 dogters) te bepaal. (breuk)", answer: "1/2", topic: "Boomdiagramme" },
       ]

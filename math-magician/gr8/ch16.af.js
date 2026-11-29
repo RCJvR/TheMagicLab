@@ -75,13 +75,13 @@ MathMagician.registerChapter(16, {
         `
       },
       questions: [
-        { type: "mc", text: "Die lengtes van 30 leerders is 'n voorbeeld van:", options: ["Kategoriese data", "Diskrete numeriese data", "Aaneenlopende numeriese data", "Kwalitatiewe data"], answer: 2, topic: "Data" },
-        { type: "mc", text: "In 'n frekwensietabel is die relatiewe frekwensie van 'n waarde:", options: ["Die waarde ÷ totaal", "Die frekwensie ÷ totaal", "Die frekwensie × totaal", "Die waarde × frekwensie"], answer: 1, topic: "Data" },
+        { type: "mc", text: "Die lengtes van 30 leerders is 'n voorbeeld van:", options: ["Diskrete numeriese data", "Aaneenlopende numeriese data", "Kwalitatiewe data", "Kategoriese data"], answer: 1, topic: "Data" },
+        { type: "mc", text: "In 'n frekwensietabel is die relatiewe frekwensie van 'n waarde:", options: ["Die waarde × frekwensie", "Die waarde ÷ totaal", "Die frekwensie ÷ totaal", "Die frekwensie × totaal"], answer: 2, topic: "Data" },
         { type: "input", text: "Datastel: 3, 5, 3, 7, 3, 5, 7, 5, 3. Wat is die frekwensie van 3?", answer: "4", topic: "Data" },
         { type: "mc", text: "Watter tipe data sal die beste by 'n gegroepeerde frekwensietabel pas?", options: ["Gunsteling kleure van 10 leerders", "Ouderdomme van 100 volwassenes wat wissel van 18 tot 75", "Aantal troeteldiere besit (0 tot 4)", "Dae van die week"], answer: 1, topic: "Data" },
         { type: "input", text: "'n Frekwensietabel wys waardes 2, 4, 6, 8 met frekwensies 5, 3, 6, 6. Wat is die totale aantal datawaardes?", answer: "20", topic: "Data" },
         { type: "input", text: "'n Opname van 20 leerders se aantal broers en susters gee frekwensies: 0 → 5, 1 → 8, 2 → 4, 3 → x. As alle frekwensies tot 20 moet optel, bepaal x.", answer: "3", topic: "Data" },
-        { type: "mc", text: "'n Onderwyser wil 40 leerders se gunsteling vakke (kategoriese data) met 'n grafiek opsom. Watter een hiervan sal 'n ONKORREKTE keuse wees?", options: ["Staafgrafiek — kategorieë vergelyk met geskeide stawe", "Sirkelgrafiek — wys die proporsies van elke vak", "Histogram — omdat histogramme aaneenlopende numeriese data vereis wat in intervalle gegroepeer is, nie kategorieë nie", "Frekwensietabel — organiseer tellings per kategorie"], answer: 2, topic: "Data" },
+        { type: "mc", text: "'n Onderwyser wil 40 leerders se gunsteling vakke (kategoriese data) met 'n grafiek opsom. Watter een hiervan sal 'n ONKORREKTE keuse wees?", options: ["Histogram — omdat histogramme aaneenlopende numeriese data vereis wat in intervalle gegroepeer is, nie kategorieë nie", "Frekwensietabel — organiseer tellings per kategorie", "Staafgrafiek — kategorieë vergelyk met geskeide stawe", "Sirkelgrafiek — wys die proporsies van elke vak"], answer: 0, topic: "Data" },
       ]
     },
     {
@@ -152,9 +152,9 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "input", text: "Bereken die gemiddelde van: 12, 15, 9, 18, 6.", answer: "12", topic: "Sentrale neiging" },
-        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. Wat is die mediaan?", options: ["7", "8", "9", "7.5"], answer: 1, topic: "Sentrale neiging" },
+        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. Wat is die mediaan?", options: ["9", "7.5", "7", "8"], answer: 3, topic: "Sentrale neiging" },
         { type: "input", text: "Data: 5, 8, 5, 3, 5, 9, 8. Wat is die modus?", answer: "5", topic: "Sentrale neiging" },
-        { type: "mc", text: "'n Datastel het gemiddelde 14 met 5 waardes. 'n 6de waarde van 14 word bygevoeg. Wat is die nuwe gemiddelde?", options: ["14", "13", "15", "Kan nie bepaal word nie"], answer: 0, topic: "Sentrale neiging" },
+        { type: "mc", text: "'n Datastel het gemiddelde 14 met 5 waardes. 'n 6de waarde van 14 word bygevoeg. Wat is die nuwe gemiddelde?", options: ["Kan nie bepaal word nie", "14", "13", "15"], answer: 1, topic: "Sentrale neiging" },
         { type: "input", text: "Data: 2, 6, 10, 14, 18. Wat is die variasiewydte?", answer: "16", topic: "Sentrale neiging" },
         { type: "input", text: "'n Stel van 6 getalle het 'n gemiddelde van 15. Vyf van die getalle is 12, 14, 16, 18, en 10. Bepaal die sesde getal.", answer: "20", topic: "Sentrale neiging" },
         { type: "input", text: "Die gemiddelde van 8 getalle is 22. Een getal, 46, word verwyder. Wat is die gemiddelde van die oorblywende 7 getalle, tot 2 desimale plekke?", answer: "18.57", topic: "Sentrale neiging" },
@@ -235,7 +235,7 @@ MathMagician.registerChapter(16, {
         { type: "mc", text: "Watter grafiek is die mees geskikte om te wys hoe 'n leerder se punte oor 6 maande verander het?", options: ["Staafgrafiek", "Sirkelgrafiek", "Lyngrafiek", "Histogram"], answer: 2, topic: "Grafieke" },
         { type: "input", text: "'n Kategorie het frekwensie 9 uit 'n totaal van 36. Wat is die sirkelgrafiek-sektorhoek in grade?", answer: "90", topic: "Grafieke" },
         { type: "mc", text: "In 'n stam-en-blaar-uitleg verteenwoordig die inskrywing 4 | 2 5 8:", options: ["4, 5, 8", "42, 45, 48", "24, 54, 84", "4.2, 4.5, 4.8"], answer: 1, topic: "Grafieke" },
-        { type: "mc", text: "Wat onderskei 'n histogram van 'n staafgrafiek?", options: ["Histogramme gebruik sirkels", "Histogram-stawe raak (aaneenlopende data)", "Staafgrafieke kan nie frekwensies wys nie", "Hulle is identies"], answer: 1, topic: "Grafieke" },
+        { type: "mc", text: "Wat onderskei 'n histogram van 'n staafgrafiek?", options: ["Histogram-stawe raak (aaneenlopende data)", "Staafgrafieke kan nie frekwensies wys nie", "Hulle is identies", "Histogramme gebruik sirkels"], answer: 0, topic: "Grafieke" },
         { type: "input", text: "Vier kategorieë het frekwensies 6, 9, 12, 3. Wat is die totaal?", answer: "30", topic: "Grafieke" },
         { type: "input", text: "'n Sirkelgrafiek wys 4 kategorieë met hoeke 144°, 90°, 72°, en x°. Bepaal x, en gee dan aan watter persentasie van die totaal dit verteenwoordig.", answer: "15", topic: "Grafieke" },
         { type: "input", text: "'n Staafgrafiek het 4 kategorieë wat saam 90 eenhede tel. Kategorie A = 24 eenhede en kategorie B = 18 eenhede. Die oorblywende twee kategorieë, C en D, het gelyke frekwensie. Bepaal die frekwensie van kategorie C.", answer: "24", topic: "Grafieke" },
@@ -305,10 +305,10 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "mc", text: "Data: 5, 6, 7, 7, 8, 50. Watter maatstaf word die meeste deur die uitskieter 50 geraak?", options: ["Modus", "Mediaan", "Gemiddelde", "Slegs variasiewydte"], answer: 2, topic: "Interpretasie" },
-        { type: "mc", text: "'n Staafgrafiek se y-as begin by 95 in plaas van 0. Dit:", options: ["Verbeter duidelikheid", "Mislei deur verskille te oordryf", "Is nodig wanneer waardes naby mekaar is", "Beïnvloed slegs sirkelgrafieke"], answer: 1, topic: "Interpretasie" },
+        { type: "mc", text: "'n Staafgrafiek se y-as begin by 95 in plaas van 0. Dit:", options: ["Is nodig wanneer waardes naby mekaar is", "Beïnvloed slegs sirkelgrafieke", "Verbeter duidelikheid", "Mislei deur verskille te oordryf"], answer: 3, topic: "Interpretasie" },
         { type: "input", text: "Data: 3, 5, 5, 6, 7, 40. Wat is die mediaan?", answer: "5.5", topic: "Interpretasie" },
-        { type: "mc", text: "Toetstellings oor 5 weke: 40, 55, 62, 70, 68. Die algemene neiging is:", options: ["Afnemend", "Geen neiging nie", "Toenemend, dan effens afnemend", "Konstant"], answer: 2, topic: "Interpretasie" },
-        { type: "mc", text: "Watter een sal NIE 'n grafiek misleidend maak nie?", options: ["Y-as by 50 laat begin", "3D-effekte op 'n staafgrafiek", "Om 'n opskrif weg te laat", "Albei asse duidelik benoem"], answer: 3, topic: "Interpretasie" },
+        { type: "mc", text: "Toetstellings oor 5 weke: 40, 55, 62, 70, 68. Die algemene neiging is:", options: ["Konstant", "Afnemend", "Geen neiging nie", "Toenemend, dan effens afnemend"], answer: 3, topic: "Interpretasie" },
+        { type: "mc", text: "Watter een sal NIE 'n grafiek misleidend maak nie?", options: ["3D-effekte op 'n staafgrafiek", "Om 'n opskrif weg te laat", "Albei asse duidelik benoem", "Y-as by 50 laat begin"], answer: 2, topic: "Interpretasie" },
         { type: "input", text: "Datastel: 4, 6, 6, 8, 9, 47. Bereken die gemiddelde (tot 2 d.p.).", answer: "13.33", topic: "Interpretasie" },
         { type: "input", text: "'n Winkel teken daaglikse verkope (in Rand) vir 'n week aan: 800, 850, 900, 820, 780, 3200, 830. Identifiseer die uitskieter en bereken die gemiddelde verkope SONDER dit (rond af tot die naaste Rand).", answer: "830", topic: "Interpretasie" },
       ]
@@ -341,9 +341,9 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "input", text: "Data: 8, 12, 7, 15, 8, 10. Bereken die gemiddelde.", answer: "10", topic: "Gemeng" },
-        { type: "mc", text: "Data: 2, 4, 4, 6, 7, 9, 10. Wat is die mediaan?", options: ["4", "5", "6", "7"], answer: 2, topic: "Gemeng" },
+        { type: "mc", text: "Data: 2, 4, 4, 6, 7, 9, 10. Wat is die mediaan?", options: ["6", "7", "4", "5"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "'n Sirkelgrafiek-kategorie het 18 uit 72 waardes. Wat is die sektorhoek in grade?", answer: "90", topic: "Gemeng" },
-        { type: "mc", text: "Watter grafiek wys die beste die verspreiding van 50 leerders se lengtes?", options: ["Sirkelgrafiek", "Lyngrafiek", "Histogram", "Dubbele staafgrafiek"], answer: 2, topic: "Gemeng" },
+        { type: "mc", text: "Watter grafiek wys die beste die verspreiding van 50 leerders se lengtes?", options: ["Histogram", "Dubbele staafgrafiek", "Sirkelgrafiek", "Lyngrafiek"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "Data: 3, 3, 5, 7, 9, 11, 11. Lys beide modusse geskei deur 'n komma.", answer: "3,11", topic: "Gemeng" },
         { type: "input", text: "'n Datastel van 7 waardes het gemiddelde 20. Ses van die waardes is 15, 18, 22, 25, 19, en 21. Bepaal die sewende waarde.", answer: "20", topic: "Gemeng" },
         { type: "input", text: "'n Sirkelgrafiek wys sportvoorkeure: Sokker 40%, Rugby 25%, Krieket x%, Netbal 15%, Ander 10%. As 200 leerders opgeneem is, bepaal x, en bereken dan hoeveel leerders Krieket gekies het.", answer: "20", topic: "Gemeng" },

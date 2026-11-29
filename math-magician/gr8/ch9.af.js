@@ -127,11 +127,11 @@ MathMagician.registerChapter(9, {
         `
       },
       questions: [
-        { type: "mc", text: "'n Hoek van 135° word geklassifiseer as:", options: ["Skerp", "Stomp", "Refleks", "Regte hoek"], answer: 1, topic: "Hoeke" },
-        { type: "mc", text: "Hoe word die hoek by hoekpunt P, met strale PA en PB, korrek geskryf?", options: ["∠AP", "∠APB", "∠PA", "∠BP"], answer: 1, topic: "Hoeke" },
-        { type: "input", text: "Watter tipe hoek meet presies 90°? (een woord)", answer: "regte", topic: "Hoeke" },
-        { type: "mc", text: "Watter hoekomvang beskryf 'n refleks hoek?", options: ["0° tot 90°", "90° tot 180°", "180° tot 360°", "Gelyk aan 180°"], answer: 2, topic: "Hoeke" },
-        { type: "input", text: "'n Hoek meet 47°. Watter tipe hoek is dit? (een woord)", answer: "skerp", topic: "Hoeke" },
+        { type: "mc", text: "'n Hoek van 135° word geklassifiseer as:", options: ["Regte hoek", "Skerp", "Stomp", "Refleks"], answer: 2, topic: "Hoeke" },
+        { type: "mc", text: "Hoe word die hoek by hoekpunt P, met strale PA en PB, korrek geskryf?", options: ["∠PA", "∠BP", "∠AP", "∠APB"], answer: 3, topic: "Hoeke" },
+        { type: "input", text: "Watter tipe hoek meet presies 90°? (een woord)", answer: "regte", altAnswers: ["regte hoek", "reghoek", "right", "right angle"], topic: "Hoeke" },
+        { type: "mc", text: "Watter hoekomvang beskryf 'n refleks hoek?", options: ["90° tot 180°", "180° tot 360°", "Gelyk aan 180°", "0° tot 90°"], answer: 1, topic: "Hoeke" },
+        { type: "input", text: "'n Hoek meet 47°. Watter tipe hoek is dit? (een woord)", answer: "skerp", altAnswers: ["skerp hoek", "skerphoek", "acute", "acute angle"], topic: "Hoeke" },
         { type: "input", text: "'n Hoek en sy refleks hoek vorm saam 'n volle omwenteling om 'n punt. As die refleks hoek 5 keer die grootte van die kleiner hoek is, vind die grootte van die kleiner hoek in grade.", answer: "60", topic: "Hoeke" },
         { type: "input", text: "Vier hoeke rondom 'n punt is in die verhouding 1 : 2 : 3 : 4. Vind die grootte van die grootste hoek.", answer: "144", topic: "Hoeke" },
       ]
@@ -269,9 +269,9 @@ MathMagician.registerChapter(9, {
       },
       questions: [
         { type: "input", text: "Twee aangrensende hoeke op 'n reguit lyn is 72° en x°. Vind x.", answer: "108", topic: "Hoekverhoudings" },
-        { type: "mc", text: "Twee reguit lyne sny. Een hoek is 48°. Wat is die regoorstaande hoek?", options: ["132°", "48°", "90°", "312°"], answer: 1, topic: "Hoekverhoudings" },
+        { type: "mc", text: "Twee reguit lyne sny. Een hoek is 48°. Wat is die regoorstaande hoek?", options: ["48°", "90°", "312°", "132°"], answer: 0, topic: "Hoekverhoudings" },
         { type: "input", text: "Drie hoeke rondom 'n punt is 95°, 130°, en x°. Vind x.", answer: "135", topic: "Hoekverhoudings" },
-        { type: "mc", text: "Watter rede verduidelik waarom regoorstaande hoeke gelyk is?", options: ["Hoeke rondom 'n punt", "Albei pare is supplementêr tot dieselfde hoek", "Hoeke op 'n reguit lyn", "Ooreenkomstige hoeke"], answer: 1, topic: "Hoekverhoudings" },
+        { type: "mc", text: "Watter rede verduidelik waarom regoorstaande hoeke gelyk is?", options: ["Hoeke op 'n reguit lyn", "Ooreenkomstige hoeke", "Hoeke rondom 'n punt", "Albei pare is supplementêr tot dieselfde hoek"], answer: 3, topic: "Hoekverhoudings" },
         { type: "input", text: "Twee lyne is loodreg. Een gevormde hoek is x°. Wat is x?", answer: "90", topic: "Hoekverhoudings" },
         { type: "input", text: "Twee aangrensende hoeke op 'n reguit lyn is (4x + 10)° en (2x + 20)°. Los op vir x, en vind dan die grootte van die groter hoek.", answer: "110", topic: "Hoekverhoudings" },
         { type: "input", text: "Vyf hoeke ontmoet by 'n punt. Vier daarvan meet 55°, 68°, 92°, en 75°. Bereken die vyfde hoek.", answer: "70", topic: "Hoekverhoudings" },
@@ -538,10 +538,10 @@ MathMagician.registerChapter(9, {
         `
       },
       questions: [
-        { type: "mc", text: "AB ∥ CD. 'n Transversaal vorm 'n 70°-hoek by AB. Wat is die ooreenkomstige hoek by CD?", options: ["110°", "70°", "180°", "35°"], answer: 1, topic: "Ewewydige lyne" },
+        { type: "mc", text: "AB ∥ CD. 'n Transversaal vorm 'n 70°-hoek by AB. Wat is die ooreenkomstige hoek by CD?", options: ["35°", "110°", "70°", "180°"], answer: 2, topic: "Ewewydige lyne" },
         { type: "input", text: "AB ∥ CD. Mede-binnehoeke is x° en 112°. Vind x.", answer: "68", topic: "Ewewydige lyne" },
-        { type: "mc", text: "Watter hoekpaar vorm 'n Z-vorm met ewewydige lyne?", options: ["Ooreenkomstig", "Mede-binne", "Verwisselende binnehoeke", "Regoorstaande"], answer: 2, topic: "Ewewydige lyne" },
-        { type: "mc", text: "AB ∥ CD. 'n Verwisselende binnehoek by AB is 55°. Wat is die verwisselende binnehoek by CD?", options: ["125°", "55°", "90°", "305°"], answer: 1, topic: "Ewewydige lyne" },
+        { type: "mc", text: "Watter hoekpaar vorm 'n Z-vorm met ewewydige lyne?", options: ["Mede-binne", "Verwisselende binnehoeke", "Regoorstaande", "Ooreenkomstig"], answer: 1, topic: "Ewewydige lyne" },
+        { type: "mc", text: "AB ∥ CD. 'n Verwisselende binnehoek by AB is 55°. Wat is die verwisselende binnehoek by CD?", options: ["305°", "125°", "55°", "90°"], answer: 2, topic: "Ewewydige lyne" },
         { type: "input", text: "Twee lyne word deur 'n transversaal gesny. Ooreenkomstige hoeke is 3x + 10 en 5x − 20 grade. Die lyne is ewewydig. Vind x.", answer: "15", topic: "Ewewydige lyne" },
         { type: "input", text: "AB ∥ CD. Verwisselende binnehoeke is (2x + 18)° en (4x − 30)°. Los op vir x, en gee dan die grootte van elke hoek.", answer: "66", topic: "Ewewydige lyne" },
         { type: "input", text: "AB ∥ CD. Twee mede-binnehoeke gevorm deur 'n transversaal is (3x + 15)° en (2x + 25)°. Vind x, en sê dan of die hoek (3x + 15)° skerp, reg, of stomp is. (Gee die hoekwaarde in grade)", answer: "99", topic: "Ewewydige lyne" },
@@ -581,8 +581,8 @@ MathMagician.registerChapter(9, {
       },
       questions: [
         { type: "input", text: "Twee ewewydige lyne word deur 'n transversaal gesny. 'n Hoek van 63° word gevorm. Vind die mede-binnehoek.", answer: "117", topic: "Gemeng" },
-        { type: "mc", text: "Drie hoeke by 'n punt op 'n reguit lyn is x, 2x, en 3x. Vind x.", options: ["60°", "30°", "45°", "20°"], answer: 1, topic: "Gemeng" },
-        { type: "mc", text: "AB ∥ CD. 'n Transversaal vorm 'n hoek van 48° met AB (bo, links). Wat is die verwisselende binnehoek by CD?", options: ["132°", "48°", "42°", "90°"], answer: 1, topic: "Gemeng" },
+        { type: "mc", text: "Drie hoeke by 'n punt op 'n reguit lyn is x, 2x, en 3x. Vind x.", options: ["30°", "45°", "20°", "60°"], answer: 0, topic: "Gemeng" },
+        { type: "mc", text: "AB ∥ CD. 'n Transversaal vorm 'n hoek van 48° met AB (bo, links). Wat is die verwisselende binnehoek by CD?", options: ["48°", "42°", "90°", "132°"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "Twee lyne sny. Een hoek is (2x + 15)° en sy regoorstaande hoek is (3x − 10)°. Vind x.", answer: "25", topic: "Gemeng" },
         { type: "mc", text: "Watter stel hoekverhoudings geld SLEGS wanneer lyne ewewydig is?", options: ["Regoorstaande en reguitlyn-hoeke", "Ooreenkomstige, verwisselende, en mede-binnehoeke", "Hoeke rondom 'n punt", "Supplementêre en komplementêre hoeke"], answer: 1, topic: "Gemeng" },
         { type: "input", text: "Drie hoeke op 'n reguit lyn is (x + 15)°, (2x + 25)°, en (3x + 20)°. Los op vir x, en gee dan die grootte van die grootste hoek.", answer: "80", topic: "Gemeng" },

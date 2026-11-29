@@ -82,11 +82,11 @@ MathMagician.registerChapter(4, {
         `
     },
     questions: [
-      { type: "mc", text: "Wat is die konstante verskil van: <span class='math'>2, 8, 14, 20, …</span>?", options: ["4", "6", "8", "10"], answer: 1, topic: "Patrone" },
+      { type: "mc", text: "Wat is die konstante verskil van: <span class='math'>2, 8, 14, 20, …</span>?", options: ["8", "10", "4", "6"], answer: 3, topic: "Patrone" },
       { type: "input", text: "Vind die volgende twee terme: <span class='math'>3, 7, 11, 15, __, __</span> (formaat: x,y)", answer: "19,23", topic: "Patrone" },
-      { type: "mc", text: "Die algemene term van 'n ry is <span class='math'>Tₙ = 3n − 1</span>. Wat is T₅?", options: ["14", "12", "16", "10"], answer: 0, topic: "Patrone" },
+      { type: "mc", text: "Die algemene term van 'n ry is <span class='math'>Tₙ = 3n − 1</span>. Wat is T₅?", options: ["16", "10", "14", "12"], answer: 2, topic: "Patrone" },
       { type: "input", text: "'n Ry het a = 4 en d = 5. Wat is die 10de term?", answer: "49", topic: "Patrone" },
-      { type: "mc", text: "Watter is die algemene term vir <span class='math'>6, 10, 14, 18, …</span>?", options: ["Tₙ = 4n + 2", "Tₙ = 4n + 6", "Tₙ = 2n + 4", "Tₙ = 6n − 4"], answer: 0, topic: "Patrone" },
+      { type: "mc", text: "Watter is die algemene term vir <span class='math'>6, 10, 14, 18, …</span>?", options: ["Tₙ = 6n − 4", "Tₙ = 4n + 2", "Tₙ = 4n + 6", "Tₙ = 2n + 4"], answer: 1, topic: "Patrone" },
       { type: "input", text: "In 'n rekenkundige ry is T₄ = 22 en T₉ = 47. Bepaal die eerste term.", answer: "7", topic: "Patrone" },
       { type: "input", text: "Stoele word in rye gestapel: die voorste ry het 1 stoel, en elke ry daaragter het 3 meer stoele as die ry voor dit. As die laaste ry 40 stoele het, hoeveel rye is daar?", answer: "14", topic: "Patrone" },
     ]
@@ -189,11 +189,11 @@ MathMagician.registerChapter(4, {
         `
     },
     questions: [
-      { type: "mc", text: "Wat is die konstante verhouding van: <span class='math'>5, 15, 45, 135, …</span>?", options: ["5", "10", "3", "15"], answer: 2, topic: "Patrone" },
+      { type: "mc", text: "Wat is die konstante verhouding van: <span class='math'>5, 15, 45, 135, …</span>?", options: ["3", "15", "5", "10"], answer: 0, topic: "Patrone" },
       { type: "input", text: "Vind die volgende term: <span class='math'>2, 8, 32, 128, __</span>", answer: "512", topic: "Patrone" },
       { type: "mc", text: "Watter ry is meetkundig?", options: ["2, 5, 8, 11, …", "3, 6, 12, 24, …", "1, 4, 9, 16, …", "10, 7, 4, 1, …"], answer: 1, topic: "Patrone" },
       { type: "input", text: "'n Meetkundige ry het 'n eerste term van 5 en 'n konstante verhouding van 3. Wat is die 4de term?", answer: "135", topic: "Patrone" },
-      { type: "mc", text: "Vierkante gemaak van tandestokkies volg: 4, 7, 10, … Wat is die 8ste term?", options: ["22", "25", "28", "31"], answer: 1, topic: "Patrone" },
+      { type: "mc", text: "Vierkante gemaak van tandestokkies volg: 4, 7, 10, … Wat is die 8ste term?", options: ["25", "28", "31", "22"], answer: 0, topic: "Patrone" },
       { type: "input", text: "In 'n meetkundige ry is T₂ = 12 en T₃ = 36. Bereken die 5de term.", answer: "324", topic: "Patrone" },
       { type: "input", text: "'n Bakteriekolonie begin met 5 bakterieë en verdubbel elke uur. Na hoeveel volle ure sal die kolonie vir die eerste keer 1000 bakterieë oorskry?", answer: "8", topic: "Patrone" },
     ]
@@ -332,11 +332,11 @@ MathMagician.registerChapter(4, {
       `
     },
     questions: [
-      { type: "mc", text: "Vuurhoutjievierkante: 4, 7, 10, 13, … Wat is die algemene term?", options: ["Tₙ = 3n", "Tₙ = 3n + 1", "Tₙ = 4n − 1", "Tₙ = n + 3"], answer: 1, topic: "Visuele patrone" },
+      { type: "mc", text: "Vuurhoutjievierkante: 4, 7, 10, 13, … Wat is die algemene term?", options: ["Tₙ = 3n + 1", "Tₙ = 4n − 1", "Tₙ = n + 3", "Tₙ = 3n"], answer: 0, topic: "Visuele patrone" },
       { type: "input", text: "'n Patroon van vuurhoutjiedriehoeke gee: 3, 5, 7, 9, … Hoeveel vuurhoutjies in die 15de figuur?", answer: "31", topic: "Visuele patrone" },
-      { type: "mc", text: "Die tabel toon: n = 1 → 5; n = 2 → 9; n = 3 → 13. Wat is die algemene term?", options: ["Tₙ = 4n + 1", "Tₙ = 5n", "Tₙ = 4n − 1", "Tₙ = n + 4"], answer: 0, topic: "Visuele patrone" },
+      { type: "mc", text: "Die tabel toon: n = 1 → 5; n = 2 → 9; n = 3 → 13. Wat is die algemene term?", options: ["Tₙ = n + 4", "Tₙ = 4n + 1", "Tₙ = 5n", "Tₙ = 4n − 1"], answer: 1, topic: "Visuele patrone" },
       { type: "input", text: "'n Kolletjiepatroon het die reël Tₙ = 3n + 2. Hoeveel kolletjies in figuur 8?", answer: "26", topic: "Visuele patrone" },
-      { type: "mc", text: "Watter term van die vuurhoutjievierkante-patroon (Tₙ = 3n + 1) is gelyk aan 31?", options: ["n = 9", "n = 10", "n = 11", "n = 12"], answer: 1, topic: "Visuele patrone" },
+      { type: "mc", text: "Watter term van die vuurhoutjievierkante-patroon (Tₙ = 3n + 1) is gelyk aan 31?", options: ["n = 11", "n = 12", "n = 9", "n = 10"], answer: 3, topic: "Visuele patrone" },
       { type: "input", text: "Teëls word in 'n L-vorm gerangskik. Figuur 1 het 3 teëls, figuur 2 het 5, figuur 3 het 7. Hoeveel teëls in figuur 12?", answer: "25", topic: "Visuele patrone" },
       { type: "input", text: "'n Sesagoon-teëlpatroon het figuur 1 = 6 teëls, figuur 2 = 11 teëls, figuur 3 = 16 teëls. Vind die algemene term en gebruik dit om te bereken hoeveel teëls in figuur 30 is.", answer: "151", topic: "Visuele patrone" },
       { type: "input", text: "'n Teëlpatroon volg Tₙ = 4n + 3. 'n Leerder het presies 79 teëls. Watter figuurnommer kan hulle presies bou, sonder oorskietteëls?", answer: "19", topic: "Visuele patrone" },
@@ -368,9 +368,9 @@ MathMagician.registerChapter(4, {
     questions: [
       { type: "mc", text: "Is <span class='math'>2, 6, 18, 54</span> rekenkundig of meetkundig?", options: ["Rekenkundig, d = 4", "Meetkundig, r = 3", "Rekenkundig, d = 3", "Geeneen nie"], answer: 1, topic: "Patrone" },
       { type: "input", text: "Vind die algemene term vir: <span class='math'>7, 10, 13, 16, …</span> (formaat: 3n+4)", answer: "3n+4", topic: "Patrone" },
-      { type: "mc", text: "Die 5de term van 'n ry is 23 en d = 4. Wat is die 1ste term?", options: ["3", "7", "11", "5"], answer: 1, topic: "Patrone" },
+      { type: "mc", text: "Die 5de term van 'n ry is 23 en d = 4. Wat is die 1ste term?", options: ["5", "3", "7", "11"], answer: 2, topic: "Patrone" },
       { type: "input", text: "'n Meetkundige ry: 1, 3, 9, 27, … Wat is die 6de term?", answer: "243", topic: "Patrone" },
-      { type: "mc", text: "Watter algemene term gee die ry <span class='math'>5, 8, 11, 14, …</span>?", options: ["Tₙ = 3n + 2", "Tₙ = 2n + 3", "Tₙ = 3n + 1", "Tₙ = n + 4"], answer: 0, topic: "Patrone" },
+      { type: "mc", text: "Watter algemene term gee die ry <span class='math'>5, 8, 11, 14, …</span>?", options: ["Tₙ = 3n + 1", "Tₙ = n + 4", "Tₙ = 3n + 2", "Tₙ = 2n + 3"], answer: 2, topic: "Patrone" },
       { type: "input", text: "'n Rekenkundige ry het T₃ = 17 en T₆ = 32. Bepaal Tₙ, en bereken dan T₂₀.", answer: "102", topic: "Patrone" },
       { type: "input", text: "Ry A (rekenkundig) is <span class='math'>3, 7, 11, 15, 19, 23</span>. Ry B (meetkundig) is <span class='math'>2, 4, 8, 16, 32, 64</span>. By watter termnommer n word ry B se waarde vir die eerste keer groter as ry A se waarde?", answer: "4", topic: "Patrone" },
     ]

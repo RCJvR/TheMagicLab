@@ -29,13 +29,13 @@ MathMagician.registerChapter(12, {
         `
       },
       questions: [
-        { type: "mc", text: "In 47.356, what is the value of the digit 3?", options: ["3 tenths", "3 hundredths", "3 units", "3 thousandths"], answer: 0, topic: "Decimals" },
+        { type: "mc", text: "In 47.356, what is the value of the digit 3?", options: ["3 units", "3 thousandths", "3 tenths", "3 hundredths"], answer: 2, topic: "Decimals" },
         { type: "input", text: "Convert 0.625 to a fraction in simplest form (write as a/b).", answer: "5/8", topic: "Decimals" },
-        { type: "mc", text: "Which is largest?", options: ["0.409", "0.49", "0.4", "0.041"], answer: 1, topic: "Decimals" },
+        { type: "mc", text: "Which is largest?", options: ["0.4", "0.041", "0.409", "0.49"], answer: 3, topic: "Decimals" },
         { type: "input", text: "Convert 3/8 to a decimal.", answer: "0.375", topic: "Decimals" },
-        { type: "mc", text: "Order from smallest to largest: 0.3, 0.03, 0.303, 0.033", options: ["0.3, 0.03, 0.303, 0.033", "0.03, 0.033, 0.3, 0.303", "0.033, 0.03, 0.3, 0.303", "0.03, 0.3, 0.033, 0.303"], answer: 1, topic: "Decimals" },
+        { type: "mc", text: "Order from smallest to largest: 0.3, 0.03, 0.303, 0.033", options: ["0.03, 0.033, 0.3, 0.303", "0.033, 0.03, 0.3, 0.303", "0.03, 0.3, 0.033, 0.303", "0.3, 0.03, 0.303, 0.033"], answer: 0, topic: "Decimals" },
         { type: "input", text: "Write 9/20 as a decimal, and state whether it is greater than, less than, or equal to 0.45. (Answer with the decimal value)", answer: "0.45", topic: "Decimals" },
-        { type: "mc", text: "Which lists these values in order from smallest to largest: 0.6, 5/8, 0.65, 7/10?", options: ["0.6, 5/8, 0.65, 7/10", "5/8, 0.6, 0.65, 7/10", "0.6, 0.65, 5/8, 7/10", "7/10, 0.65, 5/8, 0.6"], answer: 0, topic: "Decimals" },
+        { type: "mc", text: "Which lists these values in order from smallest to largest: 0.6, 5/8, 0.65, 7/10?", options: ["5/8, 0.6, 0.65, 7/10", "0.6, 0.65, 5/8, 7/10", "7/10, 0.65, 5/8, 0.6", "0.6, 5/8, 0.65, 7/10"], answer: 3, topic: "Decimals" },
       ]
     },
     {
@@ -67,7 +67,7 @@ MathMagician.registerChapter(12, {
       },
       questions: [
         { type: "input", text: "Calculate 14.7 + 3.85 + 0.067.", answer: "18.617", topic: "Decimals" },
-        { type: "mc", text: "Calculate 25 − 8.46.", options: ["17.54", "16.54", "17.64", "16.64"], answer: 1, topic: "Decimals" },
+        { type: "mc", text: "Calculate 25 − 8.46.", options: ["16.54", "17.64", "16.64", "17.54"], answer: 0, topic: "Decimals" },
         { type: "input", text: "Calculate 7.3 + 2.98 − 4.156.", answer: "6.124", topic: "Decimals" },
         { type: "mc", text: "A plank is 3.4 m. Two pieces of 0.75 m and 1.285 m are cut off. What remains?", options: ["1.365 m", "1.375 m", "1.465 m", "1.475 m"], answer: 0, topic: "Decimals" },
         { type: "input", text: "Calculate 100 − 34.567.", answer: "65.433", topic: "Decimals" },
@@ -138,9 +138,9 @@ MathMagician.registerChapter(12, {
       },
       questions: [
         { type: "input", text: "Calculate 3.6 × 2.5.", answer: "9", topic: "Decimals" },
-        { type: "mc", text: "Calculate 7.56 ÷ 0.6.", options: ["12.6", "1.26", "12", "126"], answer: 0, topic: "Decimals" },
+        { type: "mc", text: "Calculate 7.56 ÷ 0.6.", options: ["12", "126", "12.6", "1.26"], answer: 2, topic: "Decimals" },
         { type: "input", text: "Calculate 0.04 × 0.3.", answer: "0.012", topic: "Decimals" },
-        { type: "mc", text: "Calculate 4.5 ÷ 0.009.", options: ["5", "500", "50", "0.5"], answer: 1, topic: "Decimals" },
+        { type: "mc", text: "Calculate 4.5 ÷ 0.009.", options: ["50", "0.5", "5", "500"], answer: 3, topic: "Decimals" },
         { type: "input", text: "Calculate 1.2 × 3.4 − 0.08.", answer: "4", topic: "Decimals" },
         { type: "input", text: "A rectangular garden measures 4.5 m by 3.2 m. Calculate its area, then determine how many 0.8 m² paving slabs are needed to cover it exactly.", answer: "18", topic: "Decimals" },
         { type: "input", text: "A car uses 6.4 litres of fuel to travel 76.8 km. At this rate, how many litres are needed to travel 300 km?", answer: "25", topic: "Decimals" },
@@ -216,7 +216,7 @@ MathMagician.registerChapter(12, {
         { type: "input", text: "Round 7.3856 to 2 decimal places.", answer: "7.39", topic: "Decimals" },
         { type: "mc", text: "Round 0.00548 to 3 decimal places.", options: ["0.006", "0.005", "0.0054", "0.0055"], answer: 1, topic: "Decimals" },
         { type: "input", text: "Estimate 9.87 × 4.12 by rounding each to the nearest whole number.", answer: "40", topic: "Decimals" },
-        { type: "mc", text: "Round 25.449 to 1 decimal place.", options: ["25.4", "25.5", "25.45", "26.0"], answer: 0, topic: "Decimals" },
+        { type: "mc", text: "Round 25.449 to 1 decimal place.", options: ["25.45", "26.0", "25.4", "25.5"], answer: 2, topic: "Decimals" },
         { type: "input", text: "Between which two consecutive whole numbers does √45 lie?", answer: "6 and 7", topic: "Decimals" },
         { type: "input", text: "A quantity of 2.3846 kg must be rounded to the nearest 0.05 kg for packaging. What package size (in kg) would be used?", answer: "2.4", topic: "Decimals" },
         { type: "input", text: "Estimate 48.7 × 5.12 ÷ 9.89 by rounding each number to 1 significant figure.", answer: "25", topic: "Decimals" },
@@ -251,7 +251,7 @@ MathMagician.registerChapter(12, {
         { type: "input", text: "Calculate 2.4² − √1.44.", answer: "4.56", topic: "Mixed" },
         { type: "mc", text: "Calculate 0.05 × 0.04.", options: ["0.2", "0.002", "0.02", "0.0002"], answer: 1, topic: "Mixed" },
         { type: "input", text: "Round 0.08653 to 3 significant figures.", answer: "0.0865", topic: "Mixed" },
-        { type: "mc", text: "Calculate 6.3 ÷ 0.09.", options: ["0.7", "7", "70", "700"], answer: 2, topic: "Mixed" },
+        { type: "mc", text: "Calculate 6.3 ÷ 0.09.", options: ["7", "70", "700", "0.7"], answer: 1, topic: "Mixed" },
         { type: "input", text: "Estimate then calculate (2.95 + 4.08) × 1.97. Round answer to 2 d.p.", answer: "13.85", topic: "Mixed" },
         { type: "input", text: "Calculate (0.5)³ + (1.4)² − √0.25.", answer: "1.585", topic: "Mixed" },
         { type: "input", text: "A tank is filled at a rate of 3.6 litres per 0.4 minutes. At this rate, how many litres are added in 5 minutes?", answer: "45", topic: "Mixed" },

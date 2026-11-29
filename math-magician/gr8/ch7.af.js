@@ -46,9 +46,9 @@ MathMagician.registerChapter(7, {
       questions: [
         { type: "mc", text: "Watter van die volgende is 'n vergelyking?", options: ["3x + 5", "3x + 5 = 17", "3x − 5 > 2", "3(x + 5)"], answer: 1, topic: "Vergelykings" },
         { type: "input", text: "'n Getal word verdubbel en dan met 4 verminder om 10 te gee.' Stel die vergelyking op. Wat is die koëffisiënt van x?", answer: "2", topic: "Vergelykings" },
-        { type: "mc", text: "Is x = 4 'n oplossing vir <span class='math'>3x − 5 = 7</span>?", options: ["Ja, LK = 7 ✓", "Nee, LK = 8", "Nee, LK = 6", "Ja, LK = 6"], answer: 0, topic: "Vergelykings" },
-        { type: "mc", text: "'Vyf minder as drie keer 'n getal is 16.' Watter vergelyking stel dit voor?", options: ["3x + 5 = 16", "5 − 3x = 16", "3x − 5 = 16", "3(x − 5) = 16"], answer: 2, topic: "Vergelykings" },
-        { type: "input", text: "Verifieer: is x = 5 'n oplossing vir <span class='math'>4x − 3 = 17</span>? Tik 'ja' of 'nee'.", answer: "ja", topic: "Vergelykings" },
+        { type: "mc", text: "Is x = 4 'n oplossing vir <span class='math'>3x − 5 = 7</span>?", options: ["Nee, LK = 8", "Nee, LK = 6", "Ja, LK = 6", "Ja, LK = 7 ✓"], answer: 3, topic: "Vergelykings" },
+        { type: "mc", text: "'Vyf minder as drie keer 'n getal is 16.' Watter vergelyking stel dit voor?", options: ["3x − 5 = 16", "3(x − 5) = 16", "3x + 5 = 16", "5 − 3x = 16"], answer: 0, topic: "Vergelykings" },
+        { type: "input", text: "Verifieer: is x = 5 'n oplossing vir <span class='math'>4x − 3 = 17</span>? Tik 'ja' of 'nee'.", answer: "ja", altAnswers: ["j", "yes"], topic: "Vergelykings" },
         { type: "input", text: "'As 'n getal met 6 vermeerder en dan verdubbel word, is die resultaat 3 minder as 5 keer die getal.' Vind die getal.", answer: "5", topic: "Vergelykings" },
       ]
     },
@@ -87,7 +87,7 @@ MathMagician.registerChapter(7, {
         { type: "input", text: "Los op deur inspeksie: <span class='math'>5x = 35</span>", answer: "7", topic: "Vergelykings" },
         { type: "mc", text: "Los op deur inspeksie: <span class='math'>x/4 = 6</span>", options: ["2", "10", "24", "18"], answer: 2, topic: "Vergelykings" },
         { type: "input", text: "Los op deur inspeksie: <span class='math'>3x + 2 = 14</span>", answer: "4", topic: "Vergelykings" },
-        { type: "mc", text: "Watter waarde van x voldoen aan <span class='math'>2x − 3 = 11</span>?", options: ["4", "5", "7", "8"], answer: 2, topic: "Vergelykings" },
+        { type: "mc", text: "Watter waarde van x voldoen aan <span class='math'>2x − 3 = 11</span>?", options: ["5", "7", "8", "4"], answer: 1, topic: "Vergelykings" },
         { type: "input", text: "As <span class='math'>x + 9 = 16</span> (los op deur inspeksie) en <span class='math'>3x − y = 15</span>, vind y.", answer: "6", topic: "Vergelykings" },
       ]
     },
@@ -201,9 +201,9 @@ MathMagician.registerChapter(7, {
       questions: [
         { type: "input", text: "Los op: <span class='math'>2x + 7 = 19</span>", answer: "6", topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>5x − 3 = 22</span>", answer: "5", topic: "Vergelykings" },
-        { type: "mc", text: "Los op: <span class='math'>x/4 + 3 = 8</span>", options: ["5", "20", "44", "11"], answer: 1, topic: "Vergelykings" },
+        { type: "mc", text: "Los op: <span class='math'>x/4 + 3 = 8</span>", options: ["20", "44", "11", "5"], answer: 0, topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>3x + 12 = 0</span>", answer: "-4", topic: "Vergelykings" },
-        { type: "mc", text: "Los op: <span class='math'>−2x + 10 = 4</span>", options: ["7", "3", "−7", "−3"], answer: 1, topic: "Vergelykings" },
+        { type: "mc", text: "Los op: <span class='math'>−2x + 10 = 4</span>", options: ["3", "−7", "−3", "7"], answer: 0, topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>x/5 − 2 = 3</span>", answer: "25", topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>2(x/3 + 4) = 18</span>", answer: "15", topic: "Vergelykings" },
       ]
@@ -245,9 +245,9 @@ MathMagician.registerChapter(7, {
       questions: [
         { type: "input", text: "Los op: <span class='math'>5x + 3 = 3x + 11</span>", answer: "4", topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>7x − 4 = 4x + 11</span>", answer: "5", topic: "Vergelykings" },
-        { type: "mc", text: "Los op: <span class='math'>4(x + 1) = 2x + 10</span>", options: ["2", "3", "4", "6"], answer: 1, topic: "Vergelykings" },
+        { type: "mc", text: "Los op: <span class='math'>4(x + 1) = 2x + 10</span>", options: ["4", "6", "2", "3"], answer: 3, topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>2(3x − 1) = 4x + 8</span>", answer: "5", topic: "Vergelykings" },
-        { type: "mc", text: "Los op: <span class='math'>6x − 7 = 2x + 5</span>", options: ["1", "2", "3", "4"], answer: 2, topic: "Vergelykings" },
+        { type: "mc", text: "Los op: <span class='math'>6x − 7 = 2x + 5</span>", options: ["2", "3", "4", "1"], answer: 1, topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>3(x − 2) = 2(x + 1)</span>", answer: "8", topic: "Vergelykings" },
         { type: "input", text: "Los op: <span class='math'>2(x − 3) − (x − 4) = 3(x − 4)</span>", answer: "5", topic: "Vergelykings" },
       ]
@@ -293,7 +293,7 @@ MathMagician.registerChapter(7, {
       },
       questions: [
         { type: "input", text: "Die som van drie opeenvolgende heelgetalle is 51. Wat is die kleinste heelgetal?", answer: "16", topic: "Woordprobleme" },
-        { type: "mc", text: "Sipho is 4 jaar ouer as Thandi. Saam is hulle ouderdomme 28. Hoe oud is Thandi?", options: ["10", "12", "14", "16"], answer: 1, topic: "Woordprobleme" },
+        { type: "mc", text: "Sipho is 4 jaar ouer as Thandi. Saam is hulle ouderdomme 28. Hoe oud is Thandi?", options: ["16", "10", "12", "14"], answer: 2, topic: "Woordprobleme" },
         { type: "input", text: "'n Reghoek het lengte 2x en breedte x − 1. Sy omtrek is 34 cm. Vind x.", answer: "6", topic: "Woordprobleme" },
         { type: "mc", text: "Ek dink aan 'n getal, vermenigvuldig met 4 en trek 9 af. Die resultaat is gelyk aan die getal plus 6. Wat is die getal?", options: ["3", "4", "5", "6"], answer: 2, topic: "Woordprobleme" },
         { type: "input", text: "Twee vriende deel R 180. Een kry R 20 meer as die ander. Hoeveel ontvang die kleiner deel? (R)", answer: "80", topic: "Woordprobleme" },
@@ -329,7 +329,7 @@ MathMagician.registerChapter(7, {
         { type: "input", text: "Los op: <span class='math'>3(2x − 1) − 2(x + 3) = 3</span>", answer: "3", topic: "Gemeng" },
         { type: "mc", text: "Los op: <span class='math'>5x − 3 = 3x + 7</span>", options: ["2", "3", "4", "5"], answer: 3, topic: "Gemeng" },
         { type: "input", text: "Die omtrek van 'n gelyksydige driehoek is 51 cm. Elke sy = 3x − 1. Vind x.", answer: "6", topic: "Gemeng" },
-        { type: "mc", text: "Los op: <span class='math'>4(x + 3) = 2(2x + 6)</span>", options: ["x = 0", "x = 3", "Oneindig baie oplossings (waar vir elke x)", "x = 6"], answer: 2, topic: "Gemeng" },
+        { type: "mc", text: "Los op: <span class='math'>4(x + 3) = 2(2x + 6)</span>", options: ["Oneindig baie oplossings (waar vir elke x)", "x = 6", "x = 0", "x = 3"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "'n Getal word met 6 vermenigvuldig, en dan word 11 afgetrek. Die resultaat is 17 meer as twee keer die getal. Vind die getal.", answer: "7", topic: "Gemeng" },
         { type: "input", text: "'n Reghoek se omtrek is 5 keer sy breedte. Die lengte is 9 cm meer as die breedte. Vind die breedte (in cm).", answer: "18", topic: "Gemeng" },
       ]

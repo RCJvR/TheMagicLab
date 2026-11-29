@@ -29,13 +29,13 @@ MathMagician.registerChapter(12, {
         `
       },
       questions: [
-        { type: "mc", text: "In 47.356, wat is die waarde van die syfer 3?", options: ["3 tiendes", "3 honderdstes", "3 eenhede", "3 duisendstes"], answer: 0, topic: "Desimale" },
+        { type: "mc", text: "In 47.356, wat is die waarde van die syfer 3?", options: ["3 eenhede", "3 duisendstes", "3 tiendes", "3 honderdstes"], answer: 2, topic: "Desimale" },
         { type: "input", text: "Skakel 0.625 om na 'n breuk in eenvoudigste vorm (skryf as a/b).", answer: "5/8", topic: "Desimale" },
-        { type: "mc", text: "Watter een is die grootste?", options: ["0.409", "0.49", "0.4", "0.041"], answer: 1, topic: "Desimale" },
+        { type: "mc", text: "Watter een is die grootste?", options: ["0.4", "0.041", "0.409", "0.49"], answer: 3, topic: "Desimale" },
         { type: "input", text: "Skakel 3/8 om na 'n desimaal.", answer: "0.375", topic: "Desimale" },
-        { type: "mc", text: "Orden van kleinste na grootste: 0.3, 0.03, 0.303, 0.033", options: ["0.3, 0.03, 0.303, 0.033", "0.03, 0.033, 0.3, 0.303", "0.033, 0.03, 0.3, 0.303", "0.03, 0.3, 0.033, 0.303"], answer: 1, topic: "Desimale" },
+        { type: "mc", text: "Orden van kleinste na grootste: 0.3, 0.03, 0.303, 0.033", options: ["0.03, 0.033, 0.3, 0.303", "0.033, 0.03, 0.3, 0.303", "0.03, 0.3, 0.033, 0.303", "0.3, 0.03, 0.303, 0.033"], answer: 0, topic: "Desimale" },
         { type: "input", text: "Skryf 9/20 as 'n desimaal, en sê of dit groter as, kleiner as, of gelyk aan 0.45 is. (Antwoord met die desimale waarde)", answer: "0.45", topic: "Desimale" },
-        { type: "mc", text: "Watter een lys hierdie waardes in volgorde van kleinste na grootste: 0.6, 5/8, 0.65, 7/10?", options: ["0.6, 5/8, 0.65, 7/10", "5/8, 0.6, 0.65, 7/10", "0.6, 0.65, 5/8, 7/10", "7/10, 0.65, 5/8, 0.6"], answer: 0, topic: "Desimale" },
+        { type: "mc", text: "Watter een lys hierdie waardes in volgorde van kleinste na grootste: 0.6, 5/8, 0.65, 7/10?", options: ["5/8, 0.6, 0.65, 7/10", "0.6, 0.65, 5/8, 7/10", "7/10, 0.65, 5/8, 0.6", "0.6, 5/8, 0.65, 7/10"], answer: 3, topic: "Desimale" },
       ]
     },
     {
@@ -67,7 +67,7 @@ MathMagician.registerChapter(12, {
       },
       questions: [
         { type: "input", text: "Bereken 14.7 + 3.85 + 0.067.", answer: "18.617", topic: "Desimale" },
-        { type: "mc", text: "Bereken 25 − 8.46.", options: ["17.54", "16.54", "17.64", "16.64"], answer: 1, topic: "Desimale" },
+        { type: "mc", text: "Bereken 25 − 8.46.", options: ["16.54", "17.64", "16.64", "17.54"], answer: 0, topic: "Desimale" },
         { type: "input", text: "Bereken 7.3 + 2.98 − 4.156.", answer: "6.124", topic: "Desimale" },
         { type: "mc", text: "'n Plank is 3.4 m. Twee stukke van 0.75 m en 1.285 m word afgesny. Wat bly oor?", options: ["1.365 m", "1.375 m", "1.465 m", "1.475 m"], answer: 0, topic: "Desimale" },
         { type: "input", text: "Bereken 100 − 34.567.", answer: "65.433", topic: "Desimale" },
@@ -138,9 +138,9 @@ MathMagician.registerChapter(12, {
       },
       questions: [
         { type: "input", text: "Bereken 3.6 × 2.5.", answer: "9", topic: "Desimale" },
-        { type: "mc", text: "Bereken 7.56 ÷ 0.6.", options: ["12.6", "1.26", "12", "126"], answer: 0, topic: "Desimale" },
+        { type: "mc", text: "Bereken 7.56 ÷ 0.6.", options: ["12", "126", "12.6", "1.26"], answer: 2, topic: "Desimale" },
         { type: "input", text: "Bereken 0.04 × 0.3.", answer: "0.012", topic: "Desimale" },
-        { type: "mc", text: "Bereken 4.5 ÷ 0.009.", options: ["5", "500", "50", "0.5"], answer: 1, topic: "Desimale" },
+        { type: "mc", text: "Bereken 4.5 ÷ 0.009.", options: ["50", "0.5", "5", "500"], answer: 3, topic: "Desimale" },
         { type: "input", text: "Bereken 1.2 × 3.4 − 0.08.", answer: "4", topic: "Desimale" },
         { type: "input", text: "'n Reghoekige tuin meet 4.5 m by 3.2 m. Bereken die oppervlakte, en bepaal dan hoeveel 0.8 m² plaveiblokke nodig is om dit presies te bedek.", answer: "18", topic: "Desimale" },
         { type: "input", text: "'n Motor gebruik 6.4 liter brandstof om 76.8 km te ry. Teen hierdie tempo, hoeveel liter is nodig om 300 km te ry?", answer: "25", topic: "Desimale" },
@@ -216,7 +216,7 @@ MathMagician.registerChapter(12, {
         { type: "input", text: "Rond 7.3856 af tot 2 desimale plekke.", answer: "7.39", topic: "Desimale" },
         { type: "mc", text: "Rond 0.00548 af tot 3 desimale plekke.", options: ["0.006", "0.005", "0.0054", "0.0055"], answer: 1, topic: "Desimale" },
         { type: "input", text: "Skat 9.87 × 4.12 deur elkeen af te rond tot die naaste heelgetal.", answer: "40", topic: "Desimale" },
-        { type: "mc", text: "Rond 25.449 af tot 1 desimale plek.", options: ["25.4", "25.5", "25.45", "26.0"], answer: 0, topic: "Desimale" },
+        { type: "mc", text: "Rond 25.449 af tot 1 desimale plek.", options: ["25.45", "26.0", "25.4", "25.5"], answer: 2, topic: "Desimale" },
         { type: "input", text: "Tussen watter twee opeenvolgende heelgetalle lê √45?", answer: "6 en 7", topic: "Desimale" },
         { type: "input", text: "'n Hoeveelheid van 2.3846 kg moet afgerond word tot die naaste 0.05 kg vir verpakking. Watter verpakkingsgrootte (in kg) sal gebruik word?", answer: "2.4", topic: "Desimale" },
         { type: "input", text: "Skat 48.7 × 5.12 ÷ 9.89 deur elke getal af te rond tot 1 beduidende syfer.", answer: "25", topic: "Desimale" },
@@ -251,7 +251,7 @@ MathMagician.registerChapter(12, {
         { type: "input", text: "Bereken 2.4² − √1.44.", answer: "4.56", topic: "Gemeng" },
         { type: "mc", text: "Bereken 0.05 × 0.04.", options: ["0.2", "0.002", "0.02", "0.0002"], answer: 1, topic: "Gemeng" },
         { type: "input", text: "Rond 0.08653 af tot 3 beduidende syfers.", answer: "0.0865", topic: "Gemeng" },
-        { type: "mc", text: "Bereken 6.3 ÷ 0.09.", options: ["0.7", "7", "70", "700"], answer: 2, topic: "Gemeng" },
+        { type: "mc", text: "Bereken 6.3 ÷ 0.09.", options: ["7", "70", "700", "0.7"], answer: 1, topic: "Gemeng" },
         { type: "input", text: "Skat en bereken dan (2.95 + 4.08) × 1.97. Rond die antwoord af tot 2 d.p.", answer: "13.85", topic: "Gemeng" },
         { type: "input", text: "Bereken (0.5)³ + (1.4)² − √0.25.", answer: "1.585", topic: "Gemeng" },
         { type: "input", text: "'n Tenk word gevul teen 'n tempo van 3.6 liter per 0.4 minute. Teen hierdie tempo, hoeveel liter word in 5 minute bygevoeg?", answer: "45", topic: "Gemeng" },

@@ -106,9 +106,9 @@ MathMagician.registerChapter(19, {
       },
       questions: [
         { type: "mc", text: "'n Vaste voorwerp met twee identiese driehoekige eindes wat deur drie reghoeke verbind word, word 'n ... genoem:", options: ["Driehoekige piramide", "Driehoekige prisma", "Keël", "Tetraëder"], answer: 1, topic: "3D-vorms" },
-        { type: "mc", text: "'n Vaste voorwerp met een vierkantige basis en vier driehoekige vlakke wat by 'n punt ontmoet, is 'n:", options: ["Reghoekige prisma", "Vierkantige piramide", "Kubus", "Silinder"], answer: 1, topic: "3D-vorms" },
+        { type: "mc", text: "'n Vaste voorwerp met een vierkantige basis en vier driehoekige vlakke wat by 'n punt ontmoet, is 'n:", options: ["Vierkantige piramide", "Kubus", "Silinder", "Reghoekige prisma"], answer: 0, topic: "3D-vorms" },
         { type: "input", text: "Hoeveel plat vlakke het 'n kubus?", answer: "6", topic: "3D-vorms" },
-        { type: "mc", text: "Watter vaste voorwerp het glad geen plat vlakke, rande of hoekpunte nie?", options: ["Keël", "Silinder", "Sfeer", "Kubus"], answer: 2, topic: "3D-vorms" },
+        { type: "mc", text: "Watter vaste voorwerp het glad geen plat vlakke, rande of hoekpunte nie?", options: ["Kubus", "Keël", "Silinder", "Sfeer"], answer: 3, topic: "3D-vorms" },
         { type: "input", text: "'n Driehoekige piramide (tetraëder) het hoeveel hoekpunte?", answer: "4", topic: "3D-vorms" },
         { type: "input", text: "'n Poliëder het 10 vlakke en 16 hoekpunte. Gebruik Euler se formule (F + V − E = 2) om te bepaal hoeveel rande dit het.", answer: "24", topic: "3D-vorms" },
         { type: "input", text: "'n Prisma het 'n reëlmatige veelhoek-basis met n sye, wat dit 3n rande in totaal gee (n op elke basis, plus n verbindende rande). As hierdie prisma 24 rande het, hoeveel sye het sy basisveelhoek?", answer: "8", topic: "3D-vorms" },
@@ -221,11 +221,11 @@ MathMagician.registerChapter(19, {
         `
       },
       questions: [
-        { type: "mc", text: "Die uitslaanpatroon van 'n kubus bestaan uit:", options: ["6 reghoeke", "6 vierkante", "4 vierkante en 2 driehoeke", "8 driehoeke"], answer: 1, topic: "3D-vorms" },
-        { type: "mc", text: "Die uitslaanpatroon van 'n driehoekige prisma sluit in:", options: ["2 driehoeke + 3 reghoeke", "3 driehoeke + 2 reghoeke", "5 reghoeke", "2 vierkante + 3 driehoeke"], answer: 0, topic: "3D-vorms" },
-        { type: "mc", text: "Die uitslaanpatroon van 'n vierkantige piramide sluit in:", options: ["5 driehoeke", "1 vierkant + 4 driehoeke", "4 vierkante + 1 driehoek", "2 vierkante + 3 driehoeke"], answer: 1, topic: "3D-vorms" },
+        { type: "mc", text: "Die uitslaanpatroon van 'n kubus bestaan uit:", options: ["8 driehoeke", "6 reghoeke", "6 vierkante", "4 vierkante en 2 driehoeke"], answer: 2, topic: "3D-vorms" },
+        { type: "mc", text: "Die uitslaanpatroon van 'n driehoekige prisma sluit in:", options: ["2 vierkante + 3 driehoeke", "2 driehoeke + 3 reghoeke", "3 driehoeke + 2 reghoeke", "5 reghoeke"], answer: 1, topic: "3D-vorms" },
+        { type: "mc", text: "Die uitslaanpatroon van 'n vierkantige piramide sluit in:", options: ["1 vierkant + 4 driehoeke", "4 vierkante + 1 driehoek", "2 vierkante + 3 driehoeke", "5 driehoeke"], answer: 0, topic: "3D-vorms" },
         { type: "input", text: "Hoeveel afsonderlike stukke (vlakke) vorm die uitslaanpatroon van 'n driehoekige piramide (tetraëder)?", answer: "4", topic: "3D-vorms" },
-        { type: "mc", text: "Wanneer jy kontroleer of 'n uitslaanpatroon korrek is, wat moet waar wees van die ooreenstemmende rande wanneer dit opgevou word?", options: ["Hulle kan enige lengte wees", "Hulle moet dieselfde lengte wees sodat hulle presies bymekaarkom", "Slegs sommige hoef ooreen te stem", "Rande hoef nooit ooreen te stem nie"], answer: 1, topic: "3D-vorms" },
+        { type: "mc", text: "Wanneer jy kontroleer of 'n uitslaanpatroon korrek is, wat moet waar wees van die ooreenstemmende rande wanneer dit opgevou word?", options: ["Rande hoef nooit ooreen te stem nie", "Hulle kan enige lengte wees", "Hulle moet dieselfde lengte wees sodat hulle presies bymekaarkom", "Slegs sommige hoef ooreen te stem"], answer: 2, topic: "3D-vorms" },
         { type: "input", text: "'n Vyfhoekige prisma het 2 vyfhoek-eindes verbind deur 5 reghoeke. Bepaal die aantal vlakke (F), hoekpunte (V), en rande (E), en verifieer Euler se formule. Wat is E?", answer: "15", topic: "3D-vorms" },
         { type: "input", text: "'n Uitslaanpatroon vir 'n sesboekige prisma bestaan uit 2 kongruente reëlmatige sesboeke (gekombineerde area 41.6 cm²) en 6 kongruente reghoeke, elk 4 cm by 10 cm. Bereken die totale area van die uitslaanpatroon.", answer: "281.6", topic: "3D-vorms" },
       ]

@@ -79,10 +79,10 @@ MathMagician.registerChapter(8, {
         `
       },
       questions: [
-        { type: "mc", text: "In △ABC word die hoek by hoekpunt B korrek geskryf as:", options: ["∠BAC", "∠ABC", "∠ACB", "∠BAB"], answer: 1, topic: "Notasie" },
+        { type: "mc", text: "In △ABC word die hoek by hoekpunt B korrek geskryf as:", options: ["∠ACB", "∠BAB", "∠BAC", "∠ABC"], answer: 3, topic: "Notasie" },
         { type: "input", text: "Wat is die komplement van 'n hoek van 38°?", answer: "52", topic: "Notasie" },
         { type: "mc", text: "Twee hoeke is supplementêr. Een hoek is 115°. Wat is die ander een?", options: ["75°", "65°", "25°", "155°"], answer: 1, topic: "Notasie" },
-        { type: "mc", text: "In △PQR is die sy teenoor hoekpunt P:", options: ["PQ", "PR", "QR", "PQR"], answer: 2, topic: "Notasie" },
+        { type: "mc", text: "In △PQR is die sy teenoor hoekpunt P:", options: ["PR", "QR", "PQR", "PQ"], answer: 1, topic: "Notasie" },
         { type: "input", text: "'n Hoek is 3 keer sy komplement. Bepaal die hoek in grade.", answer: "67.5", topic: "Notasie" },
         { type: "input", text: "Twee komplementêre hoeke is in die verhouding 2 : 3. Bepaal die grootte van die groter hoek.", answer: "54", topic: "Notasie" },
         { type: "input", text: "Die supplement van 'n hoek is 4 keer sy komplement. Bepaal die hoek in grade.", answer: "60", topic: "Notasie" },
@@ -127,10 +127,10 @@ MathMagician.registerChapter(8, {
       },
       questions: [
         { type: "mc", text: "Watter hoek vorm 'n middelloodlyn met die oorspronklike lynstuk?", options: ["45°", "60°", "90°", "180°"], answer: 2, topic: "Konstruksies" },
-        { type: "mc", text: "Wanneer 'n middelloodlyn gekonstrueer word, word die passer eers by punt A geplaas. Wat moet die passeropening wees?", options: ["Presies die helfte van AB", "Minder as die helfte van AB", "Meer as die helfte van AB", "Gelyk aan AB"], answer: 2, topic: "Konstruksies" },
+        { type: "mc", text: "Wanneer 'n middelloodlyn gekonstrueer word, word die passer eers by punt A geplaas. Wat moet die passeropening wees?", options: ["Gelyk aan AB", "Presies die helfte van AB", "Minder as die helfte van AB", "Meer as die helfte van AB"], answer: 3, topic: "Konstruksies" },
         { type: "input", text: "Die middelloodlyn van AB gaan deur die middelpunt M. As AB = 8,4 cm, wat is AM in cm?", answer: "4.2", topic: "Konstruksies" },
-        { type: "mc", text: "Watter gereedskap word vir meetkundige konstruksies gebruik?", options: ["Gradeboog en liniaal", "Passer en liniaal", "Passer en gradeboog", "Liniaal en driehoek-liniaal alleen"], answer: 1, topic: "Konstruksies" },
-        { type: "mc", text: "Nadat 'n middelloodlyn gekonstrueer is, wat moet jy NIE doen nie?", options: ["Benoem die middelpunt", "Trek die lyn deur beide boogsnypunte", "Vee die konstruksieboë uit", "Kontroleer dat die hoek 90° is"], answer: 2, topic: "Konstruksies" },
+        { type: "mc", text: "Watter gereedskap word vir meetkundige konstruksies gebruik?", options: ["Passer en liniaal", "Passer en gradeboog", "Liniaal en driehoek-liniaal alleen", "Gradeboog en liniaal"], answer: 0, topic: "Konstruksies" },
+        { type: "mc", text: "Nadat 'n middelloodlyn gekonstrueer is, wat moet jy NIE doen nie?", options: ["Vee die konstruksieboë uit", "Kontroleer dat die hoek 90° is", "Benoem die middelpunt", "Trek die lyn deur beide boogsnypunte"], answer: 0, topic: "Konstruksies" },
         { type: "input", text: "M is die middelpunt van AB op sy middelloodlyn. AM = (3x − 1) cm en MB = (x + 7) cm. Los op vir x, en bereken dan die lengte van AB in cm.", answer: "22", topic: "Konstruksies" },
         { type: "input", text: "Punte A en B is 10 cm uitmekaar. Punt P lê op die middelloodlyn van AB sodat PA = 13 cm. Gebruik die stelling van Pythagoras om die afstand van P na die middelpunt van AB te bereken.", answer: "12", topic: "Konstruksies" },
       ]
@@ -173,12 +173,12 @@ MathMagician.registerChapter(8, {
       },
       questions: [
         { type: "mc", text: "Hoe word 'n 30°-hoek gekonstrueer?", options: ["Deur 'n 90°-hoek te halveer", "Deur 'n 60°-hoek te halveer", "Deur twee aangrensende 15°-hoeke te konstrueer", "Deur die middelloodlyn te gebruik"], answer: 1, topic: "Konstruksies" },
-        { type: "mc", text: "Watter hoek word gevorm wanneer jy 'n gelyksydige driehoek konstrueer?", options: ["90°", "45°", "60°", "30°"], answer: 2, topic: "Konstruksies" },
+        { type: "mc", text: "Watter hoek word gevorm wanneer jy 'n gelyksydige driehoek konstrueer?", options: ["45°", "60°", "30°", "90°"], answer: 1, topic: "Konstruksies" },
         { type: "input", text: "As jy 'n 90°-hoek halveer, wat is die grootte van elke resulterende hoek?", answer: "45", topic: "Konstruksies" },
-        { type: "mc", text: "Wanneer ∠BAC gehalveer word, word boë vanaf P en Q getrek. Wat moet waar wees van die passerinstelling vir albei boë?", options: ["Dit moet elke keer verander", "Dit moet vir albei gelyk wees", "Dit maak nie saak nie", "Dit moet wyer as AB wees"], answer: 1, topic: "Konstruksies" },
+        { type: "mc", text: "Wanneer ∠BAC gehalveer word, word boë vanaf P en Q getrek. Wat moet waar wees van die passerinstelling vir albei boë?", options: ["Dit moet wyer as AB wees", "Dit moet elke keer verander", "Dit moet vir albei gelyk wees", "Dit maak nie saak nie"], answer: 2, topic: "Konstruksies" },
         { type: "input", text: "Watter hoek kry jy as jy twee aangrensende 60°-hoeke konstrueer?", answer: "120", topic: "Konstruksies" },
         { type: "input", text: "Jy konstrueer 'n 60°-hoek, halveer dit, en halveer dan die resultaat weer. Wat is die grootte van die finale hoek?", answer: "15", topic: "Konstruksies" },
-        { type: "mc", text: "Watter kombinasie van konstrueerbare hoeke gee 'n totaal van 105°?", options: ["60° + 45°", "90° + 30°", "60° + 30°", "45° + 45°"], answer: 0, topic: "Konstruksies" },
+        { type: "mc", text: "Watter kombinasie van konstrueerbare hoeke gee 'n totaal van 105°?", options: ["45° + 45°", "60° + 45°", "90° + 30°", "60° + 30°"], answer: 1, topic: "Konstruksies" },
       ]
     },
     {
@@ -219,11 +219,11 @@ MathMagician.registerChapter(8, {
         `
       },
       questions: [
-        { type: "mc", text: "Watter inligting word benodig vir 'n SSS-driehoekkonstruksie?", options: ["Twee sye en 'n hoek", "Drie sye", "Twee hoeke en 'n sy", "Een sy en twee hoeke"], answer: 1, topic: "Konstruksies" },
-        { type: "mc", text: "In 'n SHS-konstruksie moet die gegewe hoek wees:", options: ["Enige hoek van die driehoek", "Die grootste hoek", "Die ingeslote hoek tussen die twee gegewe sye", "Teenoor die langste sy"], answer: 2, topic: "Konstruksies" },
-        { type: "mc", text: "Waarom gee HHH nie 'n unieke driehoek nie?", options: ["Al die hoeke is gelyk", "Baie driehoeke van verskillende groottes kan dieselfde hoeke hê", "Dit vereis 'n gradeboog", "Die sye kan nie bereken word nie"], answer: 1, topic: "Konstruksies" },
+        { type: "mc", text: "Watter inligting word benodig vir 'n SSS-driehoekkonstruksie?", options: ["Twee hoeke en 'n sy", "Een sy en twee hoeke", "Twee sye en 'n hoek", "Drie sye"], answer: 3, topic: "Konstruksies" },
+        { type: "mc", text: "In 'n SHS-konstruksie moet die gegewe hoek wees:", options: ["Teenoor die langste sy", "Enige hoek van die driehoek", "Die grootste hoek", "Die ingeslote hoek tussen die twee gegewe sye"], answer: 3, topic: "Konstruksies" },
+        { type: "mc", text: "Waarom gee HHH nie 'n unieke driehoek nie?", options: ["Die sye kan nie bereken word nie", "Al die hoeke is gelyk", "Baie driehoeke van verskillende groottes kan dieselfde hoeke hê", "Dit vereis 'n gradeboog"], answer: 2, topic: "Konstruksies" },
         { type: "input", text: "In 'n HSH-konstruksie, hoeveel hoeke word gegee? (skryf die getal)", answer: "2", topic: "Konstruksies" },
-        { type: "mc", text: "Watter konstruksiegeval geld wanneer jy 'n regte hoek, die skuinssy, en een been ken?", options: ["SHS", "SSS", "HSH", "RSS"], answer: 3, topic: "Konstruksies" },
+        { type: "mc", text: "Watter konstruksiegeval geld wanneer jy 'n regte hoek, die skuinssy, en een been ken?", options: ["HSH", "RSS", "SHS", "SSS"], answer: 1, topic: "Konstruksies" },
         { type: "input", text: "△ABC word met SHS gekonstrueer met AB = 9 cm, ∠B = 40°, BC = 6 cm. Na meting is ∠A = 95°. Gebruik die hoeksom van 'n driehoek om ∠C te bereken.", answer: "45", topic: "Konstruksies" },
         { type: "input", text: "'n Leerder wil 'n driehoek (SSS) konstrueer met twee sye van 4 cm en 5 cm. Gebruik die driehoeksongelykheid om die grootste moontlike heelgetal-lengte (in cm) vir die derde sy te bepaal.", answer: "8", topic: "Konstruksies" },
       ]
@@ -269,11 +269,11 @@ MathMagician.registerChapter(8, {
         `
       },
       questions: [
-        { type: "mc", text: "Hoe word 'n algemene vierhoek vir konstruksiedoeleindes verdeel?", options: ["In vier regte driehoeke", "In twee driehoeke deur 'n diagonaal te gebruik", "In 'n driehoek en 'n reghoek", "In twee parallelogramme"], answer: 1, topic: "Konstruksies" },
-        { type: "mc", text: "Hoeveel regte hoeke het 'n reghoek?", options: ["2", "4", "1", "0"], answer: 1, topic: "Konstruksies" },
+        { type: "mc", text: "Hoe word 'n algemene vierhoek vir konstruksiedoeleindes verdeel?", options: ["In 'n driehoek en 'n reghoek", "In twee parallelogramme", "In vier regte driehoeke", "In twee driehoeke deur 'n diagonaal te gebruik"], answer: 3, topic: "Konstruksies" },
+        { type: "mc", text: "Hoeveel regte hoeke het 'n reghoek?", options: ["4", "1", "0", "2"], answer: 0, topic: "Konstruksies" },
         { type: "input", text: "'n Ruit het 'n sy van 5 cm. Wat is die lengte van elk van die ander drie sye in cm?", answer: "5", topic: "Konstruksies" },
         { type: "mc", text: "Watter vierhoek het diagonale wat mekaar by 90° halveer?", options: ["Reghoek", "Trapesium", "Ruit", "Parallelogram"], answer: 2, topic: "Konstruksies" },
-        { type: "mc", text: "Minimum hoeveel metings word benodig om 'n algemene vierhoek uniek te konstrueer?", options: ["3", "4", "5", "6"], answer: 2, topic: "Konstruksies" },
+        { type: "mc", text: "Minimum hoeveel metings word benodig om 'n algemene vierhoek uniek te konstrueer?", options: ["5", "6", "3", "4"], answer: 0, topic: "Konstruksies" },
         { type: "input", text: "Reghoek ABCD het AB = 8 cm en BC = 6 cm. Gebruik die stelling van Pythagoras om die lengte van diagonaal AC in cm te bereken.", answer: "10", topic: "Konstruksies" },
         { type: "input", text: "'n Ruit het diagonale van 16 cm en 12 cm wat mekaar loodreg halveer. Bereken die lengte van een sy van die ruit in cm.", answer: "10", topic: "Konstruksies" },
       ]
@@ -311,10 +311,10 @@ MathMagician.registerChapter(8, {
         `
       },
       questions: [
-        { type: "mc", text: "Watter konstruksiegeval gebruik twee sye en die hoek tussen hulle?", options: ["SSS", "HSH", "SHS", "RSS"], answer: 2, topic: "Gemeng" },
+        { type: "mc", text: "Watter konstruksiegeval gebruik twee sye en die hoek tussen hulle?", options: ["SHS", "RSS", "SSS", "HSH"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "Wat is die supplement van 'n hoek van 47°?", answer: "133", topic: "Gemeng" },
-        { type: "mc", text: "Om 'n 45°-hoek te konstrueer, konstrueer jy eers 'n:", options: ["60°-hoek en halveer dit", "90°-hoek en halveer dit", "30°-hoek", "120°-hoek en trek 75° af"], answer: 1, topic: "Gemeng" },
-        { type: "mc", text: "Wanneer △ABC (SSS) gekonstrueer word, stel jy die passer op BC en plaas dit by B. Wat trek jy?", options: ["'n Reguit lyn", "'n Boog om hoekpunt C te bepaal", "Die middelloodlyn", "Die hoek by B"], answer: 1, topic: "Gemeng" },
+        { type: "mc", text: "Om 'n 45°-hoek te konstrueer, konstrueer jy eers 'n:", options: ["120°-hoek en trek 75° af", "60°-hoek en halveer dit", "90°-hoek en halveer dit", "30°-hoek"], answer: 2, topic: "Gemeng" },
+        { type: "mc", text: "Wanneer △ABC (SSS) gekonstrueer word, stel jy die passer op BC en plaas dit by B. Wat trek jy?", options: ["'n Boog om hoekpunt C te bepaal", "Die middelloodlyn", "Die hoek by B", "'n Reguit lyn"], answer: 0, topic: "Gemeng" },
         { type: "input", text: "'n Vierhoek word deur 'n diagonaal in twee driehoeke verdeel. Hoeveel driehoeke word gevorm?", answer: "2", topic: "Gemeng" },
         { type: "input", text: "Twee hoeke is komplementêr. Die groter hoek is 6° minder as 3 keer die kleiner een. Bepaal die grootte van die groter hoek.", answer: "66", topic: "Gemeng" },
         { type: "input", text: "'n Driehoek het ∠A = 2x, ∠B = (3x − 10)°, en ∠C = (x + 40)°. Gebruik die hoeksom van 'n driehoek om x te bepaal, en gee dan die grootte van die grootste hoek.", answer: "65", topic: "Gemeng" },

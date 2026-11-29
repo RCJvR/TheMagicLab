@@ -168,10 +168,10 @@ MathMagician.registerChapter(17, {
       },
       questions: [
         { type: "input", text: "A coin is flipped and a die is rolled. How many outcomes are in the sample space?", answer: "12", topic: "Sample space" },
-        { type: "mc", text: "Two coins are flipped. What is P(both tails)?", options: ["1/2", "1/4", "1/3", "3/4"], answer: 1, topic: "Sample space" },
+        { type: "mc", text: "Two coins are flipped. What is P(both tails)?", options: ["1/4", "1/3", "3/4", "1/2"], answer: 0, topic: "Sample space" },
         { type: "mc", text: "A bag has 3 shirts (red, blue, green) and 2 hats (cap, beanie). How many outfit combinations?", options: ["5", "6", "9", "3"], answer: 1, topic: "Sample space" },
         { type: "input", text: "Two dice are rolled. How many outcomes are in the sample space?", answer: "36", topic: "Sample space" },
-        { type: "mc", text: "Two coins are flipped. P(at least one head) = ?", options: ["1/4", "1/2", "1/3", "3/4"], answer: 3, topic: "Sample space" },
+        { type: "mc", text: "Two coins are flipped. P(at least one head) = ?", options: ["1/2", "1/3", "3/4", "1/4"], answer: 2, topic: "Sample space" },
         { type: "input", text: "Three coins are flipped together. What is P(exactly two heads)? (fraction)", answer: "3/8", topic: "Sample space" },
         { type: "input", text: "A restaurant offers 3 starters, 4 mains, and 2 desserts. A critic randomly picks one full 3-course combination. What is P(the meal includes one specific main course)? (fraction)", answer: "1/4", topic: "Sample space" },
       ]
@@ -248,10 +248,10 @@ MathMagician.registerChapter(17, {
       },
       questions: [
         { type: "input", text: "A die is rolled 60 times. A 6 appears 8 times. What is the experimental P(6)? (fraction)", answer: "2/15", topic: "Relative frequency" },
-        { type: "mc", text: "Theoretical P(6) on a fair die is 1/6 ≈ 0.167. Experimental P(6) = 8/60 ≈ 0.133. What can you conclude?", options: ["The die is definitely biased", "The die might be biased, or the difference is due to chance", "The experiment was wrong", "Experimental and theoretical must always match"], answer: 1, topic: "Relative frequency" },
-        { type: "mc", text: "As the number of trials increases, experimental probability:", options: ["Moves further from theoretical", "Gets closer to theoretical probability", "Stays the same", "Becomes exactly equal immediately"], answer: 1, topic: "Relative frequency" },
+        { type: "mc", text: "Theoretical P(6) on a fair die is 1/6 ≈ 0.167. Experimental P(6) = 8/60 ≈ 0.133. What can you conclude?", options: ["Experimental and theoretical must always match", "The die is definitely biased", "The die might be biased, or the difference is due to chance", "The experiment was wrong"], answer: 2, topic: "Relative frequency" },
+        { type: "mc", text: "As the number of trials increases, experimental probability:", options: ["Stays the same", "Becomes exactly equal immediately", "Moves further from theoretical", "Gets closer to theoretical probability"], answer: 3, topic: "Relative frequency" },
         { type: "input", text: "A coin is flipped 200 times. Heads appears 95 times. What is the experimental P(heads) as a decimal?", answer: "0.475", topic: "Relative frequency" },
-        { type: "mc", text: "Experimental P(red) from a spinner = 0.42 after 50 spins. Theoretical P(red) = 0.40. The best explanation is:", options: ["The spinner is biased", "The theoretical probability is wrong", "The difference is likely due to chance with only 50 trials", "Red is more likely than theory predicts"], answer: 2, topic: "Relative frequency" },
+        { type: "mc", text: "Experimental P(red) from a spinner = 0.42 after 50 spins. Theoretical P(red) = 0.40. The best explanation is:", options: ["The difference is likely due to chance with only 50 trials", "Red is more likely than theory predicts", "The spinner is biased", "The theoretical probability is wrong"], answer: 0, topic: "Relative frequency" },
         { type: "input", text: "A spinner is spun 150 times. It lands on blue 54 times. Calculate the experimental probability of blue as a percentage.", answer: "36", topic: "Relative frequency" },
         { type: "input", text: "A quality-control tester checks 400 lightbulbs and finds 12 are faulty. Based on this rate, estimate how many faulty bulbs would be expected in a batch of 5 000.", answer: "150", topic: "Relative frequency" },
       ]
@@ -328,10 +328,10 @@ G ─────────┤
       questions: [
         { type: "input", text: "A coin is flipped and a spinner with 4 equal sections (1, 2, 3, 4) is spun. How many outcomes are in the sample space?", answer: "8", topic: "Tree diagrams" },
         { type: "mc", text: "Two coins are flipped. Using a tree diagram, P(exactly one head) =", options: ["1/4", "1/2", "3/4", "1/3"], answer: 1, topic: "Tree diagrams" },
-        { type: "mc", text: "A bag has 2 balls: red (R) and blue (B). A ball is drawn, replaced, then drawn again. How many outcomes are in the sample space?", options: ["2", "3", "4", "6"], answer: 2, topic: "Tree diagrams" },
+        { type: "mc", text: "A bag has 2 balls: red (R) and blue (B). A ball is drawn, replaced, then drawn again. How many outcomes are in the sample space?", options: ["3", "4", "6", "2"], answer: 1, topic: "Tree diagrams" },
         { type: "input", text: "A spinner has 3 sections: red, blue, green. It is spun twice. How many outcomes are in the sample space?", answer: "9", topic: "Tree diagrams" },
-        { type: "mc", text: "Two coins are flipped. What is P(at least one tail)?", options: ["1/4", "1/2", "3/4", "1"], answer: 2, topic: "Tree diagrams" },
-        { type: "mc", text: "A tree diagram for flipping a coin and rolling a die has how many end branches?", options: ["6", "8", "12", "2"], answer: 2, topic: "Tree diagrams" },
+        { type: "mc", text: "Two coins are flipped. What is P(at least one tail)?", options: ["1", "1/4", "1/2", "3/4"], answer: 3, topic: "Tree diagrams" },
+        { type: "mc", text: "A tree diagram for flipping a coin and rolling a die has how many end branches?", options: ["12", "2", "6", "8"], answer: 0, topic: "Tree diagrams" },
         { type: "input", text: "A bag has 3 red and 2 blue balls. A ball is drawn, noted, replaced, then a second ball is drawn. Using a tree diagram approach, calculate P(both balls are the same colour). (fraction)", answer: "13/25", topic: "Tree diagrams" },
         { type: "input", text: "A family has 3 children. Assuming each child is equally likely to be a boy or girl, use a tree diagram approach to find P(at least 2 girls). (fraction)", answer: "1/2", topic: "Tree diagrams" },
       ]

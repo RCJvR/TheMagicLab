@@ -127,11 +127,11 @@ MathMagician.registerChapter(9, {
         `
       },
       questions: [
-        { type: "mc", text: "An angle of 135° is classified as:", options: ["Acute", "Obtuse", "Reflex", "Right"], answer: 1, topic: "Angles" },
-        { type: "mc", text: "How is the angle at vertex P, with rays PA and PB, correctly written?", options: ["∠AP", "∠APB", "∠PA", "∠BP"], answer: 1, topic: "Angles" },
-        { type: "input", text: "What type of angle measures exactly 90°? (one word)", answer: "right", topic: "Angles" },
-        { type: "mc", text: "Which angle range describes a reflex angle?", options: ["0° to 90°", "90° to 180°", "180° to 360°", "Equal to 180°"], answer: 2, topic: "Angles" },
-        { type: "input", text: "An angle measures 47°. What type of angle is it? (one word)", answer: "acute", topic: "Angles" },
+        { type: "mc", text: "An angle of 135° is classified as:", options: ["Right", "Acute", "Obtuse", "Reflex"], answer: 2, topic: "Angles" },
+        { type: "mc", text: "How is the angle at vertex P, with rays PA and PB, correctly written?", options: ["∠PA", "∠BP", "∠AP", "∠APB"], answer: 3, topic: "Angles" },
+        { type: "input", text: "What type of angle measures exactly 90°? (one word)", answer: "right", altAnswers: ["right angle", "regte", "regte hoek", "reghoek"], topic: "Angles" },
+        { type: "mc", text: "Which angle range describes a reflex angle?", options: ["90° to 180°", "180° to 360°", "Equal to 180°", "0° to 90°"], answer: 1, topic: "Angles" },
+        { type: "input", text: "An angle measures 47°. What type of angle is it? (one word)", answer: "acute", altAnswers: ["acute angle", "skerp", "skerp hoek", "skerphoek"], topic: "Angles" },
         { type: "input", text: "An angle and its reflex angle together form a full revolution around a point. If the reflex angle is 5 times the size of the smaller angle, find the size of the smaller angle in degrees.", answer: "60", topic: "Angles" },
         { type: "input", text: "Four angles around a point are in the ratio 1 : 2 : 3 : 4. Find the size of the largest angle.", answer: "144", topic: "Angles" },
       ]
@@ -269,9 +269,9 @@ MathMagician.registerChapter(9, {
       },
       questions: [
         { type: "input", text: "Two adjacent angles on a straight line are 72° and x°. Find x.", answer: "108", topic: "Angle relationships" },
-        { type: "mc", text: "Two straight lines intersect. One angle is 48°. What is the vertically opposite angle?", options: ["132°", "48°", "90°", "312°"], answer: 1, topic: "Angle relationships" },
+        { type: "mc", text: "Two straight lines intersect. One angle is 48°. What is the vertically opposite angle?", options: ["48°", "90°", "312°", "132°"], answer: 0, topic: "Angle relationships" },
         { type: "input", text: "Three angles around a point are 95°, 130°, and x°. Find x.", answer: "135", topic: "Angle relationships" },
-        { type: "mc", text: "Which reason explains why vertically opposite angles are equal?", options: ["Angles around a point", "Both pairs are supplementary to the same angle", "Angles on a straight line", "Corresponding angles"], answer: 1, topic: "Angle relationships" },
+        { type: "mc", text: "Which reason explains why vertically opposite angles are equal?", options: ["Angles on a straight line", "Corresponding angles", "Angles around a point", "Both pairs are supplementary to the same angle"], answer: 3, topic: "Angle relationships" },
         { type: "input", text: "Two lines are perpendicular. One angle formed is x°. What is x?", answer: "90", topic: "Angle relationships" },
         { type: "input", text: "Two adjacent angles on a straight line are (4x + 10)° and (2x + 20)°. Solve for x, then find the size of the larger angle.", answer: "110", topic: "Angle relationships" },
         { type: "input", text: "Five angles meet at a point. Four of them measure 55°, 68°, 92°, and 75°. Calculate the fifth angle.", answer: "70", topic: "Angle relationships" },
@@ -538,10 +538,10 @@ MathMagician.registerChapter(9, {
         `
       },
       questions: [
-        { type: "mc", text: "AB ∥ CD. A transversal forms a 70° angle at AB. What is the corresponding angle at CD?", options: ["110°", "70°", "180°", "35°"], answer: 1, topic: "Parallel lines" },
+        { type: "mc", text: "AB ∥ CD. A transversal forms a 70° angle at AB. What is the corresponding angle at CD?", options: ["35°", "110°", "70°", "180°"], answer: 2, topic: "Parallel lines" },
         { type: "input", text: "AB ∥ CD. Co-interior angles are x° and 112°. Find x.", answer: "68", topic: "Parallel lines" },
-        { type: "mc", text: "Which angle pair forms a Z-shape with parallel lines?", options: ["Corresponding", "Co-interior", "Alternate interior", "Vertically opposite"], answer: 2, topic: "Parallel lines" },
-        { type: "mc", text: "AB ∥ CD. An alternate interior angle at AB is 55°. What is the alternate interior angle at CD?", options: ["125°", "55°", "90°", "305°"], answer: 1, topic: "Parallel lines" },
+        { type: "mc", text: "Which angle pair forms a Z-shape with parallel lines?", options: ["Co-interior", "Alternate interior", "Vertically opposite", "Corresponding"], answer: 1, topic: "Parallel lines" },
+        { type: "mc", text: "AB ∥ CD. An alternate interior angle at AB is 55°. What is the alternate interior angle at CD?", options: ["305°", "125°", "55°", "90°"], answer: 2, topic: "Parallel lines" },
         { type: "input", text: "Two lines are cut by a transversal. Corresponding angles are 3x + 10 and 5x − 20 degrees. The lines are parallel. Find x.", answer: "15", topic: "Parallel lines" },
         { type: "input", text: "AB ∥ CD. Alternate interior angles are (2x + 18)° and (4x − 30)°. Solve for x, then state the size of each angle.", answer: "66", topic: "Parallel lines" },
         { type: "input", text: "AB ∥ CD. Two co-interior angles formed by a transversal are (3x + 15)° and (2x + 25)°. Find x, then state whether the angle (3x + 15)° is acute, right, or obtuse. (Give the angle value in degrees)", answer: "99", topic: "Parallel lines" },
@@ -581,8 +581,8 @@ MathMagician.registerChapter(9, {
       },
       questions: [
         { type: "input", text: "Two parallel lines are cut by a transversal. An angle of 63° is formed. Find the co-interior angle.", answer: "117", topic: "Mixed" },
-        { type: "mc", text: "Three angles at a point on a straight line are x, 2x, and 3x. Find x.", options: ["60°", "30°", "45°", "20°"], answer: 1, topic: "Mixed" },
-        { type: "mc", text: "AB ∥ CD. A transversal makes an angle of 48° with AB (above, left). What is the alternate interior angle at CD?", options: ["132°", "48°", "42°", "90°"], answer: 1, topic: "Mixed" },
+        { type: "mc", text: "Three angles at a point on a straight line are x, 2x, and 3x. Find x.", options: ["30°", "45°", "20°", "60°"], answer: 0, topic: "Mixed" },
+        { type: "mc", text: "AB ∥ CD. A transversal makes an angle of 48° with AB (above, left). What is the alternate interior angle at CD?", options: ["48°", "42°", "90°", "132°"], answer: 0, topic: "Mixed" },
         { type: "input", text: "Two lines intersect. One angle is (2x + 15)° and its vertically opposite angle is (3x − 10)°. Find x.", answer: "25", topic: "Mixed" },
         { type: "mc", text: "Which set of angle relationships applies ONLY when lines are parallel?", options: ["Vertically opposite and straight-line angles", "Corresponding, alternate, and co-interior angles", "Angles around a point", "Supplementary and complementary angles"], answer: 1, topic: "Mixed" },
         { type: "input", text: "Three angles on a straight line are (x + 15)°, (2x + 25)°, and (3x + 20)°. Solve for x, then state the size of the largest angle.", answer: "80", topic: "Mixed" },

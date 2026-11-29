@@ -75,13 +75,13 @@ MathMagician.registerChapter(16, {
         `
       },
       questions: [
-        { type: "mc", text: "The heights of 30 learners is an example of:", options: ["Categorical data", "Discrete numerical data", "Continuous numerical data", "Qualitative data"], answer: 2, topic: "Data" },
-        { type: "mc", text: "In a frequency table, the relative frequency of a value is:", options: ["The value ÷ total", "The frequency ÷ total", "The frequency × total", "The value × frequency"], answer: 1, topic: "Data" },
+        { type: "mc", text: "The heights of 30 learners is an example of:", options: ["Discrete numerical data", "Continuous numerical data", "Qualitative data", "Categorical data"], answer: 1, topic: "Data" },
+        { type: "mc", text: "In a frequency table, the relative frequency of a value is:", options: ["The value × frequency", "The value ÷ total", "The frequency ÷ total", "The frequency × total"], answer: 2, topic: "Data" },
         { type: "input", text: "Data set: 3, 5, 3, 7, 3, 5, 7, 5, 3. What is the frequency of 3?", answer: "4", topic: "Data" },
         { type: "mc", text: "Which type of data would suit a grouped frequency table best?", options: ["Favourite colours of 10 learners", "Ages of 100 adults ranging from 18 to 75", "Number of pets owned (0 to 4)", "Days of the week"], answer: 1, topic: "Data" },
         { type: "input", text: "A frequency table shows values 2, 4, 6, 8 with frequencies 5, 3, 6, 6. What is the total number of data values?", answer: "20", topic: "Data" },
         { type: "input", text: "A survey of 20 learners' number of siblings gives frequencies: 0 → 5, 1 → 8, 2 → 4, 3 → x. If all frequencies must sum to 20, find x.", answer: "3", topic: "Data" },
-        { type: "mc", text: "A teacher wants to summarise 40 learners' favourite subjects (categorical data) using a graph. Which of these would be an INCORRECT choice?", options: ["Bar graph — categories compared with separated bars", "Pie chart — shows proportions of each subject", "Histogram — because histograms require continuous numerical data grouped into intervals, not categories", "Frequency table — organises counts per category"], answer: 2, topic: "Data" },
+        { type: "mc", text: "A teacher wants to summarise 40 learners' favourite subjects (categorical data) using a graph. Which of these would be an INCORRECT choice?", options: ["Histogram — because histograms require continuous numerical data grouped into intervals, not categories", "Frequency table — organises counts per category", "Bar graph — categories compared with separated bars", "Pie chart — shows proportions of each subject"], answer: 0, topic: "Data" },
       ]
     },
     {
@@ -152,9 +152,9 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "input", text: "Find the mean of: 12, 15, 9, 18, 6.", answer: "12", topic: "Central tendency" },
-        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. What is the median?", options: ["7", "8", "9", "7.5"], answer: 1, topic: "Central tendency" },
+        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. What is the median?", options: ["9", "7.5", "7", "8"], answer: 3, topic: "Central tendency" },
         { type: "input", text: "Data: 5, 8, 5, 3, 5, 9, 8. What is the mode?", answer: "5", topic: "Central tendency" },
-        { type: "mc", text: "A data set has mean 14 with 5 values. A 6th value of 14 is added. What is the new mean?", options: ["14", "13", "15", "Cannot determine"], answer: 0, topic: "Central tendency" },
+        { type: "mc", text: "A data set has mean 14 with 5 values. A 6th value of 14 is added. What is the new mean?", options: ["Cannot determine", "14", "13", "15"], answer: 1, topic: "Central tendency" },
         { type: "input", text: "Data: 2, 6, 10, 14, 18. What is the range?", answer: "16", topic: "Central tendency" },
         { type: "input", text: "A set of 6 numbers has a mean of 15. Five of the numbers are 12, 14, 16, 18, and 10. Find the sixth number.", answer: "20", topic: "Central tendency" },
         { type: "input", text: "The mean of 8 numbers is 22. One number, 46, is removed. What is the mean of the remaining 7 numbers, to 2 decimal places?", answer: "18.57", topic: "Central tendency" },
@@ -235,7 +235,7 @@ MathMagician.registerChapter(16, {
         { type: "mc", text: "Which graph is most appropriate for showing how a learner's scores changed over 6 months?", options: ["Bar graph", "Pie chart", "Line graph", "Histogram"], answer: 2, topic: "Graphs" },
         { type: "input", text: "A category has frequency 9 out of 36 total. What is the pie chart sector angle in degrees?", answer: "90", topic: "Graphs" },
         { type: "mc", text: "In a stem-and-leaf plot, the entry 4 | 2 5 8 represents:", options: ["4, 5, 8", "42, 45, 48", "24, 54, 84", "4.2, 4.5, 4.8"], answer: 1, topic: "Graphs" },
-        { type: "mc", text: "What distinguishes a histogram from a bar graph?", options: ["Histograms use circles", "Histogram bars touch (continuous data)", "Bar graphs can't show frequencies", "They are identical"], answer: 1, topic: "Graphs" },
+        { type: "mc", text: "What distinguishes a histogram from a bar graph?", options: ["Histogram bars touch (continuous data)", "Bar graphs can't show frequencies", "They are identical", "Histograms use circles"], answer: 0, topic: "Graphs" },
         { type: "input", text: "Four categories have frequencies 6, 9, 12, 3. What is the total?", answer: "30", topic: "Graphs" },
         { type: "input", text: "A pie chart shows 4 categories with angles 144°, 90°, 72°, and x°. Find x, then state what percentage of the total this represents.", answer: "15", topic: "Graphs" },
         { type: "input", text: "A bar graph has 4 categories totalling 90 units. Category A = 24 units and category B = 18 units. The remaining two categories, C and D, have equal frequency. Find the frequency of category C.", answer: "24", topic: "Graphs" },
@@ -305,10 +305,10 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "mc", text: "Data: 5, 6, 7, 7, 8, 50. Which measure is most affected by the outlier 50?", options: ["Mode", "Median", "Mean", "Range only"], answer: 2, topic: "Interpretation" },
-        { type: "mc", text: "A bar chart's y-axis starts at 95 instead of 0. This:", options: ["Improves clarity", "Misleads by exaggerating differences", "Is required when values are close", "Only affects pie charts"], answer: 1, topic: "Interpretation" },
+        { type: "mc", text: "A bar chart's y-axis starts at 95 instead of 0. This:", options: ["Is required when values are close", "Only affects pie charts", "Improves clarity", "Misleads by exaggerating differences"], answer: 3, topic: "Interpretation" },
         { type: "input", text: "Data: 3, 5, 5, 6, 7, 40. What is the median?", answer: "5.5", topic: "Interpretation" },
-        { type: "mc", text: "Test scores over 5 weeks: 40, 55, 62, 70, 68. The general trend is:", options: ["Decreasing", "No trend", "Increasing then slightly decreasing", "Constant"], answer: 2, topic: "Interpretation" },
-        { type: "mc", text: "Which would NOT make a graph misleading?", options: ["Starting y-axis at 50", "3D effects on a bar chart", "Leaving out a title", "Labelling both axes clearly"], answer: 3, topic: "Interpretation" },
+        { type: "mc", text: "Test scores over 5 weeks: 40, 55, 62, 70, 68. The general trend is:", options: ["Constant", "Decreasing", "No trend", "Increasing then slightly decreasing"], answer: 3, topic: "Interpretation" },
+        { type: "mc", text: "Which would NOT make a graph misleading?", options: ["3D effects on a bar chart", "Leaving out a title", "Labelling both axes clearly", "Starting y-axis at 50"], answer: 2, topic: "Interpretation" },
         { type: "input", text: "Data set: 4, 6, 6, 8, 9, 47. Calculate the mean (to 2 d.p.).", answer: "13.33", topic: "Interpretation" },
         { type: "input", text: "A shop records daily sales (in Rand) for a week: 800, 850, 900, 820, 780, 3200, 830. Identify the outlier and calculate the mean sales WITHOUT it (round to the nearest Rand).", answer: "830", topic: "Interpretation" },
       ]
@@ -341,9 +341,9 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "input", text: "Data: 8, 12, 7, 15, 8, 10. Find the mean.", answer: "10", topic: "Mixed" },
-        { type: "mc", text: "Data: 2, 4, 4, 6, 7, 9, 10. What is the median?", options: ["4", "5", "6", "7"], answer: 2, topic: "Mixed" },
+        { type: "mc", text: "Data: 2, 4, 4, 6, 7, 9, 10. What is the median?", options: ["6", "7", "4", "5"], answer: 0, topic: "Mixed" },
         { type: "input", text: "A pie chart category has 18 out of 72 values. What is the sector angle in degrees?", answer: "90", topic: "Mixed" },
-        { type: "mc", text: "Which graph best shows the distribution of 50 learners' heights?", options: ["Pie chart", "Line graph", "Histogram", "Double bar graph"], answer: 2, topic: "Mixed" },
+        { type: "mc", text: "Which graph best shows the distribution of 50 learners' heights?", options: ["Histogram", "Double bar graph", "Pie chart", "Line graph"], answer: 0, topic: "Mixed" },
         { type: "input", text: "Data: 3, 3, 5, 7, 9, 11, 11. List both modes separated by a comma.", answer: "3,11", topic: "Mixed" },
         { type: "input", text: "A data set of 7 values has mean 20. Six of the values are 15, 18, 22, 25, 19, and 21. Find the seventh value.", answer: "20", topic: "Mixed" },
         { type: "input", text: "A pie chart shows sport preferences: Soccer 40%, Rugby 25%, Cricket x%, Netball 15%, Other 10%. If 200 learners were surveyed, find x, then calculate how many learners chose Cricket.", answer: "20", topic: "Mixed" },

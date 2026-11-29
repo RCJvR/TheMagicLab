@@ -120,9 +120,9 @@ MathMagician.registerChapter(10, {
       },
       questions: [
         { type: "input", text: "Two angles of a triangle are 63° and 74°. Find the third angle.", answer: "43", topic: "Triangles" },
-        { type: "mc", text: "An exterior angle of a triangle is 115°. One non-adjacent interior angle is 52°. Find the other.", options: ["53°", "63°", "65°", "75°"], answer: 1, topic: "Triangles" },
+        { type: "mc", text: "An exterior angle of a triangle is 115°. One non-adjacent interior angle is 52°. Find the other.", options: ["63°", "65°", "75°", "53°"], answer: 0, topic: "Triangles" },
         { type: "input", text: "An isosceles triangle has an apex angle of 50°. What is each base angle?", answer: "65", topic: "Triangles" },
-        { type: "mc", text: "Which type of triangle has all angles equal to 60°?", options: ["Isosceles", "Scalene", "Equilateral", "Right-angled"], answer: 2, topic: "Triangles" },
+        { type: "mc", text: "Which type of triangle has all angles equal to 60°?", options: ["Right-angled", "Isosceles", "Scalene", "Equilateral"], answer: 3, topic: "Triangles" },
         { type: "input", text: "In △ABC, â = 3x, b̂ = 2x, ĉ = x. Find x.", answer: "30", topic: "Triangles" },
         { type: "input", text: "The angles of a triangle are in the ratio 5 : 6 : 7. Find the size of the smallest angle.", answer: "50", topic: "Triangles" },
         { type: "input", text: "An isosceles triangle has each base angle exactly twice the size of the apex angle. Find the size of the apex angle.", answer: "36", topic: "Triangles" },
@@ -191,10 +191,10 @@ MathMagician.registerChapter(10, {
       },
       questions: [
         { type: "input", text: "Three angles of a quadrilateral are 85°, 110°, and 95°. Find the fourth.", answer: "70", topic: "Quadrilaterals" },
-        { type: "mc", text: "A parallelogram has one angle of 72°. What is the adjacent angle?", options: ["72°", "108°", "118°", "288°"], answer: 1, topic: "Quadrilaterals" },
+        { type: "mc", text: "A parallelogram has one angle of 72°. What is the adjacent angle?", options: ["288°", "72°", "108°", "118°"], answer: 2, topic: "Quadrilaterals" },
         { type: "mc", text: "Which quadrilateral has diagonals that are equal in length AND bisect each other at right angles?", options: ["Rectangle", "Rhombus", "Square", "Kite"], answer: 2, topic: "Quadrilaterals" },
         { type: "input", text: "A rhombus has one angle of 54°. What is the opposite angle?", answer: "54", topic: "Quadrilaterals" },
-        { type: "mc", text: "Which shape has exactly ONE pair of parallel sides?", options: ["Parallelogram", "Rhombus", "Trapezium", "Rectangle"], answer: 2, topic: "Quadrilaterals" },
+        { type: "mc", text: "Which shape has exactly ONE pair of parallel sides?", options: ["Trapezium", "Rectangle", "Parallelogram", "Rhombus"], answer: 0, topic: "Quadrilaterals" },
         { type: "input", text: "A kite has two right angles that are opposite each other, and its other two angles are x° and (x + 40)°. Find x.", answer: "70", topic: "Quadrilaterals" },
         { type: "input", text: "Kite ABCD has AB = AD and CB = CD, with diagonal AC as its axis of symmetry. In triangle ABC, ∠BAC = 35° and ∠BCA = 55°. Calculate ∠ABC, then use the kite's symmetry to state the size of ∠ADC.", answer: "90", topic: "Quadrilaterals" },
       ]
@@ -233,7 +233,7 @@ MathMagician.registerChapter(10, {
         { type: "input", text: "In parallelogram PQRS, ∠P = 4x + 10 and ∠Q = 2x + 20. Find x.", answer: "25", topic: "Mixed" },
         { type: "mc", text: "A diagonal divides a rectangle into two triangles. What type of triangles are they?", options: ["Equilateral", "Two congruent right-angled triangles", "Two acute triangles", "Obtuse isosceles"], answer: 1, topic: "Mixed" },
         { type: "input", text: "ABCD is a parallelogram with ∠A = 50° and diagonal BD. If ∠ADB = 70°, find ∠ABD.", answer: "60", topic: "Mixed" },
-        { type: "mc", text: "In rhombus ABCD with diagonal AC, if ∠BAC = 34°, what is ∠BCA?", options: ["34°", "56°", "68°", "112°"], answer: 0, topic: "Mixed" },
+        { type: "mc", text: "In rhombus ABCD with diagonal AC, if ∠BAC = 34°, what is ∠BCA?", options: ["112°", "34°", "56°", "68°"], answer: 1, topic: "Mixed" },
         { type: "input", text: "The angles of a quadrilateral are in the ratio 2:3:4:3. Find the largest angle.", answer: "120", topic: "Mixed" },
         { type: "input", text: "ABCD is a parallelogram with diagonal AC drawn. ∠DAC = 42° and ∠ACD = 38°. Find ∠ADC first, then use the properties of a parallelogram to find ∠ABC.", answer: "100", topic: "Mixed" },
       ]
@@ -429,10 +429,10 @@ MathMagician.registerChapter(10, {
         `
       },
       questions: [
-        { type: "mc", text: "Two triangles have all three sides equal. Which congruence condition applies?", options: ["SAS", "AAS", "SSS", "RHS"], answer: 2, topic: "Congruence" },
-        { type: "mc", text: "△ABC ≅ △PQR with AB = PQ and ∠A = ∠P and ∠B = ∠Q. Which condition is this?", options: ["SSS", "SAS", "AAS", "RHS"], answer: 2, topic: "Congruence" },
+        { type: "mc", text: "Two triangles have all three sides equal. Which congruence condition applies?", options: ["SSS", "RHS", "SAS", "AAS"], answer: 0, topic: "Congruence" },
+        { type: "mc", text: "△ABC ≅ △PQR with AB = PQ and ∠A = ∠P and ∠B = ∠Q. Which condition is this?", options: ["RHS", "SSS", "SAS", "AAS"], answer: 3, topic: "Congruence" },
         { type: "input", text: "△ABC ≅ △DEF. If AB = 9 cm, what is DE in cm?", answer: "9", topic: "Congruence" },
-        { type: "mc", text: "Which is NOT a valid triangle congruence condition?", options: ["SSS", "SAS", "AAA", "RHS"], answer: 2, topic: "Congruence" },
+        { type: "mc", text: "Which is NOT a valid triangle congruence condition?", options: ["SAS", "AAA", "RHS", "SSS"], answer: 1, topic: "Congruence" },
         { type: "mc", text: "Two right-angled triangles have equal hypotenuses and one equal leg. Which condition applies?", options: ["SSS", "SAS", "AAS", "RHS"], answer: 3, topic: "Congruence" },
         { type: "input", text: "In triangles ABC and DEF, AB = (3x − 2) cm and DE = (x + 8) cm are corresponding sides known to be equal. Solve for x, then state the length of AB in cm.", answer: "13", topic: "Congruence" },
         { type: "input", text: "△ABC ≅ △DEF by SSS, with AB = (2x + 3) cm corresponding to DE = (4x − 7) cm, and AC = (3x − 1) cm corresponding to DF = (2x + 4) cm. Use the AB/DE pair to solve for x.", answer: "5", topic: "Congruence" },
@@ -630,9 +630,9 @@ MathMagician.registerChapter(10, {
       },
       questions: [
         { type: "input", text: "In △ABC, ∠A = 2x, ∠B = 3x − 10, ∠C = x + 10. Find x.", answer: "30", topic: "Mixed" },
-        { type: "mc", text: "△ABC ≅ △DEF by SAS. Which parts must be equal?", options: ["All three sides", "Two sides and the included angle", "Two angles and any side", "Hypotenuse and one leg"], answer: 1, topic: "Mixed" },
+        { type: "mc", text: "△ABC ≅ △DEF by SAS. Which parts must be equal?", options: ["Two sides and the included angle", "Two angles and any side", "Hypotenuse and one leg", "All three sides"], answer: 0, topic: "Mixed" },
         { type: "input", text: "A quadrilateral has angles x, 2x, 3x, and 4x. Find the largest angle.", answer: "144", topic: "Mixed" },
-        { type: "mc", text: "△ABC ∼ △PQR. AB = 5, PQ = 15, area of △ABC = 12 cm². Find area of △PQR.", options: ["36 cm²", "108 cm²", "180 cm²", "48 cm²"], answer: 1, topic: "Mixed" },
+        { type: "mc", text: "△ABC ∼ △PQR. AB = 5, PQ = 15, area of △ABC = 12 cm². Find area of △PQR.", options: ["48 cm²", "36 cm²", "108 cm²", "180 cm²"], answer: 2, topic: "Mixed" },
         { type: "input", text: "In a rhombus, one angle is 3x and the adjacent angle is (x + 60)°. Find x.", answer: "30", topic: "Mixed" },
         { type: "input", text: "The angles of a triangle are in the ratio 2 : 3 : 4. Find the size of the smallest angle.", answer: "40", topic: "Mixed" },
         { type: "input", text: "△ABC ∼ △DEF with area ratio 9 : 16 (ABC : DEF). The perimeter of △DEF is 48 cm. Calculate the perimeter of △ABC.", answer: "36", topic: "Mixed" },

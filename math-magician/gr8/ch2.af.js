@@ -33,11 +33,11 @@ MathMagician.registerChapter(2, {
       `
     },
     questions: [
-      { type: "mc", text: "Watter heelgetal volg in die ry: <span class='math'>−10, −7, −4, −1, …</span>?", options: ["2", "−2", "3", "0"], answer: 0, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter heelgetal volg in die ry: <span class='math'>−10, −7, −4, −1, …</span>?", options: ["0", "2", "−2", "3"], answer: 1, topic: "Heelgetalle" },
       { type: "input", text: "Tel terug in 5'e vanaf 10. Wat is die 5de term?", answer: "-10", topic: "Heelgetalle" },
       { type: "mc", text: "Watter versameling bevat slegs heelgetalle?", options: ["−3, 0, 1.5, 4", "−5, −2, 0, 7", "0, ½, 1, 2", "1, 2, 3, 3.3"], answer: 1, topic: "Heelgetalle" },
       { type: "input", text: "Watter heelgetal is 6 stappe links van 2 op die getallelyn?", answer: "-4", topic: "Heelgetalle" },
-      { type: "mc", text: "'n Getalpatroon begin by 15 en verminder met 4 elke term: <span class='math'>15, 11, 7, 3, −1, …</span> Watter termnommer is die eerste negatiewe term?", options: ["3de", "4de", "5de", "6de"], answer: 2, topic: "Heelgetalle" },
+      { type: "mc", text: "'n Getalpatroon begin by 15 en verminder met 4 elke term: <span class='math'>15, 11, 7, 3, −1, …</span> Watter termnommer is die eerste negatiewe term?", options: ["6de", "3de", "4de", "5de"], answer: 3, topic: "Heelgetalle" },
       { type: "input", text: "Die temperatuur is 5°C en daal met 3°C elke uur. Na hoeveel volle ure sal die temperatuur die eerste keer onder −10°C wees?", answer: "6", topic: "Heelgetalle" },
     ]
   },
@@ -118,10 +118,10 @@ MathMagician.registerChapter(2, {
         `
     },
     questions: [
-      { type: "mc", text: "Watter stelling is korrek?", options: ["−6 > −2", "−3 > 1", "−1 > −8", "0 < −5"], answer: 2, topic: "Heelgetalle" },
-      { type: "mc", text: "Rangskik in dalende volgorde: <span class='math'>−4, 7, −9, 1, 0</span>", options: ["7, 1, 0, −4, −9", "−9, −4, 0, 1, 7", "7, −9, 1, 0, −4", "0, 1, 7, −4, −9"], answer: 0, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter stelling is korrek?", options: ["−3 > 1", "−1 > −8", "0 < −5", "−6 > −2"], answer: 1, topic: "Heelgetalle" },
+      { type: "mc", text: "Rangskik in dalende volgorde: <span class='math'>−4, 7, −9, 1, 0</span>", options: ["−9, −4, 0, 1, 7", "7, −9, 1, 0, −4", "0, 1, 7, −4, −9", "7, 1, 0, −4, −9"], answer: 3, topic: "Heelgetalle" },
       { type: "input", text: "Wat is die kleinste heelgetal in hierdie versameling: {−3, 5, −10, 2, −1}?", answer: "-10", topic: "Heelgetalle" },
-      { type: "mc", text: "Watter een is waar?", options: ["−100 > −50", "−50 > −100", "−100 = −50", "Kan nie vergelyk word nie"], answer: 1, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter een is waar?", options: ["Kan nie vergelyk word nie", "−100 > −50", "−50 > −100", "−100 = −50"], answer: 2, topic: "Heelgetalle" },
       { type: "input", text: "Vyf stede het hierdie temperature aangeteken: Kaapstad 18°C, Moskou −12°C, Reykjavik −4°C, Dubai 41°C, Oslo −9°C. Bereken die verskil tussen die warmste en die koudste temperatuur.", answer: "53", topic: "Heelgetalle" },
       { type: "mc", text: "Watter lys rangskik hierdie bankbalanse korrek van mees in skuld tot minste in skuld: −R450, R200, −R1200, R50?", options: ["−R1200, −R450, R50, R200", "R200, R50, −R450, −R1200", "−R450, −R1200, R50, R200", "R50, R200, −R450, −R1200"], answer: 0, topic: "Heelgetalle" },
     ]
@@ -160,7 +160,7 @@ MathMagician.registerChapter(2, {
       { type: "input", text: "Bereken: <span class='math'>(−7) + (−9)</span>", answer: "-16", topic: "Heelgetalle" },
       { type: "mc", text: "Wat is <span class='math'>(−12) + (+8)</span>?", options: ["−20", "20", "−4", "4"], answer: 2, topic: "Heelgetalle" },
       { type: "input", text: "Bereken: <span class='math'>(−15) + (+15)</span>", answer: "0", topic: "Heelgetalle" },
-      { type: "mc", text: "Wat is <span class='math'>(+6) + (−11) + (+3)</span>?", options: ["−2", "2", "−8", "8"], answer: 0, topic: "Heelgetalle" },
+      { type: "mc", text: "Wat is <span class='math'>(+6) + (−11) + (+3)</span>?", options: ["−8", "8", "−2", "2"], answer: 2, topic: "Heelgetalle" },
       { type: "input", text: "Die temperatuur is −4°C. Dit styg met 9°C. Wat is die nuwe temperatuur?", answer: "5", topic: "Heelgetalle" },
       { type: "input", text: "'n Stapper begin 120 m bo seespieël, daal 340 m af in 'n vallei, en klim dan 185 m op. Wat is haar finale hoogte relatief tot seespieël? (Gebruik 'n negatiewe getal as dit onder seespieël is.)", answer: "-35", topic: "Heelgetalle" },
       { type: "mc", text: "'n Bankrekening se balans is −R850. 'n Deposito van R320 word gemaak, en dan vind 'n onttrekking van R95 plaas. Wat is die nuwe balans?", options: ["−R625", "−R665", "R625", "−R1265"], answer: 0, topic: "Heelgetalle" },
@@ -197,12 +197,12 @@ MathMagician.registerChapter(2, {
     },
     questions: [
       { type: "input", text: "Bereken: <span class='math'>6 − (−4)</span>", answer: "10", topic: "Heelgetalle" },
-      { type: "mc", text: "Wat is <span class='math'>(−3) − (+8)</span>?", options: ["5", "−5", "−11", "11"], answer: 2, topic: "Heelgetalle" },
+      { type: "mc", text: "Wat is <span class='math'>(−3) − (+8)</span>?", options: ["−11", "11", "5", "−5"], answer: 0, topic: "Heelgetalle" },
       { type: "input", text: "Bereken: <span class='math'>(−7) − (−7)</span>", answer: "0", topic: "Heelgetalle" },
-      { type: "mc", text: "Watter uitdrukking is gelyk aan <span class='math'>−5 − (−9)</span>?", options: ["−5 + (−9)", "−5 + 9", "5 − 9", "−14"], answer: 1, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter uitdrukking is gelyk aan <span class='math'>−5 − (−9)</span>?", options: ["5 − 9", "−14", "−5 + (−9)", "−5 + 9"], answer: 3, topic: "Heelgetalle" },
       { type: "input", text: "Bereken: <span class='math'>2 − 15</span>", answer: "-13", topic: "Heelgetalle" },
       { type: "input", text: "Dag 1 het 'n hoogtepunt van 8°C en 'n laagtepunt van −15°C gehad. Dag 2 het 'n hoogtepunt van −2°C en 'n laagtepunt van −20°C gehad. Hoeveel groter is Dag 1 se temperatuurspeling (hoogste − laagste) as Dag 2 s'n?", answer: "5", topic: "Heelgetalle" },
-      { type: "mc", text: "Wat is <span class='math'>−8 − (−3) − 5</span>?", options: ["−10", "−16", "6", "0"], answer: 0, topic: "Heelgetalle" },
+      { type: "mc", text: "Wat is <span class='math'>−8 − (−3) − 5</span>?", options: ["0", "−10", "−16", "6"], answer: 1, topic: "Heelgetalle" },
     ]
   },
   {
@@ -275,11 +275,11 @@ MathMagician.registerChapter(2, {
         `
     },
     questions: [
-      { type: "mc", text: "Wat is <span class='math'>(−6) × (−7)</span>?", options: ["−42", "42", "−13", "13"], answer: 1, topic: "Heelgetalle" },
+      { type: "mc", text: "Wat is <span class='math'>(−6) × (−7)</span>?", options: ["13", "−42", "42", "−13"], answer: 2, topic: "Heelgetalle" },
       { type: "input", text: "Bereken: <span class='math'>(−5) × (+8)</span>", answer: "-40", topic: "Heelgetalle" },
       { type: "mc", text: "Wat is die teken van <span class='math'>(−2) × (−3) × (−1) × (−4)</span>?", options: ["Negatief", "Positief", "Nul", "Kan nie bepaal word nie"], answer: 1, topic: "Heelgetalle" },
       { type: "input", text: "Bereken: <span class='math'>(−3)²</span>  (wenk: −3 × −3)", answer: "9", topic: "Heelgetalle" },
-      { type: "mc", text: "Watter een gee 'n negatiewe resultaat?", options: ["(−4)²", "(−2) × (−6)", "(+3) × (−2)", "(−1) × (−1) × (−1) × (−1)"], answer: 2, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter een gee 'n negatiewe resultaat?", options: ["(+3) × (−2)", "(−1) × (−1) × (−1) × (−1)", "(−4)²", "(−2) × (−6)"], answer: 0, topic: "Heelgetalle" },
       { type: "input", text: "'n Duiker begin by die oppervlak (0 m) en daal teen 6 m per minuut vir 7 minute, en styg dan teen 4 m per minuut vir 3 minute. Wat is haar finale diepte relatief tot die oppervlak? (Gebruik 'n negatiewe getal vir onder die oppervlak.)", answer: "-30", topic: "Heelgetalle" },
       { type: "mc", text: "As <span class='math'>a × b × c × d</span> negatief is, en <span class='math'>a</span>, <span class='math'>c</span>, en <span class='math'>d</span> almal negatiewe heelgetalle is, wat moet waar wees van <span class='math'>b</span>?", options: ["b moet positief wees", "b moet negatief wees", "b moet nul wees", "b kan enige teken hê"], answer: 0, topic: "Heelgetalle" },
     ]
@@ -318,9 +318,9 @@ MathMagician.registerChapter(2, {
       { type: "input", text: "Bereken: <span class='math'>(−36) ÷ (−9)</span>", answer: "4", topic: "Heelgetalle" },
       { type: "mc", text: "Wat is <span class='math'>(+56) ÷ (−8)</span>?", options: ["7", "−7", "48", "−48"], answer: 1, topic: "Heelgetalle" },
       { type: "input", text: "Bereken: <span class='math'>(−72) ÷ (+8)</span>", answer: "-9", topic: "Heelgetalle" },
-      { type: "mc", text: "Watter uitdrukking gee 'n positiewe antwoord?", options: ["(−20) ÷ (+5)", "(+30) ÷ (−6)", "(−24) ÷ (−4)", "(−10) ÷ (+2)"], answer: 2, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter uitdrukking gee 'n positiewe antwoord?", options: ["(−10) ÷ (+2)", "(−20) ÷ (+5)", "(+30) ÷ (−6)", "(−24) ÷ (−4)"], answer: 3, topic: "Heelgetalle" },
       { type: "input", text: "'n Maatskappy se totale wins oor 4 maande was −R2 400 (’n verlies), eweredig versprei oor die maande. In die 5de maand het die maatskappy 'n wins van R3 000 gemaak. Wat is die nuwe gemiddelde maandelikse wins/verlies oor al 5 maande?", answer: "120", topic: "Heelgetalle" },
-      { type: "mc", text: "Watter uitdrukking is ook gelyk aan <span class='math'>(−6) × (−8) ÷ (−4)</span>?", options: ["(−48) ÷ 4", "48 ÷ 4", "(−24) ÷ (−2)", "(−12) ÷ (−1)"], answer: 0, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter uitdrukking is ook gelyk aan <span class='math'>(−6) × (−8) ÷ (−4)</span>?", options: ["(−24) ÷ (−2)", "(−12) ÷ (−1)", "(−48) ÷ 4", "48 ÷ 4"], answer: 2, topic: "Heelgetalle" },
     ]
   },
   {
@@ -351,11 +351,11 @@ MathMagician.registerChapter(2, {
     },
     questions: [
       { type: "mc", text: "Watter een wys die distributiewe eienskap korrek?", options: ["(−2)(3+5) = (−2)(3) + (−2)(5)", "(−2)(3+5) = (−2+3)(−2+5)", "(−2)+(3×5) = (−2+3)×(−2+5)", "Geeneen van hierdie"], answer: 0, topic: "Eienskappe" },
-      { type: "mc", text: "Is aftrekking kommutatief? Bv. is <span class='math'>(−5) − 3 = 3 − (−5)</span>?", options: ["Ja, altyd", "Nee — hulle gee verskillende resultate", "Slegs vir negatiewe getalle", "Slegs wanneer een getal nul is"], answer: 1, topic: "Eienskappe" },
+      { type: "mc", text: "Is aftrekking kommutatief? Bv. is <span class='math'>(−5) − 3 = 3 − (−5)</span>?", options: ["Nee — hulle gee verskillende resultate", "Slegs vir negatiewe getalle", "Slegs wanneer een getal nul is", "Ja, altyd"], answer: 0, topic: "Eienskappe" },
       { type: "input", text: "Gebruik die distributiewe eienskap: <span class='math'>(−4) × (6 + (−2))</span>", answer: "-16", topic: "Eienskappe" },
-      { type: "mc", text: "<span class='math'>[(−2) × (−3)] × (−5)</span> is gelyk aan <span class='math'>(−2) × [(−3) × (−5)]</span>. Watter eienskap is dit?", options: ["Kommutatief", "Distributief", "Assosiatief", "Identiteit"], answer: 2, topic: "Eienskappe" },
+      { type: "mc", text: "<span class='math'>[(−2) × (−3)] × (−5)</span> is gelyk aan <span class='math'>(−2) × [(−3) × (−5)]</span>. Watter eienskap is dit?", options: ["Distributief", "Assosiatief", "Identiteit", "Kommutatief"], answer: 1, topic: "Eienskappe" },
       { type: "input", text: "Gebruik die distributiewe eienskap om <span class='math'>(−7) × 23</span> te bereken deur 23 te skryf as <span class='math'>(20 + 3)</span>.", answer: "-161", topic: "Eienskappe" },
-      { type: "mc", text: "Watter berekening wys dat deling NIE assosiatief is nie, met gebruik van 24, 4 en 2?", options: ["(24÷4)÷2 = 3 en 24÷(4÷2) = 12, dus is hulle nie gelyk nie", "(24÷4)÷2 = 12 en 24÷(4÷2) = 3, dus is hulle nie gelyk nie", "(24÷4)÷2 = 24÷(4÷2) = 6, dus is hulle gelyk", "Deling is altyd assosiatief, soos optelling"], answer: 0, topic: "Eienskappe" },
+      { type: "mc", text: "Watter berekening wys dat deling NIE assosiatief is nie, met gebruik van 24, 4 en 2?", options: ["(24÷4)÷2 = 24÷(4÷2) = 6, dus is hulle gelyk", "Deling is altyd assosiatief, soos optelling", "(24÷4)÷2 = 3 en 24÷(4÷2) = 12, dus is hulle nie gelyk nie", "(24÷4)÷2 = 12 en 24÷(4÷2) = 3, dus is hulle nie gelyk nie"], answer: 2, topic: "Eienskappe" },
     ]
   },
   {
@@ -419,9 +419,9 @@ MathMagician.registerChapter(2, {
     },
     questions: [
       { type: "input", text: "Bereken: <span class='math'>(−3)²</span>", answer: "9", topic: "Magte & wortels" },
-      { type: "mc", text: "Wat is <span class='math'>∛(−64)</span>?", options: ["8", "−8", "4", "−4"], answer: 3, topic: "Magte & wortels" },
+      { type: "mc", text: "Wat is <span class='math'>∛(−64)</span>?", options: ["−4", "8", "−8", "4"], answer: 0, topic: "Magte & wortels" },
       { type: "input", text: "Bereken: <span class='math'>(−2)³</span>", answer: "-8", topic: "Magte & wortels" },
-      { type: "mc", text: "Watter een is ongedefinieerd (nie 'n reële getal nie)?", options: ["√64", "∛(−8)", "√(−9)", "(−3)²"], answer: 2, topic: "Magte & wortels" },
+      { type: "mc", text: "Watter een is ongedefinieerd (nie 'n reële getal nie)?", options: ["∛(−8)", "√(−9)", "(−3)²", "√64"], answer: 1, topic: "Magte & wortels" },
       { type: "input", text: "Bereken: <span class='math'>√144</span>", answer: "12", topic: "Magte & wortels" },
       { type: "input", text: "Bereken: <span class='math'>√169 − ∛(−27) + (−2)⁴</span>", answer: "32", topic: "Magte & wortels" },
       { type: "input", text: "'n Vierkantige skildery het 'n oppervlakte van 225 cm². 'n Kubusvormige geskenkboksie het 'n volume van 512 cm³. Wat is die som van die skildery se sylengte en die boksie se sylengte?", answer: "23", topic: "Magte & wortels" },
@@ -630,11 +630,11 @@ MathMagician.registerChapter(2, {
     },
     questions: [
       { type: "input", text: "Bereken: <span class='math'>(−2)³ + (−3) × (−4)</span>", answer: "4", topic: "Gemengde bewerkings" },
-      { type: "mc", text: "Wat is <span class='math'>−5² + (−3)²</span>?", options: ["−16", "4", "−34", "34"], answer: 0, topic: "Gemengde bewerkings" },
+      { type: "mc", text: "Wat is <span class='math'>−5² + (−3)²</span>?", options: ["4", "−34", "34", "−16"], answer: 3, topic: "Gemengde bewerkings" },
       { type: "input", text: "Bereken: <span class='math'>[(−6) ÷ 2] × (−3) − (−1)</span>", answer: "10", topic: "Gemengde bewerkings" },
       { type: "mc", text: "Bereken <span class='math'>(−2) × 3 − (−4) × (−2)</span>", options: ["−14", "−2", "2", "14"], answer: 0, topic: "Gemengde bewerkings" },
       { type: "input", text: "Bereken: <span class='math'>(−6 + 2)² − (−3)³ ÷ 3</span>", answer: "25", topic: "Gemengde bewerkings" },
-      { type: "mc", text: "Sonder om die volle waarde te bereken, wat is die teken van <span class='math'>(−2)⁵ × (−3)² ÷ (−6)</span>?", options: ["Positief", "Negatief", "Nul", "Kan nie bepaal word nie"], answer: 0, topic: "Gemengde bewerkings" },
+      { type: "mc", text: "Sonder om die volle waarde te bereken, wat is die teken van <span class='math'>(−2)⁵ × (−3)² ÷ (−6)</span>?", options: ["Negatief", "Nul", "Kan nie bepaal word nie", "Positief"], answer: 3, topic: "Gemengde bewerkings" },
     ]
   },
   {
@@ -664,9 +664,9 @@ MathMagician.registerChapter(2, {
     },
     questions: [
       { type: "input", text: "Bereken: <span class='math'>(−3) × (−4) − (−2)³ ÷ (−4)</span>", answer: "10", topic: "Gemeng" },
-      { type: "mc", text: "Rangskik in stygende volgorde: <span class='math'>−7, 2, −1, 0, −4</span>", options: ["−7, −4, −1, 0, 2", "2, 0, −1, −4, −7", "−1, −4, −7, 0, 2", "0, −1, −4, −7, 2"], answer: 0, topic: "Rangskikking" },
+      { type: "mc", text: "Rangskik in stygende volgorde: <span class='math'>−7, 2, −1, 0, −4</span>", options: ["−1, −4, −7, 0, 2", "0, −1, −4, −7, 2", "−7, −4, −1, 0, 2", "2, 0, −1, −4, −7"], answer: 2, topic: "Rangskikking" },
       { type: "input", text: "Bereken: <span class='math'>√36 − (−2)² × 3 + (−18) ÷ (−3)</span>", answer: "0", topic: "Gemeng" },
-      { type: "mc", text: "Die temperatuur het gedaal van 3°C na −8°C. Met hoeveel grade het dit gedaal?", options: ["5°C", "11°C", "−11°C", "−5°C"], answer: 1, topic: "Gemeng" },
+      { type: "mc", text: "Die temperatuur het gedaal van 3°C na −8°C. Met hoeveel grade het dit gedaal?", options: ["−11°C", "−5°C", "5°C", "11°C"], answer: 3, topic: "Gemeng" },
       { type: "input", text: "Bereken: <span class='math'>(−1)¹⁰⁰</span>  (wenk: ewe mag van −1)", answer: "1", topic: "Magte" },
       { type: "input", text: "'n Duikboot begin by −85 m (85 m onder die oppervlak). Dit styg 3 m elke minuut vir 12 minute, en duik dan 4 m elke minuut vir die volgende 5 minute. In vergelyking met sy beginndiepte, hoeveel meter hoër is dit nou?", answer: "16", topic: "Gemeng" },
     ]
