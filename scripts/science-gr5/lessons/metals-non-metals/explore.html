@@ -1,0 +1,53 @@
+    <div class="sim c-green" id="sim-detect">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="pick" id="md-pick"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="md-svg" viewBox="0 0 300 220" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s1tests"></div><div class="tests" id="md-tests">
+            <button type="button" data-k="look"><i data-lucide="eye"></i><span data-t="tLook"></span></button>
+            <button type="button" data-k="hammer"><i data-lucide="hammer"></i><span data-t="tHammer"></span></button>
+            <button type="button" data-k="bend"><i data-lucide="spline"></i><span data-t="tBend"></span></button></div></div>
+          <div id="md-verdict"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="md-fb" aria-live="polite"></div>
+      <div class="table-wrap"><table class="rtable" id="md-table"></table></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-sort">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="progress"><i id="ms-prog"></i></div>
+      <div class="lab">
+        <div class="stage"><div class="sortcard" id="ms-card"></div></div>
+        <div class="controls">
+          <div class="bins two" id="ms-bins">
+            <button class="bin k-yellow" type="button" data-v="m" data-t="metalBin"></button>
+            <button class="bin k-blue" type="button" data-v="n" data-t="nonBin"></button>
+          </div>
+          <div class="row"><span class="score" id="ms-score"></span><button class="btn ghost" id="ms-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="ms-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-shine">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div><div class="ctl-l" data-t="s3obj"></div><div class="seg" id="sn-obj"><button type="button" data-v="coin" aria-pressed="true" data-t="coin"></button><button type="button" data-v="fork" aria-pressed="false" data-t="fork"></button></div></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sn-svg" viewBox="0 0 300 220" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3with"></div><div class="seg" id="sn-method">
+            <button type="button" data-v="water" aria-pressed="true" data-t="mWater"></button>
+            <button type="button" data-v="soap" aria-pressed="false" data-t="mSoap"></button>
+            <button type="button" data-v="vinegar" aria-pressed="false" data-t="mVinegar"></button>
+            <button type="button" data-v="polish" aria-pressed="false" data-t="mPolish"></button></div></div>
+          <div><div class="ctl-l" data-t="s3shine"></div><div class="progress"><i id="sn-bar"></i></div></div>
+          <div class="row"><button class="btn" id="sn-rub" type="button" data-t="rub"></button><button class="btn ghost" id="sn-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="sn-fb" aria-live="polite"></div>
+    </div>

@@ -1,0 +1,42 @@
+    <div class="sim c-green" id="sim-concrete">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="cm-svg" viewBox="0 0 300 240" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls" id="cm-controls">
+          <div class="row"><button class="btn" id="cm-mix" type="button" data-t="mixSet"></button><button class="btn ghost" id="cm-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="cm-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-kitchen">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div><div class="ctl-l" data-t="s2recipe"></div><div class="seg" id="kl-recipe"><button type="button" data-v="glue" aria-pressed="true" data-t="rGlue"></button><button type="button" data-v="bread" aria-pressed="false" data-t="rBread"></button><button type="button" data-v="jelly" aria-pressed="false" data-t="rJelly"></button></div></div>
+      <div class="lab">
+        <div class="stage"><div class="sortcard" id="kl-stage"></div></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s2ing"></div><div class="ing" id="kl-ing"></div></div>
+          <div><div class="ctl-l" data-t="s2do"></div><div class="procs" id="kl-procs"></div></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="kl-fb" aria-live="polite"></div>
+      <div class="table-wrap"><table class="rtable" id="kl-table"></table></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-brick">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="bm-svg" viewBox="0 0 300 220" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3straw"></div><div class="seg" id="bm-straw"><button type="button" data-v="0" aria-pressed="true" data-t="noStraw"></button><button type="button" data-v="1" aria-pressed="false" data-t="withStraw"></button></div></div>
+          <div><div class="ctl-l" data-t="s3dry"></div><div class="seg" id="bm-dry"><button type="button" data-v="sun" aria-pressed="true" data-t="sun"></button><button type="button" data-v="kiln" aria-pressed="false" data-t="kiln"></button></div></div>
+          <div class="row"><button class="btn" id="bm-make" type="button" data-t="make"></button></div>
+          <div class="row"><button class="btn ghost" id="bm-drop" type="button" data-t="drop" disabled></button><button class="btn ghost" id="bm-rain" type="button" data-t="rain" disabled></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="bm-fb" aria-live="polite"></div>
+      <div class="table-wrap"><table class="rtable" id="bm-table"></table></div>
+    </div>

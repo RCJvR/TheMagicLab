@@ -1,0 +1,55 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  restart: 'Begin weer',
+  // Sim 1
+  s1tag: 'Verken 1 · Meng en laat stol', s1title: 'Betonmenger',
+  s1how: 'Kies hoeveel van elke materiaal in die kruiwa moet gaan. Meng dit dan, laat dit ’n week lank stol en toets dit.',
+  s1predict: '<strong>Voorspel eers:</strong> Wat sal gebeur as jy baie ekstra water byvoeg om dit makliker te meng? <strong>Toets dit dan:</strong> probeer dit, en probeer dan die bouer se mengsel 1 : 2 : 3.',
+  s1aria: '’n Kruiwa betonmengsel, en dan die gestolde beton wat getoets word',
+  ing: { cement: 'Sement', sand: 'Sand', gravel: 'Gruis', water: 'Water' }, unit: 'Sement, sand en gruis in grawe; water in emmers.',
+  mixSet: 'Meng en laat stol',
+  ratio: (c, s, g, w) => `sement ${c} : sand ${s} : gruis ${g} · water ${w}`,
+  after7: 'Ná 7 dae',
+  s1start: 'Kies die hoeveelhede, en druk dan <b>Meng en laat stol</b>.',
+  res: {
+    good: 'Sterk beton! Dit het ’n las van 500 kg gehou. Die sement en water het hard gestol en die sand en gruis saamgegom tot ’n nuwe materiaal, hard soos rots.',
+    noCement: 'Dit is net ’n los hoop. Sonder <b>sement</b> is daar niks om die sand en gruis saam te gom nie.',
+    noWater: 'Dit is nog ’n droë poeier. Sement het <b>water</b> nodig om te stol.',
+    tooWet: 'Te veel water! Die beton het vol klein gaatjies gestol en onder ’n klein las gekraak. Dit is <b>swak</b>.',
+    tooDry: 'Te min water. Die mengsel was krummelrig en het nie behoorlik saamgeplak nie, dus het dit gekraak.',
+    onlyCement: 'Net sement en water: dit het gestol, maar gekrimp en gekraak. Sand en gruis maak beton sterk en keer dat dit kraak.',
+    weak: 'Nie genoeg sement vir al daardie sand en gruis nie. Dit het onder ’n klein las verkrummel.'
+  },
+  // Sim 2
+  s2tag: 'Verken 2 · Meng en kook of afkoel', s2title: 'Kombuislab',
+  s2how: 'Kies ’n resep. Kies dan die prosesse in die regte volgorde om dit te maak.',
+  s2predict: '<strong>Voorspel eers:</strong> Moet jellie in die oond gebak word, of in die yskas afgekoel word? <strong>Toets dit dan:</strong> maak die jellie.',
+  s2recipe: 'Resep', s2ing: 'Bestanddele', s2do: 'Wat doen jy volgende?',
+  rGlue: 'Meelgom', rBread: 'Brood', rJelly: 'Jellie',
+  ingK: { flour: 'meel', water: 'water', '🧂': 'gis en sout', '🍓': 'jelliepoeier' },
+  proc: { mix: 'Meng', knead: 'Knie', bake: 'Bak in die oond', cool: 'Koel af in die yskas' },
+  stageName: { glue: ['Meel en water', 'Taai meelgom'], bread: ['Meel, water en gis', 'Taai deeg', 'Gladde, rekkerige deeg', 'Vars brood'], jelly: ['Poeier en warm water', 'Soet rooi vloeistof', 'Wikkelende jellie'] },
+  s2start: r => `Kom ons maak <b>${r.toLowerCase()}</b>. Wat doen jy eerste?`,
+  wrong: { glue: 'Nie dit nie. Om gom te maak, hoef jy net die meel en water te <b>meng</b>.', bread: 'Nog nie. Brood word in hierdie volgorde gemaak: meng, knie, en dan bak.', jelly: 'Nie dit nie. Meng die poeier met warm water, en laat dit dan afkoel sodat dit stol.' },
+  did: {
+    glue: ['Gemeng! Die droë meel en loperige water het ’n <b>taai pasta</b> geword. Gebruik dit om papier te plak.'],
+    bread: ['Tot ’n taai deeg gemeng.', 'Knie maak die deeg glad en rekkerig.', 'Gebak! Die hitte het die sagte deeg in <b>brood</b> verander: bruin aan die buitekant, sponsagtig binne.'],
+    jelly: ['Die poeier het in die warm water opgelos.', 'In die yskas afgekoel, het die vloeistof tot ’n wikkelende vaste stof <b>gestol</b>.']
+  },
+  finished: 'Klaar! Kies ’n ander resep.',
+  before: 'Voor (bestanddele)', after: 'Ná (nuwe materiaal)',
+  props: { glue: ['droë poeier; loperige vloeistof', 'taai, dik pasta wat hard droog word'], bread: ['droë poeier; loperige vloeistof', 'sagte, sponsagtige vaste stof wat jy nie terug in meel kan verander nie'], jelly: ['droë poeier; loperige vloeistof', 'wikkelende vaste stof wat sy vorm behou'] },
+  // Sim 3
+  s3tag: 'Verken 3 · Meng, droog en bak', s3title: 'Steenmaker',
+  s3how: 'Kies of jy strooi in die klei wil meng en hoe om die steen te droog. Maak dit, en toets dit dan met ’n valtoets en ’n reëntoets.',
+  s3predict: '<strong>Voorspel eers:</strong> Watter steen sal die reën oorleef: ’n songedroogde een of ’n een wat in ’n brandoond gebak is? <strong>Toets dit dan:</strong> maak albei en toets hulle.',
+  s3aria: '’n Kleisteen in ’n vorm, en dan die klaar steen wat getoets word',
+  s3straw: 'Meng strooi in?', noStraw: 'Geen strooi', withStraw: 'Voeg strooi by', s3dry: 'Hoe om dit te droog', sun: 'Droog in die son', kiln: 'Bak in ’n brandoond',
+  make: 'Maak die steen', drop: 'Valtoets', rain: 'Reëntoets', wetClay: 'Nat klei in ’n vorm',
+  s3start: 'Kies jou mengsel en droogmetode, en druk dan <b>Maak die steen</b>.',
+  brickName: { cracked: 'Songedroog, geen strooi', mud: 'Rousteen (strooi, songedroog)', fired: 'Gebakte steen' }, thBrick: 'Steen',
+  made: { cracked: 'Die steen het <b>gekraak</b> terwyl dit in die son gedroog het. Sonder strooi het niks die klei bymekaar gehou nie.', mud: '’n Goeie rousteen! Die strooi het die klei bymekaar gehou terwyl dit hard in die son gedroog het.', fired: '’n Gebakte steen! Die brandoond het die klei gebak totdat dit <b>baie hard</b> geword het, soos ’n kleipot.' },
+  dropRes: { cracked: 'Dit het in stukke gebreek.', mud: 'Dit het die val oorleef. Rousteen is sterk genoeg om mure mee te bou.', fired: 'Nie eers ’n skilfer nie. Gebakte stene is baie hard.' },
+  rainRes: { cracked: 'Dit het weer modder geword.', mud: 'Dit het sag geword en begin wegspoel. Rousteenmure het ’n goeie dak en ’n laag pleister nodig om die reën af te hou.', fired: 'Steeds hard. Gebakte stene is <b>waterdig</b>, dus kan hulle buite gebruik word.' },
+  dropShort: { cracked: 'breek', mud: 'oorleef', fired: 'oorleef' }, rainShort: { cracked: 'word modder', mud: 'word sag', fired: 'bly hard' }
+}

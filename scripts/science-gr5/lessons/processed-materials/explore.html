@@ -1,0 +1,36 @@
+    <div class="sim c-green" id="sim-job">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="progress"><i id="jb-prog"></i></div>
+      <div class="lab">
+        <div class="stage" style="padding:22px"><div class="job-card" id="jb-card"></div></div>
+        <div class="controls">
+          <div class="opts" id="jb-opts"></div>
+          <div class="row"><span class="score" id="jb-score"></span><button class="btn ghost" id="jb-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="jb-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-pot">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="pt-svg" viewBox="0 0 300 240" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><span class="tagline" id="pt-stage"></span></div>
+          <div><div class="ctl-l" data-t="s2next"></div><div class="procs" id="pt-procs"></div></div>
+          <div class="row"><button class="btn" id="pt-water" type="button" data-t="waterTest"></button><button class="btn ghost" id="pt-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="pt-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-weave">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div><div class="ctl-l" data-t="s3pattern"></div><div class="seg" id="wv-pattern"><button type="button" data-v="plain" aria-pressed="true" data-t="plain"></button><button type="button" data-v="twill" aria-pressed="false" data-t="twill"></button></div></div>
+      <div class="stage wide" data-ml-no-theme><svg id="wv-svg" viewBox="0 0 320 320" role="img" data-ta="s3aria"></svg></div>
+      <div class="row"><button class="btn" id="wv-check" type="button" data-t="check"></button><button class="btn ghost" id="wv-hint" type="button" data-t="hint"></button><button class="btn ghost" id="wv-clear" type="button" data-t="clear"></button><span class="score" id="wv-score"></span></div>
+      <div class="s-fb info" id="wv-fb" aria-live="polite"></div>
+    </div>

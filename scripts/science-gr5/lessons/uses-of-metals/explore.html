@@ -1,0 +1,36 @@
+    <div class="sim c-green" id="sim-heat">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="hs-svg" viewBox="0 0 320 260" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div class="row readouts"><div><div class="ctl-l" data-t="time"></div><div class="day" id="hs-time">0 s</div></div></div>
+          <div class="row"><button class="btn" id="hs-play" type="button" data-t="start"></button><button class="btn ghost" id="hs-reset" type="button" data-t="restart"></button></div>
+          <div class="diary" id="hs-log"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="hs-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-magnet">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="mg-svg" viewBox="0 0 300 220" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s2pick"></div><div class="pick" id="mg-pick"></div></div>
+          <div class="score" id="mg-count"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="mg-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-rust">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div><div class="ctl-l" data-t="s3water"></div><div class="seg" id="rs-water"><button type="button" data-v="dry" aria-pressed="false" data-t="wDry"></button><button type="button" data-v="tap" aria-pressed="true" data-t="wTap"></button><button type="button" data-v="salt" aria-pressed="false" data-t="wSalt"></button></div></div>
+      <div class="stage wide" data-ml-no-theme><svg id="rs-svg" viewBox="0 0 400 200" role="img" data-ta="s3aria"></svg></div>
+      <div><div class="ctl-l" data-t="s3day"></div><input class="slider" id="rs-day" type="range" min="0" max="7" step="1" value="0" data-ta="s3day"></div>
+      <div class="table-wrap"><table class="rtable" id="rs-table"></table></div>
+      <div class="s-fb info" id="rs-fb" aria-live="polite"></div>
+    </div>

@@ -25,7 +25,11 @@ window.SS_LESSON_INDEX = {
     "life/animal-skeletons": "Animal skeletons",
     "structures/skeletons-as-structures": "Skeletons as structures",
     "life/food-chains": "Food chains",
-    "life/life-cycles": "Life cycles"
+    "life/life-cycles": "Life cycles",
+    "matter/metals-non-metals": "Metals and non-metals",
+    "matter/uses-of-metals": "Uses of metals",
+    "processing/processing-materials": "Processing materials",
+    "processing/processed-materials": "Processed materials"
   },
   7: {
     "life/biodiversity": "Biodiversity & classification",

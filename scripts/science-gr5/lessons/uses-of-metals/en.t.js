@@ -1,0 +1,47 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  restart: 'Start again', start: 'Start', pause: 'Pause',
+  obj: { 'paper-clip': 'Paper clip', nail: 'Iron nail', 'drawing-pin': 'Drawing pin', 'copper-wire': 'Copper wire', 'aluminium-can': 'Aluminium can', 'gold-ring': 'Gold ring', 'plastic-bottle': 'Plastic bottle', 'wooden-spoon': 'Wooden spoon', 'glass-jar': 'Glass jar' },
+  // Sim 1
+  s1tag: 'Explore 1 · Metals conduct heat', s1title: 'Hot Spoon Race',
+  s1how: 'Three spoons stand in a mug of hot water, with a blob of butter on top of each handle. Press Start and watch.',
+  s1predict: '<strong>Predict first:</strong> Which butter will melt first: on the metal, the wooden or the plastic spoon? <strong>Then test it:</strong> start the race.',
+  s1aria: 'A metal, a wooden and a plastic spoon in a mug of hot water, with butter on each handle', time: 'Time',
+  sp: { metal: 'Metal', wood: 'Wood', plastic: 'Plastic' },
+  s1start: 'Press <b>Start</b> to begin the race.',
+  at: t => `${t} s:`, melt: n => `The butter on the <b>${n.toLowerCase()}</b> spoon melted!`,
+  metalWins: 'The metal spoon conducted the heat up the handle fastest, so its butter melted first. <b>Metals conduct heat.</b>',
+  end: '5 minutes are up. Only the metal spoon got hot all the way up. Wood and plastic do not conduct heat well, so they make good handles for pots.',
+  // Sim 2
+  s2tag: 'Explore 2 · Magnetic metals', s2title: 'Magnet Test',
+  s2how: 'Tap an object to hold it near the magnet. Is it attracted?',
+  s2predict: '<strong>Predict first:</strong> Will the magnet pick up every metal object? <strong>Then test it:</strong> try all the metals.',
+  s2aria: 'A magnet and the object you are testing', s2pick: 'Test an object', pickOne: 'Choose an object',
+  s2start: 'Tap an object to test it with the magnet.',
+  count: (n, m) => `Tested: ${n} / ${m}`, allDone: k => `All tested! Only ${k} were attracted: the ones that contain iron.`,
+  why: {
+    'paper-clip': 'Click! The paper clip is <b>attracted</b>. It is made of steel, which is mostly iron.',
+    nail: 'Click! The iron nail is <b>attracted</b>. Iron is magnetic.',
+    'drawing-pin': 'Click! The steel point of the drawing pin is <b>attracted</b>.',
+    'copper-wire': 'Nothing happens. Copper is a metal, but it is <b>not magnetic</b>.',
+    'aluminium-can': 'Nothing happens. Aluminium is a metal, but it is <b>not magnetic</b>.',
+    'gold-ring': 'Nothing happens. Gold is <b>not magnetic</b>.',
+    'plastic-bottle': 'Nothing happens. Plastic is a non-metal. Non-metals are <b>never</b> attracted.',
+    'wooden-spoon': 'Nothing happens. Wood is a non-metal, so it is <b>not attracted</b>.',
+    'glass-jar': 'Nothing happens. Glass is a non-metal, so it is <b>not attracted</b>.'
+  },
+  // Sim 3
+  s3tag: 'Explore 3 · Only iron rusts', s3title: 'Rust Jars',
+  s3how: 'Five metal objects are in jars. Choose what is in the jars, then move the slider to go forward day by day.',
+  s3predict: '<strong>Predict first:</strong> Which objects will rust in water? Will salty water make a difference? <strong>Then test it:</strong> go to day 7 with tap water, then with salty water.',
+  s3aria: 'Five jars, each with a metal object, showing any rust', s3water: 'In the jars', s3day: 'Day',
+  wDry: 'No water (dry)', wTap: 'Tap water', wSalt: 'Salty water',
+  short: { nail: 'iron', 'paper-clip': 'steel', 'copper-wire': 'copper', 'aluminium-can': 'aluminium', 'gold-ring': 'gold' },
+  dayL: d => `Day ${d}`, thObj: 'Object', thSee: 'What you see',
+  oStart: 'shiny, no change yet', oNone: 'no rust', oCopper: 'no rust, slightly darker (tarnish)', oLittle: 'a little orange rust', oSome: 'rust spots', oLots: 'lots of flaky rust',
+  s3start: 'Move the slider to go forward, one day at a time.',
+  waiting: 'Rusting is slow. Keep checking every day.',
+  dryMsg: 'In a dry jar nothing rusts. Iron needs <b>water and air</b> to rust.',
+  tapMsg: 'Only the <b>iron nail</b> and the <b>steel paper clip</b> (steel is mostly iron) rusted. Copper, aluminium and gold do not rust: <b>only iron rusts</b>.',
+  saltMsg: 'In salty water the iron rusted much <b>faster</b>. That is why cars and bridges near the sea need extra protection.'
+}

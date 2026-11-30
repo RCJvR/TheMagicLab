@@ -1,0 +1,55 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  restart: 'Start again',
+  // Sim 1
+  s1tag: 'Explore 1 · Mixing and setting', s1title: 'Concrete Mixer',
+  s1how: 'Choose how much of each material to put in the wheelbarrow. Then mix it, let it set for a week and test it.',
+  s1predict: '<strong>Predict first:</strong> What will happen if you add lots of extra water to make mixing easier? <strong>Then test it:</strong> try it, then try the builder’s mix 1 : 2 : 3.',
+  s1aria: 'A wheelbarrow of concrete mix, then the set concrete being tested',
+  ing: { cement: 'Cement', sand: 'Sand', gravel: 'Gravel', water: 'Water' }, unit: 'Cement, sand and gravel in spades; water in buckets.',
+  mixSet: 'Mix and let it set',
+  ratio: (c, s, g, w) => `cement ${c} : sand ${s} : gravel ${g} · water ${w}`,
+  after7: 'After 7 days',
+  s1start: 'Choose the amounts, then press <b>Mix and let it set</b>.',
+  res: {
+    good: 'Strong concrete! It held a 500 kg load. The cement and water set hard and glued the sand and gravel together into a new material, hard like rock.',
+    noCement: 'It is just a loose pile. Without <b>cement</b> there is nothing to glue the sand and gravel together.',
+    noWater: 'It is still a dry powder. Cement needs <b>water</b> to set.',
+    tooWet: 'Too much water! The concrete set full of tiny holes and cracked under a small load. It is <b>weak</b>.',
+    tooDry: 'Too little water. The mix was crumbly and would not stick together properly, so it cracked.',
+    onlyCement: 'Only cement and water: it set, but it shrank and cracked. Sand and gravel make concrete strong and stop it cracking.',
+    weak: 'Not enough cement for all that sand and gravel. It crumbled under a small load.'
+  },
+  // Sim 2
+  s2tag: 'Explore 2 · Mixing and cooking or cooling', s2title: 'Kitchen Lab',
+  s2how: 'Choose a recipe. Then choose the processes in the right order to make it.',
+  s2predict: '<strong>Predict first:</strong> Does jelly need to be cooked in the oven, or cooled in the fridge? <strong>Then test it:</strong> make the jelly.',
+  s2recipe: 'Recipe', s2ing: 'Ingredients', s2do: 'What do you do next?',
+  rGlue: 'Flour glue', rBread: 'Bread', rJelly: 'Jelly',
+  ingK: { flour: 'flour', water: 'water', '🧂': 'yeast and salt', '🍓': 'jelly powder' },
+  proc: { mix: 'Mix', knead: 'Knead', bake: 'Bake in the oven', cool: 'Cool in the fridge' },
+  stageName: { glue: ['Flour and water', 'Sticky flour glue'], bread: ['Flour, water and yeast', 'Sticky dough', 'Smooth, stretchy dough', 'Fresh bread'], jelly: ['Powder and hot water', 'Sweet red liquid', 'Wobbly jelly'] },
+  s2start: r => `Let’s make <b>${r.toLowerCase()}</b>. What do you do first?`,
+  wrong: { glue: 'Not that. To make glue you only need to <b>mix</b> the flour and water.', bread: 'Not yet. Bread is made in this order: mix, knead, then bake.', jelly: 'Not that. Mix the powder with hot water, then let it cool so that it sets.' },
+  did: {
+    glue: ['Mixed! The dry flour and runny water became a <b>sticky paste</b>. Use it to stick paper.'],
+    bread: ['Mixed into a sticky dough.', 'Kneading makes the dough smooth and stretchy.', 'Baked! The heat turned the soft dough into <b>bread</b>: brown on the outside, spongy inside.'],
+    jelly: ['The powder dissolved in the hot water.', 'Cooled in the fridge, the liquid <b>set</b> into a wobbly solid.']
+  },
+  finished: 'Done! Choose another recipe.',
+  before: 'Before (ingredients)', after: 'After (new material)',
+  props: { glue: ['dry powder; runny liquid', 'sticky, thick paste that dries hard'], bread: ['dry powder; runny liquid', 'soft, spongy solid you cannot turn back into flour'], jelly: ['dry powder; runny liquid', 'wobbly solid that keeps its shape'] },
+  // Sim 3
+  s3tag: 'Explore 3 · Mixing, drying and firing', s3title: 'Brick Maker',
+  s3how: 'Choose whether to mix straw into the clay and how to dry the brick. Make it, then test it with a drop test and a rain test.',
+  s3predict: '<strong>Predict first:</strong> Which brick will survive the rain: a sun-dried one or a kiln-fired one? <strong>Then test it:</strong> make both and test them.',
+  s3aria: 'A clay brick in a mould, then the finished brick being tested',
+  s3straw: 'Mix in straw?', noStraw: 'No straw', withStraw: 'Add straw', s3dry: 'How to dry it', sun: 'Dry in the sun', kiln: 'Fire in a kiln',
+  make: 'Make the brick', drop: 'Drop test', rain: 'Rain test', wetClay: 'Wet clay in a mould',
+  s3start: 'Choose your mix and drying method, then press <b>Make the brick</b>.',
+  brickName: { cracked: 'Sun-dried, no straw', mud: 'Mud brick (straw, sun-dried)', fired: 'Fired brick' }, thBrick: 'Brick',
+  made: { cracked: 'The brick <b>cracked</b> as it dried in the sun. Without straw, nothing held the clay together.', mud: 'A good mud brick! The straw held the clay together while it dried hard in the sun.', fired: 'A fired brick! The kiln baked the clay until it became <b>very hard</b>, like a clay pot.' },
+  dropRes: { cracked: 'It broke into pieces.', mud: 'It survived the drop. Mud bricks are strong enough to build walls.', fired: 'Not even a chip. Fired bricks are very hard.' },
+  rainRes: { cracked: 'It turned back into mud.', mud: 'It got soft and started to wash away. Mud brick walls need a good roof and a coat of plaster to keep the rain off.', fired: 'Still hard. Fired bricks are <b>waterproof</b>, so they can be used outside.' },
+  dropShort: { cracked: 'breaks', mud: 'survives', fired: 'survives' }, rainShort: { cracked: 'turns to mud', mud: 'goes soft', fired: 'stays hard' }
+}

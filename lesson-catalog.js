@@ -4393,6 +4393,36 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Matter & Materials",
+      "lessons": [
+        {
+          "value": "Metals and non-metals",
+          "label": "Metals and non-metals",
+          "ref": "ss:5:matter/metals-non-metals"
+        },
+        {
+          "value": "Uses of metals",
+          "label": "Uses of metals",
+          "ref": "ss:5:matter/uses-of-metals"
+        }
+      ]
+    },
+    {
+      "group": "Grade 5 — Processing",
+      "lessons": [
+        {
+          "value": "Processing materials",
+          "label": "Processing materials",
+          "ref": "ss:5:processing/processing-materials"
+        },
+        {
+          "value": "Processed materials",
+          "label": "Processed materials",
+          "ref": "ss:5:processing/processed-materials"
+        }
+      ]
+    },
+    {
       "group": "Grade 7 — Life & Living",
       "lessons": [
         {

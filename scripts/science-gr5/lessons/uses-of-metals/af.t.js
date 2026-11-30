@@ -1,0 +1,47 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  restart: 'Begin weer', start: 'Begin', pause: 'Wag',
+  obj: { 'paper-clip': 'Skuifspeld', nail: 'Ysterspyker', 'drawing-pin': 'Drukspyker', 'copper-wire': 'Koperdraad', 'aluminium-can': 'Aluminiumblik', 'gold-ring': 'Goue ring', 'plastic-bottle': 'Plastiekbottel', 'wooden-spoon': 'Houtlepel', 'glass-jar': 'Glasfles' },
+  // Sim 1
+  s1tag: 'Verken 1 · Metale gelei hitte', s1title: 'Warm-lepel-wedloop',
+  s1how: 'Drie lepels staan in ’n beker warm water, met ’n klontjie botter bo-op elke handvatsel. Druk Begin en kyk.',
+  s1predict: '<strong>Voorspel eers:</strong> Watter botter sal eerste smelt: op die metaal-, die hout- of die plastieklepel? <strong>Toets dit dan:</strong> begin die wedloop.',
+  s1aria: '’n Metaal-, ’n hout- en ’n plastieklepel in ’n beker warm water, met botter op elke handvatsel', time: 'Tyd',
+  sp: { metal: 'Metaal', wood: 'Hout', plastic: 'Plastiek' },
+  s1start: 'Druk <b>Begin</b> om die wedloop te begin.',
+  at: t => `${t} s:`, melt: n => `Die botter op die <b>${n.toLowerCase()}</b>lepel het gesmelt!`,
+  metalWins: 'Die metaallepel het die hitte die vinnigste teen die handvatsel op gelei, dus het sy botter eerste gesmelt. <b>Metale gelei hitte.</b>',
+  end: '5 minute is verby. Net die metaallepel het tot bo warm geword. Hout en plastiek gelei nie hitte goed nie, dus maak hulle goeie handvatsels vir potte.',
+  // Sim 2
+  s2tag: 'Verken 2 · Magnetiese metale', s2title: 'Magneettoets',
+  s2how: 'Tik op ’n voorwerp om dit naby die magneet te hou. Word dit aangetrek?',
+  s2predict: '<strong>Voorspel eers:</strong> Sal die magneet elke metaalvoorwerp optel? <strong>Toets dit dan:</strong> probeer al die metale.',
+  s2aria: '’n Magneet en die voorwerp wat jy toets', s2pick: 'Toets ’n voorwerp', pickOne: 'Kies ’n voorwerp',
+  s2start: 'Tik op ’n voorwerp om dit met die magneet te toets.',
+  count: (n, m) => `Getoets: ${n} / ${m}`, allDone: k => `Alles getoets! Net ${k} is aangetrek: dié wat yster bevat.`,
+  why: {
+    'paper-clip': 'Klik! Die skuifspeld word <b>aangetrek</b>. Dit is van staal gemaak, wat meestal yster is.',
+    nail: 'Klik! Die ysterspyker word <b>aangetrek</b>. Yster is magneties.',
+    'drawing-pin': 'Klik! Die staalpunt van die drukspyker word <b>aangetrek</b>.',
+    'copper-wire': 'Niks gebeur nie. Koper is ’n metaal, maar dit is <b>nie magneties nie</b>.',
+    'aluminium-can': 'Niks gebeur nie. Aluminium is ’n metaal, maar dit is <b>nie magneties nie</b>.',
+    'gold-ring': 'Niks gebeur nie. Goud is <b>nie magneties nie</b>.',
+    'plastic-bottle': 'Niks gebeur nie. Plastiek is ’n niemetaal. Niemetale word <b>nooit</b> aangetrek nie.',
+    'wooden-spoon': 'Niks gebeur nie. Hout is ’n niemetaal, dus word dit <b>nie aangetrek nie</b>.',
+    'glass-jar': 'Niks gebeur nie. Glas is ’n niemetaal, dus word dit <b>nie aangetrek nie</b>.'
+  },
+  // Sim 3
+  s3tag: 'Verken 3 · Net yster roes', s3title: 'Roesflesse',
+  s3how: 'Vyf metaalvoorwerpe is in flesse. Kies wat in die flesse is, en skuif dan die skuifbalk om dag vir dag vorentoe te gaan.',
+  s3predict: '<strong>Voorspel eers:</strong> Watter voorwerpe sal in water roes? Sal soutwater ’n verskil maak? <strong>Toets dit dan:</strong> gaan na dag 7 met kraanwater, en dan met soutwater.',
+  s3aria: 'Vyf flesse, elkeen met ’n metaalvoorwerp, wat enige roes wys', s3water: 'In die flesse', s3day: 'Dag',
+  wDry: 'Geen water (droog)', wTap: 'Kraanwater', wSalt: 'Soutwater',
+  short: { nail: 'yster', 'paper-clip': 'staal', 'copper-wire': 'koper', 'aluminium-can': 'aluminium', 'gold-ring': 'goud' },
+  dayL: d => `Dag ${d}`, thObj: 'Voorwerp', thSee: 'Wat jy sien',
+  oStart: 'blink, nog geen verandering nie', oNone: 'geen roes nie', oCopper: 'geen roes nie, effens donkerder (aanslag)', oLittle: '’n bietjie oranje roes', oSome: 'roeskolle', oLots: 'baie skilferige roes',
+  s3start: 'Skuif die skuifbalk om vorentoe te gaan, een dag op ’n slag.',
+  waiting: 'Roes gaan stadig. Kyk elke dag weer.',
+  dryMsg: 'In ’n droë fles roes niks nie. Yster het <b>water en lug</b> nodig om te roes.',
+  tapMsg: 'Net die <b>ysterspyker</b> en die <b>staalskuifspeld</b> (staal is meestal yster) het geroes. Koper, aluminium en goud roes nie: <b>net yster roes</b>.',
+  saltMsg: 'In soutwater het die yster baie <b>vinniger</b> geroes. Daarom het motors en brûe naby die see ekstra beskerming nodig.'
+}
