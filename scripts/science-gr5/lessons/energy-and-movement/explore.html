@@ -1,0 +1,45 @@
+    <div class="sim c-green" id="sim-launch">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="el-svg" viewBox="0 0 520 180" role="img" data-ta="s1aria"></svg></div>
+      <div class="lab">
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s1pull"></div><input class="slider" id="el-pull" type="range" min="0" max="15" step="1" value="5" data-ta="s1pull"></div>
+          <div><div class="ctl-l" data-t="s1bands"></div><div class="seg" id="el-bands"><button type="button" data-v="1" aria-pressed="true" data-t="oneBand"></button><button type="button" data-v="2" aria-pressed="false" data-t="twoBands"></button></div></div>
+        </div>
+        <div class="controls">
+          <div class="row"><button class="btn" id="el-go" type="button" data-t="release"></button><button class="btn ghost" id="el-reset" type="button" data-t="restart"></button></div>
+          <div class="diary" id="el-log"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="el-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-twist">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="tw-svg" viewBox="0 0 520 200" role="img" data-ta="s2aria"></svg></div>
+      <div class="lab">
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s2turns"></div><div class="day" id="tw-turns">0</div></div>
+          <div class="row"><button class="btn ghost" id="tw-wind" type="button" data-t="wind10"></button><button class="btn" id="tw-fly" type="button" data-t="fly"></button><button class="btn ghost" id="tw-reset" type="button" data-t="restart"></button></div>
+        </div>
+        <div class="controls"><div class="meters"><span data-t="stored"></span><div class="progress"><i id="tw-stored" style="background:#fbbf24"></i></div><span data-t="moving"></span><div class="progress"><i id="tw-move" style="background:#60a5fa"></i></div></div></div>
+      </div>
+      <div class="s-fb info" id="tw-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-spring">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sp-svg" viewBox="0 0 300 300" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3press"></div><input class="slider" id="sp-press" type="range" min="0" max="5" step="1" value="2" data-ta="s3press"></div>
+          <div><div class="ctl-l" data-t="s3spring"></div><div class="seg" id="sp-kind"><button type="button" data-v="soft" aria-pressed="true" data-t="soft"></button><button type="button" data-v="stiff" aria-pressed="false" data-t="stiff"></button></div></div>
+          <div class="row"><button class="btn" id="sp-go" type="button" data-t="letgo"></button></div>
+          <div class="diary" id="sp-log"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="sp-fb" aria-live="polite"></div>
+    </div>

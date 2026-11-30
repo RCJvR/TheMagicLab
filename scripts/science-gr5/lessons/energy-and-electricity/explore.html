@@ -1,0 +1,38 @@
+    <div class="sim c-green" id="sim-circuit">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="ck-svg" viewBox="0 0 320 260" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s1cells"></div><div class="seg" id="ck-cells"><button type="button" data-v="1" aria-pressed="true" data-t="one"></button><button type="button" data-v="2" aria-pressed="false" data-t="two"></button><button type="button" data-v="0" aria-pressed="false" data-t="flat"></button></div></div>
+          <div class="row"><button class="btn" id="ck-switch" type="button" data-t="flip"></button><button class="btn ghost" id="ck-reset" type="button" data-t="restart"></button></div>
+          <div><span class="tagline" id="ck-tag"></span></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="ck-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-journey">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="pj-svg" viewBox="0 0 520 240" role="img" data-ta="s2aria"></svg></div>
+      <div class="row"><button class="btn ghost" id="pj-back" type="button" data-t="back"></button><button class="btn" id="pj-next" type="button" data-t="next"></button><span class="tagline" id="pj-tag"></span></div>
+      <div class="s-fb info" id="pj-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-safety">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="progress"><i id="sf-prog"></i></div>
+      <div class="lab">
+        <div class="stage" style="padding:22px"><div class="job-card" id="sf-card"></div></div>
+        <div class="controls">
+          <div class="bins two" id="sf-bins">
+            <button class="bin k-green" type="button" data-v="safe" data-t="safeBin"></button>
+            <button class="bin k-pink" type="button" data-v="danger" data-t="dangerBin"></button>
+          </div>
+          <div class="row"><span class="score" id="sf-score"></span><button class="btn ghost" id="sf-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="sf-fb" aria-live="polite"></div>
+    </div>

@@ -29,7 +29,11 @@ window.SS_LESSON_INDEX = {
     "matter/metals-non-metals": "Metals and non-metals",
     "matter/uses-of-metals": "Uses of metals",
     "processing/processing-materials": "Processing materials",
-    "processing/processed-materials": "Processed materials"
+    "processing/processed-materials": "Processed materials",
+    "energy/stored-energy-in-fuels": "Stored energy in fuels",
+    "energy/energy-and-electricity": "Energy and electricity",
+    "energy/energy-and-movement": "Energy and movement",
+    "systems/wheels-and-axles": "Systems for moving things"
   },
   7: {
     "life/biodiversity": "Biodiversity & classification",

@@ -1,0 +1,42 @@
+    <div class="sim c-green" id="sim-count">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="progress"><i id="wc-prog"></i></div>
+      <div class="lab">
+        <div class="stage"><div class="sortcard" id="wc-card"></div></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="wheels"></div><div class="counter"><button type="button" id="wc-w-" aria-label="−">−</button><b id="wc-w">0</b><button type="button" id="wc-w+" aria-label="+">+</button></div></div>
+          <div><div class="ctl-l" data-t="axles"></div><div class="counter"><button type="button" id="wc-a-" aria-label="−">−</button><b id="wc-a">0</b><button type="button" id="wc-a+" aria-label="+">+</button></div></div>
+          <div class="row"><button class="btn" id="wc-check" type="button" data-t="check"></button><button class="btn ghost" id="wc-next" type="button" data-t="next"></button><span class="score" id="wc-score"></span></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="wc-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-drag">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="dr-svg" viewBox="0 0 520 200" role="img" data-ta="s2aria"></svg></div>
+      <div><div class="ctl-l" data-t="s2how2"></div><div class="seg" id="dr-way"><button type="button" data-v="drag" aria-pressed="true" data-t="drag"></button><button type="button" data-v="rollers" aria-pressed="false" data-t="rollers"></button><button type="button" data-v="wheels" aria-pressed="false" data-t="wheelsOpt"></button></div></div>
+      <div class="row"><button class="btn" id="dr-pull" type="button" data-t="pull"></button><button class="btn ghost" id="dr-reset" type="button" data-t="restart"></button></div>
+      <div class="table-wrap"><table class="rtable" id="dr-table"></table></div>
+      <div class="s-fb info" id="dr-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-design">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="vd-svg" viewBox="0 0 520 220" role="img" data-ta="s3aria"></svg></div>
+      <div class="lab">
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3wheel"></div><div class="seg" id="vd-wheel"><button type="button" data-v="caps" aria-pressed="true" data-t="caps"></button><button type="button" data-v="card" aria-pressed="false" data-t="card"></button><button type="button" data-v="square" aria-pressed="false" data-t="square"></button></div></div>
+          <div><div class="ctl-l" data-t="s3hole"></div><div class="seg" id="vd-hole"><button type="button" data-v="centre" aria-pressed="true" data-t="centre"></button><button type="button" data-v="off" aria-pressed="false" data-t="off"></button></div></div>
+        </div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3fix"></div><div class="seg" id="vd-fix"><button type="button" data-v="straw" aria-pressed="true" data-t="straw"></button><button type="button" data-v="tape" aria-pressed="false" data-t="tapeFix"></button></div></div>
+          <div class="row"><button class="btn" id="vd-test" type="button" data-t="test"></button></div>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="rtable" id="vd-table"></table></div>
+      <div class="s-fb info" id="vd-fb" aria-live="polite"></div>
+    </div>

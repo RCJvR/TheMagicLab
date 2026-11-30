@@ -1,0 +1,35 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.', restart: 'Begin weer', check: 'Kyk',
+  // Sim 1
+  s1tag: 'Verken 1 · Wiele en asse', s1title: 'Tel die Wiele en Asse',
+  s1how: 'Hoeveel wiele en hoeveel asse het elke voertuig? Gebruik die knoppies, en druk dan Kyk.',
+  s1predict: '<strong>Voorspel eers:</strong> ’n Motor het vier wiele. Hoeveel asse het dit? <strong>Toets dit dan:</strong> tel en kyk.',
+  wheels: 'Wiele', axles: 'Asse',
+  veh: { bicycle: 'Fiets', car: 'Motor', tractor: 'Trekker', pram: 'Stootwaentjie', motorbike: 'Motorfiets', truck: 'Vragmotor', wheelbarrow: 'Kruiwa', skateboard: 'Skaatsplank' },
+  ask: 'Tel die wiele en die asse.',
+  has: (v, w, a) => `’n ${v} het <b>${w} wiel${w > 1 ? 'e' : ''}</b> op <b>${a} as${a > 1 ? 'se' : ''}</b>.`,
+  extra: { bicycle: 'Elke wiel het sy eie as (en die pedale draai op nog een).', car: 'Een as voor, een agter.', truck: 'Groot vragmotors het meer asse om swaar vragte te dra.', wheelbarrow: 'Een wiel en een as dra maklik ’n swaar vrag.', motorbike: 'Soos ’n fiets het elke wiel sy eie as.' },
+  end: (p, n) => `Jy het ${p} uit ${n} reg gekry!`, endTip: 'Druk <b>Speel weer</b> om weer te probeer.',
+  // Sim 2
+  s2tag: 'Verken 2 · Maklik beweeg', s2title: 'Sleep of Rol?',
+  s2how: '’n Boks stene moet getrek word. Kies hoe om dit te beweeg, druk Trek, en lees die veerbalans.',
+  s2predict: '<strong>Voorspel eers:</strong> Watter een het die kleinste trek nodig: die boks sleep, dit op rollers sit of dit op wiele sit? <strong>Toets dit dan:</strong> probeer al drie.',
+  s2aria: '’n Swaar boks wat met ’n veerbalans getrek word', s2how2: 'Beweeg die boks deur', drag: 'Dit te sleep', rollers: 'Dit op stompe te rol', wheelsOpt: 'Wiele en asse',
+  pull: 'Trek', pullTxt: p => `trek: ${p}`,
+  s2start: 'Kies ’n manier om die boks te beweeg, en druk dan <b>Trek</b>.',
+  thWay: 'Manier', thPull: 'Trek nodig',
+  res: { drag: 'Sleep het ’n <b>groot trek</b> nodig (40). Die hele onderkant van die boks skuur teen die grond: baie <b>wrywing</b>.', rollers: 'Op ronde stompe is ’n baie kleiner trek nodig (12). Maar die stompe rol agter uit, en jy moet hulle aanhou na voor skuif!', wheels: 'Met wiele en asse is die <b>kleinste trek</b> nodig (6), en die wiele bly by die vrag. Daarom gebruik voertuie hulle.' },
+  // Sim 3
+  s3tag: 'Verken 3 · Ontwerp en maak', s3title: 'Voertuiglab',
+  s3how: 'Ontwerp ’n klein voertuig: kies die wiele, waar die asgat kom en hoe die as vasgemaak word. Toets dit op die helling.',
+  s3predict: '<strong>Voorspel eers:</strong> Wat gebeur as die as styf aan die boks vasgeplak word? <strong>Toets dit dan:</strong> vergelyk kleeflint met strooitjielaers.',
+  s3aria: '’n Klein modelvoertuig wat teen ’n helling af op ’n gemete vloer rol',
+  s3wheel: 'Wiele', caps: 'Botteldoppies', card: 'Kartonsirkels', square: 'Vierkantige karton',
+  s3hole: 'Asgat', centre: 'In die middel', off: 'Uit die middel',
+  s3fix: 'As vasgemaak met', straw: 'Strooitjielaers', tapeFix: 'Kleeflint (styf)',
+  test: 'Toets op die helling', thDist: 'Afstand',
+  s3start: 'Kies jou ontwerp, en druk dan <b>Toets op die helling</b>.',
+  rolled: cm => `Dit het <b>${cm} cm</b> ver gegaan.`,
+  why: { square: 'Vierkantige wiele rol nie: die hoeke grawe in. Wiele moet <b>rond</b> wees.', tape: 'Die kleeflint hou die as so styf vas dat dit nie kan draai nie. Strooitjielaers laat die as <b>vry draai</b>.', off: 'Met die gat uit die middel wip die voertuig op en af en mors energie. Die as moet deur die <b>middel</b> gaan.', good: w => `Ronde wiele, asse in die middel en strooitjielaers: ’n wonderlike ontwerp! ${w === 'card' ? 'Groter wiele rol ’n bietjie makliker oor hobbels.' : 'Probeer groot kartonsirkels en vergelyk.'}` }
+}

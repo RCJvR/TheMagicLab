@@ -1,0 +1,35 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.', restart: 'Start again', check: 'Check',
+  // Sim 1
+  s1tag: 'Explore 1 · Wheels and axles', s1title: 'Count the Wheels and Axles',
+  s1how: 'How many wheels and how many axles does each vehicle have? Use the buttons, then press Check.',
+  s1predict: '<strong>Predict first:</strong> A car has four wheels. How many axles does it have? <strong>Then test it:</strong> count and check.',
+  wheels: 'Wheels', axles: 'Axles',
+  veh: { bicycle: 'Bicycle', car: 'Car', tractor: 'Tractor', pram: 'Pram', motorbike: 'Motorbike', truck: 'Truck', wheelbarrow: 'Wheelbarrow', skateboard: 'Skateboard' },
+  ask: 'Count the wheels and the axles.',
+  has: (v, w, a) => `A ${v.toLowerCase()} has <b>${w} wheel${w > 1 ? 's' : ''}</b> on <b>${a} axle${a > 1 ? 's' : ''}</b>.`,
+  extra: { bicycle: 'Each wheel has its own axle (and the pedals turn on another one).', car: 'One axle at the front, one at the back.', truck: 'Big trucks have more axles to carry heavy loads.', wheelbarrow: 'One wheel and one axle carry a heavy load easily.', motorbike: 'Like a bicycle, each wheel has its own axle.' },
+  end: (p, n) => `You got ${p} out of ${n} right!`, endTip: 'Press <b>Play again</b> to try again.',
+  // Sim 2
+  s2tag: 'Explore 2 · Moving easily', s2title: 'Drag or Roll?',
+  s2how: 'A box of bricks must be pulled along. Choose how to move it, press Pull, and read the spring balance.',
+  s2predict: '<strong>Predict first:</strong> Which needs the smallest pull: dragging the box, putting it on rollers or putting it on wheels? <strong>Then test it:</strong> try all three.',
+  s2aria: 'A heavy box being pulled with a spring balance', s2how2: 'Move the box by', drag: 'Dragging it', rollers: 'Rolling it on logs', wheelsOpt: 'Wheels and axles',
+  pull: 'Pull', pullTxt: p => `pull: ${p}`,
+  s2start: 'Choose a way to move the box, then press <b>Pull</b>.',
+  thWay: 'Way', thPull: 'Pull needed',
+  res: { drag: 'Dragging needs a <b>big pull</b> (40). The whole bottom of the box rubs on the ground: lots of <b>friction</b>.', rollers: 'On round logs it needs a much smaller pull (12). But the logs roll out the back, and you must keep moving them to the front!', wheels: 'With wheels and axles it needs the <b>smallest pull</b> (6), and the wheels stay with the load. That is why vehicles use them.' },
+  // Sim 3
+  s3tag: 'Explore 3 · Design and make', s3title: 'Vehicle Lab',
+  s3how: 'Design a small vehicle: choose the wheels, where the axle hole goes and how the axle is fixed. Test it on the ramp.',
+  s3predict: '<strong>Predict first:</strong> What happens if the axle is taped tightly to the box? <strong>Then test it:</strong> compare tape with straw bearings.',
+  s3aria: 'A small model vehicle rolling down a ramp onto a measured floor',
+  s3wheel: 'Wheels', caps: 'Bottle tops', card: 'Cardboard circles', square: 'Square card',
+  s3hole: 'Axle hole', centre: 'In the centre', off: 'Off-centre',
+  s3fix: 'Axle fixed with', straw: 'Straw bearings', tapeFix: 'Tape (tight)',
+  test: 'Test on the ramp', thDist: 'Distance',
+  s3start: 'Choose your design, then press <b>Test on the ramp</b>.',
+  rolled: cm => `It travelled <b>${cm} cm</b>.`,
+  why: { square: 'Square wheels do not roll: the corners dig in. Wheels must be <b>round</b>.', tape: 'The tape holds the axle so tightly that it cannot turn. Straw bearings let the axle <b>turn freely</b>.', off: 'With the hole off-centre the vehicle bumps up and down and wastes energy. The axle must go through the <b>centre</b>.', good: w => `Round wheels, centred axles and straw bearings: a great design! ${w === 'card' ? 'Bigger wheels roll over bumps a little more easily.' : 'Try big cardboard circles and compare.'}` }
+}

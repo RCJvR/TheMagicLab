@@ -1,0 +1,49 @@
+    <div class="sim c-green" id="sim-fuel">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="pick" id="fl-pick"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="fl-svg" viewBox="0 0 300 220" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s1input"></div><div class="seg" id="fl-in">
+            <button type="button" data-v="1" aria-pressed="false" data-t="in1"></button>
+            <button type="button" data-v="2" aria-pressed="false" data-t="in2"></button>
+            <button type="button" data-v="3" aria-pressed="false" data-t="in3"></button></div></div>
+          <div class="meters"><span data-t="mHeat"></span><div class="progress"><i id="fl-heat" style="background:#f97316"></i></div><span data-t="mLight"></span><div class="progress"><i id="fl-light" style="background:#fde047"></i></div><span data-t="mTime"></span><div class="progress"><i id="fl-time" style="background:#60a5fa"></i></div></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="fl-fb" aria-live="polite"></div>
+      <div class="table-wrap"><table class="rtable" id="fl-table"></table></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-jar">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="cj-svg" viewBox="0 0 300 240" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s2size"></div><div class="seg" id="cj-size">
+            <button type="button" data-v="0" aria-pressed="false" data-t="small"></button>
+            <button type="button" data-v="1" aria-pressed="true" data-t="medium"></button>
+            <button type="button" data-v="2" aria-pressed="false" data-t="large"></button></div></div>
+          <div class="row readouts"><div><div class="ctl-l" data-t="burnTime"></div><div class="day" id="cj-time">0 s</div></div></div>
+          <div class="row"><button class="btn" id="cj-go" type="button" data-t="cover"></button><button class="btn ghost" id="cj-reset" type="button" data-t="restart"></button></div>
+          <div class="diary" id="cj-log"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="cj-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-safe">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="progress"><i id="fs-prog"></i></div>
+      <div class="lab">
+        <div class="stage" style="padding:22px"><div class="job-card" id="fs-card"></div></div>
+        <div class="controls">
+          <div class="opts" id="fs-opts"></div>
+          <div class="row"><span class="score" id="fs-score"></span><button class="btn ghost" id="fs-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="fs-fb" aria-live="polite"></div>
+    </div>

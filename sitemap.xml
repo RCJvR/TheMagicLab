@@ -2788,4 +2788,52 @@
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/processing/processing-materials.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/processing/processing-materials.html"/>
   </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-electricity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/energy/energy-and-movement.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/energy/stored-energy-in-fuels.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.html"/>
+  </url>
 </urlset>

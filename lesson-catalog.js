@@ -4423,6 +4423,36 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Energy & Change",
+      "lessons": [
+        {
+          "value": "Stored energy in fuels",
+          "label": "Stored energy in fuels",
+          "ref": "ss:5:energy/stored-energy-in-fuels"
+        },
+        {
+          "value": "Energy and electricity",
+          "label": "Energy and electricity",
+          "ref": "ss:5:energy/energy-and-electricity"
+        },
+        {
+          "value": "Energy and movement",
+          "label": "Energy and movement",
+          "ref": "ss:5:energy/energy-and-movement"
+        }
+      ]
+    },
+    {
+      "group": "Grade 5 — Systems & Control",
+      "lessons": [
+        {
+          "value": "Systems for moving things",
+          "label": "Systems for moving things",
+          "ref": "ss:5:systems/wheels-and-axles"
+        }
+      ]
+    },
+    {
       "group": "Grade 7 — Life & Living",
       "lessons": [
         {
