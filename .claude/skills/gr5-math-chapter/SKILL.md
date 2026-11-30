@@ -47,9 +47,9 @@ This file lists only what is different for Grade 5.
 | 11 | Financial Mathematics / Finansiële Wiskunde (added at the user's request to match Grade 4; whole rand and cents) — **built** | — |
 | 12 | 3-D Objects and Views / 3D-voorwerpe en Aansigte — **built** | T2–T3 |
 | 13 | Symmetry, Transformations and Position / Simmetrie, Transformasies en Posisie — **built** | T2–T4 |
-| 14 | Numeric and Geometric Patterns / Getal- en Meetkundige Patrone | T1–T4 |
-| 15 | Perimeter, Area and Volume / Omtrek, Oppervlakte en Volume | T4 |
-| 16 | Data Handling and Probability / Datahantering en Waarskynlikheid | T1, T3–T4 |
+| 14 | Numeric and Geometric Patterns / Getal- en Meetkundige Patrone — **built** | T1–T4 |
+| 15 | Perimeter, Area and Volume / Omtrek, Oppervlakte en Volume — **built** | T4 |
+| 16 | Data Handling and Probability / Datahantering en Waarskynlikheid — **built** | T1, T3–T4 |
 
 ## Lessons learned on Chapter 1
 
@@ -81,3 +81,7 @@ This file lists only what is different for Grade 5.
   cube (no hard-coded list of the 11 nets). Ch 13: `S.shapeFig(pts, lines)` and `S.mapFig(cols, rows, marks)`; the 1301 sim
   computes symmetry by reflecting the vertices, so any new shape just needs its points.
 - The page shows a "Welcome to Math Magician" pop-up a moment after load in `_test.html`; dismiss it ("Got it") before screenshots.
+- All 16 chapters were built by 2026-11-30 (66 topics). Changes now are fixes: edit the gen/sims source, regenerate, re-run
+  the build scripts, and keep `data-total` on the hub card (math-magician/index.html) equal to the topic count.
+- Cube-stack drawings must keep every back stack at least as tall as the one in front of it, or a stack is hidden (Ch 15).
+- Tables with 6+ columns overflow at 375 px with 58–64 px inputs; use about 50 px inputs and 3 px cell padding (Ch 14).

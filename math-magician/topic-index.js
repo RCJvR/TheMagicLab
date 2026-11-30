@@ -125,7 +125,11 @@ window.MM_TOPIC_INDEX = {
     1501: ["Perimeter",15],
     1502: ["Area",15],
     1503: ["Volume",15],
-    1504: ["Which measure?",15]
+    1504: ["Which measure?",15],
+    1601: ["Tallies and the mode",16],
+    1602: ["Pictographs and bar graphs",16],
+    1603: ["Pie charts",16],
+    1604: ["Probability",16]
   },
   8: {
     101: ["The four operations",1],

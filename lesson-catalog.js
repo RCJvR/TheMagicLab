@@ -2069,6 +2069,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 16 — Data Handling and Probability",
+      "lessons": [
+        {
+          "value": "Tallies and the mode",
+          "label": "Tallies and the mode",
+          "ref": "mm:5:1601"
+        },
+        {
+          "value": "Pictographs and bar graphs",
+          "label": "Pictographs and bar graphs",
+          "ref": "mm:5:1602"
+        },
+        {
+          "value": "Pie charts",
+          "label": "Pie charts",
+          "ref": "mm:5:1603"
+        },
+        {
+          "value": "Probability",
+          "label": "Probability",
+          "ref": "mm:5:1604"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
