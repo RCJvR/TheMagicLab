@@ -109,7 +109,11 @@ window.MM_TOPIC_INDEX = {
     1101: ["Rand and cents",11],
     1102: ["Profit and loss",11],
     1103: ["Budgets and saving",11],
-    1104: ["Best buys",11]
+    1104: ["Best buys",11],
+    1201: ["3-D objects",12],
+    1202: ["Faces of objects",12],
+    1203: ["Nets",12],
+    1204: ["Views",12]
   },
   8: {
     101: ["The four operations",1],

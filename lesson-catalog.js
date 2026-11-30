@@ -1969,6 +1969,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 12 — 3-D Objects and Views",
+      "lessons": [
+        {
+          "value": "3-D objects",
+          "label": "3-D objects",
+          "ref": "mm:5:1201"
+        },
+        {
+          "value": "Faces of objects",
+          "label": "Faces of objects",
+          "ref": "mm:5:1202"
+        },
+        {
+          "value": "Nets",
+          "label": "Nets",
+          "ref": "mm:5:1203"
+        },
+        {
+          "value": "Views",
+          "label": "Views",
+          "ref": "mm:5:1204"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
