@@ -2019,6 +2019,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 14 — Numeric and Geometric Patterns",
+      "lessons": [
+        {
+          "value": "Number sequences",
+          "label": "Number sequences",
+          "ref": "mm:5:1401"
+        },
+        {
+          "value": "Flow diagrams",
+          "label": "Flow diagrams",
+          "ref": "mm:5:1402"
+        },
+        {
+          "value": "Geometric patterns",
+          "label": "Geometric patterns",
+          "ref": "mm:5:1403"
+        },
+        {
+          "value": "Describing rules",
+          "label": "Describing rules",
+          "ref": "mm:5:1404"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

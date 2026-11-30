@@ -117,7 +117,11 @@ window.MM_TOPIC_INDEX = {
     1301: ["Lines of symmetry",13],
     1302: ["Slide, flip and turn",13],
     1303: ["Patterns and tessellations",13],
-    1304: ["Grids and directions",13]
+    1304: ["Grids and directions",13],
+    1401: ["Number sequences",14],
+    1402: ["Flow diagrams",14],
+    1403: ["Geometric patterns",14],
+    1404: ["Describing rules",14]
   },
   8: {
     101: ["The four operations",1],
