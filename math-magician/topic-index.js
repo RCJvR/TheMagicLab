@@ -93,7 +93,11 @@ window.MM_TOPIC_INDEX = {
     701: ["Length",7],
     702: ["Mass",7],
     703: ["Capacity",7],
-    704: ["Temperature",7]
+    704: ["Temperature",7],
+    801: ["Naming fractions",8],
+    802: ["Counting in fractions",8],
+    803: ["Compare and order",8],
+    804: ["Fractions of amounts",8]
   },
   8: {
     101: ["The four operations",1],

@@ -1869,6 +1869,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 8 — Common Fractions",
+      "lessons": [
+        {
+          "value": "Naming fractions",
+          "label": "Naming fractions",
+          "ref": "mm:5:801"
+        },
+        {
+          "value": "Counting in fractions",
+          "label": "Counting in fractions",
+          "ref": "mm:5:802"
+        },
+        {
+          "value": "Compare and order",
+          "label": "Compare and order",
+          "ref": "mm:5:803"
+        },
+        {
+          "value": "Fractions of amounts",
+          "label": "Fractions of amounts",
+          "ref": "mm:5:804"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
