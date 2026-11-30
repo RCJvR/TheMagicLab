@@ -85,7 +85,11 @@ window.MM_TOPIC_INDEX = {
     501: ["Telling the time",5],
     502: ["Calendars",5],
     503: ["How long?",5],
-    504: ["Units of time",5]
+    504: ["Units of time",5],
+    601: ["Naming 2-D shapes",6],
+    602: ["Squares and rectangles",6],
+    603: ["Angles",6],
+    604: ["Shapes on grid paper",6]
   },
   8: {
     101: ["The four operations",1],

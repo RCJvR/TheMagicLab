@@ -1819,6 +1819,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 6 — 2-D Shapes and Angles",
+      "lessons": [
+        {
+          "value": "Naming 2-D shapes",
+          "label": "Naming 2-D shapes",
+          "ref": "mm:5:601"
+        },
+        {
+          "value": "Squares and rectangles",
+          "label": "Squares and rectangles",
+          "ref": "mm:5:602"
+        },
+        {
+          "value": "Angles",
+          "label": "Angles",
+          "ref": "mm:5:603"
+        },
+        {
+          "value": "Shapes on grid paper",
+          "label": "Shapes on grid paper",
+          "ref": "mm:5:604"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
