@@ -101,7 +101,11 @@ window.MM_TOPIC_INDEX = {
     901: ["Adding fractions",9],
     902: ["Subtracting fractions",9],
     903: ["Adding mixed numbers",9],
-    904: ["Subtracting mixed numbers",9]
+    904: ["Subtracting mixed numbers",9],
+    1001: ["Long multiplication",10],
+    1002: ["Clever multiplying",10],
+    1003: ["Dividing by 2-digit numbers",10],
+    1004: ["Division problems",10]
   },
   8: {
     101: ["The four operations",1],

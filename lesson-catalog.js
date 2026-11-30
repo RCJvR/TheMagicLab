@@ -1919,6 +1919,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 10 — Long Multiplication and Division",
+      "lessons": [
+        {
+          "value": "Long multiplication",
+          "label": "Long multiplication",
+          "ref": "mm:5:1001"
+        },
+        {
+          "value": "Clever multiplying",
+          "label": "Clever multiplying",
+          "ref": "mm:5:1002"
+        },
+        {
+          "value": "Dividing by 2-digit numbers",
+          "label": "Dividing by 2-digit numbers",
+          "ref": "mm:5:1003"
+        },
+        {
+          "value": "Division problems",
+          "label": "Division problems",
+          "ref": "mm:5:1004"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
