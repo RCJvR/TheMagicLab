@@ -39,8 +39,8 @@ This file lists only what is different for Grade 5.
 | 3 | Multiplication and Division / Vermenigvuldiging en Deling — **built** | T1 |
 | 4 | Number Sentences / Getallesinne — **built** | T1–T2 |
 | 5 | Time / Tyd — **built** | T1 |
-| 6 | 2-D Shapes and Angles / 2D-vorms en Hoeke | T1–T2 |
-| 7 | Length, Mass, Capacity and Temperature / Lengte, Massa, Inhoudsmaat en Temperatuur | T1–T3 |
+| 6 | 2-D Shapes and Angles / 2D-vorms en Hoeke — **built** | T1–T2 |
+| 7 | Length, Mass, Capacity and Temperature / Lengte, Massa, Inhoudsmaat en Temperatuur — **built** | T1–T3 |
 | 8 | Common Fractions / Gewone Breuke (fractions of wholes and collections, compare, equivalent, mixed numbers) | T2–T4 |
 | 9 | Adding and Subtracting Fractions / Breuke Optel en Aftrek (same denominator, mixed numbers) | T2–T4 |
 | 10 | Long Multiplication and Division / Lang Vermenigvuldiging en Deling (3×2, 3÷2, 4÷2) | T2–T4 |
@@ -62,3 +62,9 @@ This file lists only what is different for Grade 5.
 - `same()` steps with words (e.g. "3 HTh, 7 TTh …") leak English into Afrikaans: write both languages.
 - Typed questions may carry `alt: ['21h15']` (extra accepted answers, passed to the page as altAnswers). Times type as 15:40 and only match exactly, so give an alt.
 - A sim can draw something heavier/lighter (seesaw, bars): check the direction in a screenshot, not just the numbers.
+- A sim is serialised with `fn.toString()`, so it cannot call another export. Pass a shared helper in through `L`
+  (e.g. `L.geo = S.geo` in Ch 6), since functions at the top level of `L` survive.
+- Don't name a local the same as a `data-k` element you still use (Ch 7's `pan` helper shadowed the pan label).
+- A balance/seesaw needs a minimum visible tilt (Ch 7 uses 3°), or a 50 g difference looks level.
+- `MLLang.setLang()` only takes effect after a reload when testing in `_test.html`.
+- Ch 6 has `S.poly(pts, {ra, u})` and `S.angle(deg, rot)` figure helpers; Ch 7 has `S.thermo(t)` and `S.jug(ml, max)`.

@@ -1844,6 +1844,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 7 — Length, Mass, Capacity and Temperature",
+      "lessons": [
+        {
+          "value": "Length",
+          "label": "Length",
+          "ref": "mm:5:701"
+        },
+        {
+          "value": "Mass",
+          "label": "Mass",
+          "ref": "mm:5:702"
+        },
+        {
+          "value": "Capacity",
+          "label": "Capacity",
+          "ref": "mm:5:703"
+        },
+        {
+          "value": "Temperature",
+          "label": "Temperature",
+          "ref": "mm:5:704"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

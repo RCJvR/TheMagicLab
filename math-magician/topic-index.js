@@ -89,7 +89,11 @@ window.MM_TOPIC_INDEX = {
     601: ["Naming 2-D shapes",6],
     602: ["Squares and rectangles",6],
     603: ["Angles",6],
-    604: ["Shapes on grid paper",6]
+    604: ["Shapes on grid paper",6],
+    701: ["Length",7],
+    702: ["Mass",7],
+    703: ["Capacity",7],
+    704: ["Temperature",7]
   },
   8: {
     101: ["The four operations",1],
