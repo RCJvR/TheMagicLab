@@ -1,0 +1,4 @@
+{ "dir": "life", "slug": "animal-skeletons", "num": 2, "term": 1, "bodyClass": "third-pink",
+  "strand": { "en": "Life &amp; Living", "af": "Lewe en Lewende Dinge" },
+  "head": ["/assets/explore/vertebrate-skeletons.js"],
+  "css": "    .skel svg{width:100%;max-width:420px;max-height:380px;display:block;margin:0 auto}\n    .skel [data-part]{cursor:pointer}\n    .skel [data-part] *{pointer-events:visiblePainted}\n    .skel-note{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}\n    .seg.animals button{display:inline-flex;align-items:center;gap:6px}\n    .seg.animals .ml-stk{width:28px;height:28px}\n    .joblist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}\n    .job{font-family:var(--fm);font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c-soft)}\n" }

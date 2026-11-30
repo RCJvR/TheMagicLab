@@ -1,0 +1,43 @@
+    <div class="sim c-green" id="sim-sort">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="progress"><i id="fs-prog"></i></div>
+      <div class="lab">
+        <div class="stage"><div class="sortcard" id="fs-card"></div></div>
+        <div class="controls">
+          <div class="bins two" id="fs-bins">
+            <button class="bin k-green" type="button" data-v="frame" data-t="frameBin"></button>
+            <button class="bin k-yellow" type="button" data-v="shell" data-t="shellBin"></button>
+          </div>
+          <div class="row"><span class="score" id="fs-score"></span><button class="btn ghost" id="fs-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="fs-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-shell">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sh-svg" viewBox="0 0 320 240" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s2shape"></div><div class="seg" id="sh-shape">
+            <button type="button" data-v="flat" aria-pressed="true" data-t="flat"></button>
+            <button type="button" data-v="arch" aria-pressed="false" data-t="arch"></button>
+            <button type="button" data-v="dome" aria-pressed="false" data-t="dome"></button></div></div>
+          <div><div class="ctl-l" data-t="s2load"></div><div class="day" id="sh-count">0</div></div>
+          <div class="row"><button class="btn" id="sh-add1" type="button" data-t="add1"></button><button class="btn" id="sh-add5" type="button" data-t="add5"></button><button class="btn ghost" id="sh-reset" type="button" data-t="reset"></button></div>
+          <div class="diary" id="sh-log"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="sh-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-make">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="steps" id="mk-steps"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="mk-svg" viewBox="0 0 400 230" role="img" data-ta="s3aria"></svg></div>
+      <div id="mk-panel"></div>
+      <div class="s-fb info" id="mk-fb" aria-live="polite"></div>
+    </div>

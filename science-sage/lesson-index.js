@@ -20,6 +20,13 @@ window.SS_LESSON_INDEX = {
     "earth/the-moon": "The Moon",
     "earth/rocket-systems": "Rocket Systems"
   },
+  5: {
+    "life/plants-animals-on-earth": "Plants and animals on Earth",
+    "life/animal-skeletons": "Animal skeletons",
+    "structures/skeletons-as-structures": "Skeletons as structures",
+    "life/food-chains": "Food chains",
+    "life/life-cycles": "Life cycles"
+  },
   7: {
     "life/biodiversity": "Biodiversity & classification",
     "matter/separating-mixtures": "Separating mixtures",

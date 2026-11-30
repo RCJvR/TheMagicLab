@@ -1,0 +1,43 @@
+    <div class="sim c-green" id="sim-plant">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="pf-svg" viewBox="0 0 300 280" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s1give"></div><div class="needs" id="pf-needs">
+            <button type="button" data-v="sun" aria-pressed="true"><i data-lucide="sun"></i><span data-t="nSun"></span></button>
+            <button type="button" data-v="water" aria-pressed="true"><i data-lucide="droplets"></i><span data-t="nWater"></span></button>
+            <button type="button" data-v="air" aria-pressed="true"><i data-lucide="wind"></i><span data-t="nAir"></span></button></div></div>
+          <div class="row readouts"><div><div class="ctl-l" data-t="dayL"></div><div class="day" id="pf-day">0</div></div><div><div class="ctl-l" data-t="leavesL"></div><div class="day" id="pf-leaves">2</div></div></div>
+          <div class="row"><button class="btn" id="pf-next" type="button" data-t="nextDay"></button><button class="btn ghost" id="pf-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="pf-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-diet">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="progress"><i id="wd-prog"></i></div>
+      <div class="lab">
+        <div class="stage"><div class="sortcard" id="wd-card"></div></div>
+        <div class="controls">
+          <div class="bins" id="wd-bins">
+            <button class="bin k-green" type="button" data-v="h" data-t="herb"></button>
+            <button class="bin k-pink" type="button" data-v="c" data-t="carn"></button>
+            <button class="bin k-yellow" type="button" data-v="o" data-t="omni"></button>
+          </div>
+          <div class="row"><span class="score" id="wd-score"></span><button class="btn ghost" id="wd-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="wd-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-chain">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="stage"><div class="chain" id="fc-chain"></div></div>
+      <div><div class="ctl-l" data-t="s3cards"></div><div class="pick cards" id="fc-cards"></div></div>
+      <div class="row"><button class="btn ghost" id="fc-undo" type="button" data-t="undo"></button><button class="btn" id="fc-new" type="button" data-t="newChain"></button><span class="score" id="fc-score"></span></div>
+      <div class="s-fb info" id="fc-fb" aria-live="polite"></div>
+    </div>

@@ -1,0 +1,47 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.', restart: 'Start again',
+  // Sim 1
+  s1tag: 'Explore 1 · Plants make food', s1title: 'Plant Food Factory',
+  s1how: 'A plant needs three things to make its food. Switch each one on or off, then press "Next day" and watch the plant.',
+  s1predict: '<strong>Predict first:</strong> What will happen to the plant if you take away the sunlight? <strong>Then test it:</strong> switch the sun off and go a few days ahead.',
+  s1aria: 'A plant in soil, with the sun, air and water it can use', s1give: 'Give the plant',
+  nSun: 'Sunlight', nWater: 'Water', nAir: 'Air (CO₂)', dayL: 'Day', leavesL: 'Leaves', nextDay: 'Next day',
+  s1start: 'The plant has sunlight, water and air. Press <b>Next day</b> to watch it grow.',
+  toggled: (n, on) => on ? `<b>${n}</b> is back on.` : `You took away the <b>${n.toLowerCase()}</b>. Press <b>Next day</b> to see what happens.`,
+  grow: n => `The plant made food and grew: it now has <b>${n} leaves</b>. Can you see the <b>oxygen</b> it gives off?`,
+  cant: why => `The plant cannot make food! ${why} It starts to wilt and turn yellow.`,
+  missWhy: { sun: 'There is no sunlight to give it energy.', water: 'There is no water in the soil.', air: 'There is no carbon dioxide from the air.' },
+  // Sim 2
+  s2tag: 'Explore 2 · Animals need food', s2title: 'Who Eats What?',
+  s2how: 'Is each animal a herbivore (eats plants), a carnivore (eats animals) or an omnivore (eats both)?',
+  s2predict: '<strong>Predict first:</strong> Is a chicken a herbivore or an omnivore? <strong>Then test it:</strong> sort the animals.',
+  herb: 'Herbivore<small>plants</small>', carn: 'Carnivore<small>animals</small>', omni: 'Omnivore<small>both</small>',
+  ask: 'What does this animal eat?',
+  ani: { zebra: 'Zebra', giraffe: 'Giraffe', springbok: 'Springbok', elephant: 'Elephant', rabbit: 'Rabbit', grasshopper: 'Grasshopper', cow: 'Cow',
+    lion: 'Lion', shark: 'Shark', 'fish-eagle': 'Fish eagle', owl: 'Owl', snake: 'Snake', chameleon: 'Chameleon', crocodile: 'Crocodile',
+    baboon: 'Baboon', chicken: 'Chicken', child: 'You!', mouse: 'Mouse' },
+  eats: {
+    zebra: 'A zebra eats grass: a <b>herbivore</b>.', giraffe: 'A giraffe eats leaves from tall trees: a <b>herbivore</b>.', springbok: 'A springbok eats grass and leaves of bushes: a <b>herbivore</b>.',
+    elephant: 'An elephant eats grass, leaves, bark and fruit: a <b>herbivore</b>.', rabbit: 'A rabbit eats grass and other plants: a <b>herbivore</b>.', grasshopper: 'A grasshopper eats leaves and grass: a <b>herbivore</b>.', cow: 'A cow eats grass: a <b>herbivore</b>.',
+    lion: 'A lion hunts zebras, buffalo and antelope: a <b>carnivore</b>.', shark: 'A shark eats fish and seals: a <b>carnivore</b>.', 'fish-eagle': 'A fish eagle catches fish: a <b>carnivore</b>.',
+    owl: 'An owl hunts mice and other small animals: a <b>carnivore</b>.', snake: 'A snake eats mice, frogs, birds and eggs: a <b>carnivore</b>.', chameleon: 'A chameleon catches insects with its long tongue: a <b>carnivore</b>.', crocodile: 'A crocodile eats fish and animals that come to drink: a <b>carnivore</b>.',
+    baboon: 'A baboon eats fruit, seeds and roots, and also insects and small animals: an <b>omnivore</b>.', chicken: 'A chicken eats seeds and grain, and also worms and insects: an <b>omnivore</b>.',
+    child: 'Most people eat plants (bread, fruit, vegetables) and animal foods (meat, eggs, milk): <b>omnivores</b>.', mouse: 'A mouse eats seeds and grain, and also insects: an <b>omnivore</b>.'
+  },
+  end: (p, n) => `You sorted ${p} out of ${n} correctly!`, endTip: 'Press <b>Play again</b> for new animals.',
+  // Sim 3
+  s3tag: 'Explore 3 · Food chains', s3title: 'Chain Builder',
+  s3how: 'Tap the cards in the right order to build the food chain. Start with the plant!',
+  s3predict: '<strong>Predict first:</strong> What always comes first in a food chain? <strong>Then test it:</strong> build three different chains.',
+  s3cards: 'Living things in this chain', undo: 'Undo', newChain: 'New chain',
+  org: { grass: 'Grass', grasshopper: 'Grasshopper', frog: 'Frog', snake: 'Snake', zebra: 'Zebra', lion: 'Lion', mealie: 'Mealie plant', mouse: 'Mouse', owl: 'Owl', tree: 'Tree leaves', caterpillar: 'Caterpillar', sparrow: 'Sparrow', 'thorn-tree': 'Thorn tree', giraffe: 'Giraffe', rabbit: 'Rabbit' },
+  producer: 'producer', consumer: 'consumer',
+  s3start: n => `This chain has <b>${n}</b> living things. Which one comes first?`,
+  startPlant: 'A food chain always <b>starts with a plant</b>, because plants make their own food.',
+  wrongNext: (a, b) => `The ${b.toLowerCase()} does not eat the ${a.toLowerCase()}. Which animal eats the ${a.toLowerCase()}?`,
+  firstOk: n => `Yes! The <b>${n.toLowerCase()}</b> is the plant. It makes food using sunlight. What eats it?`,
+  eatsOk: (a, b) => `Yes: the ${a.toLowerCase()} <b>is eaten by</b> the ${b.toLowerCase()}.`,
+  done: (c, p, last) => `Chain complete: <b>${c}</b>. The energy from the sun flows from the ${p} all the way to the ${last}. Press <b>New chain</b>!`,
+  undone: 'Took the last card off.', solved: n => `Chains built: ${n}`
+}

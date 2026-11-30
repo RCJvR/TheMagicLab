@@ -4358,6 +4358,41 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Life & Living",
+      "lessons": [
+        {
+          "value": "Plants and animals on Earth",
+          "label": "Plants and animals on Earth",
+          "ref": "ss:5:life/plants-animals-on-earth"
+        },
+        {
+          "value": "Animal skeletons",
+          "label": "Animal skeletons",
+          "ref": "ss:5:life/animal-skeletons"
+        },
+        {
+          "value": "Food chains",
+          "label": "Food chains",
+          "ref": "ss:5:life/food-chains"
+        },
+        {
+          "value": "Life cycles",
+          "label": "Life cycles",
+          "ref": "ss:5:life/life-cycles"
+        }
+      ]
+    },
+    {
+      "group": "Grade 5 — Structures",
+      "lessons": [
+        {
+          "value": "Skeletons as structures",
+          "label": "Skeletons as structures",
+          "ref": "ss:5:structures/skeletons-as-structures"
+        }
+      ]
+    },
+    {
       "group": "Grade 7 — Life & Living",
       "lessons": [
         {

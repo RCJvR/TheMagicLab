@@ -1,0 +1,66 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  parts: { skull: 'Skedel', backbone: 'Ruggraat', ribs: 'Ribbes', girdles: 'Skouer- en heupgordel', limbs: 'Ledemate' },
+  jobs: { support: 'ondersteuning', protect: 'beskerming', move: 'beweging' },
+  frontNote: 'Vooraansig: die liggaam se regterkant is aan jou linkerkant.', sideNote: 'Syaansig, kop aan die regterkant.', topNote: 'Van bo gesien, kop bo.',
+  // Sim 1
+  s1tag: 'Verken 1 · ’n Raamwerk van bene', s1title: 'Skeletverkenner',
+  s1how: 'Tik op ’n deel van die menslike skelet, of kies dit hieronder. Vind uit wat elke deel doen.',
+  s1predict: '<strong>Voorspel eers:</strong> Watter bene beskerm jou hart? <strong>Toets dit dan:</strong> tik op elke deel en vind uit.',
+  s1aria: '’n Menslike skelet, vooraansig', s1pick: 'Kies ’n deel',
+  s1start: 'Kies ’n deel van die skelet om uit te vind wat dit doen.',
+  seen: (k, n) => `Dele verken: ${k} / ${n}`, allSeen: 'Jy het die hele skelet verken!',
+  human: {
+    skull: { text: '’n Harde kis van been om die <b>brein</b>. Dit beskerm die brein teen stampe. Jou kakebeen is die enigste deel van die skedel wat beweeg.', jobs: ['protect'] },
+    backbone: { text: '’n Kolom van 33 klein beentjies wat <b>werwels</b> genoem word. Dit hou jou liggaam regop en beskerm die <b>rugmurg</b>, die senuwee wat langs jou rug af loop.', jobs: ['support', 'protect'] },
+    ribs: { text: '12 pare geboë bene wat ’n hok om die <b>hart en longe</b> vorm en hulle beskerm.', jobs: ['protect'] },
+    girdles: { text: 'Die <b>skouergordel</b> (sleutelbene en skouerblaaie) en die <b>heupgordel</b> (heupbene) verbind jou arms en bene met jou liggaam.', jobs: ['support', 'move'] },
+    limbs: { text: 'Jou <b>arms en bene</b>. Hulle het lang bene met gewrigte by die skouer, elmboog, pols, heup, knie en enkel, sodat jy kan loop, hardloop, gooi en skryf.', jobs: ['move', 'support'] }
+  },
+  // Sim 2
+  s2tag: 'Verken 2 · Verskillende skelette', s2title: 'Skelette in ’n Ry',
+  s2how: 'Kies ’n gewerwelde, en kies dan ’n deel van die skelet om dit te vind. Het elke dier elke deel?',
+  s2predict: '<strong>Voorspel eers:</strong> Het ’n slang ribbes? En ’n padda? <strong>Toets dit dan:</strong> kyk na albei skelette.',
+  s2aria: 'Die skelet van die dier wat jy gekies het', s2animal: 'Kies ’n dier', s2part: 'Vind hierdie deel',
+  ani: { fish: 'Vis', frog: 'Padda', snake: 'Slang', bird: 'Voël', dog: 'Hond', human: 'Mens' },
+  s2start: 'Kies ’n deel van die skelet om dit te laat oplig.',
+  hasIt: (a, p) => `Gevind: die ${a.toLowerCase()} se <b>${p.toLowerCase()}</b>, in geel gewys.`,
+  noIt: (a, p) => `Die <b>${a.toLowerCase()}</b> het geen ${p.toLowerCase()} nie!`,
+  special: {
+    'fish.limbs': '’n Vis het <b>vinne in plaas van bene</b>. Die vinne is uitgelig: dit gebruik hulle om te stuur en balans te hou.',
+    'fish.girdles': '’n Vis het <b>geen skouer- of heupgordel</b> soos ons nie, want dit het vinne, nie arms en bene nie.',
+    'snake.limbs': '’n Slang het <b>glad nie ledemate nie</b>. Dit beweeg deur sy lang ruggraat te buig.',
+    'snake.girdles': '’n Slang het <b>geen gordels nie</b>, want dit het geen ledemate om aan sy liggaam te verbind nie.',
+    'snake.ribs': '’n Slang het <b>honderde ribbes</b>, amper oor sy hele liggaam. Hulle is uitgelig.',
+    'snake.backbone': '’n Slang se ruggraat het <b>honderde werwels</b>, sodat dit in krommes kan buig.',
+    'frog.ribs': '’n Padda het <b>geen ribbes nie!</b> Sy ruggraat is kort en eindig in ’n lang staaf wat die urostyl genoem word.',
+    'frog.limbs': '’n Padda se <b>agterbene is baie lank en sterk</b> om te spring. Die voorpote is kort.',
+    'bird.limbs': '’n Voël se voorste ledemate is sy <b>vlerke</b>. Sy agterste ledemate is sy pote.',
+    'bird.backbone': '’n Voël het ’n <b>lang, buigsame nek</b>, maar die ruggraat van sy lyf is styf en saamgegroei om te vlieg.',
+    'human.backbone': 'Jou ruggraat het <b>33 werwels</b> en hou jou liggaam regop.'
+  },
+  howMoves: a => `Hoe beweeg die ${a.toLowerCase()}?`,
+  moves: {
+    fish: 'Dit swem deur sy ruggraat en stert van kant tot kant te buig. Sy vinne stuur dit.',
+    frog: 'Dit spring met sy lang, sterk agterbene, en swem deur hulle te skop.',
+    snake: 'Dit seil deur sy lang ruggraat in krommes te buig en teen die grond te druk.',
+    bird: 'Dit vlieg deur sy vlerke te klap, en loop of hop op twee pote.',
+    dog: 'Dit loop en hardloop op vier bene.',
+    human: 'Jy loop en hardloop regop op twee bene, en gebruik jou arms en hande om dinge vas te hou.'
+  },
+  // Sim 3
+  s3tag: 'Verken 3 · Spiere en gewrigte', s3title: 'Spiere en Gewrigte',
+  s3how: 'Gebruik die skuifbalk om die elmboog te buig. Sit dan die elmboog in ’n gipsverband, of skakel die spiere af. Wat gebeur?',
+  s3predict: '<strong>Voorspel eers:</strong> Kan jy jou arm buig as die elmbooggewrig in ’n gipsverband is? <strong>Toets dit dan:</strong> kies die gipsverband en probeer die skuifbalk.',
+  s3aria: '’n Arm van die kant gesien, met die bene, die elmbooggewrig en twee spiere',
+  s3bend: 'Buig die elmboog', s3joint: 'Elmbooggewrig', s3muscle: 'Spiere',
+  jointOk: 'Werkende gewrig', jointCast: 'Gipsverband', muscleOn: 'Spiere aan', muscleOff: 'Spiere af',
+  lab: { shoulder: 'skouer', elbow: 'elmbooggewrig', biceps: 'voorste spier', triceps: 'agterste spier', upper: 'boarmbeen' },
+  tagAngle: a => `${a}° gebuig`, tagStiff: 'Gewrig kan nie beweeg nie', tagHang: 'Arm hang af',
+  straight: 'Die arm is reguit. Skuif die skuifbalk om dit by die elmbooggewrig te buig.',
+  bending: 'Die <b>voorste spier</b> word korter en dikker. Dit <b>trek</b> die onderarm op, en die bene draai by die <b>elmbooggewrig</b>.',
+  straightening: 'Nou trek die <b>agterste spier</b>, en die arm word reguit. ’n Spier kan net trek, dus is twee spiere nodig om ’n gewrig te buig en reguit te maak.',
+  full: 'Die arm is heeltemal gebuig. Jou hand kan jou skouer bereik, want die elmboog is ’n gewrig.',
+  cast: 'Die elmboog is in ’n gipsverband, dus <b>kan die bene nie by die gewrig draai nie</b>. Sonder ’n werkende gewrig kan die arm nie buig nie.',
+  noMuscle: 'Sonder spiere wat trek, <b>hang</b> die arm net af. Bene kan nie self beweeg nie: spiere moet hulle trek.'
+}

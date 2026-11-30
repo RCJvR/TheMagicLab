@@ -1,0 +1,42 @@
+    <div class="sim c-green" id="sim-survive">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div><div class="ctl-l" data-t="s1animal"></div><div class="seg animals" id="sv-animal"><button type="button" data-v="frog" aria-pressed="true" data-t="frog"></button><button type="button" data-v="elephant" aria-pressed="false" data-t="elephant"></button></div></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sv-svg" viewBox="0 0 320 230" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><span class="tagline" id="sv-stage"></span></div>
+          <div class="row readouts"><div><div class="ctl-l" data-t="alive"></div><div class="day" id="sv-alive"></div></div></div>
+          <div class="row"><button class="btn" id="sv-next" type="button" data-t="nextStage"></button><button class="btn ghost" id="sv-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="sv-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-bean">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="bn-svg" viewBox="0 0 300 260" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><span class="tagline" id="bn-stage"></span></div>
+          <div><div class="ctl-l" data-t="s2what"></div><div class="procs" id="bn-procs"></div></div>
+          <div class="score" id="bn-gen"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="bn-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-cycle">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div><div class="ctl-l" data-t="s3animal"></div><div class="seg animals" id="cy-animal"></div></div>
+      <div class="lab">
+        <div class="stage"><div class="cycle" id="cy-wheel"></div></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3cards"></div><div class="pick cards" id="cy-cards"></div></div>
+          <div class="row"><button class="btn ghost" id="cy-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="cy-fb" aria-live="polite"></div>
+    </div>

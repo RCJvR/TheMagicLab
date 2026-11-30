@@ -1,0 +1,47 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.', restart: 'Begin weer',
+  // Sim 1
+  s1tag: 'Verken 1 · Plante maak kos', s1title: 'Plantkosfabriek',
+  s1how: '’n Plant het drie dinge nodig om sy kos te maak. Skakel elkeen aan of af, druk dan "Volgende dag" en kyk na die plant.',
+  s1predict: '<strong>Voorspel eers:</strong> Wat sal met die plant gebeur as jy die sonlig wegneem? <strong>Toets dit dan:</strong> skakel die son af en gaan ’n paar dae vorentoe.',
+  s1aria: '’n Plant in grond, met die son, lug en water wat dit kan gebruik', s1give: 'Gee die plant',
+  nSun: 'Sonlig', nWater: 'Water', nAir: 'Lug (CO₂)', dayL: 'Dag', leavesL: 'Blare', nextDay: 'Volgende dag',
+  s1start: 'Die plant het sonlig, water en lug. Druk <b>Volgende dag</b> om dit te sien groei.',
+  toggled: (n, on) => on ? `<b>${n}</b> is weer aan.` : `Jy het die <b>${n.toLowerCase()}</b> weggeneem. Druk <b>Volgende dag</b> om te sien wat gebeur.`,
+  grow: n => `Die plant het kos gemaak en gegroei: dit het nou <b>${n} blare</b>. Kan jy die <b>suurstof</b> sien wat dit afgee?`,
+  cant: why => `Die plant kan nie kos maak nie! ${why} Dit begin verlep en geel word.`,
+  missWhy: { sun: 'Daar is geen sonlig om dit energie te gee nie.', water: 'Daar is geen water in die grond nie.', air: 'Daar is geen koolstofdioksied uit die lug nie.' },
+  // Sim 2
+  s2tag: 'Verken 2 · Diere het kos nodig', s2title: 'Wie Eet Wat?',
+  s2how: 'Is elke dier ’n herbivoor (eet plante), ’n karnivoor (eet diere) of ’n omnivoor (eet albei)?',
+  s2predict: '<strong>Voorspel eers:</strong> Is ’n hoender ’n herbivoor of ’n omnivoor? <strong>Toets dit dan:</strong> sorteer die diere.',
+  herb: 'Herbivoor<small>plante</small>', carn: 'Karnivoor<small>diere</small>', omni: 'Omnivoor<small>albei</small>',
+  ask: 'Wat eet hierdie dier?',
+  ani: { zebra: 'Sebra', giraffe: 'Kameelperd', springbok: 'Springbok', elephant: 'Olifant', rabbit: 'Haas', grasshopper: 'Sprinkaan', cow: 'Koei',
+    lion: 'Leeu', shark: 'Haai', 'fish-eagle': 'Visarend', owl: 'Uil', snake: 'Slang', chameleon: 'Verkleurmannetjie', crocodile: 'Krokodil',
+    baboon: 'Bobbejaan', chicken: 'Hoender', child: 'Jy!', mouse: 'Muis' },
+  eats: {
+    zebra: '’n Sebra eet gras: ’n <b>herbivoor</b>.', giraffe: '’n Kameelperd eet blare van hoë bome: ’n <b>herbivoor</b>.', springbok: '’n Springbok eet gras en blare van bossies: ’n <b>herbivoor</b>.',
+    elephant: '’n Olifant eet gras, blare, bas en vrugte: ’n <b>herbivoor</b>.', rabbit: '’n Haas eet gras en ander plante: ’n <b>herbivoor</b>.', grasshopper: '’n Sprinkaan eet blare en gras: ’n <b>herbivoor</b>.', cow: '’n Koei eet gras: ’n <b>herbivoor</b>.',
+    lion: '’n Leeu jag sebras, buffels en wildsbokke: ’n <b>karnivoor</b>.', shark: '’n Haai eet visse en robbe: ’n <b>karnivoor</b>.', 'fish-eagle': '’n Visarend vang visse: ’n <b>karnivoor</b>.',
+    owl: '’n Uil jag muise en ander klein diertjies: ’n <b>karnivoor</b>.', snake: '’n Slang eet muise, paddas, voëls en eiers: ’n <b>karnivoor</b>.', chameleon: '’n Verkleurmannetjie vang insekte met sy lang tong: ’n <b>karnivoor</b>.', crocodile: '’n Krokodil eet visse en diere wat kom drink: ’n <b>karnivoor</b>.',
+    baboon: '’n Bobbejaan eet vrugte, sade en wortels, en ook insekte en klein diertjies: ’n <b>omnivoor</b>.', chicken: '’n Hoender eet sade en graan, en ook wurms en insekte: ’n <b>omnivoor</b>.',
+    child: 'Die meeste mense eet plante (brood, vrugte, groente) en dierekos (vleis, eiers, melk): <b>omnivore</b>.', mouse: '’n Muis eet sade en graan, en ook insekte: ’n <b>omnivoor</b>.'
+  },
+  end: (p, n) => `Jy het ${p} uit ${n} reg gesorteer!`, endTip: 'Druk <b>Speel weer</b> vir nuwe diere.',
+  // Sim 3
+  s3tag: 'Verken 3 · Voedselkettings', s3title: 'Kettingbouer',
+  s3how: 'Tik op die kaarte in die regte volgorde om die voedselketting te bou. Begin by die plant!',
+  s3predict: '<strong>Voorspel eers:</strong> Wat kom altyd eerste in ’n voedselketting? <strong>Toets dit dan:</strong> bou drie verskillende kettings.',
+  s3cards: 'Lewende dinge in hierdie ketting', undo: 'Ontdoen', newChain: 'Nuwe ketting',
+  org: { grass: 'Gras', grasshopper: 'Sprinkaan', frog: 'Padda', snake: 'Slang', zebra: 'Sebra', lion: 'Leeu', mealie: 'Mielieplant', mouse: 'Muis', owl: 'Uil', tree: 'Boomblare', caterpillar: 'Ruspe', sparrow: 'Mossie', 'thorn-tree': 'Doringboom', giraffe: 'Kameelperd', rabbit: 'Haas' },
+  producer: 'produsent', consumer: 'verbruiker',
+  s3start: n => `Hierdie ketting het <b>${n}</b> lewende dinge. Watter een kom eerste?`,
+  startPlant: '’n Voedselketting <b>begin altyd by ’n plant</b>, want plante maak hul eie kos.',
+  wrongNext: (a, b) => `Die ${b.toLowerCase()} eet nie die ${a.toLowerCase()} nie. Watter dier eet die ${a.toLowerCase()}?`,
+  firstOk: n => `Ja! Die <b>${n.toLowerCase()}</b> is die plant. Dit maak kos met sonlig. Wat eet dit?`,
+  eatsOk: (a, b) => `Ja: die ${a.toLowerCase()} <b>word geëet deur</b> die ${b.toLowerCase()}.`,
+  done: (c, p, last) => `Ketting voltooi: <b>${c}</b>. Die energie van die son vloei van die ${p} tot by die ${last}. Druk <b>Nuwe ketting</b>!`,
+  undone: 'Die laaste kaart is afgehaal.', solved: n => `Kettings gebou: ${n}`
+}

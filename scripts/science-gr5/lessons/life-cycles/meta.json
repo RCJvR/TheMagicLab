@@ -1,0 +1,12 @@
+{
+ "dir": "life",
+ "slug": "life-cycles",
+ "num": 5,
+ "term": 1,
+ "bodyClass": "third-pink",
+ "strand": {
+  "en": "Life &amp; Living",
+  "af": "Lewe en Lewende Dinge"
+ },
+ "css": "    .procs{display:flex;flex-wrap:wrap;gap:8px}\n    .procs button{font-family:var(--fd);font-weight:800;font-size:16px;color:rgba(226,232,240,.9);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 14px;cursor:pointer}\n    .procs button.used{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.45);color:#86efac}\n    .procs button:disabled{cursor:default}\n    .cycle{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;margin:0 auto}\n    .cycle .st{position:absolute;transform:translate(-50%,-50%);width:30%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:800;font-size:15px;color:#fff}\n    .cycle .st .ml-stk{width:70px;height:70px}\n    .cycle .pic{display:inline-block;width:70px;height:70px}\n    .cycle .pic.two{width:52px;height:52px}\n    .cycle .pic.small{width:52px;height:52px}\n    .cycle .st .pic .ml-stk{width:100%;height:100%}\n    @media(max-width:480px){.cycle .pic{width:50px;height:50px}.cycle .pic.two,.cycle .pic.small{width:38px;height:38px}}\n    .cycle .st .dash{width:70px;height:70px;border:2px dashed var(--c-line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--c-soft);font-size:22px}\n    .cycle svg{position:absolute;inset:0;width:100%;height:100%}\n    .cycle .pr{position:absolute;transform:translate(-50%,-50%);font-family:var(--fm);font-size:12px;font-weight:600;color:var(--c-soft);background:#0d1016;padding:1px 6px;border-radius:99px;white-space:nowrap}\n    @media(max-width:480px){.cycle .st .ml-stk,.cycle .st .dash{width:50px;height:50px}.cycle .st{font-size:13px}.cycle .pr{font-size:10px}}\n    .seg.animals button{display:inline-flex;align-items:center;gap:6px}\n    .seg.animals .ml-stk{width:28px;height:28px}\n    .pick.cards button .ml-stk{width:52px;height:52px}\n"
+}

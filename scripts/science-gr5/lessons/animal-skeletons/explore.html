@@ -1,0 +1,41 @@
+    <div class="sim c-green" id="sim-explorer">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage skel" data-ml-no-theme><svg id="sx-svg" role="img" data-ta="s1aria"></svg><div class="skel-note" data-t="frontNote"></div></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s1pick"></div><div class="seg" id="sx-parts"></div></div>
+          <div class="bubble" id="sx-info" aria-live="polite"></div>
+          <div class="score" id="sx-count"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim c-blue" id="sim-lineup">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div><div class="ctl-l" data-t="s2animal"></div><div class="seg animals" id="lu-animal"></div></div>
+      <div class="lab">
+        <div class="stage skel" data-ml-no-theme><svg id="lu-svg" role="img" data-ta="s2aria"></svg><div class="skel-note" id="lu-note"></div></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s2part"></div><div class="seg" id="lu-parts"></div></div>
+          <div class="s-fb info" id="lu-fb" aria-live="polite"></div>
+          <div class="bubble" id="lu-move"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim c-pink" id="sim-arm">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="am-svg" viewBox="0 0 300 300" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3bend"></div><input class="slider" id="am-slider" type="range" min="0" max="140" step="1" value="0" data-ta="s3bend"></div>
+          <div><div class="ctl-l" data-t="s3joint"></div><div class="seg" id="am-joint"><button type="button" data-v="1" aria-pressed="true" data-t="jointOk"></button><button type="button" data-v="0" aria-pressed="false" data-t="jointCast"></button></div></div>
+          <div><div class="ctl-l" data-t="s3muscle"></div><div class="seg" id="am-muscle"><button type="button" data-v="1" aria-pressed="true" data-t="muscleOn"></button><button type="button" data-v="0" aria-pressed="false" data-t="muscleOff"></button></div></div>
+          <div><span class="tagline" id="am-tag"></span></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="am-fb" aria-live="polite"></div>
+    </div>

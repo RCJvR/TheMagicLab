@@ -1,0 +1,66 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  parts: { skull: 'Skull', backbone: 'Backbone', ribs: 'Ribs', girdles: 'Shoulder and hip girdles', limbs: 'Limbs' },
+  jobs: { support: 'support', protect: 'protection', move: 'movement' },
+  frontNote: 'Front view: the body’s right side is on your left.', sideNote: 'Side view, head on the right.', topNote: 'Seen from above, head at the top.',
+  // Sim 1
+  s1tag: 'Explore 1 · A frame of bones', s1title: 'Skeleton Explorer',
+  s1how: 'Tap a part of the human skeleton, or choose it below. Find out what each part does.',
+  s1predict: '<strong>Predict first:</strong> Which bones protect your heart? <strong>Then test it:</strong> tap each part and find out.',
+  s1aria: 'A human skeleton, front view', s1pick: 'Choose a part',
+  s1start: 'Choose a part of the skeleton to find out what it does.',
+  seen: (k, n) => `Parts explored: ${k} / ${n}`, allSeen: 'You explored the whole skeleton!',
+  human: {
+    skull: { text: 'A hard box of bone around the <b>brain</b>. It protects the brain from knocks. Your jaw is the only part of the skull that moves.', jobs: ['protect'] },
+    backbone: { text: 'A column of 33 small bones called <b>vertebrae</b>. It holds your body up and protects the <b>spinal cord</b>, the nerve that runs down your back.', jobs: ['support', 'protect'] },
+    ribs: { text: '12 pairs of curved bones that make a cage round the <b>heart and lungs</b> and protect them.', jobs: ['protect'] },
+    girdles: { text: 'The <b>shoulder girdle</b> (collarbones and shoulder blades) and the <b>hip girdle</b> (hip bones) join your arms and legs to your body.', jobs: ['support', 'move'] },
+    limbs: { text: 'Your <b>arms and legs</b>. They have long bones with joints at the shoulder, elbow, wrist, hip, knee and ankle, so you can walk, run, throw and write.', jobs: ['move', 'support'] }
+  },
+  // Sim 2
+  s2tag: 'Explore 2 · Different skeletons', s2title: 'Skeleton Line-up',
+  s2how: 'Choose a vertebrate, then choose a part of the skeleton to find it. Does every animal have every part?',
+  s2predict: '<strong>Predict first:</strong> Does a snake have ribs? Does a frog? <strong>Then test it:</strong> look at both skeletons.',
+  s2aria: 'The skeleton of the animal you chose', s2animal: 'Choose an animal', s2part: 'Find this part',
+  ani: { fish: 'Fish', frog: 'Frog', snake: 'Snake', bird: 'Bird', dog: 'Dog', human: 'Human' },
+  s2start: 'Choose a part of the skeleton to light it up.',
+  hasIt: (a, p) => `Found it: the ${a.toLowerCase()}’s <b>${p.toLowerCase()}</b>, shown in yellow.`,
+  noIt: (a, p) => `The <b>${a.toLowerCase()}</b> has no ${p.toLowerCase()}!`,
+  special: {
+    'fish.limbs': 'A fish has <b>fins instead of legs</b>. The fins are lit up: it uses them to steer and balance.',
+    'fish.girdles': 'A fish has <b>no shoulder or hip girdle</b> like ours, because it has fins, not arms and legs.',
+    'snake.limbs': 'A snake has <b>no limbs at all</b>. It moves by bending its long backbone.',
+    'snake.girdles': 'A snake has <b>no girdles</b>, because it has no limbs to join to its body.',
+    'snake.ribs': 'A snake has <b>hundreds of ribs</b>, almost all the way along its body. They are lit up.',
+    'snake.backbone': 'A snake’s backbone has <b>hundreds of vertebrae</b>, so it can bend in curves.',
+    'frog.ribs': 'A frog has <b>no ribs!</b> Its backbone is short, and ends in a long rod called the urostyle.',
+    'frog.limbs': 'A frog’s <b>back legs are very long and strong</b> for jumping. The front legs are short.',
+    'bird.limbs': 'A bird’s front limbs are its <b>wings</b>. Its back limbs are its legs.',
+    'bird.backbone': 'A bird has a <b>long, bendy neck</b>, but the backbone of its body is stiff and joined together for flying.',
+    'human.backbone': 'Your backbone has <b>33 vertebrae</b> and holds your body upright.'
+  },
+  howMoves: a => `How does the ${a.toLowerCase()} move?`,
+  moves: {
+    fish: 'It swims by bending its backbone and tail from side to side. Its fins steer it.',
+    frog: 'It jumps with its long, strong back legs, and swims by kicking them.',
+    snake: 'It slithers by bending its long backbone into curves and pushing against the ground.',
+    bird: 'It flies by flapping its wings, and walks or hops on two legs.',
+    dog: 'It walks and runs on four legs.',
+    human: 'You walk and run upright on two legs, and use your arms and hands to hold things.'
+  },
+  // Sim 3
+  s3tag: 'Explore 3 · Muscles and joints', s3title: 'Muscles and Joints',
+  s3how: 'Use the slider to bend the elbow. Then put the elbow in a plaster cast, or switch the muscles off. What happens?',
+  s3predict: '<strong>Predict first:</strong> Can you bend your arm if the elbow joint is in a plaster cast? <strong>Then test it:</strong> choose the cast and try the slider.',
+  s3aria: 'An arm seen from the side, with the bones, the elbow joint and two muscles',
+  s3bend: 'Bend the elbow', s3joint: 'Elbow joint', s3muscle: 'Muscles',
+  jointOk: 'Working joint', jointCast: 'Plaster cast', muscleOn: 'Muscles on', muscleOff: 'Muscles off',
+  lab: { shoulder: 'shoulder', elbow: 'elbow joint', biceps: 'front muscle', triceps: 'back muscle', upper: 'upper arm bone' },
+  tagAngle: a => `Bent by ${a}°`, tagStiff: 'Joint cannot move', tagHang: 'Arm hangs down',
+  straight: 'The arm is straight. Move the slider to bend it at the elbow joint.',
+  bending: 'The <b>front muscle</b> gets shorter and fatter. It <b>pulls</b> the lower arm up, and the bones turn at the <b>elbow joint</b>.',
+  straightening: 'Now the <b>back muscle</b> pulls, and the arm straightens. A muscle can only pull, so it takes two muscles to bend and straighten a joint.',
+  full: 'The arm is fully bent. Your hand can reach your shoulder, because the elbow is a joint.',
+  cast: 'The elbow is in a plaster cast, so the bones <b>cannot turn</b> at the joint. Without a working joint, the arm cannot bend.',
+  noMuscle: 'With no muscles pulling, the arm just <b>hangs down</b>. Bones cannot move by themselves: muscles must pull them.'
+}
