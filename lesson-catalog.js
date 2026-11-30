@@ -1994,6 +1994,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 13 — Symmetry, Transformations and Position",
+      "lessons": [
+        {
+          "value": "Lines of symmetry",
+          "label": "Lines of symmetry",
+          "ref": "mm:5:1301"
+        },
+        {
+          "value": "Slide, flip and turn",
+          "label": "Slide, flip and turn",
+          "ref": "mm:5:1302"
+        },
+        {
+          "value": "Patterns and tessellations",
+          "label": "Patterns and tessellations",
+          "ref": "mm:5:1303"
+        },
+        {
+          "value": "Grids and directions",
+          "label": "Grids and directions",
+          "ref": "mm:5:1304"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

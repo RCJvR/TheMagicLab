@@ -113,7 +113,11 @@ window.MM_TOPIC_INDEX = {
     1201: ["3-D objects",12],
     1202: ["Faces of objects",12],
     1203: ["Nets",12],
-    1204: ["Views",12]
+    1204: ["Views",12],
+    1301: ["Lines of symmetry",13],
+    1302: ["Slide, flip and turn",13],
+    1303: ["Patterns and tessellations",13],
+    1304: ["Grids and directions",13]
   },
   8: {
     101: ["The four operations",1],

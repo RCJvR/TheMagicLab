@@ -45,8 +45,8 @@ This file lists only what is different for Grade 5.
 | 9 | Adding and Subtracting Fractions / Breuke Optel en Aftrek (same denominator, mixed numbers) — **built** | T2–T4 |
 | 10 | Long Multiplication and Division / Lang Vermenigvuldiging en Deling (3×2, 3÷2, 4÷2) — **built** | T2–T4 |
 | 11 | Financial Mathematics / Finansiële Wiskunde (added at the user's request to match Grade 4; whole rand and cents) — **built** | — |
-| 12 | 3-D Objects and Views / 3D-voorwerpe en Aansigte | T2–T3 |
-| 13 | Symmetry, Transformations and Position / Simmetrie, Transformasies en Posisie | T2–T4 |
+| 12 | 3-D Objects and Views / 3D-voorwerpe en Aansigte — **built** | T2–T3 |
+| 13 | Symmetry, Transformations and Position / Simmetrie, Transformasies en Posisie — **built** | T2–T4 |
 | 14 | Numeric and Geometric Patterns / Getal- en Meetkundige Patrone | T1–T4 |
 | 15 | Perimeter, Area and Volume / Omtrek, Oppervlakte en Volume | T4 |
 | 16 | Data Handling and Probability / Datahantering en Waarskynlikheid | T1, T3–T4 |
@@ -77,3 +77,7 @@ This file lists only what is different for Grade 5.
   is lost and the sim throws on Check (Ch 10 had this). Use one top-level function with a key argument instead.
 - Chapters load asynchronously in `_test.html`: wait for `getTopicById(id)` before calling `selectTopic(id)`.
 - Money (Ch 11): write R12,50 with a decimal comma; the checker accepts R83,50 / 83,50 / 83.5 for 'R83,50'.
+- Ch 12 helpers: `S.solid(kind)` draws cube/rprism/tprism/cyl/cone/pyr/tpyr/sphere; the 1203 sim folds a net by rolling a
+  cube (no hard-coded list of the 11 nets). Ch 13: `S.shapeFig(pts, lines)` and `S.mapFig(cols, rows, marks)`; the 1301 sim
+  computes symmetry by reflecting the vertices, so any new shape just needs its points.
+- The page shows a "Welcome to Math Magician" pop-up a moment after load in `_test.html`; dismiss it ("Got it") before screenshots.
