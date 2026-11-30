@@ -48,7 +48,7 @@ function writeChapter(num, CH, TOPICS, OUT, grade = 4) {
     const topics = TOPICS.map((t, i) => ({
       id: t.id, chapter: num, name: t.name[lang], fullName: t.full[lang],
       lesson: { heading: t.full[lang], sub: SUB[lang](i + 1), body: t.body(lang) },
-      questions: t.qs.map(q => q.o ? { type: 'mc', text: q[lang], options: q.o[lang === 'en' ? 0 : 1], answer: q.a, topic: t.name[lang] } : { type: 'input', text: q[lang], answer: q.a, topic: t.name[lang] })
+      questions: t.qs.map(q => q.o ? { type: 'mc', text: q[lang], options: q.o[lang === 'en' ? 0 : 1], answer: q.a, topic: t.name[lang] } : { type: 'input', text: q[lang], answer: q.a, ...(q.alt ? { altAnswers: q.alt } : {}), topic: t.name[lang] })
     }));
     let qn = 0; const wbTopics = [], akTopics = [];
     TOPICS.forEach(t => {

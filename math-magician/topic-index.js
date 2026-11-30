@@ -77,7 +77,15 @@ window.MM_TOPIC_INDEX = {
     302: ["Multiples and factors",3],
     303: ["2-digit × 2-digit",3],
     304: ["Division with remainders",3],
-    305: ["Word problems",3]
+    305: ["Word problems",3],
+    401: ["Write a number sentence",4],
+    402: ["Find the missing number",4],
+    403: ["Equal on both sides",4],
+    404: ["Properties",4],
+    501: ["Telling the time",5],
+    502: ["Calendars",5],
+    503: ["How long?",5],
+    504: ["Units of time",5]
   },
   8: {
     101: ["The four operations",1],

@@ -1769,6 +1769,56 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 4 — Number Sentences",
+      "lessons": [
+        {
+          "value": "Write a number sentence",
+          "label": "Write a number sentence",
+          "ref": "mm:5:401"
+        },
+        {
+          "value": "Find the missing number",
+          "label": "Find the missing number",
+          "ref": "mm:5:402"
+        },
+        {
+          "value": "Equal on both sides",
+          "label": "Equal on both sides",
+          "ref": "mm:5:403"
+        },
+        {
+          "value": "Properties",
+          "label": "Properties",
+          "ref": "mm:5:404"
+        }
+      ]
+    },
+    {
+      "group": "Grade 5 — Ch 5 — Time",
+      "lessons": [
+        {
+          "value": "Telling the time",
+          "label": "Telling the time",
+          "ref": "mm:5:501"
+        },
+        {
+          "value": "Calendars",
+          "label": "Calendars",
+          "ref": "mm:5:502"
+        },
+        {
+          "value": "How long?",
+          "label": "How long?",
+          "ref": "mm:5:503"
+        },
+        {
+          "value": "Units of time",
+          "label": "Units of time",
+          "ref": "mm:5:504"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

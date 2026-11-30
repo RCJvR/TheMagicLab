@@ -37,8 +37,8 @@ This file lists only what is different for Grade 5.
 | 1 | Whole Numbers / Heelgetalle — **built** | T1–T4 |
 | 2 | Addition and Subtraction / Optel en Aftrek — **built** | T1–T4 |
 | 3 | Multiplication and Division / Vermenigvuldiging en Deling — **built** | T1 |
-| 4 | Number Sentences / Getallesinne | T1–T2 |
-| 5 | Time / Tyd | T1 |
+| 4 | Number Sentences / Getallesinne — **built** | T1–T2 |
+| 5 | Time / Tyd — **built** | T1 |
 | 6 | 2-D Shapes and Angles / 2D-vorms en Hoeke | T1–T2 |
 | 7 | Length, Mass, Capacity and Temperature / Lengte, Massa, Inhoudsmaat en Temperatuur | T1–T3 |
 | 8 | Common Fractions / Gewone Breuke (fractions of wholes and collections, compare, equivalent, mixed numbers) | T2–T4 |
@@ -60,3 +60,5 @@ This file lists only what is different for Grade 5.
 - Check help in the browser: a practice question must show the level label (e.g. ROETINE) and a 💡 hint button; a wrong
   answer must show the worked steps. If it shows only "The correct answer is …", the help grade or fingerprint is wrong.
 - `same()` steps with words (e.g. "3 HTh, 7 TTh …") leak English into Afrikaans: write both languages.
+- Typed questions may carry `alt: ['21h15']` (extra accepted answers, passed to the page as altAnswers). Times type as 15:40 and only match exactly, so give an alt.
+- A sim can draw something heavier/lighter (seesaw, bars): check the direction in a screenshot, not just the numbers.
