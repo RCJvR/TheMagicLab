@@ -2044,6 +2044,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 15 — Perimeter, Area and Volume",
+      "lessons": [
+        {
+          "value": "Perimeter",
+          "label": "Perimeter",
+          "ref": "mm:5:1501"
+        },
+        {
+          "value": "Area",
+          "label": "Area",
+          "ref": "mm:5:1502"
+        },
+        {
+          "value": "Volume",
+          "label": "Volume",
+          "ref": "mm:5:1503"
+        },
+        {
+          "value": "Which measure?",
+          "label": "Which measure?",
+          "ref": "mm:5:1504"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
