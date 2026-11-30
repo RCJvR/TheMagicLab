@@ -105,7 +105,11 @@ window.MM_TOPIC_INDEX = {
     1001: ["Long multiplication",10],
     1002: ["Clever multiplying",10],
     1003: ["Dividing by 2-digit numbers",10],
-    1004: ["Division problems",10]
+    1004: ["Division problems",10],
+    1101: ["Rand and cents",11],
+    1102: ["Profit and loss",11],
+    1103: ["Budgets and saving",11],
+    1104: ["Best buys",11]
   },
   8: {
     101: ["The four operations",1],

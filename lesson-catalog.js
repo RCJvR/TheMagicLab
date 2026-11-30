@@ -1944,6 +1944,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 11 — Financial Mathematics",
+      "lessons": [
+        {
+          "value": "Rand and cents",
+          "label": "Rand and cents",
+          "ref": "mm:5:1101"
+        },
+        {
+          "value": "Profit and loss",
+          "label": "Profit and loss",
+          "ref": "mm:5:1102"
+        },
+        {
+          "value": "Budgets and saving",
+          "label": "Budgets and saving",
+          "ref": "mm:5:1103"
+        },
+        {
+          "value": "Best buys",
+          "label": "Best buys",
+          "ref": "mm:5:1104"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

@@ -43,8 +43,8 @@ This file lists only what is different for Grade 5.
 | 7 | Length, Mass, Capacity and Temperature / Lengte, Massa, Inhoudsmaat en Temperatuur — **built** | T1–T3 |
 | 8 | Common Fractions / Gewone Breuke (fractions of wholes and collections, compare, equivalent, mixed numbers) — **built** | T2–T4 |
 | 9 | Adding and Subtracting Fractions / Breuke Optel en Aftrek (same denominator, mixed numbers) — **built** | T2–T4 |
-| 10 | Long Multiplication and Division / Lang Vermenigvuldiging en Deling (3×2, 3÷2, 4÷2) | T2–T4 |
-| 11 | Financial Mathematics / Finansiële Wiskunde (added at the user's request to match Grade 4; whole rand and cents) | — |
+| 10 | Long Multiplication and Division / Lang Vermenigvuldiging en Deling (3×2, 3÷2, 4÷2) — **built** | T2–T4 |
+| 11 | Financial Mathematics / Finansiële Wiskunde (added at the user's request to match Grade 4; whole rand and cents) — **built** | — |
 | 12 | 3-D Objects and Views / 3D-voorwerpe en Aansigte | T2–T3 |
 | 13 | Symmetry, Transformations and Position / Simmetrie, Transformasies en Posisie | T2–T4 |
 | 14 | Numeric and Geometric Patterns / Getal- en Meetkundige Patrone | T1–T4 |
@@ -73,3 +73,7 @@ This file lists only what is different for Grade 5.
   `alt` for those (e.g. `alt: ['1 1/2']` for 1 2/4, `alt: ['8/8']` for 1). Write "Type it like 2 1/4", not "mixed
   number": with "mixed number" in the text a whole-number answer is rejected.
 - `sims_ch9.js` `exports.mix` is one mixed-number workspace for both topics (`L.op` '+' make a whole, '−' break a whole).
+- **Only top-level functions in `L` survive serialisation.** A function inside a nested object (`L.bad = { est: () => … }`)
+  is lost and the sim throws on Check (Ch 10 had this). Use one top-level function with a key argument instead.
+- Chapters load asynchronously in `_test.html`: wait for `getTopicById(id)` before calling `selectTopic(id)`.
+- Money (Ch 11): write R12,50 with a decimal comma; the checker accepts R83,50 / 83,50 / 83.5 for 'R83,50'.
