@@ -97,7 +97,11 @@ window.MM_TOPIC_INDEX = {
     801: ["Naming fractions",8],
     802: ["Counting in fractions",8],
     803: ["Compare and order",8],
-    804: ["Fractions of amounts",8]
+    804: ["Fractions of amounts",8],
+    901: ["Adding fractions",9],
+    902: ["Subtracting fractions",9],
+    903: ["Adding mixed numbers",9],
+    904: ["Subtracting mixed numbers",9]
   },
   8: {
     101: ["The four operations",1],

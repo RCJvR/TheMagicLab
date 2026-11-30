@@ -1894,6 +1894,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Ch 9 — Adding and Subtracting Fractions",
+      "lessons": [
+        {
+          "value": "Adding fractions",
+          "label": "Adding fractions",
+          "ref": "mm:5:901"
+        },
+        {
+          "value": "Subtracting fractions",
+          "label": "Subtracting fractions",
+          "ref": "mm:5:902"
+        },
+        {
+          "value": "Adding mixed numbers",
+          "label": "Adding mixed numbers",
+          "ref": "mm:5:903"
+        },
+        {
+          "value": "Subtracting mixed numbers",
+          "label": "Subtracting mixed numbers",
+          "ref": "mm:5:904"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

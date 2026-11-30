@@ -41,8 +41,8 @@ This file lists only what is different for Grade 5.
 | 5 | Time / Tyd — **built** | T1 |
 | 6 | 2-D Shapes and Angles / 2D-vorms en Hoeke — **built** | T1–T2 |
 | 7 | Length, Mass, Capacity and Temperature / Lengte, Massa, Inhoudsmaat en Temperatuur — **built** | T1–T3 |
-| 8 | Common Fractions / Gewone Breuke (fractions of wholes and collections, compare, equivalent, mixed numbers) | T2–T4 |
-| 9 | Adding and Subtracting Fractions / Breuke Optel en Aftrek (same denominator, mixed numbers) | T2–T4 |
+| 8 | Common Fractions / Gewone Breuke (fractions of wholes and collections, compare, equivalent, mixed numbers) — **built** | T2–T4 |
+| 9 | Adding and Subtracting Fractions / Breuke Optel en Aftrek (same denominator, mixed numbers) — **built** | T2–T4 |
 | 10 | Long Multiplication and Division / Lang Vermenigvuldiging en Deling (3×2, 3÷2, 4÷2) | T2–T4 |
 | 11 | Financial Mathematics / Finansiële Wiskunde (added at the user's request to match Grade 4; whole rand and cents) | — |
 | 12 | 3-D Objects and Views / 3D-voorwerpe en Aansigte | T2–T3 |
@@ -68,3 +68,8 @@ This file lists only what is different for Grade 5.
 - A balance/seesaw needs a minimum visible tilt (Ch 7 uses 3°), or a 50 g difference looks level.
 - `MLLang.setLang()` only takes effect after a reload when testing in `_test.html`.
 - Ch 6 has `S.poly(pts, {ra, u})` and `S.angle(deg, rot)` figure helpers; Ch 7 has `S.thermo(t)` and `S.jug(ml, max)`.
+- Fractions: `sims_ch8.js` exports `F(a, b)` / `F(w, a, b)` (stacked fraction / mixed number), `bar`, `pie`, `dots`, `nline`;
+  Ch 9 reuses them. The answer checker accepts a simpler form (1/3 for 4/12) but not an unsimplified one, so give
+  `alt` for those (e.g. `alt: ['1 1/2']` for 1 2/4, `alt: ['8/8']` for 1). Write "Type it like 2 1/4", not "mixed
+  number": with "mixed number" in the text a whole-number answer is rejected.
+- `sims_ch9.js` `exports.mix` is one mixed-number workspace for both topics (`L.op` '+' make a whole, '−' break a whole).
