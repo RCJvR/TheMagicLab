@@ -1,7 +1,7 @@
 /* Explore 1: Count the Wheels and Axles */
 (function(){
   // [key, picture (sticker name or emoji), wheels, axles]
-  const V = [['bicycle', 'bicycle', 2, 2], ['car', 'car', 4, 2], ['tractor', 'tractor', 4, 2], ['pram', 'pram', 4, 2], ['motorbike', 'motorbike', 2, 2], ['truck', 'truck', 6, 3]];
+  const V = [['bicycle', 'bicycle', 2, 2], ['car', 'car', 4, 2], ['tractor', 'tractor', 4, 2], ['pram', 'pram', 4, 2], ['motorbike', 'motorbike', 2, 2], ['truck', 'truck', 6, 3], ['wheelbarrow', 'wheelbarrow', 1, 1]];
   const card = document.getElementById('wc-card'), fb = document.getElementById('wc-fb'), prog = document.getElementById('wc-prog'), score = document.getElementById('wc-score');
   let deck = [], i = 0, w = 0, a = 0, pts = 0, checked = false;
   const set = () => { document.getElementById('wc-w').textContent = w; document.getElementById('wc-a').textContent = a; };
