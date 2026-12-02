@@ -6251,8 +6251,17 @@ function confirmDeleteAssignment(assignmentId, classId, title) {
 
 // prefill (optional): { classId, tool, title, refs: [lesson ids], studentIds } — used by
 // "Assign" on the class view's reteach lists.
+let _caCloseTimer = null;
+function _resetCreateAssignmentButton() {
+  clearTimeout(_caCloseTimer); _caCloseTimer = null;
+  const btn = document.getElementById('ca-submit');
+  btn.disabled = false; btn.textContent = 'Create Assignment';
+  const msg = document.getElementById('ca-msg');
+  msg.textContent = ''; msg.className = 'msg';
+}
 function openCreateAssignmentModal(prefill) {
   if (!_classes.length) return;
+  _resetCreateAssignmentButton();
   const p = prefill && typeof prefill === 'object' && !(prefill instanceof Event) ? prefill : {};
   const toolSelect = document.getElementById('ca-tool');
   if (window.ML_TOOLS && !toolSelect.options.length) {
@@ -6276,6 +6285,7 @@ function openCreateAssignmentModal(prefill) {
   _loadModalLearners(p.studentIds);
 }
 function closeCreateAssignmentModal() {
+  clearTimeout(_caCloseTimer); _caCloseTimer = null;
   document.getElementById('createAssignmentModal').classList.remove('open');
   ['ca-title', 'ca-instructions', 'ca-due', 'ca-lesson-search'].forEach(id => document.getElementById(id).value = '');
   document.querySelector('input[name="ca-who"][value="class"]').checked = true;
@@ -6403,7 +6413,7 @@ async function submitCreateAssignment() {
   _assignSelectedClassId = classId;
   document.getElementById('assign-class-select').value = classId;
   await _loadClassAssignmentsTab(classId);
-  setTimeout(() => { closeCreateAssignmentModal(); btn.disabled = false; btn.textContent = 'Create Assignment'; }, 1200);
+  _caCloseTimer = setTimeout(closeCreateAssignmentModal, 1200);
 }
 
 document.getElementById('createAssignmentModal').addEventListener('click', e => {
@@ -6516,6 +6526,17 @@ async function launchGame() {
   location.href = `arena-host.html?session=${data.id}`;
 }
 
+// Coming Back from the Arena host can restore this page from the browser's
+// cache with the button still on "Launching…": give it its label back.
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  const btn = document.getElementById('lg-launch-btn');
+  if (!btn || !btn.disabled) return;
+  btn.disabled = false;
+  btn.innerHTML = '<i data-lucide="trophy" style="width:15px;height:15px;vertical-align:-3px;margin-right:6px"></i>Launch Arena';
+  window.lucide?.createIcons();
+});
+
 function closeClassDetail() {
   document.getElementById('class-detail-wrap').style.display = 'none';
   window.TeacherClassOverview?.clear();
@@ -6615,12 +6636,27 @@ function _getLevelNum(xp) {
 
 // ── Create class modal ──
 let _ccSelectedGrade = null;
+let _ccCloseTimer = null;
+// Every opening starts a fresh flow: cleared fields and a working button,
+// even if the last class was just created (the button said "Done ✓").
+function _resetCreateClassForm() {
+  clearTimeout(_ccCloseTimer); _ccCloseTimer = null;
+  document.getElementById('cc-name').value = '';
+  document.getElementById('cc-subject').value = '';
+  document.querySelectorAll('#cc-grade-row .grade-chip').forEach(c => c.classList.remove('selected'));
+  _ccSelectedGrade = null;
+  const btn = document.getElementById('cc-submit');
+  btn.disabled = false; btn.textContent = 'Create Class';
+  const msg = document.getElementById('cc-msg');
+  msg.textContent = ''; msg.className = 'msg';
+}
 function openCreateModal() {
+  _resetCreateClassForm();
   document.getElementById('createClassModal').classList.add('open');
   document.getElementById('cc-name').focus();
-  document.getElementById('cc-msg').textContent = '';
 }
 function closeCreateModal() {
+  clearTimeout(_ccCloseTimer); _ccCloseTimer = null;
   document.getElementById('createClassModal').classList.remove('open');
   document.getElementById('cc-name').value = '';
   document.getElementById('cc-subject').value = '';
@@ -6654,7 +6690,7 @@ async function submitCreateClass() {
   msg.textContent = `✓ Class created! Invite code: ${data.invite_code}`;
   btn.textContent = 'Done ✓';
   await _loadClasses();
-  setTimeout(closeCreateModal, 1400);
+  _ccCloseTimer = setTimeout(closeCreateModal, 1400);
 }
 
 document.getElementById('createClassModal').addEventListener('click', e => {
