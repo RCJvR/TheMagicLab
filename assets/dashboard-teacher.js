@@ -5916,6 +5916,8 @@ function _renderClassGrid() {
   _classes.forEach(cls => {
     const card = document.createElement('div');
     card.className = 'class-card';
+    card.dataset.grade   = _cfGradeKey(cls);
+    card.dataset.subject = _cfSubjectKey(cls);
     card.innerHTML = `
       <div class="class-card-header">
         <div class="class-icon"><i data-lucide="school" style="width:20px;height:20px;"></i></div>
@@ -5940,6 +5942,12 @@ function _renderClassGrid() {
     _loadClassQuickStats(cls.id);
   });
 
+  // Shown only when a filter hides every class
+  const empty = document.createElement('div');
+  empty.className = 'cf-empty'; empty.id = 'cf-empty'; empty.hidden = true;
+  empty.textContent = 'No classes match this filter.';
+  grid.appendChild(empty);
+
   // Create class button
   const btn = document.createElement('div');
   btn.className = 'create-class-btn';
@@ -5949,6 +5957,76 @@ function _renderClassGrid() {
   // Join a colleague's class with their co-teacher code (assets/co-teachers.js)
   if (window.MLCoTeachers) grid.appendChild(window.MLCoTeachers.joinTile(() => _loadClasses()));
   window.lucide?.createIcons();
+  _buildClassFilter();
+}
+
+// ── Class list filter (grade / subject) ──
+// The choice lasts for this browser tab (sessionStorage), so creating a
+// class or coming back from a class's detail view keeps it.
+const _CF_NONE = '__none';
+function _cfGradeKey(cls)   { return cls.grade ? String(cls.grade) : _CF_NONE; }
+function _cfSubjectKey(cls) { const s = (cls.subject || '').trim().toLowerCase(); return s || _CF_NONE; }
+function _cfSaved() {
+  try { return JSON.parse(sessionStorage.getItem('ml-class-filter')) || {}; } catch { return {}; }
+}
+function _cfFill(sel, allLabel, entries, saved) {
+  sel.textContent = '';
+  sel.appendChild(new Option(allLabel, ''));
+  entries.forEach(([key, label]) => sel.appendChild(new Option(label, key)));
+  sel.value = entries.some(([k]) => k === saved) ? saved : '';
+}
+function _buildClassFilter() {
+  const wrap = document.getElementById('class-filter');
+  if (!wrap) return;
+  const grades = new Map(), subjects = new Map();
+  _classes.forEach(cls => {
+    const g = _cfGradeKey(cls), s = _cfSubjectKey(cls);
+    if (!grades.has(g))   grades.set(g, g === _CF_NONE ? 'No grade' : `Grade ${cls.grade}`);
+    if (!subjects.has(s)) subjects.set(s, s === _CF_NONE ? 'No subject' : cls.subject.trim());
+  });
+  // Nothing to tell apart: hide the row and show every class
+  if (_classes.length < 2 || (grades.size < 2 && subjects.size < 2)) {
+    wrap.hidden = true;
+    _applyClassFilter('', '');
+    return;
+  }
+  const last = (k) => k === _CF_NONE ? 1 : 0; // "No grade/subject" goes last
+  const gradeList = [...grades].sort((a, b) => last(a[0]) - last(b[0]) || Number(a[0]) - Number(b[0]));
+  const subjList  = [...subjects].sort((a, b) => last(a[0]) - last(b[0]) || a[1].localeCompare(b[1]));
+  const saved = _cfSaved();
+  _cfFill(document.getElementById('cf-grade'),   'All grades',   gradeList, saved.grade);
+  _cfFill(document.getElementById('cf-subject'), 'All subjects', subjList,  saved.subject);
+  document.getElementById('cf-grade').closest('label').hidden   = grades.size < 2;
+  document.getElementById('cf-subject').closest('label').hidden = subjects.size < 2;
+  wrap.hidden = false;
+  _onClassFilterChange();
+}
+function _onClassFilterChange() {
+  const grade   = document.getElementById('cf-grade').value;
+  const subject = document.getElementById('cf-subject').value;
+  try { sessionStorage.setItem('ml-class-filter', JSON.stringify({ grade, subject })); } catch {}
+  _applyClassFilter(grade, subject);
+}
+function _applyClassFilter(grade, subject) {
+  let shown = 0;
+  const cards = document.querySelectorAll('#class-grid .class-card');
+  cards.forEach(card => {
+    const ok = (!grade || card.dataset.grade === grade) && (!subject || card.dataset.subject === subject);
+    card.hidden = !ok;
+    if (ok) shown++;
+  });
+  const filtered = !!(grade || subject);
+  const count = document.getElementById('cf-count');
+  if (count) count.textContent = filtered ? `Showing ${shown} of ${cards.length} classes` : '';
+  const clear = document.getElementById('cf-clear');
+  if (clear) clear.hidden = !filtered;
+  const empty = document.getElementById('cf-empty');
+  if (empty) empty.hidden = !(filtered && shown === 0);
+}
+function _clearClassFilter() {
+  document.getElementById('cf-grade').value = '';
+  document.getElementById('cf-subject').value = '';
+  _onClassFilterChange();
 }
 
 async function _loadClassQuickStats(classId) {
