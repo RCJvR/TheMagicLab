@@ -59,6 +59,12 @@ and videos are never decorated. Colours follow the background colour you pick in
   file (usually because it is open in PowerPoint) the app now says so. Close the presentation
   first, or save under a new name.
 
+## Small screens
+The window is about 850 x 590 pixels, with the settings on a third **Options** tab, and it sizes
+itself to the screen. The progress bar and **Create PowerPoint** stay at the bottom, and if the
+screen is very small (or Windows scaling is high) a scrollbar appears for the rest. It was
+checked down to an 800 x 480 screen.
+
 ## Look
 A modern Windows 11-style theme, dark by default. The **Dark** switch at the top right changes
 it to light, and the choice is remembered.

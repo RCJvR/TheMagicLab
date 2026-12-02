@@ -664,7 +664,6 @@ def run_gui(initial_zip=None):
 
     root = tk.Tk()
     root.title("Slideshow Maker")
-    root.minsize(700, 0)
     try:  # window / taskbar icon; the file sits beside the script or inside the exe
         here = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
         root.iconphoto(True, tk.PhotoImage(file=os.path.join(here, "icon.png")))
@@ -688,8 +687,37 @@ def run_gui(initial_zip=None):
         root.after(100, pump)
     root.after(100, pump)
 
-    frm = ttk.Frame(root, padding=(18, 14)); frm.pack(fill="both", expand=True)
-    frm.columnconfigure(0, weight=1)
+    scrollers = []  # tick-list canvases that scroll with the mouse wheel when the pointer is over them
+
+    # Layout for small screens: the progress bar and Create button stay pinned at the bottom;
+    # everything above sits in a scrollable area that only shows a scrollbar if it does not fit.
+    bottom = ttk.Frame(root, padding=(18, 4, 18, 12)); bottom.pack(side="bottom", fill="x")
+    vsb = ttk.Scrollbar(root, orient="vertical")
+    body = tk.Canvas(root, highlightthickness=0); body.pack(side="left", fill="both", expand=True)
+    vsb.config(command=body.yview); body.config(yscrollcommand=vsb.set)
+    frm = ttk.Frame(body, padding=(18, 8)); frm.columnconfigure(0, weight=1)
+    body_win = body.create_window((0, 0), window=frm, anchor="nw")
+
+    def fit_scroll(_e=None):
+        body.configure(scrollregion=(0, 0, frm.winfo_reqwidth(), frm.winfo_reqheight()))
+        body.itemconfigure(body_win, width=body.winfo_width())
+        if frm.winfo_reqheight() > body.winfo_height() + 1:
+            if not vsb.winfo_ismapped():
+                vsb.pack(side="right", fill="y", before=body)
+        elif vsb.winfo_ismapped():
+            vsb.pack_forget(); body.yview_moveto(0)
+    frm.bind("<Configure>", fit_scroll); body.bind("<Configure>", fit_scroll)
+
+    def wheel(ev):
+        w = root.winfo_containing(ev.x_root, ev.y_root)
+        step = -1 * (ev.delta // 120)
+        while w is not None:
+            if w in scrollers:
+                w.yview_scroll(step, "units"); return
+            w = w.master
+        if vsb.winfo_ismapped():
+            body.yview_scroll(step, "units")
+    root.bind_all("<MouseWheel>", wheel)
 
     muted_labels = []
 
@@ -697,13 +725,13 @@ def run_gui(initial_zip=None):
         lb = tk.Label(parent, anchor="w", **kw); muted_labels.append(lb); return lb
 
     # ---- header: icon, name, light/dark switch
-    head = ttk.Frame(frm); head.grid(row=0, column=0, sticky="we", pady=(0, 10)); head.columnconfigure(1, weight=1)
+    head = ttk.Frame(frm); head.grid(row=0, column=0, sticky="we", pady=(0, 6)); head.columnconfigure(1, weight=1)
     try:
         import base64
         buf = io.BytesIO()
-        Image.open(os.path.join(here, "icon.png")).convert("RGBA").resize((46, 46), Image.LANCZOS).save(buf, "PNG")
+        Image.open(os.path.join(here, "icon.png")).convert("RGBA").resize((38, 38), Image.LANCZOS).save(buf, "PNG")
         logo = tk.PhotoImage(data=base64.b64encode(buf.getvalue()))
-        ttk.Label(head, image=logo).grid(row=0, column=0, rowspan=2, padx=(0, 12))
+        ttk.Label(head, image=logo).grid(row=0, column=0, rowspan=2, padx=(0, 10))
         head.logo = logo  # keep a reference
     except Exception:
         pass
@@ -719,7 +747,7 @@ def run_gui(initial_zip=None):
     class Checklist:
         def __init__(self, parent, row, clear_text=None, height=150):
             self.rows = []
-            box = ttk.Frame(parent); box.grid(row=row, column=0, columnspan=4, sticky="we", pady=(8, 0))
+            box = ttk.Frame(parent); box.grid(row=row, column=0, columnspan=4, sticky="we", pady=(6, 0))
             box.columnconfigure(0, weight=1)
             self.cv = tk.Canvas(box, height=height, highlightthickness=0)
             sb = ttk.Scrollbar(box, orient="vertical", command=self.cv.yview)
@@ -727,8 +755,7 @@ def run_gui(initial_zip=None):
             self.inner.bind("<Configure>", lambda e: self.cv.configure(scrollregion=self.cv.bbox("all")))
             self.cv.create_window((0, 0), window=self.inner, anchor="nw"); self.cv.configure(yscrollcommand=sb.set)
             self.cv.grid(row=0, column=0, sticky="we"); sb.grid(row=0, column=1, sticky="ns")
-            self.cv.bind("<Enter>", lambda e: self.cv.bind_all("<MouseWheel>", lambda ev: self.cv.yview_scroll(-1 * (ev.delta // 120), "units")))
-            self.cv.bind("<Leave>", lambda e: self.cv.unbind_all("<MouseWheel>"))
+            scrollers.append(self.cv)
             tools = ttk.Frame(box); tools.grid(row=1, column=0, columnspan=2, sticky="w", pady=(6, 0))
             ttk.Button(tools, text="Tick all", command=lambda: self.set_all(True)).pack(side="left")
             ttk.Button(tools, text="Untick all", command=lambda: self.set_all(False)).pack(side="left", padx=6)
@@ -821,7 +848,7 @@ def run_gui(initial_zip=None):
         return True
 
     # ================= tab 1: Announcements
-    t1 = ttk.Frame(nb, padding=14); nb.add(t1, text="  Announcements  ")
+    t1 = ttk.Frame(nb, padding=10); nb.add(t1, text="  Announcements  ")
     t1.columnconfigure(1, weight=1)
     ttk.Label(t1, text="Location").grid(row=0, column=0, sticky="w")
     loc = tk.StringVar()
@@ -832,7 +859,7 @@ def run_gui(initial_zip=None):
     zp = tk.StringVar()
     ttk.Entry(t1, textvariable=zp).grid(row=1, column=1, sticky="we", padx=8, pady=4)
     zb = ttk.Button(t1, text="Choose…"); zb.grid(row=1, column=2)
-    A = Checklist(t1, 2, height=250)  # taller: this tab has fewer rows above the list
+    A = Checklist(t1, 2, height=170)
 
     def refresh_locs():
         locs = parse_locations(load_locations_text())
@@ -879,7 +906,7 @@ def run_gui(initial_zip=None):
     ed_btn.config(command=edit_locations)
 
     # ================= tab 2: Worship
-    t2 = ttk.Frame(nb, padding=14); nb.add(t2, text="  Worship  ")
+    t2 = ttk.Frame(nb, padding=10); nb.add(t2, text="  Worship  ")
     t2.columnconfigure(1, weight=1)
     yt = tk.StringVar(); dbx = tk.StringVar()
     ttk.Label(t2, text="YouTube or web link").grid(row=0, column=0, sticky="w")
@@ -891,11 +918,10 @@ def run_gui(initial_zip=None):
     ttk.Label(t2, text="Videos or images").grid(row=2, column=0, sticky="w")
     fb = ttk.Button(t2, text="Add files from this computer…"); fb.grid(row=2, column=1, sticky="w", padx=8, pady=3)
     muted(t2, wraplength=560, justify="left", text=(
-        "A Dropbox link can be a folder (you tick its files) or a single video or image (added as it is). "
-        "YouTube links play inside the slide when you present (internet needed; nothing is downloaded from YouTube). "
-        "If PowerPoint says \"Cannot Play Media\", set YouTube links to \"Open in the browser\" in the options.")
+        "A Dropbox link can be a folder or a single video or image. YouTube links play inside the slide "
+        "(internet needed). If PowerPoint says \"Cannot Play Media\", choose \"Open in the browser\" under Options.")
     ).grid(row=3, column=0, columnspan=4, sticky="w")
-    W = Checklist(t2, 4, "Remove all")
+    W = Checklist(t2, 4, "Remove all", height=120)
     counter = {"n": 0}
 
     def add_link():
@@ -943,20 +969,20 @@ def run_gui(initial_zip=None):
     fb.config(command=add_files)
 
     # ================= options
-    op = ttk.LabelFrame(frm, text="  Options for the whole presentation  ", padding=12)
-    op.grid(row=2, column=0, sticky="we", pady=6)
+    op = ttk.Frame(nb, padding=10); nb.add(op, text="  Options  ")
+    op.columnconfigure(1, weight=1); op.columnconfigure(3, weight=1)
     title = tk.StringVar(); bgc = tk.StringVar(value="#000000")
     order = tk.StringVar(value="File name"); fit = tk.StringVar(value="Fit whole picture"); size = tk.StringVar(value="2560")
     ytmode = tk.StringVar(value="Play inside the slide")
     b = {k: tk.BooleanVar(value=d) for k, d in (("title_slide", True), ("sections", True), ("captions", False), ("notes", False), ("wide", True))}
     ttk.Label(op, text="Presentation title (optional)").grid(row=0, column=0, sticky="w")
-    ttk.Entry(op, textvariable=title, width=34).grid(row=0, column=1, columnspan=3, sticky="we", padx=8, pady=2)
+    ttk.Entry(op, textvariable=title, width=30).grid(row=0, column=1, columnspan=3, sticky="we", padx=8, pady=2)
     for i, (lab, var, vals) in enumerate((("Order of files in a folder", order, ["File name", "Date in zip", "Order in zip"]),
                                           ("Image fit", fit, ["Fit whole picture", "Fill slide (crops edges)"]),
                                           ("Max image size (px)", size, ["1920", "2560", "Original"]),
                                           ("YouTube links", ytmode, ["Play inside the slide", "Open in the browser"]))):
         ttk.Label(op, text=lab).grid(row=1 + i // 2, column=(i % 2) * 2, sticky="w", pady=2)
-        ttk.Combobox(op, textvariable=var, values=vals, state="readonly", width=22).grid(row=1 + i // 2, column=(i % 2) * 2 + 1, padx=8, sticky="w")
+        ttk.Combobox(op, textvariable=var, values=vals, state="readonly", width=20).grid(row=1 + i // 2, column=(i % 2) * 2 + 1, padx=8, sticky="w")
     bgb = ttk.Button(op, text="Background colour…"); bgb.grid(row=3, column=0, sticky="w", pady=2)
     bgl = tk.Label(op, textvariable=bgc, width=10, bg="#000000", fg="#ffffff"); bgl.grid(row=3, column=1, sticky="w", padx=8)
 
@@ -971,9 +997,10 @@ def run_gui(initial_zip=None):
         ttk.Checkbutton(op, text=lab, variable=b[k]).grid(row=4 + i // 2, column=(i % 2) * 2, columnspan=2, sticky="w")
 
     # ================= create
-    bar = ttk.Progressbar(frm, maximum=100); bar.grid(row=3, column=0, sticky="we", pady=(8, 2))
-    status = muted(frm, text="", wraplength=680, justify="left"); status.grid(row=4, column=0, sticky="w", pady=2)
-    go = ttk.Button(frm, text="Create PowerPoint", state="disabled", style="Big.Accent.TButton"); go.grid(row=5, column=0, pady=(8, 2))
+    bottom.columnconfigure(0, weight=1)
+    bar = ttk.Progressbar(bottom, maximum=100); bar.grid(row=0, column=0, columnspan=2, sticky="we", pady=(0, 6))
+    status = muted(bottom, text="", wraplength=440, justify="left"); status.grid(row=1, column=0, sticky="w")
+    go = ttk.Button(bottom, text="Create PowerPoint", state="disabled", style="Big.Accent.TButton"); go.grid(row=1, column=1, sticky="e", padx=(12, 0))
 
     def on_progress(d, t, txt):
         ui(lambda: (bar.config(value=100 * d / max(t, 1)), status.config(text=txt)))
@@ -1017,15 +1044,26 @@ def run_gui(initial_zip=None):
         muted = "#9aa0a6" if is_dark else "#5f6368"
         st_.configure("Muted.TLabel", foreground=muted)
         st_.map("Muted.TLabel", foreground=[("!disabled", muted)])
-        st_.configure("Title.TLabel", font=(fam, 20, "bold"))
-        st_.configure("Big.Accent.TButton", padding=(34, 10), font=(fam, 11, "bold"))
+        st_.configure("Title.TLabel", font=(fam, 16, "bold"))
+        st_.configure("Big.Accent.TButton", padding=(26, 8), font=(fam, 11, "bold"))
         bgc_ = st_.lookup("TFrame", "background") or ("#1c1c1c" if is_dark else "#fafafa")
+        body.configure(bg=bgc_)
         for cl in (A, W):
             cl.cv.configure(bg=bgc_)
         font_ = st_.lookup("TLabel", "font") or "TkDefaultFont"
         for lb in muted_labels:
             lb.configure(fg=muted, bg=bgc_, font=font_)
     apply_theme(dark.get())
+
+    # size the window to its content, but never larger than the screen (leaving room for the
+    # title bar and taskbar); anything that does not fit scrolls
+    root.update_idletasks()
+    sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
+    want_w, want_h = frm.winfo_reqwidth() + 20, frm.winfo_reqheight() + bottom.winfo_reqheight() + 4
+    w, h = min(want_w, sw - 40), min(want_h, sh - 110)
+    root.geometry(f"{w}x{h}+{max(0, (sw - w) // 2)}+{max(0, (sh - h) // 3)}")
+    root.minsize(min(520, w), min(360, h))
+    fit_scroll()
 
     if initial_zip:
         load_announcements(initial_zip, initial_zip)
