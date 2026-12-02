@@ -5918,6 +5918,7 @@ function _renderClassGrid() {
     card.className = 'class-card';
     card.dataset.grade   = _cfGradeKey(cls);
     card.dataset.subject = _cfSubjectKey(cls);
+    card.dataset.year    = _cfYearKey(cls);
     card.innerHTML = `
       <div class="class-card-header">
         <div class="class-icon"><i data-lucide="school" style="width:20px;height:20px;"></i></div>
@@ -5960,12 +5961,13 @@ function _renderClassGrid() {
   _buildClassFilter();
 }
 
-// ── Class list filter (grade / subject) ──
+// ── Class list filter (grade / subject / year created) ──
 // The choice lasts for this browser tab (sessionStorage), so creating a
 // class or coming back from a class's detail view keeps it.
 const _CF_NONE = '__none';
 function _cfGradeKey(cls)   { return cls.grade ? String(cls.grade) : _CF_NONE; }
 function _cfSubjectKey(cls) { const s = (cls.subject || '').trim().toLowerCase(); return s || _CF_NONE; }
+function _cfYearKey(cls)    { const y = cls.created_at ? new Date(cls.created_at).getFullYear() : NaN; return isNaN(y) ? _CF_NONE : String(y); }
 function _cfSaved() {
   try { return JSON.parse(sessionStorage.getItem('ml-class-filter')) || {}; } catch { return {}; }
 }
@@ -5978,44 +5980,50 @@ function _cfFill(sel, allLabel, entries, saved) {
 function _buildClassFilter() {
   const wrap = document.getElementById('class-filter');
   if (!wrap) return;
-  const grades = new Map(), subjects = new Map();
+  const grades = new Map(), subjects = new Map(), years = new Map();
   _classes.forEach(cls => {
-    const g = _cfGradeKey(cls), s = _cfSubjectKey(cls);
+    const g = _cfGradeKey(cls), s = _cfSubjectKey(cls), y = _cfYearKey(cls);
     if (!grades.has(g))   grades.set(g, g === _CF_NONE ? 'No grade' : `Grade ${cls.grade}`);
     if (!subjects.has(s)) subjects.set(s, s === _CF_NONE ? 'No subject' : cls.subject.trim());
+    if (!years.has(y))    years.set(y, y === _CF_NONE ? 'Unknown' : y);
   });
   // Nothing to tell apart: hide the row and show every class
-  if (_classes.length < 2 || (grades.size < 2 && subjects.size < 2)) {
+  if (_classes.length < 2 || (grades.size < 2 && subjects.size < 2 && years.size < 2)) {
     wrap.hidden = true;
-    _applyClassFilter('', '');
+    _applyClassFilter('', '', '');
     return;
   }
   const last = (k) => k === _CF_NONE ? 1 : 0; // "No grade/subject" goes last
   const gradeList = [...grades].sort((a, b) => last(a[0]) - last(b[0]) || Number(a[0]) - Number(b[0]));
   const subjList  = [...subjects].sort((a, b) => last(a[0]) - last(b[0]) || a[1].localeCompare(b[1]));
+  const yearList  = [...years].sort((a, b) => last(a[0]) - last(b[0]) || Number(b[0]) - Number(a[0])); // newest first
   const saved = _cfSaved();
   _cfFill(document.getElementById('cf-grade'),   'All grades',   gradeList, saved.grade);
   _cfFill(document.getElementById('cf-subject'), 'All subjects', subjList,  saved.subject);
+  _cfFill(document.getElementById('cf-year'),    'All years',    yearList,  saved.year);
   document.getElementById('cf-grade').closest('label').hidden   = grades.size < 2;
   document.getElementById('cf-subject').closest('label').hidden = subjects.size < 2;
+  document.getElementById('cf-year').closest('label').hidden    = years.size < 2;
   wrap.hidden = false;
   _onClassFilterChange();
 }
 function _onClassFilterChange() {
   const grade   = document.getElementById('cf-grade').value;
   const subject = document.getElementById('cf-subject').value;
-  try { sessionStorage.setItem('ml-class-filter', JSON.stringify({ grade, subject })); } catch {}
-  _applyClassFilter(grade, subject);
+  const year    = document.getElementById('cf-year').value;
+  try { sessionStorage.setItem('ml-class-filter', JSON.stringify({ grade, subject, year })); } catch {}
+  _applyClassFilter(grade, subject, year);
 }
-function _applyClassFilter(grade, subject) {
+function _applyClassFilter(grade, subject, year) {
   let shown = 0;
   const cards = document.querySelectorAll('#class-grid .class-card');
   cards.forEach(card => {
-    const ok = (!grade || card.dataset.grade === grade) && (!subject || card.dataset.subject === subject);
+    const ok = (!grade || card.dataset.grade === grade) && (!subject || card.dataset.subject === subject)
+            && (!year || card.dataset.year === year);
     card.hidden = !ok;
     if (ok) shown++;
   });
-  const filtered = !!(grade || subject);
+  const filtered = !!(grade || subject || year);
   const count = document.getElementById('cf-count');
   if (count) count.textContent = filtered ? `Showing ${shown} of ${cards.length} classes` : '';
   const clear = document.getElementById('cf-clear');
@@ -6026,6 +6034,7 @@ function _applyClassFilter(grade, subject) {
 function _clearClassFilter() {
   document.getElementById('cf-grade').value = '';
   document.getElementById('cf-subject').value = '';
+  document.getElementById('cf-year').value = '';
   _onClassFilterChange();
 }
 
