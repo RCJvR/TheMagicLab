@@ -5927,8 +5927,8 @@ function _renderClassGrid() {
           ${cls.invite_code}
         </div>
       </div>
-      <div class="class-name">${cls.name}</div>
-      <div class="class-meta">${cls.grade ? `Grade ${cls.grade}` : ''}${cls.subject ? ` · ${cls.subject}` : ''} · ${cls.co_teacher ? 'Co-teaching' : `Created ${_fmtDate(cls.created_at)}`}</div>
+      <div class="class-name">${_esc(cls.name)}</div>
+      <div class="class-meta">${cls.grade ? `Grade ${cls.grade}` : ''}${cls.subject ? ` · ${_esc(cls.subject)}` : ''} · ${cls.co_teacher ? 'Co-teaching' : `Created ${_fmtDate(cls.created_at)}`}</div>
       <div class="class-stats">
         <div><div class="class-stat-val" id="cls-count-${cls.id}">—</div><div class="class-stat-lbl">Learners</div></div>
         <div><div class="class-stat-val" id="cls-lessons-${cls.id}">—</div><div class="class-stat-lbl">Lessons done</div></div>
@@ -6072,14 +6072,20 @@ async function _updateStats() {
   document.getElementById('stat-active').textContent   = activeCount;
 }
 
+function _fillClassDetailHeader(cls) {
+  document.getElementById('detail-class-name').textContent = cls.name;
+  document.getElementById('detail-class-meta').textContent =
+    `${cls.grade ? `Grade ${cls.grade}` : ''}${cls.subject ? ` · ${cls.subject}` : ''} · Invite: ${cls.invite_code}`;
+}
+
 async function openClassDetail(cls) {
   _selectedClassId = cls.id;
   document.querySelectorAll('.class-card').forEach(c => c.classList.remove('selected'));
 
   document.getElementById('class-detail-wrap').style.display = '';
-  document.getElementById('detail-class-name').textContent = cls.name;
-  document.getElementById('detail-class-meta').textContent =
-    `${cls.grade ? `Grade ${cls.grade}` : ''}${cls.subject ? ` · ${cls.subject}` : ''} · Invite: ${cls.invite_code}`;
+  _fillClassDetailHeader(cls);
+  // Only the teacher who created the class may edit it (co-teachers can't)
+  document.getElementById('edit-class-btn').hidden = !!cls.co_teacher;
 
   const inviteEl = document.getElementById('detail-invite-display');
   inviteEl.innerHTML = `<i data-lucide="clipboard-copy" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px"></i>${cls.invite_code}`;
@@ -6206,7 +6212,7 @@ function _renderStudentTable(students, progress, classId) {
 let _assignSelectedClassId = null;
 
 function _populateAssignmentClassPickers() {
-  const opts = _classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  const opts = _classes.map(c => `<option value="${c.id}">${_esc(c.name)}</option>`).join('');
   const empty = '<option value="">No classes yet</option>';
 
   ['assign-class-select', 'ca-class', 'lg-class'].forEach(id => {
@@ -6724,6 +6730,7 @@ function _getLevelNum(xp) {
 // ── Create class modal ──
 let _ccSelectedGrade = null;
 let _ccCloseTimer = null;
+let _ccEditCls = null; // set while the modal is editing an existing class
 // Every opening starts a fresh flow: cleared fields and a working button,
 // even if the last class was just created (the button said "Done ✓").
 function _resetCreateClassForm() {
@@ -6732,10 +6739,61 @@ function _resetCreateClassForm() {
   document.getElementById('cc-subject').value = '';
   document.querySelectorAll('#cc-grade-row .grade-chip').forEach(c => c.classList.remove('selected'));
   _ccSelectedGrade = null;
+  _ccEditCls = null;
+  document.getElementById('cc-title').textContent = 'Create a new class';
+  document.getElementById('cc-sub').textContent = "Your learners will join using the invite code you'll receive.";
   const btn = document.getElementById('cc-submit');
   btn.disabled = false; btn.textContent = 'Create Class';
   const msg = document.getElementById('cc-msg');
   msg.textContent = ''; msg.className = 'msg';
+}
+// Same form, filled in with the open class. The invite code never changes.
+function openEditClassModal() {
+  const cls = _classes.find(c => c.id === _selectedClassId);
+  if (!cls || cls.co_teacher) return;
+  _resetCreateClassForm();
+  _ccEditCls = cls;
+  document.getElementById('cc-title').textContent = 'Edit class';
+  document.getElementById('cc-sub').textContent = 'The invite code stays the same, so learners who have already joined are not affected.';
+  document.getElementById('cc-name').value = cls.name || '';
+  document.getElementById('cc-subject').value = cls.subject || '';
+  _ccSelectedGrade = cls.grade ?? null; // kept even if this grade has no chip
+  document.querySelector(`#cc-grade-row .grade-chip[data-grade="${cls.grade}"]`)?.classList.add('selected');
+  document.getElementById('cc-submit').textContent = 'Save changes';
+  document.getElementById('createClassModal').classList.add('open');
+  document.getElementById('cc-name').focus();
+}
+async function _submitEditClass() {
+  const cls     = _ccEditCls;
+  const name    = document.getElementById('cc-name').value.trim();
+  const subject = document.getElementById('cc-subject').value.trim();
+  const btn     = document.getElementById('cc-submit');
+  const msg     = document.getElementById('cc-msg');
+  if (!name) { msg.textContent = 'Please enter a class name.'; msg.className = 'msg err'; return; }
+
+  btn.disabled = true; btn.textContent = 'Saving…';
+  const { data, error } = await window.MagicLabAuth._supabase()
+    .from('classes')
+    .update({ name, grade: _ccSelectedGrade, subject: subject || null })
+    .eq('id', cls.id)
+    .select('name, grade, subject')
+    .maybeSingle();
+
+  if (error || !data) {
+    msg.textContent = error ? error.message : 'Could not save. Only the teacher who created a class can edit it.';
+    msg.className = 'msg err';
+    btn.disabled = false; btn.textContent = 'Save changes';
+    return;
+  }
+
+  Object.assign(cls, data);
+  _renderClassGrid();
+  _populateAssignmentClassPickers();
+  if (_selectedClassId === cls.id) _fillClassDetailHeader(cls);
+  msg.className = 'msg ok';
+  msg.textContent = '✓ Class updated.';
+  btn.textContent = 'Saved ✓';
+  _ccCloseTimer = setTimeout(closeCreateModal, 1000);
 }
 function openCreateModal() {
   _resetCreateClassForm();
@@ -6756,6 +6814,7 @@ function selectGrade(btn) {
   _ccSelectedGrade = parseInt(btn.dataset.grade);
 }
 async function submitCreateClass() {
+  if (_ccEditCls) return _submitEditClass();
   const name    = document.getElementById('cc-name').value.trim();
   const subject = document.getElementById('cc-subject').value.trim();
   const btn     = document.getElementById('cc-submit');
@@ -7062,7 +7121,7 @@ function _renderATPTermHTML(data) {
 
 function _renderATPCycleHTML(data) {
   const classOpts = _classes
-    .map(c => `<option value="${c.id}">${c.name}${c.grade ? ` (Gr ${c.grade})` : ''}</option>`).join('');
+    .map(c => `<option value="${c.id}">${_esc(c.name)}${c.grade ? ` (Gr ${c.grade})` : ''}</option>`).join('');
   return `
     <div class="atp-form-row">
       <label for="atpCycleClass" class="atp-form-label">Which class is this cycle for?</label>
