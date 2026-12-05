@@ -2836,4 +2836,52 @@
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.html"/>
   </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/planet-earth.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/surface-of-the-earth.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/sedimentary-rocks.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/fossils.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/fossils.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/fossils.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/fossils.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr5/earth/fossils.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/fossils.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr5/earth/fossils.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/earth/fossils.html"/>
+  </url>
 </urlset>

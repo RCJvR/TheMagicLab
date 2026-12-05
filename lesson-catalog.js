@@ -4453,6 +4453,31 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 5 — Planet Earth & Beyond",
+      "lessons": [
+        {
+          "value": "Planet Earth",
+          "label": "Planet Earth",
+          "ref": "ss:5:earth/planet-earth"
+        },
+        {
+          "value": "The surface of the Earth",
+          "label": "The surface of the Earth",
+          "ref": "ss:5:earth/surface-of-the-earth"
+        },
+        {
+          "value": "Sedimentary rocks",
+          "label": "Sedimentary rocks",
+          "ref": "ss:5:earth/sedimentary-rocks"
+        },
+        {
+          "value": "Fossils",
+          "label": "Fossils",
+          "ref": "ss:5:earth/fossils"
+        }
+      ]
+    },
+    {
       "group": "Grade 7 — Life & Living",
       "lessons": [
         {

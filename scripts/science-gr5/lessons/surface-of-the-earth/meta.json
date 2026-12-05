@@ -1,0 +1,3 @@
+{ "dir": "earth", "slug": "surface-of-the-earth", "num": 15, "term": 4, "bodyClass": "third-yellow",
+  "strand": { "en": "Planet Earth &amp; Beyond", "af": "Planeet Aarde en die Ruimte" },
+  "css": "    .soil-tbl{width:100%;border-collapse:collapse;font-size:15px}\n    .soil-tbl th,.soil-tbl td{border:1px solid rgba(255,255,255,.12);padding:6px 8px;text-align:left}\n    .soil-tbl th{color:var(--c-soft);font-family:var(--fd)}\n    .two-slopes{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n    @media(max-width:520px){.soil-tbl{font-size:13px}}\n" }

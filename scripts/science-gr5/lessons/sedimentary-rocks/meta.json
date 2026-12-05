@@ -1,0 +1,12 @@
+{
+ "dir": "earth",
+ "slug": "sedimentary-rocks",
+ "num": 16,
+ "term": 4,
+ "bodyClass": "third-pink",
+ "strand": {
+  "en": "Planet Earth &amp; Beyond",
+  "af": "Planeet Aarde en die Ruimte"
+ },
+ "css": "    .chips.names button{font-size:15px}\n    #cl-svg [data-l]{cursor:pointer}\n    #cl-svg [data-l]:hover{opacity:.85}\n    .use-q{font-weight:800;margin:4px 0 8px}\n    .steps{display:grid;gap:8px;margin:14px 0 18px}\n    .step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-left:4px solid #4ade80;border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.5}\n    .step b{display:block;font-family:var(--fd);color:#86efac}\n"
+}

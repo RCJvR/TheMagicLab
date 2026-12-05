@@ -1,0 +1,37 @@
+    <div class="sim c-green" id="sim-rock">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="rk-svg" viewBox="0 0 300 260" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="timePassed"></div><div class="day" id="rk-time"></div></div>
+          <input class="slider" id="rk-step" type="range" min="0" max="4" step="1" value="0" data-ta="timePassed">
+          <div class="row"><button class="btn" id="rk-next" type="button" data-t="moreTime"></button><button class="btn ghost" id="rk-reset" type="button" data-t="restart"></button></div>
+          <div><span class="tagline" id="rk-tag"></span></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="rk-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-erosion">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="er-svg" viewBox="0 0 520 230" role="img" data-ta="s2aria"></svg></div>
+      <div class="row"><button class="btn" id="er-rain" type="button" data-t="rain"></button><button class="btn ghost" id="er-reset" type="button" data-t="restart"></button><span class="score" id="er-score"></span></div>
+      <div class="s-fb info" id="er-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-soil">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sl-svg" viewBox="0 0 300 280" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="s3pick"></div><div class="seg" id="sl-kind"><button type="button" data-v="sandy" aria-pressed="true" data-t="sandy"></button><button type="button" data-v="clayey" aria-pressed="false" data-t="clayey"></button><button type="button" data-v="loamy" aria-pressed="false" data-t="loamy"></button></div></div>
+          <div class="row"><button class="btn" id="sl-pour" type="button" data-t="pour"></button><button class="btn ghost" id="sl-reset" type="button" data-t="restart"></button></div>
+          <table class="soil-tbl" id="sl-tbl"></table>
+        </div>
+      </div>
+      <div class="stage wide" data-ml-no-theme><svg id="sl-graph" viewBox="0 0 360 200" role="img" data-ta="graphAria"></svg></div>
+      <div class="s-fb info" id="sl-fb" aria-live="polite"></div>
+    </div>

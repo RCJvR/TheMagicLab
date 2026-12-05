@@ -1,0 +1,12 @@
+{
+ "dir": "earth",
+ "slug": "planet-earth",
+ "num": 14,
+ "term": 4,
+ "bodyClass": "third-pink",
+ "strand": {
+  "en": "Planet Earth &amp; Beyond",
+  "af": "Planeet Aarde en die Ruimte"
+ },
+ "css": "    .chain.planets{gap:6px}\n    .chain.planets .slot{width:76px;min-height:96px;font-size:13px}\n    .planet-btns{display:flex;flex-wrap:wrap;gap:8px}\n    .planet-btns button{font-family:var(--fd);font-weight:800;font-size:15px;border-radius:12px;padding:8px 12px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:rgba(226,232,240,.9);display:inline-flex;align-items:center;gap:6px}\n    .planet-btns button:disabled{opacity:.35;cursor:default}\n    .planet-btns i{display:inline-block;border-radius:50%}\n    .chain .slot{border:2px dashed var(--c-line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;color:#fff;text-align:center;padding:6px}\n    .chain .slot.full{border-style:solid;border-color:var(--c);background:var(--c-bg)}\n    .chain{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}\n    #ss-svg [data-p]{cursor:pointer}\n    @media(max-width:520px){.chain.planets .slot{width:62px;min-height:66px;font-size:11px}}\n"
+}

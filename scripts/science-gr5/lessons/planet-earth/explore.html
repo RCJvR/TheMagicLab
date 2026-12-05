@@ -1,0 +1,38 @@
+    <div class="sim c-green" id="sim-orbit">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="or-svg" viewBox="0 0 320 320" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div class="row readouts"><div><div class="ctl-l" data-t="days"></div><div class="day" id="or-days">0</div></div><div><div class="ctl-l" data-t="years"></div><div class="day" id="or-years">0</div></div></div>
+          <div class="row"><button class="btn" id="or-play" type="button" data-t="play"></button><button class="btn ghost" id="or-month" type="button" data-t="plus30"></button><button class="btn ghost" id="or-reset" type="button" data-t="restart"></button></div>
+          <div><span class="tagline" id="or-tag"></span></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="or-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-spin">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sp-svg" viewBox="0 0 320 300" role="img" data-ta="s2aria"></svg><div class="skel-note" data-t="viewNote" style="font-size:14px;color:var(--muted);text-align:center;margin-top:6px"></div></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="time"></div><div class="day" id="sp-time">12:00</div></div>
+          <input class="slider" id="sp-hour" type="range" min="0" max="24" step="0.5" value="12" data-ta="time">
+          <div class="row"><button class="btn" id="sp-play" type="button" data-t="spin"></button></div>
+          <div><span class="tagline" id="sp-tag"></span></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="sp-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-solar">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="ss-svg" viewBox="0 0 560 170" role="img" data-ta="s3aria"></svg></div>
+      <div class="s-fb info" id="ss-fb" aria-live="polite"></div>
+      <div><div class="ctl-l" data-t="s3order"></div><div class="chain planets" id="ss-chain"></div></div>
+      <div class="planet-btns" id="ss-btns"></div>
+      <div class="row"><button class="btn ghost" id="ss-reset" type="button" data-t="restart"></button><span class="score" id="ss-score"></span></div>
+    </div>

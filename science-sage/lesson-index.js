@@ -33,7 +33,11 @@ window.SS_LESSON_INDEX = {
     "energy/stored-energy-in-fuels": "Stored energy in fuels",
     "energy/energy-and-electricity": "Energy and electricity",
     "energy/energy-and-movement": "Energy and movement",
-    "systems/wheels-and-axles": "Systems for moving things"
+    "systems/wheels-and-axles": "Systems for moving things",
+    "earth/planet-earth": "Planet Earth",
+    "earth/surface-of-the-earth": "The surface of the Earth",
+    "earth/sedimentary-rocks": "Sedimentary rocks",
+    "earth/fossils": "Fossils"
   },
   7: {
     "life/biodiversity": "Biodiversity & classification",
