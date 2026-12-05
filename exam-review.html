@@ -27,7 +27,10 @@
   <div id="app" hidden>
     <div class="xm-bp" id="rStats"></div>
     <div class="gg-top">
-      <button class="gg-btn gg-btn--primary" type="button" id="btnMark">Mark all handed-in scripts</button>
+      <button class="gg-btn gg-btn--primary" type="button" id="btnBatch" title="Half the cost. Results usually within the hour (at most 24 hours).">Mark all as a batch (half price)</button>
+      <button class="gg-btn" type="button" id="btnMark" title="Full price, marked now, a few scripts at a time.">Mark now, one by one</button>
+      <button class="gg-btn gg-btn--sm" type="button" id="btnBatchCheck" hidden>Check for results</button>
+      <button class="gg-btn gg-btn--sm" type="button" id="btnBatchCancel" hidden>Cancel the batch</button>
       <span class="gg-hint" id="markProg" aria-live="polite"></span>
     </div>
     <p class="gg-err" id="rErr" role="alert"></p>

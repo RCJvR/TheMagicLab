@@ -84,9 +84,73 @@ function stats() {
     `<div><b>${done}</b><span>marked${errs ? `, <span style="color:var(--crit)">${errs} failed</span>` : ''}</span></div>` +
     `<div><b>${fl}</b><span>answers to check (AI unsure or a possible extra answer)</span></div>` +
     `<div><b>${Math.round((tokIn + tokOut) / 1000)}k</b><span>AI tokens used (about $${((tokIn * 1.2 + tokOut * 20) / 1e6).toFixed(2)})</span></div>`;
-  $('btnMark').textContent = done && done === sub.length ? 'All handed-in scripts are marked' : (done ? `Mark the ${sub.length - done} unmarked scripts` : 'Mark all handed-in scripts');
-  $('btnMark').disabled = busy || done === sub.length;
+  const left = sub.length - done, inBatch = !!openBatch;
+  $('btnBatch').textContent = inBatch ? 'A batch is being marked' : !left ? 'All handed-in scripts are marked' : `Mark ${done ? 'the ' + left + ' unmarked scripts' : 'all ' + left + ' scripts'} as a batch (half price)`;
+  $('btnBatch').disabled = busy || inBatch || !left;
+  $('btnMark').textContent = 'Mark now, one by one';
+  $('btnMark').disabled = busy || inBatch || !left;
+  $('btnBatchCheck').hidden = $('btnBatchCancel').hidden = !inBatch;
 }
+
+/* ── batch marking (exam-mark-batch): half price, results within the hour as a rule ── */
+let openBatch = null;
+async function loadOpenBatch() {
+  const { data } = await sb().from('exam_mark_batches').select('id, created_at, requests, status').eq('sitting_id', sid).eq('status', 'submitted').order('created_at').limit(1);
+  openBatch = data && data[0] ? data[0] : null;
+}
+async function callBatch(action) {
+  const { data, error } = await sb().functions.invoke('exam-mark-batch', { body: { action, sitting_id: sid } });
+  if (!error) return { ok: true, data };
+  let body = null; try { body = await error.context.json(); } catch (e) {}
+  return { ok: false, code: body && body.error, detail: body && body.detail, message: friendly(error) };
+}
+function batchLine(report) {
+  if (!openBatch) return '';
+  const n = Object.keys(openBatch.requests || {}).length;
+  const mins = Math.max(1, Math.round((Date.now() - Date.parse(openBatch.created_at)) / 60000));
+  const c = report && report.counts;
+  return `Batch of ${n} script${n === 1 ? '' : 's'} sent ${mins} min ago` + (c ? ` · ${c.succeeded || 0} done, ${c.processing || 0} still marking` : '') +
+    '. Results usually come within the hour: press “Check for results”, or come back later.';
+}
+async function checkBatch(quiet) {
+  if (!openBatch) return;
+  if (!quiet) $('markProg').textContent = 'Checking the batch…';
+  const r = await callBatch('collect');
+  if (!r.ok) { $('rErr').textContent = r.code === 'paused' ? (PAUSED[r.detail] || 'AI marking is paused.') : r.message; return; }
+  const rep = (r.data.batches || [])[0];
+  if (rep && rep.status === 'collected') {
+    openBatch = null;
+    await loadAttempts();
+    $('markProg').textContent = `Batch marked: ${rep.marked} script${rep.marked === 1 ? '' : 's'}` + (rep.failed ? `, ${rep.failed} failed (mark those one by one)` : '') + '.';
+    stats(); redraw();
+  } else {
+    $('markProg').textContent = batchLine(rep);
+  }
+}
+$('btnBatch').addEventListener('click', async () => {
+  const waiting = wrote().filter(l => attempts[l.attempt_id].source === 'paper' && !attempts[l.attempt_id].transcript_checked_at).length;
+  if (!confirm('Send every unmarked script as one batch? It costs half as much as marking one by one. Results usually come within the hour (at most 24 hours); you can close this page meanwhile.' +
+    (waiting ? `\n\n${waiting} paper script(s) are not checked yet and will be left out.` : ''))) return;
+  busy = true; stats(); $('rErr').textContent = ''; $('markProg').textContent = 'Sending the batch…';
+  const r = await callBatch('submit');
+  busy = false;
+  if (!r.ok) {
+    $('markProg').textContent = '';
+    $('rErr').textContent = r.code === 'paused' ? (PAUSED[r.detail] || 'AI marking is paused.') : r.code === 'open_batch' ? 'A batch for this sitting is still being marked.' : r.message;
+    stats(); return;
+  }
+  await loadOpenBatch(); await loadAttempts();
+  $('markProg').textContent = r.data.sent ? batchLine() : (r.data.done_now ? `Marked ${r.data.done_now} script(s) with no written answers.` : 'No scripts to mark.') +
+    (r.data.waiting ? ` ${r.data.waiting} paper script(s) still need their transcription checked.` : '');
+  stats(); redraw();
+});
+$('btnBatchCheck').addEventListener('click', () => checkBatch(false));
+$('btnBatchCancel').addEventListener('click', async () => {
+  if (!confirm('Cancel the batch? Scripts not yet marked go back to unmarked, and you can mark them again.')) return;
+  const r = await callBatch('cancel');
+  if (!r.ok) { $('rErr').textContent = r.message; return; }
+  openBatch = null; await loadAttempts(); $('markProg').textContent = 'Batch cancelled.'; stats(); redraw();
+});
 
 /* ── marking through the edge function ── */
 async function callMark(attemptId, itemsOnly) {
@@ -756,5 +820,7 @@ function redraw() { const t = document.querySelector('[data-tab][aria-pressed="t
   $('lnkMonitor').href = 'exam-sit.html?monitor=' + sid;
   $('msg').hidden = true; $('app').hidden = false;
   await loadStability();
+  await loadOpenBatch();
   stats(); tab('q');
+  if (openBatch) checkBatch(true);   // collect a finished batch as soon as the page opens
 })();
