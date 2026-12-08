@@ -11,9 +11,13 @@ planner reaches the exe the next time it is built.
 
 ## Build
 
-On GitHub: the **Build WRO Mat Planner exe** workflow runs whenever this
-folder or `wro-mat-planner/` changes (or run it by hand from the Actions
-tab). Download `WRO-Mat-Planner-windows` from the run's artifacts.
+Download link (always the newest published build):
+https://github.com/RCJvR/TheMagicLab/releases/download/wro-mat-planner/WRO-Mat-Planner.exe
+
+On GitHub: the **Build WRO Mat Planner exe** workflow builds the exe whenever
+this folder or `wro-mat-planner/` changes. Builds from `main`, and manual runs
+from the Actions tab, also replace the exe in the `wro-mat-planner` release.
+Builds from other branches only keep it as a run artifact.
 
 Locally (Windows, Node 22):
 

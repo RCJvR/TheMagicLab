@@ -28,3 +28,36 @@ jobs:
         with:
           name: WRO-Mat-Planner-windows
           path: wro-mat-planner-app/dist/WRO-Mat-Planner.exe
+
+  # Publish to a fixed release so the download link never changes:
+  # https://github.com/RCJvR/TheMagicLab/releases/download/wro-mat-planner/WRO-Mat-Planner.exe
+  # Runs for main and for manual runs, not for every work branch.
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: wro-mat-planner
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: WRO-Mat-Planner-windows
+      - name: Create or update the release
+        run: |
+          NOTES="Offline Windows app of the WRO 2026 RoboMission game mat planner: Senior (Mosaic Masters), Junior (Heritage Heroes) and Elementary (Robot Rockstars) mats.
+
+          Download WRO-Mat-Planner.exe below and double-click it. Nothing to install and no internet needed.
+          If Windows shows \"Windows protected your PC\", click More info, then Run anyway.
+
+          Built from ${GITHUB_SHA::7} on $(date -u +%Y-%m-%d)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes "$NOTES" --target "$GITHUB_SHA"
+            gh release upload "$TAG" WRO-Mat-Planner.exe --clobber
+          else
+            gh release create "$TAG" WRO-Mat-Planner.exe --target "$GITHUB_SHA" \
+              --title "WRO Mat Planner (Windows)" --notes "$NOTES" --latest=false
+          fi
