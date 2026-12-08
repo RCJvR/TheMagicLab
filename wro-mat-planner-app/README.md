@@ -6,7 +6,7 @@ with no browser and no internet connection needed.
 
 The planner's own files are **not** copied into this folder in git:
 `bundle.js` copies `wro-mat-planner/` plus `assets/theme.js` and
-`assets/magic-lab.css` into `site/` at build time. A change to the website
+`assets/magic-lab.css` (plus the bundled `fonts/`) into `site/` at build time. A change to the website
 planner reaches the exe the next time it is built.
 
 ## Build
@@ -28,4 +28,5 @@ Locally (Windows, Node 22):
 - "The Magic Lab" link opens themagiclab.co.za in the default browser.
 - Saved robots, paths, programs and scores live in the app's own storage
   (%APPDATA%\WRO Mat Planner), separate from any browser.
-- Fonts load from the web when online and fall back to system fonts offline.
+- Fonts are bundled in `fonts/` (see `fonts/LICENSES.md`); `bundle.js` swaps
+  the website's online font links for them, so the app needs no internet.
