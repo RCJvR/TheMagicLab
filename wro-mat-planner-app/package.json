@@ -9,7 +9,7 @@
   "scripts": {
     "bundle": "node bundle.js",
     "start": "node bundle.js && electron .",
-    "dist": "node bundle.js && electron-builder --win portable --x64"
+    "dist": "node bundle.js && electron-builder --win nsis zip --x64"
   },
   "devDependencies": {
     "electron": "^33.2.1",
@@ -17,11 +17,28 @@
   },
   "build": {
     "appId": "za.co.themagiclab.wromatplanner",
-    "artifactName": "WRO-Mat-Planner.exe",
-    "files": ["main.js", "preload.js", "prompt.html", "site/**/*"],
+    "files": [
+      "main.js",
+      "preload.js",
+      "prompt.html",
+      "site/**/*"
+    ],
     "win": {
-      "target": "portable",
-      "icon": "icon.png"
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "icon.png",
+      "artifactName": "WRO-Mat-Planner-Portable.${ext}"
+    },
+    "nsis": {
+      "artifactName": "WRO-Mat-Planner-Setup.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "WRO Mat Planner"
     }
   }
 }

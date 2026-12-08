@@ -27,10 +27,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: WRO-Mat-Planner-windows
-          path: wro-mat-planner-app/dist/WRO-Mat-Planner.exe
+          path: |
+            wro-mat-planner-app/dist/WRO-Mat-Planner-Setup.exe
+            wro-mat-planner-app/dist/WRO-Mat-Planner-Portable.zip
 
-  # Publish to a fixed release so the download link never changes:
-  # https://github.com/RCJvR/TheMagicLab/releases/download/wro-mat-planner/WRO-Mat-Planner.exe
+  # Publish to a fixed release so the download links never change:
+  # https://github.com/RCJvR/TheMagicLab/releases/download/wro-mat-planner/WRO-Mat-Planner-Setup.exe
+  # https://github.com/RCJvR/TheMagicLab/releases/download/wro-mat-planner/WRO-Mat-Planner-Portable.zip
   # Runs for main and for manual runs, not for every work branch.
   release:
     needs: build
@@ -50,14 +53,17 @@ jobs:
         run: |
           NOTES="Offline Windows app of the WRO 2026 RoboMission game mat planner: Senior (Mosaic Masters), Junior (Heritage Heroes) and Elementary (Robot Rockstars) mats.
 
-          Download WRO-Mat-Planner.exe below and double-click it. Nothing to install and no internet needed.
-          If Windows shows \"Windows protected your PC\", click More info, then Run anyway.
+          WRO-Mat-Planner-Setup.exe (recommended): double-click to install. No admin rights needed; it adds a desktop shortcut and opens the planner.
+          WRO-Mat-Planner-Portable.zip (USB sticks, no install): right-click > Extract All, then run \"WRO Mat Planner.exe\" inside the extracted folder. Keep all the files together.
+
+          No internet needed after download. If Windows shows \"Windows protected your PC\", click More info, then Run anyway.
 
           Built from ${GITHUB_SHA::7} on $(date -u +%Y-%m-%d)."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --notes "$NOTES" --target "$GITHUB_SHA"
-            gh release upload "$TAG" WRO-Mat-Planner.exe --clobber
+            gh release upload "$TAG" WRO-Mat-Planner-Setup.exe WRO-Mat-Planner-Portable.zip --clobber
+            gh release delete-asset "$TAG" WRO-Mat-Planner.exe -y 2>/dev/null || true
           else
-            gh release create "$TAG" WRO-Mat-Planner.exe --target "$GITHUB_SHA" \
+            gh release create "$TAG" WRO-Mat-Planner-Setup.exe WRO-Mat-Planner-Portable.zip --target "$GITHUB_SHA" \
               --title "WRO Mat Planner (Windows)" --notes "$NOTES" --latest=false
           fi
