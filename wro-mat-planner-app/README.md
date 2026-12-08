@@ -1,0 +1,31 @@
+# WRO Mat Planner — desktop app (Windows exe)
+
+Wraps the web planner in `../wro-mat-planner/` (Senior, Junior and Elementary
+mats) in Electron, so it runs as a single portable `WRO-Mat-Planner.exe`
+with no browser and no internet connection needed.
+
+The planner's own files are **not** copied into this folder in git:
+`bundle.js` copies `wro-mat-planner/` plus `assets/theme.js` and
+`assets/magic-lab.css` into `site/` at build time. A change to the website
+planner reaches the exe the next time it is built.
+
+## Build
+
+On GitHub: the **Build WRO Mat Planner exe** workflow runs whenever this
+folder or `wro-mat-planner/` changes (or run it by hand from the Actions
+tab). Download `WRO-Mat-Planner-windows` from the run's artifacts.
+
+Locally (Windows, Node 22):
+
+    npm ci
+    npm run dist        # -> dist/WRO-Mat-Planner.exe
+    npm start           # run it without packaging
+
+## Desktop differences from the website
+
+- `window.prompt()` does not exist in Electron; `preload.js` replaces it
+  with a small native dialog (`prompt.html`), used by SAVE PATH.
+- "The Magic Lab" link opens themagiclab.co.za in the default browser.
+- Saved robots, paths, programs and scores live in the app's own storage
+  (%APPDATA%\WRO Mat Planner), separate from any browser.
+- Fonts load from the web when online and fall back to system fonts offline.

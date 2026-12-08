@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>WRO Mat Planner</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  body{margin:0;padding:18px;font:14px system-ui,sans-serif;background:#161b26;color:#eee}
+  label{display:block;margin-bottom:10px}
+  input{width:100%;box-sizing:border-box;padding:8px;font:inherit;border-radius:6px;border:1px solid #444;background:#0d1016;color:#eee}
+  .row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+  button{padding:7px 16px;font:inherit;border-radius:6px;border:1px solid #555;background:#232a38;color:#eee;cursor:pointer}
+  button.ok{background:#7c5cff;border-color:#7c5cff}
+</style></head><body>
+<label id="msg"></label><input id="val" autofocus>
+<div class="row"><button id="cancel">Cancel</button><button class="ok" id="ok">OK</button></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('msg').textContent = q.get('m');
+  const v = document.getElementById('val'); v.value = q.get('d'); v.select();
+  const done = (r) => { document.title = 'RESULT:' + JSON.stringify(r); };
+  document.getElementById('ok').onclick = () => done(v.value);
+  document.getElementById('cancel').onclick = () => done(null);
+  addEventListener('keydown', e => { if (e.key === 'Enter') done(v.value); if (e.key === 'Escape') done(null); });
+</script></body></html>

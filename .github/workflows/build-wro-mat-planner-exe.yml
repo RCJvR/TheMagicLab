@@ -1,0 +1,30 @@
+name: Build WRO Mat Planner exe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "wro-mat-planner/**"
+      - "wro-mat-planner-app/**"
+      - "assets/theme.js"
+      - "assets/magic-lab.css"
+      - ".github/workflows/build-wro-mat-planner-exe.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: wro-mat-planner-app
+        run: npm ci
+      - name: Build exe
+        working-directory: wro-mat-planner-app
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WRO-Mat-Planner-windows
+          path: wro-mat-planner-app/dist/WRO-Mat-Planner.exe

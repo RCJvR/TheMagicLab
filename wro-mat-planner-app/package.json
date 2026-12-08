@@ -1,0 +1,27 @@
+{
+  "name": "wro-mat-planner",
+  "productName": "WRO Mat Planner",
+  "version": "1.0.0",
+  "description": "WRO 2026 Mosaic Masters game mat planner (Elementary, Junior, Senior), offline desktop app",
+  "author": "The Magic Lab",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "bundle": "node bundle.js",
+    "start": "node bundle.js && electron .",
+    "dist": "node bundle.js && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "za.co.themagiclab.wromatplanner",
+    "artifactName": "WRO-Mat-Planner.exe",
+    "files": ["main.js", "preload.js", "prompt.html", "site/**/*"],
+    "win": {
+      "target": "portable",
+      "icon": "icon.png"
+    }
+  }
+}
