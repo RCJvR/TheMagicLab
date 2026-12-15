@@ -1,0 +1,373 @@
+{
+ "id": "gr5-ns-term2",
+ "rev": 1,
+ "title": "Grade 5 Natural Sciences & Technology: Term 2 Test",
+ "titleAf": "Graad 5 Natuurwetenskappe en Tegnologie: Kwartaal 2-toets",
+ "grade": 5,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "metals": "Metals and non-metals",
+  "metaluses": "Uses of metals",
+  "processing": "Processing materials",
+  "processed": "Processed materials"
+ },
+ "topicsAf": {
+  "metals": "Metale en niemetale",
+  "metaluses": "Gebruike van metale",
+  "processing": "Materiale prosesseer",
+  "processed": "Geprosesseerde materiale"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "metals",
+     "q": "Copper can be pulled into thin wires without breaking. Which property is this?",
+     "qAf": "Koper kan in dun drade getrek word sonder om te breek. Watter eienskap is dit?",
+     "options": [
+      "Ductile",
+      "Brittle",
+      "Dull",
+      "Magnetic"
+     ],
+     "optionsAf": [
+      "Rekbaar",
+      "Bros",
+      "Dof",
+      "Magneties"
+     ],
+     "answer": 0,
+     "explain": "Ductile means it can be pulled into wires. Malleable means it can be hammered into shape.",
+     "explainAf": "Rekbaar beteken dit kan in drade getrek word. Smeebaar beteken dit kan in vorm geslaan word."
+    },
+    {
+     "type": "mcq",
+     "topic": "metals",
+     "skill": "application",
+     "q": "Lerato hits an unknown solid with a hammer and it crumbles. It is also dull. What is it most likely to be?",
+     "qAf": "Lerato slaan ’n onbekende vaste stof met ’n hamer en dit verkrummel. Dit is ook dof. Wat is dit heel waarskynlik?",
+     "options": [
+      "A non-metal",
+      "Copper",
+      "Iron",
+      "A magnet"
+     ],
+     "optionsAf": [
+      "’n Niemetaal",
+      "Koper",
+      "Yster",
+      "’n Magneet"
+     ],
+     "answer": 0,
+     "explain": "Most solid non-metals are dull and brittle. Metals are shiny and bend or dent instead of crumbling.",
+     "explainAf": "Die meeste vaste niemetale is dof en bros. Metale is blink en buig of duik eerder as om te verkrummel."
+    },
+    {
+     "type": "mcq",
+     "topic": "metaluses",
+     "skill": "application",
+     "q": "Why are pot handles often made of wood or plastic?",
+     "qAf": "Hoekom word pothandvatsels dikwels van hout of plastiek gemaak?",
+     "options": [
+      "They do not conduct heat well",
+      "They are attracted by magnets",
+      "They are shinier than metal",
+      "They melt easily"
+     ],
+     "optionsAf": [
+      "Hulle gelei nie hitte goed nie",
+      "Hulle word deur magnete aangetrek",
+      "Hulle is blinker as metaal",
+      "Hulle smelt maklik"
+     ],
+     "answer": 0,
+     "explain": "Heat moves slowly through wood and plastic, so the handle stays cool enough to hold.",
+     "explainAf": "Hitte beweeg stadig deur hout en plastiek, so die handvatsel bly koel genoeg om vas te hou."
+    },
+    {
+     "type": "mcq",
+     "topic": "metaluses",
+     "q": "Which of these will a magnet attract?",
+     "qAf": "Watter een hiervan sal ’n magneet aantrek?",
+     "options": [
+      "An iron nail",
+      "Aluminium foil",
+      "A copper wire",
+      "A plastic ruler"
+     ],
+     "optionsAf": [
+      "’n Ysterspyker",
+      "Aluminiumfoelie",
+      "’n Koperdraad",
+      "’n Plastiekliniaal"
+     ],
+     "answer": 0,
+     "explain": "Iron and steel are magnetic. Aluminium, copper and plastic are not.",
+     "explainAf": "Yster en staal is magneties. Aluminium, koper en plastiek is nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "metaluses",
+     "skill": "application",
+     "q": "An iron gate stands outside in the rain. What is the best way to stop it from rusting?",
+     "qAf": "’n Ysterhek staan buite in die reën. Wat is die beste manier om te keer dat dit roes?",
+     "options": [
+      "Paint it",
+      "Wash it with salty water",
+      "Hold a magnet to it",
+      "Leave it in the sun"
+     ],
+     "optionsAf": [
+      "Verf dit",
+      "Was dit met soutwater",
+      "Hou ’n magneet daarteen",
+      "Los dit in die son"
+     ],
+     "answer": 0,
+     "explain": "Paint keeps water and air away from the iron. Salty water makes it rust faster.",
+     "explainAf": "Verf hou water en lug weg van die yster. Soutwater laat dit vinniger roes."
+    },
+    {
+     "type": "mcq",
+     "topic": "processing",
+     "q": "What do you mix to make concrete?",
+     "qAf": "Wat meng jy om beton te maak?",
+     "options": [
+      "Cement, sand, gravel and water",
+      "Flour, water and yeast",
+      "Clay and straw",
+      "Plaster of Paris and milk"
+     ],
+     "optionsAf": [
+      "Sement, sand, gruis en water",
+      "Meel, water en gis",
+      "Klei en strooi",
+      "Gips en melk"
+     ],
+     "answer": 0,
+     "explain": "The mixture sets as hard as rock.",
+     "explainAf": "Die mengsel stol so hard soos rots."
+    },
+    {
+     "type": "mcq",
+     "topic": "processing",
+     "q": "Why does a mud brick with straw in it crack less than one without straw?",
+     "qAf": "Hoekom kraak ’n rousteen met strooi in minder as een sonder strooi?",
+     "options": [
+      "The straw holds the clay together",
+      "The straw makes the brick wetter",
+      "The straw turns into metal",
+      "The straw bakes the clay"
+     ],
+     "optionsAf": [
+      "Die strooi hou die klei bymekaar",
+      "Die strooi maak die steen natter",
+      "Die strooi verander in metaal",
+      "Die strooi bak die klei"
+     ],
+     "answer": 0,
+     "explain": "The straw works like the bones in a skeleton: it holds the brick together as it dries.",
+     "explainAf": "Die strooi werk soos die bene in ’n skelet: dit hou die steen bymekaar terwyl dit droog word."
+    },
+    {
+     "type": "mcq",
+     "topic": "processed",
+     "q": "Which property makes glass a good material for windows?",
+     "qAf": "Watter eienskap maak glas ’n goeie materiaal vir vensters?",
+     "options": [
+      "It is transparent",
+      "It is brittle",
+      "It is magnetic",
+      "It is soft"
+     ],
+     "optionsAf": [
+      "Dit is deursigtig",
+      "Dit is bros",
+      "Dit is magneties",
+      "Dit is sag"
+     ],
+     "answer": 0,
+     "explain": "Transparent means it lets light through, so you can see through it.",
+     "explainAf": "Deursigtig beteken dit laat lig deur, sodat jy daardeur kan sien."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "metals",
+     "q": "Most metals are shiny, hard and strong.",
+     "qAf": "Die meeste metale is blink, hard en sterk.",
+     "answer": true,
+     "explain": "These properties make metals useful for tools, cars and buildings.",
+     "explainAf": "Hierdie eienskappe maak metale nuttig vir gereedskap, motors en geboue."
+    },
+    {
+     "type": "tf",
+     "topic": "metaluses",
+     "q": "All metals are attracted by a magnet.",
+     "qAf": "Alle metale word deur ’n magneet aangetrek.",
+     "answer": false,
+     "explain": "Iron and steel are attracted. Copper, aluminium, gold and silver are not.",
+     "explainAf": "Yster en staal word aangetrek. Koper, aluminium, goud en silwer word nie."
+    },
+    {
+     "type": "tf",
+     "topic": "metaluses",
+     "q": "Iron needs both water and air to rust.",
+     "qAf": "Yster het water en lug nodig om te roes.",
+     "answer": true,
+     "explain": "Take one of them away and the iron does not rust.",
+     "explainAf": "Neem een daarvan weg en die yster roes nie."
+    },
+    {
+     "type": "tf",
+     "topic": "processing",
+     "q": "Set plaster has the same properties as plaster powder.",
+     "qAf": "Gestolde gips het dieselfde eienskappe as gipspoeier.",
+     "answer": false,
+     "explain": "The powder is soft and dry. The set plaster is a hard, strong solid.",
+     "explainAf": "Die poeier is sag en droog. Die gestolde gips is ’n harde, sterk vaste stof."
+    },
+    {
+     "type": "tf",
+     "topic": "processed",
+     "q": "Firing makes a clay pot hard and waterproof.",
+     "qAf": "’n Kleipot word hard en waterdig as dit gebak word.",
+     "answer": true,
+     "explain": "Firing changes soft clay into ceramic.",
+     "explainAf": "Bak verander sagte klei in keramiek."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "processed",
+     "skill": "application",
+     "q": "Match each job to the best material.",
+     "qAf": "Pas elke taak by die beste materiaal.",
+     "pairs": [
+      [
+       "A raincoat",
+       "Plastic, because it is waterproof"
+      ],
+      [
+       "A bridge",
+       "Concrete, because it is strong and durable"
+      ],
+      [
+       "A window",
+       "Glass, because it is transparent"
+      ],
+      [
+       "A sleeping mat",
+       "Woven grass, because it is bendy and light"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "’n Reënjas",
+       "Plastiek, want dit is waterdig"
+      ],
+      [
+       "’n Brug",
+       "Beton, want dit is sterk en duursaam"
+      ],
+      [
+       "’n Venster",
+       "Glas, want dit is deursigtig"
+      ],
+      [
+       "’n Slaapmat",
+       "Geweefde gras, want dit is buigbaar en lig"
+      ]
+     ],
+     "explain": "We choose a material for its properties.",
+     "explainAf": "Ons kies ’n materiaal vir sy eienskappe."
+    },
+    {
+     "type": "order",
+     "topic": "processed",
+     "q": "Put the steps for making a clay pot in order.",
+     "qAf": "Sit die stappe om ’n kleipot te maak in volgorde.",
+     "steps": [
+      "Dig up the clay and knead it",
+      "Roll long coils and stack them",
+      "Let the pot dry",
+      "Fire the pot in a pit fire or kiln"
+     ],
+     "stepsAf": [
+      "Grawe die klei uit en knie dit",
+      "Rol lang rolle en stapel hulle",
+      "Laat die pot droog word",
+      "Bak die pot in ’n vuurput of brandoond"
+     ],
+     "explain": "The pot must be dry before it is fired.",
+     "explainAf": "Die pot moet droog wees voordat dit gebak word."
+    },
+    {
+     "type": "pairs",
+     "topic": "processing",
+     "q": "Find the pairs: what you mix and what it becomes.",
+     "qAf": "Vind die pare: wat jy meng en wat dit word.",
+     "pairs": [
+      [
+       "Flour and water",
+       "A sticky glue"
+      ],
+      [
+       "Jelly powder and hot water, cooled",
+       "A wobbly solid"
+      ],
+      [
+       "Flour, water and yeast, baked",
+       "Soft, spongy bread"
+      ],
+      [
+       "Plaster of Paris and water",
+       "A hard cast for a broken arm"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Meel en water",
+       "’n Taai gom"
+      ],
+      [
+       "Jelliepoeier en warm water, afgekoel",
+       "’n Wikkelende vaste stof"
+      ],
+      [
+       "Meel, water en gis, gebak",
+       "Sagte, sponsagtige brood"
+      ],
+      [
+       "Gips en water",
+       "’n Harde verband vir ’n gebreekte arm"
+      ]
+     ],
+     "explain": "Processing gives us new materials with new properties.",
+     "explainAf": "Prosessering gee ons nuwe materiale met nuwe eienskappe."
+    }
+   ]
+  }
+ ]
+}

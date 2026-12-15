@@ -1,0 +1,373 @@
+{
+ "id": "gr5-ns-term4",
+ "rev": 1,
+ "title": "Grade 5 Natural Sciences & Technology: Term 4 Test",
+ "titleAf": "Graad 5 Natuurwetenskappe en Tegnologie: Kwartaal 4-toets",
+ "grade": 5,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "planetearth": "Planet Earth",
+  "surface": "The surface of the Earth",
+  "sedimentary": "Sedimentary rocks",
+  "fossils": "Fossils"
+ },
+ "topicsAf": {
+  "planetearth": "Planeet Aarde",
+  "surface": "Die oppervlak van die aarde",
+  "sedimentary": "Sedimentêre gesteentes",
+  "fossils": "Fossiele"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "planetearth",
+     "q": "What causes day and night?",
+     "qAf": "Wat veroorsaak dag en nag?",
+     "options": [
+      "The Earth spins on its axis",
+      "The Sun moves around the Earth",
+      "The Earth moves around the Sun",
+      "Clouds cover the Sun"
+     ],
+     "optionsAf": [
+      "Die aarde draai om sy as",
+      "Die Son beweeg om die aarde",
+      "Die aarde beweeg om die Son",
+      "Wolke bedek die Son"
+     ],
+     "answer": 0,
+     "explain": "The Earth spins once in about 24 hours. The half facing the Sun has day. Moving around the Sun gives us a year.",
+     "explainAf": "Die aarde draai een keer in omtrent 24 uur. Die helfte wat na die Son kyk, het dag. Die beweging om die Son gee ons ’n jaar."
+    },
+    {
+     "type": "mcq",
+     "topic": "planetearth",
+     "skill": "application",
+     "q": "Zanele turns 10 today. How many times has the Earth travelled around the Sun since she was born?",
+     "qAf": "Zanele word vandag 10. Hoeveel keer het die aarde om die Son beweeg sedert haar geboorte?",
+     "options": [
+      "10 times",
+      "Once",
+      "24 times",
+      "365 times"
+     ],
+     "optionsAf": [
+      "10 keer",
+      "Een keer",
+      "24 keer",
+      "365 keer"
+     ],
+     "answer": 0,
+     "explain": "One trip around the Sun takes one year, so 10 years is 10 trips.",
+     "explainAf": "Een rondte om die Son neem een jaar, so 10 jaar is 10 rondtes."
+    },
+    {
+     "type": "mcq",
+     "topic": "surface",
+     "q": "What is the outer layer of the Earth called?",
+     "qAf": "Wat word die buitenste laag van die aarde genoem?",
+     "options": [
+      "The crust",
+      "The axis",
+      "The orbit",
+      "The topsoil"
+     ],
+     "optionsAf": [
+      "Die kors",
+      "Die as",
+      "Die wentelbaan",
+      "Die bogrond"
+     ],
+     "answer": 0,
+     "explain": "The crust is made of rock and soil. Topsoil is only the thin top part of it.",
+     "explainAf": "Die kors bestaan uit rots en grond. Bogrond is net die dun boonste deel daarvan."
+    },
+    {
+     "type": "mcq",
+     "topic": "surface",
+     "skill": "application",
+     "q": "You pour 100 ml of water onto some soil and 80 ml drips through. How much water did the soil hold?",
+     "qAf": "Jy gooi 100 ml water op grond en 80 ml drup deur. Hoeveel water het die grond gehou?",
+     "options": [
+      "20 ml",
+      "80 ml",
+      "100 ml",
+      "180 ml"
+     ],
+     "optionsAf": [
+      "20 ml",
+      "80 ml",
+      "100 ml",
+      "180 ml"
+     ],
+     "answer": 0,
+     "explain": "100 ml − 80 ml = 20 ml. Soil that holds so little water is sandy.",
+     "explainAf": "100 ml − 80 ml = 20 ml. Grond wat so min water hou, is sanderig."
+    },
+    {
+     "type": "mcq",
+     "topic": "surface",
+     "skill": "application",
+     "q": "A farmer wants to stop rain from washing the topsoil off a bare hill. What is the best plan?",
+     "qAf": "’n Boer wil keer dat reën die bogrond van ’n kaal heuwel afspoel. Wat is die beste plan?",
+     "options": [
+      "Plant grass on the hill",
+      "Remove all the stones",
+      "Dig up the subsoil",
+      "Water the hill every day"
+     ],
+     "optionsAf": [
+      "Plant gras op die heuwel",
+      "Verwyder al die klippe",
+      "Grawe die ondergrond uit",
+      "Gee die heuwel elke dag water"
+     ],
+     "answer": 0,
+     "explain": "Roots hold the soil and leaves soften the rain.",
+     "explainAf": "Wortels hou die grond vas en blare maak die reën sagter."
+    },
+    {
+     "type": "mcq",
+     "topic": "sedimentary",
+     "q": "Which rock fizzes when you drop vinegar on it?",
+     "qAf": "Watter rots bruis as jy asyn daarop drup?",
+     "options": [
+      "Limestone",
+      "Sandstone",
+      "Shale",
+      "All of them"
+     ],
+     "optionsAf": [
+      "Kalksteen",
+      "Sandsteen",
+      "Skalie",
+      "Almal"
+     ],
+     "answer": 0,
+     "explain": "Limestone is made mostly of shells and skeletons of tiny sea animals. It makes gas bubbles with vinegar.",
+     "explainAf": "Kalksteen is meestal van skulpe en geraamtes van klein seediertjies gemaak. Dit maak gasborrels met asyn."
+    },
+    {
+     "type": "mcq",
+     "topic": "sedimentary",
+     "skill": "application",
+     "q": "A cliff has four layers of rock. One fossil lies in the bottom layer and another in the top layer. Which fossil is older?",
+     "qAf": "’n Krans het vier lae rots. Een fossiel lê in die onderste laag en ’n ander een in die boonste laag. Watter fossiel is ouer?",
+     "options": [
+      "The one in the bottom layer",
+      "The one in the top layer",
+      "They are the same age",
+      "The bigger one"
+     ],
+     "optionsAf": [
+      "Die een in die onderste laag",
+      "Die een in die boonste laag",
+      "Hulle is ewe oud",
+      "Die grootste een"
+     ],
+     "answer": 0,
+     "explain": "The bottom layer settled first, so it and its fossil are the oldest.",
+     "explainAf": "Die onderste laag het eerste gaan lê, so dit en sy fossiel is die oudste."
+    },
+    {
+     "type": "mcq",
+     "topic": "fossils",
+     "q": "Which of these is a trace fossil?",
+     "qAf": "Watter een hiervan is ’n spoorfossiel?",
+     "options": [
+      "A dinosaur footprint",
+      "A shark tooth",
+      "A leaf in stone",
+      "A bone"
+     ],
+     "optionsAf": [
+      "’n Dinosourusvoetspoor",
+      "’n Haaitand",
+      "’n Blaar in klip",
+      "’n Been"
+     ],
+     "answer": 0,
+     "explain": "A footprint is a sign left by an animal. Teeth, leaves and bones are parts of a body.",
+     "explainAf": "’n Voetspoor is ’n teken wat ’n dier agterlaat. Tande, blare en bene is dele van ’n liggaam."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "planetearth",
+     "q": "The Earth is the third planet from the Sun.",
+     "qAf": "Die aarde is die derde planeet van die Son af.",
+     "answer": true,
+     "explain": "Mercury, Venus, Earth.",
+     "explainAf": "Mercurius, Venus, Aarde."
+    },
+    {
+     "type": "tf",
+     "topic": "planetearth",
+     "q": "The Earth takes about 24 hours to travel around the Sun.",
+     "qAf": "Die aarde neem omtrent 24 uur om om die Son te beweeg.",
+     "answer": false,
+     "explain": "It takes about 365 days. In 24 hours the Earth spins once on its axis.",
+     "explainAf": "Dit neem omtrent 365 dae. In 24 uur draai die aarde een keer om sy as."
+    },
+    {
+     "type": "tf",
+     "topic": "surface",
+     "q": "There is rock under the oceans.",
+     "qAf": "Daar is rots onder die oseane.",
+     "answer": true,
+     "explain": "The Earth’s crust goes all the way around, also under the sea.",
+     "explainAf": "Die aarde se kors gaan reg rondom, ook onder die see."
+    },
+    {
+     "type": "tf",
+     "topic": "sedimentary",
+     "q": "Sedimentary rock can form in a few weeks.",
+     "qAf": "Sedimentêre gesteente kan in ’n paar weke vorm.",
+     "answer": false,
+     "explain": "It takes a very long time, often millions of years.",
+     "explainAf": "Dit neem ’n baie lang tyd, dikwels miljoene jare."
+    },
+    {
+     "type": "tf",
+     "topic": "fossils",
+     "q": "A living coelacanth was caught near East London in 1938.",
+     "qAf": "’n Lewende selakant is in 1938 naby Oos-Londen gevang.",
+     "answer": true,
+     "explain": "Until then scientists knew this fish only from fossils.",
+     "explainAf": "Tot dan het wetenskaplikes hierdie vis net uit fossiele geken."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "surface",
+     "q": "Match each word to its description.",
+     "qAf": "Pas elke woord by sy beskrywing.",
+     "pairs": [
+      [
+       "Sandy soil",
+       "Gritty; water runs through quickly"
+      ],
+      [
+       "Clayey soil",
+       "Sticky when wet; holds a lot of water"
+      ],
+      [
+       "Loamy soil",
+       "Soft and crumbly; best for most plants"
+      ],
+      [
+       "Humus",
+       "Rotted plant and animal material"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Sanderige grond",
+       "Korrelrig; water loop vinnig deur"
+      ],
+      [
+       "Kleierige grond",
+       "Taai as dit nat is; hou baie water"
+      ],
+      [
+       "Leemgrond",
+       "Sag en krummelrig; die beste vir die meeste plante"
+      ],
+      [
+       "Humus",
+       "Verrotte plant- en dieremateriaal"
+      ]
+     ],
+     "explain": "The size of the grains decides how much water the soil holds. Loamy soil contains humus.",
+     "explainAf": "Die grootte van die korrels bepaal hoeveel water die grond hou. Leemgrond bevat humus."
+    },
+    {
+     "type": "order",
+     "topic": "sedimentary",
+     "q": "Put the steps of how sedimentary rock forms in order.",
+     "qAf": "Sit die stappe van hoe sedimentêre gesteente vorm in volgorde.",
+     "steps": [
+      "Rocks break down into small grains",
+      "Wind and water carry the mud and sand away",
+      "The mud and sand settle in layers in low places",
+      "The layers are squeezed and harden into rock"
+     ],
+     "stepsAf": [
+      "Rotse breek af in klein korrels",
+      "Wind en water dra die modder en sand weg",
+      "Die modder en sand gaan lê in lae op lae plekke",
+      "Die lae word saamgedruk en verhard tot rots"
+     ],
+     "explain": "Break down, move, settle and pile up, harden.",
+     "explainAf": "Breek af, beweeg, gaan lê en stapel op, verhard."
+    },
+    {
+     "type": "pairs",
+     "topic": "fossils",
+     "q": "Find the pairs: each word and its meaning.",
+     "qAf": "Vind die pare: elke woord en sy betekenis.",
+     "pairs": [
+      [
+       "Body fossil",
+       "Formed from hard parts such as teeth and shells"
+      ],
+      [
+       "Trace fossil",
+       "Formed from signs such as footprints and nests"
+      ],
+      [
+       "Palaeontologist",
+       "A scientist who studies fossils"
+      ],
+      [
+       "Cradle of Humankind",
+       "Caves where fossils of early humans were found"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Liggaamsfossiel",
+       "Vorm uit harde dele soos tande en skulpe"
+      ],
+      [
+       "Spoorfossiel",
+       "Vorm uit tekens soos voetspore en neste"
+      ],
+      [
+       "Paleontoloog",
+       "’n Wetenskaplike wat fossiele bestudeer"
+      ],
+      [
+       "Wieg van die Mensdom",
+       "Grotte waar fossiele van vroeë mense gevind is"
+      ]
+     ],
+     "explain": "South Africa has a very rich fossil record.",
+     "explainAf": "Suid-Afrika het ’n baie ryk fossielrekord."
+    }
+   ]
+  }
+ ]
+}

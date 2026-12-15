@@ -1,0 +1,227 @@
+{
+ "id": "science-sage-gr5-energy",
+ "decks": [
+  {
+   "lesson": "stored-energy-in-fuels",
+   "title": {
+    "en": "Stored energy in fuels",
+    "af": "Gestoorde energie in brandstowwe"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns10-01",
+     "q": "What is a fuel?",
+     "a": "A material that stores energy.",
+     "qAf": "Wat is ’n brandstof?",
+     "aAf": "’n Materiaal wat energie stoor."
+    },
+    {
+     "id": "g5ns10-02",
+     "q": "What useful output energy do we get when a fuel burns?",
+     "a": "Heat and light.",
+     "qAf": "Watter nuttige uitsetenergie kry ons as ’n brandstof brand?",
+     "aAf": "Hitte en lig."
+    },
+    {
+     "id": "g5ns10-03",
+     "q": "Name four fuels.",
+     "a": "Wood, coal, petrol, paraffin, gas and candle wax (any four).",
+     "qAf": "Noem vier brandstowwe.",
+     "aAf": "Hout, steenkool, petrol, paraffien, gas en kerswas (enige vier)."
+    },
+    {
+     "id": "g5ns10-04",
+     "q": "Why is food a fuel?",
+     "a": "It stores energy that your body uses to move and grow.",
+     "qAf": "Hoekom is kos ’n brandstof?",
+     "aAf": "Dit stoor energie wat jou liggaam gebruik om te beweeg en te groei."
+    },
+    {
+     "id": "g5ns10-05",
+     "q": "What are the three sides of the fire triangle?",
+     "a": "Fuel, heat and oxygen.",
+     "qAf": "Wat is die drie kante van die vuurdriehoek?",
+     "aAf": "Brandstof, hitte en suurstof."
+    },
+    {
+     "id": "g5ns10-06",
+     "q": "A candle under a glass jar goes out. Why?",
+     "a": "It uses up the oxygen it needs in the jar.",
+     "qAf": "’n Kers onder ’n glasfles gaan dood. Hoekom?",
+     "aAf": "Dit gebruik die suurstof op wat dit in die fles nodig het."
+    },
+    {
+     "id": "g5ns10-07",
+     "q": "How does water put out a wood fire, and how does a blanket?",
+     "a": "Water removes heat. A blanket removes oxygen.",
+     "qAf": "Hoe blus water ’n houtvuur, en hoe doen ’n kombers dit?",
+     "aAf": "Water neem die hitte weg. ’n Kombers neem die suurstof weg."
+    },
+    {
+     "id": "g5ns10-08",
+     "q": "What must you do if your clothes catch fire?",
+     "a": "Stop, drop and roll. Do not run.",
+     "qAf": "Wat moet jy doen as jou klere aan die brand raak?",
+     "aAf": "Stop, val en rol. Moenie hardloop nie."
+    },
+    {
+     "id": "g5ns10-09",
+     "q": "How do you get out of a smoky room, and whom do you call?",
+     "a": "Crawl low under the smoke, get out, and call 112 from a cellphone.",
+     "qAf": "Hoe kom jy uit ’n kamer vol rook, en wie bel jy?",
+     "aAf": "Kruip laag onder die rook, gaan uit, en bel 112 van ’n selfoon af."
+    }
+   ]
+  },
+  {
+   "lesson": "energy-and-electricity",
+   "title": {
+    "en": "Energy and electricity",
+    "af": "Energie en elektrisiteit"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns11-01",
+     "q": "What is an electric circuit?",
+     "a": "A system that carries electrical energy from a cell to where it is needed, such as a bulb.",
+     "qAf": "Wat is ’n elektriese stroombaan?",
+     "aAf": "’n Stelsel wat elektriese energie van ’n sel af dra na waar dit nodig is, soos ’n gloeilamp."
+    },
+    {
+     "id": "g5ns11-02",
+     "q": "What is the difference between a cell and a battery?",
+     "a": "A battery is two or more cells joined together.",
+     "qAf": "Wat is die verskil tussen ’n sel en ’n battery?",
+     "aAf": "’n Battery is twee of meer selle wat verbind is."
+    },
+    {
+     "id": "g5ns11-03",
+     "q": "When does electricity flow in a circuit?",
+     "a": "Only when the circuit is a complete loop with no gaps.",
+     "qAf": "Wanneer vloei elektrisiteit in ’n stroombaan?",
+     "aAf": "Net as die stroombaan ’n volledige lus sonder gapings is."
+    },
+    {
+     "id": "g5ns11-04",
+     "q": "What does a switch do?",
+     "a": "It opens or closes a gap in the circuit.",
+     "qAf": "Wat doen ’n skakelaar?",
+     "aAf": "Dit maak ’n gaping in die stroombaan oop of toe."
+    },
+    {
+     "id": "g5ns11-05",
+     "q": "What does a bulb change electrical energy into?",
+     "a": "Light and some heat.",
+     "qAf": "Waarin verander ’n gloeilamp elektriese energie?",
+     "aAf": "Lig en ’n bietjie hitte."
+    },
+    {
+     "id": "g5ns11-06",
+     "q": "What do most South African power stations burn?",
+     "a": "Coal.",
+     "qAf": "Wat brand die meeste Suid-Afrikaanse kragstasies?",
+     "aAf": "Steenkool."
+    },
+    {
+     "id": "g5ns11-07",
+     "q": "How does a coal power station make electricity?",
+     "a": "Heat boils water into steam, the steam spins a turbine, and the turbine turns a generator.",
+     "qAf": "Hoe maak ’n steenkoolkragstasie elektrisiteit?",
+     "aAf": "Hitte kook water tot stoom, die stoom draai ’n turbine, en die turbine laat ’n kragopwekker draai."
+    },
+    {
+     "id": "g5ns11-08",
+     "q": "How does electricity get from the power station to a kettle?",
+     "a": "Power station, pylons, substation, electricity box, wall socket, plug, kettle.",
+     "qAf": "Hoe kom elektrisiteit van die kragstasie by ’n ketel uit?",
+     "aAf": "Kragstasie, kragmaste, substasie, elektrisiteitskas, muurprop, prop, ketel."
+    },
+    {
+     "id": "g5ns11-09",
+     "q": "Give three rules for using electricity safely.",
+     "a": "No wet hands, do not overload adapters, stay away from pylons and substations, do not use damaged cords (any three).",
+     "qAf": "Gee drie reëls om elektrisiteit veilig te gebruik.",
+     "aAf": "Geen nat hande nie, moenie verdeelproppe oorlaai nie, bly weg van kragmaste en substasies, moenie beskadigde koorde gebruik nie (enige drie)."
+    }
+   ]
+  },
+  {
+   "lesson": "energy-and-movement",
+   "title": {
+    "en": "Energy and movement",
+    "af": "Energie en beweging"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns12-01",
+     "q": "How can you store energy in an elastic band?",
+     "a": "Stretch it or twist it.",
+     "qAf": "Hoe kan jy energie in ’n rekkie stoor?",
+     "aAf": "Rek dit of draai dit."
+    },
+    {
+     "id": "g5ns12-02",
+     "q": "What does the stored energy become when you let go?",
+     "a": "Movement energy.",
+     "qAf": "Wat word die gestoorde energie as jy laat los?",
+     "aAf": "Bewegingsenergie."
+    },
+    {
+     "id": "g5ns12-03",
+     "q": "What happens if you stretch the elastic further?",
+     "a": "It stores more energy, so the object moves further or faster.",
+     "qAf": "Wat gebeur as jy die rek verder rek?",
+     "aAf": "Dit stoor meer energie, so die voorwerp beweeg verder of vinniger."
+    },
+    {
+     "id": "g5ns12-04",
+     "q": "What does a twisted elastic band do as it untwists?",
+     "a": "It turns things round, like a propeller.",
+     "qAf": "Wat doen ’n gedraaide rekkie terwyl dit terugdraai?",
+     "aAf": "Dit laat dinge in die rondte draai, soos ’n skroef."
+    },
+    {
+     "id": "g5ns12-05",
+     "q": "What does \"compress\" mean?",
+     "a": "To squash something, such as a spring.",
+     "qAf": "Wat beteken \"saamdruk\"?",
+     "aAf": "Om iets, soos ’n veer, kleiner te druk."
+    },
+    {
+     "id": "g5ns12-06",
+     "q": "What happens when you let go of a compressed spring?",
+     "a": "It pushes back and makes things move.",
+     "qAf": "Wat gebeur as jy ’n saamgedrukte veer laat los?",
+     "aAf": "Dit druk terug en laat dinge beweeg."
+    },
+    {
+     "id": "g5ns12-07",
+     "q": "Name two things that use a compressed spring.",
+     "a": "Jack-in-the-box, clicky pen, mattress (any two).",
+     "qAf": "Noem twee dinge wat ’n saamgedrukte veer gebruik.",
+     "aAf": "Duiweltjie-in-die-boks, klikpen, matras (enige twee)."
+    },
+    {
+     "id": "g5ns12-08",
+     "q": "Why does a trampoline bounce you up?",
+     "a": "Its stretched springs and fabric store energy and then give it back.",
+     "qAf": "Hoekom wip ’n trampolien jou op?",
+     "aAf": "Sy gerekte vere en materiaal stoor energie en gee dit dan terug."
+    },
+    {
+     "id": "g5ns12-09",
+     "q": "What can go wrong if you twist an elastic band too many times?",
+     "a": "It can snap.",
+     "qAf": "Wat kan verkeerd gaan as jy ’n rekkie te veel keer draai?",
+     "aAf": "Dit kan breek."
+    }
+   ]
+  }
+ ]
+}

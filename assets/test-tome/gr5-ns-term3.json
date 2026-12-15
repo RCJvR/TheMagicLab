@@ -1,0 +1,373 @@
+{
+ "id": "gr5-ns-term3",
+ "rev": 1,
+ "title": "Grade 5 Natural Sciences & Technology: Term 3 Test",
+ "titleAf": "Graad 5 Natuurwetenskappe en Tegnologie: Kwartaal 3-toets",
+ "grade": 5,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "fuels": "Stored energy in fuels",
+  "electricity": "Energy and electricity",
+  "movement": "Energy and movement",
+  "wheels": "Systems for moving things"
+ },
+ "topicsAf": {
+  "fuels": "Gestoorde energie in brandstowwe",
+  "electricity": "Energie en elektrisiteit",
+  "movement": "Energie en beweging",
+  "wheels": "Stelsels om dinge te beweeg"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "fuels",
+     "q": "Which three things does a fire need?",
+     "qAf": "Watter drie dinge het ’n vuur nodig?",
+     "options": [
+      "Fuel, heat and oxygen",
+      "Fuel, water and wind",
+      "Heat, smoke and sand",
+      "Oxygen, ash and light"
+     ],
+     "optionsAf": [
+      "Brandstof, hitte en suurstof",
+      "Brandstof, water en wind",
+      "Hitte, rook en sand",
+      "Suurstof, as en lig"
+     ],
+     "answer": 0,
+     "explain": "These three make the fire triangle. Take one away and the fire goes out.",
+     "explainAf": "Hierdie drie vorm die vuurdriehoek. Neem een weg en die vuur gaan dood."
+    },
+    {
+     "type": "mcq",
+     "topic": "fuels",
+     "skill": "application",
+     "q": "You cover three burning candles with a small, a medium and a large jar at the same moment. Which one goes out first?",
+     "qAf": "Jy bedek drie brandende kerse op dieselfde oomblik met ’n klein, ’n medium en ’n groot fles. Watter een gaan eerste dood?",
+     "options": [
+      "The one under the small jar",
+      "The one under the medium jar",
+      "The one under the large jar",
+      "They all go out together"
+     ],
+     "optionsAf": [
+      "Die een onder die klein fles",
+      "Die een onder die medium fles",
+      "Die een onder die groot fles",
+      "Almal gaan saam dood"
+     ],
+     "answer": 0,
+     "explain": "The small jar holds the least air, so its candle runs short of oxygen first.",
+     "explainAf": "Die klein fles het die minste lug, so sy kers se suurstof raak eerste min."
+    },
+    {
+     "type": "mcq",
+     "topic": "electricity",
+     "q": "What is a battery?",
+     "qAf": "Wat is ’n battery?",
+     "options": [
+      "Two or more cells joined together",
+      "A gap in a circuit",
+      "A kind of light bulb",
+      "A wire that carries electricity"
+     ],
+     "optionsAf": [
+      "Twee of meer selle wat verbind is",
+      "’n Gaping in ’n stroombaan",
+      "’n Soort gloeilamp",
+      "’n Draad wat elektrisiteit dra"
+     ],
+     "answer": 0,
+     "explain": "One cell stores energy. Two or more cells joined together make a battery.",
+     "explainAf": "Een sel stoor energie. Twee of meer selle wat verbind is, vorm ’n battery."
+    },
+    {
+     "type": "mcq",
+     "topic": "electricity",
+     "skill": "application",
+     "q": "A bulb in a circuit does not light. The cell and the bulb are both good. What is most likely wrong?",
+     "qAf": "’n Gloeilamp in ’n stroombaan brand nie. Die sel en die gloeilamp is albei goed. Wat is heel waarskynlik verkeerd?",
+     "options": [
+      "There is a gap in the circuit",
+      "The wires are the wrong colour",
+      "The room is too bright",
+      "The circuit is a complete loop"
+     ],
+     "optionsAf": [
+      "Daar is ’n gaping in die stroombaan",
+      "Die drade is die verkeerde kleur",
+      "Die kamer is te helder",
+      "Die stroombaan is ’n volledige lus"
+     ],
+     "answer": 0,
+     "explain": "Electricity only flows around a complete loop. A gap anywhere stops it.",
+     "explainAf": "Elektrisiteit vloei net om ’n volledige lus. ’n Gaping enige plek keer dit."
+    },
+    {
+     "type": "mcq",
+     "topic": "electricity",
+     "q": "What do most of South Africa’s power stations burn?",
+     "qAf": "Wat brand die meeste van Suid-Afrika se kragstasies?",
+     "options": [
+      "Coal",
+      "Wood",
+      "Petrol",
+      "Candle wax"
+     ],
+     "optionsAf": [
+      "Steenkool",
+      "Hout",
+      "Petrol",
+      "Kerswas"
+     ],
+     "answer": 0,
+     "explain": "The heat from burning coal boils water into steam, which spins a turbine.",
+     "explainAf": "Die hitte van brandende steenkool kook water tot stoom, wat ’n turbine laat draai."
+    },
+    {
+     "type": "mcq",
+     "topic": "movement",
+     "skill": "application",
+     "q": "A toy car is launched with an elastic band. How can you make it travel further?",
+     "qAf": "’n Speelgoedmotor word met ’n rekkie gelanseer. Hoe kan jy dit verder laat ry?",
+     "options": [
+      "Pull the band back further",
+      "Pull the band back less",
+      "Use a heavier car",
+      "Let go more slowly"
+     ],
+     "optionsAf": [
+      "Trek die rekkie verder terug",
+      "Trek die rekkie minder terug",
+      "Gebruik ’n swaarder motor",
+      "Laat stadiger los"
+     ],
+     "answer": 0,
+     "explain": "The further you stretch the band, the more energy it stores.",
+     "explainAf": "Hoe verder jy die rekkie rek, hoe meer energie stoor dit."
+    },
+    {
+     "type": "mcq",
+     "topic": "movement",
+     "q": "How is energy stored in the spring of a jack-in-the-box?",
+     "qAf": "Hoe word energie in die veer van ’n duiweltjie-in-die-boks gestoor?",
+     "options": [
+      "The spring is compressed",
+      "The spring is heated",
+      "The spring is cut",
+      "The spring is painted"
+     ],
+     "optionsAf": [
+      "Die veer word saamgedruk",
+      "Die veer word verhit",
+      "Die veer word gesny",
+      "Die veer word geverf"
+     ],
+     "answer": 0,
+     "explain": "The squashed spring pushes back when the lid opens, and the toy pops out.",
+     "explainAf": "Die saamgedrukte veer druk terug as die deksel oopgaan, en die speelding spring uit."
+    },
+    {
+     "type": "mcq",
+     "topic": "wheels",
+     "skill": "application",
+     "q": "Why is it easier to move a heavy box on wheels than to drag it?",
+     "qAf": "Hoekom is dit makliker om ’n swaar boks op wiele te beweeg as om dit te sleep?",
+     "options": [
+      "There is much less friction",
+      "The box becomes lighter",
+      "The ground becomes flatter",
+      "Wheels store energy"
+     ],
+     "optionsAf": [
+      "Daar is baie minder wrywing",
+      "Die boks word ligter",
+      "Die grond word platter",
+      "Wiele stoor energie"
+     ],
+     "answer": 0,
+     "explain": "A wheel rolls instead of rubbing along the ground. The box still weighs the same.",
+     "explainAf": "’n Wiel rol eerder as om teen die grond te skuur. Die boks weeg steeds dieselfde."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "fuels",
+     "q": "If your clothes catch fire, you must run for help.",
+     "qAf": "As jou klere aan die brand raak, moet jy vir hulp hardloop.",
+     "answer": false,
+     "explain": "Stop, drop and roll. Running gives the fire more air.",
+     "explainAf": "Stop, val en rol. As jy hardloop, kry die vuur meer lug."
+    },
+    {
+     "type": "tf",
+     "topic": "fuels",
+     "q": "Food is a fuel for your body.",
+     "qAf": "Kos is ’n brandstof vir jou liggaam.",
+     "answer": true,
+     "explain": "Food stores energy that you use to move and grow.",
+     "explainAf": "Kos stoor energie wat jy gebruik om te beweeg en te groei."
+    },
+    {
+     "type": "tf",
+     "topic": "electricity",
+     "q": "It is safe to switch on a light with wet hands.",
+     "qAf": "Dit is veilig om ’n lig met nat hande aan te skakel.",
+     "answer": false,
+     "explain": "Never touch switches, plugs or appliances with wet hands. Mains electricity can kill.",
+     "explainAf": "Raak nooit aan skakelaars, proppe of toestelle met nat hande nie. Hoofstroom-elektrisiteit kan doodmaak."
+    },
+    {
+     "type": "tf",
+     "topic": "movement",
+     "q": "A twisted elastic band stores energy.",
+     "qAf": "’n Gedraaide rekkie stoor energie.",
+     "answer": true,
+     "explain": "As it untwists, it can turn a propeller.",
+     "explainAf": "Terwyl dit terugdraai, kan dit ’n skroef laat draai."
+    },
+    {
+     "type": "tf",
+     "topic": "wheels",
+     "q": "The axle must go through the exact centre of the wheel.",
+     "qAf": "Die as moet presies deur die middel van die wiel gaan.",
+     "answer": true,
+     "explain": "Otherwise the wheel wobbles and does not roll smoothly.",
+     "explainAf": "Anders wiebel die wiel en rol dit nie glad nie."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "electricity",
+     "q": "Match each part of a circuit to its job.",
+     "qAf": "Pas elke deel van ’n stroombaan by sy werk.",
+     "pairs": [
+      [
+       "Cell",
+       "Stores energy"
+      ],
+      [
+       "Wires",
+       "Carry the electricity around"
+      ],
+      [
+       "Switch",
+       "Opens or closes a gap"
+      ],
+      [
+       "Bulb",
+       "Changes electrical energy into light"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Sel",
+       "Stoor energie"
+      ],
+      [
+       "Drade",
+       "Dra die elektrisiteit rond"
+      ],
+      [
+       "Skakelaar",
+       "Maak ’n gaping oop of toe"
+      ],
+      [
+       "Gloeilamp",
+       "Verander elektriese energie in lig"
+      ]
+     ],
+     "explain": "All the parts work together as one system.",
+     "explainAf": "Al die dele werk saam as een stelsel."
+    },
+    {
+     "type": "order",
+     "topic": "electricity",
+     "q": "Put the journey of electricity in order, starting where it is made.",
+     "qAf": "Sit die reis van elektrisiteit in volgorde, en begin waar dit gemaak word.",
+     "steps": [
+      "Power station",
+      "Pylons",
+      "Substation",
+      "Wall socket at home"
+     ],
+     "stepsAf": [
+      "Kragstasie",
+      "Kragmaste",
+      "Substasie",
+      "Muurprop by die huis"
+     ],
+     "explain": "Pylons carry the electricity far across the country, and the substation makes it safe to send to homes.",
+     "explainAf": "Kragmaste dra die elektrisiteit ver oor die land, en die substasie maak dit veilig om na huise te stuur."
+    },
+    {
+     "type": "pairs",
+     "topic": "wheels",
+     "q": "Find the pairs: each vehicle part or word and its meaning.",
+     "qAf": "Vind die pare: elke voertuigdeel of woord en sy betekenis.",
+     "pairs": [
+      [
+       "Wheel",
+       "A round part that rolls along the ground"
+      ],
+      [
+       "Axle",
+       "A rod through the centre of a wheel"
+      ],
+      [
+       "Body (chassis)",
+       "Holds the axles and carries the load"
+      ],
+      [
+       "Friction",
+       "Rubbing that makes things hard to move"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Wiel",
+       "’n Ronde deel wat oor die grond rol"
+      ],
+      [
+       "As",
+       "’n Staaf deur die middel van ’n wiel"
+      ],
+      [
+       "Bak (onderstel)",
+       "Hou die asse en dra die vrag"
+      ],
+      [
+       "Wrywing",
+       "Skuur wat dinge moeilik maak om te beweeg"
+      ]
+     ],
+     "explain": "A vehicle is a system: its parts work together.",
+     "explainAf": "’n Voertuig is ’n stelsel: sy dele werk saam."
+    }
+   ]
+  }
+ ]
+}

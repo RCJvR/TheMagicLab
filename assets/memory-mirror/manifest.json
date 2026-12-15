@@ -126,6 +126,104 @@
         "en": "Planet Earth and Beyond",
         "af": "Planeet Aarde en die Ruimte"
       }
+    },
+    {
+      "id": "science-sage-gr5-life",
+      "file": "science-sage-gr5-life.json",
+      "path": "science-sage/gr5/life",
+      "grade": 5,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Life and Living",
+        "af": "Lewe en Lewende Dinge"
+      }
+    },
+    {
+      "id": "science-sage-gr5-structures",
+      "file": "science-sage-gr5-structures.json",
+      "path": "science-sage/gr5/structures",
+      "grade": 5,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Structures",
+        "af": "Strukture"
+      }
+    },
+    {
+      "id": "science-sage-gr5-matter",
+      "file": "science-sage-gr5-matter.json",
+      "path": "science-sage/gr5/matter",
+      "grade": 5,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Matter and Materials",
+        "af": "Materie en Materiale"
+      }
+    },
+    {
+      "id": "science-sage-gr5-processing",
+      "file": "science-sage-gr5-processing.json",
+      "path": "science-sage/gr5/processing",
+      "grade": 5,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Processing",
+        "af": "Prosessering"
+      }
+    },
+    {
+      "id": "science-sage-gr5-energy",
+      "file": "science-sage-gr5-energy.json",
+      "path": "science-sage/gr5/energy",
+      "grade": 5,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Energy and Change",
+        "af": "Energie en Verandering"
+      }
+    },
+    {
+      "id": "science-sage-gr5-systems",
+      "file": "science-sage-gr5-systems.json",
+      "path": "science-sage/gr5/systems",
+      "grade": 5,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Systems and Control",
+        "af": "Stelsels en Beheer"
+      }
+    },
+    {
+      "id": "science-sage-gr5-earth",
+      "file": "science-sage-gr5-earth.json",
+      "path": "science-sage/gr5/earth",
+      "grade": 5,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Planet Earth and Beyond",
+        "af": "Planeet Aarde en die Ruimte"
+      }
     }
   ]
 }

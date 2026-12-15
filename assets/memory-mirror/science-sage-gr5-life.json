@@ -1,0 +1,315 @@
+{
+ "id": "science-sage-gr5-life",
+ "decks": [
+  {
+   "lesson": "plants-animals-on-earth",
+   "title": {
+    "en": "Plants and animals on Earth",
+    "af": "Plante en diere op aarde"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns1-01",
+     "q": "What is biodiversity?",
+     "a": "All the different plants and animals on Earth and the habitats they live in.",
+     "qAf": "Wat is biodiversiteit?",
+     "aAf": "Al die verskillende plante en diere op aarde en die habitatte waarin hulle leef."
+    },
+    {
+     "id": "g5ns1-02",
+     "q": "What does \"indigenous\" mean?",
+     "a": "It grows or lives in a place naturally.",
+     "qAf": "Wat beteken \"inheems\"?",
+     "aAf": "Dit groei of leef natuurlik op ’n plek."
+    },
+    {
+     "id": "g5ns1-03",
+     "q": "Name four South African habitats.",
+     "a": "Fynbos, savanna (bushveld), Karoo, and ocean and coast.",
+     "qAf": "Noem vier Suid-Afrikaanse habitatte.",
+     "aAf": "Fynbos, savanne (bosveld), Karoo, en oseaan en kus."
+    },
+    {
+     "id": "g5ns1-04",
+     "q": "How do scientists tell different kinds of plants apart?",
+     "a": "By the shape and colour of their leaves, and by their flowers and fruit.",
+     "qAf": "Hoe onderskei wetenskaplikes verskillende soorte plante?",
+     "aAf": "Aan die vorm en kleur van hul blare, en aan hul blomme en vrugte."
+    },
+    {
+     "id": "g5ns1-05",
+     "q": "What happens in pollination?",
+     "a": "Pollen is carried from flower to flower, for example by a bee, so the plant can make seeds.",
+     "qAf": "Wat gebeur tydens bestuiwing?",
+     "aAf": "Stuifmeel word van blom na blom gedra, byvoorbeeld deur ’n by, sodat die plant sade kan maak."
+    },
+    {
+     "id": "g5ns1-06",
+     "q": "How do dung beetles help plants?",
+     "a": "They bury dung. It rots and feeds the soil.",
+     "qAf": "Hoe help miskruiers plante?",
+     "aAf": "Hulle begrawe mis. Dit vrot en voed die grond."
+    },
+    {
+     "id": "g5ns1-07",
+     "q": "What is a vertebrate?",
+     "a": "An animal with a backbone and bones inside its body.",
+     "qAf": "Wat is ’n gewerwelde?",
+     "aAf": "’n Dier met ’n ruggraat en bene binne-in sy liggaam."
+    },
+    {
+     "id": "g5ns1-08",
+     "q": "What is an invertebrate? Give two examples.",
+     "a": "An animal without bones, such as an earthworm, insect, spider, crab or snail.",
+     "qAf": "Wat is ’n ongewerwelde? Gee twee voorbeelde.",
+     "aAf": "’n Dier sonder bene, soos ’n erdwurm, insek, spinnekop, krap of slak."
+    },
+    {
+     "id": "g5ns1-09",
+     "q": "Name the five groups of vertebrates.",
+     "a": "Fish, frogs (amphibians), reptiles, birds and mammals.",
+     "qAf": "Noem die vyf groepe gewerweldes.",
+     "aAf": "Visse, paddas (amfibieë), reptiele, voëls en soogdiere."
+    },
+    {
+     "id": "g5ns1-10",
+     "q": "What covers the body of a reptile, a bird and a mammal?",
+     "a": "Reptile: dry scales. Bird: feathers. Mammal: hair or fur.",
+     "qAf": "Wat bedek die liggaam van ’n reptiel, ’n voël en ’n soogdier?",
+     "aAf": "Reptiel: droë skubbe. Voël: vere. Soogdier: hare of pels."
+    }
+   ]
+  },
+  {
+   "lesson": "animal-skeletons",
+   "title": {
+    "en": "Animal skeletons",
+    "af": "Diereskelette"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns2-01",
+     "q": "What is a vertebrate’s skeleton made of?",
+     "a": "Bones and joints.",
+     "qAf": "Waaruit bestaan ’n gewerwelde se skelet?",
+     "aAf": "Bene en gewrigte."
+    },
+    {
+     "id": "g5ns2-02",
+     "q": "What is a joint?",
+     "a": "A place where two bones meet, like the elbow or knee.",
+     "qAf": "Wat is ’n gewrig?",
+     "aAf": "’n Plek waar twee bene bymekaarkom, soos die elmboog of knie."
+    },
+    {
+     "id": "g5ns2-03",
+     "q": "What three jobs does the skeleton do?",
+     "a": "It supports the body and gives it its shape, protects soft organs, and helps the body move.",
+     "qAf": "Watter drie take doen die skelet?",
+     "aAf": "Dit ondersteun die liggaam en gee dit sy vorm, beskerm sagte organe, en help die liggaam beweeg."
+    },
+    {
+     "id": "g5ns2-04",
+     "q": "What does the skull protect?",
+     "a": "The brain.",
+     "qAf": "Wat beskerm die skedel?",
+     "aAf": "Die brein."
+    },
+    {
+     "id": "g5ns2-05",
+     "q": "What do the ribs protect?",
+     "a": "The heart and lungs.",
+     "qAf": "Wat beskerm die ribbes?",
+     "aAf": "Die hart en longe."
+    },
+    {
+     "id": "g5ns2-06",
+     "q": "What is the backbone made of, and what does it protect?",
+     "a": "Small bones called vertebrae. It protects the spinal cord.",
+     "qAf": "Waaruit bestaan die ruggraat, en wat beskerm dit?",
+     "aAf": "Klein beentjies wat werwels genoem word. Dit beskerm die rugmurg."
+    },
+    {
+     "id": "g5ns2-07",
+     "q": "How do muscles make bones move?",
+     "a": "A muscle gets shorter and pulls on the bone, and the bone moves at the joint.",
+     "qAf": "Hoe laat spiere bene beweeg?",
+     "aAf": "’n Spier word korter en trek aan die been, en die been beweeg by die gewrig."
+    },
+    {
+     "id": "g5ns2-08",
+     "q": "What do the shoulder girdle and hip girdle do?",
+     "a": "They join the limbs (arms and legs) to the backbone.",
+     "qAf": "Wat doen die skouergordel en die heupgordel?",
+     "aAf": "Hulle verbind die ledemate (arms en bene) met die ruggraat."
+    },
+    {
+     "id": "g5ns2-09",
+     "q": "How is a snake’s skeleton different from a dog’s?",
+     "a": "A snake has no limbs and no girdles, but hundreds of vertebrae and ribs.",
+     "qAf": "Hoe verskil ’n slang se skelet van ’n hond s’n?",
+     "aAf": "’n Slang het geen ledemate en geen gordels nie, maar honderde werwels en ribbes."
+    }
+   ]
+  },
+  {
+   "lesson": "food-chains",
+   "title": {
+    "en": "Food chains",
+    "af": "Voedselkettings"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns4-01",
+     "q": "What three things does a green plant use to make food?",
+     "a": "Water, carbon dioxide and energy from sunlight.",
+     "qAf": "Watter drie dinge gebruik ’n groen plant om kos te maak?",
+     "aAf": "Water, koolstofdioksied en energie van sonlig."
+    },
+    {
+     "id": "g5ns4-02",
+     "q": "Which gas do plants give off when they make food?",
+     "a": "Oxygen.",
+     "qAf": "Watter gas gee plante af as hulle kos maak?",
+     "aAf": "Suurstof."
+    },
+    {
+     "id": "g5ns4-03",
+     "q": "What is the process called when plants make food?",
+     "a": "Photosynthesis.",
+     "qAf": "Wat word die proses genoem waarin plante kos maak?",
+     "aAf": "Fotosintese."
+    },
+    {
+     "id": "g5ns4-04",
+     "q": "Why do animals need food?",
+     "a": "For energy to carry out their life processes. They cannot make their own food.",
+     "qAf": "Hoekom het diere kos nodig?",
+     "aAf": "Vir energie om hul lewensprosesse uit te voer. Hulle kan nie hul eie kos maak nie."
+    },
+    {
+     "id": "g5ns4-05",
+     "q": "What does a herbivore eat? Give an example.",
+     "a": "Only plants, for example a zebra.",
+     "qAf": "Wat eet ’n herbivoor? Gee ’n voorbeeld.",
+     "aAf": "Net plante, byvoorbeeld ’n sebra."
+    },
+    {
+     "id": "g5ns4-06",
+     "q": "What does a carnivore eat? Give an example.",
+     "a": "Other animals, for example a lion.",
+     "qAf": "Wat eet ’n karnivoor? Gee ’n voorbeeld.",
+     "aAf": "Ander diere, byvoorbeeld ’n leeu."
+    },
+    {
+     "id": "g5ns4-07",
+     "q": "What does an omnivore eat? Give an example.",
+     "a": "Plants and animals, for example a baboon.",
+     "qAf": "Wat eet ’n omnivoor? Gee ’n voorbeeld.",
+     "aAf": "Plante en diere, byvoorbeeld ’n bobbejaan."
+    },
+    {
+     "id": "g5ns4-08",
+     "q": "What does every food chain start with?",
+     "a": "A plant (the producer).",
+     "qAf": "Waarmee begin elke voedselketting?",
+     "aAf": "’n Plant (die produsent)."
+    },
+    {
+     "id": "g5ns4-09",
+     "q": "What does an arrow in a food chain mean?",
+     "a": "\"Is eaten by\". It shows the way the energy flows.",
+     "qAf": "Wat beteken ’n pyltjie in ’n voedselketting?",
+     "aAf": "\"Word geëet deur\". Dit wys die rigting waarin die energie vloei."
+    },
+    {
+     "id": "g5ns4-10",
+     "q": "Who are the consumers in a food chain?",
+     "a": "The animals, because they eat food.",
+     "qAf": "Wie is die verbruikers in ’n voedselketting?",
+     "aAf": "Die diere, want hulle eet kos."
+    }
+   ]
+  },
+  {
+   "lesson": "life-cycles",
+   "title": {
+    "en": "Life cycles",
+    "af": "Lewensiklusse"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns5-01",
+     "q": "What does a life cycle show?",
+     "a": "The stages a plant or animal goes through, and the processes between them.",
+     "qAf": "Wat wys ’n lewensiklus?",
+     "aAf": "Die stadiums waardeur ’n plant of dier gaan, en die prosesse tussen hulle."
+    },
+    {
+     "id": "g5ns5-02",
+     "q": "Name the five stages of a flowering plant’s life cycle in order.",
+     "a": "Seed, seedling, adult plant, flowering plant, fruiting plant.",
+     "qAf": "Noem die vyf stadiums van ’n blomplant se lewensiklus in volgorde.",
+     "aAf": "Saad, saailing, volwasse plant, blomplant, vrugdraende plant."
+    },
+    {
+     "id": "g5ns5-03",
+     "q": "What happens when a seed germinates?",
+     "a": "A root and a shoot grow out of the seed.",
+     "qAf": "Wat gebeur as ’n saad ontkiem?",
+     "aAf": "’n Wortel en ’n loot groei uit die saad."
+    },
+    {
+     "id": "g5ns5-04",
+     "q": "What does \"dispersing seeds\" mean?",
+     "a": "Spreading the seeds by wind, water or animals.",
+     "qAf": "Wat beteken \"sade versprei\"?",
+     "aAf": "Die sade word deur wind, water of diere na ander plekke gedra."
+    },
+    {
+     "id": "g5ns5-05",
+     "q": "Why is it called a life cycle?",
+     "a": "Adults reproduce, one generation gives rise to the next, and it starts again.",
+     "qAf": "Hoekom word dit ’n lewensiklus genoem?",
+     "aAf": "Volwassenes plant voort, een generasie gee oorsprong aan die volgende, en dit begin weer."
+    },
+    {
+     "id": "g5ns5-06",
+     "q": "Name the stages of a chicken’s life cycle in order.",
+     "a": "Egg, chick, young chicken, adult hen or rooster.",
+     "qAf": "Noem die stadiums van ’n hoender se lewensiklus in volgorde.",
+     "aAf": "Eier, kuiken, jong hoender, volwasse hen of haan."
+    },
+    {
+     "id": "g5ns5-07",
+     "q": "What must a male and a female adult do before there are eggs or babies?",
+     "a": "Mate.",
+     "qAf": "Wat moet ’n volwasse mannetjie en wyfie doen voordat daar eiers of kleintjies is?",
+     "aAf": "Paar."
+    },
+    {
+     "id": "g5ns5-08",
+     "q": "Why do some animals lay lots and lots of eggs?",
+     "a": "They do not care for their young, so most of them will not survive.",
+     "qAf": "Hoekom lê party diere baie, baie eiers?",
+     "aAf": "Hulle versorg nie hul kleintjies nie, so die meeste sal nie oorleef nie."
+    },
+    {
+     "id": "g5ns5-09",
+     "q": "When can a living thing die?",
+     "a": "At any stage of its life cycle.",
+     "qAf": "Wanneer kan ’n lewende ding doodgaan?",
+     "aAf": "In enige stadium van sy lewensiklus."
+    }
+   ]
+  }
+ ]
+}

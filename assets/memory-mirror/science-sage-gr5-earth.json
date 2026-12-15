@@ -1,0 +1,329 @@
+{
+ "id": "science-sage-gr5-earth",
+ "decks": [
+  {
+   "lesson": "planet-earth",
+   "title": {
+    "en": "Planet Earth",
+    "af": "Planeet Aarde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns14-01",
+     "q": "What is an orbit?",
+     "a": "The path that the Earth follows around the Sun.",
+     "qAf": "Wat is ’n wentelbaan?",
+     "aAf": "Die pad wat die aarde om die Son volg."
+    },
+    {
+     "id": "g5ns14-02",
+     "q": "How long does the Earth take to travel around the Sun once?",
+     "a": "About 365 days: one year.",
+     "qAf": "Hoe lank neem die aarde om een keer om die Son te beweeg?",
+     "aAf": "Omtrent 365 dae: een jaar."
+    },
+    {
+     "id": "g5ns14-03",
+     "q": "How many days does a leap year have, and how often do we have one?",
+     "a": "366 days, every fourth year.",
+     "qAf": "Hoeveel dae het ’n skrikkeljaar, en hoe dikwels kry ons een?",
+     "aAf": "366 dae, elke vierde jaar."
+    },
+    {
+     "id": "g5ns14-04",
+     "q": "What is the Earth’s axis?",
+     "a": "An imaginary line from the North Pole to the South Pole.",
+     "qAf": "Wat is die aarde se as?",
+     "aAf": "’n Denkbeeldige lyn van die Noordpool tot by die Suidpool."
+    },
+    {
+     "id": "g5ns14-05",
+     "q": "How long does the Earth take to spin once on its axis?",
+     "a": "About 24 hours: one day.",
+     "qAf": "Hoe lank neem die aarde om een keer om sy as te draai?",
+     "aAf": "Omtrent 24 uur: een dag."
+    },
+    {
+     "id": "g5ns14-06",
+     "q": "Why do we have day and night?",
+     "a": "The Earth spins. The half facing the Sun has day; the other half has night.",
+     "qAf": "Hoekom het ons dag en nag?",
+     "aAf": "Die aarde draai. Die helfte wat na die Son kyk, het dag; die ander helfte het nag."
+    },
+    {
+     "id": "g5ns14-07",
+     "q": "Does the Sun really move across the sky each day?",
+     "a": "No. It only seems to, because the Earth is spinning.",
+     "qAf": "Beweeg die Son regtig elke dag oor die lug?",
+     "aAf": "Nee. Dit lyk net so, omdat die aarde draai."
+    },
+    {
+     "id": "g5ns14-08",
+     "q": "What is the solar system?",
+     "a": "The Sun and everything that moves around it.",
+     "qAf": "Wat is die sonnestelsel?",
+     "aAf": "Die Son en alles wat om hom beweeg."
+    },
+    {
+     "id": "g5ns14-09",
+     "q": "Name the eight planets in order from the Sun.",
+     "a": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+     "qAf": "Noem die agt planete in volgorde van die Son af.",
+     "aAf": "Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+     "id": "g5ns14-10",
+     "q": "Which planet is the biggest, and which is the smallest?",
+     "a": "Jupiter is the biggest; Mercury is the smallest.",
+     "qAf": "Watter planeet is die grootste, en watter een is die kleinste?",
+     "aAf": "Jupiter is die grootste; Mercurius is die kleinste."
+    }
+   ]
+  },
+  {
+   "lesson": "surface-of-the-earth",
+   "title": {
+    "en": "The surface of the Earth",
+    "af": "Die oppervlak van die aarde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns15-01",
+     "q": "What is the Earth’s crust, and what is it made of?",
+     "a": "The outer layer of the Earth. It is made of rock and soil.",
+     "qAf": "Wat is die aarde se kors, en waaruit bestaan dit?",
+     "aAf": "Die buitenste laag van die aarde. Dit bestaan uit rots en grond."
+    },
+    {
+     "id": "g5ns15-02",
+     "q": "Which four things together support life on Earth?",
+     "a": "Soil, air, water and sunlight.",
+     "qAf": "Watter vier dinge ondersteun saam lewe op aarde?",
+     "aAf": "Grond, lug, water en sonlig."
+    },
+    {
+     "id": "g5ns15-03",
+     "q": "Where does soil come from?",
+     "a": "Rocks break into small grains over a very long time and mix with the remains of dead plants and animals.",
+     "qAf": "Waar kom grond vandaan?",
+     "aAf": "Rotse breek oor ’n baie lang tyd in klein korrels en meng met die oorblyfsels van dooie plante en diere."
+    },
+    {
+     "id": "g5ns15-04",
+     "q": "Name three things that break rocks down.",
+     "a": "Sun, rain, wind, ice and plant roots (any three).",
+     "qAf": "Noem drie dinge wat rotse afbreek.",
+     "aAf": "Son, reën, wind, ys en plantwortels (enige drie)."
+    },
+    {
+     "id": "g5ns15-05",
+     "q": "Name the layers you see in a deep hole, from the top.",
+     "a": "Topsoil, subsoil, rock.",
+     "qAf": "Noem die lae wat jy in ’n diep gat sien, van bo af.",
+     "aAf": "Bogrond, ondergrond, rots."
+    },
+    {
+     "id": "g5ns15-06",
+     "q": "Why must we conserve topsoil?",
+     "a": "It forms very slowly, so once it is lost it cannot be replaced.",
+     "qAf": "Hoekom moet ons bogrond bewaar?",
+     "aAf": "Dit vorm baie stadig, so as dit verlore is, kan dit nie vervang word nie."
+    },
+    {
+     "id": "g5ns15-07",
+     "q": "How do plants protect topsoil?",
+     "a": "Their roots hold the soil and their leaves soften the rain.",
+     "qAf": "Hoe beskerm plante bogrond?",
+     "aAf": "Hul wortels hou die grond vas en hul blare maak die reën sagter."
+    },
+    {
+     "id": "g5ns15-08",
+     "q": "Which soil holds the most water, and which holds the least?",
+     "a": "Clayey soil holds the most; sandy soil holds the least.",
+     "qAf": "Watter grond hou die meeste water, en watter een die minste?",
+     "aAf": "Kleierige grond hou die meeste; sanderige grond hou die minste."
+    },
+    {
+     "id": "g5ns15-09",
+     "q": "What is humus?",
+     "a": "Rotted (decomposed) plant and animal material in the soil.",
+     "qAf": "Wat is humus?",
+     "aAf": "Verrotte (ontbinde) plant- en dieremateriaal in die grond."
+    },
+    {
+     "id": "g5ns15-10",
+     "q": "Why is loamy soil best for most plants?",
+     "a": "It holds enough water, lets air in and contains humus.",
+     "qAf": "Hoekom is leemgrond die beste vir die meeste plante?",
+     "aAf": "Dit hou genoeg water, laat lug in en bevat humus."
+    }
+   ]
+  },
+  {
+   "lesson": "sedimentary-rocks",
+   "title": {
+    "en": "Sedimentary rocks",
+    "af": "Sedimentêre gesteentes"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns16-01",
+     "q": "What is sediment?",
+     "a": "Mud and sand that settle in layers.",
+     "qAf": "Wat is sediment?",
+     "aAf": "Modder en sand wat in lae gaan lê."
+    },
+    {
+     "id": "g5ns16-02",
+     "q": "Name the five steps in which sedimentary rock forms.",
+     "a": "Break down, move, settle, pile up, harden.",
+     "qAf": "Noem die vyf stappe waarin sedimentêre gesteente vorm.",
+     "aAf": "Breek af, beweeg, gaan lê, stapel op, verhard."
+    },
+    {
+     "id": "g5ns16-03",
+     "q": "What moves mud and sand to low-lying places?",
+     "a": "Wind and water.",
+     "qAf": "Wat dra modder en sand na laagliggende plekke?",
+     "aAf": "Wind en water."
+    },
+    {
+     "id": "g5ns16-04",
+     "q": "What makes the lower layers compact and harden?",
+     "a": "The weight of the layers on top, over a very long time.",
+     "qAf": "Wat laat die onderste lae saamdruk en verhard?",
+     "aAf": "Die gewig van die lae bo-op, oor ’n baie lang tyd."
+    },
+    {
+     "id": "g5ns16-05",
+     "q": "What can you always see in sedimentary rock?",
+     "a": "Layers.",
+     "qAf": "Wat kan jy altyd in sedimentêre gesteente sien?",
+     "aAf": "Lae."
+    },
+    {
+     "id": "g5ns16-06",
+     "q": "Name three sedimentary rocks.",
+     "a": "Shale, sandstone and limestone.",
+     "qAf": "Noem drie sedimentêre gesteentes.",
+     "aAf": "Skalie, sandsteen en kalksteen."
+    },
+    {
+     "id": "g5ns16-07",
+     "q": "Which rock fizzes when you drop vinegar on it?",
+     "a": "Limestone.",
+     "qAf": "Watter rots bruis as jy asyn daarop drup?",
+     "aAf": "Kalksteen."
+    },
+    {
+     "id": "g5ns16-08",
+     "q": "How can you recognise shale, and how sandstone?",
+     "a": "Shale is smooth and splits into thin, flat sheets. Sandstone is gritty and you can see the sand grains.",
+     "qAf": "Hoe herken jy skalie, en hoe herken jy sandsteen?",
+     "aAf": "Skalie is glad en splyt in dun, plat plate. Sandsteen is korrelrig en jy kan die sandkorrels sien."
+    },
+    {
+     "id": "g5ns16-09",
+     "q": "Which layer in a cliff is the oldest?",
+     "a": "The bottom layer, because it settled first.",
+     "qAf": "Watter laag in ’n krans is die oudste?",
+     "aAf": "Die onderste laag, want dit het eerste gaan lê."
+    },
+    {
+     "id": "g5ns16-10",
+     "q": "What are limestone, sandstone and shale used for?",
+     "a": "Limestone makes cement. Sandstone and shale are used in buildings.",
+     "qAf": "Waarvoor word kalksteen, sandsteen en skalie gebruik?",
+     "aAf": "Kalksteen maak sement. Sandsteen en skalie word in geboue gebruik."
+    }
+   ]
+  },
+  {
+   "lesson": "fossils",
+   "title": {
+    "en": "Fossils",
+    "af": "Fossiele"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns17-01",
+     "q": "What are fossils?",
+     "a": "The remains of ancient plants and animals preserved in rock.",
+     "qAf": "Wat is fossiele?",
+     "aAf": "Die oorblyfsels van antieke plante en diere wat in rots bewaar is."
+    },
+    {
+     "id": "g5ns17-02",
+     "q": "In which kind of rock are fossils found?",
+     "a": "In some layers of sedimentary rock.",
+     "qAf": "In watter soort gesteente word fossiele gevind?",
+     "aAf": "In sommige lae sedimentêre gesteente."
+    },
+    {
+     "id": "g5ns17-03",
+     "q": "Why are fossils important?",
+     "a": "They are a record of the history of life on Earth.",
+     "qAf": "Hoekom is fossiele belangrik?",
+     "aAf": "Hulle is ’n rekord van die geskiedenis van lewe op aarde."
+    },
+    {
+     "id": "g5ns17-04",
+     "q": "What is a body fossil? Give two examples.",
+     "a": "A fossil formed from the hard parts of a plant or animal, such as teeth, bones, shells, stems, leaves or seeds.",
+     "qAf": "Wat is ’n liggaamsfossiel? Gee twee voorbeelde.",
+     "aAf": "’n Fossiel wat uit die harde dele van ’n plant of dier vorm, soos tande, bene, skulpe, stingels, blare of sade."
+    },
+    {
+     "id": "g5ns17-05",
+     "q": "What is a trace fossil? Give two examples.",
+     "a": "A fossil formed from traces left by animals, such as footprints, nests, eggs or droppings.",
+     "qAf": "Wat is ’n spoorfossiel? Gee twee voorbeelde.",
+     "aAf": "’n Fossiel wat vorm uit spore wat diere agterlaat, soos voetspore, neste, eiers of mis."
+    },
+    {
+     "id": "g5ns17-06",
+     "q": "Why do bones become fossils more often than skin?",
+     "a": "Soft parts rot away, but hard parts remain.",
+     "qAf": "Hoekom word bene meer dikwels fossiele as vel?",
+     "aAf": "Sagte dele verrot, maar harde dele bly oor."
+    },
+    {
+     "id": "g5ns17-07",
+     "q": "What do we call a scientist who studies fossils?",
+     "a": "A palaeontologist.",
+     "qAf": "Wat noem ons ’n wetenskaplike wat fossiele bestudeer?",
+     "aAf": "’n Paleontoloog."
+    },
+    {
+     "id": "g5ns17-08",
+     "q": "What is special about the coelacanth?",
+     "a": "It was known only from fossils until a living one was caught near East London in 1938.",
+     "qAf": "Wat is spesiaal aan die selakant?",
+     "aAf": "Dit was net uit fossiele bekend totdat ’n lewende een in 1938 naby Oos-Londen gevang is."
+    },
+    {
+     "id": "g5ns17-09",
+     "q": "What is the Cradle of Humankind?",
+     "a": "Caves near Johannesburg where important fossils of early humans have been found.",
+     "qAf": "Wat is die Wieg van die Mensdom?",
+     "aAf": "Grotte naby Johannesburg waar belangrike fossiele van vroeë mense gevind is."
+    },
+    {
+     "id": "g5ns17-10",
+     "q": "Which South African dinosaur’s nests and eggs were found in the Free State?",
+     "a": "Massospondylus.",
+     "qAf": "Watter Suid-Afrikaanse dinosourus se neste en eiers is in die Vrystaat gevind?",
+     "aAf": "Massospondylus."
+    }
+   ]
+  }
+ ]
+}

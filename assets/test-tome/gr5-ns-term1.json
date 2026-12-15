@@ -1,0 +1,375 @@
+{
+ "id": "gr5-ns-term1",
+ "rev": 1,
+ "title": "Grade 5 Natural Sciences & Technology: Term 1 Test",
+ "titleAf": "Graad 5 Natuurwetenskappe en Tegnologie: Kwartaal 1-toets",
+ "grade": 5,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "biodiversity": "Plants and animals on Earth",
+  "skeletons": "Animal skeletons",
+  "skelstruct": "Skeletons as structures",
+  "foodchains": "Food chains",
+  "lifecycles": "Life cycles"
+ },
+ "topicsAf": {
+  "biodiversity": "Plante en diere op aarde",
+  "skeletons": "Diereskelette",
+  "skelstruct": "Skelette as strukture",
+  "foodchains": "Voedselkettings",
+  "lifecycles": "Lewensiklusse"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "biodiversity",
+     "q": "Which of these animals is an invertebrate?",
+     "qAf": "Watter een van hierdie diere is ’n ongewerwelde?",
+     "options": [
+      "A crab",
+      "A frog",
+      "A snake",
+      "A shark"
+     ],
+     "optionsAf": [
+      "’n Krap",
+      "’n Padda",
+      "’n Slang",
+      "’n Haai"
+     ],
+     "answer": 0,
+     "explain": "A crab has no bones. Its hard shell is on the outside. Frogs, snakes and sharks all have a backbone.",
+     "explainAf": "’n Krap het geen bene nie. Sy harde dop is aan die buitekant. Paddas, slange en haaie het almal ’n ruggraat."
+    },
+    {
+     "type": "mcq",
+     "topic": "biodiversity",
+     "skill": "application",
+     "q": "An animal has a backbone, feathers and wings. To which group does it belong?",
+     "qAf": "’n Dier het ’n ruggraat, vere en vlerke. Aan watter groep behoort dit?",
+     "options": [
+      "Birds",
+      "Mammals",
+      "Reptiles",
+      "Insects"
+     ],
+     "optionsAf": [
+      "Voëls",
+      "Soogdiere",
+      "Reptiele",
+      "Insekte"
+     ],
+     "answer": 0,
+     "explain": "Only birds have feathers.",
+     "explainAf": "Net voëls het vere."
+    },
+    {
+     "type": "mcq",
+     "topic": "skeletons",
+     "q": "Which part of the skeleton protects the heart and lungs?",
+     "qAf": "Watter deel van die skelet beskerm die hart en longe?",
+     "options": [
+      "The ribs",
+      "The skull",
+      "The hip bones",
+      "The leg bones"
+     ],
+     "optionsAf": [
+      "Die ribbes",
+      "Die skedel",
+      "Die heupbene",
+      "Die beenbene"
+     ],
+     "answer": 0,
+     "explain": "The ribs make a cage around the heart and lungs. The skull protects the brain.",
+     "explainAf": "Die ribbes vorm ’n hok om die hart en longe. Die skedel beskerm die brein."
+    },
+    {
+     "type": "mcq",
+     "topic": "skeletons",
+     "skill": "application",
+     "q": "Thabo has a plaster cast that keeps his elbow straight. Why can he not touch his nose?",
+     "qAf": "Thabo het ’n gipsverband wat sy elmboog reguit hou. Hoekom kan hy nie aan sy neus raak nie?",
+     "options": [
+      "His arm cannot bend at the joint",
+      "His bones have become soft",
+      "His muscles have disappeared",
+      "His skull is in the way"
+     ],
+     "optionsAf": [
+      "Sy arm kan nie by die gewrig buig nie",
+      "Sy bene het sag geword",
+      "Sy spiere het verdwyn",
+      "Sy skedel is in die pad"
+     ],
+     "answer": 0,
+     "explain": "Bones move at the joints. If the elbow cannot bend, the hand cannot reach the face.",
+     "explainAf": "Bene beweeg by die gewrigte. As die elmboog nie kan buig nie, kan die hand nie by die gesig kom nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "skelstruct",
+     "q": "Which of these is a shell structure?",
+     "qAf": "Watter een hiervan is ’n dopstruktuur?",
+     "options": [
+      "A helmet",
+      "A bicycle",
+      "A tent",
+      "A pylon"
+     ],
+     "optionsAf": [
+      "’n Helm",
+      "’n Fiets",
+      "’n Tent",
+      "’n Kragmas"
+     ],
+     "answer": 0,
+     "explain": "A helmet is a hard, curved outer covering. The others are frames made of struts.",
+     "explainAf": "’n Helm is ’n harde, geboë buitebedekking. Die ander is rame wat van stutte gemaak is."
+    },
+    {
+     "type": "mcq",
+     "topic": "foodchains",
+     "q": "What do green plants need to make their own food?",
+     "qAf": "Wat het groen plante nodig om hul eie kos te maak?",
+     "options": [
+      "Water, carbon dioxide and sunlight",
+      "Soil, oxygen and moonlight",
+      "Seeds, insects and wind",
+      "Water, oxygen and darkness"
+     ],
+     "optionsAf": [
+      "Water, koolstofdioksied en sonlig",
+      "Grond, suurstof en maanlig",
+      "Sade, insekte en wind",
+      "Water, suurstof en donkerte"
+     ],
+     "answer": 0,
+     "explain": "Plants use water, carbon dioxide and energy from sunlight, and they give off oxygen.",
+     "explainAf": "Plante gebruik water, koolstofdioksied en energie van sonlig, en hulle gee suurstof af."
+    },
+    {
+     "type": "mcq",
+     "topic": "foodchains",
+     "skill": "application",
+     "q": "Look at this food chain: grass → grasshopper → frog → snake. What will happen first if all the grasshoppers die?",
+     "qAf": "Kyk na hierdie voedselketting: gras → sprinkaan → padda → slang. Wat sal eerste gebeur as al die sprinkane doodgaan?",
+     "options": [
+      "The frogs will have less to eat",
+      "The grass will stop growing",
+      "The snakes will start eating grass",
+      "The frogs will make their own food"
+     ],
+     "optionsAf": [
+      "Die paddas sal minder hê om te eet",
+      "Die gras sal ophou groei",
+      "Die slange sal gras begin eet",
+      "Die paddas sal hul eie kos maak"
+     ],
+     "answer": 0,
+     "explain": "The arrow means \"is eaten by\": frogs eat grasshoppers, so they lose their food.",
+     "explainAf": "Die pyltjie beteken \"word geëet deur\": paddas eet sprinkane, so hulle verloor hul kos."
+    },
+    {
+     "type": "mcq",
+     "topic": "lifecycles",
+     "skill": "application",
+     "q": "Some animals lay hundreds of eggs and then leave them. Why do they lay so many?",
+     "qAf": "Party diere lê honderde eiers en los hulle dan. Hoekom lê hulle so baie?",
+     "options": [
+      "Most of the young will not survive",
+      "The eggs are too heavy to carry",
+      "They want to eat the eggs later",
+      "The eggs keep each other warm"
+     ],
+     "optionsAf": [
+      "Die meeste kleintjies sal nie oorleef nie",
+      "Die eiers is te swaar om te dra",
+      "Hulle wil die eiers later eet",
+      "Die eiers hou mekaar warm"
+     ],
+     "answer": 0,
+     "explain": "Nobody cares for the young, so most of them die. With many eggs, a few still grow up.",
+     "explainAf": "Niemand versorg die kleintjies nie, so die meeste gaan dood. Met baie eiers word ’n paar tog groot."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "biodiversity",
+     "q": "Indigenous plants grow in a place naturally.",
+     "qAf": "Inheemse plante groei natuurlik op ’n plek.",
+     "answer": true,
+     "explain": "Proteas, for example, are indigenous to South Africa.",
+     "explainAf": "Proteas is byvoorbeeld inheems aan Suid-Afrika."
+    },
+    {
+     "type": "tf",
+     "topic": "skeletons",
+     "q": "Muscles push bones to make them move.",
+     "qAf": "Spiere stoot bene om hulle te laat beweeg.",
+     "answer": false,
+     "explain": "Muscles can only pull. A muscle gets shorter and pulls on the bone.",
+     "explainAf": "Spiere kan net trek. ’n Spier word korter en trek aan die been."
+    },
+    {
+     "type": "tf",
+     "topic": "skelstruct",
+     "q": "A crab’s skeleton is on the outside of its body.",
+     "qAf": "’n Krap se skelet is aan die buitekant van sy liggaam.",
+     "answer": true,
+     "explain": "It is a hard shell structure that protects the soft body inside.",
+     "explainAf": "Dit is ’n harde dopstruktuur wat die sagte liggaam binne beskerm."
+    },
+    {
+     "type": "tf",
+     "topic": "foodchains",
+     "q": "A food chain always starts with an animal.",
+     "qAf": "’n Voedselketting begin altyd by ’n dier.",
+     "answer": false,
+     "explain": "It starts with a plant (the producer), because plants make food.",
+     "explainAf": "Dit begin by ’n plant (die produsent), want plante maak kos."
+    },
+    {
+     "type": "tf",
+     "topic": "lifecycles",
+     "q": "A living thing can die at any stage of its life cycle.",
+     "qAf": "’n Lewende ding kan in enige stadium van sy lewensiklus doodgaan.",
+     "answer": true,
+     "explain": "An egg can be eaten and a seedling can dry out.",
+     "explainAf": "’n Eier kan opgeëet word en ’n saailing kan uitdroog."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "foodchains",
+     "q": "Match each word to its meaning.",
+     "qAf": "Pas elke woord by sy betekenis.",
+     "pairs": [
+      [
+       "Herbivore",
+       "Eats only plants"
+      ],
+      [
+       "Carnivore",
+       "Eats other animals"
+      ],
+      [
+       "Omnivore",
+       "Eats plants and animals"
+      ],
+      [
+       "Producer",
+       "Makes its own food"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Herbivoor",
+       "Eet net plante"
+      ],
+      [
+       "Karnivoor",
+       "Eet ander diere"
+      ],
+      [
+       "Omnivoor",
+       "Eet plante en diere"
+      ],
+      [
+       "Produsent",
+       "Maak sy eie kos"
+      ]
+     ],
+     "explain": "A zebra is a herbivore, a lion is a carnivore, a baboon is an omnivore and grass is a producer.",
+     "explainAf": "’n Sebra is ’n herbivoor, ’n leeu is ’n karnivoor, ’n bobbejaan is ’n omnivoor en gras is ’n produsent."
+    },
+    {
+     "type": "order",
+     "topic": "lifecycles",
+     "q": "Put the stages of a bean plant’s life cycle in order. Start with the seed.",
+     "qAf": "Sit die stadiums van ’n boontjieplant se lewensiklus in volgorde. Begin by die saad.",
+     "steps": [
+      "Seed",
+      "Seedling",
+      "Flowering plant",
+      "Fruiting plant with new seeds"
+     ],
+     "stepsAf": [
+      "Saad",
+      "Saailing",
+      "Blomplant",
+      "Vrugdraende plant met nuwe sade"
+     ],
+     "explain": "The seed germinates into a seedling, which grows and flowers. After pollination the fruit forms with new seeds in it.",
+     "explainAf": "Die saad ontkiem tot ’n saailing, wat groei en blom. Ná bestuiwing vorm die vrug met nuwe sade in."
+    },
+    {
+     "type": "pairs",
+     "topic": "skeletons",
+     "q": "Find the pairs: each part of the skeleton and its job.",
+     "qAf": "Vind die pare: elke deel van die skelet en sy werk.",
+     "pairs": [
+      [
+       "Skull",
+       "Protects the brain"
+      ],
+      [
+       "Backbone",
+       "Protects the spinal cord"
+      ],
+      [
+       "Joints",
+       "Let the bones move"
+      ],
+      [
+       "Hip girdle",
+       "Joins the legs to the backbone"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Skedel",
+       "Beskerm die brein"
+      ],
+      [
+       "Ruggraat",
+       "Beskerm die rugmurg"
+      ],
+      [
+       "Gewrigte",
+       "Laat die bene beweeg"
+      ],
+      [
+       "Heupgordel",
+       "Verbind die onderste ledemate met die ruggraat"
+      ]
+     ],
+     "explain": "Every part of the skeleton has its own job.",
+     "explainAf": "Elke deel van die skelet het sy eie werk."
+    }
+   ]
+  }
+ ]
+}

@@ -29,7 +29,7 @@
     'dry-leaf': 'Blare, stingels en sade van plante kan <b>liggaamsfossiele</b> word.',
     fish: 'Die geraamte is deel van die vis se liggaam: ’n <b>liggaamsfossiel</b>.',
     'paw-prints': '’n Voetspoor is ’n teken wat die dier agtergelaat het, nie deel van sy liggaam nie: ’n <b>spoorfossiel</b>.',
-    'nest-eggs': 'Neste en eiers wys hoe diere geleef en gebroei het. KABV tel hulle as <b>spoorfossiele</b>.',
+    'nest-eggs': 'Neste en eiers wys hoe diere geleef en gebroei het. Hulle is <b>spoorfossiele</b>.',
     earthworm: 'Die gang is ’n tonnel wat die dier gegrawe het, nie deel van sy liggaam nie: ’n <b>spoorfossiel</b>.'
   },
   end: (p, n) => `Jy het ${p} uit ${n} reg gesorteer!`, endTip: 'Liggaamsfossiele kom van harde liggaamsdele; spoorfossiele is tekens wat diere agtergelaat het. Druk <b>Speel weer</b> om weer te probeer.',

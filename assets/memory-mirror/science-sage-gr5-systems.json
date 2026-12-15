@@ -1,0 +1,79 @@
+{
+ "id": "science-sage-gr5-systems",
+ "decks": [
+  {
+   "lesson": "wheels-and-axles",
+   "title": {
+    "en": "Systems for moving things",
+    "af": "Stelsels om dinge te beweeg"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns13-01",
+     "q": "What is a system?",
+     "a": "A set of parts that work together to do a job.",
+     "qAf": "Wat is ’n stelsel?",
+     "aAf": "’n Stel dele wat saamwerk om ’n werk te doen."
+    },
+    {
+     "id": "g5ns13-02",
+     "q": "What is an axle?",
+     "a": "A rod through the centre of a wheel.",
+     "qAf": "Wat is ’n as?",
+     "aAf": "’n Staaf deur die middel van ’n wiel."
+    },
+    {
+     "id": "g5ns13-03",
+     "q": "How many wheels and axles does a car have?",
+     "a": "Four wheels on two axles.",
+     "qAf": "Hoeveel wiele en asse het ’n motor?",
+     "aAf": "Vier wiele op twee asse."
+    },
+    {
+     "id": "g5ns13-04",
+     "q": "What is friction?",
+     "a": "The rubbing between two surfaces. It makes things hard to move.",
+     "qAf": "Wat is wrywing?",
+     "aAf": "Die skuur tussen twee oppervlakke. Dit maak dinge moeilik om te beweeg."
+    },
+    {
+     "id": "g5ns13-05",
+     "q": "Why is it easier to roll a load than to drag it?",
+     "a": "A wheel rolls instead of rubbing, so there is much less friction.",
+     "qAf": "Hoekom is dit makliker om ’n vrag te rol as om dit te sleep?",
+     "aAf": "’n Wiel rol eerder as om te skuur, so daar is baie minder wrywing."
+    },
+    {
+     "id": "g5ns13-06",
+     "q": "What does the body (chassis) of a vehicle do?",
+     "a": "It holds the axles and carries the load.",
+     "qAf": "Wat doen die bak (onderstel) van ’n voertuig?",
+     "aAf": "Dit hou die asse en dra die vrag."
+    },
+    {
+     "id": "g5ns13-07",
+     "q": "Where must the axle go through a wheel?",
+     "a": "Through the exact centre.",
+     "qAf": "Waar moet die as deur ’n wiel gaan?",
+     "aAf": "Presies deur die middel."
+    },
+    {
+     "id": "g5ns13-08",
+     "q": "What can you use for bearings in a model vehicle, and why?",
+     "a": "Pieces of drinking straw, so the axle can turn freely.",
+     "qAf": "Wat kan jy vir laers in ’n modelvoertuig gebruik, en hoekom?",
+     "aAf": "Stukkies drinkstrooitjie, sodat die as vry kan draai."
+    },
+    {
+     "id": "g5ns13-09",
+     "q": "Name five vehicles with wheels and axles.",
+     "a": "Pram, bicycle, motorbike, car and truck (also a wheelbarrow or skateboard).",
+     "qAf": "Noem vyf voertuie met wiele en asse.",
+     "aAf": "Stootwaentjie, fiets, motorfiets, motor en vragmotor (ook ’n kruiwa of skaatsplank)."
+    }
+   ]
+  }
+ ]
+}

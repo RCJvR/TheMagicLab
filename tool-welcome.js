@@ -74,7 +74,7 @@
         ['Project the steps', 'Step through a construction on the board while learners draw along.'],
         ['Release course drawings', 'Course drawings can be released to a class from your teacher dashboard.'],
         ['Still being built', 'Drawing Druid is in preview: check new constructions against your textbook before relying on them.']] },
-    'science-sage': { name: 'Science Sage', grade: 'Grade 4, 7–12', steps: [
+    'science-sage': { name: 'Science Sage', grade: 'Grades 4, 5 and 7–12', steps: [
         ['Choose your grade and a lesson', 'Natural Sciences for Grade 7 to 9; Life and Physical Sciences for Grade 10 to 12.'],
         ['Read, explore, practise', 'Each lesson has four tabs: Lesson, Explore (a simulation), Practice (a quiz) and Workbook.'],
         ['Predict first', 'Before each simulation, write down what you think will happen, then test it.']],
@@ -146,7 +146,7 @@
         ['Host from your dashboard', 'Open The Arena tab, pick a tool and topics, and launch a round.'],
         ['Questions from the lessons', 'Questions come from each lesson\'s own knowledge check.'],
         ['Use it to revise', 'A five-minute round at the start or end of a lesson.']] },
-    'memory-mirror': { name: 'Memory Mirror', grade: 'Grade 4 and 12', steps: [
+    'memory-mirror': { name: 'Memory Mirror', grade: 'Grades 4, 5 and 12', steps: [
         ['Choose a subject and topics', 'Revise by paper, by term or by topic.'],
         ['Rate each card', 'Didn\'t know, Unsure or Knew it. Cards you miss come back sooner.'],
         ['Print if you prefer', 'Print the cards to cut out, or a revision list.']],
@@ -154,7 +154,7 @@
         ['A starter or a plenary', 'Five minutes of cards on the board, with the class answering out loud.'],
         ['Printed packs', 'Print a topic as cut-out cards for learners without devices.'],
         ['Written from the lessons', 'Cards follow the Science Sage and Math Magician lessons, so they match what you teach.']] },
-    'test-tome': { name: 'Test Tome', grade: 'Grade 4, 8–12', steps: [
+    'test-tome': { name: 'Test Tome', grade: 'Grades 4, 5 and 8–12', steps: [
         ['Choose a test', 'Practice tests are set out like the exam, in several versions.'],
         ['Answer and say how sure you are', 'Mark Sure, Not sure or Guessing for each answer.'],
         ['Submit for your mark', 'See your mark straight away, with an explanation for every answer.']],

@@ -1,0 +1,79 @@
+{
+ "id": "science-sage-gr5-structures",
+ "decks": [
+  {
+   "lesson": "skeletons-as-structures",
+   "title": {
+    "en": "Skeletons as structures",
+    "af": "Skelette as strukture"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns3-01",
+     "q": "What is a frame structure?",
+     "a": "Thin, strong parts (struts) joined together to make a frame.",
+     "qAf": "Wat is ’n raamstruktuur?",
+     "aAf": "Dun, sterk dele (stutte) wat aan mekaar verbind is om ’n raam te maak."
+    },
+    {
+     "id": "g5ns3-02",
+     "q": "What are the struts in a skeleton?",
+     "a": "The bones.",
+     "qAf": "Wat is die stutte in ’n skelet?",
+     "aAf": "Die bene."
+    },
+    {
+     "id": "g5ns3-03",
+     "q": "What is a shell structure?",
+     "a": "A hard, curved outer covering that protects what is inside.",
+     "qAf": "Wat is ’n dopstruktuur?",
+     "aAf": "’n Harde, geboë buitebedekking wat beskerm wat binne is."
+    },
+    {
+     "id": "g5ns3-04",
+     "q": "Where is a crab’s skeleton?",
+     "a": "On the outside of its body. It is a shell structure.",
+     "qAf": "Waar is ’n krap se skelet?",
+     "aAf": "Aan die buitekant van sy liggaam. Dit is ’n dopstruktuur."
+    },
+    {
+     "id": "g5ns3-05",
+     "q": "Give two frame structures that people make.",
+     "a": "Bicycle, tent, electricity pylon, roof truss (any two).",
+     "qAf": "Gee twee raamstrukture wat mense maak.",
+     "aAf": "Fiets, tent, kragmas, dakkap (enige twee)."
+    },
+    {
+     "id": "g5ns3-06",
+     "q": "Give two shell structures that people make.",
+     "a": "Helmet, bowl, egg box, car body (any two).",
+     "qAf": "Gee twee dopstrukture wat mense maak.",
+     "aAf": "Helm, bak, eierdoos, motorbak (enige twee)."
+    },
+    {
+     "id": "g5ns3-07",
+     "q": "Why are curved shells so strong for their weight?",
+     "a": "A push on any part is spread over the whole shell.",
+     "qAf": "Hoekom is geboë doppe so sterk vir hul gewig?",
+     "aAf": "’n Druk op enige deel word oor die hele dop versprei."
+    },
+    {
+     "id": "g5ns3-08",
+     "q": "What are the four steps of the design process in this lesson?",
+     "a": "Investigate, design, make, evaluate.",
+     "qAf": "Wat is die vier stappe van die ontwerpproses in hierdie les?",
+     "aAf": "Ondersoek, ontwerp, maak, evalueer."
+    },
+    {
+     "id": "g5ns3-09",
+     "q": "How can you make a fixed joint and a moving joint in a model?",
+     "a": "Sticky tape makes a fixed joint; a metal paper fastener makes a moving joint.",
+     "qAf": "Hoe maak jy ’n vaste en ’n bewegende verbinding in ’n model?",
+     "aAf": "Kleeflint maak ’n vaste verbinding; ’n metaalpapierklem maak ’n bewegende verbinding."
+    }
+   ]
+  }
+ ]
+}

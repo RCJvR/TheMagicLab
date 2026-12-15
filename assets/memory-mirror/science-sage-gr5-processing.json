@@ -1,0 +1,153 @@
+{
+ "id": "science-sage-gr5-processing",
+ "decks": [
+  {
+   "lesson": "processing-materials",
+   "title": {
+    "en": "Processing materials",
+    "af": "Materiale prosesseer"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns8-01",
+     "q": "What does it mean when a mixture sets?",
+     "a": "It turns hard.",
+     "qAf": "Wat beteken dit as ’n mengsel stol?",
+     "aAf": "Dit word hard."
+    },
+    {
+     "id": "g5ns8-02",
+     "q": "What is concrete made of?",
+     "a": "Cement, sand, gravel and water.",
+     "qAf": "Waarvan word beton gemaak?",
+     "aAf": "Sement, sand, gruis en water."
+    },
+    {
+     "id": "g5ns8-03",
+     "q": "What is plaster of Paris used for?",
+     "a": "Casts on broken arms and filling holes in walls.",
+     "qAf": "Waarvoor word gips gebruik?",
+     "aAf": "Gipsverbande op gebreekte arms en om gate in mure te vul."
+    },
+    {
+     "id": "g5ns8-04",
+     "q": "How do the properties of plaster change when it is mixed with water and sets?",
+     "a": "A soft, dry powder becomes a hard, strong solid.",
+     "qAf": "Hoe verander gips se eienskappe as dit met water gemeng word en stol?",
+     "aAf": "’n Sagte, droë poeier word ’n harde, sterk vaste stof."
+    },
+    {
+     "id": "g5ns8-05",
+     "q": "What is dough made of, and how does it become bread?",
+     "a": "Flour, water and yeast, mixed and kneaded. Then it is baked.",
+     "qAf": "Waaruit bestaan deeg, en hoe word dit brood?",
+     "aAf": "Meel, water en gis, gemeng en geknie. Dan word dit gebak."
+    },
+    {
+     "id": "g5ns8-06",
+     "q": "How is jelly made?",
+     "a": "Mix jelly powder with hot water and let it cool.",
+     "qAf": "Hoe word jellie gemaak?",
+     "aAf": "Meng jelliepoeier met warm water en laat dit afkoel."
+    },
+    {
+     "id": "g5ns8-07",
+     "q": "What is a kiln?",
+     "a": "A very hot oven for firing clay.",
+     "qAf": "Wat is ’n brandoond?",
+     "aAf": "’n Baie warm oond waarin klei gebak word."
+    },
+    {
+     "id": "g5ns8-08",
+     "q": "Why is straw mixed into mud bricks?",
+     "a": "It holds the clay together so the brick does not crack as it dries.",
+     "qAf": "Hoekom word strooi in rou stene gemeng?",
+     "aAf": "Dit hou die klei bymekaar sodat die steen nie kraak terwyl dit droog word nie."
+    },
+    {
+     "id": "g5ns8-09",
+     "q": "How is a fired brick better than a mud brick?",
+     "a": "It is very hard and waterproof. A mud brick softens if it gets very wet.",
+     "qAf": "Hoe is ’n gebakte steen beter as ’n rousteen?",
+     "aAf": "Dit is baie hard en waterdig. ’n Rousteen word sag as dit baie nat word."
+    }
+   ]
+  },
+  {
+   "lesson": "processed-materials",
+   "title": {
+    "en": "Processed materials",
+    "af": "Geprosesseerde materiale"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns9-01",
+     "q": "Give four examples of processed materials.",
+     "a": "Plaster, concrete, fabric, ceramics, glass, plastic and paint (any four).",
+     "qAf": "Gee vier voorbeelde van geprosesseerde materiale.",
+     "aAf": "Gips, beton, materiaal (stof), keramiek, glas, plastiek en verf (enige vier)."
+    },
+    {
+     "id": "g5ns9-02",
+     "q": "Why is glass used for windows?",
+     "a": "It is transparent: it lets light through.",
+     "qAf": "Hoekom word glas vir vensters gebruik?",
+     "aAf": "Dit is deursigtig: dit laat lig deur."
+    },
+    {
+     "id": "g5ns9-03",
+     "q": "Why is concrete used for bridges?",
+     "a": "It is strong and durable: it lasts for many years.",
+     "qAf": "Hoekom word beton vir brûe gebruik?",
+     "aAf": "Dit is sterk en duursaam: dit hou baie jare lank."
+    },
+    {
+     "id": "g5ns9-04",
+     "q": "What special property must a firefighter’s clothes have?",
+     "a": "They must be fire resistant.",
+     "qAf": "Watter spesiale eienskap moet ’n brandweermens se klere hê?",
+     "aAf": "Hulle moet brandbestand wees."
+    },
+    {
+     "id": "g5ns9-05",
+     "q": "What does firing do to a clay pot?",
+     "a": "It changes soft clay into hard, waterproof ceramic.",
+     "qAf": "Wat doen bak aan ’n kleipot?",
+     "aAf": "Dit verander sagte klei in harde, waterdigte keramiek."
+    },
+    {
+     "id": "g5ns9-06",
+     "q": "What are the steps for making a coil pot?",
+     "a": "Dig and knead the clay, roll and stack coils, smooth and decorate, dry, then fire.",
+     "qAf": "Wat is die stappe om ’n rolpot te maak?",
+     "aAf": "Grawe en knie die klei, rol en stapel die rolle, maak glad en versier, laat droog word, en bak dan."
+    },
+    {
+     "id": "g5ns9-07",
+     "q": "What is made from woven plant fibres?",
+     "a": "Baskets, hats, sleeping mats and thatched roofs.",
+     "qAf": "Wat word van geweefde plantvesels gemaak?",
+     "aAf": "Mandjies, hoede, slaapmatte en grasdakke."
+    },
+    {
+     "id": "g5ns9-08",
+     "q": "What is the pattern of plain weave?",
+     "a": "Over one, under one. The next row starts the other way round.",
+     "qAf": "Wat is die patroon van eenvoudige weefwerk?",
+     "aAf": "Oor een, onder een. Die volgende ry begin andersom."
+    },
+    {
+     "id": "g5ns9-09",
+     "q": "Give one advantage of a thatched roof.",
+     "a": "It sheds the rain and keeps a hut cool.",
+     "qAf": "Gee een voordeel van ’n grasdak.",
+     "aAf": "Dit laat die reën afloop en hou ’n hut koel."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "science-sage-gr5-matter",
+ "decks": [
+  {
+   "lesson": "metals-non-metals",
+   "title": {
+    "en": "Metals and non-metals",
+    "af": "Metale en niemetale"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns6-01",
+     "q": "Name three properties of metals.",
+     "a": "Shiny, hard and strong (also malleable, ductile and with a high melting point).",
+     "qAf": "Noem drie eienskappe van metale.",
+     "aAf": "Blink, hard en sterk (ook smeebaar, rekbaar en met ’n hoë smeltpunt)."
+    },
+    {
+     "id": "g5ns6-02",
+     "q": "What does \"malleable\" mean?",
+     "a": "It can be hammered and shaped without breaking.",
+     "qAf": "Wat beteken \"smeebaar\"?",
+     "aAf": "Dit kan geslaan en gevorm word sonder om te breek."
+    },
+    {
+     "id": "g5ns6-03",
+     "q": "What does \"ductile\" mean?",
+     "a": "It can be pulled into thin wires without breaking.",
+     "qAf": "Wat beteken \"rekbaar\"?",
+     "aAf": "Dit kan in dun drade getrek word sonder om te breek."
+    },
+    {
+     "id": "g5ns6-04",
+     "q": "Where do metals come from?",
+     "a": "They are mined from rocks in the Earth.",
+     "qAf": "Waar kom metale vandaan?",
+     "aAf": "Hulle word uit rotse in die aarde ontgin."
+    },
+    {
+     "id": "g5ns6-05",
+     "q": "What are the two most common properties of solid non-metals?",
+     "a": "Dull and brittle.",
+     "qAf": "Wat is die twee algemeenste eienskappe van vaste niemetale?",
+     "aAf": "Dof en bros."
+    },
+    {
+     "id": "g5ns6-06",
+     "q": "What does \"brittle\" mean?",
+     "a": "It breaks or crumbles easily.",
+     "qAf": "Wat beteken \"bros\"?",
+     "aAf": "Dit breek of verkrummel maklik."
+    },
+    {
+     "id": "g5ns6-07",
+     "q": "Give three examples of non-metals.",
+     "a": "Chalk, stone, sand and coal (any three).",
+     "qAf": "Gee drie voorbeelde van niemetale.",
+     "aAf": "Kryt, klip, sand en steenkool (enige drie)."
+    },
+    {
+     "id": "g5ns6-08",
+     "q": "What is tarnishing?",
+     "a": "A metal becomes dull because its surface reacts with the air.",
+     "qAf": "Wat is verkleuring (aanslag)?",
+     "aAf": "’n Metaal word dof omdat sy oppervlak met die lug reageer."
+    },
+    {
+     "id": "g5ns6-09",
+     "q": "How can you clean copper that has turned brown?",
+     "a": "With vinegar and salt.",
+     "qAf": "Hoe kan jy koper skoonmaak wat bruin geword het?",
+     "aAf": "Met asyn en sout."
+    }
+   ]
+  },
+  {
+   "lesson": "uses-of-metals",
+   "title": {
+    "en": "Uses of metals",
+    "af": "Gebruike van metale"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5ns7-01",
+     "q": "What does it mean that metals conduct heat?",
+     "a": "Heat moves through them quickly.",
+     "qAf": "Wat beteken dit dat metale hitte gelei?",
+     "aAf": "Hitte beweeg vinnig deur hulle."
+    },
+    {
+     "id": "g5ns7-02",
+     "q": "Why are pots made of metal but their handles often of wood or plastic?",
+     "a": "Metal conducts heat to the food; wood and plastic do not conduct heat well, so you do not burn your hand.",
+     "qAf": "Hoekom is potte van metaal, maar hul handvatsels dikwels van hout of plastiek?",
+     "aAf": "Metaal gelei hitte na die kos; hout en plastiek gelei nie hitte goed nie, so jy brand nie jou hand nie."
+    },
+    {
+     "id": "g5ns7-03",
+     "q": "Which metals are attracted by a magnet?",
+     "a": "Iron and steel.",
+     "qAf": "Watter metale word deur ’n magneet aangetrek?",
+     "aAf": "Yster en staal."
+    },
+    {
+     "id": "g5ns7-04",
+     "q": "Name three metals that a magnet does not attract.",
+     "a": "Copper, aluminium, gold and silver (any three).",
+     "qAf": "Noem drie metale wat ’n magneet nie aantrek nie.",
+     "aAf": "Koper, aluminium, goud en silwer (enige drie)."
+    },
+    {
+     "id": "g5ns7-05",
+     "q": "How can a magnet help with recycling?",
+     "a": "It attracts steel cans but not aluminium cans, so it sorts them.",
+     "qAf": "Hoe kan ’n magneet met herwinning help?",
+     "aAf": "Dit trek staalblikke aan, maar nie aluminiumblikke nie, so dit skei hulle."
+    },
+    {
+     "id": "g5ns7-06",
+     "q": "Which metal rusts?",
+     "a": "Only iron (and steel, which is mostly iron).",
+     "qAf": "Watter metaal roes?",
+     "aAf": "Net yster (en staal, wat meestal yster is)."
+    },
+    {
+     "id": "g5ns7-07",
+     "q": "What two things does iron need to rust?",
+     "a": "Water and air.",
+     "qAf": "Watter twee dinge het yster nodig om te roes?",
+     "aAf": "Water en lug."
+    },
+    {
+     "id": "g5ns7-08",
+     "q": "Name two ways to stop iron from rusting.",
+     "a": "Paint, oil or a coating of zinc (any two).",
+     "qAf": "Noem twee maniere om te keer dat yster roes.",
+     "aAf": "Verf, olie of ’n lagie sink (enige twee)."
+    },
+    {
+     "id": "g5ns7-09",
+     "q": "Why is copper used for electrical wire?",
+     "a": "It is ductile and carries electricity.",
+     "qAf": "Hoekom word koper vir elektriese draad gebruik?",
+     "aAf": "Dit is rekbaar en dra elektrisiteit."
+    }
+   ]
+  }
+ ]
+}
