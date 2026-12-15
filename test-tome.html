@@ -96,6 +96,14 @@ body {
 .tt-bar .tt-meter span { display: block; height: 100%; background: var(--paper); transition: width var(--dur-med) var(--ease-standard); }
 .tt-bar .tt-clock { font-size: calc(14 * var(--k)); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tt-bar .tt-clock.over { color: var(--warn); }
+/* phones: the progress line runs along the bottom of the bar, so the count, the clock and Submit all fit */
+@media (max-width: 560px) {
+  .tt-bar-inner { gap: 10px; }
+  .tt-bar .tt-meter { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 0; }
+  .tt-bar .tt-count { flex: 1; min-width: 0; white-space: normal; }
+  .tt-bar .tt-clock { min-width: 0; white-space: normal; text-align: right; }
+  .tt-bar .ml-btn { flex: none; padding-inline: 14px; }
+}
 
 .tt-section { margin: 30px 0 0; }
 .tt-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line-hard); padding-bottom: 8px; margin-bottom: 4px; }
