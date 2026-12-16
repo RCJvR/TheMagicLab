@@ -1,0 +1,12 @@
+    .chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;font-weight:800;color:rgba(226,232,240,.6)}
+    .chain span{border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+    .chain.on span{border-color:var(--c);background:var(--c-bg);color:#fff}
+    .syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:0 0 18px}
+    .syms figure{margin:0;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 6px}
+    .syms svg{width:104px;height:60px;color:#fff}
+    .syms figcaption{font-size:16px;font-weight:800;color:#e3e8ef}
+    #dg-pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+    #dg-pal button{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:6px 2px;cursor:pointer;color:#e3e8ef;font:700 13px/1.2 var(--fb)}
+    #dg-pal button:hover:not(:disabled){border-color:var(--c)}
+    #dg-pal button:disabled{opacity:.45;cursor:default}
+    #dg-pal svg{width:74px;height:42px;display:block;margin:0 auto 2px}

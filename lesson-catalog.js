@@ -4548,6 +4548,36 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 6 — Energy & Change",
+      "lessons": [
+        {
+          "value": "Electric circuits",
+          "label": "Electric circuits",
+          "ref": "ss:6:energy/electric-circuits"
+        },
+        {
+          "value": "Conductors and insulators",
+          "label": "Conductors and insulators",
+          "ref": "ss:6:energy/conductors-insulators"
+        },
+        {
+          "value": "Mains electricity",
+          "label": "Mains electricity",
+          "ref": "ss:6:energy/mains-electricity"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Systems & Control",
+      "lessons": [
+        {
+          "value": "Systems to solve problems",
+          "label": "Systems to solve problems",
+          "ref": "ss:6:systems/circuits-solve-problems"
+        }
+      ]
+    },
+    {
       "group": "Grade 7 — Life & Living",
       "lessons": [
         {

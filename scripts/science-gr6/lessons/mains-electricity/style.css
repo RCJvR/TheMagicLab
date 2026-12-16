@@ -1,0 +1,25 @@
+    .four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}
+    .four figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .four svg{width:100%;display:block}
+    .four figcaption{font-size:16px;line-height:1.4;padding:10px 12px;color:#e3e8ef}
+    @media(max-width:720px){.four{grid-template-columns:1fr 1fr}}
+    .opts{display:grid;gap:8px}
+    .opts button{font:700 17px/1.4 var(--fb);text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:#e3e8ef;cursor:pointer}
+    .opts button:hover:not(:disabled){border-color:var(--c)}
+    .opts button.good{border-color:#4ade80;background:rgba(74,222,128,.12)}
+    .opts button.bad{border-color:#fb7185;background:rgba(251,113,133,.12)}
+    #tr-svg{max-width:none}
+    .use{display:grid;gap:7px}
+    .use button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:3px 10px;align-items:center;text-align:left;width:100%;padding:7px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:rgba(226,232,240,.55);font:700 16px/1.3 var(--fb);cursor:pointer}
+    .use button[aria-pressed="true"]{color:#fff;border-color:var(--c-line);background:rgba(255,255,255,.05)}
+    .use button:hover{border-color:var(--c)}
+    .use .ml-stk{width:36px;height:36px}
+    .use small{font-family:var(--fm);font-weight:600;font-size:13px;color:var(--muted)}
+    .use .bar{grid-column:2/4;height:8px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
+    .use .bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+    .bill{display:flex;flex-wrap:wrap;gap:20px}
+    .bill b{display:block;font-family:var(--fm);font-size:34px;line-height:1.15;color:#fff}
+    .bill span{font-size:15px;color:var(--muted);font-weight:700}
+    .heap{display:flex;flex-wrap:wrap;gap:2px;min-height:34px}
+    .heap .ml-stk{width:32px;height:32px}
+    @media(max-width:520px){#re-bins{grid-template-columns:1fr}}

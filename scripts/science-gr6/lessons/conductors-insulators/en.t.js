@@ -1,0 +1,23 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  next: 'Next', again: 'Start again', right: 'Correct!', notQuite: 'Not quite.', cond: 'Conductor', ins: 'Insulator',
+  s1tag: 'Explore 1 · Testing materials', s1title: 'The Gap Tester',
+  s1how: 'Choose something to put in the gap. Predict if it is a conductor or an insulator, and watch the bulb.',
+  s1predict: '<strong>Predict first:</strong> Which of these twelve things are made of metal? <strong>Then test it:</strong> see if the metals are the conductors.',
+  s1aria: 'A circuit with a gap. The thing that you test closes the gap', teC: 'Conductors', teI: 'Insulators', teStart: 'Choose the first thing to test.', teAsk: n => `<b>${n}:</b> will the bulb light up?`,
+  teN: { 'paper-clip': 'Steel paper clip', 'copper-wire': 'Copper wire', coins: 'Coins', nail: 'Iron nail', 'gold-ring': 'Gold ring', 'plastic-bottle': 'Plastic', 'glass-jar': 'Glass', 'ceramic-mug': 'Ceramic', 'wooden-spoon': 'Dry wood', tyre: 'Rubber', chalk: 'Chalk', paper: 'Paper' },
+  teY: n => `The bulb lights up. <b>${n}</b> is a conductor: it is made of metal.`, teX: n => `The bulb stays off. <b>${n}</b> is an insulator: it is a non-metal.`, teDone: p => ` All 12 tested, and you predicted ${p} correctly! All the conductors here are <b>metals</b>.`,
+  s2tag: 'Explore 2 · Everyday insulators', s2title: 'Which Part Is Which?',
+  s2how: 'Look at the part in the yellow circle. Is it a conductor or an insulator?',
+  s2predict: '<strong>Predict first:</strong> Why does a pylon have glass or ceramic discs between the cable and the metal tower? <strong>Then test it:</strong> name all eight parts.',
+  s2aria: 'Drawings of a pylon arm, an electric cord, a plug and a screwdriver',
+  ptN: ['Cable on a pylon', 'Ceramic discs on a pylon', 'Strands inside a cord', 'Covering of a cord', 'Pins of a plug', 'Cover of a plug', 'Tip of a screwdriver', 'Handle of a screwdriver'],
+  ptW: ['The cable is metal. It carries the electricity over long distances.', 'Ceramic does not conduct. The discs keep the electricity out of the metal tower.', 'The strands are copper, a very good conductor.', 'The plastic covering keeps the electricity inside, away from your hands.', 'The metal pins connect the cord to the wall socket.', 'You hold the cover, so it must be an insulator such as plastic.', 'The tip is steel. Electricity can pass through it.', 'The plastic handle protects the hand of the electrician.'],
+  ptEnd: (p, n) => `You named ${p} out of ${n} parts correctly!`, ptTip: 'Notice that a conductor and an insulator always work together.',
+  s3tag: 'Explore 3 · Design a switch', s3title: 'The Switch Maker',
+  s3how: 'Choose a material for each part. Then press the switch, and let it go. A good switch is on when pressed, and off when released.',
+  s3predict: '<strong>Predict first:</strong> What will happen if the base is made of metal? <strong>Then test it:</strong> try a metal base.',
+  s3aria: 'A press switch in a circuit with a cell and a bulb', smA: 'Moving strip', smB: 'Base', smC: 'Pins that hold the wires',
+  smM: { cu: 'Copper strip', cb: 'Cardboard', pl: 'Plastic', wd: 'Wood', mt: 'Metal plate', mp: 'Metal pins', pp: 'Plastic pins' }, smP: 'Press the switch', smR: 'Let it go', smK: ['On when pressed', 'Off when released'], smY: 'Yes', smX: 'No',
+  smStart: 'Your switch is ready to test. Press it!', smW: { good: 'Your switch works! The strip and the pins are conductors, and the base is an insulator.', pins: 'Plastic pins are insulators, so no electricity gets to the switch. Choose metal pins.', strip: 'The strip is an insulator, so it cannot close the gap. Choose a conductor for the strip.', base: 'The bulb never goes off! The electricity goes through the metal base from one pin to the other. Choose an insulator for the base.' }, smHalf: 'Now test the other position.'
+}

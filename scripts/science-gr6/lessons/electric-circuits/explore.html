@@ -1,0 +1,41 @@
+    <div class="sim c-green" id="sim-out">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="ou-svg" viewBox="0 0 320 232" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="ouDev"></div><div class="seg" id="ou-dev"><button type="button" data-v="bulb" aria-pressed="true" data-t="dBulb"></button><button type="button" data-v="buzzer" aria-pressed="false" data-t="dBuzzer"></button><button type="button" data-v="motor" aria-pressed="false" data-t="dMotor"></button></div></div>
+          <div><div class="ctl-l" data-t="ouSrc"></div><div class="seg" id="ou-src"><button type="button" data-v="1" aria-pressed="true" data-t="ou1"></button><button type="button" data-v="2" aria-pressed="false" data-t="ou2"></button></div></div>
+          <div class="row"><button class="btn" id="ou-sw" type="button"></button><span class="score" id="ou-score"></span></div>
+        </div>
+      </div>
+      <div class="chain" id="ou-chain"></div>
+      <div class="s-fb info" id="ou-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-light">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="progress"><i id="wl-prog"></i></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="wl-svg" viewBox="0 0 320 232" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div class="bins two" id="wl-bins"><button class="bin k-yellow" type="button" data-v="1" data-t="wlY"></button><button class="bin k-blue" type="button" data-v="0" data-t="wlN"></button></div>
+          <div class="row"><span class="score" id="wl-score"></span><button class="btn ghost" id="wl-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="wl-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-diagram">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="dg-real" viewBox="0 0 320 232" role="img" data-ta="s3aria1"></svg></div>
+        <div class="stage" data-ml-no-theme><svg id="dg-svg" viewBox="0 0 320 232" role="img" data-ta="s3aria2"></svg></div>
+      </div>
+      <div class="ctl-l" id="dg-ask" style="margin-top:12px"></div>
+      <div id="dg-pal"></div>
+      <div class="row"><span class="score" id="dg-score"></span><button class="btn ghost" id="dg-next" type="button" data-t="next"></button></div>
+      <div class="s-fb info" id="dg-fb" aria-live="polite"></div>
+    </div>

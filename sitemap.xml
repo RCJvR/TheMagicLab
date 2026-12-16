@@ -2097,6 +2097,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr5/systems/wheels-and-axles.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/energy/conductors-insulators.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/energy/electric-circuits.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/energy/mains-electricity.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/life/ecosystems-food-webs.af.html</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/life/ecosystems-food-webs.html"/>
@@ -2154,60 +2190,70 @@
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/dissolving.af.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/dissolving.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/dissolving.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/dissolving.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/dissolving.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/dissolving.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/dissolving.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/dissolving.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/mixtures.af.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/mixtures.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/mixtures.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/mixtures.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/mixtures.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/mixtures.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/mixtures.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/mixtures.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.af.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/solids-liquids-gases.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/solutions.af.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solutions.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solutions.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/solutions.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/solutions.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solutions.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/solutions.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/solutions.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/water-resources.af.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/water-resources.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/water-resources.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/water-resources.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/matter/water-resources.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/water-resources.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/matter/water-resources.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/matter/water-resources.html"/>
@@ -2228,15 +2274,29 @@
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/processing/purify-water.af.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/processing/purify-water.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/processing/purify-water.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/processing/purify-water.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr6/processing/purify-water.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/processing/purify-water.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/processing/purify-water.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/processing/purify-water.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr6/systems/circuits-solve-problems.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr7/earth/earth-moon.html</loc>

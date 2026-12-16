@@ -50,7 +50,11 @@ window.SS_LESSON_INDEX = {
     "matter/solutions": "Solutions",
     "matter/dissolving": "Dissolving",
     "matter/water-resources": "Mixtures and water resources",
-    "processing/purify-water": "Processes to purify water"
+    "processing/purify-water": "Processes to purify water",
+    "energy/electric-circuits": "Electric circuits",
+    "energy/conductors-insulators": "Conductors and insulators",
+    "energy/mains-electricity": "Mains electricity",
+    "systems/circuits-solve-problems": "Systems to solve problems"
   },
   7: {
     "life/biodiversity": "Biodiversity & classification",

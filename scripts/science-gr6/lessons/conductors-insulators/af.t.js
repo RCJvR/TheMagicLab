@@ -1,0 +1,23 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  next: 'Volgende', again: 'Begin weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.', cond: 'Geleier', ins: 'Isolator',
+  s1tag: 'Verken 1 · Toets materiale', s1title: 'Die Gapingtoetser',
+  s1how: 'Kies iets om in die gaping te sit. Voorspel of dit ’n geleier of ’n isolator is, en hou die gloeilamp dop.',
+  s1predict: '<strong>Voorspel eers:</strong> Watter van hierdie twaalf dinge is van metaal gemaak? <strong>Toets dit dan:</strong> kyk of die metale die geleiers is.',
+  s1aria: '’n Stroombaan met ’n gaping. Die ding wat jy toets, maak die gaping toe', teC: 'Geleiers', teI: 'Isolators', teStart: 'Kies die eerste ding om te toets.', teAsk: n => `<b>${n}:</b> sal die gloeilamp brand?`,
+  teN: { 'paper-clip': 'Staalskuifspeld', 'copper-wire': 'Koperdraad', coins: 'Muntstukke', nail: 'Ysterspyker', 'gold-ring': 'Goue ring', 'plastic-bottle': 'Plastiek', 'glass-jar': 'Glas', 'ceramic-mug': 'Keramiek', 'wooden-spoon': 'Droë hout', tyre: 'Rubber', chalk: 'Kryt', paper: 'Papier' },
+  teY: n => `Die gloeilamp brand. <b>${n}</b>: ’n geleier, want dit is van metaal gemaak.`, teX: n => `Die gloeilamp bly af. <b>${n}</b>: ’n isolator, want dit is ’n nie-metaal.`, teDone: p => ` Al 12 is getoets, en jy het ${p} reg voorspel! Al die geleiers hier is <b>metale</b>.`,
+  s2tag: 'Verken 2 · Alledaagse isolators', s2title: 'Watter Deel Is Wat?',
+  s2how: 'Kyk na die deel in die geel sirkel. Is dit ’n geleier of ’n isolator?',
+  s2predict: '<strong>Voorspel eers:</strong> Hoekom het ’n kragmas glas- of keramiekskywe tussen die kabel en die metaaltoring? <strong>Toets dit dan:</strong> benoem al agt dele.',
+  s2aria: 'Tekeninge van ’n kragmasarm, ’n elektriese koord, ’n prop en ’n skroewedraaier',
+  ptN: ['Kabel aan ’n kragmas', 'Keramiekskywe aan ’n kragmas', 'Draadjies binne-in ’n koord', 'Omhulsel van ’n koord', 'Penne van ’n prop', 'Omhulsel van ’n prop', 'Punt van ’n skroewedraaier', 'Handvatsel van ’n skroewedraaier'],
+  ptW: ['Die kabel is van metaal. Dit dra die elektrisiteit oor lang afstande.', 'Keramiek gelei nie. Die skywe hou die elektrisiteit uit die metaaltoring.', 'Die draadjies is koper, ’n baie goeie geleier.', 'Die plastiekomhulsel hou die elektrisiteit binne, weg van jou hande af.', 'Die metaalpenne verbind die koord met die muurprop.', 'Jy hou die omhulsel vas, en dit moet dus ’n isolator soos plastiek wees.', 'Die punt is van staal. Elektrisiteit kan daardeur gaan.', 'Die plastiekhandvatsel beskerm die elektrisiën se hand.'],
+  ptEnd: (p, n) => `Jy het ${p} uit ${n} dele reg benoem!`, ptTip: 'Let op dat ’n geleier en ’n isolator altyd saamwerk.',
+  s3tag: 'Verken 3 · Ontwerp ’n skakelaar', s3title: 'Die Skakelaarmaker',
+  s3how: 'Kies ’n materiaal vir elke deel. Druk dan die skakelaar, en laat dit los. ’n Goeie skakelaar is aan as jy druk, en af as jy dit los.',
+  s3predict: '<strong>Voorspel eers:</strong> Wat sal gebeur as die basis van metaal gemaak is? <strong>Toets dit dan:</strong> probeer ’n metaalbasis.',
+  s3aria: '’n Drukskakelaar in ’n stroombaan met ’n sel en ’n gloeilamp', smA: 'Strook wat beweeg', smB: 'Basis', smC: 'Penne wat die drade vashou',
+  smM: { cu: 'Koperstrook', cb: 'Karton', pl: 'Plastiek', wd: 'Hout', mt: 'Metaalplaat', mp: 'Metaalpenne', pp: 'Plastiekpenne' }, smP: 'Druk die skakelaar', smR: 'Laat dit los', smK: ['Aan as jy druk', 'Af as jy dit los'], smY: 'Ja', smX: 'Nee',
+  smStart: 'Jou skakelaar is gereed om te toets. Druk dit!', smW: { good: 'Jou skakelaar werk! Die strook en die penne is geleiers, en die basis is ’n isolator.', pins: 'Plastiekpenne is isolators, en geen elektrisiteit kom by die skakelaar uit nie. Kies metaalpenne.', strip: 'Die strook is ’n isolator, en kan dus nie die gaping toemaak nie. Kies ’n geleier vir die strook.', base: 'Die gloeilamp gaan nooit af nie! Die elektrisiteit gaan deur die metaalbasis van een pen na die ander. Kies ’n isolator vir die basis.' }, smHalf: 'Toets nou die ander posisie.'
+}
