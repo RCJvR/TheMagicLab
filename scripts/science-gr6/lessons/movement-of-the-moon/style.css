@@ -1,0 +1,7 @@
+    .kv{width:100%;border-collapse:collapse;font-size:17px}
+    .kv td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07);color:rgba(226,232,240,.9);vertical-align:top}
+    .kv td:first-child{font-weight:800;color:var(--c-soft);width:62%}
+    .kv td:last-child{font-weight:800;color:#fff}
+    .roles{display:grid;gap:12px}
+    .roles .seg button{font-size:15px;padding:7px 12px}
+    #sb-bins .ml-stk{width:56px;height:56px}

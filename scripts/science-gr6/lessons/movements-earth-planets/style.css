@@ -1,0 +1,16 @@
+    .clocks{display:grid;gap:6px}
+    .clocks div{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#e3e8ef;border:1px solid var(--border);border-radius:10px;padding:7px 12px}
+    .clocks i{width:14px;height:14px;border-radius:50%;flex:none;font-style:normal}
+    .clocks b{margin-left:auto;font-family:var(--fm);font-variant-numeric:tabular-nums}
+    .clocks em{font-style:normal;font-size:15px;min-width:44px;text-align:right}
+    .clocks .d em{color:#fde047}.clocks .n em{color:#93c5fd}
+    .kv{width:100%;border-collapse:collapse;font-size:17px}
+    .kv td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07);color:rgba(226,232,240,.9);vertical-align:top}
+    .kv td:first-child{font-weight:800;color:var(--c-soft);width:50%}
+    @keyframes rrspin{to{transform:rotate(-360deg)}}
+    .rr-spin{animation:rrspin 2.4s linear infinite}
+    .rr-orb{animation:rrspin 6s linear infinite}
+    #ag-pick{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #ag-pick svg{width:54px;height:42px}
+    #ag-pick button{font-size:15px}
+    @media(max-width:520px){#ag-pick button{font-size:12px;padding:6px 2px}#ag-pick svg{width:44px;height:34px}}

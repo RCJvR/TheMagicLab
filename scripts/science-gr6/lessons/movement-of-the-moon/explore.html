@@ -1,0 +1,38 @@
+    <div class="sim c-green" id="sim-month">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="mm-svg" viewBox="0 0 360 400" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><label class="ctl-l" for="mm-day" id="mm-lab" style="display:block"></label><input class="slider" id="mm-day" type="range" min="0" max="28" step="0.5" value="0"></div>
+          <div class="row"><button class="btn" id="mm-go" type="button"></button></div>
+          <div><div class="ctl-l" data-t="mmAsk"></div><div class="seg" id="mm-rot"><button type="button" data-v="1" aria-pressed="true" data-t="mmYes"></button><button type="button" data-v="" aria-pressed="false" data-t="mmNo"></button></div></div>
+          <table class="kv" id="mm-tab"></table>
+        </div>
+      </div>
+      <div class="s-fb info" id="mm-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-dance">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sd-svg" viewBox="0 0 360 360" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div class="roles" id="sd-roles"></div>
+          <div class="row"><button class="btn" id="sd-go" type="button" data-t="sdGo"></button></div>
+          <table class="kv" id="sd-tab"></table>
+        </div>
+      </div>
+      <div class="s-fb info" id="sd-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-three">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="progress"><i id="sb-prog"></i></div>
+      <div class="sortcard" id="sb-card" aria-live="polite"></div>
+      <div class="bins" id="sb-bins"><button class="bin k-yellow" type="button" data-v="sun"><span class="p" aria-hidden="true"></span><span data-t="sbS"></span></button><button class="bin k-blue" type="button" data-v="earth"><span class="p" aria-hidden="true"></span><span data-t="sbE"></span></button><button class="bin k-pink" type="button" data-v="full-moon"><span class="p" aria-hidden="true"></span><span data-t="sbM"></span></button></div>
+      <div class="row"><span class="score" id="sb-score"></span><button class="btn ghost" id="sb-next" type="button" data-t="next"></button></div>
+      <div class="s-fb info" id="sb-fb" aria-live="polite"></div>
+    </div>

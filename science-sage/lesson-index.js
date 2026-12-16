@@ -54,7 +54,12 @@ window.SS_LESSON_INDEX = {
     "energy/electric-circuits": "Electric circuits",
     "energy/conductors-insulators": "Conductors and insulators",
     "energy/mains-electricity": "Mains electricity",
-    "systems/circuits-solve-problems": "Systems to solve problems"
+    "systems/circuits-solve-problems": "Systems to solve problems",
+    "earth/solar-system": "The solar system",
+    "earth/movements-earth-planets": "Movements of the Earth and planets",
+    "earth/movement-of-the-moon": "The movement of the Moon",
+    "systems/telescopes": "Systems for looking into space",
+    "systems/moon-mars-rovers": "Systems to explore the Moon and Mars"
   },
   7: {
     "life/biodiversity": "Biodiversity & classification",

@@ -1,0 +1,8 @@
+    .kv{width:100%;border-collapse:collapse;font-size:17px}
+    .kv td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07);color:rgba(226,232,240,.9);vertical-align:top}
+    .kv td:first-child{font-weight:800;color:var(--c-soft);width:62%}
+    .kv td:last-child{font-weight:800;color:#fff}
+    #sm-hex path{cursor:pointer}
+    #wt-bins .ml-stk{width:56px;height:56px}
+    .slider:disabled{opacity:.35}
+    @media(max-width:520px){#wt-bins .bin{font-size:14px;padding:10px 4px}}

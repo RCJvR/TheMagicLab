@@ -1,0 +1,40 @@
+    <div class="sim c-green" id="sim-parts">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="progress"><i id="rp-prog"></i></div>
+      <div class="bubble" id="rp-task" aria-live="polite"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="rp-svg" viewBox="0 0 440 300" role="group" data-ta="s1aria"></svg></div>
+      <div class="row"><span class="score" id="rp-score"></span><button class="btn ghost" id="rp-next" type="button" data-t="next"></button></div>
+      <div class="s-fb info" id="rp-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-drive">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="dr-svg" viewBox="0 0 416 266" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div class="seg" id="dr-lv"><button type="button" data-v="0" aria-pressed="true"></button><button type="button" data-v="1" aria-pressed="false"></button><button type="button" data-v="2" aria-pressed="false"></button></div>
+          <div class="row" id="dr-cmd"><button class="btn ghost" type="button" data-v="F"></button><button class="btn ghost" type="button" data-v="L"></button><button class="btn ghost" type="button" data-v="R"></button></div>
+          <div><div class="ctl-l" data-t="drList"></div><div class="prog" id="dr-prog"></div></div>
+          <div class="row"><button class="btn" id="dr-send" type="button" data-t="drSend"></button><button class="btn ghost" id="dr-undo" type="button" data-t="drUndo"></button><button class="btn ghost" id="dr-clear" type="button" data-t="drClear"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="dr-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-ramp">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="rm-svg" viewBox="0 0 520 190" role="img" data-ta="s3aria"></svg></div>
+      <div class="lab">
+        <div class="controls">
+          <div><div class="ctl-l" data-t="rmA"></div><div class="seg" id="rm-h"><button type="button" data-v="10" aria-pressed="true">10 cm</button><button type="button" data-v="20" aria-pressed="false">20 cm</button><button type="button" data-v="30" aria-pressed="false">30 cm</button></div></div>
+          <div><div class="ctl-l" data-t="rmB"></div><div class="seg" id="rm-w"><button type="button" data-v="s" aria-pressed="true" data-t="rmSmall"></button><button type="button" data-v="l" aria-pressed="false" data-t="rmLarge"></button></div></div>
+          <div><div class="ctl-l" data-t="rmC"></div><div class="seg" id="rm-a"><button type="button" data-v="t" aria-pressed="true" data-t="rmTight"></button><button type="button" data-v="f" aria-pressed="false" data-t="rmFree"></button></div></div>
+          <div class="row"><button class="btn" id="rm-go" type="button" data-t="rmGo"></button><button class="btn ghost" id="rm-0" type="button" data-t="rmClear"></button></div>
+        </div>
+        <div class="stage" data-ml-no-theme><svg id="rm-gr" viewBox="0 0 360 260" role="img" data-ta="s3aria2"></svg></div>
+      </div>
+      <div class="s-fb info" id="rm-fb" aria-live="polite"></div>
+    </div>

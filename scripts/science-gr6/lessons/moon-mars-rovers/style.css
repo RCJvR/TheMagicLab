@@ -1,0 +1,14 @@
+    .steps{counter-reset:st;list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+    .lesson-body ol.steps{margin:0 0 18px}
+    .steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:18px;line-height:1.5}
+    .steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;background:var(--c-bg,rgba(236,72,153,.15));color:var(--c-soft,#f9a8d4);font-weight:800;display:grid;place-items:center;font-size:16px}
+    .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+    .duo div{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center;font-size:17px;font-weight:700;color:#e3e8ef;line-height:1.35}
+    .duo .ml-stk,.duo img{display:block;width:min(170px,100%);height:auto;aspect-ratio:1;margin:0 auto 4px}
+    #rp-svg [data-p]{cursor:pointer}
+    #rp-svg [data-p]:focus{outline:none}
+    #rp-svg [data-p]:focus-visible{outline:3px solid #4ade80;outline-offset:2px}
+    .prog{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;border:1px dashed var(--c-line);border-radius:12px;padding:7px}
+    .prog span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:19px;font-weight:900;background:rgba(255,255,255,.06);color:#e3e8ef}
+    .prog .on{background:var(--c);color:#0b1020}
+    .prog .x{background:#e11d48;color:#fff}

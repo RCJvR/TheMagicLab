@@ -4574,6 +4574,36 @@ window.ML_LESSON_CATALOG = {
           "value": "Systems to solve problems",
           "label": "Systems to solve problems",
           "ref": "ss:6:systems/circuits-solve-problems"
+        },
+        {
+          "value": "Systems for looking into space",
+          "label": "Systems for looking into space",
+          "ref": "ss:6:systems/telescopes"
+        },
+        {
+          "value": "Systems to explore the Moon and Mars",
+          "label": "Systems to explore the Moon and Mars",
+          "ref": "ss:6:systems/moon-mars-rovers"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Planet Earth & Beyond",
+      "lessons": [
+        {
+          "value": "The solar system",
+          "label": "The solar system",
+          "ref": "ss:6:earth/solar-system"
+        },
+        {
+          "value": "Movements of the Earth and planets",
+          "label": "Movements of the Earth and planets",
+          "ref": "ss:6:earth/movements-earth-planets"
+        },
+        {
+          "value": "The movement of the Moon",
+          "label": "The movement of the Moon",
+          "ref": "ss:6:earth/movement-of-the-moon"
         }
       ]
     },

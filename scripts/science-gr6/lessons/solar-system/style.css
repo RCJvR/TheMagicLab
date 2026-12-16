@@ -1,0 +1,15 @@
+    .kv{width:100%;border-collapse:collapse;font-size:17px}
+    .kv td{padding:6px;border-bottom:1px solid rgba(255,255,255,.07);color:rgba(226,232,240,.9);vertical-align:top}
+    .kv td:first-child{font-weight:800;color:var(--c-soft);width:46%}
+    .laps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+    .laps div{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#e3e8ef;border:1px solid var(--border);border-radius:10px;padding:5px 10px}
+    .laps svg{width:30px;height:24px;flex:none}
+    .laps b{margin-left:auto;font-family:var(--fm);font-variant-numeric:tabular-nums}
+    .laps .y{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+    #pd-pick{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #pd-pick svg{width:58px;height:46px}
+    #pd-pick button{font-size:15px}
+    @media(max-width:520px){#pd-pick button{font-size:12px;padding:6px 2px}#pd-pick svg{width:44px;height:36px}.laps div{font-size:14px;padding:5px 6px;gap:4px}}
+    #me-svg [data-m]{cursor:pointer}
+    #me-svg [data-m]:focus{outline:none}
+    #me-svg [data-m]:focus-visible{stroke:#f9a8d4;stroke-width:4}

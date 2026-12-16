@@ -1,0 +1,42 @@
+    <div class="sim c-green" id="sim-day">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="dn-svg" viewBox="0 0 360 310" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div class="bubble" id="dn-task" aria-live="polite"></div>
+          <div class="row"><button class="btn ghost" id="dn-1" type="button" data-t="dn1"></button><button class="btn ghost" id="dn-3" type="button" data-t="dn3"></button><button class="btn" id="dn-ok" type="button" data-t="check"></button></div>
+          <div class="clocks" id="dn-clocks"></div>
+          <div class="row"><span class="score" id="dn-score"></span><button class="btn ghost" id="dn-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="dn-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-rr">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="progress"><i id="rr-prog"></i></div>
+      <div class="lab">
+        <div><div class="sortcard" id="rr-card" aria-live="polite"></div><div class="stage" data-ml-no-theme><svg id="rr-svg" viewBox="0 0 340 190" aria-hidden="true"></svg></div></div>
+        <div class="controls">
+          <div class="bins two" id="rr-bins"><button class="bin k-blue" type="button" data-v="r"><i data-lucide="rotate-ccw"></i><span data-t="rrR"></span><small data-t="rrRs"></small></button><button class="bin k-yellow" type="button" data-v="v"><i data-lucide="orbit"></i><span data-t="rrV"></span><small data-t="rrVs"></small></button></div>
+          <div class="row"><span class="score" id="rr-score"></span><button class="btn ghost" id="rr-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="rr-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-age">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div><label class="ctl-l" for="ag-age" id="ag-lab" style="display:block"></label><input class="slider" id="ag-age" type="range" min="6" max="16" value="12"></div>
+      <div class="lab">
+        <div class="pick" id="ag-pick"></div>
+        <div class="controls"><table class="kv" id="ag-tab"></table></div>
+      </div>
+      <div class="stage wide" data-ml-no-theme><svg id="ag-svg" viewBox="0 0 520 110" role="img" data-ta="s3aria"></svg></div>
+      <div class="bubble" id="ag-quest" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="ag-ok" type="button"></button><span class="score" id="ag-score"></span></div>
+      <div class="s-fb info" id="ag-fb" aria-live="polite"></div>
+    </div>
