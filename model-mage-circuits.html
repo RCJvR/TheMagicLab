@@ -3703,6 +3703,11 @@ document.getElementById('btn-clear').addEventListener('click', ()=>{
 renderAll();
 // start a little zoomed in on bigger screens, so parts are a comfortable size to work with
 setZoom(window.matchMedia('(max-width:820px)').matches ? 1 : 1.25);
+// ?tutorial=<id> opens that tutorial (linked from the Computer Codex lessons)
+{
+  const t = TUTORIALS.find(x => x.id === new URLSearchParams(location.search).get('tutorial'));
+  if (t){ openTutorials(); tutState = { tutorial:t, step:0 }; renderTutorialModal(); }
+}
 document.addEventListener('DOMContentLoaded', ()=>{ if (window.lucide) lucide.createIcons(); });
 if (window.lucide) lucide.createIcons();
 setInterval(()=>{ if (window.lucide) lucide.createIcons(); }, 500);

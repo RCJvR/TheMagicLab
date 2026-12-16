@@ -5991,6 +5991,659 @@ function ethicsAnswer(btn, type) {
 </div>
   </div>
 </div>`
+},
+
+{
+  unit: "Unit 12 — Electronics and Microcontrollers",
+  title: "Electricity and Ohm's Law",
+  subtitle: "Voltage, current and resistance, and the rule that joins them",
+  content: `
+<p>Every robot, phone and microcontroller runs on electric circuits. Before you connect a part, you need to know three things: how hard the electricity is pushed, how much of it flows, and what holds it back.</p>
+
+<h3><i data-lucide="zap" style="width:14px;height:14px;"></i> The three quantities</h3>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>Quantity</th><th>What it means</th><th>Unit</th><th>Measured with</th></tr>
+  <tr><td><strong>Voltage</strong> (V)</td><td>The push that a battery gives. Also called <strong>potential difference</strong></td><td>volt (V)</td><td>Voltmeter, connected <strong>across</strong> a part</td></tr>
+  <tr><td><strong>Current</strong> (I)</td><td>How much electric charge flows past a point every second</td><td>ampere (A)</td><td>Ammeter, connected <strong>in</strong> the loop</td></tr>
+  <tr><td><strong>Resistance</strong> (R)</td><td>How strongly a part holds back the current</td><td>ohm (Ω)</td><td>Ohmmeter, with the power off</td></tr>
+</table></div>
+<div class="callout info"><strong>Think of water in a pipe.</strong> Voltage is the pressure, current is the amount of water flowing, and resistance is how narrow the pipe is. More pressure gives more flow. A narrower pipe gives less.</div>
+
+<h3><i data-lucide="refresh-cw" style="width:14px;height:14px;"></i> A circuit must be a complete loop</h3>
+<p>Current only flows when there is an unbroken path from one side of the battery, through the parts, and back to the other side. A switch works by breaking that path.</p>
+<p>We draw current as flowing from <strong>positive (+) to negative (−)</strong>. This is called <em>conventional current</em>. The electrons in the wire actually drift the other way, from − to +, but all circuit diagrams use conventional current.</p>
+<div class="callout warn"><strong>Short circuit:</strong> if a wire joins + straight to −, there is almost no resistance, so a very large current flows. The wire and the battery can get hot enough to burn you. Always have a part with resistance in the loop.</div>
+
+<h3><i data-lucide="calculator" style="width:14px;height:14px;"></i> Ohm's law</h3>
+<p>The current through a resistor depends on the voltage across it and on its resistance:</p>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>To find</th><th>Use</th><th>In words</th></tr>
+  <tr><td>Voltage</td><td><strong>V = I × R</strong></td><td>current times resistance</td></tr>
+  <tr><td>Current</td><td><strong>I = V ÷ R</strong></td><td>voltage divided by resistance</td></tr>
+  <tr><td>Resistance</td><td><strong>R = V ÷ I</strong></td><td>voltage divided by current</td></tr>
+</table></div>
+<ul>
+  <li><strong>Double the voltage</strong> and the current doubles (if the resistance stays the same).</li>
+  <li><strong>Double the resistance</strong> and the current halves (if the voltage stays the same).</li>
+</ul>
+<div class="callout warn"><strong>Change milliamps to amps first.</strong> Small circuits use milliamps (mA). 1 A = 1 000 mA, so divide by 1 000: 20 mA = 0.02 A. Forgetting this is the most common mistake.</div>
+
+<div class="el-work"><strong>Example 1. A 9 V battery is connected to a 450 Ω resistor. What current flows?</strong>
+I = V ÷ R<br>I = 9 ÷ 450<br>I = 0.02 A = 20 mA</div>
+<div class="el-work"><strong>Example 2. A current of 10 mA flows through a 330 Ω resistor. What is the voltage across it?</strong>
+10 mA = 0.01 A<br>V = I × R<br>V = 0.01 × 330<br>V = 3.3 V</div>
+
+<div data-el="ohm"></div>
+
+<h3><i data-lucide="git-fork" style="width:14px;height:14px;"></i> Series and parallel circuits</h3>
+<div data-el="fig-circuits"></div>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th></th><th>Series</th><th>Parallel</th></tr>
+  <tr><td>Paths for the current</td><td>One</td><td>Two or more</td></tr>
+  <tr><td>Current</td><td>The same everywhere</td><td>Splits between the branches, then joins again</td></tr>
+  <tr><td>Voltage</td><td>Shared between the parts</td><td>The same across every branch</td></tr>
+  <tr><td>Adding another resistor</td><td>Total resistance goes <strong>up</strong></td><td>Total resistance goes <strong>down</strong></td></tr>
+  <tr><td>If one part breaks</td><td>Everything stops</td><td>The other branches keep working</td></tr>
+</table></div>
+<p>The lights in your home are in parallel. That is why one broken bulb does not switch off the whole house.</p>
+
+<h3><i data-lucide="star" style="width:14px;height:14px;"></i> Adding resistances <span class="el-g9">Grade 9</span></h3>
+<p>In series, add them up: <span class="key-term">R = R₁ + R₂</span>. In parallel, use <span class="key-term">1/R = 1/R₁ + 1/R₂</span>. Two <em>equal</em> resistors in parallel give half the resistance of one.</p>
+<div class="el-work"><strong>Example 3. Two 200 Ω resistors are connected to a 5 V supply. Find the total current in series and in parallel.</strong>
+Series: R = 200 + 200 = 400 Ω, so I = 5 ÷ 400 = 0.0125 A = 12.5 mA<br>Parallel: R = 200 ÷ 2 = 100 Ω, so I = 5 ÷ 100 = 0.05 A = 50 mA</div>
+
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<div class="el-try">
+  <a href="/model-mage-circuits.html?tutorial=addingLight" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Build your first circuit</a>
+  <a href="/model-mage-circuits.html?tutorial=multimeter" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Measure voltage and current</a>
+</div>
+<p>Resistors are marked with coloured bands. Tech Tower shows you how to read them in <a href="/tech-tower/gr9/electrical/ohms-law-and-resistors.html" style="color:var(--accent-1);">Ohm's Law and Resistor Colour Codes</a>.</p>
+
+<h3><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Written practice</h3>
+<p>Write your own answer first, then open the model answer and mark yourself.</p>
+<details class="el-q"><summary>Explain the difference between voltage and current. <span>(2 marks)</span></summary><div>Voltage is the push (potential difference) that the battery supplies ✓. Current is the amount of charge that flows past a point every second ✓.</div></details>
+<details class="el-q"><summary>In which direction does conventional current flow in a circuit? <span>(1 mark)</span></summary><div>From the positive terminal, through the circuit, to the negative terminal ✓.</div></details>
+<details class="el-q"><summary>A 6 V battery is connected to a 240 Ω resistor. Calculate the current in milliamps. <span>(3 marks)</span></summary><div>I = V ÷ R ✓ = 6 ÷ 240 = 0.025 A ✓ = 25 mA ✓</div></details>
+<details class="el-q"><summary>(Grade 9) A second resistor is added in parallel with the first. What happens to the total current from the battery? Explain. <span>(2 marks)</span></summary><div>The total current increases ✓, because there is now another path, so the total resistance is lower ✓.</div></details>
+
+<div class="quiz-section">
+  <button class="quiz-toggle" onclick="toggleQuiz(this)">
+    🧩 Practice Quiz — 6 questions
+    <span class="toggle-icon">▾</span>
+  </button>
+  <div class="quiz-inner">
+<div class="quiz-box" data-why="Voltage is the push. Current is the flow, and resistance is what holds it back.">
+  <div class="quiz-q">🧩 Q1: What does voltage tell you about a circuit?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">How hard the battery pushes the charge</button>
+    <button class="quiz-opt" data-correct="false">How much charge flows every second</button>
+    <button class="quiz-opt" data-correct="false">How strongly a part holds back current</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="Conventional current goes from positive to negative. Electrons drift the other way.">
+  <div class="quiz-q">🧩 Q2: In which direction does conventional current flow?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">From + to − through the circuit</button>
+    <button class="quiz-opt" data-correct="false">From − to + through the circuit</button>
+    <button class="quiz-opt" data-correct="false">Both ways at the same time</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="I = V ÷ R = 12 ÷ 600 = 0.02 A.">
+  <div class="quiz-q">🧩 Q3: A 12 V supply is connected to a 600 Ω resistor. What is the current?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">0.02 A (20 mA)</button>
+    <button class="quiz-opt" data-correct="false">0.05 A (50 mA)</button>
+    <button class="quiz-opt" data-correct="false">7 200 A</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="I = V ÷ R, so dividing by twice as much gives half the current.">
+  <div class="quiz-q">🧩 Q4: The voltage stays the same and the resistance is doubled. What happens to the current?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">It becomes half as big</button>
+    <button class="quiz-opt" data-correct="false">It becomes twice as big</button>
+    <button class="quiz-opt" data-correct="false">It stays the same</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The current has to flow through the ammeter, so it becomes part of the loop.">
+  <div class="quiz-q">🧩 Q5: How must an ammeter be connected to measure the current through a lamp?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">In the loop, in series with the lamp</button>
+    <button class="quiz-opt" data-correct="false">Across the lamp, in parallel with it</button>
+    <button class="quiz-opt" data-correct="false">Across the battery terminals only</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="In parallel each lamp has its own path, so one can break without stopping the other.">
+  <div class="quiz-q">🧩 Q6: One lamp in a circuit breaks, but the other stays on. How are the lamps connected?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">In parallel</button>
+    <button class="quiz-opt" data-correct="false">In series</button>
+    <button class="quiz-opt" data-correct="false">In a short circuit</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+  </div>
+</div>`
+},
+
+{
+  unit: "Unit 12 — Electronics and Microcontrollers",
+  title: "LEDs and Resistors",
+  subtitle: "Why an LED needs a resistor, and how to calculate the right one",
+  content: `
+<p>An <strong>LED</strong> (light-emitting diode) is often the first part you connect to a microcontroller. It is cheap, bright and uses very little power. It is also easy to destroy if you leave out one small part: the resistor.</p>
+
+<h3><i data-lucide="lightbulb" style="width:14px;height:14px;"></i> An LED only works one way round</h3>
+<p>A <em>diode</em> lets current through in one direction only. An LED is a diode that gives off light.</p>
+<div data-el="fig-led"></div>
+<ul>
+  <li>The <strong>anode</strong> is the positive leg. It is the longer one and goes towards +.</li>
+  <li>The <strong>cathode</strong> is the negative leg. It is the shorter one, next to the flat edge, and goes towards −.</li>
+  <li>If you swap the legs, no current flows and the LED stays off. In a low-voltage circuit you can simply turn it round and try again.</li>
+</ul>
+
+<h3><i data-lucide="flame" style="width:14px;height:14px;"></i> Why LEDs burn out</h3>
+<p>A lit LED keeps almost the same voltage across it, however much current flows. This is its <strong>forward voltage</strong>: about 2 V for red and about 3 V for blue. It does not hold the current back the way a resistor does. If you connect it straight to a battery with a higher voltage, the current shoots up, the LED flashes and it burns out.</p>
+<p>A <strong>current-limiting resistor</strong> in series fixes this. It takes the voltage that is left over and limits the current to a safe amount, usually 20 mA or less.</p>
+<div class="callout tip"><strong>Before or after?</strong> The resistor can go on either side of the LED. In a series circuit the current is the same everywhere, so it protects the LED from both places.</div>
+
+<h3><i data-lucide="calculator" style="width:14px;height:14px;"></i> Calculating the resistor</h3>
+<ol>
+  <li>Find the voltage left for the resistor: <span class="key-term">V(resistor) = V(supply) − V(LED)</span></li>
+  <li>Change the current from mA to A.</li>
+  <li>Use Ohm's law: <span class="key-term">R = V(resistor) ÷ I</span></li>
+  <li>Choose the next size <strong>up</strong> that you can buy. More resistance means a little less current, which is safe.</li>
+</ol>
+<div class="el-work"><strong>Example 1. A red LED (2 V) is connected to a 5 V pin. You want 15 mA.</strong>
+V(resistor) = 5 − 2 = 3 V<br>I = 15 mA = 0.015 A<br>R = V ÷ I = 3 ÷ 0.015 = 200 Ω<br>Fit a 220 Ω resistor.</div>
+<div class="callout warn"><strong>Don't use the full supply voltage in step 3.</strong> The resistor only gets what is left after the LED has taken its share.</div>
+
+<div data-el="led"></div>
+
+<h3><i data-lucide="palette" style="width:14px;height:14px;"></i> RGB LEDs</h3>
+<p>An RGB LED is three LEDs in one case: red, green and blue. Each colour needs <strong>its own resistor</strong>, so you fit three. By changing how bright each colour is, you can mix almost any colour.</p>
+
+<h3><i data-lucide="star" style="width:14px;height:14px;"></i> Checking a resistor you already have <span class="el-g9">Grade 9</span></h3>
+<p>Sometimes the exact resistor is not in the box. Turn the calculation around to find the real current, then check that it is inside the safe range.</p>
+<div class="el-work"><strong>Example 2. A red LED (2 V) runs from 5 V. It is safe between 10 mA and 25 mA. You have a 100 Ω and a 180 Ω resistor. Which one can you use?</strong>
+Voltage left = 5 − 2 = 3 V<br>With 100 Ω: I = 3 ÷ 100 = 0.03 A = 30 mA, which is too much<br>With 180 Ω: I = 3 ÷ 180 = 0.0167 A = 16.7 mA, which is safe<br>Use the 180 Ω resistor.</div>
+
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<div class="el-try">
+  <a href="/model-mage-circuits.html?tutorial=addingLight" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Light an LED safely</a>
+  <a href="/model-mage-circuits.html?tutorial=rgbMixing" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Mix colours with an RGB LED</a>
+</div>
+
+<h3><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Written practice</h3>
+<p>Write your own answer first, then open the model answer and mark yourself.</p>
+<details class="el-q"><summary>An LED on a breadboard does not light up, although the battery is full. Give two possible reasons. <span>(2 marks)</span></summary><div>Any two: the LED is the wrong way round ✓; the circuit is not complete (a loose wire or the wrong breadboard row) ✓; the LED has burnt out; the resistor is much too big.</div></details>
+<details class="el-q"><summary>Explain why an LED should not be connected straight to a 9 V battery. <span>(2 marks)</span></summary><div>The LED does little to limit the current ✓, so the current becomes far too large and the LED burns out ✓.</div></details>
+<details class="el-q"><summary>A blue LED (3 V) is connected to a 9 V battery. It needs 20 mA. Calculate the resistor. <span>(4 marks)</span></summary><div>V(resistor) = 9 − 3 = 6 V ✓; I = 20 mA = 0.02 A ✓; R = V ÷ I = 6 ÷ 0.02 ✓ = 300 Ω ✓. (You would fit 330 Ω, the next size up.)</div></details>
+<details class="el-q"><summary>(Grade 9) A green LED (2.2 V) and a 270 Ω resistor are connected to 5 V. Calculate the current and say whether it is safe for an LED with a limit of 20 mA. <span>(3 marks)</span></summary><div>V(resistor) = 5 − 2.2 = 2.8 V ✓; I = 2.8 ÷ 270 = 0.0104 A = 10.4 mA ✓; it is safe because it is below 20 mA ✓.</div></details>
+
+<div class="quiz-section">
+  <button class="quiz-toggle" onclick="toggleQuiz(this)">
+    🧩 Practice Quiz — 6 questions
+    <span class="toggle-icon">▾</span>
+  </button>
+  <div class="quiz-inner">
+<div class="quiz-box" data-why="The anode is the positive leg and is the longer one.">
+  <div class="quiz-q">🧩 Q1: Which leg of an LED is the anode?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">The longer leg, which goes towards +</button>
+    <button class="quiz-opt" data-correct="false">The shorter leg, which goes towards −</button>
+    <button class="quiz-opt" data-correct="false">Either leg, because an LED works both ways</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="Without a resistor the current becomes too large and the LED burns out.">
+  <div class="quiz-q">🧩 Q2: What is the job of the resistor in an LED circuit?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">To limit the current through the LED</button>
+    <button class="quiz-opt" data-correct="false">To raise the voltage of the battery</button>
+    <button class="quiz-opt" data-correct="false">To change the colour of the light</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The resistor gets what is left: 5 − 2 = 3 V.">
+  <div class="quiz-q">🧩 Q3: A 5 V supply feeds a red LED that uses 2 V. What voltage is across the resistor?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">3 V</button>
+    <button class="quiz-opt" data-correct="false">5 V</button>
+    <button class="quiz-opt" data-correct="false">7 V</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="20 mA = 0.02 A, and R = 4 ÷ 0.02 = 200 Ω.">
+  <div class="quiz-q">🧩 Q4: A resistor has 4 V across it and must let 20 mA through. What size is it?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">200 Ω</button>
+    <button class="quiz-opt" data-correct="false">80 Ω</button>
+    <button class="quiz-opt" data-correct="false">0.2 Ω</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The next size up lets slightly less current through, so the LED stays safe.">
+  <div class="quiz-q">🧩 Q5: You calculate 290 Ω. Which of these is the safest choice?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">330 Ω</button>
+    <button class="quiz-opt" data-correct="false">270 Ω</button>
+    <button class="quiz-opt" data-correct="false">220 Ω</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="It is three LEDs in one case, and each one needs its own resistor.">
+  <div class="quiz-q">🧩 Q6: How many resistors does one RGB LED need?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Three, one for each colour</button>
+    <button class="quiz-opt" data-correct="false">One, shared by all the colours</button>
+    <button class="quiz-opt" data-correct="false">None, they are built in</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+  </div>
+</div>`
+},
+
+{
+  unit: "Unit 12 — Electronics and Microcontrollers",
+  title: "Microcontrollers and Embedded Systems",
+  subtitle: "The small computers inside washing machines, cars and robots",
+  content: `
+<p>You use dozens of computers every day that have no screen or keyboard. A microwave, a car's airbag system and a school bell can each have a tiny computer inside. This lesson is about those computers.</p>
+
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> What is an embedded system?</h3>
+<p>An <strong>embedded system</strong> is a computer built into a larger device to do <em>one specific job</em>. A laptop is a <strong>general-purpose</strong> computer: it can run a game, a browser or a spreadsheet. The computer in a microwave only ever runs the microwave.</p>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th></th><th>Embedded system</th><th>General-purpose computer</th></tr>
+  <tr><td>Job</td><td>One fixed job</td><td>Many different jobs</td></tr>
+  <tr><td>Programs</td><td>Usually one, stored in the chip</td><td>You install and open many</td></tr>
+  <tr><td>Input and output</td><td>Sensors, buttons, motors, lights</td><td>Keyboard, mouse, screen</td></tr>
+  <tr><td>Cost and power</td><td>Cheap, uses little power</td><td>Expensive, uses more power</td></tr>
+  <tr><td>Examples</td><td>Microwave, traffic light, robot</td><td>Laptop, desktop PC</td></tr>
+</table></div>
+
+<h3><i data-lucide="circuit-board" style="width:14px;height:14px;"></i> Microcontroller or microprocessor?</h3>
+<p>The "brain" of most embedded systems is a <strong>microcontroller</strong>: one chip with a processor, memory and input/output pins all inside it. A <strong>microprocessor</strong>, like the one in a laptop, is only the processor. It needs separate memory and other chips on a motherboard before it can do anything.</p>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th></th><th>Microcontroller</th><th>Microprocessor</th></tr>
+  <tr><td>Memory</td><td>On the same chip</td><td>Separate chips</td></tr>
+  <tr><td>Input/output pins</td><td>On the same chip</td><td>Through other chips</td></tr>
+  <tr><td>Speed</td><td>Slower, but enough for one job</td><td>Very fast</td></tr>
+  <tr><td>Found in</td><td>Arduino Uno (ATmega328P chip)</td><td>Laptops and servers</td></tr>
+</table></div>
+<p>The <strong>Arduino Uno</strong> is a board built around a microcontroller. It has 14 digital pins (D0 to D13), 6 analogue inputs (A0 to A5), and a USB plug for loading programs. An Arduino program is called a <strong>sketch</strong>.</p>
+
+<h3><i data-lucide="repeat" style="width:14px;height:14px;"></i> Read, process, act</h3>
+<p>An embedded system repeats the same three stages for as long as it has power:</p>
+<ol>
+  <li><strong>Read</strong> the environment: get values from sensors and buttons.</li>
+  <li><strong>Process</strong> the information: compare the values and decide what to do.</li>
+  <li><strong>Act</strong>: switch on a light, turn a motor or sound a buzzer.</li>
+</ol>
+<div data-el="loop"></div>
+<p>This is why an Arduino sketch has two parts. <span class="key-term">setup()</span> runs once when the power comes on, and <span class="key-term">loop()</span> then repeats for ever.</p>
+
+<h3><i data-lucide="database" style="width:14px;height:14px;"></i> Three kinds of memory</h3>
+<p>A microcontroller has three kinds of memory because it has three different things to remember. Memory is <strong>volatile</strong> if it loses its data when the power goes off, and <strong>non-volatile</strong> if it keeps it.</p>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>Memory</th><th>Size on an Uno</th><th>What it stores</th><th>Without power</th></tr>
+  <tr><td><strong>Flash</strong></td><td>32 KB</td><td>The program (your sketch)</td><td>Keeps its data</td></tr>
+  <tr><td><strong>SRAM</strong></td><td>2 KB</td><td>Variables while the program runs</td><td>Loses its data</td></tr>
+  <tr><td><strong>EEPROM</strong></td><td>1 KB</td><td>Small values to keep for later, such as a high score or a setting</td><td>Keeps its data</td></tr>
+</table></div>
+<div data-el="memory"></div>
+<div class="callout tip"><strong>Remember it like this:</strong> flash is the recipe book, SRAM is the kitchen counter that is cleared after cooking, and EEPROM is the note you stick on the fridge.</div>
+
+<h3><i data-lucide="star" style="width:14px;height:14px;"></i> Why not save everything in EEPROM? <span class="el-g9">Grade 9</span></h3>
+<p>EEPROM is slow to write, very small, and each location wears out after roughly 100 000 writes. A sketch that saved a sensor reading on every pass of <span class="key-term">loop()</span> could wear it out within hours. Good programs only write to EEPROM when a value that matters has changed.</p>
+
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<div class="el-try">
+  <a href="/model-mage-circuits.html?tutorial=blinky" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Blink an LED with code</a>
+  <a href="/model-mage-circuits.html?tutorial=pushButton" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Read a push button</a>
+</div>
+
+<h3><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Written practice</h3>
+<p>Write your own answer first, then open the model answer and mark yourself.</p>
+<details class="el-q"><summary>Define an embedded system. <span>(2 marks)</span></summary><div>A computer built into a larger device ✓ to do one specific job ✓.</div></details>
+<details class="el-q"><summary>Give two differences between a microcontroller and a microprocessor. <span>(2 marks)</span></summary><div>Any two: a microcontroller has its memory on the chip, while a microprocessor needs separate memory ✓; a microcontroller has input/output pins on the chip, while a microprocessor needs other chips ✓; a microcontroller does one job, while a microprocessor runs a general-purpose computer.</div></details>
+<details class="el-q"><summary>A street light switches on when it gets dark. Describe what happens in the read, process and act stages. <span>(3 marks)</span></summary><div>Read: the light sensor measures how bright it is ✓. Process: the program checks whether the reading is below the "dark" level ✓. Act: if it is, the light is switched on ✓.</div></details>
+<details class="el-q"><summary>A game on an Arduino must remember its high score after the power is switched off. Name the memory it should use, and say why SRAM and flash are not suitable. <span>(3 marks)</span></summary><div>EEPROM ✓. SRAM is volatile, so the score would be lost ✓. Flash holds the program and is not meant for values that change while it runs ✓.</div></details>
+
+<div class="quiz-section">
+  <button class="quiz-toggle" onclick="toggleQuiz(this)">
+    🧩 Practice Quiz — 6 questions
+    <span class="toggle-icon">▾</span>
+  </button>
+  <div class="quiz-inner">
+<div class="quiz-box" data-why="It is built into a device and only does that one job.">
+  <div class="quiz-q">🧩 Q1: Which of these is an embedded system?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">The computer inside a washing machine</button>
+    <button class="quiz-opt" data-correct="false">A laptop used for homework</button>
+    <button class="quiz-opt" data-correct="false">A desktop PC in the computer room</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="A microcontroller is a whole small computer on one chip.">
+  <div class="quiz-q">🧩 Q2: What makes a microcontroller different from a microprocessor?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Its memory and I/O pins are on the same chip</button>
+    <button class="quiz-opt" data-correct="false">It is always faster than a laptop processor</button>
+    <button class="quiz-opt" data-correct="false">It needs a motherboard before it can work</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="Flash is non-volatile, so the sketch is still there when the power comes back.">
+  <div class="quiz-q">🧩 Q3: Where is an Arduino sketch stored?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Flash memory</button>
+    <button class="quiz-opt" data-correct="false">SRAM</button>
+    <button class="quiz-opt" data-correct="false">EEPROM</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="SRAM is volatile. It holds the variables while the program runs.">
+  <div class="quiz-q">🧩 Q4: Which memory loses its data when the power goes off?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">SRAM</button>
+    <button class="quiz-opt" data-correct="false">Flash</button>
+    <button class="quiz-opt" data-correct="false">EEPROM</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="Reading gets the value. Comparing it and deciding is the process stage.">
+  <div class="quiz-q">🧩 Q5: A robot compares a distance reading with 10 cm. Which stage is this?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Process</button>
+    <button class="quiz-opt" data-correct="false">Read</button>
+    <button class="quiz-opt" data-correct="false">Act</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="setup() runs once, and then loop() repeats.">
+  <div class="quiz-q">🧩 Q6: How often does the code in setup() run?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Once, when the board starts</button>
+    <button class="quiz-opt" data-correct="false">Over and over, for ever</button>
+    <button class="quiz-opt" data-correct="false">Only when a button is pressed</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+  </div>
+</div>`
+},
+
+{
+  unit: "Unit 12 — Electronics and Microcontrollers",
+  title: "Sensors, Analogue Signals and PWM",
+  subtitle: "How a microcontroller reads the world and controls brightness",
+  content: `
+<p>A button is either pressed or not. Light, heat and distance are different: they can have any value in between. This lesson shows how a microcontroller reads those in-between values, and how it can fade a light with a pin that can only be on or off.</p>
+
+<h3><i data-lucide="activity" style="width:14px;height:14px;"></i> Digital and analogue signals</h3>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th></th><th>Digital</th><th>Analogue</th></tr>
+  <tr><td>Values</td><td>Only two: HIGH (5 V) or LOW (0 V)</td><td>Any value in a range, such as 0 V to 5 V</td></tr>
+  <tr><td>Input examples</td><td>Push button, switch</td><td>Potentiometer, light sensor, temperature sensor</td></tr>
+  <tr><td>Arduino pins</td><td>D0 to D13</td><td>A0 to A5 (inputs)</td></tr>
+  <tr><td>Read with</td><td><span class="key-term">digitalRead(2)</span></td><td><span class="key-term">analogRead(A0)</span></td></tr>
+</table></div>
+
+<h3><i data-lucide="sliders-horizontal" style="width:14px;height:14px;"></i> Two analogue sensors</h3>
+<ul>
+  <li>A <strong>potentiometer</strong> is a knob with three legs. Turning it moves a contact called the <strong>wiper</strong> along a strip of resistance. The middle leg gives a voltage between 0 V and 5 V.</li>
+  <li>An <strong>LDR</strong> (light-dependent resistor) changes its resistance with light. <em>More light means less resistance.</em></li>
+</ul>
+<p>A microcontroller cannot measure resistance, only voltage. So both sensors are used in a <strong>voltage divider</strong>: two resistances in series that share the 5 V between them. A potentiometer is a complete voltage divider on its own. An LDR needs an ordinary resistor as its partner.</p>
+<div data-el="fig-divider"></div>
+<p>In the LDR circuit above, bright light makes the LDR's resistance small, so more of the 5 V reaches A0. The reading is <strong>high in bright light and low in the dark</strong>.</p>
+<div class="callout warn"><strong>Check the wiring before you trust the reading.</strong> If the LDR and the resistor swap places, the reading works the other way round: high in the dark and low in bright light.</div>
+
+<h3><i data-lucide="hash" style="width:14px;height:14px;"></i> From voltage to number</h3>
+<p>Inside the chip, an analogue-to-digital converter (ADC) turns the voltage at the pin into a whole number from <strong>0 to 1023</strong>. That is 1 024 steps. 0 V gives 0, 5 V gives 1023, and 2.5 V gives about 512.</p>
+<div class="el-work"><strong>Example 1. What does analogRead(A0) give when the voltage at A0 is 2 V?</strong>
+reading = voltage ÷ 5 × 1023<br>reading = 2 ÷ 5 × 1023<br>reading ≈ 409</div>
+
+<h3><i data-lucide="sun-dim" style="width:14px;height:14px;"></i> PWM: dimming with an on/off pin</h3>
+<p>A digital pin cannot give 2.5 V. Instead, it can switch on and off hundreds of times a second. If it is on for half of the time, an LED looks half as bright, because your eye cannot see the flashing. This is <strong>pulse-width modulation</strong> (PWM).</p>
+<ul>
+  <li><span class="key-term">analogWrite(9, 128)</span> sets how long the pin is on, from <strong>0</strong> (always off) to <strong>255</strong> (always on).</li>
+  <li>The share of the time that the pin is on is called the <strong>duty cycle</strong>.</li>
+  <li>On an Arduino Uno only pins 3, 5, 6, 9, 10 and 11 can do this. They are marked with a <strong>~</strong>.</li>
+</ul>
+
+<h3><i data-lucide="scaling" style="width:14px;height:14px;"></i> map(): making the ranges fit</h3>
+<p>A reading goes up to 1023, but <span class="key-term">analogWrite()</span> only takes values up to 255. If you send a bigger number, it wraps round and gives the wrong brightness. The <span class="key-term">map()</span> function scales a number from one range to another:</p>
+<div class="el-work"><strong>map(value, fromLow, fromHigh, toLow, toHigh)</strong>
+reading = analogRead(A0);<br>brightness = map(reading, 0, 1023, 0, 255);<br>analogWrite(9, brightness);</div>
+<div data-el="signal"></div>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>You want to control</th><th>Scale 0–1023 to</th></tr>
+  <tr><td>The brightness of an LED (PWM)</td><td>0–255</td></tr>
+  <tr><td>The angle of a servo motor</td><td>0–180</td></tr>
+  <tr><td>A percentage on a screen</td><td>0–100</td></tr>
+</table></div>
+
+<h3><i data-lucide="star" style="width:14px;height:14px;"></i> Working out a mapped value <span class="el-g9">Grade 9</span></h3>
+<p>When both ranges start at 0, multiply the reading by the new maximum and divide by the old one. <span class="key-term">map()</span> then drops anything after the decimal point.</p>
+<div class="el-work"><strong>Example 2. A reading of 700 is mapped from 0–1023 to 0–180. What angle does it give?</strong>
+angle = 700 × 180 ÷ 1023<br>angle = 123.1…<br>map() gives 123</div>
+<p>You can also swap the target range to reverse it. <span class="key-term">map(reading, 0, 1023, 255, 0)</span> makes an LED <em>brighter</em> as the room gets darker.</p>
+
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<div class="el-try">
+  <a href="/model-mage-circuits.html?tutorial=dimmerBlocks" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Dimmer knob with blocks</a>
+  <a href="/model-mage-circuits.html?tutorial=ldrNightLight" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Night light with an LDR</a>
+</div>
+
+<h3><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Written practice</h3>
+<p>Write your own answer first, then open the model answer and mark yourself.</p>
+<details class="el-q"><summary>Explain the difference between a digital and an analogue signal. <span>(2 marks)</span></summary><div>A digital signal has only two values, HIGH or LOW ✓. An analogue signal can have any value within a range ✓.</div></details>
+<details class="el-q"><summary>An LDR is connected to 5 V and a 10 kΩ resistor to GND, with A0 between them. What happens to the reading when a hand covers the LDR? Explain. <span>(2 marks)</span></summary><div>The reading goes down ✓, because the LDR gets less light, its resistance increases and less of the 5 V reaches A0 ✓.</div></details>
+<details class="el-q"><summary>A learner writes analogWrite(9, analogRead(A0)) and the LED does not fade correctly. Explain why, and how to fix it. <span>(2 marks)</span></summary><div>analogRead gives values up to 1023, but analogWrite only takes 0 to 255 ✓. Use map(reading, 0, 1023, 0, 255) first ✓.</div></details>
+<details class="el-q"><summary>(Grade 9) A potentiometer gives a reading of 341. Calculate the voltage at the pin, and the value after mapping to 0–255. <span>(3 marks)</span></summary><div>Voltage = 341 ÷ 1023 × 5 ✓ = 1.67 V ✓. Mapped value = 341 × 255 ÷ 1023 = 85 ✓.</div></details>
+
+<div class="quiz-section">
+  <button class="quiz-toggle" onclick="toggleQuiz(this)">
+    🧩 Practice Quiz — 6 questions
+    <span class="toggle-icon">▾</span>
+  </button>
+  <div class="quiz-inner">
+<div class="quiz-box" data-why="A potentiometer can give any voltage between 0 V and 5 V.">
+  <div class="quiz-q">🧩 Q1: Which of these gives an analogue signal?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">A potentiometer</button>
+    <button class="quiz-opt" data-correct="false">A push button</button>
+    <button class="quiz-opt" data-correct="false">An on/off switch</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The ADC has 1 024 steps, numbered 0 to 1023.">
+  <div class="quiz-q">🧩 Q2: What is the range of analogRead() on an Arduino Uno?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">0 to 1023</button>
+    <button class="quiz-opt" data-correct="false">0 to 255</button>
+    <button class="quiz-opt" data-correct="false">0 to 180</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="More light means less resistance.">
+  <div class="quiz-q">🧩 Q3: What happens to the resistance of an LDR when more light falls on it?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">It decreases</button>
+    <button class="quiz-opt" data-correct="false">It increases</button>
+    <button class="quiz-opt" data-correct="false">It stays the same</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The shorter the pin is on in each pulse, the dimmer the LED looks.">
+  <div class="quiz-q">🧩 Q4: How does PWM make an LED look dimmer?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">It switches the pin on and off very fast</button>
+    <button class="quiz-opt" data-correct="false">It adds a bigger resistor to the circuit</button>
+    <button class="quiz-opt" data-correct="false">It lowers the 5 V supply of the board</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The reading starts as 0–1023 and must end as 0–255.">
+  <div class="quiz-q">🧩 Q5: Which line scales a sensor reading for analogWrite()?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">map(reading, 0, 1023, 0, 255)</button>
+    <button class="quiz-opt" data-correct="false">map(reading, 0, 255, 0, 1023)</button>
+    <button class="quiz-opt" data-correct="false">map(reading, 0, 1023, 0, 180)</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="Pins 3, 5, 6, 9, 10 and 11 can do PWM and are marked with ~.">
+  <div class="quiz-q">🧩 Q6: Which pins on an Arduino Uno can use analogWrite()?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">The ones marked with ~</button>
+    <button class="quiz-opt" data-correct="false">All the digital pins</button>
+    <button class="quiz-opt" data-correct="false">Only A0 to A5</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+  </div>
+</div>`
+},
+
+{
+  unit: "Unit 12 — Electronics and Microcontrollers",
+  title: "Motors and H-Bridges",
+  subtitle: "DC motors, servo motors, and how to drive them safely",
+  content: `
+<p>Motors turn electricity into movement. Choosing the right one, and connecting it safely, is a big part of building a robot. <span class="el-g9">Grade 9</span> learners need this whole lesson. In Grade 8 it is an extension.</p>
+
+<h3><i data-lucide="cog" style="width:14px;height:14px;"></i> DC motor or servo motor?</h3>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th></th><th>DC motor</th><th>Servo motor</th></tr>
+  <tr><td>Movement</td><td>Spins round and round</td><td>Turns to an angle and holds it</td></tr>
+  <tr><td>Range</td><td>No limit</td><td>Usually 0° to 180°</td></tr>
+  <tr><td>Wires</td><td>2 (swap them to reverse)</td><td>3: power, ground and signal</td></tr>
+  <tr><td>Knows its position?</td><td>No</td><td>Yes, it checks its own angle</td></tr>
+  <tr><td>Control</td><td>Voltage or PWM sets the speed</td><td>A signal sets the angle</td></tr>
+  <tr><td>Used for</td><td>Wheels, fans, propellers</td><td>Robot arms, grippers, steering, gates</td></tr>
+</table></div>
+<p>In code, a servo is moved with the Servo library. You attach it to a pin and then write an angle:</p>
+<div class="el-work"><strong>Servo code</strong>
+#include &lt;Servo.h&gt;<br>Servo arm;<br><br>void setup() {<br>&nbsp;&nbsp;arm.attach(9);<br>}<br><br>void loop() {<br>&nbsp;&nbsp;arm.write(0);&nbsp;&nbsp;&nbsp;delay(1000);<br>&nbsp;&nbsp;arm.write(90);&nbsp;&nbsp;delay(1000);<br>}</div>
+<div class="callout info"><strong>Continuous rotation servo:</strong> this special servo does not hold an angle. It spins like a DC motor, and the number sets its speed and direction: about 90 means stop, 0 is full speed one way, and 180 is full speed the other way.</div>
+
+<h3><i data-lucide="shield-alert" style="width:14px;height:14px;"></i> Never run a motor straight from a pin</h3>
+<p>An Arduino pin is made to send <em>signals</em>, not power. It should supply about 20 mA, and 40 mA is its absolute limit. Even a small DC motor needs far more, often hundreds of milliamps, and it takes the most at the moment it starts or gets stuck. Trying to draw that much through a pin can destroy the chip.</p>
+<p>A motor can also send a spike of high voltage back into the circuit when it is switched off. That can damage the chip too.</p>
+
+<h3><i data-lucide="toggle-right" style="width:14px;height:14px;"></i> The motor driver</h3>
+<p>A <strong>motor driver</strong> is a chip that sits between the Arduino and the motor:</p>
+<ul>
+  <li>The Arduino sends it small <strong>signals</strong> that say what to do.</li>
+  <li>A <strong>separate battery</strong> supplies the large current for the motor.</li>
+  <li>The driver switches that large current on and off, so it never passes through the Arduino.</li>
+</ul>
+<p>The <strong>L293D</strong> is a common motor driver. It can control two small motors, up to 600 mA each, and has built-in diodes that protect against voltage spikes.</p>
+<div class="callout warn"><strong>Join the grounds.</strong> The Arduino's GND and the motor battery's negative side must be connected. Without a shared ground, the driver cannot read the Arduino's signals.</div>
+
+<h3><i data-lucide="arrow-left-right" style="width:14px;height:14px;"></i> How an H-bridge reverses a motor</h3>
+<p>A DC motor changes direction when the current through it changes direction. You could swap the wires by hand, but a robot can't. An <strong>H-bridge</strong> does it with four electronic switches. Closing one diagonal pair sends the current one way, and closing the other pair sends it back.</p>
+<div data-el="hbridge"></div>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>Closed switches</th><th>Motor</th></tr>
+  <tr><td>A and D</td><td>Turns forwards</td></tr>
+  <tr><td>B and C</td><td>Turns in reverse</td></tr>
+  <tr><td>A and B, or C and D</td><td>Stops quickly (brake)</td></tr>
+  <tr><td>A and C, or B and D</td><td><strong>Short circuit.</strong> Never do this</td></tr>
+</table></div>
+<p>A driver chip has this built in. It also makes sure the code can never close the two switches on the same side at once. For each motor, the L293D uses two direction inputs and one <strong>enable</strong> pin:</p>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>Enable</th><th>Input 1</th><th>Input 2</th><th>Motor</th></tr>
+  <tr><td>PWM or HIGH</td><td>HIGH</td><td>LOW</td><td>Forwards</td></tr>
+  <tr><td>PWM or HIGH</td><td>LOW</td><td>HIGH</td><td>Reverse</td></tr>
+  <tr><td>HIGH</td><td>the same as Input 2</td><td>the same as Input 1</td><td>Brake</td></tr>
+  <tr><td>LOW</td><td>either</td><td>either</td><td>Off, rolls to a stop</td></tr>
+</table></div>
+<p>The two inputs set the <strong>direction</strong>. PWM on the enable pin sets the <strong>speed</strong>: <span class="key-term">analogWrite(enablePin, 128)</span> runs the motor at roughly half power.</p>
+
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<div class="el-try">
+  <a href="/model-mage-circuits.html?tutorial=servoSweep" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Servo sweep</a>
+  <a href="/model-mage-circuits.html?tutorial=servoKnobBlocks" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Servo follows a knob</a>
+</div>
+
+<h3><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Written practice</h3>
+<p>Write your own answer first, then open the model answer and mark yourself.</p>
+<details class="el-q"><summary>A machine must lift a gate to exactly 45° and hold it there. Which type of motor should be used? Give a reason. <span>(2 marks)</span></summary><div>A servo motor ✓, because it can turn to a chosen angle and hold it ✓.</div></details>
+<details class="el-q"><summary>Explain why a DC motor should not be connected straight to an Arduino pin. <span>(2 marks)</span></summary><div>A pin can only supply a small current, at most 40 mA ✓. A motor needs much more than that, so the pin or chip can be damaged ✓.</div></details>
+<details class="el-q"><summary>Explain what a motor driver does. <span>(2 marks)</span></summary><div>It takes small control signals from the Arduino ✓ and uses them to switch a larger current from a separate supply to the motor ✓.</div></details>
+<details class="el-q"><summary>Describe how an H-bridge makes a motor change direction. <span>(3 marks)</span></summary><div>It has four switches around the motor ✓. Closing one diagonal pair sends current through the motor one way ✓. Closing the other diagonal pair sends the current the opposite way, so the motor reverses ✓.</div></details>
+
+<div class="quiz-section">
+  <button class="quiz-toggle" onclick="toggleQuiz(this)">
+    🧩 Practice Quiz — 6 questions
+    <span class="toggle-icon">▾</span>
+  </button>
+  <div class="quiz-inner">
+<div class="quiz-box" data-why="Wheels must keep turning, and a standard servo only turns through about 180°.">
+  <div class="quiz-q">🧩 Q1: Which motor is best for the wheels of a robot car?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">A DC motor</button>
+    <button class="quiz-opt" data-correct="false">A standard 0–180° servo</button>
+    <button class="quiz-opt" data-correct="false">A light-dependent resistor</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="A servo checks its own position, so it can hold an exact angle.">
+  <div class="quiz-q">🧩 Q2: What is special about a standard servo motor?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">It turns to a set angle and holds it</button>
+    <button class="quiz-opt" data-correct="false">It spins faster than any other motor</button>
+    <button class="quiz-opt" data-correct="false">It only needs two wires to work</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The motor tries to draw far more current than a pin can supply.">
+  <div class="quiz-q">🧩 Q3: What can happen if a DC motor is wired straight to an Arduino pin?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">The pin or chip can be damaged</button>
+    <button class="quiz-opt" data-correct="false">The motor becomes a servo</button>
+    <button class="quiz-opt" data-correct="false">The sketch is erased from flash</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The Arduino only sends signals. The driver switches the power from its own supply.">
+  <div class="quiz-q">🧩 Q4: Where does the current for the motor come from when you use a motor driver?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">From a separate power supply</button>
+    <button class="quiz-opt" data-correct="false">From the signal pins of the Arduino</button>
+    <button class="quiz-opt" data-correct="false">From the EEPROM of the Arduino</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="The other diagonal pair of switches sends the current the opposite way.">
+  <div class="quiz-q">🧩 Q5: How does an H-bridge reverse a DC motor?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">It reverses the current through the motor</button>
+    <button class="quiz-opt" data-correct="false">It lowers the resistance of the motor</button>
+    <button class="quiz-opt" data-correct="false">It doubles the voltage across the motor</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-why="PWM on the enable pin switches the motor on and off quickly, which sets its average power.">
+  <div class="quiz-q">🧩 Q6: Which part of an L293D is used to change the speed of the motor?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">The enable pin, using PWM</button>
+    <button class="quiz-opt" data-correct="false">The two direction inputs</button>
+    <button class="quiz-opt" data-correct="false">The ground pins</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+  </div>
+</div>`
 }
 
 ]; // end LESSONS
@@ -6003,7 +6656,7 @@ function ethicsAnswer(btn, type) {
 // independent content buckets, never merged).
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CODING_ROBOTICS_LESSONS = LESSONS;   // the 42 lessons defined above
+const CODING_ROBOTICS_LESSONS = LESSONS;   // the 47 lessons defined above
 
 // CAT and IT content is not written yet — each is pending the official CAPS
 // / IEB source documents so the theory matches the real examined syllabus.
@@ -19628,6 +20281,7 @@ function renderLesson() {
 
   ccSetupQuiz(les);
   if (window.MiniWord) MiniWord.mountAll(document.getElementById('lessonContent'));
+  if (window.CodexElectronics) CodexElectronics.mountAll(document.getElementById('lessonContent'));
 
   // Update nav
   document.getElementById('prevBtn').style.visibility = currentLesson === 0 ? 'hidden' : 'visible';

@@ -43,7 +43,12 @@ window.CC_LESSON_INDEX = {
     "coding/how-machine-learning-works": "How Machine Learning Works",
     "coding/large-language-models-and-gpt": "Large Language Models & GPT",
     "coding/generative-ai-images-audio-and-beyond": "Generative AI — Images, Audio & Beyond",
-    "coding/using-ai-ethically": "Using AI Ethically"
+    "coding/using-ai-ethically": "Using AI Ethically",
+    "coding/electricity-and-ohm-s-law": "Electricity and Ohm's Law",
+    "coding/leds-and-resistors": "LEDs and Resistors",
+    "coding/microcontrollers-and-embedded-systems": "Microcontrollers and Embedded Systems",
+    "coding/sensors-analogue-signals-and-pwm": "Sensors, Analogue Signals and PWM",
+    "coding/motors-and-h-bridges": "Motors and H-Bridges"
   },
   10: {
     "cat-caps/what-is-a-computer-system": "What Is a Computer System?",

@@ -238,6 +238,31 @@ window.ML_LESSON_CATALOG = {
           "value": "Using AI Ethically",
           "label": "Using AI Ethically",
           "ref": "cc:8:coding/using-ai-ethically"
+        },
+        {
+          "value": "Electricity and Ohm's Law",
+          "label": "Electricity and Ohm's Law",
+          "ref": "cc:8:coding/electricity-and-ohm-s-law"
+        },
+        {
+          "value": "LEDs and Resistors",
+          "label": "LEDs and Resistors",
+          "ref": "cc:8:coding/leds-and-resistors"
+        },
+        {
+          "value": "Microcontrollers and Embedded Systems",
+          "label": "Microcontrollers and Embedded Systems",
+          "ref": "cc:8:coding/microcontrollers-and-embedded-systems"
+        },
+        {
+          "value": "Sensors, Analogue Signals and PWM",
+          "label": "Sensors, Analogue Signals and PWM",
+          "ref": "cc:8:coding/sensors-analogue-signals-and-pwm"
+        },
+        {
+          "value": "Motors and H-Bridges",
+          "label": "Motors and H-Bridges",
+          "ref": "cc:8:coding/motors-and-h-bridges"
         }
       ]
     },
