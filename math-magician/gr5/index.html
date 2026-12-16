@@ -712,6 +712,7 @@ const CHROME_T = {
     chapterHdr: (ch, name) => `Ch ${ch} — ${name}`,
     topicsCount: n => `${n} topics`,
     progressTopics: (done, total) => `${done} / ${total} topics`,
+    flashcards: 'Revise with flashcards',
     startPractice: 'Start practice questions',
     flashcards: 'Revise with flashcards',
     nextQuestion: 'Next question', check: 'Check', answerPlaceholder: 'Type your answer…',
@@ -746,6 +747,7 @@ const CHROME_T = {
     chapterHdr: (ch, name) => `Hst ${ch} — ${name}`,
     topicsCount: n => `${n} onderwerpe`,
     progressTopics: (done, total) => `${done} / ${total} onderwerpe`,
+    flashcards: 'Hersien met flitskaarte',
     startPractice: 'Begin oefenvrae',
     flashcards: 'Hersien met flitskaarte',
     nextQuestion: 'Volgende vraag', check: 'Gaan na', answerPlaceholder: 'Tik jou antwoord…',
@@ -1042,6 +1044,10 @@ function renderLesson() {
       <i data-lucide="pencil" style="width:14px;height:14px;"></i>
       ${T().startPractice}
     </button>
+    <a class="lesson-next-btn" href="/memory-mirror.html?lesson=math-magician/gr5/ch${t.chapter}" style="margin-left:10px;text-decoration:none;background:transparent">
+      <i data-lucide="layers" style="width:14px;height:14px;"></i>
+      ${T().flashcards}
+    </a>
   `;
   document.getElementById('goToPractice').addEventListener('click', () => {
     qIndex = 0; answered = false; switchTab('practice');

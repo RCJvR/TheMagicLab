@@ -1,0 +1,1336 @@
+{
+ "id": "math-magician-gr5",
+ "decks": [
+  {
+   "lesson": "ch1",
+   "title": {
+    "en": "Whole Numbers",
+    "af": "Heelgetalle"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c1-01",
+     "q": "What is the value of the 4 in 427 315?",
+     "a": "400 000 (4 hundred thousands)",
+     "qAf": "Wat is die waarde van die 4 in 427 315?",
+     "aAf": "400 000 (4 honderdduisende)"
+    },
+    {
+     "id": "g5c1-02",
+     "q": "Name the six places of a 6-digit number, from the right.",
+     "a": "Units, tens, hundreds, thousands, ten thousands, hundred thousands.",
+     "qAf": "Noem die ses plekke van ’n 6-syfergetal, van regs af.",
+     "aAf": "Ene, tiene, honderde, duisende, tienduisende, honderdduisende."
+    },
+    {
+     "id": "g5c1-03",
+     "q": "Write 305 060 in expanded notation.",
+     "a": "300 000 + 5 000 + 60",
+     "qAf": "Skryf 305 060 in uitgebreide notasie.",
+     "aAf": "300 000 + 5 000 + 60"
+    },
+    {
+     "id": "g5c1-04",
+     "q": "How do you compare two numbers with the same number of digits?",
+     "a": "Compare digit by digit from the left. The first place where they differ decides.",
+     "qAf": "Hoe vergelyk jy twee getalle met ewe veel syfers?",
+     "aAf": "Vergelyk syfer vir syfer van links af. Die eerste plek waar hulle verskil, besluit."
+    },
+    {
+     "id": "g5c1-05",
+     "q": "Which is bigger: 345 210 or 354 120?",
+     "a": "354 120: in the ten thousands, 5 is more than 4.",
+     "qAf": "Watter een is groter: 345 210 of 354 120?",
+     "aAf": "354 120: by die tienduisende is 5 meer as 4."
+    },
+    {
+     "id": "g5c1-06",
+     "q": "What do you do when a number is exactly halfway and you must round it off?",
+     "a": "Round up.",
+     "qAf": "Wat doen jy as ’n getal presies halfpad is en jy dit moet afrond?",
+     "aAf": "Rond op."
+    },
+    {
+     "id": "g5c1-07",
+     "q": "Round 4 350 off to the nearest 100.",
+     "a": "4 400 (exactly halfway, so round up)",
+     "qAf": "Rond 4 350 af tot die naaste 100.",
+     "aAf": "4 400 (presies halfpad, so rond op)"
+    },
+    {
+     "id": "g5c1-08",
+     "q": "Round 237 off to the nearest 5.",
+     "a": "235 (it is closer to 235 than to 240)",
+     "qAf": "Rond 237 af tot die naaste 5.",
+     "aAf": "235 (dit is nader aan 235 as aan 240)"
+    },
+    {
+     "id": "g5c1-09",
+     "q": "Count on in 25s from 1 340: give the next three numbers.",
+     "a": "1 365; 1 390; 1 415",
+     "qAf": "Tel aan in 25e van 1 340 af: gee die volgende drie getalle.",
+     "aAf": "1 365; 1 390; 1 415"
+    },
+    {
+     "id": "g5c1-10",
+     "q": "How can you see that a number is even?",
+     "a": "It ends in 0, 2, 4, 6 or 8.",
+     "qAf": "Hoe kan jy sien dat ’n getal ewe is?",
+     "aAf": "Dit eindig op 0, 2, 4, 6 of 8."
+    },
+    {
+     "id": "g5c1-11",
+     "q": "Is odd + odd an even or an odd number?",
+     "a": "Even, for example 135 + 247 = 382.",
+     "qAf": "Is onewe + onewe ’n ewe of ’n onewe getal?",
+     "aAf": "Ewe, byvoorbeeld 135 + 247 = 382."
+    }
+   ]
+  },
+  {
+   "lesson": "ch2",
+   "title": {
+    "en": "Addition and Subtraction",
+    "af": "Optel en Aftrek"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c2-01",
+     "q": "What does \"round off and compensate\" mean?",
+     "a": "Use a friendly number close by, then fix the difference.",
+     "qAf": "Wat beteken \"rond af en kompenseer\"?",
+     "aAf": "Gebruik ’n maklike getal naby, en maak dan die verskil reg."
+    },
+    {
+     "id": "g5c2-02",
+     "q": "Calculate 5 386 + 1 998 in your head.",
+     "a": "5 386 + 2 000 = 7 386, then 7 386 − 2 = 7 384.",
+     "qAf": "Bereken 5 386 + 1 998 in jou kop.",
+     "aAf": "5 386 + 2 000 = 7 386, dan 7 386 − 2 = 7 384."
+    },
+    {
+     "id": "g5c2-03",
+     "q": "Calculate 8 245 − 2 999 in your head.",
+     "a": "8 245 − 3 000 = 5 245, then 5 245 + 1 = 5 246.",
+     "qAf": "Bereken 8 245 − 2 999 in jou kop.",
+     "aAf": "8 245 − 3 000 = 5 245, dan 5 245 + 1 = 5 246."
+    },
+    {
+     "id": "g5c2-04",
+     "q": "On which side do you start column addition and column subtraction?",
+     "a": "On the right, with the units.",
+     "qAf": "Aan watter kant begin jy met kolomoptelling en kolomaftrekking?",
+     "aAf": "Regs, by die ene."
+    },
+    {
+     "id": "g5c2-05",
+     "q": "In column addition a column adds up to 14. What do you write?",
+     "a": "Write the 4 and carry the 1 to the next column on the left.",
+     "qAf": "By kolomoptelling is ’n kolom se som 14. Wat skryf jy?",
+     "aAf": "Skryf die 4 en dra die 1 oor na die volgende kolom links."
+    },
+    {
+     "id": "g5c2-06",
+     "q": "In column subtraction the top digit is smaller. What do you do?",
+     "a": "Exchange: take 1 from the column on the left to get 10 more.",
+     "qAf": "By kolomaftrekking is die boonste syfer kleiner. Wat doen jy?",
+     "aAf": "Ruil om: neem 1 van die kolom links om 10 meer te kry."
+    },
+    {
+     "id": "g5c2-07",
+     "q": "Does the order matter when you add? And when you subtract?",
+     "a": "Adding: no. Subtracting: yes, 50 − 20 is not 20 − 50.",
+     "qAf": "Maak die volgorde saak as jy optel? En as jy aftrek?",
+     "aAf": "Optel: nee. Aftrek: ja, 50 − 20 is nie 20 − 50 nie."
+    },
+    {
+     "id": "g5c2-08",
+     "q": "What is the quickest way to add 348 + 975 + 52?",
+     "a": "(348 + 52) + 975 = 400 + 975 = 1 375",
+     "qAf": "Wat is die vinnigste manier om 348 + 975 + 52 op te tel?",
+     "aAf": "(348 + 52) + 975 = 400 + 975 = 1 375"
+    },
+    {
+     "id": "g5c2-09",
+     "q": "Estimate 48 795 + 7 386 to the nearest thousand.",
+     "a": "49 000 + 7 000 = 56 000",
+     "qAf": "Skat 48 795 + 7 386 tot die naaste duisend.",
+     "aAf": "49 000 + 7 000 = 56 000"
+    },
+    {
+     "id": "g5c2-10",
+     "q": "How do you check a subtraction answer?",
+     "a": "Add: the answer plus the number you took away must give the first number.",
+     "qAf": "Hoe kontroleer jy ’n aftrekantwoord?",
+     "aAf": "Tel op: die antwoord plus die getal wat jy afgetrek het, moet die eerste getal gee."
+    }
+   ]
+  },
+  {
+   "lesson": "ch3",
+   "title": {
+    "en": "Multiplication and Division",
+    "af": "Vermenigvuldiging en Deling"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c3-01",
+     "q": "What happens to the digits when you multiply by 100?",
+     "a": "Every digit moves two places to the left.",
+     "qAf": "Wat gebeur met die syfers as jy met 100 vermenigvuldig?",
+     "aAf": "Elke syfer skuif twee plekke na links."
+    },
+    {
+     "id": "g5c3-02",
+     "q": "6 × 4 000 = ?",
+     "a": "24 000",
+     "qAf": "6 × 4 000 = ?",
+     "aAf": "24 000"
+    },
+    {
+     "id": "g5c3-03",
+     "q": "30 × 40 = ?",
+     "a": "1 200 (3 × 4 = 12, and two zeros)",
+     "qAf": "30 × 40 = ?",
+     "aAf": "1 200 (3 × 4 = 12, en twee nulle)"
+    },
+    {
+     "id": "g5c3-04",
+     "q": "What is a factor of a number?",
+     "a": "A number that divides into it with nothing left over.",
+     "qAf": "Wat is ’n faktor van ’n getal?",
+     "aAf": "’n Getal wat daarin deel sonder dat iets oorbly."
+    },
+    {
+     "id": "g5c3-05",
+     "q": "What is a multiple of 12? Give the first four.",
+     "a": "An answer in the 12 times table: 12, 24, 36, 48.",
+     "qAf": "Wat is ’n veelvoud van 12? Gee die eerste vier.",
+     "aAf": "’n Antwoord in die 12-maaltafel: 12, 24, 36, 48."
+    },
+    {
+     "id": "g5c3-06",
+     "q": "Name all the factors of 24.",
+     "a": "1, 2, 3, 4, 6, 8, 12 and 24",
+     "qAf": "Noem al die faktore van 24.",
+     "aAf": "1, 2, 3, 4, 6, 8, 12 en 24"
+    },
+    {
+     "id": "g5c3-07",
+     "q": "How do you work out 34 × 26 by breaking down one number?",
+     "a": "34 × 20 + 34 × 6 = 680 + 204 = 884",
+     "qAf": "Hoe werk jy 34 × 26 uit deur een getal op te breek?",
+     "aAf": "34 × 20 + 34 × 6 = 680 + 204 = 884"
+    },
+    {
+     "id": "g5c3-08",
+     "q": "157 ÷ 4 = ?",
+     "a": "39 remainder 1",
+     "qAf": "157 ÷ 4 = ?",
+     "aAf": "39 res 1"
+    },
+    {
+     "id": "g5c3-09",
+     "q": "How do you check a division that has a remainder?",
+     "a": "Answer × the number you divided by, plus the remainder: 39 × 4 + 1 = 157.",
+     "qAf": "Hoe kontroleer jy ’n deling met ’n res?",
+     "aAf": "Antwoord × die getal waardeur jy gedeel het, plus die res: 39 × 4 + 1 = 157."
+    },
+    {
+     "id": "g5c3-10",
+     "q": "What do you know about the size of a remainder?",
+     "a": "It is always smaller than the number you divide by.",
+     "qAf": "Wat weet jy van die grootte van ’n res?",
+     "aAf": "Dit is altyd kleiner as die getal waardeur jy deel."
+    },
+    {
+     "id": "g5c3-11",
+     "q": "For every 2 boys there are 3 girls. There are 12 boys. How many girls?",
+     "a": "18 (6 groups of 2 boys, so 6 × 3 girls)",
+     "qAf": "Vir elke 2 seuns is daar 3 dogters. Daar is 12 seuns. Hoeveel dogters?",
+     "aAf": "18 (6 groepe van 2 seuns, dus 6 × 3 dogters)"
+    }
+   ]
+  },
+  {
+   "lesson": "ch4",
+   "title": {
+    "en": "Number Sentences",
+    "af": "Getallesinne"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c4-01",
+     "q": "What does the box □ in a number sentence stand for?",
+     "a": "The number we are looking for.",
+     "qAf": "Waarvoor staan die blokkie □ in ’n getallesin?",
+     "aAf": "Die getal waarna ons soek."
+    },
+    {
+     "id": "g5c4-02",
+     "q": "What does the = sign mean?",
+     "a": "The two sides are worth the same.",
+     "qAf": "Wat beteken die =-teken?",
+     "aAf": "Die twee kante is ewe veel werd."
+    },
+    {
+     "id": "g5c4-03",
+     "q": "Sipho has 245 stickers, gets some more and now has 400. Write a number sentence.",
+     "a": "245 + □ = 400",
+     "qAf": "Sipho het 245 plakkers, kry nog en het nou 400. Skryf ’n getallesin.",
+     "aAf": "245 + □ = 400"
+    },
+    {
+     "id": "g5c4-04",
+     "q": "25 + 17 = □ + 20. What is □?",
+     "a": "22, because both sides must be 42.",
+     "qAf": "25 + 17 = □ + 20. Wat is □?",
+     "aAf": "22, want albei kante moet 42 wees."
+    },
+    {
+     "id": "g5c4-05",
+     "q": "How do you check the answer to a number sentence?",
+     "a": "Substitute: put your answer in place of the box and see if both sides are equal.",
+     "qAf": "Hoe kontroleer jy die antwoord van ’n getallesin?",
+     "aAf": "Vervang: sit jou antwoord in die plek van die blokkie en kyk of albei kante gelyk is."
+    },
+    {
+     "id": "g5c4-06",
+     "q": "What is \"trial and improvement\"?",
+     "a": "Try a number, see if it is too big or too small, and try a better one.",
+     "qAf": "Wat is \"probeer en verbeter\"?",
+     "aAf": "Probeer ’n getal, kyk of dit te groot of te klein is, en probeer ’n beter een."
+    },
+    {
+     "id": "g5c4-07",
+     "q": "Give an example of the commutative property.",
+     "a": "38 × 25 = 25 × 38 (it also works for +, but not for − or ÷)",
+     "qAf": "Gee ’n voorbeeld van die kommutatiewe eienskap.",
+     "aAf": "38 × 25 = 25 × 38 (dit werk ook vir +, maar nie vir − of ÷ nie)"
+    },
+    {
+     "id": "g5c4-08",
+     "q": "Give an example of the distributive property.",
+     "a": "7 × 43 = 7 × 40 + 7 × 3",
+     "qAf": "Gee ’n voorbeeld van die distributiewe eienskap.",
+     "aAf": "7 × 43 = 7 × 40 + 7 × 3"
+    },
+    {
+     "id": "g5c4-09",
+     "q": "Work out 6 × 99 in a clever way.",
+     "a": "6 × 100 − 6 × 1 = 600 − 6 = 594",
+     "qAf": "Werk 6 × 99 op ’n slim manier uit.",
+     "aAf": "6 × 100 − 6 × 1 = 600 − 6 = 594"
+    },
+    {
+     "id": "g5c4-10",
+     "q": "Why is 46 + 28 = 74 + 10 = 84 wrong?",
+     "a": "46 + 28 is not equal to 74 + 10. Write each step on its own.",
+     "qAf": "Hoekom is 46 + 28 = 74 + 10 = 84 verkeerd?",
+     "aAf": "46 + 28 is nie gelyk aan 74 + 10 nie. Skryf elke stap op sy eie."
+    }
+   ]
+  },
+  {
+   "lesson": "ch5",
+   "title": {
+    "en": "Time",
+    "af": "Tyd"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c5-01",
+     "q": "Write 3:40 p.m. as 24-hour time.",
+     "a": "15:40 (add 12 to the hours)",
+     "qAf": "Skryf 3:40 nm. as 24-uurtyd.",
+     "aAf": "15:40 (tel 12 by die ure)"
+    },
+    {
+     "id": "g5c5-02",
+     "q": "Write 7:05 a.m. as 24-hour time.",
+     "a": "07:05",
+     "qAf": "Skryf 7:05 vm. as 24-uurtyd.",
+     "aAf": "07:05"
+    },
+    {
+     "id": "g5c5-03",
+     "q": "What are midnight and noon in 24-hour time?",
+     "a": "Midnight is 00:00; noon is 12:00.",
+     "qAf": "Wat is middernag en middag in 24-uurtyd?",
+     "aAf": "Middernag is 00:00; middag is 12:00."
+    },
+    {
+     "id": "g5c5-04",
+     "q": "How many days are there in a year, and in a leap year?",
+     "a": "365 days; 366 in a leap year (every 4 years).",
+     "qAf": "Hoeveel dae is daar in ’n jaar, en in ’n skrikkeljaar?",
+     "aAf": "365 dae; 366 in ’n skrikkeljaar (elke 4 jaar)."
+    },
+    {
+     "id": "g5c5-05",
+     "q": "Which months have 30 days?",
+     "a": "April, June, September and November.",
+     "qAf": "Watter maande het 30 dae?",
+     "aAf": "April, Junie, September en November."
+    },
+    {
+     "id": "g5c5-06",
+     "q": "How many years are there in a decade?",
+     "a": "10 years",
+     "qAf": "Hoeveel jaar is daar in ’n dekade?",
+     "aAf": "10 jaar"
+    },
+    {
+     "id": "g5c5-07",
+     "q": "How long is it from 08:45 to 11:20?",
+     "a": "2 h 35 min (15 min, then 2 h, then 20 min)",
+     "qAf": "Hoe lank is dit van 08:45 tot 11:20?",
+     "aAf": "2 h 35 min (15 min, dan 2 h, dan 20 min)"
+    },
+    {
+     "id": "g5c5-08",
+     "q": "Change 3 h 25 min to minutes.",
+     "a": "3 × 60 + 25 = 205 minutes",
+     "qAf": "Skakel 3 h 25 min na minute om.",
+     "aAf": "3 × 60 + 25 = 205 minute"
+    },
+    {
+     "id": "g5c5-09",
+     "q": "A stopwatch shows 2:35. How many seconds is that?",
+     "a": "2 × 60 + 35 = 155 seconds",
+     "qAf": "’n Stophorlosie wys 2:35. Hoeveel sekondes is dit?",
+     "aAf": "2 × 60 + 35 = 155 sekondes"
+    },
+    {
+     "id": "g5c5-10",
+     "q": "1 March is a Monday. Which other dates in March are Mondays?",
+     "a": "8, 15, 22 and 29 March",
+     "qAf": "1 Maart is ’n Maandag. Watter ander datums in Maart is Maandae?",
+     "aAf": "8, 15, 22 en 29 Maart"
+    },
+    {
+     "id": "g5c5-11",
+     "q": "How does a sundial show the time?",
+     "a": "The shadow of a stick moves as the sun crosses the sky.",
+     "qAf": "Hoe wys ’n sonwyser die tyd?",
+     "aAf": "Die skaduwee van ’n stok beweeg soos die son oor die lug gaan."
+    }
+   ]
+  },
+  {
+   "lesson": "ch6",
+   "title": {
+    "en": "2-D Shapes and Angles",
+    "af": "2D-vorms en Hoeke"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c6-01",
+     "q": "What do we call the corners of a shape?",
+     "a": "Vertices",
+     "qAf": "Wat noem ons die hoeke van ’n vorm?",
+     "aAf": "Hoekpunte"
+    },
+    {
+     "id": "g5c6-02",
+     "q": "What is a shape with 5 sides called? With 6? With 7?",
+     "a": "Pentagon, hexagon, heptagon.",
+     "qAf": "Wat word ’n vorm met 5 sye genoem? Met 6? Met 7?",
+     "aAf": "Vyfhoek, seshoek, sewehoek."
+    },
+    {
+     "id": "g5c6-03",
+     "q": "Must all the sides of a heptagon be the same length?",
+     "a": "No. It only needs 7 straight sides.",
+     "qAf": "Moet al die sye van ’n sewehoek ewe lank wees?",
+     "aAf": "Nee. Dit moet net 7 reguit sye hê."
+    },
+    {
+     "id": "g5c6-04",
+     "q": "What is a quadrilateral?",
+     "a": "Any closed shape with 4 straight sides.",
+     "qAf": "Wat is ’n vierhoek?",
+     "aAf": "Enige geslote vorm met 4 reguit sye."
+    },
+    {
+     "id": "g5c6-05",
+     "q": "What is the same about a square and a rectangle, and what is different?",
+     "a": "Both have 4 right angles. In a square all 4 sides are equal; in a rectangle opposite sides are equal.",
+     "qAf": "Wat is dieselfde aan ’n vierkant en ’n reghoek, en wat verskil?",
+     "aAf": "Albei het 4 regte hoeke. By ’n vierkant is al 4 sye ewe lank; by ’n reghoek is oorstaande sye ewe lank."
+    },
+    {
+     "id": "g5c6-06",
+     "q": "What is a right angle?",
+     "a": "A quarter turn, like the corner of a page.",
+     "qAf": "Wat is ’n regte hoek?",
+     "aAf": "’n Kwartdraai, soos die hoek van ’n bladsy."
+    },
+    {
+     "id": "g5c6-07",
+     "q": "With which three groups do we describe angles in Grade 5?",
+     "a": "Smaller than a right angle, a right angle, bigger than a right angle.",
+     "qAf": "In watter drie groepe deel ons hoeke in Graad 5 in?",
+     "aAf": "Kleiner as ’n regte hoek, ’n regte hoek, groter as ’n regte hoek."
+    },
+    {
+     "id": "g5c6-08",
+     "q": "How can you make a right-angle tester from paper?",
+     "a": "Fold the paper in half and then in half again. The folded corner is a right angle.",
+     "qAf": "Hoe maak jy ’n toetser vir regte hoeke van papier?",
+     "aAf": "Vou die papier middeldeur en dan weer middeldeur. Die gevoude hoek is ’n regte hoek."
+    },
+    {
+     "id": "g5c6-09",
+     "q": "What kind of angle do the hands of a clock make at 3 o’clock?",
+     "a": "A right angle",
+     "qAf": "Watter soort hoek maak die wysers van ’n horlosie om 3-uur?",
+     "aAf": "’n Regte hoek"
+    },
+    {
+     "id": "g5c6-10",
+     "q": "Is a circle a shape with straight sides?",
+     "a": "No. It has one curved side and no corners.",
+     "qAf": "Is ’n sirkel ’n vorm met reguit sye?",
+     "aAf": "Nee. Dit het een geboë sy en geen hoeke nie."
+    }
+   ]
+  },
+  {
+   "lesson": "ch7",
+   "title": {
+    "en": "Length, Mass, Capacity and Temperature",
+    "af": "Lengte, Massa, Inhoudsmaat en Temperatuur"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c7-01",
+     "q": "Complete: 1 cm = … mm, 1 m = … cm, 1 km = … m",
+     "a": "10 mm, 100 cm, 1 000 m",
+     "qAf": "Voltooi: 1 cm = … mm, 1 m = … cm, 1 km = … m",
+     "aAf": "10 mm, 100 cm, 1 000 m"
+    },
+    {
+     "id": "g5c7-02",
+     "q": "1 kg = ? g",
+     "a": "1 000 g",
+     "qAf": "1 kg = ? g",
+     "aAf": "1 000 g"
+    },
+    {
+     "id": "g5c7-03",
+     "q": "1 ℓ = ? ml",
+     "a": "1 000 ml",
+     "qAf": "1 ℓ = ? ml",
+     "aAf": "1 000 ml"
+    },
+    {
+     "id": "g5c7-04",
+     "q": "Write 526 cm in metres and centimetres.",
+     "a": "5 m 26 cm",
+     "qAf": "Skryf 526 cm in meter en sentimeter.",
+     "aAf": "5 m 26 cm"
+    },
+    {
+     "id": "g5c7-05",
+     "q": "Write 4 ½ km in metres.",
+     "a": "4 500 m",
+     "qAf": "Skryf 4 ½ km in meter.",
+     "aAf": "4 500 m"
+    },
+    {
+     "id": "g5c7-06",
+     "q": "Write 2 ¾ kg in grams.",
+     "a": "2 750 g",
+     "qAf": "Skryf 2 ¾ kg in gram.",
+     "aAf": "2 750 g"
+    },
+    {
+     "id": "g5c7-07",
+     "q": "A bottle is marked 1,5 ℓ. How many millilitres is that?",
+     "a": "1 500 ml (1 ½ ℓ)",
+     "qAf": "’n Bottel is 1,5 ℓ gemerk. Hoeveel milliliter is dit?",
+     "aAf": "1 500 ml (1 ½ ℓ)"
+    },
+    {
+     "id": "g5c7-08",
+     "q": "What is capacity?",
+     "a": "How much a container can hold.",
+     "qAf": "Wat is inhoudsmaat?",
+     "aAf": "Hoeveel ’n houer kan hou."
+    },
+    {
+     "id": "g5c7-09",
+     "q": "Which instrument would you use to measure a rugby field?",
+     "a": "A trundle wheel",
+     "qAf": "Watter instrument sal jy gebruik om ’n rugbyveld te meet?",
+     "aAf": "’n Meetwiel"
+    },
+    {
+     "id": "g5c7-10",
+     "q": "At what temperatures does pure water freeze and boil?",
+     "a": "It freezes at 0 °C and boils at 100 °C.",
+     "qAf": "By watter temperature vries en kook suiwer water?",
+     "aAf": "Dit vries by 0 °C en kook by 100 °C."
+    },
+    {
+     "id": "g5c7-11",
+     "q": "What is the body temperature of a healthy person?",
+     "a": "About 37 °C",
+     "qAf": "Wat is die liggaamstemperatuur van ’n gesonde mens?",
+     "aAf": "Omtrent 37 °C"
+    }
+   ]
+  },
+  {
+   "lesson": "ch8",
+   "title": {
+    "en": "Common Fractions",
+    "af": "Gewone Breuke"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c8-01",
+     "q": "What does the denominator of a fraction tell you?",
+     "a": "How many equal parts the whole is cut into.",
+     "qAf": "Wat sê die noemer van ’n breuk vir jou?",
+     "aAf": "In hoeveel gelyke dele die heel verdeel is."
+    },
+    {
+     "id": "g5c8-02",
+     "q": "What does the numerator of a fraction tell you?",
+     "a": "How many of the parts we count.",
+     "qAf": "Wat sê die teller van ’n breuk vir jou?",
+     "aAf": "Hoeveel van die dele ons tel."
+    },
+    {
+     "id": "g5c8-03",
+     "q": "Which is bigger: 1/9 or 1/12?",
+     "a": "1/9: the more parts a whole has, the smaller each part is.",
+     "qAf": "Watter een is groter: 1/9 of 1/12?",
+     "aAf": "1/9: hoe meer dele ’n heel het, hoe kleiner is elke deel."
+    },
+    {
+     "id": "g5c8-04",
+     "q": "What is a mixed number?",
+     "a": "A whole number and a fraction, like 1 ¼.",
+     "qAf": "Wat is ’n gemengde getal?",
+     "aAf": "’n Heelgetal en ’n breuk, soos 1 ¼."
+    },
+    {
+     "id": "g5c8-05",
+     "q": "Write 7/5 as a mixed number.",
+     "a": "1 2/5",
+     "qAf": "Skryf 7/5 as ’n gemengde getal.",
+     "aAf": "1 2/5"
+    },
+    {
+     "id": "g5c8-06",
+     "q": "What are equivalent fractions?",
+     "a": "Fractions that name the same amount, like 1/2 = 2/4 = 4/8.",
+     "qAf": "Wat is gelykwaardige breuke?",
+     "aAf": "Breuke wat dieselfde hoeveelheid benoem, soos 1/2 = 2/4 = 4/8."
+    },
+    {
+     "id": "g5c8-07",
+     "q": "Which is bigger: 3/4 or 5/8?",
+     "a": "3/4, because 3/4 = 6/8.",
+     "qAf": "Watter een is groter: 3/4 of 5/8?",
+     "aAf": "3/4, want 3/4 = 6/8."
+    },
+    {
+     "id": "g5c8-08",
+     "q": "2/3 = ?/12",
+     "a": "8/12",
+     "qAf": "2/3 = ?/12",
+     "aAf": "8/12"
+    },
+    {
+     "id": "g5c8-09",
+     "q": "How do you find 3/4 of 24?",
+     "a": "24 ÷ 4 = 6, then 3 × 6 = 18.",
+     "qAf": "Hoe bereken jy 3/4 van 24?",
+     "aAf": "24 ÷ 4 = 6, dan 3 × 6 = 18."
+    },
+    {
+     "id": "g5c8-10",
+     "q": "4 friends share 3 pizzas equally. How much does each get?",
+     "a": "3/4 of a pizza (3 ÷ 4)",
+     "qAf": "4 vriende deel 3 pizza’s gelykop. Hoeveel kry elkeen?",
+     "aAf": "3/4 van ’n pizza (3 ÷ 4)"
+    }
+   ]
+  },
+  {
+   "lesson": "ch9",
+   "title": {
+    "en": "Adding and Subtracting Fractions",
+    "af": "Breuke Optel en Aftrek"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c9-01",
+     "q": "How do you add fractions with the same denominator?",
+     "a": "Add the numerators and keep the denominator.",
+     "qAf": "Hoe tel jy breuke met dieselfde noemer op?",
+     "aAf": "Tel die tellers op en hou die noemer."
+    },
+    {
+     "id": "g5c9-02",
+     "q": "3/8 + 4/8 = ?",
+     "a": "7/8",
+     "qAf": "3/8 + 4/8 = ?",
+     "aAf": "7/8"
+    },
+    {
+     "id": "g5c9-03",
+     "q": "2/5 + 4/5 = ?",
+     "a": "6/5 = 1 1/5",
+     "qAf": "2/5 + 4/5 = ?",
+     "aAf": "6/5 = 1 1/5"
+    },
+    {
+     "id": "g5c9-04",
+     "q": "9/10 − 4/10 = ?",
+     "a": "5/10, which is one half.",
+     "qAf": "9/10 − 4/10 = ?",
+     "aAf": "5/10, wat ’n helfte is."
+    },
+    {
+     "id": "g5c9-05",
+     "q": "1 − 3/8 = ?",
+     "a": "5/8 (think of 1 as 8/8)",
+     "qAf": "1 − 3/8 = ?",
+     "aAf": "5/8 (dink aan 1 as 8/8)"
+    },
+    {
+     "id": "g5c9-06",
+     "q": "Why does the denominator stay the same when you add eighths?",
+     "a": "The parts are still eighths; you only count more of them.",
+     "qAf": "Hoekom bly die noemer dieselfde as jy agstes optel?",
+     "aAf": "Die dele is steeds agstes; jy tel net meer van hulle."
+    },
+    {
+     "id": "g5c9-07",
+     "q": "How do you add mixed numbers?",
+     "a": "Add the whole numbers, then the fractions. If the fractions make a whole or more, change that part into a whole.",
+     "qAf": "Hoe tel jy gemengde getalle op?",
+     "aAf": "Tel die heelgetalle op, en dan die breuke. As die breuke ’n heel of meer maak, verander daardie deel in ’n heel."
+    },
+    {
+     "id": "g5c9-08",
+     "q": "2 3/5 + 3 4/5 = ?",
+     "a": "5 7/5 = 6 2/5",
+     "qAf": "2 3/5 + 3 4/5 = ?",
+     "aAf": "5 7/5 = 6 2/5"
+    },
+    {
+     "id": "g5c9-09",
+     "q": "In 6 3/5 − 2 4/5 there are not enough fifths. What do you do?",
+     "a": "Break one whole into 5/5. Then there are 8 fifths, and the answer is 3 4/5.",
+     "qAf": "In 6 3/5 − 2 4/5 is daar nie genoeg vyfdes nie. Wat doen jy?",
+     "aAf": "Breek een heel in 5/5. Dan is daar 8 vyfdes, en die antwoord is 3 4/5."
+    },
+    {
+     "id": "g5c9-10",
+     "q": "5 − 1 3/8 = ?",
+     "a": "3 5/8 (write 5 as 4 8/8)",
+     "qAf": "5 − 1 3/8 = ?",
+     "aAf": "3 5/8 (skryf 5 as 4 8/8)"
+    }
+   ]
+  },
+  {
+   "lesson": "ch10",
+   "title": {
+    "en": "Long Multiplication and Division",
+    "af": "Lang Vermenigvuldiging en Deling"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c10-01",
+     "q": "How do you split 547 × 45 to work it out?",
+     "a": "547 × 40 + 547 × 5",
+     "qAf": "Hoe breek jy 547 × 45 op om dit uit te werk?",
+     "aAf": "547 × 40 + 547 × 5"
+    },
+    {
+     "id": "g5c10-02",
+     "q": "418 × 36 = ?",
+     "a": "418 × 6 + 418 × 30 = 2 508 + 12 540 = 15 048",
+     "qAf": "418 × 36 = ?",
+     "aAf": "418 × 6 + 418 × 30 = 2 508 + 12 540 = 15 048"
+    },
+    {
+     "id": "g5c10-03",
+     "q": "Estimate 547 × 45.",
+     "a": "500 × 50 = 25 000",
+     "qAf": "Skat 547 × 45.",
+     "aAf": "500 × 50 = 25 000"
+    },
+    {
+     "id": "g5c10-04",
+     "q": "Calculate 399 × 21 in a clever way.",
+     "a": "400 × 21 = 8 400, then 8 400 − 21 = 8 379.",
+     "qAf": "Bereken 399 × 21 op ’n slim manier.",
+     "aAf": "400 × 21 = 8 400, dan 8 400 − 21 = 8 379."
+    },
+    {
+     "id": "g5c10-05",
+     "q": "Calculate 25 × 36 by doubling and halving.",
+     "a": "50 × 18 = 100 × 9 = 900",
+     "qAf": "Bereken 25 × 36 deur te verdubbel en te halveer.",
+     "aAf": "50 × 18 = 100 × 9 = 900"
+    },
+    {
+     "id": "g5c10-06",
+     "q": "What is a clue board?",
+     "a": "A list of easy multiples of the number you divide by, such as 2 ×, 5 ×, 10 × and 20 ×.",
+     "qAf": "Wat is ’n leidraadbord?",
+     "aAf": "’n Lys maklike veelvoude van die getal waardeur jy deel, soos 2 ×, 5 ×, 10 × en 20 ×."
+    },
+    {
+     "id": "g5c10-07",
+     "q": "442 ÷ 17 = ?",
+     "a": "26 (20 × 17 = 340 and 6 × 17 = 102)",
+     "qAf": "442 ÷ 17 = ?",
+     "aAf": "26 (20 × 17 = 340 en 6 × 17 = 102)"
+    },
+    {
+     "id": "g5c10-08",
+     "q": "312 learners travel in buses of 45. How many buses are needed?",
+     "a": "7: 312 ÷ 45 = 6 remainder 42, and the 42 also need a bus.",
+     "qAf": "312 leerders ry in busse van 45. Hoeveel busse is nodig?",
+     "aAf": "7: 312 ÷ 45 = 6 res 42, en die 42 het ook ’n bus nodig."
+    },
+    {
+     "id": "g5c10-09",
+     "q": "500 eggs are packed in boxes of 12. How many boxes are full?",
+     "a": "41: 500 ÷ 12 = 41 remainder 8.",
+     "qAf": "500 eiers word in houers van 12 gepak. Hoeveel houers is vol?",
+     "aAf": "41: 500 ÷ 12 = 41 res 8."
+    },
+    {
+     "id": "g5c10-10",
+     "q": "How do you check that 588 ÷ 14 = 42?",
+     "a": "Multiply: 42 × 14 = 588.",
+     "qAf": "Hoe kontroleer jy dat 588 ÷ 14 = 42?",
+     "aAf": "Vermenigvuldig: 42 × 14 = 588."
+    }
+   ]
+  },
+  {
+   "lesson": "ch11",
+   "title": {
+    "en": "Financial Mathematics",
+    "af": "Finansiële Wiskunde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c11-01",
+     "q": "R1 = ? cents",
+     "a": "100c",
+     "qAf": "R1 = ? sent",
+     "aAf": "100c"
+    },
+    {
+     "id": "g5c11-02",
+     "q": "Write R12,50 in cents.",
+     "a": "1 250c",
+     "qAf": "Skryf R12,50 in sent.",
+     "aAf": "1 250c"
+    },
+    {
+     "id": "g5c11-03",
+     "q": "Write 1 205c in rand.",
+     "a": "R12,05",
+     "qAf": "Skryf 1 205c in rand.",
+     "aAf": "R12,05"
+    },
+    {
+     "id": "g5c11-04",
+     "q": "When do you make a profit?",
+     "a": "When you sell for more than the cost price.",
+     "qAf": "Wanneer maak jy ’n wins?",
+     "aAf": "As jy vir meer as die kosprys verkoop."
+    },
+    {
+     "id": "g5c11-05",
+     "q": "When do you make a loss?",
+     "a": "When you sell for less than the cost price.",
+     "qAf": "Wanneer ly jy ’n verlies?",
+     "aAf": "As jy vir minder as die kosprys verkoop."
+    },
+    {
+     "id": "g5c11-06",
+     "q": "12 apples cost R36. They are sold for R5 each. What is the profit?",
+     "a": "12 × R5 = R60; R60 − R36 = R24",
+     "qAf": "12 appels kos R36. Hulle word vir R5 elk verkoop. Wat is die wins?",
+     "aAf": "12 × R5 = R60; R60 − R36 = R24"
+    },
+    {
+     "id": "g5c11-07",
+     "q": "What is a budget?",
+     "a": "A plan for your money: income, expenses and saving.",
+     "qAf": "Wat is ’n begroting?",
+     "aAf": "’n Plan vir jou geld: inkomste, uitgawes en spaar."
+    },
+    {
+     "id": "g5c11-08",
+     "q": "How do you work out how much money is left over in a budget?",
+     "a": "Income − expenses",
+     "qAf": "Hoe bereken jy hoeveel geld in ’n begroting oorbly?",
+     "aAf": "Inkomste − uitgawes"
+    },
+    {
+     "id": "g5c11-09",
+     "q": "Which is the better buy: 4 for R24 or 6 for R30?",
+     "a": "6 for R30: R5 each instead of R6 each.",
+     "qAf": "Wat is die beter koop: 4 vir R24 of 6 vir R30?",
+     "aAf": "6 vir R30: R5 elk in plaas van R6 elk."
+    },
+    {
+     "id": "g5c11-10",
+     "q": "A shirt of R180 has a discount of R45. What do you pay?",
+     "a": "R180 − R45 = R135",
+     "qAf": "’n Hemp van R180 het R45 afslag. Wat betaal jy?",
+     "aAf": "R180 − R45 = R135"
+    }
+   ]
+  },
+  {
+   "lesson": "ch12",
+   "title": {
+    "en": "3-D Objects and Views",
+    "af": "3D-voorwerpe en Aansigte"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c12-01",
+     "q": "Which 3-D objects have only flat surfaces?",
+     "a": "Prisms, cubes and pyramids.",
+     "qAf": "Watter 3D-voorwerpe het net plat oppervlakke?",
+     "aAf": "Prismas, kubusse en piramides."
+    },
+    {
+     "id": "g5c12-02",
+     "q": "Which 3-D objects have flat and curved surfaces?",
+     "a": "Cylinders and cones.",
+     "qAf": "Watter 3D-voorwerpe het plat en geboë oppervlakke?",
+     "aAf": "Silinders en keëls."
+    },
+    {
+     "id": "g5c12-03",
+     "q": "Which 3-D object has only a curved surface?",
+     "a": "A sphere",
+     "qAf": "Watter 3D-voorwerp het net ’n geboë oppervlak?",
+     "aAf": "’n Sfeer"
+    },
+    {
+     "id": "g5c12-04",
+     "q": "What is a face of a 3-D object?",
+     "a": "One of its flat surfaces.",
+     "qAf": "Wat is ’n vlak van ’n 3D-voorwerp?",
+     "aAf": "Een van sy plat oppervlakke."
+    },
+    {
+     "id": "g5c12-05",
+     "q": "What is the difference between a cube and a rectangular prism?",
+     "a": "Both have 6 faces. All 6 faces of a cube are squares.",
+     "qAf": "Wat is die verskil tussen ’n kubus en ’n reghoekige prisma?",
+     "aAf": "Albei het 6 vlakke. Al 6 vlakke van ’n kubus is vierkante."
+    },
+    {
+     "id": "g5c12-06",
+     "q": "How many faces does a square-based pyramid have, and what shapes are they?",
+     "a": "5: 1 square and 4 triangles",
+     "qAf": "Hoeveel vlakke het ’n vierkantige piramide, en watter vorms is hulle?",
+     "aAf": "5: 1 vierkant en 4 driehoeke"
+    },
+    {
+     "id": "g5c12-07",
+     "q": "How many faces does a triangular prism have, and what shapes are they?",
+     "a": "5: 2 triangles and 3 rectangles",
+     "qAf": "Hoeveel vlakke het ’n driehoekige prisma, en watter vorms is hulle?",
+     "aAf": "5: 2 driehoeke en 3 reghoeke"
+    },
+    {
+     "id": "g5c12-08",
+     "q": "What is a net?",
+     "a": "The flat shape you get when you cut a box open and lay it flat.",
+     "qAf": "Wat is ’n net?",
+     "aAf": "Die plat vorm wat jy kry as jy ’n doos oopsny en plat neerlê."
+    },
+    {
+     "id": "g5c12-09",
+     "q": "Does a 2 × 3 block of 6 squares fold into a cube?",
+     "a": "No. Squares overlap and one face is missing.",
+     "qAf": "Vou ’n 2 × 3-blok van 6 vierkante in ’n kubus?",
+     "aAf": "Nee. Vierkante oorvleuel en een vlak ontbreek."
+    },
+    {
+     "id": "g5c12-10",
+     "q": "What does a standing cylinder look like from the front and from the top?",
+     "a": "A rectangle from the front and a circle from the top.",
+     "qAf": "Hoe lyk ’n regop silinder van voor en van bo?",
+     "aAf": "’n Reghoek van voor en ’n sirkel van bo."
+    }
+   ]
+  },
+  {
+   "lesson": "ch13",
+   "title": {
+    "en": "Symmetry, Transformations and Position",
+    "af": "Simmetrie, Transformasies en Posisie"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c13-01",
+     "q": "What is a line of symmetry?",
+     "a": "A line that cuts a shape into two halves that are mirror images.",
+     "qAf": "Wat is ’n simmetrielyn?",
+     "aAf": "’n Lyn wat ’n vorm in twee helftes sny wat spieëlbeelde is."
+    },
+    {
+     "id": "g5c13-02",
+     "q": "How many lines of symmetry does a square have?",
+     "a": "4",
+     "qAf": "Hoeveel simmetrielyne het ’n vierkant?",
+     "aAf": "4"
+    },
+    {
+     "id": "g5c13-03",
+     "q": "How many lines of symmetry does a rectangle that is not a square have?",
+     "a": "2 (its diagonals do not count)",
+     "qAf": "Hoeveel simmetrielyne het ’n reghoek wat nie ’n vierkant is nie?",
+     "aAf": "2 (sy hoeklyne tel nie)"
+    },
+    {
+     "id": "g5c13-04",
+     "q": "What is a translation?",
+     "a": "A slide: every point moves the same distance in the same direction.",
+     "qAf": "Wat is ’n translasie?",
+     "aAf": "’n Skuif: elke punt beweeg ewe ver in dieselfde rigting."
+    },
+    {
+     "id": "g5c13-05",
+     "q": "What is a reflection?",
+     "a": "A flip over a mirror line.",
+     "qAf": "Wat is ’n refleksie?",
+     "aAf": "’n Vorm word oor ’n spieëllyn omgekeer en word sy spieëlbeeld."
+    },
+    {
+     "id": "g5c13-06",
+     "q": "What is a rotation?",
+     "a": "A turn about a point.",
+     "qAf": "Wat is ’n rotasie?",
+     "aAf": "’n Draai om ’n punt."
+    },
+    {
+     "id": "g5c13-07",
+     "q": "What stays the same when you slide, flip or turn a shape?",
+     "a": "Its size and its shape.",
+     "qAf": "Wat bly dieselfde as jy ’n vorm skuif, spieël of draai?",
+     "aAf": "Sy grootte en sy vorm."
+    },
+    {
+     "id": "g5c13-08",
+     "q": "What is a tessellation?",
+     "a": "Copies of shapes that cover a surface with no gaps and no overlaps.",
+     "qAf": "Wat is ’n teëlpatroon?",
+     "aAf": "Kopieë van vorms wat ’n oppervlak bedek sonder gapings en sonder oorvleueling."
+    },
+    {
+     "id": "g5c13-09",
+     "q": "Do circles tessellate on their own?",
+     "a": "No. There are gaps between them.",
+     "qAf": "Vorm sirkels op hul eie ’n teëlpatroon?",
+     "aAf": "Nee. Daar is gapings tussen hulle."
+    },
+    {
+     "id": "g5c13-10",
+     "q": "How do you find D4 on a map with a grid?",
+     "a": "Go along to column D, then up to row 4.",
+     "qAf": "Hoe vind jy D4 op ’n kaart met ’n rooster?",
+     "aAf": "Gaan langs na kolom D, en dan op na ry 4."
+    },
+    {
+     "id": "g5c13-11",
+     "q": "You are in B2 on a map. You go 3 squares east and 2 north. Where are you?",
+     "a": "E4",
+     "qAf": "Jy is in B2 op ’n kaart. Jy gaan 3 blokkies oos en 2 noord. Waar is jy?",
+     "aAf": "E4"
+    }
+   ]
+  },
+  {
+   "lesson": "ch14",
+   "title": {
+    "en": "Numeric and Geometric Patterns",
+    "af": "Getal- en Meetkundige Patrone"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c14-01",
+     "q": "What is a constant difference in a number sequence?",
+     "a": "The same number is added or subtracted each time.",
+     "qAf": "Wat is ’n konstante verskil in ’n getalry?",
+     "aAf": "Dieselfde getal word elke keer bygetel of afgetrek."
+    },
+    {
+     "id": "g5c14-02",
+     "q": "What is a constant ratio in a number sequence?",
+     "a": "Each number is multiplied or divided by the same number.",
+     "qAf": "Wat is ’n konstante verhouding in ’n getalry?",
+     "aAf": "Elke getal word met dieselfde getal vermenigvuldig of gedeel."
+    },
+    {
+     "id": "g5c14-03",
+     "q": "What is the rule for 7; 15; 23; 31?",
+     "a": "Add 8",
+     "qAf": "Wat is die reël vir 7; 15; 23; 31?",
+     "aAf": "Tel 8 by"
+    },
+    {
+     "id": "g5c14-04",
+     "q": "What is the rule for 4; 12; 36; 108?",
+     "a": "Multiply by 3",
+     "qAf": "Wat is die reël vir 4; 12; 36; 108?",
+     "aAf": "Vermenigvuldig met 3"
+    },
+    {
+     "id": "g5c14-05",
+     "q": "A pattern starts at 8 and adds 15 each time. What is the 10th number?",
+     "a": "143: 8 plus nine jumps of 15 (135).",
+     "qAf": "’n Patroon begin by 8 en tel elke keer 15 by. Wat is die 10de getal?",
+     "aAf": "143: 8 plus nege spronge van 15 (135)."
+    },
+    {
+     "id": "g5c14-06",
+     "q": "Rule: × 4, then + 1. The input is 5. What is the output?",
+     "a": "21",
+     "qAf": "Reël: × 4, dan + 1. Die invoer is 5. Wat is die uitvoer?",
+     "aAf": "21"
+    },
+    {
+     "id": "g5c14-07",
+     "q": "Rule: × 4, then + 1. The output is 45. What was the input?",
+     "a": "11: work backwards, 45 − 1 = 44 and 44 ÷ 4 = 11.",
+     "qAf": "Reël: × 4, dan + 1. Die uitvoer is 45. Wat was die invoer?",
+     "aAf": "11: werk terugwaarts, 45 − 1 = 44 en 44 ÷ 4 = 11."
+    },
+    {
+     "id": "g5c14-08",
+     "q": "Inputs 1, 2, 3, 4 give outputs 5, 8, 11, 14. What is the rule?",
+     "a": "× 3, then + 2",
+     "qAf": "Invoere 1, 2, 3, 4 gee uitvoere 5, 8, 11, 14. Wat is die reël?",
+     "aAf": "× 3, dan + 2"
+    },
+    {
+     "id": "g5c14-09",
+     "q": "A row of matchstick squares starts with 4 sticks and adds 3 each time. How many sticks are in stage 10?",
+     "a": "10 × 3 + 1 = 31",
+     "qAf": "’n Ry vuurhoutjievierkante begin met 4 vuurhoutjies en kry elke keer 3 by. Hoeveel is daar in stadium 10?",
+     "aAf": "10 × 3 + 1 = 31"
+    },
+    {
+     "id": "g5c14-10",
+     "q": "Name three ways to write the same rule.",
+     "a": "In words, as a flow diagram and as a number sentence.",
+     "qAf": "Noem drie maniere om dieselfde reël te skryf.",
+     "aAf": "In woorde, as ’n vloeidiagram en as ’n getallesin."
+    }
+   ]
+  },
+  {
+   "lesson": "ch15",
+   "title": {
+    "en": "Perimeter, Area and Volume",
+    "af": "Omtrek, Oppervlakte en Volume"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c15-01",
+     "q": "What is perimeter?",
+     "a": "The total distance around the edge of a shape.",
+     "qAf": "Wat is omtrek?",
+     "aAf": "Die totale afstand om die rand van ’n vorm."
+    },
+    {
+     "id": "g5c15-02",
+     "q": "What is area?",
+     "a": "The amount of flat surface a shape covers.",
+     "qAf": "Wat is oppervlakte?",
+     "aAf": "Die hoeveelheid plat oppervlak wat ’n vorm bedek."
+    },
+    {
+     "id": "g5c15-03",
+     "q": "What is volume?",
+     "a": "The amount of space an object takes up.",
+     "qAf": "Wat is volume?",
+     "aAf": "Die hoeveelheid ruimte wat ’n voorwerp inneem."
+    },
+    {
+     "id": "g5c15-04",
+     "q": "What is the perimeter of a rectangle of 9 cm by 4 cm?",
+     "a": "9 + 4 + 9 + 4 = 26 cm",
+     "qAf": "Wat is die omtrek van ’n reghoek van 9 cm by 4 cm?",
+     "aAf": "9 + 4 + 9 + 4 = 26 cm"
+    },
+    {
+     "id": "g5c15-05",
+     "q": "What must you do before you add sides in different units?",
+     "a": "Write all the lengths in the same unit.",
+     "qAf": "Wat moet jy doen voordat jy sye in verskillende eenhede optel?",
+     "aAf": "Skryf al die lengtes in dieselfde eenheid."
+    },
+    {
+     "id": "g5c15-06",
+     "q": "A shape covers 7 whole squares and 2 half squares. What is its area?",
+     "a": "8 squares",
+     "qAf": "’n Vorm bedek 7 hele blokkies en 2 halwe blokkies. Wat is sy oppervlakte?",
+     "aAf": "8 blokkies"
+    },
+    {
+     "id": "g5c15-07",
+     "q": "A rectangle is 6 squares long and 4 squares wide. What is its area?",
+     "a": "4 rows of 6 = 24 squares",
+     "qAf": "’n Reghoek is 6 blokkies lank en 4 blokkies breed. Wat is sy oppervlakte?",
+     "aAf": "4 rye van 6 = 24 blokkies"
+    },
+    {
+     "id": "g5c15-08",
+     "q": "A box is packed with 3 layers of 12 cubes. What is the volume?",
+     "a": "36 cubes",
+     "qAf": "’n Doos is met 3 lae van 12 blokkies gepak. Wat is die volume?",
+     "aAf": "36 blokkies"
+    },
+    {
+     "id": "g5c15-09",
+     "q": "What is the difference between capacity and volume?",
+     "a": "Capacity is what a container can hold; volume is the space taken up.",
+     "qAf": "Wat is die verskil tussen inhoudsmaat en volume?",
+     "aAf": "Inhoudsmaat is wat ’n houer kan hou; volume is die ruimte wat ingeneem word."
+    },
+    {
+     "id": "g5c15-10",
+     "q": "Perimeter or area: wood for a picture frame, and tiles for a wall?",
+     "a": "Frame: perimeter. Tiles: area.",
+     "qAf": "Omtrek of oppervlakte: hout vir ’n prentraam, en teëls vir ’n muur?",
+     "aAf": "Raam: omtrek. Teëls: oppervlakte."
+    }
+   ]
+  },
+  {
+   "lesson": "ch16",
+   "title": {
+    "en": "Data Handling and Probability",
+    "af": "Datahantering en Waarskynlikheid"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g5c16-01",
+     "q": "What is the mode of a set of data?",
+     "a": "The value that appears most often.",
+     "qAf": "Wat is die modus van ’n stel data?",
+     "aAf": "Die waarde wat die meeste voorkom."
+    },
+    {
+     "id": "g5c16-02",
+     "q": "What is the mode of 4, 5, 5, 6, 5, 7, 4, 5?",
+     "a": "5",
+     "qAf": "Wat is die modus van 4, 5, 5, 6, 5, 7, 4, 5?",
+     "aAf": "5"
+    },
+    {
+     "id": "g5c16-03",
+     "q": "2 groups of five tally marks and 3 more show which number?",
+     "a": "13",
+     "qAf": "2 groepe van vyf telmerke en nog 3 wys watter getal?",
+     "aAf": "13"
+    },
+    {
+     "id": "g5c16-04",
+     "q": "What does the key of a pictograph tell you?",
+     "a": "How many items one picture stands for.",
+     "qAf": "Wat sê die sleutel van ’n piktogram vir jou?",
+     "aAf": "Vir hoeveel items een prentjie staan."
+    },
+    {
+     "id": "g5c16-05",
+     "q": "One picture stands for 10 apples. What does half a picture mean?",
+     "a": "5 apples",
+     "qAf": "Een prentjie staan vir 10 appels. Wat beteken ’n halwe prentjie?",
+     "aAf": "5 appels"
+    },
+    {
+     "id": "g5c16-06",
+     "q": "What does each slice of a pie chart show?",
+     "a": "What fraction of the whole group is in that category.",
+     "qAf": "Wat wys elke sny van ’n sirkelgrafiek?",
+     "aAf": "Watter breuk van die hele groep in daardie kategorie is."
+    },
+    {
+     "id": "g5c16-07",
+     "q": "40 learners are asked, and 1/4 take a taxi. How many is that?",
+     "a": "40 ÷ 4 = 10",
+     "qAf": "40 leerders word gevra, en 1/4 neem ’n taxi. Hoeveel is dit?",
+     "aAf": "40 ÷ 4 = 10"
+    },
+    {
+     "id": "g5c16-08",
+     "q": "What are the possible outcomes when you roll a die?",
+     "a": "1, 2, 3, 4, 5 or 6",
+     "qAf": "Wat is die moontlike uitkomste as jy ’n dobbelsteen gooi?",
+     "aAf": "1, 2, 3, 4, 5 of 6"
+    },
+    {
+     "id": "g5c16-09",
+     "q": "When are outcomes equally likely?",
+     "a": "When each one has the same chance, like the two sides of a coin.",
+     "qAf": "Wanneer is uitkomste ewe waarskynlik?",
+     "aAf": "As elkeen dieselfde kans het, soos die twee kante van ’n muntstuk."
+    },
+    {
+     "id": "g5c16-10",
+     "q": "You toss a coin 20 times. About how many heads do you expect?",
+     "a": "About 10, but it will not always be exactly 10.",
+     "qAf": "Jy gooi ’n muntstuk 20 keer. Omtrent hoeveel keer verwag jy kop?",
+     "aAf": "Omtrent 10, maar dit sal nie altyd presies 10 wees nie."
+    }
+   ]
+  }
+ ]
+}

@@ -17,8 +17,8 @@ This file lists only what is different for Grade 5.
   also put a no-break space inside "427 315"-style numbers (text only, never inside tags), so 6-digit numbers do not wrap.
 - Sims keep the `.g4-*` classes and `window.G4` helpers; give sim boxes ids `g5-sNNN`. Topic ids `N01…N0k`.
 - Shell: `math-magician/gr5/index.html` (copy of gr4 with `GRADE = 5`; help, results, explore and assignments all read `GRADE`).
-  It has **no** Memory Mirror flashcards link: add it back (see gr4 shell, `lesson-next-btn` to `/memory-mirror.html`) only
-  when Grade 5 decks exist. The 16-chapter `CHAPTER_MANIFEST` sits at about line 617.
+  The lesson page links to the chapter's Memory Mirror deck. The decks (16, EN + AF) come from `scripts/math-gr5/flashcards.js`:
+  if you change a chapter's facts or terms, change its cards there too and run `node scripts/math-gr5/flashcards.js`. The 16-chapter `CHAPTER_MANIFEST` sits at about line 617.
 - `scripts/build-math-topic-index.js` and `build-math-catalog.js` already include grade 5. The topic index assumes the chapter
   files are contiguous (ch1…chN), so build chapters in order.
 
