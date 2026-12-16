@@ -1,0 +1,377 @@
+{
+ "id": "gr6-ns-term2",
+ "rev": 1,
+ "title": "Grade 6 Natural Sciences & Technology: Term 2 Test",
+ "titleAf": "Graad 6 Natuurwetenskappe en Tegnologie: Kwartaal 2-toets",
+ "grade": 6,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "states": "Solids, liquids and gases",
+  "mixtures": "Mixtures",
+  "solutions": "Solutions",
+  "dissolving": "Dissolving",
+  "water": "Mixtures and water resources",
+  "purify": "Processes to purify water"
+ },
+ "topicsAf": {
+  "states": "Vaste stowwe, vloeistowwe en gasse",
+  "mixtures": "Mengsels",
+  "solutions": "Oplossings",
+  "dissolving": "Oplos",
+  "water": "Mengsels en waterbronne",
+  "purify": "Prosesse om water te suiwer"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "states",
+     "q": "In which of these are the particles far apart and moving fast in all directions?",
+     "qAf": "In watter een hiervan is die deeltjies ver uitmekaar en beweeg hulle vinnig in alle rigtings?",
+     "options": [
+      "Water vapour",
+      "Ice",
+      "Liquid water",
+      "A coin"
+     ],
+     "optionsAf": [
+      "Waterdamp",
+      "Ys",
+      "Vloeibare water",
+      "’n Muntstuk"
+     ],
+     "answer": 0,
+     "explain": "Water vapour is a gas. In solids and liquids the particles are packed closely together.",
+     "explainAf": "Waterdamp is ’n gas. In vaste stowwe en vloeistowwe is die deeltjies dig gepak."
+    },
+    {
+     "type": "mcq",
+     "topic": "states",
+     "skill": "application",
+     "q": "Sipho draws ice as nine small particles. How should he draw the same ice after it has melted?",
+     "qAf": "Sipho teken ys as nege klein deeltjies. Hoe moet hy dieselfde ys teken nadat dit gesmelt het?",
+     "options": [
+      "Nine particles of the same size, close together with no pattern",
+      "Nine bigger particles, far apart",
+      "Four particles in a neat pattern",
+      "Nine smaller particles, far apart"
+     ],
+     "optionsAf": [
+      "Nege deeltjies van dieselfde grootte, naby mekaar sonder ’n patroon",
+      "Nege groter deeltjies, ver uitmekaar",
+      "Vier deeltjies in ’n netjiese patroon",
+      "Nege kleiner deeltjies, ver uitmekaar"
+     ],
+     "answer": 0,
+     "explain": "The number and the size of the particles stay the same. Only the arrangement and movement change.",
+     "explainAf": "Die aantal en die grootte van die deeltjies bly dieselfde. Net die rangskikking en beweging verander."
+    },
+    {
+     "type": "mcq",
+     "topic": "mixtures",
+     "skill": "application",
+     "q": "Which method is best to separate flour from big stones?",
+     "qAf": "Watter metode is die beste om koekmeel van groot klippe te skei?",
+     "options": [
+      "Sieving",
+      "Evaporating",
+      "Dissolving",
+      "Freezing"
+     ],
+     "optionsAf": [
+      "Sif",
+      "Verdamp",
+      "Oplos",
+      "Vries"
+     ],
+     "answer": 0,
+     "explain": "The fine flour falls through the holes, and the stones stay behind.",
+     "explainAf": "Die fyn meel val deur die gaatjies, en die klippe bly agter."
+    },
+    {
+     "type": "mcq",
+     "topic": "solutions",
+     "q": "You stir sugar into water until you cannot see it. What is the sugar called?",
+     "qAf": "Jy roer suiker in water totdat jy dit nie meer kan sien nie. Wat word die suiker genoem?",
+     "options": [
+      "The solute",
+      "The solvent",
+      "The solution",
+      "The filter"
+     ],
+     "optionsAf": [
+      "Die opgeloste stof",
+      "Die oplosmiddel",
+      "Die oplossing",
+      "Die filter"
+     ],
+     "answer": 0,
+     "explain": "The solid that dissolves is the solute. The water is the solvent. Together they make the solution.",
+     "explainAf": "Die vaste stof wat oplos, is die opgeloste stof. Die water is die oplosmiddel. Saam vorm hulle die oplossing."
+    },
+    {
+     "type": "mcq",
+     "topic": "solutions",
+     "q": "How can you get the salt back from salt water?",
+     "qAf": "Hoe kan jy die sout uit soutwater terugkry?",
+     "options": [
+      "Let the water evaporate",
+      "Pour it through filter paper",
+      "Pour it through a sieve",
+      "Let it stand so that the salt settles"
+     ],
+     "optionsAf": [
+      "Laat die water verdamp",
+      "Gooi dit deur filtreerpapier",
+      "Gooi dit deur ’n sif",
+      "Laat dit staan sodat die sout afsak"
+     ],
+     "answer": 0,
+     "explain": "The dissolved salt goes through filter paper. When the water evaporates, salt crystals stay behind.",
+     "explainAf": "Die opgeloste sout gaan deur filtreerpapier. Wanneer die water verdamp, bly soutkristalle agter."
+    },
+    {
+     "type": "mcq",
+     "topic": "dissolving",
+     "skill": "application",
+     "q": "Aisha wants to find out if stirring makes salt dissolve faster. What must she change?",
+     "qAf": "Aisha wil uitvind of roer sout vinniger laat oplos. Wat moet sy verander?",
+     "options": [
+      "Only the stirring",
+      "The stirring and the temperature",
+      "The amount of salt and the stirring",
+      "The kind of salt and the amount of water"
+     ],
+     "optionsAf": [
+      "Net die roer",
+      "Die roer en die temperatuur",
+      "Die hoeveelheid sout en die roer",
+      "Die soort sout en die hoeveelheid water"
+     ],
+     "answer": 0,
+     "explain": "In a fair test you change only one thing and keep everything else the same.",
+     "explainAf": "In ’n regverdige toets verander jy net een ding en hou al die ander dinge dieselfde."
+    },
+    {
+     "type": "mcq",
+     "topic": "water",
+     "q": "How does a wetland help when it rains very hard?",
+     "qAf": "Hoe help ’n vleiland wanneer dit baie hard reën?",
+     "options": [
+      "It soaks up water, so there are fewer floods",
+      "It makes the river flow faster",
+      "It turns the water into salt water",
+      "It stops the rain"
+     ],
+     "optionsAf": [
+      "Dit suig water op, en daar is minder vloede",
+      "Dit laat die rivier vinniger vloei",
+      "Dit verander die water in soutwater",
+      "Dit laat die reën ophou"
+     ],
+     "answer": 0,
+     "explain": "A wetland works like a sponge. In the dry months it lets the water go slowly.",
+     "explainAf": "’n Vleiland werk soos ’n spons. In die droë maande laat dit die water stadig los."
+    },
+    {
+     "type": "mcq",
+     "topic": "purify",
+     "skill": "application",
+     "q": "River water has been filtered and looks clear. What must still be done before people may drink it?",
+     "qAf": "Rivierwater is gefiltreer en lyk helder. Wat moet nog gedoen word voordat mense dit mag drink?",
+     "options": [
+      "The germs must be killed",
+      "Salt must be added",
+      "It must be poured through a sieve",
+      "It must be cooled"
+     ],
+     "optionsAf": [
+      "Die kieme moet doodgemaak word",
+      "Sout moet bygevoeg word",
+      "Dit moet deur ’n sif gegooi word",
+      "Dit moet afgekoel word"
+     ],
+     "answer": 0,
+     "explain": "Germs are so small that they go through a filter. Boiling or chlorine kills them.",
+     "explainAf": "Kieme is so klein dat hulle deur ’n filter gaan. Kook of chloor maak hulle dood."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "states",
+     "q": "The particles in a solid do not move at all.",
+     "qAf": "Die deeltjies in ’n vaste stof beweeg glad nie.",
+     "answer": false,
+     "explain": "They vibrate in one place, even in a hard rock.",
+     "explainAf": "Hulle vibreer op een plek, selfs in ’n harde rots."
+    },
+    {
+     "type": "tf",
+     "topic": "mixtures",
+     "q": "The substances in a mixture change into something new.",
+     "qAf": "Die stowwe in ’n mengsel verander in iets nuuts.",
+     "answer": false,
+     "explain": "A peanut in a bowl of beans is still a peanut.",
+     "explainAf": "’n Grondboon in ’n bak droëbone is steeds ’n grondboon."
+    },
+    {
+     "type": "tf",
+     "topic": "solutions",
+     "q": "Sand is insoluble in water.",
+     "qAf": "Sand is onoplosbaar in water.",
+     "answer": true,
+     "explain": "Sand does not dissolve. It sinks to the bottom.",
+     "explainAf": "Sand los nie op nie. Dit sink na die bodem."
+    },
+    {
+     "type": "tf",
+     "topic": "dissolving",
+     "q": "Fine salt dissolves faster than the same amount of coarse salt.",
+     "qAf": "Fyn sout los vinniger op as dieselfde hoeveelheid growwe sout.",
+     "answer": true,
+     "explain": "Water can touch more of the outsides of small grains.",
+     "explainAf": "Water kan aan meer van die buitekante van klein korrels raak."
+    },
+    {
+     "type": "tf",
+     "topic": "water",
+     "q": "Water that looks clean is always safe to drink.",
+     "qAf": "Water wat skoon lyk, is altyd veilig om te drink.",
+     "answer": false,
+     "explain": "Germs and dissolved poisons are invisible.",
+     "explainAf": "Kieme en opgeloste gifstowwe is onsigbaar."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "mixtures",
+     "q": "Match each method to the way it works.",
+     "qAf": "Pas elke metode by hoe dit werk.",
+     "pairs": [
+      [
+       "Hand sorting",
+       "Pick out the pieces with your fingers"
+      ],
+      [
+       "Filtering",
+       "Fine pieces stay behind on paper with tiny holes"
+      ],
+      [
+       "Settling",
+       "The heavier solid sinks to the bottom"
+      ],
+      [
+       "Decanting",
+       "Pour the liquid off carefully"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Uitsoek met die hand",
+       "Haal die stukkies met jou vingers uit"
+      ],
+      [
+       "Filtreer",
+       "Fyn stukkies bly agter op papier met klein gaatjies"
+      ],
+      [
+       "Afsak",
+       "Die swaarder vaste stof sink na die bodem"
+      ],
+      [
+       "Dekanteer",
+       "Gooi die vloeistof versigtig af"
+      ]
+     ],
+     "explain": "We choose a method by looking at the difference between the substances.",
+     "explainAf": "Ons kies ’n metode deur na die verskil tussen die stowwe te kyk."
+    },
+    {
+     "type": "order",
+     "topic": "purify",
+     "q": "Put the steps that clean water on its way from the dam to your tap in order.",
+     "qAf": "Sit die stappe wat water op pad van die dam na jou kraan skoonmaak, in volgorde.",
+     "steps": [
+      "Screens stop branches and litter",
+      "Clumps of mud settle in big tanks",
+      "The water runs through a sand filter",
+      "Chlorine is added to kill germs"
+     ],
+     "stepsAf": [
+      "Roosters keer takke en rommel",
+      "Klonte modder sak in groot tenks af",
+      "Die water loop deur ’n sandfilter",
+      "Chloor word bygevoeg om kieme dood te maak"
+     ],
+     "explain": "The biggest things are taken out first, and the germs are killed last.",
+     "explainAf": "Die grootste dinge word eerste uitgehaal, en die kieme word laaste doodgemaak."
+    },
+    {
+     "type": "pairs",
+     "topic": "solutions",
+     "q": "Find the pairs: each word and its meaning.",
+     "qAf": "Vind die pare: elke woord en sy betekenis.",
+     "pairs": [
+      [
+       "Solvent",
+       "The liquid in which a solid dissolves"
+      ],
+      [
+       "Soluble",
+       "Dissolves in water"
+      ],
+      [
+       "Saturated",
+       "No more solute can dissolve"
+      ],
+      [
+       "Crystals",
+       "What stays behind when salt water evaporates"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Oplosmiddel",
+       "Die vloeistof waarin ’n vaste stof oplos"
+      ],
+      [
+       "Oplosbaar",
+       "Los in water op"
+      ],
+      [
+       "Versadig",
+       "Niks meer van die vaste stof kan oplos nie"
+      ],
+      [
+       "Kristalle",
+       "Wat agterbly wanneer soutwater verdamp"
+      ]
+     ],
+     "explain": "A solution is a mixture that looks the same all the way through.",
+     "explainAf": "’n Oplossing is ’n mengsel wat deur en deur dieselfde lyk."
+    }
+   ]
+  }
+ ]
+}

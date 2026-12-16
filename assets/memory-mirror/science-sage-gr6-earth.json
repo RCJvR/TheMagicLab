@@ -1,0 +1,227 @@
+{
+ "id": "science-sage-gr6-earth",
+ "decks": [
+  {
+   "lesson": "solar-system",
+   "title": {
+    "en": "The Solar System",
+    "af": "Die sonnestelsel"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns16-01",
+     "q": "What is the Sun?",
+     "a": "A star: a huge ball of hot, glowing gas at the centre of our Solar System.",
+     "qAf": "Wat is die Son?",
+     "aAf": "’n Ster: ’n reusagtige bal van warm, gloeiende gas in die middel van ons sonnestelsel."
+    },
+    {
+     "id": "g6ns16-02",
+     "q": "Name the eight planets in order from the Sun.",
+     "a": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+     "qAf": "Noem die agt planete in volgorde van die Son af.",
+     "aAf": "Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+     "id": "g6ns16-03",
+     "q": "Where is the asteroid belt?",
+     "a": "Between Mars and Jupiter.",
+     "qAf": "Waar is die asteroïedegordel?",
+     "aAf": "Tussen Mars en Jupiter."
+    },
+    {
+     "id": "g6ns16-04",
+     "q": "What is an asteroid?",
+     "a": "A lump of rock or metal, much smaller than a planet.",
+     "qAf": "Wat is ’n asteroïed?",
+     "aAf": "’n Stuk rots of metaal, baie kleiner as ’n planeet."
+    },
+    {
+     "id": "g6ns16-05",
+     "q": "What is an orbit?",
+     "a": "The path that a planet follows around the Sun.",
+     "qAf": "Wat is ’n wentelbaan?",
+     "aAf": "Die pad wat ’n planeet om die Son volg."
+    },
+    {
+     "id": "g6ns16-06",
+     "q": "Which planets are rocky, and which are gas planets?",
+     "a": "Rocky: Mercury, Venus, Earth, Mars. Gas: Jupiter, Saturn, Uranus, Neptune.",
+     "qAf": "Watter planete is rotsplanete, en watter is gasplanete?",
+     "aAf": "Rots: Mercurius, Venus, Aarde, Mars. Gas: Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+     "id": "g6ns16-07",
+     "q": "Which planet is the largest, and which is the smallest?",
+     "a": "Jupiter is the largest. Mercury is the smallest.",
+     "qAf": "Watter planeet is die grootste, en watter een is die kleinste?",
+     "aAf": "Jupiter is die grootste. Mercurius is die kleinste."
+    },
+    {
+     "id": "g6ns16-08",
+     "q": "Which planet is the hottest, and which is the farthest from the Sun?",
+     "a": "Venus is the hottest. Neptune is the farthest.",
+     "qAf": "Watter planeet is die warmste, en watter een is die verste van die Son af?",
+     "aAf": "Venus is die warmste. Neptunus is die verste."
+    },
+    {
+     "id": "g6ns16-09",
+     "q": "Why can we see the Moon if it makes no light?",
+     "a": "Sunlight shines on its surface and is reflected to us.",
+     "qAf": "Hoekom kan ons die Maan sien as dit nie lig maak nie?",
+     "aAf": "Sonlig skyn op die oppervlak en word na ons weerkaats."
+    },
+    {
+     "id": "g6ns16-10",
+     "q": "What are craters?",
+     "a": "Round hollows that were made when rocks from space crashed into the Moon.",
+     "qAf": "Wat is kraters?",
+     "aAf": "Ronde holtes wat gevorm het toe rotse uit die ruimte teen die Maan gebots het."
+    }
+   ]
+  },
+  {
+   "lesson": "movements-earth-planets",
+   "title": {
+    "en": "Movements of the Earth and planets",
+    "af": "Bewegings van die Aarde en planete"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns17-01",
+     "q": "What does “rotate” mean?",
+     "a": "To spin on its own axis.",
+     "qAf": "Wat beteken “roteer”?",
+     "aAf": "Om om sy eie as te draai."
+    },
+    {
+     "id": "g6ns17-02",
+     "q": "What does “revolve” mean for a planet?",
+     "a": "To travel around the Sun in its orbit.",
+     "qAf": "Wat beteken “wentel” vir ’n planeet?",
+     "aAf": "Om in sy wentelbaan om die Son te beweeg."
+    },
+    {
+     "id": "g6ns17-03",
+     "q": "How long does one rotation of the Earth take, and what does it cause?",
+     "a": "About 24 hours. It causes day and night.",
+     "qAf": "Hoe lank duur een rotasie van die Aarde, en wat veroorsaak dit?",
+     "aAf": "Omtrent 24 uur. Dit veroorsaak dag en nag."
+    },
+    {
+     "id": "g6ns17-04",
+     "q": "How long does one revolution of the Earth take?",
+     "a": "365¼ days, which is one year.",
+     "qAf": "Hoe lank duur een omwenteling van die Aarde?",
+     "aAf": "365¼ dae, en dit is een jaar."
+    },
+    {
+     "id": "g6ns17-05",
+     "q": "What is the Earth’s axis?",
+     "a": "An imaginary line through the Earth from the North Pole to the South Pole.",
+     "qAf": "Wat is die Aarde se as?",
+     "aAf": "’n Denkbeeldige lyn deur die Aarde van die Noordpool tot by die Suidpool."
+    },
+    {
+     "id": "g6ns17-06",
+     "q": "Why does the Sun seem to move across the sky?",
+     "a": "Because the Earth turns, from west to east.",
+     "qAf": "Hoekom lyk dit asof die Son oor die lug beweeg?",
+     "aAf": "Omdat die Aarde draai, van wes na oos."
+    },
+    {
+     "id": "g6ns17-07",
+     "q": "Why do we have leap years?",
+     "a": "The four extra quarter days make one whole day, which is added on 29 February.",
+     "qAf": "Hoekom het ons skrikkeljare?",
+     "aAf": "Die vier ekstra kwartdae maak een hele dag, wat op 29 Februarie bygevoeg word."
+    },
+    {
+     "id": "g6ns17-08",
+     "q": "Why does South Africa have night while other countries have day?",
+     "a": "The Sun shines on only one half of the Earth at a time.",
+     "qAf": "Hoekom is dit nag in Suid-Afrika terwyl dit in ander lande dag is?",
+     "aAf": "Die Son skyn op net een helfte van die Aarde op ’n slag."
+    },
+    {
+     "id": "g6ns17-09",
+     "q": "Which planet rotates the fastest, and which one has the longest year?",
+     "a": "Jupiter rotates the fastest. Neptune has the longest year.",
+     "qAf": "Watter planeet roteer die vinnigste, en watter een het die langste jaar?",
+     "aAf": "Jupiter roteer die vinnigste. Neptunus het die langste jaar."
+    }
+   ]
+  },
+  {
+   "lesson": "movement-of-the-moon",
+   "title": {
+    "en": "The movement of the Moon",
+    "af": "Die beweging van die Maan"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns18-01",
+     "q": "How long does the Moon take to rotate once on its axis?",
+     "a": "About 28 days.",
+     "qAf": "Hoe lank neem die Maan om een keer om sy as te roteer?",
+     "aAf": "Omtrent 28 dae."
+    },
+    {
+     "id": "g6ns18-02",
+     "q": "How long does the Moon take to revolve around the Earth once?",
+     "a": "About 28 days, almost a month.",
+     "qAf": "Hoe lank neem die Maan om een keer om die Aarde te wentel?",
+     "aAf": "Omtrent 28 dae, amper ’n maand."
+    },
+    {
+     "id": "g6ns18-03",
+     "q": "Why do we always see the same side of the Moon?",
+     "a": "It rotates once in the same time that it revolves around the Earth once.",
+     "qAf": "Hoekom sien ons altyd dieselfde kant van die Maan?",
+     "aAf": "Dit roteer een keer in dieselfde tyd as wat dit een keer om die Aarde wentel."
+    },
+    {
+     "id": "g6ns18-04",
+     "q": "How do the Earth and the Moon travel around the Sun?",
+     "a": "Together. The Moon revolves around the Earth while the Earth revolves around the Sun.",
+     "qAf": "Hoe beweeg die Aarde en die Maan om die Son?",
+     "aAf": "Saam. Die Maan wentel om die Aarde terwyl die Aarde om die Son wentel."
+    },
+    {
+     "id": "g6ns18-05",
+     "q": "About how many times does the Moon go around the Earth in one year?",
+     "a": "About 13 times.",
+     "qAf": "Omtrent hoeveel keer gaan die Maan in een jaar om die Aarde?",
+     "aAf": "Omtrent 13 keer."
+    },
+    {
+     "id": "g6ns18-06",
+     "q": "What kind of object is each: the Sun, the Earth and the Moon?",
+     "a": "The Sun is a star, the Earth is a planet and the Moon is a moon.",
+     "qAf": "Watter soort voorwerp is elk: die Son, die Aarde en die Maan?",
+     "aAf": "Die Son is ’n ster, die Aarde is ’n planeet en die Maan is ’n maan."
+    },
+    {
+     "id": "g6ns18-07",
+     "q": "Which of the Sun, the Earth and the Moon makes its own light?",
+     "a": "Only the Sun.",
+     "qAf": "Watter een van die Son, die Aarde en die Maan maak sy eie lig?",
+     "aAf": "Net die Son."
+    },
+    {
+     "id": "g6ns18-08",
+     "q": "Why do the Sun and the Moon look the same size in the sky?",
+     "a": "The Sun is about 400 times wider, but also about 400 times farther away.",
+     "qAf": "Hoekom lyk die Son en die Maan ewe groot in die lug?",
+     "aAf": "Die Son is omtrent 400 keer breër, maar ook omtrent 400 keer verder weg."
+    }
+   ]
+  }
+ ]
+}

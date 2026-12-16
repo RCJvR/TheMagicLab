@@ -1,0 +1,160 @@
+{
+ "id": "science-sage-gr6-processing",
+ "decks": [
+  {
+   "lesson": "food-processing",
+   "title": {
+    "en": "Food processing",
+    "af": "Voedselprosessering"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns4-01",
+     "q": "What does it mean to process food?",
+     "a": "To change it before we eat it.",
+     "qAf": "Wat beteken dit om kos te prosesseer?",
+     "aAf": "Om dit te verander voordat ons dit eet."
+    },
+    {
+     "id": "g6ns4-02",
+     "q": "Give three reasons why we process food.",
+     "a": "To make it edible, to make it last longer, and to improve its nutrient value.",
+     "qAf": "Gee drie redes hoekom ons kos prosesseer.",
+     "aAf": "Om dit eetbaar te maak, om dit langer te laat hou, en om sy voedingswaarde te verbeter."
+    },
+    {
+     "id": "g6ns4-03",
+     "q": "What does “edible” mean?",
+     "a": "We can eat it safely.",
+     "qAf": "Wat beteken “eetbaar”?",
+     "aAf": "Ons kan dit veilig eet."
+    },
+    {
+     "id": "g6ns4-04",
+     "q": "Why does food spoil?",
+     "a": "Microorganisms grow in it. They need water and warmth.",
+     "qAf": "Hoekom bederf kos?",
+     "aAf": "Mikroörganismes groei daarin. Hulle het water en warmte nodig."
+    },
+    {
+     "id": "g6ns4-05",
+     "q": "How does drying preserve food?",
+     "a": "It takes out the water that microorganisms need.",
+     "qAf": "Hoe preserveer droging kos?",
+     "aAf": "Dit haal die water uit wat mikroörganismes nodig het."
+    },
+    {
+     "id": "g6ns4-06",
+     "q": "How does freezing preserve food?",
+     "a": "It is too cold for germs to grow.",
+     "qAf": "Hoe preserveer bevriesing kos?",
+     "aAf": "Dit is te koud vir kieme om te groei."
+    },
+    {
+     "id": "g6ns4-07",
+     "q": "What does salt do to biltong?",
+     "a": "It draws water out of the meat.",
+     "qAf": "Wat doen sout aan biltong?",
+     "aAf": "Dit trek water uit die vleis."
+    },
+    {
+     "id": "g6ns4-08",
+     "q": "What is fermenting? Give an example.",
+     "a": "Helpful microorganisms change the food. Examples: amasi, yoghurt, mahewu.",
+     "qAf": "Wat is fermentering? Gee ’n voorbeeld.",
+     "aAf": "Nuttige mikroörganismes verander die kos. Voorbeelde: amasi, jogurt, mahewu."
+    },
+    {
+     "id": "g6ns4-09",
+     "q": "What can food lose during processing?",
+     "a": "Some of its nutrients, for example vitamin C in vegetables that are boiled for a long time.",
+     "qAf": "Wat kan kos tydens prosessering verloor?",
+     "aAf": "Van sy voedingstowwe, byvoorbeeld vitamien C in groente wat lank gekook word."
+    },
+    {
+     "id": "g6ns4-10",
+     "q": "Why do you dip apple rings in lemon juice before drying them?",
+     "a": "So that they do not turn brown.",
+     "qAf": "Hoekom doop jy appelringe in suurlemoensap voordat jy dit droog?",
+     "aAf": "Sodat hulle nie bruin word nie."
+    }
+   ]
+  },
+  {
+   "lesson": "purify-water",
+   "title": {
+    "en": "Processes to purify water",
+    "af": "Prosesse om water te suiwer"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns11-01",
+     "q": "What does it mean to purify water?",
+     "a": "To make it clean.",
+     "qAf": "Wat beteken dit om water te suiwer?",
+     "aAf": "Om dit skoon te maak."
+    },
+    {
+     "id": "g6ns11-02",
+     "q": "What does sieving take out of dirty water?",
+     "a": "Big things, such as leaves, twigs and litter.",
+     "qAf": "Wat haal ’n sif uit vuil water?",
+     "aAf": "Groot dinge, soos blare, takkies en rommel."
+    },
+    {
+     "id": "g6ns11-03",
+     "q": "Name two ways to kill germs in water.",
+     "a": "Boil it, or add a chemical such as chlorine.",
+     "qAf": "Noem twee maniere om kieme in water dood te maak.",
+     "aAf": "Kook dit, of voeg ’n chemikalie soos chloor by."
+    },
+    {
+     "id": "g6ns11-04",
+     "q": "For how long must water boil strongly to kill germs?",
+     "a": "At least one minute.",
+     "qAf": "Hoe lank moet water sterk kook om kieme dood te maak?",
+     "aAf": "Ten minste een minuut."
+    },
+    {
+     "id": "g6ns11-05",
+     "q": "Why must you not drink water from a home-made sand filter?",
+     "a": "It looks clear, but germs are so small that they go right through the sand.",
+     "qAf": "Hoekom moet jy nie water uit ’n tuisgemaakte sandfilter drink nie?",
+     "aAf": "Dit lyk helder, maar kieme is so klein dat hulle reguit deur die sand gaan."
+    },
+    {
+     "id": "g6ns11-06",
+     "q": "What do the layers in a sand filter do?",
+     "a": "Each layer catches smaller pieces than the layer above it.",
+     "qAf": "Wat doen die lae in ’n sandfilter?",
+     "aAf": "Elke laag vang kleiner stukkies as die laag bo hom."
+    },
+    {
+     "id": "g6ns11-07",
+     "q": "What are the specifications of a design?",
+     "a": "A list of what the product must do.",
+     "qAf": "Wat is die spesifikasies van ’n ontwerp?",
+     "aAf": "’n Lys van wat die produk moet doen."
+    },
+    {
+     "id": "g6ns11-08",
+     "q": "Name four steps that clean water between the dam and your tap.",
+     "a": "Screens, settling of clumps, a sand filter, and chlorine.",
+     "qAf": "Noem vier stappe wat water tussen die dam en jou kraan skoonmaak.",
+     "aAf": "Roosters, klonte wat afsak, ’n sandfilter, en chloor."
+    },
+    {
+     "id": "g6ns11-09",
+     "q": "Where does used water go before it returns to the river?",
+     "a": "Through sewers to a sewage works, where it is cleaned again.",
+     "qAf": "Waarheen gaan gebruikte water voordat dit na die rivier terugkeer?",
+     "aAf": "Deur rioolpype na ’n rioolwerke, waar dit weer skoongemaak word."
+    }
+   ]
+  }
+ ]
+}

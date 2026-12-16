@@ -1,0 +1,375 @@
+{
+ "id": "gr6-ns-term4",
+ "rev": 1,
+ "title": "Grade 6 Natural Sciences & Technology: Term 4 Test",
+ "titleAf": "Graad 6 Natuurwetenskappe en Tegnologie: Kwartaal 4-toets",
+ "grade": 6,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "solarsystem": "The Solar System",
+  "earthmoves": "Movements of the Earth and planets",
+  "moonmoves": "The movement of the Moon",
+  "telescopes": "Systems for looking into space",
+  "rovers": "Systems to explore the Moon and Mars"
+ },
+ "topicsAf": {
+  "solarsystem": "Die sonnestelsel",
+  "earthmoves": "Bewegings van die Aarde en planete",
+  "moonmoves": "Die beweging van die Maan",
+  "telescopes": "Stelsels om in die ruimte in te kyk",
+  "rovers": "Stelsels om die Maan en Mars te verken"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "solarsystem",
+     "q": "Which of these planets is made mainly of gas?",
+     "qAf": "Watter een van hierdie planete bestaan hoofsaaklik uit gas?",
+     "options": [
+      "Saturn",
+      "Mars",
+      "Venus",
+      "Mercury"
+     ],
+     "optionsAf": [
+      "Saturnus",
+      "Mars",
+      "Venus",
+      "Mercurius"
+     ],
+     "answer": 0,
+     "explain": "The four outer planets are gas planets. Mercury, Venus, Earth and Mars are rocky.",
+     "explainAf": "Die vier buitenste planete is gasplanete. Mercurius, Venus, Aarde en Mars is rotsplanete."
+    },
+    {
+     "type": "mcq",
+     "topic": "solarsystem",
+     "skill": "application",
+     "q": "A planet is small and rocky, has two moons and is covered with red, rusty soil. Which planet is it?",
+     "qAf": "’n Planeet is klein, bestaan uit rots, het twee mane en is met rooi, geroeste grond bedek. Watter planeet is dit?",
+     "options": [
+      "Mars",
+      "Jupiter",
+      "Mercury",
+      "Neptune"
+     ],
+     "optionsAf": [
+      "Mars",
+      "Jupiter",
+      "Mercurius",
+      "Neptunus"
+     ],
+     "answer": 0,
+     "explain": "Mars is called the red planet because of its rusty soil. Mercury has no moons.",
+     "explainAf": "Mars word die rooi planeet genoem omdat sy grond geroes is. Mercurius het geen mane nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "earthmoves",
+     "q": "What causes day and night on Earth?",
+     "qAf": "Wat veroorsaak dag en nag op die Aarde?",
+     "options": [
+      "The Earth rotates on its axis",
+      "The Earth revolves around the Sun",
+      "The Moon covers the Sun",
+      "The Sun moves around the Earth"
+     ],
+     "optionsAf": [
+      "Die Aarde roteer om sy as",
+      "Die Aarde wentel om die Son",
+      "Die Maan bedek die Son",
+      "Die Son beweeg om die Aarde"
+     ],
+     "answer": 0,
+     "explain": "The side that faces the Sun has day, and the opposite side has night.",
+     "explainAf": "Die kant wat na die Son wys, het dag, en die teenoorgestelde kant het nag."
+    },
+    {
+     "type": "mcq",
+     "topic": "earthmoves",
+     "skill": "application",
+     "q": "It is midday in South Africa. What time of day is it on the exact opposite side of the Earth?",
+     "qAf": "Dit is middag in Suid-Afrika. Watter tyd van die dag is dit aan die presies teenoorgestelde kant van die Aarde?",
+     "options": [
+      "Midnight",
+      "Midday",
+      "Sunrise",
+      "Sunset"
+     ],
+     "optionsAf": [
+      "Middernag",
+      "Middag",
+      "Sonop",
+      "Sononder"
+     ],
+     "answer": 0,
+     "explain": "The Sun shines on only one half of the Earth at a time, so the opposite side is dark.",
+     "explainAf": "Die Son skyn op net een helfte van die Aarde op ’n slag, en daarom is die teenoorgestelde kant donker."
+    },
+    {
+     "type": "mcq",
+     "topic": "moonmoves",
+     "q": "Why do we always see the same side of the Moon?",
+     "qAf": "Hoekom sien ons altyd dieselfde kant van die Maan?",
+     "options": [
+      "It rotates and revolves in the same time",
+      "It does not rotate",
+      "The far side has no surface",
+      "It always stays above South Africa"
+     ],
+     "optionsAf": [
+      "Dit roteer en wentel ewe lank",
+      "Dit roteer nie",
+      "Die agterkant het geen oppervlak nie",
+      "Dit bly altyd bokant Suid-Afrika"
+     ],
+     "answer": 0,
+     "explain": "One rotation and one revolution both take about 28 days.",
+     "explainAf": "Een rotasie en een omwenteling duur albei omtrent 28 dae."
+    },
+    {
+     "type": "mcq",
+     "topic": "telescopes",
+     "q": "Which telescope has a mirror with 91 pieces?",
+     "qAf": "Watter teleskoop het ’n spieël met 91 stukke?",
+     "options": [
+      "SALT",
+      "MeerKAT",
+      "The SKA",
+      "A simple telescope"
+     ],
+     "optionsAf": [
+      "SALT",
+      "MeerKAT",
+      "Die SKA",
+      "’n Eenvoudige teleskoop"
+     ],
+     "answer": 0,
+     "explain": "SALT is an optical telescope near Sutherland. MeerKAT and the SKA use dishes.",
+     "explainAf": "SALT is ’n optiese teleskoop naby Sutherland. MeerKAT en die SKA gebruik skottels."
+    },
+    {
+     "type": "mcq",
+     "topic": "telescopes",
+     "skill": "application",
+     "q": "Thick clouds cover the whole sky in the Karoo. Which telescope can still work?",
+     "qAf": "Dik wolke bedek die hele lug in die Karoo. Watter teleskoop kan steeds werk?",
+     "options": [
+      "MeerKAT",
+      "SALT",
+      "A simple telescope",
+      "None of them"
+     ],
+     "optionsAf": [
+      "MeerKAT",
+      "SALT",
+      "’n Eenvoudige teleskoop",
+      "Nie een van hulle nie"
+     ],
+     "answer": 0,
+     "explain": "MeerKAT collects radio waves, which go through clouds. SALT needs a clear night.",
+     "explainAf": "MeerKAT vang radiogolwe, wat deur wolke gaan. SALT het ’n helder nag nodig."
+    },
+    {
+     "type": "mcq",
+     "topic": "rovers",
+     "skill": "application",
+     "q": "Why do scientists send a whole list of commands to a Mars Rover at once?",
+     "qAf": "Hoekom stuur wetenskaplikes ’n hele lys opdragte gelyk na ’n Marsrover?",
+     "options": [
+      "A signal takes minutes to reach Mars",
+      "The rover cannot move",
+      "There is nobody on Earth to help",
+      "Radio waves do not reach Mars"
+     ],
+     "optionsAf": [
+      "’n Sein neem minute om by Mars te kom",
+      "Die rover kan nie beweeg nie",
+      "Daar is niemand op die Aarde om te help nie",
+      "Radiogolwe bereik nie Mars nie"
+     ],
+     "answer": 0,
+     "explain": "A signal takes between 3 and 22 minutes, so nobody can steer the rover directly.",
+     "explainAf": "’n Sein neem tussen 3 en 22 minute, en daarom kan niemand die rover direk bestuur nie."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "solarsystem",
+     "q": "The Moon makes its own light.",
+     "qAf": "Die Maan maak sy eie lig.",
+     "answer": false,
+     "explain": "We see the Moon because it reflects sunlight.",
+     "explainAf": "Ons sien die Maan omdat dit sonlig weerkaats."
+    },
+    {
+     "type": "tf",
+     "topic": "earthmoves",
+     "q": "One revolution of the Earth around the Sun takes 365¼ days.",
+     "qAf": "Een omwenteling van die Aarde om die Son duur 365¼ dae.",
+     "answer": true,
+     "explain": "The extra quarter days are why we have leap years.",
+     "explainAf": "Die ekstra kwartdae is die rede hoekom ons skrikkeljare het."
+    },
+    {
+     "type": "tf",
+     "topic": "moonmoves",
+     "q": "The Earth and the Moon travel around the Sun together.",
+     "qAf": "Die Aarde en die Maan beweeg saam om die Son.",
+     "answer": true,
+     "explain": "The Moon goes around the Earth about 13 times on the way.",
+     "explainAf": "Die Maan gaan op pad omtrent 13 keer om die Aarde."
+    },
+    {
+     "type": "tf",
+     "topic": "telescopes",
+     "q": "You can safely look at the Sun through a telescope.",
+     "qAf": "Jy kan veilig deur ’n teleskoop na die Son kyk.",
+     "answer": false,
+     "explain": "Never do this. It can blind you at once.",
+     "explainAf": "Moet dit nooit doen nie. Dit kan jou dadelik blind maak."
+    },
+    {
+     "type": "tf",
+     "topic": "rovers",
+     "q": "Astronauts have walked on Mars.",
+     "qAf": "Ruimtevaarders het al op Mars geloop.",
+     "answer": false,
+     "explain": "People have walked on the Moon, but only robots have explored Mars.",
+     "explainAf": "Mense het op die Maan geloop, maar net robotte het Mars verken."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "rovers",
+     "q": "Match each part of a Mars Rover to its job.",
+     "qAf": "Pas elke deel van ’n Marsrover by sy taak.",
+     "pairs": [
+      [
+       "Mechanical arm",
+       "Drills and collects samples"
+      ],
+      [
+       "Cameras",
+       "Take photos"
+      ],
+      [
+       "Solar panels",
+       "Change sunlight into electricity"
+      ],
+      [
+       "Antenna",
+       "Sends and receives signals"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Meganiese arm",
+       "Boor en samel monsters in"
+      ],
+      [
+       "Kameras",
+       "Neem foto’s"
+      ],
+      [
+       "Sonpanele",
+       "Verander sonlig in elektrisiteit"
+      ],
+      [
+       "Antenna",
+       "Stuur en ontvang seine"
+      ]
+     ],
+     "explain": "A rover is a system. Every part has its own job.",
+     "explainAf": "’n Rover is ’n stelsel. Elke deel het sy eie taak."
+    },
+    {
+     "type": "order",
+     "topic": "solarsystem",
+     "q": "Put these planets in order. Start with the one closest to the Sun.",
+     "qAf": "Sit hierdie planete in volgorde. Begin met die een naaste aan die Son.",
+     "steps": [
+      "Venus",
+      "Earth",
+      "Jupiter",
+      "Neptune"
+     ],
+     "stepsAf": [
+      "Venus",
+      "Aarde",
+      "Jupiter",
+      "Neptunus"
+     ],
+     "explain": "The full order is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+     "explainAf": "Die volledige volgorde is Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+     "type": "pairs",
+     "topic": "moonmoves",
+     "q": "Find the pairs: each object and what it is or does.",
+     "qAf": "Vind die pare: elke voorwerp en wat dit is of doen.",
+     "pairs": [
+      [
+       "Sun",
+       "A star that makes its own light"
+      ],
+      [
+       "Earth",
+       "A planet with liquid water and life"
+      ],
+      [
+       "Moon",
+       "Revolves around the Earth in about 28 days"
+      ],
+      [
+       "Asteroid",
+       "A lump of rock or metal, smaller than a planet"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Son",
+       "’n Ster wat sy eie lig maak"
+      ],
+      [
+       "Aarde",
+       "’n Planeet met vloeibare water en lewe"
+      ],
+      [
+       "Maan",
+       "Wentel in omtrent 28 dae om die Aarde"
+      ],
+      [
+       "Asteroïed",
+       "’n Stuk rots of metaal, kleiner as ’n planeet"
+      ]
+     ],
+     "explain": "They are all part of our Solar System.",
+     "explainAf": "Hulle is almal deel van ons sonnestelsel."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "id": "gr6-ns-term1",
+ "rev": 1,
+ "title": "Grade 6 Natural Sciences & Technology: Term 1 Test",
+ "titleAf": "Graad 6 Natuurwetenskappe en Tegnologie: Kwartaal 1-toets",
+ "grade": 6,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "photosynthesis": "Photosynthesis",
+  "nutrients": "Nutrients in food",
+  "nutrition": "Nutrition",
+  "foodprocessing": "Food processing",
+  "ecosystems": "Ecosystems and food webs"
+ },
+ "topicsAf": {
+  "photosynthesis": "Fotosintese",
+  "nutrients": "Voedingstowwe in kos",
+  "nutrition": "Voeding",
+  "foodprocessing": "Voedselprosessering",
+  "ecosystems": "Ekosisteme en voedselwebbe"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "photosynthesis",
+     "q": "Which two substances does a plant use to make glucose?",
+     "qAf": "Watter twee stowwe gebruik ’n plant om glukose te maak?",
+     "options": [
+      "Carbon dioxide and water",
+      "Oxygen and water",
+      "Starch and oxygen",
+      "Soil and carbon dioxide"
+     ],
+     "optionsAf": [
+      "Koolstofdioksied en water",
+      "Suurstof en water",
+      "Stysel en suurstof",
+      "Grond en koolstofdioksied"
+     ],
+     "answer": 0,
+     "explain": "The plant joins carbon dioxide and water with the energy of sunlight. It gives off oxygen.",
+     "explainAf": "Die plant voeg koolstofdioksied en water saam met die energie van sonlig. Dit gee suurstof af."
+    },
+    {
+     "type": "mcq",
+     "topic": "photosynthesis",
+     "skill": "application",
+     "q": "Zanele puts iodine solution on a slice of potato. What will she see?",
+     "qAf": "Zanele drup jodiumoplossing op ’n skyf aartappel. Wat sal sy sien?",
+     "options": [
+      "It turns blue-black",
+      "It stays brown",
+      "It turns bright red",
+      "It starts to bubble"
+     ],
+     "optionsAf": [
+      "Dit word blouswart",
+      "Dit bly bruin",
+      "Dit word helderrooi",
+      "Dit begin borrel"
+     ],
+     "answer": 0,
+     "explain": "Potato contains starch, and iodine solution turns blue-black on starch.",
+     "explainAf": "Aartappel bevat stysel, en jodiumoplossing word blouswart op stysel."
+    },
+    {
+     "type": "mcq",
+     "topic": "nutrients",
+     "q": "Which food is mainly a protein?",
+     "qAf": "Watter kos is hoofsaaklik ’n proteïen?",
+     "options": [
+      "Beans",
+      "Rice",
+      "Margarine",
+      "Sugar"
+     ],
+     "optionsAf": [
+      "Bone",
+      "Rys",
+      "Margarien",
+      "Suiker"
+     ],
+     "answer": 0,
+     "explain": "Beans help the body to grow and repair itself. Rice and sugar are carbohydrates, and margarine is a fat.",
+     "explainAf": "Bone help die liggaam om te groei en te herstel. Rys en suiker is koolhidrate, en margarien is ’n vet."
+    },
+    {
+     "type": "mcq",
+     "topic": "nutrients",
+     "skill": "application",
+     "q": "The ingredients of a cereal are: sugar, maize, salt, colouring. Which one is there the most of?",
+     "qAf": "Die bestanddele van ’n ontbytgraan is: suiker, mielies, sout, kleurmiddel. Waarvan is daar die meeste in?",
+     "options": [
+      "Sugar",
+      "Maize",
+      "Salt",
+      "Colouring"
+     ],
+     "optionsAf": [
+      "Suiker",
+      "Mielies",
+      "Sout",
+      "Kleurmiddel"
+     ],
+     "answer": 0,
+     "explain": "The ingredient there is most of always comes first on the list.",
+     "explainAf": "Die bestanddeel waarvan daar die meeste is, staan altyd eerste op die lys."
+    },
+    {
+     "type": "mcq",
+     "topic": "nutrition",
+     "skill": "application",
+     "q": "A sailor ate no fresh fruit or vegetables for months. His gums bleed. Which nutrient does he need?",
+     "qAf": "’n Matroos het maande lank geen vars vrugte of groente geëet nie. Sy tandvleis bloei. Watter voedingstof het hy nodig?",
+     "options": [
+      "Vitamin C",
+      "Iron",
+      "Fat",
+      "Sugar"
+     ],
+     "optionsAf": [
+      "Vitamien C",
+      "Yster",
+      "Vet",
+      "Suiker"
+     ],
+     "answer": 0,
+     "explain": "Bleeding gums are a sign of scurvy, which is caused by too little vitamin C.",
+     "explainAf": "Tandvleis wat bloei, is ’n teken van skeurbuik. Dit word deur te min vitamien C veroorsaak."
+    },
+    {
+     "type": "mcq",
+     "topic": "foodprocessing",
+     "q": "How does drying help to preserve meat and fruit?",
+     "qAf": "Hoe help droging om vleis en vrugte te preserveer?",
+     "options": [
+      "It takes out the water that germs need",
+      "It adds more vitamins",
+      "It makes the food too cold for germs",
+      "It makes the food heavier"
+     ],
+     "optionsAf": [
+      "Dit haal die water uit wat kieme nodig het",
+      "Dit voeg meer vitamiene by",
+      "Dit maak die kos te koud vir kieme",
+      "Dit maak die kos swaarder"
+     ],
+     "answer": 0,
+     "explain": "Microorganisms need water to grow. Biltong and raisins keep for a long time because they are dry.",
+     "explainAf": "Mikroörganismes het water nodig om te groei. Biltong en rosyne hou lank omdat hulle droog is."
+    },
+    {
+     "type": "mcq",
+     "topic": "ecosystems",
+     "q": "Which of these is a non-living part of an ecosystem?",
+     "qAf": "Watter een hiervan is ’n nie-lewende deel van ’n ekosisteem?",
+     "options": [
+      "Water",
+      "Grass",
+      "A frog",
+      "A mushroom"
+     ],
+     "optionsAf": [
+      "Water",
+      "Gras",
+      "’n Padda",
+      "’n Sampioen"
+     ],
+     "answer": 0,
+     "explain": "Air, water, sunlight and soil are non-living. Plants, animals and fungi are living.",
+     "explainAf": "Lug, water, sonlig en grond is nie-lewend. Plante, diere en swamme is lewend."
+    },
+    {
+     "type": "mcq",
+     "topic": "ecosystems",
+     "skill": "application",
+     "q": "In a food web, mice eat seeds, and both owls and snakes eat mice. What will probably happen if all the mice die?",
+     "qAf": "In ’n voedselweb eet muise sade, en uile en slange eet albei muise. Wat sal waarskynlik gebeur as al die muise doodgaan?",
+     "options": [
+      "Owls and snakes will have less food",
+      "Owls will start to eat seeds",
+      "There will be fewer seeds",
+      "Snakes will make their own food"
+     ],
+     "optionsAf": [
+      "Uile en slange sal minder kos hê",
+      "Uile sal sade begin eet",
+      "Daar sal minder sade wees",
+      "Slange sal hul eie kos maak"
+     ],
+     "answer": 0,
+     "explain": "Both animals depend on mice. With no mice to eat them, more seeds would be left, not fewer.",
+     "explainAf": "Albei diere is van muise afhanklik. Sonder muise wat dit eet, sou meer sade oorbly, nie minder nie."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "photosynthesis",
+     "q": "Plants carry out photosynthesis in the dark.",
+     "qAf": "Plante doen fotosintese in die donker.",
+     "answer": false,
+     "explain": "Photosynthesis needs the energy of light.",
+     "explainAf": "Fotosintese het die energie van lig nodig."
+    },
+    {
+     "type": "tf",
+     "topic": "nutrients",
+     "q": "Most natural foods contain a mixture of nutrients.",
+     "qAf": "Die meeste natuurlike kosse bevat ’n mengsel van voedingstowwe.",
+     "answer": true,
+     "explain": "Milk, for example, gives you protein, fat, a little sugar and calcium.",
+     "explainAf": "Melk gee byvoorbeeld vir jou proteïene, vet, ’n bietjie suiker en kalsium."
+    },
+    {
+     "type": "tf",
+     "topic": "nutrition",
+     "q": "Meat is a good source of fibre.",
+     "qAf": "Vleis is ’n goeie bron van vesel.",
+     "answer": false,
+     "explain": "Fibre comes only from plants: fruit, vegetables, beans and brown bread.",
+     "explainAf": "Vesel kom net van plante: vrugte, groente, bone en bruinbrood."
+    },
+    {
+     "type": "tf",
+     "topic": "foodprocessing",
+     "q": "Vegetables can lose vitamins when they are boiled for a long time.",
+     "qAf": "Groente kan vitamiene verloor as dit lank gekook word.",
+     "answer": true,
+     "explain": "Much of the vitamin C is lost. Steam them, or cook them quickly in a little water.",
+     "explainAf": "Baie van die vitamien C gaan verlore. Stoom dit, of kook dit vinnig in min water."
+    },
+    {
+     "type": "tf",
+     "topic": "ecosystems",
+     "q": "Decomposers return nutrients to the soil.",
+     "qAf": "Ontbinders gee voedingstowwe aan die grond terug.",
+     "answer": true,
+     "explain": "Microorganisms and fungi break down dead plants and animals.",
+     "explainAf": "Mikroörganismes en swamme breek dooie plante en diere af."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "nutrients",
+     "q": "Match each food group to its main job in the body.",
+     "qAf": "Pas elke voedselgroep by sy vernaamste taak in die liggaam.",
+     "pairs": [
+      [
+       "Carbohydrates",
+       "Give energy"
+      ],
+      [
+       "Proteins",
+       "For growth and repair"
+      ],
+      [
+       "Fats and oils",
+       "Store energy and keep the body warm"
+      ],
+      [
+       "Vitamins and minerals",
+       "For bones, teeth and the immune system"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Koolhidrate",
+       "Gee energie"
+      ],
+      [
+       "Proteïene",
+       "Vir groei en herstel"
+      ],
+      [
+       "Vette en olies",
+       "Berg energie en hou die liggaam warm"
+      ],
+      [
+       "Vitamiene en minerale",
+       "Vir bene, tande en die immuunstelsel"
+      ]
+     ],
+     "explain": "A balanced diet has food from all four groups, with water and fibre.",
+     "explainAf": "’n Gebalanseerde dieet het kos uit al vier groepe, met water en vesel."
+    },
+    {
+     "type": "order",
+     "topic": "foodprocessing",
+     "q": "Put the steps for making dried apple rings in order.",
+     "qAf": "Sit die stappe om droë appelringe te maak in volgorde.",
+     "steps": [
+      "Wash your hands and the apples",
+      "Cut thin rings",
+      "Dip the rings in water with lemon juice",
+      "Hang them in a dry, sunny and windy place"
+     ],
+     "stepsAf": [
+      "Was jou hande en die appels",
+      "Sny dun ringe",
+      "Doop die ringe in water met suurlemoensap",
+      "Hang hulle op ’n droë, sonnige en winderige plek"
+     ],
+     "explain": "The lemon juice must go on before the rings are hung up, so that they do not turn brown.",
+     "explainAf": "Die suurlemoensap moet aan wees voordat die ringe opgehang word, sodat hulle nie bruin word nie."
+    },
+    {
+     "type": "pairs",
+     "topic": "nutrition",
+     "q": "Find the pairs: each illness and how diet can play a part.",
+     "qAf": "Vind die pare: elke siekte en hoe dieet ’n rol kan speel.",
+     "pairs": [
+      [
+       "Tooth decay",
+       "Germs use sugar to make acid"
+      ],
+      [
+       "Rickets",
+       "Too little vitamin D or calcium"
+      ],
+      [
+       "Anaemia",
+       "Often too little iron"
+      ],
+      [
+       "Obesity",
+       "More energy from food than the body uses"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Tandbederf",
+       "Kieme gebruik suiker om suur te maak"
+      ],
+      [
+       "Ragitis",
+       "Te min vitamien D of kalsium"
+      ],
+      [
+       "Bloedarmoede",
+       "Dikwels te min yster"
+      ],
+      [
+       "Vetsug",
+       "Meer energie uit kos as wat die liggaam gebruik"
+      ]
+     ],
+     "explain": "Food is not the only cause of illness, so a nurse or doctor must find out what is wrong.",
+     "explainAf": "Kos is nie die enigste oorsaak van siekte nie, en daarom moet ’n verpleegster of dokter vasstel wat verkeerd is."
+    }
+   ]
+  }
+ ]
+}

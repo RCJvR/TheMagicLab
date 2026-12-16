@@ -1,0 +1,375 @@
+{
+ "id": "science-sage-gr6-matter",
+ "decks": [
+  {
+   "lesson": "solids-liquids-gases",
+   "title": {
+    "en": "Solids, liquids and gases",
+    "af": "Vaste stowwe, vloeistowwe en gasse"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns6-01",
+     "q": "What is matter?",
+     "a": "Anything that takes up space and has mass.",
+     "qAf": "Wat is materie?",
+     "aAf": "Enigiets wat ruimte opneem en massa het."
+    },
+    {
+     "id": "g6ns6-02",
+     "q": "What is all matter made of?",
+     "a": "Tiny particles that are far too small to see.",
+     "qAf": "Waaruit bestaan alle materie?",
+     "aAf": "Klein deeltjies wat heeltemal te klein is om te sien."
+    },
+    {
+     "id": "g6ns6-03",
+     "q": "How are the particles in a solid arranged, and how do they move?",
+     "a": "Closely packed in a regular pattern. They vibrate in one place.",
+     "qAf": "Hoe is die deeltjies in ’n vaste stof gerangskik, en hoe beweeg hulle?",
+     "aAf": "Dig gepak in ’n reëlmatige patroon. Hulle vibreer op een plek."
+    },
+    {
+     "id": "g6ns6-04",
+     "q": "How are the particles in a liquid arranged, and how do they move?",
+     "a": "Closely packed with no fixed pattern. They move around each other.",
+     "qAf": "Hoe is die deeltjies in ’n vloeistof gerangskik, en hoe beweeg hulle?",
+     "aAf": "Dig gepak sonder ’n vaste patroon. Hulle beweeg om mekaar."
+    },
+    {
+     "id": "g6ns6-05",
+     "q": "How are the particles in a gas arranged, and how do they move?",
+     "a": "Far apart with no pattern. They move fast in all directions.",
+     "qAf": "Hoe is die deeltjies in ’n gas gerangskik, en hoe beweeg hulle?",
+     "aAf": "Ver uitmekaar sonder ’n patroon. Hulle beweeg vinnig in alle rigtings."
+    },
+    {
+     "id": "g6ns6-06",
+     "q": "What does “vibrate” mean?",
+     "a": "To shake to and fro.",
+     "qAf": "Wat beteken “vibreer”?",
+     "aAf": "Om heen en weer te tril."
+    },
+    {
+     "id": "g6ns6-07",
+     "q": "What happens to the particles when ice melts?",
+     "a": "The particles stay the same. Only their arrangement and movement change.",
+     "qAf": "Wat gebeur met die deeltjies wanneer ys smelt?",
+     "aAf": "Die deeltjies bly dieselfde. Net hul rangskikking en beweging verander."
+    },
+    {
+     "id": "g6ns6-08",
+     "q": "Which state keeps its own shape, and which one fills the whole container?",
+     "a": "A solid keeps its own shape. A gas fills the whole container.",
+     "qAf": "Watter toestand behou sy eie vorm, en watter een vul die hele houer?",
+     "aAf": "’n Vaste stof behou sy eie vorm. ’n Gas vul die hele houer."
+    },
+    {
+     "id": "g6ns6-09",
+     "q": "You draw the same substance as a solid, a liquid and a gas. What stays the same in each box?",
+     "a": "The number of particles and their size.",
+     "qAf": "Jy teken dieselfde stof as ’n vaste stof, ’n vloeistof en ’n gas. Wat bly in elke blok dieselfde?",
+     "aAf": "Die aantal deeltjies en hul grootte."
+    }
+   ]
+  },
+  {
+   "lesson": "mixtures",
+   "title": {
+    "en": "Mixtures",
+    "af": "Mengsels"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns7-01",
+     "q": "What is a mixture?",
+     "a": "At least two different substances that are mixed together.",
+     "qAf": "Wat is ’n mengsel?",
+     "aAf": "Ten minste twee verskillende stowwe wat saam gemeng is."
+    },
+    {
+     "id": "g6ns7-02",
+     "q": "Give an example of a solid mixed with a liquid.",
+     "a": "Sand and water, chalk powder and water, or curry powder and water.",
+     "qAf": "Gee ’n voorbeeld van ’n vaste stof wat met ’n vloeistof gemeng is.",
+     "aAf": "Sand en water, krytpoeier en water, of kerriepoeier en water."
+    },
+    {
+     "id": "g6ns7-03",
+     "q": "What happens when you mix oil and water?",
+     "a": "The oil floats on top.",
+     "qAf": "Wat gebeur as jy olie en water meng?",
+     "aAf": "Die olie dryf bo-op."
+    },
+    {
+     "id": "g6ns7-04",
+     "q": "When can you use hand sorting?",
+     "a": "When the pieces are big enough to see and hold.",
+     "qAf": "Wanneer kan jy ’n mengsel met die hand uitsoek?",
+     "aAf": "Wanneer die stukkies groot genoeg is om te sien en vas te hou."
+    },
+    {
+     "id": "g6ns7-05",
+     "q": "How does a sieve separate a mixture?",
+     "a": "Small pieces fall through the holes, and big pieces stay behind.",
+     "qAf": "Hoe skei ’n sif ’n mengsel?",
+     "aAf": "Klein stukkies val deur die gaatjies, en groot stukkies bly agter."
+    },
+    {
+     "id": "g6ns7-06",
+     "q": "How does filter paper work?",
+     "a": "It has tiny holes. Water goes through, and fine solid pieces stay behind.",
+     "qAf": "Hoe werk filtreerpapier?",
+     "aAf": "Dit het baie klein gaatjies. Water gaan deur, en fyn vaste stukkies bly agter."
+    },
+    {
+     "id": "g6ns7-07",
+     "q": "What is settling?",
+     "a": "The mixture stands still and the heavier solid sinks to the bottom.",
+     "qAf": "Wat is afsak?",
+     "aAf": "Die mengsel staan stil en die swaarder vaste stof sink na die bodem."
+    },
+    {
+     "id": "g6ns7-08",
+     "q": "What is decanting?",
+     "a": "Pouring the liquid off carefully and leaving the solid behind.",
+     "qAf": "Wat is dekanteer?",
+     "aAf": "Om die vloeistof versigtig af te gooi en die vaste stof agter te los."
+    },
+    {
+     "id": "g6ns7-09",
+     "q": "How do you separate a mixture of stones, sand and water?",
+     "a": "Sieve out the stones. Then let the sand settle and decant the water, or filter it.",
+     "qAf": "Hoe skei jy ’n mengsel van klippies, sand en water?",
+     "aAf": "Sif die klippies uit. Laat dan die sand afsak en dekanteer die water, of filtreer dit."
+    }
+   ]
+  },
+  {
+   "lesson": "solutions",
+   "title": {
+    "en": "Solutions",
+    "af": "Oplossings"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns8-01",
+     "q": "What is a solution?",
+     "a": "A special mixture that looks the same all the way through, because the solid has dissolved.",
+     "qAf": "Wat is ’n oplossing?",
+     "aAf": "’n Spesiale mengsel wat deur en deur dieselfde lyk, want die vaste stof het opgelos."
+    },
+    {
+     "id": "g6ns8-02",
+     "q": "What is a solute?",
+     "a": "The solid that dissolves, such as salt.",
+     "qAf": "Wat is ’n opgeloste stof?",
+     "aAf": "Die vaste stof wat oplos, soos sout."
+    },
+    {
+     "id": "g6ns8-03",
+     "q": "What is a solvent?",
+     "a": "The liquid in which the solute dissolves, such as water.",
+     "qAf": "Wat is ’n oplosmiddel?",
+     "aAf": "Die vloeistof waarin die vaste stof oplos, soos water."
+    },
+    {
+     "id": "g6ns8-04",
+     "q": "What is the difference between melting and dissolving?",
+     "a": "Melting needs heat, and there is only one substance. In dissolving, two substances mix.",
+     "qAf": "Wat is die verskil tussen smelt en oplos?",
+     "aAf": "Smelt het hitte nodig, en daar is net een stof. By oplos meng twee stowwe met mekaar."
+    },
+    {
+     "id": "g6ns8-05",
+     "q": "What do “soluble” and “insoluble” mean?",
+     "a": "Soluble: dissolves in water. Insoluble: does not dissolve in water.",
+     "qAf": "Wat beteken “oplosbaar” en “onoplosbaar”?",
+     "aAf": "Oplosbaar: los in water op. Onoplosbaar: los nie in water op nie."
+    },
+    {
+     "id": "g6ns8-06",
+     "q": "Name two soluble and two insoluble solids.",
+     "a": "Soluble: salt, sugar. Insoluble: sand, flour, mealie meal, samp, curry powder (any two).",
+     "qAf": "Noem twee oplosbare en twee onoplosbare vaste stowwe.",
+     "aAf": "Oplosbaar: sout, suiker. Onoplosbaar: sand, koekmeel, mieliemeel, stampmielies, kerriepoeier (enige twee)."
+    },
+    {
+     "id": "g6ns8-07",
+     "q": "When is a solution saturated?",
+     "a": "When no more solute can dissolve in that amount of solvent.",
+     "qAf": "Wanneer is ’n oplossing versadig?",
+     "aAf": "Wanneer niks meer opgeloste stof in daardie hoeveelheid oplosmiddel kan oplos nie."
+    },
+    {
+     "id": "g6ns8-08",
+     "q": "Why can you not get salt out of salt water with a filter?",
+     "a": "The dissolved particles are so small that they go through the filter paper with the water.",
+     "qAf": "Hoekom kan jy nie sout met ’n filter uit soutwater haal nie?",
+     "aAf": "Die opgeloste deeltjies is so klein dat hulle saam met die water deur die filtreerpapier gaan."
+    },
+    {
+     "id": "g6ns8-09",
+     "q": "How can you get the salt back from salt water?",
+     "a": "Let the water evaporate. The salt stays behind as crystals.",
+     "qAf": "Hoe kan jy die sout uit soutwater terugkry?",
+     "aAf": "Laat die water verdamp. Die sout bly as kristalle agter."
+    },
+    {
+     "id": "g6ns8-10",
+     "q": "What is crystallisation?",
+     "a": "The solute particles come together again and form crystals as the water evaporates.",
+     "qAf": "Wat is kristallisasie?",
+     "aAf": "Die deeltjies van die opgeloste stof kom weer bymekaar en vorm kristalle terwyl die water verdamp."
+    }
+   ]
+  },
+  {
+   "lesson": "dissolving",
+   "title": {
+    "en": "Dissolving",
+    "af": "Oplos"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns9-01",
+     "q": "What does “rate of dissolving” mean?",
+     "a": "How quickly a solute dissolves.",
+     "qAf": "Wat beteken “tempo van oplos”?",
+     "aAf": "Hoe vinnig ’n stof oplos."
+    },
+    {
+     "id": "g6ns9-02",
+     "q": "Name three things that make a solid dissolve faster.",
+     "a": "A higher temperature, stirring or shaking, and smaller grains.",
+     "qAf": "Noem drie dinge wat ’n vaste stof vinniger laat oplos.",
+     "aAf": "’n Hoër temperatuur, roer of skud, en kleiner korrels."
+    },
+    {
+     "id": "g6ns9-03",
+     "q": "Why does salt dissolve faster in hot water?",
+     "a": "The particles move faster, so they mix faster.",
+     "qAf": "Hoekom los sout vinniger in warm water op?",
+     "aAf": "Die deeltjies beweeg vinniger, en meng dus vinniger."
+    },
+    {
+     "id": "g6ns9-04",
+     "q": "Why does fine salt dissolve faster than coarse salt?",
+     "a": "Water can only touch the outside of a grain, and many small grains have more outside to touch.",
+     "qAf": "Hoekom los fyn sout vinniger as growwe sout op?",
+     "aAf": "Water kan net aan die buitekant van ’n korrel raak, en baie klein korrels het meer buitekant."
+    },
+    {
+     "id": "g6ns9-05",
+     "q": "What is a fair test?",
+     "a": "You change only one thing and keep everything else the same.",
+     "qAf": "Wat is ’n regverdige toets?",
+     "aAf": "Jy verander net een ding en hou al die ander dinge dieselfde."
+    },
+    {
+     "id": "g6ns9-06",
+     "q": "You test whether hot water works faster. What do you change, and what do you measure?",
+     "a": "Change the temperature. Measure the time.",
+     "qAf": "Jy toets of warm water vinniger werk. Wat verander jy, en wat meet jy?",
+     "aAf": "Verander die temperatuur. Meet die tyd."
+    },
+    {
+     "id": "g6ns9-07",
+     "q": "Salt A dissolves in 10 seconds and salt B in 60 seconds. Which one has the faster rate?",
+     "a": "Salt A. A short time means a fast rate.",
+     "qAf": "Sout A los in 10 sekondes op en sout B in 60 sekondes. Watter een se tempo is vinniger?",
+     "aAf": "Sout A. ’n Kort tyd beteken ’n vinnige tempo."
+    },
+    {
+     "id": "g6ns9-08",
+     "q": "A bar graph shows the time that each solid took to dissolve. Which bar shows the fastest one?",
+     "a": "The shortest bar.",
+     "qAf": "’n Staafgrafiek wys hoe lank elke vaste stof geneem het om op te los. Watter staaf wys die vinnigste een?",
+     "aAf": "Die kortste staaf."
+    }
+   ]
+  },
+  {
+   "lesson": "water-resources",
+   "title": {
+    "en": "Mixtures and water resources",
+    "af": "Mengsels en waterbronne"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns10-01",
+     "q": "When is water polluted?",
+     "a": "When harmful substances or germs get into it.",
+     "qAf": "Wanneer is water besoedel?",
+     "aAf": "Wanneer skadelike stowwe of kieme daarin beland."
+    },
+    {
+     "id": "g6ns10-02",
+     "q": "Name three insoluble substances that pollute water.",
+     "a": "Oil, plastic, tyres, tins, glass, toilet waste (any three).",
+     "qAf": "Noem drie onoplosbare stowwe wat water besoedel.",
+     "aAf": "Olie, plastiek, buitebande, blikkies, glas, toiletafval (enige drie)."
+    },
+    {
+     "id": "g6ns10-03",
+     "q": "Why can water that looks clean still be polluted?",
+     "a": "Soluble poisons and germs are invisible.",
+     "qAf": "Hoekom kan water wat skoon lyk, steeds besoedel wees?",
+     "aAf": "Oplosbare gifstowwe en kieme is onsigbaar."
+    },
+    {
+     "id": "g6ns10-04",
+     "q": "Name three soluble substances that pollute water.",
+     "a": "Soap, fertilisers, insecticides, acids (any three).",
+     "qAf": "Noem drie oplosbare stowwe wat water besoedel.",
+     "aAf": "Seep, kunsmis, insekdoders, sure (enige drie)."
+    },
+    {
+     "id": "g6ns10-05",
+     "q": "What is a water-borne illness? Give an example.",
+     "a": "An illness that spreads through dirty water, such as diarrhoea or cholera.",
+     "qAf": "Wat is ’n watergedraagde siekte? Gee ’n voorbeeld.",
+     "aAf": "’n Siekte wat deur vuil water versprei, soos diarree of cholera."
+    },
+    {
+     "id": "g6ns10-06",
+     "q": "What is a wetland?",
+     "a": "Land that is covered or soaked with shallow water for all or part of the year.",
+     "qAf": "Wat is ’n vleiland?",
+     "aAf": "Land wat die hele jaar of ’n deel van die jaar met vlak water bedek of deurweek is."
+    },
+    {
+     "id": "g6ns10-07",
+     "q": "How does a wetland clean water?",
+     "a": "The water flows slowly, so mud settles, plants take up dissolved substances, and many germs die.",
+     "qAf": "Hoe maak ’n vleiland water skoon?",
+     "aAf": "Die water vloei stadig, en daarom sak modder af, plante neem opgeloste stowwe op, en baie kieme gaan dood."
+    },
+    {
+     "id": "g6ns10-08",
+     "q": "Why is a wetland like a sponge?",
+     "a": "It soaks up water when it rains hard and lets it go slowly in dry months.",
+     "qAf": "Hoekom is ’n vleiland soos ’n spons?",
+     "aAf": "Dit suig water op wanneer dit hard reën en laat dit stadig los in droë maande."
+    },
+    {
+     "id": "g6ns10-09",
+     "q": "Name three ways in which people destroy wetlands.",
+     "a": "They drain them, fill them up to build on, let too many cattle graze, or pollute them (any three).",
+     "qAf": "Noem drie maniere waarop mense vleilande vernietig.",
+     "aAf": "Hulle dreineer dit, vul dit op om te bou, laat te veel beeste wei, of besoedel dit (enige drie)."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "id": "science-sage-gr6-energy",
+ "decks": [
+  {
+   "lesson": "electric-circuits",
+   "title": {
+    "en": "Electric circuits",
+    "af": "Elektriese stroombane"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns12-01",
+     "q": "What is an electric circuit?",
+     "a": "A system that transfers energy from a source to a device that does something useful.",
+     "qAf": "Wat is ’n elektriese stroombaan?",
+     "aAf": "’n Stelsel wat energie oordra van ’n bron na ’n toestel wat iets nuttigs doen."
+    },
+    {
+     "id": "g6ns12-02",
+     "q": "Name the three parts of every simple circuit.",
+     "a": "A source of energy, a conducting material and a device.",
+     "qAf": "Noem die drie dele van elke eenvoudige stroombaan.",
+     "aAf": "’n Energiebron, ’n geleidende materiaal en ’n toestel."
+    },
+    {
+     "id": "g6ns12-03",
+     "q": "What is the difference between a cell and a battery?",
+     "a": "A battery is two or more cells that are connected.",
+     "qAf": "Wat is die verskil tussen ’n sel en ’n battery?",
+     "aAf": "’n Battery is twee of meer selle wat verbind is."
+    },
+    {
+     "id": "g6ns12-04",
+     "q": "What useful output does each give: a bulb, a buzzer and a motor?",
+     "a": "Bulb: light. Buzzer: sound. Motor: movement.",
+     "qAf": "Watter nuttige uitset gee elk: ’n gloeilamp, ’n gonser en ’n motor?",
+     "aAf": "Gloeilamp: lig. Gonser: klank. Motor: beweging."
+    },
+    {
+     "id": "g6ns12-05",
+     "q": "When does a circuit work?",
+     "a": "When there is a complete, unbroken pathway from one end of the cell, through the device, to the other end.",
+     "qAf": "Wanneer werk ’n stroombaan?",
+     "aAf": "Wanneer daar ’n volledige, ononderbroke pad is van een kant van die sel, deur die toestel, na die ander kant."
+    },
+    {
+     "id": "g6ns12-06",
+     "q": "What is a switch?",
+     "a": "A gap in a circuit that you can open and close.",
+     "qAf": "Wat is ’n skakelaar?",
+     "aAf": "’n Gaping in ’n stroombaan wat jy kan oop- en toemaak."
+    },
+    {
+     "id": "g6ns12-07",
+     "q": "Is the bulb on or off when the switch is open? Why?",
+     "a": "Off. There is a gap in the circuit.",
+     "qAf": "Is die gloeilamp aan of af wanneer die skakelaar oop is? Hoekom?",
+     "aAf": "Af. Daar is ’n gaping in die stroombaan."
+    },
+    {
+     "id": "g6ns12-08",
+     "q": "What is a circuit diagram?",
+     "a": "A drawing that shows a circuit with symbols instead of pictures.",
+     "qAf": "Wat is ’n stroombaandiagram?",
+     "aAf": "’n Tekening wat ’n stroombaan met simbole in plaas van prente wys."
+    },
+    {
+     "id": "g6ns12-09",
+     "q": "In the symbol for a cell, which line is the positive end?",
+     "a": "The long thin line. The short thick line is the negative end.",
+     "qAf": "Watter lyn in die simbool vir ’n sel is die positiewe kant?",
+     "aAf": "Die lang dun lyn. Die kort dik lyn is die negatiewe kant."
+    },
+    {
+     "id": "g6ns12-10",
+     "q": "Why must you never join the two ends of a cell with only a wire?",
+     "a": "The wire and the cell can get very hot.",
+     "qAf": "Hoekom moet jy nooit die twee kante van ’n sel met net ’n draad verbind nie?",
+     "aAf": "Die draad en die sel kan baie warm word."
+    }
+   ]
+  },
+  {
+   "lesson": "conductors-insulators",
+   "title": {
+    "en": "Conductors and insulators",
+    "af": "Geleiers en isolators"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns13-01",
+     "q": "What is a conductor?",
+     "a": "A material that lets electricity pass through it.",
+     "qAf": "Wat is ’n geleier?",
+     "aAf": "’n Materiaal wat elektrisiteit deurlaat."
+    },
+    {
+     "id": "g6ns13-02",
+     "q": "What is an insulator?",
+     "a": "A material that does not let electricity pass through it.",
+     "qAf": "Wat is ’n isolator?",
+     "aAf": "’n Materiaal wat nie elektrisiteit deurlaat nie."
+    },
+    {
+     "id": "g6ns13-03",
+     "q": "Name three conductors.",
+     "a": "Copper, steel, aluminium, gold (any three).",
+     "qAf": "Noem drie geleiers.",
+     "aAf": "Koper, staal, aluminium, goud (enige drie)."
+    },
+    {
+     "id": "g6ns13-04",
+     "q": "Name three insulators.",
+     "a": "Plastic, rubber, glass, ceramic, dry wood, paper, chalk (any three).",
+     "qAf": "Noem drie isolators.",
+     "aAf": "Plastiek, rubber, glas, keramiek, droë hout, papier, kryt (enige drie)."
+    },
+    {
+     "id": "g6ns13-05",
+     "q": "How can you test whether a material is a conductor?",
+     "a": "Put it in the gap of a circuit. If the bulb lights up, it is a conductor.",
+     "qAf": "Hoe kan jy toets of ’n materiaal ’n geleier is?",
+     "aAf": "Sit dit in die gaping van ’n stroombaan. As die gloeilamp brand, is dit ’n geleier."
+    },
+    {
+     "id": "g6ns13-06",
+     "q": "Why is an electric cord copper inside and plastic outside?",
+     "a": "Copper conducts the electricity. Plastic insulates and keeps it away from people.",
+     "qAf": "Hoekom is ’n elektriese koord binne van koper en buite van plastiek?",
+     "aAf": "Koper gelei die elektrisiteit. Plastiek isoleer en hou dit weg van mense af."
+    },
+    {
+     "id": "g6ns13-07",
+     "q": "What holds the cables of power lines, and why?",
+     "a": "Glass or ceramic discs, because they are insulators.",
+     "qAf": "Wat hou die kabels van kraglyne vas, en hoekom?",
+     "aAf": "Glas- of keramiekskywe, want hulle is isolators."
+    },
+    {
+     "id": "g6ns13-08",
+     "q": "Why must you never touch a plug with wet hands?",
+     "a": "Your body and ordinary water let electricity through.",
+     "qAf": "Hoekom moet jy nooit met nat hande aan ’n prop raak nie?",
+     "aAf": "Jou liggaam en gewone water laat elektrisiteit deur."
+    },
+    {
+     "id": "g6ns13-09",
+     "q": "In a switch, which part must conduct and which part must insulate?",
+     "a": "The part that moves must conduct. The base must insulate.",
+     "qAf": "Watter deel van ’n skakelaar moet gelei, en watter deel moet isoleer?",
+     "aAf": "Die deel wat beweeg, moet gelei. Die basis moet isoleer."
+    }
+   ]
+  },
+  {
+   "lesson": "mains-electricity",
+   "title": {
+    "en": "Mains electricity",
+    "af": "Hoofstroom-elektrisiteit"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns15-01",
+     "q": "Name three fossil fuels.",
+     "a": "Coal, oil and natural gas.",
+     "qAf": "Noem drie fossielbrandstowwe.",
+     "aAf": "Steenkool, olie en aardgas."
+    },
+    {
+     "id": "g6ns15-02",
+     "q": "How did coal form?",
+     "a": "Dead swamp plants were covered by mud and sand, pressed together and heated over millions of years.",
+     "qAf": "Hoe het steenkool gevorm?",
+     "aAf": "Dooie moerasplante is met modder en sand bedek, en oor miljoene jare saamgepers en verhit."
+    },
+    {
+     "id": "g6ns15-03",
+     "q": "Where did the energy in coal come from in the beginning?",
+     "a": "From the Sun.",
+     "qAf": "Waar het die energie in steenkool aan die begin vandaan gekom?",
+     "aAf": "Van die Son af."
+    },
+    {
+     "id": "g6ns15-04",
+     "q": "What happens in a coal power station?",
+     "a": "Burning coal boils water. The steam turns a turbine, and the turbine turns a generator.",
+     "qAf": "Wat gebeur in ’n steenkoolkragstasie?",
+     "aAf": "Brandende steenkool kook water. Die stoom draai ’n turbine, en die turbine draai ’n generator."
+    },
+    {
+     "id": "g6ns15-05",
+     "q": "What does “non-renewable” mean?",
+     "a": "We use it much faster than it can form, so it will run out.",
+     "qAf": "Wat beteken “nie-hernubaar”?",
+     "aAf": "Ons gebruik dit baie vinniger as wat dit kan vorm, en daarom sal dit opraak."
+    },
+    {
+     "id": "g6ns15-06",
+     "q": "Name three renewable ways to generate electricity.",
+     "a": "Wind, solar panels and hydro-electric power.",
+     "qAf": "Noem drie hernubare maniere om elektrisiteit op te wek.",
+     "aAf": "Wind, sonpanele en hidroëlektriese krag."
+    },
+    {
+     "id": "g6ns15-07",
+     "q": "Which appliances use the most electricity?",
+     "a": "Appliances that make heat, such as a geyser, kettle and heater.",
+     "qAf": "Watter toestelle gebruik die meeste elektrisiteit?",
+     "aAf": "Toestelle wat hitte maak, soos ’n geiser, ketel en verwarmer."
+    },
+    {
+     "id": "g6ns15-08",
+     "q": "Give three ways to save electricity.",
+     "a": "Use LED bulbs, use a solar water heater, switch things off, boil only the water you need (any three).",
+     "qAf": "Gee drie maniere om elektrisiteit te bespaar.",
+     "aAf": "Gebruik LED-gloeilampe, gebruik ’n sonwaterverwarmer, skakel dinge af, kook net die water wat jy nodig het (enige drie)."
+    },
+    {
+     "id": "g6ns15-09",
+     "q": "Why are illegal connections dangerous?",
+     "a": "The wires often have no insulation. They can shock and kill people or start a fire.",
+     "qAf": "Hoekom is onwettige verbindings gevaarlik?",
+     "aAf": "Die drade het dikwels geen isolasie nie. Hulle kan mense skok en doodmaak of ’n brand veroorsaak."
+    },
+    {
+     "id": "g6ns15-10",
+     "q": "What is the difference between a solar panel and a solar water heater?",
+     "a": "A solar panel makes electricity. A solar water heater only makes water hot.",
+     "qAf": "Wat is die verskil tussen ’n sonpaneel en ’n sonwaterverwarmer?",
+     "aAf": "’n Sonpaneel maak elektrisiteit. ’n Sonwaterverwarmer maak net water warm."
+    }
+   ]
+  }
+ ]
+}

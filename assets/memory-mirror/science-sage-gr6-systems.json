@@ -1,0 +1,220 @@
+{
+ "id": "science-sage-gr6-systems",
+ "decks": [
+  {
+   "lesson": "circuits-solve-problems",
+   "title": {
+    "en": "Systems to solve problems",
+    "af": "Stelsels om probleme op te los"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns14-01",
+     "q": "What kinds of problems do electric circuits solve?",
+     "a": "Problems that need energy, such as seeing in the dark, warning people or moving things.",
+     "qAf": "Watter soort probleme los elektriese stroombane op?",
+     "aAf": "Probleme wat energie nodig het, soos om in die donker te sien, mense te waarsku of dinge te beweeg."
+    },
+    {
+     "id": "g6ns14-02",
+     "q": "What is the useful output of an alarm, a fan and a heater?",
+     "a": "Alarm: sound. Fan: movement. Heater: heat.",
+     "qAf": "Wat is die nuttige uitset van ’n alarm, ’n waaier en ’n verwarmer?",
+     "aAf": "Alarm: klank. Waaier: beweging. Verwarmer: hitte."
+    },
+    {
+     "id": "g6ns14-03",
+     "q": "Which output do traffic lights give, and which problem do they solve?",
+     "a": "Light. They tell cars from all sides when to go.",
+     "qAf": "Watter uitset gee verkeersligte, en watter probleem los hulle op?",
+     "aAf": "Lig. Hulle wys motors van alle kante af wanneer hulle kan ry."
+    },
+    {
+     "id": "g6ns14-04",
+     "q": "In a steady hand game, what is the switch?",
+     "a": "The metal ring and the bent wire. When they touch, the circuit closes.",
+     "qAf": "Wat is die skakelaar in ’n vaste-hand-speletjie?",
+     "aAf": "Die metaalring en die gebuigde draad. Wanneer hulle raak, word die stroombaan gesluit."
+    },
+    {
+     "id": "g6ns14-05",
+     "q": "Why must the handle of the ring be an insulator?",
+     "a": "So that the electricity does not go through the person who holds it.",
+     "qAf": "Hoekom moet die ring se handvatsel ’n isolator wees?",
+     "aAf": "Sodat die elektrisiteit nie deur die persoon gaan wat dit vashou nie."
+    },
+    {
+     "id": "g6ns14-06",
+     "q": "Name the five steps of the design process.",
+     "a": "Investigate, design, make, evaluate, communicate.",
+     "qAf": "Noem die vyf stappe van die ontwerpproses.",
+     "aAf": "Ondersoek, ontwerp, maak, evalueer, kommunikeer."
+    },
+    {
+     "id": "g6ns14-07",
+     "q": "What do you do in the evaluate step?",
+     "a": "Test the system against every specification and see what you can improve.",
+     "qAf": "Wat doen jy in die evalueerstap?",
+     "aAf": "Toets die stelsel teen elke spesifikasie en kyk wat jy kan verbeter."
+    },
+    {
+     "id": "g6ns14-08",
+     "q": "Why is heat a difficult output to make with cells?",
+     "a": "It uses the cells’ energy very quickly, and the wires can burn you.",
+     "qAf": "Hoekom is hitte ’n moeilike uitset om met selle te maak?",
+     "aAf": "Dit gebruik die selle se energie baie vinnig op, en die drade kan jou brand."
+    }
+   ]
+  },
+  {
+   "lesson": "telescopes",
+   "title": {
+    "en": "Systems for looking into space",
+    "af": "Stelsels om in die ruimte in te kyk"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns19-01",
+     "q": "What does a telescope do?",
+     "a": "It collects light or radio waves from space, so that we can gather information about things far away.",
+     "qAf": "Wat doen ’n teleskoop?",
+     "aAf": "Dit vang lig of radiogolwe uit die ruimte, sodat ons inligting oor dinge ver weg kan insamel."
+    },
+    {
+     "id": "g6ns19-02",
+     "q": "What do the two lenses in a simple telescope do?",
+     "a": "The big lens collects light. The eyepiece makes the picture look bigger.",
+     "qAf": "Wat doen die twee lense in ’n eenvoudige teleskoop?",
+     "aAf": "Die groot lens vang lig. Die oogstuk laat die beeld groter lyk."
+    },
+    {
+     "id": "g6ns19-03",
+     "q": "Why must you never look at the Sun through a telescope?",
+     "a": "It can blind you at once.",
+     "qAf": "Hoekom moet jy nooit deur ’n teleskoop na die Son kyk nie?",
+     "aAf": "Dit kan jou dadelik blind maak."
+    },
+    {
+     "id": "g6ns19-04",
+     "q": "What is SALT, and where is it?",
+     "a": "The Southern African Large Telescope, near Sutherland in the Northern Cape.",
+     "qAf": "Wat is SALT, en waar is dit?",
+     "aAf": "Die Suider-Afrikaanse Groot Teleskoop, naby Sutherland in die Noord-Kaap."
+    },
+    {
+     "id": "g6ns19-05",
+     "q": "What does SALT use to collect light?",
+     "a": "A mirror about 11 metres wide, made of 91 pieces with six sides each.",
+     "qAf": "Wat gebruik SALT om lig te vang?",
+     "aAf": "’n Spieël van omtrent 11 meter breed, met 91 stukke wat elk ses sye het."
+    },
+    {
+     "id": "g6ns19-06",
+     "q": "Give three reasons why Sutherland is a good place for SALT.",
+     "a": "It is dark, dry with clear skies, and high.",
+     "qAf": "Gee drie redes hoekom Sutherland ’n goeie plek vir SALT is.",
+     "aAf": "Dit is donker, droog met helder lug, en hoog."
+    },
+    {
+     "id": "g6ns19-07",
+     "q": "What does a radio telescope collect, and with what?",
+     "a": "Radio waves from space, with a big dish.",
+     "qAf": "Wat vang ’n radioteleskoop, en waarmee?",
+     "aAf": "Radiogolwe uit die ruimte, met ’n groot skottel."
+    },
+    {
+     "id": "g6ns19-08",
+     "q": "What do MeerKAT and the SKA have in common?",
+     "a": "Both use many dishes that work together as one giant radio telescope.",
+     "qAf": "Wat het MeerKAT en die SKA in gemeen?",
+     "aAf": "Albei gebruik baie skottels wat soos een reuse-radioteleskoop saamwerk."
+    },
+    {
+     "id": "g6ns19-09",
+     "q": "Why are the radio telescopes far from towns?",
+     "a": "Cellphones, radios and cars make radio waves that would disturb the weak signals from space.",
+     "qAf": "Hoekom is die radioteleskope ver van dorpe af?",
+     "aAf": "Selfone, radio’s en motors maak radiogolwe wat die swak seine uit die ruimte sou steur."
+    }
+   ]
+  },
+  {
+   "lesson": "moon-mars-rovers",
+   "title": {
+    "en": "Systems to explore the Moon and Mars",
+    "af": "Stelsels om die Maan en Mars te verken"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns20-01",
+     "q": "What is the main difference between a Moon Rover and a Mars Rover?",
+     "a": "Astronauts drove the Moon Rover. A Mars Rover is a robot without a driver.",
+     "qAf": "Wat is die grootste verskil tussen ’n maanrover en ’n Marsrover?",
+     "aAf": "Ruimtevaarders het die maanrover bestuur. ’n Marsrover is ’n robot sonder ’n bestuurder."
+    },
+    {
+     "id": "g6ns20-02",
+     "q": "Have people been to the Moon and to Mars?",
+     "a": "Twelve astronauts have walked on the Moon. No person has been to Mars.",
+     "qAf": "Was mense al op die Maan en op Mars?",
+     "aAf": "Twaalf ruimtevaarders het op die Maan geloop. Geen mens was nog op Mars nie."
+    },
+    {
+     "id": "g6ns20-03",
+     "q": "Name two Mars Rovers.",
+     "a": "Opportunity, Curiosity, Perseverance (any two).",
+     "qAf": "Noem twee Marsrovers.",
+     "aAf": "Opportunity, Curiosity, Perseverance (enige twee)."
+    },
+    {
+     "id": "g6ns20-04",
+     "q": "What does a Mars Rover’s mechanical arm do?",
+     "a": "It reaches out, drills into rocks and collects samples.",
+     "qAf": "Wat doen ’n Marsrover se meganiese arm?",
+     "aAf": "Dit reik uit, boor in rotse en samel monsters in."
+    },
+    {
+     "id": "g6ns20-05",
+     "q": "What does a rover’s antenna do?",
+     "a": "It receives commands from the Earth and sends back photos and information.",
+     "qAf": "Wat doen ’n rover se antenna?",
+     "aAf": "Dit ontvang opdragte van die Aarde af en stuur foto’s en inligting terug."
+    },
+    {
+     "id": "g6ns20-06",
+     "q": "What do solar panels do on a rover?",
+     "a": "They change sunlight into electricity.",
+     "qAf": "Wat doen sonpanele op ’n rover?",
+     "aAf": "Hulle verander sonlig in elektrisiteit."
+    },
+    {
+     "id": "g6ns20-07",
+     "q": "Why can nobody steer a Mars Rover with a joystick?",
+     "a": "A signal takes between 3 and 22 minutes to reach Mars, so the team sends a list of commands.",
+     "qAf": "Hoekom kan niemand ’n Marsrover met ’n stuurstok bestuur nie?",
+     "aAf": "’n Sein neem tussen 3 en 22 minute om by Mars te kom, en daarom stuur die span ’n lys opdragte."
+    },
+    {
+     "id": "g6ns20-08",
+     "q": "What do wheels and axles need in a good model rover?",
+     "a": "They must turn easily and stay on.",
+     "qAf": "Wat is belangrik vir die wiele en asse van ’n goeie modelrover?",
+     "aAf": "Hulle moet maklik draai en mag nie afval nie."
+    },
+    {
+     "id": "g6ns20-09",
+     "q": "How do you make a ramp test fair?",
+     "a": "All the rovers start at the same height on the same ramp.",
+     "qAf": "Hoe maak jy ’n oprittoets regverdig?",
+     "aAf": "Al die rovers begin op dieselfde hoogte op dieselfde oprit."
+    }
+   ]
+  }
+ ]
+}

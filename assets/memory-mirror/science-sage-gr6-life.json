@@ -1,0 +1,329 @@
+{
+ "id": "science-sage-gr6-life",
+ "decks": [
+  {
+   "lesson": "photosynthesis",
+   "title": {
+    "en": "Photosynthesis",
+    "af": "Fotosintese"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns1-01",
+     "q": "What is photosynthesis?",
+     "a": "The process in which plants use the energy of sunlight to make their own food (glucose).",
+     "qAf": "Wat is fotosintese?",
+     "aAf": "Die proses waarin plante die energie van sonlig gebruik om hul eie kos (glukose) te maak."
+    },
+    {
+     "id": "g6ns1-02",
+     "q": "What goes into a leaf for photosynthesis?",
+     "a": "Carbon dioxide, water and sunlight energy.",
+     "qAf": "Wat gaan vir fotosintese in ’n blaar in?",
+     "aAf": "Koolstofdioksied, water en sonligenergie."
+    },
+    {
+     "id": "g6ns1-03",
+     "q": "What comes out of photosynthesis?",
+     "a": "Glucose and oxygen.",
+     "qAf": "Wat kom uit fotosintese?",
+     "aAf": "Glukose en suurstof."
+    },
+    {
+     "id": "g6ns1-04",
+     "q": "What is chlorophyll?",
+     "a": "The green colouring in leaves that catches the energy of sunlight.",
+     "qAf": "Wat is chlorofil?",
+     "aAf": "Die groen kleurstof in blare wat die energie van sonlig vang."
+    },
+    {
+     "id": "g6ns1-05",
+     "q": "How does water get to the leaves?",
+     "a": "The roots take it in, and the stem carries it up to the leaves.",
+     "qAf": "Hoe kom water by die blare?",
+     "aAf": "Die wortels neem dit op, en die stingel vervoer dit op na die blare."
+    },
+    {
+     "id": "g6ns1-06",
+     "q": "What do plants change some of their glucose into, and where do they store it?",
+     "a": "Into starch. They store it in leaves, stems, roots, flowers, fruits and seeds.",
+     "qAf": "Waarin verander plante van hul glukose, en waar berg hulle dit?",
+     "aAf": "In stysel. Hulle berg dit in blare, stingels, wortels, blomme, vrugte en sade."
+    },
+    {
+     "id": "g6ns1-07",
+     "q": "How do you test a food for starch?",
+     "a": "Put iodine solution on it. It turns blue-black if there is starch.",
+     "qAf": "Hoe toets jy kos vir stysel?",
+     "aAf": "Drup jodiumoplossing daarop. Dit word blouswart as daar stysel is."
+    },
+    {
+     "id": "g6ns1-08",
+     "q": "Give two differences between glucose and starch.",
+     "a": "Glucose is sweet and dissolves easily. Starch is not sweet and does not dissolve in cold water.",
+     "qAf": "Gee twee verskille tussen glukose en stysel.",
+     "aAf": "Glukose is soet en los maklik op. Stysel is nie soet nie en los nie in koue water op nie."
+    },
+    {
+     "id": "g6ns1-09",
+     "q": "How do plants and animals help each other with gases?",
+     "a": "Plants give off oxygen that animals breathe in. Animals breathe out carbon dioxide that plants use.",
+     "qAf": "Hoe help plante en diere mekaar met gasse?",
+     "aAf": "Plante gee suurstof af wat diere inasem. Diere asem koolstofdioksied uit wat plante gebruik."
+    },
+    {
+     "id": "g6ns1-10",
+     "q": "Why is there no photosynthesis in the dark?",
+     "a": "Because plants need the energy of light for it.",
+     "qAf": "Hoekom is daar geen fotosintese in die donker nie?",
+     "aAf": "Omdat plante die energie van lig daarvoor nodig het."
+    }
+   ]
+  },
+  {
+   "lesson": "nutrients-in-food",
+   "title": {
+    "en": "Nutrients in food",
+    "af": "Voedingstowwe in kos"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns2-01",
+     "q": "What are nutrients?",
+     "a": "The substances in food that your body needs.",
+     "qAf": "Wat is voedingstowwe?",
+     "aAf": "Die stowwe in kos wat jou liggaam nodig het."
+    },
+    {
+     "id": "g6ns2-02",
+     "q": "Name the four food groups.",
+     "a": "Carbohydrates, proteins, fats and oils, and vitamins and minerals.",
+     "qAf": "Noem die vier voedselgroepe.",
+     "aAf": "Koolhidrate, proteïene, vette en olies, en vitamiene en minerale."
+    },
+    {
+     "id": "g6ns2-03",
+     "q": "What does the body use carbohydrates for? Give two examples.",
+     "a": "For energy. Examples: bread, mealie meal, potato, rice, pasta, sugar (any two).",
+     "qAf": "Waarvoor gebruik die liggaam koolhidrate? Gee twee voorbeelde.",
+     "aAf": "Vir energie. Voorbeelde: brood, mieliemeel, aartappel, rys, pasta, suiker (enige twee)."
+    },
+    {
+     "id": "g6ns2-04",
+     "q": "What does the body use proteins for? Give two examples.",
+     "a": "For growth and repair. Examples: eggs, beans, meat, fish, cheese (any two).",
+     "qAf": "Waarvoor gebruik die liggaam proteïene? Gee twee voorbeelde.",
+     "aAf": "Vir groei en herstel. Voorbeelde: eiers, bone, vleis, vis, kaas (enige twee)."
+    },
+    {
+     "id": "g6ns2-05",
+     "q": "What do fats and oils do in the body?",
+     "a": "They store energy, keep the body warm, and protect nerves and organs.",
+     "qAf": "Wat doen vette en olies in die liggaam?",
+     "aAf": "Hulle berg energie, hou die liggaam warm, en beskerm senuwees en organe."
+    },
+    {
+     "id": "g6ns2-06",
+     "q": "What do vitamins and minerals do?",
+     "a": "They keep bones, teeth and the immune system healthy.",
+     "qAf": "Wat doen vitamiene en minerale?",
+     "aAf": "Hulle hou bene, tande en die immuunstelsel gesond."
+    },
+    {
+     "id": "g6ns2-07",
+     "q": "What does your immune system do?",
+     "a": "It fights germs.",
+     "qAf": "Wat doen jou immuunstelsel?",
+     "aAf": "Dit beveg kieme."
+    },
+    {
+     "id": "g6ns2-08",
+     "q": "Why do we call an egg a protein food if it also contains fat and vitamins?",
+     "a": "We group a food by its main nutrient. Most natural foods contain a mixture of nutrients.",
+     "qAf": "Hoekom noem ons ’n eier ’n proteïenkos as dit ook vet en vitamiene bevat?",
+     "aAf": "Ons groepeer ’n kos volgens sy vernaamste voedingstof. Die meeste natuurlike kosse bevat ’n mengsel van voedingstowwe."
+    },
+    {
+     "id": "g6ns2-09",
+     "q": "What do preservatives do?",
+     "a": "They make food last longer.",
+     "qAf": "Wat doen preserveermiddels?",
+     "aAf": "Hulle laat kos langer hou."
+    },
+    {
+     "id": "g6ns2-10",
+     "q": "Which ingredient comes first on a food label?",
+     "a": "The ingredient there is most of.",
+     "qAf": "Watter bestanddeel staan eerste op ’n voedseletiket?",
+     "aAf": "Die bestanddeel waarvan daar die meeste is."
+    }
+   ]
+  },
+  {
+   "lesson": "nutrition",
+   "title": {
+    "en": "Nutrition",
+    "af": "Voeding"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns3-01",
+     "q": "What is a diet?",
+     "a": "The selection of foods you eat every day.",
+     "qAf": "Wat is ’n dieet?",
+     "aAf": "Die verskeidenheid kosse wat jy elke dag eet."
+    },
+    {
+     "id": "g6ns3-02",
+     "q": "What is a balanced diet?",
+     "a": "Enough food from all four nutrient groups, with water and fibre.",
+     "qAf": "Wat is ’n gebalanseerde dieet?",
+     "aAf": "Genoeg kos uit al vier voedingstofgroepe, met water en vesel."
+    },
+    {
+     "id": "g6ns3-03",
+     "q": "Why do we need water?",
+     "a": "It carries nutrients around the body and helps to cool us down.",
+     "qAf": "Hoekom het ons water nodig?",
+     "aAf": "Dit vervoer voedingstowwe deur die liggaam en help om ons af te koel."
+    },
+    {
+     "id": "g6ns3-04",
+     "q": "What is fibre, and what does it do?",
+     "a": "The part of plants that we cannot digest. It helps food and waste to move through the intestines.",
+     "qAf": "Wat is vesel, en wat doen dit?",
+     "aAf": "Die deel van plante wat ons nie kan verteer nie. Dit help kos en afval om deur die derms te beweeg."
+    },
+    {
+     "id": "g6ns3-05",
+     "q": "Name two foods with fibre and two without.",
+     "a": "With: fruit, vegetables, beans, brown bread. Without: meat, eggs, cheese.",
+     "qAf": "Noem twee kosse met vesel en twee daarsonder.",
+     "aAf": "Met: vrugte, groente, bone, bruinbrood. Daarsonder: vleis, eiers, kaas."
+    },
+    {
+     "id": "g6ns3-06",
+     "q": "How does sugar cause tooth decay?",
+     "a": "Germs in the mouth use sugar to make acid, which damages teeth.",
+     "qAf": "Hoe veroorsaak suiker tandbederf?",
+     "aAf": "Kieme in die mond gebruik suiker om suur te maak, wat tande beskadig."
+    },
+    {
+     "id": "g6ns3-07",
+     "q": "What is a deficiency disease?",
+     "a": "An illness that you get because you have too little of a nutrient.",
+     "qAf": "Wat is ’n gebreksiekte?",
+     "aAf": "’n Siekte wat jy kry omdat jy te min van ’n voedingstof inkry."
+    },
+    {
+     "id": "g6ns3-08",
+     "q": "Too little vitamin C causes …? Name a sign.",
+     "a": "Scurvy. Gums bleed and wounds heal slowly.",
+     "qAf": "Te min vitamien C veroorsaak …? Noem ’n teken.",
+     "aAf": "Skeurbuik. Tandvleis bloei en wonde genees stadig."
+    },
+    {
+     "id": "g6ns3-09",
+     "q": "What causes rickets, and what happens to the bones?",
+     "a": "Too little vitamin D or calcium. The bones are soft and bend.",
+     "qAf": "Wat veroorsaak ragitis, en wat gebeur met die bene?",
+     "aAf": "Te min vitamien D of kalsium. Die bene is sag en buig."
+    },
+    {
+     "id": "g6ns3-10",
+     "q": "Which nutrient is often too low in a person with anaemia?",
+     "a": "Iron. The person is pale and tired.",
+     "qAf": "Van watter voedingstof het ’n mens met bloedarmoede dikwels te min?",
+     "aAf": "Yster. Die persoon is bleek en moeg."
+    }
+   ]
+  },
+  {
+   "lesson": "ecosystems-food-webs",
+   "title": {
+    "en": "Ecosystems and food webs",
+    "af": "Ekosisteme en voedselwebbe"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g6ns5-01",
+     "q": "What is an ecosystem?",
+     "a": "An area where living and non-living things depend on each other.",
+     "qAf": "Wat is ’n ekosisteem?",
+     "aAf": "’n Gebied waar lewende en nie-lewende dinge van mekaar afhanklik is."
+    },
+    {
+     "id": "g6ns5-02",
+     "q": "Name four non-living things in an ecosystem.",
+     "a": "Air, water, sunlight and soil.",
+     "qAf": "Noem vier nie-lewende dinge in ’n ekosisteem.",
+     "aAf": "Lug, water, sonlig en grond."
+    },
+    {
+     "id": "g6ns5-03",
+     "q": "Name four kinds of ecosystem in South Africa.",
+     "a": "Rivers, mountains, sea, rocky shores, ponds, wetlands, grasslands, forests, deserts (any four).",
+     "qAf": "Noem vier soorte ekosisteme in Suid-Afrika.",
+     "aAf": "Riviere, berge, see, rotsagtige kuste, damme, vleilande, grasvelde, woude, woestyne (enige vier)."
+    },
+    {
+     "id": "g6ns5-04",
+     "q": "What is biodiversity?",
+     "a": "Many different kinds of plants, animals and habitats.",
+     "qAf": "Wat is biodiversiteit?",
+     "aAf": "Baie verskillende soorte plante, diere en habitatte."
+    },
+    {
+     "id": "g6ns5-05",
+     "q": "What are producers?",
+     "a": "Plants. They make their own food by photosynthesis.",
+     "qAf": "Wat is produsente?",
+     "aAf": "Plante. Hulle maak hul eie kos deur fotosintese."
+    },
+    {
+     "id": "g6ns5-06",
+     "q": "What do herbivores, carnivores and omnivores eat?",
+     "a": "Herbivores eat plants, carnivores eat animals, and omnivores eat both.",
+     "qAf": "Wat eet herbivore, karnivore en omnivore?",
+     "aAf": "Herbivore eet plante, karnivore eet diere, en omnivore eet albei."
+    },
+    {
+     "id": "g6ns5-07",
+     "q": "What do decomposers do?",
+     "a": "They break down dead plants and animals and return nutrients to the soil.",
+     "qAf": "Wat doen ontbinders?",
+     "aAf": "Hulle breek dooie plante en diere af en gee voedingstowwe aan die grond terug."
+    },
+    {
+     "id": "g6ns5-08",
+     "q": "What does the arrow in a food web mean?",
+     "a": "“Is eaten by”. It points the way the energy goes.",
+     "qAf": "Wat beteken die pyl in ’n voedselweb?",
+     "aAf": "“Word geëet deur”. Dit wys waarheen die energie gaan."
+    },
+    {
+     "id": "g6ns5-09",
+     "q": "What is the difference between a food chain and a food web?",
+     "a": "A food chain shows only one path. A food web joins many food chains.",
+     "qAf": "Wat is die verskil tussen ’n voedselketting en ’n voedselweb?",
+     "aAf": "’n Voedselketting wys net een pad. ’n Voedselweb verbind baie voedselkettings."
+    },
+    {
+     "id": "g6ns5-10",
+     "q": "Name three threats to an ecosystem.",
+     "a": "Litter, dirty water, fires, invasive alien plants, cutting down trees (any three).",
+     "qAf": "Noem drie bedreigings vir ’n ekosisteem.",
+     "aAf": "Rommel, vuil water, brande, uitheemse indringerplante, bome wat afgekap word (enige drie)."
+    }
+   ]
+  }
+ ]
+}

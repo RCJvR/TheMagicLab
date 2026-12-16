@@ -238,6 +238,90 @@
         "en": "Planet Earth and Beyond",
         "af": "Planeet Aarde en die Ruimte"
       }
+    },
+    {
+      "id": "science-sage-gr6-life",
+      "file": "science-sage-gr6-life.json",
+      "path": "science-sage/gr6/life",
+      "grade": 6,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Life and Living",
+        "af": "Lewe en Lewende Dinge"
+      }
+    },
+    {
+      "id": "science-sage-gr6-matter",
+      "file": "science-sage-gr6-matter.json",
+      "path": "science-sage/gr6/matter",
+      "grade": 6,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Matter and Materials",
+        "af": "Materie en Materiale"
+      }
+    },
+    {
+      "id": "science-sage-gr6-processing",
+      "file": "science-sage-gr6-processing.json",
+      "path": "science-sage/gr6/processing",
+      "grade": 6,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Processing",
+        "af": "Prosessering"
+      }
+    },
+    {
+      "id": "science-sage-gr6-energy",
+      "file": "science-sage-gr6-energy.json",
+      "path": "science-sage/gr6/energy",
+      "grade": 6,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Energy and Change",
+        "af": "Energie en Verandering"
+      }
+    },
+    {
+      "id": "science-sage-gr6-systems",
+      "file": "science-sage-gr6-systems.json",
+      "path": "science-sage/gr6/systems",
+      "grade": 6,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Systems and Control",
+        "af": "Stelsels en Beheer"
+      }
+    },
+    {
+      "id": "science-sage-gr6-earth",
+      "file": "science-sage-gr6-earth.json",
+      "path": "science-sage/gr6/earth",
+      "grade": 6,
+      "subject": {
+        "en": "Natural Sciences & Technology",
+        "af": "Natuurwetenskappe en Tegnologie"
+      },
+      "part": {
+        "en": "Planet Earth and Beyond",
+        "af": "Planeet Aarde en die Ruimte"
+      }
     }
   ]
 }

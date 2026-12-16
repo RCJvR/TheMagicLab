@@ -1,0 +1,373 @@
+{
+ "id": "gr6-ns-term3",
+ "rev": 1,
+ "title": "Grade 6 Natural Sciences & Technology: Term 3 Test",
+ "titleAf": "Graad 6 Natuurwetenskappe en Tegnologie: Kwartaal 3-toets",
+ "grade": 6,
+ "subject": "Natural Sciences & Technology",
+ "subjectAf": "Natuurwetenskappe en Tegnologie",
+ "minutes": 25,
+ "topics": {
+  "circuits": "Electric circuits",
+  "conductors": "Conductors and insulators",
+  "problems": "Systems to solve problems",
+  "mains": "Mains electricity"
+ },
+ "topicsAf": {
+  "circuits": "Elektriese stroombane",
+  "conductors": "Geleiers en isolators",
+  "problems": "Stelsels om probleme op te los",
+  "mains": "Hoofstroom-elektrisiteit"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "circuits",
+     "skill": "application",
+     "q": "A bulb in a circuit is on. What happens when you open the switch?",
+     "qAf": "’n Gloeilamp in ’n stroombaan is aan. Wat gebeur wanneer jy die skakelaar oopmaak?",
+     "options": [
+      "The bulb goes off, because there is a gap",
+      "The bulb shines brighter",
+      "Nothing changes",
+      "The cell gets fuller"
+     ],
+     "optionsAf": [
+      "Die gloeilamp gaan af, want daar is ’n gaping",
+      "Die gloeilamp skyn helderder",
+      "Niks verander nie",
+      "Die sel word voller"
+     ],
+     "answer": 0,
+     "explain": "An open switch is a gap, and a circuit works only if the pathway is complete.",
+     "explainAf": "’n Oop skakelaar is ’n gaping, en ’n stroombaan werk net as die pad volledig is."
+    },
+    {
+     "type": "mcq",
+     "topic": "circuits",
+     "q": "What is a battery?",
+     "qAf": "Wat is ’n battery?",
+     "options": [
+      "Two or more cells that are connected",
+      "A device that makes sound",
+      "A gap in a circuit",
+      "A wire covered with plastic"
+     ],
+     "optionsAf": [
+      "Twee of meer selle wat verbind is",
+      "’n Toestel wat klank maak",
+      "’n Gaping in ’n stroombaan",
+      "’n Draad wat met plastiek bedek is"
+     ],
+     "answer": 0,
+     "explain": "One cell is a source of energy. Connected cells make a battery.",
+     "explainAf": "Een sel is ’n energiebron. Selle wat verbind is, vorm ’n battery."
+    },
+    {
+     "type": "mcq",
+     "topic": "conductors",
+     "skill": "application",
+     "q": "You put an object in the gap of a test circuit, and the bulb lights up. Which object could it be?",
+     "qAf": "Jy sit ’n voorwerp in die gaping van ’n toetsstroombaan, en die gloeilamp brand. Watter voorwerp kan dit wees?",
+     "options": [
+      "A steel nail",
+      "A plastic ruler",
+      "A piece of chalk",
+      "An eraser"
+     ],
+     "optionsAf": [
+      "’n Staalspyker",
+      "’n Plastiekliniaal",
+      "’n Stuk kryt",
+      "’n Uitveër"
+     ],
+     "answer": 0,
+     "explain": "Steel is a metal, and it conducts electricity. The others are insulators.",
+     "explainAf": "Staal is ’n metaal, en dit gelei elektrisiteit. Die ander is isolators."
+    },
+    {
+     "type": "mcq",
+     "topic": "conductors",
+     "q": "Why do glass or ceramic discs hold the cables on a pylon?",
+     "qAf": "Hoekom hou glas- of keramiekskywe die kabels aan ’n kragmas vas?",
+     "options": [
+      "They are insulators",
+      "They are conductors",
+      "They are magnetic",
+      "They make light"
+     ],
+     "optionsAf": [
+      "Hulle is isolators",
+      "Hulle is geleiers",
+      "Hulle is magneties",
+      "Hulle maak lig"
+     ],
+     "answer": 0,
+     "explain": "The insulator stops the electricity from going into the metal pylon.",
+     "explainAf": "Die isolator keer dat die elektrisiteit in die metaalkragmas ingaan."
+    },
+    {
+     "type": "mcq",
+     "topic": "problems",
+     "skill": "application",
+     "q": "A grandmother who is deaf cannot hear a knock at the door. Which device would help her the most?",
+     "qAf": "’n Ouma wat doof is, kan nie hoor as iemand aan die deur klop nie. Watter toestel sal haar die meeste help?",
+     "options": [
+      "A bulb that lights up when someone presses the switch",
+      "A buzzer in the kitchen",
+      "A louder door knocker",
+      "A heater at the door"
+     ],
+     "optionsAf": [
+      "’n Gloeilamp wat brand wanneer iemand die skakelaar druk",
+      "’n Gonser in die kombuis",
+      "’n Harder deurklopper",
+      "’n Verwarmer by die deur"
+     ],
+     "answer": 0,
+     "explain": "She needs an output that she can see, so light is better than sound.",
+     "explainAf": "Sy het ’n uitset nodig wat sy kan sien, en daarom is lig beter as klank."
+    },
+    {
+     "type": "mcq",
+     "topic": "mains",
+     "q": "What turns the turbine in a coal power station?",
+     "qAf": "Wat draai die turbine in ’n steenkoolkragstasie?",
+     "options": [
+      "Steam",
+      "Smoke",
+      "Electricity",
+      "Coal dust"
+     ],
+     "optionsAf": [
+      "Stoom",
+      "Rook",
+      "Elektrisiteit",
+      "Steenkoolstof"
+     ],
+     "answer": 0,
+     "explain": "Burning coal boils water. The steam pushes the blades of the turbine.",
+     "explainAf": "Brandende steenkool kook water. Die stoom stoot teen die turbine se lemme."
+    },
+    {
+     "type": "mcq",
+     "topic": "mains",
+     "skill": "application",
+     "q": "A family wants to use less electricity. Which change will save the most?",
+     "qAf": "’n Gesin wil minder elektrisiteit gebruik. Watter verandering sal die meeste bespaar?",
+     "options": [
+      "Use the geyser less",
+      "Switch off the radio",
+      "Switch off one LED bulb",
+      "Turn the TV around"
+     ],
+     "optionsAf": [
+      "Gebruik die geiser minder",
+      "Skakel die radio af",
+      "Skakel een LED-gloeilamp af",
+      "Draai die TV om"
+     ],
+     "answer": 0,
+     "explain": "Appliances that make heat need the most electricity. A geyser uses about 3 000 W.",
+     "explainAf": "Toestelle wat hitte maak, het die meeste elektrisiteit nodig. ’n Geiser gebruik omtrent 3 000 W."
+    },
+    {
+     "type": "mcq",
+     "topic": "mains",
+     "q": "Which of these is a renewable source of energy?",
+     "qAf": "Watter een hiervan is ’n hernubare energiebron?",
+     "options": [
+      "Wind",
+      "Coal",
+      "Oil",
+      "Natural gas"
+     ],
+     "optionsAf": [
+      "Wind",
+      "Steenkool",
+      "Olie",
+      "Aardgas"
+     ],
+     "answer": 0,
+     "explain": "Wind does not run out. Coal, oil and natural gas are fossil fuels.",
+     "explainAf": "Wind raak nie op nie. Steenkool, olie en aardgas is fossielbrandstowwe."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "circuits",
+     "q": "In the symbol for a cell, the long thin line is the positive end.",
+     "qAf": "In die simbool vir ’n sel is die lang dun lyn die positiewe kant.",
+     "answer": true,
+     "explain": "The short thick line is the negative end.",
+     "explainAf": "Die kort dik lyn is die negatiewe kant."
+    },
+    {
+     "type": "tf",
+     "topic": "conductors",
+     "q": "Rubber is a good conductor of electricity.",
+     "qAf": "Rubber is ’n goeie geleier van elektrisiteit.",
+     "answer": false,
+     "explain": "Rubber is an insulator. That is why electricians wear rubber gloves.",
+     "explainAf": "Rubber is ’n isolator. Daarom dra elektrisiëns rubberhandskoene."
+    },
+    {
+     "type": "tf",
+     "topic": "problems",
+     "q": "In a steady hand game, the circuit closes when the ring touches the wire.",
+     "qAf": "In ’n vaste-hand-speletjie word die stroombaan gesluit wanneer die ring aan die draad raak.",
+     "answer": true,
+     "explain": "The ring and the wire work as a switch, and then the buzzer sounds.",
+     "explainAf": "Die ring en die draad werk soos ’n skakelaar, en dan maak die gonser ’n geluid."
+    },
+    {
+     "type": "tf",
+     "topic": "mains",
+     "q": "The energy in coal came from the Sun in the beginning.",
+     "qAf": "Die energie in steenkool het aan die begin van die Son af gekom.",
+     "answer": true,
+     "explain": "The plants that became coal used sunlight to grow.",
+     "explainAf": "Die plante wat steenkool geword het, het sonlig gebruik om te groei."
+    },
+    {
+     "type": "tf",
+     "topic": "mains",
+     "q": "It is safe to touch a wire that lies on the ground.",
+     "qAf": "Dit is veilig om aan ’n draad te raak wat op die grond lê.",
+     "answer": false,
+     "explain": "It may be live and can kill you. Stay away and tell an adult.",
+     "explainAf": "Daar kan krag in wees, en dit kan jou doodmaak. Bly weg en sê vir ’n volwassene."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "circuits",
+     "q": "Match each part of a circuit to its job.",
+     "qAf": "Pas elke deel van ’n stroombaan by sy taak.",
+     "pairs": [
+      [
+       "Cell",
+       "The source of energy"
+      ],
+      [
+       "Copper wires",
+       "Join all the parts"
+      ],
+      [
+       "Motor",
+       "Gives movement"
+      ],
+      [
+       "Buzzer",
+       "Gives sound"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Sel",
+       "Die energiebron"
+      ],
+      [
+       "Koperdrade",
+       "Verbind al die dele"
+      ],
+      [
+       "Motor",
+       "Gee beweging"
+      ],
+      [
+       "Gonser",
+       "Gee klank"
+      ]
+     ],
+     "explain": "A circuit is a system that transfers energy from a source to a device.",
+     "explainAf": "’n Stroombaan is ’n stelsel wat energie van ’n bron na ’n toestel oordra."
+    },
+    {
+     "type": "order",
+     "topic": "mains",
+     "q": "How did coal form? Put the steps in order.",
+     "qAf": "Hoe het steenkool gevorm? Sit die stappe in volgorde.",
+     "steps": [
+      "Plants in swamps grew with energy from the Sun",
+      "The plants died and fell into the water",
+      "Mud and sand covered the layers of dead plants",
+      "The layers were pressed together and changed into coal"
+     ],
+     "stepsAf": [
+      "Plante in moerasse het met energie van die Son gegroei",
+      "Die plante het doodgegaan en in die water geval",
+      "Modder en sand het die lae dooie plante bedek",
+      "Die lae is saamgepers en het in steenkool verander"
+     ],
+     "explain": "This took millions of years. That is why coal is non-renewable.",
+     "explainAf": "Dit het miljoene jare geneem. Daarom is steenkool nie-hernubaar."
+    },
+    {
+     "type": "pairs",
+     "topic": "problems",
+     "q": "Find the pairs: each problem and the system that solves it.",
+     "qAf": "Vind die pare: elke probleem en die stelsel wat dit oplos.",
+     "pairs": [
+      [
+       "The road is dark",
+       "Street lights"
+      ],
+      [
+       "Someone breaks in",
+       "Alarm"
+      ],
+      [
+       "The room is hot",
+       "Fan"
+      ],
+      [
+       "The room is cold",
+       "Heater"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Die pad is donker",
+       "Straatligte"
+      ],
+      [
+       "Iemand breek in",
+       "Alarm"
+      ],
+      [
+       "Die kamer is warm",
+       "Waaier"
+      ],
+      [
+       "Die kamer is koud",
+       "Verwarmer"
+      ]
+     ],
+     "explain": "Each system has a different useful output: light, sound, movement or heat.",
+     "explainAf": "Elke stelsel het ’n ander nuttige uitset: lig, klank, beweging of hitte."
+    }
+   ]
+  }
+ ]
+}
