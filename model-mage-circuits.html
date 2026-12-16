@@ -59,73 +59,61 @@
               text-decoration:none;transition:all 120ms;white-space:nowrap;}
     .nav-link:hover{color:var(--text);border-color:var(--text-3);}
 
-    .toolbar{flex-shrink:0;background:rgba(10,15,32,0.95);border-bottom:1px solid var(--border);
-             display:flex;padding:8px 10px;}
     /* Parts tray: a sidebar beside the board, so the board keeps the
        height of the screen (it used to sit above the board and take up to
        340px of it). On phones it becomes one sideways-scrolling strip. */
-    .parts-panel{width:216px;flex-shrink:0;overflow-y:auto;background:var(--bg2);
-                 border-right:1px solid var(--border);padding:10px 8px;
-                 display:flex;flex-direction:column;gap:12px;}
+    .parts-panel{width:268px;flex-shrink:0;overflow-y:auto;background:var(--bg2);
+                 border-right:1px solid var(--border);padding:14px 10px;
+                 display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--line-hard) transparent;}
     .comp-cat-row{display:flex;flex-direction:column;gap:4px;}
     .comp-cat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
-    .toolbar-actions{flex:1;display:flex;align-items:center;gap:6px;}
-    .toolbar-actions .examples-sel{flex:0 1 300px;min-width:0;}
-    .toolbar-actions .run-btn{margin-left:auto;}
+    .hdr-right .examples-sel{width:150px;flex-shrink:1;min-width:0;height:36px;border-radius:99px;padding:0 12px;}
+    .hdr-sep{width:1px;height:22px;background:var(--border);margin:0 4px;flex-shrink:0;}
+    .run-group{display:flex;flex-shrink:0;margin-right:4px;}
     .examples-sel{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--border);
               background:var(--surface);color:var(--text);font-size:0.76rem;font-weight:600;
               cursor:pointer;font-family:inherit;}
-    .examples-sel:focus:not(:focus-visible){outline:none;border-color:rgba(245,158,11,0.5);}
+    .examples-sel:focus:not(:focus-visible){outline:none;border-color:color-mix(in srgb, var(--accent2) 50%, transparent);}
     .comp-btn{min-height:56px;min-width:0;padding:5px 3px;border-radius:8px;border:1px solid transparent;
-            background:none;color:var(--text2);font-size:0.62rem;font-weight:600;line-height:1.15;text-align:center;
+            background:none;color:var(--text2);font-size:0.69rem;font-weight:600;line-height:1.2;text-align:center;
             cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
             font-family:inherit;transition:background 100ms,color 100ms;flex-shrink:0;}
     .comp-btn:hover{background:var(--surface);color:var(--text);}
-    .comp-btn.active{background:rgba(245,158,11,0.18);color:var(--accent2);border-color:rgba(245,158,11,0.4);}
+    .comp-btn.active{background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);border-color:color-mix(in srgb, var(--accent2) 40%, transparent);}
     .comp-btn .ci{font-size:18px;line-height:1;}
-    .tb-sep{width:1px;height:32px;background:var(--border);margin:0 6px;flex-shrink:0;}
-    .comp-cat-label{font-size:0.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-                    color:var(--accent2);flex-shrink:0;white-space:nowrap;}
-    .run-btn{height:36px;padding:0 16px;border-radius:8px;border:none;font-weight:700;font-size:0.8rem;
+    .comp-btn.wide{grid-column:span 2;}
+    .comp-cat-label{font-size:0.78rem;font-weight:700;color:var(--text);padding-left:4px;flex-shrink:0;white-space:nowrap;}
+    .run-btn{height:36px;padding:0 18px;min-width:92px;justify-content:center;border-radius:99px;border:none;font-weight:700;font-size:0.8rem;
               cursor:pointer;display:flex;align-items:center;gap:7px;font-family:inherit;flex-shrink:0;}
-    .run-btn.go{background:var(--good);color:var(--ink-900);}
-    .run-btn.stop{background:var(--crit);color:#fff;}
-    .run-btn i{width:14px;height:14px;}
 
     .main{flex:1;display:flex;overflow:hidden;min-height:0;}
-    .canvas-wrap{flex:1;position:relative;overflow:auto;background:#05081a;
-                 background-image:radial-gradient(circle,rgba(255,255,255,0.035) 1px,transparent 1px);
-                 background-size:20px 20px;}
-    #svgScaleBox{position:absolute;top:0;left:0;transform-origin:0 0;}
-    #circuit-svg{display:block;cursor:default;transform-origin:0 0;}
-    /* Building-tips hint: collapses to a small "?" pill so it never
-       parks itself on top of the board — the pill is the only clickable
-       part (the rest is decorative, pointer-events:none, so it can
-       never eat a tap meant for the canvas underneath it). */
-    .canvas-hint{position:absolute;bottom:10px;left:10px;display:flex;align-items:flex-end;gap:8px;
-                 max-width:340px;pointer-events:none;}
-    .hint-toggle{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);
-                 background:rgba(10,15,32,0.92);color:var(--accent2);font-weight:800;font-size:14px;
-                 cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;
-                 pointer-events:auto;}
-    .hint-toggle:hover{background:rgba(255,255,255,.1);}
-    .canvas-hint:not(.collapsed) .hint-toggle{background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.4);}
-    .hint-text{background:rgba(10,15,32,0.9);border:1px solid var(--border);
-              border-radius:8px;padding:8px 12px;font-size:0.70rem;color:var(--text2);line-height:1.7;}
-    .canvas-hint.collapsed .hint-text{display:none;}
-    .hint-text b{color:var(--text);}
-    .zoom-controls{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:2px;
-                   background:rgba(10,15,32,0.9);border:1px solid var(--border);border-radius:8px;padding:4px;}
-    .zoom-btn{width:26px;height:26px;border-radius:6px;border:none;background:var(--surface);color:var(--text);
+    .board-area{flex:1;position:relative;display:flex;min-width:0;min-height:0;}
+    .zoom-controls{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:2px;
+                   background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:4px;}
+    .zoom-btn{min-width:30px;height:30px;padding:0 6px;border-radius:7px;border:none;background:none;color:var(--text);
               font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;}
-    .zoom-btn:hover{background:rgba(255,255,255,.14);}
-    .zoom-pct{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);width:38px;text-align:center;}
+    #zoomReset{font-size:0.76rem;padding:0 9px;}
+    .zoom-btn:hover{background:var(--surface);}
+    .zoom-pct{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);width:40px;text-align:center;}
+    /* one line saying what the next click does; empty when there is nothing to say */
+    .board-tip{position:absolute;bottom:16px;left:190px;width:max-content;max-width:min(520px,calc(100% - 270px));
+               background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;
+               font-size:0.8rem;line-height:1.5;color:var(--text);text-align:center;pointer-events:none;}
+    .board-tip:empty{display:none;}
+    .board-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none;}
+    .board-empty[hidden]{display:none;}
+    .board-empty > div{max-width:400px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px 26px;}
+    .board-empty h2{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--text);margin-bottom:10px;}
+    .board-empty ol{padding-left:20px;font-size:0.9rem;line-height:1.75;color:var(--text2);margin-bottom:16px;}
+    .board-empty .acts{display:flex;flex-wrap:wrap;gap:8px;}
+    .board-empty button{pointer-events:auto;}
 
-    .right-panel{width:300px;flex-shrink:0;display:flex;flex-direction:column;
+    .right-panel{width:320px;padding-bottom:76px;flex-shrink:0;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--line-hard) transparent;
                  border-left:1px solid var(--border);background:var(--bg2);overflow-y:auto;}
     .panel-sec{padding:14px 16px;border-bottom:1px solid var(--border);}
-    .panel-title{font-size:0.68rem;font-weight:700;color:var(--text2);
-                 letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+    .panel-title{font-size:0.86rem;font-weight:800;color:var(--text);
+                 margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+    .panel-sec[hidden]{display:none;}
     .prop-row{margin-bottom:9px;}
     .prop-lbl{display:flex;justify-content:space-between;align-items:center;
             font-size:0.76rem;color:var(--text2);margin-bottom:4px;}
@@ -134,7 +122,7 @@
     select,input[type=number],input[type=text]{width:100%;height:28px;padding:0 8px;border-radius:6px;
              border:1px solid var(--border);background:rgba(255,255,255,0.06);
              color:var(--text);font-family:'JetBrains Mono',monospace;font-size:0.76rem;}
-    select:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none;border-color:rgba(245,158,11,0.5);}
+    select:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none;border-color:color-mix(in srgb, var(--accent2) 50%, transparent);}
     .empty-hint{font-size:0.76rem;color:var(--muted);line-height:1.7;}
     .del-btn{width:100%;height:30px;border-radius:6px;border:1px solid rgba(239,68,68,0.35);
               background:rgba(239,68,68,0.10);color:#fca5a5;font-size:0.74rem;font-weight:700;
@@ -144,7 +132,7 @@
     #code-editor{width:100%;height:220px;background:#05070f;border:1px solid var(--border);border-radius:8px;
                  color:#d1d5db;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;
                  padding:10px;resize:vertical;outline:none;}
-    #code-editor:focus{border-color:rgba(245,158,11,0.5);}
+    #code-editor:focus{border-color:color-mix(in srgb, var(--accent2) 50%, transparent);}
     #serial-out{width:100%;height:90px;background:#05070f;border:1px solid var(--border);border-radius:8px;
                 color:#86efac;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;
                 padding:8px;overflow-y:auto;white-space:pre-wrap;}
@@ -153,16 +141,18 @@
               background:var(--surface);color:var(--text2);font-size:0.70rem;font-weight:600;
               cursor:pointer;font-family:inherit;}
     .mini-btn:hover{background:rgba(255,255,255,.08);color:var(--text);}
-    .mini-btn.active{background:rgba(245,158,11,0.18);color:var(--accent2);border-color:rgba(245,158,11,0.4);}
+    .mini-btn.active{background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);border-color:color-mix(in srgb, var(--accent2) 40%, transparent);}
     .btn-row{display:flex;gap:6px;margin-top:8px;}
-    .panel-close-row{padding:10px 16px 0;flex-shrink:0;}
+    .panel-close-row{display:flex;justify-content:flex-end;padding:8px 10px 0;flex-shrink:0;margin-bottom:-34px;position:relative;z-index:1;}
+    .panel-close-row button{width:32px;height:32px;padding:0;border:none;background:none;font-size:15px;}
+    .panel-sec .panel-title,.prop-name{padding-right:34px;}
 
     /* Text/Block code tabs */
     .code-tabs{display:flex;gap:4px;margin-bottom:8px;}
     .code-tab-btn{flex:1;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--surface);
                  color:var(--text2);font-size:0.72rem;font-weight:700;cursor:pointer;font-family:inherit;}
     .code-tab-btn:hover{color:var(--text);}
-    .code-tab-btn.active{background:rgba(245,158,11,0.18);color:var(--accent2);border-color:rgba(245,158,11,0.4);}
+    .code-tab-btn.active{background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);border-color:color-mix(in srgb, var(--accent2) 40%, transparent);}
 
     /* Block coding editor */
     .block-section{margin-bottom:10px;}
@@ -213,7 +203,7 @@
     .tut-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;
              text-align:left;cursor:pointer;color:inherit;display:flex;gap:12px;align-items:flex-start;
              font-family:inherit;width:100%;}
-    .tut-card:hover{border-color:var(--accent);background:rgba(245,158,11,.08);}
+    .tut-card:hover{border-color:var(--accent);background:color-mix(in srgb, var(--accent2) 8%, transparent);}
     .tut-icon{font-size:22px;flex-shrink:0;line-height:1.3;}
     .tut-title{font-weight:700;font-size:14px;color:#fff;margin-bottom:3px;}
     .tut-desc{font-size:12px;color:var(--text2);line-height:1.5;}
@@ -238,6 +228,45 @@
     .tut-btn.primary{background:var(--paper);border:none;color:var(--ink-900);}
     .tut-btn:disabled{opacity:0.35;cursor:not-allowed;}
 
+    @media (max-width:820px){
+      header{padding:8px 10px;flex-wrap:wrap;row-gap:6px;}
+      .hdr-right{flex-wrap:wrap;gap:5px;}
+      .main{flex-direction:column;}
+      .parts-panel{width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:14px;
+                   border-right:none;border-bottom:1px solid var(--border);padding:6px 8px;}
+      .comp-cat-row{flex-shrink:0;}
+      .comp-cat-strip{display:flex;gap:2px;}
+      .comp-btn{width:78px;min-height:50px;}
+      .board-tip{bottom:64px;left:14px;max-width:calc(100% - 28px);}
+      .board-empty > div{padding:18px 20px;}
+      .hdr-sep{display:none;}
+      .hdr-right .examples-sel{width:118px;}
+      .run-btn{min-width:80px;padding:0 14px;}
+      .right-panel{position:absolute;right:0;top:0;bottom:0;z-index:20;width:min(320px,92vw);
+                   box-shadow:-8px 0 24px rgba(0,0,0,0.45);}
+    }
+      @media (min-width:821px) and (max-width:1180px){
+        .logo .sub{display:none;}
+        .hdr-right .examples-sel{width:112px;}
+        .hdr-right .lbl2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+      }
+      @media (min-width:821px) and (max-width:1320px){
+        .hdr-right .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+      }
+      .sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+  <!-- The board keeps its own colours in every theme: wire and part colours
+       carry meaning (red live, black ground), so theme.js must not touch them. -->
+  <style data-ml-no-theme>
+    /* green means go and red means stop, whatever the theme */
+    .run-btn.go{background:#3ccf7f;color:#07130c;}
+    .run-btn.stop{background:#d93f4c;color:#fff;}
+    .run-btn svg{width:14px;height:14px;fill:currentColor;}
+    .canvas-wrap{--accent2:#17c4c0;flex:1;position:relative;overflow:auto;background:#05081a;
+                 background-image:radial-gradient(circle,rgba(255,255,255,0.035) 1px,transparent 1px);
+                 background-size:20px 20px;scrollbar-width:thin;scrollbar-color:#2a3350 #05081a;}
+    #svgScaleBox{position:absolute;top:0;left:0;transform-origin:0 0;}
+    #circuit-svg{display:block;cursor:default;transform-origin:0 0;}
     /* SVG component styling */
     .comp-group{cursor:grab;}
     .comp-group.dragging{cursor:grabbing;opacity:0.85;}
@@ -285,19 +314,6 @@
               font-size:0.74rem;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.4);}
     .sim-warn b{color:#fff;}
 
-    @media (max-width:820px){
-      header{padding:8px 10px;flex-wrap:wrap;row-gap:6px;}
-      .hdr-right{flex-wrap:wrap;gap:5px;}
-      .main{flex-direction:column;}
-      .parts-panel{width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:14px;
-                   border-right:none;border-bottom:1px solid var(--border);padding:6px 8px;}
-      .comp-cat-row{flex-shrink:0;}
-      .comp-cat-strip{display:flex;gap:2px;}
-      .comp-btn{width:64px;min-height:50px;}
-      .right-panel{position:absolute;right:0;top:0;bottom:0;z-index:20;width:min(320px,92vw);
-                   box-shadow:-8px 0 24px rgba(0,0,0,0.45);}
-    }
-      .sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   </style>
 </head>
 <body>
@@ -305,15 +321,23 @@
   <h1 class="sr-only">Circuit Simulator</h1>
 
 <header data-ml-bar="model-mage" data-ml-home="/model-mage.html">
-  <a class="logo" data-ml-brand href="model-mage.html"><svg width="18" height="18" viewBox="0 0 28 28" fill="none"><path d="M14 3 L24 8.5 L24 19.5 L14 25 L4 19.5 L4 8.5 Z" stroke="rgba(251,191,36,0.80)" stroke-width="1.6" stroke-linejoin="round" fill="none"/><circle cx="14" cy="14" r="2" fill="rgba(245,158,11,0.90)"/></svg> Model Mage <span style="opacity:.5;font-weight:600;">· Circuits</span></a>
+  <a class="logo" data-ml-brand href="model-mage.html"><svg width="18" height="18" viewBox="0 0 28 28" fill="none"><path d="M14 3 L24 8.5 L24 19.5 L14 25 L4 19.5 L4 8.5 Z" stroke="rgba(251,191,36,0.80)" stroke-width="1.6" stroke-linejoin="round" fill="none"/><circle cx="14" cy="14" r="2" fill="color-mix(in srgb, var(--accent2) 90%, transparent)"/></svg> Model Mage <span class="sub" style="opacity:.5;font-weight:600;">· Circuits</span></a>
   <div class="hdr-right">
-    <button class="mini-btn" id="btn-tutorials"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Tutorials</button>
-    <button class="mini-btn" id="btn-toggle-panel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg> Code</button>
-    <button class="mini-btn" id="btn-save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Save</button>
-    <button class="mini-btn" id="btn-load"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Load</button>
+    <select aria-label="Load an example circuit" class="examples-sel" id="examplesSel">
+      <option value="">Examples</option>
+      <option value="ledBlink">LED blink (microcontroller)</option>
+      <option value="ldrAlarm">LDR light alarm</option>
+      <option value="tempAlarm">Temperature alarm (transistor)</option>
+      <option value="capacitorLed">Capacitor-delayed LED</option>
+    </select>
+    <button class="mini-btn" id="btn-tutorials"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> <span class="lbl2">Tutorials</span></button>
+    <button class="mini-btn" id="btn-save"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> <span class="lbl">Save</span></button>
+    <button class="mini-btn" id="btn-load"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> <span class="lbl">Load</span></button>
     <input aria-label="Load a circuit file" type="file" id="file-load" accept=".json,application/json" style="display:none">
-    <button class="mini-btn" id="btn-clear"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg> Clear</button>
-    <a class="nav-link" href="model-mage.html"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Model Mage</a>
+    <button class="mini-btn" id="btn-clear"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg> <span class="lbl">Clear</span></button>
+    <span class="hdr-sep" aria-hidden="true"></span>
+    <button class="mini-btn" id="btn-toggle-panel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg> Code</button>
+    <div class="run-group" role="group" aria-label="Simulation"><button class="run-btn go" id="btn-run"><i data-lucide="play"></i> Run</button></div>
     <button class="nav-link" data-ml-auth onclick="window.MagicLabModal?.open()" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Sign In</button>
   </div>
 </header>
@@ -337,49 +361,43 @@
   </div>
 </div>
 
-<div class="toolbar">
-  <div class="toolbar-actions">
-    <select aria-label="Load an example circuit" class="examples-sel" id="examplesSel">
-      <option value="">Load example circuit…</option>
-      <option value="ledBlink">LED blink (microcontroller)</option>
-      <option value="ldrAlarm">LDR light alarm</option>
-      <option value="tempAlarm">Temperature alarm (transistor)</option>
-      <option value="capacitorLed">Capacitor-delayed LED</option>
-    </select>
-    <div class="tb-sep"></div>
-    <button class="run-btn go" id="btn-run"><i data-lucide="play"></i> Run</button>
-  </div>
-</div>
-
 <div class="main">
   <aside class="parts-panel" id="compScroll" aria-label="Parts"><!-- populated by JS from COMPONENT_DEFS, one row per category --></aside>
-  <div class="canvas-wrap" id="canvasWrap">
+  <div class="board-area">
+  <div class="canvas-wrap" id="canvasWrap" data-ml-no-theme>
     <div class="sim-warnings" id="simWarnings" role="status" aria-live="polite"></div>
     <div id="svgScaleBox">
       <svg id="circuit-svg"></svg>
     </div>
-    <div class="canvas-hint" id="canvasHint">
-      <button class="hint-toggle" id="hintToggle" title="Building tips">?</button>
-      <div class="hint-text" id="hintText"></div>
+  </div>
+    <div class="board-empty" id="boardEmpty">
+      <div>
+        <h2>Build a circuit</h2>
+        <ol id="emptySteps"></ol>
+        <div class="acts">
+          <button class="tut-btn primary" id="emptyTutorial">Follow a tutorial</button>
+          <button class="tut-btn" id="emptyExample">Load an example</button>
+        </div>
+      </div>
     </div>
+    <div class="board-tip" id="boardTip" role="status"></div>
     <div class="zoom-controls">
-      <button class="zoom-btn" id="zoomOut" title="Zoom out">−</button>
+      <button class="zoom-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
       <span class="zoom-pct" id="zoomPct">100%</span>
-      <button class="zoom-btn" id="zoomIn" title="Zoom in">+</button>
-      <button class="zoom-btn" id="zoomReset" title="Reset zoom">⤾</button>
+      <button class="zoom-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button class="zoom-btn" id="zoomReset" title="Fit the circuit on the screen">Fit</button>
     </div>
   </div>
   <div class="right-panel" id="rightPanel" style="display:none;">
-    <div class="panel-close-row"><button class="mini-btn" id="btn-panel-close" style="width:100%;">✕ Close panel</button></div>
-    <div class="panel-sec">
-      <div class="panel-title">Selected component</div>
+    <div class="panel-close-row"><button class="mini-btn" id="btn-panel-close" title="Close panel" aria-label="Close panel">✕</button></div>
+    <div class="panel-sec" id="propSec">
       <div id="propPanel"><p class="empty-hint">Click a component on the board to see and edit its properties here.</p></div>
     </div>
-    <div class="panel-sec">
-      <div class="panel-title">Microcontroller code <span style="font-weight:600;color:var(--muted);">setup() / loop()</span></div>
+    <div class="panel-sec" id="codeSec">
+      <div class="panel-title">Microcontroller code</div>
       <div class="code-tabs">
-        <button class="code-tab-btn active" id="tabTextCode">Text code</button>
-        <button class="code-tab-btn" id="tabBlockCode">Block coding</button>
+        <button class="code-tab-btn active" id="tabTextCode">Text</button>
+        <button class="code-tab-btn" id="tabBlockCode">Blocks</button>
       </div>
       <textarea aria-label="Arduino code editor" id="code-editor" spellcheck="false">void setup() {
   pinMode(13, OUTPUT);
@@ -410,12 +428,11 @@ void loop() {
         </div>
       </div>
       <div class="btn-row">
-        <button class="mini-btn" id="btn-code-run" style="flex:1;">▶ Run code</button>
-        <button class="mini-btn" id="btn-code-stop" style="flex:1;">■ Stop code</button>
+        <button class="mini-btn" id="btn-code-run" style="flex:1;height:34px;" title="Starts the circuit and runs the latest version of your code">▶ Run code</button>
       </div>
       <div id="codeErr" class="code-err"></div>
     </div>
-    <div class="panel-sec" style="flex:1;">
+    <div class="panel-sec" id="serialSec" style="flex:1;">
       <div class="panel-title">Serial monitor</div>
       <div id="serial-out"></div>
     </div>
@@ -490,11 +507,31 @@ function setZoom(z){
 function isPanelOpen(){
   return document.getElementById('rightPanel').style.display !== 'none';
 }
-function setPanelOpen(open){
-  document.getElementById('rightPanel').style.display = open ? 'flex' : 'none';
-  document.getElementById('btn-toggle-panel').classList.toggle('active', open);
+/* Code and the serial monitor only appear when there's a microcontroller to
+   program, or when the Code button asks for them; the properties only when
+   something is selected. */
+let codeWanted = false;
+function updatePanel(){
+  const hasMcu = components.some(c=>c.type==='mcu');
+  const code = hasMcu || codeWanted, picked = !!(selected || selectedWireId);
+  document.getElementById('codeSec').hidden = document.getElementById('serialSec').hidden = !code;
+  document.getElementById('propSec').hidden = code && !picked;
+  document.getElementById('btn-toggle-panel').classList.toggle('active', isPanelOpen() && code);
+  if (!code && !picked && isPanelOpen()) setPanelOpen(false);
 }
-document.getElementById('btn-toggle-panel').addEventListener('click', ()=> setPanelOpen(!isPanelOpen()));
+function setPanelOpen(open){
+  if (!open) codeWanted = false;
+  document.getElementById('rightPanel').style.display = open ? 'flex' : 'none';
+  updatePanel();
+}
+document.getElementById('btn-toggle-panel').addEventListener('click', ()=>{
+  const showing = isPanelOpen() && !document.getElementById('codeSec').hidden;
+  codeWanted = !showing;
+  setPanelOpen(!showing);
+  if (!showing) document.getElementById('codeSec').scrollIntoView({block:'nearest'});
+  // the board just changed width: bring the whole circuit back into view
+  if (components.length && !MOBILE_LAYOUT_QUERY.matches) fitToContent();
+});
 document.getElementById('btn-panel-close').addEventListener('click', ()=> setPanelOpen(false));
 // On phones/tablets the panel is a full overlay that hides the whole board,
 // so auto-opening it every time something is selected (which also fires on
@@ -507,50 +544,29 @@ function autoOpenPanel(){
   if (!MOBILE_LAYOUT_QUERY.matches) setPanelOpen(true);
 }
 
-/* the placement/wiring/delete flow is the same tap-or-click gesture on
-   any device, but the wording needs to match what's actually on screen —
-   there's no dragging, and touch has no Ctrl key or Delete key, so the
-   hint on a phone points at the panel's delete button instead. */
-function updateCanvasHint(){
-  const mobile = MOBILE_LAYOUT_QUERY.matches;
-  document.getElementById('hintText').innerHTML = mobile
-    ? `<b>How to build:</b> Tap a part in the toolbar, then tap the board to place it. Tap one pin, then another to draw a wire — tap empty board space in between to bend the cable and keep routing tidy. Tap a part or wire, then open the <b>Code</b> panel above to edit or delete it.`
-    : `<b>How to build:</b> Click a part in the toolbar, then click the board to place it. Click one pin, then another to draw a wire — click empty board space in between to bend the cable and keep routing tidy (hold Ctrl to snap that bend to horizontal/vertical). Click a part or wire to edit or delete it in the panel, or press Delete on your keyboard.`;
+/* What the next click does, in one line under the board, and a short "how to
+   start" card while the board is empty. Wording follows the device: a phone
+   taps, and has no Ctrl or Esc key. */
+function updateBoardTip(){
+  const touch = MOBILE_LAYOUT_QUERY.matches, click = touch ? 'Tap' : 'Click';
+  const empty = !components.length && !breadboardPresent;
+  document.getElementById('boardEmpty').hidden = !empty || !!placingType;
+  let tip = '';
+  if (placingType) tip = `${click} the board to place the ${COMPONENT_DEFS[placingType].label}.${touch ? '' : ' Esc cancels.'}`;
+  else if (wiringFrom) tip = `${click} another pin to finish the wire, or empty board to bend it.${touch ? '' : ' Ctrl keeps it straight, Esc cancels.'}`;
+  else if (components.length>1 && !wires.length) tip = `Now join the parts: ${click.toLowerCase()} a pin, then another pin.`;
+  else if (touch && !running && (selected || selectedWireId)) tip = 'To change or delete this, tap the laptop button at the top.';
+  const box = document.getElementById('boardTip');
+  if (box.textContent!==tip) box.textContent = tip;
 }
-updateCanvasHint();
-MOBILE_LAYOUT_QUERY.addEventListener('change', updateCanvasHint);
-
-/* Collapsed to a small "?" pill by default so it never sits on top of
-   the board — this is especially cramped on a phone screen, which is
-   why a phone starts collapsed. Whatever the user picks (open or
-   closed) is remembered, overriding that device default next visit. */
-const HINT_STORAGE_KEY = 'mm_circuits_hint_open';
-function getStoredHintOpen(){
-  try { const v = localStorage.getItem(HINT_STORAGE_KEY); return v===null ? null : v==='1'; } catch(_) { return null; }
+function updateEmptySteps(){
+  const touch = MOBILE_LAYOUT_QUERY.matches, click = touch ? 'Tap' : 'Click';
+  document.getElementById('emptySteps').innerHTML =
+    `<li>${click} a part ${touch ? 'above' : 'on the left'}, then ${click.toLowerCase()} the board to place it.</li>` +
+    `<li>${click} a pin, then another pin, to join them with a wire.</li><li>Press Run.</li>`;
 }
-function setStoredHintOpen(open){
-  try { localStorage.setItem(HINT_STORAGE_KEY, open ? '1' : '0'); } catch(_) {}
-}
-let hintOpen = getStoredHintOpen();
-if (hintOpen===null) hintOpen = !MOBILE_LAYOUT_QUERY.matches;
-function applyHintOpenState(){
-  const hint = document.getElementById('canvasHint');
-  hint.classList.toggle('collapsed', !hintOpen);
-  document.getElementById('hintToggle').textContent = hintOpen ? '✕' : '?';
-  document.getElementById('hintToggle').title = hintOpen ? 'Hide building tips' : 'Show building tips';
-}
-document.getElementById('hintToggle').addEventListener('click', ()=>{
-  hintOpen = !hintOpen;
-  setStoredHintOpen(hintOpen);
-  applyHintOpenState();
-});
-applyHintOpenState();
-// The tips are for an empty board. Once there's a circuit they'd sit on
-// top of it, so fold them away (just for now — the "?" brings them back,
-// and the student's own choice is still what's remembered).
-function foldHintForCircuit(){
-  if (hintOpen){ hintOpen = false; applyHintOpenState(); }
-}
+updateEmptySteps();
+MOBILE_LAYOUT_QUERY.addEventListener('change', ()=>{ updateEmptySteps(); updateBoardTip(); });
 
 /* ───────────────────────────────────────────────────────────────
    COMPONENT DEFINITIONS
@@ -1371,6 +1387,7 @@ function renderAll(){
   renderWirePreview();
   renderPlacementGhost();
   applyZoomTransform();
+  updateBoardTip();
 }
 
 /* Translucent preview of the part about to be placed, following the mouse
@@ -1614,7 +1631,6 @@ function addComponent(type, x, y){
   const snappedY = Math.round((y-BOARD_Y)/GRID)*GRID+BOARD_Y;
   const c = { id:newId(), type, x:snappedX, y:snappedY, props: JSON.parse(JSON.stringify(def.defaultProps)) };
   components.push(c);
-  foldHintForCircuit();
   selectComponent(c.id);
   scheduleRender();
   return c;
@@ -1757,7 +1773,9 @@ window.addEventListener('keydown', (e)=>{
 /* ─── toolbar: click-to-place (simplest reliable interaction) ─── */
 const compScroll = document.getElementById('compScroll');
 const CATEGORY_ORDER = ['placement','power','input','output','control','passive','tools'];
-const CATEGORY_LABELS = {placement:'Placement', power:'Power', input:'Input', output:'Output', control:'Control', passive:'Parts', tools:'Tools'};
+const CATEGORY_LABELS = {placement:'Breadboards', power:'Power', input:'Inputs', output:'Outputs', control:'Programmable', passive:'Basic parts', tools:'Meters'};
+// the heading already says "battery" or "breadboard", so the tray uses the short name
+const TRAY_LABELS = {batteryAA:'AA', batteryAAA:'AAA', battery9v:'9 V', battery2032:'Coin cell', batteryLiPo:'LiPo', button:'Push button', transistor:'Transistor', dcmotor:'DC motor', servo:'Servo', ultrasonic:'Distance'};
 const byCategory = {};
 Object.keys(COMPONENT_DEFS).forEach(type=>{
   const cat = COMPONENT_DEFS[type].category || 'passive';
@@ -1776,7 +1794,7 @@ CATEGORY_ORDER.forEach(cat=>{
     // placed. Three fixed sizes (not one that stretches to the window)
     // matching real mini/half+/full breadboards; picking a size that's
     // already showing turns it off, picking a different one swaps to it.
-    const sizes = [{key:'small', label:'Small Breadboard'}, {key:'medium', label:'Medium Breadboard'}, {key:'large', label:'Large Breadboard'}];
+    const sizes = [{key:'small', label:'Small'}, {key:'medium', label:'Medium'}, {key:'large', label:'Large'}];
     sizes.forEach(s=>{
       const boardBtn = el2('button', {class:'comp-btn', id:'btn-breadboard-'+s.key, title:'Show/hide a '+s.key+' breadboard'});
       boardBtn.appendChild(breadboardIconSvg(BOARD_SIZE_COLS[s.key]));
@@ -1788,14 +1806,15 @@ CATEGORY_ORDER.forEach(cat=>{
   }
   (byCategory[cat]||[]).forEach(type=>{
     const def = COMPONENT_DEFS[type];
-    const btn = el2('button', {class:'comp-btn', title:'Click, then click the board to place a '+def.label});
+    const btn = el2('button', {class:'comp-btn'+(type==='mcu'?' wide':''), title:'Click, then click the board to place a '+def.label});
     btn.appendChild(partIconSvg(type));
-    btn.appendChild(Object.assign(document.createElement('span'), {textContent:def.label}));
+    btn.appendChild(Object.assign(document.createElement('span'), {textContent:TRAY_LABELS[type]||def.label}));
     btn.addEventListener('click', ()=>{
       document.querySelectorAll('.comp-btn').forEach(b=>b.classList.remove('active'));
-      if (placingType===type){ placingType=null; return; }
+      if (placingType===type){ placingType=null; placingPreviewPos=null; scheduleRender(); return; }
       btn.classList.add('active');
       placingType = type;
+      scheduleRender();
     });
     strip.appendChild(btn);
   });
@@ -1899,17 +1918,20 @@ document.getElementById('canvasWrap').addEventListener('wheel', (e)=>{
 }, {passive:false});
 document.getElementById('zoomIn').addEventListener('click', ()=>setZoom(zoomLevel+0.1));
 document.getElementById('zoomOut').addEventListener('click', ()=>setZoom(zoomLevel-0.1));
-document.getElementById('zoomReset').addEventListener('click', ()=>setZoom(1));
+document.getElementById('zoomReset').addEventListener('click', ()=>{ if (contentBounds(true)) fitToContent(); else setZoom(1); });
+document.getElementById('emptyTutorial').addEventListener('click', ()=>openTutorials());
+document.getElementById('emptyExample').addEventListener('click', ()=>loadCircuitData(EXAMPLE_CIRCUITS.ledBlink, {builtIn:true}));
 
 /* ═══════════════════════════════════════════════════════════════
    PROPERTY PANEL
 ═══════════════════════════════════════════════════════════════ */
 function renderPropPanel(){
+  updatePanel();
   const panel = document.getElementById('propPanel');
   if (selected==='__breadboard__'){
     panel.innerHTML = `
-      <div style="font-weight:800;color:#fff;font-size:14px;margin-bottom:10px;">🍞 Breadboard <span style="opacity:.6;font-weight:600;text-transform:capitalize;">(${breadboardSize})</span></div>
-      <p class="empty-hint">A breadboard is optional — you can wire parts directly to each other's pins instead. Holes in the same row (or the same power rail) are already connected to each other; hover a hole to see which ones. Pick a different size from the Placement row in the toolbar to swap it out.</p>
+      <div class="prop-name" style="font-weight:800;color:var(--text);font-size:15px;margin-bottom:10px;">Breadboard <span style="opacity:.6;font-weight:600;text-transform:capitalize;">(${breadboardSize})</span></div>
+      <p class="empty-hint">A breadboard is optional — you can wire parts directly to each other's pins instead. Holes in the same row (or the same power rail) are already connected to each other; hover a hole to see which ones. Pick another size in the parts list to swap it.</p>
       <button class="del-btn" id="btnRemoveBoard">Remove breadboard</button>`;
     document.getElementById('btnRemoveBoard').addEventListener('click', ()=>{ toggleBreadboard(); selected=null; renderPropPanel(); });
     return;
@@ -1919,7 +1941,7 @@ function renderPropPanel(){
     if (!w){ panel.innerHTML = ''; return; }
     const bendCount = (w.waypoints||[]).length;
     panel.innerHTML = `
-      <div style="font-weight:800;color:#fff;font-size:14px;margin-bottom:10px;">🔌 Wire</div>
+      <div class="prop-name" style="font-weight:800;color:var(--text);font-size:15px;margin-bottom:10px;">Wire</div>
       <div class="prop-row"><div id="lbl-wireColorInput" class="prop-lbl"><span>Colour</span></div>
         <input aria-labelledby="lbl-wireColorInput" type="color" id="wireColorInput" value="${w.color||'#fbbf24'}" style="width:100%;height:30px;border-radius:6px;border:1px solid var(--border);background:none;cursor:pointer;"></div>
       <p class="empty-hint">${bendCount ? bendCount+' routing point'+(bendCount>1?'s':'')+' along this wire.' : 'Tip: while drawing a wire, click empty board space to bend it around other parts — hold Ctrl to snap that bend perfectly horizontal or vertical.'} Press 1–9 to set its colour without opening the picker.</p>
@@ -1932,10 +1954,10 @@ function renderPropPanel(){
   const c = components.find(x=>x.id===selected);
   if (!c){ panel.innerHTML = ''; return; }
   const def = COMPONENT_DEFS[c.type];
-  let html = `<div style="font-weight:800;color:#fff;font-size:14px;margin-bottom:10px;">${def.label}</div>`;
+  let html = `<div class="prop-name" style="font-weight:800;color:var(--text);font-size:15px;margin-bottom:10px;">${def.label}</div>`;
   html += `<div class="btn-row" style="margin-bottom:12px;">
       <button class="mini-btn" id="btnRotateSel" style="flex:1;" title="Keyboard shortcut: R">⟳ Rotate</button>
-      <button class="mini-btn" id="btnMirrorSel" style="flex:1;${c.mirrored?'background:rgba(245,158,11,.18);color:var(--accent2);':''}" title="Keyboard shortcut: M">⇋ Mirror</button>
+      <button class="mini-btn" id="btnMirrorSel" style="flex:1;${c.mirrored?'background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);':''}" title="Keyboard shortcut: M">⇋ Mirror</button>
     </div>`;
   (def.props||[]).forEach(p=>{
     const val = c.props[p.key];
@@ -1958,7 +1980,7 @@ function renderPropPanel(){
   if (def.isMeter){
     html += `<p class="empty-hint">${def.isMeter==='voltage' ? 'Wire in parallel across two points to read voltage — it does not affect the circuit.' : 'Wire in series (break the circuit and insert it) to read current.'}</p>`;
   }
-  html += `<button class="del-btn" id="btnDelSel">Delete component</button>`;
+  html += `<button class="del-btn" id="btnDelSel">Delete part</button>`;
   panel.innerHTML = html;
   panel.querySelectorAll('.propInput').forEach(inp=>{
     inp.addEventListener('input', ()=>{
@@ -2425,6 +2447,18 @@ function showSimWarnings(list){
   document.getElementById('simWarnings').innerHTML = html;
 }
 
+/* No simulation, no current: lights go out, the buzzer falls silent and the
+   meters read zero. A servo stays where it turned to and a burnt LED stays
+   burnt, as the real parts would. */
+function switchPartsOff(){
+  components.forEach(c=>{
+    c._glow = c._glowR = c._glowG = c._glowB = 0;
+    c._current = 0; c._reading = 0; c._capV = 0; c._overTicks = 0;
+  });
+  mcuState.pinReadings = {};
+  scheduleRender();
+}
+
 document.getElementById('btn-run').addEventListener('click', ()=>{
   running = !running;
   const btn = document.getElementById('btn-run');
@@ -2448,6 +2482,7 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
     clearInterval(simTimer);
     codeRunning = false;
     showSimWarnings([]);
+    switchPartsOff();
   }
   if (window.lucide) lucide.createIcons();
 });
@@ -3045,7 +3080,6 @@ document.getElementById('btn-code-run').addEventListener('click', ()=>{
   if (!running) document.getElementById('btn-run').click();
   runUserCode();
 });
-document.getElementById('btn-code-stop').addEventListener('click', ()=>{ codeRunning = false; });
 
 /* ═══════════════════════════════════════════════════════════════
    SAVE / LOAD / CLEAR
@@ -3146,8 +3180,8 @@ const TUTORIALS = [
     id:'addingLight', icon:'💡', title:'Adding a Light',
     desc:'Build your very first circuit — a battery, switch, resistor and LED — with no code at all.',
     steps:[
-      { title:'Place a battery', body:`Click <b>Battery</b> in the toolbar, then click anywhere on the breadboard to drop it. Click the battery afterwards and set its voltage to <b>6V</b> in the panel on the right.` },
-      { title:'Add a switch', body:`Click <b>Switch</b> in the toolbar, then click just to the right of the battery to place it. This will let you turn the circuit on and off.` },
+      { title:'Place a battery', body:`Click <b>Battery</b> in the parts list, then click anywhere on the breadboard to drop it. Click the battery afterwards and set its voltage to <b>6V</b> in the panel on the right.` },
+      { title:'Add a switch', body:`Click <b>Switch</b> in the parts list, then click just to the right of the battery to place it. This will let you turn the circuit on and off.` },
       { title:'Add a resistor', body:`Click <b>Resistor</b>, then place it after the switch. An LED can only take a small amount of current — without a resistor in the way, too much would flow and burn it out instantly. Leave it at the default <b>220Ω</b>.` },
       { title:'Add an LED', body:`Click <b>LED</b>, then place it after the resistor. An LED has two legs: <b>A</b> (anode, the leg current flows in) and <b>K</b> (cathode, the leg it flows out of) — current only flows one way through an LED.` },
       { title:'Wire it all up', body:`Click one pin, then click another to draw a wire between them:
@@ -3158,7 +3192,7 @@ const TUTORIALS = [
           <li>LED <b>K</b> → Battery <b>−</b></li>
         </ul>
         Click empty board space in between clicks if you want to bend a wire around another part.` },
-      { title:'Close the switch and run', body:`Click the switch on the board so it shows <b>ON</b> (green), then press the green <b>Run</b> button in the toolbar. The LED should light up! Click the switch again while it's running to turn the light on and off.` },
+      { title:'Close the switch and run', body:`Click the switch on the board so it shows <b>ON</b> (green), then press the green <b>Run</b> button at the top. The LED should light up! Click the switch again while it's running to turn the light on and off.` },
     ],
     solution:{ code:'', components:[
       {id:'c1', type:'battery', x:40, y:140, props:{voltage:6}},
@@ -3203,7 +3237,7 @@ const TUTORIALS = [
     id:'blinky', icon:'🧠', title:'Blinky — Blink an LED with Code',
     desc:'Your first program: control an LED from the microcontroller instead of just wiring it to a battery.',
     steps:[
-      { title:'Place a microcontroller', body:`Click <b>Microcontroller</b> in the toolbar and drop it on the board. This is your programmable board — it has digital pins <b>D0–D13</b>, analog pins <b>A0–A5</b>, and <b>5V</b>/<b>GND</b> power pins.` },
+      { title:'Place a microcontroller', body:`Click <b>Microcontroller</b> in the parts list and drop it on the board. This is your programmable board — it has digital pins <b>D0–D13</b>, analog pins <b>A0–A5</b>, and <b>5V</b>/<b>GND</b> power pins.` },
       { title:'Add a resistor and LED', body:`Place a <b>Resistor</b> (220Ω) and an <b>LED</b> near the microcontroller.` },
       { title:'Wire it up', body:`Wire: Microcontroller <b>D13</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → Microcontroller <b>GND</b>.` },
       { title:'Look at the code', body:`The code box on the right already has a blink sketch:<pre>void setup() {
@@ -3216,8 +3250,8 @@ void loop() {
   digitalWrite(13, LOW);
   delay(500);
 }</pre><code>pinMode(13, OUTPUT)</code> tells pin 13 to act as an output. <code>digitalWrite</code> turns it on (HIGH) or off (LOW), and <code>delay(500)</code> pauses for 500 milliseconds each time.` },
-      { title:'Run it', body:`Press the toolbar <b>Run</b> button to power the board, then press <b>Run code</b> underneath the code box. Watch the LED blink on and off every half second.` },
-      { title:'Challenge', body:`Change both <code>delay(500)</code> lines to <code>delay(100)</code> and press <b>Run code</b> again. The LED should blink noticeably faster — you're controlling timing entirely from code now.` },
+      { title:'Run it', body:`Press <b>Run</b> at the top. It powers the board and starts your code. Watch the LED blink on and off every half second.` },
+      { title:'Challenge', body:`Change both <code>delay(500)</code> lines to <code>delay(100)</code> and press <b>Run code</b> under the code box to use the new version. The LED should blink noticeably faster — you're controlling timing entirely from code now.` },
     ],
     solution:{ code:`void setup() {
   pinMode(13, OUTPUT);
@@ -3254,7 +3288,7 @@ void loop() {
   int pressed = digitalRead(2);
   digitalWrite(13, pressed == 0 ? HIGH : LOW);
 }</pre><code>INPUT_PULLUP</code> keeps pin 2 reading HIGH normally, and pulls it LOW only when the button connects it straight to GND — that's why the code checks for <code>pressed == 0</code> to mean "the button is being held down".` },
-      { title:'Run and press the button', body:`Press <b>Run</b>, then <b>Run code</b>. Click and hold the push button on the board — the LED should light up while you hold it, and turn off the moment you let go.` },
+      { title:'Run and press the button', body:`Press <b>Run</b>. Click and hold the push button on the board — the LED should light up while you hold it, and turn off the moment you let go.` },
     ],
     solution:{ code:`void setup() {
   pinMode(2, INPUT_PULLUP);
@@ -3295,7 +3329,7 @@ void loop() {
     digitalWrite(13, LOW);
   }
 }</pre><code>analogRead(0)</code> reads A0 as a number from 0 (0V) to 1023 (5V). A low number means the divider's voltage dropped, which happens when the LDR's resistance rises — i.e. when it's dark.` },
-      { title:'Test it', body:`Press <b>Run</b> and <b>Run code</b>. Click the LDR on the board and drag its <b>Light level</b> slider down toward 0% to simulate darkness — the LED should switch on by itself. Slide it back up and the LED turns off again.` },
+      { title:'Test it', body:`Press <b>Run</b>. Click the LDR on the board and drag its <b>Light level</b> slider down toward 0% to simulate darkness — the LED should switch on by itself. Slide it back up and the LED turns off again.` },
     ],
     solution:{ code:`void setup() {
   pinMode(13, OUTPUT);
@@ -3342,7 +3376,7 @@ void loop() {
   analogWrite(9, 0);   analogWrite(6, 0);   analogWrite(3, 255); delay(1000);
   analogWrite(9, 255); analogWrite(6, 0);   analogWrite(3, 255); delay(1000);
 }</pre>Only some pins can do this (marked ~ on a real board: D3, D5, D6, D9, D10, D11). <code>analogWrite(pin, value)</code> takes a value from 0–255 and outputs a proportional voltage — it is good practice to call <code>pinMode(pin, OUTPUT)</code> first, same as digitalWrite.` },
-      { title:'Run it', body:`Press <b>Run</b> and <b>Run code</b>. Watch the RGB LED cycle through red, green, blue, then a mixed magenta — that last one is red and blue both lit at once.` },
+      { title:'Run it', body:`Press <b>Run</b>. Watch the RGB LED cycle through red, green, blue, then a mixed magenta — that last one is red and blue both lit at once.` },
     ],
     solution:{ code:`void setup() {
   pinMode(9, OUTPUT);
@@ -3390,7 +3424,7 @@ void loop() {
   myServo.write(90);  delay(600);
   myServo.write(180); delay(600);
 }</pre>The <b>Servo library</b> sends the short pulses a servo understands. <code>attach(9)</code> says which pin the signal wire is on, and <code>write()</code> takes an angle in degrees: 0 is one end, 180 is the other, and 90 is the middle.` },
-      { title:'Run it', body:`Press <b>Run</b> and <b>Run code</b>. Watch the servo horn sweep between its three positions every 600 milliseconds.` },
+      { title:'Run it', body:`Press <b>Run</b>. Watch the servo horn sweep between its three positions every 600 milliseconds.` },
     ],
     solution:{ code:`#include <Servo.h>
 
@@ -3677,7 +3711,6 @@ function loadCircuitData(data, opts){
   document.getElementById('codeErr').textContent = '';
   selected = null;
   renderPropPanel();
-  foldHintForCircuit();
   fitToContent();
 }
 
@@ -3692,8 +3725,10 @@ document.getElementById('file-load').addEventListener('change', (e)=>{
   reader.readAsText(file);
 });
 document.getElementById('btn-clear').addEventListener('click', ()=>{
+  if (!components.length && !wires.length) return;
   if (!confirm('Clear the whole board?')) return;
-  components = []; wires = []; selected = null;
+  if (running) document.getElementById('btn-run').click();
+  components = []; wires = []; selected = null; selectedWireId = null; cancelWiring();
   scheduleRender(); renderPropPanel();
 });
 
