@@ -182,6 +182,13 @@
     .block-field{display:flex;flex-direction:column;gap:2px;font-size:0.66rem;color:var(--muted);min-width:64px;flex:1;}
     .block-field.wide{flex-basis:100%;}
     .block-field input,.block-field select{height:27px;padding:0 6px;font-size:0.72rem;}
+    .block-field.half{flex-basis:42%;}
+    .block-value{display:flex;gap:4px;}
+    .block-value select,.block-value input{flex:1;min-width:0;width:100%;}
+    .block-hint{flex-basis:100%;font-size:0.64rem;color:var(--muted);line-height:1.45;}
+    .var-row{display:flex;gap:4px;align-items:center;margin-bottom:4px;}
+    .var-row input{flex:1;min-width:0;height:27px;padding:0 8px;font-size:0.72rem;font-family:'JetBrains Mono',monospace;}
+    .var-row .block-mini-btn{height:27px;width:27px;}
     .block-children{margin-top:8px;padding-left:10px;border-left:2px solid var(--border);
                     display:flex;flex-direction:column;gap:4px;}
     .block-children-label{font-size:0.62rem;font-weight:700;color:var(--muted);text-transform:uppercase;
@@ -385,6 +392,12 @@ void loop() {
   delay(500);
 }</textarea>
       <div id="blockEditor" style="display:none;">
+        <div class="block-section">
+          <div class="block-section-title">Variables <span class="block-section-hint">named boxes that each hold a number</span></div>
+          <div id="varList"></div>
+          <button type="button" class="mini-btn" id="btn-add-var" style="width:100%;">+ Make a variable</button>
+          <div id="varErr" class="code-err" role="status"></div>
+        </div>
         <div class="block-section">
           <div class="block-section-title">setup() <span class="block-section-hint">runs once</span></div>
           <div class="block-list" id="blockList-setup"></div>
@@ -2347,9 +2360,21 @@ function simTick(){
     if (c.type==='servo'){
       const node = uf.find(pinKey(c.id,'sig'));
       const v = voltages.get(node);
+      // driven by the Servo library, or (older circuits) by a plain voltage
+      const mcu = components.find(m=>m.type==='mcu');
+      const pin = mcu && Object.keys(mcuState.servos).find(k=>uf.find(pinKey(mcu.id,k))===node);
+      const target = pin ? mcuState.servos[pin] : v!=null ? Math.max(0, Math.min(180, (v/5)*180)) : null;
+      const vcc = voltages.get(uf.find(pinKey(c.id,'vcc'))), gnd = voltages.get(uf.find(pinKey(c.id,'gnd')));
+      const powered = vcc!=null && gnd!=null && vcc-gnd > 4;
       // Only move if the signal pin is actually driven by something —
       // an unwired servo shouldn't visually snap to a default angle.
-      if (v!=null) c._angle = Math.max(0, Math.min(180, (v/5)*180));
+      if (target!=null && powered){
+        const a = c._angle==null ? 90 : c._angle;
+        // an SG90 turns 60° in about 0.12 s, so 10° in one 20 ms tick
+        c._angle = a + Math.max(-10, Math.min(10, target-a));
+      } else if (pin && voltages.size){
+        warnings.push('<b>The servo has no power.</b> Wire its + leg to 5V and its − leg to GND. The signal wire only tells it where to turn.');
+      }
     }
     if (def.isMeter==='voltage'){
       const na = uf.find(pinKey(c.id,'+')), nb = uf.find(pinKey(c.id,'-'));
@@ -2449,26 +2474,78 @@ function defaultBlockProgram(){
       {id:newBlockId(), type:'digitalWrite', pin:13, value:'LOW'},
       {id:newBlockId(), type:'delay', ms:500},
     ],
+    vars: [],
   };
 }
 let blockProgram = defaultBlockProgram();
 
 const BLOCK_TYPES = {
-  pinMode:      { label:'Set pin mode' },
-  digitalWrite: { label:'Digital write' },
-  analogWrite:  { label:'Analog write (PWM)' },
-  delay:        { label:'Wait (ms)' },
-  serialPrint:  { label:'Print to serial monitor' },
-  ifBlock:      { label:'If…' },
-  repeat:       { label:'Repeat N times' },
+  pinMode:      { group:'Pins', label:'Set pin mode' },
+  digitalWrite: { group:'Pins', label:'Digital write' },
+  analogWrite:  { group:'Pins', label:'Analog write (PWM)' },
+  readPin:      { group:'Variables', label:'Read a pin into a variable' },
+  setVar:       { group:'Variables', label:'Set a variable' },
+  changeVar:    { group:'Variables', label:'Change a variable by' },
+  mapVar:       { group:'Variables', label:'Scale a value (map)' },
+  servoWrite:   { group:'Servo motor', label:'Turn servo to an angle' },
+  servoSlow:    { group:'Servo motor', label:'Turn servo at a speed' },
+  delay:        { group:'Control', label:'Wait (ms)' },
+  ifBlock:      { group:'Control', label:'If…' },
+  repeat:       { group:'Control', label:'Repeat N times' },
+  serialPrint:  { group:'Control', label:'Print to serial monitor' },
 };
+const PWM_PINS = [3,5,6,9,10,11], ANALOG_PINS = [0,1,2,3,4,5];
+
+/* ─── Variables. A number field can hold a plain number or {v:'name'};
+   blocks that store into a variable keep its name in `var`. ─── */
+const VAR_RESERVED = new Set(('auto bool boolean break byte case char class const continue default delete do double else enum extern false float for goto if '+
+  'inline int long namespace new operator private protected public register return short signed sizeof static struct super switch template this throw true try '+
+  'typedef typeof union unsigned using var virtual void volatile while word let function await async yield export import in instanceof null undefined with debugger '+
+  'catch finally extends implements interface package eval arguments setup loop pinMode digitalWrite digitalRead analogRead analogWrite delay delayMicroseconds '+
+  'pulseIn millis map constrain abs min max random Serial Servo String HIGH LOW INPUT OUTPUT INPUT_PULLUP A0 A1 A2 A3 A4 A5').split(' '));
+function varNameProblem(name, except){
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) return 'Use only letters, digits and _ in a name, and start with a letter. No spaces.';
+  if (VAR_RESERVED.has(name) || /^(servo|i)\d+$/.test(name)) return `"${name}" already means something in Arduino code. Choose another name.`;
+  if (blockProgram.vars.some(v=>v===name && v!==except)) return `There is already a variable called "${name}".`;
+  return '';
+}
+function ensureVar(i, name){
+  while (blockProgram.vars.length<=i){
+    let n = name, k = 2;
+    while (blockProgram.vars.includes(n)) n = name + (k++);
+    blockProgram.vars.push(n);
+  }
+  return blockProgram.vars[i];
+}
+// visits every place in the program that names a variable
+function eachVarRef(node, fn){
+  if (!node || typeof node!=='object') return;
+  if (Array.isArray(node)){ node.forEach(n=>eachVarRef(n, fn)); return; }
+  Object.keys(node).forEach(k=>{
+    if ((k==='v' || k==='var') && typeof node[k]==='string') fn(node, k);
+    else eachVarRef(node[k], fn);
+  });
+}
+function varUses(name){
+  let n = 0;
+  eachVarRef([blockProgram.setup, blockProgram.loop], (o,k)=>{ if (o[k]===name) n++; });
+  return n;
+}
+const valCode = x => x && typeof x==='object' ? x.v : String(Number(x)||0);
+
 function defaultBlock(type){
   switch(type){
     case 'pinMode': return {id:newBlockId(), type, pin:13, mode:'OUTPUT'};
     case 'digitalWrite': return {id:newBlockId(), type, pin:13, value:'HIGH'};
     case 'analogWrite': return {id:newBlockId(), type, pin:9, value:128};
     case 'delay': return {id:newBlockId(), type, ms:500};
-    case 'serialPrint': return {id:newBlockId(), type, text:'hello'};
+    case 'serialPrint': return {id:newBlockId(), type, text:'hello', var:''};
+    case 'readPin': return {id:newBlockId(), type, var:ensureVar(0,'reading'), source:'analogRead', pin:0};
+    case 'setVar': return {id:newBlockId(), type, var:ensureVar(0,'count'), value:0};
+    case 'changeVar': return {id:newBlockId(), type, var:ensureVar(0,'count'), by:1};
+    case 'mapVar': return {id:newBlockId(), type, from:{v:ensureVar(0,'reading')}, fromLow:0, fromHigh:1023, toLow:0, toHigh:255, var:ensureVar(1,'scaled')};
+    case 'servoWrite': return {id:newBlockId(), type, pin:9, angle:90};
+    case 'servoSlow': return {id:newBlockId(), type, pin:9, angle:180, speed:60};
     case 'ifBlock': return {id:newBlockId(), type, cond:{source:'digitalRead', pin:2, op:'==', value:'HIGH'}, then:[], else:[]};
     case 'repeat': return {id:newBlockId(), type, times:5, body:[]};
   }
@@ -2485,32 +2562,66 @@ function scanMaxBlockId(arr, state){
 }
 
 function condToCode(cond){
-  const left = cond.source==='analogRead' ? `analogRead(${cond.pin})` : `digitalRead(${cond.pin})`;
-  return `${left} ${cond.op} ${cond.value}`;
+  const left = cond.source==='variable' ? cond.var : cond.source==='analogRead' ? `analogRead(A${cond.pin})` : `digitalRead(${cond.pin})`;
+  return `${left} ${cond.op} ${cond.source==='digitalRead' ? cond.value : valCode(cond.value)}`;
 }
 function blockToCode(b, depth){
   const pad = '  '.repeat(depth);
   switch(b.type){
     case 'pinMode': return `${pad}pinMode(${b.pin}, ${b.mode});`;
     case 'digitalWrite': return `${pad}digitalWrite(${b.pin}, ${b.value});`;
-    case 'analogWrite': return `${pad}analogWrite(${b.pin}, ${b.value});`;
-    case 'delay': return `${pad}delay(${b.ms});`;
-    case 'serialPrint': return `${pad}Serial.println(${JSON.stringify(b.text||'')});`;
+    case 'analogWrite': return `${pad}analogWrite(${b.pin}, ${valCode(b.value)});`;
+    case 'delay': return `${pad}delay(${valCode(b.ms)});`;
+    case 'serialPrint': {
+      const txt = JSON.stringify(b.text||'');
+      if (!b.var) return `${pad}Serial.println(${txt});`;
+      return (b.text ? `${pad}Serial.print(${txt});\n` : '') + `${pad}Serial.println(${b.var});`;
+    }
+    case 'readPin': return `${pad}${b.var} = ${b.source==='analogRead' ? `analogRead(A${b.pin})` : `digitalRead(${b.pin})`};`;
+    case 'setVar': return `${pad}${b.var} = ${valCode(b.value)};`;
+    case 'changeVar': return `${pad}${b.var} = ${b.var} + ${/^-/.test(valCode(b.by)) ? `(${valCode(b.by)})` : valCode(b.by)};`;
+    case 'mapVar': return `${pad}${b.var} = map(${[b.from,b.fromLow,b.fromHigh,b.toLow,b.toHigh].map(valCode).join(', ')});`;
+    case 'servoWrite': return `${pad}servo${b.pin}.write(${valCode(b.angle)});`;
+    case 'servoSlow': {
+      // one degree at a time, with a pause that sets the speed
+      const sv = 'servo'+b.pin, to = valCode(b.angle), i = 'i'+String(b.id).replace(/\D/g,'');
+      const wait = Math.max(1, Math.round(1000/(Number(b.speed)||60)));
+      return `${pad}for (int ${i} = ${sv}.read(); ${i} < ${to}; ${i}++) {\n${pad}  ${sv}.write(${i});\n${pad}  delay(${wait});\n${pad}}\n`+
+             `${pad}for (int ${i} = ${sv}.read(); ${i} > ${to}; ${i}--) {\n${pad}  ${sv}.write(${i});\n${pad}  delay(${wait});\n${pad}}\n`+
+             `${pad}${sv}.write(${to});`;
+    }
     case 'ifBlock': {
       let out = `${pad}if (${condToCode(b.cond)}) {\n${blocksToCode(b.then,depth+1)}\n${pad}}`;
       if (b.else && b.else.length) out += ` else {\n${blocksToCode(b.else,depth+1)}\n${pad}}`;
       return out;
     }
     case 'repeat': {
-      const v = '_i'+b.id;
-      return `${pad}for (let ${v}=0; ${v}<${b.times}; ${v}++) {\n${blocksToCode(b.body,depth+1)}\n${pad}}`;
+      const v = 'i'+String(b.id).replace(/\D/g,'');
+      return `${pad}for (int ${v} = 0; ${v} < ${valCode(b.times)}; ${v}++) {\n${blocksToCode(b.body,depth+1)}\n${pad}}`;
     }
     default: return '';
   }
 }
 function blocksToCode(arr, depth){ return (arr||[]).map(b=>blockToCode(b,depth)).join('\n'); }
 function blockProgramToArduino(){
-  return `void setup() {\n${blocksToCode(blockProgram.setup,1)}\n}\n\nvoid loop() {\n${blocksToCode(blockProgram.loop,1)}\n}`;
+  // what the program uses decides the lines a real sketch needs at the top
+  const servoPins = new Set(); let prints = false;
+  (function walk(arr){
+    (arr||[]).forEach(b=>{
+      if (b.type==='servoWrite' || b.type==='servoSlow') servoPins.add(Number(b.pin));
+      if (b.type==='serialPrint') prints = true;
+      walk(b.then); walk(b.else); walk(b.body);
+    });
+  })([...blockProgram.setup, ...blockProgram.loop]);
+  const pins = [...servoPins].sort((a,b)=>a-b);
+  const top = [];
+  if (pins.length) top.push('#include <Servo.h>', '', ...pins.map(p=>`Servo servo${p};`));
+  blockProgram.vars.forEach(v=>top.push(`int ${v} = 0;`));
+  const begin = [];
+  if (prints) begin.push('  Serial.begin(9600);');
+  pins.forEach(p=>begin.push(`  servo${p}.attach(${p});`));
+  const setup = [...begin, blocksToCode(blockProgram.setup,1)].filter(Boolean).join('\n');
+  return `${top.length ? top.join('\n')+'\n\n' : ''}void setup() {\n${setup}\n}\n\nvoid loop() {\n${blocksToCode(blockProgram.loop,1)}\n}`;
 }
 
 function setCodeMode(mode){
@@ -2528,7 +2639,7 @@ document.getElementById('tabTextCode').addEventListener('click', ()=>{
 document.getElementById('tabBlockCode').addEventListener('click', ()=>setCodeMode('blocks'));
 
 function fieldEl(labelTxt, inputEl, wide){
-  const wrap = document.createElement('label'); wrap.className = 'block-field' + (wide ? ' wide' : '');
+  const wrap = document.createElement('label'); wrap.className = 'block-field' + (wide==='half' ? ' half' : wide ? ' wide' : '');
   const span = document.createElement('span'); span.textContent = labelTxt;
   wrap.appendChild(span); wrap.appendChild(inputEl);
   return wrap;
@@ -2546,7 +2657,7 @@ function fieldSelect(labelTxt, value, options, onChange, opts={}){
   const sel = document.createElement('select');
   options.forEach(o=>{
     const opt = document.createElement('option');
-    opt.value = o; opt.textContent = o; if (String(o)===String(value)) opt.selected = true;
+    opt.value = o; opt.textContent = opts.text ? opts.text(o) : o; if (String(o)===String(value)) opt.selected = true;
     sel.appendChild(opt);
   });
   sel.addEventListener('change', ()=>onChange(sel.value));
@@ -2559,13 +2670,82 @@ function fieldText(labelTxt, value, onChange){
   return fieldEl(labelTxt, inp);
 }
 
+// keeps a pin that is not on the list, so an older saved circuit still shows what it uses
+function fieldPin(labelTxt, value, list, prefix, onChange){
+  const opts = list.map(String).includes(String(value)) ? list : [...list, value];
+  return fieldSelect(labelTxt, value, opts, v=>onChange(Number(v)), {text:o=>prefix+o});
+}
+function fieldVar(labelTxt, value, onChange, wide){ return fieldSelect(labelTxt, value, blockProgram.vars, onChange, {wide}); }
+// a number, or (once the program has variables) the number in a variable
+function fieldValue(labelTxt, value, onChange, opts={}){
+  const isVar = value && typeof value==='object';
+  const wrap = document.createElement('div'); wrap.className = 'block-field' + (opts.wide || (blockProgram.vars.length && !isVar) ? ' wide' : '');   // a menu and a number need a full row
+  const span = document.createElement('span'); span.textContent = labelTxt;
+  const row = document.createElement('div'); row.className = 'block-value';
+  if (blockProgram.vars.length){
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', labelTxt+': number or variable');
+    [['', 'Number'], ...blockProgram.vars.map(v=>['v:'+v, v])].forEach(([val,txt])=>{
+      const o = document.createElement('option'); o.value = val; o.textContent = txt;
+      if (isVar ? val==='v:'+value.v : val==='') o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', ()=>{ onChange(sel.value ? {v:sel.value.slice(2)} : (opts.fallback||0)); renderBlockEditor(); });
+    row.appendChild(sel);
+  }
+  if (!isVar){
+    const inp = document.createElement('input'); inp.type = 'number'; inp.value = value; inp.setAttribute('aria-label', labelTxt);
+    if (opts.min!=null) inp.min = opts.min;
+    if (opts.max!=null) inp.max = opts.max;
+    inp.addEventListener('input', ()=>onChange(Number(inp.value)||0));
+    row.appendChild(inp);
+  }
+  wrap.appendChild(span); wrap.appendChild(row);
+  return wrap;
+}
+function blockHint(txt){ const d = document.createElement('div'); d.className = 'block-hint'; d.textContent = txt; return d; }
+
+function renderVarList(){
+  const box = document.getElementById('varList'), err = document.getElementById('varErr');
+  box.innerHTML = '';
+  blockProgram.vars.forEach((name, i)=>{
+    const row = document.createElement('div'); row.className = 'var-row';
+    const inp = document.createElement('input'); inp.type = 'text'; inp.value = name; inp.maxLength = 24; inp.spellcheck = false;
+    inp.setAttribute('aria-label', 'Variable name'); inp.setAttribute('autocapitalize', 'none');
+    inp.addEventListener('change', ()=>{
+      const next = inp.value.trim(), problem = varNameProblem(next, name);
+      if (problem){ err.textContent = problem; inp.value = name; return; }
+      eachVarRef([blockProgram.setup, blockProgram.loop], (o,k)=>{ if (o[k]===name) o[k] = next; });
+      blockProgram.vars[i] = next; err.textContent = '';
+      renderBlockEditor();
+    });
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'block-mini-btn'; del.textContent = '✕';
+    del.title = 'Delete variable'; del.setAttribute('aria-label', 'Delete variable '+name);
+    del.addEventListener('click', ()=>{
+      const n = varUses(name);
+      if (n){ err.textContent = `"${name}" is still used ${n===1 ? 'once' : n+' times'} in your blocks. Change those blocks first.`; return; }
+      blockProgram.vars.splice(i,1); err.textContent = ''; renderBlockEditor();
+    });
+    row.appendChild(inp); row.appendChild(del); box.appendChild(row);
+  });
+}
+document.getElementById('btn-add-var').addEventListener('click', ()=>{
+  ensureVar(blockProgram.vars.length, 'myNumber');
+  document.getElementById('varErr').textContent = '';
+  renderBlockEditor();
+  const inputs = document.querySelectorAll('#varList input'), last = inputs[inputs.length-1];
+  last.focus(); last.select();
+});
+
 function makeAddRow(targetArr){
   const row = document.createElement('div'); row.className = 'block-add-row';
   const sel = document.createElement('select'); sel.className = 'block-add-select';
   sel.setAttribute('aria-label', 'Add a block');   // its only visible text is the placeholder option
   const ph = document.createElement('option'); ph.value=''; ph.textContent='+ Add a block…'; sel.appendChild(ph);
+  const groups = {};
   Object.keys(BLOCK_TYPES).forEach(t=>{
-    const o = document.createElement('option'); o.value=t; o.textContent=BLOCK_TYPES[t].label; sel.appendChild(o);
+    const { group, label } = BLOCK_TYPES[t];
+    if (!groups[group]){ groups[group] = document.createElement('optgroup'); groups[group].label = group; sel.appendChild(groups[group]); }
+    const o = document.createElement('option'); o.value=t; o.textContent=label; groups[group].appendChild(o);
   });
   sel.addEventListener('change', ()=>{
     if (!sel.value) return;
@@ -2606,24 +2786,65 @@ function renderBlockCard(b, arr, idx){
       fields.appendChild(fieldSelect('Value', b.value, ['HIGH','LOW'], v=>b.value=v));
       break;
     case 'analogWrite':
-      fields.appendChild(fieldNumber('Pin', b.pin, v=>b.pin=v, {min:0,max:19}));
-      fields.appendChild(fieldNumber('Value (0–255)', b.value, v=>b.value=v, {min:0,max:255}));
+      fields.appendChild(fieldPin('Pin', b.pin, PWM_PINS, '~', v=>b.pin=v));
+      fields.appendChild(fieldValue('Value (0–255)', b.value, v=>b.value=v, {min:0,max:255}));
       break;
     case 'delay':
-      fields.appendChild(fieldNumber('Milliseconds', b.ms, v=>b.ms=v, {min:0}));
+      fields.appendChild(fieldValue('Milliseconds', b.ms, v=>b.ms=v, {min:0, fallback:500}));
       break;
     case 'serialPrint':
       fields.appendChild(fieldText('Text', b.text, v=>b.text=v));
+      if (blockProgram.vars.length) fields.appendChild(fieldSelect('Then the value of', b.var||'', ['', ...blockProgram.vars], v=>{ if (v && b.text==='hello') b.text = v+': '; b.var=v; renderBlockEditor(); }, {text:o=>o||'(nothing)'}));
+      break;
+    case 'readPin':
+      fields.appendChild(fieldVar('Save in', b.var, v=>b.var=v, true));
+      fields.appendChild(fieldSelect('Read', b.source, ['analogRead','digitalRead'], v=>{ b.source=v; b.pin = v==='analogRead' ? 0 : 2; renderBlockEditor(); }));
+      if (b.source==='analogRead') fields.appendChild(fieldPin('Pin', b.pin, ANALOG_PINS, 'A', v=>b.pin=v));
+      else fields.appendChild(fieldNumber('Pin', b.pin, v=>b.pin=v, {min:0,max:13}));
+      fields.appendChild(blockHint(b.source==='analogRead' ? 'Gives 0 (0 V) to 1023 (5 V).' : 'Gives 1 for HIGH and 0 for LOW.'));
+      break;
+    case 'setVar':
+      fields.appendChild(fieldVar('Variable', b.var, v=>b.var=v));
+      fields.appendChild(fieldValue('To', b.value, v=>b.value=v));
+      break;
+    case 'changeVar':
+      fields.appendChild(fieldVar('Variable', b.var, v=>b.var=v));
+      fields.appendChild(fieldValue('By', b.by, v=>b.by=v, {fallback:1}));
+      fields.appendChild(blockHint('Use a negative number to count down.'));
+      break;
+    case 'mapVar':
+      fields.appendChild(fieldValue('Scale', b.from, v=>b.from=v, {wide:true}));
+      fields.appendChild(fieldNumber('From lowest', b.fromLow, v=>b.fromLow=v, {wide:'half'}));
+      fields.appendChild(fieldNumber('From highest', b.fromHigh, v=>b.fromHigh=v, {wide:'half'}));
+      fields.appendChild(fieldNumber('To lowest', b.toLow, v=>b.toLow=v, {wide:'half'}));
+      fields.appendChild(fieldNumber('To highest', b.toHigh, v=>b.toHigh=v, {wide:'half'}));
+      fields.appendChild(fieldVar('Save in', b.var, v=>b.var=v, true));
+      fields.appendChild(blockHint('A sensor reads 0–1023. PWM needs 0–255 and a servo needs 0–180.'));
+      break;
+    case 'servoWrite':
+      fields.appendChild(fieldNumber('Signal pin', b.pin, v=>b.pin=v, {min:0,max:13}));
+      fields.appendChild(fieldValue('Angle (0–180)', b.angle, v=>b.angle=v, {min:0,max:180, fallback:90}));
+      break;
+    case 'servoSlow':
+      fields.appendChild(fieldNumber('Signal pin', b.pin, v=>b.pin=v, {min:0,max:13}));
+      fields.appendChild(fieldValue('Angle (0–180)', b.angle, v=>b.angle=v, {min:0,max:180, fallback:90}));
+      fields.appendChild(fieldNumber('Degrees per second', b.speed, v=>b.speed=v, {min:1,max:500}));
       break;
     case 'ifBlock':
-      fields.appendChild(fieldSelect('Read', b.cond.source, ['digitalRead','analogRead'], v=>{ b.cond.source=v; b.cond.value = v==='digitalRead' ? 'HIGH' : 512; renderBlockEditor(); }, {wide:true}));
-      fields.appendChild(fieldNumber('Pin', b.cond.pin, v=>b.cond.pin=v, {min:0,max:19}));
+      fields.appendChild(fieldSelect('Check', b.cond.source, ['digitalRead','analogRead','variable'], v=>{
+        b.cond.source = v; b.cond.value = v==='digitalRead' ? 'HIGH' : v==='analogRead' ? 512 : 0; b.cond.pin = v==='analogRead' ? 0 : 2;
+        if (v==='variable') b.cond.var = ensureVar(0,'reading'); else delete b.cond.var;
+        renderBlockEditor();
+      }, {wide:true, text:o=>o==='variable' ? 'a variable' : o}));
+      if (b.cond.source==='variable') fields.appendChild(fieldVar('Variable', b.cond.var, v=>b.cond.var=v));
+      else if (b.cond.source==='analogRead') fields.appendChild(fieldPin('Pin', b.cond.pin, ANALOG_PINS, 'A', v=>b.cond.pin=v));
+      else fields.appendChild(fieldNumber('Pin', b.cond.pin, v=>b.cond.pin=v, {min:0,max:19}));
       fields.appendChild(fieldSelect('Is', b.cond.op, ['==','!=','<','>','<=','>='], v=>b.cond.op=v));
       if (b.cond.source==='digitalRead') fields.appendChild(fieldSelect('Value', b.cond.value, ['HIGH','LOW'], v=>b.cond.value=v));
-      else fields.appendChild(fieldNumber('Value (0–1023)', b.cond.value, v=>b.cond.value=v, {min:0,max:1023}));
+      else fields.appendChild(fieldValue(b.cond.source==='analogRead' ? 'Value (0–1023)' : 'Value', b.cond.value, v=>b.cond.value=v));
       break;
     case 'repeat':
-      fields.appendChild(fieldNumber('Times', b.times, v=>b.times=v, {min:1}));
+      fields.appendChild(fieldValue('Times', b.times, v=>b.times=v, {min:1, fallback:5}));
       break;
   }
   card.appendChild(fields);
@@ -2655,6 +2876,7 @@ function renderBlockList(container, arr){
   arr.forEach((b, idx)=> container.appendChild(renderBlockCard(b, arr, idx)));
 }
 function renderBlockEditor(){
+  renderVarList();
   renderBlockList(document.getElementById('blockList-setup'), blockProgram.setup);
   renderBlockList(document.getElementById('blockList-loop'), blockProgram.loop);
   const setupAdd = document.getElementById('blockAdd-setup'); setupAdd.innerHTML=''; setupAdd.appendChild(makeAddRow(blockProgram.setup));
@@ -2669,60 +2891,115 @@ function renderBlockEditor(){
    to the simulated board. delay() really awaits, so setup()/loop()
    pace themselves in real time, same technique Robot Realm uses.
 ═══════════════════════════════════════════════════════════════ */
-const mcuState = { pinModes:{}, pinValues:{}, pinReadings:{} };
+const mcuState = { pinModes:{}, pinValues:{}, pinReadings:{}, servos:{} };
+const CODE_STOPPED = {};   // thrown out of delay() to end a sketch that was stopped or restarted
 let codeRunning = false;
 let codeRunToken = 0;
 
 function preprocessArduino(src){
-  return src
-    .replace(/\b(void|int|float|double|long|unsigned|byte|bool|boolean|char|const)\s+/g, '')
+  // Text in quotes is set aside first, so a printed "HIGH" or "int" is not
+  // rewritten as code; comments go at the same time.
+  const strings = [];
+  src = src.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, m=>{
+    if (m[0]==='/') return ' ';
+    strings.push(m); return `__S${strings.length-1}__`;
+  });
+  const TYPE = '(?:(?:const|static|volatile|unsigned|signed)\\s+)*(?:void|int|float|double|long|short|unsigned|byte|word|bool|boolean|char|String|u?int(?:8|16|32)_t)';
+  const fns = [];
+  src = src
+    .replace(/^[ \t]*#\s*define\s+(\w+)[ \t]+(.+)$/gm, 'let $1=$2;')
+    .replace(/^[ \t]*#.*$/gm, '')
+    // functions: setup(), loop() and any the student writes
+    .replace(new RegExp('\\b'+TYPE+'\\s+(\\w+)\\s*\\(([^()]*)\\)\\s*\\{','g'), (m,name,params)=>{
+      fns.push(name);
+      const names = params.split(',').map(p=>(/(\w+)\s*(?:\[\s*\])?\s*$/.exec(p)||[])[1]).filter(n=>n && n!=='void');
+      return `async function ${name}(${names.join(',')}){`;
+    })
+    .replace(/\bServo\s+(\w+(?:\s*,\s*\w+)*)\s*;/g, (m,names)=>'let '+names.split(',').map(n=>n.trim()+'=new Servo()').join(',')+';')
+    .replace(new RegExp('\\(\\s*'+TYPE+'\\s*\\)','g'), '')
+    .replace(new RegExp('\\b'+TYPE+'(?:\\s+(?:int|long|double))?\\s+(?=[A-Za-z_])','g'), 'let ')
+    .replace(/\blet\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{([^{}]*)\}/g, 'let $1=[$2]')
+    .replace(/\blet\s+(\w+)\s*\[([^\]]+)\]\s*;/g, 'let $1=new Array($2).fill(0);')
+    .replace(/\blet\s+(\w+(?:\s*,\s*\w+)*)\s*;/g, (m,names)=>'let '+names.split(',').map(n=>n.trim()+'=0').join(',')+';')
     .replace(/\bHIGH\b/g,'1').replace(/\bLOW\b/g,'0')
-    .replace(/\bOUTPUT\b/g,"'OUTPUT'").replace(/\bINPUT_PULLUP\b/g,"'INPUT_PULLUP'").replace(/\bINPUT\b/g,"'INPUT'")
-    .replace(/\btrue\b/g,'true').replace(/\bfalse\b/g,'false')
-    // Real Arduino delay() blocks synchronously — ours is async (it really
-    // waits in wall-clock time so setup()/loop() pace themselves like real
-    // hardware). Without "await" here, delay() fires and is immediately
-    // forgotten: the rest of the statements after it in loop() all run in
-    // the same synchronous burst, so e.g. a blink's ON and OFF writes both
-    // happen before the next frame ever renders — the LED never visibly lights.
-    .replace(/(?<!await\s)\bdelay\s*\(/g, 'await delay(')
-    .replace(/(?<!await\s)\bdelayMicroseconds\s*\(/g, 'await delayMicroseconds(')
-    .replace(/(?<!await\s)\bpulseIn\s*\(/g, 'await pulseIn(');
+    .replace(/\bOUTPUT\b/g,"'OUTPUT'").replace(/\bINPUT_PULLUP\b/g,"'INPUT_PULLUP'").replace(/\bINPUT\b/g,"'INPUT'");
+  // Real Arduino delay() blocks synchronously — ours is async (it really
+  // waits in wall-clock time so setup()/loop() pace themselves like real
+  // hardware). Without "await" here, delay() fires and is immediately
+  // forgotten: the rest of the statements after it in loop() all run in
+  // the same synchronous burst, so e.g. a blink's ON and OFF writes both
+  // happen before the next frame ever renders — the LED never visibly lights.
+  // The student's own functions are async for the same reason.
+  ['delay','delayMicroseconds','pulseIn', ...fns].forEach(f=>{
+    src = src.replace(new RegExp('(?<!await\\s)(?<!function\\s)(?<![.\\w])'+f+'\\s*\\(','g'), 'await '+f+'(');
+  });
+  return src.replace(/__S(\d+)__/g, (m,i)=>strings[i]);
 }
 
 function logSerial(msg){
   const box = document.getElementById('serial-out');
-  box.textContent += msg + '\n';
+  // keep the last part only, so a sketch that prints all the time stays quick
+  box.textContent = (box.textContent + msg).slice(-6000);
   box.scrollTop = box.scrollHeight;
 }
 
-/* setup()/loop() are extracted as raw statement bodies and re-wrapped
-   into async functions compiled with pinMode/digitalWrite/etc. as actual
+/* The sketch is compiled with pinMode/digitalWrite/etc. as actual
    parameters (not closure lookups) — new Function() bodies don't close
-   over anything outside themselves, so the API must be passed in. */
+   over anything outside themselves, so the API must be passed in. It sits
+   in a block of its own so a student may reuse a name such as min. */
 async function runUserCode(){
   const mcu = components.find(c=>c.type==='mcu');
   if (!mcu){ document.getElementById('codeErr').textContent = 'Place a Microcontroller on the board first.'; return; }
   document.getElementById('codeErr').textContent = '';
   const raw = codeMode==='blocks' ? blockProgramToArduino() : document.getElementById('code-editor').value;
   const processed = preprocessArduino(raw);
-  const wrapped = `
-    return { async setup(){ ${extractBody(processed,'setup')} }, async loop(){ ${extractBody(processed,'loop')} } };
-  `;
+  const wrapped = `{ ${processed}
+    return { setup: typeof setup==='function' ? setup : null, loop: typeof loop==='function' ? loop : null }; }`;
   let compiled;
+  const myToken = ++codeRunToken;
+  const alive = ()=> codeRunning && codeRunToken===myToken;
+  const wait = ms => new Promise((res,rej)=>setTimeout(()=> alive() ? res() : rej(CODE_STOPPED), ms));
+  // 14 to 19 are the numbers behind the names A0 to A5
+  const pinId = p => p>=14 ? 'A'+(p-14) : 'D'+p;
+  const fmt = m => m==null ? '' : typeof m==='number' && !Number.isInteger(m) ? m.toFixed(2) : String(m);
+  const started = Date.now();
+  // a board starts from a clean state when a sketch is loaded onto it
+  mcuState.pinModes = {}; mcuState.pinValues = {}; mcuState.servos = {};
+  class Servo {
+    attach(pin){
+      this.id = pinId(pin);
+      mcuState.pinModes[this.id] = 'OUTPUT';
+      mcuState.pinValues[this.id] = 0.4;   // the pulses are short, so a meter reads a low average
+      if (mcuState.servos[this.id]==null) mcuState.servos[this.id] = 90;
+    }
+    detach(){ if (this.id) delete mcuState.servos[this.id]; this.id = null; }
+    write(v){
+      if (!this.id) return;
+      // like the real library: from 544 up the number is a pulse length in microseconds
+      v = v>=544 ? (Math.min(v,2400)-544)*180/(2400-544) : v;
+      mcuState.servos[this.id] = Math.max(0, Math.min(180, Math.trunc(v)));
+    }
+    read(){ return this.id ? mcuState.servos[this.id] : 0; }
+  }
   try {
-    const factory = new Function('pinMode','digitalWrite','digitalRead','analogRead','analogWrite','delay','delayMicroseconds','pulseIn','millis','Serial', wrapped);
     const api = {
-      pinMode:(pin, mode)=>{ mcuState.pinModes['D'+pin]=mode; },
-      digitalWrite:(pin, val)=>{ mcuState.pinValues['D'+pin] = val ? 5 : 0; },
-      digitalRead:(pin)=>{ const v = mcuState.pinReadings['D'+pin]||0; return v>2.5 ? 1 : 0; },
-      analogRead:(pin)=>{ const v = mcuState.pinReadings['A'+pin]||0; return Math.round((v/5)*1023); },
-      analogWrite:(pin, val)=>{ mcuState.pinValues['D'+pin] = (val/255)*5; },
-      delay:(ms)=> new Promise(res=>setTimeout(res, Math.max(0, ms))),
+      pinMode:(pin, mode)=>{ mcuState.pinModes[pinId(pin)]=mode; },
+      digitalWrite:(pin, val)=>{ mcuState.pinValues[pinId(pin)] = val ? 5 : 0; },
+      digitalRead:(pin)=>{ const v = mcuState.pinReadings[pinId(pin)]||0; return v>2.5 ? 1 : 0; },
+      analogRead:(pin)=>{ const v = mcuState.pinReadings['A'+(pin>=14 ? pin-14 : pin)]||0; return Math.max(0, Math.min(1023, Math.round((v/5)*1023))); },
+      // the timer behind a PWM pin keeps 8 bits, so 256 wraps round to 0
+      analogWrite:(pin, val)=>{ mcuState.pinModes[pinId(pin)]='OUTPUT'; mcuState.pinValues[pinId(pin)] = ((Math.trunc(val)&255)/255)*5; },
+      delay:(ms)=> wait(Math.max(0, ms)),
+      Servo,
+      map:(x,a,b,c,d)=> b===a ? c : Math.trunc((x-a)*(d-c)/(b-a)) + c,
+      constrain:(x,a,b)=> Math.min(Math.max(x,a),b),
+      abs:Math.abs, min:Math.min, max:Math.max, int:Math.trunc, float:Number,
+      random:(a,b)=>{ if (b==null){ b=a; a=0; } return a + Math.floor(Math.random()*(b-a)); },
+      A0:14, A1:15, A2:16, A3:17, A4:18, A5:19,
       // Real microsecond-scale timing isn't meaningful on a browser's
       // event loop (setTimeout can't resolve that finely), so this just
       // yields a tick rather than genuinely waiting `us` microseconds.
-      delayMicroseconds:(us)=> new Promise(res=>setTimeout(res, 0)),
+      delayMicroseconds:(us)=> wait(0),
       // pulseIn measures a real echo pulse's duration on real hardware.
       // We can't time a microsecond-scale pulse through setTimeout either,
       // so instead of simulating the trigger/echo pulse itself, this looks
@@ -2741,34 +3018,27 @@ async function runUserCode(){
         const durationUs = sensor.props.distance * 58;
         return new Promise(res=>setTimeout(()=>res(durationUs), Math.min(50, durationUs/1000)));
       },
-      millis:()=> Date.now(),
-      Serial:{ print:(m)=>logSerial(String(m)), println:(m)=>logSerial(String(m)) },
+      millis:()=> Date.now()-started,
+      Serial:{ begin:()=>{}, print:(m)=>logSerial(fmt(m)), println:(m)=>logSerial(fmt(m)+'\n') },
     };
-    compiled = factory(api.pinMode, api.digitalWrite, api.digitalRead, api.analogRead, api.analogWrite, api.delay, api.delayMicroseconds, api.pulseIn, api.millis, api.Serial);
+    compiled = new Function(...Object.keys(api), wrapped)(...Object.values(api));
   } catch(e){
     document.getElementById('codeErr').textContent = 'Syntax error: ' + e.message;
     return;
   }
-  const myToken = ++codeRunToken;
   codeRunning = true;
   try {
+    await wait(60);   // lets the simulation take its first pin readings
     if (compiled.setup) await compiled.setup();
-    while (codeRunning && codeRunToken===myToken){
+    while (alive()){
       if (compiled.loop) await compiled.loop();
-      await new Promise(r=>setTimeout(r,4));
+      await wait(4);
     }
   } catch(e){
+    if (e===CODE_STOPPED || !alive()) return;
     document.getElementById('codeErr').textContent = 'Runtime error: ' + e.message;
     codeRunning = false;
   }
-}
-function extractBody(src, fnName){
-  const re = new RegExp(fnName+'\\s*\\(\\s*\\)\\s*\\{');
-  const m = re.exec(src);
-  if (!m) return '';
-  let i = m.index + m[0].length, depth=1, start=i;
-  while (i<src.length && depth>0){ if (src[i]==='{') depth++; else if (src[i]==='}') depth--; i++; }
-  return src.slice(start, i-1);
 }
 
 document.getElementById('btn-code-run').addEventListener('click', ()=>{
@@ -3071,7 +3341,7 @@ void loop() {
   analogWrite(9, 0);   analogWrite(6, 255); analogWrite(3, 0);   delay(1000);
   analogWrite(9, 0);   analogWrite(6, 0);   analogWrite(3, 255); delay(1000);
   analogWrite(9, 255); analogWrite(6, 0);   analogWrite(3, 255); delay(1000);
-}</pre>Only some pins can do this (marked ~ on a real board: D3, D5, D6, D9, D10, D11). <code>analogWrite(pin, value)</code> takes a value from 0–255 and outputs a proportional voltage — you must call <code>pinMode(pin, OUTPUT)</code> first, same as digitalWrite.` },
+}</pre>Only some pins can do this (marked ~ on a real board: D3, D5, D6, D9, D10, D11). <code>analogWrite(pin, value)</code> takes a value from 0–255 and outputs a proportional voltage — it is good practice to call <code>pinMode(pin, OUTPUT)</code> first, same as digitalWrite.` },
       { title:'Run it', body:`Press <b>Run</b> and <b>Run code</b>. Watch the RGB LED cycle through red, green, blue, then a mixed magenta — that last one is red and blue both lit at once.` },
     ],
     solution:{ code:`void setup() {
@@ -3103,29 +3373,37 @@ void loop() {
   },
   {
     id:'servoSweep', icon:'🕹️', title:'Servo Sweep',
-    desc:'Move a servo motor to different angles from code using analogWrite().',
+    desc:'Move a servo motor to different angles from code with the Servo library.',
     steps:[
       { title:'Place the parts', body:`Place a <b>Microcontroller</b> and a <b>Servo Motor</b>.` },
-      { title:'Wire it up', body:`Wire: Microcontroller <b>5V</b> → Servo <b>V</b>; <b>GND</b> → Servo <b>G</b>; <b>D9</b> → Servo <b>S</b>.` },
-      { title:'Write the code', body:`<pre>void setup() {
-  pinMode(9, OUTPUT);
+      { title:'Wire it up', body:`Wire: Microcontroller <b>5V</b> → Servo <b>+</b>; <b>GND</b> → Servo <b>−</b>; <b>D9</b> → Servo <b>S</b>.` },
+      { title:'Write the code', body:`<pre>#include &lt;Servo.h&gt;
+
+Servo myServo;
+
+void setup() {
+  myServo.attach(9);
 }
 
 void loop() {
-  analogWrite(9, 0);   delay(600);
-  analogWrite(9, 128); delay(600);
-  analogWrite(9, 255); delay(600);
-}</pre>The servo turns to an angle proportional to the voltage on its signal pin — 0 is one end, 255 is the other, and 128 is the middle.` },
+  myServo.write(0);   delay(600);
+  myServo.write(90);  delay(600);
+  myServo.write(180); delay(600);
+}</pre>The <b>Servo library</b> sends the short pulses a servo understands. <code>attach(9)</code> says which pin the signal wire is on, and <code>write()</code> takes an angle in degrees: 0 is one end, 180 is the other, and 90 is the middle.` },
       { title:'Run it', body:`Press <b>Run</b> and <b>Run code</b>. Watch the servo horn sweep between its three positions every 600 milliseconds.` },
     ],
-    solution:{ code:`void setup() {
-  pinMode(9, OUTPUT);
+    solution:{ code:`#include <Servo.h>
+
+Servo myServo;
+
+void setup() {
+  myServo.attach(9);
 }
 
 void loop() {
-  analogWrite(9, 0);   delay(600);
-  analogWrite(9, 128); delay(600);
-  analogWrite(9, 255); delay(600);
+  myServo.write(0);   delay(600);
+  myServo.write(90);  delay(600);
+  myServo.write(180); delay(600);
 }`, components:[
       {id:'c1', type:'mcu', x:232, y:212, props:{}},
       {id:'c2', type:'servo', x:88, y:68, props:{}},
@@ -3133,6 +3411,66 @@ void loop() {
       {id:'w1', from:{kind:'pin',compId:'c1',pinId:'5V'}, to:{kind:'pin',compId:'c2',pinId:'vcc'}},
       {id:'w2', from:{kind:'pin',compId:'c1',pinId:'GND'}, to:{kind:'pin',compId:'c2',pinId:'gnd'}},
       {id:'w3', from:{kind:'pin',compId:'c1',pinId:'D9'}, to:{kind:'pin',compId:'c2',pinId:'sig'}},
+    ]},
+  },
+  {
+    id:'dimmerBlocks', icon:'🎚️', title:'Dimmer Knob (blocks)',
+    desc:'Read a potentiometer into a variable, scale it, and use it to fade an LED. All in block coding.',
+    steps:[
+      { title:'Wire the knob', body:`Place a <b>Microcontroller</b> and a <b>Potentiometer</b>. Wire: <b>GND</b> → potentiometer <b>a</b>; potentiometer <b>w</b> (the middle leg) → <b>A0</b>; potentiometer <b>b</b> → <b>5V</b>. Turning the knob now changes the voltage at A0 from 0 V to 5 V.` },
+      { title:'Wire the LED', body:`Place a <b>Resistor</b> (470Ω) and an <b>LED</b>. Wire: <b>D9</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → <b>GND</b>. D9 is one of the pins that can fade an LED.` },
+      { title:'Make two variables', body:`Open <b>Block coding</b>. Press <b>+ Make a variable</b> twice and name them <code>reading</code> and <code>brightness</code>. A variable is a named box that holds a number so you can use it again later. Delete the blocks that are already in setup() and loop().` },
+      { title:'Read the knob', body:`In loop(), add <b>Read a pin into a variable</b>. Save in <code>reading</code>, read <b>analogRead</b>, pin <b>A0</b>. The answer is a number from 0 to 1023.` },
+      { title:'Scale the reading', body:`Analog write only takes 0 to 255, so 1023 is far too big. Add <b>Scale a value (map)</b>: scale <code>reading</code>, from 0–1023, to 0–255, and save in <code>brightness</code>.` },
+      { title:'Set the brightness', body:`Add <b>Analog write (PWM)</b> on pin <b>~9</b> and choose <code>brightness</code> as the value. Then add <b>Print to serial monitor</b> with the text "Brightness: " and the value of <code>brightness</code>, and a <b>Wait</b> of 100 ms.` },
+      { title:'Try it', body:`Press <b>Run</b>. Click the potentiometer and move its <b>Knob position</b> slider. The LED fades and the serial monitor shows the number. Then click <b>Text code</b> to see the same program as Arduino code.` },
+    ],
+    solution:{ code:'', codeMode:'blocks', blockProgram:{ vars:['reading','brightness'], setup:[], loop:[
+      {id:'blk1', type:'readPin', var:'reading', source:'analogRead', pin:0},
+      {id:'blk2', type:'mapVar', from:{v:'reading'}, fromLow:0, fromHigh:1023, toLow:0, toHigh:255, var:'brightness'},
+      {id:'blk3', type:'analogWrite', pin:9, value:{v:'brightness'}},
+      {id:'blk4', type:'serialPrint', text:'Brightness: ', var:'brightness'},
+      {id:'blk5', type:'delay', ms:100},
+    ]}, components:[
+      {id:'c1', type:'mcu', x:232, y:212, props:{}},
+      {id:'c2', type:'potentiometer', x:352, y:476, props:{maxOhms:10000, wiperPos:50}},
+      {id:'c3', type:'resistor', x:16, y:236, props:{ohms:470}},
+      {id:'c4', type:'led', x:136, y:188, props:{color:'red'}},
+    ], wires:[
+      {id:'w1', from:{kind:'pin',compId:'c1',pinId:'5V'}, to:{kind:'pin',compId:'c2',pinId:'b'}},
+      {id:'w2', from:{kind:'pin',compId:'c2',pinId:'wiper'}, to:{kind:'pin',compId:'c1',pinId:'A0'}},
+      {id:'w3', from:{kind:'pin',compId:'c2',pinId:'a'}, to:{kind:'pin',compId:'c1',pinId:'GND'}},
+      {id:'w4', from:{kind:'pin',compId:'c1',pinId:'D9'}, to:{kind:'pin',compId:'c3',pinId:'a'}},
+      {id:'w5', from:{kind:'pin',compId:'c3',pinId:'b'}, to:{kind:'pin',compId:'c4',pinId:'a'}},
+      {id:'w6', from:{kind:'pin',compId:'c4',pinId:'c'}, to:{kind:'pin',compId:'c1',pinId:'GNDT'}},
+    ]},
+  },
+  {
+    id:'servoKnobBlocks', icon:'🧭', title:'Servo Follows a Knob (blocks)',
+    desc:'Turn a potentiometer and a servo motor copies it, with variables and scaling in block coding.',
+    steps:[
+      { title:'Wire the knob', body:`Place a <b>Microcontroller</b> and a <b>Potentiometer</b>. Wire: <b>GND</b> → potentiometer <b>a</b>; potentiometer <b>w</b> → <b>A0</b>; potentiometer <b>b</b> → <b>5V</b>.` },
+      { title:'Wire the servo', body:`Place a <b>Servo Motor</b>. Wire: <b>5V</b> → Servo <b>+</b>; <b>GND</b> → Servo <b>−</b>; <b>D9</b> → Servo <b>S</b>. The first two give it power. The S wire tells it which angle to turn to.` },
+      { title:'Read and scale', body:`Open <b>Block coding</b> and delete the blocks that are there. Make the variables <code>reading</code> and <code>angle</code>. In loop(), add <b>Read a pin into a variable</b> (save A0 in <code>reading</code>), then <b>Scale a value (map)</b>: <code>reading</code> from 0–1023 to <b>0–180</b>, saved in <code>angle</code>. A servo turns through 180 degrees.` },
+      { title:'Turn the servo', body:`Add <b>Turn servo to an angle</b>: signal pin 9, angle <code>angle</code>. Add a <b>Wait</b> of 20 ms so the servo has time to move.` },
+      { title:'Try it', body:`Press <b>Run</b>, click the potentiometer and move its <b>Knob position</b> slider. At 0% the servo is at 0°, at 50% it is near 90°, and at 100% it is at 180°. Extra: use <b>Turn servo at a speed</b> in a new program to make it sweep slowly from side to side.` },
+    ],
+    solution:{ code:'', codeMode:'blocks', blockProgram:{ vars:['reading','angle'], setup:[], loop:[
+      {id:'blk1', type:'readPin', var:'reading', source:'analogRead', pin:0},
+      {id:'blk2', type:'mapVar', from:{v:'reading'}, fromLow:0, fromHigh:1023, toLow:0, toHigh:180, var:'angle'},
+      {id:'blk3', type:'servoWrite', pin:9, angle:{v:'angle'}},
+      {id:'blk4', type:'delay', ms:20},
+    ]}, components:[
+      {id:'c1', type:'mcu', x:232, y:212, props:{}},
+      {id:'c2', type:'potentiometer', x:352, y:476, props:{maxOhms:10000, wiperPos:50}},
+      {id:'c3', type:'servo', x:88, y:68, props:{}},
+    ], wires:[
+      {id:'w1', from:{kind:'pin',compId:'c1',pinId:'5V'}, to:{kind:'pin',compId:'c2',pinId:'b'}},
+      {id:'w2', from:{kind:'pin',compId:'c2',pinId:'wiper'}, to:{kind:'pin',compId:'c1',pinId:'A0'}},
+      {id:'w3', from:{kind:'pin',compId:'c2',pinId:'a'}, to:{kind:'pin',compId:'c1',pinId:'GND'}},
+      {id:'w4', from:{kind:'pin',compId:'c1',pinId:'5V'}, to:{kind:'pin',compId:'c3',pinId:'vcc'}},
+      {id:'w5', from:{kind:'pin',compId:'c1',pinId:'GNDT'}, to:{kind:'pin',compId:'c3',pinId:'gnd'}},
+      {id:'w6', from:{kind:'pin',compId:'c1',pinId:'D9'}, to:{kind:'pin',compId:'c3',pinId:'sig'}},
     ]},
   },
 ];
@@ -3330,6 +3668,8 @@ function loadCircuitData(data, opts){
   }
   document.getElementById('code-editor').value = data.code || '';
   blockProgram = data.blockProgram || defaultBlockProgram();
+  if (!blockProgram.vars) blockProgram.vars = [];
+  document.getElementById('varErr').textContent = '';
   const st = {max:0}; scanMaxBlockId(blockProgram.setup, st); scanMaxBlockId(blockProgram.loop, st);
   blockSeq = st.max+1;
   setCodeMode(data.codeMode==='blocks' ? 'blocks' : 'text');
