@@ -1,0 +1,7 @@
+    .bins.five{grid-template-columns:1fr 1fr}
+    .bins.five .bin:last-child{grid-column:1/-1}
+    .hot{cursor:pointer;outline:none}
+    .hot:focus-visible .ring{stroke:#fff;stroke-width:3}
+    .sq-card{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:900;color:#fff;min-height:64px}
+    .sq-card .ml-stk{width:60px;height:60px}
+    .stage.web svg{max-width:460px}

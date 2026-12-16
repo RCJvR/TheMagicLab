@@ -1,0 +1,17 @@
+    .bins.four{grid-template-columns:1fr 1fr}
+    .nb{display:grid;grid-template-columns:112px 1fr 46px;gap:8px;align-items:center;font-size:15px;font-weight:700;margin-bottom:8px}
+    .nb i{display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+    .nb i b{display:block;height:100%;border-radius:6px;transition:width .4s}
+    .nb em{font-family:var(--fm);font-style:normal;font-size:14px;text-align:right;color:#fff}
+    .nfood{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;color:#fff;margin-bottom:12px}
+    .nfood .ml-stk{width:72px;height:72px}
+    .quest{background:var(--c-bg);border:1px solid var(--c-line);border-radius:12px;padding:12px 16px;font-size:18px;font-weight:800;color:#fff}
+    .pack{background:#f8fafc;color:#0f172a;border-radius:12px;padding:16px 18px}
+    .pack h3{font-size:22px;font-weight:900;margin-bottom:2px}
+    .pack .pk{font-size:14px;color:#475569;margin-bottom:10px}
+    .pack .il{font-size:14px;font-weight:800;margin-bottom:6px}
+    .ings{display:flex;flex-wrap:wrap;gap:8px}
+    .ings button{font-family:var(--fd);font-size:16px;font-weight:700;padding:8px 12px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#0f172a;cursor:pointer}
+    .ings button.add{background:#fde68a;border-color:#b45309;color:#713f12}
+    .ings button.plain{background:#dcfce7;border-color:#15803d;color:#14532d}
+    @media(max-width:480px){#in-foods button{font-size:14px;padding:10px 3px}.nb{grid-template-columns:96px 1fr 42px;font-size:14px}}

@@ -1,0 +1,38 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+  grp: { c: 'Carbo&shy;hydrates', p: 'Proteins', f: 'Fats and oils', v: 'Vitamins, minerals', w: 'Water', b: 'Fibre' },
+  s1tag: 'Explore 1 · A balanced diet', s1title: 'Plan a Day',
+  s1how: 'Choose up to seven foods and drinks for one day. Try to switch on all six lights.',
+  s1predict: '<strong>Predict first:</strong> What is the smallest number of foods that can switch on all six lights? <strong>Then test it:</strong> start with your three favourite foods and see what is missing.',
+  food: { 'pap-bowl': 'Mealie-meal porridge', 'bread-loaf': 'Brown bread', rice: 'Rice', potato: 'Potato', 'boiled-egg': 'Egg', beans: 'Beans', fish: 'Fish', meat: 'Meat', cheese: 'Cheese', milk: 'Milk', butter: 'Butter', peanut: 'Peanuts', apple: 'Apple', orange: 'Orange', carrot: 'Carrot', spinach: 'Spinach', water: 'Water', 'cool-drink': 'Cool drink', chocolate: 'Chocolate' },
+  plCount: (n, m) => `Today's food: ${n} of ${m}`, plEmpty: 'Tap a food to put it on the tray.', plClear: 'Clear the tray',
+  plFull: 'The tray is full. Tap a food on the list again to take it off.',
+  plNeed: l => `Still missing: <b>${l}</b>.`,
+  plGood: 'A balanced day! You have food from all four groups, water and fibre.', plSugar: ' Cool drink and chocolate are treats: have them only now and then.',
+  plStart: 'The lights show what your day\'s food supplies.',
+  s2tag: 'Explore 2 · Check a diet', s2title: 'What Is Missing?',
+  s2how: 'Look at what each learner ate and drank in one day. Tap everything that is missing, then check.',
+  s2predict: '<strong>Predict first:</strong> If someone eats only meat, eggs and cheese, what will be missing? <strong>Then test it:</strong> check all four diets.',
+  dcAsk: 'What is missing? Tap one or more.', dcCheck: 'Check', dcNext: 'Next learner', dcStart: 'Go through the six things one by one.',
+  dcWho: n => `${n} ate and drank`, dcNames: ['Sipho', 'Amina', 'Pieter', 'Naledi'],
+  dcWhy: [
+    'Sipho had no fruit or green vegetables, the best sources of <b>vitamins and minerals</b>. Adding spinach and an orange would balance his day.',
+    'Amina ate lots of fruit and vegetables, but almost no <b>protein</b> and no <b>fats or oils</b>. Beans cooked with a little oil would help.',
+    'Pieter had no <b>carbohydrate</b> foods, and nothing with <b>fibre</b>, because fibre comes only from plants. Brown bread and an apple would help.',
+    'Naledi ate well, but she drank only cool drink. She should drink clean <b>water</b>. Cool drink contains water, but also a lot of sugar.' ],
+  dcMore: (a, b) => `You found ${a} of the ${b} missing things.`, dcExtra: l => `Look again at: <b>${l}</b>. It is in this diet.`, dcSolved: n => `Solved: ${n} / 4`,
+  s3tag: 'Explore 3 · Diet and disease', s3title: 'Health Detective',
+  s3how: 'Read each case from long ago or today. What part could diet have played?',
+  s3predict: '<strong>Predict first:</strong> Can a person get ill from eating too little of something? <strong>Then test it:</strong> solve the six cases.',
+  hdCase: (i, n) => `Case ${i} of ${n}`, hdAsk: 'Choose the best explanation.',
+  hdEnd: (p, n) => `You solved ${p} out of ${n} cases!`, hdTip: 'Remember: a nurse or doctor must find out why someone is ill.',
+  hd: [
+    ['Sailors long ago ate only dry biscuits and salted meat for months at sea. Their gums bled and their wounds did not heal.', ['Too little vitamin C', 'Too much water', 'Too much fibre'], 'This was <b>scurvy</b>. There was no fresh fruit or vegetables on board. Oranges and lemons, which are rich in vitamin C, prevented it.'],
+    ['A boy drinks cool drink all day and does not brush his teeth. He has holes in two of his teeth.', ['Too little protein', 'Too much sugar', 'Too much calcium'], 'This is <b>tooth decay</b>. Germs in the mouth use the sugar to make acid, which damages the teeth. Water instead of cool drink, and brushing twice a day, help.'],
+    ['A small child\'s bones are soft and the legs are bending.', ['Too much fruit', 'Too much iron', 'Too little vitamin D or calcium'], 'This can be <b>rickets</b>. Milk and sardines contain calcium. The skin makes vitamin D in sunlight.'],
+    ['A girl is always tired and looks pale. At the clinic a blood test shows that she has too little iron.', ['Too little of a mineral', 'Too much sugar', 'Too much vitamin C'], 'This is <b>anaemia</b>. Iron is a mineral that the blood needs to carry oxygen. Meat, beans and spinach contain iron.'],
+    ['For many years a man has eaten much more energy-rich food than his body uses, and he moves very little.', ['Too little sugar', 'More energy than the body uses', 'Too little salt'], 'The body stores the extra energy as fat, which can lead to <b>obesity</b>. Being active every day and eating fewer sugary and fatty foods help.'],
+    ['A woman\'s body cannot control the sugar in her blood. Her doctor says that a healthy weight lowers the risk of this disease.', ['Too little water', 'Too much fibre', 'Obesity raised her risk'], 'This is <b>type 2 diabetes</b>. Being overweight makes it more likely. Healthy food, exercise and sometimes medicine help to control it.']
+  ]
+}

@@ -1,0 +1,47 @@
+    <div class="sim c-green" id="sim-why">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="progress"><i id="wp-prog"></i></div>
+      <div class="lab">
+        <div class="stage"><div class="sortcard" id="wp-card"></div></div>
+        <div class="controls">
+          <div class="bins" id="wp-bins">
+            <button class="bin k-yellow" type="button" data-v="e" data-t="wpE"></button>
+            <button class="bin k-blue" type="button" data-v="l" data-t="wpL"></button>
+            <button class="bin k-green" type="button" data-v="n" data-t="wpN"></button>
+          </div>
+          <div class="row"><span class="score" id="wp-score"></span><button class="btn ghost" id="wp-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="wp-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-fresh">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="kf-svg" viewBox="0 0 300 220" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="kfFoodL"></div><div class="seg" id="kf-food"><button type="button" data-v="fish" aria-pressed="true" data-t="kfFish"></button><button type="button" data-v="tomato" aria-pressed="false" data-t="kfTom"></button></div></div>
+          <div><div class="ctl-l" data-t="kfMethL"></div><div class="seg" id="kf-meth"></div></div>
+          <div class="row"><button class="btn" id="kf-go" type="button" data-t="kfGo"></button><span class="score" id="kf-time"></span></div>
+          <div class="table-wrap"><table class="rtable"><thead><tr><th data-t="kfMethH"></th><th data-t="kfLastH"></th></tr></thead><tbody id="kf-rows"></tbody></table></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="kf-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-dry">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="dr-svg" viewBox="0 0 300 190" role="img" data-ta="s3aria"></svg><svg id="dr-graph" viewBox="0 0 300 190" role="img" data-ta="drGaria" style="margin-top:10px"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="drCut"></div><div class="seg" id="dr-cut"><button type="button" data-v="thin" aria-pressed="true" data-t="drThin"></button><button type="button" data-v="thick" aria-pressed="false" data-t="drThick"></button></div></div>
+          <div><div class="ctl-l" data-t="drPlace"></div><div class="seg" id="dr-place"><button type="button" data-v="sun" aria-pressed="true" data-t="drSun"></button><button type="button" data-v="damp" aria-pressed="false" data-t="drDamp"></button></div></div>
+          <div class="row readouts"><div><div class="ctl-l" data-t="drDayL"></div><div class="day" id="dr-day">0</div></div><div><div class="ctl-l" data-t="drMassL"></div><div class="day" id="dr-mass">500</div></div><div><div class="ctl-l" data-t="drLostL"></div><div class="day" id="dr-lost">0</div></div></div>
+          <div class="row"><button class="btn" id="dr-go" type="button" data-t="drGo"></button><button class="btn ghost" id="dr-reset" type="button" data-t="drAgain"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="dr-fb" aria-live="polite"></div>
+    </div>

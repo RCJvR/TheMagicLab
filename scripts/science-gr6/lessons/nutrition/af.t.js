@@ -1,0 +1,38 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+  grp: { c: 'Kool&shy;hidrate', p: 'Proteïene', f: 'Vette en olies', v: 'Vitamiene, minerale', w: 'Water', b: 'Vesel' },
+  s1tag: 'Verken 1 · ’n Gebalanseerde dieet', s1title: 'Beplan ’n Dag',
+  s1how: 'Kies tot sewe kosse en drankies vir een dag. Probeer al ses liggies aanskakel.',
+  s1predict: '<strong>Voorspel eers:</strong> Wat is die kleinste aantal kosse wat al ses liggies kan aanskakel? <strong>Toets dit dan:</strong> begin met jou drie gunstelingkosse en kyk wat kort.',
+  food: { 'pap-bowl': 'Mieliepap', 'bread-loaf': 'Bruinbrood', rice: 'Rys', potato: 'Aartappel', 'boiled-egg': 'Eier', beans: 'Bone', fish: 'Vis', meat: 'Vleis', cheese: 'Kaas', milk: 'Melk', butter: 'Botter', peanut: 'Grondbone', apple: 'Appel', orange: 'Lemoen', carrot: 'Wortel', spinach: 'Spinasie', water: 'Water', 'cool-drink': 'Koeldrank', chocolate: 'Sjokolade' },
+  plCount: (n, m) => `Vandag se kos: ${n} van ${m}`, plEmpty: 'Tik op ’n kos om dit op die skinkbord te sit.', plClear: 'Maak die skinkbord leeg',
+  plFull: 'Die skinkbord is vol. Tik weer op ’n kos in die lys om dit af te haal.',
+  plNeed: l => `Wat nog kort: <b>${l}</b>.`,
+  plGood: '’n Gebalanseerde dag! Jy het kos uit al vier groepe, water en vesel.', plSugar: ' Koeldrank en sjokolade is bederfies: neem dit net nou en dan.',
+  plStart: 'Die liggies wys wat jou dag se kos verskaf.',
+  s2tag: 'Verken 2 · Gaan ’n dieet na', s2title: 'Wat Kort?',
+  s2how: 'Kyk wat elke leerder op een dag geëet en gedrink het. Tik op alles wat kort, en kontroleer dan.',
+  s2predict: '<strong>Voorspel eers:</strong> As iemand net vleis, eiers en kaas eet, wat sal kort? <strong>Toets dit dan:</strong> gaan al vier diëte na.',
+  dcAsk: 'Wat kort? Tik op een of meer.', dcCheck: 'Kontroleer', dcNext: 'Volgende leerder', dcStart: 'Gaan een vir een deur die ses dinge.',
+  dcWho: n => `${n} het dit geëet en gedrink`, dcNames: ['Sipho', 'Amina', 'Pieter', 'Naledi'],
+  dcWhy: [
+    'Sipho het geen vrugte of groen groente gehad nie, die beste bronne van <b>vitamiene en minerale</b>. Spinasie en ’n lemoen sou sy dag balanseer.',
+    'Amina het baie vrugte en groente geëet, maar byna geen <b>proteïene</b> en geen <b>vette of olies</b> nie. Bone wat met ’n bietjie olie gekook is, sou help.',
+    'Pieter het geen <b>koolhidraatkosse</b> gehad nie, en niks met <b>vesel</b> nie, want vesel kom net van plante. Bruinbrood en ’n appel sou help.',
+    'Naledi het goed geëet, maar sy het net koeldrank gedrink. Sy moet skoon <b>water</b> drink. Koeldrank bevat water, maar ook baie suiker.' ],
+  dcMore: (a, b) => `Jy het ${a} van die ${b} dinge wat kort, gevind.`, dcExtra: l => `Kyk weer na: <b>${l}</b>. Dit is wel in hierdie dieet.`, dcSolved: n => `Opgelos: ${n} / 4`,
+  s3tag: 'Verken 3 · Dieet en siektes', s3title: 'Gesondheidspeurder',
+  s3how: 'Lees elke saak van lank gelede of vandag. Watter rol kon dieet gespeel het?',
+  s3predict: '<strong>Voorspel eers:</strong> Kan ’n mens siek word as jy te min van iets eet? <strong>Toets dit dan:</strong> los die ses sake op.',
+  hdCase: (i, n) => `Saak ${i} van ${n}`, hdAsk: 'Kies die beste verduideliking.',
+  hdEnd: (p, n) => `Jy het ${p} uit ${n} sake opgelos!`, hdTip: 'Onthou: ’n verpleegster of dokter moet vasstel hoekom iemand siek is.',
+  hd: [
+    ['Matrose het lank gelede maande lank op see net droë beskuitjies en gesoute vleis geëet. Hul tandvleis het gebloei en hul wonde wou nie genees nie.', ['Te min vitamien C', 'Te veel water', 'Te veel vesel'], 'Dit was <b>skeurbuik</b>. Daar was geen vars vrugte of groente aan boord nie. Lemoene en suurlemoene, wat ryk aan vitamien C is, het dit voorkom.'],
+    ['’n Seun drink heeldag koeldrank en borsel nie sy tande nie. Hy het gaatjies in twee van sy tande.', ['Te min proteïene', 'Te veel suiker', 'Te veel kalsium'], 'Dit is <b>tandbederf</b>. Kieme in die mond gebruik die suiker om suur te maak, wat die tande beskadig. Water in plaas van koeldrank, en om tande twee keer per dag te borsel, help.'],
+    ['’n Klein kind se bene is sag en buig krom.', ['Te veel vrugte', 'Te veel yster', 'Te min vitamien D of kalsium'], 'Dit kan <b>ragitis</b> wees. Melk en sardyne bevat kalsium. Die vel maak vitamien D in sonlig.'],
+    ['’n Meisie is altyd moeg en lyk bleek. By die kliniek wys ’n bloedtoets dat sy te min yster het.', ['Te min van ’n mineraal', 'Te veel suiker', 'Te veel vitamien C'], 'Dit is <b>bloedarmoede</b>. Yster is ’n mineraal wat die bloed nodig het om suurstof te vervoer. Vleis, bone en spinasie bevat yster.'],
+    ['’n Man eet al baie jare lank veel meer energieryke kos as wat sy liggaam gebruik, en hy beweeg baie min.', ['Te min suiker', 'Meer energie as wat die liggaam gebruik', 'Te min sout'], 'Die liggaam berg die ekstra energie as vet, wat tot <b>vetsug</b> kan lei. Om elke dag aktief te wees en minder suiker en vetterige kos te eet, help.'],
+    ['’n Vrou se liggaam kan nie die suiker in haar bloed beheer nie. Haar dokter sê dat ’n gesonde gewig die risiko van hierdie siekte verlaag.', ['Te min water', 'Te veel vesel', 'Vetsug het haar risiko verhoog'], 'Dit is <b>tipe 2-diabetes</b>. Oorgewig maak dit meer waarskynlik. Gesonde kos, oefening en soms medisyne help om dit te beheer.']
+  ]
+}

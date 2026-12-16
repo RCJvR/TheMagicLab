@@ -74,8 +74,8 @@
         ['Project the steps', 'Step through a construction on the board while learners draw along.'],
         ['Release course drawings', 'Course drawings can be released to a class from your teacher dashboard.'],
         ['Still being built', 'Drawing Druid is in preview: check new constructions against your textbook before relying on them.']] },
-    'science-sage': { name: 'Science Sage', grade: 'Grades 4, 5 and 7–12', steps: [
-        ['Choose your grade and a lesson', 'Natural Sciences for Grade 7 to 9; Life and Physical Sciences for Grade 10 to 12.'],
+    'science-sage': { name: 'Science Sage', grade: 'Grades 4–12', steps: [
+        ['Choose your grade and a lesson', 'Natural Sciences for Grade 4 to 9; Life and Physical Sciences for Grade 10 to 12.'],
         ['Read, explore, practise', 'Each lesson has four tabs: Lesson, Explore (a simulation), Practice (a quiz) and Workbook.'],
         ['Predict first', 'Before each simulation, write down what you think will happen, then test it.']],
       teach: [

@@ -8,6 +8,7 @@
  *   meta.json            { dir, slug, num, term, bodyClass, strand: {en, af}, css? }
  *   explore.html         Explore tab markup, shared by both languages (words come from T via data-t / data-ta)
  *   sims.js              sim code, shared by both languages (all words read from T)
+ *   style.css            optional, instead of css in meta.json
  *   en.json / af.json    { title, kicker, sub }
  *   en.lesson.html / af.lesson.html      lesson tab (keep the h2s as direct children)
  *   en.t.js / af.t.js                    the T strings object literal (may hold functions)
@@ -17,8 +18,10 @@
  */
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
-const KIT = __dirname;
-const TPL = fs.readFileSync(path.join(KIT, 'template.html'), 'utf8');
+// scripts/science-gr6/build.js reuses this file: it sets SCIENCE_GRADE=6 and keeps its lessons in its own folder
+const GRADE = process.env.SCIENCE_GRADE || '5';
+const KIT = path.join(ROOT, 'scripts', 'science-gr' + GRADE);
+const TPL = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 
 const UI = {
   en: {
@@ -27,7 +30,7 @@ const UI = {
     wbintro: 'Answer in your exercise book. Draw pictures where it asks you to.',
     qnum: 'Question', of: 'of', correct: 'Correct!', notquite: 'Not quite.',
     scoremsg: "'Perfect score! Super scientist!':score>=4?'Well done!':'Good try! Read the lesson again and have another go.'",
-    grade: 'Grade 5', term: 'Term', les: 'Lesson', subject: 'Grade 5 Natural Sciences'
+    grade: 'Grade ' + GRADE, term: 'Term', les: 'Lesson', subject: `Grade ${GRADE} Natural Sciences`
   },
   af: {
     skip: 'Gaan na inhoud', back: 'Terug', lesson: 'Les', explore: 'Verken', practice: 'Oefening', workbook: 'Werkboek',
@@ -35,7 +38,7 @@ const UI = {
     wbintro: 'Beantwoord die vrae in jou oefeningboek. Teken prente waar dit gevra word.',
     qnum: 'Vraag', of: 'van', correct: 'Reg!', notquite: 'Nie heeltemal reg nie.',
     scoremsg: "'Volpunte! Jy is ’n super wetenskaplike!':score>=4?'Goed gedaan!':'Goeie poging! Lees die les weer en probeer nog ’n keer.'",
-    grade: 'Graad 5', term: 'Kwartaal', les: 'Les', subject: 'Graad 5 Natuurwetenskappe'
+    grade: 'Graad ' + GRADE, term: 'Kwartaal', les: 'Les', subject: `Graad ${GRADE} Natuurwetenskappe`
   }
 };
 
@@ -55,7 +58,7 @@ function build(slugDir) {
     const vals = {
       LANG: lang,
       PAGETITLE: m.title.replace(/<[^>]+>/g, '') + ' — ' + ui.subject + ' | Science Sage',
-      CSS: meta.css || '',
+      CSS: read(dir, 'style.css', meta.css || ''),
       HEAD: (meta.head || []).map(src => '\n<script src="' + src + '"></script>').join(''),
       STRAND: strand,
       TAG: `${ui.grade} · ${strand} · ${ui.term} ${meta.term} · ${ui.les} ${meta.num}`,
@@ -71,7 +74,7 @@ function build(slugDir) {
     let html = TPL.replace(/\{\{UI\.(\w+)\}\}/g, (_, k) => { if (!(k in ui)) throw new Error('UI.' + k); return ui[k]; });
     // single pass so inserted content is never re-scanned for placeholders
     html = html.replace(/\{\{([A-Z]+)\}\}/g, (_, k) => { if (!(k in vals)) throw new Error(k); return vals[k]; });
-    const outDir = path.join(ROOT, 'science-sage', 'gr5', meta.dir);
+    const outDir = path.join(ROOT, 'science-sage', 'gr' + GRADE, meta.dir);
     fs.mkdirSync(outDir, { recursive: true });
     const out = path.join(outDir, meta.slug + (lang === 'af' ? '.af.html' : '.html'));
     // keep the seo-build.py block if the page was already processed

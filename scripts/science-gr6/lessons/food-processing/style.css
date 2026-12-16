@@ -1,0 +1,9 @@
+    .rtable{width:100%;border-collapse:collapse;font-size:16px}
+    .rtable th{font-size:13px;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--border)}
+    .rtable td{padding:6px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(226,232,240,.88)}
+    .rtable td:first-child{font-weight:800;color:#fff}
+    .sortcard .d{font-size:18px;line-height:1.45;color:rgba(226,232,240,.85);text-align:center;max-width:34ch}
+    .steps{counter-reset:s;list-style:none;margin:0 0 14px!important;display:flex;flex-direction:column;gap:8px}
+    .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+    .steps li::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:9px;background:var(--c-bg);border:1px solid var(--c-line);color:var(--c-soft);font-family:var(--fm);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center}
+    @media(max-width:480px){#wp-bins .bin{font-size:15px;padding:12px 4px;hyphens:auto}}

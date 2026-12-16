@@ -1,0 +1,53 @@
+    <div class="sim c-green" id="sim-leaf">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="lf-svg" viewBox="0 0 300 290" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="lfLight"></div><div class="needs" id="lf-light">
+            <button type="button" data-v="0" aria-pressed="false"><i data-lucide="moon"></i><span data-t="lfDark"></span></button>
+            <button type="button" data-v="1" aria-pressed="false"><i data-lucide="cloud-sun"></i><span data-t="lfShade"></span></button>
+            <button type="button" data-v="2" aria-pressed="true"><i data-lucide="sun"></i><span data-t="lfSun"></span></button></div></div>
+          <div><div class="ctl-l" data-t="lfGive"></div><div class="needs two" id="lf-needs">
+            <button type="button" data-v="water" aria-pressed="true"><i data-lucide="droplets"></i><span data-t="lfWater"></span></button>
+            <button type="button" data-v="air" aria-pressed="true"><i data-lucide="wind"></i><span data-t="lfAir"></span></button></div></div>
+          <div class="row readouts"><div><div class="ctl-l" data-t="lfHourL"></div><div class="day" id="lf-hour">0</div></div><div><div class="ctl-l" data-t="lfGluL"></div><div class="day" id="lf-glu">0</div></div><div><div class="ctl-l" data-t="lfStL"></div><div class="day" id="lf-st">0</div></div></div>
+          <div class="row"><button class="btn" id="lf-go" type="button" data-t="lfGo"></button><button class="btn ghost" id="lf-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="lf-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-starch">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div><div class="ctl-l" data-t="stPick"></div><div class="pick" id="st-foods"></div></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="st-svg" viewBox="0 0 300 220" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="stAsk"></div><div class="bins two" id="st-guess">
+            <button class="bin k-blue" type="button" data-v="1" data-t="stYes"></button>
+            <button class="bin k-yellow" type="button" data-v="0" data-t="stNo"></button></div></div>
+          <div class="table-wrap"><table class="rtable"><thead><tr><th data-t="stFood"></th><th data-t="stColour"></th><th data-t="stStarch"></th></tr></thead><tbody id="st-rows"></tbody></table></div>
+          <div class="row"><span class="score" id="st-score"></span><button class="btn ghost" id="st-reset" type="button" data-t="restart"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="st-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-dome">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="dm-svg" viewBox="0 0 300 240" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="dmIn"></div><div class="needs" id="dm-needs">
+            <button type="button" data-v="plant" aria-pressed="true"><i data-lucide="sprout"></i><span data-t="dmPlant"></span></button>
+            <button type="button" data-v="mouse" aria-pressed="true"><i data-lucide="rat"></i><span data-t="dmMouse"></span></button>
+            <button type="button" data-v="light" aria-pressed="true"><i data-lucide="sun"></i><span data-t="dmLight"></span></button></div></div>
+          <div id="dm-g"></div>
+          <div class="row"><button class="btn" id="dm-go" type="button" data-t="dmGo"></button><button class="btn ghost" id="dm-reset" type="button" data-t="restart"></button><span class="score" id="dm-hour"></span></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="dm-fb" aria-live="polite"></div>
+    </div>

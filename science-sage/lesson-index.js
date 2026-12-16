@@ -23,9 +23,9 @@ window.SS_LESSON_INDEX = {
   5: {
     "life/plants-animals-on-earth": "Plants and animals on Earth",
     "life/animal-skeletons": "Animal skeletons",
-    "structures/skeletons-as-structures": "Skeletons as structures",
     "life/food-chains": "Food chains",
     "life/life-cycles": "Life cycles",
+    "structures/skeletons-as-structures": "Skeletons as structures",
     "matter/metals-non-metals": "Metals and non-metals",
     "matter/uses-of-metals": "Uses of metals",
     "processing/processing-materials": "Processing materials",
@@ -38,6 +38,13 @@ window.SS_LESSON_INDEX = {
     "earth/surface-of-the-earth": "The surface of the Earth",
     "earth/sedimentary-rocks": "Sedimentary rocks",
     "earth/fossils": "Fossils"
+  },
+  6: {
+    "life/photosynthesis": "Photosynthesis",
+    "life/nutrients-in-food": "Nutrients in food",
+    "life/nutrition": "Nutrition",
+    "life/ecosystems-food-webs": "Ecosystems and food webs",
+    "processing/food-processing": "Food processing"
   },
   7: {
     "life/biodiversity": "Biodiversity & classification",

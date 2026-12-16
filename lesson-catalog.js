@@ -4478,6 +4478,41 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 6 — Life & Living",
+      "lessons": [
+        {
+          "value": "Photosynthesis",
+          "label": "Photosynthesis",
+          "ref": "ss:6:life/photosynthesis"
+        },
+        {
+          "value": "Nutrients in food",
+          "label": "Nutrients in food",
+          "ref": "ss:6:life/nutrients-in-food"
+        },
+        {
+          "value": "Nutrition",
+          "label": "Nutrition",
+          "ref": "ss:6:life/nutrition"
+        },
+        {
+          "value": "Ecosystems and food webs",
+          "label": "Ecosystems and food webs",
+          "ref": "ss:6:life/ecosystems-food-webs"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Processing",
+      "lessons": [
+        {
+          "value": "Food processing",
+          "label": "Food processing",
+          "ref": "ss:6:processing/food-processing"
+        }
+      ]
+    },
+    {
       "group": "Grade 7 — Life & Living",
       "lessons": [
         {

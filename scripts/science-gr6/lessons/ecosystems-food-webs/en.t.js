@@ -1,0 +1,38 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+  s1tag: 'Explore 1 · Different ecosystems', s1title: 'Where Do I Live?',
+  s1how: 'In which ecosystem would you find each plant or animal? Look for clues in its body.',
+  s1predict: '<strong>Predict first:</strong> Which ecosystem would be the hardest for you to live in? Why? <strong>Then test it:</strong> find a home for ten living things.',
+  wlR: 'River, wetland', wlS: 'Sea, rocky shore', wlG: 'Grassland', wlF: 'Forest', wlD: 'Desert, dry places', wlAsk: 'Where does it live?',
+  wlI: {
+    hippo: ['Hippo', 'Hippos keep cool in <b>rivers</b> and lakes during the day, and come out at night to eat grass.'], reeds: ['Reeds', 'Reeds grow with their roots in the wet mud of <b>rivers and wetlands</b>.'], crocodile: ['Nile crocodile', 'Crocodiles hunt in <b>rivers</b> and warm themselves on the bank.'],
+    crab: ['Rock crab', 'This crab hides in cracks and rock pools on the <b>rocky shore</b>. Its hard shell protects it against the waves.'], octopus: ['Octopus', 'An octopus breathes under water with gills. It lives in the <b>sea</b>.'], seal: ['Seal', 'Seals catch fish in the <b>sea</b> and rest on the rocks of the shore.'],
+    zebra: ['Zebra', 'Zebras eat grass in open <b>grassland</b>, where they can see danger coming.'], lion: ['Lion', 'Lions hunt grazers such as zebras in open <b>grassland</b>. Their yellow-brown coats hide them in dry grass.'],
+    'samango-monkey': ['Samango monkey', 'Samango monkeys live high in the trees of the <b>forest</b> and eat fruit and leaves.'], turaco: ['Knysna turaco', 'The green turaco hides among the leaves of the <b>forest</b> and eats fruit.'], bushbuck: ['Bushbuck', 'A bushbuck hides in the thick plants of the <b>forest</b>. Its white spots look like spots of sunlight.'],
+    scorpion: ['Scorpion', 'This scorpion hides under the sand by day and needs very little water, so it can live in the <b>desert</b>.'], meerkat: ['Meerkat', 'Meerkats live in the <b>Kalahari</b>, a very dry place. They get most of their water from their food.'], aloe: ['Aloe', 'An aloe stores water in its thick leaves, so it can grow in <b>dry places</b>.'] },
+  wlEnd: (p, n) => `You found the right home for ${p} out of ${n}!`, wlTip: 'Press <b>Play again</b> to meet other plants and animals.',
+  s2tag: 'Explore 2 · Living and non-living', s2title: 'The Study Square',
+  s2how: 'This is a square of 5 m by 5 m on the school grounds. Tap a thing in the square, and decide if it is living or non-living.',
+  s2predict: '<strong>Predict first:</strong> Are there more living or more non-living things in the square? <strong>Then test it:</strong> find all ten.',
+  s2aria: 'A study square with plants, animals and non-living things', sqL: 'Living', sqN: 'Non-living', sqPick: 'Tap something in the square.', sqAsk: 'Is it living or non-living?', sqScore: (a, b) => `Found: ${a} / ${b}`,
+  sqI: {
+    sun: ['Sunlight', 'The plants use <b>sunlight</b> to make food, and it keeps the square warm.'], air: ['Air', 'Animals need oxygen from the <b>air</b>. Plants take carbon dioxide from it.'], tree: ['Tree', 'The <b>tree</b> gives shade, shelter and food. It needs sunlight, air, water and soil.'], sparrow: ['Sparrow', 'The <b>sparrow</b> eats seeds and insects, and shelters in the tree.'],
+    grass: ['Grass', 'The <b>grass</b> makes food for many animals, and its roots hold the soil.'], ant: ['Ant', '<b>Ants</b> dig tunnels that let air and water into the soil.'], snail: ['Snail', 'The <b>snail</b> eats leaves and hides in damp, shady places.'], water: ['Water', 'All the plants and animals need this <b>water</b> to stay alive.'],
+    rock: ['Rock', 'The <b>rock</b> gives small animals a cool, damp place to hide.'], soil: ['Soil', 'The <b>soil</b> holds water and nutrients for the roots. The soil itself is non-living, but millions of microorganisms live in it.'] },
+  sqEnd: 'You found all ten: 5 living and 5 non-living. Every one depends on others in the square, or others depend on it.',
+  s3tag: 'Explore 3 · Feeding relationships', s3title: 'Food Web Builder',
+  s3how: 'Make six links. Tap a plant or an animal first, and then tap the animal that eats it.',
+  s3predict: '<strong>Predict first:</strong> If all the frogs disappeared, what would happen to the grasshoppers? <strong>Then test it:</strong> build the web, and take away one living thing at a time.',
+  s3aria: 'A food web of a grassland', fwN: { grass: 'Grass', grasshopper: 'Grasshopper', mouse: 'Mouse', frog: 'Frog', snake: 'Snake', owl: 'Owl' }, fwRole: { grass: 'producer', grasshopper: 'herbivore', mouse: 'omnivore', frog: 'carnivore', snake: 'carnivore', owl: 'carnivore' },
+  fwDec: 'Decomposers', fwDecT: ['break down everything that dies and', 'return nutrients to the soil'], fwShow: 'Show the links', fwReset: 'Start again', fwScore: (a, b) => `Links: ${a} / ${b}`,
+  fwStart: 'Start with the grass. Who eats it?', fwFrom: n => `<b>${n}</b> is eaten by … Tap the animal.`,
+  fwHit: (a, b) => `<b>${a}</b> → <b>${b}</b>: yes, the energy goes from the first to the second.`, fwBack: (a, b) => `Turn the arrow around: first tap the one that is eaten. The ${a.toLowerCase()} is not eaten by the ${b.toLowerCase()}.`,
+  fwOpt: 'That can happen in nature too, but it is not one of the six main links that we are looking for.', fwNo: (a, b) => `No, the ${b.toLowerCase()} does not eat the ${a.toLowerCase()}. Try another animal.`, fwHave: 'You have already made that link.',
+  fwAll: 'The food web is complete! Now tap a plant or an animal to <b>take it away</b>, and see what may happen first.',
+  fwGone: 'gone', fwUp: 'more', fwDown: 'fewer',
+  fwEff: {
+    grass: '<b>No grass:</b> the grasshoppers and mice have nothing to eat, and then the frogs, snakes and owls go hungry too. All the animals depend on the producers.',
+    grasshopper: '<b>No grasshoppers:</b> the frogs lose their food. Less grass is eaten, so there is more grass.', mouse: '<b>No mice:</b> the owls lose their food, and the snakes have only frogs left. There is more grass.',
+    frog: '<b>No frogs:</b> nothing eats the grasshoppers in this web, so there are more of them. The snakes have less food.', snake: '<b>No snakes:</b> fewer frogs and mice are eaten, so there are more of them. The owls get more mice.', owl: '<b>No owls:</b> fewer mice are eaten, so there are more mice. They eat more of the grass.' }
+}

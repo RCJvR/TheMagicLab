@@ -1,0 +1,38 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+  s1tag: 'Verken 1 · Verskillende ekosisteme', s1title: 'Waar Bly Ek?',
+  s1how: 'In watter ekosisteem sal jy elke plant of dier kry? Soek leidrade in sy liggaam.',
+  s1predict: '<strong>Voorspel eers:</strong> In watter ekosisteem sal dit vir jou die moeilikste wees om te leef? Hoekom? <strong>Toets dit dan:</strong> vind ’n tuiste vir tien lewende dinge.',
+  wlR: 'Rivier, vleiland', wlS: 'See, rotsagtige kus', wlG: 'Grasveld', wlF: 'Woud', wlD: 'Woestyn, droë plekke', wlAsk: 'Waar leef dit?',
+  wlI: {
+    hippo: ['Seekoei', 'Seekoeie bly bedags koel in <b>riviere</b> en mere, en kom snags uit om gras te eet.'], reeds: ['Riete', 'Riete groei met hul wortels in die nat modder van <b>riviere en vleilande</b>.'], crocodile: ['Nylkrokodil', 'Krokodille jag in <b>riviere</b> en word op die oewer warm.'],
+    crab: ['Rotskrap', 'Hierdie krap kruip weg in skeure en rotspoele aan die <b>rotsagtige kus</b>. Sy harde dop beskerm hom teen die golwe.'], octopus: ['Seekat', '’n Seekat haal onder water met kieue asem. Dit leef in die <b>see</b>.'], seal: ['Rob', 'Robbe vang vis in die <b>see</b> en rus op die rotse van die kus.'],
+    zebra: ['Sebra', 'Sebras eet gras in oop <b>grasveld</b>, waar hulle gevaar kan sien aankom.'], lion: ['Leeu', 'Leeus jag grasvreters soos sebras in oop <b>grasveld</b>. Hul geelbruin pelse versteek hulle in droë gras.'],
+    'samango-monkey': ['Samango-aap', 'Samango-ape leef hoog in die bome van die <b>woud</b> en eet vrugte en blare.'], turaco: ['Knysnaloerie', 'Die groen loerie kruip tussen die blare van die <b>woud</b> weg en eet vrugte.'], bushbuck: ['Bosbok', '’n Bosbok kruip in die digte plante van die <b>woud</b> weg. Sy wit kolle lyk soos kolletjies sonlig.'],
+    scorpion: ['Skerpioen', 'Hierdie skerpioen kruip bedags onder die sand weg en het baie min water nodig, en kan dus in die <b>woestyn</b> leef.'], meerkat: ['Meerkat', 'Meerkatte leef in die <b>Kalahari</b>, ’n baie droë plek. Hulle kry die meeste van hul water uit hul kos.'], aloe: ['Aalwyn', '’n Aalwyn berg water in sy dik blare, en kan dus op <b>droë plekke</b> groei.'] },
+  wlEnd: (p, n) => `Jy het die regte tuiste vir ${p} uit ${n} gevind!`, wlTip: 'Druk <b>Speel weer</b> om ander plante en diere te ontmoet.',
+  s2tag: 'Verken 2 · Lewend en nie-lewend', s2title: 'Die Studievierkant',
+  s2how: 'Dit is ’n vierkant van 5 m by 5 m op die skoolterrein. Tik op iets in die vierkant, en besluit of dit lewend of nie-lewend is.',
+  s2predict: '<strong>Voorspel eers:</strong> Is daar meer lewende of meer nie-lewende dinge in die vierkant? <strong>Toets dit dan:</strong> vind al tien.',
+  s2aria: '’n Studievierkant met plante, diere en nie-lewende dinge', sqL: 'Lewend', sqN: 'Nie-lewend', sqPick: 'Tik op iets in die vierkant.', sqAsk: 'Is dit lewend of nie-lewend?', sqScore: (a, b) => `Gevind: ${a} / ${b}`,
+  sqI: {
+    sun: ['Sonlig', 'Die plante gebruik <b>sonlig</b> om kos te maak, en dit hou die vierkant warm.'], air: ['Lug', 'Diere het suurstof uit die <b>lug</b> nodig. Plante neem koolstofdioksied daaruit op.'], tree: ['Boom', 'Die <b>boom</b> gee skaduwee, skuiling en kos. Dit het sonlig, lug, water en grond nodig.'], sparrow: ['Mossie', 'Die <b>mossie</b> eet sade en insekte, en skuil in die boom.'],
+    grass: ['Gras', 'Die <b>gras</b> maak kos vir baie diere, en sy wortels hou die grond vas.'], ant: ['Mier', '<b>Miere</b> grawe tonnels wat lug en water in die grond inlaat.'], snail: ['Slak', 'Die <b>slak</b> eet blare en kruip op klam, skaduryke plekke weg.'], water: ['Water', 'Al die plante en diere het hierdie <b>water</b> nodig om aan die lewe te bly.'],
+    rock: ['Klip', 'Die <b>klip</b> gee vir klein diertjies ’n koel, klam wegkruipplek.'], soil: ['Grond', 'Die <b>grond</b> hou water en voedingstowwe vir die wortels. Die grond self is nie-lewend, maar miljoene mikroörganismes leef daarin.'] },
+  sqEnd: 'Jy het al tien gevind: 5 lewend en 5 nie-lewend. Elkeen is van ander in die vierkant afhanklik, of ander is daarvan afhanklik.',
+  s3tag: 'Verken 3 · Voedingsverhoudings', s3title: 'Voedselwebbouer',
+  s3how: 'Maak ses skakels. Tik eers op ’n plant of ’n dier, en tik dan op die dier wat dit eet.',
+  s3predict: '<strong>Voorspel eers:</strong> As al die paddas verdwyn, wat sal met die sprinkane gebeur? <strong>Toets dit dan:</strong> bou die web, en neem een lewende ding op ’n slag weg.',
+  s3aria: '’n Voedselweb van ’n grasveld', fwN: { grass: 'Gras', grasshopper: 'Sprinkaan', mouse: 'Muis', frog: 'Padda', snake: 'Slang', owl: 'Uil' }, fwRole: { grass: 'produsent', grasshopper: 'herbivoor', mouse: 'omnivoor', frog: 'karnivoor', snake: 'karnivoor', owl: 'karnivoor' },
+  fwDec: 'Ontbinders', fwDecT: ['breek alles af wat doodgaan en gee', 'voedingstowwe aan die grond terug'], fwShow: 'Wys die skakels', fwReset: 'Begin weer', fwScore: (a, b) => `Skakels: ${a} / ${b}`,
+  fwStart: 'Begin by die gras. Wie eet dit?', fwFrom: n => `<b>${n}</b> word geëet deur … Tik op die dier.`,
+  fwHit: (a, b) => `<b>${a}</b> → <b>${b}</b>: ja, die energie gaan van die eerste na die tweede.`, fwBack: (a, b) => `Draai die pyl om: tik eers op die een wat geëet word. Die ${a.toLowerCase()} word nie deur die ${b.toLowerCase()} geëet nie.`,
+  fwOpt: 'Dit kan ook in die natuur gebeur, maar dit is nie een van die ses hoofskakels wat ons soek nie.', fwNo: (a, b) => `Nee, die ${b.toLowerCase()} eet nie die ${a.toLowerCase()} nie. Probeer ’n ander dier.`, fwHave: 'Jy het reeds daardie skakel gemaak.',
+  fwAll: 'Die voedselweb is klaar! Tik nou op ’n plant of ’n dier om dit <b>weg te neem</b>, en kyk wat eerste kan gebeur.',
+  fwGone: 'weg', fwUp: 'meer', fwDown: 'minder',
+  fwEff: {
+    grass: '<b>Geen gras nie:</b> die sprinkane en muise het niks om te eet nie, en dan ly die paddas, slange en uile ook honger. Al die diere is van die produsente afhanklik.',
+    grasshopper: '<b>Geen sprinkane nie:</b> die paddas verloor hul kos. Minder gras word geëet, en daar is dus meer gras.', mouse: '<b>Geen muise nie:</b> die uile verloor hul kos, en die slange het net paddas oor. Daar is meer gras.',
+    frog: '<b>Geen paddas nie:</b> niks eet die sprinkane in hierdie web nie, en daar is dus meer van hulle. Die slange het minder kos.', snake: '<b>Geen slange nie:</b> minder paddas en muise word geëet, en daar is dus meer van hulle. Die uile kry meer muise.', owl: '<b>Geen uile nie:</b> minder muise word geëet, en daar is dus meer muise. Hulle eet meer van die gras.' }
+}

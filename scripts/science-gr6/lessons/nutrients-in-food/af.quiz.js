@@ -1,0 +1,8 @@
+[
+  {text:'Watter voedingstofgroep gee vir jou liggaam die meeste van sy energie?',opts:['Koolhidrate','Proteïene','Vitamiene en minerale'],ans:0,exp:'Koolhidrate soos brood, rys en mieliemeel is die liggaam se vernaamste kosse vir energie.'},
+  {text:'Jy groei, en jy het ’n sny op jou knie. Watter kosse help die liggaam groei en herstel?',opts:['Suiker en lekkers','Kookolie en botter','Eiers, bone en vis'],ans:2,exp:'Eiers, bone en vis is ryk aan proteïene, wat vir groei en herstel is.'},
+  {text:'Hoekom sê ons dat melk ’n mengsel van voedingstowwe is?',opts:['Omdat dit wit is','Omdat dit proteïene, vet, suiker en kalsium bevat','Omdat dit in ’n bottel kom'],ans:1,exp:'Die meeste natuurlike kosse, soos melk, bevat meer as een soort voedingstof.'},
+  {text:'’n Eier bevat proteïene, vet, vitamiene en minerale. Hoekom plaas ons dit in die proteïengroep?',opts:['Proteïene is sy vernaamste voedingstof','Dit bevat net proteïene','Henne eet proteïene'],ans:0,exp:'Ons plaas ’n kos in die groep van sy vernaamste voedingstof.'},
+  {text:'Wat doen ’n preserveermiddel?',opts:['Dit maak kos soeter','Dit verander die kleur van kos','Dit laat kos langer hou'],ans:2,exp:'Preserveermiddels vertraag die kieme wat kos laat bederf.'},
+  {text:'Die bestanddele van ’n drankie is: water, suiker, vrugtesap, kleurmiddel. Wat sê die volgorde vir jou?',opts:['Die drankie bevat meer vrugtesap as suiker','Die drankie bevat meer suiker as vrugtesap','Die drankie bevat geen water nie'],ans:1,exp:'Die bestanddeel waarvan daar die meeste is, kom eerste. Suiker kom voor vrugtesap, en dus is daar meer suiker.'}
+]

@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { setCatalogSection } = require('./lesson-catalog-file');
 const STRANDS = { life: 'Life & Living', matter: 'Matter & Materials', energy: 'Energy & Change', earth: 'Planet Earth & Beyond', physics: 'Physics', chemistry: 'Chemistry',
-                  structures: 'Structures', mechanical: 'Mechanical Systems', electrical: 'Electrical Systems', processing: 'Processing' };
+                  structures: 'Structures', systems: 'Systems & Control', mechanical: 'Mechanical Systems', electrical: 'Electrical Systems', processing: 'Processing' };
 for (const [dir, global, title, prefix] of [['science-sage', 'SS_LESSON_INDEX', 'Science Sage', 'ss'], ['tech-tower', 'TT_LESSON_INDEX', 'Tech Tower', 'tt']]) {
 const R = path.join(__dirname, '..', dir) + '/';
 const html = fs.readFileSync(R + 'index.html', 'utf8');
@@ -18,7 +18,7 @@ for (const m of html.matchAll(/<a((?:\s+[\w-]+=(?:"[^"]*"|'[^']*'))*)\s*>([\s\S]
   const h = attrs.match(/href="gr(\d+)\/([^/"]+)\/([^/"]+?)\.html"/);
   if (!h) continue;
   const [, g, strand, file] = h;
-  (out[g] = out[g] || {})[strand + '/' + file] = decode(inner);
+  (out[g] = out[g] || {})[strand + '/' + file] = decode(inner).replace(/ \(Gr 11 page, Gr 12 exam\)$/, '');
 }
 // Lesson pages that the home page does not list still get a readable name.
 for (const g of fs.readdirSync(R).filter(d => /^gr\d+$/.test(d))) for (const strand of fs.readdirSync(R + g)) for (const f of fs.readdirSync(R + g + '/' + strand)) {
