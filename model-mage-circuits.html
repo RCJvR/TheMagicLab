@@ -62,11 +62,14 @@
     /* Parts tray: a sidebar beside the board, so the board keeps the
        height of the screen (it used to sit above the board and take up to
        340px of it). On phones it becomes one sideways-scrolling strip. */
-    .parts-panel{width:268px;flex-shrink:0;overflow-y:auto;background:var(--bg2);
-                 border-right:1px solid var(--border);padding:14px 10px;
-                 display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--line-hard) transparent;}
+    .parts-panel{width:280px;flex-shrink:0;display:flex;flex-direction:column;background:var(--bg2);border-left:1px solid var(--border);}
+    .parts-list{flex:1;min-height:0;overflow-y:auto;padding:4px 12px 80px;display:flex;flex-direction:column;gap:16px;
+                scrollbar-width:thin;scrollbar-color:var(--line-hard) transparent;}
+    .parts-panel .part-search{width:calc(100% - 24px);height:36px;flex-shrink:0;margin:12px 12px 8px;padding:0 12px;border-radius:8px;font-family:inherit;font-size:0.82rem;}
+    #partNone{padding:4px 16px;}
+    .comp-cat-row[hidden],.comp-btn[hidden]{display:none;}
     .comp-cat-row{display:flex;flex-direction:column;gap:4px;}
-    .comp-cat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+    .comp-cat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;}
     .hdr-right .examples-sel{width:150px;flex-shrink:1;min-width:0;height:36px;border-radius:99px;padding:0 12px;}
     .hdr-sep{width:1px;height:22px;background:var(--border);margin:0 4px;flex-shrink:0;}
     .run-group{display:flex;flex-shrink:0;margin-right:4px;}
@@ -74,13 +77,10 @@
               background:var(--surface);color:var(--text);font-size:0.76rem;font-weight:600;
               cursor:pointer;font-family:inherit;}
     .examples-sel:focus:not(:focus-visible){outline:none;border-color:color-mix(in srgb, var(--accent2) 50%, transparent);}
-    .comp-btn{min-height:56px;min-width:0;padding:5px 3px;border-radius:8px;border:1px solid transparent;
-            background:none;color:var(--text2);font-size:0.69rem;font-weight:600;line-height:1.2;text-align:center;
-            cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-            font-family:inherit;transition:background 100ms,color 100ms;flex-shrink:0;}
-    .comp-btn:hover{background:var(--surface);color:var(--text);}
-    .comp-btn.active{background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);border-color:color-mix(in srgb, var(--accent2) 40%, transparent);}
-    .comp-btn .ci{font-size:18px;line-height:1;}
+    .comp-btn{min-width:0;padding:0;border:none;background:none;color:var(--text2);font-size:0.71rem;font-weight:600;line-height:1.2;text-align:center;
+            cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:5px;font-family:inherit;flex-shrink:0;}
+    .comp-btn:hover{color:var(--text);}
+    .comp-btn.active{color:var(--accent2);}
     .comp-btn.wide{grid-column:span 2;}
     .comp-cat-label{font-size:0.78rem;font-weight:700;color:var(--text);padding-left:4px;flex-shrink:0;white-space:nowrap;}
     .run-btn{height:36px;padding:0 18px;min-width:92px;justify-content:center;border-radius:99px;border:none;font-weight:700;font-size:0.8rem;
@@ -96,7 +96,7 @@
     .zoom-btn:hover{background:var(--surface);}
     .zoom-pct{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);width:40px;text-align:center;}
     /* one line saying what the next click does; empty when there is nothing to say */
-    .board-tip{position:absolute;bottom:16px;left:190px;width:max-content;max-width:min(520px,calc(100% - 270px));
+    .board-tip{position:absolute;bottom:16px;left:196px;width:max-content;max-width:min(560px,calc(100% - 212px));
                background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;
                font-size:0.8rem;line-height:1.5;color:var(--text);text-align:center;pointer-events:none;}
     .board-tip:empty{display:none;}
@@ -108,6 +108,16 @@
     .board-empty .acts{display:flex;flex-wrap:wrap;gap:8px;}
     .board-empty button{pointer-events:auto;}
 
+    /* settings of the selected part, on the board itself */
+    .inspector{position:absolute;top:14px;right:14px;z-index:6;width:244px;max-height:calc(100% - 28px);overflow-y:auto;
+               background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px 14px;}
+    .inspector.low{top:auto;bottom:14px;}
+    .inspector[hidden]{display:none;}
+    .insp-close{position:absolute;top:6px;right:6px;width:30px;height:30px;border:none;border-radius:7px;background:none;color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit;}
+    .insp-close:hover{background:var(--surface);color:var(--text);}
+    .inspector select,.inspector .mini-btn{height:32px;}
+    .prop-name{font-weight:800;color:var(--text);font-size:0.95rem;margin-bottom:10px;}
+    .prop-sub{color:var(--text2);font-weight:600;text-transform:capitalize;}
     .right-panel{width:320px;padding-bottom:76px;flex-shrink:0;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--line-hard) transparent;
                  border-left:1px solid var(--border);background:var(--bg2);overflow-y:auto;}
     .panel-sec{padding:14px 16px;border-bottom:1px solid var(--border);}
@@ -232,11 +242,14 @@
       header{padding:8px 10px;flex-wrap:wrap;row-gap:6px;}
       .hdr-right{flex-wrap:wrap;gap:5px;}
       .main{flex-direction:column;}
-      .parts-panel{width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:14px;
-                   border-right:none;border-bottom:1px solid var(--border);padding:6px 8px;}
+      .parts-panel{order:-1;width:auto;border-left:none;border-bottom:1px solid var(--border);}
+      .parts-panel .part-search,#partNone{display:none;}
+      .parts-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:14px;padding:6px 8px 8px;}
       .comp-cat-row{flex-shrink:0;}
-      .comp-cat-strip{display:flex;gap:2px;}
-      .comp-btn{width:78px;min-height:50px;}
+      .comp-cat-strip{display:flex;gap:6px;}
+      .comp-btn{width:74px;}
+      .inspector{top:8px;right:8px;width:216px;padding:10px 12px 12px;}
+      .inspector.low{bottom:62px;}
       .board-tip{bottom:64px;left:14px;max-width:calc(100% - 28px);}
       .board-empty > div{padding:18px 20px;}
       .hdr-sep{display:none;}
@@ -245,6 +258,8 @@
       .right-panel{position:absolute;right:0;top:0;bottom:0;z-index:20;width:min(320px,92vw);
                    box-shadow:-8px 0 24px rgba(0,0,0,0.45);}
     }
+      /* not enough width for the board, the code and the parts: code takes the parts' place */
+      @media (min-width:821px) and (max-width:1240px){ .code-open .parts-panel{display:none;} }
       @media (min-width:821px) and (max-width:1180px){
         .logo .sub{display:none;}
         .hdr-right .examples-sel{width:112px;}
@@ -262,58 +277,60 @@
     .run-btn.go{background:#3ccf7f;color:#07130c;}
     .run-btn.stop{background:#d93f4c;color:#fff;}
     .run-btn svg{width:14px;height:14px;fill:currentColor;}
-    .canvas-wrap{--accent2:#17c4c0;flex:1;position:relative;overflow:auto;background:#05081a;
-                 background-image:radial-gradient(circle,rgba(255,255,255,0.035) 1px,transparent 1px);
-                 background-size:20px 20px;scrollbar-width:thin;scrollbar-color:#2a3350 #05081a;}
-    #svgScaleBox{position:absolute;top:0;left:0;transform-origin:0 0;}
-    #circuit-svg{display:block;cursor:default;transform-origin:0 0;}
-    /* SVG component styling */
-    .comp-group{cursor:grab;}
-    .comp-group.dragging{cursor:grabbing;opacity:0.85;}
-    .comp-hit{transition:fill 120ms;}
-    .comp-group:hover .comp-hit{fill:rgba(255,255,255,0.035);}
-    .sel-outline{fill:none;stroke:var(--accent2);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none;}
-    /* pin terminal: .pin-dot is the large invisible target, .pin-term the
-       small visible ring drawn right after it */
+    /* a pale workspace in every theme, like a sheet of paper on the desk */
+    .canvas-wrap{flex:1;position:relative;overflow:auto;background:#f1f2f4;scrollbar-width:none;}
+    .canvas-wrap::-webkit-scrollbar{display:none;}
+    .canvas-wrap.panning,.canvas-wrap.panning *{cursor:grabbing!important;}
+    #circuit-svg{display:block;cursor:default;touch-action:none;user-select:none;}
+    .comp-group,.board-bg{cursor:grab;}
+    /* selected, or being placed: a blue line around the part's own shape */
+    .comp-group.selected .comp-body,.placement-ghost{filter:drop-shadow(1.6px 0 0 #2b7fd0) drop-shadow(-1.6px 0 0 #2b7fd0) drop-shadow(0 1.6px 0 #2b7fd0) drop-shadow(0 -1.6px 0 #2b7fd0);}
+    .placement-ghost{pointer-events:none;opacity:0.9;}
+    .bb.selected .board-bg{stroke:#2b7fd0;stroke-width:3;}
+    .bb-print{pointer-events:none;}
+    .bb-hole{fill:transparent;cursor:crosshair;}
+    .bb-label{font-family:'Cabinet Grotesk',system-ui,sans-serif;font-weight:600;fill:#4a525c;text-anchor:middle;pointer-events:none;}
+    /* .pin-dot is the large invisible target; .pin-term is a small mark on a
+       leg that isn't joined to anything yet */
     .pin-dot{fill:transparent;cursor:crosshair;}
-    .pin-term{fill:#e2e8f0;stroke:#0b1020;stroke-width:1.5;pointer-events:none;transition:r 100ms,fill 100ms;}
-    .pin-dot.connected + .pin-term{fill:#34d399;}
-    .pin-dot:hover + .pin-term{fill:var(--accent2);r:6px;}
-    .pin-dot.wiring-from + .pin-term{fill:var(--accent2);r:6px;}
+    .pin-term{fill:#fff;stroke:#5b6067;stroke-width:1.6;pointer-events:none;r:2.8px;}
+    .pin-dot.connected + .pin-term{display:none;}
+    .wiring .pin-term{display:block!important;r:4.5px;stroke:#2b7fd0;stroke-width:2;}
+    .pin-dot.wiring-from + .pin-term{fill:#2b7fd0;}
     .part-text{font-family:'Cabinet Grotesk',system-ui,sans-serif;pointer-events:none;}
-    .part-icon{display:block;overflow:visible;}
-    .bb-hole{fill:#1a1f33;stroke:#0a0e1f;stroke-width:0.5;cursor:pointer;}
-    .bb-hole:hover{fill:#33405c;}
-    .bb-hole.bus-highlight{fill:#fbbf24!important;filter:drop-shadow(0 0 3px rgba(251,191,36,0.85));}
-    .bb-col-label{font-family:'JetBrains Mono',monospace;fill:#9c9478;text-anchor:middle;pointer-events:none;}
-    .bb-row-label{font-family:'JetBrains Mono',monospace;fill:#9c9478;text-anchor:middle;font-weight:700;pointer-events:none;}
-    .bb-rail-sym{font-family:'JetBrains Mono',monospace;font-weight:800;text-anchor:middle;pointer-events:none;}
-    .wire-line{stroke:#fbbf24;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none;cursor:pointer;
-              filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.5));}
-    .wire-line:hover{stroke:#fff;stroke-width:4.5;}
-    .wire-line.selected{stroke:#fff!important;stroke-width:4.5;filter:drop-shadow(0 0 4px rgba(255,255,255,0.7));}
-    .wire-preview{stroke:var(--accent2);stroke-width:2;stroke-dasharray:5,4;opacity:0.65;fill:none;pointer-events:none;}
-    .placement-ghost{opacity:0.5;pointer-events:none;}
-    .sel-handle{fill:#1f2937;stroke:var(--accent2);stroke-width:1.5;cursor:pointer;}
-    .sel-handle:hover{fill:var(--accent2);}
-    .sel-handle:hover + .sel-handle-icon{fill:#1a1206;}
-    .sel-handle-icon{font-size:11px;fill:var(--accent2);text-anchor:middle;font-weight:700;}
-    .meter-lcd-text{font-family:'JetBrains Mono',monospace;font-weight:700;fill:#0a2e0a;text-anchor:middle;}
-    .meter-unit-badge{font-family:'JetBrains Mono',monospace;font-weight:800;fill:#fff;text-anchor:middle;}
-    .callout-text{font-family:'JetBrains Mono',monospace;font-weight:800;fill:#fff;text-anchor:middle;pointer-events:none;}
-    .wire-waypoint{fill:#fff;opacity:0.85;pointer-events:none;}
-    .comp-label{font-family:'Cabinet Grotesk',system-ui,sans-serif;font-size:11.5px;font-weight:700;fill:#d5dbe6;text-anchor:middle;pointer-events:none;
-                paint-order:stroke;stroke:#05081a;stroke-width:3px;stroke-linejoin:round;}
-    .comp-label .v{fill:#fbbf24;font-weight:800;}
-    .comp-value{font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:var(--accent2);text-anchor:middle;pointer-events:none;font-weight:700;}
+    .part-icon{display:block;width:100%;height:56px;padding:7px 6px;border-radius:8px;background:#f1f2f4;border:2px solid transparent;}
+    .comp-btn:hover .part-icon{background:#fff;}
+    .comp-btn.active .part-icon{background:#fff;border-color:#2b7fd0;}
+    .comp-label{font-family:'Cabinet Grotesk',system-ui,sans-serif;font-size:13px;font-weight:700;fill:#1f2937;text-anchor:middle;pointer-events:none;
+                paint-order:stroke;stroke:#f1f2f4;stroke-width:4px;stroke-linejoin:round;}
+    .comp-label .v{fill:#1d5fa3;font-weight:800;}
+    .leg{paint-order:stroke;stroke:#f1f2f4;stroke-width:3px;stroke-linejoin:round;}
+    .comp-group .comp-label,.comp-group .leg,.placement-ghost .comp-label,.placement-ghost .leg{display:none;}
+    .comp-group.hovered .comp-label,.comp-group.selected .comp-label,.comp-group.hovered .leg,.comp-group.selected .leg,.wiring .comp-group .leg{display:inline;}
+    .wire{cursor:pointer;}
+    .wire path{fill:none;stroke-linecap:round;stroke-linejoin:round;}
+    .wire-hit{stroke:transparent;stroke-width:14;}
+    .wire-edge{stroke:rgba(16,20,26,0.38);stroke-width:6.4;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+    .wire-line{stroke:#eab308;stroke-width:4.4;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+    .wire-halo,.wire:hover .wire-edge{stroke:#7db4e6;stroke-width:10;}
+    .wire-end{stroke:rgba(16,20,26,0.38);stroke-width:1.2;pointer-events:none;}
+    .wiring .wire,.wire-preview{pointer-events:none;}
+    .guide{stroke:#3f9bd8;stroke-width:1;opacity:0.75;}
+    /* pointing at a leg or a hole */
+    .hover-layer,.join-mark{pointer-events:none;}
+    .bus-ring{fill:none;stroke:#4d9a1f;stroke-width:2;}
+    .bus-line{stroke:#4d9a1f;stroke-width:2;}
+    .target{fill:#e5322d;stroke:#15171a;stroke-width:2.5;}
+    .join-mark{fill:#2b7fd0;stroke:#fff;stroke-width:1.5;}
+    .pin-tip{position:absolute;z-index:5;transform:translate(-50%,-100%);background:#2b3440;color:#fff;border-radius:6px;padding:5px 9px;
+             font-size:0.76rem;font-weight:700;white-space:nowrap;pointer-events:none;}
+    .pin-tip[hidden]{display:none;}
 
-    #circuit-svg{touch-action:none;}
-    .sim-warnings{position:sticky;top:8px;left:8px;z-index:5;display:flex;flex-direction:column;gap:6px;
-                  width:max-content;max-width:min(420px,calc(100% - 16px));height:0;overflow:visible;pointer-events:none;}
-    .sim-warn{background:#2a1212;border:1px solid #b45353;color:#fde2e2;border-radius:8px;padding:8px 11px;
-              font-size:0.74rem;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.4);}
-    .sim-warn b{color:#fff;}
-
+    .sim-warnings{position:absolute;top:14px;left:14px;z-index:5;display:flex;flex-direction:column;gap:6px;
+                  width:max-content;max-width:min(400px,calc(100% - 28px));pointer-events:none;}
+    .sim-warn{background:#fff4f3;border:1.5px solid #cf4a42;color:#4a1613;border-radius:8px;padding:9px 12px;font-size:0.8rem;line-height:1.5;}
+    .sim-warn b{color:#8f1d17;}
+    @media (max-width:820px){ .pin-tip{display:none;} .sim-warnings{top:8px;left:8px;max-width:calc(100% - 16px);} }
   </style>
 </head>
 <body>
@@ -362,14 +379,16 @@
 </div>
 
 <div class="main">
-  <aside class="parts-panel" id="compScroll" aria-label="Parts"><!-- populated by JS from COMPONENT_DEFS, one row per category --></aside>
   <div class="board-area">
   <div class="canvas-wrap" id="canvasWrap" data-ml-no-theme>
-    <div class="sim-warnings" id="simWarnings" role="status" aria-live="polite"></div>
-    <div id="svgScaleBox">
-      <svg id="circuit-svg"></svg>
-    </div>
+    <svg id="circuit-svg"></svg>
   </div>
+    <div class="sim-warnings" id="simWarnings" role="status" aria-live="polite" data-ml-no-theme></div>
+    <div class="pin-tip" id="pinTip" data-ml-no-theme hidden></div>
+    <div class="inspector" id="inspector" role="group" aria-label="Settings of the selected part" hidden>
+      <button class="insp-close" id="btn-insp-close" title="Close" aria-label="Close settings">✕</button>
+      <div id="propPanel"></div>
+    </div>
     <div class="board-empty" id="boardEmpty">
       <div>
         <h2>Build a circuit</h2>
@@ -390,9 +409,6 @@
   </div>
   <div class="right-panel" id="rightPanel" style="display:none;">
     <div class="panel-close-row"><button class="mini-btn" id="btn-panel-close" title="Close panel" aria-label="Close panel">✕</button></div>
-    <div class="panel-sec" id="propSec">
-      <div id="propPanel"><p class="empty-hint">Click a component on the board to see and edit its properties here.</p></div>
-    </div>
     <div class="panel-sec" id="codeSec">
       <div class="panel-title">Microcontroller code</div>
       <div class="code-tabs">
@@ -437,6 +453,11 @@ void loop() {
       <div id="serial-out"></div>
     </div>
   </div>
+  <aside class="parts-panel" id="partsPanel" aria-label="Parts">
+    <input type="text" class="part-search" id="partSearch" placeholder="Search parts" aria-label="Search parts" autocomplete="off">
+    <p class="empty-hint" id="partNone" role="status" hidden></p>
+    <div class="parts-list" id="compScroll"><!-- populated by JS from COMPONENT_DEFS, one row per category --></div>
+  </aside>
 </div>
 
 <link rel="stylesheet" href="auth-modal.css">
@@ -465,10 +486,13 @@ const GRID = 24; // px per breadboard hole / grid unit — bumped up from 20 so 
 const BOARD_SIZE_COLS = { small:20, medium:30, large:60 };
 let breadboardSize = 'medium';
 let BOARD_COLS = BOARD_SIZE_COLS[breadboardSize];
-const BOARD_ROWS_TOP = 5;   // rows a-e
-const BOARD_ROWS_BOT = 5;   // rows f-j
-const BOARD_X = 40, BOARD_Y = 140; // top-left of the terminal-strip area in SVG space
-const RAIL_GAP = GRID;      // gap between rail rows and the main strip
+const BOARD_ROWS_TOP = 5;   // rows j-f
+const BOARD_ROWS_BOT = 5;   // rows e-a
+const BOARD_X = 40, BOARD_Y = 140; // where the grid that everything snaps to starts
+function snapX(x){ return Math.round((x-BOARD_X)/GRID)*GRID+BOARD_X; }
+function snapY(y){ return Math.round((y-BOARD_Y)/GRID)*GRID+BOARD_Y; }
+// the breadboard's first hole (row j, column 1); moves when the board is dragged
+let bbX = BOARD_X, bbY = BOARD_Y;
 
 const svg = document.getElementById('circuit-svg');
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -478,71 +502,64 @@ function el(tag, attrs) {
   return e;
 }
 
-/* ─── zoom: CSS-scale the SVG inside a sized wrapper so canvas-wrap's
-   native scrollbars stay correct at any zoom level ─── */
-let zoomLevel = 1;
-const ZOOM_MIN = 0.4, ZOOM_MAX = 2.5;
+/* ─── view: the drawing has room on every side of the origin, so a circuit can
+   grow in any direction. Zoom resizes the SVG itself inside the scrolling
+   wrapper, keeping the point under the mouse (or the middle) where it is ─── */
+const VIEW_PAD = 1200;
+let zoomLevel = 1, viewW = 0, viewH = 0;
+const ZOOM_MIN = 0.3, ZOOM_MAX = 2.5;
 function clientToSvgPos(e){
-  const r = document.getElementById('svgScaleBox').getBoundingClientRect();
-  return { x:(e.clientX-r.left)/zoomLevel, y:(e.clientY-r.top)/zoomLevel };
+  const r = svg.getBoundingClientRect();
+  return { x:(e.clientX-r.left)/zoomLevel - VIEW_PAD, y:(e.clientY-r.top)/zoomLevel - VIEW_PAD };
 }
 function applyZoomTransform(){
-  svg.style.transform = `scale(${zoomLevel})`;
-  const box = document.getElementById('svgScaleBox');
-  const w = parseFloat(svg.getAttribute('width'))||0, h = parseFloat(svg.getAttribute('height'))||0;
-  box.style.width = (w*zoomLevel)+'px';
-  box.style.height = (h*zoomLevel)+'px';
+  svg.setAttribute('viewBox', `${-VIEW_PAD} ${-VIEW_PAD} ${viewW} ${viewH}`);
+  svg.setAttribute('width', viewW*zoomLevel);
+  svg.setAttribute('height', viewH*zoomLevel);
 }
-function setZoom(z){
+function setZoom(z, at){
+  const wrap = document.getElementById('canvasWrap'), r = wrap.getBoundingClientRect();
+  const cx = at ? at.clientX : r.left+r.width/2, cy = at ? at.clientY : r.top+r.height/2;
+  const p = clientToSvgPos({clientX:cx, clientY:cy});
   zoomLevel = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
   applyZoomTransform();
-  const pctEl = document.getElementById('zoomPct');
-  if (pctEl) pctEl.textContent = Math.round(zoomLevel*100)+'%';
+  wrap.scrollLeft = (p.x+VIEW_PAD)*zoomLevel - (cx-r.left);
+  wrap.scrollTop = (p.y+VIEW_PAD)*zoomLevel - (cy-r.top);
+  document.getElementById('zoomPct').textContent = Math.round(zoomLevel*100)+'%';
 }
 
-/* ─── right-side panel (component properties + code + serial monitor):
-   collapsed by default so the board gets the full screen on phones/
-   tablets, opened on demand from the header button or by selecting
-   a part/wire on the board ─── */
+/* ─── code panel (code + serial monitor): opened with the Code button, or by
+   placing a microcontroller on a wide screen. The settings of the selected
+   part are in a small box on the board instead (updateInspector) ─── */
 function isPanelOpen(){
   return document.getElementById('rightPanel').style.display !== 'none';
 }
-/* Code and the serial monitor only appear when there's a microcontroller to
-   program, or when the Code button asks for them; the properties only when
-   something is selected. */
-let codeWanted = false;
-function updatePanel(){
-  const hasMcu = components.some(c=>c.type==='mcu');
-  const code = hasMcu || codeWanted, picked = !!(selected || selectedWireId);
-  document.getElementById('codeSec').hidden = document.getElementById('serialSec').hidden = !code;
-  document.getElementById('propSec').hidden = code && !picked;
-  document.getElementById('btn-toggle-panel').classList.toggle('active', isPanelOpen() && code);
-  if (!code && !picked && isPanelOpen()) setPanelOpen(false);
-}
 function setPanelOpen(open){
-  if (!open) codeWanted = false;
   document.getElementById('rightPanel').style.display = open ? 'flex' : 'none';
-  updatePanel();
+  document.getElementById('btn-toggle-panel').classList.toggle('active', open);
+  document.querySelector('.main').classList.toggle('code-open', open);
+}
+/* The settings box sits in the top right corner, or drops to the bottom right
+   when the selected part is underneath it. */
+function updateInspector(){
+  const box = document.getElementById('inspector');
+  const part = components.find(c=>c.id===selected);
+  box.hidden = !selected && !selectedWireId;
+  if (box.hidden) return;
+  box.classList.remove('low');
+  if (!part) return;
+  const p = contentBoundsOf(part, COMPONENT_DEFS[part.type]), v = svg.getBoundingClientRect(), b = box.getBoundingClientRect();
+  const X = x=>v.left+(x+VIEW_PAD)*zoomLevel, Y = y=>v.top+(y+VIEW_PAD)*zoomLevel;
+  box.classList.toggle('low', X(p.x1) > b.left-8 && Y(p.y0) < b.bottom+8 && X(p.x0) < b.right);
 }
 document.getElementById('btn-toggle-panel').addEventListener('click', ()=>{
-  const showing = isPanelOpen() && !document.getElementById('codeSec').hidden;
-  codeWanted = !showing;
-  setPanelOpen(!showing);
-  if (!showing) document.getElementById('codeSec').scrollIntoView({block:'nearest'});
+  setPanelOpen(!isPanelOpen());
   // the board just changed width: bring the whole circuit back into view
   if (components.length && !MOBILE_LAYOUT_QUERY.matches) fitToContent();
 });
 document.getElementById('btn-panel-close').addEventListener('click', ()=> setPanelOpen(false));
-// On phones/tablets the panel is a full overlay that hides the whole board,
-// so auto-opening it every time something is selected (which also fires on
-// every drag and every tap on empty board space) would fight the user out
-// of the canvas. Only auto-open on wide screens where the panel sits beside
-// the board instead of on top of it — on narrow screens the user opens it
-// on purpose with the header button.
+document.getElementById('btn-insp-close').addEventListener('click', ()=>{ selected = null; selectedWireId = null; renderPropPanel(); });
 const MOBILE_LAYOUT_QUERY = window.matchMedia('(max-width:820px)');
-function autoOpenPanel(){
-  if (!MOBILE_LAYOUT_QUERY.matches) setPanelOpen(true);
-}
 
 /* What the next click does, in one line under the board, and a short "how to
    start" card while the board is empty. Wording follows the device: a phone
@@ -552,18 +569,17 @@ function updateBoardTip(){
   const empty = !components.length && !breadboardPresent;
   document.getElementById('boardEmpty').hidden = !empty || !!placingType;
   let tip = '';
-  if (placingType) tip = `${click} the board to place the ${COMPONENT_DEFS[placingType].label}.${touch ? '' : ' Esc cancels.'}`;
-  else if (wiringFrom) tip = `${click} another pin to finish the wire, or empty board to bend it.${touch ? '' : ' Ctrl keeps it straight, Esc cancels.'}`;
-  else if (components.length>1 && !wires.length) tip = `Now join the parts: ${click.toLowerCase()} a pin, then another pin.`;
-  else if (touch && !running && (selected || selectedWireId)) tip = 'To change or delete this, tap the laptop button at the top.';
+  if (placingType) tip = `${click} the board to place the ${placingDef().label}.${touch ? '' : ' Esc cancels.'}`;
+  else if (wiringFrom) tip = `${wiringFrom.name ? 'From ' + wiringFrom.name + '. ' : ''}${click} another leg or hole to finish the wire, or empty board to bend it.${touch ? '' : ' Esc cancels.'}`;
+  else if (components.length>1 && !wires.length && !running) tip = `Now join the parts: ${click.toLowerCase()} the end of a leg, then another.`;
   const box = document.getElementById('boardTip');
   if (box.textContent!==tip) box.textContent = tip;
 }
 function updateEmptySteps(){
   const touch = MOBILE_LAYOUT_QUERY.matches, click = touch ? 'Tap' : 'Click';
   document.getElementById('emptySteps').innerHTML =
-    `<li>${click} a part ${touch ? 'above' : 'on the left'}, then ${click.toLowerCase()} the board to place it.</li>` +
-    `<li>${click} a pin, then another pin, to join them with a wire.</li><li>Press Run.</li>`;
+    `<li>${click} a part ${touch ? 'above' : 'on the right'}, then ${click.toLowerCase()} the board to place it.</li>` +
+    `<li>${click} the end of a leg, then another, to join them with a wire.</li><li>Press Run.</li>`;
 }
 updateEmptySteps();
 MOBILE_LAYOUT_QUERY.addEventListener('change', ()=>{ updateEmptySteps(); updateBoardTip(); });
@@ -577,19 +593,19 @@ MOBILE_LAYOUT_QUERY.addEventListener('change', ()=>{ updateEmptySteps(); updateB
    Drawing rules, shared by every part so the kit reads as one set:
    - every pin sits on a whole grid point, 0.1" apart like real parts, so
      anything plugs straight into the breadboard
-   - flat colours with one dark outline and at most one soft highlight
-     (no gloss, no gradients) — clean at any zoom, readable on a projector
-   - labels in the page font: the part's name, then its value in amber
-   - polarity shown as plain + / − beside the pin it belongs to
+   - flat colours without outlines, shaped like the real part, for a pale
+     board: clean at any zoom, readable on a projector
+   - labels in the page font: the part's name, then its value. Labels and leg
+     letters only show when a part is pointed at, selected or being wired
    The pin terminals themselves are drawn by renderComponent(), and a
    renderer called with c._icon set (the parts tray) leaves out the text.
 ─────────────────────────────────────────────────────────────── */
-const PART_INK = '#0b1020', PART_LEAD = '#b9c2cf';
-function pLead(g, x1,y1,x2,y2, col){ g.appendChild(el('line',{x1,y1,x2,y2,stroke:col||PART_LEAD,'stroke-width':2.4,'stroke-linecap':'round'})); }
-function pPath(g, d, col, w){ g.appendChild(el('path',{d, fill:'none', stroke:col||PART_LEAD,'stroke-width':w||2.4,'stroke-linecap':'round','stroke-linejoin':'round'})); }
-function pBox(g, x,y,w,h,r, fill, stroke){ const e = el('rect',{x,y,width:w,height:h,rx:r,fill,stroke:stroke===undefined?PART_INK:stroke,'stroke-width':1.3}); g.appendChild(e); return e; }
-function pDisc(g, cx,cy,r, fill, stroke){ const e = el('circle',{cx,cy,r,fill,stroke:stroke===undefined?PART_INK:stroke,'stroke-width':1.3}); g.appendChild(e); return e; }
-function pShine(g, x,y,w,h,r){ g.appendChild(el('rect',{x:x+2.5,y:y+2,width:Math.max(0,w-5),height:Math.max(0,h*0.3),rx:Math.max(0,r-2),fill:'#fff',opacity:0.1})); }
+const PART_LEAD = '#8d949c';
+function pLead(g, x1,y1,x2,y2, col){ g.appendChild(el('line',{x1,y1,x2,y2,stroke:col||PART_LEAD,'stroke-width':3,'stroke-linecap':'round'})); }
+function pPath(g, d, col, w){ g.appendChild(el('path',{d, fill:'none', stroke:col||PART_LEAD,'stroke-width':w||3,'stroke-linecap':'round','stroke-linejoin':'round'})); }
+function pBox(g, x,y,w,h,r, fill, stroke){ const e = el('rect',{x,y,width:w,height:h,rx:r,fill,stroke:stroke||'none','stroke-width':1.2}); g.appendChild(e); return e; }
+function pDisc(g, cx,cy,r, fill, stroke){ const e = el('circle',{cx,cy,r,fill,stroke:stroke||'none','stroke-width':1.2}); g.appendChild(e); return e; }
+function pShape(g, d, fill, stroke){ const e = el('path',{d, fill, stroke:stroke||'none','stroke-width':1.2,'stroke-linejoin':'round'}); g.appendChild(e); return e; }
 /* Text on a rotated or mirrored part is turned back upright about its own
    anchor point, so it never reads sideways, upside down or back to front.
    renderComponent() sets uprightFor to the part being drawn. */
@@ -607,6 +623,8 @@ function pText(g, x,y, str, size, fill, weight, anchor){
   const t = el('text',{x,y,'font-size':size,fill,'font-weight':weight||700,'text-anchor':anchor||'middle',class:'part-text'});
   t.textContent = str; keepUpright(t, x, y); g.appendChild(t); return t;
 }
+/* Name and value above a part. Hidden until the part is pointed at or
+   selected, so the board shows the parts and not a wall of words. */
 function partLabel(g, c, cx, y, name, value){
   if (c._icon) return;
   // a part turned on its side shows just its value — a long name would
@@ -617,39 +635,55 @@ function partLabel(g, c, cx, y, name, value){
   if (value!=null && value!==''){ const b = el('tspan',{class:'v', dx:name?5:0}); b.textContent = value; t.appendChild(b); }
   keepUpright(t, cx, y); g.appendChild(t);
 }
-function pPol(g, c, x, y, sign){
+/* Leg letters and + / − signs: shown with the label, and on every part while
+   a wire is being drawn, which is when they're needed. */
+function pLeg(g, c, x, y, str, size){
   if (c._icon) return;
-  pText(g, x, y+4, sign==='+'?'+':'−', 13, sign==='+'?'#fca5a5':'#93c5fd', 800);
+  pText(g, x, y, str, size||10, str==='+'?'#b91c1c':'#1f2937', 800).classList.add('leg');
 }
+function pPol(g, c, x, y, sign){ pLeg(g, c, x, y+4, sign==='+'?'+':'−', 14); }
 /* A cylindrical cell lying on its side: − terminal on the left pin (0,1),
    + terminal (the end with the nub and the coloured band) on the right. */
 function drawCell(g, c, o){
-  const G = GRID, y = G - o.h/2, len = o.x1-o.x0, bw = len*0.24;
+  const G = GRID, y = G - o.h/2, len = o.x1-o.x0, bw = len*0.26;
   pLead(g, 0, G, o.x0, G); pLead(g, o.x1+4, G, 4*G, G);
-  pBox(g, o.x1, G-o.h*0.22, 4.5, o.h*0.44, 1.5, '#cbd5e1');
-  pBox(g, o.x0, y, len, o.h, o.h*0.3, o.body, 'none');
-  g.appendChild(el('rect',{x:o.x1-bw, y, width:bw, height:o.h, fill:o.band}));
-  pShine(g, o.x0, y, len, o.h, o.h*0.3);
-  pBox(g, o.x0, y, len, o.h, o.h*0.3, 'none');
-  pText(g, o.x0+(len-bw)/2, G+o.h*0.17, o.text, o.size||11, '#f8fafc', 800);
-  pPol(g, c, 7, G-11, '−'); pPol(g, c, 4*G-7, G-11, '+');
+  pBox(g, o.x1-1, G-o.h*0.2, 5.5, o.h*0.4, 1.5, '#b4bac1');
+  pBox(g, o.x0, y, len, o.h, 4, o.body);
+  pShape(g, `M${o.x1-bw} ${y} L${o.x1-4} ${y} Q${o.x1} ${y} ${o.x1} ${y+4} L${o.x1} ${y+o.h-4} Q${o.x1} ${y+o.h} ${o.x1-4} ${y+o.h} L${o.x1-bw} ${y+o.h} Z`, o.band);
+  g.appendChild(el('rect',{x:o.x0+2, y:y+o.h*0.16, width:len-4, height:o.h*0.14, rx:1.5, fill:'#fff', opacity:0.14}));
+  pText(g, o.x0+(len-bw)/2, G+o.h*0.2, o.text, o.size||11, '#f1f3f5', 800);
+  pText(g, o.x1-bw/2, G+4, '+', 12, '#2a1a08', 800);
+  pPol(g, c, 6, G-11, '−'); pPol(g, c, 4*G-6, G-11, '+');
 }
-const LED_PIN_NAMES = [{id:'a', name:'Anode (+), the longer leg'}, {id:'c', name:'Cathode (−), the flat side'}];
-/* LED dome, front view: a bullet shape on a rim, tinted by its colour and
-   brighter as current flows; a lit LED gets a soft halo the size of its
-   brightness (a light source, so the one place a halo belongs). */
-function drawLedDome(g, cx, yt, yb, r, col, glow, blown){
-  if (glow>0.03 && !blown) g.appendChild(el('circle',{cx, cy:yt+r+2, r:r+5+glow*9, fill:col, opacity:0.12+glow*0.22}));
-  const d = `M${cx-r} ${yb} L${cx-r} ${yt+r} A${r} ${r} 0 0 1 ${cx+r} ${yt+r} L${cx+r} ${yb} Z`;
-  g.appendChild(el('path',{d, fill:'#151a26'}));
-  g.appendChild(el('path',{d, fill:blown?'#3a3a3a':col, opacity:blown?1:0.38+glow*0.62}));
-  // the two little lead frames inside the epoxy
-  g.appendChild(el('path',{d:`M${cx-3.5} ${yb} L${cx-3.5} ${yt+r+3}`, stroke:'#d1d5db', 'stroke-width':1.4, opacity:0.55}));
-  g.appendChild(el('path',{d:`M${cx+3.5} ${yb} L${cx+3.5} ${yt+r+1} L${cx} ${yt+r+3}`, fill:'none', stroke:'#d1d5db', 'stroke-width':1.4, opacity:0.55}));
-  g.appendChild(el('path',{d:`M${cx-r+3} ${yb-3} L${cx-r+3} ${yt+r}`, stroke:'#fff', 'stroke-width':2, 'stroke-linecap':'round', opacity:0.28}));
-  if (blown) g.appendChild(el('polyline',{points:`${cx-5},${yt+5} ${cx-1},${yt+r} ${cx-3},${yt+r+4} ${cx+4},${yb-3}`, fill:'none', stroke:'#f8fafc', 'stroke-width':1.2}));
-  g.appendChild(el('path',{d, fill:'none', stroke:PART_INK, 'stroke-width':1.3}));
-  pBox(g, cx-r-2, yb, 2*r+4, 3.5, 1, blown?'#3a3a3a':col);
+/* Colour part-way between two #rrggbb colours (t from 0 to 1). */
+function mixHex(a, b, t){
+  const p = h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), A = p(a), B = p(b);
+  return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`;
+}
+/* LED dome, front view: a bullet shape on a rim. Dull when off and bright
+   when lit, with a halo the size of its brightness (it is a light source, so
+   this is the one place a halo belongs). White light can't show up on a pale
+   board by colour alone, so it also gets short rays. */
+function drawLedDome(g, cx, yt, yb, r, off, on, glow, blown, opt){
+  opt = opt||{};
+  const lit = glow>0.03 && !blown, cy = yt+r, pale = opt.pale;
+  if (lit){
+    g.appendChild(el('circle',{cx, cy:cy+2, r:r+7+glow*13, fill:pale?'#ffffff':on, opacity:pale?0.55+glow*0.45:0.12+glow*0.2}));
+    g.appendChild(el('circle',{cx, cy:cy+2, r:r+4+glow*6, fill:pale?'#ffffff':on, opacity:pale?1:0.2+glow*0.25}));
+    if (pale) for (let i=0;i<9;i++){
+      const a = Math.PI + i*Math.PI/8, r0 = r+6, r1 = r+7+glow*9;
+      g.appendChild(el('line',{x1:cx+Math.cos(a)*r0, y1:cy+Math.sin(a)*r0, x2:cx+Math.cos(a)*r1, y2:cy+Math.sin(a)*r1, stroke:'#9aa3ad', 'stroke-width':1.6, 'stroke-linecap':'round', opacity:0.35+glow*0.5}));
+    }
+  }
+  const d = `M${cx-r} ${yb} L${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy} L${cx+r} ${yb} Z`;
+  const body = blown ? '#55585d' : lit ? mixHex(off, on, 0.35+0.65*glow) : off;
+  const edge = opt.clear && !blown ? '#a3abb4' : null;
+  pShape(g, d, body, edge);
+  // the two little lead frames inside the plastic
+  g.appendChild(el('path',{d:`M${cx-3.5} ${yb} L${cx-3.5} ${cy+1} L${cx-0.5} ${cy-2} M${cx+3.5} ${yb} L${cx+3.5} ${cy+1}`, fill:'none', stroke:opt.clear?'#8d949c':'#000000', 'stroke-width':2, opacity:blown||lit?0.18:opt.clear?0.9:0.28}));
+  g.appendChild(el('path',{d:`M${cx-r+3.2} ${yb-4} L${cx-r+3.2} ${cy}`, stroke:'#fff', 'stroke-width':2.2, 'stroke-linecap':'round', opacity:0.4}));
+  if (blown) g.appendChild(el('polyline',{points:`${cx-5},${yt+5} ${cx-1},${cy} ${cx-3},${cy+4} ${cx+4},${yb-3}`, fill:'none', stroke:'#f8fafc', 'stroke-width':1.6}));
+  pBox(g, cx-r-2, yb-1, 2*r+4, 4.5, 1.5, blown?'#45484d':lit?body:opt.clear?'#c9ced4':mixHex(off,'#000000',0.18), edge);
 }
 
 const COMPONENT_DEFS = {
@@ -659,7 +693,7 @@ const COMPONENT_DEFS = {
     defaultProps:{voltage:6},
     props:[{key:'voltage', label:'Voltage (V)', type:'select', options:[1.5,3,4.5,6,9,12]}],
     render(g,c){
-      drawCell(g, c, {x0:0.5*GRID, x1:3.4*GRID, h:1.2*GRID, body:'#2b3242', band:'#e0a526', text:`${c.props.voltage} V`, size:12});
+      drawCell(g, c, {x0:0.45*GRID, x1:3.4*GRID, h:1.3*GRID, body:'#33363b', band:'#d08a45', text:`${c.props.voltage} V`, size:13});
       partLabel(g, c, 2*GRID, -2, 'Battery', `${c.props.voltage} V`);
     },
     isSource:true, internalR:0.3,
@@ -669,7 +703,7 @@ const COMPONENT_DEFS = {
     pins:[{id:'+', dx:4, dy:1, name:'Positive (+)'},{id:'-', dx:0, dy:1, name:'Negative (−)'}], // + first: the solver reads a source's first pin as +
     defaultProps:{voltage:1.5},
     render(g,c){
-      drawCell(g, c, {x0:0.75*GRID, x1:3.2*GRID, h:0.95*GRID, body:'#1f2430', band:'#c2410c', text:'AA', size:10});
+      drawCell(g, c, {x0:0.6*GRID, x1:3.3*GRID, h:0.95*GRID, body:'#2d3137', band:'#e0b13c', text:'AA', size:11});
       partLabel(g, c, 2*GRID, 2, 'AA cell', '1.5 V');
     },
     isSource:true, internalR:0.2,
@@ -679,28 +713,34 @@ const COMPONENT_DEFS = {
     pins:[{id:'+', dx:4, dy:1, name:'Positive (+)'},{id:'-', dx:0, dy:1, name:'Negative (−)'}], // + first: the solver reads a source's first pin as +
     defaultProps:{voltage:1.5},
     render(g,c){
-      drawCell(g, c, {x0:0.95*GRID, x1:3.05*GRID, h:0.78*GRID, body:'#3b4558', band:'#94a3b8', text:'AAA', size:9});
+      drawCell(g, c, {x0:0.8*GRID, x1:3.15*GRID, h:0.72*GRID, body:'#1f6f78', band:'#c3c9d0', text:'AAA', size:9.5});
       partLabel(g, c, 2*GRID, 4, 'AAA cell', '1.5 V');
     },
     isSource:true, internalR:0.35,
   },
   battery9v: {
-    label:'9V Battery', w:3, h:3, category:'power',
-    pins:[{id:'+', dx:1, dy:0, name:'Positive (+), small round snap'},{id:'-', dx:2, dy:0, name:'Negative (−), large hex snap'}],
+    // lying on its side with a clip on the snaps. The two clip leads are one
+    // hole apart, so they line up with a breadboard's − and + rails.
+    label:'9V Battery', w:12, h:6, category:'power',
+    pins:[{id:'+', dx:0, dy:3, name:'Positive (+), red lead'},{id:'-', dx:0, dy:2, name:'Negative (−), black lead'}],
     defaultProps:{voltage:9},
     render(g,c){
       const G = GRID;
-      pLead(g, G, 0, G, 0.55*G); pLead(g, 2*G, 0, 2*G, 0.55*G);
-      pBox(g, 0.2*G, 0.6*G, 2.6*G, 2.3*G, 5, '#2b3242');
-      pBox(g, 0.2*G, 1.35*G, 2.6*G, 0.95*G, 0, '#e0a526', 'none');
-      pShine(g, 0.2*G, 0.6*G, 2.6*G, 0.75*G, 5);
-      pBox(g, 0.2*G, 0.6*G, 2.6*G, 2.3*G, 5, 'none');
-      pDisc(g, G, 0.6*G, 5, '#cbd5e1');
-      const hx = 2*G, hy = 0.6*G, hr = 6.5;
-      g.appendChild(el('polygon',{points:[0,1,2,3,4,5].map(i=>`${hx+hr*Math.cos(i*Math.PI/3)},${hy+hr*Math.sin(i*Math.PI/3)}`).join(' '), fill:'#cbd5e1', stroke:PART_INK, 'stroke-width':1.3}));
-      pText(g, 1.5*G, 2.05*G, '9 V', 13, '#1a1205', 900);
-      pPol(g, c, G-13, 0.35*G, '+'); pPol(g, c, 2*G+13, 0.35*G, '−');
-      partLabel(g, c, 1.5*G, 3*G+14, 'Battery', '9 V');
+      pPath(g, `M${0.5*G} ${2*G} Q${1.1*G} ${2*G} ${1.6*G} ${1.6*G}`, '#2e3136', 4.5);
+      pPath(g, `M${0.5*G} ${3*G} Q${1.1*G} ${3*G} ${1.6*G} ${3.5*G}`, '#b3202c', 4.5);
+      pLead(g, 0, 2*G, 0.4*G, 2*G); pLead(g, 0, 3*G, 0.4*G, 3*G);
+      pBox(g, 0.28*G, 2*G-4.5, 0.55*G, 9, 3, '#2e3136'); pBox(g, 0.28*G, 3*G-4.5, 0.55*G, 9, 3, '#b3202c');
+      // the snaps between the clip and the battery: wide −, small round +
+      pBox(g, 1.95*G, 0.95*G, 0.95*G, 1.6*G, 2, '#b9bec4'); pBox(g, 1.95*G, 3.65*G, 0.95*G, 1.2*G, 2, '#979da4');
+      pBox(g, 1.5*G, 0.45*G, 0.62*G, 5.1*G, 4, '#2e3136');
+      pBox(g, 2.75*G, 0.2*G, 9.2*G, 5.6*G, 7, '#33363b');
+      pShape(g, `M${2.75*G+7} ${0.2*G} L${5.9*G} ${0.2*G} L${5.9*G} ${5.8*G} L${2.75*G+7} ${5.8*G} Q${2.75*G} ${5.8*G} ${2.75*G} ${5.8*G-7} L${2.75*G} ${0.2*G+7} Q${2.75*G} ${0.2*G} ${2.75*G+7} ${0.2*G} Z`, '#cf8746');
+      [[1.75,'−'],[4.25,'+']].forEach(([y,s])=>{
+        g.appendChild(el('circle',{cx:3.75*G, cy:y*G, r:10, fill:'none', stroke:'#8a5526', 'stroke-width':1.6}));
+        pText(g, 3.75*G, y*G+6, s, 18, '#3a2410', 800);
+      });
+      pText(g, 8.9*G, 3*G+15, '9 V', 44, '#e6e8ea', 700);
+      partLabel(g, c, 7.2*G, -4, 'Battery', '9 V');
     },
     isSource:true, internalR:1.8,
   },
@@ -709,14 +749,14 @@ const COMPONENT_DEFS = {
     pins:[{id:'+', dx:0, dy:2, name:'Positive (+)'},{id:'-', dx:2, dy:2, name:'Negative (−)'}],
     defaultProps:{voltage:3},
     render(g,c){
-      const G = GRID, cx = G, cy = 0.85*G;
-      pPath(g, `M0 ${2*G} L0 ${1.5*G} L${0.42*G} ${1.32*G}`); pPath(g, `M${2*G} ${2*G} L${2*G} ${1.5*G} L${1.58*G} ${1.32*G}`);
-      pDisc(g, cx, cy, 0.8*G, '#c9d0da');
-      g.appendChild(el('circle',{cx, cy, r:0.62*G, fill:'none', stroke:'#8d97a6', 'stroke-width':1.2}));
-      pText(g, cx, cy-1, 'CR2032', 7, '#334155', 800);
-      pText(g, cx, cy+9, '3 V', 8.5, '#334155', 800);
+      const G = GRID, cx = G, cy = 0.8*G;
+      pPath(g, `M0 ${2*G} L0 ${1.5*G} L${0.42*G} ${1.3*G}`); pPath(g, `M${2*G} ${2*G} L${2*G} ${1.5*G} L${1.58*G} ${1.3*G}`);
+      pDisc(g, cx, cy, 0.88*G, '#9aa1a9');
+      pDisc(g, cx, cy, 0.78*G, '#cdd2d8');
+      pText(g, cx, cy-1, 'CR2032', 7.5, '#4a525c', 800);
+      pText(g, cx, cy+9, '3 V', 9, '#4a525c', 800);
       pPol(g, c, -9, 1.7*G, '+'); pPol(g, c, 2*G+9, 1.7*G, '−');
-      partLabel(g, c, G, -2, 'Coin cell', '3 V');
+      partLabel(g, c, G, -6, 'Coin cell', '3 V');
     },
     isSource:true, internalR:15,
   },
@@ -726,48 +766,48 @@ const COMPONENT_DEFS = {
     defaultProps:{voltage:3.7},
     render(g,c){
       const G = GRID;
-      pLead(g, G, 2.1*G, G, 3*G, '#ef4444'); pLead(g, 2*G, 2.1*G, 2*G, 3*G, '#64748b');
-      pBox(g, 0, 0.1*G, 3*G, 2*G, 6, '#8796ad');
-      pShine(g, 0, 0.1*G, 3*G, 2*G, 6);
-      pBox(g, 0.3*G, 0.45*G, 2.4*G, 0.95*G, 3, '#1e293b', 'none');
-      pText(g, 1.5*G, 0.92*G+1, 'LiPo', 10, '#f8fafc', 800);
-      pText(g, 1.5*G, 1.3*G, '3.7 V', 8.5, '#cbd5e1', 700);
-      pBox(g, 0.7*G, 1.75*G, 1.6*G, 0.35*G, 1.5, '#166534');
+      pLead(g, G, 2.1*G, G, 3*G, '#c8283a'); pLead(g, 2*G, 2.1*G, 2*G, 3*G, '#2e3136');
+      pBox(g, -0.1*G, 0.05*G, 3.2*G, 2.1*G, 4, '#b9c0c9');
+      pBox(g, -0.1*G, 1.8*G, 3.2*G, 0.35*G, 2, '#d9a441');
+      pBox(g, 0.25*G, 0.35*G, 2.5*G, 1.1*G, 3, '#3d4650');
+      pText(g, 1.5*G, 0.86*G+1, 'LiPo', 11, '#f1f3f5', 800);
+      pText(g, 1.5*G, 1.28*G, '3.7 V', 9, '#cfd5dc', 700);
       pPol(g, c, G-10, 2.7*G, '+'); pPol(g, c, 2*G+10, 2.7*G, '−');
-      partLabel(g, c, 1.5*G, -2, 'LiPo battery', '3.7 V');
+      partLabel(g, c, 1.5*G, -4, 'LiPo battery', '3.7 V');
     },
     isSource:true, internalR:0.08,
   },
   switch: {
     label:'Switch', w:4, h:2, category:'input',
-    pins:[{id:'a', dx:0, dy:1},{id:'b', dx:4, dy:1}],
+    pins:[{id:'a', dx:0, dy:1, name:'Switch leg 1'},{id:'b', dx:4, dy:1, name:'Switch leg 2'}],
     defaultProps:{closed:false},
     render(g,c){
       const G = GRID, on = !!c.props.closed;
       pLead(g, 0, G, 0.75*G, G); pLead(g, 3.25*G, G, 4*G, G);
-      pBox(g, 0.75*G, 0.4*G, 2.5*G, 1.2*G, 6, '#2b3242');
-      pShine(g, 0.75*G, 0.4*G, 2.5*G, 1.2*G, 6);
-      pBox(g, 1.0*G, 0.78*G, 2.0*G, 0.44*G, 0.22*G, '#0d111b');
+      pBox(g, 0.6*G, 0.35*G, 2.8*G, 1.3*G, 4, '#3b3f45');
+      pBox(g, 0.85*G, 0.6*G, 2.3*G, 0.8*G, 3, '#1f2226');
       // the slider: grey and left when off, green and right when on
-      const kx = on ? 2.0*G : 1.0*G;
-      pBox(g, kx, 0.62*G, 1.0*G, 0.76*G, 4, on?'#22c55e':'#9aa4b2');
-      for (let i=-1;i<=1;i++) g.appendChild(el('line',{x1:kx+0.5*G+i*4, y1:0.78*G, x2:kx+0.5*G+i*4, y2:1.22*G, stroke:'rgba(0,0,0,0.35)', 'stroke-width':1.2}));
-      partLabel(g, c, 2*G, 0.2*G, 'Switch', on?'ON':'OFF');
+      const kx = on ? 2.0*G : 0.9*G;
+      pText(g, on ? 1.42*G : 2.58*G, G+3.5, on?'ON':'OFF', 9, on?'#8be0a6':'#b7bdc5', 800);
+      pBox(g, kx, 0.5*G, 1.1*G, G, 3, on?'#2fae5b':'#c3c8ce');
+      for (let i=-1;i<=1;i++) g.appendChild(el('line',{x1:kx+0.55*G+i*5, y1:0.7*G, x2:kx+0.55*G+i*5, y2:1.3*G, stroke:'rgba(0,0,0,0.28)', 'stroke-width':2}));
+      partLabel(g, c, 2*G, 0.12*G, 'Switch', on?'ON':'OFF');
     },
     onClick(c){ c.props.closed = !c.props.closed; },
   },
   button: {
     label:'Push Button', w:2, h:2, category:'input',
-    pins:[{id:'a', dx:0, dy:1},{id:'b', dx:2, dy:1}],
+    pins:[{id:'a', dx:0, dy:1, name:'Button leg 1'},{id:'b', dx:2, dy:1, name:'Button leg 2'}],
     defaultProps:{pressed:false},
     render(g,c){
       const G = GRID, p = !!c.props.pressed;
       pLead(g, 0, G, 0.3*G, G); pLead(g, 1.7*G, G, 2*G, G);
-      pBox(g, 0.25*G, 0.25*G, 1.5*G, 1.5*G, 4, '#2b3242');
-      [[0.45,0.45],[1.55,0.45],[0.45,1.55],[1.55,1.55]].forEach(([x,y])=>pDisc(g, x*G, y*G, 1.8, '#5b6478', 'none'));
-      pDisc(g, G, G, 0.52*G, '#1a1f2b');
-      pDisc(g, G, G, p?0.4*G:0.47*G, p?'#b45309':'#f59e0b');
-      if (!p) g.appendChild(el('circle',{cx:G-3, cy:G-3, r:0.18*G, fill:'#fff', opacity:0.18}));
+      pBox(g, 0.2*G, 0.2*G, 1.6*G, 1.6*G, 3, '#3b3f45');
+      pBox(g, 0.28*G, 0.28*G, 1.44*G, 1.44*G, 2, '#c5cad0');
+      [[0.46,0.46],[1.54,0.46],[0.46,1.54],[1.54,1.54]].forEach(([x,y])=>pDisc(g, x*G, y*G, 2, '#7a828b'));
+      pDisc(g, G, G, 0.52*G, '#8b929a');
+      pDisc(g, G, G, p?0.38*G:0.46*G, p?'#a8482f':'#33363b');
+      if (!p) pDisc(g, G, G, 0.3*G, '#42464c');
       partLabel(g, c, G, -2, 'Button', p?'pressed':'');
     },
     onDown(c){ c.props.pressed = true; },
@@ -775,27 +815,26 @@ const COMPONENT_DEFS = {
   },
   resistor: {
     label:'Resistor', w:4, h:2, category:'passive',
-    pins:[{id:'a', dx:0, dy:1},{id:'b', dx:4, dy:1}],
+    pins:[{id:'a', dx:0, dy:1, name:'Resistor leg a'},{id:'b', dx:4, dy:1, name:'Resistor leg b'}],
     defaultProps:{ohms:220},
     props:[{key:'ohms', label:'Resistance (Ω)', type:'select', options:[100,220,330,470,1000,2200,4700,10000,20000]}],
     render(g,c){
-      const G = GRID, x0 = 0.85*G, x1 = 3.15*G, yc = G, hb = 0.4*G, hm = 0.3*G;
+      const G = GRID, x0 = 0.75*G, x1 = 3.25*G, yc = G, hb = 0.42*G, hm = 0.31*G;
       pLead(g, 0, G, x0+2, G); pLead(g, x1-2, G, 4*G, G);
       // dog-bone body: fat end caps, slimmer middle, like a real resistor
       const d = `M${x0+7} ${yc-hb} Q${x0} ${yc-hb} ${x0} ${yc} Q${x0} ${yc+hb} ${x0+7} ${yc+hb} L${x0+13} ${yc+hb} Q${x0+16} ${yc+hm} ${x0+19} ${yc+hm} L${x1-19} ${yc+hm} Q${x1-16} ${yc+hm} ${x1-13} ${yc+hb} L${x1-7} ${yc+hb} Q${x1} ${yc+hb} ${x1} ${yc} Q${x1} ${yc-hb} ${x1-7} ${yc-hb} L${x1-13} ${yc-hb} Q${x1-16} ${yc-hm} ${x1-19} ${yc-hm} L${x0+19} ${yc-hm} Q${x0+16} ${yc-hm} ${x0+13} ${yc-hb} Z`;
       const clipId = 'rclip-'+(c.id||'x');
       const cp = el('clipPath',{id:clipId}); cp.appendChild(el('path',{d})); g.appendChild(cp);
-      g.appendChild(el('path',{d, fill:'#dcc79c'}));
+      pShape(g, d, '#d9b98a');
       const bands = el('g',{'clip-path':`url(#${clipId})`});
-      [...resistorBands(c.props.ohms), '#c8a12a'].forEach((col,i)=>{
-        const bx = i<3 ? x0+7+i*9.5 : x1-13;
-        bands.appendChild(el('rect',{x:bx, y:yc-hb, width:4.5, height:2*hb, fill:col}));
+      [...resistorBands(c.props.ohms), '#b8860b'].forEach((col,i)=>{
+        const bx = i<3 ? x0+7+i*10.5 : x1-12;
+        bands.appendChild(el('rect',{x:bx, y:yc-hb, width:5.5, height:2*hb, fill:col}));
       });
-      bands.appendChild(el('rect',{x:x0, y:yc-hb, width:x1-x0, height:hb*0.55, fill:'#fff', opacity:0.16}));
+      bands.appendChild(el('rect',{x:x0, y:yc-hb+3, width:x1-x0, height:3, fill:'#fff', opacity:0.28}));
       g.appendChild(bands);
-      g.appendChild(el('path',{d, fill:'none', stroke:PART_INK, 'stroke-width':1.3}));
       // on its side the value sits further out, clear of the body
-      partLabel(g, c, 2*G, (c.rotation||0)%180 ? -0.35*G : 0.35*G, 'Resistor', fmtOhms(c.props.ohms));
+      partLabel(g, c, 2*G, (c.rotation||0)%180 ? -0.35*G : 0.3*G, 'Resistor', fmtOhms(c.props.ohms));
     },
   },
   led: {
@@ -804,13 +843,13 @@ const COMPONENT_DEFS = {
     defaultProps:{color:'red'},
     props:[{key:'color', label:'Colour', type:'select', options:['red','green','yellow','blue','white']}],
     render(g,c){
-      const G = GRID, cx = 0.5*G, r = 0.5*G, yt = 0.1*G, yb = 1.45*G;
+      const G = GRID, cx = 0.5*G, r = 0.56*G, yt = -0.05*G, yb = 1.5*G, col = LED_COLORS[c.props.color], white = c.props.color==='white';
       // anode leg kinked (it's the longer one on a real LED)
-      pPath(g, `M${cx-4} ${yb+3} L${cx-4} ${2.0*G} L0 ${2.35*G} L0 ${3*G}`);
-      pPath(g, `M${cx+4} ${yb+3} L${cx+4} ${2.15*G} L${G} ${2.5*G} L${G} ${3*G}`);
-      drawLedDome(g, cx, yt, yb, r, LED_COLORS[c.props.color].hex, c._glow||0, c._blown);
+      pPath(g, `M${cx-5} ${yb+3} L${cx-5} ${2.0*G} L0 ${2.35*G} L0 ${3*G}`);
+      pPath(g, `M${cx+5} ${yb+3} L${cx+5} ${2.1*G} L${G} ${2.1*G+7} L${G} ${3*G}`);
+      drawLedDome(g, cx, yt, yb, r, col.off, col.on, c._glow||0, c._blown, {clear:white, pale:white});
       pPol(g, c, -10, 2.7*G, '+'); pPol(g, c, G+10, 2.7*G, '−');
-      partLabel(g, c, cx, -4, 'LED', c._blown ? 'burnt out' : c.props.color);
+      partLabel(g, c, cx, -10, 'LED', c._blown ? 'burnt out' : c.props.color);
     },
     isNonlinear:true,
   },
@@ -821,11 +860,14 @@ const COMPONENT_DEFS = {
     render(g,c){
       const G = GRID, gr=c._glowR||0, gg=c._glowG||0, gb=c._glowB||0, cx = 1.5*G;
       const tot = Math.max(gr,gg,gb);
-      const mixed = tot>0.03 ? `rgb(${Math.round(70+185*gr)},${Math.round(70+185*gg)},${Math.round(70+185*gb)})` : '#c7cdd6';
-      [[cx-7,0],[cx-2.5,G],[cx+2.5,2*G],[cx+7,3*G]].forEach(([x,px])=>pPath(g, `M${x} ${1.5*G} L${x} ${2.05*G} L${px} ${2.45*G} L${px} ${3*G}`));
-      drawLedDome(g, cx, 0.05*G, 1.45*G, 0.6*G, mixed, tot, false);
-      if (!c._icon) ['R','−','G','B'].forEach((t,i)=>pText(g, i*G+(i===0?-8:8), 2.95*G, t, 9, '#cbd5e1', 800));
-      partLabel(g, c, cx, -4, 'RGB LED', '');
+      // the mixed light: full strength in the brightest channel, so the
+      // colour reads as light; the halo carries how bright it is
+      const ch = v=>Math.round(255*(tot>0.03 ? 0.12+0.88*v/tot : 0)).toString(16).padStart(2,'0');
+      const pale = tot>0.03 && Math.min(gr,gg,gb)/tot > 0.7, mixed = pale ? '#ffffff' : '#'+ch(gr)+ch(gg)+ch(gb);
+      [[cx-7.5,0],[cx-2.5,G],[cx+2.5,2*G],[cx+7.5,3*G]].forEach(([x,px])=>pPath(g, `M${x} ${1.5*G} L${x} ${1.85*G} L${px} ${2.35*G} L${px} ${3*G}`));
+      drawLedDome(g, cx, -0.05*G, 1.5*G, 0.66*G, '#eef0f3', mixed, tot, false, {clear:true, pale});
+      ['R','−','G','B'].forEach((t,i)=>pLeg(g, c, i*G+(i===0?-9:8), 2.95*G, t, 10));
+      partLabel(g, c, cx, -10, 'RGB LED', '');
     },
     isRgbLed:true,
   },
@@ -834,35 +876,35 @@ const COMPONENT_DEFS = {
     pins:[{id:'+', dx:0, dy:2, name:'Positive (+), longer leg'},{id:'-', dx:2, dy:2, name:'Negative (−)'}],
     defaultProps:{},
     render(g,c){
-      const G = GRID, cx = G, cy = 0.85*G, on = (c._current||0) > 0.002;
+      const G = GRID, cx = G, cy = 0.8*G, on = (c._current||0) > 0.002;
       pPath(g, `M0 ${2*G} L0 ${1.55*G} L${0.42*G} ${1.32*G}`); pPath(g, `M${2*G} ${2*G} L${2*G} ${1.55*G} L${1.58*G} ${1.32*G}`);
-      pDisc(g, cx, cy, 0.82*G, '#1d2230');
-      g.appendChild(el('circle',{cx, cy, r:0.52*G, fill:'none', stroke:'#3b4458', 'stroke-width':1.5}));
-      pDisc(g, cx, cy, 0.16*G, on?'#f59e0b':'#05070d', 'none');
-      pText(g, cx, cy-0.55*G+3, '+', 8, '#7c8599', 800);
-      if (on) [0.95,1.2].forEach((k,i)=>g.appendChild(el('path',{d:`M${cx+k*G*0.6} ${cy-k*G*0.8} A${k*G} ${k*G} 0 0 1 ${cx+k*G*0.6} ${cy+k*G*0.8}`, fill:'none', stroke:'#f59e0b', 'stroke-width':2, 'stroke-linecap':'round', opacity:0.9-i*0.3})));
+      pDisc(g, cx, cy, 0.9*G, '#2a2d32');
+      pDisc(g, cx, cy, 0.74*G, '#3b3f45');
+      pDisc(g, cx, cy, 0.2*G, on?'#e08a1e':'#15171a');
+      pText(g, cx, cy-0.38*G, '+', 11, '#c9ced4', 800);
+      if (on) [1.05,1.35].forEach((k,i)=>g.appendChild(el('path',{d:`M${cx+k*G*0.8} ${cy-k*G*0.6} A${k*G} ${k*G} 0 0 1 ${cx+k*G*0.8} ${cy+k*G*0.6}`, fill:'none', stroke:'#c2410c', 'stroke-width':2.4, 'stroke-linecap':'round', opacity:0.95-i*0.3})));
       pPol(g, c, -9, 1.75*G, '+'); pPol(g, c, 2*G+9, 1.75*G, '−');
-      partLabel(g, c, cx, -2, 'Buzzer', on?'beeping':'');
+      partLabel(g, c, cx, -8, 'Buzzer', on?'beeping':'');
     },
     fixedResistance:42,
   },
   ldr: {
     label:'LDR', w:4, h:2, category:'input',
-    pins:[{id:'a', dx:0, dy:1},{id:'b', dx:4, dy:1}],
+    pins:[{id:'a', dx:0, dy:1, name:'LDR leg a'},{id:'b', dx:4, dy:1, name:'LDR leg b'}],
     defaultProps:{light:50},
     props:[{key:'light', label:'Light level (%)', type:'range', min:0, max:100}],
     render(g,c){
-      const G = GRID, cx = 2*G, cy = G, r = 0.72*G;
+      const G = GRID, cx = 2*G, cy = G, r = 0.74*G;
       pLead(g, 0, G, cx-r, G); pLead(g, cx+r, G, 4*G, G);
-      pDisc(g, cx, cy, r, '#ead18a');
+      pDisc(g, cx, cy, r, '#b98552');
+      pDisc(g, cx, cy, r-2.5, '#f0cf9d');
       // the zig-zag light-sensitive track of a real photoresistor
       const pts = [];
-      for (let i=0;i<5;i++){ const y = cy-0.42*G+i*0.21*G; pts.push(`${cx-0.45*G},${y}`, `${cx+0.45*G},${y}`); }
-      g.appendChild(el('polyline',{points:pts.map((p,i)=>i%4<2?p:p).join(' '), fill:'none', stroke:'#9a3412', 'stroke-width':1.8, 'stroke-linejoin':'round'}));
+      for (let i=0;i<5;i++){ const y = cy-0.4*G+i*0.2*G, a = cx-0.42*G, b = cx+0.42*G; pts.push(...(i%2 ? [`${b},${y}`,`${a},${y}`] : [`${a},${y}`,`${b},${y}`])); }
+      g.appendChild(el('polyline',{points:pts.join(' '), fill:'none', stroke:'#b4471f', 'stroke-width':2, 'stroke-linejoin':'round'}));
       // darker when less light falls on it
-      g.appendChild(el('circle',{cx, cy, r, fill:'#000', opacity:(1-c.props.light/100)*0.45}));
-      pDisc(g, cx, cy, r, 'none');
-      partLabel(g, c, cx, 0.2*G-2, 'LDR', `${Math.round(c.props.light)}% light`);
+      g.appendChild(el('circle',{cx, cy, r, fill:'#10131a', opacity:(1-c.props.light/100)*0.45}));
+      partLabel(g, c, cx, 0.12*G-2, 'LDR', `${Math.round(c.props.light)}% light`);
     },
     resistanceFn(c){
       const t = c.props.light/100;
@@ -871,7 +913,7 @@ const COMPONENT_DEFS = {
   },
   thermistor: {
     label:'Thermistor', w:4, h:2, category:'input',
-    pins:[{id:'a', dx:0, dy:1},{id:'b', dx:4, dy:1}],
+    pins:[{id:'a', dx:0, dy:1, name:'Thermistor leg a'},{id:'b', dx:4, dy:1, name:'Thermistor leg b'}],
     defaultProps:{temp:25, type:'-t'},
     props:[
       {key:'type', label:'Type (−t gets less resistive when hot)', type:'select', options:['-t','+t']},
@@ -880,10 +922,10 @@ const COMPONENT_DEFS = {
     render(g,c){
       const G = GRID, cx = 2*G, cy = G, ntc = c.props.type!=='+t';
       pLead(g, 0, G, cx-0.5*G, G); pLead(g, cx+0.5*G, G, 4*G, G);
-      g.appendChild(el('ellipse',{cx, cy, rx:0.62*G, ry:0.5*G, fill:ntc?'#1f5f8b':'#9a3412', stroke:PART_INK, 'stroke-width':1.3}));
-      g.appendChild(el('ellipse',{cx:cx-4, cy:cy-5, rx:0.3*G, ry:0.14*G, fill:'#fff', opacity:0.14}));
-      pText(g, cx, cy+3.5, ntc?'NTC':'PTC', 9, '#f8fafc', 800);
-      partLabel(g, c, cx, 0.3*G, 'Thermistor', `${Math.round(c.props.temp)} °C`);
+      g.appendChild(el('ellipse',{cx, cy, rx:0.72*G, ry:0.58*G, fill:ntc?'#2f6f9c':'#a8482f'}));
+      g.appendChild(el('ellipse',{cx:cx-3, cy:cy-8, rx:0.34*G, ry:0.08*G, fill:'#fff', opacity:0.25}));
+      pText(g, cx, cy+4, ntc?'NTC':'PTC', 10, '#ffffff', 800);
+      partLabel(g, c, cx, 0.2*G, 'Thermistor', `${Math.round(c.props.temp)} °C`);
     },
     resistanceFn(c){
       const t = c.props.temp/100;
@@ -899,18 +941,17 @@ const COMPONENT_DEFS = {
       {key:'wiperPos', label:'Knob position (%)', type:'range', min:0, max:100},
     ],
     render(g,c){
-      const G = GRID, cx = G, cy = 0.78*G, r = 0.5*G;
-      [0,1,2].forEach(i=>pLead(g, i*G, 1.5*G, i*G, 2*G));
-      pBox(g, -0.3*G, 0, 2.6*G, 1.55*G, 5, '#1e40af');
-      pShine(g, -0.3*G, 0, 2.6*G, 1.55*G, 5);
-      // travel arc: where the knob can turn from and to
+      const G = GRID, cx = G, cy = 0.62*G, r = 0.62*G;
+      pPath(g, `M${0.5*G} ${1.3*G} L0 ${1.6*G} L0 ${2*G}`); pLead(g, G, 1.4*G, G, 2*G); pPath(g, `M${1.5*G} ${1.3*G} L${2*G} ${1.6*G} L${2*G} ${2*G}`);
+      pDisc(g, cx, cy, 0.95*G, '#31495f');
       const a0 = 135*Math.PI/180, a1 = 405*Math.PI/180, R = r+4;
-      g.appendChild(el('path',{d:`M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 1 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}`, fill:'none', stroke:'#93c5fd', 'stroke-width':1.4, opacity:0.6}));
-      pDisc(g, cx, cy, r, '#e5e7eb');
+      // travel arc: where the knob can turn from and to
+      g.appendChild(el('path',{d:`M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 1 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}`, fill:'none', stroke:'#c9d6e2', 'stroke-width':1.6, opacity:0.8}));
+      pDisc(g, cx, cy, r, '#4f86b5');
       const ang = a0 + (c.props.wiperPos/100)*(a1-a0);
-      g.appendChild(el('line',{x1:cx-Math.cos(ang)*r*0.55, y1:cy-Math.sin(ang)*r*0.55, x2:cx+Math.cos(ang)*r*0.85, y2:cy+Math.sin(ang)*r*0.85, stroke:'#111827', 'stroke-width':3, 'stroke-linecap':'round'}));
-      if (!c._icon) ['a','w','b'].forEach((t,i)=>pText(g, i*G+(i===1?0:i===0?-8:8), 1.95*G, t, 8.5, '#cbd5e1', 800));
-      partLabel(g, c, cx, -4, 'Potentiometer', `${fmtOhms(c.props.maxOhms)} · ${Math.round(c.props.wiperPos)}%`);
+      g.appendChild(el('line',{x1:cx, y1:cy, x2:cx+Math.cos(ang)*r*0.82, y2:cy+Math.sin(ang)*r*0.82, stroke:'#ffffff', 'stroke-width':3.2, 'stroke-linecap':'round'}));
+      ['a','w','b'].forEach((t,i)=>pLeg(g, c, i*G+(i===1?9:i===0?-8:8), 1.97*G, t, 10));
+      partLabel(g, c, cx, -12, 'Potentiometer', `${fmtOhms(c.props.maxOhms)} · ${Math.round(c.props.wiperPos)}%`);
     },
     isPot:true,
   },
@@ -920,17 +961,16 @@ const COMPONENT_DEFS = {
     defaultProps:{uf:100},
     props:[{key:'uf', label:'Capacitance (µF)', type:'select', options:[1,10,100,470,1000,4700]}],
     render(g,c){
-      const G = GRID, x = -0.2*G, w = 1.4*G, y = 0.1*G, h = 1.8*G;
+      const G = GRID, x = -0.2*G, w = 1.4*G, y = 0, h = 2*G;
       pLead(g, 0, y+h, 0, 3*G); pLead(g, G, y+h, G, 3*G);
-      pBox(g, x, y, w, h, 6, '#1d4ed8', 'none');
+      pBox(g, x, y, w, h, 4, '#34455e');
       // the printed stripe marks the negative leg
-      g.appendChild(el('rect',{x:x+w*0.62, y, width:w*0.3, height:h, fill:'#93c5fd'}));
-      [0.35,0.6,0.85].forEach(k=>pText(g, x+w*0.77, y+h*k+3, '−', 10, '#1e3a8a', 900));
-      pShine(g, x, y, w, h, 6);
-      pBox(g, x, y, w, h, 6, 'none');
-      g.appendChild(el('path',{d:`M${x+w*0.3} ${y+3} l0 6 M${x+w*0.3-3} ${y+6} l6 0`, stroke:'#0f2a6b', 'stroke-width':1.3}));
+      g.appendChild(el('rect',{x:x+w*0.64, y:y+5, width:w*0.26, height:h-5, fill:'#c6ced8'}));
+      [0.35,0.6,0.85].forEach(k=>pText(g, x+w*0.77, y+h*k+3, '−', 11, '#2b3a50', 900));
+      pBox(g, x, y, w, 5, 2, '#aab2bc');
+      pBox(g, x+1, y+h-3, w-2, 3, 1, '#22303f');
       pPol(g, c, -10, 2.7*G, '+'); pPol(g, c, G+10, 2.7*G, '−');
-      partLabel(g, c, 0.5*G, -4, 'Capacitor', `${c.props.uf} µF`);
+      partLabel(g, c, 0.5*G, -6, 'Capacitor', `${c.props.uf} µF`);
     },
     isCapacitor:true,
   },
@@ -940,12 +980,13 @@ const COMPONENT_DEFS = {
     defaultProps:{},
     render(g,c){
       const G = GRID;
-      pPath(g, `M${0.55*G} ${1.35*G} L0 ${1.7*G} L0 ${2*G}`); pLead(g, G, 1.35*G, G, 2*G); pPath(g, `M${1.45*G} ${1.35*G} L${2*G} ${1.7*G} L${2*G} ${2*G}`);
+      pPath(g, `M${0.5*G} ${1.3*G} L0 ${1.65*G} L0 ${2*G}`); pLead(g, G, 1.3*G, G, 2*G); pPath(g, `M${1.5*G} ${1.3*G} L${2*G} ${1.65*G} L${2*G} ${2*G}`);
       // TO-92 package seen from the flat (labelled) face
-      g.appendChild(el('path',{d:`M${0.25*G} ${1.38*G} L${0.25*G} ${0.6*G} Q${0.25*G} ${0.05*G} ${G} ${0.05*G} Q${1.75*G} ${0.05*G} ${1.75*G} ${0.6*G} L${1.75*G} ${1.38*G} Z`, fill:'#1f2430', stroke:PART_INK, 'stroke-width':1.3}));
-      pText(g, G, 0.62*G, 'NPN', 9, '#f8fafc', 800);
-      if (!c._icon) ['E','B','C'].forEach((t,i)=>pText(g, (0.5+i*0.5)*G, 1.22*G, t, 8, '#9aa4b2', 800));
-      partLabel(g, c, G, -4, 'Transistor', 'NPN');
+      pShape(g, `M${0.15*G} ${1.38*G} L${0.15*G} ${0.2*G} L${0.35*G} 0 L${1.65*G} 0 L${1.85*G} ${0.2*G} L${1.85*G} ${1.38*G} Z`, '#2a2d32');
+      pBox(g, 0.15*G, 0.2*G, 1.7*G, 1.18*G, 1, '#3b3f45');
+      pText(g, G, 0.72*G, 'NPN', 10, '#eef0f2', 800);
+      if (!c._icon) ['E','B','C'].forEach((t,i)=>pText(g, (0.5+i*0.5)*G, 1.24*G, t, 8.5, '#c3c9d0', 800));
+      partLabel(g, c, G, -6, 'Transistor', 'NPN');
     },
     isTransistor:true,
   },
@@ -954,17 +995,17 @@ const COMPONENT_DEFS = {
     pins:[{id:'+', dx:1, dy:3, name:'Terminal +'},{id:'-', dx:2, dy:3, name:'Terminal −'}],
     defaultProps:{},
     render(g,c){
-      const G = GRID, cx = 1.5*G, cy = 1.25*G;
-      pLead(g, G, 2.2*G, G, 3*G); pLead(g, 2*G, 2.2*G, 2*G, 3*G);
-      pBox(g, 0.8*G, 2.05*G, 1.4*G, 0.3*G, 1.5, '#b45309');
-      pDisc(g, cx, cy, 1.12*G, '#aeb7c4');
-      g.appendChild(el('circle',{cx, cy, r:0.75*G, fill:'#8f99a8', stroke:'#6b7585', 'stroke-width':1}));
+      const G = GRID, cx = 1.5*G, cy = 1.2*G;
+      pLead(g, G, 2.1*G, G, 3*G, '#c8283a'); pLead(g, 2*G, 2.1*G, 2*G, 3*G, '#2e3136');
+      // can with two flat sides, like the small hobby motors
+      pShape(g, `M${cx-1.25*G} ${cy-0.72*G} Q${cx} ${cy-1.65*G} ${cx+1.25*G} ${cy-0.72*G} L${cx+1.25*G} ${cy+0.72*G} Q${cx} ${cy+1.65*G} ${cx-1.25*G} ${cy+0.72*G} Z`, '#b9c0c8');
+      pDisc(g, cx, cy, 0.82*G, '#a3abb4');
       // the propeller turns with the current (and backwards if reversed)
-      const a = c._spinAngle||0, L = 1.0*G;
-      g.appendChild(el('line',{x1:cx-Math.cos(a)*L, y1:cy-Math.sin(a)*L, x2:cx+Math.cos(a)*L, y2:cy+Math.sin(a)*L, stroke:'#f59e0b', 'stroke-width':5, 'stroke-linecap':'round'}));
-      pDisc(g, cx, cy, 3.5, '#e5e7eb');
+      const a = c._spinAngle||0, L = 1.02*G;
+      g.appendChild(el('line',{x1:cx-Math.cos(a)*L, y1:cy-Math.sin(a)*L, x2:cx+Math.cos(a)*L, y2:cy+Math.sin(a)*L, stroke:'#d98324', 'stroke-width':6, 'stroke-linecap':'round'}));
+      pDisc(g, cx, cy, 5, '#f1f3f5', '#7a828b');
       pPol(g, c, G-10, 2.75*G, '+'); pPol(g, c, 2*G+10, 2.75*G, '−');
-      partLabel(g, c, cx, -4, 'Motor', Math.abs(c._current||0)>0.005 ? 'spinning' : '');
+      partLabel(g, c, cx, -8, 'Motor', Math.abs(c._current||0)>0.005 ? 'spinning' : '');
     },
     fixedResistance:25,
   },
@@ -974,17 +1015,19 @@ const COMPONENT_DEFS = {
     defaultProps:{},
     render(g,c){
       const G = GRID, angle = c._angle==null ? 90 : c._angle;
-      pLead(g, G, 1.4*G, G, 2*G, '#a16207'); pLead(g, 2*G, 1.4*G, 2*G, 2*G, '#ef4444'); pLead(g, 3*G, 1.4*G, 3*G, 2*G, '#f97316');
-      pBox(g, -0.15*G, 0.5*G, 4.3*G, 0.45*G, 2, '#1e40af');
-      pBox(g, 0.35*G, 0.1*G, 3.3*G, 1.3*G, 4, '#1d4ed8');
-      pShine(g, 0.35*G, 0.1*G, 3.3*G, 1.3*G, 4);
-      pText(g, 3.1*G, 1.0*G, 'SG90', 8.5, '#dbeafe', 800);
+      pLead(g, G, 1.4*G, G, 2*G, '#7a4a22'); pLead(g, 2*G, 1.4*G, 2*G, 2*G, '#c8283a'); pLead(g, 3*G, 1.4*G, 3*G, 2*G, '#e07a1f');
+      pBox(g, -0.15*G, 0.5*G, 4.3*G, 0.45*G, 2, '#2d6ea3');
+      pBox(g, 0.35*G, 0.05*G, 3.3*G, 1.4*G, 3, '#3f86bf');
+      pDisc(g, 1.25*G, 0.75*G, 0.6*G, '#2d6ea3');
+      pText(g, 3.0*G, 1.0*G, 'SG90', 9, '#ffffff', 800);
       // white horn on the output shaft, pointing at the commanded angle
       const cx = 1.25*G, cy = 0.75*G, rad = (angle-90)*Math.PI/180;
-      g.appendChild(el('line',{x1:cx-Math.sin(rad)*0.45*G, y1:cy+Math.cos(rad)*0.45*G, x2:cx+Math.sin(rad)*1.05*G, y2:cy-Math.cos(rad)*1.05*G, stroke:'#f8fafc', 'stroke-width':6, 'stroke-linecap':'round'}));
-      pDisc(g, cx, cy, 4.5, '#cbd5e1');
-      if (!c._icon) ['−','+','S'].forEach((t,i)=>pText(g, (i+1)*G+8, 1.85*G, t, 9, '#cbd5e1', 800));
-      partLabel(g, c, 2*G, -0.6*G, 'Servo', `${Math.round(angle)}°`);
+      const ends = {x1:cx-Math.sin(rad)*0.45*G, y1:cy+Math.cos(rad)*0.45*G, x2:cx+Math.sin(rad)*1.05*G, y2:cy-Math.cos(rad)*1.05*G};
+      g.appendChild(el('line',{...ends, stroke:'#8d949c', 'stroke-width':9, 'stroke-linecap':'round'}));
+      g.appendChild(el('line',{...ends, stroke:'#ffffff', 'stroke-width':6.5, 'stroke-linecap':'round'}));
+      pDisc(g, cx, cy, 4.5, '#c3c8ce', '#8d949c');
+      ['−','+','S'].forEach((t,i)=>pLeg(g, c, (i+1)*G+8, 1.92*G, t, t==='S'?10:13));
+      partLabel(g, c, 2*G, -0.7*G, 'Servo', `${Math.round(angle)}°`);
     },
     isServo:true,
   },
@@ -996,15 +1039,15 @@ const COMPONENT_DEFS = {
     render(g,c){
       const G = GRID;
       [1,2,3,4].forEach(i=>pLead(g, i*G, 2.4*G, i*G, 3*G));
-      pBox(g, 0, 0, 5*G, 2.45*G, 5, '#1e40af');
+      pBox(g, 0, 0, 5*G, 2.45*G, 3, '#2f7398');
       [1.25*G, 3.75*G].forEach(cx=>{
-        pDisc(g, cx, 1.0*G, 0.85*G, '#cbd5e1');
-        pDisc(g, cx, 1.0*G, 0.62*G, '#3f4859', 'none');
-        for (let i=-2;i<=2;i++) for (let j=-2;j<=2;j++) if (i*i+j*j<=5) g.appendChild(el('circle',{cx:cx+i*4, cy:1.0*G+j*4, r:1, fill:'#9aa4b2'}));
+        pDisc(g, cx, 1.0*G, 0.88*G, '#d3d8dd');
+        pDisc(g, cx, 1.0*G, 0.68*G, '#4a525c');
+        for (let i=-2;i<=2;i++) for (let j=-2;j<=2;j++) if (i*i+j*j<=5) g.appendChild(el('circle',{cx:cx+i*5, cy:1.0*G+j*5, r:1.2, fill:'#aab2bc'}));
       });
-      pBox(g, 2.15*G, 0.8*G, 0.7*G, 0.38*G, 2, '#d1d5db');
-      if (!c._icon) ['VCC','TRIG','ECHO','GND'].forEach((t,i)=>pText(g, (i+1)*G, 2.25*G, t, 6.5, '#dbeafe', 800));
-      partLabel(g, c, 2.5*G, -4, 'Distance sensor', `${Math.round(c.props.distance)} cm`);
+      pBox(g, 2.2*G, 0.55*G, 0.6*G, 0.9*G, 4, '#c5cad0');
+      if (!c._icon) ['VCC','TRIG','ECHO','GND'].forEach((t,i)=>pText(g, (i+1)*G, 2.27*G, t, 7.5, '#ffffff', 800));
+      partLabel(g, c, 2.5*G, -6, 'Distance sensor', `${Math.round(c.props.distance)} cm`);
     },
     isUltrasonic:true,
   },
@@ -1038,43 +1081,42 @@ const COMPONENT_DEFS = {
     defaultProps:{},
     render(g,c){
       const G = GRID;
-      pBox(g, -0.4*G, 1.3*G, 2.1*G, 1.5*G, 2, '#cbd5e1');
-      pBox(g, -0.15*G, 1.6*G, 1.3*G, 0.9*G, 1, '#8b95a5', 'none');
-      pBox(g, -0.3*G, 5.0*G, 1.9*G, 1.5*G, 3, '#111827');
-      pBox(g, 0, 0.3*G, 16*G, 7.4*G, 10, '#0f766e');
-      pShine(g, 0, 0.3*G, 16*G, 7.4*G, 10);
-      [[0.6,1.0],[15.4,1.0],[0.6,7.0],[15.4,7.0]].forEach(([x,y])=>pDisc(g, x*G, y*G, 4, '#0a2f2c', '#5eead4'));
+      pBox(g, 0, 0.25*G, 16*G, 7.5*G, 8, '#17757d');
+      pBox(g, -0.5*G, 1.3*G, 2.2*G, 1.5*G, 2, '#b9bfc6');
+      pBox(g, -0.5*G, 1.55*G, 1.7*G, G, 1, '#d3d8dd');
+      pBox(g, -0.35*G, 5.0*G, 2*G, 1.5*G, 3, '#2a2d32');
+      [[0.5,3.4],[15.5,1.75],[0.5,7.2],[15.5,6.5]].forEach(([x,y])=>pDisc(g, x*G, y*G, 4.5, '#eceef1'));
       // header strips, a socket at every pin
-      pBox(g, 1.5*G, -0.38*G, 14*G, 0.76*G, 2, '#111827');
-      pBox(g, 2.5*G, 7.62*G, 2*G, 0.76*G, 2, '#111827');
-      pBox(g, 9.5*G, 7.62*G, 6*G, 0.76*G, 2, '#111827');
-      COMPONENT_DEFS.mcu.pins.forEach(p=>g.appendChild(el('rect',{x:p.dx*G-3, y:p.dy*G-3, width:6, height:6, fill:'#000'})));
+      pBox(g, 0.6*G, -0.4*G, 14.9*G, 0.8*G, 2, '#2a2d32');
+      pBox(g, 2.5*G, 7.6*G, 2*G, 0.8*G, 2, '#2a2d32');
+      pBox(g, 9.5*G, 7.6*G, 6*G, 0.8*G, 2, '#2a2d32');
+      COMPONENT_DEFS.mcu.pins.forEach(p=>g.appendChild(el('rect',{x:p.dx*G-4, y:p.dy*G-4, width:8, height:8, rx:1, fill:'#0c0d0f', stroke:'#5b6067', 'stroke-width':1})));
       // the chip
-      pBox(g, 6.5*G, 3.9*G, 6*G, 1.5*G, 2, '#111827');
       for (let i=0;i<14;i++){
-        g.appendChild(el('rect',{x:6.75*G+i*0.4*G, y:3.9*G-4, width:4, height:4, fill:'#cbd5e1'}));
-        g.appendChild(el('rect',{x:6.75*G+i*0.4*G, y:5.4*G, width:4, height:4, fill:'#cbd5e1'}));
+        g.appendChild(el('rect',{x:6.75*G+i*0.4*G, y:3.9*G-5, width:4.5, height:6, fill:'#c5cad0'}));
+        g.appendChild(el('rect',{x:6.75*G+i*0.4*G, y:5.4*G-1, width:4.5, height:6, fill:'#c5cad0'}));
       }
-      pDisc(g, 6.8*G, 4.2*G, 2.5, '#374151', 'none');
+      pBox(g, 6.5*G, 3.9*G, 6*G, 1.5*G, 2, '#2a2d32');
+      pDisc(g, 6.8*G, 4.2*G, 2.5, '#4a4f56');
       // the "L" LED wired to D13 on a real board lights with it
       // (the tray icon is drawn before the simulator state exists)
       const live = !c._icon && running;
       const l13 = live && mcuState.pinModes.D13==='OUTPUT' && mcuState.pinValues.D13>0;
-      pBox(g, 13.6*G, 2.3*G, 9, 5, 1, l13?'#fbbf24':'#5b4a1a', 'none');
-      pBox(g, 14.6*G, 2.3*G, 9, 5, 1, live?'#4ade80':'#1f4d33', 'none');
-      pDisc(g, 15.0*G, 5.6*G, 6, '#dc2626');
+      pBox(g, 13.6*G, 2.3*G, 9, 5, 1, l13?'#ffd23d':'#8f7a3c');
+      pBox(g, 14.6*G, 2.3*G, 9, 5, 1, live?'#5cf08a':'#2f6b4a');
+      pBox(g, 14.6*G, 5.2*G, 0.8*G, 0.8*G, 2, '#c5cad0'); pDisc(g, 15.0*G, 5.6*G, 6, '#b3202c');
       if (c._icon) return;
-      pText(g, 13.8*G, 2.15*G, 'L', 8, '#ccfbf1', 800);
-      pText(g, 14.8*G, 2.15*G, 'ON', 8, '#ccfbf1', 800);
-      pText(g, 9.5*G, 2.6*G, 'Microcontroller', 14, '#f0fdfa', 800);
-      pText(g, 9.5*G, 3.2*G, '5 V board · 14 digital pins · 6 analog inputs', 8.5, '#99f6e4', 600);
-      pText(g, 9.5*G, 4.8*G, 'ATmega328', 8.5, '#6b7280', 700);
+      pText(g, 13.8*G, 2.1*G, 'L', 9, '#ffffff', 800);
+      pText(g, 14.8*G, 2.1*G, 'ON', 9, '#ffffff', 800);
+      pText(g, 7.6*G, 2.55*G, 'Microcontroller', 17, '#ffffff', 800);
+      pText(g, 7.6*G, 3.25*G, '5 V board · 14 digital pins · 6 analog inputs', 9, '#ffffff', 600);
+      pText(g, 9.5*G, 4.8*G, 'ATmega328', 9, '#c3c9d0', 700);
       COMPONENT_DEFS.mcu.pins.forEach(p=>{
-        pText(g, p.dx*G, p.dy===0 ? 0.95*G : 7.25*G, p.id==='GNDT'?'GND':p.id, 7.5, '#ccfbf1', 800);
+        pText(g, p.dx*G, p.dy===0 ? G : 7.25*G, p.id==='GNDT'?'GND':p.id, 9, '#ffffff', 800);
       });
-      pText(g, 8.5*G, 1.5*G, 'DIGITAL', 7, '#5eead4', 800);
-      pText(g, 3.5*G, 6.6*G, 'POWER', 7, '#5eead4', 800);
-      pText(g, 12.5*G, 6.6*G, 'ANALOG IN', 7, '#5eead4', 800);
+      pText(g, 8.5*G, 1.55*G, 'DIGITAL', 8, '#d5eff0', 800);
+      pText(g, 3.5*G, 6.6*G, 'POWER', 8, '#d5eff0', 800);
+      pText(g, 12.5*G, 6.6*G, 'ANALOG IN', 8, '#d5eff0', 800);
     },
     isMcu:true,
   },
@@ -1085,47 +1127,48 @@ const COMPONENT_DEFS = {
    and the red (+) / black (−) probe sockets the two pins come from. */
 function drawMeter(g, c, unit){
   const G = GRID;
-  pLead(g, G, 3.3*G, G, 4*G, '#ef4444'); pLead(g, 3*G, 3.3*G, 3*G, 4*G, '#64748b');
-  pBox(g, 0, 0, 4*G, 3.4*G, 8, '#f2b705');
-  pBox(g, 0.2*G, 0.2*G, 3.6*G, 3.0*G, 6, '#1f2430', 'none');
-  pBox(g, 0.42*G, 0.42*G, 3.16*G, 1.3*G, 3, '#b9d4a8');
+  pLead(g, G, 3.3*G, G, 4*G, '#c8283a'); pLead(g, 3*G, 3.3*G, 3*G, 4*G, '#2e3136');
+  pBox(g, 0, 0, 4*G, 3.4*G, 8, '#eeb41c');
+  pBox(g, 0.2*G, 0.2*G, 3.6*G, 3.0*G, 5, '#3b3f45');
+  pBox(g, 0.4*G, 0.4*G, 3.2*G, 1.32*G, 3, '#cfdcc2');
   const reading = c._icon ? (unit==='V'?'1.80V':'19.1mA') : fmtVal(c._reading, unit);
-  const t = pText(g, 2*G, 1.38*G, reading, 16, '#14210d', 800);
+  const t = pText(g, 2*G, 1.42*G, reading, 17, '#1c2a14', 800);
   t.setAttribute('font-family', "'JetBrains Mono', monospace");
-  if (!c._icon) pText(g, 0.6*G, 0.8*G, unit==='V'?'DC V':'DC A', 7, '#3f5232', 800, 'start');
-  pDisc(g, 2*G, 2.3*G, 0.42*G, '#3a4256');
+  if (!c._icon) pText(g, 0.55*G, 0.78*G, unit==='V'?'DC V':'DC A', 8, '#3f5232', 800, 'start');
+  pDisc(g, 2*G, 2.35*G, 0.42*G, '#22252a');
   const pa = unit==='V' ? -2.3 : -0.85;
-  g.appendChild(el('line',{x1:2*G, y1:2.3*G, x2:2*G+Math.cos(pa)*0.38*G, y2:2.3*G+Math.sin(pa)*0.38*G, stroke:'#f8fafc', 'stroke-width':2.5, 'stroke-linecap':'round'}));
-  if (!c._icon){ pText(g, 1.35*G, 1.95*G, 'V', 8, unit==='V'?'#fde68a':'#6b7280', 800); pText(g, 2.65*G, 1.95*G, 'A', 8, unit==='A'?'#fde68a':'#6b7280', 800); }
-  pDisc(g, G, 2.9*G, 5.5, '#dc2626'); pDisc(g, 3*G, 2.9*G, 5.5, '#111827', '#64748b');
+  g.appendChild(el('line',{x1:2*G, y1:2.35*G, x2:2*G+Math.cos(pa)*0.36*G, y2:2.35*G+Math.sin(pa)*0.36*G, stroke:'#ffffff', 'stroke-width':2.5, 'stroke-linecap':'round'}));
+  if (!c._icon){ pText(g, 1.3*G, 2.05*G, 'V', 9, unit==='V'?'#ffd98a':'#9aa1a9', 800); pText(g, 2.7*G, 2.05*G, 'A', 9, unit==='A'?'#ffd98a':'#9aa1a9', 800); }
+  pDisc(g, G, 2.85*G, 6, '#c8283a'); pDisc(g, 3*G, 2.85*G, 6, '#15171a', '#7a828b');
   pPol(g, c, G-11, 3.75*G, '+'); pPol(g, c, 3*G+11, 3.75*G, '−');
-  partLabel(g, c, 2*G, -4, unit==='V'?'Voltmeter':'Ammeter', '');
+  partLabel(g, c, 2*G, -6, unit==='V'?'Voltmeter':'Ammeter', '');
 }
 
 /* Small picture of a part for the parts tray, drawn by its own renderer
    so the tray and the board always match. */
 function partIconSvg(type){
   const def = COMPONENT_DEFS[type];
-  const pad = 0.45*GRID, w = def.w*GRID, h = def.h*GRID;
-  const s = el('svg',{viewBox:`${-pad} ${-pad} ${w+2*pad} ${h+2*pad}`, width:46, height:34, 'aria-hidden':'true', class:'part-icon'});
+  const pad = 0.4*GRID, w = def.w*GRID, h = def.h*GRID;
+  const s = el('svg',{viewBox:`${-pad} ${-pad} ${w+2*pad} ${h+2*pad}`, 'aria-hidden':'true', class:'part-icon'});
   const g = el('g',{});
   def.render(g, { id:'icon-'+type, type, x:0, y:0, props:JSON.parse(JSON.stringify(def.defaultProps)), _icon:true });
   s.appendChild(g);
   return s;
 }
 function breadboardIconSvg(cols){
-  const s = el('svg',{viewBox:'0 0 46 34', width:46, height:34, 'aria-hidden':'true', class:'part-icon'});
-  s.appendChild(el('rect',{x:1, y:4, width:44, height:26, rx:3, fill:'#efe7d2', stroke:PART_INK, 'stroke-width':1}));
-  s.appendChild(el('rect',{x:1, y:16, width:44, height:2, fill:'#d8cdb0'}));
-  [7,27].forEach(y=>{ s.appendChild(el('line',{x1:4, y1:y-2, x2:42, y2:y-2, stroke:'#ef4444', 'stroke-width':1})); });
-  const n = Math.min(cols, 12);
-  for (let i=0;i<n;i++) for (const y of [10,13,21,24]) s.appendChild(el('rect',{x:4+i*(38/n), y, width:1.8, height:1.8, fill:'#5b5444'}));
+  const w = 18+28*Math.min(cols, 60)/60, x0 = 25-w/2;
+  const s = el('svg',{viewBox:'0 0 50 36', 'aria-hidden':'true', class:'part-icon'});
+  s.appendChild(el('rect',{x:x0, y:3, width:w, height:30, rx:2, fill:'#d3d6da', stroke:'#b4b9bf', 'stroke-width':0.8}));
+  s.appendChild(el('rect',{x:x0, y:17, width:w, height:2, fill:'#bcc0c5'}));
+  [[5,'#33363b'],[9,'#c8283a'],[27,'#33363b'],[31,'#c8283a']].forEach(([y,stroke])=>s.appendChild(el('line',{x1:x0+2, y1:y, x2:x0+w-2, y2:y, stroke, 'stroke-width':0.8})));
+  const k = Math.floor((w-4)/3);
+  for (let i=0;i<k;i++) for (const y of [7,11.5,14.5,21.5,24.5,29]) s.appendChild(el('rect',{x:x0+2+i*((w-5)/(k-1)), y:y-0.6, width:1.2, height:1.2, fill:'#33363b'}));
   return s;
 }
 
 const LED_COLORS = {
-  red:{hex:'#ef4444', vf:1.8}, green:{hex:'#22c55e', vf:2.1}, yellow:{hex:'#eab308', vf:2.0},
-  blue:{hex:'#3b82f6', vf:3.0}, white:{hex:'#f8fafc', vf:3.0},
+  red:{vf:1.8, off:'#a3262f', on:'#ff4a3f'}, green:{vf:2.1, off:'#3d8256', on:'#35e06f'}, yellow:{vf:2.0, off:'#c29a35', on:'#ffd21f'},
+  blue:{vf:3.0, off:'#3f64a8', on:'#3f8cff'}, white:{vf:3.0, off:'#e8ebef', on:'#ffffff'},
 };
 
 function fmtOhms(v){ return v>=1000 ? (v/1000)+'kΩ' : v+'Ω'; }
@@ -1139,73 +1182,11 @@ function fmtVal(v,unit){
 /* ─── small SVG helpers ─── */
 function rect(x,y,w,h,r,fill,stroke){ return el('rect',{x,y,width:w,height:h,rx:r,fill,stroke:stroke||'none','stroke-width':1.5}); }
 function line(x1,y1,x2,y2,stroke,w){ return el('line',{x1,y1,x2,y2,stroke,'stroke-width':w||1.5,'stroke-linecap':'round'}); }
-function circleShape(cx,cy,r,fill,opacity){ return el('circle',{cx,cy,r,fill,opacity: opacity==null?1:opacity}); }
 function text(x,y,str,cls,size){ const t=el('text',{x,y,class:cls}); if(size) t.setAttribute('font-size',size); t.textContent=str; return t; }
-
-/* Callout label for a polarised pin (anode/cathode, +/-): a short leader
-   line from the pin to a small filled chip with the letter/symbol, so
-   polarity reads clearly instead of a bare letter easily lost against
-   the board dots. (dx,dy) is the chip's offset from the pin position. */
-function polarityCallout(g, px, py, label, dx, dy, color){
-  const lx = px+dx, ly = py+dy;
-  g.appendChild(line(px,py,lx,ly,'rgba(0,0,0,0.45)',1));
-  g.appendChild(el('circle',{cx:lx,cy:ly,r:7,fill:color||'#1f2937',stroke:'rgba(0,0,0,0.4)','stroke-width':1}));
-  g.appendChild(text(lx,ly+3,label,'callout-text',8.5));
-}
-
-/* ─── shared gradients/filters for more realistic component rendering ───
-   Rebuilt every renderAll() call since svg.innerHTML is cleared each frame;
-   cheap (a handful of <stop> elements), and keeps every component's visuals
-   in sync without a separate "has this run yet" tracking flag. */
-function componentDefs(){
-  const defs = el('defs',{});
-  defs.innerHTML = `
-    <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#cbd5e1"/>
-    </linearGradient>
-    <linearGradient id="metalGradV" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#cbd5e1"/>
-    </linearGradient>
-    <linearGradient id="resistorBodyGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ecdfc0"/><stop offset="50%" stop-color="#d8c393"/><stop offset="100%" stop-color="#b9a172"/>
-    </linearGradient>
-    <linearGradient id="darkPlasticGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#454c5c"/><stop offset="55%" stop-color="#20242e"/><stop offset="100%" stop-color="#0c0e13"/>
-    </linearGradient>
-    <linearGradient id="pcbGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#155e4f"/><stop offset="100%" stop-color="#0a2b25"/>
-    </linearGradient>
-    <linearGradient id="pcbBlueGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0f2a6b"/>
-    </linearGradient>
-    <linearGradient id="servoCaseGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3b4a6b"/><stop offset="55%" stop-color="#232d47"/><stop offset="100%" stop-color="#141a2c"/>
-    </linearGradient>
-    <linearGradient id="battGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#57606f"/><stop offset="50%" stop-color="#262c38"/><stop offset="100%" stop-color="#12151c"/>
-    </linearGradient>
-    <linearGradient id="sheenGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="domeShine" cx="35%" cy="25%" r="70%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0.12"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="metalKnob" cx="35%" cy="30%" r="75%">
-      <stop offset="0%" stop-color="#f8fafc"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>
-    </radialGradient>
-    <radialGradient id="motorCan" cx="35%" cy="30%" r="75%">
-      <stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/>
-    </radialGradient>
-    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-opacity="0.35"/>
-    </filter>
-  `;
-  return defs;
-}
 
 /* 4-band resistor colour code, derived from the resistance value so the
    on-screen part matches what a real resistor of that value looks like. */
-const BAND_HEX = ['#1c1c1c','#7c4a2d','#dc2626','#f97316','#eab308','#16a34a','#2563eb','#7c3aed','#9ca3af','#f8fafc'];
+const BAND_HEX = ['#1c1c1c','#7c4a2d','#d42020','#f97316','#f2d21b','#16913f','#2450d8','#7c3aed','#8b929a','#ffffff'];
 function resistorBands(ohms){
   let exp = 0, val = ohms;
   while (val >= 100){ val/=10; exp++; }
@@ -1217,104 +1198,60 @@ function resistorBands(ohms){
 /* ═══════════════════════════════════════════════════════════════
    BREADBOARD MODEL
    Each hole belongs to a "bus id" string used for union-find:
-   - main strip: `col{n}-top` for rows a-e, `col{n}-bot` for rows f-j
-   - rails: `rail-top-pos`, `rail-top-neg`, `rail-bot-pos`, `rail-bot-neg`
+   - main strip: `col{n}-top` for rows j-f, `col{n}-bot` for rows e-a
+   - rails: `rail-top-neg`, `rail-top-pos`, `rail-bot-neg`, `rail-bot-pos`
+   Every hole is on the grid that parts snap to, so a part plugs in anywhere
+   on the board. BB_ROWS gives each row's distance below the first row, in
+   holes: the middle gap is three holes wide, like a real board's.
 ═══════════════════════════════════════════════════════════════ */
 const boardHoles = []; // {x,y,bus}
-// The breadboard is an optional convenience, not a required fixture — a
-// circuit can be wired entirely with direct pin-to-pin wires (buildUnionFind
-// unions wire endpoints regardless of whether either end is a hole). Toggled
-// via the Placement toolbar button and selectable/removable like a part.
-// Starts absent: the board should be something you choose to add, not
-// something that's just there whether you asked for it or not.
+const holeIndex = new Map(); // 'x,y' -> hole
+// The breadboard is optional: a circuit can be wired entirely leg to leg. It
+// starts absent, and is placed, dragged and removed like a part.
 let breadboardPresent = false;
-const ROW_LETTERS_TOP = ['a','b','c','d','e'], ROW_LETTERS_BOT = ['f','g','h','i','j'];
-/* Single source of truth for the board's vertical layout — buildBreadboard()
-   (hole positions) and renderBreadboard() (background/labels/rails) used to
-   compute overlapping pieces of this independently, and the two drifted out
-   of sync: the background rect ended above the actual bottom rail/labels,
-   leaving them stranded in the dark canvas below the board, while the top
-   labels sat right on top of the top rail's holes instead of above them. */
-function boardLayout(){
-  const botY0 = BOARD_Y + BOARD_ROWS_TOP*GRID + RAIL_GAP*1.4;
-  const topLabelY = BOARD_Y - 2*GRID - 22;
-  const botRail2Y = botY0 + BOARD_ROWS_BOT*GRID + 2*GRID;
-  const botLabelY = botRail2Y + 22;
-  const bottomY = botLabelY + 14;
-  const bgTop = topLabelY - 14;
-  return { botY0, topLabelY, botRail2Y, botLabelY, bottomY, bgTop };
+const BB_ROWS = { railTopNeg:-4, railTopPos:-3, numTop:-1.2, top:0, bot:7, numBot:12.2, railBotNeg:14, railBotPos:15 };
+const BB_BOX = { x0:-1.9, y0:-5.1, y1:16.1 }; // edges of the plastic, in holes from the first hole
+const ROW_LETTERS_TOP = ['j','i','h','g','f'], ROW_LETTERS_BOT = ['e','d','c','b','a'];
+function boardRect(){
+  return { x0:bbX+BB_BOX.x0*GRID, y0:bbY+BB_BOX.y0*GRID, x1:bbX+(BOARD_COLS-1-BB_BOX.x0)*GRID, y1:bbY+BB_BOX.y1*GRID };
 }
 function buildBreadboard(){
-  boardHoles.length = 0;
-  if (!breadboardPresent) return BOARD_Y;
-  const { botY0, bottomY } = boardLayout();
-  const railRows = [
-    {dy:-2, bus:'rail-top-pos', color:'#ef4444'},
-    {dy:-1, bus:'rail-top-neg', color:'#3b82f6'},
-  ];
-  railRows.forEach(r=>{
-    for (let col=1; col<BOARD_COLS-1; col++){
-      if (col % 6 === 0) continue; // grouped in 5s with gaps, like a real rail
-      boardHoles.push({x:BOARD_X+col*GRID, y:BOARD_Y+r.dy*GRID, bus:r.bus, rail:true, color:r.color});
-    }
-  });
-  for (let row=0; row<BOARD_ROWS_TOP; row++){
-    for (let col=0; col<BOARD_COLS; col++){
-      boardHoles.push({x:BOARD_X+col*GRID, y:BOARD_Y+row*GRID, bus:'col'+col+'-top', col, rowLetter:ROW_LETTERS_TOP[row]});
-    }
+  boardHoles.length = 0; holeIndex.clear();
+  if (!breadboardPresent) return;
+  const add = (col, row, bus, name)=>{
+    const h = {x:bbX+col*GRID, y:bbY+row*GRID, bus, name};
+    boardHoles.push(h); holeIndex.set(h.x+','+h.y, h);
+  };
+  for (let col=0; col<BOARD_COLS; col++){
+    add(col, BB_ROWS.railTopNeg, 'rail-top-neg', 'Top − rail');
+    add(col, BB_ROWS.railTopPos, 'rail-top-pos', 'Top + rail');
+    for (let i=0; i<BOARD_ROWS_TOP; i++) add(col, BB_ROWS.top+i, 'col'+col+'-top', ROW_LETTERS_TOP[i]+(col+1));
+    for (let i=0; i<BOARD_ROWS_BOT; i++) add(col, BB_ROWS.bot+i, 'col'+col+'-bot', ROW_LETTERS_BOT[i]+(col+1));
+    add(col, BB_ROWS.railBotNeg, 'rail-bot-neg', 'Bottom − rail');
+    add(col, BB_ROWS.railBotPos, 'rail-bot-pos', 'Bottom + rail');
   }
-  for (let row=0; row<BOARD_ROWS_BOT; row++){
-    for (let col=0; col<BOARD_COLS; col++){
-      boardHoles.push({x:BOARD_X+col*GRID, y:botY0+row*GRID, bus:'col'+col+'-bot', col, rowLetter:ROW_LETTERS_BOT[row]});
-    }
-  }
-  const railRows2 = [
-    {y:botY0+BOARD_ROWS_BOT*GRID+GRID, bus:'rail-bot-pos', color:'#ef4444'},
-    {y:botY0+BOARD_ROWS_BOT*GRID+2*GRID, bus:'rail-bot-neg', color:'#3b82f6'},
-  ];
-  railRows2.forEach(r=>{
-    for (let col=1; col<BOARD_COLS-1; col++){
-      if (col % 6 === 0) continue;
-      boardHoles.push({x:BOARD_X+col*GRID, y:r.y, bus:r.bus, rail:true, color:r.color});
-    }
-  });
-  return bottomY;
 }
-let boardBottomY = buildBreadboard();
-function toggleBreadboard(){
-  breadboardPresent = false;
-  boardBottomY = buildBreadboard();
-  if (selected==='__breadboard__'){ selected=null; renderPropPanel(); }
+function holeAt(x, y){ return holeIndex.get(Math.round(x)+','+Math.round(y)); }
+/* Put the board down, resize it where it is, or take it away. Wires that were
+   plugged into holes which no longer exist go too. */
+function setBreadboard(size, x, y){
+  breadboardPresent = !!size;
+  if (size){ breadboardSize = size; BOARD_COLS = BOARD_SIZE_COLS[size]; }
+  if (x!=null){ bbX = x; bbY = y; }
+  buildBreadboard();
+  wires = wires.filter(w=>[w.from, w.to].every(end=>end.kind!=='hole' || holeAt(end.x, end.y)));
+  if (!breadboardPresent && selected==='__breadboard__') selected = null;
+  if (selectedWireId && !wires.some(w=>w.id===selectedWireId)) selectedWireId = null;
   updateBreadboardButtonStates();
+  renderPropPanel();
   scheduleRender();
 }
-function setBreadboardSize(size){
-  if (breadboardPresent && breadboardSize===size){
-    breadboardPresent = false;
-  } else {
-    breadboardSize = size;
-    BOARD_COLS = BOARD_SIZE_COLS[size];
-    breadboardPresent = true;
-  }
-  boardBottomY = buildBreadboard();
-  if (!breadboardPresent && selected==='__breadboard__'){ selected=null; renderPropPanel(); }
-  updateBreadboardButtonStates();
-  scheduleRender();
-}
+function toggleBreadboard(){ setBreadboard(null); }
 function updateBreadboardButtonStates(){
   ['small','medium','large'].forEach(size=>{
     const btn = document.getElementById('btn-breadboard-'+size);
     if (btn) btn.classList.toggle('active', breadboardPresent && breadboardSize===size);
   });
-}
-
-function nearestHole(x,y){
-  let best=null, bd=Infinity;
-  for (const h of boardHoles){
-    const d = (h.x-x)**2 + (h.y-y)**2;
-    if (d<bd){ bd=d; best=h; }
-  }
-  return bd < (GRID*0.55)**2 ? best : null;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1329,8 +1266,20 @@ let running = false;
 let simTimer = null;
 // Rotation used to auto-colour new wires (see finishWire) — ordered so
 // neighbouring wires in a typical build read as distinct at a glance
-// against both the cream breadboard and the dark canvas.
+// against the pale board.
 const DEFAULT_WIRE_PALETTE = ['#ef4444','#3b82f6','#22c55e','#f97316','#a855f7','#eab308','#f8fafc','#9ca3af'];
+/* Red for wires at the + supply and black for − or GND, as on a real bench;
+   the other colours take turns so neighbouring wires look different. */
+function autoWireColor(ends, n=wires.length){
+  const sides = ends.map(e=>{
+    const comp = e.kind==='pin' && components.find(c=>c.id===e.compId), def = comp && COMPONENT_DEFS[comp.type];
+    if (e.bus ? /-neg$/.test(e.bus) : def && (/^GND/.test(e.pinId) || def.isSource && e.pinId==='-')) return '#2e3136';
+    if (e.bus ? /-pos$/.test(e.bus) : def && (e.pinId==='5V' || def.isSource && e.pinId==='+')) return '#e0312f';
+    return null;
+  }).filter(Boolean);
+  const turn = DEFAULT_WIRE_PALETTE.slice(1, 6);
+  return sides[0] || turn[n % turn.length];
+}
 let wiringFrom = null; // {kind:'pin'|'hole', compId, pinId, x, y}
 let wiringWaypoints = []; // confirmed bend points {x,y} for the wire in progress
 let liveMousePos = null;  // current mouse position (SVG space) while wiring, for the rubber-band preview
@@ -1370,88 +1319,185 @@ function holeKey(hole){ return 'h:'+hole.x+','+hole.y; }
 ═══════════════════════════════════════════════════════════════ */
 function renderAll(){
   svg.innerHTML = '';
-  svg.appendChild(componentDefs());
-  const totalW = BOARD_X*2 + BOARD_COLS*GRID;
-  const totalH = boardBottomY + 220;
   // grow with the circuit, so parts placed or loaded low down or far right
   // are never clipped off the edge of the drawing
-  const ext = contentBounds(false);
-  svg.setAttribute('width', Math.max(totalW, 1100, ext ? ext.x1+240 : 0));
-  svg.setAttribute('height', Math.max(totalH, 700, ext ? ext.y1+240 : 0));
+  const ext = contentBounds(true);
+  viewW = Math.max(1600, ext ? ext.x1 : 0) + 2*VIEW_PAD;
+  viewH = Math.max(1100, ext ? ext.y1 : 0) + 2*VIEW_PAD;
+  svg.classList.toggle('wiring', !!wiringFrom);
 
   if (breadboardPresent) renderBreadboard();
-
   for (const w of wires) renderWire(w);
   for (const c of components) renderComponent(c);
   updatePinConnectionStyles();
   renderWirePreview();
   renderPlacementGhost();
   applyZoomTransform();
+  renderHover();
   updateBoardTip();
+  updateInspector();
 }
 
-/* Translucent preview of the part about to be placed, following the mouse
-   — so you can see exactly where it'll land (and that it's snapped to the
-   grid) before committing, instead of clicking blind. */
+/* What is being placed: a part, or the breadboard ('breadboard:medium'). */
+function placingDef(){
+  if (!placingType) return null;
+  const size = placingType.split('breadboard:')[1];
+  return size ? { label:size+' breadboard', board:size, w:BOARD_SIZE_COLS[size]-1, h:BB_BOX.y1+BB_BOX.y0 } : COMPONENT_DEFS[placingType];
+}
+/* Where a part lands for a click at p: centred on the click, on the grid. */
+function placingSpot(p){
+  const d = placingDef();
+  return { x:snapX(p.x-d.w*GRID/2), y:snapY(p.y-d.h*GRID/2) };
+}
+/* Preview of the part about to be placed, following the mouse — so you can
+   see exactly where it'll land before committing, instead of clicking blind. */
 function renderPlacementGhost(){
   if (!placingType || !placingPreviewPos) return;
-  const def = COMPONENT_DEFS[placingType];
-  const ghost = el('g',{class:'placement-ghost', transform:`translate(${placingPreviewPos.x},${placingPreviewPos.y})`});
-  def.render(ghost, { id:'ghost', x:placingPreviewPos.x, y:placingPreviewPos.y, props:JSON.parse(JSON.stringify(def.defaultProps)) });
+  const def = placingDef(), {x,y} = placingPreviewPos;
+  const ghost = el('g',{class:'placement-ghost comp-body', transform:`translate(${x},${y})`});
+  if (def.board) ghost.appendChild(rect(BB_BOX.x0*GRID, BB_BOX.y0*GRID, (def.w-2*BB_BOX.x0)*GRID, (BB_BOX.y1-BB_BOX.y0)*GRID, 6, '#d7dadd'));
+  else {
+    def.render(ghost, { id:'ghost', x, y, props:JSON.parse(JSON.stringify(def.defaultProps)) });
+    markJoins(def.pins.map(p=>({x:x+p.dx*GRID, y:y+p.dy*GRID})));
+  }
   svg.appendChild(ghost);
 }
-
-/* Realistic breadboard: cream perforated body, a centre trench between the
-   two 5-row strips (real boards have a physical gap there so DIP chips can
-   straddle it), printed column numbers/row letters, and continuous red/blue
-   rail stripes with +/- end markers — modelled on an actual half+ breadboard
-   rather than an abstract dot grid. Hovering any hole highlights every other
-   hole on the same strip/rail, since that's the part that's easy to
-   misjudge by eye (which holes are actually the same electrical node). */
-function renderBreadboard(){
-  const { botY0, topLabelY, botLabelY, bgTop } = boardLayout();
-  const bgW = BOARD_COLS*GRID + 20, bgH = (boardBottomY + 10) - bgTop;
-  const boardBg = rect(BOARD_X-30, bgTop, bgW, bgH, 10, '#ece7d8');
-  boardBg.setAttribute('class', 'board-bg');
-  boardBg.addEventListener('click', (e)=>{ e.stopPropagation(); selectComponent('__breadboard__'); });
-  svg.appendChild(boardBg);
-
-  const trenchY = BOARD_Y+BOARD_ROWS_TOP*GRID+RAIL_GAP*0.7;
-  svg.appendChild(rect(BOARD_X-20, trenchY-3, BOARD_COLS*GRID+10, 6, 2, '#d8d2bd'));
-  svg.appendChild(el('line',{x1:BOARD_X-20,y1:trenchY,x2:BOARD_X+BOARD_COLS*GRID+10,y2:trenchY,stroke:'#b8b09a','stroke-width':1}));
-
-  for (let col=5; col<BOARD_COLS; col+=5){
-    svg.appendChild(text(BOARD_X+col*GRID, topLabelY, String(col), 'bb-col-label', 7));
-    svg.appendChild(text(BOARD_X+col*GRID, botLabelY, String(col), 'bb-col-label', 7));
-  }
-  ROW_LETTERS_TOP.forEach((letter,i)=> svg.appendChild(text(BOARD_X-14, BOARD_Y+i*GRID+3, letter, 'bb-row-label', 7)));
-  ROW_LETTERS_BOT.forEach((letter,i)=> svg.appendChild(text(BOARD_X-14, botY0+i*GRID+3, letter, 'bb-row-label', 7)));
-
-  const railStripes = [
-    {y:BOARD_Y-2*GRID, color:'#dc2626', sym:'+'},
-    {y:BOARD_Y-1*GRID, color:'#2563eb', sym:'–'},
-    {y:botY0+BOARD_ROWS_BOT*GRID+GRID, color:'#dc2626', sym:'+'},
-    {y:botY0+BOARD_ROWS_BOT*GRID+2*GRID, color:'#2563eb', sym:'–'},
-  ];
-  railStripes.forEach(r=>{
-    svg.appendChild(el('line',{x1:BOARD_X-10,y1:r.y,x2:BOARD_X+BOARD_COLS*GRID,y2:r.y,stroke:r.color,'stroke-width':1.5,opacity:0.55}));
-    const sym = text(BOARD_X-22, r.y+3, r.sym, 'bb-rail-sym', 9);
-    sym.setAttribute('fill', r.color);
-    svg.appendChild(sym);
+/* Small squares on the legs that would join up if the part were dropped here:
+   a leg in a hole, or a leg touching another part's leg. */
+function markJoins(points, ownId){
+  points.forEach(p=>{
+    const joined = holeAt(p.x, p.y) || components.some(c=>c.id!==ownId && COMPONENT_DEFS[c.type].pins.some(pin=>{
+      const q = pinWorldPos(c, pin.id); return Math.abs(q.x-p.x)<3 && Math.abs(q.y-p.y)<3; }));
+    if (joined) svg.appendChild(el('rect',{x:p.x-6, y:p.y-6, width:12, height:12, rx:2, class:'join-mark'}));
   });
-
-  for (const h of boardHoles){
-    const c = el('circle',{cx:h.x, cy:h.y, r:4, class:'bb-hole'});
-    if (h.rail) c.setAttribute('fill', h.color+'55');
-    c.dataset.bus = h.bus;
-    c.addEventListener('click', (e)=>{ e.stopPropagation(); onHoleClick(h); });
-    c.addEventListener('mouseenter', ()=>highlightBus(h.bus, true));
-    c.addEventListener('mouseleave', ()=>highlightBus(h.bus, false));
-    svg.appendChild(c);
-  }
 }
-function highlightBus(bus, on){
-  svg.querySelectorAll(`.bb-hole[data-bus="${CSS.escape(bus)}"]`).forEach(hole=>hole.classList.toggle('bus-highlight', on));
+
+/* Breadboard: grey plastic, a trench between the two five-row strips (chips
+   straddle it), a number on every column, row letters, and − / + rails with a
+   dark and a red line. Built once and kept, because the simulation redraws
+   the screen 50 times a second and a big board has over 800 holes. */
+let boardDrawing = null, boardDrawingKey = '';
+function renderBreadboard(){
+  const key = [breadboardSize, bbX, bbY].join();
+  if (key!==boardDrawingKey){ boardDrawing = drawBreadboard(); boardDrawingKey = key; }
+  boardDrawing.classList.toggle('selected', selected==='__breadboard__');
+  svg.appendChild(boardDrawing);
+}
+function drawBreadboard(){
+  const g = el('g',{class:'bb'}), b = boardRect(), G = GRID, Y = r=>bbY+r*G;
+  const body = rect(b.x0, b.y0, b.x1-b.x0, b.y1-b.y0, 5, '#dfe1e4', '#c3c7cb');
+  body.setAttribute('class', 'board-bg');
+  g.appendChild(body);
+  const seam = y=>g.appendChild(el('line',{x1:b.x0+1, y1:y, x2:b.x1-1, y2:y, stroke:'#c9cdd1', 'stroke-width':1.5, class:'bb-print'}));
+  seam(Y(-2)); seam(Y(13));
+  const trench = rect(b.x0+0.8, Y(5), b.x1-b.x0-1.6, G, 0, '#cbced2'); trench.setAttribute('class', 'bb-print'); g.appendChild(trench);
+  const right = bbX+(BOARD_COLS-1)*G;
+  const label = (x, y, str, cls, size, fill)=>{ const t = text(x, y, str, cls, size); if (fill) t.setAttribute('fill', fill); g.appendChild(t); return t; };
+  for (let col=0; col<BOARD_COLS; col++) for (const r of [BB_ROWS.numTop, BB_ROWS.numBot]){
+    const x = bbX+col*G, y = Y(r);
+    label(x, y+3.5, String(col+1), 'bb-label', 10).setAttribute('transform', `rotate(-90 ${x} ${y})`);
+  }
+  [[ROW_LETTERS_TOP, BB_ROWS.top], [ROW_LETTERS_BOT, BB_ROWS.bot]].forEach(([letters, r])=>letters.forEach((l,i)=>{
+    label(bbX-G, Y(r+i)+4, l, 'bb-label', 12); label(right+G, Y(r+i)+4, l, 'bb-label', 12);
+  }));
+  [[BB_ROWS.railTopNeg,-0.6,'#2e3136','−'],[BB_ROWS.railTopPos,0.6,'#c8283a','+'],[BB_ROWS.railBotNeg,-0.6,'#2e3136','−'],[BB_ROWS.railBotPos,0.6,'#c8283a','+']].forEach(([r,off,col,sym])=>{
+    g.appendChild(el('line',{x1:bbX-0.4*G, y1:Y(r+off), x2:right+0.4*G, y2:Y(r+off), stroke:col, 'stroke-width':2, class:'bb-print'}));
+    label(bbX-1.15*G, Y(r)+5, sym, 'bb-label', 17, col); label(right+1.15*G, Y(r)+5, sym, 'bb-label', 17, col);
+  });
+  // one path each for the bevels and the sockets, and one clear square per
+  // hole to point at and click
+  let bevel = '', sock = '';
+  boardHoles.forEach(h=>{ bevel += `M${h.x-5} ${h.y-5}h10v10h-10z`; sock += `M${h.x-3} ${h.y-3}h6v6h-6z`; });
+  g.appendChild(el('path',{d:bevel, fill:'#cdd0d4', class:'bb-print'}));
+  g.appendChild(el('path',{d:sock, fill:'#33363b', class:'bb-print'}));
+  for (const h of boardHoles){
+    const c = el('rect',{x:h.x-G/2, y:h.y-G/2, width:G, height:G, class:'bb-hole'});
+    c._hole = h;
+    c.addEventListener('click', (e)=>{ if (placingType) return; e.stopPropagation(); onHoleClick(h); });
+    g.appendChild(c);
+  }
+  return g;
+}
+/* Drag the board: everything plugged into it, and the wires in its holes, go
+   with it. A press that doesn't move just selects it. */
+function startBoardDrag(e){
+  const inHole = c=>COMPONENT_DEFS[c.type].pins.some(p=>{ const q = pinWorldPos(c, p.id); return holeAt(q.x, q.y); });
+  const parts = components.filter(inHole).map(c=>({c, x:c.x, y:c.y}));
+  const rides = end=>end.kind==='hole' || parts.some(p=>p.c.id===end.compId);
+  const ends = wires.flatMap(w=>[w.from, w.to].filter(end=>end.kind==='hole')).map(p=>({p, x:p.x, y:p.y}));
+  const bends = wires.filter(w=>rides(w.from) && rides(w.to)).flatMap(w=>w.waypoints||[]).map(p=>({p, x:p.x, y:p.y}));
+  const x0 = bbX, y0 = bbY, startX = e.clientX, startY = e.clientY;
+  renderHeld = false; // the board has to keep up with the mouse while it's dragged
+  let moved = false;
+  function onMove(ev){
+    if (ev.pointerId!==e.pointerId) return;
+    const dx = (ev.clientX-startX)/zoomLevel, dy = (ev.clientY-startY)/zoomLevel;
+    if (!moved && Math.hypot(dx,dy)*zoomLevel < 5) return;
+    moved = true;
+    const X = Math.round(dx/GRID)*GRID, Y = Math.round(dy/GRID)*GRID;
+    if (bbX===x0+X && bbY===y0+Y) return;
+    bbX = x0+X; bbY = y0+Y; buildBreadboard();
+    parts.forEach(o=>{ o.c.x = o.x+X; o.c.y = o.y+Y; });
+    ends.concat(bends).forEach(o=>{ o.p.x = o.x+X; o.p.y = o.y+Y; });
+    scheduleRender();
+  }
+  function onUp(ev){
+    if (ev.pointerId!==e.pointerId) return;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if (moved) suppressClickUntil = performance.now()+200;
+  }
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+}
+
+/* What the mouse is pointing at: the part's label, the name of the leg, and
+   the holes that are already joined to a breadboard hole. Kept as state, not
+   CSS :hover, because the parts are redrawn all the time while running. */
+let hover = { comp:null, pin:null, hole:null };
+svg.addEventListener('pointermove', (e)=>{ if (e.pointerType!=='touch') setHover(e.target); });
+svg.addEventListener('pointerleave', ()=>setHover(null));
+function setHover(t){
+  // a part being dragged is what the mouse is on, whatever lies under it
+  if (dragState) t = dragState.comp._el;
+  const g = t && t.closest && t.closest('.comp-group');
+  const next = { comp:g ? g.dataset.id : null, pin:g && t.classList.contains('pin-dot') ? t.dataset.pin : null, hole:(t && t._hole) || null };
+  if (next.comp===hover.comp && next.pin===hover.pin && next.hole===hover.hole) return;
+  hover = next;
+  renderHover();
+}
+function renderHover(){
+  svg.querySelectorAll('.hover-layer').forEach(n=>n.remove());
+  svg.querySelectorAll('.comp-group.hovered').forEach(n=>n.classList.remove('hovered'));
+  const tip = document.getElementById('pinTip');
+  tip.hidden = true;
+  const dragging = dragState && dragState.moved;
+  if (dragging) markJoins(COMPONENT_DEFS[dragState.comp.type].pins.map(p=>pinWorldPos(dragState.comp, p.id)), dragState.comp.id);
+  if (placingType || dragging) return;
+  const comp = hover.comp && components.find(c=>c.id===hover.comp);
+  if (comp && comp._el) comp._el.classList.add('hovered');
+  let at = null, name = '';
+  if (comp && hover.pin){
+    at = pinWorldPos(comp, hover.pin);
+    name = COMPONENT_DEFS[comp.type].pins.find(p=>p.id===hover.pin).name || hover.pin;
+  }
+  const hole = hover.hole && holeAt(hover.hole.x, hover.hole.y) || at && holeAt(at.x, at.y);
+  const layer = el('g',{class:'hover-layer'});
+  if (hole){
+    const row = boardHoles.filter(h=>h.bus===hole.bus), a = row[0], z = row[row.length-1];
+    layer.appendChild(el('line',{x1:a.x, y1:a.y, x2:z.x, y2:z.y, class:'bus-line'}));
+    row.forEach(h=>layer.appendChild(el('circle',{cx:h.x, cy:h.y, r:7, class:'bus-ring'})));
+    if (!at){ at = hole; name = hole.name; }
+  }
+  if (!at) return;
+  layer.appendChild(el('rect',{x:at.x-6.5, y:at.y-6.5, width:13, height:13, rx:2, class:'target'}));
+  svg.appendChild(layer);
+  const v = svg.getBoundingClientRect(), a = document.querySelector('.board-area').getBoundingClientRect();
+  tip.textContent = name; tip.hidden = false;
+  tip.style.left = Math.max(tip.offsetWidth/2+6, Math.min(a.width-tip.offsetWidth/2-6, v.left-a.left+(at.x+VIEW_PAD)*zoomLevel))+'px';
+  tip.style.top = (v.top-a.top+(at.y+VIEW_PAD)*zoomLevel - 11*zoomLevel - 6)+'px';
 }
 
 function renderWire(w){
@@ -1459,35 +1505,53 @@ function renderWire(w){
   if (!p1||!p2) return;
   const pts = [p1, ...(w.waypoints||[]), p2];
   const d = 'M'+pts.map(p=>`${p.x},${p.y}`).join(' L ');
-  const path = el('path',{d, class:'wire-line'+(selectedWireId===w.id?' selected':'')});
+  const picked = selectedWireId===w.id;
+  const g = el('g',{class:'wire'+(picked?' selected':'')});
+  if (picked) g.appendChild(el('path',{d, class:'wire-halo'}));
+  g.appendChild(el('path',{d, class:'wire-edge'}));
+  const path = el('path',{d, class:'wire-line'});
   if (w.color) path.setAttribute('style', `stroke:${w.color}`);
-  path.addEventListener('click', (e)=>{
+  g.appendChild(path);
+  if (picked) [p1,p2].forEach(p=>g.appendChild(el('circle',{cx:p.x, cy:p.y, r:5.5, class:'wire-end', style:`fill:${w.color||'#eab308'}`})));
+  // a wide clear stroke on top, so a thin wire is easy to click or tap
+  g.appendChild(el('path',{d, class:'wire-hit'}));
+  g.addEventListener('click', (e)=>{
+    if (wiringFrom || placingType) return;
     e.stopPropagation();
     selectedWireId = w.id; selected = null;
-    autoOpenPanel();
     renderPropPanel(); scheduleRender();
   });
-  svg.appendChild(path);
+  svg.appendChild(g);
 }
 
-/* live rubber-band preview while a wire is being drawn: dashed line from
-   the starting pin through any confirmed bend points to the current mouse
-   position, so the student can see the cable's path before committing it */
+/* Where the wire being drawn goes for a mouse at p. Within a few pixels of
+   level or upright it snaps straight, and a guide line shows that it has
+   (Ctrl always snaps). */
+function wireAim(p, ctrl){
+  const from = wiringWaypoints.length ? wiringWaypoints[wiringWaypoints.length-1] : wiringFrom;
+  const dx = Math.abs(p.x-from.x), dy = Math.abs(p.y-from.y), near = 8/zoomLevel;
+  if (Math.max(dx,dy) < GRID/2) return {x:p.x, y:p.y};
+  if (dy<=dx && (ctrl || dy<near)) return {x:p.x, y:from.y, level:true};
+  if (dx<dy && (ctrl || dx<near)) return {x:from.x, y:p.y, upright:true};
+  return {x:p.x, y:p.y};
+}
+/* The wire being drawn, in the colour it will have, from its first pin
+   through any bends to the mouse. */
 function renderWirePreview(){
   if (!wiringFrom) return;
   const pts = [{x:wiringFrom.x,y:wiringFrom.y}, ...wiringWaypoints];
-  pts.forEach((p,i)=>{ if (i>0) svg.appendChild(el('circle',{cx:p.x,cy:p.y,r:3,class:'wire-waypoint'})); });
+  const g = el('g',{class:'wire-preview'}), color = autoWireColor([wiringFrom]);
   if (liveMousePos){
-    const origin = pts[pts.length-1];
-    let lp = liveMousePos;
-    if (liveMouseCtrl){
-      const dx = Math.abs(lp.x-origin.x), dy = Math.abs(lp.y-origin.y);
-      lp = dx>dy ? {x:lp.x, y:origin.y} : {x:origin.x, y:lp.y};
-    }
-    pts.push(lp);
+    const aim = wireAim(liveMousePos, liveMouseCtrl);
+    if (aim.level) g.appendChild(el('line',{x1:-VIEW_PAD, y1:aim.y, x2:viewW, y2:aim.y, class:'guide'}));
+    if (aim.upright) g.appendChild(el('line',{x1:aim.x, y1:-VIEW_PAD, x2:aim.x, y2:viewH, class:'guide'}));
+    pts.push(aim);
   }
   const d = 'M'+pts.map(p=>`${p.x},${p.y}`).join(' L ');
-  svg.appendChild(el('path',{d, class:'wire-preview'}));
+  g.appendChild(el('path',{d, class:'wire-edge'}));
+  g.appendChild(el('path',{d, class:'wire-line', style:`stroke:${color}`}));
+  pts.forEach(p=>g.appendChild(el('circle',{cx:p.x, cy:p.y, r:4.5, style:`fill:${color}`, class:'wire-end'})));
+  svg.appendChild(g);
 }
 function wireEndpointPos(end){
   if (end.kind==='hole') return {x:end.x, y:end.y};
@@ -1515,19 +1579,20 @@ function renderComponent(c){
   uprightFor = c;
   try { def.render(bodyWrap, c); } finally { uprightFor = null; }
   g.appendChild(bodyWrap);
+  // labels sit outside the body, so the blue selection line doesn't trace them
+  const marks = el('g',{});
+  bodyWrap.querySelectorAll('.comp-label,.leg').forEach(n=>marks.appendChild(n));
+  g.appendChild(marks);
 
-  if (selected===c.id) g.appendChild(el('rect',{x:-7, y:-7, width:def.w*GRID+14, height:def.h*GRID+14, rx:6, class:'sel-outline'}));
-
-  // Pin terminal: a small ring that doesn't bury the drawing, sitting on a
-  // much larger invisible target so it's easy to hit with a finger. The
-  // tooltip names the pin (anode, collector, D13 ...).
+  // Pin terminal: a small mark that doesn't bury the drawing, sitting on a
+  // much larger invisible target so it's easy to hit with a finger.
+  // Pointing at it names the pin (see renderHover).
   for (const pin of def.pins){
     const cx = pin.dx*GRID, cy = pin.dy*GRID;
     const dot = el('circle',{cx, cy, r:10, class:'pin-dot'});
     dot.dataset.pin = pin.id;
     if (wiringFrom && wiringFrom.kind==='pin' && wiringFrom.compId===c.id && wiringFrom.pinId===pin.id) dot.classList.add('wiring-from');
-    const tip = el('title',{}); tip.textContent = pin.name || pin.id; dot.appendChild(tip);
-    dot.addEventListener('click', (e)=>{ e.stopPropagation(); onPinClick(c.id, pin.id); });
+    dot.addEventListener('click', (e)=>{ if (placingType) return; e.stopPropagation(); onPinClick(c.id, pin.id); });
     g.appendChild(dot);
     g.appendChild(el('circle',{cx, cy, r:4, class:'pin-term'}));
   }
@@ -1538,7 +1603,8 @@ function renderComponent(c){
   // both handled in startDrag's release, not with per-render listeners.
   g.addEventListener('pointerdown', (e)=>{
     if (e.target.classList.contains('pin-dot')) return;
-    if (e.button>0) return;
+    // while placing or wiring, a press on a part belongs to that job
+    if (e.button>0 || placingType || wiringFrom) return;
     e.stopPropagation();
     selectComponent(c.id);
     if (def.onDown) { def.onDown(c); scheduleRender(); }
@@ -1547,41 +1613,6 @@ function renderComponent(c){
 
   svg.appendChild(g);
   c._el = g;
-
-  if (selected===c.id) renderSelectionHandles(c, def);
-}
-
-/* Word-style selection handles: a rotate "wand" above the component and a
-   mirror button beside it. Positioned in world space using the component's
-   centre (which rotation pivots around, so it doesn't move) and its
-   post-rotation bounding box (width/height swap at 90°/270°). Each click
-   steps in fixed 90° increments / flips — matches the R/M keyboard
-   shortcuts so there's one mental model, not a free-drag angle to fight
-   with pins that only really make sense at 0/90/180/270. */
-function renderSelectionHandles(c, def){
-  const w = def.w*GRID, h = def.h*GRID;
-  const rot = ((c.rotation||0)%360+360)%360;
-  const effW = (rot===90||rot===270) ? h : w, effH = (rot===90||rot===270) ? w : h;
-  const worldCx = c.x + w/2, worldCy = c.y + h/2;
-  const topY = worldCy - effH/2;
-  const handleY = topY - 26;
-
-  const g = el('g',{class:'selection-handles'});
-  g.appendChild(line(worldCx, topY-4, worldCx, handleY+9, 'rgba(255,255,255,0.55)', 1.4));
-  const rotHandle = el('circle',{cx:worldCx, cy:handleY, r:9, class:'sel-handle rotate-handle'});
-  const rotIcon = text(worldCx, handleY+3.5, '⟳', 'sel-handle-icon', 11);
-  rotHandle.addEventListener('click', (e)=>{ e.stopPropagation(); c.rotation = ((c.rotation||0)+90)%360; scheduleRender(); });
-  rotIcon.style.pointerEvents = 'none';
-  g.appendChild(rotHandle); g.appendChild(rotIcon);
-
-  const mirrorX = worldCx + effW/2 + 16, mirrorY = worldCy;
-  const mirrorHandle = el('circle',{cx:mirrorX, cy:mirrorY, r:9, class:'sel-handle mirror-handle'});
-  const mirrorIcon = text(mirrorX, mirrorY+3.5, '⇋', 'sel-handle-icon', 10);
-  mirrorHandle.addEventListener('click', (e)=>{ e.stopPropagation(); c.mirrored = !c.mirrored; scheduleRender(); });
-  mirrorIcon.style.pointerEvents = 'none';
-  g.appendChild(mirrorHandle); g.appendChild(mirrorIcon);
-
-  svg.appendChild(g);
 }
 
 function updatePinConnectionStyles(){
@@ -1627,19 +1658,17 @@ function scheduleRender(){
 ═══════════════════════════════════════════════════════════════ */
 function addComponent(type, x, y){
   const def = COMPONENT_DEFS[type];
-  const snappedX = Math.round((x-BOARD_X)/GRID)*GRID+BOARD_X;
-  const snappedY = Math.round((y-BOARD_Y)/GRID)*GRID+BOARD_Y;
-  const c = { id:newId(), type, x:snappedX, y:snappedY, props: JSON.parse(JSON.stringify(def.defaultProps)) };
+  const c = { id:newId(), type, x:snapX(x), y:snapY(y), props: JSON.parse(JSON.stringify(def.defaultProps)) };
   components.push(c);
   selectComponent(c.id);
-  scheduleRender();
+  // a microcontroller does nothing without code, so show where it goes
+  if (type==='mcu' && !MOBILE_LAYOUT_QUERY.matches) setPanelOpen(true);
   return c;
 }
 
 function selectComponent(id){
   selected = id;
   selectedWireId = null;
-  autoOpenPanel();
   scheduleRender();
   renderPropPanel();
 }
@@ -1667,8 +1696,8 @@ function startDrag(comp, e){
     if (!dragState.moved && Math.hypot(dx,dy)*zoomLevel < 5) return;
     dragState.moved = true;
     // snap to the breadboard's own grid, so pins drop exactly into holes
-    dragState.comp.x = BOARD_X + Math.round((dragState.origX+dx-BOARD_X)/GRID)*GRID;
-    dragState.comp.y = BOARD_Y + Math.round((dragState.origY+dy-BOARD_Y)/GRID)*GRID;
+    dragState.comp.x = snapX(dragState.origX+dx);
+    dragState.comp.y = snapY(dragState.origY+dy);
     scheduleRender();
   }
   function onUp(ev){
@@ -1696,7 +1725,9 @@ function onPinClick(compId, pinId){
   const comp = components.find(c=>c.id===compId);
   const pos = pinWorldPos(comp, pinId);
   if (!wiringFrom){
-    wiringFrom = { kind:'pin', compId, pinId, x:pos.x, y:pos.y };
+    const def = COMPONENT_DEFS[comp.type];
+    selected = null; selectedWireId = null; renderPropPanel();
+    wiringFrom = { kind:'pin', compId, pinId, x:pos.x, y:pos.y, name:def.label+': '+(def.pins.find(p=>p.id===pinId).name || pinId) };
     wiringWaypoints = [];
     scheduleRender();
   } else {
@@ -1705,7 +1736,8 @@ function onPinClick(compId, pinId){
 }
 function onHoleClick(hole){
   if (!wiringFrom){
-    wiringFrom = { kind:'hole', x:hole.x, y:hole.y, bus:hole.bus };
+    selected = null; selectedWireId = null; renderPropPanel();
+    wiringFrom = { kind:'hole', x:hole.x, y:hole.y, bus:hole.bus, name:/rail/.test(hole.bus) ? hole.name : 'hole '+hole.name };
     wiringWaypoints = [];
     scheduleRender();
   } else {
@@ -1716,22 +1748,24 @@ function finishWire(to){
   if (wiringFrom.kind===to.kind && wiringFrom.kind==='pin' && wiringFrom.compId===to.compId && wiringFrom.pinId===to.pinId){
     cancelWiring(); return;
   }
+  if (wiringFrom.kind==='hole' && to.kind==='hole' && wiringFrom.x===to.x && wiringFrom.y===to.y){ cancelWiring(); return; }
+  delete wiringFrom.name;
   // Auto-assign a colour from a fixed rotation rather than leaving every
   // wire the same amber — real breadboard cabling uses different colours
   // per net so you can trace a path by eye; a same-coloured tangle is one
   // of the biggest things that made this look unlike a real circuit.
-  const color = DEFAULT_WIRE_PALETTE[wires.length % DEFAULT_WIRE_PALETTE.length];
+  const color = autoWireColor([wiringFrom, to]);
   wires.push({ id:newId(), from:wiringFrom, to, waypoints:wiringWaypoints, color });
   wiringFrom = null; wiringWaypoints = []; liveMousePos = null;
   scheduleRender();
 }
 
 document.getElementById('circuit-svg').addEventListener('click', (e)=>{
-  if (e.target.id==='circuit-svg' || e.target.classList.contains('board-bg')){
+  if (e.target.id==='circuit-svg'){
     // while wiring, this same click also bubbles to canvasWrap's handler,
     // which drops a bend point there instead of cancelling — cancelling a
     // wire in progress is Escape's job now, so a stray click can't lose routing
-    if (wiringFrom) return;
+    if (wiringFrom || placingType) return;
     selected = null; selectedWireId = null; renderPropPanel(); scheduleRender();
   }
 });
@@ -1748,9 +1782,7 @@ window.addEventListener('keydown', (e)=>{
   }
   if (e.key==='Escape') {
     cancelWiring();
-    placingType = null; placingPreviewPos = null;
-    document.querySelectorAll('.comp-btn').forEach(b=>b.classList.remove('active'));
-    scheduleRender();
+    startPlacing(null);
     return;
   }
   if (selectedWireId && e.key>='1' && e.key<='9'){
@@ -1776,6 +1808,12 @@ const CATEGORY_ORDER = ['placement','power','input','output','control','passive'
 const CATEGORY_LABELS = {placement:'Breadboards', power:'Power', input:'Inputs', output:'Outputs', control:'Programmable', passive:'Basic parts', tools:'Meters'};
 // the heading already says "battery" or "breadboard", so the tray uses the short name
 const TRAY_LABELS = {batteryAA:'AA', batteryAAA:'AAA', battery9v:'9 V', battery2032:'Coin cell', batteryLiPo:'LiPo', button:'Push button', transistor:'Transistor', dcmotor:'DC motor', servo:'Servo', ultrasonic:'Distance'};
+// other words a learner might type for a part
+const SEARCH_WORDS = { battery:'cell 6v supply', batteryAA:'battery 1.5v', batteryAAA:'battery 1.5v', battery9v:'battery 9v', battery2032:'battery button cell cr2032 3v',
+  batteryLiPo:'battery rechargeable 3.7v', switch:'slide on off', button:'pushbutton press', ldr:'light sensor photoresistor', thermistor:'temperature heat sensor ntc ptc',
+  potentiometer:'pot knob dial variable resistor', ultrasonic:'ultrasonic hc-sr04 range sensor', led:'light lamp bulb diode', rgbled:'colour light lamp', buzzer:'sound speaker alarm beep',
+  dcmotor:'fan', servo:'arm sg90 angle', mcu:'arduino uno chip code board', resistor:'ohm', capacitor:'charge farad', transistor:'npn amplifier switch',
+  voltmeter:'multimeter volts measure', ammeter:'multimeter amps current measure' };
 const byCategory = {};
 Object.keys(COMPONENT_DEFS).forEach(type=>{
   const cat = COMPONENT_DEFS[type].category || 'passive';
@@ -1789,18 +1827,20 @@ CATEGORY_ORDER.forEach(cat=>{
   row.appendChild(label);
   const strip = el2('div', {class:'comp-cat-strip'});
   if (cat==='placement'){
-    // the breadboard isn't a draggable part like everything else here —
-    // it's a single optional fixture, sized and toggled on/off rather than
-    // placed. Three fixed sizes (not one that stretches to the window)
-    // matching real mini/half+/full breadboards; picking a size that's
-    // already showing turns it off, picking a different one swaps to it.
+    // one breadboard at a time: pick a size to place it, another size to
+    // change the one on the board, the same size to select it
     const sizes = [{key:'small', label:'Small'}, {key:'medium', label:'Medium'}, {key:'large', label:'Large'}];
     sizes.forEach(s=>{
-      const boardBtn = el2('button', {class:'comp-btn', id:'btn-breadboard-'+s.key, title:'Show/hide a '+s.key+' breadboard'});
+      const boardBtn = el2('button', {class:'comp-btn', id:'btn-breadboard-'+s.key, title:'Click, then click the board to place a '+s.key+' breadboard'});
       boardBtn.appendChild(breadboardIconSvg(BOARD_SIZE_COLS[s.key]));
       boardBtn.appendChild(Object.assign(document.createElement('span'), {textContent:s.label}));
-      if (breadboardPresent && breadboardSize===s.key) boardBtn.classList.add('active');
-      boardBtn.addEventListener('click', ()=>setBreadboardSize(s.key));
+      boardBtn.dataset.words = 'breadboard board '+s.key;
+      boardBtn.addEventListener('click', ()=>{
+        if (!breadboardPresent){ startPlacing('breadboard:'+s.key, boardBtn); return; }
+        startPlacing(null);
+        if (breadboardSize!==s.key) setBreadboard(s.key);
+        selectComponent('__breadboard__');
+      });
       strip.appendChild(boardBtn);
     });
   }
@@ -1809,17 +1849,32 @@ CATEGORY_ORDER.forEach(cat=>{
     const btn = el2('button', {class:'comp-btn'+(type==='mcu'?' wide':''), title:'Click, then click the board to place a '+def.label});
     btn.appendChild(partIconSvg(type));
     btn.appendChild(Object.assign(document.createElement('span'), {textContent:TRAY_LABELS[type]||def.label}));
-    btn.addEventListener('click', ()=>{
-      document.querySelectorAll('.comp-btn').forEach(b=>b.classList.remove('active'));
-      if (placingType===type){ placingType=null; placingPreviewPos=null; scheduleRender(); return; }
-      btn.classList.add('active');
-      placingType = type;
-      scheduleRender();
-    });
+    btn.dataset.words = [def.label, TRAY_LABELS[type], CATEGORY_LABELS[cat], SEARCH_WORDS[type]].join(' ').toLowerCase();
+    btn.addEventListener('click', ()=>startPlacing(type, btn));
     strip.appendChild(btn);
   });
   row.appendChild(strip);
   compScroll.appendChild(row);
+});
+/* Pick up a part to place (or put it back: same part again, or null). */
+function startPlacing(type, btn){
+  document.querySelectorAll('.comp-btn').forEach(b=>b.classList.remove('active'));
+  if (placingType===type) type = null;
+  placingType = type; placingPreviewPos = null;
+  if (type){ btn.classList.add('active'); cancelWiring(); selected = null; selectedWireId = null; renderPropPanel(); }
+  else updateBreadboardButtonStates();
+  scheduleRender();
+}
+document.getElementById('partSearch').addEventListener('input', (e)=>{
+  const q = e.target.value.trim().toLowerCase();
+  let found = 0;
+  compScroll.querySelectorAll('.comp-cat-row').forEach(row=>{
+    let n = 0;
+    row.querySelectorAll('.comp-btn').forEach(b=>{ const ok = q.split(/\s+/).every(w=>b.dataset.words.includes(w)); b.hidden = !ok; if (ok) n++; });
+    row.hidden = !n; found += n;
+  });
+  const none = document.getElementById('partNone');
+  none.hidden = !!found; none.textContent = found ? '' : `No part matches \u201c${e.target.value.trim()}\u201d.`;
 });
 function el2(tag, attrs){ const e=document.createElement(tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
 
@@ -1830,33 +1885,58 @@ document.getElementById('canvasWrap').addEventListener('click', (e)=>{
     // clicked bare board space mid-wire (pins/holes stop propagation before
     // this fires) — drop a bend point here instead of placing a component
     if (e.target.classList && (e.target.classList.contains('pin-dot') || e.target.classList.contains('bb-hole'))) return;
-    const origin = wiringWaypoints.length ? wiringWaypoints[wiringWaypoints.length-1] : {x:wiringFrom.x, y:wiringFrom.y};
-    let pt = clientToSvgPos(e);
-    if (e.ctrlKey){
-      const dx = Math.abs(pt.x-origin.x), dy = Math.abs(pt.y-origin.y);
-      pt = dx>dy ? {x:pt.x, y:origin.y} : {x:origin.x, y:pt.y};
-    }
-    pt = { x:Math.round(pt.x/(GRID/2))*(GRID/2), y:Math.round(pt.y/(GRID/2))*(GRID/2) };
-    wiringWaypoints.push(pt);
+    const aim = wireAim(clientToSvgPos(e), e.ctrlKey), half = GRID/2;
+    // bends sit on the half grid, but a side that snapped straight stays exact
+    wiringWaypoints.push({
+      x: aim.upright ? aim.x : BOARD_X+Math.round((aim.x-BOARD_X)/half)*half,
+      y: aim.level ? aim.y : BOARD_Y+Math.round((aim.y-BOARD_Y)/half)*half,
+    });
     scheduleRender();
     return;
   }
   if (!placingType) return;
-  const pos = clientToSvgPos(e);
-  addComponent(placingType, pos.x, pos.y);
-  placingType = null;
-  placingPreviewPos = null;
-  document.querySelectorAll('.comp-btn').forEach(b=>b.classList.remove('active'));
+  const type = placingType, def = placingDef(), spot = placingSpot(clientToSvgPos(e));
+  startPlacing(null);
+  if (def.board){ setBreadboard(def.board, spot.x, spot.y); selectComponent('__breadboard__'); }
+  else addComponent(type, spot.x, spot.y);
 });
 /* Touch panning. The board turns off the browser's own touch scrolling
    (touch-action:none) so dragging a part doesn't scroll the page out from
    under the finger; a one-finger drag on empty board scrolls it instead,
    and two fingers pinch-zoom. The click a pan ends with is swallowed so it
-   doesn't place a part or drop a wire bend. */
+   doesn't place a part or drop a wire bend. A mouse pans the same way, by
+   dragging empty board or with the middle button. */
+function startMousePan(e){
+  const wrap = document.getElementById('canvasWrap'), x = e.clientX, y = e.clientY, sl = wrap.scrollLeft, st = wrap.scrollTop;
+  let moved = false;
+  function onMove(ev){
+    if (!moved && Math.hypot(ev.clientX-x, ev.clientY-y) < 5) return;
+    moved = true; wrap.classList.add('panning');
+    wrap.scrollLeft = sl-(ev.clientX-x); wrap.scrollTop = st-(ev.clientY-y);
+  }
+  function onUp(){
+    window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
+    wrap.classList.remove('panning');
+    if (moved) suppressClickUntil = performance.now()+200;
+  }
+  window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
+}
+svg.addEventListener('click', (e)=>{
+  if (e.target.classList.contains('board-bg') && !wiringFrom && !placingType){ e.stopPropagation(); selectComponent('__breadboard__'); }
+});
 const touchPts = new Map();
 let touchPan = null, suppressClickUntil = 0;
 document.getElementById('circuit-svg').addEventListener('pointerdown', (e)=>{
-  if (e.pointerType!=='touch') return;
+  const onBoard = e.target.closest('.bb') && breadboardPresent && !placingType && !wiringFrom;
+  if (e.pointerType!=='touch'){
+    if (e.button===1) e.preventDefault();
+    if (e.button===0 && onBoard && !e.target._hole){ selectComponent('__breadboard__'); startBoardDrag(e); return; }
+    if (e.button===1 || (e.button===0 && e.target.id==='circuit-svg')) startMousePan(e);
+    return;
+  }
+  // a finger on the breadboard scrolls, as on empty board; once the board is
+  // selected (tap it) a finger drags it
+  if (onBoard && !e.target._hole && selected==='__breadboard__' && !touchPts.size){ startBoardDrag(e); return; }
   touchPts.set(e.pointerId, {x:e.clientX, y:e.clientY});
   const onPart = e.target.closest('.comp-group') && !e.target.classList.contains('pin-dot');
   const wrap = document.getElementById('canvasWrap');
@@ -1876,7 +1956,7 @@ window.addEventListener('pointermove', (e)=>{
   if (touchPan.pinch){
     if (touchPts.size<2) return;
     const [a,b] = [...touchPts.values()];
-    setZoom(touchPan.z0 * Math.hypot(a.x-b.x,a.y-b.y) / Math.max(1,touchPan.d0));
+    setZoom(touchPan.z0 * Math.hypot(a.x-b.x,a.y-b.y) / Math.max(1,touchPan.d0), {clientX:(a.x+b.x)/2, clientY:(a.y+b.y)/2});
     return;
   }
   if (e.pointerId!==touchPan.id) return;
@@ -1903,21 +1983,21 @@ document.getElementById('canvasWrap').addEventListener('pointermove', (e)=>{
     return;
   }
   if (placingType){
-    const pos = clientToSvgPos(e);
-    placingPreviewPos = {
-      x: Math.round((pos.x-BOARD_X)/GRID)*GRID+BOARD_X,
-      y: Math.round((pos.y-BOARD_Y)/GRID)*GRID+BOARD_Y,
-    };
+    placingPreviewPos = placingSpot(clientToSvgPos(e));
     scheduleRender();
   }
 });
+// the wheel zooms at the mouse; a sideways or shift-wheel scrolls
 document.getElementById('canvasWrap').addEventListener('wheel', (e)=>{
-  if (!e.ctrlKey) return;
+  if (!e.ctrlKey && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) return;
   e.preventDefault();
-  setZoom(zoomLevel + (e.deltaY<0 ? 0.1 : -0.1));
+  const step = e.deltaMode===1 ? e.deltaY*33 : e.deltaY;
+  setZoom(zoomLevel * Math.exp(-Math.max(-120, Math.min(120, step))*0.0015), e);
 }, {passive:false});
-document.getElementById('zoomIn').addEventListener('click', ()=>setZoom(zoomLevel+0.1));
-document.getElementById('zoomOut').addEventListener('click', ()=>setZoom(zoomLevel-0.1));
+document.getElementById('zoomIn').addEventListener('click', ()=>setZoom(zoomLevel*1.2));
+document.getElementById('zoomOut').addEventListener('click', ()=>setZoom(zoomLevel/1.2));
+// the settings box follows the part it belongs to
+document.getElementById('canvasWrap').addEventListener('scroll', ()=>{ updateInspector(); renderHover(); });
 document.getElementById('zoomReset').addEventListener('click', ()=>{ if (contentBounds(true)) fitToContent(); else setZoom(1); });
 document.getElementById('emptyTutorial').addEventListener('click', ()=>openTutorials());
 document.getElementById('emptyExample').addEventListener('click', ()=>loadCircuitData(EXAMPLE_CIRCUITS.ledBlink, {builtIn:true}));
@@ -1926,12 +2006,12 @@ document.getElementById('emptyExample').addEventListener('click', ()=>loadCircui
    PROPERTY PANEL
 ═══════════════════════════════════════════════════════════════ */
 function renderPropPanel(){
-  updatePanel();
   const panel = document.getElementById('propPanel');
+  scheduleRender();
   if (selected==='__breadboard__'){
     panel.innerHTML = `
-      <div class="prop-name" style="font-weight:800;color:var(--text);font-size:15px;margin-bottom:10px;">Breadboard <span style="opacity:.6;font-weight:600;text-transform:capitalize;">(${breadboardSize})</span></div>
-      <p class="empty-hint">A breadboard is optional — you can wire parts directly to each other's pins instead. Holes in the same row (or the same power rail) are already connected to each other; hover a hole to see which ones. Pick another size in the parts list to swap it.</p>
+      <div class="prop-name">Breadboard <span class="prop-sub">${breadboardSize}</span></div>
+      <p class="empty-hint">${MOBILE_LAYOUT_QUERY.matches ? 'Tap a hole to start a wire.' : 'Point at a hole to see which holes are joined to it.'} Drag the board to move it with everything plugged in.</p>
       <button class="del-btn" id="btnRemoveBoard">Remove breadboard</button>`;
     document.getElementById('btnRemoveBoard').addEventListener('click', ()=>{ toggleBreadboard(); selected=null; renderPropPanel(); });
     return;
@@ -1939,25 +2019,23 @@ function renderPropPanel(){
   if (selectedWireId){
     const w = wires.find(x=>x.id===selectedWireId);
     if (!w){ panel.innerHTML = ''; return; }
-    const bendCount = (w.waypoints||[]).length;
     panel.innerHTML = `
-      <div class="prop-name" style="font-weight:800;color:var(--text);font-size:15px;margin-bottom:10px;">Wire</div>
+      <div class="prop-name">Wire</div>
       <div class="prop-row"><div id="lbl-wireColorInput" class="prop-lbl"><span>Colour</span></div>
         <input aria-labelledby="lbl-wireColorInput" type="color" id="wireColorInput" value="${w.color||'#fbbf24'}" style="width:100%;height:30px;border-radius:6px;border:1px solid var(--border);background:none;cursor:pointer;"></div>
-      <p class="empty-hint">${bendCount ? bendCount+' routing point'+(bendCount>1?'s':'')+' along this wire.' : 'Tip: while drawing a wire, click empty board space to bend it around other parts — hold Ctrl to snap that bend perfectly horizontal or vertical.'} Press 1–9 to set its colour without opening the picker.</p>
       <button class="del-btn" id="btnDelWire">Delete wire</button>`;
     document.getElementById('wireColorInput').addEventListener('input', (e)=>{ w.color = e.target.value; scheduleRender(); });
     document.getElementById('btnDelWire').addEventListener('click', ()=>{ removeWire(w.id); selectedWireId=null; renderPropPanel(); });
     return;
   }
-  if (!selected){ panel.innerHTML = '<p class="empty-hint">Click a component on the board to see and edit its properties here.</p>'; return; }
+  if (!selected){ panel.innerHTML = ''; return; }
   const c = components.find(x=>x.id===selected);
   if (!c){ panel.innerHTML = ''; return; }
   const def = COMPONENT_DEFS[c.type];
-  let html = `<div class="prop-name" style="font-weight:800;color:var(--text);font-size:15px;margin-bottom:10px;">${def.label}</div>`;
-  html += `<div class="btn-row" style="margin-bottom:12px;">
+  let html = `<div class="prop-name">${def.label}</div>`;
+  html += `<div class="btn-row" style="margin:0 0 10px;">
       <button class="mini-btn" id="btnRotateSel" style="flex:1;" title="Keyboard shortcut: R">⟳ Rotate</button>
-      <button class="mini-btn" id="btnMirrorSel" style="flex:1;${c.mirrored?'background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);':''}" title="Keyboard shortcut: M">⇋ Mirror</button>
+      <button class="mini-btn" id="btnMirrorSel" style="flex:1;${c.mirrored?'background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);':''}" title="Keyboard shortcut: M">⇋ Flip</button>
     </div>`;
   (def.props||[]).forEach(p=>{
     const val = c.props[p.key];
@@ -1975,7 +2053,8 @@ function renderPropPanel(){
     html += `<button class="mini-btn${c.props.closed?' active':''}" id="btnToggleSwitch" style="width:100%;height:32px;margin-bottom:10px;" aria-pressed="${!!c.props.closed}">${c.props.closed?'Switch is ON (closed) — turn it off':'Switch is OFF (open) — turn it on'}</button>`;
   }
   if (c.type==='mcu'){
-    html += `<p class="empty-hint">Digital/analog pins act as OUTPUT or INPUT according to your code's <code>pinMode()</code> calls. Wire 5V/GND to power your breadboard components.</p>`;
+    html += `<p class="empty-hint">Digital/analog pins act as OUTPUT or INPUT according to your code's <code>pinMode()</code> calls. Wire 5V/GND to power your parts.</p>
+      <button class="mini-btn" id="btnOpenCode" style="width:100%;height:30px;">Open the code</button>`;
   }
   if (def.isMeter){
     html += `<p class="empty-hint">${def.isMeter==='voltage' ? 'Wire in parallel across two points to read voltage — it does not affect the circuit.' : 'Wire in series (break the circuit and insert it) to read current.'}</p>`;
@@ -1992,6 +2071,8 @@ function renderPropPanel(){
       scheduleRender();
     });
   });
+  const oc = document.getElementById('btnOpenCode');
+  if (oc) oc.addEventListener('click', ()=>setPanelOpen(true));
   document.getElementById('btnDelSel').addEventListener('click', ()=>removeComponent(c.id));
   const tog = document.getElementById('btnToggleSwitch');
   if (tog) tog.addEventListener('click', ()=>{ c.props.closed = !c.props.closed; scheduleRender(); renderPropPanel(); });
@@ -2024,13 +2105,16 @@ function buildUnionFind(){
     const k1 = endpointKey(w.from), k2 = endpointKey(w.to);
     uf.union(k1, k2);
   }
-  // ensure a component pin sitting exactly on a breadboard hole (no explicit wire) still connects
+  // a leg sitting in a breadboard hole is joined to it, and legs of two parts
+  // that touch end to end are joined to each other, with no wire needed
+  const legs = new Map();
   for (const c of components){
     const def = COMPONENT_DEFS[c.type];
     for (const pin of def.pins){
-      const pos = pinWorldPos(c, pin.id);
-      const hole = boardHoles.find(h=>Math.abs(h.x-pos.x)<3 && Math.abs(h.y-pos.y)<3);
-      if (hole) uf.union(pinKey(c.id,pin.id), holeKey(hole));
+      const pos = pinWorldPos(c, pin.id), k = pinKey(c.id, pin.id), spot = Math.round(pos.x)+','+Math.round(pos.y);
+      const hole = holeIndex.get(spot);
+      if (hole) uf.union(k, holeKey(hole));
+      if (legs.has(spot)) uf.union(k, legs.get(spot)); else legs.set(spot, k);
     }
   }
   return uf;
@@ -2423,7 +2507,7 @@ function simTick(){
   for (const [b, i] of (result.vsrcCurrents||new Map())){
     const amps = Math.abs(i);
     if (b.comp && amps > (b.comp.type==='battery2032' ? 0.15 : 1.5)){
-      warnings.push(`<b>Short circuit!</b> ${Math.abs(amps).toFixed(1)} A is flowing out of the ${COMPONENT_DEFS[b.comp.type].label.toLowerCase()}, almost nothing in its way. A real battery would get hot and go flat fast. Check for a wire or closed switch joining + straight to −.`);
+      warnings.push(`<b>Short circuit!</b> ${Math.abs(amps).toFixed(1)} A is flowing out of the ${COMPONENT_DEFS[b.comp.type].label.replace('9V','9 V').replace(/Battery|Cell|Coin/g, w=>w.toLowerCase())}, almost nothing in its way. A real battery would get hot and go flat fast. Check for a wire or closed switch joining + straight to −.`);
     } else if (!b.comp && b.mcuPin && amps > 0.04){
       warnings.push(`<b>Pin ${b.mcuPin} is overloaded:</b> ${Math.round(amps*1000)} mA. A real microcontroller pin can give 40 mA at most and would be damaged. Add a resistor (220 Ω or more) in series.`);
     } else if (!b.comp && !b.mcuPin && amps > 0.5){
@@ -3085,7 +3169,8 @@ document.getElementById('btn-code-run').addEventListener('click', ()=>{
    SAVE / LOAD / CLEAR
 ═══════════════════════════════════════════════════════════════ */
 document.getElementById('btn-save').addEventListener('click', ()=>{
-  const data = { components: components.map(c=>({id:c.id,type:c.type,x:c.x,y:c.y,props:c.props})), wires,
+  const data = { components: components.map(c=>({id:c.id,type:c.type,x:c.x,y:c.y,rotation:c.rotation,mirrored:c.mirrored,props:c.props})), wires,
+    breadboard: breadboardPresent ? {size:breadboardSize, x:bbX, y:bbY} : null,
     code: document.getElementById('code-editor').value, codeMode, blockProgram };
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'circuit.json'; a.click();
@@ -3180,11 +3265,11 @@ const TUTORIALS = [
     id:'addingLight', icon:'💡', title:'Adding a Light',
     desc:'Build your very first circuit — a battery, switch, resistor and LED — with no code at all.',
     steps:[
-      { title:'Place a battery', body:`Click <b>Battery</b> in the parts list, then click anywhere on the breadboard to drop it. Click the battery afterwards and set its voltage to <b>6V</b> in the panel on the right.` },
+      { title:'Place a battery', body:`Click <b>Battery</b> in the parts list, then click anywhere on the board to drop it. A small box opens with its settings: check that the voltage is <b>6 V</b>.` },
       { title:'Add a switch', body:`Click <b>Switch</b> in the parts list, then click just to the right of the battery to place it. This will let you turn the circuit on and off.` },
       { title:'Add a resistor', body:`Click <b>Resistor</b>, then place it after the switch. An LED can only take a small amount of current — without a resistor in the way, too much would flow and burn it out instantly. Leave it at the default <b>220Ω</b>.` },
-      { title:'Add an LED', body:`Click <b>LED</b>, then place it after the resistor. An LED has two legs: <b>A</b> (anode, the leg current flows in) and <b>K</b> (cathode, the leg it flows out of) — current only flows one way through an LED.` },
-      { title:'Wire it all up', body:`Click one pin, then click another to draw a wire between them:
+      { title:'Add an LED', body:`Click <b>LED</b>, then place it after the resistor. An LED has two legs. The bent one is <b>A</b> (the anode, +), where the current flows in. The straight one is <b>K</b> (the cathode, −), where it flows out. Current only flows one way through an LED. Point at a leg to see its name.` },
+      { title:'Wire it all up', body:`Click the end of one leg, then the end of another, to draw a wire between them:
         <ul>
           <li>Battery <b>+</b> → Switch (either leg)</li>
           <li>Switch (other leg) → Resistor <b>a</b></li>
@@ -3240,7 +3325,7 @@ const TUTORIALS = [
       { title:'Place a microcontroller', body:`Click <b>Microcontroller</b> in the parts list and drop it on the board. This is your programmable board — it has digital pins <b>D0–D13</b>, analog pins <b>A0–A5</b>, and <b>5V</b>/<b>GND</b> power pins.` },
       { title:'Add a resistor and LED', body:`Place a <b>Resistor</b> (220Ω) and an <b>LED</b> near the microcontroller.` },
       { title:'Wire it up', body:`Wire: Microcontroller <b>D13</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → Microcontroller <b>GND</b>.` },
-      { title:'Look at the code', body:`The code box on the right already has a blink sketch:<pre>void setup() {
+      { title:'Look at the code', body:`The code panel already has a blink sketch. If it isn't open, press <b>Code</b> at the top:<pre>void setup() {
   pinMode(13, OUTPUT);
 }
 
@@ -3592,7 +3677,7 @@ function contentBounds(includeBoard){
     [w.from, w.to].forEach(end=>{ if (end.kind==='hole') add(end.x, end.y); });
     (w.waypoints||[]).forEach(p=>add(p.x,p.y));
   }
-  if (includeBoard && breadboardPresent){ add(BOARD_X-30, BOARD_Y-80); add(BOARD_X+BOARD_COLS*GRID+30, boardBottomY+40); }
+  if (includeBoard && breadboardPresent){ const b = boardRect(); add(b.x0, b.y0); add(b.x1, b.y1); }
   return isFinite(x0) ? {x0,y0,x1,y1} : null;
 }
 /* Zoom and scroll so the whole circuit is in view — loaded circuits used to
@@ -3604,8 +3689,8 @@ function fitToContent(){
   const pad = 30, bw = b.x1-b.x0, bh = b.y1-b.y0;
   const z = Math.min(1.6, (wrap.clientWidth-2*pad)/bw, (wrap.clientHeight-2*pad)/bh);
   setZoom(z);
-  wrap.scrollLeft = Math.max(0, b.x0*zoomLevel - Math.max(pad, (wrap.clientWidth-bw*zoomLevel)/2));
-  wrap.scrollTop = Math.max(0, b.y0*zoomLevel - Math.max(pad, (wrap.clientHeight-bh*zoomLevel)/2));
+  wrap.scrollLeft = (b.x0+VIEW_PAD)*zoomLevel - (wrap.clientWidth-bw*zoomLevel)/2;
+  wrap.scrollTop = (b.y0+VIEW_PAD)*zoomLevel - (wrap.clientHeight-bh*zoomLevel)/2;
 }
 
 /* The built-in circuits are stored as pin-to-pin wires with no bends.
@@ -3681,6 +3766,23 @@ function contentBoundsOf(c, def){
   return {x0:cx-hw, y0:cy-hh, x1:cx+hw, y1:cy+hh};
 }
 
+/* Files saved before 2026-12-17 don't say where the breadboard was, and its
+   holes were spaced differently. If wires end in holes, put the smallest board
+   that fits back, and move those ends to the same holes on it. */
+function loadBreadboard(data){
+  const ends = wires.flatMap(w=>[w.from, w.to]).filter(end=>end.kind==='hole');
+  let b = data.breadboard;
+  if (b===undefined && ends.length){
+    const col = end=>Math.round((end.x-BOARD_X)/GRID), last = Math.max(...ends.map(col));
+    b = { size:last<20 ? 'small' : last<30 ? 'medium' : 'large', x:BOARD_X, y:BOARD_Y };
+    ends.forEach(end=>{
+      const rail = { 'rail-top-neg':BB_ROWS.railTopNeg, 'rail-top-pos':BB_ROWS.railTopPos, 'rail-bot-neg':BB_ROWS.railBotNeg, 'rail-bot-pos':BB_ROWS.railBotPos }[end.bus];
+      const row = rail!==undefined ? rail : /-bot$/.test(end.bus) ? BB_ROWS.bot+Math.round((end.y-BOARD_Y)/GRID-6.4) : Math.round((end.y-BOARD_Y)/GRID);
+      end.x = BOARD_X+col(end)*GRID; end.y = BOARD_Y+row*GRID;
+    });
+  }
+  if (b && BOARD_SIZE_COLS[b.size]) setBreadboard(b.size, snapX(b.x), snapY(b.y)); else setBreadboard(null);
+}
 function loadCircuitData(data, opts){
   // work on a copy: the built-in examples and tutorial solutions must stay
   // as written, however the student then changes the loaded circuit
@@ -3691,7 +3793,8 @@ function loadCircuitData(data, opts){
   components.forEach(c=>{ const n=parseInt(c.id.slice(1)); if(n>maxId) maxId=n; });
   nextId = maxId+1;
   wires = data.wires||[];
-  wires.forEach((w,i)=>{ if (!w.color) w.color = DEFAULT_WIRE_PALETTE[i % DEFAULT_WIRE_PALETTE.length]; });
+  wires.forEach((w,i)=>{ if (!w.color) w.color = autoWireColor([w.from, w.to], i); });
+  loadBreadboard(data);
   if (opts && opts.builtIn){
     const b = contentBounds(false);
     if (b){
@@ -3709,8 +3812,10 @@ function loadCircuitData(data, opts){
   setCodeMode(data.codeMode==='blocks' ? 'blocks' : 'text');
   document.getElementById('serial-out').textContent = '';
   document.getElementById('codeErr').textContent = '';
-  selected = null;
+  selected = null; selectedWireId = null; cancelWiring(); startPlacing(null);
   renderPropPanel();
+  // a circuit with a microcontroller comes with code, so show it
+  if (!MOBILE_LAYOUT_QUERY.matches) setPanelOpen(components.some(c=>c.type==='mcu'));
   fitToContent();
 }
 
@@ -3725,10 +3830,10 @@ document.getElementById('file-load').addEventListener('change', (e)=>{
   reader.readAsText(file);
 });
 document.getElementById('btn-clear').addEventListener('click', ()=>{
-  if (!components.length && !wires.length) return;
+  if (!components.length && !wires.length && !breadboardPresent) return;
   if (!confirm('Clear the whole board?')) return;
   if (running) document.getElementById('btn-run').click();
-  components = []; wires = []; selected = null; selectedWireId = null; cancelWiring();
+  components = []; wires = []; selected = null; selectedWireId = null; cancelWiring(); setBreadboard(null);
   scheduleRender(); renderPropPanel();
 });
 
@@ -3738,6 +3843,7 @@ document.getElementById('btn-clear').addEventListener('click', ()=>{
 renderAll();
 // start a little zoomed in on bigger screens, so parts are a comfortable size to work with
 setZoom(window.matchMedia('(max-width:820px)').matches ? 1 : 1.25);
+document.getElementById('canvasWrap').scrollTo((VIEW_PAD-20)*zoomLevel, (VIEW_PAD-20)*zoomLevel);
 // ?tutorial=<id> opens that tutorial (linked from the Computer Codex lessons)
 {
   const t = TUTORIALS.find(x => x.id === new URLSearchParams(location.search).get('tutorial'));
