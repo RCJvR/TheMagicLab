@@ -88,15 +88,22 @@
 
     .main{flex:1;display:flex;overflow:hidden;min-height:0;}
     .board-area{flex:1;position:relative;display:flex;min-width:0;min-height:0;}
-    .zoom-controls{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:2px;
+    /* undo, zoom, clock and tip, in a row along the bottom of the board */
+    .board-bar{position:absolute;bottom:14px;left:14px;right:14px;display:flex;align-items:flex-end;gap:8px;pointer-events:none;}
+    .board-bar button{pointer-events:auto;}
+    .sim-clock{height:40px;padding:0 13px;display:flex;align-items:center;flex-shrink:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+               font-family:'JetBrains Mono',monospace;font-size:0.86rem;font-weight:700;color:var(--text);}
+    .sim-clock[hidden]{display:none;}
+    .zoom-controls{flex-shrink:0;display:flex;align-items:center;gap:2px;
                    background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:4px;}
     .zoom-btn{min-width:30px;height:30px;padding:0 6px;border-radius:7px;border:none;background:none;color:var(--text);
               font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;}
     #zoomReset{font-size:0.76rem;padding:0 9px;}
-    .zoom-btn:hover{background:var(--surface);}
+    .zoom-btn:disabled{opacity:0.35;cursor:default;}
+    .zoom-btn:not(:disabled):hover{background:var(--surface);}
     .zoom-pct{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text2);width:40px;text-align:center;}
     /* one line saying what the next click does; empty when there is nothing to say */
-    .board-tip{position:absolute;bottom:16px;left:196px;width:max-content;max-width:min(560px,calc(100% - 212px));
+    .board-tip{width:max-content;max-width:560px;min-width:0;
                background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;
                font-size:0.8rem;line-height:1.5;color:var(--text);text-align:center;pointer-events:none;}
     .board-tip:empty{display:none;}
@@ -116,7 +123,16 @@
     .insp-close{position:absolute;top:6px;right:6px;width:30px;height:30px;border:none;border-radius:7px;background:none;color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit;}
     .insp-close:hover{background:var(--surface);color:var(--text);}
     .inspector select,.inspector .mini-btn{height:32px;}
+    .inspector .btn-row .mini-btn{padding:0 4px;white-space:nowrap;}
     .prop-name{font-weight:800;color:var(--text);font-size:0.95rem;margin-bottom:10px;}
+    .ohm-row{display:flex;gap:6px;}
+    .ohm-row .ohm-num{flex:1;min-width:0;height:34px;font-size:0.9rem;font-weight:700;}
+    .ohm-row .ohm-unit{width:66px;height:34px;flex-shrink:0;}
+    .ohm-quick{display:flex;gap:4px;margin-top:6px;}
+    .inspector .ohm-quick .mini-btn{flex:1 1 auto;height:28px;padding:0 4px;white-space:nowrap;}
+    .ohm-err{font-size:0.74rem;color:var(--red);line-height:1.5;margin-top:4px;}
+    .ohm-err:empty{display:none;}
+    .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:2px;}
     .prop-sub{color:var(--text2);font-weight:600;text-transform:capitalize;}
     .right-panel{width:320px;padding-bottom:76px;flex-shrink:0;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--line-hard) transparent;
                  border-left:1px solid var(--border);background:var(--bg2);overflow-y:auto;}
@@ -250,7 +266,10 @@
       .comp-btn{width:74px;}
       .inspector{top:8px;right:8px;width:216px;padding:10px 12px 12px;}
       .inspector.low{bottom:62px;}
-      .board-tip{bottom:64px;left:14px;max-width:calc(100% - 28px);}
+      /* the contact button has the bottom right corner */
+      .board-bar{flex-wrap:wrap-reverse;right:126px;gap:6px;}
+      .zoom-pct{display:none;}
+      .board-tip{width:calc(100vw - 28px);max-width:none;flex-shrink:0;}
       .board-empty > div{padding:18px 20px;}
       .hdr-sep{display:none;}
       .hdr-right .examples-sel{width:118px;}
@@ -325,6 +344,8 @@
     .pin-tip{position:absolute;z-index:5;transform:translate(-50%,-100%);background:#2b3440;color:#fff;border-radius:6px;padding:5px 9px;
              font-size:0.76rem;font-weight:700;white-space:nowrap;pointer-events:none;}
     .pin-tip[hidden]{display:none;}
+    .swatch{height:32px;border-radius:7px;border:1px solid rgba(128,134,142,0.6);cursor:pointer;padding:0;}
+    .swatch[aria-pressed="true"]{outline:3px solid #2b7fd0;outline-offset:1px;}
 
     .sim-warnings{position:absolute;top:14px;left:14px;z-index:5;display:flex;flex-direction:column;gap:6px;
                   width:max-content;max-width:min(400px,calc(100% - 28px));pointer-events:none;}
@@ -399,12 +420,19 @@
         </div>
       </div>
     </div>
-    <div class="board-tip" id="boardTip" role="status"></div>
-    <div class="zoom-controls">
-      <button class="zoom-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
-      <span class="zoom-pct" id="zoomPct">100%</span>
-      <button class="zoom-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
-      <button class="zoom-btn" id="zoomReset" title="Fit the circuit on the screen">Fit</button>
+    <div class="board-bar">
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+        <button class="zoom-btn" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      </div>
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+        <span class="zoom-pct" id="zoomPct">100%</span>
+        <button class="zoom-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+        <button class="zoom-btn" id="zoomReset" title="Fit the circuit on the screen">Fit</button>
+      </div>
+      <div class="sim-clock" id="simClock" role="timer" title="Simulation time" aria-label="Simulation time" hidden></div>
+      <div class="board-tip" id="boardTip" role="status"></div>
     </div>
   </div>
   <div class="right-panel" id="rightPanel" style="display:none;">
@@ -667,6 +695,12 @@ function mixHex(a, b, t){
 function drawLedDome(g, cx, yt, yb, r, off, on, glow, blown, opt){
   opt = opt||{};
   const lit = glow>0.03 && !blown, cy = yt+r, pale = opt.pale;
+  if (blown){
+    // burst behind the dome, so a burnt-out LED is seen from across the room
+    const star = (a, b)=>Array.from({length:24}, (_,i)=>{ const t = i*Math.PI/12, k = i%2 ? b : a; return `${(cx+Math.sin(t)*k).toFixed(1)},${(cy+5-Math.cos(t)*k).toFixed(1)}`; }).join(' ');
+    g.appendChild(el('polygon',{points:star(r+19, r+8), fill:'#d8341f', 'stroke-linejoin':'round'}));
+    g.appendChild(el('polygon',{points:star(r+13, r+5), fill:'#ffc02e', 'stroke-linejoin':'round'}));
+  }
   if (lit){
     g.appendChild(el('circle',{cx, cy:cy+2, r:r+7+glow*13, fill:pale?'#ffffff':on, opacity:pale?0.55+glow*0.45:0.12+glow*0.2}));
     g.appendChild(el('circle',{cx, cy:cy+2, r:r+4+glow*6, fill:pale?'#ffffff':on, opacity:pale?1:0.2+glow*0.25}));
@@ -817,7 +851,7 @@ const COMPONENT_DEFS = {
     label:'Resistor', w:4, h:2, category:'passive',
     pins:[{id:'a', dx:0, dy:1, name:'Resistor leg a'},{id:'b', dx:4, dy:1, name:'Resistor leg b'}],
     defaultProps:{ohms:220},
-    props:[{key:'ohms', label:'Resistance (Ω)', type:'select', options:[100,220,330,470,1000,2200,4700,10000,20000]}],
+    props:[{key:'ohms', label:'Resistance', type:'ohms', quick:[220,330,1000,10000]}],
     render(g,c){
       const G = GRID, x0 = 0.75*G, x1 = 3.25*G, yc = G, hb = 0.42*G, hm = 0.31*G;
       pLead(g, 0, G, x0+2, G); pLead(g, x1-2, G, 4*G, G);
@@ -865,9 +899,9 @@ const COMPONENT_DEFS = {
       const ch = v=>Math.round(255*(tot>0.03 ? 0.12+0.88*v/tot : 0)).toString(16).padStart(2,'0');
       const pale = tot>0.03 && Math.min(gr,gg,gb)/tot > 0.7, mixed = pale ? '#ffffff' : '#'+ch(gr)+ch(gg)+ch(gb);
       [[cx-7.5,0],[cx-2.5,G],[cx+2.5,2*G],[cx+7.5,3*G]].forEach(([x,px])=>pPath(g, `M${x} ${1.5*G} L${x} ${1.85*G} L${px} ${2.35*G} L${px} ${3*G}`));
-      drawLedDome(g, cx, -0.05*G, 1.5*G, 0.66*G, '#eef0f3', mixed, tot, false, {clear:true, pale});
+      drawLedDome(g, cx, -0.05*G, 1.5*G, 0.66*G, '#eef0f3', mixed, tot, c._blown, {clear:true, pale});
       ['R','−','G','B'].forEach((t,i)=>pLeg(g, c, i*G+(i===0?-9:8), 2.95*G, t, 10));
-      partLabel(g, c, cx, -10, 'RGB LED', '');
+      partLabel(g, c, cx, -10, 'RGB LED', c._blown ? 'burnt out' : '');
     },
     isRgbLed:true,
   },
@@ -937,7 +971,7 @@ const COMPONENT_DEFS = {
     pins:[{id:'a', dx:0, dy:2, name:'End a'},{id:'wiper', dx:1, dy:2, name:'Wiper (middle leg)'},{id:'b', dx:2, dy:2, name:'End b'}],
     defaultProps:{maxOhms:10000, wiperPos:50},
     props:[
-      {key:'maxOhms', label:'Max resistance (Ω)', type:'select', options:[1000,5000,10000,20000,100000]},
+      {key:'maxOhms', label:'Max resistance', type:'ohms', quick:[1000,10000,100000]},
       {key:'wiperPos', label:'Knob position (%)', type:'range', min:0, max:100},
     ],
     render(g,c){
@@ -1171,7 +1205,20 @@ const LED_COLORS = {
   blue:{vf:3.0, off:'#3f64a8', on:'#3f8cff'}, white:{vf:3.0, off:'#e8ebef', on:'#ffffff'},
 };
 
-function fmtOhms(v){ return v>=1000 ? (v/1000)+'kΩ' : v+'Ω'; }
+const OHM_UNITS = [['Ω',1],['kΩ',1e3],['MΩ',1e6]], OHMS_MIN = 1, OHMS_MAX = 1e8;
+function ohmUnit(v){ return v>=1e6 ? 1e6 : v>=1e3 ? 1e3 : 1; }
+function ohmNumber(v, unit){ return String(+(v/unit).toPrecision(5)); }
+function fmtOhms(v){ const u = ohmUnit(v); return ohmNumber(v,u)+' '+OHM_UNITS.find(o=>o[1]===u)[0]; }
+/* What was typed in a resistance box: 4.7, 4,7 (decimal comma), or a whole
+   value such as 10k, 4k7 or 1M. Returns ohms, or null if it isn't a number. */
+function parseOhms(str, unit){
+  let t = str.replace(/\s|Ω|ohms?/gi,'').replace(',','.');
+  const inner = t.match(/^(\d+)([kKM])(\d+)$/);
+  if (inner) t = inner[1]+'.'+inner[3]+inner[2];
+  const m = t.match(/^(\d+\.?\d*|\.\d+)([kKM])?$/);
+  if (!m) return null;
+  return +(parseFloat(m[1]) * (m[2]==='M' ? 1e6 : m[2] ? 1e3 : unit)).toPrecision(5);
+}
 function fmtVal(v,unit){
   if (v==null || !isFinite(v)) return '0.00'+unit;
   const av = Math.abs(v);
@@ -1188,11 +1235,14 @@ function text(x,y,str,cls,size){ const t=el('text',{x,y,class:cls}); if(size) t.
    on-screen part matches what a real resistor of that value looks like. */
 const BAND_HEX = ['#1c1c1c','#7c4a2d','#d42020','#f97316','#f2d21b','#16913f','#2450d8','#7c3aed','#8b929a','#ffffff'];
 function resistorBands(ohms){
+  // two digits and a multiplier: the nearest value four bands can show
   let exp = 0, val = ohms;
   while (val >= 100){ val/=10; exp++; }
+  while (val < 10){ val*=10; exp--; }
   val = Math.round(val);
+  if (val===100){ val = 10; exp++; }
   const d1 = Math.floor(val/10), d2 = val%10;
-  return [BAND_HEX[d1]||'#1c1c1c', BAND_HEX[d2]||'#1c1c1c', BAND_HEX[exp]||'#1c1c1c'];
+  return [BAND_HEX[d1]||'#1c1c1c', BAND_HEX[d2]||'#1c1c1c', exp<0 ? '#b8860b' : BAND_HEX[exp]||'#1c1c1c'];
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1344,6 +1394,11 @@ function placingDef(){
   const size = placingType.split('breadboard:')[1];
   return size ? { label:size+' breadboard', board:size, w:BOARD_SIZE_COLS[size]-1, h:BB_BOX.y1+BB_BOX.y0 } : COMPONENT_DEFS[placingType];
 }
+/* A new part, as it comes from the tray or like the one that was copied. */
+function newPart(type, x, y, like){
+  like = like || { props:COMPONENT_DEFS[type].defaultProps };
+  return { type, x:snapX(x), y:snapY(y), rotation:like.rotation, mirrored:like.mirrored, props:JSON.parse(JSON.stringify(like.props)) };
+}
 /* Where a part lands for a click at p: centred on the click, on the grid. */
 function placingSpot(p){
   const d = placingDef();
@@ -1354,11 +1409,13 @@ function placingSpot(p){
 function renderPlacementGhost(){
   if (!placingType || !placingPreviewPos) return;
   const def = placingDef(), {x,y} = placingPreviewPos;
-  const ghost = el('g',{class:'placement-ghost comp-body', transform:`translate(${x},${y})`});
+  const part = def.board ? null : { id:'ghost', ...newPart(placingType, x, y, placingLike) };
+  const ghost = el('g',{class:'placement-ghost comp-body', transform:part ? componentTransform(part, def) : `translate(${x},${y})`});
   if (def.board) ghost.appendChild(rect(BB_BOX.x0*GRID, BB_BOX.y0*GRID, (def.w-2*BB_BOX.x0)*GRID, (BB_BOX.y1-BB_BOX.y0)*GRID, 6, '#d7dadd'));
   else {
-    def.render(ghost, { id:'ghost', x, y, props:JSON.parse(JSON.stringify(def.defaultProps)) });
-    markJoins(def.pins.map(p=>({x:x+p.dx*GRID, y:y+p.dy*GRID})));
+    uprightFor = part;
+    try { def.render(ghost, part); } finally { uprightFor = null; }
+    markJoins(def.pins.map(p=>pinWorldPos(part, p.id)));
   }
   svg.appendChild(ghost);
 }
@@ -1656,9 +1713,8 @@ function scheduleRender(){
 /* ═══════════════════════════════════════════════════════════════
    INTERACTION — placing, dragging, wiring, selecting
 ═══════════════════════════════════════════════════════════════ */
-function addComponent(type, x, y){
-  const def = COMPONENT_DEFS[type];
-  const c = { id:newId(), type, x:snapX(x), y:snapY(y), props: JSON.parse(JSON.stringify(def.defaultProps)) };
+function addComponent(type, x, y, like){
+  const c = { id:newId(), ...newPart(type, x, y, like) };
   components.push(c);
   selectComponent(c.id);
   // a microcontroller does nothing without code, so show where it goes
@@ -1771,9 +1827,22 @@ document.getElementById('circuit-svg').addEventListener('click', (e)=>{
 });
 
 const LED_COLOR_KEYS = ['red','green','yellow','blue','white']; // matches LED_COLORS / the colour <select> order, 1-5 on the number row
-const WIRE_COLOR_KEYS = ['#ef4444','#111827','#eab308','#22c55e','#3b82f6','#f8fafc','#f97316','#a855f7','#9ca3af']; // red,black,yellow,green,blue,white,orange,purple,grey — 1-9
+// 1-9 and 0 on the number row, in this order, colour the selected wire
+const WIRE_COLORS = [['Red','#e0312f'],['Black','#2e3136'],['Yellow','#eab308'],['Green','#22c55e'],['Blue','#3b82f6'],['White','#f8fafc'],['Orange','#f97316'],['Purple','#a855f7'],['Grey','#9ca3af'],['Brown','#8a5a2b']];
 window.addEventListener('keydown', (e)=>{
-  if (document.activeElement.tagName==='INPUT' || document.activeElement.tagName==='TEXTAREA') return;
+  const at = document.activeElement;
+  if (at.tagName==='TEXTAREA' || (at.tagName==='INPUT' && at.type!=='range')) return;
+  if (document.getElementById('tutorialOverlay').style.display!=='none') return;
+  if (e.ctrlKey || e.metaKey){
+    const k = e.key.toLowerCase();
+    if (k==='z'){ e.preventDefault(); if (e.shiftKey) stepForward(); else stepBack(); }
+    else if (k==='y'){ e.preventDefault(); stepForward(); }
+    else if (k==='c'){ if (!String(window.getSelection())) copySelected(); }
+    else if (k==='v'){ if (copied){ e.preventDefault(); pasteCopied(); } }
+    else if (k==='d'){ if (copySelected()){ e.preventDefault(); pasteCopied(); } }
+    return;
+  }
+  if (at.tagName==='INPUT') return;
   if (e.key==='Delete'||e.key==='Backspace'){
     if (selected==='__breadboard__'){ if (breadboardPresent) toggleBreadboard(); }
     else if (selected) removeComponent(selected);
@@ -1785,9 +1854,9 @@ window.addEventListener('keydown', (e)=>{
     startPlacing(null);
     return;
   }
-  if (selectedWireId && e.key>='1' && e.key<='9'){
+  if (selectedWireId && /^\d$/.test(e.key)){
     const w = wires.find(x=>x.id===selectedWireId);
-    const col = WIRE_COLOR_KEYS[+e.key-1];
+    const col = WIRE_COLORS[(+e.key+9)%10][1];
     if (w && col){ w.color = col; scheduleRender(); renderPropPanel(); }
     return;
   }
@@ -1801,6 +1870,88 @@ window.addEventListener('keydown', (e)=>{
     if (col){ c.props.color = col; scheduleRender(); renderPropPanel(); }
   }
 });
+
+/* ─── copy and paste: a copied part (with its settings) is put down the same
+   way as a new one from the parts list ─── */
+let copied = null, lastMouse = null;
+document.getElementById('canvasWrap').addEventListener('pointermove', (e)=>{ if (e.pointerType!=='touch') lastMouse = {clientX:e.clientX, clientY:e.clientY}; });
+document.getElementById('canvasWrap').addEventListener('pointerleave', ()=>{ lastMouse = null; });
+function copySelected(){
+  const c = components.find(x=>x.id===selected);
+  if (!c) return false;
+  copied = { type:c.type, rotation:c.rotation, mirrored:c.mirrored, props:JSON.parse(JSON.stringify(c.props)) };
+  if (c.type==='button') copied.props.pressed = false;
+  return true;
+}
+function pasteCopied(){
+  if (!copied) return;
+  startPlacing(copied.type, null, copied);
+  if (lastMouse) placingPreviewPos = placingSpot(clientToSvgPos(lastMouse));
+}
+
+/* ─── undo and redo. A step is the whole circuit as text, taken when a click,
+   drag or key press has ended and something is different. Pressing a switch or
+   button is using the circuit, not changing it, so that is no step. Loading
+   something also replaces the code, so those steps carry the code too. ─── */
+function circuitData(){
+  return { components:components.map(c=>({id:c.id, type:c.type, x:c.x, y:c.y, rotation:c.rotation, mirrored:c.mirrored, props:c.props})), wires,
+    breadboard: breadboardPresent ? {size:breadboardSize, x:bbX, y:bbY} : null };
+}
+function codeData(){ return { code:document.getElementById('code-editor').value, codeMode, blockProgram }; }
+function takeStep(){
+  const d = circuitData();
+  return { full:JSON.stringify(d), key:JSON.stringify(d, (k,v)=>k==='closed'||k==='pressed' ? undefined : v) };
+}
+let undoSteps = [], redoSteps = [], stepNow = null;
+function checkHistory(codeBefore){
+  if (dragState || !stepNow) return;
+  const step = takeStep(), code = typeof codeBefore==='string' ? codeBefore : null;
+  if (step.key!==stepNow.key || code){
+    undoSteps.push({ step:stepNow, code });
+    if (undoSteps.length>100) undoSteps.shift();
+    redoSteps = [];
+    if (step.key!==stepNow.key) fitNewLeds();
+  }
+  stepNow = step;
+  showHistory();
+}
+function showHistory(){
+  document.getElementById('btn-undo').disabled = !undoSteps.length && !wiringFrom;
+  document.getElementById('btn-redo').disabled = !redoSteps.length;
+}
+function stepBack(){
+  // in the middle of a wire, undo takes back the last bend, then the wire
+  if (wiringFrom){ if (wiringWaypoints.length){ wiringWaypoints.pop(); scheduleRender(); } else cancelWiring(); showHistory(); return; }
+  checkHistory(); goTo(undoSteps, redoSteps);
+}
+function stepForward(){ if (!wiringFrom){ checkHistory(); goTo(redoSteps, undoSteps); } }
+function goTo(from, to){
+  if (dragState || !from.length) return;
+  startPlacing(null);
+  const { step, code } = from.pop();
+  to.push({ step:stepNow, code:code && JSON.stringify(codeData()) });
+  const d = JSON.parse(step.full), before = new Map(components.map(c=>[c.id, c]));
+  if (code && running) document.getElementById('btn-run').click();
+  wires = [];
+  if (d.breadboard) setBreadboard(d.breadboard.size, d.breadboard.x, d.breadboard.y); else setBreadboard(null);
+  // parts that were there already keep what they are doing (a spinning motor,
+  // a charged capacitor, a switch that is on)
+  components = d.components.map(n=>{
+    const c = !code && before.get(n.id);
+    if (!c || c.type!==n.type) return n;
+    ['closed','pressed'].forEach(k=>{ if (k in c.props) n.props[k] = c.props[k]; });
+    return Object.assign(c, { x:n.x, y:n.y, rotation:n.rotation, mirrored:n.mirrored, props:n.props });
+  });
+  wires = d.wires;
+  if (code) applyCode(JSON.parse(code));
+  if (selected!=='__breadboard__' && !components.some(c=>c.id===selected)) selected = null;
+  if (!wires.some(w=>w.id===selectedWireId)) selectedWireId = null;
+  stepNow = takeStep();
+  fitNewLeds(); renderPropPanel(); scheduleRender(); showHistory();
+}
+['pointerup','pointercancel','click','keyup','change'].forEach(t=>window.addEventListener(t, ()=>setTimeout(checkHistory, 0)));
+document.getElementById('btn-undo').addEventListener('click', stepBack);
+document.getElementById('btn-redo').addEventListener('click', stepForward);
 
 /* ─── toolbar: click-to-place (simplest reliable interaction) ─── */
 const compScroll = document.getElementById('compScroll');
@@ -1857,11 +2008,11 @@ CATEGORY_ORDER.forEach(cat=>{
   compScroll.appendChild(row);
 });
 /* Pick up a part to place (or put it back: same part again, or null). */
-function startPlacing(type, btn){
+function startPlacing(type, btn, like){
   document.querySelectorAll('.comp-btn').forEach(b=>b.classList.remove('active'));
-  if (placingType===type) type = null;
-  placingType = type; placingPreviewPos = null;
-  if (type){ btn.classList.add('active'); cancelWiring(); selected = null; selectedWireId = null; renderPropPanel(); }
+  if (placingType===type && !like) type = null;
+  placingType = type; placingLike = like || null; placingPreviewPos = null;
+  if (type){ if (btn) btn.classList.add('active'); cancelWiring(); selected = null; selectedWireId = null; renderPropPanel(); }
   else updateBreadboardButtonStates();
   scheduleRender();
 }
@@ -1879,6 +2030,7 @@ document.getElementById('partSearch').addEventListener('input', (e)=>{
 function el2(tag, attrs){ const e=document.createElement(tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
 
 let placingType = null;
+let placingLike = null; // the copied part that is being placed, if any
 let placingPreviewPos = null;
 document.getElementById('canvasWrap').addEventListener('click', (e)=>{
   if (wiringFrom){
@@ -1895,10 +2047,10 @@ document.getElementById('canvasWrap').addEventListener('click', (e)=>{
     return;
   }
   if (!placingType) return;
-  const type = placingType, def = placingDef(), spot = placingSpot(clientToSvgPos(e));
+  const type = placingType, like = placingLike, def = placingDef(), spot = placingSpot(clientToSvgPos(e));
   startPlacing(null);
   if (def.board){ setBreadboard(def.board, spot.x, spot.y); selectComponent('__breadboard__'); }
-  else addComponent(type, spot.x, spot.y);
+  else addComponent(type, spot.x, spot.y, like);
 });
 /* Touch panning. The board turns off the browser's own touch scrolling
    (touch-action:none) so dragging a part doesn't scroll the page out from
@@ -2005,7 +2157,9 @@ document.getElementById('emptyExample').addEventListener('click', ()=>loadCircui
 /* ═══════════════════════════════════════════════════════════════
    PROPERTY PANEL
 ═══════════════════════════════════════════════════════════════ */
+let ohmTimer = null;
 function renderPropPanel(){
+  clearTimeout(ohmTimer);
   const panel = document.getElementById('propPanel');
   scheduleRender();
   if (selected==='__breadboard__'){
@@ -2021,10 +2175,13 @@ function renderPropPanel(){
     if (!w){ panel.innerHTML = ''; return; }
     panel.innerHTML = `
       <div class="prop-name">Wire</div>
-      <div class="prop-row"><div id="lbl-wireColorInput" class="prop-lbl"><span>Colour</span></div>
-        <input aria-labelledby="lbl-wireColorInput" type="color" id="wireColorInput" value="${w.color||'#fbbf24'}" style="width:100%;height:30px;border-radius:6px;border:1px solid var(--border);background:none;cursor:pointer;"></div>
+      <div class="prop-row"><div class="prop-lbl"><span>Colour</span></div>
+        <div class="swatches" role="group" aria-label="Wire colour" data-ml-no-theme>${WIRE_COLORS.map(([n,h],i)=>`<button data-c="${h}" class="swatch" style="background:${h}" title="${n} (${(i+1)%10})" aria-label="${n}" aria-pressed="${(w.color||'').toLowerCase()===h}"></button>`).join('')}</div></div>
       <button class="del-btn" id="btnDelWire">Delete wire</button>`;
-    document.getElementById('wireColorInput').addEventListener('input', (e)=>{ w.color = e.target.value; scheduleRender(); });
+    panel.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click', ()=>{
+      w.color = b.dataset.c; scheduleRender();
+      panel.querySelectorAll('.swatch').forEach(o=>o.setAttribute('aria-pressed', o===b));
+    }));
     document.getElementById('btnDelWire').addEventListener('click', ()=>{ removeWire(w.id); selectedWireId=null; renderPropPanel(); });
     return;
   }
@@ -2036,6 +2193,7 @@ function renderPropPanel(){
   html += `<div class="btn-row" style="margin:0 0 10px;">
       <button class="mini-btn" id="btnRotateSel" style="flex:1;" title="Keyboard shortcut: R">⟳ Rotate</button>
       <button class="mini-btn" id="btnMirrorSel" style="flex:1;${c.mirrored?'background:color-mix(in srgb, var(--accent2) 18%, transparent);color:var(--accent2);':''}" title="Keyboard shortcut: M">⇋ Flip</button>
+      <button class="mini-btn" id="btnCopySel" style="flex:1;" title="Make another one like this (Ctrl+D)">Copy</button>
     </div>`;
   (def.props||[]).forEach(p=>{
     const val = c.props[p.key];
@@ -2044,6 +2202,13 @@ function renderPropPanel(){
         <select data-key="${p.key}" class="propInput" aria-label="${p.label}">
         ${p.options.map(o=>`<option value="${o}" ${String(o)===String(val)?'selected':''}>${o}</option>`).join('')}
         </select></div>`;
+    } else if (p.type==='ohms'){
+      const u = ohmUnit(val);
+      html += `<div class="prop-row"><div class="prop-lbl"><span>${p.label}</span></div>
+        <div class="ohm-row"><input type="text" inputmode="decimal" autocomplete="off" class="ohm-num" data-key="${p.key}" value="${ohmNumber(val,u)}" aria-label="${p.label}">
+        <select class="ohm-unit" aria-label="Unit">${OHM_UNITS.map(([n,k])=>`<option value="${k}" ${k===u?'selected':''}>${n}</option>`).join('')}</select></div>
+        <div class="ohm-quick">${p.quick.map(q=>`<button class="mini-btn" data-ohms="${q}">${fmtOhms(q)}</button>`).join('')}</div>
+        <p class="ohm-err" role="status"></p></div>`;
     } else if (p.type==='range'){
       html += `<div class="prop-row"><div class="prop-lbl"><span>${p.label}</span><span class="prop-val" id="rv-${p.key}">${Math.round(val)}</span></div>
         <input type="range" min="${p.min}" max="${p.max}" value="${val}" data-key="${p.key}" class="propInput" aria-label="${p.label}"></div>`;
@@ -2071,6 +2236,30 @@ function renderPropPanel(){
       scheduleRender();
     });
   });
+  panel.querySelectorAll('.ohm-row').forEach(row=>{
+    const num = row.querySelector('.ohm-num'), unit = row.querySelector('.ohm-unit');
+    const box = row.parentElement, err = box.querySelector('.ohm-err'), key = num.dataset.key;
+    // keep the unit that was picked, unless the value was typed with its own (10k)
+    const show = u=>{ u = u || +unit.value; num.value = ohmNumber(c.props[key],u); unit.value = u; err.textContent = ''; };
+    const put = v=>{
+      const ok = v!=null && v>=OHMS_MIN && v<=OHMS_MAX;
+      err.textContent = ok ? '' : 'Type a value from 1 Ω to 100 MΩ.';
+      if (ok && c.props[key]!==v){ c.props[key] = v; scheduleRender(); checkHistory(); }
+      return ok;
+    };
+    // wait for a pause in the typing, so that 5 on the way to 500 doesn't
+    // burn out an LED; an empty box just waits for the new value
+    num.addEventListener('input', ()=>{
+      clearTimeout(ohmTimer);
+      ohmTimer = setTimeout(()=>{ if (num.value.trim()) put(parseOhms(num.value, +unit.value)); else err.textContent = ''; }, 600);
+    });
+    const done = ()=>{ clearTimeout(ohmTimer); const own = /[kKM]/.test(num.value); if (!num.value.trim() || put(parseOhms(num.value, +unit.value))) show(own && ohmUnit(c.props[key])); };
+    num.addEventListener('keydown', e=>{ if (e.key==='Enter') done(); });
+    num.addEventListener('change', ()=>done());
+    unit.addEventListener('change', ()=>done());
+    box.querySelectorAll('[data-ohms]').forEach(b=>b.addEventListener('click', ()=>{ clearTimeout(ohmTimer); put(+b.dataset.ohms); show(ohmUnit(c.props[key])); }));
+  });
+  document.getElementById('btnCopySel').addEventListener('click', ()=>{ copySelected(); pasteCopied(); });
   const oc = document.getElementById('btnOpenCode');
   if (oc) oc.addEventListener('click', ()=>setPanelOpen(true));
   document.getElementById('btnDelSel').addEventListener('click', ()=>removeComponent(c.id));
@@ -2144,6 +2333,7 @@ function solveCircuit(){
       continue;
     }
     if (c.type==='rgbled'){
+      if (c._blown) continue;
       // Three independent LED branches sharing the common cathode pin —
       // each needs its own on/off state (subKey) since they turn on at
       // different currents/voltages depending on colour (vfColor).
@@ -2414,7 +2604,25 @@ function solveLinear(A, z){
 /* ═══════════════════════════════════════════════════════════════
    SIMULATION LOOP
 ═══════════════════════════════════════════════════════════════ */
+/* A real 5 mm LED is rated about 20 mA; well past that it burns out within
+   moments. It then stays dead (open circuit) until the circuit is changed or
+   Run is pressed again, which is when a student would fit a new one. */
+function burnOut(c, current, name, where, warnings){
+  c._overTicks = current > 0.1 ? (c._overTicks||0)+1 : 0;
+  if (!c._blown && c._overTicks >= 5){
+    c._blown = true; c._blownAt = current;
+    c._glow = c._glowR = c._glowG = c._glowB = 0;
+  }
+  if (c._blown) warnings.push(`<b>${name} burnt out.</b> About ${c._blownAt>=1 ? c._blownAt.toFixed(1)+' A' : Math.round(c._blownAt*1000)+' mA'} went through it; a real LED is rated about 20 mA. Put a resistor ${where} (220 Ω to 470 Ω). As soon as you change the circuit, a new LED is fitted.`);
+}
+function fitNewLeds(){
+  let any = false;
+  components.forEach(c=>{ if (c._blown){ c._blown = false; c._overTicks = 0; any = true; } });
+  if (any){ diodeV.clear(); scheduleRender(); }
+}
+
 function simTick(){
+  showClock();
   const result = solveCircuit();
   const { uf, voltages } = result;
   const warnings = [];
@@ -2427,12 +2635,7 @@ function simTick(){
       const current = c._blown ? 0 : ledCurrent(col.vf, va-vb);
       c._current = current;
       c._glow = (c._glow||0)*0.7 + ledGlow(current)*0.3;
-      // A real 5 mm LED is rated about 20 mA; well past that it burns out
-      // within moments. It then stays dead (open circuit) until Run is
-      // pressed again, the way a student would have to fit a new one.
-      c._overTicks = current > 0.1 ? (c._overTicks||0)+1 : 0;
-      if (!c._blown && c._overTicks >= 5){ c._blown = true; c._blownAt = current; c._glow = 0; }
-      if (c._blown) warnings.push(`<b>The ${c.props.color} LED burnt out.</b> About ${c._blownAt>=1 ? c._blownAt.toFixed(1)+' A' : Math.round(c._blownAt*1000)+' mA'} went through it; a real LED is rated about 20 mA. Put a resistor in series with it (220 Ω to 470 Ω), then press Run again.`);
+      burnOut(c, current, `The ${c.props.color} LED`, 'in series with it', warnings);
     }
     if (c.type==='buzzer'){
       const na = uf.find(pinKey(c.id,'+')), nb = uf.find(pinKey(c.id,'-'));
@@ -2453,6 +2656,7 @@ function simTick(){
     }
     if (c.type==='rgbled'){
       const gnd = uf.find(pinKey(c.id,'gnd'));
+      let most = 0;
       ['r','g','b'].forEach((ch, i)=>{
         const colorName = ['red','green','blue'][i];
         const col = LED_COLORS[colorName];
@@ -2460,8 +2664,10 @@ function simTick(){
         const v = (voltages.get(pn)||0) - (voltages.get(gnd)||0);
         const current = ledCurrent(col.vf, v);
         const glowKey = '_glow'+ch.toUpperCase();
-        c[glowKey] = (c[glowKey]||0)*0.7 + ledGlow(current)*0.3;
+        c[glowKey] = (c[glowKey]||0)*0.7 + ledGlow(c._blown ? 0 : current)*0.3;
+        most = Math.max(most, current);
       });
+      burnOut(c, c._blown ? 0 : most, 'The RGB LED', 'in series with each colour leg', warnings);
     }
     if (c.type==='servo'){
       const node = uf.find(pinKey(c.id,'sig'));
@@ -2523,6 +2729,13 @@ function simTick(){
   showSimWarnings(warnings.filter(Boolean));
   scheduleRender();
 }
+/* How long the simulation has been running, beside the zoom buttons. */
+let simStart = 0;
+function showClock(){
+  const t = Math.floor((performance.now()-simStart)/1000), box = document.getElementById('simClock');
+  const str = Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  if (box.textContent!==str) box.textContent = str;
+}
 let lastWarningsHtml = '';
 function showSimWarnings(list){
   const html = [...new Set(list)].map(w=>`<div class="sim-warn">${w}</div>`).join('');
@@ -2533,7 +2746,7 @@ function showSimWarnings(list){
 
 /* No simulation, no current: lights go out, the buzzer falls silent and the
    meters read zero. A servo stays where it turned to and a burnt LED stays
-   burnt, as the real parts would. */
+   burnt until the circuit is changed, as the real parts would. */
 function switchPartsOff(){
   components.forEach(c=>{
     c._glow = c._glowR = c._glowG = c._glowB = 0;
@@ -2553,6 +2766,8 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
     // start from a fresh state: new LEDs fitted, capacitors empty
     diodeV.clear();
     components.forEach(c=>{ c._blown = false; c._overTicks = 0; if (c.type==='capacitor') c._capV = 0; });
+    simStart = performance.now(); showClock();
+    document.getElementById('simClock').hidden = false;
     simTimer = setInterval(simTick, 20);
     // The big toolbar Run button is the one thing every student reaches
     // for first — a circuit with a microcontroller on it does nothing at
@@ -2564,6 +2779,7 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
     btn.innerHTML = '<i data-lucide="play"></i> Run';
     btn.classList.remove('stop'); btn.classList.add('go');
     clearInterval(simTimer);
+    document.getElementById('simClock').hidden = true;
     codeRunning = false;
     showSimWarnings([]);
     switchPartsOff();
@@ -3169,9 +3385,7 @@ document.getElementById('btn-code-run').addEventListener('click', ()=>{
    SAVE / LOAD / CLEAR
 ═══════════════════════════════════════════════════════════════ */
 document.getElementById('btn-save').addEventListener('click', ()=>{
-  const data = { components: components.map(c=>({id:c.id,type:c.type,x:c.x,y:c.y,rotation:c.rotation,mirrored:c.mirrored,props:c.props})), wires,
-    breadboard: breadboardPresent ? {size:breadboardSize, x:bbX, y:bbY} : null,
-    code: document.getElementById('code-editor').value, codeMode, blockProgram };
+  const data = { ...circuitData(), ...codeData() };
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'circuit.json'; a.click();
 });
@@ -3267,7 +3481,7 @@ const TUTORIALS = [
     steps:[
       { title:'Place a battery', body:`Click <b>Battery</b> in the parts list, then click anywhere on the board to drop it. A small box opens with its settings: check that the voltage is <b>6 V</b>.` },
       { title:'Add a switch', body:`Click <b>Switch</b> in the parts list, then click just to the right of the battery to place it. This will let you turn the circuit on and off.` },
-      { title:'Add a resistor', body:`Click <b>Resistor</b>, then place it after the switch. An LED can only take a small amount of current — without a resistor in the way, too much would flow and burn it out instantly. Leave it at the default <b>220Ω</b>.` },
+      { title:'Add a resistor', body:`Click <b>Resistor</b>, then place it after the switch. An LED can only take a small amount of current — without a resistor in the way, too much would flow and burn it out instantly. Leave it at the default <b>220 Ω</b>.` },
       { title:'Add an LED', body:`Click <b>LED</b>, then place it after the resistor. An LED has two legs. The bent one is <b>A</b> (the anode, +), where the current flows in. The straight one is <b>K</b> (the cathode, −), where it flows out. Current only flows one way through an LED. Point at a leg to see its name.` },
       { title:'Wire it all up', body:`Click the end of one leg, then the end of another, to draw a wire between them:
         <ul>
@@ -3295,7 +3509,7 @@ const TUTORIALS = [
     id:'multimeter', icon:'📏', title:'Testing a Circuit with a Multimeter',
     desc:'Learn where to place a voltmeter and an ammeter, and what each one actually tells you.',
     steps:[
-      { title:'Build a basic circuit', body:`Place a <b>Battery</b> (6V), a <b>Switch</b> (closed), a <b>Resistor</b> (220Ω) and an <b>LED</b>, and wire them in a loop just like in the "Adding a Light" tutorial: Battery+ → Switch → Resistor → LED(A) → LED(K) → Battery−.` },
+      { title:'Build a basic circuit', body:`Place a <b>Battery</b> (6V), a <b>Switch</b> (closed), a <b>Resistor</b> (220 Ω) and an <b>LED</b>, and wire them in a loop just like in the "Adding a Light" tutorial: Battery+ → Switch → Resistor → LED(A) → LED(K) → Battery−.` },
       { title:'Measure voltage across the LED', body:`Place a <b>Voltmeter</b>. Wire one of its leads to the LED's <b>A</b> pin and the other to the LED's <b>K</b> pin — a voltmeter is always wired <b>in parallel</b> (alongside) the part you're measuring, never breaking the circuit.` },
       { title:'Read the voltage', body:`Press <b>Run</b>. The voltmeter should settle close to <b>1.8V</b> — that's the red LED's forward voltage, the fixed voltage it always drops once it's lit, no matter what resistor you use.` },
       { title:'Measure current through the circuit', body:`Stop the simulation. Place an <b>Ammeter</b>. Unlike a voltmeter, an ammeter has to be wired <b>in series</b> — it needs the current to physically flow through it. Delete the wire between the Resistor and the LED, then wire: Resistor <b>b</b> → Ammeter <b>+</b>, Ammeter <b>−</b> → LED <b>A</b>.` },
@@ -3323,7 +3537,7 @@ const TUTORIALS = [
     desc:'Your first program: control an LED from the microcontroller instead of just wiring it to a battery.',
     steps:[
       { title:'Place a microcontroller', body:`Click <b>Microcontroller</b> in the parts list and drop it on the board. This is your programmable board — it has digital pins <b>D0–D13</b>, analog pins <b>A0–A5</b>, and <b>5V</b>/<b>GND</b> power pins.` },
-      { title:'Add a resistor and LED', body:`Place a <b>Resistor</b> (220Ω) and an <b>LED</b> near the microcontroller.` },
+      { title:'Add a resistor and LED', body:`Place a <b>Resistor</b> (220 Ω) and an <b>LED</b> near the microcontroller.` },
       { title:'Wire it up', body:`Wire: Microcontroller <b>D13</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → Microcontroller <b>GND</b>.` },
       { title:'Look at the code', body:`The code panel already has a blink sketch. If it isn't open, press <b>Code</b> at the top:<pre>void setup() {
   pinMode(13, OUTPUT);
@@ -3361,7 +3575,7 @@ void loop() {
     id:'pushButton', icon:'🔘', title:'Push-Button Controlled LED',
     desc:'Read a button in code and use it to control an LED — your first digital input.',
     steps:[
-      { title:'Place the parts', body:`Place a <b>Microcontroller</b>, a <b>Push Button</b>, a <b>Resistor</b> (220Ω or 470Ω) and an <b>LED</b>.` },
+      { title:'Place the parts', body:`Place a <b>Microcontroller</b>, a <b>Push Button</b>, a <b>Resistor</b> (220 Ω or 470 Ω) and an <b>LED</b>.` },
       { title:'Wire the button', body:`Wire one leg of the button to <b>D2</b>, and the other leg to <b>GND</b>.` },
       { title:'Wire the LED', body:`Wire: <b>D13</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → <b>GND</b>.` },
       { title:'Replace the code', body:`Clear the code box and paste this in:<pre>void setup() {
@@ -3400,8 +3614,8 @@ void loop() {
     id:'ldrNightLight', icon:'🌙', title:'Night Light with an LDR',
     desc:'Use a light sensor and analogRead() to make an LED that switches itself on in the dark.',
     steps:[
-      { title:'Build a light-sensing divider', body:`Place a <b>Microcontroller</b>, an <b>LDR</b> (light sensor) and a <b>Resistor</b> (10kΩ). Wire: Microcontroller <b>5V</b> → LDR <b>a</b>; LDR <b>b</b> → Resistor <b>a</b> <i>and also</i> → Microcontroller <b>A0</b>; Resistor <b>b</b> → <b>GND</b>. This "voltage divider" produces a voltage at A0 that changes with how much light hits the LDR.` },
-      { title:'Add the LED', body:`Place another <b>Resistor</b> (470Ω) and an <b>LED</b>. Wire: <b>D13</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → <b>GND</b>.` },
+      { title:'Build a light-sensing divider', body:`Place a <b>Microcontroller</b>, an <b>LDR</b> (light sensor) and a <b>Resistor</b> (10 kΩ). Wire: Microcontroller <b>5V</b> → LDR <b>a</b>; LDR <b>b</b> → Resistor <b>a</b> <i>and also</i> → Microcontroller <b>A0</b>; Resistor <b>b</b> → <b>GND</b>. This "voltage divider" produces a voltage at A0 that changes with how much light hits the LDR.` },
+      { title:'Add the LED', body:`Place another <b>Resistor</b> (470 Ω) and an <b>LED</b>. Wire: <b>D13</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → <b>GND</b>.` },
       { title:'Write the code', body:`<pre>void setup() {
   pinMode(13, OUTPUT);
 }
@@ -3447,7 +3661,7 @@ void loop() {
     id:'rgbMixing', icon:'🌈', title:'RGB Colour Mixing',
     desc:'Drive the three channels of an RGB LED separately and mix colours with analogWrite().',
     steps:[
-      { title:'Place the parts', body:`Place a <b>Microcontroller</b>, an <b>RGB LED</b>, and three separate <b>Resistors</b> (220Ω each) — one per colour channel. An RGB LED needs its own resistor on every channel, just like a normal LED needs one.` },
+      { title:'Place the parts', body:`Place a <b>Microcontroller</b>, an <b>RGB LED</b>, and three separate <b>Resistors</b> (220 Ω each) — one per colour channel. An RGB LED needs its own resistor on every channel, just like a normal LED needs one.` },
       { title:'Wire each channel', body:`Wire: <b>D9</b> → Resistor1 <b>a</b> → Resistor1 <b>b</b> → RGB LED <b>R</b>; <b>D6</b> → Resistor2 → RGB LED <b>G</b>; <b>D3</b> → Resistor3 → RGB LED <b>B</b>. Then wire RGB LED <b>−</b> (the shared leg) → Microcontroller <b>GND</b>.` },
       { title:'Write the code', body:`<pre>void setup() {
   pinMode(9, OUTPUT);
@@ -3537,7 +3751,7 @@ void loop() {
     desc:'Read a potentiometer into a variable, scale it, and use it to fade an LED. All in block coding.',
     steps:[
       { title:'Wire the knob', body:`Place a <b>Microcontroller</b> and a <b>Potentiometer</b>. Wire: <b>GND</b> → potentiometer <b>a</b>; potentiometer <b>w</b> (the middle leg) → <b>A0</b>; potentiometer <b>b</b> → <b>5V</b>. Turning the knob now changes the voltage at A0 from 0 V to 5 V.` },
-      { title:'Wire the LED', body:`Place a <b>Resistor</b> (470Ω) and an <b>LED</b>. Wire: <b>D9</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → <b>GND</b>. D9 is one of the pins that can fade an LED.` },
+      { title:'Wire the LED', body:`Place a <b>Resistor</b> (470 Ω) and an <b>LED</b>. Wire: <b>D9</b> → Resistor <b>a</b>; Resistor <b>b</b> → LED <b>A</b>; LED <b>K</b> → <b>GND</b>. D9 is one of the pins that can fade an LED.` },
       { title:'Make two variables', body:`Open <b>Block coding</b>. Press <b>+ Make a variable</b> twice and name them <code>reading</code> and <code>brightness</code>. A variable is a named box that holds a number so you can use it again later. Delete the blocks that are already in setup() and loop().` },
       { title:'Read the knob', body:`In loop(), add <b>Read a pin into a variable</b>. Save in <code>reading</code>, read <b>analogRead</b>, pin <b>A0</b>. The answer is a number from 0 to 1023.` },
       { title:'Scale the reading', body:`Analog write only takes 0 to 255, so 1023 is far too big. Add <b>Scale a value (map)</b>: scale <code>reading</code>, from 0–1023, to 0–255, and save in <code>brightness</code>.` },
@@ -3783,16 +3997,27 @@ function loadBreadboard(data){
   }
   if (b && BOARD_SIZE_COLS[b.size]) setBreadboard(b.size, snapX(b.x), snapY(b.y)); else setBreadboard(null);
 }
+function applyCode(data){
+  document.getElementById('code-editor').value = data.code || '';
+  blockProgram = data.blockProgram || defaultBlockProgram();
+  if (!blockProgram.vars) blockProgram.vars = [];
+  document.getElementById('varErr').textContent = '';
+  const st = {max:0}; scanMaxBlockId(blockProgram.setup, st); scanMaxBlockId(blockProgram.loop, st);
+  blockSeq = st.max+1;
+  setCodeMode(data.codeMode==='blocks' ? 'blocks' : 'text');
+}
 function loadCircuitData(data, opts){
   // work on a copy: the built-in examples and tutorial solutions must stay
   // as written, however the student then changes the loaded circuit
   data = JSON.parse(JSON.stringify(data));
   if (running) document.getElementById('btn-run').click();
+  checkHistory();
+  const codeBefore = JSON.stringify(codeData());
   components = data.components||[];
   let maxId = 0;
-  components.forEach(c=>{ const n=parseInt(c.id.slice(1)); if(n>maxId) maxId=n; });
-  nextId = maxId+1;
   wires = data.wires||[];
+  [...components, ...wires].forEach(c=>{ const n=parseInt(String(c.id).slice(1)); if(n>maxId) maxId=n; });
+  nextId = Math.max(nextId, maxId+1); // never reuse an id that undo could bring back
   wires.forEach((w,i)=>{ if (!w.color) w.color = autoWireColor([w.from, w.to], i); });
   loadBreadboard(data);
   if (opts && opts.builtIn){
@@ -3803,13 +4028,7 @@ function loadCircuitData(data, opts){
     }
     routeAroundParts();
   }
-  document.getElementById('code-editor').value = data.code || '';
-  blockProgram = data.blockProgram || defaultBlockProgram();
-  if (!blockProgram.vars) blockProgram.vars = [];
-  document.getElementById('varErr').textContent = '';
-  const st = {max:0}; scanMaxBlockId(blockProgram.setup, st); scanMaxBlockId(blockProgram.loop, st);
-  blockSeq = st.max+1;
-  setCodeMode(data.codeMode==='blocks' ? 'blocks' : 'text');
+  applyCode(data);
   document.getElementById('serial-out').textContent = '';
   document.getElementById('codeErr').textContent = '';
   selected = null; selectedWireId = null; cancelWiring(); startPlacing(null);
@@ -3817,6 +4036,7 @@ function loadCircuitData(data, opts){
   // a circuit with a microcontroller comes with code, so show it
   if (!MOBILE_LAYOUT_QUERY.matches) setPanelOpen(components.some(c=>c.type==='mcu'));
   fitToContent();
+  checkHistory(codeBefore);
 }
 
 document.getElementById('btn-load').addEventListener('click', ()=>document.getElementById('file-load').click());
@@ -3831,15 +4051,16 @@ document.getElementById('file-load').addEventListener('change', (e)=>{
 });
 document.getElementById('btn-clear').addEventListener('click', ()=>{
   if (!components.length && !wires.length && !breadboardPresent) return;
-  if (!confirm('Clear the whole board?')) return;
   if (running) document.getElementById('btn-run').click();
   components = []; wires = []; selected = null; selectedWireId = null; cancelWiring(); setBreadboard(null);
   scheduleRender(); renderPropPanel();
+  checkHistory();
 });
 
 /* ═══════════════════════════════════════════════════════════════
    INIT
 ═══════════════════════════════════════════════════════════════ */
+stepNow = takeStep(); showHistory();
 renderAll();
 // start a little zoomed in on bigger screens, so parts are a comfortable size to work with
 setZoom(window.matchMedia('(max-width:820px)').matches ? 1 : 1.25);
