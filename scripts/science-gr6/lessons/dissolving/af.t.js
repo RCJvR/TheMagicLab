@@ -1,0 +1,22 @@
+{
+  intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+  s1tag: 'Verken 1 · Tempo van oplos', s1title: 'Die Oploswedloop',
+  s1how: 'Los een teelepel sout in ’n halwe koppie water op. Kies die temperatuur, roer en korrelgrootte, en druk Begin. Die horlosie loop vinniger as ’n regte een.',
+  s1predict: '<strong>Voorspel eers:</strong> Wat is die vinnigste manier om die sout op te los? <strong>Toets dit dan:</strong> verander een ding op ’n slag.',
+  s1aria: '’n Glas water met sout wat besig is om op te los', rcTemp: 'Watertemperatuur', rcC: 'Koud 15 °C', rcW: 'Louwarm 40 °C', rcH: 'Warm 65 °C', rcStir: 'Roer', rcNo: 'Nie geroer nie', rcYes: 'Roer', rcGrain: 'Sout', rcK: 'Grof', rcF: 'Fyn', rcGo: 'Begin!', rcH1: 'Wat jy gebruik het', rcH2: 'Tyd (s)',
+  rcStart: 'Stel jou eerste toets op.', rcBusy: 'Hou die sout dop …', rcDone: t => `Alles het ná <b>${t} sekondes</b> opgelos. Verander nou net een ding, en vergelyk.`, rcBest: t => `Alles het ná net <b>${t} sekondes</b> opgelos. Warm water, roer en fyn sout saam: niks hier is vinniger nie!`, rcEmpty: 'Nog geen resultate nie.',
+  s2tag: 'Verken 2 · Regverdige toetse', s2title: 'Is Dit ’n Regverdige Toets?',
+  s2how: 'Vergelyk glas A en glas B. Wat ondersoek die toets? As meer as een ding verskil, is dit nie ’n regverdige toets nie.',
+  s2predict: '<strong>Voorspel eers:</strong> Kan jy die temperatuur en die korrelgrootte in dieselfde toets verander? <strong>Toets dit dan:</strong> beoordeel sewe toetse.',
+  frT: 'Toets temperatuur', frS: 'Toets roer', frG: 'Toets korrelgrootte', frX: 'Nie regverdig nie', frAsk: 'Wat is die verskil tussen A en B?', frGl: ['Glas A', 'Glas B'],
+  frV: { w: n => `${n} ml water`, c: 'koud', h: 'warm', 1: 'geroer', 0: 'nie geroer nie', k: n => `${n} tl growwe sout`, f: n => `${n} tl fyn sout` },
+  frW: ['Net die temperatuur verskil, en dit is dus ’n regverdige toets van <b>temperatuur</b>.', 'Twee dinge verskil: die temperatuur <b>en</b> die roer. Jy kan nie weet watter een die verskil gemaak het nie.', 'Net die korrelgrootte verskil, en dit is dus ’n regverdige toets van <b>korrelgrootte</b>.', 'Net die roer verskil, en dit is dus ’n regverdige toets van <b>roer</b>.', 'Die hoeveelheid sout verskil ook! Meer sout neem langer. Gebruik dieselfde hoeveelheid.', 'Die hoeveelheid water verskil ook! Gebruik dieselfde hoeveelheid water.', 'Net die roer verskil. Warm water is reg, solank albei ewe warm is.'],
+  frEnd: (p, n) => `Jy het ${p} uit ${n} toetse reg beoordeel!`, frTip: 'Verander een ding, meet een ding, en hou die res dieselfde.',
+  s3tag: 'Verken 3 · Staafgrafieke', s3title: 'Teken die Grafiek',
+  s3how: 'Hier is die resultate van twee ondersoeke. Gebruik + en − om elke staaf die regte hoogte te maak, en gaan dan jou grafiek na.',
+  s3predict: '<strong>Voorspel eers:</strong> Watter staaf sal die kortste wees: koud, louwarm of warm? <strong>Toets dit dan:</strong> teken die grafiek.',
+  s3aria: '’n Staafgrafiek van die tyd wat die sout geneem het om op te los',
+  grSet: ['Temperatuur', 'Korrelgrootte'], grL: [['Koud', 'Louwarm', 'Warm'], ['Grof', 'Medium', 'Fyn']], grCheck: 'Gaan my grafiek na', grY: 'tyd (s)', grMore: n => `${n}: hoër`, grLess: n => `${n}: laer`,
+  grStart: 'Elke lyn op die grafiek is 10 sekondes.', grBad: n => `Kyk weer na die staaf vir <b>${n}</b>. Lees sy tyd in die tabel en tel die lyne.`, grOk: ['Jou grafiek is reg! Die stawe word korter: hoe <b>warmer</b> die water, hoe vinniger los die sout op.', 'Jou grafiek is reg! Die stawe word korter: hoe <b>fyner</b> die korrels, hoe vinniger los die sout op.']
+}

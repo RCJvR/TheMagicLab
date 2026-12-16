@@ -1,0 +1,49 @@
+    <div class="sim c-green" id="sim-race">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="rc-svg" viewBox="0 0 260 210" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="rcTemp"></div><div class="seg" id="rc-t"><button type="button" data-v="c" aria-pressed="true" data-t="rcC"></button><button type="button" data-v="w" aria-pressed="false" data-t="rcW"></button><button type="button" data-v="h" aria-pressed="false" data-t="rcH"></button></div></div>
+          <div><div class="ctl-l" data-t="rcStir"></div><div class="seg" id="rc-s"><button type="button" data-v="0" aria-pressed="true" data-t="rcNo"></button><button type="button" data-v="1" aria-pressed="false" data-t="rcYes"></button></div></div>
+          <div><div class="ctl-l" data-t="rcGrain"></div><div class="seg" id="rc-g"><button type="button" data-v="k" aria-pressed="true" data-t="rcK"></button><button type="button" data-v="f" aria-pressed="false" data-t="rcF"></button></div></div>
+          <div class="row"><button class="btn" id="rc-go" type="button" data-t="rcGo"></button><div class="day" id="rc-clock">0 s</div></div>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="rtable"><thead><tr><th data-t="rcH1"></th><th data-t="rcH2"></th></tr></thead><tbody id="rc-rows"></tbody></table></div>
+      <div class="s-fb info" id="rc-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-fair">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="progress"><i id="fr-prog"></i></div>
+      <div class="lab">
+        <div class="stage"><div class="pair" id="fr-pair"></div></div>
+        <div class="controls">
+          <div class="bins two" id="fr-bins">
+            <button class="bin k-pink" type="button" data-v="t" data-t="frT"></button>
+            <button class="bin k-blue" type="button" data-v="s" data-t="frS"></button>
+            <button class="bin k-green" type="button" data-v="g" data-t="frG"></button>
+            <button class="bin k-yellow" type="button" data-v="x" data-t="frX"></button>
+          </div>
+          <div class="row"><span class="score" id="fr-score"></span><button class="btn ghost" id="fr-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="fr-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-graph">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="seg" id="gr-seg"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="gr-svg" viewBox="0 0 300 240" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div class="table-wrap"><table class="rtable"><thead><tr><th id="gr-h1"></th><th data-t="rcH2"></th></tr></thead><tbody id="gr-rows"></tbody></table></div>
+          <div id="gr-adj" class="controls" style="gap:8px"></div>
+          <div class="row"><button class="btn" id="gr-check" type="button" data-t="grCheck"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="gr-fb" aria-live="polite"></div>
+    </div>

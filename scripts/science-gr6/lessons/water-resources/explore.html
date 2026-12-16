@@ -1,0 +1,44 @@
+    <div class="sim c-green" id="sim-pollute">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="progress"><i id="po-prog"></i></div>
+      <div class="lab">
+        <div class="stage"><div class="sortcard" id="po-card"></div></div>
+        <div class="controls">
+          <div class="bins" id="po-bins">
+            <button class="bin k-yellow" type="button" data-v="i" data-t="poI"></button>
+            <button class="bin k-blue" type="button" data-v="s" data-t="poS"></button>
+            <button class="bin k-pink" type="button" data-v="g" data-t="poG"></button>
+          </div>
+          <div class="row"><span class="score" id="po-score"></span><button class="btn ghost" id="po-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="po-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-sponge">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="seg" id="sg-w"><button type="button" data-v="1" aria-pressed="true" data-t="sgW1"></button><button type="button" data-v="0" aria-pressed="false" data-t="sgW0"></button></div>
+      <div class="seg" id="sg-r"><button type="button" data-v="rain" aria-pressed="true" data-t="sgR1"></button><button type="button" data-v="dry" aria-pressed="false" data-t="sgR0"></button></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sg-svg" viewBox="0 0 320 215" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls" id="sg-g"></div>
+      </div>
+      <div class="s-fb info" id="sg-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-town">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="tw-svg" viewBox="0 0 320 200" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div class="ctl-l" id="tw-n"></div>
+          <p id="tw-q" style="font-size:18px;line-height:1.5;margin:0;color:#e3e8ef"></p>
+          <div class="opts" id="tw-o"></div>
+          <div class="row"><button class="btn ghost" id="tw-next" type="button" data-t="next"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="tw-fb" aria-live="polite"></div>
+    </div>

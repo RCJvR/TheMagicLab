@@ -1,0 +1,43 @@
+    <div class="sim c-green" id="sim-dissolve">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="seg" id="ds-pick"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="ds-svg" viewBox="0 0 260 210" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="dsGuess"></div><div class="bins two" id="ds-bins"><button class="bin k-green" type="button" data-v="1" data-t="dsY"></button><button class="bin k-yellow" type="button" data-v="0" data-t="dsN"></button></div></div>
+          <div class="table-wrap"><table class="rtable"><thead><tr><th data-t="dsH1"></th><th data-t="dsH2"></th><th data-t="dsH3"></th></tr></thead><tbody id="ds-rows"></tbody></table></div>
+          <div class="row"><span class="score" id="ds-score"></span><button class="btn ghost" id="ds-reset" type="button" data-t="again"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="ds-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-full">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="seg" id="sa-water"><button type="button" data-v="50" aria-pressed="false">50 ml</button><button type="button" data-v="100" aria-pressed="true">100 ml</button><button type="button" data-v="150" aria-pressed="false">150 ml</button></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="sa-svg" viewBox="0 0 300 220" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div class="row readouts"><div><div class="ctl-l" data-t="saAdded"></div><div class="day" id="sa-n">0</div></div><div><div class="ctl-l" data-t="saBottom"></div><div class="day" id="sa-b">0</div></div></div>
+          <div class="row"><button class="btn" id="sa-add" type="button" data-t="saAdd"></button><button class="btn ghost" id="sa-reset" type="button" data-t="saReset"></button></div>
+          <div class="table-wrap"><table class="rtable"><thead><tr><th data-t="saH1"></th><th data-t="saH2"></th></tr></thead><tbody id="sa-rows"></tbody></table></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="sa-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-back">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="seg" id="gb-seg"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="gb-svg" viewBox="0 0 300 210" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div class="row readouts"><div><div class="ctl-l" data-t="gbWater"></div><div class="day" id="gb-w">100</div></div><div><div class="ctl-l" data-t="gbDis"></div><div class="day" id="gb-d">10</div></div><div><div class="ctl-l" data-t="gbCry"></div><div class="day" id="gb-c">0</div></div></div>
+          <div class="row"><button class="btn" id="gb-go" type="button"></button><button class="btn ghost" id="gb-reset" type="button" data-t="gbReset"></button></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="gb-fb" aria-live="polite"></div>
+    </div>

@@ -1,0 +1,8 @@
+    .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+    .trio figure{margin:0;background:#0d1016;border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
+    .trio svg{width:100%;max-width:150px;display:block;margin:0 auto 8px}
+    .trio figcaption{font-size:17px;font-weight:800;color:#e3e8ef}
+    .kv{width:100%;border-collapse:collapse;font-size:17px}
+    .kv td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);color:rgba(226,232,240,.9);vertical-align:top}
+    .kv td:first-child{font-weight:800;color:var(--c-soft);width:38%}
+    .bins.two .bin{font-size:17px}

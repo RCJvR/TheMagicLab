@@ -1,0 +1,11 @@
+    .checks{display:grid;gap:6px}
+    .checks div{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:700;color:#e3e8ef;border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+    .checks .y{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+    .steps{counter-reset:st;list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+    .steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:18px;line-height:1.5}
+    .steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;background:var(--c-bg,rgba(250,204,21,.15));color:var(--c-soft,#fde047);font-weight:800;display:grid;place-items:center;font-size:16px}
+    .opts{display:grid;gap:8px}
+    .opts button{font:700 17px/1.4 var(--fb);text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:#e3e8ef;cursor:pointer}
+    .opts button:hover:not(:disabled){border-color:var(--c)}
+    .opts button.good{border-color:#4ade80;background:rgba(74,222,128,.12)}
+    .opts button.bad{border-color:#fb7185;background:rgba(251,113,133,.12)}

@@ -1,0 +1,22 @@
+{
+  intro: 'Three sims, one for each part of the lesson. Play them in order, or jump to the one you need.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+  s1tag: 'Explore 1 · Rate of dissolving', s1title: 'The Dissolving Race',
+  s1how: 'Dissolve one teaspoon of salt in half a cup of water. Choose the temperature, stirring and grain size, and press Go. The clock runs faster than a real one.',
+  s1predict: '<strong>Predict first:</strong> What is the fastest way to dissolve the salt? <strong>Then test it:</strong> change one thing at a time.',
+  s1aria: 'A glass of water with salt that is dissolving', rcTemp: 'Water temperature', rcC: 'Cold 15 °C', rcW: 'Warm 40 °C', rcH: 'Hot 65 °C', rcStir: 'Stirring', rcNo: 'No stirring', rcYes: 'Stir', rcGrain: 'Salt', rcK: 'Coarse', rcF: 'Fine', rcGo: 'Go!', rcH1: 'What you used', rcH2: 'Time (s)',
+  rcStart: 'Set up your first test.', rcBusy: 'Watch the salt …', rcDone: t => `All dissolved after <b>${t} seconds</b>. Now change only one thing, and compare.`, rcBest: t => `All dissolved after only <b>${t} seconds</b>. Hot water, stirring and fine salt together: nothing here is faster!`, rcEmpty: 'No results yet.',
+  s2tag: 'Explore 2 · Fair tests', s2title: 'Is It a Fair Test?',
+  s2how: 'Compare glass A and glass B. What does the test investigate? If more than one thing is different, it is not a fair test.',
+  s2predict: '<strong>Predict first:</strong> Can you change the temperature and the grain size in the same test? <strong>Then test it:</strong> judge seven tests.',
+  frT: 'Tests temperature', frS: 'Tests stirring', frG: 'Tests grain size', frX: 'Not a fair test', frAsk: 'What is different between A and B?', frGl: ['Glass A', 'Glass B'],
+  frV: { w: n => `${n} ml water`, c: 'cold', h: 'hot', 1: 'stirred', 0: 'not stirred', k: n => `${n} tsp coarse salt`, f: n => `${n} tsp fine salt` },
+  frW: ['Only the temperature is different, so this is a fair test of <b>temperature</b>.', 'Two things are different: the temperature <b>and</b> the stirring. You cannot know which one made the difference.', 'Only the grain size is different, so this is a fair test of <b>grain size</b>.', 'Only the stirring is different, so this is a fair test of <b>stirring</b>.', 'The amount of salt is different too! More salt takes longer. Use the same amount.', 'The amount of water is different too! Use the same amount of water.', 'Only the stirring is different. Hot water is fine, as long as both are equally hot.'],
+  frEnd: (p, n) => `You judged ${p} out of ${n} tests correctly!`, frTip: 'Change one thing, measure one thing, and keep the rest the same.',
+  s3tag: 'Explore 3 · Bar graphs', s3title: 'Draw the Graph',
+  s3how: 'Here are the results of two investigations. Use + and − to make each bar the right height, and then check your graph.',
+  s3predict: '<strong>Predict first:</strong> Which bar will be the shortest: cold, warm or hot? <strong>Then test it:</strong> draw the graph.',
+  s3aria: 'A bar graph of the time that the salt took to dissolve',
+  grSet: ['Temperature', 'Grain size'], grL: [['Cold', 'Warm', 'Hot'], ['Coarse', 'Medium', 'Fine']], grCheck: 'Check my graph', grY: 'time (s)', grMore: n => `${n}: higher`, grLess: n => `${n}: lower`,
+  grStart: 'Every line on the graph is 10 seconds.', grBad: n => `Look again at the bar for <b>${n}</b>. Read its time in the table and count the lines.`, grOk: ['Your graph is correct! The bars get shorter: the <b>hotter</b> the water, the faster the salt dissolves.', 'Your graph is correct! The bars get shorter: the <b>finer</b> the grains, the faster the salt dissolves.']
+}

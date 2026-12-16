@@ -44,7 +44,13 @@ window.SS_LESSON_INDEX = {
     "life/nutrients-in-food": "Nutrients in food",
     "life/nutrition": "Nutrition",
     "life/ecosystems-food-webs": "Ecosystems and food webs",
-    "processing/food-processing": "Food processing"
+    "processing/food-processing": "Food processing",
+    "matter/solids-liquids-gases": "Solids, liquids and gases",
+    "matter/mixtures": "Mixtures",
+    "matter/solutions": "Solutions",
+    "matter/dissolving": "Dissolving",
+    "matter/water-resources": "Mixtures and water resources",
+    "processing/purify-water": "Processes to purify water"
   },
   7: {
     "life/biodiversity": "Biodiversity & classification",

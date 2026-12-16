@@ -4509,6 +4509,41 @@ window.ML_LESSON_CATALOG = {
           "value": "Food processing",
           "label": "Food processing",
           "ref": "ss:6:processing/food-processing"
+        },
+        {
+          "value": "Processes to purify water",
+          "label": "Processes to purify water",
+          "ref": "ss:6:processing/purify-water"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Matter & Materials",
+      "lessons": [
+        {
+          "value": "Solids, liquids and gases",
+          "label": "Solids, liquids and gases",
+          "ref": "ss:6:matter/solids-liquids-gases"
+        },
+        {
+          "value": "Mixtures",
+          "label": "Mixtures",
+          "ref": "ss:6:matter/mixtures"
+        },
+        {
+          "value": "Solutions",
+          "label": "Solutions",
+          "ref": "ss:6:matter/solutions"
+        },
+        {
+          "value": "Dissolving",
+          "label": "Dissolving",
+          "ref": "ss:6:matter/dissolving"
+        },
+        {
+          "value": "Mixtures and water resources",
+          "label": "Mixtures and water resources",
+          "ref": "ss:6:matter/water-resources"
         }
       ]
     },
