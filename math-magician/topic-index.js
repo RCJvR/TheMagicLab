@@ -131,6 +131,25 @@ window.MM_TOPIC_INDEX = {
     1603: ["Pie charts",16],
     1604: ["Probability",16]
   },
+  6: {
+    101: ["Place value to 9 digits",1],
+    102: ["Compare and order",1],
+    103: ["Rounding off",1],
+    104: ["Multiples and factors",1],
+    105: ["Prime numbers",1],
+    201: ["Writing number sentences",2],
+    202: ["Order of operations",2],
+    203: ["Clever calculating",2],
+    204: ["Solving number sentences",2],
+    301: ["Adding big numbers",3],
+    302: ["Subtracting big numbers",3],
+    303: ["Estimate and check",3],
+    304: ["Word problems",3],
+    401: ["Equivalent fractions",4],
+    402: ["Compare and order fractions",4],
+    403: ["Tenths and hundredths",4],
+    404: ["Fractions of whole numbers",4]
+  },
   8: {
     101: ["The four operations",1],
     102: ["Properties of whole numbers",1],

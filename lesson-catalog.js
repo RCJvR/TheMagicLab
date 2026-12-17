@@ -2124,6 +2124,111 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 6 — Ch 1 — Whole Numbers",
+      "lessons": [
+        {
+          "value": "Place value to 9 digits",
+          "label": "Place value to 9 digits",
+          "ref": "mm:6:101"
+        },
+        {
+          "value": "Compare and order",
+          "label": "Compare and order",
+          "ref": "mm:6:102"
+        },
+        {
+          "value": "Rounding off",
+          "label": "Rounding off",
+          "ref": "mm:6:103"
+        },
+        {
+          "value": "Multiples and factors",
+          "label": "Multiples and factors",
+          "ref": "mm:6:104"
+        },
+        {
+          "value": "Prime numbers",
+          "label": "Prime numbers",
+          "ref": "mm:6:105"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 2 — Number Sentences",
+      "lessons": [
+        {
+          "value": "Writing number sentences",
+          "label": "Writing number sentences",
+          "ref": "mm:6:201"
+        },
+        {
+          "value": "Order of operations",
+          "label": "Order of operations",
+          "ref": "mm:6:202"
+        },
+        {
+          "value": "Clever calculating",
+          "label": "Clever calculating",
+          "ref": "mm:6:203"
+        },
+        {
+          "value": "Solving number sentences",
+          "label": "Solving number sentences",
+          "ref": "mm:6:204"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 3 — Addition and Subtraction",
+      "lessons": [
+        {
+          "value": "Adding big numbers",
+          "label": "Adding big numbers",
+          "ref": "mm:6:301"
+        },
+        {
+          "value": "Subtracting big numbers",
+          "label": "Subtracting big numbers",
+          "ref": "mm:6:302"
+        },
+        {
+          "value": "Estimate and check",
+          "label": "Estimate and check",
+          "ref": "mm:6:303"
+        },
+        {
+          "value": "Word problems",
+          "label": "Word problems",
+          "ref": "mm:6:304"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 4 — Common Fractions",
+      "lessons": [
+        {
+          "value": "Equivalent fractions",
+          "label": "Equivalent fractions",
+          "ref": "mm:6:401"
+        },
+        {
+          "value": "Compare and order fractions",
+          "label": "Compare and order fractions",
+          "ref": "mm:6:402"
+        },
+        {
+          "value": "Tenths and hundredths",
+          "label": "Tenths and hundredths",
+          "ref": "mm:6:403"
+        },
+        {
+          "value": "Fractions of whole numbers",
+          "label": "Fractions of whole numbers",
+          "ref": "mm:6:404"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

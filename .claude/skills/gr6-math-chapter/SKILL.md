@@ -1,0 +1,37 @@
+---
+name: gr6-math-chapter
+description: Build, fix or extend a Grade 6 Math Magician chapter (math-magician/gr6, CAPS 2011 Intermediate Phase) from the bilingual generator in scripts/math-gr6. Use for "do Grade 6 maths Chapter N", changes to a Gr 6 maths lesson, sim, practice question, workbook or answer key.
+---
+
+# Grade 6 Math Magician chapter recipe
+
+Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Grade 4 one it names) first. Only the differences are here.
+
+- Source `scripts/math-gr6/gen_chN.js` + `sims_chN.js`; output `math-magician/gr6/chN.js`, `.af.js`, `.help.js`. Model chapter: `gen_ch4.js` / `sims_ch4.js`.
+- `lib.js` has a shorter format: `topic({…})` and `Q(en, af, answer, level, [hintEn, hintAf], steps, options?, alt?)`. It adds the sim box
+  (id `g6-sNNN`), the Check/New buttons and the out box itself. `btn: 'new'` hides Check. Steps are one string, or `[en, af]` when they hold words.
+- **Check the answers:** `node scripts/math-gr6/check.js` works every sum out again (`-k` prints the answer key, `-v` the skipped text).
+  The remaining "CHECK" lines are sums with □ or words like "6 tenths"; "ANSWER NOT IN STEPS" lines are for reading by eye.
+- After a new chapter: set `file`, `fileAf` and `topics` in `CHAPTER_MANIFEST` (`gr6/index.html`), run `build-math-topic-index.js` and
+  `build-math-catalog.js`, and set `data-total` on the Grade 6 hub card. Build chapters in order.
+- The page has no Memory Mirror link, because there are no Grade 6 decks yet. Add it back (see gr5) with the decks.
+- CAPS text: `caps-gr6.txt` here (local only). Fractions: lines 840–975 and 3332–3376.
+
+| Ch | Topic | Ch | Topic |
+|---|---|---|---|
+| 1 | Whole Numbers — **built** | 10 | Multiplication, Ratio and Rate |
+| 2 | Number Sentences — **built** | 11 | Long Division |
+| 3 | Addition and Subtraction — **built** | 12 | Decimal Fractions |
+| 4 | Common Fractions — **built** | 13 | 3-D Objects and Views |
+| 5 | Adding and Subtracting Fractions | 14 | Symmetry, Transformations and Position |
+| 6 | Time | 15 | Length, Mass, Capacity and Temperature |
+| 7 | 2-D Shapes and Angles | 16 | Percentages |
+| 8 | Data Handling | 17 | Financial Mathematics |
+| 9 | Patterns | 18 | Perimeter, Area, Volume and Probability |
+
+(List approved by the user 2026-12-17.)
+
+## Lessons learned
+- Copying a grade's `index.html`: also change `MMResults.record(5, …)` and the two `r.grade === 4` tests in `_restoreProgress`.
+- Practice help loads a moment after the question: wait ~30 ms before testing level and hint.
+- Carry digits in `.g4-col` need `font-size:inherit`, or they do not sit above their columns.
