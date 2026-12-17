@@ -32,6 +32,10 @@ const BLOCKS = [
   ['ml_tone', 'output', 's', 'play speaker on pin %1 at %2 Hz for %3 sec', [pinField('PIN', DIGITAL, 8), num('F'), num('S')], 'A higher number is a higher note: 262 Hz is middle C. The program carries on while it sounds, so add a wait block.'],
   ['ml_notone', 'output', 's', 'turn off speaker on pin %1', [pinField('PIN', DIGITAL, 8)], 'Stops the sound.'],
   ['ml_print', 'output', 's', 'print to serial monitor %1 %2 newline', [any('T'), pick('NL', [['with','1'],['without','']])], 'Shows text or a number in the serial monitor under the blocks.'],
+  ['ml_lcd_print', 'output', 's', 'print to LCD %1', [any('T')], 'Writes text or a number on the LCD, starting where its cursor is. A row holds 16 characters. Wire SDA to A4 and SCL to A5.'],
+  ['ml_lcd_at', 'output', 's', 'move LCD cursor to column %1 row %2', [num('C'), pick('R', [['0 (top)','0'],['1 (bottom)','1']])], 'Chooses where the next text starts. The columns are 0 to 15.'],
+  ['ml_lcd_clear', 'output', 's', 'clear LCD', [], 'Wipes both rows and moves the cursor back to the top left.'],
+  ['ml_lcd_light', 'output', 's', 'turn LCD light %1', [pick('V', [['on','1'],['off','']])], 'The light behind the words.'],
   ['ml_rgb', 'output', 's', 'set RGB LED in pins %1 %2 %3 to %4', [pinField('R', PWM, 9), pinField('G', PWM, 6), pinField('B', PWM, 3), pick('C', SWATCHES)], 'The pins of the red, green and blue legs, in that order.'],
   ['ml_text', 'output', 'r', '%1', [{ type:'field_input', name:'TEXT', text:'' }], 'Any words.'],
   // ── Control
@@ -75,7 +79,7 @@ const N = v => ({ shadow:{ type:'math_number', fields:{ NUM:v } } });
 const TXT = t => ({ shadow:{ type:'ml_text', fields:{ TEXT:t } } });
 // what stands in the gaps of a new block
 const FILL = {
-  ml_awrite:{ V:N(128) }, ml_servo:{ V:N(90) }, ml_servo_slow:{ V:N(180) }, ml_tone:{ F:N(440), S:N(1) }, ml_print:{ T:TXT('hello world') },
+  ml_awrite:{ V:N(128) }, ml_servo:{ V:N(90) }, ml_servo_slow:{ V:N(180) }, ml_tone:{ F:N(440), S:N(1) }, ml_print:{ T:TXT('hello world') }, ml_lcd_print:{ T:TXT('hello') }, ml_lcd_at:{ C:N(0) },
   ml_wait:{ N:N(1) }, ml_repeat:{ N:N(10) }, ml_count:{ BY:N(1), A:N(1), B:N(10) },
   ml_arith:{ A:N(1), B:N(1) }, ml_compare:{ A:N(1), B:N(1) }, ml_random:{ A:N(1), B:N(10) }, ml_fn:{ A:N(0) }, ml_map:{ V:N(0), A:N(0), B:N(1023), C:N(0), D:N(255) },
   ml_constrain:{ V:N(0), A:N(0), B:N(255) }, ml_set:{ V:N(0) }, ml_change:{ V:N(1) },
@@ -143,7 +147,7 @@ const RESERVED = new Set(('auto bool boolean break byte case char class const co
   'inline int long namespace new operator private protected public register return short signed sizeof static struct super switch template this throw true try '+
   'typedef typeof union unsigned using var virtual void volatile while word let function await async yield export import in instanceof null undefined with debugger '+
   'catch finally extends implements interface package eval arguments setup loop pinMode digitalWrite digitalRead analogRead analogWrite delay delayMicroseconds '+
-  'pulseIn millis micros map constrain abs min max random sqrt sin cos tan tone noTone readDistance readTemperature Serial Servo String HIGH LOW INPUT OUTPUT '+
+  'pulseIn millis micros map constrain abs min max random sqrt sin cos tan tone noTone readDistance readTemperature Serial Servo lcd Wire LiquidCrystal LiquidCrystal_I2C String HIGH LOW INPUT OUTPUT '+
   'INPUT_PULLUP LED_BUILTIN A0 A1 A2 A3 A4 A5').split(' '));
 function nameProblem(name){
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) return 'Use only letters, digits and _ in a name, and start with a letter. No spaces.';
@@ -235,7 +239,7 @@ function home(){
 
 /* ── the program as a sketch ── */
 function toCode(){
-  const out = new Set(), inp = new Set(), pull = new Set(), servos = new Set(), help = new Set(); let serial = false, rep = 0;
+  const out = new Set(), inp = new Set(), pull = new Set(), servos = new Set(), help = new Set(); let serial = false, lcd = false, rep = 0;
   const F = (b, n) => b.getFieldValue(n), name = b => b.getField('VAR').getText();
   const on = b => b && b.isEnabled() && !b.isInsertionMarker() ? b : null;
   // [code, true if it needs brackets inside a bigger sum]
@@ -284,6 +288,11 @@ function toCode(){
       case 'ml_tone': out.add(P); return L(`tone(${P}, ${all(b,'F')}, ${times(b,'S',1000)});`);
       case 'ml_notone': out.add(P); return L(`noTone(${P});`);
       case 'ml_print': serial = true; return L(`Serial.print${F(b,'NL') ? 'ln' : ''}(${all(b,'T','""')});`);
+      // in the screen's own character set the degree sign is number 223, or 337 in base 8
+      case 'ml_lcd_print': lcd = true; return L(`lcd.print(${all(b,'T','""').replace(/°/g,'\\337')});`);
+      case 'ml_lcd_at': lcd = true; return L(`lcd.setCursor(${all(b,'C')}, ${F(b,'R')});`);
+      case 'ml_lcd_clear': lcd = true; return L('lcd.clear();');
+      case 'ml_lcd_light': lcd = true; return L(`lcd.${F(b,'V') ? 'backlight' : 'noBacklight'}();`);
       case 'ml_wait': return L(`delay(${times(b,'N', F(b,'U')==='s' ? 1000 : 1)});`);
       case 'ml_pullup': pull.add(P); return L(`pinMode(${P}, INPUT_PULLUP);`);
       case 'ml_repeat': { const i = 'rep'+(++rep); return L(`for (int ${i} = 0; ${i} < ${part(b,'N')}; ${i}++) {`)+body(b,'DO',pad)+L('}'); }
@@ -302,7 +311,11 @@ function toCode(){
   const notes = tops('ml_title').map(b => `/*\n  ${F(b,'T').replace(/\*\//g,'')}\n*/\n`).join('');
   const pins = [...servos].sort((a,b) => a-b), vars = ws.getVariableMap().getAllVariables().map(v => v.getName());
   let top = notes;
-  if (pins.length) top += '#include <Servo.h>\n\n'+pins.map(p => `Servo servo${p};\n`).join('');
+  if (pins.length) top += '#include <Servo.h>\n';
+  if (lcd) top += '#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n';
+  if (pins.length || lcd) top += '\n';
+  if (lcd) top += '// 0x27 is the address of the screen; it has 16 columns and 2 rows\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n';
+  top += pins.map(p => `Servo servo${p};\n`).join('');
   top += vars.map(v => `int ${v} = 0;\n`).join('');
   if (help.has('dist')) top += (top ? '\n' : '')+'// sends out a pulse of sound and times the echo; the answer is in cm\nfloat readDistance(int trigPin, int echoPin) {\n  pinMode(trigPin, OUTPUT);\n  digitalWrite(trigPin, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  pinMode(echoPin, INPUT);\n  return pulseIn(echoPin, HIGH) / 58.0;\n}\n';
   if (help.has('temp')) top += (top ? '\n' : '')+'// a TMP36 gives 0.5 V at 0 degrees C, and 0.01 V more for every degree\nfloat readTemperature(int pin) {\n  return (analogRead(pin) * 5.0 / 1024 - 0.5) * 100;\n}\n';
@@ -311,6 +324,7 @@ function toCode(){
   first += sorted(out).map(p => `  pinMode(${p}, OUTPUT);\n`).join('');
   first += sorted(inp).filter(p => !out.has(p) && !pull.has(p)).map(p => `  pinMode(${p}, INPUT);\n`).join('');
   first += pins.map(p => `  servo${p}.attach(${p});\n`).join('');
+  if (lcd) first += '  lcd.init();\n  lcd.backlight();\n';
   return `${top ? top+'\n' : ''}void setup() {\n${first}${setup}}\n\nvoid loop() {\n${loop}}`;
 }
 

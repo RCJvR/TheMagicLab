@@ -3,6 +3,7 @@
    (pinMode, digitalWrite, ...) plus three helpers:
      __int(value, type)  stores a number the way an int, byte, long ... keeps it
      __div(a, b)         whole-number division, as between two ints
+     __flt(x, places)    a decimal number as print() shows it: 73.00
      __tick()            a pause now and then, so a loop without a delay()
                          cannot freeze the page; always gives true          */
 (function(root){
@@ -109,6 +110,14 @@
       i = a-1;                       // what is inside was done already: skip to its end
       i = fwd(next(a));
     }
+    // print() shows a decimal number with two places, or as many as asked for
+    for (let i=0; i<T.length; i++){
+      if (!/^print(?:ln)?$/.test(T[i]) || T[next(i)]!=='(') continue;
+      const o = next(i), c = fwd(o);
+      let e = o+1; while (e<c && T[e]!==',') e = OPEN[T[e]] ? fwd(e)+1 : e+1;
+      if (!isFloat(o+1, e-1)) continue;
+      T[o] = '(__flt('; T[c] = '))';
+    }
     return T.join('');
   }
 
@@ -180,6 +189,7 @@
     Object.keys(types).filter(n=>types[n]==='char').forEach(n=>{
       src = src.replace(new RegExp('(print(?:ln)?\\s*\\(\\s*)'+n+'(\\s*\\))','g'), `$1__chr(${n})$2`);
     });
+    src = src.replace(/(print(?:ln)?\s*\(\s*)(?:\(\s*char\s*\)\s*(\w+)|char\s*\(\s*(\w+)\s*\))(\s*\))/g, (m,a,x,y,b)=>`${a}__chr(${x||y})${b}`);
     const fns = [];
     src = src
       .replace(/^[ \t]*#\s*define\s+(\w+)[ \t]+(.+)$/gm, 'let $1=$2;')
@@ -192,6 +202,7 @@
       })
       .replace(new RegExp('\\b'+TYPE+'\\s+\\w+\\s*\\([^()]*\\)\\s*;','g'), m=>/^\s*\w[\w\s]*\([^()\d]*\)\s*;$/.test(m) ? '' : m)   // prototypes
       .replace(/\bServo\s+(\w+(?:\s*,\s*\w+)*)\s*;/g, (m,names)=>'let '+names.split(',').map(n=>n.trim()+'=new Servo()').join(',')+';')
+      .replace(/\b(LiquidCrystal(?:_I2C)?)\s+(\w+)\s*\(/g, 'let $2=new $1(')
       .replace(/\(\s*(?:float|double)\s*\)/g, ' __F ')           // a unary + that marks a float
       .replace(new RegExp('\\(\\s*'+TYPE+'\\s*\\)(?=\\s*[\\w(.-])','g'), '~~')
       .replace(new RegExp('\\b'+TYPE+'\\s+(?=[A-Za-z_])','g'), 'let ')
