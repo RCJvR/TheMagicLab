@@ -157,8 +157,8 @@ exports.s1304 = function (L, root) {
   function draw() {
     const end = Math.max(E, now()), span = end - S || 1, X = v => 75 + (v - S) / span * 490;
     let g = '<line x1="20" y1="110" x2="625" y2="110" stroke="currentColor" stroke-width="3"/>';
-    g += '<line x1="' + X(S) + '" y1="98" x2="' + X(S) + '" y2="122" stroke="#3b82f6" stroke-width="4"/><text x="' + X(S) + '" y="152" text-anchor="middle" font-size="26" font-weight="800" fill="#93c5fd" font-family="sans-serif">' + tm(S) + '</text>';
-    g += '<line x1="' + X(E) + '" y1="94" x2="' + X(E) + '" y2="126" stroke="#22c55e" stroke-width="5"/><text x="' + X(E) + '" y="184" text-anchor="middle" font-size="26" font-weight="800" fill="#86efac" font-family="sans-serif">' + tm(E) + '</text>';
+    g += '<line x1="' + X(S) + '" y1="98" x2="' + X(S) + '" y2="122" stroke="#3b82f6" stroke-width="4"/><text x="' + X(S) + '" y="152" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor" font-family="sans-serif">' + tm(S) + '</text>';
+    g += '<line x1="' + X(E) + '" y1="94" x2="' + X(E) + '" y2="126" stroke="#22c55e" stroke-width="5"/><text x="' + X(E) + '" y="184" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor" font-family="sans-serif">' + tm(E) + '</text>';
     let at = S;
     hops.forEach((h, i) => {
       const a = X(at), b = X(at + h), top = 104 - Math.min(70, 26 + (b - a) * 0.35);

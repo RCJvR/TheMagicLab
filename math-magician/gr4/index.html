@@ -534,6 +534,8 @@
     .g4-input { font: inherit; font-size: 20px; width: 130px; padding: 8px 12px; border-radius: 10px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
     .g4-big { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: 30px; color: #fff; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
     .g4-stage { background: #0d1016; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 8px; margin: 10px 0; }
+    /* figs.css inverts lesson drawings in light mode; drawings in the text colour have already changed with the theme */
+    html[data-theme="light"] .lesson-body svg:not(.mf):has([stroke="currentColor"], [fill="currentColor"]) { filter: none; }
     .g4-stage svg { width: 100%; max-width: 680px; display: block; margin: 0 auto; }
     .g4-out { border-radius: 12px; padding: 10px 14px; font-size: 18px; line-height: 1.5; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); color: #e3e8ef; margin-top: 8px; }
     .g4-out.good { background: rgba(34,197,94,0.10); border-color: rgba(34,197,94,0.35); color: #bbf7d0; }
