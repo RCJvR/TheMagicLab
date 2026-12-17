@@ -319,7 +319,9 @@
     if (!css) return;
     if (!lightEl) { lightEl = document.createElement('style'); lightEl.id = 'ml-theme-light'; }
     lightEl.textContent += css;
-    document.head.appendChild(lightEl); // keep it last
+    // Last in the page, after the body: many lessons load a stylesheet or keep a
+    // <style> block inside the body, and the mapped colours must come after those.
+    root.appendChild(lightEl);
   }
 
   // ── inline styles ─────────────────────────────────────────────────────
