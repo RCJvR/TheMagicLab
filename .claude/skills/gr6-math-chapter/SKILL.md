@@ -24,10 +24,10 @@ Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Gra
 | 3 | Addition and Subtraction — **built** | 12 | Decimal Fractions — **built** |
 | 4 | Common Fractions — **built** | 13 | 3-D Objects and Views — **built** |
 | 5 | Adding and Subtracting Fractions — **built** | 14 | Symmetry, Transformations and Position — **built** |
-| 6 | Time — **built** | 15 | Length, Mass, Capacity and Temperature |
-| 7 | 2-D Shapes and Angles — **built** | 16 | Percentages |
-| 8 | Data Handling — **built** | 17 | Financial Mathematics |
-| 9 | Patterns — **built** | 18 | Perimeter, Area, Volume and Probability |
+| 6 | Time — **built** | 15 | Length, Mass, Capacity and Temperature — **built** |
+| 7 | 2-D Shapes and Angles — **built** | 16 | Percentages — **built** |
+| 8 | Data Handling — **built** | 17 | Financial Mathematics — **built** |
+| 9 | Patterns — **built** | 18 | Perimeter, Area, Volume and Probability — **built** |
 
 (List approved by the user 2026-12-17.)
 
@@ -45,3 +45,7 @@ Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Gra
 - Ch 13 `solid(kind)` and `net(kind)` work from real corners (hidden edges computed): cube, box, pr3/5/6, py3–6, cyl, cone, sphere. `stack(H)` / `views(H)` / `vgrid`: H[a][b], a = left to right, b = front to back; heights must not drop towards the back or rise to the right.
 - Ch 14 `shapeFig`, `mapFig`, `cellFig`, `frieze(moves)`, `gfig`; the generator computes lines of symmetry and stops if an answer is wrong.
 - If a sim's text names a colour ("the orange shape"), draw it with `currentColor` lines: fixed light lines trigger the light-mode filter and orange turns brown.
+- **All 18 chapters are built (77 topics).** Changes now are fixes: edit gen/sims, regenerate, run the two build scripts, keep the Grade 6 `data-total` on the hub card equal to the topic count.
+- Ch 15-18 share one sim engine, `multi` in `sims_ch15.js`: `L.gen(rnd)` returns the data with `w` = the right answers in hundredths, `L.show` draws, `L.err(i, d, L)` explains box i. `inp` makes a typed row, `sel` (sims_ch17) a choice row. Use it for any new "read / work out" sim.
+- Figures: `ruler`, `dial`, `jug`, `therm` (Ch 15), `pbar`, `ppie` (Ch 16), `slip` (Ch 17, till slip), `pfig` (polygon with side labels), `box`, `oval`, `spin` (Ch 18).
+- The sticker `scales` is a reptile's scales, not a weighing scale. Arrows do not show in the small-capitals box titles.

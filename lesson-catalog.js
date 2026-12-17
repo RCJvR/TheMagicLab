@@ -2489,6 +2489,116 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 6 — Ch 15 — Length, Mass, Capacity and Temperature",
+      "lessons": [
+        {
+          "value": "Length",
+          "label": "Length",
+          "ref": "mm:6:1501"
+        },
+        {
+          "value": "Mass",
+          "label": "Mass",
+          "ref": "mm:6:1502"
+        },
+        {
+          "value": "Capacity",
+          "label": "Capacity",
+          "ref": "mm:6:1503"
+        },
+        {
+          "value": "Converting units",
+          "label": "Converting units",
+          "ref": "mm:6:1504"
+        },
+        {
+          "value": "Temperature",
+          "label": "Temperature",
+          "ref": "mm:6:1505"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 16 — Percentages",
+      "lessons": [
+        {
+          "value": "What is a percentage?",
+          "label": "What is a percentage?",
+          "ref": "mm:6:1601"
+        },
+        {
+          "value": "Fractions, decimals and percentages",
+          "label": "Fractions, decimals and percentages",
+          "ref": "mm:6:1602"
+        },
+        {
+          "value": "Percentage of an amount",
+          "label": "Percentage of an amount",
+          "ref": "mm:6:1603"
+        },
+        {
+          "value": "Percentages in real life",
+          "label": "Percentages in real life",
+          "ref": "mm:6:1604"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 17 — Financial Mathematics",
+      "lessons": [
+        {
+          "value": "Accounts and change",
+          "label": "Accounts and change",
+          "ref": "mm:6:1701"
+        },
+        {
+          "value": "Profit and loss",
+          "label": "Profit and loss",
+          "ref": "mm:6:1702"
+        },
+        {
+          "value": "Budgets, saving and interest",
+          "label": "Budgets, saving and interest",
+          "ref": "mm:6:1703"
+        },
+        {
+          "value": "Discount, VAT and best buys",
+          "label": "Discount, VAT and best buys",
+          "ref": "mm:6:1704"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 18 — Perimeter, Area, Volume and Probability",
+      "lessons": [
+        {
+          "value": "Perimeter",
+          "label": "Perimeter",
+          "ref": "mm:6:1801"
+        },
+        {
+          "value": "Area",
+          "label": "Area",
+          "ref": "mm:6:1802"
+        },
+        {
+          "value": "Area and perimeter of rectangles",
+          "label": "Area and perimeter of rectangles",
+          "ref": "mm:6:1803"
+        },
+        {
+          "value": "Volume",
+          "label": "Volume",
+          "ref": "mm:6:1804"
+        },
+        {
+          "value": "Probability",
+          "label": "Probability",
+          "ref": "mm:6:1805"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

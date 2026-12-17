@@ -11,7 +11,8 @@ const two = x => Array.isArray(x) ? x : [x, x];
    With options, answer is the index of the right one. */
 const Q = (en, af, a, lv, h, s, o, alt) => ({
   en: nbsp(en), af: nbsp(af), a, lv, h: h.map(nbsp), s: two(s).map(x => [nbsp(x)]),
-  ...(o ? { o: (Array.isArray(o[0]) ? o : [o, o]).map(x => x.map(nbsp)) } : {}), ...(alt ? { alt } : {})
+  ...(o ? { o: (Array.isArray(o[0]) ? o : [o, o]).map(x => x.map(nbsp)) } : {}), // 2,5 kg may also be typed as 2.5 kg
+  ...(alt ? { alt: alt.flatMap(x => /\d,\d.*[a-zA-Zℓ°]/.test(x) ? [x, x.replace(',', '.')] : [x]) } : {})
 });
 
 /* topic: { id, name, full, sticker, intro, def:[title, html], ex:[title, steps], title, how, mk(lang), L:{en,af}, fn, btn, tip, qs, wb } */
