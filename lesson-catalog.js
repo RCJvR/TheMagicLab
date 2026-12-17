@@ -145,6 +145,11 @@ window.ML_LESSON_CATALOG = {
           "ref": "cc:8:coding/css-classes-and-the-box-model"
         },
         {
+          "value": "HTML Tables",
+          "label": "HTML Tables",
+          "ref": "cc:8:coding/html-tables"
+        },
+        {
           "value": "What is Computational Thinking?",
           "label": "What is Computational Thinking?",
           "ref": "cc:8:coding/what-is-computational-thinking"

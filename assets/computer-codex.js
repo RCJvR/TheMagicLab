@@ -3566,6 +3566,252 @@ let LESSONS = [
 </div>`
 },
 
+{
+  unit: "Unit 6 — HTML and CSS",
+  title: "HTML Tables",
+  subtitle: "Rows, cells and headings, and the CSS that makes a table easy to read",
+  content: `
+<p><span class="el-g9">Grade 9</span></p>
+<p>Use a <strong>table</strong> when your information belongs in rows and columns: a price list, a timetable, sports results or contact details. In this lesson you build a table with HTML, then make it neat with CSS.</p>
+
+<h3><i data-lucide="table" style="width:14px;height:14px;"></i> Rows first, then cells</h3>
+<p>HTML builds a table <strong>one row at a time</strong>, from top to bottom. Inside each row you list the cells from left to right.</p>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>Tag</th><th>Stands for</th><th>Job</th></tr>
+  <tr><td><code>&lt;table&gt;</code></td><td>table</td><td>Wraps the whole table</td></tr>
+  <tr><td><code>&lt;tr&gt;</code></td><td>table row</td><td>Makes one row</td></tr>
+  <tr><td><code>&lt;th&gt;</code></td><td>table heading</td><td>A heading cell. The browser makes it bold and centred.</td></tr>
+  <tr><td><code>&lt;td&gt;</code></td><td>table data</td><td>An ordinary cell</td></tr>
+</table></div>
+<div data-ct="demo" data-title="prices.html">
+  <div class="visual-box-title">A price list with 3 rows and 2 columns</div>
+  <pre class="ct-code">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Item&lt;/th&gt;
+    &lt;th&gt;Price&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Samoosa&lt;/td&gt;
+    &lt;td&gt;R12&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Fruit juice&lt;/td&gt;
+    &lt;td&gt;R15&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+</div>
+<div class="callout info"><strong>There is no tag for a column in this code.</strong> Two cells in every row make two columns. To add a column, add one more cell to <em>every</em> row.</div>
+<p>The browser draws no lines around the cells. That is normal: borders are a job for CSS, and you add them below.</p>
+
+<h3><i data-lucide="layers" style="width:14px;height:14px;"></i> The heading part and the body part</h3>
+<p>A longer table has two parts. <code>&lt;thead&gt;</code> goes around the heading row, and <code>&lt;tbody&gt;</code> goes around the rows of data.</p>
+<div data-ct="demo" data-title="prices.html">
+  <div class="visual-box-title">The same table with thead and tbody</div>
+  <pre class="ct-code">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Item&lt;/th&gt;
+      &lt;th&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Samoosa&lt;/td&gt;
+      &lt;td&gt;R12&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Fruit juice&lt;/td&gt;
+      &lt;td&gt;R15&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+</div>
+<p>It looks the same, but the code now says which part is which. You can style each part on its own, and when a long table is printed, the browser can repeat the headings on every page.</p>
+<div class="callout warn"><strong>Three tags that look alike:</strong> <code>&lt;head&gt;</code> holds information about the page. <code>&lt;thead&gt;</code> is the heading part of a table. <code>&lt;th&gt;</code> is one heading cell.</div>
+
+<h3><i data-lucide="palette" style="width:14px;height:14px;"></i> Styling a table with CSS</h3>
+<p>Put this CSS between <code>&lt;style&gt;</code> and <code>&lt;/style&gt;</code> in the <code>&lt;head&gt;</code>, or in your <code>.css</code> file.</p>
+<div data-ct="demo" data-title="prices.html" data-css="table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: rgb(200, 225, 245);
+}" data-html="&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Item&lt;/th&gt;
+      &lt;th&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Samoosa&lt;/td&gt;
+      &lt;td&gt;R12&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Fruit juice&lt;/td&gt;
+      &lt;td&gt;R15&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;">
+  <div class="visual-box-title">The CSS, and the price list with that CSS</div>
+  <pre class="ct-code">table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: rgb(200, 225, 245);
+}</pre>
+</div>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>CSS</th><th>What it does</th></tr>
+  <tr><td><code>border: 1px solid black;</code></td><td>Draws a line around each cell. The selector <code>th, td</code> means "all heading cells and all data cells".</td></tr>
+  <tr><td><code>border-collapse: collapse;</code></td><td>Goes on the <code>table</code>. Neighbouring cells share one line instead of having two lines with a gap.</td></tr>
+  <tr><td><code>padding: 8px;</code></td><td>Adds space between the text and the border, so the table is easier to read</td></tr>
+  <tr><td><code>text-align: left;</code></td><td>Lines up the text: <code>left</code>, <code>center</code> or <code>right</code></td></tr>
+  <tr><td><code>background-color: rgb(200, 225, 245);</code></td><td>Colours the heading cells. Keep it light behind dark text.</td></tr>
+</table></div>
+
+<div data-ct="builder"></div>
+
+<h3><i data-lucide="columns-2" style="width:14px;height:14px;"></i> Extra: one cell across two columns</h3>
+<p>The attribute <code>colspan</code> stretches a cell over several columns. That row then needs fewer cells.</p>
+<div data-ct="demo" data-title="prices.html" data-css="table{border-collapse:collapse}th,td{border:1px solid black;padding:8px}">
+  <div class="visual-box-title">A title row with colspan</div>
+  <pre class="ct-code">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th colspan="2"&gt;Tuck shop prices&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Samoosa&lt;/td&gt;
+    &lt;td&gt;R12&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+</div>
+
+<h3><i data-lucide="bug" style="width:14px;height:14px;"></i> When the table looks wrong</h3>
+<div class="el-scroll"><table class="ext-table">
+  <tr><th>What you see</th><th>Likely mistake</th><th>Fix</th></tr>
+  <tr><td>No lines at all</td><td>There is no border in the CSS</td><td>Add <code>border</code> to <code>th, td</code></td></tr>
+  <tr><td>A line around the outside only</td><td>The border is on <code>table</code>, not on the cells</td><td>Use the selector <code>th, td</code></td></tr>
+  <tr><td>Double lines</td><td>The borders are not joined</td><td>Add <code>border-collapse: collapse;</code> to <code>table</code></td></tr>
+  <tr><td>A gap at the end of one row</td><td>That row has too few cells</td><td>Count the cells in every <code>&lt;tr&gt;</code></td></tr>
+  <tr><td>Everything in one long row</td><td>All the cells are in one <code>&lt;tr&gt;</code></td><td>Start a new <code>&lt;tr&gt;</code> for each row</td></tr>
+  <tr><td>Nothing changed</td><td>The file was not saved, or the page was not refreshed</td><td>Press Ctrl + S in the editor, then F5 in the browser</td></tr>
+</table></div>
+
+<div data-ct="practice"></div>
+<div class="callout tip"><strong>Do it in a real file:</strong> type your table in Notepad++, between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code>. Save it with the ending <code>.html</code> and open it in your browser.</div>
+
+<h3><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Written practice</h3>
+<p>Write your own answer first, then open the model answer and mark yourself.</p>
+<details class="el-q"><summary>Explain the difference between <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code>. <span>(2 marks)</span></summary><div><code>&lt;th&gt;</code> is a heading cell, shown in bold and centred ✓. <code>&lt;td&gt;</code> is an ordinary cell that holds data ✓.</div></details>
+<details class="el-q"><summary>A table has a heading row and 5 rows of data, with 3 columns. How many <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code> elements does it need? <span>(3 marks)</span></summary><div>6 <code>&lt;tr&gt;</code> ✓ (1 heading row + 5 data rows); 3 <code>&lt;th&gt;</code> ✓; 5 × 3 = 15 <code>&lt;td&gt;</code> ✓.</div></details>
+<details class="el-q"><summary>Find two mistakes: <code>&lt;tr&gt;&lt;td&gt;Chess&lt;td&gt;&lt;/tr&gt;&lt;td&gt;Tuesday&lt;/td&gt;</code> <span>(2 marks)</span></summary><div>The first cell is not closed: <code>&lt;td&gt;</code> after Chess must be <code>&lt;/td&gt;</code> ✓. The cell with Tuesday is outside the row: it must come before <code>&lt;/tr&gt;</code> ✓.</div></details>
+<details class="el-q"><summary>Write the CSS that gives every cell in a table a solid black border of 1 pixel and 10 pixels of padding. <span>(3 marks)</span></summary><div><code>th, td { border: 1px solid black; padding: 10px; }</code><br>Correct selector ✓, border ✓, padding ✓.</div></details>
+
+<div class="quiz-section">
+  <button class="quiz-toggle" onclick="toggleQuiz(this)">
+    🧩 Practice Quiz — 8 questions <span style="opacity:0.55;font-weight:400;margin-left:4px;">(optional)</span>
+    <span class="toggle-icon">▾</span>
+  </button>
+  <div class="quiz-inner">
+<div class="quiz-box" data-why="tr stands for table row.">
+  <div class="quiz-q">🧩 Q1: Which tag starts a new row in a table?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">&lt;td&gt;</button>
+    <button class="quiz-opt" data-correct="true">&lt;tr&gt;</button>
+    <button class="quiz-opt" data-correct="false">&lt;th&gt;</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Browsers show th cells in bold and centred.">
+  <div class="quiz-q">🧩 Q2: What is the difference between &lt;th&gt; and &lt;td&gt;?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">&lt;th&gt; is a heading cell and &lt;td&gt; is a data cell</button>
+    <button class="quiz-opt" data-correct="false">&lt;th&gt; makes a row and &lt;td&gt; makes a column</button>
+    <button class="quiz-opt" data-correct="false">&lt;th&gt; is for numbers and &lt;td&gt; is for words</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="One tr for every row. Each tr then holds 3 cells.">
+  <div class="quiz-q">🧩 Q3: A table has 4 rows and 3 columns. How many &lt;tr&gt; elements does it need?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">3</button>
+    <button class="quiz-opt" data-correct="true">4</button>
+    <button class="quiz-opt" data-correct="false">12</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Columns come from the number of cells in each row.">
+  <div class="quiz-q">🧩 Q4: How do you add another column to a table?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">Add a &lt;col&gt; tag at the top</button>
+    <button class="quiz-opt" data-correct="false">Add one more &lt;tr&gt;</button>
+    <button class="quiz-opt" data-correct="true">Add one more cell to every row</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Add border: 1px solid black; to th and td.">
+  <div class="quiz-q">🧩 Q5: You write a correct table, but it has no lines around the cells. Why?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Browsers do not draw table borders unless CSS asks for them</button>
+    <button class="quiz-opt" data-correct="false">The &lt;tbody&gt; tag is missing</button>
+    <button class="quiz-opt" data-correct="false">The file was saved as .html</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Without it, every cell has its own border with a small gap between.">
+  <div class="quiz-q">🧩 Q6: What does border-collapse: collapse; do?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">Hides the whole table</button>
+    <button class="quiz-opt" data-correct="false">Removes the space inside each cell</button>
+    <button class="quiz-opt" data-correct="true">Joins the borders of neighbouring cells into one line</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Padding is the space inside the border.">
+  <div class="quiz-q">🧩 Q7: Which CSS gives the text in each cell more space from its border?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">margin: 8px;</button>
+    <button class="quiz-opt" data-correct="true">padding: 8px;</button>
+    <button class="quiz-opt" data-correct="false">border: 8px;</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="head holds information about the page. thead is the heading part of a table.">
+  <div class="quiz-q">🧩 Q8: Which tag goes around the heading row of a table?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">&lt;head&gt;</button>
+    <button class="quiz-opt" data-correct="false">&lt;header&gt;</button>
+    <button class="quiz-opt" data-correct="true">&lt;thead&gt;</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+  </div>
+</div>`
+},
+
 // ─── UNIT 6: COMPUTATIONAL THINKING ──────────────────────────────────────────
 
 {
@@ -6656,7 +6902,7 @@ angle = 700 × 180 ÷ 1023<br>angle = 123.1…<br>map() gives 123</div>
 // independent content buckets, never merged).
 // ═══════════════════════════════════════════════════════════════════════════
 
-const CODING_ROBOTICS_LESSONS = LESSONS;   // the 47 lessons defined above
+const CODING_ROBOTICS_LESSONS = LESSONS;   // the Grade 8-9 lessons defined above
 
 // CAT and IT content is not written yet — each is pending the official CAPS
 // / IEB source documents so the theory matches the real examined syllabus.
@@ -20282,6 +20528,7 @@ function renderLesson() {
   ccSetupQuiz(les);
   if (window.MiniWord) MiniWord.mountAll(document.getElementById('lessonContent'));
   if (window.CodexElectronics) CodexElectronics.mountAll(document.getElementById('lessonContent'));
+  if (window.CodexTables) CodexTables.mountAll(document.getElementById('lessonContent'));
 
   // Update nav
   document.getElementById('prevBtn').style.visibility = currentLesson === 0 ? 'hidden' : 'visible';

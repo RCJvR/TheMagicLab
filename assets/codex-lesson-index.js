@@ -25,6 +25,7 @@ window.CC_LESSON_INDEX = {
     "coding/lists-links-and-images": "Lists, Links and Images",
     "coding/css-basics-selectors-colours-and-fonts": "CSS Basics: Selectors, Colours and Fonts",
     "coding/css-classes-and-the-box-model": "CSS Classes and the Box Model",
+    "coding/html-tables": "HTML Tables",
     "coding/what-is-computational-thinking": "What is Computational Thinking?",
     "coding/decomposition": "Decomposition",
     "coding/pattern-recognition": "Pattern Recognition",

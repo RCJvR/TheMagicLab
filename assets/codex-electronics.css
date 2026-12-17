@@ -78,3 +78,24 @@
   .el-mem, .el-loop { grid-template-columns: 1fr; }
   .el-mem code, .el-loop > div { min-height: 0; }
 }
+
+/* HTML table tools (Unit 6), drawn by codex-tables.js */
+.ct-code, .el-q code, .lesson-body code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.lesson-body .ct-checks li::before { content: none; }
+.ct-code { display: block; width: 100%; margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); color: var(--text); font-family: var(--font-mono); font-size: 13px; line-height: 1.65; white-space: pre; overflow: auto; tab-size: 2; }
+.ct-tall { max-height: 340px; }
+.ct-edit { height: 340px; resize: vertical; font-size: 14px; }
+.ct-browser { margin: 12px 0 0; }
+.el-tool .ct-browser { margin-bottom: 14px; }
+.ct-browser iframe { display: block; width: 100%; height: 120px; border: 0; background: #fff; }
+.ct-ticks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
+.ct-tick { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; font-size: 13.5px; font-weight: 600; color: var(--text2); cursor: pointer; }
+.ct-tick input { width: 17px; height: 17px; accent-color: var(--t-codex); }
+.ct-tick:has(input:disabled) { opacity: 0.5; cursor: default; }
+.lesson-body .ct-checks { list-style: none; margin: 0 0 12px; padding: 0; }
+.lesson-body .ct-checks li { display: flex; gap: 10px; margin: 0; padding: 5px 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
+.ct-checks .ok { color: var(--text); }
+.ct-mark { width: 1.1em; flex-shrink: 0; font-weight: 800; }
+.ct-checks .ok .ct-mark { color: var(--good); }
+.ct-checks small { display: block; font-size: 13px; color: var(--muted); }
+.ct-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
