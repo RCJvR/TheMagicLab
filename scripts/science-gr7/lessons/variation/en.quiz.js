@@ -1,0 +1,8 @@
+[
+  {text:'What does variation mean?',opts:['The differences between living things of the same species','The number of species in an area','The way a seed is spread','The growth of a living thing'],ans:0,exp:'Variation is about differences within one species, such as the different heights of people.'},
+  {text:'A horse and a donkey can have a mule. Why are they still two different species?',opts:['They have different colours','They eat different food','They live in different places','The mule can almost never have young of its own'],ans:3,exp:'Members of one species must have young that can also breed.'},
+  {text:'Which feature changes little by little, with every value in between?',opts:['Blood type','Height','Whether you have a pierced ear','Whether you can roll your tongue'],ans:1,exp:'Height can have any value in a range, so we put it in groups to draw a graph.'},
+  {text:'What do you expect to see in a graph of the heights of a large class?',opts:['All the bars have the same height','The highest bars are at the two ends','The highest bars are near the middle','There is only one bar'],ans:2,exp:'Most learners are of about average height. Only a few are very short or very tall.'},
+  {text:'What influences your height?',opts:['Only what you inherit','Only the food that you eat','Only the sport that you play','Both what you inherit and things such as food and health'],ans:3,exp:'Height is a mixture of inheritance and surroundings.'},
+  {text:'In a class of 25 learners, 20 can roll their tongue. What percentage is this?',opts:['80%','20%','25%','45%'],ans:0,exp:'20 ÷ 25 × 100 = 80%.'}
+]

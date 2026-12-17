@@ -1,0 +1,4 @@
+    .pname{font-weight:900;font-size:22px;color:#fff}
+    .organs{display:flex;flex-wrap:wrap;gap:8px}
+    .organs button{font-family:var(--fd);font-weight:800;font-size:16px;border-radius:99px;padding:8px 15px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);color:#e3e8ef}
+    .organs button[aria-pressed="true"]{border-color:var(--c);background:var(--c-bg);color:var(--c-soft)}

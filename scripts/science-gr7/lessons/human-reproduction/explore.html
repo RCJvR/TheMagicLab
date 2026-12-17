@@ -1,0 +1,38 @@
+    <div class="sim c-green" id="sim-puberty">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div id="pu-box"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-organs">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="seg" id="or-sex"><button type="button" data-v="m" aria-pressed="true" data-t="orM"></button><button type="button" data-v="f" aria-pressed="false" data-t="orF"></button></div>
+      <div id="or-fig" data-ml-no-theme style="background:#040710;border-radius:12px;padding:8px 12px 10px"></div>
+      <div class="seg" id="or-mode"><button type="button" data-v="learn" aria-pressed="true" data-t="orLearn"></button><button type="button" data-v="test" aria-pressed="false" data-t="orTest"></button></div>
+      <div class="pname" id="or-ask"></div>
+      <div class="organs" id="or-btns"></div>
+      <div class="s-fb info" id="or-fb" aria-live="polite"></div>
+      <div class="score" id="or-score"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-cycle">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="cy-svg" viewBox="0 0 360 320" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div class="seg" id="cy-fert"><button type="button" data-v="n" aria-pressed="true" data-t="cyNo"></button><button type="button" data-v="y" aria-pressed="false" data-t="cyYes"></button></div>
+          <div class="pname" id="cy-name"></div>
+          <label class="ctl-l" for="cy-day"><span id="cy-dayl"></span></label>
+          <input class="slider" id="cy-day" type="range" min="1" max="32" step="1" value="1">
+          <div class="bubble" id="cy-txt" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-myths">
+      <div class="sim-head"><span class="sim-tag" data-t="s4tag"></span><h2 data-t="s4title"></h2><p class="how" data-t="s4how"></p></div>
+      <div class="ml-predict" data-t="s4predict"></div>
+      <div id="my-box"></div>
+    </div>

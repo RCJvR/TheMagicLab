@@ -1,0 +1,8 @@
+[
+  {text:'Wat is die hoofverskil tussen vertebrate en invertebrate?',opts:['Vertebrate is groter','Vertebrate lewe op land','Vertebrate het ’n ruggraat','Vertebrate kan dink'],ans:2,exp:'Vertebrate het ’n ruggraat wat uit werwels bestaan. Invertebrate het nie.'},
+  {text:'Watter groep bevat NET invertebrate?',opts:['Krap, erdwurm, seekat','Slang, slak, spinnekop','Padda, vis, krap','Vlermuis, by, skoenlapper'],ans:0,exp:'’n Krap, ’n erdwurm en ’n seekat het geen ruggraat nie. ’n Slang, ’n padda, ’n vis en ’n vlermuis het wel.'},
+  {text:'’n Dier het ’n klam vel en lê sagte eiers in water. Sy kleintjies haal met kieue asem, en die volwassenes met longe. Aan watter klas behoort dit?',opts:['Visse','Reptiele','Soogdiere','Amfibieë'],ans:3,exp:'Dit is die kenmerke van amfibieë, soos paddas.'},
+  {text:'Hoekom is ’n dolfyn ’n soogdier en nie ’n vis nie?',opts:['Dit is groter as die meeste visse','Dit haal met longe asem en voed sy kleintjies met melk','Dit lewe in die see','Dit het vinne'],ans:1,exp:'Soogdiere haal met longe asem en voed hulle kleintjies met melk. Visse haal met kieue asem.'},
+  {text:'’n Dier het ’n eksoskelet, twee liggaamsdele en agt pote. Wat is dit?',opts:['’n Insek','’n Weekdier','’n Spinagtige','’n Skaaldier'],ans:2,exp:'Spinagtiges, soos spinnekoppe en skerpioene, het twee liggaamsdele en agt pote. Insekte het ses pote.'},
+  {text:'Hoekom werp ’n sprinkaan sy eksoskelet af?',opts:['Die harde bedekking kan nie saam met sy liggaam groei nie','Dit is te warm','Dit wil ’n spinagtige word','Dit het ’n ruggraat gekry'],ans:0,exp:'’n Eksoskelet kan nie groei nie. Die dier werp dit af en maak ’n groter een.'}
+]

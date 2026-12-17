@@ -1,0 +1,8 @@
+[
+  {text:'Wat veroorsaak die veranderinge van puberteit?',opts:['Te min slaap','Kieme','Hormone in die bloed','Te veel suiker'],ans:2,exp:'Hormone is chemiese boodskappers. Testosteroon en estrogeen veroorsaak die meeste van die veranderinge.'},
+  {text:'Watter verandering gebeur met seuns én meisies?',opts:['Hare groei onder die arms','Borste ontwikkel','Menstruasie begin','Spermselle word gemaak'],ans:0,exp:'Seuns en meisies kry albei hare onder die arms. Die ander veranderinge gebeur hoofsaaklik met een van die twee.'},
+  {text:'Waar vind bevrugting by mense plaas?',opts:['In die vagina','In die ovarium','In die testis','In die eierleier'],ans:3,exp:'Die sperm ontmoet die eiersel in die eierleier. Die bevrugte eiersel beweeg dan na die uterus.'},
+  {text:'Wat gebeur met die voering van die uterus wanneer die eiersel nie bevrug word nie?',opts:['Dit verander in ’n eiersel','Dit breek af en verlaat die liggaam tydens menstruasie','Dit bly nege maande lank dik','Dit beweeg na die ovarium'],ans:1,exp:'Die voering is nie meer nodig nie. Dit breek af, en ’n nuwe siklus begin.'},
+  {text:'Hoe kan MIV van een mens na ’n ander versprei?',opts:['Deur ’n drukkie','Deur ’n gedeelde toilet','Deur onbeskermde seks','Deur muskietbyte'],ans:2,exp:'MIV versprei deur onbeskermde seks, besmette bloed en van ’n ma na haar baba.'},
+  {text:'Watter metode voorkom altyd swangerskap én seksueel oordraagbare infeksies?',opts:['Om nie seks te hê nie','Die voorbehoedpil','’n Voorbehoedinspuiting','Om goed te was'],ans:0,exp:'Net onthouding (om nie seks te hê nie) werk elke keer. Kondome verminder albei risiko’s, maar nie tot nul nie.'}
+]

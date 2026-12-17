@@ -1,0 +1,8 @@
+[
+  {text:'What is the main difference between vertebrates and invertebrates?',opts:['Vertebrates are bigger','Vertebrates live on land','Vertebrates have a backbone','Vertebrates can think'],ans:2,exp:'Vertebrates have a backbone made of vertebrae. Invertebrates do not.'},
+  {text:'Which group contains ONLY invertebrates?',opts:['Crab, earthworm, octopus','Snake, snail, spider','Frog, fish, crab','Bat, bee, butterfly'],ans:0,exp:'A crab, an earthworm and an octopus have no backbone. A snake, a frog, a fish and a bat do.'},
+  {text:'An animal has moist skin and lays soft eggs in water. Its young breathe with gills, and the adults with lungs. To which class does it belong?',opts:['Fish','Reptiles','Mammals','Amphibians'],ans:3,exp:'These are the characteristics of amphibians, such as frogs.'},
+  {text:'Why is a dolphin a mammal and not a fish?',opts:['It is bigger than most fish','It breathes with lungs and feeds its young on milk','It lives in the sea','It has fins'],ans:1,exp:'Mammals breathe with lungs and feed their young on milk. Fish breathe with gills.'},
+  {text:'An animal has an exoskeleton, two body parts and eight legs. What is it?',opts:['An insect','A mollusc','An arachnid','A crustacean'],ans:2,exp:'Arachnids, such as spiders and scorpions, have two body parts and eight legs. Insects have six legs.'},
+  {text:'Why does a locust shed its exoskeleton?',opts:['The hard covering cannot grow with its body','It is too warm','It wants to become an arachnid','It has grown a backbone'],ans:0,exp:'An exoskeleton cannot grow. The animal sheds it and makes a bigger one.'}
+]

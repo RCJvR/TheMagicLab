@@ -62,7 +62,14 @@ window.SS_LESSON_INDEX = {
     "systems/moon-mars-rovers": "Systems to explore the Moon and Mars"
   },
   7: {
-    "life/biodiversity": "Biodiversity & classification",
+    "life/biosphere": "The Biosphere",
+    "life/biodiversity": "Biodiversity and Classification",
+    "life/animal-diversity": "The Diversity of Animals",
+    "life/plant-diversity": "The Diversity of Plants",
+    "life/flowers-pollination": "Flowers and Pollination",
+    "life/fertilisation-seeds": "Fertilisation, Fruit and Seeds",
+    "life/human-reproduction": "Human Reproduction",
+    "life/variation": "Variation",
     "matter/separating-mixtures": "Separating mixtures",
     "energy/energy-forms": "Forms of energy (KE & PE)",
     "earth/seasons": "Seasons & Earth's tilt",

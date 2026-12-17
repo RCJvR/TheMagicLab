@@ -4641,9 +4641,44 @@ window.ML_LESSON_CATALOG = {
       "group": "Grade 7 — Life & Living",
       "lessons": [
         {
-          "value": "Biodiversity & classification",
-          "label": "Biodiversity & classification",
+          "value": "The Biosphere",
+          "label": "The Biosphere",
+          "ref": "ss:7:life/biosphere"
+        },
+        {
+          "value": "Biodiversity and Classification",
+          "label": "Biodiversity and Classification",
           "ref": "ss:7:life/biodiversity"
+        },
+        {
+          "value": "The Diversity of Animals",
+          "label": "The Diversity of Animals",
+          "ref": "ss:7:life/animal-diversity"
+        },
+        {
+          "value": "The Diversity of Plants",
+          "label": "The Diversity of Plants",
+          "ref": "ss:7:life/plant-diversity"
+        },
+        {
+          "value": "Flowers and Pollination",
+          "label": "Flowers and Pollination",
+          "ref": "ss:7:life/flowers-pollination"
+        },
+        {
+          "value": "Fertilisation, Fruit and Seeds",
+          "label": "Fertilisation, Fruit and Seeds",
+          "ref": "ss:7:life/fertilisation-seeds"
+        },
+        {
+          "value": "Human Reproduction",
+          "label": "Human Reproduction",
+          "ref": "ss:7:life/human-reproduction"
+        },
+        {
+          "value": "Variation",
+          "label": "Variation",
+          "ref": "ss:7:life/variation"
         }
       ]
     },

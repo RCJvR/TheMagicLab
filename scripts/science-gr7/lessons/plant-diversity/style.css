@@ -1,0 +1,5 @@
+    .pname{font-weight:900;font-size:22px;color:#fff}
+    .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .duo figure{margin:0;text-align:center}
+    .duo figcaption{font-weight:900;font-size:17px;color:#fff;margin-bottom:6px}
+    .duo svg{width:100%;max-width:220px}

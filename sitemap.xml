@@ -2378,7 +2378,7 @@
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr7/earth/earth-moon.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr7/earth/seasons.html</loc>
@@ -2389,8 +2389,101 @@
     <lastmod>2026-11-15</lastmod>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/animal-diversity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/biodiversity.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biodiversity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biodiversity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/biodiversity.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/science-sage/gr7/life/biodiversity.html</loc>
     <lastmod>2026-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biodiversity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biodiversity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/biodiversity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/biosphere.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biosphere.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biosphere.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/biosphere.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/biosphere.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biosphere.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/biosphere.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/biosphere.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/fertilisation-seeds.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/flowers-pollination.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/human-reproduction.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/plant-diversity.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/variation.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/variation.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/variation.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/variation.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/science-sage/gr7/life/variation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/variation.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/science-sage/gr7/life/variation.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/science-sage/gr7/life/variation.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/science-sage/gr7/matter/separating-mixtures.html</loc>

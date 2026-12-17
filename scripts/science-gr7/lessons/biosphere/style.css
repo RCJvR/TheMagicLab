@@ -1,0 +1,2 @@
+    .trays{display:grid;grid-template-columns:1fr;gap:10px}
+    .stage.wide svg{max-width:620px}

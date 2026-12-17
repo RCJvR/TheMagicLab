@@ -1,0 +1,29 @@
+    <div class="sim c-green" id="sim-pairs">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div id="pr-box"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-heights">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="stage wide graph" data-ml-no-theme><svg id="hg-svg" viewBox="0 0 420 260" role="group" data-ta="s2aria"></svg></div>
+      <div class="pname" id="hg-ask"></div>
+      <div class="row"><button class="btn" type="button" id="hg-all" data-t="hgAll"></button><button class="btn ghost" type="button" id="hg-new" data-t="hgNew"></button><span class="score" id="hg-n"></span></div>
+      <div class="s-fb info" id="hg-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-survey">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="seg" id="sv-trait"><button type="button" data-v="tongue" aria-pressed="true" data-t="svT1"></button><button type="button" data-v="hand" aria-pressed="false" data-t="svT2"></button><button type="button" data-v="lobe" aria-pressed="false" data-t="svT3"></button></div>
+      <div class="lab">
+        <div class="controls">
+          <div><label class="ctl-l" for="sv-a"><span id="sv-al"></span></label><input class="slider" id="sv-a" type="range" min="0" max="40" value="14"></div>
+          <div><label class="ctl-l" for="sv-b"><span id="sv-bl"></span></label><input class="slider" id="sv-b" type="range" min="0" max="40" value="6"></div>
+          <div class="sumline" id="sv-sum" aria-live="polite"></div>
+        </div>
+        <div class="stage" data-ml-no-theme><svg id="sv-svg" viewBox="0 0 300 250" role="img" data-ta="s3aria"></svg></div>
+      </div>
+      <div class="s-fb info" id="sv-fb" aria-live="polite"></div>
+    </div>

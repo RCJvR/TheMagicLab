@@ -1,0 +1,5 @@
+    .clues{display:flex;flex-direction:column;gap:8px;min-height:150px}
+    .clues div{border:1px solid var(--c-line);background:var(--c-bg);border-radius:12px;padding:10px 14px;font-size:17px;font-weight:700;line-height:1.4;color:#f2f5f9}
+    .sname{font-weight:900;font-size:22px;color:#fff}
+    #sn-svg [data-k]:focus-visible .spot{stroke:#fff;stroke-width:4}
+    .three{display:grid;grid-template-columns:1fr 1fr;gap:10px}

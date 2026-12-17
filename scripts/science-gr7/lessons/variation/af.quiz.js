@@ -1,0 +1,8 @@
+[
+  {text:'Wat beteken variasie?',opts:['Die verskille tussen lewende dinge van dieselfde spesie','Die getal spesies in ’n gebied','Die manier waarop ’n saad versprei word','Die groei van ’n lewende ding'],ans:0,exp:'Variasie gaan oor verskille binne een spesie, soos mense se verskillende lengtes.'},
+  {text:'’n Perd en ’n donkie kan ’n muil hê. Hoekom is hulle steeds twee verskillende spesies?',opts:['Hulle het verskillende kleure','Hulle eet verskillende kos','Hulle lewe op verskillende plekke','Die muil kan byna nooit self kleintjies kry nie'],ans:3,exp:'Lede van een spesie moet kleintjies hê wat ook kan voortplant.'},
+  {text:'Watter kenmerk verander bietjie vir bietjie, met elke waarde tussenin?',opts:['Bloedgroep','Lengte','Of jy ’n gaatjie in jou oor het','Of jy jou tong kan rol'],ans:1,exp:'Lengte kan enige waarde binne ’n reeks hê, en daarom deel ons dit in groepe in om ’n grafiek te teken.'},
+  {text:'Wat verwag jy om in ’n grafiek van ’n groot klas se lengtes te sien?',opts:['Al die stawe is ewe hoog','Die hoogste stawe is aan die twee kante','Die hoogste stawe is naby die middel','Daar is net een staaf'],ans:2,exp:'Die meeste leerders is omtrent gemiddeld lank. Net ’n paar is baie kort of baie lank.'},
+  {text:'Wat beïnvloed jou lengte?',opts:['Net wat jy erf','Net die kos wat jy eet','Net die sport wat jy speel','Wat jy erf én dinge soos kos en gesondheid'],ans:3,exp:'Lengte is ’n mengsel van oorerwing en omgewing.'},
+  {text:'In ’n klas van 25 leerders kan 20 hulle tong rol. Watter persentasie is dit?',opts:['80%','20%','25%','45%'],ans:0,exp:'20 ÷ 25 × 100 = 80%.'}
+]

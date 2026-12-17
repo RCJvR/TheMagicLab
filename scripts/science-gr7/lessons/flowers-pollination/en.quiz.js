@@ -1,0 +1,8 @@
+[
+  {text:'Which part of the flower makes pollen?',opts:['Stigma','Petal','Anther','Ovary'],ans:2,exp:'The anther, at the top of the stamen, makes pollen. Pollen contains the male sex cells.'},
+  {text:'What is the function of the sepals?',opts:['They protect the flower bud','They make the nectar','They receive the pollen','They contain the ovules'],ans:0,exp:'The sepals are the small green leaves that cover and protect the bud.'},
+  {text:'What is pollination?',opts:['The joining of a male and a female sex cell','The growth of a seed into a plant','The spreading of seeds','The transfer of pollen to the stigma of a flower of the same species'],ans:3,exp:'Pollination is only the transfer of pollen. The joining of the sex cells, called fertilisation, comes later.'},
+  {text:'A bee carries pollen from a lavender flower to a daisy. What will happen?',opts:['A new kind of plant will grow','No seeds will form from this pollen, because the species differ','The daisy will turn purple','The daisy will make twice as many seeds'],ans:1,exp:'Pollen must come from a flower of the same species.'},
+  {text:'A plant has tiny green flowers without scent, with long stamens that hang out. How is it most probably pollinated?',opts:['By birds','By bees','By wind','By bats'],ans:2,exp:'Wind-pollinated flowers do not need to attract animals. Their hanging anthers let the wind blow the pollen away.'},
+  {text:'Why would a farmer bring beehives to an apple orchard?',opts:['Bees pollinate the blossoms, so that more apples form','Bees eat the insects on the trees','Bees give the trees water','Bees keep the birds away'],ans:0,exp:'Without pollination, the blossoms cannot form seeds and fruit.'}
+]

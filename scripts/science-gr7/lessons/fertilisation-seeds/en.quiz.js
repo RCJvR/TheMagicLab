@@ -1,0 +1,8 @@
+[
+  {text:'How does fertilisation differ from pollination?',opts:['They are the same','Fertilisation is the joining of a male and a female sex cell','Fertilisation happens first','Fertilisation is done by bees'],ans:1,exp:'Pollination brings the pollen to the stigma. Fertilisation happens later, when the sex cells join inside the ovule.'},
+  {text:'What is the job of the pollen tube?',opts:['To attract insects','To make nectar','To protect the fruit','To carry the male sex cells to the ovule'],ans:3,exp:'The pollen tube grows down the style and takes the male sex cells to the ovule.'},
+  {text:'Into what does the ovary develop after fertilisation?',opts:['The fruit','A petal','The root','Pollen'],ans:0,exp:'The ovary becomes the fruit, and the ovules inside become the seeds.'},
+  {text:'Why is a tomato a fruit to a scientist?',opts:['It is sweet','It is red','It grew from the ovary of a flower and contains seeds','It grows above the ground'],ans:2,exp:'A fruit develops from the ovary and contains the seeds.'},
+  {text:'A seed is light and has a fluffy parachute. How is it spread?',opts:['By wind','By water','By animals that eat it','By bursting'],ans:0,exp:'The fluff catches the wind and carries the seed far from the parent plant.'},
+  {text:'Why is it good for a plant if its seeds land far away?',opts:['The seeds become bigger','The young plants do not have to share light, water and minerals with the parent','Seeds do not need soil','The parent plant can then flower again'],ans:1,exp:'Close to the parent plant the young plants would have to share everything that they need.'}
+]

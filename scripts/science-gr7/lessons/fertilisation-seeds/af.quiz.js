@@ -1,0 +1,8 @@
+[
+  {text:'Hoe verskil bevrugting van bestuiwing?',opts:['Hulle is dieselfde','Bevrugting is die vereniging van ’n manlike en ’n vroulike geslagsel','Bevrugting gebeur eerste','Bevrugting word deur bye gedoen'],ans:1,exp:'Bestuiwing bring die stuifmeel na die stempel. Bevrugting gebeur later, wanneer die geslagselle binne-in die saadknop verenig.'},
+  {text:'Wat is die taak van die stuifmeelbuis?',opts:['Om insekte te lok','Om nektar te maak','Om die vrug te beskerm','Om die manlike geslagselle na die saadknop te dra'],ans:3,exp:'Die stuifmeelbuis groei deur die styl af en neem die manlike geslagselle na die saadknop.'},
+  {text:'Waarin ontwikkel die vrugbeginsel na bevrugting?',opts:['Die vrug','’n Kroonblaar','Die wortel','Stuifmeel'],ans:0,exp:'Die vrugbeginsel word die vrug, en die saadknoppe daarbinne word die sade.'},
+  {text:'Hoekom is ’n tamatie vir ’n wetenskaplike ’n vrug?',opts:['Dit is soet','Dit is rooi','Dit het uit die vrugbeginsel van ’n blom gegroei en bevat sade','Dit groei bo die grond'],ans:2,exp:'’n Vrug ontwikkel uit die vrugbeginsel en bevat die sade.'},
+  {text:'’n Saad is lig en het ’n donsige valskerm. Hoe word dit versprei?',opts:['Deur wind','Deur water','Deur diere wat dit eet','Deur oop te bars'],ans:0,exp:'Die dons vang die wind en dra die saad ver van die ouerplant af weg.'},
+  {text:'Hoekom is dit goed vir ’n plant as sy sade ver weg land?',opts:['Die sade word groter','Die jong plante hoef nie lig, water en minerale met die ouerplant te deel nie','Sade het nie grond nodig nie','Die ouerplant kan dan weer blom'],ans:1,exp:'Naby die ouerplant sou die jong plante alles moes deel wat hulle nodig het.'}
+]

@@ -1,0 +1,4 @@
+    .pname{font-weight:900;font-size:22px;color:#fff}
+    .sumline{font-family:var(--fm);font-size:17px;line-height:1.6;color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+    .bar-hit{cursor:pointer;outline:none}
+    .bar-hit:focus-visible rect{stroke:#fff;stroke-width:3}
