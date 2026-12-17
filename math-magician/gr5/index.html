@@ -1622,8 +1622,8 @@ async function _restoreProgress() {
   const ids = new Set(), names = new Set();
   rows.forEach(r => {
     const id = r.metadata && r.metadata.topicId;
-    if (id != null) { if (r.grade === 4) ids.add(id); }
-    else if (r.topic && (r.grade == null || r.grade === 4)) names.add(r.topic);
+    if (id != null) { if (r.grade === GRADE) ids.add(id); }
+    else if (r.topic && (r.grade == null || r.grade === GRADE)) names.add(r.topic);
   });
   if (!ids.size && !names.size) return;
   TOPICS.forEach(t => {
