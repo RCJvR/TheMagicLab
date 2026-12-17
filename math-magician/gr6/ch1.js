@@ -1002,8 +1002,8 @@ MathMagician.registerChapter(1, {
      },
      {
       "num": "Q19a",
-      "ans": "—",
-      "note": "1 has only one factor. A prime number has exactly two."
+      "ans": "1 has only one factor. A prime number has exactly two.",
+      "note": ""
      },
      {
       "num": "Q19b",

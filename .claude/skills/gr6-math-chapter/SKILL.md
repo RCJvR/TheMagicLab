@@ -23,11 +23,11 @@ Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Gra
 | 2 | Number Sentences — **built** | 11 | Long Division |
 | 3 | Addition and Subtraction — **built** | 12 | Decimal Fractions |
 | 4 | Common Fractions — **built** | 13 | 3-D Objects and Views |
-| 5 | Adding and Subtracting Fractions | 14 | Symmetry, Transformations and Position |
-| 6 | Time | 15 | Length, Mass, Capacity and Temperature |
-| 7 | 2-D Shapes and Angles | 16 | Percentages |
-| 8 | Data Handling | 17 | Financial Mathematics |
-| 9 | Patterns | 18 | Perimeter, Area, Volume and Probability |
+| 5 | Adding and Subtracting Fractions — **built** | 14 | Symmetry, Transformations and Position |
+| 6 | Time — **built** | 15 | Length, Mass, Capacity and Temperature |
+| 7 | 2-D Shapes and Angles — **built** | 16 | Percentages |
+| 8 | Data Handling — **built** | 17 | Financial Mathematics |
+| 9 | Patterns — **built** | 18 | Perimeter, Area, Volume and Probability |
 
 (List approved by the user 2026-12-17.)
 
@@ -35,3 +35,9 @@ Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Gra
 - Copying a grade's `index.html`: also change `MMResults.record(5, …)` and the two `r.grade === 4` tests in `_restoreProgress`.
 - Practice help loads a moment after the question: wait ~30 ms before testing level and hint.
 - Carry digits in `.g4-col` need `font-size:inherit`, or they do not sit above their columns.
+- Workbook answers: the key shows `ans` in bold and the note in small print below. Word answers go in `ans` as `[en, af]`; `'—'` promotes the note to the answer.
+- `figs.css` inverts lesson SVGs in light mode. The gr6 page exempts any SVG that uses `stroke="currentColor"` or `fill="currentColor"`, so one drawing must use either currentColor or fixed light colours (#fff …), never both.
+- Shared figures: Ch 6 `clock`; Ch 7 `fig` (polygon), `ang`, `flower`; Ch 8 `dbar`, `tally`, `picto`, `pie`; Ch 9 `flow`, `sticks`. `adapt()` in `sims_ch9.js` reuses a Grade 5 sim and throws if its source text changed.
+- Time zones use standard time (no daylight saving). Angles: no degrees on screen.
+- Number boxes inside tables need about 52 px and `padding:8px 3px` for 3 digits. The `alarm` sticker is a siren, not a clock.
+- `MMAnswer.matches(answer, question)` takes the question object.

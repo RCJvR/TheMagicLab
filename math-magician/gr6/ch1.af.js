@@ -1002,8 +1002,8 @@ MathMagician.registerChapter(1, {
      },
      {
       "num": "Q19a",
-      "ans": "—",
-      "note": "1 het net een faktor. 'n Priemgetal het presies twee."
+      "ans": "1 het net een faktor. 'n Priemgetal het presies twee.",
+      "note": ""
      },
      {
       "num": "Q19b",

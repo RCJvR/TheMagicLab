@@ -2229,6 +2229,136 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 6 — Ch 5 — Adding and Subtracting Fractions",
+      "lessons": [
+        {
+          "value": "Adding fractions",
+          "label": "Adding fractions",
+          "ref": "mm:6:501"
+        },
+        {
+          "value": "Subtracting fractions",
+          "label": "Subtracting fractions",
+          "ref": "mm:6:502"
+        },
+        {
+          "value": "Adding mixed numbers",
+          "label": "Adding mixed numbers",
+          "ref": "mm:6:503"
+        },
+        {
+          "value": "Subtracting mixed numbers",
+          "label": "Subtracting mixed numbers",
+          "ref": "mm:6:504"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 6 — Time",
+      "lessons": [
+        {
+          "value": "12-hour and 24-hour time",
+          "label": "12-hour and 24-hour time",
+          "ref": "mm:6:601"
+        },
+        {
+          "value": "Units of time",
+          "label": "Units of time",
+          "ref": "mm:6:602"
+        },
+        {
+          "value": "How long does it take?",
+          "label": "How long does it take?",
+          "ref": "mm:6:603"
+        },
+        {
+          "value": "Time zones",
+          "label": "Time zones",
+          "ref": "mm:6:604"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 7 — 2-D Shapes and Angles",
+      "lessons": [
+        {
+          "value": "Naming 2-D shapes",
+          "label": "Naming 2-D shapes",
+          "ref": "mm:6:701"
+        },
+        {
+          "value": "Rectangles and parallelograms",
+          "label": "Rectangles and parallelograms",
+          "ref": "mm:6:702"
+        },
+        {
+          "value": "Kinds of angles",
+          "label": "Kinds of angles",
+          "ref": "mm:6:703"
+        },
+        {
+          "value": "Angles in shapes",
+          "label": "Angles in shapes",
+          "ref": "mm:6:704"
+        },
+        {
+          "value": "Circles with compasses",
+          "label": "Circles with compasses",
+          "ref": "mm:6:705"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 8 — Data Handling",
+      "lessons": [
+        {
+          "value": "Collecting and sorting data",
+          "label": "Collecting and sorting data",
+          "ref": "mm:6:801"
+        },
+        {
+          "value": "Mode and median",
+          "label": "Mode and median",
+          "ref": "mm:6:802"
+        },
+        {
+          "value": "Double bar graphs",
+          "label": "Double bar graphs",
+          "ref": "mm:6:803"
+        },
+        {
+          "value": "Pictographs and pie charts",
+          "label": "Pictographs and pie charts",
+          "ref": "mm:6:804"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 9 — Patterns",
+      "lessons": [
+        {
+          "value": "Number sequences",
+          "label": "Number sequences",
+          "ref": "mm:6:901"
+        },
+        {
+          "value": "Flow diagrams",
+          "label": "Flow diagrams",
+          "ref": "mm:6:902"
+        },
+        {
+          "value": "Finding the rule",
+          "label": "Finding the rule",
+          "ref": "mm:6:903"
+        },
+        {
+          "value": "Patterns in pictures",
+          "label": "Patterns in pictures",
+          "ref": "mm:6:904"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

@@ -56,7 +56,7 @@ function writeChapter(num, CH, TOPICS, OUT, grade = 4) {
       t.wb[lang].forEach(w => {
         qn++;
         qs.push({ num: String(qn), text: w.t, parts: w.p.map((p, j) => ({ label: w.p.length > 1 ? String.fromCharCode(97 + j) + ')' : '', text: p, marks: w.m[j] })) });
-        w.p.forEach((_, j) => { const a = t.wb.ans[ai++]; ans.push({ num: 'Q' + qn + (w.p.length > 1 ? String.fromCharCode(97 + j) : ''), ans: a[0], note: lang === 'en' ? a[1] : a[2] }); });
+        w.p.forEach((_, j) => { const a = t.wb.ans[ai++]; ans.push({ num: 'Q' + qn + (w.p.length > 1 ? String.fromCharCode(97 + j) : ''), ans: Array.isArray(a[0]) ? a[0][lang === 'en' ? 0 : 1] : a[0], note: lang === 'en' ? a[1] : a[2] }); });
       });
       if (ai !== t.wb.ans.length) throw new Error(`Topic ${t.id}: ${t.wb.ans.length} answers for ${ai} workbook parts`);
       wbTopics.push({ name: t.name[lang], questions: qs }); akTopics.push({ name: t.name[lang], answers: ans });

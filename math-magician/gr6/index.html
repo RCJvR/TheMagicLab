@@ -534,6 +534,8 @@
     .g4-input { font: inherit; font-size: 20px; width: 130px; padding: 8px 12px; border-radius: 10px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
     .g4-big { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 900; font-size: 30px; color: #fff; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
     .g4-stage { background: #0d1016; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 8px; margin: 10px 0; }
+    /* figs.css inverts lesson drawings in light mode; drawings in the text colour have already changed with the theme */
+    html[data-theme="light"] .lesson-body svg:not(.mf):has([stroke="currentColor"], [fill="currentColor"]) { filter: none; }
     .g4-stage svg { width: 100%; max-width: 680px; display: block; margin: 0 auto; }
     .g4-out { border-radius: 12px; padding: 10px 14px; font-size: 18px; line-height: 1.5; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); color: #e3e8ef; margin-top: 8px; }
     .g4-out.good { background: rgba(34,197,94,0.10); border-color: rgba(34,197,94,0.35); color: #bbf7d0; }
@@ -619,11 +621,11 @@ const CHAPTER_MANIFEST = [
   { num:  2, name: "Number Sentences", nameAf: "Getallesinne", topics: 4, file: "ch2.js", fileAf: "ch2.af.js" },
   { num:  3, name: "Addition and Subtraction", nameAf: "Optel en Aftrek", topics: 4, file: "ch3.js", fileAf: "ch3.af.js" },
   { num:  4, name: "Common Fractions", nameAf: "Gewone Breuke", topics: 4, file: "ch4.js", fileAf: "ch4.af.js" },
-  { num:  5, name: "Adding and Subtracting Fractions", nameAf: "Breuke Optel en Aftrek", topics: 0, file: null, fileAf: null },
-  { num:  6, name: "Time", nameAf: "Tyd", topics: 0, file: null, fileAf: null },
-  { num:  7, name: "2-D Shapes and Angles", nameAf: "2D-vorms en Hoeke", topics: 0, file: null, fileAf: null },
-  { num:  8, name: "Data Handling", nameAf: "Datahantering", topics: 0, file: null, fileAf: null },
-  { num:  9, name: "Patterns", nameAf: "Patrone", topics: 0, file: null, fileAf: null },
+  { num:  5, name: "Adding and Subtracting Fractions", nameAf: "Breuke Optel en Aftrek", topics: 4, file: "ch5.js", fileAf: "ch5.af.js" },
+  { num:  6, name: "Time", nameAf: "Tyd", topics: 4, file: "ch6.js", fileAf: "ch6.af.js" },
+  { num:  7, name: "2-D Shapes and Angles", nameAf: "2D-vorms en Hoeke", topics: 5, file: "ch7.js", fileAf: "ch7.af.js" },
+  { num:  8, name: "Data Handling", nameAf: "Datahantering", topics: 4, file: "ch8.js", fileAf: "ch8.af.js" },
+  { num:  9, name: "Patterns", nameAf: "Patrone", topics: 4, file: "ch9.js", fileAf: "ch9.af.js" },
   { num: 10, name: "Multiplication, Ratio and Rate", nameAf: "Vermenigvuldiging, Verhouding en Koers", topics: 0, file: null, fileAf: null },
   { num: 11, name: "Long Division", nameAf: "Langdeling", topics: 0, file: null, fileAf: null },
   { num: 12, name: "Decimal Fractions", nameAf: "Desimale Breuke", topics: 0, file: null, fileAf: null },

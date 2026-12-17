@@ -29,7 +29,8 @@ function topic(t) {
     wb: {
       en: t.wb.map(w => ({ t: nbsp(w[0]), p: w[2].map(p => nbsp(p[0])), m: w[2].map(p => p[2]) })),
       af: t.wb.map(w => ({ t: nbsp(w[1]), p: w[2].map(p => nbsp(p[1] === null ? p[0] : p[1])), m: w[2].map(p => p[2]) })),
-      ans: t.wb.flatMap(w => w[2].map(p => [p[3], nbsp(p[4] || ''), nbsp(p[5] === undefined ? p[4] || '' : p[5])]))
+      // An answer may be [en, af]. '—' means: there is no short answer, so the note itself becomes the answer.
+      ans: t.wb.flatMap(w => w[2].map(p => { const n = [nbsp(p[4] || ''), nbsp(p[5] === undefined ? p[4] || '' : p[5])]; return p[3] === '—' ? [n, '', ''] : [Array.isArray(p[3]) ? p[3].map(nbsp) : p[3], ...n]; }))
     }
   };
 }
