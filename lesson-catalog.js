@@ -2599,6 +2599,191 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 7 — Ch 1 — Whole Numbers",
+      "lessons": [
+        {
+          "value": "Ordering and comparing",
+          "label": "Ordering and comparing",
+          "ref": "mm:7:101"
+        },
+        {
+          "value": "Rounding off",
+          "label": "Rounding off",
+          "ref": "mm:7:102"
+        },
+        {
+          "value": "Properties of numbers",
+          "label": "Properties of numbers",
+          "ref": "mm:7:103"
+        },
+        {
+          "value": "Add, subtract and multiply",
+          "label": "Add, subtract and multiply",
+          "ref": "mm:7:104"
+        },
+        {
+          "value": "Long division",
+          "label": "Long division",
+          "ref": "mm:7:105"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 2 — Multiples, Factors and Primes",
+      "lessons": [
+        {
+          "value": "Multiples and the LCM",
+          "label": "Multiples and the LCM",
+          "ref": "mm:7:201"
+        },
+        {
+          "value": "Factors and prime numbers",
+          "label": "Factors and prime numbers",
+          "ref": "mm:7:202"
+        },
+        {
+          "value": "Prime factors",
+          "label": "Prime factors",
+          "ref": "mm:7:203"
+        },
+        {
+          "value": "HCF and LCM",
+          "label": "HCF and LCM",
+          "ref": "mm:7:204"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 3 — Ratio, Rate and Financial Maths",
+      "lessons": [
+        {
+          "value": "Ratio",
+          "label": "Ratio",
+          "ref": "mm:7:301"
+        },
+        {
+          "value": "Sharing in a ratio",
+          "label": "Sharing in a ratio",
+          "ref": "mm:7:302"
+        },
+        {
+          "value": "Rate and speed",
+          "label": "Rate and speed",
+          "ref": "mm:7:303"
+        },
+        {
+          "value": "Profit, loss and discount",
+          "label": "Profit, loss and discount",
+          "ref": "mm:7:304"
+        },
+        {
+          "value": "Budgets and accounts",
+          "label": "Budgets and accounts",
+          "ref": "mm:7:305"
+        },
+        {
+          "value": "Loans and simple interest",
+          "label": "Loans and simple interest",
+          "ref": "mm:7:306"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 4 — Exponents",
+      "lessons": [
+        {
+          "value": "Exponential form",
+          "label": "Exponential form",
+          "ref": "mm:7:401"
+        },
+        {
+          "value": "Squares and square roots",
+          "label": "Squares and square roots",
+          "ref": "mm:7:402"
+        },
+        {
+          "value": "Cubes and cube roots",
+          "label": "Cubes and cube roots",
+          "ref": "mm:7:403"
+        },
+        {
+          "value": "Order of operations",
+          "label": "Order of operations",
+          "ref": "mm:7:404"
+        },
+        {
+          "value": "Problems with exponents",
+          "label": "Problems with exponents",
+          "ref": "mm:7:405"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 5 — Angles and Constructions",
+      "lessons": [
+        {
+          "value": "Measuring angles",
+          "label": "Measuring angles",
+          "ref": "mm:7:501"
+        },
+        {
+          "value": "Drawing angles",
+          "label": "Drawing angles",
+          "ref": "mm:7:502"
+        },
+        {
+          "value": "Drawing circles",
+          "label": "Drawing circles",
+          "ref": "mm:7:503"
+        },
+        {
+          "value": "Parallel and perpendicular",
+          "label": "Parallel and perpendicular",
+          "ref": "mm:7:504"
+        },
+        {
+          "value": "Constructing shapes",
+          "label": "Constructing shapes",
+          "ref": "mm:7:505"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 6 — 2-D Shapes and Straight Lines",
+      "lessons": [
+        {
+          "value": "Lines, rays and segments",
+          "label": "Lines, rays and segments",
+          "ref": "mm:7:601"
+        },
+        {
+          "value": "Triangles",
+          "label": "Triangles",
+          "ref": "mm:7:602"
+        },
+        {
+          "value": "Quadrilaterals",
+          "label": "Quadrilaterals",
+          "ref": "mm:7:603"
+        },
+        {
+          "value": "Parts of a circle",
+          "label": "Parts of a circle",
+          "ref": "mm:7:604"
+        },
+        {
+          "value": "Congruent and similar",
+          "label": "Congruent and similar",
+          "ref": "mm:7:605"
+        },
+        {
+          "value": "Unknown sides and angles",
+          "label": "Unknown sides and angles",
+          "ref": "mm:7:606"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

@@ -1,0 +1,19 @@
+// Grade 7 Math Magician, Chapter 3 sims (ratio, rate and finance): data makers and figures for the shared engine `multi`. Money is in cents; d.w is in hundredths.
+const { inp } = require('../math-gr6/sims_ch15.js'), { R, sel, slip } = require('../math-gr6/sims_ch17.js');
+Object.assign(exports, { inp, R, sel, slip });
+/* Bar of equal parts: one colour for each share. cnt = [2, 3], labels under each share, t = text inside every part. */
+exports.bars = (cnt, labels, t, w) => { const n = cnt.reduce((a, b) => a + b, 0), u = 384 / n, C = ['#f59e0b', '#38bdf8', '#9ed43c']; let x = 8, g = ''; cnt.forEach((c, i) => { const x0 = x; for (let k = 0; k < c; k++) { g += '<rect x="' + x.toFixed(1) + '" y="6" width="' + u.toFixed(1) + '" height="46" fill="' + C[i] + '" fill-opacity=".45" stroke="currentColor" stroke-width="2"/>' + (t ? '<text x="' + (x + u / 2).toFixed(1) + '" y="35" font-size="17" font-weight="800" text-anchor="middle" fill="currentColor">' + t + '</text>' : ''); x += u; } g += '<text x="' + ((x0 + x) / 2).toFixed(1) + '" y="74" font-size="18" font-weight="700" text-anchor="middle" fill="currentColor">' + labels[i] + '</text>'; }); return '<svg viewBox="0 0 400 82" style="width:100%;max-width:' + (w || 440) + 'px;display:block;margin:8px auto" role="img" aria-hidden="true">' + g + '</svg>'; };
+/* a orange and b blue beads */
+exports.beads = (a, b, w) => { let g = ''; for (let i = 0; i < a + b; i++) g += '<circle cx="' + (18 + (i % 12) * 33) + '" cy="' + (18 + Math.floor(i / 12) * 34) + '" r="13" fill="' + (i < a ? '#f59e0b' : '#38bdf8') + '" stroke="currentColor" stroke-width="2"/>'; return '<svg viewBox="0 0 400 ' + (Math.ceil((a + b) / 12) * 34 + 4) + '" style="width:100%;max-width:' + (w || 440) + 'px;display:block;margin:8px auto" role="img" aria-hidden="true">' + g + '</svg>'; };
+/* 301 Beads in simplest form, and the fraction of the whole */
+exports.g301 = rnd => { const gcd = (x, y) => y ? gcd(y, x % y) : x; let p, q, m; do { p = rnd(1, 5); q = rnd(1, 7); m = rnd(2, 6); } while (p === q || gcd(p, q) > 1 || (p + q) * m > 36); return { k: p + '-' + q, p, q, m, a: p * m, b: q * m, w: [m * 100, p * 100, q * 100, (p + q) * m * 100] }; };
+/* 302 Share an amount in a ratio */
+exports.g302 = rnd => { const gcd = (x, y) => y ? gcd(y, x % y) : x; let p, q; do { p = rnd(1, 7); q = rnd(1, 7); } while (p === q || gcd(p, q) > 1 || p + q > 10); const u = [6, 8, 12, 15, 20, 25, 30, 45, 50, 60][rnd(0, 9)]; return { k: p + '-' + q, p, q, u, T: (p + q) * u, w: [(p + q) * 100, u * 100, p * u * 100, q * u * 100] }; };
+/* 303 Speed, distance or time (find = 0, 1, 2) and distance in half an hour or double the time */
+exports.g303 = rnd => { const find = rnd(0, 2), v = rnd(8, 22) * 5, t = rnd(2, 6); return { k: find, find, v, t, s: v * t, w: [[v, v * t, t][find] * 100, v * 50] }; };
+/* 304 Discount, and the profit of the shop */
+exports.g304 = rnd => { let c, m, p, d; do { c = rnd(3, 20) * 20; m = c * (100 + [10, 25, 50, 100][rnd(0, 3)]) / 100; p = [10, 20, 25, 30][rnd(0, 3)]; d = m * p / 100; } while (m % 1 || d % 1); const s = m - d; return { k: c + '-' + p, c, m, p, d, w: [d * 100, s * 100, s > c ? 100 : s < c ? 200 : 300, Math.abs(s - c) * 100] }; };
+/* 305 Electricity or phone account: fixed amount plus units */
+exports.g305 = rnd => { const b = rnd(0, 1), n = b ? rnd(40, 180) : rnd(12, 60) * 10, r = b ? [75, 90, 120, 150][rnd(0, 3)] : [210, 225, 250, 280, 310][rnd(0, 4)], f = rnd(9, 30) * 1000, pay = Math.ceil((n * r + f) / 50000) * 50000; return { k: b + '-' + n, b, n, r, f, pay, w: [n * r, n * r + f, pay - n * r - f] }; };
+/* 306 Simple interest, year by year */
+exports.g306 = rnd => { const P = rnd(2, 20) * 500, r = [4, 5, 6, 8, 10, 12, 15, 20][rnd(0, 7)], y = rnd(2, 4), loan = rnd(0, 1), one = P * r / 100; return { k: P + '-' + r, P, r, y, loan, one, w: [one * 100, one * y * 100, (P + one * y) * 100] }; };

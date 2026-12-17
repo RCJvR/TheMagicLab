@@ -897,7 +897,7 @@ function buildSidebar() {
         div.innerHTML = `
           <span class="topic-num">${idx + 1}</span>
           <span class="topic-name">${t.name}</span>
-          ${completed.has(t.id) ? '<span class="topic-tick">✓</span>' : ''}${window.MLAssigned ? MLAssigned.badge('mm:6:' + t.id, currentLang, completed.has(t.id)) : ''}${!completed.has(t.id) && window.MMResults ? MMResults.badge(5, t.id, currentLang) : ''}
+          ${completed.has(t.id) ? '<span class="topic-tick">✓</span>' : ''}${window.MLAssigned ? MLAssigned.badge('mm:6:' + t.id, currentLang, completed.has(t.id)) : ''}${!completed.has(t.id) && window.MMResults ? MMResults.badge(GRADE, t.id, currentLang) : ''}
         `;
         div.addEventListener('click', () => selectTopic(t.id));
         group.appendChild(div);
