@@ -1,0 +1,22 @@
+// Grade 7 Math Magician, Chapter 9 sims (decimal fractions): data makers and figures for the shared engine `multi`.
+// Decimals are whole numbers of thousandths (n), so there are no rounding errors; d.w is in hundredths, so thousandths become n / 10.
+const { inp } = require('../math-gr6/sims_ch15.js'), { sel } = require('../math-gr6/sims_ch17.js');
+Object.assign(exports, { inp, sel });
+/* n units of 1/10^p → text with a decimal comma and no zeros at the end: D(1250, 3) = 1,25. keep = always p places */
+exports.D = (n, p, keep) => { const s = String(n).padStart(p + 1, '0'), a = s.slice(0, s.length - p).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), b = p ? s.slice(-p) : '', c = keep ? b : b.replace(/0+$/, ''); return c ? a + ',' + c : a; };
+/* Ten steps between two hundredths (a and a + 10, in thousandths), with an arrow at n */
+exports.zoom = (a, n, la, lb, w) => { const X = i => 30 + i * 34; let g = '<line x1="30" y1="52" x2="370" y2="52" stroke="currentColor" stroke-width="3"/>'; for (let i = 0; i <= 10; i++) g += '<line x1="' + X(i) + '" y1="' + (i % 5 ? 46 : 40) + '" x2="' + X(i) + '" y2="' + (i % 5 ? 58 : 64) + '" stroke="currentColor" stroke-width="' + (i % 10 ? 2 : 3) + '"/>'; g += '<text x="30" y="86" font-size="19" font-weight="700" text-anchor="middle" fill="currentColor">' + la + '</text><text x="370" y="86" font-size="19" font-weight="700" text-anchor="middle" fill="currentColor">' + lb + '</text>'; if (n !== null) g += '<path d="M' + X(n - a) + ' 44 l-8 -16 h16 z" fill="#f59e0b"/><text x="' + X(n - a) + '" y="22" font-size="20" font-weight="800" text-anchor="middle" fill="currentColor">A</text>'; return '<svg viewBox="0 0 400 94" style="width:100%;max-width:' + (w || 440) + 'px;display:block;margin:8px 0" role="img" aria-hidden="true">' + g + '</svg>'; };
+/* Place value table: heads = six short names, digits = text of every column (U t h th …) */
+exports.pv = (heads, rows) => '<table style="border-collapse:collapse;margin:8px 0">' + [heads, ...rows].map((r, i) => '<tr>' + r.map(c => (i ? '<td' : '<th') + ' style="border:1.5px solid currentColor;padding:5px 10px;text-align:center;font-size:' + (i ? 19 : 13) + 'px">' + c + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>';
+/* Column sum with the commas under each other. rows = texts; the last row is the answer */
+exports.col9 = (a, b, op, c) => { const L = Math.max(a.length, b.length, (c || '').length), p = s => s.padStart(L, ' '); return '<pre style="font-family:ui-monospace,Consolas,monospace;font-size:19px;line-height:1.45;font-weight:700;margin:8px 0;padding:8px 12px;border:1.5px solid currentColor;border-radius:8px;display:inline-block;background:none;color:inherit">  ' + p(a).replace(/ /g, ' ') + '\n' + op + ' ' + p(b).replace(/ /g, ' ') + '\n' + '─'.repeat(L + 2) + '\n  ' + (c ? p(c).replace(/ /g, ' ') : '?') + '</pre>'; };
+/* 901 Read a number on a zoomed line, then compare it. sign: 1 <, 2 =, 3 > */
+exports.g901 = rnd => { const a = rnd(10, 890) * 10, i = rnd(1, 9), n = a + i, c = [n, Math.round(n / 10) * 10, Math.floor(n / 100) * 100 + rnd(0, 99), n + 1][rnd(0, 3)] || 5; return { k: n, a, n, i, c, w: [n / 10, i * 100, n < c ? 100 : n > c ? 300 : 200] }; };
+/* 902 Round to a whole number, 1 place and 2 places */
+exports.g902 = rnd => { let n; do n = rnd(1000, 49999); while (n % 10 === 0); const r = s => Math.floor(n / s + 0.5) * s; return { k: n, n, w: [r(1000) / 10, r(100) / 10, r(10) / 10] }; };
+/* 903 Estimate, then + or − with different numbers of places */
+exports.g903 = rnd => { const sub = rnd(0, 1), z = [1, 10, 100][rnd(0, 2)], y = z === 1 ? [10, 100, 1000][rnd(0, 2)] : 1; let a, b; do { a = rnd(2000, 40000); a -= a % z; b = rnd(1000, 30000); b -= b % y; } while ((sub && a - b < 1500) || a % 1000 === 500 || b % 1000 === 500 || (z > 1 && a % (z * 10) === 0)); const r = v => Math.round(v / 1000), N = sub ? a - b : a + b; return { k: sub + '-' + z + y, sub, a, b, ra: r(a), rb: r(b), w: [(sub ? r(a) - r(b) : r(a) + r(b)) * 100, N / 10] }; };
+/* 904 Decimal × decimal from a whole number fact. p, q = decimal places */
+exports.g904 = rnd => { const A = rnd(0, 1) ? rnd(11, 25) : rnd(3, 9), B = rnd(2, 9), [p, q] = [[1, 0], [2, 0], [3, 0], [1, 1], [2, 1], [2, 1]][rnd(0, 5)]; return { k: A + '-' + B, A, B, p, q, w: [A * B * 100, (p + q) * 100, A * B * 100 / 10 ** (p + q)] }; };
+/* 905 Divide by 10, 100 and by a whole number; n in thousandths */
+exports.g905 = rnd => { const m = rnd(3, 9), t = rnd(15, 900) * 10, n = t * m; return { k: m + '-' + n, m, t, n, w: [n / 100, n / 1000, t / 10] }; };

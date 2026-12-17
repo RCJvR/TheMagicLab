@@ -3,8 +3,8 @@
 // 2. The answer of every question must appear in its worked steps. 3. EN and AF must have the same numbers.
 const fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, '..', '..', 'math-magician', 'gr7');
-const clean = h => h.replace(/<sup>(\d+)<\/sup>/g, '^$1').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ')
-  .replace(/<span style="display:inline-flex[^>]*><span[^>]*>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, ' ($1)/($2) ').replace(/<[^>]+>/g, ' ~ ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;| /g, ' ');
+const clean = h => h.replace(/(\d)²/g, '$1^2').replace(/(\d)³/g, '$1^3').replace(/<sup>(\d+)<\/sup>/g, '^$1').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ')
+  .replace(/<span style="white-space:nowrap;font-weight:800">(\w+)<span style="display:inline-flex[^>]*><span[^>]*>(.*?)<\/span><span>(.*?)<\/span><\/span><\/span>/g, ' $1 ($2)/($3) ').replace(/<span style="display:inline-flex[^>]*><span[^>]*>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, ' ($1)/($2) ').replace(/<[^>]+>/g, ' ~ ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;| /g, ' ');
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
 const R = (n, d = 1) => { const g = gcd(n, d) || 1; return [n / g, d / g]; };
 function val(s) {
@@ -37,8 +37,8 @@ for (let ch = 1; fs.existsSync(path.join(DIR, `ch${ch}.js`)); ch++) {
       t.questions.forEach((q, i) => {
         const h = H[t.id][i], k = l === 'en' ? 0 : 1, w = `${l} ${t.id} Q${i + 1}`;
         [].concat(h[2 + k], h[4 + k]).forEach(x => chains(x, w)); if (!/NOT|NIE|true|waar|says|sê/.test(q.text)) chains(q.text, w);
-        const ans = q.type === 'mc' ? q.options[q.answer] : q.answer, norm = s => clean(s).replace(/[\sR]/g, '');
-        if (/\d/.test(ans) && !norm([].concat(h[4 + k]).join(' ')).includes(norm(ans))) console.log('ANSWER NOT IN STEPS', w, ans, '|', [].concat(h[4 + k]).join(' '));
+        const ans = q.type === 'mc' ? q.options[q.answer] : q.answer, norm = s => clean(s).replace(/[\sR~()]/g, '');
+        if (/\d/.test(ans) && !norm([].concat(h[4 + k]).join(' ')).includes(norm(ans))) console.log('ANSWER NOT IN STEPS', w, clean(String(ans)), '|', clean([].concat(h[4 + k]).join(' ')));
         if (l === 'en' && nums(q.text) !== nums(D.af.topics.find(x => x.id === t.id).questions[i].text)) console.log('EN/AF NUMBERS DIFFER', w);
       });
     });

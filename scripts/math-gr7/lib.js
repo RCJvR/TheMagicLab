@@ -9,3 +9,9 @@ const ms = (fns, en, af) => { if (en.t.length !== af.t.length) throw new Error('
 const st = () => '<div data-k="st"></div>';
 module.exports = { ...g6, topic, ms, st, OUT_DEFAULT: path.join(__dirname, '..', '..', 'math-magician', 'gr7'),
   writeChapter: (n, CH, T) => require('../math-gr4/lib.js').writeChapter(n, CH, T, module.exports.OUT_DEFAULT, 7) };
+/* fx(topic source): every 3/4 or 2 1/3 in the visible text becomes a stacked fraction. Typed answers stay 3/4. Drawings are left alone. */
+const { F } = require('../math-gr5/sims_ch8.js');
+const fs1 = s => s.split(/(<svg[\s\S]*?<\/svg>|<[^>]*>)/).map((p, i) => i % 2 ? p : p.replace(/(?:(\d+) )?(\d+)\/(\d+)(?!\d|\/)/g, (_, w, a, b) => w ? F(w, a, b) : F(a, b))).join('');
+const deep = x => typeof x === 'string' ? fs1(x) : Array.isArray(x) ? x.map(deep) : x;
+module.exports.F = F;
+module.exports.fx = t => ({ ...t, intro: deep(t.intro), def: deep(t.def), ex: deep(t.ex), how: deep(t.how), tip: deep(t.tip), wb: deep(t.wb), qs: t.qs.map(q => ({ ...q, en: fs1(q.en), af: fs1(q.af), h: deep(q.h), s: deep(q.s), ...(q.o ? { o: deep(q.o) } : {}) })) });

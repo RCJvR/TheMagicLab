@@ -2784,6 +2784,181 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 7 — Ch 7 — Common Fractions",
+      "lessons": [
+        {
+          "value": "Equivalent fractions",
+          "label": "Equivalent fractions",
+          "ref": "mm:7:701"
+        },
+        {
+          "value": "Mixed numbers",
+          "label": "Mixed numbers",
+          "ref": "mm:7:702"
+        },
+        {
+          "value": "Adding and subtracting fractions",
+          "label": "Adding and subtracting fractions",
+          "ref": "mm:7:703"
+        },
+        {
+          "value": "Adding mixed numbers",
+          "label": "Adding mixed numbers",
+          "ref": "mm:7:704"
+        },
+        {
+          "value": "Multiplying fractions",
+          "label": "Multiplying fractions",
+          "ref": "mm:7:705"
+        },
+        {
+          "value": "Multiplying mixed numbers",
+          "label": "Multiplying mixed numbers",
+          "ref": "mm:7:706"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 8 — Percentages",
+      "lessons": [
+        {
+          "value": "Fractions, decimals, percentages",
+          "label": "Fractions, decimals, percentages",
+          "ref": "mm:7:801"
+        },
+        {
+          "value": "Percentage of an amount",
+          "label": "Percentage of an amount",
+          "ref": "mm:7:802"
+        },
+        {
+          "value": "What percentage is it?",
+          "label": "What percentage is it?",
+          "ref": "mm:7:803"
+        },
+        {
+          "value": "Increase and decrease",
+          "label": "Increase and decrease",
+          "ref": "mm:7:804"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 9 — Decimal Fractions",
+      "lessons": [
+        {
+          "value": "Place value and comparing",
+          "label": "Place value and comparing",
+          "ref": "mm:7:901"
+        },
+        {
+          "value": "Rounding off decimals",
+          "label": "Rounding off decimals",
+          "ref": "mm:7:902"
+        },
+        {
+          "value": "Adding and subtracting decimals",
+          "label": "Adding and subtracting decimals",
+          "ref": "mm:7:903"
+        },
+        {
+          "value": "Multiplying decimals",
+          "label": "Multiplying decimals",
+          "ref": "mm:7:904"
+        },
+        {
+          "value": "Dividing decimals",
+          "label": "Dividing decimals",
+          "ref": "mm:7:905"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 10 — Functions and Relationships",
+      "lessons": [
+        {
+          "value": "Flow diagrams",
+          "label": "Flow diagrams",
+          "ref": "mm:7:1001"
+        },
+        {
+          "value": "Tables and formulas",
+          "label": "Tables and formulas",
+          "ref": "mm:7:1002"
+        },
+        {
+          "value": "Finding the rule",
+          "label": "Finding the rule",
+          "ref": "mm:7:1003"
+        },
+        {
+          "value": "Same rule, different ways",
+          "label": "Same rule, different ways",
+          "ref": "mm:7:1004"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 11 — Perimeter and Area",
+      "lessons": [
+        {
+          "value": "Perimeter with formulas",
+          "label": "Perimeter with formulas",
+          "ref": "mm:7:1101"
+        },
+        {
+          "value": "Area of rectangles",
+          "label": "Area of rectangles",
+          "ref": "mm:7:1102"
+        },
+        {
+          "value": "Area of triangles",
+          "label": "Area of triangles",
+          "ref": "mm:7:1103"
+        },
+        {
+          "value": "Composite shapes",
+          "label": "Composite shapes",
+          "ref": "mm:7:1104"
+        },
+        {
+          "value": "Square units and problems",
+          "label": "Square units and problems",
+          "ref": "mm:7:1105"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 12 — Surface Area and Volume",
+      "lessons": [
+        {
+          "value": "Surface area of a cube",
+          "label": "Surface area of a cube",
+          "ref": "mm:7:1201"
+        },
+        {
+          "value": "Surface area of prisms",
+          "label": "Surface area of prisms",
+          "ref": "mm:7:1202"
+        },
+        {
+          "value": "Volume with formulas",
+          "label": "Volume with formulas",
+          "ref": "mm:7:1203"
+        },
+        {
+          "value": "Cubic units and capacity",
+          "label": "Cubic units and capacity",
+          "ref": "mm:7:1204"
+        },
+        {
+          "value": "Surface area and volume",
+          "label": "Surface area and volume",
+          "ref": "mm:7:1205"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
