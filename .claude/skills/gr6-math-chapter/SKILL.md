@@ -49,3 +49,4 @@ Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Gra
 - Ch 15-18 share one sim engine, `multi` in `sims_ch15.js`: `L.gen(rnd)` returns the data with `w` = the right answers in hundredths, `L.show` draws, `L.err(i, d, L)` explains box i. `inp` makes a typed row, `sel` (sims_ch17) a choice row. Use it for any new "read / work out" sim.
 - Figures: `ruler`, `dial`, `jug`, `therm` (Ch 15), `pbar`, `ppie` (Ch 16), `slip` (Ch 17, till slip), `pfig` (polygon with side labels), `box`, `oval`, `spin` (Ch 18).
 - The sticker `scales` is a reptile's scales, not a weighing scale. Arrows do not show in the small-capitals box titles.
+- Flashcards: `scripts/math-gr6/flashcards.js` (18 decks, 197 cards, EN + AF) writes the Memory Mirror file and manifest entry, and recalculates every sum on a card. If a chapter's facts or terms change, change its cards too and run it.

@@ -240,6 +240,20 @@
       }
     },
     {
+      "id": "math-magician-gr6",
+      "file": "math-magician-gr6.json",
+      "path": "math-magician/gr6",
+      "grade": 6,
+      "subject": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      },
+      "part": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      }
+    },
+    {
       "id": "science-sage-gr6-life",
       "file": "science-sage-gr6-life.json",
       "path": "science-sage/gr6/life",

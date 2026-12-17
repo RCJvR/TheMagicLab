@@ -521,6 +521,7 @@ const urlsToCache = [
   '/assets/memory-mirror/science-sage-gr12-life.json',
   '/assets/memory-mirror/math-magician-gr4.json',
   '/assets/memory-mirror/math-magician-gr5.json',
+  '/assets/memory-mirror/math-magician-gr6.json',
   '/assets/memory-mirror/science-sage-gr4-life.json',
   '/assets/memory-mirror/science-sage-gr4-structures.json',
   '/assets/memory-mirror/science-sage-gr4-matter.json',
