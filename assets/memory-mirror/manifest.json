@@ -322,6 +322,62 @@
         "en": "Planet Earth and Beyond",
         "af": "Planeet Aarde en die Ruimte"
       }
+    },
+    {
+      "id": "science-sage-gr7-life",
+      "file": "science-sage-gr7-life.json",
+      "path": "science-sage/gr7/life",
+      "grade": 7,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Life and Living",
+        "af": "Lewe en Lewende Dinge"
+      }
+    },
+    {
+      "id": "science-sage-gr7-matter",
+      "file": "science-sage-gr7-matter.json",
+      "path": "science-sage/gr7/matter",
+      "grade": 7,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Matter and Materials",
+        "af": "Materie en Materiale"
+      }
+    },
+    {
+      "id": "science-sage-gr7-energy",
+      "file": "science-sage-gr7-energy.json",
+      "path": "science-sage/gr7/energy",
+      "grade": 7,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Energy and Change",
+        "af": "Energie en Verandering"
+      }
+    },
+    {
+      "id": "science-sage-gr7-earth",
+      "file": "science-sage-gr7-earth.json",
+      "path": "science-sage/gr7/earth",
+      "grade": 7,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Planet Earth and Beyond",
+        "af": "Planeet Aarde en die Ruimte"
+      }
     }
   ]
 }

@@ -1,0 +1,431 @@
+{
+ "id": "science-sage-gr7-earth",
+ "decks": [
+  {
+   "lesson": "seasons",
+   "title": {
+    "en": "The Sun, the Earth and the seasons",
+    "af": "Die Son, die Aarde en die seisoene"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns22-01",
+     "q": "What is solar energy?",
+     "a": "The energy that the Earth receives from the Sun.",
+     "qAf": "Wat is sonenergie?",
+     "aAf": "Die energie wat die Aarde van die Son ontvang."
+    },
+    {
+     "id": "g7ns22-02",
+     "q": "How long does the Earth take to spin once, and to orbit the Sun once?",
+     "a": "It spins once a day. It orbits the Sun once a year.",
+     "qAf": "Hoe lank neem die Aarde om een keer te roteer, en om een keer om die Son te wentel?",
+     "aAf": "Dit roteer een keer per dag. Dit wentel een keer per jaar om die Son."
+    },
+    {
+     "id": "g7ns22-03",
+     "q": "What is the Earth’s axis, and how far is it tilted?",
+     "a": "An imaginary line through the centre of the Earth, from pole to pole. It is tilted by 23,5°.",
+     "qAf": "Wat is die Aarde se as, en hoe groot is die helling daarvan?",
+     "aAf": "’n Denkbeeldige lyn deur die middelpunt van die Aarde, van pool tot pool. Dit het ’n helling van 23,5°."
+    },
+    {
+     "id": "g7ns22-04",
+     "q": "What causes the seasons?",
+     "a": "The tilt of the Earth’s axis while the Earth orbits the Sun.",
+     "qAf": "Wat veroorsaak die seisoene?",
+     "aAf": "Die helling van die Aarde se as terwyl die Aarde om die Son wentel."
+    },
+    {
+     "id": "g7ns22-05",
+     "q": "Does the Earth’s axis change direction during the year?",
+     "a": "No. It always points in the same direction in space.",
+     "qAf": "Verander die Aarde se as gedurende die jaar van rigting?",
+     "aAf": "Nee. Dit wys altyd in dieselfde rigting in die ruimte."
+    },
+    {
+     "id": "g7ns22-06",
+     "q": "Why is it summer in South Africa in December?",
+     "a": "The southern hemisphere leans towards the Sun, so the rays fall more directly on it and the days are longer.",
+     "qAf": "Hoekom is dit in Desember somer in Suid-Afrika?",
+     "aAf": "Die suidelike halfrond leun na die Son toe, en daarom val die strale meer direk daarop en is die dae langer."
+    },
+    {
+     "id": "g7ns22-07",
+     "q": "Why do slanting rays heat the ground less?",
+     "a": "The same energy is spread over a wider area.",
+     "qAf": "Hoekom verhit skuins strale die grond minder?",
+     "aAf": "Dieselfde energie is oor ’n groter oppervlakte versprei."
+    },
+    {
+     "id": "g7ns22-08",
+     "q": "It is winter in South Africa. Which season is it in Europe?",
+     "a": "Summer.",
+     "qAf": "Dit is winter in Suid-Afrika. Watter seisoen is dit in Europa?",
+     "aAf": "Somer."
+    },
+    {
+     "id": "g7ns22-09",
+     "q": "What are the days like near the equator?",
+     "a": "About 12 hours long all year, and it stays warm.",
+     "qAf": "Hoe is die dae naby die ewenaar?",
+     "aAf": "Heeljaar omtrent 12 uur lank, en dit bly warm."
+    },
+    {
+     "id": "g7ns22-10",
+     "q": "How do we know that distance from the Sun does not cause the seasons?",
+     "a": "The Earth is closest to the Sun in January, when it is winter in Europe.",
+     "qAf": "Hoe weet ons dat die afstand van die Son af nie die seisoene veroorsaak nie?",
+     "aAf": "Die Aarde is in Januarie die naaste aan die Son, as dit winter in Europa is."
+    }
+   ]
+  },
+  {
+   "lesson": "stored-solar-energy",
+   "title": {
+    "en": "The Sun, life and fossil fuels",
+    "af": "Die Son, lewe en fossielbrandstowwe"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns23-01",
+     "q": "What do plants do with sunlight?",
+     "a": "They absorb it and use it to make food that contains energy.",
+     "qAf": "Wat doen plante met sonlig?",
+     "aAf": "Hulle absorbeer dit en gebruik dit om kos te maak wat energie bevat."
+    },
+    {
+     "id": "g7ns23-02",
+     "q": "How do animals get the Sun’s energy?",
+     "a": "They eat plants, or they eat other animals that ate plants.",
+     "qAf": "Hoe kry diere die Son se energie?",
+     "aAf": "Hulle eet plante, of hulle eet ander diere wat plante geëet het."
+    },
+    {
+     "id": "g7ns23-03",
+     "q": "What is at the beginning of almost every food chain?",
+     "a": "The Sun’s energy, which plants use to make food.",
+     "qAf": "Wat is aan die begin van amper elke voedselketting?",
+     "aAf": "Die Son se energie, wat plante gebruik om kos te maak."
+    },
+    {
+     "id": "g7ns23-04",
+     "q": "Name the four steps in which a fossil fuel forms.",
+     "a": "Living things store energy. They die and are buried. Layers press down on them. After millions of years they are coal, oil or gas.",
+     "qAf": "Noem die vier stappe waarin ’n fossielbrandstof vorm.",
+     "aAf": "Lewende dinge stoor energie. Hulle gaan dood en word begrawe. Lae druk op hulle af. Na miljoene jare is hulle steenkool, olie of gas."
+    },
+    {
+     "id": "g7ns23-05",
+     "q": "Why do some remains not rot?",
+     "a": "Water and mud cover them quickly, and there is little oxygen.",
+     "qAf": "Hoekom verrot party oorblyfsels nie?",
+     "aAf": "Water en modder bedek hulle vinnig, en daar is min suurstof."
+    },
+    {
+     "id": "g7ns23-06",
+     "q": "From what did South Africa’s coal form, and when?",
+     "a": "From swamp plants, about 280 million years ago.",
+     "qAf": "Waaruit het Suid-Afrika se steenkool gevorm, en wanneer?",
+     "aAf": "Uit moerasplante, omtrent 280 miljoen jaar gelede."
+    },
+    {
+     "id": "g7ns23-07",
+     "q": "From what did oil and natural gas mostly form?",
+     "a": "From tiny living things that sank to the bottom of the sea.",
+     "qAf": "Waaruit het olie en aardgas meestal gevorm?",
+     "aAf": "Uit klein lewende dingetjies wat na die seebodem gesink het."
+    },
+    {
+     "id": "g7ns23-08",
+     "q": "Why do we call the energy in coal stored solar energy?",
+     "a": "The plants that became coal had stored the energy of sunlight.",
+     "qAf": "Hoekom noem ons die energie in steenkool gestoorde sonenergie?",
+     "aAf": "Die plante wat steenkool geword het, het die energie van sonlig gestoor."
+    },
+    {
+     "id": "g7ns23-09",
+     "q": "What is released when we burn fossil fuels?",
+     "a": "Heat and light, and carbon dioxide, which makes the Earth warmer.",
+     "qAf": "Wat word vrygestel as ons fossielbrandstowwe verbrand?",
+     "aAf": "Hitte en lig, en koolstofdioksied, wat die Aarde warmer maak."
+    },
+    {
+     "id": "g7ns23-10",
+     "q": "Name an energy source that does not depend on the Sun.",
+     "a": "Uranium, or the heat from inside the Earth.",
+     "qAf": "Noem ’n energiebron wat nie van die Son afhanklik is nie.",
+     "aAf": "Uraan, of die hitte binne-in die Aarde."
+    }
+   ]
+  },
+  {
+   "lesson": "earth-moon",
+   "title": {
+    "en": "The Moon and gravity",
+    "af": "Die Maan en swaartekrag"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns24-01",
+     "q": "What is gravity?",
+     "a": "The pull between all objects.",
+     "qAf": "Wat is swaartekrag?",
+     "aAf": "Die aantrekking tussen alle voorwerpe."
+    },
+    {
+     "id": "g7ns24-02",
+     "q": "On which two things does the strength of gravity depend?",
+     "a": "The mass of the objects and the distance between them.",
+     "qAf": "Van watter twee dinge hang die sterkte van swaartekrag af?",
+     "aAf": "Die massa van die voorwerpe en die afstand tussen hulle."
+    },
+    {
+     "id": "g7ns24-03",
+     "q": "What is mass?",
+     "a": "The amount of matter in an object.",
+     "qAf": "Wat is massa?",
+     "aAf": "Die hoeveelheid materie in ’n voorwerp."
+    },
+    {
+     "id": "g7ns24-04",
+     "q": "What happens to the pull of gravity when two objects move further apart?",
+     "a": "It becomes weaker.",
+     "qAf": "Wat gebeur met die trekkrag van swaartekrag as twee voorwerpe verder uitmekaar beweeg?",
+     "aAf": "Dit word swakker."
+    },
+    {
+     "id": "g7ns24-05",
+     "q": "What keeps the Moon in its orbit, and what keeps the Earth in its orbit?",
+     "a": "The Earth’s gravity holds the Moon. The Sun’s gravity holds the Earth.",
+     "qAf": "Wat hou die Maan in sy wentelbaan, en wat hou die Aarde in sy wentelbaan?",
+     "aAf": "Die Aarde se swaartekrag hou die Maan. Die Son se swaartekrag hou die Aarde."
+    },
+    {
+     "id": "g7ns24-06",
+     "q": "Why does the Moon not fall onto the Earth?",
+     "a": "It moves sideways so fast that it keeps missing the Earth.",
+     "qAf": "Hoekom val die Maan nie op die Aarde nie?",
+     "aAf": "Dit beweeg so vinnig sywaarts dat dit die Aarde aanhoudend mis."
+    },
+    {
+     "id": "g7ns24-07",
+     "q": "How strong is the Moon’s gravity compared with the Earth’s?",
+     "a": "About one sixth as strong at the surface.",
+     "qAf": "Hoe sterk is die Maan se swaartekrag in vergelyking met die Aarde s’n?",
+     "aAf": "Omtrent een sesde so sterk by die oppervlak."
+    },
+    {
+     "id": "g7ns24-08",
+     "q": "What happens to an astronaut’s mass on the Moon?",
+     "a": "It stays the same. Only the pull of gravity is weaker.",
+     "qAf": "Wat gebeur met ’n ruimtevaarder se massa op die Maan?",
+     "aAf": "Dit bly dieselfde. Net die trekkrag van swaartekrag is swakker."
+    },
+    {
+     "id": "g7ns24-09",
+     "q": "How long is it from one full moon to the next?",
+     "a": "About 29½ days.",
+     "qAf": "Hoe lank is dit van een volmaan tot die volgende?",
+     "aAf": "Omtrent 29½ dae."
+    },
+    {
+     "id": "g7ns24-10",
+     "q": "Where is the Moon at new moon and at full moon?",
+     "a": "New moon: between the Earth and the Sun. Full moon: the Earth is between the Moon and the Sun.",
+     "qAf": "Waar is die Maan by nuwemaan en by volmaan?",
+     "aAf": "Nuwemaan: tussen die Aarde en die Son. Volmaan: die Aarde is tussen die Maan en die Son."
+    },
+    {
+     "id": "g7ns24-11",
+     "q": "From which side does the lit part of the Moon grow, seen from South Africa?",
+     "a": "From the left.",
+     "qAf": "Van watter kant af groei die verligte deel van die Maan, van Suid-Afrika af gesien?",
+     "aAf": "Van links af."
+    }
+   ]
+  },
+  {
+   "lesson": "tides",
+   "title": {
+    "en": "Tides and the shoreline",
+    "af": "Getye en die kuslyn"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns25-01",
+     "q": "What are tides?",
+     "a": "The predictable, repeated rise and fall of the level of the sea.",
+     "qAf": "Wat is getye?",
+     "aAf": "Die voorspelbare, herhaalde styging en daling van die seevlak."
+    },
+    {
+     "id": "g7ns25-02",
+     "q": "What is the main cause of tides?",
+     "a": "The gravity of the Moon.",
+     "qAf": "Wat is die hoofoorsaak van getye?",
+     "aAf": "Die swaartekrag van die Maan."
+    },
+    {
+     "id": "g7ns25-03",
+     "q": "How many high and low tides are there usually in a day and a night?",
+     "a": "Two high tides and two low tides.",
+     "qAf": "Hoeveel hoogwaters en laagwaters is daar gewoonlik in ’n dag en ’n nag?",
+     "aAf": "Twee hoogwaters en twee laagwaters."
+    },
+    {
+     "id": "g7ns25-04",
+     "q": "How long is it from one high tide to the next?",
+     "a": "About 12 hours and 25 minutes.",
+     "qAf": "Hoe lank is dit van een hoogwater tot die volgende?",
+     "aAf": "Omtrent 12 uur en 25 minute."
+    },
+    {
+     "id": "g7ns25-05",
+     "q": "What is a spring tide?",
+     "a": "High tides are higher and low tides are lower than usual.",
+     "qAf": "Wat is ’n springgety?",
+     "aAf": "Hoogwater is hoër en laagwater is laer as gewoonlik."
+    },
+    {
+     "id": "g7ns25-06",
+     "q": "When do spring tides happen, and why?",
+     "a": "At full moon and new moon. The Sun, Earth and Moon are in line, so the Sun’s gravity adds to the Moon’s.",
+     "qAf": "Wanneer kom springgety voor, en hoekom?",
+     "aAf": "By volmaan en nuwemaan. Die Son, Aarde en Maan is in ’n lyn, en die Son se swaartekrag word by die Maan s’n gevoeg."
+    },
+    {
+     "id": "g7ns25-07",
+     "q": "What is a neap tide, and what does the Moon look like then?",
+     "a": "The difference between high and low tide is small. We see a half moon.",
+     "qAf": "Wat is ’n dooiegety, en hoe lyk die Maan dan?",
+     "aAf": "Die verskil tussen hoogwater en laagwater is klein. Ons sien ’n halfmaan."
+    },
+    {
+     "id": "g7ns25-08",
+     "q": "What is an ecosystem?",
+     "a": "A community of living things and their environment.",
+     "qAf": "Wat is ’n ekosisteem?",
+     "aAf": "’n Gemeenskap van lewende dinge en hulle omgewing."
+    },
+    {
+     "id": "g7ns25-09",
+     "q": "Why is life between the tides difficult?",
+     "a": "Animals are under water for part of the day, and then lie in the hot sun and the wind.",
+     "qAf": "Hoekom is die lewe tussen die getye moeilik?",
+     "aAf": "Diere is ’n deel van die dag onder water, en lê dan in die warm son en die wind."
+    },
+    {
+     "id": "g7ns25-10",
+     "q": "How do limpets and mussels survive the waves?",
+     "a": "Limpets clamp down tightly. Mussels hold on with strong threads.",
+     "qAf": "Hoe oorleef klipmossels en swartmossels die golwe?",
+     "aAf": "Klipmossels klem styf vas. Swartmossels hou met sterk drade vas."
+    },
+    {
+     "id": "g7ns25-11",
+     "q": "Why do sea urchins and kelp live low on the shore?",
+     "a": "They dry out quickly.",
+     "qAf": "Hoekom leef see-egels en kelp laag op die strand?",
+     "aAf": "Hulle droog vinnig uit."
+    }
+   ]
+  },
+  {
+   "lesson": "history-of-astronomy",
+   "title": {
+    "en": "The story of astronomy",
+    "af": "Die verhaal van sterrekunde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns26-01",
+     "q": "Which patterns in the sky give us a day, a month and a year?",
+     "a": "Day: sunrise to sunrise. Month: full moon to full moon. Year: all four seasons.",
+     "qAf": "Watter patrone in die lug gee vir ons ’n dag, ’n maand en ’n jaar?",
+     "aAf": "Dag: sonsopkoms tot sonsopkoms. Maand: volmaan tot volmaan. Jaar: al vier seisoene."
+    },
+    {
+     "id": "g7ns26-02",
+     "q": "For what did people use the patterns in the sky long ago?",
+     "a": "To know when to plant, in which direction to travel and when to celebrate holy days.",
+     "qAf": "Waarvoor het mense lank gelede die patrone in die lug gebruik?",
+     "aAf": "Om te weet wanneer om te plant, in watter rigting om te reis en wanneer om heilige dae te vier."
+    },
+    {
+     "id": "g7ns26-03",
+     "q": "What is isiLimela, and what did it tell people?",
+     "a": "The “digging stars” (the Pleiades). When they appeared before sunrise in June, it was time to prepare the soil.",
+     "qAf": "Wat is isiLimela, en wat het dit vir mense gesê?",
+     "aAf": "Die “graafsterre” (die Sewesusters). As hulle in Junie voor sonop verskyn het, was dit tyd om die grond voor te berei."
+    },
+    {
+     "id": "g7ns26-04",
+     "q": "What did the star Naka (Canopus) announce?",
+     "a": "The winter.",
+     "qAf": "Wat het die ster Naka (Canopus) aangekondig?",
+     "aAf": "Die winter."
+    },
+    {
+     "id": "g7ns26-05",
+     "q": "How did the Milky Way begin, according to a San story?",
+     "a": "A girl threw ashes into the sky to light the way home for hunters.",
+     "qAf": "Hoe het die Melkweg volgens ’n San-storie begin?",
+     "aAf": "’n Meisie het as in die lug gegooi om vir jagters die pad huis toe te verlig."
+    },
+    {
+     "id": "g7ns26-06",
+     "q": "What did Copernicus suggest?",
+     "a": "The Sun is at the centre of the Solar System, and the Earth moves around it.",
+     "qAf": "Wat het Copernicus voorgestel?",
+     "aAf": "Die Son is in die middel van die Sonnestelsel, en die Aarde beweeg daarom."
+    },
+    {
+     "id": "g7ns26-07",
+     "q": "What did Kepler describe with mathematics?",
+     "a": "The orbits of the planets. They are slightly oval.",
+     "qAf": "Wat het Kepler met wiskunde beskryf?",
+     "aAf": "Die wentelbane van die planete. Hulle is effens ovaal."
+    },
+    {
+     "id": "g7ns26-08",
+     "q": "What did Galilei discover around Jupiter, and why was it important?",
+     "a": "Four moons. They proved that not everything moves around the Earth.",
+     "qAf": "Wat het Galilei om Jupiter ontdek, en hoekom was dit belangrik?",
+     "aAf": "Vier mane. Hulle het bewys dat nie alles om die Aarde beweeg nie."
+    },
+    {
+     "id": "g7ns26-09",
+     "q": "What did Newton show in 1687?",
+     "a": "Gravity holds the Solar System together.",
+     "qAf": "Wat het Newton in 1687 gewys?",
+     "aAf": "Swaartekrag hou die Sonnestelsel bymekaar."
+    },
+    {
+     "id": "g7ns26-10",
+     "q": "Put in order from first to last: Newton, Galilei, Copernicus, Kepler.",
+     "a": "Copernicus, Kepler, Galilei, Newton.",
+     "qAf": "Plaas in volgorde van eerste tot laaste: Newton, Galilei, Copernicus, Kepler.",
+     "aAf": "Copernicus, Kepler, Galilei, Newton."
+    },
+    {
+     "id": "g7ns26-11",
+     "q": "What are SALT and MeerKAT?",
+     "a": "South African telescopes. SALT is an optical telescope near Sutherland. MeerKAT has 64 radio dishes near Carnarvon.",
+     "qAf": "Wat is SALT en MeerKAT?",
+     "aAf": "Suid-Afrikaanse teleskope. SALT is ’n optiese teleskoop naby Sutherland. MeerKAT het 64 radioskottels naby Carnarvon."
+    }
+   ]
+  }
+ ]
+}

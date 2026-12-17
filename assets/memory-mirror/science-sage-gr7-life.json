@@ -1,0 +1,716 @@
+{
+ "id": "science-sage-gr7-life",
+ "decks": [
+  {
+   "lesson": "biosphere",
+   "title": {
+    "en": "The biosphere",
+    "af": "Die biosfeer"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns1-01",
+     "q": "What is the biosphere?",
+     "a": "The part of the Earth where living things are found. It includes the soil and rocks, the water and the air.",
+     "qAf": "Wat is die biosfeer?",
+     "aAf": "Die deel van die Aarde waar lewende dinge voorkom. Dit sluit die grond en rotse, die water en die lug in."
+    },
+    {
+     "id": "g7ns1-02",
+     "q": "What is the lithosphere?",
+     "a": "The soil and rocks of the Earth.",
+     "qAf": "Wat is die litosfeer?",
+     "aAf": "Die grond en rotse van die Aarde."
+    },
+    {
+     "id": "g7ns1-03",
+     "q": "What is the hydrosphere?",
+     "a": "All the Earth’s water: oceans, rivers, dams, groundwater and ice.",
+     "qAf": "Wat is die hidrosfeer?",
+     "aAf": "Al die water op Aarde: oseane, riviere, damme, grondwater en ys."
+    },
+    {
+     "id": "g7ns1-04",
+     "q": "What is the atmosphere?",
+     "a": "The layer of gases around the Earth.",
+     "qAf": "Wat is die atmosfeer?",
+     "aAf": "Die laag gasse rondom die Aarde."
+    },
+    {
+     "id": "g7ns1-05",
+     "q": "Name the seven life processes.",
+     "a": "Feeding, growth, reproduction, respiration, excretion, sensitivity and movement.",
+     "qAf": "Noem die sewe lewensprosesse.",
+     "aAf": "Voeding, groei, voortplanting, respirasie, uitskeiding, sensitiwiteit en beweging."
+    },
+    {
+     "id": "g7ns1-06",
+     "q": "What is respiration?",
+     "a": "Releasing energy from food inside the body.",
+     "qAf": "Wat is respirasie?",
+     "aAf": "Om energie uit kos binne die liggaam vry te stel."
+    },
+    {
+     "id": "g7ns1-07",
+     "q": "What is excretion?",
+     "a": "Getting rid of waste that the body has made.",
+     "qAf": "Wat is uitskeiding?",
+     "aAf": "Om ontslae te raak van afval wat die liggaam gemaak het."
+    },
+    {
+     "id": "g7ns1-08",
+     "q": "A car moves, uses fuel and gives off waste gases. Why is it not living?",
+     "a": "It does not grow or reproduce. A living thing carries out all seven life processes.",
+     "qAf": "’n Motor beweeg, gebruik brandstof en gee afvalgasse af. Hoekom is dit nie lewend nie?",
+     "aAf": "Dit groei nie en plant nie voort nie. ’n Lewende ding voer al sewe lewensprosesse uit."
+    },
+    {
+     "id": "g7ns1-09",
+     "q": "Name five things that living things need.",
+     "a": "Energy, gases, water, soil and a favourable temperature.",
+     "qAf": "Noem vyf dinge wat lewende dinge nodig het.",
+     "aAf": "Energie, gasse, water, grond en ’n gunstige temperatuur."
+    },
+    {
+     "id": "g7ns1-10",
+     "q": "How is a fish adapted to life in water?",
+     "a": "It has fins to move easily through water, and gills to take in oxygen from the water.",
+     "qAf": "Hoe is ’n vis by die lewe in water aangepas?",
+     "aAf": "Dit het vinne om maklik deur water te beweeg, en kieue om suurstof uit die water op te neem."
+    },
+    {
+     "id": "g7ns1-11",
+     "q": "What is the control in an investigation with seedlings?",
+     "a": "The pot that is kept in good conditions. You compare the other pots with it.",
+     "qAf": "Wat is die kontrole in ’n ondersoek met saailinge?",
+     "aAf": "Die pot wat in goeie toestande gehou word. Jy vergelyk die ander potte daarmee."
+    }
+   ]
+  },
+  {
+   "lesson": "biodiversity",
+   "title": {
+    "en": "Biodiversity and classification",
+    "af": "Biodiversiteit en klassifikasie"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns2-01",
+     "q": "What is the Earth’s biodiversity?",
+     "a": "All the plants, animals and microorganisms on Earth, together with their habitats.",
+     "qAf": "Wat is die Aarde se biodiversiteit?",
+     "aAf": "Al die plante, diere en mikroörganismes op Aarde, saam met hulle habitatte."
+    },
+    {
+     "id": "g7ns2-02",
+     "q": "What does it mean to classify living things?",
+     "a": "To sort them into groups according to the characteristics that they share.",
+     "qAf": "Wat beteken dit om lewende dinge te klassifiseer?",
+     "aAf": "Om hulle in groepe te sorteer volgens die kenmerke wat hulle deel."
+    },
+    {
+     "id": "g7ns2-03",
+     "q": "Name the five kingdoms.",
+     "a": "Bacteria, protista, fungi, plants and animals.",
+     "qAf": "Noem die vyf ryke.",
+     "aAf": "Bakterieë, protista, swamme, plante en diere."
+    },
+    {
+     "id": "g7ns2-04",
+     "q": "What is special about the cell of a bacterium?",
+     "a": "It has no nucleus.",
+     "qAf": "Wat is besonders aan ’n bakterie se sel?",
+     "aAf": "Dit het nie ’n kern nie."
+    },
+    {
+     "id": "g7ns2-05",
+     "q": "To which kingdom do mushrooms, moulds and yeast belong? How do they feed?",
+     "a": "Fungi. They absorb food from dead or living things.",
+     "qAf": "Aan watter ryk behoort paddastoele, muwwe en gis? Hoe voed hulle?",
+     "aAf": "Swamme. Hulle neem kos uit dooie of lewende dinge op."
+    },
+    {
+     "id": "g7ns2-06",
+     "q": "Name the seven levels of classification from the largest to the smallest.",
+     "a": "Kingdom, phylum, class, order, family, genus, species.",
+     "qAf": "Noem die sewe vlakke van klassifikasie van die grootste tot die kleinste.",
+     "aAf": "Ryk, filum, klas, orde, familie, genus, spesie."
+    },
+    {
+     "id": "g7ns2-07",
+     "q": "Which two parts make up a scientific name?",
+     "a": "The genus and the species, for example Panthera leo (lion).",
+     "qAf": "Uit watter twee dele bestaan ’n wetenskaplike naam?",
+     "aAf": "Die genus en die spesie, byvoorbeeld Panthera leo (leeu)."
+    },
+    {
+     "id": "g7ns2-08",
+     "q": "What do a lion (Panthera leo) and a leopard (Panthera pardus) share?",
+     "a": "The same genus. They are different species.",
+     "qAf": "Wat deel ’n leeu (Panthera leo) en ’n luiperd (Panthera pardus)?",
+     "aAf": "Dieselfde genus. Hulle is verskillende spesies."
+    },
+    {
+     "id": "g7ns2-09",
+     "q": "What is an observable feature? Give two examples.",
+     "a": "Something that we can see, such as shape, colour, size or the number of legs (any two).",
+     "qAf": "Wat is ’n waarneembare kenmerk? Gee twee voorbeelde.",
+     "aAf": "Iets wat ons kan sien, soos vorm, kleur, grootte of die aantal pote (enige twee)."
+    },
+    {
+     "id": "g7ns2-10",
+     "q": "Give two differences between plants and animals.",
+     "a": "Plants stay in one place and make their own food. Most animals move around, and they eat plants or other animals.",
+     "qAf": "Gee twee verskille tussen plante en diere.",
+     "aAf": "Plante bly op een plek en maak hulle eie kos. Die meeste diere beweeg rond, en hulle eet plante of ander diere."
+    },
+    {
+     "id": "g7ns2-11",
+     "q": "How does an identification key work?",
+     "a": "At each step it asks a question with only two answers. Each answer leads you closer to the name.",
+     "qAf": "Hoe werk ’n sleutel waarmee ons dinge identifiseer?",
+     "aAf": "By elke stap vra dit ’n vraag met net twee antwoorde. Elke antwoord bring jou nader aan die naam."
+    }
+   ]
+  },
+  {
+   "lesson": "animal-diversity",
+   "title": {
+    "en": "The diversity of animals",
+    "af": "Die verskeidenheid van diere"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns3-01",
+     "q": "What is the difference between vertebrates and invertebrates?",
+     "a": "Vertebrates have a backbone. Invertebrates do not.",
+     "qAf": "Wat is die verskil tussen vertebrate en invertebrate?",
+     "aAf": "Vertebrate het ’n ruggraat. Invertebrate het nie een nie."
+    },
+    {
+     "id": "g7ns3-02",
+     "q": "What is the backbone made of, and what does it do?",
+     "a": "A row of small bones called vertebrae. It holds up the body and protects the nerves inside it.",
+     "qAf": "Waaruit bestaan die ruggraat, en wat doen dit?",
+     "aAf": "’n Ry klein beentjies wat werwels genoem word. Dit hou die liggaam regop en beskerm die senuwees daarbinne."
+    },
+    {
+     "id": "g7ns3-03",
+     "q": "Name the five classes of vertebrates.",
+     "a": "Fish, amphibians, reptiles, birds and mammals.",
+     "qAf": "Noem die vyf klasse vertebrate.",
+     "aAf": "Visse, amfibieë, reptiele, voëls en soogdiere."
+    },
+    {
+     "id": "g7ns3-04",
+     "q": "Which features show that an animal is a mammal?",
+     "a": "It has hair or fur, breathes with lungs and feeds its young on milk.",
+     "qAf": "Watter kenmerke wys dat ’n dier ’n soogdier is?",
+     "aAf": "Dit het hare of pels, haal met longe asem en voed sy kleintjies met melk."
+    },
+    {
+     "id": "g7ns3-05",
+     "q": "What is the difference between the skin of an amphibian and the skin of a reptile?",
+     "a": "An amphibian has smooth, moist skin. A reptile has dry skin with scales.",
+     "qAf": "Wat is die verskil tussen die vel van ’n amfibie en die vel van ’n reptiel?",
+     "aAf": "’n Amfibie het ’n gladde, klam vel. ’n Reptiel het ’n droë vel met skubbe."
+    },
+    {
+     "id": "g7ns3-06",
+     "q": "Which two classes of vertebrates keep a warm body temperature?",
+     "a": "Birds and mammals.",
+     "qAf": "Watter twee klasse vertebrate se liggaamstemperatuur bly warm?",
+     "aAf": "Voëls en soogdiere."
+    },
+    {
+     "id": "g7ns3-07",
+     "q": "Why is a dolphin a mammal and not a fish?",
+     "a": "It breathes with lungs and feeds its calf on milk.",
+     "qAf": "Hoekom is ’n dolfyn ’n soogdier en nie ’n vis nie?",
+     "aAf": "Dit haal met longe asem en voed sy kalfie met melk."
+    },
+    {
+     "id": "g7ns3-08",
+     "q": "Which two features do all arthropods have?",
+     "a": "A hard outer covering (exoskeleton) and jointed legs.",
+     "qAf": "Watter twee kenmerke het alle geleedpotiges?",
+     "aAf": "’n Harde buitebedekking (eksoskelet) en gelede pote."
+    },
+    {
+     "id": "g7ns3-09",
+     "q": "How many body parts and legs does an insect have?",
+     "a": "Three body parts and six legs.",
+     "qAf": "Hoeveel liggaamsdele en pote het ’n insek?",
+     "aAf": "Drie liggaamsdele en ses pote."
+    },
+    {
+     "id": "g7ns3-10",
+     "q": "How many body parts and legs does an arachnid have? Give an example.",
+     "a": "Two body parts and eight legs. Examples: spider, scorpion.",
+     "qAf": "Hoeveel liggaamsdele en pote het ’n spinagtige? Gee ’n voorbeeld.",
+     "aAf": "Twee liggaamsdele en agt pote. Voorbeelde: spinnekop, skerpioen."
+    },
+    {
+     "id": "g7ns3-11",
+     "q": "What is a mollusc? Give two examples.",
+     "a": "An invertebrate with a soft body, and often a shell. Examples: snail, mussel, octopus (any two).",
+     "qAf": "Wat is ’n weekdier? Gee twee voorbeelde.",
+     "aAf": "’n Invertebraat met ’n sagte liggaam, en dikwels ’n skulp. Voorbeelde: slak, mossel, seekat (enige twee)."
+    }
+   ]
+  },
+  {
+   "lesson": "plant-diversity",
+   "title": {
+    "en": "The diversity of plants",
+    "af": "Die verskeidenheid van plante"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns4-01",
+     "q": "Name two kinds of plants without seeds. What do they make instead?",
+     "a": "Ferns and mosses. They make spores.",
+     "qAf": "Noem twee soorte plante sonder sade. Wat maak hulle in plaas daarvan?",
+     "aAf": "Varings en mosse. Hulle maak spore."
+    },
+    {
+     "id": "g7ns4-02",
+     "q": "What is the difference between a spore and a seed?",
+     "a": "A spore is one tiny cell without a food store. A seed holds a young plant, a food store and a seed coat.",
+     "qAf": "Wat is die verskil tussen ’n spoor en ’n saad?",
+     "aAf": "’n Spoor is een piepklein sel sonder ’n kosvoorraad. ’n Saad bevat ’n jong plantjie, ’n kosvoorraad en ’n saadhuid."
+    },
+    {
+     "id": "g7ns4-03",
+     "q": "What are gymnosperms? Give two examples.",
+     "a": "Plants that make their seeds in cones. Examples: cycad, pine, yellowwood (any two).",
+     "qAf": "Wat is gimnosperme? Gee twee voorbeelde.",
+     "aAf": "Plante wat hulle sade in keëls maak. Voorbeelde: broodboom, den, geelhout (enige twee)."
+    },
+    {
+     "id": "g7ns4-04",
+     "q": "What are angiosperms? Give two examples.",
+     "a": "Plants that make their seeds in flowers. Examples: protea, grass, fruit tree (any two).",
+     "qAf": "Wat is angiosperme? Gee twee voorbeelde.",
+     "aAf": "Plante wat hulle sade in blomme maak. Voorbeelde: protea, gras, vrugteboom (enige twee)."
+    },
+    {
+     "id": "g7ns4-05",
+     "q": "Why are many of South Africa’s cycads in danger?",
+     "a": "People steal them from nature.",
+     "qAf": "Hoekom is baie van Suid-Afrika se broodbome in gevaar?",
+     "aAf": "Mense steel hulle uit die natuur."
+    },
+    {
+     "id": "g7ns4-06",
+     "q": "What is a cotyledon?",
+     "a": "A seed leaf inside a seed.",
+     "qAf": "Wat is ’n kotiel?",
+     "aAf": "’n Saadlob binne-in ’n saad."
+    },
+    {
+     "id": "g7ns4-07",
+     "q": "How many cotyledons do monocotyledons and dicotyledons have?",
+     "a": "Monocotyledons have one. Dicotyledons have two.",
+     "qAf": "Hoeveel saadlobbe het monokotiele en dikotiele?",
+     "aAf": "Monokotiele het een. Dikotiele het twee."
+    },
+    {
+     "id": "g7ns4-08",
+     "q": "How do the leaves of monocots and dicots differ?",
+     "a": "Monocots have long, narrow leaves with parallel veins. Dicots have broad leaves with a network of veins.",
+     "qAf": "Hoe verskil die blare van monokotiele en dikotiele?",
+     "aAf": "Monokotiele het lang, smal blare met parallelle are. Dikotiele het breë blare met ’n netwerk van are."
+    },
+    {
+     "id": "g7ns4-09",
+     "q": "How do the roots of monocots and dicots differ?",
+     "a": "Monocots have many thin roots (fibrous roots). Dicots have one main root with side roots (taproot).",
+     "qAf": "Hoe verskil die wortels van monokotiele en dikotiele?",
+     "aAf": "Monokotiele het baie dun wortels (bywortels). Dikotiele het een hoofwortel met sywortels (penwortel)."
+    },
+    {
+     "id": "g7ns4-10",
+     "q": "A flower has six petals. Is the plant more likely a monocot or a dicot?",
+     "a": "A monocot. Its petals are in multiples of three.",
+     "qAf": "’n Blom het ses kroonblare. Is die plant eerder ’n monokotiel of ’n dikotiel?",
+     "aAf": "’n Monokotiel. Die kroonblare kom in veelvoude van drie voor."
+    },
+    {
+     "id": "g7ns4-11",
+     "q": "Are these monocots or dicots: maize, bean, onion, sunflower?",
+     "a": "Monocots: maize and onion. Dicots: bean and sunflower.",
+     "qAf": "Is hierdie plante monokotiele of dikotiele: mielie, boontjie, ui, sonneblom?",
+     "aAf": "Monokotiele: mielie en ui. Dikotiele: boontjie en sonneblom."
+    }
+   ]
+  },
+  {
+   "lesson": "flowers-pollination",
+   "title": {
+    "en": "Flowers and pollination",
+    "af": "Blomme en bestuiwing"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns5-01",
+     "q": "What is the function of flowers?",
+     "a": "They are the sexual organs of angiosperms. Seeds are produced in them.",
+     "qAf": "Wat is die funksie van blomme?",
+     "aAf": "Hulle is die geslagsorgane van angiosperme. Sade word daarin gevorm."
+    },
+    {
+     "id": "g7ns5-02",
+     "q": "What is the male part of a flower called, and what are its two parts?",
+     "a": "The stamen. It has an anther on a thin stalk, the filament.",
+     "qAf": "Wat word die manlike deel van ’n blom genoem, en wat is die twee dele daarvan?",
+     "aAf": "Die meeldraad. Dit het ’n helmknop op ’n dun steeltjie, die helmdraad."
+    },
+    {
+     "id": "g7ns5-03",
+     "q": "What does the anther make?",
+     "a": "Pollen, which contains the male sex cells.",
+     "qAf": "Wat maak die helmknop?",
+     "aAf": "Stuifmeel, wat die manlike geslagselle bevat."
+    },
+    {
+     "id": "g7ns5-04",
+     "q": "Name the three female parts of a flower from top to bottom.",
+     "a": "Stigma, style and ovary.",
+     "qAf": "Noem die drie vroulike dele van ’n blom van bo na onder.",
+     "aAf": "Stempel, styl en vrugbeginsel."
+    },
+    {
+     "id": "g7ns5-05",
+     "q": "What is inside the ovary of a flower?",
+     "a": "The ovules, in which the female sex cells are produced.",
+     "qAf": "Wat is binne-in die vrugbeginsel van ’n blom?",
+     "aAf": "Die saadknoppe, waarin die vroulike geslagselle gevorm word."
+    },
+    {
+     "id": "g7ns5-06",
+     "q": "What do petals and sepals do?",
+     "a": "Petals attract pollinators with colour and scent. Sepals protect the flower while it is a bud.",
+     "qAf": "Wat doen kroonblare en kelkblare?",
+     "aAf": "Kroonblare lok bestuiwers met kleur en geur. Kelkblare beskerm die blom terwyl dit ’n knop is."
+    },
+    {
+     "id": "g7ns5-07",
+     "q": "What is pollination?",
+     "a": "The transfer of pollen from the anthers to the stigma of a flower of the same species.",
+     "qAf": "Wat is bestuiwing?",
+     "aAf": "Die oordrag van stuifmeel van die helmknoppe na die stempel van ’n blom van dieselfde spesie."
+    },
+    {
+     "id": "g7ns5-08",
+     "q": "What is cross-pollination?",
+     "a": "Pollen moves from one plant to another plant of the same species.",
+     "qAf": "Wat is kruisbestuiwing?",
+     "aAf": "Stuifmeel beweeg van een plant na ’n ander plant van dieselfde spesie."
+    },
+    {
+     "id": "g7ns5-09",
+     "q": "What is a pollinator? Give two examples.",
+     "a": "An animal that carries pollen between flowers. Examples: insects, birds, bats (any two).",
+     "qAf": "Wat is ’n bestuiwer? Gee twee voorbeelde.",
+     "aAf": "’n Dier wat stuifmeel tussen blomme dra. Voorbeelde: insekte, voëls, vlermuise (enige twee)."
+    },
+    {
+     "id": "g7ns5-10",
+     "q": "What does a wind-pollinated flower look like?",
+     "a": "Small and green, without scent or nectar, with long stamens that hang out and a lot of light pollen.",
+     "qAf": "Hoe lyk ’n blom wat deur wind bestuif word?",
+     "aAf": "Klein en groen, sonder geur of nektar, met lang meeldrade wat uithang en baie ligte stuifmeel."
+    },
+    {
+     "id": "g7ns5-11",
+     "q": "What does a typical bird-pollinated flower look like?",
+     "a": "Strong, red or orange and often tube-shaped, with plenty of nectar but little scent.",
+     "qAf": "Hoe lyk ’n tipiese blom wat deur voëls bestuif word?",
+     "aAf": "Stewig, rooi of oranje en dikwels buisvormig, met baie nektar maar min geur."
+    }
+   ]
+  },
+  {
+   "lesson": "fertilisation-seeds",
+   "title": {
+    "en": "Fertilisation, fruit and seeds",
+    "af": "Bevrugting, vrugte en sade"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns6-01",
+     "q": "What is fertilisation?",
+     "a": "The joining of a male sex cell with a female sex cell.",
+     "qAf": "Wat is bevrugting?",
+     "aAf": "Die vereniging van ’n manlike geslagsel met ’n vroulike geslagsel."
+    },
+    {
+     "id": "g7ns6-02",
+     "q": "Where does fertilisation take place in a flowering plant?",
+     "a": "Inside the ovule.",
+     "qAf": "Waar vind bevrugting in ’n blomplant plaas?",
+     "aAf": "Binne-in die saadknop."
+    },
+    {
+     "id": "g7ns6-03",
+     "q": "What is the difference between pollination and fertilisation?",
+     "a": "Pollination brings pollen to the stigma. Fertilisation is when the sex cells join.",
+     "qAf": "Wat is die verskil tussen bestuiwing en bevrugting?",
+     "aAf": "Bestuiwing bring stuifmeel na die stempel. Bevrugting is wanneer die geslagselle verenig."
+    },
+    {
+     "id": "g7ns6-04",
+     "q": "How do the male sex cells get from the stigma to the ovule?",
+     "a": "The pollen grain grows a pollen tube down through the style, and they travel down it.",
+     "qAf": "Hoe kom die manlike geslagselle van die stempel by die saadknop?",
+     "aAf": "Die stuifmeelkorrel groei ’n stuifmeelbuis deur die styl af, en hulle beweeg daarin af."
+    },
+    {
+     "id": "g7ns6-05",
+     "q": "What is the endosperm?",
+     "a": "Starchy food for the developing seed.",
+     "qAf": "Wat is die endosperm?",
+     "aAf": "Styselryke kos vir die saad wat ontwikkel."
+    },
+    {
+     "id": "g7ns6-06",
+     "q": "What do the ovule and the ovary become after fertilisation?",
+     "a": "The ovule becomes a seed. The ovary becomes the fruit.",
+     "qAf": "Wat word die saadknop en die vrugbeginsel na bevrugting?",
+     "aAf": "Die saadknop word ’n saad. Die vrugbeginsel word die vrug."
+    },
+    {
+     "id": "g7ns6-07",
+     "q": "Why is a tomato a fruit to a scientist?",
+     "a": "It grows from the ovary of the flower and contains seeds.",
+     "qAf": "Hoekom is ’n tamatie vir ’n wetenskaplike ’n vrug?",
+     "aAf": "Dit groei uit die vrugbeginsel van die blom en bevat sade."
+    },
+    {
+     "id": "g7ns6-08",
+     "q": "What is germination, and what does a seed need for it?",
+     "a": "The seed starts to grow. It needs water, oxygen and the right temperature.",
+     "qAf": "Wat is ontkieming, en wat het ’n saad daarvoor nodig?",
+     "aAf": "Die saad begin groei. Dit het water, suurstof en die regte temperatuur nodig."
+    },
+    {
+     "id": "g7ns6-09",
+     "q": "What is seed dispersal, and why is it useful?",
+     "a": "The spreading of seeds away from the parent plant. Young plants then do not have to share the same light, water and minerals.",
+     "qAf": "Wat is saadverspreiding, en hoekom is dit nuttig?",
+     "aAf": "Die verspreiding van sade weg van die ouerplant af. Jong plante hoef dan nie dieselfde lig, water en minerale te deel nie."
+    },
+    {
+     "id": "g7ns6-10",
+     "q": "Name four ways in which seeds are spread.",
+     "a": "By wind, by water, by animals, or the fruit bursts open.",
+     "qAf": "Noem vier maniere waarop sade versprei word.",
+     "aAf": "Deur wind, deur water, deur diere, of die vrug bars oop."
+    },
+    {
+     "id": "g7ns6-11",
+     "q": "A seed has tiny hooks. How is it spread?",
+     "a": "By animals. The hooks cling to their fur.",
+     "qAf": "’n Saad het klein hakies. Hoe word dit versprei?",
+     "aAf": "Deur diere. Die hakies klou aan hulle pels vas."
+    }
+   ]
+  },
+  {
+   "lesson": "human-reproduction",
+   "title": {
+    "en": "Human reproduction",
+    "af": "Menslike voortplanting"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns7-01",
+     "q": "What is puberty?",
+     "a": "The time when a child’s body develops into an adult body that is able to reproduce.",
+     "qAf": "Wat is puberteit?",
+     "aAf": "Die tyd wanneer ’n kind se liggaam ontwikkel tot ’n volwasse liggaam wat kan voortplant."
+    },
+    {
+     "id": "g7ns7-02",
+     "q": "What are hormones?",
+     "a": "Chemical messengers that travel in the blood.",
+     "qAf": "Wat is hormone?",
+     "aAf": "Chemiese boodskappers wat in die bloed beweeg."
+    },
+    {
+     "id": "g7ns7-03",
+     "q": "Name the main hormone of puberty in boys and in girls, and where each is made.",
+     "a": "Boys: testosterone, made in the testes. Girls: oestrogen, made in the ovaries.",
+     "qAf": "Noem die belangrikste hormoon van puberteit by seuns en by meisies, en waar elkeen gemaak word.",
+     "aAf": "Seuns: testosteroon, in die testes. Meisies: estrogeen, in die ovariums."
+    },
+    {
+     "id": "g7ns7-04",
+     "q": "Name two changes of puberty that both boys and girls have.",
+     "a": "They grow fast, sweat more, may get pimples, and hair grows under the arms (any two).",
+     "qAf": "Noem twee veranderinge van puberteit wat by seuns én meisies voorkom.",
+     "aAf": "Hulle groei vinnig, sweet meer, kry dalk puisies, en hare groei onder die arms (enige twee)."
+    },
+    {
+     "id": "g7ns7-05",
+     "q": "What is fertilisation in humans?",
+     "a": "A sperm cell from a man joins with an egg cell from a woman.",
+     "qAf": "Wat is bevrugting by mense?",
+     "aAf": "’n Spermsel van ’n man verenig met ’n eiersel van ’n vrou."
+    },
+    {
+     "id": "g7ns7-06",
+     "q": "What do the testes do?",
+     "a": "They make sperm cells and testosterone.",
+     "qAf": "Wat doen die testes?",
+     "aAf": "Hulle maak spermselle en testosteroon."
+    },
+    {
+     "id": "g7ns7-07",
+     "q": "What do the ovaries do?",
+     "a": "They store and release egg cells, and make oestrogen.",
+     "qAf": "Wat doen die ovariums?",
+     "aAf": "Hulle berg eierselle en stel hulle vry, en maak estrogeen."
+    },
+    {
+     "id": "g7ns7-08",
+     "q": "Where does fertilisation happen, and where does the baby grow?",
+     "a": "Fertilisation happens in an oviduct. The baby grows in the uterus.",
+     "qAf": "Waar vind bevrugting plaas, en waar groei die baba?",
+     "aAf": "Bevrugting vind in ’n eierleier plaas. Die baba groei in die uterus."
+    },
+    {
+     "id": "g7ns7-09",
+     "q": "What is ovulation?",
+     "a": "An ovary releases an egg cell, about once a month.",
+     "qAf": "Wat is ovulasie?",
+     "aAf": "’n Ovarium stel ’n eiersel vry, omtrent een keer per maand."
+    },
+    {
+     "id": "g7ns7-10",
+     "q": "What is menstruation?",
+     "a": "If the egg is not fertilised, the lining of the uterus breaks down and leaves the body through the vagina as blood and tissue.",
+     "qAf": "Wat is menstruasie?",
+     "aAf": "As die eiersel nie bevrug word nie, breek die voering van die uterus af en verlaat dit die liggaam deur die vagina as bloed en weefsel."
+    },
+    {
+     "id": "g7ns7-11",
+     "q": "What is the only method that always prevents pregnancy and sexually transmitted infections?",
+     "a": "Not having sex.",
+     "qAf": "Wat is die enigste metode wat altyd swangerskap en seksueel oordraagbare infeksies voorkom?",
+     "aAf": "Om nie seks te hê nie."
+    },
+    {
+     "id": "g7ns7-12",
+     "q": "What is HIV, and how does it spread?",
+     "a": "A virus that attacks the immune system. It spreads through unprotected sex, infected blood and from a mother to her baby.",
+     "qAf": "Wat is MIV, en hoe versprei dit?",
+     "aAf": "’n Virus wat die immuunstelsel aanval. Dit versprei deur onbeskermde seks, besmette bloed en van ’n ma na haar baba."
+    },
+    {
+     "id": "g7ns7-13",
+     "q": "Somebody touches you in a way that feels wrong. What can you do?",
+     "a": "Tell an adult whom you trust, or call Childline on 116 for free. It is never your fault.",
+     "qAf": "Iemand raak aan jou op ’n manier wat verkeerd voel. Wat kan jy doen?",
+     "aAf": "Vertel dit vir ’n grootmens wat jy vertrou, of bel Childline gratis by 116. Dit is nooit jou skuld nie."
+    }
+   ]
+  },
+  {
+   "lesson": "variation",
+   "title": {
+    "en": "Variation",
+    "af": "Variasie"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns8-01",
+     "q": "What is variation?",
+     "a": "The differences between living things of the same species.",
+     "qAf": "Wat is variasie?",
+     "aAf": "Die verskille tussen lewende dinge van dieselfde spesie."
+    },
+    {
+     "id": "g7ns8-02",
+     "q": "When do two living things belong to the same species?",
+     "a": "When they can breed with each other and their young can also have young.",
+     "qAf": "Wanneer behoort twee lewende dinge aan dieselfde spesie?",
+     "aAf": "As hulle met mekaar kan voortplant en hulle kleintjies ook kleintjies kan kry."
+    },
+    {
+     "id": "g7ns8-03",
+     "q": "Why are a horse and a donkey two species?",
+     "a": "Their young, mules, can almost never have young of their own.",
+     "qAf": "Hoekom is ’n perd en ’n donkie twee spesies?",
+     "aAf": "Hulle kleintjies, muile, kan byna nooit self kleintjies kry nie."
+    },
+    {
+     "id": "g7ns8-04",
+     "q": "What kind of graph shows the heights of a class in groups?",
+     "a": "A bar graph. Most learners fall in the middle groups.",
+     "qAf": "Watter soort grafiek wys ’n klas se lengtes in groepe?",
+     "aAf": "’n Staafgrafiek. Die meeste leerders val in die middelste groepe."
+    },
+    {
+     "id": "g7ns8-05",
+     "q": "Name two features that are mostly inherited.",
+     "a": "Natural eye colour, natural hair colour, blood type (any two).",
+     "qAf": "Noem twee kenmerke wat meestal geërf word.",
+     "aAf": "Natuurlike oogkleur, natuurlike haarkleur, bloedgroep (enige twee)."
+    },
+    {
+     "id": "g7ns8-06",
+     "q": "Name two features that come from your surroundings.",
+     "a": "A scar, a language that you speak, pierced ears (any two).",
+     "qAf": "Noem twee kenmerke wat van jou omgewing kom.",
+     "aAf": "’n Letsel, ’n taal wat jy praat, gaatjies in jou ore (enige twee)."
+    },
+    {
+     "id": "g7ns8-07",
+     "q": "Why is height a mixture of inheritance and surroundings?",
+     "a": "Your parents pass on a possible height, but food, sleep and health decide how close you get to it.",
+     "qAf": "Hoekom is lengte ’n mengsel van oorerwing en omgewing?",
+     "aAf": "Jou ouers gee ’n moontlike lengte aan, maar kos, slaap en gesondheid bepaal hoe naby jy daaraan kom."
+    },
+    {
+     "id": "g7ns8-08",
+     "q": "Why do brothers and sisters differ?",
+     "a": "Each child gets a new mixture of features from both parents.",
+     "qAf": "Hoekom verskil broers en susters?",
+     "aAf": "Elke kind kry ’n nuwe mengsel van kenmerke van albei ouers."
+    },
+    {
+     "id": "g7ns8-09",
+     "q": "Why is variation useful to a species?",
+     "a": "If a disease or a drought strikes, some members may survive because they are a little different.",
+     "qAf": "Hoekom is variasie vir ’n spesie nuttig?",
+     "aAf": "As ’n siekte of ’n droogte toeslaan, kan party lede dalk oorleef omdat hulle ’n bietjie anders is."
+    },
+    {
+     "id": "g7ns8-10",
+     "q": "12 of 20 people can roll their tongues. What percentage is that?",
+     "a": "12 ÷ 20 × 100 = 60%",
+     "qAf": "12 uit 20 mense kan hulle tong rol. Watter persentasie is dit?",
+     "aAf": "12 ÷ 20 × 100 = 60%"
+    }
+   ]
+  }
+ ]
+}

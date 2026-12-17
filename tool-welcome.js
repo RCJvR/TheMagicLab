@@ -146,7 +146,7 @@
         ['Host from your dashboard', 'Open The Arena tab, pick a tool and topics, and launch a round.'],
         ['Questions from the lessons', 'Questions come from each lesson\'s own knowledge check.'],
         ['Use it to revise', 'A five-minute round at the start or end of a lesson.']] },
-    'memory-mirror': { name: 'Memory Mirror', grade: 'Grades 4–6 and 12', steps: [
+    'memory-mirror': { name: 'Memory Mirror', grade: 'Grades 4–7 and 12', steps: [
         ['Choose a subject and topics', 'Revise by paper, by term or by topic.'],
         ['Rate each card', 'Didn\'t know, Unsure or Knew it. Cards you miss come back sooner.'],
         ['Print if you prefer', 'Print the cards to cut out, or a revision list.']],

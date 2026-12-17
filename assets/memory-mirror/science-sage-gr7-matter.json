@@ -1,0 +1,659 @@
+{
+ "id": "science-sage-gr7-matter",
+ "decks": [
+  {
+   "lesson": "properties-of-materials",
+   "title": {
+    "en": "Properties of materials",
+    "af": "Eienskappe van materiale"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns9-01",
+     "q": "What do the physical properties of a material tell us?",
+     "a": "What it is like and what it can do. They decide what we use it for.",
+     "qAf": "Wat sê die fisiese eienskappe van ’n materiaal vir ons?",
+     "aAf": "Hoe dit is en wat dit kan doen. Hulle bepaal waarvoor ons dit gebruik."
+    },
+    {
+     "id": "g7ns9-02",
+     "q": "What is the strength of a material?",
+     "a": "How much force it can take before it breaks.",
+     "qAf": "Wat is die sterkte van ’n materiaal?",
+     "aAf": "Hoeveel krag dit kan weerstaan voordat dit breek."
+    },
+    {
+     "id": "g7ns9-03",
+     "q": "What does “flexible” mean?",
+     "a": "It bends without breaking.",
+     "qAf": "Wat beteken “buigbaar”?",
+     "aAf": "Dit buig sonder om te breek."
+    },
+    {
+     "id": "g7ns9-04",
+     "q": "Which conducts electricity well: copper or plastic?",
+     "a": "Copper. Plastic does not.",
+     "qAf": "Watter een gelei elektrisiteit goed: koper of plastiek?",
+     "aAf": "Koper. Plastiek doen dit nie."
+    },
+    {
+     "id": "g7ns9-05",
+     "q": "What is the melting point?",
+     "a": "The temperature at which a solid becomes a liquid.",
+     "qAf": "Wat is die smeltpunt?",
+     "aAf": "Die temperatuur waarby ’n vaste stof ’n vloeistof word."
+    },
+    {
+     "id": "g7ns9-06",
+     "q": "What is the boiling point?",
+     "a": "The temperature at which a liquid starts to boil and changes quickly into a gas.",
+     "qAf": "Wat is die kookpunt?",
+     "aAf": "Die temperatuur waarby ’n vloeistof begin kook en vinnig in ’n gas verander."
+    },
+    {
+     "id": "g7ns9-07",
+     "q": "What happens to the temperature of water while it boils?",
+     "a": "It stays the same. The extra heat changes the liquid into a gas.",
+     "qAf": "Wat gebeur met water se temperatuur terwyl dit kook?",
+     "aAf": "Dit bly dieselfde. Die ekstra hitte verander die vloeistof in ’n gas."
+    },
+    {
+     "id": "g7ns9-08",
+     "q": "Why does water boil at about 94 °C in Johannesburg and at 100 °C at the coast?",
+     "a": "Johannesburg is high above the sea, so the air pressure is lower.",
+     "qAf": "Hoekom kook water in Johannesburg by omtrent 94 °C en by die kus by 100 °C?",
+     "aAf": "Johannesburg is hoog bo die see, en daarom is die lugdruk laer."
+    },
+    {
+     "id": "g7ns9-09",
+     "q": "Besides its physical properties, what else do we think about when we choose a material?",
+     "a": "Its cost, colour and texture, and its effect on the environment.",
+     "qAf": "Waaraan dink ons nog, behalwe fisiese eienskappe, as ons ’n materiaal kies?",
+     "aAf": "Die koste, kleur en tekstuur, en die uitwerking op die omgewing."
+    },
+    {
+     "id": "g7ns9-10",
+     "q": "Name one way in which each harms the environment: metals, plastics, fuels.",
+     "a": "Metals: mines can pollute water. Plastics: they do not rot. Fuels: burning them pollutes the air.",
+     "qAf": "Noem een manier waarop elkeen die omgewing skaad: metale, plastiek, brandstof.",
+     "aAf": "Metale: myne kan water besoedel. Plastiek: dit verrot nie. Brandstof: dit besoedel die lug as dit brand."
+    }
+   ]
+  },
+  {
+   "lesson": "separating-mixtures",
+   "title": {
+    "en": "Separating mixtures",
+    "af": "Skeiding van mengsels"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns10-01",
+     "q": "What is a mixture?",
+     "a": "Two or more substances together that keep their own physical properties.",
+     "qAf": "Wat is ’n mengsel?",
+     "aAf": "Twee of meer stowwe saam wat hulle eie fisiese eienskappe behou."
+    },
+    {
+     "id": "g7ns10-02",
+     "q": "When do you use sieving?",
+     "a": "For solids with different sizes, such as stones and sand.",
+     "qAf": "Wanneer gebruik jy ’n sif?",
+     "aAf": "Vir vaste stowwe van verskillende groottes, soos klippe en sand."
+    },
+    {
+     "id": "g7ns10-03",
+     "q": "When do you use filtration?",
+     "a": "To separate a solid that has not dissolved from a liquid, such as sand from water.",
+     "qAf": "Wanneer gebruik jy filtrering?",
+     "aAf": "Om ’n vaste stof wat nie opgelos het nie, van ’n vloeistof te skei, soos sand van water."
+    },
+    {
+     "id": "g7ns10-04",
+     "q": "What are the residue and the filtrate?",
+     "a": "The residue stays on the filter paper. The filtrate is the liquid that goes through.",
+     "qAf": "Wat is die residu en die filtraat?",
+     "aAf": "Die residu bly op die filtreerpapier agter. Die filtraat is die vloeistof wat deurgaan."
+    },
+    {
+     "id": "g7ns10-05",
+     "q": "Why can you not filter salt out of salt water?",
+     "a": "The salt has dissolved, so it goes through the paper with the water.",
+     "qAf": "Hoekom kan jy nie sout uit soutwater filtreer nie?",
+     "aAf": "Die sout het opgelos en gaan saam met die water deur die papier."
+    },
+    {
+     "id": "g7ns10-06",
+     "q": "How do you separate iron filings and sand?",
+     "a": "With a magnet. It attracts the iron.",
+     "qAf": "Hoe skei jy ystervylsels en sand?",
+     "aAf": "Met ’n magneet. Dit trek die yster aan."
+    },
+    {
+     "id": "g7ns10-07",
+     "q": "How do you get salt back from sea water?",
+     "a": "By evaporation. The water changes into a gas and the salt stays behind.",
+     "qAf": "Hoe kry jy sout uit seewater terug?",
+     "aAf": "Deur verdamping. Die water verander in ’n gas en die sout bly agter."
+    },
+    {
+     "id": "g7ns10-08",
+     "q": "What are the two steps of distillation?",
+     "a": "The liquid boils and becomes a gas. Then the gas cools and condenses back into a liquid in another container.",
+     "qAf": "Wat is die twee stappe van distillasie?",
+     "aAf": "Die vloeistof kook en word ’n gas. Dan koel die gas af en kondenseer dit terug na ’n vloeistof in ’n ander houer."
+    },
+    {
+     "id": "g7ns10-09",
+     "q": "What can distillation do that evaporation cannot?",
+     "a": "It also collects the pure liquid.",
+     "qAf": "Wat kan distillasie doen wat verdamping nie kan nie?",
+     "aAf": "Dit vang ook die suiwer vloeistof op."
+    },
+    {
+     "id": "g7ns10-10",
+     "q": "What does a Liebig condenser do?",
+     "a": "It cools the gas with cold water that flows around the inner tube.",
+     "qAf": "Wat doen ’n Liebig-kondensator?",
+     "aAf": "Dit koel die gas af met koue water wat om die binneste buis vloei."
+    },
+    {
+     "id": "g7ns10-11",
+     "q": "What is chromatography used for?",
+     "a": "To separate the different colours in an ink.",
+     "qAf": "Waarvoor word chromatografie gebruik?",
+     "aAf": "Om die verskillende kleure in ’n ink te skei."
+    },
+    {
+     "id": "g7ns10-12",
+     "q": "In chromatography, which dyes move the furthest?",
+     "a": "Those that dissolve well in the solvent and do not cling to the paper.",
+     "qAf": "Watter kleurstowwe beweeg in chromatografie die verste?",
+     "aAf": "Dié wat goed in die oplosmiddel oplos en nie aan die papier vasklou nie."
+    }
+   ]
+  },
+  {
+   "lesson": "sorting-recycling",
+   "title": {
+    "en": "Sorting and recycling",
+    "af": "Sorteer en herwin"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns11-01",
+     "q": "Name four kinds of materials that can be recycled.",
+     "a": "Metal, glass, paper (and cardboard) and many plastics.",
+     "qAf": "Noem vier soorte materiale wat herwin kan word.",
+     "aAf": "Metaal, glas, papier (en karton) en baie soorte plastiek."
+    },
+    {
+     "id": "g7ns11-02",
+     "q": "What is organic waste, and what can you do with it?",
+     "a": "Waste that rots, such as peels, leaves and grass. You can make compost with it.",
+     "qAf": "Wat is organiese afval, en wat kan jy daarmee doen?",
+     "aAf": "Afval wat verrot, soos skille, blare en gras. Jy kan kompos daarvan maak."
+    },
+    {
+     "id": "g7ns11-03",
+     "q": "Why do batteries, light bulbs and paint go to a special drop-off?",
+     "a": "They contain harmful substances.",
+     "qAf": "Hoekom gaan batterye, gloeilampe en verf na ’n spesiale aflaaipunt?",
+     "aAf": "Hulle bevat skadelike stowwe."
+    },
+    {
+     "id": "g7ns11-04",
+     "q": "Put in the best order: recycle, reduce, reuse.",
+     "a": "Reduce first, then reuse, and only then recycle.",
+     "qAf": "Plaas in die beste volgorde: herwin, verminder, hergebruik.",
+     "aAf": "Verminder eers, hergebruik dan, en herwin eers daarna."
+    },
+    {
+     "id": "g7ns11-05",
+     "q": "Why is it best to sort waste at home?",
+     "a": "Leftover food can make clean paper useless for recycling.",
+     "qAf": "Hoekom is dit die beste om afval tuis te sorteer?",
+     "aAf": "Oorskietkos kan skoon papier onbruikbaar maak vir herwinning."
+    },
+    {
+     "id": "g7ns11-06",
+     "q": "How does a sorting centre separate steel cans and light paper from the rest?",
+     "a": "A magnet pulls out the steel cans. Air blows the light paper away.",
+     "qAf": "Hoe skei ’n sorteersentrum staalblikke en ligte papier van die res?",
+     "aAf": "’n Magneet trek die staalblikke uit. Lug blaas die ligte papier weg."
+    },
+    {
+     "id": "g7ns11-07",
+     "q": "What do waste reclaimers do?",
+     "a": "They collect recyclable materials from bins and landfills and earn money with it.",
+     "qAf": "Wat doen afvalherwinners?",
+     "aAf": "Hulle versamel herwinbare materiaal uit vullisdromme en op stortingsterreine en verdien geld daarmee."
+    },
+    {
+     "id": "g7ns11-08",
+     "q": "Why does a modern landfill have a strong lining?",
+     "a": "So that dirty water cannot leak into the soil.",
+     "qAf": "Hoekom het ’n moderne stortingsterrein ’n sterk voering?",
+     "aAf": "Sodat vuil water nie in die grond kan inlek nie."
+    },
+    {
+     "id": "g7ns11-09",
+     "q": "How does badly managed waste spread disease?",
+     "a": "Rats, flies and mosquitoes breed in rubbish and dirty water.",
+     "qAf": "Hoe versprei afval wat swak bestuur word, siektes?",
+     "aAf": "Rotte, vlieë en muskiete broei in rommel en vuil water."
+    },
+    {
+     "id": "g7ns11-10",
+     "q": "Why should you never burn plastic?",
+     "a": "It gives off poisonous smoke.",
+     "qAf": "Hoekom moet jy nooit plastiek verbrand nie?",
+     "aAf": "Dit gee giftige rook af."
+    }
+   ]
+  },
+  {
+   "lesson": "acids-bases-neutrals",
+   "title": {
+    "en": "Acids, bases and neutrals",
+    "af": "Sure, basisse en neutrale stowwe"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns12-01",
+     "q": "Name four tastes that your tongue can sense.",
+     "a": "Sweet, sour, salty and bitter.",
+     "qAf": "Noem vier smake wat jou tong kan waarneem.",
+     "aAf": "Soet, suur, sout en bitter."
+    },
+    {
+     "id": "g7ns12-02",
+     "q": "Why do we never taste a substance to find out what it is?",
+     "a": "Many substances are poisonous or can burn you.",
+     "qAf": "Hoekom proe ons nooit ’n stof om uit te vind wat dit is nie?",
+     "aAf": "Baie stowwe is giftig of kan jou brand."
+    },
+    {
+     "id": "g7ns12-03",
+     "q": "How do acids taste? Name two acids.",
+     "a": "Sour. Examples: lemon juice, vinegar, tartaric acid (any two).",
+     "qAf": "Hoe proe sure? Noem twee sure.",
+     "aAf": "Suur. Voorbeelde: suurlemoensap, asyn, wynsteensuur (enige twee)."
+    },
+    {
+     "id": "g7ns12-04",
+     "q": "How do bases taste and feel? Name two bases.",
+     "a": "Bitter and slippery. Examples: bicarbonate of soda, soap, washing powder, bleach (any two).",
+     "qAf": "Hoe proe en voel basisse? Noem twee basisse.",
+     "aAf": "Bitter en glibberig. Voorbeelde: koeksoda, seep, waspoeier, bleikmiddel (enige twee)."
+    },
+    {
+     "id": "g7ns12-05",
+     "q": "What is a neutral substance? Give two examples.",
+     "a": "Neither an acid nor a base. Examples: pure water, salt water, sugar water, cooking oil (any two).",
+     "qAf": "Wat is ’n neutrale stof? Gee twee voorbeelde.",
+     "aAf": "Nie ’n suur of ’n basis nie. Voorbeelde: suiwer water, soutwater, suikerwater, kookolie (enige twee)."
+    },
+    {
+     "id": "g7ns12-06",
+     "q": "What is an alkali?",
+     "a": "A base that dissolves in water.",
+     "qAf": "Wat is ’n alkali?",
+     "aAf": "’n Basis wat in water oplos."
+    },
+    {
+     "id": "g7ns12-07",
+     "q": "What does “corrosive” mean?",
+     "a": "It eats away skin and other materials.",
+     "qAf": "Wat beteken “bytend”?",
+     "aAf": "Dit vreet vel en ander materiale weg."
+    },
+    {
+     "id": "g7ns12-08",
+     "q": "A strong acid gets on your skin. What do you do?",
+     "a": "Rinse with lots of running water straight away and call an adult.",
+     "qAf": "’n Sterk suur kom op jou vel. Wat doen jy?",
+     "aAf": "Spoel dadelik met baie lopende water en roep ’n grootmens."
+    },
+    {
+     "id": "g7ns12-09",
+     "q": "What is an indicator?",
+     "a": "A substance that changes colour to show whether something is an acid or a base.",
+     "qAf": "Wat is ’n indikator?",
+     "aAf": "’n Stof wat van kleur verander om te wys of iets ’n suur of ’n basis is."
+    },
+    {
+     "id": "g7ns12-10",
+     "q": "What happens to red and to blue litmus in an acid?",
+     "a": "Red stays red. Blue turns red.",
+     "qAf": "Wat gebeur met rooi en met blou lakmoes in ’n suur?",
+     "aAf": "Rooi bly rooi. Blou word rooi."
+    },
+    {
+     "id": "g7ns12-11",
+     "q": "What happens to red and to blue litmus in a base?",
+     "a": "Red turns blue. Blue stays blue.",
+     "qAf": "Wat gebeur met rooi en met blou lakmoes in ’n basis?",
+     "aAf": "Rooi word blou. Blou bly blou."
+    },
+    {
+     "id": "g7ns12-12",
+     "q": "Red litmus stays red and blue litmus stays blue. What kind of substance is it?",
+     "a": "A neutral.",
+     "qAf": "Rooi lakmoes bly rooi en blou lakmoes bly blou. Watter soort stof is dit?",
+     "aAf": "’n Neutrale stof."
+    }
+   ]
+  },
+  {
+   "lesson": "periodic-table",
+   "title": {
+    "en": "The Periodic Table",
+    "af": "Die Periodieke Tabel"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns13-01",
+     "q": "What is an element?",
+     "a": "A pure substance that cannot be broken down into simpler substances.",
+     "qAf": "Wat is ’n element?",
+     "aAf": "’n Suiwer stof wat nie in eenvoudiger stowwe afgebreek kan word nie."
+    },
+    {
+     "id": "g7ns13-02",
+     "q": "What is the Periodic Table?",
+     "a": "A classification system for all the elements.",
+     "qAf": "Wat is die Periodieke Tabel?",
+     "aAf": "’n Klassifikasiestelsel vir al die elemente."
+    },
+    {
+     "id": "g7ns13-03",
+     "q": "Why is water not an element?",
+     "a": "It can be broken down into hydrogen and oxygen.",
+     "qAf": "Hoekom is water nie ’n element nie?",
+     "aAf": "Dit kan in waterstof en suurstof afgebreek word."
+    },
+    {
+     "id": "g7ns13-04",
+     "q": "Where on the Periodic Table are the metals, semi-metals and non-metals?",
+     "a": "Metals: left and middle. Semi-metals: a narrow zigzag band. Non-metals: far right, with hydrogen at the top left.",
+     "qAf": "Waar op die Periodieke Tabel is die metale, halfmetale en nie-metale?",
+     "aAf": "Metale: links en in die middel. Halfmetale: ’n smal sigsagband. Nie-metale: heel regs, met waterstof links bo."
+    },
+    {
+     "id": "g7ns13-05",
+     "q": "What are the rules for writing a symbol with two letters?",
+     "a": "The first is a capital letter and the second is a small letter, such as He.",
+     "qAf": "Wat is die reëls om ’n simbool met twee letters te skryf?",
+     "aAf": "Die eerste is ’n hoofletter en die tweede ’n kleinletter, soos He."
+    },
+    {
+     "id": "g7ns13-06",
+     "q": "What is the difference between Co and CO?",
+     "a": "Co is the metal cobalt. CO is carbon and oxygen joined together.",
+     "qAf": "Wat is die verskil tussen Co en CO?",
+     "aAf": "Co is die metaal kobalt. CO is koolstof en suurstof wat verbind is."
+    },
+    {
+     "id": "g7ns13-07",
+     "q": "What did Mendeleev do in 1869?",
+     "a": "He arranged the 63 known elements in a table according to their properties.",
+     "qAf": "Wat het Mendelejef in 1869 gedoen?",
+     "aAf": "Hy het die 63 bekende elemente volgens hulle eienskappe in ’n tabel gerangskik."
+    },
+    {
+     "id": "g7ns13-08",
+     "q": "Why did Mendeleev leave gaps in his table?",
+     "a": "For elements that had not been discovered yet. He even predicted their properties.",
+     "qAf": "Hoekom het Mendelejef gapings in sy tabel gelaat?",
+     "aAf": "Vir elemente wat nog nie ontdek was nie. Hy het selfs hulle eienskappe voorspel."
+    },
+    {
+     "id": "g7ns13-09",
+     "q": "In what order are the elements arranged today?",
+     "a": "By atomic number.",
+     "qAf": "In watter volgorde word die elemente vandag gerangskik?",
+     "aAf": "Volgens atoomgetal."
+    },
+    {
+     "id": "g7ns13-10",
+     "q": "Which element has the symbol H?",
+     "a": "Hydrogen",
+     "qAf": "Watter element het die simbool H?",
+     "aAf": "Waterstof"
+    },
+    {
+     "id": "g7ns13-11",
+     "q": "Which element has the symbol He?",
+     "a": "Helium",
+     "qAf": "Watter element het die simbool He?",
+     "aAf": "Helium"
+    },
+    {
+     "id": "g7ns13-12",
+     "q": "Which element has the symbol Li?",
+     "a": "Lithium",
+     "qAf": "Watter element het die simbool Li?",
+     "aAf": "Litium"
+    },
+    {
+     "id": "g7ns13-13",
+     "q": "Which element has the symbol Be?",
+     "a": "Beryllium",
+     "qAf": "Watter element het die simbool Be?",
+     "aAf": "Berillium"
+    },
+    {
+     "id": "g7ns13-14",
+     "q": "Which element has the symbol B?",
+     "a": "Boron",
+     "qAf": "Watter element het die simbool B?",
+     "aAf": "Boor"
+    },
+    {
+     "id": "g7ns13-15",
+     "q": "Which element has the symbol C?",
+     "a": "Carbon",
+     "qAf": "Watter element het die simbool C?",
+     "aAf": "Koolstof"
+    },
+    {
+     "id": "g7ns13-16",
+     "q": "Which element has the symbol N?",
+     "a": "Nitrogen",
+     "qAf": "Watter element het die simbool N?",
+     "aAf": "Stikstof"
+    },
+    {
+     "id": "g7ns13-17",
+     "q": "Which element has the symbol O?",
+     "a": "Oxygen",
+     "qAf": "Watter element het die simbool O?",
+     "aAf": "Suurstof"
+    },
+    {
+     "id": "g7ns13-18",
+     "q": "Which element has the symbol F?",
+     "a": "Fluorine",
+     "qAf": "Watter element het die simbool F?",
+     "aAf": "Fluoor"
+    },
+    {
+     "id": "g7ns13-19",
+     "q": "Which element has the symbol Ne?",
+     "a": "Neon",
+     "qAf": "Watter element het die simbool Ne?",
+     "aAf": "Neon"
+    },
+    {
+     "id": "g7ns13-20",
+     "q": "Which element has the symbol Na?",
+     "a": "Sodium",
+     "qAf": "Watter element het die simbool Na?",
+     "aAf": "Natrium"
+    },
+    {
+     "id": "g7ns13-21",
+     "q": "Which element has the symbol Mg?",
+     "a": "Magnesium",
+     "qAf": "Watter element het die simbool Mg?",
+     "aAf": "Magnesium"
+    },
+    {
+     "id": "g7ns13-22",
+     "q": "Which element has the symbol Al?",
+     "a": "Aluminium",
+     "qAf": "Watter element het die simbool Al?",
+     "aAf": "Aluminium"
+    },
+    {
+     "id": "g7ns13-23",
+     "q": "Which element has the symbol Si?",
+     "a": "Silicon",
+     "qAf": "Watter element het die simbool Si?",
+     "aAf": "Silikon"
+    },
+    {
+     "id": "g7ns13-24",
+     "q": "Which element has the symbol P?",
+     "a": "Phosphorus",
+     "qAf": "Watter element het die simbool P?",
+     "aAf": "Fosfor"
+    },
+    {
+     "id": "g7ns13-25",
+     "q": "Which element has the symbol S?",
+     "a": "Sulfur",
+     "qAf": "Watter element het die simbool S?",
+     "aAf": "Swael"
+    },
+    {
+     "id": "g7ns13-26",
+     "q": "Which element has the symbol Cl?",
+     "a": "Chlorine",
+     "qAf": "Watter element het die simbool Cl?",
+     "aAf": "Chloor"
+    },
+    {
+     "id": "g7ns13-27",
+     "q": "Which element has the symbol Ar?",
+     "a": "Argon",
+     "qAf": "Watter element het die simbool Ar?",
+     "aAf": "Argon"
+    },
+    {
+     "id": "g7ns13-28",
+     "q": "Which element has the symbol K?",
+     "a": "Potassium",
+     "qAf": "Watter element het die simbool K?",
+     "aAf": "Kalium"
+    },
+    {
+     "id": "g7ns13-29",
+     "q": "Which element has the symbol Ca?",
+     "a": "Calcium",
+     "qAf": "Watter element het die simbool Ca?",
+     "aAf": "Kalsium"
+    }
+   ]
+  },
+  {
+   "lesson": "metals-non-metals",
+   "title": {
+    "en": "Metals, semi-metals and non-metals",
+    "af": "Metale, halfmetale en nie-metale"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns14-01",
+     "q": "Name four properties of most metals.",
+     "a": "Shiny, malleable, ductile, good conductors, high melting points (any four).",
+     "qAf": "Noem vier eienskappe van die meeste metale.",
+     "aAf": "Blink, pletbaar, rekbaar, goeie geleiers, hoë smeltpunte (enige vier)."
+    },
+    {
+     "id": "g7ns14-02",
+     "q": "What does “malleable” mean?",
+     "a": "You can hammer or roll it into thin sheets.",
+     "qAf": "Wat beteken “pletbaar”?",
+     "aAf": "Jy kan dit in dun plate hamer of rol."
+    },
+    {
+     "id": "g7ns14-03",
+     "q": "What does “ductile” mean?",
+     "a": "You can pull it into a long wire.",
+     "qAf": "Wat beteken “rekbaar” by metale?",
+     "aAf": "Jy kan dit in ’n lang draad uittrek."
+    },
+    {
+     "id": "g7ns14-04",
+     "q": "Which metal is liquid at room temperature?",
+     "a": "Mercury. It is also poisonous.",
+     "qAf": "Watter metaal is vloeibaar by kamertemperatuur?",
+     "aAf": "Kwik. Dit is ook giftig."
+    },
+    {
+     "id": "g7ns14-05",
+     "q": "What are most solid non-metals like?",
+     "a": "Dull, brittle and poor conductors, such as sulfur.",
+     "qAf": "Hoe is die meeste vaste nie-metale?",
+     "aAf": "Dof, bros en swak geleiers, soos swael."
+    },
+    {
+     "id": "g7ns14-06",
+     "q": "What does “brittle” mean?",
+     "a": "It breaks when you hit it.",
+     "qAf": "Wat beteken “bros”?",
+     "aAf": "Dit breek as jy dit slaan."
+    },
+    {
+     "id": "g7ns14-07",
+     "q": "Name two non-metals that are gases.",
+     "a": "Oxygen, nitrogen, chlorine, helium (any two).",
+     "qAf": "Noem twee nie-metale wat gasse is.",
+     "aAf": "Suurstof, stikstof, chloor, helium (enige twee)."
+    },
+    {
+     "id": "g7ns14-08",
+     "q": "Why is graphite unusual?",
+     "a": "It is a non-metal that conducts electricity.",
+     "qAf": "Hoekom is grafiet ongewoon?",
+     "aAf": "Dit is ’n nie-metaal wat elektrisiteit gelei."
+    },
+    {
+     "id": "g7ns14-09",
+     "q": "What is a semi-metal?",
+     "a": "A solid with some properties of metals and some of non-metals.",
+     "qAf": "Wat is ’n halfmetaal?",
+     "aAf": "’n Vaste stof met party eienskappe van metale en party van nie-metale."
+    },
+    {
+     "id": "g7ns14-10",
+     "q": "How is silicon like a metal and like a non-metal? Where is it used?",
+     "a": "It is shiny like a metal but brittle like a non-metal. It is used in computer chips.",
+     "qAf": "Hoe is silikon soos ’n metaal en soos ’n nie-metaal? Waar word dit gebruik?",
+     "aAf": "Dit is blink soos ’n metaal, maar bros soos ’n nie-metaal. Dit word in rekenaarskyfies gebruik."
+    },
+    {
+     "id": "g7ns14-11",
+     "q": "Name three metals that are mined in South Africa.",
+     "a": "Platinum, gold, chromium, manganese, iron (any three).",
+     "qAf": "Noem drie metale wat in Suid-Afrika gemyn word.",
+     "aAf": "Platinum, goud, chroom, mangaan, yster (enige drie)."
+    }
+   ]
+  }
+ ]
+}

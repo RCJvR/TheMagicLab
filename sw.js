@@ -535,6 +535,10 @@ const urlsToCache = [
   '/assets/memory-mirror/science-sage-gr6-energy.json',
   '/assets/memory-mirror/science-sage-gr6-systems.json',
   '/assets/memory-mirror/science-sage-gr6-earth.json',
+  '/assets/memory-mirror/science-sage-gr7-life.json',
+  '/assets/memory-mirror/science-sage-gr7-matter.json',
+  '/assets/memory-mirror/science-sage-gr7-energy.json',
+  '/assets/memory-mirror/science-sage-gr7-earth.json',
   '/assets/vendor/lucide-1.56.0.min.js',
   '/assets/vendor/supabase-2.117.3.min.js',
   // Study Spellbook (learner notebook): precached so it opens offline even

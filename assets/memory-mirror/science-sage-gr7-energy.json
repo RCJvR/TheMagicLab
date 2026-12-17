@@ -1,0 +1,593 @@
+{
+ "id": "science-sage-gr7-energy",
+ "decks": [
+  {
+   "lesson": "energy-sources",
+   "title": {
+    "en": "Sources of energy",
+    "af": "Bronne van energie"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns15-01",
+     "q": "What is a source of energy?",
+     "a": "Something that has energy that we can use.",
+     "qAf": "Wat is ’n bron van energie?",
+     "aAf": "Iets wat energie het wat ons kan gebruik."
+    },
+    {
+     "id": "g7ns15-02",
+     "q": "What does “non-renewable” mean? Give two examples.",
+     "a": "It cannot be replaced once we have used it. Examples: coal, oil, natural gas, uranium (any two).",
+     "qAf": "Wat beteken “nie-hernubaar”? Gee twee voorbeelde.",
+     "aAf": "Dit kan nie vervang word as ons dit gebruik het nie. Voorbeelde: steenkool, olie, aardgas, uraan (enige twee)."
+    },
+    {
+     "id": "g7ns15-03",
+     "q": "What does “renewable” mean? Give two examples.",
+     "a": "It is replaced all the time. Examples: sunlight, wind, flowing water, wood (any two).",
+     "qAf": "Wat beteken “hernubaar”? Gee twee voorbeelde.",
+     "aAf": "Dit word die hele tyd aangevul. Voorbeelde: sonlig, wind, vloeiende water, hout (enige twee)."
+    },
+    {
+     "id": "g7ns15-04",
+     "q": "Name the three fossil fuels.",
+     "a": "Coal, oil and natural gas.",
+     "qAf": "Noem die drie fossielbrandstowwe.",
+     "aAf": "Steenkool, olie en aardgas."
+    },
+    {
+     "id": "g7ns15-05",
+     "q": "Why do fossil fuels run out if they still form?",
+     "a": "They take millions of years to form. We use them much faster.",
+     "qAf": "Hoekom raak fossielbrandstowwe op as hulle steeds vorm?",
+     "aAf": "Hulle neem miljoene jare om te vorm. Ons gebruik hulle baie vinniger."
+    },
+    {
+     "id": "g7ns15-06",
+     "q": "Is uranium a fossil fuel?",
+     "a": "No. It is a metal that is used as nuclear fuel, but it is also non-renewable.",
+     "qAf": "Is uraan ’n fossielbrandstof?",
+     "aAf": "Nee. Dit is ’n metaal wat as kernbrandstof gebruik word, maar dit is ook nie-hernubaar."
+    },
+    {
+     "id": "g7ns15-07",
+     "q": "When is wood a renewable source?",
+     "a": "Only if we plant new trees as fast as we cut them down.",
+     "qAf": "Wanneer is hout ’n hernubare bron?",
+     "aAf": "Net as ons nuwe bome so vinnig plant as wat ons hulle afkap."
+    },
+    {
+     "id": "g7ns15-08",
+     "q": "What is biofuel?",
+     "a": "Fuel that comes from living things, such as wood, plant oil or gas from dung.",
+     "qAf": "Wat is biobrandstof?",
+     "aAf": "Brandstof wat van lewende dinge kom, soos hout, plantolie of gas uit mis."
+    },
+    {
+     "id": "g7ns15-09",
+     "q": "Give one advantage and one disadvantage of coal.",
+     "a": "It works day and night. But burning it pollutes the air and gives off carbon dioxide.",
+     "qAf": "Gee een voordeel en een nadeel van steenkool.",
+     "aAf": "Dit werk dag en nag. Maar as dit brand, besoedel dit die lug en gee dit koolstofdioksied af."
+    },
+    {
+     "id": "g7ns15-10",
+     "q": "Give one advantage and one disadvantage of solar panels.",
+     "a": "Sunlight is free and clean. But the panels do not work at night.",
+     "qAf": "Gee een voordeel en een nadeel van sonpanele.",
+     "aAf": "Sonlig is gratis en skoon. Maar die panele werk nie in die nag nie."
+    },
+    {
+     "id": "g7ns15-11",
+     "q": "From which source does South Africa get most of its electricity?",
+     "a": "Coal.",
+     "qAf": "Uit watter bron kry Suid-Afrika die meeste van sy elektrisiteit?",
+     "aAf": "Steenkool."
+    }
+   ]
+  },
+  {
+   "lesson": "energy-forms",
+   "title": {
+    "en": "Potential and kinetic energy",
+    "af": "Potensiële en kinetiese energie"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns16-01",
+     "q": "What is potential energy?",
+     "a": "Energy that is stored in a system.",
+     "qAf": "Wat is potensiële energie?",
+     "aAf": "Energie wat in ’n stelsel gestoor is."
+    },
+    {
+     "id": "g7ns16-02",
+     "q": "What is kinetic energy?",
+     "a": "The energy that something has because it is moving.",
+     "qAf": "Wat is kinetiese energie?",
+     "aAf": "Die energie wat iets het omdat dit beweeg."
+    },
+    {
+     "id": "g7ns16-03",
+     "q": "Potential or kinetic: a stretched rubber band, the wind, a battery, a driving car?",
+     "a": "Potential: rubber band and battery. Kinetic: wind and driving car.",
+     "qAf": "Potensieel of kineties: ’n gespanne rekkie, die wind, ’n battery, ’n motor wat ry?",
+     "aAf": "Potensieel: rekkie en battery. Kineties: wind en motor wat ry."
+    },
+    {
+     "id": "g7ns16-04",
+     "q": "What happens to potential energy when you lift something higher?",
+     "a": "It increases.",
+     "qAf": "Wat gebeur met die potensiële energie as jy iets hoër oplig?",
+     "aAf": "Dit word meer."
+    },
+    {
+     "id": "g7ns16-05",
+     "q": "What two things give a moving object more kinetic energy?",
+     "a": "A higher speed and a greater mass.",
+     "qAf": "Watter twee dinge gee ’n bewegende voorwerp meer kinetiese energie?",
+     "aAf": "’n Hoër spoed en ’n groter massa."
+    },
+    {
+     "id": "g7ns16-06",
+     "q": "A weight falls off a table. How does its energy change?",
+     "a": "Potential energy changes into kinetic energy.",
+     "qAf": "’n Gewig val van ’n tafel af. Hoe verander die energie?",
+     "aAf": "Potensiële energie verander in kinetiese energie."
+    },
+    {
+     "id": "g7ns16-07",
+     "q": "Where does a roller-coaster car have the most potential energy?",
+     "a": "At the top of the highest hill.",
+     "qAf": "Waar het ’n tuimeltreintjie die meeste potensiële energie?",
+     "aAf": "Bo-op die hoogste heuwel."
+    },
+    {
+     "id": "g7ns16-08",
+     "q": "Why does a real roller-coaster car not climb back to its starting height?",
+     "a": "Some of the energy becomes heat and sound.",
+     "qAf": "Hoekom klim ’n regte tuimeltreintjie nie tot by sy beginhoogte terug nie?",
+     "aAf": "Van die energie word hitte en klank."
+    },
+    {
+     "id": "g7ns16-09",
+     "q": "In which unit is energy measured?",
+     "a": "The joule (J).",
+     "qAf": "In watter eenheid word energie gemeet?",
+     "aAf": "Die joule (J)."
+    },
+    {
+     "id": "g7ns16-10",
+     "q": "How many joules are there in 1 kilojoule?",
+     "a": "1 000 joules.",
+     "qAf": "Hoeveel joule is daar in 1 kilojoule?",
+     "aAf": "1 000 joule."
+    },
+    {
+     "id": "g7ns16-11",
+     "q": "Why do food labels give the energy per 100 g?",
+     "a": "So that you can compare foods.",
+     "qAf": "Hoekom gee kosetikette die energie per 100 g?",
+     "aAf": "Sodat jy kossoorte kan vergelyk."
+    }
+   ]
+  },
+  {
+   "lesson": "energy-systems",
+   "title": {
+    "en": "Energy in systems",
+    "af": "Energie in stelsels"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns17-01",
+     "q": "What is a system?",
+     "a": "A set of parts that work together.",
+     "qAf": "Wat is ’n stelsel?",
+     "aAf": "’n Stel dele wat saamwerk."
+    },
+    {
+     "id": "g7ns17-02",
+     "q": "What is a mechanical system? Give an example.",
+     "a": "A system with parts that move. Examples: scissors, a bicycle.",
+     "qAf": "Wat is ’n meganiese stelsel? Gee ’n voorbeeld.",
+     "aAf": "’n Stelsel met dele wat beweeg. Voorbeelde: ’n skêr, ’n fiets."
+    },
+    {
+     "id": "g7ns17-03",
+     "q": "What is a thermal system? Give an example.",
+     "a": "A system with parts that are heated or cool down. Example: a candle under a tin of water.",
+     "qAf": "Wat is ’n termiese stelsel? Gee ’n voorbeeld.",
+     "aAf": "’n Stelsel met dele wat verhit word of afkoel. Voorbeeld: ’n kers onder ’n blik water."
+    },
+    {
+     "id": "g7ns17-04",
+     "q": "Give an example of an electrical system and of a biological system.",
+     "a": "Electrical: a cell that works a bulb. Biological: a horse that eats grass and pulls a cart.",
+     "qAf": "Gee ’n voorbeeld van ’n elektriese stelsel en van ’n biologiese stelsel.",
+     "aAf": "Elektries: ’n sel wat ’n gloeilamp laat werk. Biologies: ’n perd wat gras eet en ’n kar trek."
+    },
+    {
+     "id": "g7ns17-05",
+     "q": "What does a flow diagram of energy begin with?",
+     "a": "The input energy.",
+     "qAf": "Waarmee begin ’n vloeidiagram van energie?",
+     "aAf": "Die insetenergie."
+    },
+    {
+     "id": "g7ns17-06",
+     "q": "Complete the energy flow of a horse and cart: sunlight → … → horse → …",
+     "a": "Sunlight → grass → horse → moving horse and cart.",
+     "qAf": "Voltooi die energievloei van ’n perd en kar: sonlig → … → perd → …",
+     "aAf": "Sonlig → gras → perd → bewegende perd en kar."
+    },
+    {
+     "id": "g7ns17-07",
+     "q": "Which two systems work together in a fan?",
+     "a": "An electrical system gives energy to a mechanical system.",
+     "qAf": "Watter twee stelsels werk in ’n waaier saam?",
+     "aAf": "’n Elektriese stelsel gee energie aan ’n meganiese stelsel."
+    },
+    {
+     "id": "g7ns17-08",
+     "q": "Which two systems work together in an electric kettle?",
+     "a": "An electrical system gives energy to a thermal system.",
+     "qAf": "Watter twee stelsels werk in ’n elektriese ketel saam?",
+     "aAf": "’n Elektriese stelsel gee energie aan ’n termiese stelsel."
+    },
+    {
+     "id": "g7ns17-09",
+     "q": "State the law of conservation of energy.",
+     "a": "Energy cannot be created or destroyed. It can only be changed from one form to another.",
+     "qAf": "Gee die wet van behoud van energie.",
+     "aAf": "Energie kan nie geskep of vernietig word nie. Dit kan net van een vorm na ’n ander verander word."
+    },
+    {
+     "id": "g7ns17-10",
+     "q": "A ball does not bounce back to your hand. Where is the “missing” energy?",
+     "a": "It became heat in the ball and the floor, and sound.",
+     "qAf": "’n Bal bons nie terug tot by jou hand nie. Waar is die energie wat “kort”?",
+     "aAf": "Dit het hitte in die bal en die vloer geword, en klank."
+    }
+   ]
+  },
+  {
+   "lesson": "heat-transfer",
+   "title": {
+    "en": "Heat transfer",
+    "af": "Hitte-oordrag"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns18-01",
+     "q": "What is heating?",
+     "a": "The transfer of energy from a hotter body to a cooler body.",
+     "qAf": "Wat is verhitting?",
+     "aAf": "Die oordrag van energie van ’n warmer liggaam na ’n koeler liggaam."
+    },
+    {
+     "id": "g7ns18-02",
+     "q": "When does the transfer of heat between two bodies stop?",
+     "a": "When both are at the same temperature.",
+     "qAf": "Wanneer stop die oordrag van hitte tussen twee liggame?",
+     "aAf": "As albei ewe warm is."
+    },
+    {
+     "id": "g7ns18-03",
+     "q": "Name the three ways in which heat is transferred.",
+     "a": "Conduction, convection and radiation.",
+     "qAf": "Noem die drie maniere waarop hitte oorgedra word.",
+     "aAf": "Geleiding, konveksie en straling."
+    },
+    {
+     "id": "g7ns18-04",
+     "q": "What is conduction?",
+     "a": "Heat travels through a solid object, or between objects that touch each other.",
+     "qAf": "Wat is geleiding?",
+     "aAf": "Hitte beweeg deur ’n vaste voorwerp, of tussen voorwerpe wat aan mekaar raak."
+    },
+    {
+     "id": "g7ns18-05",
+     "q": "What do the particles do during conduction?",
+     "a": "At the hot end they vibrate faster. They bump into their neighbours and pass the energy along.",
+     "qAf": "Wat doen die deeltjies tydens geleiding?",
+     "aAf": "By die warm punt vibreer hulle vinniger. Hulle stamp teen hulle bure en gee die energie aan."
+    },
+    {
+     "id": "g7ns18-06",
+     "q": "What is an insulator? Give two examples.",
+     "a": "A poor conductor of heat. Examples: plastic, wood, polystyrene (any two).",
+     "qAf": "Wat is ’n isoleerder? Gee twee voorbeelde.",
+     "aAf": "’n Swak geleier van hitte. Voorbeelde: plastiek, hout, polistireen (enige twee)."
+    },
+    {
+     "id": "g7ns18-07",
+     "q": "What is convection?",
+     "a": "Heat is carried by a moving liquid or gas.",
+     "qAf": "Wat is konveksie?",
+     "aAf": "Hitte word deur ’n bewegende vloeistof of gas gedra."
+    },
+    {
+     "id": "g7ns18-08",
+     "q": "Why does warm air rise?",
+     "a": "Its particles move further apart, so it is lighter than the same volume of cold air.",
+     "qAf": "Hoekom styg warm lug?",
+     "aAf": "Die deeltjies beweeg verder uitmekaar, en daarom is dit ligter as dieselfde volume koue lug."
+    },
+    {
+     "id": "g7ns18-09",
+     "q": "What is radiation?",
+     "a": "Heat travels as rays. It needs no contact and no particles.",
+     "qAf": "Wat is straling?",
+     "aAf": "Hitte beweeg as strale. Dit het geen kontak en geen deeltjies nodig nie."
+    },
+    {
+     "id": "g7ns18-10",
+     "q": "How does the Sun’s heat reach the Earth?",
+     "a": "By radiation, because space is nearly empty.",
+     "qAf": "Hoe bereik die Son se hitte die Aarde?",
+     "aAf": "Deur straling, want die ruimte is byna leeg."
+    },
+    {
+     "id": "g7ns18-11",
+     "q": "Which surface absorbs radiant heat best, and which reflects it best?",
+     "a": "A dark, dull surface absorbs it best. A shiny surface reflects it best.",
+     "qAf": "Watter oppervlak absorbeer stralingshitte die beste, en watter een weerkaats dit die beste?",
+     "aAf": "’n Donker, dowwe oppervlak absorbeer dit die beste. ’n Blink oppervlak weerkaats dit die beste."
+    }
+   ]
+  },
+  {
+   "lesson": "insulation",
+   "title": {
+    "en": "Insulation and saving energy",
+    "af": "Isolasie en energiebesparing"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns19-01",
+     "q": "What does an insulating material do?",
+     "a": "It slows down the transfer of heat.",
+     "qAf": "Wat doen ’n isolerende materiaal?",
+     "aAf": "Dit vertraag die oordrag van hitte."
+    },
+    {
+     "id": "g7ns19-02",
+     "q": "How can one blanket keep you warm and keep an ice cream cold?",
+     "a": "It slows heat down in both directions. It keeps your heat in, and it keeps heat out of the ice cream.",
+     "qAf": "Hoe kan een kombers jou warm hou en ’n roomys koud hou?",
+     "aAf": "Dit vertraag hitte in albei rigtings. Dit hou jou hitte in, en dit hou hitte uit die roomys."
+    },
+    {
+     "id": "g7ns19-03",
+     "q": "Why is trapped air a good insulator?",
+     "a": "Air is a poor conductor, and in small spaces it cannot form convection currents.",
+     "qAf": "Hoekom is vasgevangde lug ’n goeie isoleerder?",
+     "aAf": "Lug is ’n swak geleier, en in klein spasies kan dit nie konveksiestrome vorm nie."
+    },
+    {
+     "id": "g7ns19-04",
+     "q": "Name three insulators that contain trapped air.",
+     "a": "Wool, feathers, polystyrene, crumpled newspaper, thatch (any three).",
+     "qAf": "Noem drie isoleerders wat vasgevangde lug bevat.",
+     "aAf": "Wol, vere, polistireen, gekreukelde koerantpapier, dekgras (enige drie)."
+    },
+    {
+     "id": "g7ns19-05",
+     "q": "How does a wonder box (hotbox) work?",
+     "a": "The insulation keeps the heat in the hot pot, so the food goes on cooking without electricity, gas or wood.",
+     "qAf": "Hoe werk ’n wonderboks (hooikis)?",
+     "aAf": "Die isolasie hou die hitte in die warm pot, en daarom kook die kos verder sonder elektrisiteit, gas of hout."
+    },
+    {
+     "id": "g7ns19-06",
+     "q": "Where does most of the heat escape from a house without a ceiling?",
+     "a": "Through the roof.",
+     "qAf": "Waar ontsnap die meeste hitte uit ’n huis sonder ’n plafon?",
+     "aAf": "Deur die dak."
+    },
+    {
+     "id": "g7ns19-07",
+     "q": "Why does a rondavel stay comfortable inside?",
+     "a": "Its thick mud walls warm up and cool down slowly, and its thatched roof is full of trapped air.",
+     "qAf": "Hoekom bly dit gemaklik binne-in ’n rondawel?",
+     "aAf": "Die dik moddermure word stadig warm en koel stadig af, en die grasdak is vol vasgevangde lug."
+    },
+    {
+     "id": "g7ns19-08",
+     "q": "What happens to the reed mats of a matjieshuis when it rains?",
+     "a": "The reeds swell and keep the water out.",
+     "qAf": "Wat gebeur met die rietmatte van ’n matjieshuis as dit reën?",
+     "aAf": "Die riete swel en hou die water uit."
+    },
+    {
+     "id": "g7ns19-09",
+     "q": "Where does each kind of heat transfer happen in a solar water heater?",
+     "a": "Radiation: the Sun heats the panel. Conduction: through the metal pipes. Convection: warm water rises into the tank.",
+     "qAf": "Waar vind elke soort hitte-oordrag in ’n sonwaterverwarmer plaas?",
+     "aAf": "Straling: die Son verhit die paneel. Geleiding: deur die metaalpype. Konveksie: warm water styg tot in die tenk."
+    },
+    {
+     "id": "g7ns19-10",
+     "q": "Why is there foam around the tank of a solar water heater?",
+     "a": "It insulates the tank, so the water stays hot.",
+     "qAf": "Hoekom is daar skuim om die tenk van ’n sonwaterverwarmer?",
+     "aAf": "Dit isoleer die tenk, en daarom bly die water warm."
+    }
+   ]
+  },
+  {
+   "lesson": "useful-wasted-energy",
+   "title": {
+    "en": "Useful and wasted energy",
+    "af": "Nuttige en vermorste energie"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns20-01",
+     "q": "What is useful energy?",
+     "a": "The output of a machine that we want.",
+     "qAf": "Wat is nuttige energie?",
+     "aAf": "Die uitset van ’n masjien wat ons wil hê."
+    },
+    {
+     "id": "g7ns20-02",
+     "q": "What is wasted energy?",
+     "a": "Output that we did not want and cannot use. It escapes to the surroundings.",
+     "qAf": "Wat is vermorste energie?",
+     "aAf": "Uitset wat ons nie wou hê nie en nie kan gebruik nie. Dit ontsnap na die omgewing."
+    },
+    {
+     "id": "g7ns20-03",
+     "q": "Useful or wasted: what is the output of a lamp?",
+     "a": "Light is useful. Heat is wasted.",
+     "qAf": "Nuttig of vermors: wat is die uitset van ’n lamp?",
+     "aAf": "Lig is nuttig. Hitte word vermors."
+    },
+    {
+     "id": "g7ns20-04",
+     "q": "Useful or wasted: what is the output of an electric drill?",
+     "a": "Movement is useful. Sound and heat are wasted.",
+     "qAf": "Nuttig of vermors: wat is die uitset van ’n elektriese boor?",
+     "aAf": "Beweging is nuttig. Klank en hitte word vermors."
+    },
+    {
+     "id": "g7ns20-05",
+     "q": "Name a machine in which heat is useful and one in which it is wasted.",
+     "a": "Useful: an iron. Wasted: a lamp or a car engine.",
+     "qAf": "Noem ’n masjien waarin hitte nuttig is en een waarin dit vermors word.",
+     "aAf": "Nuttig: ’n strykyster. Vermors: ’n lamp of ’n motorenjin."
+    },
+    {
+     "id": "g7ns20-06",
+     "q": "Why is the useful output always less than the input?",
+     "a": "Some energy escapes to the surroundings.",
+     "qAf": "Hoekom is die nuttige uitset altyd minder as die inset?",
+     "aAf": "Van die energie ontsnap na die omgewing."
+    },
+    {
+     "id": "g7ns20-07",
+     "q": "What do you get if you add the useful and the wasted energy?",
+     "a": "The input energy. Nothing is destroyed.",
+     "qAf": "Wat kry jy as jy die nuttige en die vermorste energie optel?",
+     "aAf": "Die insetenergie. Niks word vernietig nie."
+    },
+    {
+     "id": "g7ns20-08",
+     "q": "A machine gets 100 J and gives 35 J of useful energy. How much is wasted?",
+     "a": "100 J − 35 J = 65 J",
+     "qAf": "’n Masjien kry 100 J en gee 35 J nuttige energie. Hoeveel word vermors?",
+     "aAf": "100 J − 35 J = 65 J"
+    },
+    {
+     "id": "g7ns20-09",
+     "q": "What does it mean if a machine is more efficient?",
+     "a": "It wastes less energy. It gives the same useful output for less input.",
+     "qAf": "Wat beteken dit as ’n masjien meer doeltreffend is?",
+     "aAf": "Dit vermors minder energie. Dit gee dieselfde nuttige uitset vir minder inset."
+    },
+    {
+     "id": "g7ns20-10",
+     "q": "Why is an LED better than an old light bulb?",
+     "a": "It gives the same light with much less electricity. An old bulb changes only about 5% of its energy into light.",
+     "qAf": "Hoekom is ’n LED beter as ’n ou gloeilamp?",
+     "aAf": "Dit gee dieselfde lig met baie minder elektrisiteit. ’n Ou gloeilamp verander net omtrent 5% van sy energie in lig."
+    }
+   ]
+  },
+  {
+   "lesson": "national-grid",
+   "title": {
+    "en": "The national electricity grid",
+    "af": "Die nasionale kragnetwerk"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7ns21-01",
+     "q": "What is the national electricity grid?",
+     "a": "A system that connects the power stations to homes, schools, mines and factories all over the country.",
+     "qAf": "Wat is die nasionale kragnetwerk?",
+     "aAf": "’n Stelsel wat die kragstasies met huise, skole, myne en fabrieke oor die hele land verbind."
+    },
+    {
+     "id": "g7ns21-02",
+     "q": "Put in order: generator, home, source, wires, turbine.",
+     "a": "Source → turbine → generator → wires → home.",
+     "qAf": "Plaas in volgorde: generator, huis, bron, drade, turbine.",
+     "aAf": "Bron → turbine → generator → drade → huis."
+    },
+    {
+     "id": "g7ns21-03",
+     "q": "What is a turbine, and what makes it turn?",
+     "a": "A wheel with blades. Steam, water or wind makes it turn.",
+     "qAf": "Wat is ’n turbine, en wat laat dit draai?",
+     "aAf": "’n Wiel met lemme. Stoom, water of wind laat dit draai."
+    },
+    {
+     "id": "g7ns21-04",
+     "q": "What does a generator do?",
+     "a": "It changes the energy of movement into electricity.",
+     "qAf": "Wat doen ’n generator?",
+     "aAf": "Dit verander die energie van beweging in elektrisiteit."
+    },
+    {
+     "id": "g7ns21-05",
+     "q": "What is the heat used for in a coal or nuclear power station?",
+     "a": "To boil water. The steam turns the turbine.",
+     "qAf": "Waarvoor word die hitte in ’n steenkool- of kernkragstasie gebruik?",
+     "aAf": "Om water te kook. Die stoom draai die turbine."
+    },
+    {
+     "id": "g7ns21-06",
+     "q": "What is inside a generator?",
+     "a": "Magnets and coils of copper wire that move past each other.",
+     "qAf": "Wat is binne-in ’n generator?",
+     "aAf": "Magnete en spoele koperdraad wat by mekaar verby beweeg."
+    },
+    {
+     "id": "g7ns21-07",
+     "q": "What is a dynamo? Where can you find one?",
+     "a": "A small generator. In some bicycle lights, and in wind-up torches and radios.",
+     "qAf": "Wat is ’n dinamo? Waar kry jy een?",
+     "aAf": "’n Klein generator. In party fietsligte, en in opwenflitse en opwenradio’s."
+    },
+    {
+     "id": "g7ns21-08",
+     "q": "What is load-shedding?",
+     "a": "Parts of the grid are switched off in turns when people use more than the power stations can supply.",
+     "qAf": "Wat is beurtkrag?",
+     "aAf": "Dele van die netwerk word om die beurt afgeskakel as mense meer gebruik as wat die kragstasies kan lewer."
+    },
+    {
+     "id": "g7ns21-09",
+     "q": "Which appliance is often the biggest user of electricity in a home?",
+     "a": "The geyser.",
+     "qAf": "Watter toestel is dikwels die grootste gebruiker van elektrisiteit in ’n huis?",
+     "aAf": "Die geiser."
+    },
+    {
+     "id": "g7ns21-10",
+     "q": "Name three ways to save electricity at home.",
+     "a": "Take short showers, put the lid on the pot, use LED bulbs, switch off lights and appliances (any three).",
+     "qAf": "Noem drie maniere om elektrisiteit by die huis te bespaar.",
+     "aAf": "Stort kort, sit die deksel op die pot, gebruik LED-lampe, skakel ligte en toestelle af (enige drie)."
+    }
+   ]
+  }
+ ]
+}
