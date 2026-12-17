@@ -2359,6 +2359,136 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 6 — Ch 10 — Multiplication, Ratio and Rate",
+      "lessons": [
+        {
+          "value": "Long multiplication",
+          "label": "Long multiplication",
+          "ref": "mm:6:1001"
+        },
+        {
+          "value": "Clever multiplying",
+          "label": "Clever multiplying",
+          "ref": "mm:6:1002"
+        },
+        {
+          "value": "Ratio",
+          "label": "Ratio",
+          "ref": "mm:6:1003"
+        },
+        {
+          "value": "Rate",
+          "label": "Rate",
+          "ref": "mm:6:1004"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 11 — Long Division",
+      "lessons": [
+        {
+          "value": "Dividing by 2-digit numbers",
+          "label": "Dividing by 2-digit numbers",
+          "ref": "mm:6:1101"
+        },
+        {
+          "value": "Dividing by 3-digit numbers",
+          "label": "Dividing by 3-digit numbers",
+          "ref": "mm:6:1102"
+        },
+        {
+          "value": "Checking division",
+          "label": "Checking division",
+          "ref": "mm:6:1103"
+        },
+        {
+          "value": "Division problems",
+          "label": "Division problems",
+          "ref": "mm:6:1104"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 12 — Decimal Fractions",
+      "lessons": [
+        {
+          "value": "Reading decimals",
+          "label": "Reading decimals",
+          "ref": "mm:6:1201"
+        },
+        {
+          "value": "Compare and order decimals",
+          "label": "Compare and order decimals",
+          "ref": "mm:6:1202"
+        },
+        {
+          "value": "Counting in decimals",
+          "label": "Counting in decimals",
+          "ref": "mm:6:1203"
+        },
+        {
+          "value": "Adding and subtracting decimals",
+          "label": "Adding and subtracting decimals",
+          "ref": "mm:6:1204"
+        },
+        {
+          "value": "Multiplying by 10 and 100",
+          "label": "Multiplying by 10 and 100",
+          "ref": "mm:6:1205"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 13 — 3-D Objects and Views",
+      "lessons": [
+        {
+          "value": "Prisms and pyramids",
+          "label": "Prisms and pyramids",
+          "ref": "mm:6:1301"
+        },
+        {
+          "value": "Faces, edges and vertices",
+          "label": "Faces, edges and vertices",
+          "ref": "mm:6:1302"
+        },
+        {
+          "value": "Nets",
+          "label": "Nets",
+          "ref": "mm:6:1303"
+        },
+        {
+          "value": "Views",
+          "label": "Views",
+          "ref": "mm:6:1304"
+        }
+      ]
+    },
+    {
+      "group": "Grade 6 — Ch 14 — Symmetry, Transformations and Position",
+      "lessons": [
+        {
+          "value": "Lines of symmetry",
+          "label": "Lines of symmetry",
+          "ref": "mm:6:1401"
+        },
+        {
+          "value": "Moves in patterns",
+          "label": "Moves in patterns",
+          "ref": "mm:6:1402"
+        },
+        {
+          "value": "Enlarging and reducing",
+          "label": "Enlarging and reducing",
+          "ref": "mm:6:1403"
+        },
+        {
+          "value": "Position and directions",
+          "label": "Position and directions",
+          "ref": "mm:6:1404"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

@@ -8,9 +8,9 @@ const clean = h => h.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<script[\s\S]
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
 const R = (n, d = 1) => { const g = gcd(n, d) || 1; return [n / g, d / g]; };
 function val(s) {
-  s = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/(\d+) +(\d+)\/(\d+)/g, '($1+$2/$3)').replace(/(\d+) +\((\d+)\)\/\((\d+)\)/g, '($1+$2/$3)').replace(/R(?=\d)/g, '');
-  let i = 0; const t = s.match(/\d+|[+−×÷/()]/g) || []; if (t.join('') !== s.replace(/\s/g, '')) return null;
-  const at = () => { if (t[i] === '(') { i++; const v = ex(); if (t[i++] !== ')') throw 0; return v; } if (!/^\d+$/.test(t[i])) throw 0; return R(+t[i++]); };
+  s = s.replace(/(\d),(?=\d)/g, "$1.").replace(/(\d) (?=\d{3}(?!\d))/g, "$1").replace(/(\d+) +(\d+)\/(\d+)/g, '($1+$2/$3)').replace(/(\d+) +\((\d+)\)\/\((\d+)\)/g, '($1+$2/$3)').replace(/R(?=\d)/g, '');
+  let i = 0; const t = s.match(/\d+(?:\.\d+)?|[+−×÷/()]/g) || []; if (t.join('') !== s.replace(/\s/g, '')) return null;
+  const at = () => { if (t[i] === '(') { i++; const v = ex(); if (t[i++] !== ')') throw 0; return v; } if (!/^\d+(\.\d+)?$/.test(t[i])) throw 0; const p = t[i++], dp = (p.split(".")[1] || "").length; return R(Math.round(p * 10 ** dp), 10 ** dp); };
   const fr = () => { let l = at(); while (t[i] === '/') { i++; const r = at(); l = R(l[0] * r[1], l[1] * r[0]); } return l; };
   const te = () => { let l = fr(); while (t[i] === '×' || t[i] === '÷') { const o = t[i++], r = fr(); l = o === '×' ? R(l[0] * r[0], l[1] * r[1]) : R(l[0] * r[1], l[1] * r[0]); } return l; };
   const ex = () => { let l = te(); while (t[i] === '+' || t[i] === '−') { const o = t[i++], r = te(); l = R(l[0] * r[1] + (o === '+' ? 1 : -1) * r[0] * l[1], l[1] * r[1]); } return l; };

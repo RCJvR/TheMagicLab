@@ -19,11 +19,11 @@ Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Gra
 
 | Ch | Topic | Ch | Topic |
 |---|---|---|---|
-| 1 | Whole Numbers — **built** | 10 | Multiplication, Ratio and Rate |
-| 2 | Number Sentences — **built** | 11 | Long Division |
-| 3 | Addition and Subtraction — **built** | 12 | Decimal Fractions |
-| 4 | Common Fractions — **built** | 13 | 3-D Objects and Views |
-| 5 | Adding and Subtracting Fractions — **built** | 14 | Symmetry, Transformations and Position |
+| 1 | Whole Numbers — **built** | 10 | Multiplication, Ratio and Rate — **built** |
+| 2 | Number Sentences — **built** | 11 | Long Division — **built** |
+| 3 | Addition and Subtraction — **built** | 12 | Decimal Fractions — **built** |
+| 4 | Common Fractions — **built** | 13 | 3-D Objects and Views — **built** |
+| 5 | Adding and Subtracting Fractions — **built** | 14 | Symmetry, Transformations and Position — **built** |
 | 6 | Time — **built** | 15 | Length, Mass, Capacity and Temperature |
 | 7 | 2-D Shapes and Angles — **built** | 16 | Percentages |
 | 8 | Data Handling — **built** | 17 | Financial Mathematics |
@@ -41,3 +41,7 @@ Built like Grade 5: read `.claude/skills/gr5-math-chapter/SKILL.md` (and the Gra
 - Time zones use standard time (no daylight saving). Angles: no degrees on screen.
 - Number boxes inside tables need about 52 px and `padding:8px 3px` for 3 digits. The `alarm` sticker is a siren, not a clock.
 - `MMAnswer.matches(answer, question)` takes the question object.
+- Ch 11 `ld(N, d, rem)` draws a whole long division from the numbers. Ch 12 keeps decimals as whole hundredths: `S.d` (to text with a comma), `S.rd` (read typed), `S.dline` (number line).
+- Ch 13 `solid(kind)` and `net(kind)` work from real corners (hidden edges computed): cube, box, pr3/5/6, py3–6, cyl, cone, sphere. `stack(H)` / `views(H)` / `vgrid`: H[a][b], a = left to right, b = front to back; heights must not drop towards the back or rise to the right.
+- Ch 14 `shapeFig`, `mapFig`, `cellFig`, `frieze(moves)`, `gfig`; the generator computes lines of symmetry and stops if an answer is wrong.
+- If a sim's text names a colour ("the orange shape"), draw it with `currentColor` lines: fixed light lines trigger the light-mode filter and orange turns brown.
