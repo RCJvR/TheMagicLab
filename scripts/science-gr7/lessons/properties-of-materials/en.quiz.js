@@ -1,0 +1,8 @@
+[
+  {text:'Which property tells you how much force a material can take before it breaks?',opts:['Strength','Colour','Heat conductivity','Texture'],ans:0,exp:'Strength is about how much force a material can take.'},
+  {text:'Why must all the strips in a strength test have the same width?',opts:['To make the strips look neat','So that the weights fit','So that only the material changes and the test is fair','To make the strips heavier'],ans:2,exp:'In a fair test you change one thing only. A wider strip would be stronger anyway.'},
+  {text:'Water is boiling in a pot. What happens to its temperature if you leave the stove on?',opts:['It keeps rising','It stays the same','It drops quickly','It rises and then drops'],ans:1,exp:'All the extra heat is used to change the liquid into a gas, so the temperature stays the same.'},
+  {text:'Lead melts at 327 °C and boils at 1 749 °C. What is its state at 500 °C?',opts:['Solid','Gas','Solid and gas','Liquid'],ans:3,exp:'500 °C is between the melting point and the boiling point, so lead is a liquid.'},
+  {text:'Why are the handles of many pots made of plastic or wood?',opts:['They are poor conductors of heat','They are shiny','They melt easily','They conduct electricity'],ans:0,exp:'Little heat moves through them, so the handle stays cooler.'},
+  {text:'Which statement about making materials is true?',opts:['Making plastic uses no natural resources','Mining never affects water','Burning fuels cleans the air','Making cans from recycled aluminium uses much less energy'],ans:3,exp:'Recycled aluminium needs only about 5% of the energy needed to make it from ore.'}
+]

@@ -1,0 +1,32 @@
+{
+  intro: 'Vier simulasies: ’n sterktetoets, ’n kookgrafiek, ’n temperatuurskuif en ’n stel ontwerpkeuses.',
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+  s1tag: 'Verken 1 · Sterkte', s1title: 'Die Strook-sterktetoets', s1how: 'Elke strook is 1 cm breed. Hang gewiggies daaraan totdat dit skeur, en toets dan dieselfde strook nat.',
+  s1predict: '<strong>Voorspel eers:</strong> Wat is sterker as dit droog is, ’n strook drukkerpapier of ’n strook van ’n inkopiesak? En as dit nat is? <strong>Toets dit dan:</strong> hang die gewiggies op.', s1aria: '’n Strook materiaal wat met gewiggies aan ’n staander hang',
+  stM: { news: 'Koerantpapier', print: 'Drukkerpapier', wax: 'Waspapier', foil: 'Foelie', bag: 'Inkopiesak', cling: 'Kleefplastiek' }, stDry: 'Droë strook', stWet: 'Nat strook', stNew: 'Nuwe strook', stBarsA: '’n Staafgrafiek van die grootste las wat elke strook gehou het, droog en nat', stMax: 'Grootste las gehou (kg)', stD: 'droog', stW: 'nat',
+  stStart: m => `’n Nuwe strook: <b>${m}</b>. Voeg gewiggies by.`, stHold: g => `Die strook hou ${g} kg. Voeg meer by.`, stStretch: g => `Dit hou ${g} kg, maar kyk hoe rek die plastiek!`, stTear: (m, g) => `<b>Geskeur!</b> Die ${m} kon ${g} kg hou en nie meer nie. Die resultaat is op die grafiek.`,
+  stWetP: 'Water maak die bindings tussen die papiervesels swakker, en daarom skeur nat papier maklik.', stWetN: 'Water trek nie in hierdie materiaal in nie, en daarom is dit net so sterk as dit nat is.', stNote: 'Dit is tipiese waardes. Jou eie stroke sal effens ander antwoorde gee.',
+  s2tag: 'Verken 2 · Kookpunt', s2title: 'Kook en Teken', s2how: 'Kies ’n plek. Lees die termometer elke 3 minute totdat jy drie keer dieselfde lesing kry.',
+  s2predict: '<strong>Voorspel eers:</strong> As jy water langer kook, word dit al hoe warmer? <strong>Toets dit dan:</strong> neem die lesings.', s2aria: '’n Beker water op ’n brander met ’n termometer', boGA: '’n Lyngrafiek van temperatuur teenoor tyd',
+  boP1: 'Durban (seevlak)', boP2: 'Johannesburg (1 750 m)', boP3: 'Bo-op Sanipas (2 870 m)', boWait: 'Wag 3 minute', boNew: 'Begin oor', boX: 'Tyd (minute)', boY: 'Temperatuur (°C)',
+  boStart: 'Die water is by kamertemperatuur. Druk "Wag 3 minute" om die brander aan te steek.', boWarm: (m, t) => `Na ${m} minute: <b>${t} °C</b>. Die temperatuur styg.`, boSmall: (m, t) => `Na ${m} minute: <b>${t} °C</b>. Die klein borreltjies is meestal lug wat in die water opgelos was. Dit kook nog nie.`,
+  boBoil: (m, t) => `Na ${m} minute: <b>${t} °C</b>. Groot borrels waterdamp styg oral op. Die water kook!`, boDone: t => `Drie lesings van <b>${t} °C</b>. Dit is die kookpunt hier. Die lyn is plat, want al die hitte word nou gebruik om vloeibare water in ’n gas te verander.`,
+  boHigh: 'Hoe hoër jy gaan, hoe laer is die lugdruk en hoe laer is die kookpunt. Kos neem daar bo langer om in kookwater gaar te word.',
+  s3tag: 'Verken 3 · Toestandsverandering', s3title: 'Vaste Stof, Vloeistof of Gas?', s3how: 'Skuif die temperatuur. Elke blokkie wys die toestand van die stof by daardie temperatuur.',
+  s3predict: '<strong>Voorspel eers:</strong> Watter een van hierdie metale smelt eerste: yster, koper of lood? <strong>Toets dit dan:</strong> verhit hulle almal.', ssA: 'Temperatuur',
+  ssN: { water: 'Water', eth: 'Etanol', salt: 'Tafelsout', lead: 'Lood', silver: 'Silwer', gold: 'Goud', copper: 'Koper', iron: 'Yster' }, ssS: { s: 'vaste stof', l: 'vloeistof', g: 'gas' }, ssMp: 'smelt', ssBp: 'kook',
+  ssQ: [['Vrieskas', -18], ['Warm dag', 25], ['Warm stoofplaat', 300], ['Kersvlam', 1000], ['Staaloond', 1600]],
+  ssF: (s, l, g) => `By hierdie temperatuur: ${s} vaste stof, ${l} vloeistof, ${g} gas.`, ssTip: '’n Stof is ’n vloeistof tussen sy smeltpunt en sy kookpunt.', ssPan: 'Elke metaal hier is nog ’n vaste stof. Dit is hoekom ons met yster- en koperpotte kan kook. (Nooit met lood nie: dit is giftig.)',
+  s4tag: 'Verken 4 · Kies', s4title: 'Jy Is die Ontwerper', s4how: 'Kies die beste materiaal of die beste rede. Dink aan eienskappe, koste en die omgewing.',
+  s4predict: '<strong>Voorspel eers:</strong> Hoekom maak ons nie alle elektriese drade van silwer nie? <strong>Toets dit dan:</strong> los die ontwerpprobleme op.',
+  chAsk: 'Wat sou jy kies?', chEnd: (p, n) => `${p} uit ${n} goeie ontwerpkeuses!`, chTip: '’n Goeie ontwerper vra: Wat moet dit doen? Wat kos dit? Wat doen dit aan die omgewing?',
+  chC: [
+    ['’n Pot se handvatsel moet koel genoeg bly om vas te hou.', ['Koper', 'Hout of hittebestande plastiek', 'Aluminium'], 1, 'Hout en plastiek is swak geleiers van hitte, en daarom bereik min hitte jou hand.'],
+    ['Die draad in ’n verlengkoord moet elektrisiteit dra en baie keer buig.', ['Baie dun koperdraadjies', 'Een dik glasstaaf', '’n Houtstok'], 0, 'Koper gelei goed, en dun draadjies is buigbaar.'],
+    ['Silwer gelei elektrisiteit effens beter as koper. Hoekom word huisdrade van koper gemaak?', ['Silwer is ’n vloeistof', 'Silwer kan nie buig nie', 'Koper kos baie minder'], 2, 'Koste tel ook. Koper is amper net so goed en baie goedkoper.'],
+    ['Watter eienskap maak glas geskik vir ’n venster?', ['Dit is buigbaar', 'Lig gaan daardeur', 'Dit gelei elektrisiteit'], 1, 'Glas is deursigtig. Dit is ook hard en waterdig.'],
+    ['’n Band moet die pad vasgryp en stampe kan vat. Wat kies jy?', ['Rubber', 'Glas', 'Papier'], 0, 'Rubber is sterk, buigbaar en waterdig, en dit gryp die pad vas.'],
+    ['Plastiekbottels is lig, goedkoop en waterdig. Wat is hulle grootste nadeel?', ['Hulle verrot te vinnig', 'Hulle is te swaar', 'Hulle verrot nie en kan jare lank besoedel'], 2, 'Plastiekrommel kan diere en die see baie lank skade doen.'],
+    ['Watter koeldrankblikkie neem die minste energie om te maak?', ['Een van erts wat nuut gemyn is', 'Een van herwinde blikkies', 'Albei neem ewe veel'], 1, 'Herwinde aluminium neem net omtrent 5% van die energie.']
+  ]
+}

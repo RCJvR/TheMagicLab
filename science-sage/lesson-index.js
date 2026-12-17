@@ -70,7 +70,12 @@ window.SS_LESSON_INDEX = {
     "life/fertilisation-seeds": "Fertilisation, Fruit and Seeds",
     "life/human-reproduction": "Human Reproduction",
     "life/variation": "Variation",
-    "matter/separating-mixtures": "Separating mixtures",
+    "matter/properties-of-materials": "Properties of Materials",
+    "matter/separating-mixtures": "Separating Mixtures",
+    "matter/sorting-recycling": "Sorting and Recycling",
+    "matter/acids-bases-neutrals": "Acids, Bases and Neutrals",
+    "matter/periodic-table": "The Periodic Table",
+    "matter/metals-non-metals": "Metals, Semi-metals and Non-metals",
     "energy/energy-forms": "Forms of energy (KE & PE)",
     "earth/seasons": "Seasons & Earth's tilt",
     "earth/earth-moon": "Moon, gravity & tides"

@@ -1,0 +1,7 @@
+    .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}
+    .tiles[data-ml-no-theme] .tile{border-radius:12px;padding:11px 12px;border:2px solid;line-height:1.35;font-size:16px;color:#f1f5f9}
+    .tiles[data-ml-no-theme] .tile b{display:block;font-size:18px;font-weight:900}
+    .tiles[data-ml-no-theme] .tile.s{background:#1e2a44;border-color:#7c9cdb}
+    .tiles[data-ml-no-theme] .tile.l{background:#4a2c10;border-color:#fb923c}
+    .tiles[data-ml-no-theme] .tile.g{background:#3f2350;border-color:#d8a5f5}
+    .temp{font-family:var(--fm);font-weight:700;font-size:30px;color:#fff;line-height:1.1}

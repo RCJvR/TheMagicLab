@@ -1,0 +1,4 @@
+    .pname{font-weight:900;font-size:22px;color:#fff}
+    .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+    .ans button{justify-content:center}
+    .lt td:nth-child(n+2){font-weight:700}

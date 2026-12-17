@@ -1,0 +1,33 @@
+    <div class="sim c-green" id="sim-sort">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div id="so-box"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-landfill">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="controls">
+          <div><label class="ctl-l" for="la-r"><span id="la-rl"></span></label><input class="slider" id="la-r" type="range" min="0" max="100" step="10" value="10"></div>
+          <div><label class="ctl-l" for="la-c"><span id="la-cl"></span></label><input class="slider" id="la-c" type="range" min="0" max="100" step="10" value="0"></div>
+          <div><div class="ctl-l" data-t="laFull"></div><div class="yrs" id="la-y" aria-live="polite"></div></div>
+        </div>
+        <div class="stage" data-ml-no-theme><svg id="la-svg" viewBox="0 0 340 300" role="img" data-ta="s2aria"></svg></div>
+      </div>
+      <div class="s-fb info" id="la-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-drain">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="dr-svg" viewBox="0 0 360 290" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><label class="ctl-l" for="dr-r"><span id="dr-rl"></span></label><input class="slider" id="dr-r" type="range" min="0" max="60" step="5" value="30"></div>
+          <div><label class="ctl-l" for="dr-l"><span id="dr-ll"></span></label><input class="slider" id="dr-l" type="range" min="0" max="100" step="10" value="20"></div>
+          <div class="row"><button class="btn" type="button" id="dr-clean" data-t="drClean"></button></div>
+          <div class="s-fb info" id="dr-fb" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>

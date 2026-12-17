@@ -1,0 +1,6 @@
+    .pname{font-weight:900;font-size:22px;color:#fff}
+    .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+    .ans button,.tests button{justify-content:center}
+    .tests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .notes{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:17px;line-height:1.45;color:rgba(226,232,240,.88)}
+    .notes b{color:#fff}

@@ -1,0 +1,42 @@
+    <div class="sim c-green" id="sim-strip">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="seg" id="st-mat"></div>
+      <div class="seg" id="st-wet"><button type="button" data-v="0" aria-pressed="true" data-t="stDry"></button><button type="button" data-v="1" aria-pressed="false" data-t="stWet"></button></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="st-svg" viewBox="0 0 300 300" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div class="row"><button class="btn" type="button" id="st-add">+ 250 g</button><button class="btn" type="button" id="st-kg">+ 1 kg</button><button class="btn ghost" type="button" id="st-new" data-t="stNew"></button></div>
+          <div class="s-fb info" id="st-fb" aria-live="polite"></div>
+          <div class="stage" data-ml-no-theme><svg id="st-bars" viewBox="0 0 320 262" role="img" data-ta="stBarsA"></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim c-blue" id="sim-boil">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="seg" id="bo-place"><button type="button" data-v="100" aria-pressed="true" data-t="boP1"></button><button type="button" data-v="94" aria-pressed="false" data-t="boP2"></button><button type="button" data-v="90" aria-pressed="false" data-t="boP3"></button></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="bo-svg" viewBox="0 0 300 270" role="img" data-ta="s2aria"></svg></div>
+        <div class="stage" data-ml-no-theme><svg id="bo-g" viewBox="0 0 320 270" role="img" data-ta="boGA"></svg></div>
+      </div>
+      <div class="row"><button class="btn" type="button" id="bo-wait" data-t="boWait"></button><button class="btn ghost" type="button" id="bo-new" data-t="boNew"></button></div>
+      <div class="s-fb info" id="bo-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-pink" id="sim-states">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="temp" id="ss-t" aria-live="polite"></div>
+      <input class="slider" id="ss-s" type="range" min="0" max="200" value="58" data-ta="ssA">
+      <div class="chips" id="ss-q"></div>
+      <div class="tiles" id="ss-tiles" data-ml-no-theme></div>
+      <div class="s-fb info" id="ss-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-choose">
+      <div class="sim-head"><span class="sim-tag" data-t="s4tag"></span><h2 data-t="s4title"></h2><p class="how" data-t="s4how"></p></div>
+      <div class="ml-predict" data-t="s4predict"></div>
+      <div id="ch-box"></div>
+    </div>

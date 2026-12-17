@@ -1,0 +1,8 @@
+[
+  {text:'Watter eienskap sê vir jou hoeveel krag ’n materiaal kan weerstaan voordat dit breek?',opts:['Sterkte','Kleur','Hittegeleiding','Tekstuur'],ans:0,exp:'Sterkte gaan oor hoeveel krag ’n materiaal kan weerstaan.'},
+  {text:'Hoekom moet al die stroke in ’n sterktetoets ewe breed wees?',opts:['Sodat die stroke netjies lyk','Sodat die gewiggies pas','Sodat net die materiaal verander en die toets regverdig is','Om die stroke swaarder te maak'],ans:2,exp:'In ’n regverdige toets verander jy net een ding. ’n Breër strook sou in elk geval sterker wees.'},
+  {text:'Water kook in ’n pot. Wat gebeur met die temperatuur as jy die stoof aan los?',opts:['Dit hou aan styg','Dit bly dieselfde','Dit daal vinnig','Dit styg en daal dan'],ans:1,exp:'Al die ekstra hitte word gebruik om die vloeistof in ’n gas te verander, en daarom bly die temperatuur dieselfde.'},
+  {text:'Lood smelt by 327 °C en kook by 1 749 °C. In watter toestand is dit by 500 °C?',opts:['Vaste stof','Gas','Vaste stof en gas','Vloeistof'],ans:3,exp:'500 °C is tussen die smeltpunt en die kookpunt, en daarom is lood ’n vloeistof.'},
+  {text:'Hoekom word baie potte se handvatsels van plastiek of hout gemaak?',opts:['Hulle is swak geleiers van hitte','Hulle is blink','Hulle smelt maklik','Hulle gelei elektrisiteit'],ans:0,exp:'Min hitte beweeg daardeur, en daarom bly die handvatsel koeler.'},
+  {text:'Watter stelling oor die maak van materiale is waar?',opts:['Plastiek word sonder natuurlike hulpbronne gemaak','Mynbou beïnvloed nooit water nie','Die verbranding van brandstof maak die lug skoon','Dit neem baie minder energie om blikkies van herwinde aluminium te maak'],ans:3,exp:'Herwinde aluminium neem net omtrent 5% van die energie wat nodig is om dit uit erts te maak.'}
+]

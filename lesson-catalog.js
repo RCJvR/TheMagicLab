@@ -4686,9 +4686,34 @@ window.ML_LESSON_CATALOG = {
       "group": "Grade 7 — Matter & Materials",
       "lessons": [
         {
-          "value": "Separating mixtures",
-          "label": "Separating mixtures",
+          "value": "Properties of Materials",
+          "label": "Properties of Materials",
+          "ref": "ss:7:matter/properties-of-materials"
+        },
+        {
+          "value": "Separating Mixtures",
+          "label": "Separating Mixtures",
           "ref": "ss:7:matter/separating-mixtures"
+        },
+        {
+          "value": "Sorting and Recycling",
+          "label": "Sorting and Recycling",
+          "ref": "ss:7:matter/sorting-recycling"
+        },
+        {
+          "value": "Acids, Bases and Neutrals",
+          "label": "Acids, Bases and Neutrals",
+          "ref": "ss:7:matter/acids-bases-neutrals"
+        },
+        {
+          "value": "The Periodic Table",
+          "label": "The Periodic Table",
+          "ref": "ss:7:matter/periodic-table"
+        },
+        {
+          "value": "Metals, Semi-metals and Non-metals",
+          "label": "Metals, Semi-metals and Non-metals",
+          "ref": "ss:7:matter/metals-non-metals"
         }
       ]
     },

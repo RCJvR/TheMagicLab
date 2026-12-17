@@ -1,0 +1,32 @@
+{
+  intro: 'Four sims: a strength test, a boiling graph, a temperature slider and a set of design choices.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+  s1tag: 'Explore 1 · Strength', s1title: 'Strip Strength Test', s1how: 'Every strip is 1 cm wide. Hang weights on it until it tears, then test the same strip wet.',
+  s1predict: '<strong>Predict first:</strong> Which is stronger when dry, a strip of printer paper or a strip of a shopping bag? And when wet? <strong>Then test it:</strong> hang the weights.', s1aria: 'A strip of material hanging from a stand with weights on it',
+  stM: { news: 'Newspaper', print: 'Printer paper', wax: 'Wax paper', foil: 'Foil', bag: 'Shopping bag', cling: 'Plastic wrap' }, stDry: 'Dry strip', stWet: 'Wet strip', stNew: 'New strip', stBarsA: 'A bar graph of the biggest load each strip held, dry and wet', stMax: 'Biggest load held (kg)', stD: 'dry', stW: 'wet',
+  stStart: m => `A new strip: <b>${m}</b>. Add weights.`, stHold: g => `The strip holds ${g} kg. Add more.`, stStretch: g => `It holds ${g} kg, but look how the plastic stretches!`, stTear: (m, g) => `<b>Torn!</b> The ${m} could hold ${g} kg and no more. The result is on the graph.`,
+  stWetP: 'Water weakens the bonds between the paper fibres, so wet paper tears easily.', stWetN: 'Water does not soak into this material, so it is just as strong when wet.', stNote: 'These are typical values. Your own strips will give slightly different answers.',
+  s2tag: 'Explore 2 · Boiling point', s2title: 'Boil and Graph', s2how: 'Choose a place. Read the thermometer every 3 minutes until you get the same reading three times.',
+  s2predict: '<strong>Predict first:</strong> If you boil water for longer, does it get hotter and hotter? <strong>Then test it:</strong> take the readings.', s2aria: 'A beaker of water on a burner with a thermometer', boGA: 'A line graph of temperature against time',
+  boP1: 'Durban (sea level)', boP2: 'Johannesburg (1 750 m)', boP3: 'Top of Sani Pass (2 870 m)', boWait: 'Wait 3 minutes', boNew: 'Start again', boX: 'Time (minutes)', boY: 'Temperature (°C)',
+  boStart: 'The water is at room temperature. Press "Wait 3 minutes" to light the burner.', boWarm: (m, t) => `After ${m} minutes: <b>${t} °C</b>. The temperature is rising.`, boSmall: (m, t) => `After ${m} minutes: <b>${t} °C</b>. The small bubbles are mostly air that was dissolved in the water. It is not boiling yet.`,
+  boBoil: (m, t) => `After ${m} minutes: <b>${t} °C</b>. Big bubbles of water vapour rise everywhere. The water is boiling!`, boDone: t => `Three readings of <b>${t} °C</b>. This is the boiling point here. The line is flat because all the heat is now used to change liquid water into a gas.`,
+  boHigh: 'The higher you go, the lower the air pressure and the lower the boiling point. Food takes longer to cook in boiling water up there.',
+  s3tag: 'Explore 3 · Changes of state', s3title: 'Solid, Liquid or Gas?', s3how: 'Drag the temperature. Each tile shows the state of the substance at that temperature.',
+  s3predict: '<strong>Predict first:</strong> Which of these metals melts first: iron, copper or lead? <strong>Then test it:</strong> heat them all.', ssA: 'Temperature',
+  ssN: { water: 'Water', eth: 'Ethanol', salt: 'Table salt', lead: 'Lead', silver: 'Silver', gold: 'Gold', copper: 'Copper', iron: 'Iron' }, ssS: { s: 'solid', l: 'liquid', g: 'gas' }, ssMp: 'melts', ssBp: 'boils',
+  ssQ: [['Deep freeze', -18], ['Warm day', 25], ['Hot stove plate', 300], ['Candle flame', 1000], ['Steel furnace', 1600]],
+  ssF: (s, l, g) => `At this temperature: ${s} solid, ${l} liquid, ${g} gas.`, ssTip: 'A substance is a liquid between its melting point and its boiling point.', ssPan: 'Every metal here is still solid. This is why we can cook with iron and copper pots. (Never with lead: it is poisonous.)',
+  s4tag: 'Explore 4 · Choosing', s4title: 'You Are the Designer', s4how: 'Choose the best material or the best reason. Think about properties, cost and the environment.',
+  s4predict: '<strong>Predict first:</strong> Why do we not make all electric wires from silver? <strong>Then test it:</strong> solve the design problems.',
+  chAsk: 'What would you choose?', chEnd: (p, n) => `${p} out of ${n} good design choices!`, chTip: 'A good designer asks: What must it do? What does it cost? What does it do to the environment?',
+  chC: [
+    ['The handle of a cooking pot must stay cool enough to hold.', ['Copper', 'Wood or heat-resistant plastic', 'Aluminium'], 1, 'Wood and plastic are poor conductors of heat, so little heat reaches your hand.'],
+    ['The wire inside an extension cord must carry electricity and bend many times.', ['Many thin copper wires', 'One thick glass rod', 'A wooden stick'], 0, 'Copper conducts well, and thin wires are flexible.'],
+    ['Silver conducts electricity slightly better than copper. Why are house wires made of copper?', ['Silver is a liquid', 'Silver cannot bend', 'Copper costs far less'], 2, 'Cost also matters. Copper is nearly as good and much cheaper.'],
+    ['Which property makes glass suitable for a window?', ['It is flexible', 'Light passes through it', 'It conducts electricity'], 1, 'Glass is transparent. It is also hard and waterproof.'],
+    ['A tyre must grip the road and take bumps. What do you choose?', ['Rubber', 'Glass', 'Paper'], 0, 'Rubber is strong, flexible and waterproof, and it grips the road.'],
+    ['Plastic bottles are light, cheap and waterproof. What is their biggest disadvantage?', ['They rot too fast', 'They are too heavy', 'They do not rot and can pollute for many years'], 2, 'Plastic litter can harm animals and the sea for a very long time.'],
+    ['Which cool-drink can needs the least energy to make?', ['One from newly mined ore', 'One from recycled cans', 'Both need the same'], 1, 'Recycled aluminium needs only about 5% of the energy.']
+  ]
+}
