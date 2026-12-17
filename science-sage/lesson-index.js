@@ -83,8 +83,11 @@ window.SS_LESSON_INDEX = {
     "energy/insulation": "Insulation and Saving Energy",
     "energy/useful-wasted-energy": "Useful and Wasted Energy",
     "energy/national-grid": "The National Electricity Grid",
-    "earth/seasons": "Seasons & Earth's tilt",
-    "earth/earth-moon": "Moon, gravity & tides"
+    "earth/seasons": "Sun, Earth and Seasons",
+    "earth/stored-solar-energy": "Sun, Life and Fossil Fuels",
+    "earth/earth-moon": "The Moon and Gravity",
+    "earth/tides": "Tides and the Shoreline",
+    "earth/history-of-astronomy": "The Story of Astronomy"
   },
   8: {
     "life/photosynthesis": "Photosynthesis & respiration",

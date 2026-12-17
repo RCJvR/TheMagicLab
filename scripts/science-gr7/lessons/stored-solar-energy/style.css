@@ -1,0 +1,2 @@
+    .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;font-weight:700;color:rgba(226,232,240,.88)}
+    .key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-1px}

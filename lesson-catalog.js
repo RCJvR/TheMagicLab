@@ -4761,14 +4761,29 @@ window.ML_LESSON_CATALOG = {
       "group": "Grade 7 — Planet Earth & Beyond",
       "lessons": [
         {
-          "value": "Seasons & Earth's tilt",
-          "label": "Seasons & Earth's tilt",
+          "value": "Sun, Earth and Seasons",
+          "label": "Sun, Earth and Seasons",
           "ref": "ss:7:earth/seasons"
         },
         {
-          "value": "Moon, gravity & tides",
-          "label": "Moon, gravity & tides",
+          "value": "Sun, Life and Fossil Fuels",
+          "label": "Sun, Life and Fossil Fuels",
+          "ref": "ss:7:earth/stored-solar-energy"
+        },
+        {
+          "value": "The Moon and Gravity",
+          "label": "The Moon and Gravity",
           "ref": "ss:7:earth/earth-moon"
+        },
+        {
+          "value": "Tides and the Shoreline",
+          "label": "Tides and the Shoreline",
+          "ref": "ss:7:earth/tides"
+        },
+        {
+          "value": "The Story of Astronomy",
+          "label": "The Story of Astronomy",
+          "ref": "ss:7:earth/history-of-astronomy"
         }
       ]
     },
