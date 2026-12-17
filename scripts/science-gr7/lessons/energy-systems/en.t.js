@@ -1,0 +1,25 @@
+{
+  intro: 'Three sims: build flow diagrams for six systems, connect a circuit, and find energy that seems to be missing.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+  s1tag: 'Explore 1 · Flow diagrams', s1title: 'Follow the Energy', s1how: 'Choose a system. Tap the steps in the right order, starting with the input energy.',
+  s1predict: '<strong>Predict first:</strong> Where does the energy of a person who cuts paper with scissors come from? <strong>Then test it:</strong> build the flow diagrams.',
+  cnS: {
+    sci: ['Scissors', 'Mechanical system', ['Food: potential energy in the body', 'Muscles move the hand: kinetic energy', 'The blades move: kinetic energy', 'The paper is cut, with a little heat and sound']],
+    bat: ['Bat and ball', 'Mechanical system', ['Food: potential energy in the body', 'The batter swings the bat: kinetic energy', 'The bat hits the ball', 'The ball flies away: kinetic energy']],
+    can: ['Candle and tin', 'Thermal system', ['Candle wax: potential energy', 'The flame gives off heat and light', 'The tin gets hot', 'The water in the tin gets warmer']],
+    tor: ['Torch', 'Electrical system', ['Cell: potential energy in chemicals', 'Current flows in the wires: kinetic energy', 'The bulb lights up', 'Light and heat go into the surroundings']],
+    hor: ['Horse and cart', 'Biological system', ['Sunlight', 'Grass stores potential energy', 'The horse eats the grass and stores the energy', 'The horse pulls the cart: kinetic energy']],
+    fch: ['Food chain', 'Biological system', ['Sunlight', 'Mealies store potential energy', 'A mouse eats the mealies', 'An owl eats the mouse']]
+  },
+  cnStart: 'Which step comes first? Where does the energy enter the system?', cnOk: 'Yes. What happens next?', cnBad: 'That step comes later. Which part has the energy before that?', cnDone: k => `<b>Complete!</b> ${k}. Read the arrows aloud: "the energy is transferred to …"`, cnN: (a, b) => `Diagrams: ${a} / ${b}`, cnAll: 'All six are done. In how many of them did the energy come from the Sun? Think about where food comes from!',
+  s2tag: 'Explore 2 · Electrical systems', s2title: 'Cell, Switch and Motor', s2how: 'Choose a part for the circuit, close the switch and read the flow diagram.',
+  s2predict: '<strong>Predict first:</strong> In which of these circuits does an electrical system drive a mechanical system? <strong>Then test it:</strong> close the switch.', s2aria: 'A circuit with a cell, a switch and a bulb, buzzer or motor',
+  ciD: { bulb: 'Bulb', buz: 'Buzzer', mot: 'Motor' }, ciSw: on => on ? 'Open the switch' : 'Close the switch', ciOff: ['Cell: potential energy in chemicals', 'The circuit is open, so no energy is transferred'],
+  ciCh: { bulb: ['Cell: potential energy in chemicals', 'Electric current: kinetic energy', 'Bulb: light and heat'], buz: ['Cell: potential energy in chemicals', 'Electric current: kinetic energy', 'Buzzer vibrates: sound'], mot: ['Cell: potential energy in chemicals', 'Electric current: kinetic energy', 'Motor turns: kinetic energy', 'The fan blades move the air'] },
+  ciFb: { bulb: 'The energy leaves the circuit as light and heat.', buz: 'The energy leaves the circuit as sound, and a little heat.', mot: 'The electrical system transfers energy to a mechanical system: the fan. The motor also gets a little warm.' }, ciOffFb: 'The energy stays stored in the cell until the circuit is complete.',
+  s3tag: 'Explore 3 · Conservation', s3title: 'The Energy Accountant', s3how: '100 joules go in. Some have been found. Set the slider to the amount that is missing.',
+  s3predict: '<strong>Predict first:</strong> A ball falls with 100 J and bounces up with 70 J. Where are the other 30 J? <strong>Then test it:</strong> balance the accounts.', s3aria: 'A bar of 100 joules of input energy above a bar with the output energy',
+  baIn: 'Input: 100 J', baOut: 'Output', baGo: 'Check', baL: (n, v) => `${n}: ${v} J`, baMiss: 'missing', baN: (p, n) => `Balanced: ${p} / ${n}`, baLo: v => `Only ${v} J have been found. The rest cannot simply disappear.`, baHi: v => `${v} J come out, but only 100 J went in. Energy cannot be created.`,
+  baC: [['A bouncing ball', 'The ball hits the floor with 100 J of kinetic energy. After the bounce it has 70 J.', [['kinetic energy', 70]], 'heat and sound', 'The ball and the floor are now a tiny bit warmer, and you heard the bounce.'], ['An electric drill', 'The drill uses 100 J of electrical energy. 60 J turn the drill bit and 1 J becomes sound.', [['movement', 60], ['sound', 1]], 'heat', 'Touch a drill after use: the motor is warm. (Never touch the bit!)'], ['An LED bulb', 'The bulb uses 100 J. 40 J become light.', [['light', 40]], 'heat', 'Even an LED gets warm, but an old bulb wastes far more.'], ['A cyclist', 'The cyclist’s body uses 100 J from food. 25 J move the bicycle.', [['movement', 25]], 'body heat', 'This is why you get hot and sweat when you exercise.']],
+  baEnd: 'In every system, output = input. This is the law of conservation of energy.'
+}

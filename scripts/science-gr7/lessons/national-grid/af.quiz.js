@@ -1,0 +1,8 @@
+[
+  {text:'Wat is die regte volgorde van die energie-oordragte in ’n steenkoolkragstasie?',opts:['generator → steenkool → drade → turbine','steenkool → turbine → generator → drade','drade → turbine → steenkool → generator','turbine → drade → generator → steenkool'],ans:1,exp:'Steenkool maak stoom, stoom draai die turbine, die turbine draai die generator, en die drade dra die elektrisiteit.'},
+  {text:'Wat doen ’n generator?',opts:['Dit verbrand steenkool','Dit stoor elektrisiteit','Dit bespaar elektrisiteit','Dit verander beweging in elektrisiteit'],ans:3,exp:'Magnete en spoele beweeg by mekaar verby en ’n stroom vloei.'},
+  {text:'Wat draai die turbine in ’n kernkragstasie?',opts:['Stoom','Wind','Rook','Sonlig'],ans:0,exp:'Die hitte van uraan kook water, en die stoom draai die turbine.'},
+  {text:'Waar kry jy ’n dinamo?',opts:['In ’n ketel','In ’n kers','In ’n opwenflits','In ’n gasstoof'],ans:2,exp:'Jy draai die handvatsel, en die dinamo maak elektrisiteit.'},
+  {text:'Watter verandering bespaar in die winter die meeste elektrisiteit in die meeste huise?',opts:['Maak die yskas vinniger toe','Gebruik die verwarmer minder en stort korter','Skakel die foonlaaier af','Draai die radio sagter'],ans:1,exp:'Toestelle wat hitte maak, gebruik die meeste elektrisiteit.'},
+  {text:'Hoekom moet dele van die netwerk soms om die beurt afgeskakel word?',opts:['Om die drade skoon te maak','Omdat die drade moeg is','Om elektrisiteit goedkoper te maak','Omdat mense meer elektrisiteit nodig het as wat die kragstasies kan lewer'],ans:3,exp:'Dit word beurtkrag genoem. As ons elektrisiteit bespaar, help dit om dit te voorkom.'}
+]

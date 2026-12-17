@@ -4721,9 +4721,39 @@ window.ML_LESSON_CATALOG = {
       "group": "Grade 7 — Energy & Change",
       "lessons": [
         {
-          "value": "Forms of energy (KE & PE)",
-          "label": "Forms of energy (KE & PE)",
+          "value": "Sources of Energy",
+          "label": "Sources of Energy",
+          "ref": "ss:7:energy/energy-sources"
+        },
+        {
+          "value": "Potential and Kinetic Energy",
+          "label": "Potential and Kinetic Energy",
           "ref": "ss:7:energy/energy-forms"
+        },
+        {
+          "value": "Energy in Systems",
+          "label": "Energy in Systems",
+          "ref": "ss:7:energy/energy-systems"
+        },
+        {
+          "value": "Heat Transfer",
+          "label": "Heat Transfer",
+          "ref": "ss:7:energy/heat-transfer"
+        },
+        {
+          "value": "Insulation and Saving Energy",
+          "label": "Insulation and Saving Energy",
+          "ref": "ss:7:energy/insulation"
+        },
+        {
+          "value": "Useful and Wasted Energy",
+          "label": "Useful and Wasted Energy",
+          "ref": "ss:7:energy/useful-wasted-energy"
+        },
+        {
+          "value": "The National Electricity Grid",
+          "label": "The National Electricity Grid",
+          "ref": "ss:7:energy/national-grid"
         }
       ]
     },

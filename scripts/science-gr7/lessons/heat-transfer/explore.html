@@ -1,0 +1,40 @@
+    <div class="sim c-pink" id="sim-rods">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="stage wide" data-ml-no-theme><svg id="ro-svg" viewBox="0 0 440 290" role="img" data-ta="s1aria"></svg></div>
+      <div class="controls">
+        <div><label class="ctl-l" for="ro-l"><span id="ro-ll"></span></label><input class="slider" id="ro-l" type="range" min="8" max="16" value="10"></div>
+        <div class="row"><button class="btn" type="button" id="ro-go" data-t="roGo"></button><span class="score" id="ro-t"></span></div>
+        <div class="s-fb info" id="ro-fb" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sim c-blue" id="sim-room">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="seg" id="rm-d"><button type="button" data-v="h" aria-pressed="true" data-t="rmH"></button><button type="button" data-v="c" aria-pressed="false" data-t="rmC"></button></div>
+      <div class="seg" id="rm-p"><button type="button" data-v="lo" aria-pressed="true" data-t="rmLo"></button><button type="button" data-v="hi" aria-pressed="false" data-t="rmHi"></button></div>
+      <div class="stage wide" data-ml-no-theme><svg id="rm-svg" viewBox="0 0 440 270" role="img" data-ta="s2aria"></svg></div>
+      <div><label class="ctl-l" for="rm-t"><span id="rm-tl"></span></label><input class="slider" id="rm-t" type="range" min="0" max="60" step="5" value="0"></div>
+      <div class="s-fb info" id="rm-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-envelope">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="seg" id="en-w"><button type="button" data-v="sun" aria-pressed="true" data-t="enSun"></button><button type="button" data-v="sha" aria-pressed="false" data-t="enSha"></button></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="en-svg" viewBox="0 0 340 260" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div class="key" id="en-key"></div>
+          <div><label class="ctl-l" for="en-t"><span id="en-tl"></span></label><input class="slider" id="en-t" type="range" min="0" max="20" value="0"></div>
+          <div class="s-fb info" id="en-fb" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim c-green" id="sim-three">
+      <div class="sim-head"><span class="sim-tag" data-t="s4tag"></span><h2 data-t="s4title"></h2><p class="how" data-t="s4how"></p></div>
+      <div class="ml-predict" data-t="s4predict"></div>
+      <div id="th-box"></div>
+    </div>

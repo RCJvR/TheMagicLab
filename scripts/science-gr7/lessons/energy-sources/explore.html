@@ -1,0 +1,35 @@
+    <div class="sim c-green" id="sim-sort">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div id="so-box"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-stock">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="seg" id="st-src"><button type="button" data-v="wood" aria-pressed="true" data-t="stWood"></button><button type="button" data-v="coal" aria-pressed="false" data-t="stCoal"></button></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="st-svg" viewBox="0 0 340 250" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><label class="ctl-l" for="st-u"><span id="st-ul"></span></label><input class="slider" id="st-u" type="range" min="0" max="10" value="6"></div>
+          <div><label class="ctl-l" for="st-g"><span id="st-gl"></span></label><input class="slider" id="st-g" type="range" min="0" max="8" value="3"></div>
+          <div class="s-fb info" id="st-fb" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-mix">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="mx-svg" viewBox="0 0 340 250" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><label class="ctl-l" for="mx-s"><span id="mx-sl"></span></label><input class="slider" id="mx-s" type="range" min="0" max="100" step="5" value="30"></div>
+          <div><label class="ctl-l" for="mx-w"><span id="mx-wl"></span></label><input class="slider" id="mx-w" type="range" min="0" max="100" step="5" value="20"></div>
+          <div><label class="ctl-l" for="mx-c"><span id="mx-cl"></span></label><input class="slider" id="mx-c" type="range" min="0" max="100" step="5" value="40"></div>
+          <div class="row"><button class="btn" type="button" id="mx-b" aria-pressed="false"></button></div>
+        </div>
+      </div>
+      <div class="key" id="mx-key"></div>
+      <div class="s-fb info" id="mx-fb" aria-live="polite"></div>
+    </div>

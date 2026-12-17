@@ -1,0 +1,38 @@
+    <div class="sim c-green" id="sim-chain">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="seg" id="cn-s"></div>
+      <div class="lab">
+        <div class="controls"><div class="pname" id="cn-name"></div><div class="chain" id="cn-out" aria-live="polite"></div></div>
+        <div class="controls"><div class="links" id="cn-in"></div><div class="s-fb info" id="cn-fb" aria-live="polite"></div><div class="row"><span class="score" id="cn-n"></span></div></div>
+      </div>
+    </div>
+
+    <div class="sim c-blue" id="sim-circuit">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="seg" id="ci-d"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="ci-svg" viewBox="0 0 320 240" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div class="row"><button class="btn" type="button" id="ci-sw"></button></div>
+          <div class="chain" id="ci-ch"></div>
+          <div class="s-fb info" id="ci-fb" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-balance">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="pname" id="ba-name"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="ba-svg" viewBox="0 0 340 270" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div class="bubble" id="ba-q"></div>
+          <div><label class="ctl-l" for="ba-s"><span id="ba-l"></span></label><input class="slider" id="ba-s" type="range" min="0" max="100" value="0"></div>
+          <div class="row"><button class="btn" type="button" id="ba-go" data-t="baGo"></button><button class="btn ghost" type="button" id="ba-next" data-t="next"></button><span class="score" id="ba-n"></span></div>
+          <div class="s-fb info" id="ba-fb" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>

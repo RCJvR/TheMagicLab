@@ -1,0 +1,7 @@
+    .pname{font-weight:900;font-size:22px;color:#fff}
+    .chain{display:flex;flex-direction:column;gap:6px;min-height:60px}
+    .chain div{border-radius:12px;padding:10px 14px;font-size:17px;font-weight:700;line-height:1.35;color:#f2f5f9;background:var(--c-bg);border:1px solid var(--c-line)}
+    .chain div+div{margin-top:16px;position:relative}
+    .chain div+div::before{content:"↓";position:absolute;top:-26px;left:20px;font-size:20px;color:var(--c-soft)}
+    .links{display:flex;flex-direction:column;gap:8px}
+    .links .btn{justify-content:flex-start;text-align:left;line-height:1.35}
