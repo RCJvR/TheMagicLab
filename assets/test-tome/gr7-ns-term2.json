@@ -1,0 +1,380 @@
+{
+ "id": "gr7-ns-term2",
+ "rev": 1,
+ "title": "Grade 7 Natural Sciences: Term 2 Test",
+ "titleAf": "Graad 7 Natuurwetenskappe: Kwartaal 2-toets",
+ "grade": 7,
+ "subject": "Natural Sciences",
+ "subjectAf": "Natuurwetenskappe",
+ "minutes": 25,
+ "topics": {
+  "materials": "Properties of materials",
+  "separating": "Separating mixtures",
+  "recycling": "Sorting and recycling",
+  "acids": "Acids, bases and neutrals",
+  "periodic": "The Periodic Table",
+  "metals": "Metals, semi-metals and non-metals"
+ },
+ "topicsAf": {
+  "materials": "Eienskappe van materiale",
+  "separating": "Skeiding van mengsels",
+  "recycling": "Sorteer en herwin",
+  "acids": "Sure, basisse en neutrale stowwe",
+  "periodic": "Die Periodieke Tabel",
+  "metals": "Metale, halfmetale en nie-metale"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "materials",
+     "skill": "application",
+     "q": "At the coast, ethanol boils at 78 °C and water boils at 100 °C. Some of each is kept at 85 °C. In which state is each one?",
+     "qAf": "By die kus kook etanol by 78 °C en water by 100 °C. ’n Bietjie van elkeen word by 85 °C gehou. In watter toestand is elkeen?",
+     "options": [
+      "The ethanol is a gas and the water is a liquid",
+      "The ethanol is a liquid and the water is a gas",
+      "Both are gases",
+      "Both are liquids"
+     ],
+     "optionsAf": [
+      "Die etanol is ’n gas en die water is ’n vloeistof",
+      "Die etanol is ’n vloeistof en die water is ’n gas",
+      "Albei is gasse",
+      "Albei is vloeistowwe"
+     ],
+     "answer": 0,
+     "explain": "85 °C is above the boiling point of ethanol, but below the boiling point of water.",
+     "explainAf": "85 °C is bo etanol se kookpunt, maar onder water se kookpunt."
+    },
+    {
+     "type": "mcq",
+     "topic": "materials",
+     "q": "Silver conducts electricity a little better than copper. Why do we still use copper wires in our homes?",
+     "qAf": "Silwer gelei elektrisiteit ’n bietjie beter as koper. Hoekom gebruik ons steeds koperdrade in ons huise?",
+     "options": [
+      "Silver costs far too much",
+      "Silver cannot bend",
+      "Copper is an insulator",
+      "Silver is a liquid"
+     ],
+     "optionsAf": [
+      "Silwer is heeltemal te duur",
+      "Silwer kan nie buig nie",
+      "Koper is ’n isolator",
+      "Silwer is ’n vloeistof"
+     ],
+     "answer": 0,
+     "explain": "We look at the cost of a material too, and not only at its physical properties.",
+     "explainAf": "Ons kyk ook na die koste van ’n materiaal, en nie net na die fisiese eienskappe nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "separating",
+     "skill": "application",
+     "q": "People on an island want to get drinking water from sea water. Which method should they use?",
+     "qAf": "Mense op ’n eiland wil drinkwater uit seewater kry. Watter metode moet hulle gebruik?",
+     "options": [
+      "Distillation",
+      "Filtration",
+      "Sieving",
+      "Chromatography"
+     ],
+     "optionsAf": [
+      "Distillasie",
+      "Filtrering",
+      "Sif",
+      "Chromatografie"
+     ],
+     "answer": 0,
+     "explain": "In distillation the water becomes a gas, cools and is collected as pure water. Dissolved salt goes through a filter or a sieve.",
+     "explainAf": "In distillasie word die water ’n gas, koel dit af en word dit as suiwer water opgevang. Opgeloste sout gaan deur ’n filter of ’n sif."
+    },
+    {
+     "type": "mcq",
+     "topic": "separating",
+     "skill": "application",
+     "q": "On a strip of filter paper, the blue dye from an ink moved 7 cm and the red dye moved 3 cm. What does this show?",
+     "qAf": "Op ’n strook filtreerpapier het die blou kleurstof uit ’n ink 7 cm beweeg en die rooi kleurstof 3 cm. Wat wys dit?",
+     "options": [
+      "The solvent carried the blue dye further",
+      "The ink contained only one colour",
+      "The red dye did not dissolve at all",
+      "The ink contained more blue dye than red dye"
+     ],
+     "optionsAf": [
+      "Die oplosmiddel het die blou kleurstof verder gedra",
+      "Die ink het net een kleur bevat",
+      "Die rooi kleurstof het glad nie opgelos nie",
+      "Die ink het meer blou as rooi kleurstof bevat"
+     ],
+     "answer": 0,
+     "explain": "The distance shows how far each dye was carried, and not how much of it there was. The red dye moved too, so it did dissolve.",
+     "explainAf": "Die afstand wys hoe ver elke kleurstof gedra is, en nie hoeveel daarvan daar was nie. Die rooi kleurstof het ook beweeg, en het dus opgelos."
+    },
+    {
+     "type": "mcq",
+     "topic": "recycling",
+     "skill": "application",
+     "q": "You buy two apples at a shop. Which choice makes the least waste?",
+     "qAf": "Jy koop twee appels by ’n winkel. Watter keuse maak die minste afval?",
+     "options": [
+      "Carry them in your own cloth bag",
+      "Take a new plastic bag and recycle it",
+      "Take a new paper bag and burn it",
+      "Take a new plastic bag and bury it"
+     ],
+     "optionsAf": [
+      "Dra hulle in jou eie lapsak",
+      "Vat ’n nuwe plastieksak en herwin dit",
+      "Vat ’n nuwe papiersak en verbrand dit",
+      "Vat ’n nuwe plastieksak en begrawe dit"
+     ],
+     "answer": 0,
+     "explain": "The best waste is the waste that you do not make. Reduce first, then reuse, and only then recycle.",
+     "explainAf": "Die beste afval is die afval wat jy nie maak nie. Verminder eers, hergebruik dan, en herwin eers daarna."
+    },
+    {
+     "type": "mcq",
+     "topic": "acids",
+     "skill": "application",
+     "q": "A drop of swimming-pool acid splashes on your hand. What must you do first?",
+     "qAf": "’n Druppel swembadsuur spat op jou hand. Wat moet jy eerste doen?",
+     "options": [
+      "Rinse it with lots of running water",
+      "Test it with litmus paper",
+      "Wait to see whether it burns",
+      "Cover it with a plaster"
+     ],
+     "optionsAf": [
+      "Spoel dit met baie lopende water af",
+      "Toets dit met lakmoespapier",
+      "Wag om te sien of dit brand",
+      "Plak ’n pleister daaroor"
+     ],
+     "answer": 0,
+     "explain": "A strong acid is corrosive. Rinse straight away, and then call an adult.",
+     "explainAf": "’n Sterk suur is bytend. Spoel dadelik, en roep dan ’n grootmens."
+    },
+    {
+     "type": "mcq",
+     "topic": "periodic",
+     "skill": "application",
+     "q": "Thandi writes the symbol for calcium as CA. What is wrong?",
+     "qAf": "Thandi skryf die simbool vir kalsium as CA. Wat is verkeerd?",
+     "options": [
+      "The second letter must be a small letter",
+      "The first letter must be a small letter",
+      "The symbol must be K",
+      "A symbol may have only one letter"
+     ],
+     "optionsAf": [
+      "Die tweede letter moet ’n kleinletter wees",
+      "Die eerste letter moet ’n kleinletter wees",
+      "Die simbool moet K wees",
+      "’n Simbool mag net een letter hê"
+     ],
+     "answer": 0,
+     "explain": "The symbol is Ca. The first letter is always a capital letter, and the second is always a small letter.",
+     "explainAf": "Die simbool is Ca. Die eerste letter is altyd ’n hoofletter, en die tweede is altyd ’n kleinletter."
+    },
+    {
+     "type": "mcq",
+     "topic": "metals",
+     "q": "Graphite is a non-metal. Which property makes it unusual for a non-metal?",
+     "qAf": "Grafiet is ’n nie-metaal. Watter eienskap is ongewoon vir ’n nie-metaal?",
+     "options": [
+      "It conducts electricity",
+      "It is a solid",
+      "It is soft",
+      "It is an element"
+     ],
+     "optionsAf": [
+      "Dit gelei elektrisiteit",
+      "Dit is ’n vaste stof",
+      "Dit is sag",
+      "Dit is ’n element"
+     ],
+     "answer": 0,
+     "explain": "Most non-metals are poor conductors, but graphite conducts electricity.",
+     "explainAf": "Die meeste nie-metale is swak geleiers, maar grafiet gelei elektrisiteit."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "materials",
+     "q": "Newspaper is just as strong when it is wet as when it is dry.",
+     "qAf": "Koerantpapier is net so sterk wanneer dit nat is as wanneer dit droog is.",
+     "answer": false,
+     "explain": "Dry newspaper is surprisingly strong when you pull it, but wet newspaper falls apart.",
+     "explainAf": "Droë koerantpapier is verbasend sterk as jy daaraan trek, maar nat koerantpapier val uitmekaar."
+    },
+    {
+     "type": "tf",
+     "topic": "acids",
+     "skill": "application",
+     "q": "If red litmus stays red and blue litmus stays blue, the substance is a neutral.",
+     "qAf": "As rooi lakmoes rooi bly en blou lakmoes blou bly, is die stof neutraal.",
+     "answer": true,
+     "explain": "An acid would turn the blue paper red, and a base would turn the red paper blue.",
+     "explainAf": "’n Suur sou die blou papier rooi gemaak het, en ’n basis sou die rooi papier blou gemaak het."
+    },
+    {
+     "type": "tf",
+     "topic": "acids",
+     "q": "Only strong acids are corrosive. Strong bases are harmless.",
+     "qAf": "Net sterk sure is bytend. Sterk basisse is skadeloos.",
+     "answer": false,
+     "explain": "Strong bases such as drain cleaner are corrosive too. They can burn your skin and make you blind.",
+     "explainAf": "Sterk basisse soos dreinskoonmaker is ook bytend. Hulle kan jou vel brand en jou blind maak."
+    },
+    {
+     "type": "tf",
+     "topic": "periodic",
+     "q": "Water has its own block on the Periodic Table.",
+     "qAf": "Water het sy eie blokkie op die Periodieke Tabel.",
+     "answer": false,
+     "explain": "Water is not an element. It can be broken down into hydrogen and oxygen.",
+     "explainAf": "Water is nie ’n element nie. Dit kan in waterstof en suurstof afgebreek word."
+    },
+    {
+     "type": "tf",
+     "topic": "metals",
+     "q": "Sodium is a metal that you can cut with a knife.",
+     "qAf": "Natrium is ’n metaal wat jy met ’n mes kan sny.",
+     "answer": true,
+     "explain": "Not all metals are hard. Sodium is very soft.",
+     "explainAf": "Nie alle metale is hard nie. Natrium is baie sag."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "separating",
+     "q": "Match each mixture to the best method to separate it.",
+     "qAf": "Pas elke mengsel by die beste metode om dit te skei.",
+     "pairs": [
+      [
+       "Small stones and sand",
+       "Sieving"
+      ],
+      [
+       "Sand and water",
+       "Filtration"
+      ],
+      [
+       "Iron filings and sand",
+       "A magnet"
+      ],
+      [
+       "The colours in black ink",
+       "Chromatography"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Klein klippies en sand",
+       "Sif"
+      ],
+      [
+       "Sand en water",
+       "Filtrering"
+      ],
+      [
+       "Ystervylsels en sand",
+       "’n Magneet"
+      ],
+      [
+       "Die kleure in swart ink",
+       "Chromatografie"
+      ]
+     ],
+     "explain": "Each method uses a property in which the substances differ, such as size or magnetism.",
+     "explainAf": "Elke metode gebruik ’n eienskap waarin die stowwe verskil, soos grootte of magnetisme."
+    },
+    {
+     "type": "order",
+     "topic": "recycling",
+     "q": "Put the journey of a steel can that is recycled in order.",
+     "qAf": "Sit die reis van ’n staalblik wat herwin word in volgorde.",
+     "steps": [
+      "You put the clean can in the recycling bag",
+      "A truck takes the bag to a sorting centre",
+      "A magnet pulls the can out of the other waste",
+      "The steel is made into a new product"
+     ],
+     "stepsAf": [
+      "Jy sit die skoon blik in die herwinsak",
+      "’n Vragmotor neem die sak na ’n sorteersentrum",
+      "’n Magneet trek die blik uit die ander afval",
+      "Die staal word in ’n nuwe produk verander"
+     ],
+     "explain": "The steel can be used again only after it has been separated from the other materials.",
+     "explainAf": "Die staal kan eers weer gebruik word nadat dit van die ander materiale geskei is."
+    },
+    {
+     "type": "pairs",
+     "topic": "periodic",
+     "q": "Find the pairs: each element and its symbol.",
+     "qAf": "Vind die pare: elke element en sy simbool.",
+     "pairs": [
+      [
+       "Potassium",
+       "K"
+      ],
+      [
+       "Phosphorus",
+       "P"
+      ],
+      [
+       "Sulfur",
+       "S"
+      ],
+      [
+       "Silicon",
+       "Si"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Kalium",
+       "K"
+      ],
+      [
+       "Fosfor",
+       "P"
+      ],
+      [
+       "Swael",
+       "S"
+      ],
+      [
+       "Silikon",
+       "Si"
+      ]
+     ],
+     "explain": "The symbols are the same in every language. K comes from kalium.",
+     "explainAf": "Die simbole is in elke taal dieselfde. S kom van sulfur."
+    }
+   ]
+  }
+ ]
+}

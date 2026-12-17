@@ -1,0 +1,384 @@
+{
+ "id": "gr7-ns-term1",
+ "rev": 1,
+ "title": "Grade 7 Natural Sciences: Term 1 Test",
+ "titleAf": "Graad 7 Natuurwetenskappe: Kwartaal 1-toets",
+ "grade": 7,
+ "subject": "Natural Sciences",
+ "subjectAf": "Natuurwetenskappe",
+ "minutes": 25,
+ "topics": {
+  "biosphere": "The biosphere",
+  "classification": "Biodiversity and classification",
+  "animals": "The diversity of animals",
+  "plants": "The diversity of plants",
+  "flowers": "Flowers and pollination",
+  "seeds": "Fertilisation, fruit and seeds",
+  "reproduction": "Human reproduction",
+  "variation": "Variation"
+ },
+ "topicsAf": {
+  "biosphere": "Die biosfeer",
+  "classification": "Biodiversiteit en klassifikasie",
+  "animals": "Die verskeidenheid van diere",
+  "plants": "Die verskeidenheid van plante",
+  "flowers": "Blomme en bestuiwing",
+  "seeds": "Bevrugting, vrugte en sade",
+  "reproduction": "Menslike voortplanting",
+  "variation": "Variasie"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "biosphere",
+     "skill": "application",
+     "q": "A plant on a windowsill turns its leaves towards the light. Which two life processes does this show?",
+     "qAf": "’n Plant op ’n vensterbank draai sy blare na die lig. Watter twee lewensprosesse wys dit?",
+     "options": [
+      "Sensitivity and movement",
+      "Excretion and feeding",
+      "Growth and reproduction",
+      "Respiration and excretion"
+     ],
+     "optionsAf": [
+      "Sensitiwiteit en beweging",
+      "Uitskeiding en voeding",
+      "Groei en voortplanting",
+      "Respirasie en uitskeiding"
+     ],
+     "answer": 0,
+     "explain": "The plant notices the light (sensitivity) and turns its leaves (movement).",
+     "explainAf": "Die plant neem die lig waar (sensitiwiteit) en draai sy blare (beweging)."
+    },
+    {
+     "type": "mcq",
+     "topic": "classification",
+     "skill": "application",
+     "q": "A scientist finds a living thing in pond water. It is one cell with a nucleus. To which kingdom does it most probably belong?",
+     "qAf": "’n Wetenskaplike vind ’n lewende ding in damwater. Dit is een sel met ’n kern. Aan watter ryk behoort dit heel waarskynlik?",
+     "options": [
+      "Protista",
+      "Bacteria",
+      "Plants",
+      "Animals"
+     ],
+     "optionsAf": [
+      "Protista",
+      "Bakterieë",
+      "Plante",
+      "Diere"
+     ],
+     "answer": 0,
+     "explain": "A bacterium is also one cell, but it has no nucleus.",
+     "explainAf": "’n Bakterie is ook een sel, maar dit het nie ’n kern nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "animals",
+     "skill": "application",
+     "q": "An animal has dry skin with scales, breathes with lungs and lays eggs with a leathery shell on land. To which class does it belong?",
+     "qAf": "’n Dier het ’n droë vel met skubbe, haal met longe asem en lê eiers met ’n leeragtige dop op land. Aan watter klas behoort dit?",
+     "options": [
+      "Reptiles",
+      "Amphibians",
+      "Fish",
+      "Birds"
+     ],
+     "optionsAf": [
+      "Reptiele",
+      "Amfibieë",
+      "Visse",
+      "Voëls"
+     ],
+     "answer": 0,
+     "explain": "Fish also have scales, but they breathe with gills. Amphibians have moist skin, and birds have feathers.",
+     "explainAf": "Visse het ook skubbe, maar hulle haal met kieue asem. Amfibieë het ’n klam vel, en voëls het vere."
+    },
+    {
+     "type": "mcq",
+     "topic": "plants",
+     "skill": "application",
+     "q": "You soak a bean seed and a mealie seed overnight. Which one opens into two equal halves, and why?",
+     "qAf": "Jy week ’n boontjiesaad en ’n mieliepit oornag. Watter een maak in twee gelyke helftes oop, en hoekom?",
+     "options": [
+      "The bean, because it has two cotyledons",
+      "The mealie, because it has two cotyledons",
+      "The bean, because it has only one cotyledon",
+      "Both, because all seeds have two cotyledons"
+     ],
+     "optionsAf": [
+      "Die boontjie, want dit het twee saadlobbe",
+      "Die mieliepit, want dit het twee saadlobbe",
+      "Die boontjie, want dit het net een saadlob",
+      "Albei, want alle sade het twee saadlobbe"
+     ],
+     "answer": 0,
+     "explain": "The two halves are the cotyledons. A bean is a dicotyledon, and maize is a monocotyledon.",
+     "explainAf": "Die twee helftes is die saadlobbe. ’n Boontjie is ’n dikotiel, en ’n mielie is ’n monokotiel."
+    },
+    {
+     "type": "mcq",
+     "topic": "flowers",
+     "skill": "application",
+     "q": "A flower is pale, opens only at night, and has a strong smell and plenty of nectar. What most probably pollinates it?",
+     "qAf": "’n Blom is lig van kleur, gaan net snags oop, en het ’n sterk reuk en baie nektar. Wat bestuif dit heel waarskynlik?",
+     "options": [
+      "A bat",
+      "A sunbird",
+      "A honeybee",
+      "The wind"
+     ],
+     "optionsAf": [
+      "’n Vlermuis",
+      "’n Suikerbekkie",
+      "’n Heuningby",
+      "Die wind"
+     ],
+     "answer": 0,
+     "explain": "Bats are active at night and find the flower by its smell. Sunbirds and honeybees fly by day, and the wind needs no smell or nectar.",
+     "explainAf": "Vlermuise is snags aktief en vind die blom deur die reuk. Suikerbekkies en heuningbye vlieg bedags, en die wind het nie ’n reuk of nektar nodig nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "seeds",
+     "q": "Two male sex cells travel down the pollen tube. One joins with the egg cell. What does the other one help to make?",
+     "qAf": "Twee manlike geslagselle beweeg in die stuifmeelbuis af. Een verenig met die eiersel. Wat help die ander een maak?",
+     "options": [
+      "Food for the developing seed",
+      "A second flower",
+      "The petals",
+      "New pollen grains"
+     ],
+     "optionsAf": [
+      "Kos vir die saad wat ontwikkel",
+      "’n Tweede blom",
+      "Die kroonblare",
+      "Nuwe stuifmeelkorrels"
+     ],
+     "answer": 0,
+     "explain": "It joins with two other cells in the embryo sac. This becomes the endosperm, which is starchy food.",
+     "explainAf": "Dit verenig met twee ander selle in die embriosak. Dit word die endosperm, wat styselryke kos is."
+    },
+    {
+     "type": "mcq",
+     "topic": "reproduction",
+     "q": "What is ovulation?",
+     "qAf": "Wat is ovulasie?",
+     "options": [
+      "An ovary releases an egg cell",
+      "A sperm cell joins with an egg cell",
+      "The lining of the uterus leaves the body",
+      "The testes start to make sperm"
+     ],
+     "optionsAf": [
+      "’n Ovarium stel ’n eiersel vry",
+      "’n Spermsel verenig met ’n eiersel",
+      "Die voering van die uterus verlaat die liggaam",
+      "Die testes begin sperme maak"
+     ],
+     "answer": 0,
+     "explain": "Ovulation happens about once a month. A sperm cell that joins with an egg cell is fertilisation, and the lining that leaves the body is menstruation.",
+     "explainAf": "Ovulasie gebeur omtrent een keer per maand. ’n Spermsel wat met ’n eiersel verenig, is bevrugting, en die voering wat die liggaam verlaat, is menstruasie."
+    },
+    {
+     "type": "mcq",
+     "topic": "variation",
+     "skill": "application",
+     "q": "In a group of 20 learners, 4 are 145–149 cm tall, 11 are 150–154 cm and 5 are 155–159 cm. What percentage of the learners are in the middle group?",
+     "qAf": "In ’n groep van 20 leerders is 4 leerders 145–149 cm lank, 11 is 150–154 cm en 5 is 155–159 cm. Watter persentasie van die leerders is in die middelste groep?",
+     "options": [
+      "55%",
+      "11%",
+      "45%",
+      "75%"
+     ],
+     "optionsAf": [
+      "55%",
+      "11%",
+      "45%",
+      "75%"
+     ],
+     "answer": 0,
+     "explain": "11 ÷ 20 × 100 = 55%",
+     "explainAf": "11 ÷ 20 × 100 = 55%"
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "biosphere",
+     "q": "In a seedling investigation, the control is the pot that gets no light and no water.",
+     "qAf": "In ’n saailing-ondersoek is die kontrole die pot wat geen lig en geen water kry nie.",
+     "answer": false,
+     "explain": "The control is kept in good conditions, so that you can compare the other pots with it.",
+     "explainAf": "Die kontrole word in goeie toestande gehou, sodat jy die ander potte daarmee kan vergelyk."
+    },
+    {
+     "type": "tf",
+     "topic": "classification",
+     "skill": "application",
+     "q": "Two species in the same genus also belong to the same family.",
+     "qAf": "Twee spesies in dieselfde genus behoort ook aan dieselfde familie.",
+     "answer": true,
+     "explain": "A genus is a smaller group inside a family, so everything in one genus is in one family too.",
+     "explainAf": "’n Genus is ’n kleiner groep binne ’n familie, en daarom is alles in een genus ook in een familie."
+    },
+    {
+     "type": "tf",
+     "topic": "plants",
+     "q": "The brown spots under the leaves of many ferns contain seeds.",
+     "qAf": "Die bruin kolle onder die blare van baie varings bevat sade.",
+     "answer": false,
+     "explain": "They contain spores. Ferns do not make seeds.",
+     "explainAf": "Dit bevat spore. Varings maak nie sade nie."
+    },
+    {
+     "type": "tf",
+     "topic": "reproduction",
+     "q": "People with HIV who take their treatment every day can live long, healthy lives.",
+     "qAf": "Mense met MIV wat elke dag hulle behandeling neem, kan lank en gesond lewe.",
+     "answer": true,
+     "explain": "This is why it is best to be tested and to know early.",
+     "explainAf": "Dit is hoekom dit die beste is om te toets en vroeg te weet."
+    },
+    {
+     "type": "tf",
+     "topic": "variation",
+     "q": "Identical twins develop from two fertilised eggs.",
+     "qAf": "Identiese tweelinge ontwikkel uit twee bevrugte eierselle.",
+     "answer": false,
+     "explain": "They develop from one fertilised egg. This is why they look so much alike.",
+     "explainAf": "Hulle ontwikkel uit een bevrugte eiersel. Dit is hoekom hulle so baie na mekaar lyk."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "animals",
+     "q": "Match each group of invertebrates to its features.",
+     "qAf": "Pas elke groep invertebrate by die kenmerke daarvan.",
+     "pairs": [
+      [
+       "Insects",
+       "Three body parts and six legs"
+      ],
+      [
+       "Arachnids",
+       "Two body parts and eight legs"
+      ],
+      [
+       "Crustaceans",
+       "Two pairs of feelers, and usually ten or more legs"
+      ],
+      [
+       "Molluscs",
+       "A soft body without legs, and often a shell"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Insekte",
+       "Drie liggaamsdele en ses pote"
+      ],
+      [
+       "Spinagtiges",
+       "Twee liggaamsdele en agt pote"
+      ],
+      [
+       "Skaaldiere",
+       "Twee pare voelers, en gewoonlik tien of meer pote"
+      ],
+      [
+       "Weekdiere",
+       "’n Sagte liggaam sonder pote, en dikwels ’n skulp"
+      ]
+     ],
+     "explain": "Insects, arachnids and crustaceans are all arthropods. Molluscs are a different phylum.",
+     "explainAf": "Insekte, spinagtiges en skaaldiere is almal geleedpotiges. Weekdiere is ’n ander filum."
+    },
+    {
+     "type": "order",
+     "topic": "seeds",
+     "q": "Put the stages in the life of a bean plant in order. Start with the seed.",
+     "qAf": "Sit die stadiums in die lewe van ’n boontjieplant in volgorde. Begin by die saad.",
+     "steps": [
+      "The seed takes in water and germinates",
+      "The seedling grows into an adult plant",
+      "The plant makes flowers",
+      "Pods with new seeds form"
+     ],
+     "stepsAf": [
+      "Die saad neem water op en ontkiem",
+      "Die saailing groei tot ’n volwasse plant",
+      "Die plant maak blomme",
+      "Peule met nuwe sade vorm"
+     ],
+     "explain": "The pods are the fruit. They form only after the flowers have been pollinated and fertilised.",
+     "explainAf": "Die peule is die vrugte. Hulle vorm eers nadat die blomme bestuif en bevrug is."
+    },
+    {
+     "type": "pairs",
+     "topic": "flowers",
+     "q": "Find the pairs: each part of a flower and its job.",
+     "qAf": "Vind die pare: elke deel van ’n blom en sy taak.",
+     "pairs": [
+      [
+       "Anther",
+       "Makes pollen"
+      ],
+      [
+       "Stigma",
+       "Receives the pollen"
+      ],
+      [
+       "Ovary",
+       "Contains the ovules"
+      ],
+      [
+       "Petals",
+       "Attract pollinators"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Helmknop",
+       "Maak stuifmeel"
+      ],
+      [
+       "Stempel",
+       "Ontvang die stuifmeel"
+      ],
+      [
+       "Vrugbeginsel",
+       "Bevat die saadknoppe"
+      ],
+      [
+       "Kroonblare",
+       "Lok bestuiwers"
+      ]
+     ],
+     "explain": "The anther is male. The stigma and the ovary are female.",
+     "explainAf": "Die helmknop is manlik. Die stempel en die vrugbeginsel is vroulik."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "id": "gr7-ns-term3",
+ "rev": 1,
+ "title": "Grade 7 Natural Sciences: Term 3 Test",
+ "titleAf": "Graad 7 Natuurwetenskappe: Kwartaal 3-toets",
+ "grade": 7,
+ "subject": "Natural Sciences",
+ "subjectAf": "Natuurwetenskappe",
+ "minutes": 25,
+ "topics": {
+  "sources": "Sources of energy",
+  "potential": "Potential and kinetic energy",
+  "systems": "Energy in systems",
+  "heat": "Heat transfer",
+  "insulation": "Insulation and saving energy",
+  "wasted": "Useful and wasted energy",
+  "grid": "The national electricity grid"
+ },
+ "topicsAf": {
+  "sources": "Bronne van energie",
+  "potential": "Potensiële en kinetiese energie",
+  "systems": "Energie in stelsels",
+  "heat": "Hitte-oordrag",
+  "insulation": "Isolasie en energiebesparing",
+  "wasted": "Nuttige en vermorste energie",
+  "grid": "Die nasionale kragnetwerk"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "sources",
+     "skill": "application",
+     "q": "It is night and there is no wind. Which renewable source can still supply a town with electricity at once?",
+     "qAf": "Dit is nag en daar is geen wind nie. Watter hernubare bron kan steeds dadelik ’n dorp van elektrisiteit voorsien?",
+     "options": [
+      "Falling water from a dam",
+      "Coal",
+      "Wind turbines",
+      "Solar panels"
+     ],
+     "optionsAf": [
+      "Vallende water uit ’n dam",
+      "Steenkool",
+      "Windturbines",
+      "Sonpanele"
+     ],
+     "answer": 0,
+     "explain": "Solar panels need light and turbines need wind. Coal works at night, but it is non-renewable.",
+     "explainAf": "Sonpanele het lig nodig en windturbines het wind nodig. Steenkool werk snags, maar dit is nie-hernubaar."
+    },
+    {
+     "type": "mcq",
+     "topic": "potential",
+     "skill": "application",
+     "q": "A label says that nuts contain 2 400 kJ per 100 g. How much energy is there in 25 g of nuts?",
+     "qAf": "’n Etiket sê dat neute 2 400 kJ per 100 g bevat. Hoeveel energie is daar in 25 g neute?",
+     "options": [
+      "600 kJ",
+      "96 kJ",
+      "1 200 kJ",
+      "2 400 kJ"
+     ],
+     "optionsAf": [
+      "600 kJ",
+      "96 kJ",
+      "1 200 kJ",
+      "2 400 kJ"
+     ],
+     "answer": 0,
+     "explain": "25 g is a quarter of 100 g, and 2 400 ÷ 4 = 600 kJ.",
+     "explainAf": "25 g is ’n kwart van 100 g, en 2 400 ÷ 4 = 600 kJ."
+    },
+    {
+     "type": "mcq",
+     "topic": "systems",
+     "q": "Which transfer of energy takes place in an electric kettle?",
+     "qAf": "Watter oordrag van energie vind in ’n elektriese ketel plaas?",
+     "options": [
+      "From an electrical system to a thermal system",
+      "From a thermal system to an electrical system",
+      "From a mechanical system to an electrical system",
+      "From a biological system to a thermal system"
+     ],
+     "optionsAf": [
+      "Van ’n elektriese stelsel na ’n termiese stelsel",
+      "Van ’n termiese stelsel na ’n elektriese stelsel",
+      "Van ’n meganiese stelsel na ’n elektriese stelsel",
+      "Van ’n biologiese stelsel na ’n termiese stelsel"
+     ],
+     "answer": 0,
+     "explain": "The current supplies the energy, and the water is heated.",
+     "explainAf": "Die stroom verskaf die energie, en die water word verhit."
+    },
+    {
+     "type": "mcq",
+     "topic": "heat",
+     "skill": "application",
+     "q": "A pot of soup stands on a hot stove plate. How does heat move from the plate into the pot, and then up through the soup?",
+     "qAf": "’n Pot sop staan op ’n warm stoofplaat. Hoe beweeg hitte van die plaat na die pot, en dan op deur die sop?",
+     "options": [
+      "By conduction, then by convection",
+      "By convection, then by conduction",
+      "By radiation, then by conduction",
+      "By convection, then by radiation"
+     ],
+     "optionsAf": [
+      "Deur geleiding, dan deur konveksie",
+      "Deur konveksie, dan deur geleiding",
+      "Deur straling, dan deur geleiding",
+      "Deur konveksie, dan deur straling"
+     ],
+     "answer": 0,
+     "explain": "The solid plate and the pot touch each other: conduction. The soup is a liquid that moves: convection.",
+     "explainAf": "Die vaste plaat en die pot raak aan mekaar: geleiding. Die sop is ’n vloeistof wat beweeg: konveksie."
+    },
+    {
+     "type": "mcq",
+     "topic": "heat",
+     "skill": "application",
+     "q": "You sit beside a fire. The hot air rises straight up, but your face still gets hot. How does the heat reach your face?",
+     "qAf": "Jy sit langs ’n vuur. Die warm lug styg reguit op, maar jou gesig word steeds warm. Hoe bereik die hitte jou gesig?",
+     "options": [
+      "By radiation",
+      "By conduction",
+      "By convection",
+      "By insulation"
+     ],
+     "optionsAf": [
+      "Deur straling",
+      "Deur geleiding",
+      "Deur konveksie",
+      "Deur isolasie"
+     ],
+     "answer": 0,
+     "explain": "Heat travels from the fire to your face as rays. You do not touch the fire, and the moving air goes up.",
+     "explainAf": "Hitte beweeg as strale van die vuur na jou gesig. Jy raak nie aan die vuur nie, en die bewegende lug gaan op."
+    },
+    {
+     "type": "mcq",
+     "topic": "insulation",
+     "skill": "application",
+     "q": "A house has a bare metal roof and no ceiling, and it is very cold in winter. Which change will keep the most heat inside?",
+     "qAf": "’n Huis het ’n kaal metaaldak en geen plafon nie, en dit is baie koud in die winter. Watter verandering sal die meeste hitte binne hou?",
+     "options": [
+      "Put in a ceiling with a thick, fluffy layer on top",
+      "Paint the metal roof a lighter colour",
+      "Take the curtains off the windows",
+      "Make the gaps under the doors bigger"
+     ],
+     "optionsAf": [
+      "Sit ’n plafon met ’n dik, donsige laag bo-op in",
+      "Verf die metaaldak ’n ligter kleur",
+      "Haal die gordyne van die vensters af",
+      "Maak die gapings onder die deure groter"
+     ],
+     "answer": 0,
+     "explain": "Most of the heat in such a house escapes through the roof. The fluffy layer contains trapped air, which is a good insulator.",
+     "explainAf": "Die meeste hitte in so ’n huis ontsnap deur die dak. Die donsige laag bevat vasgevangde lug, wat ’n goeie isoleerder is."
+    },
+    {
+     "type": "mcq",
+     "topic": "wasted",
+     "skill": "application",
+     "q": "Lamp A uses 60 J of energy and gives 6 J of light. Lamp B uses 10 J and also gives 6 J of light. Which lamp is more efficient?",
+     "qAf": "Lamp A gebruik 60 J energie en gee 6 J lig. Lamp B gebruik 10 J en gee ook 6 J lig. Watter lamp is meer doeltreffend?",
+     "options": [
+      "Lamp B, because it needs less energy for the same light",
+      "Lamp A, because it uses more energy",
+      "Lamp A, because it gets hotter",
+      "They are the same, because they give the same light"
+     ],
+     "optionsAf": [
+      "Lamp B, want dit het minder energie vir dieselfde lig nodig",
+      "Lamp A, want dit gebruik meer energie",
+      "Lamp A, want dit word warmer",
+      "Hulle is dieselfde, want hulle gee dieselfde lig"
+     ],
+     "answer": 0,
+     "explain": "Lamp A wastes 60 − 6 = 54 J. Lamp B wastes only 10 − 6 = 4 J.",
+     "explainAf": "Lamp A vermors 60 − 6 = 54 J. Lamp B vermors net 10 − 6 = 4 J."
+    },
+    {
+     "type": "mcq",
+     "topic": "grid",
+     "q": "What does a coal power station need that a wind farm does not need?",
+     "qAf": "Wat het ’n steenkoolkragstasie nodig wat ’n windplaas nie nodig het nie?",
+     "options": [
+      "Steam",
+      "A turbine",
+      "A generator",
+      "Power lines"
+     ],
+     "optionsAf": [
+      "Stoom",
+      "’n Turbine",
+      "’n Generator",
+      "Kraglyne"
+     ],
+     "answer": 0,
+     "explain": "On a wind farm the moving air turns the blades itself, so no water has to be boiled.",
+     "explainAf": "Op ’n windplaas draai die bewegende lug self die lemme, en daarom hoef geen water gekook te word nie."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "sources",
+     "q": "Uranium is a fossil fuel.",
+     "qAf": "Uraan is ’n fossielbrandstof.",
+     "answer": false,
+     "explain": "Uranium is a metal. It is non-renewable, but it did not form from living things.",
+     "explainAf": "Uraan is ’n metaal. Dit is nie-hernubaar, maar dit het nie uit lewende dinge gevorm nie."
+    },
+    {
+     "type": "tf",
+     "topic": "potential",
+     "skill": "application",
+     "q": "A book that lies still on a high shelf has potential energy.",
+     "qAf": "’n Boek wat stil op ’n hoë rak lê, het potensiële energie.",
+     "answer": true,
+     "explain": "It has potential energy because it is high up and can fall.",
+     "explainAf": "Dit het potensiële energie omdat dit hoog is en kan val."
+    },
+    {
+     "type": "tf",
+     "topic": "systems",
+     "q": "When a bouncing ball comes to rest, its energy has been destroyed.",
+     "qAf": "Wanneer ’n bal wat bons, tot stilstand kom, is die energie daarvan vernietig.",
+     "answer": false,
+     "explain": "Energy cannot be destroyed. It became heat in the ball and the floor, and sound.",
+     "explainAf": "Energie kan nie vernietig word nie. Dit het hitte in die bal en die vloer geword, en klank."
+    },
+    {
+     "type": "tf",
+     "topic": "insulation",
+     "skill": "application",
+     "q": "A layer of wool around an ice block helps to keep it cold.",
+     "qAf": "’n Laag wol om ’n ysblok help om dit koud te hou.",
+     "answer": true,
+     "explain": "Wool does not make heat. It slows down the heat that moves from the warm air to the ice.",
+     "explainAf": "Wol maak nie hitte nie. Dit vertraag die hitte wat van die warm lug na die ys beweeg."
+    },
+    {
+     "type": "tf",
+     "topic": "grid",
+     "q": "A dynamo makes electricity only while it is turning.",
+     "qAf": "’n Dinamo maak net elektrisiteit terwyl dit draai.",
+     "answer": true,
+     "explain": "The magnets and the coils must move past each other. When they stop, the current stops too.",
+     "explainAf": "Die magnete en die spoele moet by mekaar verby beweeg. As hulle stop, stop die stroom ook."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "wasted",
+     "q": "Match each appliance to its useful output.",
+     "qAf": "Pas elke toestel by die nuttige uitset daarvan.",
+     "pairs": [
+      [
+       "Electric fan",
+       "Movement"
+      ],
+      [
+       "Radio",
+       "Sound"
+      ],
+      [
+       "Iron",
+       "Heat"
+      ],
+      [
+       "LED lamp",
+       "Light"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Elektriese waaier",
+       "Beweging"
+      ],
+      [
+       "Radio",
+       "Klank"
+      ],
+      [
+       "Strykyster",
+       "Hitte"
+      ],
+      [
+       "LED-lamp",
+       "Lig"
+      ]
+     ],
+     "explain": "The useful output is the one that we want. The sound of a fan, for example, is wasted energy.",
+     "explainAf": "Die nuttige uitset is die een wat ons wil hê. ’n Waaier se klank is byvoorbeeld vermorste energie."
+    },
+    {
+     "type": "order",
+     "topic": "heat",
+     "q": "A heater stands on the floor of a cold room. Put the steps of the convection current in order.",
+     "qAf": "’n Verwarmer staan op die vloer van ’n koue kamer. Sit die stappe van die konveksiestroom in volgorde.",
+     "steps": [
+      "The heater warms the air next to it",
+      "The warm air rises to the ceiling",
+      "The air cools down near the ceiling",
+      "The cooler air sinks and moves back to the heater"
+     ],
+     "stepsAf": [
+      "Die verwarmer verhit die lug langsaan",
+      "Die warm lug styg tot by die plafon",
+      "Die lug koel naby die plafon af",
+      "Die koeler lug sak en beweeg terug na die verwarmer"
+     ],
+     "explain": "Warm air is lighter than the same volume of cold air, so it rises. The cooler air takes its place.",
+     "explainAf": "Warm lug is ligter as dieselfde volume koue lug, en daarom styg dit. Die koeler lug neem die plek in."
+    },
+    {
+     "type": "pairs",
+     "topic": "sources",
+     "q": "Find the pairs: each source of energy and a fact about it.",
+     "qAf": "Vind die pare: elke energiebron en ’n feit daaroor.",
+     "pairs": [
+      [
+       "Coal",
+       "Formed from plants in swamps"
+      ],
+      [
+       "Natural gas",
+       "Formed mostly from tiny sea creatures"
+      ],
+      [
+       "Uranium",
+       "A metal that is used as nuclear fuel"
+      ],
+      [
+       "Wood",
+       "Renewable if enough new trees are planted"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Steenkool",
+       "Het uit plante in moerasse gevorm"
+      ],
+      [
+       "Aardgas",
+       "Het meestal uit klein seelewe gevorm"
+      ],
+      [
+       "Uraan",
+       "’n Metaal wat as kernbrandstof gebruik word"
+      ],
+      [
+       "Hout",
+       "Hernubaar as genoeg nuwe bome geplant word"
+      ]
+     ],
+     "explain": "Coal, natural gas and uranium are non-renewable.",
+     "explainAf": "Steenkool, aardgas en uraan is nie-hernubaar."
+    }
+   ]
+  }
+ ]
+}

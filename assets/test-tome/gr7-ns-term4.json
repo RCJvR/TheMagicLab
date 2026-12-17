@@ -1,0 +1,377 @@
+{
+ "id": "gr7-ns-term4",
+ "rev": 1,
+ "title": "Grade 7 Natural Sciences: Term 4 Test",
+ "titleAf": "Graad 7 Natuurwetenskappe: Kwartaal 4-toets",
+ "grade": 7,
+ "subject": "Natural Sciences",
+ "subjectAf": "Natuurwetenskappe",
+ "minutes": 25,
+ "topics": {
+  "seasons": "The Sun, the Earth and the seasons",
+  "stored": "The Sun, life and fossil fuels",
+  "gravity": "The Moon and gravity",
+  "tides": "Tides and the shoreline",
+  "astronomy": "The story of astronomy"
+ },
+ "topicsAf": {
+  "seasons": "Die Son, die Aarde en die seisoene",
+  "stored": "Die Son, lewe en fossielbrandstowwe",
+  "gravity": "Die Maan en swaartekrag",
+  "tides": "Getye en die kuslyn",
+  "astronomy": "Die verhaal van sterrekunde"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "seasons",
+     "skill": "application",
+     "q": "In Cape Town it is the longest day of the year. What is it like in England, in the northern hemisphere, on the same day?",
+     "qAf": "In Kaapstad is dit die langste dag van die jaar. Hoe is dit op dieselfde dag in Engeland, in die noordelike halfrond?",
+     "options": [
+      "It is winter and the day is short",
+      "It is summer and the day is long",
+      "It is winter and the day is long",
+      "It is summer and the day is short"
+     ],
+     "optionsAf": [
+      "Dit is winter en die dag is kort",
+      "Dit is somer en die dag is lank",
+      "Dit is winter en die dag is lank",
+      "Dit is somer en die dag is kort"
+     ],
+     "answer": 0,
+     "explain": "In December the southern hemisphere leans towards the Sun, and the northern hemisphere leans away from it.",
+     "explainAf": "In Desember leun die suidelike halfrond na die Son toe, en die noordelike halfrond leun daarvan weg."
+    },
+    {
+     "type": "mcq",
+     "topic": "seasons",
+     "skill": "application",
+     "q": "What would happen if the Earth’s axis were not tilted?",
+     "qAf": "Wat sou gebeur as die Aarde se as nie ’n helling gehad het nie?",
+     "options": [
+      "We would not have summer and winter as we know them",
+      "We would not have day and night",
+      "A year would last only one day",
+      "The whole Earth would always be dark"
+     ],
+     "optionsAf": [
+      "Ons sou nie somer en winter soos ons dit ken, gehad het nie",
+      "Ons sou nie dag en nag gehad het nie",
+      "’n Jaar sou net een dag lank gewees het",
+      "Die hele Aarde sou altyd donker gewees het"
+     ],
+     "answer": 0,
+     "explain": "The tilt causes the seasons. Day and night come from the spinning of the Earth.",
+     "explainAf": "Die helling veroorsaak die seisoene. Dag en nag kom van die Aarde se rotasie."
+    },
+    {
+     "type": "mcq",
+     "topic": "seasons",
+     "q": "Why is the ground in South Africa colder in June than in December?",
+     "qAf": "Hoekom is die grond in Suid-Afrika in Junie kouer as in Desember?",
+     "options": [
+      "The Sun is lower, so its rays are spread over a wider area",
+      "The Sun gives off less heat in June",
+      "The Earth spins more slowly in June",
+      "The Moon blocks the Sun’s rays in June"
+     ],
+     "optionsAf": [
+      "Die Son is laer, en die strale is oor ’n groter oppervlakte versprei",
+      "Die Son gee in Junie minder hitte af",
+      "Die Aarde roteer in Junie stadiger",
+      "Die Maan keer die Son se strale in Junie"
+     ],
+     "answer": 0,
+     "explain": "In June our hemisphere leans away from the Sun. The rays fall at a slant, and the days are shorter too.",
+     "explainAf": "In Junie leun ons halfrond weg van die Son af. Die strale val skuins, en die dae is ook korter."
+    },
+    {
+     "type": "mcq",
+     "topic": "stored",
+     "q": "Why did the dead swamp plants that became coal not rot away?",
+     "qAf": "Hoekom het die dooie moerasplante wat steenkool geword het, nie weggerot nie?",
+     "options": [
+      "Water and mud covered them, and there was little oxygen",
+      "They were still growing under the mud",
+      "Animals ate them before they could rot",
+      "The Sun dried them out on the surface"
+     ],
+     "optionsAf": [
+      "Water en modder het hulle bedek, en daar was min suurstof",
+      "Hulle het nog onder die modder gegroei",
+      "Diere het hulle geëet voordat hulle kon verrot",
+      "Die Son het hulle op die oppervlak uitgedroog"
+     ],
+     "answer": 0,
+     "explain": "This is why most of their stored energy stayed inside them.",
+     "explainAf": "Dit is hoekom die meeste van hulle gestoorde energie binne-in gebly het."
+    },
+    {
+     "type": "mcq",
+     "topic": "gravity",
+     "skill": "application",
+     "q": "Planet X is the same size as the Earth, but it has twice the mass. How would the pull of gravity on you feel there?",
+     "qAf": "Planeet X is net so groot soos die Aarde, maar het twee keer soveel massa. Hoe sou die trekkrag van swaartekrag daar vir jou voel?",
+     "options": [
+      "Stronger than on Earth",
+      "Weaker than on Earth",
+      "The same as on Earth",
+      "There would be no pull"
+     ],
+     "optionsAf": [
+      "Sterker as op die Aarde",
+      "Swakker as op die Aarde",
+      "Dieselfde as op die Aarde",
+      "Daar sou geen trekkrag wees nie"
+     ],
+     "answer": 0,
+     "explain": "More massive objects pull more strongly. The distance to the centre is the same, so only the mass makes a difference.",
+     "explainAf": "Voorwerpe met meer massa trek sterker. Die afstand na die middelpunt is dieselfde, en daarom maak net die massa ’n verskil."
+    },
+    {
+     "type": "mcq",
+     "topic": "gravity",
+     "skill": "application",
+     "q": "There is a full moon on 5 March. On about which date will the next full moon be?",
+     "qAf": "Dit is volmaan op 5 Maart. Op omtrent watter datum sal dit weer volmaan wees?",
+     "options": [
+      "3 April",
+      "12 March",
+      "19 March",
+      "5 May"
+     ],
+     "optionsAf": [
+      "3 April",
+      "12 Maart",
+      "19 Maart",
+      "5 Mei"
+     ],
+     "answer": 0,
+     "explain": "From one full moon to the next takes about 29½ days. March has 31 days, so it is 3 or 4 April.",
+     "explainAf": "Van een volmaan tot die volgende is omtrent 29½ dae. Maart het 31 dae, en dus is dit 3 of 4 April."
+    },
+    {
+     "type": "mcq",
+     "topic": "tides",
+     "skill": "application",
+     "q": "You see a half moon in the sky. What can you expect of the tides?",
+     "qAf": "Jy sien ’n halfmaan in die lug. Wat kan jy van die getye verwag?",
+     "options": [
+      "A small difference between high tide and low tide",
+      "A very big difference between high tide and low tide",
+      "Only high tides and no low tides",
+      "No tides at all"
+     ],
+     "optionsAf": [
+      "’n Klein verskil tussen hoogwater en laagwater",
+      "’n Baie groot verskil tussen hoogwater en laagwater",
+      "Net hoogwaters en geen laagwaters nie",
+      "Glad geen getye nie"
+     ],
+     "answer": 0,
+     "explain": "At half moon the Sun and the Moon pull in different directions. This is a neap tide.",
+     "explainAf": "By halfmaan trek die Son en die Maan in verskillende rigtings. Dit is ’n dooiegety."
+    },
+    {
+     "type": "mcq",
+     "topic": "astronomy",
+     "q": "When does a new month begin in the Islamic calendar?",
+     "qAf": "Wanneer begin ’n nuwe maand in die Islamitiese kalender?",
+     "options": [
+      "When the thin new Moon is seen",
+      "When the Moon is full",
+      "When the Sun is at its highest",
+      "When Jupiter’s moons are seen"
+     ],
+     "optionsAf": [
+      "Wanneer die dun nuwe Maan gesien word",
+      "Wanneer dit volmaan is",
+      "Wanneer die Son op sy hoogste is",
+      "Wanneer Jupiter se mane gesien word"
+     ],
+     "answer": 0,
+     "explain": "People have used the patterns of the Moon for calendars since long ago.",
+     "explainAf": "Mense gebruik al van lank gelede af die Maan se patrone vir kalenders."
+    }
+   ]
+  },
+  {
+   "title": "True or false",
+   "titleAf": "Waar of onwaar",
+   "intro": "Is the sentence true or false?",
+   "introAf": "Is die sin waar of onwaar?",
+   "questions": [
+    {
+     "type": "tf",
+     "topic": "stored",
+     "q": "The wind gets its energy from the Sun.",
+     "qAf": "Die wind kry sy energie van die Son af.",
+     "answer": true,
+     "explain": "Wind, flowing water and firewood all get their energy from the Sun. Uranium does not.",
+     "explainAf": "Wind, vloeiende water en vuurmaakhout kry almal hulle energie van die Son af. Uraan doen dit nie."
+    },
+    {
+     "type": "tf",
+     "topic": "gravity",
+     "q": "At new moon, the Earth is between the Moon and the Sun.",
+     "qAf": "By nuwemaan is die Aarde tussen die Maan en die Son.",
+     "answer": false,
+     "explain": "That is at full moon. At new moon the Moon is between the Earth and the Sun.",
+     "explainAf": "Dit is by volmaan. By nuwemaan is die Maan tussen die Aarde en die Son."
+    },
+    {
+     "type": "tf",
+     "topic": "tides",
+     "q": "The sea bulges only on the side of the Earth that faces the Moon.",
+     "qAf": "Die see bult net aan die kant van die Aarde wat na die Maan wys.",
+     "answer": false,
+     "explain": "There is a second bulge on the far side. This is why there are usually two high tides in a day and a night.",
+     "explainAf": "Daar is ’n tweede bult aan die ver kant. Dit is hoekom daar gewoonlik twee hoogwaters in ’n dag en ’n nag is."
+    },
+    {
+     "type": "tf",
+     "topic": "tides",
+     "q": "Spring tides happen only once a year.",
+     "qAf": "Springgety kom net een keer per jaar voor.",
+     "answer": false,
+     "explain": "They come about every two weeks, all year long, at full moon and at new moon.",
+     "explainAf": "Dit kom omtrent elke twee weke voor, die hele jaar lank, by volmaan en by nuwemaan."
+    },
+    {
+     "type": "tf",
+     "topic": "astronomy",
+     "q": "Galilei improved the telescope, but he did not invent it.",
+     "qAf": "Galilei het die teleskoop verbeter, maar hy het dit nie uitgevind nie.",
+     "answer": true,
+     "explain": "He was one of the first people to point a telescope at the sky.",
+     "explainAf": "Hy was een van die eerste mense wat ’n teleskoop op die lug gerig het."
+    }
+   ]
+  },
+  {
+   "title": "Match, order and pairs",
+   "titleAf": "Pas, orden en paar",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "astronomy",
+     "q": "Match each African sky story or sign to what it tells us about.",
+     "qAf": "Pas elke Afrika-sterreverhaal of -teken by dit waaroor dit vertel.",
+     "pairs": [
+      [
+       "isiLimela appears before sunrise",
+       "It is time to prepare the soil"
+      ],
+      [
+       "Naka appears before sunrise",
+       "Winter is coming"
+      ],
+      [
+       "A girl throws ashes into the sky",
+       "The Milky Way"
+      ],
+      [
+       "Giraffes in the sky",
+       "The bright stars of the Southern Cross"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "isiLimela verskyn voor sonop",
+       "Dit is tyd om die grond voor te berei"
+      ],
+      [
+       "Naka verskyn voor sonop",
+       "Die winter kom"
+      ],
+      [
+       "’n Meisie gooi as in die lug",
+       "Die Melkweg"
+      ],
+      [
+       "Kameelperde in die lug",
+       "Die helder sterre van die Suiderkruis"
+      ]
+     ],
+     "explain": "People in southern Africa passed on their knowledge of the sky in stories like these.",
+     "explainAf": "Mense in Suider-Afrika het hulle kennis van die lug in sulke stories oorgedra."
+    },
+    {
+     "type": "order",
+     "topic": "stored",
+     "q": "How does old sunlight make a lamp shine? Put the steps in order.",
+     "qAf": "Hoe laat ou sonlig ’n lamp skyn? Sit die stappe in volgorde.",
+     "steps": [
+      "Swamp plants store the energy of sunlight",
+      "The dead plants are buried and become coal",
+      "The coal is burnt in a power station",
+      "Electricity makes the lamp shine"
+     ],
+     "stepsAf": [
+      "Moerasplante stoor die energie van sonlig",
+      "Die dooie plante word begrawe en word steenkool",
+      "Die steenkool word in ’n kragstasie verbrand",
+      "Elektrisiteit laat die lamp skyn"
+     ],
+     "explain": "The energy was stored for about 280 million years before it was released.",
+     "explainAf": "Die energie is omtrent 280 miljoen jaar lank gestoor voordat dit vrygestel is.",
+     "skill": "application"
+    },
+    {
+     "type": "pairs",
+     "topic": "tides",
+     "q": "Find the pairs: each animal of the rocky shore and how it survives.",
+     "qAf": "Vind die pare: elke dier van die rotsagtige kus en hoe dit oorleef.",
+     "pairs": [
+      [
+       "Mussel",
+       "Holds on with strong threads"
+      ],
+      [
+       "Barnacle",
+       "Cements itself to the rock"
+      ],
+      [
+       "Limpet",
+       "Clamps down tightly on the rock"
+      ],
+      [
+       "Sea urchin",
+       "Lives low down, because it dries out quickly"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Swartmossel",
+       "Hou met sterk drade vas"
+      ],
+      [
+       "Eendemossel",
+       "Messel homself aan die rots vas"
+      ],
+      [
+       "Klipmossel",
+       "Klem styf aan die rots vas"
+      ],
+      [
+       "See-egel",
+       "Leef laag af, want dit droog vinnig uit"
+      ]
+     ],
+     "explain": "Between the tides, animals must survive waves, hot sun and wind.",
+     "explainAf": "Tussen die getye moet diere golwe, warm son en wind oorleef."
+    }
+   ]
+  }
+ ]
+}
