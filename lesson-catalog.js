@@ -2959,6 +2959,136 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 7 — Ch 13 — Numeric and Geometric Patterns",
+      "lessons": [
+        {
+          "value": "From term to term",
+          "label": "From term to term",
+          "ref": "mm:7:1301"
+        },
+        {
+          "value": "Term and position",
+          "label": "Term and position",
+          "ref": "mm:7:1302"
+        },
+        {
+          "value": "Square and cube patterns",
+          "label": "Square and cube patterns",
+          "ref": "mm:7:1303"
+        },
+        {
+          "value": "Geometric patterns",
+          "label": "Geometric patterns",
+          "ref": "mm:7:1304"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 14 — Algebraic Expressions and Number Sentences",
+      "lessons": [
+        {
+          "value": "Variables and constants",
+          "label": "Variables and constants",
+          "ref": "mm:7:1401"
+        },
+        {
+          "value": "Writing expressions",
+          "label": "Writing expressions",
+          "ref": "mm:7:1402"
+        },
+        {
+          "value": "Substitution",
+          "label": "Substitution",
+          "ref": "mm:7:1403"
+        },
+        {
+          "value": "Writing number sentences",
+          "label": "Writing number sentences",
+          "ref": "mm:7:1404"
+        },
+        {
+          "value": "Solving number sentences",
+          "label": "Solving number sentences",
+          "ref": "mm:7:1405"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 15 — Graphs",
+      "lessons": [
+        {
+          "value": "Reading a graph",
+          "label": "Reading a graph",
+          "ref": "mm:7:1501"
+        },
+        {
+          "value": "Increasing, decreasing, constant",
+          "label": "Increasing, decreasing, constant",
+          "ref": "mm:7:1502"
+        },
+        {
+          "value": "Linear or non-linear",
+          "label": "Linear or non-linear",
+          "ref": "mm:7:1503"
+        },
+        {
+          "value": "Drawing graphs from stories",
+          "label": "Drawing graphs from stories",
+          "ref": "mm:7:1504"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 16 — Transformation Geometry",
+      "lessons": [
+        {
+          "value": "Translations",
+          "label": "Translations",
+          "ref": "mm:7:1601"
+        },
+        {
+          "value": "Reflections",
+          "label": "Reflections",
+          "ref": "mm:7:1602"
+        },
+        {
+          "value": "Rotations",
+          "label": "Rotations",
+          "ref": "mm:7:1603"
+        },
+        {
+          "value": "Lines of symmetry",
+          "label": "Lines of symmetry",
+          "ref": "mm:7:1604"
+        },
+        {
+          "value": "Enlargements and reductions",
+          "label": "Enlargements and reductions",
+          "ref": "mm:7:1605"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 17 — 3-D Objects",
+      "lessons": [
+        {
+          "value": "Polyhedra and other solids",
+          "label": "Polyhedra and other solids",
+          "ref": "mm:7:1701"
+        },
+        {
+          "value": "Faces, vertices and edges",
+          "label": "Faces, vertices and edges",
+          "ref": "mm:7:1702"
+        },
+        {
+          "value": "Nets",
+          "label": "Nets",
+          "ref": "mm:7:1703"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {

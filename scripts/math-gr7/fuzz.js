@@ -2,7 +2,7 @@
 // Each task must have one box per answer, answers that can be typed, and messages without gaps, in both languages.
 const fs = require('fs'), path = require('path'), DIR = path.join(__dirname, '..', '..', 'math-magician', 'gr7');
 const src = require('../math-gr6/sims_ch15.js').multi.toString(), rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)); let n = 0, bad = 0;
-for (let ch = 1; fs.existsSync(path.join(DIR, `ch${ch}.js`)); ch++) for (const s of ['', '.af']) {
+for (let ch = +(process.argv.find(a => /^\d+$/.test(a)) || 1); fs.existsSync(path.join(DIR, `ch${ch}.js`)); ch++) for (const s of ['', '.af']) {
   let D; new Function('MathMagician', fs.readFileSync(path.join(DIR, `ch${ch}${s}.js`), 'utf8'))({ registerChapter: (_, d) => { D = d; } });
   D.topics.forEach(t => {
     const b = t.lesson.body, i = b.indexOf(src); if (i < 0) return console.log(t.id + s, 'own sim'); const r = b.slice(i + src.length), L = new Function('const __rev = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v && v.__fn ? (0, eval)("(" + v.__fn + ")") : v])); return ' + r.slice(r.indexOf('(') + 1, r.indexOf(', document.getElementById')))(); n++; const seen = new Set();

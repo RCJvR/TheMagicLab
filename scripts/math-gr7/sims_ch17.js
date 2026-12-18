@@ -1,0 +1,9 @@
+// Grade 7 Math Magician, Chapter 17 sims (3-D objects): data makers for the shared engine `multi`. Figures: solid and net from Grade 6. d.w is in hundredths.
+const { solid, net } = require('../math-gr6/sims_ch13.js'), { inp, sel } = require('./sims_ch10.js');
+Object.assign(exports, { solid, net, inp, sel });
+/* 1701 Three solids: 1 prism, 2 pyramid, 3 not a polyhedron */
+exports.g1701 = rnd => { const A = [['cube', 'box', 'pr3', 'pr5', 'pr6'], ['py3', 'py4', 'py5', 'py6'], ['cyl', 'cone', 'sphere']], g = []; while (g.length < 3) { const v = rnd(0, 2); if (g.length < 2 || g.includes(0) || g.includes(1) || v < 2) g.push(v); } const K = []; g.forEach(v => { let k; do k = A[v][rnd(0, A[v].length - 1)]; while (K.includes(k)); K.push(k); }); return { k: K + '', K, g, w: g.map(v => (v + 1) * 100) }; };
+/* 1702 F, V and E of a drawn solid, and the edges of a prism or pyramid with a base of n sides */
+exports.g1702 = rnd => { const k = ['cube', 'box', 'pr3', 'pr5', 'pr6', 'py3', 'py4', 'py5', 'py6'][rnd(0, 8)], s = k === 'cube' || k === 'box' ? 4 : +k[2], p = k.slice(0, 2) === 'py' ? 1 : 0, n = rnd(7, 12), q = rnd(0, 1); return { k: k + n + q, K: k, s, p, n, q, w: [(p ? s + 1 : s + 2) * 100, (p ? s + 1 : 2 * s) * 100, (p ? 2 * s : 3 * s) * 100, (q ? 2 * n : 3 * n) * 100] }; };
+/* 1703 Which solid does the net make? Is a face missing? */
+exports.g1703 = rnd => { const A = ['cube', 'box', 'pr3', 'pr5', 'pr6', 'py3', 'py4', 'py5'], i = rnd(0, 7), k = A[i], s = i < 2 ? 4 : +k[2], p = k.slice(0, 2) === 'py' ? 1 : 0, m = rnd(0, 1), F = p ? s + 1 : s + 2, d = p ? 1 : k === 'box' ? 3 : 0, o = [i]; while (o.length < 4) { const v = rnd(0, 7); if (!o.includes(v)) o.push(v); } const r = rnd(0, 3), O = o.map((_, j) => o[(j + r) % 4]); return { k: i + '-' + m, i, K: k, m, F, d, O, w: [(O.indexOf(i) + 1) * 100, (F - m) * 100, m * 100] }; };

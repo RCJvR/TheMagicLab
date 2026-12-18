@@ -28,7 +28,7 @@ function chains(txt, where) {
   });
 }
 const nums = s => (clean(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1').match(/\d+/g) || []).sort().join(',');
-for (let ch = 1; fs.existsSync(path.join(DIR, `ch${ch}.js`)); ch++) {
+for (let ch = +(process.argv.find(a => /^\d+$/.test(a)) || 1); fs.existsSync(path.join(DIR, `ch${ch}.js`)); ch++) {
   const load = f => { let o; new Function('MathMagician', 'MMHelp', fs.readFileSync(path.join(DIR, f), 'utf8'))({ registerChapter: (_, d) => { o = d; } }, { add: (g, c, d) => { o = d; } }); return o; };
   const D = { en: load(`ch${ch}.js`), af: load(`ch${ch}.af.js`) }, H = load(`ch${ch}.help.js`);
   for (const l of ['en', 'af']) {
