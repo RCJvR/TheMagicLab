@@ -3089,6 +3089,126 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 7 — Ch 18 — Integers",
+      "lessons": [
+        {
+          "value": "Meet the integers",
+          "label": "Meet the integers",
+          "ref": "mm:7:1801"
+        },
+        {
+          "value": "Order and compare",
+          "label": "Order and compare",
+          "ref": "mm:7:1802"
+        },
+        {
+          "value": "Adding integers",
+          "label": "Adding integers",
+          "ref": "mm:7:1803"
+        },
+        {
+          "value": "Subtracting integers",
+          "label": "Subtracting integers",
+          "ref": "mm:7:1804"
+        },
+        {
+          "value": "Properties of integers",
+          "label": "Properties of integers",
+          "ref": "mm:7:1805"
+        },
+        {
+          "value": "Problems with integers",
+          "label": "Problems with integers",
+          "ref": "mm:7:1806"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 19 — Patterns and Algebra with Integers",
+      "lessons": [
+        {
+          "value": "Patterns that go below zero",
+          "label": "Patterns that go below zero",
+          "ref": "mm:7:1901"
+        },
+        {
+          "value": "Inputs and outputs",
+          "label": "Inputs and outputs",
+          "ref": "mm:7:1902"
+        },
+        {
+          "value": "Expressions with integers",
+          "label": "Expressions with integers",
+          "ref": "mm:7:1903"
+        },
+        {
+          "value": "Number sentences with integers",
+          "label": "Number sentences with integers",
+          "ref": "mm:7:1904"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 20 — Data Handling",
+      "lessons": [
+        {
+          "value": "Collecting data",
+          "label": "Collecting data",
+          "ref": "mm:7:2001"
+        },
+        {
+          "value": "Organising data",
+          "label": "Organising data",
+          "ref": "mm:7:2002"
+        },
+        {
+          "value": "Mean, median, mode, range",
+          "label": "Mean, median, mode, range",
+          "ref": "mm:7:2003"
+        },
+        {
+          "value": "Bar graphs",
+          "label": "Bar graphs",
+          "ref": "mm:7:2004"
+        },
+        {
+          "value": "Histograms",
+          "label": "Histograms",
+          "ref": "mm:7:2005"
+        },
+        {
+          "value": "Pie charts",
+          "label": "Pie charts",
+          "ref": "mm:7:2006"
+        },
+        {
+          "value": "Think about the data",
+          "label": "Think about the data",
+          "ref": "mm:7:2007"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Ch 21 — Probability",
+      "lessons": [
+        {
+          "value": "Possible outcomes",
+          "label": "Possible outcomes",
+          "ref": "mm:7:2101"
+        },
+        {
+          "value": "Working out a probability",
+          "label": "Working out a probability",
+          "ref": "mm:7:2102"
+        },
+        {
+          "value": "Experiments",
+          "label": "Experiments",
+          "ref": "mm:7:2103"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Ch 1 — Whole Numbers, Ratios, Rates & Finance",
       "lessons": [
         {
