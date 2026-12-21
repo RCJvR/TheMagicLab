@@ -406,6 +406,34 @@
         "en": "Planet Earth and Beyond",
         "af": "Planeet Aarde en die Ruimte"
       }
+    },
+    {
+      "id": "math-magician-gr8",
+      "file": "math-magician-gr8.json",
+      "path": "math-magician/gr8",
+      "grade": 8,
+      "subject": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      },
+      "part": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      }
+    },
+    {
+      "id": "math-magician-gr9",
+      "file": "math-magician-gr9.json",
+      "path": "math-magician/gr9",
+      "grade": 9,
+      "subject": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      },
+      "part": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      }
     }
   ]
 }
