@@ -239,8 +239,35 @@
     return !isNeutral(hsl);
   }
 
-  function declsFor(style) {
+  // The solid accent colours this rule paints behind its own text (a colour, or
+  // the stops of a gradient). They keep their colour in light mode.
+  function ownFill(style) {
+    var v = (style.getPropertyValue('background-image') || '') + ' ' + (style.getPropertyValue('background-color') || '');
+    if (/gradient/.test(v)) v = style.getPropertyValue('background-image');
+    var list = (v.match(COLOR_RE) || []).map(parse).filter(Boolean);
+    if (!list.length || list.some(function (c) { return c[3] < 0.6 || isNeutral(rgb2hsl(c[0], c[1], c[2])); })) return null;
+    return list;
+  }
+  function worstContrast(c, fills) {
+    return Math.min.apply(null, fills.map(function (f) {
+      var a = relLum(c), b = relLum(f);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    }));
+  }
+  // Dropdowns and answer boxes on a dark tint (the indigo of the older tools)
+  // become a pale tint of the same hue, like the other fields on the page.
+  function paleField(c) {
+    var hsl = rgb2hsl(c[0], c[1], c[2]);
+    if (isNeutral(hsl) || hsl[2] > 0.25 || c[3] < 0.6) return null;
+    var o = hsl2rgb(hsl[0], Math.min(hsl[1], 0.4), 0.95);
+    return [o[0], o[1], o[2], 1];
+  }
+
+  function declsFor(style, isField) {
     var out = [], accentFill = keepsAccentFill(style);
+    var fills = PALETTE === 'light' ? ownFill(style) : null;
+    var pale = fills && isField && fills.length === 1 ? paleField(fills[0]) : null;
+    if (pale) { accentFill = false; fills = null; }
     for (var i = 0; i < style.length; i++) {
       var p = style[i], v = style.getPropertyValue(p), pri = style.getPropertyPriority(p);
       // Values that use var() are still scanned: the variable itself is mapped
@@ -258,7 +285,13 @@
         var c = parse((v.match(COLOR_RE) || [''])[0] || '');
         if (c && rgb2hsl(c[0], c[1], c[2])[2] < 0.3) mode = 'keepfg';
       }
-      var nv = mapValue(v, mode);
+      var nv = pale && p === 'background-color' ? fmt(pale) : mapValue(v, mode);
+      // Text on its own accent fill: keep the original colour when that reads
+      // better than the mapped one (white on a purple button).
+      if (fills && mode === 'text' && p.indexOf('--') !== 0) {
+        var was = parse((v.match(COLOR_RE) || [''])[0] || ''), now = parse((nv.match(COLOR_RE) || [''])[0] || '');
+        if (was && now && worstContrast(was, fills) > worstContrast(now, fills)) continue;
+      }
       if (nv !== v) out.push([p, nv, pri]);
     }
     // A shorthand written with var() (background: var(--paper, #f2f5f9)) only
@@ -335,7 +368,7 @@
     if (el.closest && el.closest(KEEP_ZONE)) return;
     if (PALETTE === 'prism' && el.closest && el.closest(SIM_IDS)) return;
     var prev = mapped.get(el) || {};
-    var d = declsFor(el.style).filter(function (x) { return prev[x[0]] !== el.style.getPropertyValue(x[0]); });
+    var d = declsFor(el.style, /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName)).filter(function (x) { return prev[x[0]] !== el.style.getPropertyValue(x[0]); });
     // A bright accent fill set inline (pyramid bars, chips) keeps its colour,
     // so the text on it must be dark, whatever the stylesheet's text colour
     // was mapped to.
