@@ -1,0 +1,469 @@
+{
+ "id": "gr7-maths-term2",
+ "rev": 1,
+ "title": "Grade 7 Mathematics: Term 2 Test",
+ "titleAf": "Graad 7 Wiskunde: Kwartaal 2-toets",
+ "grade": 7,
+ "subject": "Mathematics",
+ "subjectAf": "Wiskunde",
+ "minutes": 40,
+ "topics": {
+  "m7": "Common Fractions",
+  "m8": "Percentages",
+  "m9": "Decimal Fractions",
+  "m10": "Functions and Relationships",
+  "m11": "Perimeter and Area",
+  "m12": "Surface Area and Volume"
+ },
+ "topicsAf": {
+  "m7": "Gewone Breuke",
+  "m8": "Persentasies",
+  "m9": "Desimale Breuke",
+  "m10": "Funksies en Verwantskappe",
+  "m11": "Omtrek en Oppervlakte",
+  "m12": "Buiteoppervlakte en Volume"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "m7",
+     "q": "What is 2/3 + 1/4?",
+     "qAf": "Wat is 2/3 + 1/4?",
+     "options": [
+      "11/12",
+      "3/7",
+      "3/12",
+      "1/2"
+     ],
+     "optionsAf": [
+      "11/12",
+      "3/7",
+      "3/12",
+      "1/2"
+     ],
+     "answer": 0,
+     "explain": "8/12 + 3/12 = 11/12. You need a common denominator first.",
+     "explainAf": "8/12 + 3/12 = 11/12. Jy het eers ’n gemene noemer nodig."
+    },
+    {
+     "type": "mcq",
+     "topic": "m7",
+     "q": "What is 5/6 × 3/10 in simplest form?",
+     "qAf": "Wat is 5/6 × 3/10 in eenvoudigste vorm?",
+     "options": [
+      "1/4",
+      "8/16",
+      "3/5",
+      "15/16"
+     ],
+     "optionsAf": [
+      "1/4",
+      "8/16",
+      "3/5",
+      "15/16"
+     ],
+     "answer": 0,
+     "explain": "5/6 × 3/10 = 15/60 = 1/4",
+     "explainAf": "5/6 × 3/10 = 15/60 = 1/4"
+    },
+    {
+     "type": "mcq",
+     "topic": "m7",
+     "q": "Which mixed number is equal to 23/5?",
+     "qAf": "Watter gemengde getal is gelyk aan 23/5?",
+     "options": [
+      "4 3/5",
+      "3 4/5",
+      "5 3/5",
+      "4 1/5"
+     ],
+     "optionsAf": [
+      "4 3/5",
+      "3 4/5",
+      "5 3/5",
+      "4 1/5"
+     ],
+     "answer": 0,
+     "explain": "23 ÷ 5 = 4 remainder 3, so 23/5 = 4 3/5.",
+     "explainAf": "23 ÷ 5 = 4 res 3, so 23/5 = 4 3/5."
+    },
+    {
+     "type": "mcq",
+     "topic": "m8",
+     "q": "Which is equal to 45%?",
+     "qAf": "Watter een is gelyk aan 45%?",
+     "options": [
+      "9/20",
+      "4/5",
+      "45/10",
+      "4,5"
+     ],
+     "optionsAf": [
+      "9/20",
+      "4/5",
+      "45/10",
+      "4,5"
+     ],
+     "answer": 0,
+     "explain": "45% = 45/100 = 9/20",
+     "explainAf": "45% = 45/100 = 9/20"
+    },
+    {
+     "type": "mcq",
+     "topic": "m9",
+     "q": "What is 0,06 × 0,4?",
+     "qAf": "Wat is 0,06 × 0,4?",
+     "options": [
+      "0,024",
+      "0,24",
+      "2,4",
+      "0,0024"
+     ],
+     "optionsAf": [
+      "0,024",
+      "0,24",
+      "2,4",
+      "0,0024"
+     ],
+     "answer": 0,
+     "explain": "6 × 4 = 24, and there must be three decimal places: 0,06 × 0,4 = 0,024.",
+     "explainAf": "6 × 4 = 24, en daar moet drie desimale plekke wees: 0,06 × 0,4 = 0,024."
+    },
+    {
+     "type": "mcq",
+     "topic": "m9",
+     "q": "What is the value of the 8 in 5,308?",
+     "qAf": "Wat is die waarde van die 8 in 5,308?",
+     "options": [
+      "8 thousandths",
+      "8 hundredths",
+      "8 tenths",
+      "8 units"
+     ],
+     "optionsAf": [
+      "8 duisendstes",
+      "8 honderdstes",
+      "8 tiendes",
+      "8 ene"
+     ],
+     "answer": 0,
+     "explain": "The third place after the comma shows thousandths.",
+     "explainAf": "Die derde plek ná die komma wys duisendstes."
+    },
+    {
+     "type": "mcq",
+     "topic": "m10",
+     "skill": "application",
+     "q": "In a table, x = 1, 2, 3, 4 gives y = 7, 10, 13, 16. What is the rule?",
+     "qAf": "In ’n tabel gee x = 1, 2, 3, 4 die waardes y = 7, 10, 13, 16. Wat is die reël?",
+     "options": [
+      "y = 3x + 4",
+      "y = x + 6",
+      "y = 4x + 3",
+      "y = 7x"
+     ],
+     "optionsAf": [
+      "y = 3x + 4",
+      "y = x + 6",
+      "y = 4x + 3",
+      "y = 7x"
+     ],
+     "answer": 0,
+     "explain": "y grows by 3, so start with 3x. For x = 1 you must add 4 to get 7.",
+     "explainAf": "y groei met 3, so begin met 3x. Vir x = 1 moet jy 4 bytel om 7 te kry."
+    },
+    {
+     "type": "mcq",
+     "topic": "m11",
+     "q": "How many cm² are in 3 m²?",
+     "qAf": "Hoeveel cm² is in 3 m²?",
+     "options": [
+      "30 000",
+      "300",
+      "3 000",
+      "300 000"
+     ],
+     "optionsAf": [
+      "30 000",
+      "300",
+      "3 000",
+      "300 000"
+     ],
+     "answer": 0,
+     "explain": "1 m² is 100 × 100 = 10 000 cm², and 3 × 10 000 = 30 000.",
+     "explainAf": "1 m² is 100 × 100 = 10 000 cm², en 3 × 10 000 = 30 000."
+    }
+   ]
+  },
+  {
+   "title": "Work it out",
+   "titleAf": "Bereken dit",
+   "intro": "Do your working on paper, without a calculator. Type only the number.",
+   "introAf": "Doen jou bewerkings op papier, sonder ’n sakrekenaar. Tik net die getal.",
+   "questions": [
+    {
+     "type": "num",
+     "topic": "m7",
+     "marks": 1,
+     "q": "What is 3/8 of 56?",
+     "qAf": "Wat is 3/8 van 56?",
+     "answer": 21,
+     "tol": 0,
+     "working": [
+      "One eighth: 56 ÷ 8 = 7",
+      "3 × 7 = 21"
+     ],
+     "workingAf": [
+      "Een agtste: 56 ÷ 8 = 7",
+      "3 × 7 = 21"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m8",
+     "marks": 1,
+     "q": "What is 15% of 240?",
+     "qAf": "Wat is 15% van 240?",
+     "answer": 36,
+     "tol": 0,
+     "working": [
+      "10% is 24 and 5% is 12",
+      "24 + 12 = 36"
+     ],
+     "workingAf": [
+      "10% is 24 en 5% is 12",
+      "24 + 12 = 36"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m8",
+     "marks": 2,
+     "skill": "application",
+     "q": "The price of a bag increases from R250 to R290. What is the percentage increase?",
+     "qAf": "Die prys van ’n tas styg van R250 na R290. Wat is die persentasie toename?",
+     "answer": 16,
+     "tol": 0,
+     "unit": "%",
+     "unitAf": "%",
+     "working": [
+      "Change: 290 − 250 = 40",
+      "Over the old price: 40 ÷ 250 × 100 = 16"
+     ],
+     "workingAf": [
+      "Verandering: 290 − 250 = 40",
+      "Oor die ou prys: 40 ÷ 250 × 100 = 16"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m9",
+     "marks": 1,
+     "q": "Work out 6,3 − 2,475.",
+     "qAf": "Bereken 6,3 − 2,475.",
+     "answer": 3.825,
+     "tol": 0,
+     "working": [
+      "6,300 − 2,475 = 3,825"
+     ],
+     "workingAf": [
+      "6,300 − 2,475 = 3,825"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m9",
+     "marks": 1,
+     "q": "Work out 17,4 ÷ 4.",
+     "qAf": "Bereken 17,4 ÷ 4.",
+     "answer": 4.35,
+     "tol": 0,
+     "working": [
+      "17,4 ÷ 4 = 4,35"
+     ],
+     "workingAf": [
+      "17,4 ÷ 4 = 4,35"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m10",
+     "marks": 1,
+     "skill": "application",
+     "q": "y = 4x − 3. What is the value of x when y = 45?",
+     "qAf": "y = 4x − 3. Wat is die waarde van x as y = 45?",
+     "answer": 12,
+     "tol": 0,
+     "working": [
+      "Work backwards: 45 + 3 = 48",
+      "48 ÷ 4 = 12"
+     ],
+     "workingAf": [
+      "Werk terug: 45 + 3 = 48",
+      "48 ÷ 4 = 12"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m11",
+     "marks": 2,
+     "skill": "application",
+     "q": "What is the area of this shape?",
+     "qAf": "Wat is die oppervlakte van hierdie vorm?",
+     "svg": "<svg viewBox=\"0 0 280 210\" width=\"280\" style=\"max-width:100%;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-family=\"inherit\" font-size=\"15\"><path d=\"M50 20 H130 V100 H230 V180 H50 Z\"/><text x=\"90\" y=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4 cm</text><text x=\"24\" y=\"105\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8 cm</text><text x=\"140\" y=\"200\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9 cm</text><text x=\"256\" y=\"145\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4 cm</text></svg>",
+     "answer": 52,
+     "tol": 0,
+     "unit": "cm²",
+     "unitAf": "cm²",
+     "working": [
+      "Cut it into two rectangles.",
+      "Left: 4 × 8 = 32. Right: (9 − 4) × 4 = 20",
+      "32 + 20 = 52"
+     ],
+     "workingAf": [
+      "Sny dit in twee reghoeke.",
+      "Links: 4 × 8 = 32. Regs: (9 − 4) × 4 = 20",
+      "32 + 20 = 52"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m11",
+     "marks": 1,
+     "q": "What is the area of this triangle?",
+     "qAf": "Wat is die oppervlakte van hierdie driehoek?",
+     "svg": "<svg viewBox=\"0 0 260 180\" width=\"260\" style=\"max-width:100%;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-family=\"inherit\" font-size=\"15\"><path d=\"M30 140 L230 140 L90 30 Z\"/><path d=\"M90 30 V140\" stroke-dasharray=\"5 4\"/><path d=\"M90 128 h12 v12\"/><text x=\"130\" y=\"162\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">14 cm</text><text x=\"118\" y=\"95\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9 cm</text></svg>",
+     "answer": 63,
+     "tol": 0,
+     "unit": "cm²",
+     "unitAf": "cm²",
+     "working": [
+      "1/2 × 14 × 9 = 63"
+     ],
+     "workingAf": [
+      "1/2 × 14 × 9 = 63"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m12",
+     "marks": 2,
+     "skill": "application",
+     "q": "A closed box is 6 cm long, 4 cm wide and 5 cm high. What is its surface area?",
+     "qAf": "’n Toe boks is 6 cm lank, 4 cm breed en 5 cm hoog. Wat is sy buiteoppervlakte?",
+     "answer": 148,
+     "tol": 0,
+     "unit": "cm²",
+     "unitAf": "cm²",
+     "working": [
+      "The three different faces: 6 × 4 = 24, 6 × 5 = 30 and 4 × 5 = 20",
+      "Each one comes twice: 2 × (24 + 30 + 20) = 148"
+     ],
+     "workingAf": [
+      "Die drie verskillende vlakke: 6 × 4 = 24, 6 × 5 = 30 en 4 × 5 = 20",
+      "Elkeen kom twee keer voor: 2 × (24 + 30 + 20) = 148"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m12",
+     "marks": 2,
+     "skill": "application",
+     "q": "A fish tank is 50 cm long, 30 cm wide and 40 cm high inside. How many litres of water can it hold?",
+     "qAf": "’n Vistenk is binne 50 cm lank, 30 cm breed en 40 cm hoog. Hoeveel liter water kan dit hou?",
+     "answer": 60,
+     "tol": 0,
+     "unit": "litres",
+     "unitAf": "liter",
+     "working": [
+      "Volume: 50 × 30 × 40 = 60 000 cm³",
+      "1 000 cm³ holds 1 litre: 60 000 ÷ 1 000 = 60"
+     ],
+     "workingAf": [
+      "Volume: 50 × 30 × 40 = 60 000 cm³",
+      "1 000 cm³ hou 1 liter: 60 000 ÷ 1 000 = 60"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Match and order",
+   "titleAf": "Pas en orden",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "m12",
+     "q": "Match each formula to what it works out.",
+     "qAf": "Pas elke formule by wat dit bereken.",
+     "pairs": [
+      [
+       "2 × (l + b)",
+       "Perimeter of a rectangle"
+      ],
+      [
+       "1/2 × b × h",
+       "Area of a triangle"
+      ],
+      [
+       "6 × l²",
+       "Surface area of a cube"
+      ],
+      [
+       "l × b × h",
+       "Volume of a rectangular prism"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "2 × (l + b)",
+       "Omtrek van ’n reghoek"
+      ],
+      [
+       "1/2 × b × h",
+       "Oppervlakte van ’n driehoek"
+      ],
+      [
+       "6 × l²",
+       "Buiteoppervlakte van ’n kubus"
+      ],
+      [
+       "l × b × h",
+       "Volume van ’n reghoekige prisma"
+      ]
+     ],
+     "explain": "A length uses one measurement at a time, an area multiplies two and a volume multiplies three.",
+     "explainAf": "’n Lengte gebruik een afmeting op ’n slag, ’n oppervlakte vermenigvuldig twee en ’n volume vermenigvuldig drie."
+    },
+    {
+     "type": "order",
+     "topic": "m8",
+     "q": "Put these in order from smallest to biggest.",
+     "qAf": "Sit hierdie in volgorde van kleinste na grootste.",
+     "steps": [
+      "0,08",
+      "1/5",
+      "35%",
+      "0,4"
+     ],
+     "stepsAf": [
+      "0,08",
+      "1/5",
+      "35%",
+      "0,4"
+     ],
+     "explain": "As percentages they are 8%, 20%, 35% and 40%.",
+     "explainAf": "As persentasies is hulle 8%, 20%, 35% en 40%.",
+     "skill": "application"
+    }
+   ]
+  }
+ ]
+}

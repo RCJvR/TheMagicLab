@@ -1,0 +1,473 @@
+{
+ "id": "gr7-maths-term1",
+ "rev": 1,
+ "title": "Grade 7 Mathematics: Term 1 Test",
+ "titleAf": "Graad 7 Wiskunde: Kwartaal 1-toets",
+ "grade": 7,
+ "subject": "Mathematics",
+ "subjectAf": "Wiskunde",
+ "minutes": 40,
+ "topics": {
+  "m1": "Whole Numbers",
+  "m2": "Multiples, Factors and Primes",
+  "m3": "Ratio, Rate and Financial Maths",
+  "m4": "Exponents",
+  "m5": "Angles and Constructions",
+  "m6": "2-D Shapes and Straight Lines"
+ },
+ "topicsAf": {
+  "m1": "Heelgetalle",
+  "m2": "Veelvoude, Faktore en Priemgetalle",
+  "m3": "Verhouding, Koers en Finansiële Wiskunde",
+  "m4": "Eksponente",
+  "m5": "Hoeke en Konstruksies",
+  "m6": "2D-vorms en Reguit Lyne"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "m1",
+     "q": "Which number is 268 497 rounded off to the nearest 1 000?",
+     "qAf": "Watter getal is 268 497 afgerond tot die naaste 1 000?",
+     "options": [
+      "268 000",
+      "269 000",
+      "268 500",
+      "270 000"
+     ],
+     "optionsAf": [
+      "268 000",
+      "269 000",
+      "268 500",
+      "270 000"
+     ],
+     "answer": 0,
+     "explain": "The digit to the right of the thousands is 4, so round down.",
+     "explainAf": "Die syfer regs van die duisende is 4, so rond na onder af."
+    },
+    {
+     "type": "mcq",
+     "topic": "m1",
+     "q": "Which number sentence shows the distributive property?",
+     "qAf": "Watter getallesin wys die distributiewe eienskap?",
+     "options": [
+      "6 × (20 + 3) = 6 × 20 + 6 × 3",
+      "6 × 23 = 23 × 6",
+      "(6 × 20) × 3 = 6 × (20 × 3)",
+      "6 + 23 = 23 + 6"
+     ],
+     "optionsAf": [
+      "6 × (20 + 3) = 6 × 20 + 6 × 3",
+      "6 × 23 = 23 × 6",
+      "(6 × 20) × 3 = 6 × (20 × 3)",
+      "6 + 23 = 23 + 6"
+     ],
+     "answer": 0,
+     "explain": "The 6 multiplies each part inside the brackets.",
+     "explainAf": "Die 6 vermenigvuldig elke deel binne die hakies."
+    },
+    {
+     "type": "mcq",
+     "topic": "m2",
+     "q": "Which of these numbers is a prime number?",
+     "qAf": "Watter van hierdie getalle is ’n priemgetal?",
+     "options": [
+      "47",
+      "49",
+      "51",
+      "57"
+     ],
+     "optionsAf": [
+      "47",
+      "49",
+      "51",
+      "57"
+     ],
+     "answer": 0,
+     "explain": "49 = 7 × 7, 51 = 3 × 17 and 57 = 3 × 19. Only 47 has exactly two factors.",
+     "explainAf": "49 = 7 × 7, 51 = 3 × 17 en 57 = 3 × 19. Net 47 het presies twee faktore."
+    },
+    {
+     "type": "mcq",
+     "topic": "m3",
+     "skill": "application",
+     "q": "A recipe uses 250 g of sugar for 1 kg of flour. What is the ratio of sugar to flour in simplest form?",
+     "qAf": "’n Resep gebruik 250 g suiker vir 1 kg meel. Wat is die verhouding van suiker tot meel in eenvoudigste vorm?",
+     "options": [
+      "1 : 4",
+      "4 : 1",
+      "250 : 1",
+      "1 : 25"
+     ],
+     "optionsAf": [
+      "1 : 4",
+      "4 : 1",
+      "250 : 1",
+      "1 : 25"
+     ],
+     "answer": 0,
+     "explain": "Make the units the same first: 250 g to 1 000 g. 250 : 1 000 = 1 : 4.",
+     "explainAf": "Maak eers die eenhede dieselfde: 250 g tot 1 000 g. 250 : 1 000 = 1 : 4."
+    },
+    {
+     "type": "mcq",
+     "topic": "m4",
+     "q": "What is the value of 2⁴ + √36?",
+     "qAf": "Wat is die waarde van 2⁴ + √36?",
+     "options": [
+      "22",
+      "14",
+      "26",
+      "34"
+     ],
+     "optionsAf": [
+      "22",
+      "14",
+      "26",
+      "34"
+     ],
+     "answer": 0,
+     "explain": "2⁴ = 16 and √36 = 6. 16 + 6 = 22.",
+     "explainAf": "2⁴ = 16 en √36 = 6. 16 + 6 = 22."
+    },
+    {
+     "type": "mcq",
+     "topic": "m5",
+     "q": "An angle measures 215°. What kind of angle is it?",
+     "qAf": "’n Hoek is 215° groot. Watter soort hoek is dit?",
+     "options": [
+      "Reflex",
+      "Obtuse",
+      "Straight",
+      "Acute"
+     ],
+     "optionsAf": [
+      "Inspringend",
+      "Stomp",
+      "Gestrek",
+      "Skerp"
+     ],
+     "answer": 0,
+     "explain": "It is bigger than 180° but smaller than 360°.",
+     "explainAf": "Dit is groter as 180° maar kleiner as 360°."
+    },
+    {
+     "type": "mcq",
+     "topic": "m5",
+     "skill": "application",
+     "q": "Which three sides can make a triangle?",
+     "qAf": "Watter drie sye kan ’n driehoek maak?",
+     "options": [
+      "5 cm, 6 cm and 9 cm",
+      "2 cm, 3 cm and 7 cm",
+      "4 cm, 4 cm and 9 cm",
+      "3 cm, 5 cm and 8 cm"
+     ],
+     "optionsAf": [
+      "5 cm, 6 cm en 9 cm",
+      "2 cm, 3 cm en 7 cm",
+      "4 cm, 4 cm en 9 cm",
+      "3 cm, 5 cm en 8 cm"
+     ],
+     "answer": 0,
+     "explain": "The two short sides must be longer than the longest side together. 5 + 6 = 11, and that is more than 9.",
+     "explainAf": "Die twee kort sye moet saam langer as die langste sy wees. 5 + 6 = 11, en dit is meer as 9."
+    },
+    {
+     "type": "mcq",
+     "topic": "m6",
+     "q": "A quadrilateral has four equal sides, but no right angles. What is it?",
+     "qAf": "’n Vierhoek het vier gelyke sye, maar geen regte hoeke nie. Wat is dit?",
+     "options": [
+      "A rhombus",
+      "A square",
+      "A rectangle",
+      "A kite with only two equal sides"
+     ],
+     "optionsAf": [
+      "’n Ruit",
+      "’n Vierkant",
+      "’n Reghoek",
+      "’n Vlieër met net twee gelyke sye"
+     ],
+     "answer": 0,
+     "explain": "A square also has four equal sides, but all its angles are 90°.",
+     "explainAf": "’n Vierkant het ook vier gelyke sye, maar al sy hoeke is 90°."
+    }
+   ]
+  },
+  {
+   "title": "Work it out",
+   "titleAf": "Bereken dit",
+   "intro": "Do your working on paper, without a calculator. Type only the number.",
+   "introAf": "Doen jou bewerkings op papier, sonder ’n sakrekenaar. Tik net die getal.",
+   "questions": [
+    {
+     "type": "num",
+     "topic": "m1",
+     "marks": 1,
+     "q": "Work out 304 215 − 87 648.",
+     "qAf": "Bereken 304 215 − 87 648.",
+     "answer": 216567,
+     "tol": 0,
+     "working": [
+      "304 215 − 87 648 = 216 567"
+     ],
+     "workingAf": [
+      "304 215 − 87 648 = 216 567"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m1",
+     "marks": 2,
+     "skill": "application",
+     "q": "A school orders 2 184 books. One box holds 24 books. How many boxes are needed?",
+     "qAf": "’n Skool bestel 2 184 boeke. Een boks hou 24 boeke. Hoeveel bokse is nodig?",
+     "answer": 91,
+     "tol": 0,
+     "unit": "boxes",
+     "unitAf": "bokse",
+     "working": [
+      "Divide the books by the number in one box.",
+      "2 184 ÷ 24 = 91"
+     ],
+     "workingAf": [
+      "Deel die boeke deur die getal in een boks.",
+      "2 184 ÷ 24 = 91"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m2",
+     "marks": 1,
+     "q": "What is the lowest common multiple (LCM) of 8 and 12?",
+     "qAf": "Wat is die kleinste gemene veelvoud (KGV) van 8 en 12?",
+     "answer": 24,
+     "tol": 0,
+     "working": [
+      "Multiples of 12: 12, 24 …",
+      "The first one that is also a multiple of 8 is 24"
+     ],
+     "workingAf": [
+      "Veelvoude van 12: 12, 24 …",
+      "Die eerste een wat ook ’n veelvoud van 8 is, is 24"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m2",
+     "marks": 2,
+     "skill": "application",
+     "q": "You have 48 pens and 60 pencils. You make equal gift packs and use everything. What is the greatest number of packs you can make?",
+     "qAf": "Jy het 48 penne en 60 potlode. Jy maak gelyke geskenkpakkies en gebruik alles. Wat is die grootste getal pakkies wat jy kan maak?",
+     "answer": 12,
+     "tol": 0,
+     "unit": "packs",
+     "unitAf": "pakkies",
+     "working": [
+      "Find the HCF: 48 = 2 × 2 × 2 × 2 × 3 and 60 = 2 × 2 × 3 × 5",
+      "They share 2 × 2 × 3 = 12"
+     ],
+     "workingAf": [
+      "Vind die GGF: 48 = 2 × 2 × 2 × 2 × 3 en 60 = 2 × 2 × 3 × 5",
+      "Hulle deel 2 × 2 × 3 = 12"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m3",
+     "marks": 2,
+     "skill": "application",
+     "q": "Zanele and Pieter share R560 in the ratio 5 : 3. How many rand does Zanele get?",
+     "qAf": "Zanele en Pieter deel R560 in die verhouding 5 : 3. Hoeveel rand kry Zanele?",
+     "answer": 350,
+     "tol": 0,
+     "unit": "rand",
+     "unitAf": "rand",
+     "working": [
+      "5 + 3 = 8 parts",
+      "One part: 560 ÷ 8 = 70",
+      "Zanele: 5 × 70 = 350"
+     ],
+     "workingAf": [
+      "5 + 3 = 8 dele",
+      "Een deel: 560 ÷ 8 = 70",
+      "Zanele: 5 × 70 = 350"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m3",
+     "marks": 1,
+     "q": "A bus travels 270 km in 3 hours. What is its average speed?",
+     "qAf": "’n Bus ry 270 km in 3 uur. Wat is sy gemiddelde spoed?",
+     "answer": 90,
+     "tol": 0,
+     "unit": "km/h",
+     "unitAf": "km/h",
+     "working": [
+      "speed = distance ÷ time",
+      "270 ÷ 3 = 90"
+     ],
+     "workingAf": [
+      "spoed = afstand ÷ tyd",
+      "270 ÷ 3 = 90"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m3",
+     "marks": 2,
+     "skill": "application",
+     "q": "You invest R4 000 at 6% simple interest per year. How many rand of interest do you earn in 3 years?",
+     "qAf": "Jy belê R4 000 teen 6% enkelvoudige rente per jaar. Hoeveel rand rente verdien jy in 3 jaar?",
+     "answer": 720,
+     "tol": 0,
+     "unit": "rand",
+     "unitAf": "rand",
+     "working": [
+      "One year: 6/100 × 4 000 = 240",
+      "Three years: 3 × 240 = 720"
+     ],
+     "workingAf": [
+      "Een jaar: 6/100 × 4 000 = 240",
+      "Drie jaar: 3 × 240 = 720"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m4",
+     "marks": 1,
+     "q": "Work out 5 + 2 × 3².",
+     "qAf": "Bereken 5 + 2 × 3².",
+     "answer": 23,
+     "tol": 0,
+     "working": [
+      "Powers first: 3² = 9",
+      "Then × before +: 5 + 2 × 9 = 5 + 18 = 23"
+     ],
+     "workingAf": [
+      "Magte eerste: 3² = 9",
+      "Dan × voor +: 5 + 2 × 9 = 5 + 18 = 23"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m4",
+     "marks": 1,
+     "skill": "application",
+     "q": "The volume of a cube is 125 cm³. How long is one edge?",
+     "qAf": "Die volume van ’n kubus is 125 cm³. Hoe lank is een rib?",
+     "answer": 5,
+     "tol": 0,
+     "unit": "cm",
+     "unitAf": "cm",
+     "working": [
+      "∛125 = 5"
+     ],
+     "workingAf": [
+      "∛125 = 5"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m6",
+     "marks": 1,
+     "skill": "application",
+     "q": "In the triangle, AB = AC. How big is angle C?",
+     "qAf": "In die driehoek is AB = AC. Hoe groot is hoek C?",
+     "svg": "<svg viewBox=\"0 0 240 190\" width=\"240\" style=\"max-width:100%;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-family=\"inherit\" font-size=\"15\"><path d=\"M120 25 L50 160 L190 160 Z\"/><path d=\"M78 88 l12 7 M162 88 l-12 7\"/><path d=\"M72 160 A22 22 0 0 0 60 140\"/><text x=\"120\" y=\"18\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"38\" y=\"172\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"202\" y=\"172\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"88\" y=\"150\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">65°</text></svg>",
+     "answer": 65,
+     "tol": 0,
+     "unit": "°",
+     "unitAf": "°",
+     "working": [
+      "The angles opposite the equal sides are equal, so angle C is 65"
+     ],
+     "workingAf": [
+      "Die hoeke oorkant die gelyke sye is gelyk, so hoek C is 65"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Match and order",
+   "titleAf": "Pas en orden",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "m6",
+     "q": "Match each part of a circle to its description.",
+     "qAf": "Pas elke deel van ’n sirkel by sy beskrywing.",
+     "pairs": [
+      [
+       "Radius",
+       "From the centre to the circle"
+      ],
+      [
+       "Diameter",
+       "Right across, through the centre"
+      ],
+      [
+       "Sector",
+       "Between two radii and the circle"
+      ],
+      [
+       "Segment",
+       "Between a chord and the circle"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Radius",
+       "Van die middelpunt tot by die sirkel"
+      ],
+      [
+       "Middellyn",
+       "Reg oor, deur die middelpunt"
+      ],
+      [
+       "Sektor",
+       "Tussen twee radiusse en die sirkel"
+      ],
+      [
+       "Segment",
+       "Tussen ’n koord en die sirkel"
+      ]
+     ],
+     "explain": "A sector looks like a slice of pizza. A segment is cut off by one straight line.",
+     "explainAf": "’n Sektor lyk soos ’n sny pizza. ’n Segment word deur een reguit lyn afgesny."
+    },
+    {
+     "type": "order",
+     "topic": "m5",
+     "q": "You draw an angle of 65°. Put the steps in order.",
+     "qAf": "Jy teken ’n hoek van 65°. Sit die stappe in volgorde.",
+     "steps": [
+      "Draw one arm with a ruler",
+      "Put the centre of the protractor on the vertex and the zero line on the arm",
+      "Count from 0 on the arm to 65° and make a dot",
+      "Take the protractor away and join the vertex to the dot"
+     ],
+     "stepsAf": [
+      "Teken een been met ’n liniaal",
+      "Sit die middelpunt van die gradeboog op die hoekpunt en die nullyn op die been",
+      "Tel van 0 op die been tot 65° en maak ’n kolletjie",
+      "Haal die gradeboog weg en verbind die hoekpunt met die kolletjie"
+     ],
+     "explain": "The protractor can only measure from an arm that is already there.",
+     "explainAf": "Die gradeboog kan net meet van ’n been af wat reeds daar is."
+    }
+   ]
+  }
+ ]
+}

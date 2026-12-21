@@ -1,0 +1,1622 @@
+{
+ "id": "math-magician-gr7",
+ "decks": [
+  {
+   "lesson": "ch1",
+   "title": {
+    "en": "Whole Numbers",
+    "af": "Heelgetalle"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c1-01",
+     "q": "How do you compare two whole numbers with the same number of digits?",
+     "a": "Start at the left. The first digit that is different decides.",
+     "qAf": "Hoe vergelyk jy twee heelgetalle met ewe veel syfers?",
+     "aAf": "Begin links. Die eerste syfer wat verskil, besluit."
+    },
+    {
+     "id": "g7c1-02",
+     "q": "What is the value of the 4 in 304 152 678?",
+     "a": "4 000 000 (4 millions)",
+     "qAf": "Wat is die waarde van die 4 in 304 152 678?",
+     "aAf": "4 000 000 (4 miljoene)"
+    },
+    {
+     "id": "g7c1-03",
+     "q": "Round 47 862 off to the nearest 1 000.",
+     "a": "48 000 (the next digit is 8, so round up)",
+     "qAf": "Rond 47 862 tot die naaste 1 000 af.",
+     "aAf": "48 000 (die volgende syfer is 8, so rond op)"
+    },
+    {
+     "id": "g7c1-04",
+     "q": "Round 1 237 off to the nearest 5.",
+     "a": "1 235 (it is 2 away from 1 235 and 3 away from 1 240)",
+     "qAf": "Rond 1 237 tot die naaste 5 af.",
+     "aAf": "1 235 (dit is 2 van 1 235 en 3 van 1 240 af)"
+    },
+    {
+     "id": "g7c1-05",
+     "q": "What does commutative mean?",
+     "a": "You may change the order: a + b = b + a and a × b = b × a.",
+     "qAf": "Wat beteken kommutatief?",
+     "aAf": "Jy mag die volgorde verander: a + b = b + a en a × b = b × a."
+    },
+    {
+     "id": "g7c1-06",
+     "q": "What does associative mean?",
+     "a": "You may change the grouping: (a + b) + c = a + (b + c).",
+     "qAf": "Wat beteken assosiatief?",
+     "aAf": "Jy mag die groepering verander: (a + b) + c = a + (b + c)."
+    },
+    {
+     "id": "g7c1-07",
+     "q": "Use the distributive property to work out 7 × 104.",
+     "a": "7 × 100 + 7 × 4 = 700 + 28 = 728",
+     "qAf": "Gebruik die distributiewe eienskap om 7 × 104 te bereken.",
+     "aAf": "7 × 100 + 7 × 4 = 700 + 28 = 728"
+    },
+    {
+     "id": "g7c1-08",
+     "q": "What happens when you divide by 0?",
+     "a": "You cannot divide by 0. It has no answer.",
+     "qAf": "Wat gebeur as jy deur 0 deel?",
+     "aAf": "Jy kan nie deur 0 deel nie. Dit het geen antwoord nie."
+    },
+    {
+     "id": "g7c1-09",
+     "q": "How do you check a subtraction?",
+     "a": "Add the answer to the number you subtracted. You must get the first number back.",
+     "qAf": "Hoe toets jy ’n aftreksom?",
+     "aAf": "Tel die antwoord by die getal wat jy afgetrek het. Jy moet die eerste getal terugkry."
+    },
+    {
+     "id": "g7c1-10",
+     "q": "36 fridges fit on a truck. How many trips do you need for 1 000 fridges?",
+     "a": "28 trips. 1 000 ÷ 36 = 27 remainder 28, so one extra trip is needed.",
+     "qAf": "36 yskaste pas op ’n trok. Hoeveel ritte het jy vir 1 000 yskaste nodig?",
+     "aAf": "28 ritte. 1 000 ÷ 36 = 27 res 28, so een ekstra rit is nodig."
+    }
+   ]
+  },
+  {
+   "lesson": "ch2",
+   "title": {
+    "en": "Multiples, Factors and Primes",
+    "af": "Veelvoude, Faktore en Priemgetalle"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c2-01",
+     "q": "What is a multiple of a number?",
+     "a": "What you get when you multiply it by 1, 2, 3, 4 … Multiples of 12: 12, 24, 36 …",
+     "qAf": "Wat is ’n veelvoud van ’n getal?",
+     "aAf": "Wat jy kry as jy dit met 1, 2, 3, 4 … vermenigvuldig. Veelvoude van 12: 12, 24, 36 …"
+    },
+    {
+     "id": "g7c2-02",
+     "q": "What is a factor of a number?",
+     "a": "A number that goes into it with no remainder.",
+     "qAf": "Wat is ’n faktor van ’n getal?",
+     "aAf": "’n Getal wat sonder ’n res daarin ingaan."
+    },
+    {
+     "id": "g7c2-03",
+     "q": "What is a prime number?",
+     "a": "A number with exactly two factors: 1 and itself.",
+     "qAf": "Wat is ’n priemgetal?",
+     "aAf": "’n Getal met presies twee faktore: 1 en homself."
+    },
+    {
+     "id": "g7c2-04",
+     "q": "Why is 1 not a prime number?",
+     "a": "It has only one factor. It is not composite either.",
+     "qAf": "Hoekom is 1 nie ’n priemgetal nie?",
+     "aAf": "Dit het net een faktor. Dit is ook nie saamgesteld nie."
+    },
+    {
+     "id": "g7c2-05",
+     "q": "Which even number is a prime number?",
+     "a": "Only 2",
+     "qAf": "Watter ewe getal is ’n priemgetal?",
+     "aAf": "Net 2"
+    },
+    {
+     "id": "g7c2-06",
+     "q": "Write 140 as a product of prime factors.",
+     "a": "140 = 2 × 2 × 5 × 7",
+     "qAf": "Skryf 140 as ’n produk van priemfaktore.",
+     "aAf": "140 = 2 × 2 × 5 × 7"
+    },
+    {
+     "id": "g7c2-07",
+     "q": "What does LCM mean?",
+     "a": "Lowest common multiple: the smallest number that both numbers go into.",
+     "qAf": "Wat beteken KGV?",
+     "aAf": "Kleinste gemene veelvoud: die kleinste getal waarin albei getalle ingaan."
+    },
+    {
+     "id": "g7c2-08",
+     "q": "What does HCF mean?",
+     "a": "Highest common factor: the biggest number that goes into both numbers.",
+     "qAf": "Wat beteken GGF?",
+     "aAf": "Grootste gemene faktor: die grootste getal wat in albei getalle ingaan."
+    },
+    {
+     "id": "g7c2-09",
+     "q": "Find the LCM of 12 and 18.",
+     "a": "36",
+     "qAf": "Vind die KGV van 12 en 18.",
+     "aAf": "36"
+    },
+    {
+     "id": "g7c2-10",
+     "q": "60 = 2 × 2 × 3 × 5 and 84 = 2 × 2 × 3 × 7. What is the HCF?",
+     "a": "Multiply the prime factors they share: 2 × 2 × 3 = 12.",
+     "qAf": "60 = 2 × 2 × 3 × 5 en 84 = 2 × 2 × 3 × 7. Wat is die GGF?",
+     "aAf": "Vermenigvuldig die priemfaktore wat hulle deel: 2 × 2 × 3 = 12."
+    }
+   ]
+  },
+  {
+   "lesson": "ch3",
+   "title": {
+    "en": "Ratio, Rate and Financial Maths",
+    "af": "Verhouding, Koers en Finansiële Wiskunde"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c3-01",
+     "q": "What is the difference between a ratio and a rate?",
+     "a": "A ratio compares amounts of the same kind and has no units. A rate compares different kinds, such as km per hour.",
+     "qAf": "Wat is die verskil tussen ’n verhouding en ’n koers?",
+     "aAf": "’n Verhouding vergelyk hoeveelhede van dieselfde soort en het geen eenhede nie. ’n Koers vergelyk verskillende soorte, soos km per uur."
+    },
+    {
+     "id": "g7c3-02",
+     "q": "Simplify the ratio 18 : 24.",
+     "a": "18 : 24 = 3 : 4 (divide both by 6)",
+     "qAf": "Vereenvoudig die verhouding 18 : 24.",
+     "aAf": "18 : 24 = 3 : 4 (deel albei deur 6)"
+    },
+    {
+     "id": "g7c3-03",
+     "q": "How do you share an amount in a ratio?",
+     "a": "Add the parts, find one part, then multiply.",
+     "qAf": "Hoe deel jy ’n bedrag in ’n verhouding?",
+     "aAf": "Tel die dele op, vind een deel, en vermenigvuldig dan."
+    },
+    {
+     "id": "g7c3-04",
+     "q": "Share R450 in the ratio 3 : 2.",
+     "a": "One part is 450 ÷ 5 = 90. So R270 and R180.",
+     "qAf": "Deel R450 in die verhouding 3 : 2.",
+     "aAf": "Een deel is 450 ÷ 5 = 90. So R270 en R180."
+    },
+    {
+     "id": "g7c3-05",
+     "q": "What is the formula for speed?",
+     "a": "speed = distance ÷ time",
+     "qAf": "Wat is die formule vir spoed?",
+     "aAf": "spoed = afstand ÷ tyd"
+    },
+    {
+     "id": "g7c3-06",
+     "q": "How far do you drive in 3 hours at 80 km/h?",
+     "a": "80 × 3 = 240, so 240 km",
+     "qAf": "Hoe ver ry jy in 3 uur teen 80 km/h?",
+     "aAf": "80 × 3 = 240, so 240 km"
+    },
+    {
+     "id": "g7c3-07",
+     "q": "What is profit?",
+     "a": "selling price − cost price",
+     "qAf": "Wat is wins?",
+     "aAf": "verkoopprys − kosprys"
+    },
+    {
+     "id": "g7c3-08",
+     "q": "What is a loss?",
+     "a": "cost price − selling price. You sold for less than you paid.",
+     "qAf": "Wat is ’n verlies?",
+     "aAf": "kosprys − verkoopprys. Jy het vir minder verkoop as wat jy betaal het."
+    },
+    {
+     "id": "g7c3-09",
+     "q": "What is a budget?",
+     "a": "A plan for your income (money in) and your expenses (money out).",
+     "qAf": "Wat is ’n begroting?",
+     "aAf": "’n Plan vir jou inkomste (geld in) en jou uitgawes (geld uit)."
+    },
+    {
+     "id": "g7c3-10",
+     "q": "What is simple interest?",
+     "a": "Interest that is the same every year, because it is always worked out on the starting amount.",
+     "qAf": "Wat is enkelvoudige rente?",
+     "aAf": "Rente wat elke jaar dieselfde is, want dit word altyd op die beginbedrag bereken."
+    },
+    {
+     "id": "g7c3-11",
+     "q": "You save R2 000 at 5% simple interest per year. How much interest do you get in 3 years?",
+     "a": "One year: R100. Three years: 3 × 100 = 300, so R300.",
+     "qAf": "Jy spaar R2 000 teen 5% enkelvoudige rente per jaar. Hoeveel rente kry jy in 3 jaar?",
+     "aAf": "Een jaar: R100. Drie jaar: 3 × 100 = 300, so R300."
+    }
+   ]
+  },
+  {
+   "lesson": "ch4",
+   "title": {
+    "en": "Exponents",
+    "af": "Eksponente"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c4-01",
+     "q": "In 2⁵, what do we call the 2 and the 5?",
+     "a": "2 is the base and 5 is the exponent (or index).",
+     "qAf": "Wat noem ons die 2 en die 5 in 2⁵?",
+     "aAf": "2 is die grondtal en 5 is die eksponent (of indeks)."
+    },
+    {
+     "id": "g7c4-02",
+     "q": "What does 2⁵ mean?",
+     "a": "2 × 2 × 2 × 2 × 2 = 32. It is not 2 × 5.",
+     "qAf": "Wat beteken 2⁵?",
+     "aAf": "2 × 2 × 2 × 2 × 2 = 32. Dit is nie 2 × 5 nie."
+    },
+    {
+     "id": "g7c4-03",
+     "q": "Say the square numbers up to 12².",
+     "a": "1; 4; 9; 16; 25; 36; 49; 64; 81; 100; 121; 144",
+     "qAf": "Sê die kwadraatgetalle tot 12².",
+     "aAf": "1; 4; 9; 16; 25; 36; 49; 64; 81; 100; 121; 144"
+    },
+    {
+     "id": "g7c4-04",
+     "q": "Say the cube numbers up to 6³.",
+     "a": "1; 8; 27; 64; 125; 216",
+     "qAf": "Sê die derdemagte tot 6³.",
+     "aAf": "1; 8; 27; 64; 125; 216"
+    },
+    {
+     "id": "g7c4-05",
+     "q": "What is √81?",
+     "a": "9, because 9 × 9 = 81",
+     "qAf": "Wat is √81?",
+     "aAf": "9, want 9 × 9 = 81"
+    },
+    {
+     "id": "g7c4-06",
+     "q": "What is ∛64?",
+     "a": "4, because 4 × 4 × 4 = 64",
+     "qAf": "Wat is ∛64?",
+     "aAf": "4, want 4 × 4 × 4 = 64"
+    },
+    {
+     "id": "g7c4-07",
+     "q": "In which order do you calculate?",
+     "a": "Brackets, then powers and roots, then × and ÷, then + and − (left to right).",
+     "qAf": "In watter volgorde bereken jy?",
+     "aAf": "Hakies, dan magte en wortels, dan × en ÷, dan + en − (links na regs)."
+    },
+    {
+     "id": "g7c4-08",
+     "q": "Calculate 2 + 3 × 4².",
+     "a": "2 + 3 × 16 = 2 + 48 = 50",
+     "qAf": "Bereken 2 + 3 × 4².",
+     "aAf": "2 + 3 × 16 = 2 + 48 = 50"
+    },
+    {
+     "id": "g7c4-09",
+     "q": "Is √(16 + 9) the same as √16 + √9?",
+     "a": "No. √25 = 5, but 4 + 3 = 7. The root sign works like a bracket.",
+     "qAf": "Is √(16 + 9) dieselfde as √16 + √9?",
+     "aAf": "Nee. √25 = 5, maar 4 + 3 = 7. Die wortelteken werk soos ’n hakie."
+    },
+    {
+     "id": "g7c4-10",
+     "q": "What does the exponent of 10 tell you?",
+     "a": "How many zeros there are: 10⁴ = 10 000.",
+     "qAf": "Wat sê die eksponent van 10 vir jou?",
+     "aAf": "Hoeveel nulle daar is: 10⁴ = 10 000."
+    }
+   ]
+  },
+  {
+   "lesson": "ch5",
+   "title": {
+    "en": "Angles and Constructions",
+    "af": "Hoeke en Konstruksies"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c5-01",
+     "q": "What is an acute angle?",
+     "a": "An angle smaller than 90°.",
+     "qAf": "Wat is ’n skerphoek?",
+     "aAf": "’n Hoek kleiner as 90°."
+    },
+    {
+     "id": "g7c5-02",
+     "q": "What is an obtuse angle?",
+     "a": "An angle between 90° and 180°.",
+     "qAf": "Wat is ’n stomphoek?",
+     "aAf": "’n Hoek tussen 90° en 180°."
+    },
+    {
+     "id": "g7c5-03",
+     "q": "What is a reflex angle?",
+     "a": "An angle between 180° and 360°.",
+     "qAf": "Wat is ’n inspringende hoek?",
+     "aAf": "’n Hoek tussen 180° en 360°."
+    },
+    {
+     "id": "g7c5-04",
+     "q": "How many degrees are a straight angle and a revolution?",
+     "a": "180° and 360°",
+     "qAf": "Hoeveel grade is ’n gestrekte hoek en ’n omwenteling?",
+     "aAf": "180° en 360°"
+    },
+    {
+     "id": "g7c5-05",
+     "q": "A protractor has two rows of numbers. Which one do you use?",
+     "a": "The row that starts at 0 on the arm of your angle.",
+     "qAf": "’n Gradeboog het twee rye getalle. Watter een gebruik jy?",
+     "aAf": "Die ry wat by 0 op die been van jou hoek begin."
+    },
+    {
+     "id": "g7c5-06",
+     "q": "A circle has a diameter of 9 cm. How far do you open the compass?",
+     "a": "The radius: 9 ÷ 2 = 4,5, so 4,5 cm.",
+     "qAf": "’n Sirkel het ’n middellyn van 9 cm. Hoe ver maak jy die passer oop?",
+     "aAf": "Die radius: 9 ÷ 2 = 4,5, so 4,5 cm."
+    },
+    {
+     "id": "g7c5-07",
+     "q": "What are parallel lines?",
+     "a": "Lines that are always the same distance apart. They never meet.",
+     "qAf": "Wat is ewewydige lyne?",
+     "aAf": "Lyne wat altyd ewe ver van mekaar is. Hulle ontmoet nooit."
+    },
+    {
+     "id": "g7c5-08",
+     "q": "What are perpendicular lines?",
+     "a": "Lines that meet at 90°.",
+     "qAf": "Wat is loodregte lyne?",
+     "aAf": "Lyne wat teen 90° ontmoet."
+    },
+    {
+     "id": "g7c5-09",
+     "q": "Which tools do you need to construct a triangle from three sides?",
+     "a": "A ruler and a compass. The two arcs cross at the third corner.",
+     "qAf": "Watter gereedskap het jy nodig om ’n driehoek uit drie sye te konstrueer?",
+     "aAf": "’n Liniaal en ’n passer. Die twee boë kruis by die derde hoekpunt."
+    },
+    {
+     "id": "g7c5-10",
+     "q": "Can sides of 8 cm, 3 cm and 4 cm make a triangle?",
+     "a": "No. 3 + 4 = 7, and that is less than 8. The two short sides must be longer than the longest side together.",
+     "qAf": "Kan sye van 8 cm, 3 cm en 4 cm ’n driehoek maak?",
+     "aAf": "Nee. 3 + 4 = 7, en dit is minder as 8. Die twee kort sye moet saam langer as die langste sy wees."
+    }
+   ]
+  },
+  {
+   "lesson": "ch6",
+   "title": {
+    "en": "2-D Shapes and Straight Lines",
+    "af": "2D-vorms en Reguit Lyne"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c6-01",
+     "q": "What is the difference between a line, a ray and a line segment?",
+     "a": "A line has no ends. A ray has a beginning but no end. A segment has two ends.",
+     "qAf": "Wat is die verskil tussen ’n lyn, ’n straal en ’n lynstuk?",
+     "aAf": "’n Lyn het geen eindes nie. ’n Straal het ’n begin maar geen einde nie. ’n Lynstuk het twee eindpunte."
+    },
+    {
+     "id": "g7c6-02",
+     "q": "What do the signs ∥ and ⊥ mean?",
+     "a": "∥ is parallel to; ⊥ is perpendicular to",
+     "qAf": "Wat beteken die tekens ∥ en ⊥?",
+     "aAf": "∥ is ewewydig aan; ⊥ is loodreg op"
+    },
+    {
+     "id": "g7c6-03",
+     "q": "What is an isosceles triangle?",
+     "a": "A triangle with at least two equal sides. The angles opposite them are equal.",
+     "qAf": "Wat is ’n gelykbenige driehoek?",
+     "aAf": "’n Driehoek met ten minste twee gelyke sye. Die hoeke oorkant hulle is gelyk."
+    },
+    {
+     "id": "g7c6-04",
+     "q": "What is an equilateral triangle?",
+     "a": "A triangle with three equal sides and three equal angles.",
+     "qAf": "Wat is ’n gelyksydige driehoek?",
+     "aAf": "’n Driehoek met drie gelyke sye en drie gelyke hoeke."
+    },
+    {
+     "id": "g7c6-05",
+     "q": "What is a rhombus?",
+     "a": "A parallelogram with four equal sides.",
+     "qAf": "Wat is ’n ruit?",
+     "aAf": "’n Parallelogram met vier gelyke sye."
+    },
+    {
+     "id": "g7c6-06",
+     "q": "What is a trapezium?",
+     "a": "A quadrilateral with only one pair of parallel sides.",
+     "qAf": "Wat is ’n trapesium?",
+     "aAf": "’n Vierhoek met net een paar ewewydige sye."
+    },
+    {
+     "id": "g7c6-07",
+     "q": "What is a kite?",
+     "a": "A quadrilateral with two pairs of equal sides that lie next to each other.",
+     "qAf": "Wat is ’n vlieër?",
+     "aAf": "’n Vierhoek met twee pare gelyke sye wat langs mekaar lê."
+    },
+    {
+     "id": "g7c6-08",
+     "q": "What is a chord of a circle?",
+     "a": "A line segment that joins two points on the circle. The diameter is the longest chord.",
+     "qAf": "Wat is ’n koord van ’n sirkel?",
+     "aAf": "’n Lynstuk wat twee punte op die sirkel verbind. Die middellyn is die langste koord."
+    },
+    {
+     "id": "g7c6-09",
+     "q": "What is the difference between a sector and a segment of a circle?",
+     "a": "A sector lies between two radii. A segment lies between a chord and the circle.",
+     "qAf": "Wat is die verskil tussen ’n sektor en ’n segment van ’n sirkel?",
+     "aAf": "’n Sektor lê tussen twee radiusse. ’n Segment lê tussen ’n koord en die sirkel."
+    },
+    {
+     "id": "g7c6-10",
+     "q": "What is the difference between congruent and similar?",
+     "a": "Congruent: same shape and same size. Similar: same shape, but another size.",
+     "qAf": "Wat is die verskil tussen kongruent en gelykvormig?",
+     "aAf": "Kongruent: dieselfde vorm en grootte. Gelykvormig: dieselfde vorm, maar ’n ander grootte."
+    }
+   ]
+  },
+  {
+   "lesson": "ch7",
+   "title": {
+    "en": "Common Fractions",
+    "af": "Gewone Breuke"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c7-01",
+     "q": "How do you make an equivalent fraction?",
+     "a": "Multiply or divide the numerator and the denominator by the same number: 3/4 = 6/8.",
+     "qAf": "Hoe maak jy ’n ekwivalente breuk?",
+     "aAf": "Vermenigvuldig of deel die teller en die noemer met dieselfde getal: 3/4 = 6/8."
+    },
+    {
+     "id": "g7c7-02",
+     "q": "Write 36/48 in simplest form.",
+     "a": "36/48 = 3/4 (divide both by 12)",
+     "qAf": "Skryf 36/48 in eenvoudigste vorm.",
+     "aAf": "36/48 = 3/4 (deel albei deur 12)"
+    },
+    {
+     "id": "g7c7-03",
+     "q": "Write 2 3/4 as an improper fraction.",
+     "a": "11/4 (2 × 4 = 8, and 8 + 3 = 11)",
+     "qAf": "Skryf 2 3/4 as ’n onegte breuk.",
+     "aAf": "11/4 (2 × 4 = 8, en 8 + 3 = 11)"
+    },
+    {
+     "id": "g7c7-04",
+     "q": "What do you need before you can add fractions?",
+     "a": "A common denominator. Then add only the numerators.",
+     "qAf": "Wat het jy nodig voordat jy breuke kan optel?",
+     "aAf": "’n Gemene noemer. Tel dan net die tellers op."
+    },
+    {
+     "id": "g7c7-05",
+     "q": "1/3 + 1/4",
+     "a": "4/12 + 3/12 = 7/12",
+     "qAf": "1/3 + 1/4",
+     "aAf": "4/12 + 3/12 = 7/12"
+    },
+    {
+     "id": "g7c7-06",
+     "q": "2 3/4 + 1 1/2",
+     "a": "2 3/4 + 1 2/4 = 4 1/4",
+     "qAf": "2 3/4 + 1 1/2",
+     "aAf": "2 3/4 + 1 2/4 = 4 1/4"
+    },
+    {
+     "id": "g7c7-07",
+     "q": "How do you multiply two fractions?",
+     "a": "Numerator × numerator and denominator × denominator. Then simplify.",
+     "qAf": "Hoe vermenigvuldig jy twee breuke?",
+     "aAf": "Teller × teller en noemer × noemer. Vereenvoudig dan."
+    },
+    {
+     "id": "g7c7-08",
+     "q": "3/4 × 2/5",
+     "a": "3/4 × 2/5 = 6/20 = 3/10",
+     "qAf": "3/4 × 2/5",
+     "aAf": "3/4 × 2/5 = 6/20 = 3/10"
+    },
+    {
+     "id": "g7c7-09",
+     "q": "What is 4/5 of 20?",
+     "a": "20 ÷ 5 = 4 and 4 × 4 = 16",
+     "qAf": "Wat is 4/5 van 20?",
+     "aAf": "20 ÷ 5 = 4 en 4 × 4 = 16"
+    },
+    {
+     "id": "g7c7-10",
+     "q": "How do you multiply mixed numbers?",
+     "a": "First change them to improper fractions. 2 1/2 × 1 3/4 = 5/2 × 7/4 = 35/8 = 4 3/8",
+     "qAf": "Hoe vermenigvuldig jy gemengde getalle?",
+     "aAf": "Verander hulle eers na onegte breuke. 2 1/2 × 1 3/4 = 5/2 × 7/4 = 35/8 = 4 3/8"
+    }
+   ]
+  },
+  {
+   "lesson": "ch8",
+   "title": {
+    "en": "Percentages",
+    "af": "Persentasies"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c8-01",
+     "q": "What does per cent mean?",
+     "a": "Out of 100",
+     "qAf": "Wat beteken persent?",
+     "aAf": "Uit 100"
+    },
+    {
+     "id": "g7c8-02",
+     "q": "Write 35% as a decimal and as a fraction in simplest form.",
+     "a": "35% = 0,35 = 7/20",
+     "qAf": "Skryf 35% as ’n desimaal en as ’n breuk in eenvoudigste vorm.",
+     "aAf": "35% = 0,35 = 7/20"
+    },
+    {
+     "id": "g7c8-03",
+     "q": "Write as percentages: 1/2, 1/4, 1/5 and 1/10.",
+     "a": "50%, 25%, 20% and 10%",
+     "qAf": "Skryf as persentasies: 1/2, 1/4, 1/5 en 1/10.",
+     "aAf": "50%, 25%, 20% en 10%"
+    },
+    {
+     "id": "g7c8-04",
+     "q": "How do you find 10% and 1% of an amount?",
+     "a": "10%: divide by 10. 1%: divide by 100.",
+     "qAf": "Hoe vind jy 10% en 1% van ’n bedrag?",
+     "aAf": "10%: deel deur 10. 1%: deel deur 100."
+    },
+    {
+     "id": "g7c8-05",
+     "q": "What is 15% of R80?",
+     "a": "10% is R8 and 5% is R4. 8 + 4 = 12, so R12.",
+     "qAf": "Wat is 15% van R80?",
+     "aAf": "10% is R8 en 5% is R4. 8 + 4 = 12, so R12."
+    },
+    {
+     "id": "g7c8-06",
+     "q": "How do you write one amount as a percentage of another?",
+     "a": "part ÷ whole × 100, with both in the same units",
+     "qAf": "Hoe skryf jy een hoeveelheid as ’n persentasie van ’n ander?",
+     "aAf": "deel ÷ geheel × 100, met albei in dieselfde eenhede"
+    },
+    {
+     "id": "g7c8-07",
+     "q": "You get 34 out of 40. What percentage is that?",
+     "a": "34 ÷ 40 × 100 = 85, so 85%",
+     "qAf": "Jy kry 34 uit 40. Watter persentasie is dit?",
+     "aAf": "34 ÷ 40 × 100 = 85, so 85%"
+    },
+    {
+     "id": "g7c8-08",
+     "q": "How do you find a percentage increase or decrease?",
+     "a": "change ÷ old amount × 100",
+     "qAf": "Hoe vind jy ’n persentasie toename of afname?",
+     "aAf": "verandering ÷ ou hoeveelheid × 100"
+    },
+    {
+     "id": "g7c8-09",
+     "q": "A price goes from R60 to R84. What is the percentage increase?",
+     "a": "84 − 60 = 24, and 24 ÷ 60 × 100 = 40, so 40%",
+     "qAf": "’n Prys gaan van R60 na R84. Wat is die persentasie toename?",
+     "aAf": "84 − 60 = 24, en 24 ÷ 60 × 100 = 40, so 40%"
+    }
+   ]
+  },
+  {
+   "lesson": "ch9",
+   "title": {
+    "en": "Decimal Fractions",
+    "af": "Desimale Breuke"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c9-01",
+     "q": "What are the first three places after the comma?",
+     "a": "Tenths, hundredths and thousandths",
+     "qAf": "Wat is die eerste drie plekke ná die komma?",
+     "aAf": "Tiendes, honderdstes en duisendstes"
+    },
+    {
+     "id": "g7c9-02",
+     "q": "What is the value of the 7 in 36,207?",
+     "a": "7 thousandths: 0,007",
+     "qAf": "Wat is die waarde van die 7 in 36,207?",
+     "aAf": "7 duisendstes: 0,007"
+    },
+    {
+     "id": "g7c9-03",
+     "q": "Which is bigger: 0,4 or 0,389?",
+     "a": "0,4. Write 0,400 and 0,389, then compare.",
+     "qAf": "Watter een is groter: 0,4 of 0,389?",
+     "aAf": "0,4. Skryf 0,400 en 0,389, en vergelyk dan."
+    },
+    {
+     "id": "g7c9-04",
+     "q": "Round 4,273 off to 2 decimal places.",
+     "a": "4,27 (the next digit is 3)",
+     "qAf": "Rond 4,273 tot 2 desimale plekke af.",
+     "aAf": "4,27 (die volgende syfer is 3)"
+    },
+    {
+     "id": "g7c9-05",
+     "q": "What is most important when you add or subtract decimals in columns?",
+     "a": "Comma under comma. Fill empty places with zeros.",
+     "qAf": "Wat is die belangrikste as jy desimale in kolomme optel of aftrek?",
+     "aAf": "Komma onder komma. Vul leë plekke met nulle."
+    },
+    {
+     "id": "g7c9-06",
+     "q": "1,2 − 0,385",
+     "a": "1,200 − 0,385 = 0,815",
+     "qAf": "1,2 − 0,385",
+     "aAf": "1,200 − 0,385 = 0,815"
+    },
+    {
+     "id": "g7c9-07",
+     "q": "How many decimal places does 0,15 × 0,3 have?",
+     "a": "Three (two plus one): 0,15 × 0,3 = 0,045",
+     "qAf": "Hoeveel desimale plekke het 0,15 × 0,3?",
+     "aAf": "Drie (twee plus een): 0,15 × 0,3 = 0,045"
+    },
+    {
+     "id": "g7c9-08",
+     "q": "3,025 × 100",
+     "a": "3,025 × 100 = 302,5 (every digit moves two places bigger)",
+     "qAf": "3,025 × 100",
+     "aAf": "3,025 × 100 = 302,5 (elke syfer skuif twee plekke groter)"
+    },
+    {
+     "id": "g7c9-09",
+     "q": "42,5 ÷ 100",
+     "a": "42,5 ÷ 100 = 0,425",
+     "qAf": "42,5 ÷ 100",
+     "aAf": "42,5 ÷ 100 = 0,425"
+    },
+    {
+     "id": "g7c9-10",
+     "q": "7,5 ÷ 6",
+     "a": "7,5 ÷ 6 = 1,25. Check: 1,25 × 6 = 7,5",
+     "qAf": "7,5 ÷ 6",
+     "aAf": "7,5 ÷ 6 = 1,25. Toets: 1,25 × 6 = 7,5"
+    }
+   ]
+  },
+  {
+   "lesson": "ch10",
+   "title": {
+    "en": "Functions and Relationships",
+    "af": "Funksies en Verwantskappe"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c10-01",
+     "q": "What are the input and the output of a flow diagram?",
+     "a": "The input goes in on the left. The rule changes it into the output on the right.",
+     "qAf": "Wat is die inset en die uitset van ’n vloeidiagram?",
+     "aAf": "Die inset gaan links in. Die reël verander dit in die uitset regs."
+    },
+    {
+     "id": "g7c10-02",
+     "q": "How do you find the input if you know the output?",
+     "a": "Work backwards: use the inverse operations in the opposite order.",
+     "qAf": "Hoe vind jy die inset as jy die uitset ken?",
+     "aAf": "Werk terug: gebruik die omgekeerde bewerkings in die teenoorgestelde volgorde."
+    },
+    {
+     "id": "g7c10-03",
+     "q": "y = 3x − 1. What is y if x = 5?",
+     "a": "3 × 5 − 1 = 14",
+     "qAf": "y = 3x − 1. Wat is y as x = 5?",
+     "aAf": "3 × 5 − 1 = 14"
+    },
+    {
+     "id": "g7c10-04",
+     "q": "y = 3x − 1. What is x if y = 59?",
+     "a": "59 + 1 = 60 and 60 ÷ 3 = 20, so x is 20.",
+     "qAf": "y = 3x − 1. Wat is x as y = 59?",
+     "aAf": "59 + 1 = 60 en 60 ÷ 3 = 20, so x is 20."
+    },
+    {
+     "id": "g7c10-05",
+     "q": "When x grows by 1, y grows by 2. How does the rule start?",
+     "a": "With 2 × x, so y = 2x + something",
+     "qAf": "As x met 1 groei, groei y met 2. Hoe begin die reël?",
+     "aAf": "Met 2 × x, so y = 2x + iets"
+    },
+    {
+     "id": "g7c10-06",
+     "q": "Find the rule: x = 1, 2, 3 gives y = 4, 6, 8.",
+     "a": "y = 2x + 2",
+     "qAf": "Vind die reël: x = 1, 2, 3 gee y = 4, 6, 8.",
+     "aAf": "y = 2x + 2"
+    },
+    {
+     "id": "g7c10-07",
+     "q": "In which ways can you show one rule?",
+     "a": "Words, a flow diagram, a table, a formula or a number sentence",
+     "qAf": "Op watter maniere kan jy een reël wys?",
+     "aAf": "Woorde, ’n vloeidiagram, ’n tabel, ’n formule of ’n getallesin"
+    },
+    {
+     "id": "g7c10-08",
+     "q": "Write as a formula: “add 5, then multiply by 2”.",
+     "a": "y = 2 × (x + 5). The brackets are needed.",
+     "qAf": "Skryf as ’n formule: “tel 5 by, vermenigvuldig dan met 2”.",
+     "aAf": "y = 2 × (x + 5). Die hakies is nodig."
+    }
+   ]
+  },
+  {
+   "lesson": "ch11",
+   "title": {
+    "en": "Perimeter and Area",
+    "af": "Omtrek en Oppervlakte"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c11-01",
+     "q": "What is the difference between perimeter and area?",
+     "a": "Perimeter is the distance around a shape (cm). Area is the surface inside it (cm²).",
+     "qAf": "Wat is die verskil tussen omtrek en oppervlakte?",
+     "aAf": "Omtrek is die afstand rondom ’n vorm (cm). Oppervlakte is die vlak binne-in (cm²)."
+    },
+    {
+     "id": "g7c11-02",
+     "q": "What is the formula for the perimeter of a rectangle?",
+     "a": "P = 2 × (l + b)",
+     "qAf": "Wat is die formule vir die omtrek van ’n reghoek?",
+     "aAf": "P = 2 × (l + b)"
+    },
+    {
+     "id": "g7c11-03",
+     "q": "What is the formula for the area of a rectangle?",
+     "a": "A = l × b",
+     "qAf": "Wat is die formule vir die oppervlakte van ’n reghoek?",
+     "aAf": "A = l × b"
+    },
+    {
+     "id": "g7c11-04",
+     "q": "What is the formula for the area of a triangle?",
+     "a": "A = 1/2 × b × h, where h is the perpendicular height",
+     "qAf": "Wat is die formule vir die oppervlakte van ’n driehoek?",
+     "aAf": "A = 1/2 × b × h, waar h die loodregte hoogte is"
+    },
+    {
+     "id": "g7c11-05",
+     "q": "A triangle has a base of 12 cm and a height of 9 cm. What is its area?",
+     "a": "1/2 × 12 × 9 = 54, so 54 cm²",
+     "qAf": "’n Driehoek het ’n basis van 12 cm en ’n hoogte van 9 cm. Wat is sy oppervlakte?",
+     "aAf": "1/2 × 12 × 9 = 54, so 54 cm²"
+    },
+    {
+     "id": "g7c11-06",
+     "q": "How do you find the area of a composite shape?",
+     "a": "Cut it into rectangles and triangles and add them, or take a part away.",
+     "qAf": "Hoe vind jy die oppervlakte van ’n saamgestelde vorm?",
+     "aAf": "Sny dit in reghoeke en driehoeke en tel hulle op, of trek ’n deel af."
+    },
+    {
+     "id": "g7c11-07",
+     "q": "The perimeter of a square is 32 cm. How long is one side?",
+     "a": "32 ÷ 4 = 8, so 8 cm",
+     "qAf": "Die omtrek van ’n vierkant is 32 cm. Hoe lank is een sy?",
+     "aAf": "32 ÷ 4 = 8, so 8 cm"
+    },
+    {
+     "id": "g7c11-08",
+     "q": "How many mm² are in 1 cm²?",
+     "a": "10 × 10 = 100",
+     "qAf": "Hoeveel mm² is in 1 cm²?",
+     "aAf": "10 × 10 = 100"
+    },
+    {
+     "id": "g7c11-09",
+     "q": "How many cm² are in 1 m²?",
+     "a": "100 × 100 = 10 000",
+     "qAf": "Hoeveel cm² is in 1 m²?",
+     "aAf": "100 × 100 = 10 000"
+    }
+   ]
+  },
+  {
+   "lesson": "ch12",
+   "title": {
+    "en": "Surface Area and Volume",
+    "af": "Buiteoppervlakte en Volume"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c12-01",
+     "q": "What is the surface area of an object?",
+     "a": "The area of all its faces together",
+     "qAf": "Wat is die buiteoppervlakte van ’n voorwerp?",
+     "aAf": "Die oppervlakte van al sy vlakke saam"
+    },
+    {
+     "id": "g7c12-02",
+     "q": "What is the formula for the surface area of a cube?",
+     "a": "6 × l² (six equal faces)",
+     "qAf": "Wat is die formule vir die buiteoppervlakte van ’n kubus?",
+     "aAf": "6 × l² (ses gelyke vlakke)"
+    },
+    {
+     "id": "g7c12-03",
+     "q": "A cube has edges of 5 cm. What is its surface area?",
+     "a": "6 × 5² = 150, so 150 cm²",
+     "qAf": "’n Kubus het ribbes van 5 cm. Wat is sy buiteoppervlakte?",
+     "aAf": "6 × 5² = 150, so 150 cm²"
+    },
+    {
+     "id": "g7c12-04",
+     "q": "How do you find the surface area of a rectangular prism?",
+     "a": "It has three pairs of equal faces. Add the three areas and multiply by 2.",
+     "qAf": "Hoe vind jy die buiteoppervlakte van ’n reghoekige prisma?",
+     "aAf": "Dit het drie pare gelyke vlakke. Tel die drie oppervlaktes op en vermenigvuldig met 2."
+    },
+    {
+     "id": "g7c12-05",
+     "q": "What is the formula for the volume of any prism?",
+     "a": "area of the base × height",
+     "qAf": "Wat is die formule vir die volume van enige prisma?",
+     "aAf": "oppervlakte van die basis × hoogte"
+    },
+    {
+     "id": "g7c12-06",
+     "q": "What is the volume of a box of 30 cm by 20 cm by 25 cm?",
+     "a": "30 × 20 × 25 = 15 000, so 15 000 cm³",
+     "qAf": "Wat is die volume van ’n boks van 30 cm by 20 cm by 25 cm?",
+     "aAf": "30 × 20 × 25 = 15 000, so 15 000 cm³"
+    },
+    {
+     "id": "g7c12-07",
+     "q": "How many mm³ are in 1 cm³?",
+     "a": "10 × 10 × 10 = 1 000",
+     "qAf": "Hoeveel mm³ is in 1 cm³?",
+     "aAf": "10 × 10 × 10 = 1 000"
+    },
+    {
+     "id": "g7c12-08",
+     "q": "How much water fits in 1 cm³, 1 000 cm³ and 1 m³?",
+     "a": "1 ml, 1 litre and 1 kl",
+     "qAf": "Hoeveel water pas in 1 cm³, 1 000 cm³ en 1 m³?",
+     "aAf": "1 ml, 1 liter en 1 kl"
+    },
+    {
+     "id": "g7c12-09",
+     "q": "You double the edges of a cube. What happens to the surface area and the volume?",
+     "a": "The surface area is 4 times as big and the volume is 8 times as big.",
+     "qAf": "Jy verdubbel die ribbes van ’n kubus. Wat gebeur met die buiteoppervlakte en die volume?",
+     "aAf": "Die buiteoppervlakte is 4 keer so groot en die volume is 8 keer so groot."
+    }
+   ]
+  },
+  {
+   "lesson": "ch13",
+   "title": {
+    "en": "Numeric and Geometric Patterns",
+    "af": "Numeriese en Meetkundige Patrone"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c13-01",
+     "q": "What is a constant difference?",
+     "a": "You add or subtract the same number every time, as in 3; 7; 11; 15.",
+     "qAf": "Wat is ’n konstante verskil?",
+     "aAf": "Jy tel elke keer dieselfde getal by of trek dit af, soos in 3; 7; 11; 15."
+    },
+    {
+     "id": "g7c13-02",
+     "q": "What is a constant ratio?",
+     "a": "You multiply by the same number every time, as in 2; 4; 8; 16.",
+     "qAf": "Wat is ’n konstante verhouding?",
+     "aAf": "Jy vermenigvuldig elke keer met dieselfde getal, soos in 2; 4; 8; 16."
+    },
+    {
+     "id": "g7c13-03",
+     "q": "What comes next? 1; 2; 4; 7; 11; …",
+     "a": "16 (add 1, 2, 3, 4 and then 5)",
+     "qAf": "Wat kom volgende? 1; 2; 4; 7; 11; …",
+     "aAf": "16 (tel 1, 2, 3, 4 en dan 5 by)"
+    },
+    {
+     "id": "g7c13-04",
+     "q": "What is the rule for 4; 7; 10; 13; …?",
+     "a": "term = 3 × n + 1. The terms go up by 3, and 3 × 1 + 1 = 4.",
+     "qAf": "Wat is die reël vir 4; 7; 10; 13; …?",
+     "aAf": "term = 3 × n + 1. Die terme gaan met 3 op, en 3 × 1 + 1 = 4."
+    },
+    {
+     "id": "g7c13-05",
+     "q": "Term = 3n + 1. What is the 100th term?",
+     "a": "3 × 100 + 1 = 301",
+     "qAf": "Term = 3n + 1. Wat is die 100ste term?",
+     "aAf": "3 × 100 + 1 = 301"
+    },
+    {
+     "id": "g7c13-06",
+     "q": "What is the 12th square number?",
+     "a": "12 × 12 = 144",
+     "qAf": "Wat is die 12de vierkantsgetal?",
+     "aAf": "12 × 12 = 144"
+    },
+    {
+     "id": "g7c13-07",
+     "q": "What is the rule for 1; 8; 27; 64; …?",
+     "a": "term = n × n × n, or n³",
+     "qAf": "Wat is die reël vir 1; 8; 27; 64; …?",
+     "aAf": "term = n × n × n, of n³"
+    },
+    {
+     "id": "g7c13-08",
+     "q": "How do you find the rule of a pattern of figures?",
+     "a": "Count the parts of figures 1, 2 and 3. See what is added every time, then link it to the figure number.",
+     "qAf": "Hoe vind jy die reël van ’n patroon van figure?",
+     "aAf": "Tel die dele van figure 1, 2 en 3. Kyk wat elke keer bykom, en verbind dit dan met die figuurnommer."
+    }
+   ]
+  },
+  {
+   "lesson": "ch14",
+   "title": {
+    "en": "Algebraic Expressions and Number Sentences",
+    "af": "Algebraïese Uitdrukkings en Getallesinne"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c14-01",
+     "q": "What is a variable?",
+     "a": "A letter for a number that can change or that you do not know yet.",
+     "qAf": "Wat is ’n veranderlike?",
+     "aAf": "’n Letter vir ’n getal wat kan verander of wat jy nog nie ken nie."
+    },
+    {
+     "id": "g7c14-02",
+     "q": "What is a constant?",
+     "a": "A number that stays the same, such as the 1 in 3n + 1.",
+     "qAf": "Wat is ’n konstante?",
+     "aAf": "’n Getal wat dieselfde bly, soos die 1 in 3n + 1."
+    },
+    {
+     "id": "g7c14-03",
+     "q": "What does 5n mean?",
+     "a": "5 × n",
+     "qAf": "Wat beteken 5n?",
+     "aAf": "5 × n"
+    },
+    {
+     "id": "g7c14-04",
+     "q": "Write as an expression: 7 less than x.",
+     "a": "x − 7. Be careful: it is not 7 − x.",
+     "qAf": "Skryf as ’n uitdrukking: 7 minder as x.",
+     "aAf": "x − 7. Pasop: dit is nie 7 − x nie."
+    },
+    {
+     "id": "g7c14-05",
+     "q": "What is 3a + 2b if a = 5 and b = 4?",
+     "a": "3 × 5 + 2 × 4 = 15 + 8 = 23",
+     "qAf": "Wat is 3a + 2b as a = 5 en b = 4?",
+     "aAf": "3 × 5 + 2 × 4 = 15 + 8 = 23"
+    },
+    {
+     "id": "g7c14-06",
+     "q": "What is the difference between an expression and a formula?",
+     "a": "An expression has no equal sign. A formula has one.",
+     "qAf": "Wat is die verskil tussen ’n uitdrukking en ’n formule?",
+     "aAf": "’n Uitdrukking het nie ’n gelykaanteken nie. ’n Formule het een."
+    },
+    {
+     "id": "g7c14-07",
+     "q": "Solve 3x + 5 = 26.",
+     "a": "Something plus 5 is 26, so 3x is 21. Then x is 7.",
+     "qAf": "Los 3x + 5 = 26 op.",
+     "aAf": "Iets plus 5 is 26, so 3x is 21. Dan is x 7."
+    },
+    {
+     "id": "g7c14-08",
+     "q": "What is trial and improvement?",
+     "a": "Try a number, see if the answer is too big or too small, and try a better one.",
+     "qAf": "Wat is probeer en verbeter?",
+     "aAf": "Probeer ’n getal, kyk of die antwoord te groot of te klein is, en probeer ’n beter een."
+    },
+    {
+     "id": "g7c14-09",
+     "q": "Three ice creams and a drink of R12 cost R87 together. Write a number sentence.",
+     "a": "3x + 12 = 87, where x is the price of one ice cream",
+     "qAf": "Drie roomyse en ’n koeldrank van R12 kos saam R87. Skryf ’n getallesin.",
+     "aAf": "3x + 12 = 87, waar x die prys van een roomys is"
+    }
+   ]
+  },
+  {
+   "lesson": "ch15",
+   "title": {
+    "en": "Graphs",
+    "af": "Grafieke"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c15-01",
+     "q": "Which quantity usually goes on the horizontal axis?",
+     "a": "The one that the other depends on, such as time.",
+     "qAf": "Watter hoeveelheid kom gewoonlik op die horisontale as?",
+     "aAf": "Die een waarvan die ander afhang, soos tyd."
+    },
+    {
+     "id": "g7c15-02",
+     "q": "What do increasing, decreasing and constant mean?",
+     "a": "Read from left to right: the line goes up, goes down or stays level.",
+     "qAf": "Wat beteken stygend, dalend en konstant?",
+     "aAf": "Lees van links na regs: die lyn gaan op, gaan af of bly gelyk."
+    },
+    {
+     "id": "g7c15-03",
+     "q": "What does a level line on a distance–time graph mean?",
+     "a": "The distance does not change: you have stopped.",
+     "qAf": "Wat beteken ’n gelyk lyn op ’n afstand-tyd-grafiek?",
+     "aAf": "Die afstand verander nie: jy het gestop."
+    },
+    {
+     "id": "g7c15-04",
+     "q": "What does a steep line mean?",
+     "a": "The quantity changes fast.",
+     "qAf": "Wat beteken ’n steil lyn?",
+     "aAf": "Die hoeveelheid verander vinnig."
+    },
+    {
+     "id": "g7c15-05",
+     "q": "What is a linear graph?",
+     "a": "A straight line. The quantity changes by the same amount every time.",
+     "qAf": "Wat is ’n lineêre grafiek?",
+     "aAf": "’n Reguit lyn. Die hoeveelheid verander elke keer ewe veel."
+    },
+    {
+     "id": "g7c15-06",
+     "q": "What is a non-linear graph?",
+     "a": "A curve. The change gets bigger or smaller.",
+     "qAf": "Wat is ’n nie-lineêre grafiek?",
+     "aAf": "’n Kurwe. Die verandering word groter of kleiner."
+    },
+    {
+     "id": "g7c15-07",
+     "q": "What are the steps to sketch a graph from a story?",
+     "a": "Draw and name the axes, decide where it starts, draw one part for every part of the story, then check.",
+     "qAf": "Wat is die stappe om ’n grafiek uit ’n storie te skets?",
+     "aAf": "Teken die asse en gee hulle name, besluit waar dit begin, teken een deel vir elke deel van die storie, en toets dan."
+    }
+   ]
+  },
+  {
+   "lesson": "ch16",
+   "title": {
+    "en": "Transformation Geometry",
+    "af": "Transformasiemeetkunde"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c16-01",
+     "q": "What is a translation?",
+     "a": "Every point slides the same distance in the same direction.",
+     "qAf": "Wat is ’n translasie?",
+     "aAf": "Elke punt skuif ewe ver in dieselfde rigting."
+    },
+    {
+     "id": "g7c16-02",
+     "q": "What is a reflection?",
+     "a": "Every point goes straight across the line of reflection, and is equally far from it on the other side.",
+     "qAf": "Wat is ’n refleksie?",
+     "aAf": "Elke punt gaan reguit oor die refleksielyn, en is ewe ver daarvan aan die ander kant."
+    },
+    {
+     "id": "g7c16-03",
+     "q": "What is a rotation?",
+     "a": "A turn about a point. Every point stays equally far from it.",
+     "qAf": "Wat is ’n rotasie?",
+     "aAf": "’n Draai om ’n punt. Elke punt bly ewe ver daarvan af."
+    },
+    {
+     "id": "g7c16-04",
+     "q": "What do we call the shape after a transformation?",
+     "a": "The image. The image of A is A′.",
+     "qAf": "Wat noem ons die vorm ná ’n transformasie?",
+     "aAf": "Die beeld. Die beeld van A is A′."
+    },
+    {
+     "id": "g7c16-05",
+     "q": "After which transformations is the image congruent?",
+     "a": "Translation, reflection and rotation",
+     "qAf": "Ná watter transformasies is die beeld kongruent?",
+     "aAf": "Translasie, refleksie en rotasie"
+    },
+    {
+     "id": "g7c16-06",
+     "q": "How many lines of symmetry does a rectangle have, and a square?",
+     "a": "A rectangle has 2 and a square has 4.",
+     "qAf": "Hoeveel simmetrielyne het ’n reghoek, en ’n vierkant?",
+     "aAf": "’n Reghoek het 2 en ’n vierkant het 4."
+    },
+    {
+     "id": "g7c16-07",
+     "q": "How do you work out a scale factor?",
+     "a": "new length ÷ old length",
+     "qAf": "Hoe bereken jy ’n skaalfaktor?",
+     "aAf": "nuwe lengte ÷ ou lengte"
+    },
+    {
+     "id": "g7c16-08",
+     "q": "A side of 3 cm becomes 6 cm. What is the scale factor?",
+     "a": "6 ÷ 3 = 2, an enlargement",
+     "qAf": "’n Sy van 3 cm word 6 cm. Wat is die skaalfaktor?",
+     "aAf": "6 ÷ 3 = 2, ’n vergroting"
+    },
+    {
+     "id": "g7c16-09",
+     "q": "What stays the same when you enlarge a shape?",
+     "a": "The angles and the shape. The two shapes are similar, not congruent.",
+     "qAf": "Wat bly dieselfde as jy ’n vorm vergroot?",
+     "aAf": "Die hoeke en die vorm. Die twee vorms is gelykvormig, nie kongruent nie."
+    }
+   ]
+  },
+  {
+   "lesson": "ch17",
+   "title": {
+    "en": "3-D Objects",
+    "af": "3D-voorwerpe"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c17-01",
+     "q": "What is a polyhedron?",
+     "a": "A 3-D object with only flat faces. Every face is a polygon.",
+     "qAf": "Wat is ’n veelvlak?",
+     "aAf": "’n 3D-voorwerp met net plat vlakke. Elke vlak is ’n veelhoek."
+    },
+    {
+     "id": "g7c17-02",
+     "q": "What is the difference between a prism and a pyramid?",
+     "a": "A prism has two equal, parallel bases. A pyramid has one base and its other faces meet in one point.",
+     "qAf": "Wat is die verskil tussen ’n prisma en ’n piramide?",
+     "aAf": "’n Prisma het twee gelyke, ewewydige basisse. ’n Piramide het een basis en sy ander vlakke ontmoet in een punt."
+    },
+    {
+     "id": "g7c17-03",
+     "q": "Why is a cylinder not a polyhedron?",
+     "a": "It has a curved surface.",
+     "qAf": "Hoekom is ’n silinder nie ’n veelvlak nie?",
+     "aAf": "Dit het ’n geboë oppervlak."
+    },
+    {
+     "id": "g7c17-04",
+     "q": "How many faces, vertices and edges does a cube have?",
+     "a": "6 faces, 8 vertices and 12 edges",
+     "qAf": "Hoeveel vlakke, hoekpunte en ribbes het ’n kubus?",
+     "aAf": "6 vlakke, 8 hoekpunte en 12 ribbes"
+    },
+    {
+     "id": "g7c17-05",
+     "q": "How many faces, vertices and edges does a triangular prism have?",
+     "a": "5 faces, 6 vertices and 9 edges",
+     "qAf": "Hoeveel vlakke, hoekpunte en ribbes het ’n driehoekige prisma?",
+     "aAf": "5 vlakke, 6 hoekpunte en 9 ribbes"
+    },
+    {
+     "id": "g7c17-06",
+     "q": "How many faces, vertices and edges does a square pyramid have?",
+     "a": "5 faces, 5 vertices and 8 edges",
+     "qAf": "Hoeveel vlakke, hoekpunte en ribbes het ’n vierkantige piramide?",
+     "aAf": "5 vlakke, 5 hoekpunte en 8 ribbes"
+    },
+    {
+     "id": "g7c17-07",
+     "q": "What is a net?",
+     "a": "A flat shape that you can fold up into a 3-D object.",
+     "qAf": "Wat is ’n net?",
+     "aAf": "’n Plat vorm wat jy in ’n 3D-voorwerp kan opvou."
+    },
+    {
+     "id": "g7c17-08",
+     "q": "Which faces do you see in the net of a triangular prism?",
+     "a": "Two triangles and three rectangles",
+     "qAf": "Watter vlakke sien jy in die net van ’n driehoekige prisma?",
+     "aAf": "Twee driehoeke en drie reghoeke"
+    }
+   ]
+  },
+  {
+   "lesson": "ch18",
+   "title": {
+    "en": "Integers",
+    "af": "Heelgetalle (Positief en Negatief)"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c18-01",
+     "q": "What are integers?",
+     "a": "The whole numbers and their opposites: … −2; −1; 0; 1; 2 …",
+     "qAf": "Wat is heelgetalle?",
+     "aAf": "Die telgetalle, nul en hulle teenoorgesteldes: … −2; −1; 0; 1; 2 …"
+    },
+    {
+     "id": "g7c18-02",
+     "q": "What is the opposite (additive inverse) of −9?",
+     "a": "9, because −9 + 9 = 0",
+     "qAf": "Wat is die teenoorgestelde (additiewe inverse) van −9?",
+     "aAf": "9, want −9 + 9 = 0"
+    },
+    {
+     "id": "g7c18-03",
+     "q": "Which is smaller: −7 or −3?",
+     "a": "−7. It is further to the left on the number line.",
+     "qAf": "Watter een is kleiner: −7 of −3?",
+     "aAf": "−7. Dit is verder links op die getallelyn."
+    },
+    {
+     "id": "g7c18-04",
+     "q": "How do you add two negative numbers?",
+     "a": "Add the numbers and keep the sign: −20 + (−35) = −55",
+     "qAf": "Hoe tel jy twee negatiewe getalle op?",
+     "aAf": "Tel die getalle op en hou die teken: −20 + (−35) = −55"
+    },
+    {
+     "id": "g7c18-05",
+     "q": "How do you add a positive and a negative number?",
+     "a": "Find the difference. The number further from 0 gives the sign: −60 + 25 = −35",
+     "qAf": "Hoe tel jy ’n positiewe en ’n negatiewe getal op?",
+     "aAf": "Vind die verskil. Die getal verder van 0 af gee die teken: −60 + 25 = −35"
+    },
+    {
+     "id": "g7c18-06",
+     "q": "How do you subtract an integer?",
+     "a": "Add its opposite.",
+     "qAf": "Hoe trek jy ’n heelgetal af?",
+     "aAf": "Tel sy teenoorgestelde by."
+    },
+    {
+     "id": "g7c18-07",
+     "q": "7 − (−4)",
+     "a": "7 + 4 = 11",
+     "qAf": "7 − (−4)",
+     "aAf": "7 + 4 = 11"
+    },
+    {
+     "id": "g7c18-08",
+     "q": "−7 − 4",
+     "a": "−7 + (−4) = −11",
+     "qAf": "−7 − 4",
+     "aAf": "−7 + (−4) = −11"
+    },
+    {
+     "id": "g7c18-09",
+     "q": "−7 − (−4)",
+     "a": "−7 + 4 = −3",
+     "qAf": "−7 − (−4)",
+     "aAf": "−7 + 4 = −3"
+    },
+    {
+     "id": "g7c18-10",
+     "q": "Work out smartly: 64 + (−18) + (−64)",
+     "a": "−18. The opposites 64 and −64 make 0.",
+     "qAf": "Bereken slim: 64 + (−18) + (−64)",
+     "aAf": "−18. Die teenoorgesteldes 64 en −64 maak 0."
+    },
+    {
+     "id": "g7c18-11",
+     "q": "The highest temperature is 14 °C and the lowest is −5 °C. What is the difference?",
+     "a": "14 − (−5) = 19, so 19 degrees",
+     "qAf": "Die hoogste temperatuur is 14 °C en die laagste is −5 °C. Wat is die verskil?",
+     "aAf": "14 − (−5) = 19, so 19 grade"
+    }
+   ]
+  },
+  {
+   "lesson": "ch19",
+   "title": {
+    "en": "Patterns and Algebra with Integers",
+    "af": "Patrone en Algebra met Negatiewe Getalle"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c19-01",
+     "q": "What is the next term? 8; 5; 2; −1; …",
+     "a": "−4 (subtract 3 every time)",
+     "qAf": "Wat is die volgende term? 8; 5; 2; −1; …",
+     "aAf": "−4 (trek elke keer 3 af)"
+    },
+    {
+     "id": "g7c19-02",
+     "q": "How do you find the constant difference?",
+     "a": "Subtract the term before from a term. In −14; −9; −4 it is −9 − (−14) = 5",
+     "qAf": "Hoe vind jy die konstante verskil?",
+     "aAf": "Trek die vorige term van ’n term af. In −14; −9; −4 is dit −9 − (−14) = 5"
+    },
+    {
+     "id": "g7c19-03",
+     "q": "Term = 10 − 3n. What is term 20?",
+     "a": "10 − 3 × 20 = 10 − 60 = −50",
+     "qAf": "Term = 10 − 3n. Wat is term 20?",
+     "aAf": "10 − 3 × 20 = 10 − 60 = −50"
+    },
+    {
+     "id": "g7c19-04",
+     "q": "y = x − 8. What is y if x = −4?",
+     "a": "−4 − 8 = −12",
+     "qAf": "y = x − 8. Wat is y as x = −4?",
+     "aAf": "−4 − 8 = −12"
+    },
+    {
+     "id": "g7c19-05",
+     "q": "y = x + 12 and the output is 5. What is the input?",
+     "a": "5 − 12 = −7",
+     "qAf": "y = x + 12 en die uitset is 5. Wat is die inset?",
+     "aAf": "5 − 12 = −7"
+    },
+    {
+     "id": "g7c19-06",
+     "q": "What must you do when you put a negative number in an expression?",
+     "a": "Write it in brackets.",
+     "qAf": "Wat moet jy doen as jy ’n negatiewe getal in ’n uitdrukking sit?",
+     "aAf": "Skryf dit in hakies."
+    },
+    {
+     "id": "g7c19-07",
+     "q": "What is a − b if a = −3 and b = −8?",
+     "a": "−3 − (−8) = −3 + 8 = 5",
+     "qAf": "Wat is a − b as a = −3 en b = −8?",
+     "aAf": "−3 − (−8) = −3 + 8 = 5"
+    },
+    {
+     "id": "g7c19-08",
+     "q": "Solve x + 9 = 2.",
+     "a": "x is −7, because −7 + 9 = 2",
+     "qAf": "Los x + 9 = 2 op.",
+     "aAf": "x is −7, want −7 + 9 = 2"
+    },
+    {
+     "id": "g7c19-09",
+     "q": "Solve 3 − x = 8.",
+     "a": "x is −5, because 3 − (−5) = 8",
+     "qAf": "Los 3 − x = 8 op.",
+     "aAf": "x is −5, want 3 − (−5) = 8"
+    }
+   ]
+  },
+  {
+   "lesson": "ch20",
+   "title": {
+    "en": "Data Handling",
+    "af": "Datahantering"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c20-01",
+     "q": "What is the difference between a population and a sample?",
+     "a": "The population is everyone you want to know about. The sample is the part you really ask.",
+     "qAf": "Wat is die verskil tussen ’n populasie en ’n steekproef?",
+     "aAf": "Die populasie is almal oor wie jy iets wil weet. Die steekproef is die deel wat jy regtig vra."
+    },
+    {
+     "id": "g7c20-02",
+     "q": "When is a sample biased?",
+     "a": "When not everybody has the same chance to be chosen.",
+     "qAf": "Wanneer is ’n steekproef bevooroordeeld?",
+     "aAf": "Wanneer nie almal dieselfde kans het om gekies te word nie."
+    },
+    {
+     "id": "g7c20-03",
+     "q": "What does 2 | 7 mean in a stem-and-leaf display?",
+     "a": "27. The stem is the tens and the leaf is the units.",
+     "qAf": "Wat beteken 2 | 7 in ’n stam-en-blaar-diagram?",
+     "aAf": "27. Die stam is die tiene en die blaar is die ene."
+    },
+    {
+     "id": "g7c20-04",
+     "q": "How do you work out the mean?",
+     "a": "Add all the numbers and divide by how many there are.",
+     "qAf": "Hoe bereken jy die gemiddelde?",
+     "aAf": "Tel al die getalle op en deel deur hoeveel daar is."
+    },
+    {
+     "id": "g7c20-05",
+     "q": "What is the median?",
+     "a": "The middle number when the data is in order. With two in the middle, take the number halfway between them.",
+     "qAf": "Wat is die mediaan?",
+     "aAf": "Die middelste getal as die data in volgorde is. Met twee in die middel, neem die getal halfpad tussen hulle."
+    },
+    {
+     "id": "g7c20-06",
+     "q": "What is the mode?",
+     "a": "The number that comes most often.",
+     "qAf": "Wat is die modus?",
+     "aAf": "Die getal wat die meeste voorkom."
+    },
+    {
+     "id": "g7c20-07",
+     "q": "What is the range?",
+     "a": "biggest − smallest. It shows how spread out the data is.",
+     "qAf": "Wat is die variasiewydte?",
+     "aAf": "grootste − kleinste. Dit wys hoe versprei die data is."
+    },
+    {
+     "id": "g7c20-08",
+     "q": "Which average is best if one number is much bigger than the rest?",
+     "a": "The median. One big number pulls the mean up.",
+     "qAf": "Watter een is die beste as een getal baie groter as die res is?",
+     "aAf": "Die mediaan. Een groot getal trek die gemiddelde op."
+    },
+    {
+     "id": "g7c20-09",
+     "q": "What is the difference between a bar graph and a histogram?",
+     "a": "A bar graph shows categories, with gaps. A histogram shows numbers in intervals, and its bars touch.",
+     "qAf": "Wat is die verskil tussen ’n staafgrafiek en ’n histogram?",
+     "aAf": "’n Staafgrafiek wys kategorieë, met gapings. ’n Histogram wys getalle in intervalle, en sy stawe raak."
+    },
+    {
+     "id": "g7c20-10",
+     "q": "What do all the sectors of a pie chart make together?",
+     "a": "100%",
+     "qAf": "Hoeveel maak al die sektore van ’n sirkelgrafiek saam?",
+     "aAf": "100%"
+    },
+    {
+     "id": "g7c20-11",
+     "q": "How can a bar graph mislead you?",
+     "a": "If the axis does not start at 0, a small difference looks big.",
+     "qAf": "Hoe kan ’n staafgrafiek jou mislei?",
+     "aAf": "As die as nie by 0 begin nie, lyk ’n klein verskil groot."
+    }
+   ]
+  },
+  {
+   "lesson": "ch21",
+   "title": {
+    "en": "Probability",
+    "af": "Waarskynlikheid"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "g7c21-01",
+     "q": "What is an outcome?",
+     "a": "One possible result of an experiment. A die has 6 outcomes.",
+     "qAf": "Wat is ’n uitkoms?",
+     "aAf": "Een moontlike resultaat van ’n eksperiment. ’n Dobbelsteen het 6 uitkomste."
+    },
+    {
+     "id": "g7c21-02",
+     "q": "What does equally likely mean?",
+     "a": "Every outcome has the same chance.",
+     "qAf": "Wat beteken ewe waarskynlik?",
+     "aAf": "Elke uitkoms het dieselfde kans."
+    },
+    {
+     "id": "g7c21-03",
+     "q": "How do you work out a probability?",
+     "a": "number of favourable outcomes ÷ number of possible outcomes",
+     "qAf": "Hoe bereken jy ’n waarskynlikheid?",
+     "aAf": "getal gunstige uitkomste ÷ getal moontlike uitkomste"
+    },
+    {
+     "id": "g7c21-04",
+     "q": "What is the probability of an even number on a die?",
+     "a": "3/6 = 1/2 = 50%",
+     "qAf": "Wat is die waarskynlikheid van ’n ewe getal op ’n dobbelsteen?",
+     "aAf": "3/6 = 1/2 = 50%"
+    },
+    {
+     "id": "g7c21-05",
+     "q": "What do the probabilities 0 and 1 mean?",
+     "a": "0: impossible. 1: certain.",
+     "qAf": "Wat beteken die waarskynlikhede 0 en 1?",
+     "aAf": "0: onmoontlik. 1: seker."
+    },
+    {
+     "id": "g7c21-06",
+     "q": "The probability of rain is 20%. What is the probability of no rain?",
+     "a": "100 − 20 = 80, so 80%",
+     "qAf": "Die waarskynlikheid van reën is 20%. Wat is die waarskynlikheid van geen reën?",
+     "aAf": "100 − 20 = 80, so 80%"
+    },
+    {
+     "id": "g7c21-07",
+     "q": "A bag has 3 orange, 5 blue and 2 green buttons. What is the probability of blue?",
+     "a": "5/10 = 1/2",
+     "qAf": "’n Sak het 3 oranje, 5 blou en 2 groen knope. Wat is die waarskynlikheid van blou?",
+     "aAf": "5/10 = 1/2"
+    },
+    {
+     "id": "g7c21-08",
+     "q": "You throw a die 60 times. How many threes do you expect?",
+     "a": "60 ÷ 6 = 10, but you may get a few more or fewer.",
+     "qAf": "Jy gooi ’n dobbelsteen 60 keer. Hoeveel drieë verwag jy?",
+     "aAf": "60 ÷ 6 = 10, maar jy kan ’n paar meer of minder kry."
+    },
+    {
+     "id": "g7c21-09",
+     "q": "When does the result of an experiment come closest to the probability?",
+     "a": "Usually when you do many trials.",
+     "qAf": "Wanneer kom die resultaat van ’n eksperiment die naaste aan die waarskynlikheid?",
+     "aAf": "Gewoonlik wanneer jy baie probeerslae doen."
+    },
+    {
+     "id": "g7c21-10",
+     "q": "You threw heads five times in a row. What is the probability of heads now?",
+     "a": "Still 1/2. A coin has no memory.",
+     "qAf": "Jy het vyf keer na mekaar kop gegooi. Wat is die waarskynlikheid van kop nou?",
+     "aAf": "Steeds 1/2. ’n Munt onthou niks nie."
+    }
+   ]
+  }
+ ]
+}

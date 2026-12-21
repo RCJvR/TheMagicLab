@@ -1,0 +1,468 @@
+{
+ "id": "gr7-maths-term3",
+ "rev": 1,
+ "title": "Grade 7 Mathematics: Term 3 Test",
+ "titleAf": "Graad 7 Wiskunde: Kwartaal 3-toets",
+ "grade": 7,
+ "subject": "Mathematics",
+ "subjectAf": "Wiskunde",
+ "minutes": 40,
+ "topics": {
+  "m13": "Numeric and Geometric Patterns",
+  "m14": "Algebraic Expressions and Number Sentences",
+  "m15": "Graphs",
+  "m16": "Transformation Geometry",
+  "m17": "3-D Objects"
+ },
+ "topicsAf": {
+  "m13": "Numeriese en Meetkundige Patrone",
+  "m14": "Algebraïese Uitdrukkings en Getallesinne",
+  "m15": "Grafieke",
+  "m16": "Transformasiemeetkunde",
+  "m17": "3D-voorwerpe"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "m13",
+     "q": "Which sequence has a constant ratio?",
+     "qAf": "Watter ry het ’n konstante verhouding?",
+     "options": [
+      "5; 15; 45; 135",
+      "5; 10; 15; 20",
+      "1; 4; 9; 16",
+      "50; 45; 40; 35"
+     ],
+     "optionsAf": [
+      "5; 15; 45; 135",
+      "5; 10; 15; 20",
+      "1; 4; 9; 16",
+      "50; 45; 40; 35"
+     ],
+     "answer": 0,
+     "explain": "Every term is 3 times the one before it.",
+     "explainAf": "Elke term is 3 keer die een voor dit."
+    },
+    {
+     "type": "mcq",
+     "topic": "m13",
+     "skill": "application",
+     "q": "What is the rule for the sequence 9; 14; 19; 24; …?",
+     "qAf": "Wat is die reël vir die ry 9; 14; 19; 24; …?",
+     "options": [
+      "5 × n + 4",
+      "4 × n + 5",
+      "9 × n",
+      "n + 5"
+     ],
+     "optionsAf": [
+      "5 × n + 4",
+      "4 × n + 5",
+      "9 × n",
+      "n + 5"
+     ],
+     "answer": 0,
+     "explain": "The terms go up by 5, so start with 5 × n. For n = 1 you must add 4 to get 9.",
+     "explainAf": "Die terme gaan met 5 op, so begin met 5 × n. Vir n = 1 moet jy 4 bytel om 9 te kry."
+    },
+    {
+     "type": "mcq",
+     "topic": "m14",
+     "q": "Which expression means “5 less than 3 times x”?",
+     "qAf": "Watter uitdrukking beteken “5 minder as 3 keer x”?",
+     "options": [
+      "3x − 5",
+      "5 − 3x",
+      "3 × (x − 5)",
+      "x − 15"
+     ],
+     "optionsAf": [
+      "3x − 5",
+      "5 − 3x",
+      "3 × (x − 5)",
+      "x − 15"
+     ],
+     "answer": 0,
+     "explain": "Start with 3 times x and take 5 away.",
+     "explainAf": "Begin met 3 keer x en trek 5 af."
+    },
+    {
+     "type": "mcq",
+     "topic": "m15",
+     "skill": "application",
+     "q": "You ride your bicycle at the same speed all the way. What does the graph of distance against time look like?",
+     "qAf": "Jy ry die hele pad ewe vinnig met jou fiets. Hoe lyk die grafiek van afstand teen tyd?",
+     "options": [
+      "A straight line that goes up",
+      "A level line",
+      "A curve that gets steeper",
+      "A straight line that goes down"
+     ],
+     "optionsAf": [
+      "’n Reguit lyn wat styg",
+      "’n Gelyk lyn",
+      "’n Kurwe wat steiler word",
+      "’n Reguit lyn wat daal"
+     ],
+     "answer": 0,
+     "explain": "The distance grows by the same amount every minute, so the graph is linear and increasing.",
+     "explainAf": "Die afstand groei elke minuut ewe veel, so die grafiek is lineêr en stygend."
+    },
+    {
+     "type": "mcq",
+     "topic": "m16",
+     "skill": "application",
+     "q": "Point P is reflected in the line m. Which point is the image of P?",
+     "qAf": "Punt P word in die lyn m gereflekteer. Watter punt is die beeld van P?",
+     "svg": "<svg viewBox=\"0 0 280 200\" width=\"280\" style=\"max-width:100%;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-family=\"inherit\" font-size=\"15\"><path d=\"M20 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M44 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M68 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M92 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M116 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M140 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M164 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M188 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M212 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M236 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M260 30 V174\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M20 30 H260\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M20 54 H260\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M20 78 H260\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M20 102 H260\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M20 126 H260\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M20 150 H260\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M20 174 H260\" stroke-width=\".6\" opacity=\".5\"/><path d=\"M140 18 V186\" stroke-dasharray=\"7 5\"/><text x=\"152\" y=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">m</text><circle cx=\"68\" cy=\"78\" r=\"4\" fill=\"currentColor\"/><text x=\"78\" y=\"71\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">P</text><circle cx=\"212\" cy=\"78\" r=\"4\" fill=\"currentColor\"/><text x=\"222\" y=\"71\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><circle cx=\"188\" cy=\"78\" r=\"4\" fill=\"currentColor\"/><text x=\"198\" y=\"71\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text><circle cx=\"212\" cy=\"126\" r=\"4\" fill=\"currentColor\"/><text x=\"222\" y=\"119\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">C</text><circle cx=\"68\" cy=\"126\" r=\"4\" fill=\"currentColor\"/><text x=\"78\" y=\"119\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">D</text></svg>",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "optionsAf": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "answer": 0,
+     "explain": "P is 3 blocks from the line. The image is straight across, also 3 blocks from the line.",
+     "explainAf": "P is 3 blokkies van die lyn af. Die beeld is reguit oorkant, ook 3 blokkies van die lyn af."
+    },
+    {
+     "type": "mcq",
+     "topic": "m16",
+     "q": "How many lines of symmetry does a rectangle have if it is not a square?",
+     "qAf": "Hoeveel simmetrielyne het ’n reghoek wat nie ’n vierkant is nie?",
+     "options": [
+      "2",
+      "4",
+      "1",
+      "0"
+     ],
+     "optionsAf": [
+      "2",
+      "4",
+      "1",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "The two diagonals are not lines of symmetry: the halves do not fold onto each other.",
+     "explainAf": "Die twee hoeklyne is nie simmetrielyne nie: die helftes vou nie op mekaar nie."
+    },
+    {
+     "type": "mcq",
+     "topic": "m17",
+     "q": "Which object is a polyhedron?",
+     "qAf": "Watter voorwerp is ’n veelvlak?",
+     "options": [
+      "Square pyramid",
+      "Cylinder",
+      "Cone",
+      "Sphere"
+     ],
+     "optionsAf": [
+      "Vierkantige piramide",
+      "Silinder",
+      "Keël",
+      "Sfeer"
+     ],
+     "answer": 0,
+     "explain": "A polyhedron has only flat faces. The other three have a curved surface.",
+     "explainAf": "’n Veelvlak het net plat vlakke. Die ander drie het ’n geboë oppervlak."
+    },
+    {
+     "type": "mcq",
+     "topic": "m17",
+     "q": "A net has two triangles and three rectangles. Which object does it make?",
+     "qAf": "’n Net het twee driehoeke en drie reghoeke. Watter voorwerp maak dit?",
+     "options": [
+      "A triangular prism",
+      "A triangular pyramid",
+      "A square pyramid",
+      "A rectangular prism"
+     ],
+     "optionsAf": [
+      "’n Driehoekige prisma",
+      "’n Driehoekige piramide",
+      "’n Vierkantige piramide",
+      "’n Reghoekige prisma"
+     ],
+     "answer": 0,
+     "explain": "The two triangles are the bases and the three rectangles go around them.",
+     "explainAf": "Die twee driehoeke is die basisse en die drie reghoeke gaan om hulle."
+    }
+   ]
+  },
+  {
+   "title": "Work it out",
+   "titleAf": "Bereken dit",
+   "intro": "Do your working on paper, without a calculator. Type only the number.",
+   "introAf": "Doen jou bewerkings op papier, sonder ’n sakrekenaar. Tik net die getal.",
+   "questions": [
+    {
+     "type": "num",
+     "topic": "m13",
+     "marks": 1,
+     "q": "What is the next term? 3; 4; 6; 9; 13; …",
+     "qAf": "Wat is die volgende term? 3; 4; 6; 9; 13; …",
+     "answer": 18,
+     "tol": 0,
+     "working": [
+      "Add 1, 2, 3, 4 and then 5: 13 + 5 = 18"
+     ],
+     "workingAf": [
+      "Tel 1, 2, 3, 4 en dan 5 by: 13 + 5 = 18"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m13",
+     "marks": 1,
+     "q": "The rule of a sequence is 6 × n − 2. What is the 20th term?",
+     "qAf": "Die reël van ’n ry is 6 × n − 2. Wat is die 20ste term?",
+     "answer": 118,
+     "tol": 0,
+     "working": [
+      "6 × 20 − 2 = 118"
+     ],
+     "workingAf": [
+      "6 × 20 − 2 = 118"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m13",
+     "marks": 2,
+     "skill": "application",
+     "q": "Squares are made in a row with matchsticks: 1 square needs 4 matchsticks, 2 squares need 7 and 3 squares need 10. How many matchsticks do 15 squares need?",
+     "qAf": "Vierkante word met vuurhoutjies in ’n ry gemaak: 1 vierkant het 4 vuurhoutjies nodig, 2 vierkante het 7 nodig en 3 vierkante het 10 nodig. Hoeveel vuurhoutjies het 15 vierkante nodig?",
+     "answer": 46,
+     "tol": 0,
+     "unit": "matchsticks",
+     "unitAf": "vuurhoutjies",
+     "working": [
+      "Every square adds 3, so the rule is 3 × n + 1",
+      "3 × 15 + 1 = 46"
+     ],
+     "workingAf": [
+      "Elke vierkant voeg 3 by, so die reël is 3 × n + 1",
+      "3 × 15 + 1 = 46"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m14",
+     "marks": 1,
+     "q": "What is the value of 4a + 3b if a = 6 and b = 5?",
+     "qAf": "Wat is die waarde van 4a + 3b as a = 6 en b = 5?",
+     "answer": 39,
+     "tol": 0,
+     "working": [
+      "4 × 6 + 3 × 5 = 24 + 15 = 39"
+     ],
+     "workingAf": [
+      "4 × 6 + 3 × 5 = 24 + 15 = 39"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m14",
+     "marks": 1,
+     "q": "Find x: 5x + 8 = 43",
+     "qAf": "Vind x: 5x + 8 = 43",
+     "answer": 7,
+     "tol": 0,
+     "working": [
+      "What plus 8 is 43? 43 − 8 = 35",
+      "5 times what is 35? 35 ÷ 5 = 7"
+     ],
+     "workingAf": [
+      "Wat plus 8 is 43? 43 − 8 = 35",
+      "5 keer wat is 35? 35 ÷ 5 = 7"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m14",
+     "marks": 2,
+     "skill": "application",
+     "q": "Four tickets and a popcorn of R35 cost R255 together. How many rand does one ticket cost?",
+     "qAf": "Vier kaartjies en springmielies van R35 kos saam R255. Hoeveel rand kos een kaartjie?",
+     "answer": 55,
+     "tol": 0,
+     "unit": "rand",
+     "unitAf": "rand",
+     "working": [
+      "Number sentence: 4x + 35 is 255",
+      "255 − 35 = 220",
+      "220 ÷ 4 = 55"
+     ],
+     "workingAf": [
+      "Getallesin: 4x + 35 is 255",
+      "255 − 35 = 220",
+      "220 ÷ 4 = 55"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m15",
+     "marks": 1,
+     "skill": "application",
+     "q": "The graph shows a trip by car: the distance from home (km) against the time (h). For how many hours does the car stand still?",
+     "qAf": "Die grafiek wys ’n rit met ’n motor: die afstand van die huis af (km) teen die tyd (h). Vir hoeveel uur staan die motor stil?",
+     "svg": "<svg viewBox=\"0 0 310 236\" width=\"310\" style=\"max-width:100%;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-family=\"inherit\" font-size=\"15\"><path d=\"M50 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"50\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">0</text><path d=\"M94 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"94\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><path d=\"M138 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"138\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><path d=\"M182 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"182\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><path d=\"M226 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"226\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><path d=\"M270 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"270\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><path d=\"M50 190 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"195\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">0</text><path d=\"M50 165 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"170\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">20</text><path d=\"M50 140 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"145\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">40</text><path d=\"M50 115 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"120\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">60</text><path d=\"M50 90 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"95\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">80</text><path d=\"M50 65 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"70\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">100</text><path d=\"M50 40 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"45\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">120</text><path d=\"M50 34 V190 H282\"/><path d=\"M50 190 L138 40 L182 40 L270 190\" stroke-width=\"3\"/><text x=\"50\" y=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">km</text><text x=\"292\" y=\"194\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">h</text></svg>",
+     "answer": 1,
+     "tol": 0,
+     "unit": "h",
+     "unitAf": "h",
+     "working": [
+      "The line is level from 2 h to 3 h: 3 − 2 = 1"
+     ],
+     "workingAf": [
+      "Die lyn is gelyk van 2 h tot 3 h: 3 − 2 = 1"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m15",
+     "marks": 2,
+     "skill": "application",
+     "q": "The graph shows the same trip. What is the speed of the car in the first 2 hours?",
+     "qAf": "Die grafiek wys dieselfde rit. Wat is die motor se spoed in die eerste 2 uur?",
+     "svg": "<svg viewBox=\"0 0 310 236\" width=\"310\" style=\"max-width:100%;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-family=\"inherit\" font-size=\"15\"><path d=\"M50 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"50\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">0</text><path d=\"M94 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"94\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><path d=\"M138 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"138\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><path d=\"M182 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"182\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><path d=\"M226 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"226\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><path d=\"M270 190 V40\" stroke-width=\".6\" opacity=\".5\"/><text x=\"270\" y=\"208\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><path d=\"M50 190 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"195\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">0</text><path d=\"M50 165 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"170\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">20</text><path d=\"M50 140 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"145\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">40</text><path d=\"M50 115 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"120\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">60</text><path d=\"M50 90 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"95\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">80</text><path d=\"M50 65 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"70\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">100</text><path d=\"M50 40 H270\" stroke-width=\".6\" opacity=\".5\"/><text x=\"43\" y=\"45\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">120</text><path d=\"M50 34 V190 H282\"/><path d=\"M50 190 L138 40 L182 40 L270 190\" stroke-width=\"3\"/><text x=\"50\" y=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">km</text><text x=\"292\" y=\"194\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">h</text></svg>",
+     "answer": 60,
+     "tol": 0,
+     "unit": "km/h",
+     "unitAf": "km/h",
+     "working": [
+      "After 2 hours the car is 120 km from home.",
+      "120 ÷ 2 = 60"
+     ],
+     "workingAf": [
+      "Ná 2 uur is die motor 120 km van die huis af.",
+      "120 ÷ 2 = 60"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m16",
+     "marks": 2,
+     "skill": "application",
+     "q": "A photo of 6 cm by 9 cm is enlarged. The side of 6 cm becomes 15 cm. How long does the side of 9 cm become?",
+     "qAf": "’n Foto van 6 cm by 9 cm word vergroot. Die sy van 6 cm word 15 cm. Hoe lank word die sy van 9 cm?",
+     "answer": 22.5,
+     "tol": 0,
+     "unit": "cm",
+     "unitAf": "cm",
+     "working": [
+      "Scale factor: 15 ÷ 6 = 2,5",
+      "9 × 2,5 = 22,5"
+     ],
+     "workingAf": [
+      "Skaalfaktor: 15 ÷ 6 = 2,5",
+      "9 × 2,5 = 22,5"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m17",
+     "marks": 1,
+     "q": "How many edges does a hexagonal prism have? (Its base has 6 sides.)",
+     "qAf": "Hoeveel ribbes het ’n seshoekige prisma? (Sy basis het 6 sye.)",
+     "answer": 18,
+     "tol": 0,
+     "unit": "edges",
+     "unitAf": "ribbes",
+     "working": [
+      "6 at the top, 6 at the bottom and 6 that join them: 3 × 6 = 18"
+     ],
+     "workingAf": [
+      "6 bo, 6 onder en 6 wat hulle verbind: 3 × 6 = 18"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Match and order",
+   "titleAf": "Pas en orden",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "m16",
+     "q": "Match each transformation to what happens to the shape.",
+     "qAf": "Pas elke transformasie by wat met die vorm gebeur.",
+     "pairs": [
+      [
+       "Translation",
+       "It slides without turning"
+      ],
+      [
+       "Reflection",
+       "It is flipped over a line"
+      ],
+      [
+       "Rotation",
+       "It turns about a point"
+      ],
+      [
+       "Enlargement",
+       "It gets bigger but keeps its shape"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Translasie",
+       "Dit skuif sonder om te draai"
+      ],
+      [
+       "Refleksie",
+       "Dit word oor ’n lyn omgedop"
+      ],
+      [
+       "Rotasie",
+       "Dit draai om ’n punt"
+      ],
+      [
+       "Vergroting",
+       "Dit word groter maar behou sy vorm"
+      ]
+     ],
+     "explain": "After the first three the image is congruent. After an enlargement it is similar.",
+     "explainAf": "Ná die eerste drie is die beeld kongruent. Ná ’n vergroting is dit gelykvormig."
+    },
+    {
+     "type": "order",
+     "topic": "m17",
+     "q": "Put the objects in order from the fewest faces to the most faces.",
+     "qAf": "Sit die voorwerpe in volgorde van die minste vlakke na die meeste vlakke.",
+     "steps": [
+      "Triangular pyramid",
+      "Square pyramid",
+      "Cube",
+      "Hexagonal prism"
+     ],
+     "stepsAf": [
+      "Driehoekige piramide",
+      "Vierkantige piramide",
+      "Kubus",
+      "Seshoekige prisma"
+     ],
+     "explain": "They have 4, 5, 6 and 8 faces.",
+     "explainAf": "Hulle het 4, 5, 6 en 8 vlakke.",
+     "skill": "application"
+    }
+   ]
+  }
+ ]
+}

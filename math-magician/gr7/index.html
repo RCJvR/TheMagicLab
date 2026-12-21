@@ -1047,10 +1047,14 @@ function renderLesson() {
     <div class="lesson-heading">${l.heading}</div>
     <div class="lesson-subheading">${l.sub}</div>
     <div class="lesson-body">${l.body}</div>
-    <button class="lesson-next-btn" id="goToPractice">
+    <button class="lesson-next-btn" id="goToPractice" style="margin-right:10px">
       <i data-lucide="pencil" style="width:14px;height:14px;"></i>
       ${T().startPractice}
     </button>
+    <a class="lesson-next-btn" href="/memory-mirror.html?lesson=math-magician/gr7/ch${t.chapter}" style="text-decoration:none;background:transparent">
+      <i data-lucide="layers" style="width:14px;height:14px;"></i>
+      ${T().flashcards}
+    </a>
   `;
   document.getElementById('goToPractice').addEventListener('click', () => {
     qIndex = 0; answered = false; switchTab('practice');

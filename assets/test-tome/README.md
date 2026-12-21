@@ -45,6 +45,10 @@ Natural Sciences blueprint (rev 2): 10 multiple choice, 6 one-word terms, 3 miss
 sentences (6 blanks), up to 5 true/false, matching, steps in order, one calculation
 (`num`) plus one written explanation, then scenarios. Minutes = about one per mark.
 
+Mathematics term test blueprint (Grade 7, `scripts/math-gr7/tests.js`): 8 multiple choice, 10 `num`
+(14 marks), one `match` and one `order` = 30 marks, 40 minutes. Exact answers need `"tol": 0`, because the
+default tolerance is 1%. Topics are the term's chapters (`m1` to `m21`).
+
 Scenario sub-questions count as application unless they say otherwise.
 A test file's `"rev"` number goes up when its questions change; an attempt saved
 for an older rev starts again instead of mixing old answers with new questions.

@@ -2344,6 +2344,8 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
   function namesFor(k) { return [nameIn('en', k), nameIn('af', k)]; }
   // lessons on the site for each topic; Science Sage is by grade and strand
   function ss(g, path, n, a) { return { n: n, a: a, u: 'science-sage/gr' + g + '/' + path + '.html', af: true }; }
+  // Math Magician chapters: one page per grade, which keeps the learner's language itself
+  function mm(g, ch, n, a) { return { n: n, a: a, u: 'math-magician/gr' + g + '/?ch=' + ch }; }
   var LESSONS = {
     html: [{ n: 'Computer Codex: HTML and web design', a: 'Computer Codex: HTML en webontwerp', u: 'computer-codex.html' }],
     excel: [{ n: 'Computer Codex: Excel formulas and functions', a: 'Computer Codex: Excel-formules en -funksies', u: 'computer-codex.html' }],
@@ -2441,7 +2443,29 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
       stored: [ss(7, 'earth/stored-solar-energy', 'The Sun, life and fossil fuels', 'Die Son, lewe en fossielbrandstowwe')],
       gravity: [ss(7, 'earth/earth-moon', 'The Moon and gravity', 'Die Maan en swaartekrag')],
       tides: [ss(7, 'earth/tides', 'Tides and the shoreline', 'Getye en die kuslyn')],
-      astronomy: [ss(7, 'earth/history-of-astronomy', 'The story of astronomy', 'Die verhaal van sterrekunde')]
+      astronomy: [ss(7, 'earth/history-of-astronomy', 'The story of astronomy', 'Die verhaal van sterrekunde')],
+      // Mathematics term tests: one topic per Math Magician chapter
+      m1: [mm(7, 1, 'Whole Numbers', 'Heelgetalle')],
+      m2: [mm(7, 2, 'Multiples, Factors and Primes', 'Veelvoude, Faktore en Priemgetalle')],
+      m3: [mm(7, 3, 'Ratio, Rate and Financial Maths', 'Verhouding, Koers en Finansiële Wiskunde')],
+      m4: [mm(7, 4, 'Exponents', 'Eksponente')],
+      m5: [mm(7, 5, 'Angles and Constructions', 'Hoeke en Konstruksies')],
+      m6: [mm(7, 6, '2-D Shapes and Straight Lines', '2D-vorms en Reguit Lyne')],
+      m7: [mm(7, 7, 'Common Fractions', 'Gewone Breuke')],
+      m8: [mm(7, 8, 'Percentages', 'Persentasies')],
+      m9: [mm(7, 9, 'Decimal Fractions', 'Desimale Breuke')],
+      m10: [mm(7, 10, 'Functions and Relationships', 'Funksies en Verwantskappe')],
+      m11: [mm(7, 11, 'Perimeter and Area', 'Omtrek en Oppervlakte')],
+      m12: [mm(7, 12, 'Surface Area and Volume', 'Buiteoppervlakte en Volume')],
+      m13: [mm(7, 13, 'Numeric and Geometric Patterns', 'Numeriese en Meetkundige Patrone')],
+      m14: [mm(7, 14, 'Algebraic Expressions and Number Sentences', 'Algebraïese Uitdrukkings en Getallesinne')],
+      m15: [mm(7, 15, 'Graphs', 'Grafieke')],
+      m16: [mm(7, 16, 'Transformation Geometry', 'Transformasiemeetkunde')],
+      m17: [mm(7, 17, '3-D Objects', '3D-voorwerpe')],
+      m18: [mm(7, 18, 'Integers', 'Heelgetalle (Positief en Negatief)')],
+      m19: [mm(7, 19, 'Patterns and Algebra with Integers', 'Patrone en Algebra met Negatiewe Getalle')],
+      m20: [mm(7, 20, 'Data Handling', 'Datahantering')],
+      m21: [mm(7, 21, 'Probability', 'Waarskynlikheid')]
     },
     8: {
       life: [ss(8, 'life/ecosystems', 'Ecosystems & food webs', 'Ekosisteme & voedselwebbe'), ss(8, 'life/photosynthesis', 'Photosynthesis & respiration', 'Fotosintese & sellulêre respirasie')],

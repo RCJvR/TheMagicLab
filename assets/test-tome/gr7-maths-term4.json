@@ -1,0 +1,458 @@
+{
+ "id": "gr7-maths-term4",
+ "rev": 1,
+ "title": "Grade 7 Mathematics: Term 4 Test",
+ "titleAf": "Graad 7 Wiskunde: Kwartaal 4-toets",
+ "grade": 7,
+ "subject": "Mathematics",
+ "subjectAf": "Wiskunde",
+ "minutes": 40,
+ "topics": {
+  "m18": "Integers",
+  "m19": "Patterns and Algebra with Integers",
+  "m20": "Data Handling",
+  "m21": "Probability"
+ },
+ "topicsAf": {
+  "m18": "Heelgetalle (Positief en Negatief)",
+  "m19": "Patrone en Algebra met Negatiewe Getalle",
+  "m20": "Datahantering",
+  "m21": "Waarskynlikheid"
+ },
+ "sections": [
+  {
+   "title": "Multiple choice",
+   "titleAf": "Meervoudige keuse",
+   "intro": "Choose the best answer.",
+   "introAf": "Kies die beste antwoord.",
+   "questions": [
+    {
+     "type": "mcq",
+     "topic": "m18",
+     "q": "What is −15 + 9?",
+     "qAf": "Wat is −15 + 9?",
+     "options": [
+      "−6",
+      "6",
+      "−24",
+      "24"
+     ],
+     "optionsAf": [
+      "−6",
+      "6",
+      "−24",
+      "24"
+     ],
+     "answer": 0,
+     "explain": "The difference is 6. −15 is further from 0, so the answer is negative.",
+     "explainAf": "Die verskil is 6. −15 is verder van 0 af, so die antwoord is negatief."
+    },
+    {
+     "type": "mcq",
+     "topic": "m18",
+     "q": "Which sum has the same answer as 4 − (−7)?",
+     "qAf": "Watter som het dieselfde antwoord as 4 − (−7)?",
+     "options": [
+      "4 + 7",
+      "4 − 7",
+      "−4 + 7",
+      "−4 − 7"
+     ],
+     "optionsAf": [
+      "4 + 7",
+      "4 − 7",
+      "−4 + 7",
+      "−4 − 7"
+     ],
+     "answer": 0,
+     "explain": "Subtracting −7 is the same as adding its opposite, 7.",
+     "explainAf": "Om −7 af te trek, is dieselfde as om sy teenoorgestelde, 7, by te tel."
+    },
+    {
+     "type": "mcq",
+     "topic": "m19",
+     "q": "What is the next term? 11; 5; −1; −7; …",
+     "qAf": "Wat is die volgende term? 11; 5; −1; −7; …",
+     "options": [
+      "−13",
+      "−1",
+      "−14",
+      "13"
+     ],
+     "optionsAf": [
+      "−13",
+      "−1",
+      "−14",
+      "13"
+     ],
+     "answer": 0,
+     "explain": "Subtract 6 every time: −7 − 6 = −13.",
+     "explainAf": "Trek elke keer 6 af: −7 − 6 = −13."
+    },
+    {
+     "type": "mcq",
+     "topic": "m20",
+     "skill": "application",
+     "q": "You want to know what sport the learners of your school like. Which sample is the best?",
+     "qAf": "Jy wil weet van watter sport die leerders van jou skool hou. Watter steekproef is die beste?",
+     "options": [
+      "10 learners from every grade, drawn from a hat",
+      "The first rugby team",
+      "Your five best friends",
+      "All the learners at the swimming pool"
+     ],
+     "optionsAf": [
+      "10 leerders uit elke graad, uit ’n hoed getrek",
+      "Die eerste rugbyspan",
+      "Jou vyf beste vriende",
+      "Al die leerders by die swembad"
+     ],
+     "answer": 0,
+     "explain": "Everybody must have the same chance to be chosen. The other samples are biased.",
+     "explainAf": "Almal moet dieselfde kans hê om gekies te word. Die ander steekproewe is bevooroordeeld."
+    },
+    {
+     "type": "mcq",
+     "topic": "m20",
+     "skill": "application",
+     "q": "Five players earn R200, R210, R220, R230 and R2 000. Which one best describes what a player usually earns?",
+     "qAf": "Vyf spelers verdien R200, R210, R220, R230 en R2 000. Watter een beskryf die beste wat ’n speler gewoonlik verdien?",
+     "options": [
+      "The median",
+      "The mean",
+      "The range",
+      "The biggest number"
+     ],
+     "optionsAf": [
+      "Die mediaan",
+      "Die gemiddelde",
+      "Die variasiewydte",
+      "Die grootste getal"
+     ],
+     "answer": 0,
+     "explain": "The R2 000 pulls the mean up to R572. The median is R220.",
+     "explainAf": "Die R2 000 trek die gemiddelde op tot R572. Die mediaan is R220."
+    },
+    {
+     "type": "mcq",
+     "topic": "m20",
+     "q": "Which graph is best for the masses of 60 learners in the intervals 30–40 kg, 40–50 kg and 50–60 kg?",
+     "qAf": "Watter grafiek is die beste vir die massas van 60 leerders in die intervalle 30–40 kg, 40–50 kg en 50–60 kg?",
+     "options": [
+      "A histogram",
+      "A pie chart",
+      "A double bar graph",
+      "A stem-and-leaf display"
+     ],
+     "optionsAf": [
+      "’n Histogram",
+      "’n Sirkelgrafiek",
+      "’n Dubbelstaafgrafiek",
+      "’n Stam-en-blaar-diagram"
+     ],
+     "answer": 0,
+     "explain": "The data are numbers in intervals that follow each other, so the bars touch.",
+     "explainAf": "Die data is getalle in intervalle wat op mekaar volg, so die stawe raak."
+    },
+    {
+     "type": "mcq",
+     "topic": "m21",
+     "skill": "application",
+     "q": "You spin the spinner once. All the sectors are equal. What is the probability of a 1?",
+     "qAf": "Jy draai die tolletjie een keer. Al die sektore is ewe groot. Wat is die waarskynlikheid van ’n 1?",
+     "svg": "<svg viewBox=\"0 0 200 200\" width=\"200\" style=\"max-width:100%;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-family=\"inherit\" font-size=\"15\"><circle cx=\"100\" cy=\"100\" r=\"80\"/><path d=\"M100 100 L100.0 20.0\"/><text x=\"120.7\" y=\"55.1\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><path d=\"M100 100 L156.6 43.4\"/><text x=\"149.9\" y=\"84.3\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><path d=\"M100 100 L180.0 100.0\"/><text x=\"149.9\" y=\"125.7\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><path d=\"M100 100 L156.6 156.6\"/><text x=\"120.7\" y=\"154.9\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><path d=\"M100 100 L100.0 180.0\"/><text x=\"79.3\" y=\"154.9\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><path d=\"M100 100 L43.4 156.6\"/><text x=\"50.1\" y=\"125.7\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><path d=\"M100 100 L20.0 100.0\"/><text x=\"50.1\" y=\"84.3\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><path d=\"M100 100 L43.4 43.4\"/><text x=\"79.3\" y=\"55.1\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text></svg>",
+     "options": [
+      "3/8",
+      "1/8",
+      "1/5",
+      "3/5"
+     ],
+     "optionsAf": [
+      "3/8",
+      "1/8",
+      "1/5",
+      "3/5"
+     ],
+     "answer": 0,
+     "explain": "Three of the 8 equal sectors have a 1.",
+     "explainAf": "Drie van die 8 gelyke sektore het ’n 1."
+    },
+    {
+     "type": "mcq",
+     "topic": "m21",
+     "skill": "application",
+     "q": "A coin lands on heads four times in a row. What is the probability of heads on the next throw?",
+     "qAf": "’n Munt val vier keer na mekaar op kop. Wat is die waarskynlikheid van kop by die volgende gooi?",
+     "options": [
+      "1/2",
+      "1/5",
+      "4/5",
+      "1"
+     ],
+     "optionsAf": [
+      "1/2",
+      "1/5",
+      "4/5",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The coin does not remember the earlier throws.",
+     "explainAf": "Die munt onthou nie die vorige gooie nie."
+    }
+   ]
+  },
+  {
+   "title": "Work it out",
+   "titleAf": "Bereken dit",
+   "intro": "Do your working on paper, without a calculator. Type only the number.",
+   "introAf": "Doen jou bewerkings op papier, sonder ’n sakrekenaar. Tik net die getal.",
+   "questions": [
+    {
+     "type": "num",
+     "topic": "m18",
+     "marks": 1,
+     "q": "Work out −8 − 13.",
+     "qAf": "Bereken −8 − 13.",
+     "answer": -21,
+     "tol": 0,
+     "working": [
+      "−8 − 13 = −8 + (−13) = −21"
+     ],
+     "workingAf": [
+      "−8 − 13 = −8 + (−13) = −21"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m18",
+     "marks": 1,
+     "q": "Work out −12 − (−20).",
+     "qAf": "Bereken −12 − (−20).",
+     "answer": 8,
+     "tol": 0,
+     "working": [
+      "−12 − (−20) = −12 + 20 = 8"
+     ],
+     "workingAf": [
+      "−12 − (−20) = −12 + 20 = 8"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m18",
+     "marks": 2,
+     "skill": "application",
+     "q": "At 05:00 it is −6 °C in Sutherland. By 12:00 it is 17 degrees warmer, and by 22:00 it is 14 degrees colder than at 12:00. What is the temperature at 22:00?",
+     "qAf": "Om 05:00 is dit −6 °C op Sutherland. Teen 12:00 is dit 17 grade warmer, en teen 22:00 is dit 14 grade kouer as om 12:00. Wat is die temperatuur om 22:00?",
+     "answer": -3,
+     "tol": 0,
+     "unit": "°C",
+     "unitAf": "°C",
+     "working": [
+      "At 12:00: −6 + 17 = 11",
+      "At 22:00: 11 − 14 = −3"
+     ],
+     "workingAf": [
+      "Om 12:00: −6 + 17 = 11",
+      "Om 22:00: 11 − 14 = −3"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m19",
+     "marks": 1,
+     "q": "What is the value of p − q if p = −4 and q = 9?",
+     "qAf": "Wat is die waarde van p − q as p = −4 en q = 9?",
+     "answer": -13,
+     "tol": 0,
+     "working": [
+      "−4 − 9 = −13"
+     ],
+     "workingAf": [
+      "−4 − 9 = −13"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m19",
+     "marks": 1,
+     "q": "Find x: x + 15 = 6",
+     "qAf": "Vind x: x + 15 = 6",
+     "answer": -9,
+     "tol": 0,
+     "working": [
+      "What plus 15 is 6? 6 − 15 = −9"
+     ],
+     "workingAf": [
+      "Wat plus 15 is 6? 6 − 15 = −9"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m19",
+     "marks": 2,
+     "skill": "application",
+     "q": "The rule of a sequence is 12 − 5 × n. What is the 10th term?",
+     "qAf": "Die reël van ’n ry is 12 − 5 × n. Wat is die 10de term?",
+     "answer": -38,
+     "tol": 0,
+     "working": [
+      "12 − 5 × 10 = 12 − 50 = −38"
+     ],
+     "workingAf": [
+      "12 − 5 × 10 = 12 − 50 = −38"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m20",
+     "marks": 1,
+     "q": "The stem-and-leaf display shows the ages of nine players. 1 | 4 means 14. What is the median age?",
+     "qAf": "Die stam-en-blaar-diagram wys die ouderdomme van nege spelers. 1 | 4 beteken 14. Wat is die mediaan?",
+     "svg": "<table class=\"mx-data\"><tr><td>1</td><td>4 &nbsp; 8 &nbsp; 9</td></tr><tr><td>2</td><td>0 &nbsp; 3 &nbsp; 3 &nbsp; 7</td></tr><tr><td>3</td><td>1 &nbsp; 5</td></tr></table>",
+     "answer": 23,
+     "tol": 0,
+     "unit": "years",
+     "unitAf": "jaar",
+     "working": [
+      "In order: 14, 18, 19, 20, 23, 23, 27, 31, 35",
+      "The fifth of the nine numbers is in the middle: 23"
+     ],
+     "workingAf": [
+      "In volgorde: 14, 18, 19, 20, 23, 23, 27, 31, 35",
+      "Die vyfde van die nege getalle is in die middel: 23"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m20",
+     "marks": 2,
+     "q": "Five learners score 6, 9, 4, 8 and 8. What is the mean?",
+     "qAf": "Vyf leerders behaal 6, 9, 4, 8 en 8. Wat is die gemiddelde?",
+     "answer": 7,
+     "tol": 0,
+     "working": [
+      "6 + 9 + 4 + 8 + 8 = 35",
+      "35 ÷ 5 = 7"
+     ],
+     "workingAf": [
+      "6 + 9 + 4 + 8 + 8 = 35",
+      "35 ÷ 5 = 7"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m20",
+     "marks": 1,
+     "skill": "application",
+     "q": "In a pie chart, 35% of 80 learners walk to school. How many learners is that?",
+     "qAf": "In ’n sirkelgrafiek stap 35% van 80 leerders skool toe. Hoeveel leerders is dit?",
+     "answer": 28,
+     "tol": 0,
+     "unit": "learners",
+     "unitAf": "leerders",
+     "working": [
+      "35/100 × 80 = 28"
+     ],
+     "workingAf": [
+      "35/100 × 80 = 28"
+     ]
+    },
+    {
+     "type": "num",
+     "topic": "m21",
+     "marks": 2,
+     "skill": "application",
+     "q": "You throw a die 90 times. How many times do you expect a number bigger than 4?",
+     "qAf": "Jy gooi ’n dobbelsteen 90 keer. Hoeveel keer verwag jy ’n getal groter as 4?",
+     "answer": 30,
+     "tol": 0,
+     "unit": "times",
+     "unitAf": "keer",
+     "working": [
+      "5 and 6 are bigger than 4, so the probability is 2/6 = 1/3",
+      "90 ÷ 3 = 30"
+     ],
+     "workingAf": [
+      "5 en 6 is groter as 4, so die waarskynlikheid is 2/6 = 1/3",
+      "90 ÷ 3 = 30"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Match and order",
+   "titleAf": "Pas en orden",
+   "intro": "Every correct link or step earns a mark.",
+   "introAf": "Elke regte skakel of stap kry ’n punt.",
+   "questions": [
+    {
+     "type": "match",
+     "topic": "m20",
+     "q": "The data is 3; 5; 5; 8; 14. Match each word to its value.",
+     "qAf": "Die data is 3; 5; 5; 8; 14. Pas elke woord by sy waarde.",
+     "pairs": [
+      [
+       "Mean",
+       "7"
+      ],
+      [
+       "Mode",
+       "5, because it comes most often"
+      ],
+      [
+       "Range",
+       "11"
+      ],
+      [
+       "Highest value",
+       "14"
+      ]
+     ],
+     "pairsAf": [
+      [
+       "Gemiddelde",
+       "7"
+      ],
+      [
+       "Modus",
+       "5, want dit kom die meeste voor"
+      ],
+      [
+       "Variasiewydte",
+       "11"
+      ],
+      [
+       "Hoogste waarde",
+       "14"
+      ]
+     ],
+     "explain": "Mean: 3 + 5 + 5 + 8 + 14 = 35 and 35 ÷ 5 = 7. Range: 14 − 3 = 11.",
+     "explainAf": "Gemiddelde: 3 + 5 + 5 + 8 + 14 = 35 en 35 ÷ 5 = 7. Variasiewydte: 14 − 3 = 11.",
+     "skill": "application"
+    },
+    {
+     "type": "order",
+     "topic": "m21",
+     "q": "You throw a normal die. Put the events in order from least likely to most likely.",
+     "qAf": "Jy gooi ’n gewone dobbelsteen. Sit die gebeurtenisse in volgorde van die minste waarskynlik na die mees waarskynlik.",
+     "steps": [
+      "A 7",
+      "A 6",
+      "An even number",
+      "A number smaller than 6"
+     ],
+     "stepsAf": [
+      "’n 7",
+      "’n 6",
+      "’n Ewe getal",
+      "’n Getal kleiner as 6"
+     ],
+     "explain": "The probabilities are 0, 1/6, 3/6 and 5/6.",
+     "explainAf": "Die waarskynlikhede is 0, 1/6, 3/6 en 5/6.",
+     "skill": "application"
+    }
+   ]
+  }
+ ]
+}

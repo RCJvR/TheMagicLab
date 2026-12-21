@@ -338,6 +338,20 @@
       }
     },
     {
+      "id": "math-magician-gr7",
+      "file": "math-magician-gr7.json",
+      "path": "math-magician/gr7",
+      "grade": 7,
+      "subject": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      },
+      "part": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      }
+    },
+    {
       "id": "science-sage-gr7-life",
       "file": "science-sage-gr7-life.json",
       "path": "science-sage/gr7/life",
