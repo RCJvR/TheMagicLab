@@ -148,6 +148,7 @@ MathMagician.registerChapter(5, {
   <div class="example-step"><span class="step-num">2</span><span>r = 1/2, so the 5th height is 64 × (1/2)⁴ = 64 ÷ 16 = <strong>4 cm</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Check differences first. Constant difference: linear (Tₙ = dn + c). Constant ratio: geometric. Neither: look for squares, cubes or another rule.</span></div>
+          <div class="g8-sim" data-sim="501"></div>
         `
       },
       questions: [
@@ -181,6 +182,7 @@ Matches (Tₙ)  4   7  10  13</div>
   <div class="example-step"><span class="step-num">4</span><span>Which picture uses 100 matches? 3n + 1 = 100, so 3n = 99 and <strong>n = 33</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>To find the position n of a given term, set the rule equal to the term and solve. If n is not a whole number, the term is not in the pattern.</span></div>
+          <div class="g8-sim" data-sim="502"></div>
         `
       },
       questions: [

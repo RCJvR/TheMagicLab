@@ -199,6 +199,7 @@ ikosaëder       driehoeke      20   12   30</div>
 <p>'n <strong>Silinder</strong> het twee plat sirkelvormige vlakke en een geboë oppervlak; sy net is twee sirkels en 'n reghoek so lank soos die omtrek. 'n <strong>Sfeer</strong> is heeltemal rond: elke punt op sy oppervlak is ewe ver (die radius) van die middelpunt af. Nie een is 'n veelvlak nie, want hulle het geboë oppervlakke.</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>In die net van 'n silinder is die reghoek se lengte 2πr, die omtrek van die sirkel, sodat dit presies een keer rondom vou.</span></div>
+          <div class="g8-sim" data-sim="1701"></div>
         `
       },
       questions: [

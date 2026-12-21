@@ -302,6 +302,7 @@ MathMagician.registerChapter(18, {
 <div class="mf-fig" data-fig='{"t":"line","xs":["Ma","Di","Wo","Do","Vr"],"ys":[18,21,25,22,16],"ylab":"°C","h":180}'></div>
 <p>Die gebroke-lyngrafiek wys hoe die temperatuur tot 'n maksimum op Woensdag styg en dan daal.</p>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Elke grafiek het 'n opskrif nodig, benoemde asse met eenhede, en 'n sleutel as daar meer as een datastel is.</span></div>
+          <div class="g8-sim" data-sim="1801"></div>
         `
       },
       questions: [

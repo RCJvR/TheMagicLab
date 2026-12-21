@@ -220,6 +220,7 @@ MathMagician.registerChapter(4, {
   <div class="example-step"><span class="step-num">2</span><span>3ˣ = 3⁴, so <strong>x = 4</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>−2² = −4 maar (−2)² = 4. Die eksponent behoort net aan wat direk voor dit staan.</span></div>
+          <div class="g8-sim" data-sim="401"></div>
         `
       },
       questions: [
@@ -259,6 +260,7 @@ MathMagician.registerChapter(4, {
   <div class="example-step"><span class="step-num">2</span><span>10⁻² ÷ (7 × 10⁻⁶) = (1/7) × 10⁴ ≈ 0,143 × 10⁴ ≈ <strong>1 430 selle</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>As die eerste deel van jou antwoord nie tussen 1 en 10 is nie, skuif die komma en pas die mag aan: 0,5 × 10³ = 5 × 10².</span></div>
+          <div class="g8-sim" data-sim="402"></div>
         `
       },
       questions: [

@@ -198,6 +198,7 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">2</span><span>(n − 2) × 180 = 1 440, so n − 2 = 8 en <strong>n = 10</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Die buitehoeke van enige konvekse veelhoek, een by elke hoekpunt, tel altyd op tot 360°.</span></div>
+          <div class="g8-sim" data-sim="1101"></div>
         `
       },
       questions: [
@@ -232,6 +233,7 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">3</span><span>∠ABC = 180° − 123° = <strong>57°</strong> (∠e op 'n reguit lyn)</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Gee 'n rede by elke hoek wat jy vind: "buite∠ van △", "∠e op 'n reguit lyn", "∠-som van △".</span></div>
+          <div class="g8-sim" data-sim="1102"></div>
         `
       },
       questions: [
@@ -267,6 +269,7 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">2</span><span>hoogte ÷ 12 = 1,5 ÷ 2, so hoogte = 12 × 0,75 = <strong>9 m</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Skryf die driehoeke met ooreenstemmende hoekpunte in dieselfde volgorde (△ABC ||| △DEF beteken A↔D, B↔E, C↔F), dan stem die sye ook ooreen.</span></div>
+          <div class="g8-sim" data-sim="1103"></div>
         `
       },
       questions: [

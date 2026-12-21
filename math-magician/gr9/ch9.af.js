@@ -187,6 +187,7 @@ MathMagician.registerChapter(9, {
   <div class="example-step"><span class="step-num">4</span><span>Toets: 9/3 + 8/4 = 3 + 2 = 5 ✓</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Vermenigvuldig ELKE term met die KGN, ook die terme sonder 'n breuk. Sit 'n hakie om 'n teller met twee terme.</span></div>
+          <div class="g8-sim" data-sim="901"></div>
         `
       },
       questions: [
@@ -227,6 +228,7 @@ MathMagician.registerChapter(9, {
   <div class="example-step"><span class="step-num">2</span><span>6x = 54, x = 9. Die lengte is 2x = <strong>18 cm</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Sluit af met 'n sin wat die vraag beantwoord, en toets die antwoord in die oorspronklike storie, nie net in jou vergelyking nie.</span></div>
+          <div class="g8-sim" data-sim="902"></div>
         `
       },
       questions: [

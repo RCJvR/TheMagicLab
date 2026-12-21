@@ -226,6 +226,7 @@ MathMagician.registerChapter(2, {
   <div class="example-step"><span class="step-num">2</span><span>Verskil = 25 − (−18) = 25 + 18 = <strong>43 m</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Die verskil tussen twee waardes is altyd die groter een min die kleiner een, selfs as albei negatief is: −3 − (−11) = 8.</span></div>
+          <div class="g8-sim" data-sim="201"></div>
         `
       },
       questions: [

@@ -187,6 +187,7 @@ MathMagician.registerChapter(9, {
   <div class="example-step"><span class="step-num">4</span><span>Check: 9/3 + 8/4 = 3 + 2 = 5 ✓</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Multiply EVERY term by the LCD, including the terms with no fraction. Put a bracket around a numerator with two terms.</span></div>
+          <div class="g8-sim" data-sim="901"></div>
         `
       },
       questions: [
@@ -227,6 +228,7 @@ MathMagician.registerChapter(9, {
   <div class="example-step"><span class="step-num">2</span><span>6x = 54, x = 9. The length is 2x = <strong>18 cm</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Finish with a sentence that answers the question, and check the answer in the original story, not just in your equation.</span></div>
+          <div class="g8-sim" data-sim="902"></div>
         `
       },
       questions: [

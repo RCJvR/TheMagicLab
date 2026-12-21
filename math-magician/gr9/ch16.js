@@ -235,6 +235,7 @@ rotation 180°                 (x ; y) → (−x ; −y)</div>
   <div class="example-step"><span class="step-num">2</span><span>Q(2 ; 5) → Q'(−5 ; 2): (x ; y) → (−y ; x): <strong>rotation of 90° anticlockwise</strong> about the origin.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Test your rule on a second point. Many rules agree on one point, but only the right one works for all of them.</span></div>
+          <div class="g8-sim" data-sim="1601"></div>
         `
       },
       questions: [
@@ -267,6 +268,7 @@ rotation 180°                 (x ; y) → (−x ; −y)</div>
   <div class="example-step"><span class="step-num">2</span><span>Area of △PQR = ½ × 2 × 2 = 2. Area of △P'Q'R' = ½ × 4 × 4 = 8 = 2² × 2.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>The dashed lines from the origin through each vertex pass through the image vertex: that is how you can check an enlargement drawing.</span></div>
+          <div class="g8-sim" data-sim="1602"></div>
         `
       },
       questions: [

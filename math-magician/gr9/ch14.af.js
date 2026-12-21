@@ -203,6 +203,7 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">2</span><span>Buitereghoek: 12 × 8 = 96 m². Grasperk: 10 × 6 = 60 m². Paadjie = 96 − 60 = <strong>36 m²</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Gebruik π van jou sakrekenaar en rond aan die einde af. Gebruik π ≈ 3,14 net as die vraag so sê.</span></div>
+          <div class="g8-sim" data-sim="1401"></div>
         `
       },
       questions: [
@@ -236,6 +237,7 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">2</span><span>2,5 m² = 2,5 × 10 000 = <strong>25 000 cm²</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>'n Algemene fout is 1 m² = 100 cm². Teken 'n vierkant van 1 m: dit is 100 cm by 100 cm, so dit bevat 10 000 cm².</span></div>
+          <div class="g8-sim" data-sim="1402"></div>
         `
       },
       questions: [

@@ -165,6 +165,7 @@ MathMagician.registerChapter(13, {
   <div class="example-step"><span class="step-num">2</span><span>Sye 6, 7 en 9: 36 + 49 = 85 ≠ 81. <strong>Nee</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Rond eers heel aan die einde af. As 'n antwoord 'n wortelvorm soos √50 is, kan jy dit so laat, of afrond tot 2 desimale (7,07) as die vraag dit vra.</span></div>
+          <div class="g8-sim" data-sim="1301"></div>
         `
       },
       questions: [

@@ -199,6 +199,7 @@ icosahedron     triangles      20   12   30</div>
 <p>A <strong>cylinder</strong> has two flat circular faces and one curved surface; its net is two circles and a rectangle as long as the circumference. A <strong>sphere</strong> is perfectly round: every point on its surface is the same distance (the radius) from the centre. Neither is a polyhedron, because they have curved surfaces.</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>In the net of a cylinder the rectangle's length is 2πr, the circumference of the circle, so that it wraps around exactly once.</span></div>
+          <div class="g8-sim" data-sim="1701"></div>
         `
       },
       questions: [

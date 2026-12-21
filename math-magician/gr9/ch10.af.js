@@ -220,6 +220,7 @@ MathMagician.registerChapter(10, {
 <p><strong>90°:</strong> konstrueer die loodlyn by 'n punt op die lyn.<br><strong>30°:</strong> halveer 'n hoek van 60°.<br><strong>45°:</strong> halveer 'n hoek van 90°.<br><strong>120°:</strong> konstrueer 60° en gebruik die hoek langsaan op die reguit lyn (180° − 60°).</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Moet nooit jou konstruksieboë uitvee nie: hulle is die bewys dat jy die hoek gekonstrueer en nie gemeet het nie.</span></div>
+          <div class="g8-sim" data-sim="1001"></div>
         `
       },
       questions: [
@@ -254,6 +255,7 @@ MathMagician.registerChapter(10, {
 <p>Verleng een sy van jou driehoek. Meet die buitehoek en die twee binnehoeke wat nie langs dit is nie. Die buitehoek is altyd gelyk aan hul som.</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>'n Driehoek met sye 3, 4 en 8 cm kan nie gekonstrueer word nie: die twee korter sye moet saam langer as die langste sy wees.</span></div>
+          <div class="g8-sim" data-sim="1002"></div>
         `
       },
       questions: [
@@ -288,6 +290,7 @@ MathMagician.registerChapter(10, {
   <div class="example-step"><span class="step-num">3</span><span>Verbind DC en BC. Albei pare oorstaande sye is gelyk, so ABCD is 'n parallelogram.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>'n Vierkant is 'n spesiale reghoek EN 'n spesiale ruit, so sy hoeklyne het albei stelle eienskappe.</span></div>
+          <div class="g8-sim" data-sim="1003"></div>
         `
       },
       questions: [

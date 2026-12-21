@@ -193,6 +193,7 @@ y │ 3   5   7   9  11</div>
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":240,"view":[-1,-1,5,12],"grid":1,"free":true,"axes":{"tx":1,"ty":2},"fn":[{"f":"2*x+3","c":"ac","dom":[0,4.2]}],"pts":{"A":[0,3],"B":[1,5],"C":[2,7],"D":[3,9],"E":[4,11]},"dots":true,"nolab":["A","B","C","D","E"]}'></div>
 <p>Al vyf sê dieselfde ding. In die tabel gaan y met 2 op wanneer x met 1 opgaan, en daardie 2 is die getal waarmee x in die formule vermenigvuldig word. Die 3 is die waarde van y wanneer x = 0, waar die grafiek die y-as sny.</p>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Om 'n formule uit 'n tabel te vind, kyk hoeveel y verander wanneer x met 1 opgaan (dit vermenigvuldig x), en kyk dan wat y is wanneer x = 0 (dit word bygetel).</span></div>
+          <div class="g8-sim" data-sim="601"></div>
         `
       },
       questions: [

@@ -198,6 +198,7 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">2</span><span>(n − 2) × 180 = 1 440, so n − 2 = 8 and <strong>n = 10</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>The exterior angles of any convex polygon, one at each corner, always add up to 360°.</span></div>
+          <div class="g8-sim" data-sim="1101"></div>
         `
       },
       questions: [
@@ -232,6 +233,7 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">3</span><span>∠ABC = 180° − 123° = <strong>57°</strong> (∠s on a str line)</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Give a reason with every angle you find: "ext ∠ of △", "∠s on a str line", "∠ sum of △".</span></div>
+          <div class="g8-sim" data-sim="1102"></div>
         `
       },
       questions: [
@@ -267,6 +269,7 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">2</span><span>height ÷ 12 = 1,5 ÷ 2, so height = 12 × 0,75 = <strong>9 m</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Write the triangles with matching vertices in the same order (△ABC ||| △DEF means A↔D, B↔E, C↔F), then the sides match too.</span></div>
+          <div class="g8-sim" data-sim="1103"></div>
         `
       },
       questions: [

@@ -149,6 +149,7 @@ MathMagician.registerChapter(3, {
   <div class="example-step"><span class="step-num">5</span><span>Mixed numbers first become improper fractions: <span class="math">√(2 1/4) = √(9/4) = 3/2 = 1 1/2</span></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>A square of a number between 0 and 1 is smaller than the number: (0,5)² = 0,25. A square root of such a number is bigger: √0,25 = 0,5.</span></div>
+          <div class="g8-sim" data-sim="301"></div>
         `
       },
       questions: [
@@ -183,6 +184,7 @@ MathMagician.registerChapter(3, {
   <div class="example-step"><span class="step-num">3</span><span>Percentage change = −150 ÷ 1 250 × 100% = <strong>−12%</strong>, a decrease of 12%.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Always divide by the ORIGINAL amount, the value before the change.</span></div>
+          <div class="g8-sim" data-sim="302"></div>
         `
       },
       questions: [

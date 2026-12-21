@@ -203,6 +203,7 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">2</span><span>Outer rectangle: 12 × 8 = 96 m². Lawn: 10 × 6 = 60 m². Path = 96 − 60 = <strong>36 m²</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Use π from your calculator and round at the end. Use π ≈ 3,14 only if the question says so.</span></div>
+          <div class="g8-sim" data-sim="1401"></div>
         `
       },
       questions: [
@@ -236,6 +237,7 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">2</span><span>2,5 m² = 2,5 × 10 000 = <strong>25 000 cm²</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>A common mistake is 1 m² = 100 cm². Draw a 1 m square: it is 100 cm by 100 cm, so it holds 10 000 cm².</span></div>
+          <div class="g8-sim" data-sim="1402"></div>
         `
       },
       questions: [

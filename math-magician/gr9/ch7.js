@@ -156,6 +156,7 @@ MathMagician.registerChapter(7, {
   <div class="example-step"><span class="step-num">3</span><span>= <strong>2x² − 3x + 2</strong>, a trinomial.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>By convention we write the number first, then the variables in alphabetical order, and the terms with the highest exponent first: write 3ab, not b3a.</span></div>
+          <div class="g8-sim" data-sim="701"></div>
         `
       },
       questions: [
@@ -194,6 +195,7 @@ MathMagician.registerChapter(7, {
   <div class="example-step"><span class="step-num">3</span><span><span class="math">(3y³)² = 9y⁶</span></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Brackets matter when you substitute negatives: if x = −3, then x² = (−3)² = 9, but −x² = −9.</span></div>
+          <div class="g8-sim" data-sim="702"></div>
         `
       },
       questions: [

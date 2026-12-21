@@ -177,6 +177,7 @@ MathMagician.registerChapter(19, {
   <div class="example-step"><span class="step-num">3</span><span>P(one of each colour) = P(R, B) + P(B, R) = 6/25 + 6/25 = <strong>12/25</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"At least one" is often easiest as 1 − P(none): P(at least one head in two tosses) = 1 − P(TT) = 1 − ¼ = ¾.</span></div>
+          <div class="g8-sim" data-sim="1901"></div>
         `
       },
       questions: [

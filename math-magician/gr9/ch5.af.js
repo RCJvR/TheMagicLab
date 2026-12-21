@@ -148,6 +148,7 @@ MathMagician.registerChapter(5, {
   <div class="example-step"><span class="step-num">2</span><span>r = 1/2, so die 5de hoogte is 64 × (1/2)⁴ = 64 ÷ 16 = <strong>4 cm</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Toets eers die verskille. Konstante verskil: lineêr (Tₙ = dn + c). Konstante verhouding: meetkundig. Nie een nie: soek kwadrate, derdemagte of 'n ander reël.</span></div>
+          <div class="g8-sim" data-sim="501"></div>
         `
       },
       questions: [
@@ -181,6 +182,7 @@ Vuurhoutjies (Tₙ)  4   7  10  13</div>
   <div class="example-step"><span class="step-num">4</span><span>Watter prent gebruik 100 vuurhoutjies? 3n + 1 = 100, so 3n = 99 en <strong>n = 33</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Om die posisie n van 'n gegewe term te vind, stel die reël gelyk aan die term en los op. As n nie 'n heelgetal is nie, is die term nie in die patroon nie.</span></div>
+          <div class="g8-sim" data-sim="502"></div>
         `
       },
       questions: [

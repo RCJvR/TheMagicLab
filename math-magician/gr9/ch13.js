@@ -165,6 +165,7 @@ MathMagician.registerChapter(13, {
   <div class="example-step"><span class="step-num">2</span><span>Sides 6, 7 and 9: 36 + 49 = 85 ≠ 81. <strong>No</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Round only at the very end. If an answer is a surd like √50, you can leave it, or round to 2 decimals (7,07) when the question asks.</span></div>
+          <div class="g8-sim" data-sim="1301"></div>
         `
       },
       questions: [

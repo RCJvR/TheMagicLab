@@ -204,6 +204,7 @@ MathMagician.registerChapter(15, {
   <div class="example-step"><span class="step-num">2</span><span>0,942 m³ × 1 000 = <strong>942 liter</strong> (afgerond)</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Werk in een eenheid: as die lengtes in cm is, is die volume in cm³ = ml. Herlei eers aan die einde na liter.</span></div>
+          <div class="g8-sim" data-sim="1501"></div>
         `
       },
       questions: [
@@ -235,6 +236,7 @@ kubus sy 4 cm: BO = 6 × 16 = 96 cm² (× 4),  V = 64 cm³ (× 8)</div>
   <div class="example-step"><span class="step-num">2</span><span>V = πr²h: r² word (2r)² = 4r², so die volume is <strong>4 keer</strong> so groot.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Lengtes ×k, oppervlaktes ×k², volumes ×k³: tel die dimensies in die eenheid (cm, cm², cm³).</span></div>
+          <div class="g8-sim" data-sim="1502"></div>
         `
       },
       questions: [

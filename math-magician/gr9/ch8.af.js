@@ -182,6 +182,7 @@ MathMagician.registerChapter(8, {
   <div class="example-step"><span class="step-num">2</span><span>−4 × 3 = −12 en −4 + 3 = −1: <strong>−(x − 4)(x + 3)</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>As die eerste term negatief is, haal −1 (of 'n negatiewe gemeenskaplike faktor) uit sodat x² binne die hakie positief is.</span></div>
+          <div class="g8-sim" data-sim="801"></div>
         `
       },
       questions: [
@@ -213,6 +214,7 @@ MathMagician.registerChapter(8, {
   <div class="example-step"><span class="step-num">1</span><span><span class="math">= 4a(a − 2) / (2a) = 2(a − 2) = 2a − 4</span></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>(x + 3)/3 is NIE x + 1 nie: die 3 in die teller is 'n term, nie 'n faktor nie. Net hele hakies of hele faktore kanselleer.</span></div>
+          <div class="g8-sim" data-sim="802"></div>
         `
       },
       questions: [

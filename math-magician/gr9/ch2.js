@@ -226,6 +226,7 @@ MathMagician.registerChapter(2, {
   <div class="example-step"><span class="step-num">2</span><span>Difference = 25 − (−18) = 25 + 18 = <strong>43 m</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>The difference between two values is always the bigger one minus the smaller one, even when both are negative: −3 − (−11) = 8.</span></div>
+          <div class="g8-sim" data-sim="201"></div>
         `
       },
       questions: [

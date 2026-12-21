@@ -23,6 +23,7 @@ MathMagician.registerChapter(20, {
   <div class="example-step"><span class="step-num">5</span><span>Die x-afsnit (11 ; 0): die tenk is leeg ná 11 uur.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Die gradiënt (steilte) van 'n reguit stuk gee die tempo: verandering in y ÷ verandering in x, met eenhede soos liter per uur.</span></div>
+          <div class="g8-sim" data-sim="2001"></div>
         `
       },
       questions: [
@@ -52,6 +53,7 @@ MathMagician.registerChapter(20, {
 </div>
 <div class="mf-fig" data-fig='{"t":"geo","free":true,"w":300,"h":180,"view":[0,0,10,10],"pad":26,"axes":{"x":"tyd","y":"hoogte","o":false},"fn":[{"f":"9.5-0.25*x*x","c":"ac","dom":[0,3]},{"f":"7.25-1.1*(x-3)","c":"gn","dom":[3,9.6]}],"txt":[[4.2,9.0,"vryval","ac"],[6.8,5.4,"valskerm oop","gn"]]}'></div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Besluit eers of die grafiek verbind moet word: tyd, hoogte en temperatuur is kontinu; die aantal mense of items is diskreet.</span></div>
+          <div class="g8-sim" data-sim="2002"></div>
         `
       },
       questions: [
@@ -88,6 +90,7 @@ MathMagician.registerChapter(20, {
 <p><strong>y = c</strong> is 'n horisontale lyn (gradiënt 0). <strong>x = k</strong> is 'n vertikale lyn. <strong>y = mx</strong> gaan deur die oorsprong.</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Toets met 'n derde punt: vir y = −2x + 4 gee x = 1 vir y = 2, en (1 ; 2) moet op jou lyn lê.</span></div>
+          <div class="g8-sim" data-sim="2003"></div>
         `
       },
       questions: [
@@ -126,6 +129,7 @@ MathMagician.registerChapter(20, {
   <div class="example-step"><span class="step-num">2</span><span>4 = 3(2) + c, so c = −2 en die vergelyking is <strong>y = 3x − 2</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Parallelle lyne het dieselfde gradiënt: y = 2x + 1 en y = 2x − 5 ontmoet nooit.</span></div>
+          <div class="g8-sim" data-sim="2004"></div>
         `
       },
       questions: [

@@ -235,6 +235,7 @@ rotasie 180°                   (x ; y) → (−x ; −y)</div>
   <div class="example-step"><span class="step-num">2</span><span>Q(2 ; 5) → Q'(−5 ; 2): (x ; y) → (−y ; x): <strong>rotasie van 90° antikloksgewys</strong> om die oorsprong.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Toets jou reël op 'n tweede punt. Baie reëls stem by een punt ooreen, maar net die regte een werk vir almal.</span></div>
+          <div class="g8-sim" data-sim="1601"></div>
         `
       },
       questions: [
@@ -267,6 +268,7 @@ rotasie 180°                   (x ; y) → (−x ; −y)</div>
   <div class="example-step"><span class="step-num">2</span><span>Oppervlakte van △PQR = ½ × 2 × 2 = 2. Oppervlakte van △P'Q'R' = ½ × 4 × 4 = 8 = 2² × 2.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Die stippellyne van die oorsprong deur elke hoekpunt gaan deur die beeldhoekpunt: so kan jy 'n vergrotingstekening toets.</span></div>
+          <div class="g8-sim" data-sim="1602"></div>
         `
       },
       questions: [

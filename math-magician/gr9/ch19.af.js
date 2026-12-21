@@ -177,6 +177,7 @@ MathMagician.registerChapter(19, {
   <div class="example-step"><span class="step-num">3</span><span>P(een van elke kleur) = P(R, B) + P(B, R) = 6/25 + 6/25 = <strong>12/25</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Ten minste een" is dikwels die maklikste as 1 − P(geen): P(ten minste een kop in twee gooie) = 1 − P(SS) = 1 − ¼ = ¾.</span></div>
+          <div class="g8-sim" data-sim="1901"></div>
         `
       },
       questions: [

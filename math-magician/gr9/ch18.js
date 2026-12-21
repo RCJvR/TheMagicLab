@@ -302,6 +302,7 @@ MathMagician.registerChapter(18, {
 <div class="mf-fig" data-fig='{"t":"line","xs":["Mon","Tue","Wed","Thu","Fri"],"ys":[18,21,25,22,16],"ylab":"°C","h":180}'></div>
 <p>The broken-line graph shows the temperature rising to a maximum on Wednesday and then falling.</p>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Every graph needs a heading, labelled axes with units, and a key when there is more than one data set.</span></div>
+          <div class="g8-sim" data-sim="1801"></div>
         `
       },
       questions: [

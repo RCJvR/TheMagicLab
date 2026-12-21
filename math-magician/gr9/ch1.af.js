@@ -324,6 +324,7 @@ MathMagician.registerChapter(1, {
   <div class="example-step"><span class="step-num">3</span><span>Antwoord: 07:36.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Deel gelykop in die grootste groepe" vra vir die GGD; "gebeur weer saam" vra vir die KGV.</span></div>
+          <div class="g8-sim" data-sim="101"></div>
         `
       },
       questions: [
@@ -363,6 +364,7 @@ MathMagician.registerChapter(1, {
   <div class="example-step"><span class="step-num">3</span><span>4 werkers: 60 ÷ 4 = <strong>15 dae</strong>. Minder werkers, meer dae.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Vra jouself: as een hoeveelheid verdubbel, verdubbel die ander (direk) of halveer dit (omgekeerd)?</span></div>
+          <div class="g8-sim" data-sim="102"></div>
         `
       },
       questions: [
@@ -412,6 +414,7 @@ Totale uitgawes            R11 200
 Spaargeld: 12 400 − 11 200 = R1 200</div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>'n Persentasie-toename van r% beteken vermenigvuldig met (1 + r/100); 'n afname beteken vermenigvuldig met (1 − r/100).</span></div>
+          <div class="g8-sim" data-sim="103"></div>
         `
       },
       questions: [

@@ -149,6 +149,7 @@ MathMagician.registerChapter(3, {
   <div class="example-step"><span class="step-num">5</span><span>Gemengde getalle word eers onegte breuke: <span class="math">√(2 1/4) = √(9/4) = 3/2 = 1 1/2</span></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Die kwadraat van 'n getal tussen 0 en 1 is kleiner as die getal: (0,5)² = 0,25. Die vierkantswortel van so 'n getal is groter: √0,25 = 0,5.</span></div>
+          <div class="g8-sim" data-sim="301"></div>
         `
       },
       questions: [
@@ -183,6 +184,7 @@ MathMagician.registerChapter(3, {
   <div class="example-step"><span class="step-num">3</span><span>Persentasieverandering = −150 ÷ 1 250 × 100% = <strong>−12%</strong>, 'n afname van 12%.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Deel altyd deur die OORSPRONKLIKE bedrag, die waarde voor die verandering.</span></div>
+          <div class="g8-sim" data-sim="302"></div>
         `
       },
       questions: [

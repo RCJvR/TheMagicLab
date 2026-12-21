@@ -324,6 +324,7 @@ MathMagician.registerChapter(1, {
   <div class="example-step"><span class="step-num">3</span><span>Answer: 07:36.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Share equally into the biggest groups" asks for the HCF; "happen together again" asks for the LCM.</span></div>
+          <div class="g8-sim" data-sim="101"></div>
         `
       },
       questions: [
@@ -363,6 +364,7 @@ MathMagician.registerChapter(1, {
   <div class="example-step"><span class="step-num">3</span><span>4 workers: 60 ÷ 4 = <strong>15 days</strong>. Fewer workers, more days.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Ask yourself: if one quantity doubles, does the other double (direct) or halve (indirect)?</span></div>
+          <div class="g8-sim" data-sim="102"></div>
         `
       },
       questions: [
@@ -412,6 +414,7 @@ Total expenses            R11 200
 Savings: 12 400 − 11 200 = R1 200</div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>A percentage increase of r% means multiply by (1 + r/100); a decrease means multiply by (1 − r/100).</span></div>
+          <div class="g8-sim" data-sim="103"></div>
         `
       },
       questions: [

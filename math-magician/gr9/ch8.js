@@ -182,6 +182,7 @@ MathMagician.registerChapter(8, {
   <div class="example-step"><span class="step-num">2</span><span>−4 × 3 = −12 and −4 + 3 = −1: <strong>−(x − 4)(x + 3)</strong></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>If the first term is negative, take out −1 (or a negative common factor) so that x² is positive inside the bracket.</span></div>
+          <div class="g8-sim" data-sim="801"></div>
         `
       },
       questions: [
@@ -213,6 +214,7 @@ MathMagician.registerChapter(8, {
   <div class="example-step"><span class="step-num">1</span><span><span class="math">= 4a(a − 2) / (2a) = 2(a − 2) = 2a − 4</span></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>(x + 3)/3 is NOT x + 1: the 3 in the numerator is a term, not a factor. Only whole brackets or whole factors cancel.</span></div>
+          <div class="g8-sim" data-sim="802"></div>
         `
       },
       questions: [

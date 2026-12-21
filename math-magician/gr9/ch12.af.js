@@ -206,6 +206,7 @@ MathMagician.registerChapter(12, {
   <div class="example-step"><span class="step-num">3</span><span>5x + 5 = 180, so <strong>x = 35</strong>; die hoeke is 80° en 100°.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Ooreenk", "verwiss" en "ko-binne" is net geldige redes as die lyne parallel is: noem altyd die parallelle lyne.</span></div>
+          <div class="g8-sim" data-sim="1201"></div>
         `
       },
       questions: [

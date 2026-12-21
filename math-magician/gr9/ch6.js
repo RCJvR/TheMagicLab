@@ -193,6 +193,7 @@ y │ 3   5   7   9  11</div>
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":240,"view":[-1,-1,5,12],"grid":1,"free":true,"axes":{"tx":1,"ty":2},"fn":[{"f":"2*x+3","c":"ac","dom":[0,4.2]}],"pts":{"A":[0,3],"B":[1,5],"C":[2,7],"D":[3,9],"E":[4,11]},"dots":true,"nolab":["A","B","C","D","E"]}'></div>
 <p>All five say the same thing. In the table y goes up by 2 when x goes up by 1, and that 2 is the number x is multiplied by in the formula. The 3 is the value of y when x = 0, where the graph cuts the y-axis.</p>
 <div class="tip-box"><span class="tip-icon">💡</span><span>To find a formula from a table, find how much y changes when x goes up by 1 (that multiplies x), then find y when x = 0 (that is added).</span></div>
+          <div class="g8-sim" data-sim="601"></div>
         `
       },
       questions: [

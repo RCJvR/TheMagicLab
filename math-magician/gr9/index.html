@@ -29,6 +29,12 @@
   <script src="../exam-practice.js"></script>
   <script src="../explore-data.js"></script>
   <script src="../lesson-explore.js"></script>
+  <script src="../gr8/sims.js"></script>
+  <script src="sims.js"></script>
+  <script src="sims-a.js"></script>
+  <script src="sims-b.js"></script>
+  <script src="sims-c.js"></script>
+  <script src="sims-d.js"></script>
   <script src="../mobile-nav.js"></script>
   <script src="../proof-practice.js"></script>
   <link rel="stylesheet" href="../figs.css">
@@ -1019,6 +1025,7 @@ function renderLesson() {
     newScript.textContent = oldScript.textContent;
     oldScript.replaceWith(newScript);
   });
+  if (window.MMSims8) MMSims8.mount(lessonPanel, currentLang);
   if (window.MMExplore) MMExplore.decorate({ grade: 9, topic: t, lang: currentLang, panel: lessonPanel });
   lucide.createIcons();
 }

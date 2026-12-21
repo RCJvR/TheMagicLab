@@ -220,6 +220,7 @@ MathMagician.registerChapter(10, {
 <p><strong>90°:</strong> construct the perpendicular at a point on the line.<br><strong>30°:</strong> bisect a 60° angle.<br><strong>45°:</strong> bisect a 90° angle.<br><strong>120°:</strong> construct 60° and use the angle next to it on the straight line (180° − 60°).</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Never erase your construction arcs: they are the proof that you constructed the angle and did not measure it.</span></div>
+          <div class="g8-sim" data-sim="1001"></div>
         `
       },
       questions: [
@@ -254,6 +255,7 @@ MathMagician.registerChapter(10, {
 <p>Extend one side of your triangle. Measure the exterior angle and the two interior angles that are not next to it. The exterior angle always equals their sum.</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>A triangle with sides 3, 4 and 8 cm cannot be constructed: the two shorter sides must add up to more than the longest side.</span></div>
+          <div class="g8-sim" data-sim="1002"></div>
         `
       },
       questions: [
@@ -288,6 +290,7 @@ MathMagician.registerChapter(10, {
   <div class="example-step"><span class="step-num">3</span><span>Join DC and BC. Both pairs of opposite sides are equal, so ABCD is a parallelogram.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>A square is a special rectangle AND a special rhombus, so its diagonals have both sets of properties.</span></div>
+          <div class="g8-sim" data-sim="1003"></div>
         `
       },
       questions: [

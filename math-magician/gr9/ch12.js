@@ -206,6 +206,7 @@ MathMagician.registerChapter(12, {
   <div class="example-step"><span class="step-num">3</span><span>5x + 5 = 180, so <strong>x = 35</strong>; the angles are 80° and 100°.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Corresp", "alt" and "co-int" are only valid reasons when the lines are parallel: always mention the parallel lines.</span></div>
+          <div class="g8-sim" data-sim="1201"></div>
         `
       },
       questions: [

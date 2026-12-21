@@ -345,6 +345,7 @@ MathMagician.registerChapter(15, {
   <div class="example-step"><span class="step-num">2</span><span>0,942 m³ × 1 000 = <strong>942 litres</strong> (rounded)</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Work in one unit: if the lengths are in cm, the volume is in cm³ = ml. Convert to litres only at the end.</span></div>
+          <div class="g8-sim" data-sim="1501"></div>
         `
       },
       questions: [
@@ -376,6 +377,7 @@ cube side 4 cm: SA = 6 × 16 = 96 cm² (× 4),  V = 64 cm³ (× 8)</div>
   <div class="example-step"><span class="step-num">2</span><span>V = πr²h: r² becomes (2r)² = 4r², so the volume is <strong>4 times</strong> as big.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Lengths ×k, areas ×k², volumes ×k³: count the dimensions in the unit (cm, cm², cm³).</span></div>
+          <div class="g8-sim" data-sim="1502"></div>
         `
       },
       questions: [

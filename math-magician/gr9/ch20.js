@@ -23,6 +23,7 @@ MathMagician.registerChapter(20, {
   <div class="example-step"><span class="step-num">5</span><span>The x-intercept (11 ; 0): the tank is empty after 11 hours.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>The gradient (steepness) of a straight piece tells you the rate: change in y ÷ change in x, with units such as litres per hour.</span></div>
+          <div class="g8-sim" data-sim="2001"></div>
         `
       },
       questions: [
@@ -52,6 +53,7 @@ MathMagician.registerChapter(20, {
 </div>
 <div class="mf-fig" data-fig='{"t":"geo","free":true,"w":300,"h":180,"view":[0,0,10,10],"pad":26,"axes":{"x":"time","y":"height","o":false},"fn":[{"f":"9.5-0.25*x*x","c":"ac","dom":[0,3]},{"f":"7.25-1.1*(x-3)","c":"gn","dom":[3,9.6]}],"txt":[[4.2,9.0,"free fall","ac"],[6.8,5.4,"parachute open","gn"]]}'></div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Decide first whether the graph should be joined: time, height and temperature are continuous; number of people or items is discrete.</span></div>
+          <div class="g8-sim" data-sim="2002"></div>
         `
       },
       questions: [
@@ -88,6 +90,7 @@ MathMagician.registerChapter(20, {
 <p><strong>y = c</strong> is a horizontal line (gradient 0). <strong>x = k</strong> is a vertical line. <strong>y = mx</strong> passes through the origin.</p>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Check with a third point: for y = −2x + 4, x = 1 gives y = 2, and (1 ; 2) must lie on your line.</span></div>
+          <div class="g8-sim" data-sim="2003"></div>
         `
       },
       questions: [
@@ -126,6 +129,7 @@ MathMagician.registerChapter(20, {
   <div class="example-step"><span class="step-num">2</span><span>4 = 3(2) + c, so c = −2 and the equation is <strong>y = 3x − 2</strong>.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Parallel lines have the same gradient: y = 2x + 1 and y = 2x − 5 never meet.</span></div>
+          <div class="g8-sim" data-sim="2004"></div>
         `
       },
       questions: [

@@ -156,6 +156,7 @@ MathMagician.registerChapter(7, {
   <div class="example-step"><span class="step-num">3</span><span>= <strong>2x² − 3x + 2</strong>, 'n drieterm.</span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Volgens konvensie skryf ons eers die getal, dan die veranderlikes in alfabetiese volgorde, en die terme met die hoogste eksponent eerste: skryf 3ab, nie b3a nie.</span></div>
+          <div class="g8-sim" data-sim="701"></div>
         `
       },
       questions: [
@@ -194,6 +195,7 @@ MathMagician.registerChapter(7, {
   <div class="example-step"><span class="step-num">3</span><span><span class="math">(3y³)² = 9y⁶</span></span></div>
 </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Hakies maak saak wanneer jy negatiewe getalle vervang: as x = −3, dan x² = (−3)² = 9, maar −x² = −9.</span></div>
+          <div class="g8-sim" data-sim="702"></div>
         `
       },
       questions: [
