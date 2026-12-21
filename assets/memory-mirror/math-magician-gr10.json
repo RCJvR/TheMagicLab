@@ -1,0 +1,1139 @@
+{
+ "id": "math-magician-gr10",
+ "decks": [
+  {
+   "lesson": "ch1",
+   "title": {
+    "en": "Algebraic Expressions (Surds & Factorisation)",
+    "af": "Algebraïese Uitdrukkings (Wortelvorme & Faktorisering)"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "g10c1-01",
+     "q": "How do you tell a rational number from an irrational one?",
+     "a": "Rational: can be written as a fraction of two integers, so its decimal ends or recurs. Irrational: its decimal never ends and never recurs, like √2 or π.",
+     "qAf": "Hoe onderskei jy ’n rasionale getal van ’n irrasionale getal?",
+     "aAf": "Rasionaal: kan as ’n breuk van twee heelgetalle geskryf word, dus eindig of herhaal sy desimaal. Irrasionaal: sy desimaal eindig nooit en herhaal nooit, soos √2 of π."
+    },
+    {
+     "id": "g10c1-02",
+     "q": "Between which two integers does √30 lie?",
+     "a": "Between 5 and 6, because 25 < 30 < 36.",
+     "qAf": "Tussen watter twee heelgetalle lê √30?",
+     "aAf": "Tussen 5 en 6, want 25 < 30 < 36."
+    },
+    {
+     "id": "g10c1-03",
+     "q": "Simplify √72.",
+     "a": "√72 = √(36 × 2) = 6√2. Look for the biggest square factor.",
+     "qAf": "Vereenvoudig √72.",
+     "aAf": "√72 = √(36 × 2) = 6√2. Soek die grootste vierkantfaktor."
+    },
+    {
+     "id": "g10c1-04",
+     "q": "Expand (2x − 3)².",
+     "a": "4x² − 12x + 9. Do not forget the middle term, which is twice the product.",
+     "qAf": "Vermenigvuldig (2x − 3)² uit.",
+     "aAf": "4x² − 12x + 9. Moenie die middelterm vergeet nie: dit is twee keer die produk."
+    },
+    {
+     "id": "g10c1-05",
+     "q": "Expand (x + 2)(x² − 3x + 4).",
+     "a": "x³ − 3x² + 4x + 2x² − 6x + 8 = x³ − x² − 2x + 8",
+     "qAf": "Vermenigvuldig (x + 2)(x² − 3x + 4) uit.",
+     "aAf": "x³ − 3x² + 4x + 2x² − 6x + 8 = x³ − x² − 2x + 8"
+    },
+    {
+     "id": "g10c1-06",
+     "q": "In what order do you try the factorising methods?",
+     "a": "Common factor first. Then two terms: difference of squares, or sum or difference of cubes. Three terms: trinomial. Four terms: grouping.",
+     "qAf": "In watter volgorde probeer jy die faktoriseringsmetodes?",
+     "aAf": "Eers die gemeenskaplike faktor. Dan twee terme: verskil van kwadrate, of som of verskil van kubusse. Drie terme: trinoom. Vier terme: groepering."
+    },
+    {
+     "id": "g10c1-07",
+     "q": "Factorise 6x² + x − 2.",
+     "a": "(3x + 2)(2x − 1). Check: −3x + 4x = x.",
+     "qAf": "Faktoriseer 6x² + x − 2.",
+     "aAf": "(3x + 2)(2x − 1). Toets: −3x + 4x = x."
+    },
+    {
+     "id": "g10c1-08",
+     "q": "How do a³ + b³ and a³ − b³ factorise?",
+     "a": "a³ + b³ = (a + b)(a² − ab + b²) and a³ − b³ = (a − b)(a² + ab + b²)",
+     "qAf": "Hoe faktoriseer a³ + b³ en a³ − b³?",
+     "aAf": "a³ + b³ = (a + b)(a² − ab + b²) en a³ − b³ = (a − b)(a² + ab + b²)"
+    },
+    {
+     "id": "g10c1-09",
+     "q": "Factorise x³ + 27.",
+     "a": "(x + 3)(x² − 3x + 9)",
+     "qAf": "Faktoriseer x³ + 27.",
+     "aAf": "(x + 3)(x² − 3x + 9)"
+    },
+    {
+     "id": "g10c1-10",
+     "q": "Simplify (x³ − 8)/(x − 2) and give the restriction.",
+     "a": "x² + 2x + 4, with x ≠ 2. Factorise first, then cancel factors, never terms.",
+     "qAf": "Vereenvoudig (x³ − 8)/(x − 2) en gee die beperking.",
+     "aAf": "x² + 2x + 4, met x ≠ 2. Faktoriseer eers en kanselleer dan faktore, nooit terme nie."
+    }
+   ]
+  },
+  {
+   "lesson": "ch2",
+   "title": {
+    "en": "Exponents and Exponential Equations",
+    "af": "Eksponente en Eksponensiële Vergelykings"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "g10c2-01",
+     "q": "What are aᵐ × aⁿ, aᵐ ÷ aⁿ and (aᵐ)ⁿ?",
+     "a": "aᵐ⁺ⁿ, aᵐ⁻ⁿ and aᵐⁿ",
+     "qAf": "Wat is aᵐ × aⁿ, aᵐ ÷ aⁿ en (aᵐ)ⁿ?",
+     "aAf": "aᵐ⁺ⁿ, aᵐ⁻ⁿ en aᵐⁿ"
+    },
+    {
+     "id": "g10c2-02",
+     "q": "What are a⁰ and a⁻ⁿ?",
+     "a": "a⁰ = 1 and a⁻ⁿ = 1/aⁿ, where a ≠ 0.",
+     "qAf": "Wat is a⁰ en a⁻ⁿ?",
+     "aAf": "a⁰ = 1 en a⁻ⁿ = 1/aⁿ, waar a ≠ 0."
+    },
+    {
+     "id": "g10c2-03",
+     "q": "What does the exponent 1/n mean?",
+     "a": "The nth root: 9 to the power 1/2 is √9 = 3, and 8 to the power 1/3 is ∛8 = 2",
+     "qAf": "Wat beteken die eksponent 1/n?",
+     "aAf": "Die nde wortel: 9 tot die mag 1/2 is √9 = 3, en 8 tot die mag 1/3 is ∛8 = 2"
+    },
+    {
+     "id": "g10c2-04",
+     "q": "Work out 8^(2/3) without a calculator.",
+     "a": "Root first, then power: ∛8 = 2 and 2² = 4",
+     "qAf": "Bereken 8^(2/3) sonder ’n sakrekenaar.",
+     "aAf": "Eers die wortel, dan die mag: ∛8 = 2 en 2² = 4"
+    },
+    {
+     "id": "g10c2-05",
+     "q": "How do you solve an exponential equation?",
+     "a": "Write both sides as powers of the same base, then set the exponents equal.",
+     "qAf": "Hoe los jy ’n eksponensiële vergelyking op?",
+     "aAf": "Skryf albei kante as magte van dieselfde grondtal en stel dan die eksponente gelyk."
+    },
+    {
+     "id": "g10c2-06",
+     "q": "Solve 2^(x + 1) = 8.",
+     "a": "8 = 2³, so x + 1 = 3 and x = 2",
+     "qAf": "Los op: 2^(x + 1) = 8.",
+     "aAf": "8 = 2³, dus x + 1 = 3 en x = 2"
+    },
+    {
+     "id": "g10c2-07",
+     "q": "Solve 9^x = 27^(x − 1).",
+     "a": "3^(2x) = 3^(3x − 3), so 2x = 3x − 3 and x = 3",
+     "qAf": "Los op: 9^x = 27^(x − 1).",
+     "aAf": "3^(2x) = 3^(3x − 3), dus 2x = 3x − 3 en x = 3"
+    },
+    {
+     "id": "g10c2-08",
+     "q": "Solve 2^(x + 3) − 2^x = 56.",
+     "a": "Take out 2^x: 2^x(2³ − 1) = 56, so 2^x = 8 and x = 3",
+     "qAf": "Los op: 2^(x + 3) − 2^x = 56.",
+     "aAf": "Haal 2^x uit: 2^x(2³ − 1) = 56, dus 2^x = 8 en x = 3"
+    },
+    {
+     "id": "g10c2-09",
+     "q": "Solve x^(2/3) = 4 for x > 0.",
+     "a": "Raise both sides to the power 3/2: x = 4^(3/2), which is (√4)³, so x = 8",
+     "qAf": "Los x^(2/3) = 4 op vir x > 0.",
+     "aAf": "Verhef albei kante tot die mag 3/2: x = 4^(3/2), wat (√4)³ is, dus x = 8"
+    },
+    {
+     "id": "g10c2-10",
+     "q": "What must you do before you cancel in (3^(x + 2) − 3^x)/3^x?",
+     "a": "Take out the common factor: 3^x(3² − 1)/3^x. That leaves 3² − 1 = 8",
+     "qAf": "Wat moet jy doen voordat jy in (3^(x + 2) − 3^x)/3^x kanselleer?",
+     "aAf": "Haal die gemeenskaplike faktor uit: 3^x(3² − 1)/3^x. Dit laat 3² − 1 = 8"
+    }
+   ]
+  },
+  {
+   "lesson": "ch3",
+   "title": {
+    "en": "Number Patterns (Linear Sequences)",
+    "af": "Getalpatrone (Lineêre Rye)"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "g10c3-01",
+     "q": "When is a sequence linear?",
+     "a": "When the difference between consecutive terms is constant.",
+     "qAf": "Wanneer is ’n ry lineêr?",
+     "aAf": "Wanneer die verskil tussen opeenvolgende terme konstant is."
+    },
+    {
+     "id": "g10c3-02",
+     "q": "What is the general term of a linear sequence?",
+     "a": "Tₙ = a + (n − 1)d, where a is the first term and d the common difference.",
+     "qAf": "Wat is die algemene term van ’n lineêre ry?",
+     "aAf": "Tₙ = a + (n − 1)d, waar a die eerste term is en d die gemeenskaplike verskil."
+    },
+    {
+     "id": "g10c3-03",
+     "q": "Find Tₙ for 3; 7; 11; 15; …",
+     "a": "a = 3 and d = 4, so Tₙ = 3 + (n − 1)4 = 4n − 1",
+     "qAf": "Vind Tₙ vir 3; 7; 11; 15; …",
+     "aAf": "a = 3 en d = 4, dus Tₙ = 3 + (n − 1)4 = 4n − 1"
+    },
+    {
+     "id": "g10c3-04",
+     "q": "Find Tₙ for 20; 17; 14; …",
+     "a": "a = 20 and d = −3, so Tₙ = −3n + 23",
+     "qAf": "Vind Tₙ vir 20; 17; 14; …",
+     "aAf": "a = 20 en d = −3, dus Tₙ = −3n + 23"
+    },
+    {
+     "id": "g10c3-05",
+     "q": "Which term of Tₙ = 4n − 1 is equal to 79?",
+     "a": "4n − 1 = 79, so 4n = 80 and n = 20. It is the 20th term.",
+     "qAf": "Watter term van Tₙ = 4n − 1 is gelyk aan 79?",
+     "aAf": "4n − 1 = 79, dus 4n = 80 en n = 20. Dit is die 20ste term."
+    },
+    {
+     "id": "g10c3-06",
+     "q": "How do you check whether a number is in a sequence?",
+     "a": "Set Tₙ equal to the number and solve for n. It is in the sequence only if n is a natural number.",
+     "qAf": "Hoe toets jy of ’n getal in ’n ry is?",
+     "aAf": "Stel Tₙ gelyk aan die getal en los op vir n. Dit is in die ry net as n ’n natuurlike getal is."
+    },
+    {
+     "id": "g10c3-07",
+     "q": "A row of matchstick squares uses 4; 7; 10; … matchsticks. How many are needed for 20 squares?",
+     "a": "Tₙ = 3n + 1 and 3 × 20 + 1 = 61, so 61 matchsticks",
+     "qAf": "’n Ry vuurhoutjie-vierkante gebruik 4; 7; 10; … vuurhoutjies. Hoeveel is nodig vir 20 vierkante?",
+     "aAf": "Tₙ = 3n + 1 en 3 × 20 + 1 = 61, dus 61 vuurhoutjies"
+    },
+    {
+     "id": "g10c3-08",
+     "q": "The letters MATHS repeat over and over. What is the 23rd letter?",
+     "a": "23 ÷ 5 leaves a remainder of 3, so it is the 3rd letter: T.",
+     "qAf": "Die letters MATHS herhaal oor en oor. Wat is die 23ste letter?",
+     "aAf": "23 ÷ 5 laat ’n res van 3, dus is dit die 3de letter: T."
+    },
+    {
+     "id": "g10c3-09",
+     "q": "If k; 8; 13 is a linear sequence, what is k?",
+     "a": "d = 13 − 8 = 5, so k = 8 − 5 = 3",
+     "qAf": "As k; 8; 13 ’n lineêre ry is, wat is k?",
+     "aAf": "d = 13 − 8 = 5, dus k = 8 − 5 = 3"
+    }
+   ]
+  },
+  {
+   "lesson": "ch4",
+   "title": {
+    "en": "Equations and Inequalities",
+    "af": "Vergelykings en Ongelykhede"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "g10c4-01",
+     "q": "How do you solve a quadratic equation by factorising?",
+     "a": "Get 0 on one side, factorise, then set each factor equal to 0.",
+     "qAf": "Hoe los jy ’n kwadratiese vergelyking deur faktorisering op?",
+     "aAf": "Kry 0 aan een kant, faktoriseer, en stel dan elke faktor gelyk aan 0."
+    },
+    {
+     "id": "g10c4-02",
+     "q": "Solve x² − 5x + 6 = 0.",
+     "a": "(x − 2)(x − 3) = 0, so x = 2 or x = 3",
+     "qAf": "Los op: x² − 5x + 6 = 0.",
+     "aAf": "(x − 2)(x − 3) = 0, dus x = 2 of x = 3"
+    },
+    {
+     "id": "g10c4-03",
+     "q": "Why may you not divide both sides of x² = 5x by x?",
+     "a": "x could be 0, and you would lose that solution. Write x(x − 5) = 0, so x = 0 or x = 5.",
+     "qAf": "Hoekom mag jy nie albei kante van x² = 5x deur x deel nie?",
+     "aAf": "x kan 0 wees, en jy sal daardie oplossing verloor. Skryf x(x − 5) = 0, dus x = 0 of x = 5."
+    },
+    {
+     "id": "g10c4-04",
+     "q": "When do you use elimination, and when substitution?",
+     "a": "Substitution: when one variable is already alone, such as y = 2x + 1. Elimination: when the coefficients of a variable are equal or easy to make equal.",
+     "qAf": "Wanneer gebruik jy eliminasie, en wanneer substitusie?",
+     "aAf": "Substitusie: wanneer een veranderlike reeds alleen staan, soos y = 2x + 1. Eliminasie: wanneer die koëffisiënte van ’n veranderlike gelyk is of maklik gelyk gemaak kan word."
+    },
+    {
+     "id": "g10c4-05",
+     "q": "Solve 3x + 2y = 12 and 2x − y = 1.",
+     "a": "y = 2x − 1, so 3x + 4x − 2 = 12. Then 7x = 14, x = 2 and y = 3.",
+     "qAf": "Los op: 3x + 2y = 12 en 2x − y = 1.",
+     "aAf": "y = 2x − 1, dus 3x + 4x − 2 = 12. Dan is 7x = 14, x = 2 en y = 3."
+    },
+    {
+     "id": "g10c4-06",
+     "q": "What happens to an inequality sign when you multiply or divide by a negative number?",
+     "a": "It turns around: −2x > 6 becomes x < −3.",
+     "qAf": "Wat gebeur met ’n ongelykheidsteken wanneer jy met ’n negatiewe getal vermenigvuldig of daardeur deel?",
+     "aAf": "Dit draai om: −2x > 6 word x < −3."
+    },
+    {
+     "id": "g10c4-07",
+     "q": "How do you show x ≥ 2 and x > 2 on a number line?",
+     "a": "x ≥ 2: closed dot on 2. x > 2: open dot on 2. Both arrows go to the right.",
+     "qAf": "Hoe stel jy x ≥ 2 en x > 2 op ’n getallelyn voor?",
+     "aAf": "x ≥ 2: toe kolletjie op 2. x > 2: oop kolletjie op 2. Albei pyle wys na regs."
+    },
+    {
+     "id": "g10c4-08",
+     "q": "Write −1 < x ≤ 4 in interval notation.",
+     "a": "(−1 ; 4]. A round bracket leaves the end out, a square bracket includes it.",
+     "qAf": "Skryf −1 < x ≤ 4 in intervalnotasie.",
+     "aAf": "(−1 ; 4]. ’n Ronde hakie sluit die eindpunt uit, ’n vierkantige hakie sluit dit in."
+    },
+    {
+     "id": "g10c4-09",
+     "q": "Make r the subject of A = πr² (r > 0).",
+     "a": "r² = A/π, so r = √(A/π)",
+     "qAf": "Maak r die onderwerp van A = πr² (r > 0).",
+     "aAf": "r² = A/π, dus r = √(A/π)"
+    },
+    {
+     "id": "g10c4-10",
+     "q": "What are the steps for a word problem?",
+     "a": "Say in words what x stands for, write the equation, solve it, then check that the answer makes sense in the story.",
+     "qAf": "Wat is die stappe vir ’n woordprobleem?",
+     "aAf": "Sê in woorde waarvoor x staan, skryf die vergelyking, los dit op, en kyk dan of die antwoord in die storie sin maak."
+    }
+   ]
+  },
+  {
+   "lesson": "ch5",
+   "title": {
+    "en": "Trigonometry Part 1",
+    "af": "Trigonometrie Deel 1"
+   },
+   "term": 1,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "g10c5-01",
+     "q": "What are sin θ, cos θ and tan θ in a right-angled triangle?",
+     "a": "sin θ = opposite/hypotenuse; cos θ = adjacent/hypotenuse; tan θ = opposite/adjacent",
+     "qAf": "Wat is sin θ, cos θ en tan θ in ’n reghoekige driehoek?",
+     "aAf": "sin θ = teenoorstaande/skuinssy; cos θ = aangrensend/skuinssy; tan θ = teenoorstaande/aangrensend"
+    },
+    {
+     "id": "g10c5-02",
+     "q": "What are cosec θ, sec θ and cot θ?",
+     "a": "The reciprocals: cosec θ = 1/sin θ; sec θ = 1/cos θ; cot θ = 1/tan θ",
+     "qAf": "Wat is cosec θ, sec θ en cot θ?",
+     "aAf": "Die omgekeerdes: cosec θ = 1/sin θ; sec θ = 1/cos θ; cot θ = 1/tan θ"
+    },
+    {
+     "id": "g10c5-03",
+     "q": "Give sin, cos and tan of 30°.",
+     "a": "sin 30° is 1/2, cos 30° is √3/2 and tan 30° is 1/√3.",
+     "qAf": "Gee sin, cos en tan van 30°.",
+     "aAf": "sin 30° is 1/2, cos 30° is √3/2 en tan 30° is 1/√3."
+    },
+    {
+     "id": "g10c5-04",
+     "q": "Give sin, cos and tan of 45° and of 60°.",
+     "a": "45°: √2/2, √2/2 and 1. 60°: √3/2, 1/2 and √3.",
+     "qAf": "Gee sin, cos en tan van 45° en van 60°.",
+     "aAf": "45°: √2/2, √2/2 en 1. 60°: √3/2, 1/2 en √3."
+    },
+    {
+     "id": "g10c5-05",
+     "q": "Give sin, cos and tan of 0° and of 90°.",
+     "a": "0°: 0, 1 and 0. 90°: 1, 0 and undefined.",
+     "qAf": "Gee sin, cos en tan van 0° en van 90°.",
+     "aAf": "0°: 0, 1 en 0. 90°: 1, 0 en onbepaald."
+    },
+    {
+     "id": "g10c5-06",
+     "q": "For a point P(x ; y) on a circle with radius r, what are sin θ, cos θ and tan θ?",
+     "a": "sin θ = y/r; cos θ = x/r; tan θ = y/x, with r² = x² + y²",
+     "qAf": "Vir ’n punt P(x ; y) op ’n sirkel met radius r, wat is sin θ, cos θ en tan θ?",
+     "aAf": "sin θ = y/r; cos θ = x/r; tan θ = y/x, met r² = x² + y²"
+    },
+    {
+     "id": "g10c5-07",
+     "q": "Which ratios are positive in each quadrant?",
+     "a": "Quadrant 1: all. Quadrant 2: only sin. Quadrant 3: only tan. Quadrant 4: only cos.",
+     "qAf": "Watter verhoudings is positief in elke kwadrant?",
+     "aAf": "Kwadrant 1: almal. Kwadrant 2: net sin. Kwadrant 3: net tan. Kwadrant 4: net cos."
+    },
+    {
+     "id": "g10c5-08",
+     "q": "P(−3 ; 4) lies on the arm of θ. Find sin θ and cos θ.",
+     "a": "r² = 9 + 16 = 25, so r = 5. Then sin θ = 4/5 and cos θ = −3/5.",
+     "qAf": "P(−3 ; 4) lê op die been van θ. Vind sin θ en cos θ.",
+     "aAf": "r² = 9 + 16 = 25, dus r = 5. Dan is sin θ = 4/5 en cos θ = −3/5."
+    },
+    {
+     "id": "g10c5-09",
+     "q": "Solve 2 sin θ = 1 for an acute angle θ.",
+     "a": "sin θ = 1/2, so θ = 30°",
+     "qAf": "Los 2 sin θ = 1 op vir ’n skerp hoek θ.",
+     "aAf": "sin θ = 1/2, dus θ = 30°"
+    },
+    {
+     "id": "g10c5-10",
+     "q": "Which angle is the angle of elevation, and which the angle of depression?",
+     "a": "Both are measured from the horizontal: elevation looking up, depression looking down.",
+     "qAf": "Watter hoek is die hoek van hoogte, en watter die hoek van diepte (depressie)?",
+     "aAf": "Albei word vanaf die horisontaal gemeet: hoogte wanneer jy opkyk, diepte wanneer jy afkyk."
+    }
+   ]
+  },
+  {
+   "lesson": "ch6",
+   "title": {
+    "en": "Functions",
+    "af": "Funksies"
+   },
+   "term": 2,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "g10c6-01",
+     "q": "When is a relation a function?",
+     "a": "When every input (x) has exactly one output (y).",
+     "qAf": "Wanneer is ’n verwantskap ’n funksie?",
+     "aAf": "Wanneer elke toevoer (x) presies een uitvoer (y) het."
+    },
+    {
+     "id": "g10c6-02",
+     "q": "How do you find the x-intercept and the y-intercept of a graph?",
+     "a": "x-intercept: let y = 0. y-intercept: let x = 0.",
+     "qAf": "Hoe vind jy die x-afsnit en die y-afsnit van ’n grafiek?",
+     "aAf": "x-afsnit: stel y = 0. y-afsnit: stel x = 0."
+    },
+    {
+     "id": "g10c6-03",
+     "q": "What do a and q do in y = ax² + q?",
+     "a": "a > 0 opens upwards and a < 0 opens downwards. The turning point is (0 ; q).",
+     "qAf": "Wat doen a en q in y = ax² + q?",
+     "aAf": "a > 0 maak opwaarts oop en a < 0 maak afwaarts oop. Die draaipunt is (0 ; q)."
+    },
+    {
+     "id": "g10c6-04",
+     "q": "Give the turning point, range and x-intercepts of y = x² − 4.",
+     "a": "Turning point (0 ; −4), range y ≥ −4, and x = −2 or x = 2",
+     "qAf": "Gee die draaipunt, waardeversameling en x-afsnitte van y = x² − 4.",
+     "aAf": "Draaipunt (0 ; −4), waardeversameling y ≥ −4, en x = −2 of x = 2"
+    },
+    {
+     "id": "g10c6-05",
+     "q": "What are the asymptotes of y = a/x + q?",
+     "a": "x = 0 and y = q",
+     "qAf": "Wat is die asimptote van y = a/x + q?",
+     "aAf": "x = 0 en y = q"
+    },
+    {
+     "id": "g10c6-06",
+     "q": "Give the asymptote, y-intercept and range of y = 2^x + 3.",
+     "a": "Asymptote y = 3, y-intercept (0 ; 4), range y > 3",
+     "qAf": "Gee die asimptoot, y-afsnit en waardeversameling van y = 2^x + 3.",
+     "aAf": "Asimptoot y = 3, y-afsnit (0 ; 4), waardeversameling y > 3"
+    },
+    {
+     "id": "g10c6-07",
+     "q": "When does y = b^x increase, and when does it decrease?",
+     "a": "It increases when b > 1 and decreases when 0 < b < 1.",
+     "qAf": "Wanneer styg y = b^x, en wanneer daal dit?",
+     "aAf": "Dit styg wanneer b > 1 en daal wanneer 0 < b < 1."
+    },
+    {
+     "id": "g10c6-08",
+     "q": "What are the amplitude and period of y = a sin x + q?",
+     "a": "Amplitude: a without its sign. Period: 360°.",
+     "qAf": "Wat is die amplitude en periode van y = a sin x + q?",
+     "aAf": "Amplitude: a sonder sy teken. Periode: 360°."
+    },
+    {
+     "id": "g10c6-09",
+     "q": "Give the range of y = 2 sin x − 1.",
+     "a": "−3 ≤ y ≤ 1. The graph swings 2 above and 2 below the line y = −1.",
+     "qAf": "Gee die waardeversameling van y = 2 sin x − 1.",
+     "aAf": "−3 ≤ y ≤ 1. Die grafiek swaai 2 bo en 2 onder die lyn y = −1."
+    },
+    {
+     "id": "g10c6-10",
+     "q": "What are the period and asymptotes of y = tan x between 0° and 360°?",
+     "a": "Period 180°. Asymptotes x = 90° and x = 270°.",
+     "qAf": "Wat is die periode en asimptote van y = tan x tussen 0° en 360°?",
+     "aAf": "Periode 180°. Asimptote x = 90° en x = 270°."
+    }
+   ]
+  },
+  {
+   "lesson": "ch7",
+   "title": {
+    "en": "Euclidean Geometry Part 1",
+    "af": "Euklidiese Meetkunde Deel 1"
+   },
+   "term": 2,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "g10c7-01",
+     "q": "What is an exterior angle of a triangle equal to?",
+     "a": "The sum of the two interior opposite angles.",
+     "qAf": "Waaraan is ’n buitehoek van ’n driehoek gelyk?",
+     "aAf": "Die som van die twee teenoorstaande binnehoeke."
+    },
+    {
+     "id": "g10c7-02",
+     "q": "Name the four conditions for congruent triangles.",
+     "a": "SSS; SAS (included angle); AAS; RHS",
+     "qAf": "Noem die vier voorwaardes vir kongruente driehoeke.",
+     "aAf": "SSS; SHS (ingeslote hoek); HHS; RSS"
+    },
+    {
+     "id": "g10c7-03",
+     "q": "When are two triangles similar?",
+     "a": "When their angles are equal, or when their corresponding sides are in the same ratio.",
+     "qAf": "Wanneer is twee driehoeke gelykvormig?",
+     "aAf": "Wanneer hulle hoeke gelyk is, of wanneer hulle ooreenstemmende sye in dieselfde verhouding is."
+    },
+    {
+     "id": "g10c7-04",
+     "q": "What does the midpoint theorem say?",
+     "a": "The line joining the midpoints of two sides of a triangle is parallel to the third side and half its length.",
+     "qAf": "Wat sê die middelpuntstelling (ook middellynstelling genoem)?",
+     "aAf": "Die lyn wat die middelpunte van twee sye van ’n driehoek verbind, is ewewydig aan die derde sy en half so lank."
+    },
+    {
+     "id": "g10c7-05",
+     "q": "D and E are the midpoints of AB and AC. BC = 14 cm. How long is DE?",
+     "a": "14 ÷ 2 = 7, so 7 cm",
+     "qAf": "D en E is die middelpunte van AB en AC. BC = 14 cm. Hoe lank is DE?",
+     "aAf": "14 ÷ 2 = 7, dus 7 cm"
+    },
+    {
+     "id": "g10c7-06",
+     "q": "What is a parallelogram, and which three properties follow?",
+     "a": "Both pairs of opposite sides are parallel. Then opposite sides are equal, opposite angles are equal and the diagonals bisect each other.",
+     "qAf": "Wat is ’n parallelogram, en watter drie eienskappe volg?",
+     "aAf": "Albei pare teenoorstaande sye is ewewydig. Dan is teenoorstaande sye gelyk, teenoorstaande hoeke gelyk en halveer die hoeklyne mekaar."
+    },
+    {
+     "id": "g10c7-07",
+     "q": "What is special about the diagonals of a rectangle?",
+     "a": "They are equal and they bisect each other.",
+     "qAf": "Wat is spesiaal van die hoeklyne van ’n reghoek?",
+     "aAf": "Hulle is gelyk en hulle halveer mekaar."
+    },
+    {
+     "id": "g10c7-08",
+     "q": "What is special about the diagonals of a rhombus?",
+     "a": "They bisect each other at 90° and they bisect the angles of the rhombus.",
+     "qAf": "Wat is spesiaal van die hoeklyne van ’n ruit?",
+     "aAf": "Hulle halveer mekaar teen 90° en hulle halveer die hoeke van die ruit."
+    },
+    {
+     "id": "g10c7-09",
+     "q": "How is a kite defined, and what do its diagonals do?",
+     "a": "Two pairs of adjacent sides are equal. The diagonals cross at 90° and one of them bisects the other.",
+     "qAf": "Hoe word ’n vlieër gedefinieer, en wat doen sy hoeklyne?",
+     "aAf": "Twee pare aangrensende sye is gelyk. Die hoeklyne sny teen 90° en een van hulle halveer die ander."
+    },
+    {
+     "id": "g10c7-10",
+     "q": "Is every square a rhombus? Is every rhombus a square?",
+     "a": "Every square is a rhombus. A rhombus is a square only if it has a right angle.",
+     "qAf": "Is elke vierkant ’n ruit? Is elke ruit ’n vierkant?",
+     "aAf": "Elke vierkant is ’n ruit. ’n Ruit is net ’n vierkant as dit ’n regte hoek het."
+    }
+   ]
+  },
+  {
+   "lesson": "ch8",
+   "title": {
+    "en": "Analytical Geometry",
+    "af": "Analitiese Meetkunde"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "g10c8-01",
+     "q": "What is the distance between A(x₁ ; y₁) and B(x₂ ; y₂)?",
+     "a": "AB = √((x₂ − x₁)² + (y₂ − y₁)²). It is Pythagoras on the Cartesian plane.",
+     "qAf": "Wat is die afstand tussen A(x₁ ; y₁) en B(x₂ ; y₂)?",
+     "aAf": "AB = √((x₂ − x₁)² + (y₂ − y₁)²). Dit is Pythagoras op die Cartesiese vlak."
+    },
+    {
+     "id": "g10c8-02",
+     "q": "Find the distance between A(1 ; 3) and B(5 ; −1).",
+     "a": "√(4² + (−4)²) = √32 = 4√2",
+     "qAf": "Vind die afstand tussen A(1 ; 3) en B(5 ; −1).",
+     "aAf": "√(4² + (−4)²) = √32 = 4√2"
+    },
+    {
+     "id": "g10c8-03",
+     "q": "What is the midpoint of A(1 ; 3) and B(5 ; −1)?",
+     "a": "Average the x-values and average the y-values: (3 ; 1)",
+     "qAf": "Wat is die middelpunt van A(1 ; 3) en B(5 ; −1)?",
+     "aAf": "Kry die gemiddelde van die x-waardes en die gemiddelde van die y-waardes: (3 ; 1)"
+    },
+    {
+     "id": "g10c8-04",
+     "q": "What is the gradient of the line through two points?",
+     "a": "m = (y₂ − y₁)/(x₂ − x₁)",
+     "qAf": "Wat is die gradiënt van die lyn deur twee punte?",
+     "aAf": "m = (y₂ − y₁)/(x₂ − x₁)"
+    },
+    {
+     "id": "g10c8-05",
+     "q": "What are the gradients of a horizontal and a vertical line?",
+     "a": "Horizontal: 0. Vertical: undefined.",
+     "qAf": "Wat is die gradiënte van ’n horisontale en ’n vertikale lyn?",
+     "aAf": "Horisontaal: 0. Vertikaal: onbepaald."
+    },
+    {
+     "id": "g10c8-06",
+     "q": "How do the gradients of parallel and of perpendicular lines compare?",
+     "a": "Parallel: equal gradients. Perpendicular: m₁ × m₂ = −1",
+     "qAf": "Hoe vergelyk die gradiënte van ewewydige lyne, en van loodregte lyne?",
+     "aAf": "Ewewydig: gelyke gradiënte. Loodreg: m₁ × m₂ = −1"
+    },
+    {
+     "id": "g10c8-07",
+     "q": "A line has gradient 2/3. What is the gradient of a line perpendicular to it?",
+     "a": "−3/2. Turn the fraction upside down and change the sign.",
+     "qAf": "’n Lyn het gradiënt 2/3. Wat is die gradiënt van ’n lyn loodreg daarop?",
+     "aAf": "−3/2. Draai die breuk om en verander die teken."
+    },
+    {
+     "id": "g10c8-08",
+     "q": "Find the equation of the line through A(−2 ; 1) and B(4 ; 13).",
+     "a": "m = 12/6 = 2. Then y − 1 = 2(x + 2), so y = 2x + 5.",
+     "qAf": "Vind die vergelyking van die lyn deur A(−2 ; 1) en B(4 ; 13).",
+     "aAf": "m = 12/6 = 2. Dan is y − 1 = 2(x + 2), dus y = 2x + 5."
+    },
+    {
+     "id": "g10c8-09",
+     "q": "How do you show that three points are collinear?",
+     "a": "Show that the gradients AB and BC are equal. The lines share the point B.",
+     "qAf": "Hoe wys jy dat drie punte saamlynig is?",
+     "aAf": "Wys dat die gradiënte van AB en BC gelyk is. Die lyne deel die punt B."
+    },
+    {
+     "id": "g10c8-10",
+     "q": "How can you prove that ABCD is a parallelogram with coordinates?",
+     "a": "Show that both pairs of opposite sides have equal gradients, or that the diagonals have the same midpoint.",
+     "qAf": "Hoe kan jy met koördinate bewys dat ABCD ’n parallelogram is?",
+     "aAf": "Wys dat albei pare teenoorstaande sye gelyke gradiënte het, of dat die hoeklyne dieselfde middelpunt het."
+    }
+   ]
+  },
+  {
+   "lesson": "ch9",
+   "title": {
+    "en": "Finance and Growth",
+    "af": "Finansies en Groei"
+   },
+   "term": 3,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "g10c9-01",
+     "q": "What are the formulas for simple and compound interest?",
+     "a": "Simple: A = P(1 + in). Compound: A = P(1 + i)ⁿ.",
+     "qAf": "Wat is die formules vir enkelvoudige en saamgestelde rente?",
+     "aAf": "Enkelvoudig: A = P(1 + in). Saamgesteld: A = P(1 + i)ⁿ."
+    },
+    {
+     "id": "g10c9-02",
+     "q": "What is the difference between simple and compound interest?",
+     "a": "Simple interest is worked out on the original amount only. Compound interest is worked out on the amount plus earlier interest.",
+     "qAf": "Wat is die verskil tussen enkelvoudige en saamgestelde rente?",
+     "aAf": "Enkelvoudige rente word net op die oorspronklike bedrag bereken. Saamgestelde rente word op die bedrag plus vorige rente bereken."
+    },
+    {
+     "id": "g10c9-03",
+     "q": "R5 000 earns 8% simple interest per year for 3 years. What is it worth?",
+     "a": "5 000 × (1 + 0,08 × 3) = 5 000 × 1,24 = 6 200, so R6 200",
+     "qAf": "R5 000 verdien 8% enkelvoudige rente per jaar vir 3 jaar. Wat is dit dan werd?",
+     "aAf": "5 000 × (1 + 0,08 × 3) = 5 000 × 1,24 = 6 200, dus R6 200"
+    },
+    {
+     "id": "g10c9-04",
+     "q": "R20 000 earns 5% compound interest per year for 2 years. What is it worth?",
+     "a": "20 000 × 1,05² = 22 050, so R22 050",
+     "qAf": "R20 000 verdien 5% saamgestelde rente per jaar vir 2 jaar. Wat is dit dan werd?",
+     "aAf": "20 000 × 1,05² = 22 050, dus R22 050"
+    },
+    {
+     "id": "g10c9-05",
+     "q": "How is interest charged on a hire purchase agreement?",
+     "a": "Simple interest on the full loan (the price minus the deposit) for the whole period.",
+     "qAf": "Hoe word rente op ’n huurkoopooreenkoms gehef?",
+     "aAf": "Enkelvoudige rente op die volle lening (die prys minus die deposito) vir die hele tydperk."
+    },
+    {
+     "id": "g10c9-06",
+     "q": "How do you find the monthly hire purchase instalment?",
+     "a": "Loan = price − deposit. Use A = P(1 + in), then divide A by the number of months. Add insurance if there is any.",
+     "qAf": "Hoe vind jy die maandelikse huurkooppaaiement?",
+     "aAf": "Lening = prys − deposito. Gebruik A = P(1 + in) en deel A dan deur die aantal maande. Tel versekering by as daar is."
+    },
+    {
+     "id": "g10c9-07",
+     "q": "Which formula do you use for inflation and population growth?",
+     "a": "The compound formula: A = P(1 + i)ⁿ",
+     "qAf": "Watter formule gebruik jy vir inflasie en bevolkingsgroei?",
+     "aAf": "Die saamgestelde formule: A = P(1 + i)ⁿ"
+    },
+    {
+     "id": "g10c9-08",
+     "q": "How do you make i the subject of A = P(1 + i)ⁿ?",
+     "a": "Divide by P, take the nth root, then subtract 1.",
+     "qAf": "Hoe maak jy i die onderwerp van A = P(1 + i)ⁿ?",
+     "aAf": "Deel deur P, trek die nde wortel, en trek dan 1 af."
+    },
+    {
+     "id": "g10c9-09",
+     "q": "£1 costs R21,20. How many pounds can you buy with R5 300?",
+     "a": "5 300 ÷ 21,20 = 250, so £250",
+     "qAf": "£1 kos R21,20. Hoeveel pond kan jy met R5 300 koop?",
+     "aAf": "5 300 ÷ 21,20 = 250, dus £250"
+    }
+   ]
+  },
+  {
+   "lesson": "ch10",
+   "title": {
+    "en": "Statistics",
+    "af": "Statistiek"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "g10c10-01",
+     "q": "What are the mean, the median and the mode?",
+     "a": "Mean: sum ÷ number of values. Median: the middle value of ordered data. Mode: the value that appears most often.",
+     "qAf": "Wat is die gemiddelde, die mediaan en die modus?",
+     "aAf": "Gemiddelde: som ÷ aantal waardes. Mediaan: die middelste waarde van geordende data. Modus: die waarde wat die meeste voorkom."
+    },
+    {
+     "id": "g10c10-02",
+     "q": "How do you estimate the mean of grouped data?",
+     "a": "Multiply the midpoint of each class by its frequency, add, then divide by the total frequency.",
+     "qAf": "Hoe skat jy die gemiddelde van gegroepeerde data?",
+     "aAf": "Vermenigvuldig die middelpunt van elke klas met sy frekwensie, tel op, en deel dan deur die totale frekwensie."
+    },
+    {
+     "id": "g10c10-03",
+     "q": "What is the modal class?",
+     "a": "The class with the highest frequency.",
+     "qAf": "Wat is die modale klas?",
+     "aAf": "Die klas met die hoogste frekwensie."
+    },
+    {
+     "id": "g10c10-04",
+     "q": "Which five numbers make up the five-number summary?",
+     "a": "Minimum, Q1, median (Q2), Q3 and maximum.",
+     "qAf": "Watter vyf getalle vorm die vyfgetalopsomming?",
+     "aAf": "Minimum, Q1, mediaan (Q2), Q3 en maksimum."
+    },
+    {
+     "id": "g10c10-05",
+     "q": "Give the median, Q1 and Q3 of 2; 5; 7; 8; 11; 14; 16; 20.",
+     "a": "Median: (8 + 11) ÷ 2 = 9,5. Q1: (5 + 7) ÷ 2 = 6. Q3: (14 + 16) ÷ 2 = 15.",
+     "qAf": "Gee die mediaan, Q1 en Q3 van 2; 5; 7; 8; 11; 14; 16; 20.",
+     "aAf": "Mediaan: (8 + 11) ÷ 2 = 9,5. Q1: (5 + 7) ÷ 2 = 6. Q3: (14 + 16) ÷ 2 = 15."
+    },
+    {
+     "id": "g10c10-06",
+     "q": "What are the range and the interquartile range?",
+     "a": "Range: maximum − minimum. IQR: Q3 − Q1, the spread of the middle 50%.",
+     "qAf": "Wat is die variasiewydte en die interkwartielwydte?",
+     "aAf": "Variasiewydte: maksimum − minimum. IKW: Q3 − Q1, die spreiding van die middelste 50%."
+    },
+    {
+     "id": "g10c10-07",
+     "q": "What fraction of the data lies in each part of a box-and-whisker plot?",
+     "a": "About a quarter (25%) in each whisker and in each part of the box. A longer part means more spread, not more data.",
+     "qAf": "Watter breuk van die data lê in elke deel van ’n boks-en-snor-diagram?",
+     "aAf": "Ongeveer ’n kwart (25%) in elke snor en in elke deel van die boks. ’n Langer deel beteken meer spreiding, nie meer data nie."
+    },
+    {
+     "id": "g10c10-08",
+     "q": "How do you see on a box-and-whisker plot that data are positively skewed?",
+     "a": "The median is closer to Q1 and the tail to the right is longer.",
+     "qAf": "Hoe sien jy op ’n boks-en-snor-diagram dat data positief skeef is?",
+     "aAf": "Die mediaan is nader aan Q1 en die stert na regs is langer."
+    },
+    {
+     "id": "g10c10-09",
+     "q": "Which is better when there is an outlier: the mean or the median?",
+     "a": "The median. One extreme value pulls the mean towards it.",
+     "qAf": "Watter een is beter wanneer daar ’n uitskieter is: die gemiddelde of die mediaan?",
+     "aAf": "Die mediaan. Een uiterste waarde trek die gemiddelde na sy kant toe."
+    },
+    {
+     "id": "g10c10-10",
+     "q": "What does the 80th percentile mean?",
+     "a": "80% of the values are at or below it.",
+     "qAf": "Wat beteken die 80ste persentiel?",
+     "aAf": "80% van die waardes is daar of laer."
+    }
+   ]
+  },
+  {
+   "lesson": "ch11",
+   "title": {
+    "en": "Trigonometry Part 2",
+    "af": "Trigonometrie Deel 2"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "g10c11-01",
+     "q": "What is the first step in a 2D trig problem?",
+     "a": "Draw a sketch, mark the right angle and fill in what you know. Then choose the ratio that links the known side to the unknown side.",
+     "qAf": "Wat is die eerste stap in ’n 2D-trigprobleem?",
+     "aAf": "Maak ’n skets, merk die regte hoek en vul in wat jy weet. Kies dan die verhouding wat die bekende sy met die onbekende sy verbind."
+    },
+    {
+     "id": "g10c11-02",
+     "q": "You stand 40 m from a building and the angle of elevation of the top is 32°. Which equation gives the height h?",
+     "a": "tan 32° = h/40, so h = 40 tan 32°, about 25 m",
+     "qAf": "Jy staan 40 m van ’n gebou af en die hoek van hoogte na die bopunt is 32°. Watter vergelyking gee die hoogte h?",
+     "aAf": "tan 32° = h/40, dus h = 40 tan 32°, ongeveer 25 m"
+    },
+    {
+     "id": "g10c11-03",
+     "q": "Why is the angle of depression from A to B equal to the angle of elevation from B to A?",
+     "a": "They are alternate angles between two parallel horizontal lines.",
+     "qAf": "Hoekom is die hoek van diepte (depressie) van A na B gelyk aan die hoek van hoogte van B na A?",
+     "aAf": "Hulle is verwisselende hoeke tussen twee ewewydige horisontale lyne."
+    },
+    {
+     "id": "g10c11-04",
+     "q": "How do you find an angle when you know two sides?",
+     "a": "Write the ratio, then use the inverse key: if tan θ = 3/4, then θ = tan⁻¹(3/4), about 36,9°.",
+     "qAf": "Hoe vind jy ’n hoek as jy twee sye ken?",
+     "aAf": "Skryf die verhouding neer en gebruik dan die inverse sleutel: as tan θ = 3/4, dan is θ = tan⁻¹(3/4), ongeveer 36,9°."
+    },
+    {
+     "id": "g10c11-05",
+     "q": "A problem has two right-angled triangles. What must you look for?",
+     "a": "The side they share. Write it in terms of each triangle and set the two expressions equal.",
+     "qAf": "’n Probleem het twee reghoekige driehoeke. Waarna moet jy soek?",
+     "aAf": "Die sy wat hulle deel. Skryf dit in terme van elke driehoek en stel die twee uitdrukkings gelyk."
+    },
+    {
+     "id": "g10c11-06",
+     "q": "How is a bearing measured?",
+     "a": "Clockwise from north, written with three digits, such as 060°.",
+     "qAf": "Hoe word ’n kompasrigting gemeet?",
+     "aAf": "Kloksgewys vanaf noord, met drie syfers geskryf, soos 060°."
+    },
+    {
+     "id": "g10c11-07",
+     "q": "What are the bearings of east, south and west?",
+     "a": "090°, 180° and 270°",
+     "qAf": "Wat is die kompasrigtings van oos, suid en wes?",
+     "aAf": "090°, 180° en 270°"
+    },
+    {
+     "id": "g10c11-08",
+     "q": "The bearing of B from A is 060°. What is the bearing of A from B?",
+     "a": "60° + 180° = 240°. Add 180° if the bearing is less than 180°, otherwise subtract 180°.",
+     "qAf": "Die rigting van B vanaf A is 060°. Wat is die rigting van A vanaf B?",
+     "aAf": "60° + 180° = 240°. Tel 180° by as die rigting minder as 180° is, anders trek 180° af."
+    },
+    {
+     "id": "g10c11-09",
+     "q": "When should you round off in a problem with several steps?",
+     "a": "Only at the end. Keep the full value in the calculator until then.",
+     "qAf": "Wanneer moet jy in ’n probleem met verskeie stappe afrond?",
+     "aAf": "Eers aan die einde. Hou tot dan die volle waarde in die sakrekenaar."
+    }
+   ]
+  },
+  {
+   "lesson": "ch12",
+   "title": {
+    "en": "Euclidean Geometry Part 2",
+    "af": "Euklidiese Meetkunde Deel 2"
+   },
+   "term": 4,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "g10c12-01",
+     "q": "What are the parts of a geometry proof?",
+     "a": "Given, required to prove, the proof (each statement with its reason) and the conclusion.",
+     "qAf": "Wat is die dele van ’n meetkundige bewys?",
+     "aAf": "Gegee, vereis om te bewys, die bewys (elke stelling met sy rede) en die gevolgtrekking."
+    },
+    {
+     "id": "g10c12-02",
+     "q": "Which angles are equal when a line crosses parallel lines? Which add up to 180°?",
+     "a": "Corresponding angles and alternate angles are equal. Co-interior angles add up to 180°.",
+     "qAf": "Watter hoeke is gelyk wanneer ’n lyn ewewydige lyne sny? Watter tel op tot 180°?",
+     "aAf": "Ooreenkomstige hoeke en verwisselende hoeke is gelyk. Ko-interne hoeke tel op tot 180°."
+    },
+    {
+     "id": "g10c12-03",
+     "q": "Name five ways to prove that ABCD is a parallelogram.",
+     "a": "Both pairs of opposite sides parallel; both pairs of opposite sides equal; one pair of opposite sides equal and parallel; both pairs of opposite angles equal; diagonals bisect each other",
+     "qAf": "Noem vyf maniere om te bewys dat ABCD ’n parallelogram is.",
+     "aAf": "Albei pare teenoorstaande sye ewewydig; albei pare teenoorstaande sye gelyk; een paar teenoorstaande sye gelyk en ewewydig; albei pare teenoorstaande hoeke gelyk; hoeklyne halveer mekaar"
+    },
+    {
+     "id": "g10c12-04",
+     "q": "ABCD is a parallelogram. What more must you prove to call it a rectangle?",
+     "a": "One right angle, or equal diagonals.",
+     "qAf": "ABCD is ’n parallelogram. Wat meer moet jy bewys om dit ’n reghoek te noem?",
+     "aAf": "Een regte hoek, of gelyke hoeklyne."
+    },
+    {
+     "id": "g10c12-05",
+     "q": "ABCD is a parallelogram. What more must you prove to call it a rhombus?",
+     "a": "One pair of adjacent sides equal, or diagonals that cross at 90°.",
+     "qAf": "ABCD is ’n parallelogram. Wat meer moet jy bewys om dit ’n ruit te noem?",
+     "aAf": "Een paar aangrensende sye gelyk, of hoeklyne wat teen 90° sny."
+    },
+    {
+     "id": "g10c12-06",
+     "q": "In SAS, why must the angle be included?",
+     "a": "If the angle is not between the two sides, two different triangles can have the same measurements.",
+     "qAf": "Hoekom moet die hoek in SHS ingeslote wees?",
+     "aAf": "As die hoek nie tussen die twee sye is nie, kan twee verskillende driehoeke dieselfde mates hê."
+    },
+    {
+     "id": "g10c12-07",
+     "q": "What does △ABC ≡ △DEF tell you about the order of the letters?",
+     "a": "A matches D, B matches E and C matches F. So AB = DE and angle C = angle F.",
+     "qAf": "Wat sê △ABC ≡ △DEF vir jou oor die volgorde van die letters?",
+     "aAf": "A pas by D, B by E en C by F. Dus is AB = DE en hoek C = hoek F."
+    },
+    {
+     "id": "g10c12-08",
+     "q": "You need to prove that two sides are equal. Which plan often works?",
+     "a": "Find two triangles that contain them, prove the triangles congruent, then use corresponding sides.",
+     "qAf": "Jy moet bewys dat twee sye gelyk is. Watter plan werk dikwels?",
+     "aAf": "Vind twee driehoeke waarin hulle is, bewys die driehoeke kongruent, en gebruik dan ooreenstemmende sye."
+    },
+    {
+     "id": "g10c12-09",
+     "q": "How do you show that a statement about shapes is false?",
+     "a": "Give one counterexample.",
+     "qAf": "Hoe wys jy dat ’n bewering oor vorms onwaar is?",
+     "aAf": "Gee een teenvoorbeeld."
+    }
+   ]
+  },
+  {
+   "lesson": "ch13",
+   "title": {
+    "en": "Measurement",
+    "af": "Meting"
+   },
+   "term": 4,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "g10c13-01",
+     "q": "What are the volume and surface area of a right prism?",
+     "a": "Volume = area of base × height. Surface area = 2 × area of base + perimeter of base × height.",
+     "qAf": "Wat is die volume en buite-oppervlakte van ’n regte prisma?",
+     "aAf": "Volume = oppervlakte van basis × hoogte. Buite-oppervlakte = 2 × oppervlakte van basis + omtrek van basis × hoogte."
+    },
+    {
+     "id": "g10c13-02",
+     "q": "What are the volume and surface area of a cylinder?",
+     "a": "Volume: πr²h. Surface area: 2πr² + 2πrh.",
+     "qAf": "Wat is die volume en buite-oppervlakte van ’n silinder?",
+     "aAf": "Volume: πr²h. Buite-oppervlakte: 2πr² + 2πrh."
+    },
+    {
+     "id": "g10c13-03",
+     "q": "How does the volume of a pyramid or cone compare with a prism or cylinder with the same base and height?",
+     "a": "It is one third: V = 1/3 × area of base × height",
+     "qAf": "Hoe vergelyk die volume van ’n piramide of keël met ’n prisma of silinder met dieselfde basis en hoogte?",
+     "aAf": "Dit is een derde: V = 1/3 × oppervlakte van basis × hoogte"
+    },
+    {
+     "id": "g10c13-04",
+     "q": "What are the volume and surface area of a sphere?",
+     "a": "Volume: 4/3 × πr³. Surface area: 4πr².",
+     "qAf": "Wat is die volume en buite-oppervlakte van ’n sfeer?",
+     "aAf": "Volume: 4/3 × πr³. Buite-oppervlakte: 4πr²."
+    },
+    {
+     "id": "g10c13-05",
+     "q": "What is the surface area of a cone, and how do you find the slant height l?",
+     "a": "Surface area: πr² + πrl. Slant height: l² = r² + h².",
+     "qAf": "Wat is die buite-oppervlakte van ’n keël, en hoe vind jy die skuinshoogte l?",
+     "aAf": "Buite-oppervlakte: πr² + πrl. Skuinshoogte: l² = r² + h²."
+    },
+    {
+     "id": "g10c13-06",
+     "q": "A cone has r = 3 cm and h = 4 cm. Give its slant height and volume.",
+     "a": "l = √(9 + 16) = 5, so 5 cm. Volume: 1/3 × π × 9 × 4 = 12π, so 12π cm³.",
+     "qAf": "’n Keël het r = 3 cm en h = 4 cm. Gee sy skuinshoogte en volume.",
+     "aAf": "l = √(9 + 16) = 5, dus 5 cm. Volume: 1/3 × π × 9 × 4 = 12π, dus 12π cm³."
+    },
+    {
+     "id": "g10c13-07",
+     "q": "All the dimensions are multiplied by k. What happens to length, area and volume?",
+     "a": "Length × k, area × k² and volume × k³",
+     "qAf": "Al die afmetings word met k vermenigvuldig. Wat gebeur met lengte, oppervlakte en volume?",
+     "aAf": "Lengte × k, oppervlakte × k² en volume × k³"
+    },
+    {
+     "id": "g10c13-08",
+     "q": "A box has a volume of 24 cm³. All its sides are doubled. What is the new volume?",
+     "a": "24 × 2³ = 24 × 8 = 192, so 192 cm³",
+     "qAf": "’n Boks het ’n volume van 24 cm³. Al sy sye word verdubbel. Wat is die nuwe volume?",
+     "aAf": "24 × 2³ = 24 × 8 = 192, dus 192 cm³"
+    },
+    {
+     "id": "g10c13-09",
+     "q": "A hemisphere sits on a cylinder. Which faces do you leave out of the surface area?",
+     "a": "The circles where they join, because they are inside the solid.",
+     "qAf": "’n Halfsfeer sit op ’n silinder. Watter vlakke laat jy uit die buite-oppervlakte?",
+     "aAf": "Die sirkels waar hulle aan mekaar las, want dié is binne-in die liggaam."
+    },
+    {
+     "id": "g10c13-10",
+     "q": "What is the difference between the height and the slant height of a square pyramid?",
+     "a": "The height goes straight up from the centre of the base and is used for volume. The slant height runs down a side face and is used for surface area.",
+     "qAf": "Wat is die verskil tussen die hoogte en die skuinshoogte van ’n vierkantige piramide?",
+     "aAf": "Die hoogte gaan reguit op vanaf die middel van die basis en word vir volume gebruik. Die skuinshoogte loop teen ’n syvlak af en word vir buite-oppervlakte gebruik."
+    }
+   ]
+  },
+  {
+   "lesson": "ch14",
+   "title": {
+    "en": "Probability",
+    "af": "Waarskynlikheid"
+   },
+   "term": 4,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "g10c14-01",
+     "q": "How do you work out a theoretical probability?",
+     "a": "P(E) = n(E)/n(S): the favourable outcomes divided by all the equally likely outcomes",
+     "qAf": "Hoe bereken jy ’n teoretiese waarskynlikheid?",
+     "aAf": "P(E) = n(E)/n(S): die gunstige uitkomste gedeel deur al die ewe waarskynlike uitkomste"
+    },
+    {
+     "id": "g10c14-02",
+     "q": "What is relative frequency, and what happens to it after many trials?",
+     "a": "The number of times an event happened ÷ the number of trials. It gets closer to the theoretical probability.",
+     "qAf": "Wat is relatiewe frekwensie, en wat gebeur daarmee ná baie pogings?",
+     "aAf": "Die aantal kere wat ’n gebeurtenis plaasgevind het ÷ die aantal pogings. Dit kom nader aan die teoretiese waarskynlikheid."
+    },
+    {
+     "id": "g10c14-03",
+     "q": "What do A ∩ B and A ∪ B mean?",
+     "a": "A ∩ B: in A and in B (the overlap). A ∪ B: in A or in B or in both.",
+     "qAf": "Wat beteken A ∩ B en A ∪ B?",
+     "aAf": "A ∩ B: in A en in B (die oorvleueling). A ∪ B: in A of in B of in albei."
+    },
+    {
+     "id": "g10c14-04",
+     "q": "What is the addition rule for any two events?",
+     "a": "P(A or B) = P(A) + P(B) − P(A and B)",
+     "qAf": "Wat is die optelreël vir enige twee gebeurtenisse?",
+     "aAf": "P(A of B) = P(A) + P(B) − P(A en B)"
+    },
+    {
+     "id": "g10c14-05",
+     "q": "When are two events mutually exclusive?",
+     "a": "When they cannot happen together: P(A and B) = 0. Then P(A or B) = P(A) + P(B).",
+     "qAf": "Wanneer is twee gebeurtenisse wedersyds uitsluitend?",
+     "aAf": "Wanneer hulle nie saam kan gebeur nie: P(A en B) = 0. Dan is P(A of B) = P(A) + P(B)."
+    },
+    {
+     "id": "g10c14-06",
+     "q": "When are two events complementary?",
+     "a": "When they are mutually exclusive and together cover everything: P(not A) = 1 − P(A).",
+     "qAf": "Wanneer is twee gebeurtenisse komplementêr?",
+     "aAf": "Wanneer hulle wedersyds uitsluitend is en saam alles dek: P(nie A nie) = 1 − P(A)."
+    },
+    {
+     "id": "g10c14-07",
+     "q": "P(A) is 0,6, P(B) is 0,5 and P(A and B) is 0,2. What is P(A or B)?",
+     "a": "0,6 + 0,5 − 0,2 = 0,9",
+     "qAf": "P(A) is 0,6, P(B) is 0,5 en P(A en B) is 0,2. Wat is P(A of B)?",
+     "aAf": "0,6 + 0,5 − 0,2 = 0,9"
+    },
+    {
+     "id": "g10c14-08",
+     "q": "In what order do you fill in a Venn diagram?",
+     "a": "The overlap first, then the rest of each circle, and last what lies outside.",
+     "qAf": "In watter volgorde vul jy ’n Venn-diagram in?",
+     "aAf": "Eers die oorvleueling, dan die res van elke sirkel, en laaste wat buite lê."
+    },
+    {
+     "id": "g10c14-09",
+     "q": "What is the quickest way to find P(at least one)?",
+     "a": "1 − P(none)",
+     "qAf": "Wat is die vinnigste manier om P(ten minste een) te vind?",
+     "aAf": "1 − P(geen)"
+    },
+    {
+     "id": "g10c14-10",
+     "q": "How do you get a probability from a two-way table?",
+     "a": "Divide the number in the cell or total you need by the grand total.",
+     "qAf": "Hoe kry jy ’n waarskynlikheid uit ’n tweerigtingtabel?",
+     "aAf": "Deel die getal in die sel of totaal wat jy nodig het deur die groottotaal."
+    }
+   ]
+  }
+ ]
+}

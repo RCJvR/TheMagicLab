@@ -581,7 +581,7 @@ let currentLang = (window.MLLang && MLLang.getLang()) || 'en';
 const CHAPTER_MANIFEST = [
   { num:  1, name: "Algebraic Expressions (Surds & Factorisation)", nameAf: "Algebraïese Uitdrukkings (Wortelvorme & Faktorisering)", topics: 5, file: "ch1.js", fileAf: "ch1.af.js" },
   { num:  2, name: "Exponents and Exponential Equations", nameAf: "Eksponente en Eksponensiële Vergelykings", topics: 4, file: "ch2.js", fileAf: "ch2.af.js" },
-  { num:  3, name: "Number Patterns (Linear Sequences)", nameAf: "Getalpatrone (Liniêre Rye)", topics: 3, file: "ch3.js", fileAf: "ch3.af.js" },
+  { num:  3, name: "Number Patterns (Linear Sequences)", nameAf: "Getalpatrone (Lineêre Rye)", topics: 3, file: "ch3.js", fileAf: "ch3.af.js" },
   { num:  4, name: "Equations and Inequalities", nameAf: "Vergelykings en Ongelykhede", topics: 4, file: "ch4.js", fileAf: "ch4.af.js" },
   { num:  5, name: "Trigonometry Part 1", nameAf: "Trigonometrie Deel 1", topics: 4, file: "ch5.js", fileAf: "ch5.af.js" },
   { num:  6, name: "Functions", nameAf: "Funksies", topics: 4, file: "ch6.js", fileAf: "ch6.af.js" },
@@ -675,6 +675,7 @@ const CHROME_T = {
     topicsCount: n => `${n} topics`,
     progressTopics: (done, total) => `${done} / ${total} topics`,
     startPractice: 'Start practice questions',
+    flashcards: 'Revise with flashcards',
     nextQuestion: 'Next question', check: 'Check', answerPlaceholder: 'Type your answer…',
     correct: '✓ Correct!', notQuite: '✗ Not quite', wellDone: 'Well done!',
     reviewDefault: 'Have another look at the lesson and try the next question.',
@@ -708,6 +709,7 @@ const CHROME_T = {
     topicsCount: n => `${n} onderwerpe`,
     progressTopics: (done, total) => `${done} / ${total} onderwerpe`,
     startPractice: 'Begin oefenvrae',
+    flashcards: 'Hersien met flitskaarte',
     nextQuestion: 'Volgende vraag', check: 'Gaan na', answerPlaceholder: 'Tik jou antwoord…',
     correct: '✓ Reg!', notQuite: '✗ Nie heeltemal reg nie', wellDone: 'Goed gedaan!',
     reviewDefault: 'Kyk weer na die les en probeer die volgende vraag.',
@@ -1033,10 +1035,14 @@ function renderLesson() {
     <div class="lesson-heading">${l.heading}</div>
     <div class="lesson-subheading">${l.sub}</div>
     <div class="lesson-body">${l.body}</div>
-    <button class="lesson-next-btn" id="goToPractice">
+    <button class="lesson-next-btn" id="goToPractice" style="margin-right:10px">
       <i data-lucide="pencil" style="width:14px;height:14px;"></i>
       ${T().startPractice}
     </button>
+    <a class="lesson-next-btn" href="/memory-mirror.html?lesson=math-magician/gr10/ch${t.chapter}" style="text-decoration:none;background:transparent">
+      <i data-lucide="layers" style="width:14px;height:14px;"></i>
+      ${T().flashcards}
+    </a>
   `;
   document.getElementById('goToPractice').addEventListener('click', () => {
     qIndex = 0; answered = false; switchTab('practice');

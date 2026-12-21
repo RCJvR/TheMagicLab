@@ -2,6 +2,20 @@
   "version": 1,
   "groups": [
     {
+      "id": "math-magician-gr12",
+      "file": "math-magician-gr12.json",
+      "path": "math-magician/gr12",
+      "grade": 12,
+      "subject": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      },
+      "part": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      }
+    },
+    {
       "id": "science-sage-gr12-physics",
       "file": "science-sage-gr12-physics.json",
       "path": "science-sage/gr12/physics",
@@ -426,6 +440,34 @@
       "file": "math-magician-gr9.json",
       "path": "math-magician/gr9",
       "grade": 9,
+      "subject": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      },
+      "part": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      }
+    },
+    {
+      "id": "math-magician-gr10",
+      "file": "math-magician-gr10.json",
+      "path": "math-magician/gr10",
+      "grade": 10,
+      "subject": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      },
+      "part": {
+        "en": "Mathematics",
+        "af": "Wiskunde"
+      }
+    },
+    {
+      "id": "math-magician-gr11",
+      "file": "math-magician-gr11.json",
+      "path": "math-magician/gr11",
+      "grade": 11,
       "subject": {
         "en": "Mathematics",
         "af": "Wiskunde"
