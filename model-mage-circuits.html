@@ -48,7 +48,9 @@
     *{box-sizing:border-box;margin:0;padding:0;}
     html,body{height:100%;}
     body{font-family:'Cabinet Grotesk',sans-serif;background:var(--bg);color:var(--text);
-         height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+         height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;}
+    /* 100vh on a phone is the screen with the browser's bars hidden, so the
+       bottom of the board (undo, zoom) sat under them: 100dvh is what shows */
 
     header{flex-shrink:0;background:var(--bg2);border-bottom:1px solid var(--border);
            display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px;}
@@ -250,12 +252,35 @@
             border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;}
     .tut-btn:hover{background:rgba(255,255,255,.08);}
     .tut-btn.primary{background:var(--paper);border:none;color:var(--ink-900);}
+    /* While a tutorial is being followed its step sits in a card beside the
+       board instead of a modal over it, so the steps can be done as they are
+       read. The card folds down to its title bar. */
+    .modal-overlay.docked{background:none;pointer-events:none;align-items:flex-end;justify-content:flex-start;padding:0 0 76px 14px;}
+    .tut-docked #boardEmpty{display:none;}
+    .modal-overlay.docked .modal-box{pointer-events:auto;width:min(400px,calc(100vw - 28px));max-height:min(52vh,460px);box-shadow:0 14px 40px rgba(0,0,0,.45);}
+    .modal-overlay.docked .modal-header{padding:10px 12px 10px 16px;gap:6px;}
+    .modal-overlay.docked .modal-header h2{font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .modal-overlay.docked .modal-body{padding:12px 16px;}
+    .modal-overlay.docked .tut-back-link{margin-bottom:8px;}
+    .modal-overlay.docked .tut-step-progress{margin-bottom:6px;}
+    .modal-overlay.docked .tut-step-title{font-size:15px;margin-bottom:6px;}
+    .modal-overlay.docked .tut-step-body{font-size:13px;line-height:1.65;}
+    .modal-overlay.docked .tut-footer{padding:10px 12px;}
+    .modal-overlay.docked .tut-btn{padding:8px 12px;}
+    .modal-overlay.docked.folded .modal-body,.modal-overlay.docked.folded .tut-footer{display:none!important;}
+    .modal-overlay.folded .modal-header{border-bottom:none;}
+    #tutorialFold{display:none;}
+    .modal-overlay.docked #tutorialFold{display:block;}
+    @media (pointer:coarse){
+      .zoom-btn{min-width:40px;height:40px;}
+      .sim-clock{height:50px;}
+    }
     .tut-btn:disabled{opacity:0.35;cursor:not-allowed;}
 
     @media (max-width:820px){
       header{padding:8px 10px;flex-wrap:wrap;row-gap:6px;}
       .hdr-right{flex-wrap:wrap;gap:5px;}
-      .main{flex-direction:column;}
+      .main{flex-direction:column;position:relative;}
       .parts-panel{order:-1;width:auto;border-left:none;border-bottom:1px solid var(--border);}
       .parts-panel .part-search,#partNone{display:none;}
       .parts-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:14px;padding:6px 8px 8px;}
@@ -272,6 +297,8 @@
       .hdr-sep{display:none;}
       .hdr-right .examples-sel{width:118px;}
       .run-btn{min-width:80px;padding:0 14px;}
+      .modal-overlay.docked{padding:0 8px 74px;}
+      .modal-overlay.docked .modal-box{width:100%;max-height:44%;}
       .right-panel{position:absolute;right:0;top:0;bottom:0;z-index:20;width:min(320px,92vw);
                    box-shadow:-8px 0 24px rgba(0,0,0,0.45);}
     }
@@ -293,6 +320,8 @@
     /* green means go and red means stop, whatever the theme */
     .run-btn.go{background:#3ccf7f;color:#07130c;}
     .run-btn.stop{background:#d93f4c;color:#fff;}
+    #btn-code-stop{background:#d93f4c;border-color:#d93f4c;color:#fff;}
+    #btn-code-stop[hidden]{display:none;}
     .run-btn svg{width:14px;height:14px;fill:currentColor;}
     /* a pale workspace in every theme, like a sheet of paper on the desk */
     .canvas-wrap{flex:1;position:relative;overflow:auto;background:#f1f2f4;scrollbar-width:none;}
@@ -388,7 +417,8 @@
   <div class="modal-box">
     <div class="modal-header">
       <h2 id="tutorialModalTitle">Tutorials</h2>
-      <button class="modal-close" id="tutorialClose">✕</button>
+      <button class="modal-close" id="tutorialFold" aria-expanded="true" title="Fold the step away" aria-label="Fold the step away">▾</button>
+      <button class="modal-close" id="tutorialClose" aria-label="Close the tutorial">✕</button>
     </div>
     <div class="modal-body" id="tutorialModalBody"></div>
     <div class="tut-footer" id="tutorialFooter" style="display:none;">
@@ -463,6 +493,7 @@ void loop() {
       </div>
       <div class="btn-row">
         <button class="mini-btn" id="btn-code-run" style="flex:1;height:34px;" title="Starts the circuit and runs the latest version of your code">▶ Run code</button>
+        <button class="mini-btn" id="btn-code-stop" style="height:34px;padding:0 16px;" title="Stops the circuit and the code" hidden>■ Stop</button>
       </div>
       <div id="codeErr" class="code-err"></div>
     </div>
@@ -581,6 +612,8 @@ document.getElementById('btn-toggle-panel').addEventListener('click', ()=>{
 document.getElementById('btn-panel-close').addEventListener('click', ()=> setPanelOpen(false));
 document.getElementById('btn-insp-close').addEventListener('click', ()=>{ selected = null; selectedWireId = null; renderPropPanel(); });
 const MOBILE_LAYOUT_QUERY = window.matchMedia('(max-width:820px)');
+// a finger gets the largest pin targets that don't overlap (pins are a grid apart)
+const COARSE_POINTER = window.matchMedia('(pointer:coarse)');
 
 /* What the next click does, in one line under the board, and a short "how to
    start" card while the board is empty. Wording follows the device: a phone
@@ -1689,7 +1722,7 @@ function renderComponent(c){
   // Pointing at it names the pin (see renderHover).
   for (const pin of def.pins){
     const cx = pin.dx*GRID, cy = pin.dy*GRID;
-    const dot = el('circle',{cx, cy, r:10, class:'pin-dot'});
+    const dot = el('circle',{cx, cy, r:COARSE_POINTER.matches ? 12 : 10, class:'pin-dot'});
     dot.dataset.pin = pin.id;
     if (wiringFrom && wiringFrom.kind==='pin' && wiringFrom.compId===c.id && wiringFrom.pinId===pin.id) dot.classList.add('wiring-from');
     dot.addEventListener('click', (e)=>{ if (placingType) return; e.stopPropagation(); onPinClick(c.id, pin.id); });
@@ -1876,7 +1909,8 @@ window.addEventListener('keydown', (e)=>{
   const at = document.activeElement;
   if (at.tagName==='TEXTAREA' || (at.tagName==='INPUT' && at.type!=='range')) return;
   if (at.closest('#blockEditor,.blocklyWidgetDiv,.blocklyDropDownDiv,dialog')) return;   // those keys are for the blocks
-  if (document.getElementById('tutorialOverlay').style.display!=='none') return;
+  if (document.getElementById('tutorialOverlay').style.display!=='none' && !tutorialDocked()) return;
+  if (at.closest('#tutorialOverlay')) return;
   if (e.ctrlKey || e.metaKey){
     const k = e.key.toLowerCase();
     if (k==='z'){ e.preventDefault(); if (e.shiftKey) stepForward(); else stepBack(); }
@@ -2869,8 +2903,10 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
     showSimWarnings([]);
     switchPartsOff();
   }
+  document.getElementById('btn-code-stop').hidden = !running;
   if (window.lucide) lucide.createIcons();
 });
+document.getElementById('btn-code-stop').addEventListener('click', ()=>{ if (running) document.getElementById('btn-run').click(); });
 
 /* ═══════════════════════════════════════════════════════════════
    BLOCK CODING
@@ -3656,7 +3692,13 @@ function openTutorials(){
   renderTutorialModal();
   document.getElementById('tutorialOverlay').style.display = 'flex';
 }
-function closeTutorials(){ document.getElementById('tutorialOverlay').style.display = 'none'; }
+function closeTutorials(){ document.getElementById('tutorialOverlay').style.display = 'none'; document.body.classList.remove('tut-docked'); }
+function tutorialDocked(){ const o = document.getElementById('tutorialOverlay'); return o.style.display!=='none' && o.classList.contains('docked'); }
+document.getElementById('tutorialFold').addEventListener('click', ()=>{
+  const o = document.getElementById('tutorialOverlay'), folded = o.classList.toggle('folded'), b = document.getElementById('tutorialFold');
+  b.textContent = folded ? '▴' : '▾'; b.setAttribute('aria-expanded', !folded);
+  b.title = b.ariaLabel = folded ? 'Show the step' : 'Fold the step away';
+});
 document.getElementById('btn-tutorials').addEventListener('click', openTutorials);
 document.getElementById('tutorialClose').addEventListener('click', closeTutorials);
 document.getElementById('tutorialOverlay').addEventListener('click', (e)=>{ if (e.target.id==='tutorialOverlay') closeTutorials(); });
@@ -3665,6 +3707,13 @@ function renderTutorialModal(){
   const body = document.getElementById('tutorialModalBody');
   const titleEl = document.getElementById('tutorialModalTitle');
   const footer = document.getElementById('tutorialFooter');
+  const overlay = document.getElementById('tutorialOverlay');
+  overlay.classList.toggle('docked', !!tutState.tutorial);
+  document.body.classList.toggle('tut-docked', !!tutState.tutorial);
+  if (!tutState.tutorial || overlay.classList.contains('folded')){
+    overlay.classList.remove('folded');
+    const fb = document.getElementById('tutorialFold'); fb.textContent = '▾'; fb.setAttribute('aria-expanded', true); fb.title = fb.ariaLabel = 'Fold the step away';
+  }
   if (!tutState.tutorial){
     titleEl.textContent = 'Tutorials';
     footer.style.display = 'none';
@@ -3738,16 +3787,20 @@ function contentBounds(includeBoard){
 }
 /* Zoom and scroll so the whole circuit is in view — loaded circuits used to
    open scrolled to the top-left corner, often with nothing visible at all. */
-function fitToContent(){
+function fitToContent(minZoom){
   renderAll();
   const b = contentBounds(true); if (!b) return;
   const wrap = document.getElementById('canvasWrap');
   const pad = 30, bw = b.x1-b.x0, bh = b.y1-b.y0;
-  const z = Math.min(1.6, (wrap.clientWidth-2*pad)/bw, (wrap.clientHeight-2*pad)/bh);
+  const z = Math.max(minZoom||0, Math.min(1.6, (wrap.clientWidth-2*pad)/bw, (wrap.clientHeight-2*pad)/bh));
   setZoom(z);
-  wrap.scrollLeft = (b.x0+VIEW_PAD)*zoomLevel - (wrap.clientWidth-bw*zoomLevel)/2;
-  wrap.scrollTop = (b.y0+VIEW_PAD)*zoomLevel - (wrap.clientHeight-bh*zoomLevel)/2;
+  // too big to fit (a phone): start at the top left, the rest is a finger-drag away
+  wrap.scrollLeft = (b.x0+VIEW_PAD)*zoomLevel - Math.max(pad, (wrap.clientWidth-bw*zoomLevel)/2);
+  wrap.scrollTop = (b.y0+VIEW_PAD)*zoomLevel - Math.max(pad, (wrap.clientHeight-bh*zoomLevel)/2);
 }
+// a loaded circuit on a phone is shown no smaller than this, so its pins can
+// still be told apart under a finger (the Fit button still fits everything)
+const PHONE_MIN_ZOOM = 0.8;
 
 /* The built-in circuits are stored as pin-to-pin wires with no bends.
    Route each one on a half-grid: the path with the fewest bends that goes
@@ -3875,7 +3928,7 @@ function loadCircuitData(data, opts){
   renderPropPanel();
   // a circuit with a microcontroller comes with code, so show it
   if (!MOBILE_LAYOUT_QUERY.matches) setPanelOpen(components.some(c=>c.type==='mcu'));
-  fitToContent();
+  fitToContent(MOBILE_LAYOUT_QUERY.matches ? PHONE_MIN_ZOOM : 0);
   checkHistory(codeBefore);
 }
 
