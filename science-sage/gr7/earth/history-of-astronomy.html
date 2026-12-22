@@ -103,6 +103,7 @@
     .explore-intro{font-size:18px;line-height:1.6;color:rgba(226,232,240,.75);margin-bottom:22px;max-width:68ch}
     .sim{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:18px;padding:22px;margin-bottom:28px;display:flex;flex-direction:column;gap:16px}
     .sim-head{display:flex;flex-direction:column;gap:4px}
+    .sim-head h2:has(.sim-stk){display:flex;align-items:center;gap:12px}.sim-head h2 .sim-stk{width:52px;height:52px;flex:none;margin:-6px 0}@media(max-width:600px){.sim-head h2 .sim-stk{width:42px;height:42px}}
     .sim-tag{font-family:var(--fm);font-size:13px;font-weight:600;color:var(--c-soft)}
     .sim h2{font-weight:900;font-size:clamp(24px,3.2vw,30px);letter-spacing:-0.03em;color:#fff;line-height:1.1}
     .sim .how{font-size:18px;color:rgba(226,232,240,.72);line-height:1.5}
@@ -308,13 +309,13 @@
 <div class="tab-panel" id="tab-explore">
   <div class="explore-wrap">
     <p class="explore-intro" data-t="intro"></p>
-    <div class="sim c-yellow" id="sim-sort">
+    <div class="sim c-yellow" id="sim-sort" data-stk="calendar">
       <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
       <div class="ml-predict" data-t="s1predict"></div>
       <div id="dm-box"></div>
     </div>
 
-    <div class="sim c-blue" id="sim-south">
+    <div class="sim c-blue" id="sim-south" data-stk="compass">
       <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
       <div class="ml-predict" data-t="s2predict"></div>
       <div class="stage wide" data-ml-no-theme><svg id="sx-svg" viewBox="0 0 440 372" role="img" data-ta="s2aria"></svg></div>
@@ -323,7 +324,7 @@
       <div class="s-fb info" id="sx-fb" aria-live="polite"></div>
     </div>
 
-    <div class="sim c-pink" id="sim-jupiter">
+    <div class="sim c-pink" id="sim-jupiter" data-stk="telescope">
       <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
       <div class="ml-predict" data-t="s3predict"></div>
       <div class="stage wide" data-ml-no-theme><svg id="ju-svg" viewBox="0 0 440 330" role="img" data-ta="s3aria"></svg></div>
@@ -332,7 +333,7 @@
       <div class="s-fb info" id="ju-fb" aria-live="polite"></div>
     </div>
 
-    <div class="sim c-green" id="sim-time">
+    <div class="sim c-green" id="sim-time" data-stk="observatory">
       <div class="sim-head"><span class="sim-tag" data-t="s4tag"></span><h2 data-t="s4title"></h2><p class="how" data-t="s4how"></p></div>
       <div class="ml-predict" data-t="s4predict"></div>
       <div class="lab">
@@ -398,6 +399,7 @@ const T = {
 };
 document.querySelectorAll('#tab-explore [data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
 document.querySelectorAll('#tab-explore [data-ta]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ta]); });
+document.querySelectorAll('#tab-explore .sim[data-stk]').forEach(el => { const h = el.querySelector('.sim-head h2'); if (h) h.insertAdjacentHTML('afterbegin', MLSticker.img(el.dataset.stk).replace('class="ml-stk"', 'class="ml-stk sim-stk"')); });
 const STK = e => MLSticker.img(e);
 const SVGE = (x, y, e, s) => MLSticker.svg(x, y, e, s) || `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
 const segOn = (el, cb) => el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
