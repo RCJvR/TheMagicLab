@@ -179,6 +179,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -244,33 +245,10 @@
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Solar System Explorer</h2>
   <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Watch the planets orbit the Sun. Click any planet to learn about it. Use the speed slider to control time.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Which planet takes the longest to orbit the Sun? <strong style="color:#f2f5f9">Then test it:</strong> Speed up time and watch the outer planets.</div>
-  <div class="explore-layout">
-    <div class="solar-wrap">
-      <canvas id="solarCanvas" height="480" role="img" aria-label="Solar System Explorer. Watch the planets orbit the Sun. Click any planet to learn about it. Use the speed slider to control time."></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Speed</div>
-        <div class="slider-row">
-          <label for="speedSlider">Time speed</label>
-          <input type="range" id="speedSlider" min="0" max="5" step="0.1" value="1" oninput="updateSpeed()">
-          <span class="slider-val" id="speedVal">1×</span>
-        </div>
-        <div class="toggle-labels">
-          <label for="showLabels">Show labels</label>
-          <input type="checkbox" id="showLabels" checked onchange="redraw()">
-        </div>
-        <div class="toggle-labels">
-          <label for="showOrbits">Show orbits</label>
-          <input type="checkbox" id="showOrbits" checked onchange="redraw()">
-        </div>
-      </div>
-      <div class="planet-info" id="planetInfo">
-        <div style="color:var(--muted);font-size:13px;text-align:center;margin-top:32px">Click a planet to<br>see its details</div>
-      </div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Which planet takes the longest to orbit the Sun? <strong style="color:#f2f5f9">Then test it:</strong> Speed up time and count how many times Mercury goes round while Neptune finishes one orbit. Then compare the planets in Sizes and Distances.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/solar-system.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -309,131 +287,7 @@
 </div>
 
 <script>
-const PLANETS = [
-  {name:'Mercury', color:'#b5b5b5', r:4,  orbit:68,  speed:4.15,  type:'Terrestrial', dist:'57.9 million km', year:'88 Earth days',  moons:0,  temp:'-180 to 430°C', fact:'Mercury has no atmosphere, so temperatures swing wildly between extreme cold and extreme heat.'},
-  {name:'Venus',   color:'#e8cda0', r:7,  orbit:100, speed:1.62,  type:'Terrestrial', dist:'108 million km',  year:'225 Earth days', moons:0,  temp:'462°C',          fact:'Venus is the hottest planet due to its thick CO₂ atmosphere causing a runaway greenhouse effect.'},
-  {name:'Earth',   color:'#4a90d9', r:7.5,orbit:134, speed:1.00,  type:'Terrestrial', dist:'150 million km',  year:'365 days',       moons:1,  temp:'-88 to 58°C',   fact:'Earth is the only known planet to support life. About 71% of its surface is covered in liquid water.'},
-  {name:'Mars',    color:'#c1440e', r:5,  orbit:170, speed:0.532, type:'Terrestrial', dist:'228 million km',  year:'687 Earth days', moons:2,  temp:'-140 to 20°C',  fact:'Mars has the largest volcano in the solar system — Olympus Mons — nearly 3× the height of Everest.'},
-  {name:'Jupiter', color:'#c88b3a', r:22, orbit:232, speed:0.084, type:'Gas giant',   dist:'778 million km',  year:'12 Earth years', moons:95, temp:'-110°C',          fact:'Jupiter\'s Great Red Spot is a storm that has been raging for at least 350 years and is larger than Earth!'},
-  {name:'Saturn',  color:'#e4d191', r:18, orbit:290, speed:0.034, type:'Gas giant',   dist:'1.43 billion km', year:'29 Earth years', moons:146,temp:'-140°C',          fact:'Saturn\'s rings are made of ice and rock. They are 282,000 km wide but only about 10 m thick.'},
-  {name:'Uranus',  color:'#7de8e8', r:13, orbit:340, speed:0.012, type:'Ice giant',   dist:'2.87 billion km', year:'84 Earth years', moons:28, temp:'-195°C',          fact:'Uranus rotates on its side — its axial tilt is 97.8°, so it essentially rolls around the Sun.'},
-  {name:'Neptune', color:'#5b7fde', r:12, orbit:386, speed:0.006, type:'Ice giant',   dist:'4.50 billion km', year:'165 Earth years',moons:16, temp:'-200°C',          fact:'Neptune has the strongest winds in the solar system, reaching speeds of over 2,000 km/h.'},
-];
-
-const canvas = document.getElementById('solarCanvas');
-const ctx = canvas.getContext('2d');
-let W, H, CX, CY;
-let angles = PLANETS.map(()=> Math.random()*Math.PI*2);
-let speed = 1;
-let selectedPlanet = null;
-let animating = true;
-
-function resizeCanvas(){
-  W = canvas.offsetWidth || 600;
-  H = 480;
-  canvas.width = W * devicePixelRatio;
-  canvas.height = H * devicePixelRatio;
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  CX = W/2; CY = H/2;
-  draw.stars = null; // re-seed stars with correct dimensions
-}
-
-function updateSpeed(){ speed = +document.getElementById('speedSlider').value; document.getElementById('speedVal').textContent = speed.toFixed(1)+'×'; }
-
-function showPlanet(p){
-  selectedPlanet = p;
-  const d = document.getElementById('planetInfo');
-  if(!p){ d.innerHTML='<div style="color:var(--muted);font-size:13px;text-align:center;margin-top:32px">Click a planet to<br>see its details</div>'; return; }
-  d.innerHTML = `
-    <div class="planet-info-name" style="color:${p.color}">${p.name}</div>
-    <div class="planet-info-sub">${p.type}</div>
-    <div class="planet-stat"><span class="planet-stat-label">Distance from Sun</span><span class="planet-stat-val">${p.dist}</span></div>
-    <div class="planet-stat"><span class="planet-stat-label">Orbital period</span><span class="planet-stat-val">${p.year}</span></div>
-    <div class="planet-stat"><span class="planet-stat-label">Moons</span><span class="planet-stat-val">${p.moons}</span></div>
-    <div class="planet-stat"><span class="planet-stat-label">Temperature</span><span class="planet-stat-val">${p.temp}</span></div>
-    <p style="font-size:12px;color:rgba(210,218,245,.65);line-height:1.6;margin-top:10px">${p.fact}</p>`;
-}
-
-canvas.addEventListener('click', e => {
-  const rect = canvas.getBoundingClientRect();
-  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-  for(let i=0; i<PLANETS.length; i++){
-    const px = CX + PLANETS[i].orbit * Math.cos(angles[i]);
-    const py = CY + PLANETS[i].orbit * Math.sin(angles[i]);
-    if(Math.hypot(mx-px, my-py) < PLANETS[i].r + 8){ showPlanet(PLANETS[i]); return; }
-  }
-  showPlanet(null);
-});
-
-let lastTime = 0;
-function draw(ts){
-  const dt = Math.min((ts - lastTime)/16.67, 3); lastTime = ts;
-  ctx.clearRect(0,0,W,H);
-
-  // Starfield (static seed)
-  if(!draw.stars){
-    draw.stars=[];
-    for(let i=0;i<180;i++) draw.stars.push([Math.random()*W,Math.random()*H,Math.random()*1.5+0.2]);
-  }
-  draw.stars.forEach(([sx,sy,sr])=>{ ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.55)';ctx.fill(); });
-
-  const showO = document.getElementById('showOrbits')?.checked ?? true;
-  const showL = document.getElementById('showLabels')?.checked ?? true;
-
-  // Orbits
-  if(showO){
-    PLANETS.forEach(p=>{
-      ctx.beginPath();ctx.arc(CX,CY,p.orbit,0,Math.PI*2);
-      ctx.strokeStyle='rgba(255,255,255,0.07)';ctx.lineWidth=1;ctx.stroke();
-    });
-  }
-
-  // Sun
-  const sunGrd = ctx.createRadialGradient(CX,CY,0,CX,CY,32);
-  sunGrd.addColorStop(0,'#fff7a0');sunGrd.addColorStop(0.4,'#ffd700');sunGrd.addColorStop(1,'rgba(255,140,0,0)');
-  ctx.beginPath();ctx.arc(CX,CY,28,0,Math.PI*2);ctx.fillStyle=sunGrd;ctx.fill();
-  // Sun glow
-  const sunHalo = ctx.createRadialGradient(CX,CY,10,CX,CY,60);
-  sunHalo.addColorStop(0,'rgba(255,200,50,0.25)');sunHalo.addColorStop(1,'rgba(255,200,50,0)');
-  ctx.beginPath();ctx.arc(CX,CY,60,0,Math.PI*2);ctx.fillStyle=sunHalo;ctx.fill();
-
-  // Update and draw planets
-  PLANETS.forEach((p,i)=>{
-    angles[i] += p.speed * 0.0008 * speed * dt;
-    const px = CX + p.orbit * Math.cos(angles[i]);
-    const py = CY + p.orbit * Math.sin(angles[i]);
-
-    // Saturn rings
-    if(p.name==='Saturn'){
-      ctx.save();ctx.translate(px,py);ctx.scale(1,0.3);
-      ctx.beginPath();ctx.arc(0,0,p.r+14,0,Math.PI*2);
-      ctx.strokeStyle='rgba(228,209,145,0.45)';ctx.lineWidth=5;ctx.stroke();
-      ctx.restore();
-    }
-
-    // Planet glow if selected
-    if(selectedPlanet===p){
-      const grd=ctx.createRadialGradient(px,py,p.r,px,py,p.r+16);
-      grd.addColorStop(0,p.color+'88');grd.addColorStop(1,p.color+'00');
-      ctx.beginPath();ctx.arc(px,py,p.r+16,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
-    }
-
-    // Planet body
-    const pGrd=ctx.createRadialGradient(px-p.r*0.3,py-p.r*0.3,0,px,py,p.r);
-    pGrd.addColorStop(0,'#ffffff44');pGrd.addColorStop(1,p.color);
-    ctx.beginPath();ctx.arc(px,py,p.r,0,Math.PI*2);ctx.fillStyle=pGrd;ctx.fill();
-
-    if(showL){
-      ctx.fillStyle='rgba(210,218,245,0.70)';ctx.font='bold 10px "Cabinet Grotesk"';ctx.textAlign='center';
-      ctx.fillText(p.name,px,py-p.r-6);
-    }
-  });
-
-  if(animating) requestAnimationFrame(draw);
-}
-
-function redraw(){ /* triggers on checkbox change — animation handles redraw */ }
+function resizeCanvas(){} function updateSpeed(){} function showPlanet(){} function draw(){} var PLANETS, canvas, ctx, W, H, CX, CY, angles, speed, selectedPlanet, animating, lastTime; // the simulation is assets/explore/solar-system.js
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
