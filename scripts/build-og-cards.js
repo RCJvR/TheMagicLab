@@ -2,7 +2,7 @@
 // (WhatsApp, Facebook, LinkedIn, Teams …). One per tool, plus Afrikaans
 // versions for the tools that have Afrikaans lessons, and the site default.
 //
-//   node scripts/build-og-cards.js     (needs puppeteer-core and Chrome,
+//   node scripts/build-og-cards.js [id …]   (needs puppeteer-core and Chrome,
 //                                       and the site served on localhost:8770)
 //
 // Writes assets/og-card.png and assets/og/<tool>[-af].png. scripts/seo-build.py
@@ -23,9 +23,9 @@ const TOOLS = [
   { id:'web-wizard', name:'Web Wizard', icon:'globe', hue:4, grades:'Gr 8–9', line:'Build websites in HTML and CSS with a live preview. No server, no setup.' },
   { id:'model-mage', name:'Model Mage', icon:'hexagon', hue:5, grades:'Gr 8–12', line:'CAD for 3D printing, and a circuit simulator with a microcontroller you can program.' },
   { id:'drawing-druid', name:'Drawing Druid', icon:'compass', hue:6, grades:'Gr 10–12 · EGD', line:'Engineering Graphics & Design, step by step: constructions, projections, perspective and more.' },
-  { id:'science-sage', name:'Science Sage', icon:'microscope', hue:7, grades:'Gr 7–12 · CAPS & IEB', line:'Natural, Life and Physical Sciences with simulations, practice questions and a workbook.' },
-  { id:'science-sage-af', name:'Science Sage', icon:'microscope', hue:7, grades:'Gr 7–12 · KABV & IEB', line:'Natuur-, Lewens- en Fisiese Wetenskappe met simulasies, oefenvrae en ’n werkboek.', af:true },
-  { id:'math-magician', name:'Math Magician', icon:'calculator', hue:8, grades:'Gr 8–12 · CAPS', line:'Interactive mathematics: algebra, geometry, trigonometry and statistics, with worked examples.' },
+  { id:'science-sage', name:'Science Sage', icon:'microscope', hue:7, grades:'Gr 4–12 · CAPS & IEB', line:'Natural, Life and Physical Sciences with simulations, practice questions and a workbook.' },
+  { id:'science-sage-af', name:'Science Sage', icon:'microscope', hue:7, grades:'Gr 4–12 · KABV & IEB', line:'Natuur-, Lewens- en Fisiese Wetenskappe met simulasies, oefenvrae en ’n werkboek.', af:true },
+  { id:'math-magician', name:'Math Magician', icon:'calculator', hue:8, grades:'Gr 4–12 · CAPS', line:'Interactive mathematics for every grade: lessons, hands-on activities, practice and a workbook.' },
   { id:'spike-spellcaster', name:'Spike Spellcaster', icon:'bot', hue:9, grades:'Gr 4–9 · WRO', line:'Code a LEGO® SPIKE Prime in Python or blocks, in the simulator or on the real robot.' },
   { id:'tech-tower', name:'The Tech Tower', icon:'wrench', hue:10, grades:'Gr 8–9 · CAPS', line:'CAPS Technology, hands-on: structures, gears, hydraulics, circuits and logic gates.' },
   { id:'tech-tower-af', name:'The Tech Tower', icon:'wrench', hue:10, grades:'Gr 8–9 · KABV', line:'KABV-Tegnologie, prakties: strukture, ratte, hidroulika, stroombane en logiese hekke.', af:true },
@@ -73,7 +73,10 @@ function page(t) {
   fs.mkdirSync(path.join(ROOT, 'assets/og'), { recursive: true });
   const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
   const p = await b.newPage(); await p.setViewport({ width: 1200, height: 630 });
+  // optional: only the cards named on the command line (e.g. science-sage math-magician; 'site' = the site card)
+  const only = process.argv.slice(2);
   for (const t of [null, ...TOOLS]) {
+    if (only.length && !only.includes(t ? t.id : 'site')) continue;
     // the font comes from a CDN; give a slow response a second chance
     for (let attempt = 1; ; attempt++) {
       try {

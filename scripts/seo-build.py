@@ -81,7 +81,10 @@ def og_image(rel):
     if not tool: return OG_IMAGE
     if rel.endswith('.af.html') and os.path.exists(os.path.join(ROOT, 'assets', 'og', tool + '-af.png')):
         tool += '-af'
-    return SITE + '/assets/og/' + tool + '.png'
+    # bump a card's number after re-rendering it, so WhatsApp and Facebook fetch the new image
+    v = CARD_VERSION.get(tool)
+    return SITE + '/assets/og/' + tool + '.png' + ('?v=' + str(v) if v else '')
+CARD_VERSION = {'science-sage': 2, 'science-sage-af': 2, 'math-magician': 2}
 ORG = {'@type': 'Organization', 'name': 'The Magic Lab', 'url': SITE + '/',
        'logo': SITE + '/assets/logo-prism.svg'}
 CHECK = '--check' in sys.argv
