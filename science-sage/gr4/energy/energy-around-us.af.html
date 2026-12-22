@@ -395,7 +395,7 @@ function switchTab(id, btn){
 function goSim(id){ switchTab('explore'); const el=document.getElementById(id); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50); }
 
 /* ─── Sims ─── */
-MLSticker.use({"🪵":"firewood","👔":"iron","🌀":"fan","💨":"hair-dryer","🥁":"drum","🫖":"kettle","🍲":"stove","🍎":"apple","🧒":"child"});
+MLSticker.use({"🪵":"firewood","👔":"iron","🌀":"fan","💨":"hair-dryer","🥁":"drum","🫖":"kettle","🍲":"stove","🍎":"apple","🧒":"child","☀":"sun","💡":"bulb","🎸":"guitar","🌬":"wind","🔔":"bell","📺":"tv","🏃":"running-child","⚡":"lightning","⛽":"petrol-can","🪔":"paraffin-lamp","🔋":"battery","✋":"hand","🔦":"torch","📻":"radio","🌡":"thermometer","🔊":"loudspeaker"});
 const T = {
   intro: 'Drie simulasies, een vir elke deel van die les. Speel hulle in volgorde, of spring na die een wat jy nodig het.',
   kinds: { movement: 'Beweging', heat: 'Hitte', light: 'Lig', sound: 'Klank' },
@@ -437,7 +437,7 @@ const KICON = { movement: '🏃', heat: '🌡️', light: '💡', sound: '🔊' 
 const KEYS = ['movement', 'heat', 'light', 'sound'];
 const names = ks => ks.map(k => T.kinds[k].toLowerCase()).join(', ');
 function kindButtons(el){
-  el.innerHTML = KEYS.map(k => `<button type="button" class="kind" data-k="${k}" aria-pressed="false"><span class="k" aria-hidden="true">${KICON[k]}</span>${T.kinds[k]}</button>`).join('');
+  el.innerHTML = KEYS.map(k => `<button type="button" class="kind" data-k="${k}" aria-pressed="false"><span class="k" aria-hidden="true">${STK(KICON[k])}</span>${T.kinds[k]}</button>`).join('');
   el.querySelectorAll('.kind').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }));
 }
 const chosen = el => [...el.querySelectorAll('.kind[aria-pressed="true"]')].map(b => b.dataset.k);
@@ -497,7 +497,7 @@ function mark(el, must, ok){
     pick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === s));
     const st = T.stores[s];
     let h = `<div class="fbox"><small>${T.src}</small><span class="e" aria-hidden="true">${STK(st.e)}</span>${st.n}</div><span class="farrow">→</span>`;
-    if (on) h += `<div class="fbox on big"><small>${T.used}</small><span class="e" aria-hidden="true">${STK(st.ue)}</span>${st.un}<div class="tags">${OUT[s].map(k => `<span class="tagk">${KICON[k]} ${T.kinds[k]}</span>`).join('')}</div></div>`;
+    if (on) h += `<div class="fbox on big"><small>${T.used}</small><span class="e" aria-hidden="true">${STK(st.ue)}</span>${st.un}<div class="tags">${OUT[s].map(k => `<span class="tagk">${STK(KICON[k])} ${T.kinds[k]}</span>`).join('')}</div></div>`;
     else h += `<div class="fbox"><small>${st.how}</small><span class="e" style="opacity:.3">?</span></div>`;
     flow.innerHTML = h; fb.innerHTML = on ? st.t : st.how + '…';
   }
@@ -524,7 +524,7 @@ function mark(el, must, ok){
     const [inp, must, ok] = M[m], mc = T.machines[m], ip = T.inputs[inp];
     let h = `<div class="fbox"><small>${T.input}</small><span class="e" aria-hidden="true">${STK(ip[0])}</span>${ip[1]}</div><span class="farrow">→</span>`;
     h += `<div class="fbox big ${on ? 'on' : ''}"><small>${T.machine}</small><span class="e" aria-hidden="true">${STK(mc.e)}</span>${mc.n}</div><span class="farrow">→</span>`;
-    h += `<div class="fbox"><small>${T.output}</small>` + (on ? `<div class="tags">${must.map(k => `<span class="tagk">${KICON[k]} ${T.kinds[k]}</span>`).join('')}</div>${ok.length ? `<div class="tags" style="opacity:.6">${ok.map(k => `<span class="tagk">${KICON[k]} ${T.kinds[k]}</span>`).join('')}</div>` : ''}` : `<span class="e" style="opacity:.3">?</span>`) + `</div>`;
+    h += `<div class="fbox"><small>${T.output}</small>` + (on ? `<div class="tags">${must.map(k => `<span class="tagk">${STK(KICON[k])} ${T.kinds[k]}</span>`).join('')}</div>${ok.length ? `<div class="tags" style="opacity:.6">${ok.map(k => `<span class="tagk">${STK(KICON[k])} ${T.kinds[k]}</span>`).join('')}</div>` : ''}` : `<span class="e" style="opacity:.3">?</span>`) + `</div>`;
     flow.innerHTML = h;
   }
   kindButtons(kinds); draw();

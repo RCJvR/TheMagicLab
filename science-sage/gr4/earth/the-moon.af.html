@@ -439,6 +439,7 @@ const T = {
 
 document.querySelectorAll('#tab-explore [data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
 document.querySelectorAll('#tab-explore [data-ta]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ta]); });
+MLSticker.use({"💨":"wind"});
 const STK = e => MLSticker.img(e);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const stars = n => '<span style="color:#fde047;font-size:40px;letter-spacing:4px">' + '★'.repeat(n) + '<span style="color:rgba(255,255,255,.15)">' + '★'.repeat(3 - n) + '</span></span>';

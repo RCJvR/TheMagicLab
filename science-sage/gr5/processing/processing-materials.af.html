@@ -455,6 +455,7 @@ const T = {
 };
 document.querySelectorAll('#tab-explore [data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
 document.querySelectorAll('#tab-explore [data-ta]').forEach(el => { el.setAttribute('aria-label', T[el.dataset.ta]); });
+MLSticker.use({"🍓":"jelly"});
 const STK = e => MLSticker.img(e);
 const SVGE = (x, y, e, s) => MLSticker.svg(x, y, e, s) || `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
 const segOn = (el, cb) => el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
