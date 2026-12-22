@@ -172,6 +172,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -280,34 +281,10 @@
 </div>
 
 <div id="tab-explore" class="tab-panel">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> When a solid is heated, do its particles get bigger or move faster? <strong style="color:#f2f5f9">Then test it:</strong> Raise the temperature in each state and watch the particles.</div>
-  <div class="explore-wrap">
-    <div class="canvas-card">
-      <canvas id="cv" width="520" height="420" role="img" aria-label="Particle Model of Matter"></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card">
-        <div class="ctrl-label">State of matter</div>
-        <button class="mode-btn active" onclick="setState('solid',this)">Solid</button>
-        <button class="mode-btn" onclick="setState('liquid',this)">Liquid</button>
-        <button class="mode-btn" onclick="setState('gas',this)">Gas</button>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Temperature</div>
-        <div class="slider-row">
-          <label for="sl-temp">Heat <span id="temp-val">50°C</span></label>
-          <input type="range" min="0" max="100" value="50" id="sl-temp" oninput="updateTemp(this.value)">
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Observations</div>
-        <div class="stat-item"><span>State</span><span id="st-state">Solid</span></div>
-        <div class="stat-item"><span>Speed</span><span id="st-speed">Low</span></div>
-        <div class="stat-item"><span>Spacing</span><span id="st-space">Small</span></div>
-        <div class="stat-item"><span>Pressure</span><span id="st-press">—</span></div>
-      </div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> When ice is heated steadily, does its temperature keep rising while it melts? <strong style="color:#f2f5f9">Then test it:</strong> Press Heat and watch the thermometer and the heating curve; then try Diffusion and Gas pressure.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/particle-model.js"></script>
 </div>
 
 <div id="tab-practice" class="tab-panel">
@@ -352,128 +329,7 @@ function showTab(id,btn){
   if(id==='explore') initSim();
 }
 
-const cv=document.getElementById('cv');
-const ctx=cv.getContext('2d');
-const W=520,H=420;
-let currentState='solid', temp=50, particles=[], raf=null, t=0;
-let wallHits=0, lastHits=0;
-
-function updateTemp(v){
-  temp=+v;
-  document.getElementById('temp-val').textContent=v+'°C';
-  updateStats();
-}
-
-function setState(s,btn){
-  currentState=s;
-  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  initSim();
-}
-
-function updateStats(){
-  const speedMap={solid:'Very low (vibrate)',liquid:'Medium',gas:'Very high'};
-  const spaceMap={solid:'Very small',liquid:'Small',gas:'Very large'};
-  document.getElementById('st-state').textContent=currentState.charAt(0).toUpperCase()+currentState.slice(1);
-  document.getElementById('st-speed').textContent=speedMap[currentState];
-  document.getElementById('st-space').textContent=spaceMap[currentState];
-  document.getElementById('st-press').textContent=currentState==='gas'?(wallHits+' collisions/s'):'N/A';
-}
-
-function initSim(){
-  if(raf) cancelAnimationFrame(raf);
-  const dW=cv.offsetWidth||520,dH=Math.round(dW*420/520);
-  cv.width=dW; cv.height=dH; ctx.setTransform(1,0,0,1,0,0); ctx.scale(dW/520,dH/420);
-  particles=[]; t=0; wallHits=0;
-  const N=currentState==='solid'?36:currentState==='liquid'?30:20;
-  if(currentState==='solid'){
-    const cols=6,rows=6,gap=Math.round(Math.min(W,H)*0.13);
-    const px=W/2-gap*2.5, py=H/2-gap*2.5;
-    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++)
-      particles.push({x:px+c*gap,y:py+r*gap,vx:(Math.random()-.5)*0.4,vy:(Math.random()-.5)*0.4,ox:px+c*gap,oy:py+r*gap,r:10,gap});
-  } else if(currentState==='liquid'){
-    for(let i=0;i<N;i++) particles.push({x:80+Math.random()*(W-160),y:H/2+Math.random()*150,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,r:10});
-  } else {
-    for(let i=0;i<N;i++) particles.push({x:80+Math.random()*(W-160),y:60+Math.random()*(H-120),vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,r:7});
-  }
-  updateStats();
-  loop();
-}
-
-function loop(){
-  raf=requestAnimationFrame(loop);
-  t++;
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='#060a16';
-  ctx.fillRect(0,0,W,H);
-
-  const speedFactor=0.5+temp/100*1.5;
-
-  if(currentState==='solid'){
-    for(const p of particles){
-      const amp=0.5+temp/100*3;
-      p.x=p.ox+Math.cos(t*0.08+p.ox)*amp+(Math.random()-.5)*0.2;
-      p.y=p.oy+Math.sin(t*0.08+p.oy)*amp+(Math.random()-.5)*0.2;
-      drawParticle(p,true);
-    }
-    for(let i=0;i<particles.length;i++){
-      for(let j=i+1;j<particles.length;j++){
-        const dx=particles[j].x-particles[i].x,dy=particles[j].y-particles[i].y;
-        const d=Math.sqrt(dx*dx+dy*dy);
-        const bondR=(particles[i].gap||30)*1.5;
-        if(d<bondR){
-          ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);
-          ctx.strokeStyle=`rgba(96,165,250,${0.3*(1-d/bondR)})`;ctx.lineWidth=1;ctx.stroke();
-        }
-      }
-    }
-  } else if(currentState==='liquid'){
-    for(const p of particles){
-      p.vx+=(Math.random()-.5)*0.1; p.vy+=0.05+(Math.random()-.5)*0.1;
-      const speed=Math.sqrt(p.vx*p.vx+p.vy*p.vy)*speedFactor;
-      const s=Math.min(speed,3);
-      p.x+=p.vx*speedFactor*0.5; p.y+=p.vy*speedFactor*0.5;
-      if(p.x<p.r+60){p.x=p.r+60;p.vx*=-0.7;}
-      if(p.x>W-p.r-60){p.x=W-p.r-60;p.vx*=-0.7;}
-      if(p.y<H/2-20){p.y=H/2-20;p.vy*=-0.5;}
-      if(p.y>H-p.r-20){p.y=H-p.r-20;p.vy*=-0.7;}
-      p.vx*=0.98; p.vy*=0.97;
-      drawParticle(p,false);
-    }
-    ctx.strokeStyle='rgba(96,165,250,0.4)';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(60,H/2-20);ctx.lineTo(W-60,H/2-20);ctx.stroke();
-    ctx.fillStyle='rgba(96,165,250,0.06)';
-    ctx.fillRect(60,H/2-20,W-120,H-(H/2-20)-p_bottom());
-  } else {
-    let hits=0;
-    for(const p of particles){
-      p.x+=p.vx*speedFactor; p.y+=p.vy*speedFactor;
-      if(p.x<p.r+50){p.x=p.r+50;p.vx=Math.abs(p.vx);hits++;}
-      if(p.x>W-p.r-50){p.x=W-p.r-50;p.vx=-Math.abs(p.vx);hits++;}
-      if(p.y<p.r+40){p.y=p.r+40;p.vy=Math.abs(p.vy);hits++;}
-      if(p.y>H-p.r-40){p.y=H-p.r-40;p.vy=-Math.abs(p.vy);hits++;}
-      drawParticle(p,false);
-    }
-    if(t%60===0){wallHits=hits;updateStats();}
-    ctx.strokeStyle='rgba(96,165,250,0.3)';ctx.lineWidth=2;
-    ctx.strokeRect(50,40,W-100,H-80);
-  }
-}
-
-function p_bottom(){ return 60; }
-
-function drawParticle(p,bonded){
-  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-  const g=ctx.createRadialGradient(p.x-p.r*0.3,p.y-p.r*0.3,0,p.x,p.y,p.r);
-  g.addColorStop(0,'rgba(147,197,253,0.9)');
-  g.addColorStop(1,'rgba(37,99,235,0.7)');
-  ctx.fillStyle=g;
-  ctx.fill();
-  ctx.strokeStyle='rgba(96,165,250,0.5)';ctx.lineWidth=1;ctx.stroke();
-}
-
-initSim();
-
+function updateTemp(){} function setState(){} function updateStats(){} function initSim(){} function loop(){} function p_bottom(){} function drawParticle(){} var cv, ctx, W, H, currentState, temp, particles, t, wallHits, lastHits; // the simulation is assets/explore/particle-model.js
 const QS=[
   {q:"In which state of matter are the particles most closely packed and in a regular arrangement?",opts:["Gas","Liquid","Solid","Plasma"],ans:2,fb:"In a solid, particles are closely packed in a regular arrangement and vibrate in fixed positions."},
   {q:"Diffusion is faster in gases than in liquids because:",opts:["Gases have heavier particles","Gas particles move much faster and have much larger spaces between them","Gases are less dense","Gas particles are smaller"],ans:1,fb:"Gas particles have very high speeds and very large spaces between them, allowing rapid diffusion."},

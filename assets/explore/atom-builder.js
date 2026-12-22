@@ -4,12 +4,15 @@
  *   Electrons fill orbitals in the Aufbau order 1s 2s 2p 3s 3p 4s (enough for 20 electrons), each orbital holds 2
  *   with opposite spins (Pauli), and p orbitals fill singly first (Hund). Shell totals give 2,8,8,2 for Ca.
  * Isotope stability uses the real stable isotopes of H–Ca; anything else is unstable (radioactive).
+ * data-atom="shells" on #mlx-root (Gr 8 and Gr 9): the right-hand panel shows the electron arrangement shell by
+ * shell (at most 2, 8, 8 for the first three shells when Z ≤ 20) instead of orbitals, and the Ar row is hidden.
  * The nucleus is drawn far too large: a real nucleus is about 1/100 000 of the atom's diameter.
  */
 MLX.ready(function () {
   const root = document.getElementById('mlx-root');
   if (!root) return;
   const { L, num, text } = MLX;
+  const SHELLS = root.getAttribute('data-atom') === 'shells';
   // [symbol, English, Afrikaans, Ar (data sheet), most common N, stable N values]
   const EL = [null,
     ['H', 'hydrogen', 'waterstof', '1', 0, [0, 1]], ['He', 'helium', 'helium', '4', 2, [1, 2]],
@@ -33,7 +36,7 @@ MLX.ready(function () {
     aria: { en: 'An atom built from protons, neutrons and electrons, its nuclide notation, and an orbital box diagram of its electron configuration', af: '\'n Atoom gebou uit protone, neutrone en elektrone, sy nuklied-notasie, en \'n orbitaalblokdiagram van sy elektronkonfigurasie' },
     id: { en: 'Particle', af: 'Deeltjie' }, atom: { en: 'atom', af: 'atoom' }, ion: { en: 'ion', af: 'ioon' },
     Z: { en: 'Atomic number Z', af: 'Atoomgetal Z' }, A: { en: 'Mass number A', af: 'Massagetal A' }, N: { en: 'Neutrons N = A − Z', af: 'Neutrone N = A − Z' },
-    E: { en: 'Electrons', af: 'Elektrone' }, Q: { en: 'Charge', af: 'Lading' }, sh: { en: 'Shells', af: 'Skille' },
+    E: { en: 'Electrons', af: 'Elektrone' }, Q: { en: 'Charge', af: 'Lading' }, sh: { en: 'Shells', af: 'Doppe' },
     iso: { en: 'Nucleus', af: 'Kern' }, ar: { en: 'Ar on the periodic table', af: 'Ar op die periodieke tabel' },
     build: { en: 'Build the particle', af: 'Bou die deeltjie' }, p: { en: 'Protons', af: 'Protone' }, n: { en: 'Neutrons', af: 'Neutrone' }, e: { en: 'Electrons', af: 'Elektrone' },
     neutral: { en: 'Neutral atom', af: 'Neutrale atoom' }, common: { en: 'Most common isotope', af: 'Algemeenste isotoop' },
@@ -42,6 +45,9 @@ MLX.ready(function () {
     nucleus: { en: 'nucleus', af: 'kern' }, scale: { en: 'Not to scale: if the atom were a stadium, the nucleus would be a marble.', af: 'Nie volgens skaal nie: as die atoom \'n stadion was, sou die kern \'n albaster wees.' },
     energy: { en: 'Energy', af: 'Energie' }, cfg: { en: 'Electron configuration', af: 'Elektronkonfigurasie' }, none: { en: 'no electrons', af: 'geen elektrone' },
     val: { en: 'valence electrons', af: 'valenselektrone' },
+    arr: { en: 'Electron arrangement', af: 'Elektronrangskikking' }, shell: { en: 'Shell', af: 'Dop' }, max: { en: 'holds', af: 'hou' },
+    outer: { en: 'Outer shell', af: 'Buitenste dop' }, full: { en: 'full', af: 'vol' }, place: { en: 'On the periodic table', af: 'Op die periodieke tabel' },
+    period: { en: 'period', af: 'periode' }, group: { en: 'group', af: 'groep' },
   };
   const S = { p: 6, n: 6, e: 6, rot: 0 };
   const el = () => EL[S.p];
@@ -60,9 +66,9 @@ MLX.ready(function () {
   ui.wrap.classList.add('mlx-sticky'); ui.cv.el.classList.add('mlx-themed');
   const prim = MLX.primary(ui.side, { label: T.id, unit: '' });
   const unitEl = prim.el.querySelector('.mlx-primary-unit');
-  const ro = MLX.readout(prim.el, [['z', T.Z], ['a', T.A], ['n', T.N], ['e', T.E], ['q', T.Q], ['s', T.sh], ['i', T.iso], ['ar', T.ar]]);
+  const ro = MLX.readout(prim.el, [['z', T.Z], ['a', T.A], ['n', T.N], ['e', T.E], ['q', T.Q], ['s', T.sh], ['i', T.iso]].concat(SHELLS ? [] : [['ar', T.ar]]));
   const c1 = MLX.card(ui.side, T.build);
-  const sp = MLX.slider(c1, { label: T.p, min: 1, max: 20, step: 1, value: S.p, fmt: (v) => v + ' (' + EL[v][0] + ')', onInput: (v) => { S.p = v; update(); } });
+  const sp = MLX.slider(c1, { label: T.p, min: 1, max: 20, step: 1, value: S.p, fmt: (v) => v + ' (' + EL[v][0] + ')', onInput: (v) => { S.p = v; if (SHELLS) { S.n = el()[4]; S.e = v; sn.set(S.n); se.set(S.e); } update(); } });
   const sn = MLX.slider(c1, { label: T.n, min: 0, max: 26, step: 1, value: S.n, fmt: (v) => String(v), onInput: (v) => { S.n = v; update(); } });
   const se = MLX.slider(c1, { label: T.e, min: 0, max: 20, step: 1, value: S.e, fmt: (v) => String(v), onInput: (v) => { S.e = v; update(); } });
   const bt = MLX.h('div', { class: 'mlx-btns' }); c1.appendChild(bt);
@@ -81,8 +87,8 @@ MLX.ready(function () {
     if (W >= 640) {
       const aw = Math.round(W * 0.5); atom(0, 0, aw, H);
       ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(aw + 0.5, 14); ctx.lineTo(aw + 0.5, H - 14); ctx.stroke();
-      orbitals(aw, 0, W - aw, H);
-    } else { atom(0, 0, W, 360); ctx.strokeStyle = c.line; ctx.beginPath(); ctx.moveTo(14, 360.5); ctx.lineTo(W - 14, 360.5); ctx.stroke(); orbitals(0, 360, W, H - 360); }
+      (SHELLS ? shellPanel : orbitals)(aw, 0, W - aw, H);
+    } else { atom(0, 0, W, 360); ctx.strokeStyle = c.line; ctx.beginPath(); ctx.moveTo(14, 360.5); ctx.lineTo(W - 14, 360.5); ctx.stroke(); (SHELLS ? shellPanel : orbitals)(0, 360, W, H - 360); }
   }
 
   // Nuclide notation: A top left, Z bottom left, charge top right
@@ -157,7 +163,7 @@ MLX.ready(function () {
       text(ctx, String(f[i]), x, y - 8, { size: 12, weight: 600, mono: true, color: c.ink }); ctx.font = '600 12px "JetBrains Mono", monospace'; x += ctx.measureText(String(f[i])).width + 9;
     });
     const sh = shells(S.e);
-    if (S.e) text(ctx, (MLX.af ? 'Skille: ' : 'Shells: ') + sh.join(', ') + '   (' + sh[sh.length - 1] + ' ' + L(T.val) + ')', x0 + 20, y + 22, { size: 12, color: c.text2 });
+    if (S.e) text(ctx, (MLX.af ? 'Doppe: ' : 'Shells: ') + sh.join(', ') + '   (' + sh[sh.length - 1] + ' ' + L(T.val) + ')', x0 + 20, y + 22, { size: 12, color: c.text2 });
     // energy diagram
     const top = y0 + 104, bot = y0 + h - 22, ax = x0 + 30;
     ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ax, bot); ctx.lineTo(ax, top); ctx.stroke();
@@ -182,6 +188,34 @@ MLX.ready(function () {
       else text(ctx, lab, px + 3 * b + 8, yy + b * 0.68, { size: 13, mono: true, color: lit ? c.text : c.text3 });
     });
   }
+  // Shell-by-shell electron arrangement (Gr 8–9): one row per shell, a slot for each place, filled slots are electrons
+  function shellPanel(x0, y0, w, h) {
+    const sh = shells(S.e), cap = [2, 8, 8, 2];
+    text(ctx, T.arr, x0 + 20, y0 + 26, { size: 12, color: c.text2 });
+    text(ctx, S.e ? sh.join(', ') : L(T.none), x0 + 20, y0 + 56, { size: S.e ? 24 : 16, weight: 600, mono: !!S.e, color: S.e ? c.ink : c.text3 });
+    const top = y0 + 84, rowH = Math.max(34, Math.min(52, (h - 150) / 4)), slot = Math.min(22, (w - 150) / 8.6);
+    for (let k = 0; k < 4; k++) {
+      const y = top + k * rowH, n = sh[k] || 0, used = k < sh.length;
+      text(ctx, L(T.shell) + ' ' + (k + 1), x0 + 20, y + slot * 0.72, { size: 13, weight: 600, color: used ? c.text : c.text3 });
+      text(ctx, L(T.max) + ' ' + cap[k] + (k === 3 ? '+' : ''), x0 + 20, y + slot * 0.72 + 15, { size: 12, color: c.text3 });
+      for (let i = 0; i < cap[k]; i++) {
+        const X = x0 + 96 + i * slot * 1.08;
+        ctx.strokeStyle = i < n ? col.e : c.lineHard; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(X + slot / 2, y + slot / 2, slot / 2 - 1, 0, Math.PI * 2); ctx.stroke();
+        if (i < n) { ctx.fillStyle = col.e; ctx.beginPath(); ctx.arc(X + slot / 2, y + slot / 2, slot / 2 - 4, 0, Math.PI * 2); ctx.fill(); }
+      }
+      if (used && n === cap[k] && k < 3) text(ctx, T.full, x0 + 96 + cap[k] * slot * 1.08 + 6, y + slot * 0.72, { size: 12, color: c.text2 });
+    }
+    let y = top + 4 * rowH + 14;
+    if (S.e) {
+      const v = sh[sh.length - 1];
+      text(ctx, L(T.outer) + ': ' + v + ' ' + L(T.val), x0 + 20, y, { size: 13, color: c.text }); y += 20;
+    }
+    if (S.p === S.e) {
+      const v = sh[sh.length - 1], g = S.p === 2 ? 18 : v <= 2 ? v : v + 10;
+      text(ctx, L(T.place) + ': ' + L(T.period) + ' ' + sh.length + ', ' + L(T.group) + ' ' + g, x0 + 20, y, { size: 13, color: c.text2 });
+    }
+  }
   function arrow(x, ya, yb) {
     const d = yb < ya ? -1 : 1;
     ctx.strokeStyle = col.e; ctx.fillStyle = col.e; ctx.lineWidth = 1.8;
@@ -196,7 +230,7 @@ MLX.ready(function () {
     ro.set('z', String(S.p)); ro.set('a', String(A)); ro.set('n', String(S.n)); ro.set('e', String(S.e));
     ro.set('q', qWord(q)); ro.set('s', sh.length ? sh.join(', ') : '—');
     ro.set('i', L(stable ? T.stable : T.radio), stable ? '' : (c && c.warn) || MLX.colors().warn);
-    ro.set('ar', e[3].replace(',', MLX.af ? ',' : '.'));
+    if (!SHELLS) ro.set('ar', e[3].replace(',', MLX.af ? ',' : '.'));
     const nm = name(), k = Math.abs(q), lost = MLX.af ? (k === 1 ? 'een elektron' : k + ' elektrone') : (k === 1 ? 'one electron' : k + ' electrons');
     let cap;
     if (q === 0) cap = MLX.af ? `'n Neutrale ${nm}-atoom: ${S.p} protone balanseer ${S.e} elektrone. Verander die neutrone en jy kry 'n ander isotoop, nie 'n ander element nie.`
@@ -210,7 +244,7 @@ MLX.ready(function () {
     if (!stable) cap += MLX.af ? ` ${e[0]}-${A} is onstabiel: die kern het te ${S.n > Math.max(...e[5]) ? 'veel' : 'min'} neutrone en is radioaktief.`
       : ` ${e[0]}-${A} is unstable: the nucleus has too ${S.n > Math.max(...e[5]) ? 'many' : 'few'} neutrons and is radioactive.`;
     ui.setCaption(cap);
-    const cfg = fill(S.e).map((v, i) => v ? ORB[i].n + ORB[i].l + sup(v) : '').filter(Boolean).join(' ');
+    const cfg = SHELLS ? (S.e ? L(T.arr) + ' ' + shells(S.e).join(', ') : '') : fill(S.e).map((v, i) => v ? ORB[i].n + ORB[i].l + sup(v) : '').filter(Boolean).join(' ');
     ui.cv.el.setAttribute('aria-label', L(T.aria) + '. ' + sup(A) + sub(S.p) + e[0] + qSup(q) + ': ' + S.p + ' p, ' + S.n + ' n, ' + S.e + ' e. ' + (cfg || L(T.none)) + '.');
     ui.cv.draw();
   }

@@ -170,6 +170,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -246,27 +247,10 @@
 </div>
 
 <div id="tab-explore" class="tab-panel">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Watter gas vorm wanneer asyn met eierdop reageer, en hoe kan jy daarvoor toets? <strong style="color:#f2f5f9">Toets dit dan:</strong> Laat Asyn + Eierdop loop, en dan CO₂ + Kalkwater.</div>
-  <div class="explore-wrap">
-    <div class="canvas-card">
-      <canvas id="cv" width="520" height="400" role="img" aria-label="Chemiese Reaksies"></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Reaksie</div>
-        <button class="mode-btn active" onclick="setRxn('vinegar',this)">Asyn + Eierdop</button>
-        <button class="mode-btn" onclick="setRxn('limewater',this)">CO₂ + Kalkwater</button>
-        <button class="mode-btn" onclick="setRxn('ferment',this)">Fermentasie</button>
-        <button class="react-btn" id="react-btn" onclick="triggerReaction()">Reageer!</button>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Status</div>
-        <div class="stat-item"><span>Fase</span><span id="st-phase">Voor</span></div>
-        <div class="stat-item"><span>Borrels</span><span id="st-bubbles">0</span></div>
-        <div class="stat-item"><span>Reaksie</span><span id="st-rxn">Asyn + CaCO₃</span></div>
-      </div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Wanneer asyn in 'n oop fles met eierdop reageer, sal die skaal se lesing styg, daal of dieselfde bly? <strong style="color:#f2f5f9">Toets dit dan:</strong> Doen dit oop, dan verseël, en toets die gas met kalkwater.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/reaction-bench.js"></script>
 </div>
 
 <div id="tab-practice" class="tab-panel">
@@ -297,108 +281,7 @@ function showTab(id,btn){
   if(id==='explore') initSim();
 }
 
-const cv=document.getElementById('cv');
-const ctx=cv.getContext('2d');
-const W=520,H=400;
-let rxn='vinegar',phase='before',bubbles=[],particles=[],raf=null,t=0,reacted=false,reactTimer=null;
-
-const rxnData={
-  vinegar:{label:'Asyn + CaCO₃',reactA:'Asyn (CH₃COOH)',reactB:'Eierdop (CaCO₃)',product:'CO₂ + Kalsiumasetaat',color:'rgba(251,191,36,',shell:true},
-  limewater:{label:'CO₂ + Ca(OH)₂',reactA:'Koolstofdioksied (CO₂)',reactB:'Kalkwater Ca(OH)₂',product:'CaCO₃ (wit) + H₂O',color:'rgba(96,165,250,',shell:false},
-  ferment:{label:'Suiker + Gis',reactA:'Glukose (C₆H₁₂O₆)',reactB:'Gisensieme',product:'CO₂ + Etanol (C₂H₅OH)',color:'rgba(163,230,53,',shell:false}
-};
-
-function setRxn(r,btn){
-  rxn=r; phase='before'; reacted=false; bubbles=[]; particles=[]; clearTimeout(reactTimer);
-  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('st-rxn').textContent=rxnData[r].label;
-  document.getElementById('react-btn').textContent='Reageer!';
-  document.getElementById('react-btn').disabled=false;
-  if(raf) cancelAnimationFrame(raf); initSim();
-}
-
-function triggerReaction(){
-  if(reacted) return;
-  reacted=true; phase='reacting';
-  document.getElementById('st-phase').textContent='Reageer…';
-  document.getElementById('react-btn').textContent='Reageer…';
-  document.getElementById('react-btn').disabled=true;
-  reactTimer=setTimeout(()=>{phase='after';document.getElementById('st-phase').textContent='Na';},3000);
-}
-
-function initSim(){
-  if(raf) cancelAnimationFrame(raf);
-  const dW=cv.offsetWidth||520,dH=Math.round(dW*400/520);
-  cv.width=dW; cv.height=dH; ctx.setTransform(1,0,0,1,0,0); ctx.scale(dW/520,dH/400);
-  t=0; loop();
-}
-
-function loop(){
-  raf=requestAnimationFrame(loop);
-  t++;
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='#060a16';
-  ctx.fillRect(0,0,W,H);
-
-  const d=rxnData[rxn];
-
-  // Beaker
-  ctx.strokeStyle='rgba(148,163,184,0.4)';ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(160,80);ctx.lineTo(120,320);ctx.lineTo(400,320);ctx.lineTo(360,80);ctx.stroke();
-  // Liquid
-  const liqColor=phase==='after'?(rxn==='limewater'?'rgba(229,231,235,0.25)':'rgba(34,197,94,0.15)'):d.color+'0.12)';
-  ctx.fillStyle=liqColor;
-  ctx.beginPath();ctx.moveTo(125,310);ctx.lineTo(127,150);ctx.lineTo(393,150);ctx.lineTo(395,310);ctx.closePath();ctx.fill();
-
-  // Reactant labels
-  ctx.font='12px "Cabinet Grotesk", sans-serif';ctx.textAlign='center';
-  if(phase==='before'){
-    ctx.fillStyle='rgba(248,113,113,0.8)';
-    ctx.fillText(d.reactA,W/2,130);
-    ctx.fillStyle='rgba(248,113,113,0.6)';
-    ctx.fillText('+ '+d.reactB,W/2,148);
-  } else if(phase==='after'){
-    ctx.fillStyle='rgba(134,239,172,0.8)';
-    ctx.fillText('Produkte: '+d.product,W/2,130);
-  }
-
-  // Shell (vinegar rxn)
-  if(rxn==='vinegar' && phase!=='after'){
-    const dissolve=phase==='reacting'?Math.max(0,1-t/180):1;
-    ctx.fillStyle=`rgba(220,210,190,${0.8*dissolve})`;
-    ctx.beginPath();ctx.ellipse(W/2,240,40*dissolve,20*dissolve,0,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle=`rgba(210,200,180,${0.6*dissolve})`;ctx.lineWidth=2;ctx.stroke();
-    if(dissolve<0.05) phase='after';
-  }
-
-  // Bubbles
-  if(phase==='reacting' && t%4===0){
-    const bx=140+Math.random()*(W-280);
-    bubbles.push({x:bx,y:310,r:2+Math.random()*4,vy:0.8+Math.random()*1});
-  }
-  for(const b of bubbles){
-    b.y-=b.vy; b.x+=(Math.random()-.5)*0.5;
-    ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
-    ctx.strokeStyle=`${d.color}0.6)`;ctx.lineWidth=1;ctx.stroke();
-  }
-  bubbles=bubbles.filter(b=>b.y>80);
-  document.getElementById('st-bubbles').textContent=bubbles.length;
-
-  // Limewater: milky cloud
-  if(rxn==='limewater' && phase==='reacting'){
-    for(let i=0;i<3;i++){
-      ctx.beginPath();
-      ctx.arc(140+Math.random()*240,160+Math.random()*140,3+Math.random()*6,0,Math.PI*2);
-      ctx.fillStyle='rgba(229,231,235,0.08)';ctx.fill();
-    }
-  }
-
-  // Labels bottom
-  ctx.fillStyle='rgba(210,218,245,0.4)';ctx.font='11px "Cabinet Grotesk", sans-serif';ctx.textAlign='center';
-  ctx.fillText(phase==='before'?'Voor die reaksie':phase==='reacting'?'Reaksie aan die gang...':'Na die reaksie',W/2,360);
-}
-
+function setRxn(){} function triggerReaction(){} function initSim(){} function loop(){} var cv, ctx, W, H, rxn, phase, bubbles, particles, t, reacted, reactTimer, rxnData; // the simulation is assets/explore/reaction-bench.js
 const QS=[
   {q:"Wat word die stowwe genoem wat VOOR 'n chemiese reaksie teenwoordig is?",opts:["Produkte","Elemente","Reaktante","Verbindings"],ans:2,fb:"Reaktante is die beginmateriale in 'n chemiese reaksie. Hulle reageer saam om produkte te vorm."},
   {q:"In die reaksie: asyn + eierdop → CO₂ + kalsiumasetaat, watter is die produkte?",opts:["Asyn en eierdop","CO₂ en kalsiumasetaat","Slegs CO₂","Slegs kalsiumasetaat"],ans:1,fb:"Produkte is wat na die reaksie gevorm word. CO₂ (gas) en kalsiumasetaat (oplossing) is albei produkte."},
