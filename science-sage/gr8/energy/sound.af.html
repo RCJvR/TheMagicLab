@@ -180,6 +180,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -272,58 +273,12 @@
 
 <!-- SIMULATE -->
 <div class="tab-panel" id="tab-simulate">
-  <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Klankgolf-visualiseerder</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Verstel frekwensie en amplitude met die skuiwers. Kyk hoe die golf intyds verander — die kompressiediagram wys hoe deeltjies saamdrom en versprei. Die toonhoogtemeter wys waar jou frekwensie val.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> As jy die frekwensie verhoog, wat gebeur met die toonhoogte en met die afstand tussen die verdigtings? <strong style="color:#f2f5f9">Toets dit dan:</strong> Verander die frekwensie en vergelyk albei aansigte.</div>
-  <div class="sim-outer">
-    <!-- Sine wave panel -->
-    <div class="sim-canvas-wrap">
-      <h3>Dwarsvoorstelling (verplasing teenoor posisie)</h3>
-      <canvas id="waveCanvas" height="140" role="img" aria-label="Klankgolf-visualiseerder. Verstel frekwensie en amplitude met die skuiwers. Kyk hoe die golf intyds verander — die kompressiediagram wys hoe deeltjies saamdrom en versprei. Die toonhoogtemeter wys waar jou frekwensie val."></canvas>
-    </div>
-    <!-- Compression / rarefaction panel -->
-    <div class="sim-canvas-wrap">
-      <h3>Longitudinale aansig (kompressie &amp; verdunning)</h3>
-      <canvas id="compCanvas" height="90" role="img" aria-label="Klankgolf-visualiseerder. Verstel frekwensie en amplitude met die skuiwers. Kyk hoe die golf intyds verander — die kompressiediagram wys hoe deeltjies saamdrom en versprei. Die toonhoogtemeter wys waar jou frekwensie val."></canvas>
-    </div>
-    <!-- Controls row -->
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Golfbeheer</div>
-        <div class="slider-row">
-          <label for="sliderFreq">Frekwensie</label>
-          <input type="range" id="sliderFreq" min="20" max="2000" step="10" value="440" oninput="updateSound()">
-          <span class="slider-val" id="valFreq">440 Hz</span>
-        </div>
-        <div class="slider-row">
-          <label for="sliderAmp">Amplitude</label>
-          <input type="range" id="sliderAmp" min="1" max="10" step="0.5" value="5" oninput="updateSound()">
-          <span class="slider-val" id="valAmp">5</span>
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Intydse Lesings</div>
-        <div class="readout-grid">
-          <div class="readout"><div class="readout-label">Frekwensie</div><div class="readout-val" id="readFreq">440<span>Hz</span></div></div>
-          <div class="readout"><div class="readout-label">Periode</div><div class="readout-val" id="readPeriod">2.27<span>ms</span></div></div>
-          <div class="readout"><div class="readout-label">Golflengte</div><div class="readout-val" id="readWL">0.77<span>m</span></div></div>
-          <div class="readout"><div class="readout-label">Hardheid</div><div class="readout-val" id="readLoud" style="color:#fbbf24">Matig<span></span></div></div>
-        </div>
-        <!-- Pitch meter -->
-        <div style="margin-top:12px">
-          <div style="font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px">Toonhoogtebestek-meter</div>
-          <div class="pitch-bar-wrap">
-            <div class="pitch-bar-fill"></div>
-            <div class="pitch-marker" id="pitchMarker" style="left:30%"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-family:var(--fm);font-size:9px;color:var(--muted);margin-top:4px">
-            <span>20 Hz</span><span>Bas</span><span>Middel</span><span>Diskant</span><span>2000 Hz</span>
-          </div>
-          <div class="pitch-label" id="pitchLabel">Middelbestek</div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Klanklab</h2>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Kyk hoe lugdeeltjies ’n klankgolf dra, meet die tyd van ’n eggo van ’n muur af, en vind uit watter diere watter klanke kan hoor.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> As jy die frekwensie verhoog, wat gebeur met die toonhoogte en met die afstand tussen die verdigtings? <strong style="color:#f2f5f9">Toets dit dan:</strong> Skuif die frekwensieskuifbalk en kyk na die deeltjies en die golflengte. Probeer dan water en staal.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/sound-lab.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -372,186 +327,7 @@ function switchTab(id, btn) {
   if (id === 'simulate') setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
 }
 
-/* ---- Sound wave simulator ---- */
-const wCanvas = document.getElementById('waveCanvas');
-const wCtx = wCanvas.getContext('2d');
-const cCanvas = document.getElementById('compCanvas');
-const cCtx = cCanvas.getContext('2d');
-
-const SOUND_SPEED = 340; // m/s in air
-let freq = 440;   // Hz
-let amp = 5;      // arbitrary 1–10 scale
-let animT = 0;
-
-function resizeCanvases() {
-  const dpr = window.devicePixelRatio || 1;
-  [wCanvas, cCanvas].forEach(c => {
-    c.width = (c.offsetWidth || 700) * dpr;
-  });
-  wCanvas.height = 140 * dpr;
-  cCanvas.height = 90 * dpr;
-  wCtx.scale(dpr, dpr);
-  cCtx.scale(dpr, dpr);
-}
-
-function updateSound() {
-  freq = parseFloat(document.getElementById('sliderFreq').value);
-  amp = parseFloat(document.getElementById('sliderAmp').value);
-  document.getElementById('valFreq').textContent = freq + ' Hz';
-  document.getElementById('valAmp').textContent = amp.toFixed(1);
-
-  // Derived values
-  const wavelength = SOUND_SPEED / freq;
-  const period = 1 / freq;
-  const periodMs = period * 1000;
-
-  document.getElementById('readFreq').innerHTML = freq + '<span>Hz</span>';
-  document.getElementById('readPeriod').innerHTML = (periodMs < 1 ? periodMs.toFixed(3) : periodMs.toFixed(2)) + '<span>ms</span>';
-  document.getElementById('readWL').innerHTML = wavelength.toFixed(3) + '<span>m</span>';
-
-  // Loudness descriptor
-  let loudDesc;
-  if (amp <= 2) loudDesc = 'Sag';
-  else if (amp <= 5) loudDesc = 'Matig';
-  else if (amp <= 8) loudDesc = 'Hard';
-  else loudDesc = 'Baie hard';
-  document.getElementById('readLoud').innerHTML = loudDesc + '<span></span>';
-
-  // Pitch meter (log scale 20–2000 Hz)
-  const logMin = Math.log10(20);
-  const logMax = Math.log10(2000);
-  const logF = Math.log10(freq);
-  const pct = Math.max(0, Math.min(1, (logF - logMin) / (logMax - logMin)));
-  document.getElementById('pitchMarker').style.left = (pct * 100).toFixed(1) + '%';
-
-  let pitchName;
-  if (freq < 300) pitchName = 'Bas';
-  else if (freq < 800) pitchName = 'Middelbestek';
-  else if (freq < 1500) pitchName = 'Diskant';
-  else pitchName = 'Hoë diskant / naby ultraklank';
-  document.getElementById('pitchLabel').textContent = pitchName;
-}
-
-function drawWave(ts) {
-  if (!document.getElementById('tab-simulate').classList.contains('active')) {
-    requestAnimationFrame(drawWave);
-    return;
-  }
-
-  animT = ts * 0.001;
-
-  // Wave canvas
-  const W = wCanvas.offsetWidth || 700;
-  const H = 140;
-  wCtx.clearRect(0, 0, W, H);
-
-  // Axis line
-  wCtx.strokeStyle = 'rgba(255,255,255,0.08)';
-  wCtx.lineWidth = 1;
-  wCtx.beginPath(); wCtx.moveTo(0, H / 2); wCtx.lineTo(W, H / 2); wCtx.stroke();
-
-  // Cycle labels
-  const cyclesShown = Math.min(6, Math.max(1, freq / 150));
-  const waveColor1 = 'rgba(251,191,36,0.90)';
-  const maxDispPx = (amp / 10) * (H / 2 - 16);
-
-  // Gradient stroke
-  const grad = wCtx.createLinearGradient(0, 0, W, 0);
-  grad.addColorStop(0, 'rgba(251,191,36,0)');
-  grad.addColorStop(0.1, 'rgba(251,191,36,0.9)');
-  grad.addColorStop(0.9, 'rgba(251,191,36,0.9)');
-  grad.addColorStop(1, 'rgba(251,191,36,0)');
-
-  wCtx.beginPath();
-  for (let px = 0; px <= W; px++) {
-    const x_norm = px / W;
-    const phase = x_norm * cyclesShown * 2 * Math.PI - animT * freq * 0.5;
-    const y = H / 2 - Math.sin(phase) * maxDispPx;
-    if (px === 0) wCtx.moveTo(px, y);
-    else wCtx.lineTo(px, y);
-  }
-  wCtx.strokeStyle = grad;
-  wCtx.lineWidth = 2.5;
-  wCtx.stroke();
-
-  // Glow fill
-  wCtx.beginPath();
-  for (let px = 0; px <= W; px++) {
-    const x_norm = px / W;
-    const phase = x_norm * cyclesShown * 2 * Math.PI - animT * freq * 0.5;
-    const y = H / 2 - Math.sin(phase) * maxDispPx;
-    if (px === 0) wCtx.moveTo(px, y);
-    else wCtx.lineTo(px, y);
-  }
-  wCtx.lineTo(W, H / 2); wCtx.lineTo(0, H / 2); wCtx.closePath();
-  wCtx.fillStyle = 'rgba(251,191,36,0.06)';
-  wCtx.fill();
-
-  // Labels
-  wCtx.fillStyle = 'rgba(210,218,245,0.35)';
-  wCtx.font = '10px "JetBrains Mono",monospace';
-  wCtx.textAlign = 'left';
-  wCtx.fillText('← kompressiepiek', 10, H / 2 - maxDispPx - 6);
-  wCtx.fillText('← verdunningstrog', 10, H / 2 + maxDispPx + 14);
-
-  // Compression canvas
-  const CW = cCanvas.offsetWidth || 700;
-  const CH = 90;
-  cCtx.clearRect(0, 0, CW, CH);
-
-  // Draw dots representing air particles
-  const dotRows = 3;
-  const dotRadius = 2.5;
-  const baseSpacing = Math.max(8, Math.min(22, CW / (cyclesShown * 14)));
-
-  for (let row = 0; row < dotRows; row++) {
-    const y = 20 + row * 25;
-    let x = baseSpacing;
-    while (x < CW - baseSpacing) {
-      const x_norm = x / CW;
-      const phase = x_norm * cyclesShown * 2 * Math.PI - animT * freq * 0.5;
-      const displacement = Math.sin(phase) * baseSpacing * 0.55;
-      const dx = x + displacement;
-      const density = 1 - Math.sin(phase) * 0.5; // 0.5–1.5
-      const alpha = Math.min(1, Math.max(0.2, density * 0.7));
-      const r = dotRadius * Math.min(1.3, Math.max(0.7, density));
-      cCtx.beginPath();
-      cCtx.arc(dx, y, r, 0, Math.PI * 2);
-      cCtx.fillStyle = `rgba(251,191,36,${alpha.toFixed(2)})`;
-      cCtx.fill();
-      x += baseSpacing;
-    }
-  }
-
-  // Compression / rarefaction labels
-  cCtx.font = '9px "JetBrains Mono",monospace';
-  cCtx.textAlign = 'center';
-  cCtx.fillStyle = 'rgba(210,218,245,0.40)';
-  // Find first compression peak (sin phase = π/2 => phase = 0.5*π => x_norm = 0.5*π / (cycles*2π))
-  const firstComp = (0.5 * Math.PI + animT * freq * 0.5) / (cyclesShown * 2 * Math.PI);
-  if (firstComp > 0 && firstComp < 1) {
-    const cx = firstComp * CW;
-    cCtx.fillStyle = 'rgba(251,191,36,0.55)';
-    cCtx.fillText('K', cx, CH - 8);
-  }
-  const firstRare = (1.5 * Math.PI + animT * freq * 0.5) / (cyclesShown * 2 * Math.PI);
-  if (firstRare > 0 && firstRare < 1) {
-    const rx = firstRare * CW;
-    cCtx.fillStyle = 'rgba(96,165,250,0.55)';
-    cCtx.fillText('V', rx, CH - 8);
-  }
-  cCtx.fillStyle = 'rgba(210,218,245,0.30)';
-  cCtx.textAlign = 'right';
-  cCtx.fillText('K = kompressie  V = verdunning', CW - 8, CH - 8);
-
-  requestAnimationFrame(drawWave);
-}
-
-window.addEventListener('resize', () => { resizeCanvases(); });
-resizeCanvases();
-updateSound();
-requestAnimationFrame(drawWave);
-
+function resizeCanvases(){} function updateSound(){} function drawWave(){} var wCanvas, wCtx, cCanvas, cCtx, SOUND_SPEED, freq, amp, animT; // the simulation is assets/explore/sound-lab.js
 /* ---- Practice ---- */
 const QUESTIONS = [
   {
