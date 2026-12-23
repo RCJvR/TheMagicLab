@@ -498,8 +498,8 @@ const lvl3 = v => v < 40 ? 0 : v <= 60 ? 1 : 2;
     '<rect x="80" y="20" width="370" height="160" rx="14" fill="#9a6a3a"/>' + [52, 92, 132].map(y => `<line x1="80" y1="${y}" x2="450" y2="${y}" stroke="#7a4f27" stroke-width="3"/>`).join('') + '<ellipse cx="220" cy="72" rx="16" ry="6" fill="none" stroke="#7a4f27" stroke-width="2"/>',
     '<rect x="80" y="20" width="370" height="160" rx="14" fill="#94a3b8"/><rect x="80" y="38" width="370" height="16" fill="#cbd5e1" opacity=".6"/>'
   ];
-  const DRUM = '<path d="M14 82 L70 82 L64 150 L20 150 Z" fill="#8b5a2b"/><ellipse cx="42" cy="82" rx="28" ry="8" fill="#f5e6c8"/>';
-  const EARO = '<path d="M492 60 C462 60 452 90 462 110 C470 126 466 140 478 150 C490 160 508 148 506 132 C504 120 512 112 512 96 C512 74 504 60 492 60 Z" fill="#f4b183"/><path d="M490 78 C478 80 474 96 482 106" stroke="#c97b56" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  const DRUM = '<path d="M12 78 C14 104 30 112 30 126 L24 156 H60 L54 126 C54 112 70 104 72 78 Z" fill="#9a5f2c"/><path d="M42 84 C44 106 46 112 46 126 L48 156 H60 L54 126 C54 112 70 104 72 78 Z" fill="#6f421c" opacity=".55"/><path d="M13 82 L22 104 L30 84 L38 107 L46 84 L54 105 L62 84 L70 100" stroke="#f5e6c8" stroke-width="2" fill="none"/><ellipse cx="42" cy="78" rx="30" ry="9" fill="#f5e6c8" stroke="#c9a873" stroke-width="2"/><ellipse cx="42" cy="78" rx="15" ry="4" fill="#e3cda0"/>';
+  const EARO = '<path d="M490 56 C462 54 450 82 458 108 C464 126 462 150 476 156 C490 160 498 146 497 132 C497 120 512 110 513 92 C514 70 506 57 490 56 Z" fill="#e8a27a" stroke="#b9714c" stroke-width="2"/><path d="M500 84 C500 66 474 60 467 82 C463 96 470 104 472 116" stroke="#b9714c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M492 92 C488 78 474 84 478 98 C482 108 490 112 486 124" stroke="#a65f3d" stroke-width="4" fill="none" stroke-linecap="round"/>';
   let m = 0, raf = 0, stepT = [];
   T.meds.forEach((md, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = md.n; b.addEventListener('click', () => { m = i; drawTop(); fb.innerHTML = md.t; }); seg.appendChild(b); });
   function drawTop(r){
@@ -510,14 +510,14 @@ const lvl3 = v => v < 40 ? 0 : v <= 60 ? 1 : 2;
     document.getElementById('tr-speed').textContent = T.speed(T.meds[m].sp);
   }
   const PARTS = [
-    '<path d="M70 40 C30 40 18 90 32 120 C42 142 38 160 54 176 C70 190 96 176 96 154 C96 136 108 126 108 104 C108 64 96 40 70 40 Z" fill="#f4b183"/>',
-    '<rect x="100" y="98" width="120" height="26" rx="10" fill="#e89a6a"/>',
-    '<ellipse cx="226" cy="111" rx="6" ry="26" fill="#fca5a5" stroke="#fb7185" stroke-width="2"/>',
-    '<g fill="#f8fafc"><rect x="236" y="100" width="22" height="9" rx="4"/><rect x="254" y="92" width="9" height="22" rx="4"/><path d="M262 104 l18 -6 l2 10 l-18 6 z"/></g>',
-    '<path d="M330 110 m-4 0 a4 4 0 1 1 8 0 a10 10 0 1 1 -20 0 a16 16 0 1 1 32 0 a22 22 0 1 1 -44 0" fill="none" stroke="#fde047" stroke-width="7" stroke-linecap="round"/><path d="M288 104 L306 104" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>',
-    '<path d="M352 104 C380 96 392 120 414 108 S446 84 454 78" stroke="#c084fc" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="478" cy="66" rx="34" ry="26" fill="#f9a8d4"/><path d="M458 62 q10 -10 20 0 t20 0 M462 74 q8 -6 16 0 t16 0" stroke="#db2777" stroke-width="2" fill="none"/>'
+    '<path d="M72 36 C30 34 14 78 26 116 C34 142 30 174 52 184 C76 192 92 172 92 150 C92 138 112 128 114 102 C116 64 98 38 72 36 Z" fill="#e8a27a" stroke="#b9714c" stroke-width="2.5"/><path d="M96 84 C98 52 50 42 40 82 C34 106 46 118 48 138" stroke="#b9714c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 86 C82 66 58 72 62 96 C66 112 78 116 72 136" stroke="#b9714c" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="92" cy="111" rx="12" ry="15" fill="#7a3b26"/>',
+    '<path d="M92 88 C130 86 170 80 222 84 V138 C170 142 130 136 92 134 Z" fill="#d98a62"/><path d="M92 97 C130 98 176 95 222 95 V127 C176 127 130 126 92 125 Z" fill="#7a3b26"/><path d="M112 97 l4 8 M128 98 l3 8 M144 98 l3 7 M120 126 l3 -8 M138 127 l3 -8" stroke="#4a2114" stroke-width="2" stroke-linecap="round"/>',
+    '<path d="M224 84 C236 98 236 124 224 138 C218 124 218 98 224 84 Z" fill="#fbd0cb" stroke="#e5707a" stroke-width="2.5"/>',
+    '<g fill="#f3ead6" stroke="#a89a78" stroke-width="1.5" stroke-linejoin="round"><path d="M230 114 L238 92 C236 82 252 80 253 91 C253 98 246 99 243 102 L236 117 Z"/><path d="M251 88 C262 82 270 88 267 97 L273 110 L267 113 L260 100 C252 101 247 96 251 88 Z"/><path d="M268 107 L294 96 C300 100 300 118 294 122 L268 113 Z M276 109.5 L290 104 V114 Z" fill-rule="evenodd"/></g>',
+    '<g fill="none" stroke-linecap="round"><path d="M318 96 C296 74 320 52 336 72 C344 82 336 92 330 96 M330 92 C330 66 362 60 362 82 C362 94 346 98 338 98" stroke="#b9912f" stroke-width="9"/><path d="M318 96 C296 74 320 52 336 72 C344 82 336 92 330 96 M330 92 C330 66 362 60 362 82 C362 94 346 98 338 98" stroke="#f7dc7a" stroke-width="5"/></g><path d="M300 100 C318 88 352 90 370 112 C382 132 366 152 344 148 C324 144 324 124 312 120 C300 118 296 108 300 100 Z" fill="#f2cd5c" stroke="#b9912f" stroke-width="2"/><path d="M348 122 m0 -3 a4 4 0 1 1 -3 6 a9 9 0 1 1 13 5 a15 15 0 1 1 6 -20" fill="none" stroke="#a67c1d" stroke-width="3" stroke-linecap="round"/>',
+    '<path d="M370 128 C396 136 404 104 428 92" stroke="#e2c044" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M370 122 C394 128 400 98 424 88" stroke="#c9a52e" stroke-width="3" fill="none"/><path d="M428 84 C420 62 434 44 454 42 C466 26 496 28 504 44 C518 50 520 74 506 82 C502 96 482 98 474 92 L470 108 L460 108 L458 94 C444 100 430 96 428 84 Z" fill="#ec9fae" stroke="#b9566c" stroke-width="2.5"/><path d="M438 66 C446 56 456 62 452 72 M456 48 C466 46 470 56 464 62 M474 38 C484 40 484 52 476 56 M494 48 C488 58 500 62 504 58 M470 72 C480 64 492 70 488 80 M440 84 C448 78 458 82 458 90" stroke="#b9566c" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
   ];
-  const LBL = [[64, 206], [160, 88], [226, 160], [262, 76], [330, 160], [440, 120]];
+  const LBL = [[64, 206], [158, 72], [226, 164], [262, 68], [344, 176], [452, 130]];
   let active = -1;
   T.ear.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + '. ' + p[0]; b.addEventListener('click', () => { stop(); showPart(i); }); steps.appendChild(b); });
   function drawEar(){

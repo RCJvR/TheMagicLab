@@ -75,16 +75,17 @@ function skelChips(host, list, cb){
     const tri = [EL[0] - Math.sin(r) * 10 - 8, EL[1] - Math.cos(r) * 10 + 4];
     let s = '<rect width="300" height="300" rx="12" fill="#0d1016"/>';
     // body outline (shoulder) and skin of the arm
-    s += `<path d="M150 40 L150 160" stroke="#3f2d24" stroke-width="54" stroke-linecap="round" opacity=".55"/><path d="M${EL[0]} ${EL[1]} L${HA[0].toFixed(1)} ${HA[1].toFixed(1)}" stroke="#3f2d24" stroke-width="42" stroke-linecap="round" opacity=".55"/>`;
+    const rot = `rotate(${(-ang).toFixed(1)} ${EL[0]} ${EL[1]})`;
+    s += `<defs><linearGradient id="am-sk" x2="1" y2="0"><stop offset="0" stop-color="#7a4d33"/><stop offset=".5" stop-color="#a36b49"/><stop offset="1" stop-color="#83543a"/></linearGradient></defs><g opacity=".8"><path d="M84 6 C104 4 160 4 172 22 C184 42 182 92 176 164 A27 27 0 0 1 123 160 C122 110 118 74 112 60 C102 52 92 50 84 52Z" fill="url(#am-sk)"/><g transform="${rot}"><path d="M124 160 A26 26 0 0 1 176 160 C176 200 168 240 163 272 H137 C132 240 124 200 124 160Z" fill="url(#am-sk)"/><path d="M137 270 H163 C168 282 166 296 158 306 C152 312 144 310 140 302 C136 294 134 282 137 270Z M160 274 C170 278 174 288 171 296 C166 298 162 292 159 288Z" fill="#a36b49"/></g></g>`;
     // biceps (front) and triceps (back): the biceps gets shorter and fatter as the arm bends
     const len = Math.hypot(att[0] - (SH[0] + 10), att[1] - (SH[1] + 14)), fat = muscle ? Math.max(9, Math.min(22, 9 + (150 - len) * 0.16)) : 7;
     const mx = (SH[0] + 14 + att[0]) / 2 + 8, my = (SH[1] + 14 + att[1]) / 2;
-    s += `<path d="M${SH[0] + 12} ${SH[1] + 14} Q${mx + fat} ${my} ${att[0].toFixed(1)} ${att[1].toFixed(1)} Q${mx - 2} ${my} ${SH[0] + 12} ${SH[1] + 14}Z" fill="${muscle ? '#f472b6' : '#6b4552'}" stroke="#fbcfe8" stroke-width="1.2"/>`;
-    s += `<path d="M${SH[0] - 12} ${SH[1] + 14} Q${SH[0] - 24 + (muscle ? 0 : 4)} ${(SH[1] + EL[1]) / 2} ${tri[0].toFixed(1)} ${tri[1].toFixed(1)} Q${SH[0] - 12} ${(SH[1] + EL[1]) / 2} ${SH[0] - 12} ${SH[1] + 14}Z" fill="${muscle ? '#db2777' : '#5b3a46'}" stroke="#fbcfe8" stroke-width="1" opacity=".9"/>`;
+    s += `<path d="M${SH[0] + 12} ${SH[1] + 14} Q${mx + fat} ${my} ${att[0].toFixed(1)} ${att[1].toFixed(1)} Q${mx - 2} ${my} ${SH[0] + 12} ${SH[1] + 14}Z" fill="${muscle ? '#cf5a5f' : '#6b4552'}" stroke="#f3b8b4" stroke-width="1.2"/>`;
+    s += `<path d="M${SH[0] - 12} ${SH[1] + 14} Q${SH[0] - 24 + (muscle ? 0 : 4)} ${(SH[1] + EL[1]) / 2} ${tri[0].toFixed(1)} ${tri[1].toFixed(1)} Q${SH[0] - 12} ${(SH[1] + EL[1]) / 2} ${SH[0] - 12} ${SH[1] + 14}Z" fill="${muscle ? '#a9393f' : '#5b3a46'}" stroke="#f3b8b4" stroke-width="1" opacity=".9"/>`;
     // bones
-    s += `<path d="M${SH[0]} ${SH[1]} L${EL[0]} ${EL[1] - 4}" stroke="#e5e7eb" stroke-width="9" stroke-linecap="round"/>`;
-    s += `<path d="M${EL[0]} ${EL[1]} L${HA[0].toFixed(1)} ${HA[1].toFixed(1)}" stroke="#e5e7eb" stroke-width="7" stroke-linecap="round"/>`;
-    s += `<circle cx="${SH[0]}" cy="${SH[1]}" r="12" fill="#e5e7eb"/><circle cx="${HA[0].toFixed(1)}" cy="${HA[1].toFixed(1)}" r="11" fill="#c8a27e"/>`;
+    s += `<path d="M146 44 C146 80 146 120 143 146 Q142 158 150 158 Q158 158 157 146 C154 120 154 80 155 44Z" fill="#f1ead8" stroke="#b5a988" stroke-width="1"/>`;
+    s += `<g transform="${rot}" stroke="#f1ead8" stroke-linecap="round" fill="none"><path d="M146 156 C143 196 143 240 146 272" stroke-width="6"/><path d="M155 164 C160 196 159 240 154 272" stroke-width="5"/><path d="M146 280 l-3 18 M150 280 v22 M154 280 l3 18 M158 278 l8 12" stroke-width="3"/></g>`;
+    s += `<circle cx="${SH[0]}" cy="${SH[1]}" r="12" fill="#f1ead8"/>`;
     // joint
     s += `<circle cx="${EL[0]}" cy="${EL[1]}" r="9" fill="${joint ? '#38bdf8' : '#64748b'}" stroke="#0d1016" stroke-width="2"/>`;
     if (!joint) s += `<rect x="${EL[0] - 30}" y="${EL[1] - 50}" width="60" height="100" rx="14" fill="#f8fafc" opacity=".55" transform="rotate(${-ang / 2} ${EL[0]} ${EL[1]})"/>`;

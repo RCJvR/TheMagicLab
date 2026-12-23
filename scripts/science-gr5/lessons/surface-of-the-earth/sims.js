@@ -15,7 +15,7 @@
     if (st < 4) {
       s += '<rect y="200" width="300" height="60" fill="' + rockD + '"/><rect y="196" width="300" height="8" fill="#a8a29e"/>';
       if (st === 0 || st === 1) {
-        s += `<path d="M70 200 L60 150 L90 105 L150 90 L210 108 L240 150 L232 200Z" fill="${rock}" stroke="${rockD}" stroke-width="3"/>`;
+        s += `<path d="M64 200 L56 164 L68 132 L92 106 L128 92 L166 90 L206 106 L232 138 L244 168 L238 200Z" fill="${rock}"/><path d="M92 106 L128 92 L166 90 L206 106 L172 124 L118 122Z" fill="#c3cedb"/><path d="M206 106 L232 138 L244 168 L238 200 L176 200 L186 160 L172 124Z" fill="#74839a"/><path d="M68 132 L92 106 L118 122 L108 164 L116 200 L64 200 L56 164Z" fill="#a7b3c3"/><path d="M84 150 l8 5 M96 178 l9 3 M140 142 l10 4 M146 176 l8 -4 M206 150 l8 5 M212 182 l9 -2 M136 104 l12 2" stroke="#5d6b80" stroke-width="2.5" stroke-linecap="round"/><path d="M52 200 q6 -10 14 -8 q8 -8 16 8Z M222 200 q8 -12 16 -6 q10 -2 14 6Z" fill="#7a9a4a"/>`;
         if (st === 1) {
           s += '<path d="M150 92 L140 130 L158 160 L148 198 M95 110 L112 150 M212 112 L196 150 L205 180" stroke="#334155" stroke-width="3" fill="none"/>';
           s += '<circle cx="40" cy="40" r="18" fill="#facc15"/><text x="250" y="52" font-size="30" fill="#0ea5e9">❄</text>';

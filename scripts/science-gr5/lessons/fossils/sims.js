@@ -5,7 +5,7 @@
   next.addEventListener('click', () => { st = st < 4 ? st + 1 : 0; go(); });
   back.addEventListener('click', () => { if (st > 0) { st--; go(); } });
   function fishBody(x, y){
-    return `<path d="M${x - 50} ${y} Q${x - 10} ${y - 26} ${x + 40} ${y} Q${x - 10} ${y + 26} ${x - 50} ${y}Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/><path d="M${x - 50} ${y} L${x - 72} ${y - 16} L${x - 68} ${y} L${x - 72} ${y + 16}Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/><circle cx="${x + 26}" cy="${y - 4}" r="3" fill="#1e3a8a"/>`;
+    return `<g stroke="#3d4f66" stroke-width="2" stroke-linejoin="round"><path d="M${x - 26} ${y - 14} Q${x - 14} ${y - 34} ${x + 12} ${y - 19}Z M${x - 24} ${y + 13} Q${x - 22} ${y + 28} ${x - 6} ${y + 18}Z M${x - 48} ${y} L${x - 74} ${y - 20} Q${x - 64} ${y} ${x - 74} ${y + 20}Z" fill="#d98b3f"/><path d="M${x - 52} ${y} Q${x - 14} ${y - 30} ${x + 24} ${y - 14} Q${x + 40} ${y - 6} ${x + 42} ${y + 2} Q${x + 34} ${y + 12} ${x + 18} ${y + 16} Q${x - 14} ${y + 26} ${x - 52} ${y}Z" fill="#8fb3cf"/></g><path d="M${x - 40} ${y + 4} Q${x - 8} ${y + 22} ${x + 30} ${y + 9} Q${x - 4} ${y + 13} ${x - 40} ${y + 4}Z" fill="#dceaf3"/><path d="M${x + 16} ${y - 14} Q${x + 8} ${y} ${x + 16} ${y + 14}" stroke="#3d4f66" stroke-width="2" fill="none"/><path d="M${x + 2} ${y + 2} q-14 2 -14 11 q12 0 14 -11Z" fill="#d98b3f"/>${[0, 1, 2, 3].map(k => `<path d="M${x - 34 + k * 10} ${y - 7} q5 5 0 10" stroke="#5f829d" stroke-width="1.6" fill="none"/>`).join('')}<path d="M${x + 22} ${y - 9} l6 6 m0 -6 l-6 6" stroke="#1f2937" stroke-width="2"/>`;
   }
   function fishSkel(x, y, col){
     let s = `<path d="M${x - 50} ${y} H${x + 22}" stroke="${col}" stroke-width="3"/>`;
@@ -18,7 +18,8 @@
   function draw(){
     let s = '';
     if (st < 4) {
-      s += '<rect width="520" height="260" rx="12" fill="#0369a1"/><rect width="520" height="50" fill="#38bdf8" opacity=".35"/>';
+      s += '<defs><linearGradient id="mk-w" x2="0" y2="1"><stop offset="0" stop-color="#4aa8d8"/><stop offset=".7" stop-color="#0f5c8c"/></linearGradient></defs><rect width="520" height="260" rx="12" fill="url(#mk-w)"/><path d="M60 0 L130 0 L70 186 L-30 186Z M220 0 L262 0 L240 186 L170 186Z M390 0 L450 0 L470 186 L380 186Z" fill="#e0f2fe" opacity=".09"/>';
+      for (const [x, h] of [[44, 58], [62, 42], [452, 66], [474, 46], [492, 30]]) s += `<path d="M${x} 190 q-10 -${h / 3} 0 -${h / 1.8} t0 -${h / 2.2}" stroke="#3f8f5a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
       s += '<rect y="200" width="520" height="60" fill="#78716c"/><rect y="186" width="520" height="16" fill="#c2b59b"/>';
       if (st === 0) { s += fishBody(250, 120); s += '<path d="M250 150 v22" stroke="#e0f2fe" stroke-width="2" stroke-dasharray="4 4"/>'; }
       if (st === 1) s += fishSkel(260, 180, '#f8fafc');

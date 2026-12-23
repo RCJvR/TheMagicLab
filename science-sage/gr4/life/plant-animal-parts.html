@@ -594,30 +594,36 @@ function goSim(id){ switchTab('explore'); const el=document.getElementById(id); 
     });
     const col = COVER_COL[cr.cover];
     let s = "";
+    const DK = { fur: "#8C5E36", feathers: "#3E6FB5", scales: "#22806B" }[cr.cover], LT = { fur: "#E3BE93", feathers: "#A9C8F0", scales: "#A6DDCB" }[cr.cover];
+    const st = `stroke="${DK}" stroke-width="2.5" stroke-linejoin="round"`;
+    s += `<defs><clipPath id="cr-b"><ellipse cx="142" cy="125" rx="68" ry="41"/></clipPath></defs>`; if (cr.move !== "fins") s += `<ellipse cx="146" cy="198" rx="86" ry="7" fill="#000" opacity=".28"/>`;
     // tail
-    if (cr.move === "fins") s += `<path d="M84 120 L40 90 L48 120 L40 150Z" fill="${col}"/>`;
-    else if (cr.move === "wings") s += `<path d="M84 122 L44 108 L50 122 L44 136Z" fill="${col}"/>`;
-    else s += `<path d="M84 118 C60 110 50 90 40 80" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
-    // legs (behind body)
-    if (cr.move === "legs") s += [105, 125, 165, 185].map(x => `<rect x="${x - 6}" y="140" width="12" height="52" rx="6" fill="${col}"/>`).join("");
-    if (cr.move === "wings") s += `<path d="M130 160 v28 m-6 0 h12 M160 160 v28 m-6 0 h12" stroke="#E39B2D" stroke-width="5" stroke-linecap="round"/>`;
-    // body
-    s += `<ellipse cx="145" cy="125" rx="66" ry="40" fill="${col}"/>`;
+    if (cr.move === "fins") s += `<path d="M86 122 C66 112 52 92 34 84 C44 104 48 116 46 124 C48 136 42 152 34 166 C56 156 68 138 86 130Z" fill="${col}" ${st}/><path d="M74 122 L46 98 M74 128 L46 152" stroke="${DK}" stroke-width="2"/>`;
+    else if (cr.move === "wings") s += `<path d="M88 114 L34 98 L42 112 L30 120 L42 130 L36 144 L88 134Z" fill="${col}" ${st}/>`;
+    else s += `<path d="M84 122 C54 122 58 92 36 82" stroke="${DK}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M84 122 C54 122 58 92 36 82" stroke="${col}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    // legs: the far pair is darker
+    const leg = (x, c) => `<path d="M${x - 9} 140 L${x - 7} 186 Q${x - 8} 197 ${x + 2} 197 H${x + 12} Q${x + 15} 189 ${x + 6} 187 L${x + 9} 140Z" fill="${c}" ${st}/>`;
+    if (cr.move === "legs") s += leg(118, DK) + leg(194, DK) + leg(98, col) + leg(174, col);
+    if (cr.move === "wings") s += `<path d="M130 160 v28 m-12 8 l12 -8 l12 8 m-12 -8 v9 M162 160 v28 m-12 8 l12 -8 l12 8 m-12 -8 v9" stroke="#E39B2D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    // back fin behind the body, then body with a lighter belly
+    if (cr.move === "fins") s += `<path d="M112 94 C126 74 142 58 166 52 C162 72 170 84 180 94Z" fill="${col}" ${st}/>`;
+    s += `<path d="M178 92 Q196 82 206 78 L226 134 Q206 146 184 152Z" fill="${col}"/><ellipse cx="142" cy="125" rx="68" ry="41" fill="${col}" ${st}/><g clip-path="url(#cr-b)"><ellipse cx="150" cy="166" rx="66" ry="26" fill="${LT}" opacity=".75"/>`;
     // texture
-    if (cr.cover === "fur") s += [100, 118, 136, 154, 172, 190].map((x, i) => `<path d="M${x} ${110 + (i % 2) * 18} l6 -8 l6 8" stroke="#8C5E36" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("");
-    if (cr.cover === "feathers") s += [105, 130, 155, 180].map(x => `<path d="M${x} 112 q12 14 24 0" stroke="#3E6FB5" stroke-width="3" fill="none"/><path d="M${x - 10} 132 q12 14 24 0" stroke="#3E6FB5" stroke-width="3" fill="none"/>`).join("");
-    if (cr.cover === "scales") s += [100, 116, 132, 148, 164, 180].map((x, i) => `<path d="M${x} ${112 + (i % 2) * 6} a8 8 0 0 0 16 0" stroke="#22806B" stroke-width="3" fill="none"/><path d="M${x + 8} ${130 + (i % 2) * 6} a8 8 0 0 0 16 0" stroke="#22806B" stroke-width="3" fill="none"/>`).join("");
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) { const x = 78 + k * 16 + (r % 2) * 8, y = 96 + r * 15;
+      s += cr.cover === "fur" ? `<path d="M${x} ${y} l-7 5 M${x + 5} ${y + 3} l-7 5" stroke="${DK}" stroke-width="2" stroke-linecap="round"/>` : cr.cover === "feathers" ? `<path d="M${x} ${y} q-14 4 -15 11 q11 1 15 -11Z" fill="${LT}" stroke="${DK}" stroke-width="1.2" opacity=".8"/>` : `<path d="M${x - 8} ${y} a8 8 0 0 0 16 0" stroke="${DK}" stroke-width="2" fill="none"/>`; }
+    s += "</g>";
     // wings / fins on body
-    if (cr.move === "wings") s += `<path d="M120 112 C130 50 175 40 200 60 C180 80 160 100 160 112Z" fill="${col}" stroke="#3E6FB5" stroke-width="3"/>`;
-    if (cr.move === "fins") s += `<path d="M130 88 L150 56 L170 90Z" fill="${col}"/><path d="M135 160 L148 186 L162 160Z" fill="${col}"/>`;
+    if (cr.move === "wings") s += `<path d="M168 112 C172 70 150 38 104 32 C108 42 100 46 90 46 C98 54 94 60 84 62 C94 68 94 76 86 80 C98 82 104 92 102 100 C120 100 140 116 168 112Z" fill="${col}" ${st}/><path d="M154 102 C146 76 130 60 112 50 M146 104 C134 84 120 74 106 68 M136 102 C126 92 116 88 108 86" stroke="${DK}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    if (cr.move === "fins") s += `<path d="M158 132 C150 150 138 166 118 176 C146 180 172 166 180 140Z" fill="${col}" ${st}/>`;
     // head
-    s += `<circle cx="218" cy="102" r="32" fill="${col}"/>`;
-    if (cr.move === "legs" && cr.cover === "fur") s += `<path d="M200 76 l-6 -20 l16 10Z M226 72 l4 -20 l10 16Z" fill="${col}"/>`;
+    if (cr.cover === "fur" && cr.move !== "fins") s += `<path d="M196 82 C186 66 188 52 196 48 C206 52 214 62 216 74Z M222 72 C222 56 230 46 238 46 C244 56 242 70 238 78Z" fill="${col}" ${st}/><path d="M199 72 C195 62 196 58 198 56 C204 60 208 66 209 72Z" fill="#F0B9A8"/>`;
+    s += `<path d="M188 102 C188 80 202 70 220 70 C238 70 246 82 250 94 C258 100 258 118 246 124 C236 134 220 136 208 132 C196 128 188 118 188 102Z" fill="${col}" ${st}/>`;
+    if (cr.mouth !== "beak") s += `<ellipse cx="251" cy="100" rx="5" ry="4" fill="#1B2A41"/>`;
     // eyes
-    const eye = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#FFFFFF"/><circle cx="${x + 2}" cy="${y}" r="4" fill="#1B2A41"/>`;
+    const eye = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#FFFFFF" stroke="${DK}" stroke-width="1.5"/><circle cx="${x + 2}" cy="${y}" r="4.5" fill="#1B2A41"/><circle cx="${x + 3.5}" cy="${y - 2}" r="1.5" fill="#fff"/>`;
     s += cr.eyes === "front" ? eye(222, 92) + eye(240, 92) : eye(212, 90);
     // mouth
-    if (cr.mouth === "beak") s += `<path d="M246 100 L280 110 L246 120Z" fill="#E39B2D"/>`;
+    if (cr.mouth === "beak") s += `<path d="M244 98 C262 98 274 104 282 114 C270 112 258 112 246 113Z" fill="#E9A93C" stroke="#9A6413" stroke-width="2"/><path d="M246 113 C256 112 266 112 272 114 C264 121 254 122 245 121Z" fill="#C98420" stroke="#9A6413" stroke-width="2"/>`;
     if (cr.mouth === "sharp") s += `<path d="M222 116 Q236 126 250 112" stroke="#1B2A41" stroke-width="3" fill="none"/><path d="M228 118 l3 8 l3 -7 M238 120 l3 8 l3 -9" fill="#FFFFFF" stroke="#1B2A41" stroke-width="1.5"/>`;
     if (cr.mouth === "flat") s += `<path d="M224 116 Q238 124 250 114" stroke="#1B2A41" stroke-width="3" fill="none"/><rect x="231" y="118" width="7" height="7" fill="#FFFFFF" stroke="#1B2A41" stroke-width="1.5"/><rect x="238" y="118" width="7" height="7" fill="#FFFFFF" stroke="#1B2A41" stroke-width="1.5"/>`;
     const T = (x, y, t, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor||'middle'}" font-size="15" font-weight="800" fill="#ffffff" stroke="#0d1016" stroke-width="4" paint-order="stroke" font-family="Cabinet Grotesk, sans-serif">${t}</text>`;
