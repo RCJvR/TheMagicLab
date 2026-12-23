@@ -1137,6 +1137,72 @@ const COMPONENT_DEFS = {
     },
     isUltrasonic:true,
   },
+  soilsensor: {
+    // the two prongs stand in the soil; the legs are at the top, like the real part
+    label:'Soil Moisture Sensor', w:2, h:6, category:'input',
+    pins:[{id:'vcc', dx:0, dy:0, name:'VCC (5V)'},{id:'out', dx:1, dy:0, name:'Signal (to an analog pin)'},{id:'gnd', dx:2, dy:0, name:'GND'}],
+    defaultProps:{moisture:30},
+    props:[{key:'moisture', label:'Water in the soil (%)', type:'range', min:0, max:100}],
+    render(g,c){
+      const G = GRID, m = c.props.moisture/100;
+      // the soil: pale and cracked when dry, dark when wet
+      pShape(g, `M${-0.8*G} ${6*G} L${-0.8*G} ${3.5*G} Q${0.1*G} ${3.2*G} ${G} ${3.35*G} T${2.8*G} ${3.45*G} L${2.8*G} ${6*G} Q${G} ${6.25*G} ${-0.8*G} ${6*G} Z`, mixHex('#c79a6b','#5a3a22',m));
+      if (m<0.35) pPath(g, `M${-0.45*G} ${3.5*G} l5 11 l-5 9 l6 10 M${2.45*G} ${3.6*G} l-5 12 l6 9 l-4 9`, '#8a6238', 1.8);
+      if (m>0.5) [[-0.45,4.3],[2.45,4.7],[1,5.75],[-0.4,5.4]].slice(0, m>0.8?4:2).forEach(([x,y])=>pShape(g, `M${x*G} ${y*G-7} q6 7 0 11 q-6 -4 0 -11 Z`, '#5fa8dc'));
+      [0,1,2].forEach(i=>pLead(g, i*G, 0, i*G, 0.7*G));
+      pShape(g, `M${-0.35*G} ${0.55*G} L${2.35*G} ${0.55*G} L${2.35*G} ${2.6*G} L${2.05*G} ${5.3*G} L${1.75*G} ${5.65*G} L${1.4*G} ${5.3*G} L${1.4*G} ${2.75*G} L${0.6*G} ${2.75*G} L${0.6*G} ${5.3*G} L${0.25*G} ${5.65*G} L${-0.05*G} ${5.3*G} L${-0.35*G} ${2.6*G} Z`, '#a5312f');
+      [0.27, 1.73].forEach(x=>pBox(g, x*G-3.5, 2.9*G, 7, 2.35*G, 2, '#d9b25c'));
+      pBox(g, 0.62*G, 1.5*G, 0.76*G, 0.55*G, 1.5, '#2a2d32');
+      if (!c._icon){ ['VCC','SIG','GND'].forEach((t,i)=>pText(g, i*G, 1.2*G, t, 7.5, '#ffffff', 800)); pText(g, G, 2.5*G, 'SOIL', 7.5, '#ffffff', 800); }
+      partLabel(g, c, G, -12, 'Soil sensor', `${Math.round(c.props.moisture)}% wet`);
+    },
+  },
+  sevenseg: {
+    // the usual ten-leg digit: the two middle legs are joined inside
+    label:'7-Segment Display', w:4, h:6, category:'output',
+    pins:[{id:'g', dx:0, dy:0, name:'Segment g'},{id:'f', dx:1, dy:0, name:'Segment f'},{id:'com', dx:2, dy:0, name:'COM, shared by all the segments'},{id:'a', dx:3, dy:0, name:'Segment a'},{id:'b', dx:4, dy:0, name:'Segment b'},
+      {id:'e', dx:0, dy:6, name:'Segment e'},{id:'d', dx:1, dy:6, name:'Segment d'},{id:'com2', dx:2, dy:6, name:'COM, shared by all the segments'},{id:'c', dx:3, dy:6, name:'Segment c'},{id:'dp', dx:4, dy:6, name:'Decimal point'}],
+    defaultProps:{kind:'common cathode (−)'},
+    props:[{key:'kind', label:'COM leg goes to − or +', type:'select', options:['common cathode (−)','common anode (+)']}],
+    render(g,c){
+      const G = GRID, glow = c._icon ? {a:1,b:1,c:1,d:1,g:1} : c._segs||{};
+      [0,1,2,3,4].forEach(i=>{ pLead(g, i*G, 0, i*G, 0.6*G); pLead(g, i*G, 5.4*G, i*G, 6*G); });
+      pBox(g, -0.45*G, 0.4*G, 4.9*G, 5.2*G, 4, '#23262b');
+      // one segment lying down, 1.7 holes long, pointed at both ends
+      const L = 1.62*G, T = 0.2*G, x0 = 1.02*G, x1 = x0+L+0.1*G, y0 = 1.12*G, y1 = 3*G, y2 = 4.88*G;
+      const flat = (x,y)=>`M${x} ${y} l${T} ${-T} h${L-2*T} l${T} ${T} l${-T} ${T} h${-(L-2*T)} Z`, up = (x,y,h)=>`M${x} ${y} l${T} ${T} v${h-2*T} l${-T} ${T} l${-T} ${-T} v${-(h-2*T)} Z`, gap = 0.07*G, h = y1-y0-2*gap;
+      const shape = { a:flat(x0+0.05*G,y0), g:flat(x0+0.05*G,y1), d:flat(x0+0.05*G,y2), f:up(x0,y0+gap,h), b:up(x1,y0+gap,h), e:up(x0,y1+gap,h), c:up(x1,y1+gap,h) };
+      const face = el('g',{transform:`translate(${0.42*G} 0) skewX(-6)`}); g.appendChild(face);
+      const lit = k=>c._blown ? 0 : glow[k]||0, col = k=>c._blown ? '#3a3d42' : mixHex('#4b3134','#ff4a3f', lit(k)>0.03 ? 0.3+0.7*lit(k) : 0);
+      Object.keys(shape).forEach(k=>pShape(face, shape[k], col(k)));
+      pDisc(g, 3.75*G, y2, 0.2*G, col('dp'));
+      if (!c._icon){
+        const at = { a:[x0+L/2,y0+3], g:[x0+L/2,y1+3], d:[x0+L/2,y2+3], f:[x0,(y0+y1)/2+3], b:[x1,(y0+y1)/2+3], e:[x0,(y1+y2)/2+3], c:[x1,(y1+y2)/2+3] };
+        Object.keys(at).forEach(k=>{ const x = at[k][0]+0.42*G-at[k][1]*0.105; pText(g, x, at[k][1], k, 8, lit(k)>0.3 ? '#ffffff' : '#c3c9d0', 700); });
+        [['g',0,0],['f',1,0],['COM',2,0],['a',3,0],['b',4,0],['e',0,6],['d',1,6],['COM',2,6],['c',3,6],['dp',4,6]].forEach(([t,x,y])=>pLeg(g, c, x*G, y ? y*G+17 : -10, t, t==='COM'?8:10));
+      }
+      partLabel(g, c, 2*G, -24, '7-segment display', c._blown ? 'burnt out' : '');
+    },
+  },
+  hbridge: {
+    // an L293D: two H-bridges in a 16-leg chip that plugs in across the middle gap
+    label:'Motor Driver', w:7, h:3, category:'output',
+    pins:[{id:'en1', dx:0, dy:3, name:'1: Enable 1 and 2 (on/off and speed)'},{id:'in1', dx:1, dy:3, name:'2: Input 1'},{id:'out1', dx:2, dy:3, name:'3: Output 1 (to the motor)'},{id:'gnd1', dx:3, dy:3, name:'4: GND'},{id:'gnd2', dx:4, dy:3, name:'5: GND'},{id:'out2', dx:5, dy:3, name:'6: Output 2 (to the motor)'},{id:'in2', dx:6, dy:3, name:'7: Input 2'},{id:'vm', dx:7, dy:3, name:'8: Motor supply, battery +'},
+      {id:'en2', dx:7, dy:0, name:'9: Enable 3 and 4 (on/off and speed)'},{id:'in3', dx:6, dy:0, name:'10: Input 3'},{id:'out3', dx:5, dy:0, name:'11: Output 3 (to the second motor)'},{id:'gnd3', dx:4, dy:0, name:'12: GND'},{id:'gnd4', dx:3, dy:0, name:'13: GND'},{id:'out4', dx:2, dy:0, name:'14: Output 4 (to the second motor)'},{id:'in4', dx:1, dy:0, name:'15: Input 4'},{id:'vcc', dx:0, dy:0, name:'16: Chip supply, 5V'}],
+    defaultProps:{},
+    render(g,c){
+      const G = GRID;
+      for (let i=0;i<8;i++){ pLead(g, i*G, 0, i*G, 0.5*G); pLead(g, i*G, 2.5*G, i*G, 3*G); }
+      pBox(g, -0.4*G, 0.42*G, 7.8*G, 2.16*G, 3, '#2a2d32');
+      g.appendChild(el('path',{d:`M${-0.4*G} ${1.2*G} a${0.3*G} ${0.3*G} 0 0 1 0 ${0.6*G} Z`, fill:'#0f1114'}));   // the notch marks the end with leg 1
+      pDisc(g, -0.12*G, 2.02*G, 2.8, '#aab2bc');
+      if (c._icon){ pText(g, 3.5*G, 1.78*G, 'L293D', 26, '#e6e8ea', 700); return; }
+      pText(g, 3.5*G, 1.66*G, 'L293D', 12, '#e6e8ea', 800);
+      ['5V','IN4','OUT4','GND','GND','OUT3','IN3','EN2'].forEach((t,i)=>pText(g, i*G, 0.84*G, t, 6.8, '#d7dce1', 700));
+      ['EN1','IN1','OUT1','GND','GND','OUT2','IN2','VM'].forEach((t,i)=>pText(g, i*G+(i?0:4), 2.4*G, t, 6.8, '#d7dce1', 700));
+      partLabel(g, c, 3.5*G, -9, 'Motor driver', 'L293D');
+    },
+  },
   lcd: {
     label:'LCD Screen', w:13, h:5, category:'output',
     pins:[{id:'gnd', dx:0, dy:1, name:'GND'},{id:'vcc', dx:0, dy:2, name:'VCC (5V)'},{id:'sda', dx:0, dy:3, name:'SDA, the text (to A4)'},{id:'scl', dx:0, dy:4, name:'SCL, the clock (to A5)'}],
@@ -2048,11 +2114,12 @@ const compScroll = document.getElementById('compScroll');
 const CATEGORY_ORDER = ['placement','power','input','output','control','passive','tools'];
 const CATEGORY_LABELS = {placement:'Breadboards', power:'Power', input:'Inputs', output:'Outputs', control:'Programmable', passive:'Basic parts', tools:'Meters'};
 // the heading already says "battery" or "breadboard", so the tray uses the short name
-const TRAY_LABELS = {batteryAA:'AA', batteryAAA:'AAA', battery9v:'9 V', battery2032:'Coin cell', batteryLiPo:'LiPo', button:'Push button', transistor:'Transistor', dcmotor:'DC motor', servo:'Servo', ultrasonic:'Distance', tempsensor:'Temperature', lcd:'LCD screen'};
+const TRAY_LABELS = {batteryAA:'AA', batteryAAA:'AAA', battery9v:'9 V', battery2032:'Coin cell', batteryLiPo:'LiPo', button:'Push button', transistor:'Transistor', dcmotor:'DC motor', servo:'Servo', ultrasonic:'Distance', tempsensor:'Temperature', lcd:'LCD screen', soilsensor:'Soil moisture', sevenseg:'7-segment', hbridge:'Motor driver'};
 // other words a learner might type for a part
 const SEARCH_WORDS = { battery:'cell 6v supply', batteryAA:'battery 1.5v', batteryAAA:'battery 1.5v', battery9v:'battery 9v', battery2032:'battery button cell cr2032 3v',
   batteryLiPo:'battery rechargeable 3.7v', switch:'slide on off', button:'pushbutton press', ldr:'light sensor photoresistor', thermistor:'temperature heat sensor ntc ptc', tempsensor:'tmp36 thermometer heat degrees',
   potentiometer:'pot knob dial variable resistor', ultrasonic:'ultrasonic hc-sr04 range sensor', led:'light lamp bulb diode', rgbled:'colour light lamp', buzzer:'sound speaker alarm beep',
+  soilsensor:'soil water plant garden humidity', sevenseg:'seven segment digit number display counter', hbridge:'h-bridge hbridge l293d l298n motor direction speed chip ic',
   lcd:'display text liquid crystal i2c 1602 16x2', dcmotor:'fan', servo:'arm sg90 angle', mcu:'arduino uno chip code board', resistor:'ohm', capacitor:'charge farad', transistor:'npn amplifier switch',
   voltmeter:'multimeter volts measure', ammeter:'multimeter amps current measure' };
 const byCategory = {};
@@ -2421,6 +2488,9 @@ function solveOverPwm(){
   parts.forEach(r=>r.voltages.forEach((v,k)=>voltages.set(k, (voltages.get(k)||0)+v*r.share)));
   return { ...first, voltages, mean:f=>parts.reduce((t,r)=>t+r.share*f(r.voltages), 0) };
 }
+const SEGMENTS = ['a','b','c','d','e','f','g','dp'];
+// an L293D loses about 1.4 V above the motor and 1.2 V below it
+const BRIDGE = { up:1.4, down:1.2, g:1 };
 function solveCircuit(at=0){
   const uf = buildUnionFind();
   // collect branches: {a, b, kind, comp, pin pair}
@@ -2455,6 +2525,30 @@ function solveCircuit(at=0){
       branches.push({ comp:null, kind:'resistor', ohms:100000, na:pinKey(c.id,'vcc'), nb:pinKey(c.id,'gnd') });
       branches.push({ comp:null, kind:'vsource', v:c._on ? 0.5+c.props.temp*0.01 : 0, na:inside, nb:pinKey(c.id,'gnd') });
       branches.push({ comp:null, kind:'resistor', ohms:100, na:inside, nb:pinKey(c.id,'out') });
+      continue;
+    }
+    if (c.type==='soilsensor'){
+      // wetter soil conducts better and gives a higher voltage, up to about 4.3 V
+      const inside = pinKey(c.id,'_int');
+      branches.push({ comp:null, kind:'resistor', ohms:1000, na:pinKey(c.id,'vcc'), nb:pinKey(c.id,'gnd') });
+      branches.push({ comp:null, kind:'vsource', v:(c._supply||0)*0.86*c.props.moisture/100, na:inside, nb:pinKey(c.id,'gnd') });
+      branches.push({ comp:null, kind:'resistor', ohms:100, na:inside, nb:pinKey(c.id,'out') });
+      continue;
+    }
+    if (c.type==='sevenseg'){
+      uf.union(pinKey(c.id,'com'), pinKey(c.id,'com2'));
+      if (c._blown) continue;
+      const com = pinKey(c.id,'com'), anode = /anode/.test(c.props.kind);
+      SEGMENTS.forEach(k=>{ const p = pinKey(c.id,k); branches.push({ comp:c, kind:'led', na:anode?com:p, nb:anode?p:com, subKey:c.id+'_'+k, vfColor:'red' }); });
+      continue;
+    }
+    if (c.type==='hbridge'){
+      const p = id=>pinKey(c.id,id);
+      ['gnd2','gnd3','gnd4'].forEach(id=>uf.union(p('gnd1'), p(id)));
+      branches.push({ comp:null, kind:'resistor', ohms:250, na:p('vcc'), nb:p('gnd1') });
+      branches.push({ comp:null, kind:'resistor', ohms:100000, na:p('vm'), nb:p('gnd1') });
+      ['en1','en2','in1','in2','in3','in4'].forEach(id=>branches.push({ comp:null, kind:'resistor', ohms:1e6, na:p(id), nb:p('gnd1') }));
+      [1,2,3,4].forEach(i=>branches.push({ comp:c, kind:'bridge', n:i, na:p('vm'), nb:p('gnd1'), nc:p('out'+i), ctl:[p('in'+i), p(i<3?'en1':'en2'), p('vcc')] }));
       continue;
     }
     if (c.type==='lcd'){   // the light and the chips take about 25 mA
@@ -2610,6 +2704,12 @@ function solveCircuit(at=0){
         const baseState = ledState.get('t_'+b.comp.id+'_be') || 'off';
         if (baseState==='on'){ stampG(b.nb,b.ne,1/22); stampI(b.nb,b.ne,-0.6/22); } else { stampG(b.nb,b.ne,1/2000000); }
         if (state==='sat'){ stampG(b.nc,b.ne,1/8); } else { stampG(b.nc,b.ne,1/5000000); }
+      } else if (b.kind==='bridge'){
+        // half an H-bridge: its output is joined to motor +, to GND, or to nothing
+        const st = transState.get(b.comp.id+'_'+b.n) || 'off';
+        if (st==='up'){ stampG(b.na,b.nc,BRIDGE.g); stampI(b.na,b.nc,-BRIDGE.up*BRIDGE.g); }
+        else if (st==='down'){ stampG(b.nc,b.nb,BRIDGE.g); stampI(b.nc,b.nb,-BRIDGE.down*BRIDGE.g); }
+        else stampG(b.nc,b.nb,1/5000000);
       } else if (b.kind==='vsource'){
         const idx = vsIdx.get(b);
         const ra=uf.find(b.na), rb=uf.find(b.nb);
@@ -2657,6 +2757,14 @@ function solveCircuit(at=0){
         const newState = newBe==='on' ? 'sat' : 'cutoff';
         if (transState.get(b.comp.id)!==newState){ transState.set(b.comp.id,newState); changed=true; }
       }
+    }
+    for (const b of branches){
+      if (b.kind!=='bridge') continue;
+      const v = k=>(voltages.get(uf.find(k))||0)-(voltages.get(uf.find(b.nb))||0), key = b.comp.id+'_'+b.n, was = transState.get(key)||'off';
+      const [hi, on, chip] = b.ctl.map(v), motor = v(b.na), out = v(b.nc);
+      const now = chip>4 && motor>3 && on>2 ? (hi>2 ? 'up' : 'down') : 'off';
+      b.amps = was==='up' ? Math.abs(motor-out-BRIDGE.up)*BRIDGE.g : was==='down' ? Math.abs(out-BRIDGE.down)*BRIDGE.g : 0;
+      if (now!==was){ transState.set(key, now); changed = true; }
     }
     if (!changed) break;
   }
@@ -2794,6 +2902,33 @@ function simTick(){
       c._on = supply>2.6 && supply<6;
       if (supply<-2) warnings.push('<b>The temperature sensor is wired the wrong way round.</b> A real one gets very hot and breaks. Swap its 5V and GND legs.');
     }
+    if (c.type==='soilsensor'){
+      const v = id=>voltages.get(uf.find(pinKey(c.id,id)))||0, supply = v('vcc')-v('gnd');
+      c._supply = Math.max(0, Math.min(5.5, supply));
+      if (supply<-2) warnings.push('<b>The soil sensor is wired the wrong way round.</b> Swap its VCC and GND legs.');
+    }
+    if (c.type==='sevenseg'){
+      const at = id=>uf.find(pinKey(c.id,id)), com = at('com'), sign = /anode/.test(c.props.kind) ? -1 : 1;
+      let most = 0, back = 0; c._segs = c._segs||{};
+      SEGMENTS.forEach(k=>{
+        const p = at(k), i = c._blown ? 0 : mean(V=>ledCurrent(LED_COLORS.red.vf, sign*((V.get(p)||0)-(V.get(com)||0))));
+        c._segs[k] = (c._segs[k]||0)*0.7 + ledGlow(i)*0.3;
+        most = Math.max(most, i); back = Math.max(back, sign*((voltages.get(com)||0)-(voltages.get(p)||0)));
+      });
+      burnOut(c, most, 'The 7-segment display', 'in series with each segment leg', warnings);
+      if (sign>0 && most<1e-5 && back>3) warnings.push('<b>COM of the 7-segment display is on the + side.</b> This is a common cathode display, so its COM leg goes to GND. Or click the display and choose common anode.');
+    }
+    if (c.type==='hbridge'){
+      const at = id=>uf.find(pinKey(c.id,id)), v = id=>(voltages.get(at(id))||0)-(voltages.get(at('gnd1'))||0);
+      const wired = id=>uf.groupSize(at(id))>1, mcu = components.find(m=>m.type==='mcu'), ins = ['en1','in1','in2','en2','in3','in4'];
+      const fed = mcu && ins.some(id=>COMPONENT_DEFS.mcu.pins.some(p=>/^[AD]/.test(p.id) && uf.find(pinKey(mcu.id,p.id))===at(id)));
+      if (v('vcc')<-2 || v('vm')<-2) warnings.push('<b>The motor driver is wired the wrong way round.</b> A real chip would be damaged. Its supply legs (8 and 16) go to + and its GND legs to −.');
+      else if (fed && !['GND','GNDT'].some(g=>uf.find(pinKey(mcu.id,g))===at('gnd1'))) warnings.push('<b>The motor driver and the microcontroller do not share GND.</b> Join a GND leg of the chip to GND of the microcontroller, or the chip cannot read its signals.');
+      else if (ins.some(wired) && v('vcc')<4) warnings.push('<b>The motor driver has no chip supply.</b> Wire leg 16 to 5V and a GND leg to GND.');
+      else if (ins.some(wired) && v('vm')<3) warnings.push('<b>The motor driver has no motor supply.</b> Wire leg 8 to the + of a battery, and the − of the battery to GND.');
+      const hot = Math.max(0, ...result.branches.filter(b=>b.kind==='bridge' && b.comp===c).map(b=>b.amps||0));
+      if (hot>0.6) warnings.push('<b>The motor driver is overloaded.</b> An L293D can give 600 mA to each motor. Check for a wire that joins two outputs, or an output joined to a supply.');
+    }
     if (c.type==='lcd'){
       const supply = (voltages.get(uf.find(pinKey(c.id,'vcc')))||0)-(voltages.get(uf.find(pinKey(c.id,'gnd')))||0);
       c._on = supply>4 && supply<6; c._badPower = supply<-2 || supply>=6;
@@ -2885,6 +3020,7 @@ function switchPartsOff(){
     c._glow = c._glowR = c._glowG = c._glowB = 0;
     c._current = 0; c._reading = 0; c._capV = 0; c._overTicks = 0;
     if (c.type==='lcd'){ c._on = false; c._lcd = null; }
+    if (c._segs) c._segs = {};
   });
   mcuState.pinReadings = {}; mcuState.tones = {}; simNow = null;
   playBuzzers(); scheduleRender();
@@ -3703,6 +3839,49 @@ void loop() {
       {id:'w8', from:{kind:'pin',compId:'c3',pinId:'gnd'}, to:{kind:'pin',compId:'c1',pinId:'GNDT'}}
     ]},
   },
+  {
+    id:'motorDriverBlocks', icon:'🔄', title:"Forward and Backward with a Motor Driver (blocks)",
+    desc:"Let a motor turn both ways and at different speeds with an L293D chip and its own battery.",
+    steps:[
+      { title:"Why a driver?", body:`A motor needs more current than a pin of the microcontroller can give, and a pin cannot turn the current around. The <b>Motor driver</b> (an L293D) does both. Inside is an <b>H-bridge</b>: four switches that send the battery’s current through the motor one way or the other.` },
+      { title:"Place the parts", body:`Place a <b>Microcontroller</b>, a <b>Motor driver</b>, a <b>DC motor</b> and a <b>Battery</b>, and set the battery to <b>9 V</b>. Point at a leg of the chip to see its number and name.` },
+      { title:"Give the chip power", body:`Wire leg <b>16 (5V)</b> → <b>5V</b>. This runs the chip itself. Wire leg <b>8 (VM)</b> → battery <b>+</b>. This runs the motor. Then wire battery <b>−</b> → a <b>GND</b> leg, and another <b>GND</b> leg → <b>GND</b> of the microcontroller. All the GNDs must be joined, or the chip cannot read its signals.` },
+      { title:"Wire the signals and the motor", body:`Wire: <b>D9</b> → <b>EN1</b>; <b>D8</b> → <b>IN1</b>; <b>D7</b> → <b>IN2</b>. Then <b>OUT1</b> → motor <b>+</b> and <b>OUT2</b> → motor <b>−</b>. If IN1 is HIGH and IN2 is LOW, the motor turns forward. Swap them and it turns backward. EN1 sets the speed.` },
+      { title:"Write the program", body:`Open <b>Blocks</b> and drag the blocks inside <b>forever</b> to the bin. From <b>Output</b>, add <b>turn motor forward at speed</b> 255, with driver pins 8 and 7 and speed pin 9. Add <b>wait</b> 2 secs. Copy both blocks and choose <b>backward</b> at speed 120.` },
+      { title:"Try it", body:`Press <b>Run</b>. The motor turns fast one way, then slower the other way. Click <b>Text</b> to see that each block is two <code>digitalWrite</code> lines for the direction and one <code>analogWrite</code> for the speed. The chip uses up about 2.6 V, so a 9 V battery gives the motor about 6 V.` },
+    ],
+    solution:{ code:'', codeMode:'blocks', blockProgram:{"blockly": {"variables": [], "blocks": {"languageVersion": 0, "blocks": [{"type": "ml_start", "x": 20, "y": 20}, {"type": "ml_forever", "x": 20, "y": 130, "inputs": {"DO": {"block": {"type": "ml_motor", "fields": {"A": "8", "B": "7", "EN": "9", "D": "f"}, "inputs": {"V": {"shadow": {"type": "math_number", "fields": {"NUM": 255}}}}, "next": {"block": {"type": "ml_wait", "fields": {"U": "s"}, "inputs": {"N": {"shadow": {"type": "math_number", "fields": {"NUM": 2}}}}, "next": {"block": {"type": "ml_motor", "fields": {"A": "8", "B": "7", "EN": "9", "D": "b"}, "inputs": {"V": {"shadow": {"type": "math_number", "fields": {"NUM": 120}}}}, "next": {"block": {"type": "ml_wait", "fields": {"U": "s"}, "inputs": {"N": {"shadow": {"type": "math_number", "fields": {"NUM": 2}}}}}}}}}}}}}}]}}},
+      components:[{"id": "c1", "type": "mcu", "x": 232, "y": 260, "props": {}}, {"id": "c2", "type": "hbridge", "x": 376, "y": 68, "props": {}}, {"id": "c3", "type": "dcmotor", "x": 232, "y": 20, "props": {}}, {"id": "c4", "type": "battery", "x": 640, "y": 92, "props": {"voltage": 9}}],
+      wires:[{"id": "w1", "from": {"kind": "pin", "compId": "c2", "pinId": "vcc"}, "to": {"kind": "pin", "compId": "c1", "pinId": "5V"}}, {"id": "w2", "from": {"kind": "pin", "compId": "c2", "pinId": "vm"}, "to": {"kind": "pin", "compId": "c4", "pinId": "+"}}, {"id": "w3", "from": {"kind": "pin", "compId": "c4", "pinId": "-"}, "to": {"kind": "pin", "compId": "c2", "pinId": "gnd2"}}, {"id": "w4", "from": {"kind": "pin", "compId": "c2", "pinId": "gnd1"}, "to": {"kind": "pin", "compId": "c1", "pinId": "GNDT"}}, {"id": "w5", "from": {"kind": "pin", "compId": "c1", "pinId": "D9"}, "to": {"kind": "pin", "compId": "c2", "pinId": "en1"}}, {"id": "w6", "from": {"kind": "pin", "compId": "c1", "pinId": "D8"}, "to": {"kind": "pin", "compId": "c2", "pinId": "in1"}}, {"id": "w7", "from": {"kind": "pin", "compId": "c1", "pinId": "D7"}, "to": {"kind": "pin", "compId": "c2", "pinId": "in2"}}, {"id": "w8", "from": {"kind": "pin", "compId": "c2", "pinId": "out1"}, "to": {"kind": "pin", "compId": "c3", "pinId": "+"}}, {"id": "w9", "from": {"kind": "pin", "compId": "c2", "pinId": "out2"}, "to": {"kind": "pin", "compId": "c3", "pinId": "-"}}] },
+  },
+  {
+    id:'countdownBlocks', icon:'🔢', title:"Countdown on a 7-Segment Display (blocks)",
+    desc:"Count down from 9 to 0 on the kind of display you find in clocks, lifts and scoreboards.",
+    steps:[
+      { title:"How it works", body:`A <b>7-segment display</b> is seven small bar-shaped LEDs, named <b>a</b> to <b>g</b>, and a dot. All their − sides are joined inside to the <b>COM</b> leg. To show a digit, you switch on the right bars: b and c make a 1, and all seven make an 8.` },
+      { title:"Wire the segments", body:`Place a <b>Microcontroller</b> and a <b>7-segment</b> display. Wire <b>D2</b> → <b>a</b>; <b>D3</b> → <b>b</b>; <b>D4</b> → <b>c</b>; <b>D5</b> → <b>d</b>; <b>D6</b> → <b>e</b>; <b>D7</b> → <b>f</b>; <b>D8</b> → <b>g</b>. The order matters: the block expects a to g on seven pins in a row.` },
+      { title:"Add a resistor", body:`Place a <b>Resistor</b> of <b>220 Ω</b>. Wire display <b>COM</b> → resistor → <b>GND</b>. The segments are LEDs, so without a resistor they burn out. One resistor is enough to start with, but then an 8 is dimmer than a 1. For even light, real projects use one resistor for each segment.` },
+      { title:"Write the program", body:`Open <b>Blocks</b> and drag the blocks inside <b>forever</b> to the bin. Under <b>Variables</b>, create <code>number</code>. From <b>Control</b>, add <b>count down by 1 for</b> <code>number</code> <b>from 9 to 0</b>. Inside it, put <b>show digit</b> with <code>number</code> in the gap, pins 2 – 8, and then <b>wait</b> 1 sec.` },
+      { title:"Try it", body:`Press <b>Run</b> and watch it count. Click <b>Text</b> to see the list <code>DIGITS</code>: one number for every digit, and its bits say which segments are on. Extra: change the program so that it counts up, or so that a button starts it.` },
+    ],
+    solution:{ code:'', codeMode:'blocks', blockProgram:{"blockly": {"variables": [{"name": "number", "id": "v_number"}], "blocks": {"languageVersion": 0, "blocks": [{"type": "ml_start", "x": 20, "y": 20}, {"type": "ml_forever", "x": 20, "y": 130, "inputs": {"DO": {"block": {"type": "ml_count", "fields": {"D": "-", "VAR": {"id": "v_number"}}, "inputs": {"BY": {"shadow": {"type": "math_number", "fields": {"NUM": 1}}}, "A": {"shadow": {"type": "math_number", "fields": {"NUM": 9}}}, "B": {"shadow": {"type": "math_number", "fields": {"NUM": 0}}}, "DO": {"block": {"type": "ml_seg", "fields": {"P": "2", "K": ""}, "inputs": {"N": {"shadow": {"type": "math_number", "fields": {"NUM": 5}}, "block": {"type": "ml_get", "fields": {"VAR": {"id": "v_number"}}}}}, "next": {"block": {"type": "ml_wait", "fields": {"U": "s"}, "inputs": {"N": {"shadow": {"type": "math_number", "fields": {"NUM": 1}}}}}}}}}}}}}]}}},
+      components:[{"id": "c1", "type": "mcu", "x": 232, "y": 308, "props": {}}, {"id": "c2", "type": "sevenseg", "x": 448, "y": 44, "props": {}}, {"id": "c3", "type": "resistor", "x": 280, "y": 68, "props": {"ohms": 220}}],
+      wires:[{"id": "w1", "from": {"kind": "pin", "compId": "c1", "pinId": "D2"}, "to": {"kind": "pin", "compId": "c2", "pinId": "a"}}, {"id": "w2", "from": {"kind": "pin", "compId": "c1", "pinId": "D3"}, "to": {"kind": "pin", "compId": "c2", "pinId": "b"}}, {"id": "w3", "from": {"kind": "pin", "compId": "c1", "pinId": "D4"}, "to": {"kind": "pin", "compId": "c2", "pinId": "c"}}, {"id": "w4", "from": {"kind": "pin", "compId": "c1", "pinId": "D5"}, "to": {"kind": "pin", "compId": "c2", "pinId": "d"}}, {"id": "w5", "from": {"kind": "pin", "compId": "c1", "pinId": "D6"}, "to": {"kind": "pin", "compId": "c2", "pinId": "e"}}, {"id": "w6", "from": {"kind": "pin", "compId": "c1", "pinId": "D7"}, "to": {"kind": "pin", "compId": "c2", "pinId": "f"}}, {"id": "w7", "from": {"kind": "pin", "compId": "c1", "pinId": "D8"}, "to": {"kind": "pin", "compId": "c2", "pinId": "g"}}, {"id": "w8", "from": {"kind": "pin", "compId": "c2", "pinId": "com"}, "to": {"kind": "pin", "compId": "c3", "pinId": "b"}}, {"id": "w9", "from": {"kind": "pin", "compId": "c3", "pinId": "a"}, "to": {"kind": "pin", "compId": "c1", "pinId": "GNDT"}}] },
+  },
+  {
+    id:'thirstyPlantBlocks', icon:'🌱', title:"Thirsty Plant Alarm (blocks)",
+    desc:"A soil sensor measures the water in a pot. A red light says that the plant is thirsty.",
+    steps:[
+      { title:"Wire the sensor", body:`Place a <b>Microcontroller</b> and a <b>Soil moisture</b> sensor. Wire: <b>VCC</b> → <b>5V</b>; <b>GND</b> → <b>GND</b>; <b>SIG</b> → <b>A0</b>. Water with dissolved salts conducts electricity, so wet soil lets more current pass between the two prongs and the signal is higher.` },
+      { title:"Wire the lights", body:`Place a red and a green <b>LED</b> and two <b>Resistors</b> of <b>470 Ω</b>. Wire <b>D12</b> → resistor → red LED <b>+</b>, and <b>D8</b> → resistor → green LED <b>+</b>. Wire both LED <b>−</b> legs to <b>GND</b>.` },
+      { title:"Read the sensor", body:`Open <b>Blocks</b> and drag the blocks inside <b>forever</b> to the bin. Under <b>Variables</b>, create <code>moisture</code>. In forever, set <code>moisture</code> to <b>read soil sensor on pin A0</b> (Input). The answer is 0 for dry soil and 100 for very wet soil.` },
+      { title:"Decide", body:`Add <b>if … then … else</b> with <code>moisture</code> &lt; 30. If it is true, set pin 12 to HIGH and pin 8 to LOW. Otherwise, set pin 12 to LOW and pin 8 to HIGH. End with a <b>wait</b> of half a second: 500 milliseconds.` },
+      { title:"Try it", body:`Press <b>Run</b>. Click the sensor and move its <b>Water in the soil</b> slider. Below 30% the red light goes on. A real sensor reads differently in every soil: write down its reading in dry and in wet soil first, and choose your limit between them. Extra: switch on a water pump with a motor driver.` },
+    ],
+    solution:{ code:'', codeMode:'blocks', blockProgram:{"blockly": {"variables": [{"name": "moisture", "id": "v_moisture"}], "blocks": {"languageVersion": 0, "blocks": [{"type": "ml_start", "x": 20, "y": 20}, {"type": "ml_forever", "x": 20, "y": 130, "inputs": {"DO": {"block": {"type": "ml_set", "fields": {"VAR": {"id": "v_moisture"}}, "inputs": {"V": {"shadow": {"type": "math_number", "fields": {"NUM": 0}}, "block": {"type": "ml_soil", "fields": {"PIN": "A0"}}}}, "next": {"block": {"type": "ml_ifelse", "inputs": {"C": {"block": {"type": "ml_compare", "fields": {"OP": "<"}, "inputs": {"A": {"shadow": {"type": "math_number", "fields": {"NUM": 1}}, "block": {"type": "ml_get", "fields": {"VAR": {"id": "v_moisture"}}}}, "B": {"shadow": {"type": "math_number", "fields": {"NUM": 30}}}}}}, "DO": {"block": {"type": "ml_dwrite", "fields": {"PIN": "12", "V": "HIGH"}, "next": {"block": {"type": "ml_dwrite", "fields": {"PIN": "8", "V": "LOW"}}}}}, "ELSE": {"block": {"type": "ml_dwrite", "fields": {"PIN": "12", "V": "LOW"}, "next": {"block": {"type": "ml_dwrite", "fields": {"PIN": "8", "V": "HIGH"}}}}}}, "next": {"block": {"type": "ml_wait", "fields": {"U": "ms"}, "inputs": {"N": {"shadow": {"type": "math_number", "fields": {"NUM": 500}}}}}}}}}}}}]}}},
+      components:[{"id": "c1", "type": "mcu", "x": 232, "y": 260, "props": {}}, {"id": "c2", "type": "soilsensor", "x": 448, "y": 548, "props": {"moisture": 20}}, {"id": "c3", "type": "resistor", "x": 88, "y": 140, "props": {"ohms": 470}}, {"id": "c4", "type": "led", "x": 88, "y": 20, "props": {"color": "red"}}, {"id": "c5", "type": "resistor", "x": 424, "y": 140, "props": {"ohms": 470}}, {"id": "c6", "type": "led", "x": 568, "y": 20, "props": {"color": "green"}}],
+      wires:[{"id": "w1", "from": {"kind": "pin", "compId": "c2", "pinId": "vcc"}, "to": {"kind": "pin", "compId": "c1", "pinId": "5V"}}, {"id": "w2", "from": {"kind": "pin", "compId": "c2", "pinId": "gnd"}, "to": {"kind": "pin", "compId": "c1", "pinId": "GND"}}, {"id": "w3", "from": {"kind": "pin", "compId": "c2", "pinId": "out"}, "to": {"kind": "pin", "compId": "c1", "pinId": "A0"}}, {"id": "w4", "from": {"kind": "pin", "compId": "c1", "pinId": "D12"}, "to": {"kind": "pin", "compId": "c3", "pinId": "b"}}, {"id": "w5", "from": {"kind": "pin", "compId": "c3", "pinId": "a"}, "to": {"kind": "pin", "compId": "c4", "pinId": "a"}}, {"id": "w6", "from": {"kind": "pin", "compId": "c4", "pinId": "c"}, "to": {"kind": "pin", "compId": "c1", "pinId": "GNDT"}}, {"id": "w7", "from": {"kind": "pin", "compId": "c1", "pinId": "D8"}, "to": {"kind": "pin", "compId": "c5", "pinId": "a"}}, {"id": "w8", "from": {"kind": "pin", "compId": "c5", "pinId": "b"}, "to": {"kind": "pin", "compId": "c6", "pinId": "a"}}, {"id": "w9", "from": {"kind": "pin", "compId": "c6", "pinId": "c"}, "to": {"kind": "pin", "compId": "c4", "pinId": "c"}}] },
+  },
 ];
 
 let tutState = { tutorial:null, step:0 };
@@ -3730,8 +3909,8 @@ function tutText(t){
 // the variables of a finished block program carry the names that the Afrikaans steps use
 function tutSolution(t){
   if (!CircuitLang.af || !t.solution.blockProgram) return t.solution;
-  const names = { reading:'lesing', brightness:'helderheid', angle:'hoek', distance:'afstand', 'Distance:':'Afstand:', 'Brightness: ':'Helderheid: ' };
-  return { ...t.solution, blockProgram:JSON.parse(JSON.stringify(t.solution.blockProgram).replace(/"(reading|brightness|angle|distance|Distance:|Brightness: )"(?!:)/g, (m, w)=>`"${names[w]}"`)) };
+  const names = { reading:'lesing', brightness:'helderheid', angle:'hoek', distance:'afstand', number:'getal', moisture:'vog', 'Distance:':'Afstand:', 'Brightness: ':'Helderheid: ' };
+  return { ...t.solution, blockProgram:JSON.parse(JSON.stringify(t.solution.blockProgram).replace(/"(reading|brightness|angle|distance|number|moisture|Distance:|Brightness: )"(?!:)/g, (m, w)=>`"${names[w]}"`)) };
 }
 function renderTutorialModal(){
   const body = document.getElementById('tutorialModalBody');

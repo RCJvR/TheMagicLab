@@ -39,6 +39,8 @@ const BLOCKS = [
   ['ml_lcd_clear', 'output', 's', 'clear LCD', [], 'Wipes both rows and moves the cursor back to the top left.'],
   ['ml_lcd_light', 'output', 's', 'turn LCD light %1', [pick('V', [['on','1'],['off','']])], 'The light behind the words.'],
   ['ml_rgb', 'output', 's', 'set RGB LED in pins %1 %2 %3 to %4', [pinField('R', PWM, 9), pinField('G', PWM, 6), pinField('B', PWM, 3), pick('C', SWATCHES)], 'The pins of the red, green and blue legs, in that order.'],
+  ['ml_motor', 'output', 's', 'turn motor %1 at speed %2 with driver pins %3 %4 speed pin %5', [pick('D', [['forward','f'],['backward','b']]), num('V'), pinField('A', DIGITAL, 8), pinField('B', DIGITAL, 7), pinField('EN', PWM, 9)], 'For the Motor driver part (an L293D). The speed is 0 (stop) to 255 (full speed). The speed pin goes to an Enable leg.'],
+  ['ml_seg', 'output', 's', 'show digit %1 on 7-segment pins %2 %3', [num('N'), pick('P', [2,3,4,5,6,7].map(p => [`${p} – ${p+6}`, String(p)])), pick('K', [['COM to −',''],['COM to +','1']])], 'Shows 0 to 9. Wire segments a, b, c, d, e, f and g, in that order, to the seven pins. Any other number clears the display.'],
   ['ml_text', 'output', 'r', '%1', [{ type:'field_input', name:'TEXT', text:'' }], 'Any words.'],
   // ── Control
   ['ml_start', 'control', 'h', 'on start', [], 'Runs once, when the board starts. This is setup() in Arduino code.'],
@@ -57,6 +59,7 @@ const BLOCKS = [
   ['ml_serread', 'input', 'r', 'read from serial', [], 'The code of the next character: "0" is 48 and "A" is 65. Gives -1 if there is nothing to read.'],
   ['ml_dist', 'input', 'r', 'read distance sensor, trigger pin %1 echo pin %2 in %3', [pinField('T', DIGITAL, 7), pinField('E', DIGITAL, 8), pick('U', [['cm','cm'],['inches','in']])], 'The distance to the nearest object in front of an ultrasonic sensor.'],
   ['ml_temp', 'input', 'r', 'read temperature sensor on pin %1 in %2', [pinField('PIN', ANALOG, 'A0'), pick('U', [['°C','C'],['°F','F']])], 'For the Temperature sensor part (a TMP36). A thermistor needs "read analog pin".'],
+  ['ml_soil', 'input', 'r', 'read soil sensor on pin %1 in %%', [pinField('PIN', ANALOG, 'A0')], 'For the Soil moisture sensor part: 0 is dry soil and 100 is very wet soil.'],
   ['ml_pullup', 'input', 's', 'use pull-up on pin %1', [pinField('PIN', DIGITAL, 2)], 'Put this in "on start" for a button between the pin and GND. The pin then reads HIGH, and LOW while the button is pressed.'],
   // ── Math
   ['ml_arith', 'math', 'r', '%1 %2 %3', [num('A'), pick('OP', [['+','+'],['−','-'],['×','*'],['÷','/']]), num('B')], 'On an Arduino, dividing two whole numbers drops the decimals: 7 ÷ 2 is 3.'],
@@ -81,7 +84,7 @@ const N = v => ({ shadow:{ type:'math_number', fields:{ NUM:v } } });
 const TXT = t => ({ shadow:{ type:'ml_text', fields:{ TEXT:t } } });
 // what stands in the gaps of a new block
 const FILL = {
-  ml_awrite:{ V:N(128) }, ml_servo:{ V:N(90) }, ml_servo_slow:{ V:N(180) }, ml_tone:{ F:N(440), S:N(1) }, ml_print:{ T:TXT('hello world') }, ml_lcd_print:{ T:TXT('hello') }, ml_lcd_at:{ C:N(0) },
+  ml_awrite:{ V:N(128) }, ml_servo:{ V:N(90) }, ml_servo_slow:{ V:N(180) }, ml_tone:{ F:N(440), S:N(1) }, ml_print:{ T:TXT('hello world') }, ml_lcd_print:{ T:TXT('hello') }, ml_lcd_at:{ C:N(0) }, ml_motor:{ V:N(200) }, ml_seg:{ N:N(5) },
   ml_wait:{ N:N(1) }, ml_repeat:{ N:N(10) }, ml_count:{ BY:N(1), A:N(1), B:N(10) },
   ml_arith:{ A:N(1), B:N(1) }, ml_compare:{ A:N(1), B:N(1) }, ml_random:{ A:N(1), B:N(10) }, ml_fn:{ A:N(0) }, ml_map:{ V:N(0), A:N(0), B:N(1023), C:N(0), D:N(255) },
   ml_constrain:{ V:N(0), A:N(0), B:N(255) }, ml_set:{ V:N(0) }, ml_change:{ V:N(1) },
@@ -152,7 +155,7 @@ const RESERVED = new Set(('auto bool boolean break byte case char class const co
   'inline int long namespace new operator private protected public register return short signed sizeof static struct super switch template this throw true try '+
   'typedef typeof union unsigned using var virtual void volatile while word let function await async yield export import in instanceof null undefined with debugger '+
   'catch finally extends implements interface package eval arguments setup loop pinMode digitalWrite digitalRead analogRead analogWrite delay delayMicroseconds '+
-  'pulseIn millis micros map constrain abs min max random sqrt sin cos tan tone noTone readDistance readTemperature Serial Servo lcd Wire LiquidCrystal LiquidCrystal_I2C String HIGH LOW INPUT OUTPUT '+
+  'pulseIn millis micros map constrain abs min max random sqrt sin cos tan tone noTone readDistance readTemperature showDigit DIGITS Serial Servo lcd Wire LiquidCrystal LiquidCrystal_I2C String HIGH LOW INPUT OUTPUT '+
   'INPUT_PULLUP LED_BUILTIN A0 A1 A2 A3 A4 A5').split(' '));
 function nameProblem(name){
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) return 'Use only letters, digits and _ in a name, and start with a letter. No spaces.';
@@ -259,6 +262,7 @@ function toCode(){
       case 'ml_serread': serial = true; return ['Serial.read()'];
       case 'ml_dist': help.add('dist'); return F(b,'U')==='in' ? [`readDistance(${F(b,'T')}, ${F(b,'E')}) / 2.54`, true] : [`readDistance(${F(b,'T')}, ${F(b,'E')})`];
       case 'ml_temp': help.add('temp'); return F(b,'U')==='F' ? [`readTemperature(${F(b,'PIN')}) * 9 / 5 + 32`, true] : [`readTemperature(${F(b,'PIN')})`];
+      case 'ml_soil': return [`map(analogRead(${F(b,'PIN')}), 0, 880, 0, 100)`];
       case 'ml_arith': case 'ml_compare': return [`${part(b,'A')} ${F(b,'OP')} ${part(b,'B')}`, true];
       case 'ml_logic': return [`${part(b,'A','false')} ${F(b,'OP')} ${part(b,'B','false')}`, true];
       case 'ml_not': return [`!${part(b,'A','false')}`];
@@ -290,6 +294,11 @@ function toCode(){
         const go = (c, d) => L(`for (int ${i} = servo${P}.read(); ${i} ${c} ${to}; ${i}${d}) {`)+L(`  servo${P}.write(${i});`)+L(`  delay(${w});`)+L('}');
         return go('<','++')+go('>','--')+L(`servo${P}.write(${all(b,'V')});`);
       }
+      case 'ml_motor': {
+        const [A, B, EN] = ['A','B','EN'].map(n => { out.add(F(b,n)); return F(b,n); }), f = F(b,'D')==='f';
+        return L(`digitalWrite(${A}, ${f ? 'HIGH' : 'LOW'});`)+L(`digitalWrite(${B}, ${f ? 'LOW' : 'HIGH'});`)+L(`analogWrite(${EN}, ${all(b,'V')});`);
+      }
+      case 'ml_seg': { help.add('seg'); for (let i=0;i<7;i++) out.add(String(+F(b,'P')+i)); return L(`showDigit(${F(b,'P')}, ${all(b,'N')}, ${F(b,'K') ? 'true' : 'false'});`); }
       case 'ml_tone': out.add(P); return L(`tone(${P}, ${all(b,'F')}, ${times(b,'S',1000)});`);
       case 'ml_notone': out.add(P); return L(`noTone(${P});`);
       case 'ml_print': serial = true; return L(`Serial.print${F(b,'NL') ? 'ln' : ''}(${all(b,'T','""')});`);
@@ -324,6 +333,18 @@ function toCode(){
   top += vars.map(v => `int ${v} = 0;\n`).join('');
   if (help.has('dist')) top += (top ? '\n' : '')+'// sends out a pulse of sound and times the echo; the answer is in cm\nfloat readDistance(int trigPin, int echoPin) {\n  pinMode(trigPin, OUTPUT);\n  digitalWrite(trigPin, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  pinMode(echoPin, INPUT);\n  return pulseIn(echoPin, HIGH) / 58.0;\n}\n';
   if (help.has('temp')) top += (top ? '\n' : '')+'// a TMP36 gives 0.5 V at 0 degrees C, and 0.01 V more for every degree\nfloat readTemperature(int pin) {\n  return (analogRead(pin) * 5.0 / 1024 - 0.5) * 100;\n}\n';
+  if (help.has('seg')) top += (top ? '\n' : '')+`// one number for each digit: its bits say which of the segments a to g are on
+const byte DIGITS[] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
+
+void showDigit(int firstPin, int digit, bool commonAnode) {
+  int bits = 0;
+  if (digit >= 0 && digit <= 9) bits = DIGITS[digit];
+  if (commonAnode) bits = 127 - bits;
+  for (int i = 0; i < 7; i++) {
+    digitalWrite(firstPin + i, (bits >> i) & 1);
+  }
+}
+`;
   const order = p => p==='LED_BUILTIN' ? 13 : /^A/.test(p) ? 14+(+p[1]) : +p, sorted = s => [...s].sort((a,b) => order(a)-order(b));
   let first = serial ? '  Serial.begin(9600);\n' : '';
   first += sorted(out).map(p => `  pinMode(${p}, OUTPUT);\n`).join('');

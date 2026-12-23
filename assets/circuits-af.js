@@ -47,7 +47,9 @@ const T = {
   'Battery':'Battery', 'AA Cell':'AA-sel', 'AAA Cell':'AAA-sel', '{0}V Battery':'{0} V-battery', 'Coin Cell':'Muntsel', 'LiPo Battery':'LiPo-battery', 'Switch':'Skakelaar', 'Push Button':'Drukknop', 'Resistor':'Resistor', 'LED':'LED', 'RGB LED':'RGB-LED', 'Buzzer':'Gonser', 'LDR':'LDR',
   'Thermistor':'Termistor', 'Temperature Sensor':'Temperatuursensor', 'Potentiometer':'Potensiometer', 'Capacitor':'Kapasitor', 'NPN Transistor':'NPN-transistor', 'DC Motor':'GS-motor', 'Servo Motor':'Servomotor', 'Distance Sensor':'Afstandsensor', 'LCD Screen':'LCD-skerm',
   '{0} V board · {1} digital pins · {2} analog inputs':'{0} V-bord · {1} digitale penne · {2} analoogtoevoere', 'Voltmeter':'Voltmeter', 'Ammeter':'Ammeter', 'Microcontroller':'Mikrobeheerder',
+  'Soil moisture':'Grondvog', '{0}-segment':'{0}-segment', 'Motor driver':'Motordrywer', 'Soil Moisture Sensor':'Grondvogsensor', '{0}-Segment Display':'{0}-segmentvertoon', 'Motor Driver':'Motordrywer',
   // names above the parts
+  'Soil sensor':'Grondsensor', '{0}-segment display':'{0}-segmentvertoon', '{0}% wet':'{0}% nat',
   'AA cell':'AA-sel', 'AAA cell':'AAA-sel', 'LiPo battery':'LiPo-battery', 'Button':'Knop', 'Temperature sensor':'Temperatuursensor', 'Motor':'Motor', 'Distance sensor':'Afstandsensor',
   'ON':'AAN', 'OFF':'AF', 'pressed':'ingedruk', 'burnt out':'uitgebrand', 'beeping':'piep', 'spinning':'draai', '{0}% light':'{0}% lig', 'NPN':'NPN',
   'red':'rooi', 'green':'groen', 'yellow':'geel', 'blue':'blou', 'white':'wit',
@@ -61,7 +63,12 @@ const T = {
   'Red probe (+)':'Rooi meetpen (+)', 'Black probe (−)':'Swart meetpen (−)', 'Red probe (+), current in':'Rooi meetpen (+), stroom in', 'Black probe (−), current out':'Swart meetpen (−), stroom uit',
   'Digital pin D{0}':'Digitale pen D{0}', 'GND ({0} V), joined to the other GND pin':'GND ({0} V), verbind met die ander GND-pen', '{0}V supply out':'{0} V-toevoer uit', 'GND ({0} V)':'GND ({0} V)', 'Analog input A{0}':'Analoogtoevoer A{0}',
 
+  'COM, shared by all the segments':'COM, gedeel deur al die segmente', 'Decimal point':'Desimale punt',
+  'Segment a':'Segment a',  'Segment b':'Segment b',  'Segment c':'Segment c',  'Segment d':'Segment d',  'Segment e':'Segment e',  'Segment f':'Segment f',  'Segment g':'Segment g',
+  '{0}: Enable {1} and {2} (on/off and speed)':'{0}: Aktiveer {1} en {2} (aan/af en spoed)', '{0}: Input {1}':'{0}: Toevoer {1}', '{0}: Output {1} (to the motor)':'{0}: Afvoer {1} (na die motor)', '{0}: Output {1} (to the second motor)':'{0}: Afvoer {1} (na die tweede motor)', '{0}: GND':'{0}: GND', '{0}: Motor supply, battery +':'{0}: Motortoevoer, battery +', '{0}: Chip supply, {1}V':'{0}: Skyfietoevoer, {1} V',
+
   // ── settings
+  'Water in the soil (%)':'Water in die grond (%)', 'COM leg goes to − or +':'COM-been gaan na − of +', 'common cathode (−)':'gemeenskaplike katode (−)', 'common anode (+)':'gemeenskaplike anode (+)',
   'Voltage (V)':'Spanning (V)', 'Resistance':'Weerstand', 'Colour':'Kleur', 'Light level (%)':'Ligvlak (%)', 'Type (−t gets less resistive when hot)':'Tipe (die weerstand van −t daal as dit warm word)', 'Temperature (°C)':'Temperatuur (°C)', 'Max resistance':'Maksimum weerstand',
   'Knob position (%)':'Knopposisie (%)', 'Capacitance (µF)':'Kapasitansie (µF)', 'Object distance (cm)':'Afstand na voorwerp (cm)', 'Unit':'Eenheid', 'Type a value from {0} Ω to {1} MΩ.':"Tik 'n waarde van {0} Ω tot {1} MΩ.",
   '⟳ Rotate':'⟳ Draai', '⇋ Flip':'⇋ Keer om', 'Copy':'Kopieer', 'Keyboard shortcut: R':'Sleutelbordkortpad: R', 'Keyboard shortcut: M':'Sleutelbordkortpad: M', 'Make another one like this (Ctrl+D)':'Maak nog een soos hierdie (Ctrl+D)',
@@ -75,6 +82,13 @@ const T = {
 
   // ── warnings on the board
   '<b>The temperature sensor is wired the wrong way round.</b> A real one gets very hot and breaks. Swap its {0}V and GND legs.':"<b>Die temperatuursensor is verkeerd om bedraad.</b> 'n Regte een word baie warm en breek. Ruil sy {0} V- en GND-bene om.",
+  '<b>The soil sensor is wired the wrong way round.</b> Swap its VCC and GND legs.':'<b>Die grondsensor is verkeerd om bedraad.</b> Ruil sy VCC- en GND-bene om.',
+  '<b>COM of the {0}-segment display is on the + side.</b> This is a common cathode display, so its COM leg goes to GND. Or click the display and choose common anode.':"<b>COM van die {0}-segmentvertoon is aan die +-kant.</b> Hierdie vertoon het 'n gemeenskaplike katode, so sy COM-been gaan na GND. Of klik op die vertoon en kies gemeenskaplike anode.",
+  '<b>The motor driver is wired the wrong way round.</b> A real chip would be damaged. Its supply legs ({0} and {1}) go to + and its GND legs to −.':"<b>Die motordrywer is verkeerd om bedraad.</b> 'n Regte skyfie sou beskadig word. Sy toevoerbene ({0} en {1}) gaan na + en sy GND-bene na −.",
+  '<b>The motor driver and the microcontroller do not share GND.</b> Join a GND leg of the chip to GND of the microcontroller, or the chip cannot read its signals.':"<b>Die motordrywer en die mikrobeheerder deel nie GND nie.</b> Verbind 'n GND-been van die skyfie met GND van die mikrobeheerder, anders kan die skyfie nie die seine lees nie.",
+  '<b>The motor driver has no chip supply.</b> Wire leg {0} to {1}V and a GND leg to GND.':"<b>Die motordrywer het nie 'n skyfietoevoer nie.</b> Verbind been {0} met {1} V en 'n GND-been met GND.",
+  '<b>The motor driver has no motor supply.</b> Wire leg {0} to the + of a battery, and the − of the battery to GND.':"<b>Die motordrywer het nie 'n motortoevoer nie.</b> Verbind been {0} met die + van 'n battery, en die − van die battery met GND.",
+  '<b>The motor driver is overloaded.</b> An L{0}D can give {1} mA to each motor. Check for a wire that joins two outputs, or an output joined to a supply.':"<b>Die motordrywer is oorlaai.</b> 'n L{0}D kan {1} mA aan elke motor gee. Kyk vir 'n draad wat twee afvoere verbind, of 'n afvoer wat met 'n toevoer verbind is.",
   '<b>The LCD is wired the wrong way round.</b> A real one would be damaged. Swap its VCC and GND legs.':"<b>Die LCD is verkeerd om bedraad.</b> 'n Regte een sou beskadig word. Ruil sy VCC- en GND-bene om.",
   '<b>The LCD gets too much voltage.</b> It needs {0} V, so a real one would be damaged.':"<b>Die LCD kry te veel spanning.</b> Dit het {0} V nodig, so 'n regte een sou beskadig word.",
   '<b>The servo has no power.</b> Wire its + leg to {0}V and its − leg to GND. The signal wire only tells it where to turn.':'<b>Die servo het nie krag nie.</b> Verbind sy +-been met {0} V en sy −-been met GND. Die seindraad sê net waarheen dit moet draai.',
@@ -99,7 +113,7 @@ const T = {
 
   // ── block editor
   'Output':'Afvoer', 'Control':'Beheer', 'Input':'Toevoer', 'Math':'Wiskunde', 'Notation':'Notas', 'Variables':'Veranderlikes', 'Create variable…':'Skep veranderlike…', 'else':'anders',
-  'with':'met', 'without':'sonder', '{0} (top)':'{0} (bo)', '{0} (bottom)':'{0} (onder)', 'on':'aan', 'off':'af', 'secs':'sek', 'milliseconds':'millisekondes', 'while':'terwyl', 'until':'totdat', 'up':'op', 'down':'af', 'cm':'cm', 'inches':'duim', 'and':'en', 'or':'of', 'orange':'oranje', 'cyan':'siaan', 'purple':'pers', 'magenta':'magenta',
+  'with':'met', 'without':'sonder', '{0} (top)':'{0} (bo)', '{0} (bottom)':'{0} (onder)', 'on':'aan', 'off':'af', 'secs':'sek', 'milliseconds':'millisekondes', 'while':'terwyl', 'until':'totdat', 'up':'op', 'down':'af', 'cm':'cm', 'inches':'duim', 'forward':'vorentoe', 'backward':'agtertoe', 'COM to −':'COM na −', 'COM to +':'COM na +', 'and':'en', 'or':'of', 'orange':'oranje', 'cyan':'siaan', 'purple':'pers', 'magenta':'magenta',
   'describe your code here':'beskryf jou kode hier', 'helpful single-line comment here':'nuttige kommentaar van een reël hier',
   'Name of the new variable':'Naam van die nuwe veranderlike', 'Cancel':'Kanselleer', 'OK':'OK', 'Yes':'Ja', 'Use only letters, digits and _ in a name, and start with a letter. No spaces.':"Gebruik net letters, syfers en _ in 'n naam, en begin met 'n letter. Geen spasies nie.",
 };
@@ -116,6 +130,7 @@ const RULES = [
   [/^([^:]+): (.+)$/, (m, a, b) => look(a)!=null && look(b)!=null ? `${look(a)}: ${look(b)}` : null],
   [/^(\w+) \((\d)\)$/, (m, a, n) => look(a)!=null ? `${look(a)} (${n})` : null],
   [/^No part matches “(.*)”\.$/, (m, q) => `Geen komponent pas by “${q}” nie.`],
+  [/^<b>The 7-segment display burnt out\.<\/b> About ([\d.]+ m?A) /, (m, a) => `<b>Die 7-segmentvertoon het uitgebrand.</b> Omtrent ${a.replace('.', ',')} het deur een segment gevloei; 'n regte LED kan omtrent 20 mA hanteer. Sit 'n resistor in serie met elke segmentbeen (220 Ω tot 470 Ω). Sodra jy die stroombaan verander, word 'n nuwe LED ingesit.`],
   [/^<b>The (?:(\w+) LED|RGB LED) burnt out\.<\/b> About ([\d.]+ m?A) went through it; a real LED is rated about 20 mA\. Put a resistor in series with (it|each colour leg) \(220 Ω to 470 Ω\)\. As soon as you change the circuit, a new LED is fitted\.$/,
     (m, c, a, w) => `<b>Die ${c ? (colours[c]||c)+' LED' : 'RGB-LED'} het uitgebrand.</b> Omtrent ${a.replace('.', ',')} het daardeur gevloei; 'n regte LED kan omtrent 20 mA hanteer. Sit 'n resistor in serie met ${w==='it' ? 'die LED' : 'elke kleurbeen'} (220 Ω tot 470 Ω). Sodra jy die stroombaan verander, word 'n nuwe LED ingesit.`],
   [/^<b>Short circuit!<\/b> ([\d.]+) A is flowing out of the (.+?), almost nothing in its way\./, (m, a, p) => `<b>Kortsluiting!</b> ${a.replace('.', ',')} A vloei uit die ${({'battery':'battery','AA cell':'AA-sel','AAA cell':'AAA-sel','9 V battery':'9 V-battery','coin cell':'muntsel','LiPo battery':'LiPo-battery'})[p]||p}, met amper niks in die pad nie. 'n Regte battery sou warm word en vinnig pap raak. Kyk vir 'n draad of toe skakelaar wat + reguit met − verbind.`],
@@ -163,6 +178,8 @@ const BLOCKS = {
   ml_lcd_clear:['maak LCD skoon', 'Vee albei rye uit en skuif die wyser terug na links bo.'],
   ml_lcd_light:['skakel LCD-lig %1', 'Die lig agter die woorde.'],
   ml_rgb:['stel RGB-LED op penne %1 %2 %3 op %4', 'Die penne van die rooi, groen en blou bene, in daardie volgorde.'],
+  ml_motor:['draai motor %1 teen spoed %2 met drywerpenne %3 %4 spoedpen %5', "Vir die komponent Motordrywer ('n L293D). Die spoed is 0 (stop) tot 255 (volspoed). Die spoedpen gaan na 'n Aktiveer-been."],
+  ml_seg:['wys syfer %1 op 7-segmentpenne %2 %3', "Wys 0 tot 9. Verbind segmente a, b, c, d, e, f en g, in daardie volgorde, met die sewe penne. Enige ander getal maak die vertoon skoon."],
   ml_text:['%1', 'Enige woorde.'],
   ml_start:['by die begin', 'Loop een keer, wanneer die bord begin. Dit is setup() in Arduino-kode.'],
   ml_forever:['vir altyd', 'Loop oor en oor. Dit is loop() in Arduino-kode.'],
@@ -179,6 +196,7 @@ const BLOCKS = {
   ml_serread:['lees van serieel', 'Die kode van die volgende karakter: "0" is 48 en "A" is 65. Gee -1 as daar niks is om te lees nie.'],
   ml_dist:['lees afstandsensor, snellerpen %1 eggopen %2 in %3', "Die afstand na die naaste voorwerp voor 'n ultrasoniese sensor."],
   ml_temp:['lees temperatuursensor op pen %1 in %2', "Vir die komponent Temperatuursensor ('n TMP36). 'n Termistor het \"lees analoogpen\" nodig."],
+  ml_soil:['lees grondsensor op pen %1 in %%', 'Vir die komponent Grondvogsensor: 0 is droë grond en 100 is baie nat grond.'],
   ml_pullup:['gebruik optrekweerstand op pen %1', "Sit dit in \"by die begin\" vir 'n knop tussen die pen en GND. Die pen lees dan HIGH, en LOW terwyl die knop ingedruk word."],
   ml_arith:['%1 %2 %3', "Op 'n Arduino laat die deling van twee heelgetalle die desimale weg: 7 ÷ 2 is 3."],
   ml_compare:['%1 %2 %3', 'Waar of nie waar nie.'],
@@ -275,10 +293,32 @@ const TUTORIALS = {
     ['Voeg die eenheid by', "Voeg nog 'n <b>druk na LCD</b> by en tik 'n spasie, <code>cm</code> en dan nog drie spasies. 'n LCD hou die ou letters totdat iets oor hulle geskryf word. Die spasies vee uit wat oorbly wanneer die getal korter word, byvoorbeeld van 100 na 99. Eindig met 'n <b>wag</b> van 200 millisekondes."],
     ['Probeer dit', "Druk <b>Begin</b>. Klik op die afstandsensor en skuif sy <b>Afstand na voorwerp</b>-skuifbalk: die getal op die skerm volg. Klik dan op <b>Teks</b> om die program as Arduino-kode te sien. Om dit op 'n regte Uno te gebruik, installeer eers die biblioteek <b>LiquidCrystal I2C</b> in die Arduino IDE."],
   ]},
+  motorDriverBlocks:{ title:"Vorentoe en agtertoe met 'n motordrywer (blokke)", desc:"Laat 'n motor na albei kante en teen verskillende spoede draai met 'n L293D-skyfie en sy eie battery.", steps:[
+    ["Hoekom 'n drywer?", "'n Motor het meer stroom nodig as wat 'n pen van die mikrobeheerder kan gee, en 'n pen kan nie die stroom omkeer nie. Die <b>Motordrywer</b> ('n L293D) doen albei. Binne-in is 'n <b>H-brug</b>: vier skakelaars wat die battery se stroom in die een of die ander rigting deur die motor stuur."],
+    ['Plaas die komponente', "Plaas 'n <b>Mikrobeheerder</b>, 'n <b>Motordrywer</b>, 'n <b>GS-motor</b> en 'n <b>Battery</b>, en stel die battery op <b>9 V</b>. Wys na 'n been van die skyfie om sy nommer en naam te sien."],
+    ['Gee die skyfie krag', "Verbind been <b>16 (5V)</b> → <b>5V</b>. Dit laat die skyfie self werk. Verbind been <b>8 (VM)</b> → battery <b>+</b>. Dit laat die motor werk. Verbind dan battery <b>−</b> → 'n <b>GND</b>-been, en nog 'n <b>GND</b>-been → <b>GND</b> van die mikrobeheerder. Al die GND's moet verbind wees, anders kan die skyfie nie sy seine lees nie."],
+    ['Verbind die seine en die motor', "Verbind: <b>D9</b> → <b>EN1</b>; <b>D8</b> → <b>IN1</b>; <b>D7</b> → <b>IN2</b>. Dan <b>OUT1</b> → motor <b>+</b> en <b>OUT2</b> → motor <b>−</b>. As IN1 HIGH is en IN2 LOW, draai die motor vorentoe. Ruil hulle om en dit draai agtertoe. EN1 stel die spoed."],
+    ['Skryf die program', "Maak <b>Blokke</b> oop en sleep die blokke binne <b>vir altyd</b> na die asblik. Voeg uit <b>Afvoer</b> die blok <b>draai motor vorentoe teen spoed</b> 255 by, met drywerpenne 8 en 7 en spoedpen 9. Voeg <b>wag</b> 2 sek by. Kopieer albei blokke en kies <b>agtertoe</b> teen spoed 120."],
+    ['Probeer dit', "Druk <b>Begin</b>. Die motor draai vinnig na die een kant en dan stadiger na die ander kant. Klik op <b>Teks</b> om te sien dat elke blok twee <code>digitalWrite</code>-reëls vir die rigting en een <code>analogWrite</code> vir die spoed is. Die skyfie gebruik self omtrent 2,6 V, so 'n 9 V-battery gee die motor omtrent 6 V."],
+  ]},
+  countdownBlocks:{ title:"Tel af op 'n 7-segmentvertoon (blokke)", desc:'Tel af van 9 tot 0 op die soort vertoon wat jy in horlosies, hysbakke en telborde kry.', steps:[
+    ['Hoe dit werk', "'n <b>7-segmentvertoon</b> is sewe klein staafvormige LED's, met die name <b>a</b> tot <b>g</b>, en 'n punt. Al hulle −-kante is binne-in met die <b>COM</b>-been verbind. Om 'n syfer te wys, skakel jy die regte stafies aan: b en c maak 'n 1, en al sewe maak 'n 8."],
+    ['Verbind die segmente', "Plaas 'n <b>Mikrobeheerder</b> en 'n <b>7-segment</b>-vertoon. Verbind <b>D2</b> → <b>a</b>; <b>D3</b> → <b>b</b>; <b>D4</b> → <b>c</b>; <b>D5</b> → <b>d</b>; <b>D6</b> → <b>e</b>; <b>D7</b> → <b>f</b>; <b>D8</b> → <b>g</b>. Die volgorde is belangrik: die blok verwag a tot g op sewe penne ná mekaar."],
+    ["Voeg 'n resistor by", "Plaas 'n <b>Resistor</b> van <b>220 Ω</b>. Verbind vertoon <b>COM</b> → resistor → <b>GND</b>. Die segmente is LED's, so sonder 'n resistor brand hulle uit. Een resistor is genoeg om mee te begin, maar dan is 'n 8 dowwer as 'n 1. Vir ewe helder lig gebruik regte projekte een resistor vir elke segment."],
+    ['Skryf die program', "Maak <b>Blokke</b> oop en sleep die blokke binne <b>vir altyd</b> na die asblik. Skep onder <b>Veranderlikes</b> die veranderlike <code>getal</code>. Voeg uit <b>Beheer</b> die telblok by en laat dit <b>af</b> tel met 1 vir <code>getal</code> van 9 tot 0. Sit binne-in <b>wys syfer</b> met <code>getal</code> in die gaping, penne 2 – 8, en dan <b>wag</b> 1 sek."],
+    ['Probeer dit', "Druk <b>Begin</b> en kyk hoe dit tel. Klik op <b>Teks</b> om die lys <code>DIGITS</code> te sien: een getal vir elke syfer, en sy bisse sê watter segmente aan is. Ekstra: verander die program sodat dit op tel, of sodat 'n knop dit begin."],
+  ]},
+  thirstyPlantBlocks:{ title:'Dors plant-alarm (blokke)', desc:"'n Grondsensor meet die water in 'n pot. 'n Rooi lig sê dat die plant dors is.", steps:[
+    ['Verbind die sensor', "Plaas 'n <b>Mikrobeheerder</b> en 'n <b>Grondvog</b>-sensor. Verbind: <b>VCC</b> → <b>5V</b>; <b>GND</b> → <b>GND</b>; <b>SIG</b> → <b>A0</b>. Water met opgeloste soute gelei elektrisiteit, so nat grond laat meer stroom tussen die twee penne deur en die sein is hoër."],
+    ['Verbind die ligte', "Plaas 'n rooi en 'n groen <b>LED</b> en twee <b>Resistors</b> van <b>470 Ω</b>. Verbind <b>D12</b> → resistor → rooi LED <b>+</b>, en <b>D8</b> → resistor → groen LED <b>+</b>. Verbind albei LED's se <b>−</b>-bene met <b>GND</b>."],
+    ['Lees die sensor', "Maak <b>Blokke</b> oop en sleep die blokke binne <b>vir altyd</b> na die asblik. Skep onder <b>Veranderlikes</b> die veranderlike <code>vog</code>. Stel in “vir altyd” <code>vog</code> op <b>lees grondsensor op pen A0</b> (Toevoer). Die antwoord is 0 vir droë grond en 100 vir baie nat grond."],
+    ['Besluit', "Voeg <b>as … dan … anders</b> by met <code>vog</code> &lt; 30. As dit waar is, stel pen 12 op HIGH en pen 8 op LOW. Anders, stel pen 12 op LOW en pen 8 op HIGH. Eindig met 'n <b>wag</b> van 'n halwe sekonde: 500 millisekondes."],
+    ['Probeer dit', "Druk <b>Begin</b>. Klik op die sensor en skuif sy <b>Water in die grond</b>-skuifbalk. Onder 30% gaan die rooi lig aan. 'n Regte sensor lees anders in elke soort grond: skryf eers sy lesing in droë en in nat grond neer, en kies jou grens tussen hulle. Ekstra: skakel 'n waterpomp met 'n motordrywer aan."],
+  ]},
 };
 // other words a learner might type for a part
 const WORDS = { battery:'sel krag', batteryAA:'sel battery', batteryAAA:'sel battery', battery9v:'battery', battery2032:'knoopsel battery', batteryLiPo:'herlaaibaar battery', switch:'aan af', button:'druk knoppie', ldr:'ligsensor', thermistor:'hitte temperatuur sensor', tempsensor:'hitte termometer',
-  potentiometer:'draaiknop verstelbaar', ultrasonic:'ultrasonies sensor', led:'lig lamp gloeilamp', rgbled:'kleur lig', buzzer:'zoemer klank alarm', lcd:'vertoon teks skerm', dcmotor:'waaier gelykstroom', servo:'arm hoek', mcu:'rekenaar kode bord arduino uno', resistor:'weerstand', capacitor:'kondensator lading',
+  potentiometer:'draaiknop verstelbaar', ultrasonic:'ultrasonies sensor', led:'lig lamp gloeilamp', rgbled:'kleur lig', buzzer:'zoemer klank alarm', lcd:'vertoon teks skerm', soilsensor:'grond water plant tuin vog', sevenseg:'syfer getal vertoon', hbridge:'h-brug skyfie rigting spoed', dcmotor:'waaier gelykstroom', servo:'arm hoek', mcu:'rekenaar kode bord arduino uno', resistor:'weerstand', capacitor:'kondensator lading',
   transistor:'versterker skakelaar', voltmeter:'spanning meet', ammeter:'stroom meet', breadboard:'broodbord bord' };
 
 window.CircuitLang = { af, t, dom, missing, menus:af ? MENUS : null, words:k => af ? WORDS[k]||'' : '',
