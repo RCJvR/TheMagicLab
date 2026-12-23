@@ -11,6 +11,7 @@
 <script src="/assets/sim-fit.js"></script>
 <script src="/assets/explore/fig-scroll.js"></script>
 <script src="/assets/explore/circulation.js"></script>
+<script src="/assets/explore/heart3d.js"></script>
 <script id="ml-sim-pause">
 (function(){
   var raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window);
@@ -262,6 +263,7 @@
         <span><span class="legend-dot" style="background:#60a5fa"></span>Deoxygenated blood</span>
       </div>
     </div>
+    <div id="heart3d"></div>
   </div>
 </div>
 
@@ -323,6 +325,7 @@ document.getElementById('bpmSlider').addEventListener('input', e => {
   document.getElementById('bpmVal').textContent = bpm + BPM_UNIT;
 });
 if (window.MLCirc) MLCirc.mount(document.getElementById('heartFigure'), { bpm: () => bpm });
+if (window.MLHeart3D) MLHeart3D.mount(document.getElementById('heart3d'));
 
 /* PRACTICE */
 const QUESTIONS=[
