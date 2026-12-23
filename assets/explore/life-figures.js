@@ -143,7 +143,7 @@
       B.shape('M46,336 C100,286 280,286 336,336 C280,386 100,386 46,336Z', '#b8433f'); for (let i = -3; i <= 3; i++) B.line('M66,336 C130,' + (336 + i * 15) + ' 250,' + (336 + i * 15) + ' 316,336', dark('#b8433f', 0.3), 1.2);
       [[-22, 6], [0, 10], [22, 4]].forEach(([u, v]) => { B.line('M214,288 L' + (214 + u) + ',' + (302 + v), NERVE, 3.6); B.ball(214 + u, 304 + v, 5, NERVE); });
       B.line('M176,112 l12,-14 l-3,11 l13,-3 l-13,15 l3,-11Z', '#ffd75e', 1.4, { fill: '#ffd75e' }); B.arrow(204, 108, 252, 108, '#ffd75e', 2.6); B.text(262, 92, L('electrical impulse', 'elektriese impuls'), { fill: '#ffdf85', 'font-size': 13 });
-      B.text(82, 226, 'neuron'); B.text(190, 404, L('muscle', 'spier'));
+      B.text(82, 246, 'neuron'); B.text(190, 404, L('muscle', 'spier'));
       // gland, blood, target cells
       const GL = '#d98a9e', HO = '#f0a53a', dot = (x, a) => B.ball(x, a, 4.6, HO);
       B.shape('M414,118 C404,92 440,76 462,88 C482,78 508,92 502,118 C510,142 484,160 462,150 C438,160 408,146 414,118Z', GL); [[436, 108], [462, 112], [484, 122], [446, 132], [470, 136]].forEach(([a, b]) => cell(B, a, b, 11, pale(GL, 0.25)));

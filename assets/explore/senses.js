@@ -13,15 +13,6 @@
     const s = P(a0), e = P(a1);
     return 'M' + s.map(v => v.toFixed(1)) + ' A' + r + ',' + r + ' 0 1,0 ' + e.map(v => v.toFixed(1));
   };
-  function spiral(cx, cy, r0, r1, turns, a0) {
-    let d = '';
-    for (let i = 0; i <= 120; i++) {
-      const t = i / 120, a = a0 + t * turns * Math.PI * 2, r = r0 + (r1 - r0) * t;
-      d += (i ? ' L' : 'M') + (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1);
-    }
-    return d;
-  }
-
   // part: [id, colour, kind ('fill'|'stroke:w'), path, label en, label af, anchor x, anchor y, label x, label y, text-anchor]
   const EYE = [
     ['vitreous', '#93c5fd', 'fill:.12', 'M221,92 A90,90 0 1,1 221,208 C238,180 238,120 221,92Z', 'vitreous humour', 'glasvogtigheid', 300, 140, 480, 125, 'start'],
@@ -40,23 +31,67 @@
     ['blindspot', '#f8fafc', 'fill:.9', 'M383,176 L389,176 L389,190 L383,190Z', 'blind spot', 'blindekol', 386, 183, 480, 180, 'start'],
   ];
   const EAR = [
-    ['flesh', '#d08f7c', 'fill:.42', 'M84,100 L214,98 L208,127 L90,134Z M90,168 L232,174 L232,202 L82,198Z'],
-    ['bone', '#cdb88f', 'fill:.24', 'M206,40 L470,40 L470,270 L300,270 C270,240 250,214 232,196 L206,190Z'],
-    ['pinna', '#f9a8d4', 'fill:.5', 'M88,132 C98,104 98,60 72,44 C44,28 18,52 16,94 C15,130 30,158 36,190 C40,222 52,246 69,241 C85,236 82,214 81,198 C81,186 91,178 92,168Z', 'pinna', 'oorskulp', 40, 90, 50, 18, 'middle', 'M82,70 C62,48 34,64 32,102 C32,130 45,150 49,176 M70,86 C54,88 46,110 56,130 C62,146 58,168 62,188 M88,134 C70,124 62,138 66,156 C70,176 82,178 90,168'],
-    ['canal', '#fda4af', 'stroke:2', 'M88,134 C130,126 180,128 222,126 M90,168 C136,172 186,170 230,174', 'auditory canal', 'gehoorgang', 150, 150, 150, 18, 'middle'],
-    ['eardrum', '#c4b5fd', 'stroke:4', 'M220,124 C226,140 230,160 232,176', 'eardrum (tympanic membrane)', 'trommelvlies (timpaniese membraan)', 228, 160, 120, 292, 'middle'],
-    ['middle', '#0b1220', 'fill:1', 'M232,112 L300,108 C306,130 306,170 300,192 L234,190Z'],
-    ['ossicles', '#fbbf24', 'stroke:4', 'M226,130 L246,120 C252,116 258,118 258,124 M258,124 C266,118 274,122 274,132 L270,142 M270,142 L292,140 M270,150 L292,152 M292,138 L292,154 M270,142 L270,150',
-      'ossicles (hammer, anvil, stirrup)', 'gehoorbeentjies (hamer, aambeeld, stiebeuel)', 262, 124, 262, 34, 'middle'],
-    ['oval', '#fb923c', 'fill:.95', 'M298,139 C302,139 303,153 298,153 C295,153 295,139 298,139Z', 'oval window', 'ovaal venster', 299, 146, 490, 135, 'start'],
-    ['round', '#fb923c', 'fill:.95', 'M300,170 C304,170 305,182 300,182 C297,182 297,170 300,170Z', 'round window', 'ronde venster', 301, 176, 490, 250, 'start'],
-    ['eustachian', '#94a3b8', 'stroke:8', 'M262,190 C258,220 246,250 228,276', 'Eustachian tube', 'Eustachiusbuis', 240, 258, 250, 292, 'start'],
-    ['semicircular', '#4ade80', 'stroke:5', 'M318,120 C300,90 310,56 336,56 C362,56 364,92 340,120 M332,118 C340,80 376,70 392,92 C404,110 380,130 344,128 M340,138 C362,124 390,134 386,150 C382,166 356,160 342,150',
-      'semicircular canals', 'halfsirkelvormige kanale', 360, 60, 380, 18, 'middle'],
-    ['vestibule', '#86efac', 'fill:.7', 'M300,128 C310,116 334,116 342,128 C350,142 344,160 330,164 C316,168 302,160 300,128Z', 'vestibule (utriculus, sacculus)', 'voorhof (utrikulus, sakkulus)', 326, 140, 490, 110, 'start'],
-    ['cochlea', '#f472b6', 'stroke:7', spiral(372, 204, 34, 5, 2.5, Math.PI * 1.1), 'cochlea', 'koglea', 404, 210, 490, 220, 'start'],
-    ['auditorynerve', '#fde047', 'stroke:5', 'M372,204 C400,196 430,176 470,172 M342,140 C380,152 420,162 470,166', 'auditory nerve', 'gehoorsenuwee', 450, 170, 490, 170, 'start'],
+    ['flesh', '#d9a08a', 'draw'], ['bone', '#a8987a', 'draw'],
+    ['pinna', '#e2a78f', 'draw', '', 'pinna', 'oorskulp', 34, 84, 50, 14, 'middle'],
+    ['canal', '#e2a78f', 'draw', '', 'auditory canal', 'gehoorgang', 150, 150, 150, 14, 'middle'],
+    ['middle', '#1a1018', 'draw'],
+    ['eustachian', '#cf8d92', 'draw', '', 'Eustachian tube', 'Eustachiusbuis', 300, 256, 336, 288, 'start'],
+    ['eardrum', '#d9d0f2', 'draw', '', 'eardrum (tympanic membrane)', 'trommelvlies (timpaniese membraan)', 242, 171, 130, 288, 'middle'],
+    ['ossicles', '#f1cf83', 'draw', '', 'ossicles (hammer, anvil, stirrup)', 'gehoorbeentjies (hamer, aambeeld, stiebeuel)', 263, 111, 262, 32, 'middle'],
+    ['auditorynerve', '#f7d84a', 'draw', '', 'auditory nerve', 'gehoorsenuwee', 452, 181, 490, 170, 'start'],
+    ['oval', '#fb923c', 'draw', '', 'oval window', 'ovaal venster', 302, 146, 490, 135, 'start'],
+    ['semicircular', '#5cc48d', 'draw', '', 'semicircular canals', 'halfsirkelvormige kanale', 378, 69, 392, 14, 'middle'],
+    ['cochlea', '#e88aa9', 'draw', '', 'cochlea', 'koglea', 410, 206, 490, 215, 'start'],
+    ['vestibule', '#93d6ae', 'draw', '', 'vestibule (utriculus, sacculus)', 'voorhof (utrikulus, sakkulus)', 332, 136, 490, 100, 'start'],
+    ['round', '#fb923c', 'draw', '', 'round window', 'ronde venster', 308, 178, 490, 250, 'start'],
   ];
+
+  const dark = (c, t) => MLShade.mix(c, '#000000', t), pale = (c, t) => MLShade.mix(c, '#ffffff', t);
+  const line = (d, col, w, p, a) => el('path', Object.assign({ d: d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a || {}), p);
+  const DRAW = {
+    flesh(g, S, c) { el('path', { d: 'M88,82 C112,66 150,58 186,56 L186,232 C150,232 108,222 78,212Z', fill: '#6b4346', stroke: c, 'stroke-width': 3, 'stroke-linejoin': 'round' }, g); line('M108,92 C130,82 156,76 178,74 M104,206 C130,214 156,218 178,218', '#c79a55', 4, g, { 'stroke-opacity': 0.5 }); },
+    bone(g, S, c) {
+      el('path', { d: 'M170,58 C200,46 262,44 330,44 L476,50 L476,262 C430,272 350,270 300,262 C262,256 230,238 206,222 L170,218Z', fill: '#54493a', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+      for (let i = 0; i < 90; i++) { const x = 178 + (i * 0.6180 % 1) * 290, y = 54 + (i * 0.7549 % 1) * 200; if (y > 216 && x < 262) continue; el('ellipse', { cx: x.toFixed(1), cy: y.toFixed(1), rx: 2 + i % 4, ry: 1.4 + i % 3, fill: '#3b3328', transform: 'rotate(' + i * 31 + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' }, g); }
+    },
+    pinna(g, S, c) {
+      S.shape('M94,128 C106,96 102,48 70,34 C38,22 10,50 10,96 C10,132 24,156 30,190 C34,222 48,252 70,247 C88,242 88,218 86,204 C85,190 94,182 98,168Z', c, g);
+      el('path', { d: 'M84,118 C92,92 88,62 68,52 C46,44 28,66 28,98 C28,128 40,150 46,180 C48,196 56,206 64,204 C74,202 74,190 78,180 C64,176 58,160 62,146 C66,132 76,126 84,118Z', fill: dark(c, 0.26) }, g);   // hollow inside the rim
+      S.shape('M78,102 C80,82 74,70 64,70 C50,72 44,92 48,112 C52,134 60,146 60,164 C60,176 64,184 68,186 C60,164 58,140 70,126 C76,120 78,112 78,102Z', pale(c, 0.05), g, { 'stroke-width': 0.8 });   // inner fold
+      el('path', { d: 'M96,130 C80,128 68,138 68,152 C68,168 82,174 97,169Z', fill: dark(c, 0.55) }, g);   // hollow leading into the canal
+      S.shape('M92,160 C84,160 80,168 84,174 C89,178 97,174 98,168Z', c, g, { 'stroke-width': 0.8 });
+      line('M66,212 C62,222 64,232 70,236 M20,84 C22,60 38,42 60,42', pale(c, 0.45), 2.2, g, { 'stroke-opacity': 0.6 });
+    },
+    canal(g, S, c) {
+      el('path', { d: 'M94,130 C130,122 178,132 224,122 L238,182 C188,172 136,178 94,169Z', fill: '#1c1013', stroke: c, 'stroke-width': 4, 'stroke-linejoin': 'round' }, g);
+      line('M108,130 l4,6 M118,129 l4,6 M129,128 l4,6 M141,129 l4,5 M110,170 l5,-6 M121,172 l5,-6 M133,173 l5,-6 M146,173 l4,-5', '#5e3a22', 1.2, g);   // hairs
+      [[126, 170], [139, 171], [152, 172], [136, 131]].forEach(([x, y]) => el('ellipse', { cx: x, cy: y, rx: 3.4, ry: 1.6, fill: '#d99a35' }, g));   // wax
+    },
+    middle(g, S, c) { el('path', { d: 'M224,120 C234,96 272,88 298,102 C308,122 309,178 304,198 C296,210 276,212 262,206 L238,184 C244,162 240,140 224,120Z', fill: c, stroke: '#cf8d92', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, g); },
+    eustachian(g, S, c) { const p = [[284, 201, 17], [292, 226, 12], [304, 256, 11], [322, 290, 14]]; S.shape(MLShade.taper(p), c, g); el('path', { d: MLShade.taper([[283, 197, 17], [292, 226, 12], [304, 256, 11], [322, 290, 14]], 0.5), fill: '#1a1018' }, g); },
+    eardrum(g, S, c) { S.tube('M223,121 C240,136 246,158 238,183', 5, c, g); },
+    ossicles(g, S, c) {
+      S.shape(MLShade.taper([[241, 160, 3.6], [243, 144, 4.6], [246, 128, 6], [249, 113, 13], [250, 108, 12]]), c, g);                      // hammer
+      S.shape(MLShade.taper([[284, 103, 3], [274, 105, 5], [264, 108, 8]]), dark(c, 0.14), g);
+      S.shape(MLShade.taper([[262, 108, 11], [266, 116, 11], [271, 128, 6], [276, 139, 4.4], [278, 146, 3.8]]), dark(c, 0.14), g);   // anvil
+      const st = pale(c, 0.35); line('M281,146 C286,136 293,137 299,139 M281,146 C286,156 293,155 299,153', dark(st, 0.5), 4.4, g); line('M281,146 C286,136 293,137 299,139 M281,146 C286,156 293,155 299,153', st, 2.8, g); el('circle', { cx: 280, cy: 146, r: 3.4, fill: S.fill(st), stroke: dark(st, 0.5), 'stroke-width': 0.9 }, g);   // stirrup
+    },
+    auditorynerve(g, S, c) { const a = 'M344,146 C384,166 424,166 476,168', b = 'M386,204 C414,198 436,182 476,177'; S.tube(b, 10, c, g); S.tube(a, 8, c, g); line('M430,167 C448,168 462,168 476,170 M424,190 C444,182 460,179 476,179', dark(c, 0.35), 0.9, g); },
+    oval(g, S, c) { el('ellipse', { cx: 302, cy: 146, rx: 2.8, ry: 9.5, fill: c, stroke: dark(c, 0.5), 'stroke-width': 0.9 }, g); },
+    round(g, S, c) { el('ellipse', { cx: 307, cy: 178, rx: 2.8, ry: 6.5, fill: c, stroke: dark(c, 0.5), 'stroke-width': 0.9 }, g); },
+    semicircular(g, S, c) {
+      S.tube('M346,122 C350,86 372,62 394,74 C418,90 398,126 350,134', 8, dark(c, 0.12), g); S.tube('M348,142 C370,120 408,124 410,143 C410,162 374,164 346,152', 8, c, g); S.tube('M318,126 C298,94 302,58 330,57 C360,56 362,92 344,122', 8, pale(c, 0.08), g);
+      [[317, 122], [356, 131], [354, 154]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 7, fill: S.fill(c), stroke: dark(c, 0.5), 'stroke-width': 1 }, g));
+    },
+    cochlea(g, S, c) {   // one coiled, narrowing tube, drawn from the wide end to the tip
+      const p = [[326, 154, 15], [321, 176, 15], [325, 194, 15]]; for (let i = 0; i <= 33; i++) { const t = i / 33, a = Math.PI * 0.98 - t * 2.7 * Math.PI * 2, q = 45 - 41 * Math.pow(t, 0.86); p.push([376 + q * Math.cos(a), 204 + q * Math.sin(a), 15.5 - 9.5 * t]); }
+      el('circle', { cx: 377, cy: 204, r: 40, fill: dark(c, 0.6) }, g);
+      const q = MLShade.along(p, 8), n = 14, path = (a, b) => { let d = ''; for (let i = Math.max(0, a); i <= Math.min(q.length - 1, b); i++) d += (d ? 'L' : 'M') + q[i][0].toFixed(1) + ',' + q[i][1].toFixed(1); return d; };
+      const cap = { 'stroke-linecap': 'round' }; for (let i = 0; i < q.length - 1; i += n) { const w = q[Math.min(q.length - 1, i + n / 2)][2]; line(path(i, i + n), dark(c, 0.55), (w + 1.8).toFixed(1), g, cap); line(path(i - n, i + n), c, (w - 0.8).toFixed(1), g, cap); }
+      let d = ''; q.forEach((v, i) => { d += (i ? 'L' : 'M') + (v[0] - v[2] * 0.14).toFixed(1) + ',' + (v[1] - v[2] * 0.16).toFixed(1); }); line(d, pale(c, 0.5), 2.2, g, { 'stroke-opacity': 0.75 });
+    },
+    vestibule(g, S, c) { S.shape('M305,134 C311,115 338,111 349,127 C358,142 351,159 336,165 C320,170 305,160 305,134Z', c, g); },
+  };
 
   function mount(host, opts) {
     opts = opts || {};
@@ -74,12 +109,12 @@
     parts.forEach(p => {
       const [id, col, kind, d] = p, g = el('g', {}, svg);
       const [k, v] = kind.split(':');
-      if (k === 'fill' && v >= 0.5 && id !== 'middle') S.shape(d, col, g);
+      if (k === 'draw') DRAW[id](g, S, col);
+      else if (k === 'fill' && v >= 0.5) S.shape(d, col, g);
       else if (k === 'fill') el('path', { d: d, fill: col, 'fill-opacity': v, stroke: v < 0.3 ? 'none' : col, 'stroke-width': 1 }, g);
       else if (v >= 4) S.tube(d, +v + 1, col, g);
       else el('path', { d: d, fill: 'none', stroke: col, 'stroke-width': v, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
       if (p[4] && opts.onPick) { g.style.cursor = 'pointer'; g.addEventListener('click', () => opts.onPick(id)); }
-      if (p[11]) el('path', { d: p[11], fill: 'none', stroke: 'rgba(90,20,50,.6)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
       els[id] = { g: g, p: p };
     });
     const labels = el('g', {}, svg);
@@ -100,7 +135,7 @@
         const ex = anchor === 'end' ? lx + 2 : anchor === 'start' ? lx - 2 : lx;
         el('path', { d: 'M' + ax + ',' + ay + ' L' + ex + ',' + ey, stroke: sel ? '#ffffff' : 'rgba(226,232,240,.45)', 'stroke-width': sel ? 1.2 : 0.7, fill: 'none' }, labels);
         el('circle', { cx: ax, cy: ay, r: sel ? 2.4 : 1.5, fill: '#fff' }, labels);
-        const t = el('text', { x: lx, y: ly + 4, 'font-size': 11, 'font-weight': sel ? 700 : 500, fill: sel ? '#ffffff' : 'rgba(226,232,240,.7)', 'text-anchor': anchor }, labels);
+        const t = el('text', { x: lx, y: ly + 4, 'font-size': 11, 'font-weight': sel ? 700 : 500, fill: sel ? '#ffffff' : id ? 'rgba(226,232,240,.7)' : '#e8edf6', 'text-anchor': anchor }, labels);
         t.textContent = L(en, af);
         if (sel && slide) slide.show(ax, lx);
       }

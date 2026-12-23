@@ -52,4 +52,16 @@
     };
   };
   window.MLShade.mix = mix;
+  // smooth points through [[x, y, width], …], and the outline of a tube whose width changes along them
+  window.MLShade.along = function (p, per) {
+    const out = [], n = p.length, at = (i) => p[Math.max(0, Math.min(n - 1, i))]; per = per || 10;
+    for (let i = 0; i < n - 1; i++) for (let k = 0; k < per; k++) { const t = k / per, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2); out.push([0, 1, 2].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t))); }
+    out.push(p[n - 1].slice()); return out;
+  };
+  window.MLShade.taper = function (p, scale) {
+    const q = window.MLShade.along(p), A = [], B = [], k = (scale || 1) / 2;
+    q.forEach((v, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * v[2] * k, ny = (b[0] - a[0]) / l * v[2] * k; A.push((v[0] + nx).toFixed(1) + ',' + (v[1] + ny).toFixed(1)); B.unshift((v[0] - nx).toFixed(1) + ',' + (v[1] - ny).toFixed(1)); });
+    const r0 = q[0][2] * k, r1 = q[q.length - 1][2] * k;
+    return 'M' + A.join(' L') + ' A' + r1.toFixed(1) + ',' + r1.toFixed(1) + ' 0 0,0 ' + B.join(' L') + ' A' + r0.toFixed(1) + ',' + r0.toFixed(1) + ' 0 0,0 ' + A[0] + 'Z';
+  };
 })();
