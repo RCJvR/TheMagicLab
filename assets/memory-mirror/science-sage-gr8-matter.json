@@ -1,0 +1,477 @@
+{
+ "id": "science-sage-gr8-matter",
+ "decks": [
+  {
+   "lesson": "atoms",
+   "title": {
+    "en": "Atoms and atomic models",
+    "af": "Atome en atoommodelle"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "atoms-01",
+     "q": "What is an atom?",
+     "a": "The smallest particle of an element that still is that element.",
+     "qAf": "Wat is ’n atoom?",
+     "aAf": "Die kleinste deeltjie van ’n element wat steeds daardie element is."
+    },
+    {
+     "id": "atoms-02",
+     "q": "Name the three sub-atomic particles and their charges.",
+     "a": "Proton: positive. Neutron: no charge. Electron: negative.",
+     "qAf": "Noem die drie subatomiese deeltjies en hulle ladings.",
+     "aAf": "Proton: positief. Neutron: geen lading. Elektron: negatief."
+    },
+    {
+     "id": "atoms-03",
+     "q": "Where are the protons, neutrons and electrons?",
+     "a": "Protons and neutrons are in the nucleus. Electrons move around the nucleus.",
+     "qAf": "Waar is die protone, neutrone en elektrone?",
+     "aAf": "Protone en neutrone is in die kern. Elektrone beweeg om die kern."
+    },
+    {
+     "id": "atoms-04",
+     "q": "Why is an atom neutral?",
+     "a": "It has the same number of protons and electrons, so the charges cancel out.",
+     "qAf": "Hoekom is ’n atoom neutraal?",
+     "aAf": "Dit het ewe veel protone en elektrone, dus kanselleer die ladings mekaar."
+    },
+    {
+     "id": "atoms-05",
+     "q": "What makes up most of the space in an atom?",
+     "a": "Empty space. The nucleus is tiny compared with the whole atom.",
+     "qAf": "Waaruit bestaan die meeste van die ruimte in ’n atoom?",
+     "aAf": "Leë ruimte. Die kern is piepklein in vergelyking met die hele atoom."
+    },
+    {
+     "id": "atoms-06",
+     "q": "How many electrons fit into the first and second shells?",
+     "a": "First shell: 2. Second shell: 8.",
+     "qAf": "Hoeveel elektrone pas in die eerste en tweede doppe?",
+     "aAf": "Eerste dop: 2. Tweede dop: 8."
+    },
+    {
+     "id": "atoms-07",
+     "q": "Sodium has 11 electrons. How are they arranged?",
+     "a": "2,8,1",
+     "qAf": "Natrium het 11 elektrone. Hoe is hulle gerangskik?",
+     "aAf": "2,8,1"
+    },
+    {
+     "id": "atoms-08",
+     "q": "What did Thomson discover, and what was his model called?",
+     "a": "The electron. His “plum pudding” model showed electrons inside a ball of positive charge.",
+     "qAf": "Wat het Thomson ontdek, en wat is sy model genoem?",
+     "aAf": "Die elektron. Sy “rosyntjiepoeding”-model het elektrone binne ’n bal van positiewe lading gewys."
+    },
+    {
+     "id": "atoms-09",
+     "q": "What did Rutherford’s gold foil experiment show?",
+     "a": "An atom has a tiny, positive nucleus and is mostly empty space.",
+     "qAf": "Wat het Rutherford se goudfoelie-eksperiment gewys?",
+     "aAf": "’n Atoom het ’n klein, positiewe kern en is meestal leë ruimte."
+    },
+    {
+     "id": "atoms-10",
+     "q": "What did Bohr add to the model of the atom?",
+     "a": "Electrons move in fixed energy levels, or shells, around the nucleus.",
+     "qAf": "Wat het Bohr by die model van die atoom gevoeg?",
+     "aAf": "Elektrone beweeg in vaste energievlakke, of doppe, om die kern."
+    }
+   ]
+  },
+  {
+   "lesson": "compounds-mixtures",
+   "title": {
+    "en": "Compounds and mixtures",
+    "af": "Verbindings en mengsels"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "compounds-mixtures-01",
+     "q": "What is an element?",
+     "a": "A pure substance made of only one kind of atom.",
+     "qAf": "Wat is ’n element?",
+     "aAf": "’n Suiwer stof wat net uit een soort atoom bestaan."
+    },
+    {
+     "id": "compounds-mixtures-02",
+     "q": "What is a compound?",
+     "a": "A pure substance of two or more elements that are chemically bonded in a fixed ratio.",
+     "qAf": "Wat is ’n verbinding?",
+     "aAf": "’n Suiwer stof van twee of meer elemente wat chemies in ’n vaste verhouding gebind is."
+    },
+    {
+     "id": "compounds-mixtures-03",
+     "q": "What is a mixture?",
+     "a": "Two or more substances that are together but not chemically bonded. The amounts can vary.",
+     "qAf": "Wat is ’n mengsel?",
+     "aAf": "Twee of meer stowwe wat saam is, maar nie chemies gebind is nie. Die hoeveelhede kan verskil."
+    },
+    {
+     "id": "compounds-mixtures-04",
+     "q": "What does the formula H₂O tell you?",
+     "a": "Each water molecule has two hydrogen atoms and one oxygen atom.",
+     "qAf": "Wat sê die formule H₂O vir jou?",
+     "aAf": "Elke watermolekuul het twee waterstofatome en een suurstofatoom."
+    },
+    {
+     "id": "compounds-mixtures-05",
+     "q": "Sort these: air, iron, carbon dioxide.",
+     "a": "Air: mixture. Iron: element. Carbon dioxide: compound.",
+     "qAf": "Klassifiseer hierdie: lug, yster, koolstofdioksied.",
+     "aAf": "Lug: mengsel. Yster: element. Koolstofdioksied: verbinding."
+    },
+    {
+     "id": "compounds-mixtures-06",
+     "q": "What is the difference between a homogeneous and a heterogeneous mixture?",
+     "a": "Homogeneous: looks the same throughout, such as salt water. Heterogeneous: you can see the different parts, such as sand in water.",
+     "qAf": "Wat is die verskil tussen ’n homogene en ’n heterogene mengsel?",
+     "aAf": "Homogeen: lyk oral dieselfde, soos soutwater. Heterogeen: jy kan die verskillende dele sien, soos sand in water."
+    },
+    {
+     "id": "compounds-mixtures-07",
+     "q": "How can you separate a mixture, and how can you separate a compound?",
+     "a": "A mixture: by physical methods such as filtering or evaporating. A compound: only by a chemical reaction.",
+     "qAf": "Hoe kan jy ’n mengsel skei, en hoe kan jy ’n verbinding skei?",
+     "aAf": "’n Mengsel: met fisiese metodes soos filtreer of verdamp. ’n Verbinding: net met ’n chemiese reaksie."
+    },
+    {
+     "id": "compounds-mixtures-08",
+     "q": "Hydrogen burns and oxygen helps things burn. What does this show about water?",
+     "a": "A compound has different properties from the elements it is made of. Water puts out many fires.",
+     "qAf": "Waterstof brand en suurstof help dinge brand. Wat wys dit oor water?",
+     "aAf": "’n Verbinding het ander eienskappe as die elemente waaruit dit bestaan. Water blus baie vure."
+    },
+    {
+     "id": "compounds-mixtures-09",
+     "q": "How many atoms are there in one molecule of CH₄?",
+     "a": "Five: one carbon and four hydrogen atoms.",
+     "qAf": "Hoeveel atome is daar in een molekuul CH₄?",
+     "aAf": "Vyf: een koolstofatoom en vier waterstofatome."
+    }
+   ]
+  },
+  {
+   "lesson": "particle-model",
+   "title": {
+    "en": "The particle model of matter",
+    "af": "Die deeltjiemodel van materie"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "particle-model-01",
+     "q": "What does the particle model of matter say?",
+     "a": "All matter is made of tiny particles that move all the time, with empty spaces and forces between them.",
+     "qAf": "Wat sê die deeltjiemodel van materie?",
+     "aAf": "Alle materie bestaan uit klein deeltjies wat heeltyd beweeg, met leë ruimtes en kragte tussen hulle."
+    },
+    {
+     "id": "particle-model-02",
+     "q": "How are the particles arranged in a solid, a liquid and a gas?",
+     "a": "Solid: close together in fixed positions. Liquid: close together, but they slide past each other. Gas: far apart, and they move freely.",
+     "qAf": "Hoe is die deeltjies in ’n vaste stof, ’n vloeistof en ’n gas gerangskik?",
+     "aAf": "Vaste stof: naby mekaar in vaste posisies. Vloeistof: naby mekaar, maar hulle gly verby mekaar. Gas: ver uitmekaar, en hulle beweeg vry."
+    },
+    {
+     "id": "particle-model-03",
+     "q": "What happens to particles when you heat a substance?",
+     "a": "They gain energy and move faster.",
+     "qAf": "Wat gebeur met deeltjies as jy ’n stof verhit?",
+     "aAf": "Hulle kry energie en beweeg vinniger."
+    },
+    {
+     "id": "particle-model-04",
+     "q": "Name the changes of state: solid to liquid, liquid to gas, gas to liquid, liquid to solid.",
+     "a": "Melting, evaporation (or boiling), condensation, freezing.",
+     "qAf": "Noem die toestandsveranderinge: vaste stof na vloeistof, vloeistof na gas, gas na vloeistof, vloeistof na vaste stof.",
+     "aAf": "Smelting, verdamping (of kook), kondensasie, bevriesing."
+    },
+    {
+     "id": "particle-model-05",
+     "q": "What is diffusion?",
+     "a": "The movement of particles from a high concentration to a low concentration, until they are spread evenly.",
+     "qAf": "Wat is diffusie?",
+     "aAf": "Die beweging van deeltjies van ’n hoë konsentrasie na ’n lae konsentrasie, totdat hulle eweredig versprei is."
+    },
+    {
+     "id": "particle-model-06",
+     "q": "Why is diffusion faster in a gas than in a liquid?",
+     "a": "Gas particles move faster and have more space between them.",
+     "qAf": "Hoekom is diffusie vinniger in ’n gas as in ’n vloeistof?",
+     "aAf": "Gasdeeltjies beweeg vinniger en het meer ruimte tussen hulle."
+    },
+    {
+     "id": "particle-model-07",
+     "q": "How do you calculate density?",
+     "a": "density = mass ÷ volume",
+     "qAf": "Hoe bereken jy digtheid?",
+     "aAf": "digtheid = massa ÷ volume"
+    },
+    {
+     "id": "particle-model-08",
+     "q": "A block has a mass of 200 g and a volume of 25 cm³. What is its density?",
+     "a": "200 ÷ 25 = 8 g/cm³",
+     "qAf": "’n Blok het ’n massa van 200 g en ’n volume van 25 cm³. Wat is sy digtheid?",
+     "aAf": "200 ÷ 25 = 8 g/cm³"
+    },
+    {
+     "id": "particle-model-09",
+     "q": "Why does a metal rod expand when it gets hot?",
+     "a": "Its particles vibrate more and move slightly further apart. The particles themselves do not grow.",
+     "qAf": "Hoekom sit ’n metaalstaaf uit as dit warm word?",
+     "aAf": "Sy deeltjies vibreer meer en beweeg effens verder uitmekaar. Die deeltjies self groei nie."
+    },
+    {
+     "id": "particle-model-10",
+     "q": "What causes the pressure of a gas in a container?",
+     "a": "Gas particles that collide with the walls of the container.",
+     "qAf": "Wat veroorsaak die druk van ’n gas in ’n houer?",
+     "aAf": "Gasdeeltjies wat teen die wande van die houer bots."
+    }
+   ]
+  },
+  {
+   "lesson": "chemical-reactions",
+   "title": {
+    "en": "Chemical reactions",
+    "af": "Chemiese reaksies"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "chemical-reactions-01",
+     "q": "What is a chemical reaction?",
+     "a": "A change in which new substances form, because atoms are rearranged.",
+     "qAf": "Wat is ’n chemiese reaksie?",
+     "aAf": "’n Verandering waarin nuwe stowwe vorm, omdat atome herrangskik word."
+    },
+    {
+     "id": "chemical-reactions-02",
+     "q": "What are reactants and products?",
+     "a": "Reactants are the substances you start with. Products are the new substances that form.",
+     "qAf": "Wat is reaktante en produkte?",
+     "aAf": "Reaktante is die stowwe waarmee jy begin. Produkte is die nuwe stowwe wat vorm."
+    },
+    {
+     "id": "chemical-reactions-03",
+     "q": "What does the arrow in a chemical equation mean?",
+     "a": "“Changes into” or “forms”.",
+     "qAf": "Wat beteken die pyl in ’n chemiese vergelyking?",
+     "aAf": "“Verander in” of “vorm”."
+    },
+    {
+     "id": "chemical-reactions-04",
+     "q": "What happens to the atoms in a reaction?",
+     "a": "None are lost or made. They only bond in a new way.",
+     "qAf": "Wat gebeur met die atome in ’n reaksie?",
+     "aAf": "Geen atome gaan verlore of word gemaak nie. Hulle bind net op ’n nuwe manier."
+    },
+    {
+     "id": "chemical-reactions-05",
+     "q": "Name four signs of a chemical reaction.",
+     "a": "A gas forms, the colour changes, the temperature changes, or a solid forms in a liquid.",
+     "qAf": "Noem vier tekens van ’n chemiese reaksie.",
+     "aAf": "’n Gas vorm, die kleur verander, die temperatuur verander, of ’n vaste stof vorm in ’n vloeistof."
+    },
+    {
+     "id": "chemical-reactions-06",
+     "q": "How do you test for carbon dioxide?",
+     "a": "Bubble the gas through clear limewater. It turns milky.",
+     "qAf": "Hoe toets jy vir koolstofdioksied?",
+     "aAf": "Borrel die gas deur helder kalkwater. Dit word melkerig."
+    },
+    {
+     "id": "chemical-reactions-07",
+     "q": "Is melting ice a chemical reaction? Why?",
+     "a": "No. It is a physical change: the substance is still water and no new substance forms.",
+     "qAf": "Is die smelt van ys ’n chemiese reaksie? Hoekom?",
+     "aAf": "Nee. Dit is ’n fisiese verandering: die stof is steeds water en geen nuwe stof vorm nie."
+    },
+    {
+     "id": "chemical-reactions-08",
+     "q": "Vinegar is poured on eggshell and it fizzes. Which gas forms?",
+     "a": "Carbon dioxide.",
+     "qAf": "Asyn word op eierdop gegooi en dit bruis. Watter gas vorm?",
+     "aAf": "Koolstofdioksied."
+    },
+    {
+     "id": "chemical-reactions-09",
+     "q": "Give two everyday examples of a chemical reaction.",
+     "a": "Burning wood and rusting iron. Baking bread and digesting food are also examples.",
+     "qAf": "Gee twee alledaagse voorbeelde van ’n chemiese reaksie.",
+     "aAf": "Hout wat brand en yster wat roes. Brood bak en kos verteer is ook voorbeelde."
+    }
+   ]
+  },
+  {
+   "lesson": "metals-non-metals",
+   "title": {
+    "en": "Metals and non-metals",
+    "af": "Metale en nie-metale"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "metals-non-metals-01",
+     "q": "Name four properties of most metals.",
+     "a": "Shiny, good conductors of heat and electricity, malleable, and a high melting point.",
+     "qAf": "Noem vier eienskappe van die meeste metale.",
+     "aAf": "Blink, goeie geleiers van hitte en elektrisiteit, pletbaar, en ’n hoë smeltpunt."
+    },
+    {
+     "id": "metals-non-metals-02",
+     "q": "What does “malleable” mean?",
+     "a": "It can be hammered or pressed into sheets without breaking.",
+     "qAf": "Wat beteken “pletbaar”?",
+     "aAf": "Dit kan in plate gehamer of gepers word sonder om te breek."
+    },
+    {
+     "id": "metals-non-metals-03",
+     "q": "What does “ductile” mean?",
+     "a": "It can be drawn into a wire.",
+     "qAf": "Wat beteken “rekbaar”?",
+     "aAf": "Dit kan in ’n draad getrek word."
+    },
+    {
+     "id": "metals-non-metals-04",
+     "q": "Name four properties of most non-metals.",
+     "a": "Dull, poor conductors, brittle when solid, and a lower melting point.",
+     "qAf": "Noem vier eienskappe van die meeste nie-metale.",
+     "aAf": "Dof, swak geleiers, bros as hulle vas is, en ’n laer smeltpunt."
+    },
+    {
+     "id": "metals-non-metals-05",
+     "q": "Which metal is a liquid at room temperature?",
+     "a": "Mercury.",
+     "qAf": "Watter metaal is by kamertemperatuur ’n vloeistof?",
+     "aAf": "Kwik."
+    },
+    {
+     "id": "metals-non-metals-06",
+     "q": "Which non-metal conducts electricity well?",
+     "a": "Carbon, in the form of graphite.",
+     "qAf": "Watter nie-metaal gelei elektrisiteit goed?",
+     "aAf": "Koolstof, in die vorm van grafiet."
+    },
+    {
+     "id": "metals-non-metals-07",
+     "q": "What is a metalloid? Give an example.",
+     "a": "An element with some properties of metals and some of non-metals, such as silicon.",
+     "qAf": "Wat is ’n metalloïed? Gee ’n voorbeeld.",
+     "aAf": "’n Element met sommige eienskappe van metale en sommige van nie-metale, soos silikon."
+    },
+    {
+     "id": "metals-non-metals-08",
+     "q": "Why is copper used for electrical wires?",
+     "a": "It conducts electricity very well and is ductile.",
+     "qAf": "Hoekom word koper vir elektriese drade gebruik?",
+     "aAf": "Dit gelei elektrisiteit baie goed en is rekbaar."
+    },
+    {
+     "id": "metals-non-metals-09",
+     "q": "Why are pot handles made of plastic or wood?",
+     "a": "These materials conduct heat poorly, so the handle does not burn your hand.",
+     "qAf": "Hoekom word potstele van plastiek of hout gemaak?",
+     "aAf": "Hierdie materiale gelei hitte swak, dus brand die steel nie jou hand nie."
+    },
+    {
+     "id": "metals-non-metals-10",
+     "q": "Where are the metals and non-metals on the periodic table?",
+     "a": "Metals: to the left of the zigzag line. Non-metals: to the right (and hydrogen).",
+     "qAf": "Waar is die metale en nie-metale op die periodieke tabel?",
+     "aAf": "Metale: links van die sigsaglyn. Nie-metale: regs (en waterstof)."
+    }
+   ]
+  },
+  {
+   "lesson": "periodic-table",
+   "title": {
+    "en": "The periodic table",
+    "af": "Die periodieke tabel"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "periodic-table-01",
+     "q": "In which order are the elements arranged on the periodic table?",
+     "a": "In order of atomic number.",
+     "qAf": "In watter volgorde is die elemente op die periodieke tabel gerangskik?",
+     "aAf": "In volgorde van atoomgetal."
+    },
+    {
+     "id": "periodic-table-02",
+     "q": "What is the atomic number of an element?",
+     "a": "The number of protons in the nucleus of one atom.",
+     "qAf": "Wat is die atoomgetal van ’n element?",
+     "aAf": "Die getal protone in die kern van een atoom."
+    },
+    {
+     "id": "periodic-table-03",
+     "q": "What are periods and groups?",
+     "a": "Periods are the rows. Groups are the columns.",
+     "qAf": "Wat is periodes en groepe?",
+     "aAf": "Periodes is die rye. Groepe is die kolomme."
+    },
+    {
+     "id": "periodic-table-04",
+     "q": "What do elements in the same group have in common?",
+     "a": "Similar chemical properties, because they have the same number of electrons in the outer shell.",
+     "qAf": "Wat het elemente in dieselfde groep gemeen?",
+     "aAf": "Soortgelyke chemiese eienskappe, omdat hulle ewe veel elektrone in die buitenste dop het."
+    },
+    {
+     "id": "periodic-table-05",
+     "q": "Who arranged the elements in 1869 and left gaps for ones that were not yet known?",
+     "a": "Dmitri Mendeleev.",
+     "qAf": "Wie het die elemente in 1869 gerangskik en gapings gelaat vir dié wat nog nie bekend was nie?",
+     "aAf": "Dmitri Mendelejef."
+    },
+    {
+     "id": "periodic-table-06",
+     "q": "What are the elements of group 1 called, and what are they like?",
+     "a": "Alkali metals. They are soft and very reactive.",
+     "qAf": "Wat word die elemente van groep 1 genoem, en hoe is hulle?",
+     "aAf": "Alkalimetale. Hulle is sag en baie reaktief."
+    },
+    {
+     "id": "periodic-table-07",
+     "q": "What are the elements of group 17 called? Name two.",
+     "a": "Halogens, such as fluorine and chlorine.",
+     "qAf": "Wat word die elemente van groep 17 genoem? Noem twee.",
+     "aAf": "Halogene, soos fluoor en chloor."
+    },
+    {
+     "id": "periodic-table-08",
+     "q": "Why do the noble gases (group 18) hardly react?",
+     "a": "Their outer electron shells are full.",
+     "qAf": "Hoekom reageer die edelgasse (groep 18) amper nie?",
+     "aAf": "Hulle buitenste elektrondoppe is vol."
+    },
+    {
+     "id": "periodic-table-09",
+     "q": "Give the symbols of sodium, potassium, iron and gold.",
+     "a": "Na, K, Fe and Au.",
+     "qAf": "Gee die simbole van natrium, kalium, yster en goud.",
+     "aAf": "Na, K, Fe en Au."
+    },
+    {
+     "id": "periodic-table-10",
+     "q": "Which elements have these symbols: C, N, O, Cl?",
+     "a": "Carbon, nitrogen, oxygen and chlorine.",
+     "qAf": "Watter elemente het hierdie simbole: C, N, O, Cl?",
+     "aAf": "Koolstof, stikstof, suurstof en chloor."
+    }
+   ]
+  }
+ ]
+}

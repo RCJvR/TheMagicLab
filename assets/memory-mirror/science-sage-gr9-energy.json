@@ -1,0 +1,449 @@
+{
+ "id": "science-sage-gr9-energy",
+ "decks": [
+  {
+   "lesson": "forces",
+   "title": {
+    "en": "Forces",
+    "af": "Kragte"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "forces-01",
+     "q": "What is a force, and in which unit is it measured?",
+     "a": "A push or a pull. It is measured in newtons (N).",
+     "qAf": "Wat is ’n krag, en in watter eenheid word dit gemeet?",
+     "aAf": "’n Stoot of ’n trek. Dit word in newton (N) gemeet."
+    },
+    {
+     "id": "forces-02",
+     "q": "What can a force do to an object?",
+     "a": "Change its speed, its direction or its shape.",
+     "qAf": "Wat kan ’n krag aan ’n voorwerp doen?",
+     "aAf": "Sy spoed, sy rigting of sy vorm verander."
+    },
+    {
+     "id": "forces-03",
+     "q": "What is the difference between contact and non-contact forces? Give examples.",
+     "a": "Contact: objects touch, such as friction and tension. Non-contact: they act over a distance, such as gravity and magnetic force.",
+     "qAf": "Wat is die verskil tussen kontak- en nie-kontakkragte? Gee voorbeelde.",
+     "aAf": "Kontak: voorwerpe raak, soos wrywing en spankrag. Nie-kontak: hulle werk oor ’n afstand, soos swaartekrag en magnetiese krag."
+    },
+    {
+     "id": "forces-04",
+     "q": "What is the resultant force?",
+     "a": "The single force that has the same effect as all the forces together.",
+     "qAf": "Wat is die resultante krag?",
+     "aAf": "Die een krag wat dieselfde uitwerking as al die kragte saam het."
+    },
+    {
+     "id": "forces-05",
+     "q": "A box is pushed to the right with 20 N and friction is 8 N to the left. What is the resultant force?",
+     "a": "20 − 8 = 12 N to the right",
+     "qAf": "’n Boks word met 20 N na regs gestoot en wrywing is 8 N na links. Wat is die resultante krag?",
+     "aAf": "20 − 8 = 12 N na regs"
+    },
+    {
+     "id": "forces-06",
+     "q": "What happens to the motion of an object if the forces on it are balanced?",
+     "a": "Nothing changes: it stays at rest, or keeps moving at the same speed in a straight line.",
+     "qAf": "Wat gebeur met ’n voorwerp se beweging as die kragte daarop gebalanseer is?",
+     "aAf": "Niks verander nie: dit bly in rus, of beweeg aan teen dieselfde spoed in ’n reguit lyn."
+    },
+    {
+     "id": "forces-07",
+     "q": "What is the difference between mass and weight?",
+     "a": "Mass: the amount of matter, in kg. Weight: the force of gravity on it, in N.",
+     "qAf": "Wat is die verskil tussen massa en gewig?",
+     "aAf": "Massa: die hoeveelheid materie, in kg. Gewig: die swaartekrag daarop, in N."
+    },
+    {
+     "id": "forces-08",
+     "q": "What is the weight of a 5 kg bag on the Earth? (Use 9,8 N/kg.)",
+     "a": "5 × 9,8 = 49 N",
+     "qAf": "Wat is die gewig van ’n sak van 5 kg op Aarde? (Gebruik 9,8 N/kg.)",
+     "aAf": "5 × 9,8 = 49 N"
+    },
+    {
+     "id": "forces-09",
+     "q": "What do the length and the direction of a force arrow show?",
+     "a": "Length: how big the force is. Direction: the way in which it acts.",
+     "qAf": "Wat wys die lengte en die rigting van ’n kragpyl?",
+     "aAf": "Lengte: hoe groot die krag is. Rigting: die kant toe waarheen dit werk."
+    }
+   ]
+  },
+  {
+   "lesson": "magnetism",
+   "title": {
+    "en": "Magnetism",
+    "af": "Magnetisme"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "magnetism-01",
+     "q": "Which metals does a magnet attract?",
+     "a": "Iron, nickel and cobalt, and alloys of these, such as steel.",
+     "qAf": "Watter metale trek ’n magneet aan?",
+     "aAf": "Yster, nikkel en kobalt, en allooie daarvan, soos staal."
+    },
+    {
+     "id": "magnetism-02",
+     "q": "What do like and unlike poles do?",
+     "a": "Like poles repel. Unlike poles attract.",
+     "qAf": "Wat doen gelyke en ongelyke pole?",
+     "aAf": "Gelyke pole stoot mekaar af. Ongelyke pole trek mekaar aan."
+    },
+    {
+     "id": "magnetism-03",
+     "q": "What is a magnetic field?",
+     "a": "The region around a magnet where it exerts a force.",
+     "qAf": "Wat is ’n magnetiese veld?",
+     "aAf": "Die gebied om ’n magneet waar dit ’n krag uitoefen."
+    },
+    {
+     "id": "magnetism-04",
+     "q": "In which direction do magnetic field lines point outside a magnet?",
+     "a": "From the north pole to the south pole.",
+     "qAf": "In watter rigting wys magnetiese veldlyne buite ’n magneet?",
+     "aAf": "Van die noordpool na die suidpool."
+    },
+    {
+     "id": "magnetism-05",
+     "q": "What does it mean if field lines are close together?",
+     "a": "The magnetic field is strong there.",
+     "qAf": "Wat beteken dit as veldlyne naby mekaar is?",
+     "aAf": "Die magnetiese veld is daar sterk."
+    },
+    {
+     "id": "magnetism-06",
+     "q": "What happens if you cut a bar magnet in half?",
+     "a": "You get two smaller magnets, each with a north and a south pole.",
+     "qAf": "Wat gebeur as jy ’n staafmagneet in die helfte sny?",
+     "aAf": "Jy kry twee kleiner magnete, elk met ’n noord- en ’n suidpool."
+    },
+    {
+     "id": "magnetism-07",
+     "q": "What is an electromagnet, and how do you make it stronger?",
+     "a": "A coil that is magnetic while current flows. Use more current, more turns or an iron core.",
+     "qAf": "Wat is ’n elektromagneet, en hoe maak jy dit sterker?",
+     "aAf": "’n Spoel wat magneties is terwyl stroom vloei. Gebruik meer stroom, meer windings of ’n ysterkern."
+    },
+    {
+     "id": "magnetism-08",
+     "q": "Why does a compass needle point north?",
+     "a": "It is a small magnet that lines up with the Earth’s magnetic field.",
+     "qAf": "Hoekom wys ’n kompasnaald noord?",
+     "aAf": "Dit is ’n klein magneet wat hom met die Aarde se magnetiese veld belyn."
+    },
+    {
+     "id": "magnetism-09",
+     "q": "How does the Earth’s magnetic field protect us?",
+     "a": "It turns aside many of the charged particles of the solar wind.",
+     "qAf": "Hoe beskerm die Aarde se magnetiese veld ons?",
+     "aAf": "Dit keer baie van die gelaaide deeltjies van die sonwind weg."
+    }
+   ]
+  },
+  {
+   "lesson": "electric-circuits",
+   "title": {
+    "en": "Cells, resistance and circuits",
+    "af": "Selle, weerstand en stroombane"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "electric-circuits-01",
+     "q": "What energy change happens in an electric cell?",
+     "a": "Chemical energy changes into electrical energy.",
+     "qAf": "Watter energieverandering vind in ’n elektriese sel plaas?",
+     "aAf": "Chemiese energie verander in elektriese energie."
+    },
+    {
+     "id": "electric-circuits-02",
+     "q": "Three 1,5 V cells are connected in series. What is the total voltage?",
+     "a": "3 × 1,5 = 4,5 V",
+     "qAf": "Drie selle van 1,5 V is in serie gekoppel. Wat is die totale spanning?",
+     "aAf": "3 × 1,5 = 4,5 V"
+    },
+    {
+     "id": "electric-circuits-03",
+     "q": "Which four factors affect the resistance of a wire?",
+     "a": "Its length, its thickness, its material and its temperature.",
+     "qAf": "Watter vier faktore beïnvloed die weerstand van ’n draad?",
+     "aAf": "Sy lengte, sy dikte, sy materiaal en sy temperatuur."
+    },
+    {
+     "id": "electric-circuits-04",
+     "q": "Does a long, thin wire have more or less resistance than a short, thick one?",
+     "a": "More resistance.",
+     "qAf": "Het ’n lang, dun draad meer of minder weerstand as ’n kort, dik een?",
+     "aAf": "Meer weerstand."
+    },
+    {
+     "id": "electric-circuits-05",
+     "q": "In a series circuit, what is the same and what is shared?",
+     "a": "The current is the same everywhere. The voltage of the battery is shared.",
+     "qAf": "Wat is in ’n seriestroombaan dieselfde en wat word gedeel?",
+     "aAf": "Die stroom is oral dieselfde. Die battery se spanning word gedeel."
+    },
+    {
+     "id": "electric-circuits-06",
+     "q": "In a parallel circuit, what is the same and what is shared?",
+     "a": "The voltage across each branch is the same. The current is shared.",
+     "qAf": "Wat is in ’n parallelstroombaan dieselfde en wat word gedeel?",
+     "aAf": "Die spanning oor elke tak is dieselfde. Die stroom word gedeel."
+    },
+    {
+     "id": "electric-circuits-07",
+     "q": "What happens to the total resistance and current when you add a branch in parallel?",
+     "a": "The total resistance becomes less, and the total current becomes greater.",
+     "qAf": "Wat gebeur met die totale weerstand en stroom as jy ’n tak in parallel byvoeg?",
+     "aAf": "Die totale weerstand word kleiner, en die totale stroom word groter."
+    },
+    {
+     "id": "electric-circuits-08",
+     "q": "What do fuses and circuit breakers do?",
+     "a": "They break the circuit when the current is too high, which prevents fires.",
+     "qAf": "Wat doen sekerings en stroombaanbrekers?",
+     "aAf": "Hulle breek die stroombaan as die stroom te hoog is, wat brande voorkom."
+    },
+    {
+     "id": "electric-circuits-09",
+     "q": "What is the job of the earth wire?",
+     "a": "It carries current safely to the ground if the metal case of an appliance becomes live.",
+     "qAf": "Wat is die taak van die aarddraad?",
+     "aAf": "Dit lei stroom veilig na die grond as die metaalomhulsel van ’n toestel lewendig word."
+    }
+   ]
+  },
+  {
+   "lesson": "national-electricity-supply",
+   "title": {
+    "en": "The national electricity supply",
+    "af": "Die nasionale elektrisiteitsvoorsiening"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "national-electricity-supply-01",
+     "q": "Name the three stages that bring electricity to your home.",
+     "a": "Generation, transmission and distribution.",
+     "qAf": "Noem die drie stadiums wat elektrisiteit na jou huis bring.",
+     "aAf": "Opwekking, oordrag en verspreiding."
+    },
+    {
+     "id": "national-electricity-supply-02",
+     "q": "Which company generates most of South Africa’s electricity?",
+     "a": "Eskom.",
+     "qAf": "Watter maatskappy wek die meeste van Suid-Afrika se elektrisiteit op?",
+     "aAf": "Eskom."
+    },
+    {
+     "id": "national-electricity-supply-03",
+     "q": "Why is the voltage raised before electricity is sent across the country?",
+     "a": "A higher voltage means a smaller current, so less energy is lost as heat in the cables.",
+     "qAf": "Hoekom word die spanning verhoog voordat elektrisiteit oor die land gestuur word?",
+     "aAf": "’n Hoër spanning beteken ’n kleiner stroom, dus gaan minder energie as hitte in die kabels verlore."
+    },
+    {
+     "id": "national-electricity-supply-04",
+     "q": "What is load shedding, and why is it done?",
+     "a": "Power is switched off in some areas in turn, because demand is higher than supply. It prevents the whole grid from failing.",
+     "qAf": "Wat is beurtkrag, en hoekom word dit toegepas?",
+     "aAf": "Krag word in sommige gebiede om die beurt afgeskakel, omdat die vraag groter as die voorsiening is. Dit keer dat die hele netwerk ineenstort."
+    },
+    {
+     "id": "national-electricity-supply-05",
+     "q": "When is the demand for electricity usually highest in South Africa?",
+     "a": "In the early morning and the early evening, especially in winter.",
+     "qAf": "Wanneer is die vraag na elektrisiteit in Suid-Afrika gewoonlik die hoogste?",
+     "aAf": "Vroegoggend en vroegaand, veral in die winter."
+    },
+    {
+     "id": "national-electricity-supply-06",
+     "q": "What is an advantage and a disadvantage of coal power stations?",
+     "a": "Advantage: they work day and night. Disadvantage: they release carbon dioxide and other pollution.",
+     "qAf": "Wat is ’n voordeel en ’n nadeel van steenkoolkragstasies?",
+     "aAf": "Voordeel: hulle werk dag en nag. Nadeel: hulle stel koolstofdioksied en ander besoedeling vry."
+    },
+    {
+     "id": "national-electricity-supply-07",
+     "q": "What is a disadvantage of solar and wind power?",
+     "a": "They depend on the weather and the time of day, so the energy must be stored or backed up.",
+     "qAf": "Wat is ’n nadeel van son- en windkrag?",
+     "aAf": "Dit hang van die weer en die tyd van die dag af, dus moet die energie gestoor of aangevul word."
+    },
+    {
+     "id": "national-electricity-supply-08",
+     "q": "How do you calculate the cost of using an appliance?",
+     "a": "power (kW) × time (h) × price per kWh",
+     "qAf": "Hoe bereken jy die koste om ’n toestel te gebruik?",
+     "aAf": "drywing (kW) × tyd (h) × prys per kWh"
+    },
+    {
+     "id": "national-electricity-supply-09",
+     "q": "A 3 kW geyser is on for 2 hours. One kWh costs R3. What does it cost?",
+     "a": "3 × 2 × R3 = R18",
+     "qAf": "’n 3 kW-geiser is 2 uur lank aan. Een kWh kos R3. Wat kos dit?",
+     "aAf": "3 × 2 × R3 = R18"
+    }
+   ]
+  },
+  {
+   "lesson": "electromagnetic-induction",
+   "title": {
+    "en": "Electromagnetic induction",
+    "af": "Elektromagnetiese induksie"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "electromagnetic-induction-01",
+     "q": "What is electromagnetic induction?",
+     "a": "A voltage is produced in a conductor when the magnetic field through it changes.",
+     "qAf": "Wat is elektromagnetiese induksie?",
+     "aAf": "’n Spanning word in ’n geleier opgewek as die magnetiese veld daardeur verander."
+    },
+    {
+     "id": "electromagnetic-induction-02",
+     "q": "What must a magnet do to induce a current in a coil?",
+     "a": "It must move relative to the coil. A magnet at rest induces nothing.",
+     "qAf": "Wat moet ’n magneet doen om ’n stroom in ’n spoel te induseer?",
+     "aAf": "Dit moet ten opsigte van die spoel beweeg. ’n Magneet in rus induseer niks nie."
+    },
+    {
+     "id": "electromagnetic-induction-03",
+     "q": "Name three ways to induce a bigger current.",
+     "a": "Move the magnet faster, use a stronger magnet, or use more turns in the coil.",
+     "qAf": "Noem drie maniere om ’n groter stroom te induseer.",
+     "aAf": "Beweeg die magneet vinniger, gebruik ’n sterker magneet, of gebruik meer windings in die spoel."
+    },
+    {
+     "id": "electromagnetic-induction-04",
+     "q": "What is the difference between AC and DC?",
+     "a": "AC: the current keeps changing direction. DC: the current flows in one direction only.",
+     "qAf": "Wat is die verskil tussen WS en GS?",
+     "aAf": "WS: die stroom verander gedurig van rigting. GS: die stroom vloei net in een rigting."
+    },
+    {
+     "id": "electromagnetic-induction-05",
+     "q": "What energy change happens in a generator?",
+     "a": "Kinetic energy changes into electrical energy.",
+     "qAf": "Watter energieverandering vind in ’n generator plaas?",
+     "aAf": "Kinetiese energie verander in elektriese energie."
+    },
+    {
+     "id": "electromagnetic-induction-06",
+     "q": "Which part does an AC generator have, and which part does a DC generator have instead?",
+     "a": "AC: slip rings. DC: a split-ring commutator.",
+     "qAf": "Watter deel het ’n WS-generator, en watter deel het ’n GS-generator in die plek daarvan?",
+     "aAf": "WS: sleepringe. GS: ’n gesplete-ring-kommutator."
+    },
+    {
+     "id": "electromagnetic-induction-07",
+     "q": "What does a transformer do, and with which kind of current does it work?",
+     "a": "It changes the voltage. It works only with AC.",
+     "qAf": "Wat doen ’n transformator, en met watter soort stroom werk dit?",
+     "aAf": "Dit verander die spanning. Dit werk net met WS."
+    },
+    {
+     "id": "electromagnetic-induction-08",
+     "q": "The primary coil has 100 turns and 10 V. The secondary has 500 turns. What is the secondary voltage?",
+     "a": "10 × 500 ÷ 100 = 50 V (step-up)",
+     "qAf": "Die primêre spoel het 100 windings en 10 V. Die sekondêre het 500 windings. Wat is die sekondêre spanning?",
+     "aAf": "10 × 500 ÷ 100 = 50 V (verhoog)"
+    },
+    {
+     "id": "electromagnetic-induction-09",
+     "q": "Who discovered electromagnetic induction in 1831?",
+     "a": "Michael Faraday.",
+     "qAf": "Wie het elektromagnetiese induksie in 1831 ontdek?",
+     "aAf": "Michael Faraday."
+    }
+   ]
+  },
+  {
+   "lesson": "waves",
+   "title": {
+    "en": "Waves and the electromagnetic spectrum",
+    "af": "Golwe en die elektromagnetiese spektrum"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "waves-01",
+     "q": "What is a wave?",
+     "a": "A disturbance that transfers energy without transferring matter.",
+     "qAf": "Wat is ’n golf?",
+     "aAf": "’n Versteuring wat energie oordra sonder om materie oor te dra."
+    },
+    {
+     "id": "waves-02",
+     "q": "What is the difference between transverse and longitudinal waves?",
+     "a": "Transverse: the vibration is at right angles to the direction of travel. Longitudinal: it is in the same direction.",
+     "qAf": "Wat is die verskil tussen transversale en longitudinale golwe?",
+     "aAf": "Transversaal: die vibrasie is loodreg op die bewegingsrigting. Longitudinaal: dit is in dieselfde rigting."
+    },
+    {
+     "id": "waves-03",
+     "q": "What are amplitude and wavelength?",
+     "a": "Amplitude: the greatest distance from the rest position. Wavelength: the distance from one crest to the next.",
+     "qAf": "Wat is amplitude en golflengte?",
+     "aAf": "Amplitude: die grootste afstand van die rusposisie af. Golflengte: die afstand van een kruin tot die volgende."
+    },
+    {
+     "id": "waves-04",
+     "q": "Write the wave equation.",
+     "a": "v = f × λ",
+     "qAf": "Skryf die golfvergelyking.",
+     "aAf": "v = f × λ"
+    },
+    {
+     "id": "waves-05",
+     "q": "A wave has a frequency of 5 Hz and a wavelength of 2 m. How fast does it travel?",
+     "a": "5 × 2 = 10 m/s",
+     "qAf": "’n Golf het ’n frekwensie van 5 Hz en ’n golflengte van 2 m. Hoe vinnig beweeg dit?",
+     "aAf": "5 × 2 = 10 m/s"
+    },
+    {
+     "id": "waves-06",
+     "q": "How are period and frequency related?",
+     "a": "T = 1 ÷ f",
+     "qAf": "Hoe hou periode en frekwensie verband?",
+     "aAf": "T = 1 ÷ f"
+    },
+    {
+     "id": "waves-07",
+     "q": "List the electromagnetic spectrum from long to short wavelength.",
+     "a": "Radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays.",
+     "qAf": "Noem die elektromagnetiese spektrum van lang na kort golflengte.",
+     "aAf": "Radiogolwe, mikrogolwe, infrarooi, sigbare lig, ultraviolet, X-strale, gammastrale."
+    },
+    {
+     "id": "waves-08",
+     "q": "How fast do all electromagnetic waves travel in a vacuum?",
+     "a": "3 × 10⁸ m/s",
+     "qAf": "Hoe vinnig beweeg alle elektromagnetiese golwe in ’n vakuum?",
+     "aAf": "3 × 10⁸ m/s"
+    },
+    {
+     "id": "waves-09",
+     "q": "Which electromagnetic waves are most dangerous, and why?",
+     "a": "Gamma rays and X-rays. They have the highest frequency and carry the most energy, so they can damage cells.",
+     "qAf": "Watter elektromagnetiese golwe is die gevaarlikste, en hoekom?",
+     "aAf": "Gammastrale en X-strale. Hulle het die hoogste frekwensie en dra die meeste energie, dus kan hulle selle beskadig."
+    }
+   ]
+  }
+ ]
+}

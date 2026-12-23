@@ -1,0 +1,248 @@
+{
+ "id": "science-sage-gr8-life",
+ "decks": [
+  {
+   "lesson": "photosynthesis",
+   "title": {
+    "en": "Photosynthesis and respiration",
+    "af": "Fotosintese en respirasie"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "photosynthesis-01",
+     "q": "What is photosynthesis?",
+     "a": "The process in which green plants use light energy to make glucose from carbon dioxide and water. Oxygen is released.",
+     "qAf": "Wat is fotosintese?",
+     "aAf": "Die proses waarin groen plante ligenergie gebruik om glukose uit koolstofdioksied en water te maak. Suurstof word vrygestel."
+    },
+    {
+     "id": "photosynthesis-02",
+     "q": "Write the word equation for photosynthesis.",
+     "a": "carbon dioxide + water → glucose + oxygen (with light energy and chlorophyll)",
+     "qAf": "Skryf die woordvergelyking vir fotosintese.",
+     "aAf": "koolstofdioksied + water → glukose + suurstof (met ligenergie en chlorofil)"
+    },
+    {
+     "id": "photosynthesis-03",
+     "q": "Where in a plant cell does photosynthesis happen?",
+     "a": "In the chloroplasts, which contain chlorophyll.",
+     "qAf": "Waar in ’n plantsel vind fotosintese plaas?",
+     "aAf": "In die chloroplaste, wat chlorofil bevat."
+    },
+    {
+     "id": "photosynthesis-04",
+     "q": "What does chlorophyll do?",
+     "a": "It is the green pigment that absorbs light energy.",
+     "qAf": "Wat doen chlorofil?",
+     "aAf": "Dit is die groen pigment wat ligenergie absorbeer."
+    },
+    {
+     "id": "photosynthesis-05",
+     "q": "How do you test a leaf for starch, and what do you see?",
+     "a": "Add iodine solution. It turns blue-black if starch is present.",
+     "qAf": "Hoe toets jy ’n blaar vir stysel, en wat sien jy?",
+     "aAf": "Voeg jodiumoplossing by. Dit word blou-swart as daar stysel is."
+    },
+    {
+     "id": "photosynthesis-06",
+     "q": "Name three factors that affect the rate of photosynthesis.",
+     "a": "Light intensity, carbon dioxide concentration and temperature.",
+     "qAf": "Noem drie faktore wat die tempo van fotosintese beïnvloed.",
+     "aAf": "Ligintensiteit, koolstofdioksiedkonsentrasie en temperatuur."
+    },
+    {
+     "id": "photosynthesis-07",
+     "q": "What is cellular respiration?",
+     "a": "The process in which cells release energy from glucose.",
+     "qAf": "Wat is sellulêre respirasie?",
+     "aAf": "Die proses waarin selle energie uit glukose vrystel."
+    },
+    {
+     "id": "photosynthesis-08",
+     "q": "Write the word equation for aerobic respiration.",
+     "a": "glucose + oxygen → carbon dioxide + water + energy",
+     "qAf": "Skryf die woordvergelyking vir aërobiese respirasie.",
+     "aAf": "glukose + suurstof → koolstofdioksied + water + energie"
+    },
+    {
+     "id": "photosynthesis-09",
+     "q": "When do plants respire: by day, by night or both?",
+     "a": "Both. Respiration goes on all the time in all living cells.",
+     "qAf": "Wanneer respireer plante: bedags, snags of albei?",
+     "aAf": "Albei. Respirasie gaan heeltyd in alle lewende selle aan."
+    },
+    {
+     "id": "photosynthesis-10",
+     "q": "What is the difference between aerobic and anaerobic respiration?",
+     "a": "Aerobic respiration uses oxygen and releases much more energy. Anaerobic respiration happens without oxygen.",
+     "qAf": "Wat is die verskil tussen aërobiese en anaërobiese respirasie?",
+     "aAf": "Aërobiese respirasie gebruik suurstof en stel baie meer energie vry. Anaërobiese respirasie vind sonder suurstof plaas."
+    }
+   ]
+  },
+  {
+   "lesson": "ecosystems",
+   "title": {
+    "en": "Ecosystems and food webs",
+    "af": "Ekosisteme en voedselwebbe"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "ecosystems-01",
+     "q": "What is an ecosystem?",
+     "a": "A community of living things that interact with one another and with their non-living surroundings.",
+     "qAf": "Wat is ’n ekosisteem?",
+     "aAf": "’n Gemeenskap van lewende dinge wat met mekaar en met hulle nie-lewende omgewing in wisselwerking is."
+    },
+    {
+     "id": "ecosystems-02",
+     "q": "What is the difference between biotic and abiotic factors?",
+     "a": "Biotic factors are the living parts, such as plants and animals. Abiotic factors are the non-living parts, such as light, water and temperature.",
+     "qAf": "Wat is die verskil tussen biotiese en abiotiese faktore?",
+     "aAf": "Biotiese faktore is die lewende dele, soos plante en diere. Abiotiese faktore is die nie-lewende dele, soos lig, water en temperatuur."
+    },
+    {
+     "id": "ecosystems-03",
+     "q": "What is a producer?",
+     "a": "An organism that makes its own food by photosynthesis, such as grass.",
+     "qAf": "Wat is ’n produsent?",
+     "aAf": "’n Organisme wat sy eie voedsel deur fotosintese maak, soos gras."
+    },
+    {
+     "id": "ecosystems-04",
+     "q": "What is the job of decomposers?",
+     "a": "They break down dead plants, animals and waste, and return the nutrients to the soil.",
+     "qAf": "Wat is die taak van ontbinders?",
+     "aAf": "Hulle breek dooie plante, diere en afval af en gee die voedingstowwe aan die grond terug."
+    },
+    {
+     "id": "ecosystems-05",
+     "q": "What do the arrows in a food chain show?",
+     "a": "The direction in which energy flows: from the food to the one that eats it.",
+     "qAf": "Wat wys die pyle in ’n voedselketting?",
+     "aAf": "Die rigting waarin energie vloei: van die voedsel na die een wat dit eet."
+    },
+    {
+     "id": "ecosystems-06",
+     "q": "What is a food web?",
+     "a": "Many food chains in one ecosystem that are linked together.",
+     "qAf": "Wat is ’n voedselweb?",
+     "aAf": "Baie voedselkettings in een ekosisteem wat met mekaar verbind is."
+    },
+    {
+     "id": "ecosystems-07",
+     "q": "What is a trophic level?",
+     "a": "The feeding position of an organism in a food chain.",
+     "qAf": "Wat is ’n trofiese vlak?",
+     "aAf": "Die voedingsposisie van ’n organisme in ’n voedselketting."
+    },
+    {
+     "id": "ecosystems-08",
+     "q": "Grass stores 10 000 kJ. About how much reaches the animals that eat the herbivores?",
+     "a": "About 100 kJ. Only about 10% passes on each time: 10 000 → 1 000 → 100.",
+     "qAf": "Gras stoor 10 000 kJ. Omtrent hoeveel bereik die diere wat die herbivore eet?",
+     "aAf": "Omtrent 100 kJ. Net omtrent 10% word elke keer oorgedra: 10 000 → 1 000 → 100."
+    },
+    {
+     "id": "ecosystems-09",
+     "q": "What happens to the energy that is not passed on in a food chain?",
+     "a": "The organisms use it for their life processes, and it is lost as heat or left in waste.",
+     "qAf": "Wat gebeur met die energie wat nie in ’n voedselketting oorgedra word nie?",
+     "aAf": "Die organismes gebruik dit vir hulle lewensprosesse, en dit gaan as hitte verlore of bly in afval agter."
+    },
+    {
+     "id": "ecosystems-10",
+     "q": "All the owls in an area die. What happens to the mice at first?",
+     "a": "Their numbers go up, because fewer mice are eaten.",
+     "qAf": "Al die uile in ’n gebied vrek. Wat gebeur eers met die muise?",
+     "aAf": "Hulle getalle styg, omdat minder muise geëet word."
+    }
+   ]
+  },
+  {
+   "lesson": "microorganisms",
+   "title": {
+    "en": "Micro-organisms",
+    "af": "Mikro-organismes"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "microorganisms-01",
+     "q": "What is a micro-organism?",
+     "a": "A living thing that is too small to see without a microscope.",
+     "qAf": "Wat is ’n mikro-organisme?",
+     "aAf": "’n Lewende ding wat te klein is om sonder ’n mikroskoop te sien."
+    },
+    {
+     "id": "microorganisms-02",
+     "q": "Name the main types of micro-organisms.",
+     "a": "Bacteria, viruses, protists and some fungi.",
+     "qAf": "Noem die hooftipes mikro-organismes.",
+     "aAf": "Bakterieë, virusse, protiste en sommige swamme."
+    },
+    {
+     "id": "microorganisms-03",
+     "q": "What is a pathogen?",
+     "a": "A micro-organism that causes disease.",
+     "qAf": "Wat is ’n patogeen?",
+     "aAf": "’n Mikro-organisme wat siekte veroorsaak."
+    },
+    {
+     "id": "microorganisms-04",
+     "q": "Which kind of micro-organism causes TB, and which causes HIV/AIDS?",
+     "a": "TB: a bacterium. HIV/AIDS: a virus.",
+     "qAf": "Watter soort mikro-organisme veroorsaak TB, en watter een veroorsaak MIV/VIGS?",
+     "aAf": "TB: ’n bakterie. MIV/VIGS: ’n virus."
+    },
+    {
+     "id": "microorganisms-05",
+     "q": "Which organism causes malaria, and what spreads it?",
+     "a": "A protist called Plasmodium. The female Anopheles mosquito spreads it.",
+     "qAf": "Watter organisme veroorsaak malaria, en wat versprei dit?",
+     "aAf": "’n Protis met die naam Plasmodium. Die wyfie van die Anopheles-muskiet versprei dit."
+    },
+    {
+     "id": "microorganisms-06",
+     "q": "Why do antibiotics not cure flu?",
+     "a": "Flu is caused by a virus. Antibiotics work only against bacteria.",
+     "qAf": "Hoekom genees antibiotika nie griep nie?",
+     "aAf": "’n Virus veroorsaak griep. Antibiotika werk net teen bakterieë."
+    },
+    {
+     "id": "microorganisms-07",
+     "q": "Name two foods that we make with micro-organisms.",
+     "a": "Bread (yeast) and yoghurt (bacteria). Cheese and amasi are also examples.",
+     "qAf": "Noem twee kossoorte wat ons met mikro-organismes maak.",
+     "aAf": "Brood (gis) en jogurt (bakterieë). Kaas en amasi is ook voorbeelde."
+    },
+    {
+     "id": "microorganisms-08",
+     "q": "How does washing your hands prevent disease?",
+     "a": "Soap and water remove micro-organisms before they can get into your body or onto food.",
+     "qAf": "Hoe voorkom handewas siektes?",
+     "aAf": "Seep en water verwyder mikro-organismes voordat hulle in jou liggaam of op kos kan kom."
+    },
+    {
+     "id": "microorganisms-09",
+     "q": "What did Louis Pasteur show?",
+     "a": "That micro-organisms cause food to go bad and can cause disease. Heating kills them (pasteurisation).",
+     "qAf": "Wat het Louis Pasteur gewys?",
+     "aAf": "Dat mikro-organismes kos laat bederf en siekte kan veroorsaak. Verhitting maak hulle dood (pasteurisasie)."
+    },
+    {
+     "id": "microorganisms-10",
+     "q": "What did Alexander Fleming discover in 1928?",
+     "a": "Penicillin, the first antibiotic. It comes from a mould.",
+     "qAf": "Wat het Alexander Fleming in 1928 ontdek?",
+     "aAf": "Penisillien, die eerste antibiotikum. Dit kom van ’n skimmel."
+    }
+   ]
+  }
+ ]
+}

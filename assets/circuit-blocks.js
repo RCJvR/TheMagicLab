@@ -8,6 +8,8 @@
    real board. */
 (function(){
 'use strict';
+// the words in the chosen language (assets/circuits-af.js); English without that file
+const L = window.CircuitLang || { t:s => s, block:() => null, menus:null };
 const COLOURS = { output:'#2f74d0', control:'#b86200', input:'#7a52cc', math:'#2f7d3a', notes:'#646b75', vars:'#a93aa9' };
 const CATEGORIES = [['output','Output'],['control','Control'],['input','Input'],['math','Math'],['notes','Notation'],['vars','Variables']];
 
@@ -90,8 +92,11 @@ let late = false, ws = null, hooks = {}, category = 'output', defined = false;
 
 function define(){
   if (defined) return; defined = true;
-  Blockly.defineBlocksWithJsonArray(BLOCKS.map(([type, cat, shape, message0, args, tooltip, bodies]) => {
-    const d = { type, message0, args0:args.map(({ _first, ...a }) => a), tooltip, inputsInline:true, style:shape==='h' || shape==='t' ? cat+'_top' : cat };
+  if (L.menus) Object.assign(Blockly.Msg, L.menus);
+  Blockly.defineBlocksWithJsonArray(BLOCKS.map(([type, cat, shape, message, args, tip, bodies]) => {
+    const [message0, tooltip] = L.block(type) || [message, tip];
+    const words = a => a.options ? { ...a, options:a.options.map(([w, v]) => [w && w.src ? { ...w, alt:L.t(w.alt) } : L.t(w), v]) } : a.type==='field_input' && a.text ? { ...a, text:L.t(a.text) } : a;
+    const d = { type, message0, args0:args.map(({ _first, ...a }) => words(a)), tooltip, inputsInline:true, style:shape==='h' || shape==='t' ? cat+'_top' : cat };
     if (!args.length) delete d.args0;
     if (shape==='s'){ d.previousStatement = null; d.nextStatement = null; }
     if (shape==='r') d.output = type==='ml_text' ? 'String' : 'Number';
@@ -100,7 +105,7 @@ function define(){
     let at = 0;
     body.forEach(name => {
       at++;
-      if (name==='ELSE'){ d['message'+at] = 'else'; at++; }
+      if (name==='ELSE'){ d['message'+at] = L.t('else'); at++; }
       d['message'+at] = '%1'; d['args'+at] = [{ type:'input_statement', name }];
     });
     return d;
@@ -126,7 +131,7 @@ function theme(){
 function contents(cat){
   if (cat!=='vars') return BLOCKS.filter(b => b[1]===cat && b[0]!=='ml_text').map(b => fresh(b[0]));
   const vars = ws.getVariableMap().getAllVariables().slice().sort((a,b) => a.getName().localeCompare(b.getName()));
-  const list = [{ kind:'button', text:'Create variable…', callbackkey:'ml_new_var', callbackKey:'ml_new_var' }];
+  const list = [{ kind:'button', text:L.t('Create variable…'), callbackkey:'ml_new_var', callbackKey:'ml_new_var' }];
   const ref = v => ({ VAR:{ id:v.getId(), name:v.getName(), type:'' } });
   vars.forEach(v => list.push(fresh('ml_get', ref(v))));
   if (vars.length) list.push(fresh('ml_set', ref(vars[vars.length-1])), fresh('ml_change', ref(vars[vars.length-1])));
@@ -156,12 +161,12 @@ function nameProblem(name){
 }
 function ask(title, { value, ok='OK', cancel=true }, done){
   const d = document.createElement('dialog'); d.className = 'blk-ask';
-  d.innerHTML = `<form method="dialog"><label class="blk-ask-t"></label>${value!=null ? '<input type="text" maxlength="24" spellcheck="false" autocapitalize="none" autocomplete="off">' : ''}<p class="blk-ask-e" role="alert"></p><div class="blk-ask-b">${cancel ? '<button type="button" class="mini-btn" data-no>Cancel</button>' : ''}<button type="submit" class="mini-btn active">${ok}</button></div></form>`;
-  const t = d.querySelector('.blk-ask-t'), inp = d.querySelector('input'); t.textContent = title;
+  d.innerHTML = `<form method="dialog"><label class="blk-ask-t"></label>${value!=null ? '<input type="text" maxlength="24" spellcheck="false" autocapitalize="none" autocomplete="off">' : ''}<p class="blk-ask-e" role="alert"></p><div class="blk-ask-b">${cancel ? '<button type="button" class="mini-btn" data-no>'+L.t('Cancel')+'</button>' : ''}<button type="submit" class="mini-btn active">${L.t(ok)}</button></div></form>`;
+  const t = d.querySelector('.blk-ask-t'), inp = d.querySelector('input'); t.textContent = L.t(title);
   if (inp){ inp.id = 'blkAskInput'; t.htmlFor = inp.id; inp.value = value; }
   let answer = null;
   d.querySelector('form').addEventListener('submit', e => {
-    if (inp){ const p = nameProblem(inp.value.trim()); if (p){ e.preventDefault(); d.querySelector('.blk-ask-e').textContent = p; inp.focus(); return; } answer = inp.value.trim(); }
+    if (inp){ const p = nameProblem(inp.value.trim()); if (p){ e.preventDefault(); d.querySelector('.blk-ask-e').textContent = L.t(p); inp.focus(); return; } answer = inp.value.trim(); }
     else answer = true;
   });
   const no = d.querySelector('[data-no]'); if (no) no.addEventListener('click', () => d.close());

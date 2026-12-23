@@ -173,4 +173,16 @@
     "FRONT (RIGHT-HAND) FACE: mark the midpoint of each side of the rhombus. The circle will touch the rhombus at these four points.": "VOORVLAK (REGTERKANT): " + MID,
     "LEFT-HAND END FACE: mark the midpoint of each side of the rhombus. The circle will touch the rhombus at these four points.": "LINKERKANTSE ENDVLAK: " + MID
   };
+  Object.assign(window.DD_AF, {
+    "Isometric from Views: Bridge Block": "Isometries uit aansigte: brugblok",
+    "A block with an opening underneath: only the part of the opening that you can see from the front is drawn.": "'n Blok met 'n opening onderaan: net die deel van die opening wat jy van voor af kan sien, word geteken.",
+    "Draw an isometric view of the bridge block from the given {0}rd-angle views, full size, starting at S. Show no hidden detail.": FROM("brugblok"),
+    "Draw the front face first: {0} long and {1} high, with an opening {2} long and {3} high, {4} from each end. Carry every visible corner {5} back and join the ends. Inside the opening you see only a part of the right-hand wall.": "Teken eers die voorvlak: {0} lank en {1} hoog, met 'n opening van {2} lank en {3} hoog, {4} van elke ent af. Dra elke sigbare hoek {5} agtertoe en verbind die ente. Binne die opening sien jy net 'n deel van die regterkantse muur.",
+    "Draw the block on top: {0} × {1} × {2}, in the middle of the length and {3} from the front and the back. Locate its front corner on the top face first.": "Teken die blok bo-op: {0} × {1} × {2}, in die middel van die lengte en {3} van voor en agter af. Vind eers sy voorste hoek op die bovlak.",
+    "Isometric from Views: Back Plate with Gusset": "Isometries uit aansigte: rugplaat met hoekplaat",
+    "A base with a wall along the back and a gusset between them: the sloping edge of the gusset is found by plotting its two ends.": "'n Basis met 'n muur langs die agterkant en 'n hoekplaat tussen hulle: die skuins rand van die hoekplaat word gevind deur sy twee ente te stip.",
+    "Draw an isometric view of the back plate with gusset from the given {0}rd-angle views, full size, starting at S. Show no hidden detail.": FROM("rugplaat met hoekplaat"),
+    "Draw the L-shaped profile on the left-hand end of the box: base {0} deep and {1} high, wall {2} thick and {3} high at the back. Carry every corner {4} along the length and join the ends.": "Teken die L-vormige profiel op die linkerkantse ent van die boks: basis {0} diep en {1} hoog, muur {2} dik en {3} hoog aan die agterkant. Dra elke hoek {4} in die lengte en verbind die ente.",
+    "Draw the gusset, {0} thick, in the middle of the length, {1} from the left-hand end. Plot the two ends of its sloping edge: {2} from the front on the base, and {3} up the wall. Join them.": "Teken die hoekplaat, {0} dik, in die middel van die lengte, {1} van die linkerkantse ent af. Stip die twee ente van sy skuins rand: {2} van voor af op die basis, en {3} teen die muur op. Verbind hulle."
+  });
 })();

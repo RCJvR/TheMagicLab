@@ -436,6 +436,62 @@
       }
     },
     {
+      "id": "science-sage-gr8-life",
+      "file": "science-sage-gr8-life.json",
+      "path": "science-sage/gr8/life",
+      "grade": 8,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Life and Living",
+        "af": "Lewe en Lewende Dinge"
+      }
+    },
+    {
+      "id": "science-sage-gr8-matter",
+      "file": "science-sage-gr8-matter.json",
+      "path": "science-sage/gr8/matter",
+      "grade": 8,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Matter and Materials",
+        "af": "Materie en Materiale"
+      }
+    },
+    {
+      "id": "science-sage-gr8-energy",
+      "file": "science-sage-gr8-energy.json",
+      "path": "science-sage/gr8/energy",
+      "grade": 8,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Energy and Change",
+        "af": "Energie en Verandering"
+      }
+    },
+    {
+      "id": "science-sage-gr8-earth",
+      "file": "science-sage-gr8-earth.json",
+      "path": "science-sage/gr8/earth",
+      "grade": 8,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Planet Earth and Beyond",
+        "af": "Planeet Aarde en die Ruimte"
+      }
+    },
+    {
       "id": "math-magician-gr9",
       "file": "math-magician-gr9.json",
       "path": "math-magician/gr9",
@@ -447,6 +503,62 @@
       "part": {
         "en": "Mathematics",
         "af": "Wiskunde"
+      }
+    },
+    {
+      "id": "science-sage-gr9-life",
+      "file": "science-sage-gr9-life.json",
+      "path": "science-sage/gr9/life",
+      "grade": 9,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Life and Living",
+        "af": "Lewe en Lewende Dinge"
+      }
+    },
+    {
+      "id": "science-sage-gr9-matter",
+      "file": "science-sage-gr9-matter.json",
+      "path": "science-sage/gr9/matter",
+      "grade": 9,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Matter and Materials",
+        "af": "Materie en Materiale"
+      }
+    },
+    {
+      "id": "science-sage-gr9-energy",
+      "file": "science-sage-gr9-energy.json",
+      "path": "science-sage/gr9/energy",
+      "grade": 9,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Energy and Change",
+        "af": "Energie en Verandering"
+      }
+    },
+    {
+      "id": "science-sage-gr9-earth",
+      "file": "science-sage-gr9-earth.json",
+      "path": "science-sage/gr9/earth",
+      "grade": 9,
+      "subject": {
+        "en": "Natural Sciences",
+        "af": "Natuurwetenskappe"
+      },
+      "part": {
+        "en": "Planet Earth and Beyond",
+        "af": "Planeet Aarde en die Ruimte"
       }
     },
     {
@@ -464,6 +576,48 @@
       }
     },
     {
+      "id": "science-sage-gr10-chemistry",
+      "file": "science-sage-gr10-chemistry.json",
+      "path": "science-sage/gr10/chemistry",
+      "grade": 10,
+      "subject": {
+        "en": "Physical Sciences",
+        "af": "Fisiese Wetenskappe"
+      },
+      "part": {
+        "en": "Chemistry",
+        "af": "Chemie"
+      }
+    },
+    {
+      "id": "science-sage-gr10-physics",
+      "file": "science-sage-gr10-physics.json",
+      "path": "science-sage/gr10/physics",
+      "grade": 10,
+      "subject": {
+        "en": "Physical Sciences",
+        "af": "Fisiese Wetenskappe"
+      },
+      "part": {
+        "en": "Physics",
+        "af": "Fisika"
+      }
+    },
+    {
+      "id": "science-sage-gr10-life",
+      "file": "science-sage-gr10-life.json",
+      "path": "science-sage/gr10/life",
+      "grade": 10,
+      "subject": {
+        "en": "Life Sciences",
+        "af": "Lewenswetenskappe"
+      },
+      "part": {
+        "en": "Life Sciences",
+        "af": "Lewenswetenskappe"
+      }
+    },
+    {
       "id": "math-magician-gr11",
       "file": "math-magician-gr11.json",
       "path": "math-magician/gr11",
@@ -475,6 +629,48 @@
       "part": {
         "en": "Mathematics",
         "af": "Wiskunde"
+      }
+    },
+    {
+      "id": "science-sage-gr11-physics",
+      "file": "science-sage-gr11-physics.json",
+      "path": "science-sage/gr11/physics",
+      "grade": 11,
+      "subject": {
+        "en": "Physical Sciences",
+        "af": "Fisiese Wetenskappe"
+      },
+      "part": {
+        "en": "Physics",
+        "af": "Fisika"
+      }
+    },
+    {
+      "id": "science-sage-gr11-chemistry",
+      "file": "science-sage-gr11-chemistry.json",
+      "path": "science-sage/gr11/chemistry",
+      "grade": 11,
+      "subject": {
+        "en": "Physical Sciences",
+        "af": "Fisiese Wetenskappe"
+      },
+      "part": {
+        "en": "Chemistry",
+        "af": "Chemie"
+      }
+    },
+    {
+      "id": "science-sage-gr11-life",
+      "file": "science-sage-gr11-life.json",
+      "path": "science-sage/gr11/life",
+      "grade": 11,
+      "subject": {
+        "en": "Life Sciences",
+        "af": "Lewenswetenskappe"
+      },
+      "part": {
+        "en": "Life Sciences",
+        "af": "Lewenswetenskappe"
       }
     }
   ]

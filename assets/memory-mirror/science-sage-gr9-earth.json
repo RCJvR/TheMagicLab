@@ -1,0 +1,442 @@
+{
+ "id": "science-sage-gr9-earth",
+ "decks": [
+  {
+   "lesson": "earth-as-a-system",
+   "title": {
+    "en": "The Earth as a system",
+    "af": "Die Aarde as ’n sisteem"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "earth-as-a-system-01",
+     "q": "Name the four spheres of the Earth.",
+     "a": "Lithosphere, hydrosphere, atmosphere and biosphere.",
+     "qAf": "Noem die vier sfere van die Aarde.",
+     "aAf": "Litosfeer, hidrosfeer, atmosfeer en biosfeer."
+    },
+    {
+     "id": "earth-as-a-system-02",
+     "q": "What does each sphere consist of?",
+     "a": "Lithosphere: rock and soil. Hydrosphere: water. Atmosphere: air. Biosphere: living things.",
+     "qAf": "Waaruit bestaan elke sfeer?",
+     "aAf": "Litosfeer: rots en grond. Hidrosfeer: water. Atmosfeer: lug. Biosfeer: lewende dinge."
+    },
+    {
+     "id": "earth-as-a-system-03",
+     "q": "What is a system?",
+     "a": "Parts that work together and affect one another.",
+     "qAf": "Wat is ’n sisteem?",
+     "aAf": "Dele wat saamwerk en mekaar beïnvloed."
+    },
+    {
+     "id": "earth-as-a-system-04",
+     "q": "Which spheres interact when water evaporates from the sea?",
+     "a": "The hydrosphere and the atmosphere.",
+     "qAf": "Watter sfere is in wisselwerking as water uit die see verdamp?",
+     "aAf": "Die hidrosfeer en die atmosfeer."
+    },
+    {
+     "id": "earth-as-a-system-05",
+     "q": "Which spheres interact when a river erodes its banks?",
+     "a": "The hydrosphere and the lithosphere.",
+     "qAf": "Watter sfere is in wisselwerking as ’n rivier sy oewers erodeer?",
+     "aAf": "Die hidrosfeer en die litosfeer."
+    },
+    {
+     "id": "earth-as-a-system-06",
+     "q": "How can a volcanic eruption affect all four spheres?",
+     "a": "Lava covers land, ash and gases enter the air, water is polluted, and plants and animals die.",
+     "qAf": "Hoe kan ’n vulkaanuitbarsting al vier sfere beïnvloed?",
+     "aAf": "Lawa bedek land, as en gasse beland in die lug, water word besoedel, en plante en diere vrek."
+    },
+    {
+     "id": "earth-as-a-system-07",
+     "q": "What is the difference between weathering and erosion?",
+     "a": "Weathering breaks rock down where it is. Erosion carries the pieces away.",
+     "qAf": "Wat is die verskil tussen verwering en erosie?",
+     "aAf": "Verwering breek rots af waar dit is. Erosie dra die stukke weg."
+    },
+    {
+     "id": "earth-as-a-system-08",
+     "q": "Trees are cut down on a hill. Name two effects on other spheres.",
+     "a": "Soil washes away (lithosphere), and less carbon dioxide is taken from the air (atmosphere).",
+     "qAf": "Bome word op ’n heuwel afgekap. Noem twee gevolge vir ander sfere.",
+     "aAf": "Grond spoel weg (litosfeer), en minder koolstofdioksied word uit die lug gehaal (atmosfeer)."
+    }
+   ]
+  },
+  {
+   "lesson": "lithosphere-mining",
+   "title": {
+    "en": "The lithosphere and mining",
+    "af": "Die litosfeer en mynbou"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "lithosphere-mining-01",
+     "q": "What is the lithosphere?",
+     "a": "The solid outer layer of the Earth: the crust and the upper part of the mantle.",
+     "qAf": "Wat is die litosfeer?",
+     "aAf": "Die vaste buitenste laag van die Aarde: die kors en die boonste deel van die mantel."
+    },
+    {
+     "id": "lithosphere-mining-02",
+     "q": "Name the three types of rock and how each one forms.",
+     "a": "Igneous: magma or lava cools. Sedimentary: layers are pressed and cemented. Metamorphic: heat and pressure change rock.",
+     "qAf": "Noem die drie rotssoorte en hoe elkeen vorm.",
+     "aAf": "Stolling: magma of lawa koel af. Sedimentêr: lae word saamgepers en gesementeer. Metamorf: hitte en druk verander rots."
+    },
+    {
+     "id": "lithosphere-mining-03",
+     "q": "Give an example of each type of rock.",
+     "a": "Igneous: granite or basalt. Sedimentary: sandstone or limestone. Metamorphic: marble or slate.",
+     "qAf": "Gee ’n voorbeeld van elke rotssoort.",
+     "aAf": "Stolling: graniet of basalt. Sedimentêr: sandsteen of kalksteen. Metamorf: marmer of leiklip."
+    },
+    {
+     "id": "lithosphere-mining-04",
+     "q": "Why do rocks that cool slowly underground have large crystals?",
+     "a": "The crystals have more time to grow.",
+     "qAf": "Hoekom het rotse wat stadig ondergronds afkoel, groot kristalle?",
+     "aAf": "Die kristalle het meer tyd om te groei."
+    },
+    {
+     "id": "lithosphere-mining-05",
+     "q": "What is an ore?",
+     "a": "Rock that contains enough of a mineral to make mining worthwhile.",
+     "qAf": "Wat is ’n erts?",
+     "aAf": "Rots wat genoeg van ’n mineraal bevat om dit die moeite werd te maak om te myn."
+    },
+    {
+     "id": "lithosphere-mining-06",
+     "q": "Name four minerals or resources that are mined in South Africa.",
+     "a": "Gold, platinum, diamonds and coal.",
+     "qAf": "Noem vier minerale of hulpbronne wat in Suid-Afrika gemyn word.",
+     "aAf": "Goud, platinum, diamante en steenkool."
+    },
+    {
+     "id": "lithosphere-mining-07",
+     "q": "What is the difference between open-pit and underground mining?",
+     "a": "Open-pit: used when the ore is near the surface. Underground: shafts and tunnels reach deep ore.",
+     "qAf": "Wat is die verskil tussen oopgroef- en ondergrondse mynbou?",
+     "aAf": "Oopgroef: as die erts naby die oppervlak is. Ondergronds: skagte en tonnels bereik diep erts."
+    },
+    {
+     "id": "lithosphere-mining-08",
+     "q": "What is acid mine drainage?",
+     "a": "Water in mines that reacts with minerals, becomes acidic, and pollutes rivers and groundwater.",
+     "qAf": "Wat is suur mynwaterdreinering?",
+     "aAf": "Water in myne wat met minerale reageer, suur word, en riviere en grondwater besoedel."
+    },
+    {
+     "id": "lithosphere-mining-09",
+     "q": "What does “rehabilitation” of a mine mean?",
+     "a": "Restoring the land after mining, for example by filling pits and planting vegetation.",
+     "qAf": "Wat beteken “rehabilitasie” van ’n myn?",
+     "aAf": "Om die land ná mynbou te herstel, byvoorbeeld deur gate op te vul en plante te plant."
+    }
+   ]
+  },
+  {
+   "lesson": "atmosphere",
+   "title": {
+    "en": "The atmosphere",
+    "af": "Die atmosfeer"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "atmosphere-01",
+     "q": "Which two gases make up most of dry air, and how much of each is there?",
+     "a": "Nitrogen (78%) and oxygen (21%).",
+     "qAf": "Watter twee gasse vorm die meeste van droë lug, en hoeveel is daar van elk?",
+     "aAf": "Stikstof (78%) en suurstof (21%)."
+    },
+    {
+     "id": "atmosphere-02",
+     "q": "Name the four main layers of the atmosphere from the ground up.",
+     "a": "Troposphere, stratosphere, mesosphere, thermosphere.",
+     "qAf": "Noem die vier hooflae van die atmosfeer van die grond af boontoe.",
+     "aAf": "Troposfeer, stratosfeer, mesosfeer, termosfeer."
+    },
+    {
+     "id": "atmosphere-03",
+     "q": "In which layer does weather happen?",
+     "a": "The troposphere.",
+     "qAf": "In watter laag kom die weer voor?",
+     "aAf": "Die troposfeer."
+    },
+    {
+     "id": "atmosphere-04",
+     "q": "In which layer is the ozone layer, and what does it do?",
+     "a": "The stratosphere. It absorbs harmful ultraviolet radiation from the Sun.",
+     "qAf": "In watter laag is die osoonlaag, en wat doen dit?",
+     "aAf": "Die stratosfeer. Dit absorbeer skadelike ultravioletstraling van die Son."
+    },
+    {
+     "id": "atmosphere-05",
+     "q": "How does the temperature change as you go up through the troposphere and the stratosphere?",
+     "a": "Troposphere: it drops. Stratosphere: it rises, because ozone absorbs UV.",
+     "qAf": "Hoe verander die temperatuur as jy deur die troposfeer en die stratosfeer opgaan?",
+     "aAf": "Troposfeer: dit daal. Stratosfeer: dit styg, omdat osoon UV absorbeer."
+    },
+    {
+     "id": "atmosphere-06",
+     "q": "In which layer do most meteors burn up?",
+     "a": "The mesosphere.",
+     "qAf": "In watter laag brand die meeste meteore uit?",
+     "aAf": "Die mesosfeer."
+    },
+    {
+     "id": "atmosphere-07",
+     "q": "What happens to air pressure as you go higher?",
+     "a": "It becomes lower, because there is less air above you.",
+     "qAf": "Wat gebeur met lugdruk as jy hoër gaan?",
+     "aAf": "Dit word laer, omdat daar minder lug bo jou is."
+    },
+    {
+     "id": "atmosphere-08",
+     "q": "Which substances damaged the ozone layer, and which agreement limited them?",
+     "a": "CFCs. The Montreal Protocol (1987).",
+     "qAf": "Watter stowwe het die osoonlaag beskadig, en watter ooreenkoms het hulle beperk?",
+     "aAf": "CFK’s. Die Montreal-protokol (1987)."
+    },
+    {
+     "id": "atmosphere-09",
+     "q": "Name three greenhouse gases.",
+     "a": "Carbon dioxide, methane and water vapour.",
+     "qAf": "Noem drie kweekhuisgasse.",
+     "aAf": "Koolstofdioksied, metaan en waterdamp."
+    }
+   ]
+  },
+  {
+   "lesson": "climate-change",
+   "title": {
+    "en": "Climate change",
+    "af": "Klimaatsverandering"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "climate-change-01",
+     "q": "What is the greenhouse effect?",
+     "a": "Gases in the atmosphere absorb heat that the Earth gives off, and keep the planet warm.",
+     "qAf": "Wat is die kweekhuiseffek?",
+     "aAf": "Gasse in die atmosfeer absorbeer hitte wat die Aarde afgee, en hou die planeet warm."
+    },
+    {
+     "id": "climate-change-02",
+     "q": "Is the natural greenhouse effect good or bad for life?",
+     "a": "Good. Without it the average temperature would be about −18 °C instead of about 15 °C.",
+     "qAf": "Is die natuurlike kweekhuiseffek goed of sleg vir lewe?",
+     "aAf": "Goed. Daarsonder sou die gemiddelde temperatuur omtrent −18 °C in plaas van omtrent 15 °C wees."
+    },
+    {
+     "id": "climate-change-03",
+     "q": "What is the enhanced greenhouse effect?",
+     "a": "Extra greenhouse gases from human activities trap more heat, which causes global warming.",
+     "qAf": "Wat is die versterkte kweekhuiseffek?",
+     "aAf": "Ekstra kweekhuisgasse van menslike aktiwiteite hou meer hitte vas, wat globale verwarming veroorsaak."
+    },
+    {
+     "id": "climate-change-04",
+     "q": "Which human activities add the most carbon dioxide to the air?",
+     "a": "Burning fossil fuels and cutting down forests.",
+     "qAf": "Watter menslike aktiwiteite voeg die meeste koolstofdioksied by die lug?",
+     "aAf": "Die verbranding van fossielbrandstowwe en ontbossing."
+    },
+    {
+     "id": "climate-change-05",
+     "q": "Name two important sources of methane.",
+     "a": "Cattle and rubbish dumps. Rice fields are also a source.",
+     "qAf": "Noem twee belangrike bronne van metaan.",
+     "aAf": "Beeste en vullishope. Ryslande is ook ’n bron."
+    },
+    {
+     "id": "climate-change-06",
+     "q": "Give three pieces of evidence for climate change.",
+     "a": "Rising average temperatures, melting ice and rising sea levels.",
+     "qAf": "Gee drie bewyse vir klimaatsverandering.",
+     "aAf": "Stygende gemiddelde temperature, smeltende ys en stygende seevlakke."
+    },
+    {
+     "id": "climate-change-07",
+     "q": "Why does the sea level rise? Give two reasons.",
+     "a": "Ice on land melts, and sea water expands as it gets warmer.",
+     "qAf": "Hoekom styg die seevlak? Gee twee redes.",
+     "aAf": "Ys op land smelt, en seewater sit uit as dit warmer word."
+    },
+    {
+     "id": "climate-change-08",
+     "q": "What is the difference between the ozone problem and global warming?",
+     "a": "Ozone damage lets in more UV. Global warming is caused by greenhouse gases that trap heat.",
+     "qAf": "Wat is die verskil tussen die osoonprobleem en globale verwarming?",
+     "aAf": "Osoonskade laat meer UV in. Globale verwarming word veroorsaak deur kweekhuisgasse wat hitte vashou."
+    },
+    {
+     "id": "climate-change-09",
+     "q": "What is the aim of the Paris Agreement (2015)?",
+     "a": "To keep global warming well below 2 °C, and to try to limit it to 1,5 °C.",
+     "qAf": "Wat is die doel van die Parys-ooreenkoms (2015)?",
+     "aAf": "Om globale verwarming ver onder 2 °C te hou, en te probeer om dit tot 1,5 °C te beperk."
+    }
+   ]
+  },
+  {
+   "lesson": "geological-history",
+   "title": {
+    "en": "Fossils and geological history",
+    "af": "Fossiele en geologiese geskiedenis"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "geological-history-01",
+     "q": "What is a fossil?",
+     "a": "The preserved remains or traces of an organism that lived long ago.",
+     "qAf": "Wat is ’n fossiel?",
+     "aAf": "Die bewaarde oorblyfsels of spore van ’n organisme wat lank gelede geleef het."
+    },
+    {
+     "id": "geological-history-02",
+     "q": "What is a trace fossil? Give an example.",
+     "a": "A sign of an organism’s activity, such as a footprint or a burrow.",
+     "qAf": "Wat is ’n spoorfossiel? Gee ’n voorbeeld.",
+     "aAf": "’n Teken van ’n organisme se aktiwiteit, soos ’n voetspoor of ’n tonnel."
+    },
+    {
+     "id": "geological-history-03",
+     "q": "In which type of rock are most fossils found?",
+     "a": "In sedimentary rock.",
+     "qAf": "In watter rotssoort kom die meeste fossiele voor?",
+     "aAf": "In sedimentêre gesteente."
+    },
+    {
+     "id": "geological-history-04",
+     "q": "How does a fossil form? Name the main steps.",
+     "a": "The organism is buried quickly, the soft parts rot, minerals replace the hard parts, and later erosion exposes it.",
+     "qAf": "Hoe vorm ’n fossiel? Noem die hoofstappe.",
+     "aAf": "Die organisme word vinnig begrawe, die sagte dele verrot, minerale vervang die harde dele, en later lê erosie dit bloot."
+    },
+    {
+     "id": "geological-history-05",
+     "q": "What does the law of superposition say?",
+     "a": "In undisturbed rock, the oldest layer is at the bottom and the youngest is at the top.",
+     "qAf": "Wat sê die wet van superposisie?",
+     "aAf": "In onversteurde rots is die oudste laag onder en die jongste laag bo."
+    },
+    {
+     "id": "geological-history-06",
+     "q": "What is the difference between relative and absolute dating?",
+     "a": "Relative: older or younger than something else. Absolute: an age in years, for example by radiometric dating.",
+     "qAf": "Wat is die verskil tussen relatiewe en absolute datering?",
+     "aAf": "Relatief: ouer of jonger as iets anders. Absoluut: ’n ouderdom in jare, byvoorbeeld deur radiometriese datering."
+    },
+    {
+     "id": "geological-history-07",
+     "q": "What makes a good index fossil?",
+     "a": "It was common and widespread, but lived for only a short time.",
+     "qAf": "Wat maak ’n goeie indeksfossiel?",
+     "aAf": "Dit was volop en wydverspreid, maar het net ’n kort tyd lank geleef."
+    },
+    {
+     "id": "geological-history-08",
+     "q": "How old is the Earth?",
+     "a": "About 4,6 billion years.",
+     "qAf": "Hoe oud is die Aarde?",
+     "aAf": "Omtrent 4,6 miljard jaar."
+    },
+    {
+     "id": "geological-history-09",
+     "q": "In which era did the dinosaurs live, and when did it end?",
+     "a": "The Mesozoic. It ended about 66 million years ago.",
+     "qAf": "In watter era het die dinosourusse geleef, en wanneer het dit geëindig?",
+     "aAf": "Die Mesosoïese Era. Dit het omtrent 66 miljoen jaar gelede geëindig."
+    }
+   ]
+  },
+  {
+   "lesson": "life-cycle-of-stars",
+   "title": {
+    "en": "The life cycle of a star",
+    "af": "Die lewensiklus van ’n ster"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "life-cycle-of-stars-01",
+     "q": "Where do stars form?",
+     "a": "In a nebula, a huge cloud of gas and dust.",
+     "qAf": "Waar vorm sterre?",
+     "aAf": "In ’n newel, ’n reusagtige wolk van gas en stof."
+    },
+    {
+     "id": "life-cycle-of-stars-02",
+     "q": "What pulls the gas of a nebula together?",
+     "a": "Gravity.",
+     "qAf": "Wat trek die gas van ’n newel saam?",
+     "aAf": "Swaartekrag."
+    },
+    {
+     "id": "life-cycle-of-stars-03",
+     "q": "When does a protostar become a star?",
+     "a": "When its core is hot enough for nuclear fusion to start.",
+     "qAf": "Wanneer word ’n protoster ’n ster?",
+     "aAf": "As sy kern warm genoeg is dat kernfusie begin."
+    },
+    {
+     "id": "life-cycle-of-stars-04",
+     "q": "What happens during the main sequence?",
+     "a": "Hydrogen changes into helium in the core. This is the longest stage of a star’s life.",
+     "qAf": "Wat gebeur tydens die hoofreeks?",
+     "aAf": "Waterstof verander in helium in die kern. Dit is die langste stadium van ’n ster se lewe."
+    },
+    {
+     "id": "life-cycle-of-stars-05",
+     "q": "Put the life of a star like the Sun in order.",
+     "a": "Nebula, protostar, main sequence, red giant, planetary nebula, white dwarf.",
+     "qAf": "Plaas die lewe van ’n ster soos die Son in volgorde.",
+     "aAf": "Newel, protoster, hoofreeks, rooi reus, planetêre newel, witdwerg."
+    },
+    {
+     "id": "life-cycle-of-stars-06",
+     "q": "How does a very massive star end its life?",
+     "a": "It becomes a red supergiant and explodes as a supernova. A neutron star or a black hole stays behind.",
+     "qAf": "Hoe eindig die lewe van ’n baie massiewe ster?",
+     "aAf": "Dit word ’n rooi superreus en ontplof as ’n supernova. ’n Neutronster of ’n swart gat bly agter."
+    },
+    {
+     "id": "life-cycle-of-stars-07",
+     "q": "Which lives longer: a massive star or a small star? Why?",
+     "a": "A small star. A massive star uses its fuel much faster.",
+     "qAf": "Wat leef langer: ’n massiewe ster of ’n klein ster? Hoekom?",
+     "aAf": "’n Klein ster. ’n Massiewe ster gebruik sy brandstof baie vinniger op."
+    },
+    {
+     "id": "life-cycle-of-stars-08",
+     "q": "What does the colour of a star tell us?",
+     "a": "Its surface temperature. Blue stars are the hottest and red stars are the coolest.",
+     "qAf": "Wat sê die kleur van ’n ster vir ons?",
+     "aAf": "Sy oppervlaktemperatuur. Blou sterre is die warmste en rooi sterre die koelste."
+    },
+    {
+     "id": "life-cycle-of-stars-09",
+     "q": "What is a black hole?",
+     "a": "An object with such strong gravity that not even light can escape from it.",
+     "qAf": "Wat is ’n swart gat?",
+     "aAf": "’n Voorwerp met sulke sterk swaartekrag dat selfs lig nie daaruit kan ontsnap nie."
+    }
+   ]
+  }
+ ]
+}

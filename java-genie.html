@@ -2349,7 +2349,8 @@ n.move();</div>
         <div class="tut-dot" data-adv-slide="7"></div>
         <div class="tut-dot" data-adv-slide="8"></div>
         <div class="tut-dot" data-adv-slide="9"></div>
-        <span id="advancedStepLabel" style="margin-left:auto;font-size:11px;font-weight:600;color:rgba(221,225,240,0.35);">Step 1 of 10</span>
+        <div class="tut-dot" data-adv-slide="10"></div>
+        <span id="advancedStepLabel" style="margin-left:auto;font-size:11px;font-weight:600;color:rgba(221,225,240,0.35);">Step 1 of 11</span>
       </div>
 
       <div id="advancedSlides">
@@ -2667,10 +2668,69 @@ while(<span class="fill-slot" data-slot="0"></span>) {
           </div>
         </div>
 
-        <!-- ── Adv 9: Methods with parameters ── -->
+        <!-- ── Adv 9: drawSquare(size) and abstraction ── -->
         <div class="tut-slide">
-          <h3><span class="step-num">10</span> Methods with Parameters</h3>
-          <p>A method with <strong>parameters</strong> is like a machine with dials — you pass in different values each time you call it and it does different work. This makes your code extremely flexible.</p>
+          <h3><span class="step-num">10</span> Parameters: One Method, Any Size</h3>
+          <p>On the last slide, <code>drawSquare</code> could only draw a square of 10 steps. Do you need a new method for each size? No. Give the method a <strong>parameter</strong> for the size:</p>
+          <div class="tut-code">static void drawSquare(Pen n, int size) {
+  for(int side = 0; side &lt; 4; side++) {
+    for(int step = 0; step &lt; size; step++) { n.move(); }
+    n.turnRight(90);
+  }
+}
+
+// In main, you choose the size each time:
+drawSquare(n, 5);     // a small square
+drawSquare(n, 15);    // a big square, same method</div>
+          <div class="tut-callout info">💡 This is <strong>abstraction</strong>: you hide the details and keep what matters. When you write <code>drawSquare(n, 15)</code> you think about <em>what</em> you want, not about four sides and four turns.</div>
+          <div class="tut-action-row">
+            <button class="tut-action-btn adv-tutorial-load" data-example="square_sizes">📥 Load squares of different sizes</button>
+            <button class="tut-action-btn adv-tutorial-load" data-example="square_windmill">📥 Load paper windmill</button>
+          </div>
+          <p>The paper windmill is eight squares around one point, with a turn of 45° after each one. Because the square is a method, the main program stays short:</p>
+          <div class="tut-code">for(int blade = 0; blade &lt; 8; blade++) {
+  drawSquare(n, 14);
+  n.turnRight(45);
+}</div>
+          <div class="tut-callout tip">🎮 Load the windmill and change <strong>only the 14</strong>. The whole windmill gets bigger or smaller. Then try 6 blades: how many degrees must it turn after each one?</div>
+          <p><strong>Interactive:</strong> click the tokens in the right order to write a method that can draw a line of any length.</p>
+          <div class="tut-fill-blank" data-answer='["int length","step &lt; length"]'>
+            <div class="fill-code">static void drawLine(Pen n, <span class="fill-slot" data-slot="0"></span>) {
+  for(int step = 0; <span class="fill-slot" data-slot="1"></span>; step++) { n.move(); }
+}</div>
+            <div class="fill-bank">
+              <button class="fill-token">step &lt; 10</button>
+              <button class="fill-token">int length</button>
+              <button class="fill-token">step &lt; length</button>
+              <button class="fill-token">length</button>
+            </div>
+            <button class="parsons-reset fill-reset" style="margin-top:6px;">↩ Reset</button>
+            <div class="fill-feedback"></div>
+          </div>
+          <div class="tutorial-quiz">
+            <p class="quiz-question">🧩 Your program calls <code>drawSquare(n, 8)</code>. What happens to the 8?</p>
+            <div class="quiz-options">
+              <button class="quiz-btn" data-correct="false">The method is called eight times in a row</button>
+              <button class="quiz-btn" data-correct="false">The square gets eight sides instead of four</button>
+              <button class="quiz-btn" data-correct="true">The parameter size gets the value 8, so each side is 8 steps</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="tutorial-quiz">
+            <p class="quiz-question">🧩 Why is using <code>drawSquare(n, size)</code> a good example of abstraction?</p>
+            <div class="quiz-options">
+              <button class="quiz-btn" data-correct="true">You use the method without thinking about the steps inside it</button>
+              <button class="quiz-btn" data-correct="false">You break the program into the smallest possible lines</button>
+              <button class="quiz-btn" data-correct="false">You look for something that repeats in the drawing</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+
+        <!-- ── Adv 10: More than one parameter ── -->
+        <div class="tut-slide">
+          <h3><span class="step-num">11</span> More Than One Parameter</h3>
+          <p>A method with <strong>parameters</strong> is like a machine with dials — you pass in different values each time you call it and it does different work. With a second dial, for the number of sides, one method can draw many shapes.</p>
           <div class="tut-code">// One method that draws ANY regular polygon:
 static void drawPolygon(Pen n, int sides, int stepSize) {
   int turn = 360 / sides;
@@ -3652,7 +3712,63 @@ const examples = {
   }
 }`,
 
-  // ── params_polygon (Advanced tutorial, slide 10) ──────────────────────────
+  // ── square_sizes, square_windmill (Advanced tutorial, slide 10) ───────────
+  square_sizes:
+`public class SquareSizes {
+  public static void main(String[] args) {
+    Pen n = new Pen();
+    n.penUp();
+    n.setPosition(6, 12);
+    n.penDown();
+    drawSquare(n, 5);       // a small square
+
+    n.penUp();
+    n.setPosition(18, 12);
+    n.penDown();
+    n.setColor(16, 185, 129);
+    drawSquare(n, 15);      // a big square, same method
+
+    n.penUp();
+    n.setPosition(42, 12);
+    n.penDown();
+    n.setColor(239, 68, 68);
+    drawSquare(n, 25);      // bigger still
+  }
+
+  // size decides how long each side is:
+  static void drawSquare(Pen n, int size) {
+    for(int side = 0; side < 4; side++) {
+      for(int step = 0; step < size; step++) { n.move(); }
+      n.turnRight(90);
+    }
+  }
+}`,
+
+  square_windmill:
+`public class PaperWindmill {
+  public static void main(String[] args) {
+    Pen n = new Pen();
+    n.penUp();
+    n.setPosition(38, 24);
+    n.penDown();
+    n.setColor(37, 99, 235);
+
+    // Eight squares around one point. Change only the 14:
+    for(int blade = 0; blade < 8; blade++) {
+      drawSquare(n, 14);
+      n.turnRight(45);
+    }
+  }
+
+  static void drawSquare(Pen n, int size) {
+    for(int side = 0; side < 4; side++) {
+      for(int step = 0; step < size; step++) { n.move(); }
+      n.turnRight(90);
+    }
+  }
+}`,
+
+  // ── params_polygon (Advanced tutorial, slide 11) ──────────────────────────
   params_polygon:
 `public class Params {
   public static void main(String[] args) {

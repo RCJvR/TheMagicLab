@@ -1,0 +1,808 @@
+{
+ "id": "science-sage-gr10-life",
+ "decks": [
+  {
+   "lesson": "chemistry-of-life",
+   "title": {
+    "en": "The chemistry of life",
+    "af": "Die chemie van die lewe"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "chemistry-of-life-01",
+     "q": "What is the difference between organic and inorganic compounds?",
+     "a": "Organic: contain carbon and hydrogen, such as carbohydrates. Inorganic: usually do not, such as water and mineral salts.",
+     "qAf": "Wat is die verskil tussen organiese en anorganiese verbindings?",
+     "aAf": "Organies: bevat koolstof en waterstof, soos koolhidrate. Anorganies: gewoonlik nie, soos water en mineraalsoute."
+    },
+    {
+     "id": "chemistry-of-life-02",
+     "q": "Name the elements and building blocks of carbohydrates.",
+     "a": "C, H and O. Monosaccharides, such as glucose.",
+     "qAf": "Noem die elemente en boustene van koolhidrate.",
+     "aAf": "C, H en O. Monosakkariede, soos glukose."
+    },
+    {
+     "id": "chemistry-of-life-03",
+     "q": "Name the elements and building blocks of proteins.",
+     "a": "C, H, O and N (sometimes S and P). Amino acids.",
+     "qAf": "Noem die elemente en boustene van proteïene.",
+     "aAf": "C, H, O en N (soms S en P). Aminosure."
+    },
+    {
+     "id": "chemistry-of-life-04",
+     "q": "What does a fat (lipid) molecule consist of?",
+     "a": "One glycerol molecule and three fatty acids.",
+     "qAf": "Waaruit bestaan ’n vetmolekuul (lipied)?",
+     "aAf": "Een gliserolmolekuul en drie vetsure."
+    },
+    {
+     "id": "chemistry-of-life-05",
+     "q": "What is an enzyme?",
+     "a": "A protein that acts as a biological catalyst: it speeds up a reaction and is not used up.",
+     "qAf": "Wat is ’n ensiem?",
+     "aAf": "’n Proteïen wat as biologiese katalisator werk: dit versnel ’n reaksie en word nie opgebruik nie."
+    },
+    {
+     "id": "chemistry-of-life-06",
+     "q": "Explain the lock-and-key model.",
+     "a": "The substrate fits exactly into the active site of the enzyme, so each enzyme works on one substrate only.",
+     "qAf": "Verduidelik die slot-en-sleutel-model.",
+     "aAf": "Die substraat pas presies in die aktiewe setel van die ensiem, dus werk elke ensiem net op een substraat."
+    },
+    {
+     "id": "chemistry-of-life-07",
+     "q": "What happens to an enzyme at a temperature that is too high?",
+     "a": "It denatures: its shape changes, so the substrate no longer fits.",
+     "qAf": "Wat gebeur met ’n ensiem by ’n te hoë temperatuur?",
+     "aAf": "Dit denatureer: sy vorm verander, dus pas die substraat nie meer nie."
+    },
+    {
+     "id": "chemistry-of-life-08",
+     "q": "How do you test for starch, glucose, protein and fat?",
+     "a": "Starch: iodine turns blue-black. Glucose: Benedict’s turns orange or brick red. Protein: Biuret turns violet. Fat: a translucent spot on paper.",
+     "qAf": "Hoe toets jy vir stysel, glukose, proteïen en vet?",
+     "aAf": "Stysel: jodium word blou-swart. Glukose: Benedict word oranje of baksteenrooi. Proteïen: Biuret word violet. Vet: ’n deurskynende kol op papier."
+    },
+    {
+     "id": "chemistry-of-life-09",
+     "q": "Name three functions of water in living organisms.",
+     "a": "It is a solvent, it transports substances, and it helps to control body temperature.",
+     "qAf": "Noem drie funksies van water in lewende organismes.",
+     "aAf": "Dit is ’n oplosmiddel, dit vervoer stowwe, en dit help om liggaamstemperatuur te beheer."
+    },
+    {
+     "id": "chemistry-of-life-10",
+     "q": "What do deficiencies of vitamin A, vitamin C and vitamin D cause?",
+     "a": "A: night blindness. C: scurvy. D: rickets.",
+     "qAf": "Wat veroorsaak tekorte aan vitamien A, vitamien C en vitamien D?",
+     "aAf": "A: nagblindheid. C: skeurbuik. D: ragitis."
+    }
+   ]
+  },
+  {
+   "lesson": "cell-structure",
+   "title": {
+    "en": "The cell",
+    "af": "Die sel"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "cell-structure-01",
+     "q": "How does an electron microscope differ from a light microscope?",
+     "a": "It uses a beam of electrons and shows much more detail, but the specimen must be dead.",
+     "qAf": "Hoe verskil ’n elektronmikroskoop van ’n ligmikroskoop?",
+     "aAf": "Dit gebruik ’n elektronstraal en wys baie meer detail, maar die monster moet dood wees."
+    },
+    {
+     "id": "cell-structure-02",
+     "q": "Describe the fluid-mosaic model of the cell membrane.",
+     "a": "A double layer of phospholipids with proteins that are embedded in it and can move.",
+     "qAf": "Beskryf die vloeibare-mosaïekmodel van die selmembraan.",
+     "aAf": "’n Dubbele laag fosfolipiede met proteïene wat daarin ingebed is en kan beweeg."
+    },
+    {
+     "id": "cell-structure-03",
+     "q": "What do ribosomes do?",
+     "a": "They make proteins.",
+     "qAf": "Wat doen ribosome?",
+     "aAf": "Hulle maak proteïene."
+    },
+    {
+     "id": "cell-structure-04",
+     "q": "What is the difference between rough and smooth ER?",
+     "a": "Rough ER has ribosomes and transports proteins. Smooth ER has none and makes lipids.",
+     "qAf": "Wat is die verskil tussen growwe en gladde ER?",
+     "aAf": "Growwe ER het ribosome en vervoer proteïene. Gladde ER het nie en maak lipiede."
+    },
+    {
+     "id": "cell-structure-05",
+     "q": "What does the Golgi body do?",
+     "a": "It processes, packs and secretes substances such as proteins.",
+     "qAf": "Wat doen die Golgi-liggaam?",
+     "aAf": "Dit verwerk, verpak en skei stowwe soos proteïene af."
+    },
+    {
+     "id": "cell-structure-06",
+     "q": "Name the three types of plastids and what each does.",
+     "a": "Chloroplasts: photosynthesis. Chromoplasts: colour. Leucoplasts: store starch.",
+     "qAf": "Noem die drie tipes plastiede en wat elkeen doen.",
+     "aAf": "Chloroplaste: fotosintese. Chromoplaste: kleur. Leukoplaste: stoor stysel."
+    },
+    {
+     "id": "cell-structure-07",
+     "q": "Define osmosis.",
+     "a": "The movement of water molecules from a high to a low water potential through a selectively permeable membrane.",
+     "qAf": "Definieer osmose.",
+     "aAf": "Die beweging van watermolekules van ’n hoë na ’n lae waterpotensiaal deur ’n selektief-deurlatende membraan."
+    },
+    {
+     "id": "cell-structure-08",
+     "q": "How does active transport differ from diffusion?",
+     "a": "It moves substances against the concentration gradient and needs energy (ATP).",
+     "qAf": "Hoe verskil aktiewe vervoer van diffusie?",
+     "aAf": "Dit beweeg stowwe teen die konsentrasiegradiënt en benodig energie (ATP)."
+    },
+    {
+     "id": "cell-structure-09",
+     "q": "What happens to a plant cell in pure water, and in a concentrated solution?",
+     "a": "Pure water: it becomes turgid. Concentrated solution: it loses water and plasmolyses.",
+     "qAf": "Wat gebeur met ’n plantsel in suiwer water, en in ’n gekonsentreerde oplossing?",
+     "aAf": "Suiwer water: dit word turgied. Gekonsentreerde oplossing: dit verloor water en ondergaan plasmolise."
+    },
+    {
+     "id": "cell-structure-10",
+     "q": "Why does a red blood cell burst in pure water, but not a plant cell?",
+     "a": "A red blood cell has no cell wall to resist the pressure.",
+     "qAf": "Hoekom bars ’n rooibloedsel in suiwer water, maar nie ’n plantsel nie?",
+     "aAf": "’n Rooibloedsel het geen selwand om die druk te weerstaan nie."
+    }
+   ]
+  },
+  {
+   "lesson": "cell-division-mitosis",
+   "title": {
+    "en": "Cell division: mitosis",
+    "af": "Seldeling: mitose"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "cell-division-mitosis-01",
+     "q": "What is mitosis?",
+     "a": "The division of a nucleus into two nuclei that are genetically identical to the original.",
+     "qAf": "Wat is mitose?",
+     "aAf": "Die deling van ’n kern in twee kerne wat geneties identies aan die oorspronklike een is."
+    },
+    {
+     "id": "cell-division-mitosis-02",
+     "q": "What happens during interphase?",
+     "a": "The cell grows and carries out its functions, and the DNA replicates.",
+     "qAf": "Wat gebeur tydens interfase?",
+     "aAf": "Die sel groei en verrig sy funksies, en die DNS repliseer."
+    },
+    {
+     "id": "cell-division-mitosis-03",
+     "q": "Name the four phases of mitosis in order.",
+     "a": "Prophase, metaphase, anaphase, telophase.",
+     "qAf": "Noem die vier fases van mitose in volgorde.",
+     "aAf": "Profase, metafase, anafase, telofase."
+    },
+    {
+     "id": "cell-division-mitosis-04",
+     "q": "What do you see during metaphase?",
+     "a": "The chromosomes line up on the equator of the cell, attached to spindle fibres.",
+     "qAf": "Wat sien jy tydens metafase?",
+     "aAf": "Die chromosome lê op die ewenaar van die sel, aan spoeldrade geheg."
+    },
+    {
+     "id": "cell-division-mitosis-05",
+     "q": "What happens during anaphase?",
+     "a": "The centromeres split, and the chromatids are pulled to opposite poles.",
+     "qAf": "Wat gebeur tydens anafase?",
+     "aAf": "Die sentromere verdeel, en die chromatiede word na teenoorgestelde pole getrek."
+    },
+    {
+     "id": "cell-division-mitosis-06",
+     "q": "What is cytokinesis, and how does it differ in plant and animal cells?",
+     "a": "The division of the cytoplasm. Animal cells pinch in. Plant cells form a cell plate.",
+     "qAf": "Wat is sitokinese, en hoe verskil dit by plant- en dierselle?",
+     "aAf": "Die deling van die sitoplasma. Dierselle snoer in. Plantselle vorm ’n selplaat."
+    },
+    {
+     "id": "cell-division-mitosis-07",
+     "q": "Why is mitosis important? Give three reasons.",
+     "a": "For growth, for repair and replacement of cells, and for asexual reproduction in some organisms.",
+     "qAf": "Hoekom is mitose belangrik? Gee drie redes.",
+     "aAf": "Vir groei, vir herstel en vervanging van selle, en vir ongeslagtelike voortplanting by sommige organismes."
+    },
+    {
+     "id": "cell-division-mitosis-08",
+     "q": "A cell with 46 chromosomes divides by mitosis. How many does each daughter cell have?",
+     "a": "46",
+     "qAf": "’n Sel met 46 chromosome deel deur mitose. Hoeveel het elke dogtersel?",
+     "aAf": "46"
+    },
+    {
+     "id": "cell-division-mitosis-09",
+     "q": "What is cancer?",
+     "a": "Uncontrolled cell division that forms a tumour, which can spread to other parts.",
+     "qAf": "Wat is kanker?",
+     "aAf": "Onbeheerde seldeling wat ’n gewas vorm, wat na ander dele kan versprei."
+    },
+    {
+     "id": "cell-division-mitosis-10",
+     "q": "Name three treatments for cancer.",
+     "a": "Surgery, chemotherapy and radiotherapy.",
+     "qAf": "Noem drie behandelings vir kanker.",
+     "aAf": "Chirurgie, chemoterapie en radioterapie."
+    }
+   ]
+  },
+  {
+   "lesson": "plant-animal-tissues",
+   "title": {
+    "en": "Plant and animal tissues",
+    "af": "Plant- en dierweefsels"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "plant-animal-tissues-01",
+     "q": "What is a tissue?",
+     "a": "A group of similar cells that work together to do a particular job.",
+     "qAf": "Wat is ’n weefsel?",
+     "aAf": "’n Groep soortgelyke selle wat saamwerk om ’n bepaalde funksie te verrig."
+    },
+    {
+     "id": "plant-animal-tissues-02",
+     "q": "What is cell differentiation?",
+     "a": "The process in which cells develop a structure that suits a specific function.",
+     "qAf": "Wat is seldifferensiasie?",
+     "aAf": "Die proses waarin selle ’n struktuur ontwikkel wat by ’n spesifieke funksie pas."
+    },
+    {
+     "id": "plant-animal-tissues-03",
+     "q": "What does meristematic tissue do, and where is it found?",
+     "a": "Its cells divide for growth. It is in root tips, stem tips and the cambium.",
+     "qAf": "Wat doen meristematiese weefsel, en waar kom dit voor?",
+     "aAf": "Sy selle deel vir groei. Dit is in wortelpunte, stingelpunte en die kambium."
+    },
+    {
+     "id": "plant-animal-tissues-04",
+     "q": "What do xylem and phloem transport?",
+     "a": "Xylem: water and mineral salts. Phloem: manufactured food (sucrose).",
+     "qAf": "Wat vervoer xileem en floëem?",
+     "aAf": "Xileem: water en mineraalsoute. Floëem: vervaardigde voedsel (sukrose)."
+    },
+    {
+     "id": "plant-animal-tissues-05",
+     "q": "How do parenchyma, collenchyma and sclerenchyma differ?",
+     "a": "Parenchyma: thin walls, stores and packs. Collenchyma: thick corners, flexible support. Sclerenchyma: lignified and dead, strong support.",
+     "qAf": "Hoe verskil parenchiem, kollenchiem en sklerenchiem?",
+     "aAf": "Parenchiem: dun wande, stoor en vul op. Kollenchiem: verdikte hoeke, buigbare steun. Sklerenchiem: verhout en dood, sterk steun."
+    },
+    {
+     "id": "plant-animal-tissues-06",
+     "q": "Name the four main types of animal tissue.",
+     "a": "Epithelial, connective, muscle and nerve tissue.",
+     "qAf": "Noem die vier hooftipes dierweefsel.",
+     "aAf": "Epiteel-, bind-, spier- en senuweeweefsel."
+    },
+    {
+     "id": "plant-animal-tissues-07",
+     "q": "Where are the three types of muscle tissue found?",
+     "a": "Skeletal: attached to bones. Smooth: walls of the gut and blood vessels. Cardiac: the heart.",
+     "qAf": "Waar kom die drie tipes spierweefsel voor?",
+     "aAf": "Skeletspier: aan bene geheg. Gladde spier: wande van die derm en bloedvate. Hartspier: die hart."
+    },
+    {
+     "id": "plant-animal-tissues-08",
+     "q": "How is the squamous epithelium of the lungs suited to its job?",
+     "a": "It is one thin, flat layer, so gases diffuse through it quickly.",
+     "qAf": "Hoe is die plaveiselepiteel van die longe by sy funksie aangepas?",
+     "aAf": "Dit is een dun, plat laag, dus diffundeer gasse vinnig daardeur."
+    },
+    {
+     "id": "plant-animal-tissues-09",
+     "q": "What are stem cells?",
+     "a": "Undifferentiated cells that can divide and develop into different types of cells.",
+     "qAf": "Wat is stamselle?",
+     "aAf": "Ongedifferensieerde selle wat kan deel en in verskillende tipes selle kan ontwikkel."
+    },
+    {
+     "id": "plant-animal-tissues-10",
+     "q": "What do guard cells do?",
+     "a": "They open and close the stomata, and so control gas exchange and water loss.",
+     "qAf": "Wat doen sluitselle?",
+     "aAf": "Hulle maak die huidmondjies oop en toe, en beheer so gasuitruiling en waterverlies."
+    }
+   ]
+  },
+  {
+   "lesson": "transport-in-plants",
+   "title": {
+    "en": "Support and transport in plants",
+    "af": "Ondersteuning en vervoer in plante"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "transport-in-plants-01",
+     "q": "What is transpiration?",
+     "a": "The loss of water vapour from the aerial parts of a plant, mostly through the stomata.",
+     "qAf": "Wat is transpirasie?",
+     "aAf": "Die verlies van waterdamp uit die bogrondse dele van ’n plant, meestal deur die huidmondjies."
+    },
+    {
+     "id": "transport-in-plants-02",
+     "q": "Which four factors affect the rate of transpiration, and how?",
+     "a": "Higher temperature, more light and more wind increase it. Higher humidity decreases it.",
+     "qAf": "Watter vier faktore beïnvloed die transpirasietempo, en hoe?",
+     "aAf": "Hoër temperatuur, meer lig en meer wind verhoog dit. Hoër humiditeit verlaag dit."
+    },
+    {
+     "id": "transport-in-plants-03",
+     "q": "Which forces move water up the xylem?",
+     "a": "Root pressure, capillarity and, mostly, transpiration pull (with cohesion and adhesion).",
+     "qAf": "Watter kragte beweeg water in die xileem op?",
+     "aAf": "Worteldruk, kapillariteit en, meestal, transpirasiesuigkrag (met kohesie en adhesie)."
+    },
+    {
+     "id": "transport-in-plants-04",
+     "q": "How do root hairs absorb water?",
+     "a": "By osmosis. Their long extensions give a large surface area.",
+     "qAf": "Hoe absorbeer wortelhare water?",
+     "aAf": "Deur osmose. Hulle lang uitsteeksels gee ’n groot oppervlakte."
+    },
+    {
+     "id": "transport-in-plants-05",
+     "q": "What is translocation?",
+     "a": "The transport of manufactured food in the phloem from the leaves to the rest of the plant.",
+     "qAf": "Wat is translokasie?",
+     "aAf": "Die vervoer van vervaardigde voedsel in die floëem van die blare na die res van die plant."
+    },
+    {
+     "id": "transport-in-plants-06",
+     "q": "What does a potometer measure?",
+     "a": "The rate of water uptake, which is used to estimate the rate of transpiration.",
+     "qAf": "Wat meet ’n potometer?",
+     "aAf": "Die tempo van wateropname, wat gebruik word om die transpirasietempo te skat."
+    },
+    {
+     "id": "transport-in-plants-07",
+     "q": "Give three ways in which plants reduce water loss.",
+     "a": "A thick cuticle, sunken stomata, and small or rolled leaves (or thorns).",
+     "qAf": "Gee drie maniere waarop plante waterverlies verminder.",
+     "aAf": "’n Dik kutikula, versonke huidmondjies, en klein of opgerolde blare (of dorings)."
+    },
+    {
+     "id": "transport-in-plants-08",
+     "q": "What is wilting?",
+     "a": "Cells lose water and turgor pressure, so the plant goes limp.",
+     "qAf": "Wat is verwelking?",
+     "aAf": "Selle verloor water en turgordruk, dus word die plant slap."
+    },
+    {
+     "id": "transport-in-plants-09",
+     "q": "How do annual rings form?",
+     "a": "The cambium makes wide, light spring wood and narrow, dark autumn wood each year.",
+     "qAf": "Hoe vorm jaarringe?",
+     "aAf": "Die kambium maak elke jaar breë, ligte lentehout en smal, donker herfshout."
+    },
+    {
+     "id": "transport-in-plants-10",
+     "q": "How is the xylem vessel suited to transport water?",
+     "a": "It is a long, hollow, dead tube without end walls, strengthened with lignin.",
+     "qAf": "Hoe is die xileemvat aangepas om water te vervoer?",
+     "aAf": "Dit is ’n lang, hol, dooie buis sonder eindwande, met lignien versterk."
+    }
+   ]
+  },
+  {
+   "lesson": "support-systems-animals",
+   "title": {
+    "en": "Support systems in animals",
+    "af": "Ondersteuningstelsels in diere"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "support-systems-animals-01",
+     "q": "Name the three types of skeletons, with an example of each.",
+     "a": "Hydrostatic: earthworm. Exoskeleton: insect. Endoskeleton: human.",
+     "qAf": "Noem die drie tipes skelette, met ’n voorbeeld van elk.",
+     "aAf": "Hidrostaties: erdwurm. Eksoskelet: insek. Endoskelet: mens."
+    },
+    {
+     "id": "support-systems-animals-02",
+     "q": "What is a disadvantage of an exoskeleton?",
+     "a": "It cannot grow, so the animal must moult and is unprotected for a while.",
+     "qAf": "Wat is ’n nadeel van ’n eksoskelet?",
+     "aAf": "Dit kan nie groei nie, dus moet die dier vervel en is dit ’n ruk lank onbeskerm."
+    },
+    {
+     "id": "support-systems-animals-03",
+     "q": "Which bones form the axial and the appendicular skeleton?",
+     "a": "Axial: skull, vertebral column, ribs and sternum. Appendicular: girdles and limbs.",
+     "qAf": "Watter bene vorm die aksiale en die appendikulêre (aanhangende) skelet?",
+     "aAf": "Aksiaal: skedel, werwelkolom, ribbes en borsbeen. Appendikulêr: gordels en ledemate."
+    },
+    {
+     "id": "support-systems-animals-04",
+     "q": "Name five functions of the human skeleton.",
+     "a": "Support, protection, movement, mineral storage and the making of blood cells.",
+     "qAf": "Noem vyf funksies van die menslike skelet.",
+     "aAf": "Ondersteuning, beskerming, beweging, mineraalopberging en die vorming van bloedselle."
+    },
+    {
+     "id": "support-systems-animals-05",
+     "q": "What do ligaments and tendons connect?",
+     "a": "Ligaments: bone to bone. Tendons: muscle to bone.",
+     "qAf": "Wat verbind ligamente en senings?",
+     "aAf": "Ligamente: been aan been. Senings: spier aan been."
+    },
+    {
+     "id": "support-systems-animals-06",
+     "q": "Name four types of synovial joints, with examples.",
+     "a": "Ball-and-socket: hip. Hinge: elbow. Pivot: neck. Gliding: wrist.",
+     "qAf": "Noem vier tipes sinoviale gewrigte, met voorbeelde.",
+     "aAf": "Koeël-en-potjie: heup. Skarnier: elmboog. Spil: nek. Glygewrig: pols."
+    },
+    {
+     "id": "support-systems-animals-07",
+     "q": "What does synovial fluid do?",
+     "a": "It lubricates the joint and reduces friction.",
+     "qAf": "Wat doen sinoviale vloeistof?",
+     "aAf": "Dit smeer die gewrig en verminder wrywing."
+    },
+    {
+     "id": "support-systems-animals-08",
+     "q": "What does “antagonistic muscles” mean?",
+     "a": "A pair in which one contracts while the other relaxes, such as the biceps and triceps.",
+     "qAf": "Wat beteken “antagonistiese spiere”?",
+     "aAf": "’n Paar waarin een saamtrek terwyl die ander ontspan, soos die biseps en triseps."
+    },
+    {
+     "id": "support-systems-animals-09",
+     "q": "How do osteoporosis and arthritis differ?",
+     "a": "Osteoporosis: bones become weak and brittle. Arthritis: joints are inflamed and painful.",
+     "qAf": "Hoe verskil osteoporose en artritis?",
+     "aAf": "Osteoporose: bene word swak en bros. Artritis: gewrigte is ontsteek en pynlik."
+    },
+    {
+     "id": "support-systems-animals-10",
+     "q": "How are actin and myosin involved when a muscle contracts?",
+     "a": "The filaments slide over each other, so the muscle fibre shortens.",
+     "qAf": "Hoe is aktien en miosien betrokke as ’n spier saamtrek?",
+     "aAf": "Die filamente gly oor mekaar, dus word die spiervesel korter."
+    }
+   ]
+  },
+  {
+   "lesson": "transport-in-mammals",
+   "title": {
+    "en": "Transport in mammals",
+    "af": "Vervoer in soogdiere"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "transport-in-mammals-01",
+     "q": "What does “double circulation” mean?",
+     "a": "Blood passes through the heart twice in one full circuit: once to the lungs and once to the body.",
+     "qAf": "Wat beteken “dubbele bloedsomloop”?",
+     "aAf": "Bloed gaan twee keer deur die hart in een volledige rondte: een keer na die longe en een keer na die liggaam."
+    },
+    {
+     "id": "transport-in-mammals-02",
+     "q": "Trace the blood from the vena cava to the aorta.",
+     "a": "Right atrium, right ventricle, pulmonary artery, lungs, pulmonary vein, left atrium, left ventricle, aorta.",
+     "qAf": "Volg die bloed van die vena cava na die aorta.",
+     "aAf": "Regteratrium, regterventrikel, pulmonale slagaar, longe, pulmonale aar, linkeratrium, linkerventrikel, aorta."
+    },
+    {
+     "id": "transport-in-mammals-03",
+     "q": "What do the heart valves do?",
+     "a": "They prevent blood from flowing backwards.",
+     "qAf": "Wat doen die hartkleppe?",
+     "aAf": "Hulle voorkom dat bloed terugvloei."
+    },
+    {
+     "id": "transport-in-mammals-04",
+     "q": "What are systole and diastole?",
+     "a": "Systole: the heart muscle contracts. Diastole: it relaxes.",
+     "qAf": "Wat is sistool en diastool?",
+     "aAf": "Sistool: die hartspier trek saam. Diastool: dit ontspan."
+    },
+    {
+     "id": "transport-in-mammals-05",
+     "q": "Which artery carries deoxygenated blood?",
+     "a": "The pulmonary artery.",
+     "qAf": "Watter slagaar vervoer suurstofarme bloed?",
+     "aAf": "Die pulmonale slagaar."
+    },
+    {
+     "id": "transport-in-mammals-06",
+     "q": "Which vessels supply the heart muscle, and what happens when one is blocked?",
+     "a": "The coronary arteries. A blockage causes a heart attack.",
+     "qAf": "Watter vate voorsien die hartspier, en wat gebeur as een verstop?",
+     "aAf": "Die kroonslagare. ’n Verstopping veroorsaak ’n hartaanval."
+    },
+    {
+     "id": "transport-in-mammals-07",
+     "q": "Name the four components of blood and one function of each.",
+     "a": "Plasma: transport. Red cells: carry oxygen. White cells: fight infection. Platelets: clotting.",
+     "qAf": "Noem die vier komponente van bloed en een funksie van elk.",
+     "aAf": "Plasma: vervoer. Rooibloedselle: vervoer suurstof. Witbloedselle: beveg infeksie. Bloedplaatjies: stolling."
+    },
+    {
+     "id": "transport-in-mammals-08",
+     "q": "How does tissue fluid form?",
+     "a": "Pressure at the arterial end of a capillary forces plasma, without large proteins, out between the cells.",
+     "qAf": "Hoe vorm weefselvloeistof?",
+     "aAf": "Druk by die slagaarkant van ’n haarvat pers plasma, sonder groot proteïene, tussen die selle uit."
+    },
+    {
+     "id": "transport-in-mammals-09",
+     "q": "What does the lymphatic system do?",
+     "a": "It returns excess tissue fluid to the blood, transports fats and helps to fight infection.",
+     "qAf": "Wat doen die limfstelsel?",
+     "aAf": "Dit voer oortollige weefselvloeistof na die bloed terug, vervoer vette en help om infeksie te beveg."
+    },
+    {
+     "id": "transport-in-mammals-10",
+     "q": "What is the difference between a stent and a pacemaker?",
+     "a": "A stent keeps a narrowed artery open. A pacemaker controls the rhythm of the heart.",
+     "qAf": "Wat is die verskil tussen ’n stent en ’n pasaangeër?",
+     "aAf": "’n Stent hou ’n vernoude slagaar oop. ’n Pasaangeër beheer die ritme van die hart."
+    }
+   ]
+  },
+  {
+   "lesson": "biosphere-ecosystems",
+   "title": {
+    "en": "Biosphere to ecosystems",
+    "af": "Biosfeer tot ekosisteme"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "biosphere-ecosystems-01",
+     "q": "What is a biome?",
+     "a": "A large area with a particular climate, plants and animals.",
+     "qAf": "Wat is ’n bioom?",
+     "aAf": "’n Groot gebied met ’n bepaalde klimaat, plante en diere."
+    },
+    {
+     "id": "biosphere-ecosystems-02",
+     "q": "Name four terrestrial biomes of South Africa.",
+     "a": "Savanna, grassland, fynbos and Nama-Karoo. Others are the Succulent Karoo, forest, thicket and desert.",
+     "qAf": "Noem vier landbiome van Suid-Afrika.",
+     "aAf": "Savanne, grasveld, fynbos en Nama-Karoo. Ander is die Sukkulente Karoo, woud, ruigte en woestyn."
+    },
+    {
+     "id": "biosphere-ecosystems-03",
+     "q": "Arrange from small to large: community, organism, biosphere, population, ecosystem.",
+     "a": "Organism, population, community, ecosystem, biosphere.",
+     "qAf": "Rangskik van klein na groot: gemeenskap, organisme, biosfeer, populasie, ekosisteem.",
+     "aAf": "Organisme, populasie, gemeenskap, ekosisteem, biosfeer."
+    },
+    {
+     "id": "biosphere-ecosystems-04",
+     "q": "Name four groups of abiotic factors.",
+     "a": "Climatic (light, temperature, wind, rain), edaphic (soil), physiographic (slope, altitude) and water.",
+     "qAf": "Noem vier groepe abiotiese faktore.",
+     "aAf": "Klimaat (lig, temperatuur, wind, reën), edafies (grond), fisiografies (helling, hoogte) en water."
+    },
+    {
+     "id": "biosphere-ecosystems-05",
+     "q": "What is an edaphic factor? Give two examples.",
+     "a": "A factor to do with the soil, such as pH and humus content.",
+     "qAf": "Wat is ’n edafiese faktor? Gee twee voorbeelde.",
+     "aAf": "’n Faktor wat met die grond te doen het, soos pH en humusinhoud."
+    },
+    {
+     "id": "biosphere-ecosystems-06",
+     "q": "Why is a pyramid of energy never upside down?",
+     "a": "Energy is lost at each level, so there is always less at the next one.",
+     "qAf": "Hoekom is ’n energiepiramide nooit onderstebo nie?",
+     "aAf": "Energie gaan by elke vlak verlore, dus is daar altyd minder by die volgende een."
+    },
+    {
+     "id": "biosphere-ecosystems-07",
+     "q": "Which processes return carbon dioxide to the air in the carbon cycle?",
+     "a": "Respiration, decomposition and combustion.",
+     "qAf": "Watter prosesse gee koolstofdioksied in die koolstofsiklus aan die lug terug?",
+     "aAf": "Respirasie, ontbinding en verbranding."
+    },
+    {
+     "id": "biosphere-ecosystems-08",
+     "q": "What do nitrifying and denitrifying bacteria do?",
+     "a": "Nitrifying: change ammonium into nitrites and nitrates. Denitrifying: change nitrates into nitrogen gas.",
+     "qAf": "Wat doen nitrifiserende en denitrifiserende bakterieë?",
+     "aAf": "Nitrifiserend: verander ammonium in nitriete en nitrate. Denitrifiserend: verander nitrate in stikstofgas."
+    },
+    {
+     "id": "biosphere-ecosystems-09",
+     "q": "Which aspects change on the north-facing and south-facing slopes in South Africa?",
+     "a": "North-facing slopes get more sun, so they are warmer and drier. South-facing slopes are cooler and moister.",
+     "qAf": "Hoe verskil noord- en suidhellings in Suid-Afrika?",
+     "aAf": "Noordhellings kry meer son, dus is hulle warmer en droër. Suidhellings is koeler en vogtiger."
+    },
+    {
+     "id": "biosphere-ecosystems-10",
+     "q": "What is ecotourism?",
+     "a": "Tourism to natural areas that conserves the environment and benefits the local people.",
+     "qAf": "Wat is ekotoerisme?",
+     "aAf": "Toerisme na natuurlike gebiede wat die omgewing bewaar en die plaaslike mense bevoordeel."
+    }
+   ]
+  },
+  {
+   "lesson": "biodiversity-classification",
+   "title": {
+    "en": "Biodiversity and classification",
+    "af": "Biodiversiteit en klassifikasie"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "biodiversity-classification-01",
+     "q": "What is biodiversity?",
+     "a": "The variety of life: ecosystems, species and genes.",
+     "qAf": "Wat is biodiversiteit?",
+     "aAf": "Die verskeidenheid van lewe: ekosisteme, spesies en gene."
+    },
+    {
+     "id": "biodiversity-classification-02",
+     "q": "What is the difference between indigenous and endemic species?",
+     "a": "Indigenous: occurs naturally in an area. Endemic: occurs naturally there and nowhere else.",
+     "qAf": "Wat is die verskil tussen inheemse en endemiese spesies?",
+     "aAf": "Inheems: kom natuurlik in ’n gebied voor. Endemies: kom natuurlik daar en nêrens anders voor nie."
+    },
+    {
+     "id": "biodiversity-classification-03",
+     "q": "List the levels of classification from large to small.",
+     "a": "Kingdom, phylum, class, order, family, genus, species.",
+     "qAf": "Noem die klassifikasievlakke van groot na klein.",
+     "aAf": "Koninkryk, filum, klas, orde, familie, genus, spesie."
+    },
+    {
+     "id": "biodiversity-classification-04",
+     "q": "What is a species?",
+     "a": "A group of similar organisms that can interbreed and have fertile offspring.",
+     "qAf": "Wat is ’n spesie?",
+     "aAf": "’n Groep soortgelyke organismes wat kan kruisteel en vrugbare nageslag voortbring."
+    },
+    {
+     "id": "biodiversity-classification-05",
+     "q": "How do you write a scientific name correctly?",
+     "a": "Genus with a capital letter, species with a small letter, in italics or underlined: Homo sapiens.",
+     "qAf": "Hoe skryf jy ’n wetenskaplike naam korrek?",
+     "aAf": "Genus met ’n hoofletter, spesie met ’n kleinletter, kursief of onderstreep: Homo sapiens."
+    },
+    {
+     "id": "biodiversity-classification-06",
+     "q": "Name the five kingdoms.",
+     "a": "Monera, Protista, Fungi, Plantae and Animalia.",
+     "qAf": "Noem die vyf koninkryke.",
+     "aAf": "Monera, Protista, Fungi, Plantae en Animalia."
+    },
+    {
+     "id": "biodiversity-classification-07",
+     "q": "How do prokaryotes and eukaryotes differ?",
+     "a": "Prokaryotes have no true nucleus or membrane-bound organelles. Eukaryotes have both.",
+     "qAf": "Hoe verskil prokariote en eukariote?",
+     "aAf": "Prokariote het geen ware kern of membraangebonde organelle nie. Eukariote het albei."
+    },
+    {
+     "id": "biodiversity-classification-08",
+     "q": "To which kingdom does a multicellular organism belong that has chitin cell walls and absorbs its food?",
+     "a": "Fungi.",
+     "qAf": "Aan watter koninkryk behoort ’n meersellige organisme met chitienselwande wat sy voedsel absorbeer?",
+     "aAf": "Fungi."
+    },
+    {
+     "id": "biodiversity-classification-09",
+     "q": "Who developed the binomial naming system?",
+     "a": "Carl Linnaeus.",
+     "qAf": "Wie het die binomiale naamgewingstelsel ontwikkel?",
+     "aAf": "Carl Linnaeus."
+    },
+    {
+     "id": "biodiversity-classification-10",
+     "q": "What is a dichotomous key?",
+     "a": "A tool that identifies an organism by a series of choices between two statements.",
+     "qAf": "Wat is ’n digotome sleutel?",
+     "aAf": "’n Hulpmiddel wat ’n organisme identifiseer deur ’n reeks keuses tussen twee stellings."
+    }
+   ]
+  },
+  {
+   "lesson": "history-of-life",
+   "title": {
+    "en": "The history of life on Earth",
+    "af": "Die geskiedenis van lewe op Aarde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "history-of-life-01",
+     "q": "Name the three eras after the Precambrian, from old to young.",
+     "a": "Palaeozoic, Mesozoic and Cenozoic.",
+     "qAf": "Noem die drie eras ná die Prekambrium, van oud na jonk.",
+     "aAf": "Paleosoïes, Mesosoïes en Senosoïes."
+    },
+    {
+     "id": "history-of-life-02",
+     "q": "What was the Cambrian explosion?",
+     "a": "A rapid increase in the diversity of animal life, about 540 million years ago.",
+     "qAf": "Wat was die Kambriese ontploffing?",
+     "aAf": "’n Vinnige toename in die verskeidenheid van dierelewe, omtrent 540 miljoen jaar gelede."
+    },
+    {
+     "id": "history-of-life-03",
+     "q": "What is a mass extinction?",
+     "a": "The dying out of a large number of species in a relatively short time.",
+     "qAf": "Wat is ’n massa-uitwissing?",
+     "aAf": "Die uitsterwing van ’n groot aantal spesies in ’n betreklik kort tyd."
+    },
+    {
+     "id": "history-of-life-04",
+     "q": "Which two mass extinctions must you know, and when were they?",
+     "a": "The Permian, about 250 million years ago, and the Cretaceous, about 65 million years ago.",
+     "qAf": "Watter twee massa-uitwissings moet jy ken, en wanneer was hulle?",
+     "aAf": "Die Permiese, omtrent 250 miljoen jaar gelede, en die Kryt, omtrent 65 miljoen jaar gelede."
+    },
+    {
+     "id": "history-of-life-05",
+     "q": "What probably caused the extinction of the dinosaurs?",
+     "a": "A meteorite impact, together with volcanic activity and climate change.",
+     "qAf": "Wat het waarskynlik die uitwissing van die dinosourusse veroorsaak?",
+     "aAf": "’n Meteorietinslag, saam met vulkaniese aktiwiteit en klimaatsverandering."
+    },
+    {
+     "id": "history-of-life-06",
+     "q": "What is the difference between relative and radiometric dating?",
+     "a": "Relative: compares layers of rock. Radiometric: uses the decay of radioactive isotopes to give an age in years.",
+     "qAf": "Wat is die verskil tussen relatiewe en radiometriese datering?",
+     "aAf": "Relatief: vergelyk rotslae. Radiometries: gebruik die verval van radioaktiewe isotope om ’n ouderdom in jare te gee."
+    },
+    {
+     "id": "history-of-life-07",
+     "q": "What is a coelacanth, and why is it important?",
+     "a": "A “living fossil” fish, thought to be extinct until one was caught off South Africa in 1938.",
+     "qAf": "Wat is ’n selakant, en hoekom is dit belangrik?",
+     "aAf": "’n “Lewende fossiel”-vis wat as uitgestorwe beskou is totdat een in 1938 aan die Suid-Afrikaanse kus gevang is."
+    },
+    {
+     "id": "history-of-life-08",
+     "q": "What is a transitional fossil? Give an example.",
+     "a": "A fossil with features of two groups, such as Archaeopteryx (reptile and bird).",
+     "qAf": "Wat is ’n oorgangsfossiel? Gee ’n voorbeeld.",
+     "aAf": "’n Fossiel met kenmerke van twee groepe, soos Archaeopteryx (reptiel en voël)."
+    },
+    {
+     "id": "history-of-life-09",
+     "q": "Why do scientists speak of a sixth extinction?",
+     "a": "Species are dying out quickly now because of human activities, such as habitat destruction.",
+     "qAf": "Hoekom praat wetenskaplikes van ’n sesde uitwissing?",
+     "aAf": "Spesies sterf nou vinnig uit weens menslike aktiwiteite, soos die vernietiging van habitatte."
+    }
+   ]
+  }
+ ]
+}

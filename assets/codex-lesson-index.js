@@ -14,6 +14,7 @@ window.CC_LESSON_INDEX = {
     "coding/page-setup-headers-and-footers": "Page Setup, Headers and Footers",
     "coding/lists-pictures-and-tables": "Lists, Pictures and Tables",
     "coding/columns-and-an-automatic-table-of-contents": "Columns and an Automatic Table of Contents",
+    "coding/your-curro-assignment-template": "Your Curro Assignment Template",
     "coding/introduction-to-spreadsheets": "Introduction to Spreadsheets",
     "coding/number-formats-sorting-and-filtering": "Number Formats, Sorting and Filtering",
     "coding/excel-formulas-and-functions": "Excel Formulas and Functions",

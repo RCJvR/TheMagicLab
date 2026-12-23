@@ -1,0 +1,648 @@
+{
+ "id": "science-sage-gr11-physics",
+ "decks": [
+  {
+   "lesson": "vectors-2d",
+   "title": {
+    "en": "Vectors in two dimensions",
+    "af": "Vektore in twee dimensies"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "vectors-2d-01",
+     "q": "Define a resultant.",
+     "a": "The single vector that has the same effect as two or more vectors together.",
+     "qAf": "Definieer ’n resultant.",
+     "aAf": "Die een vektor wat dieselfde uitwerking het as twee of meer vektore saam."
+    },
+    {
+     "id": "vectors-2d-02",
+     "q": "How do you find the components of a force F at an angle θ to the x-axis?",
+     "a": "Fx = F cos θ and Fy = F sin θ",
+     "qAf": "Hoe vind jy die komponente van ’n krag F teen ’n hoek θ met die x-as?",
+     "aAf": "Fx = F cos θ en Fy = F sin θ"
+    },
+    {
+     "id": "vectors-2d-03",
+     "q": "Resolve a 50 N force at 30° above the horizontal into components.",
+     "a": "Fx = 50 cos 30° = 43,3 N; Fy = 50 sin 30° = 25 N",
+     "qAf": "Ontbind ’n krag van 50 N teen 30° bo die horisontaal in komponente.",
+     "aAf": "Fx = 50 cos 30° = 43,3 N; Fy = 50 sin 30° = 25 N"
+    },
+    {
+     "id": "vectors-2d-04",
+     "q": "How do you find the resultant from Rx and Ry?",
+     "a": "R = √(Rx² + Ry²) and tan θ = Ry ÷ Rx",
+     "qAf": "Hoe vind jy die resultant uit Rx en Ry?",
+     "aAf": "R = √(Rx² + Ry²) en tan θ = Ry ÷ Rx"
+    },
+    {
+     "id": "vectors-2d-05",
+     "q": "Rx = 6 N and Ry = 8 N. Give the resultant.",
+     "a": "10 N at 53,1° to the x-axis.",
+     "qAf": "Rx = 6 N en Ry = 8 N. Gee die resultant.",
+     "aAf": "10 N teen 53,1° met die x-as."
+    },
+    {
+     "id": "vectors-2d-06",
+     "q": "When does a closed vector diagram form?",
+     "a": "When the resultant is zero, so the forces are in equilibrium.",
+     "qAf": "Wanneer vorm ’n geslote vektordiagram?",
+     "aAf": "As die resultant nul is, dus is die kragte in ewewig."
+    },
+    {
+     "id": "vectors-2d-07",
+     "q": "What is an equilibrant?",
+     "a": "The force that balances the resultant: the same magnitude, in the opposite direction.",
+     "qAf": "Wat is ’n ekwilibrant?",
+     "aAf": "Die krag wat die resultant balanseer: dieselfde grootte, in die teenoorgestelde rigting."
+    },
+    {
+     "id": "vectors-2d-08",
+     "q": "In which direction does a bearing of 120° point?",
+     "a": "120° clockwise from north, which is 30° south of east.",
+     "qAf": "In watter rigting wys ’n peiling van 120°?",
+     "aAf": "120° kloksgewys vanaf noord, wat 30° suid van oos is."
+    },
+    {
+     "id": "vectors-2d-09",
+     "q": "Two forces of 5 N and 8 N act on an object. What are the largest and smallest resultants?",
+     "a": "13 N (same direction) and 3 N (opposite directions).",
+     "qAf": "Twee kragte van 5 N en 8 N werk op ’n voorwerp. Wat is die grootste en kleinste resultante?",
+     "aAf": "13 N (dieselfde rigting) en 3 N (teenoorgestelde rigtings)."
+    }
+   ]
+  },
+  {
+   "lesson": "newtons-laws",
+   "title": {
+    "en": "Newton’s laws",
+    "af": "Newton se wette"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "newtons-laws-01",
+     "q": "State Newton’s first law.",
+     "a": "A body stays at rest or keeps moving at constant velocity unless a non-zero resultant force acts on it.",
+     "qAf": "Gee Newton se eerste wet.",
+     "aAf": "’n Liggaam bly in rus of beweeg aan teen konstante snelheid, tensy ’n nie-nul resulterende krag daarop inwerk."
+    },
+    {
+     "id": "newtons-laws-02",
+     "q": "State Newton’s second law.",
+     "a": "When a net force acts on an object, it accelerates in the direction of the force. The acceleration is directly proportional to the force and inversely proportional to the mass.",
+     "qAf": "Gee Newton se tweede wet.",
+     "aAf": "As ’n netto krag op ’n voorwerp inwerk, versnel dit in die rigting van die krag. Die versnelling is direk eweredig aan die krag en omgekeerd eweredig aan die massa."
+    },
+    {
+     "id": "newtons-laws-03",
+     "q": "State Newton’s third law.",
+     "a": "When object A exerts a force on object B, object B simultaneously exerts a force of equal magnitude in the opposite direction on A.",
+     "qAf": "Gee Newton se derde wet.",
+     "aAf": "As voorwerp A ’n krag op voorwerp B uitoefen, oefen voorwerp B gelyktydig ’n krag van gelyke grootte in die teenoorgestelde rigting op A uit."
+    },
+    {
+     "id": "newtons-laws-04",
+     "q": "State Newton’s law of universal gravitation.",
+     "a": "Each body attracts every other body with a force directly proportional to the product of their masses and inversely proportional to the square of the distance between their centres.",
+     "qAf": "Gee Newton se universele gravitasiewet.",
+     "aAf": "Elke liggaam trek elke ander liggaam aan met ’n krag wat direk eweredig is aan die produk van hulle massas en omgekeerd eweredig aan die kwadraat van die afstand tussen hulle middelpunte."
+    },
+    {
+     "id": "newtons-laws-05",
+     "q": "Define the normal force.",
+     "a": "The perpendicular force exerted by a surface on an object in contact with it.",
+     "qAf": "Definieer die normaalkrag.",
+     "aAf": "Die loodregte krag wat ’n oppervlak uitoefen op ’n voorwerp wat daarmee in kontak is."
+    },
+    {
+     "id": "newtons-laws-06",
+     "q": "Give the formulas for maximum static friction and for kinetic friction.",
+     "a": "fs(max) = µs·N and fk = µk·N",
+     "qAf": "Gee die formules vir maksimum statiese wrywing en vir kinetiese wrywing.",
+     "aAf": "fs(maks) = µs·N en fk = µk·N"
+    },
+    {
+     "id": "newtons-laws-07",
+     "q": "What are the components of weight on a slope at angle θ?",
+     "a": "Parallel to the slope: mg sin θ. Perpendicular to the slope: mg cos θ.",
+     "qAf": "Wat is die komponente van gewig op ’n helling met hoek θ?",
+     "aAf": "Parallel aan die helling: mg sin θ. Loodreg op die helling: mg cos θ."
+    },
+    {
+     "id": "newtons-laws-08",
+     "q": "A net force of 12 N acts on a 4 kg trolley. What is its acceleration?",
+     "a": "12 ÷ 4 = 3 m·s⁻²",
+     "qAf": "’n Netto krag van 12 N werk op ’n trollie van 4 kg. Wat is sy versnelling?",
+     "aAf": "12 ÷ 4 = 3 m·s⁻²"
+    },
+    {
+     "id": "newtons-laws-09",
+     "q": "A 60 kg person is in a lift that accelerates upwards at 2 m·s⁻². What does the scale read?",
+     "a": "N = 60(9,8 + 2) = 708 N",
+     "qAf": "’n Persoon van 60 kg is in ’n hysbak wat opwaarts teen 2 m·s⁻² versnel. Wat wys die skaal?",
+     "aAf": "N = 60(9,8 + 2) = 708 N"
+    },
+    {
+     "id": "newtons-laws-10",
+     "q": "The distance between two masses doubles. What happens to the gravitational force?",
+     "a": "It becomes a quarter as big.",
+     "qAf": "Die afstand tussen twee massas verdubbel. Wat gebeur met die gravitasiekrag?",
+     "aAf": "Dit word ’n kwart so groot."
+    },
+    {
+     "id": "newtons-laws-11",
+     "q": "Why do seat belts keep passengers safe when a car stops suddenly?",
+     "a": "A passenger’s inertia keeps the body moving forward. The belt exerts the force that stops it.",
+     "qAf": "Hoekom beskerm sitplekgordels passasiers as ’n motor skielik stop?",
+     "aAf": "’n Passasier se traagheid laat die liggaam vorentoe aanbeweeg. Die gordel oefen die krag uit wat dit stop."
+    }
+   ]
+  },
+  {
+   "lesson": "momentum-impulse",
+   "title": {
+    "en": "Momentum and impulse",
+    "af": "Momentum en impuls"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "momentum-impulse-01",
+     "q": "Define momentum, and give the formula.",
+     "a": "The product of an object’s mass and velocity: p = mv, in kg·m·s⁻¹.",
+     "qAf": "Definieer momentum, en gee die formule.",
+     "aAf": "Die produk van ’n voorwerp se massa en snelheid: p = mv, in kg·m·s⁻¹."
+    },
+    {
+     "id": "momentum-impulse-02",
+     "q": "State Newton’s second law in terms of momentum.",
+     "a": "The net force on an object is equal to the rate of change of its momentum, in the direction of the net force.",
+     "qAf": "Gee Newton se tweede wet in terme van momentum.",
+     "aAf": "Die netto krag op ’n voorwerp is gelyk aan die tempo van verandering van sy momentum, in die rigting van die netto krag."
+    },
+    {
+     "id": "momentum-impulse-03",
+     "q": "Define impulse.",
+     "a": "The product of the resultant force on an object and the time for which it acts: FnetΔt, in N·s.",
+     "qAf": "Definieer impuls.",
+     "aAf": "Die produk van die resulterende krag op ’n voorwerp en die tyd waarvoor dit werk: FnetΔt, in N·s."
+    },
+    {
+     "id": "momentum-impulse-04",
+     "q": "Give the impulse-momentum theorem.",
+     "a": "FnetΔt = mΔv",
+     "qAf": "Gee die impuls-momentumstelling.",
+     "aAf": "FnetΔt = mΔv"
+    },
+    {
+     "id": "momentum-impulse-05",
+     "q": "State the principle of conservation of linear momentum.",
+     "a": "The total linear momentum of an isolated system stays constant.",
+     "qAf": "Gee die beginsel van behoud van lineêre momentum.",
+     "aAf": "Die totale lineêre momentum van ’n geïsoleerde sisteem bly konstant."
+    },
+    {
+     "id": "momentum-impulse-06",
+     "q": "What is an isolated system?",
+     "a": "One on which the net external force is zero.",
+     "qAf": "Wat is ’n geïsoleerde sisteem?",
+     "aAf": "Een waarop die netto eksterne krag nul is."
+    },
+    {
+     "id": "momentum-impulse-07",
+     "q": "What is the difference between an elastic and an inelastic collision?",
+     "a": "Elastic: kinetic energy is conserved. Inelastic: it is not. Momentum is conserved in both.",
+     "qAf": "Wat is die verskil tussen ’n elastiese en ’n onelastiese botsing?",
+     "aAf": "Elasties: kinetiese energie bly behoue. Onelasties: nie. Momentum bly in albei behoue."
+    },
+    {
+     "id": "momentum-impulse-08",
+     "q": "Why do airbags reduce injuries?",
+     "a": "They make the stopping time longer, so the net force on the person is smaller for the same change in momentum.",
+     "qAf": "Hoekom verminder lugsakke beserings?",
+     "aAf": "Hulle maak die stoptyd langer, dus is die netto krag op die persoon kleiner vir dieselfde verandering in momentum."
+    },
+    {
+     "id": "momentum-impulse-09",
+     "q": "A 2 kg trolley at 6 m·s⁻¹ hits a 4 kg trolley at rest and they stick together. What is their speed?",
+     "a": "2 × 6 = 6v, so v = 2 m·s⁻¹",
+     "qAf": "’n Trollie van 2 kg teen 6 m·s⁻¹ tref ’n trollie van 4 kg in rus en hulle haak vas. Wat is hulle spoed?",
+     "aAf": "2 × 6 = 6v, dus v = 2 m·s⁻¹"
+    }
+   ]
+  },
+  {
+   "lesson": "work-energy-power",
+   "title": {
+    "en": "Work, energy and power",
+    "af": "Arbeid, energie en drywing"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "work-energy-power-01",
+     "q": "Define the work done on an object by a constant force.",
+     "a": "W = FΔx cos θ, where θ is the angle between the force and the displacement.",
+     "qAf": "Definieer die arbeid wat ’n konstante krag op ’n voorwerp verrig.",
+     "aAf": "W = FΔx cos θ, waar θ die hoek tussen die krag en die verplasing is."
+    },
+    {
+     "id": "work-energy-power-02",
+     "q": "When is the work done by a force zero?",
+     "a": "When the force is perpendicular to the displacement, or when there is no displacement.",
+     "qAf": "Wanneer is die arbeid deur ’n krag nul?",
+     "aAf": "As die krag loodreg op die verplasing is, of as daar geen verplasing is nie."
+    },
+    {
+     "id": "work-energy-power-03",
+     "q": "State the work-energy theorem.",
+     "a": "The net work done on an object is equal to the change in its kinetic energy: Wnet = ΔEk.",
+     "qAf": "Gee die arbeid-energiestelling.",
+     "aAf": "Die netto arbeid op ’n voorwerp verrig is gelyk aan die verandering in sy kinetiese energie: Wnet = ΔEk."
+    },
+    {
+     "id": "work-energy-power-04",
+     "q": "Define a conservative force, with an example.",
+     "a": "A force for which the work done between two points does not depend on the path taken, such as gravity.",
+     "qAf": "Definieer ’n konserwatiewe krag, met ’n voorbeeld.",
+     "aAf": "’n Krag waarvoor die arbeid tussen twee punte nie van die pad afhang nie, soos swaartekrag."
+    },
+    {
+     "id": "work-energy-power-05",
+     "q": "Define a non-conservative force, with an example.",
+     "a": "A force for which the work done depends on the path taken, such as friction.",
+     "qAf": "Definieer ’n nie-konserwatiewe krag, met ’n voorbeeld.",
+     "aAf": "’n Krag waarvoor die arbeid van die pad afhang, soos wrywing."
+    },
+    {
+     "id": "work-energy-power-06",
+     "q": "Give the formula for the work done by non-conservative forces.",
+     "a": "Wnc = ΔEk + ΔEp",
+     "qAf": "Gee die formule vir die arbeid deur nie-konserwatiewe kragte.",
+     "aAf": "Wnc = ΔEk + ΔEp"
+    },
+    {
+     "id": "work-energy-power-07",
+     "q": "Define power, and give two formulas.",
+     "a": "The rate at which work is done or energy is used: P = W ÷ Δt, and Pave = F·vave at constant speed.",
+     "qAf": "Definieer drywing, en gee twee formules.",
+     "aAf": "Die tempo waarteen arbeid verrig of energie gebruik word: P = W ÷ Δt, en Pgem = F·vgem teen konstante spoed."
+    },
+    {
+     "id": "work-energy-power-08",
+     "q": "A 20 N force pulls a box 5 m at 60° to the horizontal. How much work does it do?",
+     "a": "20 × 5 × cos 60° = 50 J",
+     "qAf": "’n Krag van 20 N trek ’n boks 5 m teen 60° met die horisontaal. Hoeveel arbeid verrig dit?",
+     "aAf": "20 × 5 × cos 60° = 50 J"
+    },
+    {
+     "id": "work-energy-power-09",
+     "q": "A motor lifts 100 kg through 6 m in 12 s at constant speed. What is its power?",
+     "a": "100 × 9,8 × 6 ÷ 12 = 490 W",
+     "qAf": "’n Motor lig 100 kg deur 6 m in 12 s teen konstante spoed. Wat is sy drywing?",
+     "aAf": "100 × 9,8 × 6 ÷ 12 = 490 W"
+    },
+    {
+     "id": "work-energy-power-10",
+     "q": "How do you calculate efficiency?",
+     "a": "useful energy output ÷ total energy input × 100%",
+     "qAf": "Hoe bereken jy doeltreffendheid?",
+     "aAf": "nuttige energie-uitset ÷ totale energie-inset × 100%"
+    }
+   ]
+  },
+  {
+   "lesson": "optical-phenomena",
+   "title": {
+    "en": "Optical phenomena",
+    "af": "Optiese verskynsels"
+   },
+   "term": 2,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "optical-phenomena-01",
+     "q": "What is the photoelectric effect?",
+     "a": "Electrons are ejected from a metal surface when light of suitable frequency shines on it.",
+     "qAf": "Wat is die foto-elektriese effek?",
+     "aAf": "Elektrone word uit ’n metaaloppervlak vrygestel as lig van geskikte frekwensie daarop skyn."
+    },
+    {
+     "id": "optical-phenomena-02",
+     "q": "Define threshold frequency (f₀).",
+     "a": "The minimum frequency of light needed to eject electrons from a certain metal surface.",
+     "qAf": "Definieer drempelfrekwensie (f₀).",
+     "aAf": "Die minimum frekwensie van lig wat nodig is om elektrone uit ’n bepaalde metaaloppervlak vry te stel."
+    },
+    {
+     "id": "optical-phenomena-03",
+     "q": "Define work function (W₀).",
+     "a": "The minimum energy that an electron in the metal needs to be ejected from the surface: W₀ = hf₀.",
+     "qAf": "Definieer arbeidsfunksie (W₀).",
+     "aAf": "Die minimum energie wat ’n elektron in die metaal nodig het om uit die oppervlak vrygestel te word: W₀ = hf₀."
+    },
+    {
+     "id": "optical-phenomena-04",
+     "q": "Give Einstein’s photoelectric equation.",
+     "a": "E = W₀ + Ek(max), or hf = hf₀ + ½mv²max",
+     "qAf": "Gee Einstein se foto-elektriese vergelyking.",
+     "aAf": "E = W₀ + Ek(maks), of hf = hf₀ + ½mv²maks"
+    },
+    {
+     "id": "optical-phenomena-05",
+     "q": "The frequency is above f₀ and the intensity of the light increases. What changes?",
+     "a": "More electrons are ejected per second. Their maximum kinetic energy stays the same.",
+     "qAf": "Die frekwensie is bo f₀ en die intensiteit van die lig neem toe. Wat verander?",
+     "aAf": "Meer elektrone word per sekonde vrygestel. Hulle maksimum kinetiese energie bly dieselfde."
+    },
+    {
+     "id": "optical-phenomena-06",
+     "q": "The frequency of the light increases above f₀. What changes for the electrons?",
+     "a": "Their maximum kinetic energy increases.",
+     "qAf": "Die frekwensie van die lig neem bo f₀ toe. Wat verander vir die elektrone?",
+     "aAf": "Hulle maksimum kinetiese energie neem toe."
+    },
+    {
+     "id": "optical-phenomena-07",
+     "q": "How do emission and absorption line spectra differ?",
+     "a": "Emission: bright lines on a dark background. Absorption: dark lines on a continuous spectrum.",
+     "qAf": "Hoe verskil lynemissie- en lynabsorpsiespektra?",
+     "aAf": "Emissie: helder lyne op ’n donker agtergrond. Absorpsie: donker lyne op ’n kontinue spektrum."
+    },
+    {
+     "id": "optical-phenomena-08",
+     "q": "What does the photoelectric effect show about light?",
+     "a": "It has a particle nature: its energy comes in packets called photons.",
+     "qAf": "Wat wys die foto-elektriese effek oor lig?",
+     "aAf": "Dit het ’n deeltjie-aard: sy energie kom in pakkies wat fotone genoem word."
+    },
+    {
+     "id": "optical-phenomena-09",
+     "q": "Calculate the energy of a photon of frequency 5 × 10¹⁴ Hz.",
+     "a": "6,63 × 10⁻³⁴ × 5 × 10¹⁴ = 3,3 × 10⁻¹⁹ J",
+     "qAf": "Bereken die energie van ’n foton met frekwensie 5 × 10¹⁴ Hz.",
+     "aAf": "6,63 × 10⁻³⁴ × 5 × 10¹⁴ = 3,3 × 10⁻¹⁹ J"
+    }
+   ]
+  },
+  {
+   "lesson": "electrostatics",
+   "title": {
+    "en": "Electrostatics",
+    "af": "Elektrostatika"
+   },
+   "term": 3,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "electrostatics-01",
+     "q": "State Coulomb’s law.",
+     "a": "The electrostatic force between two point charges is directly proportional to the product of the charges and inversely proportional to the square of the distance between them.",
+     "qAf": "Gee Coulomb se wet.",
+     "aAf": "Die elektrostatiese krag tussen twee puntladings is direk eweredig aan die produk van die ladings en omgekeerd eweredig aan die kwadraat van die afstand tussen hulle."
+    },
+    {
+     "id": "electrostatics-02",
+     "q": "Give the formula for Coulomb’s law.",
+     "a": "F = kQ₁Q₂ ÷ r², with k = 9 × 10⁹ N·m²·C⁻²",
+     "qAf": "Gee die formule vir Coulomb se wet.",
+     "aAf": "F = kQ₁Q₂ ÷ r², met k = 9 × 10⁹ N·m²·C⁻²"
+    },
+    {
+     "id": "electrostatics-03",
+     "q": "Two charges of 2 µC are 0,3 m apart. What force do they exert on each other?",
+     "a": "9 × 10⁹ × (2 × 10⁻⁶)² ÷ 0,3² = 0,4 N, repulsive",
+     "qAf": "Twee ladings van 2 µC is 0,3 m uitmekaar. Watter krag oefen hulle op mekaar uit?",
+     "aAf": "9 × 10⁹ × (2 × 10⁻⁶)² ÷ 0,3² = 0,4 N, afstotend"
+    },
+    {
+     "id": "electrostatics-04",
+     "q": "Define an electric field.",
+     "a": "A region of space in which an electric charge experiences a force.",
+     "qAf": "Definieer ’n elektriese veld.",
+     "aAf": "’n Gebied in die ruimte waarin ’n elektriese lading ’n krag ondervind."
+    },
+    {
+     "id": "electrostatics-05",
+     "q": "Define the electric field at a point.",
+     "a": "The electrostatic force experienced per unit positive charge placed at that point: E = F ÷ q.",
+     "qAf": "Definieer die elektriese veld by ’n punt.",
+     "aAf": "Die elektrostatiese krag wat per eenheid positiewe lading by daardie punt ondervind word: E = F ÷ q."
+    },
+    {
+     "id": "electrostatics-06",
+     "q": "How do you calculate the field at a distance r from a point charge?",
+     "a": "E = kQ ÷ r²",
+     "qAf": "Hoe bereken jy die veld op ’n afstand r van ’n puntlading af?",
+     "aAf": "E = kQ ÷ r²"
+    },
+    {
+     "id": "electrostatics-07",
+     "q": "In which direction do electric field lines point?",
+     "a": "Away from positive charges and towards negative charges.",
+     "qAf": "In watter rigting wys elektriese veldlyne?",
+     "aAf": "Weg van positiewe ladings en na negatiewe ladings."
+    },
+    {
+     "id": "electrostatics-08",
+     "q": "Name two rules for drawing electric field lines.",
+     "a": "They never cross, and they are closer together where the field is stronger.",
+     "qAf": "Noem twee reëls om elektriese veldlyne te teken.",
+     "aAf": "Hulle kruis nooit nie, en hulle is nader aan mekaar waar die veld sterker is."
+    },
+    {
+     "id": "electrostatics-09",
+     "q": "The distance between two charges is halved. What happens to the force?",
+     "a": "It becomes four times as big.",
+     "qAf": "Die afstand tussen twee ladings word gehalveer. Wat gebeur met die krag?",
+     "aAf": "Dit word vier keer so groot."
+    },
+    {
+     "id": "electrostatics-10",
+     "q": "What force acts on a charge of 3 µC in a field of 2 × 10⁴ N·C⁻¹?",
+     "a": "F = qE = 3 × 10⁻⁶ × 2 × 10⁴ = 0,06 N",
+     "qAf": "Watter krag werk op ’n lading van 3 µC in ’n veld van 2 × 10⁴ N·C⁻¹?",
+     "aAf": "F = qE = 3 × 10⁻⁶ × 2 × 10⁴ = 0,06 N"
+    }
+   ]
+  },
+  {
+   "lesson": "electromagnetic-induction",
+   "title": {
+    "en": "Electromagnetic induction",
+    "af": "Elektromagnetiese induksie"
+   },
+   "term": 3,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "electromagnetic-induction-01",
+     "q": "State Faraday’s law.",
+     "a": "The magnitude of the induced emf across the ends of a conductor is directly proportional to the rate of change of the magnetic flux linkage with the conductor.",
+     "qAf": "Gee Faraday se wet.",
+     "aAf": "Die grootte van die geïnduseerde emk oor die ente van ’n geleier is direk eweredig aan die tempo van verandering van die magnetiese vloedkoppeling met die geleier."
+    },
+    {
+     "id": "electromagnetic-induction-02",
+     "q": "Give the formula for magnetic flux.",
+     "a": "Φ = BA cos θ, in weber (Wb). θ is the angle between B and the normal to the surface.",
+     "qAf": "Gee die formule vir magnetiese vloed.",
+     "aAf": "Φ = BA cos θ, in weber (Wb). θ is die hoek tussen B en die normaal op die oppervlak."
+    },
+    {
+     "id": "electromagnetic-induction-03",
+     "q": "Give the formula for the induced emf.",
+     "a": "ε = −N ΔΦ ÷ Δt",
+     "qAf": "Gee die formule vir die geïnduseerde emk.",
+     "aAf": "ε = −N ΔΦ ÷ Δt"
+    },
+    {
+     "id": "electromagnetic-induction-04",
+     "q": "What does Lenz’s law say?",
+     "a": "The induced current flows in the direction whose magnetic field opposes the change in flux that causes it.",
+     "qAf": "Wat sê Lenz se wet?",
+     "aAf": "Die geïnduseerde stroom vloei in die rigting waarvan die magnetiese veld die verandering in vloed wat dit veroorsaak, teenwerk."
+    },
+    {
+     "id": "electromagnetic-induction-05",
+     "q": "When is the flux through a coil a maximum, and when is it zero?",
+     "a": "Maximum: the plane of the coil is perpendicular to the field (θ = 0°). Zero: the plane is parallel to it (θ = 90°).",
+     "qAf": "Wanneer is die vloed deur ’n spoel ’n maksimum, en wanneer is dit nul?",
+     "aAf": "Maksimum: die vlak van die spoel is loodreg op die veld (θ = 0°). Nul: die vlak is parallel daaraan (θ = 90°)."
+    },
+    {
+     "id": "electromagnetic-induction-06",
+     "q": "Name four ways to increase the induced emf.",
+     "a": "More turns, a stronger magnet, a bigger coil area, or a faster change in flux.",
+     "qAf": "Noem vier maniere om die geïnduseerde emk te verhoog.",
+     "aAf": "Meer windings, ’n sterker magneet, ’n groter spoeloppervlakte, of ’n vinniger verandering in vloed."
+    },
+    {
+     "id": "electromagnetic-induction-07",
+     "q": "The flux through 200 turns changes by 0,03 Wb in 0,1 s. How big is the induced emf?",
+     "a": "200 × 0,03 ÷ 0,1 = 60 V",
+     "qAf": "Die vloed deur 200 windings verander met 0,03 Wb in 0,1 s. Hoe groot is die geïnduseerde emk?",
+     "aAf": "200 × 0,03 ÷ 0,1 = 60 V"
+    },
+    {
+     "id": "electromagnetic-induction-08",
+     "q": "Which rule gives the direction of the field around a straight current-carrying wire?",
+     "a": "The right-hand rule: the thumb points along the current and the fingers curl in the direction of the field.",
+     "qAf": "Watter reël gee die rigting van die veld om ’n reguit stroomdraende draad?",
+     "aAf": "Die regterhandreël: die duim wys in die stroom se rigting en die vingers krul in die veld se rigting."
+    },
+    {
+     "id": "electromagnetic-induction-09",
+     "q": "Give the transformer equation.",
+     "a": "Vs ÷ Vp = Ns ÷ Np",
+     "qAf": "Gee die transformatorvergelyking.",
+     "aAf": "Vs ÷ Vp = Ns ÷ Np"
+    }
+   ]
+  },
+  {
+   "lesson": "electric-circuits",
+   "title": {
+    "en": "Electric circuits",
+    "af": "Elektriese stroombane"
+   },
+   "term": 3,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "electric-circuits-01",
+     "q": "State Ohm’s law.",
+     "a": "The potential difference across a conductor is directly proportional to the current in the conductor at constant temperature.",
+     "qAf": "Gee Ohm se wet.",
+     "aAf": "Die potensiaalverskil oor ’n geleier is direk eweredig aan die stroom in die geleier by konstante temperatuur."
+    },
+    {
+     "id": "electric-circuits-02",
+     "q": "What is the difference between an ohmic and a non-ohmic conductor?",
+     "a": "Ohmic: the resistance is constant, so the V-I graph is a straight line. Non-ohmic: the resistance changes, as in a filament lamp.",
+     "qAf": "Wat is die verskil tussen ’n ohmiese en ’n nie-ohmiese geleier?",
+     "aAf": "Ohmies: die weerstand is konstant, dus is die V-I-grafiek ’n reguit lyn. Nie-ohmies: die weerstand verander, soos in ’n gloeilamp."
+    },
+    {
+     "id": "electric-circuits-03",
+     "q": "Give three formulas for electrical power.",
+     "a": "P = VI, P = I²R and P = V² ÷ R",
+     "qAf": "Gee drie formules vir elektriese drywing.",
+     "aAf": "P = VI, P = I²R en P = V² ÷ R"
+    },
+    {
+     "id": "electric-circuits-04",
+     "q": "What is a kilowatt-hour?",
+     "a": "The energy used by 1 kW in 1 hour: 3,6 × 10⁶ J.",
+     "qAf": "Wat is ’n kilowattuur?",
+     "aAf": "Die energie wat 1 kW in 1 uur gebruik: 3,6 × 10⁶ J."
+    },
+    {
+     "id": "electric-circuits-05",
+     "q": "A 12 V battery is connected to 4 Ω and 2 Ω in series. What is the current?",
+     "a": "12 ÷ 6 = 2 A",
+     "qAf": "’n 12 V-battery is aan 4 Ω en 2 Ω in serie gekoppel. Wat is die stroom?",
+     "aAf": "12 ÷ 6 = 2 A"
+    },
+    {
+     "id": "electric-circuits-06",
+     "q": "A 2 000 W kettle is used for 30 minutes. What does it cost at R3 per kWh?",
+     "a": "2 × 0,5 × R3 = R3",
+     "qAf": "’n Ketel van 2 000 W word 30 minute lank gebruik. Wat kos dit teen R3 per kWh?",
+     "aAf": "2 × 0,5 × R3 = R3"
+    },
+    {
+     "id": "electric-circuits-07",
+     "q": "Give the equation for emf with internal resistance.",
+     "a": "ε = I(R + r)",
+     "qAf": "Gee die vergelyking vir emk met interne weerstand.",
+     "aAf": "ε = I(R + r)"
+    },
+    {
+     "id": "electric-circuits-08",
+     "q": "What are “lost volts”, and what causes them?",
+     "a": "The potential difference across the internal resistance: Ir. Energy is lost as heat inside the battery.",
+     "qAf": "Wat is “verlore volts”, en wat veroorsaak dit?",
+     "aAf": "Die potensiaalverskil oor die interne weerstand: Ir. Energie gaan as hitte binne die battery verlore."
+    },
+    {
+     "id": "electric-circuits-09",
+     "q": "What happens to the terminal voltage when the external resistance decreases?",
+     "a": "The current increases, so the lost volts increase and the terminal voltage drops.",
+     "qAf": "Wat gebeur met die klemspanning as die eksterne weerstand kleiner word?",
+     "aAf": "Die stroom neem toe, dus neem die verlore volts toe en die klemspanning daal."
+    },
+    {
+     "id": "electric-circuits-10",
+     "q": "What is the power of a 10 Ω resistor that carries 3 A?",
+     "a": "3² × 10 = 90 W",
+     "qAf": "Wat is die drywing van ’n 10 Ω-resistor wat 3 A dra?",
+     "aAf": "3² × 10 = 90 W"
+    }
+   ]
+  }
+ ]
+}

@@ -33,6 +33,7 @@
     construction: { width: 0.25, dash: null,        color: '#eab308' }, // in-app-only colour alias of C: same weight, distinct hue so scaffolding reads apart from the final result on screen
     centre:       { width: 0.4,  dash: '8,2,1,2',    color: '#94a3b8' }, // medium chain-line (B-weight)
     hidden:       { width: 0.4,  dash: '4,2',        color: '#94a3b8' }, // short broken-line (B-weight)
+    contour:      { width: 0.4,  dash: '9,3',        color: '#94a3b8' }, // long broken-line (B-weight): contour lines on site plans
   };
 
   const CALLOUT_COLORS = ['#eab308', '#f472b6', '#60a5fa', '#4ade80', '#fb923c', '#a78bfa', '#22d3ee', '#f87171'];
@@ -40,7 +41,7 @@
   // The on-screen palette is light-on-dark. Printed sheets are dark ink on white paper, so
   // print modes remap every colour to something that actually reads as ink on a physical page.
   const PRINT_COLORS = {
-    A: '#111111', B: '#3f3f46', C: '#8a8a92', construction: '#b45309', centre: '#52525b', hidden: '#52525b',
+    A: '#111111', B: '#3f3f46', C: '#8a8a92', construction: '#b45309', centre: '#52525b', hidden: '#52525b', contour: '#52525b',
   };
   const PRINT_TEXT_COLOR = '#1c1c1f';
 
@@ -48,7 +49,7 @@
   // still reads apart from the finished outline, as the dark canvas does with yellow.
   const PAPER = {
     bg: '#f7f5ee',
-    lines: { A: '#1b1b1f', B: '#4a4f5a', C: '#8b9099', construction: '#b7791f', centre: '#4a4f5a', hidden: '#4a4f5a' },
+    lines: { A: '#1b1b1f', B: '#4a4f5a', C: '#8b9099', construction: '#b7791f', centre: '#4a4f5a', hidden: '#4a4f5a', contour: '#4a4f5a' },
     text: '#1f2329',
     accent: '#1d4ed8',
   };
@@ -63,8 +64,8 @@
 
   // Screen stroke widths in CSS pixels. Ratios follow the line-type spec (A : B : C ≈ 0.5 : 0.4 : 0.25,
   // nudged apart so the three weights stay distinguishable on a screen).
-  const SCREEN_PX = { A: 2.1, B: 1.3, C: 0.85, construction: 0.9, centre: 1.25, hidden: 1.25 };
-  const SCREEN_DASH = { centre: '16,4,3,4', hidden: '7,4' };
+  const SCREEN_PX = { A: 2.1, B: 1.3, C: 0.85, construction: 0.9, centre: 1.25, hidden: 1.25, contour: 1.1 };
+  const SCREEN_DASH = { centre: '16,4,3,4', hidden: '7,4', contour: '14,5' };
 
   // Kept for any page that still reads it; interactive strokes are now sized in pixels.
   const MODE_STROKE_MULT = { interactive: 2.4, 'print-full': 1, 'print-thumb': 1 };

@@ -126,3 +126,29 @@
     "Label the parts and the section.": "Benoem die onderdele en die snit."
   };
 })();
+Object.assign(window.DD_AF, {
+  "Drawing to Scale {0}:{1}: Garden Gate": "Teken op skaal {0}:{1}: tuinhek",
+  "Large objects are drawn to a reducing scale. Divide every real size by {0}, draw that length, but write the real size on the dimension.": "Groot voorwerpe word op 'n verkleiningskaal geteken. Deel elke werklike grootte deur {0} en teken daardie lengte, maar skryf die werklike grootte op die afmeting.",
+  "A steel garden gate is {0} wide and {1} high, with a frame, a middle rail, four upright slats and a brace, all {2} wide. Draw the front view to scale {3}:{4} and add four dimensions.": "'n Staaltuinhek is {0} breed en {1} hoog, met 'n raam, 'n middelreling, vier regop latte en 'n skoorstuk, almal {2} breed. Teken die vooraansig op skaal {3}:{4} en voeg vier afmetings by.",
+  "Work out the sizes at {0}:{1} first. Width: {2} ÷ {3} = {4}. Height: {5} ÷ {6} = {7}. Every bar: {8} ÷ {9} = {10}.": "Bereken eers die groottes op skaal {0}:{1}. Breedte: {2} ÷ {3} = {4}. Hoogte: {5} ÷ {6} = {7}. Elke staaf: {8} ÷ {9} = {10}.",
+  "Draw the outside of the frame: a rectangle of {0} × {1}.": "Teken die buitekant van die raam: 'n reghoek van {0} × {1}.",
+  "Draw the inside of the frame, {0} in from every side.": "Teken die binnekant van die raam, {0} van elke kant af na binne.",
+  "The middle rail: its lower edge is {0} from the bottom of the gate, which is {1} on the drawing. The rail is {2} wide.": "Die middelreling: sy onderste rand is {0} van die onderkant van die hek af, wat {1} op die tekening is. Die reling is {2} breed.",
+  "The four slats between the top of the frame and the rail: each is {0} wide with equal gaps of {1} ({2} on the real gate). Step the sizes off along the rail.": "Die vier latte tussen die bokant van die raam en die reling: elkeen is {0} breed met gelyke gapings van {1} ({2} op die werklike hek). Pas die groottes langs die reling af.",
+  "The brace in the lower part: draw the diagonal as a thin line, then a line {0} on each side of it, parallel to it.": "Die skoorstuk in die onderste deel: trek die hoeklyn as 'n dun lyn, en dan 'n lyn {0} aan elke kant daarvan, ewewydig daaraan.",
+  "Add the dimensions. Always write the REAL sizes, never the sizes that you measured on the paper.": "Voeg die afmetings by. Skryf altyd die WERKLIKE groottes, nooit die groottes wat jy op die papier gemeet het nie.",
+  "Write the title and the scale under the drawing.": "Skryf die titel en die skaal onder die tekening.",
+  "Dimensioning: Find the Mistakes": "Afmetings: vind die foute",
+  "A plate has been dimensioned with five common mistakes. Find each one, then dimension the plate correctly.": "'n Plaat se afmetings is met vyf algemene foute aangebring. Vind elkeen, en bring dan die afmetings korrek aan.",
+  "The top drawing of a plate ({0} × {1} with a Ø{2} hole, {3} from the left-hand edge and {4} from the bottom) has five dimensioning mistakes. Find them, then draw the plate again and dimension it correctly.": "Die boonste tekening van 'n plaat ({0} × {1} met 'n Ø{2}-gat, {3} van die linkerrand en {4} van onder af) het vyf foute in die afmetings. Vind hulle, teken dan die plaat oor en bring die afmetings korrek aan.",
+  "GIVEN: a plate that a learner has dimensioned. Look for five mistakes before you go on.": "GEGEE: 'n plaat waarop 'n leerder afmetings aangebring het. Soek vyf foute voordat jy aangaan.",
+  "MISTAKE {0}: a unit is written with the figure. All dimensions are in millimetres, so write only {1}. The note on the sheet gives the unit.": "FOUT {0}: 'n eenheid is by die syfer geskryf. Alle afmetings is in millimeter, dus skryf net {1}. Die nota op die vel gee die eenheid.",
+  "MISTAKE {0}: the length is given twice, above and below. Give every size only once.": "FOUT {0}: die lengte word twee keer gegee, bo en onder. Gee elke grootte net een keer.",
+  "MISTAKE {0}: the height is written inside the plate. Keep dimensions outside the outline where you can.": "FOUT {0}: die hoogte is binne-in die plaat geskryf. Hou afmetings buite die buitelyn waar jy kan.",
+  "MISTAKE {0}: the hole has a radius (R{1}). A full circle always gets its diameter: Ø{2}.": "FOUT {0}: die gat het 'n radius (R{1}). 'n Volle sirkel kry altyd sy diameter: Ø{2}.",
+  "MISTAKE {0}: the hole is measured to its edge ({1}). A hole is located by its CENTRE, because that is where the drill goes in.": "FOUT {0}: die gat is tot by sy rand gemeet ({1}). 'n Gat se posisie word by sy MIDDELPUNT gegee, want dit is waar die boor ingaan.",
+  "Draw the plate again: the outline, the hole and its centre lines.": "Teken die plaat oor: die buitelyn, die gat en sy middellyne.",
+  "Dimension the position of the hole from the left-hand edge and from the bottom to its centre.": "Meet die posisie van die gat van die linkerrand en van onder af tot by sy middelpunt, en bring dit as afmetings aan.",
+  "Add the overall length and the height once each, outside the plate, with the small dimensions nearest the outline.": "Voeg die totale lengte en die hoogte elk een keer by, buite die plaat, met die klein afmetings naaste aan die buitelyn.",
+  "Give the hole its diameter on a leader that points at the centre.": "Gee die gat se diameter op 'n leilyn wat na die middelpunt wys."
+});

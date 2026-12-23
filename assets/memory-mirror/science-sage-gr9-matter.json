@@ -1,0 +1,315 @@
+{
+ "id": "science-sage-gr9-matter",
+ "decks": [
+  {
+   "lesson": "atoms-electrons",
+   "title": {
+    "en": "Atoms and electron arrangement",
+    "af": "Atome en elektronrangskikking"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "atoms-electrons-01",
+     "q": "What do the atomic number and the mass number tell you?",
+     "a": "Atomic number: the number of protons. Mass number: protons plus neutrons.",
+     "qAf": "Wat sê die atoomgetal en die massagetal vir jou?",
+     "aAf": "Atoomgetal: die getal protone. Massagetal: protone plus neutrone."
+    },
+    {
+     "id": "atoms-electrons-02",
+     "q": "An atom has atomic number 17 and mass number 35. How many protons, neutrons and electrons does it have?",
+     "a": "17 protons, 18 neutrons and 17 electrons.",
+     "qAf": "’n Atoom het atoomgetal 17 en massagetal 35. Hoeveel protone, neutrone en elektrone het dit?",
+     "aAf": "17 protone, 18 neutrone en 17 elektrone."
+    },
+    {
+     "id": "atoms-electrons-03",
+     "q": "What are isotopes?",
+     "a": "Atoms of the same element with different numbers of neutrons.",
+     "qAf": "Wat is isotope?",
+     "aAf": "Atome van dieselfde element met verskillende getalle neutrone."
+    },
+    {
+     "id": "atoms-electrons-04",
+     "q": "Write the electron arrangement of magnesium (atomic number 12).",
+     "a": "2,8,2",
+     "qAf": "Skryf die elektronrangskikking van magnesium (atoomgetal 12).",
+     "aAf": "2,8,2"
+    },
+    {
+     "id": "atoms-electrons-05",
+     "q": "Write the electron arrangement of calcium (atomic number 20).",
+     "a": "2,8,8,2",
+     "qAf": "Skryf die elektronrangskikking van kalsium (atoomgetal 20).",
+     "aAf": "2,8,8,2"
+    },
+    {
+     "id": "atoms-electrons-06",
+     "q": "What are valence electrons?",
+     "a": "The electrons in the outermost shell of an atom.",
+     "qAf": "Wat is valenselektrone?",
+     "aAf": "Die elektrone in die buitenste dop van ’n atoom."
+    },
+    {
+     "id": "atoms-electrons-07",
+     "q": "What does the octet rule say?",
+     "a": "Atoms tend to gain, lose or share electrons until they have a full outer shell, usually with 8 electrons.",
+     "qAf": "Wat sê die oktetreël?",
+     "aAf": "Atome is geneig om elektrone op te neem, af te gee of te deel totdat hulle ’n vol buitenste dop het, gewoonlik met 8 elektrone."
+    },
+    {
+     "id": "atoms-electrons-08",
+     "q": "What do the period number and the group number tell you about an element?",
+     "a": "Period: the number of electron shells. Group: the number of valence electrons (for groups 13 to 18, subtract 10).",
+     "qAf": "Wat sê die periodegetal en die groepgetal vir jou oor ’n element?",
+     "aAf": "Periode: die getal elektrondoppe. Groep: die getal valenselektrone (vir groepe 13 tot 18, trek 10 af)."
+    },
+    {
+     "id": "atoms-electrons-09",
+     "q": "Why is sodium very reactive, and neon not?",
+     "a": "Sodium has one valence electron that it loses easily. Neon’s outer shell is full.",
+     "qAf": "Hoekom is natrium baie reaktief, en neon nie?",
+     "aAf": "Natrium het een valenselektron wat dit maklik afgee. Neon se buitenste dop is vol."
+    }
+   ]
+  },
+  {
+   "lesson": "chemical-bonding",
+   "title": {
+    "en": "Chemical bonding",
+    "af": "Chemiese binding"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "chemical-bonding-01",
+     "q": "Why do atoms bond?",
+     "a": "To get a full outer shell, which makes them stable.",
+     "qAf": "Hoekom bind atome?",
+     "aAf": "Om ’n vol buitenste dop te kry, wat hulle stabiel maak."
+    },
+    {
+     "id": "chemical-bonding-02",
+     "q": "What is an ionic bond, and between which kinds of elements does it form?",
+     "a": "The attraction between positive and negative ions, after electrons were transferred from a metal to a non-metal.",
+     "qAf": "Wat is ’n ioniese binding, en tussen watter soorte elemente vorm dit?",
+     "aAf": "Die aantrekking tussen positiewe en negatiewe ione, nadat elektrone van ’n metaal na ’n nie-metaal oorgedra is."
+    },
+    {
+     "id": "chemical-bonding-03",
+     "q": "What is a covalent bond, and between which kinds of elements does it form?",
+     "a": "A shared pair of electrons between two non-metal atoms.",
+     "qAf": "Wat is ’n kovalente binding, en tussen watter soorte elemente vorm dit?",
+     "aAf": "’n Gedeelde elektronpaar tussen twee nie-metaalatome."
+    },
+    {
+     "id": "chemical-bonding-04",
+     "q": "What is a metallic bond?",
+     "a": "The attraction between positive metal ions and a “sea” of free electrons.",
+     "qAf": "Wat is ’n metaalbinding?",
+     "aAf": "Die aantrekking tussen positiewe metaalione en ’n “see” van vry elektrone."
+    },
+    {
+     "id": "chemical-bonding-05",
+     "q": "What are a cation and an anion?",
+     "a": "Cation: a positive ion that lost electrons. Anion: a negative ion that gained electrons.",
+     "qAf": "Wat is ’n katioon en ’n anioon?",
+     "aAf": "Katioon: ’n positiewe ioon wat elektrone verloor het. Anioon: ’n negatiewe ioon wat elektrone gekry het."
+    },
+    {
+     "id": "chemical-bonding-06",
+     "q": "What happens to the electrons when sodium chloride forms?",
+     "a": "Each sodium atom gives one electron to a chlorine atom, so Na⁺ and Cl⁻ ions form.",
+     "qAf": "Wat gebeur met die elektrone as natriumchloried vorm?",
+     "aAf": "Elke natriumatoom gee een elektron aan ’n chlooratoom, dus vorm Na⁺- en Cl⁻-ione."
+    },
+    {
+     "id": "chemical-bonding-07",
+     "q": "When does an ionic compound conduct electricity?",
+     "a": "When it is melted or dissolved in water, because the ions can then move.",
+     "qAf": "Wanneer gelei ’n ioniese verbinding elektrisiteit?",
+     "aAf": "As dit gesmelt of in water opgelos is, omdat die ione dan kan beweeg."
+    },
+    {
+     "id": "chemical-bonding-08",
+     "q": "How many covalent bonds are there in O₂ and in N₂ between the two atoms?",
+     "a": "O₂: a double bond. N₂: a triple bond.",
+     "qAf": "Hoeveel kovalente bindings is daar in O₂ en in N₂ tussen die twee atome?",
+     "aAf": "O₂: ’n dubbelbinding. N₂: ’n drievoudige binding."
+    },
+    {
+     "id": "chemical-bonding-09",
+     "q": "Which type of bond is in each: CO₂, MgO, copper?",
+     "a": "CO₂: covalent. MgO: ionic. Copper: metallic.",
+     "qAf": "Watter tipe binding is in elk: CO₂, MgO, koper?",
+     "aAf": "CO₂: kovalent. MgO: ionies. Koper: metaalbinding."
+    }
+   ]
+  },
+  {
+   "lesson": "types-of-reactions",
+   "title": {
+    "en": "Types of chemical reactions",
+    "af": "Tipes chemiese reaksies"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "types-of-reactions-01",
+     "q": "What does the law of conservation of mass say?",
+     "a": "Mass is not created or destroyed in a chemical reaction. The products have the same total mass as the reactants.",
+     "qAf": "Wat sê die wet van behoud van massa?",
+     "aAf": "Massa word nie in ’n chemiese reaksie geskep of vernietig nie. Die produkte het dieselfde totale massa as die reaktante."
+    },
+    {
+     "id": "types-of-reactions-02",
+     "q": "Which numbers may you change when you balance an equation?",
+     "a": "Only the coefficients in front of the formulas, never the subscripts.",
+     "qAf": "Watter getalle mag jy verander as jy ’n vergelyking balanseer?",
+     "aAf": "Net die koëffisiënte voor die formules, nooit die onderskrifte nie."
+    },
+    {
+     "id": "types-of-reactions-03",
+     "q": "Balance: Mg + O₂ → MgO",
+     "a": "2Mg + O₂ → 2MgO",
+     "qAf": "Balanseer: Mg + O₂ → MgO",
+     "aAf": "2Mg + O₂ → 2MgO"
+    },
+    {
+     "id": "types-of-reactions-04",
+     "q": "Balance: CH₄ + O₂ → CO₂ + H₂O",
+     "a": "CH₄ + 2O₂ → CO₂ + 2H₂O",
+     "qAf": "Balanseer: CH₄ + O₂ → CO₂ + H₂O",
+     "aAf": "CH₄ + 2O₂ → CO₂ + 2H₂O"
+    },
+    {
+     "id": "types-of-reactions-05",
+     "q": "What are a synthesis and a decomposition reaction?",
+     "a": "Synthesis: two or more substances form one product. Decomposition: one substance breaks up into two or more.",
+     "qAf": "Wat is ’n sintese- en ’n ontbindingsreaksie?",
+     "aAf": "Sintese: twee of meer stowwe vorm een produk. Ontbinding: een stof breek op in twee of meer."
+    },
+    {
+     "id": "types-of-reactions-06",
+     "q": "What forms when a metal reacts with oxygen?",
+     "a": "A metal oxide.",
+     "qAf": "Wat vorm as ’n metaal met suurstof reageer?",
+     "aAf": "’n Metaaloksied."
+    },
+    {
+     "id": "types-of-reactions-07",
+     "q": "What is rust, and what must be present for it to form?",
+     "a": "Hydrated iron oxide. Iron needs both oxygen and water to rust.",
+     "qAf": "Wat is roes, en wat moet teenwoordig wees sodat dit vorm?",
+     "aAf": "Gehidreerde ysteroksied. Yster het suurstof én water nodig om te roes."
+    },
+    {
+     "id": "types-of-reactions-08",
+     "q": "Name three ways to prevent rust.",
+     "a": "Painting, galvanising with zinc, and coating with oil or grease.",
+     "qAf": "Noem drie maniere om roes te voorkom.",
+     "aAf": "Verf, galvaniseer met sink, en bedek met olie of ghries."
+    },
+    {
+     "id": "types-of-reactions-09",
+     "q": "What are exothermic and endothermic reactions?",
+     "a": "Exothermic: release energy, so the surroundings get warmer. Endothermic: absorb energy, so the surroundings get colder.",
+     "qAf": "Wat is eksotermiese en endotermiese reaksies?",
+     "aAf": "Eksotermies: stel energie vry, dus word die omgewing warmer. Endotermies: absorbeer energie, dus word die omgewing kouer."
+    },
+    {
+     "id": "types-of-reactions-10",
+     "q": "What does a catalyst do?",
+     "a": "It speeds up a reaction without being used up.",
+     "qAf": "Wat doen ’n katalisator?",
+     "aAf": "Dit versnel ’n reaksie sonder om self opgebruik te word."
+    }
+   ]
+  },
+  {
+   "lesson": "acids-bases",
+   "title": {
+    "en": "Acids, bases and the pH scale",
+    "af": "Sure, basisse en die pH-skaal"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "acids-bases-01",
+     "q": "What does the pH scale show?",
+     "a": "How acidic or basic a substance is, usually from 0 to 14.",
+     "qAf": "Wat wys die pH-skaal?",
+     "aAf": "Hoe suur of basies ’n stof is, gewoonlik van 0 tot 14."
+    },
+    {
+     "id": "acids-bases-02",
+     "q": "Which pH values are acidic, neutral and basic?",
+     "a": "Below 7: acidic. Exactly 7: neutral. Above 7: basic.",
+     "qAf": "Watter pH-waardes is suur, neutraal en basies?",
+     "aAf": "Onder 7: suur. Presies 7: neutraal. Bo 7: basies."
+    },
+    {
+     "id": "acids-bases-03",
+     "q": "What happens to litmus paper in an acid and in a base?",
+     "a": "Acid: blue litmus turns red. Base: red litmus turns blue.",
+     "qAf": "Wat gebeur met lakmoespapier in ’n suur en in ’n basis?",
+     "aAf": "Suur: blou lakmoes word rooi. Basis: rooi lakmoes word blou."
+    },
+    {
+     "id": "acids-bases-04",
+     "q": "What is an alkali?",
+     "a": "A base that dissolves in water.",
+     "qAf": "Wat is ’n alkali?",
+     "aAf": "’n Basis wat in water oplos."
+    },
+    {
+     "id": "acids-bases-05",
+     "q": "Write the general equation for neutralisation.",
+     "a": "acid + base → salt + water",
+     "qAf": "Skryf die algemene vergelyking vir neutralisasie.",
+     "aAf": "suur + basis → sout + water"
+    },
+    {
+     "id": "acids-bases-06",
+     "q": "Which salt forms when hydrochloric acid reacts with sodium hydroxide?",
+     "a": "Sodium chloride: HCl + NaOH → NaCl + H₂O",
+     "qAf": "Watter sout vorm as soutsuur met natriumhidroksied reageer?",
+     "aAf": "Natriumchloried: HCl + NaOH → NaCl + H₂O"
+    },
+    {
+     "id": "acids-bases-07",
+     "q": "What forms when an acid reacts with a metal carbonate?",
+     "a": "A salt, water and carbon dioxide.",
+     "qAf": "Wat vorm as ’n suur met ’n metaalkarbonaat reageer?",
+     "aAf": "’n Sout, water en koolstofdioksied."
+    },
+    {
+     "id": "acids-bases-08",
+     "q": "What forms when an acid reacts with a metal such as magnesium?",
+     "a": "A salt and hydrogen gas.",
+     "qAf": "Wat vorm as ’n suur met ’n metaal soos magnesium reageer?",
+     "aAf": "’n Sout en waterstofgas."
+    },
+    {
+     "id": "acids-bases-09",
+     "q": "How do you test for hydrogen gas?",
+     "a": "Hold a burning splint at the mouth of the test tube. Hydrogen burns with a “pop”.",
+     "qAf": "Hoe toets jy vir waterstofgas?",
+     "aAf": "Hou ’n brandende houtsplinter by die bek van die proefbuis. Waterstof brand met ’n “plop”."
+    },
+    {
+     "id": "acids-bases-10",
+     "q": "Why does an antacid help for heartburn?",
+     "a": "It is a weak base that neutralises some of the acid in the stomach.",
+     "qAf": "Hoekom help ’n teensuurmiddel vir sooibrand?",
+     "aAf": "Dit is ’n swak basis wat van die suur in die maag neutraliseer."
+    }
+   ]
+  }
+ ]
+}

@@ -34,7 +34,7 @@ SHARE_ONLY = {
     'code-conjurer.html': 'Advanced Java for IT learners, Grades 10–12: classes, arrays, algorithms, exception handling and full OOP, in a browser-based IDE.',
     'ai-oracle.html': 'Understand how AI really works, learn to prompt well, and use AI ethically for studying, research and assignments. Grades 8–12.',
     'java-genie.html': 'Learn Java visually with turtle graphics, loops and interactive tutorials. Write real programs from day one. Grades 8–9.',
-    'computer-codex.html': '181 theory lessons: Coding & Robotics for Grades 8–9, and CAT and IT for Grades 10–12, in separate CAPS and IEB tracks, each lesson with a quiz.',
+    'computer-codex.html': '182 theory lessons: Coding & Robotics for Grades 8–9, and CAT and IT for Grades 10–12, in separate CAPS and IEB tracks, each lesson with a quiz.',
     'web-wizard.html': 'Build websites in HTML and CSS with a live preview, in the browser. No server, no setup. Grades 8–9.',
     'model-mage-cad.html': 'Browser-based parametric CAD: sketch a profile, extrude it, cut holes and fillet edges, then export it for 3D printing.',
     'model-mage-circuits.html': 'Build circuits on a virtual breadboard, run a live simulation and program a microcontroller in code or blocks.',

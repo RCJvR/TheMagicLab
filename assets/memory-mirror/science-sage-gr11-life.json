@@ -1,0 +1,875 @@
+{
+ "id": "science-sage-gr11-life",
+ "decks": [
+  {
+   "lesson": "microorganisms-classification",
+   "title": {
+    "en": "Micro-organisms",
+    "af": "Mikro-organismes"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "microorganisms-classification-01",
+     "q": "Why are viruses not placed in a kingdom?",
+     "a": "They are acellular and can reproduce only inside a living host cell.",
+     "qAf": "Hoekom word virusse nie in ’n koninkryk geplaas nie?",
+     "aAf": "Hulle is asellulêr en kan net binne ’n lewende gasheersel voortplant."
+    },
+    {
+     "id": "microorganisms-classification-02",
+     "q": "What does a virus consist of?",
+     "a": "Nucleic acid (DNA or RNA) inside a protein coat.",
+     "qAf": "Waaruit bestaan ’n virus?",
+     "aAf": "Nukleïensuur (DNS of RNS) binne ’n proteïenmantel."
+    },
+    {
+     "id": "microorganisms-classification-03",
+     "q": "What are the main characteristics of bacteria?",
+     "a": "Unicellular and prokaryotic: no true nucleus, a cell wall, and usually a single circular DNA molecule.",
+     "qAf": "Wat is die hoofkenmerke van bakterieë?",
+     "aAf": "Eensellig en prokarioties: geen ware kern nie, ’n selwand, en gewoonlik een sirkelvormige DNS-molekuul."
+    },
+    {
+     "id": "microorganisms-classification-04",
+     "q": "Name four roles of micro-organisms in the environment.",
+     "a": "Producers, decomposers, nitrogen fixers, and symbiotic partners (such as E. coli in the gut).",
+     "qAf": "Noem vier rolle van mikro-organismes in die omgewing.",
+     "aAf": "Produsente, ontbinders, stikstofbinders, en simbiotiese vennote (soos E. coli in die derm)."
+    },
+    {
+     "id": "microorganisms-classification-05",
+     "q": "Give one disease caused by each: a virus, a bacterium, a protist, a fungus.",
+     "a": "Virus: HIV/AIDS, rabies or flu. Bacterium: TB, cholera or anthrax. Protist: malaria. Fungus: thrush or ringworm.",
+     "qAf": "Gee een siekte wat elk veroorsaak: ’n virus, ’n bakterie, ’n protis, ’n swam.",
+     "aAf": "Virus: MIV/VIGS, hondsdolheid of griep. Bakterie: TB, cholera of miltsiekte. Protis: malaria. Swam: sproei of omlope."
+    },
+    {
+     "id": "microorganisms-classification-06",
+     "q": "Which cells does HIV attack?",
+     "a": "The CD4 (T-helper) lymphocytes, which weakens the immune system.",
+     "qAf": "Watter selle val MIV aan?",
+     "aAf": "Die CD4-limfosiete (T-helperselle), wat die immuunstelsel verswak."
+    },
+    {
+     "id": "microorganisms-classification-07",
+     "q": "What is the difference between active and passive immunity?",
+     "a": "Active: the body makes its own antibodies. Passive: it receives ready-made antibodies, for example from breast milk.",
+     "qAf": "Wat is die verskil tussen aktiewe en passiewe immuniteit?",
+     "aAf": "Aktief: die liggaam maak sy eie teenliggaampies. Passief: dit ontvang klaargemaakte teenliggaampies, byvoorbeeld uit borsmelk."
+    },
+    {
+     "id": "microorganisms-classification-08",
+     "q": "How does a vaccine work?",
+     "a": "A harmless form of the pathogen makes the body produce antibodies and memory cells.",
+     "qAf": "Hoe werk ’n entstof?",
+     "aAf": "’n Onskadelike vorm van die patogeen laat die liggaam teenliggaampies en geheueselle vorm."
+    },
+    {
+     "id": "microorganisms-classification-09",
+     "q": "How does the body’s natural immune response fight infection?",
+     "a": "Phagocytes engulf pathogens, B-lymphocytes make antibodies, and T-lymphocytes destroy infected cells.",
+     "qAf": "Hoe beveg die liggaam se natuurlike immuunreaksie infeksie?",
+     "aAf": "Fagosiete verswelg patogene, B-limfosiete vorm teenliggaampies, en T-limfosiete vernietig besmette selle."
+    },
+    {
+     "id": "microorganisms-classification-10",
+     "q": "Why should you finish a course of antibiotics?",
+     "a": "Bacteria that survive can become resistant to the antibiotic.",
+     "qAf": "Hoekom moet jy ’n kursus antibiotika klaarmaak?",
+     "aAf": "Bakterieë wat oorleef, kan weerstandig teen die antibiotikum word."
+    }
+   ]
+  },
+  {
+   "lesson": "biodiversity-plants",
+   "title": {
+    "en": "Biodiversity of plants",
+    "af": "Biodiversiteit van plante"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "biodiversity-plants-01",
+     "q": "Name the four plant groups that you must know.",
+     "a": "Bryophytes, pteridophytes, gymnosperms and angiosperms.",
+     "qAf": "Noem die vier plantgroepe wat jy moet ken.",
+     "aAf": "Briofiete, pteridofiete, gimnosperme en angiosperme."
+    },
+    {
+     "id": "biodiversity-plants-02",
+     "q": "Give an example of each plant group.",
+     "a": "Bryophytes: moss. Pteridophytes: fern. Gymnosperms: pine or cycad. Angiosperms: grass or protea.",
+     "qAf": "Gee ’n voorbeeld van elke plantgroep.",
+     "aAf": "Briofiete: mos. Pteridofiete: varing. Gimnosperme: denneboom of broodboom. Angiosperme: gras of protea."
+    },
+    {
+     "id": "biodiversity-plants-03",
+     "q": "Which plant groups have vascular tissue (xylem and phloem)?",
+     "a": "Pteridophytes, gymnosperms and angiosperms. Bryophytes do not.",
+     "qAf": "Watter plantgroepe het vaatweefsel (xileem en floëem)?",
+     "aAf": "Pteridofiete, gimnosperme en angiosperme. Briofiete het nie."
+    },
+    {
+     "id": "biodiversity-plants-04",
+     "q": "Which plant groups form seeds, and which form spores?",
+     "a": "Seeds: gymnosperms and angiosperms. Spores: bryophytes and pteridophytes.",
+     "qAf": "Watter plantgroepe vorm sade, en watter vorm spore?",
+     "aAf": "Sade: gimnosperme en angiosperme. Spore: briofiete en pteridofiete."
+    },
+    {
+     "id": "biodiversity-plants-05",
+     "q": "How do gymnosperms and angiosperms differ?",
+     "a": "Gymnosperms: naked seeds in cones. Angiosperms: flowers, and seeds enclosed in fruit.",
+     "qAf": "Hoe verskil gimnosperme en angiosperme?",
+     "aAf": "Gimnosperme: naakte sade in keëls. Angiosperme: blomme, en sade wat in vrugte ingesluit is."
+    },
+    {
+     "id": "biodiversity-plants-06",
+     "q": "Why do mosses stay small and grow in damp places?",
+     "a": "They have no vascular tissue or true roots, and need water for fertilisation.",
+     "qAf": "Hoekom bly mosse klein en groei hulle op klam plekke?",
+     "aAf": "Hulle het geen vaatweefsel of ware wortels nie, en het water vir bevrugting nodig."
+    },
+    {
+     "id": "biodiversity-plants-07",
+     "q": "What is a thallus?",
+     "a": "A plant body without true roots, stems or leaves.",
+     "qAf": "Wat is ’n tallus?",
+     "aAf": "’n Plantliggaam sonder ware wortels, stingels of blare."
+    },
+    {
+     "id": "biodiversity-plants-08",
+     "q": "Why do pollen grains give seed plants an advantage on land?",
+     "a": "They carry the male gametes by wind or animals, so water is not needed for fertilisation.",
+     "qAf": "Hoekom gee stuifmeelkorrels saadplante ’n voordeel op land?",
+     "aAf": "Hulle dra die manlike gamete deur wind of diere, dus is water nie vir bevrugting nodig nie."
+    },
+    {
+     "id": "biodiversity-plants-09",
+     "q": "What is the dominant generation in mosses, and in ferns?",
+     "a": "Mosses: the gametophyte. Ferns: the sporophyte.",
+     "qAf": "Wat is die dominante generasie by mosse, en by varings?",
+     "aAf": "Mosse: die gametofiet. Varings: die sporofiet."
+    }
+   ]
+  },
+  {
+   "lesson": "reproduction-plants",
+   "title": {
+    "en": "Reproduction in plants",
+    "af": "Voortplanting in plante"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "reproduction-plants-01",
+     "q": "Name an advantage and a disadvantage of asexual reproduction.",
+     "a": "Advantage: fast, and only one parent is needed. Disadvantage: no genetic variation.",
+     "qAf": "Noem ’n voordeel en ’n nadeel van ongeslagtelike voortplanting.",
+     "aAf": "Voordeel: vinnig, en net een ouer is nodig. Nadeel: geen genetiese variasie nie."
+    },
+    {
+     "id": "reproduction-plants-02",
+     "q": "What is the function of each: sepals, petals, stamens, carpel?",
+     "a": "Sepals: protect the bud. Petals: attract pollinators. Stamens: make pollen. Carpel: contains the ovules.",
+     "qAf": "Wat is die funksie van elk: kelkblare, kroonblare, meeldrade, vrugblaar?",
+     "aAf": "Kelkblare: beskerm die knop. Kroonblare: lok bestuiwers. Meeldrade: vorm stuifmeel. Vrugblaar: bevat die saadknoppe."
+    },
+    {
+     "id": "reproduction-plants-03",
+     "q": "What is the difference between self-pollination and cross-pollination?",
+     "a": "Self: pollen reaches a stigma on the same plant. Cross: it reaches another plant of the same species.",
+     "qAf": "Wat is die verskil tussen selfbestuiwing en kruisbestuiwing?",
+     "aAf": "Self: stuifmeel bereik ’n stempel op dieselfde plant. Kruis: dit bereik ’n ander plant van dieselfde spesie."
+    },
+    {
+     "id": "reproduction-plants-04",
+     "q": "How is a wind-pollinated flower adapted?",
+     "a": "Small and dull with no nectar, long hanging stamens, a lot of light pollen and feathery stigmas.",
+     "qAf": "Hoe is ’n windbestuifde blom aangepas?",
+     "aAf": "Klein en dof sonder nektar, lang hangende meeldrade, baie ligte stuifmeel en veeragtige stempels."
+    },
+    {
+     "id": "reproduction-plants-05",
+     "q": "How is a bird-pollinated flower adapted?",
+     "a": "Bright red or orange, tubular, with much nectar, sturdy, and with little scent.",
+     "qAf": "Hoe is ’n voëlbestuifde blom aangepas?",
+     "aAf": "Helder rooi of oranje, buisvormig, met baie nektar, stewig, en met min geur."
+    },
+    {
+     "id": "reproduction-plants-06",
+     "q": "What happens after a pollen grain lands on the stigma?",
+     "a": "A pollen tube grows down the style to the ovule. A male nucleus fuses with the egg cell.",
+     "qAf": "Wat gebeur nadat ’n stuifmeelkorrel op die stempel beland?",
+     "aAf": "’n Stuifmeelbuis groei deur die styl na die saadknop. ’n Manlike kern versmelt met die eiersel."
+    },
+    {
+     "id": "reproduction-plants-07",
+     "q": "What do the zygote, the ovule and the ovary become?",
+     "a": "Zygote: embryo. Ovule: seed. Ovary: fruit.",
+     "qAf": "Wat word die sigoot, die saadknop en die vrugbeginsel?",
+     "aAf": "Sigoot: embrio. Saadknop: saad. Vrugbeginsel: vrug."
+    },
+    {
+     "id": "reproduction-plants-08",
+     "q": "What are the parts of a seed, and what do they do?",
+     "a": "Testa: protects. Cotyledons: store food. Embryo: grows into the new plant.",
+     "qAf": "Wat is die dele van ’n saad, en wat doen hulle?",
+     "aAf": "Testa: beskerm. Saadlobbe: stoor voedsel. Embrio: groei tot die nuwe plant."
+    },
+    {
+     "id": "reproduction-plants-09",
+     "q": "What is the purpose of a seed bank?",
+     "a": "To store the seeds of many species, which protects biodiversity and future food supplies.",
+     "qAf": "Wat is die doel van ’n saadbank?",
+     "aAf": "Om die sade van baie spesies te bewaar, wat biodiversiteit en toekomstige voedselvoorraad beskerm."
+    }
+   ]
+  },
+  {
+   "lesson": "biodiversity-animals",
+   "title": {
+    "en": "Biodiversity of animals",
+    "af": "Biodiversiteit van diere"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "biodiversity-animals-01",
+     "q": "Name the six phyla that you must know, with an example of each.",
+     "a": "Porifera: sponge. Cnidaria: bluebottle. Platyhelminthes: tapeworm. Annelida: earthworm. Arthropoda: insect. Chordata: human.",
+     "qAf": "Noem die ses filums wat jy moet ken, met ’n voorbeeld van elk.",
+     "aAf": "Porifera: spons. Cnidaria: bloublasie. Platyhelminthes: lintwurm. Annelida: erdwurm. Arthropoda: insek. Chordata: mens."
+    },
+    {
+     "id": "biodiversity-animals-02",
+     "q": "What are asymmetry, radial symmetry and bilateral symmetry?",
+     "a": "Asymmetry: no mirror planes. Radial: many planes through the centre. Bilateral: one plane.",
+     "qAf": "Wat is asimmetrie, radiale simmetrie en bilaterale simmetrie?",
+     "aAf": "Asimmetrie: geen spieëlvlakke nie. Radiaal: baie vlakke deur die middel. Bilateraal: een vlak."
+    },
+    {
+     "id": "biodiversity-animals-03",
+     "q": "What is cephalisation?",
+     "a": "The concentration of sense organs and nerve tissue at the front end, which forms a head.",
+     "qAf": "Wat is kefalisasie?",
+     "aAf": "Die konsentrasie van sintuie en senuweeweefsel aan die voorkant, wat ’n kop vorm."
+    },
+    {
+     "id": "biodiversity-animals-04",
+     "q": "What do diploblastic and triploblastic mean?",
+     "a": "Diploblastic: two tissue layers (ectoderm and endoderm). Triploblastic: three (with mesoderm between them).",
+     "qAf": "Wat beteken diploblasties en triploblasties?",
+     "aAf": "Diploblasties: twee weefsellae (ektoderm en endoderm). Triploblasties: drie (met mesoderm tussenin)."
+    },
+    {
+     "id": "biodiversity-animals-05",
+     "q": "What is a coelom?",
+     "a": "A fluid-filled body cavity inside the mesoderm.",
+     "qAf": "Wat is ’n seloom?",
+     "aAf": "’n Liggaamsholte vol vloeistof binne die mesoderm."
+    },
+    {
+     "id": "biodiversity-animals-06",
+     "q": "Why is a through-gut better than a blind gut?",
+     "a": "Food moves in one direction, so ingestion, digestion and egestion can go on at the same time.",
+     "qAf": "Hoekom is ’n deurlopende derm beter as ’n blinde derm?",
+     "aAf": "Voedsel beweeg in een rigting, dus kan inname, vertering en egestie gelyktydig plaasvind."
+    },
+    {
+     "id": "biodiversity-animals-07",
+     "q": "Which phyla have a blind gut (one opening)?",
+     "a": "Cnidaria and Platyhelminthes.",
+     "qAf": "Watter filums het ’n blinde derm (een opening)?",
+     "aAf": "Cnidaria en Platyhelminthes."
+    },
+    {
+     "id": "biodiversity-animals-08",
+     "q": "Which phyla have a coelom and a blood system?",
+     "a": "Annelida, Arthropoda and Chordata.",
+     "qAf": "Watter filums het ’n seloom en ’n bloedstelsel?",
+     "aAf": "Annelida, Arthropoda en Chordata."
+    },
+    {
+     "id": "biodiversity-animals-09",
+     "q": "Name three roles of invertebrates in agriculture and ecosystems.",
+     "a": "Pollination, decomposition and soil aeration.",
+     "qAf": "Noem drie rolle van invertebrate in landbou en ekosisteme.",
+     "aAf": "Bestuiwing, ontbinding en grondbelugting."
+    },
+    {
+     "id": "biodiversity-animals-10",
+     "q": "Which phylum has jointed limbs and an exoskeleton?",
+     "a": "Arthropoda.",
+     "qAf": "Watter filum het gelede ledemate en ’n eksoskelet?",
+     "aAf": "Arthropoda."
+    }
+   ]
+  },
+  {
+   "lesson": "photosynthesis",
+   "title": {
+    "en": "Photosynthesis",
+    "af": "Fotosintese"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "photosynthesis-01",
+     "q": "Write the balanced equation for photosynthesis.",
+     "a": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (with light energy and chlorophyll)",
+     "qAf": "Skryf die gebalanseerde vergelyking vir fotosintese.",
+     "aAf": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (met ligenergie en chlorofil)"
+    },
+    {
+     "id": "photosynthesis-02",
+     "q": "Where do the light phase and the dark phase take place?",
+     "a": "Light phase: in the grana (thylakoids). Dark phase: in the stroma.",
+     "qAf": "Waar vind die ligfase en die donkerfase plaas?",
+     "aAf": "Ligfase: in die grana (tilakoïede). Donkerfase: in die stroma."
+    },
+    {
+     "id": "photosynthesis-03",
+     "q": "What happens during the light phase?",
+     "a": "Light energy splits water. Oxygen is released, and ATP and energised hydrogen atoms form.",
+     "qAf": "Wat gebeur tydens die ligfase?",
+     "aAf": "Ligenergie splits water. Suurstof word vrygestel, en ATP en energieryke waterstofatome vorm."
+    },
+    {
+     "id": "photosynthesis-04",
+     "q": "What happens during the dark phase?",
+     "a": "Carbon dioxide combines with hydrogen, with energy from ATP, to form carbohydrates (Calvin cycle).",
+     "qAf": "Wat gebeur tydens die donkerfase?",
+     "aAf": "Koolstofdioksied verbind met waterstof, met energie uit ATP, om koolhidrate te vorm (Calvin-siklus)."
+    },
+    {
+     "id": "photosynthesis-05",
+     "q": "Put the steps of the starch test in order: iodine, alcohol, boiling water, warm water.",
+     "a": "Boiling water (kills the leaf), alcohol (removes chlorophyll), warm water (softens it), iodine.",
+     "qAf": "Plaas die stappe van die styseltoets in volgorde: jodium, alkohol, kookwater, warm water.",
+     "aAf": "Kookwater (maak die blaar dood), alkohol (verwyder chlorofil), warm water (maak dit sag), jodium."
+    },
+    {
+     "id": "photosynthesis-06",
+     "q": "Why must a plant be destarched before an experiment?",
+     "a": "So that any starch found afterwards was made during the experiment.",
+     "qAf": "Hoekom moet ’n plant voor ’n eksperiment ontstysel word?",
+     "aAf": "Sodat enige stysel wat daarna gevind word, tydens die eksperiment gevorm is."
+    },
+    {
+     "id": "photosynthesis-07",
+     "q": "Which three factors limit the rate of photosynthesis?",
+     "a": "Light intensity, carbon dioxide concentration and temperature.",
+     "qAf": "Watter drie faktore beperk die tempo van fotosintese?",
+     "aAf": "Ligintensiteit, koolstofdioksiedkonsentrasie en temperatuur."
+    },
+    {
+     "id": "photosynthesis-08",
+     "q": "Why does the rate drop at temperatures above about 40 °C?",
+     "a": "The enzymes denature.",
+     "qAf": "Hoekom daal die tempo by temperature bo omtrent 40 °C?",
+     "aAf": "Die ensieme denatureer."
+    },
+    {
+     "id": "photosynthesis-09",
+     "q": "How do farmers raise the rate of photosynthesis in greenhouses?",
+     "a": "With extra light, added carbon dioxide and a controlled temperature.",
+     "qAf": "Hoe verhoog boere die tempo van fotosintese in kweekhuise?",
+     "aAf": "Met ekstra lig, bygevoegde koolstofdioksied en ’n beheerde temperatuur."
+    },
+    {
+     "id": "photosynthesis-10",
+     "q": "Which substance absorbs CO₂ in an experiment to show that it is needed?",
+     "a": "Sodium hydroxide (or potassium hydroxide), also called caustic soda or potash.",
+     "qAf": "Watter stof absorbeer CO₂ in ’n eksperiment om te wys dat dit nodig is?",
+     "aAf": "Natriumhidroksied (of kaliumhidroksied), ook bekend as bytsoda of bytpotas."
+    }
+   ]
+  },
+  {
+   "lesson": "animal-nutrition",
+   "title": {
+    "en": "Animal nutrition",
+    "af": "Dierevoeding"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "animal-nutrition-01",
+     "q": "Name the five stages of nutrition in order.",
+     "a": "Ingestion, digestion, absorption, assimilation, egestion.",
+     "qAf": "Noem die vyf stadiums van voeding in volgorde.",
+     "aAf": "Inname, vertering, absorpsie, assimilasie, egestie."
+    },
+    {
+     "id": "animal-nutrition-02",
+     "q": "What do carbohydrases, proteases and lipases break down, and into what?",
+     "a": "Carbohydrates into glucose. Proteins into amino acids. Fats into glycerol and fatty acids.",
+     "qAf": "Wat breek koolhidrases, proteases en lipases af, en waarin?",
+     "aAf": "Koolhidrate in glukose. Proteïene in aminosure. Vette in gliserol en vetsure."
+    },
+    {
+     "id": "animal-nutrition-03",
+     "q": "What are the functions of hydrochloric acid in the stomach?",
+     "a": "It gives protease the right pH and kills germs in the food.",
+     "qAf": "Wat is die funksies van soutsuur in die maag?",
+     "aAf": "Dit gee protease die regte pH en maak kieme in die voedsel dood."
+    },
+    {
+     "id": "animal-nutrition-04",
+     "q": "What does bile do?",
+     "a": "It emulsifies fats into small droplets and helps to neutralise the stomach acid.",
+     "qAf": "Wat doen gal?",
+     "aAf": "Dit emulsifiseer vette in klein druppels en help om die maagsuur te neutraliseer."
+    },
+    {
+     "id": "animal-nutrition-05",
+     "q": "How are villi suited to absorption?",
+     "a": "They are numerous, one cell thick, well supplied with blood, and have a lacteal for fats.",
+     "qAf": "Hoe is villi vir absorpsie aangepas?",
+     "aAf": "Daar is baie, hulle is een sel dik, het ’n ryk bloedvoorraad, en ’n melkvat (lakteaal) vir vette."
+    },
+    {
+     "id": "animal-nutrition-06",
+     "q": "Which vessel carries absorbed glucose and amino acids to the liver?",
+     "a": "The hepatic portal vein.",
+     "qAf": "Watter vat vervoer geabsorbeerde glukose en aminosure na die lewer?",
+     "aAf": "Die hepatiese poortaar."
+    },
+    {
+     "id": "animal-nutrition-07",
+     "q": "How do insulin and glucagon control blood glucose?",
+     "a": "Insulin lowers it: glucose changes into glycogen. Glucagon raises it: glycogen changes into glucose.",
+     "qAf": "Hoe beheer insulien en glukagon bloedglukose?",
+     "aAf": "Insulien verlaag dit: glukose verander in glikogeen. Glukagon verhoog dit: glikogeen verander in glukose."
+    },
+    {
+     "id": "animal-nutrition-08",
+     "q": "How do the teeth of herbivores and carnivores differ?",
+     "a": "Herbivores: broad, ridged molars for grinding. Carnivores: large canines and sharp carnassial teeth for cutting.",
+     "qAf": "Hoe verskil die tande van herbivore en karnivore?",
+     "aAf": "Herbivore: breë, geriffelde kiestande om te maal. Karnivore: groot hoektande en skerp skeurtande om te sny."
+    },
+    {
+     "id": "animal-nutrition-09",
+     "q": "What are the causes of kwashiorkor and marasmus?",
+     "a": "Kwashiorkor: too little protein. Marasmus: too little protein and energy.",
+     "qAf": "Wat veroorsaak kwasjiorkor en marasmus?",
+     "aAf": "Kwasjiorkor: te min proteïen. Marasmus: te min proteïen en energie."
+    },
+    {
+     "id": "animal-nutrition-10",
+     "q": "What is the difference between egestion and excretion?",
+     "a": "Egestion removes undigested food. Excretion removes waste from metabolism.",
+     "qAf": "Wat is die verskil tussen egestie en uitskeiding?",
+     "aAf": "Egestie verwyder onverteerde voedsel. Uitskeiding verwyder afval van metabolisme."
+    }
+   ]
+  },
+  {
+   "lesson": "respiration",
+   "title": {
+    "en": "Respiration",
+    "af": "Respirasie"
+   },
+   "term": 2,
+   "papers": [],
+   "cards": [
+    {
+     "id": "respiration-01",
+     "q": "Write the balanced equation for aerobic respiration.",
+     "a": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy",
+     "qAf": "Skryf die gebalanseerde vergelyking vir aërobiese respirasie.",
+     "aAf": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energie"
+    },
+    {
+     "id": "respiration-02",
+     "q": "Name the three stages of aerobic respiration and where each happens.",
+     "a": "Glycolysis: cytoplasm. Krebs cycle: mitochondria. Oxidative phosphorylation: mitochondria.",
+     "qAf": "Noem die drie stadiums van aërobiese respirasie en waar elkeen plaasvind.",
+     "aAf": "Glikolise: sitoplasma. Krebs-siklus: mitochondria. Oksidatiewe fosforilering: mitochondria."
+    },
+    {
+     "id": "respiration-03",
+     "q": "What happens during glycolysis?",
+     "a": "Glucose splits into two pyruvic acid molecules, and a little energy is released. No oxygen is needed.",
+     "qAf": "Wat gebeur tydens glikolise?",
+     "aAf": "Glukose splits in twee molekules piruviensuur, en ’n bietjie energie word vrygestel. Geen suurstof is nodig nie."
+    },
+    {
+     "id": "respiration-04",
+     "q": "Where does the carbon dioxide that we breathe out form?",
+     "a": "In the Krebs cycle, in the mitochondria.",
+     "qAf": "Waar vorm die koolstofdioksied wat ons uitasem?",
+     "aAf": "In die Krebs-siklus, in die mitochondria."
+    },
+    {
+     "id": "respiration-05",
+     "q": "What is ATP used for?",
+     "a": "It carries energy that cells can use directly.",
+     "qAf": "Waarvoor word ATP gebruik?",
+     "aAf": "Dit dra energie wat selle direk kan gebruik."
+    },
+    {
+     "id": "respiration-06",
+     "q": "What are the products of anaerobic respiration in animals and in yeast?",
+     "a": "Animals: lactic acid. Yeast: ethanol and carbon dioxide.",
+     "qAf": "Wat is die produkte van anaërobiese respirasie by diere en by gis?",
+     "aAf": "Diere: melksuur. Gis: etanol en koolstofdioksied."
+    },
+    {
+     "id": "respiration-07",
+     "q": "Why do we still breathe fast after hard exercise?",
+     "a": "To repay the oxygen debt: oxygen is needed to break down the lactic acid.",
+     "qAf": "Hoekom asem ons ná harde oefening steeds vinnig?",
+     "aAf": "Om die suurstofskuld terug te betaal: suurstof is nodig om die melksuur af te breek."
+    },
+    {
+     "id": "respiration-08",
+     "q": "Which method releases more energy per glucose molecule, aerobic or anaerobic? Why?",
+     "a": "Aerobic. The glucose is broken down completely.",
+     "qAf": "Watter metode stel meer energie per glukosemolekuul vry, aërobies of anaërobies? Hoekom?",
+     "aAf": "Aërobies. Die glukose word volledig afgebreek."
+    },
+    {
+     "id": "respiration-09",
+     "q": "Name two industrial uses of anaerobic respiration.",
+     "a": "Baking bread and brewing beer.",
+     "qAf": "Noem twee industriële gebruike van anaërobiese respirasie.",
+     "aAf": "Brood bak en bier brou."
+    }
+   ]
+  },
+  {
+   "lesson": "gas-exchange",
+   "title": {
+    "en": "Gas exchange",
+    "af": "Gasuitruiling"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "gas-exchange-01",
+     "q": "What is the difference between breathing, gas exchange and cellular respiration?",
+     "a": "Breathing: moving air in and out. Gas exchange: diffusion of gases over a surface. Respiration: release of energy in cells.",
+     "qAf": "Wat is die verskil tussen asemhaling, gasuitruiling en sellulêre respirasie?",
+     "aAf": "Asemhaling: beweeg lug in en uit. Gasuitruiling: diffusie van gasse oor ’n oppervlak. Respirasie: vrystelling van energie in selle."
+    },
+    {
+     "id": "gas-exchange-02",
+     "q": "Name five requirements of a good gas exchange surface.",
+     "a": "Large, thin, moist, well ventilated, and linked to a transport system.",
+     "qAf": "Noem vyf vereistes van ’n goeie gasuitruilingsoppervlak.",
+     "aAf": "Groot, dun, vogtig, goed geventileer, en aan ’n vervoerstelsel verbind."
+    },
+    {
+     "id": "gas-exchange-03",
+     "q": "Which gas exchange surface does each use: earthworm, insect, fish, mammal?",
+     "a": "Skin, tracheoles, gills and alveoli.",
+     "qAf": "Watter gasuitruilingsoppervlak gebruik elk: erdwurm, insek, vis, soogdier?",
+     "aAf": "Vel, trageole, kieue en alveoli."
+    },
+    {
+     "id": "gas-exchange-04",
+     "q": "What happens to the diaphragm, ribs and air pressure when you inhale?",
+     "a": "The diaphragm flattens, the ribs lift, the chest volume increases and the pressure drops, so air flows in.",
+     "qAf": "Wat gebeur met die diafragma, ribbes en lugdruk as jy inasem?",
+     "aAf": "Die diafragma word plat, die ribbes lig, die borsvolume neem toe en die druk daal, dus vloei lug in."
+    },
+    {
+     "id": "gas-exchange-05",
+     "q": "What keeps the trachea open?",
+     "a": "C-shaped rings of cartilage.",
+     "qAf": "Wat hou die tragea oop?",
+     "aAf": "C-vormige kraakbeenringe."
+    },
+    {
+     "id": "gas-exchange-06",
+     "q": "What do mucus and cilia do in the air passages?",
+     "a": "Mucus traps dust and germs. Cilia sweep it up towards the throat.",
+     "qAf": "Wat doen slym en silia in die lugweë?",
+     "aAf": "Slym vang stof en kieme vas. Silia vee dit op na die keel toe."
+    },
+    {
+     "id": "gas-exchange-07",
+     "q": "How is most oxygen transported in the blood, and how is most carbon dioxide?",
+     "a": "Oxygen: as oxyhaemoglobin in red blood cells. Carbon dioxide: as bicarbonate ions in the plasma.",
+     "qAf": "Hoe word die meeste suurstof in die bloed vervoer, en hoe die meeste koolstofdioksied?",
+     "aAf": "Suurstof: as oksihemoglobien in rooibloedselle. Koolstofdioksied: as bikarbonaatione in die plasma."
+    },
+    {
+     "id": "gas-exchange-08",
+     "q": "What controls the rate of breathing, and what does it respond to?",
+     "a": "The medulla oblongata. It responds to a higher level of carbon dioxide in the blood.",
+     "qAf": "Wat beheer die asemhalingstempo, en waarop reageer dit?",
+     "aAf": "Die medulla oblongata. Dit reageer op ’n hoër vlak van koolstofdioksied in die bloed."
+    },
+    {
+     "id": "gas-exchange-09",
+     "q": "Why does the body adapt when you live at a high altitude?",
+     "a": "There is less oxygen in the air, so it makes more red blood cells.",
+     "qAf": "Hoekom pas die liggaam aan as jy op ’n groot hoogte bo seevlak woon?",
+     "aAf": "Daar is minder suurstof in die lug, dus vorm dit meer rooibloedselle."
+    },
+    {
+     "id": "gas-exchange-10",
+     "q": "Name three diseases of the respiratory system.",
+     "a": "Asthma, bronchitis and emphysema. TB and lung cancer are also examples.",
+     "qAf": "Noem drie siektes van die asemhalingstelsel.",
+     "aAf": "Asma, brongitis en emfiseem. TB en longkanker is ook voorbeelde."
+    }
+   ]
+  },
+  {
+   "lesson": "excretion",
+   "title": {
+    "en": "Excretion",
+    "af": "Uitskeiding"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "excretion-01",
+     "q": "What is excretion?",
+     "a": "The removal of the waste products of metabolism from the body.",
+     "qAf": "Wat is uitskeiding?",
+     "aAf": "Die verwydering van die afvalprodukte van metabolisme uit die liggaam."
+    },
+    {
+     "id": "excretion-02",
+     "q": "Which organs excrete carbon dioxide, urea and sweat?",
+     "a": "Carbon dioxide: lungs. Urea: kidneys. Sweat: skin.",
+     "qAf": "Watter organe skei koolstofdioksied, ureum en sweet uit?",
+     "aAf": "Koolstofdioksied: longe. Ureum: niere. Sweet: vel."
+    },
+    {
+     "id": "excretion-03",
+     "q": "Where and how does urea form?",
+     "a": "In the liver, by deamination of excess amino acids.",
+     "qAf": "Waar en hoe vorm ureum?",
+     "aAf": "In die lewer, deur deaminering van oortollige aminosure."
+    },
+    {
+     "id": "excretion-04",
+     "q": "What is the functional unit of the kidney?",
+     "a": "The nephron.",
+     "qAf": "Wat is die funksionele eenheid van die nier?",
+     "aAf": "Die nefron."
+    },
+    {
+     "id": "excretion-05",
+     "q": "Name the processes in the nephron, in order.",
+     "a": "Glomerular filtration, tubular reabsorption, tubular secretion, and the formation of urine.",
+     "qAf": "Noem die prosesse in die nefron, in volgorde.",
+     "aAf": "Glomerulêre filtrasie, tubulêre herabsorpsie, tubulêre afskeiding, en die vorming van uriene."
+    },
+    {
+     "id": "excretion-06",
+     "q": "Why are there no proteins or blood cells in the glomerular filtrate?",
+     "a": "They are too large to pass through the walls of the capillaries.",
+     "qAf": "Hoekom is daar geen proteïene of bloedselle in die glomerulêre filtraat nie?",
+     "aAf": "Hulle is te groot om deur die wande van die haarvate te beweeg."
+    },
+    {
+     "id": "excretion-07",
+     "q": "Where is all the glucose reabsorbed?",
+     "a": "In the proximal convoluted tubule.",
+     "qAf": "Waar word al die glukose geherabsorbeer?",
+     "aAf": "In die proksimale kronkelbuis."
+    },
+    {
+     "id": "excretion-08",
+     "q": "What does ADH do when the body has too little water?",
+     "a": "It makes the collecting ducts and distal tubules more permeable, so more water is reabsorbed and little, concentrated urine forms.",
+     "qAf": "Wat doen ADH as die liggaam te min water het?",
+     "aAf": "Dit maak die versamelbuise en distale kronkelbuise meer deurlatend, dus word meer water geherabsorbeer en vorm min, gekonsentreerde uriene."
+    },
+    {
+     "id": "excretion-09",
+     "q": "What does aldosterone control?",
+     "a": "The salt (sodium) level: it increases the reabsorption of sodium in the kidneys.",
+     "qAf": "Wat beheer aldosteroon?",
+     "aAf": "Die soutvlak (natrium): dit verhoog die herabsorpsie van natrium in die niere."
+    },
+    {
+     "id": "excretion-10",
+     "q": "What are the two treatments for kidney failure?",
+     "a": "Dialysis and a kidney transplant.",
+     "qAf": "Wat is die twee behandelings vir nierversaking?",
+     "aAf": "Dialise en ’n nieroorplanting."
+    }
+   ]
+  },
+  {
+   "lesson": "population-ecology",
+   "title": {
+    "en": "Population ecology",
+    "af": "Populasie-ekologie"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "population-ecology-01",
+     "q": "What is a population?",
+     "a": "A group of organisms of the same species that live in the same area at the same time and can interbreed.",
+     "qAf": "Wat is ’n populasie?",
+     "aAf": "’n Groep organismes van dieselfde spesie wat gelyktydig in dieselfde gebied woon en kan kruisteel."
+    },
+    {
+     "id": "population-ecology-02",
+     "q": "Which four processes change the size of a population?",
+     "a": "Natality (births), mortality (deaths), immigration and emigration.",
+     "qAf": "Watter vier prosesse verander die grootte van ’n populasie?",
+     "aAf": "Nataliteit (geboortes), mortaliteit (sterftes), immigrasie en emigrasie."
+    },
+    {
+     "id": "population-ecology-03",
+     "q": "What is carrying capacity?",
+     "a": "The largest population that the environment can support over time.",
+     "qAf": "Wat is drakrag?",
+     "aAf": "Die grootste populasie wat die omgewing mettertyd kan onderhou."
+    },
+    {
+     "id": "population-ecology-04",
+     "q": "How do the shapes of geometric and logistic growth curves differ?",
+     "a": "Geometric: J-shaped. Logistic: S-shaped, and levels off at the carrying capacity.",
+     "qAf": "Hoe verskil die vorms van geometriese en logistiese groeikurwes?",
+     "aAf": "Geometries: J-vormig. Logisties: S-vormig, en plat af by die drakrag."
+    },
+    {
+     "id": "population-ecology-05",
+     "q": "Give the formula for the mark-recapture method.",
+     "a": "P = (M × C) ÷ R: M = marked first, C = total in the second catch, R = marked in the second catch",
+     "qAf": "Gee die formule vir die merk-hervangmetode.",
+     "aAf": "P = (M × C) ÷ R: M = eerste gemerk, C = totaal in tweede vangs, R = gemerk in tweede vangs"
+    },
+    {
+     "id": "population-ecology-06",
+     "q": "40 fish are marked. In the second catch of 50, 10 are marked. Estimate the population.",
+     "a": "40 × 50 ÷ 10 = 200",
+     "qAf": "40 visse word gemerk. In die tweede vangs van 50 is 10 gemerk. Skat die populasie.",
+     "aAf": "40 × 50 ÷ 10 = 200"
+    },
+    {
+     "id": "population-ecology-07",
+     "q": "What is the difference between density-dependent and density-independent factors?",
+     "a": "Dependent: the effect grows with density, such as disease and food. Independent: it does not, such as floods and fire.",
+     "qAf": "Wat is die verskil tussen digtheidsafhanklike en digtheidsonafhanklike faktore?",
+     "aAf": "Afhanklik: die uitwerking neem met digtheid toe, soos siekte en voedsel. Onafhanklik: nie, soos vloede en brande."
+    },
+    {
+     "id": "population-ecology-08",
+     "q": "What is the difference between interspecific and intraspecific competition?",
+     "a": "Interspecific: between different species. Intraspecific: within the same species.",
+     "qAf": "Wat is die verskil tussen interspesifieke en intraspesifieke kompetisie?",
+     "aAf": "Interspesifiek: tussen verskillende spesies. Intraspesifiek: binne dieselfde spesie."
+    },
+    {
+     "id": "population-ecology-09",
+     "q": "What are mutualism, commensalism and parasitism?",
+     "a": "Mutualism: both benefit. Commensalism: one benefits, the other is not affected. Parasitism: one benefits, the other is harmed.",
+     "qAf": "Wat is mutualisme, kommensalisme en parasitisme?",
+     "aAf": "Mutualisme: albei trek voordeel. Kommensalisme: een trek voordeel, die ander word nie geraak nie. Parasitisme: een trek voordeel, die ander word benadeel."
+    },
+    {
+     "id": "population-ecology-10",
+     "q": "What is ecological succession?",
+     "a": "The gradual change in the species of a community over time, until a stable climax community forms.",
+     "qAf": "Wat is ekologiese suksessie (opeenvolging)?",
+     "aAf": "Die geleidelike verandering in die spesies van ’n gemeenskap oor tyd, totdat ’n stabiele klimaksgemeenskap vorm."
+    }
+   ]
+  },
+  {
+   "lesson": "human-impact-environment",
+   "title": {
+    "en": "Human impact on the environment",
+    "af": "Impak van die mens op die omgewing"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "human-impact-environment-01",
+     "q": "Name four activities that increase carbon dioxide in the air.",
+     "a": "Burning fossil fuels, deforestation, transport and industry.",
+     "qAf": "Noem vier aktiwiteite wat koolstofdioksied in die lug verhoog.",
+     "aAf": "Verbranding van fossielbrandstowwe, ontbossing, vervoer en nywerhede."
+    },
+    {
+     "id": "human-impact-environment-02",
+     "q": "What is a carbon footprint?",
+     "a": "The total greenhouse gases released by a person, group or product, given as carbon dioxide.",
+     "qAf": "Wat is ’n koolstofvoetspoor?",
+     "aAf": "Die totale kweekhuisgasse wat deur ’n persoon, groep of produk vrygestel word, as koolstofdioksied uitgedruk."
+    },
+    {
+     "id": "human-impact-environment-03",
+     "q": "What is eutrophication?",
+     "a": "Extra nutrients in water cause algal bloom. The algae die, bacteria use up the oxygen, and fish die.",
+     "qAf": "Wat is eutrofikasie?",
+     "aAf": "Ekstra voedingstowwe in water veroorsaak algbloei. Die alge sterf, bakterieë gebruik die suurstof op, en visse vrek."
+    },
+    {
+     "id": "human-impact-environment-04",
+     "q": "What is thermal pollution?",
+     "a": "Warm water from power stations or factories enters a river and lowers its oxygen content.",
+     "qAf": "Wat is termiese besoedeling?",
+     "aAf": "Warm water van kragstasies of fabrieke beland in ’n rivier en verlaag die suurstofinhoud."
+    },
+    {
+     "id": "human-impact-environment-05",
+     "q": "Why do alien invasive plants threaten water supply?",
+     "a": "Many use more water than indigenous plants, and they displace those plants.",
+     "qAf": "Hoekom bedreig indringerplante watervoorsiening?",
+     "aAf": "Baie gebruik meer water as inheemse plante, en hulle verdring daardie plante."
+    },
+    {
+     "id": "human-impact-environment-06",
+     "q": "Name the three ways to control alien plants.",
+     "a": "Mechanical, chemical and biological control.",
+     "qAf": "Noem die drie maniere om indringerplante te beheer.",
+     "aAf": "Meganiese, chemiese en biologiese beheer."
+    },
+    {
+     "id": "human-impact-environment-07",
+     "q": "What is food security?",
+     "a": "When all people always have access to enough safe and nutritious food.",
+     "qAf": "Wat is voedselsekerheid?",
+     "aAf": "As alle mense altyd toegang tot genoeg veilige en voedsame kos het."
+    },
+    {
+     "id": "human-impact-environment-08",
+     "q": "How does acid rain form?",
+     "a": "Sulphur dioxide and nitrogen oxides dissolve in water in the air and form acids.",
+     "qAf": "Hoe vorm suurreën?",
+     "aAf": "Swaeldioksied en stikstofoksiede los in water in die lug op en vorm sure."
+    },
+    {
+     "id": "human-impact-environment-09",
+     "q": "Name three ways to manage solid waste.",
+     "a": "Reduce, reuse and recycle. Landfill sites can also be rehabilitated and their methane used.",
+     "qAf": "Noem drie maniere om vaste afval te bestuur.",
+     "aAf": "Verminder, hergebruik en herwin. Stortingsterreine kan ook gerehabiliteer en hulle metaan gebruik word."
+    },
+    {
+     "id": "human-impact-environment-10",
+     "q": "How does desertification happen?",
+     "a": "Overgrazing, deforestation and drought remove the plants, and the topsoil erodes.",
+     "qAf": "Hoe vind woestynvorming plaas?",
+     "aAf": "Oorbeweiding, ontbossing en droogte verwyder die plante, en die bogrond erodeer."
+    }
+   ]
+  }
+ ]
+}

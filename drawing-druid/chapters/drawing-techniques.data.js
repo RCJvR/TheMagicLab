@@ -288,6 +288,54 @@
       ], { bounds: { w: 200, h: 150 } });
   })();
 
+  // ═══ 18. Drawing to a reducing scale ═══
+  (function () {
+    const x0 = 55, y1 = 125, W = 90, H = 70, f = 5, xi0 = x0 + f, xi1 = x0 + W - f, y0 = y1 - H, yi0 = y0 + f, yi1 = y1 - f, ym1 = y1 - 35, ym0 = ym1 - f;
+    const slats = [0, 1, 2, 3].flatMap(i => { const x = xi0 + 12 + 17 * i; return [L([x, yi0], [x, ym0]), L([x + 5, yi0], [x + 5, ym0])]; });
+    // the brace: two lines 2.5 either side of the diagonal of the lower panel, cut off at the frame
+    const a = [xi0, yi1], b = [xi1, ym1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / len * 2.5, (b[0] - a[0]) / len * 2.5], sl = (b[1] - a[1]) / (b[0] - a[0]);
+    const cut = s => { const p = [a[0] + s * n[0], a[1] + s * n[1]], yAt = x => p[1] + sl * (x - p[0]), xAt = y => p[0] + (y - p[1]) / sl; const q0 = yAt(xi0) > yi1 ? [xAt(yi1), yi1] : [xi0, yAt(xi0)], q1 = yAt(xi1) < ym1 ? [xAt(ym1), ym1] : [xi1, yAt(xi1)]; return L(q0, q1); };
+    add('scale-gate', 'Drawing to Scale 1:20: Garden Gate',
+      'Large objects are drawn to a reducing scale. Divide every real size by 20, draw that length, but write the real size on the dimension.',
+      'A steel garden gate is 1800 wide and 1400 high, with a frame, a middle rail, four upright slats and a brace, all 100 wide. Draw the front view to scale 1:20 and add four dimensions.',
+      [
+        { instruction: 'Work out the sizes at 1:20 first. Width: 1800 ÷ 20 = 90. Height: 1400 ÷ 20 = 70. Every bar: 100 ÷ 20 = 5.', calloutAt: [100, 30], reveals: [lbl([100, 22], '1800 ÷ 20 = 90', YEL), lbl([100, 29], '1400 ÷ 20 = 70', YEL), lbl([100, 36], '100 ÷ 20 = 5', YEL)] },
+        { instruction: 'Draw the outside of the frame: a rectangle of 90 × 70.', calloutAt: [x0, y0], reveals: [poly([[x0, y0], [x0 + W, y0], [x0 + W, y1], [x0, y1]])] },
+        { instruction: 'Draw the inside of the frame, 5 in from every side.', calloutAt: [xi0, yi0], reveals: [poly([[xi0, yi0], [xi1, yi0], [xi1, yi1], [xi0, yi1]])] },
+        { instruction: 'The middle rail: its lower edge is 700 from the bottom of the gate, which is 35 on the drawing. The rail is 5 wide.', calloutAt: [xi1, ym1], reveals: [L([xi0, ym1], [xi1, ym1]), L([xi0, ym0], [xi1, ym0])] },
+        { instruction: 'The four slats between the top of the frame and the rail: each is 5 wide with equal gaps of 12 (240 on the real gate). Step the sizes off along the rail.', calloutAt: [xi0 + 14, (yi0 + ym0) / 2], reveals: slats },
+        { instruction: 'The brace in the lower part: draw the diagonal as a thin line, then a line 2.5 on each side of it, parallel to it.', calloutAt: [(xi0 + xi1) / 2, (ym1 + yi1) / 2], reveals: [L(a, b, 'construction'), cut(-1), cut(1)] },
+        { instruction: 'Add the dimensions. Always write the REAL sizes, never the sizes that you measured on the paper.', calloutAt: [x0 + W / 2, y1 + 10],
+          reveals: [dim([x0, y1], [x0 + W, y1], 10, '1800'), dim([x0 + W, y1], [x0 + W, y0], 12, '1400'), dim([x0, y1], [x0, ym1], -8, '700'), dim([xi0 + 29, y0 - 1], [xi0 + 34, y0 - 1], -5, '100')] },
+        { instruction: 'Write the title and the scale under the drawing.', calloutAt: [100, 152], reveals: [lbl([100, 152], 'GARDEN GATE / TUINHEK · SCALE / SKAAL 1:20', Object.assign({ size: 3.2 }, YEL))] },
+      ], { bounds: { w: 200, h: 160 } });
+  })();
+
+  // ═══ 19. Find and correct dimensioning mistakes ═══
+  (function () {
+    const x0 = 45, W = 100, H = 46, R = 8, yA = 72, yB = 172, hx = 30, hy = 23;
+    const plate = y => [poly([[x0, y - H], [x0 + W, y - H], [x0 + W, y], [x0, y]]), circ([x0 + hx, y - hy], R), ...cross([x0 + hx, y - hy], R + 4)];
+    const RED = { color: '#f87171', size: 3.4 }, num = (p, t) => lbl(p, t, RED);
+    const lead = (c, y, t) => [L([c[0] + R * 0.707, c[1] - R * 0.707], [c[0] + 18, y], 'B'), L([c[0] + 18, y], [c[0] + 26, y], 'B'), lbl([c[0] + 27, y + 1], t, { size: 3.2, anchor: 'start' })];
+    const cA = [x0 + hx, yA - hy], cB = [x0 + hx, yB - hy];
+    add('dim-mistakes', 'Dimensioning: Find the Mistakes',
+      'A plate has been dimensioned with five common mistakes. Find each one, then dimension the plate correctly.',
+      'The top drawing of a plate (100 × 46 with a Ø16 hole, 30 from the left-hand edge and 23 from the bottom) has five dimensioning mistakes. Find them, then draw the plate again and dimension it correctly.',
+      [
+        { instruction: 'GIVEN: a plate that a learner has dimensioned. Look for five mistakes before you go on.', calloutAt: [x0 + 70, yA - 20],
+          reveals: [...plate(yA), dim([x0, yA], [x0 + W, yA], 12, '100 mm'), dim([x0, yA - H], [x0 + W, yA - H], -10, '100'), dim([x0 + 82, yA], [x0 + 82, yA - H], 0, '46'), ...lead(cA, yA - H + 8, 'R8'), dim([x0, yA], [x0 + hx - R, yA], 5, '22')] },
+        { instruction: 'MISTAKE 1: a unit is written with the figure. All dimensions are in millimetres, so write only 100. The note on the sheet gives the unit.', calloutAt: [x0 + 62, yA + 12], reveals: [num([x0 + 63, yA + 10.6], '1')] },
+        { instruction: 'MISTAKE 2: the length is given twice, above and below. Give every size only once.', calloutAt: [x0 + 60, yA - H - 10], reveals: [num([x0 + 60, yA - H - 12], '2')] },
+        { instruction: 'MISTAKE 3: the height is written inside the plate. Keep dimensions outside the outline where you can.', calloutAt: [x0 + 82, yA - 14], reveals: [num([x0 + 88, yA - 8], '3')] },
+        { instruction: 'MISTAKE 4: the hole has a radius (R8). A full circle always gets its diameter: Ø16.', calloutAt: [x0 + 58, yA - H + 9], reveals: [num([x0 + 66, yA - H + 9], '4')] },
+        { instruction: 'MISTAKE 5: the hole is measured to its edge (22). A hole is located by its CENTRE, because that is where the drill goes in.', calloutAt: [x0 + 11, yA + 5], reveals: [num([x0 - 5, yA + 6], '5')] },
+        { instruction: 'Draw the plate again: the outline, the hole and its centre lines.', calloutAt: [x0, yB - H], reveals: plate(yB) },
+        { instruction: 'Dimension the position of the hole from the left-hand edge and from the bottom to its centre.', calloutAt: [x0 + 15, yB + 9], reveals: [dim([x0, yB], [x0 + hx, yB], 9, '30'), dim([x0, yB], [x0, yB - hy], -9, '23')] },
+        { instruction: 'Add the overall length and the height once each, outside the plate, with the small dimensions nearest the outline.', calloutAt: [x0 + W + 10, yB - 20], reveals: [dim([x0, yB], [x0 + W, yB], 18, '100'), dim([x0 + W, yB], [x0 + W, yB - H], 10, '46')] },
+        { instruction: 'Give the hole its diameter on a leader that points at the centre.', calloutAt: [x0 + 60, yB - H + 8], reveals: [...lead(cB, yB - H + 8, 'Ø16')] },
+      ], { bounds: { w: 200, h: 205 } });
+  })();
+
   const PRACTICE_QUESTIONS = [
     { text: 'Which line type is used for the visible outline of an object?', options: ['Type A: thick continuous', 'Type B: thin continuous', 'A chain line', 'Short dashes'], answer: 0,
       explanation: 'Visible outlines and edges are type A, the thick continuous line. Thin type B lines are for dimensions, hatching and leaders.' },

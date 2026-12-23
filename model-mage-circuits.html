@@ -304,14 +304,18 @@
     }
       /* not enough width for the board, the code and the parts: code takes the parts' place */
       @media (min-width:821px) and (max-width:1240px){ .code-open .parts-panel{display:none;} }
-      @media (min-width:821px) and (max-width:1180px){
+      @media (min-width:821px) and (max-width:1260px){
         .logo .sub{display:none;}
         .hdr-right .examples-sel{width:112px;}
         .hdr-right .lbl2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
       }
-      @media (min-width:821px) and (max-width:1320px){
+      @media (min-width:821px) and (max-width:1410px){
         .hdr-right .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
       }
+      @media (min-width:821px) and (max-width:1100px){ header{flex-wrap:wrap;row-gap:6px;height:auto!important;padding-top:8px;padding-bottom:8px;} }
+      /* Afrikaans words are longer */
+      @media (min-width:821px) and (max-width:1540px){ html[lang="af"] .hdr-right .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);} }
+      @media (min-width:821px) and (max-width:1300px){ html[lang="af"] .logo .sub{display:none;} }
       .sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   </style>
   <!-- The board keeps its own colours in every theme: wire and part colours
@@ -407,6 +411,7 @@
     <input aria-label="Load a circuit file" type="file" id="file-load" accept=".json,application/json" style="display:none">
     <button class="mini-btn" id="btn-clear"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg> <span class="lbl">Clear</span></button>
     <span class="hdr-sep" aria-hidden="true"></span>
+    <span id="mlLangToggle"></span>
     <button class="mini-btn" id="btn-toggle-panel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg> Code</button>
     <div class="run-group" role="group" aria-label="Simulation"><button class="run-btn go" id="btn-run"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg> Run</button></div>
     <button class="nav-link" data-ml-auth onclick="window.MagicLabModal?.open()" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Sign In</button>
@@ -517,6 +522,8 @@ void loop() {
 <script defer src="auth-modal.js"></script>
 <script defer src="progress.js"></script>
 <script src="/contact-button.js" defer></script>
+<script src="/lang-toggle.js"></script>
+<script src="/assets/circuits-af.js"></script>
 <script src="/assets/arduino-translate.js"></script>
 <script src="/assets/circuit-blocks.js"></script>
 
@@ -528,6 +535,9 @@ void loop() {
    microcontroller board.
 ═══════════════════════════════════════════════════════════════ */
 
+// English or Afrikaans (assets/circuits-af.js). The page's own words first, before anything is drawn.
+const tx = CircuitLang.t;
+CircuitLang.dom(document.body);
 const GRID = 24; // px per breadboard hole / grid unit — bumped up from 20 so parts and holes are easier to see and click
 // Board width fills whatever the canvas viewport actually has available
 // (never fewer columns than the original fixed 40, so existing saved
@@ -628,13 +638,14 @@ function updateBoardTip(){
   else if (wiringFrom) tip = `${wiringFrom.name ? 'From ' + wiringFrom.name + '. ' : ''}${click} another leg or hole to finish the wire, or empty board to bend it.${touch ? '' : ' Esc cancels.'}`;
   else if (components.length>1 && !wires.length && !running) tip = `Now join the parts: ${click.toLowerCase()} the end of a leg, then another.`;
   const box = document.getElementById('boardTip');
+  tip = tx(tip);
   if (box.textContent!==tip) box.textContent = tip;
 }
 function updateEmptySteps(){
   const touch = MOBILE_LAYOUT_QUERY.matches, click = touch ? 'Tap' : 'Click';
-  document.getElementById('emptySteps').innerHTML =
+  document.getElementById('emptySteps').innerHTML = tx(
     `<li>${click} a part ${touch ? 'above' : 'on the right'}, then ${click.toLowerCase()} the board to place it.</li>` +
-    `<li>${click} the end of a leg, then another, to join them with a wire.</li><li>Press Run.</li>`;
+    `<li>${click} the end of a leg, then another, to join them with a wire.</li><li>Press Run.</li>`);
 }
 updateEmptySteps();
 MOBILE_LAYOUT_QUERY.addEventListener('change', ()=>{ updateEmptySteps(); updateBoardTip(); });
@@ -686,8 +697,8 @@ function partLabel(g, c, cx, y, name, value){
   // run across its neighbours
   if ((c.rotation||0)%180 && value) name = '';
   const t = el('text',{x:cx, y, class:'comp-label'});
-  if (name){ const a = el('tspan',{}); a.textContent = name; t.appendChild(a); }
-  if (value!=null && value!==''){ const b = el('tspan',{class:'v', dx:name?5:0}); b.textContent = value; t.appendChild(b); }
+  if (name){ const a = el('tspan',{}); a.textContent = tx(name); t.appendChild(a); }
+  if (value!=null && value!==''){ const b = el('tspan',{class:'v', dx:name?5:0}); b.textContent = tx(String(value)); t.appendChild(b); }
   keepUpright(t, cx, y); g.appendChild(t);
 }
 /* Leg letters and + / − signs: shown with the label, and on every part while
@@ -849,7 +860,7 @@ const COMPONENT_DEFS = {
       pBox(g, 0.85*G, 0.6*G, 2.3*G, 0.8*G, 3, '#1f2226');
       // the slider: grey and left when off, green and right when on
       const kx = on ? 2.0*G : 0.9*G;
-      pText(g, on ? 1.42*G : 2.58*G, G+3.5, on?'ON':'OFF', 9, on?'#8be0a6':'#b7bdc5', 800);
+      pText(g, on ? 1.42*G : 2.58*G, G+3.5, tx(on?'ON':'OFF'), 9, on?'#8be0a6':'#b7bdc5', 800);
       pBox(g, kx, 0.5*G, 1.1*G, G, 3, on?'#2fae5b':'#c3c8ce');
       for (let i=-1;i<=1;i++) g.appendChild(el('line',{x1:kx+0.55*G+i*5, y1:0.7*G, x2:kx+0.55*G+i*5, y2:1.3*G, stroke:'rgba(0,0,0,0.28)', 'stroke-width':2}));
       partLabel(g, c, 2*G, 0.12*G, 'Switch', on?'ON':'OFF');
@@ -1219,8 +1230,8 @@ const COMPONENT_DEFS = {
       if (c._icon) return;
       pText(g, 13.8*G, 2.1*G, 'L', 9, '#ffffff', 800);
       pText(g, 14.8*G, 2.1*G, 'ON', 9, '#ffffff', 800);
-      pText(g, 7.6*G, 2.55*G, 'Microcontroller', 17, '#ffffff', 800);
-      pText(g, 7.6*G, 3.25*G, '5 V board · 14 digital pins · 6 analog inputs', 9, '#ffffff', 600);
+      pText(g, 7.6*G, 2.55*G, tx('Microcontroller'), 17, '#ffffff', 800);
+      pText(g, 7.6*G, 3.25*G, tx('5 V board · 14 digital pins · 6 analog inputs'), 9, '#ffffff', 600);
       pText(g, 9.5*G, 4.8*G, 'ATmega328', 9, '#c3c9d0', 700);
       COMPONENT_DEFS.mcu.pins.forEach(p=>{
         pText(g, p.dx*G, p.dy===0 ? G : 7.25*G, p.id==='GNDT'?'GND':p.id, 9, '#ffffff', 800);
@@ -1629,7 +1640,7 @@ function renderHover(){
   layer.appendChild(el('rect',{x:at.x-6.5, y:at.y-6.5, width:13, height:13, rx:2, class:'target'}));
   svg.appendChild(layer);
   const v = svg.getBoundingClientRect(), a = document.querySelector('.board-area').getBoundingClientRect();
-  tip.textContent = name; tip.hidden = false;
+  tip.textContent = tx(name); tip.hidden = false;
   tip.style.left = Math.max(tip.offsetWidth/2+6, Math.min(a.width-tip.offsetWidth/2-6, v.left-a.left+(at.x+VIEW_PAD)*zoomLevel))+'px';
   tip.style.top = (v.top-a.top+(at.y+VIEW_PAD)*zoomLevel - 11*zoomLevel - 6)+'px';
 }
@@ -2053,7 +2064,7 @@ CATEGORY_ORDER.forEach(cat=>{
   if (!byCategory[cat] && cat!=='placement') return;
   const row = el2('div', {class:'comp-cat-row'});
   const label = el2('div', {class:'comp-cat-label'});
-  label.textContent = CATEGORY_LABELS[cat];
+  label.textContent = tx(CATEGORY_LABELS[cat]);
   row.appendChild(label);
   const strip = el2('div', {class:'comp-cat-strip'});
   if (cat==='placement'){
@@ -2061,10 +2072,10 @@ CATEGORY_ORDER.forEach(cat=>{
     // change the one on the board, the same size to select it
     const sizes = [{key:'small', label:'Small'}, {key:'medium', label:'Medium'}, {key:'large', label:'Large'}];
     sizes.forEach(s=>{
-      const boardBtn = el2('button', {class:'comp-btn', id:'btn-breadboard-'+s.key, title:'Click, then click the board to place a '+s.key+' breadboard'});
+      const boardBtn = el2('button', {class:'comp-btn', id:'btn-breadboard-'+s.key, title:tx('Click, then click the board to place a '+s.key+' breadboard')});
       boardBtn.appendChild(breadboardIconSvg(BOARD_SIZE_COLS[s.key]));
-      boardBtn.appendChild(Object.assign(document.createElement('span'), {textContent:s.label}));
-      boardBtn.dataset.words = 'breadboard board '+s.key;
+      boardBtn.appendChild(Object.assign(document.createElement('span'), {textContent:tx(s.label)}));
+      boardBtn.dataset.words = ['breadboard board', s.key, tx(s.label), CircuitLang.words('breadboard')].join(' ').toLowerCase();
       boardBtn.addEventListener('click', ()=>{
         if (!breadboardPresent){ startPlacing('breadboard:'+s.key, boardBtn); return; }
         startPlacing(null);
@@ -2076,10 +2087,10 @@ CATEGORY_ORDER.forEach(cat=>{
   }
   (byCategory[cat]||[]).forEach(type=>{
     const def = COMPONENT_DEFS[type];
-    const btn = el2('button', {class:'comp-btn'+(type==='mcu'?' wide':''), title:'Click, then click the board to place a '+def.label});
+    const btn = el2('button', {class:'comp-btn'+(type==='mcu'?' wide':''), title:tx('Click, then click the board to place a '+def.label)});
     btn.appendChild(partIconSvg(type));
-    btn.appendChild(Object.assign(document.createElement('span'), {textContent:TRAY_LABELS[type]||def.label}));
-    btn.dataset.words = [def.label, TRAY_LABELS[type], CATEGORY_LABELS[cat], SEARCH_WORDS[type]].join(' ').toLowerCase();
+    btn.appendChild(Object.assign(document.createElement('span'), {textContent:tx(TRAY_LABELS[type]||def.label)}));
+    btn.dataset.words = [def.label, TRAY_LABELS[type], CATEGORY_LABELS[cat], SEARCH_WORDS[type], tx(def.label), tx(CATEGORY_LABELS[cat]), CircuitLang.words(type)].join(' ').toLowerCase();
     btn.addEventListener('click', ()=>startPlacing(type, btn));
     strip.appendChild(btn);
   });
@@ -2104,7 +2115,7 @@ document.getElementById('partSearch').addEventListener('input', (e)=>{
     row.hidden = !n; found += n;
   });
   const none = document.getElementById('partNone');
-  none.hidden = !!found; none.textContent = found ? '' : `No part matches \u201c${e.target.value.trim()}\u201d.`;
+  none.hidden = !!found; none.textContent = found ? '' : tx(`No part matches \u201c${e.target.value.trim()}\u201d.`);
 });
 function el2(tag, attrs){ const e=document.createElement(tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
 
@@ -2246,6 +2257,7 @@ function renderPropPanel(){
       <div class="prop-name">Breadboard <span class="prop-sub">${breadboardSize}</span></div>
       <p class="empty-hint">${MOBILE_LAYOUT_QUERY.matches ? 'Tap a hole to start a wire.' : 'Point at a hole to see which holes are joined to it.'} Drag the board to move it with everything plugged in.</p>
       <button class="del-btn" id="btnRemoveBoard">Remove breadboard</button>`;
+    CircuitLang.dom(panel);
     document.getElementById('btnRemoveBoard').addEventListener('click', ()=>{ toggleBreadboard(); selected=null; renderPropPanel(); });
     return;
   }
@@ -2257,6 +2269,7 @@ function renderPropPanel(){
       <div class="prop-row"><div class="prop-lbl"><span>Colour</span></div>
         <div class="swatches" role="group" aria-label="Wire colour" data-ml-no-theme>${WIRE_COLORS.map(([n,h],i)=>`<button data-c="${h}" class="swatch" style="background:${h}" title="${n} (${(i+1)%10})" aria-label="${n}" aria-pressed="${(w.color||'').toLowerCase()===h}"></button>`).join('')}</div></div>
       <button class="del-btn" id="btnDelWire">Delete wire</button>`;
+    CircuitLang.dom(panel);
     panel.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click', ()=>{
       w.color = b.dataset.c; scheduleRender();
       panel.querySelectorAll('.swatch').forEach(o=>o.setAttribute('aria-pressed', o===b));
@@ -2305,6 +2318,7 @@ function renderPropPanel(){
   }
   html += `<button class="del-btn" id="btnDelSel">Delete part</button>`;
   panel.innerHTML = html;
+  CircuitLang.dom(panel);
   panel.querySelectorAll('.propInput').forEach(inp=>{
     inp.addEventListener('input', ()=>{
       const key = inp.dataset.key;
@@ -2322,7 +2336,7 @@ function renderPropPanel(){
     const show = u=>{ u = u || +unit.value; num.value = ohmNumber(c.props[key],u); unit.value = u; err.textContent = ''; };
     const put = v=>{
       const ok = v!=null && v>=OHMS_MIN && v<=OHMS_MAX;
-      err.textContent = ok ? '' : 'Type a value from 1 Ω to 100 MΩ.';
+      err.textContent = ok ? '' : tx('Type a value from 1 Ω to 100 MΩ.');
       if (ok && c.props[key]!==v){ c.props[key] = v; scheduleRender(); checkHistory(); }
       return ok;
     };
@@ -2857,7 +2871,7 @@ function showClock(){
 }
 let lastWarningsHtml = '';
 function showSimWarnings(list){
-  const html = [...new Set(list)].map(w=>`<div class="sim-warn">${w}</div>`).join('');
+  const html = [...new Set(list)].map(w=>`<div class="sim-warn">${tx(w)}</div>`).join('');
   if (html===lastWarningsHtml) return;
   lastWarningsHtml = html;
   document.getElementById('simWarnings').innerHTML = html;
@@ -2885,7 +2899,7 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
   const btn = document.getElementById('btn-run');
   if (running){
     window.MagicLabProgress?.track(window.ML_TOOLS?.MODEL_MAGE || 'model-mage', 'code_run', { topic: 'Circuit Simulator', metadata: { workshop: 'circuits' } });
-    btn.innerHTML = RUN_ICON.stop + ' Stop';
+    btn.innerHTML = RUN_ICON.stop + ' ' + tx('Stop');
     btn.classList.remove('go'); btn.classList.add('stop');
     // start from a fresh state: new LEDs fitted, capacitors empty
     diodeV.clear();
@@ -2900,7 +2914,7 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
     // button students have to already know exists.
     if (components.some(c=>c.type==='mcu')) runUserCode();
   } else {
-    btn.innerHTML = RUN_ICON.play + ' Run';
+    btn.innerHTML = RUN_ICON.play + ' ' + tx('Run');
     btn.classList.remove('stop'); btn.classList.add('go');
     clearInterval(simTimer);
     document.getElementById('simClock').hidden = true;
@@ -2932,13 +2946,13 @@ function loadBlocks(){
     const s = document.createElement('script'); s.src = '/assets/vendor/blockly-13.4.0/blockly.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
   }).then(()=>{
     const cats = document.getElementById('blkCats'), box = document.getElementById('blocklyDiv');
-    cats.innerHTML = CircuitBlocks.CATEGORIES.map(([k,name])=>`<button type="button" data-cat="${k}" aria-pressed="false"><i data-ml-no-theme style="background:${CircuitBlocks.COLOURS[k]}"></i>${name}</button>`).join('');
+    cats.innerHTML = CircuitBlocks.CATEGORIES.map(([k,name])=>`<button type="button" data-cat="${k}" aria-pressed="false"><i data-ml-no-theme style="background:${CircuitBlocks.COLOURS[k]}"></i>${tx(name)}</button>`).join('');
     const narrow = ()=>box.clientWidth<480 && MOBILE_LAYOUT_QUERY.matches;
     CircuitBlocks.mount(box, { narrow, onChange:p=>{ blockProgram = p; }, onCategory:k=>cats.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cat===k)) });
     cats.addEventListener('click', e=>{ const b = e.target.closest('button'); if (b) CircuitBlocks.show(b.dataset.cat); });
     CircuitBlocks.load(blockProgram);
     if (!narrow()) CircuitBlocks.show('output');
-  }).catch(e=>{ blocksReady = null; console.error(e); document.getElementById('codeErr').textContent = 'The block editor could not load. Check your internet connection and try again.'; throw e; });
+  }).catch(e=>{ blocksReady = null; console.error(e); document.getElementById('codeErr').textContent = tx('The block editor could not load. Check your internet connection and try again.'); throw e; });
 }
 function setCodeMode(mode){
   codeMode = mode;
@@ -2993,7 +3007,7 @@ function logSerial(msg){
    in a block of its own so a student may reuse a name such as min. */
 async function runUserCode(){
   const mcu = components.find(c=>c.type==='mcu');
-  if (!mcu){ document.getElementById('codeErr').textContent = 'Place a Microcontroller on the board first.'; return; }
+  if (!mcu){ document.getElementById('codeErr').textContent = tx('Place a Microcontroller on the board first.'); return; }
   document.getElementById('codeErr').textContent = '';
   if (codeMode==='blocks' && !CircuitBlocks.ws){ try { await loadBlocks(); } catch(e){ return; } if (!running) return; }
   const raw = codeMode==='blocks' ? CircuitBlocks.toCode() : document.getElementById('code-editor').value;
@@ -3175,7 +3189,7 @@ async function runUserCode(){
     };
     compiled = new Function(...Object.keys(api), wrapped)(...Object.values(api));
   } catch(e){
-    document.getElementById('codeErr').textContent = 'Syntax error: ' + e.message;
+    document.getElementById('codeErr').textContent = tx('Syntax error: ' + e.message);
     return;
   }
   codeRunning = true;
@@ -3188,7 +3202,7 @@ async function runUserCode(){
     }
   } catch(e){
     if (e===CODE_STOPPED || !alive()) return;
-    document.getElementById('codeErr').textContent = 'Runtime error: ' + e.message;
+    document.getElementById('codeErr').textContent = tx('Runtime error: ' + e.message);
     codeRunning = false;
   }
 }
@@ -3196,7 +3210,7 @@ async function runUserCode(){
 document.getElementById('serialIn').addEventListener('submit', e=>{
   e.preventDefault();
   const inp = document.getElementById('serialText');
-  if (codeRunning) serialBuffer.push(...inp.value); else document.getElementById('codeErr').textContent = 'Press Run first, then send your text.';
+  if (codeRunning) serialBuffer.push(...inp.value); else document.getElementById('codeErr').textContent = tx('Press Run first, then send your text.');
   inp.value = ''; inp.focus();
 });
 
@@ -3207,7 +3221,7 @@ let audio = null, soundOn = localStorage.getItem('ml-circuit-sound')!=='off';
 function playBuzzers(){
   const btn = document.getElementById('btn-sound');
   btn.hidden = !running || !components.some(c=>c.type==='buzzer');
-  if (!btn.hidden){ btn.textContent = soundOn ? 'Sound on' : 'Sound off'; btn.setAttribute('aria-pressed', soundOn); }
+  if (!btn.hidden){ btn.textContent = tx(soundOn ? 'Sound on' : 'Sound off'); btn.setAttribute('aria-pressed', soundOn); }
   const live = new Set();
   if (running && soundOn) components.forEach(c=>{
     if (c.type!=='buzzer' || !((c._current||0)>0.002)) return;
@@ -3311,7 +3325,7 @@ const EXAMPLE_CIRCUITS = {
 document.getElementById('examplesSel').addEventListener('change', (e)=>{
   const key = e.target.value;
   if (!key) return;
-  if (components.length && !confirm('Load this example? It will replace what\'s currently on the board.')) { e.target.value=''; return; }
+  if (components.length && !confirm(tx('Load this example? It will replace what\'s currently on the board.'))) { e.target.value=''; return; }
   loadCircuitData(EXAMPLE_CIRCUITS[key], {builtIn:true});
   e.target.value = '';
 });
@@ -3702,12 +3716,23 @@ function tutorialDocked(){ const o = document.getElementById('tutorialOverlay');
 document.getElementById('tutorialFold').addEventListener('click', ()=>{
   const o = document.getElementById('tutorialOverlay'), folded = o.classList.toggle('folded'), b = document.getElementById('tutorialFold');
   b.textContent = folded ? '▴' : '▾'; b.setAttribute('aria-expanded', !folded);
-  b.title = b.ariaLabel = folded ? 'Show the step' : 'Fold the step away';
+  b.title = b.ariaLabel = tx(folded ? 'Show the step' : 'Fold the step away');
 });
 document.getElementById('btn-tutorials').addEventListener('click', openTutorials);
 document.getElementById('tutorialClose').addEventListener('click', closeTutorials);
 document.getElementById('tutorialOverlay').addEventListener('click', (e)=>{ if (e.target.id==='tutorialOverlay') closeTutorials(); });
 
+// a tutorial's words in the chosen language; its circuit, code and id stay the same
+function tutText(t){
+  const a = CircuitLang.tutorial(t.id); if (!a) return t;
+  return { ...t, title:a.title, desc:a.desc, steps:t.steps.map((s,i)=>({ title:a.steps[i][0], body:a.steps[i][1].replace('{PRE}', ()=>(s.body.match(/<pre>[\s\S]*?<\/pre>/)||[''])[0]) })) };
+}
+// the variables of a finished block program carry the names that the Afrikaans steps use
+function tutSolution(t){
+  if (!CircuitLang.af || !t.solution.blockProgram) return t.solution;
+  const names = { reading:'lesing', brightness:'helderheid', angle:'hoek', distance:'afstand', 'Distance:':'Afstand:', 'Brightness: ':'Helderheid: ' };
+  return { ...t.solution, blockProgram:JSON.parse(JSON.stringify(t.solution.blockProgram).replace(/"(reading|brightness|angle|distance|Distance:|Brightness: )"(?!:)/g, (m, w)=>`"${names[w]}"`)) };
+}
 function renderTutorialModal(){
   const body = document.getElementById('tutorialModalBody');
   const titleEl = document.getElementById('tutorialModalTitle');
@@ -3717,18 +3742,18 @@ function renderTutorialModal(){
   document.body.classList.toggle('tut-docked', !!tutState.tutorial);
   if (!tutState.tutorial || overlay.classList.contains('folded')){
     overlay.classList.remove('folded');
-    const fb = document.getElementById('tutorialFold'); fb.textContent = '▾'; fb.setAttribute('aria-expanded', true); fb.title = fb.ariaLabel = 'Fold the step away';
+    const fb = document.getElementById('tutorialFold'); fb.textContent = '▾'; fb.setAttribute('aria-expanded', true); fb.title = fb.ariaLabel = tx('Fold the step away');
   }
   if (!tutState.tutorial){
-    titleEl.textContent = 'Tutorials';
+    titleEl.textContent = tx('Tutorials');
     footer.style.display = 'none';
-    body.innerHTML = '<div class="tut-list">' + TUTORIALS.map((t,i)=>`
+    body.innerHTML = '<div class="tut-list">' + TUTORIALS.map(tutText).map((t,i)=>`
       <button class="tut-card" data-idx="${i}">
         <span class="tut-icon">${t.icon}</span>
         <span>
           <div class="tut-title">${t.title}</div>
           <div class="tut-desc">${t.desc}</div>
-          <div class="tut-steps-count">${t.steps.length} steps</div>
+          <div class="tut-steps-count">${tx(t.steps.length+' steps')}</div>
         </span>
       </button>`).join('') + '</div>';
     body.querySelectorAll('.tut-card').forEach(btn=>{
@@ -3739,12 +3764,12 @@ function renderTutorialModal(){
     });
     return;
   }
-  const t = tutState.tutorial, s = t.steps[tutState.step];
+  const t = tutText(tutState.tutorial), s = t.steps[tutState.step];
   titleEl.textContent = t.icon + ' ' + t.title;
   footer.style.display = 'flex';
   body.innerHTML = `
-    <button class="tut-back-link" id="tutBackToList">← All tutorials</button>
-    <div class="tut-step-progress">STEP ${tutState.step+1} OF ${t.steps.length}</div>
+    <button class="tut-back-link" id="tutBackToList">${tx('← All tutorials')}</button>
+    <div class="tut-step-progress">${tx(`STEP ${tutState.step+1} OF ${t.steps.length}`)}</div>
     <div class="tut-step-title">${s.title}</div>
     <div class="tut-step-body">${s.body}</div>
   `;
@@ -3766,8 +3791,8 @@ document.getElementById('tutFinish').addEventListener('click', ()=>{
 });
 document.getElementById('tutSolution').addEventListener('click', ()=>{
   if (!tutState.tutorial) return;
-  if (components.length && !confirm('Load the finished circuit for this tutorial? It will replace what\'s currently on the board.')) return;
-  loadCircuitData(tutState.tutorial.solution, {builtIn:true});
+  if (components.length && !confirm(tx('Load the finished circuit for this tutorial? It will replace what\'s currently on the board.'))) return;
+  loadCircuitData(tutSolution(tutState.tutorial), {builtIn:true});
   closeTutorials();
 });
 
@@ -3943,7 +3968,7 @@ document.getElementById('file-load').addEventListener('change', (e)=>{
   const reader = new FileReader();
   reader.onload = ()=>{
     try { loadCircuitData(JSON.parse(reader.result)); }
-    catch(err){ alert('Could not read that file.'); }
+    catch(err){ alert(tx('Could not read that file.')); }
   };
   reader.readAsText(file);
 });
@@ -3963,6 +3988,16 @@ renderAll();
 // start a little zoomed in on bigger screens, so parts are a comfortable size to work with
 setZoom(window.matchMedia('(max-width:820px)').matches ? 1 : 1.25);
 document.getElementById('canvasWrap').scrollTo((VIEW_PAD-20)*zoomLevel, (VIEW_PAD-20)*zoomLevel);
+// The language switch loads the page again, with the circuit and code kept.
+{
+  const KEEP = 'ml-circuit-keep';
+  if (window.MLLang) MLLang.mount('mlLangToggle', { onChange(next){
+    try { sessionStorage.setItem(KEEP, JSON.stringify({ ...circuitData(), ...codeData() })); } catch(e){}
+    const u = new URL(location.href); u.searchParams.delete('lang'); if (u.href===location.href) location.reload(); else location.replace(u.href);
+  } });
+  let kept = null; try { kept = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP); } catch(e){}
+  if (kept && (kept.components.length || kept.wires.length || kept.breadboard || kept.code!==document.getElementById('code-editor').value)) loadCircuitData(kept);
+}
 // ?tutorial=<id> opens that tutorial (linked from the Computer Codex lessons)
 {
   const t = TUTORIALS.find(x => x.id === new URLSearchParams(location.search).get('tutorial'));

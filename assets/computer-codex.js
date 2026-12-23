@@ -1823,6 +1823,198 @@ let LESSONS = [
 </div>`
 },
 
+{
+  unit: "Unit 4 — Microsoft Word",
+  title: "Your Curro Assignment Template",
+  subtitle: "Cover page, styles, header and footer, and saving a template you use all through high school",
+  content: `
+<p>In high school you hand in typed assignments for many subjects. They all need the same things: a cover page, neat headings, your name on each page and page numbers. In this lesson you set that up <strong>once</strong>, save it as a <span class="key-term">template</span>, and start each assignment from it.</p>
+
+<div class="callout info"><strong>Template:</strong> a file that is used as the pattern for new documents. Word gives you a fresh copy each time, and the template itself stays the same.</div>
+
+<h3><i data-lucide="layout-template" style="width:14px;height:14px;"></i> Document or template?</h3>
+<table class="ext-table">
+  <tr><th></th><th>Word Document</th><th>Word Template</th></tr>
+  <tr><td>Extension</td><td><span class="ext-tag" style="background:rgba(37,99,235,0.20);color:#93c5fd;">.docx</span></td><td><span class="ext-tag" style="background:rgba(34,197,94,0.18);color:#86efac;">.dotx</span></td></tr>
+  <tr><td>Use it for</td><td>One assignment</td><td>The layout that all your assignments share</td></tr>
+  <tr><td>When you start from it</td><td>You carry on in the same file</td><td>Word makes a new, unnamed document</td></tr>
+</table>
+
+<h3><i data-lucide="book" style="width:14px;height:14px;"></i> Step 1: The cover page</h3>
+<ol>
+  <li>Start a <strong>blank document</strong> in Word.</li>
+  <li>Type these lines, each in square brackets. The brackets show what you must fill in later: <strong>[Title of the assignment]</strong>, <strong>[Your name and surname]</strong>, <strong>[Grade and class]</strong>, <strong>[Subject]</strong>, <strong>[Teacher]</strong> and <strong>[Due date]</strong>.</li>
+  <li>Give the first line the <strong>Title</strong> style and centre all the lines (<span class="key-term">Ctrl + E</span>).</li>
+  <li>Want the text lower on the page? Click in the title and set <strong>Layout → Spacing → Before</strong> to a large number, such as 150 pt. Do not press Enter many times.</li>
+  <li>Click at the end of the last line and choose <strong>Insert → Page Break</strong> (<span class="key-term">Ctrl + Enter</span>).</li>
+</ol>
+<div class="callout tip"><strong>School badge:</strong> if your school wants its badge on the cover page, use <strong>Insert → Pictures</strong>. Drag a corner to change its size, so that it does not stretch.</div>
+
+<h3><i data-lucide="heading" style="width:14px;height:14px;"></i> Step 2: Styles for the headings and the text</h3>
+<p>On the second page, type the headings <strong>Introduction</strong>, <strong>Main part</strong>, <strong>Conclusion</strong> and <strong>Bibliography</strong>, and give each one the <strong>Heading 1</strong> style.</p>
+<p>Now change the styles themselves, so you never have to format a heading by hand:</p>
+<ol>
+  <li>On the <strong>Home</strong> tab, right-click <strong>Heading 1</strong> in the Styles group and choose <strong>Modify</strong>.</li>
+  <li>Choose the font, size and colour, for example Arial, 16 pt, bold, black. Click <strong>OK</strong>.</li>
+  <li>Do the same for <strong>Normal</strong>, the style of ordinary text, for example Arial, 12 pt, with 1.5 line spacing.</li>
+</ol>
+<p>All four headings change at the same moment, because they share one style.</p>
+<div class="callout warn"><strong>Follow the instructions first:</strong> if your teacher or your school gives a font, size or line spacing, use that in your template.</div>
+
+<h3><i data-lucide="panel-top" style="width:14px;height:14px;"></i> Step 3: Header, footer and page numbers</h3>
+<ol>
+  <li>Choose <strong>Insert → Header → Blank</strong>. Type your name and surname, press <strong>Tab</strong> twice and type your class. The Tab key moves your class to the right-hand side.</li>
+  <li>Choose <strong>Insert → Page Number → Bottom of Page</strong> and pick a design.</li>
+  <li>On the <strong>Header &amp; Footer</strong> tab, tick <strong>Different First Page</strong>. The cover page then has no header or page number.</li>
+  <li>Want the Introduction to be page 1? Choose <strong>Page Number → Format Page Numbers → Start at 0</strong>.</li>
+  <li>Double-click in the middle of the page to go back to your text.</li>
+</ol>
+
+<h3><i data-lucide="save" style="width:14px;height:14px;"></i> Step 4: Save it as a template</h3>
+<ol>
+  <li>Press <span class="key-term">F12</span> for Save As.</li>
+  <li>Change <strong>Save as type</strong> to <strong>Word Template (*.dotx)</strong>. Word then jumps to the folder <strong>Custom Office Templates</strong>. Leave it there.</li>
+  <li>Type a clear name, such as <strong>My_Assignment</strong>, and click <strong>Save</strong>.</li>
+</ol>
+<div class="callout warn"><strong>On a school computer:</strong> that folder may stay behind on the one computer. Save a second copy of your .dotx file in your own OneDrive, so that you have it at home and in Grade 12 too.</div>
+
+<h3><i data-lucide="file-plus" style="width:14px;height:14px;"></i> Step 5: Start an assignment from it</h3>
+<ol>
+  <li>Choose <strong>File → New → Personal</strong> and click your template. If you kept it in OneDrive, open that folder in File Explorer and <strong>double-click</strong> the file.</li>
+  <li>Look at the title bar: it says <strong>Document1</strong>, not My_Assignment. You have a new document.</li>
+  <li>Replace everything in square brackets. Then press <span class="key-term">Ctrl + S</span> and give the assignment its own name.</li>
+</ol>
+<div class="callout warn"><strong>Do not use File → Open for this.</strong> Open gives you the template itself, and if you save, your essay becomes part of the template. Use Open only when you want to change the template.</div>
+<div class="callout info"><strong>You need the Word program</strong> that is installed on the computer. Word in a web browser cannot save a .dotx file.</div>
+
+<h3><i data-lucide="mouse-pointer-click" style="width:14px;height:14px;"></i> Practise it here first</h3>
+<p>Build a small template in this practice window. After that, make your real one in Word.</p>
+<div class="mini-word" data-set="template"></div>
+
+<h3><i data-lucide="list-ordered" style="width:14px;height:14px;"></i> Extra: contents and sources</h3>
+<ul>
+  <li><strong>Contents page:</strong> click below the cover page and choose <strong>References → Table of Contents</strong>. It works because your headings use styles. In each assignment, right-click it and choose <strong>Update Field</strong> when you are done.</li>
+  <li><strong>Bibliography:</strong> under the last heading, type one example source in the way your school wants it, for instance <strong>[Surname, Initial. Year. Title. Publisher.]</strong> You then have the pattern in front of you every time.</li>
+</ul>
+
+<h3><i data-lucide="list-checks" style="width:14px;height:14px;"></i> Check your real template</h3>
+<ul>
+  <li>The cover page has a title, name, class, subject, teacher and due date, and stands alone on page one.</li>
+  <li>All headings use Heading 1, and the ordinary text uses Normal.</li>
+  <li>Your name and class are at the top of each page after the cover, with a page number at the bottom.</li>
+  <li>The file name ends in <strong>.dotx</strong>, and there is a copy in your OneDrive.</li>
+  <li>You tested it: a new document from the template opens as Document1.</li>
+</ul>
+
+<div class="quiz-section">
+  <button class="quiz-toggle" onclick="toggleQuiz(this)">
+    🧩 Practice Quiz — 10 questions <span style="opacity:0.55;font-weight:400;margin-left:4px;">(optional)</span>
+    <span class="toggle-icon">▾</span>
+  </button>
+  <div class="quiz-inner">
+<div class="quiz-box" data-why="A template saves the layout once, so each new assignment starts with it already done.">
+  <div class="quiz-q">🧩 Q1: What is the main advantage of an assignment template?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">It writes the first paragraph for you</button>
+    <button class="quiz-opt" data-correct="true">Every new assignment starts with the layout already done</button>
+    <button class="quiz-opt" data-correct="false">It stops other people from opening your assignment</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why=".dotx is a Word template; .docx is an ordinary Word document.">
+  <div class="quiz-q">🧩 Q2: Which file extension does a Word template have?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">.dotx</button>
+    <button class="quiz-opt" data-correct="false">.docx</button>
+    <button class="quiz-opt" data-correct="false">.txt</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="File › New makes a copy with a new name, so the template stays unchanged.">
+  <div class="quiz-q">🧩 Q3: How do you start a new assignment from your template?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">Open the template, type over it and press Ctrl + S</button>
+    <button class="quiz-opt" data-correct="false">Copy the text into an email and send it to yourself</button>
+    <button class="quiz-opt" data-correct="true">Choose File › New and pick the template under Personal</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Square brackets show what must still be filled in, so nothing is forgotten.">
+  <div class="quiz-q">🧩 Q4: Why do we type “[Due date]” in square brackets in the template?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">Word turns it into today’s date</button>
+    <button class="quiz-opt" data-correct="true">It shows which text to replace each time</button>
+    <button class="quiz-opt" data-correct="false">It makes the text bold and centred</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Changing a style updates all the text that uses that style.">
+  <div class="quiz-q">🧩 Q5: You modify the Heading 1 style from blue to black. What happens?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Every heading with that style turns black</button>
+    <button class="quiz-opt" data-correct="false">Only the heading you clicked on turns black</button>
+    <button class="quiz-opt" data-correct="false">Only the headings you type from now on are black</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="A page break moves the next text to a new page and keeps it there.">
+  <div class="quiz-q">🧩 Q6: How should you move the Introduction to the page after the cover?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">Press Enter until it reaches the next page</button>
+    <button class="quiz-opt" data-correct="false">Make the cover page text larger</button>
+    <button class="quiz-opt" data-correct="true">Insert a page break after the last cover line</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="The header repeats at the top of every page, so loose pages can still be identified.">
+  <div class="quiz-q">🧩 Q7: Why put your name and class in the header?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">It is the only place where Word allows a name</button>
+    <button class="quiz-opt" data-correct="true">They are printed at the top of each page</button>
+    <button class="quiz-opt" data-correct="false">It hides them from the reader</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Different First Page gives the first page its own (empty) header and footer.">
+  <div class="quiz-q">🧩 Q8: Which setting keeps the header off the cover page?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="true">Different First Page</button>
+    <button class="quiz-opt" data-correct="false">Landscape orientation</button>
+    <button class="quiz-opt" data-correct="false">Narrow margins</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="Word numbers the cover as page 1. Start at 0 makes the page after it page 1.">
+  <div class="quiz-q">🧩 Q9: The cover counts as page 1, but you want the Introduction to be page 1. What do you set?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">Font size to 0 on the cover</button>
+    <button class="quiz-opt" data-correct="false">Line spacing to 1</button>
+    <button class="quiz-opt" data-correct="true">Page numbers to start at 0</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+
+<div class="quiz-box" data-why="If you open the template itself and save, you change the pattern for all later assignments.">
+  <div class="quiz-q">🧩 Q10: What happens if you open the .dotx file itself, type your essay and save?</div>
+  <div class="quiz-opts">
+    <button class="quiz-opt" data-correct="false">Word saves a new .docx for you</button>
+    <button class="quiz-opt" data-correct="true">Your template now has the essay in it</button>
+    <button class="quiz-opt" data-correct="false">Word deletes the headings</button>
+  </div>
+  <div class="quiz-feedback"></div>
+</div>
+  </div>
+</div>`
+},
+
 // ─── UNIT 5: EXCEL ────────────────────────────────────────────────────────
 
 {

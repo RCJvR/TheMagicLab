@@ -1,0 +1,565 @@
+{
+ "id": "science-sage-gr11-chemistry",
+ "decks": [
+  {
+   "lesson": "intermolecular-forces",
+   "title": {
+    "en": "Intermolecular forces",
+    "af": "Intermolekulêre kragte"
+   },
+   "term": 1,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "intermolecular-forces-01",
+     "q": "Name the five intermolecular forces.",
+     "a": "Ion-dipole, ion-induced dipole, dipole-dipole (including hydrogen bonds), dipole-induced dipole and induced dipole (London) forces.",
+     "qAf": "Noem die vyf intermolekulêre kragte.",
+     "aAf": "Ioon-dipool-, ioon-geïnduseerde-dipool-, dipool-dipool- (insluitend waterstofbindings), dipool-geïnduseerde-dipool- en geïnduseerde-dipoolkragte (Londonkragte)."
+    },
+    {
+     "id": "intermolecular-forces-02",
+     "q": "Define boiling point.",
+     "a": "The temperature at which the vapour pressure of a substance equals the atmospheric pressure.",
+     "qAf": "Definieer kookpunt.",
+     "aAf": "Die temperatuur waarby die dampdruk van ’n stof gelyk is aan die atmosferiese druk."
+    },
+    {
+     "id": "intermolecular-forces-03",
+     "q": "Define vapour pressure.",
+     "a": "The pressure exerted by a vapour at equilibrium with its liquid in a closed system.",
+     "qAf": "Definieer dampdruk.",
+     "aAf": "Die druk wat ’n damp uitoefen wat in ewewig met sy vloeistof in ’n geslote sisteem is."
+    },
+    {
+     "id": "intermolecular-forces-04",
+     "q": "How do stronger intermolecular forces affect boiling point, vapour pressure and viscosity?",
+     "a": "Boiling point: higher. Vapour pressure: lower. Viscosity: higher.",
+     "qAf": "Hoe beïnvloed sterker intermolekulêre kragte kookpunt, dampdruk en viskositeit?",
+     "aAf": "Kookpunt: hoër. Dampdruk: laer. Viskositeit: hoër."
+    },
+    {
+     "id": "intermolecular-forces-05",
+     "q": "Why does H₂O have a much higher boiling point than H₂S?",
+     "a": "Water has hydrogen bonds between its molecules, which are much stronger than the forces in H₂S. More energy is needed.",
+     "qAf": "Hoekom het H₂O ’n baie hoër kookpunt as H₂S?",
+     "aAf": "Water het waterstofbindings tussen sy molekules, wat baie sterker is as die kragte in H₂S. Meer energie is nodig."
+    },
+    {
+     "id": "intermolecular-forces-06",
+     "q": "Why does ice float on water?",
+     "a": "Hydrogen bonds hold the molecules in an open structure, so ice is less dense than liquid water.",
+     "qAf": "Hoekom dryf ys op water?",
+     "aAf": "Waterstofbindings hou die molekules in ’n oop struktuur, dus is ys minder dig as vloeibare water."
+    },
+    {
+     "id": "intermolecular-forces-07",
+     "q": "Which force acts when salt dissolves in water?",
+     "a": "Ion-dipole forces between the ions and the water molecules.",
+     "qAf": "Watter krag werk as sout in water oplos?",
+     "aAf": "Ioon-dipoolkragte tussen die ione en die watermolekules."
+    },
+    {
+     "id": "intermolecular-forces-08",
+     "q": "Why does iodine dissolve in hexane but hardly in water?",
+     "a": "Both iodine and hexane are non-polar with London forces. Water has strong hydrogen bonds.",
+     "qAf": "Hoekom los jodium in heksaan op, maar amper nie in water nie?",
+     "aAf": "Jodium en heksaan is albei nie-polêr met Londonkragte. Water het sterk waterstofbindings."
+    },
+    {
+     "id": "intermolecular-forces-09",
+     "q": "Why does water moderate the climate?",
+     "a": "It has a high specific heat, so it absorbs and releases a lot of heat with a small change in temperature.",
+     "qAf": "Hoekom matig water die klimaat?",
+     "aAf": "Dit het ’n hoë spesifieke hitte, dus neem dit baie hitte op en stel dit vry met ’n klein temperatuurverandering."
+    }
+   ]
+  },
+  {
+   "lesson": "stoichiometry",
+   "title": {
+    "en": "Quantitative aspects",
+    "af": "Kwantitatiewe aspekte"
+   },
+   "term": 2,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "stoichiometry-01",
+     "q": "Give the four formulas for the number of moles.",
+     "a": "n = m ÷ M; n = N ÷ NA; n = V ÷ Vm (at STP); n = cV",
+     "qAf": "Gee die vier formules vir die aantal mol.",
+     "aAf": "n = m ÷ M; n = N ÷ NA; n = V ÷ Vm (by STD); n = cV"
+    },
+    {
+     "id": "stoichiometry-02",
+     "q": "What is a limiting reagent?",
+     "a": "The reactant that is used up completely. It determines how much product forms.",
+     "qAf": "Wat is ’n beperkende reagens?",
+     "aAf": "Die reaktans wat volledig opgebruik word. Dit bepaal hoeveel produk vorm."
+    },
+    {
+     "id": "stoichiometry-03",
+     "q": "How do you calculate percentage yield?",
+     "a": "actual yield ÷ theoretical yield × 100%",
+     "qAf": "Hoe bereken jy persentasie-opbrengs?",
+     "aAf": "werklike opbrengs ÷ teoretiese opbrengs × 100%"
+    },
+    {
+     "id": "stoichiometry-04",
+     "q": "How do you calculate percentage purity?",
+     "a": "mass of pure substance ÷ mass of impure sample × 100%",
+     "qAf": "Hoe bereken jy persentasie suiwerheid?",
+     "aAf": "massa suiwer stof ÷ massa onsuiwer monster × 100%"
+    },
+    {
+     "id": "stoichiometry-05",
+     "q": "What is a standard solution?",
+     "a": "A solution of precisely known concentration.",
+     "qAf": "Wat is ’n standaardoplossing?",
+     "aAf": "’n Oplossing waarvan die konsentrasie presies bekend is."
+    },
+    {
+     "id": "stoichiometry-06",
+     "q": "What does the titration formula look like?",
+     "a": "(ca × Va) ÷ (cb × Vb) = na ÷ nb",
+     "qAf": "Hoe lyk die titrasieformule?",
+     "aAf": "(cs × Vs) ÷ (cb × Vb) = ns ÷ nb"
+    },
+    {
+     "id": "stoichiometry-07",
+     "q": "25 cm³ of NaOH is neutralised by 20 cm³ of 0,1 mol·dm⁻³ HCl. What is the concentration of the NaOH?",
+     "a": "0,1 × 20 ÷ 25 = 0,08 mol·dm⁻³",
+     "qAf": "25 cm³ NaOH word deur 20 cm³ HCl van 0,1 mol·dm⁻³ geneutraliseer. Wat is die konsentrasie van die NaOH?",
+     "aAf": "0,1 × 20 ÷ 25 = 0,08 mol·dm⁻³"
+    },
+    {
+     "id": "stoichiometry-08",
+     "q": "2 mol H₂ and 2 mol O₂ react: 2H₂ + O₂ → 2H₂O. Which one is limiting, and how much water forms?",
+     "a": "H₂ is limiting. 2 mol of water forms.",
+     "qAf": "2 mol H₂ en 2 mol O₂ reageer: 2H₂ + O₂ → 2H₂O. Watter een is beperkend, en hoeveel water vorm?",
+     "aAf": "H₂ is beperkend. 2 mol water vorm."
+    },
+    {
+     "id": "stoichiometry-09",
+     "q": "Give the ideal gas equation and the unit of each quantity.",
+     "a": "pV = nRT: p in Pa, V in m³, n in mol, T in K, R = 8,31 J·K⁻¹·mol⁻¹",
+     "qAf": "Gee die ideale gasvergelyking en die eenheid van elke grootheid.",
+     "aAf": "pV = nRT: p in Pa, V in m³, n in mol, T in K, R = 8,31 J·K⁻¹·mol⁻¹"
+    },
+    {
+     "id": "stoichiometry-10",
+     "q": "Convert 27 °C to kelvin and 500 cm³ to m³.",
+     "a": "300 K and 5 × 10⁻⁴ m³",
+     "qAf": "Skakel 27 °C na kelvin en 500 cm³ na m³ om.",
+     "aAf": "300 K en 5 × 10⁻⁴ m³"
+    }
+   ]
+  },
+  {
+   "lesson": "energy-chemical-change",
+   "title": {
+    "en": "Energy and chemical change",
+    "af": "Energie en chemiese verandering"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "energy-chemical-change-01",
+     "q": "Define heat of reaction (ΔH).",
+     "a": "The energy absorbed or released per mole in a chemical reaction: ΔH = Hproducts − Hreactants.",
+     "qAf": "Definieer reaksiewarmte (ΔH).",
+     "aAf": "Die energie wat per mol in ’n chemiese reaksie geabsorbeer of vrygestel word: ΔH = Hprodukte − Hreaktanse."
+    },
+    {
+     "id": "energy-chemical-change-02",
+     "q": "Define an exothermic reaction. What is the sign of ΔH?",
+     "a": "A reaction that releases energy. ΔH < 0.",
+     "qAf": "Definieer ’n eksotermiese reaksie. Wat is die teken van ΔH?",
+     "aAf": "’n Reaksie wat energie vrystel. ΔH < 0."
+    },
+    {
+     "id": "energy-chemical-change-03",
+     "q": "Define an endothermic reaction. What is the sign of ΔH?",
+     "a": "A reaction that absorbs energy. ΔH > 0.",
+     "qAf": "Definieer ’n endotermiese reaksie. Wat is die teken van ΔH?",
+     "aAf": "’n Reaksie wat energie absorbeer. ΔH > 0."
+    },
+    {
+     "id": "energy-chemical-change-04",
+     "q": "Define activation energy.",
+     "a": "The minimum energy needed for a reaction to take place.",
+     "qAf": "Definieer aktiveringsenergie.",
+     "aAf": "Die minimum energie wat nodig is vir ’n reaksie om plaas te vind."
+    },
+    {
+     "id": "energy-chemical-change-05",
+     "q": "Define an activated complex.",
+     "a": "The unstable transition state from reactants to products.",
+     "qAf": "Definieer ’n geaktiveerde kompleks.",
+     "aAf": "Die onstabiele oorgangstoestand van reaktanse na produkte."
+    },
+    {
+     "id": "energy-chemical-change-06",
+     "q": "What does a catalyst change on an energy diagram, and what stays the same?",
+     "a": "It lowers the activation energy. ΔH stays the same.",
+     "qAf": "Wat verander ’n katalisator op ’n energiediagram, en wat bly dieselfde?",
+     "aAf": "Dit verlaag die aktiveringsenergie. ΔH bly dieselfde."
+    },
+    {
+     "id": "energy-chemical-change-07",
+     "q": "Are respiration and photosynthesis exothermic or endothermic?",
+     "a": "Respiration: exothermic. Photosynthesis: endothermic.",
+     "qAf": "Is respirasie en fotosintese eksotermies of endotermies?",
+     "aAf": "Respirasie: eksotermies. Fotosintese: endotermies."
+    },
+    {
+     "id": "energy-chemical-change-08",
+     "q": "How do you calculate ΔH from bond energies?",
+     "a": "Energy absorbed to break bonds minus energy released when bonds form.",
+     "qAf": "Hoe bereken jy ΔH uit bindingsenergieë?",
+     "aAf": "Energie geabsorbeer om bindings te breek minus energie vrygestel as bindings vorm."
+    },
+    {
+     "id": "energy-chemical-change-09",
+     "q": "A reaction has Ea = 80 kJ·mol⁻¹ and ΔH = −50 kJ·mol⁻¹. What is Ea of the reverse reaction?",
+     "a": "80 + 50 = 130 kJ·mol⁻¹",
+     "qAf": "’n Reaksie het Ea = 80 kJ·mol⁻¹ en ΔH = −50 kJ·mol⁻¹. Wat is Ea van die terugwaartse reaksie?",
+     "aAf": "80 + 50 = 130 kJ·mol⁻¹"
+    }
+   ]
+  },
+  {
+   "lesson": "rate-of-reaction",
+   "title": {
+    "en": "Rate of reaction",
+    "af": "Tempo van reaksie"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "rate-of-reaction-01",
+     "q": "Define reaction rate.",
+     "a": "The change in concentration of reactants or products per unit time.",
+     "qAf": "Definieer reaksietempo.",
+     "aAf": "Die verandering in konsentrasie van reaktanse of produkte per eenheid tyd."
+    },
+    {
+     "id": "rate-of-reaction-02",
+     "q": "Name five factors that affect reaction rate.",
+     "a": "Nature of the reactants, surface area, concentration (pressure for gases), temperature and a catalyst.",
+     "qAf": "Noem vyf faktore wat reaksietempo beïnvloed.",
+     "aAf": "Aard van die reaktanse, reaksieoppervlak, konsentrasie (druk vir gasse), temperatuur en ’n katalisator."
+    },
+    {
+     "id": "rate-of-reaction-03",
+     "q": "Which two conditions must a collision meet to be effective?",
+     "a": "The particles must have enough energy (at least Ea) and the correct orientation.",
+     "qAf": "Aan watter twee voorwaardes moet ’n botsing voldoen om effektief te wees?",
+     "aAf": "Die deeltjies moet genoeg energie (minstens Ea) en die korrekte oriëntasie hê."
+    },
+    {
+     "id": "rate-of-reaction-04",
+     "q": "Why does a higher temperature increase the rate?",
+     "a": "The average kinetic energy is higher, so more particles have energy above Ea. There are more effective collisions per unit time.",
+     "qAf": "Hoekom verhoog ’n hoër temperatuur die tempo?",
+     "aAf": "Die gemiddelde kinetiese energie is hoër, dus het meer deeltjies energie bo Ea. Daar is meer effektiewe botsings per eenheid tyd."
+    },
+    {
+     "id": "rate-of-reaction-05",
+     "q": "Why does a higher concentration increase the rate?",
+     "a": "There are more particles per unit volume, so more effective collisions per unit time.",
+     "qAf": "Hoekom verhoog ’n hoër konsentrasie die tempo?",
+     "aAf": "Daar is meer deeltjies per eenheid volume, dus meer effektiewe botsings per eenheid tyd."
+    },
+    {
+     "id": "rate-of-reaction-06",
+     "q": "How does a catalyst increase the rate?",
+     "a": "It provides another path with a lower activation energy, so more particles have enough energy.",
+     "qAf": "Hoe verhoog ’n katalisator die tempo?",
+     "aAf": "Dit bied ’n ander pad met ’n laer aktiveringsenergie, dus het meer deeltjies genoeg energie."
+    },
+    {
+     "id": "rate-of-reaction-07",
+     "q": "How does the Maxwell-Boltzmann curve change at a higher temperature?",
+     "a": "The peak becomes lower and moves to the right. The area under the curve stays the same.",
+     "qAf": "Hoe verander die Maxwell-Boltzmann-kurwe by ’n hoër temperatuur?",
+     "aAf": "Die piek word laer en skuif na regs. Die oppervlakte onder die kurwe bly dieselfde."
+    },
+    {
+     "id": "rate-of-reaction-08",
+     "q": "60 cm³ of gas forms in 30 s. What is the average rate?",
+     "a": "60 ÷ 30 = 2 cm³·s⁻¹",
+     "qAf": "60 cm³ gas vorm in 30 s. Wat is die gemiddelde tempo?",
+     "aAf": "60 ÷ 30 = 2 cm³·s⁻¹"
+    },
+    {
+     "id": "rate-of-reaction-09",
+     "q": "What does the gradient of a volume-time graph show?",
+     "a": "The rate at that moment. When the graph is flat, the reaction has stopped.",
+     "qAf": "Wat wys die gradiënt van ’n volume-tyd-grafiek?",
+     "aAf": "Die tempo op daardie oomblik. As die grafiek plat is, het die reaksie gestop."
+    }
+   ]
+  },
+  {
+   "lesson": "chemical-equilibrium",
+   "title": {
+    "en": "Chemical equilibrium",
+    "af": "Chemiese ewewig"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "chemical-equilibrium-01",
+     "q": "Define dynamic equilibrium.",
+     "a": "The state in which the rate of the forward reaction equals the rate of the reverse reaction.",
+     "qAf": "Definieer dinamiese ewewig.",
+     "aAf": "Die toestand waarin die tempo van die voorwaartse reaksie gelyk is aan die tempo van die terugwaartse reaksie."
+    },
+    {
+     "id": "chemical-equilibrium-02",
+     "q": "State Le Chatelier’s principle.",
+     "a": "When the equilibrium in a closed system is disturbed, the system re-instates a new equilibrium by favouring the reaction that opposes the disturbance.",
+     "qAf": "Gee Le Chatelier se beginsel.",
+     "aAf": "As die ewewig in ’n geslote sisteem versteur word, stel die sisteem ’n nuwe ewewig in deur die reaksie te bevoordeel wat die versteuring teenwerk."
+    },
+    {
+     "id": "chemical-equilibrium-03",
+     "q": "What is a closed system?",
+     "a": "One that is isolated from its surroundings: no substance can enter or leave.",
+     "qAf": "Wat is ’n geslote sisteem?",
+     "aAf": "Een wat van sy omgewing geïsoleer is: geen stof kan in- of uitgaan nie."
+    },
+    {
+     "id": "chemical-equilibrium-04",
+     "q": "Write the Kc expression for N₂(g) + 3H₂(g) ⇌ 2NH₃(g).",
+     "a": "Kc = [NH₃]² ÷ ([N₂][H₂]³)",
+     "qAf": "Skryf die Kc-uitdrukking vir N₂(g) + 3H₂(g) ⇌ 2NH₃(g).",
+     "aAf": "Kc = [NH₃]² ÷ ([N₂][H₂]³)"
+    },
+    {
+     "id": "chemical-equilibrium-05",
+     "q": "Which substances do you leave out of a Kc expression?",
+     "a": "Pure solids and pure liquids.",
+     "qAf": "Watter stowwe laat jy uit ’n Kc-uitdrukking weg?",
+     "aAf": "Suiwer vaste stowwe en suiwer vloeistowwe."
+    },
+    {
+     "id": "chemical-equilibrium-06",
+     "q": "Which factor is the only one that changes the value of Kc?",
+     "a": "Temperature.",
+     "qAf": "Watter faktor is die enigste een wat die waarde van Kc verander?",
+     "aAf": "Temperatuur."
+    },
+    {
+     "id": "chemical-equilibrium-07",
+     "q": "What does an increase in pressure do to a gas equilibrium?",
+     "a": "It favours the reaction that produces fewer moles of gas.",
+     "qAf": "Wat doen ’n toename in druk aan ’n gasewewig?",
+     "aAf": "Dit bevoordeel die reaksie wat minder mol gas vorm."
+    },
+    {
+     "id": "chemical-equilibrium-08",
+     "q": "What does an increase in temperature do to an equilibrium?",
+     "a": "It favours the endothermic reaction.",
+     "qAf": "Wat doen ’n toename in temperatuur aan ’n ewewig?",
+     "aAf": "Dit bevoordeel die endotermiese reaksie."
+    },
+    {
+     "id": "chemical-equilibrium-09",
+     "q": "What does a catalyst do to an equilibrium?",
+     "a": "It speeds up both reactions equally, so equilibrium is reached sooner. The position and Kc do not change.",
+     "qAf": "Wat doen ’n katalisator aan ’n ewewig?",
+     "aAf": "Dit versnel albei reaksies ewe veel, dus word ewewig gouer bereik. Die posisie en Kc verander nie."
+    },
+    {
+     "id": "chemical-equilibrium-10",
+     "q": "What does Kc much greater than 1 mean?",
+     "a": "At equilibrium there is much more product than reactant.",
+     "qAf": "Wat beteken ’n Kc wat baie groter as 1 is?",
+     "aAf": "By ewewig is daar baie meer produk as reaktans."
+    }
+   ]
+  },
+  {
+   "lesson": "acids-bases",
+   "title": {
+    "en": "Acids and bases",
+    "af": "Sure en basisse"
+   },
+   "term": 4,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "acids-bases-01",
+     "q": "Define an acid and a base according to Arrhenius.",
+     "a": "Acid: produces H⁺ (H₃O⁺) ions in water. Base: produces OH⁻ ions in water.",
+     "qAf": "Definieer ’n suur en ’n basis volgens Arrhenius.",
+     "aAf": "Suur: vorm H⁺-ione (H₃O⁺) in water. Basis: vorm OH⁻-ione in water."
+    },
+    {
+     "id": "acids-bases-02",
+     "q": "Define an acid and a base according to Lowry-Brønsted.",
+     "a": "Acid: a proton (H⁺) donor. Base: a proton acceptor.",
+     "qAf": "Definieer ’n suur en ’n basis volgens Lowry-Brønsted.",
+     "aAf": "Suur: ’n protondonor (H⁺). Basis: ’n protonontvanger."
+    },
+    {
+     "id": "acids-bases-03",
+     "q": "What is the conjugate base of H₂SO₄, and the conjugate acid of NH₃?",
+     "a": "HSO₄⁻ and NH₄⁺",
+     "qAf": "Wat is die gekonjugeerde basis van H₂SO₄, en die gekonjugeerde suur van NH₃?",
+     "aAf": "HSO₄⁻ en NH₄⁺"
+    },
+    {
+     "id": "acids-bases-04",
+     "q": "What is an ampholyte? Give an example.",
+     "a": "A substance that can act as an acid or as a base, such as H₂O or HCO₃⁻.",
+     "qAf": "Wat is ’n amfoliet? Gee ’n voorbeeld.",
+     "aAf": "’n Stof wat as suur of as basis kan optree, soos H₂O of HCO₃⁻."
+    },
+    {
+     "id": "acids-bases-05",
+     "q": "What is the difference between a strong and a weak acid?",
+     "a": "Strong: ionises completely in water. Weak: ionises only partly.",
+     "qAf": "Wat is die verskil tussen ’n sterk en ’n swak suur?",
+     "aAf": "Sterk: ioniseer volledig in water. Swak: ioniseer net gedeeltelik."
+    },
+    {
+     "id": "acids-bases-06",
+     "q": "What is the difference between a strong and a concentrated acid?",
+     "a": "Strong: how completely it ionises. Concentrated: how much acid there is per volume of water.",
+     "qAf": "Wat is die verskil tussen ’n sterk en ’n gekonsentreerde suur?",
+     "aAf": "Sterk: hoe volledig dit ioniseer. Gekonsentreerd: hoeveel suur daar per volume water is."
+    },
+    {
+     "id": "acids-bases-07",
+     "q": "Name three strong acids and two strong bases.",
+     "a": "HCl, H₂SO₄, HNO₃; NaOH and KOH.",
+     "qAf": "Noem drie sterk sure en twee sterk basisse.",
+     "aAf": "HCl, H₂SO₄, HNO₃; NaOH en KOH."
+    },
+    {
+     "id": "acids-bases-08",
+     "q": "Complete: acid + metal carbonate → …",
+     "a": "salt + water + carbon dioxide",
+     "qAf": "Voltooi: suur + metaalkarbonaat → …",
+     "aAf": "sout + water + koolstofdioksied"
+    },
+    {
+     "id": "acids-bases-09",
+     "q": "Calculate the pH of 0,01 mol·dm⁻³ HCl.",
+     "a": "pH = −log(0,01) = 2",
+     "qAf": "Bereken die pH van HCl van 0,01 mol·dm⁻³.",
+     "aAf": "pH = −log(0,01) = 2"
+    },
+    {
+     "id": "acids-bases-10",
+     "q": "Which colours does bromothymol blue show in an acid and in a base?",
+     "a": "Acid: yellow. Base: blue.",
+     "qAf": "Watter kleure wys broomtimolblou in ’n suur en in ’n basis?",
+     "aAf": "Suur: geel. Basis: blou."
+    }
+   ]
+  },
+  {
+   "lesson": "redox",
+   "title": {
+    "en": "Redox reactions",
+    "af": "Redoksreaksies"
+   },
+   "term": 4,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "redox-01",
+     "q": "Define oxidation and reduction in terms of electrons.",
+     "a": "Oxidation: loss of electrons. Reduction: gain of electrons.",
+     "qAf": "Definieer oksidasie en reduksie in terme van elektrone.",
+     "aAf": "Oksidasie: verlies van elektrone. Reduksie: wins van elektrone."
+    },
+    {
+     "id": "redox-02",
+     "q": "Define oxidation and reduction in terms of oxidation numbers.",
+     "a": "Oxidation: an increase in oxidation number. Reduction: a decrease.",
+     "qAf": "Definieer oksidasie en reduksie in terme van oksidasiegetalle.",
+     "aAf": "Oksidasie: ’n toename in oksidasiegetal. Reduksie: ’n afname."
+    },
+    {
+     "id": "redox-03",
+     "q": "What are an oxidising agent and a reducing agent?",
+     "a": "Oxidising agent: is reduced (gains electrons). Reducing agent: is oxidised (loses electrons).",
+     "qAf": "Wat is ’n oksideermiddel en ’n reduseermiddel?",
+     "aAf": "Oksideermiddel: word gereduseer (wen elektrone). Reduseermiddel: word geoksideer (verloor elektrone)."
+    },
+    {
+     "id": "redox-04",
+     "q": "What is the oxidation number of oxygen and of hydrogen in most compounds?",
+     "a": "Oxygen: −2 (−1 in peroxides). Hydrogen: +1 (−1 in metal hydrides).",
+     "qAf": "Wat is die oksidasiegetal van suurstof en van waterstof in die meeste verbindings?",
+     "aAf": "Suurstof: −2 (−1 in peroksiede). Waterstof: +1 (−1 in metaalhidriede)."
+    },
+    {
+     "id": "redox-05",
+     "q": "What is the oxidation number of Mn in KMnO₄?",
+     "a": "+7 (1 + x + 4(−2) = 0)",
+     "qAf": "Wat is die oksidasiegetal van Mn in KMnO₄?",
+     "aAf": "+7 (1 + x + 4(−2) = 0)"
+    },
+    {
+     "id": "redox-06",
+     "q": "What is the oxidation number of S in SO₄²⁻?",
+     "a": "+6 (x + 4(−2) = −2)",
+     "qAf": "Wat is die oksidasiegetal van S in SO₄²⁻?",
+     "aAf": "+6 (x + 4(−2) = −2)"
+    },
+    {
+     "id": "redox-07",
+     "q": "Zn + Cu²⁺ → Zn²⁺ + Cu: which substance is oxidised, and which is the oxidising agent?",
+     "a": "Zn is oxidised. Cu²⁺ is the oxidising agent.",
+     "qAf": "Zn + Cu²⁺ → Zn²⁺ + Cu: watter stof word geoksideer, en watter is die oksideermiddel?",
+     "aAf": "Zn word geoksideer. Cu²⁺ is die oksideermiddel."
+    },
+    {
+     "id": "redox-08",
+     "q": "Write the oxidation half-reaction for zinc.",
+     "a": "Zn → Zn²⁺ + 2e⁻",
+     "qAf": "Skryf die oksidasiehalfreaksie vir sink.",
+     "aAf": "Zn → Zn²⁺ + 2e⁻"
+    },
+    {
+     "id": "redox-09",
+     "q": "How does galvanising protect iron?",
+     "a": "A layer of zinc keeps out air and water. Zinc is a stronger reducing agent, so it oxidises first.",
+     "qAf": "Hoe beskerm galvanisering yster?",
+     "aAf": "’n Laag sink hou lug en water uit. Sink is ’n sterker reduseermiddel, dus oksideer dit eerste."
+    },
+    {
+     "id": "redox-10",
+     "q": "How do you know that a reaction is a redox reaction?",
+     "a": "The oxidation numbers of at least two atoms change.",
+     "qAf": "Hoe weet jy dat ’n reaksie ’n redoksreaksie is?",
+     "aAf": "Die oksidasiegetalle van minstens twee atome verander."
+    }
+   ]
+  }
+ ]
+}

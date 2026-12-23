@@ -190,4 +190,22 @@
       { solid: box(66, 0, 36, 84, 18, 48), text: 'Draw the small block on top of the step: 18 × 18 × 12, flush with the front and the right-hand end.', at: [75, 0, 42] },
     ],
   });
+  isoFromViews({
+    id: 'iso-bridge-block', title: 'Isometric from Views: Bridge Block',
+    summary: 'A block with an opening underneath: only the part of the opening that you can see from the front is drawn.',
+    prompt: 'Draw an isometric view of the bridge block from the given 3rd-angle views, full size, starting at S. Show no hidden detail.',
+    parts: [
+      { solid: SK.extrude([[0, 0], [24, 0], [24, 18], [62, 18], [62, 0], [86, 0], [86, 32], [0, 32]], 'xz', 0, 42), text: 'Draw the front face first: 86 long and 32 high, with an opening 38 long and 18 high, 24 from each end. Carry every visible corner 42 back and join the ends. Inside the opening you see only a part of the right-hand wall.', at: [43, 0, 25] },
+      { solid: box(30, 12, 32, 56, 30, 48), text: 'Draw the block on top: 26 × 18 × 16, in the middle of the length and 12 from the front and the back. Locate its front corner on the top face first.', at: [43, 12, 40] },
+    ],
+  });
+  isoFromViews({
+    id: 'iso-gusset-plate', title: 'Isometric from Views: Back Plate with Gusset',
+    summary: 'A base with a wall along the back and a gusset between them: the sloping edge of the gusset is found by plotting its two ends.',
+    prompt: 'Draw an isometric view of the back plate with gusset from the given 3rd-angle views, full size, starting at S. Show no hidden detail.',
+    parts: [
+      { solid: SK.extrude([[0, 0], [52, 0], [52, 50], [40, 50], [40, 12], [0, 12]], 'yz', 0, 78), text: 'Draw the L-shaped profile on the left-hand end of the box: base 52 deep and 12 high, wall 12 thick and 50 high at the back. Carry every corner 78 along the length and join the ends.', at: [60, 40, 34] },
+      { solid: SK.extrude([[8, 12], [40, 12], [40, 42]], 'yz', 33, 45), text: 'Draw the gusset, 12 thick, in the middle of the length, 33 from the left-hand end. Plot the two ends of its sloping edge: 8 from the front on the base, and 30 up the wall. Join them.', at: [38, 14, 18] },
+    ],
+  });
 })(window);

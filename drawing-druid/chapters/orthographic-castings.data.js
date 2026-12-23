@@ -260,4 +260,32 @@
       prompt: 'The isometric drawing of a T-slot block is given (80 × 50 × 40; the slot is 24 wide at the top for 10, then 40 wide for 14, running front to back). Draw, full size in 3rd-angle projection: the front view, top view and right view. Show hidden detail.' });
   }
 
+  {
+    // stepped support: slot under the base, a narrow tongue on top
+    fromIso({ id: 'iso2ortho-stepped-support', title: 'From an Isometric: Stepped Support', name: 'stepped support',
+      solids: [SK.extrude([[0, 0], [30, 0], [30, 8], [54, 8], [54, 0], [84, 0], [84, 16], [54, 16], [54, 34], [0, 34]], 'xz', 0, 46), SK.box(0, 14, 34, 22, 32, 52)],
+      dims: [[[0, 0, 0], [84, 0, 0], 'negY', 14, 84], [[84, 0, 0], [84, 46, 0], 'negX', 10, 46], [[0, 0, 0], [0, 0, 34], 'negY', 8, 34], [[54, 0, 16], [84, 0, 16], 'negY', 6, 30]],
+      summary: 'A stepped block with a slot underneath and a narrow tongue on top: the slot shows as hidden lines in the top and right views.',
+      prompt: 'The isometric drawing of a stepped support is given (84 × 46; the right-hand step is 30 long and 16 high, the rest is 34 high; a slot 24 wide and 8 deep runs front to back underneath, 30 from the left; a tongue 22 × 18 × 18 stands at the left-hand end in the middle of the depth). Draw, full size in 3rd-angle projection: the front view, top view and right view. Show hidden detail.' });
+  }
+  {
+    // rod guide: plate with a round end and a hole, wall across the left-hand end
+    const plate = extrudeH([[0, 0], ...arc([60, 24], 24, -90, 90, 18), [0, 48]], [circle([60, 24], 9)], 'xy', 0, 14, p => p[0] > 60 + 1e-6);
+    fromIso({ id: 'iso2ortho-rod-guide', title: 'From an Isometric: Rod Guide with a Round End', name: 'rod guide',
+      solids: [plate, SK.box(0, 0, 14, 16, 48, 46)],
+      dims: [[[0, 0, 0], [60, 0, 0], 'negY', 10, 60], [[0, 0, 0], [0, 0, 46], 'negY', 8, 46], [[0, 0, 46], [0, 48, 46], 'negX', 8, 48]],
+      axes: [{ p: [60, 24, 0], dir: 'z', len: 14, r: 24 }],
+      summary: 'A plate with a round end and a hole, and a wall across the other end: the round end shows as a half circle only in the top view.',
+      prompt: 'The isometric drawing of a rod guide is given (plate 14 thick and 48 deep with an R24 round end, its centre 60 from the left-hand end; Ø18 hole on the same centre; wall 16 thick across the left-hand end, 46 high overall). Draw, full size in 3rd-angle projection: the front view, top view and right view. Show hidden detail and centre lines.' });
+  }
+  {
+    // sloped stop: wedge on a base plate with two holes
+    const base = extrudeH([[0, 0], [80, 0], [80, 52], [0, 52]], [circle([13, 26], 5), circle([67, 26], 5)], 'xy', 0, 12, () => false);
+    fromIso({ id: 'iso2ortho-sloped-stop', title: 'From an Isometric: Sloped Stop', name: 'sloped stop',
+      solids: [base, SK.extrude([[8, 12], [52, 12], [52, 48], [32, 48]], 'yz', 26, 54)],
+      dims: [[[0, 0, 0], [80, 0, 0], 'negY', 10, 80], [[80, 0, 0], [80, 52, 0], 'negX', 10, 52], [[0, 0, 0], [0, 0, 12], 'negY', 8, 12]],
+      axes: [{ p: [13, 26, 0], dir: 'z', len: 12, r: 5 }, { p: [67, 26, 0], dir: 'z', len: 12, r: 5 }],
+      summary: 'A wedge on a base plate: the slope is seen as a line only in the right view, so draw that view before you finish the other two.',
+      prompt: 'The isometric drawing of a sloped stop is given (base 80 × 52 × 12 with two Ø10 holes, each 13 from an end and in the middle of the depth; wedge 28 wide in the middle of the length, 48 high overall, with a top 20 deep at the back and a sloping face that starts 8 from the front). Draw, full size in 3rd-angle projection: the front view, top view and right view. Show hidden detail and centre lines.' });
+  }
 })(window);

@@ -1,0 +1,491 @@
+{
+ "id": "science-sage-gr9-life",
+ "decks": [
+  {
+   "lesson": "cells",
+   "title": {
+    "en": "The cell",
+    "af": "Die sel"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "cells-01",
+     "q": "What does the cell theory say?",
+     "a": "All living things are made of cells, the cell is the basic unit of life, and cells come from existing cells.",
+     "qAf": "Wat sê die selteorie?",
+     "aAf": "Alle lewende dinge bestaan uit selle, die sel is die basiese eenheid van lewe, en selle kom van reeds bestaande selle."
+    },
+    {
+     "id": "cells-02",
+     "q": "Which parts do both plant and animal cells have?",
+     "a": "A cell membrane, cytoplasm, a nucleus and mitochondria (and ribosomes).",
+     "qAf": "Watter dele het plant- en dierselle albei?",
+     "aAf": "’n Selmembraan, sitoplasma, ’n kern en mitochondria (en ribosome)."
+    },
+    {
+     "id": "cells-03",
+     "q": "Which three parts does a typical plant cell have that an animal cell does not?",
+     "a": "A cell wall, chloroplasts and a large central vacuole.",
+     "qAf": "Watter drie dele het ’n tipiese plantsel wat ’n diersel nie het nie?",
+     "aAf": "’n Selwand, chloroplaste en ’n groot sentrale vakuool."
+    },
+    {
+     "id": "cells-04",
+     "q": "What does the nucleus do?",
+     "a": "It controls the activities of the cell and contains the DNA.",
+     "qAf": "Wat doen die kern?",
+     "aAf": "Dit beheer die sel se aktiwiteite en bevat die DNS."
+    },
+    {
+     "id": "cells-05",
+     "q": "What does the cell membrane do?",
+     "a": "It controls which substances enter and leave the cell.",
+     "qAf": "Wat doen die selmembraan?",
+     "aAf": "Dit beheer watter stowwe die sel binnegaan en verlaat."
+    },
+    {
+     "id": "cells-06",
+     "q": "What happens in the mitochondria?",
+     "a": "Cellular respiration, which releases energy from glucose.",
+     "qAf": "Wat gebeur in die mitochondria?",
+     "aAf": "Sellulêre respirasie, wat energie uit glukose vrystel."
+    },
+    {
+     "id": "cells-07",
+     "q": "What does the cell wall do?",
+     "a": "It supports the plant cell and gives it a fixed shape.",
+     "qAf": "Wat doen die selwand?",
+     "aAf": "Dit ondersteun die plantsel en gee dit ’n vaste vorm."
+    },
+    {
+     "id": "cells-08",
+     "q": "Why are cells so small?",
+     "a": "Small cells have a large surface area for their volume, so substances move in and out quickly enough.",
+     "qAf": "Hoekom is selle so klein?",
+     "aAf": "Klein selle het ’n groot oppervlak vir hulle volume, dus beweeg stowwe vinnig genoeg in en uit."
+    },
+    {
+     "id": "cells-09",
+     "q": "Put in order from small to large: organ, cell, organism, tissue, system.",
+     "a": "Cell, tissue, organ, system, organism.",
+     "qAf": "Rangskik van klein na groot: orgaan, sel, organisme, weefsel, stelsel.",
+     "aAf": "Sel, weefsel, orgaan, stelsel, organisme."
+    },
+    {
+     "id": "cells-10",
+     "q": "What is a specialised cell? Give an example.",
+     "a": "A cell with a structure that suits its job, such as a red blood cell that carries oxygen.",
+     "qAf": "Wat is ’n gespesialiseerde sel? Gee ’n voorbeeld.",
+     "aAf": "’n Sel met ’n bou wat by sy taak pas, soos ’n rooibloedsel wat suurstof vervoer."
+    }
+   ]
+  },
+  {
+   "lesson": "systems-human-body",
+   "title": {
+    "en": "Systems in the human body",
+    "af": "Stelsels in die menslike liggaam"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "systems-human-body-01",
+     "q": "Name seven systems of the human body.",
+     "a": "Digestive, circulatory, respiratory, excretory, nervous, musculoskeletal and reproductive.",
+     "qAf": "Noem sewe stelsels van die menslike liggaam.",
+     "aAf": "Verterings-, sirkulasie-, respiratoriese, uitskeidings-, senuwee-, spier-skelet- en voortplantingstelsel."
+    },
+    {
+     "id": "systems-human-body-02",
+     "q": "Which path does air follow when you breathe in?",
+     "a": "Nose or mouth, trachea, bronchi, bronchioles, alveoli.",
+     "qAf": "Watter pad volg lug as jy inasem?",
+     "aAf": "Neus of mond, tragea, bronchi, bronchiole, alveoli."
+    },
+    {
+     "id": "systems-human-body-03",
+     "q": "What happens in the alveoli?",
+     "a": "Gaseous exchange: oxygen diffuses into the blood and carbon dioxide diffuses out of it.",
+     "qAf": "Wat gebeur in die alveoli?",
+     "aAf": "Gasuitruiling: suurstof diffundeer in die bloed in en koolstofdioksied diffundeer daaruit."
+    },
+    {
+     "id": "systems-human-body-04",
+     "q": "What do the diaphragm and the ribs do when you breathe in?",
+     "a": "The diaphragm contracts and flattens. The ribs move up and out.",
+     "qAf": "Wat doen die middelrif en die ribbes as jy inasem?",
+     "aAf": "Die middelrif trek saam en word plat. Die ribbes beweeg op en uit."
+    },
+    {
+     "id": "systems-human-body-05",
+     "q": "Why is the heart called a double pump?",
+     "a": "The right side pumps blood to the lungs, and the left side pumps it to the rest of the body.",
+     "qAf": "Hoekom word die hart ’n dubbele pomp genoem?",
+     "aAf": "Die regterkant pomp bloed na die longe, en die linkerkant pomp dit na die res van die liggaam."
+    },
+    {
+     "id": "systems-human-body-06",
+     "q": "Why is the wall of the left ventricle thicker than that of the right?",
+     "a": "It must pump blood around the whole body, at a higher pressure.",
+     "qAf": "Hoekom is die wand van die linkerventrikel dikker as dié van die regterventrikel?",
+     "aAf": "Dit moet bloed deur die hele liggaam pomp, teen ’n hoër druk."
+    },
+    {
+     "id": "systems-human-body-07",
+     "q": "How do arteries and veins differ?",
+     "a": "Arteries: thick walls, carry blood away from the heart. Veins: thinner walls and valves, carry blood to the heart.",
+     "qAf": "Hoe verskil slagare en are?",
+     "aAf": "Slagare: dik wande, voer bloed weg van die hart. Are: dunner wande en kleppe, voer bloed na die hart."
+    },
+    {
+     "id": "systems-human-body-08",
+     "q": "Why are capillaries so thin?",
+     "a": "Oxygen, food and waste can pass easily through a wall that is one cell thick.",
+     "qAf": "Hoekom is haarvate so dun?",
+     "aAf": "Suurstof, voedsel en afval kan maklik deur ’n wand van een sel dik beweeg."
+    },
+    {
+     "id": "systems-human-body-09",
+     "q": "What do the kidneys do?",
+     "a": "They filter urea, extra water and salts from the blood and form urine.",
+     "qAf": "Wat doen die niere?",
+     "aAf": "Hulle filtreer ureum, ekstra water en soute uit die bloed en vorm uriene."
+    },
+    {
+     "id": "systems-human-body-10",
+     "q": "How do the digestive and circulatory systems work together?",
+     "a": "The digestive system breaks food down and absorbs it, and the blood carries it to all the cells.",
+     "qAf": "Hoe werk die verteringstelsel en die sirkulasiestelsel saam?",
+     "aAf": "Die verteringstelsel breek voedsel af en absorbeer dit, en die bloed vervoer dit na al die selle."
+    }
+   ]
+  },
+  {
+   "lesson": "reproduction-animals",
+   "title": {
+    "en": "Reproduction in animals",
+    "af": "Voortplanting by diere"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "reproduction-animals-01",
+     "q": "What is the difference between asexual and sexual reproduction?",
+     "a": "Asexual: one parent, identical offspring. Sexual: two parents, and gametes join, so the offspring vary.",
+     "qAf": "Wat is die verskil tussen ongeslagtelike en geslagtelike voortplanting?",
+     "aAf": "Ongeslagtelik: een ouer, identiese nakomelinge. Geslagtelik: twee ouers, en gamete versmelt, dus verskil die nakomelinge."
+    },
+    {
+     "id": "reproduction-animals-02",
+     "q": "What happens during puberty?",
+     "a": "Hormones cause the body to change so that a person can reproduce.",
+     "qAf": "Wat gebeur tydens puberteit?",
+     "aAf": "Hormone laat die liggaam verander sodat ’n mens kan voortplant."
+    },
+    {
+     "id": "reproduction-animals-03",
+     "q": "What do the testes produce?",
+     "a": "Sperm cells and the hormone testosterone.",
+     "qAf": "Wat vervaardig die testes?",
+     "aAf": "Spermselle en die hormoon testosteroon."
+    },
+    {
+     "id": "reproduction-animals-04",
+     "q": "What do the ovaries produce?",
+     "a": "Egg cells and the hormones oestrogen and progesterone.",
+     "qAf": "Wat vervaardig die ovaria?",
+     "aAf": "Eierselle en die hormone estrogeen en progesteroon."
+    },
+    {
+     "id": "reproduction-animals-05",
+     "q": "What is fertilisation, and where does it happen in humans?",
+     "a": "The nuclei of a sperm and an egg cell join to form a zygote. It happens in the Fallopian tube (oviduct).",
+     "qAf": "Wat is bevrugting, en waar vind dit by mense plaas?",
+     "aAf": "Die kerne van ’n spermsel en ’n eiersel versmelt om ’n sigoot te vorm. Dit vind in die Fallopiusbuis (eierleier) plaas."
+    },
+    {
+     "id": "reproduction-animals-06",
+     "q": "What is ovulation, and when does it usually happen?",
+     "a": "The release of an egg cell from an ovary, on about day 14 of a 28-day cycle.",
+     "qAf": "Wat is ovulasie, en wanneer vind dit gewoonlik plaas?",
+     "aAf": "Die vrystelling van ’n eiersel uit ’n ovarium, op omtrent dag 14 van ’n siklus van 28 dae."
+    },
+    {
+     "id": "reproduction-animals-07",
+     "q": "What is menstruation?",
+     "a": "The lining of the uterus breaks down and passes out of the body because no pregnancy started.",
+     "qAf": "Wat is menstruasie?",
+     "aAf": "Die voering van die uterus breek af en verlaat die liggaam omdat geen swangerskap begin het nie."
+    },
+    {
+     "id": "reproduction-animals-08",
+     "q": "What does the placenta do?",
+     "a": "Food and oxygen pass from the mother’s blood to the baby’s, and waste passes back. The two bloods do not mix.",
+     "qAf": "Wat doen die plasenta?",
+     "aAf": "Voedsel en suurstof beweeg van die ma se bloed na die baba s’n, en afval beweeg terug. Die twee se bloed meng nie."
+    },
+    {
+     "id": "reproduction-animals-09",
+     "q": "What does the amniotic fluid do?",
+     "a": "It cushions and protects the foetus.",
+     "qAf": "Wat doen die vrugwater?",
+     "aAf": "Dit demp stampe en beskerm die fetus."
+    },
+    {
+     "id": "reproduction-animals-10",
+     "q": "Which contraceptive also protects against STIs such as HIV?",
+     "a": "A condom.",
+     "qAf": "Watter voorbehoedmiddel beskerm ook teen SOI’s soos MIV?",
+     "aAf": "’n Kondoom."
+    }
+   ]
+  },
+  {
+   "lesson": "reproduction-plants",
+   "title": {
+    "en": "Reproduction in plants",
+    "af": "Voortplanting by plante"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "reproduction-plants-01",
+     "q": "Name the male and the female parts of a flower.",
+     "a": "Male: stamen (anther and filament). Female: carpel or pistil (stigma, style and ovary).",
+     "qAf": "Noem die manlike en die vroulike dele van ’n blom.",
+     "aAf": "Manlik: meeldraad (helmknop en helmdraad). Vroulik: vrugblaar of stamper (stempel, styl en vrugbeginsel)."
+    },
+    {
+     "id": "reproduction-plants-02",
+     "q": "What is pollination?",
+     "a": "The transfer of pollen from an anther to a stigma.",
+     "qAf": "Wat is bestuiwing?",
+     "aAf": "Die oordrag van stuifmeel van ’n helmknop na ’n stempel."
+    },
+    {
+     "id": "reproduction-plants-03",
+     "q": "How do insect-pollinated and wind-pollinated flowers differ?",
+     "a": "Insect: bright petals, scent and nectar. Wind: small, dull flowers with a lot of light pollen.",
+     "qAf": "Hoe verskil insekbestuifde en windbestuifde blomme?",
+     "aAf": "Insek: helder kroonblare, geur en nektar. Wind: klein, dowwe blomme met baie ligte stuifmeel."
+    },
+    {
+     "id": "reproduction-plants-04",
+     "q": "What happens during fertilisation in a flower?",
+     "a": "The male gamete moves down the pollen tube and joins with the egg cell in the ovule.",
+     "qAf": "Wat gebeur tydens bevrugting in ’n blom?",
+     "aAf": "Die manlike gameet beweeg af in die stuifmeelbuis en versmelt met die eiersel in die saadknop."
+    },
+    {
+     "id": "reproduction-plants-05",
+     "q": "What do the ovule and the ovary become after fertilisation?",
+     "a": "The ovule becomes the seed. The ovary becomes the fruit.",
+     "qAf": "Wat word die saadknop en die vrugbeginsel ná bevrugting?",
+     "aAf": "Die saadknop word die saad. Die vrugbeginsel word die vrug."
+    },
+    {
+     "id": "reproduction-plants-06",
+     "q": "Name four ways in which seeds are dispersed.",
+     "a": "By wind, by water, by animals and by the plant itself (bursting pods).",
+     "qAf": "Noem vier maniere waarop sade versprei word.",
+     "aAf": "Deur wind, deur water, deur diere en deur die plant self (peule wat oopbars)."
+    },
+    {
+     "id": "reproduction-plants-07",
+     "q": "Why must seeds be dispersed?",
+     "a": "So that young plants do not compete with the parent plant for light, water and space.",
+     "qAf": "Hoekom moet sade versprei word?",
+     "aAf": "Sodat jong plante nie met die ouerplant om lig, water en ruimte meeding nie."
+    },
+    {
+     "id": "reproduction-plants-08",
+     "q": "Which three things does a seed need to germinate?",
+     "a": "Water, oxygen and a suitable temperature.",
+     "qAf": "Watter drie dinge het ’n saad nodig om te ontkiem?",
+     "aAf": "Water, suurstof en ’n geskikte temperatuur."
+    },
+    {
+     "id": "reproduction-plants-09",
+     "q": "Give two examples of asexual reproduction in plants.",
+     "a": "Potato tubers and strawberry runners. Bulbs and cuttings are also examples.",
+     "qAf": "Gee twee voorbeelde van ongeslagtelike voortplanting by plante.",
+     "aAf": "Aartappelknolle en aarbei-uitlopers. Bolle en steggies is ook voorbeelde."
+    },
+    {
+     "id": "reproduction-plants-10",
+     "q": "What is a disadvantage of asexual reproduction?",
+     "a": "All the offspring are identical, so one disease can kill them all.",
+     "qAf": "Wat is ’n nadeel van ongeslagtelike voortplanting?",
+     "aAf": "Al die nakomelinge is identies, dus kan een siekte almal doodmaak."
+    }
+   ]
+  },
+  {
+   "lesson": "genetics",
+   "title": {
+    "en": "Genetics and heredity",
+    "af": "Genetika en oorerwing"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "genetics-01",
+     "q": "What is DNA, and where is it found?",
+     "a": "The molecule that carries the instructions for a living thing. It is found in the nucleus of a cell.",
+     "qAf": "Wat is DNS, en waar kom dit voor?",
+     "aAf": "Die molekuul wat die instruksies vir ’n lewende ding dra. Dit kom in die kern van ’n sel voor."
+    },
+    {
+     "id": "genetics-02",
+     "q": "What is a gene?",
+     "a": "A section of DNA that codes for a particular characteristic.",
+     "qAf": "Wat is ’n geen?",
+     "aAf": "’n Stuk DNS wat vir ’n bepaalde eienskap kodeer."
+    },
+    {
+     "id": "genetics-03",
+     "q": "How many chromosomes does a human body cell have, and how many does a gamete have?",
+     "a": "Body cell: 46 (23 pairs). Gamete: 23.",
+     "qAf": "Hoeveel chromosome het ’n menslike liggaamsel, en hoeveel het ’n gameet?",
+     "aAf": "Liggaamsel: 46 (23 pare). Gameet: 23."
+    },
+    {
+     "id": "genetics-04",
+     "q": "What is an allele?",
+     "a": "A different form of the same gene.",
+     "qAf": "Wat is ’n alleel?",
+     "aAf": "’n Verskillende vorm van dieselfde geen."
+    },
+    {
+     "id": "genetics-05",
+     "q": "What is the difference between genotype and phenotype?",
+     "a": "Genotype: the alleles that an organism has, such as Bb. Phenotype: what you can see, such as brown eyes.",
+     "qAf": "Wat is die verskil tussen genotipe en fenotipe?",
+     "aAf": "Genotipe: die allele wat ’n organisme het, soos Bb. Fenotipe: wat jy kan sien, soos bruin oë."
+    },
+    {
+     "id": "genetics-06",
+     "q": "When does a recessive allele show in the phenotype?",
+     "a": "Only when the organism has two of them, for example bb.",
+     "qAf": "Wanneer wys ’n resessiewe alleel in die fenotipe?",
+     "aAf": "Net as die organisme twee daarvan het, byvoorbeeld bb."
+    },
+    {
+     "id": "genetics-07",
+     "q": "What do homozygous and heterozygous mean?",
+     "a": "Homozygous: two identical alleles (BB or bb). Heterozygous: two different alleles (Bb).",
+     "qAf": "Wat beteken homosigoties en heterosigoties?",
+     "aAf": "Homosigoties: twee identiese allele (BB of bb). Heterosigoties: twee verskillende allele (Bb)."
+    },
+    {
+     "id": "genetics-08",
+     "q": "Two parents are Bb and Bb. What are the chances for the child’s genotype?",
+     "a": "25% BB, 50% Bb and 25% bb.",
+     "qAf": "Twee ouers is Bb en Bb. Wat is die kanse vir die kind se genotipe?",
+     "aAf": "25% BB, 50% Bb en 25% bb."
+    },
+    {
+     "id": "genetics-09",
+     "q": "Which parent’s gamete decides the sex of a baby, and why?",
+     "a": "The father’s. A sperm carries either an X or a Y chromosome, but an egg cell always carries an X.",
+     "qAf": "Watter ouer se gameet bepaal ’n baba se geslag, en hoekom?",
+     "aAf": "Die pa s’n. ’n Spermsel dra óf ’n X- óf ’n Y-chromosoom, maar ’n eiersel dra altyd ’n X."
+    },
+    {
+     "id": "genetics-10",
+     "q": "What did Gregor Mendel use for his experiments?",
+     "a": "Pea plants.",
+     "qAf": "Wat het Gregor Mendel vir sy eksperimente gebruik?",
+     "aAf": "Ertjieplante."
+    }
+   ]
+  },
+  {
+   "lesson": "nutrients",
+   "title": {
+    "en": "Nutrients and digestion",
+    "af": "Voedingstowwe en vertering"
+   },
+   "term": 1,
+   "papers": [],
+   "cards": [
+    {
+     "id": "nutrients-01",
+     "q": "Name the seven classes of nutrients in a balanced diet.",
+     "a": "Carbohydrates, proteins, fats, vitamins, minerals, water and fibre.",
+     "qAf": "Noem die sewe klasse voedingstowwe in ’n gebalanseerde dieet.",
+     "aAf": "Koolhidrate, proteïene, vette, vitamiene, minerale, water en vesel."
+    },
+    {
+     "id": "nutrients-02",
+     "q": "For what does the body use carbohydrates, proteins and fats?",
+     "a": "Carbohydrates: energy. Proteins: growth and repair. Fats: stored energy and insulation.",
+     "qAf": "Waarvoor gebruik die liggaam koolhidrate, proteïene en vette?",
+     "aAf": "Koolhidrate: energie. Proteïene: groei en herstel. Vette: gestoorde energie en isolasie."
+    },
+    {
+     "id": "nutrients-03",
+     "q": "How do you test food for starch?",
+     "a": "Add iodine solution. Blue-black means that starch is present.",
+     "qAf": "Hoe toets jy voedsel vir stysel?",
+     "aAf": "Voeg jodiumoplossing by. Blou-swart beteken dat stysel teenwoordig is."
+    },
+    {
+     "id": "nutrients-04",
+     "q": "How do you test food for glucose, and what do you see?",
+     "a": "Heat it with Benedict’s solution. It changes from blue to orange or brick red.",
+     "qAf": "Hoe toets jy voedsel vir glukose, en wat sien jy?",
+     "aAf": "Verhit dit met Benedict-oplossing. Dit verander van blou na oranje of baksteenrooi."
+    },
+    {
+     "id": "nutrients-05",
+     "q": "What does a lack of iron in the diet cause?",
+     "a": "Anaemia: the blood carries too little oxygen, and you feel tired.",
+     "qAf": "Wat veroorsaak ’n tekort aan yster in die dieet?",
+     "aAf": "Anemie: die bloed vervoer te min suurstof, en jy voel moeg."
+    },
+    {
+     "id": "nutrients-06",
+     "q": "What is the difference between mechanical and chemical digestion?",
+     "a": "Mechanical: food is broken into smaller pieces, for example by chewing. Chemical: enzymes change it into smaller molecules.",
+     "qAf": "Wat is die verskil tussen meganiese en chemiese vertering?",
+     "aAf": "Meganies: voedsel word in kleiner stukke gebreek, byvoorbeeld deur te kou. Chemies: ensieme verander dit in kleiner molekules."
+    },
+    {
+     "id": "nutrients-07",
+     "q": "What is peristalsis?",
+     "a": "Waves of muscle movement that push food along the digestive canal.",
+     "qAf": "Wat is peristalse?",
+     "aAf": "Golwe van spierbeweging wat voedsel deur die spysverteringskanaal stoot."
+    },
+    {
+     "id": "nutrients-08",
+     "q": "Where is most digested food absorbed, and what helps?",
+     "a": "In the small intestine. The villi give it a very large surface.",
+     "qAf": "Waar word die meeste verteerde voedsel geabsorbeer, en wat help?",
+     "aAf": "In die dunderm. Die villi gee dit ’n baie groot oppervlak."
+    },
+    {
+     "id": "nutrients-09",
+     "q": "What does bile do, and where is it made?",
+     "a": "It breaks fat into small droplets (emulsifies it). The liver makes it.",
+     "qAf": "Wat doen gal, en waar word dit gemaak?",
+     "aAf": "Dit breek vet in klein druppels (emulsifiseer dit). Die lewer maak dit."
+    },
+    {
+     "id": "nutrients-10",
+     "q": "What is the main job of the large intestine?",
+     "a": "To absorb water from the undigested food.",
+     "qAf": "Wat is die hooftaak van die dikderm?",
+     "aAf": "Om water uit die onverteerde voedsel te absorbeer."
+    }
+   ]
+  }
+ ]
+}

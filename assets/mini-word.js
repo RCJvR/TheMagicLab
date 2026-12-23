@@ -7,7 +7,7 @@
 //
 // A lesson places <div class="mini-word" data-set="ribbon"></div> in its
 // content; Computer Codex calls MiniWord.mountAll(root) after rendering.
-// Sets: ribbon, save, format (see SETS below).
+// Sets: ribbon, save, format, template (see SETS below).
 //
 // It is a simulation: it cannot open or save real .docx files. The document,
 // "saved files" and ticked tasks are kept in this browser (localStorage) so a
@@ -140,6 +140,21 @@
         { id: 'bullets', text: 'Turn the four tips into a bulleted list.', hint: 'Select the four lines › Home › Paragraph › Bullets', check: c => ['Go to bed at the same time', 'Switch off screens', 'Keep your room dark', 'Avoid energy drinks'].every(t => { const b = c.block(t); return b && b.tagName === 'LI' && b.parentElement.tagName === 'UL'; }) },
         { id: 'colour', text: 'Change the colour of the title text (any colour but black).', hint: 'Home › Font › A with the colour bar', check: c => allOf(c.doc, 'Sleep: Your Secret Study Tool', n => { const [r, g, b] = rgb(css(n).color); return Math.abs(r - g) + Math.abs(g - b) + Math.abs(r - b) > 60 || r + g + b > 300; }) },
         { id: 'font', text: 'Change the font of the paragraph that starts “Your body releases” to Arial.', hint: 'Home › Font › font box', check: c => allOf(c.doc, 'Your body releases a hormone called melatonin', n => /arial/i.test(fam(n))) }
+      ]
+    },
+    template: {
+      title: 'Try it: build your assignment template',
+      start: { name: 'Document1', html: '<p>[Title of the assignment]</p><p>[Your name and surname]</p><p>[Grade and class]</p><p>[Subject]</p><p>[Teacher]</p><p>[Due date]</p><p>Introduction</p><p>[Say what the assignment is about.]</p><p>Main part</p><p>[Write your answer here, with a heading for each topic.]</p><p>Conclusion</p><p>[Sum up what you found.]</p><p>Bibliography</p><p>[List every source you used.]</p>' },
+      tasks: [
+        { id: 'title', text: 'Give the first line, “[Title of the assignment]”, the Title style.', hint: 'Home › Styles › Title', check: c => { const b = c.block('[Title of the assignment]'); return !!b && b.matches('h1.mw-title'); } },
+        { id: 'centre', text: 'Centre all six lines of the cover page.', hint: 'Select them › Home › Paragraph (or Ctrl + E)', check: c => ['[Title of the assignment]', '[Your name and surname]', '[Grade and class]', '[Subject]', '[Teacher]', '[Due date]'].every(t => { const b = c.block(t); return !!b && css(b).textAlign === 'center'; }) },
+        { id: 'break', text: 'Put a page break after “[Due date]”, so the cover page stands alone.', hint: 'Click at the end of the line › Insert › Page Break (or Ctrl + Enter)', check: c => { const a = c.block('[Due date]'), b = c.block('Introduction'); return !!a && !!b && [...c.doc.querySelectorAll('.mw-break')].some(k => (a.compareDocumentPosition(k) & 4) && (k.compareDocumentPosition(b) & 4)); } },
+        { id: 'heads', text: 'Give “Introduction”, “Main part”, “Conclusion” and “Bibliography” the Heading 1 style.', hint: 'Home › Styles › Heading 1', check: c => ['Introduction', 'Main part', 'Conclusion', 'Bibliography'].every(t => { const b = c.block(t); return !!b && b.tagName === 'H1' && !b.classList.contains('mw-title'); }) },
+        { id: 'header', text: 'Type your name and your class in the header.', hint: 'Insert › Header & Footer › Header', check: c => c.st.headerOn && c.header.textContent.trim().split(/\s+/).filter(Boolean).length >= 2 },
+        { id: 'number', text: 'Add the page number to the footer.', hint: 'Insert › Header & Footer › Page Number', check: c => c.st.footerOn && /Page \d/.test(c.footer.textContent) },
+        { id: 'dotx', text: 'Save it as a Word Template (.dotx) with the name My_Assignment.', hint: 'File › Save As › Save as type: Word Template', check: c => c.file(/^my[ _-]?assignment\.dotx$/i) },
+        { id: 'use', text: 'Start a new assignment from your template.', hint: 'File › New › My_Assignment', check: c => c.ev('new:dotx') },
+        { id: 'own', text: 'Replace “[Title of the assignment]” with a real title, then save this assignment as a Word Document (.docx).', hint: 'Look at the name in the title bar first: it is a new document, not your template', check: c => c.ev('new:dotx') && c.st.savedOnce && c.st.type === 'docx' && !c.block('[Title of the assignment]') && !!c.doc.querySelector('h1.mw-title') && c.file(/\.docx$/i) }
       ]
     }
   };
@@ -298,7 +313,7 @@
     canvas.addEventListener('scroll', () => { if (st.ruler) $('.mw-ruler').scrollLeft = canvas.scrollLeft; });
 
     function title() {
-      $('.mw-docname').innerHTML = st.open ? `<b>${esc(st.name)}</b><span>${st.savedOnce ? '.docx' : ''} – Word</span>` : '<span>Word</span>';
+      $('.mw-docname').innerHTML = st.open ? `<b>${esc(st.name)}</b><span>${st.savedOnce ? '.' + st.type : ''} – Word</span>` : '<span>Word</span>';
       $('.mw-saved').textContent = !st.open ? '' : st.dirty || !st.savedOnce ? 'Not saved' : 'Saved';
     }
     function status() {
@@ -540,47 +555,59 @@
     function askSave(then) {
       if (!st.open || !st.dirty) { then(); return; }
       dialog('Microsoft Word', `<p style="margin:0">Do you want to save the changes you made to <b>${esc(st.name)}</b>?</p>`, [
-        { label: 'Save', run: () => { if (st.savedOnce) { saveTo(st.name, 'docx', true); setTimeout(then); } else { setTimeout(() => backstage('saveas', then)); } } },
+        { label: 'Save', run: () => { if (st.savedOnce) { saveTo(st.name, st.type, true); setTimeout(then); } else { setTimeout(() => backstage('saveas', then)); } } },
         { label: 'Don’t Save', run: () => { setTimeout(then); } },
         { label: 'Cancel' }]);
     }
 
     // ── Files ──
     const fileKey = (name, type) => `${name}.${type}`;
-    function cleanName(n) { return n.trim().replace(/\.(docx|pdf|txt)$/i, '').replace(/[\\/:*?"<>|]/g, '').slice(0, 60); }
+    function cleanName(n) { return n.trim().replace(/\.(docx|dotx|pdf|txt)$/i, '').replace(/[\\/:*?"<>|]/g, '').slice(0, 60); }
     function saveTo(name, type, quiet) {
       const plain = [...doc.querySelectorAll('p,h1,h2,h3,li,td')].map(b => b.innerText.trim()).filter(Boolean);
       const rec = { type, t: Date.now(), words: wordsIn(doc), layout: Object.assign({}, st.layout), header: header.innerHTML, footer: footer.innerHTML,
         html: type === 'txt' ? plain.map(t => `<p>${esc(t)}</p>`).join('') || '<p><br></p>' : doc.innerHTML };
-      const resave = type === 'docx' && st.savedOnce && name === st.name;
+      const edits = type === 'docx' || type === 'dotx';   // Word keeps editing the file it just saved
+      const resave = type === 'docx' && st.type === 'docx' && st.savedOnce && name === st.name;
       st.files[fileKey(name, type)] = rec;
       ev('save:' + type);
-      if (type === 'docx') { st.name = name; st.savedOnce = true; st.dirty = false; if (resave) ev('resave'); }
-      if (!quiet) toast(type === 'docx' ? `Saved as ${name}.docx` : type === 'pdf' ? `Saved a PDF copy: ${name}.pdf. You are still editing the Word document.` : `Saved a plain text copy: ${name}.txt. Text files keep words only — no formatting.`);
+      if (edits) { st.name = name; st.type = type; st.savedOnce = true; st.dirty = false; if (resave) ev('resave'); }
+      if (!quiet) toast(type === 'docx' ? `Saved as ${name}.docx` : type === 'dotx' ? `Saved your template: ${name}.dotx. Find it under File › New.` : type === 'pdf' ? `Saved a PDF copy: ${name}.pdf. You are still editing the Word document.` : `Saved a plain text copy: ${name}.txt. Text files keep words only — no formatting.`);
       changed({ clean: true });
     }
     function save() {
       if (!st.open) return;
-      if (st.savedOnce) saveTo(st.name, 'docx'); else backstage('saveas');
+      if (st.savedOnce) saveTo(st.name, st.type); else backstage('saveas');
     }
     function openFile(key) {
       const f = st.files[key]; if (!f) return;
       const wasClosed = !st.open;
       const [name, type] = [key.replace(/\.[a-z]+$/, ''), key.split('.').pop()];
       undo = []; redo = [];
-      st.open = true; st.name = type === 'docx' ? name : key; st.savedOnce = type === 'docx'; st.dirty = false;
+      st.type = type === 'dotx' ? 'dotx' : 'docx';
+      st.open = true; st.name = type !== 'txt' ? name : key; st.savedOnce = type !== 'txt'; st.dirty = false;
       st.layout = Object.assign({}, f.layout); st.header = f.header || ''; st.footer = f.footer || ''; st.headerOn = !!st.header; st.footerOn = !!st.footer;
       doc.innerHTML = f.html; header.innerHTML = st.header; footer.innerHTML = st.footer;
       ev('open:' + type); if (wasClosed && type === 'docx') ev('reopen');
       closeBackstage(); openState(); layout(); changed({ clean: true });
+      if (type === 'dotx') toast('You opened the template itself, so changes here change the template. To write an assignment, use File › New.');
       if (type === 'txt') toast(`Opened ${key}: plain text has no bold, headings or colours.`);
     }
     function newDoc(tpl) {
       undo = []; redo = [];
       const n = Object.keys(st.files).length + 2;
-      Object.assign(st, { open: true, name: 'Document' + n, savedOnce: false, dirty: false, headerOn: false, footerOn: false, layout: { orientation: 'portrait', margins: 'normal', size: 'A4', columns: 1 } });
+      Object.assign(st, { open: true, name: 'Document' + n, type: 'docx', savedOnce: false, dirty: false, headerOn: false, footerOn: false, layout: { orientation: 'portrait', margins: 'normal', size: 'A4', columns: 1 } });
       doc.innerHTML = TEMPLATES[tpl].html; header.innerHTML = ''; footer.innerHTML = '';
       ev('new'); closeBackstage(); openState(); layout(); changed({ clean: true }); caretEnd(); doc.focus();
+    }
+    // A new, unsaved document that starts as a copy of a template the learner saved.
+    function newFrom(key) {
+      const f = st.files[key]; if (!f) return;
+      undo = []; redo = [];
+      Object.assign(st, { open: true, name: 'Document' + (Object.keys(st.files).length + 2), type: 'docx', savedOnce: false, dirty: false, layout: Object.assign({}, f.layout), headerOn: !!f.header, footerOn: !!f.footer });
+      doc.innerHTML = f.html; header.innerHTML = f.header || ''; footer.innerHTML = f.footer || '';
+      ev('new:dotx'); closeBackstage(); openState(); layout(); changed({ clean: true });
+      toast(`A new document, made from ${key}. Your template is not changed.`);
     }
     function closeDoc() { st.open = false; ev('close'); closeBackstage(); openState(); changed({ clean: true }); }
     function openState() {
@@ -605,18 +632,18 @@
         backEl.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
         const files = Object.entries(st.files).sort((a, b) => b[1].t - a[1].t);
         const when = t => new Date(t).toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
-        if (v === 'info') main.innerHTML = `<h3>Info</h3><dl><dt>Name</dt><dd>${esc(st.name)}${st.savedOnce ? '.docx' : ' (not saved yet)'}</dd><dt>Type</dt><dd>Word Document</dd><dt>Words</dt><dd>${wordsIn(doc)}</dd><dt>Pages</dt><dd>${$('.mw-pages').textContent.replace('Page 1 of ', '')}</dd><dt>Paper</dt><dd>${st.layout.size}, ${st.layout.orientation}</dd><dt>Saved in</dt><dd>This practice window (not your computer)</dd></dl>`;
-        if (v === 'new') main.innerHTML = `<h3>New</h3><div class="mw-tiles">${Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" class="mw-tile" data-new="${k}"><i></i><span>${t.name}</span></button>`).join('')}</div>`;
+        if (v === 'info') main.innerHTML = `<h3>Info</h3><dl><dt>Name</dt><dd>${esc(st.name)}${st.savedOnce ? '.' + st.type : ' (not saved yet)'}</dd><dt>Type</dt><dd>${st.type === 'dotx' ? 'Word Template' : 'Word Document'}</dd><dt>Words</dt><dd>${wordsIn(doc)}</dd><dt>Pages</dt><dd>${$('.mw-pages').textContent.replace('Page 1 of ', '')}</dd><dt>Paper</dt><dd>${st.layout.size}, ${st.layout.orientation}</dd><dt>Saved in</dt><dd>This practice window (not your computer)</dd></dl>`;
+        if (v === 'new') main.innerHTML = `<h3>New</h3><div class="mw-tiles">${Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" class="mw-tile" data-new="${k}"><i></i><span>${t.name}</span></button>`).join('')}${files.filter(([, f]) => f.type === 'dotx').map(([k]) => `<button type="button" class="mw-tile" data-newfrom="${esc(k)}"><i></i><span>${esc(k.replace(/\.dotx$/, ''))}</span></button>`).join('')}</div>`;
         if (v === 'open') main.innerHTML = `<h3>Open</h3>${files.length ? `<p>Files saved in this practice window:</p><ul class="mw-files">${files.map(([k, f]) => `<li><button type="button" data-open="${esc(k)}"${f.type === 'pdf' ? ' disabled title="PDFs open in a PDF reader. To edit, open the Word version."' : ''}><span class="mw-ext ${f.type}">${f.type.toUpperCase()}</span>${esc(k)}<small>${f.type === 'pdf' ? 'Opens in a PDF reader' : `${f.words} words · ${when(f.t)}`}</small></button></li>`).join('')}</ul>` : '<p>No files yet. Use Save As to save one first.</p>'}`;
-        if (v === 'save') { if (st.savedOnce) { saveTo(st.name, 'docx'); closeBackstage(); return; } v = 'saveas'; }
+        if (v === 'save') { if (st.savedOnce) { saveTo(st.name, st.type); closeBackstage(); return; } v = 'saveas'; }
         if (v === 'saveas' || v === 'export') {
           const pdf = v === 'export';
           backEl.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
           main.innerHTML = `<h3>${pdf ? 'Export' : 'Save As'}</h3><div class="mw-form">
             <label>File name<input class="mw-input" data-name value="${esc(st.name)}" spellcheck="false"></label>
-            <label>Save as type<select class="mw-select" data-type style="height:32px"><option value="docx"${pdf ? '' : ' selected'}>Word Document (*.docx)</option><option value="pdf"${pdf ? ' selected' : ''}>PDF (*.pdf)</option><option value="txt">Plain Text (*.txt)</option></select></label>
+            <label>Save as type<select class="mw-select" data-type style="height:32px"><option value="docx"${pdf ? '' : ' selected'}>Word Document (*.docx)</option><option value="dotx">Word Template (*.dotx)</option><option value="pdf"${pdf ? ' selected' : ''}>PDF (*.pdf)</option><option value="txt">Plain Text (*.txt)</option></select></label>
             <p data-note></p><button type="button" class="mw-btn" data-saveas>Save</button><span class="mw-msg warn" data-m></span></div>`;
-          const note = () => { main.querySelector('[data-note]').textContent = { docx: 'Keeps all formatting. You can keep editing it in Word.', pdf: 'Looks the same on any device and is hard to edit — good for handing in a final copy.', txt: 'Keeps only the words. Bold, headings, colours, tables and pictures are lost.' }[main.querySelector('[data-type]').value]; };
+          const note = () => { main.querySelector('[data-note]').textContent = { docx: 'Keeps all formatting. You can keep editing it in Word.', dotx: 'A pattern for new documents. It appears under File › New, and each new document starts as a copy of it.', pdf: 'Looks the same on any device and is hard to edit — good for handing in a final copy.', txt: 'Keeps only the words. Bold, headings, colours, tables and pictures are lost.' }[main.querySelector('[data-type]').value]; };
           main.querySelector('[data-type]').onchange = note; note();
           const go = () => {
             const name = cleanName(main.querySelector('[data-name]').value), type = main.querySelector('[data-type]').value;
@@ -643,6 +670,7 @@
       backEl.addEventListener('click', e => {
         const nav = e.target.closest('[data-v]'); if (nav && !nav.disabled) { show(nav.dataset.v); return; }
         const n = e.target.closest('[data-new]'); if (n) { askSave(() => newDoc(n.dataset.new)); return; }
+        const nf = e.target.closest('[data-newfrom]'); if (nf) { askSave(() => newFrom(nf.dataset.newfrom)); return; }
         const o = e.target.closest('[data-open]'); if (o && !o.disabled) askSave(() => openFile(o.dataset.open));
       });
       backEl.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBackstage(); restore(); } });
@@ -832,7 +860,7 @@
     function checkSoon() { clearTimeout(checkT); checkT = setTimeout(check, 250); }
     function check() {
       if (!host.isConnected) return;
-      const ctx = { doc, st, ev: n => st.events.includes(n), block: p => blockOf(doc, p), file: re => Object.keys(st.files).some(k => re.test(k)) };
+      const ctx = { doc, st, header, footer, ev: n => st.events.includes(n), block: p => blockOf(doc, p), file: re => Object.keys(st.files).some(k => re.test(k)) };
       let added = 0;
       SET.tasks.forEach(t => { if (!st.done.includes(t.id)) { let ok = false; try { ok = st.open && t.check(ctx); } catch (e) { ok = false; } if (ok) { st.done.push(t.id); added++; } } });
       if (!added) return;

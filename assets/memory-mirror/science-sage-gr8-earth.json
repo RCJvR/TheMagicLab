@@ -1,0 +1,241 @@
+{
+ "id": "science-sage-gr8-earth",
+ "decks": [
+  {
+   "lesson": "solar-system",
+   "title": {
+    "en": "The Solar System",
+    "af": "Die Sonnestelsel"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "solar-system-01",
+     "q": "What is at the centre of the Solar System, and what kind of object is it?",
+     "a": "The Sun. It is a star.",
+     "qAf": "Wat is in die middel van die Sonnestelsel, en watter soort voorwerp is dit?",
+     "aAf": "Die Son. Dit is ’n ster."
+    },
+    {
+     "id": "solar-system-02",
+     "q": "Name the eight planets in order from the Sun.",
+     "a": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+     "qAf": "Noem die agt planete in volgorde van die Son af.",
+     "aAf": "Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus."
+    },
+    {
+     "id": "solar-system-03",
+     "q": "How do the inner planets differ from the outer planets?",
+     "a": "Inner: small and rocky. Outer: very large, made mostly of gas or ice.",
+     "qAf": "Hoe verskil die binneste planete van die buitenste planete?",
+     "aAf": "Binneste: klein en rotsagtig. Buitenste: baie groot, en meestal van gas of ys."
+    },
+    {
+     "id": "solar-system-04",
+     "q": "What keeps the planets in their orbits?",
+     "a": "The gravity of the Sun.",
+     "qAf": "Wat hou die planete in hulle wentelbane?",
+     "aAf": "Die swaartekrag van die Son."
+    },
+    {
+     "id": "solar-system-05",
+     "q": "Why does Neptune take much longer than the Earth to go around the Sun?",
+     "a": "Its orbit is much longer, and it moves more slowly because it is further from the Sun.",
+     "qAf": "Hoekom neem Neptunus baie langer as die Aarde om om die Son te beweeg?",
+     "aAf": "Sy wentelbaan is baie langer, en dit beweeg stadiger omdat dit verder van die Son af is."
+    },
+    {
+     "id": "solar-system-06",
+     "q": "Where is the asteroid belt?",
+     "a": "Between Mars and Jupiter.",
+     "qAf": "Waar is die asteroïdegordel?",
+     "aAf": "Tussen Mars en Jupiter."
+    },
+    {
+     "id": "solar-system-07",
+     "q": "Why is Pluto called a dwarf planet?",
+     "a": "It has not cleared its orbit of other objects.",
+     "qAf": "Hoekom word Pluto ’n dwergplaneet genoem?",
+     "aAf": "Dit het nie sy wentelbaan van ander voorwerpe skoongemaak nie."
+    },
+    {
+     "id": "solar-system-08",
+     "q": "What is the habitable zone?",
+     "a": "The distance from a star at which water can be liquid on a planet.",
+     "qAf": "Wat is die bewoonbare sone?",
+     "aAf": "Die afstand van ’n ster af waar water op ’n planeet vloeibaar kan wees."
+    },
+    {
+     "id": "solar-system-09",
+     "q": "Which is the hottest planet, and why?",
+     "a": "Venus. Its thick carbon dioxide atmosphere traps heat.",
+     "qAf": "Watter planeet is die warmste, en hoekom?",
+     "aAf": "Venus. Sy dik atmosfeer van koolstofdioksied hou hitte vas."
+    },
+    {
+     "id": "solar-system-10",
+     "q": "How does the Sun produce its energy?",
+     "a": "By nuclear fusion: hydrogen changes into helium in its core.",
+     "qAf": "Hoe wek die Son sy energie op?",
+     "aAf": "Deur kernfusie: waterstof verander in helium in sy kern."
+    }
+   ]
+  },
+  {
+   "lesson": "beyond-solar-system",
+   "title": {
+    "en": "Beyond the Solar System",
+    "af": "Buite die Sonnestelsel"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "beyond-solar-system-01",
+     "q": "What is a light year?",
+     "a": "The distance that light travels in one year. It is a distance, not a time.",
+     "qAf": "Wat is ’n ligjaar?",
+     "aAf": "Die afstand wat lig in een jaar aflê. Dit is ’n afstand, nie ’n tyd nie."
+    },
+    {
+     "id": "beyond-solar-system-02",
+     "q": "About how many kilometres is one light year?",
+     "a": "About 9,5 × 10¹² km (9,5 million million km).",
+     "qAf": "Omtrent hoeveel kilometer is een ligjaar?",
+     "aAf": "Omtrent 9,5 × 10¹² km (9,5 miljoen miljoen km)."
+    },
+    {
+     "id": "beyond-solar-system-03",
+     "q": "Which star system is nearest to our Solar System, and how far away is it?",
+     "a": "Alpha Centauri, just over 4 light years away.",
+     "qAf": "Watter sterrestelsel is die naaste aan ons Sonnestelsel, en hoe ver is dit?",
+     "aAf": "Alpha Centauri, net meer as 4 ligjare ver."
+    },
+    {
+     "id": "beyond-solar-system-04",
+     "q": "What is a galaxy?",
+     "a": "A huge collection of stars, gas and dust, held together by gravity.",
+     "qAf": "Wat is ’n sterrestelsel (galaksie)?",
+     "aAf": "’n Reusagtige versameling sterre, gas en stof wat deur swaartekrag bymekaargehou word."
+    },
+    {
+     "id": "beyond-solar-system-05",
+     "q": "What is our galaxy called, and what shape does it have?",
+     "a": "The Milky Way. It is a spiral galaxy.",
+     "qAf": "Wat is ons sterrestelsel se naam, en watter vorm het dit?",
+     "aAf": "Die Melkweg. Dit is ’n spiraalstelsel."
+    },
+    {
+     "id": "beyond-solar-system-06",
+     "q": "Name the three main types of galaxies.",
+     "a": "Spiral, elliptical and irregular.",
+     "qAf": "Noem die drie hooftipes sterrestelsels.",
+     "aAf": "Spiraal, ellipties en onreëlmatig."
+    },
+    {
+     "id": "beyond-solar-system-07",
+     "q": "What is the universe?",
+     "a": "Everything that exists: all galaxies, stars, planets, matter, energy and space.",
+     "qAf": "Wat is die heelal?",
+     "aAf": "Alles wat bestaan: alle sterrestelsels, sterre, planete, materie, energie en ruimte."
+    },
+    {
+     "id": "beyond-solar-system-08",
+     "q": "Put in order from small to large: galaxy, star, universe, planet, solar system.",
+     "a": "Planet, star, solar system, galaxy, universe.",
+     "qAf": "Rangskik van klein na groot: sterrestelsel, ster, heelal, planeet, sonnestelsel.",
+     "aAf": "Planeet, ster, sonnestelsel, sterrestelsel, heelal."
+    },
+    {
+     "id": "beyond-solar-system-09",
+     "q": "A star is 100 light years away. When did the light that we see tonight leave it?",
+     "a": "100 years ago. We see the star as it was then.",
+     "qAf": "’n Ster is 100 ligjare ver. Wanneer het die lig wat ons vanaand sien, dit verlaat?",
+     "aAf": "100 jaar gelede. Ons sien die ster soos dit toe was."
+    }
+   ]
+  },
+  {
+   "lesson": "telescopes",
+   "title": {
+    "en": "Telescopes and constellations",
+    "af": "Teleskope en sterrebeelde"
+   },
+   "term": 4,
+   "papers": [],
+   "cards": [
+    {
+     "id": "telescopes-01",
+     "q": "What does a telescope do?",
+     "a": "It collects more light (or other radiation) than the eye can, so we see faint and distant objects.",
+     "qAf": "Wat doen ’n teleskoop?",
+     "aAf": "Dit versamel meer lig (of ander straling) as die oog, sodat ons dowwe en ver voorwerpe kan sien."
+    },
+    {
+     "id": "telescopes-02",
+     "q": "What do refracting and reflecting telescopes use to collect light?",
+     "a": "Refracting: lenses. Reflecting: mirrors.",
+     "qAf": "Wat gebruik brekingsteleskope en refleksieteleskope om lig te versamel?",
+     "aAf": "Breking: lense. Refleksie: spieëls."
+    },
+    {
+     "id": "telescopes-03",
+     "q": "What does a radio telescope collect?",
+     "a": "Radio waves from space. It works by day and through clouds.",
+     "qAf": "Wat versamel ’n radioteleskoop?",
+     "aAf": "Radiogolwe uit die ruimte. Dit werk bedags en deur wolke."
+    },
+    {
+     "id": "telescopes-04",
+     "q": "What is SALT, and where is it?",
+     "a": "The Southern African Large Telescope, a large optical telescope near Sutherland in the Northern Cape.",
+     "qAf": "Wat is SALT, en waar is dit?",
+     "aAf": "Die Suider-Afrikaanse Groot Teleskoop, ’n groot optiese teleskoop naby Sutherland in die Noord-Kaap."
+    },
+    {
+     "id": "telescopes-05",
+     "q": "Why was Sutherland chosen for SALT?",
+     "a": "It is high, dry and far from city lights, so the night sky is clear and dark.",
+     "qAf": "Hoekom is Sutherland vir SALT gekies?",
+     "aAf": "Dit is hoog, droog en ver van stadsligte, dus is die naghemel helder en donker."
+    },
+    {
+     "id": "telescopes-06",
+     "q": "What are MeerKAT and the SKA?",
+     "a": "MeerKAT is a radio telescope of 64 dishes in the Karoo. It is part of the Square Kilometre Array (SKA).",
+     "qAf": "Wat is MeerKAT en die SKA?",
+     "aAf": "MeerKAT is ’n radioteleskoop van 64 skottels in die Karoo. Dit is deel van die Square Kilometre Array (SKA)."
+    },
+    {
+     "id": "telescopes-07",
+     "q": "Why does the Hubble telescope give clear pictures?",
+     "a": "It is in space, above the atmosphere, which blurs and blocks light.",
+     "qAf": "Hoekom gee die Hubble-teleskoop duidelike beelde?",
+     "aAf": "Dit is in die ruimte, bo die atmosfeer, wat lig versteur en blokkeer."
+    },
+    {
+     "id": "telescopes-08",
+     "q": "What is a constellation?",
+     "a": "A pattern of stars, as seen from the Earth. The stars may be very far from one another.",
+     "qAf": "Wat is ’n sterrebeeld?",
+     "aAf": "’n Patroon van sterre, soos van die Aarde af gesien. Die sterre kan baie ver van mekaar af wees."
+    },
+    {
+     "id": "telescopes-09",
+     "q": "What do we use the Southern Cross for?",
+     "a": "To find south.",
+     "qAf": "Waarvoor gebruik ons die Suiderkruis?",
+     "aAf": "Om suid te vind."
+    },
+    {
+     "id": "telescopes-10",
+     "q": "Name three constellations that you can see from South Africa.",
+     "a": "The Southern Cross (Crux), Orion and Scorpius.",
+     "qAf": "Noem drie sterrebeelde wat jy van Suid-Afrika af kan sien.",
+     "aAf": "Die Suiderkruis (Crux), Orion en Scorpius."
+    }
+   ]
+  }
+ ]
+}

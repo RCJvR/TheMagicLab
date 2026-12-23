@@ -1,0 +1,786 @@
+{
+ "id": "science-sage-gr10-chemistry",
+ "decks": [
+  {
+   "lesson": "classification-matter",
+   "title": {
+    "en": "Classification of matter",
+    "af": "Klassifikasie van materie"
+   },
+   "term": 1,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "classification-matter-01",
+     "q": "What is matter?",
+     "a": "Anything that has mass and takes up space.",
+     "qAf": "Wat is materie?",
+     "aAf": "Enigiets wat massa het en ruimte inneem."
+    },
+    {
+     "id": "classification-matter-02",
+     "q": "What is a pure substance?",
+     "a": "A substance that cannot be separated into simpler components by physical methods. It is an element or a compound.",
+     "qAf": "Wat is ’n suiwer stof?",
+     "aAf": "’n Stof wat nie met fisiese metodes in eenvoudiger komponente geskei kan word nie. Dit is ’n element of ’n verbinding."
+    },
+    {
+     "id": "classification-matter-03",
+     "q": "Define an element.",
+     "a": "A pure substance that consists of one type of atom.",
+     "qAf": "Definieer ’n element.",
+     "aAf": "’n Suiwer stof wat uit een tipe atoom bestaan."
+    },
+    {
+     "id": "classification-matter-04",
+     "q": "Define a compound.",
+     "a": "A pure substance that consists of two or more different elements in a fixed ratio, chemically bonded.",
+     "qAf": "Definieer ’n verbinding.",
+     "aAf": "’n Suiwer stof wat uit twee of meer verskillende elemente in ’n vaste verhouding bestaan, chemies gebind."
+    },
+    {
+     "id": "classification-matter-05",
+     "q": "What is the difference between a homogeneous and a heterogeneous mixture?",
+     "a": "Homogeneous: a uniform composition, with the components in the same phase. Heterogeneous: a non-uniform composition, and you can identify the components.",
+     "qAf": "Wat is die verskil tussen ’n homogene en ’n heterogene mengsel?",
+     "aAf": "Homogeen: ’n eenvormige samestelling, met die komponente in dieselfde fase. Heterogeen: ’n nie-eenvormige samestelling, en jy kan die komponente identifiseer."
+    },
+    {
+     "id": "classification-matter-06",
+     "q": "Which separation method suits each: sand and water; salt from salt water; ethanol and water?",
+     "a": "Filtration; evaporation (or distillation); fractional distillation.",
+     "qAf": "Watter skeidingsmetode pas by elk: sand en water; sout uit soutwater; etanol en water?",
+     "aAf": "Filtrasie; verdamping (of distillasie); fraksionele distillasie."
+    },
+    {
+     "id": "classification-matter-07",
+     "q": "What does chromatography separate?",
+     "a": "The dissolved components of a mixture, such as the dyes in ink. They move at different speeds.",
+     "qAf": "Wat skei chromatografie?",
+     "aAf": "Die opgeloste komponente van ’n mengsel, soos die kleurstowwe in ink. Hulle beweeg teen verskillende tempo’s."
+    },
+    {
+     "id": "classification-matter-08",
+     "q": "What are intensive and extensive properties?",
+     "a": "Intensive: do not depend on the amount, such as density and boiling point. Extensive: do, such as mass and volume.",
+     "qAf": "Wat is intensiewe en ekstensiewe eienskappe?",
+     "aAf": "Intensief: hang nie van die hoeveelheid af nie, soos digtheid en kookpunt. Ekstensief: wel, soos massa en volume."
+    },
+    {
+     "id": "classification-matter-09",
+     "q": "How can you tell from a heating curve whether a substance is pure?",
+     "a": "A pure substance melts and boils at fixed temperatures, so the graph has flat parts.",
+     "qAf": "Hoe kan jy uit ’n verhittingskurwe sien of ’n stof suiwer is?",
+     "aAf": "’n Suiwer stof smelt en kook by vaste temperature, dus het die grafiek plat dele."
+    }
+   ]
+  },
+  {
+   "lesson": "atomic-structure",
+   "title": {
+    "en": "Atomic structure",
+    "af": "Atoomstruktuur"
+   },
+   "term": 1,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "atomic-structure-01",
+     "q": "Match the scientist to the idea: Dalton, Thomson, Rutherford, Bohr.",
+     "a": "Dalton: solid, indivisible atoms. Thomson: electrons in a positive ball. Rutherford: a small, positive nucleus. Bohr: electrons in energy levels.",
+     "qAf": "Pas die wetenskaplike by die idee: Dalton, Thomson, Rutherford, Bohr.",
+     "aAf": "Dalton: soliede, ondeelbare atome. Thomson: elektrone in ’n positiewe bal. Rutherford: ’n klein, positiewe kern. Bohr: elektrone in energievlakke."
+    },
+    {
+     "id": "atomic-structure-02",
+     "q": "Define atomic number (Z).",
+     "a": "The number of protons in an atom of an element.",
+     "qAf": "Definieer atoomgetal (Z).",
+     "aAf": "Die aantal protone in ’n atoom van ’n element."
+    },
+    {
+     "id": "atomic-structure-03",
+     "q": "Define mass number (A).",
+     "a": "The total number of protons and neutrons in the nucleus of an atom.",
+     "qAf": "Definieer massagetal (A).",
+     "aAf": "Die totale aantal protone en neutrone in die kern van ’n atoom."
+    },
+    {
+     "id": "atomic-structure-04",
+     "q": "How many protons, neutrons and electrons are there in ²³Na⁺ (Z = 11)?",
+     "a": "11 protons, 12 neutrons and 10 electrons.",
+     "qAf": "Hoeveel protone, neutrone en elektrone is daar in ²³Na⁺ (Z = 11)?",
+     "aAf": "11 protone, 12 neutrone en 10 elektrone."
+    },
+    {
+     "id": "atomic-structure-05",
+     "q": "Define isotopes.",
+     "a": "Atoms of the same element with the same number of protons but different numbers of neutrons.",
+     "qAf": "Definieer isotope.",
+     "aAf": "Atome van dieselfde element met dieselfde aantal protone, maar verskillende aantalle neutrone."
+    },
+    {
+     "id": "atomic-structure-06",
+     "q": "Chlorine is 75% Cl-35 and 25% Cl-37. Calculate its relative atomic mass.",
+     "a": "(75 × 35 + 25 × 37) ÷ 100 = 35,5",
+     "qAf": "Chloor is 75% Cl-35 en 25% Cl-37. Bereken sy relatiewe atoommassa.",
+     "aAf": "(75 × 35 + 25 × 37) ÷ 100 = 35,5"
+    },
+    {
+     "id": "atomic-structure-07",
+     "q": "Write the sp-notation for oxygen (Z = 8).",
+     "a": "1s² 2s² 2p⁴",
+     "qAf": "Skryf die sp-notasie vir suurstof (Z = 8).",
+     "aAf": "1s² 2s² 2p⁴"
+    },
+    {
+     "id": "atomic-structure-08",
+     "q": "What does Hund’s rule say?",
+     "a": "Electrons fill the orbitals of a sub-level singly, with parallel spins, before they pair up.",
+     "qAf": "Wat sê Hund se reël?",
+     "aAf": "Elektrone vul die orbitale van ’n subvlak eers enkel, met parallelle spin, voordat hulle paar."
+    },
+    {
+     "id": "atomic-structure-09",
+     "q": "What does the Pauli exclusion principle say?",
+     "a": "An orbital holds at most two electrons, and they have opposite spins.",
+     "qAf": "Wat sê die Pauli-uitsluitingsbeginsel?",
+     "aAf": "’n Orbitaal bevat hoogstens twee elektrone, en hulle het teenoorgestelde spin."
+    },
+    {
+     "id": "atomic-structure-10",
+     "q": "Why does each element give its own line emission spectrum?",
+     "a": "Its electrons fall between energy levels that are unique to it, and release light of fixed frequencies.",
+     "qAf": "Hoekom gee elke element sy eie lynemissiespektrum?",
+     "aAf": "Sy elektrone val tussen energievlakke wat uniek is aan die element, en stel lig van vaste frekwensies vry."
+    }
+   ]
+  },
+  {
+   "lesson": "periodic-table",
+   "title": {
+    "en": "The periodic table",
+    "af": "Die periodieke tabel"
+   },
+   "term": 1,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "periodic-table-01",
+     "q": "How are the elements arranged on the modern periodic table?",
+     "a": "In order of increasing atomic number.",
+     "qAf": "Hoe is die elemente op die moderne periodieke tabel gerangskik?",
+     "aAf": "In volgorde van toenemende atoomgetal."
+    },
+    {
+     "id": "periodic-table-02",
+     "q": "What do elements in the same group have in common?",
+     "a": "The same number of valence electrons, so they have similar chemical properties.",
+     "qAf": "Wat het elemente in dieselfde groep gemeen?",
+     "aAf": "Dieselfde aantal valenselektrone, dus het hulle soortgelyke chemiese eienskappe."
+    },
+    {
+     "id": "periodic-table-03",
+     "q": "What is periodicity?",
+     "a": "The repetition of similar properties in elements at regular intervals across the periods.",
+     "qAf": "Wat is periodisiteit?",
+     "aAf": "Die herhaling van soortgelyke eienskappe by elemente met gereelde tussenposes oor die periodes."
+    },
+    {
+     "id": "periodic-table-04",
+     "q": "How does the atomic radius change across a period, and why?",
+     "a": "It decreases. The nuclear charge increases while the electrons are added to the same shell.",
+     "qAf": "Hoe verander die atoomradius oor ’n periode, en hoekom?",
+     "aAf": "Dit neem af. Die kernlading neem toe terwyl die elektrone by dieselfde dop gevoeg word."
+    },
+    {
+     "id": "periodic-table-05",
+     "q": "How does the atomic radius change down a group, and why?",
+     "a": "It increases, because each period adds an electron shell.",
+     "qAf": "Hoe verander die atoomradius in ’n groep af, en hoekom?",
+     "aAf": "Dit neem toe, omdat elke periode ’n elektrondop byvoeg."
+    },
+    {
+     "id": "periodic-table-06",
+     "q": "Define first ionisation energy.",
+     "a": "The energy needed per mole to remove the first electron from an atom in the gaseous phase.",
+     "qAf": "Definieer eerste ionisasie-energie.",
+     "aAf": "Die energie wat per mol nodig is om die eerste elektron uit ’n atoom in die gasfase te verwyder."
+    },
+    {
+     "id": "periodic-table-07",
+     "q": "How does ionisation energy change across a period and down a group?",
+     "a": "Across: it generally increases. Down: it decreases.",
+     "qAf": "Hoe verander ionisasie-energie oor ’n periode en in ’n groep af?",
+     "aAf": "Oor: dit neem oor die algemeen toe. Af: dit neem af."
+    },
+    {
+     "id": "periodic-table-08",
+     "q": "Define electron affinity.",
+     "a": "The energy released when an electron is attached to an atom or molecule to form a negative ion.",
+     "qAf": "Definieer elektronaffiniteit.",
+     "aAf": "Die energie wat vrygestel word as ’n elektron aan ’n atoom of molekuul heg om ’n negatiewe ioon te vorm."
+    },
+    {
+     "id": "periodic-table-09",
+     "q": "Define electronegativity. Which element has the highest value?",
+     "a": "A measure of the tendency of an atom in a molecule to attract bonding electrons. Fluorine (4,0).",
+     "qAf": "Definieer elektronegatiwiteit. Watter element het die hoogste waarde?",
+     "aAf": "’n Maatstaf van die neiging van ’n atoom in ’n molekuul om bindingselektrone aan te trek. Fluoor (4,0)."
+    },
+    {
+     "id": "periodic-table-10",
+     "q": "Which charges do ions of groups 1, 2, 16 and 17 have?",
+     "a": "1+, 2+, 2− and 1−.",
+     "qAf": "Watter ladings het ione van groepe 1, 2, 16 en 17?",
+     "aAf": "1+, 2+, 2− en 1−."
+    }
+   ]
+  },
+  {
+   "lesson": "chemical-bonding",
+   "title": {
+    "en": "Chemical bonding",
+    "af": "Chemiese binding"
+   },
+   "term": 1,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "chemical-bonding-01",
+     "q": "Define a covalent bond.",
+     "a": "The sharing of electrons between two atoms to form a molecule.",
+     "qAf": "Definieer ’n kovalente binding.",
+     "aAf": "Die deel van elektrone tussen twee atome om ’n molekuul te vorm."
+    },
+    {
+     "id": "chemical-bonding-02",
+     "q": "Define an ionic bond.",
+     "a": "The transfer of electrons to form cations and anions that attract each other to form a formula-unit.",
+     "qAf": "Definieer ’n ioniese binding.",
+     "aAf": "Die oordrag van elektrone om katione en anione te vorm wat mekaar aantrek om ’n formule-eenheid te vorm."
+    },
+    {
+     "id": "chemical-bonding-03",
+     "q": "Define metallic bonding.",
+     "a": "The bond between positive ions and delocalised valence electrons in a metal.",
+     "qAf": "Definieer metaalbinding.",
+     "aAf": "Die binding tussen positiewe ione en gedelokaliseerde valenselektrone in ’n metaal."
+    },
+    {
+     "id": "chemical-bonding-04",
+     "q": "Why do ionic solids have high melting points?",
+     "a": "Strong electrostatic forces hold the oppositely charged ions together in a crystal lattice.",
+     "qAf": "Hoekom het ioniese vaste stowwe hoë smeltpunte?",
+     "aAf": "Sterk elektrostatiese kragte hou die teenoorgesteld gelaaide ione in ’n kristalrooster bymekaar."
+    },
+    {
+     "id": "chemical-bonding-05",
+     "q": "Why do metals conduct electricity?",
+     "a": "The delocalised electrons are free to move.",
+     "qAf": "Hoekom gelei metale elektrisiteit?",
+     "aAf": "Die gedelokaliseerde elektrone kan vry beweeg."
+    },
+    {
+     "id": "chemical-bonding-06",
+     "q": "How many lone pairs are there on the central atom in NH₃ and in H₂O?",
+     "a": "NH₃: one. H₂O: two.",
+     "qAf": "Hoeveel alleenpare is daar op die sentrale atoom in NH₃ en in H₂O?",
+     "aAf": "NH₃: een. H₂O: twee."
+    },
+    {
+     "id": "chemical-bonding-07",
+     "q": "Give the shapes of CO₂, CH₄, NH₃ and H₂O.",
+     "a": "Linear, tetrahedral, trigonal pyramidal and angular (bent).",
+     "qAf": "Gee die vorms van CO₂, CH₄, NH₃ en H₂O.",
+     "aAf": "Lineêr, tetraëdries, trigonaal piramidaal en hoekig (gebuig)."
+    },
+    {
+     "id": "chemical-bonding-08",
+     "q": "When is a covalent bond polar?",
+     "a": "When the two atoms have different electronegativities, so the electrons are shared unequally.",
+     "qAf": "Wanneer is ’n kovalente binding polêr?",
+     "aAf": "As die twee atome verskillende elektronegatiwiteite het, sodat die elektrone ongelyk gedeel word."
+    },
+    {
+     "id": "chemical-bonding-09",
+     "q": "CO₂ has polar bonds. Why is the molecule non-polar?",
+     "a": "It is linear and symmetrical, so the bond dipoles cancel.",
+     "qAf": "CO₂ het polêre bindings. Hoekom is die molekuul nie-polêr?",
+     "aAf": "Dit is lineêr en simmetries, dus kanselleer die bindingsdipole."
+    },
+    {
+     "id": "chemical-bonding-10",
+     "q": "Write the formulae of magnesium chloride, aluminium oxide and ammonium sulphate.",
+     "a": "MgCl₂, Al₂O₃ and (NH₄)₂SO₄",
+     "qAf": "Skryf die formules van magnesiumchloried, aluminiumoksied en ammoniumsulfaat.",
+     "aAf": "MgCl₂, Al₂O₃ en (NH₄)₂SO₄"
+    }
+   ]
+  },
+  {
+   "lesson": "intermolecular-forces",
+   "title": {
+    "en": "Intermolecular forces",
+    "af": "Intermolekulêre kragte"
+   },
+   "term": 1,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "intermolecular-forces-01",
+     "q": "What is the difference between intermolecular and intramolecular forces?",
+     "a": "Intermolecular: between molecules, and weak. Intramolecular: chemical bonds inside a molecule, and strong.",
+     "qAf": "Wat is die verskil tussen intermolekulêre en intramolekulêre kragte?",
+     "aAf": "Intermolekulêr: tussen molekules, en swak. Intramolekulêr: chemiese bindings binne ’n molekuul, en sterk."
+    },
+    {
+     "id": "intermolecular-forces-02",
+     "q": "Which forces act between non-polar molecules?",
+     "a": "London (dispersion) forces.",
+     "qAf": "Watter kragte werk tussen nie-polêre molekules?",
+     "aAf": "Londonkragte (dispersiekragte)."
+    },
+    {
+     "id": "intermolecular-forces-03",
+     "q": "Which forces act between polar molecules?",
+     "a": "Dipole-dipole forces (as well as London forces).",
+     "qAf": "Watter kragte werk tussen polêre molekules?",
+     "aAf": "Dipool-dipoolkragte (sowel as Londonkragte)."
+    },
+    {
+     "id": "intermolecular-forces-04",
+     "q": "When do hydrogen bonds form?",
+     "a": "Between molecules in which hydrogen is bonded to N, O or F.",
+     "qAf": "Wanneer vorm waterstofbindings?",
+     "aAf": "Tussen molekules waarin waterstof aan N, O of F gebind is."
+    },
+    {
+     "id": "intermolecular-forces-05",
+     "q": "Arrange from weak to strong, for molecules of similar size: hydrogen bonds, London forces, dipole-dipole forces.",
+     "a": "London forces, dipole-dipole forces, hydrogen bonds.",
+     "qAf": "Rangskik van swak na sterk, vir molekules van soortgelyke grootte: waterstofbindings, Londonkragte, dipool-dipoolkragte.",
+     "aAf": "Londonkragte, dipool-dipoolkragte, waterstofbindings."
+    },
+    {
+     "id": "intermolecular-forces-06",
+     "q": "Which bonds break when water boils?",
+     "a": "Only the hydrogen bonds between the molecules. The O–H covalent bonds stay intact.",
+     "qAf": "Watter bindings breek as water kook?",
+     "aAf": "Net die waterstofbindings tussen die molekules. Die O–H kovalente bindings bly heel."
+    },
+    {
+     "id": "intermolecular-forces-07",
+     "q": "Why does I₂ have a higher boiling point than Cl₂?",
+     "a": "I₂ molecules are larger, with more electrons, so their London forces are stronger.",
+     "qAf": "Hoekom het I₂ ’n hoër kookpunt as Cl₂?",
+     "aAf": "I₂-molekules is groter, met meer elektrone, dus is hulle Londonkragte sterker."
+    },
+    {
+     "id": "intermolecular-forces-08",
+     "q": "What does “like dissolves like” mean?",
+     "a": "Polar and ionic substances dissolve in polar solvents. Non-polar substances dissolve in non-polar solvents.",
+     "qAf": "Wat beteken “gelyke los gelyke op”?",
+     "aAf": "Polêre en ioniese stowwe los in polêre oplosmiddels op. Nie-polêre stowwe los in nie-polêre oplosmiddels op."
+    },
+    {
+     "id": "intermolecular-forces-09",
+     "q": "How does soap remove grease with water?",
+     "a": "Its hydrophobic tail dissolves in grease, and its hydrophilic head dissolves in water.",
+     "qAf": "Hoe verwyder seep vet met water?",
+     "aAf": "Sy hidrofobiese stert los in vet op, en sy hidrofiele kop los in water op."
+    }
+   ]
+  },
+  {
+   "lesson": "physical-chemical-change",
+   "title": {
+    "en": "Physical and chemical change",
+    "af": "Fisiese en chemiese verandering"
+   },
+   "term": 2,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "physical-chemical-change-01",
+     "q": "Define a physical change.",
+     "a": "A change in which no new substances form. Only the arrangement of the particles changes.",
+     "qAf": "Definieer ’n fisiese verandering.",
+     "aAf": "’n Verandering waarin geen nuwe stowwe vorm nie. Net die rangskikking van die deeltjies verander."
+    },
+    {
+     "id": "physical-chemical-change-02",
+     "q": "Define a chemical change.",
+     "a": "A change in which new chemical substances form.",
+     "qAf": "Definieer ’n chemiese verandering.",
+     "aAf": "’n Verandering waarin nuwe chemiese stowwe vorm."
+    },
+    {
+     "id": "physical-chemical-change-03",
+     "q": "Which change involves more energy: boiling water or breaking it up into hydrogen and oxygen? Why?",
+     "a": "Breaking it up. Covalent bonds are much stronger than intermolecular forces.",
+     "qAf": "Watter verandering behels meer energie: om water te kook of om dit in waterstof en suurstof op te breek? Hoekom?",
+     "aAf": "Om dit op te breek. Kovalente bindings is baie sterker as intermolekulêre kragte."
+    },
+    {
+     "id": "physical-chemical-change-04",
+     "q": "What is conserved in a chemical change, and what is not?",
+     "a": "Mass and the number of atoms are conserved. The number of molecules may change.",
+     "qAf": "Wat bly in ’n chemiese verandering behoue, en wat nie?",
+     "aAf": "Massa en die aantal atome bly behoue. Die aantal molekules kan verander."
+    },
+    {
+     "id": "physical-chemical-change-05",
+     "q": "Classify: sugar dissolves, iron rusts, wax melts, magnesium burns.",
+     "a": "Physical, chemical, physical, chemical.",
+     "qAf": "Klassifiseer: suiker los op, yster roes, was smelt, magnesium brand.",
+     "aAf": "Fisies, chemies, fisies, chemies."
+    },
+    {
+     "id": "physical-chemical-change-06",
+     "q": "State the law of constant composition.",
+     "a": "A particular compound always has the same elements in the same ratio by mass.",
+     "qAf": "Gee die wet van konstante samestelling.",
+     "aAf": "’n Bepaalde verbinding bevat altyd dieselfde elemente in dieselfde massaverhouding."
+    },
+    {
+     "id": "physical-chemical-change-07",
+     "q": "Is energy absorbed or released when bonds break, and when bonds form?",
+     "a": "Breaking: absorbed. Forming: released.",
+     "qAf": "Word energie geabsorbeer of vrygestel as bindings breek, en as bindings vorm?",
+     "aAf": "Breek: geabsorbeer. Vorm: vrygestel."
+    },
+    {
+     "id": "physical-chemical-change-08",
+     "q": "4 g of hydrogen reacts completely with 32 g of oxygen. What mass of water forms?",
+     "a": "36 g, because mass is conserved.",
+     "qAf": "4 g waterstof reageer volledig met 32 g suurstof. Watter massa water vorm?",
+     "aAf": "36 g, omdat massa behoue bly."
+    }
+   ]
+  },
+  {
+   "lesson": "representing-chemical-change",
+   "title": {
+    "en": "Representing chemical change",
+    "af": "Voorstelling van chemiese verandering"
+   },
+   "term": 2,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "representing-chemical-change-01",
+     "q": "State the law of conservation of mass.",
+     "a": "Matter cannot be created or destroyed in a chemical reaction. The total mass of the reactants equals that of the products.",
+     "qAf": "Gee die wet van behoud van massa.",
+     "aAf": "Materie kan nie in ’n chemiese reaksie geskep of vernietig word nie. Die totale massa van die reaktanse is gelyk aan dié van die produkte."
+    },
+    {
+     "id": "representing-chemical-change-02",
+     "q": "What do (s), (l), (g) and (aq) mean?",
+     "a": "Solid, liquid, gas, and aqueous (dissolved in water).",
+     "qAf": "Wat beteken (s), (l), (g) en (aq)?",
+     "aAf": "Vaste stof, vloeistof, gas, en waterig (opgelos in water)."
+    },
+    {
+     "id": "representing-chemical-change-03",
+     "q": "Balance: N₂ + H₂ → NH₃",
+     "a": "N₂ + 3H₂ → 2NH₃",
+     "qAf": "Balanseer: N₂ + H₂ → NH₃",
+     "aAf": "N₂ + 3H₂ → 2NH₃"
+    },
+    {
+     "id": "representing-chemical-change-04",
+     "q": "Balance: Fe + O₂ → Fe₂O₃",
+     "a": "4Fe + 3O₂ → 2Fe₂O₃",
+     "qAf": "Balanseer: Fe + O₂ → Fe₂O₃",
+     "aAf": "4Fe + 3O₂ → 2Fe₂O₃"
+    },
+    {
+     "id": "representing-chemical-change-05",
+     "q": "Balance: C₃H₈ + O₂ → CO₂ + H₂O",
+     "a": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+     "qAf": "Balanseer: C₃H₈ + O₂ → CO₂ + H₂O",
+     "aAf": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O"
+    },
+    {
+     "id": "representing-chemical-change-06",
+     "q": "Balance: Al + HCl → AlCl₃ + H₂",
+     "a": "2Al + 6HCl → 2AlCl₃ + 3H₂",
+     "qAf": "Balanseer: Al + HCl → AlCl₃ + H₂",
+     "aAf": "2Al + 6HCl → 2AlCl₃ + 3H₂"
+    },
+    {
+     "id": "representing-chemical-change-07",
+     "q": "Why must you never change a subscript to balance an equation?",
+     "a": "It changes the formula, so it would be a different substance.",
+     "qAf": "Hoekom mag jy nooit ’n onderskrif verander om ’n vergelyking te balanseer nie?",
+     "aAf": "Dit verander die formule, dus sou dit ’n ander stof wees."
+    },
+    {
+     "id": "representing-chemical-change-08",
+     "q": "Give the formula and charge of the sulphate, nitrate, carbonate and ammonium ions.",
+     "a": "SO₄²⁻, NO₃⁻, CO₃²⁻ and NH₄⁺",
+     "qAf": "Gee die formule en lading van die sulfaat-, nitraat-, karbonaat- en ammoniumioon.",
+     "aAf": "SO₄²⁻, NO₃⁻, CO₃²⁻ en NH₄⁺"
+    }
+   ]
+  },
+  {
+   "lesson": "reactions-aqueous-solution",
+   "title": {
+    "en": "Reactions in aqueous solution",
+    "af": "Reaksies in waterige oplossing"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "reactions-aqueous-solution-01",
+     "q": "Define dissociation.",
+     "a": "The process in which solid ionic crystals break up into ions when they dissolve in water.",
+     "qAf": "Definieer dissosiasie.",
+     "aAf": "Die proses waarin vaste ioniese kristalle in ione opbreek as hulle in water oplos."
+    },
+    {
+     "id": "reactions-aqueous-solution-02",
+     "q": "Write the equation for sodium chloride dissolving in water.",
+     "a": "NaCl(s) → Na⁺(aq) + Cl⁻(aq)",
+     "qAf": "Skryf die vergelyking vir natriumchloried wat in water oplos.",
+     "aAf": "NaCl(s) → Na⁺(aq) + Cl⁻(aq)"
+    },
+    {
+     "id": "reactions-aqueous-solution-03",
+     "q": "What is an electrolyte?",
+     "a": "A solution (or melt) that conducts electricity through the movement of ions.",
+     "qAf": "Wat is ’n elektroliet?",
+     "aAf": "’n Oplossing (of smelt) wat elektrisiteit deur die beweging van ione gelei."
+    },
+    {
+     "id": "reactions-aqueous-solution-04",
+     "q": "What is a precipitate?",
+     "a": "An insoluble solid that forms when solutions react.",
+     "qAf": "Wat is ’n presipitaat?",
+     "aAf": "’n Onoplosbare vaste stof wat vorm as oplossings reageer."
+    },
+    {
+     "id": "reactions-aqueous-solution-05",
+     "q": "How do you test for chloride ions?",
+     "a": "Add silver nitrate. A white precipitate (AgCl) forms that does not dissolve in dilute nitric acid.",
+     "qAf": "Hoe toets jy vir chloriedione?",
+     "aAf": "Voeg silwernitraat by. ’n Wit presipitaat (AgCl) vorm wat nie in verdunde salpetersuur oplos nie."
+    },
+    {
+     "id": "reactions-aqueous-solution-06",
+     "q": "How do you test for sulphate ions?",
+     "a": "Add barium chloride. A white precipitate (BaSO₄) forms that does not dissolve in dilute nitric acid.",
+     "qAf": "Hoe toets jy vir sulfaatione?",
+     "aAf": "Voeg bariumchloried by. ’n Wit presipitaat (BaSO₄) vorm wat nie in verdunde salpetersuur oplos nie."
+    },
+    {
+     "id": "reactions-aqueous-solution-07",
+     "q": "How do you test for carbonate ions?",
+     "a": "Add dilute acid. The gas that forms (CO₂) turns clear limewater milky.",
+     "qAf": "Hoe toets jy vir karbonaatione?",
+     "aAf": "Voeg verdunde suur by. Die gas wat vorm (CO₂) laat helder kalkwater melkerig word."
+    },
+    {
+     "id": "reactions-aqueous-solution-08",
+     "q": "What are spectator ions?",
+     "a": "Ions that are present but do not take part in the reaction.",
+     "qAf": "Wat is toeskouerione?",
+     "aAf": "Ione wat teenwoordig is, maar nie aan die reaksie deelneem nie."
+    },
+    {
+     "id": "reactions-aqueous-solution-09",
+     "q": "Write the net ionic equation for silver nitrate and sodium chloride.",
+     "a": "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",
+     "qAf": "Skryf die netto ioniese vergelyking vir silwernitraat en natriumchloried.",
+     "aAf": "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)"
+    },
+    {
+     "id": "reactions-aqueous-solution-10",
+     "q": "Name the three driving forces of ion-exchange reactions.",
+     "a": "A precipitate forms, a gas forms, or a weak electrolyte such as water forms.",
+     "qAf": "Noem die drie dryfkragte van ioonuitruilreaksies.",
+     "aAf": "’n Presipitaat vorm, ’n gas vorm, of ’n swak elektroliet soos water vorm."
+    }
+   ]
+  },
+  {
+   "lesson": "stoichiometry",
+   "title": {
+    "en": "Stoichiometry",
+    "af": "Stoïgiometrie"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "stoichiometry-01",
+     "q": "Define one mole.",
+     "a": "The amount of substance that has the same number of particles as there are atoms in 12 g of carbon-12.",
+     "qAf": "Definieer een mol.",
+     "aAf": "Die hoeveelheid stof met dieselfde aantal deeltjies as wat daar atome in 12 g koolstof-12 is."
+    },
+    {
+     "id": "stoichiometry-02",
+     "q": "What is Avogadro’s number?",
+     "a": "6,02 × 10²³ particles per mole.",
+     "qAf": "Wat is Avogadro se getal?",
+     "aAf": "6,02 × 10²³ deeltjies per mol."
+    },
+    {
+     "id": "stoichiometry-03",
+     "q": "Give the formula that links moles, mass and molar mass.",
+     "a": "n = m ÷ M",
+     "qAf": "Gee die formule wat mol, massa en molêre massa verbind.",
+     "aAf": "n = m ÷ M"
+    },
+    {
+     "id": "stoichiometry-04",
+     "q": "Calculate the molar mass of CaCO₃. (Ca = 40, C = 12, O = 16)",
+     "a": "40 + 12 + 3 × 16 = 100 g·mol⁻¹",
+     "qAf": "Bereken die molêre massa van CaCO₃. (Ca = 40, C = 12, O = 16)",
+     "aAf": "40 + 12 + 3 × 16 = 100 g·mol⁻¹"
+    },
+    {
+     "id": "stoichiometry-05",
+     "q": "How many moles are there in 36 g of water? (M = 18 g·mol⁻¹)",
+     "a": "36 ÷ 18 = 2 mol",
+     "qAf": "Hoeveel mol is daar in 36 g water? (M = 18 g·mol⁻¹)",
+     "aAf": "36 ÷ 18 = 2 mol"
+    },
+    {
+     "id": "stoichiometry-06",
+     "q": "What volume does one mole of any gas fill at STP?",
+     "a": "22,4 dm³ (at 273 K and 1,013 × 10⁵ Pa).",
+     "qAf": "Watter volume beslaan een mol van enige gas by STD?",
+     "aAf": "22,4 dm³ (by 273 K en 1,013 × 10⁵ Pa)."
+    },
+    {
+     "id": "stoichiometry-07",
+     "q": "Define concentration, and give the formula.",
+     "a": "The amount of solute per volume of solution: c = n ÷ V, in mol·dm⁻³.",
+     "qAf": "Definieer konsentrasie, en gee die formule.",
+     "aAf": "Die hoeveelheid opgeloste stof per volume oplossing: c = n ÷ V, in mol·dm⁻³."
+    },
+    {
+     "id": "stoichiometry-08",
+     "q": "0,5 mol NaOH is dissolved to make 250 cm³ of solution. What is the concentration?",
+     "a": "0,5 ÷ 0,250 = 2 mol·dm⁻³",
+     "qAf": "0,5 mol NaOH word opgelos om 250 cm³ oplossing te maak. Wat is die konsentrasie?",
+     "aAf": "0,5 ÷ 0,250 = 2 mol·dm⁻³"
+    },
+    {
+     "id": "stoichiometry-09",
+     "q": "A compound is 40% C, 6,7% H and 53,3% O. What is its empirical formula?",
+     "a": "CH₂O (3,33 : 6,7 : 3,33 = 1 : 2 : 1)",
+     "qAf": "’n Verbinding is 40% C, 6,7% H en 53,3% O. Wat is sy empiriese formule?",
+     "aAf": "CH₂O (3,33 : 6,7 : 3,33 = 1 : 2 : 1)"
+    },
+    {
+     "id": "stoichiometry-10",
+     "q": "How do you find the molecular formula from the empirical formula?",
+     "a": "Divide the molar mass by the mass of the empirical formula, and multiply the subscripts by the answer.",
+     "qAf": "Hoe vind jy die molekulêre formule uit die empiriese formule?",
+     "aAf": "Deel die molêre massa deur die massa van die empiriese formule, en vermenigvuldig die onderskrifte met die antwoord."
+    }
+   ]
+  },
+  {
+   "lesson": "hydrosphere",
+   "title": {
+    "en": "The hydrosphere",
+    "af": "Die hidrosfeer"
+   },
+   "term": 4,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "hydrosphere-01",
+     "q": "What is the hydrosphere?",
+     "a": "All the water on the Earth: in oceans, rivers, lakes, ice, groundwater and the air.",
+     "qAf": "Wat is die hidrosfeer?",
+     "aAf": "Al die water op Aarde: in oseane, riviere, mere, ys, grondwater en die lug."
+    },
+    {
+     "id": "hydrosphere-02",
+     "q": "What percentage of the Earth’s water is fresh water?",
+     "a": "About 2,5%.",
+     "qAf": "Watter persentasie van die Aarde se water is varswater?",
+     "aAf": "Omtrent 2,5%."
+    },
+    {
+     "id": "hydrosphere-03",
+     "q": "Where is most of the fresh water?",
+     "a": "In ice caps and glaciers.",
+     "qAf": "Waar is die meeste varswater?",
+     "aAf": "In yskappe en gletsers."
+    },
+    {
+     "id": "hydrosphere-04",
+     "q": "Name the main processes of the water cycle.",
+     "a": "Evaporation, condensation, precipitation, run-off and infiltration.",
+     "qAf": "Noem die hoofprosesse van die waterkringloop.",
+     "aAf": "Verdamping, kondensasie, presipitasie, afloop en infiltrasie."
+    },
+    {
+     "id": "hydrosphere-05",
+     "q": "Why does water dissolve so many substances?",
+     "a": "Its molecules are polar and attract ions and other polar molecules.",
+     "qAf": "Hoekom los water so baie stowwe op?",
+     "aAf": "Sy molekules is polêr en trek ione en ander polêre molekules aan."
+    },
+    {
+     "id": "hydrosphere-06",
+     "q": "What causes hard water, and what is a sign of it?",
+     "a": "Dissolved calcium and magnesium ions. Soap lathers poorly, and scale forms in kettles.",
+     "qAf": "Wat veroorsaak harde water, en wat is ’n teken daarvan?",
+     "aAf": "Opgeloste kalsium- en magnesiumione. Seep skuim swak, en ketelsteen vorm in ketels."
+    },
+    {
+     "id": "hydrosphere-07",
+     "q": "Name the main steps of municipal water treatment in order.",
+     "a": "Screening, coagulation and flocculation, sedimentation, filtration, disinfection.",
+     "qAf": "Noem die hoofstappe van munisipale waterbehandeling in volgorde.",
+     "aAf": "Sifting, koagulasie en flokkulasie, sedimentasie, filtrasie, ontsmetting."
+    },
+    {
+     "id": "hydrosphere-08",
+     "q": "Why is chlorine added to drinking water?",
+     "a": "To kill harmful micro-organisms.",
+     "qAf": "Hoekom word chloor by drinkwater gevoeg?",
+     "aAf": "Om skadelike mikro-organismes dood te maak."
+    },
+    {
+     "id": "hydrosphere-09",
+     "q": "Give one benefit and one drawback of building a dam.",
+     "a": "Benefit: it stores water for people and farms. Drawback: it floods land and changes the river ecosystem.",
+     "qAf": "Gee een voordeel en een nadeel van die bou van ’n dam.",
+     "aAf": "Voordeel: dit stoor water vir mense en plase. Nadeel: dit oorstroom land en verander die rivier se ekosisteem."
+    }
+   ]
+  }
+ ]
+}

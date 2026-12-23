@@ -9,7 +9,10 @@ window.DD_CHAPTERS = {
   "building-section-levels",
   "roof-plan-conventions",
   "levels-abbreviations-capstone",
-  "analytical-site-plan"
+  "analytical-site-plan",
+  "analytical-cottage-plan",
+  "analytical-foundation-detail",
+  "analytical-contour-site"
  ],
  "civil-drawing-2": [
   "staircase-rise-going-section",
@@ -101,7 +104,9 @@ window.DD_CHAPTERS = {
   "dim-chain",
   "dim-parallel",
   "dim-circles",
-  "hatching"
+  "hatching",
+  "scale-gate",
+  "dim-mistakes"
  ],
  "electrical-drawing": [
   "symbol-reference",
@@ -234,6 +239,8 @@ window.DD_CHAPTERS = {
   "iso-t-guide",
   "iso-pedestal",
   "iso-stepped-ramp",
+  "iso-bridge-block",
+  "iso-gusset-plate",
   "iso-dovetail-slide",
   "iso-shaft-support",
   "iso-roof-block",
@@ -297,6 +304,8 @@ window.DD_CHAPTERS = {
  "mechanical-assemblies": [
   "hex-bolt-representation",
   "bolted-joint-assembly",
+  "nut-locknut-two-faces",
+  "stud-joint-section",
   "pulley-bracket-assembly",
   "roller-support-assembly",
   "wheel-bearing-assembly"
@@ -327,6 +336,9 @@ window.DD_CHAPTERS = {
   "iso2ortho-angle-block",
   "iso2ortho-bearing-block",
   "iso2ortho-t-slot-block",
+  "iso2ortho-stepped-support",
+  "iso2ortho-rod-guide",
+  "iso2ortho-sloped-stop",
   "sect12-stepped-plate",
   "sect12-stepped-block"
  ],

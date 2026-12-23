@@ -1,0 +1,475 @@
+{
+ "id": "science-sage-gr10-physics",
+ "decks": [
+  {
+   "lesson": "waves-sound-light",
+   "title": {
+    "en": "Waves, sound and light",
+    "af": "Golwe, klank en lig"
+   },
+   "term": 1,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "waves-sound-light-01",
+     "q": "Define a transverse wave.",
+     "a": "A wave in which the particles of the medium vibrate at right angles to the direction in which the wave moves.",
+     "qAf": "Definieer ’n transversale golf.",
+     "aAf": "’n Golf waarin die deeltjies van die medium loodreg op die rigting van die golfbeweging vibreer."
+    },
+    {
+     "id": "waves-sound-light-02",
+     "q": "Define a longitudinal wave.",
+     "a": "A wave in which the particles of the medium vibrate parallel to the direction in which the wave moves.",
+     "qAf": "Definieer ’n longitudinale golf.",
+     "aAf": "’n Golf waarin die deeltjies van die medium parallel aan die rigting van die golfbeweging vibreer."
+    },
+    {
+     "id": "waves-sound-light-03",
+     "q": "State the principle of superposition.",
+     "a": "When two pulses are in the same place at the same time, the resulting disturbance is the algebraic sum of the two.",
+     "qAf": "Gee die superposisiebeginsel.",
+     "aAf": "As twee pulse gelyktydig op dieselfde plek is, is die gevolglike versteuring die algebraïese som van die twee."
+    },
+    {
+     "id": "waves-sound-light-04",
+     "q": "Define wavelength.",
+     "a": "The distance between two consecutive points in phase.",
+     "qAf": "Definieer golflengte.",
+     "aAf": "Die afstand tussen twee opeenvolgende punte wat in fase is."
+    },
+    {
+     "id": "waves-sound-light-05",
+     "q": "Give the wave equation and the link between frequency and period.",
+     "a": "v = fλ and f = 1 ÷ T",
+     "qAf": "Gee die golfvergelyking en die verband tussen frekwensie en periode.",
+     "aAf": "v = fλ en f = 1 ÷ T"
+    },
+    {
+     "id": "waves-sound-light-06",
+     "q": "A sound of 170 Hz travels at 340 m·s⁻¹. What is its wavelength?",
+     "a": "340 ÷ 170 = 2 m",
+     "qAf": "’n Klank van 170 Hz beweeg teen 340 m·s⁻¹. Wat is sy golflengte?",
+     "aAf": "340 ÷ 170 = 2 m"
+    },
+    {
+     "id": "waves-sound-light-07",
+     "q": "What determines the pitch and the loudness of a sound?",
+     "a": "Pitch: frequency. Loudness: amplitude.",
+     "qAf": "Wat bepaal die toonhoogte en die hardheid van ’n klank?",
+     "aAf": "Toonhoogte: frekwensie. Hardheid: amplitude."
+    },
+    {
+     "id": "waves-sound-light-08",
+     "q": "A ship’s sonar hears an echo after 0,4 s. Sound travels at 1 500 m·s⁻¹ in water. How deep is it?",
+     "a": "1 500 × 0,4 ÷ 2 = 300 m",
+     "qAf": "’n Skip se sonar hoor ’n eggo ná 0,4 s. Klank beweeg teen 1 500 m·s⁻¹ in water. Hoe diep is dit?",
+     "aAf": "1 500 × 0,4 ÷ 2 = 300 m"
+    },
+    {
+     "id": "waves-sound-light-09",
+     "q": "How do you calculate the energy of a photon?",
+     "a": "E = hf, or E = hc ÷ λ, with h = 6,63 × 10⁻³⁴ J·s",
+     "qAf": "Hoe bereken jy die energie van ’n foton?",
+     "aAf": "E = hf, of E = hc ÷ λ, met h = 6,63 × 10⁻³⁴ J·s"
+    },
+    {
+     "id": "waves-sound-light-10",
+     "q": "Which electromagnetic waves have the greatest penetrating ability, and why?",
+     "a": "Gamma rays. They have the highest frequency, and so the most energy per photon.",
+     "qAf": "Watter elektromagnetiese golwe het die grootste deurdringingsvermoë, en hoekom?",
+     "aAf": "Gammastrale. Hulle het die hoogste frekwensie, en dus die meeste energie per foton."
+    }
+   ]
+  },
+  {
+   "lesson": "electrostatics",
+   "title": {
+    "en": "Electrostatics",
+    "af": "Elektrostatika"
+   },
+   "term": 2,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "electrostatics-01",
+     "q": "State the principle of conservation of charge.",
+     "a": "The net charge of an isolated system stays constant during any physical process.",
+     "qAf": "Gee die beginsel van behoud van lading.",
+     "aAf": "Die netto lading van ’n geïsoleerde sisteem bly konstant tydens enige fisiese proses."
+    },
+    {
+     "id": "electrostatics-02",
+     "q": "What does charge quantisation mean?",
+     "a": "Every charge is a whole-number multiple of the charge of an electron: Q = nq(e), with q(e) = 1,6 × 10⁻¹⁹ C.",
+     "qAf": "Wat beteken ladingkwantisering?",
+     "aAf": "Elke lading is ’n heelgetalveelvoud van die lading van ’n elektron: Q = nq(e), met q(e) = 1,6 × 10⁻¹⁹ C."
+    },
+    {
+     "id": "electrostatics-03",
+     "q": "Two identical spheres have charges of +6 nC and −2 nC. They touch and separate. What is the charge on each?",
+     "a": "(6 + (−2)) ÷ 2 = +2 nC",
+     "qAf": "Twee identiese sfere het ladings van +6 nC en −2 nC. Hulle raak en word geskei. Wat is die lading op elk?",
+     "aAf": "(6 + (−2)) ÷ 2 = +2 nC"
+    },
+    {
+     "id": "electrostatics-04",
+     "q": "How does charging by friction (tribo-electric charging) work?",
+     "a": "Two materials are rubbed together, and electrons move from one to the other.",
+     "qAf": "Hoe werk laai deur wrywing (tribo-elektriese laaiing)?",
+     "aAf": "Twee materiale word teen mekaar gevryf, en elektrone beweeg van die een na die ander."
+    },
+    {
+     "id": "electrostatics-05",
+     "q": "Why does a charged ruler attract neutral pieces of paper?",
+     "a": "It polarises them: charges inside the paper shift, so the side near the ruler has the opposite charge.",
+     "qAf": "Hoekom trek ’n gelaaide liniaal neutrale stukkies papier aan?",
+     "aAf": "Dit polariseer hulle: ladings in die papier skuif, sodat die kant naby die liniaal die teenoorgestelde lading het."
+    },
+    {
+     "id": "electrostatics-06",
+     "q": "How many electrons must an object gain to have a charge of −3,2 × 10⁻¹⁹ C?",
+     "a": "3,2 × 10⁻¹⁹ ÷ 1,6 × 10⁻¹⁹ = 2",
+     "qAf": "Hoeveel elektrone moet ’n voorwerp bykry om ’n lading van −3,2 × 10⁻¹⁹ C te hê?",
+     "aAf": "3,2 × 10⁻¹⁹ ÷ 1,6 × 10⁻¹⁹ = 2"
+    },
+    {
+     "id": "electrostatics-07",
+     "q": "Name the three ways to charge an object.",
+     "a": "Friction, conduction (contact) and induction.",
+     "qAf": "Noem die drie maniere om ’n voorwerp te laai.",
+     "aAf": "Wrywing, geleiding (kontak) en induksie."
+    },
+    {
+     "id": "electrostatics-08",
+     "q": "Convert 5 µC and 5 nC to coulombs.",
+     "a": "5 × 10⁻⁶ C and 5 × 10⁻⁹ C",
+     "qAf": "Skakel 5 µC en 5 nC om na coulomb.",
+     "aAf": "5 × 10⁻⁶ C en 5 × 10⁻⁹ C"
+    },
+    {
+     "id": "electrostatics-09",
+     "q": "What happens to the electrostatic force when the distance between two charges increases?",
+     "a": "It becomes smaller.",
+     "qAf": "Wat gebeur met die elektrostatiese krag as die afstand tussen twee ladings groter word?",
+     "aAf": "Dit word kleiner."
+    }
+   ]
+  },
+  {
+   "lesson": "circuits",
+   "title": {
+    "en": "Electric circuits",
+    "af": "Elektriese stroombane"
+   },
+   "term": 2,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "circuits-01",
+     "q": "Define potential difference.",
+     "a": "The work done per unit positive charge: V = W ÷ Q, in volts.",
+     "qAf": "Definieer potensiaalverskil.",
+     "aAf": "Die arbeid verrig per eenheid positiewe lading: V = W ÷ Q, in volt."
+    },
+    {
+     "id": "circuits-02",
+     "q": "Define current strength.",
+     "a": "The rate of flow of charge: I = Q ÷ Δt, in amperes.",
+     "qAf": "Definieer stroomsterkte.",
+     "aAf": "Die tempo van vloei van lading: I = Q ÷ Δt, in ampère."
+    },
+    {
+     "id": "circuits-03",
+     "q": "What is emf?",
+     "a": "The voltage measured across the terminals of a battery when no current flows.",
+     "qAf": "Wat is emk?",
+     "aAf": "Die spanning wat oor die pole van ’n battery gemeet word as geen stroom vloei nie."
+    },
+    {
+     "id": "circuits-04",
+     "q": "Define resistance.",
+     "a": "The ratio of the potential difference across a resistor to the current in it: R = V ÷ I, in ohms.",
+     "qAf": "Definieer weerstand.",
+     "aAf": "Die verhouding van die potensiaalverskil oor ’n resistor tot die stroom daarin: R = V ÷ I, in ohm."
+    },
+    {
+     "id": "circuits-05",
+     "q": "How do you calculate total resistance in series and in parallel?",
+     "a": "Series: Rs = R₁ + R₂ + … Parallel: 1/Rp = 1/R₁ + 1/R₂ + …",
+     "qAf": "Hoe bereken jy totale weerstand in serie en in parallel?",
+     "aAf": "Serie: Rs = R₁ + R₂ + … Parallel: 1/Rp = 1/R₁ + 1/R₂ + …"
+    },
+    {
+     "id": "circuits-06",
+     "q": "Calculate the total resistance of 6 Ω and 3 Ω in parallel.",
+     "a": "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω",
+     "qAf": "Bereken die totale weerstand van 6 Ω en 3 Ω in parallel.",
+     "aAf": "1/R = 1/6 + 1/3 = 1/2, dus R = 2 Ω"
+    },
+    {
+     "id": "circuits-07",
+     "q": "How do voltages behave in series and in parallel?",
+     "a": "Series: the voltages add up to the total. Parallel: the voltage across each branch is the same.",
+     "qAf": "Hoe gedra spannings hulle in serie en in parallel?",
+     "aAf": "Serie: die spannings tel op tot die totaal. Parallel: die spanning oor elke tak is dieselfde."
+    },
+    {
+     "id": "circuits-08",
+     "q": "A current of 0,5 A flows for 2 minutes. How much charge passes?",
+     "a": "0,5 × 120 = 60 C",
+     "qAf": "’n Stroom van 0,5 A vloei vir 2 minute. Hoeveel lading beweeg verby?",
+     "aAf": "0,5 × 120 = 60 C"
+    },
+    {
+     "id": "circuits-09",
+     "q": "Which way does conventional current flow outside the battery?",
+     "a": "From the positive to the negative terminal. Electrons move the other way.",
+     "qAf": "Watter kant toe vloei konvensionele stroom buite die battery?",
+     "aAf": "Van die positiewe na die negatiewe pool. Elektrone beweeg andersom."
+    },
+    {
+     "id": "circuits-10",
+     "q": "Why does an ammeter need a very low resistance and a voltmeter a very high one?",
+     "a": "So that they do not change the current that they measure in the circuit.",
+     "qAf": "Hoekom moet ’n ammeter ’n baie lae weerstand hê en ’n voltmeter ’n baie hoë?",
+     "aAf": "Sodat hulle nie die stroom verander wat hulle in die stroombaan meet nie."
+    }
+   ]
+  },
+  {
+   "lesson": "vectors-scalars",
+   "title": {
+    "en": "Vectors and scalars",
+    "af": "Vektore en skalare"
+   },
+   "term": 3,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "vectors-scalars-01",
+     "q": "Define a vector quantity. Give two examples.",
+     "a": "A physical quantity with magnitude and direction, such as force and velocity.",
+     "qAf": "Definieer ’n vektorgrootheid. Gee twee voorbeelde.",
+     "aAf": "’n Fisiese grootheid met grootte en rigting, soos krag en snelheid."
+    },
+    {
+     "id": "vectors-scalars-02",
+     "q": "Define a scalar quantity. Give two examples.",
+     "a": "A physical quantity with magnitude only, such as mass and time.",
+     "qAf": "Definieer ’n skalaargrootheid. Gee twee voorbeelde.",
+     "aAf": "’n Fisiese grootheid met slegs grootte, soos massa en tyd."
+    },
+    {
+     "id": "vectors-scalars-03",
+     "q": "Define a resultant vector.",
+     "a": "The single vector that has the same effect as two or more vectors together.",
+     "qAf": "Definieer ’n resultante vektor.",
+     "aAf": "Die een vektor wat dieselfde uitwerking het as twee of meer vektore saam."
+    },
+    {
+     "id": "vectors-scalars-04",
+     "q": "Forces of 12 N east and 5 N west act on a box. What is the resultant?",
+     "a": "7 N east",
+     "qAf": "Kragte van 12 N oos en 5 N wes werk op ’n boks. Wat is die resultant?",
+     "aAf": "7 N oos"
+    },
+    {
+     "id": "vectors-scalars-05",
+     "q": "How do you add vectors with the tail-to-head method?",
+     "a": "Draw each vector from the head of the one before it. The resultant goes from the first tail to the last head.",
+     "qAf": "Hoe tel jy vektore met die stert-tot-kop-metode op?",
+     "aAf": "Teken elke vektor van die kop van die vorige een af. Die resultant gaan van die eerste stert na die laaste kop."
+    },
+    {
+     "id": "vectors-scalars-06",
+     "q": "You walk 3 m east and then 4 m north. What is your displacement?",
+     "a": "5 m at 53,1° north of east.",
+     "qAf": "Jy loop 3 m oos en dan 4 m noord. Wat is jou verplasing?",
+     "aAf": "5 m teen 53,1° noord van oos."
+    },
+    {
+     "id": "vectors-scalars-07",
+     "q": "Classify: distance, displacement, speed, velocity, energy, acceleration.",
+     "a": "Scalars: distance, speed, energy. Vectors: displacement, velocity, acceleration.",
+     "qAf": "Klassifiseer: afstand, verplasing, spoed, snelheid, energie, versnelling.",
+     "aAf": "Skalare: afstand, spoed, energie. Vektore: verplasing, snelheid, versnelling."
+    },
+    {
+     "id": "vectors-scalars-08",
+     "q": "What does a negative vector mean?",
+     "a": "It points in the direction opposite to the one chosen as positive.",
+     "qAf": "Wat beteken ’n negatiewe vektor?",
+     "aAf": "Dit wys in die teenoorgestelde rigting as die een wat as positief gekies is."
+    }
+   ]
+  },
+  {
+   "lesson": "motion-1d",
+   "title": {
+    "en": "Motion in one dimension",
+    "af": "Beweging in een dimensie"
+   },
+   "term": 3,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "motion-1d-01",
+     "q": "What is the difference between distance and displacement?",
+     "a": "Distance: the total path length. Displacement: the straight-line change in position, with a direction.",
+     "qAf": "Wat is die verskil tussen afstand en verplasing?",
+     "aAf": "Afstand: die totale padlengte. Verplasing: die reguitlynverandering in posisie, met ’n rigting."
+    },
+    {
+     "id": "motion-1d-02",
+     "q": "Define velocity.",
+     "a": "The rate of change of position: v = Δx ÷ Δt, in m·s⁻¹.",
+     "qAf": "Definieer snelheid.",
+     "aAf": "Die tempo van verandering van posisie: v = Δx ÷ Δt, in m·s⁻¹."
+    },
+    {
+     "id": "motion-1d-03",
+     "q": "Define acceleration.",
+     "a": "The rate of change of velocity: a = Δv ÷ Δt, in m·s⁻².",
+     "qAf": "Definieer versnelling.",
+     "aAf": "Die tempo van verandering van snelheid: a = Δv ÷ Δt, in m·s⁻²."
+    },
+    {
+     "id": "motion-1d-04",
+     "q": "Give the four equations of motion.",
+     "a": "vf = vi + aΔt; Δx = viΔt + ½aΔt²; vf² = vi² + 2aΔx; Δx = ½(vi + vf)Δt",
+     "qAf": "Gee die vier bewegingsvergelykings.",
+     "aAf": "vf = vi + aΔt; Δx = viΔt + ½aΔt²; vf² = vi² + 2aΔx; Δx = ½(vi + vf)Δt"
+    },
+    {
+     "id": "motion-1d-05",
+     "q": "A car starts from rest and accelerates at 3 m·s⁻² for 4 s. What is its speed, and how far does it move?",
+     "a": "v = 3 × 4 = 12 m·s⁻¹; Δx = ½ × 3 × 4² = 24 m",
+     "qAf": "’n Motor begin uit rus en versnel teen 3 m·s⁻² vir 4 s. Wat is sy spoed, en hoe ver beweeg dit?",
+     "aAf": "v = 3 × 4 = 12 m·s⁻¹; Δx = ½ × 3 × 4² = 24 m"
+    },
+    {
+     "id": "motion-1d-06",
+     "q": "What do the gradients of x-t and v-t graphs give?",
+     "a": "x-t: velocity. v-t: acceleration.",
+     "qAf": "Wat gee die gradiënte van x-t- en v-t-grafieke?",
+     "aAf": "x-t: snelheid. v-t: versnelling."
+    },
+    {
+     "id": "motion-1d-07",
+     "q": "What does the area under a v-t graph give?",
+     "a": "Displacement.",
+     "qAf": "Wat gee die oppervlakte onder ’n v-t-grafiek?",
+     "aAf": "Verplasing."
+    },
+    {
+     "id": "motion-1d-08",
+     "q": "What does a horizontal line mean on an x-t graph and on a v-t graph?",
+     "a": "x-t: the object is at rest. v-t: the velocity is constant.",
+     "qAf": "Wat beteken ’n horisontale lyn op ’n x-t-grafiek en op ’n v-t-grafiek?",
+     "aAf": "x-t: die voorwerp is in rus. v-t: die snelheid is konstant."
+    },
+    {
+     "id": "motion-1d-09",
+     "q": "Convert 72 km·h⁻¹ to m·s⁻¹.",
+     "a": "72 ÷ 3,6 = 20 m·s⁻¹",
+     "qAf": "Skakel 72 km·h⁻¹ om na m·s⁻¹.",
+     "aAf": "72 ÷ 3,6 = 20 m·s⁻¹"
+    },
+    {
+     "id": "motion-1d-10",
+     "q": "What is instantaneous velocity?",
+     "a": "The velocity at a particular instant: the gradient of the tangent to an x-t graph at that point.",
+     "qAf": "Wat is oombliklike snelheid?",
+     "aAf": "Die snelheid op ’n bepaalde oomblik: die gradiënt van die raaklyn aan ’n x-t-grafiek by daardie punt."
+    }
+   ]
+  },
+  {
+   "lesson": "energy",
+   "title": {
+    "en": "Energy and conservation",
+    "af": "Energie en behoud"
+   },
+   "term": 4,
+   "papers": [
+    1
+   ],
+   "cards": [
+    {
+     "id": "energy-01",
+     "q": "Define gravitational potential energy, and give the formula.",
+     "a": "The energy an object has because of its position in a gravitational field: Ep = mgh.",
+     "qAf": "Definieer gravitasionele potensiële energie, en gee die formule.",
+     "aAf": "Die energie wat ’n voorwerp het as gevolg van sy posisie in ’n gravitasieveld: Ep = mgh."
+    },
+    {
+     "id": "energy-02",
+     "q": "Define kinetic energy, and give the formula.",
+     "a": "The energy an object has because of its motion: Ek = ½mv².",
+     "qAf": "Definieer kinetiese energie, en gee die formule.",
+     "aAf": "Die energie wat ’n voorwerp het as gevolg van sy beweging: Ek = ½mv²."
+    },
+    {
+     "id": "energy-03",
+     "q": "Define mechanical energy.",
+     "a": "The sum of the gravitational potential energy and the kinetic energy of an object.",
+     "qAf": "Definieer meganiese energie.",
+     "aAf": "Die som van die gravitasionele potensiële energie en die kinetiese energie van ’n voorwerp."
+    },
+    {
+     "id": "energy-04",
+     "q": "State the principle of conservation of mechanical energy.",
+     "a": "In the absence of friction and air resistance, the total mechanical energy of an object stays constant.",
+     "qAf": "Gee die beginsel van behoud van meganiese energie.",
+     "aAf": "In die afwesigheid van wrywing en lugweerstand bly die totale meganiese energie van ’n voorwerp konstant."
+    },
+    {
+     "id": "energy-05",
+     "q": "Calculate the potential energy of a 2 kg book on a shelf 1,5 m high. (g = 9,8 m·s⁻²)",
+     "a": "2 × 9,8 × 1,5 = 29,4 J",
+     "qAf": "Bereken die potensiële energie van ’n 2 kg-boek op ’n rak van 1,5 m hoog. (g = 9,8 m·s⁻²)",
+     "aAf": "2 × 9,8 × 1,5 = 29,4 J"
+    },
+    {
+     "id": "energy-06",
+     "q": "A ball falls 10 m from rest without friction. How fast does it hit the ground?",
+     "a": "v = √(2 × 9,8 × 10) = 14 m·s⁻¹",
+     "qAf": "’n Bal val 10 m uit rus sonder wrywing. Hoe vinnig tref dit die grond?",
+     "aAf": "v = √(2 × 9,8 × 10) = 14 m·s⁻¹"
+    },
+    {
+     "id": "energy-07",
+     "q": "The speed of a car doubles. What happens to its kinetic energy?",
+     "a": "It becomes four times as much, because Ek depends on v².",
+     "qAf": "Die spoed van ’n motor verdubbel. Wat gebeur met sy kinetiese energie?",
+     "aAf": "Dit word vier keer soveel, omdat Ek van v² afhang."
+    },
+    {
+     "id": "energy-08",
+     "q": "Does the mass of a falling object change its final speed when there is no friction?",
+     "a": "No. The mass cancels in mgh = ½mv².",
+     "qAf": "Verander die massa van ’n vallende voorwerp sy eindspoed as daar geen wrywing is nie?",
+     "aAf": "Nee. Die massa kanselleer in mgh = ½mv²."
+    },
+    {
+     "id": "energy-09",
+     "q": "Where on a swing are potential and kinetic energy greatest?",
+     "a": "Ep: at the highest points. Ek: at the lowest point.",
+     "qAf": "Waar op ’n swaai is potensiële en kinetiese energie die grootste?",
+     "aAf": "Ep: by die hoogste punte. Ek: by die laagste punt."
+    }
+   ]
+  }
+ ]
+}

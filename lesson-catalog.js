@@ -90,6 +90,11 @@ window.ML_LESSON_CATALOG = {
           "ref": "cc:8:coding/columns-and-an-automatic-table-of-contents"
         },
         {
+          "value": "Your Curro Assignment Template",
+          "label": "Your Curro Assignment Template",
+          "ref": "cc:8:coding/your-curro-assignment-template"
+        },
+        {
           "value": "Introduction to Spreadsheets",
           "label": "Introduction to Spreadsheets",
           "ref": "cc:8:coding/introduction-to-spreadsheets"

@@ -1,0 +1,403 @@
+{
+ "id": "science-sage-gr8-energy",
+ "decks": [
+  {
+   "lesson": "static-electricity",
+   "title": {
+    "en": "Static electricity",
+    "af": "Statiese elektrisiteit"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "static-electricity-01",
+     "q": "What is static electricity?",
+     "a": "Electric charge that builds up on the surface of an object and stays there.",
+     "qAf": "Wat is statiese elektrisiteit?",
+     "aAf": "Elektriese lading wat op die oppervlak van ’n voorwerp opbou en daar bly."
+    },
+    {
+     "id": "static-electricity-02",
+     "q": "How does an object become charged when you rub it?",
+     "a": "Electrons move from one material to the other.",
+     "qAf": "Hoe word ’n voorwerp gelaai as jy dit vryf?",
+     "aAf": "Elektrone beweeg van die een materiaal na die ander."
+    },
+    {
+     "id": "static-electricity-03",
+     "q": "An object gains electrons. What charge does it have?",
+     "a": "Negative.",
+     "qAf": "’n Voorwerp kry elektrone by. Watter lading het dit?",
+     "aAf": "Negatief."
+    },
+    {
+     "id": "static-electricity-04",
+     "q": "Which particles never move from one object to the other when you rub them?",
+     "a": "Protons. They are held in the nucleus.",
+     "qAf": "Watter deeltjies beweeg nooit van een voorwerp na die ander as jy hulle vryf nie?",
+     "aAf": "Protone. Hulle word in die kern vasgehou."
+    },
+    {
+     "id": "static-electricity-05",
+     "q": "What do like charges and unlike charges do?",
+     "a": "Like charges repel. Unlike charges attract.",
+     "qAf": "Wat doen gelyke ladings en ongelyke ladings?",
+     "aAf": "Gelyke ladings stoot mekaar af. Ongelyke ladings trek mekaar aan."
+    },
+    {
+     "id": "static-electricity-06",
+     "q": "What is an electrostatic discharge?",
+     "a": "When built-up charge suddenly jumps to another object, often with a spark.",
+     "qAf": "Wat is ’n elektrostatiese ontlading?",
+     "aAf": "Wanneer opgeboude lading skielik na ’n ander voorwerp spring, dikwels met ’n vonk."
+    },
+    {
+     "id": "static-electricity-07",
+     "q": "What causes lightning?",
+     "a": "A very large discharge between clouds, or between a cloud and the ground.",
+     "qAf": "Wat veroorsaak weerlig?",
+     "aAf": "’n Baie groot ontlading tussen wolke, of tussen ’n wolk en die grond."
+    },
+    {
+     "id": "static-electricity-08",
+     "q": "Name three things to do or avoid in a thunderstorm.",
+     "a": "Do not shelter under a tree, stay out of water and off open ground, and go inside a building or car.",
+     "qAf": "Noem drie dinge wat jy in ’n donderstorm moet doen of vermy.",
+     "aAf": "Moenie onder ’n boom skuil nie, bly uit water en van oop grond af, en gaan binne ’n gebou of motor in."
+    },
+    {
+     "id": "static-electricity-09",
+     "q": "Why does a charged balloon stick to a wall?",
+     "a": "Its negative charge pushes electrons in the wall away, so the surface near the balloon is positive and attracts it.",
+     "qAf": "Hoekom bly ’n gelaaide ballon teen ’n muur sit?",
+     "aAf": "Sy negatiewe lading stoot elektrone in die muur weg, dus is die oppervlak naby die ballon positief en trek dit aan."
+    }
+   ]
+  },
+  {
+   "lesson": "electricity",
+   "title": {
+    "en": "Electric circuits",
+    "af": "Elektriese stroombane"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "electricity-01",
+     "q": "What is an electric circuit?",
+     "a": "A complete, unbroken path through which electric current can flow.",
+     "qAf": "Wat is ’n elektriese stroombaan?",
+     "aAf": "’n Volledige, ononderbroke pad waardeur elektriese stroom kan vloei."
+    },
+    {
+     "id": "electricity-02",
+     "q": "What is electric current, and in which unit is it measured?",
+     "a": "The flow of charge through a conductor. It is measured in amperes (A).",
+     "qAf": "Wat is elektriese stroom, en in watter eenheid word dit gemeet?",
+     "aAf": "Die vloei van lading deur ’n geleier. Dit word in ampère (A) gemeet."
+    },
+    {
+     "id": "electricity-03",
+     "q": "What does a resistor do?",
+     "a": "It opposes, and so controls, the current. Resistance is measured in ohms (Ω).",
+     "qAf": "Wat doen ’n resistor?",
+     "aAf": "Dit bied weerstand teen die stroom en beheer dit so. Weerstand word in ohm (Ω) gemeet."
+    },
+    {
+     "id": "electricity-04",
+     "q": "How do you connect an ammeter and a voltmeter?",
+     "a": "Ammeter: in series. Voltmeter: in parallel across the component.",
+     "qAf": "Hoe koppel jy ’n ammeter en ’n voltmeter?",
+     "aAf": "Ammeter: in serie. Voltmeter: in parallel oor die komponent."
+    },
+    {
+     "id": "electricity-05",
+     "q": "What is true about the current in a series circuit?",
+     "a": "It is the same everywhere.",
+     "qAf": "Wat is waar oor die stroom in ’n seriestroombaan?",
+     "aAf": "Dit is oral dieselfde."
+    },
+    {
+     "id": "electricity-06",
+     "q": "What happens to the other bulbs when one bulb breaks: in series, and in parallel?",
+     "a": "Series: all go out. Parallel: the others stay on.",
+     "qAf": "Wat gebeur met die ander gloeilampe as een breek: in serie, en in parallel?",
+     "aAf": "Serie: almal gaan dood. Parallel: die ander bly aan."
+    },
+    {
+     "id": "electricity-07",
+     "q": "You add another bulb in series. What happens to the brightness?",
+     "a": "All the bulbs become dimmer, because the total resistance is greater and the current is smaller.",
+     "qAf": "Jy voeg nog ’n gloeilamp in serie by. Wat gebeur met die helderheid?",
+     "aAf": "Al die gloeilampe word dowwer, omdat die totale weerstand groter en die stroom kleiner is."
+    },
+    {
+     "id": "electricity-08",
+     "q": "Why are houses wired in parallel?",
+     "a": "Each appliance gets the full voltage and can be switched on and off on its own.",
+     "qAf": "Hoekom word huise in parallel bedraad?",
+     "aAf": "Elke toestel kry die volle spanning en kan op sy eie aan- en afgeskakel word."
+    },
+    {
+     "id": "electricity-09",
+     "q": "Write Ohm’s law with symbols.",
+     "a": "R = V ÷ I, or V = I × R",
+     "qAf": "Skryf Ohm se wet met simbole.",
+     "aAf": "R = V ÷ I, of V = I × R"
+    },
+    {
+     "id": "electricity-10",
+     "q": "A 6 V battery pushes a current of 2 A through a resistor. What is its resistance?",
+     "a": "6 ÷ 2 = 3 Ω",
+     "qAf": "’n 6 V-battery stuur ’n stroom van 2 A deur ’n resistor. Wat is sy weerstand?",
+     "aAf": "6 ÷ 2 = 3 Ω"
+    }
+   ]
+  },
+  {
+   "lesson": "electricity-grid",
+   "title": {
+    "en": "The national electricity grid",
+    "af": "Die nasionale elektrisiteitsnetwerk"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "electricity-grid-01",
+     "q": "What is the national electricity grid?",
+     "a": "The network of power stations, power lines and substations that carries electricity across the country.",
+     "qAf": "Wat is die nasionale elektrisiteitsnetwerk?",
+     "aAf": "Die netwerk van kragstasies, kraglyne en substasies wat elektrisiteit oor die land heen dra."
+    },
+    {
+     "id": "electricity-grid-02",
+     "q": "From which energy source does South Africa get most of its electricity?",
+     "a": "Coal.",
+     "qAf": "Uit watter energiebron kry Suid-Afrika die meeste van sy elektrisiteit?",
+     "aAf": "Steenkool."
+    },
+    {
+     "id": "electricity-grid-03",
+     "q": "Put in order: turbine, steam, boiler, generator.",
+     "a": "Boiler, steam, turbine, generator.",
+     "qAf": "Plaas in volgorde: turbine, stoom, ketel, generator.",
+     "aAf": "Ketel, stoom, turbine, generator."
+    },
+    {
+     "id": "electricity-grid-04",
+     "q": "What does the generator in a power station do?",
+     "a": "It changes the kinetic energy of the turbine into electrical energy.",
+     "qAf": "Wat doen die generator in ’n kragstasie?",
+     "aAf": "Dit verander die kinetiese energie van die turbine in elektriese energie."
+    },
+    {
+     "id": "electricity-grid-05",
+     "q": "What is the name of South Africa’s nuclear power station?",
+     "a": "Koeberg, near Cape Town.",
+     "qAf": "Wat is die naam van Suid-Afrika se kernkragstasie?",
+     "aAf": "Koeberg, naby Kaapstad."
+    },
+    {
+     "id": "electricity-grid-06",
+     "q": "Why is electricity sent over long distances at a very high voltage?",
+     "a": "The current is then smaller, so less energy is lost as heat in the cables.",
+     "qAf": "Hoekom word elektrisiteit teen ’n baie hoë spanning oor lang afstande gestuur?",
+     "aAf": "Die stroom is dan kleiner, dus gaan minder energie as hitte in die kabels verlore."
+    },
+    {
+     "id": "electricity-grid-07",
+     "q": "What do step-up and step-down transformers do?",
+     "a": "Step-up: raises the voltage. Step-down: lowers the voltage.",
+     "qAf": "Wat doen op-transformators en af-transformators?",
+     "aAf": "Op-transformator: verhoog die spanning. Af-transformator: verlaag die spanning."
+    },
+    {
+     "id": "electricity-grid-08",
+     "q": "At which voltage does a house in South Africa get electricity?",
+     "a": "About 230 V.",
+     "qAf": "Teen watter spanning kry ’n huis in Suid-Afrika elektrisiteit?",
+     "aAf": "Omtrent 230 V."
+    },
+    {
+     "id": "electricity-grid-09",
+     "q": "Name two renewable energy sources for making electricity.",
+     "a": "Sunlight and wind. Moving water is also an example.",
+     "qAf": "Noem twee hernubare energiebronne om elektrisiteit op te wek.",
+     "aAf": "Sonlig en wind. Bewegende water is ook ’n voorbeeld."
+    },
+    {
+     "id": "electricity-grid-10",
+     "q": "A 2 kW heater is on for 3 hours. How much energy does it use?",
+     "a": "2 × 3 = 6 kWh",
+     "qAf": "’n 2 kW-verwarmer is 3 uur lank aan. Hoeveel energie gebruik dit?",
+     "aAf": "2 × 3 = 6 kWh"
+    }
+   ]
+  },
+  {
+   "lesson": "light",
+   "title": {
+    "en": "Visible light",
+    "af": "Sigbare lig"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "light-01",
+     "q": "How does light travel?",
+     "a": "In straight lines, away from its source.",
+     "qAf": "Hoe beweeg lig?",
+     "aAf": "In reguit lyne, weg van sy bron af."
+    },
+    {
+     "id": "light-02",
+     "q": "What is a luminous object? Give an example.",
+     "a": "An object that gives off its own light, such as the Sun or a candle flame.",
+     "qAf": "Wat is ’n liggewende voorwerp? Gee ’n voorbeeld.",
+     "aAf": "’n Voorwerp wat sy eie lig uitstraal, soos die Son of ’n kersvlam."
+    },
+    {
+     "id": "light-03",
+     "q": "List the colours of the visible spectrum in order.",
+     "a": "Red, orange, yellow, green, blue, indigo, violet.",
+     "qAf": "Noem die kleure van die sigbare spektrum in volgorde.",
+     "aAf": "Rooi, oranje, geel, groen, blou, indigo, violet."
+    },
+    {
+     "id": "light-04",
+     "q": "What do opaque, translucent and transparent mean?",
+     "a": "Opaque: no light passes through. Translucent: some light passes through, but the picture is not clear. Transparent: you can see through it clearly.",
+     "qAf": "Wat beteken ondeurskynend, deurskynend en deursigtig?",
+     "aAf": "Ondeurskynend: geen lig gaan deur nie. Deurskynend: ’n bietjie lig gaan deur, maar die beeld is nie duidelik nie. Deursigtig: jy kan duidelik daardeur sien."
+    },
+    {
+     "id": "light-05",
+     "q": "Why does a red shirt look red in white light?",
+     "a": "It reflects red light and absorbs the other colours.",
+     "qAf": "Hoekom lyk ’n rooi hemp rooi in wit lig?",
+     "aAf": "Dit reflekteer rooi lig en absorbeer die ander kleure."
+    },
+    {
+     "id": "light-06",
+     "q": "What happens to light that falls on black and on white objects?",
+     "a": "Black absorbs almost all of it. White reflects almost all of it.",
+     "qAf": "Wat gebeur met lig wat op swart en op wit voorwerpe val?",
+     "aAf": "Swart absorbeer amper alles. Wit reflekteer amper alles."
+    },
+    {
+     "id": "light-07",
+     "q": "State the law of reflection.",
+     "a": "The angle of incidence is equal to the angle of reflection.",
+     "qAf": "Gee die wet van refleksie.",
+     "aAf": "Die invalshoek is gelyk aan die refleksiehoek."
+    },
+    {
+     "id": "light-08",
+     "q": "What is refraction, and why does it happen?",
+     "a": "Light bends when it passes into a different substance, because its speed changes.",
+     "qAf": "Wat is breking, en hoekom gebeur dit?",
+     "aAf": "Lig buig as dit in ’n ander stof inbeweeg, omdat sy spoed verander."
+    },
+    {
+     "id": "light-09",
+     "q": "Light passes from air into glass. Which way does it bend?",
+     "a": "Towards the normal, because it slows down.",
+     "qAf": "Lig beweeg van lug na glas. Watter kant toe buig dit?",
+     "aAf": "Na die normaal toe, omdat dit stadiger beweeg."
+    },
+    {
+     "id": "light-10",
+     "q": "What does a prism do to white light?",
+     "a": "It splits it into the colours of the spectrum. Violet bends most and red bends least.",
+     "qAf": "Wat doen ’n prisma met wit lig?",
+     "aAf": "Dit skei die lig in die kleure van die spektrum. Violet buig die meeste en rooi die minste."
+    }
+   ]
+  },
+  {
+   "lesson": "sound",
+   "title": {
+    "en": "Sound as energy",
+    "af": "Klank as energie"
+   },
+   "term": 3,
+   "papers": [],
+   "cards": [
+    {
+     "id": "sound-01",
+     "q": "How is sound made?",
+     "a": "By vibrating objects.",
+     "qAf": "Hoe word klank gemaak?",
+     "aAf": "Deur voorwerpe wat vibreer."
+    },
+    {
+     "id": "sound-02",
+     "q": "Why can sound not travel through a vacuum?",
+     "a": "Sound needs particles to pass on the vibrations. A vacuum has none.",
+     "qAf": "Hoekom kan klank nie deur ’n vakuum beweeg nie?",
+     "aAf": "Klank het deeltjies nodig om die vibrasies oor te dra. ’n Vakuum het geen deeltjies nie."
+    },
+    {
+     "id": "sound-03",
+     "q": "What kind of wave is a sound wave?",
+     "a": "A longitudinal wave: the particles vibrate in the same direction as the wave travels.",
+     "qAf": "Watter soort golf is ’n klankgolf?",
+     "aAf": "’n Longitudinale golf: die deeltjies vibreer in dieselfde rigting as waarin die golf beweeg."
+    },
+    {
+     "id": "sound-04",
+     "q": "What are a compression and a rarefaction?",
+     "a": "Compression: the particles are close together. Rarefaction: the particles are spread out.",
+     "qAf": "Wat is ’n kompressie en ’n verdunning?",
+     "aAf": "Kompressie: die deeltjies is naby mekaar. Verdunning: die deeltjies is uitgesprei."
+    },
+    {
+     "id": "sound-05",
+     "q": "What is frequency, and what is its unit?",
+     "a": "The number of vibrations per second. It is measured in hertz (Hz).",
+     "qAf": "Wat is frekwensie, en wat is sy eenheid?",
+     "aAf": "Die getal vibrasies per sekonde. Dit word in hertz (Hz) gemeet."
+    },
+    {
+     "id": "sound-06",
+     "q": "What do frequency and amplitude change about a sound?",
+     "a": "Higher frequency: higher pitch. Bigger amplitude: louder sound.",
+     "qAf": "Wat verander frekwensie en amplitude aan ’n klank?",
+     "aAf": "Hoër frekwensie: hoër toonhoogte. Groter amplitude: harder klank."
+    },
+    {
+     "id": "sound-07",
+     "q": "In which state of matter does sound usually travel fastest?",
+     "a": "In solids, because the particles are close together and tightly bound.",
+     "qAf": "In watter toestand van materie beweeg klank gewoonlik die vinnigste?",
+     "aAf": "In vaste stowwe, omdat die deeltjies naby mekaar en styf gebind is."
+    },
+    {
+     "id": "sound-08",
+     "q": "What is the range of human hearing?",
+     "a": "About 20 Hz to 20 000 Hz.",
+     "qAf": "Wat is die gehoorbereik van mense?",
+     "aAf": "Omtrent 20 Hz tot 20 000 Hz."
+    },
+    {
+     "id": "sound-09",
+     "q": "What is ultrasound? Give a use.",
+     "a": "Sound above 20 000 Hz. It is used for scans of unborn babies.",
+     "qAf": "Wat is ultraklank? Gee ’n gebruik.",
+     "aAf": "Klank bo 20 000 Hz. Dit word gebruik vir skanderings van ongebore babas."
+    },
+    {
+     "id": "sound-10",
+     "q": "You hear thunder 3 s after you see lightning. How far away is the storm? (Sound travels at 340 m/s.)",
+     "a": "340 × 3 = 1 020 m, about 1 km",
+     "qAf": "Jy hoor donderweer 3 s nadat jy weerlig sien. Hoe ver is die storm? (Klank beweeg teen 340 m/s.)",
+     "aAf": "340 × 3 = 1 020 m, omtrent 1 km"
+    }
+   ]
+  }
+ ]
+}
