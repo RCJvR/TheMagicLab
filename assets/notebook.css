@@ -277,6 +277,34 @@ html[data-theme="light"] .nb-root {
 .nb-clip-src a { color: var(--nb-text-3) !important; text-decoration: none !important; cursor: pointer; }
 .nb-clip-src a:hover { color: var(--nb-text) !important; text-decoration: underline !important; }
 
+/* ── Drawings and whiteboard pages ───────────────────────── */
+/* The paper is always white, so ink looks the same in dark mode, on paper and for a teacher. */
+.nb-ink-svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.nb-drawing { position: relative; margin: .8em 0; max-width: 100%; }
+.nb-drawing > .nb-ink-svg { max-width: 100% !important; }
+.nb-prose .nb-drawing, .nb-prose > .nb-ink-svg { border: 1px solid var(--nb-line-2); border-radius: 9px; }
+.nb-drawing.ProseMirror-selectednode { outline: 2px solid var(--nb-accent); outline-offset: 2px; }
+.nb-drawing-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-top: 1px solid var(--nb-line); }
+.nb-inkover { position: absolute; inset: 0; z-index: 3; background: var(--nb-bg); }
+.nb-board { overflow: hidden; margin-top: 0; }
+.nb-board .nb-editor { flex: 1 1 0; min-height: 0; }
+.nb-ink { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; outline: none !important; }
+.nb-ink-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 8px 10px; padding: 4px; border: 1px solid var(--nb-line); border-radius: 12px; background: var(--nb-raised); }
+.nb-ink-cols, .nb-ink-sizes { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.nb-ink-col { position: relative; width: 28px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.nb-ink-col::before { content: ""; position: absolute; left: 4px; top: 6px; width: 20px; height: 20px; border-radius: 6px; background: var(--c); box-shadow: 0 0 0 1px var(--nb-line-2); }
+.nb-ink-col[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--nb-raised), 0 0 0 4px var(--nb-text); }
+.nb-ink-sizes i { display: block; border-radius: 50%; background: currentColor; }
+.nb-ink-done { margin-left: auto; }
+.nb-ink-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--nb-side); border-top: 1px solid var(--nb-line); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+.nb-ink-stage[data-tool="move"] { cursor: move; }
+.nb-ink-stage[data-tool="text"] { cursor: text; }
+.nb-ink-stage .nb-ink-svg { position: absolute; left: 0; top: 0; max-width: none; border-radius: 4px; box-shadow: 0 0 0 1px var(--nb-line-2); transform-origin: 0 0; }
+.nb-ink-text { position: absolute; z-index: 2; padding: 4px; border: 1px dashed #6b7380; border-radius: 4px; background: #fff; font: 600 16px/1.25 "Cabinet Grotesk", "Segoe UI", system-ui, sans-serif; resize: none; overflow: hidden; outline: none !important; user-select: text; -webkit-user-select: text; }
+.nb-ink-msg { position: absolute; z-index: 3; left: 50%; top: 10px; transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 8px; background: var(--nb-text); color: var(--nb-bg); font-size: 13.5px; }
+.nb-ink-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; padding: 2px; border: 1px solid var(--nb-line-2); border-radius: 10px; background: var(--nb-raised); }
+.nb-narrow .nb-ink-bar { margin: 6px; }
+
 /* ── Empty states and the Pro card ───────────────────────── */
 .nb-empty, .nb-gate { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 18px; overflow-y: auto; }
 .nb-empty-card { max-width: 340px; text-align: center; }
@@ -403,5 +431,7 @@ html[data-theme="light"] .ml-nb-clip { background: #16181d; color: #fff; }
   #nb-print .nb-clip { break-inside: avoid; background: #fafafa; }
   #nb-print .nb-clip-src a { color: #666 !important; }
   #nb-print table, #nb-print img { break-inside: avoid; }
+  #nb-print .nb-drawing { break-inside: avoid; border: 0; }
+  #nb-print .nb-ink-svg { max-height: 230mm; }
   #nb-print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

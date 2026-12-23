@@ -18,6 +18,7 @@ import {
   Editor, Node, StarterKit, TableKit, Image, Subscript, Superscript, Highlight,
   TextStyle, Color, TaskList, TaskItem, Placeholder, generateHTML
 } from './vendor/tiptap-notebook-3.32.1.bundle.js';
+import { openInk, blankInk, cleanInk, inkSpec, inkSvg, inkText } from './notebook-ink.js';
 
 /* ── Small helpers ─────────────────────────────────────────── */
 const PRO_PLANS = ['pro', 'school'];
@@ -155,7 +156,53 @@ const Clip = Node.create({
   }
 });
 
-function extensions(placeholder) {
+// A drawing: its lines are saved in the page as data and shown as SVG. In the editor
+// it gets Edit and Remove buttons (options.open starts the drawing board).
+const Drawing = Node.create({
+  name: 'drawing',
+  group: 'block',
+  atom: true,
+  draggable: true,
+  addOptions() { return { open: null }; },
+  addAttributes() {
+    return { data: { default: null, parseHTML: e => cleanInk(e.getAttribute('data-ink')), renderHTML: () => ({}) } };
+  },
+  parseHTML() { return [{ tag: 'figure[data-ink]' }]; },
+  renderHTML({ node }) {
+    return ['figure', { 'data-ink': JSON.stringify(cleanInk(node.attrs.data)), class: 'nb-drawing', style: `width:${cleanInk(node.attrs.data).w}px` }, inkSpec(node.attrs.data)];
+  },
+  addNodeView() {
+    const open = this.options.open;
+    return ({ node, getPos, editor }) => {
+      const dom = el('figure', { class: 'nb-drawing', contenteditable: 'false' });
+      let cur = node;
+      const show = () => { dom.style.width = cleanInk(cur.attrs.data).w + 'px'; dom.querySelector('svg.nb-ink-svg')?.remove(); dom.prepend(inkSvg(cur.attrs.data)); };
+      const edit = () => editor.isEditable && open && open(getPos, cur);
+      if (editor.isEditable && open) {
+        const bar = el('div', { class: 'nb-drawing-bar' });
+        const e = el('button', { type: 'button', class: 'nb-btn nb-btn-sm' }, ic('pencil', 'Edit drawing'));
+        const r = el('button', { type: 'button', class: 'nb-icon-btn', title: 'Remove drawing', 'aria-label': 'Remove drawing' }, ic('trash-2'));
+        e.addEventListener('click', edit);
+        r.addEventListener('click', () => { const at = getPos(); editor.chain().focus().deleteRange({ from: at, to: at + cur.nodeSize }).run(); });
+        bar.append(e, r); dom.append(bar); icons(bar);
+        dom.addEventListener('dblclick', edit);
+      }
+      show();
+      return {
+        dom,
+        update(n) { if (n.type !== cur.type) return false; const changed = n.attrs.data !== cur.attrs.data; cur = n; if (changed) show(); return true; },
+        stopEvent: e => !!(e.target.closest && e.target.closest('.nb-drawing-bar')),
+        ignoreMutation: () => true
+      };
+    };
+  }
+});
+// A whiteboard page is a page whose document is one drawing.
+const isBoard = p => !!p && p.kind === 'whiteboard';
+const boardDoc = data => ({ type: 'doc', content: [{ type: 'drawing', attrs: { data } }] });
+const boardData = p => cleanInk((((p.doc || {}).content || []).find(n => n.type === 'drawing') || { attrs: {} }).attrs.data);
+
+function extensions(placeholder, openDrawing) {
   return [
     StarterKit.configure({
       heading: { levels: [1, 2, 3] },
@@ -168,16 +215,16 @@ function extensions(placeholder) {
     TextStyle, Color,
     TaskList, TaskItem.configure({ nested: true }),
     Placeholder.configure({ placeholder: placeholder || '' }),
-    Clip
+    Clip, Drawing.configure({ open: openDrawing || null })
   ];
 }
 const EMPTY_DOC = { type: 'doc', content: [{ type: 'paragraph' }] };
 function docText(doc) {
   const out = [];
-  (function walk(n) { if (!n) return; if (n.text) out.push(n.text); (n.content || []).forEach(walk); if (n.type === 'paragraph' || n.type === 'heading') out.push(' '); })(doc);
+  (function walk(n) { if (!n) return; if (n.text) out.push(n.text); if (n.type === 'drawing' && n.attrs) out.push(inkText(n.attrs.data), ' '); (n.content || []).forEach(walk); if (n.type === 'paragraph' || n.type === 'heading') out.push(' '); })(doc);
   return out.join('').replace(/\s+/g, ' ').trim().slice(0, 200000);
 }
-function docIsEmpty(doc) { return !docText(doc) && !JSON.stringify(doc || {}).includes('"image"'); }
+function docIsEmpty(doc) { return !docText(doc) && !/"type":"(image|drawing)"/.test(JSON.stringify(doc || {})); }
 
 /* ── Mapping between the device and the server ─────────────── */
 function divToRow(d) {
@@ -295,7 +342,7 @@ export function mount(root, opts = {}) {
   const S = {
     owner: null, access: 'loading',     // loading | signedout | nopro | readonly | pro
     dividers: [], pages: [], currentId: null, editor: null,
-    saveTimer: null, syncTimer: null, pollTimer: null, status: '', destroyed: false,
+    saveTimer: null, syncTimer: null, pollTimer: null, status: '', destroyed: false, board: null, inkAt: 0, inkDirty: false,
     collapsed: loadCollapsed(), binOpen: false, narrow: false, sideOpen: true, lesson: opts.lesson || null
   };
 
@@ -479,7 +526,7 @@ export function mount(root, opts = {}) {
   async function refreshFromDevice(changedIds = []) {
     await loadState();
     const cur = pageById(S.currentId);
-    const editing = S.editor && S.editor.isFocused;
+    const editing = (S.editor && S.editor.isFocused) || (S.board && (S.editor || Date.now() - S.inkAt < 5000));
     if (!cur || cur.deletedAt) { S.currentId = lastOpenPage(); renderPage(); }
     else if (S.reopen || (changedIds.includes(S.currentId) && !editing)) { S.reopen = false; renderPage(); }
     renderTree();
@@ -540,7 +587,7 @@ export function mount(root, opts = {}) {
   }
 
   async function switchTo(id, silent) {
-    if (id === S.currentId && S.editor) return;
+    if (id === S.currentId && (S.editor || S.board)) return;
     await writeEditor();
     await discardIfUntouched(S.currentId);
     S.currentId = id;
@@ -599,6 +646,7 @@ export function mount(root, opts = {}) {
         <ul class="nb-gate-list">
           <li>Clip text from lessons, with a link back to where it came from</li>
           <li>Type, highlight, add checklists, tables and links</li>
+          <li>Draw diagrams in your notes, or fill a whiteboard page</li>
           <li>Sort notes into a divider for each subject</li>
           <li>Backed up to your account: open your notes on any device</li>
           <li>Print a page, a subject, or the whole notebook</li>
@@ -655,7 +703,7 @@ export function mount(root, opts = {}) {
         pages.forEach(p => {
           const li = el('li', { 'data-id': p.id, draggable: ro ? null : 'true' });
           const b = el('button', { type: 'button', class: 'nb-page-btn' + (p.auto ? ' nb-auto' : ''), 'aria-current': p.id === S.currentId ? 'page' : null },
-            `<i data-lucide="${p.lessonRef ? 'book-open' : 'file-text'}" aria-hidden="true"></i><span>${esc(p.title || 'Untitled page')}</span>`);
+            `<i data-lucide="${isBoard(p) ? 'presentation' : p.lessonRef ? 'book-open' : 'file-text'}" aria-hidden="true"></i><span>${esc(p.title || 'Untitled page')}</span>`);
           b.addEventListener('click', () => switchTo(p.id));
           li.appendChild(b);
           if (!ro) {
@@ -670,7 +718,12 @@ export function mount(root, opts = {}) {
           const add = el('li', {}, '');
           const ab = el('button', { type: 'button', class: 'nb-text-btn nb-add-page' }, ic('plus', 'New page'));
           ab.addEventListener('click', async () => { const p = await addPage(d.id); await switchTo(p.id); startRename('page', p.id); });
-          add.appendChild(ab); ul.appendChild(add);
+          const wb = el('button', { type: 'button', class: 'nb-text-btn nb-add-page', title: 'A whole page to draw on' }, ic('presentation', 'Whiteboard'));
+          wb.addEventListener('click', async () => {
+            const p = await addPage(d.id, { title: 'Whiteboard', kind: 'whiteboard', doc: boardDoc(S.narrow ? blankInk(800, 1100) : blankInk(1200, 750)) });
+            await switchTo(p.id);
+          });
+          add.append(ab, wb); ul.appendChild(add);
         }
         dropOnDivider(sec, d);
         sec.appendChild(ul);
@@ -840,7 +893,7 @@ export function mount(root, opts = {}) {
   async function swapPage(a, b) { if (!b) return; [a.sort, b.sort] = [b.sort, a.sort]; await savePage(a); await savePage(b); renderTree(); }
   async function duplicatePage(p) {
     if (p.id === S.currentId) await writeEditor();
-    const copy = await addPage(p.dividerId, { title: p.title + ' (copy)', doc: JSON.parse(JSON.stringify(p.doc || EMPTY_DOC)), text: p.text, background: p.background,
+    const copy = await addPage(p.dividerId, { title: p.title + ' (copy)', kind: p.kind || 'page', doc: JSON.parse(JSON.stringify(p.doc || EMPTY_DOC)), text: p.text, background: p.background,
       lessonRef: null, lessonUrl: p.lessonUrl, lessonTitle: p.lessonTitle, sort: p.sort + 0.5 });
     await switchTo(copy.id);
   }
@@ -877,6 +930,8 @@ export function mount(root, opts = {}) {
 
   /* ── The page and its editor ───────────────────────────── */
   function destroyEditor(skipWrite) {
+    if (S.board && !S.editor && !skipWrite && S.inkDirty) writeEditorSync();
+    closeBoard();
     if (!S.editor) return;
     if (!skipWrite && S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; writeEditorSync(); }
     S.editor.destroy(); S.editor = null;
@@ -900,8 +955,9 @@ export function mount(root, opts = {}) {
     const title = $('.nb-title');
     title.value = p.title || '';
     title.readOnly = ro;
-    title.oninput = () => { p.title = title.value.slice(0, 160); queueWrite(); };
-    title.onchange = () => { if (!p.title.trim()) { p.title = 'Untitled page'; title.value = p.title; } queueWrite(0); renderTree(); };
+    // Look the page up each time: a sync replaces the page records while one is open.
+    title.oninput = () => { const q = pageById(p.id) || p; q.title = title.value.slice(0, 160); S.inkDirty = true; queueWrite(); };
+    title.onchange = () => { const q = pageById(p.id) || p; if (!q.title.trim()) { q.title = 'Untitled page'; title.value = q.title; } S.inkDirty = true; queueWrite(0); renderTree(); };
     title.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); S.editor && S.editor.commands.focus('start'); } };
     $('.nb-page-menu').hidden = ro;
     $('.nb-page-menu').onclick = e => pageOptions(e.currentTarget, p);
@@ -916,9 +972,10 @@ export function mount(root, opts = {}) {
     loadShares(p);
 
     destroyEditor();
+    if (isBoard(p)) { renderBoard(p, ro); return; }
     S.editor = new Editor({
       element: $('.nb-editor'),
-      extensions: extensions(ro ? '' : 'Start typing, or select text in a lesson and choose “Add to notes”.'),
+      extensions: extensions(ro ? '' : 'Start typing, or select text in a lesson and choose “Add to notes”.', editDrawing),
       content: p.doc || EMPTY_DOC,
       editable: !ro,
       editorProps: { attributes: { class: 'nb-prose', 'aria-label': 'Page notes', spellcheck: 'true' } },
@@ -929,13 +986,67 @@ export function mount(root, opts = {}) {
     S.editor.view.dom.addEventListener('click', onEditorClick);
     renderToolbar(ro);
   }
+
+  /* ── Drawings and whiteboard pages (assets/notebook-ink.js) ── */
+  function closeBoard() {
+    if (S.board) { S.board.destroy(); S.board = null; }
+    $('.nb-inkover')?.remove();
+  }
+  function renderBoard(p, ro) {
+    $('.nb-toolbar').hidden = true;
+    const paper = $('.nb-paper'), box = $('.nb-editor');
+    S.inkDirty = false;
+    if (ro) { box.innerHTML = ''; box.appendChild(el('div', { class: 'nb-prose' })).appendChild(inkSvg(boardData(p))); return; }
+    paper.classList.add('nb-board');
+    S.board = openInk(box, { data: boardData(p), icon: ic, icons, onChange: () => { S.inkDirty = true; S.inkAt = Date.now(); queueWrite(); } });
+  }
+  // Open the drawing board over the page for one drawing in the notes.
+  function editDrawing(getPos, node) {
+    const ed = S.editor;
+    if (!ed || S.board || !canWrite()) return;
+    const over = el('div', { class: 'nb-inkover' });
+    $('.nb-main').appendChild(over);
+    const put = data => {
+      const at = getPos(), n = at == null ? null : ed.state.doc.nodeAt(at);
+      if (n && n.type.name === 'drawing') ed.view.dispatch(ed.state.tr.setNodeMarkup(at, null, { data }).setMeta('addToHistory', false));
+    };
+    S.board = openInk(over, {
+      data: node.attrs.data, icon: ic, icons,
+      used: JSON.stringify(ed.getJSON()).length - JSON.stringify(node.attrs.data || {}).length,
+      onChange: put,
+      onDone: () => {
+        const empty = !S.board.get().items.length;
+        closeBoard();
+        const at = getPos();
+        // An empty drawing is taken out again; otherwise carry on typing below it.
+        if (empty && at != null) ed.chain().focus().deleteRange({ from: at, to: at + 1 }).run();
+        else ed.commands.focus(at != null ? at + 1 : 'end');
+      }
+    });
+    S.board.focus();
+  }
+  function insertDrawing() {
+    const ed = S.editor, w = Math.round(Math.max(360, Math.min(820, $('.nb-main').clientWidth - 48)));
+    const data = blankInk(w, Math.round(Math.max(360, w * 0.55)));
+    const { $from, to } = ed.state.selection;
+    const inLine = $from.depth > 0 && $from.parent.isTextblock && !$from.parent.content.size;
+    const at = $from.depth ? (inLine ? $from.before() : ed.state.doc.resolve(to).after()) : to;
+    ed.chain().insertContentAt(inLine ? { from: at, to: $from.after() } : at, [{ type: 'drawing', attrs: { data } }, { type: 'paragraph' }]).run();
+    let pos = null;
+    ed.state.doc.descendants((n, p) => { if (n.type.name === 'drawing' && n.attrs.data === data) pos = p; });
+    if (pos == null) return;
+    // Follow the drawing if the page around it changes while the board is open.
+    const getPos = () => pos, node = ed.state.doc.nodeAt(pos);
+    editDrawing(getPos, node);
+  }
+
   function pageOptions(anchor, p) {
     menu(anchor, [
-      { html: `<div class="nb-menu-label">Page background</div><div class="nb-bgs">${BACKGROUNDS.map(([k, l]) => `<button type="button" data-bg="${k}" aria-pressed="${(p.background || 'blank') === k}"><span class="nb-bg-sample nb-bg-${k}"></span>${l}</button>`).join('')}</div>`,
+      ...(isBoard(p) ? [] : [{ html: `<div class="nb-menu-label">Page background</div><div class="nb-bgs">${BACKGROUNDS.map(([k, l]) => `<button type="button" data-bg="${k}" aria-pressed="${(p.background || 'blank') === k}"><span class="nb-bg-sample nb-bg-${k}"></span>${l}</button>`).join('')}</div>`,
         mount: box => box.querySelectorAll('[data-bg]').forEach(b => b.addEventListener('click', async () => {
           closeMenu(); p.background = b.dataset.bg; $('.nb-paper').className = 'nb-paper nb-bg-' + p.background; await promote(p); await savePage(p);
         })) },
-      'sep',
+      'sep']),
       ...[{ label: 'Share with my teacher…', icon: 'send', action: () => shareMenu(anchor, p) },
         { label: 'Duplicate', icon: 'copy', action: () => duplicatePage(p) },
         { label: 'Print this page', icon: 'printer', action: () => printPages([p], null) },
@@ -974,15 +1085,18 @@ export function mount(root, opts = {}) {
   }
   function collectPage() {
     const p = pageById(S.currentId);
-    if (!p || !S.editor) return null;
-    p.doc = S.editor.getJSON();
+    if (!p) return null;
+    if (S.board) S.board.commit();
+    if (isBoard(p)) { if (!S.board || !S.inkDirty) return null; S.inkDirty = false; p.doc = boardDoc(S.board.get()); }
+    else if (S.editor) p.doc = S.editor.getJSON();
+    else return null;
     p.text = docText(p.doc);
     return p;
   }
   async function writeEditor() {
     if (!canWrite()) return;
     const p = collectPage(); if (!p) return;
-    if (p.auto && S.editor.isEmpty && p.title === (p.lessonTitle || p.title)) return;   // still an untouched lesson page
+    if (p.auto && S.editor && S.editor.isEmpty && p.title === (p.lessonTitle || p.title)) return;   // still an untouched lesson page
     await promote(p);
     await savePage(p);
   }
@@ -1008,6 +1122,7 @@ export function mount(root, opts = {}) {
     { id: 'quote', icon: 'text-quote', label: 'Quote', run: c => c.toggleBlockquote(), active: e => e.isActive('blockquote') },
     '|',
     { id: 'link', icon: 'link', label: 'Link (Ctrl+K)', menu: 'link', active: e => e.isActive('link') },
+    { id: 'draw', icon: 'pencil-line', label: 'Draw', act: () => insertDrawing() },
     { id: 'table', icon: 'table', label: 'Table', menu: 'table', active: e => e.isActive('table') },
     { id: 'sub', icon: 'subscript', label: 'Subscript', run: c => c.toggleSubscript(), active: e => e.isActive('subscript') },
     { id: 'sup', icon: 'superscript', label: 'Superscript', run: c => c.toggleSuperscript(), active: e => e.isActive('superscript') },
@@ -1033,6 +1148,7 @@ export function mount(root, opts = {}) {
       b.addEventListener('mousedown', e => e.preventDefault());      // keep the text selection
       b.addEventListener('click', () => {
         if (t.menu) return toolMenu(t.menu, b);
+        if (t.act) return t.act();
         t.run(S.editor.chain().focus()).run();
       });
       tb.appendChild(b);
@@ -1228,7 +1344,9 @@ export function mount(root, opts = {}) {
     if (!canWrite()) { toast('Notebook editing is part of Pro.'); return false; }
     if (clip.lesson && (!S.currentId || !pageById(S.currentId))) await openForLesson(clip.lesson, false);
     if (!S.currentId) { await openForLesson(S.lesson || { title: 'Clippings', divider: 'My notes' }, false); }
+    if (isBoard(pageById(S.currentId))) await openForLesson(clip.lesson || S.lesson || { title: 'Clippings', divider: 'My notes' }, false);   // clips need a page with text
     if (!S.editor) renderPage();
+    if (S.board) closeBoard();
     const html = `<aside data-clip data-title="${esc(clip.title)}" data-url="${esc(clip.url)}" data-section="${esc(clip.section || '')}"><div class="nb-clip-body">${clip.html}</div></aside><p></p>`;
     S.editor.chain().focus('end').insertContent(html).run();
     S.editor.commands.scrollIntoView();

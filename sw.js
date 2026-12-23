@@ -574,6 +574,7 @@ const urlsToCache = [
   // before its first use on this device.
   '/notebook.html',
   '/assets/notebook.js',
+  '/assets/notebook-ink.js',
   '/assets/notebook.css',
   '/assets/notebook-launcher.js',
   '/notebook-view.html',

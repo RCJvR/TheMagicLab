@@ -27,8 +27,12 @@ Design spec. Written 2026-11-20. **Phase 1 built 2026-11-20** (branch `feature/l
 > colours, text colour, lists, checklists, quotes, links, tables, sub/superscript); page
 > backgrounds (blank, lined, grid, dotted); clipping from lessons with a link back to the section;
 > device-first saving with versioned backup and keep-both-copies conflicts; printing a page, a
-> divider or the whole notebook. Drawing, whiteboards, comments, templates and search are still
-> Phases 2–3.
+> divider or the whole notebook. Comments, templates and search are still Phase 3.
+>
+> **Drawing (built 2026-12-23):** drawings inside a page and whiteboard pages, in
+> `assets/notebook-ink.js` (own code, no library). A drawing is a `drawing` node in the page's
+> `doc`; a whiteboard page (`kind='whiteboard'`) is a doc holding one drawing, so saving, printing
+> and the teacher view need nothing extra. Images in notes are still to do.
 
 > **Name.** "Study Spellbook" is a working title that follows the site's naming rule
 > (a function word plus a magical word). Change it freely. Below, "the notebook" means
