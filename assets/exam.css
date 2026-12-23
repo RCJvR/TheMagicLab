@@ -237,3 +237,11 @@ body.xm-sit textarea, body.xm-sit input { user-select: text; -webkit-user-select
   .xm-print .xm-table-wrap { overflow: visible !important; }
 }
 .xm-sum a, .xm-sgrid a:not(.xm-cell) { color: var(--paper); text-underline-offset: 3px; }
+
+/* Safe Exam Browser panel on the monitor */
+.xm-seb { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line-hard); border-radius: 12px; max-width: 760px; }
+.xm-seb h2 { margin: 0 0 6px; font-size: 17px; }
+.xm-seb ol { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 4px; }
+.xm-seb a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.xm-sebrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.xm-sebrow .gg-field { margin: 0; width: 220px; }

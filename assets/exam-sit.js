@@ -9,7 +9,8 @@
  * None of this can stop a learner opening another app in an ordinary browser: that needs Safe
  * Exam Browser or Take a Test (see the sitting's lockdown setting). It deters and records.
  */
-import { sb, $, el, esc, whenAuthReady, friendly, fmtNum, fmtClock, isStaff } from './exam-core.js';
+import { sb, $, el, esc, whenAuthReady, friendly, fmtNum, fmtClock, isStaff, download } from './exam-core.js';
+import { isSEB, proof, configFile, quitAddress } from './exam-seb.js';
 import { renderItem, renderScenario, seededOrder, isAnswered } from './exam-render.js';
 import { SHEETS, sheetTitle, sheetBody } from './exam-sheets.js';
 
@@ -25,14 +26,13 @@ let events = [], saving = false, armed = false, finished = false, lastFocusItem 
 let pollLock = null, tick = null, saver = null, toolPoll = null;
 const LS = id => 'xm-sit:' + id;
 const nowServer = () => Date.now() + (att ? att.offset : 0);
-const fsOK = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const fsOK = () => !isSEB() && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 const inFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 function goFs() {
   const d = document.documentElement;
   try { const p = (d.requestFullscreen || d.webkitRequestFullscreen).call(d); if (p && p.catch) p.catch(() => {}); } catch (e) {}
 }
 function leaveFs() { try { if (inFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
-const isSEB = () => /SEB[\/ ]/i.test(navigator.userAgent);
 
 function keepLocal(synced) {
   try { localStorage.setItem(LS(att.id), JSON.stringify({ answers, t: Date.now(), synced })); } catch (e) {}
@@ -54,7 +54,9 @@ async function start() {
   if (!/^[A-Z2-9]{6}$/.test(code)) { $('coverErr').textContent = 'The code has 6 letters and numbers.'; return; }
   if (fsOK()) goFs();                       // must happen inside the click
   $('btnStart').disabled = true;
-  const { data, error } = await sb().rpc('exam_join', { p_code: code, p_client: navigator.userAgent.slice(0, 280) });
+  const who = { p_code: code, p_client: navigator.userAgent.slice(0, 280) }, seb = await proof();
+  let { data, error } = await sb().rpc('exam_join', seb ? { ...who, p_seb_url: seb.url, p_seb_hash: seb.hash } : who);
+  if (error && seb && error.code === 'PGRST202') ({ data, error } = await sb().rpc('exam_join', who));   // supabase-exam-seb.sql not run yet
   $('btnStart').disabled = false;
   if (error) { leaveFs(); $('coverErr').textContent = friendly(error); return; }
   att = { id: data.attempt_id, deadline: Date.parse(data.deadline), offset: Date.parse(data.server_now) - Date.now(), status: data.status,
@@ -204,7 +206,7 @@ function finish(text) {
   leaveFs();
   done(text);
 }
-function done(text) { $('doneText').textContent = text + ' You may close this window when your teacher says so.'; document.body.classList.remove('xm-sit'); show('vDone'); }
+function done(text) { $('doneText').textContent = text + ' You may close this window when your teacher says so.'; document.body.classList.remove('xm-sit'); $('btnSebClose').hidden = !isSEB(); $('btnSebClose').href = quitAddress(location.origin); show('vDone'); }
 
 /* ── on-screen tools: formula sheets and the calculator, in an overlay ── */
 // The overlay stays inside the exam page, so opening it is not "leaving": no lock, no event.
@@ -322,13 +324,39 @@ async function monitorInit(id) {
   const url = location.origin + '/exam-sit.html?code=' + sit.join_code;
   $('mLink').innerHTML = 'Learner link: <span class="gg-mono">' + esc(url) + '</span>' +
     (sit.lockdown === 'takeatest' ? '<br>Take a Test link (paste into the Take a Test app or a shortcut): <span class="gg-mono">ms-edu-secureassessment:' + esc(url) + '!enforceLockdown</span>' : '') +
-    (sit.lockdown === 'seb' ? '<br>Learners open the paper from Safe Exam Browser with The Magic Lab config file.' : '');
+    '';
+  sebPanel();
   $('mOpen').addEventListener('click', toggleOpen);
   $('mSubmitAll').addEventListener('click', submitAll);
   show('vMonitor');
   refresh();
   monTimer = setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 5000);
 }
+/* Safe Exam Browser: make the settings file for this sitting */
+function sebPanel() {
+  const on = sit.lockdown === 'seb';
+  $('mSeb').hidden = !on;
+  if (!on) return;
+  $('mSebState').className = 'xm-pill ' + (sit.seb_config_key ? 'ok' : 'warn');
+  $('mSebState').textContent = sit.seb_config_key ? 'File made' : 'No file yet: learners cannot start';
+  $('mSebMake').textContent = sit.seb_config_key ? 'Make a new file' : 'Make the file';
+}
+$('mSebMake').addEventListener('click', async () => {
+  const pw = $('mSebPw').value; $('mSebErr').textContent = '';
+  if (pw.length < 6) return $('mSebErr').textContent = 'Choose a quit password of at least 6 characters.';
+  if (sit.seb_config_key && !confirm('The file you made before will stop working for this paper. Make a new one?')) return;
+  const f = await configFile({ origin: location.origin, code: sit.join_code, quitPassword: pw });
+  const { data, error } = await sb().from('exam_sittings').update({ seb_config_key: f.key }).eq('id', sit.id).select('id');
+  if (error || !data.length) return $('mSebErr').textContent = error ? friendly(error) : 'The file could not be saved for this paper.';
+  sit.seb_config_key = f.key; sebPanel();
+  download([sit.class_name, sit.title].filter(Boolean).join(' - ').replace(/[^\w \-]+/g, '').trim() + ' ' + sit.join_code + '.seb', f.xml, 'application/seb');
+});
+$('mSebOff').addEventListener('click', async () => {
+  if (!confirm('Let learners write this paper in an ordinary browser? They will write in fullscreen, and leaving the page is recorded, but other apps are not blocked.')) return;
+  const { error } = await sb().from('exam_sittings').update({ lockdown: 'monitored' }).eq('id', sit.id);
+  if (error) return $('mSebErr').textContent = friendly(error);
+  location.reload();
+});
 async function toggleOpen() {
   const { error } = await sb().from('exam_sittings').update({ is_open: !sit.is_open }).eq('id', sit.id);
   if (error) return $('mErr').textContent = friendly(error);
@@ -460,5 +488,6 @@ async function resultsInit() {
   if (!A.isLoggedIn()) return;
   if (params.get('monitor')) return monitorInit(params.get('monitor'));
   if (params.has('results')) return resultsInit();
+  if (params.has('closed')) return done('Your paper has been handed in.');   // the address that closes Safe Exam Browser
   learnerInit();
 })();

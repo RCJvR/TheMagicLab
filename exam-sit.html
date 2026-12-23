@@ -58,6 +58,7 @@
 <section class="xm-cover" id="vDone" hidden>
   <h1>Handed in</h1>
   <p id="doneText">Your paper has been handed in. You may close this window when your teacher says so.</p>
+  <a class="gg-btn gg-btn--primary" id="btnSebClose" href="#" hidden>Close Safe Exam Browser</a>
 </section>
 
 <!-- Learner: locked -->
@@ -91,6 +92,21 @@
     <div class="xm-counts" id="mCounts"></div>
   </div>
   <p class="gg-hint" id="mLink"></p>
+  <section class="xm-seb" id="mSeb" hidden aria-labelledby="mSebH">
+    <h2 id="mSebH">Safe Exam Browser <span class="xm-pill" id="mSebState"></span></h2>
+    <ol class="gg-hint">
+      <li>Each computer or iPad needs Safe Exam Browser, free from <a href="https://safeexambrowser.org/download_en.html" target="_blank" rel="noopener">safeexambrowser.org</a> (Windows, Mac, iPad).</li>
+      <li>Make the file for this class and send it to the learners. Keep the quit password to yourself: it closes Safe Exam Browser in the middle of the paper.</li>
+      <li>Learners open the file, sign in, and start. When they hand in, a button closes Safe Exam Browser without the password.</li>
+    </ol>
+    <div class="xm-sebrow">
+      <div class="gg-field"><label for="mSebPw">Quit password</label><input class="gg-in" id="mSebPw" type="text" autocomplete="off" spellcheck="false" maxlength="40"></div>
+      <button class="gg-btn gg-btn--primary" type="button" id="mSebMake">Make the file</button>
+      <button class="gg-btn" type="button" id="mSebOff">Write without Safe Exam Browser</button>
+    </div>
+    <p class="gg-hint">Try the file on one computer before the day of the paper.</p>
+    <p class="gg-err" id="mSebErr" role="alert"></p>
+  </section>
   <p class="gg-err" id="mErr" role="alert"></p>
   <div class="xm-grid" id="mGrid"></div>
   <div class="gg-top" style="margin-top:20px">
