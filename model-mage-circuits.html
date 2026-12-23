@@ -323,6 +323,7 @@
     #btn-code-stop{background:#d93f4c;border-color:#d93f4c;color:#fff;}
     #btn-code-stop[hidden]{display:none;}
     .run-btn svg{width:14px;height:14px;fill:currentColor;}
+    .run-btn *{pointer-events:none;}
     /* a pale workspace in every theme, like a sheet of paper on the desk */
     .canvas-wrap{flex:1;position:relative;overflow:auto;background:#f1f2f4;scrollbar-width:none;}
     .canvas-wrap::-webkit-scrollbar{display:none;}
@@ -407,7 +408,7 @@
     <button class="mini-btn" id="btn-clear"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg> <span class="lbl">Clear</span></button>
     <span class="hdr-sep" aria-hidden="true"></span>
     <button class="mini-btn" id="btn-toggle-panel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg> Code</button>
-    <div class="run-group" role="group" aria-label="Simulation"><button class="run-btn go" id="btn-run"><i data-lucide="play"></i> Run</button></div>
+    <div class="run-group" role="group" aria-label="Simulation"><button class="run-btn go" id="btn-run"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg> Run</button></div>
     <button class="nav-link" data-ml-auth onclick="window.MagicLabModal?.open()" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Sign In</button>
   </div>
 </header>
@@ -2875,12 +2876,16 @@ function switchPartsOff(){
   playBuzzers(); scheduleRender();
 }
 
+/* The Run/Stop icons are drawn here, not by lucide: lucide's timer below
+   used to rebuild this icon every half second, and on iPhones a tap whose
+   target is swapped out mid-tap never becomes a click, so Stop did nothing. */
+const RUN_ICON = { play:'<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>', stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>' };
 document.getElementById('btn-run').addEventListener('click', ()=>{
   running = !running;
   const btn = document.getElementById('btn-run');
   if (running){
     window.MagicLabProgress?.track(window.ML_TOOLS?.MODEL_MAGE || 'model-mage', 'code_run', { topic: 'Circuit Simulator', metadata: { workshop: 'circuits' } });
-    btn.innerHTML = '<i data-lucide="square"></i> Stop';
+    btn.innerHTML = RUN_ICON.stop + ' Stop';
     btn.classList.remove('go'); btn.classList.add('stop');
     // start from a fresh state: new LEDs fitted, capacitors empty
     diodeV.clear();
@@ -2895,7 +2900,7 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
     // button students have to already know exists.
     if (components.some(c=>c.type==='mcu')) runUserCode();
   } else {
-    btn.innerHTML = '<i data-lucide="play"></i> Run';
+    btn.innerHTML = RUN_ICON.play + ' Run';
     btn.classList.remove('stop'); btn.classList.add('go');
     clearInterval(simTimer);
     document.getElementById('simClock').hidden = true;
@@ -3965,7 +3970,8 @@ document.getElementById('canvasWrap').scrollTo((VIEW_PAD-20)*zoomLevel, (VIEW_PA
 }
 document.addEventListener('DOMContentLoaded', ()=>{ if (window.lucide) lucide.createIcons(); });
 if (window.lucide) lucide.createIcons();
-setInterval(()=>{ if (window.lucide) lucide.createIcons(); }, 500);
+// only when there is an icon still to draw: re-running it replaces drawn icons too
+setInterval(()=>{ if (window.lucide && document.querySelector('i[data-lucide]')) lucide.createIcons(); }, 500);
 </script>
 <script src="/assets/ml-bar.js" defer></script>
 </body>
