@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/assets/theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>WRO results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/magic-lab.css">
+<link rel="stylesheet" href="assets/desk.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap wide">
+    <div class="brand"><h1>Results</h1><span>WRO scoring</span></div>
+    <div class="bar-right nav-right"><span class="sync" id="sync" role="status" hidden></span><a class="pill" href="index.html">Judges' Desk</a></div>
+  </div>
+</header>
+
+<main class="wrap wide">
+  <section id="viewList" hidden>
+    <h2>Competition results</h2>
+    <p class="lede" id="listLede">Loading…</p>
+    <ul class="list" id="eventList"></ul>
+  </section>
+  <section id="viewEvent" hidden>
+    <div class="res-head">
+      <div><h2 id="evName"></h2><p class="lede" id="evMeta"></p></div>
+      <div class="actions no-print"><button class="ghost" type="button" id="csvBtn">Download spreadsheet</button><button class="ghost" type="button" id="printBtn">Print</button></div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Age group"></div>
+    <div class="table-box"><table class="res"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <p class="note">Teams are ranked on their best round: most points, then the fastest time. If that's level, the next-best round decides. Teams still level share a place.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../wro-mat-planner/assets/scoring-senior.js"></script>
+<script src="assets/sheets.js"></script>
+<script src="assets/core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var W = window.WROJ, esc = W.esc, $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search), id = q.get('e'), desk = q.has('desk'), practice = q.has('practice'), data = null, cat = location.hash.slice(1);
+
+  function day(d) { return d ? new Date(d + 'T12:00').toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; }
+  function sync(cls, text) { $('sync').hidden = false; $('sync').className = 'sync ' + cls; if ($('sync').textContent !== text) $('sync').textContent = text; }
+
+  function rows() { return W.rank(data.teams.filter(function (t) { return t.category === cat; }), data.runs); }
+  function render() {
+    var ev = data.event, used = W.CATEGORIES.filter(function (c) { return data.teams.some(function (t) { return t.category === c.id; }); });
+    document.title = ev.name + ' results';
+    $('viewEvent').hidden = false; $('evName').textContent = ev.name;
+    $('evMeta').textContent = [day(ev.date), practice ? 'Practice scores on this device' : ev.closed ? 'Final results' : 'Provisional results, still being scored',
+      !practice && !desk && !ev.published ? 'Not public yet' : ''].filter(Boolean).join(' · ');
+    if (!used.some(function (c) { return c.id === cat; })) cat = used.length ? used[0].id : '';
+    $('tabs').innerHTML = used.map(function (c) { return '<button class="chip" type="button" data-c="' + c.id + '" aria-pressed="' + (c.id === cat) + '">' + esc(W.info(ev.season, c.id).name) + '</button>'; }).join('');
+    var rs = []; for (var r = 1; r <= ev.rounds; r++) rs.push(r);
+    $('thead').innerHTML = '<tr><th scope="col">Place</th><th scope="col">No.</th><th scope="col">Team</th>' + rs.map(function (r) { return '<th scope="col" class="num">Round ' + r + '</th>'; }).join('') + '</tr>';
+    $('tbody').innerHTML = rows().map(function (row) {
+      return '<tr class="' + (row.place ? '' : 'none') + '"><td class="place">' + (row.place || '–') + '</td><td class="mono">' + row.team.no + '</td><td class="t">' + esc(row.team.name) + '</td>' + rs.map(function (r) {
+        var x = row.runs.filter(function (y) { return y.round === r; })[0];
+        if (!x) return '<td class="num">–</td>';
+        return '<td class="num' + (x === row.order[0] && x.outcome === 'scored' ? ' best' : '') + '"><b>' + x.points + '</b><small>' + (x.outcome === 'scored' ? W.fmtTime(x.time_ms) : x.outcome === 'absent' ? 'Didn’t run' : 'Disqualified') + '</small></td>';
+      }).join('') + '</tr>';
+    }).join('') || '<tr class="none"><td colspan="' + (3 + rs.length) + '">No teams yet.</td></tr>';
+  }
+  $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cat = b.dataset.c; history.replaceState(null, '', '#' + cat); render(); } });
+  $('printBtn').addEventListener('click', function () { window.print(); });
+  $('csvBtn').addEventListener('click', function () {
+    var ev = data.event, head = ['Place', 'Number', 'Team'], keep = cat;
+    for (var r = 1; r <= ev.rounds; r++) head.push('Round ' + r + ' points', 'Round ' + r + ' time (s)', 'Round ' + r + ' status');
+    var lines = [['Age group'].concat(head)];
+    W.CATEGORIES.forEach(function (c) {
+      cat = c.id;
+      rows().forEach(function (row) {
+        var l = [W.info(ev.season, c.id).name, row.place || '', row.team.no, row.team.name];
+        for (var r = 1; r <= ev.rounds; r++) {
+          var x = row.runs.filter(function (y) { return y.round === r; })[0];
+          l.push(x ? x.points : '', x ? (x.time_ms / 1000).toFixed(2) : '', x ? x.outcome : '');
+        }
+        lines.push(l);
+      });
+    });
+    cat = keep;
+    // A leading = + - @ would run as a formula in a spreadsheet.
+    var csv = lines.map(function (l) { return l.map(function (v) { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = ev.name.replace(/[^\w\- ]+/g, '').trim() + ' results.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  function local() {
+    var s = null; try { s = JSON.parse(localStorage.getItem(W.STORE)); } catch (e) { /* none */ }
+    var d = s && s[desk ? 'event' : 'practice'];
+    if (!d) { $('viewEvent').hidden = true; $('viewList').hidden = false; $('listLede').textContent = 'There are no scores on this device.'; return; }
+    data = { event: d.event, teams: d.teams, runs: Object.keys(d.runs).map(function (k) { return d.runs[k]; }) };
+    render();
+  }
+  function load() {
+    W.rpc('wro_results', { p_id: id }).then(function (res) {
+      // Not public: the organiser, if signed in on this device, can still preview it.
+      return res || !W.token() ? res : W.rpc('wro_results', { p_id: id }, W.token()).catch(function () { return null; });
+    }).then(function (res) {
+      if (!res) { $('viewEvent').hidden = true; $('viewList').hidden = false; $('listLede').textContent = 'These results aren’t public. The organiser can publish them when they’re ready.'; $('sync').hidden = true; return; }
+      $('viewList').hidden = true; data = res; render();
+      sync('ok', res.event.closed ? 'Final' : 'Live · updated ' + new Date().toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' }));
+    }, function (e) {
+      if (data) sync('wait', 'No connection'); else { $('viewList').hidden = false; $('listLede').textContent = W.message(e); }
+    });
+  }
+  function list() {
+    $('viewList').hidden = false;
+    W.rpc('wro_public_events').then(function (evs) {
+      $('listLede').textContent = evs.length ? 'Choose a competition.' : 'No results have been published yet.';
+      $('eventList').innerHTML = evs.map(function (e) {
+        return '<li><a class="cat" style="text-decoration:none" href="?e=' + e.id + '"><div><span class="cat-theme">' + esc(e.name) + '</span><div class="cat-meta">' + esc([day(e.date), e.closed ? 'Final' : 'Provisional'].filter(Boolean).join(' · ')) + '</div></div>' + W.CHEV + '</a></li>';
+      }).join('');
+    }, function (e) { $('listLede').textContent = W.message(e); });
+  }
+  if (practice || desk) { local(); window.addEventListener('storage', local); }
+  else if (/^[0-9a-f-]{36}$/i.test(id || '')) { load(); setInterval(function () { if (!document.hidden) load(); }, 15000); }
+  else list();
+})();
+</script>
+</body>
+</html>

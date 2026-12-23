@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/assets/theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>WRO event setup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/magic-lab.css">
+<link rel="stylesheet" href="../auth-modal.css">
+<link rel="stylesheet" href="assets/desk.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><h1>Event setup</h1><span>WRO scoring</span></div>
+    <div class="bar-right nav-right"><a class="pill" href="index.html">Judges' Desk</a><button class="pill ml-auth-btn" type="button" data-ml-auth onclick="window.MagicLabModal?.open()">Sign in</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="viewGate"><h2>Run a competition</h2><p class="lede" id="gateText">Checking your account…</p>
+    <div class="sheet-more" style="border:0"><button class="go" type="button" id="gateBtn" hidden>Sign in</button></div></section>
+
+  <section id="viewEvents" hidden>
+    <div class="teams-head"><h2>Your competitions</h2><button class="go" type="button" id="newBtn">New competition</button></div>
+    <p class="err" id="loadErr" role="alert"></p>
+    <ul class="list" id="eventList"></ul>
+    <p class="empty" id="noEvents" hidden>No competitions yet. Make one, add the teams, then give your judges the code.</p>
+  </section>
+
+  <section id="viewEvent" hidden>
+    <div class="crumbs"><button type="button" id="backBtn">Your competitions</button><span aria-hidden="true">/</span><span id="crumb"></span></div>
+    <div class="teams-head"><div><h2 id="evName"></h2><p class="lede" id="evMeta"></p></div>
+      <div class="actions"><button class="ghost" type="button" id="editEvBtn">Change details</button><a class="ghost" id="resLink">Results page</a></div></div>
+    <div class="stack">
+      <div class="panel row"><div><p class="sub2">Judge code</p><p class="code" id="code"></p><p class="sub2" id="codeHint"></p></div>
+        <div class="actions"><button class="ghost" type="button" id="copyBtn">Copy link and code</button><button class="ghost" type="button" id="codeBtn">New code</button></div></div>
+      <div class="panel row"><div><h3 id="pubTitle"></h3><p class="sub2" id="pubText"></p></div><button class="ghost" type="button" id="pubBtn"></button></div>
+      <div class="panel row"><div><h3 id="closeTitle"></h3><p class="sub2" id="closeText"></p></div><button class="ghost" type="button" id="closeBtn"></button></div>
+    </div>
+    <h2 class="h2b">Teams</h2>
+    <div class="cats" id="cats"></div>
+    <h2 class="h2b">Score changes</h2>
+    <p class="lede">Every save is kept, so you can settle a dispute.</p>
+    <div class="sheet-more" style="border:0;margin-top:0"><button class="ghost" type="button" id="logBtn">Show every save</button><button class="ghost" type="button" id="delBtn">Delete this competition</button></div>
+    <div class="table-box" id="logBox" hidden><table class="res"><thead><tr><th>Saved</th><th>Team</th><th>Round</th><th>Judge</th><th class="num">Score</th></tr></thead><tbody id="logBody"></tbody></table></div>
+  </section>
+</main>
+
+<dialog id="evDialog" aria-labelledby="evTitle"><form class="sheet" id="evForm">
+  <h3 id="evTitle"></h3>
+  <label class="field"><span>Name</span><input id="fName" maxlength="120" required placeholder="e.g. Western Cape Regional 2027"></label>
+  <label class="field"><span>Date</span><input id="fDate" type="date"></label>
+  <label class="field" id="seasonField"><span>Season (decides the score sheets)</span><select id="fSeason"></select></label>
+  <label class="field"><span>Rounds per team</span><input id="fRounds" type="number" min="1" max="6" value="2" required></label>
+  <p class="err" id="evErr" role="alert"></p>
+  <div class="actions"><button class="ghost" type="button" data-close>Cancel</button><button class="go" id="evSave">Save</button></div>
+</form></dialog>
+
+<dialog id="teamDialog" aria-labelledby="teamTitle"><div class="sheet">
+  <div><h3 id="teamTitle"></h3><p class="sub">One team per line. Start a line with a number to choose the team number. Use team names only, not learners' names, because results can be public.</p></div>
+  <textarea id="teamText" spellcheck="false" aria-label="Teams, one per line" placeholder="1 Gear Grinders&#10;2 Robo Rhinos"></textarea>
+  <p class="err" id="teamErr" role="alert"></p>
+  <div class="actions"><button class="ghost" type="button" data-close>Cancel</button><button class="go" type="button" id="teamSave">Save teams</button></div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../wro-mat-planner/assets/scoring-senior.js"></script>
+<script src="assets/sheets.js"></script>
+<script src="assets/core.js"></script>
+<script src="../auth.js"></script>
+<script src="../auth-modal.js"></script>
+<script>
+(function () {
+  'use strict';
+  var W = window.WROJ, esc = W.esc, $ = function (id) { return document.getElementById(id); };
+  var events = [], cur = null, uid = null;
+
+  function rpc(name, args) {
+    return window.MagicLabAuth._supabase().rpc(name, args).then(function (r) {
+      if (r.error) throw (/fetch|network/i.test(r.error.message || '') ? { offline: true } : { code: r.error.message });
+      return r.data;
+    });
+  }
+  function fail(e) { W.toast(W.message(e)); }
+  function day(d) { return d ? new Date(d + 'T12:00').toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' }) : 'No date yet'; }
+  function code(c) { return c.slice(0, 4) + '-' + c.slice(4); }
+
+  // ---- who's here ----
+  function gate() {
+    var p = window.MagicLabAuth && window.MagicLabAuth.getProfile(), ok = p && (p.role === 'teacher' || p.role === 'admin');
+    $('viewGate').hidden = !!ok;
+    if (!ok) {
+      uid = null; $('viewEvents').hidden = $('viewEvent').hidden = true; $('gateBtn').hidden = !!p;
+      $('gateText').textContent = p ? 'Only teacher accounts can run competitions. Judges don’t need an account: they use the judge code.' : 'Sign in with your teacher account to set up an event and get a judge code.';
+    } else if (uid !== p.id) { uid = p.id; load(); }
+  }
+  $('gateBtn').addEventListener('click', function () { window.MagicLabModal.open(); });
+  document.addEventListener('magiclab:auth:change', gate);
+  (function wait(n) {
+    if (window.MagicLabAuth) return gate();
+    if (n > 60) { $('gateText').textContent = 'No connection to the server. Check the internet and reload.'; return; }
+    setTimeout(function () { wait(n + 1); }, 250);
+  })(0);
+
+  // ---- data ----
+  function load() {
+    return rpc('wro_my_events').then(function (list) {
+      events = list; $('loadErr').textContent = '';
+      if (cur) cur = events.filter(function (e) { return e.id === cur.id; })[0] || null;
+      render();
+    }, function (e) { $('viewEvents').hidden = false; $('loadErr').textContent = W.message(e); });
+  }
+  function update(p, done) { return rpc('wro_update_event', { p_id: cur.id, p: p }).then(load).then(function () { if (done) W.toast(done); }).catch(fail); }
+
+  function render() {
+    $('viewEvents').hidden = !!cur; $('viewEvent').hidden = !cur;
+    if (!cur) {
+      $('noEvents').hidden = events.length > 0;
+      $('eventList').innerHTML = events.map(function (e) {
+        return '<li><button type="button" class="cat" data-id="' + e.id + '"><div><span class="cat-theme">' + esc(e.name) + '</span><div class="cat-meta">' +
+          esc([day(e.date), e.teams.length + (e.teams.length === 1 ? ' team' : ' teams'), e.closed ? 'Closed' : 'Open for scoring', e.published ? 'Results public' : 'Results private'].join(' · ')) + '</div></div>' + W.CHEV + '</button></li>';
+      }).join('');
+      return;
+    }
+    $('crumb').textContent = $('evName').textContent = cur.name;
+    $('evMeta').textContent = [day(cur.date), 'Season ' + cur.season, cur.rounds + (cur.rounds === 1 ? ' round' : ' rounds'), cur.runs + ' scored so far'].join(' · ');
+    $('resLink').href = 'results.html?e=' + cur.id;
+    $('code').textContent = code(cur.judge_code);
+    $('codeHint').textContent = 'Anyone with this code can save scores. Give it to judges only.';
+    $('pubTitle').textContent = cur.published ? 'Results are public' : 'Results are private';
+    $('pubText').textContent = cur.published ? 'Anyone with the link sees team names, points and times.' : 'Only you and the judges can see the ranking.';
+    $('pubBtn').textContent = cur.published ? 'Make private' : 'Make public';
+    $('closeTitle').textContent = cur.closed ? 'Scoring is closed' : 'Scoring is open';
+    $('closeText').textContent = cur.closed ? 'Results show as final. Judges can’t change anything.' : 'Close it once every score is in. Results then show as final.';
+    $('closeBtn').textContent = cur.closed ? 'Open scoring again' : 'Close scoring';
+    $('cats').innerHTML = W.CATEGORIES.map(function (c) {
+      var i = W.info(cur.season, c.id), t = teams(c.id);
+      return '<button type="button" class="cat" data-cat="' + c.id + '" style="--cat:' + c.hue + '"><div><div class="cat-name"><i></i>' + esc(i.name) + '</div><span class="cat-theme">' + t.length + (t.length === 1 ? ' team' : ' teams') + '</span>' +
+        '<div class="cat-meta">' + (i.sheet ? esc(t.map(function (x) { return x.name; }).slice(0, 6).join(', ') + (t.length > 6 ? '…' : '')) : 'Score sheet not added yet, so this age group can’t be scored') + '</div></div>' + W.CHEV + '</button>';
+    }).join('');
+  }
+  function teams(cat) { return cur.teams.filter(function (t) { return t.category === cat; }); }
+
+  $('eventList').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = events.filter(function (x) { return x.id === b.dataset.id; })[0]; $('logBox').hidden = true; render(); window.scrollTo(0, 0); });
+  $('backBtn').addEventListener('click', function () { cur = null; render(); load(); });
+  setInterval(function () { if (cur && !document.hidden && !document.querySelector('dialog[open]')) load(); }, 20000);
+
+  // ---- details ----
+  var editing = false;
+  $('fSeason').innerHTML = Object.keys(window.WRO_SHEETS).sort().reverse().map(function (s) { return '<option>' + s + '</option>'; }).join('');
+  function openDetails(edit) {
+    editing = edit; $('evTitle').textContent = edit ? 'Change details' : 'New competition'; $('evErr').textContent = '';
+    $('fName').value = edit ? cur.name : ''; $('fDate').value = edit && cur.date || ''; $('fRounds').value = edit ? cur.rounds : 2;
+    $('seasonField').hidden = edit; $('evDialog').showModal();
+  }
+  $('newBtn').addEventListener('click', function () { openDetails(false); });
+  $('editEvBtn').addEventListener('click', function () { openDetails(true); });
+  $('evForm').addEventListener('submit', function (e) {
+    e.preventDefault(); $('evSave').disabled = true;
+    var name = $('fName').value.trim(), date = $('fDate').value, rounds = +$('fRounds').value;
+    (editing ? rpc('wro_update_event', { p_id: cur.id, p: { name: name, date: date, rounds: rounds } })
+      : rpc('wro_create_event', { p_name: name, p_date: date || null, p_season: $('fSeason').value, p_rounds: rounds }).then(function (id) { cur = { id: id }; }))
+      .then(function () { $('evDialog').close(); return load(); })
+      .catch(function (err) { $('evErr').textContent = W.message(err); })
+      .then(function () { $('evSave').disabled = false; });
+  });
+
+  // ---- teams ----
+  var cat = null;
+  $('cats').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; cat = b.dataset.cat;
+    $('teamTitle').textContent = W.info(cur.season, cat).name + ' teams'; $('teamErr').textContent = '';
+    $('teamText').value = teams(cat).map(function (t) { return t.no + ' ' + t.name; }).join('\n'); $('teamDialog').showModal();
+  });
+  $('teamSave').addEventListener('click', function () {
+    var p = W.parseTeams($('teamText').value, cat, teams(cat));
+    if (p.duplicate != null) { $('teamErr').textContent = 'Team number ' + p.duplicate + ' can’t be used.' + (p.duplicate ? ' It’s on two lines.' : ''); return; }
+    $('teamSave').disabled = true;
+    rpc('wro_save_teams', { p_id: cur.id, p_category: cat, p_teams: p.teams.map(function (t) { return { id: t.id, no: t.no, name: t.name }; }) })
+      .then(function () { $('teamDialog').close(); W.toast(p.teams.length + ' teams saved.'); return load(); })
+      .catch(function (err) { $('teamErr').textContent = W.message(err); })
+      .then(function () { $('teamSave').disabled = false; });
+  });
+
+  // ---- switches ----
+  $('copyBtn').addEventListener('click', function () {
+    navigator.clipboard.writeText('Judges’ Desk: ' + new URL('index.html', location.href).href.split('#')[0] + '\nJudge code: ' + code(cur.judge_code))
+      .then(function () { W.toast('Copied. Paste it into a message to your judges.'); }, function () { W.toast('Couldn’t copy. Write the code down instead.'); });
+  });
+  $('codeBtn').addEventListener('click', function () { if (confirm('Make a new code? The old one stops working, and judges must leave the event and join again. Check first that every tablet says “All scores sent”.')) update({ new_code: true }, 'New code ready.'); });
+  $('pubBtn').addEventListener('click', function () { update({ published: !cur.published }, cur.published ? 'Results are private.' : 'Results are public.'); });
+  $('closeBtn').addEventListener('click', function () {
+    if (!cur.closed && !confirm('Close scoring? Check first that every tablet says “All scores sent”.')) return;
+    update({ closed: !cur.closed }, cur.closed ? 'Scoring is open.' : 'Scoring is closed.');
+  });
+  $('delBtn').addEventListener('click', function () {
+    var t = prompt('This deletes the competition, its teams and every score for good. Type its name to confirm:');
+    if (t === null) return;
+    if (t.trim() !== cur.name) { W.toast('The name didn’t match, so nothing was deleted.'); return; }
+    rpc('wro_delete_event', { p_id: cur.id }).then(function () { cur = null; return load(); }).then(function () { W.toast('Competition deleted.'); }).catch(fail);
+  });
+  $('logBtn').addEventListener('click', function () {
+    rpc('wro_run_history', { p_id: cur.id }).then(function (log) {
+      var by = {}; cur.teams.forEach(function (t) { by[t.id] = t; });
+      $('logBody').innerHTML = log.map(function (l) {
+        var r = l.run, t = by[l.team_id] || { no: '', name: '' };
+        return '<tr><td>' + new Date(l.saved_at).toLocaleString('en-ZA', { dateStyle: 'short', timeStyle: 'short' }) + '</td><td>' + t.no + ' ' + esc(t.name) + '</td><td>' + l.round + (r.version > 1 ? ' (change ' + (r.version - 1) + ')' : '') + '</td><td>' + esc(r.judge) + '</td><td class="num">' +
+          ({ scored: r.points + ' · ' + W.fmtTime(r.time_ms), absent: 'Didn’t run', disqualified: 'Disqualified', void: 'Deleted' }[r.outcome]) + '</td></tr>';
+      }).join('') || '<tr class="none"><td colspan="5">Nothing saved yet.</td></tr>';
+      $('logBox').hidden = false;
+    }).catch(fail);
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-close]') || e.target.tagName === 'DIALOG') e.target.closest('dialog').close(); });
+})();
+</script>
+</body>
+</html>
