@@ -173,7 +173,8 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -276,19 +277,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Jelektroforese-simulator — 'n vaderskapsaak</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">'n Moeder, haar kind, en 'n beweerde vader word by een veranderlike gebied DNS-geprofileer. Laat die jel loop en besluit: kan hierdie man die biologiese vader wees?</p>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Laat ’n gel van DNS-profiele loop en besluit dan ’n vaderskapsaak of pas ’n misdaadtoneelmonster by ’n verdagte. Druk Nuwe saak vir nog een.</p>
   <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Wat moet waar wees van elke band in die kind se DNS-profiel as hierdie man die vader is? <strong style="color:#f2f5f9">Toets dit dan:</strong> Laat die jel loop en pas elk van die kind se bande by die moeder of die man.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Jelresultaat</h3>
-      <canvas id="gelCanvas" height="320" role="img" aria-label="Jelektroforese-simulator — &#x27;n vaderskapsaak. &#x27;n Moeder, haar kind, en &#x27;n beweerde vader word by een veranderlike gebied DNS-geprofileer. Laat die jel loop en besluit: kan hierdie man die biologiese vader wees?"></canvas>
-    </div>
-    <div class="mode-row">
-      <button class="mode-btn active" id="btnRun" onclick="runGel()">Laat jel loop</button>
-      <button class="mode-btn" onclick="resetGel()">Herstel</button>
-    </div>
-    <div class="verdict-box" id="verdictBox">Klik "Laat jel loop" om die monsters te laai en kyk hoe die DNS-fragmente volgens grootte skei.</div>
-  </div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/dna-profile.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -338,113 +331,7 @@ function switchTab(id,btn){
   if(id==='explore') setTimeout(resizeGel,30);
 }
 
-/* ═══════════════════════════════════════════════
-   GEL ELECTROPHORESIS SIMULATOR
-═══════════════════════════════════════════════ */
-const gelCanvas = document.getElementById('gelCanvas');
-const gctx = gelCanvas.getContext('2d');
-let gW,gH;
-let gelRun = false;
-let gelProgress = 0;
-let gelAnim = null;
-
-// Lanes: DNA ladder (reference marker) + Mother, Child, Alleged Father 1, Alleged Father 2
-const LADDER = [800,600,450,300,200];
-const LANES = [
-  {label:"Merker", bands:LADDER, isLadder:true},
-  {label:"Moeder", bands:[600,200]},
-  {label:"Kind", bands:[600,450]},
-  {label:"Vader 1", bands:[450,300]},
-  {label:"Vader 2", bands:[350,200]},
-];
-const MIN_SIZE=150, MAX_SIZE=850;
-
-function sizeToDepth(size){
-  // Larger fragments migrate LESS (stay near the well); smaller fragments migrate farther.
-  // Linear mapping is a simplification of the true (roughly logarithmic) relationship,
-  // but preserves the correct order: bigger = less migration, smaller = more migration.
-  return (MAX_SIZE-size)/(MAX_SIZE-MIN_SIZE);
-}
-
-function resizeGel(){
-  gW = gelCanvas.offsetWidth || 640; gH = 320;
-  gelCanvas.width = gW*devicePixelRatio; gelCanvas.height = gH*devicePixelRatio;
-  gctx.setTransform(1,0,0,1,0,0);
-  gctx.scale(devicePixelRatio,devicePixelRatio);
-  drawGel();
-}
-
-function drawGel(){
-  gctx.clearRect(0,0,gW,gH);
-  gctx.fillStyle='#040710'; gctx.fillRect(0,0,gW,gH);
-  const padTop=44, padBottom=20, padSide=20;
-  const laneW = (gW-2*padSide)/LANES.length;
-  const plotH = gH-padTop-padBottom;
-
-  LANES.forEach((lane,li)=>{
-    const cx = padSide + laneW*li + laneW/2;
-    // well
-    gctx.fillStyle='rgba(255,255,255,.10)';
-    gctx.fillRect(cx-laneW*0.32, padTop-10, laneW*0.64, 8);
-    // lane label
-    gctx.fillStyle='rgba(210,218,245,.55)'; gctx.font='10px "JetBrains Mono",monospace'; gctx.textAlign='center';
-    gctx.fillText(lane.label, cx, gH-6);
-    // bands
-    const p = Math.min(1, gelProgress);
-    lane.bands.forEach(size=>{
-      const depth = sizeToDepth(size)*p;
-      const y = padTop + depth*plotH;
-      gctx.fillStyle = lane.isLadder ? 'rgba(148,163,184,.75)' : 'rgba(134,239,172,.85)';
-      gctx.fillRect(cx-laneW*0.30, y-3, laneW*0.60, 6);
-      if(p>0.98){
-        gctx.fillStyle='rgba(210,218,245,.55)'; gctx.font='9px "JetBrains Mono",monospace'; gctx.textAlign='center';
-        gctx.fillText(size+'bp', cx, y-7);
-      }
-    });
-  });
-
-  // electrode labels
-  gctx.fillStyle='rgba(210,218,245,.35)'; gctx.font='9px "JetBrains Mono",monospace'; gctx.textAlign='left';
-  gctx.fillText('− putjie (begin)', padSide, padTop-16);
-  gctx.textAlign='right';
-  gctx.fillText('+ (DNS migreer hierdie rigting)', gW-padSide, gH-padBottom+14);
-}
-
-function runGel(){
-  if(gelAnim) return;
-  gelRun = true;
-  gelProgress = 0;
-  document.getElementById('verdictBox').innerHTML = "Jel loop tans — kleiner fragmente word vinniger deur die jelmatriks getrek...";
-  const step = ()=>{
-    gelProgress += 0.02;
-    drawGel();
-    if(gelProgress < 1){
-      gelAnim = requestAnimationFrame(step);
-    } else {
-      gelAnim = null;
-      showVerdict();
-    }
-  };
-  gelAnim = requestAnimationFrame(step);
-}
-
-function resetGel(){
-  if(gelAnim){ cancelAnimationFrame(gelAnim); gelAnim=null; }
-  gelProgress = 0;
-  drawGel();
-  document.getElementById('verdictBox').innerHTML = "Klik \"Laat jel loop\" om die monsters te laai en kyk hoe die DNS-fragmente volgens grootte skei.";
-}
-
-function showVerdict(){
-  document.getElementById('verdictBox').innerHTML =
-    "<strong>Die jel lees:</strong> Die kind deel 'n 600 bp-band met die Moeder (die moederlike fragment) en 'n 450 bp-band wat NIE in die Moeder se baan verskyn nie — dit moes van die biologiese vader gekom het. "+
-    "<strong>Vader 1</strong> het 'n passende 450 bp-band, so hy kan die biologiese vader wees. "+
-    "<strong>Vader 2</strong> het glad geen 450 bp-band nie, so hy word as die biologiese vader uitgesluit.";
-}
-
-window.addEventListener('resize', ()=>{ if(document.getElementById('tab-explore').classList.contains('active')) resizeGel(); });
-resizeGel();
-
+function resizeGel(){} // the simulation is assets/explore/dna-profile.js
 /* ═══════════════════════════════════════════════
    PRACTICE
 ═══════════════════════════════════════════════ */
