@@ -147,6 +147,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
 <style id="ml-gap-lesson">
@@ -182,6 +183,7 @@
 </div>
 <div class="tabs">
   <button class="tab-btn active" onclick="switchTab('lesson',this)"><i data-lucide="book-open" style="width:14px;height:14px"></i> Lesson</button>
+  <button class="tab-btn" onclick="switchTab('explore',this)"><i data-lucide="hexagon" style="width:14px;height:14px"></i> Explore</button>
   <button class="tab-btn" onclick="switchTab('practice',this)"><i data-lucide="check-circle" style="width:14px;height:14px"></i> Practice</button>
   <button class="tab-btn" onclick="switchTab('workbook',this)"><i data-lucide="pencil" style="width:14px;height:14px"></i> Workbook</button>
 </div>
@@ -233,6 +235,15 @@
 <div class="callout"><strong>Common mark losses:</strong> choosing a chain that misses the functional group; numbering from the wrong end; forgetting hydrogen atoms on a structural formula; writing “2-methyl-butane” or “2,3 dimethylbutane”.</div>
 
   </div>
+</div>
+
+<div class="tab-panel" id="tab-explore">
+  <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Name a molecule</h2>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Build a chain with a functional group and a methyl branch. Write down the name yourself before you read it.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> From which end is the chain of an alcohol numbered? <strong style="color:#f2f5f9">Then test it:</strong> Move the –OH group along the chain and watch the numbers.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/organic-name.js"></script>
 </div>
 
 <!-- PRACTICE -->
