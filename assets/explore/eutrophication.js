@@ -119,7 +119,7 @@ MLX.ready(function () {
     text(ctx, T.danger, cx1 - 4, Yo(3) - 4, { size: 10, align: 'right', color: 'rgba(248,113,113,0.8)' });
     const line = (idx, col, sc) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); hist.forEach((p, i) => { const y = cy1 - Math.min(1, p[idx] / sc) * (cy1 - cy0); i ? ctx.lineTo(X(p[0]), y) : ctx.moveTo(X(p[0]), y); }); ctx.stroke(); };
     line(2, '#4ade80', 8); line(3, '#fbbf24', 125); line(1, '#60a5fa', 12);
-    [[T.o2line, '#60a5fa'], [T.algae, '#4ade80'], [T.fish, '#fbbf24']].forEach(([s, c], i) => text(ctx, s, cx0 + 6 + i * 110, cy0 + 14, { size: 11, weight: 700, color: c }));
+    [[T.o2line, '#60a5fa'], [T.algae, '#4ade80'], [T.fish, '#fbbf24']].forEach(([s, c], i) => text(ctx, s, cx0 + 6 + i * Math.min(110, (cx1 - cx0) / 3), cy0 + 14, { within: W, size: 11, weight: 700, color: c }));
     text(ctx, '0', cx0, cy1 + 14, { size: 10, mono: true, align: 'center', color: 'rgba(226,232,240,0.5)' });
     text(ctx, '120 ' + L(T.days), cx1, cy1 + 14, { size: 10, mono: true, align: 'right', color: 'rgba(226,232,240,0.5)' });
     for (const o of [0, 6, 12]) text(ctx, String(o), cx0 - 6, Yo(o) + 3, { size: 10, mono: true, align: 'right', color: 'rgba(147,197,253,0.7)' });

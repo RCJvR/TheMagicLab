@@ -37,7 +37,7 @@ MLX.ready(function () {
   };
   const POS = [[0, -0.52], [0.5, -0.16], [0.31, 0.45], [-0.31, 0.45], [-0.5, -0.16]];
   let org = 'bact', hours = 0, sel = 0;
-  const ui = MLX.layout(root, { height: (w) => Math.max(270, Math.min(380, Math.round(w * 0.46))), ariaLabel: T.aria, draw });
+  const ui = MLX.layout(root, { height: (w) => w < 480 ? 345 : Math.max(270, Math.min(380, Math.round(w * 0.46))), ariaLabel: T.aria, draw });
   const c1 = MLX.card(ui.side, T.plate);
   MLX.seg(c1, { label: T.org, options: Object.keys(ORG).map(k => [k, ORG[k].name]), value: org, onChange: (v) => { org = v; inc.set(0); hours = 0; update(); } });
   const inc = MLX.slider(c1, { label: T.inc, min: 0, max: 24, step: 1, value: 0, fmt: (v) => v + ' ' + L(T.h), onInput: (v) => { hours = v; update(); } });
@@ -64,7 +64,7 @@ MLX.ready(function () {
   let geo = null;
   function draw(ctx, W, H) {
     ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
-    const R = Math.min(H * 0.44, W * 0.3), cx = W * 0.42, cy = H * 0.5;
+    const sm = W < 480, R = Math.min(H * 0.44, W * (sm ? 0.32 : 0.3)), cx = sm ? W / 2 : W * 0.42, cy = sm ? R + 12 : H * 0.5;
     const pxPerMm = R / 45;                              // a 90 mm Petri dish
     geo = { R, cx, cy };
     const o = ORG[org], g = grown();
@@ -113,7 +113,7 @@ MLX.ready(function () {
     });
     // legend
     const lx = cx + R + 24;
-    DISCS.forEach((d, i) => text(ctx, d.k + '  ' + L(d.name), lx, cy - R * 0.5 + i * 20, { size: 12, color: i === sel ? '#e2e8f0' : 'rgba(226,232,240,0.6)', weight: i === sel ? 700 : 500 }));
+    DISCS.forEach((d, i) => text(ctx, d.k + '  ' + L(d.name), sm ? 18 : lx, sm ? cy + R + 42 + i * 19 : cy - R * 0.5 + i * 20, { within: W, size: 12, color: i === sel ? '#e2e8f0' : 'rgba(226,232,240,0.6)', weight: i === sel ? 700 : 500 }));
     text(ctx, '90 mm', cx, cy + R + 16, { size: 11, mono: true, align: 'center', color: 'rgba(226,232,240,0.45)' });
   }
   ui.cv.el.addEventListener('pointerdown', (e) => {

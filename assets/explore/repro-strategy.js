@@ -87,7 +87,7 @@ MLX.ready(function () {
     const sx = half + 20;
     ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.moveTo(half, 14); ctx.lineTo(half, H - 14); ctx.stroke();
     const showN = season == null ? Math.round(m.expect) : season;
-    text(ctx, (season == null ? '≈ ' + num(m.expect, m.expect < 10 ? 1 : 0) : String(season)) + ' ' + L(T.survive), sx, 24, { size: 13, weight: 700, color: '#86efac' });
+    text(ctx, (season == null ? '≈ ' + num(m.expect, m.expect < 10 ? 1 : 0) : String(season)) + ' ' + L(T.survive), sx, 24, { within: W, size: 13, weight: 700, color: '#86efac' });
     const fig = Math.min(10, showN);
     for (let i = 0; i < fig; i++) {
       const x = sx + 20 + (i % 5) * 42, y = 80 + Math.floor(i / 5) * 70;

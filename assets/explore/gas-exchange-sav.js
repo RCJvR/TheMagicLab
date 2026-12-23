@@ -74,10 +74,10 @@ MLX.ready(function () {
   function draw(ctx, W, H) {
     const m = model();
     ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
-    const cx = W * 0.44, cy = H * 0.5;
+    const sm = W < 480, cx = W * (sm ? 0.36 : 0.44), cy = H * 0.5;
     let bw, bh;
-    if (shape === 'flat') { bw = Math.min(W * 0.72, 420); bh = 18; }
-    else { bw = bh = Math.min(H * 0.72, 230); }
+    if (shape === 'flat') { bw = Math.min(W * (sm ? 0.54 : 0.72), 420); bh = 18; }
+    else { bw = bh = Math.min(H * 0.72, sm ? W * 0.54 : 230); }
     const x0 = cx - bw / 2, y0 = cy - bh / 2;
     // O₂ concentration inside: falls towards the middle
     const n = 40;
@@ -109,9 +109,9 @@ MLX.ready(function () {
       if (shape === 'flat' && (side === 1 || side === 3)) continue;
       ctx.beginPath(); ctx.arc(x + Math.sin(p * 20) * 1.5, y, 2.4, 0, Math.PI * 2); ctx.fill();
     }
-    text(ctx, fmtMm(m.s) + ' · ' + L(T.notScale), cx, y0 + bh + 34, { size: 12, mono: true, align: 'center', color: 'rgba(226,232,240,0.6)' });
+    text(ctx, fmtMm(m.s) + ' · ' + L(T.notScale), cx, y0 + bh + 34, { within: W, size: 12, mono: true, align: 'center', color: 'rgba(226,232,240,0.6)' });
     // key
-    const kx = W - 120, ky = H * 0.3;
+    const kx = W - (sm ? 90 : 120), ky = H * 0.3;
     for (let i = 0; i <= 20; i++) { ctx.fillStyle = o2col(1 - i / 20); ctx.fillRect(kx, ky + i * 6, 16, 6.5); }
     text(ctx, T.o2hi, kx + 24, ky + 10, { size: 11, color: 'rgba(226,232,240,0.75)' });
     text(ctx, T.o2lo, kx + 24, ky + 124, { size: 11, color: 'rgba(226,232,240,0.75)' });

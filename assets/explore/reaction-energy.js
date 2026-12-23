@@ -173,7 +173,7 @@ MLX.ready(function () {
     const pkX = ax.X(0.5), pkY = ax.Y(S.ea);
     ctx.fillStyle = c.ink; ctx.beginPath(); ctx.arc(pkX, pkY, 4.5, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = c.text3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pkX + 5, pkY - 4); ctx.lineTo(pkX + 26, pkY - 16); ctx.stroke();
-    text(ctx, T.ac, pkX + 29, pkY - 13, { size: 12, color: c.text2 });
+    text(ctx, T.ac, pkX + 29, pkY - 13, { within: x0 + w, size: 12, color: c.text2 });
     // Ea arrow under the peak, ΔH arrow on the right
     arrow(pkX, ax.Y(0), pkY + 6, c.ink, true);
     const mid = (ax.Y(0) + pkY) / 2, fe = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' kJ·mol⁻¹';

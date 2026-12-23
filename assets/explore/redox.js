@@ -281,7 +281,7 @@ MLX.ready(function () {
     ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(sx + swI / 2 + 2, liq + 50); ctx.lineTo(zx, zy + 20); ctx.moveTo(sx + swI / 2 + 2, liq + 70); ctx.lineTo(zx, zy + zh - 20); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = c.stage; MLX.roundRect(ctx, zx, zy, zw, zh, 10); ctx.fill(); ctx.strokeStyle = c.lineHard; ctx.stroke();
-    text(ctx, T.zoom, zx + zw / 2, zy - 8, { size: 12, align: 'center', color: c.text2 });
+    text(ctx, T.zoom, zx + zw / 2, zy - 8, { within: W, size: 12, align: 'center', color: c.text2 });
     zoom(zx, zy, zw, zh, r);
     // table of standard reduction potentials
     if (ph) { ctx.strokeStyle = c.line; ctx.beginPath(); ctx.moveTo(14, topH + 0.5); ctx.lineTo(W - 14, topH + 0.5); ctx.stroke(); }

@@ -60,6 +60,7 @@
     host.setAttribute('data-ml-no-theme', '');
     const svg = el('svg', { viewBox: '0 0 320 256', role: 'img', 'aria-label': D.title }, host);
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:320px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
+    const slide = window.MLFigScroll ? MLFigScroll(svg, 360) : null;   // phones: keep the labels readable
     const bone = { fill: '#334155', 'fill-opacity': 0.55, stroke: 'rgba(210,218,245,.4)', 'stroke-width': 1.2 };
     // upper jaw (maxilla) and lower jaw (mandible with the ramus rising at the back)
     el('path', Object.assign({ d: 'M' + (D.front - 6) + ',' + UG + ' C' + (D.front - 8) + ',' + (UG - 20) + ' ' + (D.front + 10) + ',' + (UG - 30) + ' ' + (D.front + 30) + ',' + (UG - 32) +

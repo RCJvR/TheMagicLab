@@ -27,9 +27,11 @@
     opts = opts || {};
     host.innerHTML = '';
     host.setAttribute('data-ml-no-theme', '');
-    const svg = el('svg', { viewBox: '0 0 600 360', role: 'img',
+    const svg = el('svg', { viewBox: '0 0 640 360', role: 'img',
       'aria-label': L('Double circulation: a four-chamber heart pumping blood to the lungs and to the body', 'Dubbele sirkulasie: ’n hart met vier kamers wat bloed na die longe en na die liggaam pomp') }, host);
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:440px;background:#040710;border-radius:10px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
+    const slide = window.MLFigScroll ? MLFigScroll(svg, 600) : null;   // phones: keep the labels readable
+    if (slide) slide.show(120, 480);
     const defs = el('defs', {}, svg);
     const gl = el('linearGradient', { id: 'mlcLung', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
     el('stop', { offset: '0', 'stop-color': BLUE }, gl); el('stop', { offset: '1', 'stop-color': RED }, gl);
@@ -80,16 +82,16 @@
       el('circle', { cx: ax, cy: ay, r: 1.8, fill: '#fff' }, svg);
       txt(tx + (anchor === 'end' ? -4 : 4), ty + 4, s, { 'text-anchor': anchor, 'font-weight': 500, 'font-size': 10.5 });
     };
-    lab(258, 146, 196, 196, L('right atrium', 'regteratrium'), 'end');
-    lab(262, 215, 196, 232, L('right ventricle', 'regterventrikel'), 'end');
-    lab(278, 177, 196, 214, L('tricuspid valve', 'trikuspidaalklep'), 'end');
-    lab(342, 146, 404, 196, L('left atrium', 'linkeratrium'), 'start');
-    lab(336, 215, 404, 232, L('left ventricle (thick wall)', 'linkerventrikel (dik wand)'), 'start');
-    lab(322, 177, 404, 214, L('bicuspid (mitral) valve', 'bikuspidaalklep (mitraal)'), 'start');
+    lab(258, 146, 212, 196, L('right atrium', 'regteratrium'), 'end');
+    lab(262, 215, 212, 232, L('right ventricle', 'regterventrikel'), 'end');
+    lab(278, 177, 212, 214, L('tricuspid valve', 'trikuspidaalklep'), 'end');
+    lab(342, 146, 488, 196, L('left atrium', 'linkeratrium'), 'start');
+    lab(336, 215, 488, 232, L('left ventricle (thick wall)', 'linkerventrikel (dik wand)'), 'start');
+    lab(322, 177, 488, 214, L('bicuspid (mitral) valve', 'bikuspidaalklep (mitraal)'), 'start');
     lab(288, 107, 196, 112, L('semilunar valves', 'semilunêre kleppe'), 'end');
     lab(262, 70, 170, 84, L('pulmonary artery', 'pulmonêre arterie'), 'end');
-    lab(352, 80, 404, 104, L('pulmonary veins', 'pulmonêre are'), 'start');
-    lab(472, 200, 488, 200, L('aorta', 'aorta'), 'start');
+    lab(352, 80, 488, 104, L('pulmonary veins', 'pulmonêre are'), 'start');
+    lab(472, 268, 488, 268, L('aorta', 'aorta'), 'start');
     lab(120, 230, 104, 230, L('vena cava', 'vena cava'), 'end');
     txt(301, 92, '', {});
     const note = document.createElement('div');

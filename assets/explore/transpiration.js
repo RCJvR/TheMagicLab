@@ -55,7 +55,7 @@ MLX.ready(function () {
     ctx.strokeStyle = c.light ? '#3f7a3a' : '#7bbf6a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, ty); ctx.lineTo(sx, ty - H * 0.36); ctx.stroke();
     const leafA = 0.35 + 0.5 * parts(S).st;
     for (let i = 0; i < 4; i++) { const y = ty - 26 * k - i * H * 0.1; [-1, 1].forEach(d => { ctx.fillStyle = c.light ? `rgba(63,122,58,${leafA})` : `rgba(123,191,106,${leafA})`; ctx.beginPath(); ctx.ellipse(sx + d * 24 * k, y - 6, 24 * k, 9 * k, d * -0.5, 0, Math.PI * 2); ctx.fill(); }); }
-    text(ctx, T.shoot, sx + 34, ty - H * 0.36, { size: 12, color: c.text3 });
+    text(ctx, T.shoot, sx + 52 * k, ty - H * 0.36, { size: 12, color: c.text3 });
     // sealed tube and capillary with scale
     ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6;
     ctx.strokeRect(sx - 8, ty, 16, 40 * k);

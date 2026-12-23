@@ -64,6 +64,7 @@
       ? L('Side view of the male reproductive system', 'Syaansig van die manlike voortplantingstelsel')
       : L('Front view of the female reproductive system', 'Vooraansig van die vroulike voortplantingstelsel') }, host);
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:520px;background:#040710;border-radius:10px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
+    const slide = window.MLFigScroll ? MLFigScroll(svg, 560) : null;   // phones: keep the labels readable
     const g = el('g', { transform: 'translate(' + (male ? 170 : 120) + ',4)' }, svg);
     const parts = male ? MALE : FEMALE, els = {};
     parts.forEach(p => {
@@ -106,9 +107,11 @@
           const t = el('text', { x: side === 'L' ? ex - 4 : ex + 4, y: y + 4, 'font-size': 11, 'font-weight': ids.indexOf(p[0]) >= 0 ? 700 : 500,
             fill: ids.indexOf(p[0]) >= 0 ? '#ffffff' : 'rgba(226,232,240,.75)', 'text-anchor': side === 'L' ? 'end' : 'start' }, labels);
           t.textContent = L(p[4], p[5]);
+          if (slide && ids.length) { const o = male ? 170 : 120; slide.show(p[6] + o, ex + o + (side === 'L' ? -50 : 50)); }
         });
       });
     }
+    if (slide) slide.show(120, 500);
     focus(opts.focus || []);
     return { focus: focus, svg: svg };
   }

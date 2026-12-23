@@ -88,7 +88,7 @@ MLX.ready(function () {
       const tw = ctx.measureText(full).width, mid = (xa + xb) / 2;
       const spots = [[xb + 6, y + 4, 'left'], [xa - 6, y + 4, 'right'], [mid, y - 9, 'center'], [mid, y + 17, 'center'], [xb + 6, y - 9, 'left'], [xb + 6, y + 17, 'left'], [mid, y + 30, 'center']];
       if (W < 640 && !alive) return; // too little room for every name on a phone
-      let pick = alive ? [Math.min(xb + 6, W - 4 - tw), y + 4, 'left'] : null;
+      let pick = alive ? xb + 6 + tw < W ? spots[0] : [W - 4 - tw, y - 9, 'left'] : null;
       for (const sp of spots) {
         const left = sp[2] === 'left' ? sp[0] : sp[2] === 'right' ? sp[0] - tw : sp[0] - tw / 2;
         const r = [left, sp[1] - 10, left + tw, sp[1] + 2];

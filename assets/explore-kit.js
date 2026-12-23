@@ -178,6 +178,12 @@
     ctx.fillStyle = o.color || 'rgba(226,232,240,0.85)';
     ctx.textAlign = o.align || 'left';
     ctx.textBaseline = o.base || 'alphabetic';
+    if (o.within) { // keep the whole label inside a canvas this wide: shrink it if it is too long, then shift it
+      let w = ctx.measureText(L(s)).width; const room = o.within - 8;
+      if (w > room) { ctx.font = ctx.font.replace(/[\d.]+px/, Math.floor((o.size || 12) * room / w * 10) / 10 + 'px'); w = ctx.measureText(L(s)).width; }
+      const l = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+      x += Math.max(4 - l, 0) + Math.min(o.within - 4 - w - Math.max(4, l), 0);
+    }
     ctx.fillText(L(s), x, y);
   }
   // Wrap text to lines no wider than maxW (uses the current ctx font).

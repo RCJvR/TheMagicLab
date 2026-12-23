@@ -116,7 +116,7 @@
     largeInt: ['large intestine (colon)', 'dikderm (kolon)', 191, 278, 'R'], appendix: ['appendix', 'blindedermaanhangsel', 135, 315, 'L'],
     rectum: ['rectum', 'rektum', 162, 320, 'R'], anus: ['anus', 'anus', 160, 330, 'L'], kidneyR: ['kidney (at the back)', 'nier (agter)', 136, 256, 'L'],
     bladder: ['bladder', 'blaas', 163, 312, 'R'], hypothalamus: ['hypothalamus', 'hipotalamus', 157, 39, 'L'], pituitary: ['pituitary gland', 'hipofise', 161, 44, 'R'],
-    thyroid: ['thyroid gland', 'skildklier', 169, 102, 'R'], adrenals: ['adrenal glands (on the kidneys)', 'bynierkliere (op die niere)', 136, 238, 'L'],
+    thyroid: ['thyroid gland', 'skildklier', 169, 102, 'R'], adrenals: ['adrenal glands', 'bynierkliere', 136, 238, 'L'],
     islets: ['pancreas (islets of Langerhans)', 'pankreas (eilande van Langerhans)', 188, 245, 'R'], ovaries: ['ovaries', 'ovaria', 177, 294, 'R'],
     uterus: ['uterus', 'uterus', 157, 296, 'L'], testes: ['testes (in the scrotum)', 'testes (in die skrotum)', 166, 344, 'R'],
   };
@@ -153,6 +153,7 @@
     const svg = el('svg', { viewBox: '0 0 420 402', class: 'mlb-svg', role: 'img',
       'aria-label': L('Front view of the human body showing the organs of the head, chest and abdomen', 'Vooraansig van die menslike liggaam wat die organe van die kop, bors en buik toon') }, host);
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:560px;background:#040710;border-radius:10px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
+    const slide = window.MLFigScroll ? MLFigScroll(svg, 420) : null;   // phones: keep the labels readable
     const g = el('g', { transform: 'translate(50,0)' }, svg);
     // body + bony landmarks
     el('path', { d: outline(), fill: '#1b2234', stroke: 'rgba(210,218,245,.32)', 'stroke-width': 1.2 }, g);
@@ -200,7 +201,7 @@
 
     function drawLabels(region, given) {
       labelLayer.innerHTML = '';
-      const list = given || LABELS[region] || [];
+      const list = given || LABELS[region] || []; if (slide) { const l = list.some(q => q[3] === 'L'), r = list.some(q => q[3] !== 'L'); slide.show(r && !l ? 160 : 0, l && !r ? 260 : 420); }
       ['L', 'R'].forEach(side => {
         const items = list.filter(l => l[3] === side).sort((a, b) => a[2] - b[2]);
         let last = -1e9;

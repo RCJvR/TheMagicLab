@@ -166,7 +166,7 @@ MLX.ready(function () {
     // speaker
     ctx.fillStyle = c.lineHard; MLX.roundRect(ctx, 14, top + bh / 2 - 30, 22, 60, 4); ctx.fill();
     ctx.beginPath(); ctx.moveTo(36, top + bh / 2 - 16); ctx.lineTo(50 + 3 * Math.sin(2 * Math.PI * S.phase) * S.A / 5, top + bh / 2 - 36); ctx.lineTo(50 + 3 * Math.sin(2 * Math.PI * S.phase) * S.A / 5, top + bh / 2 + 36); ctx.lineTo(36, top + bh / 2 + 16); ctx.closePath(); ctx.fill();
-    text(ctx, T.src, 25, top + bh / 2 + 54, { size: 12, align: 'center', color: c.text3 });
+    text(ctx, T.src, 25, top + bh / 2 + 54, { within: W, size: W < 480 ? 11 : 12, align: 'center', color: c.text3 });
     ctx.strokeStyle = c.line; ctx.strokeRect(x0 - 6.5, top - 6.5, x1 - x0 + 12, bh + 12);
     // particles: equilibrium grid; displacement s = A sin(kx − ωt)
     const cols = Math.round((x1 - x0) / 9), rows = 9, dy = bh / (rows - 1);

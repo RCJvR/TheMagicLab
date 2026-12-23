@@ -280,7 +280,7 @@ MLX.ready(function () {
     const curve = (P, col, lw, dash) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.beginPath(); for (let t = 200; t <= 700; t += 5) { const X = ax.X(t), Y = ax.Y(haberEq(t, P)); t === 200 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); } ctx.stroke(); ctx.setLineDash([]); };
     [10, 100, 300, 600].forEach(P => {
       curve(P, c.lineHard, 1.3, [4, 4]);
-      const tl = P === 10 ? 250 : P === 100 ? 360 : P === 300 ? 440 : 520;
+      const tl = P === 10 ? 250 : w < 500 ? (P === 100 ? 320 : 600) : P === 100 ? 360 : P === 300 ? 440 : 520;
       text(ctx, P + ' atm', ax.X(tl) + 4, ax.Y(haberEq(tl, P)) - 6, { size: 12, mono: true, color: c.text3 });
     });
     curve(S.PH, c.accent, 2.6);

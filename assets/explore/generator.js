@@ -117,7 +117,7 @@ MLX.ready(function () {
     const turns = Math.min(14, 3 + Math.round(S.Ni / 4)), cw = 60, ch = 90;
     ctx.strokeStyle = c.text2; ctx.lineWidth = 1.6;
     for (let i = 0; i < turns; i++) { const xx = cx - cw / 2 + i * cw / (turns - 1); ctx.beginPath(); ctx.ellipse(xx, cy, 6, ch / 2, 0, 0, Math.PI * 2); ctx.stroke(); }
-    text(ctx, L(T.coil) + ', N = ' + S.Ni, cx, cy + ch / 2 + 18, { size: 12, align: 'center', color: c.text3 });
+    text(ctx, L(T.coil) + ', N = ' + S.Ni, cx, cy - ch / 2 - 10, { size: 12, align: 'center', color: c.text3 });
     // magnet (N leading, moving right)
     const mx = cx + S.x * pxPerM, mw = 70, mh = 26;
     ctx.fillStyle = '#c94848'; ctx.fillRect(mx, cy - mh / 2, mw / 2, mh);

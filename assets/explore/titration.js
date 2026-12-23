@@ -71,7 +71,7 @@ MLX.ready(function () {
     ctx.strokeStyle = c.glass; ctx.lineWidth = 1.4; ctx.strokeRect(cx - bw / 2, bTop, bw, bBot - bTop);
     const lvl = bTop + 6 + (S.v / 50) * (bBot - bTop - 12);
     ctx.fillStyle = c.water; ctx.fillRect(cx - bw / 2 + 1, lvl, bw - 2, bBot - lvl);
-    for (let v = 0; v <= 50; v += 10) { const y = bTop + 6 + v / 50 * (bBot - bTop - 12); ctx.beginPath(); ctx.moveTo(cx + bw / 2, y); ctx.lineTo(cx + bw / 2 + 6, y); ctx.stroke(); text(ctx, String(v), cx + bw / 2 + 9, y + 4, { size: 11, mono: true, color: c.text3 }); }
+    for (let v = 0; v <= 50; v += 10) { const y = bTop + 6 + v / 50 * (bBot - bTop - 12); ctx.beginPath(); ctx.moveTo(cx + bw / 2, y); ctx.lineTo(cx + bw / 2 + 6, y); ctx.stroke(); if (v % 50 === 0 || bBot - bTop > 90) text(ctx, String(v), cx + bw / 2 + 9, y + 4, { size: 11, mono: true, color: c.text3 }); }
     ctx.beginPath(); ctx.moveTo(cx - 3, bBot); ctx.lineTo(cx - 3, bBot + 14); ctx.lineTo(cx + 3, bBot + 14); ctx.lineTo(cx + 3, bBot); ctx.stroke();
     ctx.fillStyle = c.text2; ctx.fillRect(cx - 9, bBot + 4, 18, 4);   // tap
     text(ctx, T.burette, cx - bw / 2 - 6, bTop + 30, { size: 12, align: 'right', color: c.text3 });

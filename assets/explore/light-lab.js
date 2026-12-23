@@ -196,8 +196,8 @@ MLX.ready(function () {
       const tr = tracePrism(g, SPEC[0][1], S.ip), tv = tracePrism(g, SPEC[6][1], S.ip);
       if (tr.d2 && tv.d2) {
         const L1 = Math.min(W - tr.Q.x - 60, 220);
-        text(ctx, T.red, tr.Q.x + tr.d2.x * L1 + 8, tr.Q.y + tr.d2.y * L1, { size: 12, color: SPEC[0][0] });
-        text(ctx, T.violet, tv.Q.x + tv.d2.x * L1 + 8, tv.Q.y + tv.d2.y * L1 + 8, { size: 12, color: SPEC[6][0] });
+        text(ctx, T.red, tr.Q.x + tr.d2.x * L1, tr.Q.y + tr.d2.y * L1 - 8, { within: W, size: 12, color: SPEC[0][0] });
+        text(ctx, T.violet, tv.Q.x + tv.d2.x * L1 - 14, tv.Q.y + tv.d2.y * L1 + 18, { within: W, size: 12, color: SPEC[6][0] });
       }
       text(ctx, T.spread, W - 12, H - 10, { size: 12, align: 'right', color: c.text3 });
     }

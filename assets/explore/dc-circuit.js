@@ -68,12 +68,17 @@ MLX.ready(function () {
   MLX.onTheme(() => ui.cv.draw());
 
   // ── drawing helpers ──
-  let c, ctx;
+  let c, ctx, narrow;
   function wire(pts) { ctx.strokeStyle = c.lineHard; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
   function resistor(x, y, vert, name, val, cur) {
     const w = vert ? 18 : 48, h = vert ? 48 : 18;
     ctx.fillStyle = c.stage; ctx.fillRect(x - w / 2, y - h / 2, w, h);
     ctx.strokeStyle = c.ink; ctx.lineWidth = 1.8; ctx.strokeRect(x - w / 2, y - h / 2, w, h);
+    if (vert && narrow) { // phone: stack the name, the value and the current beside the resistor
+      text(ctx, name, x + 16, y - 12, { size: 12, mono: true, color: c.text }); text(ctx, num(val, val % 1 ? 1 : 0) + ' Ω', x + 16, y + 4, { size: 12, mono: true, color: c.text });
+      if (cur != null) text(ctx, num(cur, 2) + ' A', x + 16, y + 20, { size: 12, mono: true, color: c.accent });
+      return;
+    }
     const lx = vert ? x + 18 : x, ly = vert ? y - 4 : y - 18;
     text(ctx, name + ' = ' + num(val, val % 1 ? 1 : 0) + ' Ω', lx, ly, { size: 12, mono: true, align: vert ? 'left' : 'center', color: c.text });
     if (cur != null) text(ctx, num(cur, 2) + ' A', lx, vert ? y + 14 : y + 30, { size: 12, mono: true, align: vert ? 'left' : 'center', color: c.accent });
@@ -91,11 +96,12 @@ MLX.ready(function () {
     ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 14, gapY - 6); ctx.lineTo(x + 14, gapY - 6); ctx.stroke();
     ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - 7, gapY + 6); ctx.lineTo(x + 7, gapY + 6); ctx.stroke();
     text(ctx, '+', x - 20, gapY - 2, { size: 13, align: 'right', color: c.text2 });
-    text(ctx, 'ε = ' + num(S.emf, 1) + ' V', x + (real ? 28 : 20), gapY + 4, { size: 12, mono: true, color: c.text });
+    if (narrow) text(ctx, 'ε = ' + num(S.emf, 1) + ' V' + (real ? ',  r = ' + num(S.r, 1) + ' Ω' : ''), x - 14, yBot + 26, { size: 12, mono: true, color: c.text });
+    else text(ctx, 'ε = ' + num(S.emf, 1) + ' V', x + (real ? 28 : 20), gapY + 4, { size: 12, mono: true, color: c.text });
     if (real) {
       wire([[x, gapY + 6], [x, gapY + 18]]);
       ctx.fillStyle = c.stage; ctx.fillRect(x - 8, gapY + 18, 16, 28); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x - 8, gapY + 18, 16, 28);
-      text(ctx, 'r = ' + num(S.r, 1) + ' Ω', x + 28, gapY + 36, { size: 12, mono: true, color: c.text });
+      if (!narrow) text(ctx, 'r = ' + num(S.r, 1) + ' Ω', x + 28, gapY + 36, { size: 12, mono: true, color: c.text });
       ctx.setLineDash([3, 3]); ctx.strokeStyle = c.text3; ctx.lineWidth = 1; ctx.strokeRect(x - 20, gapY - 18, 40, 72); ctx.setLineDash([]);
       text(ctx, T.cell, x, gapY + 68, { size: 11, align: 'center', color: c.text3 });
       wire([[x, gapY + 46], [x, yBot]]);
@@ -119,13 +125,13 @@ MLX.ready(function () {
   }
 
   function draw(cx, W, H) {
-    ctx = cx; c = MLX.colors();
+    ctx = cx; c = MLX.colors(); narrow = W < 480;
     ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
     const m = solve();
     const graph = S.mode === 'internal' && W >= 640;
     const cw = graph ? W * 0.56 : W;
     // leave room on the left for the cell labels (and the voltmeter in internal-resistance mode), and on the right for resistor labels
-    const L0 = S.mode === 'internal' ? 130 : 70, R0 = cw - 110, T0 = 56, B0 = H - 50, mid = (T0 + B0) / 2;
+    const L0 = narrow ? (S.mode === 'internal' ? 96 : 44) : S.mode === 'internal' ? 130 : 70, R0 = cw - (narrow ? (S.mode === 'series' ? 30 : 66) : 110), T0 = 56, B0 = H - 50, mid = (T0 + B0) / 2;
     let paths = [];
     // dots first, components drawn over them
     const loop = (xs) => [[L0, mid - 22], [L0, T0], [xs, T0], [xs, B0], [L0, B0], [L0, mid + 30]];
@@ -138,17 +144,20 @@ MLX.ready(function () {
     dots(paths);
     cell(L0, T0, B0);
     // ammeter in the main line, near the + terminal
-    meter(L0 + 60, T0, 'A', num(m.I, 2) + ' A');
+    if (narrow && S.mode !== 'internal') meter((L0 + paths[0].pts[2][0]) / 2, B0, 'A', num(m.I, 2) + ' A');   // phone: the top wire has no room, so use the bottom one
+    else meter(L0 + 60, T0, 'A', num(m.I, 2) + ' A');
     if (S.mode === 'internal') {
       resistor(R0, mid, true, 'R', S.R, null);
       // voltmeter across the cell terminals reads the terminal voltage
       const vx = L0 - 60; wire([[L0, T0 + 8], [vx, T0 + 8], [vx, mid - 14]]); wire([[vx, mid + 14], [vx, B0 - 8], [L0, B0 - 8]]);
       meter(vx, mid, 'V', '');
-      text(ctx, num(m.Vt, 2) + ' V', vx - 18, mid + 4, { size: 12, mono: true, align: 'right', color: c.ink });
+      if (narrow) text(ctx, num(m.Vt, 2) + ' V', vx, T0 - 4, { size: 12, mono: true, align: 'center', color: c.ink });
+      else text(ctx, num(m.Vt, 2) + ' V', vx - 18, mid + 4, { size: 12, mono: true, align: 'right', color: c.ink });
     } else if (S.mode === 'series') {
-      resistor(L0 + (R0 - L0) * 0.45, T0, false, 'R₁', S.R1, null);
+      const f1 = narrow ? 0.3 : 0.45;
+      resistor(L0 + (R0 - L0) * f1, T0, false, 'R₁', S.R1, null);
       resistor(L0 + (R0 - L0) * 0.78, T0, false, 'R₂', S.R2, null);
-      const x1 = L0 + (R0 - L0) * 0.45, vy = T0 + 46;
+      const x1 = L0 + (R0 - L0) * f1, vy = T0 + 46;
       wire([[x1 - 40, T0], [x1 - 40, vy], [x1 - 14, vy]]); wire([[x1 + 14, vy], [x1 + 40, vy], [x1 + 40, T0]]);
       meter(x1, vy, 'V', num(m.I * S.R1, 2) + ' V');
     } else if (S.mode === 'parallel') {

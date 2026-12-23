@@ -65,6 +65,7 @@
     const svg = el('svg', { viewBox: eye ? '0 0 640 300' : '0 0 660 300', role: 'img',
       'aria-label': eye ? L('Section through the human eye', 'Snit deur die menslike oog') : L('Section through the human ear', 'Snit deur die menslike oor') }, host);
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:420px;background:#040710;border-radius:10px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
+    const slide = window.MLFigScroll ? MLFigScroll(svg, 600) : null;   // phones: keep the labels readable
     if (eye) { // light rays focused on the fovea
       el('path', { d: 'M150,118 L166,132 L226,136 L383,150 M150,182 L166,168 L226,164 L383,150', fill: 'none', stroke: 'rgba(253,224,71,.45)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, svg);
     }
@@ -97,6 +98,7 @@
         el('circle', { cx: ax, cy: ay, r: sel ? 2.4 : 1.5, fill: '#fff' }, labels);
         const t = el('text', { x: lx, y: ly + 4, 'font-size': 11, 'font-weight': sel ? 700 : 500, fill: sel ? '#ffffff' : 'rgba(226,232,240,.7)', 'text-anchor': anchor }, labels);
         t.textContent = L(en, af);
+        if (sel && slide) slide.show(ax, lx);
       }
     }
     focus(opts.focus);

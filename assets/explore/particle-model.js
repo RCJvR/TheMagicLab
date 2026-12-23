@@ -33,7 +33,7 @@ MLX.ready(function () {
     capL: { en: 'Liquid: the particles stay close together but slide past each other. More energy, faster particles, higher temperature.', af: 'Vloeistof: die deeltjies bly naby mekaar maar gly verby mekaar. Meer energie, vinniger deeltjies, hoër temperatuur.' },
     capB: { en: 'Boiling: the temperature stays at 100 °C while particles escape from the liquid. Boiling needs almost seven times as much energy as melting.', af: 'Kook: die temperatuur bly 100 °C terwyl deeltjies uit die vloeistof ontsnap. Kook het amper sewe keer soveel energie nodig as smelt.' },
     capG: { en: 'Gas: the particles are far apart and move fast in all directions, filling the whole container.', af: 'Gas: die deeltjies is ver uitmekaar en beweeg vinnig in alle rigtings, en vul die hele houer.' },
-    size: { en: 'The particles never get bigger: only their speed and spacing change.', af: 'Die deeltjies word nooit groter nie: net hul spoed en spasiëring verander.' },
+    size: { en: 'Particles never get bigger: only their speed and spacing change.', af: 'Deeltjies word nooit groter nie: net spoed en spasiëring verander.' },
     wt: { en: 'Water temperature', af: 'Watertemperatuur' }, mixed: { en: 'How evenly mixed', af: 'Hoe eweredig gemeng' }, time: { en: 'Time', af: 'Tyd' },
     D: { en: 'Mixing speed (vs 20 °C)', af: 'Mengspoed (teenoor 20 °C)' },
     dx: { en: 'time (s)', af: 'tyd (s)' }, dy: { en: 'evenly mixed (%)', af: 'eweredig gemeng (%)' }, last: { en: 'previous run', af: 'vorige lopie' }, now: { en: 'this run', af: 'hierdie lopie' },
@@ -197,7 +197,7 @@ MLX.ready(function () {
 
   function drawHeatBox(b0) {
     const col = pal(), st = curve(S.E), TK = st.t + 273.15;
-    text(ctx, T.size, b0.x, b0.y - 14, { size: 12, color: c.text3 });
+    text(ctx, T.size, b0.x, b0.y - 14, { within: b0.x + b0.w + 10, size: 12, color: c.text3 });
     // container: about twice as wide as the block of ice, so the liquid visibly spreads to fill its floor
     const r = Math.min(b0.w / 26, b0.h / 24), gap = 2.08 * r, cw = Math.min(b0.w, 13 * gap);
     const b = { x: b0.x + (b0.w - cw) / 2, y: b0.y, w: cw, h: b0.h };

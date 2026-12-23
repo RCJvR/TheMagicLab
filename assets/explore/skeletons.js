@@ -126,6 +126,7 @@
       exo: L('Insect showing its exoskeleton and jointed legs', 'Insek wat sy eksoskelet en gelede pote toon'),
       endo: L('Human skeleton, front view', 'Menslike skelet, vooraansig') }[id] }, host);
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:340px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
+    const slide = window.MLFigScroll ? MLFigScroll(svg, { hydro: 330, exo: 480, endo: 360 }[id] || 330) : null;   // phones: keep the labels readable
     ({ hydro: hydro, exo: exo, endo: endo }[id] || hydro)(el('g', {}, svg));
   }
 

@@ -88,9 +88,9 @@ MLX.ready(function () {
     }
     // fertilisation, animated on the right
     const fx0 = W * 0.62, fx1 = W * 0.92, fy = gy - 24;
-    text(ctx, seeds ? { en: 'Pollination, then fertilisation', af: 'Bestuiwing, dan bevrugting' } : { en: 'Fertilisation', af: 'Bevrugting' }, fx0, 26, { size: 12, weight: 700, color: 'rgba(226,232,240,0.6)' });
+    text(ctx, seeds ? { en: 'Pollination, then fertilisation', af: 'Bestuiwing, dan bevrugting' } : { en: 'Fertilisation', af: 'Bevrugting' }, fx0, 26, { within: W, size: 12, weight: 700, color: 'rgba(226,232,240,0.6)' });
     ctx.fillStyle = '#fca5a5'; ctx.beginPath(); ctx.arc(fx1, fy, 12, 0, Math.PI * 2); ctx.fill();
-    text(ctx, seeds ? { en: 'ovule (egg inside)', af: 'saadknop (eiersel binne)' } : { en: 'egg', af: 'eiersel' }, fx1, fy + 28, { size: 11, align: 'center', color: '#fecaca' });
+    text(ctx, seeds ? { en: 'ovule (egg inside)', af: 'saadknop (eiersel binne)' } : { en: 'egg', af: 'eiersel' }, fx1, fy + 28, { within: W, size: 11, align: 'center', color: '#fecaca' });
     const p = (t0 * 0.35) % 1;
     if (g === 'bryo' || g === 'pter') {
       const wetOk = hab <= 1;
@@ -101,7 +101,7 @@ MLX.ready(function () {
         const x = fx0 + prog * (fx1 - fx0 - 12), y = fy + 4 + Math.sin(t0 * 8 + k) * 3;
         ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.moveTo(x - 3, y); ctx.quadraticCurveTo(x - 8, y + Math.sin(t0 * 14 + k) * 4, x - 12, y); ctx.stroke();
       }
-      text(ctx, wetOk ? { en: 'sperm swim through water', af: 'sperme swem deur water' } : { en: 'too dry: sperm cannot reach the egg', af: 'te droog: sperme kan nie die eiersel bereik nie' }, fx0, fy + 50, { size: 11, color: wetOk ? '#bae6fd' : '#fca5a5' });
+      text(ctx, wetOk ? { en: 'sperm swim through water', af: 'sperme swem deur water' } : { en: 'too dry: sperm cannot reach the egg', af: 'te droog: sperme kan nie die eiersel bereik nie' }, fx0, fy + 50, { within: W, size: 11, color: wetOk ? '#bae6fd' : '#fca5a5' });
     } else {
       const bee = g === 'angi';
       for (let k = 0; k < 6; k++) {
@@ -109,7 +109,7 @@ MLX.ready(function () {
         ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(x, y + 40 * prog, 2.5, 0, Math.PI * 2); ctx.fill();
       }
       if (bee) { const x = fx0 + p * (fx1 - fx0 - 20), y = fy - 40 + Math.sin(t0 * 6) * 6; ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(x, y, 8, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#111'; ctx.fillRect(x - 2, y - 5, 2, 10); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.beginPath(); ctx.ellipse(x - 2, y - 7, 5, 3, -0.5, 0, Math.PI * 2); ctx.fill(); }
-      text(ctx, bee ? { en: 'pollen carried by insects and wind', af: 'stuifmeel deur insekte en wind gedra' } : { en: 'pollen carried by the wind', af: 'stuifmeel deur die wind gedra' }, fx0, fy + 50, { size: 11, color: '#fde68a' });
+      text(ctx, bee ? { en: 'pollen carried by insects and wind', af: 'stuifmeel deur insekte en wind gedra' } : { en: 'pollen carried by the wind', af: 'stuifmeel deur die wind gedra' }, fx0, fy + 50, { within: W, size: 11, color: '#fde68a' });
     }
     text(ctx, L(HAB[hab]), 14, H - 12, { size: 12, weight: 700, color: 'rgba(226,232,240,0.75)' });
   }

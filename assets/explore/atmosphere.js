@@ -161,8 +161,7 @@ MLX.ready(function () {
     ctx.strokeStyle = c.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, yp); ctx.lineTo(gx1, yp); ctx.stroke();
     ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(xR - 18, yp, 5, 0, Math.PI * 2); ctx.fill();
     // altitude ticks
-    [0, 12, 50, 80, 100, 300, 700].forEach(h => text(ctx, h + '', xR + 4, Y(h) + 4, { size: 10, mono: true, color: c.text3 }));
-    text(ctx, 'km', xR + 4, y1 + 2, { size: 10, color: c.text3 });
+    [0, 12, 50, 80, 100, 300, 700].forEach(h => text(ctx, h + (h === 700 ? ' km' : ''), xR + 4, Y(h) + 4, { size: 10, mono: true, color: c.text3 }));
     // temperature graph
     const tMin = -100, tMax = W < 640 ? 100 : 100, X = (t) => gx0 + (Math.max(tMin, Math.min(t, 2000)) - tMin) / (tMax - tMin) * (gx1 - gx0);
     // the graph uses −100 … +100 °C for the bottom 100 km; above the break, a squeezed 0 … 2 000 °C scale

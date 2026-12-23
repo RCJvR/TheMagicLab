@@ -161,7 +161,7 @@ MLX.ready(function () {
     for (let cm = 5; cm <= 60; cm += 5) {
       const x = xAt(cm), big = cm % 10 === 0 || cm === 5;
       ctx.beginPath(); ctx.moveTo(x, benchY + 2); ctx.lineTo(x, benchY + (big ? 10 : 6)); ctx.stroke();
-      if (big) text(ctx, String(cm), x, benchY + 22, { size: 11, mono: true, align: 'center', color: c.text3 });
+      if (big && !(cm === 5 && w < 400)) text(ctx, String(cm), x, benchY + 22, { size: 11, mono: true, align: 'center', color: c.text3 });
     }
     text(ctx, T.cm, x0 + 14, benchY + 36, { size: 11, color: c.text3 });
 
@@ -188,7 +188,7 @@ MLX.ready(function () {
     ctx.fillStyle = c.water; ctx.fillRect(bx, bTop + 16, bw, bh - 16);
     ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(bx, bTop); ctx.lineTo(bx, benchY); ctx.lineTo(bx + bw, benchY); ctx.lineTo(bx + bw, bTop); ctx.stroke();
-    text(ctx, num(S.c, 2) + '% NaHCO₃', bx + bw / 2, benchY - 8, { size: 11, align: 'center', mono: true, color: c.text3 });
+    text(ctx, num(S.c, 2) + '% NaHCO₃', bx + bw / 2, w < 400 ? benchY + 36 : benchY - 8, { size: 11, align: 'center', mono: true, color: c.text3 });
 
     // pondweed sprig (cut end up, under the funnel)
     const stemTop = benchY - bh * 0.56, stemBot = benchY - 22;
@@ -198,7 +198,7 @@ MLX.ready(function () {
     for (let y = stemBot - 6; y > stemTop + 6; y -= 9) {
       [-1, 1].forEach(dir => { ctx.beginPath(); ctx.moveTo(px, y); ctx.quadraticCurveTo(px + dir * 6, y - 2, px + dir * 10, y - 7); ctx.stroke(); });
     }
-    text(ctx, T.plant, px + 14, stemBot - 4, { size: 11, color: c.text3 });
+    text(ctx, T.plant, w < 400 ? px : px + 14, w < 400 ? benchY + 18 : stemBot - 4, { size: 11, align: w < 400 ? 'center' : 'left', color: c.text3 });
 
     // inverted funnel over the plant, and the collecting tube above it
     const fBase = benchY - 14, fNeck = benchY - bh * 0.62, tubeTop = bTop - 58 * s, tw = 14;
@@ -227,7 +227,7 @@ MLX.ready(function () {
     ctx.beginPath(); ctx.arc(thx, thBot, 5, 0, Math.PI * 2); ctx.fillStyle = '#ef5b5b'; ctx.fill();
     const lvl = thBot - 5 - (S.t / 50) * (thBot - 5 - thTop);
     ctx.fillStyle = '#ef5b5b'; ctx.fillRect(thx - 1.5, lvl, 3, thBot - lvl);
-    text(ctx, S.t + ' °C', thx + 8, thTop + 10, { size: 12, mono: true, color: c.text2 });
+    text(ctx, S.t + ' °C', thx, thTop - 8, { within: x0 + w, align: 'center', size: 12, mono: true, color: c.text2 });
   }
 
   function drawGraph(ctx, x0, w, H, c) {

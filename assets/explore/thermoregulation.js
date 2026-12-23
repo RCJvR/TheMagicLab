@@ -66,7 +66,8 @@ MLX.ready(function () {
     arrow(pos[2][0] + bw / 2, pos[2][1] + bh, pos[3][0] + bw / 2, pos[3][1] - 3);
     arrow(pos[3][0], pos[3][1] + bh / 2, pos[4][0] + bw + 4, pos[4][1] + bh / 2);
     arrow(pos[4][0] + bw / 2, pos[4][1], pos[0][0] + bw / 2, 14 + bh + 3);
-    text(ctx, { en: 'negative feedback', af: 'negatiewe terugvoer' }, pos[4][0] + bw / 2 + 8, H / 2 + 4, { size: 11, color: c.text3 });
+    ctx.font = '500 11px "Cabinet Grotesk", sans-serif';
+    MLX.wrap(ctx, L({ en: 'negative feedback', af: 'negatiewe terugvoer' }), pos[2][0] - pos[4][0] - bw / 2 - 14).forEach((ln, i, a) => text(ctx, ln, pos[4][0] + bw / 2 + 8, H / 2 + 4 + (i - (a.length - 1) / 2) * 14, { size: 11, color: c.text3 }));
   }
   // skin section: arteriole width (vasodilation/constriction), sweat droplets, raised hair
   function skin(x0, w, y0, H) {

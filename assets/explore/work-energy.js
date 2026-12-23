@@ -146,7 +146,7 @@ MLX.ready(function () {
   }
 
   function scenePull(st, x0, y0, w, h) {
-    const k = col(), s = Math.min(64, h * 0.18), left = x0 + 34, right = x0 + w - 24 - s * 1.6;
+    const k = col(), s = Math.min(64, h * 0.18), left = x0 + Math.max(34, s / 2 + 34), right = x0 + w - 24 - s * 1.6;
     const fy = y0 + h * 0.6, X = (m) => left + m / DX * (right - left);
     hatch(x0 + 14, x0 + w - 14, fy);
     text(ctx, T.floor, x0 + w - 16, fy + 22, { size: 12, align: 'right', color: c.text3 });

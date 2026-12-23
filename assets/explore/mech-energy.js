@@ -159,7 +159,7 @@ MLX.ready(function () {
     // release-height line
     ctx.setLineDash([5, 4]); ctx.strokeStyle = c.text3; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(left - 14, Yp(S.h0)); ctx.lineTo(right, Yp(S.h0)); ctx.stroke(); ctx.setLineDash([]);
-    text(ctx, L(T.relLine) + ' ' + num(S.h0, 1) + ' m', S.mode === 'track' ? (left + right) / 2 : right, Yp(S.h0) - 6, { size: 12, align: S.mode === 'track' ? 'center' : 'right', color: c.text2 });
+    text(ctx, L(T.relLine) + ' ' + num(S.h0, 1) + ' m', S.mode === 'track' && w >= 480 ? (left + right) / 2 : right, Yp(S.h0) - 6, { size: 12, align: S.mode === 'track' && w >= 480 ? 'center' : 'right', color: c.text2 });
     const R = 9;
     let bx, by, tx = 0, ty = 0;
     if (S.mode === 'track') {

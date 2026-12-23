@@ -32,7 +32,7 @@ MLX.ready(function () {
     : { en: `At ${kv} kV a large current is needed, and the cables waste a lot of energy as heat. Try a higher voltage.`, af: `By ${kv} kV is 'n groot stroom nodig, en die kabels vermors baie energie as hitte. Probeer 'n hoër spanning.` };
 
   let vi = 7, km = 300, phase = 0;
-  const ui = MLX.layout(root, { height: (w) => Math.max(240, Math.min(340, Math.round(w * 0.42))), ariaLabel: T.aria, draw });
+  const ui = MLX.layout(root, { height: (w) => w < 480 ? 290 : Math.max(240, Math.min(340, Math.round(w * 0.42))), ariaLabel: T.aria, draw });
   const c1 = MLX.card(ui.side, T.controls);
   MLX.slider(c1, { label: T.volt, min: 0, max: VOLTS.length - 1, value: vi, fmt: (i) => VOLTS[i] + ' kV', onInput: (i) => { vi = i; update(); } });
   MLX.slider(c1, { label: T.len, min: 50, max: 600, step: 25, value: km, fmt: (v) => v + ' km', onInput: (v) => { km = v; update(); } });
@@ -60,9 +60,9 @@ MLX.ready(function () {
     const m = model();
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
-    const gy = H * 0.78;                          // ground
+    const sm = W < 480, gy = sm ? H - 82 : H * 0.78;                          // ground
     ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(0, gy, W, H - gy);
-    const xS = W * 0.07, xU = W * 0.2, xD = W * 0.78, xH = W * 0.89;
+    const xS = sm ? 32 : W * 0.07, xU = sm ? 80 : W * 0.2, xD = sm ? W - 94 : W * 0.78, xH = sm ? W - 44 : W * 0.89;
     const lineY = H * 0.3;
     // power station
     ctx.fillStyle = '#334155'; ctx.fillRect(xS - 30, gy - 56, 60, 56);
@@ -76,7 +76,7 @@ MLX.ready(function () {
       ctx.strokeStyle = '#94a3b8'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x - 10, gy - 38 + k * 8); ctx.lineTo(x + 10, gy - 38 + k * 8); ctx.stroke(); }
     });
     // towers
-    const nT = 4, towers = [];
+    const nT = sm ? 2 : 4, towers = [];
     for (let k = 0; k < nT; k++) towers.push(xU + 40 + k * (xD - xU - 80) / (nT - 1));
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
     towers.forEach(x => {
@@ -124,9 +124,9 @@ MLX.ready(function () {
       ctx.fillRect(x - 4, y - 4, 8, 7); ctx.shadowBlur = 0;
     }
     // labels with the voltage at each stage
-    const lab = (s, x, v) => { text(ctx, s, x, gy + 18, { size: 11, weight: 700, align: 'center', color: 'rgba(226,232,240,0.8)' }); text(ctx, v, x, gy + 33, { size: 11, mono: true, align: 'center', color: '#93c5fd' }); };
-    lab(T.station, xS, '11–22 kV'); lab(T.up, xU, '→ ' + VOLTS[vi] + ' kV'); lab(T.down, xD, '→ 11 kV'); lab(T.homes, xH, '230 V');
-    text(ctx, VOLTS[vi] + ' kV · ' + big(m.I) + ' A · ' + km + ' km', (xU + xD) / 2, lineY - 22, { size: 12, mono: true, weight: 600, align: 'center', color: '#e2e8f0' });
+    const lab = (s, x, v, row) => { const y = gy + (sm && row ? 54 : 18); text(ctx, s, x, y, { size: 11, weight: 700, align: 'center', color: 'rgba(226,232,240,0.8)', within: W }); text(ctx, v, x, y + 15, { size: 11, mono: true, align: 'center', color: '#93c5fd', within: W }); };
+    lab(T.station, xS, '11–22 kV'); lab(T.up, xU, '→ ' + VOLTS[vi] + ' kV', 1); lab(T.down, xD, '→ 11 kV', 1); lab(T.homes, xH, '230 V');
+    text(ctx, VOLTS[vi] + ' kV · ' + big(m.I) + ' A · ' + km + ' km', (xU + xD) / 2, lineY - 22, { within: W, size: 12, mono: true, weight: 600, align: 'center', color: '#e2e8f0' });
   }
 
   update();

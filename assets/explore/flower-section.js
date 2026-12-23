@@ -100,8 +100,8 @@ MLX.ready(function () {
       text(ctx, L(name || P[k]), narrow ? lx : lx, ly + 4, { size: 12, align: narrow ? 'right' : 'left', color: c.text });
     });
     if (S.mode === 'parts') {
-      text(ctx, T.male, 12, H - 46, { size: 12, color: male });
-      text(ctx, T.female, 12, H - 28, { size: 12, color: fem });
+      text(ctx, T.male, 12, W < 640 ? 24 : H - 46, { size: 12, color: male });
+      text(ctx, T.female, 12, W < 640 ? 42 : H - 28, { size: 12, color: fem });
     }
     text(ctx, T.ns, 12, H - 10, { size: 11, color: c.text3 });
   }

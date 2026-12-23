@@ -127,8 +127,8 @@ MLX.ready(function () {
     }
     // sphere labels
     const tag = (s, x, y, c) => { text(ctx, s, x, y, { size: 12, weight: 800, color: c }); };
-    tag(T.atm, 12, 22, '#bae6fd'); tag(T.lith, vx - 40, gy + 24, '#d6d3d1'); tag(T.bio, W * 0.3, gy - 44, '#86efac'); tag(T.hyd, W * 0.62, H - 12, '#93c5fd');
-    text(ctx, (t >= 0 ? '+' : '') + num(t, 1) + ' °C', W - 12, 22, { size: 13, mono: true, weight: 700, align: 'right', color: t > 1 ? '#fca5a5' : t < -0.3 ? '#93c5fd' : '#e2e8f0' });
+    tag(T.atm, 12, 22, '#bae6fd'); tag(T.lith, vx - 40, gy + 24, '#d6d3d1'); tag(T.bio, W * 0.3, gy - 44, '#86efac'); ctx.font = '800 12px "Cabinet Grotesk", sans-serif'; ctx.fillStyle = 'rgba(8,14,26,0.75)'; ctx.fillRect(W * 0.62 - 5, H - 25, ctx.measureText(L(T.hyd)).width + 10, 18); tag(T.hyd, W * 0.62, H - 12, '#93c5fd');
+    text(ctx, (t >= 0 ? '+' : '') + num(t, 1) + ' °C', W < 480 ? W - 74 : W - 12, 22, { size: 13, mono: true, weight: 700, align: 'right', color: t > 1 ? '#fca5a5' : t < -0.3 ? '#93c5fd' : '#e2e8f0' });
   }
 
   show();

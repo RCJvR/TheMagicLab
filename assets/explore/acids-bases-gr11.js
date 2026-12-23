@@ -33,7 +33,7 @@ MLX.ready(function () {
     rAcc: { en: 'Proton acceptor (base)', af: 'Protonontvanger (basis)' }, rP1: { en: 'Conjugate pair 1', af: 'Gekonjugeerde paar 1' }, rP2: { en: 'Conjugate pair 2', af: 'Gekonjugeerde paar 2' },
     rArr: { en: 'Arrhenius theory', af: 'Arrhenius-teorie' }, rStr: { en: 'Ionisation', af: 'Ionisasie' },
     rxCard: { en: 'Reaction', af: 'Reaksie' }, again: { en: 'Transfer the proton again', af: 'Dra die proton weer oor' },
-    acid: { en: 'acid', af: 'suur' }, base: { en: 'base', af: 'basis' }, conj: { en: 'conjugate', af: 'gekonjugeerde' },
+    acid: { en: 'acid', af: 'suur' }, base: { en: 'base', af: 'basis' }, conj: { en: 'conjugate', af: 'gekonjugeerde' }, conjS: { en: 'conjugate', af: 'gekonj.' },
     hDon: { en: 'H⁺ donated', af: 'H⁺ geskenk' }, pair: { en: 'pair', af: 'paar' },
     full: { en: 'complete (→)', af: 'volledig (→)' }, part: { en: 'partial (⇌)', af: 'gedeeltelik (⇌)' },
     strongL: { en: '→  one-way arrow: the acid ionises completely', af: '→  enkelpyl: die suur ioniseer volledig' },
@@ -236,7 +236,7 @@ MLX.ready(function () {
     [0, 1, 2, 3].forEach(i => {
       const ro = role(i), col = colOf(i);
       if (ro === 'a' || ro === 'b') text(ctx, ro === 'a' ? T.acid : T.base, X[i], ly, { size: 13, weight: 600, align: 'center', color: col });
-      else { text(ctx, T.conj, X[i], ly, { size: 12, align: 'center', color: col }); text(ctx, ro === 'ca' ? T.acid : T.base, X[i], ly + 15, { size: 13, weight: 600, align: 'center', color: col }); }
+      else { text(ctx, X[3] - X[2] < 84 ? T.conjS : T.conj, X[i], ly, { size: 12, align: 'center', color: col }); text(ctx, ro === 'ca' ? T.acid : T.base, X[i], ly + 15, { size: 13, weight: 600, align: 'center', color: col }); }
     });
     // conjugate-pair brackets: pair 1 (acid / conj base), pair 2 (base / conj acid)
     const y1 = ly + 34, y2 = ly + 58;

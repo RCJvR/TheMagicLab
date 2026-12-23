@@ -64,7 +64,7 @@ MLX.ready(function () {
     const m = model();
     ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
     const s = Math.min(W / 640, (H - 24) / 330);
-    const X = (x) => W * 0.04 + x * s, Y = (y) => 14 + y * s;
+    const X = (x) => W * 0.04 + x * s, Y = (y) => (W < 480 ? 40 : 14) + y * s;
     // the nephron's path (filtrate flows along it)
     const path = [[95, 70], [150, 60], [190, 90], [160, 120], [200, 140], [240, 120], [250, 150], [250, 290], [275, 300], [300, 290], [300, 150], [330, 120], [370, 135], [390, 110], [430, 90], [430, 300]];
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -98,7 +98,7 @@ MLX.ready(function () {
     ctx.font = '500 11px "Cabinet Grotesk", sans-serif';
     const tbW = ctx.measureText(L(T.toBlood)).width;
     if (X(480) + tbW < W - 4) text(ctx, T.toBlood, X(480), Y(110), { size: 11, color: '#93c5fd' });
-    else text(ctx, T.toBlood, W - 4, Y(100) - 14, { size: 11, align: 'right', color: '#93c5fd' });   // narrow screens: keep it inside
+    else MLX.wrap(ctx, L(T.toBlood), W - 6 - X(480)).forEach((ln, i) => text(ctx, ln, X(480), Y(140) + i * 14, { size: 11, color: '#93c5fd' }));   // narrow screens: wrap it beside the arrows
     // ADH from the pituitary
     const adhA = 0.2 + 0.8 * m.adh;
     ctx.fillStyle = `rgba(167,139,250,${adhA})`; ctx.beginPath(); ctx.arc(X(520), Y(40), 16 * s, 0, Math.PI * 2); ctx.fill();
