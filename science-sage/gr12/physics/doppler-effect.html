@@ -181,7 +181,8 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -303,39 +304,9 @@
 <!-- EXPLORE TAB -->
 <div class="tab-panel" id="tab-explore">
   <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> As the source moves towards you, will you hear a higher or lower frequency? <strong style="color:#f2f5f9">Then test it:</strong> Increase the source speed and compare the frequencies in front of and behind the source.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Doppler Wavefront Simulator</h3>
-      <canvas id="doppCanvas" height="320" role="img" aria-label="Doppler Wavefront Simulator"></canvas>
-    </div>
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Source Controls</div>
-        <div class="slider-row">
-          <label for="sl-vs">Source speed</label>
-          <input type="range" min="0" max="280" value="80" id="sl-vs" oninput="updateDopp()">
-          <span class="slider-val" id="sv-vs">80 m·s⁻¹</span>
-        </div>
-        <div class="slider-row">
-          <label for="sl-fs">Source frequency</label>
-          <input type="range" min="100" max="1000" value="400" id="sl-fs" oninput="updateDopp()">
-          <span class="slider-val" id="sv-fs">400 Hz</span>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="mode-btn active" id="doppPlayBtn" onclick="toggleDopp()">Play</button>
-          <button class="mode-btn" onclick="resetDopp()">Reset</button>
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Calculated Frequencies</div>
-        <div class="readout-grid" style="margin-top:0">
-          <div class="readout"><div class="readout-label">f source</div><div class="readout-val" id="ro-fs2">400<span>Hz</span></div></div>
-          <div class="readout"><div class="readout-label">f (ahead)</div><div class="readout-val" id="ro-fahead">—<span>Hz</span></div></div>
-          <div class="readout"><div class="readout-label">f (behind)</div><div class="readout-val" id="ro-fbehind">—<span>Hz</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/doppler.js"></script>
 </div>
 
 <!-- PRACTICE TAB -->
@@ -538,124 +509,7 @@
     if(!id.startsWith('I')){scoreCount+=result==='correct'?1:0;answered++;if(answered>=8){document.getElementById('score-big').textContent=scoreCount+'/8';document.getElementById('score-banner').classList.add('show');}}
   }
 
-  // SIMULATION
-  let doppRunning=false,doppRaf=null,doppInited=false;
-  let doppT=0,doppLastT=null;
-  let waves=[];
-  let srcX=50;
-
-  function updateDopp(){
-    const vs=+document.getElementById('sl-vs').value;
-    const fs=+document.getElementById('sl-fs').value;
-    document.getElementById('sv-vs').textContent=vs+' m·s⁻¹';
-    document.getElementById('sv-fs').textContent=fs+' Hz';
-    const v=340;
-    const fahead=(v/(v-Math.min(vs,v-1)))*fs;
-    const fbehind=(v/(v+vs))*fs;
-    document.getElementById('ro-fs2').innerHTML=fs+'<span>Hz</span>';
-    document.getElementById('ro-fahead').innerHTML=(vs<v?fahead.toFixed(0):'∞')+'<span>Hz</span>';
-    document.getElementById('ro-fbehind').innerHTML=fbehind.toFixed(0)+'<span>Hz</span>';
-    if(doppInited) drawDopp();
-  }
-
-  function initDopp(){
-    if(!doppInited){doppInited=true;waves=[];srcX=50;updateDopp();}
-  }
-
-  function resetDopp(){
-    if(doppRaf){cancelAnimationFrame(doppRaf);doppRaf=null;}
-    doppRunning=false;doppT=0;doppLastT=null;waves=[];srcX=50;
-    document.getElementById('doppPlayBtn').textContent='Play';
-    updateDopp();
-  }
-
-  function toggleDopp(){
-    if(doppRunning){cancelAnimationFrame(doppRaf);doppRunning=false;document.getElementById('doppPlayBtn').textContent='Play';return;}
-    doppRunning=true;doppLastT=null;document.getElementById('doppPlayBtn').textContent='Pause';
-    doppRaf=requestAnimationFrame(doppStep);
-  }
-
-  let waveTimer=0;
-  function doppStep(ts){
-    if(!doppRunning) return;
-    if(doppLastT===null){doppLastT=ts;doppRaf=requestAnimationFrame(doppStep);return;}
-    const dt=Math.min((ts-doppLastT)/1000,0.05);doppLastT=ts;
-    const canvas=document.getElementById('doppCanvas');
-    const W=canvas.clientWidth||800;
-    const vs=+document.getElementById('sl-vs').value;
-    const fs=+document.getElementById('sl-fs').value;
-    const vSound=340;
-    const displayScale=W/680;
-    const srcSpeed=vs*displayScale*0.8;
-
-    srcX+=srcSpeed*dt;
-    if(srcX>W+30) srcX=0;
-
-    waveTimer+=dt;
-    // Wavefronts are drawn once per 'display period': 1 per 40 ms at 400 Hz, scaled with fs so a higher
-    // frequency visibly packs the fronts closer together (the true period is far shorter than one frame)
-    const period=Math.max(0.025, 16/fs);
-    if(waveTimer>=period){
-      waveTimer=0;
-      waves.push({cx:srcX,cy:160,r:2,speed:vSound*displayScale*0.8});
-    }
-    waves.forEach(w=>{w.r+=w.speed*dt;});
-    waves=waves.filter(w=>w.r<W*1.5);
-
-    drawDopp();
-    doppRaf=requestAnimationFrame(doppStep);
-  }
-
-  function drawDopp(){
-    const canvas=document.getElementById('doppCanvas');
-    const dpr=window.devicePixelRatio||1;
-    const W=canvas.clientWidth||800,H=320;
-    canvas.width=W*dpr;canvas.height=H*dpr;
-    canvas.style.height=H+'px';
-    const ctx=canvas.getContext('2d');
-    ctx.setTransform(1,0,0,1,0,0);
-    ctx.scale(dpr,dpr);
-    ctx.clearRect(0,0,W,H);
-
-    // Background
-    ctx.fillStyle='rgba(96,165,250,0.03)';ctx.fillRect(0,0,W,H);
-
-    // Draw wavefronts
-    waves.forEach(w=>{
-      ctx.beginPath();ctx.arc(w.cx,w.cy,w.r,0,Math.PI*2);
-      ctx.strokeStyle='rgba(96,165,250,0.30)';ctx.lineWidth=1.5;ctx.stroke();
-    });
-
-    // Draw source
-    const sy=160;
-    ctx.beginPath();ctx.arc(srcX,sy,12,0,Math.PI*2);
-    ctx.fillStyle='rgba(248,113,113,0.4)';ctx.fill();
-    ctx.strokeStyle='#f87171';ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle='#fff';ctx.font='bold 12px JetBrains Mono';ctx.textAlign='center';
-    ctx.fillText('SRC',srcX,sy+3);
-
-    // Arrow indicating motion
-    const vs=+document.getElementById('sl-vs').value;
-    if(vs>0){
-      ctx.strokeStyle='rgba(248,113,113,0.6)';ctx.fillStyle='rgba(248,113,113,0.6)';ctx.lineWidth=1.5;
-      ctx.beginPath();ctx.moveTo(srcX+14,sy);ctx.lineTo(srcX+30,sy);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(srcX+30,sy);ctx.lineTo(srcX+23,sy-4);ctx.lineTo(srcX+23,sy+4);ctx.closePath();ctx.fill();
-    }
-
-    // Observer dot (stationary, right side)
-    const obsX=W-40;
-    ctx.beginPath();ctx.arc(obsX,sy,8,0,Math.PI*2);
-    ctx.fillStyle='rgba(134,239,172,0.4)';ctx.fill();
-    ctx.strokeStyle='#86efac';ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle='#fff';ctx.font='bold 12px JetBrains Mono';ctx.textAlign='center';
-    ctx.fillText('',obsX,sy+3);
-
-    // Labels
-    ctx.fillStyle='rgba(255,255,255,0.25)';ctx.font='12px JetBrains Mono';ctx.textAlign='center';
-    ctx.fillText('→ direction of motion',W/2,H-10);
-  }
-
-  window.addEventListener('resize',()=>{if(doppInited)drawDopp();});
+function initDopp(){} // the simulation is assets/explore/doppler.js
 </script>
   <script>
 (function(){
