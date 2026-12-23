@@ -1,4 +1,4 @@
-// WRO 2026 Game Mat Planner — main app
+// WRO Game Mat Planner — main app
 // Initialises the static SVG overlay (grid, ruler, zones, dimensions) and
 // wires up the toolbar, measurement tools, save/load, code export, print,
 // custom robot presets, saved-path comparison, and the scoring estimator.
@@ -7,10 +7,10 @@
   'use strict';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const STORAGE_KEY = 'wro2026-gamemat-planner';
-  const CUSTOM_ROBOTS_KEY = 'wro2026-custom-robots';
-  const SAVED_PATHS_KEY = 'wro2026-saved-paths';
-  const SCORING_KEY = 'wro2026-scoring-state';
+  const STORAGE_KEY = window.WRO_SEASON.key('measurements');
+  const CUSTOM_ROBOTS_KEY = 'wro2026-custom-robots'; // shared by every mat and season; the name is just history
+  const SAVED_PATHS_KEY = window.WRO_SEASON.key('saved-paths');
+  const SCORING_KEY = window.WRO_SEASON.key('scoring');
 
   function el(tag, attrs = {}, parent = null) {
     const e = document.createElementNS(SVG_NS, tag);
@@ -117,6 +117,11 @@
     const W = window.WRO_MAT.width, H = window.WRO_MAT.height;
     const svg = document.getElementById('overlaySvg');
 
+    // The mat's real size sets the stage shape and both drawing layers'
+    // coordinates (1 unit = 1 mm), so a different-sized mat stays in register.
+    document.getElementById('stage').style.aspectRatio = `${W} / ${H}`;
+    [svg, document.getElementById('measureSvg')].forEach(s => s.setAttribute('viewBox', `0 0 ${W} ${H}`));
+
     // -- minor grid (50 mm) --
     const minor = el('g', { class: 'grid-minor' }, svg);
     for (let x = 50; x < W; x += 50) el('line', { x1: x, y1: 0, x2: x, y2: H }, minor);
@@ -207,27 +212,8 @@
       }
     });
 
-    // -- 3D-printed mosaic frame (Senior only): the physical object itself,
-    // not just its mount zone -- traced from the official 3D-print file, see
-    // elements-senior.js. Static because the frame's shape never changes;
-    // program.js draws the coloured tile that's landed in a pocket on top
-    // of this, once the walker has actually placed one there. --
-    if (window.WRO_ELEMENTS) {
-      const E = window.WRO_ELEMENTS;
-      const frameLayer = el('g', { class: 'frame-layer' }, svg);
-      el('rect', {
-        class: 'frame-body',
-        x: E.frameOuter.x, y: E.frameOuter.y, width: E.frameOuter.w, height: E.frameOuter.h, rx: 10,
-      }, frameLayer);
-      const pocketHalf = E.FRAME_POCKET_MM / 2;
-      E.frameSlots.forEach(slot => {
-        el('rect', {
-          class: 'frame-pocket',
-          x: slot.x - pocketHalf, y: slot.y - pocketHalf,
-          width: E.FRAME_POCKET_MM, height: E.FRAME_POCKET_MM, rx: 3,
-        }, frameLayer);
-      });
-    }
+    // -- fixed game objects, if this season's game has any --
+    if (window.WRO_GAME) window.WRO_GAME.drawFixed(el, svg);
   }
 
   function zoneBBox(z) {
@@ -671,7 +657,7 @@
       });
     }
   }
-  // Lets program.js's route-simulation push tool/mosaic/cement counts into
+  // Lets program.js's route-simulation push its game results into
   // the same localStorage the panel reads, then ask it to redraw.
   window.WRO_SCORING_REFRESH = buildScoringPanel;
 
@@ -717,7 +703,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `wro2026-path.${ext}`;
+      a.download = `${window.WRO_SEASON.filePrefix}-path.${ext}`;
       a.click();
       URL.revokeObjectURL(url);
     });

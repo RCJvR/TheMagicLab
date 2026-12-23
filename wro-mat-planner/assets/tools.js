@@ -1,4 +1,4 @@
-// WRO 2026 Game Mat Planner — measurement tool logic
+// WRO Game Mat Planner — measurement tool logic
 // Exposes: window.WRO_TOOLS
 
 (function(){

@@ -1,4 +1,4 @@
-// WRO 2026 Game Mat Planner — shared undo/redo history
+// WRO Game Mat Planner — shared undo/redo history
 // A single global stack that tools.js and program.js both push snapshots
 // onto, so Ctrl+Z / Ctrl+Y undo whichever module the user last edited
 // (drawing a measurement, editing the route, or placing the robot) rather

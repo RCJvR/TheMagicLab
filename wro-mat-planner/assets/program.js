@@ -1,4 +1,4 @@
-// WRO 2026 Game Mat Planner — route/program planner + PyBricks export
+// WRO Game Mat Planner — route/program planner + PyBricks export
 // Builds an ordered sequence of abstract robot actions (drive, turn,
 // attachment-motor lift/drop, line follow, wait, comment) and exports it
 // as starter PyBricks code (SPIKE Prime / Robot Inventor style — DriveBase
@@ -7,7 +7,10 @@
 window.WRO_PROGRAM = (function() {
   'use strict';
 
-  const STORAGE_KEY = 'wro2026-program';
+  const STORAGE_KEY = window.WRO_SEASON.key('program');
+  // The season's game (objects the robot moves, extra step types), if this
+  // mat has one -- see game-senior.js. null on mats without.
+  const GAME = window.WRO_GAME || null;
   const PORTS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -82,12 +85,6 @@ window.WRO_PROGRAM = (function() {
   function defaultWalker() {
     return { ref: 'center', start: null, stepIndex: 0 };
   }
-  // 12 frame slots, each 'empty' (not configured) or a tile colour -- the
-  // real layout is set by a paper pattern placed under the frame each
-  // round, so this has to be entered per practice run, not hardcoded.
-  function defaultMosaicPattern() {
-    return new Array(12).fill('empty');
-  }
 
   function loadState() {
     try {
@@ -98,12 +95,12 @@ window.WRO_PROGRAM = (function() {
           steps: parsed.steps || [],
           config: Object.assign(defaultConfig(), parsed.config || {}),
           walker: Object.assign(defaultWalker(), parsed.walker || {}),
-          mosaicPattern: Array.isArray(parsed.mosaicPattern) && parsed.mosaicPattern.length === 12
-            ? parsed.mosaicPattern : defaultMosaicPattern(),
+          // Routes saved before `game` existed kept its fields at the top level.
+          game: GAME ? GAME.loadSettings(parsed.game || parsed) : null,
         };
       }
     } catch { /* fall through to default */ }
-    return { steps: [], config: defaultConfig(), walker: defaultWalker(), mosaicPattern: defaultMosaicPattern() };
+    return { steps: [], config: defaultConfig(), walker: defaultWalker(), game: GAME ? GAME.loadSettings({}) : null };
   }
   function persist(state) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -698,11 +695,6 @@ window.WRO_PROGRAM = (function() {
   }
   const REF_LABELS = { center: 'Centre', front: 'Front', back: 'Back', left: 'Left side', right: 'Right side' };
 
-  function toolName(toolId) {
-    const t = window.WRO_ELEMENTS && window.WRO_ELEMENTS.tools.find(t => t.id === toolId);
-    return t ? t.name : toolId;
-  }
-
   function describeStep(step) {
     switch (step.type) {
       case 'drive':
@@ -736,88 +728,22 @@ window.WRO_PROGRAM = (function() {
         return `Back motor: ${step.action} ${step.degrees}°`;
       case 'lineFollow':
         return `Line follow ${step.distanceMm} mm`;
-      case 'pickupTool':
-        return `Pick up ${toolName(step.toolId)}`;
-      case 'deliverTool':
-        return `Deliver ${toolName(step.toolId)}`;
-      case 'pickupTile':
-        return `Pick up ${step.colour} tile`;
-      case 'placeTile':
-        return `Place tile in frame slot ${step.slot + 1}`;
-      case 'settleCement':
-        return `Settle ${step.count}× ${step.colour} cement`;
       case 'wait':
         return `Wait ${step.seconds} s`;
       case 'comment':
         return `# ${step.text}`;
       default:
-        return step.type;
+        return (GAME && GAME.describeStep(step)) || step.type;
     }
   }
 
-  // ---- game-element inventory: which tiles/cement/tools have been picked
-  // up, are being carried, or delivered/settled -- a pure function of step
-  // history up to `idx`, mirroring poseAtIndex/sizeStateAtIndex so it can be
-  // recomputed for any point the walker is scrubbed to. Senior-only
-  // (window.WRO_ELEMENTS is undefined on the Elementary page).
-  function defaultInventory() {
-    if (!window.WRO_ELEMENTS) return null;
-    const tilePool = {}, cementLoose = {}, cementSettled = {}, toolsAtPad = {};
-    window.WRO_ELEMENTS.TILE_COLOURS.forEach(c => { tilePool[c] = 6; });
-    window.WRO_ELEMENTS.CEMENT_COLOURS.forEach(c => { cementLoose[c] = 10; cementSettled[c] = 0; });
-    window.WRO_ELEMENTS.tools.forEach(t => { toolsAtPad[t.id] = true; });
-    return {
-      tilePool, cementLoose, cementSettled, toolsAtPad,
-      toolsDelivered: {},
-      frameSlots: new Array(12).fill(null), // null | { colour, correct: true|false|null }
-      carrying: [], // { type:'tile', colour } | { type:'tool', id }
-    };
-  }
-  function applyElementStep(inv, step, mosaicPattern) {
-    if (step.type === 'pickupTile') {
-      if (inv.tilePool[step.colour] > 0) {
-        inv.tilePool[step.colour]--;
-        inv.carrying.push({ type: 'tile', colour: step.colour });
-      }
-    } else if (step.type === 'placeTile') {
-      if (inv.frameSlots[step.slot] == null) {
-        const want = mosaicPattern[step.slot];
-        // Prefer a carried tile matching the target slot's colour -- a
-        // grabber that lifts 6 same-colour tiles at once usually carries
-        // more than a single slot needs, so leftovers from an earlier
-        // colour batch can still be sitting in `carrying` when a later
-        // batch starts placing. Falls back to FIFO (oldest first) when the
-        // slot's colour isn't known yet (pattern not set) or no carried
-        // tile matches, same as the old colour-blind behaviour.
-        let ci = want !== 'empty' ? inv.carrying.findIndex(c => c.type === 'tile' && c.colour === want) : -1;
-        if (ci === -1) ci = inv.carrying.findIndex(c => c.type === 'tile');
-        if (ci !== -1) {
-          const item = inv.carrying.splice(ci, 1)[0];
-          const correct = want === 'empty' ? null : (want === item.colour);
-          inv.frameSlots[step.slot] = { colour: item.colour, correct };
-        }
-      }
-    } else if (step.type === 'pickupTool') {
-      if (inv.toolsAtPad[step.toolId]) {
-        inv.toolsAtPad[step.toolId] = false;
-        inv.carrying.push({ type: 'tool', id: step.toolId });
-      }
-    } else if (step.type === 'deliverTool') {
-      const ci = inv.carrying.findIndex(c => c.type === 'tool' && c.id === step.toolId);
-      if (ci !== -1) {
-        inv.carrying.splice(ci, 1);
-        inv.toolsDelivered[step.toolId] = true;
-      }
-    } else if (step.type === 'settleCement') {
-      const n = Math.min(step.count, inv.cementLoose[step.colour]);
-      inv.cementLoose[step.colour] -= n;
-      inv.cementSettled[step.colour] += n;
-    }
-  }
-  function inventoryAtIndex(steps, idx, mosaicPattern) {
-    const inv = defaultInventory();
-    if (!inv) return null;
-    for (let i = 0; i < idx; i++) applyElementStep(inv, steps[i], mosaicPattern);
+  // ---- game objects: what has been picked up, is being carried or has been
+  // delivered -- a pure function of step history up to `idx`, mirroring
+  // poseAtIndex/sizeStateAtIndex so it can be recomputed for any point the
+  // walker is scrubbed to. ----
+  function inventoryAtIndex(steps, idx, gameSettings) {
+    const inv = GAME.createInventory();
+    for (let i = 0; i < idx; i++) GAME.applyStep(inv, steps[i], gameSettings);
     return inv;
   }
 
@@ -919,18 +845,14 @@ window.WRO_PROGRAM = (function() {
           L.push(`# TODO line_follow(${step.distanceMm})  -- PyBricks has no built-in line follower;`);
           L.push(`#      implement using your colour/reflect sensor readings`);
           break;
-        case 'pickupTool':
-        case 'deliverTool':
-        case 'pickupTile':
-        case 'placeTile':
-        case 'settleCement':
-          L.push(`# --- ${note}: add your gripper/mechanism call here ---`);
-          break;
         case 'wait':
           L.push(`wait(${Math.round(step.seconds * 1000)})  # ${note}`);
           break;
         case 'comment':
           L.push(`# ${step.text}`);
+          break;
+        default: // the season's own game steps
+          L.push(`# --- ${note}: add your gripper/mechanism call here ---`);
           break;
       }
     });
@@ -1022,13 +944,6 @@ window.WRO_PROGRAM = (function() {
   }
 
   function parsePyBricksCode(code) {
-    const TILE_COLOURS = (window.WRO_ELEMENTS && window.WRO_ELEMENTS.TILE_COLOURS) || ['white', 'green', 'blue', 'yellow'];
-    const colourAlt = TILE_COLOURS.join('|');
-    function toolIdByName(name) {
-      if (!window.WRO_ELEMENTS) return name;
-      const t = window.WRO_ELEMENTS.tools.find(t => t.name === name);
-      return t ? t.id : name;
-    }
     function countIndent(line) {
       return line.match(/^[ \t]*/)[0].replace(/\t/g, '    ').length;
     }
@@ -1538,14 +1453,10 @@ window.WRO_PROGRAM = (function() {
       // Comment-only action stubs: "# --- <note>: add your ... call here ---"
       if ((m = trimmed.match(/^#\s*---\s*(.+?):\s*add your (?:unfolding mechanism|gripper\/mechanism|wall-squaring drive) call here\s*---/))) {
         const note = m[1];
-        let n;
         if (note === 'Unfold to open size') return { type: 'unfold' };
         if (note.startsWith('Drive into wall to square')) return { type: 'squareToWall', reverse: note.startsWith('Drive into wall to square (reverse)') };
-        if ((n = note.match(new RegExp(`^Pick up (${colourAlt}) tile$`)))) return { type: 'pickupTile', colour: n[1] };
-        if ((n = note.match(/^Place tile in frame slot (\d+)$/))) return { type: 'placeTile', slot: parseInt(n[1], 10) - 1 };
-        if ((n = note.match(new RegExp(`^Settle (\\d+)\\u00d7 (${colourAlt}) cement$`)))) return { type: 'settleCement', count: parseInt(n[1], 10), colour: n[2] };
-        if ((n = note.match(/^Pick up (.+)$/))) return { type: 'pickupTool', toolId: toolIdByName(n[1]) };
-        if ((n = note.match(/^Deliver (.+)$/))) return { type: 'deliverTool', toolId: toolIdByName(n[1]) };
+        const gameStep = GAME && GAME.parseNote(note);
+        if (gameStep) return gameStep;
         warnings.push(`Unrecognised action stub: "${trimmed}"`);
         return null;
       }
@@ -1884,57 +1795,13 @@ window.WRO_PROGRAM = (function() {
       configBox.style.display = configBox.style.display === 'none' ? '' : 'none';
     });
 
-    // ---- mosaic frame pattern configurator (Senior-only: WRO_ELEMENTS is
-    // undefined on the Elementary page) ----
-    if (window.WRO_ELEMENTS) {
-      const patternToggle = document.getElementById('mosaicPatternToggle');
-      const patternBox = document.getElementById('mosaicPatternBox');
-      const patternGrid = document.getElementById('mosaicPatternGrid');
-      const CYCLE = ['empty', 'white', 'green', 'blue', 'yellow'];
-
-      patternToggle.style.display = '';
-      function renderPatternGrid() {
-        patternGrid.innerHTML = '';
-        state.mosaicPattern.forEach((colour, i) => {
-          const btn = h('button', {
-            type: 'button', class: 'mosaic-slot', 'data-colour': colour,
-            title: `Slot ${i + 1}: ${colour === 'empty' ? 'not set' : colour} — click to cycle`,
-          }, patternGrid);
-          btn.textContent = colour === 'empty' ? String(i + 1) : '';
-          btn.addEventListener('click', () => {
-            const next = CYCLE[(CYCLE.indexOf(state.mosaicPattern[i]) + 1) % CYCLE.length];
-            state.mosaicPattern[i] = next;
-            persist(state);
-            renderPatternGrid();
-            renderWalker(); // re-checks already-placed tiles' correctness against the new pattern
-          });
-        });
-      }
-      renderPatternGrid();
-      patternToggle.addEventListener('click', () => {
-        patternBox.style.display = patternBox.style.display === 'none' ? '' : 'none';
-      });
-
-      // Rolls a fresh layout the same way the real event does -- a paper
-      // pattern swapped in before the run -- rather than making you click
-      // through 12 slots by hand every practice attempt.
-      const randomBtn = document.getElementById('mosaicPatternRandomBtn');
-      if (randomBtn) {
-        randomBtn.addEventListener('click', () => {
-          const colours = window.WRO_ELEMENTS.TILE_COLOURS;
-          state.mosaicPattern = state.mosaicPattern.map(() => colours[Math.floor(Math.random() * colours.length)]);
-          persist(state);
-          renderPatternGrid();
-          renderWalker();
-        });
-      }
-
-      const frameSlotSel = document.getElementById('stepFrameSlot');
-      window.WRO_ELEMENTS.frameSlots.forEach((slot, i) => {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = `Slot ${i + 1}`;
-        frameSlotSel.appendChild(opt);
+    // ---- the season's own controls ----
+    if (GAME) {
+      GAME.initControls({
+        h,
+        settings: state.game,
+        // Saves, then redraws the walker so objects already placed are re-checked.
+        onChange() { persist(state); renderWalker(); },
       });
     }
 
@@ -1943,10 +1810,10 @@ window.WRO_PROGRAM = (function() {
     const fields = Array.from(document.querySelectorAll('.program-field'));
     // 'lineFollowPath' draws its options from paths saved via the SAVE PATH
     // button (tools.js measurements, not this file's own state) -- shares
-    // localStorage's 'wro2026-saved-paths' key with app.js's own
+    // this mat's 'saved-paths' localStorage key with app.js's own
     // loadSavedPaths() rather than importing it, same loose-coupling
     // pattern already used for the scoring panel handoff.
-    const SAVED_PATHS_KEY = 'wro2026-saved-paths';
+    const SAVED_PATHS_KEY = window.WRO_SEASON.key('saved-paths');
     function loadSavedPathsForStep() {
       try {
         const raw = localStorage.getItem(SAVED_PATHS_KEY);
@@ -2010,15 +1877,6 @@ window.WRO_PROGRAM = (function() {
       stepLineMode.addEventListener('change', syncLineMode);
       syncLineMode();
     }
-    // These only exist on the Senior page (index.html) -- null here on
-    // Elementary, which is fine, since the dropdown there has no options
-    // that reach the branches below that read them.
-    const stepToolSel = document.getElementById('stepTool');
-    const stepTileColourSel = document.getElementById('stepTileColour');
-    const stepFrameSlotSel = document.getElementById('stepFrameSlot');
-    const stepCementColourSel = document.getElementById('stepCementColour');
-    const stepCementCountInput = document.getElementById('stepCementCount');
-
     const stepsList = document.getElementById('programSteps');
     const actionsBox = document.getElementById('programActions');
     const stepAddBtn = document.getElementById('stepAddBtn');
@@ -2184,21 +2042,14 @@ window.WRO_PROGRAM = (function() {
       } else if (t === 'frontMotor' || t === 'backMotor') {
         step.degrees = Math.abs(parseFloat(degreesInput.value) || 0);
         step.action = motorActionSel.value;
-      } else if (t === 'pickupTool' || t === 'deliverTool') {
-        step.toolId = stepToolSel.value;
-      } else if (t === 'pickupTile') {
-        step.colour = stepTileColourSel.value;
-      } else if (t === 'placeTile') {
-        step.slot = parseInt(stepFrameSlotSel.value, 10) || 0;
-      } else if (t === 'settleCement') {
-        step.colour = stepCementColourSel.value;
-        step.count = Math.max(1, Math.min(10, parseInt(stepCementCountInput.value, 10) || 1));
       } else if (t === 'wait') {
         step.seconds = parseFloat(secondsInput.value) || 0;
       } else if (t === 'comment') {
         step.text = commentInput.value.trim();
         if (!step.text) return;
         commentInput.value = '';
+      } else if (GAME) {
+        Object.assign(step, GAME.readStepFields(t));
       }
       pushHistory();
       if (insertAtIndex != null) {
@@ -2242,7 +2093,7 @@ window.WRO_PROGRAM = (function() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'wro2026-route.py';
+      a.download = `${window.WRO_SEASON.filePrefix}-route.py`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -2328,124 +2179,20 @@ window.WRO_PROGRAM = (function() {
     const playSpeedSel = document.getElementById('walkerPlaySpeed');
     const readout = document.getElementById('walkerReadout');
 
-    // ---- game-element rendering (tiles/cement/tools/frame) + scoring
-    // tie-in. Senior-only: WRO_ELEMENTS is undefined on Elementary, so all
-    // of this is a no-op there. Real-world sizes (1 LEGO stud = 8mm):
-    // mosaic tile = 4x4 plate (32x32mm), cement = 1x6 plate (48x8mm),
-    // tools = exactly their pickup pad's footprint (elements-senior.js).
-    const COLOUR_HEX = { white: '#e9edf5', green: '#22c55e', blue: '#3b82f6', yellow: '#facc15' };
-    const TILE_MM = 32;
-    const CEMENT_MM = { w: 48, h: 8 };
-    function clearElementsLayer() { if (elementsLayer) elementsLayer.innerHTML = ''; }
-    function carriedItemSize(item) {
-      if (item.type === 'tile') return { w: TILE_MM, h: TILE_MM };
-      const tool = window.WRO_ELEMENTS.tools.find(t => t.id === item.id);
-      return tool ? { w: tool.w, h: tool.h } : { w: 24, h: 24 };
-    }
-    function renderElements(pose, sizeState, inv) {
-      if (!window.WRO_ELEMENTS || !elementsLayer) return;
-      clearElementsLayer();
-      const E = window.WRO_ELEMENTS;
-      const half = TILE_MM / 2;
-
-      E.TILE_COLOURS.forEach(colour => {
-        const positions = E.tiles.filter(t => t.colour === colour);
-        positions.slice(0, inv.tilePool[colour]).forEach(p => {
-          svg('rect', {
-            x: p.x - half, y: p.y - half, width: TILE_MM, height: TILE_MM, rx: 2,
-            class: 'elem-tile', fill: COLOUR_HEX[colour],
-          }, elementsLayer);
-        });
-      });
-
-      E.CEMENT_COLOURS.forEach(colour => {
-        const positions = E.cement.filter(c => c.colour === colour);
-        positions.forEach((p, i) => {
-          const settled = i < inv.cementSettled[colour];
-          svg('rect', {
-            x: p.x - CEMENT_MM.w / 2, y: p.y - CEMENT_MM.h / 2, width: CEMENT_MM.w, height: CEMENT_MM.h, rx: 1.5,
-            class: `elem-cement ${settled ? 'elem-cement-settled' : 'elem-cement-loose'}`,
-            fill: COLOUR_HEX[colour],
-          }, elementsLayer);
-        });
-      });
-
-      E.tools.forEach(tool => {
-        const carried = inv.carrying.some(c => c.type === 'tool' && c.id === tool.id);
-        if (carried) return;
-        const delivered = inv.toolsDelivered[tool.id];
-        let x = tool.x, y = tool.y;
-        if (delivered) {
-          const zone = window.WRO_ZONES.find(z => z.id === tool.target);
-          if (zone) { x = zone.centre.x; y = zone.centre.y; }
-        }
-        const cls = `elem-tool${delivered ? ' elem-tool-delivered' : ''}`;
-        if (tool.shape === 'polygon') {
-          svg('polygon', {
-            points: tool.points.map(p => `${x + p.x},${y + p.y}`).join(' '),
-            class: cls,
-          }, elementsLayer);
-        } else {
-          svg('rect', {
-            x: x - tool.w / 2, y: y - tool.h / 2, width: tool.w, height: tool.h, rx: 4,
-            class: cls,
-          }, elementsLayer);
-        }
-      });
-
-      inv.frameSlots.forEach((filled, i) => {
-        if (!filled) return;
-        const slot = E.frameSlots[i];
-        const correctness = filled.correct === true ? 'correct' : filled.correct === false ? 'incorrect' : 'unknown';
-        svg('rect', {
-          x: slot.x - half, y: slot.y - half, width: TILE_MM, height: TILE_MM, rx: 3,
-          class: `elem-frame-tile elem-frame-tile-${correctness}`, fill: COLOUR_HEX[filled.colour],
-        }, elementsLayer);
-      });
-
-      if (pose && inv.carrying.length) {
-        const rad = pose.heading * Math.PI / 180;
-        const fwd = { x: Math.sin(rad), y: -Math.cos(rad) };
-        const right = { x: Math.cos(rad), y: Math.sin(rad) };
-        const sizes = inv.carrying.map(carriedItemSize);
-        const maxW = Math.max(...sizes.map(s => s.w));
-        const out = tools.getRobotFootprint(sizeState).w / 2 + maxW / 2 + 14;
-        const totalAlong = sizes.reduce((s, sz) => s + sz.h, 0) + (sizes.length - 1) * 6;
-        let cursor = -totalAlong / 2;
-        inv.carrying.forEach((item, i) => {
-          const sz = sizes[i];
-          const along = cursor + sz.h / 2;
-          cursor += sz.h + 6;
-          const px = pose.x - right.x * out + fwd.x * along;
-          const py = pose.y - right.y * out + fwd.y * along;
-          const colour = item.type === 'tile' ? COLOUR_HEX[item.colour] : '#cbd5e1';
-          svg('rect', { x: px - sz.w / 2, y: py - sz.h / 2, width: sz.w, height: sz.h, rx: 2, class: 'elem-carried', fill: colour }, elementsLayer);
-        });
-      }
-    }
-
-    // Writes the tool/mosaic/cement scoring fields the simulation
-    // understands into the same localStorage key the scoring panel reads,
-    // then asks it to redraw. Only touches those specific fields -- the
-    // barrier bonus checkboxes (which the simulation doesn't model) stay
-    // fully under manual control.
-    function syncScoringFromInventory(inv) {
-      if (!window.WRO_ELEMENTS) return;
+    // ---- game objects: drawn by the season's game file, which can also fill
+    // in the parts of the score it can work out. Reads and writes the scoring
+    // panel's own localStorage key, then asks the panel to redraw. ----
+    const SCORING_KEY = window.WRO_SEASON.key('scoring');
+    function renderGame(pose, sizeState, stepIndex) {
+      if (!GAME || !elementsLayer) return;
+      const inv = inventoryAtIndex(state.steps, stepIndex, state.game);
+      elementsLayer.innerHTML = '';
+      GAME.render({ svg, layer: elementsLayer, inv, pose, footprint: tools.getRobotFootprint(sizeState) });
       try {
-        const raw = localStorage.getItem('wro2026-scoring-state');
+        const raw = localStorage.getItem(SCORING_KEY);
         const score = raw ? JSON.parse(raw) : {};
-        window.WRO_ELEMENTS.tools.forEach(t => {
-          score[t.scoringId] = inv.toolsDelivered[t.id] ? 'full' : 'none';
-        });
-        let correct = 0, incorrect = 0;
-        inv.frameSlots.forEach(slot => {
-          if (!slot || slot.correct == null) return;
-          if (slot.correct) correct++; else incorrect++;
-        });
-        score.mosaic_correct = correct;
-        score.mosaic_incorrect = incorrect;
-        window.WRO_ELEMENTS.CEMENT_COLOURS.forEach(c => { score['cement_' + c] = inv.cementSettled[c]; });
-        localStorage.setItem('wro2026-scoring-state', JSON.stringify(score));
+        GAME.updateScore(score, inv);
+        localStorage.setItem(SCORING_KEY, JSON.stringify(score));
         if (window.WRO_SCORING_REFRESH) window.WRO_SCORING_REFRESH();
       } catch { /* scoring sync is best-effort */ }
     }
@@ -2701,11 +2448,7 @@ window.WRO_PROGRAM = (function() {
         } else {
           clearWalkerLayer();
         }
-        if (window.WRO_ELEMENTS) {
-          const inv = inventoryAtIndex(state.steps, appliedStepIndex(), state.mosaicPattern);
-          renderElements(pose, sizeState, inv);
-          syncScoringFromInventory(inv);
-        }
+        renderGame(pose, sizeState, appliedStepIndex());
         updateReadout();
       };
 

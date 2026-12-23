@@ -1,4 +1,4 @@
-/* WRO 2026 Game Mat Planner — styles.css
+/* WRO Game Mat Planner — styles.css
    Restyled to match The Magic Lab's design system (dark, Cabinet Grotesk /
    JetBrains Mono, robotics orange-red accent — same family as Robot Realm). */
 
@@ -356,7 +356,7 @@ nav.app-nav {
 .stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 2362 / 1143;
+  aspect-ratio: 2362 / 1143; /* until app.js sets it from WRO_MAT */
   background: #0a0e1c;
   overflow: hidden;
   border-radius: var(--radius-lg);

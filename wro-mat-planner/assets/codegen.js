@@ -1,4 +1,4 @@
-// WRO 2026 Game Mat Planner — code export
+// WRO Game Mat Planner — code export
 // Converts paths/poses into starter robot code in several styles.
 
 (function() {
@@ -34,7 +34,7 @@
   function generatePython(paths, opts) {
     const robotSize = opts.robotSize || 250;
     let out = '';
-    out += `# ${document.title || 'WRO 2026 Game Mat Planner'} - generated path code (Python / Spike Prime style)\n`;
+    out += `# ${document.title || 'WRO Game Mat Planner'} - generated path code (Python / Spike Prime style)\n`;
     out += `# Mat origin (0,0) is top-left. Heading 0deg = up; 90deg = right.\n`;
     out += `# Robot footprint: ${robotSize} x ${robotSize} mm\n`;
     out += `# These are placeholder calls — adapt forward()/turn_right()/turn_left() to your robot's API.\n\n`;
@@ -72,7 +72,7 @@
 
   function generateWordBlocks(paths, opts) {
     let out = '';
-    const title = `${document.title || 'WRO 2026 Game Mat Planner'} - Word Blocks pseudocode (EV3 / Spike style)`;
+    const title = `${document.title || 'WRO Game Mat Planner'} - Word Blocks pseudocode (EV3 / Spike style)`;
     out += `${title}\n`;
     out += `${'='.repeat(title.length)}\n\n`;
     paths.forEach((path, idx) => {
