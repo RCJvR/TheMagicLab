@@ -54,8 +54,8 @@
   const TBX = 150, TBY = 150, rows = [['MAGIC LAB ENGINEERING', ''], ['TITLE: BEARING BRACKET', 'DRG No: MLE-104'], ['MATERIAL: CAST IRON', 'SCALE: 1:1'], ['DRAWN: T. MOKOENA  2025-02-03', 'SHEET 1 OF 1'], ['CHECKED: A. VAN WYK', '3RD ANGLE']];
   const tb = [rect(TBX, TBY, TBX + 150, TBY + 40, 'A'), ...rows.slice(1).map((r, i) => L([TBX, TBY + 8 * (i + 1)], [TBX + 150, TBY + 8 * (i + 1)], 'B')), L([TBX + 100, TBY + 8], [TBX + 100, TBY + 40], 'B'),
     ...rows.flatMap((r, i) => [lbl([TBX + 2, TBY + 5.5 + 8 * i], r[0], { size: 2.7 }), lbl([TBX + 102, TBY + 5.5 + 8 * i], r[1], { size: 2.7 })]),
-    // 3rd-angle symbol: a cone frustum and its end view (circles to the RIGHT)
-    pl([[TBX + 128, TBY + 33], [TBX + 128, TBY + 37], [TBX + 136, TBY + 38], [TBX + 136, TBY + 32], [TBX + 128, TBY + 33]], 'B'), circ([TBX + 142, TBY + 35], 3, 'B'), circ([TBX + 142, TBY + 35], 1.5, 'B')];
+    // 3rd-angle symbol: a cone frustum and its end view (circles to the LEFT)
+    pl([[TBX + 135, TBY + 34.5], [TBX + 135, TBY + 37.5], [TBX + 143, TBY + 39], [TBX + 143, TBY + 33], [TBX + 135, TBY + 34.5]], 'B'), circ([TBX + 129, TBY + 36], 3, 'B'), circ([TBX + 129, TBY + 36], 1.5, 'B')];
   const rev = [rect(TBX, TBY - 22, TBX + 150, TBY - 4, 'A'), L([TBX, TBY - 16], [TBX + 150, TBY - 16], 'B'), L([TBX + 10, TBY - 22], [TBX + 10, TBY - 4], 'B'), L([TBX + 112, TBY - 22], [TBX + 112, TBY - 4], 'B'),
     lbl([TBX + 2, TBY - 17.5], 'REV', { size: 2.5 }), lbl([TBX + 12, TBY - 17.5], 'DESCRIPTION / BESKRYWING', { size: 2.5 }), lbl([TBX + 114, TBY - 17.5], 'DATE', { size: 2.5 }),
     lbl([TBX + 3, TBY - 8.5], 'A', { size: 2.7 }), lbl([TBX + 12, TBY - 8.5], 'BORE CHANGED FROM Ø18 TO Ø20 H7', { size: 2.6 }), lbl([TBX + 114, TBY - 8.5], '2025-03-10', { size: 2.6 })];
@@ -64,7 +64,7 @@
 
   // the questions: [question, answer, where to point]
   const Q = [
-    ['Which method of projection is used, and how can you tell?', '3rd-angle projection: the symbol in the title block shows the end view on the RIGHT, and the top view is drawn ABOVE the front view.', [TBX + 138, TBY + 35]],
+    ['Which method of projection is used, and how can you tell?', '3rd-angle projection: the symbol in the title block shows the end view (the two circles) on the LEFT of the cone, and the top view is drawn ABOVE the front view.', [TBX + 136, TBY + 36]],
     ['What is the scale of the drawing?', '1:1 (full size).', [TBX + 120, TBY + 21]],
     ['What material is the part made of?', 'Cast iron.', [TBX + 20, TBY + 21]],
     ['What is the overall length of the base?', '100 mm.', F(0, -12)],
@@ -74,7 +74,7 @@
     ['What does "Ø20 H7" mean?', 'A bore of 20 mm diameter with tolerance class H7: a close-fit HOLE tolerance (capital H = hole), so a shaft or bush fits it accurately.', F(10, 60)],
     ['What is the tolerance on the 40 mm width of the upright?', '±0.5 mm (general note 2), so it may measure from 39.5 to 40.5 mm.', F(0, 8)],
     ['What does the symbol under the base mean?', 'Surface texture: the underside must be MACHINED (the bar on the tick) to a roughness of Ra 3.2 µm.', [sx, sy + 4]],
-    ['What size are the radii that are not dimensioned?', 'R2 (general note 3).', [TBX + 30, TBY - 32]],
+    ['What size are the radii that are not dimensioned?', 'R2 (general note 3).', [TBX + 41, TBY - 33], [5.5, 1.2]],
     ['What was changed in revision A, and when?', 'The bore was changed from Ø18 to Ø20 H7, on 2025-03-10.', [TBX + 50, TBY - 9]],
     ['Who drew the drawing, who checked it, and what is the drawing number?', 'Drawn by T. Mokoena, checked by A. van Wyk; drawing number MLE-104.', [TBX + 30, TBY + 29]],
     ['How thick is the upright, and how wide is the base from front to back?', 'The upright is 20 mm thick; the base is 50 mm deep (both from the top view).', T(30, 0)],
@@ -83,7 +83,7 @@
   const steps = [
     { instruction: 'GIVEN: the detail drawing of a bearing bracket, with its title block, revision table and general notes. Study it, then answer the questions one at a time. (Each answer is shown with the feature it refers to.)',
       calloutAt: F(0, 40), reveals: [...fv, ...tv, ...dims, ...notes, ...surf, ...tb, ...rev, ...gen, ...labels] },
-    ...Q.map(([q, a, at], i) => ({ instruction: 'QUESTION ' + (i + 1) + ': ' + q + '  ANSWER: ' + a, calloutAt: at, reveals: [...ring(at), lbl([at[0] + 5, at[1] - 4], String(i + 1), Object.assign({ size: 3.2 }, YEL))] })),
+    ...Q.map(([q, a, at, off = [5, -4]], i) => ({ instruction: 'QUESTION ' + (i + 1) + ': ' + q + '  ANSWER: ' + a, calloutAt: at, reveals: [...ring(at), lbl([at[0] + off[0], at[1] + off[1]], String(i + 1), Object.assign({ size: 3.2 }, YEL))] })),
   ];
   C['analytical-bearing-bracket'] = { id: 'analytical-bearing-bracket', title: 'Analytical: Bearing Bracket Detail Drawing', projection: 'third',
     summary: 'A complete detail drawing (front and top views, dimensions, a fit tolerance, surface texture, title block, revisions and notes) with fourteen questions answered one at a time, exam style.',

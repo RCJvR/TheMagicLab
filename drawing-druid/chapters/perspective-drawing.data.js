@@ -402,6 +402,7 @@
         { kind: 'polygon', points: [P.plan(0, 0), P.plan(W, 0), P.plan(W, D), P.plan(0, D)], lineType: 'A' },
         { kind: 'line', p1: [vw.cx - 6, P.yHL], p2: [vw.cx + W + 22, P.yHL], lineType: 'B' },
         { kind: 'point', at: VP, label: 'VP', size: 1.1 },
+        ...K.spMark(P), ...K.rays(P, [[0, D], [W, D]]), ...K.drops(P, [[0, D, vw.h < 0 ? H : 0], [W, D, vw.h < 0 ? H : 0]]),
         ...[[0, 0], [W, 0], [W, H], [0, H]].map(([u, z]) => ({ kind: 'line', p1: P.persp(u, 0, z), p2: VP, lineType: 'construction' })),
         ...K.perspLines(P, edges, 'A'),
         { kind: 'label', at: [vw.cx + W / 2, yPP - D - 9], text: vw.name, size: 3.6, anchor: 'middle', color: '#fde047' },
@@ -421,7 +422,7 @@
       workbookPrompt: 'Draw the same 30 x 30 x 24 block three times in one-point perspective, changing only the eye height: 60 mm above GL, 12 mm above GL and 14 mm below GL.',
       steps: [
         {
-          id: 1, instruction: 'Draw the PP and GL across the sheet, and the three top views on PP, spaced apart. Each block gets its own SP and VP, at the same distance in front of PP.',
+          id: 1, instruction: 'Draw the PP and GL across the sheet, and the three top views on PP, spaced apart. Each block gets its own SP and VP, at the same distance in front of PP. In the next steps, two visual rays from each SP to the back corners cross PP; drop from there to find the depth.',
           calloutAt: [100, yPP],
           reveals: [
             { kind: 'line', p1: [-10, yPP], p2: [215, yPP], lineType: 'B' }, { kind: 'label', at: [-12, yPP + 1.3], text: 'PP', size: 3.6, anchor: 'end', color: '#e8eaf2' },

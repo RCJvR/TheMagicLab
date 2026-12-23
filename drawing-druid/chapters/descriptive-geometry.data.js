@@ -52,7 +52,7 @@
     const phiVP = angleBetweenVecs([Bp[0] - Ap[0], Bp[1] - Ap[1]], [Q[0] - Ap[0], Q[1] - Ap[1]]);
 
     CONSTRUCTIONS['oblique-true-length'] = {
-      id: 'oblique-true-length', title: 'Oblique Line: True Length',
+      id: 'oblique-true-length', projection: 'first', title: 'Oblique Line: True Length',
       summary: 'Find the true length and true inclination (to the HP and VP) of a line that runs obliquely to every projection plane.',
       bounds: { w: 185, h: 235 },
       workbookPrompt: 'Given the front and top views of line AB, construct its true length and true inclination to the HP (using the top view) and to the VP (using the front view).',
@@ -123,7 +123,7 @@
       reveals.push(
         { kind: 'line', p1: fvA, p2: fvB, lineType: 'A' },
         { kind: 'line', p1: tvA, p2: tvB, lineType: 'A' },
-        { kind: 'label', at: [ox, 18], text: t.name, size: 4.2, anchor: 'start', color: '#fde047' },
+        { kind: 'label', at: [ox, 7], text: t.name, size: 4.2, anchor: 'start', color: '#fde047' },
         { kind: 'label', at: [ox, 104], text: 'True length in:', size: 3.2, anchor: 'start', color: '#94a3b8' },
         { kind: 'label', at: [ox, 109.5], text: t.trueIn, size: 3.2, anchor: 'start', color: '#94a3b8' }
       );
@@ -131,7 +131,7 @@
     });
 
     CONSTRUCTIONS['line-classification'] = {
-      id: 'line-classification', title: 'Line Classification',
+      id: 'line-classification', projection: 'first', title: 'Line Classification',
       summary: 'Four kinds of line, and which view (if any) shows each one at its true length.',
       bounds: { w: 190, h: 122 },
       workbookPrompt: 'For each of the four line types shown, sketch its front and top view, and state which view (if any) shows the true length.',
@@ -159,7 +159,7 @@
     const TL = Math.sqrt(Xb * Xb + Yb * Yb + Zb * Zb);
 
     CONSTRUCTIONS['auxiliary-true-length'] = {
-      id: 'auxiliary-true-length', title: 'True Length by the Auxiliary View Method',
+      id: 'auxiliary-true-length', projection: 'first', title: 'True Length by the Auxiliary View Method',
       summary: 'A second way to find true length — instead of a right-triangle construction, project a genuine auxiliary view via a fold line parallel to the top view, exactly like an auxiliary view of a surface.',
       bounds: { w: 180, h: 220 },
       workbookPrompt: 'Given the front and top views of line AB, find its true length using the auxiliary-view method: a fold line parallel to the top view, with height transferred from the front view.',
@@ -217,7 +217,7 @@
     const arcR = topLen;
 
     CONSTRUCTIONS['rotation-true-length'] = {
-      id: 'rotation-true-length', title: 'True Length by Rotation (Revolution Method)',
+      id: 'rotation-true-length', projection: 'first', title: 'True Length by Rotation (Revolution Method)',
       summary: 'Rotate the line in the top view until it runs parallel to the ground line — it becomes "frontal", so its new front view shows the true length directly, with no extra triangle needed.',
       bounds: { w: 180, h: 200 },
       workbookPrompt: 'Rotate the top view of line AB about A until it is parallel to the ground line, project the rotated end up to the front view, and read the true length directly.',
@@ -281,7 +281,7 @@
     const Tfront = [Ap[0] + f * (Bp[0] - Ap[0]), Ap[1] + f * (Bp[1] - Ap[1])];
 
     CONSTRUCTIONS['point-at-true-distance'] = {
-      id: 'point-at-true-distance', title: 'Locating a Point at a Given True Distance',
+      id: 'point-at-true-distance', projection: 'first', title: 'Locating a Point at a Given True Distance',
       summary: 'Given the true length of a line, mark a required real-world distance along it, then use similar triangles to find that same point on both the front and top views.',
       bounds: { w: 195, h: 240 },
       workbookPrompt: `Given line AB (true length ${TL.toFixed(1)} mm), locate the point T that is exactly ${D} mm from A along the true line, and show T on both the front and top views.`,
@@ -397,7 +397,7 @@
     const P = [Bpp[0] + perpTop[0] * Zb, Bpp[1] + perpTop[1] * Zb];
 
     CONSTRUCTIONS['roof-strut-true-length'] = {
-      id: 'roof-strut-true-length', title: 'True Length of a Roof Strut',
+      id: 'roof-strut-true-length', projection: 'first', title: 'True Length of a Roof Strut',
       summary: 'The true-length technique isn\'t just an abstract exercise — this is exactly how a fabricator works out the real length to cut a diagonal strut connecting a wall-plate to a ridge beam.',
       bounds: { w: 185, h: 225 },
       workbookPrompt: 'A roof strut runs from a wall-plate point to a ridge point, 1200 mm along the wall, 800 mm in depth, and 900 mm in rise (drawn here at 1:25 scale). Find the true length — the actual length the strut must be cut to.',
@@ -482,7 +482,7 @@
     }
 
     CONSTRUCTIONS['three-methods-comparison'] = {
-      id: 'three-methods-comparison', title: 'Comparing the Three True-Length Methods',
+      id: 'three-methods-comparison', projection: 'first', title: 'Comparing the Three True-Length Methods',
       summary: 'The right-triangle method, the rotation method, and the auxiliary-view method are three completely different construction routes — all three must always agree on the same true length.',
       bounds: { w: 215, h: 110 },
       workbookPrompt: 'Using the same oblique line, find its true length by all three methods covered in this chapter, and confirm all three answers match.',

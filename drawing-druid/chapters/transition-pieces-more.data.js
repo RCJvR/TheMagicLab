@@ -95,12 +95,14 @@
     // 3. true lengths
     steps.push({ instruction: 'Name the fold lines by their length in the top view: lines of the same plan length get the same letter (' + classes.map((c, k) => LETTERS[k]).join(', ') + ').',
       calloutAt: Tv([cx, cy, 0]),
-      reveals: lat.slice(0, -1).map(e => { const p = Tv(Bk(e[0])), q = Tv(Tk(e[1])); return lbl([(p[0] + q[0]) / 2 + 1.5, (p[1] + q[1]) / 2 - 1], LETTERS[cls(e)], { size: 2.6, color: '#f472b6' }); }) });
+      reveals: lat.slice(0, -1).map((e, k, all) => { const mid = (g, f) => { const p = Tv(Bk(g[0])), q = Tv(Tk(g[1])); return [p[0] + (q[0] - p[0]) * f + 1.5, p[1] + (q[1] - p[1]) * f - 1]; };
+        const m = mid(e, .5), close = all.slice(0, k).some(g => { const o = mid(g, .5); return Math.hypot(o[0] - m[0], o[1] - m[1]) < 4; });
+        return lbl(close ? mid(e, .28) : m, LETTERS[cls(e)], { size: 2.6, color: '#f472b6' }); }) });
     steps.push({ instruction: 'TRUE-LENGTH DIAGRAM beside the front view: a vertical line ' + h + ' mm high (the height of the piece) and a base line on the XY line.',
       calloutAt: [TLX, GY - h / 2], reveals: [L([TLX, GY], [TLX, GY - h]), L([TLX - 4, GY], [TLX + maxP + 6, GY], 'B'), L([TLX - 3, GY - h], [TLX + 3, GY - h], 'B')] });
     steps.push({ instruction: 'Mark each plan length along the base line from the foot of the vertical, and join it to the top: the hypotenuse is the TRUE LENGTH.',
       calloutAt: [TLX + maxP / 2, GY - h / 2],
-      reveals: classes.flatMap((c, k) => [L([TLX, GY - h], [TLX + c.p, GY], 'C'), lbl([TLX + c.p, GY + 4], LETTERS[k], { size: 2.6, color: '#f472b6' }),
+      reveals: classes.flatMap((c, k) => [L([TLX, GY - h], [TLX + c.p, GY], 'C'), lbl([TLX + c.p, GY + 4 + (classes.slice(0, k).filter(o => Math.abs(o.p - c.p) < 2.5).length % 2) * 3.6], LETTERS[k], { size: 2.6, color: '#f472b6' }),
         lbl([TLX + maxP + 10, GY - h + 4 + k * 4.5], LETTERS[k] + ' = ' + c.l.toFixed(0) + ' mm', { size: 2.8, anchor: 'start', color: '#f472b6' })]) });
     // 4. development
     const DX0 = TLX, DY0 = GY + 16;

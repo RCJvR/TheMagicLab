@@ -173,7 +173,7 @@
     const SV_RIGHT = FV_LEFT - GAP, SV_LEFT = SV_RIGHT - W;
 
     CONSTRUCTIONS['square-pyramid-views'] = {
-      id: 'square-pyramid-views', title: 'Square Pyramid — First-Angle Views',
+      id: 'square-pyramid-views', projection: 'first', title: 'Square Pyramid — First-Angle Views',
       summary: 'Project the three 1st-angle views of a right square pyramid — the base projects true size in the top view, with all four sloped edges visible from directly above.',
       bounds: { w: 190, h: 210 },
       workbookPrompt: 'Draw the front, top and side views of the square pyramid (base 50 mm, height 45 mm) in FIRST-angle projection.',
@@ -320,7 +320,7 @@
     const smoothTrue = G.catmullRomExpand(truePts.concat([truePts[0], truePts[1]]), 6);
 
     CONSTRUCTIONS['cylinder-oblique-true-shape'] = {
-      id: 'cylinder-oblique-true-shape', title: 'Cylinder — True Shape of an Oblique Cut',
+      id: 'cylinder-oblique-true-shape', projection: 'first', title: 'Cylinder — True Shape of an Oblique Cut',
       summary: 'Cut a cylinder with an inclined plane and find the true shape of the cut — an ellipse, found the same way as any inclined true shape: project points around the circle, transfer the true along-slope distance for each.',
       bounds: { w: 175, h: 260 },
       workbookPrompt: 'Draw the cylinder (44 mm diameter, 70 mm tall) cut by an inclined plane, then construct the true shape of the cut surface using 12 points taken from the top-view circle.',
@@ -449,7 +449,7 @@
     const cutTV_CY = TV_CY + R + GAP + cutR;
 
     CONSTRUCTIONS['cone-frustum'] = {
-      id: 'cone-frustum', title: 'Cone — Frustum by a Cutting Plane Parallel to the Base',
+      id: 'cone-frustum', projection: 'first', title: 'Cone — Frustum by a Cutting Plane Parallel to the Base',
       summary: 'A cutting plane parallel to the base needs no true-shape construction at all — it gives a true-size circle directly, unlike the oblique cuts elsewhere in this chapter.',
       bounds: { w: 190, h: 260 },
       workbookPrompt: 'Draw the cone (50 mm base diameter, 60 mm tall) with a cutting plane parallel to the base, 25 mm up from it. Draw the resulting frustum and the true-size circle at the cut.',
@@ -540,9 +540,13 @@
           instruction: 'Hatch the solid material on both sides of the taper — since this is already drawn directly as a sectioned view.',
           calloutAt: [block.x + 15, block.y + 20],
           reveals: [
-            ...hatchRect(block.x, block.y, openL - block.x, block.h, 5),
-            ...hatchRect(openR, block.y, (block.x + block.w) - openR, block.h, 5),
-            ...hatchRect(openL, apexY, openR - openL, (block.y + block.h) - apexY, 5),
+            // one set of lines over the whole block, cut where they cross the hole
+            ...hatchRect(block.x, block.y, block.w, block.h, 5).flatMap(l => {
+              const inHole = ([x, y]) => y < apexY && Math.abs(x - CX) < (OPEN_W / 2) * (apexY - y) / TAPER_D, N = 400, at = t => [l.p1[0] + (l.p2[0] - l.p1[0]) * t, l.p1[1] + (l.p2[1] - l.p1[1]) * t];
+              const out = []; let from = null;
+              for (let i = 0; i <= N; i++) { const solid = !inHole(at(i / N)); if (solid && from == null) from = i / N; if (from != null && (!solid || i === N)) { if (i / N - from > .01) out.push(Object.assign({}, l, { p1: at(from), p2: at(i / N) })); from = null; } }
+              return out;
+            }),
           ],
         },
         {

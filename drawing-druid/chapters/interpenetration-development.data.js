@@ -89,7 +89,7 @@
     const devSmooth = G.catmullRomExpand(devPts, 6);
 
     CONSTRUCTIONS['development-oblique-cylinder'] = {
-      id: 'development-oblique-cylinder', title: 'Development of an Obliquely Cut Cylinder',
+      id: 'development-oblique-cylinder', projection: 'first', title: 'Development of an Obliquely Cut Cylinder',
       summary: 'When a cylinder is cut on the slant, its development is no longer a plain rectangle — the top edge becomes a smooth wave, one full wave per revolution.',
       bounds: { w: 260, h: 190 },
       workbookPrompt: 'Given a cylinder (40 mm diameter) cut by an inclined plane (26 mm drop across the diameter), develop its surface, transferring each of 12 points\' true height onto the stretch-out line.',
@@ -270,7 +270,7 @@
     }
 
     CONSTRUCTIONS['development-square-pyramid'] = {
-      id: 'development-square-pyramid', title: 'Development of a Square Pyramid (True-Length Method)',
+      id: 'development-square-pyramid', projection: 'first', title: 'Development of a Square Pyramid (True-Length Method)',
       summary: 'A pyramid\'s sloping edges are foreshortened in every standard view — their TRUE length must be found first, then swung out by compass to build the fan-shaped development.',
       bounds: { w: 220, h: 175 },
       workbookPrompt: 'Given a square pyramid (30 mm base, 40 mm height), find the true length of a sloping edge, then construct the four-triangle fan development using compass arcs.',

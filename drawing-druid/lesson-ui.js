@@ -22,6 +22,7 @@
   const UI_AF = {
     'Drawing': 'Tekening', '← Previous': '← Vorige', 'Next →': 'Volgende →', 'Step': 'Stap', 'of': 'van',
     'Finished drawing': 'Voltooide tekening', 'All steps': 'Alle stappe', 'Keyboard shortcuts ( ? )': 'Sleutelbordkortpaaie ( ? )',
+    '1st-angle projection': 'Eerstehoekse projeksie', '3rd-angle projection': 'Derdehoekse projeksie',
     'Locked': 'Gesluit', 'Previous step ( ← )': 'Vorige stap ( ← )', 'Next step ( → )': 'Volgende stap ( → )',
   };
   const LANG = {
@@ -194,6 +195,7 @@
       '.dl-track.dense .dl-seg{font-size:0}',
       '.dl-track.dense .dl-seg.current{font-size:11px;flex:0 0 auto;min-width:30px}',
       '.dl-status{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--fm);font-size:12px;color:var(--muted)}',
+      '.dl-proj{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-family:var(--fd);font-weight:700}.dl-proj[hidden]{display:none}.dl-proj svg{height:22px;width:auto;background:#fff;border-radius:4px;padding:1px 3px}',
       '.dl-link{background:none;border:none;padding:2px 0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}',
       '.dl-link:hover{color:var(--text)}',
       '.dl-all{margin-top:12px;font-size:12.5px;color:var(--muted)}',
@@ -279,7 +281,7 @@
     stepper.after(callout);
     const status = document.createElement('div');
     status.className = 'dl-status';
-    status.innerHTML = '<span id="dlStepLabel" aria-live="polite"></span><button type="button" class="dl-link" id="dlKeysBtn">Keyboard shortcuts ( ? )</button>';
+    status.innerHTML = '<span id="dlStepLabel" aria-live="polite"></span><span class="dl-proj" id="dlProj" hidden></span><button type="button" class="dl-link" id="dlKeysBtn">Keyboard shortcuts ( ? )</button>';
     wrap.after(status);
     const all = document.createElement('details');
     all.className = 'dl-all';
@@ -313,7 +315,7 @@
         $('dlPrev').disabled = true; $('dlNext').disabled = true;
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         callout.innerHTML = '<strong>🔒 Locked:</strong> ' + lockedNow;
-        $('dlStepLabel').textContent = T('Locked');
+        $('dlStepLabel').textContent = T('Locked'); $('dlProj').hidden = true;
         show3d(null);
         showCheck(null);
         if (opts.onRender) opts.onRender(id, 0, true);
@@ -351,6 +353,8 @@
       let html = '<strong>' + word + ' ' + step + ' ' + of + ' ' + N + ':</strong> ' + T(s.instruction);
       if (s.measurement && s.measurement.label) html += '<div class="step-measure">📏 ' + s.measurement.label + '</div>';
       callout.innerHTML = html;
+      const pr = CE.projectionOf(md), prEl = $('dlProj');   // 1st or 3rd angle, with its symbol, on every multi-view drawing
+      prEl.hidden = !pr; prEl.innerHTML = pr ? CE.projectionSymbolSvg(pr) + '<span>' + T(pr === 'first' ? '1st-angle projection' : '3rd-angle projection') + '</span>' : '';
       $('dlStepLabel').textContent = step === N ? fin0 : word + ' ' + step + ' ' + of + ' ' + N;
       $('dlPrev').disabled = step <= 1;
       $('dlNext').disabled = step >= N;

@@ -575,7 +575,7 @@
     // civil drawings are 1st angle: in the plan below the elevation the OUTSIDE is at the bottom
     const Pp = (x, d) => [EX + u(x), PY + u(d)];          // d from the inside face towards outside
     CONSTRUCTIONS['steel-window'] = {
-      id: 'steel-window', title: 'Steel Window: Elevation and Plan (1:20)', scale: '1:20',
+      id: 'steel-window', projection: 'first', title: 'Steel Window: Elevation and Plan (1:20)', scale: '1:20',
       summary: 'A steel window with a fixed pane and a side-hung opening sash, drawn in elevation and in a partial plan of a 222 mm load-bearing wall, with the conventional opening-sash symbol and the fibre-cement sill.',
       bounds: { w: 120, h: 130 },
       workbookPrompt: 'Draw, to scale 1:20, the elevation and the partial plan of the 1500 x 1200 steel window in a 222 mm load-bearing wall. Show the frame, the fixed pane, the opening sash with its symbol and the 100 x 25 fibre-cement sill.',

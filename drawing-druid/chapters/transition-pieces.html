@@ -269,7 +269,7 @@ svg#lessonSvg{width:100%;height:clamp(460px,68vh,640px);display:block;}
   }
 
   function buildPrintSheets() {
-    CE.buildPrintSheets(document.getElementById('printSheets'), order.map(id => window.CONSTRUCTIONS[id]), { code: 'TP', projection: 'third' });
+    CE.buildPrintSheets(document.getElementById('printSheets'), order.map(id => window.CONSTRUCTIONS[id]), { code: 'TP', projection: 'first' });
   }
 
   function switchTab(id, btn) {

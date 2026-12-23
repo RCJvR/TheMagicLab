@@ -142,7 +142,8 @@
         ...P.flatMap(g => { const yk = g.I[1], ax = tAuxX(g.ab); return [{ kind: 'point', at: T([ax, yk]) }, L(T([ax, yk]), T([g.I[0], yk]), 'construction'), { kind: 'point', at: T([g.I[0], yk]) }]; }),
         // generators at the same depth meet the circle at the same point: one label for both (e.g. 1, 7)
         ...(() => { const groups = []; P.forEach((g, k) => { const gr = groups.find(x => Math.abs(x.y - g.I[1]) < 0.05); if (gr) gr.k.push(k); else groups.push({ y: g.I[1], x: g.I[0], k: [k] }); });
-          return groups.map(gr => lbl(T([gr.x - 3, gr.y + 1]), gr.k.map(num).join(', '), { anchor: 'end' })); })()] });
+          groups.sort((a, b) => a.y - b.y).forEach((g, k) => { const q = groups[k - 1]; g.dx = q && !q.dx && g.y - q.y < 3.6 ? 8 : 0; });   // two depths close together: the second label stands further out
+          return groups.map(gr => lbl(T([gr.x - 3 - gr.dx, gr.y + 1]), gr.k.map(num).join(', '), { anchor: 'end' })); })()] });
     steps.push({ instruction: 'Project each point straight up from the top view to ITS generator in the front view. Mark the crossing: these are the points on the CURVE OF INTERPENETRATION.',
       calloutAt: F(P[NP / 4].I),
       reveals: [...P.map(g => L(T([g.I[0], g.I[1]]), F([g.I[0], 0, g.I[2]]), 'construction')), ...P.map(g => ({ kind: 'point', at: F(g.I) }))] });

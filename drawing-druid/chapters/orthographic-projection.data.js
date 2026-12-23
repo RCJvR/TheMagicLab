@@ -47,7 +47,7 @@
     const holeSideX = sv.x + (tv.y + tv.h - holeTopY);
 
     CONSTRUCTIONS['l-bracket-views'] = {
-      id: 'l-bracket-views', title: 'L-Bracket: Three Views',
+      id: 'l-bracket-views', projection: 'third', title: 'L-Bracket: Three Views',
       summary: 'Project the top and side views from a front view using 3rd-angle projection, then add hidden detail, centre lines and dimensions.',
       bounds: { w: 190, h: 140 },
       workbookPrompt: 'Draw the front, top and side views of the L-bracket in 3rd-angle projection. Include the hidden hole, centre lines and overall dimensions.',
@@ -266,7 +266,7 @@
     const A2 = [P2[0] + perp[0] * (GAP + DEPTH), P2[1] + perp[1] * (GAP + DEPTH)];
 
     CONSTRUCTIONS['auxiliary-view'] = {
-      id: 'auxiliary-view', title: 'Auxiliary View — True Shape of an Inclined Face',
+      id: 'auxiliary-view', projection: 'third', title: 'Auxiliary View — True Shape of an Inclined Face',
       summary: 'Neither the front nor top view shows an inclined face true size — an auxiliary view, projected perpendicular to it via a fold line, does.',
       bounds: { w: 190, h: 140 },
       workbookPrompt: 'Given the front and top views of the wedge block, construct the auxiliary view of the inclined face: draw a fold line parallel to the incline, project perpendicular to it, and transfer the true depth (30 mm) from the top view.',
@@ -409,7 +409,7 @@
     }
 
     CONSTRUCTIONS['basic-bolted-joint'] = {
-      id: 'basic-bolted-joint', title: 'Basic Bolted Joint — Two Plates',
+      id: 'basic-bolted-joint', projection: 'third', title: 'Basic Bolted Joint — Two Plates',
       summary: 'An introduction to drawing a bolted assembly in section: two plates joined by a single bolt and nut, hatched correctly, with the fastener itself left unsectioned.',
       bounds: { w: 200, h: 150 },
       workbookPrompt: 'Draw the sectional front view of two plates joined by a bolt and nut. Hatch both plates but leave the bolt and nut unsectioned, and add a centre line through the assembly.',

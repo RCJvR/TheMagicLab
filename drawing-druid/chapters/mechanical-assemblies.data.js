@@ -542,7 +542,7 @@
             lbl([176, 24], 'R25', { size: 2.8 }), lbl([160, 38], 'Ø12', { size: 2.8 }),
           ] },
         { note: 'Part 2, the M12 BOLT, 79 long under the head, and part 3, the SPACER (Ø12.4 bore, Ø18 x 6).', at: [40, 112],
-          draw: () => [...partDetail(2, 'M12 BOLT', bolt, 16, 106, { end: false }), ...A.nutSide(8, 112, D, 8.4, { bothEnds: false, chamferAt: 'left' }), ...partDetail(3, 'SPACER', spacer, 110, 104, { section: true })] },
+          draw: () => [...partDetail(2, 'M12 BOLT', bolt, 16, 106, { end: false }), ...A.nutSide(8, 112, D, 8.4, { bothEnds: false, chamferAt: 'left' }), ...partDetail(3, 'SPACER', spacer, 124, 104, { section: true })] },
         { note: 'Part 4, the BALL BEARING (6201 size): Ø12 bore, Ø28 outside, 10 wide. Drawn simplified: rings sectioned, balls as circles.', at: [200, 112],
           draw: () => [...A.sectioned(inner, 200, 116, 45, { spacing: 1.6 }), ...A.sectioned(outer, 200, 116, 135, { spacing: 1.6 }), ...[-1, 1].map(s => ({ kind: 'circle', center: [205, 116 + s * 9.75], r: 1.5, lineType: 'A' })), L([196, 116], [214, 116], 'centre'), lbl([206, 99], '(4) BALL BEARING', { size: 3, color: '#fde047' })] },
         { note: 'Part 5, the WHEEL (cast iron): Ø48 x 34 with a Ø28 bore from each side and a Ø23 shoulder in the middle.', at: [250, 40], draw: () => partDetail(5, 'WHEEL', wheel, 228, 12, { section: true }) },

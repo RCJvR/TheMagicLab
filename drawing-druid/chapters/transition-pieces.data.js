@@ -73,7 +73,7 @@
     const TL = G.distance(App, P);
 
     CONSTRUCTIONS['hopper-true-length'] = {
-      id: 'hopper-true-length', title: 'True Length of a Hopper\'s Sloping Edge',
+      id: 'hopper-true-length', projection: 'first', title: 'True Length of a Hopper\'s Sloping Edge',
       summary: 'Every sloping edge of a hopper is foreshortened in the standard views — its true length must be found before any development can be constructed.',
       bounds: { w: 175, h: 220 },
       workbookPrompt: 'Given the front and top views of one corner edge of the hopper, construct its true length using the right-triangle method.',
@@ -247,7 +247,7 @@
     function unitVec2(a, b) { const dx = a[0] - b[0], dy = a[1] - b[1]; const L = Math.hypot(dx, dy); return [dx / L, dy / L]; }
 
     CONSTRUCTIONS['corner-triangle-true-length'] = {
-      id: 'corner-triangle-true-length', title: 'True Length of a Corner-Triangle Edge',
+      id: 'corner-triangle-true-length', projection: 'first', title: 'True Length of a Corner-Triangle Edge',
       summary: 'Before any triangle in the mesh can be unfolded, every one of its sloping edges needs its own true length — found exactly the same way, every time.',
       bounds: { w: 170, h: 195 },
       workbookPrompt: 'Given the front and top views of one edge from a square corner to a nearby circle point, construct its true length.',

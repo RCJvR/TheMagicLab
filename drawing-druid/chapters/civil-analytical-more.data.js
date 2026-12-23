@@ -30,7 +30,7 @@
     lbl(P(-6, 16), 'ERF 411', GREY), lbl(P(26, 16), 'ERF 413', GREY), lbl(P(10, -8), 'ERF 420', GREY),
     L(P(-8, Dp + 2), P(W + 8, Dp + 2), 'B'), L(P(-8, Dp + 9), P(W + 8, Dp + 9), 'B'), lbl(P(10, Dp + 6.2), 'MOPANI STREET / MOPANISTRAAT', { size: 3 }),
     // building line 3 m from the street boundary
-    L(P(0, Dp - 3), P(W, Dp - 3), 'hidden'), lbl(P(15.5, Dp - 3.6), '3 m BUILDING LINE / BOULYN', { size: 2.2, color: '#94a3b8' }),
+    L(P(0, Dp - 3), P(W, Dp - 3), 'hidden'), lbl(P(7.5, Dp - 3.6), '3 m BUILDING LINE / BOULYN', { size: 2.2, color: '#94a3b8' }),
     // 2 m servitude along the back with the municipal sewer and manholes
     L(P(0, 2), P(W, 2), 'hidden'), pl([P(-6, 1), P(W + 6, 1)], 'centre'), circ(P(1.5, 1), 1.6, 'B'), circ(P(18.5, 1), 1.6, 'B'), lbl(P(1.5, -1.6), 'MH', { size: 2.4 }), lbl(P(18.5, -1.6), 'MH', { size: 2.4 }),
     lbl(P(10, 1.6), '2 m SEWER SERVITUDE / RIOOLSERWITUUT', { size: 2.1, color: '#94a3b8' }),
@@ -49,21 +49,21 @@
   ];
   const Q = [
     ['What is the number of the erf, and its area?', 'Erf 412; 20 m × 32 m = 640 m².', P(9, 10)],
-    ['What is the scale of the plan, and what does 5 mm on the plan represent?', '1:250, so 4 mm on the plan is 1 000 mm = 1 m on the site.', P(10, Dp + 14)],
+    ['What is the scale of the plan, and what does 5 mm on the plan represent?', '1:250, so 5 mm on the plan is 1 250 mm = 1.25 m on the site.', P(10, Dp + 14)],
     ['What is the name of the street, and on which side of the erf is it?', 'Mopani Street, on the south side (the north point shows north is to the top).', P(10, Dp + 6)],
-    ['What does the broken line 3 m from the street boundary show?', 'The building line: no building may be built between it and the street boundary.', P(5, Dp - 3)],
+    ['What does the broken line 3 m from the street boundary show?', 'The building line: no building may be built between it and the street boundary.', P(5, Dp - 3), [-1.5, 9]],
     ['What is the 2 m strip along the back boundary, and why may nothing be built on it?', 'A municipal sewer servitude: the council must be able to reach the sewer line that runs along it.', P(10, 1)],
     ['What do the circles marked MH show?', 'Manholes: access points to the municipal sewer.', P(18.5, 1)],
     ['Which building is shown with broken lines, and why?', 'The outbuilding in the north-east corner: broken lines show existing work that is TO BE DEMOLISHED.', P(15.5, 6)],
-    ['How is the new work shown, and what is it?', 'Hatched: the new addition on the east side of the existing dwelling.', P(16.5, 18)],
-    ['How far is the new addition from the east boundary?', '2 000 mm (2 m).', P(19, 18)],
+    ['How is the new work shown, and what is it?', 'Hatched: the new addition on the east side of the existing dwelling.', P(16.5, 18), [-9, 5]],
+    ['How far is the new addition from the east boundary?', '2 000 mm (2 m).', P(19, 18), [-1, 9]],
     ['Name the neighbouring erven.', 'Erf 411 (west), Erf 413 (east) and Erf 420 (north, at the back).', P(-6, 16)],
     ['What do the small circles at the corners of the erf, lettered A to D, show?', 'The survey pegs (beacons) that fix the corners of the boundary.', P(W, Dp)],
     ['What is the real width of the driveway? Measure it on the plan.', 'It measures 12 mm on the plan: 12 × 250 = 3 000 mm = 3 m.', P(18, 30)],
   ];
   const steps = [
     { instruction: 'GIVEN: the site plan of Erf 412 at 1:250. Study it, then answer the questions one at a time. (Each answer is shown with the feature it refers to.)', calloutAt: P(10, 16), reveals: drawing },
-    ...Q.map(([q, a, at], i) => ({ instruction: 'QUESTION ' + (i + 1) + ': ' + q + '  ANSWER: ' + a, calloutAt: at, reveals: [circ(at, 4.5, 'B'), lbl([at[0] + 6, at[1] - 4], String(i + 1), Object.assign({ size: 3.2 }, YEL))] })),
+    ...Q.map(([q, a, at, off = [6, -4]], i) => ({ instruction: 'QUESTION ' + (i + 1) + ': ' + q + '  ANSWER: ' + a, calloutAt: at, reveals: [circ(at, 4.5, 'B'), lbl([at[0] + off[0], at[1] + off[1]], String(i + 1), Object.assign({ size: 3.2 }, YEL))] })),
   ];
   C['analytical-site-plan'] = { id: 'analytical-site-plan', title: 'Analytical: Site Plan of Erf 412', scale: '1:250',
     summary: 'An exam-style site plan with building line, sewer servitude and manholes, existing and new work, work to be demolished, survey pegs and the north point, with twelve questions answered one at a time.',
