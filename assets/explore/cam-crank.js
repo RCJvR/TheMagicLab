@@ -72,7 +72,7 @@ MLX.ready(function () {
   }
 
   function draw(ctx, W, H) {
-    ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
+    const A = MLX.art; ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
     if (mode === 'wedge') return drawWedge(ctx, W, H);
     const s = Math.min(1.5, H / 260), cx = W * 0.22, cy = H * 0.66;
     let followerY;
@@ -81,26 +81,26 @@ MLX.ready(function () {
       const px = cx + size * s * Math.cos(th - Math.PI / 2), py = cy + size * s * Math.sin(th - Math.PI / 2);
       const x = crankX(th), pistonY = cy - x * s;
       ctx.strokeStyle = 'rgba(226,232,240,0.2)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(cx, cy, size * s, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
-      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx, pistonY); ctx.stroke();
-      ctx.fillStyle = '#334155'; ctx.fillRect(cx - 30, cy - (ROD + size + 26) * s, 6, (2 * size + 40) * s); ctx.fillRect(cx + 24, cy - (ROD + size + 26) * s, 6, (2 * size + 40) * s);
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(cx - 22, pistonY - 18, 44, 22);
-      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+      A.ball(ctx, cx, cy, (size + 14) * s, '#5d6879'); A.tube(ctx, (c) => { c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); }, 17, '#8b97a8');
+      A.tube(ctx, (c) => { c.beginPath(); c.moveTo(px, py); c.lineTo(cx, pistonY); }, 10, '#b3bfce');
+      const top = cy - (ROD + size) * s - 24, wl = (2 * size) * s + 30; [cx - 30, cx + 23].forEach((x) => { ctx.fillStyle = A.cyl(ctx, x, x + 7, '#6b7688', true); ctx.fillRect(x, top, 7, wl); }); ctx.fillStyle = A.cyl(ctx, top - 7, top, '#6b7688'); ctx.fillRect(cx - 30, top - 7, 60, 7);
+      ctx.fillStyle = A.cyl(ctx, cx - 22, cx + 22, '#e8924a', true); MLX.roundRect(ctx, cx - 22, pistonY - 18, 44, 26, 3); ctx.fill(); ctx.fillStyle = '#4a2a10'; ctx.fillRect(cx - 22, pistonY - 13, 44, 2); ctx.fillRect(cx - 22, pistonY - 8, 44, 2); A.ball(ctx, cx, pistonY, 5, '#c3ccd8');
+      A.ball(ctx, px, py, 5.5, '#c3ccd8');
       text(ctx, T.piston, cx + 36, pistonY - 4, { size: 11, weight: 700, color: '#fcd34d' });
-      text(ctx, T.rod, (px + cx) / 2 + 12, (py + pistonY) / 2, { size: 11, color: 'rgba(226,232,240,0.6)' });
+      text(ctx, T.rod, cx + 38, (py + pistonY) / 2 + 8, { size: 11, color: 'rgba(226,232,240,0.6)' });
       followerY = x - (ROD - size);
     } else {
       // cam outline, rotated by th
-      ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath();
+      { const R = 66 * s, g = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.5, R * 0.1, cx, cy, R * 1.1); g.addColorStop(0, '#cfd8e4'); g.addColorStop(0.5, '#8b97a8'); g.addColorStop(1, '#48525f'); ctx.fillStyle = g; } ctx.strokeStyle = '#2b323c'; ctx.lineWidth = 1.5; ctx.beginPath();
       for (let k = 0; k <= 180; k++) { const phi = k / 180 * 2 * Math.PI, r = camR(phi) * s, a = -(phi - th); const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.closePath(); ctx.fill(); ctx.stroke();
       const lift = camLift(th) * s;
-      ctx.fillStyle = '#334155'; ctx.fillRect(cx - 14, cy - lift - 110 * s, 6, 70 * s); ctx.fillRect(cx + 8, cy - lift - 110 * s, 6, 70 * s);
-      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(cx, cy - lift); ctx.lineTo(cx - 7, cy - lift - 12); ctx.lineTo(cx + 7, cy - lift - 12); ctx.closePath(); ctx.fill(); ctx.fillRect(cx - 4, cy - lift - 90 * s, 8, 80 * s);
+      const gt = cy - 158 * s; [cx - 14, cx + 6].forEach((x) => { ctx.fillStyle = A.cyl(ctx, x, x + 8, '#6b7688', true); ctx.fillRect(x, gt, 8, 46 * s); });   // the guide is fixed; only the follower moves
+      ctx.fillStyle = A.cyl(ctx, cx - 7, cx + 7, '#e8924a', true); ctx.beginPath(); ctx.moveTo(cx, cy - lift); ctx.lineTo(cx - 7, cy - lift - 12); ctx.lineTo(cx + 7, cy - lift - 12); ctx.closePath(); ctx.fill(); ctx.fillRect(cx - 5, cy - lift - 102 * s, 10, 102 * s - 12);
       text(ctx, T.follower, cx + 14, cy - lift - 16, { size: 11, weight: 700, color: '#fcd34d' });
       followerY = camLift(th) - 30;
     }
-    ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+    A.ball(ctx, cx, cy, 8, '#5d6879');
     text(ctx, T.shaft, cx, cy + 22, { size: 11, align: 'center', color: 'rgba(226,232,240,0.6)' });
     // rotation arrow
     ctx.strokeStyle = 'rgba(147,197,253,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 16, -2.2, -0.3); ctx.stroke();   // clockwise
@@ -120,22 +120,37 @@ MLX.ready(function () {
     ro.set('b', Math.round(tm * 180 / Math.PI) + '°');
   }
   function drawWedge(ctx, W, H) {
-    const t = Math.tan(angle * Math.PI / 180), gy = H - 40, sc = Math.min(2.2, W / 360);
+    const A = MLX.art, t = Math.tan(angle * Math.PI / 180), gy = H - 40, sc = Math.min(2.2, W / 360);
     const len = 150 * sc, ht = len * t, bw = 60 * sc * 0.7, bh = 40 * sc * 0.7;
     const bx = W * 0.55;                                   // the block can only move up, between guides
     const tip = bx + Math.min(push, 150) * sc;   // thin end, pushed under the block
     const x0 = tip - len;                                  // thick end
     ctx.fillStyle = '#1e293b'; ctx.fillRect(0, gy, W, 6);
     const lift = Math.min(push, 150) * t * sc;             // block rises by push × tan(angle)
-    ctx.fillStyle = '#334155'; ctx.fillRect(bx - 8, gy - ht - bh - 60, 6, ht + bh + 60); ctx.fillRect(bx + bw + 2, gy - ht - bh - 60, 6, ht + bh + 60);
-    ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(tip, gy); ctx.lineTo(x0, gy - ht); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#64748b'; ctx.fillRect(bx, gy - lift - bh, bw, bh);
+    [bx - 9, bx + bw + 2].forEach((x, i) => { const gap = i ? 0 : ht + 4; ctx.fillStyle = A.cyl(ctx, x, x + 7, '#6b7688', true); ctx.fillRect(x, gy - ht - bh - 60, 7, bh + 60 + ht - gap); });
+    ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(tip, gy); ctx.lineTo(x0, gy - ht); ctx.closePath(); const wg = ctx.createLinearGradient(0, gy - ht, 0, gy); wg.addColorStop(0, '#d9ac74'); wg.addColorStop(1, '#8f6536'); ctx.fillStyle = wg; ctx.fill(); ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(70,40,15,0.35)'; ctx.lineWidth = 1; for (let k = 1; k < 9; k++) { ctx.beginPath(); ctx.moveTo(x0, gy - k * 11); ctx.bezierCurveTo(x0 + len * 0.3, gy - k * 11 - 5, x0 + len * 0.6, gy - k * 11 + 5, tip, gy - k * 11); ctx.stroke(); } ctx.restore();
+    A.crate(ctx, bx + bw / 2, gy - lift, bw, bh);
     text(ctx, num(push * t, 1) + ' mm ↑', bx + bw + 14, gy - lift - bh / 2, { size: 12, mono: true, weight: 700, color: '#86efac' });
     const ay = gy - ht / 3;
     ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 - 50, ay); ctx.lineTo(x0 - 8, ay); ctx.lineTo(x0 - 16, ay - 6); ctx.moveTo(x0 - 8, ay); ctx.lineTo(x0 - 16, ay + 6); ctx.stroke();
     text(ctx, angle + '°', tip - 34, gy - 6, { size: 11, mono: true, color: '#fde68a' });
   }
 
-  controls(); update();
+  // ── tasks: the learner sets the simulator so that it does the job, then checks ──
+  const near = (a, b) => Math.abs(a - b) < 0.51, lifted = () => push * Math.tan(angle * Math.PI / 180), ma = () => 1 / Math.tan(angle * Math.PI / 180);
+  const JOBS = [
+    { q: { en: 'A music box needs a lever that is lifted slowly and then drops suddenly to pluck a note. Choose the mechanism.', af: '\'n Musiekdosie het \'n hefboom nodig wat stadig gelig word en dan skielik val om \'n noot te pluk. Kies die meganisme.' }, ok: () => mode === 'snail', y: { en: 'The snail cam grows through the whole turn and then steps back, so the follower drops.', af: 'Die slaknok word deur die hele draai groter en spring dan terug, dus val die volger.' }, h: { en: 'Look for a graph that climbs slowly and then falls straight down.', af: 'Soek \'n grafiek wat stadig klim en dan reguit val.' } },
+    { q: { en: 'An engine valve must stay shut for most of each turn and open only for a moment. Choose the mechanism.', af: '\'n Enjinklep moet die grootste deel van elke draai toe bly en net \'n oomblik oopgaan. Kies die meganisme.' }, ok: () => mode === 'pear', y: { en: 'On the round part of the pear cam the follower stays still (dwell); the point opens the valve.', af: 'Op die ronde deel van die peernok bly die volger stil (rustyd); die punt maak die klep oop.' }, h: { en: 'Look for a graph with a long flat part.', af: 'Soek \'n grafiek met \'n lang plat deel.' } },
+    { q: { en: 'A toy bird must bob up and down smoothly by 50 mm. Use the eccentric cam and set its offset.', af: '\'n Speelgoedvoël moet glad 50 mm op en af beweeg. Gebruik die eksentriese nok en stel sy afwyking.' }, ok: () => mode === 'ecc' && near(stroke(), 50), y: { en: 'The stroke is twice the offset: 2 × 25 mm = 50 mm.', af: 'Die slag is twee keer die afwyking: 2 × 25 mm = 50 mm.' }, h: { en: 'Compare the offset with the stroke: how many times bigger is the stroke?', af: 'Vergelyk die afwyking met die slag: hoeveel keer groter is die slag?' } },
+    { q: { en: 'A small pump needs a piston that moves 36 mm. Use the crank and slider and set the crank length.', af: '\'n Klein pomp het \'n suier nodig wat 36 mm beweeg. Gebruik die kruk en skuifstuk en stel die kruklengte.' }, ok: () => mode === 'crank' && near(stroke(), 36), y: { en: 'The crank pin moves from one side of the shaft to the other, so stroke = 2 × crank length = 2 × 18 mm.', af: 'Die krukpen beweeg van die een kant van die as na die ander, dus slag = 2 × kruklengte = 2 × 18 mm.' }, h: { en: 'The stroke is the full distance across the circle that the crank pin makes.', af: 'Die slag is die volle afstand oor die sirkel wat die krukpen maak.' } },
+    { q: { en: 'Lift a heavy block by at least 20 mm, but multiply your force at least 4 times. Use the wedge.', af: 'Lig \'n swaar blok minstens 20 mm, maar vermenigvuldig jou krag minstens 4 keer. Gebruik die wig.' }, ok: () => mode === 'wedge' && lifted() >= 20 && ma() >= 4, y: { en: 'A thin wedge pushed a long way: more force, more distance to push.', af: '\'n Dun wig wat ver gedruk word: meer krag, maar \'n langer drukafstand.' }, h: { en: 'Make the wedge thin enough for 4× first, then push it further.', af: 'Maak die wig eers dun genoeg vir 4×, en druk dit dan verder in.' } },
+  ];
+  const TT = { ti: { en: 'Set up the right machine', af: 'Stel die regte masjien op' }, ck: { en: 'Check my set-up', af: 'Toets my opstelling' }, nx: { en: 'Next task', af: 'Volgende taak' }, ag: { en: 'Do them again', af: 'Doen dit weer' }, tk: { en: 'Task', af: 'Taak' }, no: { en: 'Not yet. ', af: 'Nog nie. ' }, ys: { en: 'Yes! ', af: 'Ja! ' }, all: { en: 'All five machines work. Now explain to someone why the crank and the eccentric cam move so evenly.', af: 'Al vyf masjiene werk. Verduidelik nou vir iemand hoekom die kruk en die eksentriese nok so egalig beweeg.' } };
+  let job = 0; const c3 = MLX.card(ui.side, TT.ti), jq = MLX.h('p', { style: 'margin:0 0 10px;font-size:14px;line-height:1.5' }), jf = MLX.h('p', { class: 'mlx-note', style: 'margin-top:10px', 'aria-live': 'polite' }); c3.appendChild(jq);
+  const ck = MLX.button(c3, TT.ck, () => { const j = JOBS[job], ok = j.ok(); jf.textContent = L(ok ? TT.ys : TT.no) + L(ok ? j.y : j.h); jf.style.color = ok ? '#86efac' : '#fcd34d'; if (ok) { ck.style.display = 'none'; nx.style.display = ''; nx.textContent = L(TT.nx); if (job === JOBS.length - 1) { nx.textContent = L(TT.ag); jf.textContent += ' ' + L(TT.all); } } }, 'primary');
+  const nx = MLX.button(c3, TT.nx, () => { job = (job + 1) % JOBS.length; show(); }, 'primary'); c3.appendChild(jf);
+  function show() { jq.textContent = L(TT.tk) + ' ' + (job + 1) + '/' + JOBS.length + ': ' + L(JOBS[job].q); jf.textContent = ''; ck.style.display = ''; nx.style.display = 'none'; }
+  window.CamCrank = { JOBS, set(o) { if (o.mode) mode = o.mode; if (o.size) size = o.size; if (o.angle) angle = o.angle; if (o.push != null) push = o.push; controls(); update(); }, check: () => ck.click(), next: () => nx.click(), fb: () => jf.textContent };
+  show(); controls(); update();
   MLX.loop(ui.stage, (dt) => { if (mode !== 'wedge') { th += dt * speed * 1.4; ui.cv.draw(); } }).start();
 });

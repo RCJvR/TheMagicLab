@@ -293,6 +293,8 @@
   </div>
 </div>
 
+<script src="/assets/explore-kit.js"></script>
+<script src="/assets/explore/tech-figs.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -319,67 +321,7 @@ function resizePress(){
   updatePress();
 }
 
-function drawPress(dIn,dOut,pushFrac){
-  pressCtx.clearRect(0,0,pW,pH);
-  const baseY = pH*0.82;
-  const maxD = Math.max(dIn,dOut,40);
-  const scale = Math.min((pW*0.32)/maxD, 2.6);
-  const rIn = (dIn/2)*scale, rOut = (dOut/2)*scale;
-  const cxIn = pW*0.26, cxOut = pW*0.72;
-  const cylH = 90;
-
-  // tube connecting bases
-  pressCtx.strokeStyle = 'rgba(253,186,116,0.5)';
-  pressCtx.lineWidth = 8;
-  pressCtx.beginPath();
-  pressCtx.moveTo(cxIn, baseY+6);
-  pressCtx.lineTo(cxOut, baseY+6);
-  pressCtx.stroke();
-
-  // fluid fill colour
-  const fluidColor = 'rgba(96,165,250,0.35)';
-  const fluidEdge = 'rgba(147,197,253,0.8)';
-
-  function cylinder(cx, r, pistonTravelFrac){
-    // cylinder body (fixed housing)
-    pressCtx.strokeStyle = 'rgba(253,186,116,0.7)';
-    pressCtx.lineWidth = 3;
-    pressCtx.strokeRect(cx-r, baseY-cylH, r*2, cylH);
-    // fluid level rises as piston pushed in more (for input) or is pushed out (for output) - just show fixed fluid band for clarity
-    const fluidTop = baseY - cylH*0.35;
-    pressCtx.fillStyle = fluidColor;
-    pressCtx.fillRect(cx-r+2, fluidTop, r*2-4, baseY-fluidTop-2);
-    pressCtx.strokeStyle = fluidEdge;
-    pressCtx.lineWidth = 1;
-    pressCtx.strokeRect(cx-r+2, fluidTop, r*2-4, baseY-fluidTop-2);
-    // piston (plunger) position - moves within top portion of cylinder.
-    // A higher pistonTravelFrac means "pushed further in", so it should
-    // move the piston DOWN, toward the fluid — the old formula subtracted
-    // more as the fraction rose, moving it UP and out instead, so the
-    // input piston looked like it was retracting as more force was
-    // dialled in (and the output piston looked like it was sinking as it
-    // should have been rising).
-    const pistonY = baseY - cylH*0.85 + pistonTravelFrac*(cylH*0.5);
-    pressCtx.fillStyle = '#fdba74';
-    pressCtx.fillRect(cx-r-4, pistonY, r*2+8, 10);
-    // rod above piston
-    pressCtx.strokeStyle = '#fdba74';
-    pressCtx.lineWidth = 5;
-    pressCtx.beginPath();
-    pressCtx.moveTo(cx, pistonY);
-    pressCtx.lineTo(cx, pistonY-30);
-    pressCtx.stroke();
-  }
-  cylinder(cxIn, rIn, pushFrac);
-  cylinder(cxOut, rOut, 1-pushFrac*0.3);
-
-  pressCtx.fillStyle = 'rgba(210,218,245,.6)';
-  pressCtx.font = '11px "JetBrains Mono",monospace';
-  pressCtx.textAlign = 'center';
-  pressCtx.fillText('INPUT', cxIn, baseY+28);
-  pressCtx.fillText('OUTPUT', cxOut, baseY+28);
-  pressCtx.textAlign = 'left';
-}
+function drawPress(dIn,dOut,pushFrac){ TechFig.press(pressCtx, pW, pH, dIn, dOut, pushFrac); }
 
 function updatePress(){
   const dIn = parseFloat(document.getElementById('dIn').value);

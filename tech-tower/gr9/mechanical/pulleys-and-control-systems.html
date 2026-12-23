@@ -252,6 +252,8 @@
   </div>
 </div>
 
+<script src="/assets/explore-kit.js"></script>
+<script src="/assets/explore/tech-figs.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -315,79 +317,10 @@ function resizeCanvas(){
   drawPulleys(ctx, W, H, ropeCount);
 }
 
-function drawPulley(c,cx,cy,r,color){
-  c.beginPath();
-  c.arc(cx,cy,r,0,Math.PI*2);
-  c.strokeStyle = color;
-  c.lineWidth = 3;
-  c.stroke();
-  c.beginPath();
-  c.arc(cx,cy,3,0,Math.PI*2);
-  c.fillStyle = color;
-  c.fill();
-}
-function drawRope(c,x1,y1,x2,y2,color){
-  c.beginPath();
-  c.moveTo(x1,y1);
-  c.lineTo(x2,y2);
-  c.strokeStyle = color;
-  c.lineWidth = 2;
-  c.stroke();
-}
-function drawBeam(c,cx,topY){
-  c.fillStyle = 'rgba(255,255,255,.14)';
-  c.fillRect(cx-90, topY-10, 180, 10);
-}
-function drawLoadBox(c,cx,cy,color){
-  c.fillStyle = color+'33';
-  c.strokeStyle = color;
-  c.lineWidth = 2;
-  c.fillRect(cx-26,cy,52,34);
-  c.strokeRect(cx-26,cy,52,34);
-  c.fillStyle = '#fff';
-  c.font = '11px "JetBrains Mono",monospace';
-  c.textAlign = 'center';
-  c.fillText('100 N', cx, cy+21);
-}
 
 // Generic block-and-tackle renderer — used both by the live explorer canvas
 // and by the small static figures in the Lesson tab (same tested geometry).
-function drawPulleys(c,cw,ch,n){
-  c.clearRect(0,0,cw,ch);
-  const color = COLOR;
-  const cx = cw/2, topY = 40, r = 13, spacing = 26;
-  drawBeam(c,cx, topY);
-
-  const fixedCount = Math.ceil(n/2), moveableCount = Math.floor(n/2);
-  const fixedY = topY + r + 6;
-  const moveableY = fixedY + 130;
-  const xAt = (count,i,centerX) => count<=1 ? centerX : centerX - ((count-1)*spacing)/2 + i*spacing;
-
-  const fixedXs = [];
-  for(let i=0;i<fixedCount;i++){ const x=xAt(fixedCount,i,cx); fixedXs.push(x); drawPulley(c,x, fixedY, r, color); }
-  const moveXs = [];
-  for(let i=0;i<moveableCount;i++){ const x=xAt(moveableCount,i,cx); moveXs.push(x); drawPulley(c,x, moveableY, r, color); }
-
-  const loadY = (moveableCount>0 ? moveableY : fixedY) + 26;
-  const bottomY = moveableCount>0 ? moveableY : (loadY-6);
-
-  // N supporting strands, fanned out slightly so repeated wraps over the
-  // same pulley are still visible as distinct lines rather than overlapping.
-  for(let k=0;k<n;k++){
-    const jitter = (k - (n-1)/2) * 3;
-    const fx = fixedXs[k % fixedCount] + jitter;
-    const mx = (moveableCount>0 ? moveXs[k % moveableCount] : cx) + jitter;
-    drawRope(c,fx, fixedY, mx, bottomY, color);
-  }
-  drawLoadBox(c,cx, loadY, color);
-
-  // Effort rope: exits the last fixed pulley down to the pull point.
-  const exitX = fixedXs[fixedXs.length-1];
-  const pullX = cx + 90, pullY = ch-40;
-  drawRope(c,exitX, fixedY, pullX, pullY, color);
-  c.fillStyle = 'rgba(210,218,245,.6)'; c.font='11px "JetBrains Mono",monospace'; c.textAlign='center';
-  c.fillText('Pull here (effort)', pullX, pullY+18);
-}
+function drawPulleys(c,cw,ch,n){ TechFig.pulleys(c, cw, ch, n); }
 
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();

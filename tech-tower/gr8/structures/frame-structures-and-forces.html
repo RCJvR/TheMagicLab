@@ -310,6 +310,8 @@
   </div>
 </div>
 
+<script src="/assets/explore-kit.js"></script>
+<script src="/assets/explore/tech-figs.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -459,26 +461,11 @@ function hitTest(mx,my,tol){
 }
 
 function drawTruss(){
-  ctx.clearRect(0,0,W,H);
   const regions = currentRegions();
-  Object.keys(regions).forEach(id=>{
-    const p = PARTS.find(pp=>pp.id===id);
-    const r = regions[id];
-    const isActive = activePart && activePart.id===id;
-    const isHover = hoverId===id && !isActive;
-    ctx.strokeStyle = isActive ? p.color : (isHover ? p.color+'AA' : p.color+'66');
-    ctx.lineWidth = r.width + (isActive?2:isHover?1:0);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(r.a[0], r.a[1]);
-    ctx.lineTo(r.b[0], r.b[1]);
-    ctx.stroke();
-    if(isActive){
-      ctx.fillStyle = '#fff';
-      const mx=(r.a[0]+r.b[0])/2, my=(r.a[1]+r.b[1])/2;
-      ctx.beginPath(); ctx.arc(mx,my,4,0,Math.PI*2); ctx.fill();
-    }
-  });
+  TechFig.truss(ctx, W, H, activeTrussSet, Object.keys(regions).map(id=>{
+    const p = PARTS.find(pp=>pp.id===id), r = regions[id], on = !!activePart && activePart.id===id;
+    return {a:r.a, b:r.b, w:r.width, color:p.color, force:/^(tension|trek)/i.test(p.force)||p.color==='#93c5fd' ? 'tension' : 'compression', on, hover:hoverId===id};
+  }));
   requestAnimationFrame(drawTruss);
 }
 canvas.addEventListener('click', e=>{

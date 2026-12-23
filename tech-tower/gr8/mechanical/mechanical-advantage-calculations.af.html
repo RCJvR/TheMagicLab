@@ -301,6 +301,8 @@
   </div>
 </div>
 
+<script src="/assets/explore-kit.js"></script>
+<script src="/assets/explore/tech-figs.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -361,47 +363,7 @@ function resizeCanvas(){
   recalc();
 }
 
-function drawLever(effortArm, loadArm){
-  ctx.clearRect(0,0,W,H);
-  const total = effortArm+loadArm;
-  const usableW = W*0.7;
-  const scale = usableW/total;
-  const fulcrumX = W*0.15 + loadArm*scale;
-  const barY = H*0.55;
-  const leftX = W*0.15, rightX = fulcrumX + effortArm*scale;
-  const ma = effortArm/loadArm;
-
-  ctx.strokeStyle = '#fdba74'; ctx.lineWidth = 8; ctx.lineCap='round';
-  ctx.beginPath(); ctx.moveTo(leftX, barY); ctx.lineTo(rightX, barY); ctx.stroke();
-
-  ctx.fillStyle = '#f97316';
-  ctx.beginPath(); ctx.moveTo(fulcrumX, barY+8); ctx.lineTo(fulcrumX-18, barY+44); ctx.lineTo(fulcrumX+18, barY+44); ctx.closePath(); ctx.fill();
-
-  // A lever balances (Load × load arm = Effort × effort arm) at every value the
-  // fields allow — so instead of animating an imbalance that would never
-  // happen, the LOAD and EFFORT circles are sized to each other by MA: a big
-  // load needs only a small effort when MA is high, and vice versa. This is
-  // what "balance" actually looks like for a lever.
-  const loadR = Math.max(7, Math.min(26, 10*Math.sqrt(ma)));
-  const effortR = Math.max(7, Math.min(26, 10*Math.sqrt(1/ma)));
-
-  ctx.fillStyle = '#fca5a5';
-  ctx.beginPath(); ctx.arc(leftX, barY-18-loadR, loadR, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = 'rgba(210,218,245,.8)'; ctx.font='12px "JetBrains Mono",monospace'; ctx.textAlign='center';
-  ctx.fillText('LAS', leftX, barY-40-loadR*2+18);
-  ctx.fillText(loadArm+'mm', (leftX+fulcrumX)/2, barY+26);
-
-  ctx.fillStyle = '#93c5fd';
-  ctx.beginPath(); ctx.arc(rightX, barY-18-effortR, effortR, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = 'rgba(210,218,245,.8)';
-  ctx.fillText('INSPANNING', rightX, barY-40-effortR*2+18);
-  ctx.fillText(effortArm+'mm', (fulcrumX+rightX)/2, barY+26);
-
-  ctx.fillStyle = 'rgba(210,218,245,.5)';
-  ctx.fillText('DRAAIPUNT', fulcrumX, barY+62);
-  ctx.fillStyle = 'rgba(134,239,172,.85)';
-  ctx.fillText('⚖ gebalanseer: Las × lasarm = Inspanning × inspanningsarm', W/2, barY+86);
-}
+function drawLever(effortArm, loadArm){ TechFig.lever(ctx, W, H, effortArm, loadArm); }
 
 // Radius proportional to teeth (no constant offset, no cap) — keeps the
 // visual size ratio between two gears matching their actual tooth ratio.
@@ -415,35 +377,15 @@ function gearRadius(teeth){ return teeth * 2.6; }
 // tooth nesting into the other's gap.
 function meshOffsetTooth(targetAngle){ return targetAngle; }
 function meshOffsetGap(targetAngle, teeth){ return targetAngle - Math.PI/teeth; }
-function drawGearShape(cx,cy,teeth,color,angle){
-  // rBase is the PITCH (tangency) radius used to position this gear against
-  // its mesh partner — teeth must straddle it (root below, tip above), not
-  // sit entirely outside it, otherwise a tooth tip only ever reaches the
-  // shared tangent circle and never actually pokes into the partner's gap.
-  const rBase = gearRadius(teeth), toothH=7;
-  const rootR = rBase-toothH, tipR = rBase+toothH;
-  const period = (Math.PI*2)/teeth, halfToothW = period*0.25;
-  ctx.save(); ctx.translate(cx,cy); ctx.rotate(angle);
-  ctx.beginPath();
-  for(let i=0;i<teeth;i++){
-    const c=i*period, l=c-halfToothW, r=c+halfToothW;
-    ctx.lineTo(Math.cos(l)*rootR, Math.sin(l)*rootR);
-    ctx.lineTo(Math.cos(l)*tipR, Math.sin(l)*tipR);
-    ctx.lineTo(Math.cos(r)*tipR, Math.sin(r)*tipR);
-    ctx.lineTo(Math.cos(r)*rootR, Math.sin(r)*rootR);
-  }
-  ctx.closePath();
-  ctx.fillStyle=color+'22'; ctx.strokeStyle=color; ctx.lineWidth=2; ctx.fill(); ctx.stroke();
-  ctx.restore();
-}
+function drawGearShape(cx,cy,teeth,color,angle){ TechFig.gear(ctx, cx, cy, gearRadius(teeth), teeth, angle, color); }
 function drawGears(driverTeeth, drivenTeeth){
   ctx.clearRect(0,0,W,H);
   const rDriver = gearRadius(driverTeeth), rDriven = gearRadius(drivenTeeth);
   const cy = H/2;
   const gap = rDriver+rDriven; // pitch circles exactly tangent, no body overlap
   const driverX = W/2 - gap/2, drivenX = W/2 + gap/2;
-  drawGearShape(driverX, cy, driverTeeth, '#fdba74', meshOffsetTooth(0));
-  drawGearShape(drivenX, cy, drivenTeeth, '#fca5a5', meshOffsetGap(Math.PI, drivenTeeth));
+  drawGearShape(driverX, cy, driverTeeth, '#e8924a', meshOffsetTooth(0));
+  drawGearShape(drivenX, cy, drivenTeeth, '#6f94c9', meshOffsetGap(Math.PI, drivenTeeth));
   ctx.fillStyle='rgba(210,218,245,.6)'; ctx.font='11px "JetBrains Mono",monospace'; ctx.textAlign='center';
   ctx.fillText('DRYFRAT ('+driverTeeth+'T)', driverX, cy+rDriver+20);
   ctx.fillText('GEDREWE ('+drivenTeeth+'T)', drivenX, cy+rDriven+20);

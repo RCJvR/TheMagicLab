@@ -387,7 +387,47 @@
     function shine(ctx, x0, y0, x1, y1, w) { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = w || 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore(); }
     // liquid already drawn from (x0, y) to (x1, y): its surface seen slightly from above
     function surface(ctx, x0, x1, y, col) { ctx.save(); ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, y, Math.max(1, (x1 - x0) / 2), Math.max(1.5, (x1 - x0) * 0.045), 0, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fill(); ctx.restore(); }
-    return { mix, dark, pale, spline, sample, tube, ball, cyl, leaf, magnet, wheel, car, ambulance, person, crate, shine, surface };
+    // glass beaker standing at y = base with its middle at cx; level = height of the liquid; inside(ctx) draws things in the liquid
+    function beaker(ctx, cx, base, w, hh, o) {
+      o = o || {}; const l = cx - w / 2, r = cx + w / 2, top = base - hh, q = Math.min(9, w * 0.1), e = w * 0.045, light = colors().light, G = light ? '#7d8a99' : '#b9c6d6';
+      const wall = () => { ctx.beginPath(); ctx.moveTo(l, top + 5); ctx.lineTo(l, base - q); ctx.quadraticCurveTo(l, base, l + q, base); ctx.lineTo(r - q, base); ctx.quadraticCurveTo(r, base, r, base - q); ctx.lineTo(r, top + 5); };
+      ctx.save(); const g = ctx.createLinearGradient(l, 0, r, 0), a = light ? '90,120,150,' : '190,215,240,'; g.addColorStop(0, `rgba(${a}0.26)`); g.addColorStop(0.18, `rgba(${a}0.06)`); g.addColorStop(0.8, `rgba(${a}0.05)`); g.addColorStop(1, `rgba(${a}0.2)`);
+      wall(); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+      if (o.level > 0) { ctx.save(); wall(); ctx.closePath(); ctx.clip(); ctx.fillStyle = o.liquid; ctx.fillRect(l, base - o.level, w, o.level); ctx.restore(); surface(ctx, l + 1, r - 1, base - o.level, o.liquid); }
+      if (o.inside) { ctx.save(); wall(); ctx.closePath(); ctx.clip(); o.inside(ctx); ctx.restore(); }
+      ctx.strokeStyle = G; ctx.lineWidth = 2; ctx.lineJoin = 'round'; wall(); ctx.stroke();
+      ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(cx, top + 5, w / 2, Math.max(2.5, e), 0, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(l, top + 5); ctx.quadraticCurveTo(l - 3, top + 1, l - 9, top - 1); ctx.stroke();
+      (o.marks || []).forEach((m) => { ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(r - 13, base - m); ctx.lineTo(r - 3, base - m); ctx.stroke(); });
+      shine(ctx, l + w * 0.12, top + hh * 0.2, l + w * 0.12, base - hh * 0.2, 3); ctx.restore();
+    }
+    // test tube with a round bottom; fill = { level, colour }
+    function tube1(ctx, cx, base, w, hh, o) {
+      const l = cx - w / 2, r = cx + w / 2, top = base - hh, y = base - w / 2, light = colors().light, path = () => { ctx.beginPath(); ctx.moveTo(l, top); ctx.lineTo(l, y); ctx.arc(cx, y, w / 2, Math.PI, 0, true); ctx.lineTo(r, top); };
+      ctx.save(); path(); ctx.closePath(); ctx.fillStyle = light ? 'rgba(90,120,150,0.1)' : 'rgba(190,215,240,0.1)'; ctx.fill();
+      if (o && o.level) { ctx.save(); path(); ctx.closePath(); ctx.clip(); ctx.fillStyle = cyl(ctx, l, r, o.colour, true); ctx.fillRect(l, base - o.level, w, o.level); if (o.inside) o.inside(ctx); ctx.restore(); }
+      ctx.strokeStyle = light ? '#7d8a99' : '#b9c6d6'; ctx.lineWidth = 2; path(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(cx, top, w / 2 + 2, 3.2, 0, 0, Math.PI * 2); ctx.stroke(); shine(ctx, l + w * 0.24, top + 14, l + w * 0.24, base - w * 0.7, 2.6); ctx.restore();
+    }
+    // Bunsen flame with its tip at (x, y - hh), and the burner below it
+    function flame(ctx, x, y, hh) {
+      const f = (w, h2, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.bezierCurveTo(x - w * 1.5, y - h2 * 0.45, x - w * 0.3, y - h2 * 0.6, x, y - h2); ctx.bezierCurveTo(x + w * 0.3, y - h2 * 0.6, x + w * 1.5, y - h2 * 0.45, x + w, y); ctx.closePath(); ctx.fill(); };
+      f(7, hh, 'rgba(90,140,255,0.55)'); f(4.5, hh * 0.62, 'rgba(150,205,255,0.95)');
+    }
+    function burner(ctx, x, y, floor) { ctx.fillStyle = cyl(ctx, x - 6, x + 6, '#8b97a8', true); ctx.fillRect(x - 6, y, 12, floor - y - 5); ctx.fillStyle = cyl(ctx, x - 20, x + 20, '#5d6879', true); ctx.fillRect(x - 20, floor - 6, 40, 6); ctx.fillStyle = '#c9793a'; ctx.fillRect(x - 8, y + 6, 16, 5); }
+    // shaded planet or moon with its own surface: 'earth', 'moon', 'mars', 'jup'
+    function planet(ctx, x, y, r, kind) {
+      const B = { earth: '#2f7fd0', moon: '#a9abb0', mars: '#c0613a', jup: '#cfa77c' }[kind]; ctx.save();
+      if (kind === 'earth') { const g = ctx.createRadialGradient(x, y, r, x, y, r * 1.18); g.addColorStop(0, 'rgba(120,190,255,0.5)'); g.addColorStop(1, 'rgba(120,190,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 1.18, 0, 7); ctx.fill(); }
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip(); ctx.fillStyle = B; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+      const P = (p, col) => { spline(ctx, p.map(([u, v]) => [x + u * r, y + v * r]), true); ctx.fillStyle = col; ctx.fill(); }, C = (u, v, q) => { ctx.fillStyle = 'rgba(70,72,78,0.45)'; ctx.beginPath(); ctx.arc(x + u * r, y + v * r, q * r, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 0.8; ctx.stroke(); };
+      if (kind === 'earth') { // Africa, Europe and Arabia face us
+        P([[-0.32, -0.42], [0.02, -0.46], [0.3, -0.36], [0.42, -0.1], [0.56, -0.06], [0.36, 0.2], [0.3, 0.46], [0.12, 0.68], [0.02, 0.62], [-0.04, 0.3], [-0.12, 0.06], [-0.4, 0.02], [-0.48, -0.16]], '#5d9a4a'); P([[-0.36, -0.36], [0.05, -0.4], [0.3, -0.3], [0.3, -0.16], [-0.1, -0.14], [-0.44, -0.18]], '#cdb072'); P([[0.4, -0.38], [0.66, -0.28], [0.6, -0.1], [0.46, -0.16]], '#cdb072'); P([[-0.3, -0.62], [-0.05, -0.82], [0.35, -0.84], [0.7, -0.6], [0.4, -0.52], [0.05, -0.54]], '#6aa455'); P([[0.52, 0.3], [0.6, 0.34], [0.55, 0.54], [0.48, 0.5]], '#5d9a4a');
+        ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.beginPath(); ctx.ellipse(x, y + r * 1.02, r * 0.55, r * 0.14, 0, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = r * 0.055; ctx.lineCap = 'round'; [[-0.8, 0.24, -0.4, 0.34], [-0.7, -0.5, -0.45, -0.56], [0.2, 0.78, 0.6, 0.66], [0.6, 0.1, 0.88, 0.02]].forEach(([a, b, c2, d]) => { ctx.beginPath(); ctx.moveTo(x + a * r, y + b * r); ctx.quadraticCurveTo(x + (a + c2) / 2 * r, y + (b + d) / 2 * r - r * 0.08, x + c2 * r, y + d * r); ctx.stroke(); });
+      } else if (kind === 'moon') { P([[-0.5, -0.5], [-0.1, -0.6], [0.05, -0.3], [-0.2, -0.05], [-0.55, -0.1]], 'rgba(95,98,106,0.55)'); P([[0.2, -0.4], [0.5, -0.35], [0.55, 0], [0.25, 0.02]], 'rgba(95,98,106,0.5)'); [[-0.3, 0.45, 0.13], [0.3, 0.5, 0.1], [0.62, 0.3, 0.07], [-0.66, 0.2, 0.09], [0.05, 0.22, 0.07], [0.1, 0.74, 0.08], [-0.02, -0.78, 0.07]].forEach((q) => C(...q)); }
+      else if (kind === 'mars') { P([[-0.8, 0.02], [-0.3, -0.12], [0.2, 0.05], [0.7, 0.1], [0.4, 0.32], [-0.2, 0.26], [-0.7, 0.24]], 'rgba(96,40,24,0.5)'); P([[-0.5, 0.5], [0, 0.46], [0.4, 0.6], [0, 0.72]], 'rgba(96,40,24,0.35)'); ctx.fillStyle = 'rgba(255,250,245,0.92)'; ctx.beginPath(); ctx.ellipse(x, y - r, r * 0.42, r * 0.16, 0, 0, 7); ctx.fill(); C(-0.45, -0.4, 0.07); }
+      else { [[-0.86, 0.2, '#a5835f'], [-0.52, 0.16, '#b47a4d'], [-0.2, 0.22, '#e9d3b2'], [0.1, 0.16, '#a8643c'], [0.36, 0.14, '#e4c9a4'], [0.6, 0.2, '#a5835f']].forEach(([v, h2, col]) => { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(x, y + v * r + h2 * r / 2, r * 1.1, h2 * r * 0.62, 0, 0, 7); ctx.fill(); }); ctx.fillStyle = '#b8452c'; ctx.beginPath(); ctx.ellipse(x + r * 0.34, y + r * 0.34, r * 0.2, r * 0.11, 0, 0, 7); ctx.fill(); }
+      const s = ctx.createRadialGradient(x - r * 0.45, y - r * 0.45, r * 0.2, x - r * 0.1, y - r * 0.1, r * 1.15); s.addColorStop(0, 'rgba(255,255,255,0.28)'); s.addColorStop(0.45, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(0,0,10,0.72)'); ctx.fillStyle = s; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore();
+    }
+    return { beaker, testTube: tube1, flame, burner, planet, mix, dark, pale, spline, sample, tube, ball, cyl, leaf, magnet, wheel, car, ambulance, person, crate, shine, surface };
   })();
 
   window.MLX = { af, L, num, big, h, accent, layout, card, slider, seg, check, button, readout, canvas, loop, text, wrap, roundRect, ready,

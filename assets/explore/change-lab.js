@@ -112,7 +112,7 @@ MLX.ready(function () {
     // ── left: what you see
     text(ctx, T.see, 14, 22, { size: 12, weight: 700, color: 'rgba(226,232,240,0.6)' });
     text(ctx, e.formula, split / 2, H - 14, { size: 12, mono: true, align: 'center', color: '#93c5fd' });
-    macro(ctx, e, t, split, H);
+    macro(ctx, e, t, split, H); ctx.lineWidth = 1; ctx.lineCap = 'butt';
     ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.moveTo(split, 10); ctx.lineTo(split, H - 10); ctx.stroke();
     // ── right: particles
     const bx = split + 16, by = 30, bw = W - split - 30, bh = H - 48;
@@ -134,40 +134,46 @@ MLX.ready(function () {
     });
   }
 
-  // simple pictures of each experiment
+  // what you see on the bench
   function macro(ctx, e, t, w, H) {
-    const cx = w / 2, base = H - 50;
-    const beaker = (fill, level) => {
-      ctx.fillStyle = fill; ctx.fillRect(cx - 48, base - level, 96, level);
-      ctx.strokeStyle = 'rgba(203,213,225,0.7)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(cx - 50, base - 110); ctx.lineTo(cx - 50, base); ctx.lineTo(cx + 50, base); ctx.lineTo(cx + 50, base - 110); ctx.stroke();
-    };
-    const flame = (s) => { ctx.fillStyle = `rgba(251,146,60,${0.8 * s})`; ctx.beginPath(); ctx.moveTo(cx - 12, base + 28); ctx.quadraticCurveTo(cx, base - 10 * s, cx + 12, base + 28); ctx.fill(); ctx.fillStyle = `rgba(96,165,250,${0.8 * s})`; ctx.beginPath(); ctx.moveTo(cx - 6, base + 28); ctx.quadraticCurveTo(cx, base + 10, cx + 6, base + 28); ctx.fill(); };
+    const A = MLX.art, cx = w / 2, floor = H - 34, heat = e.id === 'ice' || e.id === 'fes', base = heat ? H - 92 : H - 44, on = dir > 0 && prog > 0 && prog < 1;
+    const z = Math.min(1, w / 160); ctx.save(); ctx.translate(cx * (1 - z), (floor + 8) * (1 - z)); ctx.scale(z, z);   // smaller on a phone
+    ctx.fillStyle = '#5a4634'; ctx.fillRect(10, floor, w - 20, 5); ctx.fillStyle = '#3b2d21'; ctx.fillRect(10, floor + 5, w - 20, 3);
+    const beaker = (level, liquid, inside) => A.beaker(ctx, cx, base, 100, 112, { level, liquid, inside });
     if (e.id === 'ice') {
-      beaker('rgba(96,165,250,0.35)', 10 + 40 * t);
-      const s = 60 * (1 - t); if (s > 2) { ctx.fillStyle = 'rgba(219,234,254,0.85)'; ctx.fillRect(cx - s / 2, base - 10 - s * 0.8 - 40 * t, s, s * 0.8); }
-      flame(dir !== 0 && prog < 1 ? 1 : 0);
+      // tripod and gauze over a burner
+      ctx.strokeStyle = '#6b7688'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - 52, base + 5); ctx.lineTo(cx - 62, floor); ctx.moveTo(cx + 52, base + 5); ctx.lineTo(cx + 62, floor); ctx.stroke(); ctx.fillStyle = A.cyl(ctx, base + 1, base + 6, '#8b97a8'); ctx.fillRect(cx - 60, base + 1, 120, 5);
+      A.burner(ctx, cx, base + 32, floor); if (on) A.flame(ctx, cx, base + 32, 25);
+      const lv = 14 + 34 * t; beaker(lv, 'rgba(110,175,245,0.4)', (c) => {
+        // ice floats: about a tenth of each cube is above the water
+        [[-24, 26, -0.12], [8, 30, 0.1], [32, 20, 0.35], [-6, 22, -0.3]].forEach(([dx, s0, rot], k) => { const q = s0 * (1 - t); if (q < 2) return; const y = base - Math.max(q / 2 + 3, lv - q * 0.4) - (k === 3 ? 26 * (1 - t) : 0); c.save(); c.translate(cx + dx, y); c.rotate(rot); const g = c.createLinearGradient(-q / 2, -q / 2, q / 2, q / 2); g.addColorStop(0, '#f4faff'); g.addColorStop(0.5, '#c3dcf3'); g.addColorStop(1, '#8fb6dc'); c.fillStyle = g; MLX.roundRect(c, -q / 2, -q / 2, q, q, q * 0.18); c.fill(); c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 1.2; c.stroke(); c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillRect(-q * 0.32, -q * 0.32, q * 0.3, q * 0.1); c.restore(); });
+      });
     } else if (e.id === 'salt') {
-      beaker('rgba(96,165,250,0.3)', 70);
-      for (let k = 0; k < 10; k++) { const a = 1 - t; if (a <= 0.02) break; ctx.fillStyle = `rgba(255,255,255,${0.9 * a})`; ctx.fillRect(cx - 30 + (k * 23) % 60, base - 8 - (k % 3) * 5, 6, 6); }
+      beaker(74, 'rgba(110,175,245,0.34)', (c) => { const a = 1 - t; if (a > 0.02) for (let k = 0; k < 46; k++) { const row = k % 5, wd = 34 - row * 7, x = cx - wd + ((k * 29.7) % (2 * wd)); c.globalAlpha = a; c.fillStyle = k % 3 ? '#f7fafd' : '#cfd9e4'; c.fillRect(x, base - 6 - row * 3.6, 5, 5); } c.globalAlpha = 1; });
+      const s = on ? Math.sin(prog * 34) * 16 : 10; A.tube(ctx, (c) => { c.beginPath(); c.moveTo(cx + 34, base - 142); c.lineTo(cx + s, base - 14); }, 5, '#a9c4dd');   // glass stirring rod
     } else if (e.id === 'mix' || e.id === 'fes') {
-      ctx.strokeStyle = 'rgba(203,213,225,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 18, base - 120); ctx.lineTo(cx - 18, base - 14); ctx.arc(cx, base - 14, 18, Math.PI, 0, true); ctx.lineTo(cx + 18, base - 120); ctx.stroke();
-      if (e.id === 'mix') { const g = ctx.createLinearGradient(cx - 16, 0, cx + 16, 0); g.addColorStop(0, '#78716c'); g.addColorStop(t < 0.5 ? 0.5 : 0.5, t > 0.5 ? '#a3a061' : '#78716c'); g.addColorStop(1, t > 0.5 ? '#a3a061' : '#facc15'); ctx.fillStyle = t > 0.5 ? '#9a9466' : g; }
-      else { const glow = t > 0.15 && t < 0.95 ? 1 : 0; ctx.fillStyle = t < 0.5 ? '#9a9466' : '#1f2937'; if (glow) { ctx.shadowColor = '#f97316'; ctx.shadowBlur = 0; ctx.fillStyle = '#ea580c'; } }
-      ctx.beginPath(); ctx.moveTo(cx - 16, base - 50); ctx.lineTo(cx - 16, base - 14); ctx.arc(cx, base - 14, 16, Math.PI, 0, true); ctx.lineTo(cx + 16, base - 50); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
-      if (e.id === 'fes') flame(dir > 0 && prog > 0 && prog < 0.35 ? 1 : 0);
+      const hot = e.id === 'fes' && t > 0.15 && t < 0.95, done = e.id === 'fes' && t >= 0.5, mixed = e.id === 'fes' || t > 0.5;
+      if (e.id === 'fes') { A.burner(ctx, cx, base + 30, floor); if (dir > 0 && prog > 0 && prog < 0.35) A.flame(ctx, cx, base + 30, 28); }
+      ctx.fillStyle = A.cyl(ctx, base - 116, base - 106, '#6b7688'); ctx.fillRect(cx - 24, base - 116, w * 0.5 + 6, 10); ctx.fillStyle = A.cyl(ctx, w - 26, w - 18, '#6b7688', true); ctx.fillRect(w - 26, base - 150, 8, floor - base + 150); ctx.fillStyle = '#4c5666'; ctx.fillRect(w - 50, floor - 6, 44, 6);   // clamp stand
+      A.testTube(ctx, cx, base, 42, 140, { level: 58, colour: hot ? '#e2571c' : done ? '#3a3d44' : mixed ? '#8f8a62' : '#6f747d', inside: (c) => {
+        if (!mixed) { c.fillStyle = '#e3c23b'; c.fillRect(cx, base - 58, 22, 60); }
+        for (let k = 0; k < 260; k++) { const f = (q) => { const z = Math.sin(k * q) * 4375.85; return z - Math.floor(z); }, x = cx - 20 + f(12.99) * 40, y = base - 57 + f(78.23) * 56, s = mixed ? k % 2 : x < cx; c.fillStyle = hot ? (k % 2 ? '#ffb04a' : '#c23f10') : done ? (k % 2 ? '#50545d' : '#25272c') : s ? '#5b6069' : '#ecd05a'; c.fillRect(x, y, 2.4, 2.4); }
+      } });
+      if (e.id === 'mix' && t > 0.5) { A.magnet(ctx, cx - 62, base - 40, 48, 18, true); }
     } else if (e.id === 'mg') {
-      const burning = t > 0.1 && t < 0.9;
-      if (burning) { const g = ctx.createRadialGradient(cx, base - 40, 2, cx, base - 40, 70); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, base - 40, 70, 0, Math.PI * 2); ctx.fill(); }
-      ctx.strokeStyle = t < 0.5 ? '#e5e7eb' : '#f8fafc'; ctx.lineWidth = t < 0.5 ? 3 : 6; ctx.setLineDash(t < 0.5 ? [] : [3, 3]);
-      ctx.beginPath(); ctx.moveTo(cx - 50, base - 40); ctx.lineTo(cx + 50, base - 40); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 70, base - 30); ctx.lineTo(cx - 48, base - 40); ctx.stroke();
+      const burning = t > 0.1 && t < 0.9, y = base - 62;
+      ctx.fillStyle = A.cyl(ctx, floor - 9, floor, '#c9ced6'); ctx.beginPath(); ctx.ellipse(cx + 10, floor - 5, 48, 6, 0, 0, Math.PI * 2); ctx.fill();   // heat-proof dish
+      if (burning) { const g = ctx.createRadialGradient(cx + 22, y, 2, cx + 22, y, 88); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,0.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + 22, y, 88, 0, Math.PI * 2); ctx.fill(); }
+      const end = cx + 56 - 62 * t; ctx.lineCap = 'butt'; if (end > cx - 30) { [[7, '#8b919a'], [4, '#dfe4ea']].forEach(([lw, col]) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(cx - 34, y); ctx.bezierCurveTo(cx - 10, y - 9, cx + 8, y + 9, end, y); ctx.stroke(); }); }
+      if (t > 0.1) for (let k = 0; k < 60 * t; k++) { ctx.fillStyle = k % 2 ? '#ffffff' : '#dfe3e8'; ctx.beginPath(); ctx.arc(cx - 18 + ((k * 17.3) % 56), floor - 9 - ((k * 5.1) % 9), 2.4, 0, Math.PI * 2); ctx.fill(); }   // white powder
+      [[-3, 0], [4, 5]].forEach(([d, q]) => A.tube(ctx, (c) => { c.beginPath(); c.moveTo(12, y + 34 + q); c.lineTo(cx - 32, y + d); }, 5, '#8b97a8'));   // tongs
     } else if (e.id === 'h2o2') {
-      beaker('rgba(186,230,253,0.25)', 70);
-      if (prog > 0 && prog < 1 && dir > 0) for (let k = 0; k < 14; k++) { const y = base - ((k * 37 + prog * 400) % 70); ctx.strokeStyle = 'rgba(226,232,240,0.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx - 36 + (k * 17) % 72, y, 3, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.strokeStyle = '#a16207'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + 30, base - 150); ctx.lineTo(cx + 5, base - 95); ctx.stroke();
-      ctx.fillStyle = t > 0.4 ? '#fb923c' : '#7c2d12'; ctx.beginPath(); ctx.arc(cx + 4, base - 93, t > 0.4 ? 6 : 3, 0, Math.PI * 2); ctx.fill();
+      beaker(74, 'rgba(170,205,235,0.26)', (c) => { c.fillStyle = '#2b2d33'; for (let k = 0; k < 40; k++) c.fillRect(cx - 24 + ((k * 11.3) % 48), base - 4 - ((k * 3.7) % 5), 2.6, 2.6);
+        if (on) for (let k = 0; k < 34; k++) { const y = base - 6 - ((k * 37 + prog * 460) % 68); c.strokeStyle = 'rgba(240,248,255,0.8)'; c.lineWidth = 1; c.beginPath(); c.arc(cx - 40 + ((k * 17.7) % 80), y, 1.6 + (k % 3), 0, Math.PI * 2); c.stroke(); } });
+      const lit = t > 0.4, x = cx + 6, y = base - 94; A.tube(ctx, (c) => { c.beginPath(); c.moveTo(cx + 44, base - 160); c.lineTo(x, y); }, 5, '#a8763e');   // glowing splint
+      if (lit) { ctx.fillStyle = 'rgba(255,170,60,0.9)'; ctx.beginPath(); ctx.moveTo(x - 7, y + 3); ctx.bezierCurveTo(x - 12, y - 12, x - 2, y - 18, x + 2, y - 32); ctx.bezierCurveTo(x + 6, y - 18, x + 13, y - 10, x + 6, y + 3); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fff0b8'; ctx.beginPath(); ctx.ellipse(x, y - 5, 3.5, 8, 0, 0, Math.PI * 2); ctx.fill(); } else A.ball(ctx, x, y, 4, '#d8431f');
     }
+    ctx.restore();
   }
 
   select(0);

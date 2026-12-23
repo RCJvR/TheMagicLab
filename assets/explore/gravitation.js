@@ -69,13 +69,12 @@ MLX.ready(function () {
     x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2 - hd * Math.cos(a), y2 - hd * Math.sin(a)); x.stroke();
     x.beginPath(); x.moveTo(x2, y2); x.lineTo(x2 - hd * 1.5 * Math.cos(a - 0.45), y2 - hd * 1.5 * Math.sin(a - 0.45)); x.lineTo(x2 - hd * 1.5 * Math.cos(a + 0.45), y2 - hd * 1.5 * Math.sin(a + 0.45)); x.fill();
   }
-  function ball(x, cx, cy, r, col) { const g = x.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r); g.addColorStop(0, '#ffffff'); g.addColorStop(0.25, col); g.addColorStop(1, col); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
   function draw(x, W, H) {
     const c = MLX.colors(); x.fillStyle = c.stage; x.fillRect(0, 0, W, H);
     if (S.view === 'two') {
       const sc = (W - 130) / 6, cy = H * 0.42, d = S.r * sc, xa = W / 2 - d / 2, xb = W / 2 + d / 2, rad = m => Math.min(sc * 0.45, 46) * Math.cbrt(m / 4000);
       const len = Math.min(150, Math.max(28, 52 * Math.sqrt(F(S) / 1.6675e-5)));
-      ball(x, xa, cy, rad(S.m1), '#3b82f6'); ball(x, xb, cy, rad(S.m2), '#f59e0b');
+      [[xa, S.m1, '#5b86c9'], [xb, S.m2, '#c9793a']].forEach(([q, m, col]) => { MLX.art.ball(x, q, cy, rad(m), col); x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.ellipse(q - rad(m) * 0.4, cy - rad(m) * 0.45, rad(m) * 0.2, rad(m) * 0.11, -0.7, 0, 7); x.fill(); });
       // force arrows drawn below each mass, both the same length and pointing at each other
       const y = cy + 58, l = len;
       x.strokeStyle = c.line; x.lineWidth = 1; [xa, xb].forEach(q => { x.beginPath(); x.moveTo(q, cy); x.lineTo(q, y + 52); x.stroke(); });
@@ -87,9 +86,9 @@ MLX.ready(function () {
     } else {
       const small = W < 560, pw = small ? W : W * 0.46, R = small ? 24 : 30, by = small ? 48 : H - 60, bx = small ? 40 : pw * 0.4;
       const px = small ? bx + R * (1 + S.h) : bx, py = small ? by : by - R * (1 + S.h);
-      ball(x, bx, by, R, P[S.p][2]);
+      if (!c.light) { x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 40; i++) x.fillRect((i * 137.5) % pw, (i * 89.3) % (small ? 88 : H), i % 5 ? 1 : 1.8, i % 5 ? 1 : 1.8); } MLX.art.planet(x, bx, by, R, S.p);
       x.setLineDash([4, 4]); x.strokeStyle = c.text3; x.lineWidth = 1.2; x.beginPath(); x.moveTo(bx, by); x.lineTo(px, py); x.stroke(); x.setLineDash([]);
-      x.fillStyle = c.ink; x.fillRect(px - 5, py - 5, 10, 10);
+      MLX.art.crate(x, px, py + 7, 14, 14);
       const wl = Math.max(9, 46 * Math.sqrt(gAt() / 9.8)); // arrow length ∝ √w so small weights stay visible
       if (small) { arrow(x, px, py + 14, px - Math.min(wl, 60), py + 14, c.accent, 3); text(x, 'w', px + 8, py + 18, { size: 14, weight: 800, color: c.accent }); }
       else { arrow(x, px + 16, py, px + 16, py + Math.min(wl, 80), c.accent, 3); text(x, 'w = ' + num(S.m * gAt(), 0) + ' N', px + 26, py + 5, { size: 13, weight: 700, color: c.accent }); }

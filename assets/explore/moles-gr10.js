@@ -177,9 +177,7 @@ MLX.ready(function () {
     ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6;
     if (s.st === 'l') {   // beaker of water: 1 g ≈ 1 cm³
       const bwd = 78 * k, bh = 100 * k, bx = cx - bwd / 2, by = panY - bh;
-      ctx.fillStyle = c.water.replace(/0\.1\d\)/, '0.32)'); const lh = bh * 0.92 * frac; ctx.fillRect(bx + 1, panY - lh, bwd - 2, lh);
-      ctx.beginPath(); ctx.moveTo(bx - 4, by); ctx.lineTo(bx, by + 4); ctx.lineTo(bx, panY); ctx.lineTo(bx + bwd, panY); ctx.lineTo(bx + bwd, by); ctx.stroke();
-      for (let v = 50; v <= 200; v += 50) { const yy = panY - bh * 0.92 * v / 200; ctx.beginPath(); ctx.moveTo(bx + bwd - 14, yy); ctx.lineTo(bx + bwd, yy); ctx.stroke(); }
+      MLX.art.beaker(ctx, cx, panY + 2, bwd, bh, { level: bh * 0.88 * frac, liquid: c.light ? 'rgba(70,140,220,0.36)' : 'rgba(110,175,245,0.38)', marks: [50, 100, 150, 200].map((v) => bh * 0.88 * v / 200) });
       text(ctx, '200 cm³', bx + bwd + 6, by + 12, { size: 12, color: c.text3 });
     } else if (s.st === 'g') {   // sealed gas jar: its gas is weighed
       const gw = 72 * k, gh = 104 * k, gx = cx - gw / 2, gy = panY - gh;
@@ -195,7 +193,7 @@ MLX.ready(function () {
     } else {   // solid heap on a watch glass
       ctx.beginPath(); ctx.ellipse(cx, panY - 2, 52 * k, 5, 0, 0, Math.PI); ctx.stroke();
       const hw = (12 + 40 * Math.cbrt(frac)) * k, hh = (4 + 46 * Math.cbrt(frac)) * k;
-      if (S.m > 0) { ctx.fillStyle = s.el[0][0] === 'Fe' ? (c.light ? '#6b6f76' : '#8a9099') : s.el[0][0] === 'Mg' ? (c.light ? '#a3a9b1' : '#c6ccd3') : (c.light ? '#e7e3da' : '#e9e6df'); ctx.strokeStyle = c.lineHard; ctx.beginPath(); ctx.moveTo(cx - hw, panY - 3); ctx.quadraticCurveTo(cx, panY - 3 - hh * 2, cx + hw, panY - 3); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      if (S.m > 0) { ctx.fillStyle = s.el[0][0] === 'Fe' ? (c.light ? '#6b6f76' : '#8a9099') : s.el[0][0] === 'Mg' ? (c.light ? '#a3a9b1' : '#c6ccd3') : (c.light ? '#e7e3da' : '#e9e6df'); ctx.strokeStyle = c.lineHard; ctx.beginPath(); ctx.moveTo(cx - hw, panY - 3); ctx.quadraticCurveTo(cx, panY - 3 - hh * 2, cx + hw, panY - 3); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.save(); ctx.clip(); const rd = rand(5); for (let i = 0; i < 260; i++) { ctx.fillStyle = i % 2 ? 'rgba(0,0,0,0.16)' : 'rgba(255,255,255,0.35)'; ctx.fillRect(cx - hw + rd() * hw * 2, panY - 3 - rd() * hh, 1.8, 1.8); } const g = ctx.createLinearGradient(cx - hw, 0, cx + hw, 0); g.addColorStop(0, 'rgba(255,255,255,0.18)'); g.addColorStop(1, 'rgba(0,0,0,0.4)'); ctx.fillStyle = g; ctx.fillRect(cx - hw, panY - hh * 2, hw * 2, hh * 2); ctx.restore(); }
     }
     text(ctx, s.f + ' (' + L(NAME[S.sub]) + ')', cx, y0 + 26, { size: 15, weight: 700, align: 'center', color: c.ink });
     ctx.font = '500 12px "Cabinet Grotesk", sans-serif';
@@ -236,17 +234,19 @@ MLX.ready(function () {
     const blue = S.sol === 'CuSO4', a = blue ? Math.min(0.75, 0.1 + 0.55 * m.c / 1.25) : 0;
     ctx.fillStyle = blue ? (c.light ? `rgba(29,110,214,${a})` : `rgba(80,160,255,${a})`) : c.water;
     ctx.beginPath(); ctx.arc(cx, by, r - 1, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(cx - nw / 2 + 1, markY, nw - 2, by - r - markY + 4);
-    ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6; ctx.beginPath();
+    { const g = ctx.createRadialGradient(cx - r * 0.35, by - r * 0.4, r * 0.1, cx, by, r); g.addColorStop(0, 'rgba(255,255,255,0.2)'); g.addColorStop(0.5, 'rgba(255,255,255,0.02)'); g.addColorStop(1, c.light ? 'rgba(60,90,120,0.24)' : 'rgba(170,200,235,0.2)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, by, r, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(cx - nw / 2, nTop, nw, by - r - nTop + 3); }
+    MLX.art.shine(ctx, cx - r * 0.68, by - r * 0.2, cx - r * 0.5, by - r * 0.52, 3); MLX.art.shine(ctx, cx - nw * 0.24, nTop + 6, cx - nw * 0.24, by - r - 6, 1.6);
+    ctx.strokeStyle = c.glass; ctx.lineWidth = 2; ctx.beginPath();
     const ang = Math.asin(nw / 2 / r);
     ctx.arc(cx, by, r, -Math.PI / 2 + ang, Math.PI * 1.5 - ang); ctx.moveTo(cx - nw / 2, by - r * Math.cos(ang)); ctx.lineTo(cx - nw / 2, nTop); ctx.moveTo(cx + nw / 2, by - r * Math.cos(ang)); ctx.lineTo(cx + nw / 2, nTop); ctx.stroke();
-    ctx.fillStyle = c.glass; ctx.fillRect(cx - nw / 2 - 2, nTop - 10, nw + 4, 10);   // stopper
+    ctx.fillStyle = MLX.art.cyl(ctx, cx - nw / 2 - 3, cx + nw / 2 + 3, '#4b79c4', true); MLX.roundRect(ctx, cx - nw / 2 - 3, nTop - 12, nw + 6, 8, 2); ctx.fill(); ctx.fillRect(cx - nw / 2 + 1, nTop - 5, nw - 2, 9);   // plastic stopper
     ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx - nw / 2 - 3, markY); ctx.lineTo(cx + nw / 2 + 3, markY); ctx.stroke();
     ctx.strokeStyle = c.text3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx + nw / 2 + 4, markY); ctx.lineTo(cx + nw / 2 + 22, markY - 10); ctx.stroke();
     text(ctx, T.mark, cx + nw / 2 + 25, markY - 8, { size: 12, color: c.text3 });
     // dissolved particles: their number per unit volume shows the concentration
     const rnd = rand(11), cnt = Math.min(70, Math.round(m.c * 14));
     ctx.fillStyle = blue ? (c.light ? '#0b4fa8' : '#bcdcff') : c.ink;
-    for (let i = 0; i < cnt; i++) { const t = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * (r - 7); ctx.beginPath(); ctx.arc(cx + Math.cos(t) * rr, by + Math.sin(t) * rr, 2.2, 0, Math.PI * 2); ctx.fill(); }
+    for (let i = 0; i < cnt; i++) { const t = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * (r - 7); if (Math.abs(Math.sin(t) * rr - r * 0.55 + 4) < 10 && Math.abs(Math.cos(t) * rr) < 34) continue; ctx.beginPath(); ctx.arc(cx + Math.cos(t) * rr, by + Math.sin(t) * rr, 2.2, 0, Math.PI * 2); ctx.fill(); }
     text(ctx, S.fv + ' cm³', cx, by + r * 0.55, { size: 12, mono: true, align: 'center', color: c.text2 });
     text(ctx, m.s.f + '(aq)', cx, y0 + 24, { size: 15, weight: 700, align: 'center', color: c.ink });
     text(ctx, num(S.sm, 1) + ' g ' + L(NAME[S.sol]) + ' ' + L({ en: 'made up to', af: 'aangevul tot' }) + ' ' + S.fv + ' cm³', cx, y0 + h - 16, { size: 12, align: 'center', color: c.text3 });

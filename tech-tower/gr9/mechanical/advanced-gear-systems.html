@@ -286,6 +286,8 @@
   </div>
 </div>
 
+<script src="/assets/explore-kit.js"></script>
+<script src="/assets/explore/tech-figs.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -345,45 +347,6 @@ function resizeCanvas(){
   drawGear();
 }
 
-function drawToothedWheel(cx,cy,r,teeth,angle,color){
-  ctx.save();
-  ctx.translate(cx,cy);
-  ctx.rotate(angle);
-  ctx.beginPath();
-  for(let i=0;i<teeth;i++){
-    const a0 = (i/teeth)*Math.PI*2;
-    const a1 = a0 + (Math.PI*2/teeth)*0.5;
-    // r is the PITCH (tangency) radius used to position this wheel against
-    // its mesh partner — teeth must straddle it (root below, tip above), not
-    // sit entirely inside it, otherwise a tooth tip only ever reaches the
-    // shared tangent circle and never actually pokes into the partner's gap.
-    const rOut = r*1.09, rIn = r*0.91;
-    ctx.lineTo(Math.cos(a0)*rOut, Math.sin(a0)*rOut);
-    ctx.lineTo(Math.cos(a1)*rOut, Math.sin(a1)*rOut);
-    const a2 = a0 + (Math.PI*2/teeth);
-    ctx.lineTo(Math.cos(a1)*rIn, Math.sin(a1)*rIn);
-    ctx.lineTo(Math.cos(a2)*rIn, Math.sin(a2)*rIn);
-  }
-  ctx.closePath();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.beginPath(); ctx.arc(0,0,3,0,Math.PI*2); ctx.fillStyle=color; ctx.fill();
-  ctx.restore();
-}
-// Radius proportional to teeth, so two meshed wheels' tooth pitch matches.
-function gearR(teeth){ return teeth*3.2; }
-// Each tooth occupies the FIRST half of its period slot [0, period/2] in
-// this wheel's own local frame (see drawToothedWheel), so a tooth is
-// centered at local angle period/4 and a gap at local angle 3*period/4.
-// meshOffsetTooth places a TOOTH center at targetAngle; meshOffsetGap places
-// a GAP center there instead. A meshing pair must use ONE of each — using
-// the same one for both (as this used to) puts a tooth/gap EDGE at the
-// contact point on both wheels identically, so they clash on one side of
-// the contact and leave open air on the other, instead of nesting.
-function meshOffsetTooth(targetAngle, teeth){ return targetAngle - Math.PI/(2*teeth); }
-function meshOffsetGap(targetAngle, teeth){ return targetAngle - (3*Math.PI)/(2*teeth); }
-
 function drawGear(){
   ctx.clearRect(0,0,W,H);
   if (!activeGear){ requestAnimationFrame(drawGear); return; }
@@ -391,72 +354,15 @@ function drawGear(){
   rot += 0.012;
 
   if (activeGear.id === 'spur'){
-    const t1=14, t2=9, r1=gearR(t1), r2=gearR(t2), gap=r1+r2;
-    const x1 = cx-gap/2, x2 = cx+gap/2;
-    drawToothedWheel(x1, cy, r1, t1, rot + meshOffsetTooth(0,t1), color);
-    drawToothedWheel(x2, cy, r2, t2, -rot*(t1/t2) + meshOffsetGap(Math.PI,t2), color);
-    ctx.fillStyle='rgba(210,218,245,.55)'; ctx.font='11px "JetBrains Mono",monospace'; ctx.textAlign='center';
-    ctx.fillText('slower / more force', x1, cy+r1+22);
-    ctx.fillText('faster / less force', x2, cy+r2+22);
-  } else if (activeGear.id === 'bevel'){
-    ctx.save(); ctx.translate(cx-36,cy); ctx.rotate(rot);
-    ctx.beginPath(); ctx.ellipse(0,0,40,20,0,0,Math.PI*2); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
-    ctx.restore();
-    ctx.save(); ctx.translate(cx+36,cy); ctx.rotate(Math.PI/2); ctx.rotate(-rot);
-    ctx.beginPath(); ctx.ellipse(0,0,40,20,0,0,Math.PI*2); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle='rgba(210,218,245,.55)'; ctx.font='11px "JetBrains Mono",monospace'; ctx.textAlign='center';
-    ctx.fillText('90° axis change', cx, cy+70);
-  } else if (activeGear.id === 'rack'){
-    const teeth=12, r=gearR(teeth), pinionY = cy-40;
-    const rackTop = pinionY + r; // pitch circle tangent to the rack's top edge
-    drawToothedWheel(cx, pinionY, r, teeth, rot + meshOffsetTooth(Math.PI/2,teeth), color);
-    // Rack slides continuously, proportional to the pinion's rotation
-    // (arc length = radius x angle) instead of oscillating independently
-    // of it — this is what actually links rotary motion to linear motion.
-    const toothPitch = (2*Math.PI*r)/teeth;
-    const offset = (rot*r) % toothPitch;
-    ctx.save();
-    ctx.strokeStyle = color; ctx.lineWidth = 2;
-    ctx.strokeRect(cx-120, rackTop, 240, 20);
-    ctx.beginPath();
-    ctx.rect(cx-120, rackTop, 240, 20);
-    ctx.clip();
-    for(let x=-130+(offset%toothPitch); x<130; x+=toothPitch){
-      ctx.beginPath(); ctx.moveTo(cx+x, rackTop); ctx.lineTo(cx+x, rackTop+20); ctx.stroke();
-    }
-    ctx.restore();
-    ctx.fillStyle='rgba(210,218,245,.55)'; ctx.font='11px "JetBrains Mono",monospace'; ctx.textAlign='center';
-    ctx.fillText('rotary → linear motion', cx, rackTop+40);
-  } else {
-    // Worm drawn as a horizontal cylinder (its axis runs left-right, into
-    // the worm wheel's rim) with a diagonal thread pattern that scrolls
-    // along its length to show rotation — a worm doesn't change outward
-    // shape as it spins, unlike a toothed wheel, so the shape itself must
-    // stay fixed while only the thread pattern animates.
-    const wheelR = gearR(16), wheelX = cx+50;
-    const wormR = 15, wormRight = wheelX-wheelR, wormLeft = wormRight-110;
-    ctx.save();
-    ctx.strokeStyle = color; ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(wormLeft, cy-wormR); ctx.lineTo(wormRight, cy-wormR);
-    ctx.moveTo(wormLeft, cy+wormR); ctx.lineTo(wormRight, cy+wormR);
-    ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(wormLeft, cy, 5, wormR, 0, 0, Math.PI*2); ctx.stroke();
-    const pitch = 16;
-    ctx.beginPath();
-    ctx.rect(wormLeft, cy-wormR, wormRight-wormLeft, wormR*2);
-    ctx.clip();
-    const phase = (rot*40) % pitch;
-    for(let x = wormLeft - pitch + phase; x < wormRight+pitch; x += pitch){
-      ctx.beginPath(); ctx.moveTo(x, cy-wormR); ctx.lineTo(x+pitch*0.6, cy+wormR); ctx.stroke();
-    }
-    ctx.restore();
-    drawToothedWheel(wheelX, cy, wheelR, 16, rot*0.1 + meshOffsetTooth(Math.PI,16), color);
-    ctx.fillStyle='rgba(210,218,245,.55)'; ctx.font='11px "JetBrains Mono",monospace'; ctx.textAlign='center';
-    ctx.fillText('worm (fast)', (wormLeft+wormRight)/2, cy+40);
-    ctx.fillText('worm wheel (slow, strong)', wheelX, cy+wheelR+22);
-  }
+    // a tooth of the left gear always meets a gap of the right one
+    const t1=20, t2=12, r1=80, r2=48, x1=cx-r2, x2=cx+r1;
+    TechFig.gear(ctx, x1, cy-10, r1, t1, rot, '#e8924a');
+    TechFig.gear(ctx, x2, cy-10, r2, t2, -rot*(t1/t2), '#6f94c9', Math.PI + Math.PI/t2);
+    TechFig.lab(ctx, 'slower / more force', x1, cy+r1+24, {color:'#e8edf5'});
+    TechFig.lab(ctx, 'faster / less force', x2, cy+r2+24, {color:'#e8edf5'});
+  } else if (activeGear.id === 'bevel') TechFig.bevel(ctx, W, H, rot, '#e8924a');
+  else if (activeGear.id === 'rack') TechFig.rack(ctx, W, H, rot, '#e8924a');
+  else TechFig.worm(ctx, W, H, rot, '#e8924a');
   requestAnimationFrame(drawGear);
 }
 
