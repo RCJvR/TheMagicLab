@@ -147,6 +147,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -248,58 +249,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">The Rock Cycle</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Click any stage or arrow in the loop to find out what's happening and see an example rock.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Can an igneous rock become a sedimentary rock? How? <strong style="color:#f2f5f9">Then test it:</strong> Click the stages and arrows of the rock cycle.</div>
-  <div class="explore-layout">
-    <div class="rock-wrap">
-      <div class="rock-svg-wrap">
-        <svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
-          <!-- Loop arrows (curved paths) -->
-          <path class="rock-arrow" id="arrow-cooling" d="M 230 90 A 150 150 0 0 1 365 205" fill="none" stroke="rgba(248,113,113,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-cooling')"/>
-          <path class="rock-arrow" id="arrow-weathering" d="M 365 255 A 150 150 0 0 1 265 385" fill="none" stroke="rgba(96,165,250,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-weathering')"/>
-          <path class="rock-arrow" id="arrow-compaction" d="M 210 388 A 150 150 0 0 1 100 265" fill="none" stroke="rgba(74,222,128,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-compaction')"/>
-          <path class="rock-arrow" id="arrow-heatpressure" d="M 128 230 L 180 230" fill="none" stroke="rgba(251,191,36,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-heatpressure')"/><path class="rock-arrow" d="M 332 230 L 280 230" fill="none" stroke="rgba(251,191,36,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-heatpressure')"/><path class="rock-arrow" d="M 230 182 L 230 128" fill="none" stroke="rgba(248,113,113,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('magma')"/>
-          <defs>
-            <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="rgba(200,210,240,0.6)"/>
-            </marker>
-          </defs>
-
-          <!-- Stage nodes -->
-          <circle class="rock-node" id="node-magma" cx="230" cy="70" r="52" fill="rgba(248,113,113,0.30)" stroke="rgba(248,113,113,0.65)" stroke-width="2" onclick="selectStage('magma')"/>
-          <text class="rock-label" x="230" y="65">MAGMA</text>
-          <text class="rock-label" x="230" y="80" style="font-size:10px">/ LAVA</text>
-
-          <circle class="rock-node" id="node-igneous" cx="385" cy="230" r="52" fill="rgba(239,68,68,0.28)" stroke="rgba(239,68,68,0.6)" stroke-width="2" onclick="selectStage('igneous')"/>
-          <text class="rock-label" x="385" y="226">IGNEOUS</text>
-          <text class="rock-label" x="385" y="240" style="font-size:10px">ROCK</text>
-
-          <circle class="rock-node" id="node-sediment" cx="230" cy="405" r="52" fill="rgba(96,165,250,0.28)" stroke="rgba(96,165,250,0.6)" stroke-width="2" onclick="selectStage('sediment')"/>
-          <text class="rock-label" x="230" y="401">SEDIMENT</text>
-
-          <circle class="rock-node" id="node-sedimentary" cx="75" cy="230" r="52" fill="rgba(74,222,128,0.28)" stroke="rgba(74,222,128,0.6)" stroke-width="2" onclick="selectStage('sedimentary')"/>
-          <text class="rock-label" x="75" y="226">SEDIMENTARY</text>
-          <text class="rock-label" x="75" y="240" style="font-size:10px">ROCK</text>
-
-          <circle class="rock-node" id="node-metamorphic" cx="230" cy="230" r="46" fill="rgba(251,191,36,0.30)" stroke="rgba(251,191,36,0.65)" stroke-width="2" onclick="selectStage('metamorphic')"/>
-          <text class="rock-label" x="230" y="226">METAMORPHIC</text>
-          <text class="rock-label" x="230" y="240" style="font-size:10px">ROCK</text>
-        </svg>
-      </div>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card" id="stageInfo">
-        <div style="color:var(--muted);font-size:13px;text-align:center;margin-top:32px">Click a stage or arrow<br>to explore the rock cycle</div>
-      </div>
-    </div>
-  </div>
-  <div class="ctrl-card" style="margin-top:16px;min-height:0">
-    <div style="font-weight:800;font-size:15px;color:#fff;margin-bottom:4px">Rock journey</div>
-    <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Pick a starting rock, then apply processes and see what it becomes. Challenge: can you turn basalt into quartzite?</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span style="font-size:12px;color:var(--muted)">Start with:</span><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('granite')">Granite</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('basalt')">Basalt</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('sandstone')">Sandstone</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('limestone')">Limestone</button></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('weather')">Weathering & erosion</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('compact')">Compaction & cementation</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('heat')">Heat & pressure</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('melt')">Melting</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('coolSlow')">Cool slowly (underground)</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('coolFast')">Cool quickly (at the surface)</button></div>
-    <div id="rjState" aria-live="polite"></div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Take one rock on a journey. Choose a process, and the rock moves to the place where that process happens. The close-up shows how its texture changes.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Can an igneous rock become a sedimentary rock? How? <strong style="color:#f2f5f9">Then test it:</strong> Start with granite and find the two processes you need.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/rock-cycle.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -342,115 +296,7 @@ function switchTab(id,btn){
   if(btn) btn.classList.add('active');
 }
 
-const STAGES = {
-  magma: {
-    name: 'Magma / Lava', color: '#f87171',
-    desc: 'Molten (liquid) rock. Below the surface it is called magma; when it erupts from a volcano onto the surface, it is called lava.',
-    example: 'Example: molten rock beneath a volcano such as those found along tectonic plate boundaries.'
-  },
-  'arrow-cooling': {
-    name: 'Cooling and Solidifying', color: '#f87171',
-    desc: 'When magma or lava loses heat, it cools and solidifies (crystallises) into solid rock. Magma that cools slowly underground forms large crystals; lava that cools quickly on the surface forms small or no crystals.',
-    example: 'Process: cooling → forms igneous rock, e.g. granite (slow cooling underground) or basalt (fast cooling at the surface).'
-  },
-  igneous: {
-    name: 'Igneous Rock', color: '#ef4444',
-    desc: 'Rock formed when magma or lava cools and solidifies. Igneous rocks are the "original" rock type from which the rock cycle begins.',
-    example: 'Example: Granite — a hard, speckled rock formed from slowly-cooled magma, often used in construction.'
-  },
-  'arrow-weathering': {
-    name: 'Weathering and Erosion', color: '#60a5fa',
-    desc: 'Wind, rain, temperature changes and living organisms gradually break rock down into smaller fragments (weathering). These fragments (sediment) are then carried away by wind, water or ice (erosion).',
-    example: 'Process: weathering and erosion → breaks igneous (or any) rock into sediment such as sand, silt, or gravel.'
-  },
-  sediment: {
-    name: 'Sediment', color: '#3b82f6',
-    desc: 'Small, loose particles of broken-down rock, minerals, or organic material — such as sand, mud, or shell fragments — that accumulate in layers, often at the bottom of rivers, lakes or oceans.',
-    example: 'Example: sand grains accumulating on a riverbed or beach.'
-  },
-  'arrow-compaction': {
-    name: 'Compaction and Cementation', color: '#4ade80',
-    desc: 'Over long periods, layers of sediment become compacted under the weight of material above them, and minerals dissolved in water cement the particles together into solid rock.',
-    example: 'Process: compaction and cementation → forms sedimentary rock, e.g. sand becomes sandstone.'
-  },
-  sedimentary: {
-    name: 'Sedimentary Rock', color: '#22c55e',
-    desc: 'Rock formed when sediment is compacted and cemented together over time. Often forms in distinct layers and may contain fossils.',
-    example: 'Example: Sandstone — formed from compacted and cemented sand grains; Limestone — often formed from marine shell fragments.'
-  },
-  'arrow-heatpressure': {
-    name: 'Heat and Pressure', color: '#fbbf24',
-    desc: 'Rock buried deep underground, or subjected to the intense heat and pressure of tectonic activity, can be physically and chemically changed without fully melting.',
-    example: 'Process: heat and pressure → forms metamorphic rock, e.g. limestone becomes marble, shale becomes slate.'
-  },
-  metamorphic: {
-    name: 'Metamorphic Rock', color: '#f59e0b',
-    desc: 'Rock that has been changed from an existing rock type (igneous, sedimentary, or even another metamorphic rock) by intense heat and/or pressure, without completely melting.',
-    example: 'Example: Marble — formed from limestone under heat and pressure; Slate — formed from shale.'
-  }
-};
-
-// melting arrow back to magma is implied by clicking metamorphic -> add a virtual "melting" info triggered by a second click path
-function selectStage(id){
-  document.querySelectorAll('.rock-node, .rock-arrow').forEach(el => el.style.filter = 'none');
-  const el = document.getElementById(id === 'magma' ? 'node-magma' : id === 'igneous' ? 'node-igneous' : id === 'sediment' ? 'node-sediment' : id === 'sedimentary' ? 'node-sedimentary' : id === 'metamorphic' ? 'node-metamorphic' : id);
-  if (el) el.style.filter = 'brightness(1.4)';
-  const s = STAGES[id];
-  let extra = '';
-  if (id === 'metamorphic') {
-    extra = `<div class="stage-example" style="margin-top:8px">Note: if metamorphic rock is heated enough to fully melt, it becomes magma again — completing the cycle!</div>`;
-  }
-  document.getElementById('stageInfo').innerHTML = `
-    <div class="stage-name" style="color:${s.color}">${s.name}</div>
-    <div class="stage-desc">${s.desc}</div>
-    <div class="stage-example">${s.example}</div>
-    ${extra}
-  `;
-}
-
-/* ═══════════════════════════════════════════════
-   ROCK JOURNEY — apply processes to a rock and follow the cycle
-═══════════════════════════════════════════════ */
-const RJ = {"now": "Now:", "path": "Path:", "procs": {"weather": "Weathering & erosion", "compact": "Compaction & cementation", "heat": "Heat & pressure", "melt": "Melting", "coolSlow": "Cool slowly (underground)", "coolFast": "Cool quickly (at the surface)"}, "kinds": {"igneous": "igneous rock", "sedimentary": "sedimentary rock", "metamorphic": "metamorphic rock", "sediment": "loose sediment", "magma": "molten rock"}, "names": {"granite": "Granite", "basalt": "Basalt", "sandstone": "Sandstone", "limestone": "Limestone", "shale": "Shale", "quartzite": "Quartzite", "marble": "Marble", "slate": "Slate", "schist": "Schist", "gneiss": "Gneiss", "sediment": "Sediment", "magma": "Magma"}, "msg": {"weatherSediment": "It is already loose sediment — erosion just carries it further.", "weatherMagma": "Molten rock can't be weathered. It has to cool into solid rock first.", "compactNo": "Only loose sediment can be compacted and cemented into rock. Weather it first.", "heatSediment": "Loose sediment is compacted into rock before heat and pressure can change it.", "heatMagma": "It is already molten. Let it cool first.", "heatMax": "It is already strongly metamorphosed. Even more heat would start to melt it.", "meltMagma": "It is already molten.", "meltSediment": "Sediment is usually compacted into rock long before it is buried deep enough to melt.", "coolNo": "Only molten rock (magma or lava) can cool and crystallise into igneous rock.", "ok": {"weather": "Wind, water and ice break it into fragments that are carried away and deposited.", "compact": "Buried layers are squeezed and cemented together into sedimentary rock.", "heat": "Deep underground, heat and pressure change it without melting it.", "melt": "Buried deep enough, it melts into magma.", "coolSlow": "Cooling slowly underground gives big crystals: an intrusive igneous rock.", "coolFast": "Lava cooling quickly at the surface gives tiny crystals: an extrusive igneous rock."}}};
-const RJ_KIND = {granite:'igneous', basalt:'igneous', sandstone:'sedimentary', limestone:'sedimentary', shale:'sedimentary',
-  quartzite:'metamorphic', marble:'metamorphic', slate:'metamorphic', schist:'metamorphic', gneiss:'metamorphic', sediment:'sediment', magma:'magma'};
-// what each rock becomes under heat and pressure
-const RJ_META = {sandstone:'quartzite', limestone:'marble', shale:'slate', granite:'gneiss', basalt:'schist', slate:'schist', schist:'gneiss'};
-let rjRock = null, rjFrom = null, rjPath = [];
-
-function rjStart(name){ rjRock = name; rjFrom = null; rjPath = [name]; rjShow(''); }
-function rjApply(proc){
-  if (!rjRock) return;
-  const k = RJ_KIND[rjRock], M = RJ.msg;
-  let next = null, msg = '';
-  if (proc === 'weather') {
-    if (k === 'sediment') msg = M.weatherSediment; else if (k === 'magma') msg = M.weatherMagma;
-    else { rjFrom = rjRock; next = 'sediment'; }
-  } else if (proc === 'compact') {
-    if (k !== 'sediment') msg = M.compactNo;
-    else next = (rjFrom === 'limestone' || rjFrom === 'marble') ? 'limestone' : (rjFrom === 'shale' || rjFrom === 'slate') ? 'shale' : 'sandstone';
-  } else if (proc === 'heat') {
-    if (k === 'sediment') msg = M.heatSediment; else if (k === 'magma') msg = M.heatMagma;
-    else if (RJ_META[rjRock]) next = RJ_META[rjRock]; else msg = M.heatMax;
-  } else if (proc === 'melt') {
-    if (k === 'magma') msg = M.meltMagma; else if (k === 'sediment') msg = M.meltSediment; else next = 'magma';
-  } else if (proc === 'coolSlow' || proc === 'coolFast') {
-    if (k !== 'magma') msg = M.coolNo; else next = proc === 'coolSlow' ? 'granite' : 'basalt';
-  }
-  if (next) { rjRock = next; rjPath.push(next); msg = M.ok[proc]; }
-  rjShow(msg, !next);
-}
-function rjShow(msg, warn){
-  const box = document.getElementById('rjState');
-  if (!rjRock) { box.innerHTML = ''; return; }
-  const k = RJ_KIND[rjRock];
-  box.innerHTML = `<div style="font-size:12px;color:var(--muted)">${RJ.now}</div>
-    <div style="font-size:20px;font-weight:800;color:#fff">${RJ.names[rjRock]} <span style="font-size:12px;font-weight:600;color:var(--muted)">· ${RJ.kinds[k]}</span></div>
-    <div style="margin-top:6px;font-size:12.5px;color:${warn ? '#fca5a5' : '#86efac'}">${msg}</div>
-    <div style="margin-top:8px;font-size:12px;color:var(--muted)">${RJ.path} ${rjPath.map(n => RJ.names[n]).join(' → ')}</div>`;
-  selectStage(k);
-}
-
+// the simulation is assets/explore/rock-cycle.js
 const QUESTIONS=[
   {text:'What is the lithosphere?',
    opts:['The layer of gases surrounding Earth','The solid, rocky outer layer of Earth (crust and uppermost mantle)','All the water on Earth','All living organisms on Earth'],

@@ -147,6 +147,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -248,58 +249,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Die Rotssiklus</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Klik enige fase of pyl in die lus om uit te vind wat gebeur en 'n voorbeeldrots te sien.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Kan 'n stollingsgesteente 'n sedimentêre gesteente word? Hoe? <strong style="color:#f2f5f9">Toets dit dan:</strong> Klik op die stadiums en pyle van die gesteentesiklus.</div>
-  <div class="explore-layout">
-    <div class="rock-wrap">
-      <div class="rock-svg-wrap">
-        <svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
-          <!-- Loop arrows (curved paths) -->
-          <path class="rock-arrow" id="arrow-cooling" d="M 230 90 A 150 150 0 0 1 365 205" fill="none" stroke="rgba(248,113,113,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-cooling')"/>
-          <path class="rock-arrow" id="arrow-weathering" d="M 365 255 A 150 150 0 0 1 265 385" fill="none" stroke="rgba(96,165,250,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-weathering')"/>
-          <path class="rock-arrow" id="arrow-compaction" d="M 210 388 A 150 150 0 0 1 100 265" fill="none" stroke="rgba(74,222,128,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-compaction')"/>
-          <path class="rock-arrow" id="arrow-heatpressure" d="M 128 230 L 180 230" fill="none" stroke="rgba(251,191,36,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-heatpressure')"/><path class="rock-arrow" d="M 332 230 L 280 230" fill="none" stroke="rgba(251,191,36,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('arrow-heatpressure')"/><path class="rock-arrow" d="M 230 182 L 230 128" fill="none" stroke="rgba(248,113,113,0.5)" stroke-width="4" marker-end="url(#arrowhead)" onclick="selectStage('magma')"/>
-          <defs>
-            <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="rgba(200,210,240,0.6)"/>
-            </marker>
-          </defs>
-
-          <!-- Stage nodes -->
-          <circle class="rock-node" id="node-magma" cx="230" cy="70" r="52" fill="rgba(248,113,113,0.30)" stroke="rgba(248,113,113,0.65)" stroke-width="2" onclick="selectStage('magma')"/>
-          <text class="rock-label" x="230" y="65">MAGMA</text>
-          <text class="rock-label" x="230" y="80" style="font-size:10px">/ LAWA</text>
-
-          <circle class="rock-node" id="node-igneous" cx="385" cy="230" r="52" fill="rgba(239,68,68,0.28)" stroke="rgba(239,68,68,0.6)" stroke-width="2" onclick="selectStage('igneous')"/>
-          <text class="rock-label" x="385" y="226">STOLLINGS-</text>
-          <text class="rock-label" x="385" y="240" style="font-size:10px">GESTEENTE</text>
-
-          <circle class="rock-node" id="node-sediment" cx="230" cy="405" r="52" fill="rgba(96,165,250,0.28)" stroke="rgba(96,165,250,0.6)" stroke-width="2" onclick="selectStage('sediment')"/>
-          <text class="rock-label" x="230" y="401">SEDIMENT</text>
-
-          <circle class="rock-node" id="node-sedimentary" cx="75" cy="230" r="52" fill="rgba(74,222,128,0.28)" stroke="rgba(74,222,128,0.6)" stroke-width="2" onclick="selectStage('sedimentary')"/>
-          <text class="rock-label" x="75" y="226">SEDIMENTÊRE</text>
-          <text class="rock-label" x="75" y="240" style="font-size:10px">GESTEENTE</text>
-
-          <circle class="rock-node" id="node-metamorphic" cx="230" cy="230" r="46" fill="rgba(251,191,36,0.30)" stroke="rgba(251,191,36,0.65)" stroke-width="2" onclick="selectStage('metamorphic')"/>
-          <text class="rock-label" x="230" y="226">METAMORFE</text>
-          <text class="rock-label" x="230" y="240" style="font-size:10px">GESTEENTE</text>
-        </svg>
-      </div>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card" id="stageInfo">
-        <div style="color:var(--muted);font-size:13px;text-align:center;margin-top:32px">Klik 'n fase of pyl<br>om die rotssiklus te verken</div>
-      </div>
-    </div>
-  </div>
-  <div class="ctrl-card" style="margin-top:16px;min-height:0">
-    <div style="font-weight:800;font-size:15px;color:#fff;margin-bottom:4px">Gesteentereis</div>
-    <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Kies 'n begingesteente, pas dan prosesse toe en kyk wat dit word. Uitdaging: kan jy basalt in kwartsiet verander?</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><span style="font-size:12px;color:var(--muted)">Begin met:</span><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('granite')">Graniet</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('basalt')">Basalt</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('sandstone')">Sandsteen</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjStart('limestone')">Kalksteen</button></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('weather')">Verwering en erosie</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('compact')">Kompaksie en sementering</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('heat')">Hitte en druk</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('melt')">Smelting</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('coolSlow')">Stadig afkoel (ondergronds)</button><button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer" onclick="rjApply('coolFast')">Vinnig afkoel (op die oppervlak)</button></div>
-    <div id="rjState" aria-live="polite"></div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Neem een rots op ’n reis. Kies ’n proses, en die rots beweeg na die plek waar daardie proses gebeur. Die prent van naby wys hoe sy tekstuur verander.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Kan 'n stollingsgesteente 'n sedimentêre gesteente word? Hoe? <strong style="color:#f2f5f9">Toets dit dan:</strong> Begin met graniet en vind die twee prosesse wat jy nodig het.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/rock-cycle.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -342,115 +296,7 @@ function switchTab(id,btn){
   if(btn) btn.classList.add('active');
 }
 
-const STAGES = {
-  magma: {
-    name: 'Magma / Lawa', color: '#f87171',
-    desc: 'Gesmelte (vloeibare) rots. Onder die oppervlak word dit magma genoem; wanneer dit uit \'n vulkaan op die oppervlak uitbars, word dit lawa genoem.',
-    example: 'Voorbeeld: gesmelte rots onder \'n vulkaan soos dié gevind langs tektoniese plaatgrense.'
-  },
-  'arrow-cooling': {
-    name: 'Afkoeling en Verharding', color: '#f87171',
-    desc: 'Wanneer magma of lawa hitte verloor, koel dit af en verhard (kristalliseer) tot vaste rots. Magma wat stadig ondergronds afkoel, vorm groot kristalle; lawa wat vinnig op die oppervlak afkoel, vorm klein of geen kristalle.',
-    example: 'Proses: afkoeling → vorm stollingsgesteente, bv. graniet (stadige afkoeling ondergronds) of basalt (vinnige afkoeling op die oppervlak).'
-  },
-  igneous: {
-    name: 'Stollingsgesteente', color: '#ef4444',
-    desc: 'Rots gevorm wanneer magma of lawa afkoel en verhard. Stollingsgesteentes is die "oorspronklike" rotstipe waarmee die rotssiklus begin.',
-    example: 'Voorbeeld: Graniet — \'n harde, gespikkelde rots gevorm uit stadig-afgekoelde magma, dikwels gebruik in konstruksie.'
-  },
-  'arrow-weathering': {
-    name: 'Verwering en Erosie', color: '#60a5fa',
-    desc: 'Wind, reën, temperatuurveranderinge en lewende organismes breek rots geleidelik af in kleiner fragmente (verwering). Hierdie fragmente (sediment) word dan deur wind, water of ys weggevoer (erosie).',
-    example: 'Proses: verwering en erosie → breek stollingsgesteente (of enige rots) af in sediment soos sand, slik of gruis.'
-  },
-  sediment: {
-    name: 'Sediment', color: '#3b82f6',
-    desc: 'Klein, los deeltjies van afgebroke rots, minerale of organiese materiaal — soos sand, modder of dopfragmente — wat in lae opgaar, dikwels op die bodem van riviere, mere of oseane.',
-    example: 'Voorbeeld: sandkorrels wat op \'n rivierbedding of strand opgaar.'
-  },
-  'arrow-compaction': {
-    name: 'Kompaksie en Sementasie', color: '#4ade80',
-    desc: 'Oor lang tydperke word lae sediment saamgepers onder die gewig van materiaal daarbo, en minerale wat in water opgelos is, sement die deeltjies aanmekaar tot vaste rots.',
-    example: 'Proses: kompaksie en sementasie → vorm sedimentêre gesteente, bv. sand word sandsteen.'
-  },
-  sedimentary: {
-    name: 'Sedimentêre gesteente', color: '#22c55e',
-    desc: 'Rots gevorm wanneer sediment oor tyd saamgepers en aanmekaargesement word. Vorm dikwels in duidelike lae en kan fossiele bevat.',
-    example: 'Voorbeeld: Sandsteen — gevorm uit saamgeperste en aanmekaargesemente sandkorrels; Kalksteen — dikwels gevorm uit mariene dopfragmente.'
-  },
-  'arrow-heatpressure': {
-    name: 'Hitte en Druk', color: '#fbbf24',
-    desc: 'Rots wat diep ondergronds begrawe is, of onderworpe is aan die intense hitte en druk van tektoniese aktiwiteit, kan fisies en chemies verander word sonder om heeltemal te smelt.',
-    example: 'Proses: hitte en druk → vorm metamorfe gesteente, bv. kalksteen word marmer, skalie word lei.'
-  },
-  metamorphic: {
-    name: 'Metamorfe gesteente', color: '#f59e0b',
-    desc: 'Rots wat van \'n bestaande rotstipe (stollingsgesteente, sedimentêre gesteente, of selfs \'n ander metamorfe gesteente) deur intense hitte en/of druk verander is, sonder om heeltemal te smelt.',
-    example: 'Voorbeeld: Marmer — gevorm uit kalksteen onder hitte en druk; Lei — gevorm uit skalie.'
-  }
-};
-
-// melting arrow back to magma is implied by clicking metamorphic -> add a virtual "melting" info triggered by a second click path
-function selectStage(id){
-  document.querySelectorAll('.rock-node, .rock-arrow').forEach(el => el.style.filter = 'none');
-  const el = document.getElementById(id === 'magma' ? 'node-magma' : id === 'igneous' ? 'node-igneous' : id === 'sediment' ? 'node-sediment' : id === 'sedimentary' ? 'node-sedimentary' : id === 'metamorphic' ? 'node-metamorphic' : id);
-  if (el) el.style.filter = 'brightness(1.4)';
-  const s = STAGES[id];
-  let extra = '';
-  if (id === 'metamorphic') {
-    extra = `<div class="stage-example" style="margin-top:8px">Let wel: as metamorfe gesteente genoeg verhit word om heeltemal te smelt, word dit weer magma — wat die siklus voltooi!</div>`;
-  }
-  document.getElementById('stageInfo').innerHTML = `
-    <div class="stage-name" style="color:${s.color}">${s.name}</div>
-    <div class="stage-desc">${s.desc}</div>
-    <div class="stage-example">${s.example}</div>
-    ${extra}
-  `;
-}
-
-/* ═══════════════════════════════════════════════
-   ROCK JOURNEY — apply processes to a rock and follow the cycle
-═══════════════════════════════════════════════ */
-const RJ = {"now": "Nou:", "path": "Pad:", "procs": {"weather": "Verwering en erosie", "compact": "Kompaksie en sementering", "heat": "Hitte en druk", "melt": "Smelting", "coolSlow": "Stadig afkoel (ondergronds)", "coolFast": "Vinnig afkoel (op die oppervlak)"}, "kinds": {"igneous": "stollingsgesteente", "sedimentary": "sedimentêre gesteente", "metamorphic": "metamorfe gesteente", "sediment": "los sediment", "magma": "gesmelte gesteente"}, "names": {"granite": "Graniet", "basalt": "Basalt", "sandstone": "Sandsteen", "limestone": "Kalksteen", "shale": "Skalie", "quartzite": "Kwartsiet", "marble": "Marmer", "slate": "Lei", "schist": "Skis", "gneiss": "Gneis", "sediment": "Sediment", "magma": "Magma"}, "msg": {"weatherSediment": "Dit is reeds los sediment — erosie dra dit net verder.", "weatherMagma": "Gesmelte gesteente kan nie verweer nie. Dit moet eers tot vaste gesteente afkoel.", "compactNo": "Slegs los sediment kan saamgepers en gesementeer word tot gesteente. Laat dit eers verweer.", "heatSediment": "Los sediment word eers tot gesteente saamgepers voordat hitte en druk dit kan verander.", "heatMagma": "Dit is reeds gesmelt. Laat dit eers afkoel.", "heatMax": "Dit is reeds sterk metamorfies. Nog meer hitte sal dit begin smelt.", "meltMagma": "Dit is reeds gesmelt.", "meltSediment": "Sediment word gewoonlik lank voordat dit diep genoeg begrawe is om te smelt, tot gesteente saamgepers.", "coolNo": "Slegs gesmelte gesteente (magma of lawa) kan afkoel en kristalliseer tot stollingsgesteente.", "ok": {"weather": "Wind, water en ys breek dit in fragmente wat weggedra en neergelê word.", "compact": "Begrawe lae word saamgepers en gesementeer tot sedimentêre gesteente.", "heat": "Diep ondergronds verander hitte en druk dit sonder om dit te smelt.", "melt": "Diep genoeg begrawe, smelt dit tot magma.", "coolSlow": "Stadige afkoeling ondergronds gee groot kristalle: ’n intrusiewe stollingsgesteente.", "coolFast": "Lawa wat vinnig op die oppervlak afkoel, gee klein kristalle: ’n ekstrusiewe stollingsgesteente."}}};
-const RJ_KIND = {granite:'igneous', basalt:'igneous', sandstone:'sedimentary', limestone:'sedimentary', shale:'sedimentary',
-  quartzite:'metamorphic', marble:'metamorphic', slate:'metamorphic', schist:'metamorphic', gneiss:'metamorphic', sediment:'sediment', magma:'magma'};
-// what each rock becomes under heat and pressure
-const RJ_META = {sandstone:'quartzite', limestone:'marble', shale:'slate', granite:'gneiss', basalt:'schist', slate:'schist', schist:'gneiss'};
-let rjRock = null, rjFrom = null, rjPath = [];
-
-function rjStart(name){ rjRock = name; rjFrom = null; rjPath = [name]; rjShow(''); }
-function rjApply(proc){
-  if (!rjRock) return;
-  const k = RJ_KIND[rjRock], M = RJ.msg;
-  let next = null, msg = '';
-  if (proc === 'weather') {
-    if (k === 'sediment') msg = M.weatherSediment; else if (k === 'magma') msg = M.weatherMagma;
-    else { rjFrom = rjRock; next = 'sediment'; }
-  } else if (proc === 'compact') {
-    if (k !== 'sediment') msg = M.compactNo;
-    else next = (rjFrom === 'limestone' || rjFrom === 'marble') ? 'limestone' : (rjFrom === 'shale' || rjFrom === 'slate') ? 'shale' : 'sandstone';
-  } else if (proc === 'heat') {
-    if (k === 'sediment') msg = M.heatSediment; else if (k === 'magma') msg = M.heatMagma;
-    else if (RJ_META[rjRock]) next = RJ_META[rjRock]; else msg = M.heatMax;
-  } else if (proc === 'melt') {
-    if (k === 'magma') msg = M.meltMagma; else if (k === 'sediment') msg = M.meltSediment; else next = 'magma';
-  } else if (proc === 'coolSlow' || proc === 'coolFast') {
-    if (k !== 'magma') msg = M.coolNo; else next = proc === 'coolSlow' ? 'granite' : 'basalt';
-  }
-  if (next) { rjRock = next; rjPath.push(next); msg = M.ok[proc]; }
-  rjShow(msg, !next);
-}
-function rjShow(msg, warn){
-  const box = document.getElementById('rjState');
-  if (!rjRock) { box.innerHTML = ''; return; }
-  const k = RJ_KIND[rjRock];
-  box.innerHTML = `<div style="font-size:12px;color:var(--muted)">${RJ.now}</div>
-    <div style="font-size:20px;font-weight:800;color:#fff">${RJ.names[rjRock]} <span style="font-size:12px;font-weight:600;color:var(--muted)">· ${RJ.kinds[k]}</span></div>
-    <div style="margin-top:6px;font-size:12.5px;color:${warn ? '#fca5a5' : '#86efac'}">${msg}</div>
-    <div style="margin-top:8px;font-size:12px;color:var(--muted)">${RJ.path} ${rjPath.map(n => RJ.names[n]).join(' → ')}</div>`;
-  selectStage(k);
-}
-
+// the simulation is assets/explore/rock-cycle.js
 const QUESTIONS=[
   {text:'Wat is die litosfeer?',
    opts:['Die laag gasse rondom die Aarde','Die vaste, rotsagtige buitelaag van die Aarde (kors en boonste mantel)','Al die water op Aarde','Alle lewende organismes op Aarde'],

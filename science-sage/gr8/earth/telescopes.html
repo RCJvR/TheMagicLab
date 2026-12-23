@@ -161,6 +161,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -259,29 +260,10 @@
 </div>
 
 <div id="tab-explore" class="tab-panel">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Before opening each constellation, predict its shape and how many bright stars it has. <strong style="color:#f2f5f9">Then test it:</strong> Open the Southern Cross, Scorpius and Orion views and compare.</div>
-  <div class="explore-wrap">
-    <div class="canvas-card">
-      <canvas id="cv" width="520" height="420" role="img" aria-label="Telescopes &amp; Constellations"></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card">
-        <div class="ctrl-label">View</div>
-        <button class="mode-btn active" onclick="setMode('crux',this)">Southern Cross</button>
-        <button class="mode-btn" onclick="setMode('scorpius',this)">Scorpius</button>
-        <button class="mode-btn" onclick="setMode('orion',this)">Orion</button>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Telescopes at a glance</div>
-        <div style="font-size:11px;color:rgba(210,218,245,0.6);line-height:1.8">
-          <div><span style="color:#fdba74;font-weight:700">SALT</span> — optical, Sutherland</div>
-          <div><span style="color:#fb923c;font-weight:700">MeerKAT</span> — radio, Karoo</div>
-          <div><span style="color:#c084fc;font-weight:700">Hubble</span> — space, optical/UV</div>
-          <div><span style="color:#22d3ee;font-weight:700">SKA</span> — radio, Karoo + Aus</div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> How could you use the Southern Cross to find south, even when the Cross lies on its side? <strong style="color:#f2f5f9">Then test it:</strong> Choose the Southern Cross, tick Find south and turn the sky.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/night-sky.js"></script>
 </div>
 
 <div id="tab-practice" class="tab-panel">
@@ -323,129 +305,7 @@ function showTab(id,btn){
   if(id==='explore') initSim();
 }
 
-const cv=document.getElementById('cv');
-const ctx=cv.getContext('2d');
-const W=520,H=420;
-let mode='crux',raf=null,t=0;
-let bgStars=[];
-
-const constellations={
-  crux:{
-    name:'Crux (Southern Cross)',
-    stars:[
-      {x:W/2,y:H/2-90,r:4,name:'Gacrux (γ)',color:'#f87171'},
-      {x:W/2,y:H/2+70,r:5,name:'Acrux (α)',color:'#93c5fd'},
-      {x:W/2-80,y:H/2,r:3.5,name:'Delta Crucis (δ)',color:'#e4e8f8'},
-      {x:W/2+70,y:H/2,r:4,name:'Mimosa (β)',color:'#c084fc'},
-      {x:W/2+20,y:H/2+20,r:2.5,name:'Epsilon (ε)',color:'#fde68a'}
-    ],
-    lines:[[0,1],[2,3]],
-    desc:'The Southern Cross (Crux) is the most famous Southern Hemisphere constellation. Its long axis (Gacrux → Acrux) points toward the South Celestial Pole. Used for navigation.'
-  },
-  scorpius:{
-    name:'Scorpius',
-    stars:[
-      {x:W/2-60,y:H/2-110,r:5,name:'Antares (α)',color:'#f87171'},
-      {x:W/2-40,y:H/2-70,r:3,name:'σ Sco',color:'#e4e8f8'},
-      {x:W/2-20,y:H/2-40,r:3,name:'τ Sco',color:'#e4e8f8'},
-      {x:W/2,y:H/2-10,r:3,name:'ε Sco',color:'#fde68a'},
-      {x:W/2+20,y:H/2+20,r:3,name:'μ Sco',color:'#e4e8f8'},
-      {x:W/2+40,y:H/2+50,r:3,name:'ζ Sco',color:'#e4e8f8'},
-      {x:W/2+60,y:H/2+80,r:3.5,name:'η Sco',color:'#c084fc'},
-      {x:W/2+80,y:H/2+100,r:3,name:'θ Sco',color:'#e4e8f8'},
-      {x:W/2+90,y:H/2+110,r:3,name:'ι Sco (tail)',color:'#e4e8f8'}
-    ],
-    lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]],
-    desc:'Scorpius is a large zodiac constellation visible from South Africa in winter. Antares (α Sco) is a red supergiant star — one of the largest stars known — forming the "heart" of the scorpion.'
-  },
-  orion:{
-    name:'Orion',
-    stars:[
-      {x:W/2-60,y:H/2-90,r:4.5,name:'Betelgeuse (α)',color:'#f87171'},
-      {x:W/2+60,y:H/2-90,r:4,name:'Bellatrix (γ)',color:'#93c5fd'},
-      {x:W/2+80,y:H/2+80,r:4.5,name:'Rigel (β)',color:'#bfdbfe'},
-      {x:W/2-80,y:H/2+80,r:3.5,name:'Saiph (κ)',color:'#93c5fd'},
-      {x:W/2-20,y:H/2-10,r:3,name:"Alnitak (ζ — belt)",color:'#fde68a'},
-      {x:W/2,y:H/2-5,r:3,name:"Alnilam (ε — belt)",color:'#fde68a'},
-      {x:W/2+20,y:H/2-10,r:3,name:"Mintaka (δ — belt)",color:'#fde68a'}
-    ],
-    lines:[[0,1],[0,3],[1,2],[2,3],[4,5],[5,6],[0,4],[1,6],[2,3]],
-    desc:"Orion is visible from South Africa in summer. Betelgeuse (red supergiant) and Rigel (blue supergiant) are two of the brightest stars in the sky. Orion's Belt (three stars in a row) is instantly recognisable."
-  }
-};
-
-function setMode(m,btn){
-  mode=m;
-  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  if(raf) cancelAnimationFrame(raf);
-  initSim();
-}
-
-function initSim(){
-  if(raf) cancelAnimationFrame(raf);
-  const dW=cv.offsetWidth||520,dH=Math.round(dW*420/520);
-  cv.width=dW; cv.height=dH; ctx.setTransform(1,0,0,1,0,0); ctx.scale(dW/520,dH/420);
-  bgStars=[];
-  for(let i=0;i<250;i++) bgStars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1+0.3,b:Math.random()});
-  t=0;loop();
-}
-
-function loop(){
-  raf=requestAnimationFrame(loop);
-  t++;
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='#010208';
-  ctx.fillRect(0,0,W,H);
-
-  for(const s of bgStars){
-    const tw=0.3+0.7*Math.abs(Math.sin(t*0.015+s.b*50));
-    ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,Math.PI*2);
-    ctx.fillStyle=`rgba(255,255,255,${0.25*tw*s.b})`;ctx.fill();
-  }
-
-  const c=constellations[mode];
-
-  // Lines
-  ctx.strokeStyle='rgba(251,146,60,0.3)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
-  for(const [a,b] of c.lines){
-    ctx.beginPath();ctx.moveTo(c.stars[a].x,c.stars[a].y);ctx.lineTo(c.stars[b].x,c.stars[b].y);ctx.stroke();
-  }
-  ctx.setLineDash([]);
-
-  // Stars
-  for(const s of c.stars){
-    const tw=0.7+0.3*Math.abs(Math.sin(t*0.02+s.r));
-    const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*3);
-    g.addColorStop(0,s.color);g.addColorStop(1,'transparent');
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r*3,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(s.x,s.y,s.r*tw,0,Math.PI*2);
-    ctx.fillStyle=s.color;ctx.fill();
-    ctx.fillStyle='rgba(210,218,245,0.6)';ctx.font='9px "Cabinet Grotesk", sans-serif';ctx.textAlign='left';
-    ctx.fillText(s.name,s.x+s.r*3+3,s.y+3);
-  }
-
-  // Constellation name
-  ctx.fillStyle='#fdba74';ctx.font='bold 13px "Cabinet Grotesk", sans-serif';ctx.textAlign='center';
-  ctx.fillText(c.name,W/2,22);
-
-  // Description
-  const words=c.desc.split(' ');let line='',lines=[],maxW=W-40;
-  ctx.font='10px "Cabinet Grotesk", sans-serif';
-  for(const w of words){
-    const test=line+w+' ';
-    if(ctx.measureText(test).width>maxW&&line){lines.push(line.trim());line=w+' ';}
-    else line=test;
-  }
-  lines.push(line.trim());
-  lines.forEach((l,i)=>{
-    ctx.fillStyle='rgba(210,218,245,0.45)';
-    ctx.fillText(l,W/2,H-12-lines.length*14+i*14);
-  });
-}
-
-initSim();
-
+function initSim(){} var constellations; // the simulation is assets/explore/night-sky.js
 const QS=[
   {q:"SALT is South Africa's largest optical telescope. Where is it located?",opts:["Johannesburg","Sutherland, Northern Cape","Cape Town","Pretoria"],ans:1,fb:"SALT (Southern African Large Telescope) is located in Sutherland in the Northern Cape — chosen for its clear skies, high altitude and low light pollution."},
   {q:"What type of radiation does the MeerKAT telescope detect?",opts:["Visible light","X-rays","Radio waves","Infrared"],ans:2,fb:"MeerKAT is a radio telescope — it detects radio waves emitted by astronomical objects. It is located in the Karoo in South Africa."},
