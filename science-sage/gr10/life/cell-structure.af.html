@@ -191,7 +191,8 @@
 .wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}
 .wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}
 @media print{.wb-memo{display:none!important}}
-</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -253,34 +254,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Membraanvervoersimulator</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Kyk hoe deeltjies oor 'n membraan beweeg. <strong>Diffusie:</strong> deeltjies versprei vanself van hoë na lae konsentrasie. <strong>Osmose:</strong> slegs water (blou) kan oorsteek en beweeg na die kant met meer opgeloste stof (oranje). <strong>Aktiewe vervoer:</strong> die membraan keer die deeltjies, maar draerproteïene gebruik ATP om hulle van lae na hoë konsentrasie te pomp — teen die gradiënt in.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Wat sal in Aktiewe vervoer-modus met die deeltjies gebeur as die sel se ATP opraak? <strong style="color:#f2f5f9">Toets dit dan:</strong> Hardloop Aktiewe vervoer en hou die ATP-teller en albei kante dop; vergelyk dan met Diffusie.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Membraankamer</h3>
-      <canvas id="diffCanvas" height="300" role="img" aria-label="Membraanvervoersimulator. Kyk hoe deeltjies oor &#x27;n membraan beweeg. Diffusie: deeltjies versprei vanself van hoë na lae konsentrasie. Osmose: slegs water (blou) kan oorsteek en beweeg na die kant met meer opgeloste stof (oranje). Aktiewe vervoer: die membraan keer die deeltjies, maar draerproteïene gebruik ATP om hulle van lae na hoë konsentrasie te pomp — teen die gradiënt in."></canvas>
-    </div>
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Modus</div>
-        <div class="mode-row">
-          <button class="mode-btn active" id="btnDiff" onclick="setMode('diffusion')">Diffusie</button>
-          <button class="mode-btn" id="btnOsm" onclick="setMode('osmosis')">Osmose</button>
-          <button class="mode-btn" id="btnAct" onclick="setMode('active')">Aktiewe vervoer</button>
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div id="lbl-gradSlider" class="ctrl-label">Beginkonsentrasiegradiënt <span class="val" id="gradVal">Hoog</span></div>
-        <input aria-labelledby="lbl-gradSlider" type="range" id="gradSlider" min="10" max="90" value="85">
-      </div>
-    </div>
-    <div class="readout-row">
-      <div class="readout-chip"><div class="n" id="leftCount">0</div>Linkerkant</div>
-      <div class="readout-chip"><div class="n" id="rightCount">0</div>Regterkant</div>
-      <div class="readout-chip" id="atpChip" style="display:none"><div class="n" id="atpCount">0</div>ATP gebruik</div>
-    </div>
-    <div class="sim-caption" id="simCaption">Die meeste deeltjies begin aan die linkerkant. Kyk hoe hulle versprei totdat die konsentrasie aan albei kante gelyk is — dit is diffusie.</div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Kyk hoe deeltjies op vier maniere oor ’n selmembraan beweeg: diffusie, gefasiliteerde diffusie, osmose en aktiewe vervoer. Die linkerkant is buite die sel en die regterkant binne.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Wat sal in Aktiewe vervoer-modus met die deeltjies gebeur as die sel se ATP opraak? <strong style="color:#f2f5f9">Toets dit dan:</strong> Laat Aktiewe vervoer loop en kyk na die ATP-teller en albei kante, druk dan Gebruik die ATP op en vergelyk met Diffusie.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/membrane.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -333,181 +311,7 @@ function switchTab(id,btn){
   if(id==='explore' && typeof resizeCanvas==='function') resizeCanvas();
 }
 
-/* ═══════════════════════════════════════════════
-   DIFFUSION & OSMOSIS SIMULATOR
-═══════════════════════════════════════════════ */
-const canvas = document.getElementById('diffCanvas');
-const ctx = canvas.getContext('2d');
-let W, H;
-let mode = 'diffusion';
-let gradient = 85;
-let particles = [];
-// Active transport: three carrier proteins (pumps) in the membrane, as fractions of the height.
-const PUMPS = [0.2, 0.5, 0.8];
-let atpUsed = 0, pumpFlash = [0, 0, 0];
-const CAPTION_ACTIVE = 'Die membraan is gesluit vir hierdie deeltjies. Pers draerproteïene (pompe) gebruik ATP om hulle van die kant met MINDER deeltjies na die kant met MEER te skuif — teen die konsentrasiegradiënt in. Hou die ATP-teller dop: geen energie, geen vervoer nie.';
-
-function resizeCanvas(){
-  W = canvas.offsetWidth || 600;
-  H = 300;
-  canvas.width = W * devicePixelRatio;
-  canvas.height = H * devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  initParticles();
-}
-
-function initParticles(){
-  particles = [];
-  const N = 60;
-  atpUsed = 0; pumpFlash = [0, 0, 0];
-  const atpEl = document.getElementById('atpCount'); if (atpEl) atpEl.textContent = 0;
-  if (mode === 'active'){
-    // more particles already on the right; the membrane is closed to them
-    const rightFrac = 0.55 + gradient/500;
-    for(let i=0;i<N;i++){
-      const onRight = i < N*rightFrac;
-      particles.push({
-        type:'solute', canCross:false,
-        x: onRight ? Math.random()*(W/2-20)+W/2+10 : Math.random()*(W/2-20)+10,
-        y: Math.random()*(H-20)+10,
-        ...(()=>{ const a=Math.random()*Math.PI*2, s=1.2+Math.random()*0.8; return {vx:Math.cos(a)*s, vy:Math.sin(a)*s}; })(),
-      });
-    }
-  } else if (mode === 'diffusion'){
-    // most particles start on the left (how many depends on the gradient slider), can cross freely
-    const leftFrac = 0.5 + gradient/200;
-    for(let i=0;i<N;i++){
-      const onLeft = i < N*leftFrac;
-      particles.push({
-        type:'solute', canCross:true,
-        x: onLeft ? Math.random()*(W/2-20)+10 : Math.random()*(W/2-20)+W/2+10, y: Math.random()*(H-20)+10,
-        vx:(Math.random()-0.5)*1.6, vy:(Math.random()-0.5)*1.6,
-      });
-    }
-  } else {
-    // osmosis: solute fixed distribution (imbalanced), water free to cross
-    // gradient 0 = equal solute on both sides (no gradient); 100 = all the solute on the right
-    const soluteRightFrac = 0.5 + gradient/200;
-    const soluteN = 24, waterN = 40;
-    for(let i=0;i<soluteN;i++){
-      const onRight = i < soluteN*soluteRightFrac;
-      particles.push({
-        type:'solute', canCross:false,
-        x: onRight ? Math.random()*(W/2-20)+W/2+10 : Math.random()*(W/2-20)+10,
-        y: Math.random()*(H-20)+10,
-        vx:(Math.random()-0.5)*0.6, vy:(Math.random()-0.5)*0.6,
-      });
-    }
-    for(let i=0;i<waterN;i++){
-      particles.push({
-        type:'water', canCross:true,
-        x: Math.random()*(W-20)+10, y: Math.random()*(H-20)+10,
-        vx:(Math.random()-0.5)*1.8, vy:(Math.random()-0.5)*1.8,
-      });
-    }
-  }
-}
-
-function setMode(m){
-  mode = m;
-  document.getElementById('btnDiff').classList.toggle('active', m==='diffusion');
-  document.getElementById('btnOsm').classList.toggle('active', m==='osmosis');
-  document.getElementById('btnAct').classList.toggle('active', m==='active');
-  document.getElementById('atpChip').style.display = m==='active' ? '' : 'none';
-  document.getElementById('simCaption').textContent = m==='diffusion'
-    ? 'Die meeste deeltjies begin aan die linkerkant. Kyk hoe hulle versprei totdat die konsentrasie aan albei kante gelyk is — dit is diffusie.'
-    : 'Oranje opgeloste-stofdeeltjies kan nie die membraan oorsteek nie. Blou watermolekules steek vrylik oor, en beweeg na die kant met meer opgeloste stof — dit is osmose.';
-  if (m==='active') document.getElementById('simCaption').textContent = CAPTION_ACTIVE;
-  initParticles();
-}
-
-document.getElementById('gradSlider').addEventListener('input', e=>{
-  gradient = parseInt(e.target.value);
-  document.getElementById('gradVal').textContent = gradient>65?'Hoog':gradient>35?'Matig':'Laag';
-  initParticles();
-});
-
-function step(){
-  const midX = W/2;
-  particles.forEach(p=>{
-    p.x += p.vx; p.y += p.vy;
-    if (p.y < 8 || p.y > H-8) p.vy *= -1;
-    if (p.x < 8 || p.x > W-8) p.vx *= -1;
-    // membrane collision for non-crossing particles
-    if (!p.canCross){
-      // active transport: a particle reaching a pump from the low side is carried across, using one ATP
-      if (mode === 'active' && p.x <= midX && p.x > midX-9){
-        const k = PUMPS.findIndex(f => Math.abs(p.y - f*H) < 22);
-        if (k >= 0){
-          p.x = midX + 10; p.vx = Math.abs(p.vx) + 0.3;
-          atpUsed++; pumpFlash[k] = 14;
-          document.getElementById('atpCount').textContent = atpUsed;
-          return;
-        }
-      }
-      const onRight = p.x > midX;
-      if (onRight && p.x < midX+8) { p.x = midX+8; p.vx = Math.abs(p.vx); }
-      if (!onRight && p.x > midX-8) { p.x = midX-8; p.vx = -Math.abs(p.vx); }
-    } else if (mode === 'osmosis') {
-      // Net water movement is towards the side with the higher solute CONCENTRATION; as water arrives that
-      // side becomes more dilute, so the drift weakens and the two sides approach equilibrium.
-      const conc = side => { const s = particles.filter(q=>q.type==='solute'&&(side?q.x>midX:q.x<=midX)).length, w = particles.filter(q=>q.type==='water'&&(side?q.x>midX:q.x<=midX)).length; return s / Math.max(1, s + w); };
-      const bias = (conc(true) - conc(false)) * 0.25;
-      p.vx += bias * (Math.random()>0.5?1:0.3);
-      p.vx = Math.max(-2.2, Math.min(2.2, p.vx));
-    }
-  });
-}
-
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  // chambers
-  ctx.fillStyle = 'rgba(34,197,94,0.03)';
-  ctx.fillRect(0,0,W/2,H);
-  ctx.fillStyle = 'rgba(96,165,250,0.03)';
-  ctx.fillRect(W/2,0,W/2,H);
-  // membrane
-  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
-  ctx.lineWidth = 2;
-  ctx.setLineDash([6,4]);
-  ctx.beginPath(); ctx.moveTo(W/2,0); ctx.lineTo(W/2,H); ctx.stroke();
-  ctx.setLineDash([]);
-  if (mode === 'active'){
-    PUMPS.forEach((f, k) => {
-      const y = f*H, glow = pumpFlash[k] > 0;
-      if (pumpFlash[k] > 0) pumpFlash[k]--;
-      ctx.fillStyle = glow ? 'rgba(196,181,253,0.9)' : 'rgba(167,139,250,0.45)';
-      ctx.strokeStyle = 'rgba(196,181,253,0.9)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(W/2-8, y-22, 16, 44, 6); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = glow ? '#fde68a' : 'rgba(253,230,138,0.6)';
-      ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('ATP', W/2, y-26);
-    });
-  }
-
-  particles.forEach(p=>{
-    ctx.beginPath();
-    const r = p.type==='water' ? 4 : 6;
-    ctx.arc(p.x, p.y, r, 0, Math.PI*2);
-    ctx.fillStyle = p.type==='water' ? 'rgba(96,165,250,0.85)' : 'rgba(251,146,60,0.85)';
-    ctx.fill();
-  });
-
-  // In osmosis mode count WATER molecules only, so the counters show where the water goes
-  const counted = mode === 'osmosis' ? particles.filter(p=>p.type==='water') : particles;
-  const leftN = counted.filter(p=>p.x<=W/2).length;
-  const rightN = counted.filter(p=>p.x>W/2).length;
-  document.getElementById('leftCount').textContent = leftN;
-  document.getElementById('rightCount').textContent = rightN;
-
-  step();
-  requestAnimationFrame(draw);
-}
-
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-draw();
-
+function resizeCanvas(){} function step(){} var canvas; // the simulation is assets/explore/membrane.js
 /* ═══════════════════════════════════════════════
    PRACTICE
 ═══════════════════════════════════════════════ */
