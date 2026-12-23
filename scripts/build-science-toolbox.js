@@ -43,6 +43,16 @@ function explore(html) {
 }
 const titleOf = (html) => decode((/<title>([\s\S]*?)<\/title>/.exec(html) || [, ''])[1]).split(/\s[—·-]\s/)[0];
 
+// Most Explore tabs now load their simulator from assets/explore/<module>.js, so the page itself holds no
+// simulator title. Those lessons keep the names already in the data file, or take the lesson's own title.
+const DATA = path.join(ROOT, 'toolbox-data.js');
+const before = {};
+if (fs.existsSync(DATA)) {
+  const m = /window\.SS_TOOLBOX = (\[[\s\S]*\]);/.exec(fs.readFileSync(DATA, 'utf8'));
+  if (m) JSON.parse(m[1]).forEach((e) => { before[e.file] = e.tools; });
+}
+const usesModule = (html) => /src="[^"]*\/assets\/explore\/[^"]+\.js"/.test(html);
+
 const out = [];
 for (const g of GRADES) {
   const gdir = path.join(ROOT, 'gr' + g);
@@ -52,15 +62,17 @@ for (const g of GRADES) {
     if (!fs.statSync(sdir).isDirectory()) continue;
     for (const f of fs.readdirSync(sdir).filter(f => f.endsWith('.html') && !f.endsWith('.af.html')).sort()) {
       const html = fs.readFileSync(path.join(sdir, f), 'utf8');
-      const tools = explore(html);
-      if (!tools.length) continue;
+      let tools = explore(html);
+      if (!tools.length && html.includes('id="tab-explore"') && before[`gr${g}/${strand}/${f}`]) tools = before[`gr${g}/${strand}/${f}`].map((t) => t[0]);
+      const asModule = usesModule(html);
+      if (!tools.length && !asModule) continue;
       const afPath = path.join(sdir, f.replace('.html', '.af.html'));
       const afHtml = fs.existsSync(afPath) ? fs.readFileSync(afPath, 'utf8') : '';
       const toolsAf = afHtml ? explore(afHtml) : [];
       out.push({
         g, strand, file: `gr${g}/${strand}/${f}`, af: afHtml ? `gr${g}/${strand}/${f.replace('.html', '.af.html')}` : null,
         topic: titleOf(html), topicAf: afHtml ? titleOf(afHtml) : titleOf(html),
-        tools: tools.map((t, k) => [t, toolsAf.length === tools.length ? toolsAf[k] : t]),
+        tools: asModule ? before[`gr${g}/${strand}/${f}`] || [[titleOf(html), afHtml ? titleOf(afHtml) : titleOf(html)]] : tools.map((t, k) => [t, toolsAf.length === tools.length ? toolsAf[k] : (before[`gr${g}/${strand}/${f}`] || [])[k]?.[1] || t]),
       });
     }
   }

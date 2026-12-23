@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -707,12 +708,18 @@
   // per-grade progress show where they left off.
   (function () {
     var KEY = 'mathMagicianStartGrade';
+    // A grade chosen on the homepage opens straight away, once.
+    var mine = window.MLGrade ? MLGrade.once('math-magician') : 0;
+    if (mine) {
+      try { localStorage.setItem(KEY, String(mine)); } catch (e) {}
+      location.href = 'gr' + mine + '/index.html';
+      return;
+    }
     try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
     document.addEventListener('magiclab:auth:ready', function (e) {
       var g = parseInt(e.detail && e.detail.profile && e.detail.profile.grade, 10);
       if (!(g >= 1 && g <= 12)) return;   // no grade on the profile (e.g. a teacher)
-      if (g <= 4) g = 4;                  // Grade 4 is the first Math Magician grade
-      else if (g < 8) g = 8;              // no Grades 5–7 yet, so start at Grade 8
+      if (g < 4) g = 4;                   // Grade 4 is the first Math Magician grade
       try { localStorage.setItem(KEY, String(g)); } catch (err) {}
       location.replace('gr' + g + '/index.html');
     });

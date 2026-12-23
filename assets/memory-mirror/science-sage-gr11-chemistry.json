@@ -161,6 +161,103 @@
    ]
   },
   {
+   "lesson": "ideal-gases",
+   "title": {
+    "en": "Ideal gases",
+    "af": "Ideale gasse"
+   },
+   "term": 3,
+   "papers": [
+    2
+   ],
+   "cards": [
+    {
+     "id": "ideal-gases-01",
+     "q": "State Boyle’s law.",
+     "a": "The pressure of an enclosed gas is inversely proportional to its volume at constant temperature.",
+     "qAf": "Stel Boyle se wet.",
+     "aAf": "Die druk van ’n ingeslote gas is omgekeerd eweredig aan sy volume by konstante temperatuur."
+    },
+    {
+     "id": "ideal-gases-02",
+     "q": "State Charles’s law.",
+     "a": "The volume of an enclosed gas is directly proportional to its kelvin temperature at constant pressure.",
+     "qAf": "Stel Charles se wet.",
+     "aAf": "Die volume van ’n ingeslote gas is direk eweredig aan sy kelvintemperatuur by konstante druk."
+    },
+    {
+     "id": "ideal-gases-03",
+     "q": "How do the pressure and temperature of an enclosed gas relate at constant volume?",
+     "a": "The pressure is directly proportional to the kelvin temperature.",
+     "qAf": "Hoe hou die druk en temperatuur van ’n ingeslote gas by konstante volume verband?",
+     "aAf": "Die druk is direk eweredig aan die kelvintemperatuur."
+    },
+    {
+     "id": "ideal-gases-04",
+     "q": "Write down the general gas equation.",
+     "a": "p₁V₁/T₁ = p₂V₂/T₂, with T in kelvin.",
+     "qAf": "Skryf die algemene gasvergelyking neer.",
+     "aAf": "p₁V₁/T₁ = p₂V₂/T₂, met T in kelvin."
+    },
+    {
+     "id": "ideal-gases-05",
+     "q": "Name three assumptions about an ideal gas.",
+     "a": "The particles take up no volume, there are no forces between them, and all collisions are perfectly elastic.",
+     "qAf": "Noem drie aannames oor ’n ideale gas.",
+     "aAf": "Die deeltjies beslaan geen volume nie, daar is geen kragte tussen hulle nie, en alle botsings is volkome elasties."
+    },
+    {
+     "id": "ideal-gases-06",
+     "q": "When does a real gas deviate most from ideal behaviour?",
+     "a": "At high pressure and low temperature.",
+     "qAf": "Wanneer wyk ’n werklike gas die meeste van ideale gedrag af?",
+     "aAf": "By hoë druk en lae temperatuur."
+    },
+    {
+     "id": "ideal-gases-07",
+     "q": "Why does a real gas deviate at high pressure?",
+     "a": "The particles are so close together that their own volume is no longer negligible.",
+     "qAf": "Waarom wyk ’n werklike gas by hoë druk af?",
+     "aAf": "Die deeltjies is so naby mekaar dat hul eie volume nie meer weglaatbaar is nie."
+    },
+    {
+     "id": "ideal-gases-08",
+     "q": "Why does a real gas deviate at low temperature?",
+     "a": "The particles move slowly, so the forces between them can no longer be ignored.",
+     "qAf": "Waarom wyk ’n werklike gas by lae temperatuur af?",
+     "aAf": "Die deeltjies beweeg stadig, dus kan die kragte tussen hulle nie meer geïgnoreer word nie."
+    },
+    {
+     "id": "ideal-gases-09",
+     "q": "What is absolute zero?",
+     "a": "0 K or −273 °C: the lowest possible temperature, where the particles have the least kinetic energy.",
+     "qAf": "Wat is absolute nul?",
+     "aAf": "0 K of −273 °C: die laagste moontlike temperatuur, waar die deeltjies die minste kinetiese energie het."
+    },
+    {
+     "id": "ideal-gases-10",
+     "q": "Which graph shows Boyle’s law as a straight line through the origin?",
+     "a": "p against 1/V.",
+     "qAf": "Watter grafiek toon Boyle se wet as ’n reguit lyn deur die oorsprong?",
+     "aAf": "p teenoor 1/V."
+    },
+    {
+     "id": "ideal-gases-11",
+     "q": "Explain why gas pressure rises when the volume is made smaller.",
+     "a": "The particles hit the walls more often. Their speed stays the same if the temperature is constant.",
+     "qAf": "Verduidelik waarom gasdruk styg wanneer die volume kleiner gemaak word.",
+     "aAf": "Die deeltjies tref die wande meer dikwels. Hul spoed bly dieselfde as die temperatuur konstant is."
+    },
+    {
+     "id": "ideal-gases-12",
+     "q": "Change 5 dm³ to m³ and 80 kPa to Pa for pV = nRT.",
+     "a": "5 × 10⁻³ m³ and 80 000 Pa",
+     "qAf": "Herlei 5 dm³ na m³ en 80 kPa na Pa vir pV = nRT.",
+     "aAf": "5 × 10⁻³ m³ en 80 000 Pa"
+    }
+   ]
+  },
+  {
    "lesson": "energy-chemical-change",
    "title": {
     "en": "Energy and chemical change",

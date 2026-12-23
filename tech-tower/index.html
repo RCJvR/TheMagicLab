@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c2d12'/%3E%3Cpath d='M12 52 L32 12 L52 52 M22 52 L32 32 L42 52 M12 52 L52 52' stroke='rgba(253,186,116,0.90)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
@@ -416,6 +417,8 @@
       try{localStorage.setItem('techTowerGrade',grade);}catch(_){}
     }
     if(localStorage.getItem('techTowerGrade')==='9') selectGrade('9');
+    const myGrade=window.MLGrade?MLGrade.once('tech-tower'):0;   // chosen on the homepage
+    if(myGrade===8||myGrade===9) selectGrade(String(myGrade));
 
     TopicMemory.init({key:'tech-tower'});
 

@@ -21,6 +21,8 @@
   if (!lesson) return;
   var heads = lesson.querySelectorAll('h2');
   if (!heads.length) return;
+  var AF = document.documentElement.lang === 'af';
+  function t(en, af) { return AF ? af : en; }
 
   function anchorFor(i) {
     // The check goes just before the next section's heading (or at the end of the lesson).
@@ -45,7 +47,7 @@
     at = at || 0;
     var q = Q[qs[at]];
     if (!q) return;
-    box.innerHTML = '<div class="ml-check-cap">Check ' + (at + 1) + ' of ' + qs.length + '</div>' +
+    box.innerHTML = '<div class="ml-check-cap">' + t('Check ', 'Toets ') + (at + 1) + t(' of ', ' van ') + qs.length + '</div>' +
       '<div class="ml-check-q"></div><div class="ml-check-opts"></div><div class="ml-check-fb"></div>';
     box.querySelector('.ml-check-q').textContent = q.text;
     var opts = box.querySelector('.ml-check-opts');
@@ -67,13 +69,13 @@
     var fb = box.querySelector('.ml-check-fb');
     var last = at === qs.length - 1, moved = false, timer;
     fb.innerHTML = '<div class="ml-check-note ' + (ok ? 'ok' : 'no') + '" tabindex="0"><b>' +
-      (ok ? 'Correct!' : 'Not quite.') + '</b>' + String(q.exp || '').replace(/</g, '&lt;') +
-      '<small class="ml-check-tap">Tap to continue</small></div>';
+      (ok ? t('Correct!', 'Korrek!') : t('Not quite.', 'Nie heeltemal nie.')) + '</b>' + String(q.exp || '').replace(/</g, '&lt;') +
+      '<small class="ml-check-tap">' + t('Tap to continue', 'Tik om verder te gaan') + '</small></div>';
     function go() {
       if (moved) return;
       moved = true; clearTimeout(timer);
       if (last) {
-        box.innerHTML = '<div class="ml-check-done">Section check complete</div>';
+        box.innerHTML = '<div class="ml-check-done">' + t('Section check complete', 'Afdelingstoets voltooi') + '</div>';
       } else {
         show(box, qs, Q, sec, at + 1);
       }

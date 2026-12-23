@@ -5362,14 +5362,14 @@ const ATP_DATA = {
         "term": 3,
         "pacing": "Wk 9-10",
         "topic": "Matter & Materials: Ideal gases",
-        "summary": "Kinetic molecular theory of gases, Boyle's Law (pressure-volume relationship), and real vs ideal gas behaviour.",
+        "summary": "Kinetic molecular theory of gases, the laws of Boyle, Charles and Gay-Lussac, the general gas equation, pV = nRT, and real vs ideal gas behaviour.",
         "assessment": "Practical: Boyle's Law",
         "toolLink": {
           "tool": "science-sage",
           "grade": 11,
-          "strand": "physics",
-          "file": "vectors-2d",
-          "label": "Vectors in Two Dimensions"
+          "strand": "chemistry",
+          "file": "ideal-gases",
+          "label": "Ideal Gases"
         }
       },
       {

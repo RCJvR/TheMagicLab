@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
 <script>
   // Open tests (e.g. for a workshop): a link to one of these works without
@@ -1090,7 +1091,8 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
     if (!manifest.filter(canSee).length) { box.innerHTML = '<p class="tt-empty">' + esc(t('noTests')) + '</p>'; show('viewList'); return; }
     var grades = {};
     loc(manifest.filter(canSee)).forEach(function (m) { (grades[m.grade] = grades[m.grade] || []).push(m); });
-    Object.keys(grades).sort(function (a, b) { return a - b; }).forEach(function (g) {
+    var mine = window.MLGrade ? MLGrade.get() : 0;   // the learner's own grade comes first
+    Object.keys(grades).sort(function (a, b) { return (+b === mine) - (+a === mine) || a - b; }).forEach(function (g) {
       var h = document.createElement('div'); h.className = 'tt-grade'; h.textContent = t('grade', { g: g }); box.appendChild(h);
       var list = document.createElement('div'); list.className = 'tt-list';
       var seen = {};

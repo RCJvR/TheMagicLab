@@ -997,6 +997,18 @@
       "strand": "matter"
     },
     {
+      "file": "ns11-ideal-gases.json",
+      "title": "Physical Sciences · Grade 11 · Ideal gases",
+      "titleAf": "Fisiese Wetenskappe · Graad 11 · Ideale gasse",
+      "grade": 11,
+      "subject": "Physical Sciences",
+      "subjectAf": "Fisiese Wetenskappe",
+      "term": 3,
+      "topic": "Ideal gases",
+      "topicAf": "Ideale gasse",
+      "strand": "matter"
+    },
+    {
       "file": "ns11-electric-circuits.json",
       "title": "Physical Sciences · Grade 11 · Electric circuits and EMF",
       "titleAf": "Fisiese Wetenskappe · Graad 11 · Elektriese stroombane en EMK",

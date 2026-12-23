@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080c1a">
@@ -319,6 +320,8 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
         d.kind = ['study', 'window', 'break', 'other'].indexOf(s.kind) >= 0 ? s.kind : 'study'; d.label = s.label || '';
       }
     } catch (e) {}
+    var mine = window.MLGrade ? MLGrade.get() : 0;   // chosen on the homepage
+    if (!d.grade && mine >= 8 && mine <= 11) d.grade = mine;
     return d;
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }

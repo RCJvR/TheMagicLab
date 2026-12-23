@@ -21232,7 +21232,13 @@ function _tryDeepLinkFromURL() {
   if (_tryDeepLinkFromURL()) return;
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(CC_LAST_KEY)); } catch (e) {}
-  if (!saved || !TRACKS[saved.track] || !Number.isInteger(saved.lessonIndex)) return;
+  if (!saved || !TRACKS[saved.track] || !Number.isInteger(saved.lessonIndex)) {
+    // Nothing to go back to: a Grade 10–12 learner starts in their own grade, not in Coding & Robotics.
+    const mine = window.MLGrade ? MLGrade.get() : 0;
+    const item = mine >= 10 && document.querySelector(`.cc-track-item[data-subject="cat"][data-curriculum="caps"][data-grade="${mine}"]`);
+    if (item) selectTrackItem(item);
+    return;
+  }
   if (saved.track === activeTrack && saved.lessonIndex === currentLesson) return;
   resumeLastLesson(saved);
 })();

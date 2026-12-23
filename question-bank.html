@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
 <script>
   window.TT_OPEN = [];
@@ -633,9 +634,13 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
     var b = manifest.filter(function (x) { return x.subject === subject; })[0];
     return b ? (lang === 'af' && b.subjectAf ? b.subjectAf : b.subject) : subject;
   }
+  var gradeSeeded = false;   // the homepage grade is only the starting choice
   function refreshGrades() {
     var grades = uniq(manifest.map(function (b) { return b.grade; })).sort(byNum);
     fillSelect($('qbGrade'), grades.map(function (g) { return { v: String(g), label: t2('gradeN', { n: g }) }; }));
+    var mine = window.MLGrade ? MLGrade.get() : 0;
+    if (!gradeSeeded && grades.indexOf(mine) >= 0) $('qbGrade').value = String(mine);
+    gradeSeeded = true;
     refreshSubjects();
   }
   function refreshSubjects() {

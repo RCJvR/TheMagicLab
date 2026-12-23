@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
@@ -404,7 +405,9 @@ body {
       state.selected = {}; state.selected[hit.key] = true;
       state.from = hit;
     } else {
-      state.subject = subjects[0] && subjects[0].key;
+      var mine = window.MLGrade ? MLGrade.get() : 0;
+      var first = subjects.filter(function (s) { return s.grade === mine; })[0] || subjects[0];
+      state.subject = first && first.key;
       selectScope();
     }
   }

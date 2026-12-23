@@ -181,6 +181,7 @@ window.SS_LESSON_INDEX = {
     "physics/electromagnetic-induction": "Electromagnetic induction",
     "physics/optical-phenomena": "Optical phenomena & EM radiation",
     "chemistry/intermolecular-forces": "Intermolecular forces & properties",
+    "chemistry/ideal-gases": "Ideal gases",
     "chemistry/stoichiometry": "Quantitative aspects",
     "chemistry/acids-bases": "Acids & bases",
     "chemistry/redox": "Redox reactions",

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1150,6 +1151,7 @@
       <div><div class="strand-title" data-af="Energie, Tempo &amp; Ewewig">Energy, Rates &amp; Equilibrium</div><p class="strand-desc" data-af="Waarom reaksies plaasvind, hoe vinnig hulle verloop, en waar hulle tot rus kom.">Why reactions happen, how fast they go, and where they settle.</p></div>
       <div class="strand-topics">
         <a href="gr11/chemistry/intermolecular-forces.html" class="strand-topic" data-af-html='<span class="strand-topic-dot"></span>Intermolekulêre kragte &amp; eienskappe'><span class="strand-topic-dot"></span>Intermolecular forces &amp; properties</a>
+        <a href="gr11/chemistry/ideal-gases.html" class="strand-topic" data-af-html='<span class="strand-topic-dot"></span>Ideale gasse'><span class="strand-topic-dot"></span>Ideal gases</a>
         <a href="gr11/chemistry/stoichiometry.html" class="strand-topic" data-af-html='<span class="strand-topic-dot"></span>Kwantitatiewe aspekte'><span class="strand-topic-dot"></span>Quantitative aspects</a>
         <a href="gr11/chemistry/acids-bases.html" class="strand-topic" data-af-html='<span class="strand-topic-dot"></span>Sure &amp; basisse'><span class="strand-topic-dot"></span>Acids &amp; bases</a>
         <a href="gr11/chemistry/redox.html" class="strand-topic" data-af-html='<span class="strand-topic-dot"></span>Redoksreaksies'><span class="strand-topic-dot"></span>Redox reactions</a>
@@ -1378,7 +1380,7 @@
       'gr10/physics/circuits.html','gr10/physics/electrostatics.html','gr10/physics/energy.html',
       'gr10/physics/motion-1d.html','gr10/physics/vectors-scalars.html','gr10/physics/waves-sound-light.html',
       'gr11/chemistry/acids-bases.html','gr11/chemistry/chemical-equilibrium.html','gr11/chemistry/energy-chemical-change.html',
-      'gr11/chemistry/intermolecular-forces.html','gr11/chemistry/rate-of-reaction.html','gr11/chemistry/redox.html',
+      'gr11/chemistry/ideal-gases.html','gr11/chemistry/intermolecular-forces.html','gr11/chemistry/rate-of-reaction.html','gr11/chemistry/redox.html',
       'gr11/chemistry/stoichiometry.html',
       'gr11/life/animal-nutrition.html','gr11/life/biodiversity-animals.html','gr11/life/biodiversity-plants.html',
       'gr11/life/excretion.html','gr11/life/gas-exchange.html','gr11/life/human-impact-environment.html',
@@ -1498,6 +1500,12 @@
       e.preventDefault();
       applyPath(id);
       document.getElementById('pathDropdown').classList.remove('open');
+    }
+    // A grade chosen on the homepage opens here once; after that this page's own menu wins.
+    const myGrade=window.MLGrade?MLGrade.once('science-sage'):0;
+    if(myGrade){
+      const phys=/-phys$/.test(localStorage.getItem('scienceSagePath')||'');
+      try{localStorage.setItem('scienceSagePath','grade'+myGrade+(myGrade>=10?(phys?'-phys':'-life'):''));}catch(_){}
     }
     const savedPath=localStorage.getItem('scienceSagePath');
     applyPath(savedPath||'grade7',!!savedPath);

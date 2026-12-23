@@ -1,0 +1,319 @@
+{
+  "id": "ns11-ideal-gases",
+  "subject": "Physical Sciences",
+  "subjectAf": "Fisiese Wetenskappe",
+  "grade": 11,
+  "term": 3,
+  "strand": "matter",
+  "strandName": "Matter and materials",
+  "strandNameAf": "Materie en materiale",
+  "topic": "Ideal gases",
+  "topicAf": "Ideale gasse",
+  "lesson": "science-sage/gr11/chemistry/ideal-gases.html",
+  "rev": 1,
+  "slots": [
+    {
+      "slot": "laws",
+      "label": "Gas laws",
+      "labelAf": "Gaswette"
+    },
+    {
+      "slot": "equation",
+      "label": "Gas equations and real gases",
+      "labelAf": "Gasvergelykings en werklike gasse"
+    }
+  ],
+  "items": [
+    {
+      "id": "ns11-ideal-gases-laws-a",
+      "slot": "laws",
+      "skill": "calculation",
+      "variant": "A",
+      "q": "A gas occupies 8 dm³ at 90 kPa. Calculate its pressure when the volume is 6 dm³ at the same temperature.",
+      "qAf": "’n Gas beslaan 8 dm³ by 90 kPa. Bereken die druk wanneer die volume 6 dm³ by dieselfde temperatuur is.",
+      "options": [
+        "67,5 kPa",
+        "120 kPa",
+        "92 kPa",
+        "540 kPa"
+      ],
+      "optionsAf": [
+        "67,5 kPa",
+        "120 kPa",
+        "92 kPa",
+        "540 kPa"
+      ],
+      "answer": 1,
+      "explain": "p₁V₁ = p₂V₂: (90)(8) = p₂(6), so p₂ = 120 kPa.",
+      "explainAf": "p₁V₁ = p₂V₂: (90)(8) = p₂(6), dus p₂ = 120 kPa."
+    },
+    {
+      "id": "ns11-ideal-gases-laws-b",
+      "slot": "laws",
+      "skill": "calculation",
+      "variant": "B",
+      "q": "A gas has a volume of 3 dm³ at 17 °C. Calculate its volume at 162 °C at constant pressure.",
+      "qAf": "’n Gas het ’n volume van 3 dm³ by 17 °C. Bereken sy volume by 162 °C by konstante druk.",
+      "options": [
+        "28,6 dm³",
+        "2 dm³",
+        "3,5 dm³",
+        "4,5 dm³"
+      ],
+      "optionsAf": [
+        "28,6 dm³",
+        "2 dm³",
+        "3,5 dm³",
+        "4,5 dm³"
+      ],
+      "answer": 3,
+      "explain": "V₁/T₁ = V₂/T₂: 3/290 = V₂/435, so V₂ = 4,5 dm³.",
+      "explainAf": "V₁/T₁ = V₂/T₂: 3/290 = V₂/435, dus V₂ = 4,5 dm³."
+    },
+    {
+      "id": "ns11-ideal-gases-laws-c",
+      "slot": "laws",
+      "skill": "calculation",
+      "variant": "C",
+      "q": "A sealed steel cylinder of gas is at 240 kPa and 27 °C. Calculate the pressure at 77 °C.",
+      "qAf": "’n Verseëlde staalsilinder met gas is by 240 kPa en 27 °C. Bereken die druk by 77 °C.",
+      "options": [
+        "280 kPa",
+        "684,4 kPa",
+        "205,7 kPa",
+        "290 kPa"
+      ],
+      "optionsAf": [
+        "280 kPa",
+        "684,4 kPa",
+        "205,7 kPa",
+        "290 kPa"
+      ],
+      "answer": 0,
+      "explain": "p₁/T₁ = p₂/T₂: 240/300 = p₂/350, so p₂ = 280 kPa.",
+      "explainAf": "p₁/T₁ = p₂/T₂: 240/300 = p₂/350, dus p₂ = 280 kPa."
+    },
+    {
+      "id": "ns11-ideal-gases-equation-a",
+      "slot": "equation",
+      "skill": "calculation",
+      "variant": "A",
+      "q": "Calculate the volume of 2 mol of gas at 100 kPa and 27 °C.",
+      "qAf": "Bereken die volume van 2 mol gas by 100 kPa en 27 °C.",
+      "options": [
+        "4,5 dm³",
+        "44,8 dm³",
+        "49,86 dm³",
+        "24,93 dm³"
+      ],
+      "optionsAf": [
+        "4,5 dm³",
+        "44,8 dm³",
+        "49,86 dm³",
+        "24,93 dm³"
+      ],
+      "answer": 2,
+      "explain": "V = nRT/p = (2)(8,31)(300)/(100 000) = 0,04986 m³ = 49,86 dm³. At 27 °C the molar volume at STP does not apply.",
+      "explainAf": "V = nRT/p = (2)(8,31)(300)/(100 000) = 0,04986 m³ = 49,86 dm³. By 27 °C geld die molêre volume by STD nie."
+    },
+    {
+      "id": "ns11-ideal-gases-equation-b",
+      "slot": "equation",
+      "skill": "calculation",
+      "variant": "B",
+      "q": "A gas occupies 5 dm³ at 120 kPa and 300 K. Calculate its volume at 80 kPa and 280 K.",
+      "qAf": "’n Gas beslaan 5 dm³ by 120 kPa en 300 K. Bereken sy volume by 80 kPa en 280 K.",
+      "options": [
+        "8 dm³",
+        "7 dm³",
+        "3,1 dm³",
+        "7,5 dm³"
+      ],
+      "optionsAf": [
+        "8 dm³",
+        "7 dm³",
+        "3,1 dm³",
+        "7,5 dm³"
+      ],
+      "answer": 1,
+      "explain": "p₁V₁/T₁ = p₂V₂/T₂: (120)(5)/300 = (80)V₂/280, so V₂ = 7 dm³.",
+      "explainAf": "p₁V₁/T₁ = p₂V₂/T₂: (120)(5)/300 = (80)V₂/280, dus V₂ = 7 dm³."
+    },
+    {
+      "id": "ns11-ideal-gases-equation-c",
+      "slot": "equation",
+      "skill": "knowledge",
+      "variant": "C",
+      "q": "Under which conditions does a real gas deviate most from ideal behaviour?",
+      "qAf": "Onder watter toestande wyk ’n werklike gas die meeste van ideale gedrag af?",
+      "options": [
+        "Low pressure and high temperature",
+        "Low pressure and low temperature",
+        "High pressure and high temperature",
+        "High pressure and low temperature"
+      ],
+      "optionsAf": [
+        "Lae druk en hoë temperatuur",
+        "Lae druk en lae temperatuur",
+        "Hoë druk en hoë temperatuur",
+        "Hoë druk en lae temperatuur"
+      ],
+      "answer": 3,
+      "explain": "The particles are close together and move slowly, so their own volume and the forces between them matter.",
+      "explainAf": "Die deeltjies is naby mekaar en beweeg stadig, dus maak hul eie volume en die kragte tussen hulle saak."
+    },
+    {
+      "id": "ns11-ideal-gases-word-1",
+      "slot": "laws",
+      "type": "word",
+      "skill": "knowledge",
+      "q": "The law that says the pressure of an enclosed gas is inversely proportional to its volume at constant temperature.",
+      "qAf": "Die wet wat sê die druk van ’n ingeslote gas is omgekeerd eweredig aan sy volume by konstante temperatuur.",
+      "answer": [
+        "Boyle's law",
+        "Boyle’s law",
+        "Boyles law"
+      ],
+      "answerAf": [
+        "Boyle se wet"
+      ]
+    },
+    {
+      "id": "ns11-ideal-gases-word-2",
+      "slot": "laws",
+      "type": "word",
+      "skill": "knowledge",
+      "q": "The law that says the volume of an enclosed gas is directly proportional to its kelvin temperature at constant pressure.",
+      "qAf": "Die wet wat sê die volume van ’n ingeslote gas is direk eweredig aan sy kelvintemperatuur by konstante druk.",
+      "answer": [
+        "Charles's law",
+        "Charles’s law",
+        "Charles' law",
+        "Charles’ law",
+        "Charles law"
+      ],
+      "answerAf": [
+        "Charles se wet"
+      ]
+    },
+    {
+      "id": "ns11-ideal-gases-word-3",
+      "slot": "equation",
+      "type": "word",
+      "skill": "knowledge",
+      "q": "A model gas whose particles have no volume and no forces between them.",
+      "qAf": "’n Modelgas waarvan die deeltjies geen volume het nie en geen kragte op mekaar uitoefen nie.",
+      "answer": [
+        "ideal gas",
+        "an ideal gas"
+      ],
+      "answerAf": [
+        "ideale gas",
+        "’n ideale gas"
+      ]
+    },
+    {
+      "id": "ns11-ideal-gases-word-4",
+      "slot": "laws",
+      "type": "word",
+      "skill": "knowledge",
+      "q": "The lowest possible temperature, −273 °C.",
+      "qAf": "Die laagste moontlike temperatuur, −273 °C.",
+      "answer": [
+        "absolute zero"
+      ],
+      "answerAf": [
+        "absolute nul",
+        "absolute nulpunt"
+      ]
+    },
+    {
+      "id": "ns11-ideal-gases-blank-1",
+      "slot": "laws",
+      "type": "blank",
+      "skill": "knowledge",
+      "q": "Fill in the missing words.",
+      "qAf": "Vul die ontbrekende woorde in.",
+      "text": "The pressure of a gas is caused by particles hitting the [[]] of the container. The temperature is a measure of the average [[]] energy of the particles.",
+      "textAf": "Die druk van ’n gas word veroorsaak deur deeltjies wat die [[]] van die houer tref. Die temperatuur is ’n maatstaf van die gemiddelde [[]] energie van die deeltjies.",
+      "blanks": [
+        [
+          "walls",
+          "wall",
+          "sides"
+        ],
+        [
+          "kinetic"
+        ]
+      ],
+      "blanksAf": [
+        [
+          "wande",
+          "wand",
+          "kante"
+        ],
+        [
+          "kinetiese"
+        ]
+      ]
+    },
+    {
+      "id": "ns11-ideal-gases-tf-1",
+      "slot": "laws",
+      "type": "tf",
+      "skill": "knowledge",
+      "q": "If the temperature of a gas rises from 20 °C to 40 °C at constant volume, its pressure doubles.",
+      "qAf": "As die temperatuur van ’n gas by konstante volume van 20 °C tot 40 °C styg, verdubbel sy druk.",
+      "answer": false,
+      "explain": "False. The kelvin temperature only rises from 293 K to 313 K, so the pressure rises by about 7%.",
+      "explainAf": "Onwaar. Die kelvintemperatuur styg net van 293 K tot 313 K, dus styg die druk met omtrent 7%."
+    },
+    {
+      "id": "ns11-ideal-gases-num-1",
+      "slot": "equation",
+      "type": "num",
+      "skill": "application",
+      "q": "Calculate the number of moles of gas in a 6 dm³ container at 166,2 kPa and 27 °C.",
+      "qAf": "Bereken die aantal mol gas in ’n houer van 6 dm³ by 166,2 kPa en 27 °C.",
+      "answer": 0.4,
+      "tol": 0.005,
+      "explain": "n = pV/RT = (166 200)(0,006) ÷ (8,31 × 300) = 0,4 mol.",
+      "explainAf": "n = pV/RT = (166 200)(0,006) ÷ (8,31 × 300) = 0,4 mol.",
+      "marks": 4,
+      "unit": "mol",
+      "unitAf": "mol"
+    },
+    {
+      "id": "ns11-ideal-gases-num-2",
+      "slot": "laws",
+      "type": "num",
+      "skill": "application",
+      "q": "A gas occupies 12 dm³ at 150 kPa. Calculate its volume, in dm³, at 400 kPa at the same temperature.",
+      "qAf": "’n Gas beslaan 12 dm³ by 150 kPa. Bereken sy volume, in dm³, by 400 kPa by dieselfde temperatuur.",
+      "answer": 4.5,
+      "explain": "p₁V₁ = p₂V₂: (150)(12) = (400)V₂, so V₂ = 4,5 dm³.",
+      "explainAf": "p₁V₁ = p₂V₂: (150)(12) = (400)V₂, dus V₂ = 4,5 dm³.",
+      "marks": 3,
+      "unit": "dm³",
+      "unitAf": "dm³"
+    },
+    {
+      "id": "ns11-ideal-gases-written-1",
+      "slot": "laws",
+      "type": "written",
+      "skill": "application",
+      "q": "Use the kinetic theory to explain why the pressure in a sealed rigid container increases when the gas is heated.",
+      "qAf": "Gebruik die kinetiese teorie om te verduidelik waarom die druk in ’n verseëlde, onbuigsame houer toeneem wanneer die gas verhit word.",
+      "points": [
+        "The average kinetic energy of the particles increases, so they move faster.",
+        "They hit the walls more often.",
+        "They hit the walls with a greater force."
+      ],
+      "pointsAf": [
+        "Die gemiddelde kinetiese energie van die deeltjies neem toe, dus beweeg hulle vinniger.",
+        "Hulle tref die wande meer dikwels.",
+        "Hulle tref die wande met ’n groter krag."
+      ]
+    }
+  ]
+}

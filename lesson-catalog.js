@@ -6371,6 +6371,11 @@ window.ML_LESSON_CATALOG = {
           "ref": "ss:11:chemistry/intermolecular-forces"
         },
         {
+          "value": "Ideal gases",
+          "label": "Ideal gases",
+          "ref": "ss:11:chemistry/ideal-gases"
+        },
+        {
           "value": "Quantitative aspects",
           "label": "Quantitative aspects",
           "ref": "ss:11:chemistry/stoichiometry"
