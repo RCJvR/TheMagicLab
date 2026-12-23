@@ -69,34 +69,43 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px,2
 .tip { position: absolute; top: 100%; left: 0; margin-top: 8px; width: min(520px, 90vw); padding: 12px 14px; background: var(--ink-800); border: 1px solid var(--line-hard); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; line-height: 1.55; z-index: 50; box-shadow: var(--elevation-md); }
 .tip[hidden] { display: none; }
 
-.layout { margin-top: var(--space-3); display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: var(--space-6); align-items: start; }
-@media (max-width: 980px) { .layout { grid-template-columns: minmax(0,1fr); } .stage-bar { flex-wrap: wrap; } }
+.layout { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: var(--space-6); align-items: start; }
 
 /* ── Stage ──────────────────────────────────────────────────────────────── */
 .stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: var(--space-2); }
 .stage-bar .grow { flex: 1; }
 .stage-bar .btn { padding: 8px 10px; font-size: 12.5px; }
 .stage-bar .titlebar { margin-right: 4px; }
-.stage-wrap { background: var(--ink-850); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 6px; display: flex; justify-content: center; }
-#grid { display: block; touch-action: none; border-radius: var(--radius-xs); cursor: crosshair; }
+.board { display: grid; grid-template-columns: 132px minmax(0,1fr); column-gap: var(--space-3); grid-template-areas: "bar bar" "film stage" "read read" "lib lib" "foot foot"; }
+.stage-bar { grid-area: bar; } .readout { grid-area: read; } .libbar { grid-area: lib; } .film-foot { grid-area: foot; }
+.stage-wrap { grid-area: stage; background: var(--ink-850); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 6px; display: flex; overflow: auto; }
+#grid { display: block; flex: none; margin: auto; touch-action: pan-x pan-y; border-radius: var(--radius-xs); cursor: crosshair; }
+#grid.drag { touch-action: none; }
 #grid:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .readout { margin-top: 4px; min-height: 20px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-2); }
 .readout b { color: var(--paper); font-weight: 600; }
 
-/* ── Frames ─────────────────────────────────────────────────────────────── */
-.frames { margin-top: 4px; }
-.frames-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
-.frames-head h2 { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--paper); margin-right: auto; }
-.strip { display: flex; gap: var(--space-3); overflow-x: auto; padding-bottom: var(--space-2); min-height: 116px; }
+.pop { position: relative; }
+.pop-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; display: grid; gap: 2px; min-width: 210px; padding: 6px; background: var(--ink-800); border: 1px solid var(--line-hard); border-radius: var(--radius-sm); box-shadow: var(--elevation-md); }
+.pop-menu[hidden] { display: none; }
+.stage-bar .pop-menu .btn { justify-content: flex-start; border-color: transparent; padding: 11px 10px; font-size: 13.5px; }
+.stage-bar .touch-only { display: none; }
+@media (any-pointer: coarse) { .stage-bar .touch-only { display: inline-flex; } }
+
+/* ── Saved pictures: a film strip beside the grid, or under it on small screens ── */
+.strip { grid-area: film; display: flex; flex-direction: column; gap: var(--space-2); height: 0; min-height: 100%; overflow-y: auto; padding: 2px 4px 2px 2px; }
+.strip .frame { width: 100%; }
+.film-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: var(--space-2); }
+.film-foot .hint { margin: 0; flex: 1 1 220px; }
+.film-foot .btn { padding: 8px 10px; font-size: 12.5px; }
 .frame { flex: 0 0 auto; background: var(--ink-850); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; color: var(--text-2); font: inherit; text-align: left; }
 .frame:hover { border-color: var(--line-hard); }
 .frame[aria-current="true"] { border-color: var(--accent); color: var(--paper); }
 .frame canvas { display: block; border-radius: 3px; }
-.frame span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 11.5px; }
+.frame span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ── Controls ───────────────────────────────────────────────────────────── */
 .side { position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow-y: auto; padding-right: 4px; }
-@media (max-width: 980px) { .side { position: static; max-height: none; overflow: visible; } }
 .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px; margin-bottom: var(--space-4); background: var(--ink-850); border: 1px solid var(--line); border-radius: var(--radius-sm); position: sticky; top: 0; z-index: 2; }
 .tabs button { padding: 9px 2px; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-2); font: 700 12.5px var(--font-body); cursor: pointer; }
 .tabs button:hover { color: var(--paper); }
@@ -106,7 +115,7 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px,2
 .panel { padding: 0 0 var(--space-4); }
 .panel h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .panel h2.old { font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); margin-bottom: var(--space-3); }
-.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-end; }
 .row + .row { margin-top: var(--space-2); }
 label.f { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--text-2); font-weight: 600; }
 .row label.f { flex: 1 1 90px; }
@@ -136,12 +145,37 @@ input::placeholder { color: var(--text-3); }
 .btn svg { width: 14px; height: 14px; }
 .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--paper); }
 .shapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
-.shapes .btn { padding: 9px 4px; }
+.shapes .btn { padding: 8px 4px; flex-direction: column; gap: 6px; font-size: 12px; }
+.shapes canvas { display: block; border-radius: 2px; }
+input[type=file] { width: 100%; font: 500 13px var(--font-body); color: var(--text-2); }
+input[type=file]::file-selector-button { margin-right: 10px; padding: 9px 13px; border-radius: var(--radius-xs); border: 1px solid var(--line-hard); background: transparent; color: var(--text); font: 700 13px var(--font-body); cursor: pointer; }
+.hint + .row, .row + .hint + label.f { margin-top: var(--space-3); }
+.row.end { align-items: flex-end; }
+details.more { margin-top: var(--space-4); border-top: 1px solid var(--line); padding-top: var(--space-3); }
+details.more summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--text); padding: 6px 0; }
+details.more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.err { margin-top: var(--space-2); font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--crit); }
+
+/* ── Messages and dialogs ───────────────────────────────────────────────── */
+#toast { position: fixed; right: var(--gutter); bottom: 24px; z-index: 150; display: flex; align-items: center; gap: var(--space-3); width: max-content; max-width: min(340px, calc(100vw - 2 * var(--gutter))); padding: 10px 12px 10px 16px; background: var(--ink-750); border: 1px solid var(--line-hard); border-radius: var(--radius-sm); box-shadow: var(--elevation-md); color: var(--paper); font-size: 14px; line-height: 1.4; }
+dialog.dlg { margin: auto; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: var(--space-5); background: var(--ink-800); color: var(--text); border: 1px solid var(--line-hard); border-radius: var(--radius-lg); font-size: 14px; line-height: 1.5; }
+dialog.dlg::backdrop { background: rgba(0,0,0,.6); }
+.dlg h2 { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--paper); margin-bottom: var(--space-2); }
+.dlg .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
+.pick { max-height: 34vh; overflow: auto; margin: var(--space-3) 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.pick .chk { padding: 7px 0; }
+.pick .off { color: var(--text-3); }
+.dlg p + p, .dlg .hint + p { margin-top: var(--space-3); }
+.pages { font-weight: 700; color: var(--paper); }
 
 /* ── Present mode ───────────────────────────────────────────────────────── */
 #present { position: fixed; inset: 0; z-index: 200; background: #050607; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-5); }
 #present canvas { display: block; max-width: 100%; }
 #present .bar { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: center; }
+#present .next { position: absolute; right: 20px; top: 20px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #050607; color: var(--text-2); font-size: 12.5px; max-width: 136px; }
+#present .next span { display: block; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#present .big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font: 800 min(44vw, 44vh)/1 var(--font-display); color: #fff; -webkit-text-stroke: 6px #050607; paint-order: stroke fill; }
+@media (max-width: 700px) { #present .next { display: none; } }
 #present .count { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--paper); min-width: 8ch; text-align: center; }
 
 #printRoot { display: none; }
@@ -153,7 +187,9 @@ input::placeholder { color: var(--text-3); }
 }
 .p-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
 .p-sub { font-size: 12px; color: #444; margin-bottom: 12px; }
-.p-frame { break-inside: avoid; page-break-inside: avoid; margin-bottom: 18px; }
+.p-frame { margin-bottom: 18px; }
+.p-top, .p-frame tr { break-inside: avoid; page-break-inside: avoid; }
+.p-top { break-after: avoid; page-break-after: avoid; }
 .p-frame h3 { font-size: 15px; margin: 0 0 6px; }
 .p-frame img { max-width: 100%; border: 1px solid #000; margin-bottom: 8px; }
 .p-frame table { border-collapse: collapse; width: 100%; font-size: 12px; }
@@ -167,27 +203,65 @@ input::placeholder { color: var(--text-3); }
 .card.big .chip { font-size: 18px; padding: 4px 10px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.libbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.libbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.saved { font-size: 12.5px; color: var(--text-2); }
 .libbar .nameBox { flex: 1 1 130px; max-width: 150px; }
 .libbar .btn { padding: 8px 10px; font-size: 12.5px; }
 .libbar .spacer { flex: 1 1 0; }
-.libhead { display:flex; flex-wrap:wrap; gap:var(--space-2); align-items:flex-end; margin-bottom:var(--space-3); }
-.libhead label.f { flex:1 1 200px; max-width:320px; }
-.libhead h2 { font-family:var(--font-display); font-size:15px; font-weight:800; color:var(--paper); width:100%; }
 .item { position:relative; flex:0 0 auto; }
 .item .x { position:absolute; top:4px; right:4px; width:24px; height:24px; border-radius:50%; border:1px solid var(--line-hard); background:rgba(8,9,11,.85); color:var(--text); cursor:pointer; font:700 14px/1 var(--font-body); }
+.item .x::after { content: ''; position: absolute; inset: -10px; }
 .item .x:hover { color:var(--paper); border-color:var(--paper); }
 .item .x:focus-visible { outline:2px solid var(--accent); }
 .item { cursor: grab; }
 .item.dragging { opacity: .4; }
 .item.drop-before::before, .item.drop-after::before { content: ''; position: absolute; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--accent); }
-.item.drop-before::before { left: -8px; }
-.item.drop-after::before { right: -8px; }
+.item.drop-before::before { left: -6px; }
+.item.drop-after::before { right: -6px; }
+.board.tall .item.drop-before::before, .board.tall .item.drop-after::before { left: 0; right: 0; width: auto; height: 4px; }
+.board.tall .item.drop-before::before { top: -6px; bottom: auto; }
+.board.tall .item.drop-after::before { top: auto; bottom: -6px; }
 .panel h3 { font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: var(--space-4) 0 var(--space-2); }
 .panel .hint b { color: var(--text); }
 .empty { font-size:13.5px; color:var(--text-3); padding:var(--space-3) 0; }
 .sw { display:inline-block; width:.9em; height:.9em; border:1px solid #888; vertical-align:-1px; margin-right:3px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .readout .sw { width:12px; height:12px; }
+.sheet-close { display: none; }
+
+/* ── Small screens. Upright: the controls become a sheet pinned to the bottom, so the grid stays in view
+   while they change it. Phone on its side: grid and controls stay next to each other. ── */
+@media (max-width: 980px) {
+  nav { position: static; }
+  .board { grid-template-columns: minmax(0,1fr); grid-template-areas: "bar" "stage" "read" "lib" "film" "foot"; }
+  .strip { flex-direction: row; height: auto; min-height: 0; overflow-x: auto; margin-top: var(--space-2); padding-bottom: var(--space-2); }
+  .strip .frame { width: 90px; }
+}
+@media (max-width: 980px), (pointer: coarse) {
+  .btn, .tabs button, .nav-pill, .stage-bar .btn, .libbar .btn, .film-foot .btn, input[type=number], input[type=text], select, input[type=color] { min-height: 44px; }
+  .stage-bar .btn.sq, .libbar .btn.sq { min-width: 44px; }
+  input[type=number], input[type=text], select { font-size: 16px; }
+  .info { width: 32px; height: 32px; position: relative; } .info::after { content: ''; position: absolute; inset: -6px; }
+  .chk { min-height: 44px; } .chk input { width: 20px; height: 20px; }
+  input[type=range] { height: 44px; }
+  details.more summary { padding: 12px 0; }
+}
+@media (max-width: 980px) and (min-height: 501px), (max-width: 600px) {
+  .layout { grid-template-columns: minmax(0,1fr); }
+  main { padding-bottom: 96px; }
+  main.sheet { padding-bottom: 56vh; }
+  .side { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 70; max-height: 46vh; padding: 0 var(--gutter) env(safe-area-inset-bottom); background: var(--ink-900, #0c0e11); border-top: 1px solid var(--line-hard); overscroll-behavior: contain; }
+  .side .tabs { margin: 0 calc(-1 * var(--gutter)); border-width: 0 0 1px; border-radius: 0; grid-template-columns: repeat(5, 1fr) 44px; }
+  .side:not(.open) .tabs { grid-template-columns: repeat(5, 1fr); }
+  .side:not(.open) .panel { display: none; }
+  .side:not(.open) .tabs button[aria-selected="true"] { background: transparent; color: var(--text-2); }
+  .side.open .sheet-close { display: block; font-size: 20px; }
+  .panel { padding-top: var(--space-3); }
+  #toast { bottom: 76px; }
+}
+@media (max-width: 980px) and (max-height: 500px) and (min-width: 601px) {
+  .layout { grid-template-columns: minmax(0,1fr) 300px; gap: var(--space-4); }
+  .side { top: 8px; max-height: calc(100vh - 16px); }
+}
 </style>
 </head>
 <body>
@@ -204,51 +278,67 @@ input::placeholder { color: var(--text-3); }
 
 
   <div class="layout">
-    <section aria-label="Flash grid">
+    <section class="board tall" id="board" aria-label="Flash grid">
       <div class="stage-bar">
       <div class="titlebar">
         <h1>Mosaic Mage</h1>
         <button type="button" class="info" id="helpBtn" aria-expanded="false" aria-controls="helpTip" aria-label="What is Mosaic Mage?">i</button>
-        <div class="tip" id="helpTip" role="tooltip" hidden>Plan a flash: learners in a block, each one a pixel in one of two colours. Set the size of the block and the colours, click the grid to flip a learner between them, then save the picture under a name. Click through your saved pictures to run the show, and print a run sheet and a card for every learner.</div>
+        <div class="tip" id="helpTip" role="tooltip" hidden>Plan a flash: learners in a block, each one a pixel in one of two colours. Set the size of the block and the colours, click the grid to flip a learner between them, then name it and press Save. After that, changes to it are saved as you make them. Present your pictures to run the show, and print a run sheet and a card for every learner.</div>
       </div>
-        <button class="btn" id="undoBtn" type="button"><i data-lucide="undo-2"></i>Undo</button>
-        <button class="btn" id="clearBtn" type="button" title="Set every learner to colour 2">Clear</button>
-        <button class="btn" id="fillBtn" type="button" title="Set every learner to colour 1">Fill</button>
-        <button class="btn" id="invertBtn" type="button" title="Swap the two colours">Invert</button>
-        <button class="btn" id="mirrorBtn" type="button" title="Mirror left to right">Mirror ↔</button>
-        <button class="btn" id="flipBtn" type="button" title="Flip top to bottom">Flip ↕</button>
-        <button class="btn" id="namesBtn" type="button" aria-pressed="true" title="Show or hide seat names on the grid">Names: On</button>
+        <button class="btn" id="undoBtn" type="button" title="Undo (Ctrl + Z)"><i data-lucide="undo-2"></i>Undo</button>
+        <button class="btn sq" id="redoBtn" type="button" aria-label="Redo" title="Redo (Ctrl + Y)"><i data-lucide="redo-2"></i></button>
+        <div class="pop">
+          <button class="btn" id="editBtn" type="button" aria-expanded="false" aria-controls="editMenu">Change all<i data-lucide="chevron-down"></i></button>
+          <div class="pop-menu" id="editMenu" hidden>
+            <button class="btn" id="clearBtn" type="button">Clear: everyone <span data-cn="2"></span></button>
+            <button class="btn" id="fillBtn" type="button">Fill: everyone <span data-cn="1"></span></button>
+            <button class="btn" id="invertBtn" type="button">Swap the two colours</button>
+            <button class="btn" id="mirrorBtn" type="button">Mirror left to right</button>
+            <button class="btn" id="flipBtn" type="button">Flip top to bottom</button>
+          </div>
+        </div>
         <button class="btn" id="twBtn" type="button" aria-pressed="false" title="Click or drag cells to make them twinkle">Twinkle: Off</button>
+        <button class="btn touch-only" id="dragBtn" type="button" aria-pressed="false" title="On: swipe to paint. Off: tap to change one learner, swipe to scroll.">Swipe to paint: Off</button>
+        <span class="grow"></span>
+        <button class="btn" id="namesBtn" type="button" aria-pressed="true" title="Show or hide seat names on the grid">Names: On</button>
+        <button class="btn sq" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out"><i data-lucide="zoom-out"></i></button>
+        <button class="btn sq" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in"><i data-lucide="zoom-in"></i></button>
       </div>
       <div class="stage-wrap" id="stageWrap">
         <canvas id="grid" tabindex="0" role="application" aria-label="Flash grid. Use arrow keys to move and space to switch a learner between the two colours."></canvas>
       </div>
-      <div class="readout" id="readout" aria-live="polite"></div>
+      <div class="readout" id="readout"></div>
+      <div class="sr" id="live" aria-live="polite"></div>
 
-      <div class="frames">
-        <h2 class="sr">Saved pictures</h2>
-        <div class="libbar">
-          <div class="nameBox"><input type="text" id="nameIn" maxlength="40" aria-label="Picture name" placeholder="Picture name, e.g. School heart"></div>
-          <button class="btn primary" id="saveImg" type="button" aria-label="Save picture" title="Save this picture under the name in the box"><i data-lucide="save"></i>Save</button>
-          <button class="btn" id="newImg" type="button"><i data-lucide="plus"></i>New blank</button>
-          <span class="spacer"></span>
-          <button class="btn" id="anDelete" type="button" style="margin-right:var(--space-3)"><i data-lucide="trash-2"></i>Delete all frames</button>
-          <button class="btn" id="prevImg" type="button">← Previous</button>
-          <button class="btn" id="nextImg" type="button">Next →</button>
-          <button class="btn primary" id="presentBtn" type="button"><i data-lucide="play"></i>Present all</button>
-        </div>
-        <div class="strip" id="strip"></div>
-        <p class="hint hidden" id="reorderHint">Drag a picture to change the order, or focus one and press Alt + ← or →. Present all, Next and printing follow this order.</p>
+      <h2 class="sr">Saved pictures</h2>
+      <div class="libbar" id="libbar">
+        <div class="nameBox"><input type="text" id="nameIn" maxlength="40" aria-label="Picture name" placeholder="Picture name"></div>
+        <button class="btn primary" id="saveImg" type="button"><i data-lucide="save"></i>Save</button>
+        <button class="btn" id="copyImg" type="button" title="Keep this picture and carry on with a copy">Save as copy</button>
+        <button class="btn" id="newImg" type="button"><i data-lucide="plus"></i>New blank</button>
+        <span class="saved" id="savedNote"></span>
+        <span class="spacer"></span>
+        <button class="btn sq" id="prevImg" type="button" aria-label="Previous picture" title="Previous picture"><i data-lucide="chevron-left"></i></button>
+        <button class="btn sq" id="nextImg" type="button" aria-label="Next picture" title="Next picture"><i data-lucide="chevron-right"></i></button>
+        <button class="btn primary" id="presentBtn" type="button"><i data-lucide="play"></i>Present</button>
+      </div>
+      <div class="strip" id="strip"></div>
+      <div class="film-foot">
+        <button class="btn" id="mvEarlier" type="button">Move earlier</button>
+        <button class="btn" id="mvLater" type="button">Move later</button>
+        <p class="hint" id="reorderHint">Moves the open picture. You can also drag pictures into order. Presenting and printing follow this order.</p>
+        <button class="btn" id="anDelete" type="button"><i data-lucide="trash-2"></i>Delete animation frames</button>
       </div>
     </section>
 
-    <aside aria-label="Controls" class="side">
+    <aside aria-label="Controls" class="side" id="side">
       <div class="tabs" role="tablist" aria-label="Control sections">
         <button type="button" role="tab" id="tab-group" aria-controls="pan-group" aria-selected="true">Group</button>
-        <button type="button" role="tab" id="tab-colours" aria-controls="pan-colours" aria-selected="false" tabindex="-1">Colours</button>
         <button type="button" role="tab" id="tab-picture" aria-controls="pan-picture" aria-selected="false" tabindex="-1">Picture</button>
+        <button type="button" role="tab" id="tab-colours" aria-controls="pan-colours" aria-selected="false" tabindex="-1">Colours</button>
         <button type="button" role="tab" id="tab-animate" aria-controls="pan-animate" aria-selected="false" tabindex="-1">Animate</button>
         <button type="button" role="tab" id="tab-print" aria-controls="pan-print" aria-selected="false" tabindex="-1">Print</button>
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="Close controls">×</button>
       </div>
       <div class="panel" role="tabpanel" id="pan-group" aria-labelledby="tab-group">
         <h2>Your group</h2>
@@ -257,22 +347,13 @@ input::placeholder { color: var(--text-3); }
           <label class="f">Rows<input type="number" id="rows" min="2" max="40" value="23"></label>
         </div>
         <p class="hint" id="groupHint"></p>
-        <div class="row">
-          <label class="f">New blanks start at (columns)<input type="number" id="defCols" min="2" max="60" value="23"></label>
-          <label class="f">Rows<input type="number" id="defRows" min="2" max="40" value="23"></label>
-        </div>
-        <div class="row"><button class="btn" id="defUse" type="button">Use the current size</button></div>
-        <div class="row">
-          <label class="f">Seat limit<input type="number" id="limit" min="1" max="9999" value="540"></label>
-        </div>
         <p class="hint" id="seatLine" style="margin-bottom:var(--space-2)"></p>
         <div class="row">
           <button class="btn" id="seatAdd" type="button">+ Add a seat</button>
           <button class="btn" id="seatDel" type="button">− Remove a seat</button>
           <button class="btn" id="seatReset" type="button">Reset row</button>
         </div>
-        <p class="hint">Learners face the audience. Rows run across the picture and are lettered. Seats are numbered along each row.</p>
-        <div class="row">
+        <div class="row" style="margin-top:var(--space-4)">
           <label class="f">Seat names (A1, A2…) start at
             <select id="nmStart">
               <option value="br">Bottom right (front right)</option>
@@ -282,15 +363,83 @@ input::placeholder { color: var(--text-3); }
             </select>
           </label>
         </div>
-        <label class="chk" style="margin-top:var(--space-2)"><input type="checkbox" id="nmShow"> Show seat names on the grid</label>
         <p class="hint" id="nmHint"></p>
+        <details class="more">
+          <summary>Advanced</summary>
+          <div class="row end">
+            <label class="f">New blanks: columns<input type="number" id="defCols" min="2" max="60" value="23"></label>
+            <label class="f">New blanks: rows<input type="number" id="defRows" min="2" max="40" value="23"></label>
+          </div>
+          <div class="row"><button class="btn" id="defUse" type="button">Use the current size</button></div>
+          <div class="row">
+            <label class="f">Seat limit<input type="number" id="limit" min="1" max="9999" value="540"></label>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel" role="tabpanel" id="pan-picture" aria-labelledby="tab-picture" hidden>
+        <h2>Make a picture</h2>
+        <div class="shapes" role="group" aria-label="Starter shapes">
+          <button class="btn" type="button" data-shape="heart"><canvas aria-hidden="true"></canvas>Heart</button>
+          <button class="btn" type="button" data-shape="star"><canvas aria-hidden="true"></canvas>Star</button>
+          <button class="btn" type="button" data-shape="smiley"><canvas aria-hidden="true"></canvas>Smiley</button>
+          <button class="btn" type="button" data-shape="arrow"><canvas aria-hidden="true"></canvas>Arrow</button>
+          <button class="btn" type="button" data-shape="circle"><canvas aria-hidden="true"></canvas>Circle</button>
+          <button class="btn" type="button" data-shape="diamond"><canvas aria-hidden="true"></canvas>Diamond</button>
+          <button class="btn" type="button" data-shape="bolt"><canvas aria-hidden="true"></canvas>Bolt</button>
+          <button class="btn" type="button" data-shape="triangle"><canvas aria-hidden="true"></canvas>Triangle</button>
+          <button class="btn" type="button" data-shape="cross"><canvas aria-hidden="true"></canvas>Cross</button>
+          <button class="btn" type="button" data-shape="crown"><canvas aria-hidden="true"></canvas>Crown</button>
+          <button class="btn" type="button" data-shape="paw"><canvas aria-hidden="true"></canvas>Paw</button>
+          <button class="btn" type="button" data-shape="sun"><canvas aria-hidden="true"></canvas>Sun</button>
+          <button class="btn" type="button" data-shape="moon"><canvas aria-hidden="true"></canvas>Moon</button>
+          <button class="btn" type="button" data-shape="tick"><canvas aria-hidden="true"></canvas>Tick</button>
+          <button class="btn" type="button" data-shape="wheel"><canvas aria-hidden="true"></canvas>Wheel</button>
+          <button class="btn" type="button" data-shape="boat"><canvas aria-hidden="true"></canvas>Boat</button>
+        </div>
+        <label class="f" style="margin-top:var(--space-3)"><span>Line weight: <span id="weightLbl">Thin (1 learner wide)</span></span>
+          <input type="range" id="weight" min="1" max="3" step="1" value="1">
+        </label>
+        <p class="hint" style="margin-top:4px">Thicker lines are easier to read from far away. This changes text, shapes and photos as you drag it.</p>
+        <div class="row" style="margin-top:var(--space-3)">
+          <label class="f">Text or initials<input type="text" id="textIn" maxlength="24" placeholder="e.g. CURRO"></label>
+          <button class="btn" id="textBtn" type="button" style="align-self:flex-end">Use text</button>
+        </div>
+        <div class="row">
+          <label class="f">Lines of text
+            <select id="textLines"><option value="0">Automatic</option><option value="1">1 line</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option></select>
+          </label>
+        </div>
+        <div class="row" style="margin-top:var(--space-3)">
+          <label class="f">Photo or logo<input type="file" id="imgIn" accept="image/*"></label>
+        </div>
+        <div id="imgCtl" class="hidden" style="margin-top:var(--space-3)">
+          <label class="f"><span>Dark parts become <span data-cn="1"></span>: <span id="thrLbl">50%</span></span>
+            <input type="range" id="thr" min="5" max="95" value="50">
+          </label>
+          <label class="chk" style="margin-top:var(--space-2)"><input type="checkbox" id="invImg"> <span>Swap (light parts become <span data-cn="1"></span>)</span></label>
+          <label class="chk" style="margin-top:var(--space-2)"><input type="checkbox" id="imgTrim" checked> Trim empty margins first</label>
+          <label class="f" style="margin-top:var(--space-2)">Fit to the grid
+            <select id="imgFit"><option value="keep">Keep the proportions</option><option value="fill">Stretch to fill the grid</option></select>
+          </label>
+          <p class="hint">Words and logos read best with "Stretch to fill" and the line weight on Thin.</p>
+        </div>
+        <div class="row" style="margin-top:var(--space-4);align-items:center">
+          <span style="font-size:12.5px;font-weight:700;color:var(--text-2);margin-right:2px">Move picture</span>
+          <button class="btn" id="mvL" type="button" aria-label="Move one learner left" title="Move left (Shift + ←)">←</button>
+          <button class="btn" id="mvU" type="button" aria-label="Move one learner up" title="Move up (Shift + ↑)">↑</button>
+          <button class="btn" id="mvD" type="button" aria-label="Move one learner down" title="Move down (Shift + ↓)">↓</button>
+          <button class="btn" id="mvR" type="button" aria-label="Move one learner right" title="Move right (Shift + →)">→</button>
+          <label class="chk" style="margin-left:auto"><input type="checkbox" id="mvWrap"> Wrap round</label>
+        </div>
+        <p class="hint">Shapes, text and photos are only a starting point. You can click any learner afterwards to fix it.</p>
       </div>
 
       <div class="panel" role="tabpanel" id="pan-colours" aria-labelledby="tab-colours" hidden>
         <h2>Colours</h2>
         <div class="row">
-          <label class="f">Colour 1<input type="color" id="c1" value="#1b2a5c"></label>
-          <label class="f">Colour 2<input type="color" id="c2" value="#f2f5f9"></label>
+          <label class="f"><span>Colour 1: <span data-cn="1"></span></span><input type="color" id="c1" value="#1b2a5c"></label>
+          <label class="f"><span>Colour 2: <span data-cn="2"></span></span><input type="color" id="c2" value="#f2f5f9"></label>
         </div>
         <div class="row">
           <label class="f">Apply these colours to
@@ -312,64 +461,6 @@ input::placeholder { color: var(--text-3); }
             <button class="btn" id="lineAll" type="button">Copy to all</button>
           </div>
         </div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="pan-picture" aria-labelledby="tab-picture" hidden>
-        <h2>Make a picture</h2>
-        <div class="row" style="align-items:center">
-          <span style="font-size:12.5px;font-weight:700;color:var(--text-2);margin-right:2px">Move picture</span>
-          <button class="btn" id="mvL" type="button" aria-label="Move one learner left" title="Move left (Shift + ←)">←</button>
-          <button class="btn" id="mvU" type="button" aria-label="Move one learner up" title="Move up (Shift + ↑)">↑</button>
-          <button class="btn" id="mvD" type="button" aria-label="Move one learner down" title="Move down (Shift + ↓)">↓</button>
-          <button class="btn" id="mvR" type="button" aria-label="Move one learner right" title="Move right (Shift + →)">→</button>
-          <label class="chk" style="margin-left:auto"><input type="checkbox" id="mvWrap"> Wrap round</label>
-        </div>
-        <div class="shapes" role="group" aria-label="Starter shapes">
-          <button class="btn" type="button" data-shape="heart">Heart</button>
-          <button class="btn" type="button" data-shape="star">Star</button>
-          <button class="btn" type="button" data-shape="smiley">Smiley</button>
-          <button class="btn" type="button" data-shape="arrow">Arrow</button>
-          <button class="btn" type="button" data-shape="circle">Circle</button>
-          <button class="btn" type="button" data-shape="diamond">Diamond</button>
-          <button class="btn" type="button" data-shape="bolt">Bolt</button>
-          <button class="btn" type="button" data-shape="triangle">Triangle</button>
-          <button class="btn" type="button" data-shape="cross">Cross</button>
-          <button class="btn" type="button" data-shape="crown">Crown</button>
-          <button class="btn" type="button" data-shape="paw">Paw</button>
-          <button class="btn" type="button" data-shape="sun">Sun</button>
-          <button class="btn" type="button" data-shape="moon">Moon</button>
-          <button class="btn" type="button" data-shape="tick">Tick</button>
-          <button class="btn" type="button" data-shape="wheel">Wheel</button>
-          <button class="btn" type="button" data-shape="boat">Boat</button>
-        </div>
-        <label class="f" style="margin-top:var(--space-3)">Line weight: <span id="weightLbl">Thin (1 learner wide)</span>
-          <input type="range" id="weight" min="1" max="3" step="1" value="1">
-        </label>
-        <p class="hint" style="margin-top:4px">Thicker lines are easier to read from far away. This changes text, shapes and photos as you drag it.</p>
-        <div class="row" style="margin-top:var(--space-3)">
-          <label class="f">Text or initials<input type="text" id="textIn" maxlength="24" placeholder="e.g. CURRO"></label>
-          <button class="btn" id="textBtn" type="button" style="align-self:flex-end">Use text</button>
-        </div>
-        <div class="row">
-          <label class="f">Lines of text
-            <select id="textLines"><option value="0">Automatic</option><option value="1">1 line</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option></select>
-          </label>
-        </div>
-        <div class="row" style="margin-top:var(--space-3)">
-          <label class="f">Photo or logo<input type="file" id="imgIn" accept="image/*"></label>
-        </div>
-        <div id="imgCtl" class="hidden" style="margin-top:var(--space-3)">
-          <label class="f">Dark parts → colour 1: <span id="thrLbl">50%</span>
-            <input type="range" id="thr" min="5" max="95" value="50">
-          </label>
-          <label class="chk" style="margin-top:var(--space-2)"><input type="checkbox" id="invImg"> Swap (light parts become colour 1)</label>
-          <label class="chk" style="margin-top:var(--space-2)"><input type="checkbox" id="imgTrim" checked> Trim empty margins first</label>
-          <label class="f" style="margin-top:var(--space-2)">Fit to the grid
-            <select id="imgFit"><option value="keep">Keep the proportions</option><option value="fill">Stretch to fill the grid</option></select>
-          </label>
-          <p class="hint">Words and logos read best with "Stretch to fill" and the line weight on Thin.</p>
-        </div>
-        <p class="hint">Shapes, text and photos are only a starting point. You can click any learner afterwards to fix it.</p>
       </div>
 
       <div class="panel" role="tabpanel" id="pan-animate" aria-labelledby="tab-animate" hidden>
@@ -403,7 +494,7 @@ input::placeholder { color: var(--text-3); }
         <p class="hint">Create frames saves each step as its own saved picture, in order, so the cards and run sheet show every step.</p>
 
         <h3>Twinkle</h3>
-        <p class="hint" style="margin-top:0">Turn on <b>Twinkle brush</b> above the grid, then click or drag cells. They swap colours on their own (orange corner).</p>
+        <p class="hint" style="margin-top:0">Turn on <b>Twinkle</b> above the grid, then click or drag cells. They swap colours on their own (orange corner).</p>
         <div class="row">
           <label class="f">Swap every
             <select id="twRate"><option value="1">1 beat</option><option value="2">2 beats</option><option value="3">3 beats</option><option value="4">4 beats</option></select>
@@ -413,7 +504,7 @@ input::placeholder { color: var(--text-3); }
 
         <h3>Timing</h3>
         <div class="row">
-          <label class="f" style="flex:2 1 150px">Beat: <span id="speedLbl">1.0 s per beat</span>
+          <label class="f" style="flex:2 1 150px"><span>Beat: <span id="speedLbl">1.0 s per beat</span></span>
             <input type="range" id="speed" min="0.5" max="5" step="0.1" value="1">
           </label>
           <label class="f">Picture changes every<select id="picEvery"><option value="1">1 beat</option><option value="2">2 beats</option><option value="3">3 beats</option><option value="4">4 beats</option></select></label>
@@ -422,8 +513,8 @@ input::placeholder { color: var(--text-3); }
       <div class="panel" role="tabpanel" id="pan-print" aria-labelledby="tab-print" hidden>
         <h2>Print and share</h2>
         <div class="row">
-          <button class="btn" id="printSheet" type="button"><i data-lucide="printer"></i>Run sheet</button>
-          <button class="btn" id="printCards" type="button"><i data-lucide="printer"></i>Learner cards</button>
+          <button class="btn" id="printSheet" type="button"><i data-lucide="printer"></i>Run sheet…</button>
+          <button class="btn" id="printCards" type="button"><i data-lucide="printer"></i>Learner cards…</button>
         </div>
         <div class="row">
           <button class="btn" id="pngBtn" type="button"><i data-lucide="image"></i>Save as PNG</button>
@@ -431,7 +522,7 @@ input::placeholder { color: var(--text-3); }
           <label class="btn" for="loadIn" style="cursor:pointer"><i data-lucide="upload"></i>Import</label>
           <input type="file" id="loadIn" accept="application/json,.json" class="hidden">
         </div>
-        <p class="hint">Print uses your saved pictures that match the current grid size. Everything is kept in this browser automatically; Export all makes a copy you can move to another computer.</p>
+        <p class="hint">You choose the pictures and see the number of pages before anything prints. Everything is kept in this browser automatically; Export all makes a copy you can move to another computer.</p>
       </div>
     </aside>
   </div>
@@ -439,14 +530,20 @@ input::placeholder { color: var(--text-3); }
 
 <div id="present" class="hidden" role="dialog" aria-modal="true" aria-label="Presenting pictures">
   <canvas id="presentCanvas"></canvas>
+  <div class="next" id="pPeek"><canvas id="peekCanvas"></canvas><span id="peekName"></span><span id="peekBeat"></span></div>
+  <div class="big hidden" id="pBig" aria-live="assertive"></div>
   <div class="bar">
     <button class="btn" id="pPrev" type="button">← Back</button>
     <span class="count" id="pCount" aria-live="polite"></span>
-    <button class="btn" id="pNext" type="button">Next →</button>
-    <button class="btn" id="pAuto" type="button" aria-pressed="false">Auto-play</button>
+    <button class="btn" id="pNext" type="button" title="Space, → or Page Down">Next →</button>
+    <button class="btn" id="pCountIn" type="button" aria-pressed="false" title="Count 3, 2, 1 before each change you make, and before auto-play starts">Count 3-2-1: Off</button>
+    <button class="btn" id="pAuto" type="button" aria-pressed="false">Auto-play: Off</button>
+    <button class="btn" id="pFull" type="button" aria-pressed="false" title="F">Full screen</button>
     <button class="btn" id="pClose" type="button">Close (Esc)</button>
   </div>
 </div>
+<div id="toast" class="hidden"><span id="toastMsg" role="status"></span><button class="btn" id="toastUndo" type="button">Undo</button></div>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgTitle"><h2 id="dlgTitle"></h2><div id="dlgBody"></div><div class="acts" id="dlgActs"></div></dialog>
 <div id="printRoot"></div>
 
 <script>
@@ -463,18 +560,16 @@ const MAX_PICS = 100;                       // most saved pictures a show can ho
    lib is the list of named, saved pictures; loaded is the index W came from. */
 let W, lib = [], loaded = -1, sel = null, selRow = null, seatLimit = 540, defCols = 23, defRows = 23, mk = null;
 let nm = { start: 'br', dir: 'rows', show: true };   // seat-name settings   // mk = what the last 'Make a picture' tool was, so the weight slider can redo it
-let undoStack = [], cursor = { c: 0, r: 0 }, layout = null, srcGray = null, seatFrom = 'left';
+let undoStack = [], redoStack = [], lastKey = null, dirty = false, zoom = 1, dragPaint = false, cursor = { c: 0, r: 0 }, layout = null, srcGray = null, seatFrom = 'left';
 let presentIdx = 0, presentTick = null, presentAuto = false, presentBeat = 0;
 let beatSec = 1, picEvery = 1, twBrush = false, twRate = 1, override = null;
 const anim = { timer: null, frames: null, idx: 0, beat: 0 };
 
 const newPic = (cols, rows, c1, c2) => ({ name: '', cols, rows, cells: new Uint8Array(cols * rows), tw: new Uint8Array(cols * rows), c1, c2, mode: 'all', rowCols: {}, colCols: {}, len: {} });
 const clonePic = p => ({ ...p, cells: p.cells.slice(), tw: (p.tw || new Uint8Array(p.cells.length)).slice(), rowCols: JSON.parse(JSON.stringify(p.rowCols)), colCols: JSON.parse(JSON.stringify(p.colCols)), len: { ...p.len } });
-const seatOf = (p, c) => seatFrom === 'left' ? c + 1 : p.cols - c;           // column header numbers
 /* A row can be longer or shorter than the rest: len[r] is its seat count, p.cols is the widest row. */
 const lenOf = (p, r) => Math.min(p.cols, p.len[r] ?? p.cols);
 const active = (p, r, c) => c < lenOf(p, r);
-const seatIn = (p, r, c) => seatFrom === 'left' ? c + 1 : lenOf(p, r) - c;
 /* Seat names: the row letter then the seat number along that row, e.g. A1. Rows run across the picture and are
    lettered from the start corner; seats are numbered along each row from the start side. So by default A1 is the
    front right (bottom right as the audience sees it), A23 is the end of the front row, and W23 is the back left. */
@@ -496,6 +591,19 @@ function pairAt(p, r, c) {
 }
 const colourOf = (p, r, c) => pairAt(p, r, c)[p.cells[r * p.cols + c] ? 0 : 1];
 
+/* ── Colour names, so the page can say "navy" instead of "colour 1" ──────── */
+const NAMED = [['black', '#0a0a0a'], ['charcoal', '#3a3a3a'], ['grey', '#808080'], ['silver', '#bfc3c8'], ['white', '#ffffff'], ['cream', '#f7efd2'], ['navy', '#1b2a5c'], ['blue', '#1f55d6'], ['sky blue', '#6cb6f2'], ['turquoise', '#22b8b0'],
+  ['dark green', '#14532d'], ['green', '#22a045'], ['lime', '#9bdc3a'], ['yellow', '#ffdf1f'], ['gold', '#d9a520'], ['orange', '#f5821f'], ['red', '#d92020'], ['maroon', '#6b1426'], ['brown', '#6e4526'], ['pink', '#f58ab8'], ['magenta', '#d41c9b'], ['purple', '#6b2fa8'], ['lilac', '#bfa3e6']];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function colName(hex) {
+  const [r, g, b] = rgb(hex); let best = '', bd = 1e9;
+  for (const [n, h] of NAMED) { const [x, y, z] = rgb(h), m = (r + x) / 2, d = (2 + m / 256) * (r - x) ** 2 + 4 * (g - y) ** 2 + (2 + (255 - m) / 256) * (b - z) ** 2; if (d < bd) { bd = d; best = n; } }
+  return best;
+}
+/* Two shades with the same name are told apart by their number. */
+function pairNames([a, b]) { const x = colName(a), y = colName(b); return x === y ? [x + ' (colour 1)', y + ' (colour 2)'] : [x, y]; }
+const nameAt = (p, r, c) => pairNames(pairAt(p, r, c))[p.cells[r * p.cols + c] ? 0 : 1];
+
 /* ── Persistence ────────────────────────────────────────────────────────── */
 const pack = p => ({ name: p.name, cols: p.cols, rows: p.rows, cells: Array.from(p.cells).join(''), tw: Array.from(p.tw || []).join(''), frame: !!p.frame, c1: p.c1, c2: p.c2, mode: p.mode, rowCols: p.rowCols, colCols: p.colCols, len: p.len });
 function unpack(o) {
@@ -512,7 +620,21 @@ function unpack(o) {
   for (const i in (o.len || {})) { const v = o.len[i] | 0; if (+i >= 0 && +i < rows && v >= 1 && v < cols) p.len[i] = v; }
   return p;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, seatFrom, seatLimit, defCols, defRows, nm, beatSec, picEvery, loaded, W: pack(W), lib: lib.map(pack) })); } catch (e) {} }
+const bundle = () => JSON.stringify({ v: 3, seatFrom, seatLimit, defCols, defRows, nm, beatSec, picEvery, loaded, dirty, W: pack(W), lib: lib.map(pack) });
+let storeWarned = false;
+/* Changes to a saved picture are kept as they are made: the open picture is copied back into lib here. Entries in
+   lib are always replaced, never edited in place, because the undo history points at the old ones. */
+function commit() { if (loaded >= 0) lib[loaded] = clonePic(W); }
+function save() {
+  commit();
+  try { localStorage.setItem(KEY, bundle()); storeWarned = false; }
+  catch (e) { if (!storeWarned) { storeWarned = true; toast('This browser has no room left to keep your pictures. Use Print, then Export all, to save a copy.'); } }
+}
+function uniqueName(name, skip = -1) {
+  const base = (name || 'Untitled').slice(0, 40), taken = n => lib.some((p, i) => i !== skip && p.name.toLowerCase() === n.toLowerCase());
+  let out = base; for (let k = 2; taken(out); k++) out = base.slice(0, 34) + ` (${k})`;
+  return out;
+}
 function restore(o) {
   W = unpack(o.W); lib = (o.lib || []).slice(0, MAX_PICS).map(unpack);
   seatFrom = o.seatFrom === 'right' ? 'right' : 'left';
@@ -521,21 +643,26 @@ function restore(o) {
   seatLimit = Math.min(9999, Math.max(1, o.seatLimit | 0)) || 540;
   defCols = Math.min(60, Math.max(2, o.defCols | 0)) || 23; defRows = Math.min(40, Math.max(2, o.defRows | 0)) || 23;
   loaded = (o.loaded | 0) >= 0 && o.loaded < lib.length ? o.loaded | 0 : -1;
+  dirty = !!o.dirty;
+  if ((o.v | 0) < 3) {        // older data kept unsaved edits apart from the saved picture: keep both
+    if (loaded >= 0 && JSON.stringify(pack({ ...W, frame: lib[loaded].frame })) !== JSON.stringify(pack(lib[loaded]))) { W.name = uniqueName(W.name); W.frame = false; loaded = -1; }
+    dirty = loaded < 0;
+  }
 }
 function load() { try { const r = localStorage.getItem(KEY); if (r) { restore(JSON.parse(r)); return true; } } catch (e) {} return false; }
 
 /* ── Drawing ─────────────────────────────────────────────────────────────── */
-function drawGrid(canvas, p, maxW, maxH, labels) {
-  const dpr = window.devicePixelRatio || 1, lm = labels ? 1.4 : 0;
-  let cs = Math.floor(Math.min(maxW / (p.cols + lm), maxH / (p.rows + lm)));
-  cs = Math.max(labels ? 4 : 2, Math.min(cs, 64));
-  const w = cs * (p.cols + lm), h = cs * (p.rows + lm);
+function drawGrid(canvas, p, maxW, maxH, labels, paper, scale = 1) {
+  const dpr = window.devicePixelRatio || 1, edge = k => labels ? Math.max(20, k * 1.4) : 0;
+  let cs = 64; while (cs > (labels ? 4 : 2) && (cs * p.cols + edge(cs) > maxW || cs * p.rows + edge(cs) > maxH)) cs--;
+  cs = Math.min(64, Math.round(cs * scale));
+  const lm = edge(cs), w = cs * p.cols + lm, h = cs * p.rows + lm, ink = paper ? '#333' : 'rgba(226,232,240,0.8)', mark = paper ? '#8a4b00' : '#eda13c';
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
   canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
   const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.fillStyle = labels ? '#0c0e11' : '#8a93a0'; g.fillRect(0, 0, w, h);
-  const ox = lm * cs, oy = lm * cs;
-  const gap = cs >= 14 ? 1.5 : 1;
+  g.fillStyle = labels ? (paper || '#0c0e11') : '#8a93a0'; g.fillRect(0, 0, w, h);
+  const ox = lm, oy = lm;
+  const gap = cs >= 14 ? 1.5 : cs >= 6 ? 1 : 0;       // no lines on thumbnails: they would wash the colours out
   for (let r = 0; r < p.rows; r++) for (let c = 0; c < lenOf(p, r); c++) {
     g.fillStyle = '#8a93a0'; g.fillRect(ox + c * cs, oy + r * cs, cs, cs);
     g.fillStyle = colourOf(p, r, c);
@@ -551,24 +678,30 @@ function drawGrid(canvas, p, maxW, maxH, labels) {
       g.fillStyle = isLight(colourOf(p, r, c)) ? '#111' : '#fff'; g.fillText(names[r * p.cols + c], ox + c * cs + cs / 2, oy + r * cs + cs / 2 + 1);
     }
   }
-  if (labels && cs >= 13) {
-    g.font = `600 ${Math.min(12, cs * .7)}px "JetBrains Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const step = cs >= 20 ? 1 : cs >= 14 ? 2 : 3;
-    for (let c = 0; c < p.cols; c++) { g.fillStyle = (p.mode === 'col' && sel && sel.kind === 'col' && sel.i === c) ? '#eda13c' : 'rgba(226,232,240,0.72)'; if (c % step === 0 || p.mode === 'col') g.fillText(colLab(p, c), ox + c * cs + cs / 2, oy - cs * .7); }
-    for (let r = 0; r < p.rows; r++) { g.fillStyle = (selRow === r) ? '#eda13c' : 'rgba(226,232,240,0.72)'; if (r % step === 0 || p.mode === 'row' || selRow === r) g.fillText(rowLab(p, r), ox - cs * .8, oy + r * cs + cs / 2); }
+  if (labels) {
+    g.font = `600 ${Math.min(12, Math.max(9, cs * .7))}px "JetBrains Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const sc = Math.ceil(18 / cs), sr = Math.ceil(12 / cs), isCol = c => p.mode === 'col' && sel && sel.kind === 'col' && sel.i === c;
+    for (let c = 0; c < p.cols; c++) if (c % sc === 0 || isCol(c)) { g.fillStyle = isCol(c) ? mark : ink; g.fillText(colLab(p, c), ox + c * cs + cs / 2, oy / 2); }
+    for (let r = 0; r < p.rows; r++) if (r % sr === 0 || selRow === r) { g.fillStyle = selRow === r ? mark : ink; g.fillText(rowLab(p, r), ox / 2, oy + r * cs + cs / 2); }
   }
   return { cs, ox, oy };
 }
-/* The grid is sized so that it and the saved-pictures row both fit on screen at once, with no scrolling between
-   them: whatever height is left after the page chrome above it and the buttons and thumbnails below it. */
+/* On a wide screen the grid takes whatever height is left once the toolbar above it and the save row below it are
+   in view; the saved pictures sit beside it. On a small screen the width decides. */
+const tallFilm = matchMedia('(min-width: 981px)');
 function gridRoom() {
-  const wr = $('stageWrap').getBoundingClientRect(), sr = $('strip').getBoundingClientRect();
-  if (!sr.height) return Math.max(280, window.innerHeight * 0.68);
-  const above = wr.top + window.scrollY, below = sr.bottom - wr.bottom;
-  return Math.max(260, window.innerHeight - above - 12 - below - 2);
+  if (!tallFilm.matches) return Math.max(280, window.innerHeight * 0.68);
+  const wr = $('stageWrap').getBoundingClientRect(), lb = $('libbar').getBoundingClientRect();
+  return Math.max(260, window.innerHeight - (wr.top + window.scrollY) - (lb.bottom - wr.bottom) - 14 - 10);
 }
+const paperNow = () => document.documentElement.getAttribute('data-theme') === 'light' ? '#eceef2' : '';
 function redrawStage() {
-  layout = drawGrid($('grid'), override ? { ...W, cells: override, hideTw: true } : W, $('stageWrap').clientWidth - 14, gridRoom(), true);
+  const room = gridRoom(), wrap = $('stageWrap');
+  wrap.style.maxHeight = room + 14 + 'px';
+  layout = drawGrid($('grid'), override ? { ...W, cells: override, hideTw: true } : W, wrap.offsetWidth - 14, room, true, paperNow(), zoom);
+  const seen = nm.show && layout.cs >= 17;          // names only fit in cells this big
+  $('namesBtn').setAttribute('aria-pressed', seen); $('namesBtn').textContent = 'Names: ' + (seen ? 'On' : 'Off');
+  $('zoomOut').disabled = zoom <= 1; $('zoomIn').disabled = zoom >= 4 || layout.cs >= 64;
   if (document.activeElement === $('grid')) {
     const g = $('grid').getContext('2d'); g.strokeStyle = '#eda13c'; g.lineWidth = 2.5;
     g.strokeRect(layout.ox + cursor.c * layout.cs + 1, layout.oy + cursor.r * layout.cs + 1, layout.cs - 2, layout.cs - 2);
@@ -578,13 +711,15 @@ let dragFrom = -1, focusPic = -1;
 const clearDrop = () => document.querySelectorAll('.item.drop-before, .item.drop-after').forEach(el => el.classList.remove('drop-before', 'drop-after'));
 function movePic(from, to) {
   if (from === to || from < 0 || to < 0 || from >= lib.length || to >= lib.length) return;
-  const cur = loaded >= 0 ? lib[loaded] : null, [m] = lib.splice(from, 1); lib.splice(to, 0, m);
+  snapLib('Move'); const cur = loaded >= 0 ? lib[loaded] : null, [m] = lib.splice(from, 1); lib.splice(to, 0, m);
   loaded = cur ? lib.indexOf(cur) : -1; refresh();
-  updateReadout(`Moved “${m.name || 'Untitled'}” to position ${to + 1}.`);
+  say(`Moved ${m.name || 'Untitled'} to position ${to + 1}.`);
 }
+const isAfter = (e, el) => { const r = el.getBoundingClientRect(); return tallFilm.matches ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2; };
+let shownPic = -1;
 function renderStrip() {
-  const strip = $('strip'); strip.textContent = '';
-  if (!lib.length) { const d = document.createElement('p'); d.className = 'empty'; d.textContent = 'Nothing saved yet. Draw a picture, give it a name and press Save picture.'; strip.appendChild(d); }
+  const strip = $('strip'), at = [strip.scrollLeft, strip.scrollTop]; strip.textContent = '';
+  if (!lib.length) { const d = document.createElement('p'); d.className = 'empty'; d.textContent = 'No saved pictures yet. Name this one and press Save.'; strip.appendChild(d); }
   lib.forEach((p, i) => {
     const item = document.createElement('div'); item.className = 'item';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'frame';
@@ -601,30 +736,66 @@ function renderStrip() {
     item.ondragend = () => { dragFrom = -1; clearDrop(); item.classList.remove('dragging'); };
     item.ondragover = e => {
       if (dragFrom < 0) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-      const r = item.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
+      const after = isAfter(e, item);
       clearDrop(); item.classList.add(after ? 'drop-after' : 'drop-before');
-      const sr = strip.getBoundingClientRect(); if (e.clientX < sr.left + 40) strip.scrollLeft -= 14; else if (e.clientX > sr.right - 40) strip.scrollLeft += 14;
+      const sr = strip.getBoundingClientRect();
+      if (tallFilm.matches) { if (e.clientY < sr.top + 40) strip.scrollTop -= 14; else if (e.clientY > sr.bottom - 40) strip.scrollTop += 14; }
+      else if (e.clientX < sr.left + 40) strip.scrollLeft -= 14; else if (e.clientX > sr.right - 40) strip.scrollLeft += 14;
     };
     item.ondrop = e => {
       if (dragFrom < 0) return; e.preventDefault();
-      const r = item.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
+      const after = isAfter(e, item);
       let to = i + (after ? 1 : 0); if (dragFrom < to) to--;
       const from = dragFrom; dragFrom = -1; clearDrop(); movePic(from, to);
     };
     b.onkeydown = e => {
-      if (!e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-      e.preventDefault(); const to = i + (e.key === 'ArrowRight' ? 1 : -1); if (to >= 0 && to < lib.length) { focusPic = to; movePic(i, to); }
+      if (!e.altKey || !e.key.startsWith('Arrow')) return;
+      e.preventDefault(); const to = i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1); if (to >= 0 && to < lib.length) { focusPic = to; movePic(i, to); }
     };
   });
   $('prevImg').disabled = $('nextImg').disabled = lib.length < 2;
-  $('reorderHint').classList.toggle('hidden', lib.length < 2);
+  for (const id of ['reorderHint', 'mvEarlier', 'mvLater']) $(id).classList.toggle('hidden', lib.length < 2);
+  $('mvEarlier').disabled = loaded < 1; $('mvLater').disabled = loaded < 0 || loaded >= lib.length - 1;
+  $('anDelete').classList.toggle('hidden', !lib.some(isFrame));
+  $('saveImg').classList.toggle('hidden', loaded >= 0); $('copyImg').classList.toggle('hidden', loaded < 0);
+  $('savedNote').textContent = loaded >= 0 ? 'Saved' : dirty ? 'Not saved yet' : '';
+  strip.scrollLeft = at[0]; strip.scrollTop = at[1];
+  if (loaded !== shownPic) {
+    shownPic = loaded; const el = strip.children[loaded];
+    if (loaded >= 0 && el) { const a = el.getBoundingClientRect(), b = strip.getBoundingClientRect(); strip.scrollTop += a.top < b.top ? a.top - b.top : Math.max(0, a.bottom - b.bottom); strip.scrollLeft += a.left < b.left ? a.left - b.left : Math.max(0, a.right - b.right); }
+  }
   if (focusPic >= 0) { const f = strip.querySelectorAll('.frame')[focusPic]; focusPic = -1; if (f) f.focus(); }
 }
 function tallies() { let a = 0, n = 0; for (let r = 0; r < W.rows; r++) for (let c = 0; c < lenOf(W, r); c++) { a += W.cells[r * W.cols + c]; n++; } return [a, n - a]; }
 let tail = '';
+/* What just happened: say() is for screen readers only, toast() is a message (with Undo when it can be undone),
+   and fail() puts a problem next to the button that caused it. */
+const say = t => { $('live').textContent = t; };
+let toastTimer = null;
+function toast(msg, canUndo) {
+  $('toastMsg').textContent = msg; $('toastUndo').classList.toggle('hidden', !canUndo); $('toast').classList.remove('hidden');
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, canUndo ? 9000 : 6000);
+}
+const hideToast = () => { if ($('toast').contains(document.activeElement)) { toastTimer = setTimeout(hideToast, 3000); return; } $('toast').classList.add('hidden'); };
+const clearErr = () => document.querySelectorAll('.err').forEach(e => e.remove());
+function fail(msg, el) {
+  clearErr(); const e = document.createElement('p'); e.className = 'err'; e.setAttribute('role', 'alert'); e.textContent = msg;
+  const bar = el.closest('.libbar'); if (bar) { e.style.flex = '1 0 100%'; bar.append(e); } else (el.closest('.row') || el).after(e);
+}
+/* A small dialog. body is HTML; acts is [label, handler, primary?]. Esc or Cancel closes it. */
+function ask(title, body, acts) {
+  $('dlgTitle').textContent = title; $('dlgBody').innerHTML = body; $('dlgActs').textContent = '';
+  for (const [label, fn, primary] of [['Cancel', null], ...acts]) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (primary ? ' primary' : ''); b.textContent = label;
+    b.onclick = () => { $('dlg').close(); if (fn) fn(); }; $('dlgActs').append(b);
+  }
+  $('dlg').showModal();
+}
 function updateReadout(extra) {
   const [a, b] = tallies();
-  tail = `<b>${a}</b> learners in colour 1, <b>${b}</b> in colour 2`;
+  const [n1, n2] = pairNames([W.c1, W.c2]);
+  tail = W.mode === 'all' ? `<b>${a}</b> learners in ${n1}, <b>${b}</b> in ${n2}` : `<b>${a}</b> learners in colour 1, <b>${b}</b> in colour 2`;
+  document.querySelectorAll('[data-cn]').forEach(e => { e.textContent = (e.dataset.cn === '1' ? n1 : n2); });
   $('readout').innerHTML = (extra ? extra + ' &nbsp;·&nbsp; ' : '') + tail;
   const tot = totalSeats(W), over = tot > seatLimit;
   $('groupHint').textContent = `${tot} seats in total${over ? ` — ${tot - seatLimit} over the limit of ${seatLimit}` : `, ${seatLimit - tot} spare of ${seatLimit}`}.`;
@@ -638,7 +809,7 @@ function syncControls() {
   nmSync(); $('speed').value = beatSec; $('picEvery').value = picEvery; speedLabel(); $('limit').value = seatLimit; $('defCols').value = defCols; $('defRows').value = defRows; $('mode').value = W.mode; $('nameIn').value = W.name;
   syncLine();
 }
-function refresh() { if ($('nmHint')) nmSync(); if ($('anInfo')) anUpdate(); renderStrip(); redrawStage(); updateReadout(); syncLine(); save(); if (window.lucide) lucide.createIcons(); }
+function refresh() { commit(); clearErr(); previews(); if ($('nmHint')) nmSync(); if ($('anInfo')) anUpdate(); renderStrip(); redrawStage(); updateReadout(); syncLine(); save(); if (window.lucide) lucide.createIcons(); $('undoBtn').disabled = !undoStack.length; $('redoBtn').disabled = !redoStack.length; }
 
 /* ── Per-row / per-column colours ────────────────────────────────────────── */
 function syncLine() {
@@ -647,25 +818,46 @@ function syncLine() {
   if (sel && sel.kind !== kind) sel = null;
   const has = sel != null;
   $('l1').disabled = $('l2').disabled = $('lineReset').disabled = $('lineAll').disabled = !has;
-  if (!has) { $('lineHint').textContent = `Click a ${word} number on the grid to give that ${word} its own colours. Any ${word} you leave alone uses the grid colours above.`; $('l1').value = W.c1; $('l2').value = W.c2; return; }
+  if (!has) { $('lineHint').textContent = `Click a ${word} ${kind === 'row' ? 'letter' : 'number'} on the grid to give that ${word} its own colours. Any ${word} you leave alone uses the grid colours above.`; $('l1').value = W.c1; $('l2').value = W.c2; return; }
   const store = kind === 'row' ? W.rowCols : W.colCols, pair = store[sel.i] || [W.c1, W.c2];
   $('lineHint').innerHTML = `Colours for <b>${word} ${kind === 'row' ? rowLab(W, sel.i) : colLab(W, sel.i)}</b>${store[sel.i] ? '' : ' (using grid colours)'}`;
   $('l1').value = pair[0]; $('l2').value = pair[1];
 }
-function setLine() {
-  if (!sel) return; const store = W.mode === 'row' ? W.rowCols : W.colCols;
+function setLine(e) {
+  if (!sel) return; snap('Row or column colours', e.target.id); const store = W.mode === 'row' ? W.rowCols : W.colCols;
   store[sel.i] = [$('l1').value, $('l2').value]; refresh();
 }
 $('l1').oninput = setLine; $('l2').oninput = setLine;
-$('lineReset').onclick = () => { if (!sel) return; delete (W.mode === 'row' ? W.rowCols : W.colCols)[sel.i]; refresh(); };
-$('lineAll').onclick = () => { if (!sel) return; const store = W.mode === 'row' ? W.rowCols : W.colCols, n = W.mode === 'row' ? W.rows : W.cols; for (let i = 0; i < n; i++) store[i] = [$('l1').value, $('l2').value]; refresh(); };
-$('mode').onchange = e => { W.mode = e.target.value; sel = null; refresh(); };
-$('c1').oninput = e => { W.c1 = e.target.value; refresh(); };
-$('c2').oninput = e => { W.c2 = e.target.value; refresh(); };
+$('lineReset').onclick = () => { if (!sel) return; snap('Use grid colours'); delete (W.mode === 'row' ? W.rowCols : W.colCols)[sel.i]; refresh(); };
+$('lineAll').onclick = () => { if (!sel) return; snap('Copy to all'); const store = W.mode === 'row' ? W.rowCols : W.colCols, n = W.mode === 'row' ? W.rows : W.cols; for (let i = 0; i < n; i++) store[i] = [$('l1').value, $('l2').value]; refresh(); };
+$('mode').onchange = e => { snap('Colour rule'); W.mode = e.target.value; sel = null; refresh(); };
+$('c1').oninput = e => { snap('Colour', 'c1'); W.c1 = e.target.value; refresh(); };
+$('c2').oninput = e => { snap('Colour', 'c2');
+  W.c2 = e.target.value; refresh(); };
+
+for (const id of ['c1', 'c2', 'l1', 'l2']) $(id).onchange = () => { lastKey = null; };
 
 /* ── Editing: click flips a learner between the two colours ──────────────── */
-function snapshot() { undoStack.push({ c: W.cells.slice(), t: W.tw.slice() }); if (undoStack.length > 40) undoStack.shift(); }
-function mutate(fn) { if (anim.timer) stopAnim(); mk = null; snapshot(); fn(W.cells); refresh(); }
+/* Undo covers everything: each entry holds the picture being edited and the whole list of saved pictures. key joins
+   a run of changes from one slider or colour box into a single step. */
+const stateNow = (label, withSettings) => ({ label, W: clonePic(W), lib: lib.slice(), loaded, dirty, set: withSettings ? { nm: { ...nm }, seatLimit, defCols, defRows, beatSec, picEvery } : null });
+function snapLib(label, key, withSettings) {
+  if (anim.timer) stopAnim();
+  if (key && key === lastKey) return; lastKey = key || null;
+  commit(); undoStack.push(stateNow(label, withSettings)); redoStack = []; if (undoStack.length > 60) undoStack.shift();
+}
+function snap(label, key) { snapLib(label, key); dirty = true; }
+function travel(from, to, word) {
+  if (!from.length) return; if (anim.timer) stopAnim();
+  commit(); const e = from.pop(); to.push(stateNow(e.label, !!e.set)); lastKey = null;
+  W = clonePic(e.W); lib = e.lib.slice(); loaded = e.loaded; dirty = e.dirty;
+  if (e.set) ({ nm, seatLimit, defCols, defRows, beatSec, picEvery } = { ...e.set, nm: { ...e.set.nm } });
+  sel = null; mk = null; dropSrc(); clampCursor(); clearTimeout(toastTimer); $('toast').classList.add('hidden');
+  syncControls(); refresh(); say(`${word}: ${e.label}`);
+}
+const undo = () => travel(undoStack, redoStack, 'Undone'), redo = () => travel(redoStack, undoStack, 'Redone');
+function clampCursor() { cursor.r = Math.min(cursor.r, W.rows - 1); cursor.c = Math.min(cursor.c, lenOf(W, cursor.r) - 1); }
+function mutate(fn, label = 'Change') { snap(label); mk = null; fn(W.cells); refresh(); }
 function hit(ev) {
   const r = $('grid').getBoundingClientRect(), x = ev.clientX - r.left - layout.ox, y = ev.clientY - r.top - layout.oy;
   const c = Math.floor(x / layout.cs), rr = Math.floor(y / layout.cs);
@@ -676,7 +868,7 @@ function hit(ev) {
 }
 function describe(p) {
   const pr = pairAt(W, p.r, p.c), on = W.cells[p.r * W.cols + p.c];
-  return `<b>${seatNames(W)[p.r * W.cols + p.c]}</b> (row ${rowLab(W, p.r)}, seat ${seatNum(W, p.r, p.c)}): colour ${on ? 1 : 2} <span class="sw" style="background:${pr[on ? 0 : 1]}"></span>${W.tw[p.r * W.cols + p.c] ? ' · twinkles every ' + W.tw[p.r * W.cols + p.c] + ' beat' + (W.tw[p.r * W.cols + p.c] > 1 ? 's' : '') : ''}`;
+  return `<b>${seatNames(W)[p.r * W.cols + p.c]}</b> (row ${rowLab(W, p.r)}, seat ${seatNum(W, p.r, p.c)}): ${pairNames(pr)[on ? 0 : 1]} <span class="sw" style="background:${pr[on ? 0 : 1]}"></span>${W.tw[p.r * W.cols + p.c] ? ' · twinkles every ' + W.tw[p.r * W.cols + p.c] + ' beat' + (W.tw[p.r * W.cols + p.c] > 1 ? 's' : '') : ''}`;
 }
 let painting = false, paintVal = 1;
 $('grid').addEventListener('pointerdown', ev => {
@@ -684,12 +876,16 @@ $('grid').addEventListener('pointerdown', ev => {
   if (h.row != null) { selRow = h.row; if (W.mode === 'row') sel = { kind: 'row', i: h.row }; refresh(); return; }
   if (h.col != null && W.mode === 'col') { sel = { kind: 'col', i: h.col }; refresh(); return; }
   if (!h.cell) return;
-  if (anim.timer) stopAnim();
-  $('grid').setPointerCapture(ev.pointerId); mk = null; snapshot(); painting = true; cursor = h.cell;
+  if (ev.pointerType === 'touch' && !dragPaint) { tap = h.cell; return; }      // a swipe scrolls; a tap is handled on pointerup
+  $('grid').setPointerCapture(ev.pointerId); startPaint(h.cell);
+});
+let tap = null;
+function startPaint(cell) {
+  snap('Paint'); mk = null; painting = true; cursor = cell; const h = { cell };
   const i = h.cell.r * W.cols + h.cell.c;
   if (twBrush) { paintVal = W.tw[i] ? 0 : twRate; W.tw[i] = paintVal; } else { paintVal = W.cells[i] ? 0 : 1; W.cells[i] = paintVal; }
   redrawStage(); updateReadout(describe(h.cell));
-});
+}
 $('grid').addEventListener('pointermove', ev => {
   const h = hit(ev);
   if (!painting) { if (h && h.cell) $('readout').innerHTML = describe(h.cell) + ' &nbsp;·&nbsp; ' + tail; return; }
@@ -698,7 +894,24 @@ $('grid').addEventListener('pointermove', ev => {
   if (arr[i] !== paintVal) { arr[i] = paintVal; cursor = h.cell; redrawStage(); }
 });
 const endPaint = () => { if (painting) { painting = false; refresh(); } };
-$('grid').addEventListener('pointerup', endPaint); $('grid').addEventListener('pointercancel', endPaint);
+$('grid').addEventListener('pointerup', ev => {
+  if (tap) { const h = hit(ev), t = tap; tap = null; if (h && h.cell && h.cell.c === t.c && h.cell.r === t.r) startPaint(t); }
+  endPaint();
+});
+$('grid').addEventListener('pointercancel', () => { tap = null; endPaint(); });
+$('dragBtn').onclick = () => {
+  dragPaint = !dragPaint; $('grid').classList.toggle('drag', dragPaint);
+  $('dragBtn').setAttribute('aria-pressed', dragPaint); $('dragBtn').textContent = 'Swipe to paint: ' + (dragPaint ? 'On' : 'Off');
+};
+/* Zoom: 1 fits the grid to the space; above that the grid scrolls inside its frame. */
+function setZoom(z) { zoom = Math.min(4, Math.max(1, z)); redrawStage(); }
+$('zoomIn').onclick = () => setZoom(zoom * 1.4); $('zoomOut').onclick = () => setZoom(zoom / 1.4 < 1.05 ? 1 : zoom / 1.4);
+function showCursor() {
+  const w = $('stageWrap'), g = $('grid').getBoundingClientRect(), b = w.getBoundingClientRect(), x = g.left + layout.ox + cursor.c * layout.cs, y = g.top + layout.oy + cursor.r * layout.cs;
+  if (x < b.left + 8) w.scrollLeft += x - b.left - 8; else if (x + layout.cs > b.right - 8) w.scrollLeft += x + layout.cs - b.right + 8;
+  if (y < b.top + 8) w.scrollTop += y - b.top - 8; else if (y + layout.cs > b.bottom - 8) w.scrollTop += y + layout.cs - b.bottom + 8;
+}
+const sayCell = () => { const i = cursor.r * W.cols + cursor.c; say(`${seatNames(W)[i]}: ${nameAt(W, cursor.r, cursor.c)}${W.tw[i] ? ', twinkles' : ''}`); };
 $('grid').addEventListener('keydown', ev => {
   const k = ev.key;
   if (ev.shiftKey && k.startsWith('Arrow')) { ev.preventDefault(); shiftPic(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); return; }
@@ -706,19 +919,26 @@ $('grid').addEventListener('keydown', ev => {
   else if (k === 'ArrowRight') cursor.c = Math.min(lenOf(W, cursor.r) - 1, cursor.c + 1);
   else if (k === 'ArrowUp') cursor.r = Math.max(0, cursor.r - 1);
   else if (k === 'ArrowDown') cursor.r = Math.min(W.rows - 1, cursor.r + 1);
-  else if (k === ' ' || k === 'Enter') { ev.preventDefault(); mutate(f => { const i = cursor.r * W.cols + cursor.c; if (twBrush) W.tw[i] = W.tw[i] ? 0 : twRate; else f[i] = f[i] ? 0 : 1; }); updateReadout(describe(cursor)); return; }
+  else if (k === ' ' || k === 'Enter') { ev.preventDefault(); mutate(f => { const i = cursor.r * W.cols + cursor.c; if (twBrush) W.tw[i] = W.tw[i] ? 0 : twRate; else f[i] = f[i] ? 0 : 1; }, 'Paint'); updateReadout(describe(cursor)); sayCell(); return; }
   else return;
-  ev.preventDefault(); cursor.c = Math.min(cursor.c, lenOf(W, cursor.r) - 1); redrawStage(); updateReadout(describe(cursor));
+  ev.preventDefault(); cursor.c = Math.min(cursor.c, lenOf(W, cursor.r) - 1); redrawStage(); showCursor(); updateReadout(describe(cursor)); sayCell();
 });
 $('grid').addEventListener('focus', redrawStage); $('grid').addEventListener('blur', redrawStage);
 document.addEventListener('keydown', ev => {
-  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && $('present').classList.contains('hidden') && !/INPUT|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); undo(); }
+  const k = ev.key.toLowerCase(), el = document.activeElement;
+  if (!(ev.ctrlKey || ev.metaKey) || (k !== 'z' && k !== 'y') || !$('present').classList.contains('hidden') || $('dlg').open) return;
+  if (el.tagName === 'INPUT' && /^(text|number)$/.test(el.type)) return;      // leave typing to the browser's own undo
+  ev.preventDefault(); if (k === 'y' || ev.shiftKey) redo(); else undo();
 });
-function undo() { if (!undoStack.length) return; const u = undoStack.pop(); W.cells.set(u.c); W.tw.set(u.t); refresh(); }
-$('undoBtn').onclick = undo;
-$('clearBtn').onclick = () => mutate(f => f.fill(0));
-$('fillBtn').onclick = () => mutate(f => f.fill(1));
-$('invertBtn').onclick = () => {          // invert = swap the two colours everywhere, so the picture reads the other way round
+$('undoBtn').onclick = undo; $('redoBtn').onclick = redo; $('toastUndo').onclick = undo;
+const editMenu = on => { $('editMenu').hidden = !on; $('editBtn').setAttribute('aria-expanded', on); };
+$('editBtn').onclick = () => editMenu($('editMenu').hidden);
+document.addEventListener('click', e => { if (!e.target.closest('.pop') || e.target.closest('#editMenu')) editMenu(false); });
+$('editMenu').parentElement.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('editMenu').hidden) { editMenu(false); $('editBtn').focus(); } });
+$('editMenu').addEventListener('click', () => $('editBtn').focus());
+$('clearBtn').onclick = () => mutate(f => f.fill(0), 'Clear');
+$('fillBtn').onclick = () => mutate(f => f.fill(1), 'Fill');
+$('invertBtn').onclick = () => { snap('Swap colours');         // invert = swap the two colours everywhere, so the picture reads the other way round
   [W.c1, W.c2] = [W.c2, W.c1];
   for (const store of [W.rowCols, W.colCols]) for (const i in store) store[i] = [store[i][1], store[i][0]];
   syncControls(); refresh();
@@ -763,17 +983,18 @@ function reshape(nc, nr) {
   for (const i in W.rowCols) if (+i >= nr) delete W.rowCols[i];
   for (const i in W.colCols) if (+i >= nc) delete W.colCols[i];
   for (const i in W.len) { if (+i >= nr || W.len[i] >= nc) delete W.len[i]; }
-  W.cells = a; W.tw = t; W.cols = nc; W.rows = nr; undoStack = []; cursor = { c: 0, r: 0 };
+  W.cells = a; W.tw = t; W.cols = nc; W.rows = nr; cursor = { c: 0, r: 0 };
 }
 function resize() {
   const nc = Math.min(60, Math.max(2, parseInt($('cols').value) || W.cols)), nr = Math.min(40, Math.max(2, parseInt($('rows').value) || W.rows));
   $('cols').value = nc; $('rows').value = nr;
   if (nc === W.cols && nr === W.rows) return;
-  reshape(nc, nr); sel = null; dropSrc(); refresh();
+  const [before] = tallies(); snap('Change size'); reshape(nc, nr); sel = null; mk = null; dropSrc(); refresh();
+  const lost = before - tallies()[0]; if (lost > 0) toast(`The smaller grid cut off ${lost} ${lost > 1 ? 'learners' : 'learner'} from the picture.`, true);
 }
 $('seatAdd').onclick = () => {
   if (selRow == null) return; const n = lenOf(W, selRow) + 1;
-  if (n > 60) return;
+  if (n > 60) return; snap('Add a seat');
   if (n > W.cols) {                       // widen the grid; every other row keeps its current length
     const old = W.cols, keep = selRow, pins = {};
     for (let r = 0; r < W.rows; r++) pins[r] = lenOf(W, r);
@@ -781,33 +1002,35 @@ $('seatAdd').onclick = () => {
     for (let r = 0; r < W.rows; r++) W.len[r] = pins[r];
     W.len[keep] = n; selRow = keep; $('cols').value = W.cols;
   } else if (n === W.cols) delete W.len[selRow]; else W.len[selRow] = n;
-  undoStack = []; refresh();
+  refresh();
 };
-$('seatDel').onclick = () => { if (selRow == null) return; const n = lenOf(W, selRow) - 1; if (n < 1) return; W.len[selRow] = n; undoStack = []; refresh(); };
-$('seatReset').onclick = () => { if (selRow == null) return; delete W.len[selRow]; refresh(); };
+$('seatDel').onclick = () => { if (selRow == null) return; const n = lenOf(W, selRow) - 1; if (n < 1) return; snap('Remove a seat'); W.len[selRow] = n; refresh(); };
+$('seatReset').onclick = () => { if (selRow == null) return; snap('Reset row'); delete W.len[selRow]; refresh(); };
 function setDefaults() {
   defCols = Math.min(60, Math.max(2, parseInt($('defCols').value) || defCols)); defRows = Math.min(40, Math.max(2, parseInt($('defRows').value) || defRows));
   $('defCols').value = defCols; $('defRows').value = defRows; save();
 }
 $('defCols').onchange = setDefaults; $('defRows').onchange = setDefaults;
-$('defUse').onclick = () => { $('defCols').value = W.cols; $('defRows').value = W.rows; setDefaults(); updateReadout(`New blanks will now start at ${defCols} × ${defRows}.`); };
+$('defUse').onclick = () => { $('defCols').value = W.cols; $('defRows').value = W.rows; setDefaults(); toast(`New blanks will now start at ${defCols} × ${defRows}.`); };
 function nmSync() {
-  $('nmStart').value = nm.start; $('nmShow').checked = nm.show;
-  $('namesBtn').setAttribute('aria-pressed', nm.show); $('namesBtn').textContent = 'Names: ' + (nm.show ? 'On' : 'Off');
+  $('nmStart').value = nm.start;
   const first = seatNames(W).find(x => x);
-  $('nmHint').textContent = first ? `Rows ${letters(0)}–${letters(W.rows - 1)}, seats 1–${W.cols} along each row, with ${nm.start === 'br' ? 'A1 at the bottom right' : nm.start === 'bl' ? 'A1 at the bottom left' : nm.start === 'tr' ? 'A1 at the top right' : 'A1 at the top left'}. Printed on each learner card and in the run sheet.` : '';
+  $('nmHint').textContent = first ? `Learners face the audience. Rows ${letters(0)}–${letters(W.rows - 1)}, seats 1–${W.cols} along each row, with ${nm.start === 'br' ? 'A1 at the bottom right' : nm.start === 'bl' ? 'A1 at the bottom left' : nm.start === 'tr' ? 'A1 at the top right' : 'A1 at the top left'}. Printed on each learner card and in the run sheet.` : '';
 }
 $('nmStart').onchange = e => { nm.start = e.target.value; refresh(); };
-$('nmShow').onchange = e => { nm.show = e.target.checked; refresh(); };
-$('namesBtn').onclick = () => { nm.show = !nm.show; refresh(); };
+$('namesBtn').onclick = () => {
+  const on = $('namesBtn').getAttribute('aria-pressed') !== 'true'; nm.show = on;
+  if (on && layout.cs < 17) { zoom = Math.min(4, 17.4 / (layout.cs / zoom)); toast('Zoomed in so the seat names fit. Zoom out to see the whole grid.'); }
+  refresh();
+};
 $('limit').onchange = () => { seatLimit = Math.min(9999, Math.max(1, parseInt($('limit').value) || 540)); $('limit').value = seatLimit; refresh(); };
 $('cols').onchange = resize; $('rows').onchange = resize;
 
 /* ── Starter pictures: drawn black-on-white at high resolution, scaled down to
    one pixel per learner, then thresholded. Dark becomes colour 1. ────────── */
 const HI = 24;
-function hiCanvas() { const c = document.createElement('canvas'); c.width = W.cols * HI; c.height = W.rows * HI; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000'; g.strokeStyle = '#000'; return [c, g]; }
-function grayOf(canvas) {
+function hiCanvas(W) { const c = document.createElement('canvas'); c.width = W.cols * HI; c.height = W.rows * HI; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000'; g.strokeStyle = '#000'; return [c, g]; }
+function grayOf(canvas, W) {
   const w = canvas.width, h = canvas.height, d = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
   const out = new Float32Array(W.cols * W.rows), bw = w / W.cols, bh = h / W.rows;
   for (let r = 0; r < W.rows; r++) for (let c = 0; c < W.cols; c++) {
@@ -831,9 +1054,9 @@ function dilate(f, extra) {          // thicken every colour-1 stroke by `extra`
 }
 function finish(live) { if (live) { redrawStage(); updateReadout(); } else refresh(); }
 function applyGray(gray, thr, invert, live, post) {
-  if (!live) snapshot();
+  if (!live) snap('Make a picture');
   const f = W.cells; for (let i = 0; i < f.length; i++) f[i] = ((gray[i] < thr) !== invert) ? 1 : 0;
-  if (post) post(f);
+  if (post) post(f, W);
   dilate(f, weight() - 1); finish(live);
 }
 function otsu(gray) {
@@ -844,20 +1067,31 @@ function otsu(gray) {
   return t / 255;
 }
 /* The heart's notch looks better with its lowest cell filled in (R12 on a 23-wide grid). */
-function heartTweak(f) {
+function heartTweak(f, W) {
   if (W.cols % 2 === 0) return;
   const c = (W.cols - 1) / 2; let r0 = 0;
   while (r0 < W.rows && !f[r0 * W.cols + c]) r0++;
   if (r0 > 0 && r0 < W.rows && f[(r0 - 1) * W.cols + c - 1] && f[(r0 - 1) * W.cols + c + 1]) f[(r0 - 1) * W.cols + c] = 1;
 }
 const BOLT = ['.........#..', '........##..', '.......##...', '......##....', '.....###....', '....####....', '....###.....', '...####.....', '..####......', '..##########', '.##########.', '##########..', '......####..', '.....####...', '.....###....', '....###.....', '....###.....', '....##......', '...##.......', '..##........', '..#.........'];     // hand-drawn lightning bolt, 12 wide and 21 tall
-function shape(name, live) {
+/* Draws a starter shape for a grid the size of W and returns one grey value per learner. */
+function shape(name, live) { const g = shapeGray(name, W); dropSrc(); mk = { kind: 'shape', name }; applyGray(g, 0.5, false, live, name === 'heart' ? heartTweak : null); }
+let previewKey = '';
+function previews() {                 // the little pictures on the shape buttons, in the picture's own colours
+  const key = W.c1 + W.c2; if (key === previewKey) return; previewKey = key;
+  document.querySelectorAll('[data-shape]').forEach(b => {
+    const p = newPic(23, 23, W.c1, W.c2); shapeGray(b.dataset.shape, p).forEach((v, i) => { p.cells[i] = v < .5 ? 1 : 0; });
+    if (b.dataset.shape === 'heart') heartTweak(p.cells, p);
+    drawGrid(b.querySelector('canvas'), p, 46, 46, false);
+  });
+}
+function shapeGray(name, W) {
   if (name === 'bolt' && W.cols >= BOLT[0].length + 1 && W.rows >= BOLT.length) {
     const gray = new Float32Array(W.cols * W.rows).fill(1), x0 = Math.floor((W.cols - BOLT[0].length) / 2) + 1, y0 = Math.floor((W.rows - BOLT.length) / 2);
     BOLT.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') gray[(y0 + r) * W.cols + x0 + c] = 0; }));
-    dropSrc(); mk = { kind: 'shape', name }; applyGray(gray, 0.5, false, live); return;
+    return gray;
   }
-  const [c, g] = hiCanvas(), w = c.width, h = c.height, cx = w / 2, cy = h / 2, s = Math.min(w, h) * 0.46;
+  const [c, g] = hiCanvas(W), w = c.width, h = c.height, cx = w / 2, cy = h / 2, s = Math.min(w, h) * 0.46;
   const poly = pts => pts.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](cx + x * s, cy + y * s));
   const dot = (x, y, r) => { g.moveTo(cx + (x + r) * s, cy + y * s); g.arc(cx + x * s, cy + y * s, r * s, 0, 7); };
   let custom = false;
@@ -906,7 +1140,7 @@ function shape(name, live) {
     g.beginPath(); g.arc(cx - s * .35, cy - s * .25, s * .13, 0, 7); g.arc(cx + s * .35, cy - s * .25, s * .13, 0, 7); g.fill();
     g.beginPath(); g.arc(cx, cy + s * .05, s * .55, .15 * Math.PI, .85 * Math.PI); g.lineWidth = s * .15; g.lineCap = 'round'; g.stroke();
   }
-  dropSrc(); mk = { kind: 'shape', name }; applyGray(grayOf(c), 0.5, false, live, name === 'heart' ? heartTweak : null);
+  return grayOf(c, W);
 }
 document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => shape(b.dataset.shape));
 /* Text uses a hand-built 5 × 7 pixel font, drawn at the largest whole-number scale that fits, so letters stay
@@ -993,7 +1227,7 @@ const BOLD1 = {
 const FONTS = [{ f: FONT, w: 5 }, { f: FONT4, w: 4 }];
 function textPic(live) {
   const t = $('textIn').value.toUpperCase().replace(/[^A-Z0-9!?.+\- ]/g, '').trim();   // apostrophes and other marks are skipped
-  if (!t) { $('textIn').focus(); return; }
+  if (!t) { $('textIn').focus(); fail('Type some letters or numbers first.', $('textBtn')); return; }
   const ex = weight() - 1, want = +$('textLines').value;
   let best = null;
   for (const font of FONTS) {
@@ -1007,9 +1241,9 @@ function textPic(live) {
       if (sc && (!best || sc > best.sc || (sc === best.sc && ls.length < best.ls.length))) best = { ls, sc, font, gw, cw, gh, lineW, blockH };
     }
   }
-  if (!best) { updateReadout(want ? `That text won't fit on ${want} line${want > 1 ? 's' : ''} in this grid. Try Automatic, a thinner line weight, or a bigger grid.` : 'That text is too long for this grid. Try fewer letters, a thinner line weight, or a bigger grid.'); return; }
+  if (!best) { fail(want ? `That text won't fit on ${want} line${want > 1 ? 's' : ''} in this grid. Try Automatic, a thinner line weight, or a bigger grid.` : 'That text is too long for this grid. Try fewer letters, a thinner line weight, or a bigger grid.', $('textBtn')); return; }
   const { ls, sc, font, gw, cw, gh, lineW, blockH } = best;
-  mk = { kind: 'text' }; dropSrc(); if (!live) snapshot(); W.cells.fill(0);
+  if (!live) snap('Use text'); clearErr(); mk = { kind: 'text' }; dropSrc(); W.cells.fill(0);
   const y0 = Math.floor((W.rows - blockH(ls, sc)) / 2);
   ls.forEach((line, li) => {
     const x0 = Math.floor((W.cols - lineW(line, sc)) / 2), ty = y0 + li * (gh(sc) + sc);
@@ -1028,8 +1262,8 @@ function textPic(live) {
   finish(live);
 }
 function reapply(live) { if (!mk) return; if (mk.kind === 'text') textPic(live); else if (mk.kind === 'shape') shape(mk.name, live); else if (mk.kind === 'photo') rethreshold(); }
-$('weight').oninput = () => { $('weightLbl').textContent = WEIGHT_NAMES[weight()]; reapply(true); };
-$('weight').onchange = () => refresh();
+$('weight').oninput = () => { if (mk) snap('Line weight', 'weight'); $('weightLbl').textContent = WEIGHT_NAMES[weight()]; reapply(true); };
+$('weight').onchange = () => { lastKey = null; commit(); renderStrip(); save(); };
 $('textLines').onchange = () => { if (mk && mk.kind === 'text') textPic(); };
 $('textBtn').onclick = () => textPic(); $('textIn').addEventListener('keydown', e => { if (e.key === 'Enter') textPic(); });
 /* A photo is trimmed to its content (so the margins don't waste learners), then fitted to the grid either keeping its
@@ -1047,11 +1281,11 @@ function buildPhoto() {
     if (x1 >= x0 && y1 >= y0) { sx = x0; sy = y0; sw = x1 - x0 + 1; sh = y1 - y0 + 1; }
   }
   photoAspect = sw / sh;
-  const [c, g] = hiCanvas(); let dw = c.width, dh = c.height;
+  const [c, g] = hiCanvas(W); let dw = c.width, dh = c.height;
   if ($('imgFit').value === 'keep') { const ar = sw / sh, ca = c.width / c.height; if (ar > ca) dh = dw / ar; else dw = dh * ar; }
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   g.drawImage(wc, sx, sy, sw, sh, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
-  srcGray = grayOf(c);
+  srcGray = grayOf(c, W);
 }
 $('imgIn').onchange = e => {
   const file = e.target.files[0]; if (!file) return;
@@ -1062,29 +1296,53 @@ $('imgIn').onchange = e => {
     const t = otsu(srcGray); $('thr').value = Math.round(t * 100); $('thrLbl').textContent = $('thr').value + '%';
     $('invImg').checked = false; $('imgCtl').classList.remove('hidden'); mk = { kind: 'photo' }; applyGray(srcGray, t, false);
   };
-  img.onerror = () => { URL.revokeObjectURL(url); updateReadout('That file could not be read as a picture.'); };
+  img.onerror = () => { URL.revokeObjectURL(url); fail('That file could not be read as a picture.', $('imgIn')); };
   img.src = url; e.target.value = '';
 };
-const photoOpt = () => { if (!srcImg) return; buildPhoto(); const t = otsu(srcGray); $('thr').value = Math.round(t * 100); rethreshold(); save(); renderStrip(); };
+const photoOpt = () => { if (!srcImg) return; snap('Adjust photo'); buildPhoto(); const t = otsu(srcGray); $('thr').value = Math.round(t * 100); rethreshold(); refresh(); };
 $('imgTrim').onchange = photoOpt; $('imgFit').onchange = photoOpt;
 function rethreshold() { if (!srcGray) return; $('thrLbl').textContent = $('thr').value + '%'; const t = $('thr').value / 100, inv = $('invImg').checked; for (let i = 0; i < W.cells.length; i++) W.cells[i] = ((srcGray[i] < t) !== inv) ? 1 : 0; dilate(W.cells, weight() - 1); redrawStage(); updateReadout(); }
-$('thr').oninput = rethreshold; $('thr').onchange = () => { renderStrip(); save(); }; $('invImg').onchange = () => { rethreshold(); save(); };
+$('thr').oninput = () => { snap('Adjust photo', 'thr'); rethreshold(); }; $('thr').onchange = () => { lastKey = null; refresh(); }; $('invImg').onchange = () => { snap('Adjust photo'); rethreshold(); refresh(); };
 
 /* ── Saved pictures ──────────────────────────────────────────────────────── */
-function openPic(i) { if (i < 0 || i >= lib.length) return; W = clonePic(lib[i]); loaded = i; undoStack = []; sel = null; dropSrc(); cursor = { c: 0, r: 0 }; syncControls(); refresh(); }
+/* An unsaved picture that has been worked on is kept, never dropped, when another one is opened. */
+function keepCurrent() {
+  if (loaded >= 0 || !dirty || !(W.cells.some(Boolean) || W.tw.some(Boolean))) return true;
+  if (lib.length >= MAX_PICS) { fail(`A show can hold ${MAX_PICS} pictures, so this one can't be kept. Delete one to make room.`, $('nameIn')); return false; }
+  snapLib('Keep unsaved picture'); W.name = uniqueName(W.name); W.frame = false; lib.push(clonePic(W)); loaded = lib.length - 1; dirty = false;
+  toast(`Your unsaved picture was kept as “${W.name}”.`); return true;
+}
+function show(i) { W = clonePic(lib[i]); loaded = i; dirty = false; lastKey = null; sel = null; mk = null; dropSrc(); cursor = { c: 0, r: 0 }; syncControls(); refresh(); }
+function openPic(i) { if (i < 0 || i >= lib.length || i === loaded) return; if (anim.timer) stopAnim(); commit(); if (keepCurrent()) show(i); }
 function stepPic(d) { if (!lib.length) return; openPic((loaded < 0 ? (d > 0 ? 0 : lib.length - 1) : (loaded + d + lib.length) % lib.length)); }
-function delPic(i) { lib.splice(i, 1); if (loaded === i) loaded = -1; else if (loaded > i) loaded--; refresh(); }
-$('nameIn').oninput = e => { W.name = e.target.value.trim().slice(0, 40); save(); };
-$('saveImg').onclick = () => {
-  W.name = $('nameIn').value.trim().slice(0, 40);
-  if (!W.name) { $('nameIn').focus(); updateReadout('Give the picture a name first.'); return; }
-  const same = lib.findIndex(p => p.name.toLowerCase() === W.name.toLowerCase());
-  if (same >= 0) { lib[same] = clonePic(W); loaded = same; }
-  else if (lib.length >= MAX_PICS) { updateReadout(`A show can hold ${MAX_PICS} pictures. Delete one to make room.`); return; }
-  else { lib.push(clonePic(W)); loaded = lib.length - 1; }
-  refresh(); updateReadout(`Saved “${W.name}”.`);
+function blank() { W = newPic(defCols, defRows, W.c1, W.c2); selRow = null; loaded = -1; dirty = false; lastKey = null; sel = null; mk = null; dropSrc(); cursor = { c: 0, r: 0 }; syncControls(); refresh(); }
+function delPic(i) {
+  const name = lib[i].name || 'Untitled'; snapLib('Delete ' + name); lib.splice(i, 1);
+  if (loaded === i) { if (lib.length) show(Math.min(i, lib.length - 1)); else blank(); } else { if (loaded > i) loaded--; refresh(); }
+  toast(`Deleted “${name}”.`, true); const f = $('strip').querySelectorAll('.frame')[Math.min(i, lib.length - 1)]; (f || $('nameIn')).focus();
+}
+$('nameIn').oninput = e => { if (loaded < 0) { W.name = e.target.value.trim().slice(0, 40); save(); } };
+$('nameIn').onchange = e => {               // a saved picture is renamed in place
+  if (loaded < 0) return; const want = e.target.value.trim().slice(0, 40);
+  if (!want || want === W.name) { e.target.value = W.name; return; }
+  const got = uniqueName(want, loaded); snap('Rename'); W.name = got; W.frame = false; e.target.value = got; refresh();
+  toast(got === want ? `Renamed to “${got}”.` : `There is already a “${want}”, so this is now “${got}”.`, true);
 };
-$('newImg').onclick = () => { W = newPic(defCols, defRows, W.c1, W.c2); selRow = null; loaded = -1; undoStack = []; sel = null; dropSrc(); syncControls(); refresh(); $('nameIn').focus(); };
+$('nameIn').onkeydown = e => { if (e.key === 'Enter') { if (loaded < 0) $('saveImg').click(); else e.target.blur(); } };
+function addPic(name, label) {
+  if (lib.length >= MAX_PICS) { fail(`A show can hold ${MAX_PICS} pictures. Delete one to make room.`, $('saveImg')); return false; }
+  const got = uniqueName(name); snapLib(label); W.name = got; W.frame = false;
+  const at = loaded >= 0 ? loaded + 1 : lib.length; lib.splice(at, 0, clonePic(W)); loaded = at; dirty = false; $('nameIn').value = got; refresh(); return got;
+}
+$('saveImg').onclick = () => {
+  const want = $('nameIn').value.trim().slice(0, 40);
+  if (!want) { $('nameIn').focus(); fail('Give the picture a name first.', $('saveImg')); return; }
+  const got = addPic(want, 'Save'); if (!got) return; $('nameIn').focus();
+  toast(got === want ? `Saved “${got}”. Changes you make to it from now on are saved too.` : `There is already a “${want}”, so this was saved as “${got}”.`);
+};
+$('copyImg').onclick = () => { const was = W.name, got = addPic(was, 'Save as copy'); if (!got) return; toast(`You are now working on “${got}”. “${was}” stays as it was.`); $('nameIn').focus(); $('nameIn').select(); };
+$('newImg').onclick = () => { if (anim.timer) stopAnim(); commit(); if (!keepCurrent()) return; blank(); $('nameIn').focus(); };
+$('mvEarlier').onclick = () => movePic(loaded, loaded - 1); $('mvLater').onclick = () => movePic(loaded, loaded + 1);
 $('prevImg').onclick = () => stepPic(-1); $('nextImg').onclick = () => stepPic(1);
 /* A beat is the shortest time between changes. Twinkling cells flip on the beat (every 1 to 4 beats) and the picture
    changes every 1 to 4 beats, so everything stays in step. */
@@ -1100,26 +1358,58 @@ $('picEvery').onchange = () => { picEvery = +$('picEvery').value; anUpdate(); sa
 
 /* ── Present ─────────────────────────────────────────────────────────────── */
 const presentList = () => lib.length ? lib : [W];
+let countIn = false, counting = null;
 function drawPresent() {
-  const list = presentList(), p = list[presentIdx];
-  drawGrid($('presentCanvas'), { ...p, cells: viewCells(p, presentBeat) }, window.innerWidth - 48, window.innerHeight - 140, false);
-  $('pCount').textContent = `${p.name || 'Picture'} (${presentIdx + 1}/${list.length})`;
+  const list = presentList(), p = list[presentIdx], nx = list[(presentIdx + 1) % list.length];
+  drawGrid($('presentCanvas'), { ...p, cells: viewCells(p, presentBeat) }, window.innerWidth - 48, window.innerHeight - ($('present').querySelector('.bar').offsetHeight + 90), false);
+  const t = `${p.name || 'Picture'} (${presentIdx + 1}/${list.length})`; if ($('pCount').textContent !== t) $('pCount').textContent = t;
+  $('pPeek').classList.toggle('hidden', list.length < 2);
+  if (list.length > 1) {
+    drawGrid($('peekCanvas'), nx, 118, 118, false); $('peekName').textContent = 'Next: ' + (nx.name || 'Picture');
+    const left = picEvery - presentBeat % picEvery; $('peekBeat').textContent = presentAuto ? `in ${left} beat${left > 1 ? 's' : ''}` : '';
+  }
 }
 function stepPresent(d) { const n = presentList().length; presentIdx = (presentIdx + d + n) % n; drawPresent(); }
 function startPresentTick() {
   clearInterval(presentTick);
   presentTick = setInterval(() => { presentBeat++; if (presentAuto && presentBeat % picEvery === 0) stepPresent(1); else drawPresent(); }, beatSec * 1000);
 }
-$('presentBtn').onclick = () => { stopAnim(); presentIdx = Math.max(0, loaded); presentBeat = 0; presentAuto = false; $('pAuto').setAttribute('aria-pressed', 'false'); $('present').classList.remove('hidden'); drawPresent(); startPresentTick(); $('pNext').focus(); };
-$('pPrev').onclick = () => stepPresent(-1); $('pNext').onclick = () => stepPresent(1);
-$('pClose').onclick = () => { clearInterval(presentTick); presentTick = null; presentAuto = false; $('pAuto').setAttribute('aria-pressed', 'false'); $('present').classList.add('hidden'); $('presentBtn').focus(); };
-$('pAuto').onclick = () => { presentAuto = !presentAuto; $('pAuto').setAttribute('aria-pressed', presentAuto); if (presentAuto) { presentBeat = 0; startPresentTick(); } };
+function stopCount() { clearInterval(counting); counting = null; $('pBig').classList.add('hidden'); $('pBig').textContent = ''; }
+/* Runs then() at once, or after 3, 2, 1 when the count is on. Asking again during the count skips the rest of it. */
+function counted(then) {
+  if (counting || !countIn) { stopCount(); then(); return; }
+  let n = 3; const tick = () => { if (!n) { stopCount(); then(); return; } $('pBig').textContent = n--; $('pBig').classList.remove('hidden'); };
+  counting = setInterval(tick, 1000); tick();
+}
+const jump = d => { stepPresent(d); presentBeat = 0; drawPresent(); startPresentTick(); };
+function setAuto(on) { presentAuto = on; $('pAuto').setAttribute('aria-pressed', on); $('pAuto').textContent = 'Auto-play: ' + (on ? 'On' : 'Off'); }
+const goNext = () => { if (presentAuto) jump(1); else counted(() => jump(1)); }, goBack = () => { stopCount(); jump(-1); };
+const behind = on => { for (const el of [document.querySelector('nav'), document.querySelector('main')]) el.inert = on; document.documentElement.style.overflow = on ? 'hidden' : ''; };
+$('presentBtn').onclick = () => {
+  if (anim.timer) stopAnim(); commit(); if (lib.length) { if (!keepCurrent()) return; refresh(); }
+  presentIdx = Math.max(0, loaded); presentBeat = 0; setAuto(false); hideToast(); $('present').classList.remove('hidden'); behind(true); drawPresent(); startPresentTick(); $('pNext').focus();
+};
+$('pPrev').onclick = goBack; $('pNext').onclick = goNext;
+$('pClose').onclick = () => { stopCount(); clearInterval(presentTick); presentTick = null; setAuto(false); if (document.fullscreenElement) document.exitFullscreen(); $('present').classList.add('hidden'); behind(false); redrawStage(); $('presentBtn').focus(); };
+$('pAuto').onclick = () => {
+  if (presentAuto || counting) { stopCount(); setAuto(false); drawPresent(); return; }
+  counted(() => { setAuto(true); presentBeat = 0; drawPresent(); startPresentTick(); });
+};
+$('pCountIn').onclick = () => { countIn = !countIn; stopCount(); $('pCountIn').setAttribute('aria-pressed', countIn); $('pCountIn').textContent = 'Count 3-2-1: ' + (countIn ? 'On' : 'Off'); };
+if (!$('present').requestFullscreen) $('pFull').classList.add('hidden');
+$('pFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else $('present').requestFullscreen().catch(() => {}); };
+document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; $('pFull').setAttribute('aria-pressed', on); $('pFull').textContent = on ? 'Leave full screen' : 'Full screen'; if (!$('present').classList.contains('hidden')) drawPresent(); });
+/* Space always moves on, whichever button has the focus, so it works like a slide clicker; Enter presses the button. */
 document.addEventListener('keydown', ev => {
-  if ($('present').classList.contains('hidden')) return;
-  if (ev.key === 'Escape') $('pClose').click();
-  else if (ev.key === 'ArrowRight') stepPresent(1);
-  else if (ev.key === 'ArrowLeft') stepPresent(-1);
+  if ($('present').classList.contains('hidden') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const k = ev.key;
+  if (k === 'Escape') $('pClose').click();
+  else if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { ev.preventDefault(); if (!ev.repeat) goNext(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { ev.preventDefault(); goBack(); }
+  else if (k === 'f' || k === 'F') $('pFull').click();
 });
+document.addEventListener('keyup', ev => { if (ev.key === ' ' && !$('present').classList.contains('hidden')) ev.preventDefault(); });
+document.addEventListener('magiclab:theme', () => redrawStage());
 window.addEventListener('resize', () => { redrawStage(); if (!$('present').classList.contains('hidden')) drawPresent(); });
 
 /* ── Print ───────────────────────────────────────────────────────────────── */
@@ -1127,7 +1417,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const sw = c => `<span class="sw" style="background:${c}"></span>`;
 const sameShape = p => p.cols === W.cols && p.rows === W.rows && JSON.stringify(p.len) === JSON.stringify(W.len);
 const NM_START = { br: 'the bottom right (front right)', bl: 'the bottom left (front left)', tr: 'the top right (back right)', tl: 'the top left (back left)' };
-const printable = () => { const m = lib.filter(sameShape); return m.length ? m : [W]; };
 const anyTw = list => list.some(p => p.tw && p.tw.some(Boolean));
 function twLine(p) {
   const names = seatNames(p), by = {};
@@ -1135,54 +1424,115 @@ function twLine(p) {
   return Object.keys(by).map(d => `<p class="p-sub">✦ Swap colours every ${d} beat${d > 1 ? 's' : ''}: ${by[d].join(', ')}</p>`).join('');
 }
 function printHeader(title, list) {
-  return `<div class="p-title">${esc(title)}</div><div class="p-sub">${W.rows} rows, ${totalSeats(W)} learners (longest row ${W.cols}) · ${list.length} picture${list.length > 1 ? 's' : ''} · learners face the audience · rows run across and are lettered, and seats are numbered along each row, with A1 at ${NM_START[nm.start]} · “1” and “2” are the two colours shown beside each instruction${anyTw(list) ? ' · ✦n = that learner swaps between the two colours every n beat' + 's' : ''} · beat ${beatSec.toFixed(1)} s, picture changes every ${picEvery} beat${picEvery > 1 ? 's' : ''}</div>`;
+  list = list.map(x => x.p);
+  return `<div class="p-title">${esc(title)}</div><div class="p-sub">${W.rows} rows, ${totalSeats(W)} learners (longest row ${W.cols}) · ${list.length} picture${list.length > 1 ? 's' : ''} · learners face the audience · rows run across and are lettered, and seats are numbered along each row, with A1 at ${NM_START[nm.start]} · picture numbers match the order on screen${anyTw(list) ? ' · ✦n = that learner swaps between the two colours every n beat' + 's' : ''} · beat ${beatSec.toFixed(1)} s, picture changes every ${picEvery} beat${picEvery > 1 ? 's' : ''}</div>`;
 }
 function runs(p, r) {
   const cs = []; for (let c = 0; c < lenOf(p, r); c++) cs.push(c); 
   const out = [], names = seatNames(p); let i = 0;
   while (i < cs.length) {
     const v = p.cells[r * p.cols + cs[i]]; let j = i;
-    while (j + 1 < cs.length && p.cells[r * p.cols + cs[j + 1]] === v) j++;
+    while (j + 1 < cs.length && p.cells[r * p.cols + cs[j + 1]] === v && colourOf(p, r, cs[j + 1]) === colourOf(p, r, cs[i])) j++;
     const n1 = names[r * p.cols + cs[i]], n2 = names[r * p.cols + cs[j]];
-    out.push(`${n1 === n2 ? n1 : n1 + '–' + n2}: ${sw(colourOf(p, r, cs[i]))}<b>${v ? 1 : 2}</b>`);
+    out.push(`${n1 === n2 ? n1 : n1 + '–' + n2}: ${sw(colourOf(p, r, cs[i]))}<b>${nameAt(p, r, cs[i])}</b>`);
     i = j + 1;
   }
   return out.join(' &nbsp;|&nbsp; ');
 }
-function doPrint(html) { $('printRoot').innerHTML = html; window.print(); }
+async function doPrint(html) {
+  $('printRoot').innerHTML = html;
+  await Promise.all([...$('printRoot').querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  window.print();
+}
 window.addEventListener('afterprint', () => { $('printRoot').innerHTML = ''; });
-$('printSheet').onclick = () => {
-  const list = printable(); let h = printHeader('Flash run sheet', list);
-  list.forEach((p, i) => {
-    const cv = document.createElement('canvas'); drawGrid(cv, p, 560, 360, true);
-    h += `<div class="p-frame"><h3>${i + 1}. ${esc(p.name || 'Untitled')}</h3><img alt="${esc(p.name)}" src="${cv.toDataURL('image/png')}"><table>`;
+/* list is [{ p: picture, n: its number on screen }], so numbers on paper always match the saved pictures. */
+function sheetHtml(list, images = true) {
+  let h = printHeader('Flash run sheet', list);
+  for (const { p, n } of list) {
+    const cv = document.createElement('canvas'); drawGrid(cv, p, 560, 360, true, '#fff');
+    h += `<div class="p-frame"><div class="p-top"><h3>${n}. ${esc(p.name || 'Untitled')}</h3><img alt="" style="width:${cv.style.width};height:${cv.style.height}" ${images ? `src="${cv.toDataURL('image/png')}"` : ''}></div><table>`;
     for (let r = 0; r < p.rows; r++) h += `<tr><td>Row ${rowLab(p, r)}</td><td>${runs(p, r)}</td></tr>`;
     h += '</table>' + twLine(p) + '</div>';
-  });
-  doPrint(h);
-};
-$('printCards').onclick = () => {
-  const list = printable(), single = list.length === 1, names = seatNames(W);
-  let h = printHeader('Learner cards', list) + '<div class="cards">';
-  for (let r = 0; r < W.rows; r++) for (let c = 0; c < lenOf(W, r); c++) {
-    h += `<div class="card${single ? ' big' : ''}"><div class="nm">${esc(names[r * W.cols + c])}</div><div class="pos">Row ${rowLab(W, r)} · Seat ${seatNum(W, r, c)}</div>` +
-      list.map((p, i) => { const v = p.cells[r * p.cols + c]; return `<span class="chip">${single ? '' : (i + 1) + ': '}${sw(colourOf(p, r, c))}${v ? 1 : 2}${p.tw && p.tw[r * p.cols + c] ? ' ✦' + p.tw[r * p.cols + c] : ''}</span>`; }).join('') + '</div>';
   }
-  doPrint(h + '</div>');
-};
+  return h;
+}
+/* With more than 8 pictures, neighbours where the learner does the same thing share one instruction ("4–9: navy"). */
+function cardHtml(list, r, c) {
+  const single = list.length === 1, i = r * W.cols + c, out = [];
+  for (const { p, n } of list) {
+    const col = colourOf(p, r, c), tw = p.tw ? p.tw[i] : 0, last = out[out.length - 1];
+    if (list.length > 8 && last && last.to === n - 1 && last.col === col && last.tw === tw) last.to = n;
+    else out.push({ from: n, to: n, col, tw, name: nameAt(p, r, c) });
+  }
+  return `<div class="card${single ? ' big' : ''}"><div class="nm">${esc(seatNames(W)[i])}</div><div class="pos">Row ${rowLab(W, r)} · Seat ${seatNum(W, r, c)}</div>` +
+    out.map(o => `<span class="chip">${single ? '' : (o.from === o.to ? o.from : o.from + '–' + o.to) + ': '}${sw(o.col)}${o.name}${o.tw ? ' ✦' + o.tw : ''}</span>`).join('') + '</div>';
+}
+function cardsHtml(list) {
+  let h = printHeader('Learner cards', list) + '<div class="cards">';
+  for (let r = 0; r < W.rows; r++) for (let c = 0; c < lenOf(W, r); c++) h += cardHtml(list, r, c);
+  return h + '</div>';
+}
+/* Lays the pages out off screen at A4 width and counts them the way the printer will break them. */
+function countPages(html) {
+  const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-9999px;top:0;width:703px;visibility:hidden;font-family:var(--font-body)'; box.innerHTML = html; document.body.append(box);
+  const PAGE = 1031, top = box.getBoundingClientRect().top; let start = 0, pages = 1, seen = -1;
+  for (const el of box.querySelectorAll('.p-title, .p-sub, .p-top, tr, .card')) {
+    const b = el.getBoundingClientRect(), y = b.top - top; if (y === seen) continue; seen = y;
+    if (b.bottom - top - start > PAGE) { pages++; start = y; while (b.bottom - top - start > PAGE) { pages++; start += PAGE; } }
+  }
+  box.remove(); return pages;
+}
+function printDialog(kind) {
+  if (anim.timer) stopAnim(); commit();
+  const cards = kind === 'cards', build = l => cards ? cardsHtml(l) : sheetHtml(l), all = lib.map((p, i) => ({ p, n: i + 1 }));
+  const open = loaded < 0 ? { p: W, n: lib.length + 1 } : null, loose = open && (dirty || !lib.length) ? [open] : [];
+  const rows = [...all, ...loose], fits = rows.filter(x => sameShape(x.p)), off = rows.length - fits.length;
+  if (!fits.length) { fits.push(open); rows.push(open); }
+  const startOn = x => sameShape(x.p) && (x !== open || fits.length === 1);
+  const body = `<p>${cards ? 'One card for each learner, with what to do in each picture.' : 'Each picture with the instructions for every row.'}</p>
+    <div class="pick">${rows.map((x, i) => `<label class="chk${sameShape(x.p) ? '' : ' off'}"><input type="checkbox" data-i="${i}" ${startOn(x) ? 'checked' : ''} ${sameShape(x.p) ? '' : 'disabled'}> <span>${x.n}. ${esc(x.p.name || 'Untitled')}${x === open ? ' (not saved yet)' : ''}${sameShape(x.p) ? '' : ` (left out: ${x.p.cols} × ${x.p.rows} seats)`}</span></label>`).join('')}</div>
+    ${off ? `<p class="hint">${off} picture${off > 1 ? 's have' : ' has'} a different seating plan from the open picture. To print ${off > 1 ? 'those' : 'that one'}, open ${off > 1 ? 'one of them' : 'it'} first.</p>` : ''}
+    ${fits.some(x => x.p.frame) && fits.some(x => !x.p.frame) ? '<p><button class="btn" type="button" id="noFrames">Leave out animation frames</button></p>' : ''}
+    <p class="pages" id="pgLine" role="status"></p><p class="hint" id="pgHint"></p>`;
+  const chosen = () => [...$('dlgBody').querySelectorAll('[data-i]:checked')].map(b => rows[+b.dataset.i]);
+  ask(cards ? 'Print learner cards' : 'Print the run sheet', body, [['Print', () => doPrint(build(chosen())), true]]);
+  const go = $('dlgActs').lastElementChild, count = () => {
+    const l = chosen(); go.disabled = !l.length; if (!l.length) { $('pgLine').textContent = 'Choose at least one picture.'; $('pgHint').textContent = ''; return; }
+    const n = countPages(cards ? cardsHtml(l) : sheetHtml(l, false)), fr = l.filter(x => x.p.frame).length;
+    $('pgLine').textContent = `About ${n} A4 page${n > 1 ? 's' : ''}.`;
+    $('pgHint').textContent = n > 30 && fr > 10 ? `${fr} of these pictures are animation frames. Making the animation again with a bigger step gives fewer frames and fewer pages.` : '';
+  };
+  $('dlgBody').onchange = count;
+  if ($('noFrames')) $('noFrames').onclick = () => { $('dlgBody').querySelectorAll('[data-i]').forEach(b => { if (rows[+b.dataset.i].p.frame) b.checked = false; }); count(); };
+  $('pgLine').textContent = 'Counting pages…'; setTimeout(count, 30);
+}
+$('printSheet').onclick = () => printDialog('sheet'); $('printCards').onclick = () => printDialog('cards');
 $('pngBtn').onclick = () => {
-  const cv = document.createElement('canvas'); drawGrid(cv, W, 1400, 1000, true);
+  const cv = document.createElement('canvas'); drawGrid(cv, W, 1400, 1000, true, '#fff');
   const a = document.createElement('a'); a.download = (W.name || 'flash').replace(/[^\w\- ]+/g, '') + '.png'; a.href = cv.toDataURL('image/png'); a.click();
 };
-$('saveBtn').onclick = () => {
+$('saveBtn').onclick = () => { commit();
   const a = document.createElement('a'); a.download = 'mosaic-mage-pictures.json';
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 2, seatFrom, seatLimit, defCols, defRows, nm, beatSec, picEvery, loaded, W: pack(W), lib: lib.map(pack) })], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([bundle()], { type: 'application/json' }));
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('loadIn').onchange = e => {
   const file = e.target.files[0]; if (!file) return;
-  file.text().then(t => { restore(JSON.parse(t)); undoStack = []; sel = null; dropSrc(); syncControls(); refresh(); })
-    .catch(() => updateReadout('That file is not a Mosaic Mage export.'));
+  const bad = () => fail('That file is not a Mosaic Mage export.', $('saveBtn'));
+  file.text().then(t => {
+    const o = JSON.parse(t), ok = p => p && typeof p.cells === 'string' && p.cols > 1 && p.rows > 1;
+    if (!o || !ok(o.W) || !Array.isArray(o.lib) || !o.lib.every(ok)) { bad(); return; }
+    commit();
+    const done = n => { syncControls(); refresh(); toast(`Imported ${n} picture${n === 1 ? '' : 's'}.`, true); };
+    const replace = () => { snapLib('Import', null, true); restore(o); clampCursor(); selRow = sel = mk = null; dropSrc(); done(lib.length); };
+    const inW = unpack(o.W), extra = !(o.loaded >= 0) && inW.cells.some(Boolean) && o.dirty !== false ? [inW] : [], inc = [...o.lib.map(unpack), ...extra];
+    const add = () => {
+      if (lib.length + inc.length > MAX_PICS) { fail(`A show can hold ${MAX_PICS} pictures. You have ${lib.length} and this file has ${inc.length}. Delete some first, or import again and choose Replace.`, $('saveBtn')); return; }
+      snapLib('Import'); for (const p of inc) { p.name = uniqueName(p.name); lib.push(p); } done(inc.length);
+    };
+    if (!lib.length && !dirty) { replace(); return; }
+    ask('Import pictures', `<p>This file has ${inc.length} picture${inc.length === 1 ? '' : 's'}. You have ${lib.length} saved here. Add them to yours, or replace yours with the ones in the file?</p>`, [['Replace mine', replace], ['Add to mine', add, true]]);
+  }).catch(bad);
   e.target.value = '';
 };
 
@@ -1323,30 +1673,33 @@ function restartAnim() {
 $('anPlay').onclick = () => {
   if (anim.timer) { stopAnim(); return; }
   const b = buildFrames(); let frames = b.frames;
-  if (b.err) { if (W.tw.some(Boolean)) frames = [W.cells.slice()]; else { updateReadout(b.err); return; } }
+  if (b.err) { if (W.tw.some(Boolean)) frames = [W.cells.slice()]; else { fail(b.err, $('anPlay')); return; } }
   Object.assign(anim, { frames, idx: 0, beat: 0 });
   $('anPlay').querySelector('span').textContent = 'Stop'; $('anPlay').setAttribute('aria-pressed', 'true');
   animShow(); restartAnim();
 };
 $('anCreate').onclick = () => {
-  const b = buildFrames(); if (b.err) { updateReadout(b.err); return; }
+  if (anim.timer) stopAnim(); commit(); const b = buildFrames(); if (b.err) { fail(b.err, $('anCreate')); return; }
   const base = ($('anName').value.trim() || ($('anSource').value === 'text' && $('anText').value.trim()) || $('anMotion').selectedOptions[0].text.split(' (')[0]).slice(0, 32);
   const re = new RegExp('^' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' \\d+$'), cur = loaded >= 0 ? lib[loaded] : null;
-  const kept = lib.filter(p => !re.test(p.name));
-  if (kept.length + b.frames.length > MAX_PICS) { updateReadout(`That would make ${b.frames.length} frames, and a show can hold ${MAX_PICS} pictures in total. Use a bigger step, or delete some saved pictures first.`); return; }
+  const kept = lib.filter(p => !(p.frame && re.test(p.name)) || p === cur);
+  if (kept.length + b.frames.length > MAX_PICS) { fail(`That would make ${b.frames.length} frames, and a show can hold ${MAX_PICS} pictures in total. Use a bigger step, or delete some saved pictures first.`, $('anCreate')); return; }
+  snapLib('Create frames');
   lib = kept; loaded = cur && lib.includes(cur) ? lib.indexOf(cur) : -1;
-  b.frames.forEach((f, i) => { const p = clonePic(W); p.cells = f; p.name = `${base} ${i + 1}`; p.frame = true; lib.push(p); });
-  refresh(); updateReadout(`Saved ${b.frames.length} frames as “${base} 1” to “${base} ${b.frames.length}”. Present all plays them in order.`);
+  b.frames.forEach((f, i) => { const p = clonePic(W); p.cells = f; p.name = uniqueName(`${base} ${i + 1}`); p.frame = true; lib.push(p); });
+  refresh(); toast(`Saved ${b.frames.length} frame${b.frames.length > 1 ? 's' : ''}, starting with “${base} 1”. Present plays them in order.`, true);
 };
+/* Frames made before they were tracked are recognised by their names: three or more pictures called "Name 1", "Name 2"… */
+function isFrame(p) { if (p.frame) return true; const m = /^(.+) \d+$/.exec(p.name); return !!m && lib.filter(q => !q.frame && q.name.replace(/ \d+$/, '') === m[1] && q.name !== m[1]).length > 2; }
 $('anDelete').onclick = () => {
-  const isFrame = p => p.frame || /^.+ \d+$/.test(p.name), gone = lib.filter(isFrame);
-  if (!gone.length) { updateReadout('There are no animation frames to delete.'); return; }
-  const loose = gone.filter(p => !p.frame).length;
-  const list = gone.length > 2 ? `“${gone[0].name}” … “${gone[gone.length - 1].name}”` : gone.map(p => `“${p.name}”`).join(' and ');
-  if (!window.confirm(`Delete ${gone.length} animation frame${gone.length > 1 ? 's' : ''} (${list})?` + (loose ? `\n\n${loose} of them were made before frames were tracked and are picked out by their numbered names, so check the list.` : '') + '\n\nThis cannot be undone. Your other saved pictures are kept.')) return;
-  const cur = loaded >= 0 ? lib[loaded] : null;
-  lib = lib.filter(p => !isFrame(p)); loaded = cur && lib.includes(cur) ? lib.indexOf(cur) : -1;
-  refresh(); updateReadout(`Deleted ${gone.length} frame${gone.length > 1 ? 's' : ''}.`);
+  const gone = lib.filter(isFrame), at = new Set(gone.map(p => lib.indexOf(p))), loose = gone.filter(p => !p.frame).length; if (!gone.length) return;
+  const run = () => {
+    snapLib('Delete animation frames'); const cur = loaded >= 0 ? lib[loaded] : null; lib = lib.filter((p, i) => !at.has(i));
+    loaded = cur ? lib.indexOf(cur) : -1; if (cur && loaded < 0) { if (lib.length) show(0); else blank(); } else refresh();
+    toast(`Deleted ${gone.length} animation frame${gone.length > 1 ? 's' : ''}.`, true);
+  };
+  if (!loose) { run(); return; }
+  ask('Delete animation frames?', `<p>${loose} of these ${gone.length} pictures look like frames only because their names are numbered. Check that you don't need them:</p><div class="pick">${gone.map(p => `<p>${esc(p.name)}</p>`).join('')}</div>`, [[`Delete ${gone.length}`, run, true]]);
 };
 ['anSource', 'anMotion', 'anDir', 'anStep', 'anWipeMode', 'anSize', 'anPause'].forEach(id => $(id).onchange = () => { if (anim.timer) stopAnim(); anUpdate(); });
 $('anText').oninput = () => anUpdate();
@@ -1357,9 +1710,9 @@ function twSync() {
   $('twBtn').setAttribute('aria-pressed', twBrush); $('twBtn').textContent = 'Twinkle: ' + (twBrush ? 'On' : 'Off');
   $('grid').style.cursor = twBrush ? 'cell' : 'crosshair';
 }
-$('twBtn').onclick = () => { twBrush = !twBrush; twSync(); updateReadout(twBrush ? 'Twinkle brush on: click or drag cells to make them twinkle. Click a twinkling cell to turn it off.' : ''); };
+$('twBtn').onclick = () => { twBrush = !twBrush; twSync(); if (twBrush) toast('Twinkle is on: click or drag cells to make them twinkle. Click a twinkling cell to stop it.'); };
 $('twRate').onchange = () => { twRate = +$('twRate').value; };
-$('twClear').onclick = () => mutate(() => W.tw.fill(0));
+$('twClear').onclick = () => mutate(() => W.tw.fill(0), 'Clear twinkles');
 
 /* Help tooltip: shows on hover or focus, toggles on click or tap, closes with Esc */
 const helpBtn = $('helpBtn'), helpTip = $('helpTip');
@@ -1375,19 +1728,28 @@ document.addEventListener('click', e => { if (!helpTip.hidden && !e.target.close
 /* ── Control tabs ────────────────────────────────────────────────────────── */
 const tabBtns = [...document.querySelectorAll('.tabs [role=tab]')];
 function showTab(id, focus) {
+  const was = tabBtns.find(b => b.getAttribute('aria-selected') === 'true').id; if (was !== 'tab-' + id) $('side').scrollTop = 0;
   tabBtns.forEach(b => { const on = b.id === 'tab-' + id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; if (on && focus) b.focus(); });
   try { localStorage.setItem('ml-mosaic-mage-tab', id); } catch (e) {}
 }
+/* On a small upright screen the controls are a sheet at the bottom: a tab opens it, the same tab or × closes it. */
+const sheetMode = matchMedia('(max-width: 980px) and (min-height: 501px), (max-width: 600px)');
+function openSheet(on) {
+  $('side').classList.toggle('open', on); $('ml-main').classList.toggle('sheet', on); 
+  if (on) $('stageWrap').scrollIntoView({ block: 'start' });
+}
+$('sheetClose').onclick = () => { openSheet(false); tabBtns.find(b => b.tabIndex === 0).focus(); };
 tabBtns.forEach((b, i) => {
-  b.onclick = () => showTab(b.id.slice(4));
+  b.onclick = () => { const same = b.getAttribute('aria-selected') === 'true'; showTab(b.id.slice(4)); if (sheetMode.matches) openSheet(!(same && $('side').classList.contains('open'))); };
   b.onkeydown = e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); showTab(tabBtns[(i + d + tabBtns.length) % tabBtns.length].id.slice(4), true); };
 });
 try { const t = localStorage.getItem('ml-mosaic-mage-tab'); if (t && $('tab-' + t)) showTab(t); } catch (e) {}
 
 /* ── Start ───────────────────────────────────────────────────────────────── */
-if (!load()) { W = newPic(23, 23, '#1b2a5c', '#f2f5f9'); shape('heart'); }
-syncControls(); refresh();
+if (!load()) { W = newPic(23, 23, '#1b2a5c', '#f2f5f9'); shape('heart', true); W.frame = false; }
+mk = null; syncControls(); refresh();
 if (document.fonts) document.fonts.ready.then(redrawStage);
+requestAnimationFrame(redrawStage);
 })();
 </script>
 </body>
