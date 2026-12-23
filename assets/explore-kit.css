@@ -30,6 +30,8 @@
 .mlx-note{font-size:12.5px;line-height:1.6;color:rgba(226,232,240,.62);margin:0}
 .mlx-ref-title{font-size:15px;font-weight:800;color:var(--text,#e3e8ef);margin:30px 0 4px}
 .mlx-ref-sub{font-size:13px;color:rgba(226,232,240,.5);margin:0 0 16px}
+/* On phones the stage stays pinned while the controls scroll under it, so it
+   needs a solid ground: the page colour under the usual card tint. */
 /* ── Shared design standard additions (docs/science-sage-sim-audit.md) ── */
 .mlx-ends{display:flex;justify-content:space-between;font-family:var(--fm,"JetBrains Mono",monospace);font-size:12px;color:rgba(226,232,240,.56);margin-top:2px}
 .mlx-primary{background:var(--surface,rgba(255,255,255,.045));border:1px solid var(--border,rgba(255,255,255,.075));border-radius:14px;padding:14px 16px}
@@ -41,7 +43,7 @@
 .mlx-tabs{display:none;gap:6px;margin:0 0 10px}
 .mlx-stage canvas.mlx-themed{background:#0c0e11}
 @media (pointer:coarse){.mlx-seg button,.mlx-btn{min-height:44px}.mlx-field input[type=range]{height:32px}}
-@media (max-width:880px){.mlx-tabs{display:flex}.mlx-sim.mlx-sticky .mlx-stage{position:sticky;top:56px;z-index:2}}
+@media (max-width:880px){.mlx-tabs{display:flex}.mlx-sim.mlx-sticky .mlx-stage{position:sticky;top:56px;z-index:2;background:linear-gradient(var(--surface,rgba(255,255,255,.045)),var(--surface,rgba(255,255,255,.045))),var(--bg,#08090b);box-shadow:0 10px 14px -10px var(--bg,#08090b)}}
 @media (prefers-reduced-motion:reduce){.mlx-seg button,.mlx-btn{transition:none}}
 .mlx-table{width:100%;border-collapse:collapse;font-size:13px}
 .mlx-table th{text-align:left;font-weight:600;color:rgba(226,232,240,.56);padding:4px 6px 4px 0;font-size:12px}
