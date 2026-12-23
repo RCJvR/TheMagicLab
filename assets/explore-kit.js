@@ -284,6 +284,112 @@
     return el;
   }
 
+  // ── Drawing helpers for pictures: MLX.art ──────────────────────────────────────────────────
+  // Plain shading only: a darker edge, a base colour and a soft highlight. `trace(ctx)` builds a path.
+  const art = (function () {
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    function mix(a, b, t) { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+    const dark = (h, t) => mix(h, '#000000', t), pale = (h, t) => mix(h, '#ffffff', t);
+    // smooth curve through points [[x, y], …] (Catmull–Rom)
+    function spline(ctx, p, closed) {
+      const n = p.length, at = (i) => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+      for (let i = 0; i < (closed ? n : n - 1); i++) {
+        const a = at(i - 1), b = at(i), d = at(i + 1), e = at(i + 2);
+        ctx.bezierCurveTo(b[0] + (d[0] - a[0]) / 6, b[1] + (d[1] - a[1]) / 6, d[0] - (e[0] - b[0]) / 6, d[1] - (e[1] - b[1]) / 6, d[0], d[1]);
+      }
+      if (closed) ctx.closePath();
+    }
+    // the same curve as a list of points (for things that move along it)
+    function sample(p, per) {
+      const out = [], n = p.length, at = (i) => p[Math.max(0, Math.min(n - 1, i))];
+      for (let i = 0; i < n - 1; i++) for (let k = 0; k < per; k++) {
+        const t = k / per, a = at(i - 1), b = at(i), d = at(i + 1), e = at(i + 2), f = (j) => 0.5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t * t * t);
+        out.push([f(0), f(1)]);
+      }
+      out.push(p[n - 1]); return out;
+    }
+    // a round tube along a path
+    function tube(ctx, trace, w, col) {
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      [[w, dark(col, 0.45)], [w * 0.78, col], [w * 0.42, pale(col, 0.16)]].forEach(([lw, s]) => { trace(ctx); ctx.lineWidth = lw; ctx.strokeStyle = s; ctx.stroke(); });
+      ctx.translate(-w * 0.13, -w * 0.13); trace(ctx); ctx.lineWidth = Math.max(0.8, w * 0.13); ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.stroke(); ctx.restore();
+    }
+    function ball(ctx, x, y, r, col) {
+      const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+      g.addColorStop(0, pale(col, 0.5)); g.addColorStop(0.45, col); g.addColorStop(1, dark(col, 0.38));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    // gradient across a horizontal cylinder from y0 to y1 (or x0 to x1 with vertical = true)
+    function cyl(ctx, a, b, col, vertical) {
+      const g = vertical ? ctx.createLinearGradient(a, 0, b, 0) : ctx.createLinearGradient(0, a, 0, b);
+      g.addColorStop(0, dark(col, 0.3)); g.addColorStop(0.3, pale(col, 0.3)); g.addColorStop(0.6, col); g.addColorStop(1, dark(col, 0.42)); return g;
+    }
+    // a leaf with a midrib and side veins; (x, y) is where it joins the stem
+    function leaf(ctx, x, y, len, wid, ang, col) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      ctx.strokeStyle = dark(col, 0.25); ctx.lineWidth = Math.max(1, wid * 0.09); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len * 0.14, 0); ctx.stroke();
+      const x0 = len * 0.12, half = (s) => { ctx.beginPath(); ctx.moveTo(x0, 0); ctx.bezierCurveTo(len * 0.28, s * wid * 0.66, len * 0.68, s * wid * 0.58, len, 0); ctx.closePath(); };
+      half(-1); ctx.fillStyle = pale(col, 0.14); ctx.fill(); half(1); ctx.fillStyle = dark(col, 0.14); ctx.fill();
+      ctx.strokeStyle = pale(col, 0.42); ctx.lineWidth = Math.max(0.7, wid * 0.05); ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(len * 0.97, 0); ctx.stroke();
+      ctx.lineWidth = Math.max(0.5, wid * 0.025); ctx.beginPath();
+      for (let k = 0; k < 5; k++) { const u = len * (0.24 + k * 0.13), e = wid * (0.34 - Math.abs(k - 1.6) * 0.065); [-1, 1].forEach((s) => { ctx.moveTo(u, 0); ctx.quadraticCurveTo(u + len * 0.06, s * e * 0.5, u + len * 0.13, s * e); }); } ctx.stroke();
+      ctx.restore();
+    }
+    // bar magnet centred on (x, y); northRight: the N pole is on the right
+    function magnet(ctx, x, y, w, hh, northRight) {
+      const R = '#cf3f3f', B = '#3f66cf';
+      [[-1, northRight ? B : R], [1, northRight ? R : B]].forEach(([s, col]) => { ctx.fillStyle = cyl(ctx, y - hh / 2, y + hh / 2, col); ctx.fillRect(s < 0 ? x - w / 2 : x, y - hh / 2, w / 2, hh); });
+      [[-1, northRight ? 'S' : 'N'], [1, northRight ? 'N' : 'S']].forEach(([s, t]) => text(ctx, t, x + s * w * 0.3, y + 5, { size: 14, weight: 800, align: 'center', color: '#fff' }));
+    }
+    function wheel(ctx, x, y, r) {
+      ctx.fillStyle = '#1b1d22'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#6b7280'; ctx.lineWidth = 1; ctx.stroke();
+      ball(ctx, x, y, r * 0.52, '#aab2bd');
+    }
+    // small car, side view, facing right; (x, y) is the road under its middle
+    function car(ctx, x, y, w, col, left) {
+      const u = w / 100; ctx.save(); ctx.translate(x, y); ctx.scale(left ? -u : u, u);
+      ctx.beginPath(); ctx.moveTo(-48, -10); ctx.lineTo(-48, -22); ctx.quadraticCurveTo(-47, -27, -36, -28); ctx.quadraticCurveTo(-24, -44, -12, -45); ctx.lineTo(8, -45); ctx.quadraticCurveTo(20, -44, 30, -28); ctx.quadraticCurveTo(47, -26, 49, -18); ctx.lineTo(49, -10); ctx.closePath();
+      ctx.fillStyle = cyl(ctx, -45, -8, col); ctx.fill();
+      ctx.fillStyle = '#cfe6f5'; ctx.beginPath(); ctx.moveTo(-29, -28); ctx.quadraticCurveTo(-20, -40, -11, -41); ctx.lineTo(-3, -41); ctx.lineTo(-3, -28); ctx.closePath(); ctx.moveTo(1, -28); ctx.lineTo(1, -41); ctx.lineTo(8, -41); ctx.quadraticCurveTo(16, -40, 23, -28); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = dark(col, 0.45); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-1, -28); ctx.lineTo(-1, -12); ctx.stroke();
+      ctx.fillStyle = '#ffe9a8'; ctx.fillRect(44, -22, 5, 5); ctx.fillStyle = '#c0392b'; ctx.fillRect(-48, -23, 4, 6);
+      wheel(ctx, -28, -9, 9.5); wheel(ctx, 29, -9, 9.5); ctx.restore();
+    }
+    // ambulance, side view, facing right; (x, y) is the road under its middle
+    function ambulance(ctx, x, y, w) {
+      const u = w / 100; ctx.save(); ctx.translate(x, y); ctx.scale(u, u);
+      const g = ctx.createLinearGradient(0, -56, 0, -8); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#c9ced6');
+      ctx.beginPath(); ctx.moveTo(-49, -10); ctx.lineTo(-49, -50); ctx.quadraticCurveTo(-49, -54, -45, -54); ctx.lineTo(18, -54); ctx.lineTo(20, -46); ctx.quadraticCurveTo(28, -46, 32, -40); ctx.lineTo(39, -28); ctx.quadraticCurveTo(49, -26, 49, -18); ctx.lineTo(49, -10); ctx.closePath(); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#7b838f'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#d8323a'; ctx.fillRect(-49, -22, 97, 5); ctx.fillRect(-23, -48, 7, 21); ctx.fillRect(-30, -41, 21, 7);
+      ctx.fillStyle = '#5d88a6'; ctx.beginPath(); ctx.moveTo(22, -42); ctx.quadraticCurveTo(27, -42, 29, -38); ctx.lineTo(34, -28); ctx.lineTo(22, -28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#2f6fe0'; ctx.fillRect(4, -60, 11, 6); ctx.fillStyle = '#ffe9a8'; ctx.fillRect(45, -23, 4, 5);
+      wheel(ctx, -29, -9, 9.5); wheel(ctx, 30, -9, 9.5); ctx.restore();
+    }
+    // standing person, front view; (x, y) is the ground, hh the height
+    function person(ctx, x, y, hh, shirt) {
+      const u = hh / 100; ctx.save(); ctx.translate(x, y); ctx.scale(u, u); ctx.lineCap = 'round';
+      ctx.strokeStyle = '#3b4252'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-6, -46); ctx.lineTo(-7, -4); ctx.moveTo(6, -46); ctx.lineTo(7, -4); ctx.stroke();
+      ctx.strokeStyle = '#8d5a3a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-14, -72); ctx.lineTo(-18, -42); ctx.moveTo(14, -72); ctx.lineTo(18, -42); ctx.stroke();
+      roundRect(ctx, -14, -80, 28, 38, 8); ctx.fillStyle = shirt; ctx.fill(); ctx.fillStyle = '#8d5a3a'; ctx.fillRect(-4, -86, 8, 8);
+      ball(ctx, 0, -92, 9, '#9a6442'); ctx.fillStyle = '#231a17'; ctx.beginPath(); ctx.arc(0, -94, 9.4, Math.PI, 0); ctx.fill(); ctx.restore();
+    }
+    // wooden crate; (x, y) is the middle of its base
+    function crate(ctx, x, y, w, hh) {
+      const W = '#b98a55', b = Math.max(4, Math.min(w, hh) * 0.13), L0 = x - w / 2, T0 = y - hh, n = Math.max(2, Math.round((hh - 2 * b) / 12));
+      ctx.fillStyle = dark(W, 0.28); ctx.fillRect(L0, T0, w, hh);
+      for (let i = 0; i < n; i++) { const q = (hh - 2 * b) / n; ctx.fillStyle = i % 2 ? dark(W, 0.13) : dark(W, 0.05); ctx.fillRect(L0 + b, T0 + b + i * q + 0.6, w - 2 * b, q - 1.2); }
+      ctx.fillStyle = pale(W, 0.12); ctx.fillRect(L0, T0, w, b); ctx.fillStyle = dark(W, 0.08); ctx.fillRect(L0, y - b, w, b); ctx.fillStyle = W; ctx.fillRect(L0, T0 + b, b, hh - 2 * b); ctx.fillRect(L0 + w - b, T0 + b, b, hh - 2 * b);
+      ctx.strokeStyle = dark(W, 0.55); ctx.lineWidth = 1; ctx.strokeRect(L0, T0, w, hh); ctx.strokeRect(L0 + b, T0 + b, w - 2 * b, hh - 2 * b);
+      ctx.fillStyle = dark(W, 0.6); [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([i, j]) => { ctx.beginPath(); ctx.arc(L0 + b / 2 + i * (w - b), T0 + b / 2 + j * (hh - b), Math.max(0.9, b * 0.16), 0, Math.PI * 2); ctx.fill(); });
+    }
+    // light reflected off glass: a soft stripe from (x0, y0) to (x1, y1)
+    function shine(ctx, x0, y0, x1, y1, w) { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = w || 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore(); }
+    // liquid already drawn from (x0, y) to (x1, y): its surface seen slightly from above
+    function surface(ctx, x0, x1, y, col) { ctx.save(); ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, y, Math.max(1, (x1 - x0) / 2), Math.max(1.5, (x1 - x0) * 0.045), 0, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fill(); ctx.restore(); }
+    return { mix, dark, pale, spline, sample, tube, ball, cyl, leaf, magnet, wheel, car, ambulance, person, crate, shine, surface };
+  })();
+
   window.MLX = { af, L, num, big, h, accent, layout, card, slider, seg, check, button, readout, canvas, loop, text, wrap, roundRect, ready,
-    reducedMotion, colors, onTheme, ticks, axes, primary, predict };
+    reducedMotion, colors, onTheme, ticks, axes, primary, predict, art };
 })();

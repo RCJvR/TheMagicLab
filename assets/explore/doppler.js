@@ -121,17 +121,16 @@ MLX.ready(function () {
     ctx.strokeStyle = c.line; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke(); ctx.setLineDash([]);
     // source
     const sx = S.x;
-    ctx.fillStyle = '#e5484d'; MLX.roundRect(ctx, sx - 13, cy - 9, 26, 18, 4); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.fillRect(sx - 2, cy - 6, 4, 12); ctx.fillRect(sx - 6, cy - 2, 12, 4);
-    if (S.vs) { ctx.strokeStyle = c.ink; ctx.fillStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx + 16, cy - 16); ctx.lineTo(sx + 34, cy - 16); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx + 38, cy - 16); ctx.lineTo(sx + 32, cy - 20); ctx.lineTo(sx + 32, cy - 12); ctx.closePath(); ctx.fill(); }
-    text(ctx, L(T.src), sx, cy + 26, { size: 11, align: 'center', color: c.text2 });
+    MLX.art.ambulance(ctx, sx, cy + 16, 62);
+    if (S.vs) { ctx.strokeStyle = c.ink; ctx.fillStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx + 6, cy - 30); ctx.lineTo(sx + 30, cy - 30); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx + 36, cy - 30); ctx.lineTo(sx + 28, cy - 35); ctx.lineTo(sx + 28, cy - 25); ctx.closePath(); ctx.fill(); }
+    text(ctx, L(T.src), sx, cy + 34, { size: 12, align: 'center', color: c.text2 });
     // listeners
     const ear = (x, lab, f, al) => {
-      ctx.fillStyle = c.ink; ctx.beginPath(); ctx.arc(x, cy, 7, 0, Math.PI * 2); ctx.fill();
-      text(ctx, small ? lab.split(' ')[0] + ' ' + lab.split(' ')[1] : lab, x, cy - 46, { size: 11, align: al, color: c.text2 });
-      text(ctx, num(f, 0) + ' Hz', x, cy - 30, { size: 13, weight: 700, mono: true, align: al, color: c.ink });
+      MLX.art.person(ctx, x, cy + 24, 58, al === 'left' ? '#2f9e6b' : '#7c5cd6');
+      text(ctx, small ? lab.split(' ')[0] + ' ' + lab.split(' ')[1] : lab, al === 'left' ? 8 : W - 8, cy - 62, { size: 11, align: al, color: c.text2 });
+      text(ctx, num(f, 0) + ' Hz', al === 'left' ? 8 : W - 8, cy - 44, { size: 13, weight: 700, mono: true, align: al, color: c.ink });
     };
-    ear(W - 14, L(T.A), fAhead(), 'right'); ear(14, L(T.B), fBehind(), 'left');
+    ear(W - 22, L(T.A), fAhead(), 'right'); ear(22, L(T.B), fBehind(), 'left');
     text(ctx, 'v = 340 m·s⁻¹', W / 2, H - 10, { size: 11, align: 'center', color: c.text3 });
   }
   // visible spectrum colour for a wavelength in nm (approximate)

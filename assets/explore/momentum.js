@@ -155,7 +155,8 @@ MLX.ready(function () {
     const wr = Math.max(4, Math.min(7, w * 0.1)), top = ty - hh - wr;
     ctx.fillStyle = c.light ? '#fafaf8' : c.stage; MLX.roundRect(ctx, cx - w / 2, top, w, hh, 4); ctx.fill();
     ctx.fillStyle = fill; ctx.strokeStyle = col; ctx.lineWidth = 1.8; MLX.roundRect(ctx, cx - w / 2, top, w, hh, 4); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = c.light ? c.ink : c.text3; [-0.28, 0.28].forEach(o => { ctx.beginPath(); ctx.arc(cx + o * w, ty - wr, wr, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = col; ctx.fillRect(cx - w / 2 + 1, top + hh - 4, w - 2, 4); MLX.art.shine(ctx, cx - w / 2 + 5, top + 4, cx + w / 2 - 5, top + 4, 2);
+    [-0.28, 0.28].forEach(o => MLX.art.wheel(ctx, cx + o * w, ty - wr, wr));
     text(ctx, n, cx, top + hh / 2 + 5, { size: 13, weight: 700, align: 'center', color: col });
     // facing bumper: spring plunger, or Velcro pads for "stick together"
     const bx = bump === 'r' ? cx + w / 2 : cx - w / 2, sgn = bump === 'r' ? 1 : -1, by = top + hh * 0.45;

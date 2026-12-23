@@ -40,8 +40,9 @@
     ['blindspot', '#f8fafc', 'fill:.9', 'M383,176 L389,176 L389,190 L383,190Z', 'blind spot', 'blindekol', 386, 183, 480, 180, 'start'],
   ];
   const EAR = [
-    ['bone', '#64748b', 'fill:.16', 'M206,40 L470,40 L470,270 L300,270 C270,240 250,214 232,196 L206,190Z'],
-    ['pinna', '#f9a8d4', 'fill:.5', 'M60,40 C30,40 18,80 22,120 C26,160 40,190 46,220 C50,240 64,250 74,240 C82,230 76,212 80,196 C84,180 92,170 92,150 L92,140 C96,100 92,60 60,40Z', 'pinna', 'oorskulp', 40, 90, 50, 18, 'middle'],
+    ['flesh', '#d08f7c', 'fill:.42', 'M84,100 L214,98 L208,127 L90,134Z M90,168 L232,174 L232,202 L82,198Z'],
+    ['bone', '#cdb88f', 'fill:.24', 'M206,40 L470,40 L470,270 L300,270 C270,240 250,214 232,196 L206,190Z'],
+    ['pinna', '#f9a8d4', 'fill:.5', 'M88,132 C98,104 98,60 72,44 C44,28 18,52 16,94 C15,130 30,158 36,190 C40,222 52,246 69,241 C85,236 82,214 81,198 C81,186 91,178 92,168Z', 'pinna', 'oorskulp', 40, 90, 50, 18, 'middle', 'M82,70 C62,48 34,64 32,102 C32,130 45,150 49,176 M70,86 C54,88 46,110 56,130 C62,146 58,168 62,188 M88,134 C70,124 62,138 66,156 C70,176 82,178 90,168'],
     ['canal', '#fda4af', 'stroke:2', 'M88,134 C130,126 180,128 222,126 M90,168 C136,172 186,170 230,174', 'auditory canal', 'gehoorgang', 150, 150, 150, 18, 'middle'],
     ['eardrum', '#c4b5fd', 'stroke:4', 'M220,124 C226,140 230,160 232,176', 'eardrum (tympanic membrane)', 'trommelvlies (timpaniese membraan)', 228, 160, 120, 292, 'middle'],
     ['middle', '#0b1220', 'fill:1', 'M232,112 L300,108 C306,130 306,170 300,192 L234,190Z'],
@@ -69,13 +70,16 @@
     if (eye) { // light rays focused on the fovea
       el('path', { d: 'M150,118 L166,132 L226,136 L383,150 M150,182 L166,168 L226,164 L383,150', fill: 'none', stroke: 'rgba(253,224,71,.45)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, svg);
     }
-    const els = {};
+    const S = MLShade(svg), els = {};
     parts.forEach(p => {
       const [id, col, kind, d] = p, g = el('g', {}, svg);
       const [k, v] = kind.split(':');
-      if (k === 'fill') el('path', { d: d, fill: col, 'fill-opacity': v, stroke: v < 0.3 ? 'none' : col, 'stroke-width': 1 }, g);
+      if (k === 'fill' && v >= 0.5 && id !== 'middle') S.shape(d, col, g);
+      else if (k === 'fill') el('path', { d: d, fill: col, 'fill-opacity': v, stroke: v < 0.3 ? 'none' : col, 'stroke-width': 1 }, g);
+      else if (v >= 4) S.tube(d, +v + 1, col, g);
       else el('path', { d: d, fill: 'none', stroke: col, 'stroke-width': v, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
       if (p[4] && opts.onPick) { g.style.cursor = 'pointer'; g.addEventListener('click', () => opts.onPick(id)); }
+      if (p[11]) el('path', { d: p[11], fill: 'none', stroke: 'rgba(90,20,50,.6)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
       els[id] = { g: g, p: p };
     });
     const labels = el('g', {}, svg);

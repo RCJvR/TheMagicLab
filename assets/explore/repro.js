@@ -18,7 +18,7 @@
 
   // [id, colour, path, tube width or 0, label en, label af, anchor x, anchor y, side, extra detail path]
   const MALE = [
-    ['skin', null, 'M96,8 C92,60 92,110 104,150 C112,170 126,178 138,180 M330,8 C338,80 344,160 330,206 C318,232 296,240 278,238 C250,236 214,236 192,232', 0],
+    ['skin', null, 'M96,2 C92,60 92,110 104,150 C112,170 126,178 138,180 L150,214 L192,232 C214,236 250,236 278,238 C296,240 318,232 330,206 C344,160 338,80 330,2Z', 0],
     ['rectum', CTX, 'M262,20 C258,80 260,150 268,196 C272,214 276,226 278,236', 18, 'rectum', 'rektum', 270, 120, 'R'],
     ['pubic', '#64748b', 'M112,128 C122,124 132,136 132,152 C132,166 124,174 116,170 C108,166 104,152 106,140 C107,134 109,130 112,128Z', 0, 'pubic bone', 'skaambeen', 118, 150, 'L'],
     ['ureter', CTX, 'M246,14 C238,40 224,64 206,84', 3],
@@ -66,14 +66,14 @@
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:520px;background:#040710;border-radius:10px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
     const slide = window.MLFigScroll ? MLFigScroll(svg, 560) : null;   // phones: keep the labels readable
     const g = el('g', { transform: 'translate(' + (male ? 170 : 120) + ',4)' }, svg);
-    const parts = male ? MALE : FEMALE, els = {};
+    const S = MLShade(svg), parts = male ? MALE : FEMALE, els = {};
     parts.forEach(p => {
       const [id, col, d, tube] = p;
       const grp = el('g', {}, g);
-      if (id === 'skin') { el('path', { d: d, fill: 'none', stroke: LINE, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' }, grp); return; }
+      if (id === 'skin') { el('path', { d: d, fill: 'none', stroke: LINE, 'stroke-width': 1.3 }, grp).setAttribute('fill', SKIN); return; }
       if (id === 'scrotum') el('path', { d: d, fill: SKIN, stroke: LINE, 'stroke-width': 1.3 }, grp);
-      else if (tube) el('path', { d: d, fill: 'none', stroke: col, 'stroke-width': tube, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, grp);
-      else el('path', { d: d, fill: col, 'fill-opacity': col === CTX || col === '#64748b' ? 0.5 : 0.85, stroke: col, 'stroke-width': 1.1 }, grp);
+      else if (tube) S.tube(d, tube + 1, col, grp);
+      else S.shape(d, col, grp);
       if (p[9]) el('path', { d: p[9], fill: 'none', stroke: 'rgba(4,7,16,.6)', 'stroke-width': 1.1 }, grp);
       if (opts.onPick && p[4]) {
         grp.style.cursor = 'pointer';

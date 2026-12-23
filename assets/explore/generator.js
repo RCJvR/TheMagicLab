@@ -112,33 +112,32 @@ MLX.ready(function () {
   }
 
   function drawInd(x0, w, H) {
-    const cy = H * 0.42, cx = x0 + w * 0.5, pxPerM = (w - 40) / 0.5;
-    // coil seen from the side: a row of loops
-    const turns = Math.min(14, 3 + Math.round(S.Ni / 4)), cw = 60, ch = 90;
-    ctx.strokeStyle = c.text2; ctx.lineWidth = 1.6;
-    for (let i = 0; i < turns; i++) { const xx = cx - cw / 2 + i * cw / (turns - 1); ctx.beginPath(); ctx.ellipse(xx, cy, 6, ch / 2, 0, 0, Math.PI * 2); ctx.stroke(); }
-    text(ctx, L(T.coil) + ', N = ' + S.Ni, cx, cy - ch / 2 - 10, { size: 12, align: 'center', color: c.text3 });
-    // magnet (N leading, moving right)
-    const mx = cx + S.x * pxPerM, mw = 70, mh = 26;
-    ctx.fillStyle = '#c94848'; ctx.fillRect(mx, cy - mh / 2, mw / 2, mh);
-    ctx.fillStyle = '#4b6fd1'; ctx.fillRect(mx - mw / 2, cy - mh / 2, mw / 2, mh);
-    text(ctx, 'N', mx + mw / 4, cy + 5, { size: 13, weight: 700, align: 'center', color: '#fff' });
-    text(ctx, 'S', mx - mw / 4, cy + 5, { size: 13, weight: 700, align: 'center', color: '#fff' });
-    ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(mx - 20, cy - mh / 2 - 12); ctx.lineTo(mx + 20, cy - mh / 2 - 12); ctx.lineTo(mx + 14, cy - mh / 2 - 16); ctx.moveTo(mx + 20, cy - mh / 2 - 12); ctx.lineTo(mx + 14, cy - mh / 2 - 8); ctx.stroke();
-    text(ctx, 'v', mx + 26, cy - mh / 2 - 8, { size: 12, color: c.ink });
-    // centre-zero meter wired to the coil
+    const A = MLX.art, cy = H * 0.4, cx = x0 + w * 0.5, pxPerM = (w - 108) / 0.5;
+    // the coil is a real helix: its far side is drawn first, then the magnet, then the near side, so the magnet passes through it
+    const turns = Math.min(14, 3 + Math.round(S.Ni / 4)), cw = Math.min(110, w * 0.32), ch = Math.min(112, H * 0.4), x1 = cx - cw / 2, st = cw / turns, lw = Math.min(6.5, st * 0.62), CU = '#c9793a', yb = cy + ch / 2;
+    const half = (front, i) => (k) => { k.beginPath(); const a = x1 + i * st; if (front) { k.moveTo(a, yb); k.bezierCurveTo(a - 9, cy + ch * 0.2, a - 9, cy - ch * 0.2, a + st * 0.5, cy - ch / 2); } else { k.moveTo(a + st * 0.5, cy - ch / 2); k.bezierCurveTo(a + st * 0.5 + 11, cy - ch * 0.2, a + st + 11, cy + ch * 0.2, a + st, yb); } };
+    for (let i = 0; i < turns; i++) A.tube(ctx, half(false, i), lw, A.dark(CU, 0.35));
+    const mx = cx + S.x * pxPerM, mw = 92, mh = 32;
+    A.magnet(ctx, mx, cy, mw, mh, true);
+    for (let i = 0; i < turns; i++) A.tube(ctx, half(true, i), lw, CU);
+    text(ctx, L(T.coil) + ', N = ' + S.Ni, cx, cy - ch / 2 - 12, { size: 13, align: 'center', color: c.text2 });
+    const ay = cy + mh / 2 + 16;
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx - 20, ay); ctx.lineTo(mx + 20, ay); ctx.lineTo(mx + 14, ay - 5); ctx.moveTo(mx + 20, ay); ctx.lineTo(mx + 14, ay + 5); ctx.stroke();
+    text(ctx, 'v', mx + 27, ay + 4, { size: 13, color: c.ink });
+    // centre-zero meter wired to the two ends of the coil
     const e = indEmf(S.x).emf, my = H - 40;
-    ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx - cw / 2, cy + ch / 2); ctx.lineTo(cx - cw / 2, my - 4); ctx.lineTo(cx - 34, my - 4); ctx.moveTo(cx + cw / 2, cy + ch / 2); ctx.lineTo(cx + cw / 2, my - 4); ctx.lineTo(cx + 34, my - 4); ctx.stroke();
-    meter(cx, my, 30, e, S.Ni * S.Bi * A0 * S.v / (SIG * Math.sqrt(Math.E)) * 1.1, 'V');
+    [[x1, -1], [x1 + cw, 1]].forEach(([a, d]) => A.tube(ctx, (k) => { k.beginPath(); k.moveTo(a, yb); k.lineTo(a, my - 6); k.lineTo(cx + d * 34, my - 6); }, 3.4, CU));
+    ctx.fillStyle = c.stage; ctx.beginPath(); ctx.arc(cx, my, 36, Math.PI, 0); ctx.fill();
+    meter(cx, my, 32, e, S.Ni * S.Bi * A0 * S.v / (SIG * Math.sqrt(Math.E)) * 1.1, 'V');
   }
 
   function drawGen(x0, w, H) {
     const cx = x0 + w * 0.5, cy = H * 0.42, gap = Math.min(w * 0.36, 130), R = Math.min(gap * 0.78, H * 0.3), pH = Math.min(120, H * 0.5);
     // pole pieces and field lines (N → S)
-    ctx.fillStyle = '#c94848'; ctx.fillRect(cx - gap - 30, cy - pH / 2, 30, pH);
-    ctx.fillStyle = '#4b6fd1'; ctx.fillRect(cx + gap, cy - pH / 2, 30, pH);
-    text(ctx, 'N', cx - gap - 15, cy + 5, { size: 14, weight: 700, align: 'center', color: '#fff' });
-    text(ctx, 'S', cx + gap + 15, cy + 5, { size: 14, weight: 700, align: 'center', color: '#fff' });
+    const A = MLX.art;
+    [[-1, '#cf3f3f'], [1, '#3f66cf']].forEach(([d, col]) => { const xo = cx + d * (gap + 42), xi = cx + d * gap; ctx.beginPath(); ctx.moveTo(xo, cy - pH / 2); ctx.lineTo(xi, cy - pH / 2); ctx.quadraticCurveTo(cx + d * (gap + 22), cy, xi, cy + pH / 2); ctx.lineTo(xo, cy + pH / 2); ctx.closePath(); ctx.fillStyle = A.cyl(ctx, cy - pH / 2, cy + pH / 2, col); ctx.fill(); });
+    text(ctx, 'N', cx - gap - 30, cy + 5, { size: 15, weight: 800, align: 'center', color: '#fff' });
+    text(ctx, 'S', cx + gap + 30, cy + 5, { size: 15, weight: 800, align: 'center', color: '#fff' });
     ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1;
     for (let k = -2; k <= 2; k++) { const y = cy + k * 22; ctx.beginPath(); ctx.moveTo(cx - gap + 4, y); ctx.lineTo(cx + gap - 4, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx + gap - 10, y - 4); ctx.lineTo(cx + gap - 4, y); ctx.lineTo(cx + gap - 10, y + 4); ctx.stroke(); }
     text(ctx, 'B', cx + gap - 14, cy - pH / 2 + 6, { size: 12, color: c.text2 });
@@ -146,8 +145,7 @@ MLX.ready(function () {
     const th = omega() * S.t;
     const nx = Math.cos(th), ny = -Math.sin(th);           // normal direction
     const px = -ny, py = nx;                                 // coil plane direction
-    ctx.strokeStyle = c.accent; ctx.lineWidth = 5; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(cx - px * R, cy - py * R); ctx.lineTo(cx + px * R, cy + py * R); ctx.stroke(); ctx.lineCap = 'butt';
+    A.tube(ctx, (q) => { q.beginPath(); q.moveTo(cx - px * R, cy - py * R); q.lineTo(cx + px * R, cy + py * R); }, 10, '#c9793a');
     // the two sides of the coil, seen as dots (current out) and crosses (current in) when emf ≠ 0
     const e = Math.sin(th);
     [[1, e >= 0], [-1, e < 0]].forEach(([sgn, out]) => {

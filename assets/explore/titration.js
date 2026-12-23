@@ -68,6 +68,9 @@ MLX.ready(function () {
     const cx = x0 + w / 2, base = H - 18;
     // burette: graduated tube, liquid level falls as NaOH is run out (0 cm³ at the top)
     const bTop = 14, bBot = base - 110, bw = 14;
+    const rodX = cx + 62, metal = MLX.art.cyl(ctx, rodX - 3, rodX + 3, '#8d97a5', true);   // retort stand and clamp
+    ctx.fillStyle = metal; ctx.fillRect(rodX - 3, 6, 6, base - 6); ctx.fillStyle = MLX.art.cyl(ctx, base - 1, base + 5, '#8d97a5'); ctx.fillRect(cx - 56, base, 128, 5);
+    ctx.fillStyle = MLX.art.cyl(ctx, bBot - 26, bBot - 21, '#8d97a5'); ctx.fillRect(cx + bw / 2 - 1, bBot - 26, rodX - cx - bw / 2 + 5, 5); ctx.fillStyle = '#5b6470'; ctx.fillRect(cx - bw / 2 - 4, bBot - 30, bw + 8, 13);
     ctx.strokeStyle = c.glass; ctx.lineWidth = 1.4; ctx.strokeRect(cx - bw / 2, bTop, bw, bBot - bTop);
     const lvl = bTop + 6 + (S.v / 50) * (bBot - bTop - 12);
     ctx.fillStyle = c.water; ctx.fillRect(cx - bw / 2 + 1, lvl, bw - 2, bBot - lvl);
@@ -81,8 +84,10 @@ MLX.ready(function () {
     const shape = () => { ctx.beginPath(); ctx.moveTo(cx - neck / 2, fTop); ctx.lineTo(cx - neck / 2, fTop + 22); ctx.lineTo(cx - fw / 2, base); ctx.lineTo(cx + fw / 2, base); ctx.lineTo(cx + neck / 2, fTop + 22); ctx.lineTo(cx + neck / 2, fTop); };
     ctx.save(); shape(); ctx.clip();
     ctx.fillStyle = col ? `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${col[3]})` : c.water; ctx.fillRect(cx - fw / 2, base - 40, fw, 40);
+    const half = neck / 2 + (fw / 2 - neck / 2) * (fh - 22 - 40) / (fh - 22); MLX.art.surface(ctx, cx - half, cx + half, base - 40, ctx.fillStyle);
     ctx.restore();
-    shape(); ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6; ctx.stroke();
+    shape(); ctx.strokeStyle = c.glass; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx - neck / 2 - 3, fTop); ctx.lineTo(cx + neck / 2 + 3, fTop); ctx.stroke();
+    MLX.art.shine(ctx, cx - 11, fTop + 34, cx - 32, base - 10, 3); MLX.art.shine(ctx, cx - bw / 2 + 3.5, bTop + 6, cx - bw / 2 + 3.5, bBot - 34, 1.6);
     text(ctx, T.flask, cx, base + 14, { size: 12, align: 'center', color: c.text3 });
   }
   function drawCurve(x0, w, y0, H) {

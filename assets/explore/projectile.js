@@ -98,7 +98,7 @@ MLX.ready(function () {
     ctx.fillStyle = c.light ? '#c9b48a' : '#3a3222'; ctx.fillRect(38, gnd, colW - 38, 6);
     text(ctx, L(T.ground), colW - 4, gnd + 20, { size: 11, align: 'right', color: c.text3 });
     const bx = 44, bw = Math.max(18, colW * 0.22);
-    if (S.h0 > 0) { ctx.fillStyle = c.light ? 'rgba(22,24,29,0.10)' : 'rgba(255,255,255,0.08)'; ctx.fillRect(bx, Ys(S.h0), bw, gnd - Ys(S.h0)); ctx.strokeStyle = c.line; ctx.strokeRect(bx, Ys(S.h0), bw, gnd - Ys(S.h0)); }
+    if (S.h0 > 0) { ctx.fillStyle = c.light ? 'rgba(22,24,29,0.10)' : 'rgba(255,255,255,0.08)'; ctx.fillRect(bx, Ys(S.h0), bw, gnd - Ys(S.h0)); ctx.strokeStyle = c.line; ctx.strokeRect(bx, Ys(S.h0), bw, gnd - Ys(S.h0)); ctx.save(); ctx.beginPath(); ctx.rect(bx, Ys(S.h0), bw, gnd - Ys(S.h0)); ctx.clip(); for (let yy = gnd - 8, r = 0; yy > Ys(S.h0) - 8; yy -= 8, r++) for (let xx = bx - (r % 2 ? 7 : 0); xx < bx + bw; xx += 14) { ctx.fillStyle = MLX.art.mix('#a4664a', '#7d4632', ((r * 5 + Math.round(xx - bx)) % 7) / 7); ctx.fillRect(xx + 0.6, yy + 0.6, 12.8, 6.8); } ctx.restore(); }
     const ballX = bx + bw + Math.max(14, colW * 0.16), ghostX = ballX + Math.max(22, colW * 0.2);
     // strobe dots every 0.1 s
     ctx.fillStyle = c.accent;
@@ -107,7 +107,7 @@ MLX.ready(function () {
     if (yTop > S.h0 + 0.2) { ctx.strokeStyle = c.text3; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(ballX - 12, Ys(yTop)); ctx.lineTo(colW, Ys(yTop)); ctx.stroke(); ctx.setLineDash([]); text(ctx, L(T.top), colW - 2, Ys(yTop) - 5, { size: 10, align: 'right', color: c.text3 }); }
     // the ball, with velocity (blue) and acceleration (amber) arrows
     const yb = Ys(Math.max(0, yAt(vi, S.h0, t))), v = vAt(vi, t);
-    ctx.fillStyle = c.light ? '#d9822b' : '#f5a54a'; ctx.beginPath(); ctx.arc(ballX, yb - 7, 7, 0, Math.PI * 2); ctx.fill();
+    MLX.art.ball(ctx, ballX, yb - 8, 8, '#e8892f');
     if (!(S.done || S.t >= tf)) {
       arrow(ballX - 14, yb - 7, -v * 2.2, '#3b82f6'); arrow(ballX + 14, yb - 7, 9.8 * 2.2, c.warn);
     }

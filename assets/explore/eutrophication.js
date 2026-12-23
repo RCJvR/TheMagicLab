@@ -77,7 +77,7 @@ MLX.ready(function () {
     ctx.beginPath(); ctx.moveTo(W, wy - 20); ctx.lineTo(W * 0.86, wy); ctx.lineTo(W * 0.82, sceneH); ctx.lineTo(W, sceneH); ctx.closePath(); ctx.fill();
     // farmland with crop rows; fertiliser runoff arrows
     ctx.fillStyle = '#3f6212';
-    for (let k = 0; k < 6; k++) ctx.fillRect(W * 0.02 + k * W * 0.03, wy - 44 + k * 2.4, W * 0.018, 10);
+    for (let k = 0; k < 9; k++) { const x = W * 0.025 + k * W * 0.021, y = wy - 27 + k * W * 0.021 * 20 / (W * 0.24); ctx.strokeStyle = '#5f9a2e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 17); ctx.stroke(); [-1, 1].forEach((s) => [5, 11].forEach((d) => MLX.art.leaf(ctx, x, y - d, 10, 4, s > 0 ? -0.8 : Math.PI + 0.8, '#6fae38'))); }
     text(ctx, T.farm, W * 0.02, wy - 52, { size: 11, weight: 700, color: '#bef264' });
     if (runoff > 0) {
       ctx.strokeStyle = `rgba(251,191,36,${0.25 + 0.6 * runoff / 100})`; ctx.lineWidth = 2;
@@ -106,8 +106,8 @@ MLX.ready(function () {
       const deadF = k >= alive;
       const x = deadF ? W * 0.32 + k * W * 0.06 : W * 0.34 + ((now * 18 + k * 53) % (W * 0.44)), y = deadF ? wy + 4 : wy + 30 + (k * 19) % (sceneH - wy - 50);
       ctx.save(); ctx.translate(x, y); if (deadF) ctx.scale(1, -1);
-      ctx.fillStyle = deadF ? '#9ca3af' : '#fbbf24'; ctx.beginPath(); ctx.ellipse(0, 0, 9, 4, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-14, -5); ctx.lineTo(-14, 5); ctx.closePath(); ctx.fill(); ctx.restore();
+      const fc = deadF ? '#9ca3af' : '#eea52b'; ctx.fillStyle = MLX.art.dark(fc, 0.2); ctx.beginPath(); ctx.moveTo(-10, 0); ctx.quadraticCurveTo(-16, -8, -20, -7); ctx.quadraticCurveTo(-16, 0, -20, 7); ctx.quadraticCurveTo(-16, 8, -10, 0); ctx.moveTo(-4, -5); ctx.quadraticCurveTo(0, -11, 6, -5); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-12, 0); ctx.quadraticCurveTo(0, -11, 13, 0); ctx.quadraticCurveTo(0, 10, -12, 0); ctx.fillStyle = MLX.art.cyl(ctx, -7, 7, fc); ctx.fill(); ctx.strokeStyle = MLX.art.dark(fc, 0.45); ctx.lineWidth = 0.9; ctx.stroke(); ctx.beginPath(); ctx.arc(4, 0, 4, -1, 1); ctx.stroke(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(8.5, -1.4, 1.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
     // power-station outflow when the water is warm
     if (temp > 22) { ctx.fillStyle = '#475569'; ctx.fillRect(W * 0.88, wy - 40, 30, 40); ctx.fillStyle = `rgba(248,113,113,${(temp - 22) / 12})`; ctx.fillRect(W * 0.84, wy + 2, W * 0.05, 6); }

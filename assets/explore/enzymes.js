@@ -49,26 +49,33 @@ MLX.ready(function () {
   }
   // enzyme: a rounded body with a notch (active site); when denatured the notch is distorted
   function scene(x0, w, H) {
-    const cx = x0 + w * 0.42, cy = H * 0.55, R = Math.min(w * 0.22, H * 0.3);
-    const bad = S.heat || phDen();
-    ctx.fillStyle = c.accentSoft; ctx.strokeStyle = c.accent; ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx - R, cy);
-    ctx.quadraticCurveTo(cx - R, cy + R, cx, cy + R); ctx.quadraticCurveTo(cx + R, cy + R, cx + R, cy);
-    if (bad) { ctx.lineTo(cx + R * 0.5, cy - R * 0.9); ctx.lineTo(cx + R * 0.15, cy - R * 0.45); ctx.lineTo(cx - R * 0.2, cy - R * 0.95); ctx.lineTo(cx - R * 0.55, cy - R * 0.5); }
-    else { ctx.lineTo(cx + R * 0.35, cy - R * 0.85); ctx.lineTo(cx + R * 0.35, cy - R * 0.35); ctx.lineTo(cx - R * 0.35, cy - R * 0.35); ctx.lineTo(cx - R * 0.35, cy - R * 0.85); }
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    text(ctx, T.enzL, cx, cy + R * 0.45, { size: 12, align: 'center', color: c.text });
-    text(ctx, T.site, cx - R - 8, cy - R * 0.55, { size: 11, align: 'right', color: c.text2 });
-    // substrate: square block that fits the notch; it docks and splits into two products at a rate ∝ rate
-    const r = rate(S.T, S.pH), cyc = r > 0.02 ? 3.5 / (0.3 + r) : 1e9, ph = (S.t % cyc) / cyc;
-    const sw = R * 0.66, sh = R * 0.5, subCol = c.light ? '#b45309' : '#f59e0b';
+    const A = MLX.art, cx = x0 + w * 0.5, cy = H * 0.58, R = Math.min(w * 0.3, H * 0.3);
+    const bad = S.heat || phDen(), EC = c.light ? '#5aa878' : '#3f8f63', wob = 0.012 * Math.sin(S.t * 2);
+    // globular protein with a cleft (the active site); when denatured it unfolds and the cleft loses its shape
+    const pts = bad
+      ? [[-0.3, -0.72], [-0.62, -1.02], [-0.98, -0.5], [-0.78, -0.1], [-1.16, 0.3], [-0.7, 0.62], [-0.42, 1.02], [0.02, 0.76], [0.46, 1.0], [0.8, 0.52], [1.2, 0.28], [0.84, -0.16], [1.04, -0.62], [0.56, -0.84], [0.34, -0.5], [0.06, -0.78]]
+      : [[-0.36, -0.36], [-0.4, -0.66], [-0.5, -0.92], [-0.82, -0.78], [-1.04, -0.34], [-1.06, 0.18], [-0.86, 0.62], [-0.46, 0.94], [0.06, 1.0], [0.56, 0.9], [0.92, 0.54], [1.06, 0.06], [1.0, -0.42], [0.8, -0.8], [0.5, -0.92], [0.4, -0.66], [0.36, -0.36], [0.18, -0.22], [0, -0.3], [-0.18, -0.22]];
+    const body = () => A.spline(ctx, pts.map(([u, v], i) => [cx + u * R * (1 + wob * (i % 3 - 1)), cy + v * R]), true);
+    const g = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.3, R * 0.1, cx, cy, R * 1.25); g.addColorStop(0, A.pale(EC, 0.45)); g.addColorStop(0.6, EC); g.addColorStop(1, A.dark(EC, 0.35));
+    body(); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = A.dark(EC, 0.5); ctx.lineWidth = 2; ctx.stroke();
+    ctx.save(); body(); ctx.clip(); ctx.strokeStyle = A.dark(EC, 0.35); ctx.globalAlpha = 0.45; ctx.lineWidth = 2;     // folded chain
+    for (let i = 0; i < 6; i++) { A.spline(ctx, [[cx - R * 1.1, cy + (i * 0.3 - 0.5) * R], [cx - R * 0.5, cy + (i * 0.3 - 0.25) * R], [cx, cy + (i * 0.3 - 0.05) * R], [cx + R * 0.5, cy + (i * 0.3 - 0.3) * R], [cx + R * 1.1, cy + (i * 0.3 - 0.4) * R]]); ctx.stroke(); } ctx.restore();
+    text(ctx, T.enzL, cx, cy + R * 0.42, { size: 14, weight: 700, align: 'center', color: '#fff' });
+    if (!bad) { ctx.strokeStyle = c.text2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - R * 0.3, cy - R * 0.36); ctx.lineTo(cx - R * 0.95, cy - R * 1.12); ctx.stroke(); }
+    text(ctx, T.site, Math.max(x0 + 10, cx - R * 1.0), cy - R * 1.18, { size: 12, weight: 600, align: 'center', color: c.text });
+    // substrate: fits the cleft; it docks and splits into two products at a rate ∝ rate
+    const r = rate(S.T, S.pH), cyc = r > 0.02 ? 3.5 / (0.3 + r) : 1e9, ph = (S.t % cyc) / cyc, SC = '#e58f1f', sy = cy - R * 0.56;
+    const piece = (X, Y, rot, part) => {
+      ctx.save(); ctx.translate(X, Y); ctx.rotate(rot);
+      const h = (d) => { ctx.beginPath(); ctx.moveTo(0, -R * 0.3); ctx.quadraticCurveTo(d * R * 0.32, -R * 0.34, d * R * 0.36, -R * 0.06); ctx.quadraticCurveTo(d * R * 0.38, R * 0.22, d * R * 0.18, R * 0.3); ctx.quadraticCurveTo(d * R * 0.05, R * 0.28, 0, R * 0.22); ctx.closePath(); const q = ctx.createLinearGradient(0, -R * 0.3, 0, R * 0.3); q.addColorStop(0, A.pale(SC, 0.4)); q.addColorStop(1, A.dark(SC, 0.2)); ctx.fillStyle = q; ctx.fill(); ctx.strokeStyle = A.dark(SC, 0.45); ctx.lineWidth = 1.4; ctx.stroke(); };
+      if (part !== 1) h(-1); if (part !== -1) h(1); ctx.restore();
+    };
     if (r > 0.02) {
-      if (ph < 0.45) { const f = ph / 0.45; const y = cy - R * 0.6 - (1 - f) * R * 1.4; ctx.fillStyle = subCol; ctx.fillRect(cx - sw / 2, y - sh / 2, sw, sh); }
-      else if (ph < 0.6) { ctx.fillStyle = subCol; ctx.fillRect(cx - sw / 2, cy - R * 0.6 - sh / 2, sw, sh); }
-      else { const f = (ph - 0.6) / 0.4; ctx.fillStyle = subCol; ctx.fillRect(cx - sw / 2 - f * R, cy - R * 0.6 - sh / 2 - f * R, sw / 2 - 2, sh); ctx.fillRect(cx + 2 + f * R, cy - R * 0.6 - sh / 2 - f * R, sw / 2 - 2, sh); }
-    } else { ctx.fillStyle = subCol; ctx.fillRect(cx - sw / 2 + R * 0.9, cy - R * 1.6, sw, sh); }
-    text(ctx, T.sub, x0 + 12, 22, { size: 12, color: subCol });
+      if (ph < 0.45) { const f = ph / 0.45, e = 1 - f * f; piece(cx + e * R * 0.5, sy - e * R * 1.35, e * 0.7); }
+      else if (ph < 0.6) piece(cx, sy, 0);
+      else { const f = (ph - 0.6) / 0.4; piece(cx - f * R * 0.7, sy - f * R * 1.1, -f, -1); piece(cx + f * R * 0.7, sy - f * R * 1.1, f, 1); }
+    } else piece(cx + R * 0.55, cy - R * 1.45, 0.5);
+    text(ctx, T.sub, x0 + 12, 22, { size: 13, weight: 700, color: c.light ? '#9a5b06' : '#f5b23d' });
   }
   function graphs(x0, w, y0, H) {
     const half = H / 2;

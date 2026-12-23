@@ -114,15 +114,18 @@ MLX.ready(function () {
     const fx = bx0 + bw / 2, neckW = 16 * s, fh = 130 * s, fw = 104 * s, fTop = base - fh;
     ctx.beginPath();
     ctx.moveTo(fx - neckW / 2, fTop); ctx.lineTo(fx - neckW / 2, fTop + 34 * s); ctx.lineTo(fx - fw / 2, base - 4); ctx.lineTo(fx + fw / 2, base - 4); ctx.lineTo(fx + neckW / 2, fTop + 34 * s); ctx.lineTo(fx + neckW / 2, fTop);
-    ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = c.glass; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.fillStyle = '#6b4a3a'; ctx.fillRect(fx - neckW / 2 - 1, fTop - 5 * s, neckW + 2, 10 * s);   // stopper
+    MLX.art.shine(ctx, fx - neckW * 0.55, fTop + 48 * s, fx - fw * 0.36, base - 18, 3);
     // acid in the flask
     const lvl = base - 4 - 52 * s, halfAt = (y) => neckW / 2 + (fw / 2 - neckW / 2) * (y - (fTop + 34 * s)) / (base - 4 - (fTop + 34 * s));
     ctx.fillStyle = c.water; ctx.beginPath(); ctx.moveTo(fx - halfAt(lvl), lvl); ctx.lineTo(fx - fw / 2 + 1, base - 5); ctx.lineTo(fx + fw / 2 - 1, base - 5); ctx.lineTo(fx + halfAt(lvl), lvl); ctx.closePath(); ctx.fill();
     // marble: one lump, several chips, or a layer of powder (same mass)
-    ctx.fillStyle = c.text2;
-    const by = base - 9;
-    if (S.surf === 'lump') { MLX.roundRect(ctx, fx - 14, by - 16, 28, 18, 5); ctx.fill(); }
-    else if (S.surf === 'chips') { for (let i = 0; i < 7; i++) { MLX.roundRect(ctx, fx - 30 + i * 9, by - 7 - (i % 2) * 4, 7, 7, 2); ctx.fill(); } }
+    MLX.art.surface(ctx, fx - halfAt(lvl), fx + halfAt(lvl), lvl, c.water);
+    ctx.fillStyle = c.light ? '#8d8f98' : '#d3d6dd';
+    const by = base - 9, rock = (x, y, w, h) => { ctx.beginPath(); ctx.moveTo(x, y + h * 0.4); ctx.lineTo(x + w * 0.3, y); ctx.lineTo(x + w * 0.8, y + h * 0.08); ctx.lineTo(x + w, y + h * 0.55); ctx.lineTo(x + w * 0.82, y + h); ctx.lineTo(x + w * 0.1, y + h); ctx.closePath(); ctx.fillStyle = '#c9ccd4'; ctx.fill(); ctx.strokeStyle = '#6e727c'; ctx.lineWidth = 1; ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + w * 0.3, y); ctx.lineTo(x + w * 0.45, y + h * 0.5); ctx.lineTo(x + w * 0.1, y + h); ctx.moveTo(x + w * 0.45, y + h * 0.5); ctx.lineTo(x + w, y + h * 0.55); ctx.stroke(); };
+    if (S.surf === 'lump') rock(fx - 17, by - 18, 34, 21);
+    else if (S.surf === 'chips') { for (let i = 0; i < 7; i++) rock(fx - 34 + i * 9.5, by - 7 - (i % 2) * 3, 11, 10); }
     else { for (let i = 0; i < 60; i++) ctx.fillRect(fx - 34 + (i * 7.3) % 68, by - 1 - ((i * 3) % 4), 2, 2); }
     // bubbles of CO₂ in the acid (more when the rate is high)
     ctx.strokeStyle = c.text; ctx.lineWidth = 1;

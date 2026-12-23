@@ -182,21 +182,22 @@ MLX.ready(function () {
     const hh = bh * 0.72;
     ctx.fillStyle = c.water; ctx.fillRect(hx, benchY - hh, hw, hh);
     ctx.strokeStyle = c.glass; ctx.lineWidth = 1.2; ctx.strokeRect(hx, benchY - hh, hw, hh);
-    text(ctx, T.shield, hx + hw / 2, benchY - hh - 8, { size: 11, align: 'center', color: c.text3 });
+    text(ctx, T.shield, hx + hw + 2, benchY - hh - 8, { size: 11, align: 'right', color: c.text3 });
 
     // beaker of water with NaHCO₃
     ctx.fillStyle = c.water; ctx.fillRect(bx, bTop + 16, bw, bh - 16);
     ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(bx, bTop); ctx.lineTo(bx, benchY); ctx.lineTo(bx + bw, benchY); ctx.lineTo(bx + bw, bTop); ctx.stroke();
+    MLX.art.surface(ctx, bx, bx + bw, bTop + 16, c.water); MLX.art.shine(ctx, bx + 8, bTop + 26, bx + 8, benchY - 12, 3);
     text(ctx, num(S.c, 2) + '% NaHCO₃', bx + bw / 2, w < 400 ? benchY + 36 : benchY - 8, { size: 11, align: 'center', mono: true, color: c.text3 });
 
     // pondweed sprig (cut end up, under the funnel)
     const stemTop = benchY - bh * 0.56, stemBot = benchY - 22;
-    ctx.strokeStyle = c.accent; ctx.lineWidth = 2;
+    ctx.strokeStyle = '#3f8a3c'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(px, stemBot); ctx.lineTo(px, stemTop); ctx.stroke();
     ctx.lineWidth = 1.6;
     for (let y = stemBot - 6; y > stemTop + 6; y -= 9) {
-      [-1, 1].forEach(dir => { ctx.beginPath(); ctx.moveTo(px, y); ctx.quadraticCurveTo(px + dir * 6, y - 2, px + dir * 10, y - 7); ctx.stroke(); });
+      [-1, 1].forEach(dir => [0.25, 0.75].forEach(q => MLX.art.leaf(ctx, px, y, 15, 7, dir > 0 ? -q : Math.PI + q, '#4fa348')));
     }
     text(ctx, T.plant, w < 400 ? px : px + 14, w < 400 ? benchY + 18 : stemBot - 4, { size: 11, align: w < 400 ? 'center' : 'left', color: c.text3 });
 

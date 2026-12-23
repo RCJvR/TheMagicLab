@@ -200,7 +200,7 @@ MLX.ready(function () {
       text(ctx, lab, toLeft ? mx - 6 : mx + 6, (by + R + bot) / 2 + 4, { size: 12, mono: true, color: c.text2, align: toLeft ? 'right' : 'left' });
     }
     // ball
-    ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(bx, by, R, 0, Math.PI * 2); ctx.fill();
+    MLX.art.ball(ctx, bx, by, R, '#e8892f');
     ctx.strokeStyle = c.light ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.5)'; ctx.lineWidth = 1; ctx.stroke();
     // mass label on the side away from the velocity arrow
     const mlab = num(S.m, 1) + ' kg';

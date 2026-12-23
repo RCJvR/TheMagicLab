@@ -157,10 +157,12 @@ MLX.ready(function () {
     mer(cx, cy, R) {
       const s = R / 6.5, an = [];
       ctx.fillStyle = '#e8f5e2'; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
-      for (let y = cy - R; y < cy + R; y += s) for (let x = cx - R; x < cx + R; x += s) {
-        const p = [jit(x, y, s * 0.15), jit(x + s, y, s * 0.15), jit(x + s, y + s, s * 0.15), jit(x, y + s, s * 0.15)];
-        ctx.fillStyle = '#f3e8d0'; poly(p); ctx.fill(); ctx.strokeStyle = GREEN; ctx.lineWidth = 1.2; ctx.stroke();
+      // small cells packed tightly together, slightly irregular, with thin walls
+      for (let j = 0, y = cy - R; y < cy + R; y += s, j++) for (let x = cx - R - (j % 2 ? s * 0.5 : 0); x < cx + R; x += s) {
+        const q = s * 0.17, p = [jit(x, y, q), jit(x + s / 2, y, q), jit(x + s, y, q), jit(x + s, y + s, q), jit(x + s / 2, y + s, q), jit(x, y + s, q)];
+        ctx.fillStyle = '#f3e8d0'; poly(p); ctx.fill(); ctx.strokeStyle = GREEN; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.stroke();
         const mx = x + s / 2, my = y + s / 2, div = hash(Math.round(x), Math.round(y)) > 0.86;
+        ctx.fillStyle = 'rgba(190,150,90,0.35)'; for (let k = 0; k < 7; k++) { const a = k * 2.4 + x, d = s * (0.3 + 0.05 * (k % 3)); ctx.beginPath(); ctx.arc(mx + d * Math.cos(a), my + d * Math.sin(a), 1.1, 0, Math.PI * 2); ctx.fill(); }
         if (div) { ctx.strokeStyle = NUC; ctx.lineWidth = 2; for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(mx + k * s * 0.08, my - s * 0.22); ctx.lineTo(mx + k * s * 0.08, my + s * 0.22); ctx.stroke(); } if (!an[1] && Math.hypot(mx - cx, my - cy) < R * 0.6) an[1] = [mx, my]; }
         else { nucleus(mx, my, s * 0.27); if (!an[0] && Math.hypot(mx - cx, my - cy) < R * 0.3) an[0] = [mx, my]; }
       }

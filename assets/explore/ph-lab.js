@@ -128,9 +128,12 @@ MLX.ready(function () {
     if (S.view === 's') drawScale(W, H); else if (S.view === 'n') drawNeut(W, H); else drawMyst(W, H);
   }
   function beaker(x, y, w, h, fill, frac) {
-    const lh = h * frac;
-    ctx.fillStyle = fill; ctx.fillRect(x + 2, y + h - lh, w - 4, lh - 2);
-    ctx.strokeStyle = c.light ? '#475569' : '#cbd5e1'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.lineTo(x, y + 4); ctx.lineTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + 4); ctx.lineTo(x + w + 6, y); ctx.stroke();
+    const lh = h * frac, r = Math.min(9, w * 0.1), ly = y + h - lh;
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(x + 2, ly); ctx.lineTo(x + 2, y + h - r); ctx.quadraticCurveTo(x + 2, y + h - 2, x + 2 + r, y + h - 2); ctx.lineTo(x + w - 2 - r, y + h - 2); ctx.quadraticCurveTo(x + w - 2, y + h - 2, x + w - 2, y + h - r); ctx.lineTo(x + w - 2, ly); ctx.closePath(); ctx.fill();
+    MLX.art.surface(ctx, x + 2, x + w - 2, ly, fill);
+    ctx.strokeStyle = c.light ? '#475569' : '#cbd5e1'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.quadraticCurveTo(x, y, x, y + 6); ctx.lineTo(x, y + h - r); ctx.quadraticCurveTo(x, y + h, x + r, y + h); ctx.lineTo(x + w - r, y + h); ctx.quadraticCurveTo(x + w, y + h, x + w, y + h - r); ctx.lineTo(x + w, y + 6); ctx.quadraticCurveTo(x + w, y, x + w + 6, y); ctx.stroke();
+    ctx.lineWidth = 1.2; ctx.beginPath(); for (let k = 1; k < 6; k++) { const my = y + h - k * h * 0.15; ctx.moveTo(x + w - 3, my); ctx.lineTo(x + w - (k % 2 ? 11 : 17), my); } ctx.stroke();
+    MLX.art.shine(ctx, x + w * 0.13, y + 16, x + w * 0.13, y + h - 16, Math.max(2.5, w * 0.035));
   }
   function scaleBar(x0, x1, y, pH, label) {
     const bw = (x1 - x0) / 15;

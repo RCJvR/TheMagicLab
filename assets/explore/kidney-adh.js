@@ -18,12 +18,14 @@ MLX.ready(function () {
     adh: { en: 'ADH released', af: 'ADH vrygestel' }, urine: { en: 'Urine', af: 'Urine' }, conc: { en: 'Urine concentration', af: 'Urinekonsentrasie' },
     body: { en: 'Body water', af: 'Liggaamswater' }, ok: { en: 'balanced', af: 'in balans' }, dry: { en: 'dehydrated', af: 'gedehidreer' },
     low: { en: 'low', af: 'laag' }, med: { en: 'medium', af: 'medium' }, high: { en: 'high', af: 'hoog' }, max: { en: 'maximum', af: 'maksimum' },
+    cortex: { en: 'CORTEX', af: 'KORTEKS' }, medulla: { en: 'MEDULLA', af: 'MEDULLA' }, pct: { en: 'Proximal tubule', af: 'Proksimale buisie' }, dct: { en: 'Distal tubule', af: 'Distale buisie' },
     glom: { en: 'Glomerulus', af: 'Glomerulus' }, bow: { en: "Bowman's capsule", af: 'Bowman-kapsel' }, henle: { en: 'Loop of Henle', af: 'Lus van Henle' },
     duct: { en: 'Collecting duct', af: 'Versamelbuis' }, toBlood: { en: 'water back to the blood', af: 'water terug na die bloed' }, perDay: { en: '/day', af: '/dag' },
   };
   const SWEAT = { cool: 0.5, hot: 1.5, sport: 3.0 };
   let drink = 1.5, sweat = 'cool', flow = 0;
-  const ui = MLX.layout(root, { height: (w) => Math.max(270, Math.min(360, Math.round(w * 0.44))), ariaLabel: T.aria, draw });
+  const ui = MLX.layout(root, { height: (w) => Math.max(290, Math.min(420, Math.round(w * 0.54))), ariaLabel: T.aria, draw });
+  ui.cv.el.classList.add('mlx-themed'); MLX.onTheme(() => ui.cv.draw());
   const c1 = MLX.card(ui.side, T.day);
   MLX.slider(c1, { label: T.drink, min: 0.5, max: 5, step: 0.25, value: drink, fmt: (v) => num(v, 2) + ' L', onInput: (v) => { drink = v; update(); } });
   MLX.seg(c1, { label: T.sweat, options: [['cool', T.cool], ['hot', T.hot], ['sport', T.sport]], value: sweat, onChange: (v) => { sweat = v; update(); } });
@@ -61,58 +63,63 @@ MLX.ready(function () {
     return `rgb(${Math.round(253 - 40 * t)},${Math.round(240 - 120 * t)},${Math.round(170 - 150 * t)})`;
   }
   function draw(ctx, W, H) {
-    const m = model();
-    ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
-    const s = Math.min(W / 640, (H - 24) / 330);
-    const X = (x) => W * 0.04 + x * s, Y = (y) => (W < 480 ? 40 : 14) + y * s;
-    // the nephron's path (filtrate flows along it)
-    const path = [[95, 70], [150, 60], [190, 90], [160, 120], [200, 140], [240, 120], [250, 150], [250, 290], [275, 300], [300, 290], [300, 150], [330, 120], [370, 135], [390, 110], [430, 90], [430, 300]];
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(253,230,138,0.2)'; ctx.lineWidth = 16 * s;
-    ctx.beginPath(); path.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke();
-    ctx.strokeStyle = 'rgba(253,230,138,0.55)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); path.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke();
-    // glomerulus inside Bowman's capsule
-    ctx.strokeStyle = 'rgba(226,232,240,0.6)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(X(70), Y(70), 30 * s, Math.PI * 0.25, Math.PI * 1.75); ctx.stroke();
-    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
-    for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.arc(X(70 + Math.cos(k) * 9), Y(70 + Math.sin(k * 1.7) * 9), 9 * s, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.beginPath(); ctx.moveTo(X(10), Y(55)); ctx.lineTo(X(55), Y(64)); ctx.moveTo(X(10), Y(88)); ctx.lineTo(X(55), Y(78)); ctx.stroke();
-    // flowing filtrate
-    const segs = []; let tot = 0;
-    for (let i = 1; i < path.length; i++) { const d = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); segs.push(d); tot += d; }
-    for (let k = 0; k < 26; k++) {
-      let d = ((k / 26 + flow * 0.06) % 1) * tot, j = 0;
-      while (j < segs.length - 1 && d > segs[j]) { d -= segs[j]; j++; }
-      const u = d / segs[j], x = path[j][0] + (path[j + 1][0] - path[j][0]) * u, y = path[j][1] + (path[j + 1][1] - path[j][1]) * u;
-      const frac = (k / 26 + flow * 0.06) % 1;                 // later along the tubule = more concentrated
-      ctx.fillStyle = frac > 0.8 ? urineCol(m.conc) : 'rgba(186,230,253,0.85)';
-      ctx.beginPath(); ctx.arc(X(x), Y(y), 3 * s, 0, Math.PI * 2); ctx.fill();
+    const m = model(), c = MLX.colors(), A = MLX.art, wide = W >= 560;
+    ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
+    const s = Math.min(W / 640, (H - 24) / 336);
+    const oy = W < 480 ? 34 : 14, X = (x) => W * 0.03 + x * s, Y = (y) => oy + y * s, P = (a) => a.map(([x, y]) => [X(x), Y(y)]);
+    // the two zones of the kidney: cortex (outer) and medulla (inner)
+    ctx.fillStyle = c.light ? '#fbeeea' : '#1d1315'; ctx.fillRect(0, 0, W, Y(152)); ctx.fillStyle = c.light ? '#f5ddd6' : '#291719'; ctx.fillRect(0, Y(152), W, H - Y(152));
+    ctx.strokeStyle = c.lineHard; ctx.setLineDash([5, 5]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, Y(152)); ctx.lineTo(W, Y(152)); ctx.stroke(); ctx.setLineDash([]);
+    if (wide) { text(ctx, T.cortex, X(4), Y(18), { size: 12, weight: 700, color: c.text3 }); text(ctx, T.medulla, X(4), Y(172), { size: 12, weight: 700, color: c.text3 }); }
+    const RED = '#d6453f', BLUE = '#4574cf', TUB = c.light ? '#e3b04b' : '#c99a3c';
+    const line = (pts) => (k) => A.spline(k, P(pts));
+    // blood: arteriole in, arteriole out, then capillaries round the tubule and a vein alongside the collecting duct
+    A.tube(ctx, line([[96, 112], [120, 138], [160, 140], [206, 136], [238, 142], [270, 160], [271, 220], [272, 262]]), 6 * s, RED);
+    A.tube(ctx, line([[272, 262], [283, 262], [284, 220], [285, 168], [320, 140], [372, 142], [410, 170]]), 6 * s, BLUE);
+    A.tube(ctx, line([[488, 40], [490, 120], [488, 210], [490, 326]]), 15 * s, BLUE);
+    A.tube(ctx, line([[410, 170], [440, 176], [470, 158], [488, 150]]), 6 * s, BLUE);
+    // the tubule
+    const path = [[112, 80], [134, 74], [150, 52], [174, 44], [190, 62], [176, 82], [160, 98], [174, 118], [200, 112], [212, 90], [232, 80], [248, 98], [250, 150], [250, 268], [262, 292], [277, 298], [292, 292], [304, 268], [304, 150], [304, 104], [312, 72], [332, 56], [350, 70], [340, 92], [346, 116], [370, 112], [382, 90], [402, 78], [430, 86]];
+    const duct = [[430, 40], [430, 86], [430, 180], [430, 300]];
+    A.tube(ctx, line(duct), 24 * s, A.mix(TUB, '#b5642c', 0.35));
+    A.tube(ctx, line(path), 16 * s, TUB);
+    // Bowman's capsule: a cup round the glomerulus
+    const gx = X(80), gy = Y(80);
+    ctx.fillStyle = A.dark(TUB, 0.3); ctx.beginPath(); ctx.arc(gx, gy, 38 * s, 0, 7); ctx.fill();
+    ctx.fillStyle = TUB; ctx.beginPath(); ctx.arc(gx, gy, 35.5 * s, 0, 7); ctx.fill();
+    ctx.fillStyle = c.light ? '#fff6df' : '#3a2f1c'; ctx.beginPath(); ctx.arc(gx, gy, 31 * s, 0, 7); ctx.fill();
+    A.tube(ctx, line([[4, 58], [28, 62], [62, 72]]), 11 * s, RED);
+    A.tube(ctx, line([[62, 90], [44, 106], [66, 124], [96, 112]]), 7 * s, RED);
+    A.tube(ctx, (k) => { k.beginPath(); for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2, r = (13 + 9.5 * Math.cos(5 * a)) * s; k[i ? 'lineTo' : 'moveTo'](gx + r * Math.cos(2 * a), gy + r * Math.sin(2 * a)); } }, 6.5 * s, RED);
+    // filtrate moving along the tubule and down the collecting duct
+    const pts = A.sample(path.concat([[430, 180], [430, 300]]), 10), seg = [0]; for (let i = 1; i < pts.length; i++) seg.push(seg[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const tot = seg[seg.length - 1];
+    for (let k = 0; k < 34; k++) {
+      const u = (k / 34 + flow * 0.05) % 1, d = u * tot; let j = 1; while (j < seg.length - 1 && seg[j] < d) j++;
+      const f = (d - seg[j - 1]) / (seg[j] - seg[j - 1] || 1), x = pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f, y = pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f;
+      ctx.fillStyle = u > 0.8 ? urineCol(m.conc) : '#e8f6ff'; ctx.strokeStyle = 'rgba(60,40,10,0.55)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(X(x), Y(y), 3 * s, 0, 7); ctx.fill(); ctx.stroke();
     }
-    // water reabsorbed along the tubule (blue arrows); at the collecting duct, ADH sets how many
-    const arrow = (x, y, dx) => { ctx.beginPath(); ctx.moveTo(X(x), Y(y)); ctx.lineTo(X(x + dx), Y(y)); ctx.lineTo(X(x + dx - 5 * Math.sign(dx)), Y(y - 4)); ctx.moveTo(X(x + dx), Y(y)); ctx.lineTo(X(x + dx - 5 * Math.sign(dx)), Y(y + 4)); ctx.stroke(); };
-    ctx.strokeStyle = 'rgba(96,165,250,0.85)'; ctx.lineWidth = 1.8;
-    [[200, 150, -1], [240, 200, -1], [240, 250, -1]].forEach(([x, y, d]) => arrow(x, y, d * 26));
+    // water going back into the blood
+    const WA = c.light ? '#1669c9' : '#7cc0ff';
+    const arrow = (x, y, dx, dy) => { const l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, x1 = X(x + dx), y1 = Y(y + dy); ctx.strokeStyle = ctx.fillStyle = WA; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(X(x), Y(y)); ctx.lineTo(x1 - ux * 5, y1 - uy * 5); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * 7 - uy * 4, y1 - uy * 7 + ux * 4); ctx.lineTo(x1 - ux * 7 + uy * 4, y1 - uy * 7 - ux * 4); ctx.closePath(); ctx.fill(); };
+    arrow(172, 128, 0, 24); arrow(200, 122, 0, 28); arrow(240, 190, -26, 0); arrow(240, 235, -26, 0);
     const nDuct = 1 + Math.round(m.adh * 6);
-    for (let k = 0; k < nDuct; k++) { const y = 120 + k * 26 + ((flow * 30) % 10); arrow(442, y, 28); }
-    ctx.font = '500 11px "Cabinet Grotesk", sans-serif';
-    const tbW = ctx.measureText(L(T.toBlood)).width;
-    if (X(480) + tbW < W - 4) text(ctx, T.toBlood, X(480), Y(110), { size: 11, color: '#93c5fd' });
-    else MLX.wrap(ctx, L(T.toBlood), W - 6 - X(480)).forEach((ln, i) => text(ctx, ln, X(480), Y(140) + i * 14, { size: 11, color: '#93c5fd' }));   // narrow screens: wrap it beside the arrows
-    // ADH from the pituitary
-    const adhA = 0.2 + 0.8 * m.adh;
-    ctx.fillStyle = `rgba(167,139,250,${adhA})`; ctx.beginPath(); ctx.arc(X(520), Y(40), 16 * s, 0, Math.PI * 2); ctx.fill();
-    text(ctx, 'ADH', X(520), Y(40) + 4, { size: 11, weight: 800, align: 'center', color: '#fff' });
-    ctx.strokeStyle = `rgba(167,139,250,${adhA})`; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(X(505), Y(52)); ctx.lineTo(X(445), Y(110)); ctx.stroke(); ctx.setLineDash([]);
-    // urine collecting below the duct
-    const cupX = X(400), cupY = Y(318), cupW = 64 * s, cupH = 0;
-    const fill = Math.min(1, m.urine / 4);
-    ctx.fillStyle = urineCol(m.conc); ctx.fillRect(cupX, Y(330) - 26 * s * fill, cupW, 26 * s * fill);
-    ctx.strokeStyle = 'rgba(226,232,240,0.6)'; ctx.lineWidth = 1.5; ctx.strokeRect(cupX, Y(304), cupW, 26 * s + cupH);
+    for (let k = 0; k < nDuct; k++) arrow(446, 122 + k * 26, 34, 0);
+    MLX.wrap(ctx, (ctx.font = '600 12px "Cabinet Grotesk", sans-serif', L(T.toBlood)), W - 6 - X(504)).forEach((ln, i) => text(ctx, ln, X(504), Y(150) + i * 15, { size: 12, weight: 600, color: WA }));
+    // ADH from the pituitary acts on the collecting duct
+    const a0 = 0.25 + 0.75 * m.adh, V = '#7c5cd6';
+    ctx.globalAlpha = a0; ctx.strokeStyle = V; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(X(528), Y(38)); ctx.quadraticCurveTo(X(470), Y(64), X(444), Y(100)); ctx.stroke(); ctx.setLineDash([]);
+    A.ball(ctx, X(544), Y(34), 18 * s + 3, V); ctx.globalAlpha = 1;
+    text(ctx, 'ADH', X(544), Y(34) + 4, { size: 11, weight: 800, align: 'center', color: m.adh < 0.3 ? c.ink : '#fff' });
+    // urine collects below
+    const bx = X(402), bw = 56 * s, by = Y(334), bh = 28 * s, fill = Math.min(1, m.urine / 4);
+    ctx.fillStyle = urineCol(m.conc); ctx.fillRect(bx, by - bh * fill, bw, bh * fill);
+    ctx.strokeStyle = c.glass; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx - 3, by - bh); ctx.lineTo(bx, by - bh); ctx.lineTo(bx, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by - bh); ctx.lineTo(bx + bw + 3, by - bh); ctx.stroke();
+    text(ctx, num(m.urine, 1) + ' L', W < 480 ? bx + bw / 2 : bx - 8, W < 480 ? by + 18 : by - 4, { size: 13, mono: true, weight: 700, align: W < 480 ? 'center' : 'right', color: c.ink });
     // labels
-    const lab = (t, x, y, a) => text(ctx, t, X(x), Y(y), { size: 11, weight: 700, align: a || 'left', color: 'rgba(226,232,240,0.75)' });
-    lab(T.glom, 70, 118, 'center'); lab(T.bow, 70, 30, 'center'); lab(T.henle, 275, 322, 'center'); lab(T.duct, 445, 80, 'left');
-    text(ctx, num(m.urine, 1) + ' L', cupX + cupW + 8, Y(324), { size: 12, mono: true, weight: 700, color: urineCol(m.conc) });
+    const lab = (t, x, y, a) => text(ctx, t, X(x), Y(y), { size: W < 480 ? 11 : 12.5, weight: 700, align: a || 'center', color: c.text, within: W });
+    lab(T.bow, 80, 32); ctx.strokeStyle = c.text2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(72), Y(92)); ctx.lineTo(X(40), Y(126)); ctx.stroke(); lab(T.glom, 4, 137, 'left'); lab(T.henle, 277, 326); if (W < 480) { lab(T.duct, 250, 368); ctx.beginPath(); ctx.moveTo(X(330), Y(354)); ctx.lineTo(X(398), Y(298)); ctx.stroke(); } else lab(T.duct, 414, 222, 'right');
+    if (wide) { lab(T.pct, 205, 34); lab(T.dct, 348, 38); }
   }
 
   update();

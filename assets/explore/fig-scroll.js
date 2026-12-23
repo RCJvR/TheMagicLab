@@ -31,3 +31,25 @@
     return { show: (x0, x1) => { target = [x0, x1]; requestAnimationFrame(aim); } };
   };
 })();
+
+/* MLShade(svg): plain shading for SVG figures (a darker edge, the colour, a soft highlight).
+ *   shape(d, colour, parent, attrs)  a filled part;  tube(d, width, colour, parent)  a round vessel or duct;
+ *   fill(colour) / band(colour)      gradients for other elements (rounded, or across a horizontal cylinder). */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg'; let uid = 0;
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const q = rgb(b); return '#' + rgb(a).map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  window.MLShade = function (svg) {
+    const defs = el('defs', {}, svg), made = {};
+    const grad = (kind, col, attrs, stops) => { const key = kind + col; if (!made[key]) { made[key] = 'mls' + (++uid); const g = el(kind === 'f' ? 'radialGradient' : 'linearGradient', Object.assign({ id: made[key] }, attrs), defs); stops.forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, g)); } return 'url(#' + made[key] + ')'; };
+    const fill = (c) => grad('f', c, { cx: '36%', cy: '30%', r: '82%' }, [[0, mix(c, '#ffffff', 0.38)], [0.5, c], [1, mix(c, '#000000', 0.36)]]);
+    const band = (c) => grad('b', c, { x1: 0, x2: 0, y1: 0, y2: 1 }, [[0, mix(c, '#000000', 0.3)], [0.3, mix(c, '#ffffff', 0.32)], [0.6, c], [1, mix(c, '#000000', 0.42)]]);
+    return {
+      fill, band,
+      shape: (d, c, p, a) => el('path', Object.assign({ d, fill: fill(c), stroke: mix(c, '#000000', 0.5), 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, a || {}), p || svg),
+      tube: (d, w, c, p) => { const g = el('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, p || svg); [[w, mix(c, '#000000', 0.5)], [w * 0.76, c], [w * 0.38, mix(c, '#ffffff', 0.18)]].forEach(([lw, s]) => el('path', { d, stroke: s, 'stroke-width': lw }, g)); el('path', { d, stroke: '#ffffff', 'stroke-opacity': 0.36, 'stroke-width': Math.max(0.5, w * 0.12), transform: 'translate(' + -w * 0.14 + ',' + -w * 0.14 + ')' }, g); return g; },
+    };
+  };
+  window.MLShade.mix = mix;
+})();

@@ -139,9 +139,7 @@ MLX.ready(function () {
   }
   function crate(x, y, s, ang) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(-ang);
-    ctx.fillStyle = c.light ? '#d9b98a' : '#8a6a44'; ctx.fillRect(-s / 2, -s, s, s);
-    ctx.strokeStyle = c.light ? '#6b4a22' : '#d4b48a'; ctx.lineWidth = 1.5; ctx.strokeRect(-s / 2, -s, s, s);
-    ctx.lineWidth = 1; ctx.beginPath(); [0.25, 0.5, 0.75].forEach(q => { ctx.moveTo(-s / 2 + 3, -s * q); ctx.lineTo(s / 2 - 3, -s * q); }); ctx.stroke();
+    MLX.art.crate(ctx, 0, 0, s, s);
     ctx.restore();
   }
 

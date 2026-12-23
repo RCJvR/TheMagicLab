@@ -67,25 +67,32 @@ MLX.ready(function () {
     if (hab === 0) { ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.fillRect(0, gy - 6, W, 10); }
     if (hab === 1) { ctx.fillStyle = 'rgba(56,189,248,0.3)'; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.ellipse(W * (0.12 + k * 0.15), gy + 2, 26, 4, 0, 0, Math.PI * 2); ctx.fill(); } }
     if (hab === 3) { ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1; for (let k = 0; k < 12; k++) { const x = W * k / 12; ctx.beginPath(); ctx.moveTo(x, gy + 4); ctx.lineTo(x + 14, gy + 16); ctx.lineTo(x + 6, gy + 30); ctx.stroke(); } }
-    const cx = W * 0.42, wilt = v === 'dies';
+    const cx = W * (W < 640 ? 0.3 : 0.42), wilt = v === 'dies';
     // the plant
-    if (g === 'bryo') {
-      for (let k = 0; k < 18; k++) { const x = cx - 80 + k * 9, hgt = 10 + (k % 3) * 4; ctx.strokeStyle = wilt ? '#a16207' : '#4ade80'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + (wilt ? 5 : 0), gy - hgt); ctx.stroke(); }
-      ctx.strokeStyle = wilt ? '#78350f' : '#a3e635'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx + 40, gy - 14); ctx.lineTo(cx + 44, gy - 44); ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.fillRect(cx + 41, gy - 52, 6, 9);
-    } else if (g === 'pter') {
-      for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (k - 3) * 0.32; ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(cx, gy); const ex = cx + Math.cos(a) * 110, ey = gy + Math.sin(a) * 110; ctx.quadraticCurveTo(cx + Math.cos(a) * 60, gy + Math.sin(a) * 80, ex, ey); ctx.stroke();
-        for (let j = 1; j < 9; j++) { const u = j / 9, px = cx + (ex - cx) * u, py = gy + (ey - gy) * u - Math.sin(u * Math.PI) * 12; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 9 * (1 - u), py - 6); ctx.moveTo(px, py); ctx.lineTo(px + 9 * (1 - u), py - 6); ctx.stroke(); } }
-    } else if (g === 'gymn') {
-      ctx.fillStyle = '#5b3a1e'; ctx.fillRect(cx - 6, gy - 60, 12, 60);
-      ctx.fillStyle = '#166534'; for (let k = 0; k < 4; k++) { const y = gy - 50 - k * 38, w2 = 70 - k * 14; ctx.beginPath(); ctx.moveTo(cx - w2, y); ctx.lineTo(cx, y - 60); ctx.lineTo(cx + w2, y); ctx.closePath(); ctx.fill(); }
-      ctx.fillStyle = '#92400e'; [[-30, -70], [24, -110], [-14, -150]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.ellipse(cx + dx, gy + dy, 5, 9, 0, 0, Math.PI * 2); ctx.fill(); });
-    } else {
-      ctx.strokeStyle = '#15803d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, gy); ctx.lineTo(cx, gy - 120); ctx.stroke();
-      ctx.fillStyle = '#16a34a'; [[-1, -50], [1, -75], [-1, -95]].forEach(([s, dy]) => { ctx.beginPath(); ctx.ellipse(cx + s * 18, gy + dy, 18, 7, s * 0.4, 0, Math.PI * 2); ctx.fill(); });
-      ctx.fillStyle = '#f472b6'; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * 10, gy - 128 + Math.sin(a) * 10, 9, 5, a, 0, Math.PI * 2); ctx.fill(); }
-      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx, gy - 128, 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(cx + 30, gy - 40, 7, 0, Math.PI * 2); ctx.fill();
+    const A = MLX.art, G = wilt ? '#a5803a' : '#4f9f3f', stem = (tr, w, col) => A.tube(ctx, tr, w, col);
+    const zoom = Math.min(1, W / 640, (gy - 8) / 206); ctx.save(); ctx.translate(cx, gy); ctx.scale(zoom, zoom); ctx.translate(-cx, -gy);
+    if (g === 'bryo') {   // moss: short leafy shoots without roots, two with a spore capsule
+      for (let k = 0; k < 17; k++) { const x = cx - 84 + k * 10.5, hgt = 20 + (k * 7 % 5) * 4, lean = wilt ? 7 : (k % 3 - 1) * 3; ctx.strokeStyle = A.dark(G, 0.3); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, gy + 2); ctx.lineTo(x + lean, gy - hgt); ctx.stroke(); for (let q = 0.12; q <= 1; q += 0.16) [-1, 1].forEach((s) => A.leaf(ctx, x + lean * q, gy - hgt * q, 11, 5, s > 0 ? -0.75 : Math.PI + 0.75, k % 2 ? G : A.dark(G, 0.12))); }
+      [[-32, 62], [40, 70]].forEach(([dx, hh]) => { const x = cx + dx; ctx.strokeStyle = wilt ? '#78350f' : '#b5733a'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x, gy - 24); ctx.quadraticCurveTo(x - 2, gy - hh + 8, x + 5, gy - hh); ctx.stroke(); ctx.save(); ctx.translate(x + 7, gy - hh - 5); ctx.rotate(0.35); ctx.scale(0.62, 1); A.ball(ctx, 0, 0, 9, '#c98a3c'); ctx.restore(); });
+    } else if (g === 'pter') {   // fern: divided fronds from an underground stem, one still curled
+      stem((q) => { q.beginPath(); q.moveTo(cx - 42, gy + 14); q.lineTo(cx + 36, gy + 12); }, 11, '#7a5433'); ctx.strokeStyle = '#a98258'; ctx.lineWidth = 1.4; for (let k = 0; k < 8; k++) { ctx.beginPath(); ctx.moveTo(cx - 36 + k * 9, gy + 16); ctx.lineTo(cx - 40 + k * 10, gy + 32); ctx.stroke(); }
+      [-1.15, 1.1, -0.75, 0.7, -0.28, 0.26].forEach((lean, k) => { const len = 150 - Math.abs(lean) * 18, P = (t) => [cx + (k - 2.5) * 3 + Math.sin(lean) * len * t * (0.45 + 0.6 * t), gy - Math.cos(lean * 0.62) * len * t * (1.18 - 0.3 * t * Math.abs(lean))], col = k % 2 ? '#3f9243' : '#53a94c';
+        for (let i = 4; i < 25; i++) { const t = i / 25, p = P(t), n = P(t + 0.03), a = Math.atan2(n[1] - p[1], n[0] - p[0]), ln = 30 * Math.sin(Math.PI * Math.min(1, (1 - t) * 0.86 + 0.06)) + 3; [-1, 1].forEach((s) => A.leaf(ctx, p[0], p[1], ln, Math.min(8, ln * 0.34), a + s * 1.15, col)); }
+        ctx.strokeStyle = '#8a6b35'; ctx.lineWidth = 2.2; ctx.beginPath(); for (let t = 0; t <= 1; t += 0.05) ctx.lineTo(...P(t)); ctx.stroke(); });
+      stem((q) => { q.beginPath(); q.moveTo(cx + 26, gy + 8); q.lineTo(cx + 34, gy - 34); for (let a = 0; a < 9; a += 0.3) q.lineTo(cx + 26 + (9 - a) * Math.cos(a), gy - 36 - (9 - a) * Math.sin(a)); }, 4, '#7fae4c');
+    } else if (g === 'gymn') {   // conifer: needle branches in tiers and hanging cones
+      ctx.fillStyle = A.cyl(ctx, cx - 9, cx + 9, '#6d4727', true); ctx.beginPath(); ctx.moveTo(cx - 9, gy); ctx.lineTo(cx - 3, gy - 180); ctx.lineTo(cx + 3, gy - 180); ctx.lineTo(cx + 9, gy); ctx.fill();
+      for (let k = 0; k < 9; k++) { const y = gy - 38 - k * 19, w2 = 84 - k * 8.4; [-1, 1].forEach((s) => { for (let i = 0; i < 26; i++) { const t = i / 25, x = cx + s * w2 * t, yy = y - 12 + 22 * t * t; ctx.strokeStyle = ['#1f5e36', '#2c7a45', '#3f945a'][(i + k) % 3]; ctx.lineWidth = 1.7; [1.25, 0.7, -0.5].forEach((q) => { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + s * Math.cos(q) * 13, yy + Math.sin(q) * 13); ctx.stroke(); }); } }); }
+      for (let i = 0; i < 12; i++) { ctx.strokeStyle = '#3f945a'; ctx.beginPath(); ctx.moveTo(cx, gy - 200 + i * 3); ctx.lineTo(cx + (i % 2 ? 1 : -1) * (3 + i), gy - 196 + i * 4); ctx.stroke(); }
+      [[-44, -36], [36, -58], [-26, -96]].forEach(([dx, dy]) => { const x = cx + dx, y = gy + dy; for (let r = 5; r >= 0; r--) { const w = 8.5 * Math.sin(Math.PI * (r + 1.2) / 7.4); for (let q = -1; q <= 1; q++) { ctx.fillStyle = A.mix('#9a6334', '#5f3a1c', (r % 2) * 0.4 + 0.1 * (q + 1)); ctx.beginPath(); ctx.ellipse(x + q * w * 0.62, y + 21 - r * 4, w * 0.5, 4, 0, 0, Math.PI * 2); ctx.fill(); } } });
+    } else {   // flowering plant with a flower, a fruit and roots
+      ctx.strokeStyle = '#c4a779'; ctx.lineWidth = 2; [-26, -12, 0, 13, 28].forEach((dx) => { ctx.beginPath(); ctx.moveTo(cx, gy); ctx.quadraticCurveTo(cx + dx * 0.4, gy + 16, cx + dx, gy + 36); ctx.stroke(); });
+      stem((q) => { q.beginPath(); q.moveTo(cx, gy + 2); q.quadraticCurveTo(cx - 5, gy - 70, cx, gy - 138); }, 6, '#4b9446'); stem((q) => { q.beginPath(); q.moveTo(cx - 3, gy - 66); q.quadraticCurveTo(cx + 16, gy - 74, cx + 34, gy - 92); }, 4, '#4b9446');
+      [[-24, 60, 1, 0.35], [-40, 64, -1, 0.3], [-62, 54, -1, 0.5], [-92, 46, 1, 0.45], [-104, 42, -1, 0.55]].forEach(([dy, ln, s, a]) => A.leaf(ctx, cx - 3, gy + dy, ln, ln * 0.42, s > 0 ? -a : Math.PI + a, '#4ba346'));
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + 0.3; ctx.save(); ctx.translate(cx, gy - 146); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(3, 0); ctx.bezierCurveTo(12, -15, 30, -13, 31, 0); ctx.bezierCurveTo(30, 13, 12, 15, 3, 0); const p = ctx.createLinearGradient(3, 0, 31, 0); p.addColorStop(0, '#c23a7e'); p.addColorStop(1, '#f7a3cb'); ctx.fillStyle = p; ctx.fill(); ctx.strokeStyle = '#96265d'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore(); }
+      A.ball(ctx, cx, gy - 146, 8.5, '#f2c12e'); A.ball(ctx, cx + 37, gy - 94, 11, '#d83a31'); ctx.strokeStyle = '#3f7a35'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx + 34, gy - 104); ctx.lineTo(cx + 40, gy - 108); ctx.stroke();
     }
+    ctx.restore();
     // fertilisation, animated on the right
     const fx0 = W * 0.62, fx1 = W * 0.92, fy = gy - 24;
     text(ctx, seeds ? { en: 'Pollination, then fertilisation', af: 'Bestuiwing, dan bevrugting' } : { en: 'Fertilisation', af: 'Bevrugting' }, fx0, 26, { within: W, size: 12, weight: 700, color: 'rgba(226,232,240,0.6)' });

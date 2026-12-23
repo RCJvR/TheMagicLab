@@ -44,42 +44,47 @@ MLX.ready(function () {
   MLX.onTheme(() => ui.cv.draw());
 
   function draw(ctx, W, H) {
-    const c = MLX.colors(), m = model();
+    const c = MLX.colors(), A = MLX.art, m = model();
     ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
-    const cx = W / 2, base = H - 40, k = Math.min(1.6, H / 300);
+    const base = H - 74, k = Math.min(2, (H - 110) / 152), cx = W / 2;
     // light source and rays
-    const lit = S.light !== 'dark', lx = S.light === 'left' ? 30 : S.light === 'right' ? W - 30 : cx, ly = S.light === 'top' ? 24 : H * 0.42;
+    const lit = S.light !== 'dark', lx = S.light === 'left' ? 46 : S.light === 'right' ? W - 46 : cx, ly = S.light === 'top' ? 24 : H * 0.36;
     if (lit) {
-      ctx.fillStyle = c.light ? '#eab308' : '#fde047'; ctx.beginPath(); ctx.arc(lx, ly, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = c.light ? 'rgba(161,98,7,0.6)' : 'rgba(253,224,71,0.5)'; ctx.lineWidth = 1.2;
-      for (let i = -2; i <= 2; i++) { ctx.beginPath(); if (S.light === 'top') { ctx.moveTo(lx + i * 30, ly + 18); ctx.lineTo(lx + i * 30, ly + 60); } else { const d = S.light === 'left' ? 1 : -1; ctx.moveTo(lx + d * 20, ly + i * 24); ctx.lineTo(lx + d * 90, ly + i * 24); } ctx.stroke(); }
-    } else text(ctx, T.dark, 16, 24, { size: 12, color: c.text3 });
-    // soil and pot
-    ctx.fillStyle = c.light ? 'rgba(120,80,40,0.35)' : 'rgba(150,105,60,0.35)'; ctx.fillRect(cx - 60, base, 120, 26);
+      ctx.strokeStyle = c.light ? 'rgba(200,130,0,0.7)' : 'rgba(253,224,71,0.6)'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+      const ar = (x, y, dx, dy) => { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx, y + dy); const a = Math.atan2(dy, dx); ctx.lineTo(x + dx - 8 * Math.cos(a - 0.5), y + dy - 8 * Math.sin(a - 0.5)); ctx.moveTo(x + dx, y + dy); ctx.lineTo(x + dx - 8 * Math.cos(a + 0.5), y + dy - 8 * Math.sin(a + 0.5)); ctx.stroke(); };
+      for (let i = -2; i <= 2; i++) { if (S.light === 'top') ar(lx + i * 32, ly + 26, 0, 34); else { const d = S.light === 'left' ? 1 : -1; ar(lx + d * 34, ly + i * 24, d * Math.min(90, W * 0.16), 0); } }
+      if (S.light === 'top') A.ball(ctx, lx, ly, 17, '#f6c21c');
+      else { const d = S.light === 'left' ? 1 : -1; ctx.fillStyle = A.cyl(ctx, ly - 34, ly + 34, '#7d8794'); ctx.beginPath(); ctx.moveTo(lx - d * 16, ly - 14); ctx.lineTo(lx + d * 10, ly - 34); ctx.lineTo(lx + d * 10, ly + 34); ctx.lineTo(lx - d * 16, ly + 14); ctx.closePath(); ctx.fill(); ctx.save(); ctx.beginPath(); ctx.rect(d > 0 ? lx + 10 : lx - 50, ly - 40, 40, 80); ctx.clip(); A.ball(ctx, lx + d * 8, ly, 20, '#f6c21c'); ctx.restore(); }
+    } else text(ctx, T.dark, 16, 24, { size: 13, color: c.text2 });
+    // pot and soil
+    const pot = '#b9623a';
+    ctx.fillStyle = A.cyl(ctx, cx - 62, cx + 62, pot, true); ctx.beginPath(); ctx.moveTo(cx - 56, base + 10); ctx.lineTo(cx + 56, base + 10); ctx.lineTo(cx + 42, H - 8); ctx.lineTo(cx - 42, H - 8); ctx.closePath(); ctx.fill();
+    MLX.roundRect(ctx, cx - 62, base, 124, 16, 3); ctx.fill(); ctx.fillStyle = '#4a3020'; ctx.beginPath(); ctx.ellipse(cx, base + 1, 56, 6, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#7a5638'; for (let i = 0; i < 26; i++) { ctx.beginPath(); ctx.arc(cx - 50 + ((i * 0.618) % 1) * 100, base - 1 + ((i * 0.38) % 1) * 5, 1.3, 0, 7); ctx.fill(); }
     // shoot: drawn as a curve of segments; each side's length differs by the auxin split, bending it
-    const segs = 24, L0 = m.len * k, w0 = 12 * k;
+    const segs = 24, L0 = m.len * k, w0 = 17 * k;
     let x = cx, y = base, ang = -Math.PI / 2;
-    const dAng = (m.bend * Math.PI / 180) / segs;
-    const left = [], right = [];
+    const dAng = (m.bend * Math.PI / 180) / segs, left = [], right = [], mid = [];
     for (let i = 0; i <= segs; i++) {
-      const nx = Math.cos(ang + Math.PI / 2), ny = Math.sin(ang + Math.PI / 2);
-      left.push([x - nx * w0 / 2, y - ny * w0 / 2]); right.push([x + nx * w0 / 2, y + ny * w0 / 2]);
+      const nx = Math.cos(ang + Math.PI / 2), ny = Math.sin(ang + Math.PI / 2), tw = w0 * (S.tip === 'cut' ? 1 : i > segs - 4 ? 1 - Math.pow((i - segs + 4) / 4, 2) * 0.45 : 1);
+      left.push([x - nx * tw / 2, y - ny * tw / 2]); right.push([x + nx * tw / 2, y + ny * tw / 2]); mid.push([x, y, nx, ny, ang]);
       if (i < segs) { ang += dAng; x += Math.cos(ang) * L0 / segs; y += Math.sin(ang) * L0 / segs; }
     }
-    ctx.fillStyle = c.light ? 'rgba(74,160,70,0.45)' : 'rgba(123,191,106,0.4)'; ctx.strokeStyle = c.accent; ctx.lineWidth = 1.5;
-    ctx.beginPath(); left.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // tip: normal (rounded), foil cap, or cut off
-    if (S.tip !== 'cut') {
-      ctx.fillStyle = S.tip === 'foil' ? (c.light ? '#9ca3af' : '#cbd5e1') : (c.light ? 'rgba(74,160,70,0.7)' : 'rgba(123,191,106,0.7)');
-      ctx.beginPath(); ctx.arc(x, y, w0 * 0.75, 0, Math.PI * 2); ctx.fill();
-    }
+    const G = c.light ? '#7db54d' : '#76ad47', end = mid[segs];
+    const outline = () => { ctx.beginPath(); left.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); if (S.tip === 'cut') ctx.lineTo(right[segs][0], right[segs][1]); else { const r = w0 * 0.62; ctx.bezierCurveTo(left[segs][0] + Math.cos(end[4]) * r, left[segs][1] + Math.sin(end[4]) * r, right[segs][0] + Math.cos(end[4]) * r, right[segs][1] + Math.sin(end[4]) * r, right[segs][0], right[segs][1]); } for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]); ctx.closePath(); };
+    outline(); ctx.fillStyle = G; ctx.fill(); ctx.save(); outline(); ctx.clip();
+    // rows of cells, longer on the side that grows faster
+    [[0.36, -0.5, A.dark(G, 0.28)], [0.2, 0.18, A.pale(G, 0.3)]].forEach(([lw, o, col]) => { ctx.strokeStyle = col; ctx.globalAlpha = 0.6; ctx.lineWidth = w0 * lw; ctx.beginPath(); mid.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p[0] - p[2] * w0 * o, p[1] - p[3] * w0 * o)); ctx.stroke(); }); ctx.globalAlpha = 1;
+    ctx.strokeStyle = A.dark(G, 0.32); ctx.lineWidth = 0.9; ctx.beginPath(); [-0.25, 0, 0.25].forEach(o => mid.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p[0] + p[2] * w0 * o, p[1] + p[3] * w0 * o))); for (let i = 1; i < segs; i += 2) { ctx.moveTo(left[i][0], left[i][1]); ctx.lineTo(mid[i][0], mid[i][1]); ctx.moveTo(mid[i + 1][0], mid[i + 1][1]); ctx.lineTo(right[i + 1][0], right[i + 1][1]); } ctx.stroke(); ctx.restore();
+    outline(); ctx.strokeStyle = A.dark(G, 0.45); ctx.lineWidth = 1.6; ctx.stroke();
+    if (S.tip === 'foil') { ctx.save(); outline(); ctx.clip(); ctx.fillStyle = '#b9c2cc'; ctx.beginPath(); ctx.arc(end[0], end[1], w0 * 1.25, 0, 7); ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; for (let i = -3; i < 4; i++) { ctx.beginPath(); ctx.moveTo(end[0] - w0, end[1] + i * 6); ctx.lineTo(end[0] + w0, end[1] + i * 6 - 7); ctx.stroke(); } ctx.restore(); outline(); ctx.strokeStyle = c.text2; ctx.lineWidth = 1.2; ctx.stroke(); }
+    if (S.tip === 'cut') { ctx.strokeStyle = A.pale(G, 0.6); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(left[segs][0], left[segs][1]); ctx.lineTo(right[segs][0], right[segs][1]); ctx.stroke(); }
     // auxin dots: more on the shaded side (the side away from the light)
     if (m.shaded > 0) {
-      ctx.fillStyle = c.warn;
-      const nS = Math.round(14 * m.shaded), nL = Math.round(14 * (1 - m.shaded)), shadeIsLeft = m.side > 0;
-      const put = (n, onLeft) => { for (let i = 0; i < n; i++) { const j = 2 + Math.floor((i / n) * (segs - 4)), a = onLeft ? left[j] : right[j], b = onLeft ? right[j] : left[j]; const px = a[0] + (b[0] - a[0]) * 0.25, py = a[1] + (b[1] - a[1]) * 0.25; ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill(); } };
-      if (m.side) { put(nS, shadeIsLeft); put(nL, !shadeIsLeft); } else { put(7, true); put(7, false); }
-      text(ctx, { en: 'auxin', af: 'ouksien' }, 16, H - 14, { size: 12, color: c.warn });
+      const AU = '#d6336c', nS = Math.round(18 * m.shaded), nL = Math.round(18 * (1 - m.shaded)), shadeIsLeft = m.side > 0;
+      const put = (n, onLeft) => { for (let i = 0; i < n; i++) { const j = 2 + Math.floor((i / n) * (segs - 4)), a = onLeft ? left[j] : right[j], b = onLeft ? right[j] : left[j], f = i % 2 ? 0.16 : 0.3; ctx.fillStyle = AU; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 2.7, 0, 7); ctx.fill(); ctx.stroke(); } };
+      if (m.side) { put(nS, shadeIsLeft); put(nL, !shadeIsLeft); } else { put(9, true); put(9, false); }
+      ctx.fillStyle = AU; ctx.beginPath(); ctx.arc(20, H - 18, 4, 0, 7); ctx.fill(); text(ctx, { en: 'auxin', af: 'ouksien' }, 30, H - 14, { size: 13, color: c.text });
     }
   }
   function update() {

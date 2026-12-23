@@ -52,7 +52,7 @@ MLX.ready(function () {
     const bw = W < 640 ? 56 : 110, q = at(S.t), fl = H - 34, top = 26, Y = y => fl - 10 - y / 3 * (fl - top - 20);
     x.strokeStyle = c.lineHard; x.lineWidth = 2; x.beginPath(); x.moveTo(6, fl); x.lineTo(bw - 6, fl); x.stroke();
     x.setLineDash([3, 4]); x.lineWidth = 1; x.beginPath(); x.moveTo(6, Y(S.h)); x.lineTo(bw - 6, Y(S.h)); x.stroke(); x.setLineDash([]);
-    x.fillStyle = c.accent; x.beginPath(); x.arc(bw / 2, Y(q.y), 10, 0, 7); x.fill();
+    MLX.art.ball(x, bw / 2, Y(q.y), 10, '#e8892f');
     const vm = Math.ceil(Math.sqrt(2 * g * S.h) + 1), hh = (H - 6) / 3, s = S.sg;
     const G = [[T.y, s > 0 ? 0 : -S.h * 1.1, s > 0 ? S.h * 1.1 : 0, p => p.y * s], [T.v, -vm, vm, p => p.v * s], [T.a, s > 0 ? -15 : -30, s > 0 ? 30 : 15, p => p.a * s]];
     G.forEach(([ti, lo, hi, f], i) => {

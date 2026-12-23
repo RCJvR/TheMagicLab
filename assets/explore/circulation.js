@@ -51,30 +51,32 @@
     txt(301, 30, L('LUNGS: capillaries (gas exchange)', 'LONGE: kapillêre (gaswisseling)'));
     txt(310, 352, L('BODY CELLS: capillaries (O₂ and food out, CO₂ in)', 'LIGGAAMSELLE: kapillêre (O₂ en voedsel uit, CO₂ in)'));
 
-    // vessels
-    const vessel = (d, col) => el('path', { d: d, fill: 'none', stroke: col, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-opacity': 0.8 }, svg);
+    // vessels: a dark edge, the colour, and a soft highlight, so they read as round tubes
+    const vessel = (d, col, w) => { w = w || 14; const g = el('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg); [[w, col === RED ? '#7d1f1f' : '#1f3f7d'], [w * 0.76, col === RED ? '#d94a45' : '#3f74d1'], [w * 0.38, col === RED ? '#ec7a72' : '#6d9bea']].forEach(([lw, s]) => el('path', { d: d, stroke: s, 'stroke-width': lw }, g)); el('path', { d: d, stroke: '#fff', 'stroke-opacity': 0.4, 'stroke-width': w * 0.1, transform: 'translate(' + (-w * 0.16) + ',' + (-w * 0.16) + ')' }, g); return g; };
     vessel('M288,190 L288,96 C288,76 260,64 222,52', BLUE);          // pulmonary artery
-    vessel('M380,52 C352,64 340,92 340,122', RED);                    // pulmonary veins
+    vessel('M380,52 C352,64 346,92 346,128', RED);                    // pulmonary veins
     vessel('M312,190 L312,100 C312,70 360,62 420,68 C460,72 472,100 472,140 L472,308', RED); // aorta
-    vessel('M150,318 L148,318 C128,318 120,306 120,286 L120,150 C120,142 128,140 234,140', BLUE); // vena cava
+    vessel('M150,318 L148,318 C128,318 120,306 120,286 L120,150 C120,142 128,140 240,140', BLUE); // vena cava
 
-    // heart
+    // heart: muscle wall with the four chambers cut open
+    const rad = (id, a, b, o) => { const g = el('radialGradient', Object.assign({ id: id, cx: '38%', cy: '30%', r: '80%' }, o || {}), defs); el('stop', { offset: '0', 'stop-color': a }, g); el('stop', { offset: '1', 'stop-color': b }, g); return 'url(#' + id + ')'; };
+    const MUS = rad('mlcMus', '#c96a5d', '#7a2c2a'), CB = rad('mlcCB', '#5b8ce6', '#1f438f'), CR = rad('mlcCR', '#ef6f66', '#9c2623');
     const heart = el('g', {}, svg);
-    el('path', { d: 'M230,128 C230,110 250,108 296,112 L304,112 C350,108 370,110 370,128 L370,200 C370,236 330,262 300,270 C270,262 230,236 230,200Z',
-      fill: '#2a1a24', stroke: 'rgba(248,113,113,.55)', 'stroke-width': 2 }, heart);
-    el('path', { d: 'M238,122 L294,122 L294,168 L238,168Z', fill: BLUE, 'fill-opacity': 0.55, rx: 6 }, heart);                 // RA
-    el('path', { d: 'M306,122 L362,122 L362,168 L306,168Z', fill: RED, 'fill-opacity': 0.55 }, heart);                         // LA
-    const rv = el('path', { d: 'M240,180 L294,180 L294,250 C278,244 254,232 244,214Z', fill: BLUE, 'fill-opacity': 0.6 }, heart); // RV
-    const lv = el('path', { d: 'M306,180 L360,180 L356,214 C346,236 324,252 300,262 L306,250Z', fill: RED, 'fill-opacity': 0.6, stroke: '#7f1d1d', 'stroke-width': 3 }, heart); // LV (thick wall)
-    el('path', { d: 'M300,116 L300,262', stroke: 'rgba(4,7,16,.9)', 'stroke-width': 5 }, heart);   // septum
-    // valves
-    el('path', { d: 'M246,174 L262,180 M286,174 L270,180 M314,174 L330,180 M354,174 L338,180', stroke: '#fde68a', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, heart);
+    el('path', { d: 'M236,150 C228,122 246,106 274,110 C290,104 312,104 326,110 C354,102 378,114 377,142 C394,172 392,214 368,246 C354,266 336,280 320,284 C292,272 258,246 243,216 C233,196 231,172 236,150Z', fill: MUS, stroke: '#4d1717', 'stroke-width': 1.6 }, heart);
+    const cham = (d, f) => el('path', { d: d, fill: f, stroke: '#4d1717', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, heart);
+    cham('M243,146 C238,124 252,115 272,118 C287,118 294,124 294,138 L294,162 C288,170 276,172 262,171 C250,170 245,162 243,146Z', CB);              // RA
+    cham('M307,138 C307,124 318,117 338,117 C360,115 370,126 368,146 C367,162 358,170 342,171 C326,172 312,170 307,162Z', CR);                         // LA
+    cham('M245,184 C258,179 280,178 293,182 L294,214 C294,232 300,248 306,262 C284,252 260,232 250,212 C245,202 243,192 245,184Z', CB);                // RV: thin wall
+    cham('M308,183 C322,178 346,178 358,184 C364,204 358,228 340,246 C334,253 327,258 323,260 C313,242 308,214 308,183Z', CR);                         // LV: thick wall
+    // valve flaps, held by cords to the papillary muscles
+    el('path', { d: 'M260,192 L262,220 M276,192 L280,226 M322,192 L326,222 M344,192 L338,224', stroke: '#f6e3c0', 'stroke-opacity': 0.75, 'stroke-width': 0.9 }, heart);
+    [[262, 222, 252, 224], [281, 229, 286, 240], [326, 225, 318, 232], [338, 227, 348, 230]].forEach(([a, b, x, y]) => el('path', { d: 'M' + a + ',' + b + ' L' + x + ',' + y, stroke: '#a84c45', 'stroke-width': 6, 'stroke-linecap': 'round' }, heart));
+    el('path', { d: 'M247,175 Q254,178 261,192 M292,175 Q284,178 276,192 M309,175 Q316,178 322,192 M360,175 Q352,178 344,192', fill: 'none', stroke: '#fbeecb', 'stroke-width': 3, 'stroke-linecap': 'round' }, heart);
     // Front view: the pulmonary artery leaves the RIGHT VENTRICLE and the aorta the LEFT VENTRICLE, passing in front of
     // the atria. Drawn on top, with a dark edge, so they clearly rise out of the ventricles (not the atria).
-    const front = (d, col) => { el('path', { d: d, fill: 'none', stroke: '#040710', 'stroke-width': 13, 'stroke-linecap': 'round' }, svg); el('path', { d: d, fill: 'none', stroke: col, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-opacity': 0.95 }, svg); };
-    front('M282,226 L288,100', BLUE);   // pulmonary trunk from the right ventricle
-    front('M318,230 L312,100', RED);    // aorta from the left ventricle
-    el('path', { d: 'M283,104 L288,110 L293,104 M307,104 L312,110 L317,104', fill: 'none', stroke: '#fde68a', 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
+    vessel('M286,212 L288,98', BLUE);   // pulmonary trunk from the right ventricle
+    vessel('M316,212 L312,98', RED);    // aorta from the left ventricle
+    el('path', { d: 'M282,190 Q287,199 288,190 Q289,199 293,190 M308,190 Q313,199 314,190 Q315,199 320,190', fill: 'none', stroke: '#fbeecb', 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
 
     // labels with leader lines
     const lab = (ax, ay, tx, ty, s, anchor) => {

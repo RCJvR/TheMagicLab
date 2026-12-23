@@ -99,7 +99,7 @@ MLX.ready(function () {
       const Y = (val) => bot - (val - lo) / (hi - lo) * (bot - top);
       ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, top); ctx.lineTo(cx, bot); ctx.stroke();
       tk.values.forEach(val => { ctx.beginPath(); ctx.moveTo(cx - 5, Y(val)); ctx.lineTo(cx + 5, Y(val)); ctx.stroke(); text(ctx, num(val, 0) + ' m', cx - 10, Y(val) + 4, { size: 12, mono: true, align: 'right', color: c.text3 }); });
-      ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(cx, Y(pos), 10, 0, Math.PI * 2); ctx.fill();
+      MLX.art.ball(ctx, cx, Y(pos), 12, '#e0703a');
       arrow(ctx, cx + 22, Y(pos), 0, -vel * 3, c.ink, 'v');
       text(ctx, T.posUp, x0 + 12, H - 14, { size: 12, color: c.text3 });
     } else {
@@ -110,9 +110,8 @@ MLX.ready(function () {
       text(ctx, 'x (m)', right, y + 50, { size: 12, align: 'right', color: c.text3 });
       // trolley
       const bx = X(pos);
-      ctx.fillStyle = c.accent; MLX.roundRect(ctx, bx - 16, y - 8, 32, 18, 4); ctx.fill();
-      ctx.fillStyle = c.ink; [-9, 9].forEach(o => { ctx.beginPath(); ctx.arc(bx + o, y + 12, 3.2, 0, Math.PI * 2); ctx.fill(); });
-      arrow(ctx, bx, y - 24, vel * 3, 0, c.ink, 'v');
+      MLX.art.car(ctx, bx, y + 13, 58, '#3f7fd6', S.vi < 0 || (S.vi === 0 && S.a < 0));
+      arrow(ctx, bx, y - 28, vel * 3, 0, c.ink, 'v');
       text(ctx, T.posRight, x0 + 12, H - 14, { size: 12, color: c.text3 });
     }
   }

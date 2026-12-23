@@ -161,27 +161,22 @@ MLX.ready(function () {
       if (S.mode === 'osm') { ctx.strokeStyle = 'rgba(96,165,250,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, by + box.h * (1 - lv)); ctx.lineTo(x + w, by + box.h * (1 - lv)); ctx.stroke(); }
     });
     ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, box.w, box.h);
-    // the phospholipid bilayer
-    const mx = bx + box.mx, step = 9;
-    for (let y = by + 4; y < by + box.h - 2; y += step) {
-      const fy = (y - by) / box.h, prot = (S.mode === 'fac' || S.mode === 'act') && CH.some(cy => Math.abs(fy - cy) < 0.06);
+    // the phospholipid bilayer: round heads outside, two tails each pointing inwards
+    const mx = bx + box.mx, step = 10, HD = c.light ? '#e08a4a' : '#d9833f', TL = c.light ? '#b98a4e' : '#e2bd7c';
+    ctx.fillStyle = c.light ? '#fff3dc' : '#2b2113'; ctx.fillRect(mx - 14, by + 1, 28, box.h - 2);
+    for (let y = by + 6; y < by + box.h - 3; y += step) {
+      const fy = (y - by) / box.h, prot = (S.mode === 'fac' || S.mode === 'act') && CH.some(cy => Math.abs(fy - cy) < 0.07);
       if (prot) continue;
-      ctx.strokeStyle = c.light ? '#94a3b8' : '#64748b'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(mx - 5, y); ctx.lineTo(mx - 1, y); ctx.moveTo(mx + 1, y); ctx.lineTo(mx + 5, y); ctx.stroke();
-      ctx.fillStyle = c.light ? '#64748b' : '#94a3b8';
-      ctx.beginPath(); ctx.arc(mx - 7, y, 3.2, 0, Math.PI * 2); ctx.arc(mx + 7, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = TL; ctx.lineWidth = 1.5; ctx.beginPath(); [-1, 1].forEach(d => [-2.2, 2.2].forEach(o => { ctx.moveTo(mx + d * 11, y + o); ctx.quadraticCurveTo(mx + d * 7, y + o * 1.9, mx + d * 4, y + o); ctx.lineTo(mx + d * 1, y + o * 1.3); })); ctx.stroke();
+      MLX.art.ball(ctx, mx - 13, y, 4.7, HD); MLX.art.ball(ctx, mx + 13, y, 4.7, HD);
     }
     if (S.mode === 'fac' || S.mode === 'act') CH.forEach((cy, k) => {
-      const y = by + cy * box.h, on = S.glow.some(g => g.k === k);
-      ctx.fillStyle = S.mode === 'act' ? (on ? '#a855f7' : '#7c3aed') : '#0ea5e9';
-      MLX.roundRect(ctx, mx - 11, y - box.h * 0.06, 6, box.h * 0.12, 3); ctx.fill();
-      MLX.roundRect(ctx, mx + 5, y - box.h * 0.06, 6, box.h * 0.12, 3); ctx.fill();
-      if (on) text(ctx, 'ATP → ADP', mx + 16, y + 4, { size: 10, weight: 800, color: '#a855f7' });
+      const y = by + cy * box.h, on = S.glow.some(g => g.k === k), hh = box.h * 0.068, col = S.mode === 'act' ? (on ? '#b57bf5' : '#7c3aed') : '#1f8fc9';
+      [-1, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(mx - 21, y + d * hh * 0.42); ctx.quadraticCurveTo(mx, y + d * hh * 0.16, mx + 21, y + d * hh * 0.42); ctx.quadraticCurveTo(mx + 24, y + d * hh * 1.12, mx + 10, y + d * hh * 1.1); ctx.lineTo(mx - 10, y + d * hh * 1.1); ctx.quadraticCurveTo(mx - 24, y + d * hh * 1.12, mx - 21, y + d * hh * 0.42); ctx.closePath(); const g = ctx.createLinearGradient(0, y - hh, 0, y + hh); g.addColorStop(0, MLX.art.pale(col, 0.4)); g.addColorStop(1, MLX.art.dark(col, 0.25)); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = MLX.art.dark(col, 0.5); ctx.lineWidth = 1; ctx.stroke(); });
+      if (on) text(ctx, 'ATP → ADP', mx + 28, y + 4, { size: 11, weight: 800, color: c.light ? '#7c3aed' : '#c9a2ff' });
     });
     // particles
-    S.ps.forEach(p => {
-      ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(bx + p.fx * box.w, by + p.fy * box.h, p.r, 0, Math.PI * 2); ctx.fill();
-    });
+    S.ps.forEach(p => { if (/^#[0-9a-f]{6}$/i.test(p.col)) MLX.art.ball(ctx, bx + p.fx * box.w, by + p.fy * box.h, p.r + 0.6, p.col); else { ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(bx + p.fx * box.w, by + p.fy * box.h, p.r, 0, Math.PI * 2); ctx.fill(); } });
     // key
     const ky = H - 14, items = S.mode === 'osm' ? [['#60a5fa', T.key.w], ['#f5b23d', T.key.sol]] : [[SPEC[S.mode].col, T.key[SPEC[S.mode].kind]]];
     if (S.mode === 'fac') items.push(['#0ea5e9', T.key.pr]); if (S.mode === 'act') items.push(['#7c3aed', T.key.car]);

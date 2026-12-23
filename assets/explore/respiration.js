@@ -69,17 +69,18 @@ MLX.ready(function () {
     const pad = 16, capY = 34, capH = 26, fx = x0 + pad, fw = w - 2 * pad, fy = capY + capH + 16, fh = H - fy - 30;
     // capillary with red blood cells flowing faster at higher demand
     ctx.fillStyle = c.light ? 'rgba(220,38,38,0.10)' : 'rgba(239,68,68,0.12)'; ctx.fillRect(fx, capY, fw, capH);
+    ctx.fillStyle = MLX.art.cyl(ctx, capY - 5, capY, '#cf5a5a'); ctx.fillRect(fx, capY - 5, fw, 5); ctx.fillStyle = MLX.art.cyl(ctx, capY + capH, capY + capH + 5, '#cf5a5a'); ctx.fillRect(fx, capY + capH, fw, 5);
     ctx.strokeStyle = c.light ? '#b91c1c' : '#ef5b5b'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(fx, capY); ctx.lineTo(fx + fw, capY); ctx.moveTo(fx, capY + capH); ctx.lineTo(fx + fw, capY + capH); ctx.stroke();
     const flow = (S.t * (30 + S.I * 1.2)) % 40;
     ctx.fillStyle = c.light ? '#dc2626' : '#ef5b5b';
-    for (let x = fx - 40 + flow; x < fx + fw; x += 40) if (x > fx + 6) { ctx.beginPath(); ctx.ellipse(x, capY + capH / 2, 7, 4.5, 0, 0, Math.PI * 2); ctx.fill(); }
-    text(ctx, T.cap, fx, capY - 8, { size: 12, color: c.text3 });
+    for (let x = fx - 40 + flow; x < fx + fw; x += 40) if (x > fx + 6) { ctx.save(); ctx.translate(x, capY + capH / 2); ctx.scale(1, 0.68); MLX.art.ball(ctx, 0, 0, 10, '#d8322f'); ctx.fillStyle = 'rgba(110,10,10,0.45)'; ctx.beginPath(); ctx.arc(0, 0, 4.4, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    text(ctx, T.cap, fx, capY - 11, { size: 12, color: c.text3 });
     // muscle fibre: striated, with mitochondria
-    ctx.fillStyle = c.light ? 'rgba(190,80,80,0.10)' : 'rgba(239,140,140,0.08)'; ctx.fillRect(fx, fy, fw, fh);
+    { const g = ctx.createLinearGradient(0, fy, 0, fy + fh), a = c.light ? ['#e0a09a', '#f3cfc9', '#d98f88'] : ['#4a1f22', '#7a3b3c', '#3d191c']; g.addColorStop(0, a[0]); g.addColorStop(0.35, a[1]); g.addColorStop(1, a[2]); ctx.fillStyle = g; ctx.fillRect(fx, fy, fw, fh); }
     ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1.2; ctx.strokeRect(fx, fy, fw, fh);
-    ctx.strokeStyle = c.lineSoft; for (let x = fx + 8; x < fx + fw; x += 9) { ctx.beginPath(); ctx.moveTo(x, fy + 2); ctx.lineTo(x, fy + fh - 2); ctx.stroke(); }
+    ctx.strokeStyle = c.light ? 'rgba(120,40,40,0.32)' : 'rgba(255,190,180,0.2)'; ctx.lineWidth = 3; for (let x = fx + 8; x < fx + fw; x += 9) { ctx.beginPath(); ctx.moveTo(x, fy + 2); ctx.lineTo(x, fy + fh - 2); ctx.stroke(); }
     const mitos = [[0.15, 0.3], [0.38, 0.62], [0.6, 0.28], [0.82, 0.66], [0.27, 0.8], [0.7, 0.85]];
-    mitos.forEach(([u, v]) => { const mx = fx + u * fw, my = fy + v * fh; ctx.fillStyle = c.light ? 'rgba(31,138,62,0.22)' : 'rgba(74,207,107,0.2)'; ctx.strokeStyle = c.accent; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(mx, my, 16, 8, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(mx - 10, my); ctx.quadraticCurveTo(mx - 4, my - 5, mx, my); ctx.quadraticCurveTo(mx + 4, my + 5, mx + 10, my); ctx.stroke(); });
+    mitos.forEach(([u, v]) => { const mx = fx + u * fw, my = fy + v * fh; ctx.save(); ctx.translate(mx, my); ctx.rotate(0.3); ctx.beginPath(); ctx.ellipse(0, 0, 23, 11, 0, 0, Math.PI * 2); ctx.fillStyle = '#2f8a4a'; ctx.fill(); ctx.strokeStyle = '#14502a'; ctx.lineWidth = 1.4; ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, 0, 20, 8.4, 0, 0, Math.PI * 2); ctx.fillStyle = '#bfe6b8'; ctx.fill(); ctx.strokeStyle = '#2f8a4a'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.beginPath(); for (let k = -3; k <= 3; k++) { const q = 7.4 * Math.sqrt(1 - Math.pow(k * 5 / 21, 2)), d = k % 2 ? 1 : -1; ctx.moveTo(k * 5, d * q); ctx.lineTo(k * 5, -d * q * 0.35); } ctx.stroke(); ctx.restore(); });
     text(ctx, T.fibre, fx, fy + fh + 18, { size: 12, color: c.text3 });
     text(ctx, T.mito, fx + fw, fy + fh + 18, { size: 12, align: 'right', color: c.accent });
     // oxygen diffusing from the blood into the fibre

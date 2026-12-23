@@ -1,6 +1,6 @@
 /* Gr11 Gas Exchange — why big animals need lungs.
- * Body modelled as a cube (round body), a thin sheet (flat body, like a
- * flatworm) or a cube with lungs and blood. Oxygen demand grows with volume,
+ * Body modelled as a ball (round body), a thin sheet (flat body, like a
+ * flatworm) or a ball with lungs and blood. Oxygen demand grows with volume,
  * supply through the skin with surface area, and diffusion time with the
  * square of the distance (t ≈ x² / 2D, D ≈ 2 × 10⁻⁹ m²/s in tissue).
  */
@@ -25,7 +25,8 @@ MLX.ready(function () {
   for (let k = 0; k <= 30; k++) sizes.push(0.1 * Math.pow(500, k / 30));
   const mm = () => sizes[sizeI];
 
-  const ui = MLX.layout(root, { height: (w) => Math.max(250, Math.min(330, Math.round(w * 0.42))), ariaLabel: T.aria, draw });
+  const ui = MLX.layout(root, { height: (w) => Math.max(290, Math.min(370, Math.round(w * 0.46))), ariaLabel: T.aria, draw });
+  ui.cv.el.classList.add('mlx-themed'); MLX.onTheme(() => ui.cv.draw());
   const c1 = MLX.card(ui.side, T.body);
   MLX.slider(c1, { label: T.size, min: 0, max: 30, value: sizeI, fmt: (i) => fmtMm(sizes[i]), onInput: (i) => { sizeI = i; update(); } });
   MLX.seg(c1, { label: T.shape, options: [['round', T.round], ['flat', T.flat], ['lungs', T.lungs]], value: shape, onChange: (v) => { shape = v; update(); } });
@@ -38,7 +39,7 @@ MLX.ready(function () {
     const s = mm();
     let sa, v, dist;
     if (shape === 'flat') { const th = Math.min(0.2, s); sa = 2 * s * s + 4 * s * th; v = s * s * th; dist = th / 2; }
-    else { sa = 6 * s * s; v = s * s * s; dist = s / 2; }
+    else { sa = Math.PI * s * s; v = Math.PI * s * s * s / 6; dist = s / 2; }   // a ball of diameter s: SA:V = 6/s, the same as a cube of side s
     let exchange = sa;
     if (shape === 'lungs') { exchange = sa * 120; dist = Math.min(dist, 0.01); }   // folded internal surface; blood carries O₂ to every cell
     const time = Math.pow(dist / 1000, 2) / (2 * D);
@@ -72,49 +73,48 @@ MLX.ready(function () {
     return `rgb(${Math.round(34 + 40 * c)},${Math.round(38 + 169 * c)},${Math.round(46 + 61 * c)})`;
   }
   function draw(ctx, W, H) {
-    const m = model();
-    ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, W, H);
-    const sm = W < 480, cx = W * (sm ? 0.36 : 0.44), cy = H * 0.5;
-    let bw, bh;
-    if (shape === 'flat') { bw = Math.min(W * (sm ? 0.54 : 0.72), 420); bh = 18; }
-    else { bw = bh = Math.min(H * 0.72, sm ? W * 0.54 : 230); }
-    const x0 = cx - bw / 2, y0 = cy - bh / 2;
-    // O₂ concentration inside: falls towards the middle
-    const n = 40;
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-      const u = (i + 0.5) / n, v = (j + 0.5) / n;
-      // depth below the nearest surface in mm; O₂ only reaches ~1 mm into tissue
-      const d = shape === 'flat' ? Math.min(v, 1 - v) * 2 : Math.min(u, 1 - u, v, 1 - v) * 2;   // 0 surface … 1 centre
-      const c = shape === 'lungs' ? 1 : 1 - Math.min(1, Math.pow(d * m.dist / 1.0, 2));
-      ctx.fillStyle = o2col(Math.max(0, Math.min(1, c)));
-      ctx.fillRect(x0 + u * bw - bw / n / 2, y0 + v * bh - bh / n / 2, bw / n + 0.6, bh / n + 0.6);
+    const m = model(), c = MLX.colors(), A = MLX.art;
+    ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
+    const sm = W < 480, cx = W * (sm ? 0.36 : 0.42), cy = H * 0.47, flat = shape === 'flat';
+    const bw = flat ? Math.min(W * (sm ? 0.54 : 0.66), 420) : Math.min(H * 0.74, sm ? W * 0.56 : 250), bh = flat ? 34 : bw;
+    const outline = () => { if (flat) MLX.roundRect(ctx, cx - bw / 2, cy - bh / 2, bw, bh, bh / 2); else { ctx.beginPath(); ctx.arc(cx, cy, bw / 2, 0, 7); } };
+    // cells, coloured by the O₂ that reaches them (O₂ only gets about 1 mm into tissue)
+    outline(); ctx.fillStyle = o2col(0.5); ctx.fill(); ctx.save(); outline(); ctx.clip();
+    const q = flat ? 12 : bw / 15, row = q * 0.87;
+    for (let j = -1; j * row < bh + q; j++) for (let i = -1; i * q < bw + q; i++) {
+      const x = cx - bw / 2 + i * q + (j & 1 ? q / 2 : 0) + Math.sin(i * 7 + j * 3) * q * 0.09, y = cy - bh / 2 + j * row + Math.cos(i * 5 + j) * q * 0.09;
+      const d = Math.max(0, Math.min(1, flat ? 1 - Math.abs(y - cy) / (bh / 2) : 1 - Math.hypot(x - cx, y - cy) / (bw / 2)));
+      const o = shape === 'lungs' ? 1 : 1 - Math.min(1, Math.pow(d * m.dist, 2)), col = o2col(o);
+      ctx.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; ctx[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q * 0.56, y + Math.sin(a) * q * 0.56); } ctx.closePath();
+      ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.42)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.arc(x + q * 0.08, y + q * 0.05, q * 0.14, 0, 7); ctx.fill();
     }
+    ctx.restore();
     if (shape === 'lungs') {
-      // folded airways and blood vessels reaching every part
-      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2;
-      const tree = (x, y, a, len, dpt) => { if (dpt === 0) return; const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke(); tree(x2, y2, a - 0.5, len * 0.68, dpt - 1); tree(x2, y2, a + 0.5, len * 0.68, dpt - 1); };
-      tree(cx, y0, Math.PI / 2, bh * 0.28, 6);
-      ctx.strokeStyle = 'rgba(248,113,113,0.6)'; ctx.lineWidth = 1.5;
-      for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(x0 + 8, y0 + 20 + k * (bh - 40) / 5); ctx.bezierCurveTo(cx - 30, y0 + k * bh / 5, cx + 30, y0 + (k + 1) * bh / 5, x0 + bw - 8, y0 + 20 + k * (bh - 40) / 5); ctx.stroke(); }
+      const R = bw / 2, y0 = cy - R;
+      // vessels carry O₂ from the lungs to every part (red) and bring blood back (blue)
+      [-1, 1].forEach((d) => {
+        A.tube(ctx, (k) => A.spline(k, [[cx + d * R * 0.2, cy - R * 0.1], [cx + d * R * 0.72, cy + R * 0.05], [cx + d * R * 0.6, cy + R * 0.58], [cx + d * R * 0.1, cy + R * 0.82]]), 6, '#d6453f');
+        A.tube(ctx, (k) => A.spline(k, [[cx + d * R * 0.1, cy + R * 0.82], [cx + d * R * 0.34, cy + R * 0.45], [cx + d * R * 0.2, cy + R * 0.12]]), 6, '#4574cf');
+        ctx.beginPath(); ctx.ellipse(cx + d * R * 0.36, cy - R * 0.22, R * 0.27, R * 0.43, d * -0.18, 0, 7); ctx.fillStyle = c.light ? '#f3b9b3' : '#c97f7b'; ctx.fill(); ctx.strokeStyle = '#8f4545'; ctx.lineWidth = 1.4; ctx.stroke();
+      });
+      const tree = (x, y, a, len, n) => { if (!n) { ctx.fillStyle = '#fff4ee'; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill(); return; } const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len; ctx.strokeStyle = '#fff4ee'; ctx.lineWidth = n; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke(); tree(x2, y2, a - 0.5, len * 0.72, n - 1); tree(x2, y2, a + 0.5, len * 0.72, n - 1); };
+      A.tube(ctx, (k) => { k.beginPath(); k.moveTo(cx, y0 - 6); k.lineTo(cx, cy - R * 0.5); }, 11, '#d9d2c4');
+      [-1, 1].forEach((d) => tree(cx, cy - R * 0.5, Math.PI / 2 - d * 0.95, R * 0.26, 4));
     }
-    ctx.strokeStyle = 'rgba(226,232,240,0.7)'; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, bw, bh);
+    outline(); ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.stroke();
     // O₂ molecules arriving at the surface
-    ctx.fillStyle = '#93c5fd';
-    for (let k = 0; k < 24; k++) {
-      const side = k % 4, p = ((k * 0.137 + t0 * 0.15) % 1), q = ((k * 0.311) % 1);
-      const out = 26 * (1 - ((t0 * 0.6 + k * 0.17) % 1));
-      let x, y;
-      if (side === 0) { x = x0 + q * bw; y = y0 - out; } else if (side === 1) { x = x0 + bw + out; y = y0 + q * bh; }
-      else if (side === 2) { x = x0 + q * bw; y = y0 + bh + out; } else { x = x0 - out; y = y0 + q * bh; }
-      if (shape === 'flat' && (side === 1 || side === 3)) continue;
-      ctx.beginPath(); ctx.arc(x + Math.sin(p * 20) * 1.5, y, 2.4, 0, Math.PI * 2); ctx.fill();
+    for (let k = 0; k < 26; k++) {
+      const out = 30 * (1 - ((t0 * 0.5 + k * 0.17) % 1)) + 3; let x, y;
+      if (flat) { x = cx - bw / 2 + 14 + ((k * 0.311) % 1) * (bw - 28); y = cy + (k % 2 ? 1 : -1) * (bh / 2 + out); } else { const a = k * 2.39996; x = cx + Math.cos(a) * (bw / 2 + out); y = cy + Math.sin(a) * (bw / 2 + out); }
+      A.ball(ctx, x - 2, y, 3, '#5b9bea'); A.ball(ctx, x + 2, y, 3, '#5b9bea');
     }
-    text(ctx, fmtMm(m.s) + ' · ' + L(T.notScale), cx, y0 + bh + 34, { within: W, size: 12, mono: true, align: 'center', color: 'rgba(226,232,240,0.6)' });
+    text(ctx, fmtMm(m.s) + ' · ' + L(T.notScale), cx, H - 8, { within: W, size: 12, mono: true, align: 'center', color: c.text2 });
     // key
-    const kx = W - (sm ? 90 : 120), ky = H * 0.3;
+    const kx = W - (sm ? 90 : 120), ky = H * 0.26;
     for (let i = 0; i <= 20; i++) { ctx.fillStyle = o2col(1 - i / 20); ctx.fillRect(kx, ky + i * 6, 16, 6.5); }
-    text(ctx, T.o2hi, kx + 24, ky + 10, { size: 11, color: 'rgba(226,232,240,0.75)' });
-    text(ctx, T.o2lo, kx + 24, ky + 124, { size: 11, color: 'rgba(226,232,240,0.75)' });
+    text(ctx, T.o2hi, kx + 24, ky + 10, { size: 12, color: c.text2 });
+    text(ctx, T.o2lo, kx + 24, ky + 124, { size: 12, color: c.text2 });
   }
 
   update();

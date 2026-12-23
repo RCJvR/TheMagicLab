@@ -51,29 +51,39 @@ MLX.ready(function () {
     const male = c.light ? '#b45309' : '#f59e0b', fem = c.light ? '#15803d' : '#4ade80', tube = c.ink;
     const petalCol = c.light ? 'rgba(219,39,119,0.18)' : 'rgba(244,114,182,0.22)', petalLine = c.light ? '#be185d' : '#f9a8d4';
     // stalk and receptacle
-    ctx.strokeStyle = c.light ? '#3f7a3a' : '#7bbf6a'; ctx.lineWidth = 6 * s; ctx.beginPath(); ctx.moveTo(X(0), Y(-70)); ctx.lineTo(X(0), Y(10)); ctx.stroke();
-    ctx.fillStyle = c.light ? 'rgba(63,122,58,0.35)' : 'rgba(123,191,106,0.35)'; ctx.beginPath(); ctx.ellipse(X(0), Y(18), 46 * s, 16 * s, 0, 0, Math.PI * 2); ctx.fill();
-    // sepals (green, below the petals)
-    [-1, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(X(d * 30), Y(22)); ctx.quadraticCurveTo(X(d * 92), Y(30), X(d * 104), Y(64)); ctx.quadraticCurveTo(X(d * 70), Y(40), X(d * 30), Y(30)); ctx.closePath(); ctx.fillStyle = c.light ? 'rgba(63,122,58,0.45)' : 'rgba(123,191,106,0.45)'; ctx.fill(); });
+    const A = MLX.art, GR = c.light ? '#5f9a45' : '#6fae55', PK = c.light ? '#e07aa8' : '#d9699c';
+    A.tube(ctx, (k) => { k.beginPath(); k.moveTo(X(0), Y(-90)); k.lineTo(X(0), Y(6)); }, 13 * s, GR);
+    ctx.fillStyle = A.cyl(ctx, X(-44), X(44), GR, true); ctx.beginPath(); ctx.moveTo(X(-7), Y(-12)); ctx.quadraticCurveTo(X(-12), Y(4), X(-46), Y(20)); ctx.quadraticCurveTo(X(-40), Y(36), X(0), Y(34)); ctx.quadraticCurveTo(X(40), Y(36), X(46), Y(20)); ctx.quadraticCurveTo(X(12), Y(4), X(7), Y(-12)); ctx.closePath(); ctx.fill();
     // petals (cut in half, so we see one on each side)
-    if (!done) [-1, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(X(d * 34), Y(28)); ctx.bezierCurveTo(X(d * 120), Y(60), X(d * 150), Y(190), X(d * 96), Y(240)); ctx.bezierCurveTo(X(d * 80), Y(170), X(d * 60), Y(80), X(d * 34), Y(40)); ctx.closePath(); ctx.fillStyle = petalCol; ctx.fill(); ctx.strokeStyle = petalLine; ctx.lineWidth = 1.4; ctx.stroke(); });
-    // nectaries at the base
-    [-1, 1].forEach(d => { ctx.fillStyle = c.light ? '#ca8a04' : '#fde047'; ctx.beginPath(); ctx.ellipse(X(d * 30), Y(32), 6 * s, 4 * s, 0, 0, Math.PI * 2); ctx.fill(); });
-    // stamens
     if (!done) [-1, 1].forEach(d => {
-      ctx.strokeStyle = male; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(d * 26), Y(34)); ctx.quadraticCurveTo(X(d * 44), Y(110), X(d * 54), Y(170)); ctx.stroke();
-      ctx.fillStyle = male; ctx.beginPath(); ctx.ellipse(X(d * 56), Y(180), 7 * s, 14 * s, d * 0.2, 0, Math.PI * 2); ctx.fill();
+      const petal = () => { ctx.beginPath(); ctx.moveTo(X(d * 36), Y(28)); ctx.bezierCurveTo(X(d * 128), Y(48), X(d * 176), Y(176), X(d * 112), Y(258)); ctx.bezierCurveTo(X(d * 82), Y(206), X(d * 66), Y(90), X(d * 36), Y(40)); ctx.closePath(); };
+      const g = ctx.createLinearGradient(X(d * 50), Y(60), X(d * 140), Y(200)); g.addColorStop(0, A.pale(PK, 0.55)); g.addColorStop(0.55, PK); g.addColorStop(1, A.dark(PK, 0.18));
+      petal(); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = A.dark(PK, 0.35); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.save(); petal(); ctx.clip(); ctx.strokeStyle = A.dark(PK, 0.3); ctx.globalAlpha = 0.55; ctx.lineWidth = 1;
+      for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(X(d * 38), Y(34)); ctx.bezierCurveTo(X(d * (78 + k * 9)), Y(74 - k * 4), X(d * (92 + k * 14)), Y(160 - k * 5), X(d * (100 + k * 9)), Y(250 - k * 14)); ctx.stroke(); } ctx.restore();
     });
-    // carpel: ovary with ovules, style, stigma
-    const ovH = done ? 95 : 70, ovW = done ? 46 : 32;
-    ctx.beginPath(); ctx.ellipse(X(0), Y(30 + ovH / 2), ovW * s, ovH / 2 * s, 0, 0, Math.PI * 2);
-    ctx.fillStyle = c.light ? 'rgba(22,163,74,0.18)' : 'rgba(74,207,107,0.2)'; ctx.fill(); ctx.strokeStyle = fem; ctx.lineWidth = 1.6; ctx.stroke();
-    const ovules = [[0, 48], [-12, 66], [12, 66], [0, 84]];
-    ovules.forEach(([u, v], i) => { ctx.beginPath(); ctx.ellipse(X(u), Y(v + (done ? 8 : 0)), (done ? 9 : 6) * s, (done ? 7 : 5) * s, 0, 0, Math.PI * 2); ctx.fillStyle = done ? (c.light ? '#92400e' : '#d6a35c') : c.stage; ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.stroke(); });
+    // sepals (green, below the petals)
+    [-1, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(X(d * 26), Y(16)); ctx.bezierCurveTo(X(d * 70), Y(10), X(d * 104), Y(30), X(d * 116), Y(72)); ctx.bezierCurveTo(X(d * 86), Y(52), X(d * 60), Y(38), X(d * 32), Y(32)); ctx.closePath(); const g = ctx.createLinearGradient(0, Y(70), 0, Y(12)); g.addColorStop(0, A.pale(GR, 0.25)); g.addColorStop(1, A.dark(GR, 0.25)); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = A.dark(GR, 0.4); ctx.lineWidth = 1.2; ctx.stroke(); });
+    // nectaries at the base
+    [-1, 1].forEach(d => { ctx.save(); ctx.translate(X(d * 38), Y(34)); ctx.scale(1.4, 1); A.ball(ctx, 0, 0, 5 * s, '#e0b321'); ctx.restore(); });
+    // stamens: filament, and an anther of two lobes with pollen
+    if (!done) [-1, 1].forEach(d => {
+      A.tube(ctx, (k) => { k.beginPath(); k.moveTo(X(d * 28), Y(34)); k.quadraticCurveTo(X(d * 46), Y(104), X(d * 55), Y(168)); }, 5.5 * s, c.light ? '#d9c06a' : '#d8c37a');
+      ctx.save(); ctx.translate(X(d * 56), Y(180)); ctx.rotate(d * 0.2); [-1, 1].forEach(q => { ctx.beginPath(); ctx.ellipse(q * 5 * s, 0, 6 * s, 16 * s, 0, 0, 7); ctx.fillStyle = A.cyl(ctx, (q * 5 - 6) * s, (q * 5 + 6) * s, '#e59a1c', true); ctx.fill(); ctx.strokeStyle = '#8f5a08'; ctx.lineWidth = 1; ctx.stroke(); });
+      ctx.fillStyle = '#ffe27a'; for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.arc((((k * 0.618) % 1) * 18 - 9) * s, (((k * 0.38) % 1) * 28 - 14) * s, 1.5 * s, 0, 7); ctx.fill(); } ctx.restore();
+    });
+    // carpel: ovary (cut open) with ovules, style, stigma
+    const ovH = done ? 95 : 70, ovW = done ? 56 : 40, FG = c.light ? '#74a83e' : '#7fb84a';
     if (!done) {
-      ctx.strokeStyle = fem; ctx.lineWidth = 7 * s; ctx.beginPath(); ctx.moveTo(X(0), Y(30 + ovH)); ctx.lineTo(X(0), Y(200)); ctx.stroke();
-      ctx.fillStyle = fem; ctx.beginPath(); ctx.ellipse(X(0), Y(206), 14 * s, 7 * s, 0, 0, Math.PI * 2); ctx.fill();
+      A.tube(ctx, (k) => { k.beginPath(); k.moveTo(X(0), Y(24 + ovH)); k.lineTo(X(0), Y(200)); }, 13 * s, FG);
+      [[-13, 203], [13, 203], [0, 207]].forEach(([u, v]) => { ctx.save(); ctx.translate(X(u), Y(v)); ctx.scale(1.35, 1); A.ball(ctx, 0, 0, 8.5 * s, '#a9c84f'); ctx.restore(); });
+      ctx.fillStyle = '#e8f3a8'; for (let k = -4; k <= 4; k++) { ctx.beginPath(); ctx.arc(X(k * 5.4), Y(215 - Math.abs(k) * 0.9), 1.6 * s, 0, 7); ctx.fill(); }
     }
+    const ov = (f) => { ctx.beginPath(); ctx.ellipse(X(0), Y(30 + ovH / 2), (ovW - f) * s, (ovH / 2 + 4 - f) * s, 0, 0, 7); };
+    ov(0); ctx.fillStyle = A.cyl(ctx, X(-ovW), X(ovW), done ? '#d0563c' : FG, true); ctx.fill(); ctx.strokeStyle = A.dark(done ? '#d0563c' : FG, 0.4); ctx.lineWidth = 1.5; ctx.stroke();
+    ov(done ? 11 : 7); ctx.fillStyle = done ? '#f6d9b0' : c.light ? '#eaf4d2' : '#35481f'; ctx.fill();
+    const ovules = [[0, 46], [-16, 64], [16, 64], [0, 82]];
+    ovules.forEach(([u, v]) => { const x = X(u), y = Y(v + (done ? 8 : 0)), r = (done ? 10 : 8.4) * s; ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.86); A.ball(ctx, 0, 0, r, done ? '#8a5226' : '#f0e2b8'); if (!done) { ctx.fillStyle = '#c98f9c'; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.5, r * 0.62, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#7d2f49'; ctx.beginPath(); ctx.arc(0, -r * 0.25, r * 0.2, 0, 7); ctx.fill(); } ctx.restore(); });
     // fertilisation sequence
     if (S.mode === 'fert' && !done) {
       const k = S.step + S.t;          // continuous progress 0..4

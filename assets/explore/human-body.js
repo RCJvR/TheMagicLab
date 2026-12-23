@@ -154,7 +154,7 @@
       'aria-label': L('Front view of the human body showing the organs of the head, chest and abdomen', 'Vooraansig van die menslike liggaam wat die organe van die kop, bors en buik toon') }, host);
     svg.style.cssText = 'display:block;width:100%;height:auto;max-height:560px;background:#040710;border-radius:10px;font-family:"Cabinet Grotesk",system-ui,sans-serif';
     const slide = window.MLFigScroll ? MLFigScroll(svg, 420) : null;   // phones: keep the labels readable
-    const g = el('g', { transform: 'translate(50,0)' }, svg);
+    const g = el('g', { transform: 'translate(50,0)' }, svg), S = MLShade(svg);
     // body + bony landmarks
     el('path', { d: outline(), fill: '#1b2234', stroke: 'rgba(210,218,245,.32)', 'stroke-width': 1.2 }, g);
     el('ellipse', { cx: 160, cy: 45, rx: 26, ry: 34, fill: '#1b2234', stroke: 'rgba(210,218,245,.32)', 'stroke-width': 1.2 }, g);
@@ -174,8 +174,8 @@
         grp.addEventListener('click', ev => { ev.stopPropagation(); opts.onPick(o.id); });
       }
       const col = SYS[o.sys].c;
-      if (o.tube) el('path', { d: o.d, fill: 'none', stroke: col, 'stroke-width': o.tube, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, grp);
-      else el('path', { d: o.d, fill: col, 'fill-opacity': o.tone || (o.back ? 0.55 : 0.88), stroke: col, 'stroke-width': 1 }, grp);
+      if (o.tube) S.tube(o.d, o.tube + 0.6, col, grp);
+      else S.shape(o.d, col, grp, { 'fill-opacity': o.tone || (o.back ? 0.7 : 1), 'stroke-width': 0.9 });
       if (o.extra) el('path', { d: o.extra, fill: 'none', stroke: 'rgba(4,7,16,.55)', 'stroke-width': 1 }, grp);
       if (o.rings) for (let y = 98; y <= 126; y += 4) el('path', { d: 'M156.5,' + y + ' L163.5,' + y, stroke: 'rgba(4,7,16,.5)', 'stroke-width': 1 }, grp);
       organEls.push({ o: o, grp: grp });

@@ -147,9 +147,8 @@ MLX.ready(function () {
       const ppm = 40, off = (S.s * ppm) % 20;
       ctx.lineWidth = 1; ctx.strokeStyle = c.line;
       for (let x = -off - 20; x < W + 20; x += 20) { ctx.beginPath(); ctx.moveTo(x, gy + 16); ctx.lineTo(x + 12, gy + 2); ctx.stroke(); }
-      ctx.fillStyle = P.block; ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1.5;
-      MLX.roundRect(ctx, cx - bw / 2, cy - bh / 2, bw, bh, 5); ctx.fill(); ctx.stroke();
-      text(ctx, S.m + ' kg', cx - bw / 2 + 8, cy - bh / 2 + 16, { size: 12, color: c.text2, mono: true });
+      MLX.art.crate(ctx, cx, cy + bh / 2, bw, bh);
+      ctx.fillStyle = 'rgba(20,14,8,0.72)'; MLX.roundRect(ctx, cx - bw / 2 + 3, cy - bh / 2 + 3, 46, 19, 4); ctx.fill(); text(ctx, S.m + ' kg', cx - bw / 2 + 7, cy - bh / 2 + 17, { size: 12, color: '#fff', mono: true });
       text(ctx, T.posR, 14, H - 14, { size: 12, color: c.text3 });
     } else {
       const th = F.th, tn = Math.tan(th);
@@ -175,9 +174,8 @@ MLX.ready(function () {
       const mx = Ax + base * 0.52, my = gy - hgt * 0.52;
       cx = mx + nx * bh / 2; cy = my + ny * bh / 2;
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(-th);
-      ctx.fillStyle = P.block; ctx.strokeStyle = c.lineHard; ctx.lineWidth = 1.5;
-      MLX.roundRect(ctx, -bw / 2, -bh / 2, bw, bh, 5); ctx.fill(); ctx.stroke();
-      text(ctx, S.m + ' kg', -bw / 2 + 8, -bh / 2 + 16, { size: 12, color: c.text2, mono: true });
+      MLX.art.crate(ctx, 0, bh / 2, bw, bh);
+      ctx.fillStyle = 'rgba(20,14,8,0.72)'; MLX.roundRect(ctx, -bw / 2 + 3, -bh / 2 + 3, 46, 19, 4); ctx.fill(); text(ctx, S.m + ' kg', -bw / 2 + 7, -bh / 2 + 17, { size: 12, color: '#fff', mono: true });
       ctx.restore();
       R = Math.min(H * 0.3, W * 0.22, (gy - 6 - cy) * maxF / F.w);   // the weight arrow must end above the ground
       text(ctx, T.posD, 14, H - 14, { size: 12, color: c.text3 });

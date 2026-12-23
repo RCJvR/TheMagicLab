@@ -50,24 +50,35 @@ MLX.ready(function () {
     else { app(0, W, H * 0.5); graph(0, W, H * 0.5, H * 0.5); }
   }
   function app(x0, w, H) {
-    const k = Math.max(1, Math.min(1.6, H / 260)), sx = x0 + w * 0.2, ty = H * 0.62, capY = ty + 40 * k;
-    // shoot: stem and leaves
-    ctx.strokeStyle = c.light ? '#3f7a3a' : '#7bbf6a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx, ty); ctx.lineTo(sx, ty - H * 0.36); ctx.stroke();
-    const leafA = 0.35 + 0.5 * parts(S).st;
-    for (let i = 0; i < 4; i++) { const y = ty - 26 * k - i * H * 0.1; [-1, 1].forEach(d => { ctx.fillStyle = c.light ? `rgba(63,122,58,${leafA})` : `rgba(123,191,106,${leafA})`; ctx.beginPath(); ctx.ellipse(sx + d * 24 * k, y - 6, 24 * k, 9 * k, d * -0.5, 0, Math.PI * 2); ctx.fill(); }); }
-    text(ctx, T.shoot, sx + 52 * k, ty - H * 0.36, { size: 12, color: c.text3 });
-    // sealed tube and capillary with scale
-    ctx.strokeStyle = c.glass; ctx.lineWidth = 1.6;
-    ctx.strokeRect(sx - 8, ty, 16, 40 * k);
-    const cx0 = sx + 8, cx1 = x0 + w - 24;
-    ctx.fillStyle = c.water; ctx.fillRect(sx - 7, ty + 1, 14, 40 * k - 2); ctx.fillRect(cx0, capY - 3, cx1 - cx0, 6);
-    ctx.beginPath(); ctx.moveTo(cx0, capY - 4); ctx.lineTo(cx1, capY - 4); ctx.moveTo(cx0, capY + 4); ctx.lineTo(cx1, capY + 4); ctx.stroke();
-    for (let mm = 0; mm <= 100; mm += 10) { const x = cx1 - mm / 100 * (cx1 - cx0 - 20); ctx.beginPath(); ctx.moveTo(x, capY + 5); ctx.lineTo(x, capY + (mm % 50 ? 9 : 13)); ctx.stroke(); if (mm % 50 === 0) text(ctx, String(mm), x, capY + 26, { size: 11, mono: true, align: 'center', color: c.text3 }); }
-    text(ctx, T.cap, (cx0 + cx1) / 2, capY + 44, { size: 12, align: 'center', color: c.text3 });
+    const A = MLX.art, k = Math.max(1, Math.min(1.6, H / 260)), sx = x0 + w * 0.22, ty = H * 0.66, capY = ty + 40 * k, open = parts(S).st;
+    // leafy shoot
+    const G = c.light ? '#4f8f3c' : '#5fa348', top = ty - H * 0.52;
+    A.tube(ctx, (q) => A.spline(q, [[sx, ty + 22 * k], [sx, ty - 20], [sx + 3, (ty + top) / 2], [sx - 1, top + 14]]), 7, G);
+    const len = Math.min(w * 0.2, 46 * k);
+    for (let i = 0; i < 4; i++) { const y = ty - 30 * k - i * H * 0.105, q = 1 - i * 0.12; [-1, 1].forEach((d) => A.leaf(ctx, sx + d * 2, y - (d > 0 ? 9 : 0), len * q, 22 * k * q, d > 0 ? -0.42 : Math.PI + 0.42, A.mix(G, '#9a8f3c', open < 0.2 ? 0.35 : 0))); }
+    A.leaf(ctx, sx - 1, top + 16, len * 0.62, 16 * k, -1.5, A.pale(G, 0.12));
+    text(ctx, T.shoot, sx + len + 8, top + 26, { size: 12, color: c.text2 });
+    // water vapour leaving the leaves: more when the stomata are open
+    ctx.fillStyle = c.light ? 'rgba(40,120,200,0.55)' : 'rgba(140,200,255,0.6)'; const nv = Math.round(parts(S).v * 0.8);
+    for (let i = 0; i < nv; i++) { const a = (i * 0.618) % 1, b = (i * 0.38 + S.pos * 0.02) % 1; ctx.beginPath(); ctx.arc(sx + (a * 2 - 1) * len * 1.15, ty - 34 * k - ((i * 0.27) % 1) * H * 0.34 - b * 22, 1.7, 0, 7); ctx.fill(); }
+    // glass tube with a rubber bung, joined to the capillary tube
+    const cx0 = sx, cx1 = x0 + w - 24, WT = c.light ? '#a8d4f2' : '#2f6d99';
+    const glass = (lw, col) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; };
+    ctx.fillStyle = c.light ? '#eef4f8' : '#26323b'; MLX.roundRect(ctx, sx - 13, ty, 26, 34 * k, 7); ctx.fill(); ctx.fillStyle = WT; MLX.roundRect(ctx, sx - 10, ty + 8, 20, 34 * k - 11, 5); ctx.fill();
+    glass(2, c.glass); MLX.roundRect(ctx, sx - 13, ty, 26, 34 * k, 7); ctx.stroke();
+    const pipe = () => { ctx.beginPath(); ctx.moveTo(cx0, ty + 34 * k - 2); ctx.lineTo(cx0, capY); ctx.lineTo(cx1, capY); };
+    glass(13, c.glass); pipe(); ctx.stroke(); glass(9.5, WT); pipe(); ctx.stroke(); glass(1.2, 'rgba(255,255,255,0.55)'); ctx.beginPath(); ctx.moveTo(cx0 + 8, capY - 3); ctx.lineTo(cx1 - 4, capY - 3); ctx.stroke();
+    ctx.fillStyle = A.cyl(ctx, sx - 15, sx + 15, '#8a4b35', true); ctx.beginPath(); ctx.moveTo(sx - 16, ty - 8); ctx.lineTo(sx + 16, ty - 8); ctx.lineTo(sx + 12, ty + 9); ctx.lineTo(sx - 12, ty + 9); ctx.closePath(); ctx.fill();
+    A.tube(ctx, (q) => { q.beginPath(); q.moveTo(sx, ty - 14); q.lineTo(sx, ty - 7); }, 7, G);
+    // ruler
+    const rx0 = cx1 - (cx1 - cx0 - 20); ctx.fillStyle = c.light ? '#f1d89a' : '#d8bd7c'; ctx.fillRect(rx0 - 10, capY + 10, cx1 - rx0 + 20, 26);
+    ctx.strokeStyle = '#4a3a17'; ctx.lineWidth = 1;
+    for (let mm = 0; mm <= 100; mm += 5) { const x = cx1 - mm / 100 * (cx1 - cx0 - 20); ctx.beginPath(); ctx.moveTo(x, capY + 10); ctx.lineTo(x, capY + (mm % 50 ? mm % 10 ? 14 : 17 : 20)); ctx.stroke(); if (mm % 50 === 0) text(ctx, String(mm), x, capY + 32, { size: 11, mono: true, weight: 700, align: 'center', color: '#3a2d10' }); }
+    text(ctx, T.cap, (cx0 + cx1) / 2, capY + 52, { size: 12, align: 'center', color: c.text2 });
     // the air bubble travels towards the shoot as water is taken up
     const bx = cx1 - S.pos / 100 * (cx1 - cx0 - 20);
-    ctx.fillStyle = c.stage; ctx.fillRect(bx - 6, capY - 3, 12, 6); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.strokeRect(bx - 6, capY - 3, 12, 6);
-    text(ctx, T.bubble, bx, capY - 10, { size: 11, align: 'center', color: c.ink });
+    MLX.roundRect(ctx, bx - 8, capY - 4.2, 16, 8.4, 4); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#3a4654'; ctx.lineWidth = 1.2; ctx.stroke();
+    text(ctx, T.bubble, Math.min(bx, x0 + w - 34), capY - 13, { size: 12, weight: 600, align: 'center', color: c.ink });
   }
   function graph(x0, w, y0, H) {
     const [lo, hi] = XR[S.plot];
