@@ -155,6 +155,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -239,32 +240,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Voorsiening-teenoor-vraag-simulator</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Stel nasionale vraag met die skuiwer, en skakel dan opwekkingsbronne aan of af om te probeer daaraan voldoen. Kyk na die lewendige meter — as vraag die beskikbare voorsiening oorskry, word 'n beurtkragstadium geaktiveer.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Die aanvraag piek op wintersaande. Watter bronne sal jy aanskakel om beurtkrag te vermy? <strong style="color:#f2f5f9">Toets dit dan:</strong> Verhoog die aanvraag en skakel bronne aan totdat die aanbod daaraan voldoen.</div>
-  <div class="sim-layout">
-    <div class="sim-canvas-wrap">
-      <h3>Netwerkbalans</h3>
-      <canvas id="gridCanvas" height="380" role="img" aria-label="Voorsiening-teenoor-vraag-simulator. Stel nasionale vraag met die skuiwer, en skakel dan opwekkingsbronne aan of af om te probeer daaraan voldoen. Kyk na die lewendige meter — as vraag die beskikbare voorsiening oorskry, word &#x27;n beurtkragstadium geaktiveer."></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card">
-        <div id="lbl-demandSlider" class="ctrl-label">Nasionale Vraag</div>
-        <div class="slider-row">
-          <input aria-labelledby="lbl-demandSlider" type="range" id="demandSlider" min="4000" max="34000" step="500" value="20000" oninput="onDemandChange()">
-        </div>
-        <div class="slider-val" id="demandVal" style="text-align:center;font-size:14px;margin-top:4px">20 000 MW</div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Opwekkingsbronne Aanlyn</div>
-        <div id="sourceList"></div>
-      </div>
-      <div class="status-box status-ok" id="statusBox">
-        <div class="status-label">Netwerkstatus</div>
-        <div class="status-value" id="statusValue">Voorsiening Voldoen aan Vraag</div>
-      </div>
-      <div class="info-box" id="infoBox"><strong>Wenk:</strong> Steenkool en kernkrag verskaf bestendige basislading-krag. Hernubare bronne voeg kapasiteit by, maar is kleiner in skaal. Probeer bronne afskakel om te sien hoe vinnig 'n tekort verskyn.</div>
-    </div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Balanseer Suid-Afrika se elektrisiteitsaanbod teen die vraag deur ’n hele dag, volg elektrisiteit van die kragstasie tot jou huis, en sien wat spaar in spitstyd doen.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Die aanvraag piek op wintersaande. Watter bronne sal jy aanskakel om beurtkrag te vermy? <strong style="color:#f2f5f9">Toets dit dan:</strong> Die vraag is die hoogste op winteraande. Waarom kan sonkrag nie om 19:00 help nie, en wat anders kan beurtkrag voorkom?</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/electricity-supply.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -315,160 +295,7 @@ function switchTab(id, btn) {
   if (id === 'explore') setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
 }
 
-/* ---- Supply vs demand simulator ---- */
-const SOURCES = [
-  { id: 'coal',      name: 'Steenkool (basislading)', mw: 18000, on: true  },
-  { id: 'nuclear',   name: 'Kern (Koeberg)',           mw: 1800,  on: true  },
-  { id: 'hydro',     name: 'Waterkrag',                mw: 1200,  on: true  },
-  { id: 'renewables',name: 'Son & wind',               mw: 4500,  on: false }
-];
-
-let demand = 20000;
-
-function onDemandChange() {
-  demand = +document.getElementById('demandSlider').value;
-  document.getElementById('demandVal').textContent = demand.toLocaleString() + ' MW';
-  updateStatus();
-}
-
-function toggleSource(id) {
-  const s = SOURCES.find(s => s.id === id);
-  s.on = !s.on;
-  buildSourceList();
-  updateStatus();
-}
-
-function buildSourceList() {
-  const div = document.getElementById('sourceList');
-  div.innerHTML = SOURCES.map(s => `
-    <div class="source-row">
-      <div class="source-info">
-        <div class="source-name">${s.name}</div>
-        <div class="source-mw">${s.mw.toLocaleString()} MW kapasiteit</div>
-      </div>
-      <button class="src-toggle ${s.on ? 'on' : ''}" onclick="toggleSource('${s.id}')" aria-label="Wissel ${s.name} om"></button>
-    </div>`).join('');
-}
-
-function totalSupply() {
-  return SOURCES.filter(s => s.on).reduce((sum, s) => sum + s.mw, 0);
-}
-
-function loadSheddingStage(shortfall) {
-  if (shortfall <= 0) return 0;
-  return Math.min(8, Math.ceil(shortfall / 1000));
-}
-
-function updateStatus() {
-  const supply = totalSupply();
-  const shortfall = demand - supply;
-  const box = document.getElementById('statusBox');
-  const val = document.getElementById('statusValue');
-  if (shortfall <= 0) {
-    box.className = 'status-box status-ok';
-    val.textContent = 'Voorsiening Voldoen aan Vraag';
-  } else {
-    const stage = loadSheddingStage(shortfall);
-    box.className = 'status-box status-warn';
-    val.textContent = `Beurtkrag — Stadium ${stage}`;
-  }
-  drawGrid(supply, demand);
-}
-
-/* ---- Canvas visual ---- */
-const gridCanvas = document.getElementById('gridCanvas');
-const gridCtx = gridCanvas.getContext('2d');
-
-function resizeGrid() {
-  const W = gridCanvas.offsetWidth || 560;
-  const H = 380;
-  gridCanvas.width = W * (window.devicePixelRatio || 1);
-  gridCanvas.height = H * (window.devicePixelRatio || 1);
-  gridCtx.setTransform(1,0,0,1,0,0);
-  gridCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
-  drawGrid(totalSupply(), demand);
-}
-
-function drawGrid(supply, demandVal) {
-  const W = gridCanvas.offsetWidth || 560;
-  const H = 380;
-  gridCtx.clearRect(0, 0, W, H);
-
-  const maxScale = 34000;
-  const barW = 140;
-  const barMaxH = 260;
-  const baseY = H - 50;
-
-  // Supply bar
-  const supplyH = Math.min(barMaxH, (supply / maxScale) * barMaxH);
-  const supplyX = W * 0.30 - barW / 2;
-  const supplyGrad = gridCtx.createLinearGradient(0, baseY - supplyH, 0, baseY);
-  supplyGrad.addColorStop(0, 'rgba(74,222,128,0.9)');
-  supplyGrad.addColorStop(1, 'rgba(34,197,94,0.5)');
-  gridCtx.fillStyle = supplyGrad;
-  gridCtx.beginPath();
-  gridCtx.roundRect(supplyX, baseY - supplyH, barW, supplyH, [8,8,0,0]);
-  gridCtx.fill();
-
-  // Demand bar
-  const demandH = Math.min(barMaxH, (demandVal / maxScale) * barMaxH);
-  const demandX = W * 0.70 - barW / 2;
-  const demandGrad = gridCtx.createLinearGradient(0, baseY - demandH, 0, baseY);
-  demandGrad.addColorStop(0, 'rgba(251,191,36,0.9)');
-  demandGrad.addColorStop(1, 'rgba(251,191,36,0.45)');
-  gridCtx.fillStyle = demandGrad;
-  gridCtx.beginPath();
-  gridCtx.roundRect(demandX, baseY - demandH, barW, demandH, [8,8,0,0]);
-  gridCtx.fill();
-
-  // Baseline
-  gridCtx.strokeStyle = 'rgba(255,255,255,0.15)';
-  gridCtx.lineWidth = 1;
-  gridCtx.beginPath();
-  gridCtx.moveTo(40, baseY);
-  gridCtx.lineTo(W - 40, baseY);
-  gridCtx.stroke();
-
-  // Labels
-  gridCtx.font = 'bold 13px "Cabinet Grotesk",sans-serif';
-  gridCtx.textAlign = 'center';
-  gridCtx.fillStyle = '#86efac';
-  gridCtx.fillText('Voorsiening', W * 0.30, baseY + 22);
-  gridCtx.fillStyle = '#fcd34d';
-  gridCtx.fillText('Vraag', W * 0.70, baseY + 22);
-
-  gridCtx.font = '11px "JetBrains Mono",monospace';
-  gridCtx.fillStyle = 'rgba(210,218,245,0.75)';
-  gridCtx.fillText(supply.toLocaleString() + ' MW', W * 0.30, baseY - supplyH - 10);
-  gridCtx.fillText(demandVal.toLocaleString() + ' MW', W * 0.70, baseY - demandH - 10);
-
-  // Shortfall indicator
-  const shortfall = demandVal - supply;
-  if (shortfall > 0) {
-    gridCtx.fillStyle = 'rgba(248,113,113,0.9)';
-    gridCtx.font = 'bold 12px "JetBrains Mono",monospace';
-    gridCtx.fillText(`Tekort: ${shortfall.toLocaleString()} MW`, W / 2, 30);
-  } else {
-    gridCtx.fillStyle = 'rgba(74,222,128,0.9)';
-    gridCtx.font = 'bold 12px "JetBrains Mono",monospace';
-    gridCtx.fillText(`Reserwemarge: ${Math.abs(shortfall).toLocaleString()} MW`, W / 2, 30);
-  }
-
-  // Background grid lines
-  gridCtx.strokeStyle = 'rgba(255,255,255,0.03)';
-  for (let y = 60; y < baseY; y += 40) {
-    gridCtx.beginPath();
-    gridCtx.moveTo(40, y);
-    gridCtx.lineTo(W - 40, y);
-    gridCtx.stroke();
-  }
-}
-
-window.addEventListener('resize', resizeGrid);
-buildSourceList();
-resizeGrid();
-updateStatus();
-
+// the simulation is assets/explore/electricity-supply.js
 /* ---- Practice ---- */
 const QUESTIONS = [
   {
