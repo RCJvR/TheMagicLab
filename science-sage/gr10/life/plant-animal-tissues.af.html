@@ -153,7 +153,8 @@
 .wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}
 .wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}
 @media print{.wb-memo{display:none!important}}
-</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -210,17 +211,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Plantweefselverkenner</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Klik op elke weefseltipe om 'n vereenvoudigde dwarssnit te sien en sy funksie te leer.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Watter weefsel vervoer water op in 'n plant, en hoe moet sy selle lyk om daardie werk te doen? <strong style="color:#f2f5f9">Toets dit dan:</strong> Klik op elke weefseltipe en vergelyk die vorm van sy selle met sy funksie.</div>
-  <div class="explore-layout">
-    <div class="tissue-list" id="tissueList"></div>
-    <div class="tissue-panel">
-      <div class="tissue-canvas-wrap"><canvas id="tissueCanvas" height="220" role="img" aria-label="Plantweefselverkenner. Klik op elke weefseltipe om &#x27;n vereenvoudigde dwarssnit te sien en sy funksie te leer."></canvas></div>
-      <div class="tissue-name" id="tName">Meristematiese weefsel</div>
-      <div class="tissue-loc" id="tLoc">WORTEL- EN LOOTPUNTE</div>
-      <div class="tissue-desc" id="tDesc">Klein, digte, ongedifferensieerde selle wat vinnig deur mitose deel en nuwe selle vir lengtegroei produseer.</div>
-    </div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Kies ’n plant- of dierweefsel om dit te sien soos dit onder ’n mikroskoop lyk, met sy dele benoem. Lees waar dit voorkom en hoe sy struktuur by sy funksie pas.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Watter weefsel vervoer water op in 'n plant, en hoe moet sy selle lyk om daardie werk te doen? <strong style="color:#f2f5f9">Toets dit dan:</strong> Kies Xileem en vergelyk die vorm van sy selle met sy werk, probeer dan die ander plant- en dierweefsels op dieselfde manier.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/tissues.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -273,123 +268,7 @@ function switchTab(id,btn){
   if(id==='explore' && typeof resizeCanvas==='function') resizeCanvas();
 }
 
-/* ═══════════════════════════════════════════════
-   PLANT TISSUE EXPLORER
-═══════════════════════════════════════════════ */
-const TISSUES = [
-  {id:'meristem', name:'Meristematiese weefsel', loc:'Wortel- en lootpunte', color:'#86efac',
-   desc:'Klein, digte, ongedifferensieerde selle wat vinnig deur mitose deel en nuwe selle vir lengtegroei produseer.',
-   draw:(ctx,W,H)=>{
-     for(let r=0;r<5;r++) for(let c=0;c<7;c++){
-       ctx.strokeStyle='rgba(134,239,172,0.7)'; ctx.lineWidth=1.5;
-       ctx.strokeRect(20+c*(W-40)/7, 20+r*(H-40)/5, (W-40)/7-3, (H-40)/5-3);
-     }
-   }},
-  {id:'epidermis', name:'Epidermis', loc:'Buitenste oppervlak van hele plant', color:'#4ade80',
-   desc:'\'n Enkele beskermende laag van plat, digby-passende selle wat die hele plant bedek, dikwels bedek met \'n waslagie (kutikula) om waterverlies te verminder.',
-   draw:(ctx,W,H)=>{
-     for(let c=0;c<10;c++){
-       ctx.strokeStyle='rgba(74,222,128,0.8)'; ctx.lineWidth=1.5;
-       ctx.strokeRect(10+c*(W-20)/10, H*0.35, (W-20)/10-2, H*0.25);
-     }
-     ctx.fillStyle='rgba(74,222,128,0.15)'; ctx.fillRect(10,H*0.35,W-20,H*0.25);
-     ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.strokeRect(10,H*0.15,W-20,H*0.6);
-   }},
-  {id:'parenchyma', name:'Parenchiem', loc:'Blare, stamme, wortels (opvulling)', color:'#a3e635',
-   desc:'Losweg-gepakte, redelik ronde selle met dun wande en groot lugruimtes tussen hulle — gebruik vir berging en, in blare, fotosintese.',
-   draw:(ctx,W,H)=>{
-     for(let r=0;r<4;r++) for(let c=0;c<6;c++){
-       const x=25+c*(W-50)/6+(r%2)*10, y=25+r*(H-50)/4;
-       ctx.beginPath(); ctx.arc(x,y,14,0,Math.PI*2);
-       ctx.strokeStyle='rgba(163,230,53,0.75)'; ctx.lineWidth=1.5; ctx.stroke();
-     }
-   }},
-  {id:'collenchyma', name:'Kollenchiem', loc:'Jong, groeiende stamme', color:'#facc15',
-   desc:'Lewende selle met ongelyk verdikte wande (dikker by die hoeke) wat buigsame ondersteuning bied aan dele van die plant wat nog groei.',
-   draw:(ctx,W,H)=>{
-     for(let r=0;r<3;r++) for(let c=0;c<5;c++){
-       const x=25+c*(W-50)/5, y=30+r*(H-60)/3;
-       ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+30,y); ctx.lineTo(x+30,y+30); ctx.lineTo(x,y+30); ctx.closePath();
-       ctx.strokeStyle='rgba(250,204,21,0.75)'; ctx.lineWidth=1.5; ctx.stroke();
-       [[x,y],[x+30,y],[x+30,y+30],[x,y+30]].forEach(([cx,cy])=>{
-         ctx.beginPath(); ctx.arc(cx,cy,4,0,Math.PI*2); ctx.fillStyle='rgba(250,204,21,0.55)'; ctx.fill();
-       });
-     }
-   }},
-  {id:'sclerenchyma', name:'Sklerenchiem', loc:'Volwasse stamme, saadhulle', color:'#f97316',
-   desc:'Selle met baie dik, verharde (verhoute) wande. Hierdie selle is dood by volwassenheid, maar die rigiede wande wat hulle agterlaat, bied sterk, permanente ondersteuning.',
-   draw:(ctx,W,H)=>{
-     for(let r=0;r<3;r++) for(let c=0;c<5;c++){
-       const x=25+c*(W-50)/5, y=30+r*(H-60)/3;
-       ctx.fillStyle='rgba(249,115,22,0.30)';
-       ctx.fillRect(x,y,30,30);
-       ctx.strokeStyle='rgba(249,115,22,0.85)'; ctx.lineWidth=2.5; ctx.strokeRect(x,y,30,30);
-     }
-   }},
-  {id:'xylem', name:'Xileem', loc:'Wortels, stamme, blare (vaatweefsel)', color:'#60a5fa',
-   desc:'Hol buise, gemaak van dooie selle wat end-aan-end saamgevoeg is, wat water en opgeloste minerale opwaarts vanaf die wortels vervoer.',
-   draw:(ctx,W,H)=>{
-     for(let c=0;c<4;c++){
-       const x=30+c*(W-60)/4+20;
-       ctx.beginPath(); ctx.moveTo(x,20); ctx.lineTo(x,H-20); ctx.strokeStyle='rgba(96,165,250,0.85)'; ctx.lineWidth=10; ctx.stroke();
-       ctx.strokeStyle='rgba(255,255,255,0.4)'; ctx.lineWidth=1;
-       // Xylem vessels are continuous open tubes (no end walls); the walls carry spiral bands of lignin
-       for(let y=22;y<H-24;y+=12){ ctx.beginPath(); ctx.moveTo(x-5,y); ctx.lineTo(x+5,y+6); ctx.stroke(); }
-     }
-   }},
-  {id:'phloem', name:'Floëem', loc:'Wortels, stamme, blare (vaatweefsel)', color:'#f472b6',
-   desc:'Lewende selle gerangskik in buise (sifbuise met begeleidende selle) wat vervaardigde voedsel (suikers) van blare na die res van die plant vervoer.',
-   draw:(ctx,W,H)=>{
-     for(let c=0;c<4;c++){
-       const x=30+c*(W-60)/4+20;
-       ctx.beginPath(); ctx.moveTo(x,20); ctx.lineTo(x,H-20); ctx.strokeStyle='rgba(244,114,182,0.5)'; ctx.lineWidth=9; ctx.stroke();
-       // Sieve tubes are divided by perforated end walls (sieve plates); a narrow companion cell runs beside each
-       for(let y=48;y<H-24;y+=46){
-         ctx.setLineDash([2,2]); ctx.strokeStyle='rgba(255,255,255,0.75)'; ctx.lineWidth=1.5;
-         ctx.beginPath(); ctx.moveTo(x-5,y); ctx.lineTo(x+5,y); ctx.stroke(); ctx.setLineDash([]);
-       }
-       ctx.strokeStyle='rgba(244,114,182,0.9)'; ctx.lineWidth=3;
-       ctx.beginPath(); ctx.moveTo(x+9,24); ctx.lineTo(x+9,H-24); ctx.stroke();
-       for(let y=34;y<H-24;y+=46){ ctx.beginPath(); ctx.arc(x+9,y,2.2,0,Math.PI*2); ctx.fillStyle='#fde68a'; ctx.fill(); }
-     }
-   }},
-];
-let activeTissue = TISSUES[0];
-
-function buildTissueList(){
-  document.getElementById('tissueList').innerHTML = TISSUES.map(t=>`
-    <button class="tissue-btn" id="tb_${t.id}" onclick="selectTissue('${t.id}')">
-      <span class="tissue-dot" style="background:${t.color}"></span>${t.name}
-    </button>`).join('');
-  document.getElementById('tb_'+activeTissue.id).classList.add('active');
-}
-function selectTissue(id){
-  activeTissue = TISSUES.find(t=>t.id===id);
-  document.querySelectorAll('.tissue-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tb_'+id).classList.add('active');
-  document.getElementById('tName').textContent = activeTissue.name;
-  document.getElementById('tLoc').textContent = activeTissue.loc.toUpperCase();
-  document.getElementById('tDesc').textContent = activeTissue.desc;
-  drawTissue();
-}
-
-const canvas = document.getElementById('tissueCanvas');
-const ctx = canvas.getContext('2d');
-let W,H;
-function resizeCanvas(){
-  W = canvas.offsetWidth || 500; H = 220;
-  canvas.width = W*devicePixelRatio; canvas.height = H*devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  drawTissue();
-}
-function drawTissue(){
-  ctx.clearRect(0,0,W,H);
-  activeTissue.draw(ctx,W,H);
-}
-window.addEventListener('resize', resizeCanvas);
-buildTissueList();
-resizeCanvas();
-
+function resizeCanvas(){} var canvas; // the simulation is assets/explore/tissues.js
 /* ═══════════════════════════════════════════════
    PRACTICE
 ═══════════════════════════════════════════════ */
