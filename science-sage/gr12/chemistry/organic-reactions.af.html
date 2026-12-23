@@ -129,7 +129,8 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -287,38 +288,10 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 
 <!-- VERKEN-OORTJIE -->
 <div id="tab-explore" class="tab-panel">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Kies 'n reagens en reaksietipe. Voorspel die produk se naam en funksionele groep voordat jy kyk. <strong style="color:#f2f5f9">Toets dit dan:</strong> Kontroleer dan die gebalanseerde vergelyking en die toestande.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Reaksiebouer &mdash; Kies reagens en reaksietipe om die gebalanseerde vergelyking te sien</h3>
-      <canvas id="rxnCanvas" height="340" role="img" aria-label="Reaksiebouer — Kies reagens en reaksietipe om die gebalanseerde vergelyking te sien"></canvas>
-    </div>
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Bou &rsquo;n Reaksie</div>
-        <label for="reactantType" style="font-size:12px;color:var(--text);display:block;margin-bottom:4px">Reagenstipe</label>
-        <select class="sim-select" id="reactantType" onchange="updateReaction()">
-          <option value="alkene">Alkeen (eteen, CH₂=CH₂)</option>
-          <option value="alkane">Alkaan (metaan, CH₄)</option>
-          <option value="alcohol">Alkohol (etanol)</option>
-          <option value="haloalkane">Haloalkaan (broometaan)</option>
-          <option value="ester">Ester (etieletanoaat)</option>
-        </select>
-        <label for="reactionType" style="font-size:12px;color:var(--text);display:block;margin-bottom:4px;margin-top:8px">Reaksietipe</label>
-        <select class="sim-select" id="reactionType" onchange="updateReaction()">
-          <option value="">-- Kies reaksie --</option>
-        </select>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Vergelyking &amp; Toestande</div>
-        <div class="readout-grid" style="grid-template-columns:1fr">
-          <div class="readout"><div class="readout-label">Gebalanseerde Vergelyking</div><div class="readout-val" id="rxnEquation" style="font-size:11px;line-height:1.6;white-space:pre-line">Kies &rsquo;n reagens en reaksietipe.</div></div>
-          <div class="readout"><div class="readout-label">Toestande</div><div class="readout-val" id="rxnConditions" style="font-size:11px">--</div></div>
-          <div class="readout"><div class="readout-label">Reaksieklas</div><div class="readout-val" id="rxnClass" style="font-size:11px">--</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Kies 'n reagens en reaksietipe. Voorspel die produk se naam en funksionele groep voordat jy kyk. <strong style="color:#f2f5f9">Toets dit dan:</strong> Voorspel die produk, die reaksiesoort en die toestande voordat jy op ’n pyl tik. Kyk dan na die vergelyking, en skakel oor na 3 C om Markovnikov se reël te sien.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/organic-reactions.js"></script>
 </div>
 
 <!-- OEFENING-OORTJIE -->
@@ -413,203 +386,7 @@ function switchTab(id, btn) {
   if (id === 'explore') setTimeout(() => { updateReaction(); }, 50);
 }
 
-// ─── Reaksiebouer ─────────────────────────────────────────────────────────
-const REACTIONS = {
-  alkene: {
-    label: 'Alkeen (eteen)',
-    types: {
-      add_h2: { label: 'Hidrogenering (+ H₂)', eq: 'CH₂=CH₂ + H₂ → CH₃CH₃\n(eteen → etaan)', cond: 'Ni-katalisator, ~150°C', cls: 'Addisie' },
-      add_hbr: { label: 'Hidrohalogenering (+ HBr)', eq: 'CH₂=CH₂ + HBr → CH₃CH₂Br\n(eteen → broometaan)', cond: 'Kamertemperatuur, geen katalisator', cls: 'Addisie (Markovnikov)' },
-      add_h2o: { label: 'Hidrasie (+ H₂O)', eq: 'CH₂=CH₂ + H₂O → CH₃CH₂OH\n(eteen → etanol)', cond: 'H₃PO₄-katalisator, 300°C, 60 atm', cls: 'Addisie' },
-      add_br2: { label: 'Halogenering (+ Br₂)', eq: 'CH₂=CH₂ + Br₂ → CH₂BrCH₂Br\n(eteen → 1,2-dibroometaan)', cond: 'Kamertemperatuur, broomwater', cls: 'Addisie (toets vir onversadigdheid)' }
-    }
-  },
-  alkane: {
-    label: 'Alkaan (metaan)',
-    types: {
-      sub_cl2: { label: 'Vrye-radikaal-chlorering', eq: 'CH₄ + Cl₂ → CH₃Cl + HCl\n(metaan → chloormetaan)', cond: 'UV-lig (hν)', cls: 'Substitusie (vrye radikaal)' },
-      combustion_c: { label: 'Volledige verbranding', eq: 'CH₄ + 2O₂ → CO₂ + 2H₂O\n(volledig, oormaat suurstof)', cond: 'Ontstekingsbron, oormaat O₂', cls: 'Verbranding' },
-      combustion_i: { label: 'Onvolledige verbranding', eq: '2CH₄ + 3O₂ → 2CO + 4H₂O\n(onvolledig, beperkte suurstof)', cond: 'Ontsteking, beperkte O₂', cls: 'Verbranding (onvolledig)' }
-    }
-  },
-  alcohol: {
-    label: 'Alkohol (etanol)',
-    types: {
-      elim: { label: 'Dehidrasie → alkeen', eq: 'CH₃CH₂OH → CH₂=CH₂ + H₂O\n(etanol → eteen)', cond: 'Gekons. H₂SO₄, 180°C', cls: 'Eliminasie (dehidrasie)' },
-      ester: { label: 'Verestering met etaansuur', eq: 'CH₃COOH + CH₃CH₂OH ⇌ CH₃COOCH₂CH₃ + H₂O\n(→ etieletanoaat)', cond: 'Gekons. H₂SO₄-katalisator, terugvloei', cls: 'Verestering (omkeerbaar)' },
-      oxidation: { label: 'Oksidasie na aldehied/suur', eq: 'CH₃CH₂OH → [O] → CH₃CHO → [O] → CH₃COOH\n(etanol → etanal → etaansuur)', cond: 'K₂Cr₂O₇/H₂SO₄ (aangesuurde dichromaat)', cls: 'Oksidasie' }
-    }
-  },
-  haloalkane: {
-    label: 'Haloalkaan (broometaan)',
-    types: {
-      sub_oh: { label: 'Substitusie met NaOH(aq)', eq: 'CH₃CH₂Br + NaOH(aq) → CH₃CH₂OH + NaBr\n(→ etanol)', cond: 'NaOH waterig, terugvloei', cls: 'Nukleofiliese substitusie (SN2)' },
-      elim_koh: { label: 'Eliminasie met KOH/etanol', eq: 'CH₃CH₂Br + KOH(etanol) → CH₂=CH₂ + KBr + H₂O\n(→ eteen)', cond: 'KOH in etanol, terugvloei', cls: 'Eliminasie (E2)' }
-    }
-  },
-  ester: {
-    label: 'Ester (etieletanoaat)',
-    types: {
-      acid_hyd: { label: 'Suurhidrolise', eq: 'CH₃COOC₂H₅ + H₂O ⇌ CH₃COOH + C₂H₅OH\n(omkeerbaar)', cond: 'Verdunde H₂SO₄, terugvloei', cls: 'Hidrolise (suur)' },
-      base_hyd: { label: 'Basishidrolise (versaping)', eq: 'CH₃COOC₂H₅ + NaOH → CH₃COO⁻Na⁺ + C₂H₅OH\n(onomkeerbaar)', cond: 'NaOH(aq), terugvloei', cls: 'Hidrolise (basis / versaping)' }
-    }
-  }
-};
-
-function updateReaction() {
-  const rt = document.getElementById('reactantType').value;
-  const rxnSel = document.getElementById('reactionType');
-  // Werk reaksie-opsies by
-  const data = REACTIONS[rt];
-  rxnSel.innerHTML = '<option value="">-- Kies reaksie --</option>';
-  if (data) {
-    Object.entries(data.types).forEach(([key, val]) => {
-      const opt = document.createElement('option');
-      opt.value = key; opt.textContent = val.label;
-      rxnSel.appendChild(opt);
-    });
-  }
-  showReaction();
-}
-
-function showReaction() {
-  const rt = document.getElementById('reactantType').value;
-  const rxnKey = document.getElementById('reactionType').value;
-  if (!rt || !rxnKey || !REACTIONS[rt] || !REACTIONS[rt].types[rxnKey]) {
-    document.getElementById('rxnEquation').textContent = 'Kies \'n reagens en reaksietipe hierbo.';
-    document.getElementById('rxnConditions').textContent = '--';
-    document.getElementById('rxnClass').textContent = '--';
-    drawRxnCanvas('Kies \'n reaksie hierbo.');
-    return;
-  }
-  const rxn = REACTIONS[rt].types[rxnKey];
-  document.getElementById('rxnEquation').textContent = rxn.eq;
-  document.getElementById('rxnConditions').textContent = rxn.cond;
-  document.getElementById('rxnClass').textContent = rxn.cls;
-  drawRxnCanvas(rxn.eq, rxn.cls, rxn.cond);
-}
-
-document.getElementById('reactionType').addEventListener('change', showReaction);
-
-function drawRxnCanvas(eq, cls, cond) {
-  const canvas = document.getElementById('rxnCanvas');
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const cssW = canvas.offsetWidth || 700;
-  const cssH = 340;
-  canvas.width = cssW * dpr;
-  canvas.height = cssH * dpr;
-  canvas.style.height = cssH + 'px';
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(dpr, dpr);
-  const W = cssW, H = cssH;
-  ctx.clearRect(0,0,W,H);
-
-  // Agtergrondgradiënt
-  const grd = ctx.createRadialGradient(W/2, H/2, 10, W/2, H/2, W*0.6);
-  grd.addColorStop(0, 'rgba(20,184,166,0.04)');
-  grd.addColorStop(1, 'transparent');
-  ctx.fillStyle = grd;
-  ctx.fillRect(0,0,W,H);
-
-  if (!cls) {
-    ctx.fillStyle = 'rgba(210,218,245,0.3)';
-    ctx.font = '14px "Cabinet Grotesk",sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(eq, W/2, H/2);
-    return;
-  }
-
-  // Teken reaksiediagram: reaktante → produkte
-  const lines = eq.split('\n');
-  const mainEq = lines[0];
-  const parts = mainEq.split(/→|⇌/);
-  const arrow = mainEq.includes('⇌') ? '⇌' : '→';
-
-  const lhs = parts[0] ? parts[0].trim() : '';
-  const rhs = parts[1] ? parts[1].trim() : '';
-
-  // Klas-kenteken
-  ctx.fillStyle = 'rgba(20,184,166,0.12)';
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(W/2 - 120, 16, 240, 28, 8);
-  else ctx.rect(W/2-120, 16, 240, 28);
-  ctx.fill();
-  ctx.fillStyle = '#2dd4bf';
-  ctx.font = '700 11px "JetBrains Mono",monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(cls, W/2, 35);
-
-  // Reaktante-blokkie
-  const boxH = 60, boxW = Math.min(260, W * 0.35);
-  const lbx = W * 0.12, rbx = W * 0.88 - boxW;
-  const bY = H * 0.42;
-
-  drawBox(ctx, lbx, bY, boxW, boxH, '#f97316', lhs, 'REAKTANT(E)');
-  drawBox(ctx, rbx, bY, boxW, boxH, '#34d399', rhs, 'PRODUK(TE)');
-
-  // Pyl
-  const ax1 = lbx + boxW + 10, ax2 = rbx - 10;
-  const aY = bY + boxH/2;
-  ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(ax1, aY); ctx.lineTo(ax2, aY); ctx.stroke();
-  // Pylkop
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
-  ctx.beginPath(); ctx.moveTo(ax2, aY); ctx.lineTo(ax2-10, aY-5); ctx.lineTo(ax2-10, aY+5); ctx.closePath(); ctx.fill();
-  if (arrow === '⇌') {
-    ctx.beginPath(); ctx.moveTo(ax1, aY+4); ctx.lineTo(ax1+10, aY-1); ctx.lineTo(ax1+10, aY+9); ctx.closePath(); ctx.fill();
-  }
-
-  // Toestande-etiket op pyl
-  if (cond) {
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = '10px "JetBrains Mono",monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(cond, (ax1+ax2)/2, aY - 14);
-  }
-
-  // Pyl-etiket
-  ctx.fillStyle = 'rgba(210,218,245,0.5)';
-  ctx.font = '700 16px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(arrow, (ax1+ax2)/2, aY + 5);
-
-  // Volledige vergelyking onderaan
-  if (lines[1]) {
-    ctx.fillStyle = 'rgba(210,218,245,0.45)';
-    ctx.font = '11px "JetBrains Mono",monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(lines[1], W/2, H - 18);
-  }
-}
-
-function drawBox(ctx, x, y, w, h, color, label, title) {
-  ctx.fillStyle = color + '18';
-  ctx.strokeStyle = color + 'aa';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(x, y, w, h, 10);
-  else ctx.rect(x, y, w, h);
-  ctx.fill(); ctx.stroke();
-  ctx.fillStyle = color;
-  ctx.font = '700 9px "JetBrains Mono",monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(title, x + w/2, y + 14);
-  ctx.fillStyle = '#fff';
-  ctx.font = '600 11px "JetBrains Mono",monospace';
-  const maxW = w - 16;
-  const words = label.split(' ');
-  let line = '', lines2 = [], lineY = y + 30;
-  words.forEach(w2 => {
-    const test = line ? line + ' ' + w2 : w2;
-    if (ctx.measureText(test).width > maxW && line) { lines2.push(line); line = w2; }
-    else line = test;
-  });
-  if (line) lines2.push(line);
-  lines2.forEach((l, i) => ctx.fillText(l, x + w/2, lineY + i * 14));
-}
-
+function updateReaction(){} // the simulation is assets/explore/organic-reactions.js
 // ─── Oefeningsvrae ───────────────────────────────────────────────────────
 const NSC_QUESTIONS = [
   {
