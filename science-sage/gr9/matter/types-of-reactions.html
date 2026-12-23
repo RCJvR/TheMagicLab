@@ -166,6 +166,7 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -275,27 +276,10 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Which type of reaction follows the pattern A + BC → AC + B? <strong style="color:#f2f5f9">Then test it:</strong> Click each reaction type and match the pattern.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Reaction Type Simulator</h3>
-      <canvas id="cv" height="320" role="img" aria-label="Reaction Type Simulator"></canvas>
-    </div>
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Reaction Type</div>
-        <button class="mode-btn active" onclick="setMode('synthesis',this)">Synthesis</button>
-        <button class="mode-btn" onclick="setMode('decomposition',this)">Decomposition</button>
-        <button class="mode-btn" onclick="setMode('single',this)">Single Displacement</button>
-        <button class="mode-btn" onclick="setMode('double',this)">Double Displacement</button>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Balanced Equation</div>
-        <div id="eq-display" style="font-family:var(--fm);font-size:13px;color:#fcd34d;line-height:1.9;min-height:60px"></div>
-        <div id="type-desc" style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7"></div>
-      </div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Which type of reaction follows the pattern A + BC → AC + B? <strong style="color:#f2f5f9">Then test it:</strong> Which type of reaction follows the pattern A + BC → AC + B? Will copper push iron out of iron sulfate solution?</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/reaction-types.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -348,222 +332,7 @@ function switchTab(id,btn){
   if(id==='explore') initSim();
 }
 
-// ── Canvas simulation ──
-const cv=document.getElementById('cv');
-const ctx=cv.getContext('2d');
-let W=520,H=320,dpr=1;
-let mode='synthesis';
-let raf=null,t=0;
-
-const modes={
-  synthesis:{
-    eq:'2Na  +  Cl₂  →  2NaCl',
-    desc:'Two or more reactants combine to form a single product (A + B → AB).',
-    molecules:[
-      {label:'Na',color:'#fbbf24',x:0.15,r:22},
-      {label:'Na',color:'#fbbf24',x:0.28,r:22},
-      {label:'Cl₂',color:'#a3e635',x:0.72,r:28},
-    ],
-    product:{label:'2NaCl',color:'#86efac',x:0.5,r:34}
-  },
-  decomposition:{
-    eq:'2H₂O  →  2H₂  +  O₂',
-    desc:'A single compound breaks down into two or more simpler substances (AB → A + B). Requires energy.',
-    molecules:[
-      {label:'H₂O',color:'#60a5fa',x:0.35,r:28},
-      {label:'H₂O',color:'#60a5fa',x:0.52,r:28},
-    ],
-    product:null,
-    products:[
-      {label:'H₂',color:'#fbbf24',x:0.25,r:22},
-      {label:'H₂',color:'#fbbf24',x:0.42,r:22},
-      {label:'O₂',color:'#f87171',x:0.65,r:26},
-    ]
-  },
-  single:{
-    eq:'Zn  +  CuSO₄  →  ZnSO₄  +  Cu',
-    desc:'A more reactive element displaces a less reactive one from a compound (A + BC → AC + B).',
-    molecules:[
-      {label:'Zn',color:'#a78bfa',x:0.18,r:24},
-      {label:'CuSO₄',color:'#f97316',x:0.55,r:34},
-    ],
-    product:null,
-    products:[
-      {label:'ZnSO₄',color:'#c4b5fd',x:0.3,r:34},
-      {label:'Cu',color:'#fb923c',x:0.72,r:22},
-    ]
-  },
-  double:{
-    eq:'AgNO₃  +  NaCl  →  AgCl↓  +  NaNO₃',
-    desc:'Two compounds exchange ions to form two new compounds. Often produces a precipitate, gas, or water.',
-    molecules:[
-      {label:'AgNO₃',color:'#e2e8f0',x:0.2,r:32},
-      {label:'NaCl',color:'#fbbf24',x:0.55,r:28},
-    ],
-    product:null,
-    products:[
-      {label:'AgCl↓',color:'#94a3b8',x:0.28,r:32},
-      {label:'NaNO₃',color:'#fde68a',x:0.68,r:32},
-    ]
-  }
-};
-
-function resizeSim(){
-  dpr=window.devicePixelRatio||1;
-  W=cv.offsetWidth||520;
-  H=320;
-  cv.width=W*dpr;
-  cv.height=H*dpr;
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(dpr,dpr);
-}
-
-function setMode(m,btn){
-  mode=m;
-  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  t=0;
-  const md=modes[m];
-  document.getElementById('eq-display').textContent=md.eq;
-  document.getElementById('type-desc').textContent=md.desc;
-  if(!raf) loop();
-}
-
-function drawMolecule(x,y,r,label,color,alpha){
-  ctx.save();
-  ctx.globalAlpha=alpha||1;
-  ctx.beginPath();
-  ctx.arc(x,y,r,0,Math.PI*2);
-  const g=ctx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.1,x,y,r);
-  g.addColorStop(0,'rgba(255,255,255,0.18)');
-  g.addColorStop(1,color+'44');
-  ctx.fillStyle=g;
-  ctx.fill();
-  ctx.strokeStyle=color;
-  ctx.lineWidth=2;
-  ctx.stroke();
-  ctx.fillStyle='#fff';
-  ctx.font=`bold ${r>26?13:11}px "JetBrains Mono",monospace`;
-  ctx.textAlign='center';
-  ctx.textBaseline='middle';
-  ctx.fillText(label,x,y);
-  ctx.restore();
-}
-
-function drawArrow(x1,y,x2){
-  ctx.save();
-  ctx.strokeStyle='rgba(251,191,36,0.6)';
-  ctx.lineWidth=2;
-  ctx.beginPath();
-  ctx.moveTo(x1,y);
-  ctx.lineTo(x2,y);
-  ctx.stroke();
-  ctx.fillStyle='rgba(251,191,36,0.6)';
-  ctx.beginPath();
-  ctx.moveTo(x2,y);
-  ctx.lineTo(x2-10,y-5);
-  ctx.lineTo(x2-10,y+5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-function loop(){
-  raf=requestAnimationFrame(loop);
-  if(!document.getElementById('tab-explore').classList.contains('active')){
-    cancelAnimationFrame(raf); raf=null; return;
-  }
-  t+=0.012;
-  ctx.clearRect(0,0,W,H);
-
-  const md=modes[mode];
-  const progress=Math.min((Math.sin(t)*0.5+0.5),1); // 0→1 oscillation
-  const reacted=progress>0.5;
-  const p=reacted?(progress-0.5)*2:progress*2; // 0→1 for each phase
-
-  // background label
-  ctx.fillStyle='rgba(251,191,36,0.06)';
-  ctx.font='bold 11px "JetBrains Mono",monospace';
-  ctx.textAlign='left';
-  ctx.textBaseline='top';
-  ctx.fillText(reacted?'PRODUCTS':'REACTANTS',16,14);
-
-  if(mode==='synthesis'){
-    const cy=H/2;
-    if(!reacted){
-      // two Na moving toward center, Cl2 from right
-      const dx=p*0.1;
-      drawMolecule(W*(0.15+dx),cy,22,'Na','#fbbf24',1-p*0.3);
-      drawMolecule(W*(0.28+dx),cy,22,'Na','#fbbf24',1-p*0.3);
-      drawMolecule(W*(0.72-dx),cy,28,'Cl₂','#a3e635',1-p*0.3);
-      drawArrow(W*0.44,cy,W*0.56);
-    } else {
-      drawMolecule(W*0.5,cy,36,'2NaCl','#86efac',p);
-    }
-  } else if(mode==='decomposition'){
-    const cy=H/2;
-    if(!reacted){
-      drawMolecule(W*0.35,cy,28,'H₂O','#60a5fa',1);
-      drawMolecule(W*0.52,cy,28,'H₂O','#60a5fa',1);
-      // lightning bolt = energy input hint
-      ctx.fillStyle='rgba(251,191,36,0.5)';
-      ctx.font='20px sans-serif';
-      ctx.textAlign='center';
-      ctx.fillText('',W*0.43,cy-42);
-    } else {
-      drawMolecule(W*0.22,cy,22,'H₂','#fbbf24',p);
-      drawMolecule(W*0.38,cy,22,'H₂','#fbbf24',p);
-      drawMolecule(W*0.62,cy,26,'O₂','#f87171',p);
-      drawArrow(W*0.75,cy,W*0.85);
-    }
-  } else if(mode==='single'){
-    const cy=H/2;
-    if(!reacted){
-      drawMolecule(W*(0.18+p*0.12),cy,24,'Zn','#a78bfa',1);
-      drawMolecule(W*0.55,cy,34,'CuSO₄','#f97316',1);
-    } else {
-      drawMolecule(W*0.28,cy,34,'ZnSO₄','#c4b5fd',p);
-      drawMolecule(W*0.68,cy,22,'Cu','#fb923c',p);
-      ctx.fillStyle='rgba(251,191,36,0.5)';
-      ctx.font='11px "JetBrains Mono",monospace';
-      ctx.textAlign='center';
-      ctx.fillText('Zn more reactive than Cu',W*0.5,cy+55);
-    }
-  } else if(mode==='double'){
-    const cy=H/2;
-    if(!reacted){
-      drawMolecule(W*(0.2+p*0.08),cy,32,'AgNO₃','#e2e8f0',1);
-      drawMolecule(W*(0.55-p*0.08),cy,28,'NaCl','#fbbf24',1);
-    } else {
-      drawMolecule(W*0.28,cy,32,'AgCl↓','#94a3b8',p);
-      drawMolecule(W*0.68,cy,32,'NaNO₃','#fde68a',p);
-      // precipitate dots
-      for(let i=0;i<6;i++){
-        ctx.beginPath();
-        ctx.arc(W*0.28+(i%3-1)*12,cy+38+(Math.floor(i/3))*10,3,0,Math.PI*2);
-        ctx.fillStyle='rgba(148,163,184,'+p+')';
-        ctx.fill();
-      }
-      ctx.fillStyle='rgba(148,163,184,0.6)';
-      ctx.font='10px "JetBrains Mono",monospace';
-      ctx.textAlign='center';
-      ctx.fillText('precipitate',W*0.28,cy+62);
-    }
-  }
-}
-
-function initSim(){
-  resizeSim();
-  const md=modes[mode];
-  document.getElementById('eq-display').textContent=md.eq;
-  document.getElementById('type-desc').textContent=md.desc;
-  if(!raf) loop();
-}
-
-window.addEventListener('resize',()=>{
-  if(document.getElementById('tab-explore').classList.contains('active')) resizeSim();
-});
-
+function initSim(){} var raf; // the simulation is assets/explore/reaction-types.js
 // ── Practice ──
 const questions=[
   {q:'Which type of reaction produces only ONE product?',opts:['Decomposition','Double displacement','Synthesis','Single displacement'],ans:2,exp:'In a synthesis reaction, two or more reactants combine to form a single product (A + B → AB).'},
