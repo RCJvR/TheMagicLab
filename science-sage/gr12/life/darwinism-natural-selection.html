@@ -170,7 +170,8 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -244,23 +245,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Peppered Moth Selection Simulator</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Set the pollution level, then press Play. Birds preferentially eat whichever moth colour stands out most against the tree bark, shifting the population's colour ratio over generations.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> If soot darkens the bark, which moth colour will become more common? Does any moth change colour? <strong style="color:#f2f5f9">Then test it:</strong> Set high pollution and run the generations, then reset and try clean bark.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Population colour ratio over generations</h3>
-      <canvas id="mothCanvas" height="260" role="img" aria-label="Peppered Moth Selection Simulator. Set the pollution level, then press Play. Birds preferentially eat whichever moth colour stands out most against the tree bark, shifting the population&#x27;s colour ratio over generations."></canvas>
-    </div>
-    <div class="ctrl-card">
-      <div id="lbl-pollutionSlider" class="ctrl-label">Pollution level (bark darkness) <span class="val" id="pollutionVal">50%</span></div>
-      <input aria-labelledby="lbl-pollutionSlider" type="range" id="pollutionSlider" min="0" max="100" value="50">
-    </div>
-    <div class="playbar">
-      <button class="play-btn" id="playBtn" onclick="togglePlay()">Run generations</button>
-      <button class="play-btn" style="background:linear-gradient(135deg,#64748b,#334155)" onclick="resetSim()">Reset</button>
-      <div class="phase-readout">Generation: <span class="n" id="genLabel">0</span> · Light moths: <span class="n" id="lightLabel">50%</span> · Dark moths: <span class="n" id="darkLabel">50%</span></div>
-    </div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Set how sooty the tree bark is, then let the birds hunt, generation after generation, and watch the share of dark moths.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> If soot darkens the bark, which moth colour will become more common? Does any moth change colour? <strong style="color:#f2f5f9">Then test it:</strong> Set high pollution and run 20 generations, then reset with clean bark and compare.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/natural-selection.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -310,124 +299,7 @@ function switchTab(id,btn){
   if(id === 'explore' && typeof resizeCanvas === 'function') resizeCanvas();
 }
 
-/* ═══════════════════════════════════════════════
-   PEPPERED MOTH SELECTION SIMULATOR
-═══════════════════════════════════════════════ */
-const canvas = document.getElementById('mothCanvas');
-const ctx = canvas.getContext('2d');
-let W,H;
-let pollution = 50; // 0-100, higher = darker bark
-let lightFreq = 0.5; // fraction of population that is light-coloured
-let history = [];
-let gen = 0;
-let playing = false;
-
-function resizeCanvas(){
-  W = canvas.offsetWidth || 600; H = 260;
-  canvas.width = W*devicePixelRatio; canvas.height = H*devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-}
-
-document.getElementById('pollutionSlider').addEventListener('input', e=>{
-  pollution = +e.target.value;
-  document.getElementById('pollutionVal').textContent = pollution+'%';
-});
-
-function togglePlay(){
-  playing = !playing;
-  document.getElementById('playBtn').textContent = playing ? 'Pause' : 'Run generations';
-}
-function resetSim(){
-  lightFreq = 0.5; gen = 0; history = [lightFreq];
-  playing = false;
-  document.getElementById('playBtn').textContent = 'Run generations';
-  updateReadout();
-}
-function updateReadout(){
-  document.getElementById('genLabel').textContent = gen;
-  document.getElementById('lightLabel').textContent = Math.round(lightFreq*100)+'%';
-  document.getElementById('darkLabel').textContent = Math.round((1-lightFreq)*100)+'%';
-}
-
-function step(){
-  gen++;
-  // "bark darkness" 0..1 from pollution slider
-  const barkDark = pollution/100;
-  // survival probability: light moths camouflage best on light bark, dark moths on dark bark
-  // predation risk proportional to contrast with bark
-  const lightMothRisk = barkDark;       // light moth risk increases as bark gets darker
-  const darkMothRisk  = 1 - barkDark;   // dark moth risk increases as bark gets lighter
-  const selectionStrength = 0.18;
-  const lightSurvival = 1 - lightMothRisk*selectionStrength;
-  const darkSurvival  = 1 - darkMothRisk*selectionStrength;
-  const totalLight = lightFreq * lightSurvival;
-  const totalDark  = (1-lightFreq) * darkSurvival;
-  lightFreq = totalLight / (totalLight + totalDark);
-  history.push(lightFreq);
-  if (history.length > 60) history.shift();
-  updateReadout();
-}
-
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  const padL=50, padR=20, padT=20, padB=30;
-  const plotW = W-padL-padR, plotH = H-padT-padB;
-
-  ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.lineWidth=1;
-  ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,H-padB); ctx.lineTo(W-padR,H-padB); ctx.stroke();
-
-  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='9px "JetBrains Mono",monospace'; ctx.textAlign='right';
-  [0,25,50,75,100].forEach(v=>{
-    const y = padT + plotH - (v/100)*plotH;
-    ctx.fillText(v+'%', padL-6, y+3);
-  });
-
-  if (history.length > 1){
-    // light moth line
-    ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=2.5;
-    ctx.beginPath();
-    history.forEach((f,i)=>{
-      const x = padL + (i/59)*plotW;
-      const y = padT + plotH - f*plotH;
-      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
-    });
-    ctx.stroke();
-    // dark moth line
-    ctx.strokeStyle='#8b93a1'; ctx.setLineDash([7,4]); ctx.lineWidth=2.5; // dashed mid-grey: visible on dark and light grounds
-    ctx.beginPath();
-    history.forEach((f,i)=>{
-      const x = padL + (i/59)*plotW;
-      const y = padT + plotH - (1-f)*plotH;
-      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
-    });
-    ctx.stroke();
-  }
-
-  // legend
-  ctx.font='11px "Cabinet Grotesk",sans-serif'; ctx.textAlign='left';
-  ctx.fillStyle='#e2e8f0'; ctx.fillRect(padL, 6, 10, 10); ctx.fillText('Light moths', padL+16, 15);
-  ctx.setLineDash([]); ctx.fillStyle='#8b93a1'; ctx.fillRect(padL+110, 6, 10, 10); ctx.fillStyle='rgba(255,255,255,.7)'; ctx.fillText('Dark moths', padL+126, 15);
-
-  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='10px "JetBrains Mono",monospace'; ctx.textAlign='center';
-  ctx.fillText('GENERATIONS', W/2, H-8);
-
-  if (playing && gen%3===0) {} // throttle handled by frame skip below
-  requestAnimationFrame(draw);
-}
-
-let frameCount = 0;
-function tick(){
-  frameCount++;
-  if (playing && frameCount % 20 === 0) step();
-  requestAnimationFrame(tick);
-}
-
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-resetSim();
-draw();
-tick();
-
+function resizeCanvas(){} var canvas, pollution; // the simulation is assets/explore/natural-selection.js
 /* ═══════════════════════════════════════════════
    PRACTICE
 ═══════════════════════════════════════════════ */
