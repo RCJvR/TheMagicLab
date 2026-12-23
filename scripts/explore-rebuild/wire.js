@@ -35,7 +35,8 @@ for (const af of [0, 1]) {
     if (m) h = h.slice(0, ex2) + seg.replace(m[0], m[0].replace(/<p([^>]*)>[^<]*<\/p>/, '<p$1>' + cfg.intro[lang] + '</p>')) + h.slice(ex2 + 3000);
   }
   // old sim code
-  const a = h.indexOf(cfg.from), b = h.indexOf(cfg.to, a + 1);
+  const from = (af && cfg.fromAf) || cfg.from, to = (af && cfg.toAf) || cfg.to; // fromAf/toAf: the AF page's own markers
+  const a = h.indexOf(from), b = h.indexOf(to, a + 1);
   if (a < 0 || b < 0) throw p + ': sim markers not found ' + (a < 0 ? 'from' : 'to');
   const old = h.slice(a, b);
   const rest = h.slice(0, a) + h.slice(b);

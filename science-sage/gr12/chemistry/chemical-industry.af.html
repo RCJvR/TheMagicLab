@@ -132,7 +132,8 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -262,37 +263,9 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
 <!-- VERKEN-OORTJIE -->
 <div id="tab-explore" class="tab-panel">
   <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> 'n Hoër temperatuur laat NH₃ vinniger vorm, maar verhoog dit die opbrengs? <strong style="color:#f2f5f9">Toets dit dan:</strong> Verander die temperatuur en dan die druk, en kyk na die voorspelde uitkomste.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Le Chatelier-simulator &mdash; Haber-proses: N&#x2082; + 3H&#x2082; &#x21CC; 2NH&#x2083;</h3>
-      <canvas id="haberCanvas" height="340" role="img" aria-label="Le Chatelier-simulator — Haber-proses: N₂ + 3H₂ ⇌ 2NH₃"></canvas>
-    </div>
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Pas Industriële Toestande Aan</div>
-        <div class="slider-row">
-          <label for="tempSlider">Temperatuur (&deg;C)</label>
-          <input type="range" id="tempSlider" min="200" max="700" step="25" value="450" oninput="updateHaber()">
-          <span class="slider-val" id="tempVal">450&deg;C</span>
-        </div>
-        <div class="slider-row">
-          <label for="presSlider">Druk (atm)</label>
-          <input type="range" id="presSlider" min="10" max="500" step="10" value="200" oninput="updateHaber()">
-          <span class="slider-val" id="presVal">200 atm</span>
-        </div>
-        <div id="haberComment" style="margin-top:10px;font-size:11.5px;color:rgba(210,218,245,0.60);line-height:1.75;min-height:60px"></div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Voorspelde Uitkomste</div>
-        <div class="readout-grid">
-          <div class="readout"><div class="readout-label">NH&#x2083;-opbrengs</div><div class="readout-val" id="roYield">--<span>%</span></div></div>
-          <div class="readout"><div class="readout-label">Tempo</div><div class="readout-val" id="roRate" style="font-size:12px">--</div></div>
-          <div class="readout"><div class="readout-label">Uitspraak</div><div class="readout-val" id="roVerdict" style="font-size:11px">--</div></div>
-          <div class="readout"><div class="readout-label">K<sub>c</sub>-neiging</div><div class="readout-val" id="roKc" style="font-size:11px">--</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div id="mlx-root" data-mode="hab"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/equilibrium.js"></script>
 </div>
 
 <!-- OEFENING-OORTJIE -->
@@ -394,189 +367,7 @@ function switchTab(id, btn) {
   if (id === 'explore') setTimeout(() => { updateHaber(); }, 50);
 }
 
-// ─── Haber-simulator ──────────────────────────────────────────────────────────
-// Equilibrium mole % of NH₃ for a 1:3 N₂:H₂ feed (standard published data), interpolated in T and log P.
-// The same function is used on the Gr 11 and Gr 12 pages so both give the same yield for the same conditions.
-function haberEq(T, P) {
-  const Ts = [200, 300, 400, 500, 600, 700], Ps = [10, 100, 200, 300, 600];
-  const Y = [[50.7, 81.5, 89.0, 89.9, 95.4], [14.7, 52.0, 66.7, 71.0, 84.2], [3.9, 25.2, 38.7, 47.0, 65.2],
-             [1.2, 10.6, 18.3, 24.4, 42.2], [0.5, 4.5, 8.8, 13.8, 23.1], [0.2, 1.9, 4.0, 6.3, 12.0]];
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const ti = clamp((T - 200) / 100, 0, 4.999), i = Math.floor(ti), ft = ti - i;
-  const lp = Math.log10(clamp(P, 10, 600)), lps = Ps.map(Math.log10);
-  let j = 0; while (j < 3 && lp > lps[j + 1]) j++;
-  const fp = (lp - lps[j]) / (lps[j + 1] - lps[j]);
-  const at = r => Y[r][j] + (Y[r][j + 1] - Y[r][j]) * fp;
-  return at(i) + (at(i + 1) - at(i)) * ft;
-}
-function updateHaber() {
-  const T = parseInt(document.getElementById('tempSlider').value);
-  const P = parseInt(document.getElementById('presSlider').value);
-  document.getElementById('tempVal').textContent = T + '°C';
-  document.getElementById('presVal').textContent = P + ' atm';
-
-  // Benaderde NH3-opbrengs % (Haber-ewewigsmodel)
-  const yieldPct = haberEq(T, P);
-
-  const rateLabels = ['Baie Stadig', 'Stadig', 'Matig', 'Vinnig', 'Baie Vinnig'];
-  const rateIdx = Math.min(4, Math.floor((T - 200) / 110));
-  const rateLabel = rateLabels[Math.max(0, rateIdx)];
-
-  document.getElementById('roYield').innerHTML = yieldPct.toFixed(0) + '<span>%</span>';
-  document.getElementById('roRate').textContent = rateLabel;
-
-  let verdict = '', kcTrend = '';
-  // The industrial choice needs BOTH a compromise temperature and a high pressure
-  const optP = P >= 150 && P <= 300;
-  if (T < 350) { verdict = 'Hoë opbrengs, te stadig'; kcTrend = 'Hoë Kc'; }
-  else if (T <= 500 && optP) { verdict = 'Industriële optimum'; kcTrend = 'Matige Kc'; }
-  else if (T <= 500) { verdict = P < 150 ? 'Druk te laag: lae opbrengs' : 'Druk baie hoog: duur en gevaarlik'; kcTrend = 'Matige Kc'; }
-  else { verdict = 'Vinnig maar lae opbrengs'; kcTrend = 'Lae Kc'; }
-  document.getElementById('roVerdict').textContent = verdict;
-  document.getElementById('roKc').textContent = kcTrend;
-
-  let comments = [];
-  if (T < 350) comments.push('Baie lae temperatuur: Kc is hoog (bevoordeel NH₃) maar tempo is te stadig selfs met katalisator.');
-  else if (T <= 500) comments.push('Industriële omvang (~400–500°C): aanvaarbare tempo met Fe-katalisator; goeie kompromie.');
-  else comments.push('Hoë temperatuur: vinnige tempo maar Kc neem af (eksotermiese ewewig verskuif LINKS) — opbrengs daal aansienlik.');
-  if (P < 50) comments.push('Lae druk: opbrengs verminder (4 mol gas → 2 mol; hoë P bevoordeel produkte). Ekonomies goedkoper maar minder doeltreffend.');
-  else if (P <= 300) comments.push('Industriële drukomvang (150–300 atm): goeie opbrengs; praktiese balans tussen koste, veiligheid en toerustingspanning.');
-  else comments.push('Baie hoë druk: maksimum opbrengs maar uiters duur houers en ernstige veiligheidsrisiko\'s.');
-  document.getElementById('haberComment').textContent = comments.join(' ');
-
-  drawHaberCanvas(T, P, yieldPct);
-}
-
-function drawHaberCanvas(T, P, yieldPct) {
-  const canvas = document.getElementById('haberCanvas');
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const cssW = canvas.offsetWidth || 700;
-  const cssH = 340;
-  canvas.width = cssW * dpr;
-  canvas.height = cssH * dpr;
-  canvas.style.height = cssH + 'px';
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(dpr, dpr);
-  const W = cssW, H = cssH;
-  ctx.clearRect(0,0,W,H);
-
-  const padL = 55, padR = 40, padT = 30, padB = 48;
-  const gw = W - padL - padR, gh = H - padT - padB;
-
-  // Roosterlyne
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 5; i++) {
-    const y = padT + (i/5)*gh;
-    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL+gw, y); ctx.stroke();
-  }
-
-  // Asse
-  ctx.strokeStyle = 'rgba(210,218,245,0.3)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT+gh); ctx.lineTo(padL+gw, padT+gh); ctx.stroke();
-
-  // As-etikette
-  ctx.fillStyle = 'rgba(210,218,245,0.45)';
-  ctx.font = '10px "JetBrains Mono",monospace';
-  ctx.textAlign = 'right';
-  for (let i = 0; i <= 5; i++) {
-    ctx.fillText((i*20) + '%', padL - 6, padT + gh - (i/5)*gh + 4);
-  }
-  ctx.textAlign = 'center';
-  [200,300,400,500,600,700].forEach(tt => {
-    const x = padL + ((tt-200)/500)*gw;
-    ctx.fillText(tt, x, padT + gh + 16);
-  });
-  ctx.fillStyle = 'rgba(210,218,245,0.4)';
-  ctx.font = '11px "Cabinet Grotesk",sans-serif';
-  ctx.fillText('Temperatuur (°C)', padL + gw/2, H - 6);
-  ctx.save(); ctx.translate(14, padT + gh/2); ctx.rotate(-Math.PI/2);
-  ctx.fillText('NH₃-opbrengs (%)', 0, 0); ctx.restore();
-
-  // Teken opbrengskurwes vir verskeie drukke
-  const pressures = [50, 150, 300, 500];
-  const pColors = ['rgba(96,165,250,0.55)', 'rgba(45,212,191,0.65)', 'rgba(34,197,94,0.55)', 'rgba(250,204,21,0.55)'];
-  pressures.forEach((pp, pi) => {
-    const isActive = Math.abs(pp - P) < 80;
-    ctx.strokeStyle = pColors[pi];
-    ctx.lineWidth = isActive ? 2.5 : 1.2;
-    ctx.beginPath();
-    for (let tt = 200; tt <= 700; tt += 5) {
-      const y_pct = haberEq(tt, pp);
-      const x = padL + ((tt-200)/500)*gw;
-      const y = padT + gh - (y_pct/100)*gh;
-      if (tt === 200) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    // Endetiket
-    const endPct = haberEq(700, pp);
-    ctx.fillStyle = pColors[pi];
-    ctx.font = '9px "JetBrains Mono",monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(pp + ' atm', padL + gw + 4, padT + gh - (endPct/100)*gh + 3);
-  });
-
-  // Industriële optimum-sone
-  const zx1 = padL + (200/500)*gw, zx2 = padL + (300/500)*gw;
-  ctx.fillStyle = 'rgba(34,197,94,0.05)';
-  ctx.fillRect(zx1, padT, zx2-zx1, gh);
-  ctx.strokeStyle = 'rgba(34,197,94,0.25)';
-  ctx.lineWidth = 1;
-  ctx.setLineDash([4,4]);
-  ctx.strokeRect(zx1, padT, zx2-zx1, gh);
-  ctx.setLineDash([]);
-  ctx.fillStyle = 'rgba(34,197,94,0.55)';
-  ctx.font = '9px "JetBrains Mono",monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('Industriële', (zx1+zx2)/2, padT + 12);
-  ctx.fillText('omvang', (zx1+zx2)/2, padT + 23);
-
-  // Huidige bedryfspunt
-  const curX = padL + ((T-200)/500)*gw;
-  const curY = padT + gh - (yieldPct/100)*gh;
-  ctx.fillStyle = '#f87171';
-  ctx.beginPath(); ctx.arc(curX, curY, 8, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 9px "JetBrains Mono",monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(yieldPct.toFixed(0) + '%', curX, curY - 13);
-
-  // Staafgrafieke vir N2, H2, NH3 aan die regterkant
-  const barX = padL + gw * 0.82;
-  const barAreaW = gw * 0.18;
-  const bars = [
-    { label: 'N₂', frac: (1 - yieldPct/100) * 0.25, color: '#60a5fa' },
-    { label: 'H₂', frac: (1 - yieldPct/100) * 0.75, color: '#a78bfa' },
-    { label: 'NH₃', frac: yieldPct/100, color: '#2dd4bf' }
-  ];
-  const bw = 18, gap = 8;
-  const totalBW = bars.length * bw + (bars.length-1)*gap;
-  const bStartX = barX + (barAreaW - totalBW)/2;
-  const maxBarH = gh * 0.7;
-  const baseY = padT + gh;
-  bars.forEach((bar, i) => {
-    const bh = Math.max(3, bar.frac * maxBarH);
-    const bx = bStartX + i*(bw+gap);
-    const by = baseY - bh;
-    ctx.fillStyle = bar.color + '55';
-    ctx.fillRect(bx, by, bw, bh);
-    ctx.strokeStyle = bar.color;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(bx, by, bw, bh);
-    ctx.fillStyle = bar.color;
-    ctx.font = '9px "JetBrains Mono",monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(bar.label, bx + bw/2, baseY + 14);
-  });
-  ctx.fillStyle = 'rgba(210,218,245,0.35)';
-  ctx.font = '9px "JetBrains Mono",monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('Samestelling', bStartX + totalBW/2, padT + 14);
-}
-
+function updateHaber(){} // the simulation is assets/explore/equilibrium.js
 // ─── Oefeningsvrae ───────────────────────────────────────────────────────
 const NSC_QUESTIONS = [
   {

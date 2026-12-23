@@ -47,14 +47,15 @@ MLX.ready(function () {
     ['eagle', { en: 'Martial eagle', af: 'Breëkoparend' }, 3, 0.3, 0.08, ['roller', 'hopper']],
   ];
   const byK = Object.fromEntries(SP.map(s => [s[0], s]));
-  const S = { view: 'web', sel: 'impala', removed: new Set(), E0: 10000, pct: 10, x0: 80, y0: 10, t: 0, run: false };
+  // data-view="pyr" on #mlx-root opens another view first (Gr 10 uses the energy pyramid)
+  const S = { view: ['web', 'pyr', 'pp'].includes(root.dataset.view) ? root.dataset.view : 'web', sel: 'impala', removed: new Set(), E0: 10000, pct: 10, x0: 80, y0: 10, t: 0, run: false };
 
   const ui = MLX.layout(root, { height: (w) => w < 640 ? 430 : Math.max(360, Math.min(430, Math.round(w * 0.45))), ariaLabel: T.aria, draw });
   ui.wrap.classList.add('mlx-sticky'); ui.cv.el.classList.add('mlx-themed');
   const prim = MLX.primary(ui.side, { label: T.level, unit: '' });
   const ro = MLX.readout(prim.el, [['c', T.role], ['a', T.eats], ['b', T.eatenBy]]);
   const cv = MLX.card(ui.side, T.view);
-  MLX.seg(cv, { options: [['web', T.vWeb], ['pyr', T.vPyr], ['pp', T.vPP]], value: 'web', onChange: (v) => { S.view = v; S.run = false; show(); } });
+  MLX.seg(cv, { options: [['web', T.vWeb], ['pyr', T.vPyr], ['pp', T.vPP]], value: S.view, onChange: (v) => { S.view = v; S.run = false; show(); } });
 
   const cW = MLX.card(ui.side, null);
   const fld = MLX.h('div', { class: 'mlx-field' }); cW.appendChild(fld);

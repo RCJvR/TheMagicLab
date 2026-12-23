@@ -52,7 +52,8 @@ MLX.ready(function () {
   const R = 8.314, DH = -57200, K298 = 217, KF0 = 20, EAF = 10000, NMAX = 0.006, N0 = 0.004;
   const Kc = (tc) => K298 * Math.exp(-(DH / R) * (1 / (tc + 273.15) - 1 / 298.15));
   const kf = () => KF0 * Math.exp(-(EAF / R) * (1 / (S.tc + 273.15) - 1 / 298.15)) * (S.cat ? 3 : 1);
-  const S = { mode: 'eq', tc: 25, V: 0.1, n: N0, y: N0 / 0.1, x: 0, cat: false, t: 0, acc: 0, hist: [], ev: [], msg: T.capStartA, rMax: 0.02, TH: 450, PH: 200, parts: [] };
+  // data-mode="hab" on #mlx-root opens the Haber process first (Gr 12 chemical industry)
+  const S = { mode: root.dataset.mode === 'hab' ? 'hab' : 'eq', tc: 25, V: 0.1, n: N0, y: N0 / 0.1, x: 0, cat: false, t: 0, acc: 0, hist: [], ev: [], msg: T.capStartA, rMax: 0.02, TH: 450, PH: 200, parts: [] };
   const rates = () => { const k = kf(); return { rf: k * S.y * S.y, rr: k / Kc(S.tc) * S.x }; };
   const atEq = () => { const r = rates(); return Math.abs(r.rf - r.rr) <= 0.03 * Math.max(r.rf, r.rr) + 1e-8; };
   function record() { const r = rates(); S.hist.push({ t: S.t, y: S.y, x: S.x, rf: r.rf, rr: r.rr }); while (S.hist.length && S.hist[0].t < S.t - 31) S.hist.shift(); }
