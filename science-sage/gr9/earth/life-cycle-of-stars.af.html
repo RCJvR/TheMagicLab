@@ -177,6 +177,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -252,32 +253,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Ster-lewensiklus-verkenner</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Kies 'n beginster-massa, en stap dan deur die fases van sy lewe met die Volgende/Vorige-knoppies.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Sal 'n ster soos die Son as 'n swart gat eindig? <strong style="color:#f2f5f9">Toets dit dan:</strong> Stap deur die ster soos die Son en dan die massiewe ster, en vergelyk hoe hulle eindig.</div>
-  <div class="explore-layout">
-    <div class="star-wrap">
-      <canvas id="starCanvas" height="380" role="img" aria-label="Ster-lewensiklus-verkenner. Kies &#x27;n beginster-massa, en stap dan deur die fases van sy lewe met die Volgende/Vorige-knoppies."></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Stermassa</div>
-        <div class="ctype-row">
-          <button class="ctype-btn active" id="btnSun" onclick="setPath('sun')">Sonagtige ster</button>
-          <button class="ctype-btn" id="btnMassive" onclick="setPath('massive')">Massiewe ster</button>
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Fase</div>
-        <div class="stage-dots" id="stageDots"></div>
-        <div class="stage-name" id="stageName"></div>
-        <div class="stage-desc" id="stageDesc"></div>
-        <div class="stage-nav" style="margin-top:12px">
-          <button class="stage-btn" id="btnPrev" onclick="prevStage()">Vorige</button>
-          <button class="stage-btn" id="btnNext" onclick="nextStage()">Volgende </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Kies ’n stermassa en stap deur die stadiums van sy lewe. Kyk dan hoe massa ’n ster se leeftyd bepaal, en plaas die stadiums in volgorde.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Sal 'n ster soos die Son as 'n swart gat eindig? <strong style="color:#f2f5f9">Toets dit dan:</strong> Stap deur die lewe van ’n ster soos die Son en dan van ’n massiewe ster. Vergelyk hul leeftye in Massa en leeftyd.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/star-life.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -321,187 +301,7 @@ function switchTab(id, btn) {
   if (id === 'explore') setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
 }
 
-/* ---- Star life cycle data ---- */
-const PATHS = {
-  sun: [
-    { name: 'Newel', color: '#60a5fa', shape: 'cloud', desc: '\'n Uitgestrekte wolk van gas en stof in die ruimte. Swaartekrag laat \'n digter gebied begin om na binne in te stort.' },
-    { name: 'Hoofreeksster', color: '#fde68a', shape: 'star', desc: 'Kernfusie van waterstof na helium ontsteek in die kern. Uitwaartse fusiedruk balanseer inwaartse swaartekrag — die ster skyn standvastig vir miljarde jare. Ons Son is nou hier.' },
-    { name: 'Rooi reus', color: '#f87171', shape: 'giant', desc: 'Waterstof in die kern raak op. Die kern krimp en verhit verder terwyl die buitenste lae enorm uitbrei, wat die ster afkoel en verrooi.' },
-    { name: 'Planetêre newel', color: '#c084fc', shape: 'nebulaShell', desc: 'Die rooi reus skud sy buitenste lae in die ruimte af, en vorm \'n gloeiende dop van uitbreidende gas rondom die blootgestelde kern.' },
-    { name: 'Witdwerg', color: '#e0e7ff', shape: 'dwarf', desc: 'Die oorblywende, blootgestelde kern — uiters dig en warm, maar ondergaan nie meer fusie nie. Dit sal oor \'n geweldige tydspan afkoel en verdof.' }
-  ],
-  massive: [
-    { name: 'Newel', color: '#60a5fa', shape: 'cloud', desc: '\'n Uitgestrekte wolk van gas en stof in die ruimte. Swaartekrag laat \'n digter gebied begin om na binne in te stort — hierdie gebied is veel massiewer as dié wat ons Son gevorm het.' },
-    { name: 'Hoofreeksster', color: '#93c5fd', shape: 'star', desc: 'Kernfusie ontsteek, maar omdat die ster veel massiewer is, verbrand dit sy waterstofbrandstof baie vinniger as \'n Sonagtige ster — sy hoofreeks-lewe duur slegs miljoene jare.' },
-    { name: 'Rooi superreus', color: '#ef4444', shape: 'supergiant', desc: 'Waterstof in die kern raak op. Die ster swel op tot \'n enorme grootte — veel groter as \'n rooi reus — terwyl dit geleidelik swaarder elemente in sy kern smelt.' },
-    { name: 'Supernova', color: '#fef08a', shape: 'explosion', desc: 'Sodra fusie die kern nie meer kan ondersteun nie, stort dit skielik ineen en ontplof die ster in \'n katastrofiese supernova, wat vlugtig \'n hele sterrestelsel oorskyn.' },
-    { name: 'Neutronster of swart gat', color: '#a78bfa', shape: 'remnant', desc: 'Wat oorbly, hang af van die massa van die ineengestorte kern: \'n baie digte neutronster, of — vir die mees massiewe kerne — volledige ineenstorting tot \'n swart gat, waaruit selfs lig nie kan ontsnap nie.' }
-  ]
-};
-
-let currentPath = 'sun';
-let currentStage = 0;
-
-function setPath(p) {
-  currentPath = p;
-  currentStage = 0;
-  document.getElementById('btnSun').classList.toggle('active', p === 'sun');
-  document.getElementById('btnMassive').classList.toggle('active', p === 'massive');
-  renderStage();
-}
-
-function nextStage() {
-  const stages = PATHS[currentPath];
-  if (currentStage < stages.length - 1) { currentStage++; renderStage(); }
-}
-function prevStage() {
-  if (currentStage > 0) { currentStage--; renderStage(); }
-}
-
-function renderStage() {
-  const stages = PATHS[currentPath];
-  const s = stages[currentStage];
-  document.getElementById('stageName').textContent = s.name;
-  document.getElementById('stageName').style.color = s.color;
-  document.getElementById('stageDesc').textContent = s.desc;
-  document.getElementById('btnPrev').disabled = currentStage === 0;
-  document.getElementById('btnNext').disabled = currentStage === stages.length - 1;
-
-  const dotsDiv = document.getElementById('stageDots');
-  dotsDiv.innerHTML = stages.map((_, i) => `<div class="stage-dot ${i <= currentStage ? 'done' : ''}"></div>`).join('');
-
-  drawStar();
-}
-
-/* ---- Canvas drawing ---- */
-const starCanvas = document.getElementById('starCanvas');
-const starCtx = starCanvas.getContext('2d');
-let starsBg = [];
-
-function resizeStarCanvas() {
-  const W = starCanvas.offsetWidth || 560;
-  const H = 380;
-  starCanvas.width = W * (window.devicePixelRatio || 1);
-  starCanvas.height = H * (window.devicePixelRatio || 1);
-  starCtx.setTransform(1,0,0,1,0,0);
-  starCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
-  if (starsBg.length === 0) {
-    for (let i = 0; i < 100; i++) starsBg.push([Math.random() * W, Math.random() * H, Math.random() * 1.2 + 0.2]);
-  }
-  drawStar();
-}
-
-let pulseT = 0;
-function drawStar() {
-  const W = starCanvas.offsetWidth || 560;
-  const H = 380;
-  starCtx.clearRect(0, 0, W, H);
-  starCtx.fillStyle = '#040710';
-  starCtx.fillRect(0, 0, W, H);
-
-  starsBg.forEach(([sx, sy, sr]) => {
-    starCtx.beginPath();
-    starCtx.arc(sx, sy, sr, 0, Math.PI * 2);
-    starCtx.fillStyle = 'rgba(255,255,255,0.5)';
-    starCtx.fill();
-  });
-
-  const cx = W / 2, cy = H / 2;
-  const s = PATHS[currentPath][currentStage];
-
-  const radii = { cloud: 90, star: 45, giant: 100, nebulaShell: 110, dwarf: 22, supergiant: 140, explosion: 150, remnant: 30 };
-  const r = radii[s.shape] || 50;
-
-  if (s.shape === 'cloud') {
-    for (let i = 0; i < 40; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const dist = Math.random() * r;
-      const px = cx + Math.cos(ang) * dist;
-      const py = cy + Math.sin(ang) * dist;
-      const pr = Math.random() * 18 + 6;
-      const grad = starCtx.createRadialGradient(px, py, 0, px, py, pr);
-      grad.addColorStop(0, 'rgba(96,165,250,0.35)');
-      grad.addColorStop(1, 'rgba(96,165,250,0)');
-      starCtx.beginPath();
-      starCtx.arc(px, py, pr, 0, Math.PI * 2);
-      starCtx.fillStyle = grad;
-      starCtx.fill();
-    }
-  } else if (s.shape === 'nebulaShell') {
-    const grad = starCtx.createRadialGradient(cx, cy, r * 0.3, cx, cy, r);
-    grad.addColorStop(0, 'rgba(224,231,255,0.9)');
-    grad.addColorStop(0.5, 'rgba(192,132,252,0.35)');
-    grad.addColorStop(1, 'rgba(192,132,252,0)');
-    starCtx.beginPath();
-    starCtx.arc(cx, cy, r, 0, Math.PI * 2);
-    starCtx.fillStyle = grad;
-    starCtx.fill();
-    // Bright core
-    starCtx.beginPath();
-    starCtx.arc(cx, cy, 14, 0, Math.PI * 2);
-    starCtx.fillStyle = '#e0e7ff';
-    starCtx.fill();
-  } else if (s.shape === 'explosion') {
-    pulseT += 0.05;
-    const pulse = 1 + Math.sin(pulseT) * 0.06;
-    const grad = starCtx.createRadialGradient(cx, cy, 0, cx, cy, r * pulse);
-    grad.addColorStop(0, 'rgba(255,255,255,0.95)');
-    grad.addColorStop(0.3, 'rgba(254,240,138,0.85)');
-    grad.addColorStop(0.6, 'rgba(248,113,113,0.5)');
-    grad.addColorStop(1, 'rgba(248,113,113,0)');
-    starCtx.beginPath();
-    starCtx.arc(cx, cy, r * pulse, 0, Math.PI * 2);
-    starCtx.fillStyle = grad;
-    starCtx.fill();
-    requestAnimationFrame(() => { if (document.getElementById('tab-explore').classList.contains('active') && s.shape === 'explosion') drawStar(); });
-  } else if (s.shape === 'remnant') {
-    // draw both possibilities side by side
-    const grad1 = starCtx.createRadialGradient(cx - 70, cy, 0, cx - 70, cy, 24);
-    grad1.addColorStop(0, '#e0e7ff');
-    grad1.addColorStop(1, 'rgba(224,231,255,0)');
-    starCtx.beginPath(); starCtx.arc(cx - 70, cy, 18, 0, Math.PI * 2); starCtx.fillStyle = grad1; starCtx.fill();
-    starCtx.font = '11px "JetBrains Mono",monospace'; starCtx.fillStyle = 'rgba(210,218,245,0.6)'; starCtx.textAlign = 'center';
-    starCtx.fillText('Neutronster', cx - 70, cy + 45);
-
-    const grad2 = starCtx.createRadialGradient(cx + 70, cy, 0, cx + 70, cy, 30);
-    grad2.addColorStop(0, '#000');
-    grad2.addColorStop(0.6, '#000');
-    grad2.addColorStop(1, 'rgba(167,139,250,0.4)');
-    starCtx.beginPath(); starCtx.arc(cx + 70, cy, 26, 0, Math.PI * 2); starCtx.fillStyle = grad2; starCtx.fill();
-    starCtx.strokeStyle = 'rgba(167,139,250,0.6)'; starCtx.lineWidth = 2; starCtx.stroke();
-    starCtx.fillStyle = 'rgba(210,218,245,0.6)';
-    starCtx.fillText('Swart gat', cx + 70, cy + 50);
-  } else {
-    // star, giant, dwarf, supergiant - simple glowing sphere
-    const grad = starCtx.createRadialGradient(cx - r * 0.2, cy - r * 0.2, 0, cx, cy, r);
-    grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.4, s.color);
-    grad.addColorStop(1, s.color + '55');
-    starCtx.beginPath();
-    starCtx.arc(cx, cy, r, 0, Math.PI * 2);
-    starCtx.fillStyle = grad;
-    starCtx.fill();
-
-    // halo
-    const halo = starCtx.createRadialGradient(cx, cy, r, cx, cy, r * 1.6);
-    halo.addColorStop(0, s.color + '33');
-    halo.addColorStop(1, s.color + '00');
-    starCtx.beginPath();
-    starCtx.arc(cx, cy, r * 1.6, 0, Math.PI * 2);
-    starCtx.fillStyle = halo;
-    starCtx.fill();
-  }
-
-  // Stage label
-  starCtx.font = 'bold 14px "Cabinet Grotesk",sans-serif';
-  starCtx.fillStyle = 'rgba(255,255,255,0.85)';
-  starCtx.textAlign = 'center';
-  starCtx.fillText(s.name, cx, H - 24);
-}
-
-window.addEventListener('resize', resizeStarCanvas);
-resizeStarCanvas();
-renderStage();
+function setPath(){} function nextStage(){} function prevStage(){} function renderStage(){} function drawStar(){} function resizeStarCanvas(){} // the simulation is assets/explore/star-life.js
 
 /* ---- Practice ---- */
 const QUESTIONS = [
