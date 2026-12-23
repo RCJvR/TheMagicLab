@@ -42,14 +42,14 @@ MathMagician.registerChapter(18, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Gemiddelde-skatter vir gegroepeerde data</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer klasmiddelpunte en frekwensies in (kommageskei, in ooreenstemmende volgorde) om die gemiddelde te skat.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer klasmiddelpunte en frekwensies in (kommageskei, in ooreenstemmende volgorde) om die gemiddelde te skat.</p>
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Middelpunte</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Middelpunte</label>
                 <input id="gdMid" type="text" value="5,15,25" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Frekwensies</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Frekwensies</label>
                 <input id="gdFreq" type="text" value="4,6,10" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               </div>
               <button id="gdCalc" style="align-self:flex-start;padding:7px 16px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Skat gemiddelde</button>
@@ -70,12 +70,12 @@ MathMagician.registerChapter(18, {
               mids.forEach((m,i) => {
                 const f = freqs[i];
                 sumFX += m*f; sumF += f;
-                rows += '<div><span style="color:rgba(221,225,240,0.45);">Middelpunt '+m+' × f='+f+' = </span><span style="color:#a5b4fc;">'+(m*f)+'</span></div>';
+                rows += '<div><span style="color:rgba(221,225,240,0.62);">Middelpunt '+m+' × f='+f+' = </span><span style="color:#a5b4fc;">'+(m*f)+'</span></div>';
               });
               out.innerHTML = rows +
-                '<div style="margin-top:6px;"><span style="color:rgba(221,225,240,0.45);">Σ(f×middelpunt) = </span><span style="color:#fbbf24;">'+sumFX+'</span></div>' +
-                '<div><span style="color:rgba(221,225,240,0.45);">Σf = </span><span style="color:#fbbf24;">'+sumF+'</span></div>' +
-                '<div><span style="color:rgba(221,225,240,0.45);">Geskatte gemiddelde = </span><span style="color:#6ee7b7;font-weight:700;">'+(sumFX/sumF).toFixed(2)+'</span></div>';
+                '<div style="margin-top:6px;"><span style="color:rgba(221,225,240,0.62);">Σ(f×middelpunt) = </span><span style="color:#fbbf24;">'+sumFX+'</span></div>' +
+                '<div><span style="color:rgba(221,225,240,0.62);">Σf = </span><span style="color:#fbbf24;">'+sumF+'</span></div>' +
+                '<div><span style="color:rgba(221,225,240,0.62);">Geskatte gemiddelde = </span><span style="color:#6ee7b7;font-weight:700;">'+(sumFX/sumF).toFixed(2)+'</span></div>';
             }
             document.getElementById('gdCalc').addEventListener('click', calc);
             calc();
@@ -129,7 +129,7 @@ MathMagician.registerChapter(18, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Histogram- en spreidingsdiagram-bouer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Wissel modusse: bou 'n histogram vanaf klasfrekwensies, of teken punte om die korrelasie te sien.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Wissel modusse: bou 'n histogram vanaf klasfrekwensies, of teken punte om die korrelasie te sien.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
               <select id="dhMode" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                 <option value="hist">Histogram (frekwensies)</option>
@@ -139,7 +139,7 @@ MathMagician.registerChapter(18, {
               <button id="dhBuild" style="padding:7px 16px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Bou</button>
             </div>
             <svg id="dhSvg" viewBox="0 0 320 180" style="width:100%;max-width:320px;height:180px;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg>
-            <div id="dhOut" style="font-size:12px;color:rgba(221,225,240,0.55);"></div>
+            <div id="dhOut" style="font-size:12px;color:rgba(221,225,240,0.62);"></div>
           </div>
           <script>
           (function(){
@@ -160,7 +160,7 @@ MathMagician.registerChapter(18, {
                 raw.forEach((f,i) => {
                   const h = (f/max)*140;
                   html += '<rect x="'+(10+i*barW)+'" y="'+(160-h)+'" width="'+(barW-2)+'" height="'+h+'" fill="#6366f1" opacity="0.8"/>';
-                  html += '<text x="'+(10+i*barW+barW/2)+'" y="172" font-size="9" fill="rgba(221,225,240,0.55)" text-anchor="middle" font-family="JetBrains Mono,monospace">'+f+'</text>';
+                  html += '<text x="'+(10+i*barW+barW/2)+'" y="172" font-size="9" fill="rgba(221,225,240,0.62)" text-anchor="middle" font-family="JetBrains Mono,monospace">'+f+'</text>';
                 });
                 svg.innerHTML = html;
                 out.innerHTML = 'Histogram: '+raw.length+' aanmekaar-staande stawe, klasfrekwensies '+raw.join(', ')+'. Totaal = '+raw.reduce((a,b)=>a+b,0)+'.';
@@ -231,7 +231,7 @@ MathMagician.registerChapter(18, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Kontrolelys vir bronbetroubaarheid</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Merk die blokkies wat 'n databron of opname beskryf om 'n onmiddellike betroubaarheidsgradering te kry.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Merk die blokkies wat 'n databron of opname beskryf om 'n onmiddellike betroubaarheidsgradering te kry.</p>
             <div id="relChecks" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:12.5px;color:rgba(221,225,240,0.70);"></div>
             <div id="relOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;"></div>
           </div>

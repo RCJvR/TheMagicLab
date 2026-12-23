@@ -36,11 +36,11 @@ MathMagician.registerChapter(4, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>The base must be the SAME to use the product and quotient laws. You cannot simplify x³ × y⁵ using these laws.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Rational Exponent Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Evaluate base^(m/n) step by step: take the nth root, then raise to m.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Evaluate base^(m/n) step by step: take the nth root, then raise to m.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Base</label><input id="expBase" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">m</label><input id="expM" type="number" value="2" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">n</label><input id="expNn" type="number" value="3" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Base</label><input id="expBase" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">m</label><input id="expM" type="number" value="2" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">n</label><input id="expNn" type="number" value="3" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="expBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Evaluate</button>
             </div>
             <div id="expOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -56,10 +56,10 @@ MathMagician.registerChapter(4, {
               const result=isNaN(root)?NaN:Math.pow(root,m);
               const f=v=>Number.isInteger(v)?String(v):v.toFixed(4);
               document.getElementById('expOut').innerHTML=isNaN(result)?'<span style="color:#fca5a5;">Not real (even root of negative)</span>':[
-                '<div><span style="color:rgba(221,225,240,0.45);">Expression: </span><span style="color:#fbbf24;">'+base+'^('+m+'/'+n+')</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Step 1 \u207f\u221abase: </span><span style="color:#a5b4fc;">'+f(root)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Step 2 raise to m: </span><span style="color:#a5b4fc;">'+f(result)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Result: </span><span style="color:#6ee7b7;font-size:16px;font-weight:700;">'+f(result)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Expression: </span><span style="color:#fbbf24;">'+base+'^('+m+'/'+n+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Step 1 \u207f\u221abase: </span><span style="color:#a5b4fc;">'+f(root)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Step 2 raise to m: </span><span style="color:#a5b4fc;">'+f(result)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Result: </span><span style="color:#6ee7b7;font-size:16px;font-weight:700;">'+f(result)+'</span></div>',
               ].join('');
             }
             document.getElementById('expBtn').addEventListener('click',ev);
@@ -69,14 +69,14 @@ MathMagician.registerChapter(4, {
           </script>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Exponential Equation Drill</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Solve b&#8339; = c by matching bases. Score as many as you can!</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Solve b&#8339; = c by matching bases. Score as many as you can!</p>
             <div id="expEqQ" style="font-family:JetBrains Mono,monospace;font-size:20px;color:#fcd34d;margin-bottom:12px;min-height:28px;"></div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;">x =</span>
               <input id="expEqAns" type="number" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <button id="expEqCheck" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Check</button>
+              <button id="expEqCheck" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#d97706,#f59e0b);color:#101a04;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Check</button>
               <button id="expEqSkip" style="padding:6px 10px;border-radius:7px;border:none;background:rgba(99,102,241,0.20);color:#a5b4fc;font-family:DM Sans,sans-serif;font-size:11px;cursor:pointer;">Skip</button>
-              <span id="expEqScore" style="font-family:JetBrains Mono,monospace;font-size:11px;color:rgba(221,225,240,0.45);"></span>
+              <span id="expEqScore" style="font-family:JetBrains Mono,monospace;font-size:11px;color:rgba(221,225,240,0.62);"></span>
             </div>
             <div id="expEqFb" style="margin-top:8px;font-family:JetBrains Mono,monospace;font-size:13px;min-height:20px;"></div>
           </div>
@@ -132,12 +132,12 @@ MathMagician.registerChapter(4, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>After multiplying/dividing, check that the coefficient is between 1 and 10. If not, adjust the power of 10.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Scientific Notation Converter & Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Convert any number to a × 10ⁿ, then multiply or divide numbers in scientific notation.</p>
-            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;"><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" for="g9snIn" id="g9snInL">Number</label><input id="g9snIn" type="text" value="3450000" autocomplete="off" style="width:150px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div></div>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Convert any number to a × 10ⁿ, then multiply or divide numbers in scientific notation.</p>
+            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;"><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" for="g9snIn" id="g9snInL">Number</label><input id="g9snIn" type="text" value="3450000" autocomplete="off" style="width:150px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div></div>
             <div id="g9snOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;margin-bottom:12px;"></div>
-            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;align-items:center;"><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" for="g9snA" id="g9snAL">a</label><input id="g9snA" type="text" value="8" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div><span style="color:#a5b4fc;margin-top:16px;">× 10^</span><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" for="g9snM" id="g9snML">m</label><input id="g9snM" type="number" value="5" style="width:50px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" for="g9snOp">&nbsp;</label><select id="g9snOp" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:JetBrains Mono,monospace;"><option>×</option><option selected>÷</option></select></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" for="g9snB" id="g9snBL">b</label><input id="g9snB" type="text" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div><span style="color:#a5b4fc;margin-top:16px;">× 10^</span><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" for="g9snN" id="g9snNL">n</label><input id="g9snN" type="number" value="2" style="width:50px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div></div>
+            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;align-items:center;"><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" for="g9snA" id="g9snAL">a</label><input id="g9snA" type="text" value="8" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div><span style="color:#a5b4fc;margin-top:16px;">× 10^</span><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" for="g9snM" id="g9snML">m</label><input id="g9snM" type="number" value="5" style="width:50px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" for="g9snOp">&nbsp;</label><select id="g9snOp" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:JetBrains Mono,monospace;"><option>×</option><option selected>÷</option></select></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" for="g9snB" id="g9snBL">b</label><input id="g9snB" type="text" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div><span style="color:#a5b4fc;margin-top:16px;">× 10^</span><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" for="g9snN" id="g9snNL">n</label><input id="g9snN" type="number" value="2" style="width:50px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div></div>
             <div id="g9snCalc" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
           </div>
           <script>
@@ -161,7 +161,7 @@ MathMagician.registerChapter(4, {
     if (!raw || isNaN(x) || !/^[-+]?[0-9]*\\.?[0-9]+(e[-+]?[0-9]+)?$/i.test(raw)) { out.innerHTML = '<span style="color:#fca5a5;">' + T.bad + '</span>'; return; }
     var s = sn(x);
     var why = s.n > 0 ? T.left.replace('#', s.n) : s.n < 0 ? T.right.replace('#', -s.n) : T.none;
-    out.innerHTML = '<div style="color:#6ee7b7;font-size:15px;font-weight:700;">' + dec(x) + ' = ' + show(s) + '</div><div style="color:rgba(221,225,240,0.55);">' + why + '</div>';
+    out.innerHTML = '<div style="color:#6ee7b7;font-size:15px;font-weight:700;">' + dec(x) + ' = ' + show(s) + '</div><div style="color:rgba(221,225,240,0.62);">' + why + '</div>';
   }
   function calc() {
     var a = parseFloat($('g9snA').value.replace(',', '.')), m = parseInt($('g9snM').value, 10);
@@ -171,7 +171,7 @@ MathMagician.registerChapter(4, {
     var lines = ['(' + dec(a) + ' ' + op + ' ' + dec(b) + ') × 10' + sup(m) + (op === '×' ? '⁺' : '⁻') + sup(n < 0 ? '(' + n + ')' : n).replace('(', '⁽').replace(')', '⁾'),
       '= ' + dec(coef) + ' × 10' + sup(p)];
     var s = sn(coef);
-    if (s.n !== 0) lines.push('= ' + dec(s.a) + ' × 10' + sup(s.n + p) + ' <span style="color:rgba(221,225,240,0.45);">(' + T.adjust + ')</span>');
+    if (s.n !== 0) lines.push('= ' + dec(s.a) + ' × 10' + sup(s.n + p) + ' <span style="color:rgba(221,225,240,0.62);">(' + T.adjust + ')</span>');
     out.innerHTML = lines.map(function (l, i) { return '<div' + (i === lines.length - 1 ? ' style="color:#6ee7b7;font-weight:700;"' : '') + '>' + l + '</div>'; }).join('');
   }
   $('g9snIn').addEventListener('input', convert);

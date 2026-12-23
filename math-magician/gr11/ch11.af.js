@@ -47,7 +47,7 @@ MathMagician.registerChapter(11, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer kommageskeide datawaardes in → gemiddelde, afwykingstabel, variansie, σ.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:220px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data (kommageskei)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data (kommageskei)</div>
                 <input id="g11c11data" type="text" value="4,6,8,10,12" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
               <button id="g11c11Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
@@ -70,14 +70,14 @@ MathMagician.registerChapter(11, {
                 const within1=arr.filter(x=>Math.abs(x-mean)<=sigma).length;
                 const within2=arr.filter(x=>Math.abs(x-mean)<=2*sigma).length;
                 let devTable='<table style="border-collapse:collapse;font-size:12px;margin:8px 0;">';
-                devTable+='<tr><th style="padding:3px 10px;color:rgba(221,225,240,0.45);border-bottom:1px solid rgba(99,102,241,0.20);">xᵢ</th><th style="padding:3px 10px;color:rgba(221,225,240,0.45);border-bottom:1px solid rgba(99,102,241,0.20);">xᵢ − x̄</th><th style="padding:3px 10px;color:rgba(221,225,240,0.45);border-bottom:1px solid rgba(99,102,241,0.20);">(xᵢ − x̄)²</th></tr>';
+                devTable+='<tr><th style="padding:3px 10px;color:rgba(221,225,240,0.62);border-bottom:1px solid rgba(99,102,241,0.20);">xᵢ</th><th style="padding:3px 10px;color:rgba(221,225,240,0.62);border-bottom:1px solid rgba(99,102,241,0.20);">xᵢ − x̄</th><th style="padding:3px 10px;color:rgba(221,225,240,0.62);border-bottom:1px solid rgba(99,102,241,0.20);">(xᵢ − x̄)²</th></tr>';
                 arr.forEach((x,i)=>{devTable+='<tr><td style="padding:3px 10px;color:#fcd34d;text-align:center;">'+x+'</td><td style="padding:3px 10px;color:rgba(221,225,240,0.70);text-align:center;">'+f(devs[i])+'</td><td style="padding:3px 10px;color:rgba(221,225,240,0.70);text-align:center;">'+f(sq[i])+'</td></tr>';});
                 devTable+='</table>';
                 let html=devTable;
-                html+='<span style="color:rgba(221,225,240,0.50);">n = '+n+'   x̄ = '+f(mean)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Σ(xᵢ−x̄)² = '+f(sq.reduce((a,b)=>a+b,0))+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">n = '+n+'   x̄ = '+f(mean)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Σ(xᵢ−x̄)² = '+f(sq.reduce((a,b)=>a+b,0))+'</span><br>';
                 html+='<span style="color:#fcd34d;">Variansie σ² = '+f(variance)+'</span>   <span style="color:#6ee7b7;">Standaardafwyking σ = '+f(sigma)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Binne 1σ van gemiddelde: '+within1+'/'+n+' waardes; binne 2σ: '+within2+'/'+n+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Binne 1σ van gemiddelde: '+within1+'/'+n+' waardes; binne 2σ: '+within2+'/'+n+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c11data').addEventListener('keydown',e=>{if(e.key==='Enter')calc();});
@@ -187,7 +187,7 @@ MathMagician.registerChapter(11, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer kommageskeide data in → vyf-getal-opsomming, IKW, uitskietergrense, skeefheidklassifikasie.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:220px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data (kommageskei)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data (kommageskei)</div>
                 <input id="g11c11t2data" type="text" value="12,15,18,18,20,22,24,25,28,30,34,42" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
               <button id="g11c11t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Ontleed</button>
@@ -215,11 +215,11 @@ MathMagician.registerChapter(11, {
                 let skew='simmetries';
                 if(mean>median+0.5) skew='positief skeef (regs-skeef) — stert na regs';
                 else if(mean<median-0.5) skew='negatief skeef (links-skeef) — stert na links';
-                let html='<span style="color:rgba(221,225,240,0.50);">Gesorteer: ['+arr.join(', ')+']</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">n = '+n+'   Gemiddelde = '+f(mean)+'   Mediaan = '+f(median)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Gesorteer: ['+arr.join(', ')+']</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">n = '+n+'   Gemiddelde = '+f(mean)+'   Mediaan = '+f(median)+'</span><br>';
                 html+='<span style="color:#fcd34d;">Min = '+arr[0]+'   Q1 = '+f(Q1)+'   Mediaan = '+f(median)+'   Q3 = '+f(Q3)+'   Maks = '+arr[n-1]+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">IKW = Q3 − Q1 = '+f(IQR)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Onderste grens = Q1 − 1.5×IKW = '+f(lFence)+'   Boonste grens = Q3 + 1.5×IKW = '+f(uFence)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">IKW = Q3 − Q1 = '+f(IQR)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Onderste grens = Q1 − 1.5×IKW = '+f(lFence)+'   Boonste grens = Q3 + 1.5×IKW = '+f(uFence)+'</span><br>';
                 if(outliers.length) html+='<span style="color:#fca5a5;">Uitskieters: ['+outliers.join(', ')+']</span><br>';
                 else html+='<span style="color:#6ee7b7;">Geen uitskieters gevind nie.</span><br>';
                 html+='<span style="color:#6ee7b7;">Skeefheid: '+skew+'</span>';
@@ -322,11 +322,11 @@ MathMagician.registerChapter(11, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer twee kommageskeide datastelle in — vergelyk hul gemiddeldes en standaardafwykings.</p>
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datastel A</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datastel A</div>
                 <input id="g11c11t3a" type="text" value="58,60,61,62,63,64,66" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datastel B</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datastel B</div>
                 <input id="g11c11t3b" type="text" value="30,45,50,62,70,85,92" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
               <button id="g11c11t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;align-self:flex-start;">Vergelyk</button>
@@ -348,8 +348,8 @@ MathMagician.registerChapter(11, {
                 const sa=stats(A),sb=stats(B);
                 let html='<span style="color:#fcd34d;">Datastel A: n='+sa.n+', gemiddelde='+f(sa.mean)+', σ='+f(sa.sigma)+'</span><br>';
                 html+='<span style="color:#a5b4fc;">Datastel B: n='+sb.n+', gemiddelde='+f(sb.mean)+', σ='+f(sb.sigma)+'</span><br>';
-                if(Math.abs(sa.mean-sb.mean)<0.01) html+='<span style="color:rgba(221,225,240,0.60);">Albei datastelle het feitlik dieselfde gemiddelde, maar ';
-                else html+='<span style="color:rgba(221,225,240,0.60);">Die gemiddeldes verskil, maar ';
+                if(Math.abs(sa.mean-sb.mean)<0.01) html+='<span style="color:rgba(221,225,240,0.62);">Albei datastelle het feitlik dieselfde gemiddelde, maar ';
+                else html+='<span style="color:rgba(221,225,240,0.62);">Die gemiddeldes verskil, maar ';
                 if(sa.sigma<sb.sigma) html+='Datastel A is meer konsekwent (kleiner σ) — sy waardes groepeer nader aan die gemiddelde as Datastel B.</span>';
                 else if(sb.sigma<sa.sigma) html+='Datastel B is meer konsekwent (kleiner σ) — sy waardes groepeer nader aan die gemiddelde as Datastel A.</span>';
                 else html+='albei datastelle het identiese spreiding (gelyke σ).</span>';
@@ -445,7 +445,7 @@ MathMagician.registerChapter(11, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer waarde:frekwensie-pare in, met kommas geskei (bv. 6:2,7:5,8:8).</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:220px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Waarde:Frekwensie-pare</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Waarde:Frekwensie-pare</div>
                 <input id="g11c11t4data" type="text" value="6:2,7:5,8:8,9:3,10:2" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
               <button id="g11c11t4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
@@ -469,13 +469,13 @@ MathMagician.registerChapter(11, {
                 const variance=sumfd2/n;
                 const sigma=Math.sqrt(variance);
                 let table='<table style="border-collapse:collapse;font-size:12px;margin:8px 0;">';
-                table+='<tr><th style="padding:3px 8px;color:rgba(221,225,240,0.45);border-bottom:1px solid rgba(99,102,241,0.20);">x</th><th style="padding:3px 8px;color:rgba(221,225,240,0.45);border-bottom:1px solid rgba(99,102,241,0.20);">f</th><th style="padding:3px 8px;color:rgba(221,225,240,0.45);border-bottom:1px solid rgba(99,102,241,0.20);">fx</th><th style="padding:3px 8px;color:rgba(221,225,240,0.45);border-bottom:1px solid rgba(99,102,241,0.20);">f(x−x̄)²</th></tr>';
+                table+='<tr><th style="padding:3px 8px;color:rgba(221,225,240,0.62);border-bottom:1px solid rgba(99,102,241,0.20);">x</th><th style="padding:3px 8px;color:rgba(221,225,240,0.62);border-bottom:1px solid rgba(99,102,241,0.20);">f</th><th style="padding:3px 8px;color:rgba(221,225,240,0.62);border-bottom:1px solid rgba(99,102,241,0.20);">fx</th><th style="padding:3px 8px;color:rgba(221,225,240,0.62);border-bottom:1px solid rgba(99,102,241,0.20);">f(x−x̄)²</th></tr>';
                 pairs.forEach(p=>{table+='<tr><td style="padding:3px 8px;color:#fcd34d;text-align:center;">'+p.x+'</td><td style="padding:3px 8px;color:rgba(221,225,240,0.70);text-align:center;">'+p.freq+'</td><td style="padding:3px 8px;color:rgba(221,225,240,0.70);text-align:center;">'+(p.freq*p.x)+'</td><td style="padding:3px 8px;color:rgba(221,225,240,0.70);text-align:center;">'+f(p.freq*(p.x-mean)*(p.x-mean))+'</td></tr>';});
                 table+='</table>';
                 let html=table;
-                html+='<span style="color:rgba(221,225,240,0.50);">n = Σf = '+n+'   Σfx = '+sumfx+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">n = Σf = '+n+'   Σfx = '+sumfx+'</span><br>';
                 html+='<span style="color:#fcd34d;">Gemiddelde x̄ = Σfx/n = '+f(mean)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Σf(x−x̄)² = '+f(sumfd2)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Σf(x−x̄)² = '+f(sumfd2)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Variansie σ² = '+f(variance)+'   Standaardafwyking σ = '+f(sigma)+'</span>';
                 out.innerHTML=html;
               }

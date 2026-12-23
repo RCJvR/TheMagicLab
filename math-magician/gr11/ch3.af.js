@@ -49,9 +49,9 @@ MathMagician.registerChapter(3, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kwadratiese Ry-Vinder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die eerste drie terme in — kry die tweede verskil, a, b, c, die algemene term Tₙ, en die volgende vier terme.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₁</div><input id="g11c3t1" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₂</div><input id="g11c3t2" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₃</div><input id="g11c3t3" type="number" value="15" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₁</div><input id="g11c3t1" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₂</div><input id="g11c3t2" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₃</div><input id="g11c3t3" type="number" value="15" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Vind Tₙ</button>
             </div>
             <div id="g11c3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -75,12 +75,12 @@ MathMagician.registerChapter(3, {
                 const c=T1-a-b;
                 const terms=[T1,T2,T3];
                 for(let n=4;n<=7;n++) terms.push(a*n*n+b*n+c);
-                let html='<span style="color:rgba(221,225,240,0.50);">1ste verskille: '+(T2-T1)+', '+(T3-T2)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">2de verskil: '+d2nd+' → a = '+d2nd+'/2 = '+f(a)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">b = 1ste verskil − 3a = '+d1+' − '+f(3*a)+' = '+f(b)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">c = T₁ − a − b = '+T1+' − '+f(a)+' − '+f(b)+' = '+f(c)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">1ste verskille: '+(T2-T1)+', '+(T3-T2)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">2de verskil: '+d2nd+' → a = '+d2nd+'/2 = '+f(a)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">b = 1ste verskil − 3a = '+d1+' − '+f(3*a)+' = '+f(b)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">c = T₁ − a − b = '+T1+' − '+f(a)+' − '+f(b)+' = '+f(c)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Tₙ = '+f(a)+'n²'+sgn(b,false)+'n'+sgn(c,false)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Terme: </span><span style="color:#fcd34d;">'+terms.map((v,i)=>'T'+(i+1)+'='+f(v)).join(', ')+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Terme: </span><span style="color:#fcd34d;">'+terms.map((v,i)=>'T'+(i+1)+'='+f(v)).join(', ')+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c3Btn').addEventListener('click',calc);
@@ -195,10 +195,10 @@ MathMagician.registerChapter(3, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Termnommer-Oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer a, b, c vir Tₙ = an² + bn + c en 'n teikenwaarde in — los op vir n.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c3t2a" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c3t2b" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c3t2c" type="number" value="0" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teiken Tₙ = ?</div><input id="g11c3t2target" type="number" value="80" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c3t2a" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c3t2b" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c3t2c" type="number" value="0" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teiken Tₙ = ?</div><input id="g11c3t2target" type="number" value="80" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c3t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op vir n</button>
             </div>
             <div id="g11c3t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -215,9 +215,9 @@ MathMagician.registerChapter(3, {
                 // an² + bn + (c−T) = 0
                 const A=a,B=b,C=c-T;
                 const D=B*B-4*A*C;
-                let html='<span style="color:rgba(221,225,240,0.50);">'+f(a)+'n² + '+f(b)+'n + '+f(c)+' = '+T+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">→ '+f(a)+'n² + '+f(b)+'n + '+f(c-T)+' = 0</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Δ = ('+f(b)+')² − 4('+f(a)+')('+f(c-T)+') = '+f(D)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">'+f(a)+'n² + '+f(b)+'n + '+f(c)+' = '+T+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">→ '+f(a)+'n² + '+f(b)+'n + '+f(c-T)+' = 0</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Δ = ('+f(b)+')² − 4('+f(a)+')('+f(c-T)+') = '+f(D)+'</span><br>';
                 if(D<0){out.innerHTML=html+'<span style="color:#fca5a5;">Geen reële oplossing nie — hierdie waarde is nie in die ry nie.</span>';return;}
                 const sq=Math.sqrt(D);
                 const n1=(-B+sq)/(2*A),n2=(-B-sq)/(2*A);
@@ -226,9 +226,9 @@ MathMagician.registerChapter(3, {
                     const ni=Math.round(n);
                     html+='<span style="color:#6ee7b7;">n = '+ni+' ✓ → T₍'+ni+'₎ = '+f(a*ni*ni+b*ni+c)+'</span><br>';
                   } else if(n>0){
-                    html+='<span style="color:rgba(221,225,240,0.50);">n = '+f(n)+' — nie ’n positiewe heelgetal nie, verwerp</span><br>';
+                    html+='<span style="color:rgba(221,225,240,0.62);">n = '+f(n)+' — nie ’n positiewe heelgetal nie, verwerp</span><br>';
                   } else {
-                    html+='<span style="color:rgba(221,225,240,0.50);">n = '+f(n)+' — negatief, verwerp</span><br>';
+                    html+='<span style="color:rgba(221,225,240,0.62);">n = '+f(n)+' — negatief, verwerp</span><br>';
                   }
                 });
                 out.innerHTML=html;
@@ -337,7 +337,7 @@ MathMagician.registerChapter(3, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Wedstrydberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die aantal spanne in 'n groep in (elke span speel een keer teen elke ander span) — sien die kwadratiese patroon en die aantal wedstryde.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Aantal spanne (n)</div><input id="g11c3t3n" type="number" value="6" min="2" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Aantal spanne (n)</div><input id="g11c3t3n" type="number" value="6" min="2" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c3t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken wedstryde</button>
             </div>
             <div id="g11c3t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -350,8 +350,8 @@ MathMagician.registerChapter(3, {
                 const seqTerms=[];
                 for(let k=2;k<=Math.min(n+1,7);k++) seqTerms.push(k*(k-1)/2);
                 const matches=n*(n-1)/2;
-                let html='<span style="color:rgba(221,225,240,0.50);">Ry van wedstryde vir 2,3,4,…spanne: '+seqTerms.join(', ')+(n+1>7?', …':'')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Algemene term: Tₙ = n(n−1)/2</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Ry van wedstryde vir 2,3,4,…spanne: '+seqTerms.join(', ')+(n+1>7?', …':'')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Algemene term: Tₙ = n(n−1)/2</span><br>';
                 html+='<span style="color:#6ee7b7;">Met '+n+' spanne: T'+n+' = '+n+'('+(n-1)+')/2 = '+matches+' wedstryde</span>';
                 out.innerHTML=html;
               }

@@ -55,7 +55,7 @@ MathMagician.registerChapter(4, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Los 'n <strong>lineêre</strong> (ax + b = c) of <strong>kwadratiese</strong> (ax² + bx + c = 0) vergelyking stap-vir-stap op.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Tipe</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Tipe</div>
                 <select id="g10c4type"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;">
                   <option value="linear">Lineêr: ax + b = c</option>
@@ -63,17 +63,17 @@ MathMagician.registerChapter(4, {
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
                 <input id="g10c4a" type="number" value="3"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div>
                 <input id="g10c4b" type="number" value="-5"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div>
                 <input id="g10c4c" type="number" value="7"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -100,31 +100,31 @@ MathMagician.registerChapter(4, {
                   // ax + b = c → ax = c - b → x = (c-b)/a
                   const rhs=c-b;
                   const x=rhs/a;
-                  html='<span style="color:rgba(221,225,240,0.50);">Vergelyking: </span><span style="color:#fcd34d;">'+a+'x '+(b>=0?'+ '+b:'− '+Math.abs(b))+' = '+c+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Stap 1 — trek '+b+' van albei kante af: '+a+'x = '+(c>=0?c:c)+'−('+b+') = '+rhs+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Stap 2 — deel albei kante deur '+a+':</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Vergelyking: </span><span style="color:#fcd34d;">'+a+'x '+(b>=0?'+ '+b:'− '+Math.abs(b))+' = '+c+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Stap 1 — trek '+b+' van albei kante af: '+a+'x = '+(c>=0?c:c)+'−('+b+') = '+rhs+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Stap 2 — deel albei kante deur '+a+':</span><br>';
                   html+='<span style="color:#6ee7b7;">x = '+frac(rhs,a)+(nice(x)&&!Number.isInteger(x)?' ≈ '+x.toFixed(4):'')+'</span>';
                 } else {
                   // quadratic ax² + bx + c = 0
                   const disc=b*b-4*a*c;
-                  html='<span style="color:rgba(221,225,240,0.50);">Vergelyking: </span><span style="color:#fcd34d;">'+a+'x² '+(b>=0?'+ '+b:'− '+Math.abs(b))+'x '+(c>=0?'+ '+c:'− '+Math.abs(c))+' = 0</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Diskriminant Δ = ('+b+')² − 4('+a+')('+c+') = '+disc+'</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Vergelyking: </span><span style="color:#fcd34d;">'+a+'x² '+(b>=0?'+ '+b:'− '+Math.abs(b))+'x '+(c>=0?'+ '+c:'− '+Math.abs(c))+' = 0</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Diskriminant Δ = ('+b+')² − 4('+a+')('+c+') = '+disc+'</span><br>';
                   if(disc<0){
                     html+='<span style="color:#fca5a5;">Δ &lt; 0 — geen reële oplossings nie</span>';
                   } else if(disc===0){
                     const x=-b/(2*a);
-                    html+='<span style="color:rgba(221,225,240,0.50);">Δ = 0 — een herhaalde wortel:</span><br>';
+                    html+='<span style="color:rgba(221,225,240,0.62);">Δ = 0 — een herhaalde wortel:</span><br>';
                     html+='<span style="color:#6ee7b7;">x = '+frac(-b,2*a)+'</span>';
                   } else {
                     const sq=Math.sqrt(disc);
                     const x1=(-b+sq)/(2*a), x2=(-b-sq)/(2*a);
                     const niceDisc=nice(sq);
-                    html+='<span style="color:rgba(221,225,240,0.50);">x = (−b ± √Δ) / 2a = ('+(b>=0?'−'+b:'+'+Math.abs(b))+' ± √'+disc+') / '+(2*a)+'</span><br>';
+                    html+='<span style="color:rgba(221,225,240,0.62);">x = (−b ± √Δ) / 2a = ('+(b>=0?'−'+b:'+'+Math.abs(b))+' ± √'+disc+') / '+(2*a)+'</span><br>';
                     if(niceDisc){
                       html+='<span style="color:#6ee7b7;">x = '+frac(-b+Math.round(sq),2*a)+' of x = '+frac(-b-Math.round(sq),2*a)+'</span>';
                     } else {
                       html+='<span style="color:#6ee7b7;">x ≈ '+x1.toFixed(4)+' of x ≈ '+x2.toFixed(4)+'</span><br>';
-                      html+='<span style="color:rgba(221,225,240,0.40);font-size:12px;">Irrasionale wortels — presiese vorm: ('+(-b)+' ± √'+disc+') / '+(2*a)+'</span>';
+                      html+='<span style="color:rgba(221,225,240,0.62);font-size:12px;">Irrasionale wortels — presiese vorm: ('+(-b)+' ± √'+disc+') / '+(2*a)+'</span>';
                     }
                   }
                 }
@@ -246,18 +246,18 @@ x ≤ −3         →  (−∞ ; −3]
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Los <strong>ax + b [ongelykheid] c</strong> op — sien stap-vir-stap berekeninge met teken-omdraai-waarskuwing.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
                 <input id="g10c4ia" type="number" value="-2"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
-              <div style="padding-bottom:9px;color:rgba(221,225,240,0.60);font-size:16px;font-family:'JetBrains Mono',monospace;">x +</div>
+              <div style="padding-bottom:9px;color:rgba(221,225,240,0.62);font-size:16px;font-family:'JetBrains Mono',monospace;">x +</div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div>
                 <input id="g10c4ib" type="number" value="3"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teken</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teken</div>
                 <select id="g10c4iop"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;">
                   <option value="gt">&gt;</option>
@@ -267,7 +267,7 @@ x ≤ −3         →  (−∞ ; −3]
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div>
                 <input id="g10c4ic" type="number" value="9"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -290,16 +290,16 @@ x ≤ −3         →  (−∞ ; −3]
                 const out=document.getElementById('g10c4iOut');
                 if([a,b,c].some(isNaN)||a===0){out.innerHTML='<span style="color:#fca5a5;">Voer geldige waardes in (a ≠ 0).</span>';return;}
                 const opSym=opMap[op];
-                let html='<span style="color:rgba(221,225,240,0.50);">Ongelykheid: </span><span style="color:#fcd34d;">'+a+'x '+(b>=0?'+ '+b:'− '+Math.abs(b))+' '+opSym+' '+c+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Ongelykheid: </span><span style="color:#fcd34d;">'+a+'x '+(b>=0?'+ '+b:'− '+Math.abs(b))+' '+opSym+' '+c+'</span><br>';
                 const rhs=c-b;
-                html+='<span style="color:rgba(221,225,240,0.50);">Stap 1 — trek '+b+' af: '+a+'x '+opSym+' '+rhs+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Stap 1 — trek '+b+' af: '+a+'x '+opSym+' '+rhs+'</span><br>';
                 const flipped=a<0;
                 const finalOp=flipped?flipOp(op):op;
                 const x=rhs/a;
                 if(flipped){
                   html+='<span style="color:#fca5a5;">Stap 2 — deel deur '+a+' (negatief!) → </span><span style="color:#fbbf24;">teken draai om: '+opSym+' word '+opMap[finalOp]+'</span><br>';
                 } else {
-                  html+='<span style="color:rgba(221,225,240,0.50);">Stap 2 — deel deur '+a+':</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Stap 2 — deel deur '+a+':</span><br>';
                 }
                 html+='<span style="color:#6ee7b7;">x '+opMap[finalOp]+' '+frac(rhs,a)+'</span>';
                 out.innerHTML=html;

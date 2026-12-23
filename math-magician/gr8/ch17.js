@@ -39,14 +39,14 @@ MathMagician.registerChapter(17, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Probability Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Set the sample space size and number of favourable outcomes.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Set the sample space size and number of favourable outcomes.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Favourable n(E)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Favourable n(E)</label>
                 <input id="probFav" type="number" value="3" min="0" style="width:72px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Total n(S)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Total n(S)</label>
                 <input id="probTotal" type="number" value="6" min="1" style="width:72px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
@@ -74,11 +74,11 @@ MathMagician.registerChapter(17, {
               else if(dec<1) desc='Very likely';
               else desc='Certain';
               document.getElementById('probOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">P(E):</span><span style="color:#fcd34d;">'+(f/g)+'/'+(t/g)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Decimal:</span><span style="color:#6ee7b7;">'+dec.toFixed(4)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Percentage:</span><span style="color:#a5b4fc;">'+pct.toFixed(1)+'%</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">P(not E):</span><span style="color:#fbbf24;">'+((t-f)/g)+'/'+(t/g)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Description:</span><span style="color:rgba(221,225,240,0.60);">'+desc+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">P(E):</span><span style="color:#fcd34d;">'+(f/g)+'/'+(t/g)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Decimal:</span><span style="color:#6ee7b7;">'+dec.toFixed(4)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Percentage:</span><span style="color:#a5b4fc;">'+pct.toFixed(1)+'%</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">P(not E):</span><span style="color:#fbbf24;">'+((t-f)/g)+'/'+(t/g)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Description:</span><span style="color:rgba(221,225,240,0.62);">'+desc+'</span></div>',
               ].join('');
             }
             ['probFav','probTotal'].forEach(id=>document.getElementById(id).addEventListener('input',update));
@@ -133,14 +133,14 @@ MathMagician.registerChapter(17, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Sample Space Generator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter outcomes for two events (comma-separated) to see the full sample space.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter outcomes for two events (comma-separated) to see the full sample space.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Event 1 outcomes</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Event 1 outcomes</label>
                 <input id="ss1" type="text" value="H,T" style="width:160px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Event 2 outcomes</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Event 2 outcomes</label>
                 <input id="ss2" type="text" value="1,2,3,4,5,6" style="width:160px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               </div>
               <button id="ssGen" style="padding:7px 16px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Generate</button>
@@ -156,7 +156,7 @@ MathMagician.registerChapter(17, {
               a.forEach(x=>b.forEach(y=>pairs.push('('+x+','+y+')')));
               const el=document.getElementById('ssOut');
               if(!pairs.length){el.innerHTML='<span style="color:#fca5a5;">Enter at least one outcome for each event.</span>';return;}
-              el.innerHTML='<div style="color:rgba(221,225,240,0.45);font-family:JetBrains Mono,monospace;font-size:11px;margin-bottom:6px;">n(S) = '+a.length+' × '+b.length+' = <span style="color:#fbbf24;">'+pairs.length+'</span></div>'
+              el.innerHTML='<div style="color:rgba(221,225,240,0.62);font-family:JetBrains Mono,monospace;font-size:11px;margin-bottom:6px;">n(S) = '+a.length+' × '+b.length+' = <span style="color:#fbbf24;">'+pairs.length+'</span></div>'
                 +'<div style="color:rgba(165,180,252,0.80);font-family:JetBrains Mono,monospace;font-size:12px;line-height:1.8;">S = { '+pairs.join(', ')+' }</div>';
             }
             document.getElementById('ssGen').addEventListener('click',gen);
@@ -207,18 +207,18 @@ MathMagician.registerChapter(17, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Relative Frequency Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter number of successes and total trials to compare with theoretical probability.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter number of successes and total trials to compare with theoretical probability.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Successes</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Successes</label>
                 <input id="rfSucc" type="number" value="47" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Total trials</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Total trials</label>
                 <input id="rfTrials" type="number" value="100" min="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Theoretical P</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Theoretical P</label>
                 <input id="rfTheo" type="number" value="0.5" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
@@ -233,10 +233,10 @@ MathMagician.registerChapter(17, {
               const exp=s/t;
               const diff=Math.abs(exp-th);
               document.getElementById('rfOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Experimental P:</span><span style="color:#fcd34d;">'+exp.toFixed(4)+'</span> ('+s+'/'+t+')</div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Theoretical P:</span><span style="color:#a5b4fc;">'+th.toFixed(4)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Difference:</span><span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+';">'+diff.toFixed(4)+'</span></div>',
-                '<div style="margin-top:4px;font-size:11px;opacity:0.45;">'+((diff<0.05)?'Close to theoretical — results look fair.':'Notable difference — possibly biased, or more trials needed.')+'</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Experimental P:</span><span style="color:#fcd34d;">'+exp.toFixed(4)+'</span> ('+s+'/'+t+')</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Theoretical P:</span><span style="color:#a5b4fc;">'+th.toFixed(4)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Difference:</span><span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+';">'+diff.toFixed(4)+'</span></div>',
+                '<div style="margin-top:4px;font-size:11px;opacity:.85;">'+((diff<0.05)?'Close to theoretical — results look fair.':'Notable difference — possibly biased, or more trials needed.')+'</div>',
               ].join('');
             }
             ['rfSucc','rfTrials','rfTheo'].forEach(id=>document.getElementById(id).addEventListener('input',calc));

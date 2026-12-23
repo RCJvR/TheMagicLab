@@ -33,9 +33,12 @@
     '.mlb-home{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;border-radius:9px;text-decoration:none;transition:background-color 140ms}' +
     '.mlb-home:hover{background:rgba(255,255,255,.07)}' +
     '.mlb-home img{display:block;width:24px;height:24px}' +
-    '.mlb-sep{flex-shrink:0;margin:0 2px 0 0;color:rgba(227,232,239,.35);font-weight:400;font-size:18px;line-height:1;user-select:none}' +
+    '.mlb-sep{flex-shrink:0;margin:0 2px 0 0;color:rgba(227,232,239,0.62);font-weight:400;font-size:18px;line-height:1;user-select:none}' +
     '.mlb-dup{display:none!important}' +
     '.mlb-end{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;margin-left:4px}' +
+    '.mlb-plain{display:none;flex-shrink:0;align-self:center;margin-left:2px;font-size:13px;font-weight:500;color:#9aa3af;white-space:nowrap}' +
+    '@media (min-width:1200px){.mlb-plain.is-on{display:inline}}' +
+    'html[data-theme="light"] .mlb-plain{color:#4a525e}' +
     '.mlb-help{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;cursor:pointer;font:inherit}' +
     '.mlb-help:hover,.mlb-back:hover{border-color:rgba(255,255,255,.32)}' +
     '.mlb-back{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;cursor:pointer;font:inherit}' +
@@ -136,6 +139,18 @@
     }
   }
 
+  // What each room is, in plain words, shown beside its name.
+  var PLAIN = {
+    'code-conjurer': ['Java for IT', 'Java vir IT'], 'ai-oracle': ['How AI works', 'Hoe KI werk'],
+    'java-genie': ['Java drawing', 'Java-tekenwerk'], 'computer-codex': ['CAT, IT & coding lessons', 'RTT-, IT- en koderinglesse'],
+    'web-wizard': ['Web page builder', 'Webbladbouer'], 'drawing-druid': ['Engineering Graphics & Design', 'Ingenieursgrafika en -ontwerp'],
+    'science-sage': ['Science', 'Wetenskap'], 'math-magician': ['Mathematics', 'Wiskunde'],
+    'spike-spellcaster': ['SPIKE robot coding', 'SPIKE-robotkodering'], 'tech-tower': ['Technology', 'Tegnologie'],
+    'robot-realm': ['Robot simulator', 'Robotsimulator'], 'time-turner': ['Weekly planner', 'Weekbeplanner'],
+    'timer-talisman': ['Exam & study timer', 'Eksamen- en studietydhouer'], 'exam-enchanter': ['Exam study planner', 'Eksamenstudiebeplanner'],
+    'arena': ['Live class quiz', 'Lewendige klasvasvra'], 'memory-mirror': ['Flashcards', 'Flitskaarte'], 'test-tome': ['Practice tests', 'Oefentoetse']
+  };
+
   function init() {
     var bar = document.querySelector('[data-ml-bar]');
     if (!bar || bar.hasAttribute('data-mlb-ready')) return;
@@ -163,6 +178,23 @@
     start.appendChild(back);
     if (brand) { brand.parentNode.insertBefore(start, brand); start.appendChild(home); start.appendChild(sep); start.appendChild(brand); }
     else { start.appendChild(home); bar.insertBefore(start, bar.firstChild); }
+    if (PLAIN[tool] && brand) {
+      var plain = el('span', { class: 'mlb-plain' });
+      plain.textContent = PLAIN[tool][lang() === 'af' ? 1 : 0];
+      var nameEl = bar.querySelector('[data-ml-name]');
+      if (nameEl && !brand.contains(nameEl)) nameEl.parentNode.insertBefore(plain, nameEl.nextSibling);
+      else start.appendChild(plain);
+      // Only where there is room: never at the cost of a second header row.
+      var fitPlain = function () {
+        plain.classList.remove('is-on');
+        var h = bar.offsetHeight, over = bar.scrollWidth;
+        plain.classList.add('is-on');
+        if (bar.offsetHeight > h + 1 || bar.scrollWidth > Math.max(over, bar.clientWidth) || start.scrollWidth > start.clientWidth + 1) plain.classList.remove('is-on');
+      };
+      setTimeout(fitPlain, 400);
+      document.addEventListener('magiclab:nav:rendered', function () { setTimeout(fitPlain, 50); });
+      window.addEventListener('resize', fitPlain);
+    }
     var toolHome = bar.getAttribute('data-ml-home') || location.pathname;
     if (brand && brand.tagName === 'A' && isSiteHome(brand.getAttribute('href'))) brand.setAttribute('href', toolHome);
 

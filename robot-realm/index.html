@@ -1424,7 +1424,9 @@ const rrAutosave = WorkAutosave.init({
     return hasJs || hasBlocks;
   },
   restore: (data) => {
-    if (data.map && data.map !== currentMap) loadMap(data.map);
+    // Always load the map: at page load nothing has been drawn yet, even for the default map.
+    initBlockly();
+    loadMap(data.map || currentMap);
     if (typeof data.js === 'string') document.getElementById('codeInput').value = data.js;
     if (data.blocksXml) {
       initBlockly();

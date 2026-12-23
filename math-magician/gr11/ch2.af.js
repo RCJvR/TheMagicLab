@@ -53,9 +53,9 @@ MathMagician.registerChapter(2, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Diskriminant- en Wortel-Klassifiseerder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer a, b, c in vir ax² + bx + c = 0 — kry Δ, die aard van die wortels, en die wortels self.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c2a" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c2b" type="number" value="-3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c2c" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c2a" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c2b" type="number" value="-3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c2c" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Klassifiseer</button>
             </div>
             <div id="g11c2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -75,12 +75,12 @@ MathMagician.registerChapter(2, {
                 else if(D===0) nature='Twee gelyke reële wortels (herhaalde wortel)';
                 else if(isPerfectSq(D)) nature='Twee rasionale, ongelyke reële wortels';
                 else nature='Twee irrasionale, ongelyke reële wortels';
-                let html='<span style="color:rgba(221,225,240,0.50);">Δ = b² − 4ac = ('+b+')² − 4('+a+')('+c+') = '+b*b+' − '+(4*a*c)+' = </span><span style="color:#fcd34d;">'+D+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Δ = b² − 4ac = ('+b+')² − 4('+a+')('+c+') = '+b*b+' − '+(4*a*c)+' = </span><span style="color:#fcd34d;">'+D+'</span><br>';
                 html+='<span style="color:#6ee7b7;">'+nature+'</span><br>';
                 if(D>=0){
                   const sq=Math.sqrt(D);
                   const x1=(-b+sq)/(2*a),x2=(-b-sq)/(2*a);
-                  html+='<span style="color:rgba(221,225,240,0.50);">x = (−'+b+' ± √'+D+') / '+(2*a)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">x = (−'+b+' ± √'+D+') / '+(2*a)+'</span><br>';
                   html+='<span style="color:#6ee7b7;">x₁ = '+f(x1)+'</span>  <span style="color:#6ee7b7;">x₂ = '+f(x2)+'</span>';
                 }
                 out.innerHTML=html;
@@ -197,10 +197,10 @@ MathMagician.registerChapter(2, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kwadratiese-Ongelykheid-Oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer a, b, c in vir ax² + bx + c — kies die ongelykheidsteken — kry die oplossingsversameling.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c2t2a" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c2t2b" type="number" value="-1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c2t2c" type="number" value="-6" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teken</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c2t2a" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c2t2b" type="number" value="-1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c2t2c" type="number" value="-6" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teken</div>
                 <select id="g11c2t2sign" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="lt">&lt; 0</option>
                   <option value="le">≤ 0</option>
@@ -224,7 +224,7 @@ MathMagician.registerChapter(2, {
                 const D=b*b-4*a*c;
                 const strict=sign==='lt'||sign==='gt';
                 const lookingBelow=sign==='lt'||sign==='le';
-                let html='<span style="color:rgba(221,225,240,0.50);">Δ = '+D+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Δ = '+D+'</span><br>';
                 if(D<0){
                   // no real roots — parabola entirely above or below x-axis
                   const aboveAxis=a>0;
@@ -234,7 +234,7 @@ MathMagician.registerChapter(2, {
                 }
                 if(D===0){
                   const r=-b/(2*a);
-                  html+='<span style="color:rgba(221,225,240,0.50);">Dubbele wortel: x = '+f(r)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Dubbele wortel: x = '+f(r)+'</span><br>';
                   if(strict){html+='<span style="color:#6ee7b7;">'+((a>0&&lookingBelow)||(a<0&&!lookingBelow)?'Geen oplossing nie (streng ongelykheid, dubbele wortel)':'Oplossing: x ∈ ℝ, x ≠ '+f(r))+'</span>';}
                   else{html+='<span style="color:#6ee7b7;">Oplossing: x = '+f(r)+(lookingBelow?' slegs':' (alle x)')+'</span>';}
                   out.innerHTML=html; return;
@@ -243,8 +243,8 @@ MathMagician.registerChapter(2, {
                 const x1=(-b-sq)/(2*a),x2=(-b+sq)/(2*a);
                 const lo=Math.min(x1,x2),hi=Math.max(x1,x2);
                 const loBrk=strict?'(':'[', hiBrk=strict?')':']';
-                html+='<span style="color:rgba(221,225,240,0.50);">Wortels: x = '+f(lo)+' en x = '+f(hi)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Die parabool open '+(a>0?'opwaarts (positief buite die wortels)':'afwaarts (positief tussen die wortels)')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Wortels: x = '+f(lo)+' en x = '+f(hi)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Die parabool open '+(a>0?'opwaarts (positief buite die wortels)':'afwaarts (positief tussen die wortels)')+'</span><br>';
                 let sol;
                 const between=loBrk+f(lo)+' ; '+f(hi)+hiBrk;
                 const outside='x < '+f(lo)+' of x > '+f(hi);
@@ -364,9 +364,9 @@ MathMagician.registerChapter(2, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kwadratiese-Formule-Oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer a, b, c in — sien die volledige vervanging in die formule en albei wortels (of 'n boodskap as dit nie-reëel is).</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c2t3a" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c2t3b" type="number" value="-5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c2t3c" type="number" value="-3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c2t3a" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c2t3b" type="number" value="-5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c2t3c" type="number" value="-3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c2t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
             <div id="g11c2t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -380,8 +380,8 @@ MathMagician.registerChapter(2, {
                 const out=document.getElementById('g11c2t3Out');
                 if([a,b,c].some(isNaN)||a===0){out.innerHTML='<span style="color:#fca5a5;">Voer geldige waardes in (a ≠ 0).</span>';return;}
                 const D=b*b-4*a*c;
-                let html='<span style="color:rgba(221,225,240,0.50);">x = (−('+b+') ± √(('+b+')² − 4('+a+')('+c+'))) / (2·'+a+')</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">x = ('+(-b)+' ± √'+D+') / '+(2*a)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">x = (−('+b+') ± √(('+b+')² − 4('+a+')('+c+'))) / (2·'+a+')</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">x = ('+(-b)+' ± √'+D+') / '+(2*a)+'</span><br>';
                 if(D<0){html+='<span style="color:#fca5a5;">Δ = '+D+' &lt; 0 → geen reële oplossings nie.</span>';out.innerHTML=html;return;}
                 const sq=Math.sqrt(D);
                 const x1=(-b+sq)/(2*a),x2=(-b-sq)/(2*a);
@@ -493,7 +493,7 @@ MathMagician.registerChapter(2, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Omheining-/Maksimum-Oppervlakte-Verkenner</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die totale omheiningslengte in (een kant teen 'n muur) — sien die oppervlaktefunksie en die maksimum oppervlakte.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Totale omheining (m)</div><input id="g11c2t4L" type="number" value="12" min="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Totale omheining (m)</div><input id="g11c2t4L" type="number" value="12" min="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c2t4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Vind maksimum oppervlakte</button>
             </div>
             <div id="g11c2t4Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -508,9 +508,9 @@ MathMagician.registerChapter(2, {
                 const x=L/4;
                 const other=L-2*x;
                 const area=x*other;
-                let html='<span style="color:rgba(221,225,240,0.50);">Laat die twee gelyke sye = x. Derde sy (parallel aan die muur) = '+L+' − 2x</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">A(x) = x('+L+' − 2x) = '+L+'x − 2x²</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Draaipunt by x = −b/2a = '+L+'/4 = '+f(x)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Laat die twee gelyke sye = x. Derde sy (parallel aan die muur) = '+L+' − 2x</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">A(x) = x('+L+' − 2x) = '+L+'x − 2x²</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Draaipunt by x = −b/2a = '+L+'/4 = '+f(x)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Gelyke sye = '+f(x)+' m, derde sy = '+f(other)+' m</span><br>';
                 html+='<span style="color:#6ee7b7;">Maksimum oppervlakte = '+f(area)+' m²</span>';
                 out.innerHTML=html;

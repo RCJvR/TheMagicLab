@@ -56,12 +56,12 @@ MathMagician.registerChapter(12, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n bekende hoek in en kies sy verwantskap — vind die verwante hoek met die korrekte meetkundige rede.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Bekende hoek (°)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Bekende hoek (°)</div>
                 <input id="g10c12ang" type="number" value="55" min="1" max="179"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Verwantskap</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Verwantskap</div>
                 <select id="g10c12rel" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="supp">Supplementêr (reguit lyn)</option>
                   <option value="vert">Vertikaal oorstaande</option>
@@ -73,7 +73,7 @@ MathMagician.registerChapter(12, {
                 </select>
               </div>
               <div id="g10c12extPanel" style="display:none;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2de binnehoek (°)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2de binnehoek (°)</div>
                 <input id="g10c12ang2" type="number" value="35" min="1" max="178"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -98,7 +98,7 @@ MathMagician.registerChapter(12, {
                 else if(r==='corr'){result=a;reason='Ooreenstemmende hoeke is gelyk (AB ∥ CD, transversaal)';}
                 else if(r==='coint'){result=180-a;reason='Ko-interne hoeke is supplementêr — hulle tel op tot 180° (AB ∥ CD)';}
                 else{const a2=parseFloat(document.getElementById('g10c12ang2').value);if(isNaN(a2)||a2<=0||a+a2>=180){out.innerHTML='<span style="color:#fca5a5;">Albei hoeke moet optel tot minder as 180°.</span>';return;}result=a+a2;reason='Buitehoek = som van twee nie-aangrensende binnehoeke';}
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Verwante hoek = </span><span style="color:#6ee7b7;">'+result+'°</span><br><span style="color:rgba(221,225,240,0.50);">Rede: </span><span style="color:#fcd34d;">'+reason+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Verwante hoek = </span><span style="color:#6ee7b7;">'+result+'°</span><br><span style="color:rgba(221,225,240,0.62);">Rede: </span><span style="color:#fcd34d;">'+reason+'</span>';
               }
               document.getElementById('g10c12Btn').addEventListener('click',calc);
               ['g10c12ang','g10c12ang2'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();}));
@@ -211,7 +211,7 @@ MathMagician.registerChapter(12, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer een hoek in 'n parallelogram in — vind al vier hoeke en gee die redes.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek A (°)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek A (°)</div>
                 <input id="g10c12t2ang" type="number" value="65" min="1" max="179"
                   style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -225,12 +225,12 @@ MathMagician.registerChapter(12, {
                 const out=document.getElementById('g10c12t2Out');
                 if(isNaN(A)||A<=0||A>=180){out.innerHTML='<span style="color:#fca5a5;">Voer ’n hoek tussen 1° en 179° in.</span>';return;}
                 const B=180-A;
-                let html='<span style="color:rgba(221,225,240,0.50);">In parallelogram ABCD:</span><br>';
-                html+='<span style="color:#fcd34d;">∠A = '+A+'°</span><span style="color:rgba(221,225,240,0.50);"> (gegee)</span><br>';
-                html+='<span style="color:#6ee7b7;">∠C = '+A+'°</span><span style="color:rgba(221,225,240,0.50);"> (oorstaande hoeke van ’n parallelogram is gelyk)</span><br>';
-                html+='<span style="color:#6ee7b7;">∠B = '+B+'°</span><span style="color:rgba(221,225,240,0.50);"> (ko-interne hoeke, AB∥DC → ∠A + ∠B = 180°)</span><br>';
-                html+='<span style="color:#6ee7b7;">∠D = '+B+'°</span><span style="color:rgba(221,225,240,0.50);"> (oorstaande hoeke van ’n parallelogram is gelyk)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Kontroleer: '+A+' + '+B+' + '+A+' + '+B+' = '+(2*A+2*B)+'° ✓</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">In parallelogram ABCD:</span><br>';
+                html+='<span style="color:#fcd34d;">∠A = '+A+'°</span><span style="color:rgba(221,225,240,0.62);"> (gegee)</span><br>';
+                html+='<span style="color:#6ee7b7;">∠C = '+A+'°</span><span style="color:rgba(221,225,240,0.62);"> (oorstaande hoeke van ’n parallelogram is gelyk)</span><br>';
+                html+='<span style="color:#6ee7b7;">∠B = '+B+'°</span><span style="color:rgba(221,225,240,0.62);"> (ko-interne hoeke, AB∥DC → ∠A + ∠B = 180°)</span><br>';
+                html+='<span style="color:#6ee7b7;">∠D = '+B+'°</span><span style="color:rgba(221,225,240,0.62);"> (oorstaande hoeke van ’n parallelogram is gelyk)</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Kontroleer: '+A+' + '+B+' + '+A+' + '+B+' = '+(2*A+2*B)+'° ✓</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c12t2Btn').addEventListener('click',calc);
@@ -370,7 +370,7 @@ MathMagician.registerChapter(12, {
                 if(c3)msgs.push('<span style="color:#6ee7b7;">Kongruent volgens HHS ✓</span>');
                 if(c4)msgs.push('<span style="color:#6ee7b7;">Kongruent volgens RSS ✓</span>');
                 if(c5)msgs.push('<span style="color:#fca5a5;">SSH is NIE ’n geldige kongruensievoorwaarde op sy eie nie — die driehoeke is moontlik NIE kongruent nie ✗</span>');
-                if(msgs.length===0){out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Merk die feite wat jy van die twee driehoeke weet.</span>';return;}
+                if(msgs.length===0){out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Merk die feite wat jy van die twee driehoeke weet.</span>';return;}
                 out.innerHTML=msgs.join('<br>');
               }
               document.getElementById('g10c12ccBtn').addEventListener('click',run);

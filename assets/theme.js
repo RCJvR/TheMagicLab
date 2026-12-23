@@ -29,7 +29,10 @@
   // Rules kept as written: printable and simulated surfaces, and the calculator's
   // alpha keys, whose pink is a fixed colour so every theme shows it.
   var KEEP_SEL = /plot-wrap|#paper\b|paper-wrap|math-field|\.ib img|data-ml-no-theme|\.k\.al\b|kb-alpha|\.k\.sh\b|kb-shift|\.k \.[sa]\b/;
-  var KEEP_ZONE = '.plot-wrap, #paper, [data-ml-no-theme]';
+  // Dark "screens": drawing panels whose shapes and labels carry fixed colours
+  // chosen for a dark ground. Light mode leaves them, and everything in them, dark.
+  var STAGE = '.stage[data-ml-no-theme],.g4-stage,.g8-stage,[data-ml-dark-stage]';
+  var KEEP_ZONE = '.plot-wrap, #paper, [data-ml-no-theme], ' + STAGE;
 
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function store(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -45,6 +48,7 @@
     'html[data-theme="light"]{background:#f5f5f3;color-scheme:light}' +
     'html[data-theme="light"].ml-theming body{visibility:hidden}' +
     'html[data-theme="light"] canvas{background-color:#0d1016 !important}' +
+    'html[data-theme="light"] :is(' + STAGE + '){color:#e3e8ef;color-scheme:dark}' +
     '.ml-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;' +
     'border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;cursor:pointer;flex-shrink:0}' +
     '.ml-theme-toggle:hover{border-color:rgba(255,255,255,.32)}' +
@@ -150,6 +154,7 @@
   // maps them, because its job there is keeping text readable on white.
   var SIM_IDS = '#tab-explore,#tab-simulate,#panel-explore,#tab-build';
   var SIM_NOT = ':not(:where(' + SIM_IDS + '),:where(' + SIM_IDS + ') *)'; // adds no specificity
+  var STAGE_NOT = ':not(:where(' + STAGE + '),:where(' + STAGE + ') *)';
   // Splits a selector list on its top-level commas.
   function splitSel(s) {
     var out = [], depth = 0, cur = '';
@@ -164,11 +169,12 @@
   }
   // The same selector, but never matching a sim panel or anything inside one.
   // The :not() goes before any pseudo-element, where a pseudo-class must sit.
-  function outsideSims(sel) {
+  function outsideSims(sel, not) {
+    not = not || SIM_NOT;
     return splitSel(sel).map(function (s) {
       s = s.trim();
       var m = /::|:(?:before|after|first-line|first-letter)\b/i.exec(s);
-      return m ? s.slice(0, m.index) + SIM_NOT + s.slice(m.index) : s + SIM_NOT;
+      return m ? s.slice(0, m.index) + not + s.slice(m.index) : s + not;
     }).join(',');
   }
   // Custom properties set on an ancestor of a sim panel (usually :root) would
@@ -192,7 +198,7 @@
       s = Math.min(s, 0.18);
       // Faint text that was already marginal on the dark ground gets a floor,
       // so muted copy stays readable on white.
-      if (mode === 'text' && a < 1) a = Math.min(1, Math.max(a * 1.15, 0.62));
+      if (mode === 'text' && a < 1) a = Math.min(1, Math.max(a * 1.15, 0.74));
       else if (mode === 'fg' && a < 1) a = Math.min(1, a * 1.15);
     } else if (mode === 'fg' || mode === 'text') {
       // Accent text and lines: darken until they reach ~4.6:1 on the light
@@ -200,7 +206,8 @@
       // and cyan look far brighter than blue or red at the same lightness.
       l = Math.min(l, 0.5);
       var o2 = hsl2rgb(h, s, l);
-      while (l > 0.12 && relLum(o2) > 0.14) { l -= 0.02; o2 = hsl2rgb(h, s, l); }
+      while (l > 0.12 && relLum(o2) > 0.12) { l -= 0.02; o2 = hsl2rgb(h, s, l); }
+      if (mode === 'text' && a < 1 && a > 0.3) a = Math.max(a, 0.92); // see-through accent text washes out on white
     }
     var o = hsl2rgb(h, s, l);
     return [o[0], o[1], o[2], a];
@@ -294,6 +301,14 @@
       }
       if (nv !== v) out.push([p, nv, pri]);
     }
+    // Prism recolours button fills; white text that no longer reads on them turns dark.
+    if (PALETTE === 'prism' && ACCENT) {
+      var pf = ownFill(style), pc = parse(((style.getPropertyValue('color') || '').match(COLOR_RE) || [''])[0] || '');
+      if (pf && pc) {
+        pf = pf.map(function (f) { return prismColor(f, 'bg', rgb2hsl(f[0], f[1], f[2])); });
+        if (worstContrast(pc, pf) < 3 && worstContrast([13, 16, 22, 1], pf) > worstContrast(pc, pf)) out.push(['color', '#0d1016', style.getPropertyPriority('color')]);
+      }
+    }
     // A shorthand written with var() (background: var(--paper, #f2f5f9)) only
     // exposes its value on the shorthand itself; the longhands read as empty.
     SHORTHANDS.forEach(function (sp) {
@@ -316,7 +331,13 @@
         var d = declsFor(r.style);
         if (!d.length) continue;
         var decl = function (x) { return x[0] + ':' + x[1] + (x[2] ? ' !important' : ''); };
-        if (PALETTE !== 'prism') { out += r.selectorText + '{' + d.map(decl).join(';') + '}\n'; continue; }
+        if (PALETTE !== 'prism') {
+          out += outsideSims(r.selectorText, STAGE_NOT) + '{' + d.map(decl).join(';') + '}\n';
+          // page-level custom properties still reach the dark panels by inheritance
+          var pv = /(^|,)\s*(:root|html|body)\b/.test(r.selectorText) ? d.filter(function (x) { return x[0].indexOf('--') === 0; }) : [];
+          if (pv.length) out += STAGE + '{' + pv.map(function (x) { return decl([x[0], r.style.getPropertyValue(x[0]), x[2]]); }).join(';') + '}\n';
+          continue;
+        }
         out += outsideSims(r.selectorText) + '{' + d.map(decl).join(';') + '}\n';
         var vars = d.filter(function (x) { return x[0].indexOf('--') === 0; });
         if (vars.length && simAncestorMatches(r.selectorText)) {
@@ -367,6 +388,16 @@
     if (!el.getAttribute || !el.hasAttribute('style')) return;
     if (el.closest && el.closest(KEEP_ZONE)) return;
     if (PALETTE === 'prism' && el.closest && el.closest(SIM_IDS)) return;
+    // A drawing with its own dark ground keeps it, made opaque so the page does not grey it.
+    if (PALETTE === 'light' && el.tagName.toLowerCase() === 'svg') {
+      var g = parse(((el.style.backgroundColor || '').match(COLOR_RE) || [''])[0] || '');
+      if (g && g[3] >= 0.4 && relLum(g) < 0.03) {
+        originals.set(el, el.getAttribute('style'));
+        el.setAttribute('data-ml-dark-stage', '');
+        el.style.backgroundColor = '#0d1016';
+        return;
+      }
+    }
     var prev = mapped.get(el) || {};
     var d = declsFor(el.style, /^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName)).filter(function (x) { return prev[x[0]] !== el.style.getPropertyValue(x[0]); });
     // A bright accent fill set inline (pyramid bars, chips) keeps its colour,
@@ -442,7 +473,7 @@
     if (lightEl) { lightEl.remove(); lightEl = null; }
     if (prismEl) { prismEl.remove(); prismEl = null; }
     done = new WeakSet();
-    originals.forEach(function (orig, el) { el.setAttribute('style', orig); });
+    originals.forEach(function (orig, el) { el.setAttribute('style', orig); el.removeAttribute('data-ml-dark-stage'); });
     originals.clear(); mapped = new WeakMap();
   }
 

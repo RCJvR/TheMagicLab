@@ -55,10 +55,10 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 ET- & Eweredigheid-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">In △ABC met DE ∥ BC: AD/DB = AE/EC. Voer enige drie in — vind die vierde. Sien ook oppervlakteverhouding.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">AD</div><input id="g12c8AD" type="number" value="3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">DB</div><input id="g12c8DB" type="number" value="5" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">AE</div><input id="g12c8AE" type="number" value="6" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">EC (leeg=vind)</div><input id="g12c8EC" type="text" placeholder="?" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">AD</div><input id="g12c8AD" type="number" value="3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">DB</div><input id="g12c8DB" type="number" value="5" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">AE</div><input id="g12c8AE" type="number" value="6" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">EC (leeg=vind)</div><input id="g12c8EC" type="text" placeholder="?" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c8Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
             <div id="g12c8Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -75,16 +75,16 @@ MathMagician.registerChapter(8, {
                 if(AD&&DB&&AE&&!EC){
                   const ec=AE*DB/AD;
                   document.getElementById('g12c8EC').value=f4(ec);
-                  html='<span style="color:rgba(221,225,240,0.50);">AD/DB = AE/EC → EC = AE×DB/AD</span><br>'+
-                    '<span style="color:rgba(221,225,240,0.50);">EC = '+AE+'×'+DB+'/'+AD+'</span><br>'+
+                  html='<span style="color:rgba(221,225,240,0.62);">AD/DB = AE/EC → EC = AE×DB/AD</span><br>'+
+                    '<span style="color:rgba(221,225,240,0.62);">EC = '+AE+'×'+DB+'/'+AD+'</span><br>'+
                     '<span style="color:#6ee7b7;">EC = '+f4(ec)+'</span>';
                   const ratio=AD/DB,ratioArea=ratio*ratio;
-                  html+='<br><span style="color:rgba(221,225,240,0.50);">Gelykvormigheidsverhouding △ADE:△ABC = AD/AB = '+AD+'/'+(AD+DB)+' = '+f4(AD/(AD+DB))+'</span>';
+                  html+='<br><span style="color:rgba(221,225,240,0.62);">Gelykvormigheidsverhouding △ADE:△ABC = AD/AB = '+AD+'/'+(AD+DB)+' = '+f4(AD/(AD+DB))+'</span>';
                   html+='<br><span style="color:#fcd34d;">Oppervlakteverhouding △ADE:△ABC = ('+f4(AD/(AD+DB))+')² = '+f4((AD/(AD+DB))*(AD/(AD+DB)))+'</span>';
                 } else if(AD&&DB&&AE&&EC){
                   const lhs=AD/DB,rhs=AE/EC;
                   const isParallel=Math.abs(lhs-rhs)<0.0001;
-                  html='<span style="color:rgba(221,225,240,0.50);">AD/DB = '+f4(lhs)+'   AE/EC = '+f4(rhs)+'</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">AD/DB = '+f4(lhs)+'   AE/EC = '+f4(rhs)+'</span><br>';
                   html+=isParallel?'<span style="color:#6ee7b7;">✅ DE ∥ BC (verhoudings gelyk — omgekeerde ET)</span>':'<span style="color:#fca5a5;">❌ DE is NIE parallel aan BC nie</span>';
                 } else {
                   out.innerHTML="<span style=\\"color:#fca5a5;\\">Voer AD, DB, AE in en laat EC leeg om dit te vind, of voer al vier in om parallelisme te toets.</span>";return;
@@ -164,9 +164,9 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Gelykvormigheid- & Oppervlakteverhouding-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer ooreenstemmende sye AB en DE in — vind die gelykvormigheidsverhouding, oppervlakteverhouding, en enige ontbrekende sy.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">AB (△1 sy)</div><input id="g12c8t2ab" type="number" value="6" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">DE (△2 sy)</div><input id="g12c8t2de" type="number" value="9" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Bekende sy (△1)</div><input id="g12c8t2s1" type="number" value="4" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">AB (△1 sy)</div><input id="g12c8t2ab" type="number" value="6" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">DE (△2 sy)</div><input id="g12c8t2de" type="number" value="9" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Bekende sy (△1)</div><input id="g12c8t2s1" type="number" value="4" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c8t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
             </div>
             <div id="g12c8t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -180,9 +180,9 @@ MathMagician.registerChapter(8, {
                 if([AB,DE].some(isNaN)||AB<=0||DE<=0){out.innerHTML='<span style="color:#fca5a5;">Voer positiewe AB en DE in.</span>';return;}
                 const k=DE/AB;
                 const s2=s1*k;
-                let html='<span style="color:rgba(221,225,240,0.50);">Gelykvormigheidsverhouding: AB/DE = '+AB+'/'+DE+' = 1:'+f4(k)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Gelykvormigheidsverhouding: AB/DE = '+AB+'/'+DE+' = 1:'+f4(k)+'</span><br>';
                 html+='<span style="color:#fcd34d;">Oppervlakteverhouding △1 : △2 = 1 : '+f4(k*k)+'   (verhouding van sye)²</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Volumeverhouding (indien 3D): 1 : '+f4(k*k*k)+'   (verhouding van sye)³</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Volumeverhouding (indien 3D): 1 : '+f4(k*k*k)+'   (verhouding van sye)³</span>';
                 if(!isNaN(s1)&&s1>0) html+='<br><span style="color:#6ee7b7;">Ooreenstemmende sy in △2: '+f4(s2)+'</span>';
                 out.innerHTML=html;
               }
@@ -267,10 +267,10 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Skaalfaktor-Verkenner</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer twee ooreenstemmende sye van gelykvormige veelhoeke in, plus 'n bekende omtrek/oppervlakte/volume — skaleer die res.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy (klein)</div><input id="g12c8t3s1" type="number" value="6" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy (groot)</div><input id="g12c8t3s2" type="number" value="15" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Omtrek (klein)</div><input id="g12c8t3p1" type="number" value="40" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Oppervlakte (klein)</div><input id="g12c8t3a1" type="number" value="60" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy (klein)</div><input id="g12c8t3s1" type="number" value="6" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy (groot)</div><input id="g12c8t3s2" type="number" value="15" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Omtrek (klein)</div><input id="g12c8t3p1" type="number" value="40" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Oppervlakte (klein)</div><input id="g12c8t3a1" type="number" value="60" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c8t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Skaleer op</button>
             </div>
             <div id="g12c8t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -283,10 +283,10 @@ MathMagician.registerChapter(8, {
                 const out=document.getElementById('g12c8t3Out');
                 if(!s1||!s2||s1<=0||s2<=0){out.innerHTML='<span style="color:#fca5a5;">Voer albei positiewe ooreenstemmende sye in.</span>';return;}
                 const k=s2/s1;
-                let html='<span style="color:rgba(221,225,240,0.50);">Skaalfaktor k = '+s2+'/'+s1+' = '+f4(k)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Skaalfaktor k = '+s2+'/'+s1+' = '+f4(k)+'</span><br>';
                 if(p1) html+='<span style="color:#6ee7b7;">Omtrek (groot) = '+p1+' × '+f4(k)+' = '+f4(p1*k)+'</span><br>';
                 if(a1) html+='<span style="color:#fcd34d;">Oppervlakte (groot) = '+a1+' × '+f4(k)+'² = '+f4(a1*k*k)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">(Volume, indien van toepassing, sou skaleer met k³ = '+f4(k*k*k)+')</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">(Volume, indien van toepassing, sou skaleer met k³ = '+f4(k*k*k)+')</span>';
                 out.innerHTML=html;
               }
               ['g12c8t3s1','g12c8t3s2','g12c8t3p1','g12c8t3a1'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});

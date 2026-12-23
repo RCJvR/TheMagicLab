@@ -26,3 +26,10 @@
 @media print {
   .ml-progress { display: none; }
 }
+
+/* Wide tables scroll inside their own box on phones, so the page itself never does. */
+@media screen and (max-width: 700px) {
+  .lesson-body table:not(.stage table), .tab-panel table:not(.stage table), .wb-memo table {
+    display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+}

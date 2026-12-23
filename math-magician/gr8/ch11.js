@@ -29,7 +29,7 @@ MathMagician.registerChapter(11, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Fraction Simplifier</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter a fraction to simplify it and convert to mixed number if needed.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter a fraction to simplify it and convert to mixed number if needed.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
               <input id="fsNum" type="number" value="18" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 8px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-size:18px;">/</span>
@@ -51,12 +51,12 @@ MathMagician.registerChapter(11, {
               const g=gcd(n,d);
               const sn=(neg?-1:1)*(n/g);
               const sd=d/g;
-              let html='<div><span style="opacity:0.5;">GCD('+n+','+d+') = </span><span style="color:#fbbf24;">'+g+'</span></div>';
-              html+='<div><span style="opacity:0.5;">Simplified: </span><span style="color:#6ee7b7;font-size:14px;">'+sn+'/'+sd+'</span></div>';
+              let html='<div><span style="opacity:.85;">GCD('+n+','+d+') = </span><span style="color:#fbbf24;">'+g+'</span></div>';
+              html+='<div><span style="opacity:.85;">Simplified: </span><span style="color:#6ee7b7;font-size:14px;">'+sn+'/'+sd+'</span></div>';
               if(Math.abs(sn)>sd){
                 const whole=Math.trunc(sn/sd);
                 const rem=Math.abs(sn)%sd;
-                if(rem!==0) html+='<div><span style="opacity:0.5;">Mixed number: </span><span style="color:#a5b4fc;">'+whole+' '+rem+'/'+sd+'</span></div>';
+                if(rem!==0) html+='<div><span style="opacity:.85;">Mixed number: </span><span style="color:#a5b4fc;">'+whole+' '+rem+'/'+sd+'</span></div>';
               }
               el.innerHTML=html;
             }
@@ -375,9 +375,9 @@ MathMagician.registerChapter(11, {
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — % Change Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;margin-top:8px;">
-              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;">Original</label><input id="pcOrig" type="number" value="200" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;">% amount</label><input id="pcPct" type="number" value="15" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;">Type</label>
+              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;">Original</label><input id="pcOrig" type="number" value="200" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;">% amount</label><input id="pcPct" type="number" value="15" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;">Type</label>
               <select id="pcType" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;"><option value="inc">Increase</option><option value="dec">Decrease</option></select></div>
               <button id="pcBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Calculate</button>
             </div>
@@ -393,8 +393,8 @@ MathMagician.registerChapter(11, {
               if(isNaN(orig)||isNaN(pct)){el.innerHTML='<span style="color:#fca5a5;">Enter valid numbers.</span>';return;}
               const change=orig*pct/100;
               const nv=type==='inc'?orig+change:orig-change;
-              el.innerHTML='<div><span style="opacity:0.5;">'+(type==='inc'?'Increase':'Decrease')+' = '+orig+' × '+pct+'% = </span><span style="color:#fbbf24;">'+change.toFixed(2)+'</span></div>'+
-                '<div><span style="opacity:0.5;">New value = '+orig+(type==='inc'?'+':'-')+change.toFixed(2)+' = </span><span style="color:#6ee7b7;font-size:14px;">'+nv.toFixed(2)+'</span></div>';
+              el.innerHTML='<div><span style="opacity:.85;">'+(type==='inc'?'Increase':'Decrease')+' = '+orig+' × '+pct+'% = </span><span style="color:#fbbf24;">'+change.toFixed(2)+'</span></div>'+
+                '<div><span style="opacity:.85;">New value = '+orig+(type==='inc'?'+':'-')+change.toFixed(2)+' = </span><span style="color:#6ee7b7;font-size:14px;">'+nv.toFixed(2)+'</span></div>';
             }
             document.getElementById('pcBtn').addEventListener('click',calc);
 

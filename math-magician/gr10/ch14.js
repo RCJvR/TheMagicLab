@@ -55,10 +55,10 @@ MathMagician.registerChapter(14, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn Diagram Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the total sample space and event counts — get all regions and key probabilities.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Total n(S)</div><input id="g10c14ns" type="number" value="30" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A)</div><input id="g10c14na" type="number" value="18" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(B)</div><input id="g10c14nb" type="number" value="12" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A∩B)</div><input id="g10c14nab" type="number" value="5" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Total n(S)</div><input id="g10c14ns" type="number" value="30" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A)</div><input id="g10c14na" type="number" value="18" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(B)</div><input id="g10c14nb" type="number" value="12" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A∩B)</div><input id="g10c14nab" type="number" value="5" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c14Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
             </div>
             <div id="g10c14Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -76,16 +76,16 @@ MathMagician.registerChapter(14, {
                 if(nAB>nA||nAB>nB||nA>nS||nB>nS){out.innerHTML='<span style="color:#fca5a5;">Check values: n(A∩B) cannot exceed n(A) or n(B); neither can exceed n(S).</span>';return;}
                 const aOnly=nA-nAB,bOnly=nB-nAB,aUnionB=nA+nB-nAB,neither=nS-aUnionB;
                 if(neither<0){out.innerHTML='<span style="color:#fca5a5;">n(A) + n(B) − n(A∩B) exceeds n(S) — check values.</span>';return;}
-                let html='<span style="color:rgba(221,225,240,0.50);">n(A only) = '+nA+'−'+nAB+' = </span><span style="color:#fcd34d;">'+aOnly+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">n(B only) = '+nB+'−'+nAB+' = </span><span style="color:#fcd34d;">'+bOnly+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">n(neither) = </span><span style="color:#fcd34d;">'+neither+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">n(A∪B) = '+nA+'+'+nB+'−'+nAB+' = </span><span style="color:#6ee7b7;">'+aUnionB+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(A) = </span><span style="color:#6ee7b7;">'+fr(nA,nS)+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(B) = </span><span style="color:#6ee7b7;">'+fr(nB,nS)+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(A∩B) = </span><span style="color:#6ee7b7;">'+fr(nAB,nS)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(A∪B) = </span><span style="color:#6ee7b7;">'+fr(aUnionB,nS)+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(neither) = </span><span style="color:#6ee7b7;">'+fr(neither,nS)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Mutually exclusive? </span><span style="color:'+(nAB===0?'#6ee7b7':'#fca5a5')+'">'+(nAB===0?'Yes — n(A∩B) = 0':'No — n(A∩B) = '+nAB)+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">n(A only) = '+nA+'−'+nAB+' = </span><span style="color:#fcd34d;">'+aOnly+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">n(B only) = '+nB+'−'+nAB+' = </span><span style="color:#fcd34d;">'+bOnly+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">n(neither) = </span><span style="color:#fcd34d;">'+neither+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">n(A∪B) = '+nA+'+'+nB+'−'+nAB+' = </span><span style="color:#6ee7b7;">'+aUnionB+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(A) = </span><span style="color:#6ee7b7;">'+fr(nA,nS)+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(B) = </span><span style="color:#6ee7b7;">'+fr(nB,nS)+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(A∩B) = </span><span style="color:#6ee7b7;">'+fr(nAB,nS)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(A∪B) = </span><span style="color:#6ee7b7;">'+fr(aUnionB,nS)+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(neither) = </span><span style="color:#6ee7b7;">'+fr(neither,nS)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Mutually exclusive? </span><span style="color:'+(nAB===0?'#6ee7b7':'#fca5a5')+'">'+(nAB===0?'Yes — n(A∩B) = 0':'No — n(A∩B) = '+nAB)+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c14Btn').addEventListener('click',calc);
@@ -204,26 +204,26 @@ MathMagician.registerChapter(14, {
               <button id="g10c14t2atleast" style="background:rgba(99,102,241,0.15);color:#a5b4fc;padding:5px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:1px solid rgba(99,102,241,0.30);font-size:13px;">At least one</button>
             </div>
             <div id="g10c14t2addPanel">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">Enter any 3 of the 4 values — leave the unknown as blank or 0.</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">Enter any 3 of the 4 values — leave the unknown as blank or 0.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pa" type="number" step="0.01" min="0" max="1" value="0.6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0.4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0.2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∪B)</div><input id="g10c14t2paub" type="number" step="0.01" min="0" max="1" placeholder="?" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pa" type="number" step="0.01" min="0" max="1" value="0.6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0.4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0.2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∪B)</div><input id="g10c14t2paub" type="number" step="0.01" min="0" max="1" placeholder="?" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2addBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
               </div>
             </div>
             <div id="g10c14t2compPanel" style="display:none;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pcomp" type="number" step="0.01" min="0" max="1" value="0.35" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pcomp" type="number" step="0.01" min="0" max="1" value="0.35" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2compBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
               </div>
             </div>
             <div id="g10c14t2atlPanel" style="display:none;">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">P(at least one success) = 1 − P(none). Enter P(success on one trial) and number of independent trials.</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">P(at least one success) = 1 − P(none). Enter P(success on one trial) and number of independent trials.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(success)</div><input id="g10c14t2pp" type="number" step="0.01" min="0.01" max="0.99" value="0.35" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Trials (n)</div><input id="g10c14t2pn" type="number" value="2" min="1" max="10" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(success)</div><input id="g10c14t2pp" type="number" step="0.01" min="0.01" max="0.99" value="0.35" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Trials (n)</div><input id="g10c14t2pn" type="number" value="2" min="1" max="10" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2atlBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
               </div>
             </div>
@@ -257,22 +257,22 @@ MathMagician.registerChapter(14, {
                 if(!inp.value||inp.value===''){
                   if(pa===null||pb===null||pab===null){out.innerHTML='<span style="color:#fca5a5;">Enter P(A), P(B), and P(A∩B) to find P(A∪B).</span>';return;}
                   const res=pa+pb-pab;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+rule+'<br>= '+pa+' + '+pb+' − '+pab+' = </span><span style="color:#6ee7b7;">P(A∪B) = '+f(res)+'</span><br>'+(pab===0?'<span style="color:#fcd34d;">Events are mutually exclusive (P(A∩B)=0)</span>':'');
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+rule+'<br>= '+pa+' + '+pb+' − '+pab+' = </span><span style="color:#6ee7b7;">P(A∪B) = '+f(res)+'</span><br>'+(pab===0?'<span style="color:#fcd34d;">Events are mutually exclusive (P(A∩B)=0)</span>':'');
                 } else if(!document.getElementById('g10c14t2pab').value||pab===null){
                   if(pa===null||pb===null||paub===null){out.innerHTML='<span style="color:#fca5a5;">Enter P(A), P(B), P(A∪B) to find P(A∩B).</span>';return;}
                   const res=pa+pb-paub;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+rule+' → P(A∩B) = P(A)+P(B)−P(A∪B)<br>= '+pa+'+'+pb+'−'+paub+' = </span><span style="color:#6ee7b7;">P(A∩B) = '+f(res)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+rule+' → P(A∩B) = P(A)+P(B)−P(A∪B)<br>= '+pa+'+'+pb+'−'+paub+' = </span><span style="color:#6ee7b7;">P(A∩B) = '+f(res)+'</span>';
                 } else {
                   if(pa===null||pb===null||pab===null||paub===null){out.innerHTML='<span style="color:#fca5a5;">Leave exactly one field blank to solve for it.</span>';return;}
                   const lhs=paub,rhs=pa+pb-pab;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Checking: '+pa+'+'+pb+'−'+pab+' = </span><span style="color:'+(Math.abs(lhs-rhs)<0.001?'#6ee7b7':'#fca5a5')+'">'+(Math.abs(lhs-rhs)<0.001?'✓ Consistent ('+f(rhs)+')':'✗ Inconsistent: LHS='+f(lhs)+' RHS='+f(rhs))+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Checking: '+pa+'+'+pb+'−'+pab+' = </span><span style="color:'+(Math.abs(lhs-rhs)<0.001?'#6ee7b7':'#fca5a5')+'">'+(Math.abs(lhs-rhs)<0.001?'✓ Consistent ('+f(rhs)+')':'✗ Inconsistent: LHS='+f(lhs)+' RHS='+f(rhs))+'</span>';
                 }
               });
               document.getElementById('g10c14t2compBtn').addEventListener('click',()=>{
                 const p=gv('g10c14t2pcomp');
                 const out=document.getElementById('g10c14t2Out');
                 if(p===null||p<0||p>1){out.innerHTML='<span style="color:#fca5a5;">Enter a probability between 0 and 1.</span>';return;}
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">P(A\\') = 1 − P(A) = 1 − '+p+' = </span><span style="color:#6ee7b7;">'+f(1-p)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">P(A\\') = 1 − P(A) = 1 − '+p+' = </span><span style="color:#6ee7b7;">'+f(1-p)+'</span>';
               });
               document.getElementById('g10c14t2atlBtn').addEventListener('click',()=>{
                 const p=gv('g10c14t2pp'),n=parseInt(document.getElementById('g10c14t2pn').value);
@@ -280,8 +280,8 @@ MathMagician.registerChapter(14, {
                 if(p===null||p<=0||p>=1||isNaN(n)||n<1){out.innerHTML='<span style="color:#fca5a5;">Enter valid success probability (0–1 exclusive) and at least 1 trial.</span>';return;}
                 const pNone=Math.pow(1-p,n);
                 const pAtLeast=1-pNone;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">P(none) = (1−'+p+')^'+n+' = ('+f(1-p)+')^'+n+' = </span><span style="color:#fcd34d;">'+f(pNone)+'</span><br>'
-                  +'<span style="color:rgba(221,225,240,0.50);">P(at least one) = 1 − '+f(pNone)+' = </span><span style="color:#6ee7b7;">'+f(pAtLeast)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">P(none) = (1−'+p+')^'+n+' = ('+f(1-p)+')^'+n+' = </span><span style="color:#fcd34d;">'+f(pNone)+'</span><br>'
+                  +'<span style="color:rgba(221,225,240,0.62);">P(at least one) = 1 − '+f(pNone)+' = </span><span style="color:#6ee7b7;">'+f(pAtLeast)+'</span>';
               });
               setMode('add');
             })();
@@ -378,7 +378,7 @@ MathMagician.registerChapter(14, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Coin Toss Simulator — Relative Frequency vs Theoretical</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simulate tossing a fair coin many times — watch how the relative frequency of heads settles near 0.5 as trials increase.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Number of tosses</div><input id="g10c14rfN" type="number" value="50" min="1" max="10000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Number of tosses</div><input id="g10c14rfN" type="number" value="50" min="1" max="10000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c14rfBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Toss coins</button>
             </div>
             <div id="g10c14rfOut" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -393,11 +393,11 @@ MathMagician.registerChapter(14, {
                 for(let i=0;i<N;i++){ if(Math.random()<0.5) heads++; }
                 const rf=heads/N;
                 const diff=Math.abs(rf-0.5);
-                let html='<span style="color:rgba(221,225,240,0.50);">Simulated '+N+' tosses: </span><span style="color:#fcd34d;">'+heads+' heads, '+(N-heads)+' tails</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Relative frequency of heads = '+heads+'/'+N+' = </span><span style="color:#6ee7b7;">'+f(rf)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Theoretical P(heads) = </span><span style="color:#fcd34d;">0.5000</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Difference = </span><span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+'">'+f(diff)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.45);font-size:12px;">Try increasing the number of tosses — the relative frequency should drift closer to 0.5.</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Simulated '+N+' tosses: </span><span style="color:#fcd34d;">'+heads+' heads, '+(N-heads)+' tails</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Relative frequency of heads = '+heads+'/'+N+' = </span><span style="color:#6ee7b7;">'+f(rf)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Theoretical P(heads) = </span><span style="color:#fcd34d;">0.5000</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Difference = </span><span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+'">'+f(diff)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);font-size:12px;">Try increasing the number of tosses — the relative frequency should drift closer to 0.5.</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c14rfBtn').addEventListener('click',run);
@@ -498,10 +498,10 @@ MathMagician.registerChapter(14, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Two-Way Table Builder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the two "both/neither/only" counts — the table completes itself with totals and key probabilities.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A only</div><input id="g10c14twAonly" type="number" value="40" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">B only</div><input id="g10c14twBonly" type="number" value="8" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Both A and B</div><input id="g10c14twBoth" type="number" value="32" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Neither</div><input id="g10c14twNeither" type="number" value="20" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A only</div><input id="g10c14twAonly" type="number" value="40" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">B only</div><input id="g10c14twBonly" type="number" value="8" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Both A and B</div><input id="g10c14twBoth" type="number" value="32" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Neither</div><input id="g10c14twNeither" type="number" value="20" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
               <button id="g10c14twBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Build table</button>
             </div>
             <div id="g10c14twOut" style="font-size:14px;line-height:2.0;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -525,8 +525,8 @@ MathMagician.registerChapter(14, {
                 html+='<tr><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);">Total</td><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);color:#fcd34d;">'+totalB+'</td><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);color:#fcd34d;">'+totalNotA+'</td><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;">'+grand+'</td></tr>';
                 html+='</table>';
                 if(grand>0){
-                  html+='<span style="color:rgba(221,225,240,0.50);">P(A) = '+fr(totalA,grand)+'  P(B) = '+fr(totalB,grand)+'  P(A and B) = '+fr(both,grand)+'</span><br>';
-                  html+='<span style="color:#6ee7b7;">P(A or B) = '+fr(totalA+totalB-both,grand)+'</span>  <span style="color:rgba(221,225,240,0.50);">P(neither) = '+fr(neither,grand)+'</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">P(A) = '+fr(totalA,grand)+'  P(B) = '+fr(totalB,grand)+'  P(A and B) = '+fr(both,grand)+'</span><br>';
+                  html+='<span style="color:#6ee7b7;">P(A or B) = '+fr(totalA+totalB-both,grand)+'</span>  <span style="color:rgba(221,225,240,0.62);">P(neither) = '+fr(neither,grand)+'</span>';
                 }
                 out.innerHTML=html;
               }

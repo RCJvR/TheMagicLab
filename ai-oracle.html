@@ -405,7 +405,7 @@
     .fc-modal { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 18px; }
     .fc-header { display: flex; align-items: center; justify-content: space-between; }
     .fc-title { font-family: var(--font-display); font-weight: 900; font-size: 18px; color: #fff; }
-    .fc-close { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: rgba(220,220,240,.55); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 130ms; }
+    .fc-close { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: rgba(220,220,240,0.62); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 130ms; }
     .fc-close:hover { color: #fff; background: rgba(255,255,255,.12); }
     .fc-progress-row { height: 3px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; }
     .fc-progress-fill { height: 100%; background: var(--t-oracle); border-radius: 99px; transition: width 300ms ease; }
@@ -1853,7 +1853,7 @@ function showContinueToast(idx) {
   t.innerHTML = `↩︎ Continue where you left off: <strong>${LESSONS[idx].title}</strong>` +
     '<button id="ao-continue-go" style="padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);' +
     'background:rgba(255,255,255,0.07);color:#e4e8f8;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Resume</button>' +
-    '<button id="ao-continue-close" style="background:none;border:none;color:rgba(228,232,248,0.5);cursor:pointer;font-size:14px;padding:0 2px;">✕</button>';
+    '<button id="ao-continue-close" style="background:none;border:none;color:rgba(228,232,248,0.62);cursor:pointer;font-size:14px;padding:0 2px;">✕</button>';
   document.body.appendChild(t);
   document.getElementById('ao-continue-go').addEventListener('click', () => { jumpToLesson(idx); t.remove(); });
   document.getElementById('ao-continue-close').addEventListener('click', () => t.remove());

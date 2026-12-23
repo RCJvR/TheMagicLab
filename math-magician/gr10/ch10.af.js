@@ -61,7 +61,7 @@ Totaal           30                    720</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer kommageskeide waardes in — kry alle maatstawwe van sentrale neiging onmiddellik.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:200px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datawaardes (kommageskei)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datawaardes (kommageskei)</div>
                 <input id="g10c10data" type="text" value="4, 7, 7, 9, 12, 15, 18"
                   style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
@@ -85,11 +85,11 @@ Totaal           30                    720</div>
                 const maxF=Math.max(...Object.values(freq));
                 const modes=Object.keys(freq).filter(k=>freq[k]===maxF).map(Number).sort((a,b)=>a-b);
                 const modeStr=maxF===1?'Geen (alle waardes uniek)':modes.join(', ');
-                let html='<span style="color:rgba(221,225,240,0.50);">Georden: </span><span style="color:rgba(221,225,240,0.60);">'+sorted.join(', ')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">n = '+n+' waardes</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Gemiddelde x̄ = som/n = '+(vals.reduce((s,x)=>s+x,0).toFixed(2))+'/'+n+' = </span><span style="color:#6ee7b7;">'+mean.toFixed(4).replace(/\.?0+$/,'')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Mediaan = </span><span style="color:#6ee7b7;">'+median+(n%2===0?' (gem. van '+sorted[mid-1]+' en '+sorted[mid]+')':'')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Modus = </span><span style="color:#6ee7b7;">'+modeStr+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Georden: </span><span style="color:rgba(221,225,240,0.62);">'+sorted.join(', ')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">n = '+n+' waardes</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Gemiddelde x̄ = som/n = '+(vals.reduce((s,x)=>s+x,0).toFixed(2))+'/'+n+' = </span><span style="color:#6ee7b7;">'+mean.toFixed(4).replace(/\.?0+$/,'')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Mediaan = </span><span style="color:#6ee7b7;">'+median+(n%2===0?' (gem. van '+sorted[mid-1]+' en '+sorted[mid]+')':'')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Modus = </span><span style="color:#6ee7b7;">'+modeStr+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c10Btn').addEventListener('click',run);
@@ -217,7 +217,7 @@ Totaal           30                    720</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer kommageskeide waardes in — kry min, Q1, mediaan, Q3, maks, IKW, en 'n uitskieter-toets.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:200px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datawaardes (kommageskei)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datawaardes (kommageskei)</div>
                 <input id="g10c10t2data" type="text" value="2, 5, 7, 8, 11, 14, 16, 20"
                   style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
@@ -243,18 +243,18 @@ Totaal           30                    720</div>
                 const range=mx-mn;
                 const fenceL=Q1-1.5*IQR,fenceH=Q3+1.5*IQR;
                 const outliers=s.filter(x=>x<fenceL||x>fenceH);
-                let html='<span style="color:rgba(221,225,240,0.50);">Georden: </span><span style="color:rgba(221,225,240,0.60);">'+s.join(', ')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Min = </span><span style="color:#fcd34d;">'+mn+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Q1 = </span><span style="color:#fcd34d;">'+Q1+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Mediaan Q2 = </span><span style="color:#6ee7b7;">'+Q2+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Q3 = </span><span style="color:#fcd34d;">'+Q3+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Maks = </span><span style="color:#fcd34d;">'+mx+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">IKW = Q3 − Q1 = '+Q3+' − '+Q1+' = </span><span style="color:#6ee7b7;">'+IQR+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Variasiewydte = </span><span style="color:#6ee7b7;">'+range+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Georden: </span><span style="color:rgba(221,225,240,0.62);">'+s.join(', ')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Min = </span><span style="color:#fcd34d;">'+mn+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Q1 = </span><span style="color:#fcd34d;">'+Q1+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Mediaan Q2 = </span><span style="color:#6ee7b7;">'+Q2+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Q3 = </span><span style="color:#fcd34d;">'+Q3+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Maks = </span><span style="color:#fcd34d;">'+mx+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">IKW = Q3 − Q1 = '+Q3+' − '+Q1+' = </span><span style="color:#6ee7b7;">'+IQR+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Variasiewydte = </span><span style="color:#6ee7b7;">'+range+'</span><br>';
                 if(outliers.length){
                   html+='<span style="color:#fca5a5;">Vermoedelike uitskieters (buite ['+fenceL.toFixed(2)+'; '+fenceH.toFixed(2)+']): '+outliers.join(', ')+'</span>';
                 } else {
-                  html+='<span style="color:rgba(221,225,240,0.50);">Geen uitskieters nie (grense: ['+fenceL.toFixed(2)+'; '+fenceH.toFixed(2)+'])</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Geen uitskieters nie (grense: ['+fenceL.toFixed(2)+'; '+fenceH.toFixed(2)+'])</span>';
                 }
                 out.innerHTML=html;
               }
@@ -365,7 +365,7 @@ Totaal           30                    720</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer kommageskeide data in — die diagram word outomaties uit die vyfgetalopsomming geteken, met 'n opmerking oor skeefheid.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:220px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datawaardes (kommageskei)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Datawaardes (kommageskei)</div>
                 <input id="g10c10bwdata" type="text" value="12, 18, 20, 20, 22, 24, 26, 28, 30, 33, 45"
                   style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
@@ -434,8 +434,8 @@ Totaal           30                    720</div>
                 else if(leftW>rightW && (Q2-Q1)>(Q3-Q2)) skew='negatief skeef (links skeef) — ’n langer linker snor en mediaan nader aan Q3';
                 else skew='nie sterk skeef in enige rigting nie';
 
-                let html='<span style="color:rgba(221,225,240,0.50);">Min='+mn+', Q1='+Q1+', Mediaan='+Q2+', Q3='+Q3+', Maks='+mx+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">IKW = '+IQR+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Min='+mn+', Q1='+Q1+', Mediaan='+Q2+', Q3='+Q3+', Maks='+mx+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">IKW = '+IQR+'</span><br>';
                 html+='<span style="color:#fcd34d;">Vorm: '+skew+'</span>';
                 out.innerHTML=html;
               }

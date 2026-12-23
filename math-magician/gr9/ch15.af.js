@@ -36,10 +36,10 @@ MathMagician.registerChapter(15, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Oppervlakberekenaar</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Kies 'n 3D-voorwerp en voer sy afmetings in. Sien die formule, elke vlak se oppervlakte, en die totale oppervlak.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Kies 'n 3D-voorwerp en voer sy afmetings in. Sien die formule, elke vlak se oppervlakte, en die totale oppervlak.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Voorwerp</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Voorwerp</label>
                 <select id="saShape" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="cube">Kubus</option>
                   <option value="rect">Reghoekige prisma</option>
@@ -67,7 +67,7 @@ MathMagician.registerChapter(15, {
             function setShape(){
               var key=document.getElementById('saShape').value;var s=solids[key];
               document.getElementById('saInputs').innerHTML=s.labels.map(function(lbl,i){
-                return '<div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">'+lbl+'</label><input class="saVal" type="number" value="'+s.defaults[i]+'" style="width:62px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>';
+                return '<div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">'+lbl+'</label><input class="saVal" type="number" value="'+s.defaults[i]+'" style="width:62px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>';
               }).join('');
             }
             function calc(){
@@ -75,9 +75,9 @@ MathMagician.registerChapter(15, {
               var vals=Array.from(document.querySelectorAll('.saVal')).map(function(el){return parseFloat(el.value)||0;});
               var res=s.calc(vals);
               document.getElementById('saOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Formule: </span><span style="color:#fbbf24;">'+s.formula+'</span></div>',
-                res.faces.map(function(f){return '<div style="color:rgba(221,225,240,0.50);font-size:11px;">• '+f+'</div>';}).join(''),
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Totale OV: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+(typeof res.total==='number'&&res.total%1!==0?res.total.toFixed(3):res.total)+'</span> <span style="color:rgba(221,225,240,0.35);">eenhede²</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Formule: </span><span style="color:#fbbf24;">'+s.formula+'</span></div>',
+                res.faces.map(function(f){return '<div style="color:rgba(221,225,240,0.62);font-size:11px;">• '+f+'</div>';}).join(''),
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Totale OV: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+(typeof res.total==='number'&&res.total%1!==0?res.total.toFixed(3):res.total)+'</span> <span style="color:rgba(221,225,240,0.62);">eenhede²</span></div>',
               ].join('');
             }
             document.getElementById('saShape').addEventListener('change',function(){setShape();});
@@ -130,7 +130,7 @@ MathMagician.registerChapter(15, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>Piramide-/keëlvolume = ⅓ × ( volume van die ooreenstemmende prisma/silinder). 'n Nuttige toets!</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; 3D-Volume en -Oppervlak</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Kies 'n voorwerp, voer afmetings in, en kry V en OV onmiddellik.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Kies 'n voorwerp, voer afmetings in, en kry V en OV onmiddellik.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <select id="volShape4" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                 <option value="cub">Reghoekige prisma</option>
@@ -138,9 +138,9 @@ MathMagician.registerChapter(15, {
                 <option value="cone">Keël</option>
                 <option value="sph">Sfeer</option>
               </select>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" id="volL14">l</label><input id="volV14" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" id="volL24">w</label><input id="volV24" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" id="volL34">h</label><input id="volV34" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" id="volL14">l</label><input id="volV14" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" id="volL24">w</label><input id="volV24" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" id="volL34">h</label><input id="volV34" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="volBtn4" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Bereken</button>
             </div>
             <div id="volOut4" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -158,7 +158,7 @@ MathMagician.registerChapter(15, {
               else if(s==='cyl'){V=PI*v1*v1*v2;SA=2*PI*v1*(v1+v2);}
               else if(s==='cone'){V=PI*v1*v1*v2/3;var sl=Math.sqrt(v1*v1+v2*v2);SA=PI*v1*(v1+sl);}
               else{V=4/3*PI*v1*v1*v1;SA=4*PI*v1*v1;}
-              document.getElementById('volOut4').innerHTML='<div><span style="color:rgba(221,225,240,0.45);width:80px;display:inline-block;">Volume:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+f(V)+' eenhede\xb3</span></div><div><span style="color:rgba(221,225,240,0.45);width:80px;display:inline-block;">Oppervlak:</span><span style="color:#a5b4fc;">'+f(SA)+' eenhede\xb2</span></div>';
+              document.getElementById('volOut4').innerHTML='<div><span style="color:rgba(221,225,240,0.62);width:80px;display:inline-block;">Volume:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+f(V)+' eenhede\xb3</span></div><div><span style="color:rgba(221,225,240,0.62);width:80px;display:inline-block;">Oppervlak:</span><span style="color:#a5b4fc;">'+f(SA)+' eenhede\xb2</span></div>';
             }
             document.getElementById('volShape4').addEventListener('change',function(){setL();});
             document.getElementById('volBtn4').addEventListener('click',calc);

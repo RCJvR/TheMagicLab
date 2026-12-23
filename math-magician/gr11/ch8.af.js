@@ -49,7 +49,7 @@ MathMagician.registerChapter(8, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n stelling, voer die bekende hoek in, en vind die onbekende.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Stelling</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Stelling</div>
                 <select id="g11c8thm" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;max-width:280px;">
                   <option value="central">Middelpuntshoek → omtrekshoek</option>
                   <option value="circ">Omtrekshoek → middelpuntshoek</option>
@@ -65,7 +65,7 @@ MathMagician.registerChapter(8, {
             <div id="g11c8Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
             <script>
             (function(){
-              function lbl(id,label,val,mn,mx){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="'+(mn||0)+'" max="'+(mx||360)+'" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
+              function lbl(id,label,val,mn,mx){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="'+(mn||0)+'" max="'+(mx||360)+'" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
               function gv(id){const el=document.getElementById(id);return el?parseFloat(el.value):NaN;}
               const descs={
                 central:'Die middelpuntshoek (∠AOB) is dubbel die ingeskrewe hoek. Voer middelpuntshoek in → vind omtrekshoek.',
@@ -82,7 +82,7 @@ MathMagician.registerChapter(8, {
                 else if(t==='circ') d.innerHTML=lbl('g11c8a','Omtreks-∠ (°)','40',1,179);
                 else if(t==='cyclicA') d.innerHTML=lbl('g11c8a','Bekende ∠ (°)','78',1,179);
                 else if(t==='extcyclic') d.innerHTML=lbl('g11c8a','Binne-opp. ∠ (°)','65',1,179);
-                else if(t==='semicircle') d.innerHTML='<span style="color:rgba(221,225,240,0.50);font-size:13px;padding:7px 0;display:block;">Geen toevoer nodig nie — hoek in halfsirkel is altyd 90°.</span>';
+                else if(t==='semicircle') d.innerHTML='<span style="color:rgba(221,225,240,0.62);font-size:13px;padding:7px 0;display:block;">Geen toevoer nodig nie — hoek in halfsirkel is altyd 90°.</span>';
                 else d.innerHTML=lbl('g11c8a','Bekende ∠ (°)','55',1,179);
                 const el=document.getElementById('g11c8a');
                 if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')calc();});
@@ -97,28 +97,28 @@ MathMagician.registerChapter(8, {
                 if(t==='central'){
                   if(a<=0||a>=360){out.innerHTML='<span style="color:#fca5a5;">Middelpuntshoek moet tussen 0° en 360° wees.</span>';return;}
                   const circ=a/2;
-                  html='<span style="color:rgba(221,225,240,0.50);">Middelpunts-∠AOB = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reël: omtrekshoek = ½ middelpuntshoek</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Middelpunts-∠AOB = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reël: omtrekshoek = ½ middelpuntshoek</span><br>';
                   html+='<span style="color:#6ee7b7;">∠ACB (by omtrek) = '+circ+'°</span>';
                 } else if(t==='circ'){
                   if(a<=0||a>=180){out.innerHTML='<span style="color:#fca5a5;">Omtrekshoek moet tussen 0° en 180° wees.</span>';return;}
                   const cent=a*2;
-                  html='<span style="color:rgba(221,225,240,0.50);">Omtrekshoek = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reël: middelpuntshoek = 2 × omtrekshoek</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Omtrekshoek = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reël: middelpuntshoek = 2 × omtrekshoek</span><br>';
                   html+='<span style="color:#6ee7b7;">Middelpunts-∠AOB = '+cent+'°</span>';
                 } else if(t==='cyclicA'){
                   if(a<=0||a>=180){out.innerHTML='<span style="color:#fca5a5;">Hoek moet tussen 0° en 180° wees.</span>';return;}
                   const opp=180-a;
-                  html='<span style="color:rgba(221,225,240,0.50);">Bekende hoek = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reël: opponerende hoeke van koordevierhoek is supplementêr</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Bekende hoek = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reël: opponerende hoeke van koordevierhoek is supplementêr</span><br>';
                   html+='<span style="color:#6ee7b7;">Opponerende hoek = 180° − '+a+'° = '+opp+'°</span>';
                 } else if(t==='extcyclic'){
-                  html='<span style="color:rgba(221,225,240,0.50);">Binne-opponerende hoek = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reël: buitehoek van koordevierhoek = binne-opponerende hoek</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Binne-opponerende hoek = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reël: buitehoek van koordevierhoek = binne-opponerende hoek</span><br>';
                   html+='<span style="color:#6ee7b7;">Buitehoek = '+a+'°</span>';
                 } else {
-                  html='<span style="color:rgba(221,225,240,0.50);">Bekende hoek onderspan deur boog = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reël: hoeke in dieselfde segment (dieselfde boog) is gelyk</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Bekende hoek onderspan deur boog = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reël: hoeke in dieselfde segment (dieselfde boog) is gelyk</span><br>';
                   html+='<span style="color:#6ee7b7;">Alle ander ingeskrewe hoeke op dieselfde boog = '+a+'°</span>';
                 }
                 out.innerHTML=html;
@@ -234,19 +234,19 @@ MathMagician.registerChapter(8, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Snydende koorde (PA × PB = PC × PD) of raaklyn-sekans (PT² = PQ × PR).</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
               <button id="g11c8t2chord" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.50);cursor:pointer;font-size:13px;font-weight:600;background:rgba(99,102,241,0.30);color:#a5b4fc;">Snydende koorde</button>
-              <button id="g11c8t2tang" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.20);cursor:pointer;font-size:13px;font-weight:600;background:transparent;color:rgba(221,225,240,0.50);">Raaklyn-sekans</button>
+              <button id="g11c8t2tang" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.20);cursor:pointer;font-size:13px;font-weight:600;background:transparent;color:rgba(221,225,240,0.62);">Raaklyn-sekans</button>
             </div>
             <div id="g11c8t2chordP" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PA</div><input id="g11c8pa" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PB</div><input id="g11c8pb" type="number" value="9" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PC</div><input id="g11c8pc" type="number" value="6" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PD (onbekend)</div><input id="g11c8pd" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PA</div><input id="g11c8pa" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PB</div><input id="g11c8pb" type="number" value="9" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PC</div><input id="g11c8pc" type="number" value="6" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PD (onbekend)</div><input id="g11c8pd" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
             <div id="g11c8t2tangP" style="display:none;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PT (raaklyn)</div><input id="g11c8pt" type="number" value="8" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PQ (naaste)</div><input id="g11c8pq" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PR (onbekend)</div><input id="g11c8pr" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PT (raaklyn)</div><input id="g11c8pt" type="number" value="8" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PQ (naaste)</div><input id="g11c8pq" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PR (onbekend)</div><input id="g11c8pr" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t2Btn2" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
             <div id="g11c8t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -269,14 +269,14 @@ MathMagician.registerChapter(8, {
                 if([pa,pb,pc].some(isNaN)||[pa,pb,pc].some(x=>x<=0)){out.innerHTML='<span style="color:#fca5a5;">Voer positiewe waardes vir PA, PB, PC in.</span>';return;}
                 const pd=pa*pb/pc;
                 document.getElementById('g11c8pd').value=f(pd);
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">PA × PB = '+f(pa*pb)+'</span><br><span style="color:rgba(221,225,240,0.50);">PC × PD = PA × PB → PD = '+f(pa*pb)+' ÷ '+pc+' = '+f(pd)+'</span><br><span style="color:#6ee7b7;">PD = '+f(pd)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">PA × PB = '+f(pa*pb)+'</span><br><span style="color:rgba(221,225,240,0.62);">PC × PD = PA × PB → PD = '+f(pa*pb)+' ÷ '+pc+' = '+f(pd)+'</span><br><span style="color:#6ee7b7;">PD = '+f(pd)+'</span>';
               });
               document.getElementById('g11c8t2Btn2').addEventListener('click',()=>{
                 const pt=gv('g11c8pt'),pq=gv('g11c8pq');
                 if([pt,pq].some(isNaN)||[pt,pq].some(x=>x<=0)){out.innerHTML='<span style="color:#fca5a5;">Voer positiewe PT en PQ in.</span>';return;}
                 const pr=pt*pt/pq;
                 document.getElementById('g11c8pr').value=f(pr);
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">PT² = '+f(pt*pt)+'</span><br><span style="color:rgba(221,225,240,0.50);">PR = PT² ÷ PQ = '+f(pt*pt)+' ÷ '+pq+' = '+f(pr)+'</span><br><span style="color:#fcd34d;">QR = PR − PQ = '+f(pr - pq)+'</span><br><span style="color:#6ee7b7;">PR = '+f(pr)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">PT² = '+f(pt*pt)+'</span><br><span style="color:rgba(221,225,240,0.62);">PR = PT² ÷ PQ = '+f(pt*pt)+' ÷ '+pq+' = '+f(pr)+'</span><br><span style="color:#fcd34d;">QR = PR − PQ = '+f(pr - pq)+'</span><br><span style="color:#6ee7b7;">PR = '+f(pr)+'</span>';
               });
               ['g11c8pa','g11c8pb','g11c8pc'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('g11c8t2Btn').click();});});
               ['g11c8pt','g11c8pq'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('g11c8t2Btn2').click();});});
@@ -381,12 +381,12 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Koord–Radius–Afstand-oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer enige twee van radius r, koordlengte c, afstand d vanaf die middelpunt in — los op vir die derde met r² = d² + (c/2)².</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radius r</div><input id="g11c8t3r" type="text" value="25" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Koord c</div><input id="g11c8t3c" type="text" value="48" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Afstand d</div><input id="g11c8t3d" type="text" value="?" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radius r</div><input id="g11c8t3r" type="text" value="25" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Koord c</div><input id="g11c8t3c" type="text" value="48" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Afstand d</div><input id="g11c8t3d" type="text" value="?" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
-            <p style="margin:0 0 8px;color:rgba(221,225,240,0.45);font-size:12px;">Los die onbekende waarde as <code>?</code> — vul die ander twee in.</p>
+            <p style="margin:0 0 8px;color:rgba(221,225,240,0.62);font-size:12px;">Los die onbekende waarde as <code>?</code> — vul die ander twee in.</p>
             <div id="g11c8t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
             <script>
             (function(){
@@ -403,15 +403,15 @@ MathMagician.registerChapter(8, {
                 if(isQ(rS)){
                   if(isNaN(c)||isNaN(d)||c<=0||d<0){out.innerHTML='<span style="color:#fca5a5;">Voer ’n geldige positiewe koord en nie-negatiewe afstand in.</span>';return;}
                   const half=c/2, newR=Math.sqrt(d*d+half*half);
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">r² = d² + (c/2)² = '+f(d*d)+' + '+f(half*half)+'</span><br><span style="color:#6ee7b7;">r = '+f(newR)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">r² = d² + (c/2)² = '+f(d*d)+' + '+f(half*half)+'</span><br><span style="color:#6ee7b7;">r = '+f(newR)+'</span>';
                 } else if(isQ(cS)){
                   if(isNaN(r)||isNaN(d)||r<=0||d<0||d>=r){out.innerHTML='<span style="color:#fca5a5;">Voer ’n geldige radius en afstand in (afstand moet kleiner as die radius wees).</span>';return;}
                   const half=Math.sqrt(r*r-d*d), newC=2*half;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">(c/2)² = r² − d² = '+f(r*r)+' − '+f(d*d)+'</span><br><span style="color:#6ee7b7;">c = '+f(newC)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">(c/2)² = r² − d² = '+f(r*r)+' − '+f(d*d)+'</span><br><span style="color:#6ee7b7;">c = '+f(newC)+'</span>';
                 } else {
                   if(isNaN(r)||isNaN(c)||r<=0||c<=0||c>2*r){out.innerHTML='<span style="color:#fca5a5;">Voer ’n geldige radius en koord in (koord kan nie langer as die deursnee wees nie).</span>';return;}
                   const half=c/2, newD=Math.sqrt(r*r-half*half);
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">d² = r² − (c/2)² = '+f(r*r)+' − '+f(half*half)+'</span><br><span style="color:#6ee7b7;">d = '+f(newD)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">d² = r² − (c/2)² = '+f(r*r)+' − '+f(half*half)+'</span><br><span style="color:#6ee7b7;">d = '+f(newD)+'</span>';
                 }
               }
               ['g11c8t3r','g11c8t3c','g11c8t3d'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});
@@ -519,7 +519,7 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Hoekjagtery-vraagstuk-deurloop</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die middelpuntshoek Ô in (in terme van 'n veranderlike x, as 'n aantal grade per eenheid x) om 'n volledige gekettingde vraagstuk stap-vir-stap opgelos te sien.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x (°)</div><input id="g11c8t4x" type="number" value="35" min="1" max="89" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x (°)</div><input id="g11c8t4x" type="number" value="35" min="1" max="89" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Jag hoeke</button>
             </div>
             <div id="g11c8t4Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -533,11 +533,11 @@ MathMagician.registerChapter(8, {
                 const central=2*x;
                 const cyclicOpp=180-central;
                 const extAngle=central;
-                let html='<span style="color:rgba(221,225,240,0.50);">Stap 1: ∠ by omtrek = x = '+x+'° (gegee)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Stap 2: middelpunts-∠O = 2 × x = '+central+'° (∠ by middelpunt = 2 × ∠ by omtrek)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Stap 3: as hierdie middelpuntshoek binne ’n koordevierhoek-tipe figuur ABPO lê, is die opponerende ∠ = 180° − '+central+'° = '+cyclicOpp+'° (opp ∠e koordevierhoek)</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Stap 1: ∠ by omtrek = x = '+x+'° (gegee)</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Stap 2: middelpunts-∠O = 2 × x = '+central+'° (∠ by middelpunt = 2 × ∠ by omtrek)</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Stap 3: as hierdie middelpuntshoek binne ’n koordevierhoek-tipe figuur ABPO lê, is die opponerende ∠ = 180° − '+central+'° = '+cyclicOpp+'° (opp ∠e koordevierhoek)</span><br>';
                 html+='<span style="color:#6ee7b7;">Stap 4: buitehoek by die aangrensende hoekpunt = '+extAngle+'° (buite-∠ koordevierhoek = binne-opp ∠)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.45);font-size:12px;">Dit weerspieël die ketting van redenasie wat in multi-stap vraagstukke gebruik word — elke nuwe hoek hang af van die een voor dit.</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);font-size:12px;">Dit weerspieël die ketting van redenasie wat in multi-stap vraagstukke gebruik word — elke nuwe hoek hang af van die een voor dit.</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c8t4x').addEventListener('keydown',e=>{if(e.key==='Enter')calc();});

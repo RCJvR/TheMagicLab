@@ -1,6 +1,6 @@
     .needs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .needs.two{grid-template-columns:1fr 1fr}
-    .needs button{font-family:var(--fd);font-weight:800;font-size:15px;border-radius:12px;padding:10px 6px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:rgba(226,232,240,.6);display:flex;flex-direction:column;align-items:center;gap:4px}
+    .needs button{font-family:var(--fd);font-weight:800;font-size:15px;border-radius:12px;padding:10px 6px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:rgba(226,232,240,0.62);display:flex;flex-direction:column;align-items:center;gap:4px}
     .needs button[aria-pressed="true"]{background:var(--c-bg);border-color:var(--c);color:var(--c-soft)}
     .rtable{width:100%;border-collapse:collapse;font-size:16px}
     .rtable th{font-size:13px;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--border)}

@@ -39,18 +39,18 @@ MathMagician.registerChapter(4, {
       
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Arithmetic Sequence Builder</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter the first term and common difference to generate the sequence and general term.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter the first term and common difference to generate the sequence and general term.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">First term (a)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">First term (a)</label>
                 <input id="arA" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Common diff (d)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Common diff (d)</label>
                 <input id="arD" type="number" value="4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Find term n =</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Find term n =</label>
                 <input id="arN" type="number" value="10" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
@@ -69,10 +69,10 @@ MathMagician.registerChapter(4, {
               const c=a-d; // Tn = dn + c
               const formulaStr=(d===0?a:(d>0?d+'n'+(c>0?' + '+c:c<0?' − '+Math.abs(c):''):(d<0?d+'n'+(c>0?' + '+c:c<0?' − '+Math.abs(c):''):'')));
               document.getElementById('arOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">First 8 terms:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">General term:</span><span style="color:#fbbf24;">Tₙ = '+formulaStr+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">T<sub>'+n+'</sub>:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+tn+'</span></div>',
-                '<div style="font-size:10px;opacity:0.45;">Derived from: Tₙ = a + (n−1)d = '+a+' + (n−1)('+d+')</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">First 8 terms:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">General term:</span><span style="color:#fbbf24;">Tₙ = '+formulaStr+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">T<sub>'+n+'</sub>:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+tn+'</span></div>',
+                '<div style="font-size:10px;opacity:.85;">Derived from: Tₙ = a + (n−1)d = '+a+' + (n−1)('+d+')</div>',
               ].join('');
             }
             ['arA','arD','arN'].forEach(id=>document.getElementById(id).addEventListener('input',update));
@@ -129,23 +129,23 @@ MathMagician.registerChapter(4, {
       
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Geometric Sequence Builder</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter the first term and common ratio. Enter a sequence to identify its type and rule.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter the first term and common ratio. Enter a sequence to identify its type and rule.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">First term (a)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">First term (a)</label>
                 <input id="grA" type="number" value="2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Common ratio (r)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Common ratio (r)</label>
                 <input id="grR" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Find term n =</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Find term n =</label>
                 <input id="grN" type="number" value="6" min="1" max="12" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
             <div style="margin-bottom:8px;border-top:1px solid rgba(255,255,255,0.07);padding-top:10px;">
-              <span style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Or identify a sequence:</span>
+              <span style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Or identify a sequence:</span>
               <div style="display:flex;gap:8px;margin-top:6px;">
                 <input id="grSeq" type="text" value="4, 12, 36, 108" placeholder="e.g. 5, 10, 20, 40" style="flex:1;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
                 <button id="grIdent" style="padding:6px 12px;border-radius:7px;border:none;background:rgba(99,102,241,0.25);color:#a5b4fc;font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">Identify</button>
@@ -162,10 +162,10 @@ MathMagician.registerChapter(4, {
               const terms=Array.from({length:6},(_,i)=>+(a*Math.pow(r,i)).toFixed(6));
               const tn=+(a*Math.pow(r,n-1)).toFixed(6);
               document.getElementById('grOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">First 6 terms:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Common ratio:</span><span style="color:#fbbf24;">r = '+r+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">T<sub>'+n+'</sub>:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+tn+'</span></div>',
-                '<div style="font-size:10px;opacity:0.45;">Tₙ = a × rⁿ⁻¹ = '+a+' × '+r+'^'+(n-1)+'</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">First 6 terms:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Common ratio:</span><span style="color:#fbbf24;">r = '+r+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">T<sub>'+n+'</sub>:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+tn+'</span></div>',
+                '<div style="font-size:10px;opacity:.85;">Tₙ = a × rⁿ⁻¹ = '+a+' × '+r+'^'+(n-1)+'</div>',
               ].join('');
             }
             function identify(){
@@ -178,7 +178,7 @@ MathMagician.registerChapter(4, {
               let html='';
               if(isArith){html='<div><span style="color:#6ee7b7;">✓ Arithmetic sequence</span> — d = '+diffs[0]+'</div><div>Next term: <span style="color:#fcd34d;">'+(nums[nums.length-1]+diffs[0])+'</span></div>';}
               else if(isGeom){html='<div><span style="color:#6ee7b7;">✓ Geometric sequence</span> — r = '+ratios[0]+'</div><div>Next term: <span style="color:#fcd34d;">'+(+(nums[nums.length-1]*ratios[0]).toFixed(6))+'</span></div>';}
-              else{html='<div><span style="color:#fbbf24;">Neither arithmetic nor geometric</span></div><div style="font-size:11px;opacity:0.55;">Differences: '+diffs.join(', ')+'</div><div style="font-size:11px;opacity:0.55;">Ratios: '+ratios.join(', ')+'</div>';}
+              else{html='<div><span style="color:#fbbf24;">Neither arithmetic nor geometric</span></div><div style="font-size:11px;opacity:.85;">Differences: '+diffs.join(', ')+'</div><div style="font-size:11px;opacity:.85;">Ratios: '+ratios.join(', ')+'</div>';}
               document.getElementById('grOut').innerHTML=html;
             }
             ['grA','grR','grN'].forEach(id=>document.getElementById(id).addEventListener('input',build));
@@ -224,19 +224,19 @@ MathMagician.registerChapter(4, {
           <div style="display:flex;gap:20px;align-items:flex-end;margin:12px 0 8px;flex-wrap:wrap;">
             <div style="text-align:center;">
               <svg width="40" height="40" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/></svg>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);margin-top:4px;">Figure 1<br>4 sticks</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:4px;">Figure 1<br>4 sticks</div>
             </div>
             <div style="text-align:center;">
               <svg width="75" height="40" viewBox="0 0 75 40"><rect x="5" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/><rect x="35" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/></svg>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);margin-top:4px;">Figure 2<br>7 sticks</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:4px;">Figure 2<br>7 sticks</div>
             </div>
             <div style="text-align:center;">
               <svg width="110" height="40" viewBox="0 0 110 40"><rect x="5" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/><rect x="35" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/><rect x="65" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/></svg>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);margin-top:4px;">Figure 3<br>10 sticks</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:4px;">Figure 3<br>10 sticks</div>
             </div>
             <div style="text-align:center;">
               <svg width="145" height="40" viewBox="0 0 145 40"><rect x="5" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/><rect x="35" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/><rect x="65" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/><rect x="95" y="5" width="30" height="30" fill="none" stroke="#fbbf24" stroke-width="3"/></svg>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);margin-top:4px;">Figure 4<br>13 sticks</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:4px;">Figure 4<br>13 sticks</div>
             </div>
           </div>
           <div class="example-step"><span class="step-num">1</span><span>Count and tabulate:</span></div>
@@ -255,15 +255,15 @@ MathMagician.registerChapter(4, {
           <div style="display:flex;gap:24px;align-items:flex-end;margin:12px 0 8px;flex-wrap:wrap;">
             <div style="text-align:center;">
               <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="5" fill="#a5b4fc"/></svg>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);margin-top:4px;">Fig 1<br>1 dot</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:4px;">Fig 1<br>1 dot</div>
             </div>
             <div style="text-align:center;">
               <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="10" r="5" fill="#a5b4fc"/><circle cx="15" cy="35" r="5" fill="#a5b4fc"/><circle cx="35" cy="35" r="5" fill="#a5b4fc"/></svg>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);margin-top:4px;">Fig 2<br>3 dots</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:4px;">Fig 2<br>3 dots</div>
             </div>
             <div style="text-align:center;">
               <svg width="75" height="65" viewBox="0 0 75 65"><circle cx="37" cy="5" r="5" fill="#a5b4fc"/><circle cx="22" cy="30" r="5" fill="#a5b4fc"/><circle cx="52" cy="30" r="5" fill="#a5b4fc"/><circle cx="7" cy="56" r="5" fill="#a5b4fc"/><circle cx="37" cy="56" r="5" fill="#a5b4fc"/><circle cx="67" cy="56" r="5" fill="#a5b4fc"/></svg>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);margin-top:4px;">Fig 3<br>6 dots</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:4px;">Fig 3<br>6 dots</div>
             </div>
           </div>
           <div class="example-step"><span class="step-num">1</span><span>Sequence: 1, 3, 6, 10, … (differences: 2, 3, 4 — not constant → not arithmetic)</span></div>
@@ -284,10 +284,10 @@ MathMagician.registerChapter(4, {
 
         <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
           <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Matchstick Pattern Builder</div>
-          <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:12px;">Choose a pattern, build the table, and find the rule.</p>
+          <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:12px;">Choose a pattern, build the table, and find the rule.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:flex-end;">
             <div style="display:flex;flex-direction:column;gap:4px;">
-              <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Pattern</label>
+              <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Pattern</label>
               <select id="vpPat" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                 <option value="sq">Matchstick squares (Tₙ = 3n+1)</option>
                 <option value="tri">Matchstick triangles (Tₙ = 2n+1)</option>
@@ -296,7 +296,7 @@ MathMagician.registerChapter(4, {
               </select>
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;">
-              <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Find T<sub>n</sub> for n =</label>
+              <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Find T<sub>n</sub> for n =</label>
               <input id="vpN" type="number" value="10" min="1" max="50" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
             </div>
           </div>
@@ -317,11 +317,11 @@ MathMagician.registerChapter(4, {
             const terms=Array.from({length:6},(_,i)=>p.fn(i+1));
             const tn=p.fn(n);
             document.getElementById('vpOut').innerHTML=[
-              '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Pattern:</span><span style="color:#a5b4fc;">'+p.name+'</span></div>',
-              '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">First 6 terms:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
-              '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Common diff (d):</span><span style="color:#fbbf24;">'+p.d+'</span></div>',
-              '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">General term:</span><span style="color:#fbbf24;">Tₙ = '+p.formula+'</span></div>',
-              '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">T<sub>'+n+'</sub>:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+tn+'</span></div>',
+              '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Pattern:</span><span style="color:#a5b4fc;">'+p.name+'</span></div>',
+              '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">First 6 terms:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
+              '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Common diff (d):</span><span style="color:#fbbf24;">'+p.d+'</span></div>',
+              '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">General term:</span><span style="color:#fbbf24;">Tₙ = '+p.formula+'</span></div>',
+              '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">T<sub>'+n+'</sub>:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+tn+'</span></div>',
             ].join('');
           }
           ['vpPat','vpN'].forEach(id=>document.getElementById(id).addEventListener('input',update));

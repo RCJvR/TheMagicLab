@@ -39,11 +39,11 @@ MathMagician.registerChapter(17, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>Euler se formule geld vir alle konvekse veelvlakke. Dit is 'n vinnige kontrole vir jou vlak-/hoekpunt-/randtellings.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Euler-formulekontroleerder</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Laat een veld leeg. Voer enige twee van V, H, R in en die derde word bereken met behulp van V + H − R = 2.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Laat een veld leeg. Voer enige twee van V, H, R in en die derde word bereken met behulp van V + H − R = 2.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Vlakke (V)</label><input id="efF" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Hoekpunte (H)</label><input id="efV" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Rande (R)</label><input id="efE" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Vlakke (V)</label><input id="efF" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Hoekpunte (H)</label><input id="efV" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Rande (R)</label><input id="efE" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="efBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Kontroleer / Los op</button>
             </div>
             <div id="efOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -113,10 +113,10 @@ MathMagician.registerChapter(17, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — 3D-voorwerp-eienskapverkenner</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Kies 'n voorwerp om sy vlakke (V), hoekpunte (H), rande (R), Euler-kontrole, en deursnit-beskrywing te sien.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Kies 'n voorwerp om sy vlakke (V), hoekpunte (H), rande (R), Euler-kontrole, en deursnit-beskrywing te sien.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Voorwerp</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Voorwerp</label>
                 <select id="solid3d" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="cube">Kubus</option>
                   <option value="rect">Reghoekige prisma</option>
@@ -145,13 +145,13 @@ MathMagician.registerChapter(17, {
               var s=solids[key];
               var euler=s.F+s.V-s.E;
               document.getElementById('solid3dOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Naam:</span><span style="color:#fbbf24;font-weight:700;">'+s.name+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Vlakke (V):</span><span style="color:#6ee7b7;">'+s.F+' &nbsp; ('+s.faces+')</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Hoekpunte (H):</span><span style="color:#6ee7b7;">'+s.V+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Rande (R):</span><span style="color:#6ee7b7;">'+s.E+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Euler: V + H - R:</span><span style="color:#'+(euler===2?'6ee7b7':'fca5a5')+';font-weight:700;">'+s.F+' + '+s.V+' - '+s.E+' = '+euler+(euler===2?' ✓':' ✗')+'</span></div>',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Deursnit: </span><span style="color:#a5b4fc;font-size:11px;">'+s.cross+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Uitslaanpatroon-beskrywing: </span><span style="color:#a5b4fc;font-size:11px;">'+s.net+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Naam:</span><span style="color:#fbbf24;font-weight:700;">'+s.name+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Vlakke (V):</span><span style="color:#6ee7b7;">'+s.F+' &nbsp; ('+s.faces+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Hoekpunte (H):</span><span style="color:#6ee7b7;">'+s.V+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Rande (R):</span><span style="color:#6ee7b7;">'+s.E+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Euler: V + H - R:</span><span style="color:#'+(euler===2?'6ee7b7':'fca5a5')+';font-weight:700;">'+s.F+' + '+s.V+' - '+s.E+' = '+euler+(euler===2?' ✓':' ✗')+'</span></div>',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Deursnit: </span><span style="color:#a5b4fc;font-size:11px;">'+s.cross+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Uitslaanpatroon-beskrywing: </span><span style="color:#a5b4fc;font-size:11px;">'+s.net+'</span></div>',
               ].join('');
             }
             document.getElementById('solid3dBtn').addEventListener('click',explore);

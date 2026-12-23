@@ -51,8 +51,8 @@ MathMagician.registerChapter(4, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Compound & Double Angle Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter angles α and β — expand sin(α±β), cos(α±β), and double-angle forms.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">α (°)</div><input id="g12c4a" type="number" value="45" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">β (°)</div><input id="g12c4b" type="number" value="30" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">α (°)</div><input id="g12c4a" type="number" value="45" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">β (°)</div><input id="g12c4b" type="number" value="30" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Expand</button>
             </div>
             <div id="g12c4Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -68,15 +68,15 @@ MathMagician.registerChapter(4, {
                 if(isNaN(αd)||isNaN(βd)){out.innerHTML='<span style="color:#fca5a5;">Enter angles α and β.</span>';return;}
                 const α=d2r(αd),β=d2r(βd);
                 const sinα=Math.sin(α),cosα=Math.cos(α),sinβ=Math.sin(β),cosβ=Math.cos(β);
-                let html='<span style="color:rgba(221,225,240,0.40);">α = '+αd+'°, β = '+βd+'°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">sin(α+β) = sinα·cosβ+cosα·sinβ = '+f(sinα)+'·'+f(cosβ)+'+'+f(cosα)+'·'+f(sinβ)+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">α = '+αd+'°, β = '+βd+'°</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">sin(α+β) = sinα·cosβ+cosα·sinβ = '+f(sinα)+'·'+f(cosβ)+'+'+f(cosα)+'·'+f(sinβ)+'</span>';
                 html+='  <span style="color:#6ee7b7;">= '+f(sinα*cosβ+cosα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">sin(α−β) = sinα·cosβ−cosα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(sinα*cosβ-cosα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">cos(α+β) = cosα·cosβ−sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ-sinα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">cos(α−β) = cosα·cosβ+sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ+sinα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.40);">— Double angle (using α) —</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">sin(2α) = 2sinα·cosα</span>  <span style="color:#fcd34d;">= '+f(2*sinα*cosα)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">cos(2α) = cos²α−sin²α = 1−2sin²α = 2cos²α−1</span>  <span style="color:#fcd34d;">= '+f(cosα*cosα-sinα*sinα)+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">sin(α−β) = sinα·cosβ−cosα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(sinα*cosβ-cosα*sinβ)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">cos(α+β) = cosα·cosβ−sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ-sinα*sinβ)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">cos(α−β) = cosα·cosβ+sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ+sinα*sinβ)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">— Double angle (using α) —</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">sin(2α) = 2sinα·cosα</span>  <span style="color:#fcd34d;">= '+f(2*sinα*cosα)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">cos(2α) = cos²α−sin²α = 1−2sin²α = 2cos²α−1</span>  <span style="color:#fcd34d;">= '+f(cosα*cosα-sinα*sinα)+'</span>';
                 out.innerHTML=html;
               }
               ['g12c4a','g12c4b'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});
@@ -140,12 +140,12 @@ MathMagician.registerChapter(4, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter sin/cos/tan = k → get the general solution and solutions in [0°; 360°].</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
                 <select id="g12c4t2fn" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="sin">sin</option><option value="cos">cos</option><option value="tan">tan</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x = k</div><input id="g12c4t2k" type="number" value="0.5" step="0.01" min="-1" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x = k</div><input id="g12c4t2k" type="number" value="0.5" step="0.01" min="-1" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
             </div>
             <div id="g12c4t2Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -163,16 +163,16 @@ MathMagician.registerChapter(4, {
                 if(fn==='sin'){
                   if(k<-1||k>1){out.innerHTML='<span style="color:#fca5a5;">sin x = k requires −1 ≤ k ≤ 1.</span>';return;}
                   const ref=f(r2d(Math.asin(k)));
-                  html='<span style="color:rgba(221,225,240,0.50);">General: x = '+ref+'° + 360°n  OR  x = '+(180-ref)+'° + 360°n</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">General: x = '+ref+'° + 360°n  OR  x = '+(180-ref)+'° + 360°n</span><br>';
                   for(let n=-2;n<=2;n++){[ref+360*n,180-ref+360*n].forEach(v=>{if(v>=0&&v<=360)sols.push(f(v));});}
                 } else if(fn==='cos'){
                   if(k<-1||k>1){out.innerHTML='<span style="color:#fca5a5;">cos x = k requires −1 ≤ k ≤ 1.</span>';return;}
                   const ref=f(r2d(Math.acos(k)));
-                  html='<span style="color:rgba(221,225,240,0.50);">General: x = ±'+ref+'° + 360°n</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">General: x = ±'+ref+'° + 360°n</span><br>';
                   for(let n=-2;n<=2;n++){[ref+360*n,-ref+360*n].forEach(v=>{if(v>=0&&v<=360)sols.push(f(v));});}
                 } else {
                   const ref=f(r2d(Math.atan(k)));
-                  html='<span style="color:rgba(221,225,240,0.50);">General: x = '+ref+'° + 180°n</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">General: x = '+ref+'° + 180°n</span><br>';
                   for(let n=-3;n<=3;n++){const v=ref+180*n;if(v>=0&&v<=360)sols.push(f(v));}
                 }
                 const unique=[...new Set(sols.map(String))].map(Number).sort((a,b)=>a-b);
@@ -251,9 +251,9 @@ MathMagician.registerChapter(4, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Triangle Solver (Sine / Cosine / Area Rule)</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter two sides and the included angle C — find the third side, the other angles, and the area.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side a</div><input id="g12c4t3a" type="number" value="8" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side b</div><input id="g12c4t3b" type="number" value="10" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle C (°, included)</div><input id="g12c4t3C" type="number" value="55" min="0.1" max="179.9" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side a</div><input id="g12c4t3a" type="number" value="8" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side b</div><input id="g12c4t3b" type="number" value="10" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle C (°, included)</div><input id="g12c4t3C" type="number" value="55" min="0.1" max="179.9" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve Triangle</button>
             </div>
             <div id="g12c4t3Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -272,9 +272,9 @@ MathMagician.registerChapter(4, {
                 const sinA=a*Math.sin(Cr)/c;
                 const A=Math.asin(Math.min(1,sinA))*180/Math.PI;
                 const B=180-C-A;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Cosine rule: c² = a²+b²−2ab·cosC = '+f(a*a)+'+'+f(b*b)+'−2('+a+')('+b+')cos('+C+'°)</span><br>'+
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Cosine rule: c² = a²+b²−2ab·cosC = '+f(a*a)+'+'+f(b*b)+'−2('+a+')('+b+')cos('+C+'°)</span><br>'+
                   '<span style="color:#6ee7b7;">c = '+f(c)+'</span><br>'+
-                  '<span style="color:rgba(221,225,240,0.50);">Sine rule: sinA/a = sinC/c → A ≈ '+f(A)+'°,  B ≈ '+f(B)+'°</span><br>'+
+                  '<span style="color:rgba(221,225,240,0.62);">Sine rule: sinA/a = sinC/c → A ≈ '+f(A)+'°,  B ≈ '+f(B)+'°</span><br>'+
                   '<span style="color:#fcd34d;">Area = ½ab·sinC = ½('+a+')('+b+')sin('+C+'°) = '+f(area)+' units²</span>';
               }
               ['g12c4t3a','g12c4t3b','g12c4t3C'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});
@@ -341,14 +341,14 @@ MathMagician.registerChapter(4, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Pick a claimed identity and a test angle — see both sides evaluated to check they truly match (a numeric sanity check, not a substitute for an algebraic proof).</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Identity</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Identity</div>
                 <select id="g12c4t4id" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;max-width:260px;">
                   <option value="i1">sin2A/(1+cos2A) = tanA</option>
                   <option value="i2">(cosA−sinA)² = 1−sin2A</option>
                   <option value="i3">cos2A = 1−2sin²A</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A (°)</div><input id="g12c4t4A" type="number" value="35" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A (°)</div><input id="g12c4t4A" type="number" value="35" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4t4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Check</button>
             </div>
             <div id="g12c4t4Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -379,7 +379,7 @@ MathMagician.registerChapter(4, {
                   rhs=1-2*s*s;
                 }
                 const match=!isNaN(lhs)&&Math.abs(lhs-rhs)<1e-6;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+label+',  A = '+Ad+'°</span><br>'+
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+label+',  A = '+Ad+'°</span><br>'+
                   '<span style="color:#fcd34d;">LHS = '+(isNaN(lhs)?'undefined':f(lhs))+'</span><br>'+
                   '<span style="color:#6ee7b7;">RHS = '+f(rhs)+'</span><br>'+
                   (match?'<span style="color:#6ee7b7;">✅ Matches — consistent with the identity being true.</span>':'<span style="color:#fca5a5;">⚠ Does not match at this angle (or undefined) — check for restrictions.</span>');

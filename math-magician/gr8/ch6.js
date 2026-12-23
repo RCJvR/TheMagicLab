@@ -303,7 +303,7 @@ MathMagician.registerChapter(6, {
             <div style="margin-top:10px;">
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:flex-end;">
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Expression</label>
+                  <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Expression</label>
                   <select id="subExpr" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 12px;border-radius:7px;font-size:12px;font-family:JetBrains Mono,monospace;min-width:180px;">
                     <option value="x2">x²</option>
                     <option value="3x2">3x²</option>
@@ -314,12 +314,12 @@ MathMagician.registerChapter(6, {
                   </select>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">x =</label>
+                  <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">x =</label>
                   <input id="subX" type="number" value="2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
                 </div>
                 <div id="subResult" style="padding:7px 18px;background:rgba(110,231,183,0.10);border:1px solid rgba(110,231,183,0.25);border-radius:7px;font-family:JetBrains Mono,monospace;font-size:15px;color:#6ee7b7;min-width:80px;text-align:center;"></div>
               </div>
-              <div id="subSteps" style="font-size:12px;color:rgba(221,225,240,0.55);line-height:1.8;font-family:JetBrains Mono,monospace;"></div>
+              <div id="subSteps" style="font-size:12px;color:rgba(221,225,240,0.62);line-height:1.8;font-family:JetBrains Mono,monospace;"></div>
             </div>
           </div>
           <script>

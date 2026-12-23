@@ -56,25 +56,25 @@ MathMagician.registerChapter(1, {
               <button id="g11c1conj" style="background:rgba(99,102,241,0.15);color:#a5b4fc;padding:5px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:1px solid rgba(99,102,241,0.30);font-size:13px;">Conjugate (a ± √b)</button>
             </div>
             <div id="g11c1monoPanel">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">Rationalise a/√n</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">Rationalise a/√n</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Numerator (a)</div><input id="g11c1ma" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radicand (n)</div><input id="g11c1mn" type="number" value="5" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Numerator (a)</div><input id="g11c1ma" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radicand (n)</div><input id="g11c1mn" type="number" value="5" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g11c1monoBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Rationalise</button>
               </div>
             </div>
             <div id="g11c1conjPanel" style="display:none;">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">Rationalise a / (b + √c) or a / (b − √c)</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">Rationalise a / (b + √c) or a / (b − √c)</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Numerator (a)</div><input id="g11c1ca" type="number" value="4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Integer part (b)</div><input id="g11c1cb" type="number" value="2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sign</div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Numerator (a)</div><input id="g11c1ca" type="number" value="4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Integer part (b)</div><input id="g11c1cb" type="number" value="2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sign</div>
                   <select id="g11c1csign" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                     <option value="1">+</option>
                     <option value="-1">−</option>
                   </select>
                 </div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radicand (c)</div><input id="g11c1cc" type="number" value="2" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radicand (c)</div><input id="g11c1cc" type="number" value="2" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g11c1conjBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Rationalise</button>
               </div>
             </div>
@@ -103,7 +103,7 @@ MathMagician.registerChapter(1, {
                 const out=document.getElementById('g11c1Out');
                 if(isNaN(a)||isNaN(n)||n<=0){out.innerHTML='<span style="color:#fca5a5;">Enter valid values.</span>';return;}
                 const s=simpSurd(a,n);
-                let html='<span style="color:rgba(221,225,240,0.50);">'+a+'/√'+n+' × √'+n+'/√'+n+' = '+a+'√'+n+'/'+n+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">'+a+'/√'+n+' × √'+n+'/√'+n+' = '+a+'√'+n+'/'+n+'</span><br>';
                 if(s.rad===1){html+='<span style="color:#6ee7b7;">= '+fr(a*Math.sqrt(n),n)+'... → simplified: '+s.coeff+'/'+n+' = '+fr(s.coeff,n)+'</span>';}
                 else{const g2=gcd(Math.abs(a),n);html+='<span style="color:#6ee7b7;">= '+(a/g2===1?'':(a/g2))+'√'+n+'/'+(n/g2)+'</span>';}
                 out.innerHTML=html;
@@ -116,9 +116,9 @@ MathMagician.registerChapter(1, {
                 const signStr=sign===1?'+':'−';
                 const conjSign=sign===1?'−':'+';
                 if(denom===0){out.innerHTML='<span style="color:#fca5a5;">Denominator becomes 0 — no real rationalisation possible.</span>';return;}
-                let html='<span style="color:rgba(221,225,240,0.50);">'+a+'/('+b+signStr+'√'+c+') × ('+b+conjSign+'√'+c+')/('+b+conjSign+'√'+c+')</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Denominator: ('+b+')²−(√'+c+')² = '+b*b+'−'+c+' = '+denom+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Numerator: '+a+'('+b+conjSign+'√'+c+')</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">'+a+'/('+b+signStr+'√'+c+') × ('+b+conjSign+'√'+c+')/('+b+conjSign+'√'+c+')</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Denominator: ('+b+')²−(√'+c+')² = '+b*b+'−'+c+' = '+denom+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Numerator: '+a+'('+b+conjSign+'√'+c+')</span><br>';
                 const numInt=a*b,numSurd=-a*sign;// a*(b - sign*√c)
                 const g1=gcd(Math.abs(numInt),Math.abs(denom));const g2=gcd(Math.abs(numSurd),Math.abs(denom));
                 html+='<span style="color:#6ee7b7;">= '+numInt+'/'+denom+(numSurd>=0?'+':'')+numSurd+'√'+c+'/'+denom+'</span>';
@@ -230,22 +230,22 @@ MathMagician.registerChapter(1, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Growth &amp; Decay Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter P, r%, and n — solve for A. Or enter P, A, and n — find r. Select growth or decay.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Type</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Type</div>
                 <select id="g11c1t2type" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="findA">Find A (P, r, n known)</option>
                   <option value="findR">Find r (P, A, n known)</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Mode</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Mode</div>
                 <select id="g11c1t2mode" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="growth">Growth (+)</option>
                   <option value="decay">Decay (−)</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P</div><input id="g11c1t2p" type="number" value="5000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div id="g11c1t2rDiv"><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">r (%)</div><input id="g11c1t2r" type="number" value="6.05" step="0.01" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div id="g11c1t2aDiv" style="display:none;"><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A</div><input id="g11c1t2a" type="number" value="8000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n (years)</div><input id="g11c1t2n" type="number" value="8" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P</div><input id="g11c1t2p" type="number" value="5000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div id="g11c1t2rDiv"><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">r (%)</div><input id="g11c1t2r" type="number" value="6.05" step="0.01" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div id="g11c1t2aDiv" style="display:none;"><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A</div><input id="g11c1t2a" type="number" value="8000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n (years)</div><input id="g11c1t2n" type="number" value="8" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c1t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
             </div>
             <div id="g11c1t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -270,16 +270,16 @@ MathMagician.registerChapter(1, {
                   const r=parseFloat(document.getElementById('g11c1t2r').value)/100;
                   if([P,r,n].some(isNaN)||P<=0||r<=0||n<=0){out.innerHTML='<span style="color:#fca5a5;">Enter positive values.</span>';return;}
                   const A=P*Math.pow(1+sign*r,n);
-                  let html='<span style="color:rgba(221,225,240,0.50);">Formula: '+formula+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">= '+P+'(1'+(sign===1?'+':'−')+r+')^'+n+'</span><br>';
+                  let html='<span style="color:rgba(221,225,240,0.62);">Formula: '+formula+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">= '+P+'(1'+(sign===1?'+':'−')+r+')^'+n+'</span><br>';
                   html+='<span style="color:#6ee7b7;">A = '+R(A)+'</span>';
                   out.innerHTML=html;
                 } else {
                   const A=parseFloat(document.getElementById('g11c1t2a').value);
                   if([P,A,n].some(isNaN)||P<=0||A<=0||n<=0){out.innerHTML='<span style="color:#fca5a5;">Enter positive values.</span>';return;}
                   const ratio=A/P;const factor=Math.pow(ratio,1/n);const r=(factor-1)*sign;
-                  let html='<span style="color:rgba(221,225,240,0.50);">(1'+(sign===1?'+':'−')+'r)^'+n+' = A/P = '+A+'/'+P+' = '+f(ratio)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">(1'+(sign===1?'+':'−')+'r) = '+f(ratio)+'^(1/'+n+') = '+f(factor)+'</span><br>';
+                  let html='<span style="color:rgba(221,225,240,0.62);">(1'+(sign===1?'+':'−')+'r)^'+n+' = A/P = '+A+'/'+P+' = '+f(ratio)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">(1'+(sign===1?'+':'−')+'r) = '+f(ratio)+'^(1/'+n+') = '+f(factor)+'</span><br>';
                   html+='<span style="color:#6ee7b7;">r = '+f(r*100)+'% per year</span>';
                   out.innerHTML=html;
                 }
@@ -394,16 +394,16 @@ MathMagician.registerChapter(1, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Exponent Law Simplifier</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a base and two rational exponents (as fractions p/q) and an operation — see the simplified result.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base x</div><input id="g11c1t3x" type="number" value="2" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Exponent 1 (p/q)</div><input id="g11c1t3e1" type="text" value="2/3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Operation</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base x</div><input id="g11c1t3x" type="number" value="2" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Exponent 1 (p/q)</div><input id="g11c1t3e1" type="text" value="2/3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Operation</div>
                 <select id="g11c1t3op" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="mul">×  (add exponents)</option>
                   <option value="div">÷  (subtract exponents)</option>
                   <option value="pow">raise to power (multiply exponents)</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Exponent 2 (p/q)</div><input id="g11c1t3e2" type="text" value="1/3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Exponent 2 (p/q)</div><input id="g11c1t3e2" type="text" value="1/3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c1t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Simplify</button>
             </div>
             <div id="g11c1t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -436,9 +436,9 @@ MathMagician.registerChapter(1, {
                 else {rn=e1.n*e2.n;rd=e1.d*e2.d;symbol='×';}
                 const resultExp=fracStr(rn,rd);
                 const value=Math.pow(x,rn/rd);
-                let html='<span style="color:rgba(221,225,240,0.50);">x^('+fracStr(e1.n,e1.d)+') '+(op==='mul'?'·':op==='div'?'÷':'raised to')+' x^('+fracStr(e2.n,e2.d)+') → exponent: '+fracStr(e1.n,e1.d)+' '+symbol+' '+fracStr(e2.n,e2.d)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">x^('+fracStr(e1.n,e1.d)+') '+(op==='mul'?'·':op==='div'?'÷':'raised to')+' x^('+fracStr(e2.n,e2.d)+') → exponent: '+fracStr(e1.n,e1.d)+' '+symbol+' '+fracStr(e2.n,e2.d)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">= '+x+'^('+resultExp+')</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Numeric check (x = '+x+'): </span><span style="color:#fcd34d;">'+parseFloat(value.toFixed(6))+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Numeric check (x = '+x+'): </span><span style="color:#fcd34d;">'+parseFloat(value.toFixed(6))+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c1t3Btn').addEventListener('click',calc);

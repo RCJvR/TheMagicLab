@@ -35,9 +35,9 @@ MathMagician.registerChapter(12, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always give a reason with every angle calculation. "Vert. opp. ∠s", "Alt. ∠s, AB ∥ CD", "Co-interior ∠s, PQ ∥ RS" — reasons earn marks.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Angle Relationship Solver</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter known angles, select a relationship, and find the unknown with a reason.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter known angles, select a relationship, and find the unknown with a reason.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Relationship</label>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Relationship</label>
                 <select id="ang4Rel" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="supp">Supplementary (180°)</option>
                   <option value="comp">Complementary (90°)</option>
@@ -46,7 +46,7 @@ MathMagician.registerChapter(12, {
                   <option value="coInt">Co-interior (180°)</option>
                 </select>
               </div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Known angle(s) (comma-sep)</label>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Known angle(s) (comma-sep)</label>
                 <input id="ang4Known" type="text" value="72" style="min-width:140px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;">
               </div>
               <button id="ang4Solve" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Solve</button>
@@ -62,9 +62,9 @@ MathMagician.registerChapter(12, {
               var vals=document.getElementById('ang4Known').value.split(',').map(function(s){return parseFloat(s.trim());}).filter(function(n){return !isNaN(n);});
               var el=document.getElementById('ang4Out');
               if(!vals.length){el.innerHTML='<span style="color:#fca5a5;">Enter at least one angle.</span>';return;}
-              var lines=['<div><span style="color:rgba(221,225,240,0.45);">Reason: </span><span style="color:#fbbf24;">'+reasons[rel]+'</span></div>'];
-              if(rel==='vert'){lines.push('<div><span style="color:rgba(221,225,240,0.45);">Unknown: </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+vals[0]+'\xb0</span></div>');}
-              else{var sum=vals.reduce(function(a,b){return a+b;},0);var unknown=totals[rel]-sum;lines.push('<div><span style="color:rgba(221,225,240,0.45);">Sum of knowns: </span><span style="color:#a5b4fc;">'+sum+'\xb0</span></div>');lines.push('<div><span style="color:rgba(221,225,240,0.45);">Unknown: </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+unknown+'\xb0</span></div>');}
+              var lines=['<div><span style="color:rgba(221,225,240,0.62);">Reason: </span><span style="color:#fbbf24;">'+reasons[rel]+'</span></div>'];
+              if(rel==='vert'){lines.push('<div><span style="color:rgba(221,225,240,0.62);">Unknown: </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+vals[0]+'\xb0</span></div>');}
+              else{var sum=vals.reduce(function(a,b){return a+b;},0);var unknown=totals[rel]-sum;lines.push('<div><span style="color:rgba(221,225,240,0.62);">Sum of knowns: </span><span style="color:#a5b4fc;">'+sum+'\xb0</span></div>');lines.push('<div><span style="color:rgba(221,225,240,0.62);">Unknown: </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+unknown+'\xb0</span></div>');}
               el.innerHTML=lines.join('');
             }
             document.getElementById('ang4Solve').addEventListener('click',solve);
@@ -113,7 +113,7 @@ MathMagician.registerChapter(12, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Parallel Lines Angle Explorer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Drag the slider to change the transversal angle. All 8 angles update live with their relationships.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Drag the slider to change the transversal angle. All 8 angles update live with their relationships.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
               <input id="parAng" type="range" min="10" max="170" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
               <input id="parAngNum" type="number" value="65" min="10" max="170" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
@@ -152,10 +152,10 @@ MathMagician.registerChapter(12, {
               document.getElementById('parOut').innerHTML=[
                 '<div><span style="color:#fbbf24;">•</span> Acute angles: <span style="color:#fbbf24;font-weight:700;">'+deg+'°</span></div>',
                 '<div><span style="color:#a5b4fc;">•</span> Obtuse angles: <span style="color:#a5b4fc;font-weight:700;">'+sup+'°</span></div>',
-                '<div style="margin-top:6px;font-size:10.5px;color:rgba(221,225,240,0.60);">Corresponding (F): <strong>equal</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.60);">Alt. interior (Z): <strong>equal</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.60);">Co-interior (C): '+deg+'°+'+sup+'° = <strong>180°</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.60);">Vert. opposite: <strong>equal</strong></div>',
+                '<div style="margin-top:6px;font-size:10.5px;color:rgba(221,225,240,0.62);">Corresponding (F): <strong>equal</strong></div>',
+                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Alt. interior (Z): <strong>equal</strong></div>',
+                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Co-interior (C): '+deg+'°+'+sup+'° = <strong>180°</strong></div>',
+                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Vert. opposite: <strong>equal</strong></div>',
               ].join('');
             }
             document.getElementById('parAng').addEventListener('input',update);

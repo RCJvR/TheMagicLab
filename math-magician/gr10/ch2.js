@@ -53,17 +53,17 @@ MathMagician.registerChapter(2, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Evaluate <strong>a^(m/n)</strong> step by step — enter the base and fractional exponent.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base (a)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base (a)</div>
                 <input id="g10c2base" type="number" value="8"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">m (power)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">m (power)</div>
                 <input id="g10c2m" type="number" value="2"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n (root)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n (root)</div>
                 <input id="g10c2n" type="number" value="3" min="1"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -88,11 +88,11 @@ MathMagician.registerChapter(2, {
                 const result = Math.pow(root, m);
                 const rootNice = isNice(root);
                 const resultNice = isNice(result);
-                let html = '<span style="color:rgba(221,225,240,0.50);">Expression: </span><span style="color:#fcd34d;">'+a+'^('+m+'/'+n+')</span><br>';
-                html += '<span style="color:rgba(221,225,240,0.50);">Step 1 — take the '+n+(n===2?'nd':n===3?'rd':'th')+' root: ⁿ√'+a+' = '+(rootNice?Math.round(root):root.toFixed(4))+'</span><br>';
-                html += '<span style="color:rgba(221,225,240,0.50);">Step 2 — raise to power '+m+': ('+(rootNice?Math.round(root):root.toFixed(4))+')^'+m+' = </span>';
+                let html = '<span style="color:rgba(221,225,240,0.62);">Expression: </span><span style="color:#fcd34d;">'+a+'^('+m+'/'+n+')</span><br>';
+                html += '<span style="color:rgba(221,225,240,0.62);">Step 1 — take the '+n+(n===2?'nd':n===3?'rd':'th')+' root: ⁿ√'+a+' = '+(rootNice?Math.round(root):root.toFixed(4))+'</span><br>';
+                html += '<span style="color:rgba(221,225,240,0.62);">Step 2 — raise to power '+m+': ('+(rootNice?Math.round(root):root.toFixed(4))+')^'+m+' = </span>';
                 html += '<span style="color:#6ee7b7;">'+(resultNice?Math.round(result):result.toFixed(4))+'</span>';
-                if(!resultNice) html += '<br><span style="color:rgba(221,225,240,0.40);font-size:12px;">Result is irrational — decimal shown</span>';
+                if(!resultNice) html += '<br><span style="color:rgba(221,225,240,0.62);font-size:12px;">Result is irrational — decimal shown</span>';
                 out.innerHTML = html;
               }
               document.getElementById('g10c2Btn').addEventListener('click', run);
@@ -211,7 +211,7 @@ MathMagician.registerChapter(2, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the base and what the expression equals — see how to convert to the same base and solve.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base b</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base b</div>
                 <select id="g10c2eBase"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;">
                   <option value="2">2</option>
@@ -220,9 +220,9 @@ MathMagician.registerChapter(2, {
                   <option value="10">10</option>
                 </select>
               </div>
-              <div style="padding-bottom:8px;color:rgba(221,225,240,0.60);font-size:18px;font-family:'JetBrains Mono',monospace;">b^x =</div>
+              <div style="padding-bottom:8px;color:rgba(221,225,240,0.62);font-size:18px;font-family:'JetBrains Mono',monospace;">b^x =</div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Result</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Result</div>
                 <input id="g10c2eResult" type="number" value="32"
                   style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -244,15 +244,15 @@ MathMagician.registerChapter(2, {
                 const x = logBase(b, R);
                 const nice = isNice(x);
                 // Check if R is a power of b
-                let html = '<span style="color:rgba(221,225,240,0.50);">Equation: </span><span style="color:#fcd34d;">'+b+'^x = '+R+'</span><br>';
+                let html = '<span style="color:rgba(221,225,240,0.62);">Equation: </span><span style="color:#fcd34d;">'+b+'^x = '+R+'</span><br>';
                 if(nice){
                   const xi = Math.round(x);
-                  html += '<span style="color:rgba(221,225,240,0.50);">Recognise: '+R+' = '+b+(xi===1?'':xi<0?'^('+xi+')':'^'+xi)+'</span><br>';
-                  html += '<span style="color:rgba(221,225,240,0.50);">Same base → equate exponents:</span><br>';
+                  html += '<span style="color:rgba(221,225,240,0.62);">Recognise: '+R+' = '+b+(xi===1?'':xi<0?'^('+xi+')':'^'+xi)+'</span><br>';
+                  html += '<span style="color:rgba(221,225,240,0.62);">Same base → equate exponents:</span><br>';
                   html += '<span style="color:#6ee7b7;">x = '+xi+'</span>';
                 } else {
                   html += '<span style="color:#fca5a5;">'+R+' is not a whole-number power of '+b+'</span><br>';
-                  html += '<span style="color:rgba(221,225,240,0.50);">Cannot solve by same-base method. Approximate: x ≈ '+x.toFixed(4)+'</span>';
+                  html += '<span style="color:rgba(221,225,240,0.62);">Cannot solve by same-base method. Approximate: x ≈ '+x.toFixed(4)+'</span>';
                 }
                 out.innerHTML = html;
               }

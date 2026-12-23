@@ -110,7 +110,7 @@ exports.s1205 = function (L, root) {
   function draw() {
     const m = new Map(); let s = String(h).padStart(3, '0'), z = s.match(/0*$/)[0].length; const top = s.length - 3; // digit i of s stands at place top − i (0 = units)
     s.split('').forEach((c, i) => { const p = top - i; if (i < s.length - z && !(h < 100 && p >= 0 && c === '0')) m.set(p + off, c); });
-    if (m.size) { const P = [...m.keys()], hi = Math.max(...P), lo = Math.min(...P); for (let p = hi; p >= 0; p--) if (!m.has(p)) m.set(p, '<span style="opacity:.55">0</span>'); for (let p = 0; p >= lo; p--) if (!m.has(p)) m.set(p, '<span style="opacity:.55">0</span>'); }
+    if (m.size) { const P = [...m.keys()], hi = Math.max(...P), lo = Math.min(...P); for (let p = hi; p >= 0; p--) if (!m.has(p)) m.set(p, '<span style="opacity:.85">0</span>'); for (let p = 0; p >= lo; p--) if (!m.has(p)) m.set(p, '<span style="opacity:.85">0</span>'); }
     tb.innerHTML = '<table style="border-collapse:collapse;margin:8px auto;font-size:26px;font-weight:800"><tr>' + L.cols.map((c, i) => '<th style="font-size:14px;padding:3px 0;border:1px solid rgba(148,163,184,.5)' + (i === 3 ? ';border-right:4px solid #f59e0b' : '') + '">' + c + '</th>').join('') + '</tr><tr>' + [3, 2, 1, 0, -1, -2].map(p => '<td style="width:44px;height:46px;text-align:center;border:1px solid rgba(148,163,184,.5)' + (p === 0 ? ';border-right:4px solid #f59e0b' : '') + '">' + (m.get(p) || '') + '</td>').join('') + '</tr></table>';
   }
   function fresh() {

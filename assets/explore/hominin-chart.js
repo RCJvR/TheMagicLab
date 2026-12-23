@@ -42,7 +42,7 @@ MLX.ready(function () {
 
   function update() {
     const alive = shown().filter(s => tNow <= s.a + 0.02 && tNow >= s.b - 0.02);
-    list.innerHTML = alive.length ? alive.map(s => '<div style="margin-bottom:6px"><strong style="color:' + COL[s.n.split(' ')[0]] + '"><em>' + s.n + '</em></strong>' + (s.sa ? ' · SA' : '') + '<br><span style="color:rgba(226,232,240,.6)">' + s.brain + ' cm³ · ' + L(s.note) + '</span></div>').join('') : '<span style="color:rgba(226,232,240,.5)">' + L(T.none) + '</span>';
+    list.innerHTML = alive.length ? alive.map(s => '<div style="margin-bottom:6px"><strong style="color:' + COL[s.n.split(' ')[0]] + '"><em>' + s.n + '</em></strong>' + (s.sa ? ' · SA' : '') + '<br><span style="color:rgba(226,232,240,0.62)">' + s.brain + ' cm³ · ' + L(s.note) + '</span></div>').join('') : '<span style="color:rgba(226,232,240,0.62)">' + L(T.none) + '</span>';
     let c;
     if (join) c = { en: 'In time order the brain size does not rise smoothly: it jumps, and some later species (like Homo naledi) had small brains. Evolution branches; it is not a ladder.', af: 'In tydsvolgorde styg die breingrootte nie egalig nie: dit spring, en sommige latere spesies (soos Homo naledi) het klein breine gehad. Evolusie vertak; dit is nie \'n leer nie.' };
     else if (alive.length > 1) c = { en: `${alive.length} hominin species lived at the same time ${fmtT(tNow)} million years ago — they did not simply replace one another.`, af: `${alive.length} hominienspesies het ${fmtT(tNow)} miljoen jaar gelede gelyktydig geleef — hulle het mekaar nie eenvoudig vervang nie.` };

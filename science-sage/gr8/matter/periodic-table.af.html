@@ -40,7 +40,7 @@
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
       --bg:#08090b;--surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.075);
-      --text:#e3e8ef;--muted:rgba(226,232,240,0.40);
+      --text:#e3e8ef;--muted:rgba(226,232,240,0.62);
       --blue:#60a5fa;--blue-dim:rgba(96,165,250,0.15);
       --fd:"Cabinet Grotesk",sans-serif;--fm:"JetBrains Mono",monospace;
     }
@@ -97,7 +97,7 @@
     .pt-cell.dimmed{opacity:0.12}
     .pt-cell.selected{box-shadow:0 0 0 2px #fff,0 0 14px rgba(255,255,255,.3);z-index:11}
     .pt-sym{font-weight:800;font-size:11px;color:#fff;line-height:1}
-    .pt-z{font-family:var(--fm);font-size:7px;color:rgba(255,255,255,.55);line-height:1.2}
+    .pt-z{font-family:var(--fm);font-size:7px;color:rgba(255,255,255,0.62);line-height:1.2}
     .pt-gap{width:44px;height:44px}
     /* category colours */
     .cat-alkali{background:rgba(239,68,68,.22);border-color:rgba(239,68,68,.35)}
@@ -511,9 +511,9 @@ function buildGrid() {
       if((period === 6 || period === 7) && group === 3) {
         const placeholder = document.createElement('div');
         placeholder.className = 'pt-cell ' + (period===6?'cat-lanthanide':'cat-actinide');
-        placeholder.style.opacity='0.4';
+        placeholder.style.opacity='0.9';
         placeholder.style.fontSize='8px';
-        placeholder.style.color='rgba(255,255,255,.5)';
+        placeholder.style.color='rgba(255,255,255,.85)';
         placeholder.style.textAlign='center';
         placeholder.style.lineHeight='1.2';
         placeholder.textContent = period===6?'57-71':'89-103';

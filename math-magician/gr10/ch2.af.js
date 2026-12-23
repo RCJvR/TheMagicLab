@@ -53,17 +53,17 @@ MathMagician.registerChapter(2, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Evalueer <strong>a^(m/n)</strong> stap vir stap — voer die grondtal en gebreekte eksponent in.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Grondtal (a)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Grondtal (a)</div>
                 <input id="g10c2base" type="number" value="8"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">m (mag)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">m (mag)</div>
                 <input id="g10c2m" type="number" value="2"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n (wortel)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n (wortel)</div>
                 <input id="g10c2n" type="number" value="3" min="1"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -88,11 +88,11 @@ MathMagician.registerChapter(2, {
                 const result = Math.pow(root, m);
                 const rootNice = isNice(root);
                 const resultNice = isNice(result);
-                let html = '<span style="color:rgba(221,225,240,0.50);">Uitdrukking: </span><span style="color:#fcd34d;">'+a+'^('+m+'/'+n+')</span><br>';
-                html += '<span style="color:rgba(221,225,240,0.50);">Stap 1 — trek die '+n+(n===1?'ste':n===8?'ste':'de')+' wortel: ⁿ√'+a+' = '+(rootNice?Math.round(root):root.toFixed(4))+'</span><br>';
-                html += '<span style="color:rgba(221,225,240,0.50);">Stap 2 — verhef tot die mag '+m+': ('+(rootNice?Math.round(root):root.toFixed(4))+')^'+m+' = </span>';
+                let html = '<span style="color:rgba(221,225,240,0.62);">Uitdrukking: </span><span style="color:#fcd34d;">'+a+'^('+m+'/'+n+')</span><br>';
+                html += '<span style="color:rgba(221,225,240,0.62);">Stap 1 — trek die '+n+(n===1?'ste':n===8?'ste':'de')+' wortel: ⁿ√'+a+' = '+(rootNice?Math.round(root):root.toFixed(4))+'</span><br>';
+                html += '<span style="color:rgba(221,225,240,0.62);">Stap 2 — verhef tot die mag '+m+': ('+(rootNice?Math.round(root):root.toFixed(4))+')^'+m+' = </span>';
                 html += '<span style="color:#6ee7b7;">'+(resultNice?Math.round(result):result.toFixed(4))+'</span>';
-                if(!resultNice) html += '<br><span style="color:rgba(221,225,240,0.40);font-size:12px;">Resultaat is irrasionaal — desimaal getoon</span>';
+                if(!resultNice) html += '<br><span style="color:rgba(221,225,240,0.62);font-size:12px;">Resultaat is irrasionaal — desimaal getoon</span>';
                 out.innerHTML = html;
               }
               document.getElementById('g10c2Btn').addEventListener('click', run);
@@ -211,7 +211,7 @@ MathMagician.registerChapter(2, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die grondtal in en waaraan die uitdrukking gelyk is — sien hoe om na dieselfde grondtal om te skakel en op te los.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Grondtal b</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Grondtal b</div>
                 <select id="g10c2eBase"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;">
                   <option value="2">2</option>
@@ -220,9 +220,9 @@ MathMagician.registerChapter(2, {
                   <option value="10">10</option>
                 </select>
               </div>
-              <div style="padding-bottom:8px;color:rgba(221,225,240,0.60);font-size:18px;font-family:'JetBrains Mono',monospace;">b^x =</div>
+              <div style="padding-bottom:8px;color:rgba(221,225,240,0.62);font-size:18px;font-family:'JetBrains Mono',monospace;">b^x =</div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Resultaat</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Resultaat</div>
                 <input id="g10c2eResult" type="number" value="32"
                   style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -244,15 +244,15 @@ MathMagician.registerChapter(2, {
                 const x = logBase(b, R);
                 const nice = isNice(x);
                 // Check if R is a power of b
-                let html = '<span style="color:rgba(221,225,240,0.50);">Vergelyking: </span><span style="color:#fcd34d;">'+b+'^x = '+R+'</span><br>';
+                let html = '<span style="color:rgba(221,225,240,0.62);">Vergelyking: </span><span style="color:#fcd34d;">'+b+'^x = '+R+'</span><br>';
                 if(nice){
                   const xi = Math.round(x);
-                  html += '<span style="color:rgba(221,225,240,0.50);">Herken: '+R+' = '+b+(xi===1?'':xi<0?'^('+xi+')':'^'+xi)+'</span><br>';
-                  html += '<span style="color:rgba(221,225,240,0.50);">Dieselfde grondtal → stel eksponente gelyk:</span><br>';
+                  html += '<span style="color:rgba(221,225,240,0.62);">Herken: '+R+' = '+b+(xi===1?'':xi<0?'^('+xi+')':'^'+xi)+'</span><br>';
+                  html += '<span style="color:rgba(221,225,240,0.62);">Dieselfde grondtal → stel eksponente gelyk:</span><br>';
                   html += '<span style="color:#6ee7b7;">x = '+xi+'</span>';
                 } else {
                   html += '<span style="color:#fca5a5;">'+R+" is nie ’n heelgetal-mag van "+b+" nie</span><br>";
-                  html += '<span style="color:rgba(221,225,240,0.50);">Kan nie met die dieselfde-grondtal-metode oplos nie. Benader: x ≈ '+x.toFixed(4)+'</span>';
+                  html += '<span style="color:rgba(221,225,240,0.62);">Kan nie met die dieselfde-grondtal-metode oplos nie. Benader: x ≈ '+x.toFixed(4)+'</span>';
                 }
                 out.innerHTML = html;
               }

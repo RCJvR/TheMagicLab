@@ -56,12 +56,12 @@ MathMagician.registerChapter(12, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a known angle and select its relationship — find the related angle with the correct geometric reason.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Known angle (°)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Known angle (°)</div>
                 <input id="g10c12ang" type="number" value="55" min="1" max="179"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Relationship</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Relationship</div>
                 <select id="g10c12rel" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="supp">Supplementary (straight line)</option>
                   <option value="vert">Vertically opposite</option>
@@ -73,7 +73,7 @@ MathMagician.registerChapter(12, {
                 </select>
               </div>
               <div id="g10c12extPanel" style="display:none;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2nd interior angle (°)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">2nd interior angle (°)</div>
                 <input id="g10c12ang2" type="number" value="35" min="1" max="178"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -98,7 +98,7 @@ MathMagician.registerChapter(12, {
                 else if(r==='corr'){result=a;reason='Corresponding angles are equal (AB ∥ CD, transversal)';}
                 else if(r==='coint'){result=180-a;reason='Co-interior angles are supplementary — they sum to 180° (AB ∥ CD)';}
                 else{const a2=parseFloat(document.getElementById('g10c12ang2').value);if(isNaN(a2)||a2<=0||a+a2>=180){out.innerHTML='<span style="color:#fca5a5;">Both angles must sum to less than 180°.</span>';return;}result=a+a2;reason='Exterior angle = sum of two non-adjacent interior angles';}
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Related angle = </span><span style="color:#6ee7b7;">'+result+'°</span><br><span style="color:rgba(221,225,240,0.50);">Reason: </span><span style="color:#fcd34d;">'+reason+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Related angle = </span><span style="color:#6ee7b7;">'+result+'°</span><br><span style="color:rgba(221,225,240,0.62);">Reason: </span><span style="color:#fcd34d;">'+reason+'</span>';
               }
               document.getElementById('g10c12Btn').addEventListener('click',calc);
               ['g10c12ang','g10c12ang2'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();}));
@@ -211,7 +211,7 @@ MathMagician.registerChapter(12, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter one angle in a parallelogram — find all four angles and state the reasons.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle A (°)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle A (°)</div>
                 <input id="g10c12t2ang" type="number" value="65" min="1" max="179"
                   style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -225,12 +225,12 @@ MathMagician.registerChapter(12, {
                 const out=document.getElementById('g10c12t2Out');
                 if(isNaN(A)||A<=0||A>=180){out.innerHTML='<span style="color:#fca5a5;">Enter an angle between 1° and 179°.</span>';return;}
                 const B=180-A;
-                let html='<span style="color:rgba(221,225,240,0.50);">In parallelogram ABCD:</span><br>';
-                html+='<span style="color:#fcd34d;">∠A = '+A+'°</span><span style="color:rgba(221,225,240,0.50);"> (given)</span><br>';
-                html+='<span style="color:#6ee7b7;">∠C = '+A+'°</span><span style="color:rgba(221,225,240,0.50);"> (opposite angles of a parallelogram are equal)</span><br>';
-                html+='<span style="color:#6ee7b7;">∠B = '+B+'°</span><span style="color:rgba(221,225,240,0.50);"> (co-interior angles, AB∥DC → ∠A + ∠B = 180°)</span><br>';
-                html+='<span style="color:#6ee7b7;">∠D = '+B+'°</span><span style="color:rgba(221,225,240,0.50);"> (opposite angles of a parallelogram are equal)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Check: '+A+' + '+B+' + '+A+' + '+B+' = '+(2*A+2*B)+'° ✓</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">In parallelogram ABCD:</span><br>';
+                html+='<span style="color:#fcd34d;">∠A = '+A+'°</span><span style="color:rgba(221,225,240,0.62);"> (given)</span><br>';
+                html+='<span style="color:#6ee7b7;">∠C = '+A+'°</span><span style="color:rgba(221,225,240,0.62);"> (opposite angles of a parallelogram are equal)</span><br>';
+                html+='<span style="color:#6ee7b7;">∠B = '+B+'°</span><span style="color:rgba(221,225,240,0.62);"> (co-interior angles, AB∥DC → ∠A + ∠B = 180°)</span><br>';
+                html+='<span style="color:#6ee7b7;">∠D = '+B+'°</span><span style="color:rgba(221,225,240,0.62);"> (opposite angles of a parallelogram are equal)</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Check: '+A+' + '+B+' + '+A+' + '+B+' = '+(2*A+2*B)+'° ✓</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c12t2Btn').addEventListener('click',calc);
@@ -370,7 +370,7 @@ MathMagician.registerChapter(12, {
                 if(c3)msgs.push('<span style="color:#6ee7b7;">Congruent by AAS ✓</span>');
                 if(c4)msgs.push('<span style="color:#6ee7b7;">Congruent by RHS ✓</span>');
                 if(c5)msgs.push('<span style="color:#fca5a5;">SSA is NOT a valid congruency condition on its own — the triangles may NOT be congruent ✗</span>');
-                if(msgs.length===0){out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Tick the facts you know about the two triangles.</span>';return;}
+                if(msgs.length===0){out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Tick the facts you know about the two triangles.</span>';return;}
                 out.innerHTML=msgs.join('<br>');
               }
               document.getElementById('g10c12ccBtn').addEventListener('click',run);

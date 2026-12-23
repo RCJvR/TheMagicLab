@@ -52,11 +52,11 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Regressielyn-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer gepaarde data in (x en y kommageskei) — bereken ŷ = a + bx, r, en maak voorspellings.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px;">
-              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x-waardes (kommageskei)</div><input id="g12c9xv" type="text" value="2,3,4,5,6,8" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
-              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y-waardes (kommageskei)</div><input id="g12c9yv" type="text" value="45,52,58,65,70,82" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
+              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x-waardes (kommageskei)</div><input id="g12c9xv" type="text" value="2,3,4,5,6,8" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
+              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y-waardes (kommageskei)</div><input id="g12c9yv" type="text" value="45,52,58,65,70,82" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Voorspel by x=</div><input id="g12c9xp" type="number" value="7" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Voorspel by x=</div><input id="g12c9xp" type="number" value="7" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c9Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
             </div>
             <div id="g12c9Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -82,10 +82,10 @@ MathMagician.registerChapter(9, {
                 const pred=a+b*xp;
                 const strength=Math.abs(r)>=0.8?'sterk':Math.abs(r)>=0.5?'matige':'swak';
                 const dir=r>=0?'positiewe':'negatiewe';
-                let html='<span style="color:rgba(221,225,240,0.50);">n='+n+'  x̄='+f(xbar)+'  ȳ='+f(ybar)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">n='+n+'  x̄='+f(xbar)+'  ȳ='+f(ybar)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">ŷ = '+f(a)+' + '+f(b)+'x</span><br>';
                 html+='<span style="color:#fcd34d;">r = '+f(r)+'  ('+strength+' '+dir+' korrelasie)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">r² = '+f(r*r)+' → '+f(r*r*100)+'% van variasie in y verklaar deur x</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">r² = '+f(r*r)+' → '+f(r*r*100)+'% van variasie in y verklaar deur x</span>';
                 if(!isNaN(xp)){
                   const interp=xp>=xmin&&xp<=xmax;
                   html+='<br><span style="color:#6ee7b7;">ŷ('+xp+') = '+f(pred)+'  ['+(interp?'interpolasie':'ekstrapolasie — minder betroubaar')+']</span>';
@@ -159,8 +159,8 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Korrelasiekoëffisiënt-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer gepaarde x- en y-waardes in om r en r² te bereken, met interpretasie.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x-waardes (kommageskei)</div><input id="g12c9t2x" type="text" value="1,2,3,4,5" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
-              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y-waardes (kommageskei)</div><input id="g12c9t2y" type="text" value="2,4,5,4,5" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
+              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x-waardes (kommageskei)</div><input id="g12c9t2x" type="text" value="1,2,3,4,5" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
+              <div style="flex:1;min-width:200px;"><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y-waardes (kommageskei)</div><input id="g12c9t2y" type="text" value="2,4,5,4,5" style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;"></div>
             </div>
             <button id="g12c9t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;margin-bottom:10px;">Bereken r</button>
             <div id="g12c9t2Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -184,9 +184,9 @@ MathMagician.registerChapter(9, {
                 const strength=Math.abs(r)>=0.8?'sterk':Math.abs(r)>=0.5?'matige':'swak';
                 const dir=r>0?'positiewe':r<0?'negatiewe':'geen';
                 let html='<span style="color:#6ee7b7;">r = '+f(r)+'</span>';
-                html+='<span style="color:rgba(221,225,240,0.50);"> → '+strength+' '+dir+' lineêre korrelasie</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);"> → '+strength+' '+dir+' lineêre korrelasie</span><br>';
                 html+='<span style="color:#fcd34d;">r² = '+f(r2)+' → '+f(r2*100,2)+'% van variasie in y word deur x verklaar</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">⚠ Korrelasie ≠ kousaliteit. \\'n Hoë |r| beteken nie dat x veroorsaak y nie.</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">⚠ Korrelasie ≠ kousaliteit. \\'n Hoë |r| beteken nie dat x veroorsaak y nie.</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g12c9t2Btn').addEventListener('click',calc);
@@ -258,9 +258,9 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Skeefheidsidentifiseerder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die gemiddelde, mediaan en modus van 'n datastel in — identifiseer die tipe skeefheid.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gemiddelde</div><input id="g12c9t3mean" type="number" value="58" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Mediaan</div><input id="g12c9t3med" type="number" value="65" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Modus</div><input id="g12c9t3mode" type="number" value="70" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gemiddelde</div><input id="g12c9t3mean" type="number" value="58" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Mediaan</div><input id="g12c9t3med" type="number" value="65" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Modus</div><input id="g12c9t3mode" type="number" value="70" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c9t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Identifiseer vorm</button>
             </div>
             <div id="g12c9t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -276,7 +276,7 @@ MathMagician.registerChapter(9, {
                 else if(mean>med&&med>mode){shape='Positief skeef (regs-skeef) — stert na regs, gemiddelde &gt; mediaan &gt; modus';color='#fcd34d';}
                 else if(mean<med&&med<mode){shape='Negatief skeef (links-skeef) — stert na links, gemiddelde &lt; mediaan &lt; modus';color='#fcd34d';}
                 else {shape='Gemengde patroon — nie \\'n netjiese handboek-skeefheid nie, maar vergelyk gemiddelde met mediaan om die rigting te bepaal';color='rgba(221,225,240,0.70);'}
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Gemiddelde='+mean+'  Mediaan='+med+'  Modus='+mode+'</span><br><span style="color:'+color+';">'+shape+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Gemiddelde='+mean+'  Mediaan='+med+'  Modus='+mode+'</span><br><span style="color:'+color+';">'+shape+'</span>';
               }
               ['g12c9t3mean','g12c9t3med','g12c9t3mode'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});
               document.getElementById('g12c9t3Btn').addEventListener('click',calc);

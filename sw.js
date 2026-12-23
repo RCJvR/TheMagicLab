@@ -2,7 +2,7 @@
 // THE MAGIC LAB — sw.js  (updated for Phase 1)
 // ============================================================
 
-const CACHE_NAME = 'magic-lab-v69'; // no longer load-bearing for freshness (fetch handler is network-first) — bump only to prune old/removed cached files
+const CACHE_NAME = 'magic-lab-v70'; // no longer load-bearing for freshness (fetch handler is network-first) — bump only to prune old/removed cached files
 // v69: Study Spellbook, the Pro learner notebook (docs/notebook-spec.md):
 // notebook.html, assets/notebook*.{js,css} and the notebook TipTap bundle
 // added to the precache list so the notebook opens offline.

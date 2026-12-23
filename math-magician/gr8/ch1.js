@@ -40,7 +40,7 @@ S — Subtraction }</div>
       
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Arithmetic Drill</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Pick an operation and a difficulty, then answer as many as you can!</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Pick an operation and a difficulty, then answer as many as you can!</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;">
               <select id="drillOp" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                 <option value="add">+ Addition</option>
@@ -58,8 +58,8 @@ S — Subtraction }</div>
             <div id="drillQ" style="font-family:JetBrains Mono,monospace;font-size:20px;color:#fcd34d;margin-bottom:12px;"></div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <input id="drillAns" type="number" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <button id="drillCheck" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Check</button>
-              <span id="drillScore" style="font-family:JetBrains Mono,monospace;font-size:11px;color:rgba(221,225,240,0.45);"></span>
+              <button id="drillCheck" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#d97706,#f59e0b);color:#101a04;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Check</button>
+              <span id="drillScore" style="font-family:JetBrains Mono,monospace;font-size:11px;color:rgba(221,225,240,0.62);"></span>
             </div>
             <div id="drillFb" style="margin-top:8px;font-family:JetBrains Mono,monospace;font-size:13px;"></div>
           </div>
@@ -349,7 +349,7 @@ S — Subtraction }</div>
               <input id="ratA" type="number" value="15" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;">:</span>
               <input id="ratB" type="number" value="25" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <span style="color:rgba(221,225,240,0.40);font-size:11px;">Total amount:</span>
+              <span style="color:rgba(221,225,240,0.62);font-size:11px;">Total amount:</span>
               <input id="ratTotal" type="number" value="200" min="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <button id="ratCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Simplify & Share</button>
             </div>
@@ -366,9 +366,9 @@ S — Subtraction }</div>
               const sa=a/g, sb=b/g;
               const shareA=t*a/(a+b), shareB=t*b/(a+b);
               document.getElementById('ratOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Original ratio:</span><span style="color:#a5b4fc;">'+a+' : '+b+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Simplified:</span><span style="color:#fcd34d;font-size:14px;font-weight:700;">'+sa+' : '+sb+'</span></div>',
-                t?'<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Share of '+t+':</span><span style="color:#6ee7b7;">'+shareA.toFixed(2)+' and '+shareB.toFixed(2)+'</span></div>':'',
+                '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Original ratio:</span><span style="color:#a5b4fc;">'+a+' : '+b+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Simplified:</span><span style="color:#fcd34d;font-size:14px;font-weight:700;">'+sa+' : '+sb+'</span></div>',
+                t?'<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Share of '+t+':</span><span style="color:#6ee7b7;">'+shareA.toFixed(2)+' and '+shareB.toFixed(2)+'</span></div>':'',
                 '<div style="font-size:10px;opacity:0.4;margin-top:4px;">HCF used: '+g+'</div>',
               ].join('');
             }
@@ -416,12 +416,12 @@ S — Subtraction }</div>
           <div class="example-box"><div class="example-box-title">✏️ Comparing rates — which is the better buy?</div><div class="example-step"><span class="step-num">1</span><span>A 2 kg bag of rice costs R34 and a 5 kg bag costs R80.</span></div><div class="example-step"><span class="step-num">2</span><span>Unit price of the 2 kg bag: <span class="math">R34 ÷ 2 = R17 per kg</span></span></div><div class="example-step"><span class="step-num">3</span><span>Unit price of the 5 kg bag: <span class="math">R80 ÷ 5 = R16 per kg</span></span></div><div class="example-step"><span class="step-num">4</span><span>R16 &lt; R17, so the <strong>5 kg bag</strong> is the better buy. Compare unit rates, never the totals.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Rate Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Select units, enter any two values, leave one blank — the third is calculated automatically.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Select units, enter any two values, leave one blank — the third is calculated automatically.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
 
               <!-- Distance -->
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Distance</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Distance</label>
                 <div style="display:flex;gap:4px;align-items:center;">
                   <input id="rateD" type="number" placeholder="—" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
                   <select id="rateDUnit" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 6px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
@@ -436,7 +436,7 @@ S — Subtraction }</div>
 
               <!-- Time -->
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Time</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Time</label>
                 <div style="display:flex;gap:4px;align-items:center;">
                   <input id="rateT" type="number" placeholder="—" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
                   <select id="rateTUnit" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 6px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
@@ -449,7 +449,7 @@ S — Subtraction }</div>
 
               <!-- Speed -->
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Speed (rate)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Speed (rate)</label>
                 <div style="display:flex;gap:4px;align-items:center;">
                   <input id="rateR" type="number" placeholder="—" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
                   <span id="rateRUnit" style="font-size:11px;color:#a5b4fc;font-family:JetBrains Mono,monospace;white-space:nowrap;min-width:36px;">km/h</span>
@@ -629,7 +629,7 @@ S — Subtraction }</div>
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Financial Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Mode</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Mode</label>
                 <select id="finMode" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="profit">Profit / Loss</option>
                   <option value="discount">Discount</option>
@@ -638,11 +638,11 @@ S — Subtraction }</div>
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;" id="finL1">Cost price (R)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;" id="finL1">Cost price (R)</label>
                 <input id="finV1" type="number" value="80" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;" id="finL2">Selling price (R)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;" id="finL2">Selling price (R)</label>
                 <input id="finV2" type="number" value="120" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <button id="finCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Calculate</button>
@@ -677,27 +677,27 @@ S — Subtraction }</div>
               if(m==='profit'){
                 const diff=v2-v1, pct=(diff/v1*100);
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">'+(diff>=0?'Profit':'Loss')+':</span><span style="color:'+(diff>=0?'#6ee7b7':'#fca5a5')+';">R '+Math.abs(diff).toFixed(2)+'</span></div>',
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">% '+(diff>=0?'profit':'loss')+':</span><span style="color:#fcd34d;">'+Math.abs(pct).toFixed(2)+'%</span></div>',
-                  '<div style="font-size:10px;opacity:0.4;">Formula: (SP−CP)/CP × 100</div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">'+(diff>=0?'Profit':'Loss')+':</span><span style="color:'+(diff>=0?'#6ee7b7':'#fca5a5')+';">R '+Math.abs(diff).toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">% '+(diff>=0?'profit':'loss')+':</span><span style="color:#fcd34d;">'+Math.abs(pct).toFixed(2)+'%</span></div>',
+                  '<div style="font-size:10px;opacity:.85;">Formula: (SP−CP)/CP × 100</div>',
                 ];
               } else if(m==='discount'){
                 const disc=v1*v2/100, final=v1-disc;
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Discount amount:</span><span style="color:#fca5a5;">R '+disc.toFixed(2)+'</span></div>',
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Price after discount:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+final.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Discount amount:</span><span style="color:#fca5a5;">R '+disc.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Price after discount:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+final.toFixed(2)+'</span></div>',
                 ];
               } else if(m==='vat'){
                 const vat=v1*0.15, incl=v1+vat;
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">VAT (15%):</span><span style="color:#fca5a5;">R '+vat.toFixed(2)+'</span></div>',
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Price incl. VAT:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+incl.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">VAT (15%):</span><span style="color:#fca5a5;">R '+vat.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Price incl. VAT:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+incl.toFixed(2)+'</span></div>',
                 ];
               } else {
                 const res=v1*v2/100;
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">'+v2+'% of R'+v1+':</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+res.toFixed(2)+'</span></div>',
-                  '<div style="font-size:10px;opacity:0.4;">'+v2+'/100 × '+v1+' = '+res.toFixed(2)+'</div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">'+v2+'% of R'+v1+':</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+res.toFixed(2)+'</span></div>',
+                  '<div style="font-size:10px;opacity:.85;">'+v2+'/100 × '+v1+' = '+res.toFixed(2)+'</div>',
                 ];
               }
               el.innerHTML=lines.join('');

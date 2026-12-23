@@ -193,7 +193,7 @@
     }
     // orientation note and legend
     const note = document.createElement('div');
-    note.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:12px;color:rgba(210,218,245,.7)';
+    note.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:12px;color:inherit;opacity:.82';
     note.innerHTML = '<span>' + L('Front view: the body’s right side is on your left.', 'Vooraansig: die liggaam se regterkant is aan jou linkerkant.') + '</span>' +
       (opts.legend || ['resp', 'circ', 'dig', 'exc', 'nerv']).map(s => '<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:10px;height:10px;border-radius:3px;background:' +
         SYS[s].c + ';display:inline-block"></i>' + L(SYS[s].en, SYS[s].af) + '</span>').join('');

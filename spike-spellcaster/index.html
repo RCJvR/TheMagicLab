@@ -1700,7 +1700,8 @@ const ssAutosave = WorkAutosave.init({
     return hasPy || hasBlocks;
   },
   restore: (data) => {
-    if (data.mission && data.mission !== currentMission) loadMission(data.mission);
+    // Always load the mission: at page load nothing has been drawn yet, even for the default one.
+    loadMission(data.mission || currentMission);
     if (typeof data.python === 'string') document.getElementById('codeInput').value = data.python;
     if (data.blocksXml) {
       initBlockly();

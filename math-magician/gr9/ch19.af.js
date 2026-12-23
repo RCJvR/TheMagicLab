@@ -34,9 +34,9 @@ MathMagician.registerChapter(19, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Dobbelsteensimulator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Simuleer die gooi van 'n regverdige dobbelsteen baie keer en vergelyk die relatiewe frekwensie van elke uitkoms met die teoretiese 1/6.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Simuleer die gooi van 'n regverdige dobbelsteen baie keer en vergelyk die relatiewe frekwensie van elke uitkoms met die teoretiese 1/6.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
-              <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Aantal gooie</label>
+              <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Aantal gooie</label>
               <input id="drTrials" type="number" value="60" min="1" max="10000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               <button id="drRoll" style="padding:7px 16px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Gooi die dobbelsteen!</button>
             </div>
@@ -52,9 +52,9 @@ MathMagician.registerChapter(19, {
               counts.forEach((c,i) => {
                 const rf = c/trials;
                 const diff = Math.abs(rf - 1/6);
-                html += '<div><span style="color:rgba(221,225,240,0.45);display:inline-block;width:60px;">Kant '+(i+1)+':</span><span style="color:#fbbf24;">'+c+'</span> <span style="color:rgba(221,225,240,0.40);">→ rel.frek='+rf.toFixed(3)+'</span> <span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+';">(teorie 0.167)</span></div>';
+                html += '<div><span style="color:rgba(221,225,240,0.62);display:inline-block;width:60px;">Kant '+(i+1)+':</span><span style="color:#fbbf24;">'+c+'</span> <span style="color:rgba(221,225,240,0.62);">→ rel.frek='+rf.toFixed(3)+'</span> <span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+';">(teorie 0.167)</span></div>';
               });
-              html += '<div style="margin-top:6px;font-size:11px;opacity:0.45;">Totale gooie: '+trials+'. Gooi weer — relatiewe frekwensies sal elke keer wissel, veral met minder pogings.</div>';
+              html += '<div style="margin-top:6px;font-size:11px;opacity:.85;">Totale gooie: '+trials+'. Gooi weer — relatiewe frekwensies sal elke keer wissel, veral met minder pogings.</div>';
               document.getElementById('drOut').innerHTML = html;
             }
             document.getElementById('drRoll').addEventListener('click', roll);
@@ -106,13 +106,13 @@ MathMagician.registerChapter(19, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Waarskynlikheidsbouer vir twee-rigting-tabelle</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Wysig die vier seltellings om jou eie twee-rigting-tabel te bou en die waarskynlikhede regstreeks bereken te sien.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Wysig die vier seltellings om jou eie twee-rigting-tabel te bou en die waarskynlikhede regstreeks bereken te sien.</p>
             <div style="display:grid;grid-template-columns:80px 70px 70px;gap:6px;margin-bottom:12px;align-items:center;">
-              <div></div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-align:center;">Kolom A</div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-align:center;">Kolom B</div>
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);">Ry 1</div>
+              <div></div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-align:center;">Kolom A</div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-align:center;">Kolom B</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);">Ry 1</div>
               <input id="twA1" type="number" value="12" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-family:JetBrains Mono,monospace;text-align:center;">
               <input id="twB1" type="number" value="8" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <div style="font-size:11px;color:rgba(221,225,240,0.45);">Ry 2</div>
+              <div style="font-size:11px;color:rgba(221,225,240,0.62);">Ry 2</div>
               <input id="twA2" type="number" value="10" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-family:JetBrains Mono,monospace;text-align:center;">
               <input id="twB2" type="number" value="20" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-family:JetBrains Mono,monospace;text-align:center;">
             </div>
@@ -131,11 +131,11 @@ MathMagician.registerChapter(19, {
               const out=document.getElementById('twOut');
               if(grand===0){ out.innerHTML='<span style="color:#fca5a5;">Voer ten minste een nie-nul telling in.</span>'; return; }
               out.innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Grondtotaal:</span> <span style="color:#fbbf24;">'+grand+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">P(Ry 1 en Kol A):</span> <span style="color:#6ee7b7;">'+a1+'/'+grand+' = '+(a1/grand).toFixed(3)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">P(Ry 2 en Kol B):</span> <span style="color:#6ee7b7;">'+b2+'/'+grand+' = '+(b2/grand).toFixed(3)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">P(Ry 1):</span> <span style="color:#a5b4fc;">'+rowTotal1+'/'+grand+' = '+(rowTotal1/grand).toFixed(3)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">P(Kol A):</span> <span style="color:#a5b4fc;">'+colTotalA+'/'+grand+' = '+(colTotalA/grand).toFixed(3)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Grondtotaal:</span> <span style="color:#fbbf24;">'+grand+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">P(Ry 1 en Kol A):</span> <span style="color:#6ee7b7;">'+a1+'/'+grand+' = '+(a1/grand).toFixed(3)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">P(Ry 2 en Kol B):</span> <span style="color:#6ee7b7;">'+b2+'/'+grand+' = '+(b2/grand).toFixed(3)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">P(Ry 1):</span> <span style="color:#a5b4fc;">'+rowTotal1+'/'+grand+' = '+(rowTotal1/grand).toFixed(3)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">P(Kol A):</span> <span style="color:#a5b4fc;">'+colTotalA+'/'+grand+' = '+(colTotalA/grand).toFixed(3)+'</span></div>',
               ].join('');
             }
             ['twA1','twB1','twA2','twB2'].forEach(id=>document.getElementById(id).addEventListener('input',calc));

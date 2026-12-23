@@ -32,12 +32,12 @@ MathMagician.registerChapter(8, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit — GGD- & Groeperingsverkenner</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer tot vier koëffisiënte in. Vind hulle GGD en sien hoe 'n gemeenskaplike faktor uitgehaal word.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer tot vier koëffisiënte in. Vind hulle GGD en sien hoe 'n gemeenskaplike faktor uitgehaal word.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Term 1</label><input id="hcf1" type="number" value="12" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Term 2</label><input id="hcf2" type="number" value="8" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Term 3 (opt)</label><input id="hcf3" type="number" placeholder="…" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Term 4 (opt)</label><input id="hcf4" type="number" placeholder="…" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Term 1</label><input id="hcf1" type="number" value="12" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Term 2</label><input id="hcf2" type="number" value="8" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Term 3 (opt)</label><input id="hcf3" type="number" placeholder="…" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Term 4 (opt)</label><input id="hcf4" type="number" placeholder="…" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="hcfBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Vind GGD</button>
             </div>
             <div id="hcfOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -53,11 +53,11 @@ MathMagician.registerChapter(8, {
               var factored=vals.map(function(v){return v+' = '+h+(v/h!==1?' × '+(v/h):'');});
               var divided=vals.map(function(v){return (v/h);});
               document.getElementById('hcfOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Terme: </span><span style="color:#a5b4fc;">'+vals.join(', ')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">GGD: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+h+'</span></div>',
-                '<div style="font-size:11px;color:rgba(221,225,240,0.40);">'+factored.join(' &nbsp;|&nbsp; ')+'</div>',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Gefaktoriseerde vorm: </span><span style="color:#fbbf24;font-weight:700;">'+h+'('+divided.join(' + ')+')</span></div>',
-                '<div style="font-size:10px;color:rgba(221,225,240,0.35);margin-top:4px;">Priemfaktore van GGD ('+h+'): '+primeFactors(h).join(' × ')+'</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Terme: </span><span style="color:#a5b4fc;">'+vals.join(', ')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">GGD: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+h+'</span></div>',
+                '<div style="font-size:11px;color:rgba(221,225,240,0.62);">'+factored.join(' &nbsp;|&nbsp; ')+'</div>',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Gefaktoriseerde vorm: </span><span style="color:#fbbf24;font-weight:700;">'+h+'('+divided.join(' + ')+')</span></div>',
+                '<div style="font-size:10px;color:rgba(221,225,240,0.62);margin-top:4px;">Priemfaktore van GGD ('+h+'): '+primeFactors(h).join(' × ')+'</div>',
               ].join('');
             }
             document.getElementById('hcfBtn').addEventListener('click',calc);
@@ -107,11 +107,11 @@ MathMagician.registerChapter(8, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir trinome, kyk altyd: p + q = b (koëffisiënt van die middelterm) EN p × q = c (konstante). Albei voorwaardes moet geld.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit — Kwadratiese Faktoriseerder</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer a, b, c in vir ax&#178; + bx + c. Sien die diskriminant, wortels, en gefaktoriseerde vorm.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer a, b, c in vir ax&#178; + bx + c. Sien die diskriminant, wortels, en gefaktoriseerde vorm.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">a</label><input id="faca4" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">b</label><input id="facb4" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">c</label><input id="facc4" type="number" value="-3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">a</label><input id="faca4" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">b</label><input id="facb4" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">c</label><input id="facc4" type="number" value="-3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="facBtn4" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Faktoriseer</button>
             </div>
             <div id="facOut4" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -125,12 +125,12 @@ MathMagician.registerChapter(8, {
               const d=b*b-4*a*c;
               const bStr=b===0?'':b>0?' + '+b+'x':' − '+Math.abs(b)+'x';
               const cStr=c===0?'':c>0?' + '+c:' − '+Math.abs(c);
-              let lines=['<div><span style="color:rgba(221,225,240,0.45);">Uitdrukking: </span><span style="color:#fbbf24;">'+(a===1?'':a)+'x\xb2'+bStr+cStr+'</span></div>','<div><span style="color:rgba(221,225,240,0.45);">Δ = '+b+'\xb2−4('+a+')('+c+') = </span><span style="color:#a5b4fc;">'+d+'</span></div>'];
+              let lines=['<div><span style="color:rgba(221,225,240,0.62);">Uitdrukking: </span><span style="color:#fbbf24;">'+(a===1?'':a)+'x\xb2'+bStr+cStr+'</span></div>','<div><span style="color:rgba(221,225,240,0.62);">Δ = '+b+'\xb2−4('+a+')('+c+') = </span><span style="color:#a5b4fc;">'+d+'</span></div>'];
               if(d<0){lines.push('<div style="color:#fca5a5;">Δ &lt; 0 → geen reële wortels nie</div>');}
               else{const sq=Math.sqrt(d),isRat=Number.isInteger(sq);const x1=(-b+sq)/(2*a),x2=(-b-sq)/(2*a);
-                if(isRat){lines.push('<div><span style="color:rgba(221,225,240,0.45);">Wortels: </span><span style="color:#6ee7b7;">x = '+x1+(x1!==x2?' of x = '+x2:'  (gelyk)')+'</span></div>');
+                if(isRat){lines.push('<div><span style="color:rgba(221,225,240,0.62);">Wortels: </span><span style="color:#6ee7b7;">x = '+x1+(x1!==x2?' of x = '+x2:'  (gelyk)')+'</span></div>');
                   const f=x=>(x>=0?'− '+x:'+ '+Math.abs(x));
-                  lines.push('<div><span style="color:rgba(221,225,240,0.45);">Gefaktoriseer: </span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">'+(x1===x2?(a!==1?a:'')+'(x '+f(x1)+')\xb2':'(x '+f(x1)+')('+(a!==1?a:'')+'x '+f(x2)+')')+'</span></div>');}
+                  lines.push('<div><span style="color:rgba(221,225,240,0.62);">Gefaktoriseer: </span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">'+(x1===x2?(a!==1?a:'')+'(x '+f(x1)+')\xb2':'(x '+f(x1)+')('+(a!==1?a:'')+'x '+f(x2)+')')+'</span></div>');}
                 else{lines.push('<div style="color:#fbbf24;">Irrasionale wortels — gebruik x = ('+(-b)+' \xb1 √'+d+') / '+(2*a)+'</div>');}}
               document.getElementById('facOut4').innerHTML=lines.join('');
             }

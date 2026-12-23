@@ -48,9 +48,9 @@ MathMagician.registerChapter(4, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Lyn- &amp; Hellingshoek-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Vind die hellingshoek vanaf 'n gradiënt, of 'n gradiënt vanaf 'n hoek. Kry dan die lynvergelyking deur 'n punt.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradiënt m</div><input id="g11c4m" type="number" value="2" step="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Punt x₁</div><input id="g11c4x1" type="number" value="0" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Punt y₁</div><input id="g11c4y1" type="number" value="3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradiënt m</div><input id="g11c4m" type="number" value="2" step="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Punt x₁</div><input id="g11c4x1" type="number" value="0" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Punt y₁</div><input id="g11c4y1" type="number" value="3" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
             </div>
             <div id="g11c4Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -67,12 +67,12 @@ MathMagician.registerChapter(4, {
                 const theta=rawTheta<0?rawTheta+180:rawTheta;
                 const c=y1-m*x1;
                 const mPar=m;const mPerp=-1/m;
-                let html='<span style="color:rgba(221,225,240,0.50);">tan θ = m = '+f(m)+' → θ = tan⁻¹('+f(m)+')'+(rawTheta<0?' + 180°':'')+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">tan θ = m = '+f(m)+' → θ = tan⁻¹('+f(m)+')'+(rawTheta<0?' + 180°':'')+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Hellingshoek θ = '+f(theta)+'°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Lyn deur ('+x1+'; '+y1+'): y − '+y1+' = '+f(m)+'(x − '+x1+')</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Lyn deur ('+x1+'; '+y1+'): y − '+y1+' = '+f(m)+'(x − '+x1+')</span><br>';
                 html+='<span style="color:#fcd34d;">y = '+f(m)+'x + '+f(c)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Parallelle gradiënt: </span><span style="color:#6ee7b7;">m∥ = '+f(mPar)+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Loodregte gradiënt: </span><span style="color:#6ee7b7;">m⊥ = '+f(mPerp)+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Parallelle gradiënt: </span><span style="color:#6ee7b7;">m∥ = '+f(mPar)+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Loodregte gradiënt: </span><span style="color:#6ee7b7;">m⊥ = '+f(mPerp)+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c4Btn').addEventListener('click',calc);
@@ -188,9 +188,9 @@ MathMagician.registerChapter(4, {
               <button id="g11c4t2med" style="background:rgba(99,102,241,0.15);color:#a5b4fc;padding:5px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:1px solid rgba(99,102,241,0.30);font-size:13px;">Mediaan</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P₁ (x₁;y₁)</div><input id="g11c4t2x1" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"> <input id="g11c4t2y1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;margin-left:4px;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P₂ (x₂;y₂)</div><input id="g11c4t2x2" type="number" value="6" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"> <input id="g11c4t2y2" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;margin-left:4px;"></div>
-              <div id="g11c4t2vPanel" style="display:none;"><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoekpunt V (x;y)</div><input id="g11c4t2vx" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"> <input id="g11c4t2vy" type="number" value="6" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;margin-left:4px;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P₁ (x₁;y₁)</div><input id="g11c4t2x1" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"> <input id="g11c4t2y1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;margin-left:4px;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P₂ (x₂;y₂)</div><input id="g11c4t2x2" type="number" value="6" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"> <input id="g11c4t2y2" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;margin-left:4px;"></div>
+              <div id="g11c4t2vPanel" style="display:none;"><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoekpunt V (x;y)</div><input id="g11c4t2vx" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"> <input id="g11c4t2vy" type="number" value="6" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;margin-left:4px;"></div>
               <button id="g11c4t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
             </div>
             <div id="g11c4t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -218,20 +218,20 @@ MathMagician.registerChapter(4, {
                 let html='';
                 if(mode==='perp'){
                   const mPerp=mSeg===0?Infinity:-1/mSeg;
-                  html='<span style="color:rgba(221,225,240,0.50);">Middelpunt M = ('+f(mx)+'; '+f(my)+')</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Gradiënt van lynstuk = '+f(mSeg)+'</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Middelpunt M = ('+f(mx)+'; '+f(my)+')</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Gradiënt van lynstuk = '+f(mSeg)+'</span><br>';
                   if(mPerp===Infinity){html+='<span style="color:#6ee7b7;">Middelloodlyn: x = '+f(mx)+' (vertikale lyn)</span>';}
                   else{const c=my-mPerp*mx;html+='<span style="color:#6ee7b7;">Middelloodlyn: y = '+f(mPerp)+'x + '+f(c)+'</span>';}
                 } else if(mode==='alt'){
                   const vx=parseFloat(document.getElementById('g11c4t2vx').value),vy=parseFloat(document.getElementById('g11c4t2vy').value);
                   if(isNaN(vx)||isNaN(vy)){out.innerHTML='<span style="color:#fca5a5;">Voer hoekpuntkoördinate in.</span>';return;}
                   const mAlt=mSeg===0?Infinity:-1/mSeg;
-                  html='<span style="color:rgba(221,225,240,0.50);">Gradiënt van sy P₁P₂ = '+f(mSeg)+'</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Gradiënt van sy P₁P₂ = '+f(mSeg)+'</span><br>';
                   if(mAlt===Infinity){html+='<span style="color:#6ee7b7;">Hoogtelyn vanaf V: x = '+f(vx)+' (vertikaal)</span>';}
                   else{const c=vy-mAlt*vx;html+='<span style="color:#6ee7b7;">Hoogtelyn vanaf V('+vx+';'+vy+'): y = '+f(mAlt)+'x + '+f(c)+'</span>';}
                 } else {
-                  html='<span style="color:rgba(221,225,240,0.50);">Middelpunt M van P₁P₂ = ('+f(mx)+'; '+f(my)+')</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Die mediaan gaan van ’n hoekpunt na M. Voer ’n hoekpunt hieronder in om die lyn te kry:</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Middelpunt M van P₁P₂ = ('+f(mx)+'; '+f(my)+')</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Die mediaan gaan van ’n hoekpunt na M. Voer ’n hoekpunt hieronder in om die lyn te kry:</span><br>';
                   const vx=parseFloat(document.getElementById('g11c4t2vx').value)||0,vy=parseFloat(document.getElementById('g11c4t2vy').value)||0;
                   const mMed=mx===vx?Infinity:(my-vy)/(mx-vx);
                   if(mMed===Infinity){html+='<span style="color:#6ee7b7;">Mediaan: x = '+f(vx)+'</span>';}
@@ -340,8 +340,8 @@ MathMagician.registerChapter(4, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Hoek-Tussen-Twee-Lyne-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer twee gradiënte in — kry elke hellingshoek en die skerp hoek tussen die lyne.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradiënt m₁</div><input id="g11c4t3m1" type="number" value="-3.5" step="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradiënt m₂</div><input id="g11c4t3m2" type="number" value="0.286" step="0.001" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradiënt m₁</div><input id="g11c4t3m1" type="number" value="-3.5" step="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradiënt m₂</div><input id="g11c4t3m2" type="number" value="0.286" step="0.001" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c4t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
             </div>
             <div id="g11c4t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -358,11 +358,11 @@ MathMagician.registerChapter(4, {
                 const diff=Math.abs(t1-t2);
                 const interior=diff>90?180-diff:diff;
                 const acuteFormula=Math.atan(Math.abs((m1-m2)/(1+m1*m2)))*180/Math.PI;
-                let html='<span style="color:rgba(221,225,240,0.50);">θ₁ = tan⁻¹('+f(m1)+')'+(m1<0?' + 180°':'')+' = '+f(t1)+'°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">θ₂ = tan⁻¹('+f(m2)+')'+(m2<0?' + 180°':'')+' = '+f(t2)+'°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Verskil |θ₁ − θ₂| = '+f(diff)+'°</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">θ₁ = tan⁻¹('+f(m1)+')'+(m1<0?' + 180°':'')+' = '+f(t1)+'°</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">θ₂ = tan⁻¹('+f(m2)+')'+(m2<0?' + 180°':'')+' = '+f(t2)+'°</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Verskil |θ₁ − θ₂| = '+f(diff)+'°</span><br>';
                 html+='<span style="color:#6ee7b7;">Hoek tussen die lyne ≈ '+f(interior)+'°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Kontroleer via tan α = |m₁−m₂|/|1+m₁m₂| → α ≈ '+f(acuteFormula)+'° (skerp hoek tussen lyne)</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Kontroleer via tan α = |m₁−m₂|/|1+m₁m₂| → α ≈ '+f(acuteFormula)+'° (skerp hoek tussen lyne)</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c4t3Btn').addEventListener('click',calc);

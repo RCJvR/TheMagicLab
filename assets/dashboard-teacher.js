@@ -6691,7 +6691,7 @@ function presentInviteCode() {
       none;
     cursor:pointer;
   }
-  .brand{font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:0.02em;color:rgba(210,218,245,0.55);}
+  .brand{font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:0.02em;color:rgba(210,218,245,0.62);}
   .cname{font-size:clamp(22px,4vw,40px);font-weight:800;letter-spacing:-0.02em;}
   .label{font-family:"JetBrains Mono",monospace;font-size:clamp(12px,1.6vw,16px);font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#f5a623;}
   .code{
@@ -6700,7 +6700,7 @@ function presentInviteCode() {
     color:#fff;background:rgba(245,166,35,0.10);border:3px solid rgba(245,166,35,0.35);
     border-radius:28px;padding:0.25em 0.5em;
   }
-  .hint{font-size:clamp(13px,1.6vw,18px);color:rgba(210,218,245,0.55);max-width:32em;}
+  .hint{font-size:clamp(13px,1.6vw,18px);color:rgba(210,218,245,0.62);max-width:32em;}
   .fs-btn{
     font-family:inherit;font-size:14px;font-weight:700;color:#e4e8f8;
     background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);

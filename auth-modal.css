@@ -54,7 +54,7 @@
   font-size: 11px; font-weight: 800; color: var(--fam-computing, #5b9cff); flex-shrink: 0;
 }
 .ml-user-chevron {
-  color: rgba(226,232,240,0.35); flex-shrink: 0; transition: transform 160ms;
+  color: rgba(226,232,240,0.62); flex-shrink: 0; transition: transform 160ms;
 }
 .ml-user-chip[aria-expanded="true"] .ml-user-chevron { transform: rotate(180deg); }
 
@@ -182,7 +182,7 @@
   font-family: "Cabinet Grotesk", "Segoe UI", system-ui, sans-serif; font-size: 14px;
   outline: none; transition: border-color 150ms;
 }
-.ml-input::placeholder { color: rgba(226,232,240,0.28); }
+.ml-input::placeholder { color: rgba(226,232,240,0.62); }
 .ml-input:focus { border-color: rgba(91,156,255,0.55); }
 /* Native <select> popup ignores the dark theme by default (white
    background, near-white text) unless the <option>s are styled directly. */

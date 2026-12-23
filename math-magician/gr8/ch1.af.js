@@ -40,7 +40,7 @@ S — Aftrekking }</div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Rekenkundige Oefening</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Kies 'n bewerking en 'n moeilikheidsgraad, en beantwoord dan soveel as wat jy kan!</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Kies 'n bewerking en 'n moeilikheidsgraad, en beantwoord dan soveel as wat jy kan!</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;">
               <select id="drillOp" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                 <option value="add">+ Optelling</option>
@@ -58,8 +58,8 @@ S — Aftrekking }</div>
             <div id="drillQ" style="font-family:JetBrains Mono,monospace;font-size:20px;color:#fcd34d;margin-bottom:12px;"></div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <input id="drillAns" type="number" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <button id="drillCheck" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Kontroleer</button>
-              <span id="drillScore" style="font-family:JetBrains Mono,monospace;font-size:11px;color:rgba(221,225,240,0.45);"></span>
+              <button id="drillCheck" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#d97706,#f59e0b);color:#101a04;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Kontroleer</button>
+              <span id="drillScore" style="font-family:JetBrains Mono,monospace;font-size:11px;color:rgba(221,225,240,0.62);"></span>
             </div>
             <div id="drillFb" style="margin-top:8px;font-family:JetBrains Mono,monospace;font-size:13px;"></div>
           </div>
@@ -349,7 +349,7 @@ S — Aftrekking }</div>
               <input id="ratA" type="number" value="15" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;">:</span>
               <input id="ratB" type="number" value="25" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <span style="color:rgba(221,225,240,0.40);font-size:11px;">Totale bedrag:</span>
+              <span style="color:rgba(221,225,240,0.62);font-size:11px;">Totale bedrag:</span>
               <input id="ratTotal" type="number" value="200" min="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <button id="ratCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Vereenvoudig & Verdeel</button>
             </div>
@@ -366,9 +366,9 @@ S — Aftrekking }</div>
               const sa=a/g, sb=b/g;
               const shareA=t*a/(a+b), shareB=t*b/(a+b);
               document.getElementById('ratOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Oorspronklike verhouding:</span><span style="color:#a5b4fc;">'+a+' : '+b+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Vereenvoudig:</span><span style="color:#fcd34d;font-size:14px;font-weight:700;">'+sa+' : '+sb+'</span></div>',
-                t?'<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Deel van '+t+':</span><span style="color:#6ee7b7;">'+shareA.toFixed(2)+' en '+shareB.toFixed(2)+'</span></div>':'',
+                '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Oorspronklike verhouding:</span><span style="color:#a5b4fc;">'+a+' : '+b+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Vereenvoudig:</span><span style="color:#fcd34d;font-size:14px;font-weight:700;">'+sa+' : '+sb+'</span></div>',
+                t?'<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Deel van '+t+':</span><span style="color:#6ee7b7;">'+shareA.toFixed(2)+' en '+shareB.toFixed(2)+'</span></div>':'',
                 '<div style="font-size:10px;opacity:0.4;margin-top:4px;">GGD gebruik: '+g+'</div>',
               ].join('');
             }
@@ -416,12 +416,12 @@ S — Aftrekking }</div>
           <div class="example-box"><div class="example-box-title">✏️ Tempo’s vergelyk — wat is die beter koop?</div><div class="example-step"><span class="step-num">1</span><span>’n Sak rys van 2 kg kos R34 en ’n sak van 5 kg kos R80.</span></div><div class="example-step"><span class="step-num">2</span><span>Eenheidsprys van die 2 kg-sak: <span class="math">R34 ÷ 2 = R17 per kg</span></span></div><div class="example-step"><span class="step-num">3</span><span>Eenheidsprys van die 5 kg-sak: <span class="math">R80 ÷ 5 = R16 per kg</span></span></div><div class="example-step"><span class="step-num">4</span><span>R16 &lt; R17, dus is die <strong>5 kg-sak</strong> die beter koop. Vergelyk eenheidstempo’s, nooit die totale nie.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Tempo-berekenaar</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Kies eenhede, voer enige twee waardes in, laat een oop — die derde word outomaties bereken.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Kies eenhede, voer enige twee waardes in, laat een oop — die derde word outomaties bereken.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
 
               <!-- Distance -->
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Afstand</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Afstand</label>
                 <div style="display:flex;gap:4px;align-items:center;">
                   <input id="rateD" type="number" placeholder="—" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
                   <select id="rateDUnit" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 6px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
@@ -436,7 +436,7 @@ S — Aftrekking }</div>
 
               <!-- Time -->
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Tyd</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Tyd</label>
                 <div style="display:flex;gap:4px;align-items:center;">
                   <input id="rateT" type="number" placeholder="—" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
                   <select id="rateTUnit" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 6px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
@@ -449,7 +449,7 @@ S — Aftrekking }</div>
 
               <!-- Speed -->
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Spoed (tempo)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Spoed (tempo)</label>
                 <div style="display:flex;gap:4px;align-items:center;">
                   <input id="rateR" type="number" placeholder="—" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
                   <span id="rateRUnit" style="font-size:11px;color:#a5b4fc;font-family:JetBrains Mono,monospace;white-space:nowrap;min-width:36px;">km/h</span>
@@ -629,7 +629,7 @@ S — Aftrekking }</div>
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Finansiële Berekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Modus</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Modus</label>
                 <select id="finMode" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="profit">Wins / Verlies</option>
                   <option value="discount">Korting</option>
@@ -638,11 +638,11 @@ S — Aftrekking }</div>
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;" id="finL1">Kosprys (R)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;" id="finL1">Kosprys (R)</label>
                 <input id="finV1" type="number" value="80" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;" id="finL2">Verkoopprys (R)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;" id="finL2">Verkoopprys (R)</label>
                 <input id="finV2" type="number" value="120" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <button id="finCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Bereken</button>
@@ -677,27 +677,27 @@ S — Aftrekking }</div>
               if(m==='profit'){
                 const diff=v2-v1, pct=(diff/v1*100);
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">'+(diff>=0?'Wins':'Verlies')+':</span><span style="color:'+(diff>=0?'#6ee7b7':'#fca5a5')+';">R '+Math.abs(diff).toFixed(2)+'</span></div>',
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">% '+(diff>=0?'wins':'verlies')+':</span><span style="color:#fcd34d;">'+Math.abs(pct).toFixed(2)+'%</span></div>',
-                  '<div style="font-size:10px;opacity:0.4;">Formule: (VP−KP)/KP × 100</div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">'+(diff>=0?'Wins':'Verlies')+':</span><span style="color:'+(diff>=0?'#6ee7b7':'#fca5a5')+';">R '+Math.abs(diff).toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">% '+(diff>=0?'wins':'verlies')+':</span><span style="color:#fcd34d;">'+Math.abs(pct).toFixed(2)+'%</span></div>',
+                  '<div style="font-size:10px;opacity:.85;">Formule: (VP−KP)/KP × 100</div>',
                 ];
               } else if(m==='discount'){
                 const disc=v1*v2/100, final=v1-disc;
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Kortingsbedrag:</span><span style="color:#fca5a5;">R '+disc.toFixed(2)+'</span></div>',
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Prys na korting:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+final.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Kortingsbedrag:</span><span style="color:#fca5a5;">R '+disc.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Prys na korting:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+final.toFixed(2)+'</span></div>',
                 ];
               } else if(m==='vat'){
                 const vat=v1*0.15, incl=v1+vat;
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">BTW (15%):</span><span style="color:#fca5a5;">R '+vat.toFixed(2)+'</span></div>',
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">Prys ink. BTW:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+incl.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">BTW (15%):</span><span style="color:#fca5a5;">R '+vat.toFixed(2)+'</span></div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">Prys ink. BTW:</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+incl.toFixed(2)+'</span></div>',
                 ];
               } else {
                 const res=v1*v2/100;
                 lines=[
-                  '<div><span style="color:rgba(221,225,240,0.45);width:180px;display:inline-block;">'+v2+'% van R'+v1+':</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+res.toFixed(2)+'</span></div>',
-                  '<div style="font-size:10px;opacity:0.4;">'+v2+'/100 × '+v1+' = '+res.toFixed(2)+'</div>',
+                  '<div><span style="color:rgba(221,225,240,0.62);width:180px;display:inline-block;">'+v2+'% van R'+v1+':</span><span style="color:#6ee7b7;font-size:14px;font-weight:700;">R '+res.toFixed(2)+'</span></div>',
+                  '<div style="font-size:10px;opacity:.85;">'+v2+'/100 × '+v1+' = '+res.toFixed(2)+'</div>',
                 ];
               }
               el.innerHTML=lines.join('');

@@ -88,7 +88,7 @@ exports.s203 = function (L, root) {
   const name = n => L.names[n] || L.many(n);
   function draw(hover) {
     let h = '';
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) h += '<circle cx="' + (X0 + c * G) + '" cy="' + (Y0 + r * G) + '" r="3.5" fill="rgba(226,232,240,.35)"/>';
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) h += '<circle cx="' + (X0 + c * G) + '" cy="' + (Y0 + r * G) + '" r="3.5" fill="rgba(226,232,240,0.62)"/>';
     if (pts.length) {
       const P = pts.map(([c, r]) => [X0 + c * G, Y0 + r * G]);
       if (closed) h += '<path d="M' + P.map(p => p.join(' ')).join(' L') + ' Z" fill="rgba(158,212,60,.18)" stroke="#9ed43c" stroke-width="4" stroke-linejoin="round"/>';

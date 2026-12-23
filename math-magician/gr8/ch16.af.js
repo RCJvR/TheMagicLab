@@ -37,7 +37,7 @@ MathMagician.registerChapter(16, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Frekwensietabel-bouer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer komma-geskeide getalle in en sien die frekwensietabel onmiddellik.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer komma-geskeide getalle in en sien die frekwensietabel onmiddellik.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
               <input id="ftInput" type="text" value="7,5,8,7,6,9,5,7,8,6,7,10,5,6,8" style="flex:1;min-width:200px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 12px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               <button id="ftBuild" style="padding:7px 16px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Bou</button>
@@ -60,9 +60,9 @@ MathMagician.registerChapter(16, {
               html += '</tr>';
               sorted.forEach(v => {
                 const f = freq[v];
-                html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 14px;color:#fcd34d;">'+v+'</td><td style="padding:5px 14px;color:#6ee7b7;">'+f+'</td><td style="padding:5px 14px;color:rgba(221,225,240,0.55);">'+(f/nums.length).toFixed(2)+'</td></tr>';
+                html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:5px 14px;color:#fcd34d;">'+v+'</td><td style="padding:5px 14px;color:#6ee7b7;">'+f+'</td><td style="padding:5px 14px;color:rgba(221,225,240,0.62);">'+(f/nums.length).toFixed(2)+'</td></tr>';
               });
-              html += '<tr><td style="padding:5px 14px;color:rgba(221,225,240,0.40);font-size:11px;" colspan="1">Totaal</td><td style="padding:5px 14px;color:#fbbf24;font-weight:700;">'+nums.length+'</td><td style="padding:5px 14px;color:#fbbf24;">1.00</td></tr>';
+              html += '<tr><td style="padding:5px 14px;color:rgba(221,225,240,0.62);font-size:11px;" colspan="1">Totaal</td><td style="padding:5px 14px;color:#fbbf24;font-weight:700;">'+nums.length+'</td><td style="padding:5px 14px;color:#fbbf24;">1.00</td></tr>';
               html += '</table>';
               document.getElementById('ftOut').innerHTML = html;
             }
@@ -135,11 +135,11 @@ MathMagician.registerChapter(16, {
               const modes = Object.keys(freq).filter(k=>freq[k]===maxF).map(Number).sort((a,b)=>a-b);
               const range = sorted[n-1]-sorted[0];
               document.getElementById('mmmOut').innerHTML = [
-                '<div><span style="color:rgba(221,225,240,0.45);display:inline-block;width:90px;">Gesorteer:</span><span style="color:rgba(165,180,252,0.75);">'+sorted.join(', ')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);display:inline-block;width:90px;">Gemiddelde:</span><span style="color:#fcd34d;">'+(mean%1===0?mean:mean.toFixed(2))+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);display:inline-block;width:90px;">Mediaan:</span><span style="color:#6ee7b7;">'+median+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);display:inline-block;width:90px;">Modus:</span><span style="color:#fbbf24;">'+(maxF===1?'Geen modus':modes.join(', '))+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);display:inline-block;width:90px;">Variasiewydte:</span><span style="color:rgba(221,225,240,0.65);">'+range+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);display:inline-block;width:90px;">Gesorteer:</span><span style="color:rgba(165,180,252,0.75);">'+sorted.join(', ')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);display:inline-block;width:90px;">Gemiddelde:</span><span style="color:#fcd34d;">'+(mean%1===0?mean:mean.toFixed(2))+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);display:inline-block;width:90px;">Mediaan:</span><span style="color:#6ee7b7;">'+median+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);display:inline-block;width:90px;">Modus:</span><span style="color:#fbbf24;">'+(maxF===1?'Geen modus':modes.join(', '))+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);display:inline-block;width:90px;">Variasiewydte:</span><span style="color:rgba(221,225,240,0.65);">'+range+'</span></div>',
               ].join('');
             }
             document.getElementById('mmmCalc').addEventListener('click', calc);
@@ -190,7 +190,7 @@ MathMagician.registerChapter(16, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Sirkelgrafiek-hoekberekenaar</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer kategorienaamme en frekwensies in om die sektorhoeke te sien.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer kategorienaamme en frekwensies in om die sektorhoeke te sien.</p>
             <div id="pieRows" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
             <button id="pieCalc" style="padding:7px 16px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:12px;">Bereken hoeke</button>
             <div id="pieOut" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:2;"></div>
@@ -219,9 +219,9 @@ MathMagician.registerChapter(16, {
               let html='',sum=0;
               cats.forEach((c,i)=>{
                 const ang=(c.f||0)/total*360; sum+=ang;
-                html+='<div><span style="color:'+cols[i%cols.length]+';display:inline-block;width:75px;">'+c.n+'</span> <span style="color:rgba(221,225,240,0.50);">f='+c.f+'</span>  →  <span style="color:#fcd34d;">'+ang.toFixed(1)+'°</span></div>';
+                html+='<div><span style="color:'+cols[i%cols.length]+';display:inline-block;width:75px;">'+c.n+'</span> <span style="color:rgba(221,225,240,0.62);">f='+c.f+'</span>  →  <span style="color:#fcd34d;">'+ang.toFixed(1)+'°</span></div>';
               });
-              html+='<div style="margin-top:6px;opacity:0.45;">Totaal: '+total+' | Som: '+sum.toFixed(1)+'°</div>';
+              html+='<div style="margin-top:6px;opacity:.85;">Totaal: '+total+' | Som: '+sum.toFixed(1)+'°</div>';
               document.getElementById('pieOut').innerHTML=html;
             }
             document.getElementById('pieCalc').addEventListener('click',calcAngles);
@@ -272,9 +272,9 @@ MathMagician.registerChapter(16, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Uitskieter-effekverkenner</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Verander die uitskieterwaarde en kyk hoe gemiddelde vs. mediaan reageer.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Verander die uitskieterwaarde en kyk hoe gemiddelde vs. mediaan reageer.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
-              <span style="font-size:12px;color:rgba(221,225,240,0.55);">Basisdata: 10, 11, 12, 12, 13 + uitskieter:</span>
+              <span style="font-size:12px;color:rgba(221,225,240,0.62);">Basisdata: 10, 11, 12, 12, 13 + uitskieter:</span>
               <input id="outlierVal" type="number" value="80" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
             </div>
             <div id="outlierOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2.1;"></div>
@@ -291,9 +291,9 @@ MathMagician.registerChapter(16, {
               const median=n%2===1?data[Math.floor(n/2)]:(data[n/2-1]+data[n/2])/2;
               const baseMean=base.reduce((a,b)=>a+b,0)/base.length;
               document.getElementById('outlierOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Sonder uitskieter:</span>gemiddelde=<span style="color:#fcd34d;">'+baseMean.toFixed(2)+'</span>, mediaan=<span style="color:#6ee7b7;">12</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Met uitskieter '+out+':</span>gemiddelde=<span style="color:#fca5a5;">'+mean.toFixed(2)+'</span>, mediaan=<span style="color:#6ee7b7;">'+median+'</span></div>',
-                '<div style="margin-top:4px;font-size:11px;opacity:0.45;">Gemiddelde het verskuif met '+(mean-baseMean).toFixed(2)+' — mediaan het verskuif met '+(median-12).toFixed(1)+'</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Sonder uitskieter:</span>gemiddelde=<span style="color:#fcd34d;">'+baseMean.toFixed(2)+'</span>, mediaan=<span style="color:#6ee7b7;">12</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Met uitskieter '+out+':</span>gemiddelde=<span style="color:#fca5a5;">'+mean.toFixed(2)+'</span>, mediaan=<span style="color:#6ee7b7;">'+median+'</span></div>',
+                '<div style="margin-top:4px;font-size:11px;opacity:.85;">Gemiddelde het verskuif met '+(mean-baseMean).toFixed(2)+' — mediaan het verskuif met '+(median-12).toFixed(1)+'</div>',
               ].join('');
             }
             document.getElementById('outlierVal').addEventListener('input',update);

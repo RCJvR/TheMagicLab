@@ -104,10 +104,10 @@
     s += `<polygon points="${poly(SA)}" fill="#d9c79c" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>`;
     s += `<polygon points="${poly(LS)}" fill="#c4b38a" stroke="#78350f" stroke-width="1.2" stroke-dasharray="3 2"/><polygon points="${poly(SZ)}" fill="#c4b38a" stroke="#78350f" stroke-width="1.2" stroke-dasharray="3 2"/>`;
     const [lx, ly] = P([28.3, -29.65]); s += `<text x="${lx}" y="${ly}" font-size="8" font-weight="700" fill="#57534e" text-anchor="middle">${T.lesotho}</text>`;
-    const [cx, cy] = P([22.3, -30.0]); s += `<text x="${cx}" y="${cy}" font-size="14" font-weight="900" fill="#78350f" text-anchor="middle" opacity=".55">${T.saName}</text>`;
+    const [cx, cy] = P([22.3, -30.0]); s += `<text x="${cx}" y="${cy}" font-size="14" font-weight="900" fill="#78350f" text-anchor="middle" opacity=".9">${T.saName}</text>`;
     M.forEach(([k, lon, lat, col], n) => {
       const [x, y] = P([lon, lat]);
-      s += `<g data-m="${k}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="${cur === k ? 11 : 9}" fill="${col}" stroke="${cur === k ? '#fff' : '#0f172a'}" stroke-width="${cur === k ? 3 : 2}"/><text x="${x}" y="${+y + 4}" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">${seen.has(k) ? '✓' : n + 1}</text></g>`;
+      s += `<g data-m="${k}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="${cur === k ? 11 : 9}" fill="${col}" stroke="${cur === k ? '#fff' : '#0f172a'}" stroke-width="${cur === k ? 3 : 2}"/><text x="${x}" y="${+y + 4}" font-size="11" font-weight="900" fill="#0b1020" text-anchor="middle">${seen.has(k) ? '✓' : n + 1}</text></g>`;
     });
     s += `<text x="348" y="280" font-size="11" font-weight="700" fill="#bae6fd" text-anchor="end">${T.ocean}</text>`;
     svg.innerHTML = s;

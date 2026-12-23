@@ -1,4 +1,4 @@
-    .chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;font-weight:800;color:rgba(226,232,240,.6)}
+    .chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;font-weight:800;color:rgba(226,232,240,0.62)}
     .chain span{border:1px solid var(--border);border-radius:10px;padding:8px 12px}
     .chain.on span{border-color:var(--c);background:var(--c-bg);color:#fff}
     .syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:0 0 18px}

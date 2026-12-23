@@ -85,7 +85,7 @@ exports.s204 = function (L, root) {
   const INV = { '+': '−', '−': '+', '×': '÷', '÷': '×' };
   const calc = (a, [o, n]) => o === '+' ? a + n : o === '−' ? a - n : o === '×' ? a * n : a / n;
   let x = 0, steps = [], left = 0, now = 0;
-  const arrow = '<span aria-hidden="true" style="opacity:.6">→</span>';
+  const arrow = '<span aria-hidden="true" style="opacity:.85">→</span>';
   const box = (h, on) => '<span style="border:2px solid ' + (on ? '#9ed43c' : 'rgba(226,232,240,.45)') + ';border-radius:8px;padding:5px 9px;font-size:20px;font-weight:800;white-space:nowrap">' + h + '</span>';
   function draw() {
     chain.innerHTML = box(left ? '□' : fmt(x), !left) + steps.map((s, i) => arrow + box(s[0] + ' ' + s[1], i >= left) + (i === steps.length - 1 ? arrow + '<span class="g4-big" style="font-size:24px">' + fmt(steps.reduce(calc, x)) + '</span>' : '')).join('');

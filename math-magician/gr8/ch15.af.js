@@ -122,7 +122,7 @@ MathMagician.registerChapter(15, {
               <input id="vlB" type="number" value="8" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;font-size:12px;">h =</span>
               <input id="vlH" type="number" value="5" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <span style="color:rgba(221,225,240,0.30);font-size:11px;">(cm)</span>
+              <span style="color:rgba(221,225,240,0.62);font-size:11px;">(cm)</span>
               <button id="vlBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Bereken</button>
             </div>
             <div id="vlOut" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:2.2;color:rgba(221,225,240,0.80);"></div>
@@ -135,8 +135,8 @@ MathMagician.registerChapter(15, {
               const h=parseFloat(document.getElementById('vlH').value)||0;
               const el=document.getElementById('vlOut');
               const v=l*b*h;
-              el.innerHTML='<div><span style="opacity:0.5;">V = '+l+' × '+b+' × '+h+' = </span><span style="color:#fbbf24;">'+v+' cm³</span></div>'+
-                '<div><span style="opacity:0.5;">Inhoud = </span><span style="color:#6ee7b7;">'+v+' ml = '+(v/1000)+' liter</span></div>';
+              el.innerHTML='<div><span style="opacity:.85;">V = '+l+' × '+b+' × '+h+' = </span><span style="color:#fbbf24;">'+v+' cm³</span></div>'+
+                '<div><span style="opacity:.85;">Inhoud = </span><span style="color:#6ee7b7;">'+v+' ml = '+(v/1000)+' liter</span></div>';
             }
             document.getElementById('vlBtn').addEventListener('click',calc);
 

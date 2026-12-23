@@ -26,7 +26,7 @@ exports.s1501 = function (L, root) {
   let P = 20, l = 1, w = 1, list = [];
   function draw() {
     const s = Math.min(26, 360 / Math.max(l, 1), 220 / Math.max(w, 1)); let g = '';
-    for (let x = 0; x <= 13; x++) for (let y = 0; y <= 8; y++) g += '<circle cx="' + (20 + x * 26) + '" cy="' + (20 + y * 26) + '" r="1.6" fill="rgba(226,232,240,.35)"/>';
+    for (let x = 0; x <= 13; x++) for (let y = 0; y <= 8; y++) g += '<circle cx="' + (20 + x * 26) + '" cy="' + (20 + y * 26) + '" r="1.6" fill="rgba(226,232,240,0.62)"/>';
     g += '<rect x="20" y="20" width="' + l * 26 + '" height="' + w * 26 + '" fill="rgba(158,212,60,.25)" stroke="#fbbf24" stroke-width="4"/>';
     g += '<text x="' + (20 + l * 13) + '" y="14" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">' + l + ' m</text><text x="' + (26 + l * 26) + '" y="' + (25 + w * 13) + '" font-size="16" font-weight="800" fill="#fff">' + w + ' m</text>';
     svg.innerHTML = g; void s;

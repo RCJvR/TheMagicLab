@@ -35,14 +35,14 @@ MathMagician.registerChapter(2, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Heelgetallelyn en Bewerkingsoefening</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer twee heelgetalle en 'n bewerking in. Sien die resultaat op die getallelyn en kontroleer die tekenreël.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer twee heelgetalle en 'n bewerking in. Sien die resultaat op die getallelyn en kontroleer die tekenreël.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Eerste heelgetal</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Eerste heelgetal</label>
                 <input id="intA" type="number" value="-6" style="width:72px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Bewerking</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Bewerking</label>
                 <select id="intOp" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
                   <option value="+">+</option>
                   <option value="-">-</option>
@@ -51,7 +51,7 @@ MathMagician.registerChapter(2, {
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Tweede heelgetal</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Tweede heelgetal</label>
                 <input id="intB" type="number" value="-4" style="width:72px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <button id="intCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Bereken</button>
@@ -72,7 +72,7 @@ MathMagician.registerChapter(2, {
               for(var v=Math.ceil(lo/_st)*_st;v<=Math.floor(hi);v+=_st){
                 var x=sx(v);
                 ticks+='<line x1="'+x+'" y1="27" x2="'+x+'" y2="34" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>';
-                if(_st>1||v%2===0||range<=8) ticks+='<text x="'+x+'" y="47" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.35)" font-family="JetBrains Mono,monospace">'+v+'</text>';
+                if(_st>1||v%2===0||range<=8) ticks+='<text x="'+x+'" y="47" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono,monospace">'+v+'</text>';
               }
               var ax=sx(a),rx=sx(result);
               var arr='<line x1="'+pad+'" y1="30" x2="'+(W-pad)+'" y2="30" stroke="rgba(255,255,255,0.20)" stroke-width="1.5"/>';
@@ -98,9 +98,9 @@ MathMagician.registerChapter(2, {
                 rule=sa+' ÷ '+sb+' = '+sr+(result>=0?' (dieselfde tekens → positief)':' (verskillende tekens → negatief)');}
               draw(a,result);
               document.getElementById('intOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Uitdrukking: </span><span style="color:#fbbf24;">'+expr+'</span></div>',
-                rule?'<div style="font-size:10px;color:rgba(221,225,240,0.40);margin-top:2px;">'+rule+'</div>':'',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Resultaat: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+result+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Uitdrukking: </span><span style="color:#fbbf24;">'+expr+'</span></div>',
+                rule?'<div style="font-size:10px;color:rgba(221,225,240,0.62);margin-top:2px;">'+rule+'</div>':'',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Resultaat: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+result+'</span></div>',
               ].filter(Boolean).join('');
             }
             document.getElementById('intCalc').addEventListener('click',calc);
@@ -152,10 +152,10 @@ MathMagician.registerChapter(2, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Verkenner van Kwadrate, Kubusse en Wortels</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer enige heelgetal in (positief of negatief). Verken die kwadraat, kubus, vierkantswortel en derdemagswortel daarvan — met werklik/nie-werklik-klassifikasie.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer enige heelgetal in (positief of negatief). Verken die kwadraat, kubus, vierkantswortel en derdemagswortel daarvan — met werklik/nie-werklik-klassifikasie.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Heelgetal n</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Heelgetal n</label>
                 <input id="rootN" type="number" value="-8" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:20px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <button id="rootBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;margin-top:18px;">Verken</button>
@@ -176,11 +176,11 @@ MathMagician.registerChapter(2, {
               var rows=[
                 {label:'n\xb2 (kwadraat)',val:'<span style="color:#6ee7b7;font-weight:700;">'+sq+'</span>',note:'= ('+n+') \xd7 ('+n+')'},
                 {label:'n\xb3 (kubus)',val:'<span style="color:#6ee7b7;font-weight:700;">'+cu+'</span>',note:'= ('+n+') \xd7 ('+n+') \xd7 ('+n+')'},
-                {label:'√n (vierkantswortel)',val:sqrtReal?'<span style="color:#'+(sqrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(sqrtPerfect?Math.round(sqrtVal):'≈ '+f(sqrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.40);margin-left:6px;">'+(sqrtPerfect?'(volkome vierkant)':'(irrasionaal)')+'</span>':'<span style="color:#fca5a5;">Nie reëel nie</span><span style="font-size:10px;color:rgba(221,225,240,0.40);margin-left:6px;">(n &lt; 0)</span>',note:''},
-                {label:'∛n (derdemagswortel)',val:'<span style="color:#'+(cbrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(cbrtPerfect?Math.round(cbrtVal):'≈ '+f(cbrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.40);margin-left:6px;">'+(cbrtPerfect?'(volkome kubus)':'(irrasionaal)')+'</span>',note:''},
+                {label:'√n (vierkantswortel)',val:sqrtReal?'<span style="color:#'+(sqrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(sqrtPerfect?Math.round(sqrtVal):'≈ '+f(sqrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">'+(sqrtPerfect?'(volkome vierkant)':'(irrasionaal)')+'</span>':'<span style="color:#fca5a5;">Nie reëel nie</span><span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">(n &lt; 0)</span>',note:''},
+                {label:'∛n (derdemagswortel)',val:'<span style="color:#'+(cbrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(cbrtPerfect?Math.round(cbrtVal):'≈ '+f(cbrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">'+(cbrtPerfect?'(volkome kubus)':'(irrasionaal)')+'</span>',note:''},
               ];
               document.getElementById('rootOut').innerHTML=rows.map(function(r){
-                return '<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:rgba(221,225,240,0.45);min-width:160px;display:inline-block;">'+r.label+':</span>'+r.val+(r.note?'<span style="font-size:10px;color:rgba(221,225,240,0.30);margin-left:6px;">'+r.note+'</span>':'')+'</div>';
+                return '<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:rgba(221,225,240,0.62);min-width:160px;display:inline-block;">'+r.label+':</span>'+r.val+(r.note?'<span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">'+r.note+'</span>':'')+'</div>';
               }).join('');
             }
             document.getElementById('rootBtn').addEventListener('click',explore);

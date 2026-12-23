@@ -80,7 +80,7 @@
     });
     const labels = el('g', {}, svg);
     const note = document.createElement('div');
-    note.style.cssText = 'margin-top:8px;font-size:12px;color:rgba(210,218,245,.7)';
+    note.style.cssText = 'margin-top:8px;font-size:12px;color:inherit;opacity:.82';
     note.textContent = eye ? L('Horizontal section; light enters from the left and is focused on the fovea.', 'Horisontale snit; lig kom van links in en word op die fovea gefokus.')
       : L('Vertical section; outer ear on the left, inner ear (in the skull bone) on the right.', 'Vertikale snit; buitenste oor links, binneoor (in die skedelbeen) regs.');
     host.appendChild(note);

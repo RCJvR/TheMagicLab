@@ -69,7 +69,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--bg:#08090b;--surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.075);--text:#e3e8ef;--muted:rgba(226,232,240,0.40);--acc:#fbbf24;--fd:"Cabinet Grotesk",sans-serif;--fm:"JetBrains Mono",monospace}
+    :root{--bg:#08090b;--surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.075);--text:#e3e8ef;--muted:rgba(226,232,240,0.62);--acc:#fbbf24;--fd:"Cabinet Grotesk",sans-serif;--fm:"JetBrains Mono",monospace}
     html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--fd);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
     body{display:flex;flex-direction:column;background-image: none}
     body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
@@ -97,7 +97,7 @@
     .callout{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.22);border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15.5px;color:rgba(210,218,245,.80);line-height:1.7}
     .callout strong{color:#fde68a}
     .spectrum-bar{display:flex;border-radius:10px;overflow:hidden;height:32px;margin:16px 0}
-    .spectrum-bar div{flex:1;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;font-family:var(--fm);color:rgba(0,0,0,0.7)}
+    .spectrum-bar div{flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:var(--fm)}
     .light-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
     .light-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:14px}
     .light-card h3{font-size:13px;font-weight:800;color:#fde68a;margin-bottom:6px}
@@ -204,20 +204,20 @@
 
     <h2>Die spektrum van sigbare lig</h2>
     <p>Wit lig is nie 'n enkele kleur nie — dit is 'n mengsel van al die kleure van die spektrum. Wanneer wit lig deur 'n driehoekige prisma beweeg, word dit versprei (opgesplit) in sy komponentkleure, van laagste frekwensie (langste golflengte) tot hoogste:</p>
-    <div class="spectrum-bar">
-      <div style="background:#6d28d9">V</div>
-      <div style="background:#4f46e5">I</div>
-      <div style="background:#2563eb">B</div>
-      <div style="background:#16a34a">G</div>
-      <div style="background:#ca8a04">G</div>
-      <div style="background:#ea580c">O</div>
-      <div style="background:#dc2626">R</div>
+    <div class="spectrum-bar" data-ml-no-theme>
+      <div style="background:#6d28d9;color:#fff">V</div>
+      <div style="background:#4f46e5;color:#fff">I</div>
+      <div style="background:#2563eb;color:#fff">B</div>
+      <div style="background:#16a34a;color:#101418">G</div>
+      <div style="background:#ca8a04;color:#101418">G</div>
+      <div style="background:#ea580c;color:#101418">O</div>
+      <div style="background:#dc2626;color:#101418">R</div>
     </div>
     <p style="font-size:12px;color:var(--muted);margin-top:-8px">Violet · Indigo · Blou · Groen · Geel · Oranje · Rooi (die Engelse geheue-esel is VIBGYOR)</p>
     <p>'n Reënboog vorm wanneer sonlig deur waterdruppels in die atmosfeer gebreek en versprei word — dieselfde beginsel as 'n prisma.</p>
 
     <div style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:16px;margin:16px 0">
-      <svg viewBox="0 0 400 200" style="width:100%;height:auto;display:block" role="img" aria-label="Diagram van wit lig wat 'n gelyksydige driehoekige glasprisma binnegaan en in twee stadiums in die spektrum versprei">
+      <svg viewBox="0 0 400 200" style="width:100%;height:auto;display:block;background:#0d1016;border-radius:12px" role="img" aria-label="Diagram van wit lig wat 'n gelyksydige driehoekige glasprisma binnegaan en in twee stadiums in die spektrum versprei">
         <!-- equilateral prism, sitting upright with its base horizontal. The incident beam
              is tilted ~9° above horizontal -- with the base level, that's the shallowest
              approach that still refracts well clear of total internal reflection at the
@@ -247,7 +247,7 @@
         <text x="25" y="102" font-size="10" fill="rgba(255,255,255,0.7)" font-family="Cabinet Grotesk, sans-serif">Wit lig</text>
         <text x="304" y="144" font-size="10" font-weight="700" fill="#ef4444" font-family="Cabinet Grotesk, sans-serif">R</text>
         <text x="288" y="180" font-size="10" font-weight="700" fill="#8b5cf6" font-family="Cabinet Grotesk, sans-serif">V</text>
-        <text x="200" y="195" font-size="10" fill="rgba(148,163,184,0.6)" font-family="Cabinet Grotesk, sans-serif" text-anchor="middle">Twee brekings: 'n effense skeiding by die ingang, 'n groter skeiding by die uitgang</text>
+        <text x="200" y="195" font-size="10" fill="rgba(203,213,225,0.85)" font-family="Cabinet Grotesk, sans-serif" text-anchor="middle">Twee brekings: 'n effense skeiding by die ingang, 'n groter skeiding by die uitgang</text>
       </svg>
       <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px">Die kleure begin skei sodra hulle die glas binnegaan en bly versprei terwyl hulle daardeur beweeg. Wanneer hulle die tweede oppervlak bereik, breek hulle weer — dié keer weg van die normaal — en versprei baie skerper. Violet breek die meeste by albei oppervlakke, rooi die minste, sodat wit lig uitwaaier in die spektrum.</p>
     </div>

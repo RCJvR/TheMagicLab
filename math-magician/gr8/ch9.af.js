@@ -78,7 +78,7 @@ MathMagician.registerChapter(9, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Hoek-klassifiseerder</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer 'n hoek in om dit te klassifiseer, en vind sy komplement en supplement.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer 'n hoek in om dit te klassifiseer, en vind sy komplement en supplement.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
               <input id="angVal" type="number" value="65" min="0" max="360" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:22px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="font-size:16px;color:#a5b4fc;font-family:JetBrains Mono,monospace;">°</span>
@@ -115,9 +115,9 @@ MathMagician.registerChapter(9, {
               else type='Omwenteling (volle draai)';
               const comp=90-deg,supp=180-deg;
               document.getElementById('angOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Tipe:</span><span style="color:#fbbf24;">'+type+'</span></div>',
-                deg<=90?'<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Komplement:</span><span style="color:#6ee7b7;">'+comp+'°</span> <span style="color:rgba(221,225,240,0.30);font-size:10px;">(90°−'+deg+'°)</span></div>':'',
-                deg<=180?'<div><span style="color:rgba(221,225,240,0.45);width:140px;display:inline-block;">Supplement:</span><span style="color:#6ee7b7;">'+supp+'°</span> <span style="color:rgba(221,225,240,0.30);font-size:10px;">(180°−'+deg+'°)</span></div>':'',
+                '<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Tipe:</span><span style="color:#fbbf24;">'+type+'</span></div>',
+                deg<=90?'<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Komplement:</span><span style="color:#6ee7b7;">'+comp+'°</span> <span style="color:rgba(221,225,240,0.62);font-size:10px;">(90°−'+deg+'°)</span></div>':'',
+                deg<=180?'<div><span style="color:rgba(221,225,240,0.62);width:140px;display:inline-block;">Supplement:</span><span style="color:#6ee7b7;">'+supp+'°</span> <span style="color:rgba(221,225,240,0.62);font-size:10px;">(180°−'+deg+'°)</span></div>':'',
               ].filter(Boolean).join('');
             }
             document.getElementById('angVal').addEventListener('input',update);
@@ -187,7 +187,7 @@ MathMagician.registerChapter(9, {
               <text x="96.1" y="66.3" text-anchor="middle" font-size="8.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">a</text>
               <path d="M70,80 L52.0,80.0 A18,18 0 0,1 77.6,63.7 Z" fill="rgba(245,158,11,0.25)" stroke="#fbbf24" stroke-width="1"/>
               <text x="53.3" y="56.9" text-anchor="middle" font-size="8.5" fill="#fbbf24" font-family="JetBrains Mono,monospace">b</text>
-              <text x="70" y="112" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.45)" font-family="DM Sans,sans-serif">a + b = 180°</text>
+              <text x="70" y="112" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">a + b = 180°</text>
               <line x1="230" y1="70" x2="276.0" y2="31.4" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>
               <line x1="230" y1="70" x2="184.0" y2="108.6" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>
               <line x1="230" y1="70" x2="191.4" y2="24.0" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>
@@ -196,7 +196,7 @@ MathMagician.registerChapter(9, {
               <text x="232.7" y="42.1" text-anchor="middle" font-size="8.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">a</text>
               <path d="M230,70 L241.6,83.8 A18,18 0 0,1 216.2,81.6 Z" fill="rgba(99,102,241,0.30)" stroke="#6366f1" stroke-width="1"/>
               <text x="227.3" y="103.9" text-anchor="middle" font-size="8.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">a</text>
-              <text x="230" y="118" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.45)" font-family="DM Sans,sans-serif">gelyk (regoorst.)</text>
+              <text x="230" y="118" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">gelyk (regoorst.)</text>
               <line x1="293" y1="68" x2="403" y2="68" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>
               <line x1="348" y1="18" x2="348" y2="113" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>
               <path d="M348,68 L364.0,68.0 A16,16 0 0,0 348.0,52.0 Z" fill="rgba(99,102,241,0.28)" stroke="#6366f1" stroke-width="1"/>
@@ -205,7 +205,7 @@ MathMagician.registerChapter(9, {
               <path d="M348,68 L348.0,84.0 A16,16 0 0,0 364.0,68.0 Z" fill="rgba(236,72,153,0.22)" stroke="#f9a8d4" stroke-width="1"/>
               <text x="370" y="63" font-size="8.5" fill="#6366f1" font-family="JetBrains Mono,monospace">90°</text>
               <text x="370" y="84" font-size="8.5" fill="#f9a8d4" font-family="JetBrains Mono,monospace">90°</text>
-              <text x="348" y="118" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.45)" font-family="DM Sans,sans-serif">som = 360°</text>
+              <text x="348" y="118" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">som = 360°</text>
             </svg>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skryf in elke meetkunde-antwoord die numeriese berekening ÉN die rede in hakies, bv. "x = 180° − 65° = 115° (hoeke op 'n reguit lyn)".</span></div>
@@ -214,7 +214,7 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Reguitlyn- en Snyhoek-oplosser</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Scenario</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Scenario</label>
                 <select id="angRelType" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="straight">Hoeke op 'n reguit lyn</option>
                   <option value="point">Hoeke rondom 'n punt</option>
@@ -222,7 +222,7 @@ MathMagician.registerChapter(9, {
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Bekende hoek(e) — komma-geskei</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Bekende hoek(e) — komma-geskei</label>
                 <input id="angRelVals" type="text" value="72, 43" style="min-width:160px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               </div>
               <button id="angRelSolve" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Los op</button>
@@ -239,23 +239,23 @@ MathMagician.registerChapter(9, {
               let html='';
               if(type==='straight'){
                 const x=180-sum;
-                html='<div style="color:rgba(221,225,240,0.45);font-size:11px;">Reël: hoeke op ’n reguit lyn tel op tot 180°</div>'+
+                html='<div style="color:rgba(221,225,240,0.62);font-size:11px;">Reël: hoeke op ’n reguit lyn tel op tot 180°</div>'+
                   '<div>Som van bekende hoeke: <span style="color:#fbbf24;">'+sum+'°</span></div>'+
                   (x>=0?'<div>Onbekende hoek x = 180° − '+sum+'° = <span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+x+'°</span></div>':
                   '<span style="color:#fca5a5;">Hoeke oorskry reeds 180°</span>');
               } else if(type==='point'){
                 const x=360-sum;
-                html='<div style="color:rgba(221,225,240,0.45);font-size:11px;">Reël: hoeke rondom ’n punt tel op tot 360°</div>'+
+                html='<div style="color:rgba(221,225,240,0.62);font-size:11px;">Reël: hoeke rondom ’n punt tel op tot 360°</div>'+
                   '<div>Som van bekende hoeke: <span style="color:#fbbf24;">'+sum+'°</span></div>'+
                   (x>=0?'<div>Onbekende hoek x = 360° − '+sum+'° = <span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+x+'°</span></div>':
                   '<span style="color:#fca5a5;">Hoeke oorskry reeds 360°</span>');
               } else {
                 const v=vals[0]||0;
                 const opp=v, adj=180-v;
-                html='<div style="color:rgba(221,225,240,0.45);font-size:11px;">Reël: regoorstaande hoeke is gelyk</div>'+
+                html='<div style="color:rgba(221,225,240,0.62);font-size:11px;">Reël: regoorstaande hoeke is gelyk</div>'+
                   '<div>Gegewe hoek: <span style="color:#fbbf24;">'+v+'°</span></div>'+
                   '<div>Regoorstaande hoek = <span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+opp+'°</span></div>'+
-                  '<div>Aangrensende hoeke = <span style="color:#6ee7b7;">'+adj+'°</span> elk <span style="color:rgba(221,225,240,0.30);font-size:10px;">(reguit lyn)</span></div>';
+                  '<div>Aangrensende hoeke = <span style="color:#6ee7b7;">'+adj+'°</span> elk <span style="color:rgba(221,225,240,0.62);font-size:10px;">(reguit lyn)</span></div>';
               }
               el.innerHTML=html;
             }
@@ -326,15 +326,15 @@ MathMagician.registerChapter(9, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Ewewydige Lyne Hoekdiagram</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Sleep die skuifknop of tik ∠1 in om al 8 hoeke intyds op die diagram te sien verander.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Sleep die skuifknop of tik ∠1 in om al 8 hoeke intyds op die diagram te sien verander.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
               <input id="parAng" type="range" min="10" max="170" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
               <input id="parAngNum" type="number" value="65" min="10" max="170" style="width:64px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;font-size:14px;">°</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
-              <span style="font-size:10px;color:rgba(221,225,240,0.40);align-self:center;">Verlig:</span>
-              <button class="par-hl" data-hl="all"   style="padding:3px 9px;border-radius:5px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:rgba(221,225,240,0.60);font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">Alles</button>
+              <span style="font-size:10px;color:rgba(221,225,240,0.62);align-self:center;">Verlig:</span>
+              <button class="par-hl" data-hl="all"   style="padding:3px 9px;border-radius:5px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:rgba(221,225,240,0.62);font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">Alles</button>
               <button class="par-hl" data-hl="corr"  style="padding:3px 9px;border-radius:5px;border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.08);color:#fbbf24;font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">F — Ooreenkomstig</button>
               <button class="par-hl" data-hl="alt"   style="padding:3px 9px;border-radius:5px;border:1px solid rgba(99,102,241,0.35);background:rgba(99,102,241,0.08);color:#a5b4fc;font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">Z — Verwisselend</button>
               <button class="par-hl" data-hl="coint" style="padding:3px 9px;border-radius:5px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);color:#6ee7b7;font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">C — Mede-binne</button>
@@ -446,7 +446,7 @@ MathMagician.registerChapter(9, {
             }
 
             function summaryLine(a1,a2){
-              if(highlight==='all')    return '<span style="color:rgba(221,225,240,0.35);">Kies ’n verligting hierbo om die verhoudingsreël te sien.</span>';
+              if(highlight==='all')    return '<span style="color:rgba(221,225,240,0.62);">Kies ’n verligting hierbo om die verhoudingsreël te sien.</span>';
               if(highlight==='corr')  return '<span style="color:'+CLR.corr+';">∠1 = ∠5 = '+a1+'° ✓ Ooreenkomstige hoeke is gelyk (F-vorm)</span>';
               if(highlight==='alt')   return '<span style="color:'+CLR.alt+';">∠3 = ∠5 = '+a1+'° ✓ Verwisselende binnehoeke is gelyk (Z-vorm)</span>';
               if(highlight==='coint') return '<span style="color:'+CLR.coint+';">∠3 + ∠6 = '+a1+' + '+a2+' = 180° ✓ Mede-binnehoeke is supplementêr (C-vorm)</span>';
@@ -457,9 +457,9 @@ MathMagician.registerChapter(9, {
             function updateText(a1){
               var a2=180-a1, el=document.getElementById('parOut');
               function row(n,val,col,rule){
-                return '<div><span style="color:rgba(221,225,240,0.40);width:30px;display:inline-block;">∠'+n+':</span>'+
+                return '<div><span style="color:rgba(221,225,240,0.62);width:30px;display:inline-block;">∠'+n+':</span>'+
                   '<span style="color:'+col+';font-weight:700;margin-right:6px;">'+val+'°</span>'+
-                  '<span style="color:rgba(221,225,240,0.28);font-size:10px;">'+rule+'</span></div>';
+                  '<span style="color:rgba(221,225,240,0.62);font-size:10px;">'+rule+'</span></div>';
               }
               el.innerHTML=
                 '<div style="color:#f59e0b;font-size:9px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">By P — lyn AB</div>'+
@@ -484,7 +484,7 @@ MathMagician.registerChapter(9, {
               vert: 'border:2px solid #f9a8d4;background:rgba(236,72,153,0.28);color:#f9a8d4;',
             };
             var BTN_INACTIVE = {
-              all:  'border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:rgba(221,225,240,0.60);',
+              all:  'border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:rgba(221,225,240,0.62);',
               corr: 'border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.08);color:#fbbf24;',
               alt:  'border:1px solid rgba(99,102,241,0.35);background:rgba(99,102,241,0.08);color:#a5b4fc;',
               coint:'border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);color:#6ee7b7;',

@@ -1,32 +1,40 @@
 (function () {
+  // The contact link sits in the page, never floating over it: a fixed button
+  // covered Next buttons and bottom tabs on phones. Tools with the shared header
+  // also have "Email us" / "Ask a question" behind the ? button.
   function init() {
+    if (document.querySelector('.ml-contact')) return;
+    var af = /^af/.test(document.documentElement.lang || '') || /\.af\.html$/.test(location.pathname);
+    var a = document.createElement('a');
+    a.className = 'ml-contact';
+    a.href = 'mailto:ruhan@themagiclab.co.za?subject=The%20Magic%20Lab%20-%20Suggestion%2FQuestion';
+    a.textContent = af ? 'Vrae of voorstelle? Kontak ons' : 'Questions or suggestions? Contact us';
+
+    var footers = document.querySelectorAll('footer, .app-footer');
+    var footer = footers[footers.length - 1];
+    var body = getComputedStyle(document.body);
+    var scrolls = body.display === 'block' && !/hidden|clip/.test(body.overflowY);
+    if (footer && footer.querySelector('a[href^="mailto:ruhan@themagiclab"]')) return; // it already has one
+    if (!footer && !scrolls) return; // full-screen tools: the ? button carries the link
+
     var style = document.createElement('style');
     style.textContent =
-      // A quiet utility control, not a second call to action: the glowing
-      // cyan gradient competed with the page's own accents on every screen.
-      // Values carry fallbacks so pages that have not adopted
-      // assets/magic-lab.css yet still get the same treatment.
-      '.ml-contact-fab{position:fixed;bottom:24px;right:24px;z-index:9998;width:46px;height:46px;border-radius:14px;' +
-      'border:1px solid var(--line-hard,rgba(255,255,255,.16));background:var(--ink-800,#111418);' +
-      'color:#e3e8ef;font-size:17px;cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.70);' +
-      'display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;' +
-      'transition:background 140ms,border-color 140ms,transform 140ms}' +
-      '.ml-contact-fab:hover{background:var(--ink-750,#171b20);border-color:var(--paper,#f2f5f9);transform:translateY(-2px)}' +
-      '.ml-contact-fab .ml-contact-label{display:none}' +
-      '@media (max-width:640px){' +
-      '.ml-contact-fab{bottom:16px;right:16px;width:auto;height:34px;padding:0 13px 0 11px;border-radius:999px;font-size:12px}' +
-      '.ml-contact-fab .ml-contact-icon{font-size:13px}' +
-      '.ml-contact-fab .ml-contact-label{display:inline;font-weight:700;' +
-      'font-family:"Cabinet Grotesk","Segoe UI",system-ui,sans-serif}' +
-      '}';
+      '.ml-contact{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}' +
+      '.ml-contact:hover{text-decoration-thickness:2px}' +
+      '.ml-contact:focus-visible{outline:2px solid #6ea8ff;outline-offset:3px;border-radius:3px}' +
+      'footer .ml-contact,.app-footer .ml-contact{margin-left:12px}' +
+      '.ml-contact-line{padding:28px 20px 32px;text-align:center;font:14px "Cabinet Grotesk","Segoe UI",system-ui,sans-serif;color:#9aa3af}' +
+      'html[data-theme="light"] .ml-contact-line{color:#4a525e}' +
+      '@media (max-width:640px){.app-footer .ml-contact{margin-left:8px}}' +
+      '@media print{.ml-contact,.ml-contact-line{display:none!important}}';
+    style.setAttribute('data-ml-no-theme', '');
     document.head.appendChild(style);
 
-    var btn = document.createElement('a');
-    btn.className = 'ml-contact-fab';
-    btn.href = 'mailto:ruhan@themagiclab.co.za?subject=The%20Magic%20Lab%20-%20Suggestion%2FQuestion';
-    btn.title = 'Contact Developer';
-    btn.innerHTML = '<span class="ml-contact-icon">📧</span><span class="ml-contact-label">Contact</span>';
-    document.body.appendChild(btn);
+    if (footer) { (footer.querySelector('.ml-footer-links, .footer-links') || footer).appendChild(a); return; }
+    var line = document.createElement('div');
+    line.className = 'ml-contact-line';
+    line.appendChild(a);
+    document.body.appendChild(line);
   }
 
   // a note for anyone with an unread message about a teacher request

@@ -38,7 +38,7 @@ MathMagician.registerChapter(5, {
             <div id="ioMachine" style="margin-top:8px;">
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Rule 1</label>
+                  <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Rule 1</label>
                   <select id="op1" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                     <option value="mul">× multiply</option>
                     <option value="div">÷ divide</option>
@@ -47,11 +47,11 @@ MathMagician.registerChapter(5, {
                   </select>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">by</label>
+                  <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">by</label>
                   <input id="val1" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
                 </div>
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Rule 2</label>
+                  <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Rule 2</label>
                   <select id="op2" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                     <option value="add" selected>+ add</option>
                     <option value="sub">− subtract</option>
@@ -60,7 +60,7 @@ MathMagician.registerChapter(5, {
                   </select>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">by</label>
+                  <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">by</label>
                   <input id="val2" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
                 </div>
               </div>

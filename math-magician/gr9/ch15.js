@@ -36,47 +36,47 @@ MathMagician.registerChapter(15, {
 
           <div style="margin:26px 0 14px;">
             <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fbbf24;text-transform:uppercase;letter-spacing:0.07em;">&#128208; Nets of each solid</div>
-            <p style="font-size:11.5px;color:rgba(221,225,240,0.40);margin:4px 0 0;">Unfold each solid into a flat net to see every face and where its dimensions come from.</p>
+            <p style="font-size:11.5px;color:rgba(221,225,240,0.62);margin:4px 0 0;">Unfold each solid into a flat net to see every face and where its dimensions come from.</p>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:6px;">
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;text-align:center;">
               <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#e8eaf4;margin-bottom:10px;">Cube</div>
               <svg viewBox="-22 -26 204 172" width="200" height="168" fill="none"><path d="M40,0 L80,0 L80,40 L160,40 L160,80 L80,80 L80,120 L40,120 L40,80 L0,80 L0,40 L40,40 Z" stroke="#a5b4fc" stroke-width="1.6" stroke-linejoin="round"/><line x1="40" y1="40" x2="80" y2="40" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="40" y1="40" x2="40" y2="80" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="80" y1="40" x2="80" y2="80" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="120" y1="40" x2="120" y2="80" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="40" y1="80" x2="80" y2="80" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="40" y1="-5" x2="40" y2="5" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="80" y1="-5" x2="80" y2="5" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="40" y1="-14" x2="80" y2="-14" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="60.0" y="-16" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">s</text><line x1="-5" y1="40" x2="5" y2="40" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-5" y1="80" x2="5" y2="80" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-14" y1="40" x2="-14" y2="80" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="-18" y="64.0" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">s</text></svg>
-              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.45);">6 squares, all side s</p>
+              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.62);">6 squares, all side s</p>
             </div>
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;text-align:center;">
               <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#e8eaf4;margin-bottom:10px;">Rectangular prism</div>
               <svg viewBox="-26 -71 290 174" width="280" height="180" fill="none"><path d="M45,-45 L120,-45 L120,0 L240,0 L240,32 L120,32 L120,77 L45,77 L45,32 L0,32 L0,0 L45,0 Z" stroke="#a5b4fc" stroke-width="1.6" stroke-linejoin="round"/><line x1="45" y1="0" x2="45" y2="32" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="120" y1="0" x2="120" y2="32" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="165" y1="0" x2="165" y2="32" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="45" y1="0" x2="120" y2="0" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="45" y1="32" x2="120" y2="32" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="0" y1="37" x2="0" y2="27" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="45" y1="37" x2="45" y2="27" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="0" y1="44" x2="45" y2="44" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="22.5" y="56" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">w</text><line x1="45" y1="37" x2="45" y2="27" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="120" y1="37" x2="120" y2="27" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="45" y1="44" x2="120" y2="44" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="82.5" y="56" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">l</text><line x1="-5" y1="0" x2="5" y2="0" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-5" y1="32" x2="5" y2="32" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-14" y1="0" x2="-14" y2="32" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="-18" y="20.0" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">h</text></svg>
-              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.45);">2 pairs of rectangles + 2 end rectangles (l, w, h)</p>
+              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.62);">2 pairs of rectangles + 2 end rectangles (l, w, h)</p>
             </div>
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;text-align:center;">
               <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#e8eaf4;margin-bottom:10px;">Triangular prism</div>
               <svg viewBox="-40 -78 238 246" width="300" height="220" fill="none"><path d="M0,0 L168,0 L168,90 L0,90 Z" stroke="#a5b4fc" stroke-width="1.6" stroke-linejoin="round"/><path d="M0,0 L42,0 L0,-56 Z" stroke="#a5b4fc" stroke-width="1.6" stroke-linejoin="round"/><path d="M0,90 L42,90 L0,146 Z" stroke="#a5b4fc" stroke-width="1.6" stroke-linejoin="round"/><line x1="42" y1="0" x2="42" y2="90" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="98" y1="0" x2="98" y2="90" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="0" y1="0" x2="42" y2="0" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="0" y1="90" x2="42" y2="90" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="0" y1="95" x2="0" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="42" y1="95" x2="42" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="0" y1="102" x2="42" y2="102" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="21.0" y="114" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">a</text><line x1="42" y1="95" x2="42" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="98" y1="95" x2="98" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="42" y1="102" x2="98" y2="102" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="70.0" y="114" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">b</text><line x1="98" y1="95" x2="98" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="168" y1="95" x2="168" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="98" y1="102" x2="168" y2="102" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="133.0" y="114" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">c</text><line x1="173" y1="0" x2="163" y2="0" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="173" y1="90" x2="163" y2="90" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="90" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="184" y="49.0" text-anchor="start" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">L</text><text x="-6" y="-28.0" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">h</text><line x1="-4" y1="-56" x2="-4" y2="0" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-8" y1="-56" x2="0" y2="-56" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-8" y1="0" x2="0" y2="0" stroke="rgba(221,225,240,0.55)" stroke-width="1"/></svg>
-              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.45);">2 triangles (sides a, b, c) + 3 rectangles, length L</p>
+              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.62);">2 triangles (sides a, b, c) + 3 rectangles, length L</p>
             </div>
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;text-align:center;">
               <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#e8eaf4;margin-bottom:10px;">Cylinder</div>
               <svg viewBox="-40 -88.0 281.1 266.0" width="320" height="260" fill="none"><path d="M0,0 L201.1,0 L201.1,90 L0,90 Z" stroke="#a5b4fc" stroke-width="1.6" stroke-linejoin="round"/><circle cx="100.5" cy="-32" r="32" stroke="#a5b4fc" stroke-width="1.6"/><circle cx="100.5" cy="122" r="32" stroke="#a5b4fc" stroke-width="1.6"/><line x1="0" y1="0" x2="201.1" y2="0" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="0" y1="90" x2="201.1" y2="90" stroke="rgba(165,180,252,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="-5" y1="0" x2="5" y2="0" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-5" y1="90" x2="5" y2="90" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="-14" y1="0" x2="-14" y2="90" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="-18" y="49.0" text-anchor="end" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">h</text><line x1="0" y1="95" x2="0" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="201.06192982974676" y1="95" x2="201.06192982974676" y2="85" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><line x1="0" y1="102" x2="201.06192982974676" y2="102" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="100.53096491487338" y="114" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">2&pi;r</text><line x1="100.5" y1="-32" x2="100.5" y2="-64" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="106.5" y="-48.0" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">r</text></svg>
-              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.45);">2 circles (radius r) + 1 rectangle, width = 2&pi;r</p>
+              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.62);">2 circles (radius r) + 1 rectangle, width = 2&pi;r</p>
             </div>
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;text-align:center;">
               <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#e8eaf4;margin-bottom:10px;">Cone</div>
               <svg viewBox="-91.4 -20.0 182.8 195.0" width="220" height="300" fill="none"><path d="M0,0 L-71.42,76.97 A105,105 0 0 1 71.42,76.97 Z" stroke="#a5b4fc" stroke-width="1.6" stroke-linejoin="round"/><circle cx="0" cy="130.00" r="25" stroke="#a5b4fc" stroke-width="1.6"/><line x1="0" y1="130.00" x2="25" y2="130.00" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="12.5" y="126.0" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">r</text><line x1="0" y1="0" x2="71.42" y2="76.97" stroke="rgba(221,225,240,0.55)" stroke-width="1" stroke-dasharray="2 2"/><text x="43.7" y="38.5" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">l</text></svg>
-              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.45);">1 circle (radius r) + 1 sector, radius = slant height l</p>
+              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.62);">1 circle (radius r) + 1 sector, radius = slant height l</p>
             </div>
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;text-align:center;">
               <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#e8eaf4;margin-bottom:10px;">Sphere</div>
               <svg viewBox="-75 -75 150 150" width="220" height="220" fill="none"><circle cx="0" cy="0" r="55" stroke="#a5b4fc" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="55" ry="18.7" stroke="#a5b4fc" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.55"/><line x1="0" y1="0" x2="55" y2="0" stroke="rgba(221,225,240,0.55)" stroke-width="1"/><text x="27.5" y="-6" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#fbbf24;">r</text></svg>
-              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.45);">No flat net exists &mdash; a sphere can't be unfolded without stretching or tearing</p>
+              <p style="margin:8px 0 0;font-size:11px;color:rgba(221,225,240,0.62);">No flat net exists &mdash; a sphere can't be unfolded without stretching or tearing</p>
             </div>
           </div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Surface Area Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Select a 3D solid and enter its dimensions. See the formula, each face's area, and the total surface area.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Select a 3D solid and enter its dimensions. See the formula, each face's area, and the total surface area.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Solid</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Solid</label>
                 <select id="saShape" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="cube">Cube</option>
                   <option value="rect">Rectangular prism</option>
@@ -104,7 +104,7 @@ MathMagician.registerChapter(15, {
             function setShape(){
               var key=document.getElementById('saShape').value;var s=solids[key];
               document.getElementById('saInputs').innerHTML=s.labels.map(function(lbl,i){
-                return '<div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">'+lbl+'</label><input class="saVal" type="number" value="'+s.defaults[i]+'" style="width:62px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>';
+                return '<div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">'+lbl+'</label><input class="saVal" type="number" value="'+s.defaults[i]+'" style="width:62px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;"></div>';
               }).join('');
             }
             function calc(){
@@ -112,9 +112,9 @@ MathMagician.registerChapter(15, {
               var vals=Array.from(document.querySelectorAll('.saVal')).map(function(el){return parseFloat(el.value)||0;});
               var res=s.calc(vals);
               document.getElementById('saOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Formula: </span><span style="color:#fbbf24;">'+s.formula+'</span></div>',
-                res.faces.map(function(f){return '<div style="color:rgba(221,225,240,0.50);font-size:11px;">• '+f+'</div>';}).join(''),
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Total SA: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+(typeof res.total==='number'&&res.total%1!==0?res.total.toFixed(3):res.total)+'</span> <span style="color:rgba(221,225,240,0.35);">units²</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Formula: </span><span style="color:#fbbf24;">'+s.formula+'</span></div>',
+                res.faces.map(function(f){return '<div style="color:rgba(221,225,240,0.62);font-size:11px;">• '+f+'</div>';}).join(''),
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Total SA: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+(typeof res.total==='number'&&res.total%1!==0?res.total.toFixed(3):res.total)+'</span> <span style="color:rgba(221,225,240,0.62);">units²</span></div>',
               ].join('');
             }
             document.getElementById('saShape').addEventListener('change',function(){setShape();});
@@ -167,7 +167,7 @@ MathMagician.registerChapter(15, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>Pyramid/cone volume = ⅓ × ( volume of the corresponding prism/cylinder). A useful check!</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; 3D Volume & Surface Area</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Select a solid, enter dimensions, and get V and SA instantly.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Select a solid, enter dimensions, and get V and SA instantly.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <select id="volShape4" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                 <option value="cub">Rectangular prism</option>
@@ -175,9 +175,9 @@ MathMagician.registerChapter(15, {
                 <option value="cone">Cone</option>
                 <option value="sph">Sphere</option>
               </select>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" id="volL14">l</label><input id="volV14" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" id="volL24">w</label><input id="volV24" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" id="volL34">h</label><input id="volV34" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" id="volL14">l</label><input id="volV14" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" id="volL24">w</label><input id="volV24" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" id="volL34">h</label><input id="volV34" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="volBtn4" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Calculate</button>
             </div>
             <div id="volOut4" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -195,7 +195,7 @@ MathMagician.registerChapter(15, {
               else if(s==='cyl'){V=PI*v1*v1*v2;SA=2*PI*v1*(v1+v2);}
               else if(s==='cone'){V=PI*v1*v1*v2/3;var sl=Math.sqrt(v1*v1+v2*v2);SA=PI*v1*(v1+sl);}
               else{V=4/3*PI*v1*v1*v1;SA=4*PI*v1*v1;}
-              document.getElementById('volOut4').innerHTML='<div><span style="color:rgba(221,225,240,0.45);width:80px;display:inline-block;">Volume:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+f(V)+' units\xb3</span></div><div><span style="color:rgba(221,225,240,0.45);width:80px;display:inline-block;">Surf. Area:</span><span style="color:#a5b4fc;">'+f(SA)+' units\xb2</span></div>';
+              document.getElementById('volOut4').innerHTML='<div><span style="color:rgba(221,225,240,0.62);width:80px;display:inline-block;">Volume:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+f(V)+' units\xb3</span></div><div><span style="color:rgba(221,225,240,0.62);width:80px;display:inline-block;">Surf. Area:</span><span style="color:#a5b4fc;">'+f(SA)+' units\xb2</span></div>';
             }
             document.getElementById('volShape4').addEventListener('change',function(){setL();});
             document.getElementById('volBtn4').addEventListener('click',calc);
@@ -206,14 +206,14 @@ MathMagician.registerChapter(15, {
 
           <div style="margin:26px 0 14px;">
             <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fbbf24;text-transform:uppercase;letter-spacing:0.07em;">&#128209; Quick reference &mdash; all 6 solids</div>
-            <p style="font-size:11.5px;color:rgba(221,225,240,0.40);margin:4px 0 0;">Surface area and volume formulas for every shape in this chapter, with one worked example each.</p>
+            <p style="font-size:11.5px;color:rgba(221,225,240,0.62);margin:4px 0 0;">Surface area and volume formulas for every shape in this chapter, with one worked example each.</p>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:6px;">
 
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M10 18 L24 10 L38 18 L38 32 L24 40 L10 32 Z"/><path d="M10 18 L24 26 L38 18"/><path d="M24 26 L24 40"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cube</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">side = s</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cube</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">side = s</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
@@ -229,7 +229,7 @@ MathMagician.registerChapter(15, {
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 L24 10 L44 20 L44 32 L24 42 L4 32 Z"/><path d="M4 20 L24 28 L44 20"/><path d="M24 28 L24 42"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Rectangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">l, w, h</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Rectangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">l, w, h</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
@@ -245,7 +245,7 @@ MathMagician.registerChapter(15, {
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 38 L8 16 L24 38 Z"/><path d="M20 28 L20 6 L36 28 Z"/><path d="M8 38 L20 28 M8 16 L20 6 M24 38 L36 28"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Triangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">tri. base b, height h &middot; length L</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Triangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">tri. base b, height h &middot; length L</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
@@ -261,7 +261,7 @@ MathMagician.registerChapter(15, {
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="24" cy="12" rx="14" ry="6"/><ellipse cx="24" cy="36" rx="14" ry="6"/><path d="M10 12 L10 36 M38 12 L38 36"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cylinder</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">radius r, height h</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cylinder</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">radius r, height h</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
@@ -277,7 +277,7 @@ MathMagician.registerChapter(15, {
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="24" cy="36" rx="14" ry="6"/><path d="M24 8 L10 36 M24 8 L38 36"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cone</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">radius r, height h, slant l</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cone</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">radius r, height h, slant l</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
@@ -293,7 +293,7 @@ MathMagician.registerChapter(15, {
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="16" ry="5.5"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Sphere</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">radius r</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Sphere</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">radius r</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>

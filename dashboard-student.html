@@ -795,18 +795,18 @@
 
   <script>
     const TOOL_META = {
-      'java-genie':        { icon:'code-2', name:'Java Genie',        url:'java-genie.html',              color:'#5b93ff', bg:'rgba(91,147,255,0.18)',   total:1,   unit:'tutorial' },
-      'web-wizard':        { icon:'globe', name:'Web Wizard',        url:'web-wizard.html',              color:'#1fb8dc', bg:'rgba(31,184,220,0.18)',   total:1,   unit:'tutorial' },
-      'code-conjurer':     { icon:'wand-2', name:'Code Conjurer',     url:'code-conjurer.html',           color:'#9b6bff', bg:'rgba(155,107,255,0.18)',   total:21 },
-      'math-magician':     { icon:'calculator', name:'Math Magician',     url:'math-magician/index.html',     color:'#9ed43c', bg:'rgba(158,212,60,0.18)',  total:282 },
-      'computer-codex':    { icon:'book-open', name:'Computer Codex',    url:'computer-codex.html',          color:'#35a6f0', bg:'rgba(53,166,240,0.18)',   total:160 },
-      'ai-oracle':         { icon:'sparkles', name:'AI Oracle',         url:'ai-oracle.html',               color:'#7a7dff', bg:'rgba(122,125,255,0.18)',  total:18  },
-      'drawing-druid':     { icon:'compass', name:'Drawing Druid',     url:'drawing-druid/index.html',     color:'#1fc98e', bg:'rgba(31,201,142,0.18)',   total:134, unit:'constructions' },
-      'science-sage':      { icon:'microscope', name:'Science Sage',      url:'science-sage/index.html',      color:'#4acf6b', bg:'rgba(74,207,107,0.18)',   total:108 },
-      'tech-tower':        { icon:'wrench', name:'The Tech Tower',    url:'tech-tower/index.html',        color:'#eda13c', bg:'rgba(237,161,60,0.18)',  total:14  },
-      'robot-realm':       { icon:'cpu', name:'Robot Realm',       url:'robot-realm/index.html',       color:'#ee7544', bg:'rgba(238,117,68,0.18)',   total:4,   unit:'challenges' },
-      'spike-spellcaster': { icon:'bot', name:'Spike Spellcaster', url:'spike-spellcaster/index.html', color:'#e8c63a', bg:'rgba(232,198,58,0.18)',  total:20,  metric:'code_runs' },
-      'model-mage':        { icon:'box', name:'Model Mage',        url:'model-mage.html',              color:'#17c4c0', bg:'rgba(23,196,192,0.18)',  total:10,  unit:'models' },
+      'java-genie':        { icon:'code-2', plain:'Java Drawing', name:'Java Genie',        url:'java-genie.html',              color:'#5b93ff', bg:'rgba(91,147,255,0.18)',   total:1,   unit:'tutorial' },
+      'web-wizard':        { icon:'globe', plain:'Web Page Builder', name:'Web Wizard',        url:'web-wizard.html',              color:'#1fb8dc', bg:'rgba(31,184,220,0.18)',   total:1,   unit:'tutorial' },
+      'code-conjurer':     { icon:'wand-2', plain:'Java for IT', name:'Code Conjurer',     url:'code-conjurer.html',           color:'#9b6bff', bg:'rgba(155,107,255,0.18)',   total:21 },
+      'math-magician':     { icon:'calculator', plain:'Mathematics', name:'Math Magician',     url:'math-magician/index.html',     color:'#9ed43c', bg:'rgba(158,212,60,0.18)',  total:282 },
+      'computer-codex':    { icon:'book-open', plain:'CAT, IT & Coding Lessons', name:'Computer Codex',    url:'computer-codex.html',          color:'#35a6f0', bg:'rgba(53,166,240,0.18)',   total:160 },
+      'ai-oracle':         { icon:'sparkles', plain:'How AI Works', name:'AI Oracle',         url:'ai-oracle.html',               color:'#7a7dff', bg:'rgba(122,125,255,0.18)',  total:18  },
+      'drawing-druid':     { icon:'compass', plain:'Engineering Graphics & Design', name:'Drawing Druid',     url:'drawing-druid/index.html',     color:'#1fc98e', bg:'rgba(31,201,142,0.18)',   total:134, unit:'constructions' },
+      'science-sage':      { icon:'microscope', plain:'Science', name:'Science Sage',      url:'science-sage/index.html',      color:'#4acf6b', bg:'rgba(74,207,107,0.18)',   total:108 },
+      'tech-tower':        { icon:'wrench', plain:'Technology', name:'The Tech Tower',    url:'tech-tower/index.html',        color:'#eda13c', bg:'rgba(237,161,60,0.18)',  total:14  },
+      'robot-realm':       { icon:'cpu', plain:'Robot Simulator', name:'Robot Realm',       url:'robot-realm/index.html',       color:'#ee7544', bg:'rgba(238,117,68,0.18)',   total:4,   unit:'challenges' },
+      'spike-spellcaster': { icon:'bot', plain:'SPIKE Robot Coding', name:'Spike Spellcaster', url:'spike-spellcaster/index.html', color:'#e8c63a', bg:'rgba(232,198,58,0.18)',  total:20,  metric:'code_runs' },
+      'model-mage':        { icon:'box', plain:'Circuits & 3D Design', name:'Model Mage',        url:'model-mage.html',              color:'#17c4c0', bg:'rgba(23,196,192,0.18)',  total:10,  unit:'models' },
     };
 
     // ── Readiness guard ──────────────────────────────────────
@@ -1297,7 +1297,7 @@
           <div class="tool-card">
             <div class="tc-header">
               <div class="tc-icon-wrap" style="background:${meta.bg};">${meta.icon ? `<i data-lucide="${meta.icon}" style="width:20px;height:20px"></i>` : ''}</div>
-              <span class="tc-name">${meta.name}</span>
+              <span class="tc-name">${_esc(meta.plain || meta.name)}${meta.plain ? `<small style="display:block;font-size:12px;font-weight:500;opacity:.8">${meta.name}</small>` : ''}</span>
               ${last ? `<span class="tc-last">${last}</span>` : ''}
             </div>
             <div class="tc-bar-outer">

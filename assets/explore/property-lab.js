@@ -91,8 +91,8 @@ MLX.ready(function () {
   }
   function refresh() {
     testSeg.set(test);
-    let html = '<thead><tr><th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,.55);font-weight:600"></th>' +
-      TESTS.map(([, lab]) => '<th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,.55);font-weight:600">' + L(lab) + '</th>').join('') + '</tr></thead><tbody>';
+    let html = '<thead><tr><th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,0.62);font-weight:600"></th>' +
+      TESTS.map(([, lab]) => '<th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,0.62);font-weight:600">' + L(lab) + '</th>').join('') + '</tr></thead><tbody>';
     S.forEach((s, i) => {
       html += '<tr style="border-top:1px solid rgba(255,255,255,.06);' + (i === cur ? 'background:rgba(255,255,255,.05)' : '') + '"><td style="padding:6px 8px;font-weight:700;white-space:nowrap">' + L(s.name) + '</td>' +
         TESTS.map(([t]) => '<td style="padding:6px 8px;font-family:var(--fm,monospace);color:' + (done[i][t] ? '#e2e8f0' : 'rgba(226,232,240,.25)') + '">' + (done[i][t] ? result(s, t) : '·') + '</td>').join('') + '</tr>';

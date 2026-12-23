@@ -42,7 +42,7 @@
     const n = +sl.value, CX = 250, U = 6.5; $('ju-l').textContent = T.juL(n); $('ju-c').setAttribute('aria-pressed', col);
     let s = '<rect width="440" height="330" rx="12" fill="#0b1020"/>';
     for (let d = 1; d <= 12; d++) {
-      const y = 20 + (d - 1) * 23.4, on = d <= n; s += `<path d="M76 ${y}H430" stroke="#1e293b"/><text x="10" y="${y + 5}" font-size="13.5" font-weight="${d === n ? 900 : 600}" fill="${on ? (d === n ? '#fff' : '#cbd5e1') : '#64748b'}">${T.juN(d)}</text>`;
+      const y = 20 + (d - 1) * 23.4, on = d <= n; s += `<path d="M76 ${y}H430" stroke="#1e293b"/><text x="10" y="${y + 5}" font-size="13.5" font-weight="${d === n ? 900 : 600}" fill="${on ? (d === n ? '#fff' : '#cbd5e1') : '#94a3b8'}">${T.juN(d)}</text>`;
       if (!on) continue; s += `<circle cx="${CX}" cy="${y}" r="7.5" fill="#f5c98a"/><path d="M${CX - 7} ${y - 2}H${CX + 7}M${CX - 7} ${y + 2.5}H${CX + 7}" stroke="#b4703a" stroke-width="1.5"/>`;
       M.forEach(([p, r, c, f], k) => { const x = r * Math.sin(2 * Math.PI * (d - 1) / p + f); if (Math.abs(x) > 1.15) s += `<circle cx="${(CX + x * U).toFixed(1)}" cy="${y}" r="${k === 2 ? 4 : 3.4}" fill="${col ? c : '#fff'}"/>`; });
     }

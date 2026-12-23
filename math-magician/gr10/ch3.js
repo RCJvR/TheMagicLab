@@ -51,17 +51,17 @@ MathMagician.registerChapter(3, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the first term and common difference — explore the sequence and its general term.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">First term (a)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">First term (a)</div>
                 <input id="g10c3a" type="number" value="3"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Common diff (d)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Common diff (d)</div>
                 <input id="g10c3d" type="number" value="4"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Find Tₙ for n =</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Find Tₙ for n =</div>
                 <input id="g10c3n" type="number" value="10" min="1"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -90,9 +90,9 @@ MathMagician.registerChapter(3, {
                 else if(d===-1) formula+=(c===0?'−n':c>0?'−n + '+c:'−n − '+Math.abs(c));
                 else formula+=d+'n'+(c===0?'':c>0?' + '+c:' − '+Math.abs(c));
                 const Tn=a+(n-1)*d;
-                let html='<span style="color:rgba(221,225,240,0.50);">First 8 terms: </span><span style="color:#fcd34d;">'+terms.join(', ')+'…</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">General term: </span><span style="color:#fcd34d;">'+formula+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">T<sub>'+n+'</sub> = '+a+' + ('+(n-1)+')×('+d+') = </span><span style="color:#6ee7b7;">'+Tn+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">First 8 terms: </span><span style="color:#fcd34d;">'+terms.join(', ')+'…</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">General term: </span><span style="color:#fcd34d;">'+formula+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">T<sub>'+n+'</sub> = '+a+' + ('+(n-1)+')×('+d+') = </span><span style="color:#6ee7b7;">'+Tn+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c3Btn').addEventListener('click',run);
@@ -204,22 +204,22 @@ MathMagician.registerChapter(3, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the first three terms of a sequence — find the formula and predict any term.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₁</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₁</div>
                 <input id="g10c3pt1" type="number" value="4"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₂</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₂</div>
                 <input id="g10c3pt2" type="number" value="7"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₃</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₃</div>
                 <input id="g10c3pt3" type="number" value="10"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Find term n</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Find term n</div>
                 <input id="g10c3pn" type="number" value="20" min="1"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -252,10 +252,10 @@ MathMagician.registerChapter(3, {
                 else if(d===-1) formula+=(c===0?'−n':c>0?'−n + '+c:'−n − '+Math.abs(c));
                 else formula+=d+'n'+(c===0?'':c>0?' + '+c:' − '+Math.abs(c));
                 const Tn=a+(n-1)*d;
-                let html='<span style="color:rgba(221,225,240,0.50);">Differences: T₂−T₁ = '+d1+', T₃−T₂ = '+d2+' → </span><span style="color:#6ee7b7;">Linear sequence ✓</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Common difference: </span><span style="color:#fcd34d;">d = '+d+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">General term: </span><span style="color:#fcd34d;">'+formula+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">T<sub>'+n+'</sub> = '+d+'('+n+') + ('+c+') = </span><span style="color:#6ee7b7;">'+Tn+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Differences: T₂−T₁ = '+d1+', T₃−T₂ = '+d2+' → </span><span style="color:#6ee7b7;">Linear sequence ✓</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Common difference: </span><span style="color:#fcd34d;">d = '+d+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">General term: </span><span style="color:#fcd34d;">'+formula+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">T<sub>'+n+'</sub> = '+d+'('+n+') + ('+c+') = </span><span style="color:#6ee7b7;">'+Tn+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c3pBtn').addEventListener('click',run);
@@ -372,12 +372,12 @@ MathMagician.registerChapter(3, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a repeating word/sequence and a position number — find which letter/element lands there.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Repeating block</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Repeating block</div>
                 <input id="g10c3cycWord" type="text" value="MATHS" maxlength="12"
                   style="width:120px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;text-transform:uppercase;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Position n</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Position n</div>
                 <input id="g10c3cycN" type="number" value="267" min="1"
                   style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -398,9 +398,9 @@ MathMagician.registerChapter(3, {
                 let rem=n%L;
                 const idx=rem===0?L:rem;
                 const letter=word[idx-1];
-                let html='<span style="color:rgba(221,225,240,0.50);">Cycle length L = '+L+' ("'+word+'")</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">'+n+' ÷ '+L+' = '+Math.floor(n/L)+' remainder '+rem+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Remainder '+rem+' → position '+idx+' in the block</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Cycle length L = '+L+' ("'+word+'")</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">'+n+' ÷ '+L+' = '+Math.floor(n/L)+' remainder '+rem+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Remainder '+rem+' → position '+idx+' in the block</span><br>';
                 html+='<span style="color:#6ee7b7;">The '+n+'th element is: '+letter+'</span>';
                 out.innerHTML=html;
               }

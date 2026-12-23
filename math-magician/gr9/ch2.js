@@ -35,14 +35,14 @@ MathMagician.registerChapter(2, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Integer Number Line &amp; Operations Drill</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter two integers and an operation. See the result on the number line and check the sign rule.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter two integers and an operation. See the result on the number line and check the sign rule.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">First integer</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">First integer</label>
                 <input id="intA" type="number" value="-6" style="width:72px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Operation</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Operation</label>
                 <select id="intOp" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
                   <option value="+">+</option>
                   <option value="-">-</option>
@@ -51,7 +51,7 @@ MathMagician.registerChapter(2, {
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Second integer</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Second integer</label>
                 <input id="intB" type="number" value="-4" style="width:72px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <button id="intCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Calculate</button>
@@ -72,7 +72,7 @@ MathMagician.registerChapter(2, {
               for(var v=Math.ceil(lo/_st)*_st;v<=Math.floor(hi);v+=_st){
                 var x=sx(v);
                 ticks+='<line x1="'+x+'" y1="27" x2="'+x+'" y2="34" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>';
-                if(_st>1||v%2===0||range<=8) ticks+='<text x="'+x+'" y="47" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.35)" font-family="JetBrains Mono,monospace">'+v+'</text>';
+                if(_st>1||v%2===0||range<=8) ticks+='<text x="'+x+'" y="47" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono,monospace">'+v+'</text>';
               }
               var ax=sx(a),rx=sx(result);
               var arr='<line x1="'+pad+'" y1="30" x2="'+(W-pad)+'" y2="30" stroke="rgba(255,255,255,0.20)" stroke-width="1.5"/>';
@@ -98,9 +98,9 @@ MathMagician.registerChapter(2, {
                 rule=sa+' ÷ '+sb+' = '+sr+(result>=0?' (same signs → positive)':' (different signs → negative)');}
               draw(a,result);
               document.getElementById('intOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Expression: </span><span style="color:#fbbf24;">'+expr+'</span></div>',
-                rule?'<div style="font-size:10px;color:rgba(221,225,240,0.40);margin-top:2px;">'+rule+'</div>':'',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Result: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+result+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Expression: </span><span style="color:#fbbf24;">'+expr+'</span></div>',
+                rule?'<div style="font-size:10px;color:rgba(221,225,240,0.62);margin-top:2px;">'+rule+'</div>':'',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Result: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+result+'</span></div>',
               ].filter(Boolean).join('');
             }
             document.getElementById('intCalc').addEventListener('click',calc);
@@ -152,10 +152,10 @@ MathMagician.registerChapter(2, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Squares, Cubes &amp; Roots Explorer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter any integer (positive or negative). Explore its square, cube, square root, and cube root — with real/not-real classification.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter any integer (positive or negative). Explore its square, cube, square root, and cube root — with real/not-real classification.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Integer n</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Integer n</label>
                 <input id="rootN" type="number" value="-8" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:20px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <button id="rootBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;margin-top:18px;">Explore</button>
@@ -176,11 +176,11 @@ MathMagician.registerChapter(2, {
               var rows=[
                 {label:'n\xb2 (square)',val:'<span style="color:#6ee7b7;font-weight:700;">'+sq+'</span>',note:'= ('+n+') \xd7 ('+n+')'},
                 {label:'n\xb3 (cube)',val:'<span style="color:#6ee7b7;font-weight:700;">'+cu+'</span>',note:'= ('+n+') \xd7 ('+n+') \xd7 ('+n+')'},
-                {label:'\u221an (square root)',val:sqrtReal?'<span style="color:#'+(sqrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(sqrtPerfect?Math.round(sqrtVal):'\u2248 '+f(sqrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.40);margin-left:6px;">'+(sqrtPerfect?'(perfect square)':'(irrational)')+'</span>':'<span style="color:#fca5a5;">Not real</span><span style="font-size:10px;color:rgba(221,225,240,0.40);margin-left:6px;">(n &lt; 0)</span>',note:''},
-                {label:'\u221bn (cube root)',val:'<span style="color:#'+(cbrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(cbrtPerfect?Math.round(cbrtVal):'\u2248 '+f(cbrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.40);margin-left:6px;">'+(cbrtPerfect?'(perfect cube)':'(irrational)')+'</span>',note:''},
+                {label:'\u221an (square root)',val:sqrtReal?'<span style="color:#'+(sqrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(sqrtPerfect?Math.round(sqrtVal):'\u2248 '+f(sqrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">'+(sqrtPerfect?'(perfect square)':'(irrational)')+'</span>':'<span style="color:#fca5a5;">Not real</span><span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">(n &lt; 0)</span>',note:''},
+                {label:'\u221bn (cube root)',val:'<span style="color:#'+(cbrtPerfect?'6ee7b7':'fbbf24')+';font-weight:700;">'+(cbrtPerfect?Math.round(cbrtVal):'\u2248 '+f(cbrtVal))+'</span>'+'<span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">'+(cbrtPerfect?'(perfect cube)':'(irrational)')+'</span>',note:''},
               ];
               document.getElementById('rootOut').innerHTML=rows.map(function(r){
-                return '<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:rgba(221,225,240,0.45);min-width:160px;display:inline-block;">'+r.label+':</span>'+r.val+(r.note?'<span style="font-size:10px;color:rgba(221,225,240,0.30);margin-left:6px;">'+r.note+'</span>':'')+'</div>';
+                return '<div style="display:flex;gap:10px;align-items:baseline;"><span style="color:rgba(221,225,240,0.62);min-width:160px;display:inline-block;">'+r.label+':</span>'+r.val+(r.note?'<span style="font-size:10px;color:rgba(221,225,240,0.62);margin-left:6px;">'+r.note+'</span>':'')+'</div>';
               }).join('');
             }
             document.getElementById('rootBtn').addEventListener('click',explore);

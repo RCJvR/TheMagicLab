@@ -84,7 +84,7 @@
     .home-btn {
       display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600;
       padding: 6px 13px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.085);
-      background: rgba(255,255,255,0.05); color: rgba(221,225,240,0.55);
+      background: rgba(255,255,255,0.05); color: rgba(221,225,240,0.62);
       text-decoration: none; transition: all 130ms; flex-shrink: 0;
     }
     .home-btn:hover { background: rgba(255,255,255,0.10); color: #dde1f0; }
@@ -527,7 +527,6 @@
          same bottom-right corner as the new tab bar and blocks the Output
          tab from being tapped. Push it up above the bar instead of
          touching the shared script. */
-      .ml-contact-fab { bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important; }
     }
     @media (max-width: 640px) {
       #appHeader { grid-template-columns: 1fr; justify-items: center; padding: 8px 12px; gap: 6px; }

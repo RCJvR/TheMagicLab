@@ -39,11 +39,11 @@ MathMagician.registerChapter(17, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>Euler's formula works for all convex polyhedra. It's a quick check for your face/vertex/edge counts.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Euler's Formula Checker</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Leave one field blank. Enter any two of F, V, E and the third is calculated using F + V &#8722; E = 2.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Leave one field blank. Enter any two of F, V, E and the third is calculated using F + V &#8722; E = 2.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Faces (F)</label><input id="efF" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Vertices (V)</label><input id="efV" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Edges (E)</label><input id="efE" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Faces (F)</label><input id="efF" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Vertices (V)</label><input id="efV" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Edges (E)</label><input id="efE" type="number" placeholder="—" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="efBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Check / Solve</button>
             </div>
             <div id="efOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -113,10 +113,10 @@ MathMagician.registerChapter(17, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; 3D Shape Properties Explorer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Select a solid to see its faces (F), vertices (V), edges (E), Euler check, and cross-section description.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Select a solid to see its faces (F), vertices (V), edges (E), Euler check, and cross-section description.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Solid</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Solid</label>
                 <select id="solid3d" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="cube">Cube</option>
                   <option value="rect">Rectangular prism</option>
@@ -145,13 +145,13 @@ MathMagician.registerChapter(17, {
               var s=solids[key];
               var euler=s.F+s.V-s.E;
               document.getElementById('solid3dOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Name:</span><span style="color:#fbbf24;font-weight:700;">'+s.name+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Faces (F):</span><span style="color:#6ee7b7;">'+s.F+' &nbsp; ('+s.faces+')</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Vertices (V):</span><span style="color:#6ee7b7;">'+s.V+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Edges (E):</span><span style="color:#6ee7b7;">'+s.E+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:200px;display:inline-block;">Euler: F + V - E:</span><span style="color:#'+(euler===2?'6ee7b7':'fca5a5')+';font-weight:700;">'+s.F+' + '+s.V+' - '+s.E+' = '+euler+(euler===2?' ✓':' ✗')+'</span></div>',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Cross-section: </span><span style="color:#a5b4fc;font-size:11px;">'+s.cross+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Net description: </span><span style="color:#a5b4fc;font-size:11px;">'+s.net+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Name:</span><span style="color:#fbbf24;font-weight:700;">'+s.name+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Faces (F):</span><span style="color:#6ee7b7;">'+s.F+' &nbsp; ('+s.faces+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Vertices (V):</span><span style="color:#6ee7b7;">'+s.V+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Edges (E):</span><span style="color:#6ee7b7;">'+s.E+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:200px;display:inline-block;">Euler: F + V - E:</span><span style="color:#'+(euler===2?'6ee7b7':'fca5a5')+';font-weight:700;">'+s.F+' + '+s.V+' - '+s.E+' = '+euler+(euler===2?' ✓':' ✗')+'</span></div>',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Cross-section: </span><span style="color:#a5b4fc;font-size:11px;">'+s.cross+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Net description: </span><span style="color:#a5b4fc;font-size:11px;">'+s.net+'</span></div>',
               ].join('');
             }
             document.getElementById('solid3dBtn').addEventListener('click',explore);

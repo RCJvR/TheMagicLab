@@ -56,13 +56,13 @@ MathMagician.registerChapter(6, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select a compound angle form — see the reduction result and the rule applied.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
                 <select id="g11c6func" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="sin">sin</option><option value="cos">cos</option><option value="tan">tan</option>
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Form</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Form</div>
                 <select id="g11c6form" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="180m">180° − θ</option>
                   <option value="180p">180° + θ</option>
@@ -72,7 +72,7 @@ MathMagician.registerChapter(6, {
                   <option value="90p">90° + θ</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">θ value (°)</div><input id="g11c6theta" type="number" value="30" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">θ value (°)</div><input id="g11c6theta" type="number" value="30" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c6Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Reduce</button>
             </div>
             <div id="g11c6Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -115,11 +115,11 @@ MathMagician.registerChapter(6, {
                 const trig={sin:Math.sin(rad),cos:Math.cos(rad),tan:Math.tan(rad),cot:1/Math.tan(rad)};
                 const orig=trig[fn];
                 const reduced=r.sign===null?trig[r.fn]:(r.sign*trig[r.fn]);
-                let html='<span style="color:rgba(221,225,240,0.50);">Rule: </span><span style="color:#fcd34d;">'+r.rule+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">'+fn+'('+formLabels[form]+') for θ = '+theta+'° → </span>';
-                html+='<span style="color:rgba(221,225,240,0.50);">'+(r.sign===-1?'−':r.sign===1?'':'')+r.fn+'('+theta+'°) = </span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Rule: </span><span style="color:#fcd34d;">'+r.rule+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">'+fn+'('+formLabels[form]+') for θ = '+theta+'° → </span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">'+(r.sign===-1?'−':r.sign===1?'':'')+r.fn+'('+theta+'°) = </span>';
                 html+='<span style="color:#6ee7b7;">'+parseFloat(reduced.toFixed(6))+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Verify: '+fn+'('+(form==='180m'?180-theta:form==='180p'?180+theta:form==='360m'?360-theta:form==='neg'?-theta:form==='90m'?90-theta:90+theta)+'°) = </span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Verify: '+fn+'('+(form==='180m'?180-theta:form==='180p'?180+theta:form==='360m'?360-theta:form==='neg'?-theta:form==='90m'?90-theta:90+theta)+'°) = </span>';
                 const angle=(form==='180m'?180-theta:form==='180p'?180+theta:form==='360m'?360-theta:form==='neg'?-theta:form==='90m'?90-theta:90+theta)*Math.PI/180;
                 const actual=fn==='sin'?Math.sin(angle):fn==='cos'?Math.cos(angle):Math.tan(angle);
                 html+='<span style="color:#6ee7b7;">'+parseFloat(actual.toFixed(6))+' ✓</span>';
@@ -240,29 +240,29 @@ MathMagician.registerChapter(6, {
               <button id="g11c6t2cos" style="background:rgba(99,102,241,0.15);color:#a5b4fc;padding:5px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:1px solid rgba(99,102,241,0.30);font-size:13px;">Cosine rule</button>
             </div>
             <div id="g11c6t2areaPanel">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">Area = ½·b·c·sinA (two sides + included angle)</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">Area = ½·b·c·sinA (two sides + included angle)</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side b</div><input id="g11c6t2ab" type="number" value="7" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side c</div><input id="g11c6t2ac" type="number" value="5" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle A (°)</div><input id="g11c6t2aA" type="number" value="30" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side b</div><input id="g11c6t2ab" type="number" value="7" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side c</div><input id="g11c6t2ac" type="number" value="5" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle A (°)</div><input id="g11c6t2aA" type="number" value="30" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g11c6t2areaBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
               </div>
             </div>
             <div id="g11c6t2sinePanel" style="display:none;">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">a/sinA = b/sinB: enter known side a, angle A, angle B → find b</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">a/sinA = b/sinB: enter known side a, angle A, angle B → find b</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side a</div><input id="g11c6t2sa" type="number" value="10" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle A (°)</div><input id="g11c6t2sA" type="number" value="45" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle B (°)</div><input id="g11c6t2sB" type="number" value="60" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side a</div><input id="g11c6t2sa" type="number" value="10" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle A (°)</div><input id="g11c6t2sA" type="number" value="45" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle B (°)</div><input id="g11c6t2sB" type="number" value="60" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g11c6t2sineBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Find b</button>
               </div>
             </div>
             <div id="g11c6t2cosPanel" style="display:none;">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">c² = a² + b² − 2ab·cosC (SAS): enter a, b, angle C → find c</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">c² = a² + b² − 2ab·cosC (SAS): enter a, b, angle C → find c</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side a</div><input id="g11c6t2ca" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side b</div><input id="g11c6t2cb" type="number" value="6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle C (°)</div><input id="g11c6t2cC" type="number" value="60" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side a</div><input id="g11c6t2ca" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Side b</div><input id="g11c6t2cb" type="number" value="6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle C (°)</div><input id="g11c6t2cC" type="number" value="60" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g11c6t2cosBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Find c</button>
               </div>
             </div>
@@ -285,7 +285,7 @@ MathMagician.registerChapter(6, {
                 const out=document.getElementById('g11c6t2Out');
                 if([b,c,A].some(isNaN)||b<=0||c<=0||A<=0||A>=180){out.innerHTML='<span style="color:#fca5a5;">Enter valid positive values (angle 0°–180°).</span>';return;}
                 const area=0.5*b*c*Math.sin(A*Math.PI/180);
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Area = ½·'+b+'·'+c+'·sin('+A+'°) = ½·'+b+'·'+c+'·'+f(Math.sin(A*Math.PI/180))+' = </span><span style="color:#6ee7b7;">'+f(area)+' units²</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Area = ½·'+b+'·'+c+'·sin('+A+'°) = ½·'+b+'·'+c+'·'+f(Math.sin(A*Math.PI/180))+' = </span><span style="color:#6ee7b7;">'+f(area)+' units²</span>';
               });
               document.getElementById('g11c6t2sineBtn').addEventListener('click',()=>{
                 const a=gv('g11c6t2sa'),A=gv('g11c6t2sA'),B=gv('g11c6t2sB');
@@ -293,7 +293,7 @@ MathMagician.registerChapter(6, {
                 if([a,A,B].some(isNaN)||a<=0||A<=0||B<=0||A+B>=180){out.innerHTML='<span style="color:#fca5a5;">Check values — angles must be positive and sum to less than 180°.</span>';return;}
                 const b=a*Math.sin(B*Math.PI/180)/Math.sin(A*Math.PI/180);
                 const C=180-A-B;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">b/sin B = a/sin A → b = a·sinB/sinA = '+a+'·'+f(Math.sin(B*Math.PI/180))+'/'+f(Math.sin(A*Math.PI/180))+'</span><br><span style="color:#6ee7b7;">b = '+f(b)+'</span>  <span style="color:rgba(221,225,240,0.50);">∠C = 180°−'+A+'°−'+B+'° = '+C+'°</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">b/sin B = a/sin A → b = a·sinB/sinA = '+a+'·'+f(Math.sin(B*Math.PI/180))+'/'+f(Math.sin(A*Math.PI/180))+'</span><br><span style="color:#6ee7b7;">b = '+f(b)+'</span>  <span style="color:rgba(221,225,240,0.62);">∠C = 180°−'+A+'°−'+B+'° = '+C+'°</span>';
               });
               document.getElementById('g11c6t2cosBtn').addEventListener('click',()=>{
                 const a=gv('g11c6t2ca'),b=gv('g11c6t2cb'),C=gv('g11c6t2cC');
@@ -301,7 +301,7 @@ MathMagician.registerChapter(6, {
                 if([a,b,C].some(isNaN)||a<=0||b<=0||C<=0||C>=180){out.innerHTML='<span style="color:#fca5a5;">Enter valid positive values.</span>';return;}
                 const c2=a*a+b*b-2*a*b*Math.cos(C*Math.PI/180);
                 const c=Math.sqrt(c2);
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">c² = '+a+'² + '+b+'² − 2('+a+')('+b+')cos('+C+'°) = '+f(a*a)+'+'+f(b*b)+'−'+f(2*a*b*Math.cos(C*Math.PI/180))+'</span><br><span style="color:rgba(221,225,240,0.50);">c² = '+f(c2)+'</span><br><span style="color:#6ee7b7;">c = '+f(c)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">c² = '+a+'² + '+b+'² − 2('+a+')('+b+')cos('+C+'°) = '+f(a*a)+'+'+f(b*b)+'−'+f(2*a*b*Math.cos(C*Math.PI/180))+'</span><br><span style="color:rgba(221,225,240,0.62);">c² = '+f(c2)+'</span><br><span style="color:#6ee7b7;">c = '+f(c)+'</span>';
               });
               setMode('area');
             })();
@@ -406,12 +406,12 @@ MathMagician.registerChapter(6, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter sin/cos/tan θ = a value — get the reference angle, the general solution, and all solutions in [0°; 360°].</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
                 <select id="g11c6t3fn" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="sin">sin θ =</option><option value="cos">cos θ =</option><option value="tan">tan θ =</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Value</div><input id="g11c6t3val" type="number" value="0.5" step="0.05" min="-3" max="3" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Value</div><input id="g11c6t3val" type="number" value="0.5" step="0.05" min="-3" max="3" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c6t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
             </div>
             <div id="g11c6t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -427,25 +427,25 @@ MathMagician.registerChapter(6, {
                 let html='';
                 if(fn==='sin'){
                   const alpha=Math.asin(val)*180/Math.PI;
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reference angle: α = sin⁻¹('+val+') = '+f(alpha)+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reference angle: α = sin⁻¹('+val+') = '+f(alpha)+'°</span><br>';
                   html+='<span style="color:#6ee7b7;">General solution: θ = '+f(alpha)+'° + 360°n &nbsp;or&nbsp; θ = '+f(180-alpha)+'° + 360°n, &nbsp;n ∈ ℤ</span><br>';
                   const sols=new Set();
                   [alpha,180-alpha].forEach(a=>{let s=a;while(s<0)s+=360;s=s%360;sols.add(f(s));let s2=s+360;if(s2<=360)sols.add(f(s2%360===0?360:s2));});
-                  html+='<span style="color:rgba(221,225,240,0.50);">Solutions in [0°; 360°]: </span><span style="color:#fcd34d;">'+[...sols].sort((a,b)=>a-b).join('°, ')+'°</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Solutions in [0°; 360°]: </span><span style="color:#fcd34d;">'+[...sols].sort((a,b)=>a-b).join('°, ')+'°</span>';
                 } else if(fn==='cos'){
                   const alpha=Math.acos(val)*180/Math.PI;
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reference angle: α = cos⁻¹('+val+') = '+f(alpha)+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reference angle: α = cos⁻¹('+val+') = '+f(alpha)+'°</span><br>';
                   html+='<span style="color:#6ee7b7;">General solution: θ = 360°n ± '+f(alpha)+'°, &nbsp;n ∈ ℤ</span><br>';
                   const sols=new Set();
                   [alpha,360-alpha].forEach(a=>{let s=((a%360)+360)%360;sols.add(f(s));});
-                  html+='<span style="color:rgba(221,225,240,0.50);">Solutions in [0°; 360°]: </span><span style="color:#fcd34d;">'+[...sols].sort((a,b)=>a-b).join('°, ')+'°</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Solutions in [0°; 360°]: </span><span style="color:#fcd34d;">'+[...sols].sort((a,b)=>a-b).join('°, ')+'°</span>';
                 } else {
                   const alpha=Math.atan(val)*180/Math.PI;
-                  html+='<span style="color:rgba(221,225,240,0.50);">Reference angle: α = tan⁻¹('+val+') = '+f(alpha)+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Reference angle: α = tan⁻¹('+val+') = '+f(alpha)+'°</span><br>';
                   html+='<span style="color:#6ee7b7;">General solution: θ = 180°n + '+f(alpha)+'°, &nbsp;n ∈ ℤ</span><br>';
                   const sols=new Set();
                   for(let n=-1;n<=2;n++){let s=180*n+alpha;s=((s%360)+360)%360;if(s>=0&&s<=360)sols.add(f(s));}
-                  html+='<span style="color:rgba(221,225,240,0.50);">Solutions in [0°; 360°]: </span><span style="color:#fcd34d;">'+[...sols].sort((a,b)=>a-b).join('°, ')+'°</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Solutions in [0°; 360°]: </span><span style="color:#fcd34d;">'+[...sols].sort((a,b)=>a-b).join('°, ')+'°</span>';
                 }
                 out.innerHTML=html;
               }

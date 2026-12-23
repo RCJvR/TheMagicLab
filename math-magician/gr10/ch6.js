@@ -55,17 +55,17 @@ MathMagician.registerChapter(6, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a, p, q for <strong>y = a(x − p)² + q</strong> — all key properties instantly.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
                 <input id="g10c6a" type="number" value="-1" step="0.5"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">p</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">p</div>
                 <input id="g10c6p" type="number" value="-1" step="0.5"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">q</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">q</div>
                 <input id="g10c6q" type="number" value="4" step="0.5"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -93,13 +93,13 @@ MathMagician.registerChapter(6, {
                 else { const sq=Math.sqrt(disc); xintStr='x = '+fmt(p+sq)+' and x = '+fmt(p-sq); }
                 const opens=a>0?'upward (minimum)':'downward (maximum)';
                 const range=a>0?'y ≥ '+fmt(q):'y ≤ '+fmt(q);
-                let html='<span style="color:rgba(221,225,240,0.50);">Equation: </span><span style="color:#fcd34d;">y = '+fmt(a)+'(x − ('+fmt(p)+'))² + '+fmt(q)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Opens: </span><span style="color:#fcd34d;">'+opens+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Vertex: </span><span style="color:#6ee7b7;">('+fmt(p)+' ; '+fmt(q)+')</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Axis of symmetry: </span><span style="color:#fcd34d;">x = '+fmt(p)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">y-intercept: </span><span style="color:#fcd34d;">y = '+fmt(yint)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">x-intercept(s): </span><span style="color:#fcd34d;">'+xintStr+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Range: </span><span style="color:#6ee7b7;">'+range+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Equation: </span><span style="color:#fcd34d;">y = '+fmt(a)+'(x − ('+fmt(p)+'))² + '+fmt(q)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Opens: </span><span style="color:#fcd34d;">'+opens+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Vertex: </span><span style="color:#6ee7b7;">('+fmt(p)+' ; '+fmt(q)+')</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Axis of symmetry: </span><span style="color:#fcd34d;">x = '+fmt(p)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">y-intercept: </span><span style="color:#fcd34d;">y = '+fmt(yint)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">x-intercept(s): </span><span style="color:#fcd34d;">'+xintStr+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Range: </span><span style="color:#6ee7b7;">'+range+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c6Btn').addEventListener('click',run);
@@ -116,8 +116,8 @@ MathMagician.registerChapter(6, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Choose a function type, adjust the parameters, and watch the graph update.</p>
             <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
               <button id="g10c6gmP" class="g10c6gm" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:rgba(99,102,241,0.30);color:#a5b4fc;">Parabola</button>
-              <button id="g10c6gmH" class="g10c6gm" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(221,225,240,0.50);">Hyperbola</button>
-              <button id="g10c6gmL" class="g10c6gm" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(221,225,240,0.50);">Linear</button>
+              <button id="g10c6gmH" class="g10c6gm" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(221,225,240,0.62);">Hyperbola</button>
+              <button id="g10c6gmL" class="g10c6gm" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(221,225,240,0.62);">Linear</button>
             </div>
             <div id="g10c6ginp" style="margin-bottom:10px;"></div>
             <canvas id="g10c6gcv" style="width:100%;max-width:520px;display:block;border-radius:8px;background:rgba(15,10,40,0.88);border:1px solid rgba(99,102,241,0.22);"></canvas>
@@ -249,7 +249,7 @@ MathMagician.registerChapter(6, {
 
               const inp=document.getElementById('g10c6ginp');
               const IS='width:64px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;';
-              const LS='font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;';
+              const LS='font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;';
               const BS='background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:6px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;align-self:flex-end;';
               function fld(id,l,v){return '<div><div style="'+LS+'">'+l+'</div><input id="'+id+'" type="number" value="'+v+'" step="0.5" style="'+IS+'"></div>';}
 
@@ -259,8 +259,8 @@ MathMagician.registerChapter(6, {
                 else if(mode==='hyp') h+=fld('g10c6gha2','a','2')+fld('g10c6ghp2','p','0')+fld('g10c6ghq2','q','0');
                 else h+=fld('g10c6glm','m (slope)','2')+fld('g10c6glc','c','−1'.replace('−','-'));
                 h+='<button id="g10c6gBtn" style="'+BS+'">Plot</button></div>';
-                if(mode==='para') h+='<div style="font-size:11px;color:rgba(221,225,240,0.38);margin-top:5px;">y = a(x − p)² + q &nbsp;|&nbsp; vertex: (p, q) &nbsp;|&nbsp; axis: x = p</div>';
-                if(mode==='hyp') h+='<div style="font-size:11px;color:rgba(221,225,240,0.38);margin-top:5px;">y = a/(x+p) + q &nbsp;|&nbsp; vertical asymptote: x = −p &nbsp;|&nbsp; horizontal: y = q</div>';
+                if(mode==='para') h+='<div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:5px;">y = a(x − p)² + q &nbsp;|&nbsp; vertex: (p, q) &nbsp;|&nbsp; axis: x = p</div>';
+                if(mode==='hyp') h+='<div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:5px;">y = a/(x+p) + q &nbsp;|&nbsp; vertical asymptote: x = −p &nbsp;|&nbsp; horizontal: y = q</div>';
                 inp.innerHTML=h;
                 document.getElementById('g10c6gBtn').addEventListener('click',plot);
                 inp.querySelectorAll('input').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')plot();}));
@@ -380,7 +380,7 @@ MathMagician.registerChapter(6, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a and q for <strong>y = a · sin/cos(x) + q</strong> — amplitude, range, max and min.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
                 <select id="g10c6tfn"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;">
                   <option value="sin">sin</option>
@@ -388,12 +388,12 @@ MathMagician.registerChapter(6, {
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
                 <input id="g10c6ta" type="number" value="2" step="0.5"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">q</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">q</div>
                 <input id="g10c6tq" type="number" value="-1" step="0.5"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -419,13 +419,13 @@ MathMagician.registerChapter(6, {
                 if(a<0){/*flip*/}
                 const actualMaxX=a>0?maxX:minX;
                 const actualMinX=a>0?minX:maxX;
-                let html='<span style="color:rgba(221,225,240,0.50);">Function: </span><span style="color:#fcd34d;">y = '+fmt(a)+'·'+fn+'(x) + '+fmt(q)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Amplitude: </span><span style="color:#fcd34d;">|a| = '+fmt(amp)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Period: </span><span style="color:#fcd34d;">360°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Maximum: </span><span style="color:#6ee7b7;">y = '+fmt(a>0?maxY:minY)+' at x = '+(a>0?maxX:minX)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Minimum: </span><span style="color:#fca5a5;">y = '+fmt(a>0?minY:maxY)+' at x = '+(a>0?minX:maxX)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Range: </span><span style="color:#6ee7b7;">['+fmt(Math.min(maxY,minY))+' ; '+fmt(Math.max(maxY,minY))+']</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Vertical shift: </span><span style="color:#fcd34d;">'+fmt(q)+(q>0?' (shifted up)':q<0?' (shifted down)':' (no shift)')+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Function: </span><span style="color:#fcd34d;">y = '+fmt(a)+'·'+fn+'(x) + '+fmt(q)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Amplitude: </span><span style="color:#fcd34d;">|a| = '+fmt(amp)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Period: </span><span style="color:#fcd34d;">360°</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Maximum: </span><span style="color:#6ee7b7;">y = '+fmt(a>0?maxY:minY)+' at x = '+(a>0?maxX:minX)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Minimum: </span><span style="color:#fca5a5;">y = '+fmt(a>0?minY:maxY)+' at x = '+(a>0?minX:maxX)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Range: </span><span style="color:#6ee7b7;">['+fmt(Math.min(maxY,minY))+' ; '+fmt(Math.max(maxY,minY))+']</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Vertical shift: </span><span style="color:#fcd34d;">'+fmt(q)+(q>0?' (shifted up)':q<0?' (shifted down)':' (no shift)')+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c6tBtn').addEventListener('click',run);
@@ -443,7 +443,7 @@ MathMagician.registerChapter(6, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Visualise exponential growth/decay and trig waves — adjust parameters to see the graph change.</p>
             <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
               <button id="g10c6gm2E" class="g10c6gm2" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:rgba(99,102,241,0.30);color:#a5b4fc;">Exponential</button>
-              <button id="g10c6gm2T" class="g10c6gm2" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(221,225,240,0.50);">Trig (sin/cos/tan)</button>
+              <button id="g10c6gm2T" class="g10c6gm2" style="padding:5px 13px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:rgba(221,225,240,0.62);">Trig (sin/cos/tan)</button>
             </div>
             <div id="g10c6ginp2" style="margin-bottom:10px;"></div>
             <canvas id="g10c6gcv2" style="width:100%;max-width:520px;display:block;border-radius:8px;background:rgba(15,10,40,0.88);border:1px solid rgba(99,102,241,0.22);"></canvas>
@@ -602,7 +602,7 @@ MathMagician.registerChapter(6, {
 
               const inp=document.getElementById('g10c6ginp2');
               const IS='background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;';
-              const LS='font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;';
+              const LS='font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;';
               const BS='background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:6px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;align-self:flex-end;';
               function fld(id,l,v,w){return '<div><div style="'+LS+'">'+l+'</div><input id="'+id+'" type="number" value="'+v+'" step="0.5" style="width:'+(w||64)+'px;'+IS+'"></div>';}
               function sel(id,l,opts){
@@ -616,11 +616,11 @@ MathMagician.registerChapter(6, {
                 if(mode==='exp'){
                   h+=fld('g10c6gea','a','3',60)+fld('g10c6geb','b (base)','2',64)+fld('g10c6geq','q','−1'.replace('−','-'),60);
                   h+='<button id="g10c6gBtn2" style="'+BS+'">Plot</button></div>';
-                  h+='<div style="font-size:11px;color:rgba(221,225,240,0.38);margin-top:5px;">y = a·bˣ + q &nbsp;|&nbsp; asymptote: y = q &nbsp;|&nbsp; b > 0, b ≠ 1</div>';
+                  h+='<div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:5px;">y = a·bˣ + q &nbsp;|&nbsp; asymptote: y = q &nbsp;|&nbsp; b > 0, b ≠ 1</div>';
                 } else {
                   h+=sel('g10c6gtfn3','function',['sin','cos','tan'])+fld('g10c6gta3','a','2',60)+fld('g10c6gtq3','q','−1'.replace('−','-'),60);
                   h+='<button id="g10c6gBtn2" style="'+BS+'">Plot</button></div>';
-                  h+='<div style="font-size:11px;color:rgba(221,225,240,0.38);margin-top:5px;">y = a·f(x) + q &nbsp;|&nbsp; x ∈ [0°; 360°]</div>';
+                  h+='<div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:5px;">y = a·f(x) + q &nbsp;|&nbsp; x ∈ [0°; 360°]</div>';
                 }
                 inp.innerHTML=h;
                 document.getElementById('g10c6gBtn2').addEventListener('click',plot);
@@ -847,7 +847,7 @@ MathMagician.registerChapter(6, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Choose a parent graph and adjust a and q — see the described transformation.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Parent graph</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Parent graph</div>
                 <select id="g10c6pgFn"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;">
                   <option value="sq">y = x²</option>
@@ -856,12 +856,12 @@ MathMagician.registerChapter(6, {
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div>
                 <input id="g10c6pgA" type="number" value="2" step="0.5"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">q</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">q</div>
                 <input id="g10c6pgQ" type="number" value="-3" step="0.5"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -881,10 +881,10 @@ MathMagician.registerChapter(6, {
                 const out=document.getElementById('g10c6pgOut');
                 if(isNaN(a)||isNaN(q)||a===0){out.innerHTML='<span style="color:#fca5a5;">Enter valid values (a ≠ 0).</span>';return;}
                 const label=fn==='sq'?'x²':fn==='hyp'?'1/x':'2ˣ';
-                let html='<span style="color:rgba(221,225,240,0.50);">Function: </span><span style="color:#fcd34d;">y = '+fmt(a)+'·'+label+' '+(q>=0?'+ '+fmt(q):'− '+fmt(Math.abs(q)))+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Orientation: </span><span style="color:#fcd34d;">'+(a>0?'same as parent graph':'reflected about the x-axis')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Stretch: </span><span style="color:#fcd34d;">'+(Math.abs(a)>1?'vertically stretched (narrower/steeper), factor '+fmt(Math.abs(a)):Math.abs(a)===1?'no stretch (same width)':'vertically compressed (wider/flatter), factor '+fmt(Math.abs(a)))+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Vertical shift: </span><span style="color:#fcd34d;">'+(q>0?fmt(q)+' units up':q<0?fmt(Math.abs(q))+' units down':'none')+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Function: </span><span style="color:#fcd34d;">y = '+fmt(a)+'·'+label+' '+(q>=0?'+ '+fmt(q):'− '+fmt(Math.abs(q)))+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Orientation: </span><span style="color:#fcd34d;">'+(a>0?'same as parent graph':'reflected about the x-axis')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Stretch: </span><span style="color:#fcd34d;">'+(Math.abs(a)>1?'vertically stretched (narrower/steeper), factor '+fmt(Math.abs(a)):Math.abs(a)===1?'no stretch (same width)':'vertically compressed (wider/flatter), factor '+fmt(Math.abs(a)))+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Vertical shift: </span><span style="color:#fcd34d;">'+(q>0?fmt(q)+' units up':q<0?fmt(Math.abs(q))+' units down':'none')+'</span><br>';
                 if(fn==='sq'){
                   html+='<span style="color:#6ee7b7;">Turning point: (0, '+fmt(q)+')</span>';
                 } else if(fn==='hyp'){

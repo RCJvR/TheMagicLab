@@ -66,7 +66,7 @@ MLX.ready(function () {
   function refresh() {
     ts.set(test);
     const cols = LIQ.map(l => [l[0], L(l[1]) + ' ' + num(l[2], 3)]).concat([['bend', L(T.bendIt)]]);
-    let html = '<thead><tr><th></th>' + cols.map(([, l]) => '<th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,.55);font-weight:600">' + l + '</th>').join('') + '</tr></thead><tbody>';
+    let html = '<thead><tr><th></th>' + cols.map(([, l]) => '<th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,0.62);font-weight:600">' + l + '</th>').join('') + '</tr></thead><tbody>';
     ORDER.forEach((_, i) => {
       html += '<tr style="border-top:1px solid rgba(255,255,255,.06);' + (i === cur ? 'background:rgba(255,255,255,.05)' : '') + '"><td style="padding:6px 8px;font-weight:700">' + String.fromCharCode(65 + i) + '</td>' +
         cols.map(([t]) => '<td style="padding:6px 8px;font-family:var(--fm,monospace);color:' + (seen[i][t] ? '#e2e8f0' : 'rgba(226,232,240,.25)') + '">' + (seen[i][t] ? result(P(i), t) : '·') + '</td>').join('') + '</tr>';

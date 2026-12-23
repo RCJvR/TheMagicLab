@@ -36,10 +36,10 @@
   .g8-mono { font-family: "JetBrains Mono", monospace; }
   .g8-steps { list-style: none; padding: 0; margin: 8px 0; font-size: 15.5px; }
   .g8-steps li { padding: 6px 2px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-family: "JetBrains Mono", monospace; overflow-wrap: anywhere; }
-  .g8-steps li .why { font-family: "Cabinet Grotesk", sans-serif; color: rgba(226,232,240,0.55); font-size: 13.5px; display: block; }
+  .g8-steps li .why { font-family: "Cabinet Grotesk", sans-serif; color: rgba(226,232,240,0.62); font-size: 13.5px; display: block; }
   .g8-table { border-collapse: collapse; margin: 8px 0; font: 600 15px "JetBrains Mono", monospace; }
   .g8-table th, .g8-table td { border: 1px solid rgba(255,255,255,0.14); padding: 5px 10px; text-align: center; min-width: 40px; }
-  .g8-table th { color: rgba(226,232,240,0.6); font-family: "Cabinet Grotesk", sans-serif; font-weight: 700; }
+  .g8-table th { color: rgba(226,232,240,0.62); font-family: "Cabinet Grotesk", sans-serif; font-weight: 700; }
   .g8-table td.hi { background: rgba(158,212,60,0.18); color: #ecfccb; }
   .g8-table input { width: 54px; font: inherit; text-align: center; background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 3px; }
   .g8-scroll { overflow-x: auto; }

@@ -48,9 +48,9 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Interest Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Compare <strong>simple</strong> vs <strong>compound</strong> interest — enter P, rate, and years.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Principal (R)</div><input id="g10c9p" type="number" value="5000" style="width:95px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (%)</div><input id="g10c9i" type="number" value="8" step="0.1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years</div><input id="g10c9n" type="number" value="3" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Principal (R)</div><input id="g10c9p" type="number" value="5000" style="width:95px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (%)</div><input id="g10c9i" type="number" value="8" step="0.1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years</div><input id="g10c9n" type="number" value="3" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c9Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
             </div>
             <div id="g10c9Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -66,10 +66,10 @@ MathMagician.registerChapter(9, {
                 const As=P*(1+i*n);
                 const Ac=P*Math.pow(1+i,n);
                 const diff=Ac-As;
-                let html='<span style="color:rgba(221,225,240,0.50);">Simple: A = P(1 + in) = '+P+'(1 + '+i+'×'+n+') = </span><span style="color:#fcd34d;">'+rand(As)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Compound: A = P(1+i)ⁿ = '+P+'(1+'+i+')^'+n+' = </span><span style="color:#6ee7b7;">'+rand(Ac)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Interest earned (compound): </span><span style="color:#fcd34d;">'+rand(Ac-P)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Compound earns </span><span style="color:#6ee7b7;">'+rand(diff)+' more</span><span style="color:rgba(221,225,240,0.50);"> than simple over '+n+' year'+(n!==1?'s':'')+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Simple: A = P(1 + in) = '+P+'(1 + '+i+'×'+n+') = </span><span style="color:#fcd34d;">'+rand(As)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Compound: A = P(1+i)ⁿ = '+P+'(1+'+i+')^'+n+' = </span><span style="color:#6ee7b7;">'+rand(Ac)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Interest earned (compound): </span><span style="color:#fcd34d;">'+rand(Ac-P)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Compound earns </span><span style="color:#6ee7b7;">'+rand(diff)+' more</span><span style="color:rgba(221,225,240,0.62);"> than simple over '+n+' year'+(n!==1?'s':'')+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c9Btn').addEventListener('click',run);
@@ -179,22 +179,22 @@ MathMagician.registerChapter(9, {
             </div>
             <div id="g10c9t2hpPanel">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Cash price (R)</div><input id="g10c9t2price" type="number" value="9000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Deposit (R)</div><input id="g10c9t2dep" type="number" value="900" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (% p.a.)</div><input id="g10c9t2rate" type="number" value="15" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years</div><input id="g10c9t2yrs" type="number" value="2" min="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Cash price (R)</div><input id="g10c9t2price" type="number" value="9000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Deposit (R)</div><input id="g10c9t2dep" type="number" value="900" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (% p.a.)</div><input id="g10c9t2rate" type="number" value="15" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years</div><input id="g10c9t2yrs" type="number" value="2" min="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c9t2hpBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
               </div>
             </div>
             <div id="g10c9t2cxPanel" style="display:none;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Amount</div><input id="g10c9t2amt" type="number" value="5300" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Direction</div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Amount</div><input id="g10c9t2amt" type="number" value="5300" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Direction</div>
                   <select id="g10c9t2dir" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                     <option value="to_foreign">Rand → Foreign</option>
                     <option value="to_rand">Foreign → Rand</option>
                   </select></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Exchange rate (R per 1 unit)</div><input id="g10c9t2exr" type="number" value="21.20" step="0.01" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Exchange rate (R per 1 unit)</div><input id="g10c9t2exr" type="number" value="21.20" step="0.01" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c9t2cxBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Convert</button>
               </div>
             </div>
@@ -213,9 +213,9 @@ MathMagician.registerChapter(9, {
                 const interest=loan*rate*yrs;
                 const total=loan+interest;
                 const monthly=total/(yrs*12);
-                let html='<span style="color:rgba(221,225,240,0.50);">Loan = price − deposit = '+R(price)+' − '+R(dep)+' = </span><span style="color:#fcd34d;">'+R(loan)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Total interest = '+R(loan)+' × '+rate+' × '+yrs+' = </span><span style="color:#fcd34d;">'+R(interest)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Total repayment = '+R(loan)+' + '+R(interest)+' = </span><span style="color:#fcd34d;">'+R(total)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Loan = price − deposit = '+R(price)+' − '+R(dep)+' = </span><span style="color:#fcd34d;">'+R(loan)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Total interest = '+R(loan)+' × '+rate+' × '+yrs+' = </span><span style="color:#fcd34d;">'+R(interest)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Total repayment = '+R(loan)+' + '+R(interest)+' = </span><span style="color:#fcd34d;">'+R(total)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Monthly instalment = '+R(total)+' ÷ '+(yrs*12)+' = '+R(monthly)+'</span>';
                 out.innerHTML=html;
               }
@@ -227,10 +227,10 @@ MathMagician.registerChapter(9, {
                 if(isNaN(amt)||isNaN(exr)||amt<=0||exr<=0){out.innerHTML='<span style="color:#fca5a5;">Enter positive values.</span>';return;}
                 if(dir==='to_foreign'){
                   const res=amt/exr;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+R(amt)+' ÷ '+exr+' (rate) = </span><span style="color:#6ee7b7;">'+res.toFixed(2)+' foreign currency units</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+R(amt)+' ÷ '+exr+' (rate) = </span><span style="color:#6ee7b7;">'+res.toFixed(2)+' foreign currency units</span>';
                 } else {
                   const res=amt*exr;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+amt.toFixed(2)+' × '+exr+' (rate) = </span><span style="color:#6ee7b7;">'+R(res)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+amt.toFixed(2)+' × '+exr+' (rate) = </span><span style="color:#6ee7b7;">'+R(res)+'</span>';
                 }
               }
               let mode='hp';
@@ -356,10 +356,10 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Inflation & Growth Time-Travel Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a current value, a growth rate, and a number of years — project forward or backward in time.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Value now</div><input id="g10c9ipv" type="number" value="16.50" step="0.01" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (% p.a.)</div><input id="g10c9ii" type="number" value="6" step="0.1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years</div><input id="g10c9in" type="number" value="4" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Direction</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Value now</div><input id="g10c9ipv" type="number" value="16.50" step="0.01" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (% p.a.)</div><input id="g10c9ii" type="number" value="6" step="0.1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years</div><input id="g10c9in" type="number" value="4" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Direction</div>
                 <select id="g10c9idir" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="fwd">Project forward (future value)</option>
                   <option value="back">Project backward (past value)</option>
@@ -381,12 +381,12 @@ MathMagician.registerChapter(9, {
                 let html='';
                 if(dir==='fwd'){
                   const A=P*Math.pow(1+i,n);
-                  html+='<span style="color:rgba(221,225,240,0.50);">A = P(1+i)ⁿ = '+P+'(1+'+i+')^'+n+' = </span><span style="color:#6ee7b7;">'+rand(A)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">In '+n+' year'+(n!==1?'s':'')+', the value grows from '+rand(P)+' to '+rand(A)+'</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">A = P(1+i)ⁿ = '+P+'(1+'+i+')^'+n+' = </span><span style="color:#6ee7b7;">'+rand(A)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">In '+n+' year'+(n!==1?'s':'')+', the value grows from '+rand(P)+' to '+rand(A)+'</span>';
                 } else {
                   const P0=P/Math.pow(1+i,n);
-                  html+='<span style="color:rgba(221,225,240,0.50);">P = A(1+i)⁻ⁿ = '+P+' ÷ (1+'+i+')^'+n+' = </span><span style="color:#6ee7b7;">'+rand(P0)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">'+n+' year'+(n!==1?'s':'')+' ago, the estimated value was '+rand(P0)+'</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">P = A(1+i)⁻ⁿ = '+P+' ÷ (1+'+i+')^'+n+' = </span><span style="color:#6ee7b7;">'+rand(P0)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">'+n+' year'+(n!==1?'s':'')+' ago, the estimated value was '+rand(P0)+'</span>';
                 }
                 out.innerHTML=html;
               }
@@ -495,17 +495,17 @@ MathMagician.registerChapter(9, {
             </div>
             <div id="g10c9srRatePanel">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P</div><input id="g10c9srP1" type="number" value="8000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A</div><input id="g10c9srA1" type="number" value="10368.30" step="0.01" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years n</div><input id="g10c9srN1" type="number" value="3" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P</div><input id="g10c9srP1" type="number" value="8000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A</div><input id="g10c9srA1" type="number" value="10368.30" step="0.01" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Years n</div><input id="g10c9srN1" type="number" value="3" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
                 <button id="g10c9srBtn1" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
               </div>
             </div>
             <div id="g10c9srTimePanel" style="display:none;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P</div><input id="g10c9srP2" type="number" value="5000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Target A</div><input id="g10c9srA2" type="number" value="7000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (%)</div><input id="g10c9srI2" type="number" value="8" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P</div><input id="g10c9srP2" type="number" value="5000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Target A</div><input id="g10c9srA2" type="number" value="7000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Rate (%)</div><input id="g10c9srI2" type="number" value="8" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
                 <button id="g10c9srBtn2" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Find n by trial</button>
               </div>
             </div>
@@ -528,7 +528,7 @@ MathMagician.registerChapter(9, {
                 const out=document.getElementById('g10c9srOut');
                 if([P,A,n].some(isNaN)||P<=0||A<=0||n<=0){out.innerHTML='<span style="color:#fca5a5;">Enter positive values.</span>';return;}
                 const i=Math.pow(A/P,1/n)-1;
-                let html='<span style="color:rgba(221,225,240,0.50);">i = (A/P)^(1/n) − 1 = ('+rand(A)+'/'+rand(P)+')^(1/'+n+') − 1</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">i = (A/P)^(1/n) − 1 = ('+rand(A)+'/'+rand(P)+')^(1/'+n+') − 1</span><br>';
                 html+='<span style="color:#6ee7b7;">i ≈ '+(i*100).toFixed(2)+'% per annum</span>';
                 out.innerHTML=html;
               }
@@ -540,7 +540,7 @@ MathMagician.registerChapter(9, {
                 if([P,target,i].some(isNaN)||P<=0||target<=P||i<=0){out.innerHTML='<span style="color:#fca5a5;">Target A must be greater than P, and all values positive.</span>';return;}
                 let html='';
                 let n=0,A=P;
-                while(A<target&&n<200){n++;A=P*Math.pow(1+i,n);html+='<span style="color:rgba(221,225,240,0.50);">n='+n+': '+rand(P)+'×(1+'+i+')^'+n+' = </span><span style="color:'+(A>=target?'#6ee7b7':'rgba(221,225,240,0.5)')+'">'+rand(A)+'</span><br>';}
+                while(A<target&&n<200){n++;A=P*Math.pow(1+i,n);html+='<span style="color:rgba(221,225,240,0.62);">n='+n+': '+rand(P)+'×(1+'+i+')^'+n+' = </span><span style="color:'+(A>=target?'#6ee7b7':'rgba(221,225,240,0.5)')+'">'+rand(A)+'</span><br>';}
                 html+='<span style="color:#6ee7b7;">Smallest whole number of years needed: n = '+n+'</span>';
                 out.innerHTML=html;
               }

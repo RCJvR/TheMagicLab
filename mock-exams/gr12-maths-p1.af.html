@@ -16,7 +16,7 @@
 <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
 <link rel="stylesheet" href="../math-magician/figs.css">
 <style>
-.mx-main{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+.mx-main{width:100%;min-width:0;box-sizing:border-box;max-width:920px;margin:0 auto;padding:28px 20px 80px}
 .mx-head{border-bottom:1px solid var(--line-hard,rgba(255,255,255,.12));padding-bottom:16px;margin-bottom:18px}
 .mx-kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3,rgba(210,218,245,.55))}
 .tt-brand{display:inline-flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-0.025em}
@@ -37,12 +37,12 @@
 .mx-qh{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:17px;margin-bottom:8px}
 .mx-qt{font-weight:600;color:var(--text-2,#cfd6ee)}
 .mx-intro{font-size:16px;line-height:1.7;margin:6px 0 10px;color:var(--text-2,#d6dcf2)}
-.mx-p{display:grid;grid-template-columns:64px 1fr 44px;gap:10px;align-items:start;padding:5px 0;font-size:16px;line-height:1.65}
+.mx-p{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:5px 0;font-size:16px;line-height:1.65}
 .mx-n{font-weight:700;color:var(--text-3,rgba(210,218,245,.7))}
 .mx-m{text-align:right;white-space:nowrap;color:var(--text-3,rgba(210,218,245,.7))}
 .mx-qtot{text-align:right;font-weight:800;margin-top:4px}
 .mx-grand{text-align:right;font-weight:800;font-size:18px;margin-top:26px}
-.mx-memo .mx-p{grid-template-columns:64px 1fr 44px}
+.mx-memo .mx-p{grid-template-columns:64px minmax(0,1fr) 44px}
 .mx-memo .mx-ans{color:var(--text-1,#e7ebf8)}
 .mx-memonote{font-size:14px;color:var(--text-3,rgba(210,218,245,.65));margin-bottom:10px}
 .mx-info{font-size:15px;line-height:1.7}
@@ -52,7 +52,10 @@
 .mx-main table.mx-data{border-collapse:collapse;margin:8px 0;font-size:15px}
 .mx-main table.mx-data td,.mx-main table.mx-data th{border:1px solid var(--line-hard,rgba(255,255,255,.18));padding:5px 10px;text-align:center}
 .mx-main .mf-fig{margin:8px 0}
-@media (max-width:600px){.mx-p{grid-template-columns:44px 1fr 36px}.mx-title{font-size:24px}}
+.mx-main svg,.mx-main img{max-width:100%}
+.mx-kicker{overflow-wrap:anywhere}
+@media (max-width:700px){.mx-main table{display:block;max-width:100%;overflow-x:auto}.mx-main mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}}
+@media (max-width:600px){.mx-p{grid-template-columns:44px minmax(0,1fr) 36px}.mx-title{font-size:24px}}
 @media print{
   .ml-nav,.mx-tabs,.mx-actions,.ml-contact,#contact-button{display:none!important}
   body{background:#fff!important;color:#000!important}

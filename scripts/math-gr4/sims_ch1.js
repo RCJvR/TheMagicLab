@@ -143,7 +143,7 @@ exports.s104 = function (L, root) {
     const X = m => 60 + (m - lo) / place * 520;
     let h = '<line x1="60" y1="100" x2="580" y2="100" stroke="#e2e8f0" stroke-width="3"/>';
     [[lo, 1], [mid, 0], [hi, 1]].forEach(([m, big]) => { h += '<line x1="' + X(m) + '" y1="' + (big ? 86 : 92) + '" x2="' + X(m) + '" y2="' + (big ? 114 : 108) + '" stroke="' + (big ? '#e2e8f0' : 'rgba(226,232,240,.5)') + '" stroke-width="3"/><text x="' + X(m) + '" y="140" text-anchor="middle" fill="' + (big ? '#fff' : 'rgba(226,232,240,.55)') + '" font-size="' + (big ? 20 : 15) + '" font-weight="800">' + fmt(m) + '</text>'; });
-    h += '<text x="' + X(mid) + '" y="160" text-anchor="middle" fill="rgba(226,232,240,.5)" font-size="12">' + L.halfway + '</text>';
+    h += '<text x="' + X(mid) + '" y="160" text-anchor="middle" fill="rgba(226,232,240,0.62)" font-size="12">' + L.halfway + '</text>';
     h += '<circle cx="' + X(n) + '" cy="100" r="10" fill="#fde047"/><text x="' + X(n) + '" y="70" text-anchor="middle" fill="#fde047" font-size="20" font-weight="900">' + fmt(n) + '</text>';
     h += '<path d="M' + X(n) + ' 46 Q' + ((X(n) + X(r)) / 2) + ' 14 ' + X(r) + ' 80" fill="none" stroke="#9ed43c" stroke-width="3" marker-end="url(#g4arr)"/>';
     svg.innerHTML = '<defs><marker id="g4arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#9ed43c"/></marker></defs>' + h;

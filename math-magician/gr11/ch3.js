@@ -49,9 +49,9 @@ MathMagician.registerChapter(3, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Quadratic Sequence Finder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the first three terms — get the second difference, a, b, c, the general term Tₙ, and the next four terms.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₁</div><input id="g11c3t1" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₂</div><input id="g11c3t2" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₃</div><input id="g11c3t3" type="number" value="15" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₁</div><input id="g11c3t1" type="number" value="3" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₂</div><input id="g11c3t2" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">T₃</div><input id="g11c3t3" type="number" value="15" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Find Tₙ</button>
             </div>
             <div id="g11c3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -75,12 +75,12 @@ MathMagician.registerChapter(3, {
                 const c=T1-a-b;
                 const terms=[T1,T2,T3];
                 for(let n=4;n<=7;n++) terms.push(a*n*n+b*n+c);
-                let html='<span style="color:rgba(221,225,240,0.50);">1st differences: '+(T2-T1)+', '+(T3-T2)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">2nd difference: '+d2nd+' → a = '+d2nd+'/2 = '+f(a)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">b = 1st diff − 3a = '+d1+' − '+f(3*a)+' = '+f(b)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">c = T₁ − a − b = '+T1+' − '+f(a)+' − '+f(b)+' = '+f(c)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">1st differences: '+(T2-T1)+', '+(T3-T2)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">2nd difference: '+d2nd+' → a = '+d2nd+'/2 = '+f(a)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">b = 1st diff − 3a = '+d1+' − '+f(3*a)+' = '+f(b)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">c = T₁ − a − b = '+T1+' − '+f(a)+' − '+f(b)+' = '+f(c)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Tₙ = '+f(a)+'n²'+sgn(b,false)+'n'+sgn(c,false)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Terms: </span><span style="color:#fcd34d;">'+terms.map((v,i)=>'T'+(i+1)+'='+f(v)).join(', ')+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Terms: </span><span style="color:#fcd34d;">'+terms.map((v,i)=>'T'+(i+1)+'='+f(v)).join(', ')+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c3Btn').addEventListener('click',calc);
@@ -195,10 +195,10 @@ MathMagician.registerChapter(3, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Term Number Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a, b, c for Tₙ = an² + bn + c and a target value — solve for n.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c3t2a" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c3t2b" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c3t2c" type="number" value="0" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Target Tₙ = ?</div><input id="g11c3t2target" type="number" value="80" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c3t2a" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c3t2b" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div><input id="g11c3t2c" type="number" value="0" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Target Tₙ = ?</div><input id="g11c3t2target" type="number" value="80" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c3t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve for n</button>
             </div>
             <div id="g11c3t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -215,9 +215,9 @@ MathMagician.registerChapter(3, {
                 // an² + bn + (c−T) = 0
                 const A=a,B=b,C=c-T;
                 const D=B*B-4*A*C;
-                let html='<span style="color:rgba(221,225,240,0.50);">'+f(a)+'n² + '+f(b)+'n + '+f(c)+' = '+T+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">→ '+f(a)+'n² + '+f(b)+'n + '+f(c-T)+' = 0</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Δ = ('+f(b)+')² − 4('+f(a)+')('+f(c-T)+') = '+f(D)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">'+f(a)+'n² + '+f(b)+'n + '+f(c)+' = '+T+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">→ '+f(a)+'n² + '+f(b)+'n + '+f(c-T)+' = 0</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Δ = ('+f(b)+')² − 4('+f(a)+')('+f(c-T)+') = '+f(D)+'</span><br>';
                 if(D<0){out.innerHTML=html+'<span style="color:#fca5a5;">No real solution — this value is not in the sequence.</span>';return;}
                 const sq=Math.sqrt(D);
                 const n1=(-B+sq)/(2*A),n2=(-B-sq)/(2*A);
@@ -226,9 +226,9 @@ MathMagician.registerChapter(3, {
                     const ni=Math.round(n);
                     html+='<span style="color:#6ee7b7;">n = '+ni+' ✓ → T₍'+ni+'₎ = '+f(a*ni*ni+b*ni+c)+'</span><br>';
                   } else if(n>0){
-                    html+='<span style="color:rgba(221,225,240,0.50);">n = '+f(n)+' — not a positive integer, reject</span><br>';
+                    html+='<span style="color:rgba(221,225,240,0.62);">n = '+f(n)+' — not a positive integer, reject</span><br>';
                   } else {
-                    html+='<span style="color:rgba(221,225,240,0.50);">n = '+f(n)+' — negative, reject</span><br>';
+                    html+='<span style="color:rgba(221,225,240,0.62);">n = '+f(n)+' — negative, reject</span><br>';
                   }
                 });
                 out.innerHTML=html;
@@ -337,7 +337,7 @@ MathMagician.registerChapter(3, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Round-Robin Matches Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the number of teams in a group (every team plays every other team once) — see the quadratic pattern and the number of matches.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Number of teams (n)</div><input id="g11c3t3n" type="number" value="6" min="2" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Number of teams (n)</div><input id="g11c3t3n" type="number" value="6" min="2" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c3t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate matches</button>
             </div>
             <div id="g11c3t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -350,8 +350,8 @@ MathMagician.registerChapter(3, {
                 const seqTerms=[];
                 for(let k=2;k<=Math.min(n+1,7);k++) seqTerms.push(k*(k-1)/2);
                 const matches=n*(n-1)/2;
-                let html='<span style="color:rgba(221,225,240,0.50);">Sequence of matches for 2,3,4,…teams: '+seqTerms.join(', ')+(n+1>7?', …':'')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">General term: Tₙ = n(n−1)/2</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Sequence of matches for 2,3,4,…teams: '+seqTerms.join(', ')+(n+1>7?', …':'')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">General term: Tₙ = n(n−1)/2</span><br>';
                 html+='<span style="color:#6ee7b7;">With '+n+' teams: T'+n+' = '+n+'('+(n-1)+')/2 = '+matches+' matches</span>';
                 out.innerHTML=html;
               }

@@ -33,12 +33,12 @@ MathMagician.registerChapter(6, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Funksienotasie en Tabel van Waardes</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer 'n lineêre funksie f(x) = mx + c in. Genereer 'n tabel van waardes, bepaal f(x) vir enige toevoer, en los op vir x gegewe f(x).</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer 'n lineêre funksie f(x) = mx + c in. Genereer 'n tabel van waardes, bepaal f(x) vir enige toevoer, en los op vir x gegewe f(x).</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">m (gradiënt)</label><input id="fnM" type="number" value="3" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">c (y-afsnit)</label><input id="fnC" type="number" value="-1" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Evalueer f(x): x=</label><input id="fnX" type="number" value="4" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Los op: f(x)=</label><input id="fnY" type="number" value="11" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">m (gradiënt)</label><input id="fnM" type="number" value="3" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">c (y-afsnit)</label><input id="fnC" type="number" value="-1" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Evalueer f(x): x=</label><input id="fnX" type="number" value="4" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Los op: f(x)=</label><input id="fnY" type="number" value="11" step="any" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
             </div>
             <div id="fnTable" style="overflow-x:auto;margin-bottom:10px;"></div>
             <div id="fnOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -58,11 +58,11 @@ MathMagician.registerChapter(6, {
               // Table
               var th=xs.map(function(x){return '<th style="padding:4px 10px;color:#fbbf24;font-size:11px;">'+x+'</th>';}).join('');
               var td=xs.map(function(x){return '<td style="padding:4px 10px;color:#6ee7b7;font-size:11px;">'+f(x)+'</td>';}).join('');
-              document.getElementById('fnTable').innerHTML='<table style="border-collapse:collapse;font-family:JetBrains Mono,monospace;font-size:11px;"><tr><th style="padding:4px 10px;color:rgba(221,225,240,0.45);">x</th>'+th+'</tr><tr><th style="padding:4px 10px;color:rgba(221,225,240,0.45);">f(x)</th>'+td+'</tr></table>';
+              document.getElementById('fnTable').innerHTML='<table style="border-collapse:collapse;font-family:JetBrains Mono,monospace;font-size:11px;"><tr><th style="padding:4px 10px;color:rgba(221,225,240,0.62);">x</th>'+th+'</tr><tr><th style="padding:4px 10px;color:rgba(221,225,240,0.62);">f(x)</th>'+td+'</tr></table>';
               var lines=[];
-              lines.push('<div><span style="color:rgba(221,225,240,0.45);">Funksie: </span><span style="color:#fbbf24;font-weight:700;">'+funcStr+'</span></div>');
-              if(!isNaN(xVal)){lines.push('<div><span style="color:rgba(221,225,240,0.45);">f('+xVal+') = '+m+'('+xVal+')+'+c+' = </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+f(xVal)+'</span></div>');}
-              if(!isNaN(yVal)&&m!==0){var sol=(yVal-c)/m;lines.push('<div><span style="color:rgba(221,225,240,0.45);">f(x)='+yVal+' → '+m+'x'+cStr+' = '+yVal+' → x = </span><span style="color:#a5b4fc;font-size:15px;font-weight:700;">'+sol+'</span></div>');}
+              lines.push('<div><span style="color:rgba(221,225,240,0.62);">Funksie: </span><span style="color:#fbbf24;font-weight:700;">'+funcStr+'</span></div>');
+              if(!isNaN(xVal)){lines.push('<div><span style="color:rgba(221,225,240,0.62);">f('+xVal+') = '+m+'('+xVal+')+'+c+' = </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+f(xVal)+'</span></div>');}
+              if(!isNaN(yVal)&&m!==0){var sol=(yVal-c)/m;lines.push('<div><span style="color:rgba(221,225,240,0.62);">f(x)='+yVal+' → '+m+'x'+cStr+' = '+yVal+' → x = </span><span style="color:#a5b4fc;font-size:15px;font-weight:700;">'+sol+'</span></div>');}
               else if(m===0&&!isNaN(yVal)){lines.push('<div style="color:#fca5a5;">m = 0: konstante funksie, kan nie vir x oplos nie tensy f(x) = '+c+'.</div>');}
               document.getElementById('fnOut').innerHTML=lines.join('');
             }
@@ -111,11 +111,11 @@ MathMagician.registerChapter(6, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>Om enige funksie te skets, maak altyd eers 'n tabel van waardes. Gebruik ten minste 5 punte vir akkuraatheid.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Parabool-verkenner</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Verstel a, p, q in y = a(x&#8722;p)&#178; + q. Draaipunt, afsnitte en bereik werk regstreeks op.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Verstel a, p, q in y = a(x&#8722;p)&#178; + q. Draaipunt, afsnitte en bereik werk regstreeks op.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">a</label><input id="pra2" type="number" value="-1" step="0.5" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">p</label><input id="prp2" type="number" value="2" step="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">q</label><input id="prq2" type="number" value="4" step="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">a</label><input id="pra2" type="number" value="-1" step="0.5" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">p</label><input id="prp2" type="number" value="2" step="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">q</label><input id="prq2" type="number" value="4" step="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
             </div>
             <canvas id="parCanvas2" width="300" height="180" style="width:100%;max-width:300px;border-radius:8px;background:#0f0e1a;display:block;margin-bottom:10px;"></canvas>
             <div id="prOut2" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:1.9;"></div>
@@ -145,11 +145,11 @@ MathMagician.registerChapter(6, {
               xInts.forEach(function(xi){ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(x2p(xi),y2p(0),3,0,2*Math.PI);ctx.fill();});
               var r=function(v){return Math.round(v*100)/100;};
               document.getElementById('prOut2').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:110px;display:inline-block;">Draaipunt:</span><span style="color:#fcd34d;">('+p+', '+q+') '+(a>0?'↑ Min':'↓ Maks')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:110px;display:inline-block;">As:</span><span style="color:#a5b4fc;">x = '+p+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:110px;display:inline-block;">y-afsnit:</span><span style="color:#6ee7b7;">(0, '+r(yi)+')</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:110px;display:inline-block;">x-afsnit(te):</span><span style="color:#f59e0b;">'+(xInts.length?xInts.map(r).join(', '):'Geen')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:110px;display:inline-block;">Bereik:</span><span style="color:#a5b4fc;">'+(a>0?'y ≥ '+q:'y ≤ '+q)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">Draaipunt:</span><span style="color:#fcd34d;">('+p+', '+q+') '+(a>0?'↑ Min':'↓ Maks')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">As:</span><span style="color:#a5b4fc;">x = '+p+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">y-afsnit:</span><span style="color:#6ee7b7;">(0, '+r(yi)+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">x-afsnit(te):</span><span style="color:#f59e0b;">'+(xInts.length?xInts.map(r).join(', '):'Geen')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">Bereik:</span><span style="color:#a5b4fc;">'+(a>0?'y ≥ '+q:'y ≤ '+q)+'</span></div>',
               ].join('');
             }
             ['pra2','prp2','prq2'].forEach(function(id){document.getElementById(id).addEventListener('input',update);});

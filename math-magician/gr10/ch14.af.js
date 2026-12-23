@@ -55,10 +55,10 @@ MathMagician.registerChapter(14, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn-diagramberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die totale uitkomsruimte en gebeurtenistellings in — kry al die streke en sleutelwaarskynlikhede.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Totaal n(S)</div><input id="g10c14ns" type="number" value="30" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A)</div><input id="g10c14na" type="number" value="18" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(B)</div><input id="g10c14nb" type="number" value="12" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A∩B)</div><input id="g10c14nab" type="number" value="5" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Totaal n(S)</div><input id="g10c14ns" type="number" value="30" min="1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A)</div><input id="g10c14na" type="number" value="18" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(B)</div><input id="g10c14nb" type="number" value="12" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">n(A∩B)</div><input id="g10c14nab" type="number" value="5" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c14Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
             </div>
             <div id="g10c14Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -76,16 +76,16 @@ MathMagician.registerChapter(14, {
                 if(nAB>nA||nAB>nB||nA>nS||nB>nS){out.innerHTML='<span style="color:#fca5a5;">Kontroleer waardes: n(A∩B) kan nie n(A) of n(B) oorskry nie; nie een kan n(S) oorskry nie.</span>';return;}
                 const aOnly=nA-nAB,bOnly=nB-nAB,aUnionB=nA+nB-nAB,neither=nS-aUnionB;
                 if(neither<0){out.innerHTML='<span style="color:#fca5a5;">n(A) + n(B) − n(A∩B) oorskry n(S) — kontroleer waardes.</span>';return;}
-                let html='<span style="color:rgba(221,225,240,0.50);">n(slegs A) = '+nA+'−'+nAB+' = </span><span style="color:#fcd34d;">'+aOnly+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">n(slegs B) = '+nB+'−'+nAB+' = </span><span style="color:#fcd34d;">'+bOnly+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">n(geeneen) = </span><span style="color:#fcd34d;">'+neither+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">n(A∪B) = '+nA+'+'+nB+'−'+nAB+' = </span><span style="color:#6ee7b7;">'+aUnionB+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(A) = </span><span style="color:#6ee7b7;">'+fr(nA,nS)+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(B) = </span><span style="color:#6ee7b7;">'+fr(nB,nS)+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(A∩B) = </span><span style="color:#6ee7b7;">'+fr(nAB,nS)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(A∪B) = </span><span style="color:#6ee7b7;">'+fr(aUnionB,nS)+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">P(geeneen) = </span><span style="color:#6ee7b7;">'+fr(neither,nS)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Wedersyds uitsluitend? </span><span style="color:'+(nAB===0?'#6ee7b7':'#fca5a5')+'">'+(nAB===0?'Ja — n(A∩B) = 0':'Nee — n(A∩B) = '+nAB)+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">n(slegs A) = '+nA+'−'+nAB+' = </span><span style="color:#fcd34d;">'+aOnly+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">n(slegs B) = '+nB+'−'+nAB+' = </span><span style="color:#fcd34d;">'+bOnly+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">n(geeneen) = </span><span style="color:#fcd34d;">'+neither+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">n(A∪B) = '+nA+'+'+nB+'−'+nAB+' = </span><span style="color:#6ee7b7;">'+aUnionB+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(A) = </span><span style="color:#6ee7b7;">'+fr(nA,nS)+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(B) = </span><span style="color:#6ee7b7;">'+fr(nB,nS)+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(A∩B) = </span><span style="color:#6ee7b7;">'+fr(nAB,nS)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(A∪B) = </span><span style="color:#6ee7b7;">'+fr(aUnionB,nS)+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">P(geeneen) = </span><span style="color:#6ee7b7;">'+fr(neither,nS)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Wedersyds uitsluitend? </span><span style="color:'+(nAB===0?'#6ee7b7':'#fca5a5')+'">'+(nAB===0?'Ja — n(A∩B) = 0':'Nee — n(A∩B) = '+nAB)+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c14Btn').addEventListener('click',calc);
@@ -204,26 +204,26 @@ MathMagician.registerChapter(14, {
               <button id="g10c14t2atleast" style="background:rgba(99,102,241,0.15);color:#a5b4fc;padding:5px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:1px solid rgba(99,102,241,0.30);font-size:13px;">Ten minste een</button>
             </div>
             <div id="g10c14t2addPanel">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">Voer enige 3 van die 4 waardes in — laat die onbekende leeg of as 0.</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">Voer enige 3 van die 4 waardes in — laat die onbekende leeg of as 0.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pa" type="number" step="0.01" min="0" max="1" value="0.6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0.4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0.2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∪B)</div><input id="g10c14t2paub" type="number" step="0.01" min="0" max="1" placeholder="?" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pa" type="number" step="0.01" min="0" max="1" value="0.6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0.4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0.2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∪B)</div><input id="g10c14t2paub" type="number" step="0.01" min="0" max="1" placeholder="?" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2addBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
               </div>
             </div>
             <div id="g10c14t2compPanel" style="display:none;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pcomp" type="number" step="0.01" min="0" max="1" value="0.35" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pcomp" type="number" step="0.01" min="0" max="1" value="0.35" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2compBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
               </div>
             </div>
             <div id="g10c14t2atlPanel" style="display:none;">
-              <p style="color:rgba(221,225,240,0.55);font-size:12px;margin-bottom:8px;">P(ten minste een sukses) = 1 − P(geeneen). Voer P(sukses in een poging) en die aantal onafhanklike pogings in.</p>
+              <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">P(ten minste een sukses) = 1 − P(geeneen). Voer P(sukses in een poging) en die aantal onafhanklike pogings in.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(sukses)</div><input id="g10c14t2pp" type="number" step="0.01" min="0.01" max="0.99" value="0.35" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Pogings (n)</div><input id="g10c14t2pn" type="number" value="2" min="1" max="10" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(sukses)</div><input id="g10c14t2pp" type="number" step="0.01" min="0.01" max="0.99" value="0.35" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Pogings (n)</div><input id="g10c14t2pn" type="number" value="2" min="1" max="10" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2atlBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
               </div>
             </div>
@@ -257,22 +257,22 @@ MathMagician.registerChapter(14, {
                 if(!inp.value||inp.value===''){
                   if(pa===null||pb===null||pab===null){out.innerHTML='<span style="color:#fca5a5;">Voer P(A), P(B), en P(A∩B) in om P(A∪B) te vind.</span>';return;}
                   const res=pa+pb-pab;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+rule+'<br>= '+pa+' + '+pb+' − '+pab+' = </span><span style="color:#6ee7b7;">P(A∪B) = '+f(res)+'</span><br>'+(pab===0?'<span style="color:#fcd34d;">Gebeurtenisse is wedersyds uitsluitend (P(A∩B)=0)</span>':'');
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+rule+'<br>= '+pa+' + '+pb+' − '+pab+' = </span><span style="color:#6ee7b7;">P(A∪B) = '+f(res)+'</span><br>'+(pab===0?'<span style="color:#fcd34d;">Gebeurtenisse is wedersyds uitsluitend (P(A∩B)=0)</span>':'');
                 } else if(!document.getElementById('g10c14t2pab').value||pab===null){
                   if(pa===null||pb===null||paub===null){out.innerHTML='<span style="color:#fca5a5;">Voer P(A), P(B), P(A∪B) in om P(A∩B) te vind.</span>';return;}
                   const res=pa+pb-paub;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+rule+' → P(A∩B) = P(A)+P(B)−P(A∪B)<br>= '+pa+'+'+pb+'−'+paub+' = </span><span style="color:#6ee7b7;">P(A∩B) = '+f(res)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+rule+' → P(A∩B) = P(A)+P(B)−P(A∪B)<br>= '+pa+'+'+pb+'−'+paub+' = </span><span style="color:#6ee7b7;">P(A∩B) = '+f(res)+'</span>';
                 } else {
                   if(pa===null||pb===null||pab===null||paub===null){out.innerHTML='<span style="color:#fca5a5;">Laat presies een veld leeg om dit op te los.</span>';return;}
                   const lhs=paub,rhs=pa+pb-pab;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Kontroleer: '+pa+'+'+pb+'−'+pab+' = </span><span style="color:'+(Math.abs(lhs-rhs)<0.001?'#6ee7b7':'#fca5a5')+'">'+(Math.abs(lhs-rhs)<0.001?'✓ Konsekwent ('+f(rhs)+')':'✗ Onkonsekwent: LK='+f(lhs)+' RK='+f(rhs))+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Kontroleer: '+pa+'+'+pb+'−'+pab+' = </span><span style="color:'+(Math.abs(lhs-rhs)<0.001?'#6ee7b7':'#fca5a5')+'">'+(Math.abs(lhs-rhs)<0.001?'✓ Konsekwent ('+f(rhs)+')':'✗ Onkonsekwent: LK='+f(lhs)+' RK='+f(rhs))+'</span>';
                 }
               });
               document.getElementById('g10c14t2compBtn').addEventListener('click',()=>{
                 const p=gv('g10c14t2pcomp');
                 const out=document.getElementById('g10c14t2Out');
                 if(p===null||p<0||p>1){out.innerHTML='<span style="color:#fca5a5;">Voer ’n waarskynlikheid tussen 0 en 1 in.</span>';return;}
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">P(A\\') = 1 − P(A) = 1 − '+p+' = </span><span style="color:#6ee7b7;">'+f(1-p)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">P(A\\') = 1 − P(A) = 1 − '+p+' = </span><span style="color:#6ee7b7;">'+f(1-p)+'</span>';
               });
               document.getElementById('g10c14t2atlBtn').addEventListener('click',()=>{
                 const p=gv('g10c14t2pp'),n=parseInt(document.getElementById('g10c14t2pn').value);
@@ -280,8 +280,8 @@ MathMagician.registerChapter(14, {
                 if(p===null||p<=0||p>=1||isNaN(n)||n<1){out.innerHTML='<span style="color:#fca5a5;">Voer ’n geldige sukseswaarskynlikheid in (0–1 uitsluitend) en ten minste 1 poging.</span>';return;}
                 const pNone=Math.pow(1-p,n);
                 const pAtLeast=1-pNone;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">P(geeneen) = (1−'+p+')^'+n+' = ('+f(1-p)+')^'+n+' = </span><span style="color:#fcd34d;">'+f(pNone)+'</span><br>'
-                  +'<span style="color:rgba(221,225,240,0.50);">P(ten minste een) = 1 − '+f(pNone)+' = </span><span style="color:#6ee7b7;">'+f(pAtLeast)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">P(geeneen) = (1−'+p+')^'+n+' = ('+f(1-p)+')^'+n+' = </span><span style="color:#fcd34d;">'+f(pNone)+'</span><br>'
+                  +'<span style="color:rgba(221,225,240,0.62);">P(ten minste een) = 1 − '+f(pNone)+' = </span><span style="color:#6ee7b7;">'+f(pAtLeast)+'</span>';
               });
               setMode('add');
             })();
@@ -378,7 +378,7 @@ MathMagician.registerChapter(14, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Muntgooi-simulator — Relatiewe frekwensie teenoor teoreties</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simuleer die gooi van 'n regverdige muntstuk baie keer — kyk hoe die relatiewe frekwensie van koppe naby 0.5 vestig soos pogings toeneem.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Aantal gooie</div><input id="g10c14rfN" type="number" value="50" min="1" max="10000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Aantal gooie</div><input id="g10c14rfN" type="number" value="50" min="1" max="10000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c14rfBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Gooi muntstukke</button>
             </div>
             <div id="g10c14rfOut" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -393,11 +393,11 @@ MathMagician.registerChapter(14, {
                 for(let i=0;i<N;i++){ if(Math.random()<0.5) heads++; }
                 const rf=heads/N;
                 const diff=Math.abs(rf-0.5);
-                let html='<span style="color:rgba(221,225,240,0.50);">'+N+' gooie gesimuleer: </span><span style="color:#fcd34d;">'+heads+' koppe, '+(N-heads)+' munte</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Relatiewe frekwensie van koppe = '+heads+'/'+N+' = </span><span style="color:#6ee7b7;">'+f(rf)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Teoretiese P(kop) = </span><span style="color:#fcd34d;">0.5000</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Verskil = </span><span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+'">'+f(diff)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.45);font-size:12px;">Probeer die aantal gooie vermeerder — die relatiewe frekwensie behoort nader aan 0.5 te dryf.</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">'+N+' gooie gesimuleer: </span><span style="color:#fcd34d;">'+heads+' koppe, '+(N-heads)+' munte</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Relatiewe frekwensie van koppe = '+heads+'/'+N+' = </span><span style="color:#6ee7b7;">'+f(rf)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Teoretiese P(kop) = </span><span style="color:#fcd34d;">0.5000</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Verskil = </span><span style="color:'+(diff<0.05?'#6ee7b7':'#fca5a5')+'">'+f(diff)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);font-size:12px;">Probeer die aantal gooie vermeerder — die relatiewe frekwensie behoort nader aan 0.5 te dryf.</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c14rfBtn').addEventListener('click',run);
@@ -498,10 +498,10 @@ MathMagician.registerChapter(14, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Twee-rigting-tabelbouer</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die twee "albei/geeneen/slegs"-tellings in — die tabel voltooi homself met totale en sleutelwaarskynlikhede.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Slegs A</div><input id="g10c14twAonly" type="number" value="40" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Slegs B</div><input id="g10c14twBonly" type="number" value="8" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Albei A en B</div><input id="g10c14twBoth" type="number" value="32" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Geeneen</div><input id="g10c14twNeither" type="number" value="20" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Slegs A</div><input id="g10c14twAonly" type="number" value="40" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Slegs B</div><input id="g10c14twBonly" type="number" value="8" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Albei A en B</div><input id="g10c14twBoth" type="number" value="32" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Geeneen</div><input id="g10c14twNeither" type="number" value="20" min="0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
               <button id="g10c14twBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bou tabel</button>
             </div>
             <div id="g10c14twOut" style="font-size:14px;line-height:2.0;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -525,8 +525,8 @@ MathMagician.registerChapter(14, {
                 html+='<tr><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);">Totaal</td><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);color:#fcd34d;">'+totalB+'</td><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);color:#fcd34d;">'+totalNotA+'</td><td style="padding:5px;border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;">'+grand+'</td></tr>';
                 html+='</table>';
                 if(grand>0){
-                  html+='<span style="color:rgba(221,225,240,0.50);">P(A) = '+fr(totalA,grand)+'  P(B) = '+fr(totalB,grand)+'  P(A en B) = '+fr(both,grand)+'</span><br>';
-                  html+='<span style="color:#6ee7b7;">P(A of B) = '+fr(totalA+totalB-both,grand)+'</span>  <span style="color:rgba(221,225,240,0.50);">P(geeneen) = '+fr(neither,grand)+'</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">P(A) = '+fr(totalA,grand)+'  P(B) = '+fr(totalB,grand)+'  P(A en B) = '+fr(both,grand)+'</span><br>';
+                  html+='<span style="color:#6ee7b7;">P(A of B) = '+fr(totalA+totalB-both,grand)+'</span>  <span style="color:rgba(221,225,240,0.62);">P(geeneen) = '+fr(neither,grand)+'</span>';
                 }
                 out.innerHTML=html;
               }

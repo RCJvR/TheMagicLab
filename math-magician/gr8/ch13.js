@@ -31,7 +31,7 @@ MathMagician.registerChapter(13, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Pythagoras Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter any two sides (leave the unknown as 0) — set c = 0 to find the hypotenuse.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter any two sides (leave the unknown as 0) — set c = 0 to find the hypotenuse.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;font-size:13px;">a =</span>
               <input id="pyA" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
@@ -54,17 +54,17 @@ MathMagician.registerChapter(13, {
               if(c===0&&a>0&&b>0){
                 const c2=a*a+b*b;
                 const cv=Math.sqrt(c2);
-                el.innerHTML='<div><span style="opacity:0.5;">c² = '+a+'² + '+b+'² = '+a*a+' + '+b*b+' = '+c2+'</span></div><div><span style="opacity:0.5;">c = √'+c2+' = </span><span style="color:#6ee7b7;font-size:14px;">'+fmt(cv)+'</span></div>';
+                el.innerHTML='<div><span style="opacity:.85;">c² = '+a+'² + '+b+'² = '+a*a+' + '+b*b+' = '+c2+'</span></div><div><span style="opacity:.85;">c = √'+c2+' = </span><span style="color:#6ee7b7;font-size:14px;">'+fmt(cv)+'</span></div>';
               } else if(a===0&&b>0&&c>0){
                 const a2=c*c-b*b;
                 if(a2<0){el.innerHTML='<span style="color:#fca5a5;">Invalid — c must be longer than b.</span>';return;}
                 const av=Math.sqrt(a2);
-                el.innerHTML='<div><span style="opacity:0.5;">a² = '+c+'² − '+b+'² = '+c*c+' − '+b*b+' = '+a2+'</span></div><div><span style="opacity:0.5;">a = √'+a2+' = </span><span style="color:#6ee7b7;font-size:14px;">'+fmt(av)+'</span></div>';
+                el.innerHTML='<div><span style="opacity:.85;">a² = '+c+'² − '+b+'² = '+c*c+' − '+b*b+' = '+a2+'</span></div><div><span style="opacity:.85;">a = √'+a2+' = </span><span style="color:#6ee7b7;font-size:14px;">'+fmt(av)+'</span></div>';
               } else if(b===0&&a>0&&c>0){
                 const b2=c*c-a*a;
                 if(b2<0){el.innerHTML='<span style="color:#fca5a5;">Invalid — c must be longer than a.</span>';return;}
                 const bv=Math.sqrt(b2);
-                el.innerHTML='<div><span style="opacity:0.5;">b² = '+c+'² − '+a+'² = '+c*c+' − '+a*a+' = '+b2+'</span></div><div><span style="opacity:0.5;">b = √'+b2+' = </span><span style="color:#6ee7b7;font-size:14px;">'+fmt(bv)+'</span></div>';
+                el.innerHTML='<div><span style="opacity:.85;">b² = '+c+'² − '+a+'² = '+c*c+' − '+a*a+' = '+b2+'</span></div><div><span style="opacity:.85;">b = √'+b2+' = </span><span style="color:#6ee7b7;font-size:14px;">'+fmt(bv)+'</span></div>';
               } else if(a>0&&b>0&&c>0){
                 const check=Math.abs(a*a+b*b-c*c)<0.01;
                 el.innerHTML=check?'<span style="color:#6ee7b7;">✓ Valid right-angled triangle: '+a+'²+'+b+'²='+c+'²</span>':'<span style="color:#fca5a5;">✗ Not a right-angled triangle</span>';

@@ -53,7 +53,7 @@ MathMagician.registerChapter(1, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n positiewe heelgetal in — klassifiseer en vereenvoudig sy vierkantswortel.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">√n — voer n in</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">√n — voer n in</div>
                 <input id="g10c1surd" type="number" min="1" max="10000" placeholder="bv. 72"
                   style="width:110px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -77,7 +77,7 @@ MathMagician.registerChapter(1, {
                 const sq=Math.round(Math.sqrt(n));
                 if(sq*sq===n){
                   out.innerHTML='<span style="color:#6ee7b7;">√'+n+' = '+sq+'</span><br>'
-                    +"<span style=\\"color:rgba(221,225,240,0.50);\\">✓ Rasionaal — volkome vierkant, nie ’n wortelvorm nie.</span>";
+                    +"<span style=\\"color:rgba(221,225,240,0.62);\\">✓ Rasionaal — volkome vierkant, nie ’n wortelvorm nie.</span>";
                 } else {
                   const psf=largestPSF(n);
                   const k=Math.round(Math.sqrt(psf));
@@ -85,8 +85,8 @@ MathMagician.registerChapter(1, {
                   const simplified=k===1?'√'+n:k+'√'+m;
                   out.innerHTML='<span style="color:#fca5a5;">Irrasionaal (wortelvorm)</span><br>'
                     +'<span style="color:#fcd34d;">√'+n+(psf>1?' = √('+psf+'×'+m+')':'')+' = '+simplified+'</span><br>'
-                    +'<span style="color:rgba(221,225,240,0.50);">Desimaal ≈ '+(Math.sqrt(n)).toFixed(4)+'</span><br>'
-                    +(psf>1?'<span style="color:rgba(221,225,240,0.40);font-size:12px;">Grootste volkome vierkantfaktor: '+psf+' = '+k+'²</span>':'');
+                    +'<span style="color:rgba(221,225,240,0.62);">Desimaal ≈ '+(Math.sqrt(n)).toFixed(4)+'</span><br>'
+                    +(psf>1?'<span style="color:rgba(221,225,240,0.62);font-size:12px;">Grootste volkome vierkantfaktor: '+psf+' = '+k+'²</span>':'');
                 }
               }
               document.getElementById('g10c1surdBtn').addEventListener('click',run);
@@ -207,17 +207,17 @@ MathMagician.registerChapter(1, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer heelgetalwaardes in vir <strong>a</strong>, <strong>b</strong>, <strong>c</strong> in ax² + bx + c.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a (≠ 0)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a (≠ 0)</div>
                 <input id="g10c1fa" type="number" value="1"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div>
                 <input id="g10c1fb" type="number" value="-5"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">c</div>
                 <input id="g10c1fc" type="number" value="6"
                   style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -276,14 +276,14 @@ MathMagician.registerChapter(1, {
                 const disc=b*b-4*a*c;
                 const discSqrt=Math.sqrt(Math.abs(disc));
                 const isPerf=disc>=0&&Math.round(discSqrt)**2===disc;
-                let html='<span style="color:rgba(221,225,240,0.50);">Uitdrukking: </span><span style="color:#fcd34d;">'+expr+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Δ = b²−4ac = ('+b+')²−4('+a+')('+c+') = '+disc+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Uitdrukking: </span><span style="color:#fcd34d;">'+expr+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Δ = b²−4ac = ('+b+')²−4('+a+')('+c+') = '+disc+'</span><br>';
                 if(disc<0){
                   html+='<span style="color:#fca5a5;">Δ &lt; 0 — geen reële faktore nie</span>';
                 } else if(!isPerf){
                   const r1=(-b+Math.sqrt(disc))/(2*a), r2=(-b-Math.sqrt(disc))/(2*a);
                   html+="<span style=\\"color:#fca5a5;\\">Δ is nie ’n volkome vierkant nie — kan nie oor ℤ faktoriseer nie</span><br>";
-                  html+='<span style="color:rgba(221,225,240,0.50);">Irrasionale wortels ≈ '+r1.toFixed(3)+' en '+r2.toFixed(3)+'</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Irrasionale wortels ≈ '+r1.toFixed(3)+' en '+r2.toFixed(3)+'</span>';
                 } else {
                   const f=findFactors(a,b,c);
                   if(f){
@@ -291,7 +291,7 @@ MathMagician.registerChapter(1, {
                     const h=gcd(gcd(Math.abs(m),Math.abs(n)),gcd(Math.abs(p),Math.abs(q)));
                     let factored=fmtFactor(m,n)+fmtFactor(p,q);
                     html+='<span style="color:#6ee7b7;">Gefaktoriseerde vorm: </span><span style="color:#fcd34d;">'+factored+'</span>';
-                    if(disc===0) html+='<span style="color:rgba(221,225,240,0.50);"> — volkome vierkant-trinoom</span>';
+                    if(disc===0) html+='<span style="color:rgba(221,225,240,0.62);"> — volkome vierkant-trinoom</span>';
                   } else {
                     const r1=(-b+Math.sqrt(disc))/(2*a), r2=(-b-Math.sqrt(disc))/(2*a);
                     html+='<span style="color:#6ee7b7;">Wortels: </span><span style="color:#fcd34d;">x = '+r1.toFixed(4)+' of x = '+r2.toFixed(4)+'</span>';
@@ -496,17 +496,17 @@ MathMagician.registerChapter(1, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die koëffisiënte in vir <strong>a</strong> en <strong>b</strong> in a³ ± b³ (soos in (ka)³ ± (mb)³ met eenvoudige heelgetalle) om die faktorisering te sien.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a (koëffisiënt van x)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a (koëffisiënt van x)</div>
                 <input id="g10c1cba" type="number" value="2" min="1"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b (konstante)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b (konstante)</div>
                 <input id="g10c1cbb" type="number" value="5" min="1"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teken</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Teken</div>
                 <select id="g10c1cbop"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;">
                   <option value="plus">+</option>
@@ -537,9 +537,9 @@ MathMagician.registerChapter(1, {
                 const ax2=a===1?'x²':a3+'x²'.replace('x²',''); // not used directly
                 const sqTermCoef=a*a;
                 const secondBracket='('+(sqTermCoef===1?'x²':sqTermCoef+'x²')+' '+midSign+' '+(a*b===1?'x':(a*b)+'x')+' + '+(b*b)+')';
-                let html='<span style="color:rgba(221,225,240,0.50);">Uitdrukking: </span><span style="color:#fcd34d;">'+exprNum+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Herken as kubusse: </span><span style="color:#fcd34d;">'+expr+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Pas die '+(isPlus?'som':'verskil')+'-van-kubusse-formule toe:</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Uitdrukking: </span><span style="color:#fcd34d;">'+exprNum+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Herken as kubusse: </span><span style="color:#fcd34d;">'+expr+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Pas die '+(isPlus?'som':'verskil')+'-van-kubusse-formule toe:</span><br>';
                 html+='<span style="color:#6ee7b7;">'+firstBracket+secondBracket+'</span>';
                 out.innerHTML=html;
               }

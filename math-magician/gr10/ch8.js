@@ -40,11 +40,11 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Distance & Midpoint Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter two points A(x₁ ; y₁) and B(x₂ ; y₂) — get distance, midpoint, and step-by-step working.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₁</div><input id="g10c8x1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₁</div><input id="g10c8y1" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div style="padding-bottom:9px;color:rgba(221,225,240,0.40);">→</div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₂</div><input id="g10c8x2" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₂</div><input id="g10c8y2" type="number" value="-1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₁</div><input id="g10c8x1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₁</div><input id="g10c8y1" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div style="padding-bottom:9px;color:rgba(221,225,240,0.62);">→</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₂</div><input id="g10c8x2" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₂</div><input id="g10c8y2" type="number" value="-1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c8Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
             </div>
             <div id="g10c8Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -66,11 +66,11 @@ MathMagician.registerChapter(8, {
                 // Check for nice surd: if d²= k²*m then d=k√m
                 let surdStr='';
                 for(let k=2;k*k<=d2;k++){if(d2%(k*k)===0){const m=d2/(k*k);surdStr=(k===1?'':''+k)+'√'+m;break;}}
-                let html='<span style="color:rgba(221,225,240,0.50);">A('+x1+' ; '+y1+'), B('+x2+' ; '+y2+')</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Δx = '+x2+'−('+x1+') = '+dx+', Δy = '+y2+'−('+y1+') = '+dy+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Distance = √('+dx+'² + '+dy+'²) = √'+d2+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">A('+x1+' ; '+y1+'), B('+x2+' ; '+y2+')</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Δx = '+x2+'−('+x1+') = '+dx+', Δy = '+y2+'−('+y1+') = '+dy+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Distance = √('+dx+'² + '+dy+'²) = √'+d2+'</span><br>';
                 html+='<span style="color:#6ee7b7;">AB = '+(surdStr&&!nice?surdStr+' ≈ '+d.toFixed(4):distStr)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Midpoint M = (('+x1+'+'+x2+')/2 ; ('+y1+'+'+y2+')/2)</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Midpoint M = (('+x1+'+'+x2+')/2 ; ('+y1+'+'+y2+')/2)</span><br>';
                 html+='<span style="color:#6ee7b7;">M = ('+fmt(mx)+' ; '+fmt(my)+')</span>';
                 out.innerHTML=html;
               }
@@ -87,11 +87,11 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">📈 Coordinate Plane — Distance & Midpoint Visualiser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter two points to see A, B, the segment, the midpoint M, and the right-angle distance triangle on the plane.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₁</div><input id="g10c8vx1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₁</div><input id="g10c8vy1" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div style="padding-bottom:8px;color:rgba(221,225,240,0.35);">→</div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₂</div><input id="g10c8vx2" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₂</div><input id="g10c8vy2" type="number" value="-1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₁</div><input id="g10c8vx1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₁</div><input id="g10c8vy1" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div style="padding-bottom:8px;color:rgba(221,225,240,0.62);">→</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₂</div><input id="g10c8vx2" type="number" value="5" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₂</div><input id="g10c8vy2" type="number" value="-1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
               <button id="g10c8vBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:6px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;align-self:flex-end;">Plot</button>
             </div>
             <canvas id="g10c8gcv" style="width:100%;max-width:520px;display:block;border-radius:8px;background:rgba(15,10,40,0.88);border:1px solid rgba(99,102,241,0.22);"></canvas>
@@ -287,11 +287,11 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Gradient & Line Equation Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter two points — get gradient, line equation, and parallel/perpendicular gradients.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₁</div><input id="g10c8gx1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₁</div><input id="g10c8gy1" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div style="padding-bottom:9px;color:rgba(221,225,240,0.40);">→</div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₂</div><input id="g10c8gx2" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₂</div><input id="g10c8gy2" type="number" value="8" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₁</div><input id="g10c8gx1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₁</div><input id="g10c8gy1" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div style="padding-bottom:9px;color:rgba(221,225,240,0.62);">→</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₂</div><input id="g10c8gx2" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₂</div><input id="g10c8gy2" type="number" value="8" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c8gBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
             </div>
             <div id="g10c8gOut" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -314,11 +314,11 @@ MathMagician.registerChapter(8, {
                 const m=dy/dx;
                 const c=y1-m*x1;
                 const mPerp=frac(-dx,dy);
-                let html='<span style="color:rgba(221,225,240,0.50);">Gradient m = ('+y2+'−'+y1+')/('+x2+'−'+x1+') = '+dy+'/'+dx+' = </span><span style="color:#fcd34d;">'+mFrac+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">y-intercept c = y₁ − m·x₁ = '+y1+'−('+mFrac+')×'+x1+' = '+fmt(c)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Gradient m = ('+y2+'−'+y1+')/('+x2+'−'+x1+') = '+dy+'/'+dx+' = </span><span style="color:#fcd34d;">'+mFrac+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">y-intercept c = y₁ − m·x₁ = '+y1+'−('+mFrac+')×'+x1+' = '+fmt(c)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Line: y = '+mFrac+'x '+(c>=0?'+ '+fmt(c):'− '+fmt(Math.abs(c)))+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Parallel lines have gradient: </span><span style="color:#fcd34d;">m = '+mFrac+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Perpendicular gradient: </span><span style="color:#fcd34d;">m⊥ = '+mPerp+(dy===0?' (vertical)':'')+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Parallel lines have gradient: </span><span style="color:#fcd34d;">m = '+mFrac+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Perpendicular gradient: </span><span style="color:#fcd34d;">m⊥ = '+mPerp+(dy===0?' (vertical)':'')+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c8gBtn').addEventListener('click',run);
@@ -334,11 +334,11 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">📈 Line Grapher — Gradient · Parallel · Perpendicular</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter two points to plot the line through A and B — optionally add a parallel and perpendicular line.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₁</div><input id="g10c8gvx1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₁</div><input id="g10c8gvy1" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div style="padding-bottom:8px;color:rgba(221,225,240,0.35);">→</div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₂</div><input id="g10c8gvx2" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₂</div><input id="g10c8gvy2" type="number" value="8" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₁</div><input id="g10c8gvx1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₁</div><input id="g10c8gvy1" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div style="padding-bottom:8px;color:rgba(221,225,240,0.62);">→</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">x₂</div><input id="g10c8gvx2" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">y₂</div><input id="g10c8gvy2" type="number" value="8" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
               <button id="g10c8gvBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:6px 14px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;align-self:flex-end;">Plot</button>
             </div>
             <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;">
@@ -561,9 +561,9 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Equation of a Line Builder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter one point and either a second point or a gradient — build the equation step by step.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₁</div><input id="g10c8ex1" type="number" value="-2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₁</div><input id="g10c8ey1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Mode</div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₁</div><input id="g10c8ex1" type="number" value="-2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₁</div><input id="g10c8ey1" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Mode</div>
                 <select id="g10c8emode" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="point">Second point</option>
                   <option value="grad">Gradient</option>
@@ -579,10 +579,10 @@ MathMagician.registerChapter(8, {
               function inputsHTML(){
                 const m=document.getElementById('g10c8emode').value;
                 if(m==='point'){
-                  return '<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₂</div><input id="g10c8ex2" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:monospace;text-align:center;"></div>'
-                    +'<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₂</div><input id="g10c8ey2" type="number" value="13" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:monospace;text-align:center;"></div>';
+                  return '<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x₂</div><input id="g10c8ex2" type="number" value="4" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:monospace;text-align:center;"></div>'
+                    +'<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">y₂</div><input id="g10c8ey2" type="number" value="13" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:monospace;text-align:center;"></div>';
                 }
-                return '<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradient m</div><input id="g10c8egm" type="number" value="2" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:monospace;text-align:center;"></div>';
+                return '<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Gradient m</div><input id="g10c8egm" type="number" value="2" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:monospace;text-align:center;"></div>';
               }
               function buildInputs(){
                 document.getElementById('g10c8emodeInputs').innerHTML=inputsHTML();
@@ -606,10 +606,10 @@ MathMagician.registerChapter(8, {
                 let html='';
                 if(mode==='point'){
                   const x2=parseFloat(document.getElementById('g10c8ex2').value),y2=parseFloat(document.getElementById('g10c8ey2').value);
-                  html+='<span style="color:rgba(221,225,240,0.50);">m = ('+y2+'−'+y1+')/('+x2+'−'+x1+') = </span><span style="color:#fcd34d;">'+fmt(m)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">m = ('+y2+'−'+y1+')/('+x2+'−'+x1+') = </span><span style="color:#fcd34d;">'+fmt(m)+'</span><br>';
                 }
-                html+='<span style="color:rgba(221,225,240,0.50);">y − '+y1+' = '+fmt(m)+'(x − '+x1+')</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">c = y₁ − m·x₁ = '+y1+' − ('+fmt(m)+')×'+x1+' = </span><span style="color:#fcd34d;">'+fmt(c)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">y − '+y1+' = '+fmt(m)+'(x − '+x1+')</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">c = y₁ − m·x₁ = '+y1+' − ('+fmt(m)+')×'+x1+' = </span><span style="color:#fcd34d;">'+fmt(c)+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Equation: y = '+fmt(m)+'x '+(c>=0?'+ '+fmt(c):'− '+fmt(Math.abs(c)))+'</span>';
                 out.innerHTML=html;
               }
@@ -724,10 +724,10 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Quadrilateral Classifier</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter four vertices A, B, C, D (in order) — the tool checks side lengths, gradients, and classifies the shape.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A (x,y)</div><input id="g10c8qA" type="text" value="0,0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">B (x,y)</div><input id="g10c8qB" type="text" value="4,2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">C (x,y)</div><input id="g10c8qC" type="text" value="6,6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">D (x,y)</div><input id="g10c8qD" type="text" value="2,4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A (x,y)</div><input id="g10c8qA" type="text" value="0,0" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">B (x,y)</div><input id="g10c8qB" type="text" value="4,2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">C (x,y)</div><input id="g10c8qC" type="text" value="6,6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">D (x,y)</div><input id="g10c8qD" type="text" value="2,4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
               <button id="g10c8qBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Classify</button>
             </div>
             <div id="g10c8qOut" style="font-size:14px;line-height:2.0;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -762,10 +762,10 @@ MathMagician.registerChapter(8, {
                 } else if((parAB_CD&&!parBC_DA)||(!parAB_CD&&parBC_DA)){
                   shape='Trapezium (one pair of parallel sides)';
                 }
-                let html='<span style="color:rgba(221,225,240,0.50);">AB = '+fmt(AB)+', BC = '+fmt(BC)+', CD = '+fmt(CD)+', DA = '+fmt(DA)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">m(AB) = '+fmt(mAB)+', m(BC) = '+fmt(mBC)+', m(CD) = '+fmt(mCD)+', m(DA) = '+fmt(mDA)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">AB ∥ CD? </span><span style="color:'+(parAB_CD?'#6ee7b7':'#fca5a5')+'">'+(parAB_CD?'Yes':'No')+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">BC ∥ DA? </span><span style="color:'+(parBC_DA?'#6ee7b7':'#fca5a5')+'">'+(parBC_DA?'Yes':'No')+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">AB = '+fmt(AB)+', BC = '+fmt(BC)+', CD = '+fmt(CD)+', DA = '+fmt(DA)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">m(AB) = '+fmt(mAB)+', m(BC) = '+fmt(mBC)+', m(CD) = '+fmt(mCD)+', m(DA) = '+fmt(mDA)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">AB ∥ CD? </span><span style="color:'+(parAB_CD?'#6ee7b7':'#fca5a5')+'">'+(parAB_CD?'Yes':'No')+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">BC ∥ DA? </span><span style="color:'+(parBC_DA?'#6ee7b7':'#fca5a5')+'">'+(parBC_DA?'Yes':'No')+'</span><br>';
                 html+='<span style="color:#fcd34d;">Classification: '+shape+'</span>';
                 out.innerHTML=html;
               }

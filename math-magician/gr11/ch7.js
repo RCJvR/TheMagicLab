@@ -47,7 +47,7 @@ MathMagician.registerChapter(7, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select a combination — enter dimensions — get the total external surface area.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Combination</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Combination</div>
                 <select id="g11c7combo" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="cylhem">Cylinder + Hemisphere on top</option>
                   <option value="cylcone">Cylinder + Cone on top</option>
@@ -62,7 +62,7 @@ MathMagician.registerChapter(7, {
             (function(){
               const π=Math.PI;
               function f(n){return n.toFixed(2);}
-              function inp(id,label,val){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
+              function inp(id,label,val){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
               function gv(id){const el=document.getElementById(id);return el?parseFloat(el.value):NaN;}
               function build(){
                 const c=document.getElementById('g11c7combo').value;
@@ -81,9 +81,9 @@ MathMagician.registerChapter(7, {
                   if(isNaN(r)||isNaN(h)||r<=0||h<=0){out.innerHTML='<span style="color:#fca5a5;">Enter positive values.</span>';return;}
                   const bottom=π*r*r,curved=2*π*r*h,hemi=2*π*r*r;
                   const total=bottom+curved+hemi;
-                  html='<span style="color:rgba(221,225,240,0.50);">Bottom circle: πr² = '+f(bottom)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Curved cylinder: 2πrh = '+f(curved)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Hemisphere (curved only): 2πr² = '+f(hemi)+'</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Bottom circle: πr² = '+f(bottom)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Curved cylinder: 2πrh = '+f(curved)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Hemisphere (curved only): 2πr² = '+f(hemi)+'</span><br>';
                   html+='<span style="color:#6ee7b7;">Total SA = '+f(total)+' units²</span>';
                 } else if(c==='cylcone'){
                   const r=gv('g11c7r'),h=gv('g11c7h'),ch=gv('g11c7ch');
@@ -91,17 +91,17 @@ MathMagician.registerChapter(7, {
                   const l=Math.sqrt(r*r+ch*ch);
                   const bottom=π*r*r,curved=2*π*r*h,coneSA=π*r*l;
                   const total=bottom+curved+coneSA;
-                  html='<span style="color:rgba(221,225,240,0.50);">Slant height l = √('+r+'²+'+ch+'²) = '+f(l)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Bottom: πr² = '+f(bottom)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Cylinder curved: 2πrh = '+f(curved)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Cone lateral: πrl = '+f(coneSA)+'</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Slant height l = √('+r+'²+'+ch+'²) = '+f(l)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Bottom: πr² = '+f(bottom)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Cylinder curved: 2πrh = '+f(curved)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Cone lateral: πrl = '+f(coneSA)+'</span><br>';
                   html+='<span style="color:#6ee7b7;">Total SA = '+f(total)+' units²</span>';
                 } else {
                   const s=gv('g11c7s');
                   if(isNaN(s)||s<=0){out.innerHTML='<span style="color:#fca5a5;">Enter positive side length.</span>';return;}
                   const cubeSA=6*s*s;
-                  html='<span style="color:rgba(221,225,240,0.50);">Cube SA = 6a² = '+f(cubeSA)+'</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">(Note: removing a sphere from inside doesn\\'t change external SA)</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Cube SA = 6a² = '+f(cubeSA)+'</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">(Note: removing a sphere from inside doesn\\'t change external SA)</span><br>';
                   html+='<span style="color:#6ee7b7;">External SA = '+f(cubeSA)+' units²</span>';
                 }
                 out.innerHTML=html;
@@ -219,7 +219,7 @@ MathMagician.registerChapter(7, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Calculate volume, then see how scale factor k affects SA and V.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Shape</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Shape</div>
                 <select id="g11c7t2shape" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="sphere">Sphere</option>
                   <option value="cylinder">Cylinder</option>
@@ -229,7 +229,7 @@ MathMagician.registerChapter(7, {
               </div>
               <div id="g11c7t2inputs" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;"></div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Scale factor k</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Scale factor k</div>
                 <input id="g11c7t2k" type="number" value="2" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <button id="g11c7t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
@@ -239,7 +239,7 @@ MathMagician.registerChapter(7, {
             (function(){
               const π=Math.PI;
               function f(n){return n.toFixed(3);}
-              function inp(id,label,val){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
+              function inp(id,label,val){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
               function gv(id){const el=document.getElementById(id);return el?parseFloat(el.value):NaN;}
               function build(){
                 const s=document.getElementById('g11c7t2shape').value;
@@ -261,9 +261,9 @@ MathMagician.registerChapter(7, {
                 else if(s==='cone'){const r=gv('g11c7t2r'),h=gv('g11c7t2h');if([r,h].some(isNaN)||[r,h].some(x=>x<=0)){out.innerHTML='<span style="color:#fca5a5;">Enter positive values.</span>';return;}const l=Math.sqrt(r*r+h*h);V=(1/3)*π*r*r*h;sa=π*r*(r+l);label='r='+r+', h='+h;}
                 else{const a=gv('g11c7t2a');if(isNaN(a)||a<=0){out.innerHTML='<span style="color:#fca5a5;">Enter positive side.</span>';return;}V=a*a*a;sa=6*a*a;label='a='+a;}
                 const newV=V*k*k*k,newSA=sa*k*k;
-                let html='<span style="color:rgba(221,225,240,0.50);">Original ('+s+', '+label+')</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Volume V = '+f(V)+'</span>   <span style="color:rgba(221,225,240,0.50);">Surface Area = '+f(sa)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Scale factor k = '+k+' → SA × k² = × '+f(k*k)+'   V × k³ = × '+f(k*k*k)+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Original ('+s+', '+label+')</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Volume V = '+f(V)+'</span>   <span style="color:rgba(221,225,240,0.62);">Surface Area = '+f(sa)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Scale factor k = '+k+' → SA × k² = × '+f(k*k)+'   V × k³ = × '+f(k*k*k)+'</span><br>';
                 html+='<span style="color:#fcd34d;">New SA = '+f(newSA)+'</span>   <span style="color:#6ee7b7;">New V = '+f(newV)+'</span>';
                 out.innerHTML=html;
               }
@@ -372,15 +372,15 @@ MathMagician.registerChapter(7, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Convert a volume to litres, or find material cost from an area and a price per m².</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
               <button id="g11c7t3vol" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.50);cursor:pointer;font-size:13px;font-weight:600;background:rgba(99,102,241,0.30);color:#a5b4fc;">Volume → Litres</button>
-              <button id="g11c7t3cost" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.20);cursor:pointer;font-size:13px;font-weight:600;background:transparent;color:rgba(221,225,240,0.50);">Area → Cost</button>
+              <button id="g11c7t3cost" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.20);cursor:pointer;font-size:13px;font-weight:600;background:transparent;color:rgba(221,225,240,0.62);">Area → Cost</button>
             </div>
             <div id="g11c7t3volP" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Volume (cm³)</div><input id="g11c7t3v" type="number" value="5000" min="0" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Volume (cm³)</div><input id="g11c7t3v" type="number" value="5000" min="0" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c7t3volBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Convert</button>
             </div>
             <div id="g11c7t3costP" style="display:none;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Area (m²)</div><input id="g11c7t3a" type="number" value="10" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Price (R/m²)</div><input id="g11c7t3p" type="number" value="185" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Area (m²)</div><input id="g11c7t3a" type="number" value="10" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Price (R/m²)</div><input id="g11c7t3p" type="number" value="185" min="0" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c7t3costBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate Cost</button>
             </div>
             <div id="g11c7t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -402,13 +402,13 @@ MathMagician.registerChapter(7, {
                 const v=gv('g11c7t3v');
                 if(isNaN(v)||v<0){out.innerHTML='<span style="color:#fca5a5;">Enter a non-negative volume.</span>';return;}
                 const litres=v/1000;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">1000 cm³ = 1 litre</span><br><span style="color:#6ee7b7;">'+v+' cm³ = '+litres.toLocaleString('en-ZA',{maximumFractionDigits:3})+' ℓ</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">1000 cm³ = 1 litre</span><br><span style="color:#6ee7b7;">'+v+' cm³ = '+litres.toLocaleString('en-ZA',{maximumFractionDigits:3})+' ℓ</span>';
               });
               document.getElementById('g11c7t3costBtn').addEventListener('click',()=>{
                 const a=gv('g11c7t3a'),p=gv('g11c7t3p');
                 if([a,p].some(isNaN)||a<0||p<0){out.innerHTML='<span style="color:#fca5a5;">Enter non-negative values.</span>';return;}
                 const cost=a*p;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Cost = Area × Price = '+a+' m² × '+R(p)+'/m²</span><br><span style="color:#6ee7b7;">Total cost = '+R(cost)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Cost = Area × Price = '+a+' m² × '+R(p)+'/m²</span><br><span style="color:#6ee7b7;">Total cost = '+R(cost)+'</span>';
               });
               setMode('vol');
             })();
@@ -516,8 +516,8 @@ MathMagician.registerChapter(7, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Cone Height-from-Angle → Volume Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the base radius and the base angle the slant makes with the base — get height, slant height, and volume.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radius r (cm)</div><input id="g11c7t4r" type="number" value="6" min="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base angle (°)</div><input id="g11c7t4ang" type="number" value="65" min="1" max="89" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radius r (cm)</div><input id="g11c7t4r" type="number" value="6" min="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base angle (°)</div><input id="g11c7t4ang" type="number" value="65" min="1" max="89" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c7t4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
             </div>
             <div id="g11c7t4Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -535,9 +535,9 @@ MathMagician.registerChapter(7, {
                 const l=r/Math.cos(rad);
                 const V=(1/3)*π*r*r*h;
                 const SA=π*r*r+π*r*l;
-                let html='<span style="color:rgba(221,225,240,0.50);">Stage 1 — Trig: h = r·tan('+ang+'°) = '+r+'×tan('+ang+'°) = '+f(h)+' cm</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Slant l = r/cos('+ang+'°) = '+f(l)+' cm</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Stage 2 — Measurement: V = ⅓πr²h = '+f(V)+' cm³</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Stage 1 — Trig: h = r·tan('+ang+'°) = '+r+'×tan('+ang+'°) = '+f(h)+' cm</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Slant l = r/cos('+ang+'°) = '+f(l)+' cm</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Stage 2 — Measurement: V = ⅓πr²h = '+f(V)+' cm³</span><br>';
                 html+='<span style="color:#6ee7b7;">Total SA = πr² + πrl = '+f(SA)+' cm²</span>   <span style="color:#fcd34d;">Volume = '+f(V)+' cm³</span>';
                 out.innerHTML=html;
               }

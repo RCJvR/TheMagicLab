@@ -83,7 +83,7 @@
     });
     const labels = el('g', {}, g);
     const note = document.createElement('div');
-    note.style.cssText = 'margin-top:8px;font-size:12px;color:rgba(210,218,245,.7)';
+    note.style.cssText = 'margin-top:8px;font-size:12px;color:inherit;opacity:.82';
     note.textContent = male
       ? L('Side view (section): the front of the body is on the left. Grey structures are not part of the reproductive system.', 'Syaansig (snit): die voorkant van die liggaam is links. Grys strukture is nie deel van die voortplantingstelsel nie.')
       : L('Front view (section): the body’s right side is on your left.', 'Vooraansig (snit): die liggaam se regterkant is aan jou linkerkant.');

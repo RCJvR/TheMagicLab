@@ -122,7 +122,7 @@ MathMagician.registerChapter(15, {
               <input id="vlB" type="number" value="8" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;font-size:12px;">h =</span>
               <input id="vlH" type="number" value="5" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
-              <span style="color:rgba(221,225,240,0.30);font-size:11px;">(cm)</span>
+              <span style="color:rgba(221,225,240,0.62);font-size:11px;">(cm)</span>
               <button id="vlBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Calculate</button>
             </div>
             <div id="vlOut" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:2.2;color:rgba(221,225,240,0.80);"></div>
@@ -135,8 +135,8 @@ MathMagician.registerChapter(15, {
               const h=parseFloat(document.getElementById('vlH').value)||0;
               const el=document.getElementById('vlOut');
               const v=l*b*h;
-              el.innerHTML='<div><span style="opacity:0.5;">V = '+l+' × '+b+' × '+h+' = </span><span style="color:#fbbf24;">'+v+' cm³</span></div>'+
-                '<div><span style="opacity:0.5;">Capacity = </span><span style="color:#6ee7b7;">'+v+' ml = '+(v/1000)+' litres</span></div>';
+              el.innerHTML='<div><span style="opacity:.85;">V = '+l+' × '+b+' × '+h+' = </span><span style="color:#fbbf24;">'+v+' cm³</span></div>'+
+                '<div><span style="opacity:.85;">Capacity = </span><span style="color:#6ee7b7;">'+v+' ml = '+(v/1000)+' litres</span></div>';
             }
             document.getElementById('vlBtn').addEventListener('click',calc);
 
@@ -184,14 +184,14 @@ MathMagician.registerChapter(15, {
 
           <div style="margin:26px 0 14px;">
             <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fbbf24;text-transform:uppercase;letter-spacing:0.07em;">&#128209; Quick reference &mdash; all 3 solids</div>
-            <p style="font-size:11.5px;color:rgba(221,225,240,0.40);margin:4px 0 0;">Surface area and volume formulas for every shape in this chapter, with one worked example each.</p>
+            <p style="font-size:11.5px;color:rgba(221,225,240,0.62);margin:4px 0 0;">Surface area and volume formulas for every shape in this chapter, with one worked example each.</p>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:6px;">
 
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M10 18 L24 10 L38 18 L38 32 L24 40 L10 32 Z"/><path d="M10 18 L24 26 L38 18"/><path d="M24 26 L24 40"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cube</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">side = s</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cube</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">side = s</div></div>
               </div>
               <div class="g8-sim" data-sim="1504"></div>
           <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
@@ -208,7 +208,7 @@ MathMagician.registerChapter(15, {
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 L24 10 L44 20 L44 32 L24 42 L4 32 Z"/><path d="M4 20 L24 28 L44 20"/><path d="M24 28 L24 42"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Rectangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">l, b, h</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Rectangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">l, b, h</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
@@ -224,7 +224,7 @@ MathMagician.registerChapter(15, {
             <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 38 L8 16 L24 38 Z"/><path d="M20 28 L20 6 L36 28 Z"/><path d="M8 38 L20 28 M8 16 L20 6 M24 38 L36 28"/></svg>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Triangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.40);">tri. base b, height h &middot; length L</div></div>
+                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Triangular prism</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">tri. base b, height h &middot; length L</div></div>
               </div>
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>

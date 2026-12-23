@@ -99,7 +99,7 @@ exports.s103 = function (L, root) {
     const n = +b.dataset.n, right = order[pos];
     if (n === right) {
       b.disabled = true; pos++;
-      done.innerHTML += (pos > 1 ? ' <span style="opacity:.6">' + (small ? '&lt;' : '&gt;') + '</span> ' : '') + '<b>' + fmt(n) + '</b>';
+      done.innerHTML += (pos > 1 ? ' <span style="opacity:.85">' + (small ? '&lt;' : '&gt;') + '</span> ' : '') + '<b>' + fmt(n) + '</b>';
       if (pos === order.length) { out.className = 'g4-out good'; out.innerHTML = L.good; }
       else { out.className = 'g4-out'; out.innerHTML = L.next; }
     } else {

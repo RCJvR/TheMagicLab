@@ -14,7 +14,7 @@ exports.s801 = function (L, root) {
   let target = 0, put = [];
   const total = () => put.reduce((s, v) => s + v, 0);
   function draw() {
-    tray.innerHTML = put.length ? put.map((v, i) => chip(v, 't' + i)).join('') : '<span style="opacity:.6">' + L.empty + '</span>';
+    tray.innerHTML = put.length ? put.map((v, i) => chip(v, 't' + i)).join('') : '<span style="opacity:.85">' + L.empty + '</span>';
     q(root, 'sum').innerHTML = L.total(R(total()), total());
   }
   function fresh() { target = rnd(2, 120) * 10; put = []; q(root, 'goal').textContent = L.goal(R(target)); out.className = 'g4-out'; out.innerHTML = L.ask; draw(); }
@@ -47,7 +47,7 @@ exports.s802 = function (L, root) {
   let price = 0, paid = 0, put = [], item = null;
   const total = () => put.reduce((s, v) => s + v, 0);
   function draw() {
-    tray.innerHTML = put.length ? put.map((v, i) => chip(v, 't' + i)).join('') : '<span style="opacity:.6">' + L.empty + '</span>';
+    tray.innerHTML = put.length ? put.map((v, i) => chip(v, 't' + i)).join('') : '<span style="opacity:.85">' + L.empty + '</span>';
     let run = price; const steps = [R(price)]; put.forEach(v => { run += v; steps.push(R(run)); });
     q(root, 'line').innerHTML = steps.join(' → ') + (put.length ? '' : ' → … ' + R(paid));
   }

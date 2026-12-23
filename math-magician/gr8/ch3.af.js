@@ -44,7 +44,7 @@ MathMagician.registerChapter(3, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Eksponent-sakrekenaar</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:12px;">Voer 'n grondtal en eksponent in om die uitdrukking, uitgebreide vorm en resultaat te sien.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:12px;">Voer 'n grondtal en eksponent in om die uitdrukking, uitgebreide vorm en resultaat te sien.</p>
             <div style="display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px;">
               <div style="display:flex;flex-direction:column;gap:4px;align-items:center;">
                 <label style="font-size:10px;color:rgba(245,158,11,0.60);text-transform:uppercase;letter-spacing:0.06em;">Grondtal</label>
@@ -54,7 +54,7 @@ MathMagician.registerChapter(3, {
                 <label style="font-size:10px;color:rgba(165,180,252,0.60);text-transform:uppercase;letter-spacing:0.06em;">Eksponent</label>
                 <input id="expCalcExp" type="number" value="4" style="width:60px;background:#1e1b4b;border:2px solid rgba(99,102,241,0.50);color:#a5b4fc;padding:6px;border-radius:8px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;vertical-align:top;">
               </div>
-              <div style="padding-bottom:10px;font-size:28px;color:rgba(221,225,240,0.20);font-family:JetBrains Mono,monospace;line-height:1;padding-left:4px;">→</div>
+              <div style="padding-bottom:10px;font-size:28px;color:rgba(221,225,240,0.62);font-family:JetBrains Mono,monospace;line-height:1;padding-left:4px;">→</div>
               <div id="expCalcDisplay" style="padding-bottom:8px;font-size:28px;font-family:JetBrains Mono,monospace;color:#fcd34d;line-height:1;"></div>
             </div>
             <div id="expCalcOut" style="font-family:JetBrains Mono,monospace;font-size:13px;line-height:2.2;"></div>
@@ -76,23 +76,23 @@ MathMagician.registerChapter(3, {
               let expandedHTML='';
               if(Number.isInteger(exp)&&exp>0){
                 if(exp<=10){
-                  const factors=Array(exp).fill('<span style="color:#fcd34d;">'+base+'</span>').join('<span style="color:rgba(221,225,240,0.40);"> × </span>');
-                  expandedHTML=factors+' <span style="color:rgba(221,225,240,0.40)">=</span> <span style="color:#6ee7b7;">'+fmt(result)+'</span>';
+                  const factors=Array(exp).fill('<span style="color:#fcd34d;">'+base+'</span>').join('<span style="color:rgba(221,225,240,0.62);"> × </span>');
+                  expandedHTML=factors+' <span style="color:rgba(221,225,240,0.62)">=</span> <span style="color:#6ee7b7;">'+fmt(result)+'</span>';
                 } else {
                   // Show first 3 ... last 1 with count
                   const f='<span style="color:#fcd34d;">'+base+'</span>';
-                  const x='<span style="color:rgba(221,225,240,0.40);"> × </span>';
-                  expandedHTML=f+x+f+x+f+'<span style="color:rgba(221,225,240,0.30);"> × … ('+exp+' faktore in totaal)</span> <span style="color:rgba(221,225,240,0.40)">=</span> <span style="color:#6ee7b7;">'+fmt(result)+'</span>';
+                  const x='<span style="color:rgba(221,225,240,0.62);"> × </span>';
+                  expandedHTML=f+x+f+x+f+'<span style="color:rgba(221,225,240,0.62);"> × … ('+exp+' faktore in totaal)</span> <span style="color:rgba(221,225,240,0.62)">=</span> <span style="color:#6ee7b7;">'+fmt(result)+'</span>';
                 }
               }
               const rows=[
-                '<div style="display:flex;gap:0;align-items:baseline;margin-bottom:2px;"><span style="color:rgba(221,225,240,0.40);width:130px;flex-shrink:0;">Uitdrukking:</span><span>'+
+                '<div style="display:flex;gap:0;align-items:baseline;margin-bottom:2px;"><span style="color:rgba(221,225,240,0.62);width:130px;flex-shrink:0;">Uitdrukking:</span><span>'+
                   '<span style="color:#fcd34d;font-size:15px;">'+base+'</span>'+
                   '<span style="font-size:11px;color:#a5b4fc;vertical-align:super;margin-left:1px;">'+exp+'</span>'+
                 '</span></div>',
-                expandedHTML?'<div style="display:flex;gap:0;align-items:baseline;flex-wrap:wrap;margin-bottom:2px;"><span style="color:rgba(221,225,240,0.40);width:130px;flex-shrink:0;">Uitgebreid:</span><span style="font-size:12px;line-height:1.8;">'+expandedHTML+'</span></div>':'',
-                '<div style="display:flex;gap:0;align-items:baseline;margin-bottom:2px;"><span style="color:rgba(221,225,240,0.40);width:130px;flex-shrink:0;">Resultaat:</span><span style="color:#6ee7b7;font-size:18px;font-weight:700;">'+fmt(result)+'</span></div>',
-                exp===0?'<div style="font-size:10px;color:rgba(221,225,240,0.35);margin-top:2px;">Enige nie-nul grondtal tot die mag 0 is gelyk aan 1.</div>':'',
+                expandedHTML?'<div style="display:flex;gap:0;align-items:baseline;flex-wrap:wrap;margin-bottom:2px;"><span style="color:rgba(221,225,240,0.62);width:130px;flex-shrink:0;">Uitgebreid:</span><span style="font-size:12px;line-height:1.8;">'+expandedHTML+'</span></div>':'',
+                '<div style="display:flex;gap:0;align-items:baseline;margin-bottom:2px;"><span style="color:rgba(221,225,240,0.62);width:130px;flex-shrink:0;">Resultaat:</span><span style="color:#6ee7b7;font-size:18px;font-weight:700;">'+fmt(result)+'</span></div>',
+                exp===0?'<div style="font-size:10px;color:rgba(221,225,240,0.62);margin-top:2px;">Enige nie-nul grondtal tot die mag 0 is gelyk aan 1.</div>':'',
               ];
               document.getElementById('expCalcOut').innerHTML=rows.filter(Boolean).join('');
             }
@@ -162,10 +162,10 @@ MathMagician.registerChapter(3, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Eksponentwette-verkenner</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Kies 'n wet, voer waardes in, en sien hoe die reël toegepas word.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Kies 'n wet, voer waardes in, en sien hoe die reël toegepas word.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Wet</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Wet</label>
                 <select id="expLaw" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="mul">aᵐ × aⁿ = aᵐ⁺ⁿ</option>
                   <option value="div">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</option>
@@ -175,15 +175,15 @@ MathMagician.registerChapter(3, {
                 </select>
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Grondtal (a)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Grondtal (a)</label>
                 <input id="expBase" type="number" value="2" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;" id="expL1">m</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;" id="expL1">m</label>
                 <input id="expM" type="number" value="3" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;" id="expNBox">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;" id="expL2">n</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;" id="expL2">n</label>
                 <input id="expN" type="number" value="4" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
@@ -213,7 +213,7 @@ MathMagician.registerChapter(3, {
                 nbox.style.display='none';
                 lines=['<div><span style="color:#a5b4fc;">Reël: </span>Enige nie-nul grondtal tot die mag 0 = 1</div>',
                   '<div>'+a+'^0 = <strong style="color:#6ee7b7;">1</strong></div>',
-                  '<div style="font-size:10px;opacity:0.45;">Geld vir enige a ≠ 0</div>'];
+                  '<div style="font-size:10px;opacity:.85;">Geld vir enige a ≠ 0</div>'];
 }
               document.getElementById('expOut').innerHTML=lines.join('');
             }
@@ -339,9 +339,9 @@ MathMagician.registerChapter(3, {
               const exp=parseInt(parts[1]);
               const isLarge=exp>=0;
               el.innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Standaardvorm:</span><span style="color:#fcd34d;">'+n.toLocaleString('fullwide',{maximumFractionDigits:20})+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Wetenskaplike notasie:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+coeff+' × 10<sup>'+exp+'</sup></span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);width:160px;display:inline-block;">Tipe:</span><span style="color:#a5b4fc;">'+(isLarge?'Groot getal (positiewe eksponent)':'Klein getal (negatiewe eksponent)')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Standaardvorm:</span><span style="color:#fcd34d;">'+n.toLocaleString('fullwide',{maximumFractionDigits:20})+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Wetenskaplike notasie:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+coeff+' × 10<sup>'+exp+'</sup></span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Tipe:</span><span style="color:#a5b4fc;">'+(isLarge?'Groot getal (positiewe eksponent)':'Klein getal (negatiewe eksponent)')+'</span></div>',
                 '<div style="font-size:10px;opacity:0.45;margin-top:2px;">Die desimale komma het '+Math.abs(exp)+' plek'+(Math.abs(exp)!==1?'ke':'')+' na '+(isLarge?'links':'regs')+' geskuif</div>',
               ].join('');
             }

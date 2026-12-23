@@ -61,7 +61,7 @@ Total           30                    720</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter comma-separated values — get all measures of central tendency instantly.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:200px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data values (comma separated)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data values (comma separated)</div>
                 <input id="g10c10data" type="text" value="4, 7, 7, 9, 12, 15, 18"
                   style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
@@ -85,11 +85,11 @@ Total           30                    720</div>
                 const maxF=Math.max(...Object.values(freq));
                 const modes=Object.keys(freq).filter(k=>freq[k]===maxF).map(Number).sort((a,b)=>a-b);
                 const modeStr=maxF===1?'None (all values unique)':modes.join(', ');
-                let html='<span style="color:rgba(221,225,240,0.50);">Sorted: </span><span style="color:rgba(221,225,240,0.60);">'+sorted.join(', ')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">n = '+n+' values</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Mean x̄ = sum/n = '+(vals.reduce((s,x)=>s+x,0).toFixed(2))+'/'+n+' = </span><span style="color:#6ee7b7;">'+mean.toFixed(4).replace(/\.?0+$/,'')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Median = </span><span style="color:#6ee7b7;">'+median+(n%2===0?' (avg of '+sorted[mid-1]+' and '+sorted[mid]+')':'')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Mode = </span><span style="color:#6ee7b7;">'+modeStr+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Sorted: </span><span style="color:rgba(221,225,240,0.62);">'+sorted.join(', ')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">n = '+n+' values</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Mean x̄ = sum/n = '+(vals.reduce((s,x)=>s+x,0).toFixed(2))+'/'+n+' = </span><span style="color:#6ee7b7;">'+mean.toFixed(4).replace(/\.?0+$/,'')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Median = </span><span style="color:#6ee7b7;">'+median+(n%2===0?' (avg of '+sorted[mid-1]+' and '+sorted[mid]+')':'')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Mode = </span><span style="color:#6ee7b7;">'+modeStr+'</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c10Btn').addEventListener('click',run);
@@ -217,7 +217,7 @@ Total           30                    720</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter comma-separated values — get min, Q1, median, Q3, max, IQR, and outlier check.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:200px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data values (comma separated)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data values (comma separated)</div>
                 <input id="g10c10t2data" type="text" value="2, 5, 7, 8, 11, 14, 16, 20"
                   style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
@@ -243,18 +243,18 @@ Total           30                    720</div>
                 const range=mx-mn;
                 const fenceL=Q1-1.5*IQR,fenceH=Q3+1.5*IQR;
                 const outliers=s.filter(x=>x<fenceL||x>fenceH);
-                let html='<span style="color:rgba(221,225,240,0.50);">Sorted: </span><span style="color:rgba(221,225,240,0.60);">'+s.join(', ')+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Min = </span><span style="color:#fcd34d;">'+mn+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Q1 = </span><span style="color:#fcd34d;">'+Q1+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Median Q2 = </span><span style="color:#6ee7b7;">'+Q2+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Q3 = </span><span style="color:#fcd34d;">'+Q3+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Max = </span><span style="color:#fcd34d;">'+mx+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">IQR = Q3 − Q1 = '+Q3+' − '+Q1+' = </span><span style="color:#6ee7b7;">'+IQR+'</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">Range = </span><span style="color:#6ee7b7;">'+range+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Sorted: </span><span style="color:rgba(221,225,240,0.62);">'+s.join(', ')+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Min = </span><span style="color:#fcd34d;">'+mn+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Q1 = </span><span style="color:#fcd34d;">'+Q1+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Median Q2 = </span><span style="color:#6ee7b7;">'+Q2+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Q3 = </span><span style="color:#fcd34d;">'+Q3+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Max = </span><span style="color:#fcd34d;">'+mx+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">IQR = Q3 − Q1 = '+Q3+' − '+Q1+' = </span><span style="color:#6ee7b7;">'+IQR+'</span>  ';
+                html+='<span style="color:rgba(221,225,240,0.62);">Range = </span><span style="color:#6ee7b7;">'+range+'</span><br>';
                 if(outliers.length){
                   html+='<span style="color:#fca5a5;">Suspected outliers (outside ['+fenceL.toFixed(2)+'; '+fenceH.toFixed(2)+']): '+outliers.join(', ')+'</span>';
                 } else {
-                  html+='<span style="color:rgba(221,225,240,0.50);">No outliers (fences: ['+fenceL.toFixed(2)+'; '+fenceH.toFixed(2)+'])</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">No outliers (fences: ['+fenceL.toFixed(2)+'; '+fenceH.toFixed(2)+'])</span>';
                 }
                 out.innerHTML=html;
               }
@@ -365,7 +365,7 @@ Total           30                    720</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter comma-separated data — the plot is drawn automatically from the five-number summary, with a skewness comment.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div style="flex:1;min-width:220px;">
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data values (comma separated)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Data values (comma separated)</div>
                 <input id="g10c10bwdata" type="text" value="12, 18, 20, 20, 22, 24, 26, 28, 30, 33, 45"
                   style="width:100%;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;box-sizing:border-box;">
               </div>
@@ -434,8 +434,8 @@ Total           30                    720</div>
                 else if(leftW>rightW && (Q2-Q1)>(Q3-Q2)) skew='negatively skewed (skewed left) — a longer left whisker and median closer to Q3';
                 else skew='not strongly skewed either way';
 
-                let html='<span style="color:rgba(221,225,240,0.50);">Min='+mn+', Q1='+Q1+', Median='+Q2+', Q3='+Q3+', Max='+mx+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">IQR = '+IQR+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Min='+mn+', Q1='+Q1+', Median='+Q2+', Q3='+Q3+', Max='+mx+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">IQR = '+IQR+'</span><br>';
                 html+='<span style="color:#fcd34d;">Shape: '+skew+'</span>';
                 out.innerHTML=html;
               }

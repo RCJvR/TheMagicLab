@@ -240,8 +240,8 @@
     }
     .ctrl-label { font-size: 11px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
     .speed-tag { font-family:inherit; font-size:12px; font-weight: 700;  text-transform:none; white-space: nowrap; }
-    .speed-tag--slow { color: rgba(252,211,77,0.6); }
-    .speed-tag--fast { color: rgba(110,231,183,0.7); }
+    .speed-tag--slow { color: rgba(252,211,77,0.95); }
+    .speed-tag--fast { color: rgba(110,231,183,0.95); }
     .speed-slider {
       flex: 1; height: 4px; -webkit-appearance: none; appearance: none; border-radius: 99px;
       background: linear-gradient(to right, var(--t-java) 0%, var(--t-java) calc((var(--val,50) - 1) / 99 * 100%), rgba(255,255,255,0.12) calc((var(--val,50) - 1) / 99 * 100%));
@@ -282,7 +282,7 @@
     .readout {
       font-family: "JetBrains Mono", monospace; font-size: 10px; padding: 3px 8px;
       border-radius: 5px; background: rgba(0,0,0,0.30); border: 1px solid rgba(255,255,255,0.08);
-      color: rgba(221,225,240,0.55); white-space: nowrap; transition: color 200ms;
+      color: rgba(221,225,240,0.62); white-space: nowrap; transition: color 200ms;
     }
 
     /* ── Board size row ── */
@@ -430,7 +430,7 @@
     .chal-diff.beginner { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25); color: #6ee7b7; }
     .chal-diff.intermediate { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.25); color: #fcd34d; }
     .chal-diff.advanced { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
-    .chal-desc { font-size: 12px; line-height: 1.65; color: rgba(221,225,240,0.60); }
+    .chal-desc { font-size: 12px; line-height: 1.65; color: rgba(221,225,240,0.62); }
     .chal-clues {
       background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.15);
       border-radius: 8px; padding: 9px 11px;
@@ -440,7 +440,7 @@
       letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px;
     }
     .chal-clues ul {
-      font-size: 11px; line-height: 1.75; color: rgba(221,225,240,0.55);
+      font-size: 11px; line-height: 1.75; color: rgba(221,225,240,0.62);
       padding-left: 16px; margin: 0;
     }
     .chal-clues li { margin-bottom: 1px; }
@@ -455,7 +455,7 @@
     .chal-load:hover { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.42); }
     .chal-close {
       width: 28px; height: 28px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.06); color: rgba(221,225,240,0.55);
+      background: rgba(255,255,255,0.06); color: rgba(221,225,240,0.62);
       font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: all 130ms;
     }
@@ -833,7 +833,7 @@
     .parsons-reset {
       font-family: var(--font-body); font-size: 11px; font-weight: 700;
       padding: 5px 11px; border-radius: 7px;
-      border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: rgba(221,225,240,0.55);
+      border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: rgba(221,225,240,0.62);
       cursor: pointer; transition: all 120ms;
     }
     .parsons-reset:hover { background: rgba(255,255,255,0.12); color: #dde1f0; }
@@ -929,7 +929,6 @@
       }
       .mobile-tab-btn.active { color: #a8c4ff; }
 
-      .ml-contact-fab { bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important; }
     }
     @media (max-width: 640px) {
       #appHeader { padding: 8px 10px; }
@@ -1131,7 +1130,7 @@
           </button>
         </div>
         <div id="outputWindow">
-          <p style="color:rgba(221,225,240,0.38);">Ready — press <strong style="color:#6ee7b7;">Run code</strong> to execute.</p>
+          <p style="color:rgba(221,225,240,0.62);">Ready — press <strong style="color:#6ee7b7;">Run code</strong> to execute.</p>
         </div>
       </div>
     </div><!-- /leftCol -->
@@ -1146,7 +1145,7 @@
           <h2 class="panel-title">
             <i data-lucide="pencil-ruler" style="width:14px;height:14px;color:#fbbf24;"></i>
             Drawing board
-            <span style="font-size:10px;font-weight:400;color:rgba(221,225,240,0.35);margin-left:4px;" id="gridSizeLabel">76 × 48  · pen starts at centre</span>
+            <span style="font-size:10px;font-weight:400;color:rgba(221,225,240,0.62);margin-left:4px;" id="gridSizeLabel">76 × 48  · pen starts at centre</span>
           </h2>
           <div class="readouts">
             <span id="positionReadout"  class="readout">x: 38, y: 24</span>
@@ -1220,7 +1219,7 @@
         <button class="chal-close" id="chalClose">&#x2715;</button>
       </div>
       <div id="challengesBody">
-        <p style="font-size:12px;color:rgba(221,225,240,0.45);margin-bottom:14px;line-height:1.6;">
+        <p style="font-size:12px;color:rgba(221,225,240,0.62);margin-bottom:14px;line-height:1.6;">
           Nine challenges, from a single line to a full windmill. No answers here — figure it out, experiment, and use the clues if you get stuck.
           The <strong style="color:#fbbf24;">expected lines</strong> shows how short an efficient solution should be. If yours is much longer, think about using a loop!
         </p>
@@ -2350,7 +2349,7 @@ n.move();</div>
         <div class="tut-dot" data-adv-slide="8"></div>
         <div class="tut-dot" data-adv-slide="9"></div>
         <div class="tut-dot" data-adv-slide="10"></div>
-        <span id="advancedStepLabel" style="margin-left:auto;font-size:11px;font-weight:600;color:rgba(221,225,240,0.35);">Step 1 of 11</span>
+        <span id="advancedStepLabel" style="margin-left:auto;font-size:11px;font-weight:600;color:rgba(221,225,240,0.62);">Step 1 of 11</span>
       </div>
 
       <div id="advancedSlides">
@@ -2575,7 +2574,7 @@ if (sides == 3) {
               <div class="parsons-tile" data-idx="3">}</div>
               <div class="parsons-tile" data-idx="1">  n.setColor(239, 68, 68);</div>
             </div>
-            <div style="font-size:11px;color:rgba(221,225,240,0.45);margin:6px 0 3px;">Your answer — click tiles above to add, click placed tiles to remove:</div>
+            <div style="font-size:11px;color:rgba(221,225,240,0.62);margin:6px 0 3px;">Your answer — click tiles above to add, click placed tiles to remove:</div>
             <div class="parsons-answer"></div>
             <div class="parsons-controls">
               <button class="parsons-reset">↩ Reset</button>
@@ -4020,7 +4019,7 @@ updateHighlight();
     row.className = 'cheat-row';
     row.innerHTML =
       `<span class="cheat-cmd" style="font-size:11px;">${highlight(cmd)}</span>` +
-      `<span class="cheat-desc" style="font-size:11px;color:rgba(221,225,240,0.45);">${desc}</span>`;
+      `<span class="cheat-desc" style="font-size:11px;color:rgba(221,225,240,0.62);">${desc}</span>`;
     list.appendChild(row);
   });
 })();
@@ -4039,7 +4038,7 @@ function buildGrid(w, h) {
 
   // Axis labels
   const fs = 1.8;
-  let lHtml = `<g font-family="'JetBrains Mono',monospace" font-size="${fs}" fill="#556074">`;
+  let lHtml = `<g font-family="'JetBrains Mono',monospace" font-size="${fs}" fill="#6b768a">`;
   lHtml += `<text x="0.8" y="${fs}" text-anchor="start">0</text>`;
   for (let x = step; x < w; x += step)
     lHtml += `<text x="${x}" y="${fs}" text-anchor="middle">${x}</text>`;

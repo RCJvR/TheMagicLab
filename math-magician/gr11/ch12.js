@@ -51,23 +51,23 @@ MathMagician.registerChapter(12, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Objective Function Evaluator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter coefficients for P = ax + by, then evaluate at up to 4 corner points.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a (coeff of x)</div><input id="g11c12a" type="number" value="5" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b (coeff of y)</div><input id="g11c12b" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a (coeff of x)</div><input id="g11c12a" type="number" value="5" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b (coeff of y)</div><input id="g11c12b" type="number" value="8" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
             </div>
             <div style="display:grid;grid-template-columns:auto auto auto;gap:6px;margin-bottom:10px;align-items:center;">
-              <div style="font-size:12px;color:rgba(221,225,240,0.40);text-align:center;">Point</div>
-              <div style="font-size:12px;color:rgba(221,225,240,0.40);text-align:center;">x</div>
-              <div style="font-size:12px;color:rgba(221,225,240,0.40);text-align:center;">y</div>
-              <div style="font-size:12px;color:rgba(221,225,240,0.40);text-align:center;">A</div>
+              <div style="font-size:12px;color:rgba(221,225,240,0.62);text-align:center;">Point</div>
+              <div style="font-size:12px;color:rgba(221,225,240,0.62);text-align:center;">x</div>
+              <div style="font-size:12px;color:rgba(221,225,240,0.62);text-align:center;">y</div>
+              <div style="font-size:12px;color:rgba(221,225,240,0.62);text-align:center;">A</div>
               <input id="g11c12x1" type="number" value="0" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
               <input id="g11c12y1" type="number" value="0" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
-              <div style="font-size:12px;color:rgba(221,225,240,0.40);text-align:center;">B</div>
+              <div style="font-size:12px;color:rgba(221,225,240,0.62);text-align:center;">B</div>
               <input id="g11c12x2" type="number" value="6" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
               <input id="g11c12y2" type="number" value="0" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
-              <div style="font-size:12px;color:rgba(221,225,240,0.40);text-align:center;">C</div>
+              <div style="font-size:12px;color:rgba(221,225,240,0.62);text-align:center;">C</div>
               <input id="g11c12x3" type="number" value="4" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
               <input id="g11c12y3" type="number" value="4" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
-              <div style="font-size:12px;color:rgba(221,225,240,0.40);text-align:center;">D</div>
+              <div style="font-size:12px;color:rgba(221,225,240,0.62);text-align:center;">D</div>
               <input id="g11c12x4" type="number" value="0" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
               <input id="g11c12y4" type="number" value="8" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:6px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;">
             </div>
@@ -84,10 +84,10 @@ MathMagician.registerChapter(12, {
                 const vals=pts.map(([lbl,x,y])=>[lbl,x,y,a*x+b*y]).filter(([,x,y])=>!isNaN(x)&&!isNaN(y));
                 if(!vals.length){out.innerHTML='<span style="color:#fca5a5;">Enter at least one corner point.</span>';return;}
                 const maxV=Math.max(...vals.map(v=>v[3])),minV=Math.min(...vals.map(v=>v[3]));
-                let html='<span style="color:rgba(221,225,240,0.50);">P = '+a+'x + '+b+'y</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">P = '+a+'x + '+b+'y</span><br>';
                 vals.forEach(([lbl,x,y,p])=>{
                   const isMax=p===maxV,isMin=p===minV;
-                  html+='<span style="color:rgba(221,225,240,0.50);">'+lbl+'('+x+';'+y+'): P = '+a+'('+x+')+'+b+'('+y+') = '+p+'</span>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">'+lbl+'('+x+';'+y+'): P = '+a+'('+x+')+'+b+'('+y+') = '+p+'</span>';
                   if(isMax&&vals.length>1) html+=' <span style="color:#6ee7b7;">← MAX</span>';
                   if(isMin&&vals.length>1&&minV!==maxV) html+=' <span style="color:#fca5a5;">← MIN</span>';
                   html+='<br>';
@@ -304,14 +304,14 @@ MathMagician.registerChapter(12, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 LP Optimiser — Find Max / Min</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter corner points (x;y) as pairs, set objective P = ax+by, choose maximise or minimise.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c12t2a" type="number" value="5" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c12t2b" type="number" value="4" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">a</div><input id="g11c12t2a" type="number" value="5" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">b</div><input id="g11c12t2b" type="number" value="4" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Goal</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Goal</div>
                 <select id="g11c12t2goal" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;"><option value="max">Maximise</option><option value="min">Minimise</option></select>
               </div>
             </div>
-            <div style="font-size:12px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Corner points (enter pairs: x, y)</div>
+            <div style="font-size:12px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Corner points (enter pairs: x, y)</div>
             <div id="g11c12t2pts" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:10px;"></div>
             <div style="display:flex;gap:8px;margin-bottom:10px;">
               <button id="g11c12t2addPt" style="padding:6px 12px;border-radius:6px;border:1px solid rgba(99,102,241,0.40);cursor:pointer;font-size:12px;font-weight:600;background:rgba(99,102,241,0.15);color:#a5b4fc;">+ Add Point</button>
@@ -328,10 +328,10 @@ MathMagician.registerChapter(12, {
                 pts.forEach((pt,i)=>{
                   const div=document.createElement('div');
                   div.style.cssText='display:flex;gap:4px;align-items:center;';
-                  div.innerHTML='<span style="font-size:12px;color:rgba(221,225,240,0.40);min-width:18px;">'+(String.fromCharCode(65+i))+':</span>'+
+                  div.innerHTML='<span style="font-size:12px;color:rgba(221,225,240,0.62);min-width:18px;">'+(String.fromCharCode(65+i))+':</span>'+
                     '<input type="number" value="'+pt[0]+'" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:5px;border-radius:6px;font-size:13px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;" placeholder="x">'+
                     '<input type="number" value="'+pt[1]+'" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:5px;border-radius:6px;font-size:13px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;" placeholder="y">'+
-                    (pts.length>2?'<button onclick="this.parentNode.remove()" style="background:transparent;border:none;color:rgba(221,225,240,0.30);cursor:pointer;font-size:16px;padding:0 4px;" title="Remove">×</button>':'');
+                    (pts.length>2?'<button onclick="this.parentNode.remove()" style="background:transparent;border:none;color:rgba(221,225,240,0.62);cursor:pointer;font-size:16px;padding:0 4px;" title="Remove">×</button>':'');
                   const [xi,yi]=div.querySelectorAll('input');
                   xi.addEventListener('change',()=>{pts[i][0]=parseFloat(xi.value)||0;});
                   yi.addEventListener('change',()=>{pts[i][1]=parseFloat(yi.value)||0;});
@@ -355,7 +355,7 @@ MathMagician.registerChapter(12, {
                 const vals=evalPts.map(v=>v[3]);
                 const optV=goal==='max'?Math.max(...vals):Math.min(...vals);
                 const optPt=evalPts.find(v=>v[3]===optV);
-                let html='<span style="color:rgba(221,225,240,0.50);">P = '+a+'x + '+b+'y  ['+(goal==='max'?'MAXIMISE':'MINIMISE')+']</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">P = '+a+'x + '+b+'y  ['+(goal==='max'?'MAXIMISE':'MINIMISE')+']</span><br>';
                 evalPts.forEach(([lbl,x,y,p])=>{
                   html+='<span style="color:rgba(221,225,240,0.70);">'+lbl+'('+x+';'+y+'): P = '+p+'</span>';
                   if(p===optV) html+=' <span style="color:'+(goal==='max'?'#6ee7b7':'#fca5a5')+';">← '+(goal==='max'?'MAX':'MIN')+'</span>';

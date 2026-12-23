@@ -76,7 +76,7 @@ MLX.ready(function () {
     fb.style.color = ok ? '#86efac' : '#fca5a5';
   }
   function refresh() {
-    let html = '<thead><tr><th></th>' + TESTS.map(([, l]) => '<th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,.55);font-weight:600">' + L(l) + '</th>').join('') + '</tr></thead><tbody>';
+    let html = '<thead><tr><th></th>' + TESTS.map(([, l]) => '<th style="text-align:left;padding:6px 8px;color:rgba(226,232,240,0.62);font-weight:600">' + L(l) + '</th>').join('') + '</tr></thead><tbody>';
     SP.forEach((s, i) => {
       html += '<tr style="border-top:1px solid rgba(255,255,255,.06);' + (i === cur ? 'background:rgba(255,255,255,.05)' : '') + '"><td style="padding:6px 8px;font-weight:700">' + (i + 1) + '</td>' +
         TESTS.map(([t]) => '<td style="padding:6px 8px;font-family:var(--fm,monospace);color:' + (seen[i][t] ? '#e2e8f0' : 'rgba(226,232,240,.25)') + '">' + (seen[i][t] ? val(s, t) : '·') + '</td>').join('') + '</tr>';

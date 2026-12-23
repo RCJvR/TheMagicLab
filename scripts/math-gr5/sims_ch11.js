@@ -11,7 +11,7 @@ exports.s1101 = function (L, root) {
   const best = v => { let n = 0; PIECES.forEach(p => { n += Math.floor(v / p); v %= p; }); return n; };
   function draw() {
     const s = paid.reduce((a, b) => a + b, 0);
-    tray.innerHTML = paid.length ? paid.slice().sort((a, b) => b - a).map(p => '<span style="display:inline-block;margin:3px;padding:4px 8px;border-radius:' + (p >= 1000 ? '4px' : '50%') + ';background:' + (p >= 1000 ? '#166534' : p >= 100 ? '#a16207' : '#78716c') + ';color:#fff;font-weight:800;font-size:15px;min-width:34px;text-align:center">' + lab(p) + '</span>').join('') : '<span style="opacity:.6">' + L.empty + '</span>';
+    tray.innerHTML = paid.length ? paid.slice().sort((a, b) => b - a).map(p => '<span style="display:inline-block;margin:3px;padding:4px 8px;border-radius:' + (p >= 1000 ? '4px' : '50%') + ';background:' + (p >= 1000 ? '#166534' : p >= 100 ? '#a16207' : '#78716c') + ';color:#fff;font-weight:800;font-size:15px;min-width:34px;text-align:center">' + lab(p) + '</span>').join('') : '<span style="opacity:.85">' + L.empty + '</span>';
     tot.textContent = L.total(money(s), paid.length);
   }
   function fresh() {

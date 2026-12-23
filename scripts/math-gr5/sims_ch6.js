@@ -110,7 +110,7 @@ exports.s602 = function (L, root) {
   const xy = p => [X0 + p[0] * S, Y0 + p[1] * S];
   function draw() {
     let s = '';
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) s += '<circle cx="' + (X0 + x * S) + '" cy="' + (Y0 + y * S) + '" r="3" fill="rgba(226,232,240,.4)"/>';
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) s += '<circle cx="' + (X0 + x * S) + '" cy="' + (Y0 + y * S) + '" r="3" fill="rgba(226,232,240,0.62)"/>';
     const g = geo(P), Q = P.map(xy);
     s += '<polygon points="' + Q.map(p => p.join(',')).join(' ') + '" fill="rgba(158,212,60,.18)" stroke="#e2e8f0" stroke-width="3.5" stroke-linejoin="round"/>';
     if (!g.dup && !g.cross) {

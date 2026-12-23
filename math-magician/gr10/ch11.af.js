@@ -49,12 +49,12 @@ MathMagician.registerChapter(11, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n hoek en een sy in — bereken die oorblywende sye met SOK-KAH-TOA.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek θ (°)</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek θ (°)</div>
                 <input id="g10c11ang" type="number" value="32" min="1" max="89"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Bekende sy</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Bekende sy</div>
                 <select id="g10c11side"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="adj">Aanliggend</option>
@@ -63,7 +63,7 @@ MathMagician.registerChapter(11, {
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Lengte</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Lengte</div>
                 <input id="g10c11len" type="number" value="40" min="0.01"
                   style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -88,8 +88,8 @@ MathMagician.registerChapter(11, {
                 const used=side==='adj'?'tan θ = opp/adj → opp = adj × tan θ\\ncos θ = adj/hyp → hyp = adj/cos θ'
                   :side==='opp'?'tan θ = opp/adj → adj = opp/tan θ\\nsin θ = opp/hyp → hyp = opp/sin θ'
                   :'sin θ = opp/hyp → opp = hyp × sin θ\\ncos θ = adj/hyp → adj = hyp × cos θ';
-                let html='<span style="color:rgba(221,225,240,0.50);">θ = '+ang+'°, sin = '+f(sinA)+', cos = '+f(cosA)+', tan = '+f(tanA)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">'+used.replace('\\n','<br><span style="color:rgba(221,225,240,0.50);">')+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">θ = '+ang+'°, sin = '+f(sinA)+', cos = '+f(cosA)+', tan = '+f(tanA)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">'+used.replace('\\n','<br><span style="color:rgba(221,225,240,0.62);">')+'</span><br>';
                 html+='<span style="color:#6ee7b7;">Aanliggend = '+f(adj)+'</span>  <span style="color:#6ee7b7;">Oorstaande = '+f(opp)+'</span>  <span style="color:#6ee7b7;">Skuinssy = '+f(hyp)+'</span>';
                 out.innerHTML=html;
               }
@@ -190,9 +190,9 @@ MathMagician.registerChapter(11, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Twee-driehoek-hoogtevinder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Twee waarnemers by A (naaste) en B (verder) sien die bopunt van 'n vertikale struktuur. Voer die hoeke van hoogte en die afstand AB in — bereken die hoogte.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek by A (°)</div><input id="g10c11t2a" type="number" value="55" min="1" max="89" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek by B (°)</div><input id="g10c11t2b" type="number" value="35" min="1" max="89" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Afstand AB (m)</div><input id="g10c11t2d" type="number" value="20" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek by A (°)</div><input id="g10c11t2a" type="number" value="55" min="1" max="89" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek by B (°)</div><input id="g10c11t2b" type="number" value="35" min="1" max="89" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Afstand AB (m)</div><input id="g10c11t2d" type="number" value="20" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c11t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
             <div id="g10c11t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -211,10 +211,10 @@ MathMagician.registerChapter(11, {
                 // h = d·tanA·tanB/(tanA − tanB)
                 const h=AB*tA*tB/(tA-tB);
                 const d=h/tA;
-                let html='<span style="color:rgba(221,225,240,0.50);">Van △ACT: h = d·tanA → d = h/tanA</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Van △BCT: h = (d+AB)·tanB</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Oplos: h = AB·tanA·tanB/(tanA−tanB) = '+AB+'×'+f(tA)+'×'+f(tB)+'/('+f(tA)+'−'+f(tB)+')</span><br>';
-                html+='<span style="color:#6ee7b7;">Hoogte = '+f(h)+' m</span>  <span style="color:rgba(221,225,240,0.50);">Afstand AC = '+f(d)+' m</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Van △ACT: h = d·tanA → d = h/tanA</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Van △BCT: h = (d+AB)·tanB</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Oplos: h = AB·tanA·tanB/(tanA−tanB) = '+AB+'×'+f(tA)+'×'+f(tB)+'/('+f(tA)+'−'+f(tB)+')</span><br>';
+                html+='<span style="color:#6ee7b7;">Hoogte = '+f(h)+' m</span>  <span style="color:rgba(221,225,240,0.62);">Afstand AC = '+f(d)+' m</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c11t2Btn').addEventListener('click',run);
@@ -319,8 +319,8 @@ MathMagician.registerChapter(11, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Reghoekige-rigting-oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">'n Persoon reis Oos en dan Noord ('n regte-hoek-draai) — voer albei afstande in om die direkte afstand en die rigting terug na die beginpunt te vind.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Oos-been (km)</div><input id="g10c11bE" type="number" value="40" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Noord-been (km)</div><input id="g10c11bN" type="number" value="30" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Oos-been (km)</div><input id="g10c11bE" type="number" value="40" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Noord-been (km)</div><input id="g10c11bN" type="number" value="30" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c11bBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
             <div id="g10c11bOut" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -336,8 +336,8 @@ MathMagician.registerChapter(11, {
                 const angleFromEast=Math.atan2(N,E)*180/Math.PI; // angle above the East line at start
                 const bearingOut=90-angleFromEast; // bearing of final point from start
                 const bearingBack=(bearingOut+180)%360;
-                let html='<span style="color:rgba(221,225,240,0.50);">Direkte afstand = √(E²+N²) = √('+E+'²+'+N+'²) = </span><span style="color:#6ee7b7;">'+f(dist)+' km</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Hoek bo die Oos-lyn = tan⁻¹('+N+'/'+E+') ≈ '+f(angleFromEast)+'°</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Direkte afstand = √(E²+N²) = √('+E+'²+'+N+'²) = </span><span style="color:#6ee7b7;">'+f(dist)+' km</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Hoek bo die Oos-lyn = tan⁻¹('+N+'/'+E+') ≈ '+f(angleFromEast)+'°</span><br>';
                 html+='<span style="color:#6ee7b7;">Rigting van eindpunt vanaf begin ≈ '+f(bearingOut)+'°</span>  ';
                 html+='<span style="color:#fcd34d;">Rigting terug na begin ≈ '+f(bearingBack)+'°</span>';
                 out.innerHTML=html;
@@ -444,9 +444,9 @@ MathMagician.registerChapter(11, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Twee Vlagpale — Tou-kruishoogte</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die hoogtes van twee vlagpale in — bereken waar twee toue (bopunt-na-voet) wat tussen hulle kruis, sny.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Paal 1 hoogte (m)</div><input id="g10c11fh1" type="number" value="10" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Paal 2 hoogte (m)</div><input id="g10c11fh2" type="number" value="15" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Afstand uitmekaar (m)</div><input id="g10c11fd" type="number" value="30" min="0.1" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Paal 1 hoogte (m)</div><input id="g10c11fh1" type="number" value="10" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Paal 2 hoogte (m)</div><input id="g10c11fh2" type="number" value="15" min="0.1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Afstand uitmekaar (m)</div><input id="g10c11fd" type="number" value="30" min="0.1" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c11fBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Bereken</button>
             </div>
             <div id="g10c11fOut" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -460,9 +460,9 @@ MathMagician.registerChapter(11, {
                 const out=document.getElementById('g10c11fOut');
                 if([h1,h2,d].some(isNaN)||h1<=0||h2<=0||d<=0){out.innerHTML='<span style="color:#fca5a5;">Voer drie positiewe waardes in.</span>';return;}
                 const h=(h1*h2)/(h1+h2);
-                let html='<span style="color:rgba(221,225,240,0.50);">hoogte = (h₁×h₂)/(h₁+h₂) = ('+h1+'×'+h2+')/('+h1+'+'+h2+')</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">hoogte = (h₁×h₂)/(h₁+h₂) = ('+h1+'×'+h2+')/('+h1+'+'+h2+')</span><br>';
                 html+='<span style="color:#6ee7b7;">Kruishoogte ≈ '+f(h)+' m</span>  ';
-                html+='<span style="color:rgba(221,225,240,0.50);">— let op dat dit NIE van die afstand uitmekaar afhang nie ('+d+' m het geen effek gehad nie)!</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">— let op dat dit NIE van die afstand uitmekaar afhang nie ('+d+' m het geen effek gehad nie)!</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g10c11fBtn').addEventListener('click',run);

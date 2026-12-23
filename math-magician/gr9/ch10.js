@@ -35,11 +35,11 @@ MathMagician.registerChapter(10, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Bisector Construction Explorer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Watch the compass arcs of a perpendicular bisector or an angle bisector. Drag the yellow points.</p>
-            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;"><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);" for="g9bsMode">Construction</label><select id="g9bsMode" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:JetBrains Mono,monospace;">
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Watch the compass arcs of a perpendicular bisector or an angle bisector. Drag the yellow points.</p>
+            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;"><div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);" for="g9bsMode">Construction</label><select id="g9bsMode" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:JetBrains Mono,monospace;">
               <option value="perp">Perpendicular bisector of AB</option>
               <option value="angle">Angle bisector of ∠ABC</option></select></div>
-              <span id="g9bsHint" style="font-size:10px;color:rgba(221,225,240,0.45);margin-bottom:8px;"></span></div>
+              <span id="g9bsHint" style="font-size:10px;color:rgba(221,225,240,0.62);margin-bottom:8px;"></span></div>
             <svg id="g9bsSvg" viewBox="0 0 360 250" style="width:100%;max-width:520px;display:block;background:#12103a;border:1px solid rgba(99,102,241,0.25);border-radius:10px;touch-action:none;"></svg>
             <div id="g9bsOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;margin-top:8px;"></div>
           </div>
@@ -84,7 +84,7 @@ MathMagician.registerChapter(10, {
       dot(A, 'A', '#fcd34d', 'A'); dot(B, 'B', '#fcd34d', 'B');
       out.innerHTML = '<div>AM = ' + String((dist(A, M) / 20).toFixed(2)).replace('.', ',') + ' &nbsp; MB = ' + String((dist(M, B) / 20).toFixed(2)).replace('.', ',') + ' <span style="color:#6ee7b7;">✓ ' + T.equal + '</span></div>' +
         '<div>∠PMA = ' + deg([X[0][0] - M[0], X[0][1] - M[1]], [A[0] - M[0], A[1] - M[1]]).toFixed(0) + '° <span style="color:#6ee7b7;">✓ ' + T.perp + '</span></div>' +
-        '<div style="color:rgba(221,225,240,0.55);">' + T.perpSteps + '</div>';
+        '<div style="color:rgba(221,225,240,0.62);">' + T.perpSteps + '</div>';
     } else {
       var r1 = Math.min(dist(B, A), dist(B, C)) * 0.45;
       var uA = [(A[0] - B[0]) / dist(A, B), (A[1] - B[1]) / dist(A, B)], uC = [(C[0] - B[0]) / dist(C, B), (C[1] - B[1]) / dist(C, B)];
@@ -102,7 +102,7 @@ MathMagician.registerChapter(10, {
       dot(A, 'A', '#fcd34d', 'A'); dot(B, 'B', '#fcd34d', 'B'); dot(C, 'C', '#fcd34d', 'C');
       var vF = [F[0] - B[0], F[1] - B[1]], t1 = deg([A[0] - B[0], A[1] - B[1]], vF), t2 = deg(vF, [C[0] - B[0], C[1] - B[1]]);
       out.innerHTML = '<div>∠ABC = ' + (t1 + t2).toFixed(0) + '° &nbsp; ∠ABF = ' + t1.toFixed(1).replace('.', ',') + '° &nbsp; ∠FBC = ' + t2.toFixed(1).replace('.', ',') + '° <span style="color:#6ee7b7;">✓ ' + T.equal + '</span></div>' +
-        '<div style="color:rgba(221,225,240,0.55);">' + T.angSteps + '</div>';
+        '<div style="color:rgba(221,225,240,0.62);">' + T.angSteps + '</div>';
     }
   }
   function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 360 / r.width, (e.clientY - r.top) * 250 / r.height]; }
@@ -123,10 +123,10 @@ MathMagician.registerChapter(10, {
           </script>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Triangle Angle Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Enter two angles of a triangle. Find the third, classify the triangle by angles and sides.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter two angles of a triangle. Find the third, classify the triangle by angles and sides.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">&ang;A (°)</label><input id="triA" type="number" value="60" min="1" max="178" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">&ang;B (°)</label><input id="triB" type="number" value="70" min="1" max="178" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">&ang;A (°)</label><input id="triA" type="number" value="60" min="1" max="178" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">&ang;B (°)</label><input id="triB" type="number" value="70" min="1" max="178" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="triBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Calculate</button>
             </div>
             <div id="triOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -142,10 +142,10 @@ MathMagician.registerChapter(10, {
               var aType=max===90?'Right-angled':max>90?'Obtuse':'Acute';
               var sType=a===b&&b===c?'Equilateral':a===b||b===c||a===c?'Isosceles':'Scalene';
               document.getElementById('triOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:160px;display:inline-block;">Third angle &ang;C:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+c+'°</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:160px;display:inline-block;">Angle type:</span><span style="color:#fbbf24;">'+aType+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:160px;display:inline-block;">Side type:</span><span style="color:#fbbf24;">'+sType+'</span></div>',
-                '<div style="font-size:10px;color:rgba(221,225,240,0.35);">'+a+'° + '+b+'° + '+c+'° = 180° &#10003;</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:160px;display:inline-block;">Third angle &ang;C:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+c+'°</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:160px;display:inline-block;">Angle type:</span><span style="color:#fbbf24;">'+aType+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:160px;display:inline-block;">Side type:</span><span style="color:#fbbf24;">'+sType+'</span></div>',
+                '<div style="font-size:10px;color:rgba(221,225,240,0.62);">'+a+'° + '+b+'° + '+c+'° = 180° &#10003;</div>',
               ].join('');
             }
             document.getElementById('triBtn').addEventListener('click',calc);
@@ -156,7 +156,7 @@ MathMagician.registerChapter(10, {
           <div class="tip-box"><span class="tip-icon">💡</span><span>For SSS constructions, if the sum of the two shorter sides ≤ longest side, no triangle is possible — the sides won't meet (this is known as the triangle inequality).</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Regular Polygon Angle Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Choose the number of sides. See interior and exterior angles, angle sum, and a live diagram.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Choose the number of sides. See interior and exterior angles, angle sum, and a live diagram.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
               <input id="polyN" type="range" min="3" max="12" value="6" style="width:150px;accent-color:#6366f1;">
               <input id="polyNNum" type="number" min="3" max="12" value="6" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
@@ -177,10 +177,10 @@ MathMagician.registerChapter(10, {
               var pts=Array.from({length:n},function(_,i){var a=2*Math.PI*i/n-Math.PI/2;return [(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];});
               svg.innerHTML='<polygon points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>'+pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fbbf24"/>';}).join('');
               document.getElementById('polyOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:180px;display:inline-block;">Shape:</span><span style="color:#fbbf24;font-weight:700;">'+(names[n]||n+'-gon')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:180px;display:inline-block;">Interior angle sum:</span><span style="color:#a5b4fc;"><strong>'+sum+'°</strong></span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:180px;display:inline-block;">Each interior angle:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+interior.toFixed(2)+'°</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:180px;display:inline-block;">Each exterior angle:</span><span style="color:#6ee7b7;">'+exterior.toFixed(2)+'°</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Shape:</span><span style="color:#fbbf24;font-weight:700;">'+(names[n]||n+'-gon')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Interior angle sum:</span><span style="color:#a5b4fc;"><strong>'+sum+'°</strong></span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Each interior angle:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+interior.toFixed(2)+'°</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Each exterior angle:</span><span style="color:#6ee7b7;">'+exterior.toFixed(2)+'°</span></div>',
               ].join('');
             }
             document.getElementById('polyN').addEventListener('input',update);

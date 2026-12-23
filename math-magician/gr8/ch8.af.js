@@ -49,9 +49,9 @@ MathMagician.registerChapter(8, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Komplement- en Supplementberekenaar</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:12px;">Voer enige hoek in en sien onmiddellik sy komplement (90° −) en supplement (180° −).</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:12px;">Voer enige hoek in en sien onmiddellik sy komplement (90° −) en supplement (180° −).</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
-              <span style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Hoek =</span>
+              <span style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Hoek =</span>
               <input id="csAngle" type="number" value="38" min="0" max="180" style="width:72px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 10px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="font-size:13px;color:#a5b4fc;font-family:JetBrains Mono,monospace;">°</span>
             </div>
@@ -66,9 +66,9 @@ MathMagician.registerChapter(8, {
               const comp=90-a;
               const supp=180-a;
               let html='';
-              html+='<div><span style="color:rgba(221,225,240,0.45);">Komplement  </span><span style="color:#6ee7b7;">90° − '+a+'° = <strong>'+comp+'°</strong></span>'+(comp<0?' <span style="color:#fca5a5;font-size:11px;">(geen komplement — hoek &gt; 90°)</span>':'')+'</div>';
-              html+='<div><span style="color:rgba(221,225,240,0.45);">Supplement  </span><span style="color:#fcd34d;">180° − '+a+'° = <strong>'+supp+'°</strong></span></div>';
-              html+='<div style="margin-top:6px;font-size:11px;opacity:0.4;">'+a+'° is '+(a<90?'skerp':(a===90?'\\'n regte hoek':(a<180?'stomp':'\\'n gestrekte hoek')))+'</div>';
+              html+='<div><span style="color:rgba(221,225,240,0.62);">Komplement  </span><span style="color:#6ee7b7;">90° − '+a+'° = <strong>'+comp+'°</strong></span>'+(comp<0?' <span style="color:#fca5a5;font-size:11px;">(geen komplement — hoek &gt; 90°)</span>':'')+'</div>';
+              html+='<div><span style="color:rgba(221,225,240,0.62);">Supplement  </span><span style="color:#fcd34d;">180° − '+a+'° = <strong>'+supp+'°</strong></span></div>';
+              html+='<div style="margin-top:6px;font-size:11px;opacity:.85;">'+a+'° is '+(a<90?'skerp':(a===90?'\\'n regte hoek':(a<180?'stomp':'\\'n gestrekte hoek')))+'</div>';
               el.innerHTML=html;
             }
             document.getElementById('csAngle').addEventListener('input',update);

@@ -44,10 +44,10 @@ MathMagician.registerChapter(18, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Translasie- en spieëlingverkenner</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer 'n punt in, kies 'n transformasie, en kyk hoe die beeld op die rooster verskyn.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer 'n punt in, kies 'n transformasie, en kyk hoe die beeld op die rooster verskyn.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);">Transformasie</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);">Transformasie</label>
                 <select id="g8tfType" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="trans">Transleer met (a ; b)</option>
                   <option value="refX">Spieël in x-as</option>
@@ -55,11 +55,11 @@ MathMagician.registerChapter(18, {
                   <option value="refYX">Spieël in die lyn y = x</option>
                 </select>
               </div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Punt x</label><input id="g8tfX" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Punt y</label><input id="g8tfY" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Punt x</label><input id="g8tfX" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Punt y</label><input id="g8tfY" type="number" value="2" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <div id="g8tfABdiv" style="display:flex;gap:8px;">
-                <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">a</label><input id="g8tfA" type="number" value="-3" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-                <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">b</label><input id="g8tfB" type="number" value="2" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+                <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">a</label><input id="g8tfA" type="number" value="-3" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+                <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">b</label><input id="g8tfB" type="number" value="2" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               </div>
             </div>
             <svg id="g8tfSvg" viewBox="0 0 240 240" style="width:240px;height:240px;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg>
@@ -99,10 +99,10 @@ MathMagician.registerChapter(18, {
               grid+='<text x="'+(px2+8)+'" y="'+(py2-6)+'" font-size="9" fill="#6ee7b7" font-family="JetBrains Mono,monospace">P&#39;('+ix+';'+iy+')</text>';
               document.getElementById('g8tfSvg').innerHTML=grid;
               document.getElementById('g8tfOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Transformasie: </span><span style="color:#fbbf24;">'+label+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Reël: </span><span style="color:#a5b4fc;">'+rule+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Oorspronklik: </span><span style="color:#fbbf24;font-weight:700;">P('+x+'; '+y+')</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Beeld: </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">P&#39;('+ix+'; '+iy+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Transformasie: </span><span style="color:#fbbf24;">'+label+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Reël: </span><span style="color:#a5b4fc;">'+rule+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Oorspronklik: </span><span style="color:#fbbf24;font-weight:700;">P('+x+'; '+y+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Beeld: </span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">P&#39;('+ix+'; '+iy+')</span></div>',
               ].join('');
             }
             ['g8tfType','g8tfX','g8tfY','g8tfA','g8tfB'].forEach(function(id){
@@ -165,18 +165,18 @@ MathMagician.registerChapter(18, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Rotasie- en vergrotingverkenner</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer 'n punt in, kies draai of vergroot, en sien die beeldkoördinate.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer 'n punt in, kies draai of vergroot, en sien die beeldkoördinate.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">x</label><input id="g8rxX" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">y</label><input id="g8rxY" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
-              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">Transformasie</label>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">x</label><input id="g8rxX" type="number" value="3" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">y</label><input id="g8rxY" type="number" value="1" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Transformasie</label>
                 <select id="g8rxType" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="rot90a">Draai 90° antikloksgewys (om oorsprong)</option>
                   <option value="rot180">Draai 180° (om oorsprong)</option>
                   <option value="enlarge">Vergroot (skaalfaktor k, vanaf oorsprong)</option>
                 </select>
               </div>
-              <div id="g8rxKdiv" style="display:none;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.45);">k</label><input id="g8rxK" type="number" value="2" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
+              <div id="g8rxKdiv" style="display:none;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">k</label><input id="g8rxK" type="number" value="2" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <button id="g8rxBtn" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Transformeer</button>
             </div>
             <div id="g8rxOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
@@ -192,9 +192,9 @@ MathMagician.registerChapter(18, {
               var ix,iy;
               if(t==='rot90a'){ix=-y;iy=x;}else if(t==='rot180'){ix=-x;iy=-y;}else{ix=k*x;iy=k*y;}
               document.getElementById('g8rxOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Voorwerp:</span><span style="color:#a5b4fc;"> ('+x+' ; '+y+')</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Reël:</span><span style="color:#fbbf24;"> '+rules[t].replace('k',k)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);">Beeld:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;"> ('+ix+' ; '+iy+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Voorwerp:</span><span style="color:#a5b4fc;"> ('+x+' ; '+y+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Reël:</span><span style="color:#fbbf24;"> '+rules[t].replace('k',k)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Beeld:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;"> ('+ix+' ; '+iy+')</span></div>',
               ].join('');
             }
             document.getElementById('g8rxBtn').addEventListener('click',rx);

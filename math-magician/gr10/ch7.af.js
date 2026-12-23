@@ -55,7 +55,7 @@ MathMagician.registerChapter(7, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer enige twee hoeke in — vind die derde. Of voer 'n buitehoek en een nie-aangrensende binnehoek in.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Modus</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Modus</div>
                 <select id="g10c7mode"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="interior">Binnehoeke</option>
@@ -63,12 +63,12 @@ MathMagician.registerChapter(7, {
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;" id="g10c7l1">∠A</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;" id="g10c7l1">∠A</div>
                 <input id="g10c7a1" type="number" value="52" min="0" max="180"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;" id="g10c7l2">∠B</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;" id="g10c7l2">∠B</div>
                 <input id="g10c7a2" type="number" value="73" min="0" max="180"
                   style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -94,17 +94,17 @@ MathMagician.registerChapter(7, {
                 if(m==='interior'){
                   const c=180-a-b;
                   if(c<=0){out.innerHTML='<span style="color:#fca5a5;">Ongeldig: hoeke moet op 180° optel.</span>';return;}
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">∠A + ∠B + ∠C = 180°</span><br>'
-                    +'<span style="color:rgba(221,225,240,0.50);">'+a+'° + '+b+'° + ∠C = 180°</span><br>'
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">∠A + ∠B + ∠C = 180°</span><br>'
+                    +'<span style="color:rgba(221,225,240,0.62);">'+a+'° + '+b+'° + ∠C = 180°</span><br>'
                     +'<span style="color:#6ee7b7;">∠C = '+c+'°</span>';
                 } else {
                   if(b>=a){out.innerHTML='<span style="color:#fca5a5;">Nie-aangrensende binnehoek moet kleiner wees as die buitehoek.</span>';return;}
                   const other=a-b;
                   const third=180-other-b;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Buite-hoek = som van twee nie-aangrensende binnehoeke</span><br>'
-                    +'<span style="color:rgba(221,225,240,0.50);">'+a+'° = '+b+'° + 2de nie-aangrensende hoek</span><br>'
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Buite-hoek = som van twee nie-aangrensende binnehoeke</span><br>'
+                    +'<span style="color:rgba(221,225,240,0.62);">'+a+'° = '+b+'° + 2de nie-aangrensende hoek</span><br>'
                     +'<span style="color:#6ee7b7;">2de nie-aangrensende hoek = '+other+'°</span><br>'
-                    +'<span style="color:rgba(221,225,240,0.50);">3de binnehoek (aangrensend aan die buitehoek, vorm ’n reguitlynpaar) = 180° − '+a+'° = </span><span style="color:#fcd34d;">'+third+'°</span>';
+                    +'<span style="color:rgba(221,225,240,0.62);">3de binnehoek (aangrensend aan die buitehoek, vorm ’n reguitlynpaar) = 180° − '+a+'° = </span><span style="color:#fcd34d;">'+third+'°</span>';
                 }
               }
               document.getElementById('g10c7mode').addEventListener('change',()=>{updateLabels();});
@@ -216,7 +216,7 @@ MathMagician.registerChapter(7, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Werk met die middellynstelling of gelykvormige driehoek-verhoudings.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Modus</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Modus</div>
                 <select id="g10c7bmode"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="midpoint">Middellynstelling</option>
@@ -233,7 +233,7 @@ MathMagician.registerChapter(7, {
             <script>
             (function(){
               function makeInput(id, label, val){
-                return '<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div>'
+                return '<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div>'
                   +'<input id="'+id+'" type="number" value="'+val+'" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';
               }
               function buildInputs(){
@@ -257,11 +257,11 @@ MathMagician.registerChapter(7, {
                   const v2=parseFloat(document.getElementById('g10c7bv2').value);
                   if(isNaN(v1)||v1<=0){out.innerHTML='<span style="color:#fca5a5;">Voer ’n geldige sylengte in.</span>';return;}
                   if(v2===0){
-                    out.innerHTML='<span style="color:rgba(221,225,240,0.50);">BC (volle sy) = '+v1+', dus MN = BC ÷ 2 = </span><span style="color:#6ee7b7;">'+v1/2+' eenhede</span><br>'
-                      +'<span style="color:rgba(221,225,240,0.50);font-size:13px;">MN ∥ BC (middellynstelling)</span>';
+                    out.innerHTML='<span style="color:rgba(221,225,240,0.62);">BC (volle sy) = '+v1+', dus MN = BC ÷ 2 = </span><span style="color:#6ee7b7;">'+v1/2+' eenhede</span><br>'
+                      +'<span style="color:rgba(221,225,240,0.62);font-size:13px;">MN ∥ BC (middellynstelling)</span>';
                   } else {
-                    out.innerHTML='<span style="color:rgba(221,225,240,0.50);">MN = '+v1+', dus BC = MN × 2 = </span><span style="color:#6ee7b7;">'+v1*2+' eenhede</span><br>'
-                      +'<span style="color:rgba(221,225,240,0.50);font-size:13px;">MN ∥ BC (middellynstelling)</span>';
+                    out.innerHTML='<span style="color:rgba(221,225,240,0.62);">MN = '+v1+', dus BC = MN × 2 = </span><span style="color:#6ee7b7;">'+v1*2+' eenhede</span><br>'
+                      +'<span style="color:rgba(221,225,240,0.62);font-size:13px;">MN ∥ BC (middellynstelling)</span>';
                   }
                 } else {
                   const s1=parseFloat(document.getElementById('g10c7bv1').value);
@@ -270,9 +270,9 @@ MathMagician.registerChapter(7, {
                   if([s1,s2,s3].some(isNaN)||[s1,s2,s3].some(x=>x<=0)){out.innerHTML='<span style="color:#fca5a5;">Voer geldige sylengtes in.</span>';return;}
                   const ratio=s2/s1;
                   const s4=s3*ratio;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Skaalfaktor k = '+s2+' ÷ '+s1+' = '+ratio.toFixed(4)+'</span><br>'
-                    +'<span style="color:rgba(221,225,240,0.50);">Ooreenstemmende sy = '+s3+' × '+ratio.toFixed(4)+' = </span><span style="color:#6ee7b7;">'+s4.toFixed(2)+' eenhede</span><br>'
-                    +'<span style="color:rgba(221,225,240,0.50);font-size:13px;">Oppervlakteverhouding = k² = '+(ratio*ratio).toFixed(4)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Skaalfaktor k = '+s2+' ÷ '+s1+' = '+ratio.toFixed(4)+'</span><br>'
+                    +'<span style="color:rgba(221,225,240,0.62);">Ooreenstemmende sy = '+s3+' × '+ratio.toFixed(4)+' = </span><span style="color:#6ee7b7;">'+s4.toFixed(2)+' eenhede</span><br>'
+                    +'<span style="color:rgba(221,225,240,0.62);font-size:13px;">Oppervlakteverhouding = k² = '+(ratio*ratio).toFixed(4)+'</span>';
                 }
               }
               document.getElementById('g10c7bmode').addEventListener('change',()=>{buildInputs();});

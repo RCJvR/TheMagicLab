@@ -45,10 +45,10 @@ MathMagician.registerChapter(19, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — 3D Shape Explorer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Select a solid to see how many faces, vertices and edges it has.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Select a solid to see how many faces, vertices and edges it has.</p>
             <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:4px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;">Solid</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Solid</label>
                 <select id="g8solid" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                   <option value="cube">Cube</option>
                   <option value="rect">Rectangular prism</option>
@@ -82,12 +82,12 @@ MathMagician.registerChapter(19, {
               var key=document.getElementById('g8solid').value;
               var s=solids[key];
               document.getElementById('g8solidOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:150px;display:inline-block;">Name:</span><span style="color:#fbbf24;font-weight:700;">'+s.name+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:150px;display:inline-block;">Family:</span><span style="color:#a5b4fc;">'+s.family+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:150px;display:inline-block;">Faces (F):</span><span style="color:#6ee7b7;">'+s.F+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:150px;display:inline-block;">Vertices (V):</span><span style="color:#6ee7b7;">'+s.V+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.45);min-width:150px;display:inline-block;">Edges (E):</span><span style="color:#6ee7b7;">'+s.E+'</span></div>',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Face shapes: </span><span style="color:#a5b4fc;font-size:11px;">'+s.faces+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:150px;display:inline-block;">Name:</span><span style="color:#fbbf24;font-weight:700;">'+s.name+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:150px;display:inline-block;">Family:</span><span style="color:#a5b4fc;">'+s.family+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:150px;display:inline-block;">Faces (F):</span><span style="color:#6ee7b7;">'+s.F+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:150px;display:inline-block;">Vertices (V):</span><span style="color:#6ee7b7;">'+s.V+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:150px;display:inline-block;">Edges (E):</span><span style="color:#6ee7b7;">'+s.E+'</span></div>',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Face shapes: </span><span style="color:#a5b4fc;font-size:11px;">'+s.faces+'</span></div>',
               ].join('');
             }
             document.getElementById('g8solidBtn').addEventListener('click',explore);
@@ -144,7 +144,7 @@ MathMagician.registerChapter(19, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Match the Solid to its Net</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Pick a solid and check which net folds up to make it.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Pick a solid and check which net folds up to make it.</p>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
               <button class="g8net-btn" data-s="cube" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(99,102,241,0.40);background:rgba(99,102,241,0.15);color:#a5b4fc;font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">Cube</button>
               <button class="g8net-btn" data-s="tri_prism" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);color:#fbbf24;font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">Triangular prism</button>
@@ -209,7 +209,7 @@ MathMagician.registerChapter(19, {
               document.getElementById('g8netSvg').innerHTML=n.draw();
               document.getElementById('g8netDesc').innerHTML=
                 '<div style="color:'+n.color+';font-weight:700;font-family:Syne,sans-serif;margin-bottom:4px;">'+n.title+'</div>'+
-                '<div style="color:rgba(221,225,240,0.55);margin-bottom:4px;">Pieces: '+n.pieces+'</div>'+
+                '<div style="color:rgba(221,225,240,0.62);margin-bottom:4px;">Pieces: '+n.pieces+'</div>'+
                 n.desc.map(function(d){return '<div style="color:rgba(221,225,240,0.70);">✓ '+d+'</div>';}).join('');
             }
             document.querySelectorAll('.g8net-btn').forEach(function(btn){

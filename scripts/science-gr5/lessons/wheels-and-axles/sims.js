@@ -110,7 +110,7 @@
   }
   function draw(){
     let s = '<rect width="520" height="220" rx="12" fill="#14171d"/><path d="M0 110 L110 180 L0 180Z" fill="#a16207"/><rect y="180" width="520" height="40" fill="#57534e"/>';
-    for (let m = 0; m <= 400; m += 50) s += `<path d="M${110 + m} 180 v8" stroke="#94a3b8" stroke-width="2"/><text x="${110 + m}" y="202" font-size="10" fill="#94a3b8" text-anchor="middle">${m / 2} cm</text>`;
+    for (let m = 0; m <= 400; m += 50) s += `<path d="M${110 + m} 180 v8" stroke="#94a3b8" stroke-width="2"/><text x="${110 + m}" y="202" font-size="10" fill="#f1f5f9" text-anchor="middle">${m / 2} cm</text>`;
     // position: down the ramp for the first 90 px, then along the floor
     let px, py, rot = 0;
     if (x < 90) { px = 20 + x; py = 110 + (px) * 70 / 110 - 18; rot = 32; } else { px = 20 + 90 + (x - 90); py = 162; }

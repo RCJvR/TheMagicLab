@@ -72,13 +72,13 @@ MathMagician.registerChapter(2, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Heelgetallelyn</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Voer tot 6 heelgetalle in om hulle op 'n getallelyn te plaas en te rangskik.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer tot 6 heelgetalle in om hulle op 'n getallelyn te plaas en te rangskik.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
               <input id="nlInput" type="text" value="-8, 3, -2, 7, 0, -5" style="flex:1;min-width:200px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 12px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               <button id="nlPlot" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Teken</button>
             </div>
             <svg id="nlSvg" viewBox="0 0 460 60" style="width:100%;max-width:460px;"></svg>
-            <div id="nlOrder" style="font-family:JetBrains Mono,monospace;font-size:12px;margin-top:8px;color:rgba(221,225,240,0.60);"></div>
+            <div id="nlOrder" style="font-family:JetBrains Mono,monospace;font-size:12px;margin-top:8px;color:rgba(221,225,240,0.62);"></div>
           </div>
           <script>
           (function(){
@@ -108,8 +108,8 @@ MathMagician.registerChapter(2, {
               svg.innerHTML=h;
               const sorted=[...nums].sort((a,b)=>a-b);
               document.getElementById('nlOrder').innerHTML=
-                '<span style="color:rgba(221,225,240,0.40);">Stygend: </span>'+sorted.join(' &lt; ')+
-                ' <span style="color:rgba(221,225,240,0.25);margin-left:12px;">Dalend: </span>'+[...sorted].reverse().join(' &gt; ');
+                '<span style="color:rgba(221,225,240,0.62);">Stygend: </span>'+sorted.join(' &lt; ')+
+                ' <span style="color:rgba(221,225,240,0.62);margin-left:12px;">Dalend: </span>'+[...sorted].reverse().join(' &gt; ');
             }
             document.getElementById('nlPlot').addEventListener('click',plot);
             document.getElementById('nlInput').addEventListener('keydown',e=>{if(e.key==='Enter')plot();});
@@ -242,7 +242,7 @@ MathMagician.registerChapter(2, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Verkenner van Tekenreëls vir Heelgetalle</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Sien die tekenreëls in aksie vir × en ÷. Verander die waardes en kyk hoe die resultaat verander.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Sien die tekenreëls in aksie vir × en ÷. Verander die waardes en kyk hoe die resultaat verander.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
               <input id="srA" type="number" value="-4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
               <select id="srOp" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;">
@@ -266,8 +266,8 @@ MathMagician.registerChapter(2, {
               const rule=signA===signB?'Selfde tekens → Positiewe resultaat':'Verskillende tekens → Negatiewe resultaat';
               const el=document.getElementById('srOut');
               el.innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.45);">Berekening: </span><span style="color:#fcd34d;">'+a+' '+(op==='mul'?'×':'÷')+' '+b+' = <strong style="font-size:16px;color:'+(res>=0?'#6ee7b7':'#fca5a5')+';">'+res+'</strong></span></div>',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.45);">Tekenreël: </span><span style="color:#fbbf24;">'+rule+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);">Berekening: </span><span style="color:#fcd34d;">'+a+' '+(op==='mul'?'×':'÷')+' '+b+' = <strong style="font-size:16px;color:'+(res>=0?'#6ee7b7':'#fca5a5')+';">'+res+'</strong></span></div>',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Tekenreël: </span><span style="color:#fbbf24;">'+rule+'</span></div>',
                 '<div style="font-size:10px;opacity:0.45;margin-top:2px;">('+signA+') '+(op==='mul'?'×':'÷')+' ('+signB+') = ('+signR+')</div>',
               ].join('');
             }
@@ -461,7 +461,7 @@ MathMagician.registerChapter(2, {
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — BODMAS-stap-evalueerder</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Tik 'n uitdrukking in — elke BODMAS-stap word in volgorde gewys. Probeer die voorbeelde of voer jou eie in.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Tik 'n uitdrukking in — elke BODMAS-stap word in volgorde gewys. Probeer die voorbeelde of voer jou eie in.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
               <input id="bodInput" type="text" value="3 + 2 * (8 - 5) ** 2" style="flex:1;min-width:200px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 12px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               <button id="bodCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Evalueer</button>
@@ -598,10 +598,10 @@ MathMagician.registerChapter(2, {
               try{
                 const steps=[];
                 const result=ev(parse(tokenise(expr)),steps);
-                let html='<div style="color:rgba(221,225,240,0.38);font-size:11px;margin-bottom:10px;">'+
+                let html='<div style="color:rgba(221,225,240,0.62);font-size:11px;margin-bottom:10px;">'+
                   'Uitdrukking: <span style="color:#fcd34d;">'+raw+'</span></div>';
                 if(steps.length===0){
-                  html+='<div style="color:rgba(221,225,240,0.50);">Enkele waarde — niks om te vereenvoudig nie.</div>';
+                  html+='<div style="color:rgba(221,225,240,0.62);">Enkele waarde — niks om te vereenvoudig nie.</div>';
                 } else {
                   steps.forEach(s=>{
                     html+='<div style="display:flex;gap:10px;align-items:baseline;margin-bottom:3px;">'
@@ -612,7 +612,7 @@ MathMagician.registerChapter(2, {
                   });
                 }
                 html+='<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">'
-                  +'<span style="color:rgba(221,225,240,0.45);">Antwoord: </span>'
+                  +'<span style="color:rgba(221,225,240,0.62);">Antwoord: </span>'
                   +'<span style="color:#6ee7b7;font-size:17px;font-weight:700;font-family:JetBrains Mono,monospace;">'+fmt(result)+'</span>'
                   +'</div>';
                 el.innerHTML=html;

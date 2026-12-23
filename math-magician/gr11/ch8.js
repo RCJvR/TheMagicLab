@@ -49,7 +49,7 @@ MathMagician.registerChapter(8, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Choose a theorem, enter the known angle, and find the unknown.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Theorem</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Theorem</div>
                 <select id="g11c8thm" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;max-width:280px;">
                   <option value="central">Central angle → circumference angle</option>
                   <option value="circ">Circumference angle → central angle</option>
@@ -65,7 +65,7 @@ MathMagician.registerChapter(8, {
             <div id="g11c8Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
             <script>
             (function(){
-              function lbl(id,label,val,mn,mx){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="'+(mn||0)+'" max="'+(mx||360)+'" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
+              function lbl(id,label,val,mn,mx){return '<div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">'+label+'</div><input id="'+id+'" type="number" value="'+val+'" min="'+(mn||0)+'" max="'+(mx||360)+'" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:\\'JetBrains Mono\\',monospace;text-align:center;"></div>';}
               function gv(id){const el=document.getElementById(id);return el?parseFloat(el.value):NaN;}
               const descs={
                 central:'The central angle (∠AOB) is double the inscribed angle. Enter central angle → find circumference angle.',
@@ -82,7 +82,7 @@ MathMagician.registerChapter(8, {
                 else if(t==='circ') d.innerHTML=lbl('g11c8a','Circumference ∠ (°)','40',1,179);
                 else if(t==='cyclicA') d.innerHTML=lbl('g11c8a','Known ∠ (°)','78',1,179);
                 else if(t==='extcyclic') d.innerHTML=lbl('g11c8a','Interior opp. ∠ (°)','65',1,179);
-                else if(t==='semicircle') d.innerHTML='<span style="color:rgba(221,225,240,0.50);font-size:13px;padding:7px 0;display:block;">No input needed — angle in semicircle is always 90°.</span>';
+                else if(t==='semicircle') d.innerHTML='<span style="color:rgba(221,225,240,0.62);font-size:13px;padding:7px 0;display:block;">No input needed — angle in semicircle is always 90°.</span>';
                 else d.innerHTML=lbl('g11c8a','Known ∠ (°)','55',1,179);
                 const el=document.getElementById('g11c8a');
                 if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')calc();});
@@ -97,28 +97,28 @@ MathMagician.registerChapter(8, {
                 if(t==='central'){
                   if(a<=0||a>=360){out.innerHTML='<span style="color:#fca5a5;">Central angle must be between 0° and 360°.</span>';return;}
                   const circ=a/2;
-                  html='<span style="color:rgba(221,225,240,0.50);">Central ∠AOB = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Rule: circumference angle = ½ central angle</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Central ∠AOB = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Rule: circumference angle = ½ central angle</span><br>';
                   html+='<span style="color:#6ee7b7;">∠ACB (at circumference) = '+circ+'°</span>';
                 } else if(t==='circ'){
                   if(a<=0||a>=180){out.innerHTML='<span style="color:#fca5a5;">Circumference angle must be between 0° and 180°.</span>';return;}
                   const cent=a*2;
-                  html='<span style="color:rgba(221,225,240,0.50);">Circumference angle = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Rule: central angle = 2 × circumference angle</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Circumference angle = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Rule: central angle = 2 × circumference angle</span><br>';
                   html+='<span style="color:#6ee7b7;">Central ∠AOB = '+cent+'°</span>';
                 } else if(t==='cyclicA'){
                   if(a<=0||a>=180){out.innerHTML='<span style="color:#fca5a5;">Angle must be between 0° and 180°.</span>';return;}
                   const opp=180-a;
-                  html='<span style="color:rgba(221,225,240,0.50);">Known angle = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Rule: opposite angles of cyclic quad are supplementary</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Known angle = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Rule: opposite angles of cyclic quad are supplementary</span><br>';
                   html+='<span style="color:#6ee7b7;">Opposite angle = 180° − '+a+'° = '+opp+'°</span>';
                 } else if(t==='extcyclic'){
-                  html='<span style="color:rgba(221,225,240,0.50);">Interior opposite angle = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Rule: exterior angle of cyclic quad = interior opposite angle</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Interior opposite angle = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Rule: exterior angle of cyclic quad = interior opposite angle</span><br>';
                   html+='<span style="color:#6ee7b7;">Exterior angle = '+a+'°</span>';
                 } else {
-                  html='<span style="color:rgba(221,225,240,0.50);">Known angle subtended by arc = '+a+'°</span><br>';
-                  html+='<span style="color:rgba(221,225,240,0.50);">Rule: angles in same segment (same arc) are equal</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Known angle subtended by arc = '+a+'°</span><br>';
+                  html+='<span style="color:rgba(221,225,240,0.62);">Rule: angles in same segment (same arc) are equal</span><br>';
                   html+='<span style="color:#6ee7b7;">All other inscribed angles on the same arc = '+a+'°</span>';
                 }
                 out.innerHTML=html;
@@ -234,19 +234,19 @@ MathMagician.registerChapter(8, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Intersecting chords (PA × PB = PC × PD) or tangent-secant (PT² = PQ × PR).</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
               <button id="g11c8t2chord" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.50);cursor:pointer;font-size:13px;font-weight:600;background:rgba(99,102,241,0.30);color:#a5b4fc;">Intersecting Chords</button>
-              <button id="g11c8t2tang" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.20);cursor:pointer;font-size:13px;font-weight:600;background:transparent;color:rgba(221,225,240,0.50);">Tangent-Secant</button>
+              <button id="g11c8t2tang" style="padding:6px 14px;border-radius:6px;border:1px solid rgba(99,102,241,0.20);cursor:pointer;font-size:13px;font-weight:600;background:transparent;color:rgba(221,225,240,0.62);">Tangent-Secant</button>
             </div>
             <div id="g11c8t2chordP" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PA</div><input id="g11c8pa" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PB</div><input id="g11c8pb" type="number" value="9" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PC</div><input id="g11c8pc" type="number" value="6" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PD (unknown)</div><input id="g11c8pd" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PA</div><input id="g11c8pa" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PB</div><input id="g11c8pb" type="number" value="9" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PC</div><input id="g11c8pc" type="number" value="6" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PD (unknown)</div><input id="g11c8pd" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
             </div>
             <div id="g11c8t2tangP" style="display:none;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PT (tangent)</div><input id="g11c8pt" type="number" value="8" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PQ (near)</div><input id="g11c8pq" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PR (unknown)</div><input id="g11c8pr" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PT (tangent)</div><input id="g11c8pt" type="number" value="8" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PQ (near)</div><input id="g11c8pq" type="number" value="4" min="0.01" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">PR (unknown)</div><input id="g11c8pr" type="text" value="?" readonly style="width:65px;background:#0f0d1a;border:1px solid rgba(99,102,241,0.20);color:#6ee7b7;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t2Btn2" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
             </div>
             <div id="g11c8t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -269,14 +269,14 @@ MathMagician.registerChapter(8, {
                 if([pa,pb,pc].some(isNaN)||[pa,pb,pc].some(x=>x<=0)){out.innerHTML='<span style="color:#fca5a5;">Enter positive values for PA, PB, PC.</span>';return;}
                 const pd=pa*pb/pc;
                 document.getElementById('g11c8pd').value=f(pd);
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">PA × PB = '+f(pa*pb)+'</span><br><span style="color:rgba(221,225,240,0.50);">PC × PD = PA × PB → PD = '+f(pa*pb)+' ÷ '+pc+' = '+f(pd)+'</span><br><span style="color:#6ee7b7;">PD = '+f(pd)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">PA × PB = '+f(pa*pb)+'</span><br><span style="color:rgba(221,225,240,0.62);">PC × PD = PA × PB → PD = '+f(pa*pb)+' ÷ '+pc+' = '+f(pd)+'</span><br><span style="color:#6ee7b7;">PD = '+f(pd)+'</span>';
               });
               document.getElementById('g11c8t2Btn2').addEventListener('click',()=>{
                 const pt=gv('g11c8pt'),pq=gv('g11c8pq');
                 if([pt,pq].some(isNaN)||[pt,pq].some(x=>x<=0)){out.innerHTML='<span style="color:#fca5a5;">Enter positive PT and PQ.</span>';return;}
                 const pr=pt*pt/pq;
                 document.getElementById('g11c8pr').value=f(pr);
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">PT² = '+f(pt*pt)+'</span><br><span style="color:rgba(221,225,240,0.50);">PR = PT² ÷ PQ = '+f(pt*pt)+' ÷ '+pq+' = '+f(pr)+'</span><br><span style="color:#fcd34d;">QR = PR − PQ = '+f(pr - pq)+'</span><br><span style="color:#6ee7b7;">PR = '+f(pr)+'</span>';
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">PT² = '+f(pt*pt)+'</span><br><span style="color:rgba(221,225,240,0.62);">PR = PT² ÷ PQ = '+f(pt*pt)+' ÷ '+pq+' = '+f(pr)+'</span><br><span style="color:#fcd34d;">QR = PR − PQ = '+f(pr - pq)+'</span><br><span style="color:#6ee7b7;">PR = '+f(pr)+'</span>';
               });
               ['g11c8pa','g11c8pb','g11c8pc'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('g11c8t2Btn').click();});});
               ['g11c8pt','g11c8pq'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('g11c8t2Btn2').click();});});
@@ -381,12 +381,12 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Chord–Radius–Distance Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter any two of radius r, chord length c, distance d from the centre — solve for the third using r² = d² + (c/2)².</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radius r</div><input id="g11c8t3r" type="text" value="25" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Chord c</div><input id="g11c8t3c" type="text" value="48" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Distance d</div><input id="g11c8t3d" type="text" value="?" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Radius r</div><input id="g11c8t3r" type="text" value="25" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Chord c</div><input id="g11c8t3c" type="text" value="48" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Distance d</div><input id="g11c8t3d" type="text" value="?" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
             </div>
-            <p style="margin:0 0 8px;color:rgba(221,225,240,0.45);font-size:12px;">Leave the unknown value as <code>?</code> — fill in the other two.</p>
+            <p style="margin:0 0 8px;color:rgba(221,225,240,0.62);font-size:12px;">Leave the unknown value as <code>?</code> — fill in the other two.</p>
             <div id="g11c8t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
             <script>
             (function(){
@@ -403,15 +403,15 @@ MathMagician.registerChapter(8, {
                 if(isQ(rS)){
                   if(isNaN(c)||isNaN(d)||c<=0||d<0){out.innerHTML='<span style="color:#fca5a5;">Enter valid positive chord and non-negative distance.</span>';return;}
                   const half=c/2, newR=Math.sqrt(d*d+half*half);
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">r² = d² + (c/2)² = '+f(d*d)+' + '+f(half*half)+'</span><br><span style="color:#6ee7b7;">r = '+f(newR)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">r² = d² + (c/2)² = '+f(d*d)+' + '+f(half*half)+'</span><br><span style="color:#6ee7b7;">r = '+f(newR)+'</span>';
                 } else if(isQ(cS)){
                   if(isNaN(r)||isNaN(d)||r<=0||d<0||d>=r){out.innerHTML='<span style="color:#fca5a5;">Enter valid radius and distance (distance must be less than radius).</span>';return;}
                   const half=Math.sqrt(r*r-d*d), newC=2*half;
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">(c/2)² = r² − d² = '+f(r*r)+' − '+f(d*d)+'</span><br><span style="color:#6ee7b7;">c = '+f(newC)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">(c/2)² = r² − d² = '+f(r*r)+' − '+f(d*d)+'</span><br><span style="color:#6ee7b7;">c = '+f(newC)+'</span>';
                 } else {
                   if(isNaN(r)||isNaN(c)||r<=0||c<=0||c>2*r){out.innerHTML='<span style="color:#fca5a5;">Enter valid radius and chord (chord cannot exceed the diameter).</span>';return;}
                   const half=c/2, newD=Math.sqrt(r*r-half*half);
-                  out.innerHTML='<span style="color:rgba(221,225,240,0.50);">d² = r² − (c/2)² = '+f(r*r)+' − '+f(half*half)+'</span><br><span style="color:#6ee7b7;">d = '+f(newD)+'</span>';
+                  out.innerHTML='<span style="color:rgba(221,225,240,0.62);">d² = r² − (c/2)² = '+f(r*r)+' − '+f(half*half)+'</span><br><span style="color:#6ee7b7;">d = '+f(newD)+'</span>';
                 }
               }
               ['g11c8t3r','g11c8t3c','g11c8t3d'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});
@@ -519,7 +519,7 @@ MathMagician.registerChapter(8, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Angle-Chase Rider Walkthrough</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the central angle Ô (in terms of a variable x, as a number of degrees per unit x) to see a full chained rider solved step by step.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x (°)</div><input id="g11c8t4x" type="number" value="35" min="1" max="89" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x (°)</div><input id="g11c8t4x" type="number" value="35" min="1" max="89" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c8t4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Chase angles</button>
             </div>
             <div id="g11c8t4Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -533,11 +533,11 @@ MathMagician.registerChapter(8, {
                 const central=2*x;
                 const cyclicOpp=180-central;
                 const extAngle=central;
-                let html='<span style="color:rgba(221,225,240,0.50);">Step 1: ∠ at circumference = x = '+x+'° (given)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Step 2: central ∠O = 2 × x = '+central+'° (∠ at centre = 2 × ∠ at circumference)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Step 3: if this central angle sits inside cyclic quad ABPO-type figure, opposite ∠ = 180° − '+central+'° = '+cyclicOpp+'° (opp ∠s cyclic quad)</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Step 1: ∠ at circumference = x = '+x+'° (given)</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Step 2: central ∠O = 2 × x = '+central+'° (∠ at centre = 2 × ∠ at circumference)</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Step 3: if this central angle sits inside cyclic quad ABPO-type figure, opposite ∠ = 180° − '+central+'° = '+cyclicOpp+'° (opp ∠s cyclic quad)</span><br>';
                 html+='<span style="color:#6ee7b7;">Step 4: exterior angle at the adjacent vertex = '+extAngle+'° (ext ∠ cyclic quad = int opp ∠)</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.45);font-size:12px;">This mirrors the chain of reasoning used in multi-step riders — each new angle depends on the one before it.</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);font-size:12px;">This mirrors the chain of reasoning used in multi-step riders — each new angle depends on the one before it.</span>';
                 out.innerHTML=html;
               }
               document.getElementById('g11c8t4x').addEventListener('keydown',e=>{if(e.key==='Enter')calc();});

@@ -124,7 +124,7 @@
   .iq-line.wrong-line     { background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.25); }
   .iq-line-num {
     font-family: var(--font-mono, "JetBrains Mono", monospace);
-    font-size: 11px; color: rgba(255,255,255,0.22);
+    font-size: 11px; color: rgba(255,255,255,0.62);
     min-width: 32px; padding: 6px 8px; flex-shrink: 0; user-select: none;
     text-align: right;
   }
@@ -155,7 +155,7 @@
   .iq-block.drag-over { border-color: rgba(124,109,250,0.55); background: rgba(124,109,250,0.12); }
   .iq-block.correct-block { background: rgba(17,217,143,0.12); border-color: rgba(17,217,143,0.35); color: #6ee7b7; cursor: default; }
   .iq-block.wrong-block   { background: rgba(239,68,68,0.10);  border-color: rgba(239,68,68,0.30);  color: #fca5a5; cursor: default; }
-  .iq-drag-handle { color: rgba(255,255,255,0.22); font-size: 14px; flex-shrink: 0; }
+  .iq-drag-handle { color: rgba(255,255,255,0.62); font-size: 14px; flex-shrink: 0; }
   .iq-block-indent { margin-left: 0; transition: margin-left 200ms; }
 
   /* ── Predict the output ── */

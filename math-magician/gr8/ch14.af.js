@@ -68,7 +68,7 @@ MathMagician.registerChapter(14, {
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Oppervlakteberekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;margin-top:8px;">
-              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;">Vorm</label>
+              <div style="display:flex;flex-direction:column;gap:3px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;">Vorm</label>
               <select id="areaShape" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:12px;font-family:DM Sans,sans-serif;">
                 <option value="rect">Reghoek</option>
                 <option value="tri">Driehoek</option>
@@ -95,7 +95,7 @@ MathMagician.registerChapter(14, {
               configs[shape].fields.forEach((f,i)=>{
                 const wrap=document.createElement('div');
                 wrap.style.cssText='display:flex;flex-direction:column;gap:3px;';
-                wrap.innerHTML='<label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;">'+f+'</label><input id="af'+i+'" type="number" value="'+(i===2?5:i===1?6:8)+'" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">';
+                wrap.innerHTML='<label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;">'+f+'</label><input id="af'+i+'" type="number" value="'+(i===2?5:i===1?6:8)+'" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">';
                 div.appendChild(wrap);
               });
             }

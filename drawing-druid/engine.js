@@ -706,6 +706,7 @@
     styleInjected = true;
     const s = document.createElement('style');
     s.id = 'ce-style';
+    s.setAttribute('data-ml-no-theme', ''); // the paper keeps its own colours in every site theme
     s.textContent =
       '.svg-wrap.ce-host{position:relative}' +
       '.svg-wrap.ce-paper{background:' + PAPER.bg + '!important;border-color:#d9d5c7!important}' +
@@ -886,6 +887,7 @@
         if (wrap._ceLinesBtn) { wrap._ceLinesBtn.textContent = showConstruction ? 'Lines on' : 'Lines off'; wrap._ceLinesBtn.setAttribute('aria-pressed', showConstruction ? 'true' : 'false'); }
       } else {
         svgEl.classList.toggle('ce-paper-svg', theme === 'paper');
+        svgEl.setAttribute('data-ml-no-theme', '');
       }
       const key = (model.id || model.title || '') + '|' + (svgEl.id || '');
       if (!svgEl._ceView || svgEl._ceView.key !== key) {

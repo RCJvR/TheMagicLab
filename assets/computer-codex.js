@@ -21,7 +21,7 @@ let LESSONS = [
 
 <div class="visual-box">
   <div class="visual-box-title">Windows Desktop Layout</div>
-  <div style="background:#0d47a1;border-radius:8px;padding:16px;font-size:11px;position:relative;min-height:140px;">
+  <div data-ml-no-theme style="background:#0d47a1;border-radius:8px;padding:16px;font-size:11px;position:relative;min-height:140px;">
     <div style="display:flex;gap:24px;margin-bottom:20px;">
       <div style="text-align:center;color:rgba(255,255,255,0.8);">
         <div style="font-size:24px;">📁</div><div style="font-size:9px;margin-top:3px;">This PC</div>
@@ -35,13 +35,13 @@ let LESSONS = [
     </div>
     <div style="position:absolute;bottom:8px;left:0;right:0;background:rgba(0,0,30,0.7);padding:5px 10px;display:flex;align-items:center;gap:8px;border-radius:0 0 6px 6px;">
       <span style="font-size:14px;">⊞</span>
-      <span style="background:rgba(255,255,255,0.1);border-radius:4px;padding:2px 8px;font-size:10px;color:rgba(255,255,255,0.6);">🔍 Search</span>
+      <span style="background:rgba(255,255,255,0.1);border-radius:4px;padding:2px 8px;font-size:10px;color:rgba(255,255,255,0.62);">🔍 Search</span>
       <div style="display:flex;gap:6px;margin-left:auto;">
         <span style="font-size:12px;">📁</span>
         <span style="font-size:12px;">🌐</span>
         <span style="font-size:12px;">📧</span>
       </div>
-      <span style="font-size:10px;color:rgba(255,255,255,0.5);margin-left:auto;">14:30</span>
+      <span style="font-size:10px;color:rgba(255,255,255,0.62);margin-left:auto;">14:30</span>
     </div>
   </div>
 </div>
@@ -1269,23 +1269,23 @@ let LESSONS = [
   <div style="display:flex;gap:8px;flex-wrap:wrap;padding:8px;">
     <div style="border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:8px 14px;background:rgba(255,255,255,0.04);">
       <div style="font-size:13px;color:#e2e8ff;">Normal</div>
-      <div style="font-size:9px;color:rgba(221,225,240,0.35);margin-top:2px;">Body text</div>
+      <div style="font-size:9px;color:rgba(221,225,240,0.62);margin-top:2px;">Body text</div>
     </div>
     <div style="border:2px solid #4f78c8;border-radius:6px;padding:8px 14px;background:rgba(79,120,200,0.10);">
       <div style="font-size:16px;font-weight:800;color:#93c5fd;">Heading 1</div>
-      <div style="font-size:9px;color:rgba(221,225,240,0.35);margin-top:2px;">Main sections</div>
+      <div style="font-size:9px;color:rgba(221,225,240,0.62);margin-top:2px;">Main sections</div>
     </div>
     <div style="border:1px solid rgba(255,255,255,0.10);border-radius:6px;padding:8px 14px;background:rgba(255,255,255,0.03);">
       <div style="font-size:14px;font-weight:700;color:#a5b4fc;">Heading 2</div>
-      <div style="font-size:9px;color:rgba(221,225,240,0.35);margin-top:2px;">Sub-sections</div>
+      <div style="font-size:9px;color:rgba(221,225,240,0.62);margin-top:2px;">Sub-sections</div>
     </div>
     <div style="border:1px solid rgba(255,255,255,0.10);border-radius:6px;padding:8px 14px;background:rgba(255,255,255,0.03);">
       <div style="font-size:13px;font-weight:600;color:#c7d2fe;">Heading 3</div>
-      <div style="font-size:9px;color:rgba(221,225,240,0.35);margin-top:2px;">Smaller sections</div>
+      <div style="font-size:9px;color:rgba(221,225,240,0.62);margin-top:2px;">Smaller sections</div>
     </div>
     <div style="border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:8px 14px;background:rgba(255,255,255,0.02);">
-      <div style="font-size:12px;font-style:italic;color:rgba(221,225,240,0.55);">No Spacing</div>
-      <div style="font-size:9px;color:rgba(221,225,240,0.35);margin-top:2px;">Compact text</div>
+      <div style="font-size:12px;font-style:italic;color:rgba(221,225,240,0.62);">No Spacing</div>
+      <div style="font-size:9px;color:rgba(221,225,240,0.62);margin-top:2px;">Compact text</div>
     </div>
   </div>
 </div>
@@ -3013,22 +3013,22 @@ let LESSONS = [
     <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.18);border-radius:8px;padding:12px;">
       <div style="font-size:20px;margin-bottom:6px;">📊</div>
       <div style="font-size:12px;font-weight:700;color:#a5b4fc;margin-bottom:4px;">Column / Bar Chart</div>
-      <div style="font-size:11px;color:rgba(221,225,240,0.55);">Compare values between categories. E.g. sales per month, marks per subject.</div>
+      <div style="font-size:11px;color:rgba(221,225,240,0.62);">Compare values between categories. E.g. sales per month, marks per subject.</div>
     </div>
     <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.18);border-radius:8px;padding:12px;">
       <div style="font-size:20px;margin-bottom:6px;">📈</div>
       <div style="font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:4px;">Line Chart</div>
-      <div style="font-size:11px;color:rgba(221,225,240,0.55);">Show trends over time. E.g. temperature changes, stock prices, population growth.</div>
+      <div style="font-size:11px;color:rgba(221,225,240,0.62);">Show trends over time. E.g. temperature changes, stock prices, population growth.</div>
     </div>
     <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.18);border-radius:8px;padding:12px;">
       <div style="font-size:20px;margin-bottom:6px;">🥧</div>
       <div style="font-size:12px;font-weight:700;color:#fcd34d;margin-bottom:4px;">Pie Chart</div>
-      <div style="font-size:11px;color:rgba(221,225,240,0.55);">Show parts of a whole (percentages). E.g. budget breakdown, market share. Only use with ONE data series.</div>
+      <div style="font-size:11px;color:rgba(221,225,240,0.62);">Show parts of a whole (percentages). E.g. budget breakdown, market share. Only use with ONE data series.</div>
     </div>
     <div style="background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.18);border-radius:8px;padding:12px;">
       <div style="font-size:20px;margin-bottom:6px;">⊹</div>
       <div style="font-size:12px;font-weight:700;color:#f9a8d4;margin-bottom:4px;">Scatter Chart</div>
-      <div style="font-size:11px;color:rgba(221,225,240,0.55);">Show the relationship between two numeric variables. E.g. study hours vs marks.</div>
+      <div style="font-size:11px;color:rgba(221,225,240,0.62);">Show the relationship between two numeric variables. E.g. study hours vs marks.</div>
     </div>
   </div>
 </div>
@@ -4146,10 +4146,10 @@ th {
   <div class="visual-box-title">Decomposing a Java grade calculator</div>
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;color:rgba(221,225,240,0.70);">
     <div style="color:#f9a8d4;font-weight:700;">// Main problem: Calculate and display a learner's grade</div>
-    <div style="padding-left:16px;color:rgba(221,225,240,0.55);">→ getMarksFromUser()      // sub-problem 1</div>
-    <div style="padding-left:16px;color:rgba(221,225,240,0.55);">→ calculateAverage()      // sub-problem 2</div>
-    <div style="padding-left:16px;color:rgba(221,225,240,0.55);">→ convertToGrade()        // sub-problem 3</div>
-    <div style="padding-left:16px;color:rgba(221,225,240,0.55);">→ displayResult()         // sub-problem 4</div>
+    <div style="padding-left:16px;color:rgba(221,225,240,0.62);">→ getMarksFromUser()      // sub-problem 1</div>
+    <div style="padding-left:16px;color:rgba(221,225,240,0.62);">→ calculateAverage()      // sub-problem 2</div>
+    <div style="padding-left:16px;color:rgba(221,225,240,0.62);">→ convertToGrade()        // sub-problem 3</div>
+    <div style="padding-left:16px;color:rgba(221,225,240,0.62);">→ displayResult()         // sub-problem 4</div>
   </div>
 </div>
 
@@ -4241,7 +4241,7 @@ th {
 <div class="visual-box">
   <div class="visual-box-title">Recognising the "input → process → output" pattern</div>
   <div style="display:flex;flex-direction:column;gap:8px;">
-    <div style="font-size:13px;color:rgba(221,225,240,0.55);margin-bottom:4px;">This pattern appears in almost every program you will ever write:</div>
+    <div style="font-size:13px;color:rgba(221,225,240,0.62);margin-bottom:4px;">This pattern appears in almost every program you will ever write:</div>
     ${["Calculator: get two numbers → add them → display result",
        "Grade checker: get mark → compare to 50% → display pass/fail",
        "ATM: get PIN → verify → show balance",
@@ -4262,7 +4262,7 @@ th {
     <div style="padding-left:20px;"><span style="color:#6ee7b7;">forward</span>(<span style="color:#fbbf24;">length</span>);</div>
     <div style="padding-left:20px;"><span style="color:#6ee7b7;">turn</span>(360 / <span style="color:#fbbf24;">sides</span>);</div>
     <div>}</div>
-    <div style="margin-top:8px;color:rgba(221,225,240,0.35);">// Works for triangle (3), square (4), pentagon (5), hexagon (6)...</div>
+    <div style="margin-top:8px;color:rgba(221,225,240,0.62);">// Works for triangle (3), square (4), pentagon (5), hexagon (6)...</div>
   </div>
 </div>
 
@@ -4340,7 +4340,7 @@ th {
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
     <div style="padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.20);border-radius:10px;">
       <div style="font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:8px;">❌ Information we DON'T need</div>
-      <div style="font-size:12px;color:rgba(221,225,240,0.55);line-height:1.8;">
+      <div style="font-size:12px;color:rgba(221,225,240,0.62);line-height:1.8;">
         Learner's favourite colour<br>
         Parent's job title<br>
         Distance from school<br>
@@ -4350,7 +4350,7 @@ th {
     </div>
     <div style="padding:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.20);border-radius:10px;">
       <div style="font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:8px;">✅ Information we DO need</div>
-      <div style="font-size:12px;color:rgba(221,225,240,0.55);line-height:1.8;">
+      <div style="font-size:12px;color:rgba(221,225,240,0.62);line-height:1.8;">
         Learner ID number<br>
         Full name<br>
         Grade<br>
@@ -4375,10 +4375,10 @@ th {
     ].map(([layer,desc,col,bg]) =>
       `<div style="padding:10px 14px;background:${bg};border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <span style="font-size:13px;font-weight:700;color:${col};min-width:160px;">${layer}</span>
-        <span style="font-size:12px;color:rgba(221,225,240,0.55);">${desc}</span>
+        <span style="font-size:12px;color:rgba(221,225,240,0.62);">${desc}</span>
       </div>`).join('')}
   </div>
-  <div style="font-size:11px;color:rgba(221,225,240,0.30);margin-top:8px;">Each layer abstracts away the complexity of the layer below it.</div>
+  <div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:8px;">Each layer abstracts away the complexity of the layer below it.</div>
 </div>
 
 <h3><i data-lucide="code" style="width:14px;height:14px;"></i> Abstraction in Java</h3>
@@ -4596,7 +4596,7 @@ th {
   <div class="visual-box-title">Problem: Build an online checkout system</div>
 
   <div style="margin-bottom:14px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Step 1 — Decomposition</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Step 1 — Decomposition</div>
     <div style="font-size:13px;color:rgba(221,225,240,0.65);line-height:1.7;">Break the checkout into sub-problems:
       <ul style="margin-top:6px;padding-left:18px;">
         <li>Display the cart with all items and prices</li>
@@ -4612,17 +4612,17 @@ th {
   </div>
 
   <div style="margin-bottom:14px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Step 2 — Pattern Recognition</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Step 2 — Pattern Recognition</div>
     <div style="font-size:13px;color:rgba(221,225,240,0.65);line-height:1.7;">Notice that "calculate subtotal", "apply discount", "calculate VAT", and "calculate delivery" all follow the same pattern: <em>take a value → apply a calculation → return a new value</em>. Each can be a separate method using the same pattern.</div>
   </div>
 
   <div style="margin-bottom:14px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Step 3 — Abstraction</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Step 3 — Abstraction</div>
     <div style="font-size:13px;color:rgba(221,225,240,0.65);line-height:1.7;">For the checkout calculation, we don't need: the customer's physical address, their browsing history, the colour of the website, or which device they're using. We only need: item names, quantities, prices, discount code (if any), and delivery option.</div>
   </div>
 
   <div>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Step 4 — Algorithm for calculateTotal()</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Step 4 — Algorithm for calculateTotal()</div>
     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.9;color:rgba(221,225,240,0.70);">
       <div>1. Set subtotal = sum of (price × quantity) for each item</div>
       <div>2. IF discount code is valid THEN subtract discount from subtotal</div>
@@ -4640,21 +4640,21 @@ th {
   <div class="visual-box-title">Problem: Generate a learner's end-of-term report</div>
 
   <div style="margin-bottom:14px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Decomposition</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Decomposition</div>
     <div style="font-size:13px;color:rgba(221,225,240,0.65);line-height:1.7;">
       Get learner details → Get marks for each subject → Calculate average → Determine symbol → Generate comment → Print report
     </div>
   </div>
 
   <div style="margin-bottom:14px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Pattern Recognition</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Pattern Recognition</div>
     <div style="font-size:13px;color:rgba(221,225,240,0.65);line-height:1.7;">
       Every subject follows the same pattern: get mark → validate (0–100) → store. This can be a single reusable method called once per subject.
     </div>
   </div>
 
   <div style="margin-bottom:14px;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Abstraction</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Abstraction</div>
     <div style="font-size:13px;color:rgba(221,225,240,0.65);line-height:1.7;">
       Needed: learner name, grade, subject marks. <br>
       Not needed: learner's address, school logo dimensions, printer settings, font choice.
@@ -4662,7 +4662,7 @@ th {
   </div>
 
   <div>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.35);margin-bottom:8px;">Algorithm — determineSymbol(mark)</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(221,225,240,0.62);margin-bottom:8px;">Algorithm — determineSymbol(mark)</div>
     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.9;color:rgba(221,225,240,0.70);">
       <div>1. IF mark >= 80 THEN symbol = "A"</div>
       <div>2. ELSE IF mark >= 70 THEN symbol = "B"</div>
@@ -5121,7 +5121,7 @@ END</pre>
 
 <div class="visual-box">
   <div class="visual-box-title">Flow Diagram — Is a Number Even or Odd?</div>
-  <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto;font-family:'Cabinet Grotesk',sans-serif;">
+  <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto;font-family:'Cabinet Grotesk',sans-serif;background:#0d1016;border-radius:12px;">
     <defs>
       <marker id="fdarr" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="8" orient="auto">
         <path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/>
@@ -5180,7 +5180,7 @@ END</pre>
     <ellipse cx="240" cy="450" rx="58" ry="20" fill="rgba(99,102,241,0.20)" stroke="#a5b4fc" stroke-width="1.5"/>
     <text x="240" y="450" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#c7d2fe">END</text>
   </svg>
-  <p style="font-size:11px;color:rgba(221,225,240,0.40);text-align:center;margin-top:8px;">Trace with 7: 7 MOD 2 = 0? NO → OUTPUT "Odd"</p>
+  <p style="font-size:11px;color:rgba(221,225,240,0.62);text-align:center;margin-top:8px;">Trace with 7: 7 MOD 2 = 0? NO → OUTPUT "Odd"</p>
 </div>
 
 <h3><i data-lucide="wrench" style="width:14px;height:14px;"></i> Interactive Flow Diagram Builder</h3>
@@ -5192,12 +5192,12 @@ END</pre>
     <button onclick="fdAddShape('process')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.12);color:#6ee7b7;font-size:11px;font-weight:700;cursor:pointer;">+ Process</button>
     <button onclick="fdAddShape('io')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.12);color:#fcd34d;font-size:11px;font-weight:700;cursor:pointer;">+ Input / Output</button>
     <button onclick="fdAddShape('decision')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(236,72,153,0.35);background:rgba(236,72,153,0.12);color:#f9a8d4;font-size:11px;font-weight:700;cursor:pointer;">+ Decision</button>
-    <button onclick="fdClear()" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);color:rgba(221,225,240,0.50);font-size:11px;font-weight:700;cursor:pointer;">🗑 Clear</button>
+    <button onclick="fdClear()" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);color:rgba(221,225,240,0.62);font-size:11px;font-weight:700;cursor:pointer;">🗑 Clear</button>
     <button id="fd-arrow-btn" onclick="fdToggleArrowMode()" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(148,163,184,0.30);background:rgba(148,163,184,0.10);color:#94a3b8;font-size:11px;font-weight:700;cursor:pointer;">→ Add Arrow</button>
     <button onclick="fdDownload()" style="padding:6px 12px;border-radius:7px;border:none;background:linear-gradient(135deg,#4f46e5,#10b981);color:#fff;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;">⬇ Download PNG</button>
   </div>
   <canvas id="fd-canvas" width="660" height="400" style="width:100%;border-radius:10px;background:#0a0f1e;border:1px solid rgba(255,255,255,0.08);cursor:crosshair;touch-action:none;"></canvas>
-  <p style="font-size:11px;color:rgba(221,225,240,0.30);margin-top:8px;text-align:center;">Click a shape button to add it. Drag to reposition. Click a shape to select and edit its label.</p>
+  <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:8px;text-align:center;">Click a shape button to add it. Drag to reposition. Click a shape to select and edit its label.</p>
   <div id="fd-label-row" style="display:none;margin-top:10px;gap:8px;align-items:center;">
     <input aria-label="Edit label" id="fd-label-input" type="text" placeholder="Edit label..." style="flex:1;padding:8px 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:#e8eaf4;font-family:'Cabinet Grotesk',sans-serif;font-size:13px;outline:none;">
     <button onclick="fdApplyLabel()" style="padding:8px 14px;border-radius:8px;border:none;background:rgba(99,102,241,0.25);color:#c7d2fe;font-size:12px;font-weight:700;cursor:pointer;">Apply</button>
@@ -5916,15 +5916,15 @@ END</pre>
   <div style="display:flex;flex-direction:column;gap:8px;">
     <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.22);">
       <div style="font-size:24px;flex-shrink:0;">📦</div>
-      <div><div style="font-size:12px;font-weight:700;color:#a5b4fc;">Step 1 — Collect Data</div><div style="font-size:11px;color:rgba(221,225,240,0.60);margin-top:2px;">Gather thousands of labelled examples. E.g. photos labelled "cat" or "not cat".</div></div>
+      <div><div style="font-size:12px;font-weight:700;color:#a5b4fc;">Step 1 — Collect Data</div><div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:2px;">Gather thousands of labelled examples. E.g. photos labelled "cat" or "not cat".</div></div>
     </div>
     <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.22);">
       <div style="font-size:24px;flex-shrink:0;">⚙️</div>
-      <div><div style="font-size:12px;font-weight:700;color:#6ee7b7;">Step 2 — Train the Model</div><div style="font-size:11px;color:rgba(221,225,240,0.60);margin-top:2px;">Feed the data into a neural network. It adjusts millions of numbers (weights) to reduce its prediction errors.</div></div>
+      <div><div style="font-size:12px;font-weight:700;color:#6ee7b7;">Step 2 — Train the Model</div><div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:2px;">Feed the data into a neural network. It adjusts millions of numbers (weights) to reduce its prediction errors.</div></div>
     </div>
     <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.22);">
       <div style="font-size:24px;flex-shrink:0;">🎯</div>
-      <div><div style="font-size:12px;font-weight:700;color:#fcd34d;">Step 3 — Use (Inference)</div><div style="font-size:11px;color:rgba(221,225,240,0.60);margin-top:2px;">Show the trained model a new photo it has never seen. It uses what it learned to predict: "cat" or "not cat".</div></div>
+      <div><div style="font-size:12px;font-weight:700;color:#fcd34d;">Step 3 — Use (Inference)</div><div style="font-size:11px;color:rgba(221,225,240,0.62);margin-top:2px;">Show the trained model a new photo it has never seen. It uses what it learned to predict: "cat" or "not cat".</div></div>
     </div>
   </div>
 </div>
@@ -5934,7 +5934,7 @@ END</pre>
 
 <div class="visual-box">
   <div class="visual-box-title">Neural Network — Simplified</div>
-  <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto;font-family:'Cabinet Grotesk',sans-serif;">
+  <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto;font-family:'Cabinet Grotesk',sans-serif;background:#0d1016;border-radius:12px;">
     <!-- Input layer -->
     ${[40,80,120,160].map((y,i)=>`<circle cx="60" cy="${y}" r="14" fill="rgba(99,102,241,0.25)" stroke="#818cf8" stroke-width="1.5"/><text x="60" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#a5b4fc">x${i+1}</text>`).join('')}
     <!-- Hidden layer 1 -->
@@ -5950,12 +5950,12 @@ END</pre>
     <!-- Connections h2→output -->
     ${[55,100,145].flatMap(y1=>[80,120].map(y2=>`<line x1="314" y1="${y1}" x2="406" y2="${y2}" stroke="rgba(251,191,36,0.15)" stroke-width="0.8"/>`)).join('')}
     <!-- Labels -->
-    <text x="60" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.35)">Input</text>
-    <text x="180" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.35)">Hidden 1</text>
-    <text x="300" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.35)">Hidden 2</text>
-    <text x="420" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.35)">Output</text>
+    <text x="60" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.62)">Input</text>
+    <text x="180" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.62)">Hidden 1</text>
+    <text x="300" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.62)">Hidden 2</text>
+    <text x="420" y="185" text-anchor="middle" font-size="9" fill="rgba(221,225,240,0.62)">Output</text>
   </svg>
-  <p style="font-size:11px;color:rgba(221,225,240,0.35);text-align:center;margin-top:6px;">Each circle is a neuron. Each line is a connection with a learnable weight.</p>
+  <p style="font-size:11px;color:rgba(221,225,240,0.62);text-align:center;margin-top:6px;">Each circle is a neuron. Each line is a connection with a learnable weight.</p>
 </div>
 
 <p>During training, the network sees an image, makes a guess, checks how wrong it was, and adjusts its weights slightly to be less wrong next time. This process repeats millions of times — the model gets better with practice, just like a student does.</p>
@@ -6037,17 +6037,17 @@ END</pre>
 <div class="visual-box">
   <div class="visual-box-title">Token Prediction — The Core Idea</div>
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;padding:6px 0;">
-    <div style="margin-bottom:10px;color:rgba(221,225,240,0.55);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">Input prompt:</div>
+    <div style="margin-bottom:10px;color:rgba(221,225,240,0.62);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">Input prompt:</div>
     <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;">
       ${["The","capital","of","South","Africa","is"].map(w=>`<span style="padding:3px 8px;background:rgba(99,102,241,0.18);border:1px solid rgba(99,102,241,0.30);border-radius:5px;color:#a5b4fc;font-size:11px;">${w}</span>`).join('')}
       <span style="padding:3px 8px;background:rgba(16,185,129,0.25);border:2px solid rgba(16,185,129,0.50);border-radius:5px;color:#6ee7b7;font-size:11px;font-weight:700;">???</span>
     </div>
-    <div style="margin-bottom:10px;color:rgba(221,225,240,0.55);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">Model's top predictions:</div>
+    <div style="margin-bottom:10px;color:rgba(221,225,240,0.62);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">Model's top predictions:</div>
     ${[["Pretoria / Tshwane","94%","#6ee7b7"],["Johannesburg","3%","#fbbf24"],["Cape Town","2%","#f87171"],["Other","1%","#94a3b8"]].map(([w,p,c])=>`
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;">
       <div style="font-size:11px;color:${c};min-width:160px;">${w}</div>
       <div style="flex:1;height:6px;background:rgba(255,255,255,0.05);border-radius:99px;overflow:hidden;"><div style="height:100%;width:${p};background:${c};border-radius:99px;"></div></div>
-      <div style="font-size:10px;color:rgba(221,225,240,0.40);min-width:30px;text-align:right;">${p}</div>
+      <div style="font-size:10px;color:rgba(221,225,240,0.62);min-width:30px;text-align:right;">${p}</div>
     </div>`).join('')}
   </div>
 </div>
@@ -6191,7 +6191,7 @@ END</pre>
       <div style="flex-shrink:0;text-align:center;min-width:90px;padding:8px;background:${bg};border-radius:9px;">
         <div style="font-size:20px;">${icon}</div>
         <div style="font-size:10px;color:${col};margin-top:3px;line-height:1.3;">${label}</div>
-      </div>` : `<div style="font-size:18px;color:rgba(221,225,240,0.25);flex-shrink:0;">${icon}</div>`
+      </div>` : `<div style="font-size:18px;color:rgba(221,225,240,0.62);flex-shrink:0;">${icon}</div>`
     ).join('')}
   </div>
 </div>
@@ -6286,7 +6286,7 @@ END</pre>
     <div style="padding:12px 14px;border-radius:10px;background:rgba(99,102,241,0.10);border:1px solid rgba(99,102,241,0.22);">
       <div style="font-size:11px;font-weight:700;color:#a5b4fc;margin-bottom:6px;">🔍 PRINCIPLE 1 — HONESTY</div>
       <p style="font-size:12px;color:rgba(221,225,240,0.70);margin:0 0 10px;">If you use AI to help write an essay, you must declare it. Submitting AI-generated work as your own without disclosure is academic dishonesty — the same as plagiarism.</p>
-      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.45);margin-bottom:6px;">⚡ Scenario: Your teacher asks you to write a paragraph about climate change. You use ChatGPT to write the whole thing and submit it with your name. Is this acceptable?</div>
+      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.62);margin-bottom:6px;">⚡ Scenario: Your teacher asks you to write a paragraph about climate change. You use ChatGPT to write the whole thing and submit it with your name. Is this acceptable?</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button onclick="ethicsAnswer(this,'wrong')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.10);color:#6ee7b7;font-size:11px;font-weight:600;cursor:pointer;">✓ Yes, it saved time</button>
         <button onclick="ethicsAnswer(this,'correct')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.10);color:#fca5a5;font-size:11px;font-weight:600;cursor:pointer;">✗ No — you must disclose AI use</button>
@@ -6297,7 +6297,7 @@ END</pre>
     <div style="padding:12px 14px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.20);">
       <div style="font-size:11px;font-weight:700;color:#6ee7b7;margin-bottom:6px;">🧠 PRINCIPLE 2 — CRITICAL THINKING</div>
       <p style="font-size:12px;color:rgba(221,225,240,0.70);margin:0 0 10px;">AI can and does make mistakes. Always verify important information from AI with trusted sources — textbooks, scientific journals, official government websites.</p>
-      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.45);margin-bottom:6px;">⚡ Scenario: You ask an AI for the date of the Battle of Blood River. It gives you a confident answer. What should you do?</div>
+      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.62);margin-bottom:6px;">⚡ Scenario: You ask an AI for the date of the Battle of Blood River. It gives you a confident answer. What should you do?</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button onclick="ethicsAnswer(this,'correct')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.10);color:#6ee7b7;font-size:11px;font-weight:600;cursor:pointer;">✓ Verify it in your textbook or a trusted source</button>
         <button onclick="ethicsAnswer(this,'wrong')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.10);color:#fca5a5;font-size:11px;font-weight:600;cursor:pointer;">✗ Use it immediately — AI is always accurate</button>
@@ -6308,7 +6308,7 @@ END</pre>
     <div style="padding:12px 14px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.20);">
       <div style="font-size:11px;font-weight:700;color:#fcd34d;margin-bottom:6px;">⚖️ PRINCIPLE 3 — FAIRNESS &amp; BIAS</div>
       <p style="font-size:12px;color:rgba(221,225,240,0.70);margin:0 0 10px;">AI models can inherit biases from their training data. Be aware that AI outputs may reflect stereotypes or underrepresent certain groups — especially in areas like hiring, lending, or facial recognition.</p>
-      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.45);margin-bottom:6px;">⚡ Scenario: A bank uses an AI model to decide who gets a loan. The model was trained mostly on data from wealthy suburbs. Is this fair to everyone?</div>
+      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.62);margin-bottom:6px;">⚡ Scenario: A bank uses an AI model to decide who gets a loan. The model was trained mostly on data from wealthy suburbs. Is this fair to everyone?</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button onclick="ethicsAnswer(this,'wrong')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.10);color:#6ee7b7;font-size:11px;font-weight:600;cursor:pointer;">✓ Yes — it's just a computer, so it's objective</button>
         <button onclick="ethicsAnswer(this,'correct')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.10);color:#fca5a5;font-size:11px;font-weight:600;cursor:pointer;">✗ No — biased training data produces biased outcomes</button>
@@ -6319,7 +6319,7 @@ END</pre>
     <div style="padding:12px 14px;border-radius:10px;background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.20);">
       <div style="font-size:11px;font-weight:700;color:#f9a8d4;margin-bottom:6px;">🔒 PRINCIPLE 4 — PRIVACY</div>
       <p style="font-size:12px;color:rgba(221,225,240,0.70);margin:0 0 10px;">Never share personal information — your own or someone else's — with AI tools. Inputs to public AI systems may be stored, logged, or used in future training.</p>
-      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.45);margin-bottom:6px;">⚡ Scenario: You paste your ID number and address into ChatGPT to ask it to fill in a form. Is this safe?</div>
+      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.62);margin-bottom:6px;">⚡ Scenario: You paste your ID number and address into ChatGPT to ask it to fill in a form. Is this safe?</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button onclick="ethicsAnswer(this,'wrong')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.10);color:#6ee7b7;font-size:11px;font-weight:600;cursor:pointer;">✓ Yes — AI tools are private and secure</button>
         <button onclick="ethicsAnswer(this,'correct')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.10);color:#fca5a5;font-size:11px;font-weight:600;cursor:pointer;">✗ No — never share personal info with public AI tools</button>
@@ -6330,7 +6330,7 @@ END</pre>
     <div style="padding:12px 14px;border-radius:10px;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.20);">
       <div style="font-size:11px;font-weight:700;color:#67e8f9;margin-bottom:6px;">🌱 PRINCIPLE 5 — LEARNING &amp; GROWTH</div>
       <p style="font-size:12px;color:rgba(221,225,240,0.70);margin:0 0 10px;">Use AI as a learning partner, not a replacement for your own thinking. Let it explain concepts, give feedback, or check your work — but do the thinking yourself first. The goal is for YOU to grow.</p>
-      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.45);margin-bottom:6px;">⚡ Scenario: You're stuck on a maths problem. Which is the better use of AI?</div>
+      <div style="font-size:11px;font-weight:700;color:rgba(221,225,240,0.62);margin-bottom:6px;">⚡ Scenario: You're stuck on a maths problem. Which is the better use of AI?</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button onclick="ethicsAnswer(this,'wrong')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.10);color:#fca5a5;font-size:11px;font-weight:600;cursor:pointer;">✗ Ask AI to solve it and copy the answer</button>
         <button onclick="ethicsAnswer(this,'correct')" style="padding:6px 12px;border-radius:7px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.10);color:#6ee7b7;font-size:11px;font-weight:600;cursor:pointer;">✓ Ask AI to explain the method, then solve it yourself</button>

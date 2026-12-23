@@ -51,8 +51,8 @@ MathMagician.registerChapter(4, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Saamgestelde- & Dubbelhoek-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer hoeke α en β in — brei sin(α±β), cos(α±β), en dubbelhoekvorme uit.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">α (°)</div><input id="g12c4a" type="number" value="45" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">β (°)</div><input id="g12c4b" type="number" value="30" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">α (°)</div><input id="g12c4a" type="number" value="45" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">β (°)</div><input id="g12c4b" type="number" value="30" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Brei uit</button>
             </div>
             <div id="g12c4Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -68,15 +68,15 @@ MathMagician.registerChapter(4, {
                 if(isNaN(αd)||isNaN(βd)){out.innerHTML='<span style="color:#fca5a5;">Voer hoeke α en β in.</span>';return;}
                 const α=d2r(αd),β=d2r(βd);
                 const sinα=Math.sin(α),cosα=Math.cos(α),sinβ=Math.sin(β),cosβ=Math.cos(β);
-                let html='<span style="color:rgba(221,225,240,0.40);">α = '+αd+'°, β = '+βd+'°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">sin(α+β) = sinα·cosβ+cosα·sinβ = '+f(sinα)+'·'+f(cosβ)+'+'+f(cosα)+'·'+f(sinβ)+'</span>';
+                let html='<span style="color:rgba(221,225,240,0.62);">α = '+αd+'°, β = '+βd+'°</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">sin(α+β) = sinα·cosβ+cosα·sinβ = '+f(sinα)+'·'+f(cosβ)+'+'+f(cosα)+'·'+f(sinβ)+'</span>';
                 html+='  <span style="color:#6ee7b7;">= '+f(sinα*cosβ+cosα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">sin(α−β) = sinα·cosβ−cosα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(sinα*cosβ-cosα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">cos(α+β) = cosα·cosβ−sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ-sinα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">cos(α−β) = cosα·cosβ+sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ+sinα*sinβ)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.40);">— Dubbelhoek (met α) —</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">sin(2α) = 2sinα·cosα</span>  <span style="color:#fcd34d;">= '+f(2*sinα*cosα)+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">cos(2α) = cos²α−sin²α = 1−2sin²α = 2cos²α−1</span>  <span style="color:#fcd34d;">= '+f(cosα*cosα-sinα*sinα)+'</span>';
+                html+='<span style="color:rgba(221,225,240,0.62);">sin(α−β) = sinα·cosβ−cosα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(sinα*cosβ-cosα*sinβ)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">cos(α+β) = cosα·cosβ−sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ-sinα*sinβ)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">cos(α−β) = cosα·cosβ+sinα·sinβ</span>  <span style="color:#6ee7b7;">= '+f(cosα*cosβ+sinα*sinβ)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">— Dubbelhoek (met α) —</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">sin(2α) = 2sinα·cosα</span>  <span style="color:#fcd34d;">= '+f(2*sinα*cosα)+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">cos(2α) = cos²α−sin²α = 1−2sin²α = 2cos²α−1</span>  <span style="color:#fcd34d;">= '+f(cosα*cosα-sinα*sinα)+'</span>';
                 out.innerHTML=html;
               }
               ['g12c4a','g12c4b'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});
@@ -140,12 +140,12 @@ MathMagician.registerChapter(4, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer sin/cos/tan = k in → kry die algemene oplossing en oplossings in [0°; 360°].</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Funksie</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Funksie</div>
                 <select id="g12c4t2fn" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;">
                   <option value="sin">sin</option><option value="cos">cos</option><option value="tan">tan</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x = k</div><input id="g12c4t2k" type="number" value="0.5" step="0.01" min="-1" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">x = k</div><input id="g12c4t2k" type="number" value="0.5" step="0.01" min="-1" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
             </div>
             <div id="g12c4t2Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -163,16 +163,16 @@ MathMagician.registerChapter(4, {
                 if(fn==='sin'){
                   if(k<-1||k>1){out.innerHTML='<span style="color:#fca5a5;">sin x = k vereis −1 ≤ k ≤ 1.</span>';return;}
                   const ref=f(r2d(Math.asin(k)));
-                  html='<span style="color:rgba(221,225,240,0.50);">Algemeen: x = '+ref+'° + 360°n  OF  x = '+(180-ref)+'° + 360°n</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Algemeen: x = '+ref+'° + 360°n  OF  x = '+(180-ref)+'° + 360°n</span><br>';
                   for(let n=-2;n<=2;n++){[ref+360*n,180-ref+360*n].forEach(v=>{if(v>=0&&v<=360)sols.push(f(v));});}
                 } else if(fn==='cos'){
                   if(k<-1||k>1){out.innerHTML='<span style="color:#fca5a5;">cos x = k vereis −1 ≤ k ≤ 1.</span>';return;}
                   const ref=f(r2d(Math.acos(k)));
-                  html='<span style="color:rgba(221,225,240,0.50);">Algemeen: x = ±'+ref+'° + 360°n</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Algemeen: x = ±'+ref+'° + 360°n</span><br>';
                   for(let n=-2;n<=2;n++){[ref+360*n,-ref+360*n].forEach(v=>{if(v>=0&&v<=360)sols.push(f(v));});}
                 } else {
                   const ref=f(r2d(Math.atan(k)));
-                  html='<span style="color:rgba(221,225,240,0.50);">Algemeen: x = '+ref+'° + 180°n</span><br>';
+                  html='<span style="color:rgba(221,225,240,0.62);">Algemeen: x = '+ref+'° + 180°n</span><br>';
                   for(let n=-3;n<=3;n++){const v=ref+180*n;if(v>=0&&v<=360)sols.push(f(v));}
                 }
                 const unique=[...new Set(sols.map(String))].map(Number).sort((a,b)=>a-b);
@@ -251,9 +251,9 @@ MathMagician.registerChapter(4, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Driehoekoplosser (Sinus-/Kosinus-/Oppervlakte-reël)</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer twee sye en die ingeslote hoek C in — vind die derde sy, die ander hoeke, en die oppervlakte.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy a</div><input id="g12c4t3a" type="number" value="8" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy b</div><input id="g12c4t3b" type="number" value="10" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek C (°, ingeslote)</div><input id="g12c4t3C" type="number" value="55" min="0.1" max="179.9" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy a</div><input id="g12c4t3a" type="number" value="8" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Sy b</div><input id="g12c4t3b" type="number" value="10" min="0.01" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Hoek C (°, ingeslote)</div><input id="g12c4t3C" type="number" value="55" min="0.1" max="179.9" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los Driehoek Op</button>
             </div>
             <div id="g12c4t3Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -272,9 +272,9 @@ MathMagician.registerChapter(4, {
                 const sinA=a*Math.sin(Cr)/c;
                 const A=Math.asin(Math.min(1,sinA))*180/Math.PI;
                 const B=180-C-A;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">Kosinusreël: c² = a²+b²−2ab·cosC = '+f(a*a)+'+'+f(b*b)+'−2('+a+')('+b+')cos('+C+'°)</span><br>'+
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">Kosinusreël: c² = a²+b²−2ab·cosC = '+f(a*a)+'+'+f(b*b)+'−2('+a+')('+b+')cos('+C+'°)</span><br>'+
                   '<span style="color:#6ee7b7;">c = '+f(c)+'</span><br>'+
-                  '<span style="color:rgba(221,225,240,0.50);">Sinusreël: sinA/a = sinC/c → A ≈ '+f(A)+'°,  B ≈ '+f(B)+'°</span><br>'+
+                  '<span style="color:rgba(221,225,240,0.62);">Sinusreël: sinA/a = sinC/c → A ≈ '+f(A)+'°,  B ≈ '+f(B)+'°</span><br>'+
                   '<span style="color:#fcd34d;">Oppervlakte = ½ab·sinC = ½('+a+')('+b+')sin('+C+'°) = '+f(area)+' eenhede²</span>';
               }
               ['g12c4t3a','g12c4t3b','g12c4t3C'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();});});
@@ -341,14 +341,14 @@ MathMagician.registerChapter(4, {
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n bewerde identiteit en 'n toetshoek — sien beide kante geëvalueer om te kyk of hulle werklik ooreenstem ('n numeriese redelikheidstoets, nie 'n plaasvervanger vir 'n algebraïese bewys nie).</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Identiteit</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Identiteit</div>
                 <select id="g12c4t4id" style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:13px;font-family:'JetBrains Mono',monospace;max-width:260px;">
                   <option value="i1">sin2A/(1+cos2A) = tanA</option>
                   <option value="i2">(cosA−sinA)² = 1−sin2A</option>
                   <option value="i3">cos2A = 1−2sin²A</option>
                 </select>
               </div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A (°)</div><input id="g12c4t4A" type="number" value="35" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A (°)</div><input id="g12c4t4A" type="number" value="35" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c4t4Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Kontroleer</button>
             </div>
             <div id="g12c4t4Out" style="font-size:13px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -379,7 +379,7 @@ MathMagician.registerChapter(4, {
                   rhs=1-2*s*s;
                 }
                 const match=!isNaN(lhs)&&Math.abs(lhs-rhs)<1e-6;
-                out.innerHTML='<span style="color:rgba(221,225,240,0.50);">'+label+',  A = '+Ad+'°</span><br>'+
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">'+label+',  A = '+Ad+'°</span><br>'+
                   '<span style="color:#fcd34d;">LK = '+(isNaN(lhs)?'onbepaald':f(lhs))+'</span><br>'+
                   '<span style="color:#6ee7b7;">RK = '+f(rhs)+'</span><br>'+
                   (match?'<span style="color:#6ee7b7;">✅ Stem ooreen — konsekwent met die identiteit wat waar is.</span>':'<span style="color:#fca5a5;">⚠ Stem nie ooreen by hierdie hoek nie (of onbepaald) — kontroleer vir beperkings.</span>');

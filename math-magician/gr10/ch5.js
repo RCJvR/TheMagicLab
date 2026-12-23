@@ -60,7 +60,7 @@ MathMagician.registerChapter(5, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select any special angle and ratio — see the exact value and its derivation.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Angle</div>
                 <select id="g10c5angle"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;">
                   <option value="0">0°</option>
@@ -71,7 +71,7 @@ MathMagician.registerChapter(5, {
                 </select>
               </div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Ratio</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Ratio</div>
                 <select id="g10c5ratio"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;">
                   <option value="sin">sin</option>
@@ -118,10 +118,10 @@ MathMagician.registerChapter(5, {
                 const expl=explain[a+r]||'';
                 const undef=exact==='undefined';
                 document.getElementById('g10c5Out').innerHTML=
-                  '<span style="color:rgba(221,225,240,0.50);">'+r+' '+a+'° = </span>'
+                  '<span style="color:rgba(221,225,240,0.62);">'+r+' '+a+'° = </span>'
                   +'<span style="color:#fcd34d;font-size:16px;">'+exact+'</span>'
-                  +(undef?'':' <span style="color:rgba(221,225,240,0.40);">≈ '+decVal+'</span>')+'<br>'
-                  +(expl?'<span style="color:rgba(221,225,240,0.55);font-size:13px;">'+expl+'</span>':'');
+                  +(undef?'':' <span style="color:rgba(221,225,240,0.62);">≈ '+decVal+'</span>')+'<br>'
+                  +(expl?'<span style="color:rgba(221,225,240,0.62);font-size:13px;">'+expl+'</span>':'');
               }
               document.getElementById('g10c5angle').addEventListener('change',update);
               document.getElementById('g10c5ratio').addEventListener('change',update);
@@ -222,7 +222,7 @@ MathMagician.registerChapter(5, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a trig ratio value — find all solutions for θ ∈ [0°; 360°] using the CAST rule.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Ratio</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Ratio</div>
                 <select id="g10c5cratio"
                   style="background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;">
                   <option value="sin">sin θ</option>
@@ -230,9 +230,9 @@ MathMagician.registerChapter(5, {
                   <option value="tan">tan θ</option>
                 </select>
               </div>
-              <div style="padding-bottom:9px;color:rgba(221,225,240,0.60);font-size:16px;">=</div>
+              <div style="padding-bottom:9px;color:rgba(221,225,240,0.62);font-size:16px;">=</div>
               <div>
-                <div style="font-size:11px;color:rgba(221,225,240,0.45);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Value</div>
+                <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Value</div>
                 <input id="g10c5cval" type="number" step="0.001" value="-0.5"
                   style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;">
               </div>
@@ -267,9 +267,9 @@ MathMagician.registerChapter(5, {
                   solutions=pos?[ref, 180+ref]:[180-ref, 360-ref];
                 }
                 solutions=solutions.map(x=>Math.round(x*10)/10).filter(x=>x>=0&&x<=360);
-                let html='<span style="color:rgba(221,225,240,0.50);">Equation: </span><span style="color:#fcd34d;">'+r+' θ = '+v+'</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">Reference angle: θ_ref = '+ref+'°</span><br>';
-                html+='<span style="color:rgba(221,225,240,0.50);">'+r+' is '+(pos?'positive':'negative')+' in '+quads.join(' and ')+'</span><br>';
+                let html='<span style="color:rgba(221,225,240,0.62);">Equation: </span><span style="color:#fcd34d;">'+r+' θ = '+v+'</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">Reference angle: θ_ref = '+ref+'°</span><br>';
+                html+='<span style="color:rgba(221,225,240,0.62);">'+r+' is '+(pos?'positive':'negative')+' in '+quads.join(' and ')+'</span><br>';
                 html+='<span style="color:#6ee7b7;">θ = '+solutions.join('° or ')+'°</span>';
                 out.innerHTML=html;
               }

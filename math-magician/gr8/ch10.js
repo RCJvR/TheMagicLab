@@ -38,7 +38,7 @@ MathMagician.registerChapter(10, {
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Triangle Angle Calculator</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:12px;">Enter any two angles and find the third (leave the unknown as 0).</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:12px;">Enter any two angles and find the third (leave the unknown as 0).</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;font-size:13px;">â =</span>
               <input id="triA" type="number" value="55" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 8px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;text-align:center;">
@@ -66,7 +66,7 @@ MathMagician.registerChapter(10, {
                 const missing=180-known[0]-known[1];
                 if(missing<=0||missing>=180){el.innerHTML='<span style="color:#fca5a5;">Invalid — angles must be between 0° and 180°</span>';return;}
                 const which=a===0?'â':b===0?'b̂':'ĉ';
-                el.innerHTML='<span style="color:#6ee7b7;">'+which+' = 180° − '+known[0]+'° − '+known[1]+'° = <strong>'+missing+'°</strong></span><br><span style="opacity:0.5;">(sum of angles in a triangle)</span>';
+                el.innerHTML='<span style="color:#6ee7b7;">'+which+' = 180° − '+known[0]+'° − '+known[1]+'° = <strong>'+missing+'°</strong></span><br><span style="opacity:.85;">(sum of angles in a triangle)</span>';
               } else {
                 el.innerHTML='<span style="color:#fca5a5;">Enter at least two angles.</span>';
               }
@@ -84,35 +84,35 @@ MathMagician.registerChapter(10, {
               <text x="35" y="48" text-anchor="middle" font-size="8" fill="#a5b4fc" font-family="JetBrains Mono,monospace">60°</text>
               <text x="52" y="122" text-anchor="middle" font-size="8" fill="#a5b4fc" font-family="JetBrains Mono,monospace">60°</text>
               <text x="14" y="122" text-anchor="middle" font-size="8" fill="#a5b4fc" font-family="JetBrains Mono,monospace">60°</text>
-              <text x="35" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.35)" font-family="DM Sans,sans-serif">3 equal sides</text>
+              <text x="35" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">3 equal sides</text>
               <!-- Isosceles -->
               <text x="140" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">ISOSCELES</text>
               <polygon points="140,55 112,115 168,115" fill="rgba(245,158,11,0.10)" stroke="#fbbf24" stroke-width="1.5"/>
               <text x="140" y="50" text-anchor="middle" font-size="8" fill="#fbbf24" font-family="JetBrains Mono,monospace">apex</text>
               <text x="115" y="122" text-anchor="middle" font-size="8" fill="#fcd34d" font-family="JetBrains Mono,monospace">base∠</text>
               <text x="165" y="122" text-anchor="middle" font-size="8" fill="#fcd34d" font-family="JetBrains Mono,monospace">base∠</text>
-              <text x="140" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.35)" font-family="DM Sans,sans-serif">2 equal sides</text>
+              <text x="140" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">2 equal sides</text>
               <!-- Scalene -->
               <text x="244" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">SCALENE</text>
               <polygon points="218,115 248,58 278,115" fill="rgba(16,185,129,0.08)" stroke="#6ee7b7" stroke-width="1.5"/>
               <text x="248" y="53" text-anchor="middle" font-size="8" fill="#6ee7b7" font-family="JetBrains Mono,monospace">a</text>
               <text x="218" y="122" text-anchor="middle" font-size="8" fill="#6ee7b7" font-family="JetBrains Mono,monospace">b</text>
               <text x="278" y="122" text-anchor="middle" font-size="8" fill="#6ee7b7" font-family="JetBrains Mono,monospace">c</text>
-              <text x="248" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.35)" font-family="DM Sans,sans-serif">no equal sides</text>
+              <text x="248" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">no equal sides</text>
               <!-- Right-angled -->
               <text x="362" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">RIGHT-ANGLED</text>
               <polygon points="322,115 322,55 402,115" fill="rgba(236,72,153,0.08)" stroke="#f9a8d4" stroke-width="1.5"/>
               <rect x="322" y="101" width="14" height="14" fill="none" stroke="#f9a8d4" stroke-width="1.2"/>
               <text x="316" y="50" font-size="8" fill="#f9a8d4" font-family="JetBrains Mono,monospace">90°</text>
               <text x="365" y="112" font-size="8" fill="#f9a8d4" font-family="JetBrains Mono,monospace">hypotenuse</text>
-              <text x="362" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.35)" font-family="DM Sans,sans-serif">one 90° angle</text>
+              <text x="362" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">one 90° angle</text>
               <!-- Obtuse -->
               <text x="464" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">OBTUSE</text>
               <polygon points="428,115 466,68 500,115" fill="rgba(168,85,247,0.10)" stroke="#a78bfa" stroke-width="1.5"/>
               <path d="M428,115 m22,0 a22,22 0 0,0 -11,-20" fill="rgba(168,85,247,0.20)" stroke="none"/>
               <text x="458" y="64" text-anchor="middle" font-size="8" fill="#a78bfa" font-family="JetBrains Mono,monospace">apex</text>
               <text x="437" y="112" font-size="8" fill="#a78bfa" font-family="JetBrains Mono,monospace">&gt;90°</text>
-              <text x="464" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.35)" font-family="DM Sans,sans-serif">one &gt;90° angle</text>
+              <text x="464" y="132" text-anchor="middle" font-size="8" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">one &gt;90° angle</text>
             </svg>
           </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Always state the reason: <em>"sum of angles in a triangle"</em> or <em>"exterior angle of a triangle"</em>. Reasons earn marks.</span></div>
@@ -162,28 +162,28 @@ MathMagician.registerChapter(10, {
               <text x="44" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">SQUARE</text>
               <rect x="18" y="25" width="52" height="52" fill="rgba(99,102,241,0.15)" stroke="#6366f1" stroke-width="1.5"/>
               <rect x="18" y="25" width="9" height="9" fill="none" stroke="#6ee7b7" stroke-width="1"/>
-              <text x="44" y="92" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.40)" font-family="DM Sans,sans-serif">4 equal sides, 4×90°</text>
+              <text x="44" y="92" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">4 equal sides, 4×90°</text>
               <!-- Rectangle -->
               <text x="136" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">RECTANGLE</text>
               <rect x="96" y="32" width="80" height="45" fill="rgba(245,158,11,0.10)" stroke="#fbbf24" stroke-width="1.5"/>
               <rect x="96" y="32" width="9" height="9" fill="none" stroke="#6ee7b7" stroke-width="1"/>
-              <text x="136" y="92" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.40)" font-family="DM Sans,sans-serif">opp. sides equal, 4×90°</text>
+              <text x="136" y="92" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">opp. sides equal, 4×90°</text>
               <!-- Parallelogram -->
               <text x="242" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">PARALLELOGRAM</text>
               <polygon points="200,77 216,32 284,32 268,77" fill="rgba(16,185,129,0.10)" stroke="#6ee7b7" stroke-width="1.5"/>
-              <text x="242" y="92" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.40)" font-family="DM Sans,sans-serif">opp. sides ∥ and equal</text>
+              <text x="242" y="92" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">opp. sides ∥ and equal</text>
               <!-- Rhombus -->
               <text x="356" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">RHOMBUS</text>
               <polygon points="356,28 384,55 356,82 328,55" fill="rgba(236,72,153,0.10)" stroke="#f9a8d4" stroke-width="1.5"/>
               <line x1="356" y1="28" x2="356" y2="82" stroke="rgba(249,168,212,0.30)" stroke-width="0.8" stroke-dasharray="3,3"/>
               <line x1="328" y1="55" x2="384" y2="55" stroke="rgba(249,168,212,0.30)" stroke-width="0.8" stroke-dasharray="3,3"/>
-              <text x="356" y="95" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.40)" font-family="DM Sans,sans-serif">4 equal sides, diags ⊥</text>
+              <text x="356" y="95" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">4 equal sides, diags ⊥</text>
               <!-- Trapezium -->
               <text x="468" y="14" text-anchor="middle" font-size="9" fill="rgba(245,158,11,0.70)" font-family="Syne,sans-serif" font-weight="700">TRAPEZIUM</text>
               <polygon points="440,77 452,32 484,32 510,77" fill="rgba(168,85,247,0.10)" stroke="#a78bfa" stroke-width="1.5"/>
               <text x="468" y="28" text-anchor="middle" font-size="8" fill="#a78bfa" font-family="JetBrains Mono,monospace">∥</text>
               <text x="475" y="84" text-anchor="middle" font-size="8" fill="#a78bfa" font-family="JetBrains Mono,monospace">∥</text>
-              <text x="468" y="95" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.40)" font-family="DM Sans,sans-serif">one pair ∥ sides</text>
+              <text x="468" y="95" text-anchor="middle" font-size="7.5" fill="rgba(221,225,240,0.62)" font-family="DM Sans,sans-serif">one pair ∥ sides</text>
             </svg>
           </div>
 <div class="g8-sim" data-sim="1002"></div>
@@ -273,7 +273,7 @@ MathMagician.registerChapter(10, {
           
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Congruence Condition Explorer</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Select a congruence condition to see a diagram and what is known.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Select a congruence condition to see a diagram and what is known.</p>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
               <button class="cong-btn" data-c="SSS" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(99,102,241,0.40);background:rgba(99,102,241,0.15);color:#a5b4fc;font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">SSS</button>
               <button class="cong-btn" data-c="SAS" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);color:#fbbf24;font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">SAS</button>
@@ -378,7 +378,7 @@ MathMagician.registerChapter(10, {
             function labels(x1,y1,l1,x2,y2,l2,x3,y3,l3){
               function lbl(x,y,t){
                 var ox= (x<50?-10: x>250?10:0), oy=(y<30?-8:y>90?12:0);
-                return '<text x="'+(x+ox)+'" y="'+(y+oy)+'" text-anchor="middle" font-size="10" fill="rgba(221,225,240,0.60)" font-family="Syne,sans-serif" font-weight="700">'+t+'</text>';
+                return '<text x="'+(x+ox)+'" y="'+(y+oy)+'" text-anchor="middle" font-size="10" fill="rgba(221,225,240,0.62)" font-family="Syne,sans-serif" font-weight="700">'+t+'</text>';
               }
               return lbl(x1,y1,l1)+lbl(x2,y2,l2)+lbl(x3,y3,l3);
             }
@@ -417,7 +417,7 @@ MathMagician.registerChapter(10, {
               el.innerHTML =
                 '<div style="color:'+c.color+';font-weight:700;font-family:Syne,sans-serif;margin-bottom:4px;">'+key+' — '+c.title+'</div>'+
                 c.desc.map(function(d){ return '<div style="color:rgba(221,225,240,0.70);">✓ '+d+'</div>'; }).join('')+
-                '<div style="margin-top:8px;font-size:10.5px;color:rgba(221,225,240,0.40);">'+c.rule+'</div>';
+                '<div style="margin-top:8px;font-size:10.5px;color:rgba(221,225,240,0.62);">'+c.rule+'</div>';
             }
 
             document.getElementById('congSvg').closest('.def-box').addEventListener('click', function(e){
@@ -471,22 +471,22 @@ MathMagician.registerChapter(10, {
           
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Similar Shapes Scale Factor</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.40);margin-bottom:10px;">Adjust the scale factor and see both triangles drawn to scale. Enter any two sides to find the third.</p>
+            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Adjust the scale factor and see both triangles drawn to scale. Enter any two sides to find the third.</p>
             <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
               <div style="display:flex;flex-direction:column;gap:3px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;letter-spacing:0.06em;">Scale factor k</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Scale factor k</label>
                 <input id="simK" type="number" value="2" min="0.1" max="5" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:3px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;letter-spacing:0.06em;">Side a (small △)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Side a (small △)</label>
                 <input id="simA" type="number" value="3" min="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:3px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;letter-spacing:0.06em;">Side b (small △)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Side b (small △)</label>
                 <input id="simB" type="number" value="4" min="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
               <div style="display:flex;flex-direction:column;gap:3px;">
-                <label style="font-size:10px;color:rgba(221,225,240,0.40);text-transform:uppercase;letter-spacing:0.06em;">Side c (small △)</label>
+                <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Side c (small △)</label>
                 <input id="simC" type="number" value="5" min="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:6px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
@@ -577,11 +577,11 @@ MathMagician.registerChapter(10, {
               var areaRatio = k*k;
               el.innerHTML = [
                 '<div style="color:#6ee7b7;font-weight:700;font-family:Syne,sans-serif;margin-bottom:4px;">Scale factor k = '+fmt(k)+'</div>',
-                '<div><span style="color:rgba(221,225,240,0.40);width:100px;display:inline-block;">△ABC sides:</span><span style="color:#a5b4fc;">'+fmt(a)+', '+fmt(b)+', '+fmt(c)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.40);width:100px;display:inline-block;">△DEF sides:</span><span style="color:#fcd34d;">'+fmt(a*k)+', '+fmt(b*k)+', '+fmt(c*k)+'</span></div>',
-                '<div style="margin-top:6px;"><span style="color:rgba(221,225,240,0.40);width:100px;display:inline-block;">Perim ratio:</span><span style="color:#6ee7b7;">'+fmt(k)+' : 1</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.40);width:100px;display:inline-block;">Area ratio:</span><span style="color:#6ee7b7;">'+fmt(areaRatio)+' : 1 (k²)</span></div>',
-                '<div style="margin-top:6px;font-size:10px;color:rgba(221,225,240,0.35);">All angles stay the same in similar shapes.</div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">△ABC sides:</span><span style="color:#a5b4fc;">'+fmt(a)+', '+fmt(b)+', '+fmt(c)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">△DEF sides:</span><span style="color:#fcd34d;">'+fmt(a*k)+', '+fmt(b*k)+', '+fmt(c*k)+'</span></div>',
+                '<div style="margin-top:6px;"><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">Perim ratio:</span><span style="color:#6ee7b7;">'+fmt(k)+' : 1</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">Area ratio:</span><span style="color:#6ee7b7;">'+fmt(areaRatio)+' : 1 (k²)</span></div>',
+                '<div style="margin-top:6px;font-size:10px;color:rgba(221,225,240,0.62);">All angles stay the same in similar shapes.</div>',
               ].join('');
             }
 
