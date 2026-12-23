@@ -1,0 +1,88 @@
+/* Computer Codex, Grade 7 Coding & Robotics: tools drawn by codex-gr7-tools.js.
+   Shares .el-tool, .el-btn, .el-out and .el-verdict with codex-electronics.css. */
+.g7-two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.g7-two canvas { width: 100%; height: auto; border-radius: 12px; }
+.g7-h { font-size: 12.5px; font-weight: 800; color: var(--muted); margin: 12px 0 6px; }
+.g7-side .g7-h:first-child { margin-top: 0; }
+.g7-asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 14px; margin-bottom: 14px; }
+.g7-asks label { font-size: 13px; font-weight: 600; color: var(--text2); }
+.g7-asks input, .g7-secret input { display: block; width: 100%; margin-top: 5px; min-height: 40px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg2); color: var(--text); font: 600 16px var(--font-mono); }
+
+/* blocks: the colours a learner knows from block coding, dark enough for white text */
+.g7-code { overflow-x: auto; padding-bottom: 6px; }
+.g7-b { width: max-content; min-width: 130px; max-width: 100%; padding: 7px 12px; margin-bottom: 2px; border-radius: 6px; color: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.75; background: var(--b); }
+.g7-b.now, .g7-c > .g7-b.now { outline: 3px solid #fde047; outline-offset: -1px; }
+.g7-b.event { border-radius: 16px 16px 6px 6px; }
+.g7-c { margin-bottom: 2px; }
+.g7-in { border-left: 12px solid var(--b); padding: 2px 0 2px 5px; min-height: 16px; }
+.g7-foot { width: 130px; height: 12px; border-radius: 0 0 6px 6px; background: var(--b); }
+.g7-c > .g7-b { margin-bottom: 0; border-radius: 6px 6px 6px 0; }
+.g7-c.event > .g7-b { border-radius: 16px 16px 6px 0; }
+.g7-c > .g7-b.g7-else { border-radius: 0 6px 6px 0; min-width: 130px; padding-block: 2px; }
+.g7-code .event { --b: #8a5a00; } .g7-code .ctrl { --b: #a65300; } .g7-code .var { --b: #b8450f; } .g7-code .list { --b: #b0341c; }
+.g7-code .sense { --b: #14708f; } .g7-code .look { --b: #6b4bc9; } .g7-code .move { --b: #2f62c4; } .g7-code .pen { --b: #0b7557; }
+.g7-code .basic { --b: #1868b8; } .g7-code .music { --b: #b42a2a; } .g7-code .pins { --b: #a32626; } .g7-code .radio { --b: #b01f6f; }
+.g7-x { display: inline-block; font-style: normal; font-weight: 700; padding: 0 8px; border-radius: 12px; line-height: 1.6; margin: 0 1px; }
+.g7-x.lit { background: #fff; color: #1f2937; }
+.g7-x.var { background: #d1541a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.g7-x.op { background: #1c7a31; border-radius: 9px; }
+.g7-x.sense { background: #14708f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.g7-x.list { background: #b0341c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.g7-x.bit { background: #a32626; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.g7-code .g7-x .g7-x { margin: 2px 1px; }
+
+.g7-out { min-height: 46px; padding: 10px 12px; border-radius: 10px; background: #f6f4ec; color: #1f2937; font: 600 14px/1.7 var(--font-mono); max-height: 170px; overflow: auto; }
+.g7-out span { color: #5b6472; font-weight: 500; }
+.g7-trace { max-height: 260px; overflow: auto; }
+.g7-trace .ext-table { margin: 0; font-size: 12.5px; }
+.g7-trace td { font-family: var(--font-mono); }
+.g7-trace td.ch { color: var(--text); font-weight: 800; background: rgba(253,224,71,.14); }
+.g7-trace tr.now td { border-bottom: 2px solid #eab308; }
+
+.g7-tiles { display: grid; gap: 2px; justify-content: center; margin: 6px 0 14px; }
+.g7-tiles i { background: #2f62c4; border-radius: 3px; } .g7-tiles i.new { background: #e8924a; }
+
+.g7-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.g7-card { padding: 8px 4px; border: 0; border-radius: 10px; background: #39424e; color: #fff; font-family: inherit; cursor: pointer; text-align: center; }
+.g7-card span { font-size: 12.5px; font-weight: 700; } .g7-card b { font: 800 22px var(--font-mono); }
+.g7-card div { height: 74px; margin: 4px; border-radius: 6px; background: repeating-linear-gradient(45deg, #4a5563 0 6px, #414b58 6px 12px); }
+.g7-card.up { background: #f6f4ec; color: #1f2937; } .g7-card.up div { background: #fff; }
+.g7-card svg { width: 100%; height: 100%; } .g7-card circle { fill: #1f2937; }
+
+.g7-secret { overflow-x: auto; } .g7-secret table { border-collapse: separate; border-spacing: 3px; margin: 0 auto 6px; }
+.g7-secret th { font-size: 13px; color: var(--muted); padding: 4px; } .g7-secret td { width: 46px; height: 44px; text-align: center; background: #f6f4ec; color: #1f2937; border-radius: 5px; font: 700 15px var(--font-mono); }
+.g7-secret td.one { background: #1f2937; color: #fff; box-shadow: inset 0 0 0 1px #6b7280; } .g7-secret td:last-child { background: none; }
+.g7-secret input { width: 52px; margin: 0; text-align: center; text-transform: uppercase; } .g7-secret input.ok { border: 2px solid var(--good); } .g7-secret input.bad { border: 2px solid var(--bad, #f0616d); }
+
+.g7-board svg { max-width: 250px; } .g7-extra svg { max-width: 340px; margin-top: 12px; border-radius: 10px; background: #1a2029; }
+.g7-board.shake { animation: g7shake .5s; } @keyframes g7shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-7px) rotate(-3deg); } 40%, 80% { transform: translateX(7px) rotate(3deg); } }
+
+.g7-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.g7-parts button { padding: 6px 6px 10px; border-radius: 12px; border: 1px solid var(--border); background: #1a2029; color: #f3f4f6; font: 700 13px/1.3 inherit; font-family: inherit; cursor: pointer; }
+.g7-parts button[aria-pressed=true] { outline: 3px solid var(--t-codex); outline-offset: -1px; } .g7-parts svg { width: 86px; height: 86px; }
+.g7-kind { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 8px; border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--text2); }
+
+.g7-item { padding: 18px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg2); color: var(--text); font-size: 17px; font-weight: 700; line-height: 1.45; text-align: center; }
+.g7-item small { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.el-btn.g7-ok, .el-btn.g7-ok:disabled { opacity: 1; border: 2px solid var(--good); } .el-btn.g7-bad, .el-btn.g7-bad:disabled { opacity: 1; border: 2px solid var(--bad, #f0616d); }
+
+.g7-flow .n rect, .g7-flow .n path { fill: var(--bg2); stroke: var(--muted); stroke-width: 1.5; } .g7-flow .n.on rect, .g7-flow .n.on path { stroke: var(--t-codex); stroke-width: 3; }
+.g7-flow text { text-anchor: middle; font-family: inherit; fill: var(--text2); font-size: 12px; font-weight: 600; } .g7-flow .t { font-size: 14px; font-weight: 800; fill: var(--text); } .g7-flow .s { font-size: 11px; } .g7-flow .s2 { font-size: 12.5px; fill: var(--text); }
+.g7-flow .e path { stroke: var(--muted); stroke-width: 2; opacity: .55; } .g7-flow .e .tip { fill: var(--muted); stroke: none; } .g7-flow .e.on path { stroke: var(--t-codex); stroke-width: 4; opacity: 1; } .g7-flow .e.on .tip { fill: var(--t-codex); stroke: none; }
+.g7-flow .mk { fill: var(--muted); } .g7-flow .mkn { fill: var(--t-codex); }
+.el-tool svg.g7-flow { max-width: 600px; }
+
+.g7-tubes { display: flex; justify-content: center; gap: 16px; margin: 6px 0 14px; }
+.g7-tubes button { width: 56px; display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; padding: 5px 0; border: 3px solid #9fb4c9; border-top-width: 1px; border-radius: 4px 4px 26px 26px; background: rgba(159,180,201,.12); cursor: pointer; }
+.g7-tubes button[aria-pressed=true] { border-color: #eab308; } .g7-tubes i { width: 38px; height: 38px; border-radius: 50%; flex: none; }
+.g7-tubes .b { background: radial-gradient(circle at 35% 30%, #a9cbff, #2f62c4 60%, #1b3c80); } .g7-tubes .o { background: radial-gradient(circle at 35% 30%, #ffd9b0, #e07a28 60%, #8f4710); } .g7-tubes .g { background: radial-gradient(circle at 35% 30%, #bff0c9, #2f9a4b 60%, #1a5a2b); }
+
+.g7-meter { height: 12px; border-radius: 6px; background: var(--border); overflow: hidden; margin-bottom: 12px; } .g7-meter i { display: block; height: 100%; transition: width .2s; } .g7-meter .l0 { background: #dc2626; } .g7-meter .l1 { background: #d97706; } .g7-meter .l2 { background: #16a34a; }
+
+@media (max-width: 760px) {
+  .g7-two { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .g7-cards { gap: 5px; } .g7-card div { height: 44px; margin: 3px 1px; } .g7-card span { font-size: 12px; }
+  .g7-secret td { width: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .g7-board.shake { animation: none; } }
+@media (max-width: 480px) { .g7-flow text { font-size: 13.5px; } .g7-flow .t { font-size: 16.5px; } .g7-flow .s { font-size: 12.8px; } .g7-flow .s2 { font-size: 14px; } }

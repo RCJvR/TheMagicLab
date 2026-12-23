@@ -42,8 +42,8 @@
         ['Start from a template', 'Open Examples and change the colours or text of one together, so learners see cause and effect straight away.'],
         ['No server needed', 'Everything runs in the browser, so it works on Chromebooks and school laptops without setup.'],
         ['Set it as homework', 'Create an assignment for Web Wizard from your teacher dashboard.']] },
-    'computer-codex': { name: 'Computer Codex', grade: 'Grade 8–12', steps: [
-        ['Choose your subject and grade', 'Coding & Robotics (Gr 8–9), or CAT or IT (Gr 10–12) in CAPS or IEB tracks. Pick yours at the top of the sidebar.'],
+    'computer-codex': { name: 'Computer Codex', grade: 'Grade 7–12', steps: [
+        ['Choose your subject and grade', 'Coding & Robotics (Gr 7–9), or CAT or IT (Gr 10–12) in CAPS or IEB tracks. Pick yours at the top of the sidebar.'],
         ['Read, then try it', 'Lessons include working models, like a Windows desktop or a small word processor, to practise on.'],
         ['Pass the quiz', 'Each lesson ends with a quiz. Score 70% or more to complete the lesson.']],
       teach: [

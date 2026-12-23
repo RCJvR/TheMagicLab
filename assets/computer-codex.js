@@ -7088,7 +7088,7 @@ angle = 700 × 180 ÷ 1023<br>angle = 123.1…<br>map() gives 123</div>
 
 // ═══════════════════════════════════════════════════════════════════════════
 // SUBJECT TRACKS
-// Three subjects, kept strictly separate: Coding & Robotics (Gr 8–9, one
+// Three subjects, kept strictly separate: Coding & Robotics (Gr 7 in assets/codex-gr7.js; Gr 8–9, one
 // syllabus), CAT and IT (Gr 10–12, each split into CAPS and IEB — the two
 // examining bodies teach genuinely different content, so these are six
 // independent content buckets, never merged).
@@ -20366,6 +20366,11 @@ const IT_IEB_LESSONS = [
 ]; // end IT_IEB_LESSONS
 
 const TRACKS = {
+  coding7: {
+    lessons: window.CC_GR7_LESSONS || [],   // assets/codex-gr7.js
+    grade: 'Grade 7',
+    gradeNum: 7,
+  },
   coding: {
     lessons: CODING_ROBOTICS_LESSONS,
     grade: 'Grade 8 – 9',
@@ -20401,7 +20406,7 @@ const TRACKS = {
   },
 };
 // ── Fixed lesson ids and grades ─────────────────────────────────────────────
-// Each lesson gets a grade (Coding & Robotics counts as Grade 8) and a fixed
+// Each lesson gets a grade (Coding & Robotics is Grade 7, or Grade 8 for Gr 8–9) and a fixed
 // id, "<track>/<title-slug>", used for saved results, teacher reports and
 // assignments ("cc:<grade>:<id>"), so they survive reordering. CAT and IT
 // lessons are put in unit order, so each unit shows once in the sidebar.
@@ -20410,16 +20415,18 @@ function ccSlug(t) {
   return t.toLowerCase().replace(/&amp;|&/g, ' and ').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 }
+// The two Coding & Robotics tracks have no curriculum or grade filter.
+function isCoding(s) { return s === 'coding' || s === 'coding7'; }
 function ccUnitNum(les) { const m = les.unit.match(/Unit (\d+)/); return m ? +m[1] : 0; }
 Object.entries(TRACKS).forEach(([track, t]) => {
-  if (track !== 'coding') {
+  if (!isCoding(track)) {
     const ordered = t.lessons.map((les, i) => [les, i])
       .sort((a, b) => ccUnitNum(a[0]) - ccUnitNum(b[0]) || a[1] - b[1]).map(x => x[0]);
     t.lessons.splice(0, t.lessons.length, ...ordered);
   }
   const seen = new Set();
   t.lessons.forEach(les => {
-    les.grade = track === 'coding' ? 8 : +gradeOf(les);
+    les.grade = isCoding(track) ? t.gradeNum : +gradeOf(les);
     let key = track + '/' + ccSlug(les.title);
     if (seen.has(key)) key += '-g' + les.grade;   // the same title in two grades
     seen.add(key);
@@ -20428,12 +20435,12 @@ Object.entries(TRACKS).forEach(([track, t]) => {
 });
 
 let activeTrack = 'coding';
-let activeSubject = 'coding';       // 'coding' | 'cat' | 'it'
+let activeSubject = 'coding';       // 'coding7' | 'coding' | 'cat' | 'it'
 let activeCurriculum = 'caps';      // 'caps' | 'ieb' — only meaningful for cat/it
 let activeGrade = 'all';            // 'all' | '10' | '11' | '12' — only meaningful for cat/it
 
 function trackKeyFor(subject, curriculum) {
-  return subject === 'coding' ? 'coding' : `${subject}-${curriculum}`;
+  return isCoding(subject) ? subject : `${subject}-${curriculum}`;
 }
 
 // CAT/IT unit headers say "Grade 11" / "Grade 12" explicitly; Grade 10 units
@@ -20520,8 +20527,8 @@ function backToCoding() {
 }
 
 // ── Subject/grade dropdown (trigger + menu) ──────────────────────────────
-const SUBJECT_ICON  = { coding: '💻', cat: '🖥', it: '⌨️' };
-const SUBJECT_LABEL = { coding: 'Coding & Robotics', cat: 'CAT', it: 'IT' };
+const SUBJECT_ICON  = { coding7: '💻', coding: '💻', cat: '🖥', it: '⌨️' };
+const SUBJECT_LABEL = { coding7: 'Coding & Robotics', coding: 'Coding & Robotics', cat: 'CAT', it: 'IT' };
 
 function updateTrackTriggerLabel() {
   const iconEl = document.getElementById('ccTrackIcon');
@@ -20529,15 +20536,15 @@ function updateTrackTriggerLabel() {
   if (!iconEl || !textEl) return;
   iconEl.textContent = SUBJECT_ICON[activeSubject] || '📘';
   let label = SUBJECT_LABEL[activeSubject] || activeSubject;
-  if (activeSubject !== 'coding') label += ` — ${activeCurriculum.toUpperCase()}`;
-  label += activeSubject === 'coding' ? ' · Gr 8–9' : (activeGrade === 'all' ? ' · All grades' : ` · Gr ${activeGrade}`);
+  if (!isCoding(activeSubject)) label += ` — ${activeCurriculum.toUpperCase()}`;
+  label += activeSubject === 'coding7' ? ' · Gr 7' : activeSubject === 'coding' ? ' · Gr 8–9' : (activeGrade === 'all' ? ' · All grades' : ` · Gr ${activeGrade}`);
   textEl.textContent = label;
 }
 
 function updateTrackMenuActiveItem() {
   document.querySelectorAll('.cc-track-item').forEach(btn => {
     const matches = btn.dataset.subject === activeSubject &&
-      (activeSubject === 'coding' || btn.dataset.curriculum === activeCurriculum) &&
+      (isCoding(activeSubject) || btn.dataset.curriculum === activeCurriculum) &&
       btn.dataset.grade === activeGrade;
     btn.classList.toggle('active', matches);
   });
@@ -20556,7 +20563,7 @@ document.addEventListener('click', e => {
 // instead of the three separate pill clicks this replaced.
 function selectTrackItem(btn) {
   const subject = btn.dataset.subject;
-  if (subject !== 'coding' && btn.dataset.curriculum) activeCurriculum = btn.dataset.curriculum;
+  if (!isCoding(subject) && btn.dataset.curriculum) activeCurriculum = btn.dataset.curriculum;
   activeSubject = subject;
   switchTrack(trackKeyFor(subject, activeCurriculum));
   if (btn.dataset.grade !== 'all') setGradeFilter(btn.dataset.grade);
@@ -20721,6 +20728,7 @@ function renderLesson() {
   if (window.MiniWord) MiniWord.mountAll(document.getElementById('lessonContent'));
   if (window.CodexElectronics) CodexElectronics.mountAll(document.getElementById('lessonContent'));
   if (window.CodexTables) CodexTables.mountAll(document.getElementById('lessonContent'));
+  if (window.CodexGr7Tools) CodexGr7Tools.mountAll(document.getElementById('lessonContent'));
 
   // Update nav
   document.getElementById('prevBtn').style.visibility = currentLesson === 0 ? 'hidden' : 'visible';
@@ -21045,7 +21053,7 @@ function saveLastLesson() {
 // like 'cat-ieb' implies.
 function restoreTrack(track) {
   if (!TRACKS[track]) return;
-  if (track === 'coding') { onSubjectChange('coding'); return; }
+  if (isCoding(track)) { onSubjectChange(track); return; }
   const [subject, curriculum] = track.split('-'); // e.g. 'cat-ieb' -> ['cat','ieb']
   activeCurriculum = curriculum;
   onSubjectChange(subject); // sets activeSubject, calls switchTrack once
@@ -21233,9 +21241,10 @@ function _tryDeepLinkFromURL() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(CC_LAST_KEY)); } catch (e) {}
   if (!saved || !TRACKS[saved.track] || !Number.isInteger(saved.lessonIndex)) {
-    // Nothing to go back to: a Grade 10–12 learner starts in their own grade, not in Coding & Robotics.
+    // Nothing to go back to: a Grade 7 or Grade 10–12 learner starts in their own grade.
     const mine = window.MLGrade ? MLGrade.get() : 0;
-    const item = mine >= 10 && document.querySelector(`.cc-track-item[data-subject="cat"][data-curriculum="caps"][data-grade="${mine}"]`);
+    const item = mine === 7 ? document.querySelector('.cc-track-item[data-subject="coding7"]')
+      : mine >= 10 && document.querySelector(`.cc-track-item[data-subject="cat"][data-curriculum="caps"][data-grade="${mine}"]`);
     if (item) selectTrackItem(item);
     return;
   }

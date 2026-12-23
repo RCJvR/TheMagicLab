@@ -47,7 +47,7 @@
      or a reader on a single page, so each says here which lesson is open,
      where its text is, and how to come back to it. They read the page's own
      globals (lessonGrade, LESSONS …), which only exist on that page. */
-  var CODEX_TRACKS = { 'coding': 'Coding & Robotics (Gr 8–9)', 'cat-caps': 'CAT (Gr 10–12)', 'cat-ieb': 'CAT (Gr 10–12)', 'it-caps': 'IT (Gr 10–12)', 'it-ieb': 'IT (Gr 10–12)' };
+  var CODEX_TRACKS = { 'coding7': 'Coding & Robotics (Gr 7)', 'coding': 'Coding & Robotics (Gr 8–9)', 'cat-caps': 'CAT (Gr 10–12)', 'cat-ieb': 'CAT (Gr 10–12)', 'it-caps': 'IT (Gr 10–12)', 'it-ieb': 'IT (Gr 10–12)' };
   function visible(sel) { var n = document.querySelector(sel); return n && !n.classList.contains('hidden') && getComputedStyle(n).display !== 'none' ? n : null; }
   function jgSlide() {
     var ov = visible('#tutorialOverlay') || visible('#advancedOverlay');

@@ -27,6 +27,246 @@
 window.ML_LESSON_CATALOG = {
   "computer-codex": [
     {
+      "group": "Coding & Robotics (Gr 7)",
+      "lessons": [
+        {
+          "value": "Computational Thinking",
+          "label": "Computational Thinking",
+          "ref": "cc:7:coding7/computational-thinking"
+        },
+        {
+          "value": "Your First Block Programs",
+          "label": "Your First Block Programs",
+          "ref": "cc:7:coding7/your-first-block-programs"
+        },
+        {
+          "value": "Variables",
+          "label": "Variables",
+          "ref": "cc:7:coding7/variables"
+        },
+        {
+          "value": "Making Decisions",
+          "label": "Making Decisions",
+          "ref": "cc:7:coding7/making-decisions"
+        },
+        {
+          "value": "Loops and Shape Patterns",
+          "label": "Loops and Shape Patterns",
+          "ref": "cc:7:coding7/loops-and-shape-patterns"
+        },
+        {
+          "value": "Trace Tables and Debugging",
+          "label": "Trace Tables and Debugging",
+          "ref": "cc:7:coding7/trace-tables-and-debugging"
+        },
+        {
+          "value": "What Is a Robot?",
+          "label": "What Is a Robot?",
+          "ref": "cc:7:coding7/what-is-a-robot"
+        },
+        {
+          "value": "Types of Robots",
+          "label": "Types of Robots",
+          "ref": "cc:7:coding7/types-of-robots"
+        },
+        {
+          "value": "Parts of a Robot",
+          "label": "Parts of a Robot",
+          "ref": "cc:7:coding7/parts-of-a-robot"
+        },
+        {
+          "value": "Meet the micro:bit",
+          "label": "Meet the micro:bit",
+          "ref": "cc:7:coding7/meet-the-micro-bit"
+        },
+        {
+          "value": "From Data to Decisions",
+          "label": "From Data to Decisions",
+          "ref": "cc:7:coding7/from-data-to-decisions"
+        },
+        {
+          "value": "Inside a Computer",
+          "label": "Inside a Computer",
+          "ref": "cc:7:coding7/inside-a-computer"
+        },
+        {
+          "value": "Files and Folders",
+          "label": "Files and Folders",
+          "ref": "cc:7:coding7/files-and-folders"
+        },
+        {
+          "value": "Number Patterns and Growing Shapes",
+          "label": "Number Patterns and Growing Shapes",
+          "ref": "cc:7:coding7/number-patterns-and-growing-shapes"
+        },
+        {
+          "value": "Reading Code and Fixing Odd or Even",
+          "label": "Reading Code and Fixing Odd or Even",
+          "ref": "cc:7:coding7/reading-code-and-fixing-odd-or-even"
+        },
+        {
+          "value": "Improving a Program",
+          "label": "Improving a Program",
+          "ref": "cc:7:coding7/improving-a-program"
+        },
+        {
+          "value": "Flow Diagrams",
+          "label": "Flow Diagrams",
+          "ref": "cc:7:coding7/flow-diagrams"
+        },
+        {
+          "value": "The Microcontroller: a Robot's Brain",
+          "label": "The Microcontroller: a Robot's Brain",
+          "ref": "cc:7:coding7/the-microcontroller-a-robot-s-brain"
+        },
+        {
+          "value": "Robots and People",
+          "label": "Robots and People",
+          "ref": "cc:7:coding7/robots-and-people"
+        },
+        {
+          "value": "Project: a Plant That Asks for Water",
+          "label": "Project: a Plant That Asks for Water",
+          "ref": "cc:7:coding7/project-a-plant-that-asks-for-water"
+        },
+        {
+          "value": "Dice, Beeps and Random Numbers",
+          "label": "Dice, Beeps and Random Numbers",
+          "ref": "cc:7:coding7/dice-beeps-and-random-numbers"
+        },
+        {
+          "value": "Living in a Digital World",
+          "label": "Living in a Digital World",
+          "ref": "cc:7:coding7/living-in-a-digital-world"
+        },
+        {
+          "value": "Networks, Routers and ICT",
+          "label": "Networks, Routers and ICT",
+          "ref": "cc:7:coding7/networks-routers-and-ict"
+        },
+        {
+          "value": "Binary Numbers",
+          "label": "Binary Numbers",
+          "ref": "cc:7:coding7/binary-numbers"
+        },
+        {
+          "value": "Working with Files and Pictures",
+          "label": "Working with Files and Pictures",
+          "ref": "cc:7:coding7/working-with-files-and-pictures"
+        },
+        {
+          "value": "Breaking Big Tasks into Small Ones",
+          "label": "Breaking Big Tasks into Small Ones",
+          "ref": "cc:7:coding7/breaking-big-tasks-into-small-ones"
+        },
+        {
+          "value": "Lists",
+          "label": "Lists",
+          "ref": "cc:7:coding7/lists"
+        },
+        {
+          "value": "Which Program Is Better?",
+          "label": "Which Program Is Better?",
+          "ref": "cc:7:coding7/which-program-is-better"
+        },
+        {
+          "value": "Puzzles with Rules",
+          "label": "Puzzles with Rules",
+          "ref": "cc:7:coding7/puzzles-with-rules"
+        },
+        {
+          "value": "Servos and Motion Sensors",
+          "label": "Servos and Motion Sensors",
+          "ref": "cc:7:coding7/servos-and-motion-sensors"
+        },
+        {
+          "value": "Sending Messages by Radio",
+          "label": "Sending Messages by Radio",
+          "ref": "cc:7:coding7/sending-messages-by-radio"
+        },
+        {
+          "value": "Robots at Work",
+          "label": "Robots at Work",
+          "ref": "cc:7:coding7/robots-at-work"
+        },
+        {
+          "value": "A Score Keeper for Your Game",
+          "label": "A Score Keeper for Your Game",
+          "ref": "cc:7:coding7/a-score-keeper-for-your-game"
+        },
+        {
+          "value": "How IT People Use Data",
+          "label": "How IT People Use Data",
+          "ref": "cc:7:coding7/how-it-people-use-data"
+        },
+        {
+          "value": "Passwords and Digital Footprints",
+          "label": "Passwords and Digital Footprints",
+          "ref": "cc:7:coding7/passwords-and-digital-footprints"
+        },
+        {
+          "value": "The Internet and the World Wide Web",
+          "label": "The Internet and the World Wide Web",
+          "ref": "cc:7:coding7/the-internet-and-the-world-wide-web"
+        },
+        {
+          "value": "The Cloud",
+          "label": "The Cloud",
+          "ref": "cc:7:coding7/the-cloud"
+        },
+        {
+          "value": "Random Items from a List",
+          "label": "Random Items from a List",
+          "ref": "cc:7:coding7/random-items-from-a-list"
+        },
+        {
+          "value": "Plan and Build a Two-Sprite Game",
+          "label": "Plan and Build a Two-Sprite Game",
+          "ref": "cc:7:coding7/plan-and-build-a-two-sprite-game"
+        },
+        {
+          "value": "Explain a Game as an Algorithm",
+          "label": "Explain a Game as an Algorithm",
+          "ref": "cc:7:coding7/explain-a-game-as-an-algorithm"
+        },
+        {
+          "value": "Codes and Symbols",
+          "label": "Codes and Symbols",
+          "ref": "cc:7:coding7/codes-and-symbols"
+        },
+        {
+          "value": "Measuring Distance with Sound",
+          "label": "Measuring Distance with Sound",
+          "ref": "cc:7:coding7/measuring-distance-with-sound"
+        },
+        {
+          "value": "A 30-Second Game Timer",
+          "label": "A 30-Second Game Timer",
+          "ref": "cc:7:coding7/a-30-second-game-timer"
+        },
+        {
+          "value": "Solve a Mystery with an IPO Table",
+          "label": "Solve a Mystery with an IPO Table",
+          "ref": "cc:7:coding7/solve-a-mystery-with-an-ipo-table"
+        },
+        {
+          "value": "Digital Dilemmas",
+          "label": "Digital Dilemmas",
+          "ref": "cc:7:coding7/digital-dilemmas"
+        },
+        {
+          "value": "How Technology Changes Our Lives",
+          "label": "How Technology Changes Our Lives",
+          "ref": "cc:7:coding7/how-technology-changes-our-lives"
+        },
+        {
+          "value": "Binary Bingo and Final Challenge",
+          "label": "Binary Bingo and Final Challenge",
+          "ref": "cc:7:coding7/binary-bingo-and-final-challenge"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 8–9)",
       "lessons": [
         {

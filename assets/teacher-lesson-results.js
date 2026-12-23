@@ -13,7 +13,7 @@
   const MASTERY = 70, MIN_FOR_STATUS = 3, IDLE_DAYS = 7;
   const STRANDS = { life: 'Life & Living', matter: 'Matter & Materials', energy: 'Energy & Change', earth: 'Planet Earth & Beyond', physics: 'Physics', chemistry: 'Chemistry',
                     structures: 'Structures', mechanical: 'Mechanical Systems', electrical: 'Electrical Systems', processing: 'Processing',
-                    coding: 'Coding & Robotics', 'cat-caps': 'CAT (CAPS)', 'cat-ieb': 'CAT (IEB)', 'it-caps': 'IT (CAPS)', 'it-ieb': 'IT (IEB)' };
+                    coding7: 'Coding & Robotics', coding: 'Coding & Robotics', 'cat-caps': 'CAT (CAPS)', 'cat-ieb': 'CAT (IEB)', 'it-caps': 'IT (CAPS)', 'it-ieb': 'IT (IEB)' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pct = (c, n) => n ? Math.round(c / n * 100) : null;
   const sum = arr => arr.reduce((a, b) => a + b, 0);
@@ -214,6 +214,6 @@
 
   window.TeacherScienceResults = card({ tool: 'science-sage', title: 'Science Sage', grades: [4, 7, 8, 9, 10, 11, 12], index: 'SS_LESSON_INDEX', containerId: 'ss-class-results', prefix: 'ss' });
   window.TeacherTechResults = card({ tool: 'tech-tower', title: 'Tech Tower', grades: [8, 9], index: 'TT_LESSON_INDEX', containerId: 'tt-class-results', prefix: 'tt' });
-  window.TeacherCodexResults = card({ tool: 'computer-codex', title: 'Computer Codex', grades: [8, 10, 11, 12], index: 'CC_LESSON_INDEX', containerId: 'cc-class-results', prefix: 'cc',
+  window.TeacherCodexResults = card({ tool: 'computer-codex', title: 'Computer Codex', grades: [7, 8, 10, 11, 12], index: 'CC_LESSON_INDEX', containerId: 'cc-class-results', prefix: 'cc',
                                       gradeLabels: { 8: 'Gr 8–9' }, byTrack: true });
 })();
