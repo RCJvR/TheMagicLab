@@ -1,4 +1,4 @@
-# Builds assets/explore/heart3d.bin.gz from BodyParts3D 4.0 (CC BY 4.0).
+# Builds assets/explore/body3d/heart.bin.gz from BodyParts3D 4.0 (CC BY 4.0).
 # Needs src/atlas.json and src/body-{7,8,9,11,13,14}.bin from github.com/ashemag/human-atlas @1c38bf3 public/models. Run: python -I heart3d-pack.py out.bin.gz
 import sys,site; sys.path.append(site.getusersitepackages())
 import json,re,gzip,sys

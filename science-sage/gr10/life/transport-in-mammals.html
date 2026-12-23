@@ -11,7 +11,8 @@
 <script src="/assets/sim-fit.js"></script>
 <script src="/assets/explore/fig-scroll.js"></script>
 <script src="/assets/explore/circulation.js"></script>
-<script src="/assets/explore/heart3d.js"></script>
+<script src="/assets/explore/body3d.js"></script>
+<script src="/assets/explore/body3d/heart.js"></script>
 <script id="ml-sim-pause">
 (function(){
   var raf = window.requestAnimationFrame.bind(window), caf = window.cancelAnimationFrame.bind(window);
@@ -325,7 +326,7 @@ document.getElementById('bpmSlider').addEventListener('input', e => {
   document.getElementById('bpmVal').textContent = bpm + BPM_UNIT;
 });
 if (window.MLCirc) MLCirc.mount(document.getElementById('heartFigure'), { bpm: () => bpm });
-if (window.MLHeart3D) MLHeart3D.mount(document.getElementById('heart3d'));
+if (window.MLBody3D) MLBody3D.mount(document.getElementById('heart3d'), 'heart');
 
 /* PRACTICE */
 const QUESTIONS=[
