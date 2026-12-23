@@ -143,7 +143,8 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -250,24 +251,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Osmoregulation (ADH) Simulator</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Drag the slider to change the body's hydration state and watch how ADH release, tubule permeability, and urine output respond.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> When you are dehydrated, will ADH release go up or down, and what happens to the volume of urine? <strong style="color:#f2f5f9">Then test it:</strong> Drag the hydration slider towards dehydrated and watch.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Collecting duct water permeability</h3>
-      <canvas id="adhCanvas" height="200" role="img" aria-label="Osmoregulation (ADH) Simulator. Drag the slider to change the body&#x27;s hydration state and watch how ADH release, tubule permeability, and urine output respond."></canvas>
-    </div>
-    <div class="ctrl-card">
-      <div id="lbl-hydSlider" class="ctrl-label">Hydration state <span class="val" id="hydVal">Normal</span></div>
-      <input aria-labelledby="lbl-hydSlider" type="range" id="hydSlider" min="-10" max="10" value="0" step="1">
-      <div class="readout-grid">
-        <div class="readout"><div class="readout-label">ADH level</div><div class="readout-val" id="adhVal">Normal</div></div>
-        <div class="readout"><div class="readout-label">Urine volume</div><div class="readout-val" id="volVal">Normal</div></div>
-        <div class="readout"><div class="readout-label">Urine concentration</div><div class="readout-val" id="concVal">Normal</div></div>
-      </div>
-    </div>
-    <div class="status-line" id="adhStatus">Body water is at the normal set point — ADH release is moderate.</div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Change how much water you drink and how much you sweat, and watch how ADH, the collecting ducts and the urine respond.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> When you are dehydrated, will ADH release go up or down, and what happens to the volume of urine? <strong style="color:#f2f5f9">Then test it:</strong> Drink less water and turn sweating up to a hot day, then watch the ADH level and the urine.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/kidney-adh.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -309,90 +297,7 @@ function switchTab(id,btn){
   if(id==='explore') setTimeout(resizeADH,30);
 }
 
-/* ═══════════════════════════════════════════════
-   ADH / OSMOREGULATION SIMULATOR
-═══════════════════════════════════════════════ */
-const adhCanvas = document.getElementById('adhCanvas');
-const actx = adhCanvas.getContext('2d');
-let aW,aH;
-let hyd = 0; // -10 (very dehydrated) .. 0 (normal) .. +10 (very overhydrated)
-
-function resizeADH(){
-  aW = adhCanvas.offsetWidth || 600; aH = 200;
-  adhCanvas.width = aW*devicePixelRatio; adhCanvas.height = aH*devicePixelRatio;
-  actx.setTransform(1,0,0,1,0,0);
-  actx.scale(devicePixelRatio, devicePixelRatio);
-  drawADH();
-}
-
-const hydSlider = document.getElementById('hydSlider');
-hydSlider.addEventListener('input', e=>{
-  hyd = +e.target.value;
-  updateADH();
-  drawADH();
-});
-
-function updateADH(){
-  // hyd: -10 (dehydrated) .. 0 (normal) .. +10 (overhydrated)
-  // ADH level: high when dehydrated, low when overhydrated
-  const adhLevel = Math.max(0, Math.min(100, 50 - hyd*5));
-  const permeability = adhLevel; // % permeability of collecting duct to water, driven by ADH
-  const urineVolFactor = 100 - permeability; // low permeability => more water lost => more urine
-  const hydLabel = hyd <= -6 ? 'Very dehydrated' : hyd <= -2 ? 'Dehydrated' : hyd < 2 ? 'Normal' : hyd < 6 ? 'Overhydrated' : 'Very overhydrated';
-  document.getElementById('hydVal').textContent = hydLabel;
-  document.getElementById('adhVal').textContent = hyd<=-2?'High':hyd<2?'Normal':'Low';
-  document.getElementById('volVal').textContent = hyd>=2?'High (dilute)':hyd>-2?'Normal':'Low (concentrated)';
-  document.getElementById('concVal').textContent = hyd<=-2?'Concentrated':hyd<2?'Normal':'Dilute';
-
-  const status = document.getElementById('adhStatus');
-  if (hyd <= -2){
-    status.innerHTML = `Blood is <span class="n">more concentrated</span> than normal — osmoreceptors detect this, and the pituitary releases <span class="n">more ADH</span>. The collecting duct becomes more permeable to water, so more water is reabsorbed and a small volume of concentrated urine is produced.`;
-  } else if (hyd >= 2){
-    status.innerHTML = `Blood is <span class="n">more dilute</span> than normal — <span class="n">less ADH</span> is released. The collecting duct becomes less permeable to water, so less water is reabsorbed and a large volume of dilute urine is produced.`;
-  } else {
-    status.innerHTML = `Body water is at the normal set point — ADH release is moderate, keeping water reabsorption and urine output balanced.`;
-  }
-}
-
-function drawADH(){
-  actx.clearRect(0,0,aW,aH);
-  actx.fillStyle='#040710'; actx.fillRect(0,0,aW,aH);
-  const adhLevel = Math.max(0, Math.min(100, 50 - hyd*5));
-
-  // Draw a simple collecting duct tube whose wall "openness" (permeability) reflects ADH level
-  const tubeX=60, tubeY=40, tubeW=aW-160, tubeH=110;
-  actx.strokeStyle='rgba(255,255,255,.18)'; actx.lineWidth=2;
-  actx.strokeRect(tubeX,tubeY,tubeW,tubeH);
-
-  // pores along the tube wall, more/bigger pores = higher permeability
-  const nPores = 10;
-  for(let i=0;i<nPores;i++){
-    const px = tubeX + tubeW*(i+0.5)/nPores;
-    const poreR = 2 + (adhLevel/100)*7;
-    actx.beginPath(); actx.arc(px, tubeY, poreR, 0, Math.PI*2);
-    actx.fillStyle='rgba(134,239,172,'+(0.30+0.5*adhLevel/100)+')'; actx.fill();
-    actx.beginPath(); actx.arc(px, tubeY+tubeH, poreR, 0, Math.PI*2);
-    actx.fill();
-  }
-
-  // water droplets leaving through the wall, more droplets = more water reabsorbed
-  const nDrops = Math.round((adhLevel/100)*8);
-  actx.fillStyle='#60a5fa';
-  for(let i=0;i<nDrops;i++){
-    const dx = tubeX + tubeW*((i+0.5)/8);
-    actx.beginPath(); actx.arc(dx, tubeY-14, 4, 0, Math.PI*2); actx.fill();
-    actx.beginPath(); actx.arc(dx, tubeY+tubeH+14, 4, 0, Math.PI*2); actx.fill();
-  }
-
-  actx.fillStyle='rgba(210,218,245,.55)'; actx.font='11px "JetBrains Mono",monospace'; actx.textAlign='center';
-  actx.fillText('Collecting duct — ADH level: '+Math.round(adhLevel)+'%  (higher = more permeable = more water reabsorbed)', aW/2, tubeY+tubeH+34);
-  actx.fillText('Tubule fluid flows left → right', aW/2, tubeY-24);
-}
-
-window.addEventListener('resize', ()=>{ if(document.getElementById('tab-explore').classList.contains('active')) resizeADH(); });
-resizeADH();
-updateADH();
-
+function resizeADH(){} // the simulation is assets/explore/kidney-adh.js
 /* ═══════════════════════════════════════════════
    PRACTICE
 ═══════════════════════════════════════════════ */

@@ -2,6 +2,7 @@
 // node scripts/explore-rebuild/wire.js config.json
 // config: { page: 'science-sage/gr9/x/y', module: 'name', attr: 'data-x="y"' (optional),
 //   from: 'text that starts the old sim code', to: 'text just after it (kept)',
+//   keepFrom: 'text' (optional, keeps the block holding it, e.g. a PhET embed),
 //   predict: {en, af} (optional, replaces the "Then test it" text), intro: {en, af} (optional, replaces the intro <p>) }
 const fs = require('fs');
 const cfg = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
@@ -21,7 +22,11 @@ for (const af of [0, 1]) {
   if (pr >= 0) keepEnd = body.indexOf('</div>', pr) + 6;
   else { const m = body.match(/^<div[^>]*>\s*(<h2[^]*?<\/h2>\s*)?(<p[^]*?<\/p>\s*)?/); keepEnd = m[0].length; }
   const mount = '\n  <div id="mlx-root"' + (cfg.attr ? ' ' + cfg.attr : '') + '></div>\n  <script src="/assets/explore-kit.js"></script>\n  <script src="/assets/explore/' + cfg.module + '.js"></script>\n';
-  h = h.slice(0, ex) + body.slice(0, keepEnd) + mount + h.slice(close);
+  // keepFrom: text inside a block to keep below the new sim (e.g. 'phet.colorado.edu'); the block is the
+  // <div class="sim-canvas-wrap"> that holds it, re-wrapped in the sim-outer it sat in
+  let tail = '';
+  if (cfg.keepFrom) { const k = body.indexOf(cfg.keepFrom); if (k >= 0) tail = '  <div class="sim-outer" style="margin-top:24px">\n    ' + body.slice(body.lastIndexOf('<div class="sim-canvas-wrap">', k)); }
+  h = h.slice(0, ex) + body.slice(0, keepEnd) + mount + tail + h.slice(close);
   const lang = af ? 'af' : 'en';
   if (cfg.predict) h = h.replace(af ? /(Toets dit dan:<\/strong>)[^<]*/ : /(Then test it:<\/strong>)[^<]*/, '$1 ' + cfg.predict[lang]);
   if (cfg.intro) {

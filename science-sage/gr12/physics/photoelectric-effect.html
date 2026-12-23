@@ -179,7 +179,8 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -307,36 +308,10 @@
 <!-- EXPLORE TAB -->
 <div class="tab-panel" id="tab-explore">
   <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> Can very bright light below the threshold frequency eject electrons? <strong style="color:#f2f5f9">Then test it:</strong> Try a frequency below the metal's threshold, then above it, and compare.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Photoelectric Effect Simulator</h3>
-      <canvas id="peCanvas" height="320" role="img" aria-label="Photoelectric Effect Simulator. Shine light of adjustable frequency and intensity onto a real choice of target metals and watch electrons actually get ejected (or not) — a free, open simulation from the University of Colorado Boulder&#x27;s PhET Interactive Simulations project. Complements the numeric energy analysis above with the visual behaviour it&#x27;s modelling."></canvas>
-    </div>
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Light Source</div>
-        <div class="slider-row">
-          <label for="sl-freq">Frequency (×10¹⁴ Hz)</label>
-          <input type="range" min="3" max="15" value="7" id="sl-freq" oninput="updatePE()">
-          <span class="slider-val" id="sv-freq">7.0 ×10¹⁴</span>
-        </div>
-        <div class="slider-row">
-          <label for="sl-W0">Metal W₀ (×10⁻¹⁹ J)</label>
-          <input type="range" min="20" max="80" value="36" id="sl-W0" oninput="updatePE()">
-          <span class="slider-val" id="sv-W0">3.6 ×10⁻¹⁹</span>
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Energy Analysis</div>
-        <div class="readout-grid" style="margin-top:0">
-          <div class="readout"><div class="readout-label">Photon E</div><div class="readout-val" id="ro-Eph">—<span>×10⁻¹⁹J</span></div></div>
-          <div class="readout"><div class="readout-label">Work fn W₀</div><div class="readout-val" id="ro-W0">—<span>×10⁻¹⁹J</span></div></div>
-          <div class="readout"><div class="readout-label">Ek max</div><div class="readout-val" id="ro-Ek">—<span>×10⁻¹⁹J</span></div></div>
-        </div>
-        <div id="pe-status" style="margin-top:12px;font-family:var(--fm);font-size:11px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.04);color:var(--muted)">Adjust sliders to simulate</div>
-      </div>
-    </div>
-
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/photoelectric-gr11.js"></script>
+  <div class="sim-outer" style="margin-top:24px">
     <div class="sim-canvas-wrap">
       <h3>PhET Simulation — Photoelectric Effect</h3>
       <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6;">Shine light of adjustable frequency and intensity onto a real choice of target metals and watch electrons actually get ejected (or not) — a free, open simulation from the University of Colorado Boulder's PhET Interactive Simulations project. Complements the numeric energy analysis above with the visual behaviour it's modelling.</p>
@@ -544,181 +519,7 @@
     if(!id.startsWith('I')){scoreCount+=result==='correct'?1:0;answered++;if(answered>=8){document.getElementById('score-big').textContent=scoreCount+'/8';document.getElementById('score-banner').classList.add('show');}}
   }
 
-  // SIMULATION
-  let peInited=false,peRaf=null,peRunning=false,peT=0,peLastT=null;
-  let electrons=[];
-  const h=6.63e-34;
-
-  function updatePE(){
-    const fval=+document.getElementById('sl-freq').value;
-    const W0val=+document.getElementById('sl-W0').value;
-    const f=fval*1e14;
-    const W0=W0val*1e-20;
-    document.getElementById('sv-freq').textContent=fval.toFixed(1)+' ×10¹⁴';
-    document.getElementById('sv-W0').textContent=(W0val/10).toFixed(1)+' ×10⁻¹⁹';
-    const Eph=h*f;
-    const Ek=Eph-W0;
-    document.getElementById('ro-Eph').innerHTML=(Eph*1e19).toFixed(2)+'<span>×10⁻¹⁹J</span>';
-    document.getElementById('ro-W0').innerHTML=(W0*1e19).toFixed(2)+'<span>×10⁻¹⁹J</span>';
-    const status=document.getElementById('pe-status');
-    if(Ek>0){
-      document.getElementById('ro-Ek').innerHTML=(Ek*1e19).toFixed(2)+'<span>×10⁻¹⁹J</span>';
-      status.textContent='✓ Electrons ejected! Ek(max) = '+(Ek*1e19).toFixed(2)+' ×10⁻¹⁹ J';
-      status.style.color='#86efac';status.style.background='rgba(34,197,94,0.08)';
-    } else {
-      document.getElementById('ro-Ek').innerHTML='0<span>×10⁻¹⁹J</span>';
-      status.textContent='✗ No ejection — photon energy < work function';
-      status.style.color='#fca5a5';status.style.background='rgba(239,68,68,0.08)';
-    }
-    if(peInited) drawPE();
-  }
-
-  function initPE(){if(!peInited){peInited=true;startPEAnim();updatePE();}}
-
-  function startPEAnim(){
-    peRunning=true;peLastT=null;
-    peRaf=requestAnimationFrame(peStep);
-  }
-
-  function peStep(ts){
-    if(!peRunning) return;
-    if(peLastT===null){peLastT=ts;peRaf=requestAnimationFrame(peStep);return;}
-    const dt=Math.min((ts-peLastT)/1000,0.05);peLastT=ts;
-    peT+=dt;
-    const fval=+document.getElementById('sl-freq').value;
-    const W0val=+document.getElementById('sl-W0').value;
-    const f=fval*1e14;const W0=W0val*1e-20;
-    const Ek=h*f-W0;
-    // Spawn electrons if ejected
-    if(Ek>0&&Math.random()<0.15){
-      const angle=(-Math.PI/2)+((Math.random()-0.5)*Math.PI*0.8);
-      const speed=20+Ek*3e19;
-      electrons.push({x:0,y:0,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1.0});
-    }
-    electrons.forEach(e=>{e.x+=e.vx*dt;e.y+=e.vy*dt;e.life-=dt*0.8;});
-    electrons=electrons.filter(e=>e.life>0);
-    drawPE();
-    peRaf=requestAnimationFrame(peStep);
-  }
-
-  function freqToColor(fval){
-    // fval in units of 1e14 Hz, range 3-15
-    if(fval<4.3) return '#ff4444';       // infrared/red
-    if(fval<5.0) return '#ff7700';       // orange
-    if(fval<5.2) return '#ffdd00';       // yellow
-    if(fval<6.1) return '#44ff44';       // green
-    if(fval<6.6) return '#4488ff';       // blue
-    if(fval<7.5) return '#8844ff';       // violet
-    return '#cc88ff';                     // UV
-  }
-
-  function drawPE(){
-    const canvas=document.getElementById('peCanvas');
-    const dpr=window.devicePixelRatio||1;
-    const W=canvas.clientWidth||800,H=320;
-    canvas.width=W*dpr;canvas.height=H*dpr;
-    canvas.style.height=H+'px';
-    const ctx=canvas.getContext('2d');
-    ctx.setTransform(1,0,0,1,0,0);
-    ctx.scale(dpr,dpr);
-    ctx.clearRect(0,0,W,H);
-
-    const fval=+document.getElementById('sl-freq').value;
-    const W0val=+document.getElementById('sl-W0').value;
-    const f=fval*1e14;const W0=W0val*1e-20;
-    const Ek=h*f-W0;
-    const photonColor=freqToColor(fval);
-
-    // Metal surface (right half)
-    const metalX=W*0.5;
-    ctx.fillStyle='rgba(148,163,184,0.15)';
-    ctx.fillRect(metalX,0,W-metalX,H);
-    ctx.strokeStyle='rgba(148,163,184,0.4)';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(metalX,0);ctx.lineTo(metalX,H);ctx.stroke();
-    ctx.fillStyle='rgba(148,163,184,0.3)';ctx.font='bold 12px JetBrains Mono';ctx.textAlign='left';
-    ctx.fillText('METAL',metalX+8,20);
-    ctx.fillStyle='rgba(148,163,184,0.5)';ctx.font='12px JetBrains Mono';
-    ctx.fillText('W₀='+(W0val/10).toFixed(1)+'×10⁻¹⁹J',metalX+8,34);
-
-    // Photon beam (animated pulses)
-    const numPulses=4;
-    for(let i=0;i<numPulses;i++){
-      const phase=(peT*1.5+i/numPulses)%1;
-      const px=phase*metalX;
-      const py=H/2;
-      ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);
-      ctx.fillStyle=photonColor;ctx.globalAlpha=0.8;ctx.fill();ctx.globalAlpha=1;
-      // Wave tail
-      for(let j=1;j<=3;j++){
-        ctx.beginPath();ctx.arc(px-j*12,py,3-j*0.5,0,Math.PI*2);
-        ctx.fillStyle=photonColor;ctx.globalAlpha=0.3/(j);ctx.fill();ctx.globalAlpha=1;
-      }
-    }
-
-    // Photon label
-    ctx.fillStyle=photonColor;ctx.font='bold 12px JetBrains Mono';ctx.textAlign='center';
-    ctx.fillText('photon (f='+fval+'×10¹⁴Hz)',metalX/2,H/2-20);
-    ctx.fillStyle='rgba(255,255,255,0.3)';
-    ctx.fillText('E=hf='+(h*f*1e19).toFixed(2)+'×10⁻¹⁹J',metalX/2,H/2+20);
-
-    // Electrons
-    const cx=metalX,cy=H/2;
-    electrons.forEach(e=>{
-      const ex=cx+e.x,ey=cy+e.y;
-      if(ex<0||ex>W||ey<0||ey>H) return;
-      ctx.beginPath();ctx.arc(ex,ey,4,0,Math.PI*2);
-      ctx.fillStyle=`rgba(96,165,250,${e.life})`;ctx.fill();
-      // e− label
-      if(e.life>0.5){
-        ctx.fillStyle=`rgba(255,255,255,${e.life*0.6})`;
-        ctx.font='12px JetBrains Mono';ctx.textAlign='center';
-        ctx.fillText('e⁻',ex,ey-6);
-      }
-    });
-
-    // Energy bar chart (right panel)
-    const bx=metalX+20,bTop=50,bBot=H-40,bW=40;
-    const EphJ=h*f;
-    const W0J=W0;
-    const maxE=Math.max(EphJ,W0J)*1.2;
-    const scale=(bBot-bTop)/maxE;
-
-    // W0 bar
-    ctx.fillStyle='rgba(251,191,36,0.3)';
-    ctx.fillRect(bx,bBot-W0J*scale,bW,W0J*scale);
-    ctx.strokeStyle='rgba(251,191,36,0.7)';ctx.lineWidth=1.5;
-    ctx.strokeRect(bx,bBot-W0J*scale,bW,W0J*scale);
-    ctx.fillStyle='rgba(251,191,36,0.8)';ctx.font='12px JetBrains Mono';ctx.textAlign='center';
-    ctx.fillText('W₀',bx+bW/2,bBot-W0J*scale-4);
-
-    // Eph bar
-    ctx.fillStyle=photonColor+'55';
-    ctx.fillRect(bx+bW+12,bBot-EphJ*scale,bW,EphJ*scale);
-    ctx.strokeStyle=photonColor;ctx.lineWidth=1.5;
-    ctx.strokeRect(bx+bW+12,bBot-EphJ*scale,bW,EphJ*scale);
-    ctx.fillStyle=photonColor;ctx.font='12px JetBrains Mono';ctx.textAlign='center';
-    ctx.fillText('hf',bx+bW+12+bW/2,bBot-EphJ*scale-4);
-
-    // Ek bracket if ejected
-    if(Ek>0){
-      const y1=bBot-EphJ*scale,y2=bBot-W0J*scale;
-      const brx=bx+bW+12+bW+6;
-      ctx.strokeStyle='rgba(134,239,172,0.7)';ctx.lineWidth=1.5;
-      ctx.beginPath();ctx.moveTo(brx,y1);ctx.lineTo(brx+6,y1);
-      ctx.moveTo(brx+6,y1);ctx.lineTo(brx+6,y2);
-      ctx.moveTo(brx+6,y2);ctx.lineTo(brx,y2);ctx.stroke();
-      ctx.fillStyle='rgba(134,239,172,0.8)';ctx.font='12px JetBrains Mono';ctx.textAlign='left';
-      ctx.fillText('Ek',brx+9,(y1+y2)/2+2);
-    }
-
-    // Baseline
-    ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(bx-5,bBot);ctx.lineTo(bx+bW*2+25,bBot);ctx.stroke();
-    ctx.fillStyle='rgba(255,255,255,0.2)';ctx.font='12px JetBrains Mono';ctx.textAlign='left';
-    ctx.fillText('Energy',bx-5,bBot+12);
-  }
-
-  window.addEventListener('resize',()=>{if(peInited)drawPE();});
+function initPE(){} // the simulation is assets/explore/photoelectric-gr11.js
 </script>
   <script>
 (function(){

@@ -184,7 +184,8 @@
 .wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}
 .wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}
 @media print{.wb-memo{display:none!important}}
-</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -244,14 +245,10 @@
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Blomstruktuur-verkenner</h2>
   <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Klik op 'n deel van die blom (of die lys) om die rol daarvan in voortplanting te leer.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Watter deel van die blom word ná bevrugting die vrug? <strong style="color:#f2f5f9">Toets dit dan:</strong> Klik op die dele van die blom om uit te vind.</div>
-  <div class="explore-layout">
-    <div class="flower-canvas-wrap"><canvas id="flowerCanvas" height="360" role="img" aria-label="Blomstruktuur-verkenner. Klik op &#x27;n deel van die blom (of die lys) om die rol daarvan in voortplanting te leer."></canvas></div>
-    <div>
-      <div class="parts-list" id="partsList"></div>
-      <div class="part-info" id="partInfo"></div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Watter deel van die blom word ná bevrugting die vrug? <strong style="color:#f2f5f9">Toets dit dan:</strong> Tik op die dele van die blom en stap dan deur bevrugting om te sien watter deel die vrug word.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/flower-section.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -306,102 +303,7 @@ function switchTab(id,btn){
   if(id === 'explore' && typeof resizeCanvas === 'function') resizeCanvas();
 }
 
-/* ═══════════════════════════════════════════════
-   FLOWER STRUCTURE EXPLORER
-═══════════════════════════════════════════════ */
-const PARTS = [
-  {id:'petal', name:'Kroonblaar', color:'#f472b6',
-   desc:'Dikwels helder gekleur om bestuiwers soos insekte en voëls te lok.'},
-  {id:'sepal', name:'Kelkblaar', color:'#4ade80',
-   desc:'Groen, blaaragtige strukture wat die blomknop beskerm voordat dit oopgaan.'},
-  {id:'anther', name:'Helmknop', color:'#fbbf24',
-   desc:'Deel van die meeldraad (manlike orgaan) — produseer stuifmeelkorrels, wat die manlike geslagselle bevat.'},
-  {id:'filament', name:'Helmdraad', color:'#fde047',
-   desc:'Die steel van die meeldraad wat die helmknop omhoog hou, en dit posisioneer om stuifmeel vry te stel of oor te dra.'},
-  {id:'stigma', name:'Stempel', color:'#c084fc',
-   desc:'Die klewerige punt van die vrugblad (vroulike orgaan) wat stuifmeel tydens bestuiwing ontvang.'},
-  {id:'style', name:'Styl', color:'#a78bfa',
-   desc:'\'n Steel wat die stempel met die vrugbeginsel verbind — die stuifmeelbuis groei na bestuiwing daardeur af.'},
-  {id:'ovary', name:'Vrugbeginsel', color:'#60a5fa',
-   desc:'Bevat een of meer saadknoppe. Na bevrugting ontwikkel die vrugbeginsel tot \'n vrug, en die saadknoppe daarin ontwikkel tot sade.'},
-];
-let activePart = null;
-
-function buildPartsList(){
-  document.getElementById('partsList').innerHTML = PARTS.map(p=>`
-    <button class="part-btn" id="pb_${p.id}" onclick="selectPart('${p.id}')">
-      <span class="part-dot" style="background:${p.color}"></span>${p.name}
-    </button>`).join('');
-  selectPart('petal');
-}
-function selectPart(id){
-  activePart = PARTS.find(p=>p.id===id);
-  document.querySelectorAll('.part-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('pb_'+id).classList.add('active');
-  document.getElementById('partInfo').innerHTML = `
-    <div class="part-name" style="color:${activePart.color}">${activePart.name}</div>
-    <div class="part-desc">${activePart.desc}</div>`;
-  drawFlower();
-}
-
-const canvas = document.getElementById('flowerCanvas');
-const ctx = canvas.getContext('2d');
-let W,H;
-function resizeCanvas(){
-  W = canvas.offsetWidth || 500; H = 360;
-  canvas.width = W*devicePixelRatio; canvas.height = H*devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  drawFlower();
-}
-
-// Simple side-view flower diagram with clickable regions
-const REGIONS = {};
-function computeRegions(){
-  const cx = W/2, baseY = H*0.92;
-  REGIONS.sepal = {shape:()=>{ ctx.beginPath(); ctx.moveTo(cx-46,baseY-40); ctx.lineTo(cx-70,baseY-90); ctx.lineTo(cx-40,baseY-70); ctx.closePath(); }};
-  REGIONS.petal = {shape:()=>{ ctx.beginPath(); ctx.ellipse(cx-30,baseY-140,26,55,-0.4,0,Math.PI*2); }};
-  REGIONS.filament = {shape:()=>{ ctx.beginPath(); ctx.rect(cx+18,baseY-170,5,90); }};
-  REGIONS.anther = {shape:()=>{ ctx.beginPath(); ctx.ellipse(cx+20,baseY-180,10,14,0,0,Math.PI*2); }};
-  REGIONS.style = {shape:()=>{ ctx.beginPath(); ctx.rect(cx-3,baseY-200,6,110); }};
-  REGIONS.stigma = {shape:()=>{ ctx.beginPath(); ctx.ellipse(cx,baseY-206,9,10,0,0,Math.PI*2); }};
-  REGIONS.ovary = {shape:()=>{ ctx.beginPath(); ctx.ellipse(cx,baseY-75,22,20,0,0,Math.PI*2); }};
-}
-
-function drawFlower(){
-  ctx.clearRect(0,0,W,H);
-  computeRegions();
-  const cx = W/2, baseY = H*0.92;
-  // stem
-  ctx.strokeStyle = 'rgba(74,222,128,0.5)'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.moveTo(cx,baseY); ctx.lineTo(cx,H-10); ctx.stroke();
-
-  PARTS.forEach(p=>{
-    const r = REGIONS[p.id];
-    if (!r) return;
-    r.shape();
-    const isActive = activePart && activePart.id===p.id;
-    ctx.fillStyle = p.color + (isActive ? 'ee' : '66');
-    ctx.fill();
-    if (isActive){ ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); }
-  });
-
-  requestAnimationFrame(drawFlower);
-}
-canvas.addEventListener('click', e=>{
-  const rect = canvas.getBoundingClientRect();
-  const mx = e.clientX-rect.left, my = e.clientY-rect.top;
-  for (const p of PARTS){
-    const r = REGIONS[p.id];
-    if (!r) continue;
-    r.shape();
-    if (ctx.isPointInPath(mx,my)){ selectPart(p.id); return; }
-  }
-});
-
-window.addEventListener('resize', resizeCanvas);
-buildPartsList();
-resizeCanvas();
-
+function resizeCanvas(){} function computeRegions(){} var canvas; // the simulation is assets/explore/flower-section.js
 /* ═══════════════════════════════════════════════
    PRACTICE
 ═══════════════════════════════════════════════ */
