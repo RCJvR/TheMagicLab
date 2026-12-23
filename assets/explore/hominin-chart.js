@@ -63,7 +63,7 @@ MLX.ready(function () {
     ctx.save(); ctx.translate(14, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2); text(ctx, T.brain, 0, 0, { size: 11, align: 'center', color: 'rgba(226,232,240,0.6)' }); ctx.restore();
     // chimpanzee reference
     ctx.strokeStyle = 'rgba(226,232,240,0.25)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, Y(400)); ctx.lineTo(x1, Y(400)); ctx.stroke(); ctx.setLineDash([]);
-    text(ctx, T.chimp, x0 + 6, Y(400) + 13, { size: 10, color: 'rgba(226,232,240,0.45)' });
+    if (W >= 640) text(ctx, T.chimp, x0 + 6, Y(400) + 13, { size: 10, color: 'rgba(226,232,240,0.45)' });
     // trend line through the species in time order
     const S = shown();
     if (join) {
@@ -73,9 +73,10 @@ MLX.ready(function () {
     // species bars; labels go to the first free spot (right, left, above, below)
     const placed = S.map(s => { const xa = X(s.a), xb = Math.max(X(s.b), xa + 6), y = Y(s.brain); return [xa - 2, y - 6, xb + 2, y + 6]; });
     ctx.font = '500 10px "Cabinet Grotesk", sans-serif';
-    placed.push([x0 + 4, Y(400) + 2, x0 + 10 + ctx.measureText(L(T.chimp)).width, Y(400) + 15]);   // chimpanzee label
+    if (W >= 640) placed.push([x0 + 4, Y(400) + 2, x0 + 10 + ctx.measureText(L(T.chimp)).width, Y(400) + 15]);   // chimpanzee label
     const hit = (r) => placed.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
-    S.forEach(s => {
+    const live = s => tNow <= s.a + 0.02 && tNow >= s.b - 0.02;
+    [...S].sort((p, q) => live(q) - live(p)).forEach(s => { // names of species alive now get the first choice of place
       const col = COL[s.n.split(' ')[0]], alive = tNow <= s.a + 0.02 && tNow >= s.b - 0.02;
       const xa = X(s.a), xb = Math.max(X(s.b), xa + 6), y = Y(s.brain);
       ctx.fillStyle = col; ctx.globalAlpha = alive ? 1 : 0.45;
@@ -85,14 +86,15 @@ MLX.ready(function () {
       const full = lab + (s.sa ? ' · SA' : '');
       ctx.font = (alive ? 700 : 500) + ' 11px "Cabinet Grotesk", sans-serif';
       const tw = ctx.measureText(full).width, mid = (xa + xb) / 2;
-      const spots = [[xb + 6, y + 4, 'left'], [xa - 6, y + 4, 'right'], [mid, y - 9, 'center'], [mid, y + 17, 'center'], [xb + 6, y - 9, 'left'], [xb + 6, y + 17, 'left']];
-      let pick = spots[0];
+      const spots = [[xb + 6, y + 4, 'left'], [xa - 6, y + 4, 'right'], [mid, y - 9, 'center'], [mid, y + 17, 'center'], [xb + 6, y - 9, 'left'], [xb + 6, y + 17, 'left'], [mid, y + 30, 'center']];
+      if (W < 640 && !alive) return; // too little room for every name on a phone
+      let pick = alive ? [Math.min(xb + 6, W - 4 - tw), y + 4, 'left'] : null;
       for (const sp of spots) {
         const left = sp[2] === 'left' ? sp[0] : sp[2] === 'right' ? sp[0] - tw : sp[0] - tw / 2;
         const r = [left, sp[1] - 10, left + tw, sp[1] + 2];
         if (left >= x0 && left + tw <= x1 && !hit(r)) { pick = sp; placed.push(r); break; }
       }
-      text(ctx, full, pick[0], pick[1], { size: 11, weight: alive ? 700 : 500, align: pick[2], color: alive ? '#fff' : 'rgba(226,232,240,0.6)' });
+      if (pick) text(ctx, full, pick[0], pick[1], { size: 11, weight: alive ? 700 : 500, align: pick[2], color: alive ? '#fff' : 'rgba(226,232,240,0.6)' });
     });
     // time line
     ctx.strokeStyle = 'rgba(167,139,250,0.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(tNow), y0 - 6); ctx.lineTo(X(tNow), y1); ctx.stroke();

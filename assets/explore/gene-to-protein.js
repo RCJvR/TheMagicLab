@@ -38,7 +38,7 @@ MLX.ready(function () {
   };
   let tpl = ORIGINAL, tool = 'change';
   const base0 = express(ORIGINAL);
-  const ui = MLX.layout(root, { height: (w) => Math.max(270, Math.min(330, Math.round(w * 0.36))), ariaLabel: T.aria, draw });
+  const ui = MLX.layout(root, { height: (w) => Math.max(310, Math.min(330, Math.round(w * 0.36))), ariaLabel: T.aria, draw });
   const c1 = MLX.card(ui.side, T.tool);
   MLX.seg(c1, { options: [['change', T.change], ['ins', T.ins], ['del', T.del]], value: tool, onChange: (v) => { tool = v; } });
   const bt = MLX.h('div', { class: 'mlx-btns' }); c1.appendChild(bt);
