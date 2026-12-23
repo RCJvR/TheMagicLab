@@ -7,6 +7,10 @@
  *  Refraction: a light ray at a boundary. Snell's law n₁ sin θ₁ = n₂ sin θ₂, angles from the (dashed) normal,
  *    partial reflection with θr = θ₁, critical angle sin θc = n₂ / n₁ and total internal reflection when the
  *    light goes from an optically denser to a less dense medium. Air 1,00, water 1,33, glass 1,50, diamond 2,42.
+ * data-waves="gr9" on #mlx-root (Gr 9): Transverse, Sound and an EM spectrum view instead of Refraction.
+ *  EM spectrum: the seven bands on a log scale of wavelength (1 km down to 0,1 pm). f = c / λ with c = 3 × 10⁸ m/s.
+ *    Band edges (rounded, textbooks differ): radio > 10 cm, microwaves 1 mm–10 cm, infrared 700 nm–1 mm, visible 400–700 nm,
+ *    ultraviolet 10–400 nm, X-rays 0,01–10 nm, gamma < 0,01 nm. Shorter wavelength → higher frequency → more energy.
  */
 MLX.ready(function () {
   const root = document.getElementById('mlx-root');
@@ -37,14 +41,15 @@ MLX.ready(function () {
   };
   const MED = { air: 1.00, water: 1.33, glass: 1.50, diamond: 2.42 };
   const ROPE = 6, AIR = 4, VS = 340, SLOW = 400;
-  const S = { mode: 'trans', v: 2, f: 2, A: 10, slow: false, sf: 440, sA: 60, n1: 'air', n2: 'glass', th: 30, t: 0 };
+  const g9 = root.getAttribute('data-waves') === 'gr9';
+  const S = { mode: 'trans', lg: -6.3, v: 2, f: 2, A: 10, slow: false, sf: 440, sA: 60, n1: 'air', n2: 'glass', th: 30, t: 0 };
   const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI;
   const frac = (x) => x - Math.floor(x);
 
   const ui = MLX.layout(root, { height: (w) => w < 640 ? 380 : Math.max(350, Math.min(440, Math.round(w * 0.5))), ariaLabel: T.aria, draw });
   ui.wrap.classList.add('mlx-sticky'); ui.cv.el.classList.add('mlx-themed');
   const top = MLX.h('div', { style: 'margin:0 0 10px' }); ui.stage.insertBefore(top, ui.stage.firstChild);
-  MLX.seg(top, { options: [['trans', T.mTr], ['sound', T.mSo], ['refr', T.mRe]], value: S.mode, onChange: (v) => { S.mode = v; update(); } });
+  MLX.seg(top, { options: [['trans', T.mTr], ['sound', T.mSo], g9 ? ['spec', { en: 'EM spectrum', af: 'EM-spektrum' }] : ['refr', T.mRe]], value: S.mode, onChange: (v) => { S.mode = v; update(); } });
 
   // one group of controls per view
   const groups = {};
@@ -77,6 +82,61 @@ MLX.ready(function () {
   MLX.seg(cR, { label: T.m2, options: medOpts, value: S.n2, onChange: (v) => { S.n2 = v; update(); } });
   const rNote = MLX.h('p', { class: 'mlx-note', style: 'margin-top:10px;font-family:var(--fm,"JetBrains Mono",monospace)' }); cR.appendChild(rNote);
 
+  // EM spectrum (Gr 9)
+  const BANDS = [ // key, name, shortest λ (log10 m), uses, danger
+    ['radio', { en: 'Radio waves', af: 'Radiogolwe' }, -1, { en: 'radio and TV broadcasts, two-way radios', af: 'radio- en TV-uitsendings, tweerigtingradio’s' }, { en: 'harmless at normal strengths', af: 'skadeloos by gewone sterktes' }, '#94a3b8'],
+    ['micro', { en: 'Microwaves', af: 'Mikrogolwe' }, -3, { en: 'microwave ovens, cell phones, Wi-Fi, radar, satellite TV', af: 'mikrogolfoonde, selfone, Wi-Fi, radar, satelliet-TV' }, { en: 'strong microwaves heat body tissue', af: 'sterk mikrogolwe verhit liggaamsweefsel' }, '#a78bfa'],
+    ['ir', { en: 'Infrared', af: 'Infrarooi' }, Math.log10(7e-7), { en: 'TV remotes, heaters, thermal (night-vision) cameras', af: 'TV-afstandbeheer, verwarmers, termiese (nagsig-) kameras' }, { en: 'too much causes burns', af: 'te veel veroorsaak brandwonde' }, '#f87171'],
+    ['vis', { en: 'Visible light', af: 'Sigbare lig' }, Math.log10(4e-7), { en: 'seeing, photography, optical fibres, lasers', af: 'sien, fotografie, optiese vesels, lasers' }, { en: 'very bright light can damage the eyes', af: 'baie helder lig kan die oë beskadig' }, '#facc15'],
+    ['uv', { en: 'Ultraviolet', af: 'Ultraviolet' }, -8, { en: 'sterilising water and tools, making vitamin D in the skin, security marks', af: 'water en gereedskap steriliseer, vitamien D in die vel vorm, sekuriteitsmerke' }, { en: 'sunburn, skin cancer and eye damage', af: 'sonbrand, velkanker en oogskade' }, '#818cf8'],
+    ['x', { en: 'X-rays', af: 'X-strale' }, -11, { en: 'images of bones and teeth, airport bag scanners', af: 'beelde van bene en tande, lughawe-sakskandeerders' }, { en: 'ionising: damages cells, so exposure is kept short', af: 'ioniserend: beskadig selle, dus word blootstelling kort gehou' }, '#22d3ee'],
+    ['gamma', { en: 'Gamma rays', af: 'Gammastrale' }, -14, { en: 'killing cancer cells, sterilising medical equipment', af: 'kankerselle doodmaak, mediese toerusting steriliseer' }, { en: 'the most dangerous: ionising, damages cells and DNA', af: 'die gevaarlikste: ioniserend, beskadig selle en DNA' }, '#4ade80'],
+  ];
+  const LGMAX = 3, LGMIN = -13;
+  const band = (lg) => BANDS.find(b => lg >= b[2]) || BANDS[6];
+  const fmtLen = (lg) => { const m = Math.pow(10, lg); const u = [[1e3, 'km'], [1, 'm'], [1e-2, 'cm'], [1e-3, 'mm'], [1e-6, 'µm'], [1e-9, 'nm'], [1e-12, 'pm']].find(u => m >= u[0] * 0.999) || [1e-12, 'pm']; const v = m / u[0]; return num(v, v < 10 ? 1 : 0) + ' ' + u[1]; };
+  const sci = (v, unit) => { const e = Math.floor(Math.log10(v) + 1e-9), mm = v / Math.pow(10, e); return num(mm, 1) + ' × 10' + String(e).replace('-', '⁻').split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d] || d).join('') + ' ' + unit; };
+  const gE = group('spec');
+  const pE = MLX.primary(gE, { label: { en: 'Band', af: 'Band' }, unit: '' });
+  const rE = MLX.readout(pE.el, [['l', { en: 'Wavelength λ', af: 'Golflengte λ' }], ['f', { en: 'Frequency f = c/λ', af: 'Frekwensie f = c/λ' }], ['u', { en: 'Uses', af: 'Gebruike' }], ['d', { en: 'Danger', af: 'Gevaar' }]]);
+  const cE = MLX.card(gE, { en: 'Wavelength', af: 'Golflengte' });
+  const slE = MLX.slider(cE, { label: { en: 'Move along the spectrum', af: 'Beweeg langs die spektrum' }, min: 0, max: 160, step: 1, value: Math.round((LGMAX - S.lg) * 10), fmt: (v) => fmtLen(LGMAX - v / 10), minLabel: { en: 'long λ', af: 'lang λ' }, maxLabel: { en: 'short λ', af: 'kort λ' }, onInput: (v) => { S.lg = LGMAX - v / 10; update(); } });
+  const bE = MLX.h('div', { class: 'mlx-btns', style: 'flex-wrap:wrap' }); cE.appendChild(bE);
+  BANDS.forEach((b, i) => MLX.button(bE, b[1], () => { const hi = i ? BANDS[i - 1][2] : LGMAX, lo = Math.max(LGMIN, b[2]); S.lg = (hi + lo) / 2; slE.set(Math.round((LGMAX - S.lg) * 10)); update(); }));
+  let specHits = [];
+  ui.cv.el.addEventListener('click', (e) => {
+    if (S.mode !== 'spec') return; const r = ui.cv.el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const h = specHits.find(h => x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1); if (!h) return;
+    S.lg = h.lg(x); slE.set(Math.round((LGMAX - S.lg) * 10)); update();
+  });
+  function visCol(nm) { const h = nm < 450 ? 270 : nm < 490 ? 240 - (nm - 450) * 1.5 : nm < 560 ? 180 - (nm - 490) * 1.6 : nm < 590 ? 68 - (nm - 560) * 1.1 : nm < 630 ? 35 - (nm - 590) * 0.6 : 8; return 'hsl(' + h + ',90%,55%)'; }
+  function drawSpec(W, H) {
+    const x0 = 16, x1 = W - 16, X = (lg) => x0 + (LGMAX - lg) / (LGMAX - LGMIN) * (x1 - x0), yb = H * 0.56, bh = 38;
+    specHits = [{ x0, x1, y0: yb - 6, y1: yb + bh + 6, lg: (x) => Math.max(LGMIN, Math.min(LGMAX, LGMAX - (x - x0) / (x1 - x0) * (LGMAX - LGMIN))) }];
+    BANDS.forEach((b, i) => {
+      const hi = i ? BANDS[i - 1][2] : LGMAX, lo = Math.max(LGMIN, b[2]), xa = X(hi), xb = X(lo), on = band(S.lg) === b;
+      if (b[0] === 'vis') { const g = ctx.createLinearGradient(xa, 0, xb, 0); [700, 650, 600, 570, 530, 480, 430, 400].forEach((nm, k) => g.addColorStop(k / 7, visCol(nm))); ctx.fillStyle = g; }
+      else { ctx.globalAlpha = on ? 0.55 : 0.28; ctx.fillStyle = b[5]; }
+      ctx.fillRect(xa, yb, xb - xa, bh); ctx.globalAlpha = 1;
+      if (on) { ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.strokeRect(xa + 1, yb + 1, xb - xa - 2, bh - 2); }
+      const nm = L(b[1]).split(' ')[0];
+      if (b[0] !== 'vis' && (W >= 640 || on)) text(ctx, nm, (xa + xb) / 2, yb + bh + 16, { size: W < 640 ? 10 : 12, weight: on ? 700 : 500, align: 'center', color: on ? c.ink : c.text2 });
+    });
+    if (W >= 640 || band(S.lg)[0] === 'vis') text(ctx, L(BANDS[3][1]), X(-6.27), yb - 8, { size: 11, align: 'center', color: c.text2 });
+    // ends of the scale
+    text(ctx, { en: '← longer wavelength, lower frequency, less energy', af: '← langer golflengte, laer frekwensie, minder energie' }, x0, yb + bh + 38, { size: 11, color: c.text3 });
+    text(ctx, { en: 'more energy →', af: 'meer energie →' }, x1, yb + bh + 54, { size: 11, align: 'right', color: c.text3 });
+    // marker
+    const xm = X(S.lg); ctx.fillStyle = c.ink; ctx.beginPath(); ctx.moveTo(xm, yb - 2); ctx.lineTo(xm - 6, yb - 12); ctx.lineTo(xm + 6, yb - 12); ctx.closePath(); ctx.fill();
+    // a wave whose drawn wavelength shrinks as you move right (shown, not to scale)
+    const t = (LGMAX - S.lg) / (LGMAX - LGMIN), lamPx = 160 * Math.pow(0.07, t) + 6, yw = H * 0.24, amp = Math.min(30, H * 0.09);
+    const b = band(S.lg), col = b[0] === 'vis' ? visCol(Math.pow(10, S.lg) * 1e9) : b[5];
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
+    for (let x = x0; x <= x1; x += 1) { const y = yw + Math.sin(2 * Math.PI * ((x - x0) / lamPx - S.t * 0.6)) * amp; x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.stroke();
+    text(ctx, { en: 'the wave (not to scale)', af: 'die golf (nie volgens skaal nie)' }, x1, W < 640 ? 34 : 18, { size: 11, align: 'right', color: c.text3 });
+    text(ctx, { en: 'all travel at 3 × 10⁸ m/s in a vacuum', af: 'almal beweeg teen 3 × 10⁸ m/s in ’n vakuum' }, x0, 18, { size: 11, color: c.text3 });
+  }
   MLX.loop(ui.cv.el, (dt) => {
     if (MLX.reducedMotion || S.mode === 'refr') return;
     S.t += dt * (S.mode === 'trans' && S.slow ? 0.25 : 1); ui.cv.draw();
@@ -86,7 +146,7 @@ MLX.ready(function () {
   let c, ctx;
   function draw(cx, W, H) {
     ctx = cx; c = MLX.colors(); ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
-    if (S.mode === 'trans') drawTrans(W, H); else if (S.mode === 'sound') drawSound(W, H); else drawRefr(W, H);
+    if (S.mode === 'trans') drawTrans(W, H); else if (S.mode === 'sound') drawSound(W, H); else if (S.mode === 'spec') drawSpec(W, H); else drawRefr(W, H);
   }
   function arrowHead(x, y, ang, s, col) {
     ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y);
@@ -268,6 +328,12 @@ MLX.ready(function () {
       sNote.textContent = L({ en: 'Sound travels at about 340 m·s⁻¹ in air at 20 °C, whatever the frequency. Pitch depends on the frequency; loudness depends on the amplitude.', af: 'Klank beweeg teen ongeveer 340 m·s⁻¹ in lug by 20 °C, ongeag die frekwensie. Toonhoogte hang af van die frekwensie; hardheid hang af van die amplitude.' });
       ui.setCaption({ en: `The air particles vibrate back and forth along the direction the sound travels, forming compressions and rarefactions. In air v = 340 m·s⁻¹, so ${S.sf} Hz gives λ = 340/${S.sf} = ${num(lam, 2)} m.`, af: `Die lugdeeltjies vibreer heen en weer in die rigting waarin die klank beweeg, en vorm verdigtings en verdunnings. In lug is v = 340 m·s⁻¹, dus gee ${S.sf} Hz λ = 340/${S.sf} = ${num(lam, 2)} m.` });
       ui.cv.el.setAttribute('aria-label', L(T.aria) + '. ' + L(T.mSo) + ': f = ' + S.sf + ' Hz, λ = ' + num(lam, 2) + ' m.');
+    } else if (S.mode === 'spec') {
+      const b = band(S.lg), lam = Math.pow(10, S.lg);
+      pE.set(L(b[1]));
+      rE.set('l', fmtLen(S.lg)); rE.set('f', sci(3e8 / lam, 'Hz')); rE.set('u', L(b[3])); rE.set('d', L(b[4]));
+      ui.setCaption({ en: 'All electromagnetic waves are transverse and travel at the speed of light. Moving from radio waves to gamma rays the wavelength gets shorter, the frequency higher and the energy greater, so the waves become more dangerous.', af: 'Alle elektromagnetiese golwe is dwarsgolwe en beweeg teen die spoed van lig. Van radiogolwe na gammastrale word die golflengte korter, die frekwensie hoër en die energie groter, dus word die golwe gevaarliker.' });
+      ui.cv.el.setAttribute('aria-label', L(T.aria) + '. ' + L(b[1]) + ': λ = ' + fmtLen(S.lg) + '.');
     } else {
       const r = solve();
       pR.set(r.tir ? '—' : num(r.th2, 1));

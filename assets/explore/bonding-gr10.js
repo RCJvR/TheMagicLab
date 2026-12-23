@@ -7,6 +7,8 @@
  * workbook memo says, and metal atoms bonded to each other form a metallic bond (sea of delocalised electrons).
  * In the Lewis diagrams the electrons of one atom are dots and those of the other atom crosses, so learners see
  * where each electron came from: shared pairs (covalent) or transferred electrons (ionic, then [ions] with charges).
+  * data-bond="gr9" on #mlx-root (Gr 9): no electronegativity. The panel names the bond (ionic, covalent, metallic),
+ * what the electrons do and what the atoms are; the ΔEN scale is left out and the captions use no ΔEN.
  */
 MLX.ready(function () {
   const root = document.getElementById('mlx-root');
@@ -77,7 +79,27 @@ MLX.ready(function () {
     Na: { f: 'Na', n: { en: 'Sodium metal', af: 'Natriummetaal' }, k: 'met', pair: ['Na', 'Na'],
       cap: { en: 'Metal atoms release their valence electrons into a sea of delocalised electrons; the attraction between the Na⁺ cations and this sea is the metallic bond.', af: 'Metaalatome stel hul valenselektrone vry in \'n see van gedelokaliseerde elektrone; die aantrekking tussen die Na⁺-katione en hierdie see is die metaalbinding.' } },
   };
-  const ORDER = ['H2', 'Cl2', 'N2', 'CH4', 'NH3', 'H2O', 'HCl', 'HF', 'CO2', 'NaCl', 'MgO', 'CaCl2', 'Na'];
+  const g9 = root.getAttribute('data-bond') === 'gr9';
+  const ORDER = g9 ? ['H2', 'Cl2', 'H2O', 'CH4', 'CO2', 'NaCl', 'MgO', 'CaCl2', 'Na'] : ['H2', 'Cl2', 'N2', 'CH4', 'NH3', 'H2O', 'HCl', 'HF', 'CO2', 'NaCl', 'MgO', 'CaCl2', 'Na'];
+  const CAP9 = {
+    H2: { en: 'Each H atom has one electron. They share them as one pair, so both atoms have a full first shell (2 electrons): a single covalent bond.', af: 'Elke H-atoom het een elektron. Hulle deel dit as een paar, dus het albei atome ’n vol eerste dop (2 elektrone): ’n enkel kovalente binding.' },
+    Cl2: { en: 'Each Cl atom has 7 outer electrons and needs one more. By sharing one pair both get 8: a covalent bond between two non-metal atoms.', af: 'Elke Cl-atoom het 7 buitenste elektrone en kort nog een. Deur een paar te deel kry albei 8: ’n kovalente binding tussen twee niemetaalatome.' },
+    H2O: { en: 'O has 6 outer electrons and needs 2 more; each H needs 1. O shares one pair with each H: two covalent bonds, plus two lone pairs on O.', af: 'O het 6 buitenste elektrone en kort nog 2; elke H kort 1. O deel een paar met elke H: twee kovalente bindings, plus twee alleenpare op O.' },
+    CH4: { en: 'C has 4 outer electrons and needs 4 more. It shares one pair with each of four H atoms: four covalent bonds in a methane molecule.', af: 'C het 4 buitenste elektrone en kort nog 4. Dit deel een paar met elk van vier H-atome: vier kovalente bindings in ’n metaanmolekule.' },
+    CO2: { en: 'C shares two pairs with each O atom. Two shared pairs make a double bond, so CO₂ has two double covalent bonds.', af: 'C deel twee pare met elke O-atoom. Twee gedeelde pare vorm ’n dubbelbinding, dus het CO₂ twee kovalente dubbelbindings.' },
+    NaCl: { en: 'Sodium (a metal) gives its one outer electron to chlorine (a non-metal). Na becomes Na⁺ and Cl becomes Cl⁻, and the opposite charges attract: an ionic bond.', af: 'Natrium (’n metaal) gee sy een buitenste elektron aan chloor (’n niemetaal). Na word Na⁺ en Cl word Cl⁻, en die teenoorgestelde ladings trek mekaar aan: ’n ioniese binding.' },
+    MgO: { en: 'Magnesium gives its two outer electrons to oxygen, forming Mg²⁺ and O²⁻ ions that attract each other strongly.', af: 'Magnesium gee sy twee buitenste elektrone aan suurstof, en Mg²⁺- en O²⁻-ione vorm wat mekaar sterk aantrek.' },
+    CaCl2: { en: 'Calcium has two outer electrons to give away but each Cl takes only one, so one Ca needs two Cl atoms: CaCl₂.', af: 'Kalsium het twee buitenste elektrone om weg te gee, maar elke Cl neem net een, dus het een Ca twee Cl-atome nodig: CaCl₂.' },
+    Na: { en: 'Metal atoms give up their outer electrons into a "sea" of electrons that moves freely between positive metal ions. This metallic bond is why metals conduct electricity.', af: 'Metaalatome gee hul buitenste elektrone af in ’n “see” van elektrone wat vrylik tussen positiewe metaalione beweeg. Hierdie metaalbinding is waarom metale elektrisiteit gelei.' },
+  };
+  if (g9) Object.keys(CAP9).forEach(k => { SUBS[k].cap = CAP9[k]; });
+  const T9 = {
+    prim: { en: 'Type of bond', af: 'Soort binding' }, e: { en: 'Electrons are', af: 'Elektrone word' }, made: { en: 'Between', af: 'Tussen' },
+    cov: { en: 'Covalent', af: 'Kovalent' }, ion: { en: 'Ionic', af: 'Ionies' }, met: { en: 'Metallic', af: 'Metaalbinding' },
+    eCov: { en: 'shared in pairs', af: 'in pare gedeel' }, eIon: { en: 'transferred', af: 'oorgedra' }, eMet: { en: 'free to move (a sea of electrons)', af: 'vry om te beweeg (’n see van elektrone)' },
+    mCov: { en: 'non-metal atoms', af: 'niemetaalatome' }, mIon: { en: 'a metal and a non-metal', af: '’n metaal en ’n niemetaal' }, mMet: { en: 'metal atoms', af: 'metaalatome' },
+    pMol: { en: 'molecules', af: 'molekules' },
+  };
   const DIR = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] };
   const S = { k: 'H2', p: 1, t: 0, el: [] };
   const sub = () => SUBS[S.k];
@@ -92,10 +114,10 @@ MLX.ready(function () {
     return d === 0.4 ? 'wpc' : 'pc';
   }
 
-  const ui = MLX.layout(root, { height: (w) => w < 640 ? 480 : Math.max(420, Math.min(460, Math.round(w * 0.6))), ariaLabel: T.aria, draw });
+  const ui = MLX.layout(root, { height: (w) => g9 ? (w < 640 ? 320 : Math.max(300, Math.min(360, Math.round(w * 0.42)))) : w < 640 ? 480 : Math.max(420, Math.min(460, Math.round(w * 0.6))), ariaLabel: T.aria, draw });
   ui.wrap.classList.add('mlx-sticky'); ui.cv.el.classList.add('mlx-themed');
-  const prim = MLX.primary(ui.side, { label: T.prim, unit: '' });
-  const ro = MLX.readout(prim.el, [['t', T.type], ['e', T.ens], ['m', T.mol]]);
+  const prim = MLX.primary(ui.side, { label: g9 ? T9.prim : T.prim, unit: '' });
+  const ro = MLX.readout(prim.el, g9 ? [['t', T9.e], ['e', T9.made], ['m', T.mol]] : [['t', T.type], ['e', T.ens], ['m', T.mol]]);
   const c1 = MLX.card(ui.side, T.pick);
   MLX.seg(c1, { label: T.sub, options: ORDER.map(k => [k, SUBS[k].f]), value: S.k, onChange: (v) => { S.k = v; S.p = MLX.reducedMotion ? 1 : 0; seedEl(); update(); } });
   const bt = MLX.h('div', { class: 'mlx-btns' }); c1.appendChild(bt);
@@ -121,9 +143,10 @@ MLX.ready(function () {
   const elCol = () => c.light ? '#b45309' : '#f5b23d'; // crosses (second atom's electrons)
   function draw(cx, W, H) {
     ctx = cx; c = MLX.colors(); ctx.fillStyle = c.stage; ctx.fillRect(0, 0, W, H);
-    const top = Math.round(H * (W < 640 ? 0.54 : 0.53));
+    const top = g9 ? H : Math.round(H * (W < 640 ? 0.54 : 0.53));
     const s = sub();
     if (s.k === 'met') metal(0, 0, W, top); else lewis(0, 0, W, top, s);
+    if (g9) return;
     ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(14, top + 0.5); ctx.lineTo(W - 14, top + 0.5); ctx.stroke();
     scale(0, top, W, H - top, s);
   }
@@ -291,6 +314,17 @@ MLX.ready(function () {
   }
   function update() {
     const s = sub(), t = btype(s), d = dEN(s);
+    if (g9) {
+      prim.set(L(T9[s.k]));
+      ro.set('t', L(s.k === 'met' ? T9.eMet : s.k === 'ion' ? T9.eIon : T9.eCov));
+      ro.set('e', L(s.k === 'met' ? T9.mMet : s.k === 'ion' ? T9.mIon : T9.mCov));
+      ro.set('m', L(s.k === 'met' ? T.mMet : s.k === 'ion' ? T.mIon : T9.pMol));
+      bAgain.hidden = s.k !== 'ion';
+      ui.setCaption(s.cap);
+      ui.cv.el.setAttribute('aria-label', L({ en: 'Dot-and-cross diagram of ', af: 'Kol-en-kruis-diagram van ' }) + s.f + ': ' + L(T9[s.k]) + '.');
+      ui.cv.draw();
+      return;
+    }
     prim.set(s.k === 'met' ? '—' : num(d, 1));
     ro.set('t', L(T[t]));
     ro.set('e', s.k === 'met' ? 'Na ' + num(EN.Na, 1) : s.pair[0] === s.pair[1] ? s.pair[0] + ' ' + num(EN[s.pair[0]], 1) : s.pair.map(e => e + ' ' + num(EN[e], 1)).join(', '));

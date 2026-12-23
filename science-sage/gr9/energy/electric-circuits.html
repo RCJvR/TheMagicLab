@@ -178,6 +178,7 @@
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
+<link rel="stylesheet" href="/assets/explore-kit.css">
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -273,35 +274,11 @@
 <!-- EXPLORE -->
 <div class="tab-panel" id="tab-explore">
   <h2 style="font-size:20px;font-weight:800;color:#f2f5f9;margin-bottom:6px">Series vs Parallel Circuit Simulator</h2>
-  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Switch between a series and parallel circuit of three bulbs. Remove a bulb to see the effect — in series, removing one bulb breaks the circuit and all bulbs go dark; in parallel, the other bulbs stay lit.</p>
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> If you remove one bulb, will the others stay lit in a series circuit? In a parallel circuit? <strong style="color:#f2f5f9">Then test it:</strong> Remove a bulb in each circuit type and compare.</div>
-  <div class="explore-top">
-    <div class="sim-canvas-wrap">
-      <h3>Circuit Diagram</h3>
-      <canvas id="circCanvas" height="340" role="img" aria-label="Series vs Parallel Circuit Simulator. Switch between a series and parallel circuit of three bulbs. Remove a bulb to see the effect — in series, removing one bulb breaks the circuit and all bulbs go dark; in parallel, the other bulbs stay lit."></canvas>
-    </div>
-    <div class="controls">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Circuit Type</div>
-        <div class="circuit-type-row">
-          <button class="ctype-btn active" id="btnSeries" onclick="setCType('series')">Series</button>
-          <button class="ctype-btn" id="btnParallel" onclick="setCType('parallel')">Parallel</button>
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Bulbs (click to remove/replace)</div>
-        <div class="bulb-toggle-row">
-          <button class="bulb-toggle active" id="bulbBtn0" onclick="toggleBulb(0)">Bulb 1</button>
-          <button class="bulb-toggle active" id="bulbBtn1" onclick="toggleBulb(1)">Bulb 2</button>
-          <button class="bulb-toggle active" id="bulbBtn2" onclick="toggleBulb(2)">Bulb 3</button>
-        </div>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">Circuit Status</div>
-        <div class="status-box lit" id="statusBox">All bulbs lit — circuit complete</div>
-      </div>
-    </div>
-  </div>
+  <p style="font-size:15px;line-height:1.6;color:rgba(226,232,240,.72);margin-bottom:16px;max-width:68ch">Build a circuit of cells and bulbs in series or in parallel. Unscrew a bulb to see what happens to the others, and add resistance to see how the current changes.</p>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> If you remove one bulb, will the others stay lit in a series circuit? In a parallel circuit? <strong style="color:#f2f5f9">Then test it:</strong> Unscrew bulb 1 in series, then in parallel. Then add resistance and watch the ammeter.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/bulb-circuit.js"></script>
 </div>
 
 <!-- PRACTICE -->
@@ -351,226 +328,7 @@ function switchTab(id, btn) {
   if (id === 'explore') { resizeCirc(); }
 }
 
-/* ---- Circuit simulator ---- */
-const circCanvas = document.getElementById('circCanvas');
-const circCtx = circCanvas.getContext('2d');
-const CH2 = 340;
-let cType = 'series';
-let bulbsOn = [true, true, true]; // whether each bulb is present (not removed)
-let flowOffset2 = 0;
-
-function resizeCirc() {
-  const dpr = window.devicePixelRatio || 1;
-  const W = circCanvas.offsetWidth || 480;
-  circCanvas.width = W * dpr;
-  circCanvas.height = CH2 * dpr;
-  circCtx.setTransform(1, 0, 0, 1, 0, 0);
-  circCtx.scale(dpr, dpr);
-}
-
-function setCType(t) {
-  cType = t;
-  document.getElementById('btnSeries').classList.toggle('active', t === 'series');
-  document.getElementById('btnParallel').classList.toggle('active', t === 'parallel');
-  updateStatus();
-}
-
-function toggleBulb(i) {
-  bulbsOn[i] = !bulbsOn[i];
-  document.getElementById('bulbBtn' + i).classList.toggle('active', bulbsOn[i]);
-  updateStatus();
-}
-
-function circuitComplete() {
-  if (cType === 'series') {
-    // all bulbs must be present for current to flow at all
-    return bulbsOn.every(Boolean);
-  } else {
-    // parallel: any branch present keeps current flowing in that branch
-    return bulbsOn.some(Boolean);
-  }
-}
-
-function bulbLit(i) {
-  if (cType === 'series') {
-    return bulbsOn[i] && bulbsOn.every(Boolean);
-  } else {
-    return bulbsOn[i];
-  }
-}
-
-function updateStatus() {
-  const box = document.getElementById('statusBox');
-  if (cType === 'series') {
-    if (bulbsOn.every(Boolean)) {
-      box.className = 'status-box lit';
-      box.textContent = 'All bulbs lit — circuit complete';
-    } else {
-      box.className = 'status-box dark';
-      box.textContent = 'Circuit broken! One path only — removing a bulb turns OFF all bulbs.';
-    }
-  } else {
-    const litCount = bulbsOn.filter(Boolean).length;
-    if (litCount === 3) {
-      box.className = 'status-box lit';
-      box.textContent = 'All bulbs lit — circuit complete';
-    } else if (litCount > 0) {
-      box.className = 'status-box lit';
-      box.textContent = `${litCount} of 3 bulbs still lit — other branches keep working!`;
-    } else {
-      box.className = 'status-box dark';
-      box.textContent = 'All bulbs removed — no current can flow.';
-    }
-  }
-}
-
-function drawBulbShape(ctx, x, y, lit) {
-  const r = 16;
-  if (lit) {
-    const grd = ctx.createRadialGradient(x, y, 0, x, y, 30);
-    grd.addColorStop(0, 'rgba(251,191,36,0.55)');
-    grd.addColorStop(1, 'rgba(251,191,36,0)');
-    ctx.beginPath(); ctx.arc(x, y, 30, 0, Math.PI * 2); ctx.fillStyle = grd; ctx.fill();
-  }
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = lit ? 'rgba(251,191,36,0.20)' : 'rgba(255,255,255,0.04)';
-  ctx.fill();
-  ctx.strokeStyle = lit ? 'rgba(251,191,36,0.85)' : 'rgba(255,255,255,0.25)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x - 8, y - 8); ctx.lineTo(x + 8, y + 8);
-  ctx.moveTo(x + 8, y - 8); ctx.lineTo(x - 8, y + 8);
-  ctx.strokeStyle = lit ? 'rgba(255,220,100,0.9)' : 'rgba(255,255,255,0.15)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-}
-
-function drawBatterySym(ctx, x, y) {
-  ctx.strokeStyle = 'rgba(255,255,255,0.60)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.stroke();
-  ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(x - 6, y + 12); ctx.lineTo(x + 6, y + 12); ctx.stroke();
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(x - 10, y + 24); ctx.lineTo(x + 10, y + 24); ctx.stroke();
-  ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(x - 6, y + 36); ctx.lineTo(x + 6, y + 36); ctx.stroke();
-  ctx.fillStyle = 'rgba(251,191,36,0.70)'; ctx.font = '10px "JetBrains Mono"'; ctx.textAlign = 'center';
-  ctx.fillText('+', x + 16, y + 4); ctx.fillText('−', x + 16, y + 40);
-}
-
-function drawGap(ctx, x, y, removed) {
-  // draws a small break marker where a bulb is removed, to visualise open circuit
-  if (removed) {
-    ctx.strokeStyle = 'rgba(239,68,68,0.6)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x - 5, y - 5); ctx.lineTo(x + 5, y + 5);
-    ctx.moveTo(x + 5, y - 5); ctx.lineTo(x - 5, y + 5);
-    ctx.stroke();
-  }
-}
-
-function drawCirc() {
-  const W = circCanvas.offsetWidth || 480;
-  circCtx.clearRect(0, 0, W, CH2);
-  const complete = circuitComplete();
-  const wireColOn = 'rgba(251,191,36,0.55)';
-  const wireColOff = 'rgba(255,255,255,0.15)';
-
-  if (cType === 'series') {
-    const L = 80, Rr = W - 60, T = 60, B = CH2 - 60;
-    const spacing = (Rr - L) / 4;
-    const bx = [L + spacing, L + spacing * 2, L + spacing * 3];
-
-    // wires top
-    for (let seg = 0; seg < 4; seg++) {
-      const x1 = L + spacing * seg, x2 = L + spacing * (seg + 1);
-      const isBulbSeg = seg < 3;
-      const segLive = isBulbSeg ? (bulbsOn[seg] && complete) : complete;
-      circCtx.strokeStyle = segLive ? wireColOn : wireColOff;
-      circCtx.lineWidth = 2.5;
-      circCtx.beginPath();
-      if (isBulbSeg) {
-        circCtx.moveTo(x1 + 18, T); circCtx.lineTo(x2 - 18, T);
-      } else {
-        circCtx.moveTo(x1, T); circCtx.lineTo(x2, T);
-      }
-      circCtx.stroke();
-    }
-    // right + bottom + left wires
-    circCtx.strokeStyle = complete ? wireColOn : wireColOff;
-    circCtx.lineWidth = 2.5;
-    circCtx.beginPath(); circCtx.moveTo(Rr, T); circCtx.lineTo(Rr, B); circCtx.stroke();
-    circCtx.beginPath(); circCtx.moveTo(Rr, B); circCtx.lineTo(L, B); circCtx.stroke();
-    circCtx.beginPath(); circCtx.moveTo(L, T); circCtx.lineTo(L, B); circCtx.stroke();
-
-    drawBatterySym(circCtx, L, T + (B - T) / 2 - 20);
-    bx.forEach((x, i) => {
-      drawBulbShape(circCtx, x, T, bulbLit(i));
-      drawGap(circCtx, x, T, !bulbsOn[i]);
-    });
-
-    circCtx.fillStyle = 'rgba(210,218,245,0.45)'; circCtx.font = '11px "JetBrains Mono"';
-    circCtx.textAlign = 'center';
-    bx.forEach((x, i) => circCtx.fillText('Bulb ' + (i + 1), x, T - 24));
-    circCtx.textAlign = 'right';
-    circCtx.fillText('Battery', L - 14, T + (B - T) / 2 + 2);
-  } else {
-    const L = 70, Rr = W - 50, T = 55, B = CH2 - 45;
-    const spacing = (Rr - L - 40) / 3;
-    const bx = [L + 40 + spacing * 0.5, L + 40 + spacing * 1.5, L + 40 + spacing * 2.5];
-
-    // main rails
-    circCtx.strokeStyle = complete ? wireColOn : wireColOff;
-    circCtx.lineWidth = 2.5;
-    circCtx.beginPath(); circCtx.moveTo(L, T); circCtx.lineTo(Rr, T); circCtx.stroke();
-    circCtx.beginPath(); circCtx.moveTo(L, B); circCtx.lineTo(Rr, B); circCtx.stroke();
-    circCtx.beginPath(); circCtx.moveTo(L, T); circCtx.lineTo(L, B); circCtx.stroke();
-
-    bx.forEach((x, i) => {
-      const live = bulbsOn[i] && complete;
-      circCtx.strokeStyle = live ? wireColOn : wireColOff;
-      circCtx.lineWidth = 2.5;
-      circCtx.beginPath(); circCtx.moveTo(x, T); circCtx.lineTo(x, T + (B - T) / 2 - 18); circCtx.stroke();
-      circCtx.beginPath(); circCtx.moveTo(x, T + (B - T) / 2 + 18); circCtx.lineTo(x, B); circCtx.stroke();
-      drawBulbShape(circCtx, x, T + (B - T) / 2, bulbLit(i));
-      drawGap(circCtx, x, T + (B - T) / 2, !bulbsOn[i]);
-    });
-
-    drawBatterySym(circCtx, L, T + (B - T) / 2 - 20);
-
-    circCtx.fillStyle = 'rgba(210,218,245,0.45)'; circCtx.font = '11px "JetBrains Mono"';
-    circCtx.textAlign = 'center';
-    bx.forEach((x, i) => circCtx.fillText('Bulb ' + (i + 1), x, T - 12));
-    circCtx.textAlign = 'right';
-    circCtx.fillText('Battery', L - 14, T + (B - T) / 2 + 2);
-  }
-
-  // flowing current dots
-  if (complete) {
-    flowOffset2 = (flowOffset2 + 0.01) % 1;
-  }
-}
-
-function animateCirc() {
-  if (document.getElementById('tab-explore').classList.contains('active')) {
-    drawCirc();
-  }
-  requestAnimationFrame(animateCirc);
-}
-
-window.addEventListener('resize', () => {
-  if (document.getElementById('tab-explore').classList.contains('active')) {
-    resizeCirc();
-  }
-});
-
-resizeCirc();
-updateStatus();
-animateCirc();
-
+function resizeCirc(){} // the simulation is assets/explore/bulb-circuit.js
 /* ---- Practice ---- */
 const QUESTIONS = [
   {

@@ -1,5 +1,6 @@
 /* Electromagnetic induction, generators and transformers (Gr 11, Gr 12) — one shared simulation.
- * Configure with data-gen on #mlx-root:  gr11 → induction, AC generator, transformer;  gr12 → AC and DC generator.
+ * Configure with data-gen on #mlx-root:  gr11 → induction, AC generator, transformer;  gr12 → AC and DC generator;
+ *   gr9 → all four, with "induced voltage" in place of emf and plain-language captions (no formula for the generator).
  *
  * Induction: a bar magnet passes through a coil at constant speed. Flux Φ(x) = B·A·e^(−x²/2σ²) (A = 0.01 m², σ = 5 cm),
  *   emf = −N·dΦ/dt = −N·(dΦ/dx)·v: zero when the magnet is centred, opposite signs on approach and exit (Faraday, Lenz).
@@ -31,7 +32,15 @@ MLX.ready(function () {
     capDC: { en: 'The split-ring commutator swaps the connections every half turn, so the output never reverses: it is DC, though it still varies.', af: 'Die splitringkommutator ruil die verbindings elke halwe omwenteling om, dus keer die uitset nooit om nie: dit is GS, al wissel dit steeds.' },
     capTr: { en: 'An ideal transformer: Vs/Vp = Ns/Np. More turns on the secondary steps the voltage up (and the current down).', af: '\'n Ideale transformator: Vs/Vp = Ns/Np. Meer windings op die sekondêre verhoog die spanning (en verlaag die stroom).' },
   };
-  const modes = grade === 'gr12' ? ['ac', 'dc'] : ['induction', 'ac', 'transformer'];
+  if (grade === 'gr9') Object.assign(T, {
+    emf: { en: 'Induced voltage now', af: 'Geïnduseerde spanning nou' }, peak: { en: 'Peak voltage', af: 'Piekspanning' }, rms: { en: 'Average (rms) voltage', af: 'Gemiddelde (wgk) spanning' },
+    yE: { en: 'Voltage (V)', af: 'Spanning (V)' }, angle: { en: 'Angle of the coil', af: 'Hoek van die spoel' },
+    capIn: { en: 'A voltage is induced only while the magnet moves. It is zero when the magnet sits in the middle of the coil and reverses as the magnet leaves. Move it faster, use a stronger magnet or more turns for a bigger voltage.', af: '’n Spanning word net geïnduseer terwyl die magneet beweeg. Dit is nul wanneer die magneet in die middel van die spoel is en keer om wanneer die magneet uitbeweeg. Beweeg dit vinniger, of gebruik ’n sterker magneet of meer windings vir ’n groter spanning.' },
+    capAC: { en: 'As the coil turns, its sides cut the field lines first one way, then the other, so the voltage keeps reversing: alternating current (AC). Turn it faster for a bigger, more frequent voltage.', af: 'Soos die spoel draai, sny sy kante die veldlyne eers een kant toe en dan die ander, dus keer die spanning gedurig om: wisselstroom (WS). Draai dit vinniger vir ’n groter spanning wat meer gereeld omkeer.' },
+    capDC: { en: 'The split-ring commutator swaps the connections every half turn, so the current always flows the same way: direct current (DC), though it still rises and falls.', af: 'Die splitringkommutator ruil die verbindings elke halwe omwenteling om, dus vloei die stroom altyd dieselfde kant toe: gelykstroom (GS), al styg en daal dit steeds.' },
+    capTr: { en: 'A transformer changes the voltage of AC: Vs/Vp = Ns/Np. More turns on the secondary coil steps the voltage up; fewer steps it down.', af: '’n Transformator verander die spanning van WS: Vs/Vp = Ns/Np. Meer windings op die sekondêre spoel verhoog die spanning; minder verlaag dit.' },
+  });
+  const modes = grade === 'gr12' ? ['ac', 'dc'] : grade === 'gr9' ? ['induction', 'ac', 'dc', 'transformer'] : ['induction', 'ac', 'transformer'];
   const S = { mode: modes[0], v: 0.3, Bi: 0.5, Ni: 10, f: 1, Bg: 0.5, Ng: 50, A: 0.05, Np: 100, Ns: 200, Vp: 120, t: 0, x: -0.25, hist: [] };
   const A0 = 0.01, SIG = 0.05;
   function indEmf(x) { const g = Math.exp(-x * x / (2 * SIG * SIG)); return { flux: S.Bi * A0 * g, emf: S.Ni * S.Bi * A0 * (x / (SIG * SIG)) * g * S.v }; }
