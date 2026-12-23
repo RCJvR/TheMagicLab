@@ -130,7 +130,7 @@ MLX.ready(function () {
     ctx.fillStyle = c.lineHard; ctx.fillRect(pad - 4, ty - 16, 4, 24); ctx.fillRect(W - pad, ty - 16, 4, 24);
     for (let m = 0; m <= LEN + 1e-9; m += 0.2) { ctx.beginPath(); ctx.moveTo(X(m), ty + 8); ctx.lineTo(X(m), ty + (Math.abs(m % 1) < 1e-6 || Math.abs(m % 1 - 1) < 1e-6 ? 15 : 12)); ctx.stroke(); }
     text(ctx, L(T.pos) + ' →', pad, y0 + 18, { size: 12, color: c.text2 });
-    text(ctx, T.slow, W - pad, y0 + 18, { size: 12, color: c.text3, align: 'right' });
+    text(ctx, T.slow, W - pad, y0 + (W < 520 ? 33 : 18), { size: 12, color: c.text3, align: 'right' });
     const st = at(S.t), tw = TL * ppm;
     const h1 = 16 + 9 * S.m1, h2 = 16 + 9 * S.m2;
     // keep the bodies from drawing over each other while the bumpers are compressed
