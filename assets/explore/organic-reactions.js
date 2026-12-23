@@ -83,7 +83,8 @@ MLX.ready(function () {
   let geo = null;
   function edges(W, H) {
     const mapH = H - 64, bw = Math.min(150, W * 0.2), bh = W < 640 ? 34 : 38;
-    const P = (id) => ({ x: NODE[id].x * W, y: 14 + NODE[id].y * mapH + bh / 2, w: id === 'acid' && W < 640 ? bw * 1.15 : bw, h: bh });
+    const sx = { ol: 0.62, acid: 0.88, hal: 0.38 };   // phones: spread the bottom row so the boxes do not touch
+    const P = (id) => ({ x: (W < 640 && sx[id] ? sx[id] : NODE[id].x) * W, y: 14 + NODE[id].y * mapH + bh / 2, w: bw, h: W < 640 && id === 'acid' ? bh + 12 : bh });
     const out = {};
     Object.keys(R).forEach(id => {
       const [a, b, off] = R[id].e, A = P(a), B = P(b);
@@ -128,7 +129,10 @@ MLX.ready(function () {
       ctx.fillStyle = on ? (c.light ? 'rgba(53,166,240,0.16)' : 'rgba(53,166,240,0.22)') : c.stage;
       MLX.roundRect(ctx, N.x - N.w / 2, N.y - N.h / 2, N.w, N.h, 9); ctx.fill();
       ctx.strokeStyle = on ? c.accent : c.lineHard; ctx.lineWidth = on ? 2 : 1.2; ctx.stroke();
-      text(ctx, L(NODE[id]), N.x, N.y + 4, { size: small ? 10 : 12, weight: 700, align: 'center', color: c.ink });
+      const nm = L(NODE[id]); let fz = small ? 10 : 12; ctx.font = '700 ' + fz + 'px system-ui, sans-serif';
+      if (!nm.includes(' ')) while (ctx.measureText(nm).width > N.w - 8 && fz > 8) { fz--; ctx.font = '700 ' + fz + 'px system-ui, sans-serif'; }
+      if (ctx.measureText(nm).width > N.w - 8 && nm.includes(' ')) { const k = nm.indexOf(' '); text(ctx, nm.slice(0, k), N.x, N.y - 2, { size: fz, weight: 700, align: 'center', color: c.ink }); text(ctx, nm.slice(k + 1), N.x, N.y + fz + 1, { size: fz, weight: 700, align: 'center', color: c.ink }); }
+      else text(ctx, nm, N.x, N.y + 4, { size: fz, weight: 700, align: 'center', color: c.ink });
     });
     // label on the chosen arrow
     const s = geo.out[S.r], lx = (s.x1 + s.x2) / 2, ly = (s.y1 + s.y2) / 2;

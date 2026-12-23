@@ -132,14 +132,14 @@ MLX.ready(function () {
     ctx.beginPath(); sb.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.lineWidth = 1;
     text(ctx, L(T.bridge), W / 2, by + 12, { size: 11, align: 'center', color: c.text3 });
     // wire and voltmeter
-    const wy = 30, vx = W / 2;
+    const wy = 32, vx = W / 2;
     ctx.strokeStyle = c.lineHard; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lxe, ey); ctx.lineTo(lxe, wy); ctx.lineTo(rxe, wy); ctx.lineTo(rxe, ey); ctx.stroke();
-    const meter = () => { ctx.fillStyle = c.stage; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(vx, wy, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); text(ctx, g ? num(g.E, 2) + ' V' : 'V', vx, wy + 4, { size: 11, weight: 800, mono: true, align: 'center', color: c.ink }); };
+    const meter = () => { ctx.fillStyle = c.stage; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(vx, wy, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); text(ctx, g ? num(g.E, 2) + ' V' : 'V', vx, wy + 4, { size: 10, weight: 800, mono: true, align: 'center', color: c.ink }); };
     if (!g) { meter(); return; }
     const anX = g.an === S.a ? lxe : rxe, caX = g.an === S.a ? rxe : lxe, dir = Math.sign(caX - anX);
     // electrons anode → cathode through the wire
-    flow([[anX, ey], [anX, wy], [vx - dir * 18, wy]], 4, 40, '#f5b23d', 4.5, 'e');
-    flow([[vx + dir * 18, wy], [caX, wy], [caX, ey]], 4, 40, '#f5b23d', 4.5, 'e');
+    flow([[anX, ey], [anX, wy], [vx - dir * 24, wy]], 4, 40, '#f5b23d', 4.5, 'e');
+    flow([[vx + dir * 24, wy], [caX, wy], [caX, ey]], 4, 40, '#f5b23d', 4.5, 'e');
     // salt bridge: anions to the anode, cations to the cathode
     const bl = sb, bridgeAn = g.an === S.a ? bl : bl.slice().reverse();
     flow(bridgeAn.slice().reverse(), 3, 18, '#3b82f6', 5, '−');
