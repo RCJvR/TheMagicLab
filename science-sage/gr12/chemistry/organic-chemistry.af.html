@@ -131,7 +131,8 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
-<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style></head>
+<style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+</head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 <nav data-ml-bar="science-sage" data-ml-home="/science-sage/index.html">
@@ -274,45 +275,10 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 
 <!-- VERKEN-OORTJIE -->
 <div id="tab-explore" class="tab-panel">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Wat is die naam van 'n ketting van drie koolstowwe met 'n –OH-groep op die eindkoolstof? <strong style="color:#f2f5f9">Toets dit dan:</strong> Bou dit en kontroleer die IUPAC-naam.</div>
-  <div class="sim-outer">
-    <div class="sim-canvas-wrap">
-      <h3>Molekuulbouer &mdash; Teken Struktuurformules</h3>
-      <canvas id="molCanvas" height="360" role="img" aria-label="Molekuulbouer — Teken Struktuurformules"></canvas>
-    </div>
-    <div class="sim-controls-row">
-      <div class="ctrl-card">
-        <div class="ctrl-label">Bou Jou Molekule</div>
-        <label for="chainLen" style="font-size:12px;color:var(--text);display:block;margin-bottom:4px">Kettinglengte (koolstowwe)</label>
-        <select class="sim-select" id="chainLen" onchange="drawMolecule()">
-          <option value="1">1 &mdash; Met-</option>
-          <option value="2" selected>2 &mdash; Et-</option>
-          <option value="3">3 &mdash; Prop-</option>
-          <option value="4">4 &mdash; But-</option>
-          <option value="5">5 &mdash; Pent-</option>
-          <option value="6">6 &mdash; Heks-</option>
-        </select>
-        <label for="funcGroup" style="font-size:12px;color:var(--text);display:block;margin-bottom:4px;margin-top:8px">Funksionele groep</label>
-        <select class="sim-select" id="funcGroup" onchange="drawMolecule()">
-          <option value="alkane">Geen (Alkaan)</option>
-          <option value="alkene">C=C dubbelbinding (Alkeen)</option>
-          <option value="alcohol">-OH (Alkohol)</option>
-          <option value="carboxylic">-COOH (Karboksielsuur)</option>
-          <option value="halo">-Cl (Chlooralkaan)</option>
-          <option value="aldehyde">-CHO (Aldehied)</option>
-          <option value="ketone">C=O (Ketoon)</option>
-        </select>
-      </div>
-      <div class="ctrl-card">
-        <div class="ctrl-label">IUPAC-naam &amp; Formule</div>
-        <div class="readout-grid">
-          <div class="readout" style="grid-column:1/-1"><div class="readout-label">IUPAC-naam</div><div class="readout-val" id="iupacName" style="font-size:13px;letter-spacing:0">--</div></div>
-          <div class="readout"><div class="readout-label">Molekulêre Formule</div><div class="readout-val" id="molFormula" style="font-size:13px">--</div></div>
-          <div class="readout"><div class="readout-label">Reeks</div><div class="readout-val" id="seriesName" style="font-size:13px">--</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Voorspel eers:</strong> Wat is die naam van 'n ketting van drie koolstowwe met 'n –OH-groep op die eindkoolstof? <strong style="color:#f2f5f9">Toets dit dan:</strong> Bou ’n ketting van drie koolstofatome met ’n –OH op die endkoolstof en kyk na sy IUPAC-naam; skuif dan die –OH en voeg ’n metieltak by.</div>
+  <div id="mlx-root"></div>
+  <script src="/assets/explore-kit.js"></script>
+  <script src="/assets/explore/organic-name.js"></script>
 </div>
 
 <!-- OEFENING-OORTJIE -->
@@ -410,172 +376,7 @@ function switchTab(id, btn) {
   if (id === 'explore') setTimeout(drawMolecule, 50);
 }
 
-// ─── Molekuulbouer ─────────────────────────────────────────────────────────
-const stemNames = ['','met','et','prop','but','pent','heks'];
-
-function drawMolecule() {
-  const n = parseInt(document.getElementById('chainLen').value);
-  const fg = document.getElementById('funcGroup').value;
-  const canvas = document.getElementById('molCanvas');
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const cssW = canvas.offsetWidth || 700;
-  const cssH = 360;
-  canvas.width = cssW * dpr;
-  canvas.height = cssH * dpr;
-  canvas.style.height = cssH + 'px';
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(dpr, dpr);
-  const W = cssW, H = cssH;
-  ctx.clearRect(0,0,W,H);
-
-  // Bereken naam & formule
-  let name = '', formula = '', series = '';
-  const carbons = fg === 'carboxylic' ? n : n;
-  // Formula with proper subscripts; a count of 1 is not written (CH₄, HCOOH)
-  const SUB = '₀₁₂₃₄₅₆₇₈₉';
-  const el = (sym, k) => k <= 0 ? '' : sym + (k === 1 ? '' : String(k).replace(/\d/g, d => SUB[d]));
-  if (fg === 'alkane') {
-    name = stemNames[n] + 'aan';
-    formula = el('C', n) + el('H', 2*n+2);
-    series = 'Alkaan';
-  } else if (fg === 'alkene') {
-    name = n < 2 ? 'Geen alkeen het 1 koolstofatoom nie (\'n C=C benodig 2)' : (n >= 4 ? stemNames[n] + '-1-een' : stemNames[n] + 'een');
-    formula = n < 2 ? '—' : el('C', n) + el('H', 2*n);
-    series = 'Alkeen';
-  } else if (fg === 'alcohol') {
-    name = n >= 3 ? stemNames[n] + 'an-1-ol' : stemNames[n] + 'anol';
-    formula = el('C', n) + el('H', 2*n+1) + 'OH';
-    series = 'Alkohol';
-  } else if (fg === 'carboxylic') {
-    name = stemNames[n] + 'aansuur';
-    formula = (n === 1 ? 'H' : el('C', n-1) + el('H', 2*n-1)) + 'COOH';
-    series = 'Karboksielsuur';
-  } else if (fg === 'halo') {
-    name = (n >= 3 ? '1-' : '') + 'chloor' + stemNames[n] + 'aan';
-    formula = el('C', n) + el('H', 2*n+1) + 'Cl';
-    series = 'Haloalkaan';
-  } else if (fg === 'aldehyde') {
-    name = stemNames[n] + 'anal';
-    formula = el('C', n) + el('H', 2*n) + 'O';
-    series = 'Aldehied';
-  } else if (fg === 'ketone') {
-    // The C=O is drawn on carbon floor((n-1)/2)+1; number from the end that gives it the lower locant
-    const p = Math.floor((n-1)/2) + 1, loc = Math.min(p, n + 1 - p);
-    name = n < 3 ? 'Geen ketoon het minder as 3 koolstofatome nie' : stemNames[n] + 'an-' + loc + '-oon';
-    formula = n < 3 ? '—' : el('C', n) + el('H', 2*n) + 'O';
-    series = 'Ketoon';
-  }
-  document.getElementById('iupacName').textContent = name || '--';
-  document.getElementById('molFormula').textContent = formula || '--';
-  document.getElementById('seriesName').textContent = series || '--';
-
-  // Tekenparameters
-  const totalC = n;
-  const cRadius = 16;
-  const bondLen = Math.min(80, (W - 120) / Math.max(1, totalC));
-  const startX = (W - bondLen * (totalC - 1)) / 2;
-  const cY = H / 2;
-  const hGap = 28;
-  const carbonColor = '#2dd4bf';
-  const hColor = '#94a3b8';
-  const bondColor = 'rgba(255,255,255,0.35)';
-
-  // Teken C-C-bindings
-  ctx.strokeStyle = bondColor;
-  ctx.lineWidth = 2;
-  for (let i = 0; i < totalC - 1; i++) {
-    const x1 = startX + i * bondLen;
-    const x2 = x1 + bondLen;
-    if (fg === 'alkene' && i === 0 && totalC >= 2) {
-      // dubbelbinding
-      ctx.beginPath(); ctx.moveTo(x1, cY - 4); ctx.lineTo(x2, cY - 4); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x1, cY + 4); ctx.lineTo(x2, cY + 4); ctx.stroke();
-    } else {
-      ctx.beginPath(); ctx.moveTo(x1, cY); ctx.lineTo(x2, cY); ctx.stroke();
-    }
-  }
-
-  // Teken koolstowwe en hul H-atome
-  for (let i = 0; i < totalC; i++) {
-    const cx = startX + i * bondLen;
-    let hCount = 0;
-    // Bepaal H-telling
-    let bonds = 0;
-    if (i === 0 || i === totalC - 1) bonds = 1; else bonds = 2;
-    if (fg === 'alkene' && (i === 0 || i === 1) && totalC >= 2) bonds++;
-    // funksionele-groep-bindings
-    if (i === 0 && (fg === 'alcohol' || fg === 'halo' || fg === 'aldehyde')) bonds++;
-    if (i === totalC - 1 && fg === 'carboxylic') bonds += 2;
-    if (i === Math.floor((totalC-1)/2) && fg === 'ketone' && totalC >= 3) bonds++;
-    hCount = 4 - bonds;
-    hCount = Math.max(0, hCount);
-
-    // H-bindings bo
-    for (let h = 0; h < Math.ceil(hCount/2); h++) {
-      const hx = cx - (Math.ceil(hCount/2)-1)*10/2 + h*10;
-      ctx.strokeStyle = bondColor; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(hx, cY - cRadius); ctx.lineTo(hx, cY - cRadius - hGap); ctx.stroke();
-      ctx.fillStyle = hColor; ctx.font = 'bold 11px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
-      ctx.fillText('H', hx, cY - cRadius - hGap - 5);
-    }
-    // H-bindings onder
-    for (let h = 0; h < Math.floor(hCount/2); h++) {
-      const hx = cx - (Math.floor(hCount/2)-1)*10/2 + h*10;
-      ctx.strokeStyle = bondColor; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(hx, cY + cRadius); ctx.lineTo(hx, cY + cRadius + hGap); ctx.stroke();
-      ctx.fillStyle = hColor; ctx.font = 'bold 11px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
-      ctx.fillText('H', hx, cY + cRadius + hGap + 13);
-    }
-
-    // Koolstofatoom-sirkel
-    ctx.beginPath(); ctx.arc(cx, cY, cRadius, 0, Math.PI*2);
-    ctx.fillStyle = 'rgba(20,184,166,0.18)'; ctx.fill();
-    ctx.strokeStyle = carbonColor; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
-    ctx.fillText('C', cx, cY + 4);
-  }
-
-  // Teken funksionele groep by punt/posisie
-  const lastX = startX + (totalC - 1) * bondLen;
-  const firstX = startX;
-  ctx.font = 'bold 12px "JetBrains Mono",monospace';
-  ctx.textAlign = 'center';
-  if (fg === 'alcohol') {
-    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(firstX - cRadius, cY); ctx.lineTo(firstX - cRadius - 30, cY); ctx.stroke();
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText('OH', firstX - cRadius - 42, cY + 4);
-  } else if (fg === 'halo') {
-    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(firstX - cRadius, cY); ctx.lineTo(firstX - cRadius - 30, cY); ctx.stroke();
-    ctx.fillStyle = '#c4b5fd';
-    ctx.fillText('Cl', firstX - cRadius - 42, cY + 4);
-  } else if (fg === 'carboxylic') {
-    ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(lastX + cRadius, cY); ctx.lineTo(lastX + cRadius + 30, cY); ctx.stroke();
-    ctx.fillStyle = '#fca5a5';
-    ctx.fillText('COOH', lastX + cRadius + 55, cY + 4);
-  } else if (fg === 'aldehyde') {
-    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(lastX + cRadius, cY); ctx.lineTo(lastX + cRadius + 30, cY); ctx.stroke();
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText('CHO', lastX + cRadius + 48, cY + 4);
-  } else if (fg === 'ketone' && totalC >= 3) {
-    const kx = startX + Math.floor((totalC-1)/2) * bondLen;
-    ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(kx, cY - cRadius); ctx.lineTo(kx, cY - cRadius - 30); ctx.stroke();
-    ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11px "JetBrains Mono",monospace';
-    ctx.fillText('=O', kx, cY - cRadius - 36);
-  }
-
-  // IUPAC-naam-etiket onderaan
-  ctx.fillStyle = 'rgba(45,212,191,0.8)';
-  ctx.font = '600 14px "Cabinet Grotesk",sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(name, W/2, H - 14);
-}
-
+function drawMolecule(){} // the simulation is assets/explore/organic-name.js
 // ─── Oefeningsvrae ───────────────────────────────────────────────────────
 const NSC_QUESTIONS = [
   {
