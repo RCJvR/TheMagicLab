@@ -195,8 +195,8 @@
     <h2>What a phylogenetic tree shows</h2>
     <p>A <strong>phylogenetic tree</strong> shows the evolutionary relationships between species. Each <strong>node</strong> (branch point) is a common ancestor; each <strong>tip</strong> is a living or extinct species. Time runs from the root (oldest, at the base or left) towards the tips (most recent).</p>
 <ul>
-<li><strong>Most recent common ancestor (MRCA)</strong> — the last ancestor that two species share. The lower on the tree the two lineages join, the more closely related the species.</li>
-<li><strong>Clade</strong> — an ancestor together with <em>all</em> of its descendants. A valid clade is a single node and everything beneath it.</li>
+<li><strong>Most recent common ancestor (MRCA)</strong> — the last ancestor that two species share. The closer to the tips the two lineages join, the more closely related the species.</li>
+<li><strong>Clade</strong> — an ancestor together with <em>all</em> of its descendants. A valid clade is a single node and everything that branches from it.</li>
 <li><strong>Sister species</strong> — two species that join at the same node.</li>
 </ul>
 
@@ -207,6 +207,7 @@
 <div class="example-step"><span class="step-num">2</span><span>W and X share the most recent ancestor (node 1), so they are the closest relatives.</span></div>
 <div class="example-step"><span class="step-num">3</span><span>Y is more closely related to W and X than to Z, because their lineages join at node 2, which is more recent than node 3.</span></div></div>
 <div class="callout"><strong>Common mistake:</strong> the order of the tips from left to right does not matter. You can flip any node (swap two branches) without changing the relationships. Only the joining points matter.</div>
+<p>A tree does not rank species from simple to advanced. All living species trace back to the same common ancestor at the root, so all of them have been evolving for the same length of time. The number of nodes between the root and a tip does not change this.</p>
 
     <h2>Cladograms and derived traits</h2>
     <p>A <strong>cladogram</strong> is a tree built from <strong>shared derived traits</strong>: new characteristics that appeared in an ancestor and were passed to its descendants. Each trait is placed at the node where it first appeared. Groups that share more derived traits are more closely related.</p>
@@ -310,7 +311,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 2: [2, 3, 5], 3: [4, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

@@ -227,6 +227,7 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
       <li><strong>Posisie-isomere:</strong> Dieselfde funksionele groep in verskillende posisies (bv. propan-1-ol teenoor propan-2-ol).</li>
       <li><strong>Funksionele-groep-isomere:</strong> Verskillende funksionele groepe met dieselfde formule (bv. etanol CH<sub>3</sub>CH<sub>2</sub>OH teenoor metoksiemetaan CH<sub>3</sub>OCH<sub>3</sub>).</li>
     </ul>
+      <p>’n Koolstofketting kan ook ’n ring vorm. ’n Alkaan met een ring word ’n <strong>sikloalkaan</strong> genoem. Dit het die algemene formule CₙH₂ₙ, dieselfde as ’n alkeen met een dubbelbinding. ’n Sikloalkaan en ’n alkeen met dieselfde aantal koolstofatome behoort aan verskillende homoloë reekse, en daarom word hulle as funksionele-groep-isomere geklassifiseer.</p>
     <p><strong>Geometriese isomere</strong> ontstaan uit beperkte rotasie om &rsquo;n C=C-dubbelbinding. Wanneer albei koolstowwe van &rsquo;n dubbelbinding twee verskillende groepe dra:</p>
     <ul>
       <li><strong>cis-</strong>isomeer: dieselfde groepe aan dieselfde kant van die dubbelbinding.</li>
@@ -556,7 +557,7 @@ drawMolecule();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7] } };
+  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 2: [0], 3: [1], 5: [2, 4], 6: [3, 5, 6], 7: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

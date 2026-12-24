@@ -219,6 +219,7 @@
 <tr><td>Trisomie 13</td><td>Chromosoom 13</td><td>Patau-sindroom</td></tr>
 </tbody></table>
 <p>Trisomieë ontstaan gewoonlik deur <strong>nie-disjunksie</strong>: ’n paar homoloë chromosome (of susterchromatiede) skei nie tydens meiose nie. Een gameet kry dan ’n ekstra kopie, en na bevrugting het die sigoot drie kopieë. Die risiko van nie-disjunksie neem by die moeder toe met ouderdom, wat ouderdom ’n sleutelrisikofaktor maak.</p>
+<p>Nie-disjunksie kan ook die geslagschromosome raak. ’n Persoon met net een X-chromosoom en geen tweede geslagschromosoom nie, het 45 chromosome: dit is <strong>Turner-sindroom</strong> (45,X). ’n Man met ’n ekstra X-chromosoom het 47 chromosome: dit is <strong>Klinefelter-sindroom</strong> (47,XXY).</p>
 
   </div>
 </div>
@@ -310,7 +311,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2, 3, 5], 3: [4, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

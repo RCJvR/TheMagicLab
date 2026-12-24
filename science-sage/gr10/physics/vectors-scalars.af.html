@@ -417,7 +417,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: nscQs.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: nscQs.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 2], 3: [1, 5], 4: [4], 5: [3, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

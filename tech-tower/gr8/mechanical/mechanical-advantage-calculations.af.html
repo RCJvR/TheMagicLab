@@ -200,7 +200,7 @@
     <h2>Bereken meganiese voordeel vir ratte</h2>
     <p>Vir ratte bereken ons MA met die verhouding van tande of die verhouding van ratwiel-deursnitte, in plaas van las- en inspanningsarms:</p>
     <div class="key-fact">MA = Gedrewe rat se tande &divide; Dryfrat se tande &nbsp;&nbsp;=&nbsp;&nbsp; Gedrewe deursnit &divide; Dryfrat-deursnit</div>
-    <p>Die <strong>snelheidsverhouding (VR)</strong> werk andersom — dit vertel jou hoeveel keer die dryfrat moet draai om die gedrewe rat een keer te laat draai:</p>
+    <p>Die <strong>snelheidsverhouding (VR)</strong> werk andersom — dit vertel jou hoeveel keer die gedrewe rat draai vir elke draai van die dryfrat:</p>
     <div class="key-fact">VR = Dryfrat se tande &divide; Gedrewe rat se tande</div>
     <div class="callout"><strong>Uitgewerkte voorbeeld:</strong> 'n Dryfrat het 12 tande en vleg met 'n gedrewe rat van 36 tande. MA = 36 &divide; 12 = <strong>3</strong> (krag word verdriedubbel). VR = 12 &divide; 36 = <strong>0.33</strong>, wat beteken die gedrewe rat draai teen 'n derde van die dryfrat se spoed — drie keer stadiger, maar drie keer sterker.</div>
 
@@ -449,7 +449,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2, 3], 3: [4], 5: [5, 6] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

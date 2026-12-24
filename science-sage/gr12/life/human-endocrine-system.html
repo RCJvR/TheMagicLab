@@ -248,6 +248,7 @@
     <h2>How hormones reach their target</h2>
     <p>Once secreted, a hormone diffuses into nearby capillaries and is carried around the body dissolved in the blood plasma. It only produces an effect in cells with the correct receptor for that hormone — the target cells. This is why a single hormone circulating everywhere in the blood can still have a very specific effect.</p>
     <div class="callout"><strong>Master gland:</strong> the pituitary gland is controlled by the hypothalamus (part of the brain), linking the nervous and endocrine systems — together they form the body's main regulatory network.</div>
+    <p>Many hormone levels are controlled by <strong>negative feedback</strong>: a change away from the normal level causes a response that reverses the change. For example, insulin lowers blood glucose by making liver and muscle cells take up glucose and store it as glycogen. Glucagon raises blood glucose by making the liver break glycogen down into glucose.</p>
 
     <h2>Endocrine vs exocrine glands</h2>
     <p>Not all glands work the way endocrine glands do. It's important to distinguish the two types:</p>
@@ -456,7 +457,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0], 2: [1, 2, 3, 4], 3: [5, 6], 4: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

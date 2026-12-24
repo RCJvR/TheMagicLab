@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -307,6 +311,7 @@ input[type=range]{flex:1;accent-color:#fbbf24;cursor:pointer}
       </tbody>
     </table>
     <p>Universele indikator is 'n mengsel van verskeie indikators wat 'n volledige reeks kleure oor die pH-skaal gee, wat dit moontlik maak om pH-waardes te skat eerder as om net suur van basis te onderskei.</p>
+    <p>By universele indikator dui rooi 'n sterk suur aan (ongeveer pH 0 tot 2). Oranje (ongeveer pH 3 tot 4) en geel (ongeveer pH 5 tot 6) dui swakker sure aan. Blou dui 'n swak alkali aan en violet 'n sterk alkali.</p>
 
     <h2>Neutralisasie</h2>
     <p><strong>Neutralisasie</strong> is die reaksie tussen 'n suur en 'n basis om 'n <strong>sout</strong> en <strong>water</strong> te vorm. Die H⁺-ione van die suur verbind met die OH⁻-ione van die basis om water te vorm:</p>
@@ -590,7 +595,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 2: [3], 3: [1, 4], 4: [2, 5, 6], 5: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

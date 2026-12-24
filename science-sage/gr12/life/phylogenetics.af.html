@@ -195,8 +195,8 @@
     <h2>Wat ’n filogenetiese boom wys</h2>
     <p>’n <strong>Filogenetiese boom</strong> wys die evolusionêre verwantskappe tussen spesies. Elke <strong>takpunt</strong> (node) is ’n gemeenskaplike voorouer; elke <strong>punt</strong> is ’n lewende of uitgestorwe spesie. Tyd loop van die wortel (die oudste, onderaan of links) na die punte (die jongste).</p>
 <ul>
-<li><strong>Jongste gemeenskaplike voorouer (JGV)</strong> — die laaste voorouer wat twee spesies deel. Hoe laer die twee lyne by die boom saamkom, hoe nouer is die spesies verwant.</li>
-<li><strong>Klade</strong> — ’n voorouer saam met <em>al</em> sy afstammelinge. ’n Geldige klade is ’n enkele takpunt en alles daaronder.</li>
+<li><strong>Jongste gemeenskaplike voorouer (JGV)</strong> — die laaste voorouer wat twee spesies deel. Hoe nader aan die punte van die boom die twee lyne saamkom, hoe nouer is die spesies verwant.</li>
+<li><strong>Klade</strong> — ’n voorouer saam met <em>al</em> sy afstammelinge. ’n Geldige klade is ’n enkele takpunt en alles wat daaruit vertak.</li>
 <li><strong>Susterspesies</strong> — twee spesies wat by dieselfde takpunt saamkom.</li>
 </ul>
 
@@ -207,6 +207,7 @@
 <div class="example-step"><span class="step-num">2</span><span>W en X deel die jongste voorouer (takpunt 1), dus is hulle die nouste familie.</span></div>
 <div class="example-step"><span class="step-num">3</span><span>Y is nouer verwant aan W en X as aan Z, omdat hul lyne by takpunt 2 saamkom, wat jonger is as takpunt 3.</span></div></div>
 <div class="callout"><strong>Algemene fout:</strong> die volgorde van die punte van links na regs maak nie saak nie. Jy kan enige takpunt omdraai sonder om die verwantskappe te verander. Net die punte waar lyne saamkom, tel.</div>
+<p>’n Boom rangskik nie spesies van eenvoudig tot gevorderd nie. Alle lewende spesies kom van dieselfde gemeenskaplike voorouer by die wortel, dus het almal ewe lank ontwikkel. Die aantal takpunte tussen die wortel en ’n punt verander dit nie.</p>
 
     <h2>Kladogramme en afgeleide eienskappe</h2>
     <p>’n <strong>Kladogram</strong> is ’n boom wat gebou word uit <strong>gedeelde afgeleide eienskappe</strong>: nuwe kenmerke wat in ’n voorouer verskyn het en aan sy afstammelinge oorgedra is. Elke eienskap word by die takpunt geplaas waar dit die eerste keer verskyn het. Groepe wat meer afgeleide eienskappe deel, is nouer verwant.</p>
@@ -310,7 +311,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 2: [2, 3, 5], 3: [4, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

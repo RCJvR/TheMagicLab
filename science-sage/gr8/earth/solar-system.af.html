@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -213,6 +217,7 @@
 
     <h2>Die agt planete</h2>
     <p>Die planete word in twee groepe verdeel: <strong>binneste (terrestriale) planete</strong> — rotsagtig, nader aan die Son — en <strong>buitenste (gas-/ysreuse) planete</strong> — baie groter, verder weg.</p>
+    <p><strong>Jupiter</strong> is die grootste planeet van almal: sy massa is meer as twee keer die massa van al die ander planete saam. <strong>Mercurius</strong> is die kleinste planeet.</p>
     <table class="planets-table">
       <thead><tr><th>#</th><th>Planeet</th><th>Tipe</th><th>Ongev. afstand vanaf die Son</th><th>Mane</th></tr></thead>
       <tbody>
@@ -227,10 +232,12 @@
       </tbody>
     </table>
     <div class="key-fact">Geheuekunsie: My Vier Elke Maand Jaag Sjokolade Uit Nagenoeg (Mercurius, Venus, Aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus)</div>
+    <p>'n Planeet se temperatuur hang af van sy atmosfeer sowel as sy afstand van die Son. 'n Dik atmosfeer van koolstofdioksied (CO₂), soos dié van <strong>Venus</strong>, vang hitte vas. Dit word die <strong>kweekhuiseffek</strong> genoem. <strong>Mercurius</strong> het byna geen atmosfeer nie, so sy hitte ontsnap na die ruimte en sy nagte is uiters koud.</p>
 
     <h2>Swaartekrag en wentelbane</h2>
     <p><strong>Swaartekrag</strong> is die aantrekkingskrag tussen voorwerpe met massa. Die Son se enorme swaartekrag hou die planete in hul byna sirkelvormige <strong>wentelbane</strong>. Planete nader aan die Son wentel vinniger en het korter wentelperiodes (jare).</p>
     <p>Die Aarde se wentelperiode is <strong>365,25 dae</strong> ('n jaar). Mercurius neem slegs 88 Aardse dae om die Son te omwentel; Neptunus neem 165 Aardse jare!</p>
+    <p>Die Son se swaartekrag word swakker met afstand. 'n Planeet ver van die Son beweeg dus stadiger, en dit moet ook 'n langer pad om die Son aflê. Albei hierdie dinge maak sy jaar langer.</p>
     <div class="callout"><strong>Planete wentel in dieselfde rigting</strong> — anti-kloksgewys wanneer van bo die Aarde se noordpool bekyk. Dit is omdat hulle almal uit dieselfde roterende wolk van gas gevorm het.</div>
 
     <h2>Die asteroïdegordel en dwergplanete</h2>
@@ -363,7 +370,7 @@ window.addEventListener('resize',()=>{ if(document.getElementById('tab-explore')
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1, 2], 2: [4], 3: [3, 5, 6], 4: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -211,6 +215,7 @@
     <h2>Wat is mikro-organismes?</h2>
     <p>Mikro-organismes (mikrobes) is lewende dinge wat te klein is om met die blote oog gesien te word — jy het 'n mikroskoop nodig om hulle waar te neem. Ten spyte van hul klein grootte, word hulle byna oral gevind: in die lug, water, grond, op oppervlaktes, en binne-in ons liggame.</p>
     <div class="callout"><strong>Kernpunt:</strong> Mikro-organismes is lewende dinge. Soos alle lewende dinge voer hulle lewensprosesse uit — voeding, respirasie, groei, voortplanting en uitskeiding.</div>
+    <p>Bakterieë plant voort deur <strong>binêre splitsing</strong>: een sel verdeel in twee nuwe selle. Elke nuwe sel kan dan weer verdeel, so die aantal bakterieë <strong>verdubbel</strong> elke keer wat hulle verdeel (1, 2, 4, 8 en so meer).</p>
 
     <h2>Tipes mikro-organismes</h2>
     <p>Daar is vier hooftipes wat op hierdie vlak bestudeer word:</p>
@@ -382,7 +387,7 @@ renderQ();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 1: [0, 1, 2], 2: [4], 3: [3, 6], 4: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

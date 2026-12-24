@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -251,6 +255,7 @@
       <li>This raises the average surface temperature to about <strong>+15°C</strong> (without any greenhouse effect it would be about -18°C).</li>
     </ul>
     <p>The <strong>enhanced greenhouse effect</strong> is the <em>problem</em>: human activities (burning fossil fuels, deforestation) release extra CO₂ and other greenhouse gases, trapping more heat than normal and causing global temperatures to rise — <strong>global warming</strong>, which leads to climate change.</p>
+    <p><strong>CFCs</strong> are greenhouse gases too. They are present in very small amounts, but each molecule traps far more heat than a molecule of CO₂. CFCs therefore damage the ozone layer and also add to the enhanced greenhouse effect.</p>
     <div class="callout"><strong>Key distinction:</strong> The natural greenhouse effect is <em>essential for life</em>. The enhanced greenhouse effect from extra human-produced gases is causing dangerous climate change. Do not confuse the two.</div>
   </div>
 </div>
@@ -390,7 +395,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1, 2, 3], 2: [4], 3: [6], 4: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

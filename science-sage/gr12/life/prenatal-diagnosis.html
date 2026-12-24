@@ -219,6 +219,7 @@
 <tr><td>Trisomy 13</td><td>Chromosome 13</td><td>Patau syndrome</td></tr>
 </tbody></table>
 <p>Trisomies usually arise from <strong>non-disjunction</strong>: a pair of homologous chromosomes (or sister chromatids) fails to separate during meiosis. One gamete then has an extra copy, and after fertilisation the zygote has three copies. The risk of non-disjunction in the mother increases with her age, which is why age is a key risk factor.</p>
+<p>Non-disjunction can also affect the sex chromosomes. A person with only one X chromosome and no second sex chromosome has 45 chromosomes: this is <strong>Turner syndrome</strong> (45,X). A male with an extra X chromosome has 47 chromosomes: this is <strong>Klinefelter syndrome</strong> (47,XXY).</p>
 
   </div>
 </div>
@@ -310,7 +311,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2, 3, 5], 3: [4, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

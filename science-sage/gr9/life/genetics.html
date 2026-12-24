@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -217,6 +221,7 @@
 
     <h2>Gregor Mendel</h2>
     <p><strong>Gregor Mendel</strong> (1822–1884) was an Austrian monk who discovered the basic principles of inheritance by carefully cross-breeding pea plants and recording the results over many years. He tracked traits such as seed colour, seed shape, plant height, and pod colour. His work was largely ignored during his lifetime but is now recognised as the foundation of genetics. His findings led to two laws: the <strong>Law of Segregation</strong> (alleles separate when gametes form) and the <strong>Law of Independent Assortment</strong> (genes for different traits are inherited independently).</p>
+    <p>When two things are inherited independently, you find the chance of <strong>both</strong> happening by multiplying the two separate chances. For example, a 1/2 chance of one trait and a 1/4 chance of another give a 1/2 × 1/4 = 1/8 chance of having both.</p>
 
     <h2>Codominance</h2>
     <p>In <strong>codominance</strong>, neither allele is dominant or recessive — <em>both</em> are fully expressed in the phenotype. The best example is the <strong>ABO blood type system</strong>: a person with genotype I<sup>A</sup>I<sup>B</sup> has blood type AB, showing both A and B antigens on red blood cells simultaneously.</p>
@@ -409,7 +414,7 @@ drawPunnett();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 5: [4], 6: [5], 7: [6], 8: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 2: [0, 1], 3: [3], 4: [2], 6: [5], 7: [4, 6], 8: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

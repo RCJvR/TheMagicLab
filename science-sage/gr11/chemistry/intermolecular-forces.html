@@ -261,6 +261,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 
     <h2>Effect of IMF Strength on Boiling Point</h2>
     <p>Boiling is the process of converting a liquid to a gas — it requires enough energy to overcome the IMFs holding molecules together. Therefore: <strong>stronger IMFs → higher boiling point</strong>. Larger molecules also have more electrons, leading to stronger LDF and higher boiling points even in non-polar substances.</p>
+    <p>The shape of a molecule also matters. Long, unbranched molecules touch their neighbours over a large surface area, which makes the LDF stronger. Branched molecules are more compact and touch over a smaller area, so at the same molar mass they have weaker LDF and a lower boiling point.</p>
 
     <div class="callout">
       <strong>Hydrogen halide boiling point anomaly:</strong> The general trend from HCl to HI is HCl &lt; HBr &lt; HI — LDF increases with molar mass. BUT HF has an anomalously high BP (19.5°C) despite having the lowest molar mass in the group, because HF molecules form <strong>hydrogen bonds</strong> (F–H···F). This much stronger IMF requires far more energy to overcome.
@@ -616,7 +617,7 @@ window.setWaterState = setWaterState;
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: nscQs.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: nscQs.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4, 6], 5: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

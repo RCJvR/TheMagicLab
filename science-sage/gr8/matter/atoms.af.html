@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -281,6 +285,7 @@
       <div class="model-step"><div class="model-step-year">1911</div><div class="model-step-body"><h3>Rutherford — Kernmodel</h3><p>Ernest Rutherford se goudfolie-eksperiment het getoon dat die meeste van die atoom leë ruimte is, met 'n piepklein, digte, positiewe kern in die middel.</p></div></div>
       <div class="model-step"><div class="model-step-year">1913</div><div class="model-step-body"><h3>Bohr — Planetêre model</h3><p>Niels Bohr het bygevoeg dat elektrone om die kern wentel in vaste energievlakke (doppe). Dit is die model wat in Graad 8-wetenskap gebruik word.</p></div></div>
     </div>
+      <p>In die goudfolie-eksperiment het Rutherford klein, vinnige, positief gelaaide deeltjies, wat <strong>alfa-deeltjies</strong> genoem word, na baie dun goudfolie geskiet. Positiewe ladings stoot mekaar af, maar lading wat deur 'n hele atoom versprei is, stoot te swak om 'n vinnige deeltjie te laat omdraai. Net baie lading en massa wat in 'n piepklein ruimte saamgepak is, kan dit doen.</p>
   </div>
 </div>
 
@@ -429,7 +434,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1, 2, 5, 6], 2: [4], 3: [3, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

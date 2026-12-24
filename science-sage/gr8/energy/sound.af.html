@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -260,6 +264,7 @@
 
     <h2>Eggo's en weerkaatsing van klank</h2>
     <p>Klank, soos alle golwe, kan <strong>gereflekteer</strong> word. Wanneer 'n klankgolf teen 'n harde oppervlak tref, kaats dit terug — dit word 'n <strong>weerklank</strong> genoem. Weerklanke benodig dat die reflekterende oppervlak minstens ~17 m weg is (sodat die gereflekteerde klank terugkeer nadat die oorspronklike klank geëindig het — minstens 0,1 s later).</p>
+    <p>Jy kan 'n weerklank gebruik om 'n afstand te bereken. Gebruik <strong>afstand = spoed × tyd</strong>, maar onthou dat die klank na die oppervlak <strong>en terug</strong> beweeg. Die weerklank se tyd dek twee keer die afstand, so deel die antwoord deur 2 om te kry hoe ver die oppervlak is.</p>
 
     <h2>Toepassings van klank</h2>
     <ul>
@@ -443,7 +448,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0], 2: [2], 3: [1], 4: [3], 5: [4], 6: [5, 6], 7: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

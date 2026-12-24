@@ -243,6 +243,7 @@
       <li>Vergelyk bandpatrone tussen monsters — bv. 'n kind se patroon behoort een band te wys wat met die moeder ooreenstem en een wat met die biologiese vader ooreenstem.</li>
     </ol>
     <div class="callout"><strong>Toepassings:</strong> vaderskaptoetsing, forensiese ondersoek (om misdaadtoneel-DNS met 'n verdagte te vergelyk), die identifisering van rampslagoffers, en die bevestiging van familiebande in immigrasiesake.</div>
+    <p>Mense wat nie verwant is nie, kan ook toevallig 'n band deel. Een band wat ooreenstem, is dus nie bewys van 'n familieband nie. Wetenskaplikes vergelyk die hele patroon van bande, gewoonlik uit verskeie gebiede van die DNS, voordat hulle 'n gevolgtrekking maak.</p>
 
     <h2>Toepassings: GMO's in landbou en medisyne</h2>
     <table class="compare-table">
@@ -408,7 +409,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }).concat([{"text": "Wanneer ’n dier gekloon word, wie se kern-DNS dra die kloon?", "opts": ["Die dier wat die liggaamsel verskaf het", "Die dier wat die eiersel verskaf het", "Die wyfie wat die embrio gedra het", "Al drie in gelyke dele"], "ans": 0, "exp": "Die kern van die liggaamsel vervang die kern van die eiersel, dus het die kloon dieselfde kern-DNS as die dier wat die liggaamsel verskaf het."}]), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7], 8: [8] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }).concat([{"text": "Wanneer ’n dier gekloon word, wie se kern-DNS dra die kloon?", "opts": ["Die dier wat die liggaamsel verskaf het", "Die dier wat die eiersel verskaf het", "Die wyfie wat die embrio gedra het", "Al drie in gelyke dele"], "ans": 0, "exp": "Die kern van die liggaamsel vervang die kern van die eiersel, dus het die kloon dieselfde kern-DNS as die dier wat die liggaamsel verskaf het."}]), sections: { 1: [0, 1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

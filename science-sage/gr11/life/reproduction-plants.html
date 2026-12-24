@@ -225,6 +225,7 @@
 
     <h2>Fertilisation, seeds, and fruit</h2>
     <p>After pollination, a pollen grain grows a tube down the style to reach an ovule in the ovary — <strong>fertilisation</strong> occurs when the male and female sex cells fuse. The fertilised ovule develops into a <strong>seed</strong>, and the ovary develops into a <strong>fruit</strong>, which protects the seed(s) and often aids in dispersal.</p>
+    <p>When a seed starts to grow into a new plant, it <strong>germinates</strong>. The <strong>viability</strong> of a batch of seeds is how able the seeds still are to germinate. It is measured with the germination percentage: number of seeds that germinated ÷ number of seeds planted × 100. A higher percentage means a higher viability.</p>
     <div class="callout"><strong>Seed dispersal</strong> — moving seeds away from the parent plant — reduces competition for resources and helps the species colonise new areas. Dispersal methods include wind (light, winged seeds), animals (fleshy fruit that's eaten, or hooked seeds that stick to fur), and water.</div>
 
     <h2>Asexual (vegetative) reproduction</h2>
@@ -361,7 +362,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 2], 2: [1], 3: [3, 4, 5, 6], 4: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

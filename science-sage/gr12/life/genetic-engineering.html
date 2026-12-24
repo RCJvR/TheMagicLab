@@ -243,6 +243,7 @@
       <li>Compare banding patterns between samples — e.g. a child's pattern should show one band matching the mother and one matching the biological father.</li>
     </ol>
     <div class="callout"><strong>Applications:</strong> paternity testing, forensic investigation (matching crime-scene DNA to a suspect), identifying disaster victims, and confirming family relationships in immigration cases.</div>
+    <p>People who are not related can also share a band by chance, so one matching band is not proof of a family relationship. Scientists compare the whole pattern of bands, usually from several regions of the DNA, before they reach a conclusion.</p>
 
     <h2>Applications: GMOs in agriculture and medicine</h2>
     <table class="compare-table">
@@ -408,7 +409,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }).concat([{"text": "In cloning an animal, whose nuclear DNA does the clone carry?", "opts": ["The animal that supplied the body cell", "The animal that supplied the egg", "The female that carried the embryo", "All three in equal parts"], "ans": 0, "exp": "The nucleus of the body cell replaces the nucleus of the egg, so the clone has the same nuclear DNA as the animal that supplied the body cell."}]), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7], 8: [8] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }).concat([{"text": "In cloning an animal, whose nuclear DNA does the clone carry?", "opts": ["The animal that supplied the body cell", "The animal that supplied the egg", "The female that carried the embryo", "All three in equal parts"], "ans": 0, "exp": "The nucleus of the body cell replaces the nucleus of the egg, so the clone has the same nuclear DNA as the animal that supplied the body cell."}]), sections: { 1: [0, 1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

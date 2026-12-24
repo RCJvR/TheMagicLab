@@ -210,7 +210,9 @@
       <li><strong>Transkripsie</strong> — in die kern word die DNS-kode vir 'n geen oorgeskryf na 'n molekule <strong>boodskapper-RNS (mRNS)</strong>, wat dan die kern verlaat.</li>
       <li><strong>Translasie</strong> — by 'n ribosoom word die mRNS-volgorde drie basisse op 'n slag "gelees". Elke groep van drie basisse word 'n <strong>kodon</strong> genoem, en elke kodon spesifiseer een bepaalde aminosuur. Aminosure word saamgevoeg in die volgorde wat deur die kodons gespesifiseer word, wat 'n ketting opbou wat opvou tot 'n funksionele proteïen.</li>
     </ul>
+      <p>RNS bevat die basis <strong>urasiel (U)</strong> in plaas van timien (T), dus paar 'n A op die DNS met 'n U op die mRNS. Die twee ente van 'n string word die 3'-ent en die 5'-ent genoem. Stringe wat met mekaar paar, loop in teenoorgestelde rigtings. 'n DNS-templaat wat van 3' na 5' gelees word, gee dus 'n mRNS-string wat van 5' na 3' loop.</p>
     <div class="callout">Geen → mRNS (transkripsie) → proteïen (translasie). Hierdie vloei van inligting — DNS na RNS na proteïen — onderlê hoe jou gene jou eienskappe bepaal.</div>
+    <p>'n <strong>Mutasie</strong> is 'n verandering in die volgorde van basisse in DNS. By 'n <strong>substitusie</strong> word een basis deur 'n ander vervang, dus verander net een kodon. As 'n basis ingevoeg of verwyder word, word al die kodons ná daardie punt in ander groepe van drie gelees. Dit is 'n <strong>raamverskuiwingsmutasie</strong>. Dit verander gewoonlik baie aminosure, en die proteïen werk dikwels nie meer nie.</p>
 
     <h2>Mitochondriale DNS en stamselle</h2>
     <p>Die meeste van 'n sel se DNS word in die kern gevind, maar <strong>mitochondria</strong> bevat ook hul eie klein sirkelvormige DNS-molekule. Mitochondriale DNS word byna uitsluitlik van moeder na nakomeling oorgedra (spermmitochondria word nie by bevrugting oorgedra nie), wat dit 'n nuttige hulpmiddel maak om <strong>matrilineêre afkoms</strong> na te spoor — die moederlike lyn van 'n familie, generasies terug.</p>
@@ -427,7 +429,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [3], 3: [2], 4: [4, 5, 6], 5: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

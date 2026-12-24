@@ -5,7 +5,7 @@
  *   node scripts/science-gr5/build.js food-chains   build one lesson
  *
  * Each lesson is a folder in scripts/science-gr5/lessons/<slug>/:
- *   meta.json            { dir, slug, num, term, bodyClass, strand: {en, af}, css? }
+ *   meta.json            { dir, slug, num, term, bodyClass, strand: {en, af}, css?, checks? }
  *   explore.html         Explore tab markup, shared by both languages (words come from T via data-t / data-ta)
  *   sims.js              sim code, shared by both languages (all words read from T)
  *   style.css            optional, instead of css in meta.json
@@ -69,7 +69,9 @@ function build(slugDir) {
       WORKBOOK: read(dir, lang + '.workbook.html'),
       T: read(dir, lang + '.t.js').replace(/;$/, ''),
       SIMS: sims,
-      QUESTIONS: read(dir, lang + '.quiz.js').replace(/;$/, '')
+      QUESTIONS: read(dir, lang + '.quiz.js').replace(/;$/, ''),
+      CHECKS: meta.checks || '{ 0: [0, 1], 1: [2, 3], 2: [4, 5] }', // which question stands after which section: only ask what has been taught by then
+      LAYOUT: (GRADE === '7' ? ['building/data', 'building/exhibits-7', 'building/lesson', 'posters/lesson'] : ['album/data', 'album/lesson', 'posters/lesson']).map(x => `\n<script src="/assets/${x}.js"></script>`).join('')
     };
     let html = TPL.replace(/\{\{UI\.(\w+)\}\}/g, (_, k) => { if (!(k in ui)) throw new Error('UI.' + k); return ui[k]; });
     // single pass so inserted content is never re-scanned for placeholders

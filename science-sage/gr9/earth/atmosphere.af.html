@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -251,6 +255,7 @@
       <li>Dit verhoog die gemiddelde oppervlaktemperatuur tot ongeveer <strong>+15°C</strong> (sonder enige kweekhuiseffek sou dit ongeveer -18°C wees).</li>
     </ul>
     <p>Die <strong>versterkte kweekhuiseffek</strong> is die <em>probleem</em>: menslike aktiwiteite (die verbranding van fossielbrandstowwe, ontbossing) stel ekstra CO₂ en ander kweekhuisgasse vry, wat meer hitte as normaal vasvang en veroorsaak dat wêreldtemperature styg — <strong>globale verwarming</strong>, wat tot klimaatsverandering lei.</p>
+    <p><strong>CFK's</strong> is ook kweekhuisgasse. Hulle kom in baie klein hoeveelhede voor, maar elke molekule vang baie meer hitte vas as 'n molekule CO₂. CFK's beskadig dus die osoonlaag en dra ook by tot die versterkte kweekhuiseffek.</p>
     <div class="callout"><strong>Belangrike onderskeid:</strong> Die natuurlike kweekhuiseffek is <em>noodsaaklik vir lewe</em>. Die versterkte kweekhuiseffek van ekstra mensgemaakte gasse veroorsaak gevaarlike klimaatsverandering. Moenie die twee verwar nie.</div>
   </div>
 </div>
@@ -390,7 +395,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1, 2, 3], 2: [4], 3: [6], 4: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -214,6 +218,7 @@
       <li>Wanneer selle <strong>in serie</strong> gekoppel word (positief na negatief, kop aan stert), tel hul spannings <strong>bymekaar</strong> — bv. twee 1,5 V-selle in serie gee 3 V.</li>
     </ul>
     <div class="callout"><strong>EMK (elektromotoriese krag)</strong> is die energie wat die sel aan elke eenheid lading wat daardeur beweeg, gee — dit is wat ons as die sel se spanning meet wanneer geen stroom vloei nie.</div>
+    <p>Al die selle in 'n seriebattery moet in dieselfde rigting wys. 'n Sel wat agterstevoor ingesit word, werk teen die ander selle, en daarom word sy spanning van die totaal <strong>afgetrek</strong> in plaas van bygetel.</p>
 
     <h2>Weerstand</h2>
     <p><strong style="color:#fcd34d">Weerstand</strong> is die teenstand wat 'n materiaal aan die vloei van elektriese stroom bied, gemeet in <strong>ohm (Ω)</strong>. Weerstand word veroorsaak deur botsings tussen die bewegende elektrone en die deeltjies van die geleier, wat sommige elektriese energie in hitte omskep.</p>
@@ -460,7 +465,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3, 4], 4: [6], 5: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

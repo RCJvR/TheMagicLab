@@ -207,6 +207,7 @@
 
     <h2>Sex-linked inheritance</h2>
     <p>Some genes are carried on the sex chromosomes (X and Y) rather than the other ("autosomal") chromosomes. Because the Y chromosome is much smaller and carries far fewer genes than the X chromosome, X-linked recessive conditions (such as <strong>red-green colour blindness</strong> and <strong>haemophilia</strong>) are much more common in males (XY) than females (XX) — a male only needs one copy of the recessive allele (on his single X chromosome) to show the condition, while a female needs two copies (one on each X chromosome) to be affected. A female with only one copy is a <strong>carrier</strong> — she does not show the condition but can pass the allele to her children.</p>
+    <p>Every child gets one X chromosome from the mother. The father gives his X chromosome to all his daughters and his Y chromosome to all his sons. A son's X-linked alleles therefore always come from his mother, while a daughter gets one X from each parent.</p>
     <div class="callout"><strong>Human genetic disorders:</strong> conditions like haemophilia, colour blindness, and Down syndrome are real-world applications of genetics — understanding inheritance patterns helps with genetic counselling and predicting the probability that a couple's children will inherit a condition.</div>
     <div class="ieb-block ieb-exam">
       <div class="ieb-block-title">IEB exam content: polygenic inheritance and cross-breeding</div>
@@ -330,7 +331,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2, 3], 3: [4, 5, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

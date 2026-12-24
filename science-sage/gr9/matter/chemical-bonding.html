@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -242,6 +246,7 @@ input[type=range]{flex:1;accent-color:#fbbf24;cursor:pointer}
 
     <div class="formula">H· + ·H → H:H (H₂) &nbsp;|&nbsp; Each H shares 1 pair → both get 2e in outer shell ✓</div>
     <div class="formula">O: + 2H· → H:O:H (H₂O) &nbsp;|&nbsp; O shares 2 pairs with 2 H atoms → O gets 8e, each H gets 2e ✓</div>
+    <p>The sharing is not always equal. In a <strong>polar covalent bond</strong>, one atom pulls the shared electrons closer to itself, so it becomes slightly negative and the other atom becomes slightly positive. The electrons are still shared and not transferred, so no ions form.</p>
 
     <p><strong>Properties of covalent (molecular) compounds:</strong></p>
     <ul>
@@ -523,7 +528,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1, 2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -235,6 +239,7 @@
       <li><strong>N₂O styg weens:</strong> stikstofgebaseerde kunsmis (bakterieë in die grond skakel dit om na N₂O), sekere industriële chemiese prosesse</li>
     </ul>
     <div class="callout"><strong>Huidige CO₂-vlak:</strong> ongeveer <strong>420 ppm</strong> (dele per miljoen) — die hoogste in ten minste 3 miljoen jaar. Die voor-industriële vlak was ~280 ppm. Dit is 'n toename van 50% wat byna heeltemal deur menslike aktiwiteit gedryf word.</div>
+    <p>Die verbranding van <strong>fossielbrandstowwe</strong> is verreweg die grootste menslike bron van CO₂. Ontbossing voeg ook CO₂ by, maar baie minder.</p>
 
     <h2>Bewyse van Klimaatsverandering</h2>
     <p>Wetenskaplikes het oorweldigende bewyse versamel dat die Aarde se klimaat vinnig verander:</p>
@@ -466,7 +471,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 2: [1, 2], 3: [3], 5: [4, 6], 6: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

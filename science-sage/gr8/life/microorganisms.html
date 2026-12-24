@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -211,6 +215,7 @@
     <h2>What are micro-organisms?</h2>
     <p>Micro-organisms (microbes) are living things too small to be seen with the naked eye — you need a microscope to observe them. Despite their tiny size, they are found almost everywhere: in the air, water, soil, on surfaces, and inside our bodies.</p>
     <div class="callout"><strong>Key point:</strong> Micro-organisms are living things. Like all living things they carry out life processes — feeding, respiration, growth, reproduction and excretion.</div>
+    <p>Bacteria reproduce by <strong>binary fission</strong>: one cell splits into two new cells. Each new cell can then split again, so the number of bacteria <strong>doubles</strong> every time they divide (1, 2, 4, 8 and so on).</p>
 
     <h2>Types of micro-organisms</h2>
     <p>There are four main types studied at this level:</p>
@@ -382,7 +387,7 @@ renderQ();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 1: [0, 1, 2], 2: [4], 3: [3, 6], 4: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

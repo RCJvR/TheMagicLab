@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -260,6 +264,7 @@
 
     <h2>Echoes and reflection of sound</h2>
     <p>Sound, like all waves, can be <strong>reflected</strong>. When a sound wave strikes a hard surface, it bounces back — this is called an <strong>echo</strong>. Echoes require the reflecting surface to be at least ~17 m away (so the reflected sound returns after the original sound has ended — at least 0.1 s later).</p>
+    <p>You can use an echo to work out a distance. Use <strong>distance = speed × time</strong>, but remember that the sound travels to the surface <strong>and back</strong>. The echo time covers twice the distance, so divide the answer by 2 to find how far away the surface is.</p>
 
     <h2>Applications of sound</h2>
     <ul>
@@ -443,7 +448,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0], 2: [2], 3: [1], 4: [3], 5: [4], 6: [5, 6], 7: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

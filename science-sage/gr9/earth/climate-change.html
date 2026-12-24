@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -235,6 +239,7 @@
       <li><strong>N₂O rises from:</strong> nitrogen-based fertilisers (bacteria in soil convert them to N₂O), certain industrial chemical processes</li>
     </ul>
     <div class="callout"><strong>Current CO₂ level:</strong> approximately <strong>420 ppm</strong> (parts per million) — the highest in at least 3 million years. Pre-industrial level was ~280 ppm. That is a 50% increase driven almost entirely by human activity.</div>
+    <p>Burning <strong>fossil fuels</strong> is by far the largest human source of CO₂. Deforestation also adds CO₂, but much less.</p>
 
     <h2>Evidence of Climate Change</h2>
     <p>Scientists have gathered overwhelming evidence that Earth's climate is changing rapidly:</p>
@@ -466,7 +471,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 2: [1, 2], 3: [3], 5: [4, 6], 6: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

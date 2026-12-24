@@ -189,6 +189,7 @@
 
     <h2>Drie tipes skelette</h2>
     <p>Verskillende dieregroepe het verskillende oplossings ontwikkel. Vergelyk al drie in die Verken-oortjie.</p>
+    <p>'n <strong>Uitwendige skelet</strong> (eksoskelet) is aan die buitekant van die liggaam. Dit is rigied en kan dus nie saam met die dier groei nie. Die dier moet dit van tyd tot tyd afskud, wat <strong>vervelling</strong> genoem word, en sy liggaam is sag en onbeskerm totdat die nuwe omhulsel hard word. 'n <strong>Inwendige skelet</strong> (endoskelet) is binne-in die liggaam. Dit is lewende weefsel wat saam met die dier groei, en dit word dus nooit afgeskud nie.</p>
     <table class="compare-table">
       <thead><tr><th>Tipe</th><th>Beskrywing</th><th>Voorbeeld</th></tr></thead>
       <tbody>
@@ -417,7 +418,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2, 4], 3: [3, 5, 6], 4: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

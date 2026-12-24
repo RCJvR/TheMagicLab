@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-7.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script src="/assets/stickers.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
@@ -280,6 +284,7 @@
       <div class="fact"><div class="ic"><i data-lucide="trees"></i></div><div><b>The giraffes</b><span>Sotho, Tswana and Venda people saw giraffes in the bright stars of the Southern Cross.</span></div></div>
     </div>
     <p>Other names for these stars are the Pleiades (isiLimela) and Canopus (Naka). Different cultures looked at the same sky and told different stories.</p>
+    <p>The stars also show direction. In the southern hemisphere people use the <strong>Southern Cross</strong> to find south at night. Imagine a line from the top of the Cross through its foot, and extend it by 4½ times the length of the Cross. South is on the horizon, straight below the end of that line.</p>
     <div class="try-box">
       <span class="try-tag">Ask and write</span>
       <h3>Stories in your family</h3>
@@ -531,7 +536,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2, 3, 4, 5] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

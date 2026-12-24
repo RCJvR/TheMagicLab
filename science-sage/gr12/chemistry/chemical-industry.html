@@ -193,6 +193,7 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
       </tbody>
     </table>
     <div class="callout"><strong>Key insight &mdash; Rate vs Yield compromise:</strong> Low temperature maximises yield (K<sub>c</sub> increases as T falls for exothermic reaction) but the rate becomes unacceptably slow. High temperature increases rate but reduces yield. A <em>compromise</em> temperature of ~450&deg;C with an iron catalyst gives an industrially acceptable rate with a reasonable yield (&sim;15&ndash;25% per pass, improved by recycling).</div>
+    <p>Be careful not to confuse the equilibrium position with Kc. A change in pressure or concentration can shift the equilibrium position, and so change the yield, but <strong>only a change in temperature changes the value of Kc</strong> for a reaction.</p>
 
     <h2 style="font-size:17px">Uses of Ammonia</h2>
     <ul>
@@ -529,7 +530,7 @@ updateHaber();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 2: [0, 1, 3], 4: [2, 4, 5], 5: [6], 6: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

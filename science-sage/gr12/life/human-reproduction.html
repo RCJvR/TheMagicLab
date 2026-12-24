@@ -244,6 +244,7 @@
       <li>If the egg is not fertilised, progesterone levels fall, the lining breaks down and is shed — <strong>menstruation</strong> — and the cycle begins again.</li>
     </ul>
     <div class="callout">If fertilisation <strong>does</strong> occur, the developing embryo (and later the placenta) maintains progesterone levels, so the uterine lining is not shed and menstruation stops for the duration of the pregnancy.</div>
+    <p>The ovarian hormones also control the pituitary gland by <strong>negative feedback</strong>. High progesterone together with oestrogen inhibits the secretion of FSH and LH, so no new follicle matures while these levels stay high. When the levels fall, FSH rises again and the next cycle starts.</p>
 
     <div class="lesson-photo">
       <div class="life-fig" data-fig="cycle" data-alt="Graph of FSH, LH, oestrogen and progesterone levels over the 28-day menstrual cycle, aligned with the stages of the developing follicle, ovulation, and the corpus luteum"></div>
@@ -456,7 +457,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2, 3, 4], 3: [5, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

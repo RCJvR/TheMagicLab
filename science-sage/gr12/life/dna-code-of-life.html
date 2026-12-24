@@ -210,7 +210,9 @@
       <li><strong>Transcription</strong> — in the nucleus, the DNA code for a gene is copied into a molecule of <strong>messenger RNA (mRNA)</strong>, which then leaves the nucleus.</li>
       <li><strong>Translation</strong> — at a ribosome, the mRNA sequence is "read" three bases at a time. Each group of three bases is called a <strong>codon</strong>, and each codon specifies one particular amino acid. Amino acids are joined together in the order specified by the codons, building up a chain that folds into a functional protein.</li>
     </ul>
+      <p>RNA contains the base <strong>uracil (U)</strong> instead of thymine (T), so an A on the DNA pairs with a U on the mRNA. The two ends of a strand are called the 3' end and the 5' end. Paired strands run in opposite directions, so a DNA template that is read from 3' to 5' gives an mRNA strand that runs from 5' to 3'.</p>
     <div class="callout">Gene → mRNA (transcription) → protein (translation). This flow of information — DNA to RNA to protein — underlies how your genes determine your characteristics.</div>
+    <p>A <strong>mutation</strong> is a change in the sequence of bases in DNA. In a <strong>substitution</strong>, one base is replaced by another, so only one codon changes. If a base is inserted or deleted, all the codons after that point are read in different groups of three. This is a <strong>frameshift mutation</strong>. It usually changes many amino acids, and the protein often no longer works.</p>
 
     <h2>Mitochondrial DNA and stem cells</h2>
     <p>Most of a cell's DNA is found in the nucleus, but <strong>mitochondria</strong> also contain their own small circular DNA molecule. Mitochondrial DNA is passed down almost exclusively from mother to offspring (sperm mitochondria are not passed on at fertilisation), which makes it a useful tool for tracing <strong>matrilineal ancestry</strong> — the maternal line of a family, generations back.</p>
@@ -427,7 +429,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [3], 3: [2], 4: [4, 5, 6], 5: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

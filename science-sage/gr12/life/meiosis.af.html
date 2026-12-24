@@ -213,6 +213,8 @@
       <li>Die homoloë pare skei dan, en een volledige chromosoom (steeds as twee susterchromatiede) van elke paar beweeg na teenoorgestelde pole.</li>
     </ul>
     <p>Die onafhanklike wyse waarop elke homoloë paar hom rangskik en skei (onafhanklike assortering) voeg nog meer genetiese variasie tussen gamete by.</p>
+    <p>Elke homoloë paar kan op twee maniere rangskik, en elke paar doen dit onafhanklik van die ander. Om die aantal moontlike chromosoomkombinasies in die gamete te kry, vermenigvuldig jy 'n 2 vir elke paar met mekaar. Twee pare gee byvoorbeeld 2 × 2 = 4 kombinasies.</p>
+    <p>Elke deling het dieselfde vier fases as mitose: profase, metafase, anafase en telofase, met I of II om die deling aan te dui. In <strong>profase I</strong> vorm homoloë chromosome pare en vind oorkruising plaas, in <strong>metafase I</strong> lê die pare op die ewenaar, en in <strong>anafase I</strong> word die homoloë chromosome uitmekaar getrek. In <strong>anafase II</strong> word die susterchromatiede uitmekaar getrek.</p>
 
     <h2>Meiose II — susterchromatiede skei</h2>
     <p>Meiose II vind in beide voortvloeiende selle plaas en lyk baie soos mitose: die susterchromatiede van elke chromosoom skei en beweeg na teenoorgestelde pole. Geen verdere DNS-kopiëring vind plaas tussen Meiose I en II nie.</p>
@@ -359,7 +361,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 4: [5], 5: [4, 6], 6: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

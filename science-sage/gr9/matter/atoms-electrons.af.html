@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -281,6 +285,7 @@ input[type=range]{flex:1;accent-color:#fbbf24;cursor:pointer}
       <li>Elemente met 'n <strong>volle buitenste dop</strong> (soos He, Ne, Ar) is byna heeltemal onreaktief — hulle is die edelgasse.</li>
     </ul>
     <div class="callout"><strong>Die Oktetreël:</strong> Atome is geneig om op maniere te reageer wat hulle 'n volle buitenste dop van 8 elektrone gee (of 2 vir die eerste dop). Hierdie stabiele konfigurasie word 'n <em>edelgaskonfigurasie</em> genoem.</div>
+    <p>'n Atoom wat elektrone verloor of gewen het, word 'n <strong>ioon</strong> genoem. Elke elektron wat verloor word, gee die atoom een positiewe lading: as een elektron verloor word, vorm 'n 1+-ioon (Na⁺), en as drie verloor word, vorm 'n 3+-ioon (Al³⁺). Elke elektron wat gewen word, gee een negatiewe lading: as twee elektrone gewen word, vorm 'n 2−-ioon (O²⁻).</p>
 
     <h2>Die Periodieke Tabel en Elektronkonfigurasie</h2>
     <p>Die periodieke tabel is so gerangskik dat elektronkonfigurasie onmiddellik sigbaar is:</p>
@@ -510,7 +515,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0], 2: [1], 3: [4], 4: [3, 5], 5: [2, 6], 6: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

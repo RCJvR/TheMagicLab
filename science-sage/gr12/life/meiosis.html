@@ -213,6 +213,8 @@
       <li>The homologous pairs then separate, with one whole chromosome (still as two sister chromatids) from each pair moving to opposite poles.</li>
     </ul>
     <p>The independent way each homologous pair lines up and separates (independent assortment) adds even more genetic variation between gametes.</p>
+    <p>Each homologous pair can line up in two ways, and every pair does so independently of the others. To find the number of possible chromosome combinations in the gametes, multiply 2 by itself once for each pair. For example, two pairs give 2 × 2 = 4 combinations.</p>
+    <p>Each division has the same four phases as mitosis: prophase, metaphase, anaphase and telophase, numbered I or II for the division. In <strong>prophase I</strong> homologous chromosomes pair up and cross over, in <strong>metaphase I</strong> the pairs line up at the equator, and in <strong>anaphase I</strong> the homologous chromosomes are pulled apart. In <strong>anaphase II</strong> the sister chromatids are pulled apart.</p>
 
     <h2>Meiosis II — sister chromatids separate</h2>
     <p>Meiosis II happens in both resulting cells and closely resembles mitosis: the sister chromatids of each chromosome separate and move to opposite poles. No further DNA copying happens between Meiosis I and II.</p>
@@ -359,7 +361,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 4: [5], 5: [4, 6], 6: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

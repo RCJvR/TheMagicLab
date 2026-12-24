@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-7.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script src="/assets/stickers.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
@@ -287,6 +291,7 @@
     <h2><span class="num">4</span> The solar water heater</h2>
     <p class="big-idea">A <strong>solar water heater</strong> uses all three kinds of heat transfer, and insulation too.</p>
     <p>The Sun’s rays heat a dark panel on the roof. The heat moves through metal pipes into the water. The warm water rises into a tank with a thick layer of foam around it, and is still hot in the evening.</p>
+    <p>The colour of a surface matters when it is heated by radiation. Dark, dull surfaces <strong>absorb</strong> radiant heat well, but light and shiny surfaces <strong>reflect</strong> more of it.</p>
     <button class="to-sim" onclick="goSim('sim-solar')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Find the heat transfers</button>
   </div>
 </div>
@@ -532,7 +537,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

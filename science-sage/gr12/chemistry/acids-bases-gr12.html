@@ -260,6 +260,7 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
       </tbody>
     </table>
     <div class="callout"><strong>Half-equivalence point:</strong> When exactly half the weak acid has been neutralised, [HA] = [A<sup>&minus;</sup>]. Substituting into K<sub>a</sub> = [H<sup>+</sup>][A<sup>&minus;</sup>]/[HA] gives [H<sup>+</sup>] = K<sub>a</sub>, so <strong>pH = pK<sub>a</sub></strong> at the half-equivalence point. This is the centre of the buffer region.</div>
+    <p>The pH at the equivalence point depends on the salt that has formed. <strong>Hydrolysis</strong> is the reaction of an ion of the salt with water. The conjugate base of a weak acid accepts protons from water and forms OH⁻ ions, so the solution is basic. The conjugate acid of a weak base donates protons to water and forms H₃O⁺ ions, so the solution is acidic. The ions of a strong acid and a strong base do not hydrolyse, so that solution is neutral.</p>
 
     <div class="ieb-block ieb-exam">
       <div class="ieb-block-title">IEB exam content: calculations with K<sub>a</sub> and K<sub>b</sub></div>
@@ -534,7 +535,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [1], 3: [0], 4: [5], 5: [2, 6], 6: [3, 4, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

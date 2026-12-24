@@ -1,2 +1,4 @@
 { "dir": "matter", "slug": "separating-mixtures", "num": 10, "term": 2, "bodyClass": "third-yellow", "head": ["/assets/explore/gr7-kit.js"],
-  "strand": { "en": "Matter &amp; Materials", "af": "Materie en Materiale" } }
+  "strand": { "en": "Matter &amp; Materials", "af": "Materie en Materiale" },
+  "checks": "{ 0: [0, 1], 1: [2, 3], 2: [4, 5] }"
+}

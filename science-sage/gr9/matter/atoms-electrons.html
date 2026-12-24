@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -281,6 +285,7 @@ input[type=range]{flex:1;accent-color:#fbbf24;cursor:pointer}
       <li>Elements with a <strong>full outer shell</strong> (like He, Ne, Ar) are almost completely unreactive — they are the noble gases.</li>
     </ul>
     <div class="callout"><strong>The Octet Rule:</strong> Atoms tend to react in ways that give them a full outer shell of 8 electrons (or 2 for the first shell). This stable configuration is called a <em>noble gas configuration</em>.</div>
+    <p>An atom that has lost or gained electrons is called an <strong>ion</strong>. Each electron lost gives the atom one positive charge, so losing one electron makes a 1+ ion (Na⁺) and losing three makes a 3+ ion (Al³⁺). Each electron gained gives it one negative charge, so gaining two electrons makes a 2− ion (O²⁻).</p>
 
     <h2>The Periodic Table &amp; Electron Configuration</h2>
     <p>The periodic table is arranged so that electron configuration is immediately visible:</p>
@@ -510,7 +515,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0], 2: [1], 3: [4], 4: [3, 5], 5: [2, 6], 6: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

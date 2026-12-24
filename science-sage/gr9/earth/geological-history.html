@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -210,6 +214,7 @@
       <li><strong>Index fossils</strong> allow correlation of rock layers from different locations.</li>
     </ul>
     <p><strong>Absolute dating</strong> gives an actual age in years, using <strong>radiometric dating</strong>. Radioactive elements decay at a known, constant rate (their <em>half-life</em>). By measuring how much of the original radioactive element remains versus how much has decayed, scientists can calculate the age of the rock.</p>
+    <p>The <strong>half-life</strong> is the time it takes for half of a radioactive element to decay. After one half-life, 50% of it is left. After two half-lives, half of that is left (25%), and after three half-lives 12.5% is left. To find the age, multiply the number of half-lives by the length of one half-life.</p>
     <ul>
       <li><strong>Carbon-14 (¹⁴C):</strong> Half-life ~5 730 years. Used for relatively recent organic material (up to ~50 000 years old).</li>
       <li><strong>Uranium-Lead:</strong> Half-life billions of years. Used for ancient igneous and metamorphic rocks (dating Earth's oldest rocks at ~4 billion years).</li>
@@ -423,7 +428,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [1], 1: [0], 4: [2, 3], 5: [5, 6], 6: [4, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

@@ -188,7 +188,7 @@
     <h2>Katrolblok-stelsels (katrolstelsel)</h2>
     <p>'n <strong>Katrolstelsel (takelblok)</strong> kombineer verskeie vaste en beweegbare katrolle (in "blokke" gemonteer) met een aaneenlopende tou wat daardeur ryg. Hoe meer <strong>lasdraende tou-gedeeltes</strong> die beweegbare blok ondersteun, hoe groter die meganiese voordeel — elke ekstra tou-gedeelte deel die las tussen meer stringe.</p>
     <div class="callout"><strong>Vuistreël:</strong> Meganiese Voordeel ≈ die aantal tou-gedeeltes wat die beweegbare katrolblok direk ondersteun. Twee ondersteunende toue gee MV ≈ 2; drie ondersteunende toue gee MV ≈ 3, en so meer. Dis hoe hyskrane en enjinhystoestelle laste optel wat veel swaarder is as wat 'n persoon direk sou kon trek.</div>
-    <div class="fig-wrap"><canvas class="fig-canvas" id="figBlock" height="260"></canvas><div class="fig-caption">2-katrol-blok-en-takel — vier tou-gedeeltes dra die beweegbare blok</div></div>
+    <div class="fig-wrap"><canvas class="fig-canvas" id="figBlock" height="260"></canvas><div class="fig-caption">Blok-en-takel — vier tou-gedeeltes dra die beweegbare blok</div></div>
     <table class="compare-table">
       <thead><tr><th>Stelsel</th><th>Lasdraende toue</th><th>Ong. MV</th></tr></thead>
       <tbody>
@@ -400,7 +400,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3, 4], 3: [5] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3, 4, 5] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

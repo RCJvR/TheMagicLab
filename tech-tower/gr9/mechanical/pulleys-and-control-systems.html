@@ -188,7 +188,7 @@
     <h2>Pulley block systems (block and tackle)</h2>
     <p>A <strong>block and tackle</strong> combines several fixed and moveable pulleys (mounted in "blocks") with one continuous rope threaded through them. The more <strong>load-bearing rope sections</strong> supporting the moveable block, the greater the mechanical advantage — each extra rope section shares the load between more strands.</p>
     <div class="callout"><strong>Rule of thumb:</strong> Mechanical Advantage ≈ the number of rope sections directly supporting the moveable pulley block. Two supporting ropes give MA ≈ 2; three supporting ropes give MA ≈ 3, and so on. This is how cranes and engine hoists lift loads far heavier than a person could pull directly.</div>
-    <div class="fig-wrap"><canvas class="fig-canvas" id="figBlock" height="260"></canvas><div class="fig-caption">2-pulley block and tackle — four rope sections support the moveable block</div></div>
+    <div class="fig-wrap"><canvas class="fig-canvas" id="figBlock" height="260"></canvas><div class="fig-caption">Block and tackle — four rope sections support the moveable block</div></div>
     <table class="compare-table">
       <thead><tr><th>System</th><th>Load-bearing ropes</th><th>Approx. MA</th></tr></thead>
       <tbody>
@@ -400,7 +400,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3, 4], 3: [5] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3, 4, 5] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

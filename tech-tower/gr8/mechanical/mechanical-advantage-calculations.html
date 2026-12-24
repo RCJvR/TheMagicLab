@@ -200,7 +200,7 @@
     <h2>Calculating mechanical advantage for gears</h2>
     <p>For gears, we calculate MA using the ratio of teeth or the ratio of gear wheel diameters, instead of load and effort arms:</p>
     <div class="key-fact">MA = Driven gear teeth &divide; Driver gear teeth &nbsp;&nbsp;=&nbsp;&nbsp; Driven diameter &divide; Driver diameter</div>
-    <p>The <strong>velocity ratio (VR)</strong> works the opposite way around — it tells you how many times the driver must turn to turn the driven gear once:</p>
+    <p>The <strong>velocity ratio (VR)</strong> works the opposite way around — it tells you how many times the driven gear turns for each turn of the driver:</p>
     <div class="key-fact">VR = Driver gear teeth &divide; Driven gear teeth</div>
     <div class="callout"><strong>Worked example:</strong> A driver gear has 12 teeth and meshes with a driven gear of 36 teeth. MA = 36 &divide; 12 = <strong>3</strong> (force is tripled). VR = 12 &divide; 36 = <strong>0.33</strong>, meaning the driven gear turns at one-third the speed of the driver — three times slower, but three times stronger.</div>
 
@@ -449,7 +449,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2, 3], 3: [4], 5: [5, 6] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

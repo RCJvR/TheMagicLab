@@ -189,6 +189,7 @@
 
     <h2>Three types of skeleton</h2>
     <p>Different animal groups have evolved different solutions. Compare all three in the Explore tab.</p>
+    <p>An <strong>exoskeleton</strong> is on the outside of the body. It is rigid, so it cannot grow with the animal. The animal must shed it from time to time, which is called <strong>moulting</strong>, and its body is soft and unprotected until the new casing hardens. An <strong>endoskeleton</strong> is inside the body. It is living tissue that grows with the animal, so it is never shed.</p>
     <table class="compare-table">
       <thead><tr><th>Type</th><th>Description</th><th>Example</th></tr></thead>
       <tbody>
@@ -417,7 +418,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2, 4], 3: [3, 5, 6], 4: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

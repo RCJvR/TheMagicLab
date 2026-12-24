@@ -216,6 +216,7 @@
       <li><strong>Shear</strong> — two forces acting in opposite directions, sliding past each other (like scissors cutting paper).</li>
     </ul>
     <div class="key-fact">Ties are in tension. Struts are in compression. That's why they're named differently!</div>
+    <p>In a loaded king post truss, the rafters and struts are pushed, so they are in <strong>compression</strong>. The tie beam is stretched, because it stops the feet of the rafters from spreading apart. The king post looks like a pillar, but it hangs from the top of the truss and holds up the middle of the tie beam so that it does not sag. The tie beam and the king post are therefore both in <strong>tension</strong>.</p>
 
     <h2>Case study: electrical pylons</h2>
     <p>Pylon designs vary widely, but they all solve the same problem: holding heavy power lines high above the ground, safely, in wind. Look closely at any pylon and you'll see a lattice of small triangles rather than large open squares. This is <strong>triangulation</strong> — a triangle is the only shape that cannot change shape without one of its sides changing length, so triangulated frames resist twisting and bending far better than a frame of squares. The diagonal <strong>cross-bracing</strong> members convert what would be a wobbly rectangle into two rigid triangles.</p>
@@ -544,7 +545,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0], 2: [1, 2], 4: [3, 4], 5: [5], 6: [6], 7: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

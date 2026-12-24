@@ -220,6 +220,7 @@
 
     <h2>Lenz’s law check, and the generator coil</h2>
     <p><strong>Lenz’s law:</strong> the induced current flows in a direction that opposes the change that caused it. In worked example 2, the current in the rod experiences a force (motor effect) to the <strong>left</strong> — opposing the motion — which confirms the direction.</p>
+    <p>This follows from the <strong>conservation of energy</strong>. If the induced current helped the change instead, the conductor would speed up on its own and electrical energy would come from nothing. Because the current opposes the change, work must be done to keep the conductor moving, and this work is converted to electrical energy.</p>
 <p>In an AC generator, the emf is <strong>maximum</strong> when the plane of the coil is <strong>parallel</strong> to the field (the sides cut field lines fastest, flux changing fastest) and <strong>zero</strong> when the plane is <strong>perpendicular</strong> to the field (flux maximum, not changing). Slip rings give AC; a split-ring commutator gives DC.</p>
 
   </div>
@@ -312,7 +313,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1, 2, 3], 2: [4], 3: [5, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

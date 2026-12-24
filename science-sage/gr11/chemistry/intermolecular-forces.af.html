@@ -261,6 +261,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 
     <h2>Effek van IMK-sterkte op Kookpunt</h2>
     <p>Kook is die proses waardeur 'n vloeistof na 'n gas omgeskakel word — dit vereis genoeg energie om die IMK wat molekules saambind, te oorkom. Daarom: <strong>sterker IMK → hoër kookpunt</strong>. Groter molekules het ook meer elektrone, wat lei tot sterker LDK en hoër kookpunte selfs in nie-polêre stowwe.</p>
+    <p>Die vorm van 'n molekule tel ook. Lang, onvertakte molekules raak oor 'n groot oppervlakarea aan hul buurmolekules, wat die LDK sterker maak. Vertakte molekules is meer kompak en raak oor 'n kleiner area aan mekaar, en dus het hulle by dieselfde molêre massa swakker LDK en 'n laer kookpunt.</p>
 
     <div class="callout">
       <strong>Kookpunt-afwyking van waterstofhalogenied:</strong> Die algemene tendens van HCl tot HI is HCl &lt; HBr &lt; HI — LDK neem toe met molêre massa. MAAR HF het 'n abnormaal hoë KP (19,5°C) ondanks die feit dat dit die laagste molêre massa in die groep het, omdat HF-molekules <strong>waterstofbindings</strong> (F–H···F) vorm. Hierdie veel sterker IMK vereis baie meer energie om te oorkom.
@@ -616,7 +617,7 @@ window.setWaterState = setWaterState;
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: nscQs.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: nscQs.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4, 6], 5: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

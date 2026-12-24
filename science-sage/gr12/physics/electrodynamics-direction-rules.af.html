@@ -220,6 +220,7 @@
 
     <h2>Kontrole met Lenz se wet, en die generatorspoel</h2>
     <p><strong>Lenz se wet:</strong> die geïnduseerde stroom vloei in ’n rigting wat die verandering wat dit veroorsaak het, teenwerk. In uitgewerkte voorbeeld 2 ondervind die stroom in die staaf ’n krag (motoreffek) na <strong>links</strong> — teen die beweging in — wat die rigting bevestig.</p>
+    <p>Dit volg uit die <strong>behoud van energie</strong>. As die geïnduseerde stroom die verandering eerder gehelp het, sou die geleier vanself versnel en sou elektriese energie uit niks ontstaan. Omdat die stroom die verandering teenwerk, moet arbeid verrig word om die geleier aan die beweeg te hou, en hierdie arbeid word in elektriese energie omgeskakel.</p>
 <p>In ’n WS-generator is die emk <strong>maksimum</strong> wanneer die vlak van die spoel <strong>parallel</strong> aan die veld is (die sye sny veldlyne die vinnigste, vloed verander die vinnigste) en <strong>nul</strong> wanneer die vlak <strong>loodreg</strong> op die veld is (vloed maksimum, verander nie). Sleepringe gee WS; ’n splitringkommutator gee GS.</p>
 
   </div>
@@ -312,7 +313,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5], 3: [6, 7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1, 2, 3], 2: [4], 3: [5, 6, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

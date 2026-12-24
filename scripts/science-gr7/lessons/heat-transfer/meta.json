@@ -1,2 +1,4 @@
 { "dir": "energy", "slug": "heat-transfer", "num": 18, "term": 3, "bodyClass": "third-blue", "head": ["/assets/explore/gr7-kit.js"],
-  "strand": { "en": "Energy &amp; Change", "af": "Energie en Verandering" } }
+  "strand": { "en": "Energy &amp; Change", "af": "Energie en Verandering" },
+  "checks": "{ 0: [0, 1], 2: [2, 4], 3: [3, 5] }"
+}

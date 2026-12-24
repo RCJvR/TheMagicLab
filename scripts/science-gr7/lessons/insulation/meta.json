@@ -1,2 +1,4 @@
 { "dir": "energy", "slug": "insulation", "num": 19, "term": 3, "bodyClass": "third-green", "head": ["/assets/explore/gr7-kit.js"],
-  "strand": { "en": "Energy &amp; Change", "af": "Energie en Verandering" } }
+  "strand": { "en": "Energy &amp; Change", "af": "Energie en Verandering" },
+  "checks": "{ 0: [0, 1], 1: [2, 3], 2: [4], 3: [5] }"
+}

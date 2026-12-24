@@ -248,6 +248,7 @@
       <li>Changing the area of the coil (A)</li>
     </ul>
     <p><strong>To increase the induced EMF:</strong> increase N (more turns), increase B (stronger magnet), decrease Δt (move faster), increase A (larger coil).</p>
+    <p>A straight conductor that moves through a magnetic field also has an EMF induced in it. If a rod of length L slides at speed v on rails that form a closed circuit, the area of the circuit changes by Lv every second. When the rod, its motion and the field B are all perpendicular to one another, the flux changes by BLv every second, so <strong>|ε| = BLv</strong>.</p>
 
     <h2>Lenz's Law</h2>
     <p>The induced current flows in a direction such that its magnetic effect <strong>opposes the change in flux</strong> that caused it. This is a consequence of the law of conservation of energy.</p>
@@ -438,7 +439,7 @@ renderPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: NSC_QS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: NSC_QS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.fb) }; }), sections: { 1: [0, 2], 2: [1], 3: [3, 6], 4: [4, 5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

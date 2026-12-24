@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -214,6 +218,7 @@
       <li>When cells are connected <strong>in series</strong> (positive to negative, end to end), their voltages <strong>add up</strong> — e.g. two 1.5 V cells in series give 3 V.</li>
     </ul>
     <div class="callout"><strong>EMF (electromotive force)</strong> is the energy the cell gives to each unit of charge that passes through it — this is what we measure as the cell's voltage when no current is flowing.</div>
+    <p>All the cells in a series battery must face the same way. A cell that is put in backwards pushes against the others, so its voltage is <strong>subtracted</strong> from the total instead of added.</p>
 
     <h2>Resistance</h2>
     <p><strong style="color:#fcd34d">Resistance</strong> is the opposition a material offers to the flow of electric current, measured in <strong>ohms (Ω)</strong>. Resistance is caused by collisions between the moving electrons and the particles of the conductor, which convert some electrical energy into heat.</p>
@@ -460,7 +465,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3, 4], 4: [6], 5: [5, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

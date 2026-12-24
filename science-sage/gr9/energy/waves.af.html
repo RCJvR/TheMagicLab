@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -231,6 +235,7 @@
     <div class="formula">T = 1 / f &nbsp;&nbsp;·&nbsp;&nbsp; v = f × λ</div>
     <p>'n Hoër amplitude beteken meer energie. 'n Hoër frekwensie beteken 'n korter golflengte (vir 'n gegewe golfspoed). Periode en frekwensie is wederkerig aan mekaar.</p>
     <div class="key-fact">Voorbeeld: Klankgolf met f = 440 Hz en v = 340 m/s → λ = v/f = 340/440 ≈ 0,77 m</div>
+    <p>By klankgolwe bepaal die amplitude die <strong>hardheid</strong>: 'n groter amplitude gee 'n harder klank. Die frekwensie bepaal die <strong>toonhoogte</strong>: 'n hoër frekwensie gee 'n hoër noot.</p>
 
     <h2>Golfgedrag</h2>
     <ul>
@@ -445,7 +450,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0], 2: [1, 2], 4: [3, 4, 5, 6], 5: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

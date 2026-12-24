@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -307,6 +311,7 @@ input[type=range]{flex:1;accent-color:#fbbf24;cursor:pointer}
       </tbody>
     </table>
     <p>Universal indicator is a mixture of several indicators that gives a full range of colours across the pH scale, making it possible to estimate pH values rather than just distinguishing acid from base.</p>
+    <p>With universal indicator, red shows a strong acid (about pH 0 to 2). Orange (about pH 3 to 4) and yellow (about pH 5 to 6) show weaker acids. Blue shows a weak alkali and violet a strong alkali.</p>
 
     <h2>Neutralisation</h2>
     <p><strong>Neutralisation</strong> is the reaction between an acid and a base to produce a <strong>salt</strong> and <strong>water</strong>. The H⁺ ions from the acid combine with the OH⁻ ions from the base to form water:</p>
@@ -590,7 +595,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4, 5], 4: [6], 5: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 2: [3], 3: [1, 4], 4: [2, 5, 6], 5: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

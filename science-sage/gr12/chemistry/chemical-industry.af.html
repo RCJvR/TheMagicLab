@@ -193,6 +193,7 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
       </tbody>
     </table>
     <div class="callout"><strong>Sleutelinsig &mdash; Kompromie tussen tempo en opbrengs:</strong> Lae temperatuur maksimeer opbrengs (K<sub>c</sub> neem toe soos T daal vir 'n eksotermiese reaksie) maar die tempo word onaanvaarbaar stadig. Hoë temperatuur verhoog tempo maar verlaag opbrengs. 'n <em>Kompromie</em>-temperatuur van ~450&deg;C met 'n ysterkatalisator gee 'n industrieel aanvaarbare tempo met 'n redelike opbrengs (&sim;15&ndash;25% per deurgang, verbeter deur herwinning).</div>
+    <p>Moenie die ewewigsposisie met Kc verwar nie. 'n Verandering in druk of konsentrasie kan die ewewigsposisie verskuif en so die opbrengs verander, maar <strong>slegs 'n verandering in temperatuur verander die waarde van Kc</strong> vir 'n reaksie.</p>
 
     <h2 style="font-size:17px">Gebruike van Ammoniak</h2>
     <ul>
@@ -515,7 +516,7 @@ updateHaber();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 2: [0, 1, 3], 4: [2, 4, 5], 5: [6], 6: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

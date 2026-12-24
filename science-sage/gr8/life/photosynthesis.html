@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -331,7 +335,7 @@ function resizeCanvas(){} function setMode(){} function calcRate(){} function ge
 const QUESTIONS = [
   {text:'Where does photosynthesis take place inside a plant cell?',opts:['Mitochondria','Nucleus','Chloroplasts','Ribosomes'],ans:2,exp:'Photosynthesis takes place in the chloroplasts — organelles containing the green pigment chlorophyll, which absorbs sunlight energy to drive the reaction.'},
   {text:'Which of the following is a PRODUCT of photosynthesis?',opts:['Carbon dioxide','Water','Glucose','ATP'],ans:2,exp:'Glucose (C₆H₁₂O₆) and oxygen are the two products of photosynthesis. CO₂ and water are the reactants (raw materials) that go INTO the reaction.'},
-  {text:'A learner raises the temperature of water around an Elodea plant from 25°C to 45°C. What will happen to the rate of photosynthesis?',opts:['It will increase steadily','It will remain unchanged','It will first increase then decrease sharply','It will decrease immediately'],ans:2,exp:'Photosynthesis is controlled by enzymes. The rate increases slightly with temperature up to about 25–30°C, then drops sharply above ~40°C as the enzymes denature (change shape and stop working).'},
+  {text:'A learner raises the temperature of water around an Elodea plant from 15°C to 45°C. What will happen to the rate of photosynthesis?',opts:['It will increase steadily','It will remain unchanged','It will first increase then decrease sharply','It will decrease immediately'],ans:2,exp:'Photosynthesis is controlled by enzymes. The rate increases slightly with temperature up to about 25–30°C, then drops sharply above ~40°C as the enzymes denature (change shape and stop working).'},
   {text:'What is ATP?',opts:['A type of sugar made during photosynthesis','The energy currency of the cell, produced during respiration','A pigment that absorbs light','A waste product of anaerobic respiration'],ans:1,exp:'ATP (adenosine triphosphate) is the energy currency of the cell. It is produced during cellular respiration and used to power virtually all cell activities.'},
   {text:'Which type of respiration produces lactic acid as a byproduct?',opts:['Aerobic respiration in plants','Anaerobic respiration in animals','Aerobic respiration in animals','Anaerobic respiration in yeast'],ans:1,exp:'Anaerobic respiration in animals (when oxygen is unavailable, e.g. during intense exercise) produces lactic acid. Yeast instead produces ethanol and CO₂ during anaerobic respiration.'},
   {text:'How does photosynthesis contribute to the carbon cycle?',opts:['By releasing CO₂ into the atmosphere','By absorbing CO₂ from the atmosphere and storing carbon in glucose','By breaking down dead organic matter','By producing CO₂ as a waste product'],ans:1,exp:'Photosynthesis removes CO₂ from the atmosphere and stores carbon in organic molecules (glucose and its derivatives). This is one of the key processes that keeps atmospheric CO₂ levels in balance.'},
@@ -389,7 +393,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2], 3: [3], 4: [4], 6: [5] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

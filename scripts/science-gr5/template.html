@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="{{LANG}}">
 <head>
-<script src="/assets/theme.js"></script>
+<script src="/assets/theme.js"></script>{{LAYOUT}}
 <script src="/assets/stickers.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
@@ -347,7 +347,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4, 5] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: {{CHECKS}} };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

@@ -227,6 +227,7 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
       <li><strong>Position isomers:</strong> Same functional group in different positions (e.g. propan-1-ol vs propan-2-ol).</li>
       <li><strong>Functional group isomers:</strong> Different functional groups with the same formula (e.g. ethanol CH<sub>3</sub>CH<sub>2</sub>OH vs methoxymethane CH<sub>3</sub>OCH<sub>3</sub>).</li>
     </ul>
+      <p>A carbon chain can also close into a ring. An alkane with one ring is called a <strong>cycloalkane</strong>. It has the general formula CₙH₂ₙ, the same as an alkene with one double bond. A cycloalkane and an alkene with the same number of carbon atoms belong to different homologous series, so they are classed as functional group isomers.</p>
     <p><strong>Geometric isomers</strong> arise from restricted rotation around a C=C double bond. When both carbons of a double bond carry two different groups:</p>
     <ul>
       <li><strong>cis-</strong> isomer: same groups on the same side of the double bond.</li>
@@ -541,7 +542,7 @@ drawMolecule();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7] } };
+  window.ML_SECTION_CHECKS = { questions: NSC_QUESTIONS.map(function (q) { return { text: strip(q.q), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 2: [0], 3: [1], 5: [2, 4], 6: [3, 5, 6], 7: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

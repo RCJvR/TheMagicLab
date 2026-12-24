@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -213,6 +217,7 @@
 
     <h2>The eight planets</h2>
     <p>The planets are divided into two groups: <strong>inner (terrestrial) planets</strong> — rocky, closer to the Sun — and <strong>outer (gas/ice giant) planets</strong> — much larger, farther away.</p>
+    <p><strong>Jupiter</strong> is the largest planet of all: its mass is more than twice the mass of all the other planets together. <strong>Mercury</strong> is the smallest planet.</p>
     <table class="planets-table">
       <thead><tr><th>#</th><th>Planet</th><th>Type</th><th>Approx. distance from Sun</th><th>Moons</th></tr></thead>
       <tbody>
@@ -227,10 +232,12 @@
       </tbody>
     </table>
     <div class="key-fact">Mnemonic: My Very Energetic Mother Just Served Us Nachos (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune)</div>
+    <p>A planet's temperature depends on its atmosphere as well as its distance from the Sun. A thick carbon dioxide (CO₂) atmosphere, like that of <strong>Venus</strong>, traps heat. This is called the <strong>greenhouse effect</strong>. <strong>Mercury</strong> has almost no atmosphere, so its heat escapes into space and its nights are extremely cold.</p>
 
     <h2>Gravity and orbits</h2>
     <p><strong>Gravity</strong> is the force of attraction between objects with mass. The Sun's enormous gravity keeps the planets in their nearly circular <strong>orbits</strong>. Planets closer to the Sun orbit faster and have shorter orbital periods (years).</p>
     <p>Earth's orbital period is <strong>365.25 days</strong> (one year). Mercury takes only 88 Earth days to orbit the Sun; Neptune takes 165 Earth years!</p>
+    <p>The Sun's gravitational pull gets weaker with distance. A planet far from the Sun therefore moves more slowly, and it also has a longer path to travel around the Sun. Both of these make its year longer.</p>
     <div class="callout"><strong>Planets orbit in the same direction</strong> — counter-clockwise when viewed from above Earth's north pole. This is because they all formed from the same rotating cloud of gas.</div>
 
     <h2>The asteroid belt and dwarf planets</h2>
@@ -363,7 +370,7 @@ window.addEventListener('resize',()=>{ if(document.getElementById('tab-explore')
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2, 3], 2: [4], 3: [5, 6], 4: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1, 2], 2: [4], 3: [3, 5, 6], 4: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

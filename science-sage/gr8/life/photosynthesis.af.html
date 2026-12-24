@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-8.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -331,7 +335,7 @@ function resizeCanvas(){} function setMode(){} function calcRate(){} function ge
 const QUESTIONS = [
   {text:'Waar vind fotosintese binne \'n plantsel plaas?',opts:['Mitochondria','Kern','Chloroplaste','Ribosome'],ans:2,exp:'Fotosintese vind plaas in die chloroplaste — organelle wat die groen pigment chlorofil bevat, wat sonligenergie absorbeer om die reaksie aan te dryf.'},
   {text:'Watter een van die volgende is \'n PRODUK van fotosintese?',opts:['Koolstofdioksied','Water','Glukose','ATP'],ans:2,exp:'Glukose (C₆H₁₂O₆) en suurstof is die twee produkte van fotosintese. CO₂ en water is die reaktante (grondstowwe) wat IN die reaksie ingaan.'},
-  {text:'\'n Leerder verhoog die temperatuur van die water rondom \'n Elodea-plant van 25°C na 45°C. Wat sal met die tempo van fotosintese gebeur?',opts:['Dit sal gestadig toeneem','Dit sal onveranderd bly','Dit sal eers toeneem en dan skerp afneem','Dit sal onmiddellik afneem'],ans:2,exp:'Fotosintese word deur ensieme beheer. Die tempo neem effens toe met temperatuur tot ongeveer 25–30°C, en daal dan skerp bo ~40°C namate die ensieme denatureer (van vorm verander en ophou werk).'},
+  {text:'\'n Leerder verhoog die temperatuur van die water rondom \'n Elodea-plant van 15°C na 45°C. Wat sal met die tempo van fotosintese gebeur?',opts:['Dit sal gestadig toeneem','Dit sal onveranderd bly','Dit sal eers toeneem en dan skerp afneem','Dit sal onmiddellik afneem'],ans:2,exp:'Fotosintese word deur ensieme beheer. Die tempo neem effens toe met temperatuur tot ongeveer 25–30°C, en daal dan skerp bo ~40°C namate die ensieme denatureer (van vorm verander en ophou werk).'},
   {text:'Wat is ATP?',opts:['\'n Tipe suiker wat tydens fotosintese gevorm word','Die energie-"geldeenheid" van die sel, geproduseer tydens respirasie','\'n Pigment wat lig absorbeer','\'n Afvalproduk van anaërobiese respirasie'],ans:1,exp:'ATP (adenosientrifosfaat) is die energie-"geldeenheid" van die sel. Dit word tydens sellulêre respirasie geproduseer en gebruik om byna alle selaktiwiteite aan te dryf.'},
   {text:'Watter tipe respirasie produseer melksuur as \'n neweproduk?',opts:['Aërobiese respirasie in plante','Anaërobiese respirasie in diere','Aërobiese respirasie in diere','Anaërobiese respirasie in gis'],ans:1,exp:'Anaërobiese respirasie in diere (wanneer suurstof nie beskikbaar is nie, bv. tydens intense oefening) produseer melksuur. Gis produseer eerder etanol en CO₂ tydens anaërobiese respirasie.'},
   {text:'Hoe dra fotosintese by tot die koolstofsiklus?',opts:['Deur CO₂ in die atmosfeer vry te stel','Deur CO₂ uit die atmosfeer op te neem en koolstof in glukose te stoor','Deur dooie organiese materiaal af te breek','Deur CO₂ as \'n afvalproduk te produseer'],ans:1,exp:'Fotosintese verwyder CO₂ uit die atmosfeer en stoor koolstof in organiese molekules (glukose en sy afgeleides). Dit is een van die sleutelprosesse wat atmosferiese CO₂-vlakke in balans hou.'},
@@ -389,7 +393,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 1: [0, 1], 2: [2], 3: [3], 4: [4], 6: [5] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

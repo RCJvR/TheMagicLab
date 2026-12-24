@@ -2,6 +2,10 @@
 <html lang="af">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -210,6 +214,7 @@
       <li><strong>Indeksfossiele</strong> maak dit moontlik om gesteentelae van verskillende plekke met mekaar te korreleer.</li>
     </ul>
     <p><strong>Absolute datering</strong> gee 'n werklike ouderdom in jare, deur gebruik te maak van <strong>radiometriese datering</strong>. Radioaktiewe elemente verval teen 'n bekende, konstante tempo (hul <em>halfleeftyd</em>). Deur te meet hoeveel van die oorspronklike radioaktiewe element oorbly teenoor hoeveel verval het, kan wetenskaplikes die ouderdom van die gesteente bereken.</p>
+    <p>Die <strong>halfleeftyd</strong> is die tyd wat dit neem vir die helfte van 'n radioaktiewe element om te verval. Ná een halfleeftyd is 50% daarvan oor. Ná twee halfleeftye is die helfte daarvan oor (25%), en ná drie halfleeftye is 12,5% oor. Om die ouderdom te kry, vermenigvuldig jy die aantal halfleeftye met die lengte van een halfleeftyd.</p>
     <ul>
       <li><strong>Koolstof-14 (¹⁴C):</strong> Halfleeftyd ~5 730 jaar. Word gebruik vir relatief onlangse organiese materiaal (tot ~50 000 jaar oud).</li>
       <li><strong>Uraan-lood:</strong> Halfleeftyd miljarde jare. Word gebruik vir antieke stollings- en metamorfe gesteentes (dateer die Aarde se oudste gesteentes op ~4 miljard jaar).</li>
@@ -423,7 +428,7 @@ buildPractice();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0, 1], 1: [2], 2: [3], 3: [4], 4: [5], 5: [6], 6: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [1], 1: [0], 4: [2, 3], 5: [5, 6], 6: [4, 7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>

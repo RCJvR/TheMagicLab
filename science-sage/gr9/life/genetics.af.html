@@ -2,6 +2,10 @@
 <html lang="af">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/building/data.js"></script>
+<script src="/assets/building/exhibits-9.js"></script>
+<script src="/assets/building/lesson.js"></script>
+<script src="/assets/posters/lesson.js"></script>
 <script defer src="/assets/lesson-toc.js"></script>
 <link rel="stylesheet" href="/assets/lesson-progress.css">
 <script defer src="/assets/lesson-progress.js"></script>
@@ -217,6 +221,7 @@
 
     <h2>Gregor Mendel</h2>
     <p><strong>Gregor Mendel</strong> (1822–1884) was 'n Oostenrykse monnik wat die basiese beginsels van oorerwing ontdek het deur ertjieplante versigtig te kruisbevrug en die resultate oor baie jare aan te teken. Hy het eienskappe soos saadkleur, saadvorm, planthoogte en peulkleur nagevors. Sy werk is grotendeels tydens sy leeftyd geïgnoreer, maar word nou as die grondslag van genetika erken. Sy bevindings het tot twee wette gelei: die <strong>Wet van Segregasie</strong> (allele skei wanneer gamete vorm) en die <strong>Wet van Onafhanklike Assortering</strong> (gene vir verskillende eienskappe word onafhanklik oorgeërf).</p>
+    <p>Wanneer twee dinge onafhanklik oorgeërf word, kry jy die kans dat <strong>albei</strong> gebeur deur die twee afsonderlike kanse te vermenigvuldig. Byvoorbeeld, 'n 1/2-kans op een eienskap en 'n 1/4-kans op 'n ander gee 'n 1/2 × 1/4 = 1/8-kans om albei te hê.</p>
 
     <h2>Kodominansie</h2>
     <p>By <strong>kodominansie</strong> is geen alleel dominant of resessief nie — <em>albei</em> word ten volle in die fenotipe uitgedruk. Die beste voorbeeld is die <strong>ABO-bloedgroepstelsel</strong>: 'n persoon met genotipe I<sup>A</sup>I<sup>B</sup> het bloedgroep AB, wat gelyktydig beide A- en B-antigene op rooibloedselle toon.</p>
@@ -409,7 +414,7 @@ drawPunnett();
 <script>
 (function () {
   function strip(s) { return String(s == null ? '' : s).replace(/<[^>]+>/g, ''); }
-  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 0: [0], 1: [1], 2: [2], 3: [3], 5: [4], 6: [5], 7: [6], 8: [7] } };
+  window.ML_SECTION_CHECKS = { questions: QUESTIONS.map(function (q) { return { text: strip(q.text), opts: q.opts.map(strip), ans: q.ans, exp: strip(q.exp) }; }), sections: { 2: [0, 1], 3: [3], 4: [2], 6: [5], 7: [4, 6], 8: [7] } };
 })();
 </script>
 <script defer src="/assets/section-checks.js"></script>
