@@ -19,6 +19,7 @@ import {
   TextStyle, Color, TaskList, TaskItem, Placeholder, generateHTML
 } from './vendor/tiptap-notebook-3.32.1.bundle.js';
 import { openInk, blankInk, cleanInk, inkSpec, inkSvg, inkText } from './notebook-ink.js';
+import { TEMPLATES } from './notebook-templates.js';
 
 /* ── Small helpers ─────────────────────────────────────────── */
 const PRO_PLANS = ['pro', 'school'];
@@ -226,6 +227,31 @@ function docText(doc) {
 }
 function docIsEmpty(doc) { return !docText(doc) && !/"type":"(image|drawing)"/.test(JSON.stringify(doc || {})); }
 
+/* ── Search ────────────────────────────────────────────────── */
+// Lower case without accents, one character for one, so positions still match the original text.
+const fold = t => Array.from(String(t || ''), c => (c.length > 1 ? '  ' : (c.normalize('NFD')[0] || c).toLowerCase()[0] || c)).join('');
+const searchWords = q => [...new Set(fold(q).split(/\s+/).filter(Boolean))];
+// Pages holding every word of the search, with matches in the title first.
+function findPages(pages, q, extra) {
+  const words = searchWords(q);
+  if (!words.length) return [];
+  return pages.map(p => {
+    const title = fold(p.title), body = fold(p.text), other = fold(extra(p));
+    if (!words.every(w => title.includes(w) || body.includes(w) || other.includes(w))) return null;
+    return { p, score: words.filter(w => title.includes(w)).length, at: Math.min(...words.map(w => { const i = body.indexOf(w); return i < 0 ? 1e9 : i; })) };
+  }).filter(Boolean).sort((a, b) => b.score - a.score || (b.p.updatedAt || 0) - (a.p.updatedAt || 0));
+}
+// The text with each match in <mark>.
+function marked(t, words) {
+  t = String(t || ''); const f = fold(t); let out = '', i = 0;
+  while (i < t.length) {
+    const w = words.filter(x => f.startsWith(x, i)).sort((a, b) => b.length - a.length)[0];
+    if (w) { out += `<mark>${esc(t.slice(i, i + w.length))}</mark>`; i += w.length; }
+    else { let j = i + 1; while (j < t.length && !words.some(x => f.startsWith(x, j))) j++; out += esc(t.slice(i, j)); i = j; }
+  }
+  return out;
+}
+
 /* ── Mapping between the device and the server ─────────────── */
 function divToRow(d) {
   return { id: d.id, owner: d.owner, name: d.name, colour: d.colour, sort: d.sort, deleted_at: d.deletedAt ? new Date(d.deletedAt).toISOString() : null };
@@ -343,7 +369,7 @@ export function mount(root, opts = {}) {
     owner: null, access: 'loading',     // loading | signedout | nopro | readonly | pro
     dividers: [], pages: [], currentId: null, editor: null,
     saveTimer: null, syncTimer: null, pollTimer: null, status: '', destroyed: false, board: null, inkAt: 0, inkDirty: false,
-    collapsed: loadCollapsed(), binOpen: false, narrow: false, sideOpen: true, lesson: opts.lesson || null
+    collapsed: loadCollapsed(), binOpen: false, narrow: false, sideOpen: true, query: '', lesson: opts.lesson || null
   };
 
   root.classList.add('nb-root');
@@ -363,6 +389,7 @@ export function mount(root, opts = {}) {
     <div class="nb-banner" hidden></div>
     <div class="nb-body">
       <div class="nb-side" role="navigation" aria-label="Dividers and pages">
+        <div class="nb-search"><i data-lucide="search" aria-hidden="true"></i><input type="search" class="nb-search-input" placeholder="Search my notes" aria-label="Search my notes" autocomplete="off" enterkeyhint="search"></div>
         <div class="nb-tree"></div>
         <div class="nb-side-foot">
           <button type="button" class="nb-text-btn nb-add-div">${ic('plus', 'New divider')}</button>
@@ -386,6 +413,14 @@ export function mount(root, opts = {}) {
     </div>`;
   const $ = sel => root.querySelector(sel);
   icons(root);
+  const searchBox = $('.nb-search-input');
+  let searchTimer = null;
+  searchBox.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(async () => { S.query = searchBox.value; await writeEditor(); renderTree(); }, 120); });
+  searchBox.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && searchBox.value) { e.preventDefault(); e.stopPropagation(); clearSearch(); }
+    if (e.key === 'Enter' || e.key === 'ArrowDown') { const b = root.querySelector('.nb-found button'); if (b) { e.preventDefault(); e.key === 'Enter' ? b.click() : b.focus(); } }
+  });
+  function clearSearch() { clearTimeout(searchTimer); searchBox.value = ''; S.query = ''; renderTree(); }
 
   /* ── Layout: wide shows the list beside the page; narrow makes it a drawer ── */
   const ro = new ResizeObserver(() => {
@@ -647,7 +682,8 @@ export function mount(root, opts = {}) {
           <li>Clip text from lessons, with a link back to where it came from</li>
           <li>Type, highlight, add checklists, tables and links</li>
           <li>Draw diagrams in your notes, or fill a whiteboard page</li>
-          <li>Sort notes into a divider for each subject</li>
+          <li>Start from a template: Cornell notes, a mind map, a word list and more</li>
+          <li>Sort notes into a divider for each subject, and search all of them</li>
           <li>Backed up to your account: open your notes on any device</li>
           <li>Print a page, a subject, or the whole notebook</li>
         </ul>
@@ -679,6 +715,9 @@ export function mount(root, opts = {}) {
     const divs = liveDividers();
     const ro = !canWrite();
     tree.innerHTML = '';
+    $('.nb-search').hidden = !S.pages.some(p => !p.deletedAt) && !S.query;
+    $('.nb-add-div').hidden = ro;
+    if (S.query.trim()) return renderResults(tree);
     if (!divs.length) {
       tree.appendChild(el('p', { class: 'nb-muted nb-tree-empty' }, ro ? 'No notes yet.' : 'No dividers yet. Make one for each subject, or open the notebook from a lesson.'));
     }
@@ -723,7 +762,9 @@ export function mount(root, opts = {}) {
             const p = await addPage(d.id, { title: 'Whiteboard', kind: 'whiteboard', doc: boardDoc(S.narrow ? blankInk(800, 1100) : blankInk(1200, 750)) });
             await switchTo(p.id);
           });
-          add.append(ab, wb); ul.appendChild(add);
+          const tb = el('button', { type: 'button', class: 'nb-text-btn nb-add-page', title: 'A page with a layout ready to fill in', 'aria-haspopup': 'menu' }, ic('layout-template', 'Template'));
+          tb.addEventListener('click', () => templateMenu(tb, t => pageFromTemplate(d.id, t)));
+          add.className = 'nb-add-row'; add.append(ab, wb, tb); ul.appendChild(add);
         }
         dropOnDivider(sec, d);
         sec.appendChild(ul);
@@ -752,8 +793,64 @@ export function mount(root, opts = {}) {
       }
       tree.appendChild(bin);
     }
-    $('.nb-add-div').hidden = ro;
     icons(tree);
+  }
+
+  function renderResults(tree) {
+    const words = searchWords(S.query), live = S.pages.filter(p => !p.deletedAt && divById(p.dividerId) && !divById(p.dividerId).deletedAt);
+    const found = findPages(live, S.query, p => divById(p.dividerId).name + ' ' + (p.lessonTitle || ''));
+    tree.appendChild(el('p', { class: 'nb-muted nb-found-count', role: 'status' }, found.length ? `${found.length} page${found.length === 1 ? '' : 's'} found` : `Nothing found for “${esc(S.query.trim().slice(0, 60))}”. Try fewer words.`));
+    const ul = el('ul', { class: 'nb-found' });
+    found.slice(0, 60).forEach(({ p, at }) => {
+      const d = divById(p.dividerId), t = p.text || '', from = at < 1e9 ? Math.max(0, at - 28) : 0;
+      const start = from ? t.indexOf(' ', from) + 1 || from : 0, bit = t.slice(start > at ? from : start, from + 130);
+      const b = el('button', { type: 'button', 'aria-current': p.id === S.currentId ? 'page' : null, style: `--div:${d.colour}` },
+        `<span class="nb-found-title">${marked(p.title || 'Untitled page', words)}</span><span class="nb-found-div"><span class="nb-swatch" aria-hidden="true"></span>${esc(d.name)}</span>${bit ? `<span class="nb-found-bit">${start ? '…' : ''}${marked(bit, words)}</span>` : ''}`);
+      b.addEventListener('click', async () => { await switchTo(p.id); if (S.narrow) { S.sideOpen = false; applySide(); } renderTree(); showMatch(words); });
+      ul.appendChild(el('li')).appendChild(b);
+    });
+    tree.appendChild(ul);
+    const back = el('button', { type: 'button', class: 'nb-text-btn' }, ic('x', 'Clear search'));
+    back.addEventListener('click', clearSearch);
+    tree.appendChild(back); icons(tree);
+  }
+  // Bring the first match on the page into view and mark the matches for a few seconds.
+  let markTimer = null;
+  function showMatch(words) {
+    const box = $('.nb-editor .nb-prose'); if (!box || S.board) return;
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), ranges = [];
+    for (let n; (n = walk.nextNode()) && ranges.length < 200;) {
+      const f = fold(n.data);
+      words.forEach(w => { for (let i = f.indexOf(w); i >= 0; i = f.indexOf(w, i + w.length)) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + w.length); ranges.push(r); } });
+    }
+    if (!ranges.length) return;
+    const first = ranges.reduce((a, b) => (a.compareBoundaryPoints(Range.START_TO_START, b) <= 0 ? a : b));
+    first.startContainer.parentElement.scrollIntoView({ block: 'center' });
+    if (!window.Highlight || !CSS.highlights) return;
+    CSS.highlights.set('nb-found', new window.Highlight(...ranges));
+    clearTimeout(markTimer); markTimer = setTimeout(() => CSS.highlights.delete('nb-found'), 4000);
+  }
+
+  /* ── Templates (assets/notebook-templates.js) ──────────── */
+  function templateMenu(anchor, pick) {
+    menu(anchor, [{
+      html: `<div class="nb-menu-label">Start with a template</div>${TEMPLATES.map(t => `<button type="button" class="nb-tpl" data-t="${t.id}">${ic(t.icon)}<span><b>${esc(t.label)}</b><small>${esc(t.hint)}</small></span></button>`).join('')}`,
+      mount: box => box.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { closeMenu(); pick(TEMPLATES.find(t => t.id === b.dataset.t)); }))
+    }], 'nb-menu-wide');
+  }
+  async function pageFromTemplate(divId, t) {
+    const doc = t.board ? boardDoc(t.board(S.narrow)) : { type: 'doc', content: t.nodes(S.narrow) };
+    const p = await addPage(divId, { title: t.title, kind: t.board ? 'whiteboard' : 'page', doc, text: docText(doc) });
+    await switchTo(p.id);
+    if (!S.narrow) startRename('page', p.id);
+  }
+  // Into the page that is open: fills an empty page, otherwise goes in below the line you are on.
+  function insertTemplate(t) {
+    const ed = S.editor; if (!ed) return;
+    const nodes = t.board ? [{ type: 'drawing', attrs: { data: t.board(S.narrow) } }, { type: 'paragraph' }] : t.nodes(S.narrow);
+    const { $to } = ed.state.selection;
+    const at = ed.isEmpty ? { from: 0, to: ed.state.doc.content.size } : $to.depth ? $to.after(1) : $to.pos;
+    ed.chain().focus().insertContentAt(at, nodes).run();
   }
 
   /* ── Drag pages to reorder or move between dividers ────── */
@@ -1124,6 +1221,7 @@ export function mount(root, opts = {}) {
     { id: 'link', icon: 'link', label: 'Link (Ctrl+K)', menu: 'link', active: e => e.isActive('link') },
     { id: 'draw', icon: 'pencil-line', label: 'Draw', act: () => insertDrawing() },
     { id: 'table', icon: 'table', label: 'Table', menu: 'table', active: e => e.isActive('table') },
+    { id: 'template', icon: 'layout-template', label: 'Template', act: b => templateMenu(b, insertTemplate) },
     { id: 'sub', icon: 'subscript', label: 'Subscript', run: c => c.toggleSubscript(), active: e => e.isActive('subscript') },
     { id: 'sup', icon: 'superscript', label: 'Superscript', run: c => c.toggleSuperscript(), active: e => e.isActive('superscript') },
     { id: 'clear', icon: 'remove-formatting', label: 'Clear formatting', run: c => c.unsetAllMarks().clearNodes() }
@@ -1148,7 +1246,7 @@ export function mount(root, opts = {}) {
       b.addEventListener('mousedown', e => e.preventDefault());      // keep the text selection
       b.addEventListener('click', () => {
         if (t.menu) return toolMenu(t.menu, b);
-        if (t.act) return t.act();
+        if (t.act) return t.act(b);
         t.run(S.editor.chain().focus()).run();
       });
       tb.appendChild(b);
