@@ -163,6 +163,8 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
 <style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+<link rel="stylesheet" href="/assets/ieb-exam.css">
+<link rel="stylesheet" href="/assets/ieb-fig-light.css" data-ml-no-theme>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -262,6 +264,7 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
     <p><strong>Elektroplatering:</strong> &rsquo;n Metaalvoorwerp (katode) word met &rsquo;n ander metaal bedek. Die plateringsmetaal is die anode. Voorbeeld &mdash; silwerplatering van &rsquo;n lepel: silweranode, lepel as katode, silwernitraatoplossing as elektroliet. Ag<sup>+</sup>-ione slaan by die katode op die lepel neer: Ag<sup>+</sup> + e<sup>&minus;</sup> &rarr; Ag.</p>
 
     <h2>Wette van Faraday oor Elektrolise</h2>
+    <p>Hierdie berekeninge word in IEB-vraestelle gevra. DBE-vraestelle vra die halfreaksies, maar nie Q = It nie.</p>
     <p><strong>Faraday se Eerste Wet:</strong> Die massa stof wat by &rsquo;n elektrode neergeslaan word, is eweredig aan die hoeveelheid lading wat deurgevoer word.</p>
     <p><strong>Faraday se Tweede Wet:</strong> Vir dieselfde hoeveelheid lading is die massa neergeslaan eweredig aan die molêre massa en omgekeerd eweredig aan die aantal elektrone oorgedra (n).</p>
     <div class="formula">
@@ -275,6 +278,11 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
       Cu<sup>2+</sup> + 2e<sup>&minus;</sup> &rarr; Cu &nbsp;&nbsp; (n<sub>e</sub> = 2)<br>
       n(Cu) = Q / (n<sub>e</sub> &times; F) = 3600 / (2 &times; 96485) = 0,01865 mol<br>
       m(Cu) = 0,01865 &times; 63,5 = <strong>1,18 g</strong>
+    </div>
+
+    <div class="ieb-block ieb-exam">
+      <div class="ieb-block-title">IEB-eksameninhoud: stroom, interne weerstand en meer selnotasie</div>
+      <p>Albei eksamenrade vra hoe konsentrasie die sel se spanning verander. IEB-vraestelle vra ook wat die <strong>stroom</strong> beperk. Elke sel het interne weerstand: die elektrodes, die oplossings en die soutbrug werk almal die vloei van lading teë.</p><div style="overflow-x:auto"><table><thead><tr><th>Verandering</th><th>emk van die sel</th><th>Grootste stroom</th></tr></thead><tbody><tr><td>Elektrodes met ’n groter oppervlakte</td><td>Geen verandering</td><td>Groter, want interne weerstand daal</td></tr><tr><td>’n Wyer, korter of beter geleidende soutbrug</td><td>Geen verandering</td><td>Groter, want interne weerstand daal</td></tr><tr><td>Hoër konsentrasie van ’n reaktans se ione</td><td>Neem toe</td><td>Groter</td></tr><tr><td>Hoër konsentrasie van ’n produk se ione</td><td>Neem af</td><td>Kleiner</td></tr><tr><td>Die reaksie bereik ewewig</td><td>Nul</td><td>Nul: die sel is pap</td></tr></tbody></table></div><div class="ieb-sub">Notasie wanneer albei ione in oplossing is</div><p>As ’n halfsel nie sy eie vaste metaal het nie, het dit ’n <strong>onaktiewe elektrode</strong> soos platinum nodig. Twee ione in dieselfde oplossing word deur ’n komma geskei, nie ’n lyn nie:</p><div class="ieb-work">Zn(s) | Zn²⁺(aq) || Fe³⁺(aq), Fe²⁺(aq) | Pt(s)</div><div class="ieb-sub">Die waterstofelektrode as verwysing</div><p>Wanneer die standaardwaterstofelektrode die verwysing is, skryf die IEB dit altyd links, as die anode. Die teken van die emk wys dan of die reaksie verloop soos dit geskryf is:</p><div class="ieb-work">Pt | H₂ | H⁺ || Zn²⁺ | Zn &nbsp; E°<sub>sel</sub> = −0,76 V</div><p>Die negatiewe teken beteken die reaksie verloop vanself in die ander rigting: sink word geoksideer en H⁺ word gereduseer.</p>
     </div>
 
     <div class="ieb-block">
@@ -313,6 +321,8 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
     </div>
     <div id="practiceContainer"></div>
     <div class="ieb-practice" id="iebPractice" style="margin-top:8px">
+      <div class="ieb-practice-title">IEB-eksamenvrae</div>
+      <div id="iebExamContainer"></div>
       <div style="font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#fcd34d;margin-bottom:12px">Verrykingsvrae (buite die eksamen)</div>
       <div id="iebContainer"></div>
     </div>
@@ -467,6 +477,11 @@ const NSC_QUESTIONS = [
   }
 ];
 
+const IEB_EXAM_QUESTIONS = [
+  {"q": "’n Leerder vervang albei elektrodes van ’n sink–koper-sel met elektrodes wat twee keer die oppervlakte het. Wat gebeur?", "opts": ["Die emk verdubbel en die grootste stroom bly dieselfde", "Die emk bly dieselfde en die grootste stroom neem toe", "Die emk en die grootste stroom verdubbel albei", "Nie een van die twee verander nie"], "ans": 1, "exp": "Oppervlakte verander nie die elektrodepotensiale nie, dus bly die emk dieselfde. ’n Groter oppervlakte verlaag die interne weerstand, dus kan die sel ’n groter stroom lewer."},
+  {"q": "Watter notasie is korrek vir ’n sel waarin magnesium Fe³⁺ na Fe²⁺ reduseer?", "opts": ["Mg | Mg²⁺ || Fe³⁺, Fe²⁺ | Pt", "Pt | Fe³⁺, Fe²⁺ || Mg²⁺ | Mg", "Mg | Mg²⁺ || Fe³⁺ | Fe²⁺", "Mg²⁺ | Mg || Fe²⁺, Fe³⁺ | Pt"], "ans": 0, "exp": "Magnesium word geoksideer, dus kom dit links. Fe³⁺ en Fe²⁺ is albei opgelos, dus skei ’n komma hulle en dra ’n onaktiewe platinumelektrode die lading."}
+];
+
 const IEB_QUESTIONS = [
   {
     q: 'Vir die sel Zn|Zn²⁺(0,010 M)||Cu²⁺(1,00 M)|Cu, E°sel = +1,10 V. Met die Nernst-vergelyking by 25°C: E = E° − (0,0592/n)log Q, wat is die werklike selpotensiaal?',
@@ -478,10 +493,12 @@ const IEB_QUESTIONS = [
 
 let nscAnswers = new Array(NSC_QUESTIONS.length).fill(null);
 let iebAnswers = new Array(IEB_QUESTIONS.length).fill(null);
+let iebExamAnswers = new Array(IEB_EXAM_QUESTIONS.length).fill(null);
 let nscCorrect = 0;
 
 function buildPractice() {
   buildQuestions('practiceContainer', NSC_QUESTIONS, 'nsc', nscAnswers);
+  buildQuestions('iebExamContainer', IEB_EXAM_QUESTIONS, 'iebx', iebExamAnswers);
   buildQuestions('iebContainer', IEB_QUESTIONS, 'ieb', iebAnswers);
 }
 
@@ -503,8 +520,8 @@ function buildQuestions(containerId, questions, prefix, answers) {
 }
 
 function answer(prefix, qi, oi) {
-  const questions = prefix === 'nsc' ? NSC_QUESTIONS : IEB_QUESTIONS;
-  const answers = prefix === 'nsc' ? nscAnswers : iebAnswers;
+  const questions = prefix === 'nsc' ? NSC_QUESTIONS : prefix === 'iebx' ? IEB_EXAM_QUESTIONS : IEB_QUESTIONS;
+  const answers = prefix === 'nsc' ? nscAnswers : prefix === 'iebx' ? iebExamAnswers : iebAnswers;
   if (answers[qi] !== null) return;
   answers[qi] = oi;
   const q = questions[qi];

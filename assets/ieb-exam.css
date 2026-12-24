@@ -1,0 +1,39 @@
+/* IEB exam content: shown only when the learner switches a lesson to IEB. */
+.ieb-block{display:none;background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.18);border-radius:12px;padding:14px 18px;margin:16px 0}
+.ieb-block-title{font-family:inherit;font-size:12px;font-weight:700;color:#fcd34d;margin-bottom:8px}
+body.ieb-mode .ieb-block{display:block}
+.ieb-block.ieb-exam{padding:18px 20px;border-color:rgba(251,191,36,.40)}
+.ieb-exam .ieb-block-title{font-size:15px;margin-bottom:10px}
+.ieb-exam p,.ieb-exam li,.ieb-exam td,.ieb-exam th{font-size:15px;color:rgba(214,222,240,.86);line-height:1.7}
+.ieb-exam p{margin:0 0 10px}
+.ieb-exam ul,.ieb-exam ol{margin:0 0 12px 22px}
+.ieb-exam strong{color:#fcd34d}
+.ieb-exam .ieb-sub{font-size:15px;font-weight:700;color:#f2f5f9;margin:16px 0 6px}
+.ieb-exam table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+.ieb-exam th{text-align:left;font-weight:700;padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.16)}
+.ieb-exam td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.ieb-exam .ieb-work{border-left:3px solid rgba(251,191,36,.45);padding:4px 0 4px 14px;margin:8px 0 14px;font-size:15px;line-height:1.9;color:#e3e8ef;overflow-wrap:anywhere}
+.ieb-fig{margin:12px 0 14px}
+.ieb-fig svg{display:block;width:100%;height:auto;margin:0 auto}
+.ieb-fig figcaption{font-size:13.5px;line-height:1.6;color:rgba(214,222,240,.74);margin-top:6px}
+.ieb-practice{display:none;flex-direction:column;margin-top:8px}
+body.ieb-mode .ieb-practice{display:flex}
+.ieb-practice-title{font-size:15px;font-weight:700;color:#fcd34d;margin:8px 0 12px}
+/* the switch itself, on lessons that build it from ieb-switch.js */
+.ieb-switch{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 40px 20px}
+.ieb-switch-wrap{display:inline-flex;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:3px;gap:3px}
+.ieb-switch button{font-family:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:7px;border:1px solid transparent;background:none;color:rgba(226,232,240,.70);cursor:pointer}
+.ieb-switch button[aria-pressed="true"]{background:rgba(34,197,94,.14);color:#86efac;border-color:rgba(34,197,94,.30)}
+.ieb-switch span{font-size:13px;color:rgba(226,232,240,.70)}
+@media(max-width:640px){
+  .ieb-switch{padding:10px 16px 14px}
+  .ieb-block.ieb-exam{padding:16px 14px}
+  /* keep figure labels readable: the drawing slides sideways, its caption stays put */
+  .ieb-fig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ieb-fig svg{width:480px;max-width:none!important}
+  .ieb-fig figcaption{position:sticky;left:0}
+  .ieb-exam th,.ieb-exam td{font-size:14px;line-height:1.55;padding:7px 6px;hyphens:auto;-webkit-hyphens:auto}
+  .ieb-exam th:nth-child(4),.ieb-exam td:nth-child(4){min-width:92px}
+  .ieb-exam tr:has(:nth-child(4)) :nth-child(2){min-width:130px}
+}
+@media print{.ieb-switch{display:none}}

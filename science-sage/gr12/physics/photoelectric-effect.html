@@ -180,6 +180,8 @@
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
 <style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+<link rel="stylesheet" href="/assets/ieb-exam.css">
+<link rel="stylesheet" href="/assets/ieb-fig-light.css" data-ml-no-theme>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -295,11 +297,16 @@
     </div>
     <p>For hydrogen: E<sub>n</sub> = −13.6/n² eV (where 1 eV = 1.6 × 10⁻¹⁹ J)</p>
 
+    <div class="ieb-block ieb-exam">
+      <div class="ieb-block-title">IEB exam content: calculating a spectral line</div>
+      <p>DBE papers ask you to explain where spectral lines come from. IEB papers can also ask you to <strong>calculate</strong> the energy, frequency or wavelength of a line from the energy levels.</p><figure class="ieb-fig"><svg viewBox="0 0 500 235" style="max-width:500px" role="img" aria-label="Energy level diagram of hydrogen with an electron falling from level 3 to level 2 and giving out a photon." font-family="inherit"><line x1="90" y1="210" x2="330" y2="210" stroke="#dbe3ef" stroke-width="2.5"/><text x="80" y="215" fill="#dbe3ef" text-anchor="end" font-size="14" font-weight="700">n = 1</text><text x="340" y="215" fill="#a9b6ca" text-anchor="start" font-size="14" font-weight="400">−13.6 eV</text><line x1="90" y1="110" x2="330" y2="110" stroke="#dbe3ef" stroke-width="2.5"/><text x="80" y="115" fill="#dbe3ef" text-anchor="end" font-size="14" font-weight="700">n = 2</text><text x="340" y="115" fill="#a9b6ca" text-anchor="start" font-size="14" font-weight="400">−3.40 eV</text><line x1="90" y1="55" x2="330" y2="55" stroke="#dbe3ef" stroke-width="2.5"/><text x="80" y="60" fill="#dbe3ef" text-anchor="end" font-size="14" font-weight="700">n = 3</text><text x="340" y="60" fill="#a9b6ca" text-anchor="start" font-size="14" font-weight="400">−1.51 eV</text><circle cx="180" cy="55" r="6" fill="#93c5fd"/><line x1="180" y1="63" x2="180" y2="98" stroke="#93c5fd" stroke-width="2"/><path d="M0,0 L-11.200000000000001,-5.6000000000000005 L-11.200000000000001,5.6000000000000005 Z" fill="#93c5fd" transform="translate(180,108) rotate(90)"/><path d="M200,82 q6,-12 12,0 q6,12 12,0 q6,-12 12,0 q6,12 12,0 q6,-12 12,0 q6,12 12,0 q6,-12 12,0 q6,12 12,0" fill="none" stroke="#fca5a5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,0 L-11.200000000000001,-5.6000000000000005 L-11.200000000000001,5.6000000000000005 Z" fill="#fca5a5" transform="translate(312,82) rotate(0)"/><text x="250" y="137" fill="#fca5a5" text-anchor="middle" font-size="14" font-weight="700">photon out</text></svg><figcaption>Three energy levels of hydrogen (the gaps are not drawn to scale). The electron falls from n = 3 to n = 2 and the energy difference leaves as one photon.</figcaption></figure><p><strong>Example:</strong> find the frequency and wavelength of the light given out in this fall. Use h = 6.6 × 10⁻³⁴ J·s, as on the IEB data sheet.</p><div class="ieb-work">ΔE = −1.51 − (−3.40) = 1.89 eV<br>ΔE = 1.89 × 1.6 × 10⁻¹⁹ = 3.02 × 10⁻¹⁹ J<br>f = ΔE/h = 3.02 × 10⁻¹⁹ ÷ 6.6 × 10⁻³⁴ = 4.58 × 10¹⁴ Hz<br>λ = c/f = 3.0 × 10⁸ ÷ 4.58 × 10¹⁴ = 6.55 × 10⁻⁷ m, which is red light</div><ul><li>Change electron-volts to joules before you use E = hf: multiply by 1.6 × 10⁻¹⁹.</li><li>A bigger gap between levels gives a higher frequency and a <strong>shorter</strong> wavelength.</li></ul>
+    </div>
+
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Wave-Particle Duality and de Broglie Wavelength</div>
       <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px">Einstein's photon model showed that light (previously thought to be a wave) has particle-like properties. de Broglie proposed the converse: matter particles also have wave properties. The <strong style="color:#fcd34d">de Broglie wavelength</strong> of a particle is:</p>
       <div class="formula">λ = h/p = h/(mv)</div>
-      <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px">This was confirmed by electron diffraction experiments. Wave-particle duality is a cornerstone of quantum mechanics. IEB may also reference <strong style="color:#fcd34d">Compton scattering</strong> — X-ray photons scatter off electrons and lose energy (increase in wavelength), confirming photons carry momentum p = h/λ = E/c.</p>
+      <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px">This was confirmed by electron diffraction experiments. Wave-particle duality is a cornerstone of quantum mechanics. More evidence comes from <strong style="color:#fcd34d">Compton scattering</strong> — X-ray photons scatter off electrons and lose energy (increase in wavelength), confirming photons carry momentum p = h/λ = E/c.</p>
       <div class="formula">Compton: Δλ = (h/m<sub>e</sub>c)(1 − cos θ) &nbsp;&nbsp; (not required for calculation but context given)</div>
     </div>
   </div>
@@ -428,9 +435,32 @@
     </div>
 
     <div class="ieb-practice" style="flex-direction:column;margin-top:8px">
+      <div class="ieb-practice-title">IEB exam questions</div>
+      <div class="q-card">
+        <div class="q-num">IEB question 1</div>
+        <div class="q-text">An electron falls between two levels that differ by 4.0 × 10⁻¹⁹ J. What is the wavelength of the photon it gives out? (h = 6.6 × 10⁻³⁴ J·s)</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="answer(this,'correct','IQ2')"><span class="opt-letter">A</span>4.95 × 10⁻⁷ m</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">B</span>2.02 × 10⁶ m</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">C</span>6.06 × 10¹⁴ m</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">D</span>1.98 × 10⁻²⁵ m</button>
+        </div>
+        <div class="feedback" id="fb-IQ2"></div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">IEB question 2</div>
+        <div class="q-text">Which fall in a hydrogen atom gives the photon with the shortest wavelength?</div>
+        <div class="mc-options">
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ3')"><span class="opt-letter">A</span>n = 4 to n = 3</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ3')"><span class="opt-letter">B</span>n = 3 to n = 2</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ3')"><span class="opt-letter">C</span>n = 2 to n = 1</button>
+          <button class="mc-opt" onclick="answer(this,'correct','IQ3')"><span class="opt-letter">D</span>n = 4 to n = 1</button>
+        </div>
+        <div class="feedback" id="fb-IQ3"></div>
+      </div>
       <div style="font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#fcd34d;margin-bottom:12px">Enrichment questions (beyond the exam)</div>
       <div class="q-card">
-        <div class="q-num">IEB Question 1</div>
+        <div class="q-num">Enrichment question 1</div>
         <div class="q-text">An electron is accelerated through a potential difference of 100 V. Its mass is 9.11×10⁻³¹ kg. Using λ = h/p and KE = eV (e = 1.6×10⁻¹⁹ C), the de Broglie wavelength of the electron is approximately:</div>
         <div class="mc-options">
           <button class="mc-opt" onclick="answer(this,'correct','IQ1')"><span class="opt-letter">A</span>1.23 × 10⁻¹⁰ m</button>
@@ -504,6 +534,8 @@
     Q4:{ok:'Correct! W₀ = hf₀ = 6.63×10⁻³⁴ × 6.0×10¹⁴ = 3.978×10⁻¹⁹ ≈ 3.98×10⁻¹⁹ J.',bad:'W₀ = hf₀ = 6.63×10⁻³⁴ × 6.0×10¹⁴ = 3.98×10⁻¹⁹ J.'},
     Q5:{ok:'Correct! Electrons can only absorb a photon if its energy exactly matches the energy gap between two levels (ΔE = hf). Only those specific frequencies are absorbed, creating dark lines at exactly the emission frequencies.',bad:'Energy levels are quantised. Electrons absorb only photons whose E = hf = ΔE between levels. Same transitions → same frequencies for both emission and absorption.'},
     Q6:{ok:'Correct! ΔE = E₃−E₂ = −1.51−(−3.40) = 1.89 eV = 1.89×1.6×10⁻¹⁹ = 3.024×10⁻¹⁹ J. λ = hc/ΔE = (6.63×10⁻³⁴×3×10⁸)/(3.024×10⁻¹⁹) = 6.57×10⁻⁷ m ≈ 657 nm. This is the red H-alpha line in the Balmer series.',bad:'ΔE = 1.89 eV = 3.024×10⁻¹⁹ J. λ = hc/ΔE = (6.63×10⁻³⁴×3×10⁸)/(3.024×10⁻¹⁹) ≈ 657 nm → red light (Balmer H-alpha).'},
+    IQ2:{ok:"Correct! λ = hc/ΔE = (6.6 × 10⁻³⁴ × 3.0 × 10⁸) ÷ 4.0 × 10⁻¹⁹ = 4.95 × 10⁻⁷ m.",bad:"Not quite. λ = hc/ΔE = (6.6 × 10⁻³⁴ × 3.0 × 10⁸) ÷ 4.0 × 10⁻¹⁹ = 4.95 × 10⁻⁷ m."},
+    IQ3:{ok:"Correct! The shortest wavelength belongs to the photon with the most energy, and the fall from n = 4 to n = 1 has the biggest energy gap of the four.",bad:"Not quite. The shortest wavelength belongs to the photon with the most energy, and the fall from n = 4 to n = 1 has the biggest energy gap of the four."},
     IQ1:{ok:'Correct! KE = eV = 1.6×10⁻¹⁹×100 = 1.6×10⁻¹⁷ J. KE = p²/(2m) → p = √(2mKE) = √(2×9.11×10⁻³¹×1.6×10⁻¹⁷) = √(2.92×10⁻⁴⁷) = 5.39×10⁻²⁴ kg·m·s⁻¹. λ = h/p = 6.63×10⁻³⁴/5.39×10⁻²⁴ ≈ 1.23×10⁻¹⁰ m.',bad:'KE = eV = 1.6×10⁻¹⁷ J. p = √(2mKE) = √(2×9.11×10⁻³¹×1.6×10⁻¹⁷) ≈ 5.39×10⁻²⁴. λ = h/p ≈ 6.63×10⁻³⁴/5.39×10⁻²⁴ ≈ 1.23×10⁻¹⁰ m.'},
     Q7:{ok:'Correct! f = c/λ = (3×10⁸)/(400×10⁻⁹) = 7.5×10¹⁴ Hz. E_photon = hf = 6.63×10⁻³⁴×7.5×10¹⁴ = 4.9725×10⁻¹⁹ J = 3.11 eV. KE(max) = E_photon − W₀ = 3.11 − 2.3 = 0.81 eV.',bad:'First convert wavelength to frequency: f = c/λ = 7.5×10¹⁴ Hz. Then E_photon = hf = 4.9725×10⁻¹⁹ J = 3.11 eV. Finally subtract the work function: KE(max) = E_photon − W₀ = 3.11 − 2.3 = 0.81 eV. (Forgetting to subtract W₀ gives the wrong answer 3.11 eV.)'},
     Q8:{ok:'Correct! Each photon\'s energy depends only on its frequency (E = hf), not on intensity. In Experiment 1, every single red photon has hf < W₀, so NOT ONE of them — however many arrive — can eject an electron; intensity only changes how many (insufficient) photons arrive per second. In Experiment 2, every violet photon individually has hf ≥ W₀, so even a dim beam (few photons per second) ejects electrons immediately, one photon per electron.',bad:'The key idea is that each photon acts independently: E = hf. If hf < W₀ (Experiment 1, red light), no single photon — no matter how many arrive — can ever eject an electron. If hf ≥ W₀ (Experiment 2, violet light), even one photon can eject one electron, so a dim (but above-threshold) beam still works.'},

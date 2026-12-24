@@ -163,6 +163,8 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
 <style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+<link rel="stylesheet" href="/assets/ieb-exam.css">
+<link rel="stylesheet" href="/assets/ieb-fig-light.css" data-ml-no-theme>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -262,6 +264,7 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
     <p><strong>Electroplating:</strong> A metal object (cathode) is coated with another metal. The plating metal is the anode. Example &mdash; silver plating a spoon: silver anode, spoon as cathode, silver nitrate solution as electrolyte. Ag<sup>+</sup> ions deposit on the spoon at the cathode: Ag<sup>+</sup> + e<sup>&minus;</sup> &rarr; Ag.</p>
 
     <h2>Faraday&rsquo;s Laws of Electrolysis</h2>
+    <p>These calculations are asked in IEB papers. DBE papers ask for the half-reactions, but not for Q = It.</p>
     <p><strong>Faraday&rsquo;s First Law:</strong> The mass of substance deposited at an electrode is proportional to the quantity of charge passed.</p>
     <p><strong>Faraday&rsquo;s Second Law:</strong> For the same quantity of charge, the mass deposited is proportional to the molar mass and inversely proportional to the number of electrons transferred (n).</p>
     <div class="formula">
@@ -275,6 +278,11 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
       Cu<sup>2+</sup> + 2e<sup>&minus;</sup> &rarr; Cu &nbsp;&nbsp; (n<sub>e</sub> = 2)<br>
       n(Cu) = Q / (n<sub>e</sub> &times; F) = 3600 / (2 &times; 96485) = 0.01865 mol<br>
       m(Cu) = 0.01865 &times; 63.5 = <strong>1.18 g</strong>
+    </div>
+
+    <div class="ieb-block ieb-exam">
+      <div class="ieb-block-title">IEB exam content: current, internal resistance and more cell notation</div>
+      <p>Both exam boards ask how concentration changes the cell’s voltage. IEB papers also ask what limits the <strong>current</strong>. Every cell has internal resistance: the electrodes, the solutions and the salt bridge all oppose the flow of charge.</p><div style="overflow-x:auto"><table><thead><tr><th>Change</th><th>emf of the cell</th><th>Largest current</th></tr></thead><tbody><tr><td>Electrodes with a larger surface area</td><td>No change</td><td>Greater, because internal resistance drops</td></tr><tr><td>A wider, shorter or better-conducting salt bridge</td><td>No change</td><td>Greater, because internal resistance drops</td></tr><tr><td>Higher concentration of a reactant ion</td><td>Increases</td><td>Greater</td></tr><tr><td>Higher concentration of a product ion</td><td>Decreases</td><td>Smaller</td></tr><tr><td>The reaction reaches equilibrium</td><td>Zero</td><td>Zero: the cell is flat</td></tr></tbody></table></div><div class="ieb-sub">Notation when both ions are in solution</div><p>If a half-cell has no solid metal of its own, it needs an <strong>inert electrode</strong> such as platinum. Two ions in the same solution are separated by a comma, not a line:</p><div class="ieb-work">Zn(s) | Zn²⁺(aq) || Fe³⁺(aq), Fe²⁺(aq) | Pt(s)</div><div class="ieb-sub">The hydrogen electrode as reference</div><p>When the standard hydrogen electrode is the reference, the IEB always writes it on the left, as the anode. The sign of the emf then tells you whether the reaction runs as written:</p><div class="ieb-work">Pt | H₂ | H⁺ || Zn²⁺ | Zn &nbsp; E°<sub>cell</sub> = −0.76 V</div><p>The negative sign means the reaction goes the other way on its own: zinc is oxidised and H⁺ is reduced.</p>
     </div>
 
     <div class="ieb-block">
@@ -313,6 +321,8 @@ canvas{display:block;border-radius:10px;background:#040710;width:100%}
     </div>
     <div id="practiceContainer"></div>
     <div class="ieb-practice" id="iebPractice" style="margin-top:8px">
+      <div class="ieb-practice-title">IEB exam questions</div>
+      <div id="iebExamContainer"></div>
       <div style="font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#fcd34d;margin-bottom:12px">Enrichment questions (beyond the exam)</div>
       <div id="iebContainer"></div>
     </div>
@@ -462,6 +472,11 @@ const NSC_QUESTIONS = [
   }
 ];
 
+const IEB_EXAM_QUESTIONS = [
+  {"q": "A learner replaces both electrodes of a zinc–copper cell with electrodes that have twice the surface area. What happens?", "opts": ["The emf doubles and the largest current stays the same", "The emf stays the same and the largest current increases", "Both the emf and the largest current double", "Neither of them changes"], "ans": 1, "exp": "Surface area does not change the electrode potentials, so the emf stays the same. A larger area lowers the internal resistance, so the cell can deliver a greater current."},
+  {"q": "Which notation is correct for a cell in which magnesium reduces Fe³⁺ to Fe²⁺?", "opts": ["Mg | Mg²⁺ || Fe³⁺, Fe²⁺ | Pt", "Pt | Fe³⁺, Fe²⁺ || Mg²⁺ | Mg", "Mg | Mg²⁺ || Fe³⁺ | Fe²⁺", "Mg²⁺ | Mg || Fe²⁺, Fe³⁺ | Pt"], "ans": 0, "exp": "Magnesium is oxidised, so it goes on the left. Fe³⁺ and Fe²⁺ are both dissolved, so a comma separates them and an inert platinum electrode carries the charge."}
+];
+
 const IEB_QUESTIONS = [
   {
     q: 'For the cell Zn|Zn²⁺(0.010 M)||Cu²⁺(1.00 M)|Cu, E°cell = +1.10 V. Using the Nernst equation at 25°C: E = E° − (0.0592/n)log Q, what is the actual cell potential?',
@@ -473,10 +488,12 @@ const IEB_QUESTIONS = [
 
 let nscAnswers = new Array(NSC_QUESTIONS.length).fill(null);
 let iebAnswers = new Array(IEB_QUESTIONS.length).fill(null);
+let iebExamAnswers = new Array(IEB_EXAM_QUESTIONS.length).fill(null);
 let nscCorrect = 0;
 
 function buildPractice() {
   buildQuestions('practiceContainer', NSC_QUESTIONS, 'nsc', nscAnswers);
+  buildQuestions('iebExamContainer', IEB_EXAM_QUESTIONS, 'iebx', iebExamAnswers);
   buildQuestions('iebContainer', IEB_QUESTIONS, 'ieb', iebAnswers);
 }
 
@@ -498,8 +515,8 @@ function buildQuestions(containerId, questions, prefix, answers) {
 }
 
 function answer(prefix, qi, oi) {
-  const questions = prefix === 'nsc' ? NSC_QUESTIONS : IEB_QUESTIONS;
-  const answers = prefix === 'nsc' ? nscAnswers : iebAnswers;
+  const questions = prefix === 'nsc' ? NSC_QUESTIONS : prefix === 'iebx' ? IEB_EXAM_QUESTIONS : IEB_QUESTIONS;
+  const answers = prefix === 'nsc' ? nscAnswers : prefix === 'iebx' ? iebExamAnswers : iebAnswers;
   if (answers[qi] !== null) return;
   answers[qi] = oi;
   const q = questions[qi];

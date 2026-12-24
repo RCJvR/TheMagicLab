@@ -134,6 +134,8 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
 <script defer src="../../../lesson-progress-observer.js"></script>
 <style id="ml-touch">@media (pointer:coarse){#tab-explore button,#tab-simulate button,#panel-explore button,#tab-explore select,#tab-simulate select,#panel-explore select{min-height:40px}#tab-explore input[type=range],#tab-simulate input[type=range],#panel-explore input[type=range]{min-height:32px}}</style>
 <style id="ml-wb-memo">.wb-memo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.10);padding-top:10px}.wb-memo summary{cursor:pointer;font-size:13px;font-weight:700;color:#86efac;list-style:revert}.wb-memo-body{margin-top:8px;font-size:13.5px;line-height:1.8;color:rgba(210,218,245,.85);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);border-radius:10px;padding:12px 16px}@media print{.wb-memo{display:none!important}}</style><style id="ml-exam-q">.wb-q.ml-exam-q{border-color:rgba(252,211,77,.35)}.ml-exam-q .wb-qnum{color:#fcd34d}</style><link rel="stylesheet" href="/assets/explore-kit.css">
+<link rel="stylesheet" href="/assets/ieb-exam.css">
+<link rel="stylesheet" href="/assets/ieb-fig-light.css" data-ml-no-theme>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -258,6 +260,11 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
     </table>
     <div class="callout"><strong>Half-equivalence point:</strong> When exactly half the weak acid has been neutralised, [HA] = [A<sup>&minus;</sup>]. Substituting into K<sub>a</sub> = [H<sup>+</sup>][A<sup>&minus;</sup>]/[HA] gives [H<sup>+</sup>] = K<sub>a</sub>, so <strong>pH = pK<sub>a</sub></strong> at the half-equivalence point. This is the centre of the buffer region.</div>
 
+    <div class="ieb-block ieb-exam">
+      <div class="ieb-block-title">IEB exam content: calculations with K<sub>a</sub> and K<sub>b</sub></div>
+      <p>DBE papers give you K<sub>a</sub> or K<sub>b</sub> values and ask which acid or base is stronger. IEB papers can also ask you to <strong>calculate</strong> with them, as you would with any equilibrium constant. The weak-acid example above is that kind of question. This one uses a weak base.</p><p><strong>Example:</strong> a 0.20 mol·dm⁻³ ammonia solution has K<sub>b</sub> = 1.8 × 10⁻⁵ at 25 °C. Find [OH⁻] and [H₃O⁺].</p><div class="ieb-work">NH₃ + H₂O ⇌ NH₄⁺ + OH⁻<br>K<sub>b</sub> = [NH₄⁺][OH⁻] / [NH₃]<br>Let x = [OH⁻] = [NH₄⁺]. Very little NH₃ reacts, so [NH₃] ≈ 0.20<br>x² = 1.8 × 10⁻⁵ × 0.20 = 3.6 × 10⁻⁶<br>[OH⁻] = 1.9 × 10⁻³ mol·dm⁻³<br>[H₃O⁺] = K<sub>w</sub> / [OH⁻] = 1.0 × 10⁻¹⁴ ÷ 1.9 × 10⁻³ = 5.3 × 10⁻¹² mol·dm⁻³</div><ul><li>Leave H₂O out of the K<sub>b</sub> expression, because it is the solvent.</li><li>IEB papers can also ask you to explain an indicator’s colour with the HIn equilibrium and Le Châtelier’s principle, as in the indicator section above.</li></ul>
+    </div>
+
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Buffer Solutions &amp; Henderson-Hasselbalch</div>
       <p>A <strong>buffer solution</strong> resists changes in pH when small amounts of acid or base are added. It consists of a weak acid and its conjugate base (or a weak base and its conjugate acid) in comparable concentrations.</p>
@@ -297,6 +304,8 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
     </div>
     <div id="practiceContainer"></div>
     <div class="ieb-practice" id="iebPractice" style="margin-top:8px">
+      <div class="ieb-practice-title">IEB exam questions</div>
+      <div id="iebExamContainer"></div>
       <div style="font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#fcd34d;margin-bottom:12px">Enrichment questions (beyond the exam)</div>
       <div id="iebContainer"></div>
     </div>
@@ -434,6 +443,11 @@ const NSC_QUESTIONS = [
   }
 ];
 
+const IEB_EXAM_QUESTIONS = [
+  {"q": "A 0.10 mol·dm⁻³ solution of a weak acid HA has [H₃O⁺] = 2.0 × 10⁻³ mol·dm⁻³. What is Ka? (Take [HA] at equilibrium as 0.098 mol·dm⁻³.)", "opts": ["2.0 × 10⁻²", "4.1 × 10⁻⁵", "4.0 × 10⁻⁶", "2.0 × 10⁻⁴"], "ans": 1, "exp": "Ka = [H₃O⁺][A⁻]/[HA] = (2.0 × 10⁻³)² ÷ 0.098 = 4.1 × 10⁻⁵."},
+  {"q": "At 25 °C a solution has [OH⁻] = 4.0 × 10⁻⁴ mol·dm⁻³. What is [H₃O⁺]?", "opts": ["4.0 × 10⁻¹⁰ mol·dm⁻³", "2.5 × 10⁻¹¹ mol·dm⁻³", "4.0 × 10⁻¹⁸ mol·dm⁻³", "2.5 × 10⁻³ mol·dm⁻³"], "ans": 1, "exp": "Kw = [H₃O⁺][OH⁻], so [H₃O⁺] = 1.0 × 10⁻¹⁴ ÷ 4.0 × 10⁻⁴ = 2.5 × 10⁻¹¹ mol·dm⁻³."}
+];
+
 const IEB_QUESTIONS = [
   {
     q: 'A buffer contains 0.20 mol CH₃COOH and 0.20 mol CH₃COO⁻ in 1 L. pKa = 4.74. What is the pH? If 0.05 mol NaOH is added, what is the new pH?',
@@ -445,10 +459,12 @@ const IEB_QUESTIONS = [
 
 let nscAnswers = new Array(NSC_QUESTIONS.length).fill(null);
 let iebAnswers = new Array(IEB_QUESTIONS.length).fill(null);
+let iebExamAnswers = new Array(IEB_EXAM_QUESTIONS.length).fill(null);
 let nscCorrect = 0;
 
 function buildPractice() {
   buildQuestions('practiceContainer', NSC_QUESTIONS, 'nsc', nscAnswers);
+  buildQuestions('iebExamContainer', IEB_EXAM_QUESTIONS, 'iebx', iebExamAnswers);
   buildQuestions('iebContainer', IEB_QUESTIONS, 'ieb', iebAnswers);
 }
 
@@ -470,8 +486,8 @@ function buildQuestions(containerId, questions, prefix, answers) {
 }
 
 function answer(prefix, qi, oi) {
-  const questions = prefix === 'nsc' ? NSC_QUESTIONS : IEB_QUESTIONS;
-  const answers = prefix === 'nsc' ? nscAnswers : iebAnswers;
+  const questions = prefix === 'nsc' ? NSC_QUESTIONS : prefix === 'iebx' ? IEB_EXAM_QUESTIONS : IEB_QUESTIONS;
+  const answers = prefix === 'nsc' ? nscAnswers : prefix === 'iebx' ? iebExamAnswers : iebAnswers;
   if (answers[qi] !== null) return;
   answers[qi] = oi;
   const q = questions[qi];

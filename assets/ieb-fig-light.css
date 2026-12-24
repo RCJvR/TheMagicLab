@@ -1,0 +1,9 @@
+/* IEB figures in light mode. Linked with data-ml-no-theme so theme.js leaves these colours alone. */
+html[data-theme="light"] .ieb-fig [fill="#dbe3ef"]{fill:#1f2a3a}html[data-theme="light"] .ieb-fig [stroke="#dbe3ef"]{stroke:#1f2a3a}
+html[data-theme="light"] .ieb-fig [fill="#8fa1ba"]{fill:#64748b}html[data-theme="light"] .ieb-fig [stroke="#8fa1ba"]{stroke:#64748b}
+html[data-theme="light"] .ieb-fig [fill="#a9b6ca"]{fill:#475569}html[data-theme="light"] .ieb-fig [stroke="#a9b6ca"]{stroke:#475569}
+html[data-theme="light"] .ieb-fig [fill="#fcd34d"]{fill:#c28a00}html[data-theme="light"] .ieb-fig [stroke="#fcd34d"]{stroke:#c28a00}
+html[data-theme="light"] .ieb-fig [fill="#93c5fd"]{fill:#1d4ed8}html[data-theme="light"] .ieb-fig [stroke="#93c5fd"]{stroke:#1d4ed8}
+html[data-theme="light"] .ieb-fig [fill="#86efac"]{fill:#15803d}html[data-theme="light"] .ieb-fig [stroke="#86efac"]{stroke:#15803d}
+html[data-theme="light"] .ieb-fig [fill="#fca5a5"]{fill:#b91c1c}html[data-theme="light"] .ieb-fig [stroke="#fca5a5"]{stroke:#b91c1c}
+html[data-theme="light"] .ieb-fig text[fill="#fcd34d"]{fill:#856000}
