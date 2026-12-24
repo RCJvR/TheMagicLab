@@ -74,7 +74,7 @@
     .kingdom-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:all 150ms}
     .kingdom-card:hover{background:rgba(255,255,255,.06)}
     .kingdom-card.active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 16%, transparent)}
-    .kingdom-icon{font-size:24px}
+    .kingdom-icon{font-size:40px;line-height:1.2}
     .kingdom-label{font-size:11px;font-weight:700;color:#fff;text-align:center;line-height:1.3}
     .kingdom-info{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:900px}
     .ki-title{font-weight:800;font-size:19px;color:#fff;margin-bottom:4px}
@@ -240,6 +240,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -252,15 +253,15 @@ function switchTab(id,btn){
    EXCRETORY ORGANS EXPLORER
 ═══════════════════════════════════════════════ */
 const KINGDOMS = [
-  {id:'kidneys', name:'Kidneys', icon:'🫘', color:'#f87171',
+  {id:'kidneys', name:'Kidneys', icon:'kidneys', color:'#f87171',
    desc:'Filter the blood via nephrons (ultrafiltration + reabsorption), excreting urea, excess water, and excess salts as urine. The main excretory organs in mammals.'},
-  {id:'lungs', name:'Lungs', icon:'🫁', color:'#60a5fa',
+  {id:'lungs', name:'Lungs', icon:'lungs', color:'#60a5fa',
    desc:'Excrete carbon dioxide, the waste gas produced during cellular respiration, along with a small amount of water vapour, every time you breathe out.'},
-  {id:'skin', name:'Skin', icon:'💧', color:'#fbbf24',
+  {id:'skin', name:'Skin', icon:'skin-section', color:'#fbbf24',
    desc:'Excretes small amounts of water, salts, and urea in sweat, produced by sweat glands — this also helps with temperature regulation.'},
-  {id:'liver', name:'Liver', icon:'🫀', color:'#c084fc',
+  {id:'liver', name:'Liver', icon:'liver', color:'#c084fc',
    desc:'Deaminates excess amino acids, converting the waste nitrogen-containing part into urea, which is then passed to the kidneys for excretion. Also breaks down other waste substances, such as alcohol.'},
-  {id:'gut', name:'Alimentary canal', icon:'🧫', color:'#4ade80',
+  {id:'gut', name:'Alimentary canal', icon:'intestines', color:'#4ade80',
    desc:'Excretes some waste substances (such as bile pigments, broken down from old red blood cells by the liver) via the gut, in addition to egesting undigested food.'},
 ];
 let activeKingdom = null;
@@ -268,7 +269,7 @@ let activeKingdom = null;
 function buildKingdoms(){
   document.getElementById('kingdomGrid').innerHTML = KINGDOMS.map(k=>`
     <div class="kingdom-card" id="kc_${k.id}" style="--kc:${k.color}" onclick="selectKingdom('${k.id}')">
-      <span class="kingdom-icon">${k.icon}</span>
+      <span class="kingdom-icon">${MLSticker.img(k.icon)}</span>
       <span class="kingdom-label">${k.name}</span>
     </div>`).join('');
   selectKingdom('kidneys');
@@ -278,7 +279,7 @@ function selectKingdom(id){
   document.querySelectorAll('.kingdom-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('kc_'+id).classList.add('active');
   document.getElementById('kingdomInfo').innerHTML = `
-    <div class="ki-title" style="color:${activeKingdom.color}">${activeKingdom.icon} ${activeKingdom.name}</div>
+    <div class="ki-title" style="color:${activeKingdom.color}">${MLSticker.img(activeKingdom.icon)} ${activeKingdom.name}</div>
     <p class="ki-desc">${activeKingdom.desc}</p>`;
 }
 buildKingdoms();

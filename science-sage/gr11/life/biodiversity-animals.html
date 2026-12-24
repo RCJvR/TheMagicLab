@@ -74,7 +74,7 @@
     .kingdom-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:all 150ms}
     .kingdom-card:hover{background:rgba(255,255,255,.06)}
     .kingdom-card.active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 16%, transparent)}
-    .kingdom-icon{font-size:22px}
+    .kingdom-icon{font-size:40px;line-height:1.2}
     .kingdom-label{font-size:10.5px;font-weight:700;color:#fff;text-align:center;line-height:1.3}
     .kingdom-info{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:900px}
     .ki-title{font-weight:800;font-size:19px;color:#fff;margin-bottom:4px}
@@ -260,6 +260,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -272,22 +273,22 @@ function switchTab(id,btn){
    ANIMAL PHYLUM EXPLORER
 ═══════════════════════════════════════════════ */
 const KINGDOMS = [
-  {id:'porifera', name:'Porifera', icon:'🧽', color:'#fca5a5',
+  {id:'porifera', name:'Porifera', icon:'sea-sponge', color:'#fca5a5',
    desc:'Sponges. The simplest animal phylum — no true tissues or organs, with a porous body that filters water for food.',
    symmetry:'None (asymmetrical)', layers:'No true tissue layers', gut:'No true gut', coelom:'No coelom', example:'Sea sponge'},
-  {id:'cnidaria', name:'Cnidaria', icon:'🎐', color:'#f472b6',
+  {id:'cnidaria', name:'Cnidaria', icon:'jellyfish', color:'#f472b6',
    desc:'Jellyfish, corals, sea anemones. Simple body plan with stinging cells (cnidocytes) used to capture prey.',
    symmetry:'Radial', layers:'Two (diploblastic)', gut:'One opening (mouth = anus)', coelom:'No coelom', example:'Jellyfish'},
-  {id:'platyhelminthes', name:'Platyhelminthes', icon:'🪱', color:'#fbbf24',
+  {id:'platyhelminthes', name:'Platyhelminthes', icon:'flatworm', color:'#fbbf24',
    desc:'Flatworms. Flattened body shape; first phylum with a head region (cephalisation) and three tissue layers.',
    symmetry:'Bilateral', layers:'Three (triploblastic)', gut:'One opening (mouth = anus)', coelom:'No coelom', example:'Tapeworm'},
-  {id:'annelida', name:'Annelida', icon:'🪱', color:'#a3e635',
+  {id:'annelida', name:'Annelida', icon:'earthworm', color:'#a3e635',
    desc:'Segmented worms. Body divided into repeating segments; important decomposers and soil-aerators.',
    symmetry:'Bilateral', layers:'Three (triploblastic)', gut:'Two openings (mouth + anus)', coelom:'True coelom present', example:'Earthworm'},
-  {id:'arthropoda', name:'Arthropoda', icon:'🦋', color:'#60a5fa',
+  {id:'arthropoda', name:'Arthropoda', icon:'bee', color:'#60a5fa',
    desc:'Insects, arachnids, crustaceans. The largest animal phylum, with a hard exoskeleton and jointed limbs.',
    symmetry:'Bilateral', layers:'Three (triploblastic)', gut:'Two openings (mouth + anus)', coelom:'True coelom present', example:'Bee'},
-  {id:'chordata', name:'Chordata', icon:'🐟', color:'#c084fc',
+  {id:'chordata', name:'Chordata', icon:'fish', color:'#c084fc',
    desc:'Animals with (in vertebrates) a backbone. Includes fish, amphibians, reptiles, birds, and mammals.',
    symmetry:'Bilateral', layers:'Three (triploblastic)', gut:'Two openings (mouth + anus)', coelom:'True coelom present', example:'Fish'},
 ];
@@ -296,7 +297,7 @@ let activeKingdom = null;
 function buildKingdoms(){
   document.getElementById('kingdomGrid').innerHTML = KINGDOMS.map(k=>`
     <div class="kingdom-card" id="kc_${k.id}" style="--kc:${k.color}" onclick="selectKingdom('${k.id}')">
-      <span class="kingdom-icon">${k.icon}</span>
+      <span class="kingdom-icon">${MLSticker.img(k.icon)}</span>
       <span class="kingdom-label">${k.name}</span>
     </div>`).join('');
   selectKingdom('porifera');
@@ -306,7 +307,7 @@ function selectKingdom(id){
   document.querySelectorAll('.kingdom-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('kc_'+id).classList.add('active');
   document.getElementById('kingdomInfo').innerHTML = `
-    <div class="ki-title" style="color:${activeKingdom.color}">${activeKingdom.icon} ${activeKingdom.name}</div>
+    <div class="ki-title" style="color:${activeKingdom.color}">${MLSticker.img(activeKingdom.icon)} ${activeKingdom.name}</div>
     <div class="ki-sub">Example: ${activeKingdom.example}</div>
     <p class="ki-desc">${activeKingdom.desc}</p>
     <div class="ki-grid">

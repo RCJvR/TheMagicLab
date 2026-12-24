@@ -74,7 +74,7 @@
     .kingdom-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:all 150ms}
     .kingdom-card:hover{background:rgba(255,255,255,.06)}
     .kingdom-card.active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 16%, transparent)}
-    .kingdom-icon{font-size:26px}
+    .kingdom-icon{font-size:40px;line-height:1.2}
     .kingdom-label{font-size:12px;font-weight:700;color:#fff;text-align:center}
     .kingdom-info{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:820px}
     .ki-title{font-weight:800;font-size:19px;color:#fff;margin-bottom:4px}
@@ -268,6 +268,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -280,19 +281,19 @@ function switchTab(id,btn){
    MICRO-ORGANISM EXPLORER
 ═══════════════════════════════════════════════ */
 const KINGDOMS = [
-  {id:'bacteria', name:'Bacteria', icon:'🦠', color:'#f87171', cellType:'Prokaryote',
+  {id:'bacteria', name:'Bacteria', icon:'bacterium', color:'#f87171', cellType:'Prokaryote',
    structure:'Single-celled, no true nucleus; genetic material floats freely in the cytoplasm.',
    diseases:'Blight (plants), cholera, tuberculosis, anthrax',
    benefits:'Nitrogen-fixing bacteria in plant roots; E. coli in the human gut; used to produce cheese'},
-  {id:'protista', name:'Protista', icon:'🔵', color:'#60a5fa', cellType:'Eukaryote',
+  {id:'protista', name:'Protista', icon:'paramecium', color:'#60a5fa', cellType:'Eukaryote',
    structure:'Simple, mostly single-celled organisms with a true nucleus; a very diverse group.',
    diseases:'Malaria',
    benefits:'Many protists (e.g. algae) are producers, forming the base of aquatic food chains'},
-  {id:'fungi', name:'Fungi', icon:'🍄', color:'#fbbf24', cellType:'Eukaryote',
+  {id:'fungi', name:'Fungi', icon:'mushroom', color:'#fbbf24', cellType:'Eukaryote',
    structure:'Cells with a nucleus and cell wall; absorb nutrients from their surroundings rather than making or ingesting food.',
    diseases:'Rusts (plants), thrush, ringworm, athlete\'s foot',
    benefits:'Yeast used to produce beer, wine, and bread; decomposers that recycle nutrients; source of some antibiotics'},
-  {id:'virus', name:'Viruses', icon:'🧬', color:'#c084fc', cellType:'Non-cellular',
+  {id:'virus', name:'Viruses', icon:'virus', color:'#c084fc', cellType:'Non-cellular',
    structure:'Not made of cells at all — just genetic material in a protein coat. Can only reproduce inside a living host cell.',
    diseases:'Rabies, HIV/AIDS, influenza',
    benefits:'Used in medical research and in developing some vaccines and gene therapies'},
@@ -302,7 +303,7 @@ let activeKingdom = null;
 function buildKingdoms(){
   document.getElementById('kingdomGrid').innerHTML = KINGDOMS.map(k=>`
     <div class="kingdom-card" id="kc_${k.id}" style="--kc:${k.color}" onclick="selectKingdom('${k.id}')">
-      <span class="kingdom-icon">${k.icon}</span>
+      <span class="kingdom-icon">${MLSticker.img(k.icon)}</span>
       <span class="kingdom-label">${k.name}</span>
     </div>`).join('');
   selectKingdom('bacteria');
@@ -312,7 +313,7 @@ function selectKingdom(id){
   document.querySelectorAll('.kingdom-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('kc_'+id).classList.add('active');
   document.getElementById('kingdomInfo').innerHTML = `
-    <div class="ki-title" style="color:${activeKingdom.color}">${activeKingdom.icon} ${activeKingdom.name}</div>
+    <div class="ki-title" style="color:${activeKingdom.color}">${MLSticker.img(activeKingdom.icon)} ${activeKingdom.name}</div>
     <div class="ki-sub">${activeKingdom.cellType}</div>
     <p class="ki-desc">${activeKingdom.structure}</p>
     <div class="ki-row"><span class="h">Diseases</span><span class="v">${activeKingdom.diseases}</span></div>

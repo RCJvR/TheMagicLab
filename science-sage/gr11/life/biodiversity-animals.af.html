@@ -74,7 +74,7 @@
     .kingdom-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:all 150ms}
     .kingdom-card:hover{background:rgba(255,255,255,.06)}
     .kingdom-card.active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 16%, transparent)}
-    .kingdom-icon{font-size:22px}
+    .kingdom-icon{font-size:40px;line-height:1.2}
     .kingdom-label{font-size:10.5px;font-weight:700;color:#fff;text-align:center;line-height:1.3}
     .kingdom-info{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:900px}
     .ki-title{font-weight:800;font-size:19px;color:#fff;margin-bottom:4px}
@@ -260,6 +260,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -272,22 +273,22 @@ function switchTab(id,btn){
    ANIMAL PHYLUM EXPLORER
 ═══════════════════════════════════════════════ */
 const KINGDOMS = [
-  {id:'porifera', name:'Porifera', icon:'🧽', color:'#fca5a5',
+  {id:'porifera', name:'Porifera', icon:'sea-sponge', color:'#fca5a5',
    desc:"Sponse. Die eenvoudigste dierefilum — geen ware weefsels of organe nie, met 'n poreuse liggaam wat water vir voedsel filtreer.",
    symmetry:'Geen (asimmetries)', layers:'Geen ware weefsellae nie', gut:'Geen ware derm nie', coelom:'Geen seloom nie', example:'Seespons'},
-  {id:'cnidaria', name:'Cnidaria', icon:'🎐', color:'#f472b6',
+  {id:'cnidaria', name:'Cnidaria', icon:'jellyfish', color:'#f472b6',
    desc:'Jellievisse, korale, seeanemone. Eenvoudige liggaamsplan met netelselle (knidosiete) wat gebruik word om prooi te vang.',
    symmetry:'Radiaal', layers:'Twee (diploblasties)', gut:'Een opening (mond = anus)', coelom:'Geen seloom nie', example:'Jellievis'},
-  {id:'platyhelminthes', name:'Platyhelminthes', icon:'🪱', color:'#fbbf24',
+  {id:'platyhelminthes', name:'Platyhelminthes', icon:'flatworm', color:'#fbbf24',
    desc:"Platwurms. Afgeplatte liggaamsvorm; eerste filum met 'n kopstreek (sefalisasie) en drie weefsellae.",
    symmetry:'Bilateraal', layers:'Drie (triploblasties)', gut:'Een opening (mond = anus)', coelom:'Geen seloom nie', example:'Lintwurm'},
-  {id:'annelida', name:'Annelida', icon:'🪱', color:'#a3e635',
+  {id:'annelida', name:'Annelida', icon:'earthworm', color:'#a3e635',
    desc:'Gesegmenteerde wurms. Liggaam verdeel in herhalende segmente; belangrike ontbinders en grondverlugters.',
    symmetry:'Bilateraal', layers:'Drie (triploblasties)', gut:'Twee openinge (mond + anus)', coelom:'Ware seloom teenwoordig', example:'Erdwurm'},
-  {id:'arthropoda', name:'Arthropoda', icon:'🦋', color:'#60a5fa',
+  {id:'arthropoda', name:'Arthropoda', icon:'bee', color:'#60a5fa',
    desc:"Insekte, arachnide, skaaldiere. Die grootste dierefilum, met 'n harde eksoskelet en geleedde ledemate.",
    symmetry:'Bilateraal', layers:'Drie (triploblasties)', gut:'Twee openinge (mond + anus)', coelom:'Ware seloom teenwoordig', example:'By'},
-  {id:'chordata', name:'Chordata', icon:'🐟', color:'#c084fc',
+  {id:'chordata', name:'Chordata', icon:'fish', color:'#c084fc',
    desc:"Diere met (by werweldiere) 'n ruggraat. Sluit visse, amfibieë, reptiele, voëls, en soogdiere in.",
    symmetry:'Bilateraal', layers:'Drie (triploblasties)', gut:'Twee openinge (mond + anus)', coelom:'Ware seloom teenwoordig', example:'Vis'},
 ];
@@ -296,7 +297,7 @@ let activeKingdom = null;
 function buildKingdoms(){
   document.getElementById('kingdomGrid').innerHTML = KINGDOMS.map(k=>`
     <div class="kingdom-card" id="kc_${k.id}" style="--kc:${k.color}" onclick="selectKingdom('${k.id}')">
-      <span class="kingdom-icon">${k.icon}</span>
+      <span class="kingdom-icon">${MLSticker.img(k.icon)}</span>
       <span class="kingdom-label">${k.name}</span>
     </div>`).join('');
   selectKingdom('porifera');
@@ -306,7 +307,7 @@ function selectKingdom(id){
   document.querySelectorAll('.kingdom-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('kc_'+id).classList.add('active');
   document.getElementById('kingdomInfo').innerHTML = `
-    <div class="ki-title" style="color:${activeKingdom.color}">${activeKingdom.icon} ${activeKingdom.name}</div>
+    <div class="ki-title" style="color:${activeKingdom.color}">${MLSticker.img(activeKingdom.icon)} ${activeKingdom.name}</div>
     <div class="ki-sub">Voorbeeld: ${activeKingdom.example}</div>
     <p class="ki-desc">${activeKingdom.desc}</p>
     <div class="ki-grid">
