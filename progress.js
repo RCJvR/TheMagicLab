@@ -35,6 +35,14 @@ const TOOLS = {
 };
 window.ML_TOOLS = TOOLS;
 
+// A learner's first lesson opens with ?first=1 (assets/next-step.js): show the bar
+// that takes them from the lesson to five questions.
+if (/[?&]first=1\b/.test(location.search)) {
+  const s = document.createElement('script');
+  s.src = '/assets/first-lesson.js';
+  document.head.appendChild(s);
+}
+
 // Per-session perfect quiz tracking: lessonKey → all first-try correct so far
 const _perfectTracker = {};
 

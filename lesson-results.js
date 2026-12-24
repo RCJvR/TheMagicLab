@@ -28,6 +28,12 @@
   let timer = null;
   const key = (tool, g) => `ml_results_${tool}_g${g}`;
   const id = (tool, g) => tool + '|' + g;
+  // The lesson open last, for "Carry on" on the homepage and dashboard (assets/next-step.js).
+  const REF = { 'science-sage': 'ss', 'tech-tower': 'tt', 'computer-codex': 'cc' };
+  function openLast(tool, g, lesson, uid) {
+    if (!REF[tool]) return;
+    try { localStorage.setItem('ml-last-lesson', JSON.stringify({ ref: `${REF[tool]}:${g}:${lesson}`, at: Date.now(), uid })); } catch (_) {}
+  }
 
   function load(tool, g) {
     const k = id(tool, g);
@@ -135,8 +141,9 @@
       if (!ok && detail && detail.a) { L.w = L.w || {}; L.w[qIndex] = [cut(detail.q, 140), cut(detail.a, 90)]; }
       else if (ok && L.w) { delete L.w[qIndex]; if (!Object.keys(L.w).length) delete L.w; }
       L.t = d.u = Date.now();
-      if (acc) { d.o = acc.uid; dirty.add(id(tool, g)); schedule(); }
+      if (acc) { d.o = acc.uid; dirty.add(id(tool, g)); schedule(); openLast(tool, g, lesson, acc.uid); }
       save(tool, g);
+      document.dispatchEvent(new CustomEvent('ml:answer', { detail: { ok: !!ok } }));
     },
     // Active seconds on a lesson, added in small amounts by trackTime().
     addTime(tool, g, lesson, sec) {
@@ -146,7 +153,7 @@
       const d = load(tool, g), L = d.l[lesson] = d.l[lesson] || { r: [], q: {} };
       L.s = Math.round((L.s || 0) + sec);
       d.u = Date.now();
-      if (acc) { d.o = acc.uid; dirty.add(id(tool, g)); schedule(); }
+      if (acc) { d.o = acc.uid; dirty.add(id(tool, g)); schedule(); openLast(tool, g, lesson, acc.uid); }
       save(tool, g);
     },
     // Count time while the page is visible and the learner did something in the

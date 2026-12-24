@@ -23,6 +23,11 @@
   };
   const cache = {};
   const key = g => 'mm_results_g' + g;
+  // The topic open last, for "Carry on" on the homepage and dashboard (assets/next-step.js).
+  function openLast(g, tid, uid) {
+    if (!/^\d+$/.test(String(tid))) return;
+    try { localStorage.setItem('ml-last-lesson', JSON.stringify({ ref: `mm:${g}:${tid}`, at: Date.now(), uid })); } catch (_) {}
+  }
 
   function load(g) {
     if (cache[g]) return cache[g];
@@ -119,7 +124,7 @@
     d.s = d.s || {};
     d.s[k] = Math.round((d.s[k] || 0) + sec);
     d.u = Date.now();
-    if (acc) { d.o = acc.uid; dirty.add(g); schedule(); }
+    if (acc) { d.o = acc.uid; dirty.add(g); schedule(); openLast(g, tid, acc.uid); }
     save(g);
   }
   if (pageGrade) {
@@ -157,8 +162,9 @@
       const lv = (window.MMHelp && MMHelp.level(g, topic, qIndex, q)) || null;
       if (lv) { const L = d.l[lv] = d.l[lv] || [0, 0]; L[0] += r; L[1] += 1; }
       d.u = Date.now();
-      if (acc) { d.o = acc.uid; dirty.add(g); schedule(); }
+      if (acc) { d.o = acc.uid; dirty.add(g); schedule(); openLast(g, tid, acc.uid); }
       save(g);
+      document.dispatchEvent(new CustomEvent('ml:answer', { detail: { ok: !!ok } }));
     },
 
     // Recent accuracy for a topic: { pct, n } or null if never practised.

@@ -295,7 +295,8 @@
       setOn(true);
       askIfDue();
     } else if (!load(SEEN)) {
-      setTimeout(intro, INTRO_DELAY);
+      // Not on a learner's first lesson, which has its own guide (assets/first-lesson.js).
+      if (!/[?&]first=1\b/.test(location.search)) setTimeout(intro, INTRO_DELAY);
     }
   }
 

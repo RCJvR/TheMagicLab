@@ -1,0 +1,30 @@
+/* The "what to do next" panel (assets/next-step.js) and the first-lesson bar (assets/first-lesson.js). */
+.ns { box-sizing: border-box; max-width: var(--measure, 1360px); margin: 0 auto; padding: 28px var(--gutter, 20px) 0; font-family: var(--font-body, inherit); }
+.ns:empty { display: none; }
+#dashboard-state .ns { max-width: none; padding: 0; margin: 0 0 22px; }
+.ns-card { display: grid; gap: 14px; padding: 22px 24px; border: 1px solid var(--line-hard, rgba(255,255,255,.16)); border-radius: var(--radius-lg, 18px); background: var(--ink-850, #0c0e11); }
+.ns-card + .ns-card { margin-top: 14px; }
+.ns-kicker { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-3, rgba(226,232,240,.62)); }
+.ns-title { margin: 0; font-size: clamp(20px, 2.6vw, 27px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; color: var(--paper, #f2f5f9); overflow-wrap: anywhere; }
+.ns-text { margin: 0; max-width: 64ch; font-size: 15px; line-height: 1.6; color: var(--text-2, rgba(226,232,240,.72)); }
+.ns-head { display: grid; gap: 6px; }
+.ns-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ns-row .ml-btn { white-space: normal; text-align: center; }
+.ns-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; color: var(--text-3, rgba(226,232,240,.62)); }
+.ns-alt a { display: inline-block; padding: 6px 0; color: var(--text, #e3e8ef); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ns-grades { display: flex; flex-wrap: wrap; gap: 8px; }
+.ns-grade { min-width: 48px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-hard, rgba(255,255,255,.16)); border-radius: 999px; background: transparent; color: var(--text, #e3e8ef); font: inherit; font-weight: 700; cursor: pointer; }
+.ns-grade:hover { border-color: var(--paper, #f2f5f9); }
+.ns-weak { padding-top: 14px; border-top: 1px solid var(--line, rgba(255,255,255,.075)); }
+.ns-msg { box-sizing: border-box; width: 100%; min-height: 132px; padding: 12px 14px; border: 1px solid var(--line-hard, rgba(255,255,255,.16)); border-radius: 12px; background: var(--ink-800, #111418); color: var(--text, #e3e8ef); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
+.ns-parent { display: grid; gap: 10px; }
+.ns-parent[hidden] { display: none; }
+
+.fl { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 900; transform: translateX(-50%); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10px 14px; width: max-content; max-width: min(640px, calc(100vw - 180px)); padding: 10px 10px 10px 18px; border: 1px solid #39414d; border-radius: 16px; background: #14181d; color: #f2f5f9; box-shadow: 0 10px 34px rgba(0,0,0,.42); font-size: 14.5px; line-height: 1.4; }
+.fl p { margin: 0; flex: 1 1 auto; color: #f2f5f9; }
+.fl-btn { flex: none; padding: 10px 16px; border: 0; border-radius: 999px; background: #f2f5f9; color: #08090b; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+.fl-x { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #c3cbd6; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.fl-x:hover { background: #242a32; }
+/* On a phone it sits above the round buttons in the bottom corners. */
+@media (max-width: 760px) { .fl { flex-wrap: wrap; width: calc(100vw - 24px); max-width: none; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); padding: 8px 8px 10px 14px; } .fl p { flex: 1 1 0; min-width: 0; } .fl-btn { order: 3; flex: 1 1 100%; text-align: center; margin-right: 6px; } }
+@media print { .fl { display: none; } }

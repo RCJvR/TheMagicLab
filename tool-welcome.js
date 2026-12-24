@@ -271,6 +271,8 @@
   function init() {
     const id = toolId();
     if (!id || TOOL_CONFIG[id].auto === false) return;
+    // A learner's first lesson has its own guide at the foot of the page (assets/first-lesson.js).
+    if (/[?&]first=1\b/.test(location.search)) return;
     try { if (localStorage.getItem(key(id))) return; } catch (_) { return; }
     // A little later, so the tool and any account check are ready first.
     setTimeout(() => { if (!document.getElementById('ml-welcome')) show(id); }, 700);
