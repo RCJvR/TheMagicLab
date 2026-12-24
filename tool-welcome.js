@@ -43,7 +43,7 @@
         ['No server needed', 'Everything runs in the browser, so it works on Chromebooks and school laptops without setup.'],
         ['Set it as homework', 'Create an assignment for Web Wizard from your teacher dashboard.']] },
     'computer-codex': { name: 'Computer Codex', grade: 'Grade 7–12', steps: [
-        ['Choose your subject and grade', 'Coding & Robotics (Gr 7–9), or CAT or IT (Gr 10–12) in CAPS or IEB tracks. Pick yours at the top of the sidebar.'],
+        ['Choose your subject and grade', 'Coding & Robotics (Gr 7–9), or CAT or IT (Gr 10–12) in CAPS or IEB tracks. Pick yours at the top of the lesson list. If the list is hidden, open Contents and choose All lessons.'],
         ['Read, then try it', 'Lessons include working models, like a Windows desktop or a small word processor, to practise on.'],
         ['Pass the quiz', 'Each lesson ends with a quiz. Score 70% or more to complete the lesson.']],
       teach: [
@@ -76,16 +76,16 @@
         ['Still being built', 'Drawing Druid is in preview: check new constructions against your textbook before relying on them.']] },
     'science-sage': { name: 'Science Sage', grade: 'Grades 4–12', steps: [
         ['Choose your grade and a lesson', 'Natural Sciences for Grade 4 to 9; Life and Physical Sciences for Grade 10 to 12.'],
-        ['Read, explore, practise', 'Each lesson has four tabs: Lesson, Explore (a simulation), Practice (a quiz) and Workbook.'],
+        ['Read, explore, practise', 'The lesson comes first, one part at a time, then Explore (a simulation), Practice (a quiz) and Workbook. Contents jumps to any part; the coloured block at the top left takes you back to your lessons.'],
         ['Predict first', 'Before each simulation, write down what you think will happen, then test it.']],
       teach: [
         ['Open the Teacher toolbox', 'Find circuit builders, motion and reaction graphs and more for the board.'],
         ['See what to reteach', 'Your dashboard shows the class\'s accuracy per lesson and the wrong answers learners share.'],
         ['Assign lessons', 'Set a lesson for a class, or only for the learners who need it.']] },
     'math-magician': { name: 'Math Magician', grade: 'Grade 4–12', steps: [
-        ['Choose your grade, then a topic', 'Topics follow the CAPS order for your grade.'],
+        ['Choose your grade, then a topic', 'Topics follow the CAPS order for your grade. In Grades 4–6 and 10–12, the coloured block at the top left of a lesson takes you back to your album or subject.'],
         ['Lesson, practice, workbook', 'Read the lesson with worked examples, practise with questions that mark themselves, then try the workbook.'],
-        ['Watch your weak spots', 'Topics under 70% are marked, so you know what to practise next.']],
+        ['Watch your weak spots', 'Topics with low scores are marked, so you know what to practise next.']],
       teach: [
         ['Open the Teacher Toolbox', 'Graph plotters, a geometry sketcher and worksheet tools for the board.'],
         ['See the class\'s level', 'Your dashboard shows accuracy per CAPS cognitive level and the topics to reteach.'],

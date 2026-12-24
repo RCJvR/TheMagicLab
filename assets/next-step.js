@@ -35,16 +35,23 @@
     'spike-spellcaster': ['Spike Spellcaster', '/spike-spellcaster/'], 'model-mage': ['Model Mage', '/model-mage.html'] };
   var ID = { 'math-magician': 'mm', 'science-sage': 'ss', 'tech-tower': 'tt', 'computer-codex': 'cc' };
 
+  // The homepage and the album pages switch language without a new page, so it is asked each time.
+  function af() { return /^af/i.test(document.documentElement.lang || ''); }
+  function L(en, a) { return af() ? a : en; }
+  var SUBJ = { Science: 'Wetenskap', Maths: 'Wiskunde', Coding: 'Kodering' };
+  function subj(s) { return af() && SUBJ[s] || s; }
+  function nm(ref, label) { return ref && af() && window.MLLessonAf && window.MLLessonAf(ref) || label; }
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function href(ref, first) {
     var m = String(ref).match(/^(mm|ss|tt|cc):(\d+):(.+)$/); if (!m) return null;
     var u = m[1] === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(m[3])
       : m[1] === 'mm' ? '/math-magician/gr' + m[2] + '/index.html?topic=' + encodeURIComponent(m[3])
-      : '/' + (m[1] === 'ss' ? 'science-sage' : 'tech-tower') + '/gr' + m[2] + '/' + m[3] + '.html';
+      : '/' + (m[1] === 'ss' ? 'science-sage' : 'tech-tower') + '/gr' + m[2] + '/' + m[3] + (af() ? '.af' : '') + '.html';
     return first ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'first=1' : u;
   }
-  function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
-  function longDate(d) { return new Date(d).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long' }); }
+  function plural(n, one) { return af() ? n + ' ' + { lesson: n === 1 ? 'les' : 'lesse', question: n === 1 ? 'vraag' : 'vrae', day: n === 1 ? 'dag' : 'dae' }[one] : n + ' ' + one + (n === 1 ? '' : 's'); }
+  function longDate(d) { return new Date(d).toLocaleDateString(L('en-ZA', 'af-ZA'), { day: 'numeric', month: 'long' }); }
 
   /* ── The lesson list, loaded only for learners with something to carry on ── */
   var catalogue = null;
@@ -131,33 +138,33 @@
       var x = open, moved = false;
       // Finished: the next lesson in the same grade that isn't finished yet.
       while (x && x.s && x.s.done) { moved = true; x = c.list[x.i + 1]; if (x && x.track !== open.track) x = null; }
-      out.go = x ? { label: x.label, href: href(x.ref), kind: moved ? 'next' : 'open', group: x.group, after: moved ? open.label : '' } : null;
+      out.go = x ? { label: x.label, href: href(x.ref), kind: moved ? 'next' : 'open', group: x.group, after: moved ? open.label : '', afterRef: open.ref } : null;
       if (x) out.goRef = x.ref;
     }
     var weak = c.list.filter(function (x) { return x.s && x.s.r && x.s.r.length >= 3 && x.ref !== out.goRef; }).map(function (x) {
       return { x: x, right: x.s.r.reduce(function (a, b) { return a + b; }, 0), n: x.s.r.length };
     }).filter(function (w) { return w.right / w.n < 0.6; }).sort(function (a, b) { return a.right / a.n - b.right / b.n || (at[b.x.ref] || 0) - (at[a.x.ref] || 0); })[0];
-    if (weak) out.weak = { label: weak.x.label, href: href(weak.x.ref), right: weak.right, n: weak.n };
+    if (weak) out.weak = { ref: weak.x.ref, label: weak.x.label, href: href(weak.x.ref), right: weak.right, n: weak.n };
     return out;
   }
 
   /* ── Drawing ── */
   function gradeCard() {
-    return '<section class="ns-card" aria-label="Choose your grade"><div class="ns-head"><h2 class="ns-title">Which grade are you in?</h2><p class="ns-text">Choose it to see your first lesson.</p></div><div class="ns-grades">'
-      + [4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (g) { return '<button type="button" class="ns-grade" data-ns-grade="' + g + '" aria-label="Grade ' + g + '">' + g + '</button>'; }).join('') + '</div></section>';
+    return '<section class="ns-card" data-ns="grade" aria-label="' + L('Choose your grade', 'Kies jou graad') + '"><div class="ns-head"><h2 class="ns-title">' + L('Which grade are you in?', 'In watter graad is jy?') + '</h2><p class="ns-text">' + L('Choose it to see your first lesson.', 'Kies dit om jou eerste les te sien.') + '</p></div><div class="ns-grades">'
+      + [4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (g) { return '<button type="button" class="ns-grade" data-ns-grade="' + g + '" aria-label="' + L('Grade ', 'Graad ') + g + '">' + g + '</button>'; }).join('') + '</div></section>';
   }
   function startCard(g) {
     var f = FIRST[g], m = f[0];
-    return '<section class="ns-card" aria-label="Start here"><div class="ns-head"><p class="ns-kicker">Start here · Grade ' + g + ' ' + esc(m[0]) + '</p><h2 class="ns-title">' + esc(m[2]) + '</h2>'
-      + '<p class="ns-text">Read a short lesson, then answer five questions.</p></div>'
-      + '<div class="ns-row"><a class="ml-btn ml-btn--primary" href="' + esc(href(m[1], true)) + '">Start my first lesson</a></div>'
-      + '<div class="ns-alt"><span>Or start with</span>' + f.slice(1).map(function (x) { return '<a href="' + esc(href(x[1], true)) + '">' + esc(x[0]) + ': ' + esc(x[2]) + '</a>'; }).join('') + '</div></section>';
+    return '<section class="ns-card" data-ns="start" aria-label="' + L('Start here', 'Begin hier') + '"><div class="ns-head"><p class="ns-kicker">' + L('Start here: Grade ', 'Begin hier: Graad ') + g + ' ' + esc(subj(m[0])) + '</p><h2 class="ns-title">' + esc(nm(m[1], m[2])) + '</h2>'
+      + '<p class="ns-text">' + L('Read a short lesson, then answer five questions.', 'Lees ’n kort les en beantwoord dan vyf vrae.') + '</p></div>'
+      + '<div class="ns-row"><a class="ml-btn ml-btn--primary" href="' + esc(href(m[1], true)) + '">' + L('Start my first lesson', 'Begin my eerste les') + '</a></div>'
+      + '<div class="ns-alt"><span>' + L('Or start with', 'Of begin met') + '</span>' + f.slice(1).map(function (x) { return '<a href="' + esc(href(x[1], true)) + '">' + esc(subj(x[0])) + ': ' + esc(nm(x[1], x[2])) + '</a>'; }).join('') + '</div></section>';
   }
   function carryCard(p) {
-    var go = p.go, out = '<section class="ns-card" aria-label="What to do next">';
-    if (go) out += '<div class="ns-head"><p class="ns-kicker">' + esc(go.kind === 'next' ? 'Next lesson · ' + go.group : go.kind === 'tool' ? 'Carry on where you stopped' : 'Carry on where you stopped · ' + go.group) + '</p><h2 class="ns-title">' + esc(go.label) + '</h2>'
-      + (go.after ? '<p class="ns-text">You finished ' + esc(go.after) + '.</p>' : '') + '</div><div class="ns-row"><a class="ml-btn ml-btn--primary" href="' + esc(go.href) + '">' + (go.kind === 'next' ? 'Start this lesson' : 'Carry on') + '</a></div>';
-    if (p.weak) out += '<div class="' + (go ? 'ns-weak ' : '') + 'ns-head"><p class="ns-text">You got ' + p.weak.right + ' of your last ' + p.weak.n + ' answers right in <strong>' + esc(p.weak.label) + '</strong>.</p><div class="ns-alt"><a href="' + esc(p.weak.href) + '">Practise it again</a></div></div>';
+    var go = p.go, out = '<section class="ns-card" data-ns="' + (go ? 'carry' : 'weak') + '" aria-label="' + L('What to do next', 'Wat om volgende te doen') + '">';
+    if (go) out += '<div class="ns-head"><p class="ns-kicker">' + esc((go.kind === 'next' ? L('Next lesson', 'Volgende les') : L('Carry on where you stopped', 'Gaan voort waar jy opgehou het')) + (go.kind === 'tool' || af() ? '' : ': ' + go.group.replace(/ · /g, ', '))) + '</p><h2 class="ns-title">' + esc(nm(p.goRef, go.label)) + '</h2>'
+      + (go.after ? '<p class="ns-text">' + L('You finished ' + esc(go.after) + '.', 'Jy het ' + esc(nm(go.afterRef, go.after)) + ' klaargemaak.') + '</p>' : '') + '</div><div class="ns-row"><a class="ml-btn ml-btn--primary" href="' + esc(go.href) + '">' + (go.kind === 'next' ? L('Start this lesson', 'Begin hierdie les') : L('Carry on', 'Gaan voort')) + '</a></div>';
+    if (p.weak) out += '<div class="' + (go ? 'ns-weak ' : '') + 'ns-head"><p class="ns-text">' + L('You got ' + p.weak.right + ' of your last ' + p.weak.n + ' answers right in <strong>' + esc(p.weak.label) + '</strong>.', 'Jy het ' + p.weak.right + ' van jou laaste ' + p.weak.n + ' antwoorde in <strong>' + esc(nm(p.weak.ref, p.weak.label)) + '</strong> reg gehad.') + '</p><div class="ns-alt"><a href="' + esc(p.weak.href) + '">' + L('Practise it again', 'Oefen dit weer') + '</a></div></div>';
     return out + '</section>';
   }
   function trial(profile) {
@@ -167,19 +174,22 @@
   }
   function doneText(h) {
     var a = [];
-    if (h.finished) a.push('finished ' + plural(h.finished, 'lesson'));
-    if (h.answered) a.push('answered ' + plural(h.answered, 'question'));
-    return a.join(' and ');
+    if (h.finished) a.push(L('finished ' + plural(h.finished, 'lesson'), plural(h.finished, 'lesson') + ' klaargemaak'));
+    if (h.answered) a.push(L('answered ' + plural(h.answered, 'question'), plural(h.answered, 'question') + ' beantwoord'));
+    return a.join(L(' and ', ' en '));
   }
   function trialCard(t, h) {
     var done = doneText(h), over = t.days === 0, when = longDate(t.ends);
-    var msg = 'Hi. I’ve been using The Magic Lab for school.' + (done ? ' So far I’ve ' + done + '.' : '')
-      + (over ? ' My free trial has ended.' : ' My free trial ends on ' + when + '.') + ' Pro costs ' + PRICE + '. Can we sign in to my account and pay for it together? https://themagiclab.co.za/pricing.html';
-    return '<section class="ns-card" aria-label="Your free trial"><div class="ns-head"><h2 class="ns-title">' + (over ? 'Your free trial has ended' : 'Your free trial ends in ' + plural(t.days, 'day')) + '</h2>'
-      + '<p class="ns-text">' + (done ? 'So far you’ve ' + done + '. ' : '') + (over ? 'Full lessons, simulations and practice questions are locked. ' : 'After ' + when + ', full lessons, simulations and practice questions lock. ') + 'Your progress stays saved. Pro costs ' + PRICE + '.</p></div>'
-      + '<div class="ns-row"><button type="button" class="ml-btn ml-btn--primary" data-ns-parent aria-expanded="false">Send this to a parent</button>' + (/^\/pricing/.test(location.pathname) ? '' : '<a class="ml-btn ml-btn--ghost" href="/pricing.html">See Pro</a>') + '</div>'
-      + '<div class="ns-parent" hidden><textarea class="ns-msg" aria-label="Message to a parent">' + esc(msg) + '</textarea><div class="ns-row">' + (navigator.share ? '<button type="button" class="ml-btn ml-btn--primary" data-ns-share>Share</button>' : '')
-      + '<button type="button" class="ml-btn ml-btn--ghost" data-ns-wa>WhatsApp</button><button type="button" class="ml-btn ml-btn--ghost" data-ns-copy>Copy</button></div></div></section>';
+    var url = 'https://themagiclab.co.za/pricing.html', cost = L(PRICE, PRICE.replace('a term', '’n kwartaal'));
+    var msg = L('Hi. I’ve been using The Magic Lab for school.' + (done ? ' So far I’ve ' + done + '.' : '')
+      + (over ? ' My free trial has ended.' : ' My free trial ends on ' + when + '.') + ' Pro costs ' + cost + '. Can we sign in to my account and pay for it together? ' + url,
+      'Hallo. Ek gebruik The Magic Lab vir skool.' + (done ? ' Tot dusver het ek ' + done + '.' : '')
+      + (over ? ' My gratis proeftydperk is verby.' : ' My gratis proeftydperk eindig op ' + when + '.') + ' Pro kos ' + cost + '. Kan ons saam by my rekening aanmeld en daarvoor betaal? ' + url);
+    return '<section class="ns-card" data-ns="trial" aria-label="' + L('Your free trial', 'Jou gratis proeftydperk') + '"><div class="ns-head"><h2 class="ns-title">' + (over ? L('Your free trial has ended', 'Jou gratis proeftydperk is verby') : L('Your free trial ends in ', 'Jou gratis proeftydperk eindig oor ') + plural(t.days, 'day')) + '</h2>'
+      + '<p class="ns-text">' + (done ? L('So far you’ve ', 'Tot dusver het jy ') + done + '. ' : '') + (over ? L('Full lessons, simulations and practice questions are locked. ', 'Volledige lesse, simulasies en oefenvrae is gesluit. ') : L('After ' + when + ', full lessons, simulations and practice questions lock. ', 'Ná ' + when + ' word volledige lesse, simulasies en oefenvrae gesluit. ')) + L('Your progress stays saved. Pro costs ', 'Jou vordering bly gestoor. Pro kos ') + cost + '.</p></div>'
+      + '<div class="ns-row"><button type="button" class="ml-btn ml-btn--primary" data-ns-parent aria-expanded="false">' + L('Send this to a parent', 'Stuur dit vir ’n ouer') + '</button>' + (/^\/pricing/.test(location.pathname) ? '' : '<a class="ml-btn ml-btn--ghost" href="/pricing.html">' + L('See Pro', 'Sien Pro') + '</a>') + '</div>'
+      + '<div class="ns-parent" hidden><textarea class="ns-msg" aria-label="' + L('Message to a parent', 'Boodskap aan ’n ouer') + '">' + esc(msg) + '</textarea><div class="ns-row">' + (navigator.share ? '<button type="button" class="ml-btn ml-btn--primary" data-ns-share>' + L('Share', 'Deel') + '</button>' : '')
+      + '<button type="button" class="ml-btn ml-btn--ghost" data-ns-wa>WhatsApp</button><button type="button" class="ml-btn ml-btn--ghost" data-ns-copy>' + L('Copy', 'Kopieer') + '</button></div></div></section>';
   }
   function wire(box) {
     box.querySelectorAll('[data-ns-grade]').forEach(function (b) {
@@ -200,9 +210,9 @@
     box.querySelector('[data-ns-wa]').addEventListener('click', function () { window.open('https://wa.me/?text=' + encodeURIComponent(ta.value), '_blank', 'noopener'); });
     var cp = box.querySelector('[data-ns-copy]');
     cp.addEventListener('click', function () {
-      function ok(t) { cp.textContent = t; setTimeout(function () { cp.textContent = 'Copy'; }, 1800); }
+      function ok(t) { cp.textContent = t; setTimeout(function () { cp.textContent = L('Copy', 'Kopieer'); }, 1800); }
       ta.select();
-      (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () { ok('Copied'); }, function () { ok(document.execCommand('copy') ? 'Copied' : 'Select and copy'); });
+      (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () { ok(L('Copied', 'Gekopieer')); }, function () { ok(document.execCommand('copy') ? L('Copied', 'Gekopieer') : L('Select and copy', 'Merk en kopieer')); });
     });
   }
 

@@ -370,6 +370,7 @@
   async function _updateNavXPChip() {
     const stats = await getPlayerStats();
     if (!stats) return;
+    if (window.MLDrawXP) { window.MLDrawXP(stats); return; } // the homepage draws it in its own style
 
     const existing = document.getElementById('ml-xp-nav-chip');
     if (existing) { existing.remove(); }

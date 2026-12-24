@@ -1,0 +1,240 @@
+/* The Magic Lab — the homepage. It takes the look of the grade chosen in assets/my-grade.js:
+   Grades 4–6 their sticker albums, Grades 7–9 their building, Grades 10–12 their subject posters.
+   The tools themselves are listed once, in index.html (#tools); everything here is drawn from that list. */
+(function () {
+'use strict';
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], root = document.documentElement, O = window.MLObjects;
+const get = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const esc = t => String(t).replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;');
+const W = {
+  en: { tools: 'All tools', about: 'About', pricing: 'Pricing', other: 'Afrikaans', upgrade: 'Upgrade to Pro', signin: 'Sign in', skip: 'Skip to the tools', grade: 'Grade', any: 'All grades', choose: 'Choose a grade',
+    pitch: 'Nineteen labs.<br>One browser tab.', sub: '<b>Maths, science, coding, design and robotics for Grades 4 to 12, in line with CAPS and IEB.</b> Nothing to install. Try everything free for 30 days, no card needed. Choose your grade to start.',
+    w1: 'Grades 4 to 6', w2: 'Grades 7 to 9', w3: 'Grades 10 to 12', w1t: 'Every lesson wins a sticker for your album.', w2t: 'Every science lesson lights up a room.', w3t: 'Every topic is a poster that moves with you.',
+    notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', timer: 'Timer', teacher: 'Teacher dashboard', change: 'Change subjects', yours: 'Your subjects', two: 'Choose two to four.', save: 'Save', close: 'Close', open: 'Open', preview: 'Preview',
+    theme: { dark: 'Dark', light: 'Light', prism: 'Prism' }, colours: t => 'Colours: ' + t, terms: 'Terms', privacy: 'Privacy', contact: 'Contact', hw: n => `Homework (${n})`, lv: (l, x) => `Level ${l}, ${x} XP`, days: n => n + ' days in a row',
+    low: (n, g) => `All ${n} Grade ${g} tools`, all: g => g ? `Every Grade ${g} tool` : 'Every tool', only: g => `Grade ${g} only`, count: (n, a) => n === a ? a + ' tools' : `${n} of ${a} tools`,
+    fam: { '': 'All', sciences: 'Science and maths', computing: 'Computing', design: 'Design', engineering: 'Robotics and technology', practice: 'Practice', planning: 'Planning' }, curr: 'Curriculum', either: 'CAPS or IEB', free: 'Free tools', teach: 'Teacher resources', none: 'No tool matches these choices.', reset: 'Show every tool',
+    album: (g, own) => own ? `My Grade ${g} albums` : `The Grade ${g} albums`, won: (n, a) => `${n} of ${a} stickers so far.`, full: 'Both albums are full!', win: (s, m) => `${s} science lessons and ${m} maths chapters, with a sticker to win in each one.`, sci: 'Science', maths: 'Maths', openAll: n => `Open all ${n}`, build: 'Build and play', plan: 'Practise and plan', next: 'Next sticker', first: 'Start here',
+    bld: (g, own) => own ? `My Grade ${g} building` : `The Grade ${g} building`, lit: (n, a) => n ? `${n} of ${a} science rooms lit.` : 'Answer the questions in a science lesson to light its room.', lits: n => `${n} science lessons, each with its own room.`, rooms: n => `Open all ${n} rooms`, nextR: 'Next room', on: 'Carry on', cls: 'Classrooms', clsT: 'Lessons', clsW: 'Lessons and code', wrk: 'Workshop', wrkT: 'Code and build', std: 'Study room',
+    state: { no: 'not earned yet', yes: 'earned', shiny: 'shiny', '': 'dark', half: 'started', lit: 'lit' }, subjects: g => `Grade ${g} subjects` },
+  af: { tools: 'Alle hulpmiddels', about: 'Oor ons', pricing: 'Pryse', other: 'English', upgrade: 'Gradeer op na Pro', signin: 'Meld aan', skip: 'Gaan na die hulpmiddels', grade: 'Graad', any: 'Alle grade', choose: 'Kies ’n graad',
+    pitch: 'Negentien laboratoriums.<br>Een blaaieroortjie.', sub: '<b>Wiskunde, wetenskap, kodering, ontwerp en robotika vir Graad 4 tot 12, volgens KABV en IEB.</b> Niks om te installeer nie. Probeer alles 30 dae gratis, sonder ’n kaart. Kies jou graad om te begin.',
+    w1: 'Graad 4 tot 6', w2: 'Graad 7 tot 9', w3: 'Graad 10 tot 12', w1t: 'Elke les wen ’n plakker vir jou album.', w2t: 'Elke wetenskaples verlig ’n kamer.', w3t: 'Elke onderwerp is ’n plakkaat wat saam met jou beweeg.',
+    notebook: 'Notaboek', cards: 'Flitskaarte', tests: 'Toetse', timer: 'Tydhouer', teacher: 'Onderwyserpaneel', change: 'Verander vakke', yours: 'Jou vakke', two: 'Kies twee tot vier.', save: 'Stoor', close: 'Maak toe', open: 'Maak oop', preview: 'Voorskou',
+    theme: { dark: 'Donker', light: 'Lig', prism: 'Prisma' }, colours: t => 'Kleure: ' + t, terms: 'Bepalings', privacy: 'Privaatheid', contact: 'Kontak', hw: n => `Huiswerk (${n})`, lv: (l, x) => `Vlak ${l}, ${x} XP`, days: n => n + ' dae na mekaar',
+    low: (n, g) => `Al ${n} hulpmiddels vir Graad ${g}`, all: g => g ? `Elke hulpmiddel vir Graad ${g}` : 'Elke hulpmiddel', only: g => `Net Graad ${g}`, count: (n, a) => n === a ? a + ' hulpmiddels' : `${n} van ${a} hulpmiddels`,
+    fam: { '': 'Almal', sciences: 'Wetenskap en wiskunde', computing: 'Rekenaars', design: 'Ontwerp', engineering: 'Robotika en tegnologie', practice: 'Oefening', planning: 'Beplanning' }, curr: 'Kurrikulum', either: 'KABV of IEB', free: 'Gratis hulpmiddels', teach: 'Hulpbronne vir onderwysers', none: 'Geen hulpmiddel pas by hierdie keuses nie.', reset: 'Wys elke hulpmiddel',
+    album: (g, own) => own ? `My Graad ${g}-albums` : `Die Graad ${g}-albums`, won: (n, a) => `${n} van ${a} plakkers tot dusver.`, full: 'Albei albums is vol!', win: (s, m) => `${s} wetenskaplesse en ${m} wiskundehoofstukke, met ’n plakker om in elkeen te wen.`, sci: 'Wetenskap', maths: 'Wiskunde', openAll: n => `Wys al ${n}`, build: 'Bou en speel', plan: 'Oefen en beplan', next: 'Volgende plakker', first: 'Begin hier',
+    bld: (g, own) => own ? `My Graad ${g}-gebou` : `Die Graad ${g}-gebou`, lit: (n, a) => n ? `${n} van ${a} wetenskapkamers verlig.` : 'Beantwoord die vrae in ’n wetenskaples om sy kamer te verlig.', lits: n => `${n} wetenskaplesse, elkeen met sy eie kamer.`, rooms: n => `Wys al ${n} kamers`, nextR: 'Volgende kamer', on: 'Gaan voort', cls: 'Klaskamers', clsT: 'Lesse', clsW: 'Lesse en kodering', wrk: 'Werkswinkel', wrkT: 'Kodeer en bou', std: 'Studeerkamer',
+    state: { no: 'nog nie verdien nie', yes: 'verdien', shiny: 'blink', '': 'donker', half: 'begin', lit: 'verlig' }, subjects: g => `Graad ${g}-vakke` }
+};
+// The list in index.html is in English; these are the Afrikaans names, descriptions and picture captions.
+const AF = {
+  'code-conjurer': ['Java vir IT', 'Gevorderde Java vir IT-leerders. Klasse, skikkings, algoritmes, uitsonderingshantering en volledige objekgerigte programmering, volgens die KABV en IEB vir Graad 10–12 IT.', 'Gr 10–12, KABV en IEB'],
+  'ai-oracle': ['Hoe KI werk', 'Verstaan hoe KI werklik werk, leer om goeie opdragte te skryf, en gebruik KI eties vir studie, navorsing en take.', 'Gr 8–12'],
+  'java-genie': ['Java-tekeninge', 'Leer Java deur te teken, met lusse en interaktiewe lesse. Skryf van dag een af regte programme en kyk hoe hulle op die skerm teken.', 'Gr 8–9'],
+  'computer-codex': ['RTT, IT en Kodering', 'Die teorie vir Kodering en Robotika (Gr 7–9), en vir RTT en IT (Gr 10–12) in aparte KABV- en IEB-bane. 229 lesse, elk met ’n vasvra.', 'Gr 7–12, KABV en IEB'],
+  'web-wizard': ['Webbladbouer', 'Ontwerp webwerwe in HTML en CSS. Elke verandering verskyn dadelik in ’n voorskou. Geen bediener en geen opstelling nodig nie.', 'Gr 8–9'],
+  'model-mage-cad': ['3D-ontwerp (CAD)', 'Ontwerp 3D-onderdele in die blaaier. Skets ’n vorm, trek dit uit tot ’n soliede voorwerp, sny gate en rond kante af, en voer dit dan uit vir 3D-drukwerk.', 'Gr 9–12, werk die beste op ’n rekenaar'],
+  'model-mage': ['Stroombaan&shy;simuleerder', 'Bou stroombane op ’n virtuele broodbord, skakel hulle aan en meet hulle, en programmeer dan ’n mikrobeheerder met blokke of kode.', 'Gr 8–12, werk die beste op ’n rekenaar'],
+  'drawing-druid': ['Ingenieurs&shy;grafika en -ontwerp', 'Die volledige IGO-kursus vir Gr 10–12: elke tekening word stap vir stap opgebou, met oefeninge, 3D-aansigte en velle om te druk.', 'Gr 10–12, KABV, werk die beste op ’n rekenaar'],
+  'science-sage': ['Wetenskap', 'Natuurwetenskappe vir Gr 4–9, en Lewenswetenskappe en Fisiese Wetenskappe vir Gr 10–12. Eksperimente, begrippe en inhoud volgens KABV.', 'Gr 4–12, KABV en IEB'],
+  'math-magician': ['Wiskunde', 'Interaktiewe wiskunde oor die hele skoolkurrikulum. Algebra, meetkunde, trigonometrie en statistiek met visuele hulpmiddels en uitgewerkte voorbeelde.', 'Gr 4–12, KABV en IEB'],
+  'spike-spellcaster': ['SPIKE-robotkodering', 'Kodeer ’n LEGO® SPIKE Prime in Python of blokke. Oefen in die ingeboude simuleerder, koppel dan jou eie spilpunt oor Bluetooth en laat jou kode op die regte robot loop. Gebou vir WRO RoboMission.', 'Gr 4–9, werk die beste op ’n rekenaar'],
+  'tech-tower': ['Tegnologie', 'KABV Tegnologie, prakties. Raamstrukture, ratte en meganiese voordeel, hidroulika, stroombane, logiese hekke, en verwerking en materiale, met ’n interaktiewe simulasie vir elke les.', 'Gr 8–9, KABV'],
+  'robot-realm': ['Robotsimuleerder', 'Programmeer en simuleer robotte in ’n 2D-arena. Skryf kode om motors te beheer, sensors te lees, hindernisse te vermy en lyne te volg. Geen hardeware nodig nie.', 'Gr 8–12, werk die beste op ’n rekenaar'],
+  'time-turner': ['Weekbeplanner', '’n Weeklikse tydbeplanner. Beplan skool, huiswerk, aktiwiteite, etes, takies en rus, en druk dan ’n plan wat gebou is rondom wat die week werklik kortkom.', 'Elke graad'],
+  'timer-talisman': ['Eksamen- en studietydhouer', '’n Eksamen- en studietydhouer vir die bord of projektor. Pomodoro, aftelling, horlosie en stophorlosie, plus ’n eksamentydhouer met leestyd, vak, datum en instruksies, analoog of digitaal, in jou eie kleure.', 'Elke graad'],
+  'exam-enchanter': ['Eksamenbeplanner', '’n Studiebeplanner vir eksamens. Voeg jou vakke by, sien jou eksamens op die kalender, klik om studiesessies by te voeg en sleep hulle om te pas. Stoor die plan as ’n agtergrond vir jou foon of rekenaar.', 'Gr 8–11'],
+  'arena': ['Klasvasvra', 'Vasvrae teen mekaar oor regte lesinhoud. Onderwysers begin ’n ronde vanaf hul paneel; leerders sluit met ’n kode op hul eie toestel aan.', 'Elke graad'],
+  'memory-mirror': ['Flitskaarte', 'Flitskaarte wat uit die lesse geskryf is. Kaarte wat jy ken kom later terug en kaarte wat jy mis kom gouer terug, of druk hulle as kaarte om uit te knip.', 'Gr 4–12'],
+  'test-tome': ['Oefentoetse', 'Oefentoetse wat soos die eksamen uiteengesit is, in verskeie weergawes, wat hulself nasien met ’n verduideliking vir elke antwoord. Onderwysers kry die klas se punte.', 'Gr 4–12']
+};
+// Shorter names for a sticker, a room or a tile.
+const SHORT = { en: { 'memory-mirror': 'Flash&shy;cards', 'computer-codex': 'CAT, IT & Coding', 'drawing-druid': 'Engineering Graphics', 'timer-talisman': 'Exam Timer' }, af: { 'memory-mirror': 'Flits&shy;kaarte', 'test-tome': 'Oefen&shy;toetse', 'time-turner': 'Week&shy;beplanner', 'drawing-druid': 'Ingenieurs&shy;grafika', 'timer-talisman': 'Eksamen&shy;tydhouer', 'exam-enchanter': 'Eksamen&shy;beplanner', 'robot-realm': 'Robot&shy;simuleerder', 'spike-spellcaster': 'SPIKE-robot&shy;kodering' } };
+
+const items = $$('#tools .li'), T = {};
+items.forEach(li => { const d = li.dataset, a = li.querySelector('h3 a');
+  T[d.id] = { id: d.id, li, href: a.getAttribute('href'), color: d.color, lo: +d.gmin, hi: +d.gmax, fam: d.subject, en: [a.innerHTML, li.querySelector('p').innerHTML, li.querySelector('small').innerHTML.split(', ').slice(1).join(', ')], magic: li.querySelector('small').textContent.split(', ')[0] };
+  li.style.setProperty('--c', d.color); li.querySelector('.pr').innerHTML = O.two(d.id); });
+const params = new URLSearchParams(location.search);
+let lang = params.get('lang') === 'af' || (!params.get('lang') && get('ml_lang') === 'af') ? 'af' : 'en', w = W[lang], G = 0, role = '', run = 0, stats = null;
+const af = () => lang === 'af' ? 1 : 0, name = t => (SHORT[lang][t.id] || (af() ? AF[t.id][0] : t.en[0])), inG = t => !G || (G >= t.lo && G <= t.hi), look = () => !G ? 'front' : G < 7 ? 'album' : G < 10 ? 'building' : 'posters';
+const ns = $('[data-next-step]'), out = $('#look');
+
+/* ── Only what this look needs ── */
+const got = {};
+const load = src => got[src] || (got[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = () => { delete got[src]; no(new Error(src)); }; document.head.appendChild(s); }));
+const need = l => Promise.all(l.map(load));
+const FILES = {
+  front: () => ['/assets/building/data.js'],
+  album: () => ['/assets/album/data.js', '/assets/album/maths.js', '/lesson-results.js', '/math-magician/practice-results.js'],
+  building: () => ['/assets/building/data.js', `/assets/building/exhibits-${G}.js`, '/lesson-results.js'],
+  posters: () => ['/assets/posters/drawings.js', '/assets/posters/topics.js', ...(role === 'student' ? ['/drawing-druid/chapter-manifest.js', '/assets/posters/lessons.js'] : []), '/assets/posters/shared.js']
+};
+
+/* ── Grades 4–6 ── */
+const around = (l, i) => { const a = Math.max(0, Math.min((i < 0 ? 0 : i) - 2, l.length - 6)); return l.slice(a, a + 6); };
+function album() {
+  const A = window.MLAlbum, d = A.read(), a = af();
+  const sci = [0, 1, 2, 3].flatMap(i => A.list(G, i)).map(x => ({ n: x[1], st: x[2], name: x[3 + a], href: A.href(G, x[0], a), s: A.state(A.best(G, x[0], d)), f: Math.min(.92, ((d[`ss:${G}:${x[0]}`] || {}).seen || []).length / 9) }));
+  const ma = [0, 1, 2, 3].flatMap(i => A.chapters(G, i)).sort((x, y) => x[0] - y[0]).map(c => { const t = c[4], st = x => A.state(A.bestTopic(G, x, d)), s = A.chapterState(G, c, d), go = t.find(x => st(x) === 'no') || t.find(x => st(x) !== 'shiny') || t[0];
+    return { n: c[0], st: c[1], name: c[2 + a], href: A.topicHref(G, go[0], a), s, f: t.some(x => ((d[`mm:${G}:${x[0]}`] || {}).seen || []).length) || t.some(x => st(x) !== 'no') ? .01 : 0, sl: s === 'no' && A.slices(G, c, d) }; });
+  const all = [...sci, ...ma], own = role === 'student' || (!role && all.some(x => x.f || x.s !== 'no')), won = all.filter(x => x.s !== 'no').length;
+  const one = x => { const v = own ? x : { s: 'yes', f: 1 }, img = A.sticker(x.st); return `<a class="s ${v.s === 'no' ? '' : 'won'}" href="${x.href}" style="--r:${x.n * 47 % 13 - 6}deg;--f:${v.f.toFixed(2)}${v.sl ? ';--sl:' + v.sl : ''}"><span class="pic"><img class="sh" src="${img}" alt=""><img class="co" src="${img}" alt=""></span><span class="t">${A.soft(x.name)}${own ? `<span class="vh">, ${w.state[v.s]}</span>` : ''}</span></a>`; };
+  const show = l => around(l, own ? l.findIndex(x => x.s === 'no') : 0).map(one).join('');
+  const tools = l => l.filter(k => inG(T[k])).map((k, i) => `<a class="s" href="${T[k].href}"><span class="pic stk" style="--r:${i * 5 % 9 - 4}deg">${O.full(k, T[k].color)}</span><span class="t">${name(T[k])}</span></a>`).join('');
+  const page = (id, h, link, b) => `<section class="page ${id}"><svg class="art" viewBox="0 330 600 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A.SCENES[id]}</svg><h2>${h}${link}</h2><div class="st">${b}</div></section>`;
+  const nx = own ? sci.find(x => x.s === 'no') || ma.find(x => x.s === 'no') : sci[0];
+  return `<div class="hd"><div><h1>${w.album(G, own)}</h1><p>${!own ? w.win(sci.length, ma.length) : won === all.length ? w.full : w.won(won, all.length)}</p></div>${nx ? `<a class="go ${own ? '' : 'col'}" href="${nx.href}"><img src="${A.sticker(nx.st)}" alt=""><span>${own && won ? w.next : w.first}<b>${A.soft(nx.name)}</b></span></a>` : ''}</div><div id="ns"></div>
+  <div class="book">${page('life', w.sci, `<a href="/album.html?g=${G}">${w.openAll(sci.length)}</a>`, show(sci))}${page('num', w.maths, `<a href="/album.html?g=${G}&s=maths">${w.openAll(ma.length)}</a>`, show(ma))}
+  ${page('energy', w.build, '', tools(['spike-spellcaster', 'arena']))}${page('earth', w.plan, '', tools(['memory-mirror', 'test-tome', 'time-turner', 'timer-talisman']))}</div>`;
+}
+
+/* ── Grades 7–9 ── */
+const ROOF = '<svg class="roof" viewBox="0 0 1200 120" aria-hidden="true"><path d="M0 120V96H1200V120Z" fill="#c9b697"/><path d="M880 96A92 92 0 0 1 1064 96Z" fill="#cfd6df"/><path d="M972 4A92 92 0 0 1 1064 96H1010Q1012 40 972 4Z" fill="#aab4c0"/><path d="M934 96V50H962V96Z" fill="#1b2030"/><path d="M932 60L896 12L914 0L952 46Z" fill="#ffcb45"/><path d="M120 96V52H196V96ZM132 52V36H146V52ZM168 52V30H182V52Z" fill="#a8947a"/></svg>';
+const WALL = { computing: '#1c2c4a', design: '#123c3b', sciences: '#1c3a26', engineering: '#46301a', planning: '#46202f', practice: '#33294d' };
+function building() {
+  const R = window.MLRooms, a = af(), d = R.read(), sci = window.ML_ROOMS[G].flat().map(x => ({ x, s: R.done(G, x[0], d) ? 'lit' : ((d[`ss:${G}:${x[0]}`] || {}).seen || []).length ? 'half' : '' }));
+  const own = role === 'student' || (!role && sci.some(v => v.s)), lit = sci.filter(v => v.s === 'lit').length, half = own && sci.find(v => v.s === 'half'), nx = half || (own ? sci.find(v => !v.s) : sci[0]);
+  const win = v => { const e = R.exhibits[v.x[0]], s = own ? v.s : 'lit'; return `<a class="r ${s}" href="${R.href(G, v.x[0], a)}"><span class="win"><svg viewBox="0 0 340 300" aria-hidden="true" style="background:${e.bg}">${e.at(.6)[0]}</svg></span><span class="t">${esc(v.x[1 + a])}${own ? `<span class="vh">, ${w.state[s]}</span>` : ''}</span></a>`; };
+  const ok = l => l.filter(k => inG(T[k])), room = k => `<a class="r tool lit" href="${k === 'math-magician' ? `/math-magician/gr${G}/index.html` : T[k].href}"><span class="win" style="--wall:${WALL[T[k].fam]}">${O.full(k, T[k].color)}</span><span class="t">${name(T[k])}</span></a>`;
+  const floor = (c, h, sub, b) => `<section class="floor" style="--w:${c}"><h2>${h}${sub}</h2><div class="rooms">${b}</div></section>`;
+  const c = ok(['math-magician', 'tech-tower', 'computer-codex', 'ai-oracle']), k = ok(['java-genie', 'web-wizard', 'spike-spellcaster', 'robot-realm', 'model-mage', 'model-mage-cad']), s = ok(['memory-mirror', 'test-tome', 'arena', 'time-turner', 'timer-talisman', 'exam-enchanter']), few = c.length + k.length < 7;
+  return `<div class="house">${ROOF}<img class="visitor" alt=""><div class="sign"><div><h1>${w.bld(G, own)}</h1><p>${own ? w.lit(lit, sci.length) : w.lits(sci.length)}</p></div>${nx ? `<a class="go" href="${R.href(G, nx.x[0], a)}">${half ? w.on : own && lit ? w.nextR : w.first}<b>${esc(nx.x[1 + a])}</b></a>` : ''}</div><div id="ns"></div>
+  ${floor('#54448a', w.sci, `<a href="/building.html?g=${G}">${w.rooms(sci.length)}</a>`, around(sci, nx && own ? sci.indexOf(nx) : 0).map(win).join(''))}
+  ${floor('#2f6b4a', w.cls, `<span>${few ? w.clsW : w.clsT}</span>`, (few ? [...c, ...k] : c).map(room).join(''))}${few ? '' : floor('#8a4a2a', w.wrk, `<span>${w.wrkT}</span>`, k.map(room).join(''))}
+  ${floor('#2f5f8a', w.std, `<span>${w.plan}</span>`, s.map(room).join(''))}
+  </div><div class="ground" aria-hidden="true"><img src="/assets/stickers/thorn-tree@2x.webp" alt=""><img class="p-off" src="/assets/stickers/bicycle@2x.webp" alt=""><img src="/assets/stickers/teens@2x.webp" alt=""><img class="p-off" src="/assets/stickers/aloe@2x.webp" alt=""></div>`;
+}
+function sky() { // the real sky of this hour: behind the building, and in the middle of the front page
+  const R = window.MLRooms, l = root.dataset.look; if (!R || (l !== 'front' && l !== 'building')) return;
+  const f = l === 'front', el = f ? $('#sky2') : $('#sky'), box = f ? el.parentNode : $('.stage'), wd = box.clientWidth, phone = wd <= 620; if (!wd) return;
+  const s = f ? R.sky(0, 0, 10, wd, box.clientHeight * .8) : R.sky(0, 0, phone ? 98 : 72, wd, phone ? 150 : 236), st = root.style, c = s.colours, lum = h => [1, 3, 5].reduce((a, i, k) => a + [.2126, .7152, .0722][k] * Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2), 0);
+  c.forEach((x, i) => st.setProperty('--s' + (i + 1), x)); st.setProperty('--sun', s.day.toFixed(2)); st.setProperty('--ink', lum(c[0]) > .18 ? '#101116' : '#fff'); el.innerHTML = s.svg;
+  const v = $('.visitor'); if (v) v.src = R.sticker(s.visitor);
+}
+
+/* ── Grades 10–12 ── */
+let mine = [];
+function posters() {
+  const X = window.MLTopics, S = X.SUBJECTS, a = af(), topics = window.ML_TOPICS[G];
+  mine = get('ml-subjects', '').split(',').filter(k => S[k]); if (mine.length < 2) mine = ['maths', 'phys', 'life'];
+  const L = ['code-conjurer', 'computer-codex', 'drawing-druid', 'model-mage', 'model-mage-cad', 'robot-realm', 'ai-oracle', 'memory-mirror', 'test-tome', 'arena', 'time-turner', G < 12 ? 'exam-enchanter' : 'timer-talisman'];
+  return `<h1 class="vh">${w.subjects(G)}</h1><div id="ns"></div><div class="wall" style="--n:${mine.length}">${mine.map(k => { const t = topics[k][X.now(G, k)], r = X.art(t, t[2]); return `<a class="po" data-k="${k}" href="/subjects.html?g=${G}&s=${k}" style="--c:${S[k][2]}">${X.svg(r[0], t)}<span class="f"><h2>${S[k][a]}</h2><b>${X.name(t)}</b><span class="cap">${esc(r[1])}</span></span></a>`; }).join('')}</div>
+  <div class="set">${L.map(k => `<a href="${T[k].href}" style="--c:${T[k].color}"><h3>${name(T[k])}</h3>${O.two(k)}</a>`).join('')}</div>`;
+}
+out.addEventListener('pointermove', e => { // move across a poster and its one value changes with you
+  const p = e.target.closest('.po'); if (!p || e.pointerType === 'touch') return;
+  const X = window.MLTopics, b = p.getBoundingClientRect(), t = window.ML_TOPICS[G][p.dataset.k][X.now(G, p.dataset.k)], r = X.art(t, Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)));
+  p.querySelector('svg').innerHTML = r[0]; p.querySelector('.cap').textContent = r[1];
+});
+
+/* ── The page around it ── */
+function chrome() {
+  w = W[lang]; root.lang = af() ? 'af' : 'en-ZA'; const signed = !!role;
+  $$('[data-w]').forEach(e => { const k = e.dataset.w; e.innerHTML = k === 'pitch' && signed ? w.choose : w[k]; });
+  $('.pitch p').hidden = signed; $('#lg').lang = af() ? 'en' : 'af';
+  const lo = G < 7 ? 4 : G < 10 ? 7 : 10, gr = $('.gr'); gr.setAttribute('aria-label', w.grade);
+  gr.innerHTML = G ? `<span>${w.grade}</span>${[0, 1, 2].map(i => `<button type="button" data-g="${lo + i}" aria-pressed="${G === lo + i}" aria-label="${w.grade} ${lo + i}">${lo + i}</button>`).join('')}<button type="button" class="any" data-g="0">${w.any}</button>` : '';
+  $$('.pick button').forEach(b => b.setAttribute('aria-label', w.grade + ' ' + b.dataset.g));
+  const s = $('.top button.ml-auth-btn'); if (s && !s.querySelector('.ml-user-chip')) s.textContent = w.signin;
+  $('.low .first').textContent = G ? w.low(items.filter(li => inG(T[li.dataset.id])).length, G) : w.tools;
+  $('#tch').hidden = role !== 'teacher'; $('#subj').hidden = G < 10; $('#tmr').hidden = G !== 10 && G !== 11;
+  $('#theme').textContent = w.colours(w.theme[root.dataset.theme] || w.theme.dark);
+  xp();
+}
+function xp() { const e = $('.xp'); e.hidden = !stats; if (stats) e.innerHTML = `<a href="/dashboard-student.html">${w.lv(stats.level.level, stats.xp.toLocaleString('en-ZA'))}</a>${stats.streak_current >= 2 ? `<span class="m-off">${w.days(stats.streak_current)}</span>` : ''}`; }
+window.MLDrawXP = s => { stats = s; xp(); }; // xp.js hands over the learner's level instead of drawing its own label
+
+async function draw() {
+  const me = ++run, l = look();
+  chrome(); list();
+  try { await need(FILES[l]()); if (l === 'posters') { const X = window.MLTopics; X.lang = lang; await X.needAf(); await progress(X); } } catch (e) { console.warn('[home]', e); if (me === run && l !== 'front') { root.dataset.look = 'front'; } return; }
+  if (me !== run) return;
+  if (l === 'album' || l === 'building') results();
+  $('#nsbox').append(ns); // the panel keeps its place in the page while the rest is drawn again
+  root.dataset.look = l; out.innerHTML = l === 'front' ? '' : { album, building, posters }[l]();
+  const slot = $('#ns'); if (slot) slot.replaceWith(ns);
+  sky();
+}
+let read = null;
+async function progress(X) { // the learner's own topics, once per person
+  const p = profile(), id = p && p.role === 'student' ? p.id : ''; if (read === id) return;
+  X.index(); try { await X.progress(); read = id; } catch (e) { console.warn('[home] progress', e); X.learner = false; }
+}
+const synced = {};
+function results() {
+  if (window.MLResults) MLResults.use('science-sage');
+  const M = window.MagicLabAuth; if (G < 7 && window.MMResults && !synced[G] && M && M.isLoggedIn && M.isLoggedIn()) { synced[G] = 1; MMResults.sync(G); }
+}
+['ml-album', 'ml-rooms'].forEach(n => document.addEventListener(n, () => { const l = root.dataset.look; if (G && l === look() && (l === 'album' || l === 'building')) { $('#nsbox').append(ns); out.innerHTML = l === 'album' ? album() : building(); $('#ns').replaceWith(ns); sky(); } }));
+
+/* ── The list of tools ── */
+let fam = '', only = true;
+const F = { curr: $('#lvCurr'), free: $('#lvFree'), teach: $('#lvTeach'), only: $('#lvOnly') };
+function list() {
+  const g = only ? G : 0; let n = 0, all = 0;
+  $('#toolsH').textContent = w.all(g); F.only.parentNode.hidden = !G; F.only.checked = only; F.only.nextElementSibling.textContent = w.only(G);
+  $$('[data-f]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.f === fam); b.textContent = w.fam[b.dataset.f]; });
+  items.forEach(li => { const t = T[li.dataset.id], d = li.dataset, x = af() ? AF[t.id] : t.en, grade = !g || (g >= t.lo && g <= t.hi);
+    const ok = grade && (!fam || t.fam === fam) && (!F.curr.value || (' ' + d.curr + ' ').includes(' ' + F.curr.value + ' ')) && (!F.free.checked || d.access !== 'pro') && (!F.teach.checked || 'teacher' in d);
+    li.hidden = !ok; n += ok; all += grade; li.lang = af() ? 'af' : 'en-ZA';
+    li.querySelector('h3 a').innerHTML = x[0]; li.querySelector('p').innerHTML = x[1]; li.querySelector('small').innerHTML = t.magic + ', ' + x[2]; const b = li.querySelector('.pv'); b.textContent = w.preview; b.setAttribute('aria-label', w.preview + ': ' + x[0].replace(/&shy;/g, '')); });
+  $('#lvCount').textContent = w.count(n, all); $('.none').hidden = n > 0;
+}
+$('#tools').addEventListener('click', e => { const b = e.target.closest('[data-f]'), p = e.target.closest('.pv'); if (b) { fam = b.dataset.f; list(); } if (p) shot(p.closest('.li')); });
+$('#tools').addEventListener('change', () => { only = F.only.checked; list(); });
+$('#lvReset').onclick = () => { fam = ''; F.curr.value = ''; F.free.checked = F.teach.checked = false; list(); };
+
+/* ── Windows ── */
+function box(cls, html) { const d = document.createElement('dialog'); d.className = 'box ' + cls; d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); d.showModal(); return d; }
+function shot(li) { const t = T[li.dataset.id], n = af() ? AF[t.id][0] : t.en[0]; box('shot', `<h2>${n}</h2><img src="${li.dataset.shot}" width="800" height="500" alt="${li.dataset.alt}"><div class="row"><a class="y" href="${t.href}">${w.open}</a><button type="button" data-x>${w.close}</button></div>`); }
+$('#subj').onclick = () => {
+  const S = window.MLTopics.SUBJECTS, d = box('', `<h2>${w.yours}</h2><p>${w.two}</p>${Object.keys(S).map(k => `<label style="--c:${S[k][2]}"><input type="checkbox" value="${k}" ${mine.includes(k) ? 'checked' : ''}><i></i>${S[k][af()].replace(/&shy;/g, '')}</label>`).join('')}<div class="row"><button type="button" class="y">${w.save}</button><button type="button" data-x>${w.close}</button></div>`);
+  const c = [...d.querySelectorAll('input')], save = d.querySelector('.y'), limit = () => { const n = c.filter(x => x.checked).length; c.forEach(x => { x.disabled = !x.checked && n >= 4; }); save.disabled = n < 2; };
+  limit(); d.onchange = limit; save.onclick = () => { put('ml-subjects', c.filter(x => x.checked).map(x => x.value).join(',')); d.close(); draw(); };
+};
+
+/* ── Choosing: grade, language, colours ── */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const g = +b.dataset.g, p = profile(), A = window.MagicLabAuth; fam = ''; only = true; scrollTo(0, 0); MLGrade.set(g);
+  // A learner whose account has no grade yet: keep this one with the account, and show the first lesson for it.
+  if (g && p && p.role === 'student' && !p.grade) A.updateProfile({ grade: g }).then(r => { if (r && r.error) console.warn('[home] grade not saved', r.error); if (window.MLNextStep) MLNextStep.render(); });
+  const f = $(g ? `.gr [data-g="${g}"]` : '.pick button'); if (f) f.focus({ preventScroll: true });
+});
+document.addEventListener('ml-grade', e => { G = e.detail.grade; draw(); });
+$('#lg').onclick = () => { lang = af() ? 'en' : 'af'; put('ml_lang', lang); draw().then(() => { if (window.MLNextStep) MLNextStep.render(); }); homework(); };
+$('#theme').onclick = () => { const t = { dark: 'light', light: 'prism', prism: 'dark' }[root.dataset.theme] || 'light'; put('ml-theme', t); root.dataset.theme = t; chrome(); };
+
+/* ── The person ── */
+function profile() { const A = window.MagicLabAuth; return (A && A.getProfile && A.getProfile()) || null; }
+async function homework() {
+  const a = $('.hw'), M = window.MagicLabAssignments; let n = 0;
+  if (role === 'student' && M) n = (await M.getMyAssignments().catch(() => [])).filter(x => !x.done).length;
+  a.hidden = !n; if (n) a.textContent = w.hw(n > 9 ? '9+' : n);
+}
+function upgrade() { const p = profile(); $('.up').hidden = !(window.MagicLabPayments && MagicLabPayments.live && p && p.package !== 'pro' && p.package !== 'school'); }
+let who = null;
+function person() {
+  const p = profile(), id = p ? p.id + p.role : ''; upgrade(); if (id === who) { chrome(); return; }
+  who = id; role = p ? p.role || 'student' : ''; if (!p) stats = null; draw(); homework();
+}
+['magiclab:auth:ready', 'magiclab:auth:change'].forEach(n => document.addEventListener(n, () => setTimeout(person, 0)));
+document.addEventListener('magiclab:nav:rendered', () => { upgrade(); chrome(); });
+document.addEventListener('magiclab:assignments:ready', homework);
+addEventListener('pageshow', e => { if (e.persisted) { read = null; G = MLGrade.get(); draw(); } });
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(sky, 150); }); setInterval(sky, 30000);
+
+/* ── Afrikaans lesson names for the "Carry on" panel ── */
+window.MLLessonAf = ref => {
+  const [t, g, ...k] = ref.split(':'), key = k.join(':');
+  if (t === 'ss' && window.ML_ALBUM && ML_ALBUM[g]) { const x = ML_ALBUM[g].flat().find(x => x[0] === key); return x && x[4]; }
+  if (t === 'mm' && window.ML_ALBUM_MATHS && ML_ALBUM_MATHS[g]) { const x = MLAlbum.topic(g, +key); return x && x.topic[2]; }
+  if (t === 'ss' && window.ML_ROOMS && ML_ROOMS[g]) { const x = ML_ROOMS[g].flat().find(x => x[0] === key); return x && x[2]; }
+  const n = (window.ML_POSTER_LESSONS || {})[ref]; return n && n[1];
+};
+
+G = MLGrade.get(); draw();
+})();
