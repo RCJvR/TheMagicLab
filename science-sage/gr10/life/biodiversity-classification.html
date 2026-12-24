@@ -75,7 +75,7 @@
     .kingdom-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:all 150ms}
     .kingdom-card:hover{background:rgba(255,255,255,.06)}
     .kingdom-card.active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 16%, transparent)}
-    .kingdom-icon{font-size:26px}
+    .kingdom-icon{font-size:40px;line-height:1.2}
     .kingdom-label{font-size:12px;font-weight:700;color:#fff;text-align:center}
     .kingdom-info{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:900px}
     .ki-title{font-weight:800;font-size:19px;color:#fff;margin-bottom:4px}
@@ -244,6 +244,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -256,19 +257,19 @@ function switchTab(id,btn){
    FIVE KINGDOMS EXPLORER
 ═══════════════════════════════════════════════ */
 const KINGDOMS = [
-  {id:'monera', name:'Monera (Bacteria)', icon:'🦠', color:'#f87171',
+  {id:'monera', name:'Monera (Bacteria)', icon:'bacterium', color:'#f87171',
    desc:'Prokaryotic organisms — single-celled with no true nucleus. The simplest and most ancient form of life.',
    examples:'e.g. E. coli, cyanobacteria'},
-  {id:'protista', name:'Protista', icon:'🔵', color:'#60a5fa',
+  {id:'protista', name:'Protista', icon:'paramecium', color:'#60a5fa',
    desc:'Simple eukaryotic organisms, mostly single-celled, that don\'t fit neatly into the other kingdoms.',
    examples:'e.g. Amoeba, algae'},
-  {id:'fungi', name:'Fungi', icon:'🍄', color:'#fbbf24',
+  {id:'fungi', name:'Fungi', icon:'mushroom', color:'#fbbf24',
    desc:'Eukaryotic organisms that absorb nutrients from their surroundings (rather than making their own food or ingesting it) — including moulds, yeasts, and mushrooms.',
    examples:'e.g. mushroom, yeast'},
-  {id:'plantae', name:'Plantae', icon:'🌿', color:'#4ade80',
+  {id:'plantae', name:'Plantae', icon:'sunflower', color:'#4ade80',
    desc:'Multicellular eukaryotes that make their own food through photosynthesis, with cell walls made of cellulose.',
    examples:'e.g. trees, grasses, ferns'},
-  {id:'animalia', name:'Animalia', icon:'🐾', color:'#c084fc',
+  {id:'animalia', name:'Animalia', icon:'lion', color:'#c084fc',
    desc:'Multicellular eukaryotes that obtain food by consuming other organisms, with no cell wall, and are generally capable of movement.',
    examples:'e.g. humans, insects, fish'},
 ];
@@ -277,7 +278,7 @@ let activeKingdom = null;
 function buildKingdoms(){
   document.getElementById('kingdomGrid').innerHTML = KINGDOMS.map(k=>`
     <div class="kingdom-card" id="kc_${k.id}" style="--kc:${k.color}" onclick="selectKingdom('${k.id}')">
-      <span class="kingdom-icon">${k.icon}</span>
+      <span class="kingdom-icon">${MLSticker.img(k.icon)}</span>
       <span class="kingdom-label">${k.name}</span>
     </div>`).join('');
   selectKingdom('monera');
@@ -287,7 +288,7 @@ function selectKingdom(id){
   document.querySelectorAll('.kingdom-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('kc_'+id).classList.add('active');
   document.getElementById('kingdomInfo').innerHTML = `
-    <div class="ki-title" style="color:${activeKingdom.color}">${activeKingdom.icon} ${activeKingdom.name}</div>
+    <div class="ki-title" style="color:${activeKingdom.color}">${MLSticker.img(activeKingdom.icon)} ${activeKingdom.name}</div>
     <div class="ki-sub">${activeKingdom.id==='monera'?'Prokaryote':'Eukaryote'}</div>
     <p class="ki-desc">${activeKingdom.desc}</p>
     <div class="ki-examples">${activeKingdom.examples}</div>`;

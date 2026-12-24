@@ -80,7 +80,7 @@
     .stage-card{flex:1;min-width:130px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 160ms}
     .stage-card:hover{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07)}
     .stage-card.active{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.14)}
-    .stage-emoji{font-size:26px;margin-bottom:6px}
+    .stage-emoji{font-size:40px;line-height:1.2;margin-bottom:6px}
     .stage-name{font-size:11.5px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:6px}
     .stage-volt{font-family:var(--fm);font-size:11px;font-weight:700;color:#fcd34d}
     .stage-arrow{display:flex;align-items:center;color:rgba(251,191,36,.4);font-size:18px;padding:0 2px}
@@ -278,13 +278,14 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 const STAGES=[
-  {key:'gen',emoji:'🏭',name:'Power Station',volt:'11',unit:'kV',title:'1. Generation',detail:['Electricity is generated at the power station — most commonly by burning coal to boil water into steam, which spins a turbine connected to a generator.','At this point the electricity is produced at a relatively modest voltage, typically around 11–22 kV.']},
-  {key:'up',emoji:'⬆️',name:'Step-up Transformer',volt:'400',unit:'kV',title:'2. Step-up Transformer',detail:['Before the electricity leaves the power station, a step-up transformer dramatically increases the voltage — up to around 400 kV.','Raising the voltage lowers the current needed to deliver the same power, which is the key to minimising energy losses over the long transmission journey ahead.']},
-  {key:'trans',emoji:'🗼',name:'Transmission Lines',volt:'400',unit:'kV',title:'3. Transmission',detail:['Electricity now travels across the country on high-voltage transmission lines, carried on tall pylons, sometimes for hundreds of kilometres.','Because the current is low at this very high voltage, only a small fraction of the energy is lost as heat along the way.']},
-  {key:'down',emoji:'⬇️',name:'Step-down Transformer',volt:'11',unit:'kV',title:'4. Step-down Transformer (Substation)',detail:['At a substation closer to towns and cities, step-down transformers reduce the voltage from the transmission level down to a lower, safer distribution voltage.','This makes the electricity manageable and safe to route through local streets and neighbourhoods.']},
-  {key:'home',emoji:'🏠',name:'Your Home',volt:'230',unit:'V',title:'5. Distribution to Homes',detail:['A final step-down transformer, often mounted on a pole or in a small substation near your neighbourhood, reduces the voltage to 230 V — the standard safe voltage used in South African homes.','This is the voltage that reaches your wall sockets and powers your lights and appliances.']}
+  {key:'gen',emoji:'power-station',name:'Power Station',volt:'11',unit:'kV',title:'1. Generation',detail:['Electricity is generated at the power station — most commonly by burning coal to boil water into steam, which spins a turbine connected to a generator.','At this point the electricity is produced at a relatively modest voltage, typically around 11–22 kV.']},
+  {key:'up',emoji:'transformer',name:'Step-up Transformer',volt:'400',unit:'kV',title:'2. Step-up Transformer',detail:['Before the electricity leaves the power station, a step-up transformer dramatically increases the voltage — up to around 400 kV.','Raising the voltage lowers the current needed to deliver the same power, which is the key to minimising energy losses over the long transmission journey ahead.']},
+  {key:'trans',emoji:'pylon',name:'Transmission Lines',volt:'400',unit:'kV',title:'3. Transmission',detail:['Electricity now travels across the country on high-voltage transmission lines, carried on tall pylons, sometimes for hundreds of kilometres.','Because the current is low at this very high voltage, only a small fraction of the energy is lost as heat along the way.']},
+  {key:'down',emoji:'pole-transformer',name:'Step-down Transformer',volt:'11',unit:'kV',title:'4. Step-down Transformer (Substation)',detail:['At a substation closer to towns and cities, step-down transformers reduce the voltage from the transmission level down to a lower, safer distribution voltage.','This makes the electricity manageable and safe to route through local streets and neighbourhoods.']},
+  {key:'home',emoji:'house',name:'Your Home',volt:'230',unit:'V',title:'5. Distribution to Homes',detail:['A final step-down transformer, often mounted on a pole or in a small substation near your neighbourhood, reduces the voltage to 230 V — the standard safe voltage used in South African homes.','This is the voltage that reaches your wall sockets and powers your lights and appliances.']}
 ];
 let activeStage=0;
 
@@ -296,7 +297,7 @@ function renderPipeline(){
     card.className='stage-card'+(i===activeStage?' active':'');
     card.id='stage-'+i;
     card.onclick=()=>selectStage(i);
-    card.innerHTML=`<div class="stage-emoji">${s.emoji}</div><div class="stage-name">${s.name}</div><div class="stage-volt">${s.volt} ${s.unit}</div>`;
+    card.innerHTML=`<div class="stage-emoji">${MLSticker.img(s.emoji)}</div><div class="stage-name">${s.name}</div><div class="stage-volt">${s.volt} ${s.unit}</div>`;
     wrap.appendChild(card);
     if(i<STAGES.length-1){
       const arrow=document.createElement('div');
@@ -312,7 +313,7 @@ function selectStage(i){
   document.querySelectorAll('.stage-card').forEach((c,ci)=>c.classList.toggle('active',ci===i));
   const s=STAGES[i];
   document.getElementById('vReadout').innerHTML=`${s.volt}<span>${s.unit}</span>`;
-  document.getElementById('stageDetail').innerHTML=`<h3>${s.emoji} ${s.title}</h3>${s.detail.map(p=>`<p>${p}</p>`).join('')}`;
+  document.getElementById('stageDetail').innerHTML=`<h3>${MLSticker.img(s.emoji)} ${s.title}</h3>${s.detail.map(p=>`<p>${p}</p>`).join('')}`;
 }
 
 renderPipeline();

@@ -80,7 +80,7 @@
     .stage-card{flex:1;min-width:130px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 160ms}
     .stage-card:hover{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07)}
     .stage-card.active{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.14)}
-    .stage-emoji{font-size:26px;margin-bottom:6px}
+    .stage-emoji{font-size:40px;line-height:1.2;margin-bottom:6px}
     .stage-name{font-size:11.5px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:6px}
     .stage-volt{font-family:var(--fm);font-size:11px;font-weight:700;color:#fcd34d}
     .stage-arrow{display:flex;align-items:center;color:rgba(251,191,36,.4);font-size:18px;padding:0 2px}
@@ -278,13 +278,14 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 const STAGES=[
-  {key:'gen',emoji:'🏭',name:'Kragstasie',volt:'11',unit:'kV',title:'1. Opwekking',detail:['Elektrisiteit word by die kragstasie opgewek — meestal deur steenkool te verbrand om water tot stoom te kook, wat \'n turbine wat aan \'n opwekker gekoppel is, laat draai.','Op hierdie punt word die elektrisiteit teen \'n relatief beskeie spanning geproduseer, tipies rondom 11–22 kV.']},
-  {key:'up',emoji:'⬆️',name:'Op-transformator',volt:'400',unit:'kV',title:'2. Op-transformator',detail:['Voordat die elektrisiteit die kragstasie verlaat, verhoog \'n op-transformator die spanning dramaties — tot ongeveer 400 kV.','Om die spanning te verhoog, verlaag die stroom wat nodig is om dieselfde drywing te lewer, wat die sleutel is tot die vermindering van energieverliese oor die lang oordragreis wat voorlê.']},
-  {key:'trans',emoji:'🗼',name:'Oordraglyne',volt:'400',unit:'kV',title:'3. Oordrag',detail:['Elektrisiteit reis nou oor die land op hoëspanning-oordraglyne, gedra op hoë elektrisiteitspilare, soms vir honderde kilometers.','Omdat die stroom laag is by hierdie baie hoë spanning, gaan slegs \'n klein fraksie van die energie as hitte langs die pad verlore.']},
-  {key:'down',emoji:'⬇️',name:'Af-transformator',volt:'11',unit:'kV',title:'4. Af-transformator (Substasie)',detail:['By \'n substasie nader aan dorpe en stede, verlaag af-transformators die spanning vanaf die oordragvlak tot \'n laer, veiliger verspreidingspanning.','Dit maak die elektrisiteit hanteerbaar en veilig om deur plaaslike strate en woonbuurte te lei.']},
-  {key:'home',emoji:'🏠',name:'Jou Huis',volt:'230',unit:'V',title:'5. Verspreiding na Huise',detail:['\'n Finale af-transformator, dikwels op \'n paal of in \'n klein substasie naby jou woonbuurt gemonteer, verlaag die spanning na 230 V — die standaard veilige spanning wat in Suid-Afrikaanse huise gebruik word.','Dit is die spanning wat jou muurproppe bereik en jou ligte en toestelle van krag voorsien.']}
+  {key:'gen',emoji:'power-station',name:'Kragstasie',volt:'11',unit:'kV',title:'1. Opwekking',detail:['Elektrisiteit word by die kragstasie opgewek — meestal deur steenkool te verbrand om water tot stoom te kook, wat \'n turbine wat aan \'n opwekker gekoppel is, laat draai.','Op hierdie punt word die elektrisiteit teen \'n relatief beskeie spanning geproduseer, tipies rondom 11–22 kV.']},
+  {key:'up',emoji:'transformer',name:'Op-transformator',volt:'400',unit:'kV',title:'2. Op-transformator',detail:['Voordat die elektrisiteit die kragstasie verlaat, verhoog \'n op-transformator die spanning dramaties — tot ongeveer 400 kV.','Om die spanning te verhoog, verlaag die stroom wat nodig is om dieselfde drywing te lewer, wat die sleutel is tot die vermindering van energieverliese oor die lang oordragreis wat voorlê.']},
+  {key:'trans',emoji:'pylon',name:'Oordraglyne',volt:'400',unit:'kV',title:'3. Oordrag',detail:['Elektrisiteit reis nou oor die land op hoëspanning-oordraglyne, gedra op hoë elektrisiteitspilare, soms vir honderde kilometers.','Omdat die stroom laag is by hierdie baie hoë spanning, gaan slegs \'n klein fraksie van die energie as hitte langs die pad verlore.']},
+  {key:'down',emoji:'pole-transformer',name:'Af-transformator',volt:'11',unit:'kV',title:'4. Af-transformator (Substasie)',detail:['By \'n substasie nader aan dorpe en stede, verlaag af-transformators die spanning vanaf die oordragvlak tot \'n laer, veiliger verspreidingspanning.','Dit maak die elektrisiteit hanteerbaar en veilig om deur plaaslike strate en woonbuurte te lei.']},
+  {key:'home',emoji:'house',name:'Jou Huis',volt:'230',unit:'V',title:'5. Verspreiding na Huise',detail:['\'n Finale af-transformator, dikwels op \'n paal of in \'n klein substasie naby jou woonbuurt gemonteer, verlaag die spanning na 230 V — die standaard veilige spanning wat in Suid-Afrikaanse huise gebruik word.','Dit is die spanning wat jou muurproppe bereik en jou ligte en toestelle van krag voorsien.']}
 ];
 let activeStage=0;
 
@@ -296,7 +297,7 @@ function renderPipeline(){
     card.className='stage-card'+(i===activeStage?' active':'');
     card.id='stage-'+i;
     card.onclick=()=>selectStage(i);
-    card.innerHTML=`<div class="stage-emoji">${s.emoji}</div><div class="stage-name">${s.name}</div><div class="stage-volt">${s.volt} ${s.unit}</div>`;
+    card.innerHTML=`<div class="stage-emoji">${MLSticker.img(s.emoji)}</div><div class="stage-name">${s.name}</div><div class="stage-volt">${s.volt} ${s.unit}</div>`;
     wrap.appendChild(card);
     if(i<STAGES.length-1){
       const arrow=document.createElement('div');
@@ -312,7 +313,7 @@ function selectStage(i){
   document.querySelectorAll('.stage-card').forEach((c,ci)=>c.classList.toggle('active',ci===i));
   const s=STAGES[i];
   document.getElementById('vReadout').innerHTML=`${s.volt}<span>${s.unit}</span>`;
-  document.getElementById('stageDetail').innerHTML=`<h3>${s.emoji} ${s.title}</h3>${s.detail.map(p=>`<p>${p}</p>`).join('')}`;
+  document.getElementById('stageDetail').innerHTML=`<h3>${MLSticker.img(s.emoji)} ${s.title}</h3>${s.detail.map(p=>`<p>${p}</p>`).join('')}`;
 }
 
 renderPipeline();

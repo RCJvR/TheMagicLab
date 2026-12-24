@@ -400,6 +400,16 @@ MathMagician.registerChapter(2, {
                 // axes
                 svg.appendChild(el('line',{x1:0,y1:oy,x2:W,y2:oy,stroke:'rgba(221,225,240,0.30)','stroke-width':1}));
                 svg.appendChild(el('line',{x1:ox,y1:0,x2:ox,y2:H,stroke:'rgba(221,225,240,0.30)','stroke-width':1}));
+                // axis numbers
+                const T=(x,y,t,an)=>{const e=el('text',{x:x,y:y,'font-size':10,'text-anchor':an,fill:'rgba(221,225,240,0.75)'});e.textContent=String(t).replace('-','−');svg.appendChild(e);};
+                for(let n=-6;n<=6;n+=2){
+                  if(!n)continue;
+                  const [X]=toPx(n,0),[,Y]=toPx(0,n);
+                  svg.appendChild(el('line',{x1:X,y1:oy-3,x2:X,y2:oy+3,stroke:'rgba(221,225,240,0.45)','stroke-width':1}));
+                  svg.appendChild(el('line',{x1:ox-3,y1:Y,x2:ox+3,y2:Y,stroke:'rgba(221,225,240,0.45)','stroke-width':1}));
+                  T(X,oy+14,n,'middle');T(ox-6,Y+3.5,n,'end');
+                }
+                T(ox-5,oy+13,0,'end');T(W-5,oy-6,'x','end');T(ox+7,11,'y','start');
                 // y = x line
                 let dLine='M '+toPx(-7,-7).join(',')+' L '+toPx(7,7).join(',');
                 svg.appendChild(el('path',{d:dLine,stroke:'rgba(221,225,240,0.25)','stroke-width':1,'stroke-dasharray':'4,3',fill:'none'}));

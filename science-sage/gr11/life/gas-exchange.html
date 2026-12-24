@@ -75,7 +75,7 @@
     .kingdom-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:all 150ms}
     .kingdom-card:hover{background:rgba(255,255,255,.06)}
     .kingdom-card.active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 16%, transparent)}
-    .kingdom-icon{font-size:24px}
+    .kingdom-icon{font-size:40px;line-height:1.2}
     .kingdom-label{font-size:10.5px;font-weight:700;color:#fff;text-align:center;line-height:1.3}
     .kingdom-info{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:900px}
     .ki-title{font-weight:800;font-size:19px;color:#fff;margin-bottom:4px}
@@ -259,6 +259,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -271,15 +272,15 @@ function switchTab(id,btn){
    GAS EXCHANGE ACROSS ORGANISMS
 ═══════════════════════════════════════════════ */
 const KINGDOMS = [
-  {id:'mammal', name:'Mammal', icon:'🫁', color:'#f87171',
+  {id:'mammal', name:'Mammal', icon:'lungs', color:'#f87171',
    desc:'Uses lungs — internal, highly folded organs with millions of tiny air sacs (alveoli) that give an enormous surface area. Ventilated by breathing in and out, driven by the diaphragm and rib muscles. Connected to the blood via a dense network of capillaries.'},
-  {id:'fish', name:'Bony fish', icon:'🐟', color:'#60a5fa',
+  {id:'fish', name:'Bony fish', icon:'fish', color:'#60a5fa',
    desc:'Uses gills — thin, feathery structures with a huge surface area, kept moist by water and well ventilated as water flows continuously over them. Water carries far less dissolved oxygen than air, so gills must be very efficient.'},
-  {id:'insect', name:'Insect', icon:'🦗', color:'#fbbf24',
+  {id:'insect', name:'Insect', icon:'grasshopper', color:'#fbbf24',
    desc:'Uses a tracheal system — a network of internal tubes (tracheae) that carry air directly to tissues, opening to the outside through small pores (spiracles). No need for a blood-based transport system for gases at all.'},
-  {id:'earthworm', name:'Earthworm', icon:'🪱', color:'#a3e635',
+  {id:'earthworm', name:'Earthworm', icon:'earthworm', color:'#a3e635',
    desc:'Exchanges gases directly across its moist skin, which is kept damp by mucus. This works because the worm has a relatively large surface area to volume ratio and a network of blood vessels close to the skin surface.'},
-  {id:'plant', name:'Dicot plant', icon:'🌿', color:'#4ade80',
+  {id:'plant', name:'Dicot plant', icon:'sunflower', color:'#4ade80',
    desc:'Exchanges gases mainly through stomata — small pores, mostly on the underside of leaves, which can open and close. Gases move by diffusion; since plants have a lower rate of gas exchange than most animals, no active ventilation or transport system is needed for this purpose.'},
 ];
 let activeKingdom = null;
@@ -287,7 +288,7 @@ let activeKingdom = null;
 function buildKingdoms(){
   document.getElementById('kingdomGrid').innerHTML = KINGDOMS.map(k=>`
     <div class="kingdom-card" id="kc_${k.id}" style="--kc:${k.color}" onclick="selectKingdom('${k.id}')">
-      <span class="kingdom-icon">${k.icon}</span>
+      <span class="kingdom-icon">${MLSticker.img(k.icon)}</span>
       <span class="kingdom-label">${k.name}</span>
     </div>`).join('');
   selectKingdom('mammal');
@@ -297,7 +298,7 @@ function selectKingdom(id){
   document.querySelectorAll('.kingdom-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('kc_'+id).classList.add('active');
   document.getElementById('kingdomInfo').innerHTML = `
-    <div class="ki-title" style="color:${activeKingdom.color}">${activeKingdom.icon} ${activeKingdom.name}</div>
+    <div class="ki-title" style="color:${activeKingdom.color}">${MLSticker.img(activeKingdom.icon)} ${activeKingdom.name}</div>
     <p class="ki-desc">${activeKingdom.desc}</p>`;
 }
 buildKingdoms();

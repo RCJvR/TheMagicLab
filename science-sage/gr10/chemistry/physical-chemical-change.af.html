@@ -126,7 +126,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--text);font-family:var(--fm);font-size:12px;padding:7px 10px;cursor:pointer;width:100%;margin-bottom:10px}
 select option{background:#1a1f35}
 .scenario-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px}
-.scenario-emoji{font-size:56px;line-height:1}
+.scenario-emoji{font-size:80px;line-height:1}
 .scenario-text{font-size:17px;font-weight:700;color:#fff;text-align:center;max-width:480px}
 .scenario-btns{display:flex;gap:14px;margin-top:6px}
 .pc-btn{font-family:var(--fd);font-size:13px;font-weight:800;padding:12px 26px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;transition:all 150ms}
@@ -522,6 +522,7 @@ select option{background:#1a1f35}
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 // ===== CURRICULUM TOGGLE =====
 function setCurriculum(mode){
@@ -579,14 +580,14 @@ function checkAns(qNum, chosenIdx, fbId){
 
 // ===== EXPLORE: CLASSIFY THE SCENARIO =====
 const scenarios = [
-  {emoji:'🧊', text:'Ys wat in die son smelt', type:'physical', reason:"Ys is vaste H₂O wat in vloeibare H₂O verander. Geen nuwe stof vorm nie, en om dit weer te vries keer die verandering om — 'n klassieke fisiese verandering van toestand."},
-  {emoji:'🔩', text:'\'n Spyker wat buite roes', type:'chemical', reason:'Yster reageer met suurstof en vog om ysteroksied (roes) te vorm — \'n nuwe rooibruin stof met heeltemal ander eienskappe as blink yster.'},
-  {emoji:'📄', text:'Papier wat in stukke geskeur word', type:'physical', reason:'Skeur verander slegs die grootte en vorm van die papier. Dit bestaan steeds uit dieselfde papiervesels — geen nuwe stof word gevorm nie.'},
-  {emoji:'🔥', text:'Hout wat in \'n vuur brand', type:'chemical', reason:'Verbranding skakel hout en suurstof om na as, koolstofdioksied, en waterdamp — nuwe stowwe, plus lig en hitte word vrygestel. Dit kan nie omgekeer word nie.'},
-  {emoji:'🍵', text:'Suiker wat in tee oplos', type:'physical', reason:"Die suikerdeeltjies is steeds suiker — net tussen die watermolekules versprei. Deur die water te verdamp, sou die oorspronklike suiker herwin word."},
-  {emoji:'🥛', text:'Melk wat suur word', type:'chemical', reason:'Bakterieë skakel laktose in die melk om na melksuur, \'n nuwe stof met \'n ander reuk, smaak, en tekstuur (skifting). Hierdie verandering kan nie omgekeer word nie.'},
-  {emoji:'💧', text:'Water wat in \'n ketel kook', type:'physical', reason:'Vloeibare water word waterdamp (stoom) — steeds H₂O. Deur die stoom te kondenseer, word vloeibare water herwin, dus is dit omkeerbaar.'},
-  {emoji:'🎆', text:'\'n Vuurwerk wat ontplof', type:'chemical', reason:'Die chemikalieë in \'n vuurwerk verbrand vinnig, en produseer nuwe gasvormige stowwe, intense lig, hitte, en klank — \'n dramatiese, onomkeerbare chemiese verandering.'}
+  {emoji:'ice-cubes', text:'Ys wat in die son smelt', type:'physical', reason:"Ys is vaste H₂O wat in vloeibare H₂O verander. Geen nuwe stof vorm nie, en om dit weer te vries keer die verandering om — 'n klassieke fisiese verandering van toestand."},
+  {emoji:'rusty-nail', text:'\'n Spyker wat buite roes', type:'chemical', reason:'Yster reageer met suurstof en vog om ysteroksied (roes) te vorm — \'n nuwe rooibruin stof met heeltemal ander eienskappe as blink yster.'},
+  {emoji:'torn-paper', text:'Papier wat in stukke geskeur word', type:'physical', reason:'Skeur verander slegs die grootte en vorm van die papier. Dit bestaan steeds uit dieselfde papiervesels — geen nuwe stof word gevorm nie.'},
+  {emoji:'fire', text:'Hout wat in \'n vuur brand', type:'chemical', reason:'Verbranding skakel hout en suurstof om na as, koolstofdioksied, en waterdamp — nuwe stowwe, plus lig en hitte word vrygestel. Dit kan nie omgekeer word nie.'},
+  {emoji:'tea', text:'Suiker wat in tee oplos', type:'physical', reason:"Die suikerdeeltjies is steeds suiker — net tussen die watermolekules versprei. Deur die water te verdamp, sou die oorspronklike suiker herwin word."},
+  {emoji:'milk', text:'Melk wat suur word', type:'chemical', reason:'Bakterieë skakel laktose in die melk om na melksuur, \'n nuwe stof met \'n ander reuk, smaak, en tekstuur (skifting). Hierdie verandering kan nie omgekeer word nie.'},
+  {emoji:'kettle', text:'Water wat in \'n ketel kook', type:'physical', reason:'Vloeibare water word waterdamp (stoom) — steeds H₂O. Deur die stoom te kondenseer, word vloeibare water herwin, dus is dit omkeerbaar.'},
+  {emoji:'firework', text:'\'n Vuurwerk wat ontplof', type:'chemical', reason:'Die chemikalieë in \'n vuurwerk verbrand vinnig, en produseer nuwe gasvormige stowwe, intense lig, hitte, en klank — \'n dramatiese, onomkeerbare chemiese verandering.'}
 ];
 let scenIdx = 0;
 let scenScore = 0;
@@ -595,7 +596,7 @@ let scenAnswered = 0;
 function loadScenario(){
   const s = scenarios[scenIdx];
   document.getElementById('scenProgress').textContent = 'Scenario ' + (scenIdx+1) + ' van ' + scenarios.length;
-  document.getElementById('scenEmoji').textContent = s.emoji;
+  document.getElementById('scenEmoji').innerHTML = MLSticker.img(s.emoji);
   document.getElementById('scenText').textContent = s.text;
   document.getElementById('scenFeedback').textContent = '';
   document.getElementById('scenFeedback').style.color = 'rgba(210,218,245,.8)';

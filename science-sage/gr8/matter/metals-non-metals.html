@@ -92,7 +92,7 @@
     .item-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all 150ms}
     .item-card:hover:not(.done){transform:translateY(-2px);border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.06)}
     .item-card.done{opacity:.35;cursor:default}
-    .item-emoji{font-size:28px;margin-bottom:6px}
+    .item-emoji{font-size:40px;line-height:1.2;margin-bottom:6px}
     .item-name{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:8px}
     .item-btns{display:flex;gap:6px}
     .item-btn{flex:1;font-family:var(--fm);font-size:10px;font-weight:700;padding:6px 4px;border-radius:7px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;transition:all 140ms}
@@ -292,6 +292,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function showTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -301,14 +302,14 @@ function showTab(id,btn){
 }
 
 const ITEMS=[
-  {name:'Copper wire',emoji:'🔌',type:'metal',fact:'Copper is an excellent conductor of electricity and is ductile enough to be drawn into wires — that shine and conductivity are classic metal properties.'},
-  {name:'Rubber balloon',emoji:'🎈',type:'nonmetal',fact:'Rubber is a poor conductor of electricity (an insulator) and stretches instead of bending like a metal — typical of a non-metallic material.'},
-  {name:'Aluminium foil',emoji:'🧻',type:'metal',fact:'Aluminium foil is thin because aluminium is malleable — it can be rolled into sheets without cracking, a defining metal property.'},
-  {name:'Sulfur sample',emoji:'🟡',type:'nonmetal',fact:'Sulfur is a dull, brittle yellow solid that does not conduct electricity — it shatters instead of bending, unlike a metal.'},
-  {name:'Iron nail',emoji:'🔩',type:'metal',fact:'Iron is lustrous when polished, sonorous when struck, and a good conductor of heat — all classic metallic properties.'},
-  {name:'Carbon (diamond)',emoji:'💎',type:'nonmetal',fact:'Diamond is a form of carbon. Although very hard, it does not conduct electricity and is not malleable — key non-metal traits (note: graphite, another form of carbon, does conduct).'},
-  {name:'Helium balloon',emoji:'🎈',type:'nonmetal',fact:'Helium is a gas at room temperature with a very low density and does not conduct electricity — a typical non-metal property (very low melting/boiling point).'},
-  {name:'Gold ring',emoji:'💍',type:'metal',fact:'Gold is highly lustrous, malleable enough to shape into jewellery, and does not tarnish — all hallmark metal properties.'}
+  {name:'Copper wire',emoji:'copper-wire',type:'metal',fact:'Copper is an excellent conductor of electricity and is ductile enough to be drawn into wires — that shine and conductivity are classic metal properties.'},
+  {name:'Rubber balloon',emoji:'balloon',type:'nonmetal',fact:'Rubber is a poor conductor of electricity (an insulator) and stretches instead of bending like a metal — typical of a non-metallic material.'},
+  {name:'Aluminium foil',emoji:'aluminium-foil',type:'metal',fact:'Aluminium foil is thin because aluminium is malleable — it can be rolled into sheets without cracking, a defining metal property.'},
+  {name:'Sulfur sample',emoji:'sulfur',type:'nonmetal',fact:'Sulfur is a dull, brittle yellow solid that does not conduct electricity — it shatters instead of bending, unlike a metal.'},
+  {name:'Iron nail',emoji:'nail',type:'metal',fact:'Iron is lustrous when polished, sonorous when struck, and a good conductor of heat — all classic metallic properties.'},
+  {name:'Carbon (diamond)',emoji:'diamond',type:'nonmetal',fact:'Diamond is a form of carbon. Although very hard, it does not conduct electricity and is not malleable — key non-metal traits (note: graphite, another form of carbon, does conduct).'},
+  {name:'Helium balloon',emoji:'helium-balloon',type:'nonmetal',fact:'Helium is a gas at room temperature with a very low density and does not conduct electricity — a typical non-metal property (very low melting/boiling point).'},
+  {name:'Gold ring',emoji:'gold-ring',type:'metal',fact:'Gold is highly lustrous, malleable enough to shape into jewellery, and does not tarnish — all hallmark metal properties.'}
 ];
 let sorted=new Array(ITEMS.length).fill(false);
 let correctCount=0;
@@ -321,7 +322,7 @@ function renderItems(){
     const card=document.createElement('div');
     card.className='item-card';
     card.id='item-'+i;
-    card.innerHTML=`<div class="item-emoji">${item.emoji}</div><div class="item-name">${item.name}</div><div class="item-btns"><button class="item-btn m" onclick="classify(${i},'metal')">Metal</button><button class="item-btn n" onclick="classify(${i},'nonmetal')">Non-metal</button></div>`;
+    card.innerHTML=`<div class="item-emoji">${MLSticker.img(item.emoji)}</div><div class="item-name">${item.name}</div><div class="item-btns"><button class="item-btn m" onclick="classify(${i},'metal')">Metal</button><button class="item-btn n" onclick="classify(${i},'nonmetal')">Non-metal</button></div>`;
     grid.appendChild(card);
   });
 }
@@ -335,7 +336,7 @@ function classify(i,guess){
   const zone=document.getElementById(item.type==='metal'?'metalZone':'nonmetalZone');
   const chip=document.createElement('span');
   chip.className='placed-chip';
-  chip.textContent=item.emoji+' '+item.name;
+  chip.innerHTML=MLSticker.img(item.emoji)+' '+item.name;
   zone.appendChild(chip);
 
   const fb=document.getElementById('exploreFb');

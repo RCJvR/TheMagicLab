@@ -4,8 +4,8 @@
   function draw(){
     const v = +sl.value, E = [v * 100, v * 10, v]; $('di-l').textContent = T.diL(v);
     let s = `<rect width="340" height="290" rx="12" fill="rgb(${Math.round(10 + v * .12)},${Math.round(14 + v * .36)},${Math.round(30 + v * .6)})"/><circle cx="292" cy="42" r="${v ? 22 + v * .22 : 0}" fill="#fde047" opacity="${v / 260}"/><circle cx="292" cy="42" r="22" fill="${v ? '#fde047' : '#1f2937'}" opacity="${v ? .35 + v * .0065 : 1}" stroke="${v ? 'none' : '#94a3b8'}" stroke-width="2"/><text x="14" y="28" font-size="14" font-weight="700" fill="#f1f5f9">${T.diT}</text>`;
-    const C = ['#4ade80', '#fdba74', '#c4b5fd'];
-    T.diN.forEach((n, i) => { const y = 78 + i * 70, w = [230, 80, 28][i] * v / 100; s += `<text x="14" y="${y}" font-size="16" font-weight="800" fill="#fff">${n}</text><rect x="14" y="${y + 9}" width="${[230, 80, 28][i]}" height="30" rx="4" fill="#020617" opacity=".5"/><rect x="14" y="${y + 9}" width="${w}" height="30" rx="4" fill="${C[i]}"/><text x="${24 + [230, 80, 28][i]}" y="${y + 31}" font-size="17" font-weight="900" fill="#fff">${big(E[i])}</text>`; if (i < 2) s += `<path d="M120 ${y + 50}h8v-6l10 10l-10 10v-6h-8Z" fill="#e2e8f0" transform="rotate(90 129 ${y + 54})"/>`; });
+    const C = ['#4ade80', '#fdba74', '#c4b5fd'], P = ['mealie', 'mouse', 'owl'], B = [190, 66, 23];
+    T.diN.forEach((n, i) => { const y = 78 + i * 70, w = B[i] * v / 100; s += `<g opacity="${(.35 + v * .0065).toFixed(2)}">${SVGE(34, y + 12, P[i], 50)}</g><text x="66" y="${y}" font-size="16" font-weight="800" fill="#fff">${n}</text><rect x="66" y="${y + 9}" width="${B[i]}" height="30" rx="4" fill="#020617" opacity=".5"/><rect x="66" y="${y + 9}" width="${w}" height="30" rx="4" fill="${C[i]}"/><text x="${76 + B[i]}" y="${y + 31}" font-size="17" font-weight="900" fill="#fff">${big(E[i])}</text>`; if (i < 2) s += `<path d="M120 ${y + 50}h8v-6l10 10l-10 10v-6h-8Z" fill="#e2e8f0" transform="rotate(90 129 ${y + 54})"/>`; });
     $('di-svg').innerHTML = s; const f = $('di-fb'); f.className = 's-fb ' + (v > 45 ? 'info' : 'bad'); f.textContent = T.diFb.find(x => v > x[0])[1];
   }
   sl.addEventListener('input', draw); draw();

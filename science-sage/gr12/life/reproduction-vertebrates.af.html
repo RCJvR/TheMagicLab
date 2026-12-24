@@ -76,7 +76,7 @@
     .vert-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;transition:all 150ms}
     .vert-card:hover{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.25)}
     .vert-card.active{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.45)}
-    .vert-emoji{font-size:32px;margin-bottom:8px}
+    .vert-emoji{font-size:40px;line-height:1.2;margin-bottom:8px}
     .vert-name{font-size:12.5px;font-weight:700;color:rgba(210,218,245,.85)}
     .vert-detail{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:24px}
     .vert-detail-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:10px}
@@ -259,6 +259,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -271,19 +272,19 @@ function switchTab(id,btn){
    VERTEBRATE REPRODUCTION EXPLORER
 ═══════════════════════════════════════════════ */
 const VERTS = [
-  {id:'fish', name:'Vis', emoji:'🐟',
+  {id:'fish', name:'Vis', emoji:'fish',
    fert:'Uitwendig', reproType:'Ovipaar', care:'Geen', offspring:'Duisende (bv. tot miljoene by sommige spesies)',
    note:'Die meeste visse stel eiers en sperm in die water vry, waar bevrugting uitwendig plaasvind. Groot getalle eiers kompenseer vir hoë mortaliteit, aangesien daar min tot geen ouerlike sorg is nie.'},
-  {id:'amphibian', name:'Amfibie', emoji:'🐸', reproType:'Ovipaar',
+  {id:'amphibian', name:'Amfibie', emoji:'frog', reproType:'Ovipaar',
    fert:'Meestal uitwendig', care:'Laag', offspring:'Honderde tot duisende eiers',
    note:"Amfibieë (bv. paddas) lê gewoonlik eiers in water, uitwendig bevrug. Eiers word in jellieagtige trosse gelê vir 'n mate van beskerming, maar ouerlike sorg is steeds minimaal by die meeste spesies."},
-  {id:'reptile', name:'Reptiel', emoji:'🦎', reproType:'Meestal ovipaar',
+  {id:'reptile', name:'Reptiel', emoji:'crocodile', reproType:'Meestal ovipaar',
    fert:'Inwendig', care:'Laag tot matig', offspring:'Tientalle eiers, soms minder',
    note:"Reptiele bevrug inwendig en lê eiers met dop, leeragtig of hard, op land ('n aanpassing wat waterverlies voorkom). Sommige spesies bewaak die nes, maar die meeste bied min verdere sorg na uitbroei. 'n Paar spesies (bv. sommige haaie en reptiele) is ovoviviparies."},
-  {id:'bird', name:'Voël', emoji:'🐦', reproType:'Ovipaar',
+  {id:'bird', name:'Voël', emoji:'sparrow', reproType:'Ovipaar',
    fert:'Inwendig', care:'Hoog', offspring:'Baie min eiers (dikwels 1-10) per legsel',
    note:'Voëls bevrug inwendig en lê hardgedopte eiers, wat hulle uitbroei (warm hou) en aktief beskerm. Na uitbroei voer en beskerm die meeste voëlspesies hul kuikens totdat hulle vir hulself kan sorg.'},
-  {id:'mammal', name:'Soogdier', emoji:'🐾', reproType:'Meestal viviparies',
+  {id:'mammal', name:'Soogdier', emoji:'elephant-calf', reproType:'Meestal viviparies',
    fert:'Inwendig', care:'Baie hoog', offspring:"Gewoonlik baie min (dikwels 1-'n paar) per swangerskap",
    note:"Byna alle soogdiere is viviparies — die embrio ontwikkel binne die moeder, direk gevoed via 'n plasenta, en word lewend gebore. Na geboorte voer die moeder (en dikwels albei ouers) die nakomeling melk en verskaf uitgebreide sorg, wat elke nakomeling 'n hoë oorlewingskans gee."},
 ];
@@ -292,7 +293,7 @@ let activeVert = null;
 function buildVertCards(){
   document.getElementById('vertCards').innerHTML = VERTS.map(v=>`
     <div class="vert-card" id="vc_${v.id}" onclick="selectVert('${v.id}')">
-      <div class="vert-emoji">${v.emoji}</div>
+      <div class="vert-emoji">${MLSticker.img(v.emoji)}</div>
       <div class="vert-name">${v.name}</div>
     </div>`).join('');
   selectVert('fish');
@@ -302,7 +303,7 @@ function selectVert(id){
   document.querySelectorAll('.vert-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('vc_'+id).classList.add('active');
   document.getElementById('vertDetail').innerHTML = `
-    <div class="vert-detail-title">${activeVert.emoji} ${activeVert.name}</div>
+    <div class="vert-detail-title">${MLSticker.img(activeVert.emoji)} ${activeVert.name}</div>
     <div class="vert-stat-grid">
       <div class="vert-stat"><div class="vert-stat-label">Bevrugting</div><div class="vert-stat-val">${activeVert.fert}</div></div>
       <div class="vert-stat"><div class="vert-stat-label">Voortplantingstrategie</div><div class="vert-stat-val">${activeVert.reproType}</div></div>

@@ -130,7 +130,7 @@
         names.forEach((nm, i) => {
           const on = nm === f || nm === t;
           h += `<rect x="${X(i) - 46}" y="30" width="92" height="36" rx="8" fill="${nm === f ? 'rgba(96,165,250,.3)' : nm === t ? 'rgba(158,212,60,.3)' : 'rgba(255,255,255,.05)'}" stroke="${on ? '#fcd34d' : 'rgba(255,255,255,.2)'}"/>` + U.text(X(i), 54, nm, '#fff', 14);
-          if (i < n - 1) { const step = u[names[i + 1]] / u[nm]; h += U.text((X(i) + X(i + 1)) / 2, 92, '×' + U.fmt(step), 'rgba(226,232,240,.6)', 12) + U.arrow(X(i) + 48, 82, X(i + 1) - 48, 82, 'rgba(226,232,240,.35)', 1.5); }
+          if (i < n - 1) { const step = u[names[i + 1]] / u[nm]; h += U.text((X(i) + X(i + 1)) / 2, 101, '×' + U.fmt(step), 'rgba(226,232,240,.75)', 12) + U.arrow(X(i) + 48, 82, X(i + 1) - 48, 82, 'rgba(226,232,240,.35)', 1.5); }
         });
         U.q(root, 'svg').innerHTML = h;
       }

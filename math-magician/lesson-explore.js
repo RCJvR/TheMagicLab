@@ -140,6 +140,31 @@
     return card;
   }
 
+  // ── Visuals (vis/): drawings the learner can move, listed per lesson in vis/map.js ──
+  const HERE = (document.currentScript || {}).src || '', files = {};
+  const load = f => files[f] || (files[f] = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = new URL(f, HERE).href; s.onload = ok;
+    s.onerror = () => { delete files[f]; no(new Error(f)); };
+    document.head.append(s);
+  }));
+
+  async function addVisuals(o, body, live) {
+    if (o.grade < 7) return;
+    await load('vis/map.js');
+    const e = MMVisMap[o.grade + ':' + o.topic.id];
+    if (!e) return;
+    const list = Array.isArray(e[0]) ? e : [e];
+    if (!window.MMSims8) await load('gr8/sims.js');
+    await load('vis/kit.js');
+    await Promise.all([...new Set(list.map(x => MMVisFiles[x[0]]))].map(f => load('vis/' + f + '.js')));
+    if (!live()) return;
+    // before the lesson's own calculator, else at the end of the lesson
+    const calc = [...body.querySelectorAll('.def-box')].find(b => b.querySelector('input, select, button'));
+    let top = calc; while (top && top.parentNode !== body) top = top.parentNode;
+    list.forEach(([id, opt]) => { const el = MMVis.build(id, opt || {}, o.lang); if (top) top.before(el); else body.append(el); });
+  }
+
   window.MMExplore = {
     decorate(o) {
       const panel = o.panel, L = TXT[o.lang] || TXT.en;
@@ -148,6 +173,7 @@
       const ex = exploreCard(o, L);
       if (ex) body.after(ex);
       const token = panel._exToken = {};
+      addVisuals(o, body, () => panel._exToken === token && panel.contains(body)).catch(e => console.warn('Visual not loaded:', e.message));
       MMHelp.ensure(o.grade, MMHelp.chapterOf(o.topic)).then(() => {
         // The lesson may have been re-rendered while the help file loaded.
         if (panel._exToken !== token || !panel.contains(body)) return;

@@ -126,7 +126,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--text);font-family:var(--fm);font-size:12px;padding:7px 10px;cursor:pointer;width:100%;margin-bottom:10px}
 select option{background:#1a1f35}
 .scenario-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px}
-.scenario-emoji{font-size:56px;line-height:1}
+.scenario-emoji{font-size:80px;line-height:1}
 .scenario-text{font-size:17px;font-weight:700;color:#fff;text-align:center;max-width:480px}
 .scenario-btns{display:flex;gap:14px;margin-top:6px}
 .pc-btn{font-family:var(--fd);font-size:13px;font-weight:800;padding:12px 26px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;transition:all 150ms}
@@ -522,6 +522,7 @@ select option{background:#1a1f35}
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 // ===== CURRICULUM TOGGLE =====
 function setCurriculum(mode){
@@ -579,14 +580,14 @@ function checkAns(qNum, chosenIdx, fbId){
 
 // ===== EXPLORE: CLASSIFY THE SCENARIO =====
 const scenarios = [
-  {emoji:'🧊', text:'Ice melting in the sun', type:'physical', reason:'Ice is solid H₂O turning into liquid H₂O. No new substance forms, and freezing it again reverses the change — a classic physical change of state.'},
-  {emoji:'🔩', text:'A nail rusting outside', type:'chemical', reason:'Iron reacts with oxygen and moisture to form iron oxide (rust) — a new reddish-brown substance with completely different properties from shiny iron.'},
-  {emoji:'📄', text:'Paper being torn into pieces', type:'physical', reason:'Tearing only changes the size and shape of the paper. It is still made of the same paper fibres — no new substance is formed.'},
-  {emoji:'🔥', text:'Wood burning in a fire', type:'chemical', reason:'Combustion converts wood and oxygen into ash, carbon dioxide, and water vapour — new substances, plus light and heat are released. This cannot be reversed.'},
-  {emoji:'🍵', text:'Sugar dissolving in tea', type:'physical', reason:'The sugar particles are still sugar — just spread out among the water molecules. Evaporating the water would recover the original sugar.'},
-  {emoji:'🥛', text:'Milk going sour', type:'chemical', reason:'Bacteria convert lactose in the milk into lactic acid, a new substance with a different smell, taste, and texture (curdling). This change cannot be reversed.'},
-  {emoji:'💧', text:'Water boiling in a kettle', type:'physical', reason:'Liquid water becomes water vapour (steam) — still H₂O. Condensing the steam recovers liquid water, so this is reversible.'},
-  {emoji:'🎆', text:'A firework exploding', type:'chemical', reason:'The chemicals in a firework rapidly combust, producing new gaseous substances, intense light, heat, and sound — a dramatic, irreversible chemical change.'}
+  {emoji:'ice-cubes', text:'Ice melting in the sun', type:'physical', reason:'Ice is solid H₂O turning into liquid H₂O. No new substance forms, and freezing it again reverses the change — a classic physical change of state.'},
+  {emoji:'rusty-nail', text:'A nail rusting outside', type:'chemical', reason:'Iron reacts with oxygen and moisture to form iron oxide (rust) — a new reddish-brown substance with completely different properties from shiny iron.'},
+  {emoji:'torn-paper', text:'Paper being torn into pieces', type:'physical', reason:'Tearing only changes the size and shape of the paper. It is still made of the same paper fibres — no new substance is formed.'},
+  {emoji:'fire', text:'Wood burning in a fire', type:'chemical', reason:'Combustion converts wood and oxygen into ash, carbon dioxide, and water vapour — new substances, plus light and heat are released. This cannot be reversed.'},
+  {emoji:'tea', text:'Sugar dissolving in tea', type:'physical', reason:'The sugar particles are still sugar — just spread out among the water molecules. Evaporating the water would recover the original sugar.'},
+  {emoji:'milk', text:'Milk going sour', type:'chemical', reason:'Bacteria convert lactose in the milk into lactic acid, a new substance with a different smell, taste, and texture (curdling). This change cannot be reversed.'},
+  {emoji:'kettle', text:'Water boiling in a kettle', type:'physical', reason:'Liquid water becomes water vapour (steam) — still H₂O. Condensing the steam recovers liquid water, so this is reversible.'},
+  {emoji:'firework', text:'A firework exploding', type:'chemical', reason:'The chemicals in a firework rapidly combust, producing new gaseous substances, intense light, heat, and sound — a dramatic, irreversible chemical change.'}
 ];
 let scenIdx = 0;
 let scenScore = 0;
@@ -595,7 +596,7 @@ let scenAnswered = 0;
 function loadScenario(){
   const s = scenarios[scenIdx];
   document.getElementById('scenProgress').textContent = 'Scenario ' + (scenIdx+1) + ' of ' + scenarios.length;
-  document.getElementById('scenEmoji').textContent = s.emoji;
+  document.getElementById('scenEmoji').innerHTML = MLSticker.img(s.emoji);
   document.getElementById('scenText').textContent = s.text;
   document.getElementById('scenFeedback').textContent = '';
   document.getElementById('scenFeedback').style.color = 'rgba(210,218,245,.8)';

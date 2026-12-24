@@ -92,7 +92,7 @@
     .item-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all 150ms}
     .item-card:hover:not(.done){transform:translateY(-2px);border-color:rgba(96,165,250,.35);background:rgba(96,165,250,.06)}
     .item-card.done{opacity:.35;cursor:default}
-    .item-emoji{font-size:28px;margin-bottom:6px}
+    .item-emoji{font-size:40px;line-height:1.2;margin-bottom:6px}
     .item-name{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:8px}
     .item-btns{display:flex;gap:6px}
     .item-btn{flex:1;font-family:var(--fm);font-size:10px;font-weight:700;padding:6px 4px;border-radius:7px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;transition:all 140ms}
@@ -292,6 +292,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function showTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -301,14 +302,14 @@ function showTab(id,btn){
 }
 
 const ITEMS=[
-  {name:'Koperdraad',emoji:'🔌',type:'metal',fact:'Koper is \'n uitstekende geleier van elektrisiteit en is rekbaar genoeg om tot drade uitgetrek te word — daardie glans en geleivermoë is klassieke metaaleienskappe.'},
-  {name:'Rubberballon',emoji:'🎈',type:'nonmetal',fact:'Rubber is \'n swak geleier van elektrisiteit (\'n isoleerder) en rek eerder as om soos \'n metaal te buig — tipies van \'n nie-metaalagtige materiaal.'},
-  {name:'Aluminiumfoelie',emoji:'🧻',type:'metal',fact:'Aluminiumfoelie is dun omdat aluminium pletbaar is — dit kan tot plate uitgerol word sonder om te kraak, \'n bepalende metaaleienskap.'},
-  {name:'Swaelmonster',emoji:'🟡',type:'nonmetal',fact:'Swael is \'n dowwe, bros geel vaste stof wat nie elektrisiteit gelei nie — dit verbrysel eerder as om te buig, anders as \'n metaal.'},
-  {name:'Ysterspyker',emoji:'🔩',type:'metal',fact:'Yster is blink wanneer gepoleer, klinkend wanneer geslaan, en \'n goeie geleier van hitte — almal klassieke metaaleienskappe.'},
-  {name:'Koolstof (diamant)',emoji:'💎',type:'nonmetal',fact:'Diamant is \'n vorm van koolstof. Alhoewel dit baie hard is, gelei dit nie elektrisiteit nie en is dit nie pletbaar nie — belangrike nie-metaal-eienskappe (let wel: grafiet, \'n ander vorm van koolstof, gelei wel).'},
-  {name:'Heliumballon',emoji:'🎈',type:'nonmetal',fact:'Helium is \'n gas by kamertemperatuur met \'n baie lae digtheid en gelei nie elektrisiteit nie — \'n tipiese nie-metaal-eienskap (baie lae smelt-/kookpunt).'},
-  {name:'Goue ring',emoji:'💍',type:'metal',fact:'Goud is baie blink, pletbaar genoeg om tot juwele te vorm, en word nie dof nie — almal kenmerkende metaaleienskappe.'}
+  {name:'Koperdraad',emoji:'copper-wire',type:'metal',fact:'Koper is \'n uitstekende geleier van elektrisiteit en is rekbaar genoeg om tot drade uitgetrek te word — daardie glans en geleivermoë is klassieke metaaleienskappe.'},
+  {name:'Rubberballon',emoji:'balloon',type:'nonmetal',fact:'Rubber is \'n swak geleier van elektrisiteit (\'n isoleerder) en rek eerder as om soos \'n metaal te buig — tipies van \'n nie-metaalagtige materiaal.'},
+  {name:'Aluminiumfoelie',emoji:'aluminium-foil',type:'metal',fact:'Aluminiumfoelie is dun omdat aluminium pletbaar is — dit kan tot plate uitgerol word sonder om te kraak, \'n bepalende metaaleienskap.'},
+  {name:'Swaelmonster',emoji:'sulfur',type:'nonmetal',fact:'Swael is \'n dowwe, bros geel vaste stof wat nie elektrisiteit gelei nie — dit verbrysel eerder as om te buig, anders as \'n metaal.'},
+  {name:'Ysterspyker',emoji:'nail',type:'metal',fact:'Yster is blink wanneer gepoleer, klinkend wanneer geslaan, en \'n goeie geleier van hitte — almal klassieke metaaleienskappe.'},
+  {name:'Koolstof (diamant)',emoji:'diamond',type:'nonmetal',fact:'Diamant is \'n vorm van koolstof. Alhoewel dit baie hard is, gelei dit nie elektrisiteit nie en is dit nie pletbaar nie — belangrike nie-metaal-eienskappe (let wel: grafiet, \'n ander vorm van koolstof, gelei wel).'},
+  {name:'Heliumballon',emoji:'helium-balloon',type:'nonmetal',fact:'Helium is \'n gas by kamertemperatuur met \'n baie lae digtheid en gelei nie elektrisiteit nie — \'n tipiese nie-metaal-eienskap (baie lae smelt-/kookpunt).'},
+  {name:'Goue ring',emoji:'gold-ring',type:'metal',fact:'Goud is baie blink, pletbaar genoeg om tot juwele te vorm, en word nie dof nie — almal kenmerkende metaaleienskappe.'}
 ];
 let sorted=new Array(ITEMS.length).fill(false);
 let correctCount=0;
@@ -321,7 +322,7 @@ function renderItems(){
     const card=document.createElement('div');
     card.className='item-card';
     card.id='item-'+i;
-    card.innerHTML=`<div class="item-emoji">${item.emoji}</div><div class="item-name">${item.name}</div><div class="item-btns"><button class="item-btn m" onclick="classify(${i},'metal')">Metaal</button><button class="item-btn n" onclick="classify(${i},'nonmetal')">Nie-metaal</button></div>`;
+    card.innerHTML=`<div class="item-emoji">${MLSticker.img(item.emoji)}</div><div class="item-name">${item.name}</div><div class="item-btns"><button class="item-btn m" onclick="classify(${i},'metal')">Metaal</button><button class="item-btn n" onclick="classify(${i},'nonmetal')">Nie-metaal</button></div>`;
     grid.appendChild(card);
   });
 }
@@ -335,7 +336,7 @@ function classify(i,guess){
   const zone=document.getElementById(item.type==='metal'?'metalZone':'nonmetalZone');
   const chip=document.createElement('span');
   chip.className='placed-chip';
-  chip.textContent=item.emoji+' '+item.name;
+  chip.innerHTML=MLSticker.img(item.emoji)+' '+item.name;
   zone.appendChild(chip);
 
   const fb=document.getElementById('exploreFb');
