@@ -401,7 +401,7 @@
     en: { title: 'Squaring a Fraction', how: 'The side of the shaded square is a/b of the big square’s side, so its area is (a/b)² = a²/b². Reading it backwards gives the square root.', side: 'Side' },
     af: { title: '’n Breuk kwadreer', how: 'Die sy van die ingekleurde vierkant is a/b van die groot vierkant se sy, dus is die oppervlakte (a/b)² = a²/b². As jy dit agteruit lees, kry jy die vierkantswortel.', side: 'Sy' },
     build(root, L, U) {
-      root.innerHTML = `<div class="g8-row">${L.side}: ${fsel('a', 9, 2)} / ${fsel('b', 10, 3)}</div><div class="g8-stage"><svg viewBox="0 0 640 290" data-k="svg"></svg></div><ul class="g8-steps" data-k="steps"></ul>`;
+      root.innerHTML = `<div class="g8-row">${L.side}: ${fsel('a', 9, 2)} / ${fsel('b', 10, 3)}</div><div class="g8-stage"><svg viewBox="0 0 640 304" data-k="svg"></svg></div><ul class="g8-steps" data-k="steps"></ul>`;
       function draw() {
         let a = +U.q(root, 'a').value; const b = +U.q(root, 'b').value; if (a > b) a = b;
         const X = 190, Y = 15, W = 260; let h = '';

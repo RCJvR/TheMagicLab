@@ -26,9 +26,9 @@ exports.s701 = function (L, root) {
     for (let c = start; c <= start + 25; c++) {
       const x = x0 + (c - start) * P, cm = ((c % 100) + 100) % 100, isM = cm === 0;
       s += '<line x1="' + x + '" y1="40" x2="' + x + '" y2="' + (40 + (isM ? 50 : c % 5 === 0 ? 30 : 16)) + '" stroke="#111" stroke-width="' + (isM ? 3.5 : c % 5 ? 1.5 : 2.5) + '"/>';
-      if (c % 5 === 0 && !isM) s += '<text x="' + x + '" y="104" font-size="19" font-weight="800" text-anchor="middle" fill="#111">' + cm + '</text>';
-      if (isM) s += '<text x="' + (x + 4) + '" y="106" font-size="21" font-weight="900" fill="#dc2626">' + (c / 100) + ' m</text>';
-      else if (c % 10 === 0) s += '<text x="' + (x + 3) + '" y="82" font-size="15" font-weight="800" fill="#dc2626">' + Math.floor(c / 100) + 'm</text>';
+      if (c % 5 === 0 && !isM && x < 375) s += '<text x="' + x + '" y="104" font-size="19" font-weight="800" text-anchor="middle" fill="#111">' + cm + '</text>';
+      if (isM) s += '<text x="' + (x > 355 ? x - 5 : x + 4) + '" y="106" font-size="21" font-weight="900"' + (x > 355 ? ' text-anchor="end"' : '') + ' fill="#dc2626">' + (c / 100) + ' m</text>';
+      else if (c % 10 === 0 && x < 375) s += '<text x="' + (x + 3) + '" y="82" font-size="15" font-weight="800" fill="#dc2626">' + Math.floor(c / 100) + 'm</text>';
     }
     const xa = x0 + 17 * P;
     s += '<rect x="' + xa + '" y="14" width="140" height="130" fill="rgba(13,16,22,.7)"/><line x1="' + xa + '" y1="10" x2="' + xa + '" y2="148" stroke="#22c55e" stroke-width="4"/><text x="' + (xa + 10) + '" y="30" font-size="17" fill="#e2e8f0">' + L.end + '</text>';
