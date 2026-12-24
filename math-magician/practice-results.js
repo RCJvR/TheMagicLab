@@ -12,12 +12,13 @@
  * saved a few seconds later. The browser copy is tagged with its owner, so on
  * a shared device one learner never inherits another's results. */
 (function () {
-  const MASTERY = 70, RECENT = 12, MIN_FOR_STATUS = 3;
+  // Grades 4–6 win a slice of a sticker at 60%, so a topic is complete there too (assets/album).
+  const pageGrade = +((location.pathname.match(/\/gr(\d+)\//) || [])[1]) || null, MASTERY = pageGrade && pageGrade <= 6 ? 60 : 70, RECENT = 12, MIN_FOR_STATUS = 3;
   const TXT = {
-    en: { weakTip: 'Needs more practice: under 70% recently', almost: 'Almost there',
+    en: { weakTip: `Needs more practice: under ${MASTERY}% recently`, almost: 'Almost there',
           scored: (c, t, p, name) => `You scored <strong>${c} / ${t}</strong> (${p}%) on <em>${name}</em>. Score ${MASTERY}% or more to complete this topic.`,
           again: 'Try this topic again', lesson: 'Back to the lesson', next: name => `Skip to: ${name}` },
-    af: { weakTip: 'Het meer oefening nodig: onlangs onder 70%', almost: 'Amper daar',
+    af: { weakTip: `Het meer oefening nodig: onlangs onder ${MASTERY}%`, almost: 'Amper daar',
           scored: (c, t, p, name) => `Jy het <strong>${c} / ${t}</strong> (${p}%) behaal vir <em>${name}</em>. Behaal ${MASTERY}% of meer om hierdie onderwerp te voltooi.`,
           again: 'Probeer hierdie onderwerp weer', lesson: 'Terug na die les', next: name => `Gaan na: ${name}` }
   };
@@ -43,7 +44,6 @@
   const SYNC_DELAY = 3000;
   const dirty = new Set();
   let timer = null;
-  const pageGrade = +((location.pathname.match(/\/gr(\d+)\//) || [])[1]) || null;
 
   function account() {
     const A = window.MagicLabAuth;
@@ -95,7 +95,7 @@
   function onSignIn() { if (pageGrade) pull(pageGrade); }
   function onSignOut() {
     // Clear this device's copy of the learner's results when they sign out.
-    for (let g = 8; g <= 12; g++) {
+    for (let g = 4; g <= 12; g++) {
       let d = null;
       try { d = JSON.parse(localStorage.getItem(key(g)) || 'null'); } catch (_) {}
       if (d && d.o) { try { localStorage.removeItem(key(g)); } catch (_) {} delete cache[g]; }
@@ -148,7 +148,7 @@
   }
 
   window.MMResults = {
-    MASTERY,
+    MASTERY, sync: pull, // sync(grade): fetch a grade's saved results, for pages that are not a grade page
 
     record(g, topic, qIndex, q, ok) {
       const acc = account();

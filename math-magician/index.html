@@ -110,6 +110,7 @@
       font-family: var(--font-serif); font-style: italic; font-weight: 400;
       font-size: 1.04em; letter-spacing: -0.02em; color: var(--text);
     }
+    .album-line a { display: inline-block; padding: 10px 0; font-weight: 700; color: var(--text); text-underline-offset: 5px; }
     .hero-sub { font-size: clamp(15px, 1.3vw, 17px); line-height: 1.65; color: var(--text-2); max-width: 58ch; }
 
     /* Decorative operators. Kept, but quieter and no longer tinted. */
@@ -366,6 +367,7 @@
     <div class="hero-tag"><span class="hero-tag-dot"></span><span id="lblHeroTag">Mathematics · CAPS / IEB · Gr 4–12</span></div>
     <h1 id="lblHeading">Choose your <em>grade.</em></h1>
     <p class="hero-sub" id="lblHeroSub">Interactive lessons, guided practice, and workbook exercises aligned to the South African mathematics curriculum.</p>
+    <p class="hero-sub album-line"><a href="/album.html?s=maths" id="lblAlbum">Open the sticker album for Grades 4 to 6</a></p>
   </section>
 
   <div class="symbols" aria-hidden="true"><span>∑</span><span>π</span><span>√</span><span>∞</span><span>∫</span><span>±</span><span>≠</span><span>≤</span><span>≥</span><span>∝</span></div>
@@ -498,6 +500,7 @@
       en: {
         back: 'Back to Magic Lab', heroTag: 'Mathematics · CAPS / IEB · Gr 4–12',
         heading: 'Choose your <em>grade.</em>',
+        album: 'Open the sticker album for Grades 4 to 6',
         heroSub: 'Interactive lessons, guided practice, and workbook exercises aligned to the South African mathematics curriculum.',
         grid: 'Grid', quickJump: 'Quick jump', jumpToGrade: 'Jump to grade', selectGrade: 'Select a grade',
         startLearning: 'Start learning →', continueLink: 'Continue →', reviewAgain: 'Review again →',
@@ -520,6 +523,7 @@
       af: {
         back: 'Terug na Magic Lab', heroTag: 'Wiskunde · CAPS / IEB · Gr 4–12',
         heading: 'Kies jou <em>graad.</em>',
+        album: 'Maak die plakkeralbum vir Graad 4 tot 6 oop',
         heroSub: 'Interaktiewe lesse, begeleide oefening, en werkboekoefeninge belyn met die Suid-Afrikaanse wiskunde-kurrikulum.',
         grid: 'Rooster', quickJump: 'Vinnige keuse', jumpToGrade: 'Spring na graad', selectGrade: 'Kies \'n graad',
         startLearning: 'Begin leer →', continueLink: 'Gaan voort →', reviewAgain: 'Hersien weer →',
@@ -582,7 +586,7 @@
       set('lblHeroTag', t.heroTag);
       const headingEl = document.getElementById('lblHeading');
       if (headingEl) headingEl.innerHTML = t.heading;
-      set('lblHeroSub', t.heroSub);
+      set('lblHeroSub', t.heroSub); set('lblAlbum', t.album);
       set('lblGrid', t.grid);
       set('lblQuickJump', t.quickJump);
       set('lblResources', t.resources);

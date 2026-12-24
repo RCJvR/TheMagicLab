@@ -71,7 +71,7 @@ function pieces(panel) {
 const TITLE = '.def-box-title,.example-box-title,.ext-box-title';
 function heading(n) { // the heading that opens a new part, if this piece starts with one
   if (n.tagName === (codex || conj ? 'H3' : 'H2')) return n;
-  if (stage.split && !root.classList.contains('ml-locked') && n.matches(stage.split)) return n.querySelector('h3');
+  if (stage.split && !root.classList.contains('ml-locked') && n.matches(stage.split)) return n.querySelector('h3,h4');
   if (codex) return n.matches('.quiz-section') ? n.querySelector('.quiz-toggle') : null;
   if (conj) return n.matches('.les-challenge') ? n.querySelector('h4') : null;
   if (!maths) return null;

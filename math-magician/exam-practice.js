@@ -13,6 +13,7 @@
   // When a chapter selection runs short of one level, borrow from its neighbours.
   const FALLBACK = { P: ['C', 'R'], C: ['R', 'P', 'K'], R: ['K', 'C'], K: ['R'] };
 
+  const PASS = (window.MMResults || { MASTERY: 70 }).MASTERY; // 60 in Grades 4–6, 70 above
   const TXT = {
     en: {
       button: 'Mixed exam practice',
@@ -45,11 +46,11 @@
       short: 'These chapters have too few problem-solving questions for the full mix, so some places went to the next level down.',
       levels: { K: 'Knowledge', R: 'Routine', C: 'Complex', P: 'Problem solving' },
       mode: 'Questions', fresh: 'A fresh mix', weak: 'My weak spots',
-      weakNote: 'Favours questions you got wrong and topics where you scored under 70%.',
+      weakNote: `Favours questions you got wrong and topics where you scored under ${PASS}%.`,
       noData: 'Answer some practice questions first: then this paper can target your weak spots.',
-      record: 'Your record so far', weakTopics: 'Topics under 70% recently', noWeak: 'No weak topics: every topic you have practised is at 70% or more.',
+      record: 'Your record so far', weakTopics: `Topics under ${PASS}% recently`, noWeak: `No weak topics: every topic you have practised is at ${PASS}% or more.`,
       progress: 'My progress',
-      progIntro: 'Everything you have answered in this grade: topic practice and exam papers. A topic is complete at 70% or more.',
+      progIntro: `Everything you have answered in this grade: topic practice and exam papers. A topic is complete at ${PASS}% or more.`,
       local: 'Saved on this device only. Sign in to keep your progress on any device and share it with your teacher.',
       synced: 'Saved to your account.',
       topicsDone: 'topics completed', answered: 'questions answered', accuracy: 'accuracy',
@@ -89,11 +90,11 @@
       short: 'Hierdie hoofstukke het te min probleemoplossingsvrae vir die volle mengsel, dus het sommige plekke na die volgende vlak laer gegaan.',
       levels: { K: 'Kennis', R: 'Roetine', C: 'Kompleks', P: 'Probleemoplossing' },
       mode: 'Vrae', fresh: '\'n Nuwe mengsel', weak: 'My swak plekke',
-      weakNote: 'Verkies vrae wat jy verkeerd gehad het en onderwerpe waar jy onder 70% behaal het.',
+      weakNote: `Verkies vrae wat jy verkeerd gehad het en onderwerpe waar jy onder ${PASS}% behaal het.`,
       noData: 'Beantwoord eers \'n paar oefenvrae: dan kan hierdie vraestel jou swak plekke teiken.',
-      record: 'Jou rekord tot dusver', weakTopics: 'Onderwerpe onlangs onder 70%', noWeak: 'Geen swak onderwerpe nie: elke onderwerp wat jy geoefen het, is op 70% of meer.',
+      record: 'Jou rekord tot dusver', weakTopics: `Onderwerpe onlangs onder ${PASS}%`, noWeak: `Geen swak onderwerpe nie: elke onderwerp wat jy geoefen het, is op ${PASS}% of meer.`,
       progress: 'My vordering',
-      progIntro: 'Alles wat jy in hierdie graad beantwoord het: onderwerpoefening en eksamenvraestelle. \'n Onderwerp is voltooi by 70% of meer.',
+      progIntro: `Alles wat jy in hierdie graad beantwoord het: onderwerpoefening en eksamenvraestelle. 'n Onderwerp is voltooi by ${PASS}% of meer.`,
       local: 'Slegs op hierdie toestel gestoor. Meld aan om jou vordering op enige toestel te hou en met jou onderwyser te deel.',
       synced: 'In jou rekening gestoor.',
       topicsDone: 'onderwerpe voltooi', answered: 'vrae beantwoord', accuracy: 'akkuraatheid',

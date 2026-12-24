@@ -146,12 +146,19 @@ window.ML_ALBUM = {
    (lesson-results.js) count too, so the stickers are there on another device as well. */
 window.MLAlbum = (function () {
   'use strict';
-  const KEY = 'ml-album', EARN = .6, SHINE = .75;
+  const KEY = 'ml-album', EARN = .6, SHINE = .75, M = () => window.ML_ALBUM_MATHS || {};
   const PAGES = [
     { id: 'life', name: ['Life and living', 'Lewe en lewende dinge'], term: ['Term 1', 'Kwartaal 1'] },
     { id: 'matter', name: ['Matter and materials', 'Materie en materiale'], term: ['Term 2', 'Kwartaal 2'] },
     { id: 'energy', name: ['Energy and change', 'Energie en verandering'], term: ['Term 3', 'Kwartaal 3'] },
     { id: 'earth', name: ['Planet Earth and beyond', 'Planeet Aarde en die ruimte'], term: ['Term 4', 'Kwartaal 4'] }
+  ];
+  // The maths pages: one sticker per chapter, won slice by slice, one slice per topic (maths.js).
+  const MATHS = [
+    { id: 'num', name: ['Numbers and calculating', 'Getalle en bewerkings'] },
+    { id: 'frac', name: ['Fractions and money', 'Breuke en geld'] },
+    { id: 'shape', name: ['Shapes and patterns', 'Vorms en patrone'] },
+    { id: 'meas', name: ['Measuring and data', 'Meting en data'] }
   ];
   const dots = a => a.map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}"/>`).join('');
   const thorn = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0Q-2-46-4-70L-34-100M-3-60L30-104M-4-70L-2-108" fill="none" stroke="#12351f" stroke-width="9" stroke-linecap="round"/><path d="M-92-100Q-84-124-46-122Q-20-146 14-134Q46-142 62-120Q92-118 94-100Q0-88-92-100Z" fill="#12351f"/></g>`;
@@ -168,6 +175,14 @@ window.MLAlbum = (function () {
       <path d="M0 470Q90 440 190 462T390 452T600 470V640H0Z" fill="#4f9a4d"/><path d="M0 492Q90 464 190 486T390 476T600 494V640H0Z" fill="#b9793d"/><path d="M0 512Q130 498 260 510T600 506V640H0Z" fill="#8d5a34"/><path d="M0 588Q160 570 320 586T600 580V640H0Z" fill="#643f28"/>
       <g fill="none" stroke="#e8c58d" stroke-width="4" stroke-linecap="round"><path d="M28 500h20M330 496h14M560 500h16"/></g>`
   };
+  // Base-ten blocks, a market stall, tiles and a ruler
+  const cubes = (x, y, w, h, n = 22) => `<path d="M${x} ${y}h${w * n}v${h * n}h${-w * n}Z" fill="#2f8790"/><path d="${Array.from({ length: w - 1 }, (_, i) => `M${x + (i + 1) * n} ${y}v${h * n}`).join('')}${Array.from({ length: h - 1 }, (_, i) => `M${x} ${y + (i + 1) * n}h${w * n}`).join('')}" stroke="#175058" stroke-width="3"/>`;
+  Object.assign(SCENES, {
+    num: `<g class="hi">${cubes(24, 280, 1, 10)}${cubes(62, 280, 1, 10)}${cubes(486, 324, 4, 8)}</g>${cubes(-6, 478, 28, 1)}<path d="M0 500H600V640H0Z" fill="#123c42"/><path d="M0 500H600V510H0Z" fill="#0c2c31"/><path d="M0 598H600V640H0Z" fill="#0c2c31"/>`,
+    frac: `<path d="M0 470H600V640H0Z" fill="#6b2b14"/><path d="M0 470H600V486H0Z" fill="#a45a30"/>${[0, 2, 4, 6, 8].map(i => `<path d="M${i * 67} 486h67v26a33 26 0 0 1-67 0Z" fill="#a2502c"/><path d="M${i * 67 + 67} 486h67v26a33 26 0 0 1-67 0Z" fill="#7d2e14"/>`).join('')}<path d="M0 598H600V640H0Z" fill="#4a1c0c"/>`,
+    shape: `<path d="M0 470H600V640H0Z" fill="#3d1f52"/>${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 60 - 30} 530L${i * 60} 470L${i * 60 + 30} 530Z" fill="${['#6d4289', '#5f367b', '#7b4f98'][i % 3]}"/>`).join('')}${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 60 - 30} 530L${i * 60} 590L${i * 60 + 30} 530Z" fill="${['#5f367b', '#7b4f98', '#6d4289'][i % 3]}"/>`).join('')}<path d="M0 598H600V640H0Z" fill="#2a1339"/>`,
+    meas: `<path d="M0 476H600V560H0Z" fill="#77782f"/><path d="M0 552H600V640H0Z" fill="#33431a"/><path d="M0 552H600V562H0Z" fill="#5c5e22"/><path d="${Array.from({ length: 61 }, (_, i) => `M${i * 10} 476v${i % 10 ? i % 5 ? 14 : 24 : 38}`).join('')}" stroke="#33431a" stroke-width="2.5"/><path d="M0 598H600V640H0Z" fill="#232f10"/>`
+  });
   const parse = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
   const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   let who = ''; try { who = localStorage.getItem(KEY + '-who') || ''; } catch (e) {}
@@ -179,7 +194,7 @@ window.MLAlbum = (function () {
   }
   document.addEventListener('magiclab:auth:ready', person);
   document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0));
-  document.addEventListener('ml:results:sync', changed);
+  document.addEventListener('ml:results:sync', changed); document.addEventListener('mm:results:sync', changed);
   return {
     EARN, SHINE, PAGES, SCENES,
     sticker: n => `/assets/stickers/${n}@2x.webp`,
@@ -187,6 +202,26 @@ window.MLAlbum = (function () {
     find(g, file) { const p = (ML_ALBUM[g] || []).findIndex(l => l.some(x => x[0] === file)); return p < 0 ? null : { page: p, lesson: ML_ALBUM[g][p].find(x => x[0] === file) }; },
     href: (g, file, af) => `/science-sage/gr${g}/${file}${af ? '.af' : ''}.html`,
     state: b => b >= SHINE ? 'shiny' : b >= EARN ? 'yes' : 'no',
+    // Long words get the places where they may break: a narrow column has no room for "Vermenigvuldiging".
+    soft: t => window.MLAlbum.breaks(t.replace(/&/g, '&amp;')),
+    breaks: t => t.replace(/(subtract|vermenig|vuldigings|plek|getalle|getal|verhoudings|simmetrie|probleem|waarskyn|datahan|woord|geld|koers|deel|staaf|dubbel|sirkel|piktogram|vloei|teël|trans|tessel|honderd|meet|mathe|perma|inhouds|opper|ontbre|meer|parallelo|hoeveel|perse|percen|proba|calcu|multipli|heel|priem)(?=ing|raam|staaf|vuldig|waarde|lyne|sinne|patrone|tabelle|lyne|oplossing|likheid|tering|probleme|grafieke|diagramme|forma|lations|stes|kundige|matics|maat|vlakte|kende|voudige|grams|gramme|hede|ntasie|tages|tage|bility|lating|cation|getalle)/gi, '$1\u00ad'),
+    MATHS, grades: [4, 5, 6],
+    chapters: (g, p) => (M()[g] || [])[p] || [],
+    topic(g, id) { for (const [page, l] of (M()[g] || []).entries()) for (const chapter of l) { const at = chapter[4].findIndex(t => t[0] === id); if (at >= 0) return { page, chapter, at, topic: chapter[4][at] }; } return null; },
+    topicHref: (g, id, af) => `/math-magician/gr${g}/index.html?topic=${id}`,
+    // The best share of a topic's questions answered right: the best round on this device, or the last answers kept with the learner's account.
+    bestTopic(g, t, d) {
+      const r = parse(`mm_results_g${g}`), q = (r.o || '') === who && r.q || {}; let n = 0; for (let i = 0; i < t[3]; i++) n += q[t[0] + ':' + i] ? 1 : 0;
+      return Math.max(((d || this.read())[`mm:${g}:${t[0]}`] || {}).best || 0, n / t[3]);
+    },
+    chapterState(g, c, d) { const s = c[4].map(t => this.state(this.bestTopic(g, t, d))); return s.includes('no') ? 'no' : s.includes('yes') ? 'yes' : 'shiny'; },
+    // The mask of a chapter's sticker: a won slice is in full colour, one that is being read is faint and grows.
+    slices(g, c, d) {
+      const n = c[4].length, out = [];
+      c[4].forEach((t, i) => { const a = 360 / n * i, b = 360 / n * (i + 1), won = this.state(this.bestTopic(g, t, d)) !== 'no', f = Math.min(1, ((d[`mm:${g}:${t[0]}`] || {}).seen || []).length / 6), m = a + (b - a) * f;
+        out.push(won ? `#000 ${a}deg ${b}deg` : `#0007 ${a}deg ${m}deg,#0000 ${m}deg ${b}deg`); });
+      return `conic-gradient(${out.join()})`;
+    },
     read: () => parse(key()), save: d => put(key(), JSON.stringify(d)),
     // The best share of a lesson's practice questions answered right, 0 to 1.
     best(g, file, d) {
