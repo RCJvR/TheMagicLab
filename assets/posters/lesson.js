@@ -1,0 +1,348 @@
+/* The Magic Lab — the part-by-part lesson layout (Grades 10–12).
+   Loads on top of an existing lesson page. The lesson itself is untouched: nothing is moved, copied or rewritten.
+   Its pieces are only labelled with the part they belong to, and shown one part at a time beside a drawing.
+   Everything the page already does (practice, workbook, simulations, progress, Afrikaans, the sign-up preview) keeps working.
+   The picture side is a "stage": here a poster drawing from drawings.js. Another age group can give MLStage instead:
+   window.MLStage = ref => ({ colour, subject: [en, af, href], count, draw(value, part) → { html, caption }, start(part, parts) }).
+   Put this in <head>, not deferred. Checked by scripts/check-lessons.html. */
+(function () {
+'use strict';
+const path = location.pathname, m = path.match(/\/(math-magician|science-sage)\/gr(1[0-2])\/(.*)$/) || path.match(/\/(computer-codex|code-conjurer)(?:\.html)?$/) || path.match(/\/(drawing-druid)\/chapters\/([\w-]+)\.html$/);
+if (!m) return;
+const kind = { 'math-magician': 'maths', 'science-sage': 'science', 'computer-codex': 'codex', 'code-conjurer': 'conj', 'drawing-druid': 'druid' }[m[1]], maths = kind === 'maths', codex = kind === 'codex', conj = kind === 'conj', druid = kind === 'druid';
+const app = maths || codex || conj;      // these change lesson without loading a new page, and scroll inside a panel
+let grade = maths || kind === 'science' ? m[2] : '12';
+if (maths ? !/^(index\.html)?$/.test(m[3]) : kind === 'science' && /index(\.af)?\.html$/.test(m[3])) return;
+const root = document.documentElement;
+window.MLParts = { on: true };           // focus-reading, lesson-toc and lesson-progress stand aside for this layout
+root.classList.add('mlp-' + kind, app ? 'mlp-app' : 'mlp-page');
+if (!codex && !conj) root.classList.add('mlp'); // those two also hold lessons for other grades, or an editor
+
+const add = (tag, o) => { const e = Object.assign(document.createElement(tag), o || {}); return e; };
+const css = add('link', { rel: 'stylesheet', href: '/assets/posters/lesson.css', media: 'screen' }); css.setAttribute('data-ml-no-theme', '');
+// Printing uses the page's own print styles, with every part shown.
+document.head.append(add('style', { media: 'print', textContent: '.mlp-po,.mlp-ft,.mlp-mn,.mlp-top{display:none!important}' }), css, add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap' }));
+const ink = add('style'); ink.setAttribute('data-ml-no-theme', ''); document.head.append(ink);
+const load = src => new Promise(ok => { const s = add('script', { src, async: false }); s.onload = s.onerror = ok; document.head.append(s); });
+
+const SUB = { maths: ['Mathematics', 'Wiskunde', '#9ed43c'], phys: ['Physical Sciences', 'Fisiese Wetenskappe', '#ee7544'], life: ['Life Sciences', 'Lewens\u00adwetenskappe', '#4acf6b'],
+  it: ['Information Technology', 'Inligtings\u00adtegnologie', '#a98bff'], cat: ['Computer Applications', 'Rekenaar\u00adtoepassings', '#45b0f5'], egd: ['Engineering Graphics', 'Ingenieurs\u00adgrafika', '#17c4c0'] };
+const W = { en: { back: 'Back', all: 'Show all', one: 'One part at a time', contents: 'Contents', here: 'This lesson', others: 'More on this topic', cards: 'Flashcards', chapters: 'All chapters and exam practice', of: (a, b) => `${a} of ${b}`, slide: 'Change the drawing', parts: 'Lesson parts', close: 'Close', start: 'Introduction', next: 'Next lesson: ', done: s => `All ${s} topics`, quiz: 'Lesson quiz', editor: 'Back to the code editor', list: 'All lessons' },
+            af: { back: 'Terug', all: 'Wys alles', one: 'Een deel op ’n slag', contents: 'Inhoud', here: 'Hierdie les', others: 'Meer oor hierdie onderwerp', cards: 'Flitskaarte', chapters: 'Alle hoofstukke en eksamenoefening', of: (a, b) => `${a} van ${b}`, slide: 'Verander die tekening', parts: 'Lesdele', close: 'Maak toe', start: 'Inleiding', next: 'Volgende les: ', done: s => `Alle ${s}-onderwerpe`, quiz: 'Lesvasvra', editor: 'Terug na die kodeskerm', list: 'Alle lesse' } };
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = (q, e) => (e || document).querySelector(q), $$ = (q, e) => [...(e || document).querySelectorAll(q)];
+const esc = t => String(t).replace(/&(?!shy;)/g, '&amp;').replace(/</g, '&lt;');
+const plain = t => String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3\u2726]/gu, '').replace(/\s+/g, ' ').trim();
+
+let lang = 'en', ref = '', stage = null, parts = [], cur = 0, one = true, val = 0, raf = 0, busy = false, lastRef = '', ready = false;
+let po, foot, menu, top, onkey;
+document.addEventListener('keydown', e => { if (onkey && root.classList.contains('mlp')) onkey(e); });
+
+/* ── What the page has: its panels, their buttons, and the pieces inside ── */
+const PANELS = maths
+  ? [['lessonPanel', 'lessonTabBtn'], ['practicePanel', 'practiceTabBtn'], ['workbookPanel', 'workbookTabBtn'], ['answerKeyPrintPanel', 'answerKeyTabBtn']].map(([p, b]) => ({ el: () => document.getElementById(p), btn: () => document.getElementById(b) }))
+  : codex ? [{ el: () => document.getElementById('lessonScroll') }] : conj ? [{ el: () => document.getElementById('lessonContentInner') }] : null;
+function panels() {
+  if (PANELS) return PANELS.map(x => ({ el: x.el(), btn: x.btn && x.btn() })).filter(x => x.el && (x.btn || !maths));
+  const b = $$('.tabs .tab-btn');
+  return $$('.tab-panel').map(el => ({ el, btn: b.find(x => (x.getAttribute('onclick') || '').includes("'" + el.id.replace(/^(tab|panel)-/, '') + "'")) })).filter(x => x.btn);
+}
+const shown = p => codex || conj ? true : maths ? !p.el.classList.contains('hidden') : p.el.classList.contains('active');
+
+/* The lesson panel as a flat list: the lesson body is opened up, everything else is one piece. */
+function pieces(panel) {
+  const out = [], header = !app && $('.lesson-header');
+  if (header) out.push(header);
+  const walk = box => [...box.childNodes].forEach(n => {
+    if (n.nodeType === 3 && n.data.trim()) { const s = add('span', { className: 'mlp-text' }); n.replaceWith(s); s.append(n); n = s; } // loose text, so that it can be hidden
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(n.tagName)) return;
+    if (n.matches('.lesson-body,.les-body,.ml-focus-seg,#lessonContent')) walk(n); else out.push(n);
+  });
+  walk(panel.el);
+  return out;
+}
+const TITLE = '.def-box-title,.example-box-title,.ext-box-title';
+function heading(n) { // the heading that opens a new part, if this piece starts with one
+  if (n.tagName === (codex || conj ? 'H3' : 'H2')) return n;
+  if (codex) return n.matches('.quiz-section') ? n.querySelector('.quiz-toggle') : null;
+  if (conj) return n.matches('.les-challenge') ? n.querySelector('h4') : null;
+  if (!maths) return null;
+  const t = n.matches(TITLE) ? n : n.querySelector(TITLE);
+  return t && !n.matches('.ex-card,.tip-box') ? t : null;
+}
+/* Picture characters in front of a heading are hidden from view, not taken out. */
+function clean(h) {
+  const w = document.createTreeWalker(h, 4), t = w.nextNode();
+  if (!t || t.parentNode.className === 'mlp-em') return;
+  const x = /^\s*(?:[\p{Extended_Pictographic}\u2726\u2605]|[0-9]\uFE0F?\u20E3)[\uFE0F\u200D\u20E3]*\s*/u.exec(t.data);
+  if (!x) return;
+  const s = add('span', { className: 'mlp-em', textContent: x[0] }); t.data = t.data.slice(x[0].length); t.before(s);
+}
+const words = n => (n.textContent.match(/\S+/g) || []).length;
+
+function build() {
+  $$('.quiz-q,.les-load-btn').forEach(clean);
+  if (maths) $$('.wb-chapter-header>span,.wb-chapter-title>span').forEach(clean);
+  const list = panels(), out = [];
+  if (!list.length) return [];
+  const [lesson, ...rest] = list, locked = root.classList.contains('ml-locked');
+  let part = null, seen = 0;
+  const open = t => { part = { title: t, panel: lesson, nodes: [] }; out.push(part); seen = 0; };
+  open(W[lang].start);
+  pieces(lesson).forEach(n => {
+    const h = heading(n);
+    if (h && !n.closest('.ml-check')) {
+      clean(h); h.classList.toggle('mlp-long', h.textContent.length > 64); // a heading that is really a question
+      const own = h.matches('.quiz-toggle,.les-challenge h4'), t = h.matches('.quiz-toggle') ? W[lang].quiz : plain(h.textContent); // a quiz or challenge is always a part of its own
+      if (own) { if (part.fresh !== false) part.title = title(); open(t); part.fresh = false; }
+      else if (part.fresh !== false) { part.title = t; part.fresh = false; }  // the first heading joins the introduction
+      else if (seen >= 18 || part.rich) { open(t); part.fresh = false; } // a very short piece keeps the next one with it
+    }
+    part.nodes.push(n);
+    if (!n.matches('.lesson-header')) seen += words(n);
+    if (n.querySelector('svg:not(.lucide),canvas,input,table') || n.matches('table,canvas')) part.rich = true;
+  });
+  if (out.length === 1 && part.fresh !== false && lesson.btn) out[0].title = plain(lesson.btn.textContent); // a lesson without headings, such as an EGD drawing
+  if (druid) out.forEach(p => { p.wide = p.nodes.some(n => n.matches('.lesson-main') || n.querySelector('.lesson-main,.svg-wrap')); });
+  out.forEach((p, i) => p.nodes.forEach(n => { n.dataset.mlp = i; }));
+  // In the sign-up preview only the open part is listed; the page's own invitation follows it.
+  const free = locked ? out.filter(p => p.nodes.some(n => !n.classList.contains('ml-paywalled') && !n.matches('.lesson-header,.ml-wall'))).slice(0, 1) : out;
+  if (locked) out.forEach(p => { if (!free.includes(p)) p.nodes.forEach(n => n.classList.add('mlp-off')); });
+  if (!locked) rest.forEach(x => free.push({ title: plain(x.btn.textContent), panel: x, nodes: [], wide: /explore|simulate/.test(x.el.id) }));
+  return free;
+}
+
+/* ── The picture side ── */
+let uid = 0;
+function say(s) {
+  if (lang !== 'af' || !window.ML_POSTERS_AF) return s;
+  const n = [], key = s.replace(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g, x => '{' + n.push(x) + '}'), a = ML_POSTERS_AF.text[key];
+  return a === undefined ? s : a.replace(/\{(\d+)\}/g, (_, i) => n[i - 1]);
+}
+/* Lessons that belong to a whole subject instead of one topic borrow the drawing of a topic they lean on. */
+const EXTRA = { 'ss:12:physics/physics-definitions': 1, 'ss:12:chemistry/chemistry-definitions': 5, 'ss:12:life/scientific-investigations': 8, 'ss:12:life/graphs-data-skills': 7, 'ss:12:life/essay-source-based': 5 };
+function posterStage(r) {
+  const T = window.ML_TOPICS, G = T && T[grade];
+  if (!G) return null;
+  let k = Object.keys(SUB).find(s => G[s].some(t => t[4].includes(r))), t = k && G[k].find(x => x[4].includes(r));
+  let own = true;
+  if (!t && (k = Object.keys(window.ML_TOPIC_EXTRA[grade] || {}).find(x => ML_TOPIC_EXTRA[grade][x].includes(r)))) { t = G[k][EXTRA[r] || 0]; own = false; }
+  if (!t) return null;
+  return {
+    colour: SUB[k][2], subject: [SUB[k][0], SUB[k][1], `/subjects.html?g=${grade}&s=${k}${own ? '&t=' + (G[k].indexOf(t) + 1) : ''}`],
+    lessons: own ? t[4] : ML_TOPIC_EXTRA[grade][k], fill: t[3],
+    // The drawing moves on with the lesson, and ends where the topic's own poster stands.
+    start: (i, n) => n < 2 ? t[2] : (t[2] + 1 - (n - 1 - i) / n * .83) % 1,
+    draw(p) {
+      const d = MLPosters.drawing(t[1])(p), id = 'l' + (++uid) + '-';
+      let h = d[0].replace(/\bid="([^"]+)"/g, (_, i) => `id="${id}${i}"`).replace(/url\(#([^)]+)\)/g, (_, i) => `url(#${id}${i})`);
+      if (lang === 'af') h = h.replace(/(<text[^>]*>)([^<]+)(<\/text>)/g, (_, a, b, c) => a + say(b) + c);
+      return { html: `<svg viewBox="${t[3] ? '0 40 300 320' : '0 50 300 300'}" preserveAspectRatio="xMidYMid ${t[3] ? 'slice' : 'meet'}" aria-hidden="true">${h}</svg>`, caption: say(d[1]) };
+    }
+  };
+}
+function paint() {
+  const d = stage.draw(val, cur);
+  $('.mlp-dr', po).innerHTML = d.html; $('.mlp-cap', po).textContent = d.caption; $('input', po).value = val;
+}
+function moveTo(v) {
+  cancelAnimationFrame(raf);
+  if (still || document.hidden || !ready) { val = v; return paint(); }
+  const from = val, t0 = performance.now(), f = t => { const k = Math.max(0, Math.min(1, (t - t0) / 700)), e = 1 - (1 - k) ** 3; val = from + (v - from) * e; paint(); if (k < 1) raf = requestAnimationFrame(f); };
+  raf = requestAnimationFrame(f);
+}
+
+/* ── Showing one part ── */
+function show(i, focus) {
+  if (!parts.length) return;
+  cur = Math.max(0, Math.min(parts.length - 1, i));
+  const p = parts[cur];
+  const quiz = p.nodes.map(n => n.matches('.quiz-section') && n.querySelector('.quiz-toggle')).find(Boolean); if (quiz && !quiz.classList.contains('open')) quiz.click();
+  if (!shown(p.panel)) { busy = true; p.panel.btn.click(); busy = false; }
+  view();
+  scrollTo(0, 0); p.panel.el.scrollTop = 0;
+  if (!one && p.nodes.length) { const n = p.nodes.find(heading) || p.nodes[0]; if (cur) n.scrollIntoView(); }
+  moveTo(stage.start(cur, parts.length));
+  if (!druid) try { history.replaceState(history.state, '', (codex || conj ? link(ref) : location.pathname + location.search) + (cur ? '#p' + (cur + 1) : '')); } catch (e) {}
+  if (focus) { const n = $('.mlp-now', foot); n.focus({ preventScroll: true }); }
+  if (maths && /workbook|answerKey/.test(p.panel.el.id)) setTimeout(() => toTopic(p.panel.el), 90);
+  // Simulations measure themselves, and most are drawn while they are hidden.
+  setTimeout(() => dispatchEvent(new Event('resize')), 60);
+}
+/* The maths workbook and answers hold every chapter: open them at this lesson, not at Chapter 1. */
+function toTopic(panel) {
+  let t; try { t = TOPICS.find(x => x.id === currentTopicId); } catch (e) { return; }
+  const ch = t && $(`.wb-chapter-block[data-ch="${t.chapter}"]`, panel); if (!ch) return;
+  const same = $$('.wb-topic-block', ch).find(b => { const l = $('.wb-topic-label', b); return l && plain(l.textContent) === plain(t.name || t.title || ''); });
+  const el = same && same !== $('.wb-topic-block', ch) ? same : ch;
+  panel.scrollTo({ top: panel.scrollTop + el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 24, behavior: 'instant' });
+}
+function view() {
+  const p = parts[cur], L = W[lang], lesson = !!p.nodes.length;
+  parts.forEach((q, k) => q.nodes.forEach(n => n.classList.toggle('mlp-off', one ? k !== cur : false)));
+  const h = !app && $('.lesson-header'); if (h) h.classList.toggle('mlp-off', cur > 0 && (one || !lesson));
+  root.classList.toggle('mlp-wide', !!p.wide);
+  root.classList.toggle('mlp-first', cur === 0);
+  root.classList.toggle('mlp-all', !one);
+  const n = parts[cur + 1];
+  root.classList.toggle('mlp-single', parts.length < 2 && root.classList.contains('ml-locked'));
+  $('.mlp-now', foot).textContent = L.of(cur + 1, parts.length);
+  $('.mlp-pv', foot).disabled = !cur; $('.mlp-pv', foot).textContent = L.back;
+  $('.mlp-nx', foot).hidden = !n; if (n) $('.mlp-nx span', foot).textContent = n.title;
+  // After the last part: the next lesson on this topic, or back to the subject.
+  const go = $('.mlp-go', foot), next = after(); go.hidden = !!n || root.classList.contains('ml-locked');
+  go.href = next ? link(next) : stage.subject[2]; go.dataset.r = next || ''; go.textContent = next ? L.next + name(next, true) : L.done(stage.subject[lang === 'af' ? 1 : 0]);
+  $('.mlp-one', top).textContent = one ? L.all : L.one; $('.mlp-one', top).setAttribute('aria-pressed', !one);
+  contents();
+}
+const NAMES = () => window.ML_POSTER_LESSONS || {};
+const name = (r, short) => { const n = NAMES()[r] || [r.split(':').slice(2).join(':')]; return ((lang === 'af' && n[1]) || n[0]) + (!short && /^cc:\d+:\w+-ieb\//.test(r) ? ' (IEB)' : ''); };
+function link(r) {
+  const [t, g, ...k] = r.split(':'), key = k.join(':');
+  return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${key}` : t === 'ss' ? `/science-sage/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(key)
+    : t === 'cj' ? `/code-conjurer.html?grade=${g}&lesson=${encodeURIComponent(key)}` : `/drawing-druid/chapters/${g}.html`;
+}
+/* The lesson after this one: in the page's own order where it has one, otherwise the next on this topic. */
+function after() {
+  try {
+    if (codex) { const l = LESSONS[currentLesson + 1]; return l && String(l.grade) === grade ? `cc:${grade}:${l.key}` : ''; }
+    if (conj) { const l = LESSONS[lessonGrade][lessonIndex + 1]; return l ? `cj:${grade}:${l.title}` : ''; }
+  } catch (e) { return ''; }
+  const l = (stage.lessons || []).filter(r => r.slice(0, 2) === ref.slice(0, 2)), i = l.indexOf(ref); return i < 0 ? '' : l[i + 1] || '';
+}
+function contents() {
+  const L = W[lang];
+  const more = (stage.lessons || []).filter(r => r !== ref);
+  menu.innerHTML = `<h2>${L.here}</h2>${parts.map((p, i) => `<button type="button" data-i="${i}" ${i === cur ? 'aria-current="true"' : ''}>${esc(p.title)}</button>`).join('')}` +
+    (more.length ? `<h2>${L.others}</h2>${more.map(r => `<a href="${link(r)}" data-r="${r}">${esc(name(r))}</a>`).join('')}` : '') +
+    `<div class="mlp-x"><button type="button" class="mlp-al">${one ? L.all : L.one}</button>${app ? `<button type="button" class="mlp-ch">${maths ? L.chapters : L.list}</button>` : ''}${conj ? `<button type="button" class="mlp-ed">${L.editor}</button>` : ''}${cards ? `<a href="${cards}">${L.cards}</a>` : ''}</div>`;
+}
+
+/* A link to the lesson's own flashcards, where it has a set. */
+let cards = '';
+function deck() {
+  if (kind !== 'science' || !window.fetch) return;
+  const key = path.replace(/^\/+/, '').replace(/(\.af)?\.html$/, ''), dir = key.slice(0, key.lastIndexOf('/')), slug = key.slice(key.lastIndexOf('/') + 1), base = '/assets/memory-mirror/';
+  fetch(base + 'manifest.json').then(r => r.json()).then(x => { const g = x.groups.find(y => y.path === dir); return g && fetch(base + g.file).then(r => r.json()); })
+    .then(d => { if (d && d.decks.some(x => x.lesson === slug)) { cards = '/memory-mirror.html?lesson=' + encodeURIComponent(key); if (parts.length) contents(); } }).catch(() => {});
+}
+
+/* ── The frame ── */
+function frame() {
+  const jump = (e, r) => {
+    if ((codex || conj) && e.currentTarget.matches('.mlp-go')) { const b = $(codex ? '#nextBtn' : '#lesNext'); if (r) e.preventDefault(); if (r || conj) b.click(); return; } // the page's own button also saves progress
+    if (!maths || !r || typeof window.selectTopic !== 'function') return; const id = +r.split(':')[2]; e.preventDefault(); history.pushState(null, '', '?topic=' + id); window.selectTopic(id);
+  };
+  po = add('aside', { className: 'mlp-po' }); po.setAttribute('data-ml-no-theme', '');
+  po.innerHTML = '<div class="mlp-dr"></div><div class="mlp-ct"><input type="range" min="0" max="1" step=".005"><p class="mlp-cap" aria-live="polite"></p></div>';
+  foot = add('div', { className: 'mlp-ft' }); foot.setAttribute('role', 'navigation'); foot.setAttribute('data-ml-no-theme', '');
+  foot.innerHTML = '<button type="button" class="mlp-pv"></button><span class="mlp-now" tabindex="-1"></span><button type="button" class="mlp-nx"><span></span></button><a class="mlp-go" hidden></a>';
+  $('.mlp-go', foot).onclick = e => jump(e, e.target.dataset.r);
+  top = add('div', { className: 'mlp-top' }); top.setAttribute('data-ml-no-theme', '');
+  top.innerHTML = '<a class="mlp-bk"></a><span class="mlp-ti"></span><button type="button" class="mlp-one"></button><button type="button" class="mlp-co" aria-expanded="false" aria-controls="mlp-menu"></button>';
+  menu = add('div', { className: 'mlp-mn', id: 'mlp-menu', hidden: true }); menu.setAttribute('data-ml-no-theme', '');
+  document.body.append(po, foot, menu);
+  const bar = $('[data-ml-bar]'); bar.classList.add('mlp-bar'); bar.prepend(top);
+
+  const slide = $('input', po), dr = $('.mlp-dr', po);
+  slide.oninput = () => { cancelAnimationFrame(raf); val = +slide.value; paint(); };
+  let drag = null;
+  dr.onpointerdown = e => { cancelAnimationFrame(raf); drag = [e.clientX, val]; dr.setPointerCapture(e.pointerId); };
+  dr.onpointermove = e => { if (!drag) return; val = Math.max(0, Math.min(1, drag[1] + (e.clientX - drag[0]) / (dr.clientWidth * .8))); paint(); };
+  dr.onpointerup = dr.onpointercancel = () => { drag = null; };
+
+  $('.mlp-pv', foot).onclick = () => show(cur - 1, true);
+  $('.mlp-nx', foot).onclick = () => show(cur + 1, true);
+  $('.mlp-one', top).onclick = () => { one = !one; view(); if (parts[cur].nodes.length && !one && cur) (parts[cur].nodes.find(heading) || parts[cur].nodes[0]).scrollIntoView(); else scrollTo(0, 0); };
+  const co = $('.mlp-co', top), shut = f => { if (menu.hidden) return; menu.hidden = true; co.setAttribute('aria-expanded', 'false'); if (f) co.focus(); };
+  co.onclick = () => { menu.hidden = !menu.hidden; co.setAttribute('aria-expanded', !menu.hidden); if (!menu.hidden) ($('[aria-current]', menu) || menu).focus(); };
+  menu.onclick = e => {
+    const b = e.target.closest('button,a'); if (!b) return;
+    if (b.dataset.i) { shut(); show(+b.dataset.i, true); }
+    else if (b.matches('.mlp-al')) { shut(); $('.mlp-one', top).click(); }
+    else if (b.matches('.mlp-ed')) { shut(); $('#lesClose').click(); }
+    else if (b.matches('.mlp-ch')) { shut(); drawer(true); }
+    else if (maths && b.dataset.r && typeof window.selectTopic === 'function') {
+      shut(); jump(e, b.dataset.r);
+    }
+  };
+  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !co.contains(e.target)) shut(); if (root.classList.contains('mlp-drawer') && !e.target.closest('#sidebar,#lessonSidebar')) drawer(false); });
+  onkey = e => {
+    if (e.key === 'Escape') { if (!menu.hidden || root.classList.contains('mlp-drawer')) e.stopImmediatePropagation(); shut(true); drawer(false); return; }
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (codex || conj) e.stopImmediatePropagation(); // the page's own arrows would jump to another lesson
+    if (druid || !one || !menu.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,canvas,[contenteditable],[role=slider],[role=tab],.ml-nb-panel,.sim-outer,#mlx-root,#tab-explore,.mini-word')) return;
+    show(cur + (e.key === 'ArrowRight' ? 1 : -1));
+  };
+  addEventListener('popstate', () => { const t = new URLSearchParams(location.search).get('topic'); if (maths && t && window.selectTopic && 'mm:' + grade + ':' + t !== ref) window.selectTopic(+t); });
+}
+/* Maths keeps its list of chapters, mixed exam practice and progress in a drawer. */
+function drawer(v) {
+  const s = $(conj ? '#lessonSidebar' : '#sidebar'); if (!s) return;
+  if (v) { root.classList.add('mlp-drawer'); s.inert = false; const a = $('.topic-item.active,.les-item.active,.lesson-item.active', s); if (a) a.scrollIntoView({ block: 'center' }); }
+  else root.classList.remove('mlp-drawer');
+}
+
+/* ── Keeping up with the page ── */
+function where() {
+  try { // the pages' own variables
+    if (kind === 'science') return `ss:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
+    if (maths) return currentTopicId ? `mm:${grade}:${currentTopicId}` : '';
+    if (codex) { const l = LESSONS[currentLesson]; if (!l || !(l.grade >= 10)) return ''; grade = String(l.grade); return `cc:${grade}:${l.key}`; }
+    if (conj) { if (lessonOverlay.classList.contains('hidden')) return ''; grade = String(lessonGrade); return `cj:${grade}:${LESSONS[lessonGrade][lessonIndex].title}`; }
+    const r = 'dd:' + m[2], has = g => ML_TOPICS[g] && ML_TOPICS[g].egd.some(t => t[4].includes(r)), q = new URLSearchParams(location.search).get('g'), mine = window.MLGrade && MLGrade.get();
+    grade = [q, mine, 10, 11, 12].map(String).find(has); return grade ? r : '';
+  } catch (e) { return ''; }
+}
+function off() { lastRef = ''; root.classList.remove('mlp', 'mlp-drawer'); window.MLParts.on = false; }
+function title() {
+  const h = $(maths ? '.lesson-heading' : conj ? '.les-title' : '.lesson-title'); return h ? plain(h.textContent) : document.title;
+}
+function sync(first) {
+  ref = where(); if (!ref) { if (!maths) off(); return; }
+  const fresh = ref !== lastRef;
+  if (fresh) { stage = (window.MLStage && MLStage(ref)) || posterStage(ref); }
+  if (!stage) return off();
+  root.classList.add('mlp'); window.MLParts.on = true;
+  if (maths) lang = document.documentElement.lang === 'af' || (window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
+  ink.textContent = `.mlp{--c:${stage.colour}}`; // in a sheet the light theme leaves alone, so the poster keeps its colour
+  if (druid) { try { lang = (localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang')) === 'af' ? 'af' : 'en'; } catch (e) {} }
+  const L = W[lang], bk = $('.mlp-bk', top), old = parts[cur];
+  bk.innerHTML = `<i aria-hidden="true"></i><span>${stage.subject[lang === 'af' ? 1 : 0]}</span>`; bk.href = stage.subject[2];
+  $('.mlp-ti', top).textContent = title(); $('.mlp-co', top).innerHTML = `<i aria-hidden="true"></i><span>${L.contents}</span>`; $('input', po).setAttribute('aria-label', L.slide); foot.setAttribute('aria-label', L.parts);
+  if (app) { const b = $('#lessonPanel .lesson-body,#lessonContent .lesson-body'); if (b) eye.observe(b, { childList: true }); }
+  parts = build(); if (!parts.length) return;
+  const active = parts.findIndex(p => shown(p.panel));
+  if (fresh) {
+    lastRef = ref; const h = !druid && /^#p(\d+)$/.exec(location.hash);
+    let i = first && h ? h[1] - 1 : active > 0 ? active : 0;
+    // A link into a section, such as #ph-scale, opens the part that holds it.
+    if (first && !h && !druid && location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))), q = t && t.closest('[data-mlp]'); if (q) i = +q.dataset.mlp; }
+    val = stage.start(Math.min(i, parts.length - 1), parts.length); show(i); ready = true;
+  } else {
+    if (old && !shown(parts[Math.min(cur, parts.length - 1)].panel) && active >= 0) { cur = active; moveTo(stage.start(cur, parts.length)); scrollTo(0, 0); }
+    cur = Math.min(cur, parts.length - 1); view();
+  }
+}
+const eye = new MutationObserver(() => later()); // questions and pictures that the page adds a moment later join their part
+let queued = 0;
+const later = () => { if (busy) return; clearTimeout(queued); queued = setTimeout(() => sync(), 0); };
+
+async function start() {
+  lang = codex || conj ? 'en' : /\.af\.html$/.test(path) || root.lang === 'af' || (maths && window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
+  await Promise.all([load('/assets/posters/drawings.js'), load('/assets/posters/topics.js'), load('/assets/posters/lessons.js'), load('/assets/posters/af.js')]);
+  if (!$('[data-ml-bar]')) return;
+  if (kind === 'codex' || conj) await new Promise(ok => document.readyState === 'complete' ? ok() : addEventListener('load', () => setTimeout(ok), { once: true })); // after the page has opened the linked lesson
+  frame(); deck(); sync(true);
+  eye.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  if (app) eye.observe(document.getElementById({ maths: 'lessonPanel', codex: 'lessonContent', conj: 'lessonContentInner' }[kind]), { childList: true });
+  else { const b = $('.lesson-body') || $('#tab-lesson'); if (b) eye.observe(b, { childList: true }); }
+  if (conj) eye.observe(document.getElementById('lessonOverlay'), { attributes: true, attributeFilter: ['class'] });
+  if (druid) document.addEventListener('click', e => { if (e.target.closest('.dl-lang')) later(); });
+  if (!codex && !conj) panels().forEach((p, i) => eye.observe(p.el, { attributes: true, attributeFilter: ['class'], childList: !i })); // watching the same panel twice would replace the first request, so the lesson panel asks for both
+  new MutationObserver(later).observe(root, { attributes: true, attributeFilter: ['class'] , attributeOldValue: false });
+  window.MLParts = { on: true, show, all: v => { one = !v; view(); }, get parts() { return parts; }, get current() { return cur; }, sync };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

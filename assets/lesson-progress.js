@@ -8,6 +8,7 @@
  */
 (function () {
   'use strict';
+  if (window.MLParts && window.MLParts.on) return; // the part-by-part layout does this itself
   var lesson = document.querySelector('.lesson-body');
   if (!lesson) return;
   var heads = lesson.querySelectorAll('h2');

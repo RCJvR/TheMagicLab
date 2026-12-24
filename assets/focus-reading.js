@@ -22,6 +22,7 @@
  */
 (function () {
   'use strict';
+  if (window.MLParts && window.MLParts.on) return; // the part-by-part layout does this itself
   var MIN_SECTIONS = 4, MAX_WORDS = 400, TOP = 96;
   var KEY = 'ml-focus-reading', SEEN = 'ml-focus-intro', ASKED = 'ml-focus-asked';
   var INTRO_DELAY = 2000, DEMO_STEP = 2400, ASK_AFTER = 14 * 24 * 60 * 60 * 1000;

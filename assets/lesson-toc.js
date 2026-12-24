@@ -9,6 +9,7 @@
  */
 (function () {
   'use strict';
+  if (window.MLParts && window.MLParts.on) return; // the part-by-part layout does this itself
   var GAP = 40, MAX_W = 230, MIN_W = 170, MIN_SECTIONS = 3, TOP = 96;
   var af = /\.af\.html$/.test(location.pathname) || (document.documentElement.lang || '').indexOf('af') === 0;
   var body, heads = [], toc, links = [], active = -1;
