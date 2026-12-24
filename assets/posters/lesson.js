@@ -150,7 +150,9 @@ function posterStage(r) {
     }
   };
 }
+let drawnIn = '';
 function paint() {
+  drawnIn = lang;
   if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, wide: !!p.wide, id: p.panel && p.panel.el.id, repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
   const d = stage.draw(val, cur);
   $('.mlp-dr', po).innerHTML = d.html; $('.mlp-cap', po).textContent = d.caption; $('input', po).value = val;
@@ -220,12 +222,14 @@ function after() {
   } catch (e) { return ''; }
   const l = (stage.order || stage.lessons || []).filter(r => r.slice(0, 2) === ref.slice(0, 2)), i = l.indexOf(ref); return i < 0 ? '' : l[i + 1] || '';
 }
+/* Rewriting a link between the press and the release of a click loses the click, so only real changes are written. */
+const put = (el, html) => { if (el.mlpHtml !== html) { el.mlpHtml = html; el.innerHTML = html; } };
 function contents() {
   const L = W[lang];
   const more = (stage.lessons || []).filter(r => r !== ref);
-  menu.innerHTML = `<h2>${L.here}</h2>${parts.map((p, i) => `<button type="button" data-i="${i}" ${i === cur ? 'aria-current="true"' : ''}>${esc(p.title)}</button>`).join('')}` +
+  put(menu, `<h2>${L.here}</h2>${parts.map((p, i) => `<button type="button" data-i="${i}" ${i === cur ? 'aria-current="true"' : ''}>${esc(p.title)}</button>`).join('')}` +
     (more.length ? `<h2>${L.others}</h2>${more.map(r => `<a href="${link(r)}" data-r="${r}">${esc(name(r))}</a>`).join('')}` : '') +
-    `<div class="mlp-x"><button type="button" class="mlp-al">${one ? L.all : L.one}</button>${app ? `<button type="button" class="mlp-ch">${maths ? L.chapters : L.list}</button>` : ''}${conj ? `<button type="button" class="mlp-ed">${L.editor}</button>` : ''}${cards ? `<a href="${cards}">${L.cards}</a>` : ''}</div>`;
+    `<div class="mlp-x"><button type="button" class="mlp-al">${one ? L.all : L.one}</button>${app ? `<button type="button" class="mlp-ch">${maths ? L.chapters : L.list}</button>` : ''}${conj ? `<button type="button" class="mlp-ed">${L.editor}</button>` : ''}${cards ? `<a href="${cards}">${L.cards}</a>` : ''}</div>`);
 }
 
 /* A link to the lesson's own flashcards, where it has a set. */
@@ -314,13 +318,13 @@ function sync(first) {
   const fresh = ref !== lastRef;
   if (fresh) { stage = (window.MLStage && MLStage(ref)) || posterStage(ref); }
   if (!stage) return off();
-  root.classList.add('mlp'); window.MLParts.on = true;
+  if (!root.classList.contains('mlp')) root.classList.add('mlp'); window.MLParts.on = true;
   if (maths) lang = document.documentElement.lang === 'af' || (window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
   ink.textContent = `.mlp{--c:${stage.colour}}`; // in a sheet the light theme leaves alone, so the poster keeps its colour
   if (druid) { try { lang = (localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang')) === 'af' ? 'af' : 'en'; } catch (e) {} }
   const L = W[lang], bk = $('.mlp-bk', top), old = parts[cur];
-  bk.innerHTML = `<i aria-hidden="true"></i><span>${stage.subject[lang === 'af' ? 1 : 0]}</span>`; bk.href = stage.subject[2];
-  $('.mlp-ti', top).textContent = title(); $('.mlp-co', top).innerHTML = `<i aria-hidden="true"></i><span>${L.contents}</span>`; $('input', po).setAttribute('aria-label', stage.slider ? stage.slider.label[lang === 'af' ? 1 : 0] : L.slide); $('input', po).hidden = stage.slider === false; if (stage.slider) $('input', po).step = 1 / stage.slider.steps; foot.setAttribute('aria-label', L.parts);
+  put(bk, `<i aria-hidden="true"></i><span>${stage.subject[lang === 'af' ? 1 : 0]}</span>`); bk.href = stage.subject[2];
+  $('.mlp-ti', top).textContent = title(); put($('.mlp-co', top), `<i aria-hidden="true"></i><span>${L.contents}</span>`); $('input', po).setAttribute('aria-label', stage.slider ? stage.slider.label[lang === 'af' ? 1 : 0] : L.slide); $('input', po).hidden = stage.slider === false; if (stage.slider) $('input', po).step = 1 / stage.slider.steps; foot.setAttribute('aria-label', L.parts);
   if (app) { const b = $('#lessonPanel .lesson-body,#lessonContent .lesson-body'); if (b) eye.observe(b, { childList: true }); }
   parts = build(); if (!parts.length) return;
   const active = parts.findIndex(p => shown(p.panel));
@@ -332,7 +336,7 @@ function sync(first) {
     val = stage.start(Math.min(i, parts.length - 1), parts.length); show(i); ready = true;
   } else {
     if (old && !shown(parts[Math.min(cur, parts.length - 1)].panel) && active >= 0) { cur = active; moveTo(stage.start(cur, parts.length)); scrollTo(0, 0); }
-    cur = Math.min(cur, parts.length - 1); view();
+    cur = Math.min(cur, parts.length - 1); view(); if (lang !== drawnIn) paint(); // the caption follows the language
   }
 }
 const eye = new MutationObserver(() => later()); // questions and pictures that the page adds a moment later join their part
@@ -351,7 +355,9 @@ async function start() {
   if (conj) eye.observe(document.getElementById('lessonOverlay'), { attributes: true, attributeFilter: ['class'] });
   if (druid) document.addEventListener('click', e => { if (e.target.closest('.dl-lang')) later(); });
   if (!codex && !conj) panels().forEach((p, i) => eye.observe(p.el, { attributes: true, attributeFilter: ['class'], childList: !i })); // watching the same panel twice would replace the first request, so the lesson panel asks for both
-  new MutationObserver(later).observe(root, { attributes: true, attributeFilter: ['class'] , attributeOldValue: false });
+  const others = () => [...root.classList].filter(c => !c.startsWith('mlp')).join(' '); // this script's own classes must not set off another round
+  let seen = others();
+  new MutationObserver(() => { const now = others(); if (now !== seen) { seen = now; later(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
   window.MLParts = { on: true, show, all: v => { one = !v; view(); }, get parts() { return parts; }, get current() { return cur; }, sync };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
