@@ -250,6 +250,14 @@ MLX.ready(function () {
     if (S.view === 'web') drawWeb(W, H); else if (S.view === 'pyr') drawPyr(W, H); else drawPP(W, H);
   }
 
+  // a picture on a pale disc, so dark manes and horns show in every theme
+  function pic(k, x, y, r) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = '#f3f1ea'; ctx.fill();
+    const [i, j] = byK[k][6], z = r * 1.58;
+    if (pics.complete && pics.naturalWidth) ctx.drawImage(pics, i * 160, j * 160, 160, 160, x - z / 2, y - z / 2, z, z);
+  }
+  const ringed = (k, x, y, r, col) => { pic(k, x, y, r); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); };
+
   function drawWeb(W, H) {
     const P = pal(), ef = effects(), phone = W < 640, R = phone ? 21 : 31, fs = phone ? 11 : 13;
     const top = 8, foot = phone ? 34 : 24, rowH = (H - top - foot) / 4, mx = phone ? 32 : 56;
@@ -290,8 +298,7 @@ MLX.ready(function () {
     arrow('decomp', 'acacia', { col: P.dec, dash: true }); arrow('decomp', 'grass', { col: P.dec, dash: true, bend: phone ? 62 : 84 });
     SP.forEach(s => s[5].forEach(f => arrow(f, s[0], { col: ringOf(byK[f]) })));
     if (S.sel === 'decomp') SP.forEach(s => { if (s[2] > 0) arrow(s[0], 'decomp', { col: P.dec, dash: true }); });
-    else if (byK[S.sel][2] > 0) arrow(S.sel, 'decomp', { col: P.dec, dash: true, bend: S.sel === 'eagle' ? 90 : 0 });
-    // pictures on a pale disc, so dark manes and horns show in every theme
+    else if (byK[S.sel][2] > 0) arrow(S.sel, 'decomp', { col: P.dec, dash: true, bend: S.sel === 'lion' ? -70 : S.sel === 'eagle' ? 90 : 0 });
     const near = (k) => k === S.sel || byK[S.sel][5].includes(k) || byK[k][5].includes(S.sel);
     const label = (s, x, y, o) => { // name with a halo, so arrows do not run through it
       ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = c.stage; ctx.font = o.weight + ' ' + o.size + 'px "Cabinet Grotesk", sans-serif'; ctx.textAlign = 'center';
@@ -301,8 +308,7 @@ MLX.ready(function () {
     NODES.forEach(s => {
       const k = s[0], p = spots[k], e = ef[k], rem = e === 'removed', on = S.sel === k;
       ctx.save(); ctx.globalAlpha = rem ? 0.3 : e === 'gone' ? 0.5 : 1;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = '#f3f1ea'; ctx.fill();
-      if (pics.complete && pics.naturalWidth) { const z = p.r * 1.58; ctx.drawImage(pics, s[6][0] * 160, s[6][1] * 160, 160, 160, p.x - z / 2, p.y - z / 2, z, z); }
+      pic(k, p.x, p.y, p.r);
       ctx.strokeStyle = ringOf(s); ctx.lineWidth = on ? 4 : near(k) ? 3 : 2; if (rem) ctx.setLineDash([4, 3]); ctx.stroke(); ctx.restore();
       if (on) { ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 4, 0, Math.PI * 2); ctx.stroke(); }
       const short = phone ? L(s[1]).replace(/ \(.*/, '') : s[1];
@@ -321,6 +327,9 @@ MLX.ready(function () {
       const w = maxW * (1 - i * 0.22), y = bot - (i + 1) * lh;
       ctx.fillStyle = cols[i]; ctx.fillRect(cx - w / 2, y + 2, w, lh - 4);
       text(ctx, T.pl[i], cx, y + lh / 2 - 2, { size: W < 640 ? 11 : 13, weight: 600, align: 'center', color: c.light ? '#16181d' : '#f2f5f9' });
+      // the picture stands left of the bar, or left of the name where the name is wider than the bar
+      const r = W < 640 ? 17 : 26, half = Math.max(w, ctx.measureText(L(T.pl[i])).width) / 2;
+      ringed(['grass', 'impala', 'cheetah', 'eagle'][i], Math.max(r + 3, cx - half - r - 6), y + lh / 2, r, pal().ring[i]);
       text(ctx, num(lv[i], lv[i] < 10 ? 1 : 0) + ' kJ', cx, y + lh / 2 + 15, { size: 12, mono: true, weight: 700, align: 'center', color: c.light ? '#16181d' : '#f2f5f9' });
       if (i < n - 1 && W >= 520) {
         const xr = cx + w / 2 - 4;
@@ -339,7 +348,7 @@ MLX.ready(function () {
       ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath();
       pts.forEach((p, i) => { if (p[0] > S.t + 1e-9) return; i ? ctx.lineTo(X(p[0]), Y(p[k])) : ctx.moveTo(X(p[0]), Y(p[k])); });
       ctx.stroke();
-      const p = at(S.t); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[k]), 4, 0, Math.PI * 2); ctx.fill();
+      const p = at(S.t); ringed(j ? 'cheetah' : 'impala', X(p[0]), Y(p[k]), W < 640 ? 13 : 17, col); ctx.fillStyle = col;
       ctx.fillRect(x1 - 120, y0 + 4 + j * 18, 14, 3); text(ctx, lab, x1 - 100, y0 + 10 + j * 18, { size: 12, color: c.text2 });
     });
   }
