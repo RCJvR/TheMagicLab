@@ -576,6 +576,7 @@ const urlsToCache = [
   '/assets/notebook.js',
   '/assets/notebook-ink.js',
   '/assets/notebook-templates.js',
+  '/assets/notebook-pictures.js',
   '/assets/notebook.css',
   '/assets/notebook-launcher.js',
   '/notebook-view.html',

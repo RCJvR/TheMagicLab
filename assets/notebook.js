@@ -20,6 +20,7 @@ import {
 } from './vendor/tiptap-notebook-3.32.1.bundle.js';
 import { openInk, blankInk, cleanInk, inkSpec, inkSvg, inkText } from './notebook-ink.js';
 import { TEMPLATES } from './notebook-templates.js';
+import { pictureNode, pictureSrc, pictureFiles, fillPictures, shrinkPicture } from './notebook-pictures.js';
 
 /* ── Small helpers ─────────────────────────────────────────── */
 const PRO_PLANS = ['pro', 'school'];
@@ -79,7 +80,7 @@ function client() { const a = auth(); return a && a.isLoggedIn() && a._supabase 
 /* ── This device: IndexedDB ────────────────────────────────── */
 const DB = {
   db: null,
-  STORES: ['dividers', 'pages', 'meta'],
+  STORES: ['dividers', 'pages', 'meta', 'media'],
   open(version) {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((resolve, reject) => {
@@ -89,6 +90,7 @@ const DB = {
         if (!db.objectStoreNames.contains('dividers')) db.createObjectStore('dividers', { keyPath: 'id' }).createIndex('owner', 'owner');
         if (!db.objectStoreNames.contains('pages')) db.createObjectStore('pages', { keyPath: 'id' }).createIndex('owner', 'owner');
         if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+        if (!db.objectStoreNames.contains('media')) db.createObjectStore('media', { keyPath: 'id' }).createIndex('owner', 'owner');
       };
       req.onsuccess = () => {
         const db = req.result;
@@ -132,6 +134,61 @@ const DB = {
 const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('ml-notebook') : null;
 const WINDOW_ID = uuid();
 function broadcast(msg) { try { channel && channel.postMessage(Object.assign({ from: WINDOW_ID }, msg)); } catch (e) {} }
+
+/* ── Pictures: on this device first, then the private bucket ── */
+const BUCKET = 'notebook-media';
+const mediaUrls = new Map();       // path → promise of an address the page can show
+function mediaUrl(path) {
+  if (!mediaUrls.has(path)) {
+    const got = (async () => {
+      const here = await DB.get('media', path).catch(() => null);
+      if (here && here.blob) return URL.createObjectURL(here.blob);
+      const sb = client();
+      if (!sb) throw new Error('signed out');
+      const { data, error } = await sb.storage.from(BUCKET).download(path);
+      if (error || !data) throw error || new Error('no picture');
+      // Keep the learner's own pictures for reading offline; never someone else's.
+      const owner = path.split('/')[0];
+      if (owner === userId()) DB.put('media', { id: path, owner, blob: data, dirty: 0 }).catch(() => {});
+      return URL.createObjectURL(data);
+    })();
+    mediaUrls.set(path, got);
+    got.catch(() => mediaUrls.delete(path));
+  }
+  return mediaUrls.get(path);
+}
+// Send new pictures. Returns 'refused' (space full or no Pro), 'failed' (try again later) or ''.
+async function pushMedia(sb, owner) {
+  let out = '';
+  const fresh = (await DB.all('media', owner)).filter(m => m.dirty);
+  if (!fresh.length) return out;
+  // Only pictures a page shows: one that was added and taken out again never goes up.
+  const shown = JSON.stringify((await DB.all('pages', owner)).map(p => p.doc));
+  for (const m of fresh.filter(m => shown.includes(m.id))) {
+    const { error } = await sb.storage.from(BUCKET).upload(m.id, m.blob, { contentType: 'image/jpeg' });
+    if (error && !/exists/i.test(error.message)) {
+      if (/row-level security/i.test(error.message)) { out = 'refused'; break; }
+      out = 'failed'; continue;
+    }
+    await DB.put('media', Object.assign(m, { dirty: 0 }));
+  }
+  return out;
+}
+// Once a week, delete pictures that no page has shown for a month.
+async function tidyMedia(sb, owner) {
+  const key = 'mediaTidy:' + owner;
+  if (Date.now() - ((await DB.getMeta(key)) || 0) < 7 * 864e5) return;
+  const { data, error } = await sb.rpc('notebook_unused_media');
+  if (error) return;
+  const local = JSON.stringify((await DB.all('pages', owner)).filter(p => !p.deletedAt).map(p => p.doc));
+  const names = (data || []).filter(n => !local.includes(n));
+  if (names.length) {
+    const r = await sb.storage.from(BUCKET).remove(names);
+    if (r.error) return;
+    for (const n of names) await DB.del('media', n);
+  }
+  await DB.setMeta(key, Date.now());
+}
 
 /* ── The editor's content types ────────────────────────────── */
 // A clip from a lesson: the copied content plus a link back to where it came from.
@@ -210,7 +267,7 @@ function extensions(placeholder, openDrawing) {
       link: { openOnClick: false, autolink: true, defaultProtocol: 'https' }
     }),
     TableKit.configure({ table: { resizable: false } }),
-    Image.configure({ allowBase64: false }),
+    pictureNode(Image, { el, ic, icons, mediaUrl }),
     Subscript, Superscript,
     Highlight.configure({ multicolor: true }),
     TextStyle, Color,
@@ -299,6 +356,8 @@ async function pushAndPull(owner, onConflict) {
   }
 
   // Pages, each with the version this device last saw.
+  // (Pictures go first, so a shared page never points at one that isn't there yet.)
+  const media = proRequired ? '' : await pushMedia(sb, owner);
   const pages = proRequired ? [] : (await DB.all('pages', owner)).filter(p => p.dirty && !p.auto);
   for (const p of pages) {
     const { data, error } = await sb.rpc('notebook_save_page', { p: pageToRow(p), p_base: p.version || 0 });
@@ -342,7 +401,8 @@ async function pushAndPull(owner, onConflict) {
     }
   }
   await DB.setMeta(key, newest);
-  return { changed, proRequired };
+  if (!proRequired && !media) await tidyMedia(sb, owner).catch(() => {});
+  return { changed, proRequired, media };
 }
 
 /* ── Pro check (cached so the notebook still opens offline) ── */
@@ -548,7 +608,9 @@ export function mount(root, opts = {}) {
       if (!res || res.skipped) { setStatus(canWrite() ? 'local' : ''); return; }
       if (res.proRequired && S.access === 'pro') { S.access = S.pages.length ? 'readonly' : 'nopro'; render(); }
       const unsent = (await DB.all('pages', S.owner)).some(p => p.dirty && !p.auto);
-      setStatus(S.access === 'readonly' ? 'readonly' : (unsent ? 'error' : 'saved'));
+      setStatus(S.access === 'readonly' ? 'readonly' : (unsent || res.media ? 'error' : 'saved'));
+      if (res.media === 'failed') scheduleSync(20000);
+      if (res.media === 'refused' && canWrite() && !S.mediaTold) { S.mediaTold = true; toast('A picture is saved on this device only: your picture space (100 MB) is full.'); }
       if (res.changed.length || S.reopen) await refreshFromDevice(res.changed);
     }).catch(err => {
       console.warn('[notebook] backup failed', err);
@@ -681,7 +743,7 @@ export function mount(root, opts = {}) {
         <ul class="nb-gate-list">
           <li>Clip text from lessons, with a link back to where it came from</li>
           <li>Type, highlight, add checklists, tables and links</li>
-          <li>Draw diagrams in your notes, or fill a whiteboard page</li>
+          <li>Add photos and pictures, draw diagrams, or fill a whiteboard page</li>
           <li>Start from a template: Cornell notes, a mind map, a word list and more</li>
           <li>Sort notes into a divider for each subject, and search all of them</li>
           <li>Backed up to your account: open your notes on any device</li>
@@ -1075,7 +1137,20 @@ export function mount(root, opts = {}) {
       extensions: extensions(ro ? '' : 'Start typing, or select text in a lesson and choose “Add to notes”.', editDrawing),
       content: p.doc || EMPTY_DOC,
       editable: !ro,
-      editorProps: { attributes: { class: 'nb-prose', 'aria-label': 'Page notes', spellcheck: 'true' } },
+      editorProps: { attributes: { class: 'nb-prose', 'aria-label': 'Page notes', spellcheck: 'true' },
+        handlePaste: (view, e) => {
+          const files = pictureFiles(e.clipboardData);
+          // Word and Excel put a picture of the text on the clipboard as well: keep the text then.
+          if (!files.length || (e.clipboardData.getData('text/plain') || '').trim()) return false;
+          insertPictures(files); return true;
+        },
+        handleDrop: (view, e, slice, moved) => {
+          const files = moved ? [] : pictureFiles(e.dataTransfer);
+          if (!files.length) return false;
+          e.preventDefault();
+          const at = view.posAtCoords({ left: e.clientX, top: e.clientY });
+          insertPictures(files, at && at.pos); return true;
+        } },
       onUpdate: () => { queueWrite(); },
       onSelectionUpdate: () => updateToolbar(),
       onTransaction: () => updateToolbar()
@@ -1125,16 +1200,54 @@ export function mount(root, opts = {}) {
   function insertDrawing() {
     const ed = S.editor, w = Math.round(Math.max(360, Math.min(820, $('.nb-main').clientWidth - 48)));
     const data = blankInk(w, Math.round(Math.max(360, w * 0.55)));
-    const { $from, to } = ed.state.selection;
-    const inLine = $from.depth > 0 && $from.parent.isTextblock && !$from.parent.content.size;
-    const at = $from.depth ? (inLine ? $from.before() : ed.state.doc.resolve(to).after()) : to;
-    ed.chain().insertContentAt(inLine ? { from: at, to: $from.after() } : at, [{ type: 'drawing', attrs: { data } }, { type: 'paragraph' }]).run();
+    placeBlock(ed, [{ type: 'drawing', attrs: { data } }, { type: 'paragraph' }]);
     let pos = null;
     ed.state.doc.descendants((n, p) => { if (n.type.name === 'drawing' && n.attrs.data === data) pos = p; });
     if (pos == null) return;
     // Follow the drawing if the page around it changes while the board is open.
     const getPos = () => pos, node = ed.state.doc.nodeAt(pos);
     editDrawing(getPos, node);
+  }
+  // Put blocks after the one the cursor is in, or in its place when it is an empty line.
+  function placeBlock(ed, nodes) {
+    const { $from, to } = ed.state.selection;
+    const inLine = $from.depth > 0 && $from.parent.isTextblock && !$from.parent.content.size;
+    const at = $from.depth ? (inLine ? $from.before() : ed.state.doc.resolve(to).after()) : to;
+    ed.chain().insertContentAt(inLine ? { from: at, to: $from.after() } : at, nodes).run();
+  }
+
+  /* ── Pictures (assets/notebook-pictures.js) ────────────── */
+  let picker = null;
+  function pickPictures() {
+    if (!picker) {
+      picker = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, class: 'nb-picker' });
+      picker.addEventListener('change', () => { const files = [...picker.files]; picker.value = ''; insertPictures(files); });
+      root.appendChild(picker);
+    }
+    picker.click();
+  }
+  async function insertPictures(files, at) {
+    if (!canWrite() || !S.editor || !files.length) return;
+    const pageId = S.currentId, owner = S.owner, made = [];
+    let bad = 0;
+    toast(files.length === 1 ? 'Adding your picture…' : `Adding ${files.length} pictures…`);
+    for (const f of files) {
+      try {
+        const pic = await shrinkPicture(f), id = `${owner}/${uuid()}.jpg`;
+        await DB.put('media', { id, owner, blob: pic.blob, dirty: 1 });
+        made.push({ type: 'image', attrs: { src: pictureSrc(id), width: pic.width, height: pic.height, alt: 'Picture in my notes', size: 'l' } });
+      } catch (e) { console.warn('[notebook] picture', e); bad++; }
+    }
+    const ed = S.editor;
+    if (S.currentId !== pageId || !ed) return toast('The picture wasn’t added, because you opened another page.');
+    if (made.length) {
+      if (at != null) ed.commands.setTextSelection(Math.min(at, ed.state.doc.content.size));
+      placeBlock(ed, [...made, { type: 'paragraph' }]);
+      const last = made[made.length - 1].attrs.src;
+      ed.state.doc.descendants((n, p) => { if (n.attrs.src === last) ed.commands.focus(p + 2); });
+    }
+    if (bad) toast(bad === 1 ? 'One picture couldn’t be opened. Try a JPG or PNG.' : `${bad} pictures couldn’t be opened. Try JPG or PNG.`);
+    else root.querySelector('.nb-toast')?.remove();
   }
 
   function pageOptions(anchor, p) {
@@ -1219,6 +1332,7 @@ export function mount(root, opts = {}) {
     { id: 'quote', icon: 'text-quote', label: 'Quote', run: c => c.toggleBlockquote(), active: e => e.isActive('blockquote') },
     '|',
     { id: 'link', icon: 'link', label: 'Link (Ctrl+K)', menu: 'link', active: e => e.isActive('link') },
+    { id: 'picture', icon: 'image', label: 'Picture', act: () => pickPictures() },
     { id: 'draw', icon: 'pencil-line', label: 'Draw', act: () => insertDrawing() },
     { id: 'table', icon: 'table', label: 'Table', menu: 'table', active: e => e.isActive('table') },
     { id: 'template', icon: 'layout-template', label: 'Template', act: b => templateMenu(b, insertTemplate) },
@@ -1470,7 +1584,7 @@ export function mount(root, opts = {}) {
     if (pages.some(p => p.id === S.currentId)) { collectPage(); await writeEditor(); }
     doPrint([{ name: dividerName, pages }]);
   }
-  function doPrint(groups) {
+  async function doPrint(groups) {
     document.getElementById('nb-print')?.remove();
     const exts = extensions('');
     const box = el('div', { id: 'nb-print', 'data-ml-no-theme': '' });
@@ -1487,6 +1601,8 @@ export function mount(root, opts = {}) {
       });
     });
     document.body.appendChild(box);
+    // Pictures have to be loaded before the print window opens.
+    await Promise.race([fillPictures(box, mediaUrl), new Promise(r => setTimeout(r, 15000))]);
     document.documentElement.classList.add('nb-printing');
     const done = () => { document.documentElement.classList.remove('nb-printing'); box.remove(); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
@@ -1545,4 +1661,5 @@ export function mount(root, opts = {}) {
   };
 }
 
-export { channel as notebookChannel, WINDOW_ID, extensions as notebookExtensions, EMPTY_DOC };
+const showPictures = box => fillPictures(box, mediaUrl);
+export { showPictures, channel as notebookChannel, WINDOW_ID, extensions as notebookExtensions, EMPTY_DOC };

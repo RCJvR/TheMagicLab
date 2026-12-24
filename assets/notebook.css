@@ -464,3 +464,19 @@ html[data-theme="light"] .ml-nb-clip { background: #16181d; color: #fff; }
 .nb-tpl > svg { margin-top: 2px; color: var(--nb-text-3); }
 .nb-tpl b { display: block; font-size: 14px; }
 .nb-tpl small { display: block; margin-top: 1px; color: var(--nb-text-3); font-size: 12.5px; line-height: 1.4; }
+
+/* ── Pictures ─────────────────────────────────────────────── */
+.nb-picture { margin: .8em 0; width: fit-content; max-width: 100%; border: 1px solid var(--nb-line-2); border-radius: 9px; overflow: hidden; }
+.nb-picture img { display: block; width: auto; max-width: 100%; height: auto; margin: 0; background: #fff; }
+.nb-picture img[hidden] { display: none; }
+.nb-picture.nb-pic-s { max-width: min(100%, 240px); }
+.nb-picture.nb-pic-m { max-width: min(100%, 440px); }
+.nb-picture.ProseMirror-selectednode { outline: 2px solid var(--nb-accent); outline-offset: 2px; }
+.nb-pic-sizes { display: flex; gap: 4px; }
+.nb-pic-sizes .nb-btn { padding: 5px 9px; }
+.nb-pic-sizes .nb-btn[aria-pressed="true"] { background: var(--nb-active); border-color: var(--nb-text-3); }
+.nb-pic-missing { margin: 0; padding: 14px 16px; color: var(--nb-text-2); font-size: 13.5px; }
+img.nb-pic { display: block; max-width: 100%; height: auto; margin: .8em 0; border-radius: 9px; }
+img.nb-pic-s { max-width: min(100%, 240px); }
+img.nb-pic-m { max-width: min(100%, 440px); }
+@media print { #nb-print img.nb-pic { break-inside: avoid; max-height: 22cm; width: auto; } }

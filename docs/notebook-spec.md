@@ -186,8 +186,9 @@ scheduled function. Deleting an account removes the notebook (`on delete cascade
 - **On opening:** pull everything changed since the last sync (`updated_at > lastSync`).
 - **Signed out:** the notebook works on that device only, with a note: "Sign in to back up your notes."
   On sign-in, local notes are uploaded into the account.
-- **Storage:** typed notes are tiny. Images are the cost: suggest a 100 MB limit per learner, with a
-  meter in the notebook's settings.
+- **Storage:** typed notes are tiny. Pictures are the cost (built 2026-12-24, `supabase-notebook-media.sql`,
+  `assets/notebook-pictures.js`): each is redrawn as a JPEG of at most 1600 px, 100 MB per learner, enforced by
+  the bucket's policy. Pictures no page has shown for a month are deleted by the notebook itself, once a week.
 
 ### Printing
 
