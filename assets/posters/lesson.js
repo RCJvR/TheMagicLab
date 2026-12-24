@@ -3,7 +3,7 @@
    Its pieces are only labelled with the part they belong to, and shown one part at a time beside a drawing.
    Everything the page already does (practice, workbook, simulations, progress, Afrikaans, the sign-up preview) keeps working.
    The picture side is a "stage": here a poster drawing from drawings.js. Another age group can give MLStage instead:
-   window.MLStage = ref => ({ colour, subject: [en, af, href], lessons, names, done: [en, af], start(part, parts) → value, and
+   window.MLStage = ref => ({ colour, subject: [en, af, href], lessons, order (where the next lesson comes from, if not lessons), names, done: [en, af], start(part, parts) → value, and
      either draw(value, part) → { html, caption } or paint(box, { value, part, parts, lang, wide }) → caption, which keeps its own picture;
      slider: false or { steps, label: [en, af] }, split: selector of blocks that become a part of their own }) and
    window.MLLook = { name, css, fonts } for its style. See assets/album/ (Grades 4–6) and assets/building/ (Grades 7–9).
@@ -157,7 +157,7 @@ function paint() {
 }
 function moveTo(v) {
   cancelAnimationFrame(raf);
-  if (still || document.hidden || !ready) { val = v; return paint(); }
+  if (still || document.hidden || !ready || stage.slider === false) { val = v; return paint(); } // without a slider nothing has to move
   const from = val, t0 = performance.now(), f = t => { const k = Math.max(0, Math.min(1, (t - t0) / 700)), e = 1 - (1 - k) ** 3; val = from + (v - from) * e; paint(); if (k < 1) raf = requestAnimationFrame(f); };
   raf = requestAnimationFrame(f);
 }
@@ -218,7 +218,7 @@ function after() {
     if (codex) { const l = LESSONS[currentLesson + 1]; return l && String(l.grade) === grade ? `cc:${grade}:${l.key}` : ''; }
     if (conj) { const l = LESSONS[lessonGrade][lessonIndex + 1]; return l ? `cj:${grade}:${l.title}` : ''; }
   } catch (e) { return ''; }
-  const l = (stage.lessons || []).filter(r => r.slice(0, 2) === ref.slice(0, 2)), i = l.indexOf(ref); return i < 0 ? '' : l[i + 1] || '';
+  const l = (stage.order || stage.lessons || []).filter(r => r.slice(0, 2) === ref.slice(0, 2)), i = l.indexOf(ref); return i < 0 ? '' : l[i + 1] || '';
 }
 function contents() {
   const L = W[lang];

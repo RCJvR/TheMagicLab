@@ -1,0 +1,197 @@
+/* The Magic Lab — what is in the Grade 4–6 science albums. One page per term, one sticker per lesson.
+   Lesson: [file, number, sticker, name, name in Afrikaans, stickers for the lesson's fact blocks ('-' keeps the icon), what the page says at each section [en, af]] */
+window.ML_ALBUM = {
+4: [
+ [
+  ["life/living-non-living", 1, "meerkat", "Living & Non-living Things", "Lewende en Nie-lewende Dinge", 'paw-prints wind eyes-front seedling nest-eggs water apple dog rock dry-leaf beans bread-loaf chick'.split(' '),
+    [["A meerkat moves, breathes, grows and has babies. It does all 7 things.", "’n Meerkat beweeg, haal asem, groei en kry kleintjies. Dit doen al 7 dinge."], ["A feather was once part of a living bird.", "’n Veer was eens deel van ’n lewende voël."], ["A dry bean can wait for months. Give it water and it starts to grow.", "’n Droë boontjie kan maande lank wag. Gee dit water en dit begin groei."]]],
+  ["life/plant-animal-parts", 2, "sunflower", "Structure of Plants & Animals", "Struktuur van Plante en Diere", 'carrot sunflower thick-leaves daisy orange grass sunflower aloe legs scales sharp-teeth eyes-front'.split(' '),
+    [["A sunflower’s roots drink water, and its stem carries the water up to the leaves.", "’n Sonneblom se wortels drink water, en sy stam dra die water op na die blare."], ["A sunflower can grow taller than you.", "’n Sonneblom kan hoër as jy groei."], ["A lion has teeth. A sparrow has a beak. Each mouth fits the food it eats.", "’n Leeu het tande. ’n Mossie het ’n snawel. Elke bek pas by die kos wat dit eet."]]],
+  ["life/what-plants-need", 3, "seedling", "What Plants Need to Grow", "Wat Plante Nodig Het om te Groei", 'sun water wind thermometer tape-measure thick-leaves test-tubes fern glass-of-water seedling'.split(' '),
+    [["The first thing to come out of a seed is its root.", "Die eerste ding wat uit ’n saad kom, is sy wortel."], ["Measure from the soil to the top of the stem, the same way every time.", "Meet van die grond tot bo by die stam, elke keer op dieselfde manier."], ["A cutting grows into a plant just like the one it came from.", "’n Steggie groei in ’n plant net soos die een waarvan dit kom."]]],
+  ["life/habitats", 4, "thorn-tree", "Habitats of Animals", "Habitatte van Diere", 'apple water hollow-tree nest-eggs tortoise grass tree river fish giraffe hippo seal'.split(' '),
+    [["This thorn tree gives birds a place to nest and giraffes leaves to eat.", "Hierdie doringboom gee voëls ’n plek om nes te maak en kameelperde blare om te eet."], ["Crocodiles live in rivers. Dolphins live in the sea.", "Krokodille leef in riviere. Dolfyne leef in die see."], ["A giraffe’s tongue is about half a metre long, so it can reach past the thorns.", "’n Kameelperd se tong is omtrent ’n halwe meter lank, so dit kan verby die dorings bykom."]]],
+  ["structures/animal-shelters", 5, "weaver-bird", "Structures for Animal Shelters", "Strukture vir Dier­skuilings", 'woven-nest kennel stable snail-shell bird-cage kraal dog tape-measure firewood magnifying-glass'.split(' '),
+    [["A male weaver bird ties knots in grass to build its nest.", "’n Wewermannetjie knoop gras om sy nes te bou."], ["An eggshell is thin, but its round shape makes it strong.", "’n Eierdop is dun, maar sy ronde vorm maak dit sterk."], ["Choose your animal first. A dog and a chicken need different shelters.", "Kies eers jou dier. ’n Hond en ’n hoender het verskillende skuilings nodig."]]]
+ ],
+ [
+  ["matter/materials-around-us", 6, "ceramic-mug", "Mate­rials Around Us", "Materiale Rondom Ons", 'rock glass-of-water balloon ice-cubes kettle cool-drink fridge sun cloud water river'.split(' '),
+    [["The mug is a solid. The tea in it is a liquid. The air above it is a gas.", "Die beker is ’n vaste stof. Die tee daarin is ’n vloeistof. Die lug daarbo is ’n gas."], ["Butter melts in a warm pan and turns hard again in the fridge.", "Botter smelt in ’n warm pan en word weer hard in die yskas."], ["The rain that falls today has been round the water cycle many times before.", "Die reën wat vandag val, was al baie keer tevore deur die watersiklus."]]],
+  ["matter/solid-materials", 7, "glass-jar", "Solid Mate­rials", "Vaste Materiale", 'glass-jar ceramic-mug plastic-bottle paper wool-jersey tree water paper juice-box rock wooden-spoon iron feather plastic-bottle'.split(' '),
+    [["This jar started out as sand.", "Hierdie fles was eers sand."], ["Old paper can be mashed up and made into new paper.", "Ou papier kan fyngemaak en nuwe papier word."], ["Glass is hard and waterproof, and you can see through it. That suits a jar.", "Glas is hard en waterdig, en jy kan daardeur sien. Dit pas by ’n fles."]]],
+  ["structures/strengthening-materials", 8, "wooden-chair", "Strength­ening Mate­rials", "Materiale Sterker Maak", '- - - - - - - - - -'.split(' '),
+    [["A fold in paper works like the ridges in an iron roof sheet. It stops it from flopping.", "’n Vou in papier werk soos die riffels in ’n sinkplaat. Dit keer dat dit slap hang."], ["The legs of this chair are pillars. They hold up the person who sits on it.", "Hierdie stoel se pote is pilare. Hulle dra die mens wat daarop sit."], ["A paper straw is a strut too: long, thin, hollow and light.", "’n Papierstrooitjie is ook ’n stut: lank, dun, hol en lig."]]],
+  ["structures/frame-structures", 9, "pylon", "Strong Frame Structures", "Sterk Raam­strukture", '- - - house pylon bone - - -'.split(' '),
+    [["Count the triangles in this pylon.", "Tel die driehoeke in hierdie kragmas."], ["A pylon is mostly open space, but its triangles stand up to strong wind.", "’n Kragmas is meestal oop ruimte, maar sy driehoeke staan vas teen sterk wind."], ["Families could roll up a matjieshuis and take it along to new grazing.", "Gesinne kon ’n matjieshuis oprol en saamneem na nuwe weiding."]]]
+ ],
+ [
+  ["energy/energy-for-life", 10, "mealie", "Energy for Life", "Energie vir Lewe", 'running-child reading-child sleeping-child apple child carrot sun seedling cow'.split(' '),
+    [["Even your heart uses energy. It beats about 100 000 times a day.", "Selfs jou hart gebruik energie. Dit klop omtrent 100 000 keer per dag."], ["A mealie stores energy. When you eat it, your body can use that energy.", "’n Mielie stoor energie. As jy dit eet, kan jou liggaam daardie energie gebruik."], ["The mealie plant caught this energy from the Sun.", "Die mielieplant het hierdie energie van die Son gevang."]]],
+  ["energy/energy-around-us", 11, "lightning", "Energy Around Us", "Energie Rondom Ons", 'soccer-child stove bulb bell apple coal petrol-can gas-cylinder plug-socket fan radio'.split(' '),
+    [["Lightning gives off light, heat and sound all at once.", "Weerlig gee lig, hitte en klank alles op een slag af."], ["A log stores energy that a tree caught from the Sun years ago.", "’n Stomp stoor energie wat ’n boom jare gelede van die Son gevang het."], ["A kettle takes in electricity and gives out heat.", "’n Ketel neem elektrisiteit in en gee hitte uit."]]],
+  ["energy/musical-instruments", 12, "marimba", "Musical Instruments", "Musiek­instrumente", 'flute marimba guitar shaker drum thumb-piano kudu-horn musical-bow magnifying-glass paper plastic-bottle ear'.split(' '),
+    [["You hit a marimba with sticks. The wooden bars turn the hit into sound.", "Jy slaan ’n marimba met stokke. Die houtstawe verander die slag in klank."], ["On a marimba, short bars make high notes and long bars make low notes.", "Op ’n marimba maak kort stawe hoë note en lang stawe lae note."], ["Dry beans in a closed bottle already make a shaker.", "Droë boontjies in ’n toe bottel maak klaar ’n skudder."]]],
+  ["energy/sound", 13, "vuvuzela", "Sound", "Klank", 'hand loudspeaker ear child drum whispering-child sparrow lion tv truck - hearing-aid'.split(' '),
+    [["In a vuvuzela the air inside vibrates and makes the sound.", "In ’n vuvuzela vibreer die lug binne-in en maak die klank."], ["A mosquito beats its wings very fast, so its buzz is high.", "’n Muskiet klap sy vlerke baie vinnig, so sy gegons is hoog."], ["A vuvuzela close to your ear is loud enough to harm your hearing.", "’n Vuvuzela naby jou oor is hard genoeg om jou gehoor te beskadig."]]]
+ ],
+ [
+  ["earth/planet-earth", 14, "earth", "Planet Earth", "Planeet Aarde", 'cliff beach dolphin ice-cubes water rock wind tree earth sun full-moon telescope'.split(' '),
+    [["Find Africa on this sticker. The blue around it is ocean.", "Soek Afrika op hierdie plakker. Die blou daar rondom is oseaan."], ["Most of the Earth’s water is salty. Only a little is fresh.", "Die meeste water op die Aarde is sout. Net ’n bietjie is vars."], ["From space, the Earth looks like a blue ball with white clouds.", "Van die ruimte af lyk die Aarde soos ’n blou bal met wit wolke."]]],
+  ["earth/sun-and-earth", 15, "sun", "The Sun and the Earth", "Die Son en die Aarde", 'sun earth rocket eyes-front sun earth calendar saturn sunflower thermometer water zebra'.split(' '),
+    [["More than a million Earths could fit inside the Sun.", "Meer as ’n miljoen Aardes kan in die Son pas."], ["On your next birthday you will have gone round the Sun one more time.", "Op jou volgende verjaarsdag het jy nog een keer om die Son gegaan."], ["Your breakfast started with sunlight. Plants caught it first.", "Jou ontbyt het met sonlig begin. Plante het dit eerste gevang."]]],
+  ["earth/the-moon", 16, "full-moon", "The Moon", "Die Maan", 'full-moon astronaut earth rocket - - - -'.split(' '),
+    [["There is no wind on the Moon, so the astronauts’ footprints are still there.", "Daar is geen wind op die Maan nie, so die ruimtevaarders se voetspore is nog daar."], ["The Moon is always round. We only see the part that the Sun lights up.", "Die Maan is altyd rond. Ons sien net die deel wat die Son verlig."], ["Look for the Moon in the daytime too. Draw it when you see it.", "Soek die Maan ook in die dag. Teken dit as jy dit sien."]]],
+  ["earth/rocket-systems", 17, "rocket", "Rocket Systems", "Vuurpyl­stelsels", 'sputnik astronaut moon-lander sa-flag petrol-can fire rocket balloon balloon tape-measure bar-graph magnifying-glass'.split(' '),
+    [["Sputnik 1 was only about as big as a beach ball.", "Sputnik 1 was net omtrent so groot soos ’n strandbal."], ["The biggest part of a rocket is taken up by its fuel.", "Die grootste deel van ’n vuurpyl word deur sy brandstof opgeneem."], ["The air rushes out at the back, and the balloon shoots forward.", "Die lug stroom agter uit, en die ballon skiet vorentoe."]]]
+ ],
+],
+5: [
+ [
+  ["life/plants-animals-on-earth", 1, "lion", "Plants and Animals on Earth", "Plante en Diere op Aarde", 'protea zebra aloe crab grass weaver-bird bee dung-beetle earthworm scorpion fish'.split(' '),
+    [["The fynbos has thousands of plants that grow nowhere else.", "Die fynbos het duisende plante wat nêrens anders groei nie."], ["A lion cannot eat grass, but without grass it would have no zebra to eat.", "’n Leeu kan nie gras eet nie, maar sonder gras sou daar geen sebra wees om te eet nie."], ["Most kinds of animals on Earth have no backbone.", "Die meeste soorte diere op aarde het geen ruggraat nie."]]],
+  ["life/animal-skeletons", 2, "bone", "Animal Skeletons", "Diere­skelette", 'bone - elephant - snake - legs running-child swimming-child'.split(' '),
+    [["You were born with about 300 bones. Some join together as you grow.", "Jy is met omtrent 300 bene gebore. Party groei aanmekaar soos jy groot word."], ["Your ribs move up and out when you breathe in.", "Jou ribbes beweeg op en uit as jy inasem."], ["Bend your arm and feel the muscle on top get short and hard.", "Buig jou arm en voel hoe die spier bo-op kort en hard word."]]],
+  ["structures/skeletons-as-structures", 3, "crab", "Skeletons as Structures", "Skelette as Strukture", 'bone bicycle - pylon magnifying-glass paper - -'.split(' '),
+    [["Your struts are on the inside. A crab’s skeleton is on the outside.", "Jou stutte is aan die binnekant. ’n Krap se skelet is aan die buitekant."], ["A crab’s shell cannot grow. The crab sheds it and makes a bigger one.", "’n Krap se dop kan nie groei nie. Die krap werp dit af en maak ’n groter een."], ["Triangles in your model will stop it from wobbling.", "Driehoeke in jou model sal keer dat dit wiebel."]]],
+  ["life/food-chains", 4, "fish-eagle", "Food Chains", "Voedsel­kettings", 'sun water wind thick-leaves zebra lion baboon grass grasshopper'.split(' '),
+    [["Grass, trees and seaweed all make food from sunlight.", "Gras, bome en seewier maak almal kos met sonlig."], ["A fish eagle is a carnivore. It catches fish with its sharp claws.", "’n Visarend is ’n karnivoor. Dit vang vis met sy skerp kloue."], ["Water plants, then a small fish, then a fish eagle: that is a food chain.", "Waterplante, dan ’n klein vissie, dan ’n visarend: dit is ’n voedselketting."]]],
+  ["life/life-cycles", 5, "frog", "Life Cycles", "Lewen­siklusse", 'butterfly dry-leaf elephant-calf chicken elephant baby'.split(' '),
+    [["A frog starts life as an egg in water, then becomes a tadpole.", "’n Padda begin as ’n eier in water en word dan ’n paddavis."], ["The seeds in an apple can grow into new trees.", "Die sade in ’n appel kan in nuwe bome groei."], ["A tadpole has a tail and gills. A frog has legs and lungs.", "’n Paddavis het ’n stert en kieue. ’n Padda het pote en longe."]]]
+ ],
+ [
+  ["matter/metals-non-metals", 6, "coins", "Metals and Non-metals", "Metale en Niemetale", 'gold-ring iron aluminium-can copper-wire fire coins cutlery water'.split(' '),
+    [["Gold can be hammered so thin that light shines through it.", "Goud kan so dun geslaan word dat lig daardeur skyn."], ["Coal is a non-metal. Hit it and it crumbles.", "Steenkool is ’n niemetaal. Slaan dit en dit verkrummel."], ["Old copper coins turn brown. Salt and vinegar make them shine again.", "Ou kopermuntstukke word bruin. Sout en asyn laat hulle weer blink."]]],
+  ["matter/uses-of-metals", 7, "copper-wire", "Uses of Metals", "Gebruike van Metale", 'cooking-pot copper-wire pylon gold-ring car house nail paint'.split(' '),
+    [["A metal spoon in hot tea soon feels hot. A wooden one does not.", "’n Metaallepel in warm tee voel gou warm. ’n Houtlepel nie."], ["A magnet sticks to a steel fridge door, but not to a copper pipe.", "’n Magneet kleef aan ’n staalyskasdeur, maar nie aan ’n koperpyp nie."], ["Copper does not rust. Old copper slowly turns brown or green.", "Koper roes nie. Ou koper word stadig bruin of groen."]]],
+  ["processing/processing-materials", 8, "clay", "Processing Mate­rials", "Materiale Prosesseer", '- cement-bag flour bread-loaf jelly'.split(' '),
+    [["Concrete does not go hard by drying. The cement and water change into something new.", "Beton word nie hard deur uit te droog nie. Die sement en water verander in iets nuuts."], ["Yeast makes bubbles of gas. That is why bread is full of holes.", "Gis maak gasborrels. Daarom is brood vol gaatjies."], ["Wet clay is soft. Once it is fired, water cannot make it soft again.", "Nat klei is sag. As dit eers gebak is, kan water dit nie weer sag maak nie."]]],
+  ["processing/processed-materials", 9, "wool-jersey", "Processed Mate­rials", "Gepro­sesseerde Materiale", 'cement-bag ceramic-mug fire window paint - reeds -'.split(' '),
+    [["Wool traps air between its threads, and that keeps you warm.", "Wol hou lug tussen sy drade vas, en dit hou jou warm."], ["The oldest clay pots found in Africa are thousands of years old.", "Die oudste kleipotte wat in Afrika gevind is, is duisende jare oud."], ["Weaving makes thin grass strong: each strip holds the next one in place.", "Weef maak dun gras sterk: elke strook hou die volgende een in plek."]]]
+ ],
+ [
+  ["energy/stored-energy-in-fuels", 10, "firewood", "Stored Energy in Fuels", "Gestoorde Energie in Brand­stowwe", 'firewood petrol-can paraffin-lamp candle apple firewood thermometer wind stove - -'.split(' '),
+    [["A piece of wood keeps its energy until it burns.", "’n Stuk hout hou sy energie totdat dit brand."], ["Sand thrown on a small fire keeps the air out, and the fire dies.", "Sand op ’n klein vuurtjie hou die lug weg, en die vuur gaan dood."], ["Smoke rises, so the cleanest air is near the floor.", "Rook styg, so die skoonste lug is naby die vloer."]]],
+  ["energy/energy-and-electricity", 11, "light-switch", "Energy and Electricity", "Energie en Elektri­siteit", 'battery copper-wire bulb light-switch coal pylon - plug-socket water-tap - kite -'.split(' '),
+    [["This switch closes a gap, and the light comes on.", "Hierdie skakelaar maak ’n gaping toe, en die lig gaan aan."], ["The power station can be hundreds of kilometres from your home.", "Die kragstasie kan honderde kilometers van jou huis af wees."], ["Tap water conducts electricity. Dry your hands before you touch a switch.", "Kraanwater gelei elektrisiteit. Droog jou hande af voordat jy aan ’n skakelaar raak."]]],
+  ["energy/energy-and-movement", 12, "wind-up-robot", "Energy and Movement", "Energie en Beweging", 'toy-car - - propeller-plane - - - -'.split(' '),
+    [["The more you stretch the band, the more energy it stores.", "Hoe meer jy die rekkie rek, hoe meer energie stoor dit."], ["Winding up this robot stores energy inside it.", "As jy hierdie robot opwen, stoor jy energie binne-in hom."], ["Car seats have springs too. They squash when you sit down.", "Motorsitplekke het ook vere. Hulle druk saam as jy gaan sit."]]],
+  ["systems/wheels-and-axles", 13, "wheelbarrow", "Systems for Moving Things", "Stelsels om Dinge te Beweeg", 'tyre - truck - - -'.split(' '),
+    [["A wheelbarrow has one wheel and one short axle.", "’n Kruiwa het een wiel en een kort as."], ["A rolling wheel rubs much less on the ground than a box that is dragged.", "’n Wiel wat rol, skuur baie minder teen die grond as ’n boks wat gesleep word."], ["If the wheel wobbles, check that the axle goes through its exact centre.", "As die wiel wiebel, kyk of die as presies deur sy middel gaan."]]]
+ ],
+ [
+  ["earth/planet-earth", 14, "earth", "Planet Earth", "Planeet Aarde", 'earth calendar birthday-cake'.split(' '),
+    [["Right now you are moving round the Sun at about 30 km every second.", "Op hierdie oomblik beweeg jy teen omtrent 30 km per sekonde om die Son."], ["The Sun seems to cross the sky because the Earth is turning.", "Dit lyk of die Son oor die lug beweeg omdat die aarde draai."], ["Mercury and Venus are closer to the Sun than we are. The other five are further away.", "Mercurius en Venus is nader aan die Son as ons. Die ander vyf is verder weg."]]],
+  ["earth/surface-of-the-earth", 15, "cliff", "The surface of the Earth", "Die oppervlak van die aarde", 'cliff spade seedling layered-rock rock tree'.split(' '),
+    [["The crust is thin. If the Earth were an apple, the crust would be its skin.", "Die kors is dun. As die aarde ’n appel was, sou die kors die skil wees."], ["Tree roots can grow into a crack and split a rock.", "Boomwortels kan in ’n kraak ingroei en ’n rots laat bars."], ["Rub damp soil between your fingers. Sand feels rough and clay feels sticky.", "Vryf klam grond tussen jou vingers. Sand voel grof en klei voel taai."]]],
+  ["earth/sedimentary-rocks", 16, "layered-rock", "Sedi­mentary rocks", "Sedi­mentêre gesteentes", 'cement-bag sand clay'.split(' '),
+    [["Each stripe in this rock was once loose mud or sand.", "Elke streep in hierdie rots was eens los modder of sand."], ["Limestone is often made of the shells of sea animals.", "Kalksteen bestaan dikwels uit die skulpe van seediere."], ["Point to the oldest layer on the sticker. It is the one at the bottom.", "Wys na die oudste laag op die plakker. Dit is die een heel onder."]]],
+  ["earth/fossils", 17, "ammonite", "Fossils", "Fossiele", 'layered-rock ammonite magnifying-glass fish nest-eggs cliff'.split(' '),
+    [["Fossils are the remains of plants and animals that lived long ago, kept in rock.", "Fossiele is die oorblyfsels van plante en diere wat lank gelede geleef het, bewaar in rots."], ["A shell is a body fossil. A footprint is a trace fossil.", "’n Skulp is ’n liggaamsfossiel. ’n Voetspoor is ’n spoorfossiel."], ["A living coelacanth was caught near East London in 1938.", "’n Lewende selakant is in 1938 naby Oos-Londen gevang."]]]
+ ],
+],
+6: [
+ [
+  ["life/photosynthesis", 1, "fern", "Photo­synthesis", "Foto­sintese", 'sun wind water thick-leaves mouse full-moon'.split(' '),
+    [["Fern leaves are green because of chlorophyll, which catches sunlight.", "Varingblare is groen weens die chlorofil, wat sonlig vang."], ["A potato is full of starch that the plant stored underground.", "’n Aartappel is vol stysel wat die plant onder die grond geberg het."], ["About half of the Earth’s oxygen is made in the sea.", "Omtrent die helfte van die Aarde se suurstof word in die see gemaak."]]],
+  ["life/nutrients-in-food", 2, "boiled-egg", "Nutrients in Food", "Voeding­stowwe in Kos", 'bread-loaf boiled-egg cooking-oil carrot glass-jar spice-bowl sweets salt-shaker'.split(' '),
+    [["An egg has protein, which your body uses to grow and repair itself.", "’n Eier het proteïen, wat jou liggaam gebruik om te groei en homself te herstel."], ["Peanuts have protein, fat and fibre all in one.", "Grondbone het proteïen, vet en vesel alles in een."], ["The ingredient there is most of comes first on the label.", "Die bestanddeel waarvan daar die meeste is, kom eerste op die etiket."]]],
+  ["life/nutrition", 3, "apple", "Nutrition", "Voeding", 'pap-bowl sweets glass-of-water beans'.split(' '),
+    [["An apple gives you vitamins, water and fibre.", "’n Appel gee jou vitamiene, water en vesel."], ["More than half of your body is water.", "Meer as die helfte van jou liggaam is water."], ["Sailors long ago got scurvy when they had no fresh fruit or vegetables.", "Matrose het lank gelede skeurbuik gekry toe hulle geen vars vrugte of groente gehad het nie."]]],
+  ["processing/food-processing", 4, "biltong", "Food Processing", "Voedsel­prosessering", 'cooking-pot biltong cheese'.split(' '),
+    [["Biltong is meat that is salted and dried so that it keeps for a long time.", "Biltong is vleis wat gesout en gedroog word sodat dit lank hou."], ["There is too little water in biltong for microorganisms to grow well.", "Daar is te min water in biltong vir mikroörganismes om goed te groei."], ["Wash your hands and tools before you work with food.", "Was jou hande en gereedskap voordat jy met kos werk."]]],
+  ["life/ecosystems-food-webs", 5, "lion", "Eco­systems and Food Webs", "Eko­sisteme en Voedsel­webbe", 'hippo octopus zebra samango-monkey scorpion plastic-bottle protea grass rabbit mushroom'.split(' '),
+    [["A lion needs water, shade and animals to hunt, all in one place.", "’n Leeu het water, skaduwee en diere om te jag nodig, alles op een plek."], ["A river is not alive, but the animals around it cannot live without it.", "’n Rivier lewe nie, maar die diere rondom kan nie daarsonder leef nie."], ["A lion eats zebra, buffalo and wildebeest, so it is part of many food chains.", "’n Leeu eet sebras, buffels en wildebeeste, so dit is deel van baie voedselkettings."]]]
+ ],
+ [
+  ["matter/solids-liquids-gases", 6, "ice-cubes", "Solids, Liquids and Gases", "Vaste Stowwe, Vloei­stowwe en Gasse", 'rock cooking-oil wind - - -'.split(' '),
+    [["One ice cube holds far more particles than there are people on Earth.", "Een ysblokkie het baie meer deeltjies as wat daar mense op die Aarde is."], ["Even in ice the particles move. They shake on the spot.", "Selfs in ys beweeg die deeltjies. Hulle bewe op een plek."], ["When this ice melts, no particles are lost.", "As hierdie ys smelt, gaan geen deeltjies verlore nie."]]],
+  ["matter/mixtures", 7, "sweets", "Mixtures", "Mengsels", 'peanut sand cooking-oil'.split(' '),
+    [["A bag of different sweets is a mixture. You can still see each one.", "’n Sakkie met verskillende lekkers is ’n mengsel. Jy kan steeds elkeen sien."], ["You could sort these sweets by colour, with your fingers.", "Jy kan hierdie lekkers volgens kleur sorteer, met jou vingers."], ["Sand, stones and nails: a magnet takes out the nails and a sieve the stones.", "Sand, klippe en spykers: ’n magneet haal die spykers uit en ’n sif die klippe."]]],
+  ["matter/solutions", 8, "tea", "Solutions", "Op­lossings", 'salt-shaker flour'.split(' '),
+    [["Sugar dissolves in tea. You can taste it, but not see it.", "Suiker los in tee op. Jy kan dit proe, maar nie sien nie."], ["Is there still sugar at the bottom after lots of stirring? Then the tea is saturated.", "Lê daar nog suiker onder nadat jy baie geroer het? Dan is die tee versadig."], ["Sea salt is made this way: seawater dries up and the salt stays behind.", "Seesout word so gemaak: seewater droog op en die sout bly agter."]]],
+  ["matter/dissolving", 9, "sugar-bowl", "Dissolving", "Oplos", 'thermometer wooden-spoon sugar-bowl'.split(' '),
+    [["Fine sugar dissolves faster than sugar cubes.", "Fyn suiker los vinniger op as suikerblokkies."], ["Testing hot and cold water? Then use the same amount of sugar in both.", "Toets jy warm en koue water? Gebruik dan ewe veel suiker in albei."], ["On your graph, the shortest bar shows the fastest dissolving.", "Op jou grafiek wys die kortste staaf wat die vinnigste oplos."]]],
+  ["matter/water-resources", 10, "river", "Mixtures and Water Resources", "Mengsels en Water­bronne", 'plastic-bottle fertiliser - river reeds sun'.split(' '),
+    [["Clear water can still hold germs that make you ill.", "Helder water kan steeds kieme bevat wat jou siek maak."], ["Reeds slow the water down, so the mud sinks to the bottom.", "Riete laat die water stadiger vloei, so die modder sak na onder."], ["Wetlands also soak up floodwater and let it out slowly.", "Vleilande neem ook vloedwater op en laat dit stadig uit."]]],
+  ["processing/purify-water", 11, "water-filter", "Processes to Purify Water", "Prosesse om Water te Suiwer", 'glass-of-water stopwatch plastic-bottle'.split(' '),
+    [["Boiling water kills the germs in it.", "As jy water kook, gaan die kieme daarin dood."], ["A sand filter catches dirt, but not all the germs. Do not drink the water.", "’n Sandfilter vang vuilheid, maar nie al die kieme nie. Moenie die water drink nie."], ["Chlorine is added to tap water to kill germs.", "Chloor word by kraanwater gevoeg om kieme dood te maak."]]]
+ ],
+ [
+  ["energy/electric-circuits", 12, "simple-circuit", "Electric Circuits", "Elektriese Stroombane", 'battery copper-wire bulb - -'.split(' '),
+    [["The cell stores energy. The bulb gives it out as light and heat.", "Die sel stoor energie. Die gloeilamp gee dit as lig en hitte af."], ["Follow the wire with your finger. Do you get back to where you started?", "Volg die draad met jou vinger. Kom jy terug waar jy begin het?"], ["A long line and a short line stand for a cell. The long one is the positive side.", "’n Lang streep en ’n kort streep staan vir ’n sel. Die lang een is die positiewe kant."]]],
+  ["energy/conductors-insulators", 13, "copper-wire", "Conductors and Insulators", "Geleiers en Isolators", 'copper-wire plastic-bottle'.split(' '),
+    [["Copper conducts electricity very well. That is why wires are made of it.", "Koper gelei elektrisiteit baie goed. Daarom word drade daarvan gemaak."], ["The plastic around a wire keeps your hand safe.", "Die plastiek om ’n draad hou jou hand veilig."], ["A plug has metal pins for the path and a plastic body to hold.", "’n Prop het metaalpenne vir die pad en ’n plastieklyf om aan te vat."]]],
+  ["systems/circuits-solve-problems", 14, "alarm", "Circuits That Solve Problems", "Stroombane Wat Probleme Oplos", ''.split(' '),
+    [["An alarm is a circuit that warns you when something is wrong.", "’n Alarm is ’n stroombaan wat jou waarsku as iets verkeerd is."], ["The ring and the wire are the switch. When they touch, the buzzer sounds.", "Die ring en die draad is die skakelaar. As hulle raak, maak die gonser ’n geluid."], ["Write down the problem in one sentence before you draw anything.", "Skryf die probleem in een sin neer voordat jy iets teken."]]],
+  ["energy/mains-electricity", 15, "pylon", "Mains Electricity", "Hoof­stroom-elektri­siteit", 'coal fan - bulb geyser light-switch wind sun river'.split(' '),
+    [["Most of South Africa’s electricity comes from burning coal.", "Die meeste van Suid-Afrika se elektrisiteit kom van steenkool wat verbrand word."], ["A geyser uses more electricity than almost anything else in a home.", "’n Geiser gebruik meer elektrisiteit as byna enigiets anders in ’n huis."], ["Never go near a fallen power line. Tell an adult at once.", "Moet nooit naby ’n gevalle kraglyn kom nie. Sê dadelik vir ’n grootmens."]]]
+ ],
+ [
+  ["earth/solar-system", 16, "saturn", "The Solar System", "Die Sonne­stelsel", 'sun saturn asteroid - full-moon - -'.split(' '),
+    [["Saturn’s rings are made of pieces of ice and rock.", "Saturnus se ringe bestaan uit stukke ys en rots."], ["Saturn is a gas planet. You could not stand on it.", "Saturnus is ’n gasplaneet. Jy sou nie daarop kon staan nie."], ["Saturn has more than 100 moons. We have one.", "Saturnus het meer as 100 mane. Ons het een."]]],
+  ["earth/movements-earth-planets", 17, "sun", "Movements of the Earth and Planets", "Bewegings van die Aarde en Planete", '- - birthday-cake'.split(' '),
+    [["It is day on the side of the Earth that faces the Sun, and night on the other side.", "Dit is dag aan die kant van die Aarde wat na die Son wys, en nag aan die ander kant."], ["The extra quarter days add up to one more day every fourth year: 29 February.", "Die ekstra kwartdae maak elke vierde jaar nog een dag: 29 Februarie."], ["The further a planet is from the Sun, the longer its year.", "Hoe verder ’n planeet van die Son af is, hoe langer is sy jaar."]]],
+  ["earth/movement-of-the-moon", 18, "full-moon", "The Movement of the Moon", "Die Beweging van die Maan", ''.split(' '),
+    [["The Moon turns once each time it goes round us, so we always see the same side.", "Die Maan draai een keer terwyl dit een keer om ons gaan, so ons sien altyd dieselfde kant."], ["The Moon goes round the Earth about 13 times in one year.", "Die Maan gaan omtrent 13 keer in een jaar om die Aarde."], ["The Sun is far bigger than the Moon. It looks the same size because it is so far away.", "Die Son is baie groter as die Maan. Dit lyk ewe groot omdat dit so ver weg is."]]],
+  ["systems/telescopes", 19, "telescope", "Systems for Looking into Space", "Stelsels om in die Ruimte in te Kyk", 'full-moon - cliff'.split(' '),
+    [["A telescope works like a wide bucket that catches light.", "’n Teleskoop werk soos ’n wye emmer wat lig vang."], ["SALT’s main mirror is made of 91 smaller mirrors.", "SALT se hoofspieël bestaan uit 91 kleiner spieëls."], ["MeerKAT is a group of radio dishes in the Karoo that work together.", "MeerKAT is ’n groep radioskottels in die Karoo wat saamwerk."]]],
+  ["systems/moon-mars-rovers", 20, "mars-rover", "Systems to Explore the Moon and Mars", "Stelsels om die Maan en Mars te Verken", ''.split(' '),
+    [["On the last three Moon landings, astronauts drove a Moon Rover.", "Met die laaste drie maanlandings het ruimtevaarders met ’n maanrover gery."], ["Nobody on Mars can free a stuck rover, so it drives very slowly.", "Niemand op Mars kan ’n rover loskry as dit vassit nie, so dit ry baie stadig."], ["Rovers like Curiosity have six wheels, to climb over rocks.", "Rovers soos Curiosity het ses wiele, om oor rotse te klim."]]]
+ ],
+],
+};
+
+/* Words and colours of the pages, the printed background of each, and what this learner has won.
+   The album is kept on this device, one per learner. Practice results saved with the learner's account
+   (lesson-results.js) count too, so the stickers are there on another device as well. */
+window.MLAlbum = (function () {
+  'use strict';
+  const KEY = 'ml-album', EARN = .6, SHINE = .75;
+  const PAGES = [
+    { id: 'life', name: ['Life and living', 'Lewe en lewende dinge'], term: ['Term 1', 'Kwartaal 1'] },
+    { id: 'matter', name: ['Matter and materials', 'Materie en materiale'], term: ['Term 2', 'Kwartaal 2'] },
+    { id: 'energy', name: ['Energy and change', 'Energie en verandering'], term: ['Term 3', 'Kwartaal 3'] },
+    { id: 'earth', name: ['Planet Earth and beyond', 'Planeet Aarde en die ruimte'], term: ['Term 4', 'Kwartaal 4'] }
+  ];
+  const dots = a => a.map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}"/>`).join('');
+  const thorn = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0Q-2-46-4-70L-34-100M-3-60L30-104M-4-70L-2-108" fill="none" stroke="#12351f" stroke-width="9" stroke-linecap="round"/><path d="M-92-100Q-84-124-46-122Q-20-146 14-134Q46-142 62-120Q92-118 94-100Q0-88-92-100Z" fill="#12351f"/></g>`;
+  const turbine = (x, y, k, a) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#f0cdbd"><path d="M-4 0L-2-130H2L4 0Z"/><g transform="translate(0 -130) rotate(${a})">${[0, 120, 240].map(r => `<path transform="rotate(${r})" d="M-3 0Q-9-26 0-76Q5-26 3 0Z"/>`).join('')}<circle r="6"/></g></g>`;
+  const SCENES = {
+    life: `<path d="M0 446Q120 404 270 436T600 412V640H0Z" fill="#2f7d4d"/><path d="M0 486Q150 458 330 482T600 466V640H0Z" fill="#256a40"/><g class="hi">${thorn(92, 500, 1)}</g>${thorn(536, 486, .72)}<path d="M0 508Q170 488 330 504T600 496V640H0Z" fill="#1a4a2c"/><path d="M0 590Q170 574 330 586T600 578V640H0Z" fill="#12351f"/>
+      <g fill="none" stroke="#2f7d4d" stroke-width="4" stroke-linecap="round"><path d="M230 520l-5-18M236 520v-22M242 520l6-18M400 526l-5-16M406 526v-20M412 526l5-16"/></g>`,
+    matter: `<g stroke="#693e13" stroke-width="4">${[75, 150, 225, 300, 375, 450, 525].map(x => `<path d="M${x} 0V480"/>`).join('')}</g><path d="M0 462H600V492H0Z" fill="#8f5e2a"/><path d="M0 492H600V640H0Z" fill="#5b3412"/><path d="M0 492H600V504H0Z" fill="#452709"/><path d="M0 600H600V640H0Z" fill="#452709"/>
+      <g fill="none" stroke="#b98243" stroke-width="3" stroke-linecap="round"><path d="M30 474h70M140 482h44M330 473h90M470 482h60"/></g>`,
+    energy: `<circle cx="452" cy="446" r="74" fill="#ff9d4d"/><path d="M0 456Q110 416 250 444T600 430V640H0Z" fill="#64203a"/><g class="hi">${turbine(74, 470, 1.05, 14)}${turbine(156, 468, .72, 50)}</g>
+      <g fill="none" stroke="#33101f" stroke-width="4"><path d="M520 500L536 372H552L568 500M526 452H562M532 404H556M526 452L556 404M562 452L532 404M520 500L562 452M568 500L526 452M508 404H580M514 384H574"/><path stroke-width="2.5" d="M508 404Q400 446 292 420M580 404Q592 410 600 411"/></g>
+      <path d="M0 498Q150 478 320 494T600 486V640H0Z" fill="#4a162b"/><path d="M0 592Q150 576 320 590T600 582V640H0Z" fill="#33101f"/>`,
+    earth: `<g fill="#fff">${dots([[40, 96, 3], [118, 40, 2], [214, 118, 2], [500, 70, 3], [566, 180, 2], [30, 262, 2], [548, 300, 3], [70, 372, 2], [420, 34, 2]])}</g>
+      <path d="M0 470Q90 440 190 462T390 452T600 470V640H0Z" fill="#4f9a4d"/><path d="M0 492Q90 464 190 486T390 476T600 494V640H0Z" fill="#b9793d"/><path d="M0 512Q130 498 260 510T600 506V640H0Z" fill="#8d5a34"/><path d="M0 588Q160 570 320 586T600 580V640H0Z" fill="#643f28"/>
+      <g fill="none" stroke="#e8c58d" stroke-width="4" stroke-linecap="round"><path d="M28 500h20M330 496h14M560 500h16"/></g>`
+  };
+  const parse = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let who = ''; try { who = localStorage.getItem(KEY + '-who') || ''; } catch (e) {}
+  const key = () => KEY + (who ? ':' + who : ''), changed = () => document.dispatchEvent(new CustomEvent('ml-album'));
+  function person() {
+    const A = window.MagicLabAuth, s = A && A.getSession && A.getSession(), id = (s && s.user && s.user.id) || '';
+    if (id !== who) { who = id; put(KEY + '-who', id); }
+    changed();
+  }
+  document.addEventListener('magiclab:auth:ready', person);
+  document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0));
+  document.addEventListener('ml:results:sync', changed);
+  return {
+    EARN, SHINE, PAGES, SCENES,
+    sticker: n => `/assets/stickers/${n}@2x.webp`,
+    list: (g, p) => (ML_ALBUM[g] || [])[p] || [],
+    find(g, file) { const p = (ML_ALBUM[g] || []).findIndex(l => l.some(x => x[0] === file)); return p < 0 ? null : { page: p, lesson: ML_ALBUM[g][p].find(x => x[0] === file) }; },
+    href: (g, file, af) => `/science-sage/gr${g}/${file}${af ? '.af' : ''}.html`,
+    state: b => b >= SHINE ? 'shiny' : b >= EARN ? 'yes' : 'no',
+    read: () => parse(key()), save: d => put(key(), JSON.stringify(d)),
+    // The best share of a lesson's practice questions answered right, 0 to 1.
+    best(g, file, d) {
+      const r = parse(`ml_results_science-sage_g${g}`), l = (r.o || '') === who && r.l && r.l[file], q = l && l.d && l.q ? Object.values(l.q) : [];
+      return Math.max(((d || this.read())[`ss:${g}:${file}`] || {}).best || 0, q.length ? q.filter(Boolean).length / q.length : 0);
+    }
+  };
+})();

@@ -205,6 +205,7 @@
   MLResults.use(TOOL);
 
   const seen = new Set();   // each question counts once per visit
+  document.addEventListener('ml:quiz:again', () => seen.clear());   // or once more, when the learner starts the questions again
   function result(btn) {
     const has = (el, ...cls) => !!el && cls.some(c => el.classList.contains(c));
     if (has(btn, 'wrong', 'chosen-wrong', 'incorrect', 'bad')) return false;

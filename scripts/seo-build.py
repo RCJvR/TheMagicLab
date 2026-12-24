@@ -98,6 +98,7 @@ PAGES = {
     'pitch.html': ('About The Magic Lab — Reimagining STEM education in South Africa',
                    'Why The Magic Lab exists: interactive, curriculum-aligned STEM tools that run in any browser, built for South African learners and the teachers who teach them.'),
     'subjects.html': (None, None),
+    'album.html': (None, None),
     'privacy.html': (None, 'How The Magic Lab collects, uses and protects personal information, in line with POPIA.'),
     'terms.html': (None, 'The terms of use for The Magic Lab’s STEM learning tools.'),
     'french-tutor.html': ('French Tutor — Listening, reading, writing and speaking practice | The Magic Lab',
