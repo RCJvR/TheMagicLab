@@ -75,7 +75,7 @@
     .vert-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;transition:all 150ms}
     .vert-card:hover{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.25)}
     .vert-card.active{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.45)}
-    .vert-emoji{font-size:32px;margin-bottom:8px}
+    .vert-emoji{font-size:40px;line-height:1.2;margin-bottom:8px}
     .vert-name{font-size:12.5px;font-weight:700;color:rgba(210,218,245,.85)}
     .vert-detail{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:24px}
     .vert-detail-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:10px}
@@ -258,6 +258,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -270,19 +271,19 @@ function switchTab(id,btn){
    VERTEBRATE REPRODUCTION EXPLORER
 ═══════════════════════════════════════════════ */
 const VERTS = [
-  {id:'fish', name:'Fish', emoji:'🐟',
+  {id:'fish', name:'Fish', emoji:'fish',
    fert:'External', reproType:'Oviparous', care:'None', offspring:'Thousands (e.g. up to millions in some species)',
    note:'Most fish release eggs and sperm into the water, where fertilisation occurs externally. Huge numbers of eggs compensate for high mortality, as there is little to no parental care.'},
-  {id:'amphibian', name:'Amphibian', emoji:'🐸', reproType:'Oviparous',
+  {id:'amphibian', name:'Amphibian', emoji:'frog', reproType:'Oviparous',
    fert:'Mostly external', care:'Low', offspring:'Hundreds to thousands of eggs',
    note:'Amphibians (e.g. frogs) usually lay eggs in water, fertilised externally. Eggs are laid in jelly-like clusters for some protection, but parental care is still minimal in most species.'},
-  {id:'reptile', name:'Reptile', emoji:'🦎', reproType:'Mostly oviparous',
+  {id:'reptile', name:'Reptile', emoji:'crocodile', reproType:'Mostly oviparous',
    fert:'Internal', care:'Low to moderate', offspring:'Tens of eggs, sometimes fewer',
    note:'Reptiles fertilise internally and lay shelled, leathery or hard eggs on land (an adaptation preventing water loss). Some species guard the nest, but most offer little further care after hatching. A few species (e.g. some sharks and reptiles) are ovoviviparous.'},
-  {id:'bird', name:'Bird', emoji:'🐦', reproType:'Oviparous',
+  {id:'bird', name:'Bird', emoji:'sparrow', reproType:'Oviparous',
    fert:'Internal', care:'High', offspring:'Very few eggs (often 1-10) per clutch',
    note:'Birds fertilise internally and lay hard-shelled eggs, which they incubate (keep warm) and actively protect. After hatching, most bird species feed and protect their chicks until they can fend for themselves.'},
-  {id:'mammal', name:'Mammal', emoji:'🐾', reproType:'Mostly viviparous',
+  {id:'mammal', name:'Mammal', emoji:'elephant-calf', reproType:'Mostly viviparous',
    fert:'Internal', care:'Very high', offspring:'Usually very few (often 1-a few) per pregnancy',
    note:'Almost all mammals are viviparous — the embryo develops inside the mother, nourished directly via a placenta, and is born live. After birth, the mother (and often both parents) feeds the offspring milk and provides extended care, giving each offspring a high chance of survival.'},
 ];
@@ -291,7 +292,7 @@ let activeVert = null;
 function buildVertCards(){
   document.getElementById('vertCards').innerHTML = VERTS.map(v=>`
     <div class="vert-card" id="vc_${v.id}" onclick="selectVert('${v.id}')">
-      <div class="vert-emoji">${v.emoji}</div>
+      <div class="vert-emoji">${MLSticker.img(v.emoji)}</div>
       <div class="vert-name">${v.name}</div>
     </div>`).join('');
   selectVert('fish');
@@ -301,7 +302,7 @@ function selectVert(id){
   document.querySelectorAll('.vert-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('vc_'+id).classList.add('active');
   document.getElementById('vertDetail').innerHTML = `
-    <div class="vert-detail-title">${activeVert.emoji} ${activeVert.name}</div>
+    <div class="vert-detail-title">${MLSticker.img(activeVert.emoji)} ${activeVert.name}</div>
     <div class="vert-stat-grid">
       <div class="vert-stat"><div class="vert-stat-label">Fertilisation</div><div class="vert-stat-val">${activeVert.fert}</div></div>
       <div class="vert-stat"><div class="vert-stat-label">Reproductive strategy</div><div class="vert-stat-val">${activeVert.reproType}</div></div>

@@ -74,7 +74,7 @@
     .kingdom-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:pointer;transition:all 150ms}
     .kingdom-card:hover{background:rgba(255,255,255,.06)}
     .kingdom-card.active{border-color:var(--kc);background:color-mix(in srgb, var(--kc) 16%, transparent)}
-    .kingdom-icon{font-size:24px}
+    .kingdom-icon{font-size:40px;line-height:1.2}
     .kingdom-label{font-size:10.5px;font-weight:700;color:#fff;text-align:center;line-height:1.3}
     .kingdom-info{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:900px}
     .ki-title{font-weight:800;font-size:19px;color:#fff;margin-bottom:4px}
@@ -257,6 +257,7 @@
   </div>
 </div>
 
+<script src="/assets/stickers.js"></script>
 <script>
 function switchTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -269,15 +270,15 @@ function switchTab(id,btn){
    GAS EXCHANGE ACROSS ORGANISMS
 ═══════════════════════════════════════════════ */
 const KINGDOMS = [
-  {id:'mammal', name:'Soogdier', icon:'🫁', color:'#f87171',
+  {id:'mammal', name:'Soogdier', icon:'lungs', color:'#f87171',
    desc:"Gebruik longe — interne, hoogs geplooide organe met miljoene piepklein lugsakkies (alveoli) wat 'n enorme oppervlakarea gee. Geventileer deur in en uit te asem, aangedryf deur die middenrif en ribspiere. Verbind aan die bloed via 'n digte netwerk van haarvate."},
-  {id:'fish', name:'Beenvis', icon:'🐟', color:'#60a5fa',
+  {id:'fish', name:'Beenvis', icon:'fish', color:'#60a5fa',
    desc:"Gebruik kieue — dun, vere-agtige strukture met 'n groot oppervlakarea, vogtig gehou deur water en goed geventileer terwyl water voortdurend oor hulle vloei. Water dra veel minder opgeloste suurstof as lug, so kieue moet baie doeltreffend wees."},
-  {id:'insect', name:'Insek', icon:'🦗', color:'#fbbf24',
+  {id:'insect', name:'Insek', icon:'grasshopper', color:'#fbbf24',
    desc:"Gebruik 'n tragee-stelsel — 'n netwerk van interne buise (tragee) wat lug direk na weefsels vervoer, en na buite oopmaak deur klein porieë (spirakels). Glad geen bloedgebaseerde vervoerstelsel vir gasse is nodig nie."},
-  {id:'earthworm', name:'Erdwurm', icon:'🪱', color:'#a3e635',
+  {id:'earthworm', name:'Erdwurm', icon:'earthworm', color:'#a3e635',
    desc:"Ruil gasse direk oor sy vogtige vel uit, wat deur slym klam gehou word. Dit werk omdat die wurm 'n relatief groot oppervlakarea-tot-volume-verhouding het en 'n netwerk van bloedvate naby die veloppervlak."},
-  {id:'plant', name:'Tweesaadlobbige plant', icon:'🌿', color:'#4ade80',
+  {id:'plant', name:'Tweesaadlobbige plant', icon:'sunflower', color:'#4ade80',
    desc:"Ruil gasse hoofsaaklik deur huidmondjies uit — klein porieë, meestal aan die onderkant van blare, wat kan oopmaak en toemaak. Gasse beweeg deur diffusie; aangesien plante 'n laer tempo van gasuitruiling as die meeste diere het, is geen aktiewe ventilasie of vervoerstelsel vir hierdie doel nodig nie."},
 ];
 let activeKingdom = null;
@@ -285,7 +286,7 @@ let activeKingdom = null;
 function buildKingdoms(){
   document.getElementById('kingdomGrid').innerHTML = KINGDOMS.map(k=>`
     <div class="kingdom-card" id="kc_${k.id}" style="--kc:${k.color}" onclick="selectKingdom('${k.id}')">
-      <span class="kingdom-icon">${k.icon}</span>
+      <span class="kingdom-icon">${MLSticker.img(k.icon)}</span>
       <span class="kingdom-label">${k.name}</span>
     </div>`).join('');
   selectKingdom('mammal');
@@ -295,7 +296,7 @@ function selectKingdom(id){
   document.querySelectorAll('.kingdom-card').forEach(c=>c.classList.remove('active'));
   document.getElementById('kc_'+id).classList.add('active');
   document.getElementById('kingdomInfo').innerHTML = `
-    <div class="ki-title" style="color:${activeKingdom.color}">${activeKingdom.icon} ${activeKingdom.name}</div>
+    <div class="ki-title" style="color:${activeKingdom.color}">${MLSticker.img(activeKingdom.icon)} ${activeKingdom.name}</div>
     <p class="ki-desc">${activeKingdom.desc}</p>`;
 }
 buildKingdoms();
