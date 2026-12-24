@@ -2083,6 +2083,14 @@ function openLessons(grade) {
   renderLesson();
 }
 
+// ?grade=11&lesson=Bubble Sort opens that lesson (the posters on subjects.html link here).
+window.addEventListener('load', () => {
+  const q = new URLSearchParams(location.search), g = +q.get('grade');
+  const i = (LESSONS[g] || []).findIndex(l => l.title === q.get('lesson'));
+  if (i > -1) document.querySelector(`.grade-pill[data-grade="${g}"]`)?.click();
+  if (i > 0) { lessonIndex = i; renderLesson(); }
+});
+
 // Grade pill clicks (above console)
 gradePills.forEach(pill => {
   pill.addEventListener('click', () => {

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem('ml-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script src="/assets/my-grade.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0b">
+<title>Grade 10–12 subjects | The Magic Lab</title>
+<meta name="description" content="Every CAPS topic for Grades 10 to 12 as an interactive poster: Mathematics, Physical Sciences, Life Sciences, Information Technology, CAT and EGD. Open a topic to start its lessons.">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-prism.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/auth-modal.css">
+<link rel="stylesheet" href="/assets/posters/subjects.css">
+</head>
+<body>
+<main>
+<div class="screen" id="home">
+  <header class="top"><a class="brand" href="/index.html">The Magic Lab</a>
+    <div class="gr" role="group"><span class="h" data-w="grade">Grade</span><button data-g="10">10</button><button data-g="11">11</button><button data-g="12">12</button></div>
+    <button id="ch"><span class="h" data-w="change">Change subjects</span><span class="m" data-w="subjects">Subjects</span></button>
+    <button id="lg" data-w="other">Afrikaans</button>
+    <button class="acc ml-auth-btn" data-ml-auth onclick="window.MagicLabModal?.open()">Sign in</button></header>
+  <h1 class="vh" data-w="yours">Your subjects</h1>
+  <div class="wall"></div>
+  <nav class="low"><a class="first" href="/index.html" data-w="tools">All tools</a><a class="hw" href="/dashboard-student.html#assignments-panel" hidden></a><a href="/notebook.html" data-w="notebook">Notebook</a><a href="/memory-mirror.html" data-w="cards">Flashcards</a><a href="/test-tome.html" data-w="tests">Tests</a><a class="h" href="/exam-enchanter.html" data-w="planner">Exam planner</a><a class="h" href="/timer.html" data-w="timer">Timer</a></nav>
+</div>
+<div class="screen" id="sub" hidden></div>
+</main>
+<dialog aria-labelledby="dt"><h2 id="dt" data-w="yours">Your subjects</h2><p data-w="choose">Choose two to four.</p><div class="l"></div><button data-w="save">Save</button></dialog>
+<script src="/drawing-druid/chapter-manifest.js"></script>
+<script src="/assets/posters/drawings.js"></script>
+<script src="/assets/posters/topics.js"></script>
+<script src="/assets/posters/lessons.js"></script>
+<script src="/assets/posters/subjects.js"></script>
+<script defer src="/auth.js"></script>
+<script defer src="/progress.js"></script>
+<script defer src="/assignments.js"></script>
+<script defer src="/xp.js"></script>
+<script defer src="/auth-modal.js"></script>
+</body>
+</html>
