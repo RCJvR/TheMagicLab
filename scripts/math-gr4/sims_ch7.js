@@ -25,7 +25,7 @@ exports.s701 = function (L, root) {
       const col = done[i] ? '#4ade80' : '#60a5fa';
       h += '<g data-s="' + i + '" style="cursor:pointer"><line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="transparent" stroke-width="34"/>' +
         '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (done[i] ? 9 : 6) + '" stroke-linecap="round"/>' +
-        '<text x="' + ((x1 + x2) / 2 + nx * 24) + '" y="' + ((y1 + y2) / 2 + ny * 24 + 8) + '" text-anchor="middle" fill="' + (done[i] ? '#4ade80' : '#fff') + '" font-size="22" font-weight="900">' + len + ' ' + L.unit + '</text></g>';
+        '<text x="' + ((x1 + x2) / 2 + nx * 38) + '" y="' + ((y1 + y2) / 2 + ny * 24 + 8) + '" text-anchor="middle" fill="' + (done[i] ? '#4ade80' : '#fff') + '" font-size="22" font-weight="900">' + len + ' ' + L.unit + '</text></g>';
     });
     svg.innerHTML = h;
     const walked = lens.filter((_, i) => done[i]);

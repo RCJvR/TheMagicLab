@@ -182,6 +182,7 @@ MathMagician.registerChapter(15, {
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The "length" of a prism is the dimension that goes through the shape — it is perpendicular to the cross-sectional face. Don't confuse it with the sides of the triangle.</span></div>
 
+          <div class="g8-sim" data-sim="1504"></div>
           <div style="margin:26px 0 14px;">
             <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13px;color:#fbbf24;text-transform:uppercase;letter-spacing:0.07em;">&#128209; Quick reference &mdash; all 3 solids</div>
             <p style="font-size:11.5px;color:rgba(221,225,240,0.62);margin:4px 0 0;">Surface area and volume formulas for every shape in this chapter, with one worked example each.</p>
@@ -193,7 +194,6 @@ MathMagician.registerChapter(15, {
                 <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#a5b4fc" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M10 18 L24 10 L38 18 L38 32 L24 40 L10 32 Z"/><path d="M10 18 L24 26 L38 18"/><path d="M24 26 L24 40"/></svg>
                 <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px;color:#e8eaf4;">Cube</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(221,225,240,0.62);">side = s</div></div>
               </div>
-              <div class="g8-sim" data-sim="1504"></div>
           <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
                 <div class="math-block" style="margin:0 0 5px;padding:7px 10px;font-size:13px;">SA = 6s&sup2;</div>

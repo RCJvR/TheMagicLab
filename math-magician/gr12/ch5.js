@@ -350,30 +350,51 @@ MathMagician.registerChapter(5, {
             (function(){
               const svgNS='http://www.w3.org/2000/svg';
               const svg=document.getElementById('g12c5pSvg');
-              const W=340,H=300,ox=170,oy=150,scale=28;
+              const W=340,H=300;
               function gv(id){return parseFloat(document.getElementById(id).value);}
-              function toPx(x,y){return [ox+x*scale, oy-y*scale];}
               function el(tag,attrs){const e=document.createElementNS(svgNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
               function draw(){
                 const a=gv('g12c5pa'),b=gv('g12c5pb'),c=gv('g12c5pc'),d=gv('g12c5pd');
                 const out=document.getElementById('g12c5pOut');
                 svg.innerHTML='';
                 if([a,b,c,d].some(isNaN)||a===0){out.innerHTML='<span style="color:#fca5a5;">Enter coefficients (a ≠ 0).</span>';return;}
-                const p=x=>a*x*x*x+b*x*x+c*x+d;
-                svg.appendChild(el('line',{x1:0,y1:oy,x2:W,y2:oy,stroke:'rgba(221,225,240,0.30)','stroke-width':1}));
-                svg.appendChild(el('line',{x1:ox,y1:0,x2:ox,y2:H,stroke:'rgba(221,225,240,0.30)','stroke-width':1}));
-                let pts=[];
-                for(let px=0;px<=W;px+=2){
-                  const x=(px-ox)/scale;
-                  const y=p(x);
-                  const [X,Y]=toPx(x,y);
-                  if(Y>-40&&Y<H+40) pts.push(X+','+Y);
+                const p=x=>((a*x+b)*x+c)*x+d;
+                const r2=v=>{const n=Math.round(v*100)/100;return String(n===0?0:n).replace('-','−');};
+                // turning points (or the point of inflection if there are none)
+                const D=b*b-3*a*c, tp=D>0?[(-b-Math.sqrt(D))/(3*a),(-b+Math.sqrt(D))/(3*a)].sort((u,v)=>u-v):[];
+                const key=tp.length?tp:[-b/(3*a)];
+                // x-intercepts: one search in every stretch where the graph only rises or only falls
+                const R=1+Math.max(Math.abs(b/a),Math.abs(c/a),Math.abs(d/a)), size=x=>Math.abs(a*x*x*x)+Math.abs(b*x*x)+Math.abs(c*x)+Math.abs(d)+1e-9;
+                const touch=x=>Math.abs(p(x))<1e-9*size(x), roots=key.filter(touch), stops=[-R].concat(tp,[R]);
+                for(let i=0;i<stops.length-1;i++){
+                  let lo=stops[i],hi=stops[i+1];
+                  if(touch(lo)||touch(hi)||p(lo)*p(hi)>0)continue;
+                  for(let k=0;k<80;k++){const m=(lo+hi)/2;if(p(lo)*p(m)<=0)hi=m;else lo=m;}
+                  if(!roots.some(q=>Math.abs(q-lo)<1e-4))roots.push((lo+hi)/2);
                 }
+                roots.sort((u,v)=>u-v);
+                // window: shows the intercepts and the turning points
+                const span=(vals,least)=>{let lo=Math.min(0,...vals),hi=Math.max(0,...vals);const m=Math.max((hi-lo)*0.22,(least-(hi-lo))/2,least*0.15);return [lo-m,hi+m];};
+                const [x0,x1]=span(roots.concat(key),4),[y0,y1]=span([d].concat(key.map(p)),6);
+                const toPx=(x,y)=>[(x-x0)/(x1-x0)*W, H-(y-y0)/(y1-y0)*H], [ox,oy]=toPx(0,0);
+                const line=(X1,Y1,X2,Y2,o)=>svg.appendChild(el('line',{x1:X1,y1:Y1,x2:X2,y2:Y2,stroke:'rgba(221,225,240,'+o+')','stroke-width':1}));
+                const T=(x,y,t,an)=>{const e=el('text',{x:x,y:y,'font-size':10,'text-anchor':an,fill:'rgba(221,225,240,0.75)'});e.textContent=t;svg.appendChild(e);};
+                const step=r=>{const m=Math.pow(10,Math.floor(Math.log10(r/7)));return m*[1,2,5,10].find(k=>k*m>=r/7);};
+                line(0,oy,W,oy,0.30);line(ox,0,ox,H,0.30);
+                const sx=step(x1-x0),sy=step(y1-y0),low=oy+16>H,left=ox<34;
+                for(let n=Math.ceil(x0/sx);n*sx<=x1;n++){const X=toPx(n*sx,0)[0];if(!n||X<10||X>W-14)continue;line(X,oy-3,X,oy+3,0.45);T(X,low?oy-6:oy+14,r2(n*sx),'middle');}
+                for(let n=Math.ceil(y0/sy);n*sy<=y1;n++){const Y=toPx(0,n*sy)[1];if(!n||Y<18||Y>H-6)continue;line(ox-3,Y,ox+3,Y,0.45);T(left?ox+6:ox-6,Y+3.5,r2(n*sy),left?'start':'end');}
+                T(W-4,oy-6,'x','end');T(ox+7,11,'y','start');
+                let pts=[];
+                for(let px=0;px<=W;px+=1){const Y=toPx(0,p(x0+px/W*(x1-x0)))[1];pts.push(px+','+Math.max(-2000,Math.min(2000,Y)).toFixed(1));}
                 svg.appendChild(el('polyline',{points:pts.join(' '),fill:'none',stroke:'#6ee7b7','stroke-width':2}));
-                const [yiX,yiY]=toPx(0,d);
-                svg.appendChild(el('circle',{cx:yiX,cy:yiY,r:3,fill:'#fcd34d'}));
-                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">y = '+a+'x³'+(b>=0?'+':'')+b+'x²'+(c>=0?'+':'')+c+'x'+(d>=0?'+':'')+d+'</span><br>'+
-                  '<span style="color:#fcd34d;">y-intercept: (0; '+d+')</span><br>'+
+                const dot=(x,y,col)=>{const [X,Y]=toPx(x,y);svg.appendChild(el('circle',{cx:X,cy:Y,r:4,fill:col}));};
+                roots.forEach(x=>dot(x,0,'#fca5a5'));dot(0,d,'#fcd34d');
+                const term=(k,v)=>!k?'':(k<0?' − ':' + ')+(Math.abs(k)===1&&v?'':Math.abs(k))+v;
+                const eq=(term(a,'x³')+term(b,'x²')+term(c,'x')+term(d,'')).replace(/^ [+] /,'').replace(/^ − /,'−');
+                out.innerHTML='<span style="color:rgba(221,225,240,0.62);">y = '+eq+'</span><br>'+
+                  '<span style="color:#fcd34d;">● y-intercept: (0; '+r2(d)+')</span><br>'+
+                  '<span style="color:#fca5a5;">● '+(roots.length>1?'x-intercepts':'x-intercept')+': '+roots.map(x=>'('+r2(x)+'; 0)').join(', ')+'</span><br>'+
                   '<span style="color:rgba(221,225,240,0.62);">End behaviour: '+(a>0?'falls left, rises right':'rises left, falls right')+'</span>';
               }
               ['g12c5pa','g12c5pb','g12c5pc','g12c5pd'].forEach(id=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')draw();});});

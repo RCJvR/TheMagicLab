@@ -5,7 +5,8 @@ exports.sticks = function (kind, k, w, labs) {
   let g = '', x0 = 6;
   const ln = (x1, y1, x2, y2) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>';
   for (let n = 1; n <= k; n++) {
-    const u = 22, base = 70;
+    const u = 22, base = 70, wd = kind === 'tri' ? (n + 1) / 2 * u : n * u;
+    const pad = labs ? Math.max(0, ((labs.length + 2) * 8.6 - wd) / 2) : 0; x0 += pad; // room for the word under a narrow figure
     if (kind === 'tri') { // a strip of n triangles, alternately up and down: 2n + 1 sticks
       const h = u * 0.87, P = k => k % 2 ? [x0 + u / 2 + (k - 1) / 2 * u, base - h] : [x0 + k / 2 * u, base];
       for (let k = 0; k < n + 1; k++) { const a = P(k), b = P(k + 1); g += ln(a[0], a[1], b[0], b[1]); }
@@ -16,9 +17,8 @@ exports.sticks = function (kind, k, w, labs) {
       if (kind === 'sq') { g += ln(x, base, x + u, base) + ln(x, base - u, x + u, base - u) + ln(x + u, base, x + u, base - u); if (!i) g += ln(x, base, x, base - u); }
       else { g += ln(x, base, x + u, base) + ln(x + u, base, x + u, base - u) + ln(x, base - u, x + u / 2, base - u * 1.7) + ln(x + u / 2, base - u * 1.7, x + u, base - u); if (!i) g += ln(x, base, x, base - u); }
     }
-    const wd = kind === 'tri' ? (n + 1) / 2 * u : n * u;
     g += '<text x="' + (x0 + wd / 2) + '" y="' + (base + 22) + '" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor">' + (labs ? labs + ' ' : '') + n + '</text>';
-    x0 += wd + 26;
+    x0 += wd + pad + (labs ? 16 : 26);
   }
   return '<svg viewBox="0 0 ' + x0 + ' 100" style="width:' + (w || Math.min(330, x0 * 1.1)) + 'px;max-width:100%;display:block;margin:8px 0" role="img" aria-hidden="true">' + g + '</svg>';
 };
