@@ -1099,6 +1099,10 @@
           <div class="cheat-list" style="max-height:none;padding:10px 14px;" id="referenceList"></div>
         </div>
 
+        <div id="mineRow" class="hidden" role="status">
+          <span>Your own program is kept.</span>
+          <button type="button" id="mineBtn">Bring it back</button>
+        </div>
         <div class="actions-row">
           <button id="runButton" class="act-btn btn-run">
             <i data-lucide="play" style="width:14px;height:14px;"></i> Run code
@@ -3963,13 +3967,39 @@ function toggleLineNumbers() {
 
 codeEditor.addEventListener('input', () => { updateLineNumbers(); updateHighlight(); });
 
+// ── The learner's own programs are never lost to an example or a lesson step ──
+// loadProgram() puts sample code in the editor; a program the learner wrote or
+// changed is kept first, and "Bring it back" above Run code returns it.
+let mine = [];               // kept programs, latest last
+let lessonHasMine = false;   // Learn Java is open and will give the program back
+const lessonSamples = [];    // filled by the Learn Java steps
+const isOwn = code => !!code.trim() && ![JG_DEFAULT_CODE, ...Object.values(examples), ...lessonSamples].some(x => x && x.trim() === code.trim());
+function setProgram(code) {
+  codeEditor.value = code;
+  document.getElementById('mineRow').classList.toggle('hidden', !mine.length);
+  updateLineNumbers();
+  updateHighlight();
+}
+function loadProgram(code) {
+  const now = codeEditor.value;
+  if (now !== code && isOwn(now)) mine = [...mine.filter(p => p !== now), now].slice(-10);
+  setProgram(code);
+}
+function bringBack() {
+  if (!mine.length) return;
+  const now = codeEditor.value, code = mine.pop();
+  if (isOwn(now) && now !== code) mine.unshift(now);   // swap, so neither is lost
+  setProgram(code);
+}
+document.getElementById('mineBtn').addEventListener('click', () => { bringBack(); switchTab('editor'); codeEditor.focus(); });
+
 // ── Autosave last program, restore on load ──────────────────────────────────
 const jgAutosave = WorkAutosave.init({
   key: 'java-genie',
-  getState: () => ({ code: codeEditor.value }),
-  hasContent: (data) => typeof data.code === 'string' && data.code.trim() && data.code !== JG_DEFAULT_CODE,
-  restore: (data) => { codeEditor.value = data.code; updateLineNumbers(); updateHighlight(); },
-  discard: () => { codeEditor.value = JG_DEFAULT_CODE; updateLineNumbers(); updateHighlight(); },
+  getState: () => lessonHasMine ? { code: mine[mine.length - 1], mine: mine.slice(0, -1) } : { code: codeEditor.value, mine },
+  hasContent: (data) => typeof data.code === 'string' && data.code.trim() && (data.code !== JG_DEFAULT_CODE || !!data.mine?.length),
+  restore: (data) => { mine = Array.isArray(data.mine) ? data.mine.filter(p => typeof p === 'string') : []; setProgram(data.code); },
+  discard: () => { mine = []; setProgram(JG_DEFAULT_CODE); },
   toastLabel: 'Restored your last program'
 });
 codeEditor.addEventListener('keydown', (e) => {
@@ -4921,11 +4951,9 @@ referenceTab.addEventListener("click", () => switchTab("reference"));
 
 function loadExampleIntoEditor(key, message = "Example loaded — press Run code.") {
   if (examples[key] === undefined) return false;
-  codeEditor.value = examples[key];
+  loadProgram(examples[key]);
   clearOutput(message);
   switchTab("editor");
-  updateLineNumbers();
-  updateHighlight();
   codeEditor.focus();
   // Track example loaded
   if (window.MagicLabProgress) {
@@ -4966,9 +4994,7 @@ fileInput.addEventListener("change", e => {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    codeEditor.value = ev.target.result;
-    updateLineNumbers();
-    updateHighlight();
+    loadProgram(ev.target.result);
     clearOutput(`Loaded: ${file.name}. Press Run code to execute.`);
     switchTab("editor");
   };
@@ -5265,13 +5291,13 @@ fileInput.addEventListener("change", e => {
     if (el) el.innerHTML = highlight(code.replace(/\\n/g, '\n'));
   });
 
+  lessonSamples.push(...Object.values(slidePrograms));
+
   // ── Load editor for this slide ──────────────────────────────────────────
   function loadSlideCode(index) {
     const prog = slidePrograms[index];
     if (!prog) return;
-    codeEditor.value = prog;
-    updateLineNumbers();
-    updateHighlight();
+    loadProgram(prog);
   }
 
   // ── Navigate to a slide ─────────────────────────────────────────────────
@@ -5306,10 +5332,20 @@ fileInput.addEventListener("change", e => {
   function openTutorial() {
     overlay.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    const now = codeEditor.value, own = isOwn(now);
+    if (own) mine = [...mine.filter(p => p !== now), now];
     goTo(resumeAt !== null ? resumeAt : 0);
+    lessonHasMine = own;
+  }
+
+  // X, Escape or a click outside: the learner gets their own program back
+  function leaveTutorial() {
+    if (lessonHasMine) setProgram(mine.pop());
+    closeTutorial();
   }
 
   function closeTutorial() {
+    lessonHasMine = false;
     overlay.classList.add('hidden');
     document.body.style.overflow = '';
     setMobileTab(mobileTab); // back to whichever mobile tab was active before Lesson
@@ -5323,8 +5359,8 @@ fileInput.addEventListener("change", e => {
 
   // ── Wire up buttons (once only) ─────────────────────────────────────────
   learnBtn.addEventListener('click', openTutorial);
-  tutClose.addEventListener('click', closeTutorial);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeTutorial(); });
+  tutClose.addEventListener('click', leaveTutorial);
+  overlay.addEventListener('click', e => { if (e.target === overlay) leaveTutorial(); });
   tutNext.addEventListener('click', () => goTo(cur + 1));
   tutPrev.addEventListener('click', () => goTo(cur - 1));
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
@@ -5340,9 +5376,7 @@ fileInput.addEventListener("change", e => {
   // "Load square program" inside slide 7
   // Generic helper: load a program, confirm, switch to editor
   function loadAndShow(btn, code, label) {
-    codeEditor.value = code;
-    updateLineNumbers();
-    updateHighlight();
+    loadProgram(code);
     btn.textContent = '✓ Loaded — switched to Editor!';
     btn.style.color = '#6ee7b7';
     switchTab('editor');
@@ -5374,9 +5408,7 @@ fileInput.addEventListener("change", e => {
   const tutLoadSquareStep8 = document.getElementById('tutLoadSquareStep8');
   if (tutLoadSquareStep8) {
     tutLoadSquareStep8.addEventListener('click', () => {
-      codeEditor.value = slidePrograms[0];
-      updateLineNumbers();
-      updateHighlight();
+      loadProgram(slidePrograms[0]);
       closeTutorial();
       setMobileTab('code');
       switchTab('editor');
@@ -5409,7 +5441,7 @@ fileInput.addEventListener("change", e => {
     if (overlay.classList.contains('hidden')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(cur + 1);
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(cur - 1);
-    if (e.key === 'Escape') closeTutorial();
+    if (e.key === 'Escape') leaveTutorial();
   });
 
   tutPrev.style.visibility = 'hidden';

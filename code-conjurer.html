@@ -1369,20 +1369,11 @@ inputSubmit.addEventListener('click', submitInput);
 inputField.addEventListener('keydown', e => { if (e.key === 'Enter') submitInput(); });
 
 // ── Variable inspector ────────────────────────────────────────────────────
-function updateInspector(env) {
-  if (!env) return;
-  // Collect all vars from top-level env
-  const vars = env.vars;
-  if (!vars || Object.keys(vars).length === 0) { inspectorBody.innerHTML = '<span style="color:var(--text-3);font-size:11px;">No variables.</span>'; return; }
-  let html = '';
-  for (const [name, val] of Object.entries(vars)) {
-    if (name === 'args') continue;
-    const type = Array.isArray(val) ? 'array' : val === null ? 'null' : typeof val;
-    const text = v => Array.isArray(v) ? '[' + v.slice(0,8).map(text).join(', ') + (v.length>8?', ...':'') + ']' : v && typeof v === 'object' ? 'object' : String(v);
-    const display = text(val).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    html += `<div class="var-row"><span class="var-type">${type}</span><span class="var-name">${name}</span><span class="var-val">${display}</span></div>`;
-  }
-  inspectorBody.innerHTML = html;
+function updateInspector(interp) {
+  const vars = interp.variables();
+  if (!vars.length) { inspectorBody.innerHTML = '<span style="color:var(--text-3);font-size:11px;">No variables.</span>'; return; }
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  inspectorBody.innerHTML = vars.map(v => `<div class="var-row"><span class="var-type">${esc(v.type)}</span><span class="var-name">${esc(v.name)}</span><span class="var-val">${esc(v.text)}</span></div>`).join('');
 }
 
 // ── Run ───────────────────────────────────────────────────────────────────
@@ -1454,7 +1445,7 @@ async function runCode() {
     conPrint('\n✓ Program finished.', 'con-info');
 
     // Try to get main scope vars — best effort
-    updateInspector(interp._lastEnv);
+    updateInspector(interp);
 
     // Track code run
     if (window.MagicLabProgress) {
