@@ -6869,6 +6869,7 @@ async function _loadTrainingProgress() {
   }
   _renderTrainingModules();
   _updateTrainingProgress();
+  _openLinkedModule();   // the list was drawn again, and the dashboard is only visible now
 }
 
 function switchTrainingTool(toolId, tabEl) {
@@ -6964,6 +6965,23 @@ function answerQuizQuestion(modId, qi, oi) {
   const isCorrect = oi === q.ans;
   fb.className = `quiz-feedback show ${isCorrect ? 'ok' : 'bad'}`;
   fb.innerHTML = `${isCorrect ? '✓ Correct.' : '✗ Not quite.'} ${_esc(q.exp)}`;
+}
+
+// #training=<module id> opens that module (links from teacher-check.html).
+function _openLinkedModule() {
+  const m = location.hash.match(/^#training=([\w-]+)$/);
+  if (m) openTrainingModule(m[1]);
+}
+
+function openTrainingModule(modId) {
+  const tool = Object.keys(TRAINING_MODULES).find(t => TRAINING_MODULES[t].some(m => m.id === modId));
+  const tab = tool && [...document.querySelectorAll('.training-tool-tab')].find(t => (t.getAttribute('onclick') || '').includes(`'${tool}'`));
+  if (!tab) return;
+  switchTrainingTool(tool, tab);
+  const card = document.getElementById(`mod-${modId}`);
+  card.classList.add('open');
+  card.style.scrollMarginTop = '150px';   // clear of the fixed header
+  card.scrollIntoView({ block: 'start' });
 }
 
 function toggleModule(modId) {
@@ -7665,5 +7683,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const VALID_TABS = ['classes', 'assignments', 'marking', 'markbook', 'livegame', 'training', 'planning', 'reports', 'rubric', 'paper', 'classroom', 'log', 'tracker', 'timetable', 'help', 'notebooks'];
   let lastTab = null;
   try { lastTab = localStorage.getItem('mlTeacherLastTab'); } catch (e) { /* private mode etc. */ }
+  if (/^#training(=|$)/.test(location.hash)) lastTab = 'training';
   if (lastTab && lastTab !== 'classes' && VALID_TABS.includes(lastTab)) switchTab(lastTab);
+  _openLinkedModule();
 });
