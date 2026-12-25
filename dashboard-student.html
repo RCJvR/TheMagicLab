@@ -2,646 +2,133 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#0b0c0b">
   <title>My dashboard — The Magic Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <!-- Cabinet Grotesk is a Fontshare font, not a Google Fonts family — load it from
-       Fontshare's own CDN, kept in its own <link> so a problem with one family can't
-       take the others down (this is what was silently breaking every font site-wide). -->
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
   <link rel="stylesheet" href="auth-modal.css">
   <link rel="stylesheet" href="assets/magic-lab.css">
   <link rel="stylesheet" href="assets/next-step.css">
-  <script src="/assets/my-grade.js"></script>
   <script defer src="/assets/next-step.js"></script>
-  <style>
-    /* ══════════════════════════════════════════════════════════════════════
-       My Profile — the student dashboard.
-
-       Stylesheet only; markup untouched. The tool table, the feed and the
-       assignment groups are all built by the inline script below, so every
-       class name here is exactly the one it emits.
-
-       This page aggregates thirteen tools, so it cannot have an accent of
-       its own without competing with them. It does not take one. The
-       colour on this page is:
-
-         1. Each TOOL's own spectrum hue, on its own card. Twelve distinct
-            hues, and now the same twelve the homepage uses — they used to
-            disagree.
-         2. STATUS, on assignments, invites and the activity feed: overdue,
-            due today, upcoming, done. Semantic tokens, shared with the rest
-            of the site.
-         3. ACHIEVEMENT amber, on an earned badge and a perfect quiz. It is
-            the one non-semantic hue kept, because a dashboard that never
-            celebrates anything is the wrong dashboard for a fourteen-year
-            -old.
-
-       Everything else — the level, the XP bar, the streak number, the stat
-       values, the avatars — was violet-to-green gradient and is now paper on
-       ink. Those are the biggest numbers on the page; they do not need
-       colour to be found.
-       ══════════════════════════════════════════════════════════════════════ */
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100%; }
-
-    /* The page's older names, pointed at the system so no rule below has to
-       be hunted down, and the markup's inline var() uses keep resolving. */
-    :root {
-      --bg: var(--ink-900); --bg2: var(--ink-850);
-      --surface: var(--ink-850); --surface2: rgba(255,255,255,0.03);
-      --border: var(--line); --border2: var(--line-soft);
-      --text2: var(--text-2); --muted: var(--text-3);
-      --accent-1: var(--paper); --accent-2: var(--paper); --accent-3: var(--warn);
-    }
-
-    body {
-      font-family: var(--font-body); font-size: 15px;
-      background: var(--ink-900); color: var(--text);
-      min-height: 100vh; -webkit-font-smoothing: antialiased;
-      /* Was three radial glows. */
-    }
-
-    /* ── Nav ────────────────────────────────────────────────────────────── */
-    nav {
-      position: sticky; top: 0; z-index: 60;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
-      min-height: 68px; padding: 0 var(--gutter);
-      background: rgb(8,9,11);
-      
-      
-      border-bottom: 1px solid var(--line);
-    }
-    /* Was a gradient-clipped wordmark. */
-    .nav-logo {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-family: var(--font-display); font-weight: 800; font-size: 17px;
-      letter-spacing: -0.025em; color: var(--paper); text-decoration: none;
-    }
-    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-    .nav-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 15px; border-radius: var(--radius-full);
-      border: 1px solid var(--line); background: transparent; color: var(--text-2);
-      font-family: var(--font-body); font-size: 13px; font-weight: 700; line-height: 1;
-      text-decoration: none; cursor: pointer; white-space: nowrap;
-      transition: color var(--dur-fast) var(--ease-standard),
-                  border-color var(--dur-fast) var(--ease-standard),
-                  background var(--dur-fast) var(--ease-standard);
-    }
-    .nav-pill:hover { color: var(--paper); border-color: var(--line-hard); background: rgba(255,255,255,0.04); }
-
-    /* ── Layout ─────────────────────────────────────────────────────────── */
-    main { width: 100%; max-width: 1080px; margin-inline: auto; padding: clamp(32px,4vw,48px) var(--gutter) var(--space-9); }
-
-    /* ── Guest ──────────────────────────────────────────────────────────── */
-    #dashboard-state { display: none; }
-    #guest-state { display: flex; flex-direction: column; align-items: center; padding: var(--space-9) var(--space-5); text-align: center; }
-    #guest-state h2 {
-      margin: var(--space-5) 0 var(--space-3);
-      font-family: var(--font-display); font-weight: 900; font-size: 28px;
-      letter-spacing: -0.035em; color: var(--paper);
-    }
-    #guest-state p { max-width: 42ch; margin-bottom: var(--space-6); font-size: 15px; line-height: 1.7; color: var(--text-2); }
-    .cta-btn {
-      padding: 13px 30px; border-radius: var(--radius-sm); cursor: pointer;
-      background: var(--paper); border: 1px solid var(--paper); color: var(--ink-900);
-      font-family: var(--font-display); font-size: 15px; font-weight: 700;
-      transition: background var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
-    }
-    .cta-btn:hover { background: #fff; transform: translateY(-1px); }
-
-    /* ── Player hero ────────────────────────────────────────────────────── */
-    .player-hero {
-      display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-6); align-items: center;
-      padding: var(--space-6) var(--space-7); margin-bottom: var(--space-6);
-      border-radius: var(--radius-lg);
-      background: var(--ink-850); border: 1px solid var(--line);
-      /* Was a violet radial wash on ::before. */
-    }
-    .player-avatar {
-      width: 72px; height: 72px; flex-shrink: 0; border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      background: var(--paper); color: var(--ink-900);
-      font-family: var(--font-display); font-size: 30px; font-weight: 900; letter-spacing: -0.03em;
-    }
-    .player-name { font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -0.035em; color: var(--paper); margin-bottom: 4px; }
-    .player-meta {
-      font-family:inherit; font-size:12px; font-weight: 500;
-       text-transform:none; color: var(--text-3);
-    }
-    .player-level-block { text-align: right; min-width: 190px; }
-    .level-badge {
-      display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px;
-      padding: 5px 13px; border-radius: var(--radius-full);
-      background: transparent; border: 1px solid var(--line-hard); color: var(--text);
-      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em;
-    }
-    .level-num { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--paper); }
-    .xp-row { margin-bottom: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
-    .xp-row strong { color: var(--paper); font-weight: 600; }
-    .xp-bar-outer { width: 190px; height: 6px; overflow: hidden; border-radius: var(--radius-full); background: rgba(255,255,255,0.08); }
-    /* Was a violet-to-green gradient. */
-    .xp-bar-fill {
-      height: 100%; border-radius: var(--radius-full); background: var(--paper);
-      transition: width 700ms var(--ease-standard);
-    }
-    @media (prefers-reduced-motion: reduce) { .xp-bar-fill, .tc-bar-fill { transition: none; } }
-    .xp-next-label { margin-top: 5px; font-family: var(--font-mono); font-size: 10px; color: var(--text-3); }
-
-    /* ── Stats ──────────────────────────────────────────────────────────── */
-    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-6); }
-    .stat-card { padding: var(--space-5); border-radius: var(--radius-md); background: var(--ink-850); border: 1px solid var(--line); }
-    .stat-label {
-      margin-bottom: 10px;
-      font-family:inherit; font-size:12px; font-weight: 500;
-       text-transform:none; color: var(--text-3);
-    }
-    /* Was gradient-clipped. These are the biggest numbers on the page; they
-       do not need colour to be found. */
-    .stat-value {
-      font-family: var(--font-display); font-weight: 900; font-size: 30px;
-      letter-spacing: -0.035em; color: var(--paper); font-variant-numeric: tabular-nums;
-    }
-    .stat-sub { margin-top: 4px; font-size: 12.5px; color: var(--text-3); }
-
-    /* ── Section headers ────────────────────────────────────────────────── */
-    .section-hdr {
-      display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4);
-      font-family:inherit; font-size:12px; font-weight: 500;
-       text-transform:none; color: var(--text-3);
-    }
-    .section-hdr::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-
-    /* ── Streak & heatmap ───────────────────────────────────────────────── */
-    .streak-row { display: flex; gap: var(--space-4); margin-bottom: var(--space-6); flex-wrap: wrap; }
-    .streak-card {
-      display: flex; align-items: center; gap: var(--space-4); flex-shrink: 0;
-      padding: var(--space-5) var(--space-6); border-radius: var(--radius-md);
-      background: var(--ink-850); border: 1px solid var(--line);
-    }
-    .streak-flame { font-size: 36px; line-height: 1; }
-    /* Was an amber-to-red gradient clip. */
-    .streak-number {
-      font-family: var(--font-display); font-weight: 900; font-size: 40px;
-      letter-spacing: -0.045em; color: var(--paper); font-variant-numeric: tabular-nums;
-    }
-    .streak-label { margin-top: 2px; font-size: 13px; color: var(--text-2); }
-    .streak-best { margin-top: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--text-3); }
-    .heatmap-card { flex: 1; min-width: 280px; padding: var(--space-5); border-radius: var(--radius-md); background: var(--ink-850); border: 1px solid var(--line); }
-    .heatmap-title {
-      margin-bottom: var(--space-3);
-      font-family:inherit; font-size:12px; font-weight: 500;
-       text-transform:none; color: var(--text-3);
-    }
-    #heatmap-grid { display: flex; flex-direction: column; gap: 3px; }
-    .hm-row { display: flex; gap: 3px; }
-    .hm-cell { width: 13px; height: 13px; flex-shrink: 0; border-radius: 3px; background: rgba(255,255,255,0.06); }
-    /* A day you worked is a day you worked — presence, not category. */
-    .hm-cell.active { background: rgba(242,245,249,0.55); }
-    .hm-cell.today  { outline: 1.5px solid var(--paper); outline-offset: 0; }
-
-    /* ── Tool cards ─────────────────────────────────────────────────────── */
-    /* .tc-icon-wrap background and .tc-bar-fill colour are set per card from
-       the tool table in the script, which is where the twelve hues live. */
-    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
-    .tool-card {
-      display: flex; flex-direction: column; gap: var(--space-3);
-      padding: var(--space-5); border-radius: var(--radius-md);
-      background: var(--ink-850); border: 1px solid var(--line);
-      transition: border-color var(--dur-fast) var(--ease-standard);
-    }
-    .tool-card:hover { border-color: var(--line-hard); }
-    .tc-header { display: flex; align-items: center; gap: var(--space-3); }
-    .tc-icon-wrap {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--radius-sm);
-      display: flex; align-items: center; justify-content: center; font-size: 22px;
-    }
-    .tc-name { font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: -0.02em; color: var(--paper); }
-    .tc-last { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-3); }
-    .tc-bar-outer { height: 5px; overflow: hidden; border-radius: var(--radius-full); background: rgba(255,255,255,0.08); }
-    .tc-bar-fill { height: 100%; border-radius: var(--radius-full); transition: width 600ms var(--ease-standard); }
-    .tc-stats { display: flex; gap: var(--space-5); }
-    .tc-stat-val { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-    .tc-stat-lbl {
-      margin-top: 1px; font-family:inherit; font-size:12px;
-       text-transform:none; color: var(--text-3);
-    }
-    .tc-launch {
-      display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
-      padding: 9px 18px; border-radius: var(--radius-xs);
-      border: 1px solid var(--line-hard); background: transparent; color: var(--text);
-      text-decoration: none; font-family: var(--font-body); font-size: 13px; font-weight: 700;
-      transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
-    }
-    .tc-launch:hover { background: rgba(255,255,255,0.05); color: var(--paper); }
-
-    /* ── Badges ─────────────────────────────────────────────────────────── */
-    .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
-    .badge-card {
-      padding: var(--space-4) var(--space-3); text-align: center; border-radius: var(--radius-md);
-      background: var(--ink-850); border: 1px solid var(--line);
-      transition: border-color var(--dur-med) var(--ease-standard);
-    }
-    /* Achievement amber — the one celebratory colour kept. */
-    .badge-card.earned { border-color: rgba(245,178,61,0.38); background: rgba(245,178,61,0.07); }
-    /* Was opacity 0.30, which put the name under 2:1. Dim the art, keep the
-       words readable — a locked badge still has to say what it is. */
-    .badge-card.locked { border-style: dashed; }
-    .badge-card.locked .badge-icon { opacity: 0.35; filter: saturate(0.2); }
-    .badge-card.locked .badge-name { color: var(--text-2); }
-    .badge-icon { display: block; margin-bottom: var(--space-2); font-size: 28px; line-height: 1; }
-    .badge-name { margin-bottom: 3px; font-family: var(--font-display); font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--paper); }
-    .badge-desc { font-size: 11.5px; line-height: 1.45; color: var(--text-3); }
-    .badge-date { margin-top: 5px; font-family: var(--font-mono); font-size: 10px; color: var(--warn); }
-
-    /* ── Activity feed ──────────────────────────────────────────────────── */
-    /* .feed-dot colour is set per row from the event table in the script. */
-    .feed { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-6); }
-    .feed-item {
-      display: flex; align-items: center; gap: var(--space-3);
-      padding: 11px 16px; border-radius: var(--radius-xs);
-      background: var(--ink-850); border: 1px solid var(--line-soft);
-    }
-    .feed-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; }
-    .feed-text { flex: 1; font-size: 14px; line-height: 1.45; color: var(--text-2); }
-    .feed-xp { flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; color: var(--paper); }
-    .feed-time { flex-shrink: 0; font-family: var(--font-mono); font-size: 10px; color: var(--text-3); }
-
-    /* ── Class panel ────────────────────────────────────────────────────── */
-    .class-panel {
-      display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
-      padding: var(--space-5) var(--space-6); margin-bottom: var(--space-6);
-      border-radius: var(--radius-md); background: var(--ink-850); border: 1px solid var(--line);
-    }
-    .class-panel-text { flex: 1; }
-    .class-panel-title { margin-bottom: 3px; font-family: var(--font-display); font-weight: 700; font-size: 14.5px; color: var(--paper); }
-    .class-panel-sub { font-size: 13px; color: var(--text-2); }
-    .class-input-row { display: flex; gap: var(--space-2); }
-    .class-input {
-      width: 130px; padding: 9px 14px; border-radius: var(--radius-xs); outline: none;
-      background: var(--ink-750); border: 1px solid var(--line-hard); color: var(--text);
-      font-family:inherit; font-size:13px;  text-transform:none;
-      transition: border-color var(--dur-fast) var(--ease-standard);
-    }
-    .class-input:focus { border-color: var(--paper); }
-    .class-join-btn {
-      padding: 9px 18px; border-radius: var(--radius-xs); cursor: pointer;
-      background: var(--paper); border: 1px solid var(--paper); color: var(--ink-900);
-      font-family: var(--font-display); font-size: 13px; font-weight: 700;
-      transition: background var(--dur-fast) var(--ease-standard);
-    }
-    .class-join-btn:hover { background: #fff; }
-
-    /* ── Assignments ────────────────────────────────────────────────────── */
-    .assignment-item {
-      display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
-      padding: var(--space-4) var(--space-5); margin-bottom: 10px;
-      border-radius: var(--radius-md); background: var(--ink-850); border: 1px solid var(--line);
-    }
-    .assignment-item.done { opacity: 0.68; }
-    .assignment-item-main { flex: 1; min-width: 200px; }
-    .assignment-item-title { margin-bottom: 3px; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--paper); }
-    .assignment-item-meta { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
-    .assignment-item-due {
-      padding: 2px 9px; border-radius: var(--radius-full);
-      background: rgba(245,178,61,0.12); border: 1px solid rgba(245,178,61,0.34); color: var(--warn);
-      font-family: var(--font-mono); font-size: 10px; font-weight: 500;
-    }
-    .assignment-item-due.overdue { background: rgba(239,91,91,0.14); border-color: rgba(239,91,91,0.40); color: #f5a3a3; font-weight: 700; }
-    .assignment-item-status { flex-shrink: 0; font-size: 12.5px; font-weight: 700; }
-    .assignment-item-status.done-status { color: var(--good); }
-    .assignment-item-status.pending-status { color: var(--text-3); }
-    .assignment-item-link {
-      flex-shrink: 0; padding: 6px 14px; border-radius: var(--radius-full); text-decoration: none;
-      background: transparent; border: 1px solid var(--line-hard); color: var(--text);
-      font-size: 12.5px; font-weight: 700;
-      transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
-    }
-    .assignment-item-link:hover { background: rgba(255,255,255,0.05); color: var(--paper); }
-    .assignment-lessons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .assignment-lesson { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line, rgba(255,255,255,.12)); color: var(--text-2); font-size: 12.5px; text-decoration: none; }
-    .assignment-lesson:hover { background: rgba(255,255,255,0.05); color: var(--paper); }
-    .assignment-lesson:focus-visible { outline: 2px solid var(--accent, #9ed43c); outline-offset: 2px; }
-    .assignment-lesson-score { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
-    .assignment-lesson-score.good { color: var(--good); }
-    .assignment-lesson-score.warn { color: var(--warn); }
-    .assignment-lesson-score.crit { color: var(--crit); }
-
-    #assignments-panel.jump-highlight { border-radius: var(--radius-md); animation: jump-highlight-fade 2.4s var(--ease-standard); }
-    @keyframes jump-highlight-fade {
-      0%   { box-shadow: 0 0 0 3px rgba(245,178,61,0.55); background: rgba(245,178,61,0.08); }
-      100% { box-shadow: 0 0 0 3px rgba(245,178,61,0);    background: rgba(245,178,61,0); }
-    }
-    @media (prefers-reduced-motion: reduce) { #assignments-panel.jump-highlight { animation: none; outline: 2px solid var(--warn); } }
-
-    .assignment-group-label {
-      display: flex; align-items: center; gap: 7px; margin: var(--space-4) 0 var(--space-2);
-      font-family:inherit; font-size:12px; font-weight: 500;
-       text-transform:none; color: var(--text-3);
-    }
-    .assignment-group-label:first-child { margin-top: 0; }
-    .assignment-group-count { font-weight: 400; color: var(--text-4); }
-    .assignment-group-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; }
-    .assignment-group-dot.overdue  { background: var(--crit); }
-    .assignment-group-dot.today    { background: var(--warn); }
-    .assignment-group-dot.upcoming { background: var(--text-2); }
-    .assignment-group-dot.done     { background: var(--good); }
-
-    /* My Assignments: filters, then class sections */
-    .assignment-tools { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: 0 0 var(--space-4); }
-    .assignment-tools label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--text-3); }
-    .assignment-tools select { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--text); background: var(--ink-850); border: 1px solid var(--line-hard);
-      border-radius: var(--radius-xs); padding: 6px 10px; max-width: 220px; }
-    .assignment-class { margin: 0 0 var(--space-5); }
-    .assignment-class-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); flex-wrap: wrap;
-      font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--paper); margin: 0 0 var(--space-2);
-      padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-    .assignment-class-count { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; color: var(--text-3); }
-    .assignment-class-count .late { color: #f5a3a3; font-weight: 700; }
-    .assignment-empty { color: var(--text-3); font-size: 14px; padding: var(--space-3) 0; display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
-    .assignment-reset { font: inherit; font-size: 13px; font-weight: 700; color: var(--text); background: none; border: 1px solid var(--line-hard); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
-    @media (max-width: 560px) { .assignment-tools label { flex: 1 1 45%; } .assignment-tools select { max-width: none; width: 100%; } }
-
-    /* ── Friends ────────────────────────────────────────────────────────── */
-    .section-sub-label {
-      margin: var(--space-4) 0 var(--space-2);
-      font-family:inherit; font-size:12px; font-weight: 500;
-       text-transform:none; color: var(--text-3);
-    }
-    .section-sub-label:first-child { margin-top: 0; }
-    .empty-hint { padding: 6px 0 var(--space-3); font-size: 13px; color: var(--text-3); }
-    .friend-card {
-      display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;
-      padding: var(--space-3) var(--space-4); margin-bottom: var(--space-2);
-      border-radius: var(--radius-xs); background: var(--ink-850); border: 1px solid var(--line);
-    }
-    .friend-avatar {
-      width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--ink-750); border: 1px solid var(--line-hard); color: var(--text);
-      font-family: var(--font-display); font-size: 12px; font-weight: 800;
-    }
-    .friend-name { flex: 1; min-width: 100px; font-family: var(--font-display); font-weight: 700; font-size: 13.5px; color: var(--paper); }
-    .friend-sub { font-size: 11.5px; font-weight: 500; color: var(--text-3); }
-    .friend-btn {
-      padding: 7px 13px; border-radius: var(--radius-2xs); white-space: nowrap; cursor: pointer;
-      border: 1px solid var(--line); background: transparent; color: var(--text-2);
-      font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
-      transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard);
-    }
-    .friend-btn:hover { background: rgba(255,255,255,0.05); color: var(--paper); }
-    .friend-btn:disabled { opacity: 0.5; cursor: default; }
-    /* Accept and decline are a pair and read as one — so they keep the one
-       distinction that matters. */
-    .friend-btn.accept  { border-color: rgba(74,207,127,0.38); background: rgba(74,207,127,0.10); color: var(--good); }
-    .friend-btn.decline { border-color: rgba(239,91,91,0.34);  background: rgba(239,91,91,0.08);  color: #f5a3a3; }
-    .friend-btn.primary { border-color: var(--paper); background: var(--paper); color: var(--ink-900); }
-
-    /* ── Lesson invites ─────────────────────────────────────────────────── */
-    .invite-item {
-      display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
-      padding: var(--space-3) var(--space-4); margin-bottom: var(--space-2);
-      border-radius: var(--radius-md); background: var(--ink-850); border: 1px solid var(--line);
-    }
-    .invite-item-main { flex: 1; min-width: 200px; }
-    .invite-item-title { margin-bottom: 3px; font-family: var(--font-display); font-weight: 700; font-size: 13.5px; color: var(--paper); }
-    .invite-item-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
-    .invite-status { flex-shrink: 0; padding: 4px 11px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; }
-    .invite-status.pending   { background: rgba(245,178,61,0.12); border: 1px solid rgba(245,178,61,0.32); color: var(--warn); }
-    .invite-status.accepted  { background: transparent;           border: 1px solid var(--line-hard);      color: var(--text); }
-    .invite-status.completed { background: rgba(74,207,127,0.12); border: 1px solid rgba(74,207,127,0.32); color: var(--good); }
-
-    /* ── Help chat ──────────────────────────────────────────────────────── */
-    .help-chat-box {
-      display: flex; flex-direction: column; height: 340px; overflow: hidden;
-      border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--ink-850);
-    }
-    .help-chat-messages { flex: 1; overflow-y: auto; padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
-    .help-msg { max-width: 75%; padding: 9px 13px; border-radius: var(--radius-xs); font-size: 13px; line-height: 1.45; }
-    .help-msg.mine   { align-self: flex-end;   background: var(--paper); color: var(--ink-900); border-bottom-right-radius: 3px; }
-    .help-msg.theirs { align-self: flex-start; background: var(--ink-750); color: var(--text); border-bottom-left-radius: 3px; }
-    .help-msg-time { margin-top: 3px; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-3); }
-    .help-chat-input-row { display: flex; gap: var(--space-2); padding: 10px; border-top: 1px solid var(--line); }
-    .help-chat-input-row input {
-      flex: 1; padding: 9px 12px; border-radius: var(--radius-xs); outline: none;
-      background: var(--ink-750); border: 1px solid var(--line-hard); color: var(--text);
-      font-family: var(--font-body); font-size: 13px;
-      transition: border-color var(--dur-fast) var(--ease-standard);
-    }
-    .help-chat-input-row input:focus { border-color: var(--paper); }
-    .help-chat-send {
-      padding: 9px 16px; border-radius: var(--radius-xs); cursor: pointer;
-      background: var(--paper); border: 1px solid var(--paper); color: var(--ink-900);
-      font-family: var(--font-display); font-size: 13px; font-weight: 700;
-      transition: background var(--dur-fast) var(--ease-standard);
-    }
-    .help-chat-send:hover { background: #fff; }
-    .help-class-picker { margin-bottom: 10px; }
-
-    /* ── Tabs: To do · My notebook · Practice · Progress ─────────────────── */
-    .dash-tabs {
-      display: flex; gap: 4px; margin: 0 0 var(--space-6); padding: 4px;
-      border-radius: var(--radius-md); background: var(--ink-850); border: 1px solid var(--line);
-    }
-    .dash-tab-btn {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 12px;
-      border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-2); cursor: pointer;
-      font-family: var(--font-display); font-size: 14.5px; font-weight: 700; white-space: nowrap;
-      transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
-    }
-    .dash-tab-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .dash-tab-btn:hover { background: rgba(255,255,255,0.05); color: var(--text); }
-    .dash-tab-btn[aria-selected="true"] { background: var(--ink-750); color: var(--paper); box-shadow: inset 0 0 0 1px var(--line-hard); }
-    .dash-tab-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
-    .dash-tab-count {
-      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(255,255,255,0.10); color: var(--text); font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-    }
-    .dash-tab-count.late { background: rgba(239,91,91,0.18); color: #f5a3a3; }
-    .dash-tab[hidden], .dash-tab-btn[hidden], .dash-tab-count[hidden], .class-panel[hidden] { display: none !important; }
-    .dash-tab:focus { outline: none; }
-
-    /* ── My notebook tab ────────────────────────────────────────────────── */
-    .nb-dash-dividers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-6); }
-    .nb-dash-divider {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
-      border-radius: 999px; border: 1px solid var(--line); background: var(--ink-850); color: var(--text);
-      font-size: 13.5px; font-weight: 600; text-decoration: none;
-    }
-    .nb-dash-divider:hover { border-color: var(--line-hard); }
-    .nb-dash-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-    .nb-dash-divider .n { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
-    .nb-dash-page {
-      display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); margin-bottom: 10px;
-      border-radius: var(--radius-md); background: var(--ink-850); border: 1px solid var(--line); text-decoration: none; color: inherit;
-    }
-    .nb-dash-page:hover { border-color: var(--line-hard); }
-    .nb-dash-page-main { flex: 1; min-width: 0; }
-    .nb-dash-page-title { margin-bottom: 3px; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--paper); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .nb-dash-page-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12.5px; color: var(--text-3); }
-    .nb-dash-page-meta .div { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
-    .nb-dash-page-when { flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
-    .nb-dash-note { margin: 0 0 var(--space-4); font-size: 13px; color: var(--text-2); }
-    .nb-dash-pro ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.7; }
-
-    @media (max-width: 720px) {
-      .dash-tab-btn { flex-direction: column; gap: 3px; min-height: 54px; padding: 4px 2px; font-size: 12.5px; }
-      .dash-tab-count { position: absolute; transform: translate(14px, -16px); }
-      .dash-tab-btn { position: relative; }
-      .nb-dash-page-when { display: none; }
-    }
-    @media (max-width: 720px) {
-      nav { min-height: 60px; }
-      .player-hero { grid-template-columns: auto 1fr; gap: var(--space-4); padding: var(--space-5); }
-      .player-level-block { display: none; }
-      .stats-strip { grid-template-columns: repeat(2, 1fr); }
-    }
-      .sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-  </style>
+  <style>*,*::before,*::after{box-sizing:border-box}body,h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}#guest-state,#dashboard-state{display:none}[hidden]{display:none!important}</style>
+  <!-- The look: album for Grades 4–6, a room for 7–9, a poster for 10–12 (workshop.js picks it) -->
+  <link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
+  <link rel="stylesheet" href="/assets/workshop/study.css" data-ml-no-theme>
+  <link rel="stylesheet" href="/assets/workshop/learner.css" data-ml-no-theme>
+  <script src="/assets/workshop/workshop.js" data-tool="learner"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
   <h1 class="sr-only">My dashboard</h1>
 
-  <nav>
-    <a href="index.html" class="nav-logo"><img src="assets/logo-prism.svg" alt="" style="width:30px;height:30px;vertical-align:-8px;margin-right:4px;">The Magic Lab</a>
-    <div class="nav-right">
-      <a href="index.html" class="nav-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All Tools</a>
-      <a href="account.html" class="nav-pill"><i data-lucide="settings" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"></i>My Account</a>
-      <button class="nav-pill ml-auth-btn" data-ml-auth onclick="window.MagicLabModal?.open()"><i data-lucide="lock" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"></i>Sign In</button>
+  <nav class="ml-nav" data-ml-bar="learner" data-ml-help="Your homework, notes, practice and progress in one place. Choose a page from the list under your name.">
+    <div class="ml-shell ml-nav-inner">
+      <a data-ml-brand href="dashboard-student.html">My dashboard</a>
+      <div class="ml-nav-right">
+        <a href="account.html" class="ml-pill"><span>My Account</span></a>
+        <button class="ml-pill ml-auth-btn" data-ml-auth onclick="window.MagicLabModal?.open()">Sign In</button>
+      </div>
     </div>
   </nav>
 
-  <main id="ml-main" tabindex="-1">
+  <main id="ml-main" class="st-ground" tabindex="-1">
 
     <!-- Guest -->
-    <div id="guest-state">
-      <div><i data-lucide="sparkles" style="width:64px;height:64px;color:var(--accent-1);"></i></div>
+    <div id="guest-state" class="st-slab sd-guest">
       <h2>Your learning profile</h2>
       <p>Sign in to track XP, streaks, badges, and your progress across every tool.</p>
-      <button class="cta-btn" onclick="window.MagicLabModal?.open('signup')">Create Free Account</button>
+      <div class="sd-guest-row"><button class="ml-btn ml-btn--primary" onclick="window.MagicLabModal?.open('signup')">Create a free account</button><button class="ml-btn" onclick="window.MagicLabModal?.open()">Sign in</button></div>
     </div>
 
-    <!-- Dashboard -->
+    <!-- Dashboard: who you are and the four pages on the left, the chosen page on the right -->
     <div id="dashboard-state">
 
-      <!-- Player hero card -->
-      <div class="player-hero">
-        <div class="player-avatar" id="player-avatar">?</div>
-        <div class="player-info">
-          <div class="player-name" id="player-name">Loading…</div>
-          <div class="player-meta" id="player-meta"></div>
-        </div>
-        <div class="player-level-block">
-          <div class="level-badge">
-            <span>Level</span>
-            <span class="level-num" id="level-num">—</span>
-            <span id="level-name" style="color:var(--text2);">—</span>
+      <section class="sd-side st-slab" aria-label="About you"><div class="sd-stay">
+        <p class="sd-own">This album belongs to</p>
+        <h2 class="sd-name" id="player-name">Loading…</h2>
+        <p class="sd-meta" id="player-meta"></p>
+
+        <div class="sd-level">
+          <p class="sd-level-n"><span>Level</span> <b id="level-num">–</b></p>
+          <div class="sd-level-of">
+            <p><b id="level-name"></b><span><span id="xp-total">–</span> XP</span></p>
+            <div class="sd-bar" aria-hidden="true"><i id="xp-bar" style="width:0%"></i></div>
+            <p id="xp-next-label"></p>
           </div>
-          <div class="xp-row"><strong id="xp-total">—</strong> XP total</div>
-          <div class="xp-bar-outer">
-            <div class="xp-bar-fill" id="xp-bar" style="width:0%"></div>
-          </div>
-          <div class="xp-next-label" id="xp-next-label"></div>
         </div>
-      </div>
+
+        <div class="sd-week">
+          <p><b id="stat-streak">–</b> <span id="stat-streak-sub">days in a row</span></p>
+          <ul id="week-strip" aria-label="The last seven days"></ul>
+        </div>
+        <p class="sd-done"><span><b id="stat-lessons">–</b> <span id="stat-lessons-sub">lessons done</span></span><span><b id="stat-badges">–</b> <span id="stat-badges-sub">badges</span></span></p>
+
+        <!-- The choice is remembered on this device and in the address (#todo, #notebook, #practice, #progress). -->
+        <div class="dash-tabs" role="tablist" aria-label="My dashboard">
+          <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-todo" aria-controls="tab-todo" aria-selected="false" data-tab="todo"><span>To do</span><span class="dash-tab-count" id="todo-count" hidden></span></button>
+          <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-notebook" aria-controls="tab-notebook" aria-selected="false" data-tab="notebook"><span>My notebook</span></button>
+          <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-practice" aria-controls="tab-practice" aria-selected="false" data-tab="practice"><span>Practice</span></button>
+          <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-progress" aria-controls="tab-progress" aria-selected="false" data-tab="progress"><span>Progress</span></button>
+        </div>
+      </div></section>
+
+      <div class="sd-work">
 
       <!-- What to do next (assets/next-step.js) -->
       <div class="ns" data-next-step></div>
 
-      <!-- Stats -->
-      <div class="stats-strip">
-        <div class="stat-card">
-          <div class="stat-label">Total XP</div>
-          <div class="stat-value" id="stat-xp">—</div>
-          <div class="stat-sub" id="stat-level-name">Level 1</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Streak</div>
-          <div class="stat-value" id="stat-streak">—</div>
-          <div class="stat-sub">days in a row</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Lessons Done</div>
-          <div class="stat-value" id="stat-lessons">—</div>
-          <div class="stat-sub">across all tools</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Badges</div>
-          <div class="stat-value" id="stat-badges">—</div>
-          <div class="stat-sub" id="stat-badges-sub">of 36 total</div>
-        </div>
-      </div>
-
-      <!-- Tabs: To do · My notebook · Practice · Progress. Each is a panel below;
-           the choice is remembered on this device and in the address (#todo …). -->
-      <div class="dash-tabs" role="tablist" aria-label="My dashboard">
-        <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-todo" aria-controls="tab-todo" aria-selected="false" data-tab="todo"><i data-lucide="list-checks" aria-hidden="true"></i><span>To do</span><span class="dash-tab-count" id="todo-count" hidden></span></button>
-        <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-notebook" aria-controls="tab-notebook" aria-selected="false" data-tab="notebook"><i data-lucide="notebook-pen" aria-hidden="true"></i><span>My notebook</span></button>
-        <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-practice" aria-controls="tab-practice" aria-selected="false" data-tab="practice"><i data-lucide="swords" aria-hidden="true"></i><span>Practice</span></button>
-        <button type="button" class="dash-tab-btn" role="tab" id="tabbtn-progress" aria-controls="tab-progress" aria-selected="false" data-tab="progress"><i data-lucide="chart-no-axes-column" aria-hidden="true"></i><span>Progress</span></button>
-      </div>
-
       <!-- ── To do: assignments and homework, joining a class, asking for help ── -->
-      <section class="dash-tab" id="tab-todo" role="tabpanel" aria-labelledby="tabbtn-todo" tabindex="-1" hidden>
+      <section class="dash-tab sd-todo" id="tab-todo" role="tabpanel" aria-labelledby="tabbtn-todo" tabindex="-1" hidden>
         <!-- Exams written in class (Exam Sanctum): start with the teacher's code, see released results -->
-        <div class="class-panel" id="exam-panel">
-          <div class="class-panel-text">
-            <div class="class-panel-title" style="display:flex;align-items:center;gap:8px;"><i data-lucide="file-pen-line" style="width:16px;height:16px;"></i>Write an exam</div>
-            <div class="class-panel-sub">Type the code your teacher gives you in class. <a href="exam-sit.html?results" id="exam-results-link" style="color:inherit;text-decoration:underline;">My exam results</a></div>
-          </div>
-          <form class="class-input-row" id="exam-start-form" novalidate>
-            <input aria-label="Exam code" class="class-input" id="exam-code-input" placeholder="ABC234" maxlength="6" autocomplete="off" spellcheck="false">
-            <button class="class-join-btn" id="exam-start-btn" type="submit">Start</button>
+        <div class="sd-box sd-exam" id="exam-panel">
+          <h2>Write an exam</h2>
+          <p>Type the code your teacher gives you in class.</p>
+          <form class="sd-code" id="exam-start-form" novalidate>
+            <input aria-label="Exam code" class="inp" id="exam-code-input" placeholder="ABC234" maxlength="6" autocomplete="off" spellcheck="false">
+            <button class="ml-btn ml-btn--primary" id="exam-start-btn" type="submit">Start</button>
           </form>
-          <div id="exam-start-msg" role="alert" style="font-size:12px;color:#fca5a5;display:none;width:100%;margin-top:4px;"></div>
+          <p id="exam-start-msg" class="sd-msg bad" role="alert" style="display:none;"></p>
+          <p class="sd-more"><a href="exam-sit.html?results" id="exam-results-link">My exam results</a></p>
         </div>
 
         <!-- Assignments (students only) -->
-        <div id="assignments-panel" style="display:none;">
-          <div class="section-hdr">My Assignments</div>
+        <div class="sd-box sd-asg" id="assignments-panel" style="display:none;">
+          <h2>My assignments</h2>
           <div class="assignment-tools" id="assignments-tools" role="group" aria-label="Filter and sort assignments"></div>
           <div id="assignments-feed"></div>
         </div>
 
-        <div class="class-panel" id="todo-empty" hidden>
-          <div class="class-panel-text">
-            <div class="class-panel-title">Nothing to do yet</div>
-            <div class="class-panel-sub">Assignments and homework from your teachers appear here, with the ones due soonest first. Join your class below to get them.</div>
-          </div>
+        <div class="sd-box sd-asg" id="todo-empty" hidden>
+          <h2>Nothing to do yet</h2>
+          <p>Assignments and homework from your teachers appear here, with the ones due soonest first. Join your class to get them.</p>
         </div>
+
         <!-- Class join (students only) -->
-        <div class="class-panel" id="class-panel" style="display:none;">
-          <div class="class-panel-text">
-            <div class="class-panel-title">Join a class</div>
-            <div class="class-panel-sub">Enter the invite code your teacher gave you</div>
+        <div class="sd-box sd-join" id="class-panel" style="display:none;">
+          <h2>Join a class</h2>
+          <p>Enter the invite code your teacher gave you.</p>
+          <div class="sd-code">
+            <input aria-label="Class code" class="inp" id="class-code-input" placeholder="ABC12345" maxlength="8" autocomplete="off" spellcheck="false">
+            <button class="ml-btn ml-btn--primary" id="class-join-btn">Join</button>
           </div>
-          <div class="class-input-row">
-            <input aria-label="Class code" class="class-input" id="class-code-input" placeholder="ABC12345" maxlength="8">
-            <button class="class-join-btn" id="class-join-btn">Join</button>
-          </div>
-          <div id="class-join-msg" style="font-size:12px;color:#6ee7b7;display:none;width:100%;margin-top:4px;"></div>
+          <p id="class-join-msg" class="sd-msg" role="status" style="display:none;"></p>
         </div>
 
         <!-- Ask your teacher for help (students only) -->
-        <div id="help-section" style="display:none;">
-          <div class="section-hdr" style="margin-top:36px;">Ask your teacher for help</div>
-          <p id="help-empty-hint" class="empty-hint" style="display:none;">Join a class above to message your teacher.</p>
-          <select aria-label="Choose a class to message" class="class-input help-class-picker" id="help-class-picker" style="display:none;width:100%;text-transform:none;"></select>
+        <div class="sd-box sd-help" id="help-section" style="display:none;">
+          <h2>Ask your teacher for help</h2>
+          <p id="help-empty-hint" class="empty-hint" style="display:none;">Join a class first, then you can message your teacher here.</p>
+          <select aria-label="Choose a class to message" class="inp help-class-picker" id="help-class-picker" style="display:none;"></select>
           <div class="help-chat-box" id="help-chat-panel" style="display:none;">
-            <div class="help-chat-messages" id="help-chat-messages"></div>
+            <div class="help-chat-messages" id="help-chat-messages" tabindex="0" role="log" aria-label="Messages with your teacher"></div>
             <div class="help-chat-input-row">
-              <input aria-label="Type a message" type="text" id="help-chat-input" placeholder="Type a message…" maxlength="1000">
-              <button class="help-chat-send" id="help-chat-send">Send</button>
+              <input aria-label="Type a message" class="inp" type="text" id="help-chat-input" placeholder="Type a message…" maxlength="1000">
+              <button class="ml-btn ml-btn--primary" id="help-chat-send">Send</button>
             </div>
           </div>
         </div>
@@ -649,149 +136,147 @@
 
       <!-- ── My notebook (Study Spellbook): filled by _loadNotebookTab() ── -->
       <section class="dash-tab" id="tab-notebook" role="tabpanel" aria-labelledby="tabbtn-notebook" tabindex="-1" hidden>
-        <div class="class-panel nb-dash-head">
-          <div class="class-panel-text">
-            <div class="class-panel-title" style="display:flex;align-items:center;gap:8px;"><i data-lucide="notebook-pen" style="width:16px;height:16px;"></i>Study Spellbook</div>
-            <div class="class-panel-sub" id="nb-dash-sub">Your notes from every lesson, backed up to your account.</div>
+        <div class="sd-box">
+          <div class="sd-head">
+            <div><h2>Study Spellbook</h2><p id="nb-dash-sub">Your notes from every lesson, backed up to your account.</p></div>
+            <a class="ml-btn ml-btn--primary" id="nb-dash-open" href="notebook.html">Open notebook</a>
           </div>
-          <a class="class-join-btn" id="nb-dash-open" href="notebook.html" style="text-decoration:none;display:inline-flex;align-items:center;">Open notebook</a>
+          <div id="nb-dash-body"><p class="empty-hint">Loading your notebook…</p></div>
         </div>
-        <div id="nb-dash-body"><p class="empty-hint">Loading your notebook…</p></div>
       </section>
 
       <!-- ── Practice: games, revision, tests, friends ── -->
-      <section class="dash-tab" id="tab-practice" role="tabpanel" aria-labelledby="tabbtn-practice" tabindex="-1" hidden>
+      <section class="dash-tab sd-practice" id="tab-practice" role="tabpanel" aria-labelledby="tabbtn-practice" tabindex="-1" hidden>
         <!-- The Arena join -->
-        <div class="class-panel">
-          <div class="class-panel-text">
-            <div class="class-panel-title" style="display:flex;align-items:center;gap:8px;"><i data-lucide="trophy" style="width:16px;height:16px;"></i>Enter The Arena</div>
-            <div class="class-panel-sub">Enter the code your teacher shared to play</div>
-          </div>
-          <div class="class-input-row">
-            <input aria-label="Game code" class="class-input" id="game-code-input" placeholder="ABC123" maxlength="6">
-            <button class="class-join-btn" id="game-join-btn">Join</button>
+        <div class="sd-box sd-arena">
+          <h2>Enter The Arena</h2>
+          <p>Enter the code your teacher shared to play.</p>
+          <div class="sd-code">
+            <input aria-label="Game code" class="inp" id="game-code-input" placeholder="ABC123" maxlength="6" autocomplete="off" spellcheck="false">
+            <button class="ml-btn ml-btn--primary" id="game-join-btn">Join</button>
           </div>
         </div>
 
         <!-- Memory Mirror -->
-        <div class="class-panel">
-          <div class="class-panel-text">
-            <div class="class-panel-title" style="display:flex;align-items:center;gap:8px;"><i data-lucide="layers" style="width:16px;height:16px;"></i>Memory Mirror</div>
-            <div class="class-panel-sub" id="mm-due-sub">Flashcards for exam revision</div>
-          </div>
-          <a class="class-join-btn" href="memory-mirror.html" style="text-decoration:none;display:inline-flex;align-items:center;">Revise</a>
+        <div class="sd-box sd-cards">
+          <h2>Memory Mirror</h2>
+          <p id="mm-due-sub">Flashcards for exam revision</p>
+          <a class="ml-btn" href="memory-mirror.html">Revise<span class="sr-only"> with flashcards</span></a>
         </div>
 
         <!-- Test Tome -->
-        <div class="class-panel">
-          <div class="class-panel-text">
-            <div class="class-panel-title" style="display:flex;align-items:center;gap:8px;"><i data-lucide="book-check" style="width:16px;height:16px;"></i>Test Tome</div>
-            <div class="class-panel-sub">Exam-style practice tests that mark themselves</div>
-          </div>
-          <a class="class-join-btn" href="test-tome.html" style="text-decoration:none;display:inline-flex;align-items:center;">Practise</a>
+        <div class="sd-box sd-cards">
+          <h2>Test Tome</h2>
+          <p>Exam-style practice tests that mark themselves</p>
+          <a class="ml-btn" href="test-tome.html">Practise<span class="sr-only"> with a test</span></a>
         </div>
 
         <!-- Mock exams -->
-        <div class="class-panel">
-          <div class="class-panel-text">
-            <div class="class-panel-title" style="display:flex;align-items:center;gap:8px;"><i data-lucide="file-check" style="width:16px;height:16px;"></i>Grade 12 mock exams</div>
-            <div class="class-panel-sub">Full-length printable papers with marking memos</div>
-          </div>
-          <a class="class-join-btn" href="mock-exams/index.html" style="text-decoration:none;display:inline-flex;align-items:center;">Open</a>
+        <div class="sd-box sd-cards">
+          <h2>Grade 12 mock exams</h2>
+          <p>Full-length printable papers with marking memos</p>
+          <a class="ml-btn" href="mock-exams/index.html">Open<span class="sr-only"> the mock exams</span></a>
         </div>
 
         <!-- Friends + Lesson Invites (students only) -->
-        <div id="social-section" style="display:none;">
-          <div class="section-hdr">Friends</div>
-          <div id="friend-requests-wrap" style="display:none;"></div>
-          <div class="section-sub-label">My friends</div>
-          <div id="friends-list-wrap"></div>
+        <div class="sd-social" id="social-section" style="display:none;">
+          <div class="sd-box">
+            <h2>Friends</h2>
+            <div id="friend-requests-wrap" style="display:none;"></div>
+            <h3 class="sd-h3">My friends</h3>
+            <div id="friends-list-wrap"></div>
 
-          <div class="section-sub-label">Add a friend</div>
-          <div class="friend-card" style="justify-content:space-between;">
-            <div>
-              <div class="friend-sub" style="margin-bottom:3px;">Your friend code — share it with a classmate</div>
-              <div class="friend-name" id="my-friend-code" style="font-family:var(--font-mono);letter-spacing:0.1em;font-size:15px;">——————</div>
+            <h3 class="sd-h3">Add a friend</h3>
+            <div class="friend-card">
+              <div class="friend-own"><span>Your friend code. Share it with a classmate.</span><b id="my-friend-code">—</b></div>
+              <button class="ml-btn" id="copy-friend-code-btn">Copy</button>
             </div>
-            <button class="friend-btn" id="copy-friend-code-btn">Copy</button>
+            <div class="sd-code">
+              <input aria-label="Friend's code" class="inp" id="add-friend-code-input" placeholder="ABC123" maxlength="8" autocomplete="off" spellcheck="false">
+              <button class="ml-btn ml-btn--primary" id="add-friend-code-btn">Add friend</button>
+            </div>
+            <p id="add-friend-msg" class="sd-msg" role="status" style="display:none;"></p>
           </div>
-          <div class="class-input-row" style="margin-top:8px;">
-            <input aria-label="Friend's code" class="class-input" id="add-friend-code-input" placeholder="ABC123" maxlength="8">
-            <button class="class-join-btn" id="add-friend-code-btn">Add Friend</button>
-          </div>
-          <div id="add-friend-msg" style="font-size:12px;margin-top:6px;display:none;"></div>
 
-          <div class="section-hdr" style="margin-top:36px;">
-            Lesson Invites
-            <button class="cta-btn" style="padding:8px 18px;font-size:12px;flex-shrink:0;" onclick="openInviteModal()">+ Invite a friend</button>
+          <div class="sd-box">
+            <div class="sd-head"><h2>Lesson invites</h2><button class="ml-btn ml-btn--primary" onclick="openInviteModal()">Invite a friend</button></div>
+            <div id="invites-incoming-wrap"></div>
+            <h3 class="sd-h3">Sent and in progress</h3>
+            <div id="invites-mine-wrap"></div>
           </div>
-          <div id="invites-incoming-wrap"></div>
-          <div class="section-sub-label">Sent &amp; in progress</div>
-          <div id="invites-mine-wrap"></div>
         </div>
       </section>
 
       <!-- ── Progress: streak, tools, badges, activity ── -->
       <section class="dash-tab" id="tab-progress" role="tabpanel" aria-labelledby="tabbtn-progress" tabindex="-1" hidden>
-        <!-- Streak + heatmap -->
-        <div class="section-hdr">Streak</div>
-        <div class="streak-row">
+        <!-- Streak + the last ten weeks -->
+        <div class="sd-box streak-row">
           <div class="streak-card">
-            <div class="streak-flame"><i data-lucide="flame" style="width:28px;height:28px;"></i></div>
-            <div>
-              <div class="streak-number" id="streak-number">0</div>
-              <div class="streak-label">day streak</div>
-              <div class="streak-best" id="streak-best">Longest: 0 days</div>
-            </div>
+            <h2>Streak</h2>
+            <p class="streak-number"><b id="streak-number">0</b> <span id="streak-label">days in a row</span></p>
+            <p id="streak-best"></p>
           </div>
           <div class="heatmap-card">
-            <div class="heatmap-title">Activity — last 10 weeks</div>
-            <div id="heatmap-grid"></div>
+            <h3 class="sd-h3">Activity in the last 10 weeks</h3>
+            <div id="heatmap-grid" role="img" aria-label=""></div>
+            <p class="hm-sum"><span class="hm-cell active" aria-hidden="true"></span>You learned something on <span id="heatmap-sum"></span>.</p>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="sd-box">
+          <h2>Badges <span class="sd-count" id="badges-count-label"></span></h2>
+          <p id="badges-none" class="empty-hint" hidden>Your first badge comes with your first finished lesson.</p>
+          <ul class="badges-grid" id="badges-grid"></ul>
+          <div id="badges-more" hidden>
+            <h3 class="sd-h3">Still to earn</h3>
+            <ul class="badges-grid" id="badges-locked"></ul>
           </div>
         </div>
 
         <!-- Tool progress -->
-        <div class="section-hdr">Progress by tool</div>
-        <div class="tool-grid" id="tool-grid"></div>
-
-        <!-- Badges -->
-        <div class="section-hdr">Badges <span style="font-size:11px;opacity:0.5;margin-left:4px;" id="badges-count-label"></span></div>
-        <div class="badges-grid" id="badges-grid"></div>
+        <div class="sd-box">
+          <h2>Progress by tool</h2>
+          <div class="tool-grid" id="tool-grid"></div>
+        </div>
 
         <!-- Activity feed -->
-        <div class="section-hdr">Recent activity</div>
-        <div class="feed" id="activity-feed"></div>
+        <div class="sd-box">
+          <h2>Recent activity</h2>
+          <div class="feed" id="activity-feed"></div>
+        </div>
       </section>
 
+      </div>
     </div>
   </main>
 
   <!-- Invite a friend to a lesson -->
-  <div class="ml-modal-overlay" id="invite-modal-overlay">
-    <div class="ml-modal" style="max-width:440px;">
-      <button class="ml-modal-close" id="invite-modal-close"><i data-lucide="x" style="width:15px;height:15px;"></i></button>
-      <div class="ml-modal-title">Invite a friend to a lesson</div>
-      <p class="ml-modal-sub">Pick a friend and a lesson — you'll both earn a shared badge once you've each completed it on your own.</p>
+  <div class="ml-modal-overlay sd-modal" id="invite-modal-overlay">
+    <div class="ml-modal" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+      <h2 class="ml-modal-title" id="invite-title">Invite a friend to a lesson</h2>
+      <p class="ml-modal-sub">Pick a friend and a lesson. You’ll both earn a shared badge once you’ve each completed it on your own.</p>
       <div class="ml-field">
         <label for="invite-friend-select" class="ml-label">Friend</label>
-        <select class="ml-input" id="invite-friend-select"></select>
+        <select class="inp" id="invite-friend-select"></select>
       </div>
       <div class="ml-field">
         <label for="invite-tool-select" class="ml-label">Tool</label>
-        <select class="ml-input" id="invite-tool-select"></select>
+        <select class="inp" id="invite-tool-select"></select>
       </div>
       <div class="ml-field">
         <label for="invite-lesson-select" class="ml-label">Lesson</label>
-        <select class="ml-input" id="invite-lesson-select"></select>
+        <select class="inp" id="invite-lesson-select"></select>
       </div>
-      <button class="ml-submit" id="invite-send-btn">Send Invite</button>
-      <div class="ml-msg" id="invite-msg"></div>
+      <div class="sd-modal-row"><button class="ml-btn ml-btn--primary" id="invite-send-btn">Send invite</button><button class="ml-btn" id="invite-modal-close">Close</button></div>
+      <div class="ml-msg" id="invite-msg" role="status"></div>
     </div>
   </div>
 
   <script src="auth.js"></script>
 <script defer src="require-auth.js"></script>
   <script src="progress.js"></script>
+  <script>window.MLDrawXP = function () {}; // the level and XP are in the side panel, so xp.js adds no chip to the top line</script>
   <script src="xp.js"></script>
   <script src="lesson-catalog.js"></script>
   <script src="assignments.js"></script>
@@ -801,19 +286,24 @@
 
   <script>
     const TOOL_META = {
-      'java-genie':        { icon:'code-2', plain:'Java Drawing', name:'Java Genie',        url:'java-genie.html',              color:'#5b93ff', bg:'rgba(91,147,255,0.18)',   total:1,   unit:'tutorial' },
-      'web-wizard':        { icon:'globe', plain:'Web Page Builder', name:'Web Wizard',        url:'web-wizard.html',              color:'#1fb8dc', bg:'rgba(31,184,220,0.18)',   total:1,   unit:'tutorial' },
-      'code-conjurer':     { icon:'wand-2', plain:'Java for IT', name:'Code Conjurer',     url:'code-conjurer.html',           color:'#9b6bff', bg:'rgba(155,107,255,0.18)',   total:21 },
-      'math-magician':     { icon:'calculator', plain:'Mathematics', name:'Math Magician',     url:'math-magician/index.html',     color:'#9ed43c', bg:'rgba(158,212,60,0.18)',  total:282 },
-      'computer-codex':    { icon:'book-open', plain:'CAT, IT & Coding Lessons', name:'Computer Codex',    url:'computer-codex.html',          color:'#35a6f0', bg:'rgba(53,166,240,0.18)',   total:229 },
-      'ai-oracle':         { icon:'sparkles', plain:'How AI Works', name:'AI Oracle',         url:'ai-oracle.html',               color:'#7a7dff', bg:'rgba(122,125,255,0.18)',  total:18  },
-      'drawing-druid':     { icon:'compass', plain:'Engineering Graphics & Design', name:'Drawing Druid',     url:'drawing-druid/index.html',     color:'#1fc98e', bg:'rgba(31,201,142,0.18)',   total:134, unit:'constructions' },
-      'science-sage':      { icon:'microscope', plain:'Science', name:'Science Sage',      url:'science-sage/index.html',      color:'#4acf6b', bg:'rgba(74,207,107,0.18)',   total:108 },
-      'tech-tower':        { icon:'wrench', plain:'Technology', name:'The Tech Tower',    url:'tech-tower/index.html',        color:'#eda13c', bg:'rgba(237,161,60,0.18)',  total:14  },
-      'robot-realm':       { icon:'cpu', plain:'Robot Simulator', name:'Robot Realm',       url:'robot-realm/index.html',       color:'#ee7544', bg:'rgba(238,117,68,0.18)',   total:4,   unit:'challenges' },
-      'spike-spellcaster': { icon:'bot', plain:'SPIKE Robot Coding', name:'Spike Spellcaster', url:'spike-spellcaster/index.html', color:'#e8c63a', bg:'rgba(232,198,58,0.18)',  total:20,  metric:'code_runs' },
-      'model-mage':        { icon:'box', plain:'Circuits & 3D Design', name:'Model Mage',        url:'model-mage.html',              color:'#17c4c0', bg:'rgba(23,196,192,0.18)',  total:10,  unit:'models' },
+      'java-genie':        { plain:'Java Drawing', name:'Java Genie',        url:'java-genie.html',              color:'#5b93ff',   total:1,   unit:'tutorial' },
+      'web-wizard':        { plain:'Web Page Builder', name:'Web Wizard',        url:'web-wizard.html',              color:'#1fb8dc',   total:1,   unit:'tutorial' },
+      'code-conjurer':     { plain:'Java for IT', name:'Code Conjurer',     url:'code-conjurer.html',           color:'#9b6bff',   total:21 },
+      'math-magician':     { plain:'Mathematics', name:'Math Magician',     url:'math-magician/index.html',     color:'#9ed43c',  total:282 },
+      'computer-codex':    { plain:'CAT, IT & Coding Lessons', name:'Computer Codex',    url:'computer-codex.html',          color:'#35a6f0',   total:229 },
+      'ai-oracle':         { plain:'How AI Works', name:'AI Oracle',         url:'ai-oracle.html',               color:'#7a7dff',  total:18  },
+      'drawing-druid':     { plain:'Engineering Graphics & Design', name:'Drawing Druid',     url:'drawing-druid/index.html',     color:'#1fc98e',   total:134, unit:'constructions' },
+      'science-sage':      { plain:'Science', name:'Science Sage',      url:'science-sage/index.html',      color:'#4acf6b',   total:108 },
+      'tech-tower':        { plain:'Technology', name:'The Tech Tower',    url:'tech-tower/index.html',        color:'#eda13c',  total:14  },
+      'robot-realm':       { plain:'Robot Simulator', name:'Robot Realm',       url:'robot-realm/index.html',       color:'#ee7544',   total:4,   unit:'challenges' },
+      'spike-spellcaster': { plain:'SPIKE Robot Coding', name:'Spike Spellcaster', url:'spike-spellcaster/index.html', color:'#e8c63a',  total:20,  metric:'code_runs' },
+      'model-mage':        { plain:'Circuits & 3D Design', name:'Model Mage',        url:'model-mage.html',              color:'#17c4c0',  total:10,  unit:'models' },
     };
+
+    // Tools with lessons per grade: the lesson list says how many the learner's own grade has.
+    const BY_GRADE = ['math-magician', 'science-sage', 'tech-tower'];
+    // Today in the learner's own time, as YYYY-MM-DD.
+    function _today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
     // ── Readiness guard ──────────────────────────────────────
     // auth.js injects Supabase via a dynamic <script> tag, so
@@ -866,33 +356,30 @@
       if (!window.MagicLabAuth.isLoggedIn()) {
         guestEl.style.display = 'flex';
         dashEl.style.display = 'none';
+        document.documentElement.classList.add('sd-out');
         return;
       }
 
       // Show dashboard shell immediately
       guestEl.style.display = 'none';
-      dashEl.style.display = 'block';
-      console.log('[Dashboard] Dashboard shown, loading data…');
+      dashEl.style.display = 'grid';
+      document.documentElement.classList.remove('sd-out');
 
       const profile = window.MagicLabAuth.getProfile();
-      console.log('[Dashboard] Profile:', profile);
 
-      // Player hero — from profile (already in memory)
-      const initials = profile?.display_name
-        ? profile.display_name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
-        : (profile?.email || '?')[0].toUpperCase();
-      document.getElementById('player-avatar').textContent = initials;
-      document.getElementById('player-name').textContent   = profile?.display_name || profile?.email?.split('@')[0] || 'Student';
-      document.getElementById('player-meta').textContent   = [
-        profile?.grade   ? `Gr ${profile.grade}` : '',
-        profile?.role    || '',
-        profile?.package ? profile.package + ' plan' : '',
-      ].filter(Boolean).join(' · ');
+      const grade = +profile?.grade || 0;
+      if (profile?.role === 'student' && grade && window.WS) WS.madeFor(grade);
+      _setName(profile?.display_name || profile?.email?.split('@')[0] || 'Student');
+      document.getElementById('player-meta').textContent = [
+        grade ? `Grade ${grade}` : '',
+        profile?.role && profile.role !== 'student' ? profile.role[0].toUpperCase() + profile.role.slice(1) : '',
+        profile?.package ? profile.package[0].toUpperCase() + profile.package.slice(1) + ' plan' : '',
+      ].filter(Boolean).join(', ');
 
       _initTabs(profile);
 
       if (profile?.role === 'student') {
-        document.getElementById('class-panel').style.display = 'flex';
+        document.getElementById('class-panel').style.display = 'block';
         document.getElementById('social-section').style.display = 'block';
         document.getElementById('help-section').style.display = 'block';
         _waitFor(() => window.MagicLabSocial).then(_loadSocial).catch(() => {});
@@ -902,24 +389,53 @@
       // Fetch all data — wrap every call so one failure can't blank the page
       const safe = (fn, fallback) => fn().catch(e => { console.warn('[Dashboard]', e); return fallback; });
 
-      const [stats, allProgress, recentEvents, badgeData, activityDates, assignments] = await Promise.all([
+      const [stats, allProgress, recentEvents, badgeData, activityDates, assignments, byGrade] = await Promise.all([
         safe(() => window.MagicLabXP ? window.MagicLabXP.getPlayerStats() : Promise.resolve(null),    null),
         safe(() => window.MagicLabProgress.getAllProgress(),   []),
         safe(() => window.MagicLabProgress.getRecentEvents(20), []),
         safe(() => window.MagicLabXP ? window.MagicLabXP.getBadges() : Promise.resolve({ earned: [], all: [] }), { earned: [], all: [] }),
         safe(() => _getActivityDates(), new Set()),
         safe(() => window.MagicLabAssignments ? window.MagicLabAssignments.getMyAssignments() : Promise.resolve([]), []),
+        safe(async () => {
+          if (!grade || !window.MagicLabProgress.getLessonHistoryByGrade) return {};
+          const r = await Promise.all(BY_GRADE.map(t => window.MagicLabProgress.getLessonHistoryByGrade(t)));
+          return Object.fromEntries(BY_GRADE.map((t, i) => [t, r[i]?.[grade]?.size || 0]));
+        }, {}),
       ]);
-
-      console.log('[Dashboard] Data loaded — stats:', stats, 'progress rows:', allProgress.length);
 
       _renderHero(stats);
       _renderStats(stats, allProgress, badgeData);
       _renderStreak(stats, activityDates);
       _renderAssignments(assignments, profile);
-      _renderTools(allProgress);
+      _renderTools(allProgress, grade, byGrade);
       _renderBadges(badgeData);
       _renderFeed(recentEvents);
+    }
+
+    // The learner's name is the biggest thing on the page: as large as fits the panel, one line per word when it is long.
+    function _setName(name) {
+      const el = document.getElementById('player-name');
+      el.textContent = name;
+      const fit = () => {
+        const room = el.clientWidth;
+        if (!room) return;
+        const wide = innerWidth > 900, top = wide ? 96 : 60, low = wide ? 50 : 34;
+        const set = (s, wrap) => { el.style.fontSize = s + 'px'; el.style.whiteSpace = wrap ? 'normal' : 'nowrap'; };
+        set(100, false);
+        let s = Math.floor(100 * room / el.scrollWidth);
+        if (s >= low) return set(Math.min(s, top), false);
+        const words = name.split(/\s+/), probe = document.createElement('span');
+        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px';
+        el.appendChild(probe);
+        const longest = Math.max(...words.map(w => { probe.textContent = w; return probe.offsetWidth; }));
+        probe.remove();
+        set(Math.max(22, Math.min(Math.floor(98 * room / longest), wide ? 62 : 44)), true);
+      };
+      fit();
+      document.fonts?.ready.then(fit);
+      document.fonts?.addEventListener?.('loadingdone', fit);
+      addEventListener('resize', fit);
+      document.addEventListener('ml-grade', () => setTimeout(fit, 400));
     }
 
     /* ── Tabs ─────────────────────────────────────────────────────────────
@@ -960,8 +476,8 @@
         b.addEventListener('keydown', e => {
           const vis = btns.filter(x => !x.hidden), i = vis.indexOf(b);
           let n = null;
-          if (e.key === 'ArrowRight') n = vis[(i + 1) % vis.length];
-          if (e.key === 'ArrowLeft') n = vis[(i - 1 + vis.length) % vis.length];
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = vis[(i + 1) % vis.length];
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = vis[(i - 1 + vis.length) % vis.length];
           if (e.key === 'Home') n = vis[0];
           if (e.key === 'End') n = vis[vis.length - 1];
           if (n) { e.preventDefault(); _showTab(n.dataset.tab, { focus: true }); }
@@ -975,7 +491,7 @@
     // The number on the To do tab: what's still open, in red when something is overdue.
     function _setTodoCount(assignments) {
       const el = document.getElementById('todo-count');
-      const today = new Date().toISOString().slice(0, 10);
+      const today = _today();
       const open = assignments.filter(a => !a.done);
       const late = open.filter(a => a.due_date && a.due_date < today).length;
       el.hidden = !open.length;
@@ -1012,23 +528,21 @@
       document.getElementById('nb-dash-open').href = open(pages[0] && pages[0].id);
 
       if (failed) {
-        body.innerHTML = `<p class="empty-hint">Your notebook list couldn’t load just now. <a href="notebook.html" style="color:var(--paper)">Open the notebook</a> to see your notes.</p>`;
+        body.innerHTML = `<p class="empty-hint">Your notebook list couldn’t load just now. <a href="notebook.html">Open the notebook</a> to see your notes.</p>`;
         return;
       }
       if (!pro && !pages.length) {
         sub.textContent = 'Study Spellbook is part of the Pro plan.';
         document.getElementById('nb-dash-open').style.display = 'none';
-        body.innerHTML = `<div class="class-panel nb-dash-pro">
-          <div class="class-panel-text">
-            <div class="class-panel-title">Your own notebook, next to every lesson</div>
+        body.innerHTML = `<div class="nb-dash-pro">
+            <h3 class="sd-h3">Your own notebook, next to every lesson</h3>
             <ul>
               <li>Clip text from lessons, with a link back to where it came from</li>
               <li>Type, highlight, and add checklists, tables and links</li>
               <li>A divider for each subject, backed up to your account</li>
               <li>Print a page, a subject or the whole notebook</li>
             </ul>
-          </div>
-          <a class="class-join-btn" href="pricing.html" style="text-decoration:none;display:inline-flex;align-items:center;">Upgrade to Pro</a>
+          <a class="ml-btn ml-btn--primary" href="pricing.html">Upgrade to Pro</a>
         </div>`;
         return;
       }
@@ -1045,14 +559,14 @@
       const ago = iso => {
         const s = (Date.now() - Date.parse(iso)) / 1000;
         if (s < 60) return 'just now';
-        if (s < 3600) return Math.round(s / 60) + ' min ago';
-        if (s < 86400) return Math.round(s / 3600) + ' h ago';
-        if (s < 7 * 86400) return Math.round(s / 86400) + ' d ago';
+        if (s < 3600) return Math.round(s / 60) + ' minutes ago';
+        if (s < 86400) return Math.round(s / 3600) + (Math.round(s / 3600) === 1 ? ' hour ago' : ' hours ago');
+        if (s < 7 * 86400) return Math.round(s / 86400) + (Math.round(s / 86400) === 1 ? ' day ago' : ' days ago');
         return new Date(iso).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
       };
       const divChip = d => {
         const first = pages.find(p => p.divider_id === d.id);
-        return `<a class="nb-dash-divider" href="${open(first && first.id)}"><span class="nb-dash-swatch" style="background:${_esc(d.colour)}"></span>${_esc(d.name)}<span class="n">${counts.get(d.id) || 0}</span></a>`;
+        return `<a class="nb-dash-divider" href="${open(first && first.id)}"><span class="nb-dash-swatch" data-ml-no-theme style="background:${_esc(d.colour)}"></span>${_esc(d.name)}<span class="n">${counts.get(d.id) || 0}</span></a>`;
       };
       const pageRow = p => {
         const d = byId.get(p.divider_id);
@@ -1060,7 +574,7 @@
           <div class="nb-dash-page-main">
             <div class="nb-dash-page-title">${_esc(p.title || 'Untitled page')}</div>
             <div class="nb-dash-page-meta">
-              ${d ? `<span class="div"><span class="nb-dash-swatch" style="background:${_esc(d.colour)}"></span>${_esc(d.name)}</span>` : ''}
+              ${d ? `<span class="div"><span class="nb-dash-swatch" data-ml-no-theme style="background:${_esc(d.colour)}"></span>${_esc(d.name)}</span>` : ''}
               ${p.lesson_title ? `<span>Lesson: ${_esc(p.lesson_title)}</span>` : ''}
             </div>
           </div>
@@ -1068,10 +582,10 @@
         </a>`;
       };
       body.innerHTML = `
-        ${pro ? '' : `<p class="nb-dash-note">Your notes are safe and you can read and print them. Writing in the notebook is part of Pro. <a href="pricing.html" style="color:var(--paper)">Upgrade</a></p>`}
-        <div class="section-hdr">Dividers</div>
+        ${pro ? '' : `<p class="nb-dash-note">Your notes are safe and you can read and print them. Writing in the notebook is part of Pro. <a href="pricing.html">Upgrade</a></p>`}
+        <h3 class="sd-h3">Dividers</h3>
         <div class="nb-dash-dividers">${dividers.filter(d => counts.get(d.id)).map(divChip).join('')}</div>
-        <div class="section-hdr">Recently edited</div>
+        <h3 class="sd-h3">Recently edited</h3>
         ${pages.slice(0, 8).map(pageRow).join('')}`;
     }
 
@@ -1128,7 +642,7 @@
     }
 
     function _renderAssignmentList() {
-      const p = _asgPrefs(), today = new Date().toISOString().slice(0, 10);
+      const p = _asgPrefs(), today = _today();
       const list = _asgAll.filter(a =>
         (!p.cls || a.class_id === p.cls) && (!p.type || _asgType(a) === p.type) &&
         (p.show === 'all' || (p.show === 'done' ? a.done : !a.done)));
@@ -1145,18 +659,21 @@
       }
       const byClass = new Map();
       list.forEach(a => { const k = a.class_id; if (!byClass.has(k)) byClass.set(k, { name: a.className || 'Class', items: [] }); byClass.get(k).items.push(a); });
-      const classes = [...byClass.values()].sort((x, y) => x.name.localeCompare(y.name));
+      // With "Due date" chosen, the class and the kind of work that is due first come first.
+      const first = (x, y) => p.sort === 'title' ? 0 : cmp(x[0], y[0]);
+      byClass.forEach(c => c.items.sort(cmp));
+      const classes = [...byClass.values()].sort((x, y) => first(x.items, y.items) || x.name.localeCompare(y.name));
       feed.innerHTML = classes.map(c => {
         const types = new Map();
         c.items.forEach(a => { const t = _asgType(a); if (!types.has(t)) types.set(t, []); types.get(t).push(a); });
-        const order = [...types.keys()].sort((x, y) => (x === 'written' ? -1 : y === 'written' ? 1 : _asgTypeLabel(x).localeCompare(_asgTypeLabel(y))));
+        const order = [...types.keys()].sort((x, y) => first(types.get(x), types.get(y)) || (x === 'written' ? -1 : y === 'written' ? 1 : _asgTypeLabel(x).localeCompare(_asgTypeLabel(y))));
         const open = c.items.filter(a => !a.done).length, late = c.items.filter(a => !a.done && a.due_date && a.due_date < today).length;
         return `<section class="assignment-class">
           <h3 class="assignment-class-head"><span>${_esc(c.name)}</span>
-            <span class="assignment-class-count">${open ? open + ' to do' : 'all done'}${late ? ` · <span class="late">${late} overdue</span>` : ''}</span></h3>
+            <span class="assignment-class-count">${open ? open + ' to do' : 'all done'}${late ? `, <span class="late">${late} overdue</span>` : ''}</span></h3>
           ${order.map(t => `
-            <div class="assignment-group-label"><span class="assignment-group-dot ${t === 'written' ? 'today' : 'upcoming'}"></span>${_esc(_asgTypeLabel(t))}
-              <span class="assignment-group-count">(${types.get(t).length})</span></div>
+            <h4 class="assignment-group-label">${_esc(_asgTypeLabel(t))}
+              <span class="assignment-group-count">${types.get(t).length}</span></h4>
             ${types.get(t).sort(cmp).map(_renderAssignmentItem).join('')}`).join('')}
         </section>`;
       }).join('');
@@ -1172,15 +689,15 @@
     function _renderAssignmentItem(a) {
       const meta = TOOL_META[a.tool];
       const url  = a.href || meta?.url || `${a.tool}.html`;
-      const name = a.kind === 'written' ? 'Written task' : (meta?.name || a.tool);
+      const today = _today(), late = !a.done && a.due_date && a.due_date < today;
       const statusText = a.kind === 'written'
-        ? (a.returned ? '✓ Marked' : a.done ? '✓ Handed in' : a.status ? 'Draft saved' : 'Not yet')
-        : (a.done ? '✓ Done' : 'Not yet');
-      // Each lesson: a link straight to it, with the learner's recent score and ✓ once done.
+        ? (a.returned ? 'Marked' : a.done ? 'Handed in' : a.status ? 'Draft saved' : 'Not yet')
+        : (a.done ? 'Done' : 'Not yet');
+      // Each lesson: a link straight to it, with the learner's recent score, or "done".
       const tone = p => p == null ? '' : p >= 70 ? ' good' : p >= 50 ? ' warn' : ' crit';
       const lessons = (a.results || []).map(r => {
         const href = _lessonHref(r.ref);
-        const inner = `${_esc(r.topic)}<span class="assignment-lesson-score${tone(r.score)}">${r.done ? '✓' : r.score == null ? '' : r.score + '%'}</span>`;
+        const inner = `${_esc(r.topic)}<span class="assignment-lesson-score${tone(r.score)}">${r.done ? 'done' : r.score == null ? '' : r.score + '%'}</span>`;
         return href ? `<a class="assignment-lesson" href="${href}">${inner}</a>` : `<span class="assignment-lesson">${inner}</span>`;
       }).join('');
       return `
@@ -1189,71 +706,75 @@
             <div class="assignment-item-title">${_esc(a.title)}</div>
             <div class="assignment-item-meta">
               ${a.topics.length ? `<span>${a.topics.length} lesson${a.topics.length > 1 ? 's' : ''}</span>` : ''}
-              ${a.due_date ? `<span class="assignment-item-due${a.overdue ? ' overdue' : ''}">Due ${new Date(a.due_date).toLocaleDateString('en-ZA', { day:'numeric', month:'short' })}</span>` : ''}
-              ${a.score != null ? `<span>score ${a.score}%</span>` : ''}
+              ${a.due_date ? `<span class="assignment-item-due${late ? ' overdue' : ''}">${late ? 'Overdue, was due' : a.due_date === today ? 'Due today,' : 'Due'} ${new Date(a.due_date).toLocaleDateString('en-ZA', { day:'numeric', month:'short' })}</span>` : ''}
+              ${a.score != null ? `<span>Score ${a.score}%</span>` : ''}
             </div>
             ${lessons ? `<div class="assignment-lessons">${lessons}</div>` : ''}
           </div>
           <span class="assignment-item-status ${a.done ? 'done-status' : 'pending-status'}">${statusText}</span>
-          <a href="${url}" class="assignment-item-link">Open →</a>
+          <a href="${url}" class="ml-btn${a.done ? '' : ' ml-btn--primary'} assignment-item-link">Open<span class="sr-only"> ${_esc(a.title)}</span></a>
         </div>`;
     }
 
     function _renderHero(stats) {
-      if (!stats) {
-        // No XP data yet — show zeros
-        document.getElementById('level-num').textContent  = '1';
-        document.getElementById('level-name').textContent = 'Apprentice';
-        document.getElementById('xp-total').textContent   = '0';
-        document.getElementById('xp-bar').style.width     = '0%';
-        document.getElementById('xp-next-label').textContent = '150 XP to Coder';
-        return;
-      }
-      const li = stats.level;
-      document.getElementById('level-num').textContent   = li.level;
-      document.getElementById('level-name').textContent  = li.name;
-      document.getElementById('xp-total').textContent    = stats.xp.toLocaleString();
-      document.getElementById('xp-bar').style.width      = Math.round(li.progress * 100) + '%';
+      const li = stats ? stats.level : { level: 1, name: 'Apprentice', progress: 0, nextXP: 150, xpToNext: 150, nextName: 'Coder' };
+      document.getElementById('level-num').textContent  = li.level;
+      document.getElementById('level-name').textContent = li.name;
+      document.getElementById('xp-total').textContent   = (stats ? stats.xp : 0).toLocaleString('en-ZA');
+      document.getElementById('xp-bar').style.width     = Math.round(li.progress * 100) + '%';
       document.getElementById('xp-next-label').textContent = li.nextXP
-        ? `${li.xpToNext.toLocaleString()} XP to ${li.nextName}`
-        : 'Maximum level reached!';
+        ? `${li.xpToNext.toLocaleString('en-ZA')} XP to go until ${li.nextName}`
+        : 'You have reached the highest level.';
     }
 
     function _renderStats(stats, progress, badgeData) {
       const totalLessons = progress.reduce((s,r) => s + (r.topics_complete || r.lessons_complete || 0), 0);
-      document.getElementById('stat-xp').textContent       = stats ? stats.xp.toLocaleString() : '0';
-      document.getElementById('stat-level-name').textContent = stats ? `Level ${stats.level.level} — ${stats.level.name}` : 'Level 1 — Apprentice';
-      document.getElementById('stat-streak').textContent   = stats ? stats.streak_current : '0';
-      document.getElementById('stat-lessons').textContent  = totalLessons;
-      document.getElementById('stat-badges').textContent   = badgeData.earned.length;
-      document.getElementById('stat-badges-sub').textContent = `of ${badgeData.all.length || 39} total`;
+      document.getElementById('stat-lessons').textContent = totalLessons.toLocaleString('en-ZA');
+      document.getElementById('stat-lessons-sub').textContent = totalLessons === 1 ? 'lesson done' : 'lessons done';
+      document.getElementById('stat-badges').textContent = badgeData.earned.length;
+      document.getElementById('stat-badges-sub').textContent = `of ${badgeData.all.length || 39} badges`;
     }
 
+    // Days are kept as the streak keeps them (xp.js), so the calendar and the streak always agree.
     function _renderStreak(stats, activeDates) {
       const cur  = stats?.streak_current || 0;
       const best = stats?.streak_longest  || 0;
+      const days = n => n + (n === 1 ? ' day' : ' days');
+      document.getElementById('stat-streak').textContent = cur;
+      document.getElementById('stat-streak-sub').textContent = cur === 1 ? 'day in a row' : 'days in a row';
       document.getElementById('streak-number').textContent = cur;
-      document.getElementById('streak-best').textContent   = `Longest: ${best} day${best !== 1 ? 's' : ''}`;
+      document.getElementById('streak-label').textContent  = cur === 1 ? 'day in a row' : 'days in a row';
+      document.getElementById('streak-best').textContent   = best ? `Your longest streak: ${days(best)}` : 'Do one lesson today to start a streak.';
 
-      const grid   = document.getElementById('heatmap-grid');
-      const today  = new Date();
-      const days   = 70;
-      const cells  = [];
-      for (let i = days - 1; i >= 0; i--) {
-        const d = new Date(today);
-        d.setDate(d.getDate() - i);
-        cells.push(d.toISOString().slice(0, 10));
+      const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const now = Date.now(), iso = back => new Date(now - back * 864e5).toISOString().slice(0, 10);
+      const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();
+      const say = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+      // This week, in the side panel
+      const week = [6, 5, 4, 3, 2, 1, 0].map(iso);
+      document.getElementById('week-strip').innerHTML = week.map((d, i) =>
+        `<li class="${activeDates.has(d) ? 'on' : ''}${i === 6 ? ' today' : ''}"><span aria-hidden="true">${DAY[dow(d)][0]}</span><span class="sr-only">${i === 6 ? 'Today' : DAY[dow(d)]}: ${activeDates.has(d) ? 'you learned something' : i === 6 ? 'nothing yet' : 'no activity'}</span></li>`).join('');
+
+      // The last ten weeks: one column per week, Monday at the top
+      const cells = Array.from({ length: 70 }, (_, i) => iso(69 - i));
+      const lead = (dow(cells[0]) + 6) % 7, cols = Math.ceil((lead + cells.length) / 7);
+      const on = cells.filter(d => activeDates.has(d)).length;
+      let html = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, r) => `<span class="hm-day" style="grid-area:${r + 2}/1">${d}</span>`).join('');
+      let month = '';
+      for (let c = 0; c < cols; c++) {
+        const d = cells[Math.max(0, c * 7 - lead)], m = new Date(d + 'T00:00:00Z').toLocaleDateString('en-ZA', { month: 'short', timeZone: 'UTC' });
+        if (m !== month && c < cols - 1) { html += `<span class="hm-month" style="grid-area:1/${c + 2}">${m}</span>`; month = m; }
       }
-      const rows = [];
-      for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
-      const todayStr = today.toISOString().slice(0, 10);
-
-      grid.innerHTML = rows.map(row =>
-        `<div class="hm-row">${row.map(d => {
-          const cls = activeDates.has(d) ? 'hm-cell active' : 'hm-cell';
-          return `<div class="${cls}${d === todayStr ? ' today' : ''}" title="${d}"></div>`;
-        }).join('')}</div>`
-      ).join('');
+      html += cells.map((d, i) => {
+        const p = lead + i, a = activeDates.has(d);
+        return `<span class="hm-cell${a ? ' active' : ''}${i === 69 ? ' today' : ''}" style="grid-area:${p % 7 + 2}/${Math.floor(p / 7) + 2}" title="${say(d)}${a ? ': you learned something' : ''}"></span>`;
+      }).join('');
+      const grid = document.getElementById('heatmap-grid');
+      grid.style.setProperty('--cols', cols);
+      grid.innerHTML = html;
+      grid.setAttribute('aria-label', `You learned something on ${on} of the last 70 days.`);
+      document.getElementById('heatmap-sum').textContent = `${on} of the last 70 days`;
     }
 
     async function _getActivityDates() {
@@ -1278,10 +799,15 @@
       }
     }
 
-    function _renderTools(progress) {
-      const grid = document.getElementById('tool-grid');
+    // How many lessons a grade has in a tool, from the lesson list (lesson-catalog.js).
+    function _gradeTotal(tool, grade) {
+      return (window.ML_LESSON_CATALOG?.[tool] || []).reduce((n, g) => n + g.lessons.filter(l => +(/^\w+:(\d+):/.exec(l.ref || '') || [])[1] === grade).length, 0);
+    }
+
+    function _renderTools(progress, grade, byGrade) {
       const map  = Object.fromEntries(progress.map(r => [r.tool, r]));
-      grid.innerHTML = Object.keys(TOOL_META).map(toolId => {
+      const n = x => x.toLocaleString('en-ZA');
+      const cards = Object.keys(TOOL_META).map(toolId => {
         const meta = TOOL_META[toolId];
         const row  = map[toolId] || {};
         const runs = row.code_runs || 0;
@@ -1289,98 +815,141 @@
         // Sandbox tools with no fixed lesson curriculum (Spike Spellcaster)
         // track progress by programs run instead — same card, different metric.
         const isRunsBased = meta.metric === 'code_runs';
-        const done = isRunsBased ? runs : (row.topics_complete || row.lessons_complete || 0);
-        const unit = meta.unit || (isRunsBased ? 'runs' : 'lessons');
-        const pct  = Math.min(100, Math.round((done / meta.total) * 100));
+        const all  = isRunsBased ? runs : (row.topics_complete || row.lessons_complete || 0);
+        const mine = grade && BY_GRADE.includes(toolId) ? _gradeTotal(toolId, grade) : 0;
+        const total = mine || (BY_GRADE.includes(toolId) ? (window.ML_LESSON_CATALOG?.[toolId] || []).reduce((s, g) => s + g.lessons.length, 0) : 0) || meta.total;
+        const done = mine ? Math.min(mine, byGrade[toolId] || 0) : all;
+        const unit = meta.unit || (isRunsBased ? 'programs run' : 'lessons');
+        const pct  = Math.min(100, Math.round((done / total) * 100));
 
         const qCorr = row.quiz_correct || 0;
         const qTot  = row.quiz_total   || 0;
-        const qAcc  = qTot > 0 ? Math.round((qCorr / qTot) * 100) : null;
-        const last  = row.last_active
-          ? new Date(row.last_active).toLocaleDateString('en-ZA', { month: 'short', day: 'numeric' })
-          : null;
-        return `
-          <div class="tool-card">
-            <div class="tc-header">
-              <div class="tc-icon-wrap" style="background:${meta.bg};">${meta.icon ? `<i data-lucide="${meta.icon}" style="width:20px;height:20px"></i>` : ''}</div>
-              <span class="tc-name">${_esc(meta.plain || meta.name)}${meta.plain ? `<small style="display:block;font-size:12px;font-weight:500;opacity:.8">${meta.name}</small>` : ''}</span>
-              ${last ? `<span class="tc-last">${last}</span>` : ''}
-            </div>
-            <div class="tc-bar-outer">
-              <div class="tc-bar-fill" style="width:${pct}%;background:${meta.color}"></div>
-            </div>
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">${done} / ${meta.total} ${unit}${pct > 0 ? ` · ${pct}%` : ''}</div>
-            <div class="tc-stats">
-              <div><div class="tc-stat-val">${done}</div><div class="tc-stat-lbl">${isRunsBased ? 'Runs' : 'Lessons'}</div></div>
-              ${qAcc !== null ? `<div><div class="tc-stat-val">${qAcc}%</div><div class="tc-stat-lbl">Quiz</div></div>` : ''}
-              ${!isRunsBased && runs ? `<div><div class="tc-stat-val">${runs}</div><div class="tc-stat-lbl">Runs</div></div>` : ''}
-            </div>
-            <a href="${meta.url}" class="tc-launch">${done > 0 ? 'Continue →' : 'Start →'}</a>
-          </div>`;
-      }).join('');
-      window.lucide?.createIcons();
+        const facts = [];
+        if (mine && all > done) facts.push(`${n(all)} done in all grades`);
+        if (qTot) facts.push(`${Math.round((qCorr / qTot) * 100)}% of quiz answers right`);
+        if (!isRunsBased && runs) facts.push(`${n(runs)} program${runs === 1 ? '' : 's'} run`);
+        if (row.last_active) facts.push('Last used ' + new Date(row.last_active).toLocaleDateString('en-ZA', { month: 'short', day: 'numeric' }));
+        const started = all > 0 || qTot > 0 || runs > 0;
+        return { started, last: row.last_active || '', html: `
+          <article class="tool-card">
+            <h3 class="tc-name">${_esc(meta.plain || meta.name)}</h3>
+            <p class="tc-own">${_esc(meta.name)}</p>
+            <div class="tc-bar" aria-hidden="true"><i data-ml-no-theme style="width:${pct}%;background:${meta.color}"></i></div>
+            <p class="tc-count"><b>${n(done)}</b> of ${n(total)} ${mine ? `Grade ${grade} lesson${mine === 1 ? '' : 's'}` : total === 1 ? unit.replace(/s$/, '') : unit}</p>
+            ${facts.length ? `<ul class="tc-facts">${facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+            <a href="${meta.url}" class="ml-btn tc-launch">${started ? 'Continue' : 'Start'}<span class="sr-only"> ${_esc(meta.plain || meta.name)}</span></a>
+          </article>` };
+      });
+      const on = cards.filter(c => c.started).sort((a, b) => b.last.localeCompare(a.last)), off = cards.filter(c => !c.started);
+      document.getElementById('tool-grid').innerHTML = on.concat(off).map(c => c.html).join('');
+    }
+
+    /* A badge is a shape and a number. The shape says what it was earned for: lessons, XP, a level, a streak,
+       quizzes, programs, one tool, many tools, or a friend. The number is how many. Three badges have levels (xp.js). */
+    const BADGE = {
+      lessons:        ['#6fdc8c', '<circle cx="50" cy="50" r="43"/>'],
+      xp:             ['#ffd23f', '<path d="M50 3l11 14 17-6 3 18 18 3-6 17 14 11-14 11 6 17-18 3-3 18-17-6-11 14-11-14-17 6-3-18-18-3 6-17L-7 60"/>'],
+      level:          ['#c3a8ff', '<path d="M50 5l40 13v28c0 24-16 41-40 50C26 87 10 70 10 46V18z"/>'],
+      streak:         ['#ff9a62', '<path d="M50 4l40 23v46L50 96 10 73V27z"/>'],
+      quiz_perfect:   ['#ff9db6', '<path d="M30 70l-10 28 16-5 10 7 4-14 4 14 10-7 16 5-10-28z"/><circle cx="50" cy="42" r="38"/>'],
+      code_runs:      ['#6fd6ee', '<path d="M50 3l47 47-47 47L3 50z"/>'],
+      tool_lessons:   ['', '<path d="M8 8h84v84H8z"/>'],
+      tool_code_runs: ['', '<path d="M8 8h84v84H8z"/>'],
+      tools_used:     ['#b5e35c', '<path d="M50 4l45 34-17 55H22L5 38z"/>'],
+      duo_lessons:    ['#9dbdff', '<path d="M50 23.4A31 31 0 1 0 50 76.6A31 31 0 1 0 50 23.4z"/>'],
+    };
+    (function () { // a star with twelve points
+      let d = '';
+      for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, r = i % 2 ? 37 : 48; d += (i ? 'L' : 'M') + (50 + r * Math.sin(a)).toFixed(1) + ' ' + (50 - r * Math.cos(a)).toFixed(1); }
+      BADGE.xp[1] = `<path d="${d}z"/>`;
+    })();
+    // Bronze, silver and gold are medals; diamond is a cut stone. The number is the lessons that level takes.
+    const METAL = ['#dd9a62', '#cdd6de', '#ffd23f', '#8fe6ff'];
+    function _levelArt(lv) {
+      const n = Math.max(1, lv.n), v = lv.n ? lv.at : lv.nextAt;
+      const gem = n === 4, size = String(v).length > 2 ? 28 : 34;
+      const shape = gem ? '<path d="M24 6h52l21 28-47 63L3 34z"/><path class="cut" d="M3 34h94M24 6l12 28L50 6l14 28L76 6"/>'
+        : '<path d="M30 4h40l26 26v40L70 96H30L4 70V30z"/><path class="cut" d="M33 12h34l21 21v34L67 88H33L12 67V33z"/>';
+      return `<svg class="badge-art" viewBox="-3 -1 106 104" aria-hidden="true" data-ml-no-theme style="--b:${METAL[n - 1]}"><g>${shape}</g><text x="50" y="${gem ? 54 : 51}" font-size="${gem ? 26 : size}">${v}</text></svg>`;
+    }
+    function _badgeArt(badge) {
+      if (badge.level) return _levelArt(badge.level);
+      const c = badge.criteria || {}, b = BADGE[c.type] || BADGE.lessons;
+      const colour = b[0] || TOOL_META[c.tool]?.color || '#9dbdff';
+      const v = c.type === 'quiz_perfect' && c.value === 1 ? '100%' : c.value >= 1000 ? c.value / 1000 + 'k' : String(c.value ?? '');
+      const size = v.length > 3 ? 25 : v.length > 2 ? 30 : 38;
+      return `<svg class="badge-art" viewBox="-3 -1 106 104" aria-hidden="true" data-ml-no-theme style="--b:${colour}"><g>${b[1]}</g><text x="50" y="${c.type === 'quiz_perfect' ? 42 : 51}" font-size="${size}">${v}</text></svg>`;
     }
 
     function _renderBadges({ earned, all }) {
+      const grid = document.getElementById('badges-grid'), rest = document.getElementById('badges-locked');
       if (!all || !all.length) {
-        document.getElementById('badges-grid').innerHTML =
-          '<p style="font-size:13px;color:var(--muted);grid-column:1/-1;">Deploy xp.js to enable badges.</p>';
+        grid.innerHTML = '<p class="empty-hint">Your badges couldn’t load just now. Refresh the page to try again.</p>';
+        rest.innerHTML = ''; document.getElementById('badges-more').hidden = true;
         return;
       }
-      const earnedIds = new Set(earned.map(b => b.id));
-      const earnedMap = Object.fromEntries(earned.map(b => [b.id, b.earned_at]));
-      document.getElementById('badges-count-label').textContent = `${earned.length} / ${all.length}`;
-      document.getElementById('badges-grid').innerHTML = all.map(badge => {
-        const isEarned = earnedIds.has(badge.id);
-        const dt = isEarned && earnedMap[badge.id]
-          ? new Date(earnedMap[badge.id]).toLocaleDateString('en-ZA', { month: 'short', day: 'numeric', year: '2-digit' })
+      const earnedMap = Object.fromEntries(earned.map(b => [b.id, b.earned_at || '']));
+      document.getElementById('badges-count-label').textContent = `${earned.length} of ${all.length}`;
+      const _levelText = b => {
+        const lv = b.level, more = lv.nextAt - lv.count;
+        const goal = lv.next ? `${lv.n ? '' : `Bronze at ${lv.nextAt} ${b.what} lessons. `}${more} more ${more === 1 ? 'lesson' : 'lessons'} to go${lv.n ? ` for ${lv.next}` : ''}` : 'The highest level';
+        return `${lv.n ? `<span class="badge-date">${lv.name}: ${lv.at} ${_esc(b.what)} lessons</span>` : ''}<span class="badge-desc">${_esc(goal)}</span>`;
+      };
+      const card = badge => {
+        const isEarned = badge.id in earnedMap;
+        const dt = earnedMap[badge.id]
+          ? new Date(earnedMap[badge.id]).toLocaleDateString('en-ZA', { month: 'short', day: 'numeric', year: 'numeric' })
           : null;
         return `
-          <div class="badge-card ${isEarned ? 'earned' : 'locked'}">
-            <span class="badge-icon">${badge.icon}</span>
-            <div class="badge-name">${badge.name}</div>
-            <div class="badge-desc">${badge.desc}</div>
-            ${dt ? `<div class="badge-date">${dt}</div>` : ''}
-          </div>`;
-      }).join('');
+          <li class="badge-card ${isEarned ? 'earned' : 'locked'}">
+            ${_badgeArt(badge)}
+            ${badge.level ? `<span class="badge-steps" aria-hidden="true" data-ml-no-theme>${METAL.map((m, i) => `<i${i < badge.level.n ? ` style="background:${m}"` : ''}></i>`).join('')}</span>` : ''}
+            <span class="badge-name">${_esc(badge.name)}</span>
+            ${badge.level ? _levelText(badge) : `<span class="badge-desc">${_esc(badge.desc)}</span>
+            ${dt ? `<span class="badge-date">Earned ${dt}</span>` : ''}`}
+          </li>`;
+      };
+      const got = all.filter(b => b.id in earnedMap).sort((a, b) => !!b.level - !!a.level || earnedMap[b.id].localeCompare(earnedMap[a.id])), left = all.filter(b => !(b.id in earnedMap));
+      grid.innerHTML = got.length ? got.map(card).join('') : '';
+      document.getElementById('badges-none').hidden = !!got.length;
+      document.getElementById('badges-more').hidden = !left.length;
+      rest.innerHTML = left.map(card).join('');
     }
 
     function _renderFeed(events) {
       const feed = document.getElementById('activity-feed');
       if (!events.length) {
-        feed.innerHTML = '<p style="font-size:14px;color:var(--muted);padding:12px 0;">No activity yet — head to a tool to get started!</p>';
+        feed.innerHTML = '<p class="empty-hint">Nothing here yet. Start a lesson and it will show up here.</p>';
         return;
       }
       const meta = {
-        'lesson_complete': { color: '#4acf7f', label: 'Completed lesson' },
-        'xp_earned':       { color: '#7c6dfa', label: 'XP earned' },
-        'quiz_correct':    { color: '#4acf7f', label: 'Quiz correct' },
-        'quiz_wrong':      { color: '#ef5b5b', label: 'Quiz incorrect' },
-        'quiz_perfect':    { color: '#f5b23d', label: 'Perfect quiz' },
-        'code_run':        { color: '#c4baff', label: 'Ran code' },
-        'topic_started':   { color: '#67e8f9', label: 'Started topic' },
-        'example_loaded':  { color: '#fbbf24', label: 'Loaded example' },
+        'lesson_complete': 'Completed lesson',
+        'xp_earned':       'XP earned',
+        'quiz_correct':    'Quiz correct',
+        'quiz_wrong':      'Quiz incorrect',
+        'quiz_perfect':    'Perfect quiz',
+        'code_run':        'Ran code',
+        'topic_started':   'Started topic',
+        'example_loaded':  'Loaded example',
       };
-      feed.innerHTML = events.map(ev => {
-        const em   = meta[ev.event_type] || { color: '#94a3b8', label: ev.event_type };
-        const tool = TOOL_META[ev.tool]  || {};
-        const time = new Date(ev.created_at).toLocaleString('en-ZA', {
-          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-        });
-        const xpPart = ev.score && ev.event_type === 'xp_earned'
-          ? `<span class="feed-xp">+${ev.score} XP</span>` : '';
-        const topic = ev.topic && ev.event_type !== 'xp_earned' ? ` — ${ev.topic}` : '';
-        return `
-          <div class="feed-item">
-            <div class="feed-dot" style="background:${em.color}"></div>
-            <span class="feed-text">
-              ${tool.icon ? `<i data-lucide="${tool.icon}" style="width:13px;height:13px;vertical-align:-2px"></i>` : ''} <strong>${tool.name || ev.tool}</strong>: ${em.label}${topic}
-            </span>
-            ${xpPart}
-            <span class="feed-time">${time}</span>
-          </div>`;
-      }).join('');
-      window.lucide?.createIcons();
+      // some tools store a lesson by its short id: show its real name
+      const label = (tool, topic) => {
+        for (const g of window.ML_LESSON_CATALOG?.[tool] || []) for (const l of g.lessons) if (l.value === topic) return l.label;
+        return topic;
+      };
+      const day = d => d.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' });
+      const today = day(new Date()), yesterday = day(new Date(Date.now() - 864e5));
+      const days = new Map();
+      events.forEach(ev => { const k = day(new Date(ev.created_at)); if (!days.has(k)) days.set(k, []); days.get(k).push(ev); });
+      feed.innerHTML = [...days].map(([k, list]) => `
+        <h3 class="feed-day">${k === today ? 'Today' : k === yesterday ? 'Yesterday' : k}</h3>
+        <ul class="feed-list">${list.map(ev => {
+          const what = meta[ev.event_type] || String(ev.event_type).replace(/_/g, ' ');
+          const topic = ev.topic && ev.event_type !== 'xp_earned' ? ': ' + label(ev.tool, ev.topic) : '';
+          const xp = ev.score && ev.event_type === 'xp_earned' ? `<b class="feed-xp">+${+ev.score} XP</b>` : '';
+          return `<li class="feed-item"><span class="feed-time">${new Date(ev.created_at).toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' })}</span>
+            <span class="feed-text">${_esc(what + topic)}<span class="feed-tool">${_esc(TOOL_META[ev.tool]?.plain || TOOL_META[ev.tool]?.name || ev.tool || '')}</span></span>${xp}</li>`;
+        }).join('')}</ul>`).join('');
     }
 
     // Class join
@@ -1394,8 +963,19 @@
         btn.disabled = false; btn.textContent = 'Join';
         const msg = document.getElementById('class-join-msg');
         msg.style.display = 'block';
-        if (error) { msg.style.color = '#f87171'; msg.textContent = error.message; }
-        else       { msg.style.color = '#6ee7b7'; msg.textContent = `✓ Joined ${data.name}!`; }
+        msg.className = 'sd-msg ' + (error ? 'bad' : 'good');
+        msg.textContent = error ? error.message : `You have joined ${data.name}.`;
+        if (error) return;
+        document.getElementById('class-code-input').value = '';
+        // the new class brings its assignments and its teacher
+        try {
+          const list = await window.MagicLabAssignments?.getMyAssignments();
+          if (list) _renderAssignments(list, window.MagicLabAuth.getProfile());
+          if (window.MagicLabHelpChat) await _initHelpChat();
+        } catch (e) { console.warn('[Dashboard]', e); }
+      });
+      document.getElementById('class-code-input')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('class-join-btn').click();
       });
       document.getElementById('game-join-btn')?.addEventListener('click', () => {
         const code = document.getElementById('game-code-input').value.trim();
@@ -1411,7 +991,6 @@
         const due = mm ? Object.values(mm.cards).filter(r => r.due <= Date.now()).length : 0;
         if (due) document.getElementById('mm-due-sub').textContent = `${due} card${due === 1 ? '' : 's'} due for review`;
       } catch (e) {}
-      lucide.createIcons();
 
       // Add-friend-by-code wiring
       document.getElementById('add-friend-code-btn')?.addEventListener('click', _addFriendByCode);
@@ -1420,11 +999,11 @@
       });
       document.getElementById('copy-friend-code-btn')?.addEventListener('click', () => {
         const code = document.getElementById('my-friend-code').textContent;
-        if (!code || code === '——————') return;
+        if (!code || code === '—') return;
         navigator.clipboard?.writeText(code);
         const btn = document.getElementById('copy-friend-code-btn');
         const old = btn.textContent;
-        btn.textContent = 'Copied!';
+        btn.textContent = 'Copied';
         setTimeout(() => { btn.textContent = old; }, 1200);
       });
 
@@ -1432,6 +1011,14 @@
       document.getElementById('invite-modal-close')?.addEventListener('click', closeInviteModal);
       document.getElementById('invite-modal-overlay')?.addEventListener('click', e => {
         if (e.target.id === 'invite-modal-overlay') closeInviteModal();
+      });
+      document.addEventListener('keydown', e => {
+        const box = document.getElementById('invite-modal-overlay');
+        if (!box.classList.contains('ml-open')) return;
+        if (e.key === 'Escape') { closeInviteModal(); return; }
+        if (e.key !== 'Tab') return;
+        const f = [...box.querySelectorAll('button,select')].filter(x => !x.disabled), i = f.indexOf(document.activeElement);
+        if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
       });
       document.getElementById('invite-tool-select')?.addEventListener('change', _populateInviteLessonSelect);
       document.getElementById('invite-send-btn')?.addEventListener('click', _sendInvite);
@@ -1446,9 +1033,6 @@
     // ── Small helpers ────────────────────────────────────────
     function _esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-    function _initials(name) {
-      return (name || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
     }
     // Polls `check` until it returns truthy or `timeoutMs` elapses — used
     // for scripts (social.js, help-chat.js) that attach their public API
@@ -1477,7 +1061,7 @@
         window.MagicLabSocial.getMyLessonInvites(),
       ]);
       _myFriends = friends;
-      document.getElementById('my-friend-code').textContent = code || '——————';
+      document.getElementById('my-friend-code').textContent = code || '—';
       _renderFriendRequests(incoming);
       _renderFriendsList(friends);
       _renderLessonInvites(invites);
@@ -1487,29 +1071,35 @@
       const wrap = document.getElementById('friend-requests-wrap');
       if (!incoming.length) { wrap.style.display = 'none'; wrap.innerHTML = ''; return; }
       wrap.style.display = 'block';
-      wrap.innerHTML = `<div class="section-sub-label">Friend requests (${incoming.length})</div>` +
+      wrap.innerHTML = `<h3 class="sd-h3">Friend requests (${incoming.length})</h3>` +
         incoming.map(r => `
           <div class="friend-card">
-            <div class="friend-avatar">${_initials(r.displayName)}</div>
             <div class="friend-name">${_esc(r.displayName)}</div>
-            <button class="friend-btn accept" onclick="_acceptFriendReq('${r.friendshipId}')">Accept</button>
-            <button class="friend-btn decline" onclick="_removeFriendship('${r.friendshipId}')">Decline</button>
+            <button class="ml-btn ml-btn--primary" onclick="_acceptFriendReq('${r.friendshipId}')">Accept</button>
+            <button class="ml-btn" onclick="_removeFriendship('${r.friendshipId}')">Decline</button>
           </div>`).join('');
     }
 
     function _renderFriendsList(friends) {
       const wrap = document.getElementById('friends-list-wrap');
       if (!friends.length) {
-        wrap.innerHTML = '<p class="empty-hint">No friends yet — share your friend code below to get started.</p>';
+        wrap.innerHTML = '<p class="empty-hint">No friends yet. Share your friend code to get started.</p>';
         return;
       }
       wrap.innerHTML = friends.map(f => `
         <div class="friend-card">
-          <div class="friend-avatar">${_initials(f.displayName)}</div>
           <div class="friend-name">${_esc(f.displayName)}</div>
-          <button class="friend-btn primary" onclick="openInviteModal('${f.id}')">Invite to a lesson</button>
-          <button class="friend-btn" onclick="_removeFriendship('${f.friendshipId}')" title="Unfriend"><i data-lucide="x" style="width:12px;height:12px;"></i></button>
+          <button class="ml-btn" onclick="openInviteModal('${f.id}')">Invite to a lesson</button>
+          <button class="ml-btn sd-quiet" onclick="_askRemove(this, '${f.friendshipId}')" aria-label="Remove ${_esc(f.displayName)} as a friend">Remove</button>
         </div>`).join('');
+    }
+
+    // Removing a friend can't be undone from here, so the button asks once more.
+    function _askRemove(btn, friendshipId) {
+      if (btn.dataset.sure) { _removeFriendship(friendshipId); return; }
+      btn.dataset.sure = '1'; btn.textContent = 'Really remove?';
+      btn.setAttribute('aria-label', 'Really remove? Choose again to remove this friend');
+      setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.textContent = 'Remove'; } }, 6000);
     }
 
     // Shared feedback slot for every social action, not just "add friend" —
@@ -1520,7 +1110,7 @@
     function _showSocialMsg(text, isError) {
       const msg = document.getElementById('add-friend-msg');
       msg.style.display = 'block';
-      msg.style.color = isError ? '#f87171' : '#6ee7b7';
+      msg.className = 'sd-msg ' + (isError ? 'bad' : 'good');
       msg.textContent = text;
     }
 
@@ -1531,36 +1121,36 @@
       const btn = document.getElementById('add-friend-code-btn');
       btn.disabled = true; btn.textContent = 'Adding…';
       const { error } = await window.MagicLabSocial.addFriendByCode(code);
-      btn.disabled = false; btn.textContent = 'Add Friend';
+      btn.disabled = false; btn.textContent = 'Add friend';
       if (error) { _showSocialMsg(error.message, true); return; }
-      _showSocialMsg('Friend request sent!', false);
+      _showSocialMsg('Friend request sent.', false);
       input.value = '';
       await _loadSocial();
     }
 
     async function _acceptFriendReq(friendshipId) {
       const { error } = await window.MagicLabSocial.acceptFriendRequest(friendshipId);
-      if (error) _showSocialMsg("Couldn't accept that request — it may already have been withdrawn.", true);
+      if (error) _showSocialMsg("Couldn't accept that request. It may already have been withdrawn.", true);
       await _loadSocial();
     }
     async function _removeFriendship(friendshipId) {
       const { error } = await window.MagicLabSocial.removeFriendship(friendshipId);
-      if (error) _showSocialMsg('Something went wrong — please try again.', true);
+      if (error) _showSocialMsg('Something went wrong. Please try again.', true);
       await _loadSocial();
     }
 
     function _renderLessonInvites({ incoming, mine }) {
       const inWrap = document.getElementById('invites-incoming-wrap');
       inWrap.innerHTML = !incoming.length ? '' :
-        `<div class="section-sub-label">Invites for you (${incoming.length})</div>` +
+        `<h3 class="sd-h3">Invites for you (${incoming.length})</h3>` +
         incoming.map(inv => `
           <div class="invite-item">
             <div class="invite-item-main">
               <div class="invite-item-title">${_esc(inv.otherName)} invited you to complete a lesson together</div>
-              <div class="invite-item-meta">${TOOL_META[inv.tool]?.icon ? `<i data-lucide="${TOOL_META[inv.tool].icon}" style="width:13px;height:13px;vertical-align:-2px"></i>` : ''} ${_esc(TOOL_META[inv.tool]?.name || inv.tool)} — ${_esc(inv.topic)}</div>
+              <div class="invite-item-meta">${_esc(TOOL_META[inv.tool]?.name || inv.tool)}: ${_esc(inv.topic)}</div>
             </div>
-            <button class="friend-btn accept" onclick="_acceptInvite('${inv.id}')">Accept</button>
-            <button class="friend-btn decline" onclick="_removeInvite('${inv.id}')">Decline</button>
+            <button class="ml-btn ml-btn--primary" onclick="_acceptInvite('${inv.id}')">Accept</button>
+            <button class="ml-btn" onclick="_removeInvite('${inv.id}')">Decline</button>
           </div>`).join('');
 
       const mineWrap = document.getElementById('invites-mine-wrap');
@@ -1568,30 +1158,31 @@
         mineWrap.innerHTML = '<p class="empty-hint">No lesson invites sent yet.</p>';
         return;
       }
-      const statusLabel = { pending: 'Waiting…', accepted: 'In progress', completed: '✓ Done together' };
+      const statusLabel = { pending: 'Waiting for an answer', accepted: 'In progress', completed: 'Done together' };
       mineWrap.innerHTML = mine.map(inv => `
         <div class="invite-item">
           <div class="invite-item-main">
             <div class="invite-item-title">${inv.isInviter ? `You invited ${_esc(inv.otherName)}` : `With ${_esc(inv.otherName)}`}</div>
-            <div class="invite-item-meta">${TOOL_META[inv.tool]?.icon ? `<i data-lucide="${TOOL_META[inv.tool].icon}" style="width:13px;height:13px;vertical-align:-2px"></i>` : ''} ${_esc(TOOL_META[inv.tool]?.name || inv.tool)} — ${_esc(inv.topic)}</div>
+            <div class="invite-item-meta">${_esc(TOOL_META[inv.tool]?.name || inv.tool)}: ${_esc(inv.topic)}</div>
           </div>
           <span class="invite-status ${inv.status}">${statusLabel[inv.status] || inv.status}</span>
         </div>`).join('');
-      window.lucide?.createIcons();
     }
 
     async function _acceptInvite(id) {
       const { error } = await window.MagicLabSocial.acceptLessonInvite(id);
-      if (error) _showSocialMsg("Couldn't accept that invite — it may already have been withdrawn.", true);
+      if (error) _showSocialMsg("Couldn't accept that invite. It may already have been withdrawn.", true);
       await _loadSocial();
     }
     async function _removeInvite(id) {
       const { error } = await window.MagicLabSocial.removeLessonInvite(id);
-      if (error) _showSocialMsg('Something went wrong — please try again.', true);
+      if (error) _showSocialMsg('Something went wrong. Please try again.', true);
       await _loadSocial();
     }
 
+    let _inviteFrom = null;
     function openInviteModal(prefillFriendId) {
+      _inviteFrom = document.activeElement;
       const sel = document.getElementById('invite-friend-select');
       sel.innerHTML = _myFriends.length
         ? _myFriends.map(f => `<option value="${f.id}">${_esc(f.displayName)}</option>`).join('')
@@ -1600,9 +1191,11 @@
       _populateInviteToolSelect();
       document.getElementById('invite-msg').className = 'ml-msg';
       document.getElementById('invite-modal-overlay').classList.add('ml-open');
+      setTimeout(() => sel.focus(), 60);
     }
     function closeInviteModal() {
       document.getElementById('invite-modal-overlay').classList.remove('ml-open');
+      if (_inviteFrom?.isConnected) _inviteFrom.focus();
     }
     function _populateInviteToolSelect() {
       const toolSel = document.getElementById('invite-tool-select');
@@ -1631,9 +1224,9 @@
       const btn = document.getElementById('invite-send-btn');
       btn.disabled = true; btn.textContent = 'Sending…';
       const { error } = await window.MagicLabSocial.sendLessonInvite(friendId, tool, topic);
-      btn.disabled = false; btn.textContent = 'Send Invite';
+      btn.disabled = false; btn.textContent = 'Send invite';
       if (error) { msg.textContent = error.message; msg.className = 'ml-msg ml-show ml-msg-error'; return; }
-      msg.textContent = 'Invite sent!'; msg.className = 'ml-msg ml-show ml-msg-success';
+      msg.textContent = 'Invite sent.'; msg.className = 'ml-msg ml-show ml-msg-success';
       await _loadSocial();
       setTimeout(closeInviteModal, 900);
     }
@@ -1657,7 +1250,7 @@
       panel.style.display = 'flex';
       if (teachers.length > 1) {
         picker.style.display = 'block';
-        picker.innerHTML = teachers.map(t => `<option value="${t.classId}">${_esc(t.className)} — ${_esc(t.teacherName)}</option>`).join('');
+        picker.innerHTML = teachers.map(t => `<option value="${t.classId}">${_esc(t.className)}: ${_esc(t.teacherName)}</option>`).join('');
         picker.onchange = () => _openHelpClass(picker.value);
       } else {
         picker.style.display = 'none';
@@ -1687,7 +1280,7 @@
               ${_esc(m.body)}
               <div class="help-msg-time">${new Date(m.created_at).toLocaleString('en-ZA', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })}</div>
             </div>`).join('')
-        : '<p class="empty-hint">Say hi — ask your teacher anything about this class.</p>';
+        : '<p class="empty-hint">Say hi. You can ask your teacher anything about this class.</p>';
       if (wasAtBottom) box.scrollTop = box.scrollHeight;
     }
 
@@ -1737,6 +1330,7 @@
     results();
   })();
   </script>
+  <script src="/assets/ml-bar.js" defer></script>
   <script src="/contact-button.js" defer></script>
 </body>
 </html>

@@ -180,7 +180,7 @@ async function getMyAssignments() {
   if (!assignments?.length) return [];
 
   const data  = await _loadProgress(assignments, [userId]);
-  const today = new Date().toISOString().slice(0, 10);
+  const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); // the learner's own date
   return assignments.map(a => {
     const items = _items(a);
     const mine  = _computeCompletion(a, items, [userId], data).perStudent[userId];
