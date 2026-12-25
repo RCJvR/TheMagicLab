@@ -28,14 +28,14 @@ MMHelp.add(4, 14, {
   ],
   [
    "K",
-   "i:9",
-   "One group of 5 and some more.",
-   "Een groep van 5 en nog 'n paar.",
+   "i:11",
+   "Two groups of 5 and some more.",
+   "Twee groepe van 5 en nog 'n paar.",
    [
-    "5 + 4 = 9"
+    "5 + 5 + 1 = 11"
    ],
    [
-    "5 + 4 = 9"
+    "5 + 5 + 1 = 11"
    ]
   ],
   [
@@ -44,22 +44,22 @@ MMHelp.add(4, 14, {
    "Find the longest row of tallies.",
    "Vind die langste ry telmerke.",
    [
-    "Apple 6, banana 9, mango 4, pear 5: banana"
+    "Carrot 8, potato 11, spinach 4, beans 7: potato"
    ],
    [
-    "Appel 6, piesang 9, mango 4, peer 5: piesang"
+    "Wortel 8, aartappel 11, spinasie 4, boontjies 7: aartappel"
    ]
   ],
   [
    "C",
-   "i:24",
+   "i:30",
    "Find each total, then add them.",
    "Vind elke totaal en tel dit dan bymekaar.",
    [
-    "6 + 9 + 4 + 5 = 24"
+    "8 + 11 + 4 + 7 = 30"
    ],
    [
-    "6 + 9 + 4 + 5 = 24"
+    "8 + 11 + 4 + 7 = 30"
    ]
   ],
   [
@@ -102,14 +102,14 @@ MMHelp.add(4, 14, {
  "1402": [
   [
    "K",
-   "i:6",
-   "Count the pictures in the fish row.",
-   "Tel die prentjies in die vis-ry.",
+   "i:8",
+   "Count the pictures in the rabbit row.",
+   "Tel die prentjies in die konyn-ry.",
    [
-    "6"
+    "8"
    ],
    [
-    "6"
+    "8"
    ]
   ],
   [
@@ -118,46 +118,46 @@ MMHelp.add(4, 14, {
    "Find the shortest row.",
    "Vind die kortste ry.",
    [
-    "Budgie: only 2 pictures"
+    "Fish: only 2 pictures"
    ],
    [
-    "Budjie: net 2 prentjies"
+    "Vis: net 2 prentjies"
    ]
   ],
   [
    "R",
-   "i:2",
+   "i:3",
    "Count both rows and subtract.",
    "Tel albei rye en trek af.",
    [
-    "5 − 3 = 2"
+    "8 − 5 = 3"
    ],
    [
-    "5 − 3 = 2"
+    "8 − 5 = 3"
    ]
   ],
   [
    "R",
-   "i:16",
+   "i:18",
    "Add the four rows.",
    "Tel die vier rye bymekaar.",
    [
-    "5 + 3 + 6 + 2 = 16"
+    "5 + 8 + 2 + 3 = 18"
    ],
    [
-    "5 + 3 + 6 + 2 = 16"
+    "5 + 8 + 2 + 3 = 18"
    ]
   ],
   [
    "C",
-   "i:7",
+   "i:6",
    "1 picture = 1 learner.",
    "1 prentjie = 1 leerder.",
    [
-    "3 + 4 = 7"
+    "2 + 4 = 6"
    ],
    [
-    "3 + 4 = 7"
+    "2 + 4 = 6"
    ]
   ],
   [
@@ -178,38 +178,38 @@ MMHelp.add(4, 14, {
    "Dogs: 5. Which two rows add up to 5?",
    "Honde: 5. Watter twee rye tel op tot 5?",
    [
-    "Rabbit 3 + budgie 2 = 5"
+    "Fish 2 + budgie 3 = 5"
    ],
    [
-    "Konyn 3 + budjie 2 = 5"
+    "Vis 2 + budjie 3 = 5"
    ]
   ],
   [
    "P",
    "m4:0",
-   "Think about the setting: what transport is there on a farm?",
-   "Dink aan die omgewing: watter vervoer is daar op 'n plaas?",
+   "Think about the setting: where is each school?",
+   "Dink aan die omgewing: waar is elke skool?",
    [
-    "Farm school: 12 walk, only 3 taxi and 2 car",
-    "There is less transport on farms, so more learners walk."
+    "Coast school: 13 swim in the sea. Inland school: only 1",
+    "The sea is close to the coast school, so more learners can swim there on a Saturday."
    ],
    [
-    "Plaasskool: 12 stap, net 3 taxi en 2 motor",
-    "Daar is minder vervoer op plase, so meer leerders stap."
+    "Kusskool: 13 swem in die see. Binnelandse skool: net 1",
+    "Die see is naby die kusskool, so meer leerders kan op 'n Saterdag daar swem."
    ]
   ]
  ],
  "1403": [
   [
    "K",
-   "i:6",
+   "i:9",
    "Read across from the top of the netball bar.",
    "Lees dwars van die bopunt van die netbalstaaf.",
    [
-    "6"
+    "9"
    ],
    [
-    "6"
+    "9"
    ]
   ],
   [
@@ -218,34 +218,34 @@ MMHelp.add(4, 14, {
    "Find the tallest bar.",
    "Vind die hoogste staaf.",
    [
-    "Soccer has the tallest bar: 8 learners."
+    "Netball has the tallest bar: 9 learners."
    ],
    [
-    "Sokker het die hoogste staaf: 8 leerders."
+    "Netbal het die hoogste staaf: 9 leerders."
    ]
   ],
   [
    "R",
-   "i:5",
+   "i:7",
    "Read both bars, then subtract.",
    "Lees albei stawe en trek dan af.",
    [
-    "8 − 3 = 5"
+    "9 − 2 = 7"
    ],
    [
-    "8 − 3 = 5"
+    "9 − 2 = 7"
    ]
   ],
   [
    "R",
-   "i:22",
+   "i:21",
    "Add all four bars.",
    "Tel al vier stawe bymekaar.",
    [
-    "8 + 6 + 5 + 3 = 22"
+    "6 + 9 + 4 + 2 = 21"
    ],
    [
-    "8 + 6 + 5 + 3 = 22"
+    "6 + 9 + 4 + 2 = 21"
    ]
   ],
   [
@@ -263,25 +263,25 @@ MMHelp.add(4, 14, {
   [
    "C",
    "m4:2",
-   "Soccer: 8. Which two bars add up to 8?",
-   "Sokker: 8. Watter twee stawe tel op tot 8?",
+   "Soccer: 6. Which two bars add up to 6?",
+   "Sokker: 6. Watter twee stawe tel op tot 6?",
    [
-    "Rugby 5 + cricket 3 = 8"
+    "Rugby 4 + cricket 2 = 6"
    ],
    [
-    "Rugby 5 + krieket 3 = 8"
+    "Rugby 4 + krieket 2 = 6"
    ]
   ],
   [
    "C",
-   "i:7",
+   "i:13",
    "The bar stops halfway between two grid lines.",
    "Die staaf stop halfpad tussen twee roosterlyne.",
    [
-    "Halfway between 6 and 8 is 7."
+    "Halfway between 12 and 14 is 13."
    ],
    [
-    "Halfpad tussen 6 en 8 is 7."
+    "Halfpad tussen 12 en 14 is 13."
    ]
   ],
   [
@@ -303,25 +303,25 @@ MMHelp.add(4, 14, {
   [
    "K",
    "m3:2",
-   "Does the sun rise every day?",
-   "Kom die son elke dag op?",
+   "Do the days of the week always come in the same order?",
+   "Kom die dae van die week altyd in dieselfde volgorde?",
    [
-    "The sun rises every morning: certain."
+    "Wednesday always comes after Tuesday: certain."
    ],
    [
-    "Die son kom elke oggend op: seker."
+    "Woensdag kom altyd ná Dinsdag: seker."
    ]
   ],
   [
    "R",
    "m3:2",
-   "Which numbers are on a dice?",
-   "Watter getalle is op 'n dobbelsteen?",
+   "Which numbers are on the spinner?",
+   "Watter getalle is op die tol?",
    [
-    "A dice shows 1 to 6 only: impossible."
+    "The spinner has only 1, 2, 3 and 4: impossible."
    ],
    [
-    "'n Dobbelsteen wys net 1 tot 6: onmoontlik."
+    "Die tol het net 1, 2, 3 en 4: onmoontlik."
    ]
   ],
   [
@@ -330,10 +330,10 @@ MMHelp.add(4, 14, {
    "Can we know for sure?",
    "Kan ons dit seker weet?",
    [
-    "It might rain or not: uncertain."
+    "It might happen or not: uncertain."
    ],
    [
-    "Dit kan reën of nie: onseker."
+    "Dit kan gebeur of nie: onseker."
    ]
   ],
   [
@@ -362,14 +362,14 @@ MMHelp.add(4, 14, {
   ],
   [
    "R",
-   "i:4",
+   "i:5",
    "Count the different colours.",
    "Tel die verskillende kleure.",
    [
-    "Red, blue, green, yellow: 4"
+    "Red, blue, green, yellow, purple: 5"
    ],
    [
-    "Rooi, blou, groen, geel: 4"
+    "Rooi, blou, groen, geel, pers: 5"
    ]
   ],
   [

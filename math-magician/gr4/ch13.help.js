@@ -20,14 +20,14 @@ MMHelp.add(4, 13, {
    "Each number on the clock stands for 5 minutes.",
    "Elke getal op die horlosie staan vir 5 minute.",
    [
-    "Hour hand between 7 and 8: 7",
-    "Minute hand on 5: 5 × 5 = 25 minutes",
-    "7:25"
+    "Hour hand between 4 and 5: 4",
+    "Minute hand on 7: 7 × 5 = 35 minutes",
+    "4:35"
    ],
    [
-    "Uurwyser tussen 7 en 8: 7",
-    "Minuutwyser op 5: 5 × 5 = 25 minute",
-    "7:25"
+    "Uurwyser tussen 4 en 5: 4",
+    "Minuutwyser op 7: 7 × 5 = 35 minute",
+    "4:35"
    ]
   ],
   [
@@ -206,26 +206,26 @@ MMHelp.add(4, 13, {
  "1303": [
   [
    "R",
-   "i:180",
+   "i:240",
    "1 h = 60 min",
    "1 h = 60 min",
    [
-    "3 × 60 = 180"
+    "4 × 60 = 240"
    ],
    [
-    "3 × 60 = 180"
+    "4 × 60 = 240"
    ]
   ],
   [
    "R",
-   "i:2",
+   "i:3",
    "60 s = 1 min",
    "60 s = 1 min",
    [
-    "120 ÷ 60 = 2"
+    "180 ÷ 60 = 3"
    ],
    [
-    "120 ÷ 60 = 2"
+    "180 ÷ 60 = 3"
    ]
   ],
   [
@@ -321,25 +321,25 @@ MMHelp.add(4, 13, {
   [
    "R",
    "m4:0",
-   "Hop to 09:00 first.",
-   "Spring eers na 09:00.",
+   "Hop to 10:00 first.",
+   "Spring eers na 10:00.",
    [
-    "20 min + 2 h + 15 min = 2 h 35 min"
+    "25 min + 2 h + 20 min = 2 h 45 min"
    ],
    [
-    "20 min + 2 h + 15 min = 2 h 35 min"
+    "25 min + 2 h + 20 min = 2 h 45 min"
    ]
   ],
   [
    "R",
-   "i:1615",
+   "i:1715",
    "Add the hour first, then the minutes.",
    "Tel eers die uur by, dan die minute.",
    [
-    "14:50 + 1 h = 15:50; 15:50 + 25 min = 16:15"
+    "15:40 + 1 h = 16:40; 16:40 + 35 min = 17:15"
    ],
    [
-    "14:50 + 1 h = 15:50; 15:50 + 25 min = 16:15"
+    "15:40 + 1 h = 16:40; 16:40 + 35 min = 17:15"
    ]
   ],
   [
@@ -371,15 +371,15 @@ MMHelp.add(4, 13, {
   [
    "C",
    "m4:3",
-   "March has 31 days.",
-   "Maart het 31 dae.",
+   "April has 30 days.",
+   "April het 30 dae.",
    [
-    "27 March + 4 days = 31 March",
-    "4 more days = 4 April"
+    "25 April + 5 days = 30 April",
+    "5 more days = 5 May"
    ],
    [
-    "27 Maart + 4 dae = 31 Maart",
-    "Nog 4 dae = 4 April"
+    "25 April + 5 dae = 30 April",
+    "Nog 5 dae = 5 Mei"
    ]
   ],
   [

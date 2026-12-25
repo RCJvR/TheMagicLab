@@ -15,14 +15,14 @@ MathMagician.registerChapter(5, {
    "questions": [
     {
      "type": "input",
-     "text": "12 × 9 − 9 ÷ 3 = ?",
-     "answer": "105",
+     "text": "15 × 6 − 8 ÷ 4 = ?",
+     "answer": "88",
      "topic": "Wat kom eerste?"
     },
     {
      "type": "input",
-     "text": "(124 + 16) ÷ 7 = ?",
-     "answer": "20",
+     "text": "(118 + 32) ÷ 5 = ?",
+     "answer": "30",
      "topic": "Wat kom eerste?"
     },
     {
@@ -44,8 +44,8 @@ MathMagician.registerChapter(5, {
     },
     {
      "type": "input",
-     "text": "23 × 8 − (110 − 26) = ?",
-     "answer": "100",
+     "text": "17 × 6 − (90 − 38) = ?",
+     "answer": "50",
      "topic": "Wat kom eerste?"
     },
     {
@@ -62,12 +62,12 @@ MathMagician.registerChapter(5, {
     },
     {
      "type": "mc",
-     "text": "Watter een is gelyk aan 20?",
+     "text": "Watter een is gelyk aan 30?",
      "options": [
-      "2 + 3 × 4",
-      "2 × 3 + 4",
-      "2 + 3 + 4",
-      "(2 + 3) × 4"
+      "4 + 2 × 5",
+      "4 × 2 + 5",
+      "4 + 2 + 5",
+      "(4 + 2) × 5"
      ],
      "answer": 3,
      "topic": "Wat kom eerste?"
@@ -82,19 +82,19 @@ MathMagician.registerChapter(5, {
    "lesson": {
     "heading": "Getallesinne voltooi",
     "sub": "Hoofstuk 5 · Onderwerp 2",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/scales.webp\" srcset=\"/assets/stickers/scales@2x.webp 2x\" alt=\"\"><p>'n <strong>Getallesin</strong> gebruik getalle en tekens, soos <span class=\"math\">□ + 18 = 36</span>. Die blokkie staan vir 'n ontbrekende getal.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Vind die ontbrekende getal</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><span class=\"math\">□ + 18 = 36</span>: watter getal plus 18 maak 36? <strong>18</strong>, want <span class=\"math\">36 − 18 = 18</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span><span class=\"math\">(4 + □) × 6 = 42</span>: iets keer 6 is 42, so die hakie is 7. Dan is <span class=\"math\">4 + □ = 7</span>, so □ = <strong>3</strong>.</span></div></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Toets deur te vervang</div><p>Sit jou antwoord in die blokkie en werk dit uit: <span class=\"math\">(4 + 3) × 6 = 7 × 6 = 42</span> ✓. As albei kante gelyk is, is jy reg.</p></div><div class=\"g4-sim\" id=\"s502\"><h4>🎮 Balanseer Dit</h4><p class=\"how\">'n Getallesin is soos 'n weegskaal: albei kante moet gelyk wees. Vind die getal in die blokkie.</p><div class=\"g4-big\" data-k=\"sent\"></div><div class=\"g4-stage\"><svg viewBox=\"0 0 640 240\" data-k=\"svg\" role=\"img\" aria-label=\"balance\"></svg></div><div class=\"g4-row\"><span style=\"font-size:20px\">□ =</span><input class=\"g4-input\" data-k=\"box\" inputmode=\"numeric\" aria-label=\"box\"><button class=\"g4-btn\" data-k=\"try\">Probeer</button><button class=\"g4-btn ghost\" data-k=\"new\">Nog een</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q, rnd, num } = window.G4;\r\n  const svg = q(root, 'svg'), out = q(root, 'out'), inp = q(root, 'box');\r\n  let P = null;\r\n  const PUZ = [\r\n    () => { const x = rnd(5, 40), b = rnd(5, 40); return { txt: x2 => (x2 ?? '□') + ' + ' + b, rhs: x + b, f: v => v + b, x }; },\r\n    () => { const x = rnd(20, 90), b = rnd(5, x - 1); return { txt: x2 => (x2 ?? '□') + ' − ' + b, rhs: x - b, f: v => v - b, x }; },\r\n    () => { const x = rnd(2, 12), a = rnd(2, 9); return { txt: x2 => a + ' × ' + (x2 ?? '□'), rhs: a * x, f: v => a * v, x }; },\r\n    () => { const x = rnd(2, 9), a = rnd(2, 9), b = rnd(3, 9); return { txt: x2 => '(' + a + ' + ' + (x2 ?? '□') + ') × ' + b, rhs: (a + x) * b, f: v => (a + v) * b, x }; },\r\n    () => { const d = rnd(2, 9), qq = rnd(2, 12); return { txt: x2 => (x2 ?? '□') + ' ÷ ' + d, rhs: qq, f: v => v / d, x: d * qq }; }\r\n  ];\r\n  function draw(v) {\r\n    const left = v == null ? null : P.f(v), diff = left == null ? 0 : Math.max(-1, Math.min(1, (left - P.rhs) / Math.max(10, P.rhs)));\r\n    const ang = -diff * 14, ok = left === P.rhs;\r\n    const c = Math.cos(ang * Math.PI / 180), s = Math.sin(ang * Math.PI / 180), L1 = [320 - 210 * c, 80 - 210 * s], R1 = [320 + 210 * c, 80 + 210 * s];\r\n    let h = '<path d=\"M300 220 L340 220 L320 84 Z\" fill=\"#475569\"/><line x1=\"' + L1[0] + '\" y1=\"' + L1[1] + '\" x2=\"' + R1[0] + '\" y2=\"' + R1[1] + '\" stroke=\"#e2e8f0\" stroke-width=\"6\" stroke-linecap=\"round\"/>';\r\n    [[L1, P.txt(v), '#60a5fa'], [R1, String(P.rhs), '#f472b6']].forEach(([p, t, col]) => { h += '<line x1=\"' + p[0] + '\" y1=\"' + p[1] + '\" x2=\"' + p[0] + '\" y2=\"' + (p[1] + 50) + '\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"' + (p[0] - 95) + '\" y=\"' + (p[1] + 50) + '\" width=\"190\" height=\"56\" rx=\"12\" fill=\"rgba(255,255,255,.06)\" stroke=\"' + col + '\" stroke-width=\"3\"/><text x=\"' + p[0] + '\" y=\"' + (p[1] + 86) + '\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"22\" font-weight=\"900\">' + t + '</text>'; });\r\n    if (ok) h += '<text x=\"320\" y=\"40\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"22\" font-weight=\"900\">' + L.balanced + '</text>';\r\n    svg.innerHTML = h;\r\n    q(root, 'sent').textContent = P.txt() + ' = ' + P.rhs;\r\n    if (v == null) { out.className = 'g4-out'; out.innerHTML = L.ask; }\r\n    else { out.className = 'g4-out ' + (ok ? 'good' : 'bad'); out.innerHTML = L.sub(P.txt(v), left, P.rhs, ok) + (ok ? '' : ' ' + (left < P.rhs ? L.bigger : L.smaller)); }\r\n  }\r\n  function fresh() { P = PUZ[rnd(0, PUZ.length - 1)](); inp.value = ''; draw(null); }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.k === 'try') { const v = num(inp.value); if (v != null) draw(v); }\r\n    else if (t.dataset.k === 'new') fresh();\r\n  });\r\n  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const v = num(inp.value); if (v != null) draw(v); } });\r\n  fresh();\r\n})(__rev({\"ask\":\"Watter getal hoort in die blokkie? Tik dit en tik op Probeer.\",\"balanced\":\"Gebalanseer!\",\"sub\":{\"__fn\":\"(t, l, r, ok) => 'Toets: ' + t + ' = ' + l + (ok ? ' = ' + r + ' ✓' : ', maar ons het ' + r + ' nodig.')\"},\"bigger\":\"Probeer 'n groter getal.\",\"smaller\":\"Probeer 'n kleiner getal.\"}), document.getElementById('s502')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Gebruik die teenoorgestelde bewerking: as □ + 25 = 50, dan is □ = 50 − 25.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/scales.webp\" srcset=\"/assets/stickers/scales@2x.webp 2x\" alt=\"\"><p>'n <strong>Getallesin</strong> gebruik getalle en tekens, soos <span class=\"math\">□ + 18 = 36</span>. Die blokkie staan vir 'n ontbrekende getal.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Vind die ontbrekende getal</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><span class=\"math\">□ + 18 = 36</span>: watter getal plus 18 maak 36? <strong>18</strong>, want <span class=\"math\">36 − 18 = 18</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span><span class=\"math\">(4 + □) × 6 = 42</span>: iets keer 6 is 42, so die hakie is 7. Dan is <span class=\"math\">4 + □ = 7</span>, so □ = <strong>3</strong>.</span></div></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Toets deur te vervang</div><p>Sit jou antwoord in die blokkie en werk dit uit: <span class=\"math\">(4 + 3) × 6 = 7 × 6 = 42</span> ✓. As albei kante gelyk is, is jy reg.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ As die blokkie ná − of ÷ kom</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><span class=\"math\">80 − □ = 35</span>: wat moet ons van 80 aftrek om 35 te kry? <span class=\"math\">80 − 35 = 45</span>, so □ = <strong>45</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span><span class=\"math\">150 ÷ □ = 30</span>: hoeveel 30's is in 150? <span class=\"math\">150 ÷ 30 = 5</span>, so □ = <strong>5</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Toets: <span class=\"math\">80 − 45 = 35</span> ✓ en <span class=\"math\">150 ÷ 5 = 30</span> ✓</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Maak twee stappe ongedaan: <span class=\"math\">5 × □ + 2 = 47</span></div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Die + 2 is laaste gedoen, so maak dit eerste ongedaan: <span class=\"math\">47 − 2 = 45</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Maak nou die × 5 ongedaan: <span class=\"math\">45 ÷ 5 = 9</span>, so □ = <strong>9</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Toets: <span class=\"math\">5 × 9 + 2 = 45 + 2 = 47</span> ✓</span></div></div><div class=\"g4-sim\" id=\"s502\"><h4>🎮 Balanseer Dit</h4><p class=\"how\">'n Getallesin is soos 'n weegskaal: albei kante moet gelyk wees. Vind die getal in die blokkie.</p><div class=\"g4-big\" data-k=\"sent\"></div><div class=\"g4-stage\"><svg viewBox=\"0 0 640 240\" data-k=\"svg\" role=\"img\" aria-label=\"balance\"></svg></div><div class=\"g4-row\"><span style=\"font-size:20px\">□ =</span><input class=\"g4-input\" data-k=\"box\" inputmode=\"numeric\" aria-label=\"box\"><button class=\"g4-btn\" data-k=\"try\">Probeer</button><button class=\"g4-btn ghost\" data-k=\"new\">Nog een</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q, rnd, num } = window.G4;\r\n  const svg = q(root, 'svg'), out = q(root, 'out'), inp = q(root, 'box');\r\n  let P = null;\r\n  const PUZ = [\r\n    () => { const x = rnd(5, 40), b = rnd(5, 40); return { txt: x2 => (x2 ?? '□') + ' + ' + b, rhs: x + b, f: v => v + b, x }; },\r\n    () => { const x = rnd(20, 90), b = rnd(5, x - 1); return { txt: x2 => (x2 ?? '□') + ' − ' + b, rhs: x - b, f: v => v - b, x }; },\r\n    () => { const x = rnd(2, 12), a = rnd(2, 9); return { txt: x2 => a + ' × ' + (x2 ?? '□'), rhs: a * x, f: v => a * v, x }; },\r\n    () => { const x = rnd(2, 9), a = rnd(2, 9), b = rnd(3, 9); return { txt: x2 => '(' + a + ' + ' + (x2 ?? '□') + ') × ' + b, rhs: (a + x) * b, f: v => (a + v) * b, x }; },\r\n    () => { const d = rnd(2, 9), qq = rnd(2, 12); return { txt: x2 => (x2 ?? '□') + ' ÷ ' + d, rhs: qq, f: v => v / d, x: d * qq }; }\r\n  ];\r\n  function draw(v) {\r\n    const left = v == null ? null : P.f(v), diff = left == null ? 0 : Math.max(-1, Math.min(1, (left - P.rhs) / Math.max(10, P.rhs)));\r\n    const ang = -diff * 14, ok = left === P.rhs;\r\n    const c = Math.cos(ang * Math.PI / 180), s = Math.sin(ang * Math.PI / 180), L1 = [320 - 210 * c, 80 - 210 * s], R1 = [320 + 210 * c, 80 + 210 * s];\r\n    let h = '<path d=\"M300 220 L340 220 L320 84 Z\" fill=\"#475569\"/><line x1=\"' + L1[0] + '\" y1=\"' + L1[1] + '\" x2=\"' + R1[0] + '\" y2=\"' + R1[1] + '\" stroke=\"#e2e8f0\" stroke-width=\"6\" stroke-linecap=\"round\"/>';\r\n    [[L1, P.txt(v), '#60a5fa'], [R1, String(P.rhs), '#f472b6']].forEach(([p, t, col]) => { h += '<line x1=\"' + p[0] + '\" y1=\"' + p[1] + '\" x2=\"' + p[0] + '\" y2=\"' + (p[1] + 50) + '\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"' + (p[0] - 95) + '\" y=\"' + (p[1] + 50) + '\" width=\"190\" height=\"56\" rx=\"12\" fill=\"rgba(255,255,255,.06)\" stroke=\"' + col + '\" stroke-width=\"3\"/><text x=\"' + p[0] + '\" y=\"' + (p[1] + 86) + '\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"22\" font-weight=\"900\">' + t + '</text>'; });\r\n    if (ok) h += '<text x=\"320\" y=\"40\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"22\" font-weight=\"900\">' + L.balanced + '</text>';\r\n    svg.innerHTML = h;\r\n    q(root, 'sent').textContent = P.txt() + ' = ' + P.rhs;\r\n    if (v == null) { out.className = 'g4-out'; out.innerHTML = L.ask; }\r\n    else { out.className = 'g4-out ' + (ok ? 'good' : 'bad'); out.innerHTML = L.sub(P.txt(v), left, P.rhs, ok) + (ok ? '' : ' ' + (left < P.rhs ? L.bigger : L.smaller)); }\r\n  }\r\n  function fresh() { P = PUZ[rnd(0, PUZ.length - 1)](); inp.value = ''; draw(null); }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.k === 'try') { const v = num(inp.value); if (v != null) draw(v); }\r\n    else if (t.dataset.k === 'new') fresh();\r\n  });\r\n  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const v = num(inp.value); if (v != null) draw(v); } });\r\n  fresh();\r\n})(__rev({\"ask\":\"Watter getal hoort in die blokkie? Tik dit en tik op Probeer.\",\"balanced\":\"Gebalanseer!\",\"sub\":{\"__fn\":\"(t, l, r, ok) => 'Toets: ' + t + ' = ' + l + (ok ? ' = ' + r + ' ✓' : ', maar ons het ' + r + ' nodig.')\"},\"bigger\":\"Probeer 'n groter getal.\",\"smaller\":\"Probeer 'n kleiner getal.\"}), document.getElementById('s502')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Gebruik die teenoorgestelde bewerking as die blokkie <strong>eerste</strong> kom: as □ + 25 = 50, dan is □ = 50 − 25. Dit werk ook vir + en × as die blokkie tweede kom. Maar as die blokkie ná <strong>− of ÷</strong> kom, hou dieselfde bewerking: as 90 − □ = 70, dan is □ = 90 − 70 = 20.</span></div>"
    },
    "questions": [
     {
      "type": "input",
-     "text": "□ + 18 = 36. Wat is □?",
-     "answer": "18",
+     "text": "□ + 27 = 63. Wat is □?",
+     "answer": "36",
      "topic": "Ontbrekende getalle"
     },
     {
      "type": "input",
-     "text": "(4 + □) × 6 = 42. Wat is □?",
-     "answer": "3",
+     "text": "(3 + □) × 8 = 64. Wat is □?",
+     "answer": "5",
      "topic": "Ontbrekende getalle"
     },
     {
@@ -152,32 +152,32 @@ MathMagician.registerChapter(5, {
    "questions": [
     {
      "type": "mc",
-     "text": "Watter getallesin beteken \"'n getal is 3 meer as t\"?",
+     "text": "Watter getallesin beteken \"'n getal is 5 meer as k\"?",
      "options": [
-      "t = □ + 3",
-      "□ = t + 3",
-      "□ = t − 3",
-      "□ = 3 × t"
+      "k = □ + 5",
+      "□ = k + 5",
+      "□ = k − 5",
+      "□ = 5 × k"
      ],
      "answer": 1,
      "topic": "Getallesinne skryf"
     },
     {
      "type": "mc",
-     "text": "Watter getallesin beteken \"agt meer as 'n getal is 20\"?",
+     "text": "Watter getallesin beteken \"nege meer as 'n getal is 31\"?",
      "options": [
-      "20 + 8 = □",
-      "□ + 8 = 20",
-      "□ − 8 = 20",
-      "8 × □ = 20"
+      "31 + 9 = □",
+      "□ + 9 = 31",
+      "□ − 9 = 31",
+      "9 × □ = 31"
      ],
      "answer": 1,
      "topic": "Getallesinne skryf"
     },
     {
      "type": "input",
-     "text": "□ + 8 = 20. Wat is □?",
-     "answer": "12",
+     "text": "□ + 9 = 31. Wat is □?",
+     "answer": "22",
      "topic": "Getallesinne skryf"
     },
     {
@@ -206,20 +206,20 @@ MathMagician.registerChapter(5, {
     },
     {
      "type": "mc",
-     "text": "Watter getallesin beteken \"'n getal gedeel deur 6 is 7\"?",
+     "text": "Watter getallesin beteken \"'n getal gedeel deur 8 is 5\"?",
      "options": [
-      "6 ÷ □ = 7",
-      "□ × 6 = 7",
-      "□ − 6 = 7",
-      "□ ÷ 6 = 7"
+      "8 ÷ □ = 5",
+      "□ × 8 = 5",
+      "□ − 8 = 5",
+      "□ ÷ 8 = 5"
      ],
      "answer": 3,
      "topic": "Getallesinne skryf"
     },
     {
      "type": "input",
-     "text": "□ ÷ 6 = 7. Wat is □?",
-     "answer": "42",
+     "text": "□ ÷ 8 = 5. Wat is □?",
+     "answer": "40",
      "topic": "Getallesinne skryf"
     }
    ]

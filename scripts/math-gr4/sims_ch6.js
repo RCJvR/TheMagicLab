@@ -59,14 +59,14 @@ exports.s603 = function (L, root) {
   const { q, rnd, num } = window.G4;
   const svg = q(root, 'svg'), out = q(root, 'out'), pour = q(root, 'pour');
   let mode = 'read', level = 600, target = 750, score = 0, tries = 0;
-  const Y = ml => 250 - ml * 0.2; // 1 000 ml → 200 px
+  const Y = ml => 250 - ml * 0.2; // 1 000 mℓ → 200 px
   function draw(reveal) {
     root.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
     q(root, 'readrow').style.display = mode === 'read' ? '' : 'none'; q(root, 'pourrow').style.display = mode === 'pour' ? '' : 'none';
     const show = mode === 'read' ? level : +pour.value;
     let h = '<rect x="240" y="' + Y(show) + '" width="160" height="' + (250 - Y(show)) + '" fill="rgba(96,165,250,.55)"/><path d="M240 30 L240 250 L400 250 L400 30" fill="none" stroke="#e2e8f0" stroke-width="5"/><path d="M400 70 Q450 70 450 130 Q450 190 400 190" fill="none" stroke="#e2e8f0" stroke-width="5"/>';
-    for (let ml = 0; ml <= 1000; ml += 50) { const big = ml % 100 === 0; h += '<line x1="240" y1="' + Y(ml) + '" x2="' + (240 + (big ? 30 : 16)) + '" y2="' + Y(ml) + '" stroke="#e2e8f0" stroke-width="' + (big ? 2.5 : 1.2) + '"/>'; if (ml % 200 === 0) h += '<text x="230" y="' + (Y(ml) + 5) + '" text-anchor="end" fill="#e2e8f0" font-size="15" font-weight="800">' + (ml === 1000 ? '1 l' : ml + ' ml') + '</text>'; }
-    if (reveal || mode === 'pour') h += '<text x="320" y="' + (Y(show) - 8) + '" text-anchor="middle" fill="#fde047" font-size="18" font-weight="900">' + show + ' ml</text>';
+    for (let ml = 0; ml <= 1000; ml += 50) { const big = ml % 100 === 0; h += '<line x1="240" y1="' + Y(ml) + '" x2="' + (240 + (big ? 30 : 16)) + '" y2="' + Y(ml) + '" stroke="#e2e8f0" stroke-width="' + (big ? 2.5 : 1.2) + '"/>'; if (ml % 200 === 0) h += '<text x="230" y="' + (Y(ml) + 5) + '" text-anchor="end" fill="#e2e8f0" font-size="15" font-weight="800">' + (ml === 1000 ? '1 ℓ' : ml + ' mℓ') + '</text>'; }
+    if (reveal || mode === 'pour') h += '<text x="320" y="' + (Y(show) - 8) + '" text-anchor="middle" fill="#fde047" font-size="18" font-weight="900">' + show + ' mℓ</text>';
     if (mode === 'pour') h += '<line x1="235" y1="' + Y(target) + '" x2="405" y2="' + Y(target) + '" stroke="#f472b6" stroke-width="3" stroke-dasharray="8 6"/>';
     svg.innerHTML = h;
   }
@@ -93,7 +93,7 @@ exports.s603 = function (L, root) {
 exports.s604 = function (L, root) {
   const { q, num, fmt } = window.G4;
   const out = q(root, 'out'), from = q(root, 'from'), to = q(root, 'to'), inp = q(root, 'n'), ladder = q(root, 'ladder');
-  const SETS = { len: [['mm', 1], ['cm', 10], ['m', 1000], ['km', 1000000]], mass: [['g', 1], ['kg', 1000]], cap: [['ml', 1], ['l', 1000]] };
+  const SETS = { len: [['mm', 1], ['cm', 10], ['m', 1000], ['km', 1000000]], mass: [['g', 1], ['kg', 1000]], cap: [['mℓ', 1], ['ℓ', 1000]] };
   let set = 'len';
   function opts() { const u = SETS[set]; from.innerHTML = u.map((x, i) => '<option value="' + i + '">' + x[0] + '</option>').join(''); to.innerHTML = from.innerHTML; from.value = u.length > 2 ? 2 : 1; to.value = 0; }
   function draw() {

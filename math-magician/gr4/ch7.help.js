@@ -206,22 +206,22 @@ MMHelp.add(4, 7, {
    "6 × 250",
    "6 × 250",
    [
-    "6 × 250 = 1 500 ml"
+    "6 × 250 = 1 500 mℓ"
    ],
    [
-    "6 × 250 = 1 500 ml"
+    "6 × 250 = 1 500 mℓ"
    ]
   ],
   [
    "K",
    "m4:1",
-   "1 l = 1 000 ml, that is 4 cups.",
-   "1 l = 1 000 ml, dit is 4 koppies.",
+   "1 ℓ = 1 000 mℓ, that is 4 cups.",
+   "1 ℓ = 1 000 mℓ, dit is 4 koppies.",
    [
-    "Milk is often sold in 1 l cartons."
+    "Milk is often sold in 1 ℓ cartons."
    ],
    [
-    "Melk word dikwels in kartonne van 1 l verkoop."
+    "Melk word dikwels in kartonne van 1 ℓ verkoop."
    ]
   ],
   [
@@ -230,41 +230,41 @@ MMHelp.add(4, 7, {
    "\"Milli\" means one thousandth.",
    "\"Milli\" beteken een duisendste.",
    [
-    "1 l = 1 000 ml"
+    "1 ℓ = 1 000 mℓ"
    ],
    [
-    "1 l = 1 000 ml"
+    "1 ℓ = 1 000 mℓ"
    ]
   ],
   [
    "R",
    "i:600",
-   "Each line is 100 ml.",
-   "Elke lyn is 100 ml.",
+   "Each line is 100 mℓ.",
+   "Elke lyn is 100 mℓ.",
    [
-    "600 ml"
+    "600 mℓ"
    ],
    [
-    "600 ml"
+    "600 mℓ"
    ]
   ],
   [
    "R",
    "i:5000",
-   "Each litre is 1 000 ml.",
-   "Elke liter is 1 000 ml.",
+   "Each litre is 1 000 mℓ.",
+   "Elke liter is 1 000 mℓ.",
    [
-    "5 × 1 000 = 5 000 ml"
+    "5 × 1 000 = 5 000 mℓ"
    ],
    [
-    "5 × 1 000 = 5 000 ml"
+    "5 × 1 000 = 5 000 mℓ"
    ]
   ],
   [
    "C",
    "i:8",
-   "2 l = 2 000 ml. Four mugs make 1 l.",
-   "2 l = 2 000 ml. Vier bekers maak 1 l.",
+   "2 ℓ = 2 000 mℓ. Four mugs make 1 ℓ.",
+   "2 ℓ = 2 000 mℓ. Vier bekers maak 1 ℓ.",
    [
     "2 000 ÷ 250 = 8"
    ],
@@ -278,10 +278,10 @@ MMHelp.add(4, 7, {
    "1 500 − 900",
    "1 500 − 900",
    [
-    "1 500 − 900 = 600 ml"
+    "1 500 − 900 = 600 mℓ"
    ],
    [
-    "1 500 − 900 = 600 ml"
+    "1 500 − 900 = 600 mℓ"
    ]
   ],
   [

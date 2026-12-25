@@ -24,11 +24,11 @@ T.push({
       sim('s401', S.s401, L, m) + tip('Jou tafels werk ook vir groter getalle: <span class="math">132 ÷ 12 = 11</span> want <span class="math">12 × 11 = 132</span>.');
   },
   qs: [
-    { en: '72 ÷ 9 = ?', af: '72 ÷ 9 = ?', a: '8', lv: 'K', h: ['9 × ? = 72', '9 × ? = 72'], s: same('9 × 8 = 72, so 72 ÷ 9 = 8') },
-    { en: '74 ÷ 9 = ?', af: '74 ÷ 9 = ?', o: [['8 remainder 2', '8', '9 remainder 2', '7 remainder 11'], ['8 res 2', '8', '9 res 2', '7 res 11']], a: 0, lv: 'R', h: ['Which multiple of 9 is just below 74?', 'Watter veelvoud van 9 is net onder 74?'], s: [['9 × 8 = 72', '74 − 72 = 2 left over'], ['9 × 8 = 72', '74 − 72 = 2 bly oor']] },
-    { en: '132 ÷ 12 = ?', af: '132 ÷ 12 = ?', a: '11', lv: 'R', h: ['12 × 11 = ?', '12 × 11 = ?'], s: same('12 × 11 = 132') },
+    { en: '54 ÷ 6 = ?', af: '54 ÷ 6 = ?', a: '9', lv: 'K', h: ['6 × ? = 54', '6 × ? = 54'], s: same('6 × 9 = 54, so 54 ÷ 6 = 9') },
+    { en: '53 ÷ 8 = ?', af: '53 ÷ 8 = ?', o: [['6 remainder 5', '6', '7 remainder 5', '5 remainder 13'], ['6 res 5', '6', '7 res 5', '5 res 13']], a: 0, lv: 'R', h: ['Which multiple of 8 is just below 53?', 'Watter veelvoud van 8 is net onder 53?'], s: [['8 × 6 = 48', '53 − 48 = 5 left over'], ['8 × 6 = 48', '53 − 48 = 5 bly oor']] },
+    { en: '108 ÷ 12 = ?', af: '108 ÷ 12 = ?', a: '9', lv: 'R', h: ['12 × ? = 108', '12 × ? = 108'], s: same('12 × 9 = 108') },
     { en: 'Can we swap the numbers in a division? Is 125 ÷ 5 the same as 5 ÷ 125?', af: 'Kan ons die getalle in \'n deelsom omruil? Is 125 ÷ 5 dieselfde as 5 ÷ 125?', o: [['Yes', 'No'], ['Ja', 'Nee']], a: 1, lv: 'K', h: ['Share 125 sweets among 5, or 5 sweets among 125?', 'Deel 125 lekkers tussen 5, of 5 lekkers tussen 125?'], s: [['125 ÷ 5 = 25, but 5 ÷ 125 is much less than 1.', 'Order matters in division.'], ['125 ÷ 5 = 25, maar 5 ÷ 125 is baie minder as 1.', 'Die volgorde maak saak by deel.']] },
-    { en: '8 − 2 − 2 − 2 − 2 = 0. So 8 ÷ 2 = ?', af: '8 − 2 − 2 − 2 − 2 = 0. So 8 ÷ 2 = ?', a: '4', lv: 'K', h: ['Count the 2s you took away.', 'Tel die 2\'e wat jy afgetrek het.'], s: [['4 jumps of 2 → 8 ÷ 2 = 4'], ['4 spronge van 2 → 8 ÷ 2 = 4']] },
+    { en: '15 − 5 − 5 − 5 = 0. So 15 ÷ 5 = ?', af: '15 − 5 − 5 − 5 = 0. So 15 ÷ 5 = ?', a: '3', lv: 'K', h: ['Count the 5s you took away.', 'Tel die 5\'e wat jy afgetrek het.'], s: [['3 jumps of 5, so 15 ÷ 5 = 3'], ['3 spronge van 5, so 15 ÷ 5 = 3']] },
     { en: '56 ÷ 7 = ?', af: '56 ÷ 7 = ?', a: '8', lv: 'K', h: ['7 × ? = 56', '7 × ? = 56'], s: same('7 × 8 = 56') },
     { en: '45 ÷ 6 = 7 remainder ___', af: '45 ÷ 6 = 7 res ___', a: '3', lv: 'R', h: ['6 × 7 = 42', '6 × 7 = 42'], s: same('45 − 42 = 3') },
     { en: '90 ÷ 10 = ?', af: '90 ÷ 10 = ?', a: '9', lv: 'K', h: ['10 × ? = 90', '10 × ? = 90'], s: same('10 × 9 = 90') }
@@ -55,10 +55,10 @@ T.push({
       sim('s402', S.s402, L, m) + tip('Die ewe getalle tussen 237 en 251 is 238, 240, 242, 244, 246, 248 en 250.');
   },
   qs: [
-    { en: 'What is half of 94?', af: 'Wat is die helfte van 94?', a: '47', lv: 'R', h: ['Half of 90, plus half of 4.', 'Die helfte van 90, plus die helfte van 4.'], s: same('45 + 2 = 47') },
-    { en: 'What is half of 216?', af: 'Wat is die helfte van 216?', a: '108', lv: 'R', h: ['Half of 200, plus half of 16.', 'Die helfte van 200, plus die helfte van 16.'], s: same('100 + 8 = 108') },
-    { en: 'Which number is odd?', af: 'Watter getal is onewe?', o: [['376', '377', '378', '380'], ['376', '377', '378', '380']], a: 1, lv: 'K', h: ['Look at the last digit.', 'Kyk na die laaste syfer.'], s: [['377 ends in 7, which is odd.'], ['377 eindig op 7, wat onewe is.']] },
-    { en: 'What is half of 8?', af: 'Wat is die helfte van 8?', a: '4', lv: 'K', h: ['8 ÷ 2', '8 ÷ 2'], s: same('8 ÷ 2 = 4') },
+    { en: 'What is half of 76?', af: 'Wat is die helfte van 76?', a: '38', lv: 'R', h: ['Half of 70, plus half of 6.', 'Die helfte van 70, plus die helfte van 6.'], s: same('35 + 3 = 38') },
+    { en: 'What is half of 318?', af: 'Wat is die helfte van 318?', a: '159', lv: 'R', h: ['Half of 300, plus half of 18.', 'Die helfte van 300, plus die helfte van 18.'], s: same('150 + 9 = 159') },
+    { en: 'Which number is odd?', af: 'Watter getal is onewe?', o: [['460', '463', '466', '468'], ['460', '463', '466', '468']], a: 1, lv: 'K', h: ['Look at the last digit.', 'Kyk na die laaste syfer.'], s: [['463 ends in 3, which is odd.'], ['463 eindig op 3, wat onewe is.']] },
+    { en: 'What is half of 14?', af: 'Wat is die helfte van 14?', a: '7', lv: 'K', h: ['14 ÷ 2', '14 ÷ 2'], s: same('14 ÷ 2 = 7') },
     { en: 'Which are the even numbers between 237 and 241?', af: 'Watter is die ewe getalle tussen 237 en 241?', o: [['238; 240', '237; 239; 241', '238; 239; 240', '240 only'], ['238; 240', '237; 239; 241', '238; 239; 240', 'net 240']], a: 0, lv: 'R', h: ['Even numbers end in 0, 2, 4, 6 or 8.', 'Ewe getalle eindig op 0, 2, 4, 6 of 8.'], s: [['238 and 240'], ['238 en 240']] },
     { en: 'What is half of 150?', af: 'Wat is die helfte van 150?', a: '75', lv: 'R', h: ['Half of 100, plus half of 50.', 'Die helfte van 100, plus die helfte van 50.'], s: same('50 + 25 = 75') },
     { en: 'When you divide an odd number by 2, the remainder is…', af: 'As jy \'n onewe getal deur 2 deel, is die res…', o: [['0', '1', '2', '3'], ['0', '1', '2', '3']], a: 1, lv: 'K', h: ['One is always left without a partner.', 'Een bly altyd sonder \'n maat.'], s: [['Odd numbers leave a remainder of 1.'], ['Onewe getalle laat \'n res van 1.']] },
@@ -84,13 +84,13 @@ T.push({
       sim('s403', S.s403, L, m) + tip('Skat eers: <span class="math">298 ÷ 3</span> is omtrent <span class="math">300 ÷ 3 = 100</span>.');
   },
   qs: [
-    { en: '192 ÷ 8 = ?', af: '192 ÷ 8 = ?', a: '24', lv: 'R', h: ['192 = 160 + 32', '192 = 160 + 32'], s: same('160 ÷ 8 = 20; 32 ÷ 8 = 4; 20 + 4 = 24') },
+    { en: '224 ÷ 7 = ?', af: '224 ÷ 7 = ?', a: '32', lv: 'R', h: ['224 = 210 + 14', '224 = 210 + 14'], s: same('210 ÷ 7 = 30; 14 ÷ 7 = 2; 30 + 2 = 32') },
     { en: '96 ÷ 4 = ?', af: '96 ÷ 4 = ?', a: '24', lv: 'R', h: ['96 = 80 + 16', '96 = 80 + 16'], s: same('80 ÷ 4 = 20; 16 ÷ 4 = 4; 24') },
     { en: '135 ÷ 5 = ?', af: '135 ÷ 5 = ?', a: '27', lv: 'R', h: ['135 = 100 + 35', '135 = 100 + 35'], s: same('100 ÷ 5 = 20; 35 ÷ 5 = 7; 27') },
-    { en: '192 = 160 + 32. 160 ÷ 8 = 20 and 32 ÷ 8 = 4. So 192 ÷ 8 = ?', af: '192 = 160 + 32. 160 ÷ 8 = 20 en 32 ÷ 8 = 4. So 192 ÷ 8 = ?', o: [['24', '20', '4', '28'], ['24', '20', '4', '28']], a: 0, lv: 'K', h: ['Add the two answers.', 'Tel die twee antwoorde bymekaar.'], s: same('20 + 4 = 24') },
+    { en: '104 = 80 + 24. 80 ÷ 4 = 20 and 24 ÷ 4 = 6. So 104 ÷ 4 = ?', af: '104 = 80 + 24. 80 ÷ 4 = 20 en 24 ÷ 4 = 6. So 104 ÷ 4 = ?', o: [['26', '20', '6', '14'], ['26', '20', '6', '14']], a: 0, lv: 'K', h: ['Add the two answers.', 'Tel die twee antwoorde bymekaar.'], s: same('20 + 6 = 26') },
     { en: '252 ÷ 6 = ?', af: '252 ÷ 6 = ?', a: '42', lv: 'C', h: ['252 = 240 + 12', '252 = 240 + 12'], s: same('240 ÷ 6 = 40; 12 ÷ 6 = 2; 42') },
     { en: '168 ÷ 7 = ?', af: '168 ÷ 7 = ?', a: '24', lv: 'C', h: ['168 = 140 + 28', '168 = 140 + 28'], s: same('140 ÷ 7 = 20; 28 ÷ 7 = 4; 24') },
-    { en: 'What is the best estimate for 298 ÷ 3?', af: 'Wat is die beste skatting vir 298 ÷ 3?', o: [['about 10', 'about 100', 'about 1 000', 'about 300'], ['omtrent 10', 'omtrent 100', 'omtrent 1 000', 'omtrent 300']], a: 1, lv: 'R', h: ['Round 298 to 300.', 'Rond 298 af na 300.'], s: same('300 ÷ 3 = 100') },
+    { en: 'What is the best estimate for 597 ÷ 3?', af: 'Wat is die beste skatting vir 597 ÷ 3?', o: [['about 20', 'about 200', 'about 2 000', 'about 600'], ['omtrent 20', 'omtrent 200', 'omtrent 2 000', 'omtrent 600']], a: 1, lv: 'R', h: ['Round 597 to 600.', 'Rond 597 af na 600.'], s: same('600 ÷ 3 = 200') },
     { en: '455 ÷ 5 = ?', af: '455 ÷ 5 = ?', a: '91', lv: 'C', h: ['455 = 450 + 5', '455 = 450 + 5'], s: same('450 ÷ 5 = 90; 5 ÷ 5 = 1; 91') }
   ],
   wb: { en: [{ t: 'Calculate by breaking down. Check each answer by multiplying.', p: ['144 ÷ 6', '235 ÷ 5', '312 ÷ 8'], m: [3, 3, 3] }], af: [{ t: 'Bereken deur op te breek. Toets elke antwoord deur te vermenigvuldig.', p: ['144 ÷ 6', '235 ÷ 5', '312 ÷ 8'], m: [3, 3, 3] }],
@@ -108,21 +108,23 @@ T.push({
     return en ? hero('scales', 'Multiplication and division are opposites: one <strong>undoes</strong> the other.') +
       def('The converse relationship', 'If <span class="math">47 × 9 = 423</span>, then <span class="math">423 ÷ 47 = 9</span> and <span class="math">423 ÷ 9 = 47</span>.') +
       ex('Use it to check and to find missing numbers', ['Check <span class="math">192 ÷ 8 = 24</span>: work out <span class="math">24 × 8 = 192</span> ✓', 'The product of two numbers is 405. One number is 9. The other is <span class="math">405 ÷ 9 = 45</span>.', '<span class="math">___ × 7 = 84</span>: work out <span class="math">84 ÷ 7 = 12</span>.']) +
+      ex('The missing number comes after ÷: <span class="math">240 ÷ □ = 30</span>', ['Ask: how many 30s are in 240?', '<span class="math">240 ÷ 30 = 8</span>, because <span class="math">30 × 8 = 240</span>.', 'So □ = <strong>8</strong>. Check: <span class="math">240 ÷ 8 = 30</span> ✓']) +
       sim('s404', S.s404, L, m) + tip('If you know <span class="math">25 × 4 = 100</span>, you also know <span class="math">100 ÷ 4 = 25</span> and <span class="math">100 ÷ 25 = 4</span>.')
       : hero('scales', 'Vermenigvuldiging en deling is teenoorgesteldes: een <strong>maak die ander ongedaan</strong>.') +
       def('Die omgekeerde verband', 'As <span class="math">47 × 9 = 423</span>, dan is <span class="math">423 ÷ 47 = 9</span> en <span class="math">423 ÷ 9 = 47</span>.') +
       ex('Gebruik dit om te toets en om ontbrekende getalle te vind', ['Toets <span class="math">192 ÷ 8 = 24</span>: werk <span class="math">24 × 8 = 192</span> uit ✓', 'Die produk van twee getalle is 405. Een getal is 9. Die ander is <span class="math">405 ÷ 9 = 45</span>.', '<span class="math">___ × 7 = 84</span>: werk <span class="math">84 ÷ 7 = 12</span> uit.']) +
+      ex('Die ontbrekende getal kom ná ÷: <span class="math">240 ÷ □ = 30</span>', ['Vra: hoeveel 30\'s is in 240?', '<span class="math">240 ÷ 30 = 8</span>, want <span class="math">30 × 8 = 240</span>.', 'So □ = <strong>8</strong>. Toets: <span class="math">240 ÷ 8 = 30</span> ✓']) +
       sim('s404', S.s404, L, m) + tip('As jy weet <span class="math">25 × 4 = 100</span>, weet jy ook <span class="math">100 ÷ 4 = 25</span> en <span class="math">100 ÷ 25 = 4</span>.');
   },
   qs: [
-    { en: 'If 47 × 9 = 423, then 423 ÷ 9 = ?', af: 'As 47 × 9 = 423, dan is 423 ÷ 9 = ?', o: [['47', '9', '423', '432'], ['47', '9', '423', '432']], a: 0, lv: 'K', h: ['Division undoes multiplication.', 'Deling maak vermenigvuldiging ongedaan.'], s: same('423 ÷ 9 = 47') },
+    { en: 'If 38 × 7 = 266, then 266 ÷ 7 = ?', af: 'As 38 × 7 = 266, dan is 266 ÷ 7 = ?', o: [['38', '7', '266', '273'], ['38', '7', '266', '273']], a: 0, lv: 'K', h: ['Division undoes multiplication.', 'Deling maak vermenigvuldiging ongedaan.'], s: same('266 ÷ 7 = 38') },
     { en: 'If 6 × 8 = 48, then 48 ÷ 6 = ?', af: 'As 6 × 8 = 48, dan is 48 ÷ 6 = ?', a: '8', lv: 'K', h: ['Use the fact you are given.', 'Gebruik die feit wat jy kry.'], s: same('48 ÷ 6 = 8') },
     { en: 'Which fact belongs to the family of 7 × 9 = 63?', af: 'Watter feit hoort by die familie van 7 × 9 = 63?', o: [['63 ÷ 7 = 9', '63 − 7 = 9', '9 ÷ 63 = 7', '7 + 9 = 63'], ['63 ÷ 7 = 9', '63 − 7 = 9', '9 ÷ 63 = 7', '7 + 9 = 63']], a: 0, lv: 'R', h: ['Start with the product, 63.', 'Begin met die produk, 63.'], s: [['63 ÷ 7 = 9 and 63 ÷ 9 = 7'], ['63 ÷ 7 = 9 en 63 ÷ 9 = 7']] },
-    { en: 'The product of two numbers is 405. One number is 9. What is the other number?', af: 'Die produk van twee getalle is 405. Een getal is 9. Wat is die ander getal?', a: '45', lv: 'C', h: ['405 ÷ 9', '405 ÷ 9'], s: same('405 = 360 + 45; 40 + 5 = 45') },
-    { en: '___ × 7 = 84', af: '___ × 7 = 84', a: '12', lv: 'R', h: ['84 ÷ 7', '84 ÷ 7'], s: same('7 × 12 = 84') },
-    { en: 'Check 192 ÷ 8 = 24 by multiplying: 24 × 8 = ?', af: 'Toets 192 ÷ 8 = 24 deur te vermenigvuldig: 24 × 8 = ?', a: '192', lv: 'R', h: ['(20 × 8) + (4 × 8)', '(20 × 8) + (4 × 8)'], s: same('160 + 32 = 192') },
+    { en: 'The product of two numbers is 432. One number is 8. What is the other number?', af: 'Die produk van twee getalle is 432. Een getal is 8. Wat is die ander getal?', a: '54', lv: 'C', h: ['432 ÷ 8', '432 ÷ 8'], s: same('432 = 400 + 32; 50 + 4 = 54') },
+    { en: '___ × 5 = 65', af: '___ × 5 = 65', a: '13', lv: 'R', h: ['65 ÷ 5', '65 ÷ 5'], s: same('5 × 13 = 65') },
+    { en: 'Check 156 ÷ 6 = 26 by multiplying: 26 × 6 = ?', af: 'Toets 156 ÷ 6 = 26 deur te vermenigvuldig: 26 × 6 = ?', a: '156', lv: 'R', h: ['(20 × 6) + (6 × 6)', '(20 × 6) + (6 × 6)'], s: same('120 + 36 = 156') },
     { en: '360 ÷ ___ = 40', af: '360 ÷ ___ = 40', a: '9', lv: 'C', h: ['40 × ? = 360', '40 × ? = 360'], s: same('40 × 9 = 360') },
-    { en: '25 × 4 = 100. So 100 ÷ 25 = ?', af: '25 × 4 = 100. So 100 ÷ 25 = ?', o: [['4', '25', '100', '75'], ['4', '25', '100', '75']], a: 0, lv: 'K', h: ['Use the multiplication fact.', 'Gebruik die vermenigvuldigingsfeit.'], s: same('100 ÷ 25 = 4') }
+    { en: '50 × 4 = 200. So 200 ÷ 50 = ?', af: '50 × 4 = 200. So 200 ÷ 50 = ?', o: [['4', '50', '200', '150'], ['4', '50', '200', '150']], a: 0, lv: 'K', h: ['Use the multiplication fact.', 'Gebruik die vermenigvuldigingsfeit.'], s: same('200 ÷ 50 = 4') }
   ],
   wb: { en: [{ t: 'Write the four facts in the family of 8 × 12 = 96.', p: [''], m: [4] }, { t: 'Find the missing number:', p: ['___ × 6 = 72', '135 ÷ ___ = 27'], m: [2, 2] }], af: [{ t: 'Skryf die vier feite in die familie van 8 × 12 = 96.', p: [''], m: [4] }, { t: 'Vind die ontbrekende getal:', p: ['___ × 6 = 72', '135 ÷ ___ = 27'], m: [2, 2] }],
         ans: [['8 × 12 = 96; 12 × 8 = 96; 96 ÷ 8 = 12; 96 ÷ 12 = 8', '', ''], ['12', '72 ÷ 6', '72 ÷ 6'], ['5', '27 × 5 = 135', '27 × 5 = 135']] }
@@ -144,14 +146,14 @@ T.push({
       sim('s405', S.s405, L, m) + tip('Dink na oor wat die res beteken. As 245 eiers in bokse van 6 gaan, is daar 40 vol bokse en 5 eiers oor, so jy het <strong>41</strong> bokse nodig om almal te hou.');
   },
   qs: [
-    { en: '580 apples are shared equally between 18 people. How many apples does each person get?', af: '580 appels word eweredig tussen 18 mense verdeel. Hoeveel appels kry elke persoon?', a: '32', lv: 'P', h: ['Start with 18 × 30.', 'Begin met 18 × 30.'], s: same('18 × 30 = 540; 18 × 2 = 36; 30 + 2 = 32') },
-    { en: '580 apples are shared equally between 18 people. How many apples are left over?', af: '580 appels word eweredig tussen 18 mense verdeel. Hoeveel appels bly oor?', a: '4', lv: 'P', h: ['18 × 32 = 576', '18 × 32 = 576'], s: same('580 − 576 = 4') },
+    { en: '470 oranges are shared equally between 14 people. How many oranges does each person get?', af: '470 lemoene word eweredig tussen 14 mense verdeel. Hoeveel lemoene kry elke persoon?', a: '33', lv: 'P', h: ['Start with 14 × 30.', 'Begin met 14 × 30.'], s: same('14 × 30 = 420; 14 × 3 = 42; 30 + 3 = 33') },
+    { en: '470 oranges are shared equally between 14 people. How many oranges are left over?', af: '470 lemoene word eweredig tussen 14 mense verdeel. Hoeveel lemoene bly oor?', a: '8', lv: 'P', h: ['14 × 33 = 462', '14 × 33 = 462'], s: same('470 − 462 = 8') },
     { en: '96 learners make teams of 8. How many teams are there?', af: '96 leerders maak spanne van 8. Hoeveel spanne is daar?', a: '12', lv: 'R', h: ['96 ÷ 8', '96 ÷ 8'], s: same('8 × 12 = 96') },
     { en: 'Five friends share R135 equally. How much does each friend get? (Rand)', af: 'Vyf vriende verdeel R135 eweredig. Hoeveel kry elke vriend? (Rand)', a: '27', lv: 'R', h: ['135 ÷ 5', '135 ÷ 5'], s: same('100 ÷ 5 = 20; 35 ÷ 5 = 7; R27') },
     { en: 'Which words tell you to divide?', af: 'Watter woorde sê vir jou om te deel?', o: [['altogether', 'share equally', 'more than', 'product'], ['altesaam', 'eweredig verdeel', 'meer as', 'produk']], a: 1, lv: 'K', h: ['Which words are about sharing?', 'Watter woorde gaan oor verdeel?'], s: [['"Share equally" means divide.'], ['"Eweredig verdeel" beteken deel.']] },
     { en: '50 sweets are shared equally among 6 children. How many sweets does each child get?', af: '50 lekkers word eweredig tussen 6 kinders verdeel. Hoeveel lekkers kry elke kind?', a: '8', lv: 'R', h: ['6 × 8 = 48', '6 × 8 = 48'], s: [['50 ÷ 6 = 8 remainder 2 → 8 each'], ['50 ÷ 6 = 8 res 2 → 8 elk']] },
     { en: '50 sweets are shared equally among 6 children. How many sweets are left over?', af: '50 lekkers word eweredig tussen 6 kinders verdeel. Hoeveel lekkers bly oor?', a: '2', lv: 'R', h: ['50 − 48', '50 − 48'], s: same('50 − 48 = 2') },
-    { en: '245 eggs are packed into boxes of 6. How many boxes are completely full?', af: '245 eiers word in bokse van 6 verpak. Hoeveel bokse is heeltemal vol?', a: '40', lv: 'P', h: ['6 × 40 = 240', '6 × 40 = 240'], s: [['245 ÷ 6 = 40 remainder 5 → 40 full boxes'], ['245 ÷ 6 = 40 res 5 → 40 vol bokse']] }
+    { en: '190 eggs are packed into boxes of 6. How many boxes are completely full?', af: '190 eiers word in bokse van 6 verpak. Hoeveel bokse is heeltemal vol?', a: '31', lv: 'P', h: ['6 × 30 = 180. How many more full boxes?', '6 × 30 = 180. Hoeveel meer vol bokse?'], s: [['190 ÷ 6 = 31 remainder 4, so 31 full boxes'], ['190 ÷ 6 = 31 res 4, so 31 vol bokse']] }
   ],
   wb: { en: [{ t: 'Solve. Show your working and say what the remainder means.', p: ['R96 is shared equally among 4 children. How much does each child get?', '75 learners go on a trip. Each minibus takes 8 learners. How many minibuses are needed?', '138 marbles are put into bags of 5. How many full bags are there, and how many marbles are left?'], m: [2, 3, 3] }],
         af: [{ t: 'Los op. Wys jou bewerkings en sê wat die res beteken.', p: ['R96 word eweredig tussen 4 kinders verdeel. Hoeveel kry elke kind?', '75 leerders gaan op \'n uitstappie. Elke minibus neem 8 leerders. Hoeveel minibusse is nodig?', '138 albasters word in sakkies van 5 gesit. Hoeveel vol sakkies is daar, en hoeveel albasters bly oor?'], m: [2, 3, 3] }],

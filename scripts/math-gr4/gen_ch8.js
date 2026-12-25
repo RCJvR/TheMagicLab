@@ -47,12 +47,12 @@ T.push({
   },
   qs: [
     { en: 'R4 = ? cents', af: 'R4 = ? sent', a: '400', lv: 'K', h: ['Each rand is 100 cents.', 'Elke rand is 100 sent.'], s: same('4 × 100 = 400c') },
-    { en: 'R5,50 = ? cents', af: 'R5,50 = ? sent', a: '550', lv: 'R', h: ['5 rand and 50 cents.', '5 rand en 50 sent.'], s: same('500c + 50c = 550c') },
+    { en: 'R7,30 = ? cents', af: 'R7,30 = ? sent', a: '730', lv: 'R', h: ['7 rand and 30 cents.', '7 rand en 30 sent.'], s: same('700c + 30c = 730c') },
     { en: 'Write 350c in rand.', af: 'Skryf 350c in rand.', a: 'R3,50', lv: 'R', h: ['300c is R3.', '300c is R3.'], s: same('300c + 50c = R3 + 50c = R3,50') },
     { en: 'How many cents are in R1?', af: 'Hoeveel sent is in R1?', o: [['100', '10', '1 000', '50'], ['100', '10', '1 000', '50']], a: 0, lv: 'K', h: ['Think of ten 10c coins.', 'Dink aan tien 10c-munte.'], s: same('R1 = 100c') },
     { en: 'How much money is this altogether (in rand)?' + money([2000, 500, 200, 50, 20]), af: 'Hoeveel geld is dit altesaam (in rand)?' + money([2000, 500, 200, 50, 20]), a: 'R27,70', lv: 'C', h: ['Add the rand first, then the cents.', 'Tel eers die rand bymekaar, dan die sent.'], s: [['R20 + R5 + R2 = R27', '50c + 20c = 70c', 'R27 and 70c = R27,70'], ['R20 + R5 + R2 = R27', '50c + 20c = 70c', 'R27 en 70c = R27,70']] },
     { en: 'Which is more?', af: 'Watter een is meer?', o: [['350c', 'R3,05', 'They are the same'], ['350c', 'R3,05', 'Hulle is dieselfde']], a: 0, lv: 'C', h: ['Write both in cents.', 'Skryf albei in sent.'], s: [['R3,05 = 305c, and 350c is more than 305c.'], ['R3,05 = 305c, en 350c is meer as 305c.']] },
-    { en: 'Write 1 205c in rand.', af: 'Skryf 1 205c in rand.', a: 'R12,05', lv: 'C', h: ['1 200c is R12. What is left?', '1 200c is R12. Wat bly oor?'], s: same('1 200c + 5c = R12 + 5c = R12,05') },
+    { en: 'Write 1 407c in rand.', af: 'Skryf 1 407c in rand.', a: 'R14,07', lv: 'C', h: ['1 400c is R14. What is left?', '1 400c is R14. Wat bly oor?'], s: same('1 400c + 7c = R14 + 7c = R14,07') },
     { en: 'Lebo has three R5 coins and four 50c coins. How much money is that (in rand)?' + money([500, 500, 500, 50, 50, 50, 50]), af: 'Lebo het drie R5-munte en vier 50c-munte. Hoeveel geld is dit (in rand)?' + money([500, 500, 500, 50, 50, 50, 50]), a: 'R17', lv: 'P', h: ['Two 50c coins make R1.', 'Twee 50c-munte maak R1.'], s: same('3 × R5 = R15; 4 × 50c = 200c = R2; R15 + R2 = R17') }
   ],
   wb: {
@@ -81,15 +81,17 @@ T.push({
     return en ? hero('bread-loaf', 'When you pay more than the price, the shopkeeper gives you <strong>change</strong>. Change = money paid − price.') +
       def('Two ways to find change', '<strong>Subtract:</strong> money paid − price. <strong>Count on</strong>, like a shopkeeper: start at the price and add coins until you reach the money paid.') +
       ex('A loaf of bread costs R16,50. You pay with a R20 note.', ['Count on from R16,50: + 50c makes R17, + R1 makes R18, + R2 makes R20.', 'Change = 50c + R1 + R2 = <strong>R3,50</strong>.', 'Check by subtracting in cents: 2 000c − 1 650c = 350c = R3,50.']) +
+      ex('How much did you spend?', ['Lindiwe pays with a R100 note and gets R28 change. How much did Lindiwe spend?', 'Money paid − change = money spent: R100 − R28 = <strong>R72</strong>.', 'Check: R72 + R28 = R100.']) +
       sim('g4-s802', S.s802, L, m) + tip('Always check your change: price + change must equal the money you paid.')
       : hero('bread-loaf', 'As jy meer as die prys betaal, gee die winkelier vir jou <strong>kleingeld</strong>. Kleingeld = geld betaal − prys.') +
       def('Twee maniere om kleingeld te vind', '<strong>Trek af:</strong> geld betaal − prys. <strong>Tel op</strong>, soos \'n winkelier: begin by die prys en tel munte by totdat jy by die geld kom wat betaal is.') +
       ex('\'n Brood kos R16,50. Jy betaal met \'n R20-noot.', ['Tel op van R16,50: + 50c maak R17, + R1 maak R18, + R2 maak R20.', 'Kleingeld = 50c + R1 + R2 = <strong>R3,50</strong>.', 'Toets deur in sent af te trek: 2 000c − 1 650c = 350c = R3,50.']) +
+      ex('Hoeveel het jy spandeer?', ['Lindiwe betaal met \'n R100-noot en kry R28 kleingeld. Hoeveel het Lindiwe spandeer?', 'Geld betaal − kleingeld = geld spandeer: R100 − R28 = <strong>R72</strong>.', 'Toets: R72 + R28 = R100.']) +
       sim('g4-s802', S.s802, L, m) + tip('Kontroleer altyd jou kleingeld: prys + kleingeld moet gelyk wees aan die geld wat jy betaal het.');
   },
   qs: [
     { en: 'A pen costs R7. You pay with R10. How much change do you get?', af: '\'n Pen kos R7. Jy betaal met R10. Hoeveel kleingeld kry jy?', a: 'R3', lv: 'K', h: ['R10 − R7', 'R10 − R7'], s: same('R10 − R7 = R3') },
-    { en: 'Bread costs R16,50. You pay with a R20 note. How much change do you get?' + money([2000]), af: 'Brood kos R16,50. Jy betaal met \'n R20-noot. Hoeveel kleingeld kry jy?' + money([2000]), a: 'R3,50', lv: 'R', h: ['Count on from R16,50 to R20.', 'Tel op van R16,50 tot R20.'], s: same('R16,50 + 50c = R17; R17 + R3 = R20; 50c + R3 = R3,50') },
+    { en: 'A bag of oranges costs R13,50. You pay with a R20 note. How much change do you get?' + money([2000]), af: '\'n Sak lemoene kos R13,50. Jy betaal met \'n R20-noot. Hoeveel kleingeld kry jy?' + money([2000]), a: 'R6,50', lv: 'R', h: ['Count on from R13,50 to R20.', 'Tel op van R13,50 tot R20.'], s: same('R13,50 + 50c = R14; R14 + R6 = R20; 50c + R6 = R6,50') },
     { en: 'A T-shirt costs R34. You pay with R50. How much change do you get?' + money([5000]), af: '\'n T-hemp kos R34. Jy betaal met R50. Hoeveel kleingeld kry jy?' + money([5000]), a: 'R16', lv: 'R', h: ['R50 − R34', 'R50 − R34'], s: same('R50 − R34 = R16') },
     { en: 'A book costs R12,75. You pay with R20. How much change do you get?', af: '\'n Boek kos R12,75. Jy betaal met R20. Hoeveel kleingeld kry jy?', a: 'R7,25', lv: 'C', h: ['Work in cents: 2 000c − 1 275c.', 'Werk in sent: 2 000c − 1 275c.'], s: same('2 000c − 1 275c = 725c = R7,25') },
     { en: 'You must give 80c change. Which coins use the fewest coins?', af: 'Jy moet 80c kleingeld gee. Watter munte gebruik die minste munte?', o: [['50c + 20c + 10c', '20c + 20c + 20c + 20c', '50c + 10c + 10c + 10c', 'eight 10c coins'], ['50c + 20c + 10c', '20c + 20c + 20c + 20c', '50c + 10c + 10c + 10c', 'agt 10c-munte']], a: 0, lv: 'R', h: ['Start with the biggest coin that fits.', 'Begin met die grootste munt wat pas.'], s: [['50c + 20c + 10c = 80c uses only 3 coins.'], ['50c + 20c + 10c = 80c gebruik net 3 munte.']] },
@@ -175,7 +177,7 @@ T.push({
       sim('g4-s804', S.s804, L, m) + tip('Skat eers: 3 boeke teen omtrent R6 is omtrent R18. As jou antwoord baie ver van jou skatting af is, kontroleer jou werk weer.');
   },
   qs: [
-    { en: MODISE.en, af: MODISE.af, a: 'R5,25', lv: 'P', h: ['Find the cost of the books, the pencils and the ruler, then add.', 'Vind die koste van die boeke, die potlode en die liniaal, en tel dan bymekaar.'], s: same('3 × R5,50 = R16,50; 2 × R2,25 = R4,50; R16,50 + R4,50 + R3,75 = R24,75; R30 − R24,75 = R5,25') },
+    { en: 'Naledi buys 2 books at R8,50 each, 3 pencils at R1,50 each and an eraser for R2,75. How much change does Naledi get from R30?', af: 'Naledi koop 2 boeke teen R8,50 elk, 3 potlode teen R1,50 elk en \'n uitveër vir R2,75. Hoeveel kleingeld kry Naledi van R30?', a: 'R5,75', lv: 'P', h: ['Find the cost of the books, the pencils and the eraser, then add.', 'Vind die koste van die boeke, die potlode en die uitveër, en tel dan bymekaar.'], s: same('2 × R8,50 = R17; 3 × R1,50 = R4,50; R17 + R4,50 + R2,75 = R24,25; R30 − R24,25 = R5,75') },
     { en: 'Pens cost R3,50 each. How much do 4 pens cost?', af: 'Penne kos R3,50 elk. Hoeveel kos 4 penne?', a: 'R14', lv: 'R', h: ['4 × 350c', '4 × 350c'], s: same('4 × 350c = 1 400c = R14') },
     { en: 'R12,75 + R8,50 = ?', af: 'R12,75 + R8,50 = ?', a: 'R21,25', lv: 'R', h: ['Add the rand, then the cents.', 'Tel die rand bymekaar, dan die sent.'], s: same('R12 + R8 = R20; 75c + 50c = 125c = R1,25; R20 + R1,25 = R21,25') },
     { en: 'Mpho has R20. A pie costs R14,50 and a juice costs R6. Can Mpho buy both?', af: 'Mpho het R20. \'n Pastei kos R14,50 en \'n sap kos R6. Kan Mpho albei koop?', o: [['No, R0,50 short', 'Yes, with R0,50 left', 'Yes, exactly enough', 'No, R1,50 short'], ['Nee, R0,50 kort', 'Ja, met R0,50 oor', 'Ja, presies genoeg', 'Nee, R1,50 kort']], a: 0, lv: 'C', h: ['Add the two prices.', 'Tel die twee pryse bymekaar.'], s: same('R14,50 + R6 = R20,50; R20,50 − R20 = R0,50') },

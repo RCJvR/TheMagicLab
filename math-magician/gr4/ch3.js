@@ -15,8 +15,8 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "4 × 2 = ?",
-     "answer": "8",
+     "text": "6 × 2 = ?",
+     "answer": "12",
      "topic": "Multiplying"
     },
     {
@@ -33,26 +33,26 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "7 × 8 = ?",
-     "answer": "56",
+     "text": "6 × 8 = ?",
+     "answer": "48",
      "topic": "Multiplying"
     },
     {
      "type": "mc",
-     "text": "60 × 76 = 76 × ___",
+     "text": "40 × 35 = 35 × ___",
      "options": [
-      "136",
-      "16",
-      "76",
-      "60"
+      "75",
+      "5",
+      "35",
+      "40"
      ],
      "answer": 3,
      "topic": "Multiplying"
     },
     {
      "type": "input",
-     "text": "9 × 6 = ?",
-     "answer": "54",
+     "text": "9 × 8 = ?",
+     "answer": "72",
      "topic": "Multiplying"
     },
     {
@@ -63,12 +63,12 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "mc",
-     "text": "Which shows 3 × 5 on a number line?",
+     "text": "Which shows 4 × 6 on a number line?",
      "options": [
-      "3 jumps of 3",
-      "8 jumps of 1",
-      "3 jumps of 5",
-      "5 jumps of 5"
+      "4 jumps of 4",
+      "10 jumps of 1",
+      "4 jumps of 6",
+      "6 jumps of 6"
      ],
      "answer": 2,
      "topic": "Multiplying"
@@ -89,17 +89,17 @@ MathMagician.registerChapter(3, {
    "lesson": {
     "heading": "Multiples of 1-digit numbers",
     "sub": "Chapter 3 · Topic 2",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/bee.webp\" srcset=\"/assets/stickers/bee@2x.webp 2x\" alt=\"\"><p>The <strong>multiples</strong> of a number are the answers in its times table. The multiples of 3 are 3, 6, 9, 12, 15 … They go on and on!</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Multiples of 8 between 30 and 60</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Count in 8s: 8, 16, 24, <strong>32, 40, 48, 56</strong>, 64 …</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>The ones between 30 and 60 are <span class=\"math\">32; 40; 48; 56</span>.</span></div></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Spot a multiple</div><p>Multiples of <strong>2</strong> are even. Multiples of <strong>5</strong> end in 0 or 5. Multiples of <strong>10</strong> end in 0.</p></div><div class=\"g4-sim\" id=\"s302\"><h4>🎮 Hundred Square Hunt</h4><p class=\"how\">Choose a number. Then tap all its multiples on the hundred square.</p><div class=\"g4-row\" data-k=\"ns\"></div><div data-k=\"grid\" style=\"display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px;margin:10px 0\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"show\">Show all</button><button class=\"g4-btn ghost\" data-k=\"reset\">Start again</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q } = window.G4;\r\n  const grid = q(root, 'grid'), out = q(root, 'out');\r\n  let n = 8, found = new Set();\r\n  q(root, 'ns').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9].map(k => '<button class=\"g4-btn ghost\" data-n=\"' + k + '\">' + k + '</button>').join('');\r\n  grid.innerHTML = Array.from({ length: 100 }, (_, i) => '<button data-c=\"' + (i + 1) + '\" style=\"font:700 15px \\'Cabinet Grotesk\\',sans-serif;padding:0;aspect-ratio:1;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e2e8f0;cursor:pointer\">' + (i + 1) + '</button>').join('');\r\n  const total = () => Math.floor(100 / n);\r\n  function paint(showAll) {\r\n    root.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));\r\n    grid.querySelectorAll('[data-c]').forEach(c => { const v = +c.dataset.c, hit = found.has(v) || (showAll && v % n === 0); c.style.background = hit ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; c.style.borderColor = hit ? '#9ed43c' : 'rgba(255,255,255,.1)'; });\r\n    out.className = 'g4-out' + (found.size === total() ? ' good' : '');\r\n    out.innerHTML = found.size === total() ? L.all(n, total()) : L.found(found.size, total(), n);\r\n  }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.n) { n = +t.dataset.n; found = new Set(); paint(); }\r\n    else if (t.dataset.c) {\r\n      const v = +t.dataset.c;\r\n      if (v % n === 0) { found.add(v); paint(); }\r\n      else { t.style.background = 'rgba(244,63,94,.35)'; setTimeout(() => { t.style.background = found.has(v) ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; }, 500); out.className = 'g4-out bad'; out.innerHTML = L.not(v, n, Math.floor(v / n), v % n); }\r\n    } else if (t.dataset.k === 'show') { for (let v = n; v <= 100; v += n) found.add(v); paint(); }\r\n    else if (t.dataset.k === 'reset') { found = new Set(); paint(); }\r\n  });\r\n  paint();\r\n})(__rev({\"found\":{\"__fn\":\"(a, b, n) => 'Tap every multiple of ' + n + '. Found ' + a + ' of ' + b + '.'\"},\"all\":{\"__fn\":\"(n, b) => 'You found all ' + b + ' multiples of ' + n + ' up to 100! See the pattern?'\"},\"not\":{\"__fn\":\"(v, n, q, r) => v + ' is not a multiple of ' + n + ': ' + n + ' × ' + q + ' = ' + (n * q) + ' with ' + r + ' left over.'\"}}), document.getElementById('s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>A number can be a multiple of more than one number: 12 is a multiple of 2, 3, 4 and 6.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/bee.webp\" srcset=\"/assets/stickers/bee@2x.webp 2x\" alt=\"\"><p>The <strong>multiples</strong> of a number are the answers in its times table. The multiples of 3 are 3, 6, 9, 12, 15 … They go on and on!</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Multiples of 8 between 30 and 60</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Count in 8s: 8, 16, 24, <strong>32, 40, 48, 56</strong>, 64 …</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>The ones between 30 and 60 are <span class=\"math\">32; 40; 48; 56</span>.</span></div></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Spot a multiple</div><p>Multiples of <strong>2</strong> are even. Multiples of <strong>5</strong> end in 0 or 5. Multiples of <strong>10</strong> end in 0.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ The smallest number that is a multiple of both 6 and 8</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Multiples of 6: 6, 12, 18, <strong>24</strong>, 30 …</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Multiples of 8: 8, 16, <strong>24</strong>, 32 …</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>The first number in both lists is <strong>24</strong>.</span></div></div><div class=\"g4-sim\" id=\"s302\"><h4>🎮 Hundred Square Hunt</h4><p class=\"how\">Choose a number. Then tap all its multiples on the hundred square.</p><div class=\"g4-row\" data-k=\"ns\"></div><div data-k=\"grid\" style=\"display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px;margin:10px 0\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"show\">Show all</button><button class=\"g4-btn ghost\" data-k=\"reset\">Start again</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q } = window.G4;\r\n  const grid = q(root, 'grid'), out = q(root, 'out');\r\n  let n = 8, found = new Set();\r\n  q(root, 'ns').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9].map(k => '<button class=\"g4-btn ghost\" data-n=\"' + k + '\">' + k + '</button>').join('');\r\n  grid.innerHTML = Array.from({ length: 100 }, (_, i) => '<button data-c=\"' + (i + 1) + '\" style=\"font:700 15px \\'Cabinet Grotesk\\',sans-serif;padding:0;aspect-ratio:1;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e2e8f0;cursor:pointer\">' + (i + 1) + '</button>').join('');\r\n  const total = () => Math.floor(100 / n);\r\n  function paint(showAll) {\r\n    root.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));\r\n    grid.querySelectorAll('[data-c]').forEach(c => { const v = +c.dataset.c, hit = found.has(v) || (showAll && v % n === 0); c.style.background = hit ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; c.style.borderColor = hit ? '#9ed43c' : 'rgba(255,255,255,.1)'; });\r\n    out.className = 'g4-out' + (found.size === total() ? ' good' : '');\r\n    out.innerHTML = found.size === total() ? L.all(n, total()) : L.found(found.size, total(), n);\r\n  }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.n) { n = +t.dataset.n; found = new Set(); paint(); }\r\n    else if (t.dataset.c) {\r\n      const v = +t.dataset.c;\r\n      if (v % n === 0) { found.add(v); paint(); }\r\n      else { t.style.background = 'rgba(244,63,94,.35)'; setTimeout(() => { t.style.background = found.has(v) ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; }, 500); out.className = 'g4-out bad'; out.innerHTML = L.not(v, n, Math.floor(v / n), v % n); }\r\n    } else if (t.dataset.k === 'show') { for (let v = n; v <= 100; v += n) found.add(v); paint(); }\r\n    else if (t.dataset.k === 'reset') { found = new Set(); paint(); }\r\n  });\r\n  paint();\r\n})(__rev({\"found\":{\"__fn\":\"(a, b, n) => 'Tap every multiple of ' + n + '. Found ' + a + ' of ' + b + '.'\"},\"all\":{\"__fn\":\"(n, b) => 'You found all ' + b + ' multiples of ' + n + ' up to 100! See the pattern?'\"},\"not\":{\"__fn\":\"(v, n, q, r) => v + ' is not a multiple of ' + n + ': ' + n + ' × ' + q + ' = ' + (n * q) + ' with ' + r + ' left over.'\"}}), document.getElementById('s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>A number can be a multiple of more than one number: 12 is a multiple of 2, 3, 4 and 6.</span></div>"
    },
    "questions": [
     {
      "type": "mc",
-     "text": "Which are the multiples of 8 between 30 and 60?",
+     "text": "Which are the multiples of 9 between 30 and 70?",
      "options": [
-      "33; 41; 49; 57",
-      "32; 40; 48; 56",
-      "30; 40; 50; 60",
-      "38; 46; 54"
+      "33; 42; 51; 60",
+      "36; 45; 54; 63",
+      "40; 50; 60",
+      "39; 48; 57; 66"
      ],
      "answer": 1,
      "topic": "Multiples"
@@ -179,32 +179,32 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "Double 16 = ?",
-     "answer": "32",
+     "text": "Double 19 = ?",
+     "answer": "38",
      "topic": "Doubling and ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "Double 132 = ?",
-     "answer": "264",
+     "text": "Double 243 = ?",
+     "answer": "486",
      "topic": "Doubling and ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "73 × 10 = ?",
-     "answer": "730",
+     "text": "64 × 10 = ?",
+     "answer": "640",
      "topic": "Doubling and ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "73 × 100 = ?",
-     "answer": "7300",
+     "text": "64 × 100 = ?",
+     "answer": "6400",
      "topic": "Doubling and ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "73 × 1 000 = ?",
-     "answer": "73000",
+     "text": "64 × 1 000 = ?",
+     "answer": "64000",
      "topic": "Doubling and ×10, ×100, ×1 000"
     },
     {
@@ -246,19 +246,19 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "mc",
-     "text": "What are the factors of 6?",
+     "text": "What are the factors of 10?",
      "options": [
-      "2, 3",
-      "6, 12, 18",
-      "1, 2, 3, 6",
-      "1, 6"
+      "2, 5",
+      "10, 20, 30",
+      "1, 2, 5, 10",
+      "1, 10"
      ],
      "answer": 2,
      "topic": "Factors and splitting"
     },
     {
      "type": "input",
-     "text": "How many factors does 18 have?",
+     "text": "How many factors does 28 have?",
      "answer": "6",
      "topic": "Factors and splitting"
     },
@@ -276,14 +276,14 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "5 × 7 = (5 × 4) + (5 × ___)",
-     "answer": "3",
+     "text": "6 × 8 = (6 × 3) + (6 × ___)",
+     "answer": "5",
      "topic": "Factors and splitting"
     },
     {
      "type": "input",
-     "text": "6 × 13 = (6 × 10) + (6 × 3) = ?",
-     "answer": "78",
+     "text": "5 × 16 = (5 × 10) + (5 × 6) = ?",
+     "answer": "80",
      "topic": "Factors and splitting"
     },
     {
@@ -325,14 +325,14 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "Which number is 38 less than the product of 17 and 4?",
-     "answer": "30",
+     "text": "Which number is 45 less than the product of 16 and 5?",
+     "answer": "35",
      "topic": "Multiplication problems"
     },
     {
      "type": "input",
-     "text": "A school has 30 desks in each of 9 classrooms and 25 desks in each of 8 classrooms. How many desks are there altogether?",
-     "answer": "470",
+     "text": "A hall has 20 chairs in each of 7 rows and 15 chairs in each of 6 rows. How many chairs are there altogether?",
+     "answer": "230",
      "topic": "Multiplication problems"
     },
     {
