@@ -47,6 +47,14 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>As <span class="math">∠PQR = 35°</span>, dan is die komplement van Q̂ = <span class="math">90° − 35° = 55°</span>.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Die supplement van Q̂ = <span class="math">180° − 35° = 145°</span>.</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Hoek en sy komplement</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Hoek is 5 keer sy komplement. Bepaal die hoek.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Laat die hoek x wees. Sy komplement is <span class="math">90° − x</span>. (Sy supplement sou <span class="math">180° − x</span> wees.)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vergelyking: <span class="math">x = 5(90° − x)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">x = 450° − 5x</span>, dus <span class="math">6x = 450°</span> en <span class="math">x = 75°</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Kontroleer: die komplement is 15°, en <span class="math">5 × 15° = 75°</span> ✓</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Komplement- en Supplementberekenaar</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:12px;">Voer enige hoek in en sien onmiddellik sy komplement (90° −) en supplement (180° −).</p>
@@ -121,6 +129,13 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">2</span><span>Plaas die passer by P. Trek 'n boog wat l sny by twee punte, A en B.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Konstrueer die middelloodlyn van AB (stappe hierbo). Dit gaan deur P.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Die lyn vanaf P na die middelpunt van AB is loodreg op l.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Eerste kyk na Pythagoras</div>
+            <div class="example-step"><span class="step-num">1</span><span>In 'n reghoekige driehoek is die langste sy oorkant die regte hoek. Dit word die skuinssy genoem.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die reël van Pythagoras: <span class="math">skuinssy² = sy² + sy²</span>. Hoofstuk 13 verduidelik dit volledig.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>As die twee korter sye 3 cm en 4 cm is: <span class="math">3² + 4² = 9 + 16 = 25</span>, dus is die skuinssy <span class="math">√25 = 5 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>As die skuinssy gegee is, trek af: skuinssy 17 cm en een sy 8 cm gee <span class="math">17² − 8² = 289 − 64 = 225</span>, dus is die ander sy <span class="math">√225 = 15 cm</span></span></div>
           </div>
           <div class="g8-sim" data-sim="802"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vee nooit jou konstruksieboë uit nie — hulle is bewys van korrekte metode en verdien punte op hul eie.</span></div>
@@ -217,6 +232,13 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Merk R op die straal op 5 cm van Q.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Verbind PR. Benoem alle hoekpunte.</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Kan hierdie sye 'n driehoek vorm?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die twee korter sye moet saam langer wees as die langste sy. As dit nie so is nie, ontmoet die boë nooit. Dit word die driehoeksongelykheid genoem.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>3 cm, 4 cm en 8 cm: <span class="math">3 + 4 = 7</span>, en 7 is minder as 8. Geen driehoek nie.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Twee sye is 6 cm en 7 cm. Die derde sy moet korter wees as <span class="math">6 + 7 = 13 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Dus is die langste heelgetal vir die derde sy 12 cm.</span></div>
+          </div>
           <div class="g8-sim" data-sim="804"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Meet en benoem die driehoek altyd na konstruksie om te verifieer. In eksamens kan jy gevra word om 'n spesifieke sy of hoek van jou voltooide konstruksie te meet.</span></div>
         `
@@ -227,7 +249,7 @@ MathMagician.registerChapter(8, {
         { type: "mc", text: "Waarom gee HHH nie 'n unieke driehoek nie?", options: ["Die sye kan nie bereken word nie", "Al die hoeke is gelyk", "Baie driehoeke van verskillende groottes kan dieselfde hoeke hê", "Dit vereis 'n gradeboog"], answer: 2, topic: "Konstruksies" },
         { type: "input", text: "In 'n HSH-konstruksie, hoeveel hoeke word gegee? (skryf die getal)", answer: "2", topic: "Konstruksies" },
         { type: "mc", text: "Watter konstruksiegeval geld wanneer jy 'n regte hoek, die skuinssy, en een been ken?", options: ["HSH", "RSS", "SHS", "SSS"], answer: 1, topic: "Konstruksies" },
-        { type: "input", text: "△ABC word met SHS gekonstrueer met AB = 9 cm, ∠B = 40°, BC = 6 cm. Na meting is ∠A = 95°. Gebruik die hoeksom van 'n driehoek om ∠C te bereken.", answer: "45", topic: "Konstruksies" },
+        { type: "input", text: "△ABC word met SHS gekonstrueer met AB = 9 cm, ∠B = 40°, BC = 6 cm. Na meting is ∠A = 41°. Gebruik die hoeksom van 'n driehoek om ∠C te bereken.", answer: "99", topic: "Konstruksies" },
         { type: "input", text: "'n Leerder wil 'n driehoek (SSS) konstrueer met twee sye van 4 cm en 5 cm. Gebruik die driehoeksongelykheid om die grootste moontlike heelgetal-lengte (in cm) vir die derde sy te bepaal.", answer: "8", topic: "Konstruksies" },
       ]
     },
@@ -266,7 +288,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">1</span><span>Trek eers diagonaal AC — dit verdeel ABCD in △ABC en △ACD.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Konstrueer △ABC met die gegewe metings vir daardie driehoek.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Konstrueer △ACD aan die ander kant van AC met sy metings.</span></div>
-            <div class="example-step"><span class="step-num">4</span><span>Verbind die oorblywende sy (BD indien nodig). Benoem alle hoekpunte.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Verbind die oorblywende sye. Benoem alle hoekpunte.</span></div>
           </div>
           <div class="g8-sim" data-sim="805"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Gebruik vir spesiale vierhoeke altyd hul eienskappe as kortpaaie — bv. vir 'n ruit hoef jy net een sylengte te konstrueer en dit vir al vier sye te gebruik.</span></div>

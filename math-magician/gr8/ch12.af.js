@@ -25,7 +25,13 @@ MathMagician.registerChapter(12, {
               <strong>Vergelyking van desimale:</strong> belyn die desimale kommas, vergelyk syfer vir syfer van links na regs.
             </p>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Desimale getalle orden</div><div class="example-step"><span class="step-num">1</span><span>Rangskik van klein na groot: 0,45; 0,405; 0,5; 0,054</span></div><div class="example-step"><span class="step-num">2</span><span>Gee hulle almal drie desimale plekke: 0,450; 0,405; 0,500; 0,054</span></div><div class="example-step"><span class="step-num">3</span><span>Vergelyk as heelgetalle duisendstes: 54 &lt; 405 &lt; 450 &lt; 500</span></div><div class="example-step"><span class="step-num">4</span><span>Antwoord: <strong>0,054; 0,405; 0,45; 0,5</strong></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Langer desimale getal is nie outomaties groter nie: <span class="math">0,5 > 0,405</span>, want 5 tiendes is meer as 4 tiendes.</span></div><div class="g8-sim" data-sim="1201"></div>
+          <div class="example-box"><div class="example-box-title">✏️ Desimale getalle orden</div><div class="example-step"><span class="step-num">1</span><span>Rangskik van klein na groot: 0,45; 0,405; 0,5; 0,054</span></div><div class="example-step"><span class="step-num">2</span><span>Gee hulle almal drie desimale plekke: 0,450; 0,405; 0,500; 0,054</span></div><div class="example-step"><span class="step-num">3</span><span>Vergelyk as heelgetalle duisendstes: 54 &lt; 405 &lt; 450 &lt; 500</span></div><div class="example-step"><span class="step-num">4</span><span>Antwoord: <strong>0,054; 0,405; 0,45; 0,5</strong></span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Skakel 'n breuk om na 'n desimaal</div>
+            <div class="example-step"><span class="step-num">1</span><span>Manier 1: maak die noemer 10, 100 of 1 000. <span class="math">7/25 = 28/100 = 0.28</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Manier 2: deel die teller deur die noemer. <span class="math">3/4 = 3 ÷ 4</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Skryf 3 as 3.00 en deel: <span class="math">3.00 ÷ 4 = 0.75</span></span></div>
+          </div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Langer desimale getal is nie outomaties groter nie: <span class="math">0,5 > 0,405</span>, want 5 tiendes is meer as 4 tiendes.</span></div><div class="g8-sim" data-sim="1201"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wanneer jy desimale vergelyk of orden, skryf hulle met dieselfde aantal desimale plekke deur nulle by te voeg. bv. 0.3 = 0.300, wat dit duidelik maak dat 0.300 > 0.299.</span></div>
         `
       },
@@ -211,6 +217,19 @@ MathMagician.registerChapter(12, {
             <div class="example-box-title">✏️ Skatting</div>
             <div class="example-step"><span class="step-num">1</span><span>Skat <span class="math">4.87 × 3.12</span>: rond af tot <span class="math">5 × 3 = 15</span>. Werklik ≈ 15.19 ✓</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Skat <span class="math">√26.1</span>: naaste volkome kwadraat is 25 → skatting ≈ 5.1</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Beduidende syfers</div>
+            <div class="example-step"><span class="step-num">1</span><span>Begin tel by die eerste syfer wat nie 0 is nie.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Rond 63.8 af tot 1 beduidende syfer. Hou die 6. Die volgende syfer is 3, dus rond af na onder: <span class="math">60</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Rond 0.04726 af tot 3 beduidende syfers. Die drie syfers is 4, 7 en 2. Die volgende syfer is 6, dus rond op: <span class="math">0.0473</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Rond af tot die naaste 0.05</div>
+            <div class="example-step"><span class="step-num">1</span><span>Rond 1.738 af tot die naaste 0.05.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Tel in stappe van 0.05: 1.65, 1.70, 1.75, 1.80. Die getal lê tussen 1.70 en 1.75.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">1.738 − 1.70 = 0.038</span> en <span class="math">1.75 − 1.738 = 0.012</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>1.75 is nader, dus is die antwoord <span class="math">1.75</span></span></div>
           </div>
           <div class="g8-sim" data-sim="1205"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skat altyd voordat jy in eksamens bereken — dit wys jou of jou antwoord in die regte omgewing is. As jy 150 kry terwyl jou skatting 15 was, het jy 'n fout met die desimale komma gemaak.</span></div>

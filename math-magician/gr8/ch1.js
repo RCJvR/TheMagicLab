@@ -183,7 +183,14 @@ S — Subtraction }</div>
           <div class="example-step"><span class="step-num">2</span><span>Round: <span class="math">500 × 20 = 10 000</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Actual answer (11 201) is close — estimate confirms no big error.</span></div>
         </div>
-        <div class="example-box"><div class="example-box-title">✏️ Breaking up numbers</div><div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">46 × 5</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Multiplying by 5 is the same as multiplying by 10 and halving: <span class="math">46 × 10 = 460</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">460 ÷ 2 = 230</span>, so <span class="math">46 × 5 = 230</span></span></div><div class="example-step"><span class="step-num">4</span><span>Another split: <span class="math">46 × 5 = 40 × 5 + 6 × 5 = 200 + 30 = 230</span> ✓</span></div></div><div class="g8-sim" data-sim="103"></div>
+        <div class="example-box"><div class="example-box-title">✏️ Breaking up numbers</div><div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">46 × 5</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Multiplying by 5 is the same as multiplying by 10 and halving: <span class="math">46 × 10 = 460</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">460 ÷ 2 = 230</span>, so <span class="math">46 × 5 = 230</span></span></div><div class="example-step"><span class="step-num">4</span><span>Another split: <span class="math">46 × 5 = 40 × 5 + 6 × 5 = 200 + 30 = 230</span> ✓</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Round to 1 significant figure</div>
+            <div class="example-step"><span class="step-num">1</span><span>The first digit that is not 0 is the first significant figure.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Round 637 to 1 significant figure. Keep the 6. The next digit is 3, so round down: <span class="math">600</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Round 78 to 1 significant figure. Keep the 7. The next digit is 8, so round up: <span class="math">80</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Now estimate 637 × 78: <span class="math">600 × 80 = 48 000</span></span></div>
+          </div><div class="g8-sim" data-sim="103"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always estimate before calculating. If your answer is far from your estimate, you've likely made an error.</span></div>
       `
     },
@@ -266,6 +273,13 @@ S — Subtraction }</div>
           <div class="example-step"><span class="step-num">2</span><span>HCF: lowest power of each shared prime: <span class="math">2¹ × 3¹ = 6</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>LCM: highest power of each prime: <span class="math">2² × 3² = 36</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Use the HCF and LCM to find a number</div>
+            <div class="example-step"><span class="step-num">1</span><span>Multiply two numbers and you get the same answer as <span class="math">HCF × LCM</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Test it with 12 and 18: <span class="math">12 × 18 = 216</span> and <span class="math">6 × 36 = 216</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Two numbers have HCF 4 and LCM 60. One number is 12. Find the other number.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">4 × 60 = 240</span>, and <span class="math">240 ÷ 12 = 20</span>. The other number is 20.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Prime factorisation is the fastest method for both HCF and LCM. Always start by building the factor tree.</span></div>
       
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -774,7 +788,7 @@ S — Subtraction }</div>
             parts: [
               { label: "a)", text: "5 + 3 × (8 − 2) ÷ 2", marks: 2 },
               { label: "b)", text: "4² − (3 + 1) × 2 + 10 ÷ 5", marks: 3 },
-              { label: "c)", text: "[(12 ÷ 4) + 3²] × (−2)", marks: 3 },
+              { label: "c)", text: "[(12 ÷ 4) + 3²] × 2", marks: 3 },
             ]
           },
           {
@@ -858,7 +872,7 @@ S — Subtraction }</div>
         answers: [
           { num: "Q1a", ans: "5 + 3 × 3 = 5 + 9 = 14", note: "Brackets first: 8−2=6, ÷2=3, then ×3=9" },
           { num: "Q1b", ans: "4² − 4×2 + 10÷5 = 16 − 8 + 2 = 10", note: "Orders, then mult/div, then add/sub" },
-          { num: "Q1c", ans: "[3 + 9] × (−2) = 12 × (−2) = −24", note: "Inner bracket: 12÷4=3, then +3²=+9" },
+          { num: "Q1c", ans: "[3 + 9] × 2 = 12 × 2 = 24", note: "Inner bracket: 12÷4=3, then +3²=+9" },
           { num: "Q2a", ans: "7 × (100 − 2) = 700 − 14 = 686", note: "Compensation: round to 100, subtract extra" },
           { num: "Q2b", ans: "12 × (100 + 5) = 1 200 + 60 = 1 260", note: "Distributive property" },
         ]

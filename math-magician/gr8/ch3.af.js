@@ -157,6 +157,13 @@ MathMagician.registerChapter(3, {
           <div class="example-step"><span class="step-num">3</span><span>Vereenvoudig <span class="math">(5²)³</span> → <span class="math">5⁶ = 15 625</span></span></div>
           <div class="example-step"><span class="step-num">4</span><span>Vereenvoudig <span class="math">x⁵ × x³ ÷ x⁴</span> → <span class="math">x⁵⁺³⁻⁴ = x⁴</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die eksponent</div>
+            <div class="example-step"><span class="step-num">1</span><span>Vind x as <span class="math">5ˣ = 125</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf 125 as 'n mag van 5: <span class="math">125 = 5 × 5 × 5 = 5³</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Nou is <span class="math">5ˣ = 5³</span>. Die grondtalle is dieselfde, dus is die eksponente dieselfde: <span class="math">x = 3</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Net so gee <span class="math">2ʸ = 64 = 2⁶</span> vir jou <span class="math">y = 6</span>.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Die wette geld slegs wanneer die <strong>grondtalle dieselfde</strong> is. Jy kan nie <span class="math">2³ × 3²</span> met Wet 1 vereenvoudig nie.</span></div>
         <div class="tip-box" style="border-color:rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);"><span class="tip-icon">📚</span><span><strong>Graad 9-uitbreiding:</strong> Negatiewe eksponente (bv. <span class="math">a⁻ⁿ = 1/aⁿ</span>) word in Graad 9 behandel. Jy het dit nie vir jou Graad 8-eksamen nodig nie.</span></div>
 
@@ -316,6 +323,20 @@ MathMagician.registerChapter(3, {
           <div class="example-step"><span class="step-num">1</span><span>Skryf <span class="math">6.3 × 10⁵</span> as 'n gewone getal.</span></div>
           <div class="example-step"><span class="step-num">2</span><span>Skuif die desimale komma 5 plekke na regs: <span class="math">630 000</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vermenigvuldig 'n getal in wetenskaplike notasie</div>
+            <div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">(4 × 10⁶) × 3</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Vermenigvuldig die getalle voor: <span class="math">4 × 3 = 12</span>, dus is die antwoord <span class="math">12 × 10⁶</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>12 is nie kleiner as 10 nie. Skryf <span class="math">12 = 1.2 × 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die ekstra 10 maak die eksponent 1 meer: <span class="math">1.2 × 10⁷</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vergelyk twee klein getalle</div>
+            <div class="example-step"><span class="step-num">1</span><span>Hoeveel keer groter is <span class="math">3 × 10⁻⁴</span> as <span class="math">6 × 10⁻⁶</span>?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf albei met dieselfde mag van 10. <span class="math">3 × 10⁻⁴ = 0.000300 = 300 × 10⁻⁶</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Deel nou die getalle voor: <span class="math">300 ÷ 6 = 50</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Dit is 50 keer groter.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Die mag van 10 vertel jou hoeveel plekke om die desimale komma te skuif. Positief → regs (groter). Negatief → links (kleiner).</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">

@@ -29,6 +29,14 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">1</span><span>Cube s = 4 cm: <span class="math">SA = 6 × 4² = 6 × 16 = 96 cm²</span></span></div>
             <div class="example-step"><span class="step-num">2</span><span>Box 5 × 3 × 2: <span class="math">SA = 2(5×3 + 5×2 + 3×2) = 2(15+10+6) = 2(31) = 62 cm²</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the height from the surface area</div>
+            <div class="example-step"><span class="step-num">1</span><span>A box has surface area 148 cm², length 6 cm and breadth 4 cm. Find its height.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Put in what you know: <span class="math">148 = 2(6 × 4 + 6h + 4h)</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Divide both sides by 2: <span class="math">74 = 24 + 10h</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Subtract 24: <span class="math">50 = 10h</span>, so <span class="math">h = 5 cm</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">2(24 + 30 + 20) = 148</span> ✓</span></div>
+          </div>
           <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> A box has <strong>six</strong> faces. Calculating <span class="math">lb + lh + bh</span> gives only three of them — remember to multiply by 2.</span></div><div class="g8-sim" data-sim="1501"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Draw and label the net before calculating. Label each face's dimensions — this prevents missing faces or using wrong dimensions.</span></div>
         `

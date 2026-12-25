@@ -35,6 +35,20 @@ MathMagician.registerChapter(4, {
           <div class="example-step"><span class="step-num">4</span><span>Kontroleer T₃: <span class="math">4(3) + 1 = 13</span> ✓</span></div>
           <div class="example-step"><span class="step-num">5</span><span>Vind T₂₀: <span class="math">4(20) + 1 = 81</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Twee terme word gegee</div>
+            <div class="example-step"><span class="step-num">1</span><span>In 'n rekenkundige ry is <span class="math">T₂ = 9</span> en <span class="math">T₅ = 24</span>. Vind die eerste term.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Van T₂ tot T₅ is <span class="math">5 − 2 = 3</span> stappe.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die terme groei met <span class="math">24 − 9 = 15</span> in 3 stappe, dus is <span class="math">d = 15 ÷ 3 = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Gaan 1 stap terug van T₂: <span class="math">T₁ = 9 − 5 = 4</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Watter term is dit?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die reël is <span class="math">Tₙ = 4n + 1</span>. Watter term is 45?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf <span class="math">4n + 1 = 45</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Trek 1 af: <span class="math">4n = 44</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Deel deur 4: <span class="math">n = 11</span>. Dus is 45 die 11de term.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Kontroleer altyd jou algemene term deur n = 1, 2 en 3 in te vervang. As al drie klop, is jou formule korrek.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -109,7 +123,7 @@ MathMagician.registerChapter(4, {
             <span class="math">2, 6, 18, 54, …</span> → r = 3 (vermenigvuldig met 3)<br>
             <span class="math">100, 50, 25, 12.5, …</span> → r = 0.5 (deel deur 2)<br>
             <span class="math">1, −2, 4, −8, …</span> → r = −2<br><br>
-            <strong>Visuele/tandestokkiepatrone</strong> is ook meetkundig — tel voorwerpe en vind die vermenigvuldigingsreël.<br><br>
+            <strong>Visuele/tandestokkiepatrone:</strong> tel die voorwerpe in elke figuur om die reël te vind. Baie van hulle groei deur op te tel, nie deur te vermenigvuldig nie.<br><br>
             <strong>Let wel:</strong> Graad 8 fokus op die identifisering en uitbreiding van meetkundige rye, nie op die formele formule vir die algemene term nie.
           </p>
         </div>

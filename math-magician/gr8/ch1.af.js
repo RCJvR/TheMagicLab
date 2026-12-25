@@ -183,7 +183,14 @@ S — Aftrekking }</div>
           <div class="example-step"><span class="step-num">2</span><span>Rond af: <span class="math">500 × 20 = 10 000</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Die werklike antwoord (11 201) is naby — die skatting bevestig dat daar geen groot fout is nie.</span></div>
         </div>
-        <div class="example-box"><div class="example-box-title">✏️ Getalle opbreek</div><div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">46 × 5</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Om met 5 te vermenigvuldig, is dieselfde as om met 10 te vermenigvuldig en te halveer: <span class="math">46 × 10 = 460</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">460 ÷ 2 = 230</span>, dus <span class="math">46 × 5 = 230</span></span></div><div class="example-step"><span class="step-num">4</span><span>Nog ’n opbreking: <span class="math">46 × 5 = 40 × 5 + 6 × 5 = 200 + 30 = 230</span> ✓</span></div></div><div class="g8-sim" data-sim="103"></div>
+        <div class="example-box"><div class="example-box-title">✏️ Getalle opbreek</div><div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">46 × 5</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Om met 5 te vermenigvuldig, is dieselfde as om met 10 te vermenigvuldig en te halveer: <span class="math">46 × 10 = 460</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">460 ÷ 2 = 230</span>, dus <span class="math">46 × 5 = 230</span></span></div><div class="example-step"><span class="step-num">4</span><span>Nog ’n opbreking: <span class="math">46 × 5 = 40 × 5 + 6 × 5 = 200 + 30 = 230</span> ✓</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Rond af tot 1 beduidende syfer</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die eerste syfer wat nie 0 is nie, is die eerste beduidende syfer.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Rond 637 af tot 1 beduidende syfer. Hou die 6. Die volgende syfer is 3, dus rond af na onder: <span class="math">600</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Rond 78 af tot 1 beduidende syfer. Hou die 7. Die volgende syfer is 8, dus rond op: <span class="math">80</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Skat nou 637 × 78: <span class="math">600 × 80 = 48 000</span></span></div>
+          </div><div class="g8-sim" data-sim="103"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skat altyd voordat jy bereken. As jou antwoord ver van jou skatting af is, het jy waarskynlik 'n fout gemaak.</span></div>
       `
     },
@@ -266,6 +273,13 @@ S — Aftrekking }</div>
           <div class="example-step"><span class="step-num">2</span><span>GGD: laagste mag van elke gedeelde priemfaktor: <span class="math">2¹ × 3¹ = 6</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>KGV: hoogste mag van elke priemfaktor: <span class="math">2² × 3² = 36</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Gebruik die GGD en KGV om 'n getal te vind</div>
+            <div class="example-step"><span class="step-num">1</span><span>As jy twee getalle vermenigvuldig, kry jy dieselfde antwoord as <span class="math">GGD × KGV</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Toets dit met 12 en 18: <span class="math">12 × 18 = 216</span> en <span class="math">6 × 36 = 216</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Twee getalle het GGD 4 en KGV 60. Een getal is 12. Vind die ander getal.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">4 × 60 = 240</span>, en <span class="math">240 ÷ 12 = 20</span>. Die ander getal is 20.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Priemfaktorisering is die vinnigste metode vir beide GGD en KGV. Begin altyd deur die faktorboom op te bou.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -774,7 +788,7 @@ S — Aftrekking }</div>
             parts: [
               { label: "a)", text: "5 + 3 × (8 − 2) ÷ 2", marks: 2 },
               { label: "b)", text: "4² − (3 + 1) × 2 + 10 ÷ 5", marks: 3 },
-              { label: "c)", text: "[(12 ÷ 4) + 3²] × (−2)", marks: 3 },
+              { label: "c)", text: "[(12 ÷ 4) + 3²] × 2", marks: 3 },
             ]
           },
           {
@@ -858,7 +872,7 @@ S — Aftrekking }</div>
         answers: [
           { num: "Q1a", ans: "5 + 3 × 3 = 5 + 9 = 14", note: "Hakies eerste: 8−2=6, ÷2=3, dan ×3=9" },
           { num: "Q1b", ans: "4² − 4×2 + 10÷5 = 16 − 8 + 2 = 10", note: "Orders, dan vermenigvuldiging/deling, dan optelling/aftrekking" },
-          { num: "Q1c", ans: "[3 + 9] × (−2) = 12 × (−2) = −24", note: "Binneste hakie: 12÷4=3, dan +3²=+9" },
+          { num: "Q1c", ans: "[3 + 9] × 2 = 12 × 2 = 24", note: "Binneste hakie: 12÷4=3, dan +3²=+9" },
           { num: "Q2a", ans: "7 × (100 − 2) = 700 − 14 = 686", note: "Kompensasie: rond af tot 100, trek die ekstra af" },
           { num: "Q2b", ans: "12 × (100 + 5) = 1 200 + 60 = 1 260", note: "Distributiewe eienskap" },
         ]

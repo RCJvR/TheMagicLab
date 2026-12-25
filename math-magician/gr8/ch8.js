@@ -47,6 +47,14 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>If <span class="math">∠PQR = 35°</span>, then the complement of Q̂ = <span class="math">90° − 35° = 55°</span>.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>The supplement of Q̂ = <span class="math">180° − 35° = 145°</span>.</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ An angle and its complement</div>
+            <div class="example-step"><span class="step-num">1</span><span>An angle is 5 times its complement. Find the angle.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Let the angle be x. Its complement is <span class="math">90° − x</span>. (Its supplement would be <span class="math">180° − x</span>.)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Equation: <span class="math">x = 5(90° − x)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">x = 450° − 5x</span>, so <span class="math">6x = 450°</span> and <span class="math">x = 75°</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Check: the complement is 15°, and <span class="math">5 × 15° = 75°</span> ✓</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Complement &amp; Supplement Calculator</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:12px;">Enter any angle and instantly see its complement (90° −) and supplement (180° −).</p>
@@ -121,6 +129,13 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">2</span><span>Place compass at P. Draw an arc that intersects l at two points, A and B.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Construct the perpendicular bisector of AB (steps above). It passes through P.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>The line from P to the midpoint of AB is perpendicular to l.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A first look at Pythagoras</div>
+            <div class="example-step"><span class="step-num">1</span><span>In a right-angled triangle the longest side is opposite the right angle. It is called the hypotenuse.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The rule of Pythagoras: <span class="math">hypotenuse² = side² + side²</span>. Chapter 13 explains it in full.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>If the two shorter sides are 3 cm and 4 cm: <span class="math">3² + 4² = 9 + 16 = 25</span>, so the hypotenuse is <span class="math">√25 = 5 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>If the hypotenuse is given, subtract: hypotenuse 17 cm and one side 8 cm give <span class="math">17² − 8² = 289 − 64 = 225</span>, so the other side is <span class="math">√225 = 15 cm</span></span></div>
           </div>
           <div class="g8-sim" data-sim="802"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Never erase your construction arcs — they are evidence of correct method and earn marks on their own.</span></div>
@@ -217,6 +232,13 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>Mark R on the ray at 5 cm from Q.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Join PR. Label all vertices.</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Can these sides make a triangle?</div>
+            <div class="example-step"><span class="step-num">1</span><span>The two shorter sides together must be longer than the longest side. If not, the arcs never meet. This is called the triangle inequality.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>3 cm, 4 cm and 8 cm: <span class="math">3 + 4 = 7</span>, and 7 is less than 8. No triangle.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Two sides are 6 cm and 7 cm. The third side must be shorter than <span class="math">6 + 7 = 13 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>So the longest whole number for the third side is 12 cm.</span></div>
+          </div>
           <div class="g8-sim" data-sim="804"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>After constructing, always measure and label the triangle to verify. In exams you may be asked to measure a specific side or angle of your completed construction.</span></div>
         `
@@ -227,7 +249,7 @@ MathMagician.registerChapter(8, {
         { type: "mc", text: "Why does AAA not give a unique triangle?", options: ["The sides cannot be calculated", "All angles are equal", "Many triangles of different sizes can have the same angles", "It requires a protractor"], answer: 2, topic: "Constructions" },
         { type: "input", text: "In an ASA construction, how many angles are given? (write the number)", answer: "2", topic: "Constructions" },
         { type: "mc", text: "Which construction case applies when you know a right angle, the hypotenuse, and one leg?", options: ["ASA", "RHS", "SAS", "SSS"], answer: 1, topic: "Constructions" },
-        { type: "input", text: "△ABC is constructed using SAS with AB = 9 cm, ∠B = 40°, BC = 6 cm. After measuring, ∠A = 95°. Use the angle sum of a triangle to calculate ∠C.", answer: "45", topic: "Constructions" },
+        { type: "input", text: "△ABC is constructed using SAS with AB = 9 cm, ∠B = 40°, BC = 6 cm. After measuring, ∠A = 41°. Use the angle sum of a triangle to calculate ∠C.", answer: "99", topic: "Constructions" },
         { type: "input", text: "A learner wants to construct a triangle (SSS) with two sides of 4 cm and 5 cm. Using the triangle inequality, what is the largest possible whole-number length (in cm) for the third side?", answer: "8", topic: "Constructions" },
       ]
     },
@@ -266,7 +288,7 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">1</span><span>Draw diagonal AC first — this splits ABCD into △ABC and △ACD.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Construct △ABC using the given measurements for that triangle.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Construct △ACD on the other side of AC using its measurements.</span></div>
-            <div class="example-step"><span class="step-num">4</span><span>Join the remaining side (BD if needed). Label all vertices.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Join the remaining sides. Label all vertices.</span></div>
           </div>
           <div class="g8-sim" data-sim="805"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For special quadrilaterals, always use their properties as shortcuts — e.g. for a rhombus, you only need to construct one side length and use it for all four sides.</span></div>

@@ -250,7 +250,14 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span>Subtract 12: <span class="math">x = 5</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">3(5+4) = 27</span> and <span class="math">2(5)+17 = 27 ✓</span></span></div>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ When the answer is negative</div><div class="example-step"><span class="step-num">1</span><span>Solve <span class="math">2x − 7 = 5x + 8</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Subtract <span class="math">2x</span> from both sides (the smaller x-term): <span class="math">−7 = 3x + 8</span></span></div><div class="example-step"><span class="step-num">3</span><span>Subtract 8 from both sides: <span class="math">−15 = 3x</span></span></div><div class="example-step"><span class="step-num">4</span><span>Divide by 3: <span class="math">x = −5</span></span></div><div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">2(−5) − 7 = −17</span> and <span class="math">5(−5) + 8 = −17</span> ✓</span></div></div><div class="g8-sim" data-sim="704"></div>
+          <div class="example-box"><div class="example-box-title">✏️ When the answer is negative</div><div class="example-step"><span class="step-num">1</span><span>Solve <span class="math">2x − 7 = 5x + 8</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Subtract <span class="math">2x</span> from both sides (the smaller x-term): <span class="math">−7 = 3x + 8</span></span></div><div class="example-step"><span class="step-num">3</span><span>Subtract 8 from both sides: <span class="math">−15 = 3x</span></span></div><div class="example-step"><span class="step-num">4</span><span>Divide by 3: <span class="math">x = −5</span></span></div><div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">2(−5) − 7 = −17</span> and <span class="math">5(−5) + 8 = −17</span> ✓</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ An equation that is true for every x</div>
+            <div class="example-step"><span class="step-num">1</span><span>Solve <span class="math">5(x + 2) = 5x + 10</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Expand: <span class="math">5x + 10 = 5x + 10</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Subtract 5x from both sides: <span class="math">10 = 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The x is gone, and 10 = 10 is always true. So every number is a solution. We say there are infinitely many solutions.</span></div>
+          </div><div class="g8-sim" data-sim="704"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Move the variable term with the smaller coefficient to avoid negatives. e.g. in <span class="math">5x = 2x + 9</span>, subtract 2x (not 5x) to keep it positive.</span></div>
         `
       },
@@ -299,6 +306,14 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">3</span><span>Perimeter: <span class="math">2(x) + 2(x+3) = 38</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><span class="math">4x + 6 = 38 → 4x = 32 → x = 8</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Width = 8 cm, Length = 11 cm. Check: <span class="math">2(8)+2(11) = 38 ✓</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Ages in the future and the past</div>
+            <div class="example-step"><span class="step-num">1</span><span>In 4 years Musa will be 3 times as old as 6 years ago. How old is Musa now?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Let Musa's age now be x. In 4 years: <span class="math">x + 4</span>. 6 years ago: <span class="math">x − 6</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Equation: <span class="math">x + 4 = 3(x − 6)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">x + 4 = 3x − 18</span>, so <span class="math">22 = 2x</span> and <span class="math">x = 11</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Musa is 11 now. Check: in 4 years 15, 6 years ago 5, and <span class="math">3 × 5 = 15</span> ✓</span></div>
           </div>
           <div class="g8-sim" data-sim="705"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Marks in exams are awarded for: defining the variable, setting up the equation, solving it, and answering in context. All four parts matter.</span></div>

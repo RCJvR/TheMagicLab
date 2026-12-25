@@ -3,9 +3,9 @@
 MMHelp.add(8, 14, {
   "1401": [
     ["R","i:38","P = 2(l + b)","O = 2(l + b)",["P = 2(12 + 7)","= 38 cm"],["O = 2(12 + 7)","= 38 cm"]],
-    ["R","m4:1","Area of a parallelogram = base × perpendicular height.","Oppervlakte van 'n parallelogram = basis × loodregte hoogte.",["A = 14 × 6","= 84 cm²"],["A = 14 × 6","= 84 cm²"]],
+    ["R","m4:1","Opposite sides are equal. The height is inside the shape, so it is not part of the perimeter.","Teenoorstaande sye is gelyk. Die hoogte is binne die vorm, dus is dit nie deel van die omtrek nie.",["P = 2(14 + 7)","= 42 cm"],["O = 2(14 + 7)","= 42 cm"]],
     ["R","i:13","A square has four equal sides.","'n Vierkant het vier gelyke sye.",["52 ÷ 4 = 13 cm"],["52 ÷ 4 = 13 cm"]],
-    ["R","m4:1","A = ½(a + b)h","A = ½(a + b)h",["A = ½(8 + 12) × 5","= ½ × 20 × 5 = 50 cm²"],["A = ½(8 + 12) × 5","= ½ × 20 × 5 = 50 cm²"]],
+    ["R","m4:1","Add all four sides.","Tel al vier sye op.",["8 + 12 + 5 + 7","= 32 cm"],["8 + 12 + 5 + 7","= 32 cm"]],
     ["R","i:42","Add all three sides.","Tel al drie sye op.",["13 + 14 + 15 = 42 cm"],["13 + 14 + 15 = 42 cm"]],
     ["C","i:36","Let the width be w; the length is 3w.","Laat die breedte w wees; die lengte is 3w.",["2(3w + w) = 96 → 8w = 96 → w = 12 m","Length = 3 × 12 = 36 m"],["2(3w + w) = 96 → 8w = 96 → w = 12 m","Lengte = 3 × 12 = 36 m"]],
     ["P","i:39.43","Count only the outside edges.","Tel net die buitekante.",["Straight edges: 12 + 6 + 12 = 30 m","Semicircle arc: ½ × 2 × 3,142 × 3 = 9,426 m","30 + 9,426 ≈ 39,43 m"],["Reguit kante: 12 + 6 + 12 = 30 m","Halfsirkelboog: ½ × 2 × 3,142 × 3 = 9,426 m","30 + 9,426 ≈ 39,43 m"]]

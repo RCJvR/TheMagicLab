@@ -104,6 +104,13 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">3½ − 1¾</span>: skakel om → <span class="math">7/2 − 7/4 = 14/4 − 7/4 = 7/4 = 1¾</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">1/2 + 2/3 − 1/4</span>: KGN = 12 → <span class="math">6/12 + 8/12 − 3/12 = 11/12</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeveel keer pas dit in?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Jy het 1¾ koppies melk en 'n ½ koppie-skepper. Hoeveel vol skeppe kan jy neem?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Gebruik dieselfde noemer: <span class="math">1¾ = 7/4</span> en <span class="math">½ = 2/4</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Hou aan om skeppe by te tel: <span class="math">2/4</span>, <span class="math">4/4</span>, <span class="math">6/4</span>. Die volgende een is <span class="math">8/4</span>, wat meer as <span class="math">7/4</span> is.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Jy kan dus 3 vol skeppe neem.</span></div>
+          </div>
           <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Moet nooit die noemers bytel nie: <span class="math">1/2 + 1/3</span> is <strong>nie</strong> <span class="math">2/5</span> nie. ’n Halwe pizza plus ’n derde van ’n pizza is meer as ’n halwe pizza, maar <span class="math">2/5</span> is minder as ’n half. Gebruik die KGN: <span class="math">3/6 + 2/6 = 5/6</span>.</span></div><div class="g8-sim" data-sim="1102"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Bepaal die KGN deur veelvoude van elke noemer te lys totdat jy die eerste een vind wat hulle deel. bv. vir 3 en 4: veelvoude van 4 is 4, 8, <strong>12</strong>; 12 ÷ 3 = 4 ✓</span></div>
         `
@@ -371,7 +378,15 @@ MathMagician.registerChapter(11, {
               bv. R200 verminder met 10%: <span class="math">200 × 0.90 = R180</span>
             </p>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span>’n Baadjie se prys styg van R350 na R392. Vind die persentasie toename.</span></div><div class="example-step"><span class="step-num">2</span><span>Toename = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — deel altyd deur die <strong>oorspronklike</strong> bedrag.</span></div><div class="example-step"><span class="step-num">4</span><span>’n Foon van R480 is te koop teen 15% afslag. Uitverkoopprys: <span class="math">480 × (1 − 0,15) = 480 × 0,85 = R408</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Toename van 10% gevolg deur ’n afname van 10% bring jou <strong>nie</strong> terug by die begin nie: <span class="math">R200 → R220 → R198</span>, want die tweede 10% word op R220 bereken.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span>’n Baadjie se prys styg van R350 na R392. Vind die persentasie toename.</span></div><div class="example-step"><span class="step-num">2</span><span>Toename = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — deel altyd deur die <strong>oorspronklike</strong> bedrag.</span></div><div class="example-step"><span class="step-num">4</span><span>’n Foon van R480 is te koop teen 15% afslag. Uitverkoopprys: <span class="math">480 × (1 − 0,15) = 480 × 0,85 = R408</span></span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Terug na die oorspronklike prys</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Sak kos R510 na 'n 15%-korting. Wat was die oorspronklike prys?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Jy betaal <span class="math">100% − 15% = 85%</span> van die oorspronklike prys, dus is 85% gelyk aan R510.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>1% is <span class="math">510 ÷ 85 = R6</span>, dus is 100% <span class="math">6 × 100 = R600</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Na 'n verhoging tel jy by. 'n Prys is R660 na 'n verhoging van 10%: <span class="math">110%</span> is R660.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>1% is <span class="math">660 ÷ 110 = R6</span>, dus was die oorspronklike prys <span class="math">R600</span></span></div>
+          </div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Toename van 10% gevolg deur ’n afname van 10% bring jou <strong>nie</strong> terug by die begin nie: <span class="math">R200 → R220 → R198</span>, want die tweede 10% word op R220 bereken.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — %-veranderingberekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;margin-top:8px;">

@@ -26,7 +26,8 @@ MathMagician.registerChapter(16, {
               &nbsp;&nbsp;&nbsp;&nbsp;– <em>Aaneenlopend:</em> enige waarde binne 'n reeks (bv. lengte, massa).<br><br>
               <strong>Telkaart:</strong> teken rou data aan met telmerke in groepe van 5.<br>
               <strong>Frekwensietabel:</strong> wys hoe dikwels elke waarde of kategorie voorkom.<br>
-              <strong>Gegroepeerde frekwensietabel:</strong> gebruik vir data met 'n wye reeks — waardes word in klasintervalle gesorteer.
+              <strong>Gegroepeerde frekwensietabel:</strong> gebruik vir data met 'n wye reeks — waardes word in klasintervalle gesorteer.<br>
+              <strong>Histogram:</strong> 'n grafiek van gegroepeerde aaneenlopende data. Die stawe raak aan mekaar. Kategorieë het 'n staafgrafiek nodig, waar die stawe apart staan.
             </p>
           </div>
           <div class="example-box">
@@ -111,6 +112,14 @@ MathMagician.registerChapter(16, {
             <div class="example-step"><span class="step-num">3</span><span><strong>Mediaan (gesorteer):</strong> 2,4,4,4,6,7,8,9 → <span class="math">(4+6)÷2 = 5</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><strong>Modus:</strong> 4 &nbsp;&nbsp; <strong>Variasiewydte:</strong> <span class="math">9−2=7</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind 'n ontbrekende getal uit die gemiddelde</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die gemiddelde van 4 getalle is 9. Drie van hulle is 6, 12 en 7. Vind die vierde getal.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Totaal = gemiddelde × hoeveel getalle: <span class="math">9 × 4 = 36</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die drie getalle tel op tot <span class="math">6 + 12 + 7 = 25</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die vierde getal is <span class="math">36 − 25 = 11</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Die totaal help ook as 'n getal weggeneem word. 5 getalle met gemiddelde 12 het totaal 60. Neem 20 weg: <span class="math">60 − 20 = 40</span>, en die nuwe gemiddelde is <span class="math">40 ÷ 4 = 10</span>.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Gemiddelde, Mediaan, Modus-berekenaar</div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
@@ -176,7 +185,7 @@ MathMagician.registerChapter(16, {
               <strong>Staafgrafiek:</strong> vergelyk kategorieë — stawe is geskei. Gebruik vir kategoriese/diskrete data.<br>
               <strong>Dubbele staafgrafiek:</strong> vergelyk twee groepe langs mekaar oor kategorieë.<br>
               <strong>Histogram:</strong> stawe raak — gebruik vir aaneenlopende gegroepeerde data.<br>
-              <strong>Sirkelgrafiek:</strong> wys proporsies. Hoek = <span class="math">(frek ÷ totaal) × 360°</span>.<br>
+              <strong>Sirkelgrafiek:</strong> wys proporsies. Hoek = <span class="math">(frek ÷ totaal) × 360°</span>. Om 'n hoek na 'n persentasie om te skakel: <span class="math">hoek ÷ 360° × 100</span>. Byvoorbeeld, 36° is 10%.<br>
               <strong>Lyngrafiek:</strong> wys verandering oor tyd.<br>
               <strong>Stam-en-blaar:</strong> wys alle waardes. Stam = tiental-syfer; blaar = eenheid-syfer.
             </p>

@@ -37,6 +37,12 @@ MathMagician.registerChapter(17, {
             <div class="example-step"><span class="step-num">3</span><span>P(rolling a number > 4) = <span class="math">2/6 = 1/3</span> (outcomes: 5, 6)</span></div>
             <div class="example-step"><span class="step-num">4</span><span>P(not rolling a 3) = <span class="math">1 − 1/6 = 5/6</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ How many times do you expect it?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Multiply the probability by the number of tries.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The probability of winning a game is 0.3. In 50 games you expect to win <span class="math">0.3 × 50 = 15</span> times.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>It also works for a bag. There are 30 balls and <span class="math">P(green) = 1/6</span>. The number of green balls is <span class="math">1/6 × 30 = 5</span>.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Probability Calculator</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Set the sample space size and number of favourable outcomes.</p>
@@ -311,6 +317,13 @@ G ─────────┤
             <div class="example-step"><span class="step-num">1</span><span>Total outcomes: 3 × 2 = <strong>6 outcomes</strong></span></div>
             <div class="example-step"><span class="step-num">2</span><span>P(Red and Heads) = 1/6</span></div>
             <div class="example-step"><span class="step-num">3</span><span>P(Blue or Green) = 4/6 = 2/3</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ More of one colour than the other</div>
+            <div class="example-step"><span class="step-num">1</span><span>A bag has 2 red balls and 1 blue ball. You draw a ball, put it back and draw again. Find P(both balls are the same colour).</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Give every ball its own branch: R, R and B. There are <span class="math">3 × 3 = 9</span> outcomes.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Both red: <span class="math">2 × 2 = 4</span> outcomes. Both blue: <span class="math">1 × 1 = 1</span> outcome.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Same colour: <span class="math">4 + 1 = 5</span> outcomes, so the probability is <span class="math">5/9</span></span></div>
           </div>
 
           <div class="def-box">

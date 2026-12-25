@@ -35,9 +35,9 @@ MathMagician.registerChapter(14, {
       },
       questions: [
         { type: "input", text: "Bereken die omtrek van 'n reghoek met lengte 12 cm en breedte 7 cm.", answer: "38", topic: "Omtrek" },
-        { type: "mc", text: "'n Parallelogram het basis 14 cm en die loodregte hoogte is 6 cm. Bereken die oppervlakte.", options: ["40 cm²", "84 cm²", "42 cm²", "20 cm²"], answer: 1, topic: "Oppervlakte" },
+        { type: "mc", text: "'n Parallelogram het 'n basis van 14 cm en 'n skuins sy van 7 cm. Die loodregte hoogte is 6 cm. Bereken die omtrek.", options: ["40 cm", "42 cm", "84 cm", "21 cm"], answer: 1, topic: "Omtrek" },
         { type: "input", text: "'n Vierkant het omtrek 52 cm. Bereken sy sylengte.", answer: "13", topic: "Omtrek" },
-        { type: "mc", text: "'n Trapesium het parallelle sye 8 cm en 12 cm, en 'n hoogte van 5 cm. Wat is sy oppervlakte?", options: ["48 cm²", "50 cm²", "100 cm²", "40 cm²"], answer: 1, topic: "Oppervlakte" },
+        { type: "mc", text: "'n Trapesium het parallelle sye 8 cm en 12 cm, en skuins sye 5 cm en 7 cm. Wat is die omtrek?", options: ["20 cm", "32 cm", "27 cm", "25 cm"], answer: 1, topic: "Omtrek" },
         { type: "input", text: "'n Driehoek het sye 13 cm, 14 cm en 15 cm. Bereken die omtrek.", answer: "42", topic: "Omtrek" },
         { type: "input", text: "'n Reghoekige landerye is 3 keer so lank soos dit breed is. Sy omtrek is 96 m. Bereken die lengte van die landerye in m.", answer: "36", topic: "Omtrek" },
         { type: "input", text: "'n Tuinpaadjie is 'n reghoek 12 m by 6 m met 'n halfsirkel (radius 3 m) aangeheg langs een 6 m-sy. Bereken die totale buite-omtrek van die vorm (die verbinde 6 m-rand word nie getel nie). Gebruik π = 3.142, gee jou antwoord tot 2 desimale plekke.", answer: "39.43", topic: "Omtrek" },
@@ -65,6 +65,20 @@ MathMagician.registerChapter(14, {
             </p>
           </div>
           <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> Die hoogte van ’n driehoek moet <strong>loodreg</strong> op die basis wees. Moenie die skuins sy as die hoogte gebruik nie: in <span class="math">A = ½ × b × h</span> ontmoet h die basis teen 90°.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Vorm met twee dele</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Reghoek is 8 cm by 5 cm. 'n Driehoek met basis 8 cm en hoogte 3 cm sit bo-op. Vind die totale oppervlakte.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Reghoek: <span class="math">8 × 5 = 40 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Driehoek: <span class="math">½ × 8 × 3 = 12 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Tel die dele op: <span class="math">40 + 12 = 52 cm²</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Stuk word uitgesny</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Sirkel met radius 3 cm word uit 'n reghoek van 12 cm by 7 cm gesny. Vind die oppervlakte wat oorbly. Gebruik π = 3.142.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Reghoek: <span class="math">12 × 7 = 84 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Sirkel: <span class="math">3.142 × 3² = 28.278 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Trek die gat af: <span class="math">84 − 28.278 = 55.722</span>, wat 55.72 cm² tot 2 desimale plekke is.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Oppervlakteberekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;margin-top:8px;">
@@ -143,7 +157,15 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">3</span><span>Oppervlakte van sirkel = 78.55 cm². Vind radius.<br>
             <span class="math">78.55 = πr² → r² = 78.55/π = 25 → r = 5 cm</span></span></div>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Vind die hoogte van ’n driehoek</div><div class="example-step"><span class="step-num">1</span><span>’n Driehoek het ’n oppervlakte van <span class="math">36 cm²</span> en ’n basis van <span class="math">8 cm</span>. Vind die hoogte.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">A = ½ × b × h</span> → <span class="math">36 = ½ × 8 × h</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">36 = 4h</span>, dus <span class="math">h = 9 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer: <span class="math">½ × 8 × 9 = 36</span> ✓</span></div></div><div class="g8-sim" data-sim="1403"></div>
+          <div class="example-box"><div class="example-box-title">✏️ Vind die hoogte van ’n driehoek</div><div class="example-step"><span class="step-num">1</span><span>’n Driehoek het ’n oppervlakte van <span class="math">36 cm²</span> en ’n basis van <span class="math">8 cm</span>. Vind die hoogte.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">A = ½ × b × h</span> → <span class="math">36 = ½ × 8 × h</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">36 = 4h</span>, dus <span class="math">h = 9 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer: <span class="math">½ × 8 × 9 = 36</span> ✓</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Paadjie om 'n sirkel</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Ronde dam het radius 4 m. 'n Paadjie van 2 m breed loop reg rondom dit. Vind die oppervlakte van die paadjie. Gebruik π = 3.142.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die paadjie maak die radius langer: <span class="math">4 + 2 = 6 m</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Dam en paadjie saam: <span class="math">3.142 × 6² = 113.112 m²</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Net die dam: <span class="math">3.142 × 4² = 50.272 m²</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Net die paadjie: <span class="math">113.112 − 50.272 = 62.84 m²</span></span></div>
+          </div><div class="g8-sim" data-sim="1403"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Hanteer oppervlakte-/omtrekformules soos vergelykings met veranderlikes. Vervang wat jy weet, en los dan die onbekende op deur inverse bewerkings te gebruik.</span></div>
         `
       },

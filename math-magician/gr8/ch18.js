@@ -20,7 +20,8 @@ MathMagician.registerChapter(18, {
               We describe a translation in words, e.g. <em>"3 units right and 2 units down"</em>, or on the Cartesian plane using coordinates:<br>
               <span class="math">(x ; y) → (x + a ; y + b)</span><br>
               where <strong>a</strong> is the horizontal shift (+ = right, − = left) and <strong>b</strong> is the vertical shift (+ = up, − = down).<br><br>
-              A translation keeps the shape, size and orientation exactly the same — only the position changes.
+              A translation keeps the shape, size and orientation exactly the same — only the position changes.<br><br>
+              To go back from the image to the original point, do the opposite. If a point moved 4 right and 1 up to (6 ; 2), it started at <span class="math">(6 − 4 ; 2 − 1) = (2 ; 1)</span>.
             </p>
           </div>
           <div class="def-box">
@@ -150,7 +151,8 @@ MathMagician.registerChapter(18, {
           <div class="def-box">
             <div class="def-box-title">📖 Enlargement</div>
             <p>
-              An <strong>enlargement</strong> makes a shape bigger or smaller by a <strong>scale factor</strong>, using a fixed point (the centre of enlargement). Every length on the image is the length on the object multiplied by the scale factor.<br><br>
+              An <strong>enlargement</strong> makes a shape bigger or smaller by a <strong>scale factor</strong>, using a fixed point (the centre of enlargement). Every length on the image is the length on the object multiplied by the scale factor.<br>
+              If the centre is the origin, multiply both coordinates by the scale factor. With scale factor 4: <span class="math">(2 ; 3) → (8 ; 12)</span>.<br><br>
               If the scale factor is <strong>greater than 1</strong>, the shape gets bigger.<br>
               If the scale factor is <strong>between 0 and 1</strong>, the shape gets smaller (a reduction).<br><br>
               An enlargement keeps the shape the same (all angles equal) but changes the size — the image and object are <strong>similar</strong>, not congruent.

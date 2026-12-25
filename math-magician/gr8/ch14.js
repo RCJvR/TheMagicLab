@@ -35,9 +35,9 @@ MathMagician.registerChapter(14, {
       },
       questions: [
         { type: "input", text: "Find the perimeter of a rectangle with length 12 cm and breadth 7 cm.", answer: "38", topic: "Perimeter" },
-        { type: "mc", text: "A parallelogram has base 14 cm and the perpendicular height is 6 cm. Find the area.", options: ["40 cm²", "84 cm²", "42 cm²", "20 cm²"], answer: 1, topic: "Area" },
+        { type: "mc", text: "A parallelogram has a base of 14 cm and a slanted side of 7 cm. Its perpendicular height is 6 cm. Find the perimeter.", options: ["40 cm", "42 cm", "84 cm", "21 cm"], answer: 1, topic: "Perimeter" },
         { type: "input", text: "A square has perimeter 52 cm. Find its side length.", answer: "13", topic: "Perimeter" },
-        { type: "mc", text: "A trapezium has parallel sides 8 cm and 12 cm, and a height of 5 cm. What is its area?", options: ["48 cm²", "50 cm²", "100 cm²", "40 cm²"], answer: 1, topic: "Area" },
+        { type: "mc", text: "A trapezium has parallel sides 8 cm and 12 cm, and slanted sides 5 cm and 7 cm. What is its perimeter?", options: ["20 cm", "32 cm", "27 cm", "25 cm"], answer: 1, topic: "Perimeter" },
         { type: "input", text: "A triangle has sides 13 cm, 14 cm, and 15 cm. Find the perimeter.", answer: "42", topic: "Perimeter" },
         { type: "input", text: "A rectangular field is 3 times as long as it is wide. Its perimeter is 96 m. Find the length of the field in m.", answer: "36", topic: "Perimeter" },
         { type: "input", text: "A garden path is a rectangle 12 m by 6 m with a semicircle (radius 3 m) attached along one 6 m side. Calculate the total outer perimeter of the shape (the joined 6 m edge is not counted). Use π = 3.142, give your answer to 2 d.p.", answer: "39.43", topic: "Perimeter" },
@@ -65,6 +65,20 @@ MathMagician.registerChapter(14, {
             </p>
           </div>
           <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> The height of a triangle must be <strong>perpendicular</strong> to the base. Do not use the sloping side as the height: in <span class="math">A = ½ × b × h</span>, h meets the base at 90°.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A shape made of two parts</div>
+            <div class="example-step"><span class="step-num">1</span><span>A rectangle is 8 cm by 5 cm. A triangle with base 8 cm and height 3 cm sits on top. Find the total area.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Rectangle: <span class="math">8 × 5 = 40 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Triangle: <span class="math">½ × 8 × 3 = 12 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Add the parts: <span class="math">40 + 12 = 52 cm²</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A piece is cut out</div>
+            <div class="example-step"><span class="step-num">1</span><span>A circle with radius 3 cm is cut out of a rectangle of 12 cm by 7 cm. Find the area that is left. Use π = 3.142.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Rectangle: <span class="math">12 × 7 = 84 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Circle: <span class="math">3.142 × 3² = 28.278 cm²</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Subtract the hole: <span class="math">84 − 28.278 = 55.722</span>, which is 55.72 cm² to 2 decimal places.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Area Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;margin-top:8px;">
@@ -143,7 +157,15 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">3</span><span>Area of circle = 78.55 cm². Find radius.<br>
             <span class="math">78.55 = πr² → r² = 78.55/π = 25 → r = 5 cm</span></span></div>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Finding the height of a triangle</div><div class="example-step"><span class="step-num">1</span><span>A triangle has area <span class="math">36 cm²</span> and base <span class="math">8 cm</span>. Find its height.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">A = ½ × b × h</span> → <span class="math">36 = ½ × 8 × h</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">36 = 4h</span>, so <span class="math">h = 9 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Check: <span class="math">½ × 8 × 9 = 36</span> ✓</span></div></div><div class="g8-sim" data-sim="1403"></div>
+          <div class="example-box"><div class="example-box-title">✏️ Finding the height of a triangle</div><div class="example-step"><span class="step-num">1</span><span>A triangle has area <span class="math">36 cm²</span> and base <span class="math">8 cm</span>. Find its height.</span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">A = ½ × b × h</span> → <span class="math">36 = ½ × 8 × h</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">36 = 4h</span>, so <span class="math">h = 9 cm</span></span></div><div class="example-step"><span class="step-num">4</span><span>Check: <span class="math">½ × 8 × 9 = 36</span> ✓</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A path around a circle</div>
+            <div class="example-step"><span class="step-num">1</span><span>A round pond has radius 4 m. A path 2 m wide goes all the way around it. Find the area of the path. Use π = 3.142.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The path makes the radius longer: <span class="math">4 + 2 = 6 m</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Pond and path together: <span class="math">3.142 × 6² = 113.112 m²</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Pond only: <span class="math">3.142 × 4² = 50.272 m²</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Path only: <span class="math">113.112 − 50.272 = 62.84 m²</span></span></div>
+          </div><div class="g8-sim" data-sim="1403"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Treat area/perimeter formulas like equations with variables. Substitute what you know, then solve for the unknown using inverse operations.</span></div>
         `
       },

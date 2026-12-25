@@ -157,6 +157,13 @@ MathMagician.registerChapter(3, {
           <div class="example-step"><span class="step-num">3</span><span>Simplify <span class="math">(5²)³</span> → <span class="math">5⁶ = 15 625</span></span></div>
           <div class="example-step"><span class="step-num">4</span><span>Simplify <span class="math">x⁵ × x³ ÷ x⁴</span> → <span class="math">x⁵⁺³⁻⁴ = x⁴</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the exponent</div>
+            <div class="example-step"><span class="step-num">1</span><span>Find x if <span class="math">5ˣ = 125</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write 125 as a power of 5: <span class="math">125 = 5 × 5 × 5 = 5³</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Now <span class="math">5ˣ = 5³</span>. The bases are the same, so the exponents are the same: <span class="math">x = 3</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>In the same way, <span class="math">2ʸ = 64 = 2⁶</span> gives <span class="math">y = 6</span>.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>The laws only apply when the <strong>bases are the same</strong>. You cannot simplify <span class="math">2³ × 3²</span> using Law 1.</span></div>
         <div class="tip-box" style="border-color:rgba(245,158,11,0.30);background:rgba(245,158,11,0.08);"><span class="tip-icon">📚</span><span><strong>Grade 9 extension:</strong> Negative exponents (e.g. <span class="math">a⁻ⁿ = 1/aⁿ</span>) are covered in Grade 9. You do not need these for your Grade 8 exam.</span></div>
       
@@ -316,6 +323,20 @@ MathMagician.registerChapter(3, {
           <div class="example-step"><span class="step-num">1</span><span>Write <span class="math">6.3 × 10⁵</span> as a normal number.</span></div>
           <div class="example-step"><span class="step-num">2</span><span>Move decimal 5 places right: <span class="math">630 000</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Multiply a number in scientific notation</div>
+            <div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">(4 × 10⁶) × 3</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Multiply the numbers in front: <span class="math">4 × 3 = 12</span>, so the answer is <span class="math">12 × 10⁶</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>12 is not smaller than 10. Write <span class="math">12 = 1.2 × 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The extra 10 makes the exponent 1 more: <span class="math">1.2 × 10⁷</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Compare two small numbers</div>
+            <div class="example-step"><span class="step-num">1</span><span>How many times bigger is <span class="math">3 × 10⁻⁴</span> than <span class="math">6 × 10⁻⁶</span>?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write both with the same power of 10. <span class="math">3 × 10⁻⁴ = 0.000300 = 300 × 10⁻⁶</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Now divide the numbers in front: <span class="math">300 ÷ 6 = 50</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>It is 50 times bigger.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>The power of 10 tells you how many places to move the decimal. Positive → right (bigger). Negative → left (smaller).</span></div>
       
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">

@@ -37,6 +37,12 @@ MathMagician.registerChapter(17, {
             <div class="example-step"><span class="step-num">3</span><span>P(gooi 'n getal > 4) = <span class="math">2/6 = 1/3</span> (uitkomste: 5, 6)</span></div>
             <div class="example-step"><span class="step-num">4</span><span>P(nie 'n 3 gooi nie) = <span class="math">1 − 1/6 = 5/6</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeveel keer verwag jy dit?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Vermenigvuldig die waarskynlikheid met die aantal probeerslae.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die waarskynlikheid om 'n speletjie te wen is 0.3. In 50 speletjies verwag jy om <span class="math">0.3 × 50 = 15</span> keer te wen.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Dit werk ook vir 'n sak. Daar is 30 balle en <span class="math">P(groen) = 1/6</span>. Die aantal groen balle is <span class="math">1/6 × 30 = 5</span>.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Waarskynlikheidberekenaar</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Stel die grootte van die uitkomsruimte en die aantal gunstige uitkomste in.</p>
@@ -311,6 +317,13 @@ G ─────────┤
             <div class="example-step"><span class="step-num">1</span><span>Totale uitkomste: 3 × 2 = <strong>6 uitkomste</strong></span></div>
             <div class="example-step"><span class="step-num">2</span><span>P(rooi en kop) = 1/6</span></div>
             <div class="example-step"><span class="step-num">3</span><span>P(blou of groen) = 4/6 = 2/3</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Meer van een kleur as die ander</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Sak het 2 rooi balle en 1 blou bal. Jy trek 'n bal, sit dit terug en trek weer. Vind P(albei balle het dieselfde kleur).</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Gee elke bal sy eie tak: R, R en B. Daar is <span class="math">3 × 3 = 9</span> uitkomste.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Albei rooi: <span class="math">2 × 2 = 4</span> uitkomste. Albei blou: <span class="math">1 × 1 = 1</span> uitkoms.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Dieselfde kleur: <span class="math">4 + 1 = 5</span> uitkomste, dus is die waarskynlikheid <span class="math">5/9</span></span></div>
           </div>
 
           <div class="def-box">

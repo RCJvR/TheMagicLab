@@ -29,6 +29,14 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">1</span><span>Kubus s = 4 cm: <span class="math">O = 6 × 4² = 6 × 16 = 96 cm²</span></span></div>
             <div class="example-step"><span class="step-num">2</span><span>Boks 5 × 3 × 2: <span class="math">O = 2(5×3 + 5×2 + 3×2) = 2(15+10+6) = 2(31) = 62 cm²</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die hoogte uit die buite-oppervlakte</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Boks het 'n buite-oppervlakte van 148 cm², lengte 6 cm en breedte 4 cm. Vind die hoogte.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Stel in wat jy weet: <span class="math">148 = 2(6 × 4 + 6h + 4h)</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Deel albei kante deur 2: <span class="math">74 = 24 + 10h</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Trek 24 af: <span class="math">50 = 10h</span>, dus <span class="math">h = 5 cm</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Kontroleer: <span class="math">2(24 + 30 + 20) = 148</span> ✓</span></div>
+          </div>
           <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> ’n Boks het <strong>ses</strong> vlakke. As jy <span class="math">lb + lh + bh</span> bereken, het jy net drie van hulle — onthou om met 2 te vermenigvuldig.</span></div><div class="g8-sim" data-sim="1501"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Teken en benoem die uitslaanpatroon voordat jy bereken. Benoem elke vlak se afmetings — dit voorkom dat jy vlakke mis of verkeerde afmetings gebruik.</span></div>
         `

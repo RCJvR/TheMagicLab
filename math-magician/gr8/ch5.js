@@ -32,6 +32,21 @@ MathMagician.registerChapter(5, {
             <div class="example-step"><span class="step-num">3</span><span>Step 2: <span class="math">12 − 1 = 11</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Output = <span class="math">11</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the input</div>
+            <div class="example-step"><span class="step-num">1</span><span>A flow diagram is <span class="math">x → [×3] → [−4] → y</span>. The output is 17. Find the input.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Start at the end and do the opposite of each step.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The opposite of −4 is +4: <span class="math">17 + 4 = 21</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The opposite of ×3 is ÷3: <span class="math">21 ÷ 3 = 7</span>. The input is 7.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">7 × 3 − 4 = 17</span> ✓</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ When do two rules give the same output?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Rule A is <span class="math">y = 5x + 1</span>. Rule B is <span class="math">y = 3x + 9</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Try inputs. x = 1: A gives 6 and B gives 12. x = 2: A gives 11 and B gives 15.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>x = 3: A gives 16 and B gives 18. x = 4: both give 21. So the answer is <span class="math">x = 4</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>A quicker way: B starts <span class="math">9 − 1 = 8</span> ahead. A catches up <span class="math">5 − 3 = 2</span> each time x grows by 1, and <span class="math">8 ÷ 2 = 4</span>.</span></div>
+          </div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Input/Output Machine</div>
@@ -164,8 +179,16 @@ y  |  1   3   5   7   9</div>
             <div class="example-step"><span class="step-num">4</span><span>Rule: <span class="math">y = 3x + 2</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Check x=4: <span class="math">3(4)+2 = 14 ✓</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ When x does not go up in ones</div>
+            <div class="example-step"><span class="step-num">1</span><span>Table: x = 3, 7, 11 and y = 11, 19, 27. Find the rule.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>x goes up by 4 and y goes up by 8, so y goes up by <span class="math">8 ÷ 4 = 2</span> for each 1 that x goes up. The rule starts with <span class="math">2x</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>When x = 3: <span class="math">2 × 3 = 6</span>, but y = 11. Add 5.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Rule: <span class="math">y = 2x + 5</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Check x = 11: <span class="math">2 × 11 + 5 = 27</span> ✓</span></div>
+          </div>
           <div class="g8-sim" data-sim="502"></div>
-          <div class="tip-box"><span class="tip-icon">💡</span><span>The difference between consecutive y-values always equals the coefficient of x in the formula.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>The difference between consecutive y-values equals the coefficient of x in the formula when x goes up by 1.</span></div>
         `
       },
       questions: [

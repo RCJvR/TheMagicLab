@@ -26,7 +26,8 @@ MathMagician.registerChapter(16, {
               &nbsp;&nbsp;&nbsp;&nbsp;– <em>Continuous:</em> any value in a range (e.g. height, mass).<br><br>
               <strong>Tally table:</strong> records raw data using tally marks in groups of 5.<br>
               <strong>Frequency table:</strong> shows how often each value or category occurs.<br>
-              <strong>Grouped frequency table:</strong> used for wide-range data — values sorted into class intervals.
+              <strong>Grouped frequency table:</strong> used for wide-range data — values sorted into class intervals.<br>
+              <strong>Histogram:</strong> a graph of grouped continuous data. Its bars touch. Categories need a bar graph, where the bars stand apart.
             </p>
           </div>
           <div class="example-box">
@@ -111,6 +112,14 @@ MathMagician.registerChapter(16, {
             <div class="example-step"><span class="step-num">3</span><span><strong>Median (sorted):</strong> 2,4,4,4,6,7,8,9 → <span class="math">(4+6)÷2 = 5</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><strong>Mode:</strong> 4 &nbsp;&nbsp; <strong>Range:</strong> <span class="math">9−2=7</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find a missing number from the mean</div>
+            <div class="example-step"><span class="step-num">1</span><span>The mean of 4 numbers is 9. Three of them are 6, 12 and 7. Find the fourth number.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Total = mean × how many numbers: <span class="math">9 × 4 = 36</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The three numbers add up to <span class="math">6 + 12 + 7 = 25</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The fourth number is <span class="math">36 − 25 = 11</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>The total also helps when a number is taken away. 5 numbers with mean 12 have total 60. Take away 20: <span class="math">60 − 20 = 40</span>, and the new mean is <span class="math">40 ÷ 4 = 10</span>.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Mean, Median, Mode Calculator</div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
@@ -176,7 +185,7 @@ MathMagician.registerChapter(16, {
               <strong>Bar graph:</strong> compares categories — bars are separated. Use for categorical/discrete data.<br>
               <strong>Double bar graph:</strong> compares two groups side by side across categories.<br>
               <strong>Histogram:</strong> bars touch — used for continuous grouped data.<br>
-              <strong>Pie chart:</strong> shows proportions. Angle = <span class="math">(freq ÷ total) × 360°</span>.<br>
+              <strong>Pie chart:</strong> shows proportions. Angle = <span class="math">(freq ÷ total) × 360°</span>. To change an angle to a percentage: <span class="math">angle ÷ 360° × 100</span>. For example, 36° is 10%.<br>
               <strong>Line graph:</strong> shows change over time.<br>
               <strong>Stem-and-leaf:</strong> shows all values. Stem = tens digit; leaf = units digit.
             </p>

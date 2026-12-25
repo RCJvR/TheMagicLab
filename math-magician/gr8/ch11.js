@@ -104,6 +104,13 @@ MathMagician.registerChapter(11, {
             <div class="example-step"><span class="step-num">2</span><span><span class="math">3½ − 1¾</span>: convert → <span class="math">7/2 − 7/4 = 14/4 − 7/4 = 7/4 = 1¾</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">1/2 + 2/3 − 1/4</span>: LCD = 12 → <span class="math">6/12 + 8/12 − 3/12 = 11/12</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ How many times does it fit?</div>
+            <div class="example-step"><span class="step-num">1</span><span>You have 1¾ cups of milk and a ½ cup scoop. How many full scoops can you take?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Use the same denominator: <span class="math">1¾ = 7/4</span> and <span class="math">½ = 2/4</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Keep adding scoops: <span class="math">2/4</span>, <span class="math">4/4</span>, <span class="math">6/4</span>. The next one is <span class="math">8/4</span>, which is more than <span class="math">7/4</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>So you can take 3 full scoops.</span></div>
+          </div>
           <div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> Never add the denominators: <span class="math">1/2 + 1/3</span> is <strong>not</strong> <span class="math">2/5</span>. Half a pizza plus a third of a pizza is more than half a pizza, but <span class="math">2/5</span> is less than a half. Use the LCD: <span class="math">3/6 + 2/6 = 5/6</span>.</span></div><div class="g8-sim" data-sim="1102"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Find the LCD by listing multiples of each denominator until you find the first one they share. e.g. for 3 and 4: multiples of 4 are 4, 8, <strong>12</strong>; 12 ÷ 3 = 4 ✓</span></div>
         `
@@ -371,7 +378,15 @@ MathMagician.registerChapter(11, {
               e.g. R200 decreased by 10%: <span class="math">200 × 0.90 = R180</span>
             </p>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>A jacket's price goes up from R350 to R392. Find the percentage increase.</span></div><div class="example-step"><span class="step-num">2</span><span>Increase = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — always divide by the <strong>original</strong> amount.</span></div><div class="example-step"><span class="step-num">4</span><span>A R480 phone is on sale at 15% off. Sale price: <span class="math">480 × (1 − 0.15) = 480 × 0.85 = R408</span></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> An increase of 10% followed by a decrease of 10% does <strong>not</strong> bring you back to the start: <span class="math">R200 → R220 → R198</span>, because the second 10% is worked out on R220.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>A jacket's price goes up from R350 to R392. Find the percentage increase.</span></div><div class="example-step"><span class="step-num">2</span><span>Increase = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — always divide by the <strong>original</strong> amount.</span></div><div class="example-step"><span class="step-num">4</span><span>A R480 phone is on sale at 15% off. Sale price: <span class="math">480 × (1 − 0.15) = 480 × 0.85 = R408</span></span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Back to the original price</div>
+            <div class="example-step"><span class="step-num">1</span><span>A bag costs R510 after a 15% discount. What was the original price?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>You pay <span class="math">100% − 15% = 85%</span> of the original price, so 85% is R510.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>1% is <span class="math">510 ÷ 85 = R6</span>, so 100% is <span class="math">6 × 100 = R600</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>After an increase, add instead. A price is R660 after a 10% increase: <span class="math">110%</span> is R660.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>1% is <span class="math">660 ÷ 110 = R6</span>, so the original price was <span class="math">R600</span></span></div>
+          </div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> An increase of 10% followed by a decrease of 10% does <strong>not</strong> bring you back to the start: <span class="math">R200 → R220 → R198</span>, because the second 10% is worked out on R220.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — % Change Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;margin-top:8px;">

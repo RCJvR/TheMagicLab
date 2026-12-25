@@ -157,6 +157,7 @@ MathMagician.registerChapter(9, {
               <span class="math">â + b̂ + ĉ + … = 360°</span> &nbsp; <em>(angles around a point)</em><br><br>
               <strong>Vertically opposite angles:</strong><br>
               When two straight lines intersect, the angles opposite each other are equal.<br>
+              Why? Each of them forms a straight line with the same angle next to it, so both are supplementary to the same angle.<br>
               <span class="math">â = ĉ</span> and <span class="math">b̂ = d̂</span> &nbsp; <em>(vertically opposite angles)</em><br><br>
               <strong>Perpendicular lines:</strong><br>
               Two lines are perpendicular if they meet at 90°. Shown with the symbol ⊥.
@@ -174,6 +175,14 @@ MathMagician.registerChapter(9, {
             <div class="example-step"><span class="step-num">1</span><span>Three angles around a point: 110°, 85°, and x.</span></div>
             <div class="example-step"><span class="step-num">2</span><span><span class="math">110° + 85° + x = 360°</span> <em>(angles around a point)</em></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">x = 360° − 195° = 165°</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Angles written with x</div>
+            <div class="example-step"><span class="step-num">1</span><span>Two angles on a straight line are <span class="math">(3x + 5)°</span> and <span class="math">(2x + 25)°</span>. Find both angles.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>They add up to 180°: <span class="math">3x + 5 + 2x + 25 = 180</span> (angles on a straight line)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Simplify: <span class="math">5x + 30 = 180</span>, so <span class="math">5x = 150</span> and <span class="math">x = 30</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Put x back: <span class="math">3 × 30 + 5 = 95°</span> and <span class="math">2 × 30 + 25 = 85°</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">95° + 85° = 180°</span> ✓</span></div>
           </div>
 
           <div style="overflow-x:auto;margin:14px 0;">

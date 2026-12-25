@@ -142,6 +142,13 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">2</span><span><strong>Diagonal of rectangle:</strong> 8 × 6 rectangle. <span class="math">d² = 64 + 36 = 100 → d = 10</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><strong>Distance between points:</strong> A(1, 2) and B(5, 5). <span class="math">d = √((5−1)² + (5−2)²) = √(16+9) = √25 = 5</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ The side of a square from its diagonal</div>
+            <div class="example-step"><span class="step-num">1</span><span>A square has a diagonal of 6 cm. Find the length of a side.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The diagonal is the hypotenuse, and the two sides s are equal: <span class="math">s² + s² = 6²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">2s² = 36</span>, so <span class="math">s² = 18</span> and <span class="math">s = √18 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>√18 is not a whole number. A root that you leave like this is called a surd. It is the exact answer. A calculator gives about 4.24 cm.</span></div>
+          </div>
           <div class="def-box">
             <div class="def-box-title">📖 Distance formula</div>
             <p>
@@ -158,7 +165,7 @@ MathMagician.registerChapter(13, {
         { type: "input", text: "A ladder 10 m long leans against a wall. Its foot is 6 m from the wall. How high up the wall does it reach in metres?", answer: "8", topic: "Pythagoras" },
         { type: "mc", text: "A rectangle is 9 cm × 40 cm. What is the length of its diagonal?", options: ["√1519 cm", "41 cm", "49 cm", "38 cm"], answer: 1, topic: "Pythagoras" },
         { type: "input", text: "Find the distance between points A(0, 0) and B(5, 12).", answer: "13", topic: "Pythagoras" },
-        { type: "mc", text: "A square has diagonal 10 cm. What is its side length? (Leave in surd form if needed)", options: ["5 cm", "5√2 cm", "√50 cm", "Both B and C"], answer: 3, topic: "Pythagoras" },
+        { type: "mc", text: "A square has diagonal 10 cm. What is its side length? (Leave in surd form if needed)", options: ["5 cm", "√20 cm", "50 cm", "√50 cm"], answer: 3, topic: "Pythagoras" },
         { type: "input", text: "Find the distance between A(1, 3) and B(4, 7). Round to 2 decimal places.", answer: "5", topic: "Pythagoras" },
         { type: "input", text: "A ladder needs to reach a window 12 m up a wall. The base of the ladder must be placed 5 m from the wall. Hardware stores only sell ladders in whole-metre lengths. What is the shortest ladder length (in whole metres) that will reach the window?", answer: "13", topic: "Pythagoras" },
       ]

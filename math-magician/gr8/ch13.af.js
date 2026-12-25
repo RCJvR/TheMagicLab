@@ -142,6 +142,13 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">2</span><span><strong>Diagonaal van 'n reghoek:</strong> 8 × 6-reghoek. <span class="math">d² = 64 + 36 = 100 → d = 10</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><strong>Afstand tussen punte:</strong> A(1, 2) en B(5, 5). <span class="math">d = √((5−1)² + (5−2)²) = √(16+9) = √25 = 5</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Die sy van 'n vierkant uit sy diagonaal</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Vierkant het 'n diagonaal van 6 cm. Vind die lengte van 'n sy.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die diagonaal is die skuinssy, en die twee sye s is ewe lank: <span class="math">s² + s² = 6²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">2s² = 36</span>, dus <span class="math">s² = 18</span> en <span class="math">s = √18 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>√18 is nie 'n heelgetal nie. 'n Wortel wat jy so laat staan, is in wortelvorm. Dit is die presiese antwoord. 'n Sakrekenaar gee omtrent 4.24 cm.</span></div>
+          </div>
           <div class="def-box">
             <div class="def-box-title">📖 Afstandsformule</div>
             <p>
@@ -158,7 +165,7 @@ MathMagician.registerChapter(13, {
         { type: "input", text: "'n Leer van 10 m lank leun teen 'n muur. Die voet daarvan is 6 m van die muur af. Hoe hoog teen die muur kom dit, in meter?", answer: "8", topic: "Pythagoras" },
         { type: "mc", text: "'n Reghoek is 9 cm × 40 cm. Wat is die lengte van die diagonaal daarvan?", options: ["√1519 cm", "41 cm", "49 cm", "38 cm"], answer: 1, topic: "Pythagoras" },
         { type: "input", text: "Bepaal die afstand tussen die punte A(0, 0) en B(5, 12).", answer: "13", topic: "Pythagoras" },
-        { type: "mc", text: "'n Vierkant het 'n diagonaal van 10 cm. Wat is die sylengte daarvan? (Los in wortelvorm indien nodig)", options: ["5 cm", "5√2 cm", "√50 cm", "Beide B en C"], answer: 3, topic: "Pythagoras" },
+        { type: "mc", text: "'n Vierkant het 'n diagonaal van 10 cm. Wat is die sylengte daarvan? (Los in wortelvorm indien nodig)", options: ["5 cm", "√20 cm", "50 cm", "√50 cm"], answer: 3, topic: "Pythagoras" },
         { type: "input", text: "Bepaal die afstand tussen A(1, 3) en B(4, 7). Rond af tot 2 desimale plekke.", answer: "5", topic: "Pythagoras" },
         { type: "input", text: "'n Leer moet 'n venster bereik wat 12 m teen 'n muur op is. Die voet van die leer moet 5 m van die muur af geplaas word. Hardewarewinkels verkoop leers slegs in heelmeter-lengtes. Wat is die kortste leerlengte (in heel meter) wat die venster sal bereik?", answer: "13", topic: "Pythagoras" },
       ]

@@ -25,7 +25,13 @@ MathMagician.registerChapter(12, {
               <strong>Comparing decimals:</strong> align decimal points, compare digit by digit from left to right.
             </p>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Ordering decimals</div><div class="example-step"><span class="step-num">1</span><span>Arrange from smallest to biggest: 0.45; 0.405; 0.5; 0.054</span></div><div class="example-step"><span class="step-num">2</span><span>Give them all three decimal places: 0.450; 0.405; 0.500; 0.054</span></div><div class="example-step"><span class="step-num">3</span><span>Compare as whole numbers of thousandths: 54 &lt; 405 &lt; 450 &lt; 500</span></div><div class="example-step"><span class="step-num">4</span><span>Answer: <strong>0.054; 0.405; 0.45; 0.5</strong></span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> A longer decimal is not automatically bigger: <span class="math">0.5 > 0.405</span>, because 5 tenths is more than 4 tenths.</span></div><div class="g8-sim" data-sim="1201"></div>
+          <div class="example-box"><div class="example-box-title">✏️ Ordering decimals</div><div class="example-step"><span class="step-num">1</span><span>Arrange from smallest to biggest: 0.45; 0.405; 0.5; 0.054</span></div><div class="example-step"><span class="step-num">2</span><span>Give them all three decimal places: 0.450; 0.405; 0.500; 0.054</span></div><div class="example-step"><span class="step-num">3</span><span>Compare as whole numbers of thousandths: 54 &lt; 405 &lt; 450 &lt; 500</span></div><div class="example-step"><span class="step-num">4</span><span>Answer: <strong>0.054; 0.405; 0.45; 0.5</strong></span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Change a fraction to a decimal</div>
+            <div class="example-step"><span class="step-num">1</span><span>Way 1: make the denominator 10, 100 or 1 000. <span class="math">7/25 = 28/100 = 0.28</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Way 2: divide the numerator by the denominator. <span class="math">3/4 = 3 ÷ 4</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Write 3 as 3.00 and divide: <span class="math">3.00 ÷ 4 = 0.75</span></span></div>
+          </div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> A longer decimal is not automatically bigger: <span class="math">0.5 > 0.405</span>, because 5 tenths is more than 4 tenths.</span></div><div class="g8-sim" data-sim="1201"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>When comparing or ordering decimals, write them with the same number of decimal places by adding zeros. e.g. 0.3 = 0.300, which makes it clear that 0.300 > 0.299.</span></div>
         `
       },
@@ -211,6 +217,19 @@ MathMagician.registerChapter(12, {
             <div class="example-box-title">✏️ Estimation</div>
             <div class="example-step"><span class="step-num">1</span><span>Estimate <span class="math">4.87 × 3.12</span>: round to <span class="math">5 × 3 = 15</span>. Actual ≈ 15.19 ✓</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Estimate <span class="math">√26.1</span>: nearest perfect square is 25 → estimate ≈ 5.1</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Significant figures</div>
+            <div class="example-step"><span class="step-num">1</span><span>Start counting at the first digit that is not 0.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Round 63.8 to 1 significant figure. Keep the 6. The next digit is 3, so round down: <span class="math">60</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Round 0.04726 to 3 significant figures. The three digits are 4, 7 and 2. The next digit is 6, so round up: <span class="math">0.0473</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Round to the nearest 0.05</div>
+            <div class="example-step"><span class="step-num">1</span><span>Round 1.738 to the nearest 0.05.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Count in steps of 0.05: 1.65, 1.70, 1.75, 1.80. The number lies between 1.70 and 1.75.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">1.738 − 1.70 = 0.038</span> and <span class="math">1.75 − 1.738 = 0.012</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>1.75 is closer, so the answer is <span class="math">1.75</span></span></div>
           </div>
           <div class="g8-sim" data-sim="1205"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always estimate before calculating in exams — it tells you if your answer is in the right ballpark. If you get 150 when your estimate was 15, you made a decimal-point error.</span></div>

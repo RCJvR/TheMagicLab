@@ -35,6 +35,14 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">4</span><span>Constant term: 8</span></div>
             <div class="example-step"><span class="step-num">5</span><span>Variable: x</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A number trick</div>
+            <div class="example-step"><span class="step-num">1</span><span>Think of a number, <span class="math">x</span>. Multiply it by 3: <span class="math">3x</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Add 12: <span class="math">3x + 12</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Divide by 3. Divide both terms: <span class="math">x + 4</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Subtract the number you started with: <span class="math">x + 4 − x = 4</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>The x is gone, so you always get 4.</span></div>
+          </div>
           <div class="def-box">
             <div class="def-box-title">📖 Writing algebraic expressions from words</div>
             <p>
@@ -140,6 +148,14 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span>Group: <span class="math">(4x²−2x²) + (−3x−x) + (1+5)</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Result: <span class="math">2x² − 4x + 6</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ The perimeter of a rectangle</div>
+            <div class="example-step"><span class="step-num">1</span><span>A rectangle has length <span class="math">(4x + 1)</span> and width <span class="math">(x + 2)</span>. Find the perimeter.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Add all four sides: <span class="math">(4x + 1) + (x + 2) + (4x + 1) + (x + 2)</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>x terms: <span class="math">4x + x + 4x + x = 10x</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Constants: <span class="math">1 + 2 + 1 + 2 = 6</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Perimeter: <span class="math">10x + 6</span></span></div>
+          </div>
           <div class="g8-sim" data-sim="603"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The most common error is forgetting to change the sign of every term when subtracting a bracket. Write out the distribution step explicitly every time.</span></div>
         `
@@ -196,7 +212,15 @@ MathMagician.registerChapter(6, {
           <div class="def-box"><div class="def-box-title">📖 Squares, cubes and roots of single terms</div><p>Work with the coefficient and the variable separately.<br>
               <strong>Square or cube:</strong> raise the coefficient to the power and multiply each exponent: <span class="math">(3x²)³ = 3³ × x⁶ = 27x⁶</span><br>
               <strong>Square root:</strong> take the root of the coefficient and <strong>halve</strong> each exponent: <span class="math">√(16x⁴) = 4x²</span>, because <span class="math">(4x²)² = 16x⁴</span><br>
-              <strong>Cube root:</strong> take the cube root of the coefficient and <strong>divide</strong> each exponent by 3: <span class="math">∛(27a⁶) = 3a²</span></p></div><div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span><span class="math">(−2y)³ = (−2)³ × y³ = −8y³</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">√(49m²n⁶) = 7mn³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">∛(−8p³) = −2p</span></span></div><div class="example-step"><span class="step-num">4</span><span>Check every root by squaring or cubing your answer.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> <span class="math">√(16x⁴)</span> is not <span class="math">8x²</span> or <span class="math">4x⁴</span>: the root of 16 is 4, and half of the exponent 4 is 2.</span></div><div class="g8-sim" data-sim="604"></div>
+              <strong>Cube root:</strong> take the cube root of the coefficient and <strong>divide</strong> each exponent by 3: <span class="math">∛(27a⁶) = 3a²</span></p></div><div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span><span class="math">(−2y)³ = (−2)³ × y³ = −8y³</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">√(49m²n⁶) = 7mn³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">∛(−8p³) = −2p</span></span></div><div class="example-step"><span class="step-num">4</span><span>Check every root by squaring or cubing your answer.</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Expand two brackets, then simplify</div>
+            <div class="example-step"><span class="step-num">1</span><span>Expand and simplify: <span class="math">5x(x + 2) − 2x(x − 3)</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>First bracket: <span class="math">5x² + 10x</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Second bracket: <span class="math">−2x × x = −2x²</span> and <span class="math">−2x × (−3) = +6x</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Together: <span class="math">5x² + 10x − 2x² + 6x</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Add like terms: <span class="math">3x² + 16x</span></span></div>
+          </div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Common mistake</strong> <span class="math">√(16x⁴)</span> is not <span class="math">8x²</span> or <span class="math">4x⁴</span>: the root of 16 is 4, and half of the exponent 4 is 2.</span></div><div class="g8-sim" data-sim="604"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For <span class="math">aˣ × aʸ = aˣ⁺ʸ</span> — add exponents when multiplying same base. For coefficients, just multiply normally.</span></div>
         `
       },
@@ -424,8 +448,8 @@ MathMagician.registerChapter(6, {
             parts: [
               { label: "a)", text: "<span class='math'>3(2x − 4)</span>", marks: 2 },
               { label: "b)", text: "<span class='math'>−2(x + 5) + 3(2x − 1)</span>", marks: 3 },
-              { label: "c)", text: "<span class='math'>(x + 3)(x + 4)</span>", marks: 3 },
-              { label: "d)", text: "<span class='math'>(2x − 1)(x + 5)</span>", marks: 3 },
+              { label: "c)", text: "<span class='math'>3x(x + 4) − 2x(x − 1)</span>", marks: 3 },
+              { label: "d)", text: "<span class='math'>−2x(3x² − x + 5)</span>", marks: 3 },
             ]
           },
           {
@@ -449,7 +473,7 @@ MathMagician.registerChapter(6, {
             parts: [
               { label: "a)", text: "<span class='math'>a² − b²</span>", marks: 2 },
               { label: "b)", text: "<span class='math'>2a² + 3b − 1</span>", marks: 3 },
-              { label: "c)", text: "<span class='math'>√(a² + b²)</span> (leave in surd form)", marks: 2 },
+              { label: "c)", text: "<span class='math'>√(a² + b²)</span> (leave the root sign in your answer)", marks: 2 },
               { label: "d)", text: "<span class='math'>(a + b)² − (a − b)²</span>", marks: 3 },
             ]
           },
@@ -474,8 +498,8 @@ MathMagician.registerChapter(6, {
         answers: [
           { num: "Q2a", ans: "6x − 12", note: "3×2x=6x; 3×(−4)=−12" },
           { num: "Q2b", ans: "4x − 13", note: "−2x−10+6x−3=4x−13" },
-          { num: "Q2c", ans: "x² + 7x + 12", note: "FOIL: x²+4x+3x+12" },
-          { num: "Q2d", ans: "2x² + 9x − 5", note: "FOIL: 2x²+10x−x−5" },
+          { num: "Q2c", ans: "x² + 14x", note: "3x²+12x−2x²+2x" },
+          { num: "Q2d", ans: "−6x³ + 2x² − 10x", note: "Multiply every term by −2x" },
           { num: "Q3a", ans: "3x²", note: "12÷4=3; x³÷x=x²" },
           { num: "Q3b", ans: "2x + 3", note: "6x²÷3x=2x; 9x÷3x=3" },
           { num: "Q3c", ans: "3x²", note: "√9=3; √(x⁴)=x²" },

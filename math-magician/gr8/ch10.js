@@ -468,6 +468,13 @@ MathMagician.registerChapter(10, {
             <div class="example-step"><span class="step-num">2</span><span>Scale factor: <span class="math">k = 9/6 = 1.5</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">EF = BC × k = 8 × 1.5 = 12</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ From areas back to sides</div>
+            <div class="example-step"><span class="step-num">1</span><span>Two similar triangles have areas in the ratio 16 : 49. One side of the smaller triangle is 8 cm. Find the matching side of the larger triangle.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The area ratio is the side ratio squared. <span class="math">16 = 4²</span> and <span class="math">49 = 7²</span>, so the sides are in the ratio 4 : 7.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>4 parts are 8 cm, so 1 part is <span class="math">8 ÷ 4 = 2 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The larger side is <span class="math">7 × 2 = 14 cm</span>. The perimeters are also in the ratio 4 : 7.</span></div>
+          </div>
           
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Similar Shapes Scale Factor</div>

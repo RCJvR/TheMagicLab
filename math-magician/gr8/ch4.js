@@ -35,6 +35,20 @@ MathMagician.registerChapter(4, {
           <div class="example-step"><span class="step-num">4</span><span>Check T₃: <span class="math">4(3) + 1 = 13</span> ✓</span></div>
           <div class="example-step"><span class="step-num">5</span><span>Find T₂₀: <span class="math">4(20) + 1 = 81</span></span></div>
         </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Two terms are given</div>
+            <div class="example-step"><span class="step-num">1</span><span>In an arithmetic sequence <span class="math">T₂ = 9</span> and <span class="math">T₅ = 24</span>. Find the first term.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>From T₂ to T₅ is <span class="math">5 − 2 = 3</span> steps.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The terms grow by <span class="math">24 − 9 = 15</span> in 3 steps, so <span class="math">d = 15 ÷ 3 = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Go back 1 step from T₂: <span class="math">T₁ = 9 − 5 = 4</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Which term is it?</div>
+            <div class="example-step"><span class="step-num">1</span><span>The rule is <span class="math">Tₙ = 4n + 1</span>. Which term is 45?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write <span class="math">4n + 1 = 45</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Take away 1: <span class="math">4n = 44</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Divide by 4: <span class="math">n = 11</span>. So 45 is the 11th term.</span></div>
+          </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Always verify your general term by substituting n = 1, 2, and 3. If all three match, your formula is correct.</span></div>
       
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -109,7 +123,7 @@ MathMagician.registerChapter(4, {
             <span class="math">2, 6, 18, 54, …</span> → r = 3 (multiply by 3)<br>
             <span class="math">100, 50, 25, 12.5, …</span> → r = 0.5 (divide by 2)<br>
             <span class="math">1, −2, 4, −8, …</span> → r = −2<br><br>
-            <strong>Visual/toothpick patterns</strong> are also geometric — count objects and find the multiplying rule.<br><br>
+            <strong>Visual/toothpick patterns:</strong> count the objects in each figure to find the rule. Many of them grow by adding, not by multiplying.<br><br>
             <strong>Note:</strong> Gr 8 focuses on identifying and extending geometric sequences, not on the formal general term formula.
           </p>
         </div>

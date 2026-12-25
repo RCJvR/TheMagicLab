@@ -20,7 +20,8 @@ MathMagician.registerChapter(18, {
               Ons beskryf 'n translasie in woorde, bv. <em>"3 eenhede regs en 2 eenhede af"</em>, of op die Cartesiese vlak deur koördinate te gebruik:<br>
               <span class="math">(x ; y) → (x + a ; y + b)</span><br>
               waar <strong>a</strong> die horisontale skuif is (+ = regs, − = links) en <strong>b</strong> die vertikale skuif is (+ = op, − = af).<br><br>
-              'n Translasie hou die vorm, grootte en oriëntasie presies dieselfde — slegs die posisie verander.
+              'n Translasie hou die vorm, grootte en oriëntasie presies dieselfde — slegs die posisie verander.<br><br>
+              Om van die beeld terug te gaan na die oorspronklike punt, doen jy die teenoorgestelde. As 'n punt 4 regs en 1 op na (6 ; 2) geskuif het, het dit by <span class="math">(6 − 4 ; 2 − 1) = (2 ; 1)</span> begin.
             </p>
           </div>
           <div class="def-box">
@@ -150,7 +151,8 @@ MathMagician.registerChapter(18, {
           <div class="def-box">
             <div class="def-box-title">📖 Vergroting</div>
             <p>
-              'n <strong>Vergroting</strong> maak 'n vorm groter of kleiner met 'n <strong>skaalfaktor</strong>, deur 'n vaste punt te gebruik (die vergrotingsentrum). Elke lengte op die beeld is die lengte op die voorwerp vermenigvuldig met die skaalfaktor.<br><br>
+              'n <strong>Vergroting</strong> maak 'n vorm groter of kleiner met 'n <strong>skaalfaktor</strong>, deur 'n vaste punt te gebruik (die vergrotingsentrum). Elke lengte op die beeld is die lengte op die voorwerp vermenigvuldig met die skaalfaktor.<br>
+              As die sentrum die oorsprong is, vermenigvuldig albei koördinate met die skaalfaktor. Met skaalfaktor 4: <span class="math">(2 ; 3) → (8 ; 12)</span>.<br><br>
               As die skaalfaktor <strong>groter as 1</strong> is, word die vorm groter.<br>
               As die skaalfaktor <strong>tussen 0 en 1</strong> is, word die vorm kleiner (verkleining).<br><br>
               'n Vergroting hou die vorm dieselfde (alle hoeke gelyk) maar verander die grootte — die beeld en voorwerp is <strong>eenders</strong> (gelykvormig), nie kongruent nie.

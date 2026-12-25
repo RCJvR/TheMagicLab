@@ -21,7 +21,7 @@ MMHelp.add(8, 13, {
     ["R","i:8","The ladder is the hypotenuse.","Die leer is die skuinssy.",["h² = 10² − 6² = 100 − 36 = 64","h = 8 m"],["h² = 10² − 6² = 100 − 36 = 64","h = 8 m"]],
     ["R","m4:1","The diagonal is the hypotenuse.","Die hoeklyn is die skuinssy.",["d² = 9² + 40² = 81 + 1 600 = 1 681","d = 41 cm"],["d² = 9² + 40² = 81 + 1 600 = 1 681","d = 41 cm"]],
     ["R","i:13","Draw a right-angled triangle with legs 5 and 12.","Teken 'n reghoekige driehoek met sye 5 en 12.",["AB² = 5² + 12² = 169","AB = 13"],["AB² = 5² + 12² = 169","AB = 13"]],
-    ["C","m4:3","The two sides of the square are the legs.","Die twee sye van die vierkant is die reghoeksye.",["s² + s² = 10² → 2s² = 100 → s² = 50","s = √50 = 5√2 cm, so B and C are both right"],["s² + s² = 10² → 2s² = 100 → s² = 50","s = √50 = 5√2 cm, dus is B en C albei reg"]],
+    ["C","m4:3","The two sides of the square are the legs.","Die twee sye van die vierkant is die reghoeksye.",["s² + s² = 10² → 2s² = 100 → s² = 50","s = √50 cm"],["s² + s² = 10² → 2s² = 100 → s² = 50","s = √50 cm"]],
     ["R","i:5","Horizontal and vertical differences form the legs.","Die horisontale en vertikale verskille vorm die reghoeksye.",["Differences: 4 − 1 = 3 and 7 − 3 = 4","d² = 9 + 16 = 25 → d = 5"],["Verskille: 4 − 1 = 3 en 7 − 3 = 4","d² = 9 + 16 = 25 → d = 5"]],
     ["P","i:13","The ladder is the hypotenuse of a 5–12 triangle.","Die leer is die skuinssy van 'n 5–12-driehoek.",["L² = 12² + 5² = 144 + 25 = 169","L = 13 m exactly, so a 13 m ladder is the shortest that reaches."],["L² = 12² + 5² = 144 + 25 = 169","L = presies 13 m, dus is 'n leer van 13 m die kortste wat bereik."]]
   ],

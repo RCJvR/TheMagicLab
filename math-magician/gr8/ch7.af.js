@@ -250,7 +250,14 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span>Trek 12 af: <span class="math">x = 5</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Kontroleer: <span class="math">3(5+4) = 27</span> en <span class="math">2(5)+17 = 27 ✓</span></span></div>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ As die antwoord negatief is</div><div class="example-step"><span class="step-num">1</span><span>Los op: <span class="math">2x − 7 = 5x + 8</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Trek <span class="math">2x</span> van albei kante af (die kleiner x-term): <span class="math">−7 = 3x + 8</span></span></div><div class="example-step"><span class="step-num">3</span><span>Trek 8 van albei kante af: <span class="math">−15 = 3x</span></span></div><div class="example-step"><span class="step-num">4</span><span>Deel deur 3: <span class="math">x = −5</span></span></div><div class="example-step"><span class="step-num">5</span><span>Kontroleer: <span class="math">2(−5) − 7 = −17</span> en <span class="math">5(−5) + 8 = −17</span> ✓</span></div></div><div class="g8-sim" data-sim="704"></div>
+          <div class="example-box"><div class="example-box-title">✏️ As die antwoord negatief is</div><div class="example-step"><span class="step-num">1</span><span>Los op: <span class="math">2x − 7 = 5x + 8</span>.</span></div><div class="example-step"><span class="step-num">2</span><span>Trek <span class="math">2x</span> van albei kante af (die kleiner x-term): <span class="math">−7 = 3x + 8</span></span></div><div class="example-step"><span class="step-num">3</span><span>Trek 8 van albei kante af: <span class="math">−15 = 3x</span></span></div><div class="example-step"><span class="step-num">4</span><span>Deel deur 3: <span class="math">x = −5</span></span></div><div class="example-step"><span class="step-num">5</span><span>Kontroleer: <span class="math">2(−5) − 7 = −17</span> en <span class="math">5(−5) + 8 = −17</span> ✓</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Vergelyking wat vir elke x waar is</div>
+            <div class="example-step"><span class="step-num">1</span><span>Los op: <span class="math">5(x + 2) = 5x + 10</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Vermenigvuldig uit: <span class="math">5x + 10 = 5x + 10</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Trek 5x van albei kante af: <span class="math">10 = 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die x is weg, en 10 = 10 is altyd waar. Dus is elke getal 'n oplossing. Ons sê daar is oneindig baie oplossings.</span></div>
+          </div><div class="g8-sim" data-sim="704"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Skuif die veranderlike-term met die kleiner koëffisiënt om negatiewes te vermy. bv. in <span class="math">5x = 2x + 9</span>, trek 2x af (nie 5x nie) om dit positief te hou.</span></div>
         `
       },
@@ -299,6 +306,14 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">3</span><span>Omtrek: <span class="math">2(x) + 2(x+3) = 38</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><span class="math">4x + 6 = 38 → 4x = 32 → x = 8</span></span></div>
             <div class="example-step"><span class="step-num">5</span><span>Breedte = 8 cm, Lengte = 11 cm. Kontroleer: <span class="math">2(8)+2(11) = 38 ✓</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Ouderdomme in die toekoms en die verlede</div>
+            <div class="example-step"><span class="step-num">1</span><span>Oor 4 jaar sal Musa 3 keer so oud wees as 6 jaar gelede. Hoe oud is Musa nou?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Laat Musa se ouderdom nou x wees. Oor 4 jaar: <span class="math">x + 4</span>. 6 jaar gelede: <span class="math">x − 6</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vergelyking: <span class="math">x + 4 = 3(x − 6)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">x + 4 = 3x − 18</span>, dus <span class="math">22 = 2x</span> en <span class="math">x = 11</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Musa is nou 11. Kontroleer: oor 4 jaar 15, 6 jaar gelede 5, en <span class="math">3 × 5 = 15</span> ✓</span></div>
           </div>
           <div class="g8-sim" data-sim="705"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Punte in eksamens word toegeken vir: die veranderlike definieer, die vergelyking opstel, dit oplos, en in konteks antwoord. Al vier dele tel.</span></div>

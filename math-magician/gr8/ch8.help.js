@@ -34,7 +34,7 @@ MMHelp.add(8, 8, {
     ["K","m4:2","Think of a small and a large equilateral triangle.","Dink aan 'n klein en 'n groot gelyksydige driehoek.",["Angles fix the shape but not the size, so many triangles share the same three angles."],["Hoeke bepaal die vorm maar nie die grootte nie, dus kan baie driehoeke dieselfde drie hoeke hê."]],
     ["K","i:2","ASA: angle, side, angle.","HSH: hoek, sy, hoek.",["Two angles and the side between them → 2 angles"],["Twee hoeke en die sy tussen hulle → 2 hoeke"]],
     ["K","m4:1","R = right angle, H = hypotenuse, S = side.","R = regte hoek, H = skuinssy, S = sy.",["A right angle, the hypotenuse and a side → RHS"],["'n Regte hoek, die skuinssy en 'n sy → RHS (RSS)"]],
-    ["R","i:45","The angles of a triangle add up to 180°.","Die hoeke van 'n driehoek tel op tot 180°.",["∠C = 180° − 95° − 40°","= 45°"],["∠C = 180° − 95° − 40°","= 45°"]],
+    ["R","i:99","The angles of a triangle add up to 180°.","Die hoeke van 'n driehoek tel op tot 180°.",["∠C = 180° − 41° − 40°","= 99°"],["∠C = 180° − 41° − 40°","= 99°"]],
     ["C","i:8","The third side must be shorter than the sum of the other two.","Die derde sy moet korter as die som van die ander twee wees.",["4 + 5 = 9, so the third side must be less than 9 cm.","Largest whole number: 8 cm"],["4 + 5 = 9, dus moet die derde sy korter as 9 cm wees.","Grootste heelgetal: 8 cm"]]
   ],
   "805": [

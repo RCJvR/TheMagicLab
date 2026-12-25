@@ -157,6 +157,7 @@ MathMagician.registerChapter(9, {
               <span class="math">â + b̂ + ĉ + … = 360°</span> &nbsp; <em>(hoeke rondom 'n punt)</em><br><br>
               <strong>Regoorstaande hoeke:</strong><br>
               Wanneer twee reguit lyne sny, is die hoeke regoor mekaar gelyk.<br>
+              Hoekom? Elkeen vorm 'n reguit lyn met dieselfde hoek langsaan, dus is albei supplementêr tot dieselfde hoek.<br>
               <span class="math">â = ĉ</span> en <span class="math">b̂ = d̂</span> &nbsp; <em>(regoorstaande hoeke)</em><br><br>
               <strong>Loodregte lyne:</strong><br>
               Twee lyne is loodreg as hulle by 90° ontmoet. Getoon met die simbool ⊥.
@@ -174,6 +175,14 @@ MathMagician.registerChapter(9, {
             <div class="example-step"><span class="step-num">1</span><span>Drie hoeke rondom 'n punt: 110°, 85°, en x.</span></div>
             <div class="example-step"><span class="step-num">2</span><span><span class="math">110° + 85° + x = 360°</span> <em>(hoeke rondom 'n punt)</em></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">x = 360° − 195° = 165°</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeke wat met x geskryf is</div>
+            <div class="example-step"><span class="step-num">1</span><span>Twee hoeke op 'n reguit lyn is <span class="math">(3x + 5)°</span> en <span class="math">(2x + 25)°</span>. Vind albei hoeke.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Hulle tel op tot 180°: <span class="math">3x + 5 + 2x + 25 = 180</span> (hoeke op 'n reguit lyn)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vereenvoudig: <span class="math">5x + 30 = 180</span>, dus <span class="math">5x = 150</span> en <span class="math">x = 30</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Stel x terug: <span class="math">3 × 30 + 5 = 95°</span> en <span class="math">2 × 30 + 25 = 85°</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Kontroleer: <span class="math">95° + 85° = 180°</span> ✓</span></div>
           </div>
 
           <div style="overflow-x:auto;margin:14px 0;">

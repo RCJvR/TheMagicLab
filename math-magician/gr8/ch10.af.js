@@ -468,6 +468,13 @@ MathMagician.registerChapter(10, {
             <div class="example-step"><span class="step-num">2</span><span>Skaalfaktor: <span class="math">k = 9/6 = 1.5</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><span class="math">EF = BC × k = 8 × 1.5 = 12</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Van oppervlaktes terug na sye</div>
+            <div class="example-step"><span class="step-num">1</span><span>Twee gelykvormige driehoeke se oppervlaktes is in die verhouding 16 : 49. Een sy van die kleiner driehoek is 8 cm. Vind die ooreenstemmende sy van die groter driehoek.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die oppervlakteverhouding is die syverhouding in die kwadraat. <span class="math">16 = 4²</span> en <span class="math">49 = 7²</span>, dus is die sye in die verhouding 4 : 7.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>4 dele is 8 cm, dus is 1 deel <span class="math">8 ÷ 4 = 2 cm</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die groter sy is <span class="math">7 × 2 = 14 cm</span>. Die omtrekke is ook in die verhouding 4 : 7.</span></div>
+          </div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Gelykvormige Vorms Skaalfaktor</div>

@@ -35,6 +35,14 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">4</span><span>Konstante term: 8</span></div>
             <div class="example-step"><span class="step-num">5</span><span>Veranderlike: x</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Getaltruuk</div>
+            <div class="example-step"><span class="step-num">1</span><span>Dink aan 'n getal, <span class="math">x</span>. Vermenigvuldig dit met 3: <span class="math">3x</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Tel 12 by: <span class="math">3x + 12</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Deel deur 3. Deel albei terme: <span class="math">x + 4</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Trek die getal af waarmee jy begin het: <span class="math">x + 4 − x = 4</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Die x is weg, dus kry jy altyd 4.</span></div>
+          </div>
           <div class="def-box">
             <div class="def-box-title">📖 Algebraïese uitdrukkings uit woorde skryf</div>
             <p>
@@ -140,6 +148,14 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">3</span><span>Groepeer: <span class="math">(4x²−2x²) + (−3x−x) + (1+5)</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Resultaat: <span class="math">2x² − 4x + 6</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Die omtrek van 'n reghoek</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Reghoek het lengte <span class="math">(4x + 1)</span> en breedte <span class="math">(x + 2)</span>. Vind die omtrek.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Tel al vier sye op: <span class="math">(4x + 1) + (x + 2) + (4x + 1) + (x + 2)</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>x-terme: <span class="math">4x + x + 4x + x = 10x</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Konstantes: <span class="math">1 + 2 + 1 + 2 = 6</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Omtrek: <span class="math">10x + 6</span></span></div>
+          </div>
           <div class="g8-sim" data-sim="603"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die algemeenste fout is om te vergeet om die teken van elke term te verander wanneer jy 'n hakie aftrek. Skryf die versprei-stap elke keer eksplisiet uit.</span></div>
         `
@@ -196,7 +212,15 @@ MathMagician.registerChapter(6, {
           <div class="def-box"><div class="def-box-title">📖 Kwadrate, derdemagte en wortels van enkelterme</div><p>Werk afsonderlik met die koëffisiënt en die veranderlike.<br>
               <strong>Kwadraat of derdemag:</strong> verhef die koëffisiënt tot die mag en vermenigvuldig elke eksponent: <span class="math">(3x²)³ = 3³ × x⁶ = 27x⁶</span><br>
               <strong>Vierkantswortel:</strong> trek die wortel van die koëffisiënt en <strong>halveer</strong> elke eksponent: <span class="math">√(16x⁴) = 4x²</span>, want <span class="math">(4x²)² = 16x⁴</span><br>
-              <strong>Derdemagswortel:</strong> trek die derdemagswortel van die koëffisiënt en <strong>deel</strong> elke eksponent deur 3: <span class="math">∛(27a⁶) = 3a²</span></p></div><div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span><span class="math">(−2y)³ = (−2)³ × y³ = −8y³</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">√(49m²n⁶) = 7mn³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">∛(−8p³) = −2p</span></span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer elke wortel deur jou antwoord te kwadreer of tot die derde mag te verhef.</span></div></div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> <span class="math">√(16x⁴)</span> is nie <span class="math">8x²</span> of <span class="math">4x⁴</span> nie: die wortel van 16 is 4, en die helfte van die eksponent 4 is 2.</span></div><div class="g8-sim" data-sim="604"></div>
+              <strong>Derdemagswortel:</strong> trek die derdemagswortel van die koëffisiënt en <strong>deel</strong> elke eksponent deur 3: <span class="math">∛(27a⁶) = 3a²</span></p></div><div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeelde</div><div class="example-step"><span class="step-num">1</span><span><span class="math">(−2y)³ = (−2)³ × y³ = −8y³</span></span></div><div class="example-step"><span class="step-num">2</span><span><span class="math">√(49m²n⁶) = 7mn³</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">∛(−8p³) = −2p</span></span></div><div class="example-step"><span class="step-num">4</span><span>Kontroleer elke wortel deur jou antwoord te kwadreer of tot die derde mag te verhef.</span></div></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vermenigvuldig twee hakies uit en vereenvoudig</div>
+            <div class="example-step"><span class="step-num">1</span><span>Vermenigvuldig uit en vereenvoudig: <span class="math">5x(x + 2) − 2x(x − 3)</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Eerste hakie: <span class="math">5x² + 10x</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Tweede hakie: <span class="math">−2x × x = −2x²</span> en <span class="math">−2x × (−3) = +6x</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Saam: <span class="math">5x² + 10x − 2x² + 6x</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Tel gelyksoortige terme bymekaar: <span class="math">3x² + 16x</span></span></div>
+          </div><div class="tip-box" style="border-color:rgba(244,63,94,0.30);background:rgba(244,63,94,0.07);color:#fda4af;"><span class="tip-icon">⚠️</span><span><strong style="color:#fecdd3;">Algemene fout</strong> <span class="math">√(16x⁴)</span> is nie <span class="math">8x²</span> of <span class="math">4x⁴</span> nie: die wortel van 16 is 4, en die helfte van die eksponent 4 is 2.</span></div><div class="g8-sim" data-sim="604"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir <span class="math">aˣ × aʸ = aˣ⁺ʸ</span> — tel eksponente bymekaar wanneer jy dieselfde grondtal vermenigvuldig. Vir koëffisiënte, vermenigvuldig net normaalweg.</span></div>
         `
       },
@@ -424,8 +448,8 @@ MathMagician.registerChapter(6, {
             parts: [
               { label: "a)", text: "<span class='math'>3(2x − 4)</span>", marks: 2 },
               { label: "b)", text: "<span class='math'>−2(x + 5) + 3(2x − 1)</span>", marks: 3 },
-              { label: "c)", text: "<span class='math'>(x + 3)(x + 4)</span>", marks: 3 },
-              { label: "d)", text: "<span class='math'>(2x − 1)(x + 5)</span>", marks: 3 },
+              { label: "c)", text: "<span class='math'>3x(x + 4) − 2x(x − 1)</span>", marks: 3 },
+              { label: "d)", text: "<span class='math'>−2x(3x² − x + 5)</span>", marks: 3 },
             ]
           },
           {
@@ -449,7 +473,7 @@ MathMagician.registerChapter(6, {
             parts: [
               { label: "a)", text: "<span class='math'>a² − b²</span>", marks: 2 },
               { label: "b)", text: "<span class='math'>2a² + 3b − 1</span>", marks: 3 },
-              { label: "c)", text: "<span class='math'>√(a² + b²)</span> (los in wortelvorm)", marks: 2 },
+              { label: "c)", text: "<span class='math'>√(a² + b²)</span> (los die wortelteken in jou antwoord)", marks: 2 },
               { label: "d)", text: "<span class='math'>(a + b)² − (a − b)²</span>", marks: 3 },
             ]
           },
@@ -474,8 +498,8 @@ MathMagician.registerChapter(6, {
         answers: [
           { num: "Q2a", ans: "6x − 12", note: "3×2x=6x; 3×(−4)=−12" },
           { num: "Q2b", ans: "4x − 13", note: "−2x−10+6x−3=4x−13" },
-          { num: "Q2c", ans: "x² + 7x + 12", note: "FOIL: x²+4x+3x+12" },
-          { num: "Q2d", ans: "2x² + 9x − 5", note: "FOIL: 2x²+10x−x−5" },
+          { num: "Q2c", ans: "x² + 14x", note: "3x²+12x−2x²+2x" },
+          { num: "Q2d", ans: "−6x³ + 2x² − 10x", note: "Vermenigvuldig elke term met −2x" },
           { num: "Q3a", ans: "3x²", note: "12÷4=3; x³÷x=x²" },
           { num: "Q3b", ans: "2x + 3", note: "6x²÷3x=2x; 9x÷3x=3" },
           { num: "Q3c", ans: "3x²", note: "√9=3; √(x⁴)=x²" },
