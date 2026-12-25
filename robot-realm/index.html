@@ -697,11 +697,11 @@ function draw() {
   ctx.clearRect(0, 0, W, H);
 
   // Floor
-  ctx.fillStyle = '#0c0e11';
+  ctx.fillStyle = '#ece6d8';
   ctx.fillRect(0, 0, W, H);
 
   // Grid dots
-  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  ctx.fillStyle = 'rgba(30,34,44,0.22)';
   for (let gx = 40; gx < W; gx += 40)
     for (let gy = 40; gy < H; gy += 40) {
       ctx.beginPath(); ctx.arc(gx, gy, 1, 0, Math.PI*2); ctx.fill();
@@ -711,30 +711,30 @@ function draw() {
   colourZones.forEach(z => {
     ctx.fillStyle = z.fill;
     ctx.fillRect(z.x, z.y, z.w, z.h);
-    ctx.strokeStyle = z.fill.replace('0.35','0.6');
+    ctx.strokeStyle = z.fill.replace('0.35','0.9');
     ctx.lineWidth = 1.5;
     ctx.strokeRect(z.x, z.y, z.w, z.h);
-    ctx.fillStyle = 'rgba(255,255,255,0.15)';
-    ctx.font = '11px "JetBrains Mono"';
-    ctx.fillText(z.colour, z.x+6, z.y+16);
+    ctx.fillStyle = '#23262e';
+    ctx.font = 'bold 15px "JetBrains Mono"';
+    ctx.fillText(z.colour, z.x+9, z.y+20);
   });
 
   // Line paths
   lines.forEach(l => {
-    ctx.strokeStyle = 'rgba(20,20,40,0.95)';
+    ctx.strokeStyle = '#15171f';
     ctx.lineWidth = l.width;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
     l.path.forEach((p,i) => i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
     ctx.stroke();
-    // White edge highlight
-    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    // Pale edge
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
     ctx.lineWidth = l.width + 4;
     ctx.beginPath();
     l.path.forEach((p,i) => i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
     ctx.stroke();
     // Re-draw dark on top
-    ctx.strokeStyle = 'rgba(20,20,40,0.95)';
+    ctx.strokeStyle = '#15171f';
     ctx.lineWidth = l.width;
     ctx.beginPath();
     l.path.forEach((p,i) => i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
@@ -744,24 +744,24 @@ function draw() {
   // Goal zone
   if (goalZone) {
     const t = Date.now() / 600;
-    const pulse = 0.3 + 0.15 * Math.sin(t);
+    const pulse = 0.45 + 0.15 * Math.sin(t);
     ctx.fillStyle = `rgba(34,197,94,${pulse})`;
     ctx.fillRect(goalZone.x, goalZone.y, goalZone.w, goalZone.h);
-    ctx.strokeStyle = `rgba(134,239,172,0.9)`;
+    ctx.strokeStyle = '#14703a';
     ctx.lineWidth = 2;
     ctx.strokeRect(goalZone.x, goalZone.y, goalZone.w, goalZone.h);
-    ctx.fillStyle = 'rgba(134,239,172,0.85)';
-    ctx.font = 'bold 11px "JetBrains Mono"';
+    ctx.fillStyle = '#0b3d1f';
+    ctx.font = 'bold 18px "JetBrains Mono"';
     ctx.textAlign = 'center';
-    ctx.fillText('GOAL', goalZone.x + goalZone.w/2, goalZone.y + goalZone.h/2 + 4);
+    ctx.fillText('GOAL', goalZone.x + goalZone.w/2, goalZone.y + goalZone.h/2 + 6);
     ctx.textAlign = 'left';
   }
 
   // Walls
   walls.forEach(w => {
-    ctx.fillStyle = 'rgba(226,232,240,0.10)';
+    ctx.fillStyle = '#59606e';
     ctx.fillRect(w.x, w.y, w.w, w.h);
-    ctx.strokeStyle = 'rgba(226,232,240,0.32)';
+    ctx.strokeStyle = '#3b414c';
     ctx.lineWidth = 1;
     ctx.strokeRect(w.x, w.y, w.w, w.h);
   });
@@ -783,9 +783,9 @@ function drawRobot() {
   // Body
   ctx.beginPath();
   ctx.arc(0, 0, R, 0, Math.PI*2);
-  ctx.fillStyle = 'rgba(238,117,68,0.20)';
+  ctx.fillStyle = '#ee7544';
   ctx.fill();
-  ctx.strokeStyle = '#ee7544';
+  ctx.strokeStyle = '#7d2f10';
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
@@ -793,7 +793,7 @@ function drawRobot() {
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.lineTo(R+4, 0);
-  ctx.strokeStyle = '#f29a74';
+  ctx.strokeStyle = '#3f1505';
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.beginPath();
@@ -810,7 +810,7 @@ function drawRobot() {
     ctx.arc(s.x, s.y, 3, 0, Math.PI*2);
     ctx.fillStyle = getLineSensorAt(x + s.x*Math.cos(heading*Math.PI/180) - s.y*Math.sin(heading*Math.PI/180),
                                     y + s.x*Math.sin(heading*Math.PI/180) + s.y*Math.cos(heading*Math.PI/180))
-                    ? '#1a1a2e' : '#fbbf24';
+                    ? '#15171f' : '#fff6dc';
     ctx.fill();
   });
 
@@ -820,9 +820,9 @@ function drawRobot() {
 function drawSensorRays() {
   const {x, y, heading} = robot_state;
   const dirs = [
-    {angle: 0,   id:'F', color:'rgba(249,115,22,0.4)'},
-    {angle: -90, id:'L', color:'rgba(96,165,250,0.4)'},
-    {angle: 90,  id:'R', color:'rgba(167,243,208,0.4)'},
+    {angle: 0,   id:'F', color:'rgba(190,70,10,0.4)'},
+    {angle: -90, id:'L', color:'rgba(29,78,200,0.4)'},
+    {angle: 90,  id:'R', color:'rgba(10,110,75,0.4)'},
   ];
   dirs.forEach(d => {
     const rayAngle = (heading + d.angle) * Math.PI / 180;
@@ -832,8 +832,8 @@ function drawSensorRays() {
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(ex, ey);
-    ctx.strokeStyle = d.color;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = d.color.replace('0.4','0.75');
+    ctx.lineWidth = 1.5;
     ctx.setLineDash([3,3]);
     ctx.stroke();
     ctx.setLineDash([]);
@@ -924,11 +924,11 @@ function updateSensorDisplay() {
   document.getElementById('sLineL').textContent = s.lineSensors[0] ? 'LINE' : 'clear';
   document.getElementById('sLineC').textContent = s.lineSensors[1] ? 'LINE' : 'clear';
   document.getElementById('sLineR').textContent = s.lineSensors[2] ? 'LINE' : 'clear';
-  document.getElementById('sLineL').style.color = s.lineSensors[0] ? '#fbbf24' : 'var(--muted)';
-  document.getElementById('sLineC').style.color = s.lineSensors[1] ? '#fbbf24' : 'var(--muted)';
-  document.getElementById('sLineR').style.color = s.lineSensors[2] ? '#fbbf24' : 'var(--muted)';
+  document.getElementById('sLineL').style.color = s.lineSensors[0] ? 'var(--on)' : 'var(--muted)';
+  document.getElementById('sLineC').style.color = s.lineSensors[1] ? 'var(--on)' : 'var(--muted)';
+  document.getElementById('sLineR').style.color = s.lineSensors[2] ? 'var(--on)' : 'var(--muted)';
   document.getElementById('sColour').textContent = s.colour;
-  document.getElementById('sColour').style.color = s.colour === 'none' ? 'var(--muted)' : '#e4e8f8';
+  document.getElementById('sColour').style.color = s.colour === 'none' ? 'var(--muted)' : 'var(--tx)';
   document.getElementById('stX').textContent = Math.round(robot_state.x);
   document.getElementById('stY').textContent = Math.round(robot_state.y);
   document.getElementById('stH').textContent = Math.round(robot_state.heading);
@@ -1789,10 +1789,10 @@ function init3D() {
   renderer3.setPixelRatio(window.devicePixelRatio);
   renderer3.shadowMap.enabled = true;
   renderer3.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer3.setClearColor(0x0a0f20, 1);
+  renderer3.setClearColor(0x191a1f, 1);
 
   scene3 = new THREE.Scene();
-  scene3.fog = new THREE.Fog(0x0a0f20, 60, 120);
+  scene3.fog = new THREE.Fog(0x191a1f, 60, 120);
 
   // Isometric-ish perspective camera
   camera3 = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
@@ -1800,8 +1800,8 @@ function init3D() {
   camera3.lookAt(28, 0, 28);
 
   // Ambient + directional light
-  scene3.add(new THREE.AmbientLight(0x1a2040, 3));
-  const sun = new THREE.DirectionalLight(0xfff4e0, 4);
+  scene3.add(new THREE.AmbientLight(0xa8acb8, 2.4));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.2);
   sun.position.set(20, 50, 30);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -1814,14 +1814,14 @@ function init3D() {
   scene3.add(sun);
 
   // Accent point light (orange, near robot)
-  const accentLight = new THREE.PointLight(0xf97316, 6, 25);
+  const accentLight = new THREE.PointLight(0xf97316, 1.5, 12);
   accentLight.position.set(28, 6, 28);
   scene3.add(accentLight);
   window._accentLight3 = accentLight;
 
   // Floor
   const floorGeo = new THREE.PlaneGeometry(W*S3, H*S3);
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x0d1226, roughness: 0.9, metalness: 0.1 });
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0xd6cfbf, roughness: 1, metalness: 0 });
   const floor = new THREE.Mesh(floorGeo, floorMat);
   floor.rotation.x = -Math.PI/2;
   floor.position.set(W/2*S3, 0, H/2*S3);
@@ -1829,8 +1829,8 @@ function init3D() {
   scene3.add(floor);
 
   // Grid lines on floor
-  const gridHelper = new THREE.GridHelper(56, 14, 0xffffff, 0xffffff);
-  gridHelper.material.opacity = 0.04;
+  const gridHelper = new THREE.GridHelper(56, 14, 0x23262e, 0x23262e);
+  gridHelper.material.opacity = 0.12;
   gridHelper.material.transparent = true;
   gridHelper.position.set(28, 0.01, 28);
   scene3.add(gridHelper);
@@ -1843,7 +1843,7 @@ function init3D() {
   scene3.add(robotMesh3);
 
   const arrowGeo = new THREE.ConeGeometry(0.3, 1.2, 8);
-  const arrowMat = new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xfb923c, emissiveIntensity: 0.4 });
+  const arrowMat = new THREE.MeshStandardMaterial({ color: 0x3f1505, roughness: 0.8 });
   arrowMesh3 = new THREE.Mesh(arrowGeo, arrowMat);
   arrowMesh3.rotation.z = -Math.PI/2;
   arrowMesh3.position.set(2.8, 0, 0);
@@ -1866,7 +1866,7 @@ function build3DScene() {
   scene3.children.filter(c => c.userData.isZone).forEach(c => scene3.remove(c));
 
   // Walls
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x585e68, roughness: 0.6, metalness: 0.3, emissive: 0x2a2e35, emissiveIntensity: 0.08 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x7d8696, roughness: 0.6, metalness: 0.3, emissive: 0x2a2e35, emissiveIntensity: 0.08 });
   walls.forEach(w => {
     const h3 = 4;
     const geo = new THREE.BoxGeometry(w.w*S3, h3, w.h*S3);

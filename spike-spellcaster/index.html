@@ -438,30 +438,30 @@ function rad(d){ return d*Math.PI/180; }
 ══════════════════════════════════════════════════════════════════ */
 function draw() {
   ctx.clearRect(0,0,W,H);
-  ctx.fillStyle = '#0d0b06'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#f3efe4'; ctx.fillRect(0,0,W,H);
 
   // grid
-  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  ctx.fillStyle = 'rgba(40,34,16,0.2)';
   for (let gx=40; gx<W; gx+=40) for (let gy=40; gy<H; gy+=40){ ctx.beginPath(); ctx.arc(gx,gy,1,0,7); ctx.fill(); }
 
   // colour zones
   colourZones.forEach(z => {
     ctx.fillStyle = z.fill; ctx.fillRect(z.x,z.y,z.w,z.h);
-    ctx.strokeStyle = z.fill.replace(/0\.\d+/,'0.6'); ctx.lineWidth=1.5; ctx.strokeRect(z.x,z.y,z.w,z.h);
-    ctx.fillStyle='rgba(255,255,255,0.22)'; ctx.font='11px "JetBrains Mono"'; ctx.fillText(z.colour, z.x+7, z.y+16);
+    ctx.strokeStyle = z.fill.replace(/0\.\d+/,'0.95'); ctx.lineWidth=1.5; ctx.strokeRect(z.x,z.y,z.w,z.h);
+    ctx.fillStyle='#23262e'; ctx.font='bold 14px "JetBrains Mono"'; ctx.fillText(z.colour, z.x+9, z.y+20);
   });
 
   // lines
   lines.forEach(l => {
-    ctx.strokeStyle='rgba(245,240,225,0.10)'; ctx.lineWidth=l.width+4; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.strokeStyle='#ffffff'; ctx.lineWidth=l.width+4; ctx.lineCap='round'; ctx.lineJoin='round';
     strokePath(l.path);
-    ctx.strokeStyle='#1b1810'; ctx.lineWidth=l.width; strokePath(l.path);
+    ctx.strokeStyle='#15140f'; ctx.lineWidth=l.width; strokePath(l.path);
   });
 
   // walls
   walls.forEach(w => {
-    ctx.fillStyle='rgba(250,204,21,0.14)'; ctx.fillRect(w.x,w.y,w.w,w.h);
-    ctx.strokeStyle='rgba(250,204,21,0.45)'; ctx.lineWidth=1; ctx.strokeRect(w.x,w.y,w.w,w.h);
+    ctx.fillStyle='#e0b92f'; ctx.fillRect(w.x,w.y,w.w,w.h);
+    ctx.strokeStyle='#8a6d0c'; ctx.lineWidth=1; ctx.strokeRect(w.x,w.y,w.w,w.h);
   });
 
   drawSensorRay();
@@ -474,14 +474,14 @@ function drawRobot() {
   ctx.save(); ctx.translate(x,y); ctx.rotate(rad(heading));
   // body
   ctx.beginPath(); ctx.roundRect(-ROBOT_R, -ROBOT_R+2, ROBOT_R*2, ROBOT_R*2-4, 6);
-  ctx.fillStyle='rgba(250,204,21,0.18)'; ctx.fill();
-  ctx.strokeStyle='#facc15'; ctx.lineWidth=2.5; ctx.stroke();
+  ctx.fillStyle='#ffd93b'; ctx.fill();
+  ctx.strokeStyle='#3d3208'; ctx.lineWidth=2.5; ctx.stroke();
   // wheels
   ctx.fillStyle='#2a2410';
   ctx.fillRect(-6,-ROBOT_R-3,12,6); ctx.fillRect(-6,ROBOT_R-3,12,6);
   // heading arrow
   ctx.beginPath(); ctx.moveTo(4,0); ctx.lineTo(ROBOT_R-2,0);
-  ctx.strokeStyle='#fde047'; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle='#3d3208'; ctx.lineWidth=2; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(ROBOT_R-2,0); ctx.lineTo(ROBOT_R-8,-4); ctx.moveTo(ROBOT_R-2,0); ctx.lineTo(ROBOT_R-8,4); ctx.stroke();
   // colour sensor dot (front)
   ctx.beginPath(); ctx.arc(ROBOT_R-3,0,3,0,7);
@@ -495,8 +495,8 @@ function drawSensorRay() {
   const d = castRay(x,y,rad(heading));
   const ex = x+Math.cos(rad(heading))*d, ey = y+Math.sin(rad(heading))*d;
   ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(ex,ey);
-  ctx.strokeStyle='rgba(34,211,238,0.35)'; ctx.lineWidth=1; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
-  ctx.beginPath(); ctx.arc(ex,ey,3,0,7); ctx.fillStyle='rgba(34,211,238,0.9)'; ctx.fill();
+  ctx.strokeStyle='rgba(10,100,130,0.75)'; ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(ex,ey,3,0,7); ctx.fillStyle='#0a6482'; ctx.fill();
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -541,11 +541,11 @@ function updateSensorDisplay() {
   document.getElementById('sDistBar').style.width = Math.min(100, distCm/1.4) + '%';
   const fp = frontSensorPoint(); const col = getColourAt(fp.x,fp.y);
   document.getElementById('sColour').textContent = col.name || 'none';
-  document.getElementById('sColour').style.color = col.name ? '#f4efdf' : 'var(--muted)';
+  document.getElementById('sColour').style.color = col.name ? 'var(--tx)' : 'var(--muted)';
   const refl = onLine(fp.x,fp.y) || col.name==='black' ? 8 : (col.name===null || col.name==='white' ? 95 : 55);
   document.getElementById('sReflect').textContent = refl;
   document.getElementById('sForce').textContent = forcePressed ? 'pressed' : 'released';
-  document.getElementById('sForce').style.color = forcePressed ? '#fde047' : 'var(--muted)';
+  document.getElementById('sForce').style.color = forcePressed ? 'var(--tx)' : 'var(--muted)';
   document.getElementById('sMotorF').textContent = Math.round(motorF.pos)+'°';
   let yaw = Math.round(((heading - base.startHeading) % 360 + 540) % 360 - 180);
   document.getElementById('stYaw').textContent = yaw;

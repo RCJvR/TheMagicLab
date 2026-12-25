@@ -1391,10 +1391,13 @@ async function runCode() {
 
   // Accumulated print buffer (for System.out.print without newline)
   let printBuf = '';
+  // The unfinished line is already on screen: take it away before the whole line is written
+  const dropPartial = () => { const last = consoleOutput.lastChild; if (last && last.dataset && last.dataset.partial) last.remove(); };
 
   const outputFn = (text, newline=true) => {
     if (stopRequested) return;
     if (newline) {
+      dropPartial();
       conPrint(printBuf + text, 'con-out');
       printBuf = '';
     } else {
@@ -1439,7 +1442,7 @@ async function runCode() {
     await interp.run(codeEditor.value);
 
     // Flush remaining print buf
-    if (printBuf) { conPrint(printBuf, 'con-out', false); printBuf = ''; }
+    if (printBuf) { dropPartial(); conPrint(printBuf, 'con-out', false); printBuf = ''; }
 
     // Show final env in inspector
     conPrint('\n✓ Program finished.', 'con-info');
@@ -1458,7 +1461,7 @@ async function runCode() {
     }
 
   } catch (e) {
-    if (printBuf) { conPrint(printBuf); printBuf = ''; }
+    if (printBuf) { dropPartial(); conPrint(printBuf); printBuf = ''; }
     inputRow.classList.add('hidden'); inputResolve = null;
     const msg = e.message || String(e);
     if (msg !== 'Program stopped by user.') {
