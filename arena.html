@@ -181,6 +181,9 @@ body {
 .final-score { font-family: var(--mono); font-size: 15px; color: var(--text-2); margin-bottom: var(--space-5); font-variant-numeric: tabular-nums; }
 .arena-brand{display:inline-flex;align-items:center;font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--paper,#f2f5f9);text-decoration:none}
 </style>
+<link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
+<link rel="stylesheet" href="/assets/workshop/study.css" data-ml-no-theme>
+<script src="/assets/workshop/workshop.js" data-tool="arena"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -203,8 +206,7 @@ body {
   <!-- Join -->
   <div id="stateJoin">
     <div class="arena-hero">
-      <div class="arena-hero-icon">🏟️</div>
-      <div class="arena-hero-title">The Arena</div>
+      <h1 class="sr-only">The Arena</h1>
       <div class="arena-hero-sub">Live quiz battles. Answer fast, climb the leaderboard, see how you stack up against the rest of your class in real time.</div>
     </div>
     <div class="form-field">
@@ -221,7 +223,6 @@ body {
 
   <!-- Waiting for host -->
   <div class="hidden" id="stateWaiting">
-    <div class="wait-icon">⏳</div>
     <div class="wait-title">You're in!</div>
     <div class="wait-sub">Waiting for the host to start the round…</div>
   </div>
@@ -234,7 +235,7 @@ body {
 
   <!-- Locked in, waiting for reveal -->
   <div class="hidden" id="stateLocked">
-    <div class="locked-icon">✅</div>
+    <div class="locked-icon" id="lockedIcon"></div>
     <div class="wait-title">Answer locked in!</div>
     <div class="wait-sub">Waiting for the other players…</div>
   </div>
@@ -252,7 +253,7 @@ body {
     <div class="final-icon" id="finalIcon"></div>
     <div class="final-rank" id="finalRank"></div>
     <div class="final-score" id="finalScore"></div>
-    <a href="dashboard-student.html" class="btn-primary" style="text-decoration:none;display:inline-block;">← Back to Dashboard</a>
+    <a href="dashboard-student.html" class="btn-primary" style="text-decoration:none;display:inline-block;">Back to Dashboard</a>
   </div>
 </div>
 
@@ -261,7 +262,11 @@ body {
 <script src="games.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
-const OPT_ICONS = ['🪄', '🔮', '⭐', '💎']; // wand / orb / star / gem — distinct silhouettes, matches arena-host.html
+const OPT_ICONS = window.ARENA_SHAPES; // wand / orb / star / gem, the same as on the class screen (games.js)
+const MARK = { yes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5.3 5.3L20 7" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
+  no: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
+  time: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 6.6V12l3.8 2.6" fill="none" stroke="currentColor" stroke-width="3"/></svg>' };
+const medal = n => `<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M4 0h6l3 11H8ZM20 0h-6l-3 11h5Z" fill="#c8352c"/><circle cx="12" cy="20" r="11" fill="${['#e8b93c', '#b8c2cf', '#cd7f45'][n - 1]}"/><text x="12" y="25.4" text-anchor="middle" font-size="15" font-weight="900" fill="#10130f">${n}</text></svg>`;
 let sessionId = null;
 let participantId = null;
 let pollTimer = null;
@@ -274,6 +279,7 @@ function showState(name) {
   ['Join','Waiting','Question','Locked','Result','Ended'].forEach(s => {
     document.getElementById('state' + s).classList.toggle('hidden', s !== name);
   });
+  if (window.WS) WS.lit(name === 'Question');
 }
 
 async function onJoin() {
@@ -342,7 +348,7 @@ async function pollOnce() {
   } else if (session.status === 'reveal') {
     if (lastAnsweredIndex !== session.current_index) {
       // Time ran out before this player answered.
-      document.getElementById('resultIcon').textContent = '⏱️';
+      document.getElementById('resultIcon').innerHTML = MARK.time;
       document.getElementById('resultTitle').textContent = "Time's up!";
       document.getElementById('resultTitle').className = 'result-title wrong';
       document.getElementById('resultPoints').textContent = '+0 points';
@@ -377,6 +383,7 @@ function renderQuestion(session) {
 async function onAnswer(questionIndex, optionIndex) {
   document.querySelectorAll('#qOpts .opt-tile').forEach(el => el.disabled = true);
   const responseMs = Date.now() - (window.__qStart || Date.now());
+  const li = document.getElementById('lockedIcon'); li.className = 'locked-icon opt-tile c' + optionIndex % 4; li.innerHTML = OPT_ICONS[optionIndex % 4];
   showState('Locked');
   const { data, error } = await window.MagicLabGames.submitAnswer(sessionId, questionIndex, optionIndex, responseMs);
   lastAnsweredIndex = questionIndex;
@@ -385,7 +392,7 @@ async function onAnswer(questionIndex, optionIndex) {
 }
 
 async function renderResult(result) {
-  document.getElementById('resultIcon').textContent = result.correct ? '🎉' : '❌';
+  document.getElementById('resultIcon').innerHTML = result.correct ? MARK.yes : MARK.no;
   document.getElementById('resultTitle').textContent = result.correct ? 'Correct!' : 'Not quite';
   document.getElementById('resultTitle').className = 'result-title ' + (result.correct ? 'correct' : 'wrong');
   document.getElementById('resultPoints').textContent = `+${result.points} points`;
@@ -403,7 +410,7 @@ async function renderEnded() {
   const players = await window.MagicLabGames.getParticipants(sessionId);
   const rank = players.findIndex(p => p.id === participantId) + 1;
   const me = players.find(p => p.id === participantId);
-  document.getElementById('finalIcon').textContent = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '🏁';
+  document.getElementById('finalIcon').innerHTML = rank >= 1 && rank <= 3 ? medal(rank) : '';
   document.getElementById('finalRank').textContent = rank ? `#${rank} of ${players.length}` : 'Arena closed';
   document.getElementById('finalScore').textContent = me ? `${(me.score || 0).toLocaleString()} points` : '';
   showState('Ended');

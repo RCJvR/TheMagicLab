@@ -157,7 +157,7 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .ee-msg { transition: none; } }
 @media print {
-  .ml-nav, .ml-skip, .ee-setup, .ee-bar, .ee-sel, .ee-msg, .ee-note, #contactBtn { display: none !important; }
+  .ml-nav, .ml-skip, .ee-setup, .ee-plan, .ee-bar, .ee-sel, .ee-msg, .ee-note, #contactBtn { display: none !important; }
   body { background: #fff; color: #000; }
   .ee-main { padding: 0; max-width: none; }
   .ee-title { color: #000; }
@@ -173,6 +173,9 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
   .grip { display: none; }
 }
 </style>
+<link rel="stylesheet" href="/assets/workshop/workshop.css" media="screen" data-ml-no-theme>
+<link rel="stylesheet" href="/assets/workshop/study.css" media="screen" data-ml-no-theme>
+<script src="/assets/workshop/workshop.js" data-tool="exams"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ee-main">Skip to content</a>
@@ -212,7 +215,9 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
   </dialog>
 
   <main class="ee-main" id="ee-main" tabindex="-1">
-    <h1 class="ee-title">Exam Enchanter</h1>
+    <h1 class="sr-only">Exam Enchanter</h1>
+    <div class="st-two">
+    <div class="st-slab"><div class="st-stay">
     <p class="ee-intro" data-t="intro">Plan your study time around your exams. Add your subjects, then click the calendar to add study sessions, study windows, breaks or other activities, and drag them to fit.</p>
 
     <div class="ee-setup">
@@ -231,6 +236,8 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
       <input class="inp hidden" id="otherLabel" type="text" maxlength="40" list="otherList" autocomplete="off" aria-label="Activity name">
       <datalist id="otherList"></datalist>
     </div>
+    </div></div>
+    <div class="st-work">
 
     <div class="ee-bar">
       <button class="ml-btn ml-btn--ghost" type="button" id="prev"><i data-lucide="chevron-left"></i><span data-t="prev">Earlier</span></button>
@@ -252,6 +259,7 @@ body { font-family: var(--font-display); background: var(--ink-900); color: var(
     <div class="cal" id="cal" data-ml-no-theme></div>
     <p class="ee-note" data-t="hint">Choose what to add above, then click an empty slot. Drag a block to move it, or drag its bottom edge to change its length. With the keyboard: arrow keys move a selected block, Shift and the arrows change its length, Delete removes it.</p>
     <p class="ee-note" data-t="source">Exam dates come from the Curro Durbanville November 2026 timetable. Check them against your own, and note that venues can change. Your plan is saved on this device only.</p>
+    </div></div>
   </main>
 
 <script src="lang-toggle.js"></script>

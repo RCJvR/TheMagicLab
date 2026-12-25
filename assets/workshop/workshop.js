@@ -1,19 +1,21 @@
-/* The Magic Lab — the look of the workshop tools: 3D Design, 3D Models, Circuit Simulator, Robot Realm and SPIKE Spellcaster.
+/* The Magic Lab — the look of the workshop tools (3D Design, 3D Models, Circuit Simulator, Robot Realm, SPIKE Spellcaster) and of the
+   planning and revision tools (Time Turner, Exam Enchanter, Memory Mirror, Test Tome, The Arena: study.css).
    Put <script src="/assets/workshop/workshop.js" data-tool="robot"> in the head, before the body, so the page is drawn once in the right look.
    The look follows the learner's own grade (my-grade.js): album for Grades 4–6, a room for 7–9, a poster for 10–12. With no grade chosen,
-   each tool takes the look of the grades it was made for. Only the look lives here: nothing in this file touches a learner's work. */
+   each tool takes the look of the grades it was made for. data-look="poster" holds a page to one look (the Arena's class screen). Only the look lives here: nothing in this file touches a learner's work. */
 (function () {
 'use strict';
-const root = document.documentElement, tool = document.currentScript.dataset.tool;
-const MADE_FOR = { cad: 'poster', shapes: 'poster', door: 'poster', circuits: 'room', robot: 'room', spike: 'room' };
+const root = document.documentElement, tool = document.currentScript.dataset.tool, fixed = document.currentScript.dataset.look;
+const MADE_FOR = { planner: 'room', exams: 'poster', cards: 'poster', tests: 'poster', arena: 'room', cad: 'poster', shapes: 'poster', door: 'poster', circuits: 'room', robot: 'room', spike: 'room' };
 const FONT = { poster: 'Big+Shoulders:wght@800;900&family=Figtree:wght@400;500;700', room: 'Lilita+One&family=Atkinson+Hyperlegible+Next:wght@400;500;700', album: 'Chelsea+Market&family=Hanken+Grotesk:wght@400;500;700' };
-let look, spaces = [];
+let look, spaces = [], made = MADE_FOR[tool];
+const lookOf = g => g < 7 ? 'album' : g < 10 ? 'room' : 'poster';
 
 function grade() { try { const g = parseInt(localStorage.getItem('ml-grade'), 10); return g >= 4 && g <= 12 ? g : 0; } catch (e) { return 0; } }
 function css(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
 
 function dress() {
-  const g = grade(), want = g ? (g < 7 ? 'album' : g < 10 ? 'room' : 'poster') : MADE_FOR[tool];
+  const g = grade(), want = fixed || (g ? lookOf(g) : made);
   if (want === look) return;
   root.classList.remove('ws-' + look); look = want; root.classList.add('ws', 'ws-' + look, 'ws-' + tool);
   if (!document.getElementById('ws-font-' + look)) {
@@ -57,6 +59,8 @@ function paint() {
 }
 
 window.WS = {
+  // a deck or a test is made for one grade: with no grade chosen by the learner, the page takes that grade's look
+  madeFor(g) { made = g ? lookOf(g) : MADE_FOR[tool]; dress(); },
   blockly(w) { spaces.push(w); paint(); if (document.fonts) document.fonts.ready.then(paint); },
   lit(on) { root.classList.toggle('ws-lit', !!on); } // the lamp in the room is on while something runs
 };

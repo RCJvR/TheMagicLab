@@ -30,15 +30,15 @@
   const PX_PER_MIN = 0.5; // 720px-tall grid, one hour = 30px
 
   const CATEGORIES = {
-    school:          { label: 'School / Academics',      emoji: '🎓', color: '#60a5fa' },
-    homework:        { label: 'Homework / Study',        emoji: '📚', color: '#a78bfa' },
-    extracurricular: { label: 'Extracurricular / Exercise', emoji: '🏅', color: '#fb923c' },
-    family:          { label: 'Family time',              emoji: '❤️', color: '#e879f9' },
-    meals:           { label: 'Meals',                    emoji: '🍽️', color: '#fbbf24' },
-    chores:          { label: 'Chores / Cleaning up',     emoji: '🧹', color: '#2dd4bf' },
-    rest:            { label: 'Rest / Sleep',             emoji: '😴', color: '#818cf8' },
-    free:            { label: 'Free time / Recreation',   emoji: '🎮', color: '#4ade80' },
-    other:           { label: 'Other',                    emoji: '⭐', color: '#94a3b8' }
+    school:          { label: 'School / Academics',      color: '#60a5fa' },
+    homework:        { label: 'Homework / Study',        color: '#a78bfa' },
+    extracurricular: { label: 'Extracurricular / Exercise', color: '#fb923c' },
+    family:          { label: 'Family time',              color: '#e879f9' },
+    meals:           { label: 'Meals',                    color: '#fbbf24' },
+    chores:          { label: 'Chores / Cleaning up',     color: '#2dd4bf' },
+    rest:            { label: 'Rest / Sleep',             color: '#818cf8' },
+    free:            { label: 'Free time / Recreation',   color: '#4ade80' },
+    other:           { label: 'Other',                    color: '#94a3b8' }
   };
 
   let entries = [];
@@ -227,15 +227,18 @@
   function packLanes(pieces) {
     // Greedy interval-graph lane packing so overlapping blocks sit side by side.
     const sorted = [...pieces].sort((a, b) => a.start - b.start);
-    const laneEnds = [];
+    let laneEnds = [], group = [], groupEnd = -1;
+    // blocks that do not overlap anything keep the full width of the day
+    const close = () => group.forEach(p => { p.laneCount = laneEnds.length || 1; });
     sorted.forEach(p => {
+      if (p.start >= groupEnd) { close(); laneEnds = []; group = []; }
+      group.push(p); groupEnd = Math.max(groupEnd, p.end);
       let lane = laneEnds.findIndex(end => end <= p.start);
       if (lane === -1) { lane = laneEnds.length; laneEnds.push(p.end); }
       else laneEnds[lane] = p.end;
       p.lane = lane;
     });
-    const laneCount = laneEnds.length || 1;
-    sorted.forEach(p => { p.laneCount = laneCount; });
+    close();
     return sorted;
   }
 
@@ -291,7 +294,7 @@
         const leftPct = p.lane * widthPct;
         const label = p.entry.title || cat.label;
         const showText = height >= 16;
-        return `<div class="grid-block" style="top:${top}px;height:${height}px;left:${leftPct}%;width:calc(${widthPct}% - 2px);background:${cat.color}33;border-left-color:${cat.color};" title="${esc(label)} (${fmtTime(p.entry.start)}–${fmtTime(p.entry.end)})">${showText ? `<div class="gb-title">${cat.emoji} ${esc(label)}</div>` : ''}</div>`;
+        return `<div class="grid-block" data-ml-no-theme style="--cat:${cat.color};top:${top}px;height:${height}px;left:${leftPct}%;width:calc(${widthPct}% - 2px);background:${cat.color}33;border-left-color:${cat.color};" title="${esc(label)} (${fmtTime(p.entry.start)}–${fmtTime(p.entry.end)})">${showText ? `<div class="gb-title">${esc(label)}</div>` : ''}</div>`;
       }).join('');
       const ghosts = (ghostsBySlot[slot] || []).map(s => {
         const cat = CATEGORIES[s.category] || CATEGORIES.other;
@@ -299,7 +302,7 @@
         const height = Math.max((s.end - s.start) * PX_PER_MIN, 10);
         const showText = height >= 16;
         const tooltip = `${s.title} (${fmtTime(minToHHMM(s.start))}–${fmtTime(minToHHMM(s.end))})${s.reason ? ' — ' + s.reason : ''}`;
-        return `<div class="grid-ghost" data-ghost="${esc(s.key)}" style="top:${top}px;height:${height}px;border-color:${cat.color};color:${cat.color};" title="${esc(tooltip)}">${showText ? `<span class="gg-title">${cat.emoji} ${esc(s.title)}</span>` : '<span></span>'}<span class="gg-dismiss" data-dismiss="${esc(s.key)}" title="Dismiss">×</span></div>`;
+        return `<div class="grid-ghost" data-ml-no-theme data-ghost="${esc(s.key)}" style="--cat:${cat.color};top:${top}px;height:${height}px;border-color:${cat.color};color:${cat.color};" title="${esc(tooltip)}">${showText ? `<span class="gg-title">${esc(s.title)}</span>` : '<span></span>'}<span class="gg-dismiss" data-dismiss="${esc(s.key)}" title="Dismiss">×</span></div>`;
       }).join('');
       return `<div class="grid-day">
         <div class="grid-day-head${weekday === todayIdx ? ' today' : ''}">${name}<div class="grid-day-cycle">${cycleDay ? `Day ${cycleDay}` : '&nbsp;'}</div></div>
@@ -353,7 +356,7 @@
     renderWeekGrid('week-grid-2', 1, bySlot, ghostsBySlot);
 
     document.getElementById('legend').innerHTML = Object.entries(CATEGORIES).map(([key, c]) =>
-      `<div class="legend-item"><span class="legend-swatch" style="background:${c.color};"></span>${c.emoji} ${esc(c.label)}</div>`
+      `<div class="legend-item"><span class="legend-swatch" data-ml-no-theme style="background:${c.color};"></span>${esc(c.label)}</div>`
     ).join('');
 
     wireGhostHandlers(suggestions);
@@ -378,7 +381,7 @@
 
   function renderTotals() {
     const box = document.getElementById('totals');
-    if (!entries.length) { box.innerHTML = '<div class="empty-hint">Add a few blocks above to see your totals.</div>'; return; }
+    if (!entries.length) { box.innerHTML = '<div class="empty-hint">Add a few blocks to see your totals.</div>'; return; }
 
     const totals = weeklyAverages();
     const maxWeek = 7 * 24 * 60;
@@ -386,8 +389,8 @@
       const mins = totals[key];
       const pct = Math.min(100, (mins / maxWeek) * 100 * 6); // scaled so a realistic ~20h/wk category reads as a full-ish bar
       return `<div class="total-row">
-        <div class="total-label">${c.emoji} ${esc(c.label)}</div>
-        <div class="total-bar-track"><div class="total-bar-fill" style="width:${pct}%;background:${c.color};"></div></div>
+        <div class="total-label"><span class="legend-swatch" data-ml-no-theme style="background:${c.color};"></span>${esc(c.label)}</div>
+        <div class="total-bar-track"><div class="total-bar-fill" data-ml-no-theme style="width:${pct}%;background:${c.color};"></div></div>
         <div class="total-hours">${fmtHours(mins)} h</div>
       </div>`;
     }).join('');
@@ -396,7 +399,7 @@
   // ── Insights (data-driven tips) ──────────────────────────────
   function computeInsights() {
     if (!entries.length) {
-      return [{ level: 'info', icon: '👋', text: 'Start with your fixed commitments — school hours and sleep — everything else fits around those two.' }];
+      return [{ level: 'info', text: 'Start with your fixed commitments — school hours and sleep — everything else fits around those two.' }];
     }
 
     const totals = weeklyAverages();
@@ -404,14 +407,14 @@
 
     const sleepPerNight = totals.rest / 7 / 60;
     if (totals.rest === 0) {
-      insights.push({ level: 'warn', icon: '😴', text: "No sleep/rest blocks scheduled yet — add your usual bedtime and wake time so the plan accounts for it. \"Fill your open time\" below can suggest a wind-down slot." });
+      insights.push({ level: 'warn', text: "No sleep/rest blocks scheduled yet — add your usual bedtime and wake time so the plan accounts for it. The dashed blocks in your two weeks can suggest a wind-down slot." });
     } else if (sleepPerNight < 7.5) {
-      insights.push({ level: 'warn', icon: '😴', text: `Sleep averages about ${sleepPerNight.toFixed(1)} h/night in this plan. Teenagers need roughly 8–10 hours a night — try moving bedtime earlier.` });
+      insights.push({ level: 'warn', text: `Sleep averages about ${sleepPerNight.toFixed(1)} h/night in this plan. Teenagers need roughly 8–10 hours a night — try moving bedtime earlier.` });
     }
 
     const freeHours = totals.free / 60;
     if (freeHours < 3) {
-      insights.push({ level: 'warn', icon: '🎮', text: 'Very little unstructured free time is scheduled. Downtime isn’t wasted time — it helps you concentrate better in the hours you do study.' });
+      insights.push({ level: 'warn', text: 'Very little unstructured free time is scheduled. Downtime isn’t wasted time — it helps you concentrate better in the hours you do study.' });
     }
 
     const perSlotHomework = Array(SLOT_COUNT).fill(0);
@@ -421,21 +424,21 @@
     });
     const heavySlot = perSlotHomework.findIndex(m => m > 180);
     if (heavySlot >= 0) {
-      insights.push({ level: 'warn', icon: '📚', text: `${slotLabel(heavySlot)} has more than 3 hours of homework/study blocked. Split long sessions into 25–45 minute focused blocks with short breaks — it works better than one long sitting.` });
+      insights.push({ level: 'warn', text: `${slotLabel(heavySlot)} has more than 3 hours of homework/study blocked. Split long sessions into 25–45 minute focused blocks with short breaks — it works better than one long sitting.` });
     }
 
     if (totals.chores === 0) {
-      insights.push({ level: 'info', icon: '🧹', text: 'No time set aside for chores/cleaning up yet — even 15 minutes a day keeps it from piling up into a whole afternoon later. See "Fill your open time" below for a suggested slot.' });
+      insights.push({ level: 'info', text: 'No time set aside for chores/cleaning up yet — even 15 minutes a day keeps it from piling up into a whole afternoon later. The dashed blocks in your two weeks show a suggested slot.' });
     }
     if (totals.meals === 0) {
-      insights.push({ level: 'info', icon: '🍽️', text: 'No meal times blocked yet — scheduling them (not just "whenever") makes it easier to protect study time around them. "Fill your open time" below can suggest lunch and dinner slots.' });
+      insights.push({ level: 'info', text: 'No meal times blocked yet — scheduling them (not just "whenever") makes it easier to protect study time around them. The dashed blocks in your two weeks can suggest lunch and dinner slots.' });
     }
     if (totals.family === 0) {
-      insights.push({ level: 'info', icon: '❤️', text: 'No family time blocked yet — even a shared dinner or a fixed evening slot keeps it from getting crowded out by everything else. See "Fill your open time" below for a suggested slot.' });
+      insights.push({ level: 'info', text: 'No family time blocked yet — even a shared dinner or a fixed evening slot keeps it from getting crowded out by everything else. The dashed blocks in your two weeks show a suggested slot.' });
     }
 
     if (!insights.length) {
-      insights.push({ level: 'ok', icon: '✅', text: 'This looks like a balanced plan — school, study, activities, rest and free time all have a place.' });
+      insights.push({ level: 'ok', text: 'This looks like a balanced plan — school, study, activities, rest and free time all have a place.' });
     }
     return insights;
   }
@@ -449,13 +452,13 @@
     const [lead, ...rest] = insights;
     const box = document.getElementById('insights');
 
-    const leadHtml = `<div class="insight-lead ${lead.level}"><span class="insight-lead-icon">${lead.icon}</span><span>${esc(lead.text)}</span></div>`;
+    const leadHtml = `<div class="insight-lead ${lead.level}"><span>${esc(lead.text)}</span></div>`;
     if (!rest.length) { box.innerHTML = leadHtml; return; }
 
     box.innerHTML = `${leadHtml}
       <button type="button" class="insight-more-toggle" id="insight-more-toggle">+${rest.length} more insight${rest.length === 1 ? '' : 's'}</button>
       <div class="insight-more hidden" id="insight-more">${rest.map(i =>
-        `<div class="tip ${i.level}"><span class="tip-icon">${i.icon}</span><span>${esc(i.text)}</span></div>`
+        `<div class="tip ${i.level}"><span>${esc(i.text)}</span></div>`
       ).join('')}</div>`;
 
     const toggle = document.getElementById('insight-more-toggle');
@@ -759,16 +762,16 @@
   }
 
   const GENERAL_TIPS = [
-    { icon: '🎯', text: 'Do your hardest or most disliked subject first, while your energy and focus are highest.' },
-    { icon: '⏲️', text: 'Study in focused blocks of 25–45 minutes with a 5–10 minute break between them — it beats one long unbroken session.' },
-    { icon: '🔁', text: "Go back over the day's classwork that same afternoon, even for 10 minutes — it cuts revision time before tests dramatically." },
-    { icon: '🌙', text: 'Keep bedtime and wake time consistent, even on weekends — it matters more than a few extra hours some nights.' },
-    { icon: '🎒', text: "Pack your bag and lay out tomorrow's things the night before — it removes decisions from your morning." }
+    { text: 'Do your hardest or most disliked subject first, while your energy and focus are highest.' },
+    { text: 'Study in focused blocks of 25–45 minutes with a 5–10 minute break between them — it beats one long unbroken session.' },
+    { text: "Go back over the day's classwork that same afternoon, even for 10 minutes — it cuts revision time before tests dramatically." },
+    { text: 'Keep bedtime and wake time consistent, even on weekends — it matters more than a few extra hours some nights.' },
+    { text: "Pack your bag and lay out tomorrow's things the night before — it removes decisions from your morning." }
   ];
 
   function renderGeneralTips() {
     document.getElementById('general-tips').innerHTML = GENERAL_TIPS.map(t =>
-      `<div class="tip"><span class="tip-icon">${t.icon}</span><span>${esc(t.text)}</span></div>`
+      `<div class="tip"><span>${esc(t.text)}</span></div>`
     ).join('');
   }
 
@@ -784,9 +787,9 @@
       const recurTag = e.recurrence === 'cycle' ? ' · timetable' : '';
       const timeLabel = e.periodInfo ? fmtPeriodInfo(e.periodInfo) : `${fmtTime(e.start)}–${fmtTime(e.end)}`;
       return `<div class="entry-row" data-id="${e.id}">
-        <div class="entry-emoji">${cat.emoji}</div>
+        <span class="legend-swatch" data-ml-no-theme style="background:${cat.color};"></span>
         <div class="entry-body">
-          <div class="entry-title">${esc(e.title || cat.label)}${e.reminder ? ' 🔔' : ''}</div>
+          <div class="entry-title">${esc(e.title || cat.label)}${e.reminder ? ' <span class="entry-rem">Reminder on</span>' : ''}</div>
           <div class="entry-meta">${esc(fmtRecurrence(e))}${recurTag} · ${esc(timeLabel)}</div>
         </div>
         <button class="entry-del" data-del="${e.id}" title="Delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
@@ -811,9 +814,9 @@
       const cat = CATEGORIES[e.category] || CATEGORIES.other;
       const isPast = new Date(e.date + 'T00:00:00') < today;
       return `<div class="entry-row" data-id="${e.id}" style="${isPast ? 'opacity:0.5;' : ''}">
-        <div class="entry-emoji">${cat.emoji}</div>
+        <span class="legend-swatch" data-ml-no-theme style="background:${cat.color};"></span>
         <div class="entry-body">
-          <div class="entry-title">${esc(e.title || cat.label)}${e.reminder ? ' 🔔' : ''}</div>
+          <div class="entry-title">${esc(e.title || cat.label)}${e.reminder ? ' <span class="entry-rem">Reminder on</span>' : ''}</div>
           <div class="entry-meta">${esc(fmtOnceDate(e.date))} · ${esc(fmtTime(e.start))}–${esc(fmtTime(e.end))}${isPast ? ' · past' : ''}</div>
         </div>
         <button class="entry-del" data-del="${e.id}" title="Delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
@@ -1112,7 +1115,7 @@
     wireAddBlockToggle();
     wireEntriesToggle();
     const catSelect = document.getElementById('af-category');
-    catSelect.innerHTML = Object.entries(CATEGORIES).map(([key, c]) => `<option value="${key}">${c.emoji} ${esc(c.label)}</option>`).join('');
+    catSelect.innerHTML = Object.entries(CATEGORIES).map(([key, c]) => `<option value="${key}">${esc(c.label)}</option>`).join('');
 
     renderWeekdayPicker();
     renderCycleDayPicker();

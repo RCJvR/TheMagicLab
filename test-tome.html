@@ -446,6 +446,9 @@ dialog.tt-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 dialog.tt-dialog h2 { margin: 0 0 8px; font-size: calc(20 * var(--k)); color: var(--paper); }
 dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
 </style>
+<link rel="stylesheet" href="/assets/workshop/workshop.css" media="screen" data-ml-no-theme>
+<link rel="stylesheet" href="/assets/workshop/study.css" media="screen" data-ml-no-theme>
+<script src="/assets/workshop/workshop.js" data-tool="tests"></script>
 </head>
 <body>
   <a class="ml-skip" href="#tt-main">Skip to content</a>
@@ -478,23 +481,29 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
 
   <main class="tt-main" id="tt-main" tabindex="-1">
     <section id="viewList">
-      <h1 class="tt-title">Test Tome</h1>
+      <h1 class="sr-only">Test Tome</h1>
+      <div class="st-two">
+      <div class="st-slab"><div class="st-stay">
       <p class="tt-sub" data-t="intro">Practice tests set out like the exam. Every question marks itself: submit, see your mark straight away, then go through each answer with its explanation.</p>
       <div class="tt-teacher-entry hidden" id="teacherEntry">
         <button class="ml-btn ml-btn--ghost" id="btnTeacher"><i data-lucide="users"></i><span data-t="classResults">Class results</span></button>
       </div>
       <div id="toolsBox"></div>
+      </div></div>
+      <div class="st-work">
+      <div class="hidden" id="gradePick"><span class="st-h" data-t="gradeWord">Grade</span><div class="st-row" id="gradeRow" role="group"></div></div>
       <div id="quizList"></div>
       <p class="tt-note" data-t="storeNote">Your answers and results are saved in this browser on this device.</p>
+      </div></div>
     </section>
 
     <section id="viewIntro" class="hidden">
+      <div class="st-two">
+      <div class="st-slab"><div class="st-stay">
       <h1 class="tt-title" id="introTitle"></h1>
       <p class="tt-sub" id="introSub"></p>
       <p class="tt-status hidden" id="introDraft" data-t="draftNote">Draft: only teachers can see this test until it is published.</p>
-      <div class="tt-versions hidden" id="introVersions"></div>
       <div class="tt-facts" id="introFacts"></div>
-      <div class="tt-outline" id="introOutline"></div>
       <div class="tt-code-row">
         <label class="tt-name"><span data-t="yourName">Your name (optional)</span><input id="nameBox" type="text" maxlength="60" autocomplete="name"></label>
         <label class="tt-name"><span data-t="classCode">Class code from your teacher (optional)</span><input id="codeBox" type="text" maxlength="8" autocomplete="off" spellcheck="false"></label>
@@ -503,13 +512,20 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
       <p class="tt-note" id="introLast"></p>
       <div class="tt-actions">
         <button class="ml-btn ml-btn--primary" id="btnStart"><i data-lucide="play"></i><span></span></button>
+      </div>
+      <p class="tt-note" data-t="nameNote">Your name only appears on your own results screen. Nothing is sent anywhere.</p>
+      </div></div>
+      <div class="st-work">
+      <div class="tt-versions hidden" id="introVersions"></div>
+      <div class="tt-outline" id="introOutline"></div>
+      <div class="tt-actions">
         <button class="ml-btn ml-btn--ghost hidden" id="btnLastReview"><i data-lucide="list-checks"></i><span data-t="reviewLast">Review my last attempt</span></button>
         <button class="ml-btn ml-btn--ghost hidden" id="btnKey"><i data-lucide="key-round"></i><span data-t="answerKey">Print answer key</span></button>
         <button class="ml-btn ml-btn--ghost" id="btnDownload"><i data-lucide="download"></i><span data-t="dlPaper">Download the paper</span></button>
         <button class="ml-btn ml-btn--ghost" id="btnShare"><i data-lucide="qr-code"></i><span data-t="share">Share this test</span></button>
         <button class="ml-btn ml-btn--ghost tt-members" id="btnToList"><i data-lucide="arrow-left"></i><span data-t="allTests">All tests</span></button>
       </div>
-      <p class="tt-note" data-t="nameNote">Your name only appears on your own results screen. Nothing is sent anywhere.</p>
+      </div></div>
     </section>
 
     <section id="viewTest" class="hidden">
@@ -522,12 +538,16 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
 
     <section id="viewResult" class="hidden">
       <div class="tt-send hidden" id="sendBox" aria-live="polite"><span id="sendText"></span><button class="ml-btn ml-btn--ghost hidden" id="btnResend"><i data-lucide="rotate-ccw"></i><span data-t="sendAgain">Send again</span></button></div>
+      <div class="st-two">
+      <div class="st-slab"><div class="st-stay">
       <p class="tt-who hidden" id="resultWho"></p>
       <p class="tt-sub" id="resultTitle" style="margin-bottom:4px"></p>
       <div class="tt-score" id="resultScore"></div>
       <div class="tt-actions" style="margin-top:0">
         <button class="ml-btn ml-btn--primary" id="btnReview"><i data-lucide="list-checks"></i><span data-t="review">Review my answers</span></button>
       </div>
+      </div></div>
+      <div class="st-work">
       <h3 class="tt-h3" data-t="bySection">By section</h3>
       <div class="tt-rows" id="resultSections"></div>
       <h3 class="tt-h3" data-t="bySkill">Knowledge and application</h3>
@@ -543,6 +563,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
         <button class="ml-btn ml-btn--ghost" id="btnRetry"><i data-lucide="rotate-ccw"></i><span data-t="retry">Write it again</span></button>
         <button class="ml-btn ml-btn--ghost tt-members" id="btnResToList"><i data-lucide="arrow-left"></i><span data-t="allTests">All tests</span></button>
       </div>
+      </div></div>
     </section>
 
     <section id="viewReview" class="hidden">
@@ -665,7 +686,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
     en: {
       back: 'Dashboard', intro: 'Practice tests set out like the exam. Every question marks itself: submit, see your mark straight away, then go through each answer with its explanation.',
       storeNote: 'Your answers and results are saved in this browser on this device.',
-      grade: 'Grade {g}', marks: '{n} marks', mark1: '1 mark', minutes: '{n} minutes', questions: 'questions', totalMarks: 'marks', time: 'minutes',
+      gradeWord: 'Grade', allGrades: 'All', grade: 'Grade {g}', marks: '{n} marks', mark1: '1 mark', minutes: '{n} minutes', questions: 'questions', totalMarks: 'marks', time: 'minutes',
       noTests: 'No tests yet.', opensOn: 'The practice tests open on Monday, 2 November.', last: 'Last: {s}/{t}', inProgress: 'In progress',
       start: 'Start the test', resume: 'Carry on with my test', reviewLast: 'Review my last attempt', allTests: 'All tests',
       lastResult: 'Your last result: {s} out of {t} ({p}%).',
@@ -780,7 +801,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
     af: {
       back: 'Paneelbord', intro: 'Oefentoetse uitgelê soos die eksamen. Elke vraag merk homself: dien in, sien dadelik jou punt, en gaan dan elke antwoord met sy verduideliking deur.',
       storeNote: 'Jou antwoorde en uitslae word in hierdie blaaier op hierdie toestel gestoor.',
-      grade: 'Graad {g}', marks: '{n} punte', mark1: '1 punt', minutes: '{n} minute', questions: 'vrae', totalMarks: 'punte', time: 'minute',
+      gradeWord: 'Graad', allGrades: 'Almal', grade: 'Graad {g}', marks: '{n} punte', mark1: '1 punt', minutes: '{n} minute', questions: 'vrae', totalMarks: 'punte', time: 'minute',
       noTests: 'Nog geen toetse nie.', opensOn: 'Die oefentoetse open Maandag, 2 November.', last: 'Laaste: {s}/{t}', inProgress: 'Besig',
       start: 'Begin die toets', resume: 'Gaan voort met my toets', reviewLast: 'Hersien my laaste poging', allTests: 'Alle toetse',
       lastResult: 'Jou laaste uitslag: {s} uit {t} ({p}%).',
@@ -1055,6 +1076,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
     $('testBar').classList.toggle('hidden', id !== 'viewTest');
     placeBar();
     if (id !== 'viewTest') stopClock();
+    if (window.WS) { WS.lit(id === 'viewTest'); if (id === 'viewList') WS.madeFor(pickedGrade); }
     window.scrollTo(0, 0);
     icons();
   }
@@ -1081,31 +1103,48 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
   function versionName(m) { return m && m.version ? t('version', { v: m.version }) : ''; }
   function fullTitle() { return quiz.title + (meta && meta.version && siblings(meta).length > 1 ? ' · ' + versionName(meta) : ''); }
 
+  var pickedGrade = null;
+  // the grade and the subject stand above the papers, so a paper only carries what is left of its title
+  function shortTitle(m) {
+    var r = m.title.replace(/^(Grade|Graad) \d+ /, '');
+    return r !== m.title && r.indexOf(m.subject) === 0 ? r.slice(m.subject.length).replace(/^[:\s]+/, '') || m.title : m.title;
+  }
   function renderList() {
     setUrl(null);
     renderTools();
-    var box = $('quizList'); box.innerHTML = '';
+    var box = $('quizList'); box.innerHTML = ''; $('gradePick').classList.add('hidden');
     // signed out on an open test: the other tests are members-only
     if (window.TT_PUBLIC) { show('viewList'); return; }
     if (!openNow()) { box.innerHTML = '<p class="tt-empty">' + esc(t('opensOn', { d: OPEN_FROM })) + '</p>'; show('viewList'); return; }
     if (!manifest.filter(canSee).length) { box.innerHTML = '<p class="tt-empty">' + esc(t('noTests')) + '</p>'; show('viewList'); return; }
     var grades = {};
     loc(manifest.filter(canSee)).forEach(function (m) { (grades[m.grade] = grades[m.grade] || []).push(m); });
-    var mine = window.MLGrade ? MLGrade.get() : 0;   // the learner's own grade comes first
-    Object.keys(grades).sort(function (a, b) { return (+b === mine) - (+a === mine) || a - b; }).forEach(function (g) {
+    var mine = window.MLGrade ? MLGrade.get() : 0;   // the learner's own grade is open first; All shows every test
+    if (pickedGrade == null || (pickedGrade && !grades[pickedGrade])) pickedGrade = grades[mine] ? mine : 0;
+    var row = $('gradeRow'); row.innerHTML = ''; $('gradePick').classList.remove('hidden');
+    [0].concat(Object.keys(grades).sort(function (a, b) { return a - b; })).forEach(function (g) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = +g ? g : t('allGrades'); b.setAttribute('aria-pressed', +g === pickedGrade);
+      b.addEventListener('click', function () { pickedGrade = +g; renderList(); $('gradeRow').querySelector('[aria-pressed="true"]').focus(); });
+      row.appendChild(b);
+    });
+    Object.keys(grades).filter(function (g) { return !pickedGrade || +g === pickedGrade; }).sort(function (a, b) { return (+b === mine) - (+a === mine) || a - b; }).forEach(function (g) {
       var h = document.createElement('div'); h.className = 'tt-grade'; h.textContent = t('grade', { g: g }); box.appendChild(h);
-      var list = document.createElement('div'); list.className = 'tt-list';
-      var seen = {};
+      var seen = {}, lists = {};
+      // one row of papers for each subject
+      function listFor(s) {
+        if (lists[s]) return lists[s];
+        var sh = document.createElement('h3'); sh.className = 'st-subj'; sh.textContent = s; box.appendChild(sh);
+        var l = lists[s] = document.createElement('div'); l.className = 'tt-list'; box.appendChild(l); return l;
+      }
       grades[g].forEach(function (m) {
         if (m.set) { if (seen[m.set]) return; seen[m.set] = 1; }
         var s = store[m.id], last = s && s.done ? t('last', { s: s.done.score, t: s.done.total }) : s && s.started ? t('inProgress') : '';
-        var n = siblings(m).length, sub = m.subject + (n > 1 ? ' · ' + t('nVersions', { n: n }) : '');
-        var b = document.createElement('button'); b.className = 'tt-quiz';
-        b.innerHTML = '<span><strong>' + esc(m.title) + (m.draft ? ' <em class="tt-draft">' + esc(t('draft')) + '</em>' : '') + '</strong><small>' + esc(sub) + '</small></span><span class="tt-last">' + esc(n > 1 ? '' : last) + '</span>';
+        var n = siblings(m).length, sub = n > 1 ? t('nVersions', { n: n }) : '', name = shortTitle(m);
+        var b = document.createElement('button'); b.className = 'tt-quiz'; b.title = m.title;
+        b.innerHTML = '<span><strong>' + esc(name) + (m.draft ? ' <em class="tt-draft">' + esc(t('draft')) + '</em>' : '') + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><span class="tt-last">' + esc(n > 1 ? '' : last) + '</span>';
         b.addEventListener('click', function () { openQuiz(m.id); });
-        list.appendChild(b);
+        listFor(m.subject).appendChild(b);
       });
-      box.appendChild(list);
     });
     show('viewList');
   }
@@ -1158,6 +1197,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
     $('codeBox').value = classCode || (s && !s.done && s.code) || '';
     checkCode();
     $('introLast').textContent = s && s.done ? t('lastResult', { s: s.done.score, t: s.done.total, p: Math.round(s.done.score / s.done.total * 100) }) : '';
+    if (window.WS) WS.madeFor(+quiz.grade);
     show('viewIntro');
   }
 
@@ -2951,7 +2991,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
   if (window.TT_PUBLIC) document.body.classList.add('public');
   var nav = $('site-nav');
   // the test bar sticks just under the site's own sticky nav
-  function placeBar() { $('testBar').style.top = nav.offsetHeight + 'px'; }
+  function placeBar() { $('testBar').style.top = (window.WS ? 0 : nav.offsetHeight) + 'px'; }
   // the nav changes height when its theme button moves to the corner on a phone
   if (window.ResizeObserver) new ResizeObserver(placeBar).observe(nav); else window.addEventListener('resize', placeBar);
   var syncNav = function () { nav.classList.toggle('is-stuck', window.scrollY > 8); };

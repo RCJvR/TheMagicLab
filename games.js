@@ -251,3 +251,13 @@ async function submitAnswer(sessionId, questionIndex, optionIndex, responseMs) {
   if (data?.error) return { error: { message: data.error } };
   return { data };
 }
+
+/* ── The four answer shapes of The Arena ──
+   One set for arena.html and arena-host.html, so the shape on a learner's screen is the shape on the wall. */
+window.ARENA_SHAPES = [
+  '<path d="M3.5 17.6 13 8.1l2.9 2.9-9.5 9.5a2.05 2.05 0 0 1-2.9-2.9Z"/><path d="m17.6 1.6 1 3.2 3.3 1-3.3 1-1 3.3-1-3.3-3.3-1 3.3-1Z"/>',
+  '<circle cx="12" cy="9.8" r="7.8"/><path d="M6.2 18.2h11.6l1.7 4H4.5Z"/>',
+  '<path d="m12 1.6 3.2 6.9 7.5.9-5.5 5.2 1.4 7.5L12 18.4l-6.6 3.7 1.4-7.5L1.3 9.4l7.5-.9Z"/>',
+  '<path d="M6.3 3h11.4l5 6.6L12 22.4 1.3 9.6Z"/>'
+].map(p => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`);
+window.arenaName = n => String(n == null ? '' : n).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

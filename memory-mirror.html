@@ -172,6 +172,9 @@ body {
   .pp-list tr { break-inside: avoid; }
 }
 </style>
+<link rel="stylesheet" href="/assets/workshop/workshop.css" media="screen" data-ml-no-theme>
+<link rel="stylesheet" href="/assets/workshop/study.css" media="screen" data-ml-no-theme>
+<script src="/assets/workshop/workshop.js" data-tool="cards"></script>
 </head>
 <body>
   <a class="ml-skip" href="#mm-main">Skip to content</a>
@@ -197,18 +200,35 @@ body {
 
     <!-- Setup -->
     <section id="viewSetup">
-      <h1 class="mm-title">Memory Mirror</h1>
+      <h1 class="sr-only">Memory Mirror</h1>
+      <div class="st-two">
+      <div class="st-slab"><div class="st-stay">
       <p class="mm-sub" data-t="intro">Flashcards for exam revision. Pick a subject and the topics in your exam, then work through the cards. Cards you know come back later; cards you miss come back sooner.</p>
 
+      <div class="mm-stats" id="stats"></div>
+
+      <div class="mm-actions">
+        <button class="ml-btn ml-btn--primary" id="btnStudy"><span></span></button>
+        <button class="ml-btn ml-btn--ghost" id="btnWeak"><span></span></button>
+        <button class="ml-btn ml-btn--ghost" id="btnShuffle"><span></span></button>
+      </div>
+      </div></div>
+
+      <div class="st-work">
       <div class="mm-from hidden" id="fromBanner"></div>
 
       <div class="mm-section">
-        <span class="mm-label" data-t="subject">Subject</span>
+        <span class="st-h" data-t="grade">Grade</span>
+        <div class="st-row" id="gradeChips" role="group"></div>
+      </div>
+
+      <div class="mm-section">
+        <span class="st-h" data-t="subject">Subject</span>
         <div class="mm-chips" id="subjectChips" role="group"></div>
       </div>
 
       <div class="mm-section">
-        <span class="mm-label" data-t="scope">Exam scope</span>
+        <span class="st-h" data-t="scope">Exam scope</span>
         <div class="mm-chips" id="scopeChips" role="group"></div>
       </div>
 
@@ -222,14 +242,6 @@ body {
         </div>
       </div>
 
-      <div class="mm-stats" id="stats"></div>
-
-      <div class="mm-actions">
-        <button class="ml-btn ml-btn--primary" id="btnStudy"><i data-lucide="play"></i><span></span></button>
-        <button class="ml-btn ml-btn--ghost" id="btnWeak"><i data-lucide="target"></i><span></span></button>
-        <button class="ml-btn ml-btn--ghost" id="btnShuffle"><i data-lucide="shuffle"></i><span></span></button>
-      </div>
-
       <div class="mm-print-row">
         <span data-t="printLabel">Print the selected topics:</span>
         <button class="ml-btn ml-btn--ghost" id="btnPrintCards"><i data-lucide="scissors"></i><span data-t="printCards">Cut-out cards</span></button>
@@ -237,20 +249,21 @@ body {
       </div>
       <p class="mm-note" data-t="printNote">Cut-out cards print questions on one page and answers on the next. Print double-sided, flipping on the long edge, and each answer lands behind its question.</p>
       <p class="mm-note" data-t="storeNote">Your progress is saved in this browser on this device.</p>
+      </div></div>
     </section>
 
     <!-- Study -->
-    <section id="viewStudy" class="hidden">
+    <section id="viewStudy" class="hidden st-slab mm-table">
       <div class="mm-study-top">
         <span id="studyCount"></span>
         <div class="mm-progress"><span id="studyBar" style="width:0"></span></div>
       </div>
-      <button class="mm-card" id="card" aria-describedby="cardHint">
+      <div class="mm-stack" id="stack"><button class="mm-card" id="card" aria-describedby="cardHint">
         <span class="mm-card-topic" id="cardTopic"></span>
         <span class="mm-card-q" id="cardQ"></span>
         <span class="mm-card-a hidden" id="cardA" aria-live="polite"></span>
         <span class="mm-card-hint" id="cardHint"></span>
-      </button>
+      </button></div>
       <div class="mm-rates hidden" id="rates">
         <button class="mm-rate mm-rate--again" data-rate="0"><span data-t="again">Didn't know</span><small data-t="againSub">see it again soon</small></button>
         <button class="mm-rate mm-rate--hard" data-rate="1"><span data-t="hard">Unsure</span><small data-t="hardSub">tomorrow</small></button>
@@ -263,7 +276,7 @@ body {
     </section>
 
     <!-- Done -->
-    <section id="viewDone" class="hidden">
+    <section id="viewDone" class="hidden st-slab mm-table">
       <div class="mm-done">
         <h2 data-t="doneTitle">Session complete</h2>
         <p id="doneText"></p>
@@ -294,7 +307,7 @@ body {
   var T = {
     en: {
       back: 'Dashboard', intro: 'Flashcards for exam revision. Pick a subject and the topics in your exam, then work through the cards. Cards you know come back later; cards you miss come back sooner.',
-      subject: 'Subject', scope: 'Exam scope', all: 'All topics', paper: 'Paper', term: 'Term',
+      grade: 'Grade', subject: 'Subject', scope: 'Exam scope', all: 'All topics', paper: 'Paper', term: 'Term',
       selectAll: 'Select all', selectNone: 'Clear', topicsSel: '{n} of {t} topics selected',
       cards: '{n} cards', mastered: '{n} mastered', noTopics: 'No topics in this scope.',
       stDue: 'Due now', stNew: 'Not seen yet', stWeak: 'Weak cards', stMastered: 'Mastered',
@@ -314,7 +327,7 @@ body {
     },
     af: {
       back: 'Paneelbord', intro: 'Flitskaarte vir eksamenhersiening. Kies \'n vak en die onderwerpe in jou eksamen, en werk dan deur die kaarte. Kaarte wat jy ken, kom later terug; kaarte wat jy nie ken nie, kom gouer terug.',
-      subject: 'Vak', scope: 'Eksamenomvang', all: 'Alle onderwerpe', paper: 'Vraestel', term: 'Kwartaal',
+      grade: 'Graad', subject: 'Vak', scope: 'Eksamenomvang', all: 'Alle onderwerpe', paper: 'Vraestel', term: 'Kwartaal',
       selectAll: 'Kies almal', selectNone: 'Maak skoon', topicsSel: '{n} van {t} onderwerpe gekies',
       cards: '{n} kaarte', mastered: '{n} bemeester', noTopics: 'Geen onderwerpe in hierdie omvang nie.',
       stDue: 'Nou aan die beurt', stNew: 'Nog nie gesien nie', stWeak: 'Swak kaarte', stMastered: 'Bemeester',
@@ -444,13 +457,21 @@ body {
   function renderSetup() {
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
     var sc = $('subjectChips'); sc.innerHTML = '';
-    subjects.forEach(function (s) {
-      sc.appendChild(chip((lang === 'af' ? 'Gr ' : 'Gr ') + s.grade + ' ' + L(s.label), s.key === state.subject, function () {
-        state.subject = s.key; state.scope = 'all'; state.from = null; selectScope(); renderSetup();
+    var sub = currentSubject(), gc = $('gradeChips'); gc.innerHTML = '';
+    function pick(s) { state.subject = s.key; state.scope = 'all'; state.from = null; selectScope(); renderSetup(); }
+    // the grade first, then that grade's subjects
+    subjects.map(function (s) { return s.grade; }).filter(function (g, i, a) { return a.indexOf(g) === i; }).sort(function (a, b) { return a - b; }).forEach(function (g) {
+      gc.appendChild(chip(String(g), !!sub && sub.grade === g, function () {
+        if (sub && sub.grade === g) return;
+        var there = subjects.filter(function (s) { return s.grade === g; });
+        pick(there.filter(function (s) { return sub && s.label.en === sub.label.en; })[0] || there[0]);
+        $('gradeChips').querySelector('[aria-pressed="true"]').focus();
       }));
     });
-
-    var sub = currentSubject();
+    subjects.filter(function (s) { return sub && s.grade === sub.grade; }).forEach(function (s) {
+      sc.appendChild(chip(L(s.label), s.key === state.subject, function () { pick(s); }));
+    });
+    if (window.WS && sub) WS.madeFor(sub.grade);
     var scopes = ['all'];
     if (sub) {
       var papers = {}, terms = {};
@@ -518,12 +539,17 @@ body {
     return c;
   }
 
+  // a pile of cards, as high as its share of the whole
+  function pile(n, all, label) {
+    return '<div class="mm-stat"><i class="mm-pile" aria-hidden="true" style="--n:' + (n ? Math.max(1, Math.round(22 * n / all)) : 0) + '"></i><b>' + n + '</b><span>' + esc(label) + '</span></div>';
+  }
+
   function renderStats() {
     var c = counts(), selN = 0, tot = scopeDecks().length;
     scopeDecks().forEach(function (x) { if (state.selected[x.key]) selN++; });
     $('topicCount').textContent = t('topicsSel', { n: selN, t: tot });
     $('stats').innerHTML = [['due', 'stDue'], ['fresh', 'stNew'], ['weak', 'stWeak'], ['mastered', 'stMastered']].map(function (p) {
-      return '<div class="mm-stat"><b>' + c[p[0]] + '</b><span>' + esc(t(p[1])) + '</span></div>';
+      return pile(c[p[0]], c.all, t(p[1]));
     }).join('');
     var studyN = c.due + Math.min(c.fresh, NEW_PER_SESSION);
     setBtn('btnStudy', studyN ? t('study', { n: studyN }) : t('studyNone'), !studyN);
@@ -565,6 +591,7 @@ body {
     var done = Object.keys(session.seen).length;
     $('studyCount').textContent = t('cardOf', { i: Math.min(done + 1, session.total), n: session.total });
     $('studyBar').style.width = Math.round(100 * done / session.total) + '%';
+    $('stack').setAttribute('data-left', session.queue.length - session.pos);
     var r = rec(o.card.key), nb = Math.min(5, (r ? r.box : 0) + 1);
     $('goodSub').textContent = INTERVALS[nb] === 1 ? t('inDay') : t('inDays', { n: INTERVALS[nb] });
     $('card').focus({ preventScroll: true });
@@ -601,7 +628,7 @@ body {
     var s = session; session = null;
     $('doneText').textContent = t('doneText', { n: s.total });
     $('doneStats').innerHTML = [[2, 'dKnew'], [1, 'dUnsure'], [0, 'dMissed']].map(function (p) {
-      return '<div class="mm-stat"><b>' + s.tally[p[0]] + '</b><span>' + esc(t(p[1])) + '</span></div>';
+      return pile(s.tally[p[0]], s.total, t(p[1]));
     }).join('');
     show('viewDone');
   }
@@ -609,6 +636,7 @@ body {
   function show(id) {
     ['viewSetup', 'viewStudy', 'viewDone'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); });
     if (id === 'viewSetup') renderSetup();
+    if (window.WS) WS.lit(id === 'viewStudy');
     window.scrollTo(0, 0);
     icons();
   }

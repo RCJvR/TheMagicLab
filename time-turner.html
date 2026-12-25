@@ -501,6 +501,9 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
   @page { size: A4 portrait; margin: 14mm; }
 }
 </style>
+<link rel="stylesheet" href="/assets/workshop/workshop.css" media="screen" data-ml-no-theme>
+<link rel="stylesheet" href="/assets/workshop/study.css" media="screen" data-ml-no-theme>
+<script src="/assets/workshop/workshop.js" data-tool="planner"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -517,8 +520,7 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
 <main id="ml-main" tabindex="-1">
   <div class="hero">
     <div class="hero-icon" style="color:var(--tt)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div>
-    <div class="hero-title">Time Turner</div>
-    <div class="hero-sub">Map out school, homework, activities, meals, chores and rest across your school's 10-day timetable — plus the things that run every single week, like practices, tests and chores — and get a printable time-management plan with tips built around the gaps it finds.</div>
+    <h1 class="hero-title">Time Turner</h1>
   </div>
 
   <div class="print-only" id="print-header" style="margin-bottom:14px;">
@@ -527,18 +529,28 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
     <div id="print-date" style="font-size:11px;color:#555;margin-top:2px;"></div>
   </div>
 
-  <div class="tt-tabs no-print" role="tablist" aria-label="Time Turner sections">
-    <button type="button" class="tt-tab" role="tab" id="tt-tab-plan" data-tt-tab="plan" aria-controls="tt-panel-plan">📅 My plan</button>
-    <button type="button" class="tt-tab" role="tab" id="tt-tab-assess" data-tt-tab="assess" aria-controls="tt-panel-assess">🗓️ Assessments</button>
-    <button type="button" class="tt-tab" role="tab" id="tt-tab-setup" data-tt-tab="setup" aria-controls="tt-panel-setup">⚙️ Set-up</button>
-    <button type="button" class="tt-tab" role="tab" id="tt-tab-export" data-tt-tab="export" aria-controls="tt-panel-export">📤 Export</button>
+  <div class="tt-top no-print">
+  <div class="tt-tabs" role="tablist" aria-label="Time Turner sections">
+    <button type="button" class="tt-tab" role="tab" id="tt-tab-plan" data-tt-tab="plan" aria-controls="tt-panel-plan">My plan</button>
+    <button type="button" class="tt-tab" role="tab" id="tt-tab-assess" data-tt-tab="assess" aria-controls="tt-panel-assess">Assessments</button>
+    <button type="button" class="tt-tab" role="tab" id="tt-tab-setup" data-tt-tab="setup" aria-controls="tt-panel-setup">Set-up</button>
+    <button type="button" class="tt-tab" role="tab" id="tt-tab-export" data-tt-tab="export" aria-controls="tt-panel-export">Export</button>
+  </div>
+  <div class="actions-row">
+    <button class="btn-primary" id="print-btn"><i data-lucide="printer" style="width:14px;height:14px;"></i>Print / Save as PDF</button>
+    <button class="btn-ghost danger" id="clear-btn"><i data-lucide="trash-2" style="width:14px;height:14px;"></i>Clear all</button>
+  </div>
   </div>
 
   <div class="tt-panel" id="tt-panel-assess" role="tabpanel" aria-labelledby="tt-tab-assess" hidden>
-  <!-- ── Assessment calendar (school-wide, uploaded by teachers) ── -->
-  <div class="section-title">🗓️ Assessment calendar</div>
+  <div class="st-two">
+  <div class="st-slab"><div class="st-stay">
+  <div class="section-title">Assessment calendar</div>
   <div class="section-sub">Uploaded by your teachers. Grade 8-9 see every subject automatically; Grade 10-12 pick their own subjects below.</div>
   <div class="card" id="assess-subjects-wrap"><div class="empty-hint">Loading…</div></div>
+  <div class="card today-banner hidden" id="assess-today"></div>
+  </div></div>
+  <div class="st-work">
   <div class="assess-controls-row no-print hidden" id="assess-controls-row">
     <div class="day-quick" id="assess-view-toggle">
       <button type="button" class="timemode-btn active" data-assessview="mine">My assessments</button>
@@ -548,7 +560,6 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
       <option value="">All subjects</option>
     </select>
   </div>
-  <div class="card today-banner hidden" id="assess-today"></div>
   <div class="card" id="assess-list"><div class="empty-hint">Loading…</div></div>
 
   <!-- ── Teacher admin: upload/manage the assessment calendar ── -->
@@ -558,7 +569,7 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
     <div class="card admin-tool">
       <div class="admin-tool-head">
         <div>
-          <div class="admin-tool-title">🧑‍🎓 Check on a learner</div>
+          <div class="admin-tool-title">Check on a learner</div>
           <div class="admin-tool-note">Look up a learner's upcoming assessment load and wellbeing signals.</div>
         </div>
         <a class="btn-ghost" href="time-turner-checkin.html" style="text-decoration:none;"><i data-lucide="search" style="width:14px;height:14px;"></i>Open</a>
@@ -567,7 +578,7 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
 
     <div class="card admin-tool">
       <div class="admin-tool-head">
-        <div class="admin-tool-title">🗓️ Upload a class timetable</div>
+        <div class="admin-tool-title">Upload a class timetable</div>
         <button class="btn-ghost" id="tt-admin-toggle" type="button"><i data-lucide="chevron-down" style="width:14px;height:14px;"></i>Open</button>
       </div>
       <div id="tt-admin-form" class="hidden admin-tool-body">
@@ -665,16 +676,19 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
     </div>
   </div>
 
+  </div></div>
   </div><!-- /tt-panel-assess -->
 
   <div class="tt-panel" id="tt-panel-setup" role="tabpanel" aria-labelledby="tt-tab-setup" hidden>
-  <!-- ── Period schedule (school-wide, uploaded by teachers) ── -->
-  <div class="no-print">
-    <div class="section-title">🔔 Period times</div>
-    <div class="section-sub">Your school's period schedule, set by your teachers — pick periods instead of clock times when you add a school block below.</div>
-    <div class="card">
-      <div id="period-schedule"><div class="empty-hint">Loading…</div></div>
-      <div class="msg" id="period-schedule-msg"></div>
+  <div class="st-two">
+  <div class="st-slab"><div class="st-stay">
+  <!-- ── Quick start ── -->
+  <div class="no-print" id="quickstart-wrap">
+    <div class="section-title">Quick start</div>
+    <div class="section-sub">Set up the basics in one tap — sleep and meals — then add the rest as you go, or build your whole week yourself.</div>
+    <div class="card" id="quickstart-card">
+      <button class="btn-primary" id="quickstart-btn" type="button"><i data-lucide="zap" style="width:14px;height:14px;"></i>Set up my week</button>
+      <button class="btn-ghost" id="quickstart-skip" type="button" style="margin-left:8px;">Skip, I'll build my own</button>
     </div>
   </div>
 
@@ -683,19 +697,21 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
     <input class="form-input" id="plan-name" placeholder="e.g. Thabo M.">
   </div>
 
-  <!-- ── Quick start ── -->
-  <div class="no-print" id="quickstart-wrap">
-    <div class="section-title">⚡ Quick start</div>
-    <div class="section-sub">Set up the basics in one tap — sleep and meals — then add the rest as you go, or build your whole week yourself below.</div>
-    <div class="card" id="quickstart-card">
-      <button class="btn-primary" id="quickstart-btn" type="button"><i data-lucide="zap" style="width:14px;height:14px;"></i>Set up my week</button>
-      <button class="btn-ghost" id="quickstart-skip" type="button" style="margin-left:8px;">Skip, I'll build my own</button>
+  </div></div>
+  <div class="st-work">
+  <!-- ── Period schedule (school-wide, uploaded by teachers) ── -->
+  <div class="no-print">
+    <div class="section-title">Period times</div>
+    <div class="section-sub">Your school's period schedule, set by your teachers — pick periods instead of clock times when you add a school block.</div>
+    <div class="card">
+      <div id="period-schedule"><div class="empty-hint">Loading…</div></div>
+      <div class="msg" id="period-schedule-msg"></div>
     </div>
   </div>
 
   <!-- ── Upload your timetable (students and teachers alike) ── -->
   <div class="no-print">
-    <div class="section-title">📆 Upload your timetable</div>
+    <div class="section-title">Upload your timetable</div>
     <div class="section-sub">Paste your school's 10-day, 6-period timetable once instead of adding each class by hand — this works the same whether it's your class timetable or your own teaching timetable. One row per timetable day (1–10): the day number, then each period's subject, separated by commas — leave a period blank for a free period or break. Uses the period times set up above, so set those first.</div>
     <div class="card" id="timetable-personal-card">
       <div class="hidden" id="tt-import-class-box" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--border2);">
@@ -713,13 +729,16 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
       <div class="msg" id="tt-msg"></div>
     </div>
   </div>
-
+  </div></div>
   </div><!-- /tt-panel-setup -->
 
   <div class="tt-panel" id="tt-panel-plan" role="tabpanel" aria-labelledby="tt-tab-plan" hidden>
+  <div class="st-two">
+  <div class="st-slab"><div class="st-stay">
+    <div class="hero-sub">Map out school, homework, activities, meals, chores and rest across your school's 10-day timetable — plus the things that run every single week, like practices, tests and chores — and get a printable time-management plan with tips built around the gaps it finds.</div>
   <!-- ── Add entry ── -->
   <div class="no-print">
-    <div class="section-title">🪄 Add a block</div>
+    <div class="section-title">Add a block</div>
     <div class="section-sub">Use <strong>Timetable days</strong> for the things that rotate with your school's 10-day cycle — usually just class/school hours. Use <strong>Every week</strong> for everything else: practices, tests, meals, chores, sleep — they happen on the same real day each week, not by cycle day.</div>
     <div class="card" id="add-card">
       <button class="btn-primary" id="add-block-toggle" type="button"><i data-lucide="plus" style="width:14px;height:14px;"></i>Add a block</button>
@@ -769,7 +788,7 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
       <div id="once-date-picker" class="hidden">
         <label class="form-label" for="af-once-date">Date</label>
         <input class="form-input" id="af-once-date" type="date" style="max-width:220px;">
-        <div class="section-sub" style="margin:6px 0 0;">For a specific fixture or event that doesn't repeat — an away game, a cultural evening, a camp. It won't show on the two-week grid above (that's a repeating template, not tied to real dates) — it shows in its own list below instead.</div>
+        <div class="section-sub" style="margin:6px 0 0;">For a specific fixture or event that doesn't repeat — an away game, a cultural evening, a camp. It won't show on the two-week grid (that's a repeating template, not tied to real dates) — it shows in its own list below instead.</div>
       </div>
 
       <label class="form-label" style="margin-top:10px;">Time</label>
@@ -815,7 +834,7 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
       </div>
       <label class="checkbox-row" style="margin-top:12px;">
         <input type="checkbox" id="af-reminder">
-        <span>🔔 Remind me the evening before (19:00) — via the calendar export below, once it's imported into your phone's calendar app</span>
+        <span>Remind me the evening before (19:00) — via the calendar export on the Export tab, once it's imported into your phone's calendar app</span>
       </label>
 
       <div class="msg" id="af-msg"></div>
@@ -824,8 +843,27 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
     </div>
   </div>
 
+  <!-- ── One-off events ── -->
+  <div class="no-print">
+    <div class="section-title">One-off events</div>
+    <div class="section-sub">Specific dated fixtures and events — not part of the repeating two-week plan.</div>
+    <div class="card" id="onceoff-card">
+      <div id="onceoff-list"><div class="empty-hint">Nothing added yet.</div></div>
+    </div>
+  </div>
+
+  <!-- ── Entries list ── -->
+  <div class="no-print">
+    <div class="section-title">Everything you've added</div>
+    <div class="card" id="entries-card">
+      <button class="btn-primary" id="entries-toggle" type="button"><i data-lucide="list" style="width:14px;height:14px;"></i>Show everything you've added</button>
+      <div id="entries-list" class="hidden" style="margin-top:16px;"><div class="empty-hint">Nothing added yet.</div></div>
+    </div>
+  </div>
+  </div></div>
+  <div class="st-work">
   <!-- ── Two-week grid ── -->
-  <div class="section-title">📅 Your two weeks at a glance</div>
+  <div class="section-title">Your two weeks at a glance</div>
   <div class="section-sub">Day 1–5 fall in Week 1, Day 6–10 in Week 2 — the whole thing repeats from there. Dashed outlines are open-time suggestions, built from your own schedule (no AI) — tap one to add it, or the × to dismiss it.</div>
   <div class="card">
     <div class="week-label">Week 1 · Timetable days 1–5</div>
@@ -842,41 +880,25 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
   </div>
 
   <!-- ── Totals ── -->
-  <div class="section-title">⏱️ Weekly totals <span class="section-title-note">(2-week average)</span></div>
-  <div class="card" id="totals"><div class="empty-hint">Add a few blocks above to see your totals.</div></div>
+  <div class="section-title">Weekly totals <span class="section-title-note">(2-week average)</span></div>
+  <div class="card" id="totals"><div class="empty-hint">Add a few blocks to see your totals.</div></div>
 
   <!-- ── Tips ── -->
-  <div class="section-title">💡 Suggested for you</div>
+  <div class="section-title">Suggested for you</div>
   <div class="card" id="insights"></div>
 
   <div class="section-title">General time-management tips</div>
   <div class="card" id="general-tips"></div>
 
-  <!-- ── One-off events ── -->
-  <div class="no-print">
-    <div class="section-title">📌 One-off events</div>
-    <div class="section-sub">Specific dated fixtures and events — not part of the repeating two-week plan above.</div>
-    <div class="card" id="onceoff-card">
-      <div id="onceoff-list"><div class="empty-hint">Nothing added yet.</div></div>
-    </div>
-  </div>
-
-  <!-- ── Entries list ── -->
-  <div class="no-print">
-    <div class="section-title">📋 Everything you've added</div>
-    <div class="card" id="entries-card">
-      <button class="btn-primary" id="entries-toggle" type="button"><i data-lucide="list" style="width:14px;height:14px;"></i>Show everything you've added</button>
-      <div id="entries-list" class="hidden" style="margin-top:16px;"><div class="empty-hint">Nothing added yet.</div></div>
-    </div>
-  </div>
-
+  </div></div>
   </div><!-- /tt-panel-plan -->
 
   <div class="tt-panel" id="tt-panel-export" role="tabpanel" aria-labelledby="tt-tab-export" hidden>
-  <!-- ── Calendar export ── -->
+  <div class="st-two">
+  <div class="st-slab"><div class="st-stay">
   <div class="no-print">
-    <div class="section-title">📤 Export to your calendar</div>
-    <div class="section-sub">Weekly items (practices, meals, sleep) export as recurring events with no setup. Timetable-day blocks need the real date of Day 1 to know which calendar dates they fall on. Anything you ticked "🔔 Remind me the evening before" on comes through as a real alarm — once imported, your phone's own calendar app handles the notification, on iPhone or Android, with nothing else to set up.</div>
+    <div class="section-title">Export to your calendar</div>
+    <div class="section-sub">Weekly items (practices, meals, sleep) export as recurring events with no setup. Timetable-day blocks need the real date of Day 1 to know which calendar dates they fall on. Anything you ticked "Remind me the evening before" on comes through as a real alarm — once imported, your phone's own calendar app handles the notification, on iPhone or Android, with nothing else to set up.</div>
     <div class="card" id="ics-card">
       <button class="btn-primary" id="ics-export-btn"><i data-lucide="calendar" style="width:14px;height:14px;"></i>Export to calendar (.ics)</button>
       <div class="msg" id="ics-msg"></div>
@@ -888,9 +910,11 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
     </div>
   </div>
 
+  </div></div>
+  <div class="st-work">
   <!-- ── Live subscription feed ── -->
   <div class="no-print">
-    <div class="section-title">🔗 Subscribe instead <span class="section-title-note">(always up to date)</span></div>
+    <div class="section-title">Subscribe instead <span class="section-title-note">(always up to date)</span></div>
     <div class="section-sub">A live link, not a one-time download — your calendar app checks it every so often, so changes you make here show up there on their own, with no re-export needed. Uses the same Day 1 date as above. Since it's tied to your saved plan, you need to be signed in.</div>
     <div class="card" id="subscribe-card">
       <div class="empty-hint" id="subscribe-signedout">Sign in to get a subscription link for your plan.</div>
@@ -912,12 +936,9 @@ main { width: 100%; max-width: 960px; margin-inline: auto; padding: clamp(28px,3
     </div>
   </div>
 
+  </div></div>
   </div><!-- /tt-panel-export -->
 
-  <div class="actions-row no-print">
-    <button class="btn-primary" id="print-btn"><i data-lucide="printer" style="width:14px;height:14px;"></i>Print / Save as PDF</button>
-    <button class="btn-ghost danger" id="clear-btn"><i data-lucide="trash-2" style="width:14px;height:14px;"></i>Clear all</button>
-  </div>
 </main>
 
 <script src="auth.js"></script>

@@ -393,7 +393,7 @@
     if (!todayItems.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
     box.classList.remove('hidden');
     box.innerHTML = `
-      <div class="today-banner-title">📌 Due today</div>
+      <div class="today-banner-title">Due today</div>
       ${todayItems.map(a => `
         <div class="today-banner-item">
           <span class="subject-tag">${esc(a.subject)}</span>
