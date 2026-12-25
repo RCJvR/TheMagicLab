@@ -1,42 +1,35 @@
-// Browser tab icons, one per subject tool: the symbol the site shows for that
-// tool (Lucide) in its own colour, on the logo's black tile.
+// Browser tab icons, one per tool: the homepage's own drawing of that tool
+// (assets/home/objects.js) in three colours, on a tile in the tool's colour.
 //
 //   node scripts/build-subject-icons.js
 //
-// Writes assets/subjects/<id>.svg. Pages link theirs with
+// Writes assets/subjects/<id>.svg, with the ids and colours of the list on the
+// homepage (index.html: data-id, data-color). Pages link theirs with
 //   <link rel="icon" type="image/svg+xml" href="/assets/subjects/<id>.svg">
-// The colours are --t-* in assets/magic-lab.css. The Math Magician home screen
-// PNGs beside them are screenshots of math-magician.svg with square corners.
+// `model-mage` is the Circuit Simulator and `model-mage-cad` is 3D Design. The
+// Math Magician home screen PNGs beside them are screenshots of
+// math-magician.svg with square corners.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const lucide = require(path.join(ROOT, 'assets/vendor/lucide-1.56.0.min.js'));
-const ICONS = {
-  'code-conjurer': ['Wand2', '#9b6bff'],
-  'ai-oracle': ['Sparkles', '#7a7dff'],
-  'java-genie': ['Code2', '#5b93ff'],
-  'computer-codex': ['BookOpen', '#35a6f0'],
-  'web-wizard': ['Globe', '#1fb8dc'],
-  'model-mage': ['Hexagon', '#17c4c0'],
-  'model-mage-cad': ['Box', '#17c4c0'],
-  'model-mage-circuits': ['CircuitBoard', '#17c4c0'],
-  'science-sage': ['Microscope', '#4acf6b'],
-  'math-magician': ['Calculator', '#9ed43c'],
-  'spike-spellcaster': ['Bot', '#e8c63a'],
-  'tech-tower': ['Wrench', '#eda13c'],
-};
-// a 24-unit Lucide symbol centred on a 32-unit tile
-function svg([name, colour], radius = 7, scale = 0.92) {
-  const nodes = (lucide.icons || lucide)[name];
-  if (!nodes) throw new Error('No Lucide icon called ' + name);
-  const shapes = nodes.map(([tag, a]) =>
-    `<${tag} ${Object.entries(a).filter(([k]) => k !== 'key').map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('');
-  const at = 16 - 12 * scale;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32"${radius ? ` rx="${radius}"` : ''} fill="#0b0c0b"/>` +
-    `<g transform="translate(${at.toFixed(2)} ${at.toFixed(2)}) scale(${scale})" fill="none" stroke="${colour}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${shapes}</g></svg>\n`;
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const win = {};
+new Function('window', read('assets/home/objects.js'))(win);
+const TOOLS = [...read('index.html').matchAll(/<li class="li" data-id="([^"]+)" data-color="([^"]+)"/g)].map(m => [m[1], m[2]]);
+
+// The drawing stands on the bottom edge of the tile, as on the homepage.
+function svg(id, colour, { radius = 34, size = 160, floor = 180 } = {}) {
+  const paint = { '--t1': '#10130f', '--t2': '#fbf6ea', '--t3': colour };
+  const art = win.MLObjects.two(id).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/ class="[^"]*"/g, '')
+    .replace(/var\((--t[123])\)/g, (_, v) => paint[v]);
+  const k = size / 180, x = (180 - size) / 2;
+  const clip = radius ? `<clipPath id="t"><rect width="180" height="180" rx="${radius}"/></clipPath>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">${clip}<g${radius ? ' clip-path="url(#t)"' : ''}>` +
+    `<path fill="${colour}" d="M0 0H180V180H0Z"/><g transform="translate(${x.toFixed(2)} ${(floor - size).toFixed(2)}) scale(${k.toFixed(4)})">${art}</g></g></svg>\n`;
 }
-module.exports = { ICONS, svg };
+module.exports = { TOOLS, svg };
 if (require.main === module) {
   const dir = path.join(ROOT, 'assets/subjects');
   fs.mkdirSync(dir, { recursive: true });
-  for (const [id, icon] of Object.entries(ICONS)) fs.writeFileSync(path.join(dir, id + '.svg'), svg(icon));
+  if (TOOLS.length !== 19) throw new Error('Expected 19 tools on the homepage, found ' + TOOLS.length);
+  for (const [id, colour] of TOOLS) fs.writeFileSync(path.join(dir, id + '.svg'), svg(id, colour));
 }

@@ -16,9 +16,9 @@ never by hand.
 - `assets/brand/`: large, maskable, tile, no-background, solid-colour and black.
 - On white or coloured backgrounds use a version with its black tile; the white
   prism disappears without it.
-- Subject tools have their own browser tab icon in `assets/subjects/`: the
-  tool's Lucide symbol in its colour on the same black tile, drawn by
-  `scripts/build-subject-icons.js`.
+- Each tool's icon is its drawing from the homepage (`assets/home/objects.js`).
+  `scripts/build-subject-icons.js` turns the drawings into the browser tab icons
+  in `assets/subjects/`; run it again after changing a drawing or colour.
 
 ## Principles
 
