@@ -45,7 +45,7 @@
     'computer-codex': { name: 'Computer Codex', grade: 'Grade 7–12', steps: [
         ['Choose your subject and grade', 'Coding & Robotics (Gr 7–9), or CAT or IT (Gr 10–12) in CAPS or IEB tracks. Pick yours at the top of the lesson list. If the list is hidden, open Contents and choose All lessons.'],
         ['Read, then try it', 'Lessons include working models, like a Windows desktop or a small word processor, to practise on.'],
-        ['Pass the quiz', 'Each lesson ends with a quiz. Score 70% or more to complete the lesson.']],
+        ['Pass the quiz', 'Each lesson ends with a quiz. Score 70% or more to complete the lesson. In Grades 7–9 that also lights its room in the building.']],
       teach: [
         ['Theory without a computer lab', 'Lessons are short and work on a phone or a laptop.'],
         ['See the class results', 'Your dashboard shows each learner\'s quiz score, the lessons to reteach and the wrong answers the class shares.'],

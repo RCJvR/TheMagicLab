@@ -17,7 +17,7 @@ const app = maths || codex || conj;      // these change lesson without loading 
 let grade = maths || kind === 'science' ? m[2] : '12';
 if (maths ? !/^(index\.html)?$/.test(m[3]) : kind === 'science' && /index(\.af)?\.html$/.test(m[3])) return;
 if (maths || kind === 'science') { if (+grade < 10 && !window.MLStage) return; } // the younger grades bring their own picture side
-const look = window.MLLook, senior = +grade >= 10;
+const look = window.MLLook, senior = +grade >= 10 && !codex;
 const root = document.documentElement;
 if (look) root.classList.add('mlp-' + look.name);
 window.MLParts = { on: true };           // focus-reading, lesson-toc and lesson-progress stand aside for this layout
@@ -28,10 +28,17 @@ const $ = (q, e) => (e || document).querySelector(q), $$ = (q, e) => [...(e || d
 const add = (tag, o) => { const e = Object.assign(document.createElement(tag), o || {}); return e; };
 const css = add('link', { rel: 'stylesheet', href: '/assets/posters/lesson.css', media: 'screen' }); css.setAttribute('data-ml-no-theme', '');
 // Printing uses the page's own print styles, with every part shown.
-document.head.append(add('style', { media: 'print', textContent: '.mlp-po,.mlp-ft,.mlp-mn,.mlp-top{display:none!important}' }), css, ...(look ? [add('link', { rel: 'stylesheet', href: look.css, media: 'screen' }), add('link', { rel: 'stylesheet', href: look.fonts })] : []), add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap' }));
-if (look) $$('link').find(l => l.getAttribute('href') === look.css).setAttribute('data-ml-no-theme', '');
+document.head.append(add('style', { media: 'print', textContent: '.mlp-po,.mlp-ft,.mlp-mn,.mlp-top{display:none!important}' }), css, add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap' }));
+const dress = l => new Promise(ok => { const s = add('link', { rel: 'stylesheet', href: l.css, media: 'screen' }); s.setAttribute('data-ml-no-theme', ''); s.onload = s.onerror = ok; document.head.append(s, add('link', { rel: 'stylesheet', href: l.fonts })); });
+if (look) dress(look);
 const ink = add('style'); ink.setAttribute('data-ml-no-theme', ''); document.head.append(ink);
 const load = src => new Promise(ok => { const s = add('script', { src, async: false }); s.onload = s.onerror = ok; document.head.append(s); });
+
+const POSTERS = ['drawings', 'topics', 'lessons', 'af'].map(f => `/assets/posters/${f}.js`), ROOMS = g => ['data', 'code-kit', 'exhibits-code-' + g, 'lesson'].map(f => `/assets/building/${f}.js`);
+/* Computer Codex holds Grades 7 to 12 in one page, so each grade fetches its own picture side the first time it is opened. */
+const got = {}, kit = g => +g < 10 ? g : '10';
+const bring = async g => { await Promise.all((+g < 10 ? ROOMS(g) : POSTERS).filter(f => !got[f] && (got[f] = 1)).map(load)); if (+g < 10 && window.MLLook && !got.look) { got.look = 1; await dress(MLLook); } got[kit(g)] = 1; };
+let wait = '', opening = false; // the grade on its way, and whether the page is still opening
 
 const SUB = { maths: ['Mathematics', 'Wiskunde', '#9ed43c'], phys: ['Physical Sciences', 'Fisiese Wetenskappe', '#ee7544'], life: ['Life Sciences', 'Lewens\u00adwetenskappe', '#4acf6b'],
   it: ['Information Technology', 'Inligtings\u00adtegnologie', '#a98bff'], cat: ['Computer Applications', 'Rekenaar\u00adtoepassings', '#45b0f5'], egd: ['Engineering Graphics', 'Ingenieurs\u00adgrafika', '#17c4c0'] };
@@ -91,6 +98,7 @@ const words = n => (n.textContent.match(/\S+/g) || []).length;
 
 function build() {
   $$('.quiz-q,.les-load-btn').forEach(clean);
+  if (codex && root.classList.contains('mlp-room')) $$('.visual-box div:is(:is([style*="font-weight:700"],[style*="font-weight: 700"]),:is([style*="padding:9px"],[style*="padding: 9px"]),:is([style*="padding:10px 14px"],[style*="padding: 10px 14px"]),:is([style*="font-size:24px;margin-bottom"],[style*="font-size: 24px;margin-bottom"]),:is([style*="font-size:24px;flex-shrink"],[style*="font-size: 24px;flex-shrink"])),.lesson-body>div div:is([style*="font-weight:700"],[style*="font-weight: 700"]),#fd-builder button').forEach(clean);
   if (maths) $$('.wb-chapter-header>span,.wb-chapter-title>span').forEach(clean);
   const list = panels(), out = [];
   if (!list.length) return [];
@@ -153,7 +161,7 @@ function posterStage(r) {
 let drawnIn = '';
 function paint() {
   drawnIn = lang;
-  if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, wide: !!p.wide, id: p.panel && p.panel.el.id, repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
+  if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, wide: !!p.wide, id: p.panel && p.panel.el.id, quiz: !!p.nodes && p.nodes.some(n => n.matches('.quiz-section')), repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
   const d = stage.draw(val, cur);
   $('.mlp-dr', po).innerHTML = d.html; $('.mlp-cap', po).textContent = d.caption; $('input', po).value = val;
 }
@@ -303,28 +311,31 @@ function where() {
   try { // the pages' own variables
     if (kind === 'science') return `${m[1] === 'tech-tower' ? 'tt' : 'ss'}:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
     if (maths) return currentTopicId ? `mm:${grade}:${currentTopicId}` : '';
-    if (codex) { const l = LESSONS[currentLesson]; if (!l || !(l.grade >= 10)) return ''; grade = String(l.grade); return `cc:${grade}:${l.key}`; }
+    if (codex) { const l = LESSONS[currentLesson]; if (!l) return ''; grade = String(l.grade); return `cc:${grade}:${l.key}`; }
     if (conj) { if (lessonOverlay.classList.contains('hidden')) return ''; grade = String(lessonGrade); return `cj:${grade}:${LESSONS[lessonGrade][lessonIndex].title}`; }
     const r = 'dd:' + m[2], has = g => ML_TOPICS[g] && ML_TOPICS[g].egd.some(t => t[4].includes(r)), q = new URLSearchParams(location.search).get('g'), mine = window.MLGrade && MLGrade.get();
     grade = [q, mine, 10, 11, 12].map(String).find(has); return grade ? r : '';
   } catch (e) { return ''; }
 }
-function off() { lastRef = ''; root.classList.remove('mlp', 'mlp-drawer'); window.MLParts.on = false; }
+function off() { lastRef = ''; root.classList.remove('mlp', 'mlp-drawer'); if (codex) root.classList.remove('mlp-room'); window.MLParts.on = false; }
 function title() {
   const h = $(maths ? '.lesson-heading' : conj ? '.les-title' : '.lesson-title'); return h ? plain(h.textContent) : document.title;
 }
 function sync(first) {
   ref = where(); if (!ref) { if (!maths) off(); return; }
+  if (codex && !got[kit(grade)]) { opening = opening || first; if (wait !== grade) { const g = wait = grade; bring(g).then(() => { if (wait === g) wait = ''; sync(); }); } return; }
+  if (codex) { first = first || opening; opening = false; }
   const fresh = ref !== lastRef;
   if (fresh) { stage = (window.MLStage && MLStage(ref)) || posterStage(ref); }
   if (!stage) return off();
   if (!root.classList.contains('mlp')) root.classList.add('mlp'); window.MLParts.on = true;
+  if (codex) root.classList.toggle('mlp-room', !!stage.paint);
   if (maths) lang = document.documentElement.lang === 'af' || (window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
   ink.textContent = `.mlp{--c:${stage.colour}}`; // in a sheet the light theme leaves alone, so the poster keeps its colour
   if (druid) { try { lang = (localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang')) === 'af' ? 'af' : 'en'; } catch (e) {} }
   const L = W[lang], bk = $('.mlp-bk', top), old = parts[cur];
   put(bk, `<i aria-hidden="true"></i><span>${stage.subject[lang === 'af' ? 1 : 0]}</span>`); bk.href = stage.subject[2];
-  $('.mlp-ti', top).textContent = title(); put($('.mlp-co', top), `<i aria-hidden="true"></i><span>${L.contents}</span>`); $('input', po).setAttribute('aria-label', stage.slider ? stage.slider.label[lang === 'af' ? 1 : 0] : L.slide); $('input', po).hidden = stage.slider === false; if (stage.slider) $('input', po).step = 1 / stage.slider.steps; foot.setAttribute('aria-label', L.parts);
+  $('.mlp-ti', top).textContent = title(); put($('.mlp-co', top), `<i aria-hidden="true"></i><span>${L.contents}</span>`); $('input', po).setAttribute('aria-label', stage.slider ? stage.slider.label[lang === 'af' ? 1 : 0] : L.slide); $('input', po).hidden = stage.slider === false; $('input', po).step = stage.slider ? 1 / stage.slider.steps : .005; foot.setAttribute('aria-label', L.parts);
   if (app) { const b = $('#lessonPanel .lesson-body,#lessonContent .lesson-body'); if (b) eye.observe(b, { childList: true }); }
   parts = build(); if (!parts.length) return;
   const active = parts.findIndex(p => shown(p.panel));
@@ -345,7 +356,7 @@ const later = () => { if (busy) return; clearTimeout(queued); queued = setTimeou
 
 async function start() {
   lang = codex || conj ? 'en' : /\.af\.html$/.test(path) || root.lang === 'af' || (maths && window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
-  if (senior) await Promise.all([load('/assets/posters/drawings.js'), load('/assets/posters/topics.js'), load('/assets/posters/lessons.js'), load('/assets/posters/af.js')]);
+  if (senior) await Promise.all(POSTERS.map(load));
   if (!$('[data-ml-bar]')) return;
   if (kind === 'codex' || conj) await new Promise(ok => document.readyState === 'complete' ? ok() : addEventListener('load', () => setTimeout(ok), { once: true })); // after the page has opened the linked lesson
   frame(); deck(); sync(true);

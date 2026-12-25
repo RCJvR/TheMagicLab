@@ -5,7 +5,7 @@
 .mlp.mlp-wide{--w:24vw}
 
 /* The page round the lesson */
-.mlp body{background:var(--pg)!important;color:var(--tx);font-family:var(--fig)}
+.mlp body{background:var(--pg)!important;color:var(--tx);font-family:var(--fig)}.mlp.mlp-codex #appShell{background:none!important}
 .mlp body::before{display:none}
 .mlp .ml-toc,.mlp .ml-progress,.mlp .tabs,.mlp #tabBar,.mlp #mmStick,.mlp #mmNavBackdrop,.mlp .ml-contact-line,.mlp .app-footer,.mlp [class^=ml-focus-bar]{display:none!important}
 .mlp .mlp-bar{position:fixed!important;z-index:250!important;inset:0 0 auto 0;height:var(--h);padding:0 14px 0 0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px;background:var(--pg)!important;border:0!important;box-shadow:none!important}

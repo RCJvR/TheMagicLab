@@ -129,6 +129,143 @@ window.ML_TECH = {
 ]
 };
 
+/* The coding wing: Coding & Robotics in Computer Codex, whose lessons are in English. Same form, with 'cc' at the end. Grades 8 and 9 share one set. */
+window.ML_CODE = {
+7: [
+ [
+  ["coding7/computational-thinking", "Computational Thinking", "Rekenaarmatige Denke", "cc"],
+  ["coding7/your-first-block-programs", "Your First Block Programs", "Jou Eerste Blokprogramme", "cc"],
+  ["coding7/variables", "Variables", "Veranderlikes", "cc"],
+  ["coding7/making-decisions", "Making Decisions", "Besluite Neem", "cc"],
+  ["coding7/loops-and-shape-patterns", "Loops and Shape Patterns", "Lusse en Vormpatrone", "cc"],
+  ["coding7/trace-tables-and-debugging", "Trace Tables and Debugging", "Natrektabelle en Ontfouting", "cc"],
+  ["coding7/what-is-a-robot", "What Is a Robot?", "Wat Is ’n Robot?", "cc"],
+  ["coding7/types-of-robots", "Types of Robots", "Soorte Robotte", "cc"],
+  ["coding7/parts-of-a-robot", "Parts of a Robot", "Dele van ’n Robot", "cc"],
+  ["coding7/meet-the-micro-bit", "Meet the micro:bit", "Ontmoet die micro:bit", "cc"],
+  ["coding7/from-data-to-decisions", "From Data to Decisions", "Van Data na Besluite", "cc"],
+  ["coding7/inside-a-computer", "Inside a Computer", "Binne-in ’n Rekenaar", "cc"],
+  ["coding7/files-and-folders", "Files and Folders", "Lêers en Gidse", "cc"]
+ ],
+ [
+  ["coding7/number-patterns-and-growing-shapes", "Number Patterns and Growing Shapes", "Getalpatrone en Groeiende Vorms", "cc"],
+  ["coding7/reading-code-and-fixing-odd-or-even", "Reading Code and Fixing Odd or Even", "Lees Kode en Maak Ewe of Onewe Reg", "cc"],
+  ["coding7/improving-a-program", "Improving a Program", "Verbeter ’n Program", "cc"],
+  ["coding7/flow-diagrams", "Flow Diagrams", "Vloeidiagramme", "cc"],
+  ["coding7/the-microcontroller-a-robot-s-brain", "The Microcontroller: a Robot’s Brain", "Die Mikro­beheerder: ’n Robot se Brein", "cc"],
+  ["coding7/robots-and-people", "Robots and People", "Robotte en Mense", "cc"],
+  ["coding7/project-a-plant-that-asks-for-water", "Project: a Plant That Asks for Water", "Projek: ’n Plant Wat Vir Water Vra", "cc"],
+  ["coding7/dice-beeps-and-random-numbers", "Dice, Beeps and Random Numbers", "Dobbelstene, Piepe en Ewekansige Getalle", "cc"],
+  ["coding7/living-in-a-digital-world", "Living in a Digital World", "Leef in ’n Digitale Wêreld", "cc"],
+  ["coding7/networks-routers-and-ict", "Networks, Routers and ICT", "Netwerke, Routers en IKT", "cc"],
+  ["coding7/binary-numbers", "Binary Numbers", "Binêre Getalle", "cc"],
+  ["coding7/working-with-files-and-pictures", "Working with Files and Pictures", "Werk met Lêers en Prente", "cc"]
+ ],
+ [
+  ["coding7/breaking-big-tasks-into-small-ones", "Breaking Big Tasks into Small Ones", "Breek Groot Take in Kleintjies Op", "cc"],
+  ["coding7/lists", "Lists", "Lyste", "cc"],
+  ["coding7/which-program-is-better", "Which Program Is Better?", "Watter Program Is Beter?", "cc"],
+  ["coding7/puzzles-with-rules", "Puzzles with Rules", "Raaisels met Reëls", "cc"],
+  ["coding7/servos-and-motion-sensors", "Servos and Motion Sensors", "Servo’s en Bewegings­sensors", "cc"],
+  ["coding7/sending-messages-by-radio", "Sending Messages by Radio", "Stuur Boodskappe per Radio", "cc"],
+  ["coding7/robots-at-work", "Robots at Work", "Robotte aan die Werk", "cc"],
+  ["coding7/a-score-keeper-for-your-game", "A Score Keeper for Your Game", "’n Telling­houer vir Jou Speletjie", "cc"],
+  ["coding7/how-it-people-use-data", "How IT People Use Data", "Hoe IT-mense Data Gebruik", "cc"],
+  ["coding7/passwords-and-digital-footprints", "Passwords and Digital Footprints", "Wagwoorde en Digitale Voetspore", "cc"],
+  ["coding7/the-internet-and-the-world-wide-web", "The Internet and the World Wide Web", "Die Internet en die Wêreldwye Web", "cc"],
+  ["coding7/the-cloud", "The Cloud", "Die Wolk", "cc"]
+ ],
+ [
+  ["coding7/random-items-from-a-list", "Random Items from a List", "Ewekansige Items uit ’n Lys", "cc"],
+  ["coding7/plan-and-build-a-two-sprite-game", "Plan and Build a Two-Sprite Game", "Beplan en Bou ’n Speletjie met Twee Karakters", "cc"],
+  ["coding7/explain-a-game-as-an-algorithm", "Explain a Game as an Algorithm", "Verduidelik ’n Speletjie as ’n Algoritme", "cc"],
+  ["coding7/codes-and-symbols", "Codes and Symbols", "Kodes en Simbole", "cc"],
+  ["coding7/measuring-distance-with-sound", "Measuring Distance with Sound", "Meet Afstand met Klank", "cc"],
+  ["coding7/a-30-second-game-timer", "A 30-Second Game Timer", "’n Speletjie­tydhouer van 30 Sekondes", "cc"],
+  ["coding7/solve-a-mystery-with-an-ipo-table", "Solve a Mystery with an IPO Table", "Los ’n Raaisel Op met ’n IPO-tabel", "cc"],
+  ["coding7/digital-dilemmas", "Digital Dilemmas", "Digitale Dilemmas", "cc"],
+  ["coding7/how-technology-changes-our-lives", "How Technology Changes Our Lives", "Hoe Tegnologie Ons Lewens Verander", "cc"],
+  ["coding7/binary-bingo-and-final-challenge", "Binary Bingo and Final Challenge", "Binêre Bingo en Laaste Uitdaging", "cc"]
+ ]
+],
+8: [
+ [
+  ["coding/what-is-an-operating-system", "What is an Operating System?", "Wat Is ’n Bedryfstelsel?", "cc"],
+  ["coding/inside-the-computer-input-processing-storage-and-output", "Inside the Computer: Input, Processing, Storage and Output", "Binne-in die Rekenaar: Invoer, Verwerking, Berging en Uitvoer", "cc"],
+  ["coding/navigating-windows", "Navigating Windows", "Vind Jou Weg in Windows", "cc"],
+  ["coding/working-with-files-and-folders", "Working with Files and Folders", "Werk met Lêers en Gidse", "cc"],
+  ["coding/smart-file-habits-zip-files-onedrive-and-backups", "Smart File Habits: Zip Files, OneDrive and Backups", "Slim Lêergewoontes: Zip-lêers, OneDrive en Rugsteun", "cc"],
+  ["coding/what-is-a-file-extension", "What is a File Extension?", "Wat Is ’n Lêeruitbreiding?", "cc"]
+ ],
+ [
+  ["coding/understanding-the-ribbon-interface", "Understanding the Ribbon Interface", "Verstaan die Lintkoppelvlak", "cc"],
+  ["coding/creating-and-saving-word-documents", "Creating and Saving Word Documents", "Skep en Stoor Word-dokumente", "cc"],
+  ["coding/text-formatting-and-styles", "Text Formatting and Styles", "Teksformatering en Style", "cc"],
+  ["coding/page-setup-headers-and-footers", "Page Setup, Headers and Footers", "Bladuitleg, Kopstukke en Voetstukke", "cc"],
+  ["coding/lists-pictures-and-tables", "Lists, Pictures and Tables", "Lyste, Prente en Tabelle", "cc"],
+  ["coding/columns-and-an-automatic-table-of-contents", "Columns and an Automatic Table of Contents", "Kolomme en ’n Outomatiese Inhoudsopgawe", "cc"],
+  ["coding/your-curro-assignment-template", "Your Curro Assignment Template", "Jou Curro-werkopdragtemplaat", "cc"]
+ ],
+ [
+  ["coding/introduction-to-spreadsheets", "Introduction to Spreadsheets", "Inleiding tot Sigblaaie", "cc"],
+  ["coding/number-formats-sorting-and-filtering", "Number Formats, Sorting and Filtering", "Getalformate, Sorteer en Filtreer", "cc"],
+  ["coding/excel-formulas-and-functions", "Excel Formulas and Functions", "Excel-formules en -funksies", "cc"],
+  ["coding/countif-and-sumif", "COUNTIF and SUMIF", "COUNTIF en SUMIF", "cc"],
+  ["coding/the-if-function", "The IF Function", "Die IF-funksie", "cc"],
+  ["coding/relative-vs-absolute-cell-references", "Relative vs Absolute Cell References", "Relatiewe en Absolute Selverwysings", "cc"],
+  ["coding/creating-charts-in-excel", "Creating Charts in Excel", "Skep Grafieke in Excel", "cc"]
+ ],
+ [
+  ["coding/html-basics-tags-elements-and-page-structure", "HTML Basics: Tags, Elements and Page Structure", "HTML-basiese beginsels: Etikette, Elemente en Bladstruktuur", "cc"],
+  ["coding/lists-links-and-images", "Lists, Links and Images", "Lyste, Skakels en Prente", "cc"],
+  ["coding/css-basics-selectors-colours-and-fonts", "CSS Basics: Selectors, Colours and Fonts", "CSS-basiese beginsels: Selektors, Kleure en Lettertipes", "cc"],
+  ["coding/css-classes-and-the-box-model", "CSS Classes and the Box Model", "CSS-klasse en die Boksmodel", "cc"],
+  ["coding/html-tables", "HTML Tables", "HTML-tabelle", "cc"]
+ ],
+ [
+  ["coding/what-is-computational-thinking", "What is Computational Thinking?", "Wat Is Rekenaarmatige Denke?", "cc"],
+  ["coding/decomposition", "Decomposition", "Dekomposisie", "cc"],
+  ["coding/pattern-recognition", "Pattern Recognition", "Patroonherkenning", "cc"],
+  ["coding/abstraction", "Abstraction", "Abstraksie", "cc"],
+  ["coding/algorithm-design", "Algorithm Design", "Algoritme-ontwerp", "cc"],
+  ["coding/practical-examples", "Practical Examples", "Praktiese Voorbeelde", "cc"]
+ ],
+ [
+  ["coding/what-is-pseudo-code", "What is Pseudo Code?", "Wat Is Pseudokode?", "cc"],
+  ["coding/pseudo-code-practical-examples", "Pseudo Code: Practical Examples", "Pseudokode: Praktiese Voorbeelde", "cc"],
+  ["coding/what-is-a-flow-diagram", "What is a Flow Diagram?", "Wat Is ’n Vloeidiagram?", "cc"],
+  ["coding/flow-diagram-examples-and-builder", "Flow Diagram Examples and Builder", "Vloeidiagram­voorbeelde en -bouer", "cc"]
+ ],
+ [
+  ["coding/what-is-cad", "What is CAD?", "Wat Is RGO?", "cc"],
+  ["coding/the-design-process-and-3d-printing", "The Design Process and 3D Printing", "Die Ontwerpproses en 3D-drukwerk", "cc"],
+  ["coding/sketches-dimensions-and-constraints", "Sketches, Dimensions and Constraints", "Sketse, Afmetings en Beperkings", "cc"],
+  ["coding/orthographic-views", "Orthographic Views", "Ortografiese Aansigte", "cc"]
+ ],
+ [
+  ["coding/what-is-artificial-intelligence", "What is Artificial Intelligence?", "Wat Is Kunsmatige Intelligensie?", "cc"],
+  ["coding/how-machine-learning-works", "How Machine Learning Works", "Hoe Masjienleer Werk", "cc"],
+  ["coding/large-language-models-and-gpt", "Large Language Models & GPT", "Groot Taalmodelle en GPT", "cc"],
+  ["coding/generative-ai-images-audio-and-beyond", "Generative AI: Images, Audio & Beyond", "Generatiewe KI: Beelde, Klank en Meer", "cc"],
+  ["coding/using-ai-ethically", "Using AI Ethically", "Gebruik KI Eties", "cc"]
+ ],
+ [
+  ["coding/electricity-and-ohm-s-law", "Electricity and Ohm’s Law", "Elektrisiteit en Ohm se Wet", "cc"],
+  ["coding/leds-and-resistors", "LEDs and Resistors", "LED’s en Resistors", "cc"],
+  ["coding/microcontrollers-and-embedded-systems", "Microcontrollers and Embedded Systems", "Mikrobeheerders en Ingebedde Stelsels", "cc"],
+  ["coding/sensors-analogue-signals-and-pwm", "Sensors, Analogue Signals and PWM", "Sensors, Analoogseine en PWM", "cc"],
+  ["coding/motors-and-h-bridges", "Motors and H-Bridges", "Motors en H-brûe", "cc"]
+ ]
+]
+};
+ML_CODE[9] = ML_CODE[8];
+/* Its floors: [wall, name, name in Afrikaans, what it covers, the same in Afrikaans] */
+window.ML_CODE_FLOORS = {
+7: [['life', 'Thinking like a coder', 'Dink soos ’n kodeerder', 'Term 1', 'Kwartaal 1'], ['electrical', 'Sensors and networks', 'Sensors en netwerke', 'Term 2', 'Kwartaal 2'], ['energy', 'Lists, radio and the web', 'Lyste, radio en die web', 'Term 3', 'Kwartaal 3'], ['earth', 'Games and big ideas', 'Speletjies en groot idees', 'Term 4', 'Kwartaal 4']],
+8: [['energy', 'Computers and files', 'Rekenaars en lêers', 'Units 1 and 2', 'Eenheid 1 en 2'], ['earth', 'Word', 'Word', 'Units 3 and 4', 'Eenheid 3 en 4'], ['life', 'Excel', 'Excel', 'Unit 5', 'Eenheid 5'], ['structures', 'Web pages', 'Webblaaie', 'Unit 6', 'Eenheid 6'], ['mechanical', 'Computational thinking', 'Rekenaarmatige denke', 'Unit 7', 'Eenheid 7'], ['code', 'Planning a program', 'Beplan ’n program', 'Units 8 and 9', 'Eenheid 8 en 9'], ['matter', 'Computer-aided design', 'Rekenaar\u00adgesteunde ontwerp', 'Unit 10', 'Eenheid 10'], ['processing', 'Artificial intelligence', 'Kunsmatige intelligensie', 'Unit 11', 'Eenheid 11'], ['electrical', 'Electronics', 'Elektronika', 'Unit 12', 'Eenheid 12']]
+};
+ML_CODE_FLOORS[9] = ML_CODE_FLOORS[8];
+
 /* What the rooms, the exhibits and the building page share: the sky over Johannesburg, drawing helpers, and what this learner has finished.
    A room stays lit when every practice question of its lesson has been answered. Kept on this device, one record per learner, and
    read from the learner's saved lesson results (lesson-results.js) too, so the lights are on on another device as well. */
@@ -196,13 +333,15 @@ window.MLRooms = (function () {
   const key = () => KEY + (who ? ':' + who : ''), changed = () => document.dispatchEvent(new CustomEvent('ml-rooms'));
   function person() { const A = window.MagicLabAuth, s = A && A.getSession && A.getSession(), id = (s && s.user && s.user.id) || ''; if (id !== who) { who = id; put(KEY + '-who', id); } changed(); }
   document.addEventListener('magiclab:auth:ready', person); document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0)); document.addEventListener('ml:results:sync', changed);
+  if (window.MagicLabAuth) person(); // Computer Codex loads this file after the learner has signed in
   return {
     FLOORS, sticker, sun, sky, exhibits: {}, kit: { c, p, l, t, st, step, pick, num, big, mix, moon, table, cell, kind, INK, CREAM, SUN, RED, BLUE, GREEN, WOOD },
-    // t is the subject: 'tt' for Technology, otherwise science. ref: the lesson's fixed id, as in lesson-results.js and assignments.
-    find(g, file, t) { const m = (t === 'tt' ? ML_TECH : ML_ROOMS)[g] || [], f = m.findIndex(x => x.some(r => r[0] === file)); return f < 0 ? null : { floor: f, room: m[f].find(r => r[0] === file) }; },
-    href: (g, file, af, t) => `/${t === 'tt' ? 'tech-tower' : 'science-sage'}/gr${g}/${file}${af ? '.af' : ''}.html`, ref: (g, x) => `${x[3] || 'ss'}:${g}:${x[0]}`,
+    // t is the subject: 'tt' Technology, 'cc' coding (Grade 9 uses the Grade 8 lessons), otherwise science. ref: the lesson's fixed id, as in lesson-results.js and assignments.
+    map: t => t === 'tt' ? ML_TECH : t === 'cc' ? ML_CODE : ML_ROOMS, tool: t => ({ tt: 'tech-tower', cc: 'computer-codex' })[t] || 'science-sage', own: (g, t) => t === 'cc' && +g === 9 ? 8 : +g,
+    find(g, file, t) { const m = this.map(t)[g] || [], f = m.findIndex(x => x.some(r => r[0] === file)); return f < 0 ? null : { floor: f, room: m[f].find(r => r[0] === file) }; },
+    href(g, file, af, t) { return t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(file) : `/${this.tool(t)}/gr${g}/${file}${af ? '.af' : ''}.html`; }, ref(g, x) { return `${x[3] || 'ss'}:${this.own(g, x[3])}:${x[0]}`; },
     state(g, x, d) { d = d || this.read(); return this.done(g, x[0], d, x[3]) ? 'lit' : ((d[this.ref(g, x)] || {}).seen || []).length ? 'half' : ''; },
     read: () => parse(key()), save: d => put(key(), JSON.stringify(d)),
-    done(g, file, d, t) { const r = parse(`ml_results_${t === 'tt' ? 'tech-tower' : 'science-sage'}_g${g}`), x = (r.o || '') === who && r.l && r.l[file]; return !!(((d || this.read())[`${t === 'tt' ? t : 'ss'}:${g}:${file}`] || {}).done || (x && x.d)); }
+    done(g, file, d, t) { const r = parse(`ml_results_${this.tool(t)}_g${this.own(g, t)}`), x = (r.o || '') === who && r.l && r.l[file]; return !!(((d || this.read())[this.ref(g, [file, '', '', t])] || {}).done || (x && x.d)); }
   };
 })();

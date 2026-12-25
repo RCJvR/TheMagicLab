@@ -529,7 +529,7 @@ let LESSONS = [
 <h3><i data-lucide="refresh-cw" style="width:14px;height:14px;"></i> Renaming Files</h3>
 <p>Click a file once to select it, then press <span class="key-term">F2</span> to rename it. Or right-click → <strong>Rename</strong>.</p>
 
-<div class="callout info"><strong>File path:</strong> Every file has an address called a <em>path</em>. For example: <code>C:\Users\Thabo\Documents\Assignment.docx</code> — this tells you exactly where the file lives.</div>
+<div class="callout info"><strong>File path:</strong> Every file has an address called a <em>path</em>. For example: <code>C:\\Users\\Thabo\\Documents\\Assignment.docx</code> — this tells you exactly where the file lives.</div>
 
 <div class="quiz-section">
   <button class="quiz-toggle" onclick="toggleQuiz(this)">

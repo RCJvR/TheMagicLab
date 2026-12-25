@@ -1,13 +1,13 @@
 /* The Magic Lab — a room of the science building beside a Grade 7–9 lesson. Loads before /assets/posters/lesson.js, which does the rest.
-   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js, and exhibits-tech.js for Tech Tower). The window shows the sky at this hour,
+   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js, exhibits-tech.js for Tech Tower, and exhibits-code-7.js and -8.js for Computer Codex). The window shows the sky at this hour,
    with the real sunrise, sunset and Moon for Johannesburg. Things on the bench get their colour as the parts are opened, and once every
    practice question is answered the room stays lit. The Grade 8 circuits lesson has a room of its own: circuit.js. */
 (function () {
 'use strict';
 const R = window.MLRooms, ST = R.sticker;
 const W = {
-  en: { explore: 'Guess first, then use the simulation to find out.', practice: 'Answer all the questions and this room stays lit in the building.', done: 'Every question is answered. This room stays lit.', workbook: 'Write in your exercise book.', sw: 'Room light', win: 'See another time of day', slide: 'Work the exhibit' },
-  af: { explore: 'Raai eers, en gebruik dan die simulasie om uit te vind.', practice: 'Beantwoord al die vrae en hierdie kamer bly verlig in die gebou.', done: 'Elke vraag is beantwoord. Hierdie kamer bly verlig.', workbook: 'Skryf in jou oefeningboek.', sw: 'Kamerlig', win: 'Sien ’n ander tyd van die dag', slide: 'Werk met die uitstalling' }
+  en: { explore: 'Guess first, then use the simulation to find out.', practice: 'Answer all the questions and this room stays lit in the building.', done: 'Every question is answered. This room stays lit.', workbook: 'Write in your exercise book.', quiz: 'Score 70% or more and this room stays lit in the building.', passed: 'You passed the quiz. This room stays lit.', sw: 'Room light', win: 'See another time of day', slide: 'Work the exhibit' },
+  af: { explore: 'Raai eers, en gebruik dan die simulasie om uit te vind.', practice: 'Beantwoord al die vrae en hierdie kamer bly verlig in die gebou.', done: 'Elke vraag is beantwoord. Hierdie kamer bly verlig.', workbook: 'Skryf in jou oefeningboek.', quiz: 'Kry 70% of meer en hierdie kamer bly verlig in die gebou.', passed: 'Jy het die vasvra geslaag. Hierdie kamer bly verlig.', sw: 'Kamerlig', win: 'Sien ’n ander tyd van die dag', slide: 'Werk met die uitstalling' }
 };
 function svg(w, ex) {
   return `<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
@@ -16,13 +16,13 @@ function svg(w, ex) {
 <g class="win" role="button" tabindex="0" aria-label="${w.win}"><rect class="wood" x="22" y="50" width="174" height="200"/><g clip-path="url(#rm-w)"><rect x="34" y="62" width="150" height="176" fill="url(#rm-s)"/><g class="sky"></g>
 <path class="hill" d="M34 212L64 188H108L126 204L158 194L184 206V238H34Z"/><g class="town"><path d="M44 238V220H64V238M74 238V212H90V238M102 238V224H130V238M142 238V216H164V238"/><g class="tw"><path d="M50 226h5v5h-5zM79 218h5v5h-5zM107 229h5v5h-5zM119 229h5v5h-5zM149 222h5v5h-5z"/></g></g></g><path class="bar" d="M109 62V238M34 148H184"/><rect class="wood" x="14" y="242" width="190" height="14"/><image class="vis" x="128" y="168" width="76" height="80"/></g>
 <g class="clock"><circle cx="70" cy="308" r="30"/><path class="hh"/><path class="mh"/></g>
-<g class="switch" role="button" tabindex="0" aria-label="${w.sw}"><rect x="122" y="262" width="76" height="92" fill="transparent"/><rect class="plate" x="134" y="270" width="52" height="76" rx="8"/><rect x="147" y="286" width="26" height="44" rx="4" fill="#26313d"/><rect class="knob" x="150" width="20" height="20" rx="3"/></g>
+<g class="switch" role="button" tabindex="0" aria-label="${w.sw}"><rect x="122" y="262" width="76" height="92" fill="transparent"/><rect class="plate" x="134" y="270" width="52" height="76" rx="8"/><rect x="147" y="286" width="26" height="44" rx="4" fill="#26313d"/><rect class="knob" x="150" y="288" width="20" height="20" rx="3"/></g>
 <rect class="wood" x="232" y="38" width="364" height="324"/><rect x="244" y="50" width="340" height="300" fill="${ex.bg}"/><g clip-path="url(#rm-x)"><g class="ex" transform="translate(244 50)"></g></g>
 <path class="cone" d="M334 26H494L640 440H188Z"/><path class="tube" d="M330 14H498V26H330Z"/>
 <path class="bench" d="M-400 440H1000V458H-400Z"/><path class="under" d="M-400 458H1000V1400H-400Z"/><path class="seam" d="M40 476H190V584H40ZM206 476H394V584H206ZM410 476H560V584H410ZM102 494H128M286 494H314M472 494H498"/>
 ${ex.on.split(' ').map((n, i) => `<image class="it" href="${ST(n)}" x="${22 + i * 116}" y="${i > 1 ? 366 : 360}" width="${i > 1 ? 80 : 86}" height="${i > 1 ? 80 : 86}"/>`).join('')}</svg>`;
 }
-let el = null, box, info, on = true, when = 0, timer, drawn = null, visit = new Set();
+let el = null, box, info = null, size, on = true, when = 0, timer, drawn = null, visit = new Set();
 const q = s => el.querySelector(s), press = (n, f) => { n.onclick = f; n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(e); } }; };
 /* Tapping the window steps through sunrise, midday, sunset and night, then back to the real time. */
 function sky() {
@@ -38,38 +38,43 @@ function fit() { // which slice of the room fits this space
 function build(host, lang, ex, strand) {
   el = host; const w = W[lang]; el.innerHTML = `<div class="rm r-${strand}">${svg(w, ex)}</div>`; box = q('.rm');
   press(q('.switch'), () => { on = !on; info.repaint(); }); press(q('.win'), () => { when = (when + 1) % 5; sky(); });
-  new ResizeObserver(fit).observe(el); fit(); sky(); clearInterval(timer); timer = setInterval(() => when || sky(), 30000);
+  if (size) size.disconnect(); size = new ResizeObserver(() => el.querySelector('.rm') && fit()); size.observe(el); fit(); sky(); clearInterval(timer); timer = setInterval(() => when || !el.querySelector('.rm') || sky(), 30000);
 }
 /* Every question of the lesson's own practice panel has its answer marked. */
 function answered() { const a = [...document.querySelectorAll('#tab-practice .mc-options')]; return a.length > 0 && a.every(x => x.querySelector('.correct,.chosen-correct,.wrong,.chosen-wrong')); }
 
 window.MLLook = { name: 'room', css: '/assets/building/lesson.css', fonts: 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap' };
+/* The lesson in this room. Computer Codex changes lesson without loading a new page, so this can change too. */
+let now = null;
+const repaint = () => { if (now && info) info.repaint(); };
+document.addEventListener('ml-rooms', repaint);
+document.addEventListener('click', e => { if (!now || !e.target.closest || !e.target.closest('.mc-opt,.quiz-opt')) return; setTimeout(() => {
+  if (!now) return; const { ref, g, file, tool } = now;
+  if (tool === 'computer-codex') return repaint(); // that quiz has a pass mark, and reports its own result
+  if (!answered()) return; const d = R.read(), x = d[ref] = d[ref] || {}; if (!x.done) { x.done = true; R.save(d); }
+  const M = window.MLResults, r = M && M.lesson(tool, +g, file); if (r && !r.done) M.finished(tool, +g, file); // some practice panels have no closing banner to report it
+  repaint(); }, 60); });
 window.MLStage = ref => {
-  const [t, g, file] = ref.split(':'), tech = t === 'tt', at = (t === 'ss' || tech) && R.find(g, file, t); if (!at) return null;
-  const own = !tech && window.MLRoom, map = (tech ? ML_TECH : ML_ROOMS)[g], tool = tech ? 'tech-tower' : 'science-sage', ex = R.exhibits[file]; if (!own && !ex) return null;
-  const all = map.flat(), id = x => R.ref(g, x), strand = tech ? file.split('/')[0] : R.FLOORS[at.floor].id;
-  const repaint = () => { if (info) info.repaint(); };
-  document.addEventListener('ml-rooms', repaint);
-  document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.mc-opt')) return; setTimeout(() => {
-    if (!answered()) return; const d = R.read(), x = d[ref] = d[ref] || {}; if (!x.done) { x.done = true; R.save(d); }
-    const M = window.MLResults, r = M && M.lesson(tool, +g, file); if (r && !r.done) M.finished(tool, +g, file); // some practice panels have no closing banner to report it
-    repaint(); }, 60); });
+  const [t, n, ...k] = ref.split(':'), file = k.join(':'), code = t === 'cc', tech = t === 'tt', at = (t === 'ss' || tech || code) && R.find(n, file, t); now = null; if (!at) return null;
+  const g = code && n === '8' && window.MLGrade && MLGrade.get() === 9 ? 9 : n, map = R.map(t)[g], tool = R.tool(t), ex = R.exhibits[file], own = t === 'ss' && window.MLRoom; if (!own && !ex) return null;
+  const all = map.flat(), id = x => R.ref(g, x), strand = tech ? file.split('/')[0] : code ? ML_CODE_FLOORS[g][at.floor][0] : R.FLOORS[at.floor].id;
+  now = { ref, g, file, tool }; visit = new Set(); info = null;
   return {
-    colour: '#ffcb45', subject: tech ? ['Tech Tower', 'Tech Tower', `/tech-tower/index.html?g=${g}`] : [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: tech ? ['Back to the Tech Tower', 'Terug na die Tech Tower'] : ['Back to the building', 'Terug na die gebou'],
-    lessons: (tech ? all : map[at.floor]).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[1], x[2]]])), split: '.try-box',
+    colour: '#ffcb45', subject: tech ? ['Tech Tower', 'Tech Tower', `/tech-tower/index.html?g=${g}`] : code ? [`Grade ${g} coding`, `Graad ${g}-kodering`, `/building.html?g=${g}&s=code`] : [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: tech ? ['Back to the Tech Tower', 'Terug na die Tech Tower'] : ['Back to the building', 'Terug na die gebou'],
+    lessons: (tech ? all : map[at.floor]).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[1], x[2]]])), split: code ? '' : '.try-box',
     slider: own ? own.slider : { steps: 100, label: [W.en.slide, W.af.slide] }, start: own ? own.start : (i, n) => n > 1 ? i / (n - 1) : .5,
     paint(host, o) {
       info = o; const w = W[o.lang], af = o.lang === 'af' ? 1 : 0, d = R.read(), e = d[ref] = d[ref] || {}, seen = new Set(e.seen || []), n0 = seen.size;
       if (o.parts.length > 2) visit.add(o.part); visit.forEach(x => seen.add(x)); if (seen.size !== n0) { e.seen = [...seen]; R.save(d); }
       const done = R.done(g, file, d, t);
       if (own) return own.paint(host, o, done, o.parts.length > 2 ? seen : new Set([0]));
-      if (el !== host) { build(host, o.lang, ex, strand); drawn = null; }
-      const now = ex.at(o.value); if (now[0] !== drawn) { drawn = now[0]; q('.ex').innerHTML = drawn; }
+      if (el !== host || host.dataset.room !== ref || !host.querySelector('.rm')) { build(host, o.lang, ex, strand); host.dataset.room = ref; drawn = null; }
+      const v = ex.at(o.value); if (v[0] !== drawn) { drawn = v[0]; q('.ex').innerHTML = drawn; }
       const k = done ? 5 : Math.max(1, Math.ceil(seen.size / o.parts.length * 5 - .01));
       el.querySelectorAll('.it').forEach((x, i) => x.classList.toggle('on', i < k));
       box.classList.toggle('open', !on); box.style.setProperty('--l', on ? (.2 + k * .075).toFixed(2) : 0); box.style.setProperty('--b', on ? (.3 + k * .14).toFixed(2) : 0);
       q('.switch').setAttribute('aria-pressed', on); q('.knob').setAttribute('y', on ? 289 : 307);
-      return /practice/.test(o.id) ? (done ? w.done : w.practice) : /explore|simulate|build/.test(o.id) ? w.explore : /workbook/.test(o.id) ? w.workbook : now[1 + af];
+      return o.quiz ? (done ? w.passed : w.quiz) : /practice/.test(o.id) ? (done ? w.done : w.practice) : /explore|simulate|build/.test(o.id) ? w.explore : /workbook/.test(o.id) ? w.workbook : v[1 + af];
     }
   };
 };
