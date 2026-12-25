@@ -1,0 +1,159 @@
+/* The Magic Lab — one layout for the tools where learners write code: Code Conjurer, Java Genie and Web Wizard.
+   <html class="cd cd-poster"> (Grades 10–12) or <html class="cd cd-room"> (Grades 8–9). Only the look lives here: every button,
+   panel and id belongs to the tool's own page. Linked with data-ml-no-theme, so light mode is written out below; the colours of
+   the code itself still come from the page and assets/theme.js. The drawings, the sky and the lamp come from coding.js. */
+html.cd{--pg:#0b0c0b;--tx:#fbf6ea;--soft:#d3d5cb;--tile:#1a1c18;--btn:#2a2d28;--btn-h:#3b3f38;--ed:#10130f;--c:#a98bff;--on:#10130f;--head:var(--c);--key:#fbf6ea;--key-tx:#10130f;--good:#7fe39a;--bad:#ff9d8f;--r:0px;--g:4px;--fig:Figtree,"Cabinet Grotesk",sans-serif;--big:"Big Shoulders",Figtree,sans-serif;--h1:900 clamp(26px,2.7vw,40px)/1 var(--big);--h2:900 32px/1 var(--big);--h3:900 23px/1.05 var(--big)}
+html.cd[data-theme=light]{--pg:#fbf6ea;--tx:#10130f;--soft:#33372f;--tile:#eee7d6;--btn:#ddd5c1;--btn-h:#cfc6ae;--ed:#fffdf6;--head:#10130f;--key:#10130f;--key-tx:#fbf6ea;--good:#17602d;--bad:#a02a18}
+html.cd.cd-room{--tile:#23211d;--btn:#37332b;--btn-h:#4a4539;--ed:#14130f;--c:#ffcb45;--on:#14202c;--key:#fff6dc;--key-tx:#14202c;--r:5px;--g:12px;--fig:"Atkinson Hyperlegible Next","Cabinet Grotesk",sans-serif;--big:"Lilita One",sans-serif;--h1:400 clamp(24px,2.5vw,36px)/1 var(--big);--h2:400 32px/1.05 var(--big);--h3:400 22px/1.15 var(--big);font-synthesis:none}
+html.cd.cd-room[data-theme=light]{--tile:#f8f1e2;--btn:#e6dabf;--btn-h:#d8c9a6;--ed:#fffdf6;--head:#1d5a3b;--key:#14202c;--key-tx:#fff6dc}
+.cd body{background:var(--pg);color:var(--tx);font-family:var(--fig);font-size:16px}
+.cd #appShell{background:var(--pg)}
+.cd button:focus-visible,.cd a:focus-visible,.cd input:focus-visible{outline:3px solid var(--tx)!important;outline-offset:2px}.cd textarea:focus-visible{outline:none}
+.cd ::-webkit-scrollbar{width:12px;height:12px}.cd ::-webkit-scrollbar-thumb{background:var(--btn-h);border-radius:0}
+
+/* The top line */
+html.cd:not(.mlp) #appHeader{display:flex;flex-wrap:nowrap;align-items:center;gap:8px 18px;min-height:62px;padding:8px 16px 8px 14px;border:0;background:var(--pg);position:relative}
+html.cd:not(.mlp) #appHeader .hdr-left{flex:1 1 auto;flex-wrap:nowrap;gap:14px;min-width:0}html.cd:not(.mlp) #appHeader .hdr-center,html.cd:not(.mlp) #appHeader :is(.mlb-home,.mlb-sep,.app-icon){display:none}
+html.cd:not(.mlp) #appHeader .hdr-right{flex:none;flex-wrap:nowrap;gap:6px}
+html.cd:not(.mlp) #appHeader h1.app-title{font:var(--h1);letter-spacing:0;color:var(--head);white-space:nowrap}html.cd:not(.mlp) #appHeader :is(.mlb-plain,.grade-badge){font:500 16px/1.2 var(--fig);color:inherit;background:none;border:0;padding:0;letter-spacing:0;text-transform:none;white-space:nowrap}
+html.cd:not(.mlp) #appHeader .mlb-back{width:auto;height:44px;padding:0 16px;border:0;border-radius:var(--r);background:var(--btn);color:var(--tx)}html.cd:not(.mlp) #appHeader .mlb-back:hover{background:var(--btn-h)}html.cd:not(.mlp) #appHeader .mlb-back svg{display:none}html.cd:not(.mlp) #appHeader .mlb-back::after{content:"Back";font:700 16px/1 var(--fig)}
+html.cd:not(.mlp) #appHeader .mlb-act{min-height:44px;padding:0 14px!important;border:0!important;border-radius:var(--r)!important;background:var(--btn)!important;color:var(--tx)!important;font:700 16px/1 var(--fig)!important;letter-spacing:0!important;white-space:nowrap}html.cd:not(.mlp) #appHeader .mlb-act:hover{background:var(--btn-h)!important}html.cd:not(.mlp) #appHeader .mlb-act.active,html.cd:not(.mlp) #appHeader #learnBtn,html.cd:not(.mlp) #appHeader #learnWebBtn{background:var(--c)!important;color:var(--on)!important}
+html.cd:not(.mlp) #appHeader .mlb-act svg{display:none}
+html.cd:not(.mlp) #appHeader .mlb-end{gap:6px}html.cd:not(.mlp) #appHeader .mlb-end>:is(.mlb-help,.ml-theme-toggle){width:44px;height:44px;border:0;border-radius:var(--r);background:none;color:inherit}html.cd:not(.mlp) #appHeader .mlb-end>:is(.mlb-help,.ml-theme-toggle):hover{background:var(--btn);color:var(--tx)}html.cd:not(.mlp) #appHeader .mlb-end svg{width:20px;height:20px}
+html.cd:not(.mlp) #appHeader .mlb-end .ml-auth-btn:not(.ml-user-chip-wrap){min-height:44px;border:0!important;border-radius:var(--r)!important;background:var(--tx)!important;color:var(--pg)!important;font:700 16px/1 var(--fig)!important}html.cd:not(.mlp) #appHeader .mlb-end .ml-auth-btn:not(.ml-user-chip-wrap) svg{display:none}
+html.cd:not(.mlp) #appHeader .ml-user-chip{border:0!important;border-radius:var(--r)!important;background:var(--btn)!important;color:var(--tx)!important;min-height:44px}
+
+/* The panels */
+.cd #mainGrid{padding:0;gap:var(--g)}
+.cd .panel{background:var(--tile);border:0;border-radius:var(--r)}
+.cd .panel-hd{border:0;padding:0 8px 0 16px;min-height:50px;gap:8px 12px;flex-wrap:wrap}
+.cd .panel-title{font:var(--h3);letter-spacing:0;color:var(--tx);white-space:nowrap}.cd .panel-title :is(svg,i){display:none}.cd .panel-title span[style]{font:500 15px/1.2 var(--fig)!important;color:var(--soft)!important}
+.cd .tab-group,.cd .preview-size-group{background:none;padding:0;gap:0;border:0}
+.cd .tab-btn{font:700 16px/1 var(--fig);color:var(--tx);min-height:44px;padding:0 13px;border-radius:var(--r)}.cd .tab-btn:hover:not(.active){background:var(--btn);color:var(--tx)}.cd .tab-btn.active{background:var(--btn);color:var(--tx);box-shadow:inset 0 -4px 0 var(--c)}
+.cd :is(.icon-btn,.size-btn){width:44px;height:44px;border:0;border-radius:var(--r);background:none;color:var(--tx);display:inline-flex;align-items:center;justify-content:center;padding:0}.cd :is(.icon-btn,.size-btn):hover{background:var(--btn);color:var(--tx)}.cd :is(.icon-btn,.size-btn) svg{width:20px!important;height:20px!important}
+.cd :is(.icon-btn,.size-btn).active{background:none;color:var(--tx);box-shadow:inset 0 -4px 0 var(--c)}
+.cd #previewSizeLabel{font:500 15px/1 var(--fig)!important;color:var(--soft)!important}
+.cd :is(.editor-wrap,#examplesPanel,#referencePanel,#consoleOutput,#inspectorBody,#outputWindow){background:var(--ed)!important}
+.cd :is(#lineNumbers,#highlightLayer,#codeEditor,.line-numbers,.highlight-layer,.code-editor){font-size:15px;line-height:24px}
+.cd :is(#lineNumbers,.line-numbers){background:none;border:0;color:var(--soft)}.cd :is(#codeEditor,.code-editor){caret-color:var(--tx)}
+.cd .actions-row{border:0;padding:0;gap:var(--ag,4px);background:var(--ag-bg,var(--pg));padding-top:var(--ag,4px)}
+.cd .act-btn{min-height:54px;border:0;border-radius:0;box-shadow:none;font:700 18px/1 var(--fig);letter-spacing:0;background:var(--btn);color:var(--tx);transform:none!important}.cd .act-btn:hover{background:var(--btn-h);box-shadow:none}.cd .act-btn svg{width:18px!important;height:18px!important}.cd :is(.btn-reset,.btn-stop) svg{display:none}
+.cd .act-btn.btn-run{background:var(--c);color:var(--on)}.cd .act-btn.btn-run:hover{background:var(--c);filter:brightness(1.1)}.cd .btn-run svg{fill:currentColor}
+.cd .act-btn:disabled{opacity:.5}
+.cd :is(#consoleOutput,#outputWindow){font-size:16px;line-height:26px;padding:14px 18px;color:var(--tx);border-radius:0}.cd #outputWindow p[style]{color:var(--tx)!important}.cd :is(.con-out){color:var(--tx)}.cd .con-info{color:var(--soft);font-style:normal}.cd .con-err{color:var(--bad)}
+.cd #consoleOutput>.con-info:first-child{font-family:var(--fig)}
+.cd #inputRow{border:0;padding:0;gap:0;background:var(--key);color:var(--key-tx);flex-wrap:nowrap}.cd #inputRow label{font:700 17px/1 var(--fig);color:inherit;padding:0 14px 0 18px}.cd #inputField{background:none;border:0;border-radius:0;color:inherit;font-size:17px;min-height:56px;min-width:0}.cd #inputField::placeholder{color:inherit;opacity:.75}.cd #inputSubmit{border:0;border-radius:0;background:var(--c);color:var(--on);font:700 17px/1 var(--fig);min-height:56px;padding:0 22px}
+.cd #inspectorBody{font-size:15px;line-height:26px;padding:8px 18px 12px}.cd #inspectorBody span[style]{font:500 16px/1.5 var(--fig)!important;color:var(--soft)!important}.cd .var-row{border:0}.cd :is(.var-type,.var-name,.var-val){color:var(--tx)}.cd .var-name{font-weight:700}.cd .var-type{color:var(--soft);min-width:74px}
+.cd .cheat-list{padding:0 18px 12px!important}.cd .cheat-row{border:0;padding:5px 0;gap:14px;flex-wrap:wrap}.cd .cheat-cmd{font-size:15px!important;min-width:0;flex-shrink:1;overflow-wrap:anywhere;color:var(--tx);white-space:normal}.cd .cheat-desc{font:400 16px/1.35 var(--fig)!important;color:var(--soft)!important}
+.cd .ex-item{border:0;padding:13px 18px;font-family:var(--fig)}.cd .ex-item:hover{background:var(--btn)}.cd .ex-item h3{font:700 18px/1.3 var(--fig);color:var(--tx);margin:0;display:flex;justify-content:space-between;gap:14px}.cd .ex-item p{font:400 16px/1.4 var(--fig);color:var(--soft)}
+.cd .diff{font:500 15px/1.5 var(--fig);letter-spacing:0;text-transform:none;background:none;color:var(--soft);padding:0;margin:0;flex:none}
+.cd .app-footer{height:32px;font:400 14px/1 var(--fig);letter-spacing:0;color:var(--soft);background:none;border:0}
+.cd .splitter::after,.cd .pane-split::after{background:var(--btn-h)}.cd .splitter:is(:hover,.dragging,:focus-visible)::after{background:var(--c)}
+
+/* Phones: one screen at a time, chosen at the bottom */
+@media(max-width:860px){
+ .cd :is(#lineNumbers,#highlightLayer,#codeEditor,.line-numbers,.highlight-layer,.code-editor){font-size:16px;line-height:26px}
+ .cd #mobileTabBar{background:var(--pg);border:0;gap:4px;padding-top:4px}.cd .mobile-tab-btn{flex-direction:row;justify-content:center;min-height:56px;padding:0 6px;font:700 17px/1 var(--fig);background:var(--btn);color:var(--tx)}.cd .mobile-tab-btn svg{display:none}.cd .mobile-tab-btn.active{background:var(--c);color:var(--on)}
+ .cd .app-footer{display:none}
+ html.cd:not(.mlp) #appHeader{flex-wrap:wrap;gap:6px 10px;padding:6px 10px;justify-content:space-between}html.cd:not(.mlp) #appHeader .hdr-left{flex:1 1 100%;justify-content:flex-start}html.cd:not(.mlp) #appHeader .hdr-right{flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap;gap:5px}html.cd:not(.mlp) #appHeader .mlb-end{margin-left:auto;gap:2px}
+ html.cd:not(.mlp) #appHeader :is(.mlb-plain,.grade-badge){display:none}html.cd:not(.mlp) #appHeader h1.app-title{font-size:27px!important}
+ html.cd:not(.mlp) #appHeader .mlb-act.mlb-ico{width:auto;padding:0 11px!important;font-size:15.5px!important;min-height:44px}
+}
+@media(max-width:640px){html.cd:not(.mlp) #appHeader .mlb-act.mlb-ico span{display:inline!important}}
+@media(max-width:860px){.cd .panel-title{white-space:normal}.cd #previewSizeLabel{min-width:172px}.cd .ml-theme-toggle.is-floating{left:8px;bottom:70px;width:44px;height:44px;border:0;border-radius:var(--r);background:var(--btn);color:var(--tx)}.cd-room #sky :is(path,circle[r="22"]){display:none}}
+@media(max-width:480px){.cd-poster:not(.mlp) #appHeader .mlb-act.mlb-ico{padding:0 9px!important}html.cd-poster:not(.mlp) #appHeader .mlb-end{gap:0}html.cd-poster:not(.mlp) #appHeader .mlb-end>:is(.mlb-help,.ml-theme-toggle){width:36px}html.cd-poster:not(.mlp) #appHeader .mlb-end .ml-auth-btn:not(.ml-user-chip-wrap){padding:0 10px!important;font-size:15.5px!important}}
+/* Help */
+html.cd.cd #ml-welcome{background:rgba(8,9,11,.82)}html.cd.cd #ml-welcome .mw-card{max-width:600px;border:0;border-radius:var(--r);box-shadow:none;background:var(--pg);color:var(--tx);font:400 17px/1.5 var(--fig);padding:26px 30px}
+html.cd.cd #ml-welcome .mw-kicker{display:none}html.cd.cd #ml-welcome h2{font:var(--h2);font-size:38px;letter-spacing:0;color:var(--head);margin:0 50px 6px 0}html.cd.cd #ml-welcome .mw-grade{font:500 17px/1.3 var(--fig);color:var(--soft)}html.cd.cd #ml-welcome .mw-close{width:44px;height:44px;border:0;border-radius:var(--r);background:var(--btn);color:var(--tx);font-size:22px}
+html.cd.cd #ml-welcome .mw-tabs{border:0;padding:0;border-radius:0}html.cd.cd #ml-welcome .mw-tab{font:700 16px/1 var(--fig);min-height:44px;padding:0 16px;border-radius:var(--r);background:var(--btn);color:var(--tx)}html.cd.cd #ml-welcome .mw-tab[aria-selected=true],html.cd.cd #ml-welcome .mw-go{background:var(--c);color:var(--on)}
+html.cd.cd #ml-welcome li{grid-template-columns:30px minmax(0,1fr)}html.cd.cd #ml-welcome li::before{border:0;width:auto;height:auto;align-items:flex-start;justify-content:flex-start;font:var(--h3);font-size:27px;color:var(--head)}html.cd.cd #ml-welcome li b{font-size:18px;color:var(--tx)}html.cd.cd #ml-welcome li span{font-size:17px;color:var(--soft)}html.cd.cd #ml-welcome .mw-note{font-size:15px;color:var(--soft)}html.cd.cd #ml-welcome .mw-go{flex:none;border:0;border-radius:var(--r);font:700 18px/1 var(--fig);min-height:50px;padding:0 24px}
+/* "Restored your last program" */
+.cd #wa-restore-toast{bottom:52px!important;padding:10px 8px 10px 18px!important;gap:10px!important;border:0!important;border-radius:var(--r)!important;box-shadow:none!important;background:var(--key)!important;color:var(--key-tx)!important;font:700 16px/1.3 var(--fig)!important;white-space:nowrap}.cd #wa-restore-toast button{min-height:44px;border:0!important;border-radius:var(--r)!important;color:inherit!important;font:700 16px/1 var(--fig)!important;padding:0 14px!important;background:none!important}.cd #wa-restore-toast #wa-restore-fresh{background:var(--c)!important;color:var(--on)!important}
+@media(max-width:860px){.cd #wa-restore-toast{bottom:70px!important}}@media(max-width:359px){.cd #previewSizeLabel{min-width:0;width:100%;padding:0 4px 8px}.cd .preview-size-group{flex-wrap:wrap}}@media(max-width:400px){.cd #wa-restore-toast{white-space:normal;width:calc(100% - 20px);box-sizing:border-box;justify-content:space-between}}
+
+/* ── Grades 10–12: posters. Code Conjurer. ── */
+.cd-poster #mainGrid{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.cd-poster #leftCol,.cd-poster #rightCol{gap:var(--g)}
+.cd-poster #cheatPanel{max-height:27%;display:flex}.cd-poster .cheat-list{max-height:none;flex:1;min-height:0}
+.cd-poster #gradeSelectorBar{padding:0;border:0;background:none;height:clamp(110px,19vh,164px)}.cd-poster .grade-sel-label,.cd-poster #openLessonsBtn{display:none!important}
+.cd-poster .grade-pill-group{flex:1;height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.cd-poster .grade-pill{--ik:var(--c);--pp:var(--tx);--g0:var(--tile);border:0!important;border-radius:0;padding:0 14px 0 0;background:var(--tile)!important;color:var(--tx)!important;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;gap:0 12px;align-items:center;text-align:left;font:500 16px/1.25 var(--fig);overflow:hidden;height:100%}
+.cd-poster .grade-pill svg{grid-row:1/-1;width:100%;height:100%;min-height:0}.cd-poster .grade-pill b{grid-row:2;grid-column:2;font:900 29px/1 var(--big)}.cd-poster .grade-pill span{grid-row:3;grid-column:2}
+.cd-poster .grade-pill.mine{--ik:#10130f;--pp:#fbf6ea;--g0:var(--c);background:var(--c)!important;color:#10130f!important}.cd-poster[data-theme=light] .grade-pill:not(.mine){--ik:#4b3d72}.cd-poster .grade-pill:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:3px}
+.cd-poster .actions-row{grid-template-columns:2fr 1fr 1fr}
+@media(max-width:860px){.cd-poster #mainGrid{grid-template-columns:minmax(0,1fr);padding:0}.cd-poster #cheatPanel{max-height:32%}}
+
+/* ── Grades 8–9: a room. Java Genie and Web Wizard. The lamp comes on when the code runs. ── */
+.cd-room{--t:.34;--day:1;--wood:color-mix(in srgb,#c98a4b calc(35% + var(--t)*65%),#1d130b);--wall:color-mix(in srgb,#9a5284 calc(var(--t)*100%),#1b0b16)}.cd-room[data-theme=light]{--t:.72}.cd-room.cd-lit{--t:.72}.cd-room.cd-lit[data-theme=light]{--t:1}
+.cd-room #appShell{background:var(--wall);transition:background-color .6s}
+html.cd-room:not(.mlp) #appHeader{background:linear-gradient(var(--s1,#3f9bdc),var(--s2,#7cc0ec) 60%,var(--s3,#cdeaf8));color:var(--ink,#101116);border-bottom:12px solid var(--wood);min-height:78px;transition:border-color .6s}
+.cd-room #appHeader>#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.cd-room #appHeader>div{position:relative}.cd-room #sky g>path:first-child:not(:only-child){display:none}
+html.cd-room:not(.mlp) #appHeader h1.app-title{color:inherit}
+html.cd-room:not(.mlp) #appHeader .mlb-act:not(#learnBtn,#learnWebBtn,.active),html.cd-room:not(.mlp) #appHeader .mlb-back{background:#fff6dc!important;color:#14202c!important}html.cd-room:not(.mlp) #appHeader .mlb-act:hover:not(#learnBtn,#learnWebBtn,.active),html.cd-room:not(.mlp) #appHeader .mlb-back:hover{background:#fff!important}
+html.cd-room:not(.mlp) #appHeader .mlb-end>:is(.mlb-help,.ml-theme-toggle){color:inherit}html.cd-room:not(.mlp) #appHeader .mlb-end>:is(.mlb-help,.ml-theme-toggle):hover{background:#fff6dc;color:#14202c}
+html.cd-room:not(.mlp) #appHeader .mlb-end .ml-auth-btn:not(.ml-user-chip-wrap),html.cd-room:not(.mlp) #appHeader .ml-user-chip{background:#14202c!important;color:#fff!important}
+.cd-room #mainGrid{padding:14px 18px 12px;gap:0}
+.cd-room .panel{box-shadow:none}.cd-room .panel :is(.actions-row){--ag-bg:var(--tile)}
+.cd-room :is(#editorPanel,#leftCol.panel){border:9px solid #14202c;border-radius:9px}
+.cd-room :is(#canvasPanel,#previewPanel){border:13px solid var(--wood);border-radius:3px;transition:border-color .6s}
+.cd-room #outputPanel{border:9px solid var(--wood);border-radius:3px;transition:border-color .6s}
+.cd-room .splitter-v{width:16px}.cd-room .splitter-h{height:14px}.cd-room .splitter::after{background:color-mix(in srgb,var(--wall) 60%,#fff)}.cd-room #resizeHandle{background:none}.cd-room #resizeHandle:is(:hover,.dragging){background:var(--c)}
+.cd-room .app-footer{background:var(--wood);color:#0a0d12;height:34px;border-top:4px solid color-mix(in srgb,var(--wood) 80%,#000);transition:background-color .6s}.cd-room:not(.cd-lit):not([data-theme=light]) .app-footer{color:#fff}.cd .app-footer a{color:inherit}
+.cd-room .speed-slider{min-width:0}.cd-room .ctrl-row{border:0;padding:8px 14px 10px;gap:12px}.cd-room .ctrl-row>svg{display:none}.cd-room :is(.ctrl-label,.speed-tag){font:700 16px/1 var(--fig);color:var(--tx)}.cd-room .speed-value{font:700 16px/1 var(--fig);color:var(--tx);min-width:52px;text-align:right}
+.cd-room .speed-slider{-webkit-appearance:auto;appearance:auto;background:none;accent-color:var(--c);height:28px}
+.cd-room .readouts{gap:4px 14px}.cd-room .readout{font:500 15px/1.3 var(--fig);background:none;border:0;padding:0;color:var(--tx)}
+.cd-room .board-size{font:500 16px/1.2 var(--fig);color:var(--tx);padding:0 16px 10px;gap:6px 8px}.cd-room .board-size input[type=number]{width:76px;min-height:42px;border:0;border-radius:var(--r);background:var(--key);color:var(--key-tx);font:700 16px/1 var(--fig);padding:0 10px}.cd-room .bs-btn{min-height:42px;padding:0 14px;border:0;border-radius:var(--r);background:var(--btn);color:var(--tx);font:700 16px/1 var(--fig)}.cd-room .bs-btn:hover{background:var(--btn-h);color:var(--tx)}.cd-room .bs-note{color:var(--tx)}
+.cd-room .canvas-outer{margin:0;border:0;border-radius:0;width:100%;max-height:none;flex:1 1 0;min-height:0;aspect-ratio:auto!important}
+.cd-room .stop-btn{min-height:42px;border:0;border-radius:var(--r);background:#b8341f;color:#fff;font:700 16px/1 var(--fig);padding:0 16px}
+/* Web Wizard */
+.cd-room .preview-outer{border:0;border-radius:0;margin:0}.cd-room .browser-bar{border-radius:0}.cd-room .browser-url{font:500 15px/1.4 var(--fig)}
+.cd-room #statusBar{background:none;border:0;color:#fff;font:500 15px/1 var(--fig);padding:0 22px 10px}.cd-room #statusBar span{color:#fff!important}
+.cd-room .file-bar{background:var(--tile);border:0;min-height:46px;padding:0 6px 0 16px}.cd-room .file-name{font:700 17px/1 var(--fig);color:var(--tx)}.cd-room :is(.file-kind,.link-status){font:500 15px/1 var(--fig);background:none;border:0;padding:0;color:var(--soft)}.cd-room .link-status.linked{color:var(--good)}.cd-room .link-status.unlinked{color:var(--bad)}.cd-room .file-save{min-height:42px;border:0;border-radius:var(--r);background:var(--btn);color:var(--tx);font:700 15px/1 var(--fig)!important;padding:0 12px}.cd-room .file-save svg{display:none}
+.cd-room .css-hint{background:var(--key);color:var(--key-tx);border:0;font:500 16px/1.35 var(--fig);padding:9px 16px;gap:8px 12px}.cd-room .css-hint>span{flex:1 1 220px}.cd-room .css-hint :is(span,code){color:inherit;background:none;font-size:1em}.cd-room .css-hint code{font-size:.95em}.cd-room .css-hint button{border:0;border-radius:var(--r);background:var(--c);color:var(--on);font:700 16px/1.1 var(--fig);min-height:44px;padding:0 14px}
+
+/* The lessons and challenges that open over the room */
+.cd-room :is(#tutorialOverlay,#advancedOverlay,#webTutorialOverlay,#challengesOverlay){background:var(--wall)!important;padding:0!important;align-items:stretch!important;justify-content:center;overflow:hidden!important}
+.cd-room :is(#tutorialBox,#advancedBox,#webTutorialBox,#challengesBox){width:min(920px,100%)!important;max-width:none!important;max-height:none!important;height:100%;margin:0!important;align-self:stretch!important;background:var(--pg)!important;border:solid var(--wood)!important;border-width:0 14px!important;border-radius:0!important;box-shadow:none!important;display:flex;flex-direction:column}
+html.cd-room{--pg:#17150f}html.cd-room[data-theme=light]{--pg:#fdf8ea}
+.cd-room :is(#tutorialHeader,#webTutHdr,#challengesHeader,#advancedBox>div:first-child){padding:16px 18px 6px clamp(18px,4vw,44px)!important;border:0!important;background:none}
+.cd-room :is(#tutorialHeader,#webTutHdr,#challengesHeader,#advancedBox>div:first-child) h2{font:var(--h2)!important;color:var(--tx)!important;letter-spacing:0}
+.cd-room :is(.tut-close,.wt-close,.chal-close){width:46px;height:46px;border:0;border-radius:var(--r);background:var(--btn);color:var(--tx);font-size:20px}.cd-room :is(.tut-close,.wt-close,.chal-close):hover{background:var(--btn-h)}
+.cd-room :is(#tutorialProgress,#advancedProgress,#webTutProgress){padding:4px clamp(18px,4vw,44px) 8px!important;gap:0!important;flex-wrap:wrap}
+.cd-room :is(.tut-dot,.wt-dot){width:26px;height:28px;border-radius:0;background:none!important;transform:none!important;display:grid;place-items:center}.cd-room :is(.tut-dot,.wt-dot)::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--btn-h)}.cd-room :is(.tut-dot,.wt-dot).done::after{background:color-mix(in srgb,var(--c) 55%,var(--pg))}.cd-room :is(.tut-dot,.wt-dot).active::after{background:var(--c);width:20px;height:20px}.cd-room[data-theme=light] :is(.tut-dot,.wt-dot).active::after{box-shadow:0 0 0 3px #14202c}
+.cd-room :is(#tutorialStepLabel,#advancedStepLabel,#webTutStepLabel){font:500 16px/1 var(--fig)!important;color:var(--soft)!important}
+.cd-room :is(#tutorialSlides,#webTutSlides,#challengesBody,#advancedSlides){flex:1;min-height:0;overflow:auto}
+.cd-room :is(.tut-slide,.wt-slide){padding:18px clamp(18px,4vw,44px) 40px;animation:none;max-width:800px}.cd-room #challengesBody{padding:6px clamp(18px,4vw,44px) 40px}
+.cd-room :is(.tut-slide,.wt-slide) h3{font:400 clamp(30px,3.2vw,42px)/1.06 var(--big);letter-spacing:0;color:var(--head);margin:0 0 18px;display:block;text-wrap:balance}.cd-room :is(.step-num,.sn){display:none!important}
+.cd-room :is(.tut-slide,.wt-slide) :is(p,li,ul,ol),.cd-room #challengesBody>p{font:400 19px/1.55 var(--fig)!important;color:var(--tx)!important}.cd-room :is(.tut-slide,.wt-slide) p,.cd-room #challengesBody>p{margin-bottom:16px!important}.cd-room :is(.tut-slide,.wt-slide) :is(ul,ol){margin:0 0 18px!important;padding-left:24px!important}.cd-room :is(.tut-slide,.wt-slide) li{margin-bottom:6px}
+.cd-room :is(.tut-slide,.wt-slide,#challengesBody) :is(p,li,ul) :is(strong,em){color:inherit!important;font-weight:700;font-style:normal}
+.cd-room :is(.tut-code,.wt-code,.fill-code){font-size:16px;line-height:26px;background:var(--ed);border:0;border-radius:var(--r);padding:16px 18px;margin-bottom:18px}.cd-room[data-theme=light] :is(.tut-code,.wt-code,.fill-code){background:#f8f1df}.cd-room:not([data-theme=light]) :is(.tut-code,.wt-code,.fill-code){background:#25221b}
+.cd-room :is(.tut-slide,.wt-slide,.chal-card) code{font-size:.9em;background:var(--btn);border:0;border-radius:3px;padding:2px 6px;color:var(--tx);overflow-wrap:anywhere}
+.cd-room :is(.tut-callout,.wt-callout){background:var(--key)!important;color:var(--key-tx)!important;border:0!important;border-radius:var(--r);font:500 18px/1.5 var(--fig);padding:16px 20px;margin:18px 0}.cd-room :is(.tut-callout,.wt-callout) *{color:inherit!important}.cd-room :is(.tut-callout,.wt-callout) code{background:color-mix(in srgb,var(--key-tx) 14%,transparent)}
+.cd-room :is(.tut-quiz,.tutorial-quiz,.tut-fill-blank,.tut-parsons,.wt-quiz){background:var(--tile);border:0;border-radius:var(--r);padding:20px 22px;margin:20px 0}
+.cd-room :is(.tut-quiz h4,.quiz-question,.wt-quiz>p,.tut-fill-blank>p,.tut-parsons>p){font:700 19px/1.4 var(--fig)!important;color:var(--tx)!important;margin-bottom:12px}
+.cd-room :is(.quiz-btn,.quiz-option,.wt-quiz-btn,.fill-token,.parsons-tile,.parsons-reset,.parsons-check,.tut-action-btn,.wt-load-btn){border:0;border-radius:var(--r);background:var(--btn);color:var(--tx);font:700 17px/1.3 var(--fig);min-height:48px;padding:8px 18px;transform:none!important}.cd-room :is(.fill-token,.parsons-tile){font-family:"JetBrains Mono",monospace;font-weight:500;font-size:16px;white-space:pre-wrap}
+.cd-room :is(.quiz-btn,.quiz-option,.wt-quiz-btn,.fill-token,.parsons-tile,.parsons-reset,.tut-action-btn,.wt-load-btn):hover:not(:disabled,.correct,.wrong){background:var(--btn-h)}.cd-room :is(.parsons-check){background:var(--c);color:var(--on)}
+.cd-room .parsons-answer{background:var(--ed);border:3px dashed var(--btn-h);border-radius:var(--r);min-height:60px;padding:8px}.cd-room .fill-slot{height:auto;min-height:26px;background:var(--btn);border:0;border-bottom:3px solid var(--c);color:var(--tx);border-radius:0}
+.cd-room :is(.quiz-option,.wt-quiz-btn,.quiz-btn):is(.correct,.quiz-correct),.cd-room :is(.parsons-tile.correct-pos,.fill-slot.filled.correct){background:#1f7a43;color:#fff}.cd-room :is(.quiz-option,.wt-quiz-btn,.quiz-btn):is(.wrong,.quiz-wrong),.cd-room :is(.parsons-tile.wrong-pos,.fill-slot.wrong){background:#a5341f;color:#fff}
+.cd-room :is(.quiz-feedback,.fill-feedback,.parsons-feedback,.wt-feedback){font:700 17px/1.45 var(--fig);color:var(--tx)}.cd-room :is(.quiz-feedback.quiz-correct,.quiz-feedback.correct,.fill-feedback.correct,.parsons-feedback.correct,.wt-feedback.correct){color:var(--good)}.cd-room :is(.quiz-feedback.quiz-wrong,.quiz-feedback.wrong,.fill-feedback.wrong,.parsons-feedback.wrong,.wt-feedback.wrong){color:var(--bad)}
+.cd-room .err-line span[style]{color:var(--bad)!important}.cd-room .err-line{border-left:0;background:color-mix(in srgb,#e2563f 30%,transparent);margin:0;padding:0}
+.cd-room :is(#tutorialNav,#webTutNav,#advancedNav,#advancedBox>div:last-child){padding:12px clamp(18px,4vw,44px)!important;border:0!important;background:var(--pg)}
+.cd-room :is(.tut-nav-btn,.wt-nav-btn){min-height:52px;padding:0 24px;border:0!important;border-radius:var(--r);background:var(--btn)!important;color:var(--tx)!important;font:700 18px/1 var(--fig);box-shadow:none!important}.cd-room :is(#tutNext,#tutTryBtn,#webTutNext,#webTutFinish,#advNext,#advTryBtn){background:var(--c)!important;color:var(--on)!important}
+/* The wall beside a lesson */
+.cd-room .cd-shelf{position:absolute;top:0;bottom:0;width:calc((100vw - 920px)/2);display:none;flex-direction:column;justify-content:space-evenly;align-items:center;pointer-events:none}.cd-room .cd-shelf.l{left:0}.cd-room .cd-shelf.r{right:0}
+.cd-room .cd-shelf>div{width:min(74%,240px);text-align:center;border-bottom:14px solid var(--wood)}.cd-room .cd-shelf img{width:min(74%,150px);display:block;margin:0 auto -4px}
+@media(min-width:1240px) and (min-height:560px){.cd-room .cd-shelf{display:flex}}
+.cd-room .tut-quiz .quiz-feedback{color:var(--tx)!important}.cd-room .quiz-btn{outline:none!important}.cd-room .quiz-btn:focus-visible{outline:3px solid var(--tx)!important}
+.cd-room .chal-load{min-height:48px;width:100%;border:0!important;border-radius:var(--r);background:var(--c)!important;color:var(--on)!important;font:700 17px/1 var(--fig);display:flex;align-items:center;justify-content:center}.cd-room .chal-load :is(svg,i){display:none}.cd-room .chal-actions{margin-top:auto}
+.cd-room .tut-slide div[style*="font-size"]{font:500 16px/1.4 var(--fig)!important;color:var(--soft)!important}
+/* The paper stays white and the page being built keeps its own colours, in both themes */
+.cd-room .canvas-outer{background:#f8faff!important}.cd-room #previewFrame{background:#fff!important}
+@media(min-width:701px){.cd-room :is(.tut-slide,.wt-slide) code{white-space:nowrap}}
+@media(max-height:700px) and (min-width:861px){.cd-room.cd .panel-hd{min-height:44px}.cd-room .file-bar{min-height:40px}.cd-room .file-save{min-height:40px}.cd-room .act-btn{min-height:48px}.cd-room #cssHint{font-size:15px!important;padding:6px 12px}.cd-room .css-hint button{min-height:40px}.cd-room #mainGrid{padding:8px 14px}}
+/* Challenges */
+.cd-room .chal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cd-room .chal-card{background:var(--tile);border:0;border-radius:var(--r);padding:20px 22px;gap:10px}.cd-room .chal-title{font:400 25px/1.1 var(--big);color:var(--tx)}
+.cd-room :is(.chal-num,.chal-diff,.chal-lines){font:500 16px/1.3 var(--fig);letter-spacing:0;text-transform:none;background:none!important;border:0!important;padding:0;margin:0;color:var(--soft)!important}.cd-room .chal-diff{margin-left:12px}
+.cd-room .chal-desc,.cd-room .chal-clues :is(ul,li){font:400 17px/1.5 var(--fig);color:var(--tx)}.cd-room .chal-clues{background:none;border:0;padding:0}.cd-room .chal-clues-title{font:700 17px/1.3 var(--fig);letter-spacing:0;text-transform:none;color:var(--head)}.cd-room .chal-clues ul{padding-left:20px}.cd-room .chal-clues li{margin-bottom:5px}
+@media(max-width:1180px){html.cd-room:not(.mlp) #appHeader .mlb-plain,html.cd-poster:not(.mlp) #appHeader .mlb-plain{display:none}html.cd:not(.mlp) #appHeader .mlb-act{padding:0 11px!important}}
+@media(max-width:860px){.cd-room #mainGrid{padding:8px;gap:0;grid-template-columns:minmax(0,1fr)!important}html.cd-room:not(.mlp) #appHeader{border-bottom-width:8px;min-height:0}.cd-room :is(#editorPanel,#leftCol.panel,#outputPanel,#canvasPanel,#previewPanel){border-width:6px}.cd-room #outputPanel{margin-top:8px;flex:0 0 auto}.cd-room .editor-wrap{height:auto;flex:1 1 auto;min-height:240px}.cd-room :is(#tutorialBox,#advancedBox,#webTutorialBox,#challengesBox){border-width:0!important}.cd-room #statusBar{display:none}.cd-room .panel-hd{padding:4px 6px 4px 12px}}
+@media(max-width:700px){.cd-room .chal-grid{grid-template-columns:minmax(0,1fr)}.cd-room :is(.tut-slide,.wt-slide) :is(p,li,ul,ol){font-size:18px!important}}
+@media(prefers-reduced-motion:reduce){.cd-room *{transition:none!important}}

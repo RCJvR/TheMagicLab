@@ -28,7 +28,7 @@
         ['Use it for the PAT', 'It runs real Java in the browser, so learners can practise the practical without installing anything.']] },
     'java-genie': { name: 'Java Genie', grade: 'Grade 8–9', steps: [
         ['Open Learn Java', 'The guided tutorial starts from your first line of Java and builds up to loops and methods.'],
-        ['Write code, watch it draw', 'Type turtle commands in the editor and press Run code. The turtle draws your program on the board.'],
+        ['Write code, watch it draw', 'Type pen commands in the editor and press Run code. The pen draws your program on the board.'],
         ['Try a challenge', 'Challenges ask you to draw a shape with as little code as you can. Save and Load keep your programs.']],
       teach: [
         ['Run an example first', 'Open Examples, run the star or the house on the board, and change one number together.'],

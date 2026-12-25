@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="cd cd-poster">
 <head>
 <script src="/assets/theme.js"></script>
 <script src="/assets/posters/lesson.js"></script>
@@ -546,6 +546,10 @@
   </style>
 
 <style>.app-footer{flex-shrink:0;height:26px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-3, rgba(226,232,240,0.52));border-top:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.15);letter-spacing:0.02em;}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/coding/coding.css" data-ml-no-theme>
+<script src="/assets/my-grade.js"></script>
+<script defer src="/assets/coding/coding.js"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -735,9 +739,7 @@ public class HelloWorld {
             <i data-lucide="trash-2" style="width:13px;height:13px;"></i>
           </button>
         </div>
-        <div id="consoleOutput">
-          <span class="con-info">Ready. Press Run to execute your program.</span>
-        </div>
+        <div id="consoleOutput"><span class="con-info">Ready. Press Run to execute your program.</span></div>
         <!-- Input row (shown when program requests input) -->
         <div id="inputRow" class="hidden">
           <label for="inputField">⌨ Input:</label>
@@ -1376,7 +1378,8 @@ function updateInspector(env) {
   for (const [name, val] of Object.entries(vars)) {
     if (name === 'args') continue;
     const type = Array.isArray(val) ? 'array' : val === null ? 'null' : typeof val;
-    const display = Array.isArray(val) ? '[' + val.slice(0,8).join(', ') + (val.length>8?'...':'')+']' : String(val);
+    const text = v => Array.isArray(v) ? '[' + v.slice(0,8).map(text).join(', ') + (v.length>8?', ...':'') + ']' : v && typeof v === 'object' ? 'object' : String(v);
+    const display = text(val).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     html += `<div class="var-row"><span class="var-type">${type}</span><span class="var-name">${name}</span><span class="var-val">${display}</span></div>`;
   }
   inspectorBody.innerHTML = html;

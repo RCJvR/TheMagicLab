@@ -543,7 +543,7 @@ class JavaInterpreter {
     if (!mainClass) throw { message: 'No class found.' };
     const mainMethod = mainClass.methods.find(m => m.name === 'main' && m.mods.includes('static'));
     if (!mainMethod) throw { message: 'No public static void main(String[] args) found.' };
-    const env = new Env(null);
+    const env = this._lastEnv = new Env(null); // kept for the variable inspector
     env.set('args', []);
     await this.execBlock(mainMethod.body, env, mainClass.name);
   }

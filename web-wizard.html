@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- © 2026 Ruhan Janse van Rensburg. All rights reserved. -->
-<html lang="en">
+<html lang="en" class="cd cd-room">
 <head>
 <script src="/assets/theme.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
@@ -579,6 +579,10 @@
 </style>
 
 <style>.app-footer{flex-shrink:0;height:26px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-3, rgba(226,232,240,0.52));border-top:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.15);letter-spacing:0.02em;}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/coding/coding.css" data-ml-no-theme>
+<script defer src="/assets/building/data.js"></script>
+<script defer src="/assets/coding/coding.js"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -613,7 +617,7 @@
   <div id="ml-main" tabindex="-1"></div>
 
   <!-- Main -->
-  <div id="mainGrid" style="grid-template-columns: 420px 4px 1fr;">
+  <div id="mainGrid" style="grid-template-columns: 480px 14px 1fr;">
 
     <!-- Left: editor -->
     <div id="leftCol" class="panel">
@@ -719,7 +723,7 @@
           <label for="cssEditor" class="sr-only">CSS code editor (style.css)</label>
           <div id="cssLineNumbers" class="line-numbers"></div>
           <div id="cssHighlightLayer" class="highlight-layer" aria-hidden="true"></div>
-          <textarea id="cssEditor" class="code-editor" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="/* Your styles go here, e.g.\n\nh1 {\n  color: #4f46e5;\n} */"></textarea>
+          <textarea id="cssEditor" class="code-editor" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="/* Your styles go here, e.g.&#10;&#10;h1 {&#10;  color: #4f46e5;&#10;} */"></textarea>
         </div>
       </div>
       </div>
@@ -1908,7 +1912,7 @@ document.addEventListener('mousemove', e => {
   if (!dragging) return;
   const delta   = e.clientX - dragStartX;
   const newW    = Math.max(280, Math.min(800, dragStartW + delta));
-  mainGrid.style.gridTemplateColumns = `${newW}px 4px 1fr`;
+  mainGrid.style.gridTemplateColumns = `${newW}px 14px 1fr`;
   applyPreviewSize();
 });
 document.addEventListener('mouseup', () => {
@@ -1993,7 +1997,7 @@ function setExtCss(on) {
     // Give the editor column a little more room for two files, unless the
     // learner has already dragged it wider.
     const w = parseInt(mainGrid.style.gridTemplateColumns);
-    if (window.innerWidth > 1100 && w < 500) mainGrid.style.gridTemplateColumns = '500px 4px 1fr';
+    if (window.innerWidth > 1100 && w < 500) mainGrid.style.gridTemplateColumns = '520px 14px 1fr';
     editorTab.click();
   }
   updateLinkStatus();
