@@ -19,6 +19,9 @@ never by hand.
 - Each tool's icon is its drawing from the homepage (`assets/home/objects.js`).
   `scripts/build-subject-icons.js` turns the drawings into the browser tab icons
   in `assets/subjects/`; run it again after changing a drawing or colour.
+  Tool headers, the pages in `tools/` and the link preview pictures use the same
+  files, not a line symbol. A page that belongs to no tool takes `logo-tab.svg`.
+  After redrawing a link preview, raise its number in `scripts/seo-build.py`.
 
 ## Principles
 

@@ -15,13 +15,13 @@
 <meta property="og:title" content="Timer Talisman — exam and study timer | The Magic Lab">
 <meta property="og:description" content="A free exam and study timer for classrooms: Pomodoro, countdown, clock, stopwatch and an exam timer with reading time, subject, date and instructions. Analogue or digital, in your own colours and fonts.">
 <meta property="og:url" content="https://themagiclab.co.za/timer-talisman.html">
-<meta property="og:image" content="https://themagiclab.co.za/assets/og-card.png">
+<meta property="og:image" content="https://themagiclab.co.za/assets/og-card.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /ml-seo -->
-<link rel="icon" type="image/svg+xml" href="assets/logo-tab.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/subjects/timer-talisman.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -43,7 +43,6 @@
 body { font-family: var(--font-display); background: var(--ink-900); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
 .hidden { display: none !important; }
 .tt-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--paper); text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -0.025em; }
-.tt-brand svg { color: var(--tool); flex-shrink: 0; }
 
 .tt-main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 28px 16px 64px; box-sizing: border-box; flex: 1; }
 .tt-title { font-weight: 900; font-size: clamp(26px, 4.6vw, 36px); letter-spacing: -0.035em; color: var(--paper); margin: 0 0 6px; }
@@ -165,12 +164,7 @@ input[type="range"] { accent-color: var(--tool); width: 100%; }
   <nav class="ml-nav" id="site-nav" data-ml-bar="timer-talisman">
     <div class="ml-shell ml-nav-inner">
       <a class="tt-brand" data-ml-brand href="timer-talisman.html">
-        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="15" r="10" stroke="currentColor" stroke-width="1.7"/>
-          <line x1="14" y1="15" x2="14" y2="9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          <line x1="14" y1="15" x2="18" y2="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          <line x1="11" y1="2.5" x2="17" y2="2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
+        <img src="/assets/subjects/timer-talisman.svg" alt="" width="24" height="24" style="flex-shrink:0">
         Timer Talisman
       </a>
       <div class="ml-nav-right">

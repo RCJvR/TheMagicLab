@@ -18,7 +18,7 @@ SITE = 'https://themagiclab.co.za'
 e = lambda s: html.escape(s, quote=True)
 
 TOOLS = [
-  dict(id='code-conjurer', name='Code Conjurer', app='/code-conjurer.html', icon='wand-2', hue='conjurer',
+  dict(id='code-conjurer', name='Code Conjurer', app='/code-conjurer.html', hue='conjurer',
     eyebrow='Grade 10–12 · Information Technology',
     title='Code Conjurer — Java for Grade 10–12 IT (IEB & CAPS), in the browser',
     desc='A Java editor and course in one for Grade 10, 11 and 12 Information Technology: variables to OOP, arrays, sorting and searching, recursion and exception handling, aligned to IEB and CAPS.',
@@ -36,7 +36,7 @@ TOOLS = [
          ('Which curriculum does it follow?', 'The lessons follow Information Technology for Grades 10 to 12, for both IEB and CAPS schools, and finish with the question patterns that appear in IEB exams.')],
     related=['java-genie', 'web-wizard', 'ai-oracle']),
 
-  dict(id='ai-oracle', name='AI Oracle', app='/ai-oracle.html', icon='sparkles', hue='oracle',
+  dict(id='ai-oracle', name='AI Oracle', app='/ai-oracle.html', hue='oracle',
     eyebrow='Grade 8–12 · AI literacy',
     title='AI Oracle — Learn how AI works, how to prompt, and how to use it ethically (Grade 8–12)',
     desc='A short course for Grade 8–12 learners: how AI, neural networks and large language models like ChatGPT work, how to write good prompts, and how to use AI honestly for schoolwork.',
@@ -54,7 +54,7 @@ TOOLS = [
          ('Who is it for?', 'Learners from Grade 8 to 12, and it works well as a short unit before a school starts allowing AI for projects and research.')],
     related=['computer-codex', 'code-conjurer', 'java-genie']),
 
-  dict(id='java-genie', name='Java Genie', app='/java-genie.html', icon='code-2', hue='java',
+  dict(id='java-genie', name='Java Genie', app='/java-genie.html', hue='java',
     eyebrow='Grade 8–9 · Coding',
     title='Java Genie — Learn Java with turtle graphics (Grade 8–9)',
     desc='Learners write real Java and watch it draw: a turtle-graphics editor with a built-in step-by-step tutorial, an advanced course on errors, decisions, loops and methods, and coding challenges. Grade 8–9.',
@@ -71,8 +71,8 @@ TOOLS = [
          ('Do learners need to install anything?', 'No, it runs in the browser on school computers and Chromebooks.')],
     related=['code-conjurer', 'web-wizard', 'robot-realm']),
 
-  dict(id='computer-codex', name='Computer Codex', app='/computer-codex.html', icon='book-open', hue='codex',
-    eyebrow='Grade 8–12 · Coding & Robotics, CAT and IT · CAPS & IEB',
+  dict(id='computer-codex', name='Computer Codex', app='/computer-codex.html', hue='codex',
+    eyebrow='Grade 7–12 · Coding & Robotics, CAT and IT · CAPS & IEB',
     title='Computer Codex — CAT, IT theory and Coding & Robotics lessons, Grades 7–12 (CAPS & IEB)',
     desc='229 theory lessons in six tracks: Coding & Robotics for Grade 7 and Grades 8–9, and Computer Applications Technology and Information Technology for Grades 10–12, each written separately for CAPS and IEB, with a quiz in every lesson.',
     h1='The theory behind CAT, IT and Coding & Robotics.',
@@ -85,11 +85,11 @@ TOOLS = [
     topics=[('Coding & Robotics · Gr 8–9 · 49 lessons', ['Windows, files and file extensions', 'Word and Excel: formulas, COUNTIF and SUMIF, absolute references, charts', 'HTML and CSS: page structure, images, tables and the box model', 'Computational thinking: decomposition, patterns, abstraction, algorithms', 'Pseudo code and flow diagrams', 'Electronics: Ohm\'s law, LEDs, microcontrollers, sensors, PWM and motors', 'AI, machine learning and large language models']),
             ('CAT · Gr 10–12 · CAPS (30) and IEB (29)', ['Systems technologies: hardware, software, choosing systems, troubleshooting', 'Network and internet technologies: LANs, WANs, the web, cloud and IoT', 'Solution development: spreadsheets, databases and HTML', 'Information management and preparing for the PAT', 'Social implications: ergonomics, green computing, security, ethics and the law']),
             ('IT theory · Gr 10–12 · CAPS (36) and IEB (38)', ['Systems technologies: number systems, the CPU and machine cycle, operating systems and virtualisation', 'Communication technologies: networks, topologies, mobile and wireless', 'Solution development: algorithms, OOP and GUI programming, arrays, file handling, software engineering', 'Data and information management: relational databases, SQL, big data and data mining', 'Social implications: cybercrime, privacy, the deep web and emerging technology'])],
-    faq=[('Which subjects and curricula does it cover?', 'Coding & Robotics (Grades 8–9), and Computer Applications Technology and Information Technology (Grades 10–12) for both CAPS and IEB schools. Learners choose their subject and grade inside the tool.'),
+    faq=[('Which subjects and curricula does it cover?', 'Coding & Robotics (Grades 7–9), and Computer Applications Technology and Information Technology (Grades 10–12) for both CAPS and IEB schools. Learners choose their subject and grade inside the tool.'),
          ('Is the IT programming practical in here too?', 'Computer Codex is the theory. For Java practicals, IT learners use Code Conjurer, which has its own Grade 10–12 lessons and a Java editor in the browser.')],
     related=['code-conjurer', 'ai-oracle', 'web-wizard']),
 
-  dict(id='web-wizard', name='Web Wizard', app='/web-wizard.html', icon='globe', hue='web',
+  dict(id='web-wizard', name='Web Wizard', app='/web-wizard.html', hue='web',
     eyebrow='Grade 8–9 · Coding',
     title='Web Wizard — Learn HTML and CSS with a live preview (Grade 8–9)',
     desc='Learners build web pages in HTML and CSS and see them change as they type: a code editor with a live preview at phone, tablet and desktop size, a guided tutorial and example templates. Grade 8–9.',
@@ -105,7 +105,7 @@ TOOLS = [
          ('Who is it for?', 'Grade 8–9 learners meeting web design for the first time, and older learners who need a quick way to try HTML and CSS.')],
     related=['code-conjurer', 'java-genie', 'computer-codex']),
 
-  dict(id='robot-realm', name='Robot Realm', app='/robot-realm/index.html', icon='cpu', hue='robot',
+  dict(id='robot-realm', name='Robot Realm', app='/robot-realm/index.html', hue='robot',
     eyebrow='Grade 8–12 · Robotics',
     title='Robot Realm — Program a simulated robot with blocks or JavaScript (Grade 8–12)',
     desc='A robot simulator for Coding & Robotics: program a robot in blocks or JavaScript, read its distance, line and colour sensors, and solve mazes, line-following tracks and obstacle courses. No hardware needed.',
@@ -122,7 +122,7 @@ TOOLS = [
          ('Is it the same as Spike Spellcaster?', 'No. Spike Spellcaster programs a real LEGO SPIKE Prime in Python; Robot Realm is a general robot simulator in blocks and JavaScript.')],
     related=['spike-spellcaster', 'java-genie', 'code-conjurer']),
 
-  dict(id='spike-spellcaster', name='Spike Spellcaster', app='/spike-spellcaster/index.html', icon='bot', hue='spike',
+  dict(id='spike-spellcaster', name='Spike Spellcaster', app='/spike-spellcaster/index.html', hue='spike',
     eyebrow='Grade 4–9 · Robotics · WRO RoboMission',
     title='Spike Spellcaster — Code LEGO SPIKE Prime in Python or blocks, with a simulator (WRO)',
     desc='Program a LEGO SPIKE Prime in Python or blocks: practise on a simulated robot with distance, colour and force sensors, then connect a real hub over Bluetooth. Built for WRO RoboMission, Grades 4–9.',
@@ -139,7 +139,7 @@ TOOLS = [
          ('Which browsers can connect to the hub?', 'Connecting over Bluetooth needs a browser with Web Bluetooth, such as Chrome or Edge on a laptop or Chromebook.')],
     related=['robot-realm', 'java-genie', 'web-wizard']),
 
-  dict(id='time-turner', name='Time Turner', app='/time-turner.html', icon='hourglass', hue='turner',
+  dict(id='time-turner', name='Time Turner', app='/time-turner.html', hue='turner',
     eyebrow='All grades · Time management',
     title='Time Turner — A weekly time-management planner for learners',
     desc='Learners map school, homework, activities, meals, chores and rest across their school’s 10-day timetable, add tests and assessments, and print a time-management plan with tips built around the gaps it finds.',
@@ -157,8 +157,8 @@ TOOLS = [
 ]
 BY_ID = {t['id']: t for t in TOOLS}
 # hubs that already have public pages, for "other tools" links
-OTHER = {'science-sage': ('Science Sage', '/science-sage/index.html', 'microscope', 'science'),
-         'math-magician': ('Math Magician', '/math-magician/index.html', 'calculator', 'math')}
+OTHER = {'science-sage': ('Science Sage', '/science-sage/index.html', 'science'),
+         'math-magician': ('Math Magician', '/math-magician/index.html', 'math')}
 
 
 def page(t):
@@ -170,9 +170,9 @@ def page(t):
     rel = ''
     for r in t['related']:
         o = BY_ID.get(r)
-        name, href, icon, hue = (o['name'], f'/tools/{r}.html', o['icon'], o['hue']) if o else OTHER[r]
+        name, href, hue = (o['name'], f'/tools/{r}.html', o['hue']) if o else OTHER[r]
         blurb = o['h1'] if o else ''
-        rel += f'<a class="tl-rel" href="{href}" style="--fam: var(--t-{hue})"><span class="tl-ficon"><i data-lucide="{icon}"></i></span><span><strong>{e(name)}</strong><span>{e(blurb)}</span></span></a>'
+        rel += f'<a class="tl-rel" href="{href}" style="--fam: var(--t-{hue})"><img class="tl-icon" src="/assets/subjects/{r}.svg" alt="" width="44" height="44"><span><strong>{e(name)}</strong><span>{e(blurb)}</span></span></a>'
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': t['title'], 'description': t['desc'],
           'url': f'{SITE}/tools/{tid}.html',
           'about': {'@type': 'SoftwareApplication', 'name': t['name'], 'applicationCategory': 'EducationalApplication',
@@ -193,7 +193,7 @@ def page(t):
   <meta name="theme-color" content="#08090b">
   <title>{e(t['title'])}</title>
   <meta name="description" content="{e(t['desc'])}">
-  <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/subjects/{tid}.svg">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -217,7 +217,7 @@ def page(t):
 
   <main id="ml-main" tabindex="-1">
     <section class="ml-shell tl-lead">
-      <div class="tl-name"><span class="tl-icon"><i data-lucide="{t['icon']}"></i></span>{e(t['name'])}</div>
+      <div class="tl-name"><img class="tl-icon" src="/assets/subjects/{tid}.svg" alt="" width="52" height="52">{e(t['name'])}</div>
       <div class="tl-eyebrow ml-label"><span class="dot"></span>{e(t['eyebrow'])}</div>
       <h1>{e(t['h1'])}</h1>
       <p>{e(t['intro'])}</p>
