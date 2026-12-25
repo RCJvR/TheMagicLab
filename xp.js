@@ -96,14 +96,18 @@
     // all X" is always literally true. The two sandbox tools without a
     // fixed curriculum (Spike Spellcaster, Model Mage) use a meaningful
     // engagement count instead of "all".
+    // Mathematics, science and Computer Codex run over many grades, so nobody
+    // finishes "all" of them: those three badges have levels instead. The badge
+    // is earned (and saved) at bronze; silver, gold and diamond follow from the
+    // number of lessons done, so they need nothing extra in the database.
     { id: 'tool_java',         icon: '🧞', name: 'Genie Freed',        desc: 'Complete the Java Genie tutorial',               criteria: { type: 'tool_lessons',   tool: 'java-genie',        value: 1   } },
     { id: 'tool_web',          icon: '🌐', name: 'Web Wizard',         desc: 'Complete the Web Wizard tutorial',               criteria: { type: 'tool_lessons',   tool: 'web-wizard',        value: 1   } },
     { id: 'tool_conjurer',     icon: '📜', name: 'Fully Conjured',     desc: 'Complete all 21 Code Conjurer lessons',          criteria: { type: 'tool_lessons',   tool: 'code-conjurer',     value: 21  } },
-    { id: 'tool_math',         icon: '🔢', name: 'Mathemagician',      desc: 'Complete all Math Magician topics',              criteria: { type: 'tool_lessons',   tool: 'math-magician',     value: 282 } },
-    { id: 'tool_codex',        icon: '💻', name: 'Digital Native',     desc: 'Complete all Computer Codex lessons',            criteria: { type: 'tool_lessons',   tool: 'computer-codex',    value: 160 } },
+    { id: 'tool_math',         icon: '🔢', name: 'Mathemagician',      desc: 'Finish 10 maths lessons', what: 'maths', levels: [10, 40, 100, 200], criteria: { type: 'tool_lessons', tool: 'math-magician', value: 10 } },
+    { id: 'tool_codex',        icon: '💻', name: 'Digital Native',     desc: 'Finish 10 Computer Codex lessons', what: 'Computer Codex', levels: [10, 25, 45, 90], criteria: { type: 'tool_lessons', tool: 'computer-codex', value: 10 } },
     { id: 'tool_oracle',       icon: '🔮', name: "Oracle's Apprentice",desc: 'Complete all AI Oracle lessons',                 criteria: { type: 'tool_lessons',   tool: 'ai-oracle',         value: 18  } },
     { id: 'tool_drawing',      icon: '📐', name: 'Master Draughtsman', desc: 'Complete all Drawing Druid constructions',       criteria: { type: 'tool_lessons',   tool: 'drawing-druid',     value: 134 } },
-    { id: 'tool_science',      icon: '🔬', name: 'Renaissance Mind',   desc: 'Complete all Science Sage lessons',              criteria: { type: 'tool_lessons',   tool: 'science-sage',      value: 108 } },
+    { id: 'tool_science',      icon: '🔬', name: 'Renaissance Mind',   desc: 'Finish 5 science lessons', what: 'science', levels: [5, 15, 25, 50], criteria: { type: 'tool_lessons', tool: 'science-sage', value: 5 } },
     { id: 'tool_tech',         icon: '🔧', name: 'Tech Titan',         desc: 'Complete all Tech Tower lessons',                criteria: { type: 'tool_lessons',   tool: 'tech-tower',        value: 14  } },
     { id: 'tool_robot',        icon: '🤖', name: 'Realm Conqueror',    desc: 'Complete all 4 Robot Realm challenges',          criteria: { type: 'tool_lessons',   tool: 'robot-realm',       value: 4   } },
     { id: 'tool_spike',        icon: '🐝', name: 'Spike Sorcerer',     desc: 'Run 20 programs in Spike Spellcaster',           criteria: { type: 'tool_code_runs', tool: 'spike-spellcaster', value: 20  } },
@@ -127,6 +131,15 @@
   ];
 
   // ── DERIVED FUNCTIONS ─────────────────────────────────────
+
+  const BADGE_LEVELS = ['Bronze', 'Silver', 'Gold', 'Diamond'];
+
+  /** Where a learner stands on a badge with levels: { n: 0–4, name, at, next, nextAt, count }. */
+  function badgeLevel(badge, count) {
+    const n = badge.levels.filter(v => count >= v).length;
+    return { n, name: BADGE_LEVELS[n - 1] || '', at: badge.levels[n - 1] || 0,
+             next: BADGE_LEVELS[n] || '', nextAt: badge.levels[n] || 0, count };
+  }
 
   /**
    * Get level info for a given XP total.
@@ -287,14 +300,25 @@
         if (earned) newBadges.push({ user_id: userId, badge_id: badge.id });
       }
 
-      if (newBadges.length) {
-        await supabase.from('user_badges').insert(newBadges);
-        // Dispatch so dashboard/nav can react
-        const badgeDefs = newBadges.map(b => BADGES.find(d => d.id === b.badge_id));
-        document.dispatchEvent(new CustomEvent('magiclab:badges:earned', {
-          detail: { badges: badgeDefs }
-        }));
+      // One at a time: a badge the database refuses must not hold back the others.
+      const saved = (await Promise.all(newBadges.map(async b => {
+        const { error } = await supabase.from('user_badges').insert(b);
+        if (error) { console.warn('[MagicLab] badge not saved:', b.badge_id, error.message); return null; }
+        return BADGES.find(d => d.id === b.badge_id);
+      }))).filter(Boolean);
+
+      // Badges with levels: say so when a new level is reached. The last level seen is kept on this device.
+      const news = saved.filter(b => !b.levels);
+      for (const badge of BADGES.filter(b => b.levels)) {
+        const lv = badgeLevel(badge, progressByTool.get(badge.criteria.tool)?.topics_complete || 0);
+        const key = `ml-badge-level:${userId}:${badge.id}`;
+        let seen = null;
+        try { seen = localStorage.getItem(key); localStorage.setItem(key, lv.n); } catch (e) { /* private mode */ }
+        if (lv.n && (saved.includes(badge) || (seen !== null && lv.n > +seen && earnedIds.has(badge.id)))) news.push({ ...badge, name: `${badge.name}: ${lv.name}` });
       }
+
+      // Dispatch so dashboard/nav can react
+      if (news.length) document.dispatchEvent(new CustomEvent('magiclab:badges:earned', { detail: { badges: news } }));
     } catch (e) {
       console.warn('[MagicLab] badge check failed:', e.message);
     }
@@ -346,17 +370,20 @@
     if (!userId) return { earned: [], all: BADGES };
 
     try {
-      const { data } = await supabase
-        .from('user_badges')
-        .select('badge_id, earned_at')
-        .eq('user_id', userId);
+      const [{ data }, { data: tools }] = await Promise.all([
+        supabase.from('user_badges').select('badge_id, earned_at').eq('user_id', userId),
+        supabase.from('tool_progress').select('tool, topics_complete').eq('user_id', userId),
+      ]);
 
       const earnedMap = Object.fromEntries((data || []).map(b => [b.badge_id, b.earned_at]));
-      const earned = BADGES
-        .filter(b => earnedMap[b.id])
-        .map(b => ({ ...b, earned_at: earnedMap[b.id] }));
+      const done = Object.fromEntries((tools || []).map(r => [r.tool, r.topics_complete || 0]));
+      const all = BADGES.map(b => b.levels ? { ...b, level: badgeLevel(b, done[b.criteria.tool] || 0) } : b);
+      // a badge with levels counts from bronze, also before its row has been saved
+      const earned = all
+        .filter(b => earnedMap[b.id] || b.level?.n)
+        .map(b => ({ ...b, earned_at: earnedMap[b.id] || null }));
 
-      return { earned, all: BADGES };
+      return { earned, all };
     } catch (e) {
       console.warn('[MagicLab] getBadges failed:', e.message);
       return { earned: [], all: BADGES };
@@ -504,6 +531,7 @@
     getLevelInfo,
     getPlayerStats,
     getBadges,
+    badgeLevel,
     recordDailyActivity,
     updateNavChip: _updateNavXPChip,
     XP_RATES,

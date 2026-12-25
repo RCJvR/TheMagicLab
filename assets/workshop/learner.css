@@ -100,7 +100,9 @@ html.ws-learner.ws{--c:#ffd23f}html.ws.ws.ws-learner.ws-room{--c:#ffcb45}html.ws
 .badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:22px 16px;margin-top:16px}.badges-grid:empty{display:none}
 .badge-card{display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;min-width:0}.badge-art{width:96px;height:94px;margin-bottom:8px;overflow:visible}
 .badge-art g{fill:var(--b)}.badge-art text{fill:#10130f;font-family:var(--big);font-weight:900;text-anchor:middle;dominant-baseline:central}.ws:not(.ws-poster) .badge-art text{font-weight:400}
-.locked .badge-art{width:72px;height:71px}.locked .badge-art g{fill:none;stroke:var(--soft);stroke-width:3;stroke-dasharray:7 6}.locked .badge-art text{fill:var(--tx)}
+.badge-art .cut{fill:none;stroke:#10130f;stroke-opacity:.42;stroke-width:3;stroke-linejoin:round}.ws-album .earned .badge-art g .cut{stroke:#10130f;stroke-width:3;filter:none}
+.badge-steps{display:flex;gap:4px;margin:-2px 0 6px}.badge-steps i{width:20px;height:8px;border-radius:min(var(--r),3px);background:var(--btn-h)}
+.locked .badge-art{width:72px;height:71px}.locked .badge-art g{fill:none;stroke:var(--soft);stroke-width:3;stroke-dasharray:7 6}.locked .badge-art text{fill:var(--tx)}.locked .badge-art .cut{display:none}
 .ws-album .earned .badge-art g{stroke:#fff;stroke-width:7;paint-order:stroke;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}.ws-album .earned:nth-child(3n+1) .badge-art{transform:rotate(-5deg)}.ws-album .earned:nth-child(3n) .badge-art{transform:rotate(4deg)}
 .badge-name{font:var(--h3);font-size:20px;color:var(--tx)}.badge-desc,.badge-date{font:400 16px/1.35 var(--fig);color:var(--soft)}.badge-date{color:var(--tx)}
 .ws .locked .badge-name{font:700 17px/1.25 var(--fig)}

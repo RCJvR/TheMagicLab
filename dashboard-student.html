@@ -845,7 +845,7 @@
     }
 
     /* A badge is a shape and a number. The shape says what it was earned for: lessons, XP, a level, a streak,
-       quizzes, programs, one tool, many tools, or a friend. The number is how many. */
+       quizzes, programs, one tool, many tools, or a friend. The number is how many. Three badges have levels (xp.js). */
     const BADGE = {
       lessons:        ['#6fdc8c', '<circle cx="50" cy="50" r="43"/>'],
       xp:             ['#ffd23f', '<path d="M50 3l11 14 17-6 3 18 18 3-6 17 14 11-14 11 6 17-18 3-3 18-17-6-11 14-11-14-17 6-3-18-18-3 6-17L-7 60"/>'],
@@ -863,7 +863,17 @@
       for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, r = i % 2 ? 37 : 48; d += (i ? 'L' : 'M') + (50 + r * Math.sin(a)).toFixed(1) + ' ' + (50 - r * Math.cos(a)).toFixed(1); }
       BADGE.xp[1] = `<path d="${d}z"/>`;
     })();
-    function _badgeArt(badge, earned) {
+    // Bronze, silver and gold are medals; diamond is a cut stone. The number is the lessons that level takes.
+    const METAL = ['#dd9a62', '#cdd6de', '#ffd23f', '#8fe6ff'];
+    function _levelArt(lv) {
+      const n = Math.max(1, lv.n), v = lv.n ? lv.at : lv.nextAt;
+      const gem = n === 4, size = String(v).length > 2 ? 28 : 34;
+      const shape = gem ? '<path d="M24 6h52l21 28-47 63L3 34z"/><path class="cut" d="M3 34h94M24 6l12 28L50 6l14 28L76 6"/>'
+        : '<path d="M30 4h40l26 26v40L70 96H30L4 70V30z"/><path class="cut" d="M33 12h34l21 21v34L67 88H33L12 67V33z"/>';
+      return `<svg class="badge-art" viewBox="-3 -1 106 104" aria-hidden="true" data-ml-no-theme style="--b:${METAL[n - 1]}"><g>${shape}</g><text x="50" y="${gem ? 54 : 51}" font-size="${gem ? 26 : size}">${v}</text></svg>`;
+    }
+    function _badgeArt(badge) {
+      if (badge.level) return _levelArt(badge.level);
       const c = badge.criteria || {}, b = BADGE[c.type] || BADGE.lessons;
       const colour = b[0] || TOOL_META[c.tool]?.color || '#9dbdff';
       const v = c.type === 'quiz_perfect' && c.value === 1 ? '100%' : c.value >= 1000 ? c.value / 1000 + 'k' : String(c.value ?? '');
@@ -880,6 +890,11 @@
       }
       const earnedMap = Object.fromEntries(earned.map(b => [b.id, b.earned_at || '']));
       document.getElementById('badges-count-label').textContent = `${earned.length} of ${all.length}`;
+      const _levelText = b => {
+        const lv = b.level, more = lv.nextAt - lv.count;
+        const goal = lv.next ? `${lv.n ? '' : `Bronze at ${lv.nextAt} ${b.what} lessons. `}${more} more ${more === 1 ? 'lesson' : 'lessons'} to go${lv.n ? ` for ${lv.next}` : ''}` : 'The highest level';
+        return `${lv.n ? `<span class="badge-date">${lv.name}: ${lv.at} ${_esc(b.what)} lessons</span>` : ''}<span class="badge-desc">${_esc(goal)}</span>`;
+      };
       const card = badge => {
         const isEarned = badge.id in earnedMap;
         const dt = earnedMap[badge.id]
@@ -887,13 +902,14 @@
           : null;
         return `
           <li class="badge-card ${isEarned ? 'earned' : 'locked'}">
-            ${_badgeArt(badge, isEarned)}
+            ${_badgeArt(badge)}
+            ${badge.level ? `<span class="badge-steps" aria-hidden="true" data-ml-no-theme>${METAL.map((m, i) => `<i${i < badge.level.n ? ` style="background:${m}"` : ''}></i>`).join('')}</span>` : ''}
             <span class="badge-name">${_esc(badge.name)}</span>
-            <span class="badge-desc">${_esc(badge.desc)}</span>
-            ${dt ? `<span class="badge-date">Earned ${dt}</span>` : ''}
+            ${badge.level ? _levelText(badge) : `<span class="badge-desc">${_esc(badge.desc)}</span>
+            ${dt ? `<span class="badge-date">Earned ${dt}</span>` : ''}`}
           </li>`;
       };
-      const got = all.filter(b => b.id in earnedMap).sort((a, b) => earnedMap[b.id].localeCompare(earnedMap[a.id])), left = all.filter(b => !(b.id in earnedMap));
+      const got = all.filter(b => b.id in earnedMap).sort((a, b) => !!b.level - !!a.level || earnedMap[b.id].localeCompare(earnedMap[a.id])), left = all.filter(b => !(b.id in earnedMap));
       grid.innerHTML = got.length ? got.map(card).join('') : '';
       document.getElementById('badges-none').hidden = !!got.length;
       document.getElementById('badges-more').hidden = !left.length;
