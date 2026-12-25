@@ -264,6 +264,18 @@ window.ML_TOPICS = {
   ],
  },
 };
+/* How AI works (AI Oracle): the same nine lessons for Grades 10 to 12. */
+[10, 11, 12].forEach(g => { window.ML_TOPICS[g].ai = [
+ ["What is AI?","ai:0",0.7,0,["ao:8:what-is-ai"]],
+ ["Neural networks","ai:1",0.6,0,["ao:8:neural-networks"]],
+ ["Large language models","ai:2",0.1,0,["ao:8:large-language-models"]],
+ ["A good prompt","ai:3",0.7,0,["ao:8:anatomy-of-a-prompt"]],
+ ["Prompt techniques","ai:4",0.95,0,["ao:8:prompt-techniques"]],
+ ["Build your own prompt","ai:5",1,0,["ao:8:build-your-own-prompt"]],
+ ["AI and academic integrity","ai:6",0.3,0,["ao:8:academic-integrity"]],
+ ["Verify, question, think","ai:7",0.6,0,["ao:8:verify-question-think"]],
+ ["AI as your study partner","ai:8",0.7,0,["ao:8:study-partner"]]
+]; });
 /* Lessons that belong to the whole subject, listed under every topic and not counted towards "done". */
 window.ML_TOPIC_EXTRA = {
  "10": {},

@@ -10,7 +10,7 @@ const T = window.ML_TOPICS, EXTRA = window.ML_TOPIC_EXTRA, NAMES = window.ML_POS
 
 const X = window.MLTopics, { SUBJECTS, say, needAf, art, svg, drawings, ieb, lessonState, topicState, nextLesson } = X;
 // Everything else for the subject: calculators, simulations, toolboxes.
-const TOOL = { maths: g => ['Math Magician', `/math-magician/gr${g}/index.html`], phys: () => ['Science Sage', '/science-sage/index.html'], life: () => ['Science Sage', '/science-sage/index.html'], it: () => ['Code Conjurer', '/code-conjurer.html'], cat: () => ['Computer Codex', '/computer-codex.html'], egd: () => ['Drawing Druid', '/drawing-druid/index.html'] };
+const TOOL = { maths: g => ['Math Magician', `/math-magician/gr${g}/index.html`], phys: () => ['Science Sage', '/science-sage/index.html'], life: () => ['Science Sage', '/science-sage/index.html'], it: () => ['Code Conjurer', '/code-conjurer.html'], cat: () => ['Computer Codex', '/computer-codex.html'], egd: () => ['Drawing Druid', '/drawing-druid/index.html'], ai: g => ['AI Oracle', `/ai-oracle.html?g=${g}`] };
 const WORDS = {
   en: { states: ['Not started', 'Busy', 'Done'], act: ['Start', 'Carry on', 'Revise'], grade: 'Grade', back: 'Back', change: 'Change subjects', subjects: 'Subjects', yours: 'Your subjects', choose: 'Choose two to four.', save: 'Save', other: 'Afrikaans', notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', planner: 'Exam planner', timer: 'Timer', tools: 'All tools', slide: 'Change the drawing', signin: 'Sign in', all: t => 'All of ' + t,
     count: (g, d, n) => `Grade ${g}, ${d} of ${n} done`, topics: (g, n) => `Grade ${g}, ${n} topics`, lessons: n => n + ' lessons', drawings: (d, n) => d ? `${d} of ${n} drawings done` : n + ' drawings', shut: 'Show the drawing', whole: 'For the whole subject', hw: n => `Homework (${n})`, study: 'Study tools', title: 'Grade 10–12 subjects' },
@@ -21,7 +21,7 @@ const WORDS = {
 const url = new URLSearchParams(location.search), senior = g => T[g] ? +g : 0;
 let lang = get('ml_lang') === 'af' ? 'af' : 'en', W = WORDS[lang];
 let G = senior(url.get('g')) || senior(window.MLGrade && MLGrade.get()) || 12;
-let mine = String(get('ml-subjects', '')).split(',').filter(k => SUBJECTS[k]); if (mine.length < 2) mine = ['maths', 'phys', 'life'];
+let mine = String(get('ml-subjects', '')).split(',').filter(k => SUBJECTS[k] && !SUBJECTS[k][3]); if (mine.length < 2) mine = ['maths', 'phys', 'life'];
 let sub = null, pick = 0, open = false, picked = false;
 
 /* ── Language ── */
@@ -35,6 +35,7 @@ function href(r) {
   const [t, g, ...k] = r.split(':'), key = k.join(':');
   if (t === 'mm') return `/math-magician/gr${g}/index.html?topic=${key}`;
   if (t === 'ss') return `/science-sage/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html`;
+  if (t === 'ao') return `/ai-oracle.html?g=${G}&lesson=${key}`;
   if (t === 'cc') return '/computer-codex.html?key=' + encodeURIComponent(key);
   if (t === 'cj') return `/code-conjurer.html?grade=${g}&lesson=${encodeURIComponent(key)}`;
   return `/drawing-druid/chapters/${g}.html`;
@@ -108,7 +109,7 @@ $('#lg').onclick = () => { lang = X.lang = lang === 'af' ? 'en' : 'af'; put('ml_
 
 /* ── Choosing subjects ── */
 const d = $('dialog'), limit = () => { const c = [...d.querySelectorAll('input')], n = c.filter(x => x.checked).length; c.forEach(x => { x.disabled = !x.checked && n >= 4; }); d.querySelector('button').disabled = n < 2; };
-$('#ch').onclick = () => { d.querySelector('.l').innerHTML = Object.keys(SUBJECTS).map(k => `<label style="--c:${SUBJECTS[k][2]}"><input type="checkbox" value="${k}" ${mine.includes(k) ? 'checked' : ''}><i></i>${subjectName(k).replace(/&shy;/g, '')}</label>`).join(''); limit(); d.showModal(); };
+$('#ch').onclick = () => { d.querySelector('.l').innerHTML = Object.keys(SUBJECTS).filter(k => !SUBJECTS[k][3]).map(k => `<label style="--c:${SUBJECTS[k][2]}"><input type="checkbox" value="${k}" ${mine.includes(k) ? 'checked' : ''}><i></i>${subjectName(k).replace(/&shy;/g, '')}</label>`).join(''); limit(); d.showModal(); };
 d.onchange = limit; d.querySelector('button').onclick = () => { mine = [...d.querySelectorAll('input:checked')].map(x => x.value); put('ml-subjects', mine.join(',')); d.close(); home(); };
 
 /* ── The learner ── */

@@ -16,6 +16,9 @@ const cj = fs.readFileSync('code-conjurer.html', 'utf8'), block = cj.slice(cj.in
 let g = 0;
 for (const m of block.matchAll(/^\s*(1[0-2]):\s*\[|^\s*title:\s*"([^"]+)"/gm)) { if (m[1]) g = m[1]; else { const r = `cj:${g}:${m[2]}`; name[r] = [m[2]]; all.push(r); } }
 for (const c in DD) name['dd:' + c] = [plain(fs.readFileSync(`drawing-druid/chapters/${c}.html`, 'utf8').match(/<title>([^<|]*?) (?:—|–) (?:Grade|Drawing)/)[1])];
+const ao = [...fs.readFileSync('assets/building/data.js', 'utf8').matchAll(/^\s*\["([\w-]+)", "([^"]+)", "([^"]+)", "ao"\]/gm)], titles = [...fs.readFileSync('ai-oracle.html', 'utf8').matchAll(/^\s*key: '([\w-]+)',\s*title: '([^']+)'/gm)];
+ao.forEach((m, i) => { const r = 'ao:8:' + m[1]; name[r] = [m[2], m[3]]; all.push(r); if (!titles[i] || titles[i][1] !== m[1] || titles[i][2] !== m[2]) bad.push('AI Oracle lesson and room differ: ' + m[1]); });
+if (ao.length !== titles.length) bad.push('AI Oracle has ' + titles.length + ' lessons and ' + ao.length + ' rooms');
 // Afrikaans: the lesson's own page, or its chapter file
 const sage = fs.readFileSync('science-sage/index.html', 'utf8');
 for (const r of all) {

@@ -20,7 +20,7 @@ async function old(url) {
 window.checkLessons = async (list, w, h) => {
   const bad = [];
   for (const url of list) {
-    const maths = /math-magician/.test(url), codex = /computer-codex/.test(url), conj = /code-conjurer/.test(url), druid = /drawing-druid/.test(url), app = maths || codex || conj, f = await frame(url, w, h), win = f.contentWindow, d = win.document, say = t => bad.push([url, t]);
+    const maths = /math-magician/.test(url), ai = /ai-oracle/.test(url), codex = ai || /computer-codex/.test(url), conj = /code-conjurer/.test(url), druid = /drawing-druid/.test(url), app = maths || codex || conj, f = await frame(url, w, h), win = f.contentWindow, d = win.document, say = t => bad.push([url, t]);
     win.onerror = e => /ResizeObserver/.test(e) || say('script error: ' + e);
     const P = await until(() => win.MLParts && win.MLParts.parts && win.MLParts.parts.length && win.MLParts);
     if (!P) { say('layout did not start'); f.remove(); continue; }
@@ -38,8 +38,8 @@ window.checkLessons = async (list, w, h) => {
     // 2. The page still holds everything its source file has.
     if (codex || conj) {
       const l = win.eval(codex ? 'LESSONS[currentLesson]' : 'LESSONS[lessonGrade][lessonIndex]'), want = new URL(url, location).searchParams, got = codex ? l.key : l.title;
-      if (got !== want.get(codex ? 'key' : 'lesson')) say('opened another lesson: ' + got);
-      const src = new DOMParser().parseFromString('<body>' + (codex ? [l.unit, l.title, l.subtitle, l.content.replace(/<div class="quiz-toggle[\s\S]*?<\/button>|<button class="quiz-toggle[\s\S]*?<\/button>/g, '')] : [l.title, l.body, l.challenge]).map(x => '<div>' + x + '</div>').join(' '), 'text/html').body;
+      if (got !== want.get(codex && !ai ? 'key' : 'lesson')) say('opened another lesson: ' + got);
+      const src = new DOMParser().parseFromString('<body>' + (codex ? [l.unit, l.title, l.subtitle, (ai ? l.html : l.content).replace(/<div class="quiz-toggle[\s\S]*?<\/button>|<button class="quiz-toggle[\s\S]*?<\/button>/g, '')] : [l.title, l.body, l.challenge]).map(x => '<div>' + x + '</div>').join(' '), 'text/html').body;
       const have = new Map(); norm(whole).split(' ').forEach(x => have.set(x, (have.get(x) || 0) + 1));
       const lost = text(src).split(' ').filter(x => { const n = have.get(x) || 0; have.set(x, n - 1); return x && n <= 0; });
       if (lost.length) say('lesson lost words: ' + lost.slice(0, 12).join(' '));
@@ -86,4 +86,4 @@ window.checkLessons = async (list, w, h) => {
 window.runCheck = async (list, n = 6, w, h) => { window.R = { done: 0, of: list.length, bad: [] }; const q = [...list]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) { const u = q.shift(); try { R.bad.push(...await checkLessons([u], w, h)); } catch (e) { R.bad.push([u, 'check failed: ' + e.message]); } R.done++; } })); R.finished = true; return R; };
 })();
 /* Every Grade 10–12 lesson the posters link to: allLessons('ss') science, allLessons('mm') maths. Needs topics.js (open /subjects.html). */
-window.allLessons = (kind, af) => [...new Set([...Object.values(ML_TOPICS).flatMap(g => Object.values(g).flatMap(s => s.flatMap(t => t[4]))), ...Object.values(ML_TOPIC_EXTRA).flatMap(g => Object.values(g).flat())])].filter(r => r.startsWith(kind + ':')).map(r => { const [k, g, ...x] = r.split(':'); return k === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(x.join(':')) : k === 'cj' ? `/code-conjurer.html?grade=${g}&lesson=${encodeURIComponent(x.join(':'))}` : k === 'dd' ? `/drawing-druid/chapters/${g}.html` : k === 'ss' ? `/science-sage/gr${g}/${x.join(':')}${af ? '.af' : ''}.html` : `/math-magician/gr${g}/index.html?topic=${x[0]}`; });
+window.allLessons = (kind, af) => [...new Set([...Object.values(ML_TOPICS).flatMap(g => Object.values(g).flatMap(s => s.flatMap(t => t[4]))), ...Object.values(ML_TOPIC_EXTRA).flatMap(g => Object.values(g).flat())])].filter(r => r.startsWith(kind + ':')).map(r => { const [k, g, ...x] = r.split(':'); return k === 'ao' ? `/ai-oracle.html?g=10&lesson=${x[0]}` : k === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(x.join(':')) : k === 'cj' ? `/code-conjurer.html?grade=${g}&lesson=${encodeURIComponent(x.join(':'))}` : k === 'dd' ? `/drawing-druid/chapters/${g}.html` : k === 'ss' ? `/science-sage/gr${g}/${x.join(':')}${af ? '.af' : ''}.html` : `/math-magician/gr${g}/index.html?topic=${x[0]}`; });

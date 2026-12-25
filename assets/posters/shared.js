@@ -7,7 +7,8 @@ const T = window.ML_TOPICS;
 let lang = 'en', G = 12;
 const SUBJECTS = {
   maths: ['Mathematics', 'Wiskunde', '#9ed43c'], phys: ['Physical Sciences', 'Fisiese Wetenskappe', '#ee7544'], life: ['Life Sciences', 'Lewens&shy;wetenskappe', '#4acf6b'],
-  it: ['Information Technology', 'Inligtings&shy;tegnologie', '#a98bff'], cat: ['Computer Applications', 'Rekenaar&shy;toepassings', '#45b0f5'], egd: ['Engineering Graphics', 'Ingenieurs&shy;grafika', '#17c4c0']
+  it: ['Information Technology', 'Inligtings&shy;tegnologie', '#a98bff'], cat: ['Computer Applications', 'Rekenaar&shy;toepassings', '#45b0f5'], egd: ['Engineering Graphics', 'Ingenieurs&shy;grafika', '#17c4c0'],
+  ai: ['How AI works', 'Hoe KI werk', '#7a7dff', 'extra'] // AI Oracle: for everyone, so it is not one of the subjects to choose from
 };
 
 /* ── Language ── */
@@ -58,6 +59,7 @@ function index() {
   Object.keys(NAMES).forEach(r => {
     const [t, g, ...k] = r.split(':');
     if (t === 'cc') byKey[k.join(':')] = r;
+    if (t === 'ao') byName['ao' + NAMES[r][0].toLowerCase()] = r;
     if (t === 'ss' || t === 'mm') NAMES[r].forEach(n => { byName[t + g + String(n).toLowerCase()] = r; });
   });
   Object.keys(DD).forEach(c => DD[c].forEach(id => { chapterOf[id] = 'dd:' + c; }));
@@ -81,6 +83,7 @@ async function progress() {
     if (e.tool === 'math-magician') r = m.topicId != null ? `mm:${e.grade}:${m.topicId}` : byName['mm' + e.grade + name.toLowerCase()];
     if (e.tool === 'science-sage') r = byName['ss' + e.grade + name.toLowerCase()];
     if (e.tool === 'computer-codex') r = byKey[m.lessonKey];
+    if (e.tool === 'ai-oracle') r = byName['ao' + name.toLowerCase()];
     if (e.tool === 'code-conjurer') r = `cj:${e.grade}:${name}`;
     touch(r, at); if (r && e.event_type === 'lesson_complete') done.add(r);
   });

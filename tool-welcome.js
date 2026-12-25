@@ -53,7 +53,7 @@
     'ai-oracle': { name: 'AI Oracle', grade: 'Grade 8–12', steps: [
         ['Nine lessons in three units', 'How AI works, how to write good prompts, and how to use AI honestly at school.'],
         ['Try the interactive parts', 'Move the sliders on the neuron, sort the prompts and fill in the blanks as you read.'],
-        ['Check yourself', 'Each lesson has a knowledge check. Your progress is shown at the top.']],
+        ['Check yourself', 'Each lesson has a knowledge check. In Grades 8 and 9, answering it lights the lesson\'s room in the building.']],
       teach: [
         ['One lesson per period', 'Read and try a lesson together, then discuss what the AI got right or wrong.'],
         ['Use it before projects', 'Unit 3 on academic integrity works well just before learners start an assignment.'],

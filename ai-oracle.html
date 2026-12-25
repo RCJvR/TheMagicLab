@@ -3,6 +3,8 @@
 <html lang="en">
 <head>
 <script src="/assets/theme.js"></script>
+<script src="/assets/posters/lesson.js"></script>
+<script src="/assets/my-grade.js"></script>
 <script>document.documentElement.style.visibility='hidden';</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -718,6 +720,7 @@ const LESSONS = [
   // ── 0 ── What is AI? ──────────────────────────────────────────────────────
   {
     unit: 'Unit 1 · How AI Works',
+    key: 'what-is-ai',
     title: 'What is Artificial Intelligence?',
     subtitle: 'From calculators to thinking machines — understanding the spectrum of AI.',
     html: `
@@ -822,6 +825,7 @@ const LESSONS = [
   // ── 1 ── Neural Networks & Training ───────────────────────────────────────
   {
     unit: 'Unit 1 · How AI Works',
+    key: 'neural-networks',
     title: 'Neural Networks & Training',
     subtitle: 'The mathematical machinery that lets computers learn.',
     html: `
@@ -965,7 +969,7 @@ const LESSONS = [
     <div class="nn-calc-line">x₁ × w₁ = 5 × 0.5 = <strong style="color:#bfc2ff">2.50</strong></div>
     <div class="nn-calc-line">x₂ × w₂ = 5 × 0.5 = <strong style="color:#bfc2ff">2.50</strong></div>
     <div class="nn-calc-sum">Weighted sum = 5.00</div>
-    <div class="nn-calc-out fired">After ReLU: max(0, 5.00) = 5.00 — neuron 🟢 FIRES</div>
+    <div class="nn-calc-out fired">After ReLU: max(0, 5.00) = 5.00 — neuron FIRES</div>
   </div>
   <p style="font-size:12px;color:var(--muted);margin-top:10px;">💡 Try dragging w₁ to a large negative number — watch the neuron go silent. This is how training teaches a network to ignore irrelevant inputs.</p>
 </div>
@@ -1005,6 +1009,7 @@ const LESSONS = [
   // ── 2 ── Large Language Models ────────────────────────────────────────────
   {
     unit: 'Unit 1 · How AI Works',
+    key: 'large-language-models',
     title: 'Large Language Models (LLMs)',
     subtitle: 'How ChatGPT, Claude, and Gemini actually work under the hood.',
     html: `
@@ -1111,6 +1116,7 @@ const LESSONS = [
   // ── 3 ── Anatomy of a Good Prompt ─────────────────────────────────────────
   {
     unit: 'Unit 2 · The Art of Prompting',
+    key: 'anatomy-of-a-prompt',
     title: 'Anatomy of a Good Prompt',
     subtitle: 'Break down what makes the difference between a vague question and a powerful prompt.',
     html: `
@@ -1241,6 +1247,7 @@ const LESSONS = [
   // ── 4 ── Prompt Techniques ────────────────────────────────────────────────
   {
     unit: 'Unit 2 · The Art of Prompting',
+    key: 'prompt-techniques',
     title: 'Prompt Techniques',
     subtitle: 'Advanced strategies that unlock the best results from any AI model.',
     html: `
@@ -1351,6 +1358,7 @@ Definition: <span style="color:#a855f7;">[AI fills this in following your exact 
   // ── 5 ── Build Your Own Prompt ────────────────────────────────────────────
   {
     unit: 'Unit 2 · The Art of Prompting',
+    key: 'build-your-own-prompt',
     title: 'Build Your Own Prompt',
     subtitle: 'Put the theory into practice with an interactive prompt builder.',
     html: `
@@ -1434,6 +1442,7 @@ Definition: <span style="color:#a855f7;">[AI fills this in following your exact 
   // ── 6 ── AI & Academic Integrity ──────────────────────────────────────────
   {
     unit: 'Unit 3 · AI Ethics in Education',
+    key: 'academic-integrity',
     title: 'AI & Academic Integrity',
     subtitle: 'Understanding what\'s allowed, what\'s cheating, and why it matters.',
     html: `
@@ -1552,6 +1561,7 @@ Definition: <span style="color:#a855f7;">[AI fills this in following your exact 
   // ── 7 ── Verify, Question, Think ──────────────────────────────────────────
   {
     unit: 'Unit 3 · AI Ethics in Education',
+    key: 'verify-question-think',
     title: 'Verify, Question, Think',
     subtitle: 'Why critical thinking is your most important skill when using AI.',
     html: `
@@ -1674,6 +1684,7 @@ Definition: <span style="color:#a855f7;">[AI fills this in following your exact 
   // ── 8 ── AI as Your Study Partner ─────────────────────────────────────────
   {
     unit: 'Unit 3 · AI Ethics in Education',
+    key: 'study-partner',
     title: 'AI as Your Study Partner',
     subtitle: 'Practical, ethical strategies for using AI to study smarter.',
     html: `
@@ -1777,7 +1788,9 @@ Definition: <span style="color:#a855f7;">[AI fills this in following your exact 
 
 // ── State ────────────────────────────────────────────────────────────────────
 
-let currentLesson = 0;
+// A link can open one lesson: ai-oracle.html?lesson=prompt-techniques
+const LINKED = LESSONS.findIndex(l => l.key === new URLSearchParams(location.search).get('lesson'));
+let currentLesson = Math.max(0, LINKED);
 
 function loadProgress() {
   try {
@@ -1850,7 +1863,7 @@ function showContinueToast(idx) {
     'display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;' +
     'background:#141a33;border:1px solid rgba(124,109,250,0.40);color:#e4e8f8;' +
     'font-family:system-ui,sans-serif;font-size:13px;box-shadow:0 12px 40px rgba(0,0,0,0.5);max-width:calc(100vw - 32px);';
-  t.innerHTML = `↩︎ Continue where you left off: <strong>${LESSONS[idx].title}</strong>` +
+  t.innerHTML = `<span>Continue where you left off: <strong>${LESSONS[idx].title}</strong></span>` +
     '<button id="ao-continue-go" style="padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);' +
     'background:rgba(255,255,255,0.07);color:#e4e8f8;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Resume</button>' +
     '<button id="ao-continue-close" style="background:none;border:none;color:rgba(228,232,248,0.62);cursor:pointer;font-size:14px;padding:0 2px;">✕</button>';
@@ -2014,7 +2027,7 @@ function updateNN() {
     <div class="nn-calc-line">x₁ × w₁ &nbsp;= ${x1} × ${w1.toFixed(1)} = <strong style="color:#bfc2ff">${(x1*w1).toFixed(2)}</strong></div>
     <div class="nn-calc-line">x₂ × w₂ &nbsp;= ${x2} × ${w2.toFixed(1)} = <strong style="color:#bfc2ff">${(x2*w2).toFixed(2)}</strong></div>
     <div class="nn-calc-sum">Weighted sum = ${sum.toFixed(2)}</div>
-    <div class="nn-calc-out ${fired ? 'fired' : 'silent'}">After ReLU: max(0, ${sum.toFixed(2)}) = ${relu.toFixed(2)} — neuron ${fired ? '🟢 FIRES' : '⚫ stays silent'}</div>
+    <div class="nn-calc-out ${fired ? 'fired' : 'silent'}">After ReLU: max(0, ${sum.toFixed(2)}) = ${relu.toFixed(2)} — neuron ${fired ? 'FIRES' : 'stays silent'}</div>
   `;
 }
 
@@ -2293,6 +2306,7 @@ updateUI();
 
 // Offer to resume the last lesson viewed, if it's not the one already showing.
 (() => {
+  if (LINKED >= 0) { saveLastLesson(LINKED); return; }
   const saved = parseInt(localStorage.getItem(AO_LAST_KEY), 10);
   if (Number.isInteger(saved) && saved >= 0 && saved < LESSONS.length && saved !== currentLesson) {
     showContinueToast(saved);

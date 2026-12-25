@@ -266,6 +266,29 @@ window.ML_CODE_FLOORS = {
 };
 ML_CODE_FLOORS[9] = ML_CODE_FLOORS[8];
 
+/* The AI rooms: AI Oracle's nine lessons, the same for Grades 8 and 9. One floor per unit. The English names are the lesson titles in ai-oracle.html, in the same order. */
+window.ML_AI = {
+8: [
+ [
+  ["what-is-ai", "What is Artificial Intelligence?", "Wat is Kunsmatige Intelligensie?", "ao"],
+  ["neural-networks", "Neural Networks & Training", "Neurale Netwerke en Opleiding", "ao"],
+  ["large-language-models", "Large Language Models (LLMs)", "Groot Taalmodelle", "ao"]
+ ],
+ [
+  ["anatomy-of-a-prompt", "Anatomy of a Good Prompt", "Anatomie van ’n Goeie Opdrag", "ao"],
+  ["prompt-techniques", "Prompt Techniques", "Opdragtegnieke", "ao"],
+  ["build-your-own-prompt", "Build Your Own Prompt", "Bou Jou Eie Opdrag", "ao"]
+ ],
+ [
+  ["academic-integrity", "AI & Academic Integrity", "KI en Akademiese Integriteit", "ao"],
+  ["verify-question-think", "Verify, Question, Think", "Kontroleer, Bevraagteken, Dink", "ao"],
+  ["study-partner", "AI as Your Study Partner", "KI as Jou Studiemaat", "ao"]
+ ]
+]
+};
+ML_AI[9] = ML_AI[8];
+window.ML_AI_FLOORS = [['earth', 'How AI works', 'Hoe KI werk', 'Unit 1', 'Eenheid 1'], ['mechanical', 'The art of prompting', 'Die kuns van goeie opdragte', 'Unit 2', 'Eenheid 2'], ['matter', 'AI ethics', 'KI-etiek', 'Unit 3', 'Eenheid 3']];
+
 /* What the rooms, the exhibits and the building page share: the sky over Johannesburg, drawing helpers, and what this learner has finished.
    A room stays lit when every practice question of its lesson has been answered. Kept on this device, one record per learner, and
    read from the learner's saved lesson results (lesson-results.js) too, so the lights are on on another device as well. */
@@ -331,15 +354,17 @@ window.MLRooms = (function () {
   const KEY = 'ml-rooms', parse = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   let who = ''; try { who = localStorage.getItem(KEY + '-who') || ''; } catch (e) {}
   const key = () => KEY + (who ? ':' + who : ''), changed = () => document.dispatchEvent(new CustomEvent('ml-rooms'));
-  function person() { const A = window.MagicLabAuth, s = A && A.getSession && A.getSession(), id = (s && s.user && s.user.id) || ''; if (id !== who) { who = id; put(KEY + '-who', id); } changed(); }
+  function person() { const A = window.MagicLabAuth, s = A && A.getSession && A.getSession(), id = (s && s.user && s.user.id) || ''; if (id !== who) { who = id; put(KEY + '-who', id); } if (id) oracle(); changed(); }
+  /* Once: AI Oracle lessons finished before the rooms existed light their rooms. */
+  function oracle() { try { if (localStorage.getItem(KEY + '-ai')) return; const a = JSON.parse(localStorage.getItem('ml-ai-oracle-v1')) || [], d = parse(key()); ML_AI[8].flat().forEach((x, i) => { if (a[i]) (d['ao:8:' + x[0]] = d['ao:8:' + x[0]] || {}).done = true; }); if (a.some(Boolean)) put(key(), JSON.stringify(d)); put(KEY + '-ai', '1'); } catch (e) {} }
   document.addEventListener('magiclab:auth:ready', person); document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0)); document.addEventListener('ml:results:sync', changed);
   if (window.MagicLabAuth) person(); // Computer Codex loads this file after the learner has signed in
   return {
     FLOORS, sticker, sun, sky, exhibits: {}, kit: { c, p, l, t, st, step, pick, num, big, mix, moon, table, cell, kind, INK, CREAM, SUN, RED, BLUE, GREEN, WOOD },
-    // t is the subject: 'tt' Technology, 'cc' coding (Grade 9 uses the Grade 8 lessons), otherwise science. ref: the lesson's fixed id, as in lesson-results.js and assignments.
-    map: t => t === 'tt' ? ML_TECH : t === 'cc' ? ML_CODE : ML_ROOMS, tool: t => ({ tt: 'tech-tower', cc: 'computer-codex' })[t] || 'science-sage', own: (g, t) => t === 'cc' && +g === 9 ? 8 : +g,
+    // t is the subject: 'tt' Technology, 'cc' coding and 'ao' AI (Grade 9 uses the Grade 8 lessons), otherwise science. ref: the lesson's fixed id, as in lesson-results.js and assignments.
+    map: t => t === 'tt' ? ML_TECH : t === 'cc' ? ML_CODE : t === 'ao' ? ML_AI : ML_ROOMS, tool: t => ({ tt: 'tech-tower', cc: 'computer-codex', ao: 'ai-oracle' })[t] || 'science-sage', own: (g, t) => (t === 'cc' || t === 'ao') && +g === 9 ? 8 : +g,
     find(g, file, t) { const m = this.map(t)[g] || [], f = m.findIndex(x => x.some(r => r[0] === file)); return f < 0 ? null : { floor: f, room: m[f].find(r => r[0] === file) }; },
-    href(g, file, af, t) { return t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(file) : `/${this.tool(t)}/gr${g}/${file}${af ? '.af' : ''}.html`; }, ref(g, x) { return `${x[3] || 'ss'}:${this.own(g, x[3])}:${x[0]}`; },
+    href(g, file, af, t) { return t === 'ao' ? `/ai-oracle.html?g=${g}&lesson=${file}` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(file) : `/${this.tool(t)}/gr${g}/${file}${af ? '.af' : ''}.html`; }, ref(g, x) { return `${x[3] || 'ss'}:${this.own(g, x[3])}:${x[0]}`; },
     state(g, x, d) { d = d || this.read(); return this.done(g, x[0], d, x[3]) ? 'lit' : ((d[this.ref(g, x)] || {}).seen || []).length ? 'half' : ''; },
     read: () => parse(key()), save: d => put(key(), JSON.stringify(d)),
     done(g, file, d, t) { const r = parse(`ml_results_${this.tool(t)}_g${this.own(g, t)}`), x = (r.o || '') === who && r.l && r.l[file]; return !!(((d || this.read())[this.ref(g, [file, '', '', t])] || {}).done || (x && x.d)); }

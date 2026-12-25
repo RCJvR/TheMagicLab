@@ -1,5 +1,5 @@
 /* The Magic Lab — a room of the science building beside a Grade 7–9 lesson. Loads before /assets/posters/lesson.js, which does the rest.
-   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js, exhibits-tech.js for Tech Tower, and exhibits-code-7.js and -8.js for Computer Codex). The window shows the sky at this hour,
+   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js, exhibits-tech.js for Tech Tower, exhibits-code-7.js and -8.js for Computer Codex, and exhibits-ai.js for AI Oracle). The window shows the sky at this hour,
    with the real sunrise, sunset and Moon for Johannesburg. Things on the bench get their colour as the parts are opened, and once every
    practice question is answered the room stays lit. The Grade 8 circuits lesson has a room of its own: circuit.js. */
 (function () {
@@ -40,8 +40,8 @@ function build(host, lang, ex, strand) {
   press(q('.switch'), () => { on = !on; info.repaint(); }); press(q('.win'), () => { when = (when + 1) % 5; sky(); });
   if (size) size.disconnect(); size = new ResizeObserver(() => el.querySelector('.rm') && fit()); size.observe(el); fit(); sky(); clearInterval(timer); timer = setInterval(() => when || !el.querySelector('.rm') || sky(), 30000);
 }
-/* Every question of the lesson's own practice panel has its answer marked. */
-function answered() { const a = [...document.querySelectorAll('#tab-practice .mc-options')]; return a.length > 0 && a.every(x => x.querySelector('.correct,.chosen-correct,.wrong,.chosen-wrong')); }
+/* Every question of the lesson's own practice panel, or of its quiz in AI Oracle, has its answer marked. */
+function answered() { const a = [...document.querySelectorAll('#tab-practice .mc-options,.mlp-oracle #lessonContent .quiz-box')]; return a.length > 0 && a.every(x => x.querySelector('.correct,.chosen-correct,.wrong,.chosen-wrong')); }
 
 window.MLLook = { name: 'room', css: '/assets/building/lesson.css', fonts: 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap' };
 /* The lesson in this room. Computer Codex changes lesson without loading a new page, so this can change too. */
@@ -55,12 +55,12 @@ document.addEventListener('click', e => { if (!now || !e.target.closest || !e.ta
   const M = window.MLResults, r = M && M.lesson(tool, +g, file); if (r && !r.done) M.finished(tool, +g, file); // some practice panels have no closing banner to report it
   repaint(); }, 60); });
 window.MLStage = ref => {
-  const [t, n, ...k] = ref.split(':'), file = k.join(':'), code = t === 'cc', tech = t === 'tt', at = (t === 'ss' || tech || code) && R.find(n, file, t); now = null; if (!at) return null;
-  const g = code && n === '8' && window.MLGrade && MLGrade.get() === 9 ? 9 : n, map = R.map(t)[g], tool = R.tool(t), ex = R.exhibits[file], own = t === 'ss' && window.MLRoom; if (!own && !ex) return null;
-  const all = map.flat(), id = x => R.ref(g, x), strand = tech ? file.split('/')[0] : code ? ML_CODE_FLOORS[g][at.floor][0] : R.FLOORS[at.floor].id;
+  const [t, n, ...k] = ref.split(':'), file = k.join(':'), ai = t === 'ao', code = t === 'cc' || ai, tech = t === 'tt', at = (t === 'ss' || tech || code) && R.find(n, file, t); now = null; if (!at) return null;
+  const g = code && n === '8' && ((ai && +new URLSearchParams(location.search).get('g')) || (window.MLGrade && MLGrade.get())) === 9 ? 9 : n, map = R.map(t)[g], tool = R.tool(t), ex = R.exhibits[file], own = t === 'ss' && window.MLRoom; if (!own && !ex) return null;
+  const all = map.flat(), id = x => R.ref(g, x), strand = tech ? file.split('/')[0] : ai ? ML_AI_FLOORS[at.floor][0] : code ? ML_CODE_FLOORS[g][at.floor][0] : R.FLOORS[at.floor].id;
   now = { ref, g, file, tool }; visit = new Set(); info = null;
   return {
-    colour: '#ffcb45', subject: tech ? ['Tech Tower', 'Tech Tower', `/tech-tower/index.html?g=${g}`] : code ? [`Grade ${g} coding`, `Graad ${g}-kodering`, `/building.html?g=${g}&s=code`] : [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: tech ? ['Back to the Tech Tower', 'Terug na die Tech Tower'] : ['Back to the building', 'Terug na die gebou'],
+    colour: '#ffcb45', subject: tech ? ['Tech Tower', 'Tech Tower', `/tech-tower/index.html?g=${g}`] : ai ? ['How AI works', 'Hoe KI werk', `/building.html?g=${g}&s=ai`] : code ? [`Grade ${g} coding`, `Graad ${g}-kodering`, `/building.html?g=${g}&s=code`] : [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: tech ? ['Back to the Tech Tower', 'Terug na die Tech Tower'] : ['Back to the building', 'Terug na die gebou'],
     lessons: (tech ? all : map[at.floor]).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[1], x[2]]])), split: code ? '' : '.try-box',
     slider: own ? own.slider : { steps: 100, label: [W.en.slide, W.af.slide] }, start: own ? own.start : (i, n) => n > 1 ? i / (n - 1) : .5,
     paint(host, o) {
@@ -74,7 +74,7 @@ window.MLStage = ref => {
       el.querySelectorAll('.it').forEach((x, i) => x.classList.toggle('on', i < k));
       box.classList.toggle('open', !on); box.style.setProperty('--l', on ? (.2 + k * .075).toFixed(2) : 0); box.style.setProperty('--b', on ? (.3 + k * .14).toFixed(2) : 0);
       q('.switch').setAttribute('aria-pressed', on); q('.knob').setAttribute('y', on ? 289 : 307);
-      return o.quiz ? (done ? w.passed : w.quiz) : /practice/.test(o.id) ? (done ? w.done : w.practice) : /explore|simulate|build/.test(o.id) ? w.explore : /workbook/.test(o.id) ? w.workbook : v[1 + af];
+      return o.quiz ? (ai ? (done ? w.done : w.practice) : done ? w.passed : w.quiz) : /practice/.test(o.id) ? (done ? w.done : w.practice) : /explore|simulate|build/.test(o.id) ? w.explore : /workbook/.test(o.id) ? w.workbook : v[1 + af];
     }
   };
 };

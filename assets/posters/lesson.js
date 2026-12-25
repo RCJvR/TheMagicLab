@@ -10,19 +10,21 @@
    Put this in <head>, not deferred. Checked by scripts/check-lessons.html. */
 (function () {
 'use strict';
-const path = location.pathname, m = path.match(/\/(math-magician|science-sage|tech-tower)\/gr(\d+)\/(.*)$/) || path.match(/\/(computer-codex|code-conjurer)(?:\.html)?$/) || path.match(/\/(drawing-druid)\/chapters\/([\w-]+)\.html$/);
+const path = location.pathname, m = path.match(/\/(math-magician|science-sage|tech-tower)\/gr(\d+)\/(.*)$/) || path.match(/\/(computer-codex|code-conjurer|ai-oracle)(?:\.html)?$/) || path.match(/\/(drawing-druid)\/chapters\/([\w-]+)\.html$/);
 if (!m) return;
-const kind = { 'math-magician': 'maths', 'science-sage': 'science', 'tech-tower': 'science', 'computer-codex': 'codex', 'code-conjurer': 'conj', 'drawing-druid': 'druid' }[m[1]], maths = kind === 'maths', codex = kind === 'codex', conj = kind === 'conj', druid = kind === 'druid';
-const app = maths || codex || conj;      // these change lesson without loading a new page, and scroll inside a panel
+const kind = { 'math-magician': 'maths', 'science-sage': 'science', 'tech-tower': 'science', 'computer-codex': 'codex', 'code-conjurer': 'conj', 'ai-oracle': 'oracle', 'drawing-druid': 'druid' }[m[1]], maths = kind === 'maths', codex = kind === 'codex', conj = kind === 'conj', druid = kind === 'druid', oracle = kind === 'oracle';
+const swap = codex || oracle;            // these take the look of the learner's grade once they are open: a room or a poster
+const app = maths || swap || conj;      // these change lesson without loading a new page, and scroll inside a panel
 let grade = maths || kind === 'science' ? m[2] : '12';
 if (maths ? !/^(index\.html)?$/.test(m[3]) : kind === 'science' && /index(\.af)?\.html$/.test(m[3])) return;
 if (maths || kind === 'science') { if (+grade < 10 && !window.MLStage) return; } // the younger grades bring their own picture side
-const look = window.MLLook, senior = +grade >= 10 && !codex;
+const look = window.MLLook, senior = +grade >= 10 && !swap;
 const root = document.documentElement;
 if (look) root.classList.add('mlp-' + look.name);
 window.MLParts = { on: true };           // focus-reading, lesson-toc and lesson-progress stand aside for this layout
 root.classList.add('mlp-' + kind, app ? 'mlp-app' : 'mlp-page');
-if (!codex && !conj) root.classList.add('mlp'); // those two also hold lessons for other grades, or an editor
+if (oracle) root.classList.add('mlp-codex'); // the same page plan as Computer Codex
+if (!swap && !conj) root.classList.add('mlp'); // those also hold lessons for other grades, or an editor
 
 const $ = (q, e) => (e || document).querySelector(q), $$ = (q, e) => [...(e || document).querySelectorAll(q)];
 const add = (tag, o) => { const e = Object.assign(document.createElement(tag), o || {}); return e; };
@@ -34,16 +36,16 @@ if (look) dress(look);
 const ink = add('style'); ink.setAttribute('data-ml-no-theme', ''); document.head.append(ink);
 const load = src => new Promise(ok => { const s = add('script', { src, async: false }); s.onload = s.onerror = ok; document.head.append(s); });
 
-const POSTERS = ['drawings', 'topics', 'lessons', 'af'].map(f => `/assets/posters/${f}.js`), ROOMS = g => ['data', 'code-kit', 'exhibits-code-' + g, 'lesson'].map(f => `/assets/building/${f}.js`);
+const POSTERS = ['drawings', 'topics', 'lessons', 'af'].map(f => `/assets/posters/${f}.js`), ROOMS = g => ['data', 'code-kit', oracle ? 'exhibits-ai' : 'exhibits-code-' + g, 'lesson'].map(f => `/assets/building/${f}.js`);
 /* Computer Codex holds Grades 7 to 12 in one page, so each grade fetches its own picture side the first time it is opened. */
 const got = {}, kit = g => +g < 10 ? g : '10';
 const bring = async g => { await Promise.all((+g < 10 ? ROOMS(g) : POSTERS).filter(f => !got[f] && (got[f] = 1)).map(load)); if (+g < 10 && window.MLLook && !got.look) { got.look = 1; await dress(MLLook); } got[kit(g)] = 1; };
 let wait = '', opening = false; // the grade on its way, and whether the page is still opening
 
 const SUB = { maths: ['Mathematics', 'Wiskunde', '#9ed43c'], phys: ['Physical Sciences', 'Fisiese Wetenskappe', '#ee7544'], life: ['Life Sciences', 'Lewens\u00adwetenskappe', '#4acf6b'],
-  it: ['Information Technology', 'Inligtings\u00adtegnologie', '#a98bff'], cat: ['Computer Applications', 'Rekenaar\u00adtoepassings', '#45b0f5'], egd: ['Engineering Graphics', 'Ingenieurs\u00adgrafika', '#17c4c0'] };
-const W = { en: { back: 'Back', all: 'Show all', one: 'One part at a time', contents: 'Contents', here: 'This lesson', others: 'More on this topic', cards: 'Flashcards', chapters: 'All chapters and exam practice', of: (a, b) => `${a} of ${b}`, slide: 'Change the drawing', parts: 'Lesson parts', close: 'Close', start: 'Introduction', next: 'Next lesson: ', done: s => `All ${s} topics`, quiz: 'Lesson quiz', editor: 'Back to the code editor', list: 'All lessons' },
-            af: { back: 'Terug', all: 'Wys alles', one: 'Een deel op ’n slag', contents: 'Inhoud', here: 'Hierdie les', others: 'Meer oor hierdie onderwerp', cards: 'Flitskaarte', chapters: 'Alle hoofstukke en eksamenoefening', of: (a, b) => `${a} van ${b}`, slide: 'Verander die tekening', parts: 'Lesdele', close: 'Maak toe', start: 'Inleiding', next: 'Volgende les: ', done: s => `Alle ${s}-onderwerpe`, quiz: 'Lesvasvra', editor: 'Terug na die kodeskerm', list: 'Alle lesse' } };
+  it: ['Information Technology', 'Inligtings\u00adtegnologie', '#a98bff'], cat: ['Computer Applications', 'Rekenaar\u00adtoepassings', '#45b0f5'], egd: ['Engineering Graphics', 'Ingenieurs\u00adgrafika', '#17c4c0'], ai: ['How AI works', 'Hoe KI werk', '#7a7dff'] };
+const W = { en: { back: 'Back', all: 'Show all', one: 'One part at a time', contents: 'Contents', here: 'This lesson', others: 'More on this topic', cards: 'Flashcards', chapters: 'All chapters and exam practice', of: (a, b) => `${a} of ${b}`, slide: 'Change the drawing', parts: 'Lesson parts', close: 'Close', start: 'Introduction', next: 'Next lesson: ', done: s => `All ${s} topics`, quiz: 'Lesson quiz', finish: 'Finish the course', editor: 'Back to the code editor', list: 'All lessons' },
+            af: { back: 'Terug', all: 'Wys alles', one: 'Een deel op ’n slag', contents: 'Inhoud', here: 'Hierdie les', others: 'Meer oor hierdie onderwerp', cards: 'Flitskaarte', chapters: 'Alle hoofstukke en eksamenoefening', of: (a, b) => `${a} van ${b}`, slide: 'Verander die tekening', parts: 'Lesdele', close: 'Maak toe', start: 'Inleiding', next: 'Volgende les: ', done: s => `Alle ${s}-onderwerpe`, quiz: 'Lesvasvra', finish: 'Voltooi die kursus', editor: 'Terug na die kodeskerm', list: 'Alle lesse' } };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = t => String(t).replace(/&(?!shy;)/g, '&amp;').replace(/</g, '&lt;');
 const plain = t => String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3\u2726]/gu, '').replace(/\s+/g, ' ').trim();
@@ -55,13 +57,13 @@ document.addEventListener('keydown', e => { if (onkey && root.classList.contains
 /* ── What the page has: its panels, their buttons, and the pieces inside ── */
 const PANELS = maths
   ? [['lessonPanel', 'lessonTabBtn'], ['practicePanel', 'practiceTabBtn'], ['workbookPanel', 'workbookTabBtn'], ['answerKeyPrintPanel', 'answerKeyTabBtn']].map(([p, b]) => ({ el: () => document.getElementById(p), btn: () => document.getElementById(b) }))
-  : codex ? [{ el: () => document.getElementById('lessonScroll') }] : conj ? [{ el: () => document.getElementById('lessonContentInner') }] : null;
+  : swap ? [{ el: () => document.getElementById('lessonScroll') }] : conj ? [{ el: () => document.getElementById('lessonContentInner') }] : null;
 function panels() {
   if (PANELS) return PANELS.map(x => ({ el: x.el(), btn: x.btn && x.btn() })).filter(x => x.el && (x.btn || !maths));
   const b = $$('.tabs .tab-btn');
   return $$('.tab-panel').map(el => ({ el, btn: b.find(x => (x.getAttribute('onclick') || '').includes("'" + el.id.replace(/^(tab|panel)-/, '') + "'")) })).filter(x => x.btn);
 }
-const shown = p => codex || conj ? true : maths ? !p.el.classList.contains('hidden') : p.el.classList.contains('active');
+const shown = p => swap || conj ? true : maths ? !p.el.classList.contains('hidden') : p.el.classList.contains('active');
 
 /* The lesson panel as a flat list: the lesson body is opened up, everything else is one piece. */
 function pieces(panel) {
@@ -75,11 +77,11 @@ function pieces(panel) {
   walk(panel.el);
   return out;
 }
-const TITLE = '.def-box-title,.example-box-title,.ext-box-title';
+const TITLE = '.def-box-title,.example-box-title,.ext-box-title', GAME = '.order-game-title,.hall-game-title,.nn-viz-title,.scenario-label'; // AI Oracle's activities, each a part of its own
 function heading(n) { // the heading that opens a new part, if this piece starts with one
-  if (n.tagName === (codex || conj ? 'H3' : 'H2')) return n;
+  if (n.tagName === (swap || conj ? 'H3' : 'H2')) return n;
   if (stage.split && !root.classList.contains('ml-locked') && n.matches(stage.split)) return n.querySelector('h3,h4');
-  if (codex) return n.matches('.quiz-section') ? n.querySelector('.quiz-toggle') : null;
+  if (swap) return n.matches('.quiz-section') ? n.querySelector('.quiz-toggle') : oracle ? n.querySelector(GAME) : null;
   if (conj) return n.matches('.les-challenge') ? n.querySelector('h4') : null;
   if (!maths) return null;
   const t = n.matches(TITLE) ? n : n.querySelector(TITLE);
@@ -99,6 +101,7 @@ const words = n => (n.textContent.match(/\S+/g) || []).length;
 function build() {
   $$('.quiz-q,.les-load-btn').forEach(clean);
   if (codex && root.classList.contains('mlp-room')) $$('.visual-box div:is(:is([style*="font-weight:700"],[style*="font-weight: 700"]),:is([style*="padding:9px"],[style*="padding: 9px"]),:is([style*="padding:10px 14px"],[style*="padding: 10px 14px"]),:is([style*="font-size:24px;margin-bottom"],[style*="font-size: 24px;margin-bottom"]),:is([style*="font-size:24px;flex-shrink"],[style*="font-size: 24px;flex-shrink"])),.lesson-body>div div:is([style*="font-weight:700"],[style*="font-weight: 700"]),#fd-builder button').forEach(clean);
+  if (oracle) $$('.visual-box-title,.visual-box strong,.callout strong,.pb-label,.order-chip,.compare-label,.ethics-title,.sc-choice,.sc-outcome-title,.hall-opt-label,.nn-viz p,.unit-review-btn').forEach(clean);
   if (maths) $$('.wb-chapter-header>span,.wb-chapter-title>span').forEach(clean);
   const list = panels(), out = [];
   if (!list.length) return [];
@@ -110,14 +113,15 @@ function build() {
     const h = heading(n);
     if (h && !n.closest('.ml-check')) {
       clean(h); h.classList.toggle('mlp-long', h.textContent.length > 64); // a heading that is really a question
-      const own = h.matches('.quiz-toggle,.les-challenge h4'), t = h.matches('.quiz-toggle') ? W[lang].quiz : label(h); // a quiz or challenge is always a part of its own
+      const own = h.matches('.quiz-toggle,.les-challenge h4,' + GAME), t = h.matches('.quiz-toggle') ? W[lang].quiz : label(h); // a quiz or challenge is always a part of its own
       if (own) { if (part.fresh !== false) part.title = title(); open(t); part.fresh = false; }
+      else if (oracle && part.fresh !== false && part.rich) { part.title = title(); open(t); part.fresh = false; } // the prompt builder stands before the first heading
       else if (part.fresh !== false) { part.title = t; part.fresh = false; }  // the first heading joins the introduction
       else if (seen >= 18 || part.rich) { open(t); part.fresh = false; } // a very short piece keeps the next one with it
     }
     part.nodes.push(n);
     if (!n.matches('.lesson-header')) seen += words(n);
-    if (n.querySelector('svg:not(.lucide),canvas,input,table') || n.matches('table,canvas')) part.rich = true;
+    if (n.querySelector('svg:not(.lucide),canvas,input,table') || n.matches('table,canvas') || (oracle && n.querySelector('textarea'))) part.rich = true;
   });
   if (out.length === 1 && part.fresh !== false && lesson.btn) out[0].title = plain(lesson.btn.textContent); // a lesson without headings, such as an EGD drawing
   if (druid) out.forEach(p => { p.wide = p.nodes.some(n => n.matches('.lesson-main') || n.querySelector('.lesson-main,.svg-wrap')); });
@@ -147,7 +151,7 @@ function posterStage(r) {
   if (!t) return null;
   return {
     colour: SUB[k][2], subject: [SUB[k][0], SUB[k][1], `/subjects.html?g=${grade}&s=${k}${own ? '&t=' + (G[k].indexOf(t) + 1) : ''}`],
-    lessons: own ? t[4] : ML_TOPIC_EXTRA[grade][k], fill: t[3],
+    lessons: k === 'ai' ? G.ai.flatMap(x => x[4]) : own ? t[4] : ML_TOPIC_EXTRA[grade][k], fill: t[3],
     // The drawing moves on with the lesson, and ends where the topic's own poster stands.
     start: (i, n) => n < 2 ? t[2] : (t[2] + 1 - (n - 1 - i) / n * .83) % 1,
     draw(p) {
@@ -183,7 +187,7 @@ function show(i, focus) {
   scrollTo(0, 0); p.panel.el.scrollTop = 0;
   if (!one && p.nodes.length) { const n = p.nodes.find(heading) || p.nodes[0]; if (cur) n.scrollIntoView(); }
   moveTo(stage.start(cur, parts.length));
-  if (!druid) try { history.replaceState(history.state, '', (codex || conj ? link(ref) : location.pathname + location.search) + (cur ? '#p' + (cur + 1) : '')); } catch (e) {}
+  if (!druid) try { history.replaceState(history.state, '', (swap || conj ? link(ref) : location.pathname + location.search) + (cur ? '#p' + (cur + 1) : '')); } catch (e) {}
   if (focus) { const n = $('.mlp-now', foot); n.focus({ preventScroll: true }); }
   if (maths && /workbook|answerKey/.test(p.panel.el.id)) setTimeout(() => toTopic(p.panel.el), 90);
   // Simulations measure themselves, and most are drawn while they are hidden.
@@ -211,21 +215,24 @@ function view() {
   $('.mlp-nx', foot).hidden = !n; if (n) $('.mlp-nx span', foot).textContent = n.title;
   // After the last part: the next lesson on this topic, or back to the subject.
   const go = $('.mlp-go', foot), next = after(); go.hidden = !!n || root.classList.contains('ml-locked');
-  go.href = next ? link(next) : stage.subject[2]; go.dataset.r = next || ''; go.textContent = next ? L.next + name(next, true) : stage.done ? stage.done[lang === 'af' ? 1 : 0] : L.done(stage.subject[lang === 'af' ? 1 : 0]);
+  go.href = next ? link(next) : stage.subject[2]; go.dataset.r = next || ''; go.textContent = next ? L.next + name(next, true) : unfinished() ? L.finish : stage.done ? stage.done[lang === 'af' ? 1 : 0] : L.done(stage.subject[lang === 'af' ? 1 : 0]);
   $('.mlp-one', top).textContent = one ? L.all : L.one; $('.mlp-one', top).setAttribute('aria-pressed', !one);
   contents();
 }
+/* AI Oracle's last lesson is only marked, and the certificate only given, when the learner says it is finished. */
+const unfinished = () => { try { return oracle && currentLesson === LESSONS.length - 1 && !completed[currentLesson]; } catch (e) { return false; } };
 const NAMES = () => window.ML_POSTER_LESSONS || {};
 const name = (r, short) => { const n = (stage.names && stage.names[r]) || NAMES()[r] || [r.split(':').slice(2).join(':')]; return ((lang === 'af' && n[1]) || n[0]) + (!short && /^cc:\d+:\w+-ieb\//.test(r) ? ' (IEB)' : ''); };
 function link(r) {
   const [t, g, ...k] = r.split(':'), key = k.join(':');
-  return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${key}` : t === 'ss' || t === 'tt' ? `/${t === 'tt' ? 'tech-tower' : 'science-sage'}/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(key)
+  return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${key}` : t === 'ss' || t === 'tt' ? `/${t === 'tt' ? 'tech-tower' : 'science-sage'}/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'ao' ? `/ai-oracle.html?g=${grade}&lesson=${key}` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(key)
     : t === 'cj' ? `/code-conjurer.html?grade=${g}&lesson=${encodeURIComponent(key)}` : `/drawing-druid/chapters/${g}.html`;
 }
 /* The lesson after this one: in the page's own order where it has one, otherwise the next on this topic. */
 function after() {
   try {
     if (codex) { const l = LESSONS[currentLesson + 1]; return l && String(l.grade) === grade ? `cc:${grade}:${l.key}` : ''; }
+    if (oracle) { const l = LESSONS[currentLesson + 1]; return l ? 'ao:8:' + l.key : ''; }
     if (conj) { const l = LESSONS[lessonGrade][lessonIndex + 1]; return l ? `cj:${grade}:${l.title}` : ''; }
   } catch (e) { return ''; }
   const l = (stage.order || stage.lessons || []).filter(r => r.slice(0, 2) === ref.slice(0, 2)), i = l.indexOf(ref); return i < 0 ? '' : l[i + 1] || '';
@@ -252,7 +259,8 @@ function deck() {
 /* ── The frame ── */
 function frame() {
   const jump = (e, r) => {
-    if ((codex || conj) && e.currentTarget.matches('.mlp-go')) { const b = $(codex ? '#nextBtn' : '#lesNext'); if (r) e.preventDefault(); if (r || conj) b.click(); return; } // the page's own button also saves progress
+    if (unfinished()) { e.preventDefault(); $('#btnNext').click(); view(); return; }
+    if ((swap || conj) && e.currentTarget.matches('.mlp-go')) { const b = $(codex ? '#nextBtn' : oracle ? '#btnNext' : '#lesNext'); if (r) e.preventDefault(); if (r || conj) b.click(); return; } // the page's own button also saves progress
     if (!maths || !r || typeof window.selectTopic !== 'function') return; const id = +r.split(':')[2]; e.preventDefault(); history.pushState(null, '', '?topic=' + id); window.selectTopic(id);
   };
   po = add('aside', { className: 'mlp-po' }); po.setAttribute('data-ml-no-theme', '');
@@ -292,7 +300,7 @@ function frame() {
   onkey = e => {
     if (e.key === 'Escape') { if (!menu.hidden || root.classList.contains('mlp-drawer')) e.stopImmediatePropagation(); shut(true); drawer(false); return; }
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    if (codex || conj) e.stopImmediatePropagation(); // the page's own arrows would jump to another lesson
+    if (swap || conj) e.stopImmediatePropagation(); // the page's own arrows would jump to another lesson
     if (druid || !one || !menu.hidden || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
     if (e.target.closest && e.target.closest('input,textarea,select,canvas,[contenteditable],[role=slider],[role=tab],.ml-nb-panel,.sim-outer,#mlx-root,#tab-explore,.mini-word')) return;
     show(cur + (e.key === 'ArrowRight' ? 1 : -1));
@@ -307,29 +315,31 @@ function drawer(v) {
 }
 
 /* ── Keeping up with the page ── */
+const ASKED = +(/[?&]g=(8|9|1[0-2])(?:&|$)/.exec(location.search) || [])[1] || 0; // the grade in the link, before this layout writes its own
 function where() {
   try { // the pages' own variables
     if (kind === 'science') return `${m[1] === 'tech-tower' ? 'tt' : 'ss'}:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
     if (maths) return currentTopicId ? `mm:${grade}:${currentTopicId}` : '';
     if (codex) { const l = LESSONS[currentLesson]; if (!l) return ''; grade = String(l.grade); return `cc:${grade}:${l.key}`; }
+    if (oracle) { const g = ASKED || (window.MLGrade && MLGrade.get()) || 8; grade = String(Math.max(8, g)); return 'ao:8:' + LESSONS[currentLesson].key; } // one set of lessons for every grade
     if (conj) { if (lessonOverlay.classList.contains('hidden')) return ''; grade = String(lessonGrade); return `cj:${grade}:${LESSONS[lessonGrade][lessonIndex].title}`; }
     const r = 'dd:' + m[2], has = g => ML_TOPICS[g] && ML_TOPICS[g].egd.some(t => t[4].includes(r)), q = new URLSearchParams(location.search).get('g'), mine = window.MLGrade && MLGrade.get();
     grade = [q, mine, 10, 11, 12].map(String).find(has); return grade ? r : '';
   } catch (e) { return ''; }
 }
-function off() { lastRef = ''; root.classList.remove('mlp', 'mlp-drawer'); if (codex) root.classList.remove('mlp-room'); window.MLParts.on = false; }
+function off() { lastRef = ''; root.classList.remove('mlp', 'mlp-drawer'); if (swap) root.classList.remove('mlp-room'); window.MLParts.on = false; }
 function title() {
   const h = $(maths ? '.lesson-heading' : conj ? '.les-title' : '.lesson-title'); return h ? plain(h.textContent) : document.title;
 }
 function sync(first) {
   ref = where(); if (!ref) { if (!maths) off(); return; }
-  if (codex && !got[kit(grade)]) { opening = opening || first; if (wait !== grade) { const g = wait = grade; bring(g).then(() => { if (wait === g) wait = ''; sync(); }); } return; }
-  if (codex) { first = first || opening; opening = false; }
-  const fresh = ref !== lastRef;
-  if (fresh) { stage = (window.MLStage && MLStage(ref)) || posterStage(ref); }
+  if (swap && !got[kit(grade)]) { opening = opening || first; if (wait !== grade) { const g = wait = grade; bring(g).then(() => { if (wait === g) wait = ''; sync(); }); } return; }
+  if (swap) { first = first || opening; opening = false; }
+  const mark = oracle ? ref + '@' + kit(grade) : ref, fresh = mark !== lastRef;
+  if (fresh) { stage = (window.MLStage && !(oracle && +grade >= 10) && MLStage(ref)) || posterStage(ref); }
   if (!stage) return off();
   if (!root.classList.contains('mlp')) root.classList.add('mlp'); window.MLParts.on = true;
-  if (codex) root.classList.toggle('mlp-room', !!stage.paint);
+  if (swap) root.classList.toggle('mlp-room', !!stage.paint);
   if (maths) lang = document.documentElement.lang === 'af' || (window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
   ink.textContent = `.mlp{--c:${stage.colour}}`; // in a sheet the light theme leaves alone, so the poster keeps its colour
   if (druid) { try { lang = (localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang')) === 'af' ? 'af' : 'en'; } catch (e) {} }
@@ -340,7 +350,7 @@ function sync(first) {
   parts = build(); if (!parts.length) return;
   const active = parts.findIndex(p => shown(p.panel));
   if (fresh) {
-    lastRef = ref; const h = !druid && /^#p(\d+)$/.exec(location.hash);
+    lastRef = mark; const h = !druid && /^#p(\d+)$/.exec(location.hash);
     let i = first && h ? h[1] - 1 : active > 0 ? active : 0;
     // A link into a section, such as #ph-scale, opens the part that holds it.
     if (first && !h && !druid && location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))), q = t && t.closest('[data-mlp]'); if (q) i = +q.dataset.mlp; }
@@ -355,17 +365,18 @@ let queued = 0;
 const later = () => { if (busy) return; clearTimeout(queued); queued = setTimeout(() => sync(), 0); };
 
 async function start() {
-  lang = codex || conj ? 'en' : /\.af\.html$/.test(path) || root.lang === 'af' || (maths && window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
+  lang = swap || conj ? 'en' : /\.af\.html$/.test(path) || root.lang === 'af' || (maths && window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
   if (senior) await Promise.all(POSTERS.map(load));
   if (!$('[data-ml-bar]')) return;
-  if (kind === 'codex' || conj) await new Promise(ok => document.readyState === 'complete' ? ok() : addEventListener('load', () => setTimeout(ok), { once: true })); // after the page has opened the linked lesson
+  if (swap || conj) await new Promise(ok => document.readyState === 'complete' ? ok() : addEventListener('load', () => setTimeout(ok), { once: true })); // after the page has opened the linked lesson
   frame(); deck(); sync(true);
   eye.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  if (app) eye.observe(document.getElementById({ maths: 'lessonPanel', codex: 'lessonContent', conj: 'lessonContentInner' }[kind]), { childList: true });
+  if (app) eye.observe(document.getElementById({ maths: 'lessonPanel', codex: 'lessonContent', oracle: 'lessonContent', conj: 'lessonContentInner' }[kind]), { childList: true });
   else { const b = $('.lesson-body') || $('#tab-lesson'); if (b) eye.observe(b, { childList: true }); }
   if (conj) eye.observe(document.getElementById('lessonOverlay'), { attributes: true, attributeFilter: ['class'] });
   if (druid) document.addEventListener('click', e => { if (e.target.closest('.dl-lang')) later(); });
-  if (!codex && !conj) panels().forEach((p, i) => eye.observe(p.el, { attributes: true, attributeFilter: ['class'], childList: !i })); // watching the same panel twice would replace the first request, so the lesson panel asks for both
+  if (oracle) { document.addEventListener('ml-grade', later); document.addEventListener('click', e => { if (e.target.closest('.order-slot')) setTimeout(() => $$('.slot-content').forEach(clean)); }); }
+  if (!swap && !conj) panels().forEach((p, i) => eye.observe(p.el, { attributes: true, attributeFilter: ['class'], childList: !i })); // watching the same panel twice would replace the first request, so the lesson panel asks for both
   const others = () => [...root.classList].filter(c => !c.startsWith('mlp')).join(' '); // this script's own classes must not set off another round
   let seen = others();
   new MutationObserver(() => { const now = others(); if (now !== seen) { seen = now; later(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
