@@ -3,9 +3,9 @@
 window.TT_LESSON_INDEX = {
   8: {
     "structures/frame-structures-and-forces": "Frame structures & forces",
+    "processing/impact-of-technology": "The impact of technology",
     "mechanical/simple-machines-and-gears": "Simple machines & gears",
     "mechanical/mechanical-advantage-calculations": "Mechanical advantage calculations",
-    "processing/impact-of-technology": "The impact of technology",
     "electrical/circuits-and-cells": "Circuits & electrochemical cells",
     "electrical/generating-electricity-and-logic-gates": "Generating electricity & logic gates"
   },

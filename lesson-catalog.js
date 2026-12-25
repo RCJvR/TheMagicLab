@@ -6945,6 +6945,16 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Grade 8 — Processing",
+      "lessons": [
+        {
+          "value": "The impact of technology",
+          "label": "The impact of technology",
+          "ref": "tt:8:processing/impact-of-technology"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Mechanical Systems",
       "lessons": [
         {
@@ -6956,16 +6966,6 @@ window.ML_LESSON_CATALOG = {
           "value": "Mechanical advantage calculations",
           "label": "Mechanical advantage calculations",
           "ref": "tt:8:mechanical/mechanical-advantage-calculations"
-        }
-      ]
-    },
-    {
-      "group": "Grade 8 — Processing",
-      "lessons": [
-        {
-          "value": "The impact of technology",
-          "label": "The impact of technology",
-          "ref": "tt:8:processing/impact-of-technology"
         }
       ]
     },

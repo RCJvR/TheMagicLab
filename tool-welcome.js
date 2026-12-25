@@ -100,10 +100,10 @@
         ['Best on a computer', 'Bluetooth to the hub needs Chrome or Edge on a laptop or desktop.']] },
     'tech-tower': { name: 'The Tech Tower', grade: 'Grade 8–9', steps: [
         ['Choose your grade and a lesson', 'Structures, mechanical systems, electrical systems and processing, in CAPS order.'],
-        ['Read, explore, practise', 'Each lesson has a simulation to try in the Explore tab and a quiz in Practice.'],
+        ['Read, explore, practise', 'The lesson comes first, one part at a time, then Explore (a simulation), Practice (a quiz) and Workbook. Contents jumps to any part; the coloured block at the top left takes you back to the Tech Tower. Answer every practice question and that lesson\'s room stays lit.'],
         ['Predict, then test', 'Say what you think will happen before you move a gear, a load or a switch.']],
       teach: [
-        ['A simulation for every lesson', 'Project the Explore tab when you introduce gears, levers or circuits.'],
+        ['A simulation for every lesson', 'Project the Explore part when you introduce gears, levers or circuits.'],
         ['See what to reteach', 'Your dashboard shows accuracy per lesson and shared wrong answers.'],
         ['Assign a lesson', 'Set a lesson as homework before or after the practical.']] },
     'robot-realm': { name: 'Robot Realm', grade: 'Grade 8–12', steps: [

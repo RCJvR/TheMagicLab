@@ -10,9 +10,9 @@
    Put this in <head>, not deferred. Checked by scripts/check-lessons.html. */
 (function () {
 'use strict';
-const path = location.pathname, m = path.match(/\/(math-magician|science-sage)\/gr(\d+)\/(.*)$/) || path.match(/\/(computer-codex|code-conjurer)(?:\.html)?$/) || path.match(/\/(drawing-druid)\/chapters\/([\w-]+)\.html$/);
+const path = location.pathname, m = path.match(/\/(math-magician|science-sage|tech-tower)\/gr(\d+)\/(.*)$/) || path.match(/\/(computer-codex|code-conjurer)(?:\.html)?$/) || path.match(/\/(drawing-druid)\/chapters\/([\w-]+)\.html$/);
 if (!m) return;
-const kind = { 'math-magician': 'maths', 'science-sage': 'science', 'computer-codex': 'codex', 'code-conjurer': 'conj', 'drawing-druid': 'druid' }[m[1]], maths = kind === 'maths', codex = kind === 'codex', conj = kind === 'conj', druid = kind === 'druid';
+const kind = { 'math-magician': 'maths', 'science-sage': 'science', 'tech-tower': 'science', 'computer-codex': 'codex', 'code-conjurer': 'conj', 'drawing-druid': 'druid' }[m[1]], maths = kind === 'maths', codex = kind === 'codex', conj = kind === 'conj', druid = kind === 'druid';
 const app = maths || codex || conj;      // these change lesson without loading a new page, and scroll inside a panel
 let grade = maths || kind === 'science' ? m[2] : '12';
 if (maths ? !/^(index\.html)?$/.test(m[3]) : kind === 'science' && /index(\.af)?\.html$/.test(m[3])) return;
@@ -211,7 +211,7 @@ const NAMES = () => window.ML_POSTER_LESSONS || {};
 const name = (r, short) => { const n = (stage.names && stage.names[r]) || NAMES()[r] || [r.split(':').slice(2).join(':')]; return ((lang === 'af' && n[1]) || n[0]) + (!short && /^cc:\d+:\w+-ieb\//.test(r) ? ' (IEB)' : ''); };
 function link(r) {
   const [t, g, ...k] = r.split(':'), key = k.join(':');
-  return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${key}` : t === 'ss' ? `/science-sage/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(key)
+  return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${key}` : t === 'ss' || t === 'tt' ? `/${t === 'tt' ? 'tech-tower' : 'science-sage'}/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(key)
     : t === 'cj' ? `/code-conjurer.html?grade=${g}&lesson=${encodeURIComponent(key)}` : `/drawing-druid/chapters/${g}.html`;
 }
 /* The lesson after this one: in the page's own order where it has one, otherwise the next on this topic. */
@@ -301,7 +301,7 @@ function drawer(v) {
 /* ── Keeping up with the page ── */
 function where() {
   try { // the pages' own variables
-    if (kind === 'science') return `ss:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
+    if (kind === 'science') return `${m[1] === 'tech-tower' ? 'tt' : 'ss'}:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
     if (maths) return currentTopicId ? `mm:${grade}:${currentTopicId}` : '';
     if (codex) { const l = LESSONS[currentLesson]; if (!l || !(l.grade >= 10)) return ''; grade = String(l.grade); return `cc:${grade}:${l.key}`; }
     if (conj) { if (lessonOverlay.classList.contains('hidden')) return ''; grade = String(lessonGrade); return `cj:${grade}:${LESSONS[lessonGrade][lessonIndex].title}`; }

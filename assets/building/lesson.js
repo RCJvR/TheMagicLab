@@ -1,5 +1,5 @@
 /* The Magic Lab — a room of the science building beside a Grade 7–9 lesson. Loads before /assets/posters/lesson.js, which does the rest.
-   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js). The window shows the sky at this hour,
+   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js, and exhibits-tech.js for Tech Tower). The window shows the sky at this hour,
    with the real sunrise, sunset and Moon for Johannesburg. Things on the bench get their colour as the parts are opened, and once every
    practice question is answered the room stays lit. The Grade 8 circuits lesson has a room of its own: circuit.js. */
 (function () {
@@ -45,23 +45,23 @@ function answered() { const a = [...document.querySelectorAll('#tab-practice .mc
 
 window.MLLook = { name: 'room', css: '/assets/building/lesson.css', fonts: 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap' };
 window.MLStage = ref => {
-  const [t, g, file] = ref.split(':'), at = t === 'ss' && R.find(g, file); if (!at) return null;
-  const own = window.MLRoom, ex = R.exhibits[file]; if (!own && !ex) return null;
-  const all = ML_ROOMS[g].flat(), id = x => `ss:${g}:${x[0]}`, strand = R.FLOORS[at.floor].id;
+  const [t, g, file] = ref.split(':'), tech = t === 'tt', at = (t === 'ss' || tech) && R.find(g, file, t); if (!at) return null;
+  const own = !tech && window.MLRoom, map = (tech ? ML_TECH : ML_ROOMS)[g], tool = tech ? 'tech-tower' : 'science-sage', ex = R.exhibits[file]; if (!own && !ex) return null;
+  const all = map.flat(), id = x => R.ref(g, x), strand = tech ? file.split('/')[0] : R.FLOORS[at.floor].id;
   const repaint = () => { if (info) info.repaint(); };
   document.addEventListener('ml-rooms', repaint);
   document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.mc-opt')) return; setTimeout(() => {
     if (!answered()) return; const d = R.read(), x = d[ref] = d[ref] || {}; if (!x.done) { x.done = true; R.save(d); }
-    const M = window.MLResults, r = M && M.lesson('science-sage', +g, file); if (r && !r.done) M.finished('science-sage', +g, file); // some practice panels have no closing banner to report it
+    const M = window.MLResults, r = M && M.lesson(tool, +g, file); if (r && !r.done) M.finished(tool, +g, file); // some practice panels have no closing banner to report it
     repaint(); }, 60); });
   return {
-    colour: '#ffcb45', subject: [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: ['Back to the building', 'Terug na die gebou'],
-    lessons: ML_ROOMS[g][at.floor].map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[1], x[2]]])), split: '.try-box',
+    colour: '#ffcb45', subject: tech ? ['Tech Tower', 'Tech Tower', `/tech-tower/index.html?g=${g}`] : [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: tech ? ['Back to the Tech Tower', 'Terug na die Tech Tower'] : ['Back to the building', 'Terug na die gebou'],
+    lessons: (tech ? all : map[at.floor]).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[1], x[2]]])), split: '.try-box',
     slider: own ? own.slider : { steps: 100, label: [W.en.slide, W.af.slide] }, start: own ? own.start : (i, n) => n > 1 ? i / (n - 1) : .5,
     paint(host, o) {
       info = o; const w = W[o.lang], af = o.lang === 'af' ? 1 : 0, d = R.read(), e = d[ref] = d[ref] || {}, seen = new Set(e.seen || []), n0 = seen.size;
       if (o.parts.length > 2) visit.add(o.part); visit.forEach(x => seen.add(x)); if (seen.size !== n0) { e.seen = [...seen]; R.save(d); }
-      const done = R.done(g, file, d);
+      const done = R.done(g, file, d, t);
       if (own) return own.paint(host, o, done, o.parts.length > 2 ? seen : new Set([0]));
       if (el !== host) { build(host, o.lang, ex, strand); drawn = null; }
       const now = ex.at(o.value); if (now[0] !== drawn) { drawn = now[0]; q('.ex').innerHTML = drawn; }

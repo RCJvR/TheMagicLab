@@ -30,7 +30,7 @@ window.ML_ROOMS = {
  ],
  [
   ["earth/seasons", "The Sun, the Earth and the Seasons", "Die Son, die Aarde en die Seisoene"],
-  ["earth/stored-solar-energy", "The Sun, Life and Fossil Fuels", "Die Son, Lewe en Fossielbrandstowwe"],
+  ["earth/stored-solar-energy", "The Sun, Life and Fossil Fuels", "Die Son, Lewe en Fossiel­brandstowwe"],
   ["earth/earth-moon", "The Moon and Gravity", "Die Maan en Swaartekrag"],
   ["earth/tides", "Tides and the Shoreline", "Getye en die Kuslyn"],
   ["earth/history-of-astronomy", "The Story of Astronomy", "Die Verhaal van Sterrekunde"]
@@ -73,7 +73,7 @@ window.ML_ROOMS = {
   ["life/genetics", "Genetics & Heredity", "Genetika & Oorerwing"]
  ],
  [
-  ["matter/atoms-electrons", "Atoms & Electron Arrangement", "Atome en Elektronrangskikking"],
+  ["matter/atoms-electrons", "Atoms & Electron Arrangement", "Atome en Elektron­rangskikking"],
   ["matter/chemical-bonding", "Chemical Bonding", "Chemiese Binding"],
   ["matter/acids-bases", "Acids, Bases & the pH Scale", "Sure, Basisse & die pH-skaal"],
   ["matter/types-of-reactions", "Types of Chemical Reactions", "Tipes Chemiese Reaksies"]
@@ -89,12 +89,44 @@ window.ML_ROOMS = {
  [
   ["earth/earth-as-a-system", "The Earth as a System", "Die Aarde as ’n Sisteem"],
   ["earth/atmosphere", "Earth’s Atmosphere", "Die Aarde se Atmosfeer"],
-  ["earth/climate-change", "Climate Change & Global Warming", "Klimaatsverandering en Globale Verwarming"],
+  ["earth/climate-change", "Climate Change & Global Warming", "Klimaats­verandering en Globale Verwarming"],
   ["earth/lithosphere-mining", "The Lithosphere and Mining of Mineral Resources", "Die Litosfeer en Mynbou van Minerale Hulpbronne"],
   ["earth/geological-history", "Fossils & Geological History", "Fossiele & Geologiese Geskiedenis"],
   ["earth/life-cycle-of-stars", "The Birth, Life and Death of a Star", "Die Geboorte, Lewe en Dood van ’n Ster"]
  ]
 ],
+};
+
+/* The rooms of the Tech Tower: Technology, Grades 8 and 9. Same form, with 'tt' at the end. The first part of the file name is the strand. */
+window.ML_TECH = {
+8: [
+ [["structures/frame-structures-and-forces", "Frame Structures & Forces", "Raamstrukture & Kragte", "tt"]],
+ [["processing/impact-of-technology", "The Impact of Technology", "Die Impak van Tegnologie", "tt"]],
+ [
+  ["mechanical/simple-machines-and-gears", "Simple Machines & Gears", "Eenvoudige Masjiene & Ratte", "tt"],
+  ["mechanical/mechanical-advantage-calculations", "Mechanical Advantage", "Meganiese Voordeel", "tt"]
+ ],
+ [
+  ["electrical/circuits-and-cells", "Circuits & Electrochemical Cells", "Stroombane & Elektrochemiese Selle", "tt"],
+  ["electrical/generating-electricity-and-logic-gates", "Generating Electricity & Logic Gates", "Kragopwekking & Logika-hekke", "tt"]
+ ]
+],
+9: [
+ [
+  ["structures/orthographic-projection", "Orthographic Projection", "Ortografiese Projeksie", "tt"],
+  ["structures/forces-and-materials", "Forces & Material Properties", "Kragte & Materiaal­eienskappe", "tt"]
+ ],
+ [
+  ["mechanical/hydraulics-and-pneumatics", "Hydraulics & Pneumatics", "Hidroulika & Pneumatika", "tt"],
+  ["mechanical/pulleys-and-control-systems", "Pulleys & Control Systems", "Katrolle & Beheer­stelsels", "tt"],
+  ["mechanical/advanced-gear-systems", "Advanced Gear Systems", "Gevorderde Ratstelsels", "tt"]
+ ],
+ [
+  ["electrical/ohms-law-and-resistors", "Ohm’s Law & Resistor Codes", "Ohm se Wet & Weerstand­kodes", "tt"],
+  ["electrical/electronic-components-and-sensors", "Electronic Components & Sensors", "Elektroniese Komponente & Sensors", "tt"]
+ ],
+ [["processing/preserving-materials-and-plastics", "Preserving Materials & Plastics", "Bewaring van Materiale & Plastiek", "tt"]]
+]
 };
 
 /* What the rooms, the exhibits and the building page share: the sky over Johannesburg, drawing helpers, and what this learner has finished.
@@ -166,9 +198,11 @@ window.MLRooms = (function () {
   document.addEventListener('magiclab:auth:ready', person); document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0)); document.addEventListener('ml:results:sync', changed);
   return {
     FLOORS, sticker, sun, sky, exhibits: {}, kit: { c, p, l, t, st, step, pick, num, big, mix, moon, table, cell, kind, INK, CREAM, SUN, RED, BLUE, GREEN, WOOD },
-    find(g, file) { const f = (ML_ROOMS[g] || []).findIndex(x => x.some(r => r[0] === file)); return f < 0 ? null : { floor: f, room: ML_ROOMS[g][f].find(r => r[0] === file) }; },
-    href: (g, file, af) => `/science-sage/gr${g}/${file}${af ? '.af' : ''}.html`,
+    // t is the subject: 'tt' for Technology, otherwise science. ref: the lesson's fixed id, as in lesson-results.js and assignments.
+    find(g, file, t) { const m = (t === 'tt' ? ML_TECH : ML_ROOMS)[g] || [], f = m.findIndex(x => x.some(r => r[0] === file)); return f < 0 ? null : { floor: f, room: m[f].find(r => r[0] === file) }; },
+    href: (g, file, af, t) => `/${t === 'tt' ? 'tech-tower' : 'science-sage'}/gr${g}/${file}${af ? '.af' : ''}.html`, ref: (g, x) => `${x[3] || 'ss'}:${g}:${x[0]}`,
+    state(g, x, d) { d = d || this.read(); return this.done(g, x[0], d, x[3]) ? 'lit' : ((d[this.ref(g, x)] || {}).seen || []).length ? 'half' : ''; },
     read: () => parse(key()), save: d => put(key(), JSON.stringify(d)),
-    done(g, file, d) { const r = parse(`ml_results_science-sage_g${g}`), x = (r.o || '') === who && r.l && r.l[file]; return !!(((d || this.read())[`ss:${g}:${file}`] || {}).done || (x && x.d)); }
+    done(g, file, d, t) { const r = parse(`ml_results_${t === 'tt' ? 'tech-tower' : 'science-sage'}_g${g}`), x = (r.o || '') === who && r.l && r.l[file]; return !!(((d || this.read())[`${t === 'tt' ? t : 'ss'}:${g}:${file}`] || {}).done || (x && x.d)); }
   };
 })();
