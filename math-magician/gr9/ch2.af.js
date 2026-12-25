@@ -31,6 +31,14 @@ MathMagician.registerChapter(2, {
             <div class="example-step"><span class="step-num">4</span><span>(-36) ÷ 4 = -9</span></div>
             <div class="example-step"><span class="step-num">5</span><span>-3² = -9 (kwadreer eers, negeer dan) teenoor (-3)² = 9</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Drie opeenvolgende heelgetalle</div>
+            <div class="example-step"><span class="step-num">1</span><span>Drie opeenvolgende heelgetalle tel op tot −24. Vind hulle.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Opeenvolgende heelgetalle volg direk op mekaar. Noem hulle <span class="math">x</span>, <span class="math">x + 1</span> en <span class="math">x + 2</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">x + x + 1 + x + 2 = −24</span>, so <span class="math">3x + 3 = −24</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">3x = −27</span>, so <span class="math">x = −9</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Die heelgetalle is −9, −8 en −7. Die grootste is −7. Toets: <span class="math">−9 + (−8) + (−7) = −24</span> ✓</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Let wel: -3² ≠ (-3)². Die eksponent geld in die eerste geval slegs vir die 3. Dit is 'n baie algemene eksamenstrik!</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">

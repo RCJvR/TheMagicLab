@@ -204,10 +204,10 @@ MMHelp.add(4, 6, {
    "\"Milli\" means a thousandth.",
    "\"Milli\" beteken 'n duisendste.",
    [
-    "1 l = 1 000 ml"
+    "1 ℓ = 1 000 mℓ"
    ],
    [
-    "1 l = 1 000 ml"
+    "1 ℓ = 1 000 mℓ"
    ]
   ],
   [
@@ -216,46 +216,46 @@ MMHelp.add(4, 6, {
    "It is a very small amount of liquid.",
    "Dit is 'n baie klein hoeveelheid vloeistof.",
    [
-    "A teaspoon holds about 5 ml."
+    "A teaspoon holds about 5 mℓ."
    ],
    [
-    "'n Teelepel hou omtrent 5 ml."
+    "'n Teelepel hou omtrent 5 mℓ."
    ]
   ],
   [
    "R",
    "i:2000",
-   "Each litre is 1 000 ml.",
-   "Elke liter is 1 000 ml.",
+   "Each litre is 1 000 mℓ.",
+   "Elke liter is 1 000 mℓ.",
    [
-    "2 × 1 000 = 2 000 ml"
+    "2 × 1 000 = 2 000 mℓ"
    ],
    [
-    "2 × 1 000 = 2 000 ml"
+    "2 × 1 000 = 2 000 mℓ"
    ]
   ],
   [
    "R",
    "i:500",
-   "1 l = 1 000 ml",
-   "1 l = 1 000 ml",
+   "1 ℓ = 1 000 mℓ",
+   "1 ℓ = 1 000 mℓ",
    [
-    "1 500 − 1 000 = 500 ml"
+    "1 500 − 1 000 = 500 mℓ"
    ],
    [
-    "1 500 − 1 000 = 500 ml"
+    "1 500 − 1 000 = 500 mℓ"
    ]
   ],
   [
    "R",
-   "i:1000",
-   "4 × 250",
-   "4 × 250",
+   "i:900",
+   "3 × 300",
+   "3 × 300",
    [
-    "4 × 250 = 1 000 ml"
+    "3 × 300 = 900 mℓ"
    ],
    [
-    "4 × 250 = 1 000 ml"
+    "3 × 300 = 900 mℓ"
    ]
   ],
   [
@@ -273,13 +273,13 @@ MMHelp.add(4, 6, {
   [
    "C",
    "i:2250",
-   "Change 3 l to ml first.",
-   "Verander eers 3 l na ml.",
+   "Change 3 ℓ to mℓ first.",
+   "Verander eers 3 ℓ na mℓ.",
    [
-    "3 000 − 750 = 2 250 ml"
+    "3 000 − 750 = 2 250 mℓ"
    ],
    [
-    "3 000 − 750 = 2 250 ml"
+    "3 000 − 750 = 2 250 mℓ"
    ]
   ],
   [
@@ -288,24 +288,24 @@ MMHelp.add(4, 6, {
    "Add all three.",
    "Tel al drie bymekaar.",
    [
-    "2 + 60 + 4 = 66 l"
+    "2 + 60 + 4 = 66 ℓ"
    ],
    [
-    "2 + 60 + 4 = 66 l"
+    "2 + 60 + 4 = 66 ℓ"
    ]
   ]
  ],
  "604": [
   [
    "C",
-   "i:500",
-   "First find how much he used.",
-   "Kry eers hoeveel hy gebruik het.",
+   "i:1000",
+   "First find how much Anele used.",
+   "Kry eers hoeveel Anele gebruik het.",
    [
-    "6 × 500 = 3 000 mm; 3 500 − 3 000 = 500 mm"
+    "5 × 600 = 3 000 mm; 4 000 − 3 000 = 1 000 mm"
    ],
    [
-    "6 × 500 = 3 000 mm; 3 500 − 3 000 = 500 mm"
+    "5 × 600 = 3 000 mm; 4 000 − 3 000 = 1 000 mm"
    ]
   ],
   [
@@ -359,8 +359,8 @@ MMHelp.add(4, 6, {
   [
    "C",
    "i:10",
-   "2 l = 2 000 ml",
-   "2 l = 2 000 ml",
+   "2 ℓ = 2 000 mℓ",
+   "2 ℓ = 2 000 mℓ",
    [
     "2 000 ÷ 200 = 10"
    ],

@@ -29,6 +29,14 @@ MathMagician.registerChapter(3, {
             <div class="example-step"><span class="step-num">3</span><span>3/4 ÷ 9/8 = 3/4 × 8/9 = 24/36 = 2/3</span></div>
             <div class="example-step"><span class="step-num">4</span><span>4 - 1 3/5 = 4 - 8/5 = 20/5 - 8/5 = 12/5 = 2 2/5</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the amount at the start</div>
+            <div class="example-step"><span class="step-num">1</span><span>You spend 1/4 of your money on a ticket, and then 1/3 of what is left on food. You have R90 left. How much did you have at the start?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>After the ticket, <span class="math">1 − 1/4 = 3/4</span> of the money is left.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Food takes <span class="math">1/3 × 3/4 = 1/4</span> of the money you started with.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Now <span class="math">3/4 − 1/4 = 1/2</span> is left, and that is R90.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>At the start you had <span class="math">90 × 2 = 180</span>, so R180.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always simplify before multiplying — cancel common factors between any numerator and any denominator to keep numbers small.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -183,6 +191,14 @@ MathMagician.registerChapter(3, {
   <div class="example-step"><span class="step-num">2</span><span>Change = 1 100 − 1 250 = −150</span></div>
   <div class="example-step"><span class="step-num">3</span><span>Percentage change = −150 ÷ 1 250 × 100% = <strong>−12%</strong>, a decrease of 12%.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Back to the original price</div>
+            <div class="example-step"><span class="step-num">1</span><span>After a 25% discount a bag costs R450. What did it cost before?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>You pay <span class="math">100% − 25% = 75%</span> of the original price.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Divide by 0,75: <span class="math">450 ÷ 0,75 = 600</span>. It cost R600.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>A fare goes up by 10% to R55. Divide by 1,1: <span class="math">55 ÷ 1,1 = 50</span>. It was R50.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>If a price goes up by 10% and then down by 10%, multiply the two changes: <span class="math">1,1 × 0,9 = 0,99</span>. The final price is 99% of the original price.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Always divide by the ORIGINAL amount, the value before the change.</span></div>
           <div class="g8-sim" data-sim="302"></div>
         `

@@ -128,6 +128,15 @@ MathMagician.registerChapter(20, {
   <div class="example-step"><span class="step-num">1</span><span>A line has gradient 3 and passes through (2 ; 4). Put the point into y = 3x + c:</span></div>
   <div class="example-step"><span class="step-num">2</span><span>4 = 3(2) + c, so c = −2 and the equation is <strong>y = 3x − 2</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Where two lines cross</div>
+            <div class="example-step"><span class="step-num">1</span><span>Where do <span class="math">y = 2x − 1</span> and <span class="math">y = −x + 8</span> cross?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>At that point both lines have the same y, so <span class="math">2x − 1 = −x + 8</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">3x = 9</span>, so <span class="math">x = 3</span>. Then <span class="math">y = 2(3) − 1 = 5</span>. They cross at (3 ; 5).</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Distances work the same way. Someone walks at 5 km/h. One hour later a cyclist follows at 10 km/h.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>After t hours the walker has gone 5t km and the cyclist 10(t − 1) km. They meet when <span class="math">5t = 10(t − 1)</span>, so <span class="math">5t = 10</span> and <span class="math">t = 2</span> hours.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":250,"view":[-1,-2,7,9],"grid":1,"axes":{"ticks":2},"fn":[{"f":"2*x-1","c":"ac","dom":[-0.4,4.8]},{"f":"8-x","c":"hl","dom":[-0.8,6.8]}],"pts":{"(3 ; 5)":[3,5]},"dots":true,"lab":{"(3 ; 5)":"e"}}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Parallel lines have the same gradient: y = 2x + 1 and y = 2x − 5 never meet.</span></div>
           <div class="g8-sim" data-sim="2004"></div>
         `

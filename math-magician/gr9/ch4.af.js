@@ -33,6 +33,13 @@ MathMagician.registerChapter(4, {
             <div class="example-step"><span class="step-num">4</span><span>3⁻² = 1/9</span></div>
             <div class="example-step"><span class="step-num">5</span><span>(5xy)⁰ = 1</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind x in 'n eksponent</div>
+            <div class="example-step"><span class="step-num">1</span><span>Los op: <span class="math">2ˣ⁺¹ = 32</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf 32 as 'n mag van 2: <span class="math">32 = 2⁵</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Nou is <span class="math">2ˣ⁺¹ = 2⁵</span>. Die grondtalle is dieselfde, so die eksponente is dieselfde: <span class="math">x + 1 = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">x = 4</span></span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die grondtal moet DIESELFDE wees om die produk- en kwosiëntwette te gebruik. Jy kan nie x³ × y⁵ met hierdie wette vereenvoudig nie.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Rasionale Eksponent-sakrekenaar</div>
@@ -129,6 +136,13 @@ MathMagician.registerChapter(4, {
             <div class="example-step"><span class="step-num">2</span><span>(8 × 10⁵) ÷ (2 × 10²) = 4 × 10³</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Skakel om: 5,6 × 10⁻³ = 0,0056</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Pas die eerste getal aan</div>
+            <div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">(6 × 10⁴) × (7 × 10³)</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">6 × 7 = 42</span> en <span class="math">10⁴ × 10³ = 10⁷</span>, so die antwoord is <span class="math">42 × 10⁷</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>42 is groter as 10, so dit is nog nie wetenskaplike notasie nie. Skryf <span class="math">42 = 4,2 × 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">4,2 × 10 × 10⁷ = 4,2 × 10⁸</span></span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Nadat jy vermenigvuldig/gedeel het, kyk of die koëffisiënt tussen 1 en 10 is. Indien nie, pas die mag van 10 aan.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Wetenskaplike Notasie-omskakelaar en -sakrekenaar</div>
@@ -184,7 +198,7 @@ MathMagician.registerChapter(4, {
       questions: [
         { type: "mc", text: "Skryf 0,000052 in wetenskaplike notasie:", options: ["5,2 × 10⁴", "5,2 × 10⁻⁵", "52 × 10⁻⁶", "0,52 × 10⁻⁴"], answer: 1, topic: "Eksponente" },
         { type: "input", text: "Skryf 7 890 000 in wetenskaplike notasie. Gee die eksponent van 10.", answer: "6", topic: "Eksponente" },
-        { type: "mc", text: "Bereken: (4 × 10⁶) × (3 × 10⁵)", options: ["12 × 10¹¹", "1,2 × 10¹²", "7 × 10⁸", "12 × 10⁻⁵"], answer: 1, topic: "Eksponente" },
+        { type: "mc", text: "Bereken, en gee die antwoord in wetenskaplike notasie: (4 × 10⁶) × (3 × 10⁵)", options: ["12 × 10¹¹", "1,2 × 10¹²", "7 × 10⁸", "12 × 10⁻⁵"], answer: 1, topic: "Eksponente" },
         { type: "input", text: "Skryf 2,04 × 10⁻³ as 'n desimaal.", answer: "0.00204", topic: "Eksponente" },
         { type: "mc", text: "Vereenvoudig: (6 × 10⁶) ÷ (2 × 10²)", options: ["3 × 10⁴", "3 × 10²", "4 × 10⁴", "3 × 10⁸"], answer: 0, topic: "Eksponente" },
       ]
@@ -219,7 +233,14 @@ MathMagician.registerChapter(4, {
   <div class="example-step"><span class="step-num">1</span><span>Skryf albei kante met dieselfde grondtal: 81 = 3⁴.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>3ˣ = 3⁴, so <strong>x = 4</strong>.</span></div>
 </div>
-<div class="tip-box"><span class="tip-icon">💡</span><span>−2² = −4 maar (−2)² = 4. Die eksponent behoort net aan wat direk voor dit staan.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Verskillende grondtalle, en negatiewe antwoorde</div>
+            <div class="example-step"><span class="step-num">1</span><span>Los op: <span class="math">3ˣ × 9² = 27³</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf 9 en 27 as magte van 3: <span class="math">9² = (3²)² = 3⁴</span> en <span class="math">27³ = (3³)³ = 3⁹</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">3ˣ × 3⁴ = 3ˣ⁺⁴</span>, so <span class="math">x + 4 = 9</span> en <span class="math">x = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die antwoord kan ook negatief wees: <span class="math">10ˣ = 0,01 = 1/100 = 10⁻²</span>, so <span class="math">x = −2</span></span></div>
+          </div>
+<div class="tip-box"><span class="tip-icon">💡</span><span>−2² = −4 maar (−2)² = 4. Die eksponent behoort net aan wat direk voor dit staan. Ook: −1 tot 'n ewe mag is 1 en tot 'n onewe mag is −1: (−1)⁴ = 1 en (−1)⁵ = −1.</span></div>
           <div class="g8-sim" data-sim="401"></div>
         `
       },

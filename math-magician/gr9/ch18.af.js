@@ -30,7 +30,8 @@ MathMagician.registerChapter(18, {
             <p>
               <strong>Gemiddelde:</strong> <span class="math">x̄ = Σx ÷ n</span> &nbsp; <strong>Mediaan:</strong> die middelste waarde van gesorteerde data &nbsp; <strong>Modus:</strong> die waarde wat die meeste voorkom<br>
               <strong>Variasiewydte:</strong> maks − min<br><br>
-              <strong>Gemiddelde van gegroepeerde data (skatting):</strong> gebruik die <em>middelpunt</em> van elke klasinterval, vermenigvuldig met die frekwensie, tel op, en deel dan deur die totale frekwensie.
+              <strong>Gemiddelde van gegroepeerde data (skatting):</strong> gebruik die <em>middelpunt</em> van elke klasinterval, vermenigvuldig met die frekwensie, tel op, en deel dan deur die totale frekwensie.<br>
+              <strong>Modale klas:</strong> die klasinterval met die hoogste frekwensie.
             </p>
           </div>
           <div class="example-box">
@@ -39,6 +40,14 @@ MathMagician.registerChapter(18, {
             <div class="example-step"><span class="step-num">2</span><span>Σ(f × middelpunt) = 4(5) + 6(15) + 10(25) = 20 + 90 + 250 = 360</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Totale frekwensie = 4+6+10 = 20</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Geskatte gemiddelde = <span class="math">360 ÷ 20 = 18</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Gebruik die gemiddelde om 'n getal te vind</div>
+            <div class="example-step"><span class="step-num">1</span><span><span class="math">totaal = gemiddelde × hoeveel getalle daar is</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die gemiddelde van 6 getalle is 10, so hulle totaal is <span class="math">6 × 10 = 60</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>'n 7de getal kom by en die gemiddelde word 12. Die nuwe totaal is <span class="math">7 × 12 = 84</span>, so die 7de getal is <span class="math">84 − 60 = 24</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>'n Verkeerde getal: 4 punte het 'n gemiddelde van 50, so die totaal is 200. 'n Punt van 70 moes 50 gewees het. Die regte totaal is <span class="math">200 − 70 + 50 = 180</span> en die regte gemiddelde is <span class="math">180 ÷ 4 = 45</span>.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>As die mediaan of die modus gegee word, skryf eers die getalle in volgorde met oop plekke: _ ; _ ; 5 ; _ ; _</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Gemiddelde-skatter vir gegroepeerde data</div>
@@ -289,7 +298,7 @@ MathMagician.registerChapter(18, {
 <p>Elke soort grafiek pas by 'n ander soort data. Kies die grafiek wat die vraag die duidelikste beantwoord.</p>
 <div class="def-box">
   <div class="def-box-title">📖 Watter grafiek wanneer?</div>
-<p><strong>Staafgrafiek:</strong> tellings in aparte kategorieë.<br><strong>Dubbele staafgrafiek:</strong> om twee groepe oor dieselfde kategorieë te vergelyk.<br><strong>Sirkeldiagram:</strong> die dele van een geheel; sektorhoek = breuk × 360°.<br><strong>Gebroke-lyngrafiek:</strong> hoe iets oor tyd verander.<br><strong>Histogram:</strong> numeriese data in intervalle gegroepeer; die stawe raak aan mekaar.<br><strong>Spreidiagram:</strong> of twee hoeveelhede verwant is.</p>
+<p><strong>Staafgrafiek:</strong> tellings in aparte kategorieë.<br><strong>Dubbele staafgrafiek:</strong> om twee groepe oor dieselfde kategorieë te vergelyk.<br><strong>Sirkeldiagram:</strong> die dele van een geheel; sektorhoek = breuk × 360°. Om van 'n hoek na 'n getal terug te gaan: hoek ÷ 360° × totaal. In 'n groep van 80 is 'n sektor van 45° gelyk aan 45 ÷ 360 × 80 = 10 mense.<br><strong>Gebroke-lyngrafiek:</strong> hoe iets oor tyd verander.<br><strong>Histogram:</strong> numeriese data in intervalle gegroepeer; die stawe raak aan mekaar.<br><strong>Spreidiagram:</strong> of twee hoeveelhede verwant is.</p>
 </div>
 <div class="mf-fig" data-fig='{"t":"bar","xs":["sokker","netbal","krieket","rugby"],"series":[["seuns",[14,2,8,10]],["meisies",[9,12,5,3]]],"ylab":"leerders","h":200}'></div>
 <div class="example-box">
@@ -421,7 +430,7 @@ MathMagician.registerChapter(18, {
         name: "Gegroepeerde data en voorstellings",
         answers: [
           { num: "Q1a", ans: "Middelpunte: 15, 25, 35, 45", note: "Gemiddelde van elke interval se eindpunte" },
-          { num: "Q1b", ans: "Geskatte gemiddelde ≈ 27.3", note: "(6×15+12×25+8×35+4×45)÷30 = 820÷30 ≈ 27.33" },
+          { num: "Q1b", ans: "Geskatte gemiddelde ≈ 28.3", note: "(6×15+12×25+8×35+4×45)÷30 = 850÷30 ≈ 28.33" },
           { num: "Q1c", ans: "Histogram met 4 aanmekaar-staande stawe met hoogtes 6, 12, 8, 4 oor die gegewe intervalle", note: "Geen gapings tussen stawe nie — kontinue data" },
           { num: "Q2a", ans: "Spreidingsdiagram met 6 punte geteken soos beskryf", note: "x = ure oefening, y = harttempo" },
           { num: "Q2b", ans: "Negatiewe korrelasie — soos oefenure toeneem, daal die harttempo", note: "" },

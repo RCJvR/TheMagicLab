@@ -126,6 +126,22 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">3</span><span>Circle r = 9: A = π(81) ≈ 254,47 cm²</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Composite: rectangle + semicircle = lw + ½πr²</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Subtract the part that is cut out</div>
+            <div class="example-step"><span class="step-num">1</span><span>A circle with radius 2 cm is cut out of a rectangle of 10 cm by 8 cm. Find the area that is left. Use π ≈ 3,14.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Rectangle: <span class="math">10 × 8 = 80</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Circle: <span class="math">3,14 × 2² = 3,14 × 4 = 12,56</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Left: <span class="math">80 − 12,56 = 67,44</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>A path around a lawn works the same way: the big rectangle minus the lawn. The path is on both sides, so a path of 1 m makes each side 2 m longer.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":250,"h":200,"pts":{"A":[0,0],"B":[10,0],"C":[10,8],"D":[0,8],"O":[5,4],"R":[7,4]},"nolab":["A","B","C","D","O","R"],"poly":[["A","B","C","D","fl"]],"seg":[["A","B",null,null,"10 cm"],["B","C"],["C","D"],["D","A",null,null,"8 cm"],["O","R","ac"]],"circ":[["O",2,"ac"]],"txt":[[6,4.25,"2 cm","ac"]],"dots":["O"]}'></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the radius from the area</div>
+            <div class="example-step"><span class="step-num">1</span><span>A circle has an area of 113,04 cm². Use π ≈ 3,14 to find its radius.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Put in what you know: <span class="math">113,04 = 3,14 × r²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Divide by 3,14: <span class="math">r² = 113,04 ÷ 3,14 = 36</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Take the square root: <span class="math">r = √36 = 6</span> cm</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The height of a parallelogram/triangle is PERPENDICULAR to the base — not the slant side.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Area & Perimeter Calculator</div>
@@ -202,6 +218,15 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">1</span><span>A 10 m × 6 m lawn has a 1 m wide path all around it. Area of the path?</span></div>
   <div class="example-step"><span class="step-num">2</span><span>Outer rectangle: 12 × 8 = 96 m². Lawn: 10 × 6 = 60 m². Path = 96 − 60 = <strong>36 m²</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A path around a circle</div>
+            <div class="example-step"><span class="step-num">1</span><span>A round pond has a radius of 4 m. A path of 2 m wide goes all around it. Find the area of the path. Use π = 3,14.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The big circle has a radius of <span class="math">4 + 2 = 6</span> m. Its area is <span class="math">3,14 × 6² = 113,04</span> m².</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The pond has an area of <span class="math">3,14 × 4² = 50,24</span> m².</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Path: <span class="math">113,04 − 50,24 = 62,8</span> m²</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Subtract the areas. If you subtract the radii first, you get the wrong answer.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":210,"h":200,"pts":{"O":[0,0],"P":[4,0],"Q":[6,0]},"nolab":["O","P","Q"],"circ":[["O",6,"fl"],["O",4,"ac"]],"seg":[["O","P","ac"],["P","Q","hl"]],"txt":[[2,0.45,"4 m","ac"],[5,0.45,"2 m","hl"]],"dots":["O"]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Use π from your calculator and round at the end. Use π ≈ 3,14 only if the question says so.</span></div>
           <div class="g8-sim" data-sim="1401"></div>
         `
@@ -236,6 +261,13 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">1</span><span>A circle's radius is tripled. Its area is multiplied by 3² = <strong>9</strong>, its circumference by <strong>3</strong>.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>2,5 m² = 2,5 × 10 000 = <strong>25 000 cm²</strong></span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ When the two sides change differently</div>
+            <div class="example-step"><span class="step-num">1</span><span>The length of a rectangle grows by 50% and its width shrinks by 20%. What happens to its area?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The length is multiplied by <span class="math">1 + 0,5 = 1,5</span> and the width by <span class="math">1 − 0,2 = 0,8</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The area is multiplied by <span class="math">1,5 × 0,8 = 1,2</span>, so it grows by 20%.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>If the answer is smaller than 1, the area shrinks. For example, <span class="math">1,5 × 0,6 = 0,9</span> is 10% smaller.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>A common mistake is 1 m² = 100 cm². Draw a 1 m square: it is 100 cm by 100 cm, so it holds 10 000 cm².</span></div>
           <div class="g8-sim" data-sim="1402"></div>
         `

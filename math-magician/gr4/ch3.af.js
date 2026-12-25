@@ -15,8 +15,8 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "4 × 2 = ?",
-     "answer": "8",
+     "text": "6 × 2 = ?",
+     "answer": "12",
      "topic": "Vermenigvuldig"
     },
     {
@@ -33,26 +33,26 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "7 × 8 = ?",
-     "answer": "56",
+     "text": "6 × 8 = ?",
+     "answer": "48",
      "topic": "Vermenigvuldig"
     },
     {
      "type": "mc",
-     "text": "60 × 76 = 76 × ___",
+     "text": "40 × 35 = 35 × ___",
      "options": [
-      "136",
-      "16",
-      "76",
-      "60"
+      "75",
+      "5",
+      "35",
+      "40"
      ],
      "answer": 3,
      "topic": "Vermenigvuldig"
     },
     {
      "type": "input",
-     "text": "9 × 6 = ?",
-     "answer": "54",
+     "text": "9 × 8 = ?",
+     "answer": "72",
      "topic": "Vermenigvuldig"
     },
     {
@@ -63,12 +63,12 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "mc",
-     "text": "Watter een wys 3 × 5 op 'n getallelyn?",
+     "text": "Watter een wys 4 × 6 op 'n getallelyn?",
      "options": [
-      "3 spronge van 3",
-      "8 spronge van 1",
-      "3 spronge van 5",
-      "5 spronge van 5"
+      "4 spronge van 4",
+      "10 spronge van 1",
+      "4 spronge van 6",
+      "6 spronge van 6"
      ],
      "answer": 2,
      "topic": "Vermenigvuldig"
@@ -89,17 +89,17 @@ MathMagician.registerChapter(3, {
    "lesson": {
     "heading": "Veelvoude van 1-syfergetalle",
     "sub": "Hoofstuk 3 · Onderwerp 2",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/bee.webp\" srcset=\"/assets/stickers/bee@2x.webp 2x\" alt=\"\"><p>Die <strong>veelvoude</strong> van 'n getal is die antwoorde in sy tafel. Die veelvoude van 3 is 3, 6, 9, 12, 15 … Hulle gaan aan en aan!</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Veelvoude van 8 tussen 30 en 60</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Tel in 8'e: 8, 16, 24, <strong>32, 40, 48, 56</strong>, 64 …</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Die tussen 30 en 60 is <span class=\"math\">32; 40; 48; 56</span>.</span></div></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Herken 'n veelvoud</div><p>Veelvoude van <strong>2</strong> is ewe. Veelvoude van <strong>5</strong> eindig op 0 of 5. Veelvoude van <strong>10</strong> eindig op 0.</p></div><div class=\"g4-sim\" id=\"s302\"><h4>🎮 Honderdblok-jag</h4><p class=\"how\">Kies 'n getal. Tik dan op al sy veelvoude op die honderdblok.</p><div class=\"g4-row\" data-k=\"ns\"></div><div data-k=\"grid\" style=\"display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px;margin:10px 0\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"show\">Wys almal</button><button class=\"g4-btn ghost\" data-k=\"reset\">Begin oor</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q } = window.G4;\r\n  const grid = q(root, 'grid'), out = q(root, 'out');\r\n  let n = 8, found = new Set();\r\n  q(root, 'ns').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9].map(k => '<button class=\"g4-btn ghost\" data-n=\"' + k + '\">' + k + '</button>').join('');\r\n  grid.innerHTML = Array.from({ length: 100 }, (_, i) => '<button data-c=\"' + (i + 1) + '\" style=\"font:700 15px \\'Cabinet Grotesk\\',sans-serif;padding:0;aspect-ratio:1;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e2e8f0;cursor:pointer\">' + (i + 1) + '</button>').join('');\r\n  const total = () => Math.floor(100 / n);\r\n  function paint(showAll) {\r\n    root.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));\r\n    grid.querySelectorAll('[data-c]').forEach(c => { const v = +c.dataset.c, hit = found.has(v) || (showAll && v % n === 0); c.style.background = hit ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; c.style.borderColor = hit ? '#9ed43c' : 'rgba(255,255,255,.1)'; });\r\n    out.className = 'g4-out' + (found.size === total() ? ' good' : '');\r\n    out.innerHTML = found.size === total() ? L.all(n, total()) : L.found(found.size, total(), n);\r\n  }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.n) { n = +t.dataset.n; found = new Set(); paint(); }\r\n    else if (t.dataset.c) {\r\n      const v = +t.dataset.c;\r\n      if (v % n === 0) { found.add(v); paint(); }\r\n      else { t.style.background = 'rgba(244,63,94,.35)'; setTimeout(() => { t.style.background = found.has(v) ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; }, 500); out.className = 'g4-out bad'; out.innerHTML = L.not(v, n, Math.floor(v / n), v % n); }\r\n    } else if (t.dataset.k === 'show') { for (let v = n; v <= 100; v += n) found.add(v); paint(); }\r\n    else if (t.dataset.k === 'reset') { found = new Set(); paint(); }\r\n  });\r\n  paint();\r\n})(__rev({\"found\":{\"__fn\":\"(a, b, n) => 'Tik op elke veelvoud van ' + n + '. ' + a + ' van ' + b + ' gevind.'\"},\"all\":{\"__fn\":\"(n, b) => 'Jy het al ' + b + ' veelvoude van ' + n + ' tot 100 gevind! Sien jy die patroon?'\"},\"not\":{\"__fn\":\"(v, n, q, r) => v + ' is nie \\\\'n veelvoud van ' + n + ' nie: ' + n + ' × ' + q + ' = ' + (n * q) + ' met ' + r + ' oor.'\"}}), document.getElementById('s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>'n Getal kan 'n veelvoud van meer as een getal wees: 12 is 'n veelvoud van 2, 3, 4 en 6.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/bee.webp\" srcset=\"/assets/stickers/bee@2x.webp 2x\" alt=\"\"><p>Die <strong>veelvoude</strong> van 'n getal is die antwoorde in sy tafel. Die veelvoude van 3 is 3, 6, 9, 12, 15 … Hulle gaan aan en aan!</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Veelvoude van 8 tussen 30 en 60</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Tel in 8'e: 8, 16, 24, <strong>32, 40, 48, 56</strong>, 64 …</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Die tussen 30 en 60 is <span class=\"math\">32; 40; 48; 56</span>.</span></div></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Herken 'n veelvoud</div><p>Veelvoude van <strong>2</strong> is ewe. Veelvoude van <strong>5</strong> eindig op 0 of 5. Veelvoude van <strong>10</strong> eindig op 0.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Die kleinste getal wat 'n veelvoud van 6 en van 8 is</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Veelvoude van 6: 6, 12, 18, <strong>24</strong>, 30 …</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Veelvoude van 8: 8, 16, <strong>24</strong>, 32 …</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Die eerste getal in albei lyste is <strong>24</strong>.</span></div></div><div class=\"g4-sim\" id=\"s302\"><h4>🎮 Honderdblok-jag</h4><p class=\"how\">Kies 'n getal. Tik dan op al sy veelvoude op die honderdblok.</p><div class=\"g4-row\" data-k=\"ns\"></div><div data-k=\"grid\" style=\"display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px;margin:10px 0\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"show\">Wys almal</button><button class=\"g4-btn ghost\" data-k=\"reset\">Begin oor</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q } = window.G4;\r\n  const grid = q(root, 'grid'), out = q(root, 'out');\r\n  let n = 8, found = new Set();\r\n  q(root, 'ns').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9].map(k => '<button class=\"g4-btn ghost\" data-n=\"' + k + '\">' + k + '</button>').join('');\r\n  grid.innerHTML = Array.from({ length: 100 }, (_, i) => '<button data-c=\"' + (i + 1) + '\" style=\"font:700 15px \\'Cabinet Grotesk\\',sans-serif;padding:0;aspect-ratio:1;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e2e8f0;cursor:pointer\">' + (i + 1) + '</button>').join('');\r\n  const total = () => Math.floor(100 / n);\r\n  function paint(showAll) {\r\n    root.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));\r\n    grid.querySelectorAll('[data-c]').forEach(c => { const v = +c.dataset.c, hit = found.has(v) || (showAll && v % n === 0); c.style.background = hit ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; c.style.borderColor = hit ? '#9ed43c' : 'rgba(255,255,255,.1)'; });\r\n    out.className = 'g4-out' + (found.size === total() ? ' good' : '');\r\n    out.innerHTML = found.size === total() ? L.all(n, total()) : L.found(found.size, total(), n);\r\n  }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.n) { n = +t.dataset.n; found = new Set(); paint(); }\r\n    else if (t.dataset.c) {\r\n      const v = +t.dataset.c;\r\n      if (v % n === 0) { found.add(v); paint(); }\r\n      else { t.style.background = 'rgba(244,63,94,.35)'; setTimeout(() => { t.style.background = found.has(v) ? 'rgba(158,212,60,.35)' : 'rgba(255,255,255,.04)'; }, 500); out.className = 'g4-out bad'; out.innerHTML = L.not(v, n, Math.floor(v / n), v % n); }\r\n    } else if (t.dataset.k === 'show') { for (let v = n; v <= 100; v += n) found.add(v); paint(); }\r\n    else if (t.dataset.k === 'reset') { found = new Set(); paint(); }\r\n  });\r\n  paint();\r\n})(__rev({\"found\":{\"__fn\":\"(a, b, n) => 'Tik op elke veelvoud van ' + n + '. ' + a + ' van ' + b + ' gevind.'\"},\"all\":{\"__fn\":\"(n, b) => 'Jy het al ' + b + ' veelvoude van ' + n + ' tot 100 gevind! Sien jy die patroon?'\"},\"not\":{\"__fn\":\"(v, n, q, r) => v + ' is nie \\\\'n veelvoud van ' + n + ' nie: ' + n + ' × ' + q + ' = ' + (n * q) + ' met ' + r + ' oor.'\"}}), document.getElementById('s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>'n Getal kan 'n veelvoud van meer as een getal wees: 12 is 'n veelvoud van 2, 3, 4 en 6.</span></div>"
    },
    "questions": [
     {
      "type": "mc",
-     "text": "Watter is die veelvoude van 8 tussen 30 en 60?",
+     "text": "Watter is die veelvoude van 9 tussen 30 en 70?",
      "options": [
-      "33; 41; 49; 57",
-      "32; 40; 48; 56",
-      "30; 40; 50; 60",
-      "38; 46; 54"
+      "33; 42; 51; 60",
+      "36; 45; 54; 63",
+      "40; 50; 60",
+      "39; 48; 57; 66"
      ],
      "answer": 1,
      "topic": "Veelvoude"
@@ -179,32 +179,32 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "Dubbel 16 = ?",
-     "answer": "32",
+     "text": "Dubbel 19 = ?",
+     "answer": "38",
      "topic": "Verdubbel en ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "Dubbel 132 = ?",
-     "answer": "264",
+     "text": "Dubbel 243 = ?",
+     "answer": "486",
      "topic": "Verdubbel en ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "73 × 10 = ?",
-     "answer": "730",
+     "text": "64 × 10 = ?",
+     "answer": "640",
      "topic": "Verdubbel en ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "73 × 100 = ?",
-     "answer": "7300",
+     "text": "64 × 100 = ?",
+     "answer": "6400",
      "topic": "Verdubbel en ×10, ×100, ×1 000"
     },
     {
      "type": "input",
-     "text": "73 × 1 000 = ?",
-     "answer": "73000",
+     "text": "64 × 1 000 = ?",
+     "answer": "64000",
      "topic": "Verdubbel en ×10, ×100, ×1 000"
     },
     {
@@ -246,19 +246,19 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "mc",
-     "text": "Wat is die faktore van 6?",
+     "text": "Wat is die faktore van 10?",
      "options": [
-      "2, 3",
-      "6, 12, 18",
-      "1, 2, 3, 6",
-      "1, 6"
+      "2, 5",
+      "10, 20, 30",
+      "1, 2, 5, 10",
+      "1, 10"
      ],
      "answer": 2,
      "topic": "Faktore en opbreek"
     },
     {
      "type": "input",
-     "text": "Hoeveel faktore het 18?",
+     "text": "Hoeveel faktore het 28?",
      "answer": "6",
      "topic": "Faktore en opbreek"
     },
@@ -276,14 +276,14 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "5 × 7 = (5 × 4) + (5 × ___)",
-     "answer": "3",
+     "text": "6 × 8 = (6 × 3) + (6 × ___)",
+     "answer": "5",
      "topic": "Faktore en opbreek"
     },
     {
      "type": "input",
-     "text": "6 × 13 = (6 × 10) + (6 × 3) = ?",
-     "answer": "78",
+     "text": "5 × 16 = (5 × 10) + (5 × 6) = ?",
+     "answer": "80",
      "topic": "Faktore en opbreek"
     },
     {
@@ -325,14 +325,14 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "Watter getal is 38 minder as die produk van 17 en 4?",
-     "answer": "30",
+     "text": "Watter getal is 45 minder as die produk van 16 en 5?",
+     "answer": "35",
      "topic": "Vermenigvuldigingsprobleme"
     },
     {
      "type": "input",
-     "text": "'n Skool het 30 banke in elk van 9 klaskamers en 25 banke in elk van 8 klaskamers. Hoeveel banke is daar altesaam?",
-     "answer": "470",
+     "text": "'n Saal het 20 stoele in elk van 7 rye en 15 stoele in elk van 6 rye. Hoeveel stoele is daar altesaam?",
+     "answer": "230",
      "topic": "Vermenigvuldigingsprobleme"
     },
     {

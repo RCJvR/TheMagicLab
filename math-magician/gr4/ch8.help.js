@@ -16,14 +16,14 @@ MMHelp.add(4, 8, {
   ],
   [
    "R",
-   "i:550",
-   "5 rand and 50 cents.",
-   "5 rand en 50 sent.",
+   "i:730",
+   "7 rand and 30 cents.",
+   "7 rand en 30 sent.",
    [
-    "500c + 50c = 550c"
+    "700c + 30c = 730c"
    ],
    [
-    "500c + 50c = 550c"
+    "700c + 30c = 730c"
    ]
   ],
   [
@@ -80,14 +80,14 @@ MMHelp.add(4, 8, {
   ],
   [
    "C",
-   "i:12.05",
-   "1 200c is R12. What is left?",
-   "1 200c is R12. Wat bly oor?",
+   "i:14.07",
+   "1 400c is R14. What is left?",
+   "1 400c is R14. Wat bly oor?",
    [
-    "1 200c + 5c = R12 + 5c = R12,05"
+    "1 400c + 7c = R14 + 7c = R14,07"
    ],
    [
-    "1 200c + 5c = R12 + 5c = R12,05"
+    "1 400c + 7c = R14 + 7c = R14,07"
    ]
   ],
   [
@@ -118,14 +118,14 @@ MMHelp.add(4, 8, {
   ],
   [
    "R",
-   "i:3.50",
-   "Count on from R16,50 to R20.",
-   "Tel op van R16,50 tot R20.",
+   "i:6.50",
+   "Count on from R13,50 to R20.",
+   "Tel op van R13,50 tot R20.",
    [
-    "R16,50 + 50c = R17; R17 + R3 = R20; 50c + R3 = R3,50"
+    "R13,50 + 50c = R14; R14 + R6 = R20; 50c + R6 = R6,50"
    ],
    [
-    "R16,50 + 50c = R17; R17 + R3 = R20; 50c + R3 = R3,50"
+    "R13,50 + 50c = R14; R14 + R6 = R20; 50c + R6 = R6,50"
    ]
   ],
   [
@@ -302,14 +302,14 @@ MMHelp.add(4, 8, {
  "804": [
   [
    "P",
-   "i:5.25",
-   "Find the cost of the books, the pencils and the ruler, then add.",
-   "Vind die koste van die boeke, die potlode en die liniaal, en tel dan bymekaar.",
+   "i:5.75",
+   "Find the cost of the books, the pencils and the eraser, then add.",
+   "Vind die koste van die boeke, die potlode en die uitveër, en tel dan bymekaar.",
    [
-    "3 × R5,50 = R16,50; 2 × R2,25 = R4,50; R16,50 + R4,50 + R3,75 = R24,75; R30 − R24,75 = R5,25"
+    "2 × R8,50 = R17; 3 × R1,50 = R4,50; R17 + R4,50 + R2,75 = R24,25; R30 − R24,25 = R5,75"
    ],
    [
-    "3 × R5,50 = R16,50; 2 × R2,25 = R4,50; R16,50 + R4,50 + R3,75 = R24,75; R30 − R24,75 = R5,25"
+    "2 × R8,50 = R17; 3 × R1,50 = R4,50; R17 + R4,50 + R2,75 = R24,25; R30 − R24,25 = R5,75"
    ]
   ],
   [

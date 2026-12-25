@@ -25,14 +25,14 @@ T.push({
       sim('s501', S.s501, L, m) + tip('Hakies verander die antwoord: <span class="math">2 + 3 × 4 = 14</span>, maar <span class="math">(2 + 3) × 4 = 20</span>.');
   },
   qs: [
-    { en: '12 × 9 − 9 ÷ 3 = ?', af: '12 × 9 − 9 ÷ 3 = ?', a: '105', lv: 'R', h: ['Do × and ÷ before −.', 'Doen × en ÷ voor −.'], s: same('108 − 3 = 105') },
-    { en: '(124 + 16) ÷ 7 = ?', af: '(124 + 16) ÷ 7 = ?', a: '20', lv: 'R', h: ['Brackets first.', 'Hakies eerste.'], s: same('140 ÷ 7 = 20') },
+    { en: '15 × 6 − 8 ÷ 4 = ?', af: '15 × 6 − 8 ÷ 4 = ?', a: '88', lv: 'R', h: ['Do × and ÷ before −.', 'Doen × en ÷ voor −.'], s: same('90 − 2 = 88') },
+    { en: '(118 + 32) ÷ 5 = ?', af: '(118 + 32) ÷ 5 = ?', a: '30', lv: 'R', h: ['Brackets first.', 'Hakies eerste.'], s: same('150 ÷ 5 = 30') },
     { en: 'In 5 + 4 × 3, what do you do first?', af: 'Wat doen jy eerste in 5 + 4 × 3?', o: [['5 + 4', '4 × 3', 'either one'], ['5 + 4', '4 × 3', 'enige een']], a: 1, lv: 'K', h: ['× comes before +.', '× kom voor +.'], s: [['Multiply first: 4 × 3 = 12, then 5 + 12 = 17.'], ['Vermenigvuldig eers: 4 × 3 = 12, dan 5 + 12 = 17.']] },
     { en: '5 + 4 × 3 = ?', af: '5 + 4 × 3 = ?', a: '17', lv: 'R', h: ['Multiply first.', 'Vermenigvuldig eers.'], s: same('5 + 12 = 17') },
-    { en: '23 × 8 − (110 − 26) = ?', af: '23 × 8 − (110 − 26) = ?', a: '100', lv: 'C', h: ['Brackets first, then multiply, then subtract.', 'Hakies eerste, dan vermenigvuldig, dan aftrek.'], s: same('110 − 26 = 84; 23 × 8 = 184; 184 − 84 = 100') },
+    { en: '17 × 6 − (90 − 38) = ?', af: '17 × 6 − (90 − 38) = ?', a: '50', lv: 'C', h: ['Brackets first, then multiply, then subtract.', 'Hakies eerste, dan vermenigvuldig, dan aftrek.'], s: same('90 − 38 = 52; 17 × 6 = 102; 102 − 52 = 50') },
     { en: '(20 − 8) × 5 = ?', af: '(20 − 8) × 5 = ?', a: '60', lv: 'R', h: ['Brackets first.', 'Hakies eerste.'], s: same('12 × 5 = 60') },
     { en: '36 ÷ 4 + 6 × 2 = ?', af: '36 ÷ 4 + 6 × 2 = ?', a: '21', lv: 'C', h: ['Do ÷ and × first, then +.', 'Doen ÷ en × eers, dan +.'], s: same('9 + 12 = 21') },
-    { en: 'Which one equals 20?', af: 'Watter een is gelyk aan 20?', o: [['(2 + 3) × 4', '2 + 3 × 4', '2 × 3 + 4', '2 + 3 + 4'], ['(2 + 3) × 4', '2 + 3 × 4', '2 × 3 + 4', '2 + 3 + 4']], a: 0, lv: 'C', h: ['Work each one out in the right order.', 'Werk elkeen in die regte volgorde uit.'], s: same('(2 + 3) × 4 = 5 × 4 = 20; 2 + 3 × 4 = 14; 2 × 3 + 4 = 10; 2 + 3 + 4 = 9') }
+    { en: 'Which one equals 30?', af: 'Watter een is gelyk aan 30?', o: [['(4 + 2) × 5', '4 + 2 × 5', '4 × 2 + 5', '4 + 2 + 5'], ['(4 + 2) × 5', '4 + 2 × 5', '4 × 2 + 5', '4 + 2 + 5']], a: 0, lv: 'C', h: ['Work each one out in the right order.', 'Werk elkeen in die regte volgorde uit.'], s: same('(4 + 2) × 5 = 6 × 5 = 30; 4 + 2 × 5 = 14; 4 × 2 + 5 = 13; 4 + 2 + 5 = 11') }
   ],
   wb: { en: [{ t: 'Calculate. Show each step.', p: ['8 + 6 × 5', '(8 + 6) × 5', '100 − 48 ÷ 6', '9 × 7 − 4 × 8'], m: [2, 2, 2, 2] }], af: [{ t: 'Bereken. Wys elke stap.', p: ['8 + 6 × 5', '(8 + 6) × 5', '100 − 48 ÷ 6', '9 × 7 − 4 × 8'], m: [2, 2, 2, 2] }],
         ans: [['38', '8 + 30', '8 + 30'], ['70', '14 × 5', '14 × 5'], ['92', '100 − 8', '100 − 8'], ['31', '63 − 32', '63 − 32']] }
@@ -49,15 +49,19 @@ T.push({
     return en ? hero('scales', 'A <strong>number sentence</strong> uses numbers and signs, like <span class="math">□ + 18 = 36</span>. The box stands for a missing number.') +
       ex('Find the missing number', ['<span class="math">□ + 18 = 36</span>: which number plus 18 makes 36? <strong>18</strong>, because <span class="math">36 − 18 = 18</span>.', '<span class="math">(4 + □) × 6 = 42</span>: something times 6 is 42, so the bracket is 7. Then <span class="math">4 + □ = 7</span>, so □ = <strong>3</strong>.']) +
       def('Check by substitution', 'Put your answer in the box and work it out: <span class="math">(4 + 3) × 6 = 7 × 6 = 42</span> ✓. If both sides are equal, you are right.') +
-      sim('s502', S.s502, L, m) + tip('Use the opposite operation: if □ + 25 = 50, then □ = 50 − 25.')
+      ex('When the box comes after − or ÷', ['<span class="math">80 − □ = 35</span>: what must we take away from 80 to get 35? <span class="math">80 − 35 = 45</span>, so □ = <strong>45</strong>.', '<span class="math">150 ÷ □ = 30</span>: how many 30s are in 150? <span class="math">150 ÷ 30 = 5</span>, so □ = <strong>5</strong>.', 'Check: <span class="math">80 − 45 = 35</span> ✓ and <span class="math">150 ÷ 5 = 30</span> ✓']) +
+      ex('Two steps to undo: <span class="math">5 × □ + 2 = 47</span>', ['The + 2 was done last, so undo it first: <span class="math">47 − 2 = 45</span>.', 'Now undo the × 5: <span class="math">45 ÷ 5 = 9</span>, so □ = <strong>9</strong>.', 'Check: <span class="math">5 × 9 + 2 = 45 + 2 = 47</span> ✓']) +
+      sim('s502', S.s502, L, m) + tip('Use the opposite operation when the box comes <strong>first</strong>: if □ + 25 = 50, then □ = 50 − 25. It also works for + and × when the box comes second. But when the box comes after <strong>− or ÷</strong>, keep the same operation: if 90 − □ = 70, then □ = 90 − 70 = 20.')
       : hero('scales', '\'n <strong>Getallesin</strong> gebruik getalle en tekens, soos <span class="math">□ + 18 = 36</span>. Die blokkie staan vir \'n ontbrekende getal.') +
       ex('Vind die ontbrekende getal', ['<span class="math">□ + 18 = 36</span>: watter getal plus 18 maak 36? <strong>18</strong>, want <span class="math">36 − 18 = 18</span>.', '<span class="math">(4 + □) × 6 = 42</span>: iets keer 6 is 42, so die hakie is 7. Dan is <span class="math">4 + □ = 7</span>, so □ = <strong>3</strong>.']) +
       def('Toets deur te vervang', 'Sit jou antwoord in die blokkie en werk dit uit: <span class="math">(4 + 3) × 6 = 7 × 6 = 42</span> ✓. As albei kante gelyk is, is jy reg.') +
-      sim('s502', S.s502, L, m) + tip('Gebruik die teenoorgestelde bewerking: as □ + 25 = 50, dan is □ = 50 − 25.');
+      ex('As die blokkie ná − of ÷ kom', ['<span class="math">80 − □ = 35</span>: wat moet ons van 80 aftrek om 35 te kry? <span class="math">80 − 35 = 45</span>, so □ = <strong>45</strong>.', '<span class="math">150 ÷ □ = 30</span>: hoeveel 30\'s is in 150? <span class="math">150 ÷ 30 = 5</span>, so □ = <strong>5</strong>.', 'Toets: <span class="math">80 − 45 = 35</span> ✓ en <span class="math">150 ÷ 5 = 30</span> ✓']) +
+      ex('Maak twee stappe ongedaan: <span class="math">5 × □ + 2 = 47</span>', ['Die + 2 is laaste gedoen, so maak dit eerste ongedaan: <span class="math">47 − 2 = 45</span>.', 'Maak nou die × 5 ongedaan: <span class="math">45 ÷ 5 = 9</span>, so □ = <strong>9</strong>.', 'Toets: <span class="math">5 × 9 + 2 = 45 + 2 = 47</span> ✓']) +
+      sim('s502', S.s502, L, m) + tip('Gebruik die teenoorgestelde bewerking as die blokkie <strong>eerste</strong> kom: as □ + 25 = 50, dan is □ = 50 − 25. Dit werk ook vir + en × as die blokkie tweede kom. Maar as die blokkie ná <strong>− of ÷</strong> kom, hou dieselfde bewerking: as 90 − □ = 70, dan is □ = 90 − 70 = 20.');
   },
   qs: [
-    { en: '□ + 18 = 36. What is □?', af: '□ + 18 = 36. Wat is □?', a: '18', lv: 'K', h: ['36 − 18', '36 − 18'], s: same('36 − 18 = 18') },
-    { en: '(4 + □) × 6 = 42. What is □?', af: '(4 + □) × 6 = 42. Wat is □?', a: '3', lv: 'C', h: ['What times 6 is 42?', 'Wat keer 6 is 42?'], s: same('42 ÷ 6 = 7; 7 − 4 = 3') },
+    { en: '□ + 27 = 63. What is □?', af: '□ + 27 = 63. Wat is □?', a: '36', lv: 'K', h: ['63 − 27', '63 − 27'], s: same('63 − 27 = 36') },
+    { en: '(3 + □) × 8 = 64. What is □?', af: '(3 + □) × 8 = 64. Wat is □?', a: '5', lv: 'C', h: ['What times 8 is 64?', 'Wat keer 8 is 64?'], s: same('64 ÷ 8 = 8; 8 − 3 = 5') },
     { en: '□ − 25 = 50. What is □?', af: '□ − 25 = 50. Wat is □?', a: '75', lv: 'R', h: ['Add 25 to 50.', 'Tel 25 by 50.'], s: same('50 + 25 = 75') },
     { en: '7 × □ = 63. What is □?', af: '7 × □ = 63. Wat is □?', a: '9', lv: 'K', h: ['63 ÷ 7', '63 ÷ 7'], s: same('7 × 9 = 63') },
     { en: '□ ÷ 5 = 12. What is □?', af: '□ ÷ 5 = 12. Wat is □?', a: '60', lv: 'R', h: ['12 × 5', '12 × 5'], s: same('12 × 5 = 60') },
@@ -102,14 +106,14 @@ T.push({
       sim('s503', S.s503, L, m) + tip('"15 minder as \'n getal" beteken begin met die getal en trek 15 af: □ − 15.');
   },
   qs: [
-    { en: 'Which number sentence means "a number is 3 more than t"?', af: 'Watter getallesin beteken "\'n getal is 3 meer as t"?', o: [['□ = t + 3', '□ = t − 3', '□ = 3 × t', 't = □ + 3'], ['□ = t + 3', '□ = t − 3', '□ = 3 × t', 't = □ + 3']], a: 0, lv: 'R', h: ['"3 more than t" means t + 3.', '"3 meer as t" beteken t + 3.'], s: same('□ = t + 3') },
-    { en: 'Which number sentence means "eight more than a number is 20"?', af: 'Watter getallesin beteken "agt meer as \'n getal is 20"?', o: [['□ + 8 = 20', '□ − 8 = 20', '8 × □ = 20', '20 + 8 = □'], ['□ + 8 = 20', '□ − 8 = 20', '8 × □ = 20', '20 + 8 = □']], a: 0, lv: 'R', h: ['"More than" means add.', '"Meer as" beteken tel by.'], s: same('□ + 8 = 20') },
-    { en: '□ + 8 = 20. What is □?', af: '□ + 8 = 20. Wat is □?', a: '12', lv: 'K', h: ['20 − 8', '20 − 8'], s: same('20 − 8 = 12') },
+    { en: 'Which number sentence means "a number is 5 more than k"?', af: 'Watter getallesin beteken "\'n getal is 5 meer as k"?', o: [['□ = k + 5', '□ = k − 5', '□ = 5 × k', 'k = □ + 5'], ['□ = k + 5', '□ = k − 5', '□ = 5 × k', 'k = □ + 5']], a: 0, lv: 'K', h: ['Start with k and add 5.', 'Begin met k en tel 5 by.'], s: same('□ = k + 5') },
+    { en: 'Which number sentence means "nine more than a number is 31"?', af: 'Watter getallesin beteken "nege meer as \'n getal is 31"?', o: [['□ + 9 = 31', '□ − 9 = 31', '9 × □ = 31', '31 + 9 = □'], ['□ + 9 = 31', '□ − 9 = 31', '9 × □ = 31', '31 + 9 = □']], a: 0, lv: 'R', h: ['The number plus 9 makes 31.', 'Die getal plus 9 maak 31.'], s: same('□ + 9 = 31') },
+    { en: '□ + 9 = 31. What is □?', af: '□ + 9 = 31. Wat is □?', a: '22', lv: 'K', h: ['31 − 9', '31 − 9'], s: same('31 − 9 = 22') },
     { en: 'Which number sentence means "four times a number is 48"?', af: 'Watter getallesin beteken "vier keer \'n getal is 48"?', o: [['4 × □ = 48', '□ + 4 = 48', '48 × 4 = □', '□ − 4 = 48'], ['4 × □ = 48', '□ + 4 = 48', '48 × 4 = □', '□ − 4 = 48']], a: 0, lv: 'R', h: ['"Times" means multiply.', '"Keer" beteken vermenigvuldig.'], s: same('4 × □ = 48, so □ = 12') },
     { en: 'Thandi had some marbles. She got 15 more and now has 42. How many did she have at first?', af: 'Thandi het \'n paar albasters gehad. Sy het 15 meer gekry en het nou 42. Hoeveel het sy eers gehad?', a: '27', lv: 'C', h: ['□ + 15 = 42', '□ + 15 = 42'], s: same('42 − 15 = 27') },
     { en: 'I think of a number, multiply it by 5 and add 3. The answer is 38. What is my number?', af: 'Ek dink aan \'n getal, maal dit met 5 en tel 3 by. Die antwoord is 38. Wat is my getal?', a: '7', lv: 'P', h: ['Work backwards: take away 3, then divide by 5.', 'Werk terug: trek 3 af en deel dan deur 5.'], s: same('38 − 3 = 35; 35 ÷ 5 = 7') },
-    { en: 'Which number sentence means "a number divided by 6 is 7"?', af: 'Watter getallesin beteken "\'n getal gedeel deur 6 is 7"?', o: [['□ ÷ 6 = 7', '6 ÷ □ = 7', '□ × 6 = 7', '□ − 6 = 7'], ['□ ÷ 6 = 7', '6 ÷ □ = 7', '□ × 6 = 7', '□ − 6 = 7']], a: 0, lv: 'R', h: ['The number comes first, then ÷ 6.', 'Die getal kom eerste, dan ÷ 6.'], s: same('□ ÷ 6 = 7') },
-    { en: '□ ÷ 6 = 7. What is □?', af: '□ ÷ 6 = 7. Wat is □?', a: '42', lv: 'R', h: ['7 × 6', '7 × 6'], s: same('7 × 6 = 42') }
+    { en: 'Which number sentence means "a number divided by 8 is 5"?', af: 'Watter getallesin beteken "\'n getal gedeel deur 8 is 5"?', o: [['□ ÷ 8 = 5', '8 ÷ □ = 5', '□ × 8 = 5', '□ − 8 = 5'], ['□ ÷ 8 = 5', '8 ÷ □ = 5', '□ × 8 = 5', '□ − 8 = 5']], a: 0, lv: 'R', h: ['The number comes first, then ÷ 8.', 'Die getal kom eerste, dan ÷ 8.'], s: same('□ ÷ 8 = 5') },
+    { en: '□ ÷ 8 = 5. What is □?', af: '□ ÷ 8 = 5. Wat is □?', a: '40', lv: 'R', h: ['5 × 8', '5 × 8'], s: same('5 × 8 = 40') }
   ],
   wb: { en: [{ t: 'Write a number sentence for each, then find the number.', p: ['A number plus 26 is 70.', 'Nine times a number is 81.', 'A number minus 14 is 36.', 'I think of a number, double it and add 5. I get 29.'], m: [2, 2, 2, 3] }],
         af: [{ t: 'Skryf \'n getallesin vir elkeen en vind dan die getal.', p: ['\'n Getal plus 26 is 70.', 'Nege keer \'n getal is 81.', '\'n Getal minus 14 is 36.', 'Ek dink aan \'n getal, verdubbel dit en tel 5 by. Ek kry 29.'], m: [2, 2, 2, 3] }],

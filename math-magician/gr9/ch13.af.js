@@ -20,7 +20,8 @@ MathMagician.registerChapter(13, {
               <span class="math">c² = a² + b²</span><br>
               waar c die skuinssy is (die sy teenoor die regte hoek).<br><br>
               <strong>Om die skuinssy te bepaal:</strong> <span class="math">c = √(a² + b²)</span><br>
-              <strong>Om 'n korter sy te bepaal:</strong> <span class="math">a = √(c² - b²)</span>
+              <strong>Om 'n korter sy te bepaal:</strong> <span class="math">a = √(c² - b²)</span><br>
+              <strong>Om vir 'n regte hoek te toets:</strong> as die kwadrate van die twee korter sye optel tot die kwadraat van die langste sy, is die driehoek reghoekig.
             </p>
           </div>
           <div class="example-box">
@@ -29,6 +30,15 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">2</span><span>c = 13, b = 5: a = √(169 - 25) = √144 = 12</span></div>
             <div class="example-step"><span class="step-num">3</span><span>a = 7, b = 11: c = √(49 + 121) = √170 ≈ 13,04</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Pythagoreïese drietalle: (3,4,5), (5,12,13), (8,15,17), (7,24,25) — memoriseer hierdie!</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Sye in 'n verhouding</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die twee kort sye van 'n reghoekige driehoek is in die verhouding 3 : 4. Die skuinssy is 20 cm. Vind die sye.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Noem die sye 3k en 4k: <span class="math">(3k)² + (4k)² = 20²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">9k² + 16k² = 400</span>, so <span class="math">25k² = 400</span> en <span class="math">k² = 16</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">k = 4</span>, so die sye is <span class="math">3 × 4 = 12</span> cm en <span class="math">4 × 4 = 16</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>k hoef nie 'n heelgetal te wees nie. As die skuinssy 12 cm is, is <span class="math">25k² = 144</span> en <span class="math">k = √(144 ÷ 25) = 2,4</span>.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":230,"h":180,"pts":{"A":[0,0],"B":[4,0],"C":[0,3]},"nolab":["A","B","C"],"poly":[["A","B","C","fl"]],"seg":[["A","B",null,null,"4k"],["A","C",null,null,"3k"],["B","C","ac"]],"txt":[[2.25,1.75,"20 cm","ac","start"]],"ra":[["B","A","C"]]}'></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Identifiseer altyd eers die skuinssy — dit is altyd teenoor die regte hoek en altyd die langste sy.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -95,6 +105,15 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">1</span><span>Diagonaal van 'n reghoek 5 cm × 12 cm: d = √(25 + 144) = √169 = 13 cm</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Gelykbenige driehoek: basis = 16 cm, gelyke sye = 10 cm. Hoogte: h = √(10² - 8²) = √(100 - 64) = √36 = 6 cm</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Afstand: A(1;2) na B(4;6): d = √(9+16) = √25 = 5 eenhede</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Die sy van 'n vierkant uit sy hoeklyn</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Vierkant het 'n hoeklyn van 6√2 cm. Vind sy sy.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die hoeklyn maak 'n reghoekige driehoek met twee sye van die vierkant: <span class="math">s² + s² = (6√2)²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">(6√2)² = 6² × (√2)² = 36 × 2 = 72</span>, so <span class="math">2s² = 72</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">s² = 36</span>, so <span class="math">s = 6</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>s² is ook die oppervlakte van die vierkant, so sy oppervlakte is 36 cm².</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":200,"h":180,"pts":{"A":[0,0],"B":[4,0],"C":[4,4],"D":[0,4]},"nolab":["A","B","C","D"],"poly":[["A","B","C","D","fl"]],"seg":[["A","B",null,null,"s"],["B","C",null,null,"s"],["C","D"],["D","A"],["A","C","ac"]],"ra":[["A","B","C"]],"txt":[[1.35,2.25,"6√2","ac"]]}'></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>By probleme oor gelykbenige driehoeke halveer die hoogtelyn vanaf die apeks die basis en skep twee identiese reghoekige driehoeke.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -164,6 +183,14 @@ MathMagician.registerChapter(13, {
   <div class="example-step"><span class="step-num">1</span><span>Sye 9, 12 en 15: 9² + 12² = 81 + 144 = 225 = 15². <strong>Ja</strong>, die hoek oorkant 15 is 90°.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>Sye 6, 7 en 9: 36 + 49 = 85 ≠ 81. <strong>Nee</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Die langste stok in 'n boks</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Boks is 6 cm lank, 3 cm breed en 2 cm hoog. Die langste stok gaan van 'n onderste hoek na die oorkantste boonste hoek.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Vind eers die hoeklyn d van die onderkant: <span class="math">d² = 6² + 3² = 36 + 9 = 45</span>. Los dit as d².</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die stok maak 'n reghoekige driehoek met d en die hoogte: <span class="math">stok² = d² + 2² = 45 + 4 = 49</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die stok is <span class="math">√49 = 7</span> cm lank.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":280,"h":170,"pts":{"A":[0,0],"B":[6,0],"C":[6,2.2],"D":[0,2.2],"P":[2,1.3],"Q":[8,1.3],"R":[8,3.5],"S":[2,3.5]},"nolab":["A","B","C","D","P","Q","R","S"],"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["B","Q"],["Q","R"],["R","C"],["R","S"],["S","D"],["A","P","mu dash"],["P","Q","mu dash"],["P","S","mu dash"],["A","Q","hl dash"],["A","R","ac"]],"txt":[[3,-0.6,"6 cm","mu"],[7.25,0.25,"3 cm","mu","start"],[-0.25,1,"2 cm","mu","end"],[5.1,0.42,"d","hl"]]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Rond eers heel aan die einde af. As 'n antwoord 'n wortelvorm soos √50 is, kan jy dit so laat, of afrond tot 2 desimale (7,07) as die vraag dit vra.</span></div>
           <div class="g8-sim" data-sim="1301"></div>
         `

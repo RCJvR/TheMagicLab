@@ -33,6 +33,15 @@ MathMagician.registerChapter(12, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always give a reason with every angle calculation. "Vert. opp. ∠s", "Alt. ∠s, AB ∥ CD", "Co-interior ∠s, PQ ∥ RS" — reasons earn marks.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Angles with x, and angles in a ratio</div>
+            <div class="example-step"><span class="step-num">1</span><span>The four angles around a point are x, 2x, x + 40° and 120°. Find x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Angles around a point add up to 360°: <span class="math">x + 2x + x + 40° + 120° = 360°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">4x + 160° = 360°</span>, so <span class="math">4x = 200°</span> and <span class="math">x = 50°</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Two angles on a straight line are in the ratio 4 : 5. That is <span class="math">4 + 5 = 9</span> parts, and 1 part is <span class="math">180° ÷ 9 = 20°</span>.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>The angles are <span class="math">4 × 20° = 80°</span> and <span class="math">5 × 20° = 100°</span>.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":200,"view":[-3,-2.8,3,2.6],"pts":{"O":[0,0],"P":[3,0],"Q":[1.928,2.298],"R":[-2.598,1.5],"S":[-1.5,-2.598]},"nolab":["O","P","Q","R","S"],"seg":[["O","P"],["O","Q"],["O","R"],["O","S"]],"ang":[["P","O","Q","x","gn",18],["Q","O","R","2x","or",18],["R","O","S","","ac",18],["S","O","P","120°","hl",18]],"txt":[[-0.85,-0.45,"x + 40°","ac","end"]],"dots":["O"]}'></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Angle Relationship Solver</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter known angles, select a relationship, and find the unknown with a reason.</p>
@@ -108,6 +117,23 @@ MathMagician.registerChapter(12, {
             <div class="example-step"><span class="step-num">1</span><span>In a diagram: ∠1 = 70°, ∠2 = 110° (co-interior). Do they sum to 180°? 70 + 110 = 180 → Yes, lines are parallel.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Find unknown angle: x = 180° - 55° = 125° (co-interior angles, given lines parallel)</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Solve for variable: (3x + 10)° and (x + 50)° are alternate angles → 3x + 10 = x + 50 → x = 20</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Prove that two lines are parallel</div>
+            <div class="example-step"><span class="step-num">1</span><span>EF cuts AB at G and CD at H, and <span class="math">∠EGB + ∠DHF = 180°</span>. Prove that <span class="math">AB ∥ CD</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">∠AGH = ∠EGB</span> (vertically opposite angles)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">∠CHG = ∠DHF</span> (vertically opposite angles)</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>So <span class="math">∠AGH + ∠CHG = 180°</span>, and these two are co-interior angles.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">AB ∥ CD</span> (co-interior angles add up to 180°)</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":270,"h":210,"pts":{"A":[0,3],"B":[7.5,3],"C":[0,0],"D":[7.5,0],"G":[4.5,3],"H":[3,0],"E":[5.4,4.8],"F":[2.1,-1.8]},"lab":{"A":"w","B":"e","C":"w","D":"e","E":"n","F":"s","G":"nw","H":"nw"},"seg":[["A","B"],["C","D"],["E","F","ac"]],"ang":[["E","G","B","","gn",18],["D","H","F","","or",18]]}'></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ One angle described by the other</div>
+            <div class="example-step"><span class="step-num">1</span><span>Angles a and b are co-interior angles between parallel lines. a is 40° more than three times b. Find both.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write a with b: <span class="math">a = 3b + 40°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Co-interior angles add up to 180°: <span class="math">3b + 40° + b = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">4b = 140°</span>, so <span class="math">b = 35°</span> and <span class="math">a = 3 × 35° + 40° = 145°</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Check: <span class="math">145° + 35° = 180°</span> ✓</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>State which lines are parallel and give the full reason in every step — e.g. "∠3 = ∠5 (alt. int. angles; AB ∥ CD)".</span></div>
 
@@ -205,6 +231,15 @@ MathMagician.registerChapter(12, {
   <div class="example-step"><span class="step-num">2</span><span>2x + 10 + 3x − 5 = 180  (co-int ∠s; lines ∥)</span></div>
   <div class="example-step"><span class="step-num">3</span><span>5x + 5 = 180, so <strong>x = 35</strong>; the angles are 80° and 100°.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A point between two parallel lines</div>
+            <div class="example-step"><span class="step-num">1</span><span>AB ∥ CD, ∠BAE = 50° and ∠DCE = 30°. Find ∠AEC.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Draw FG through E, parallel to AB and CD.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">∠AEF = 50°</span> (alternate angles, AB ∥ FG)</span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">∠CEF = 30°</span> (alternate angles, CD ∥ FG)</span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">∠AEC = 50° + 30° = 80°</span></span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":270,"h":200,"pts":{"A":[0,4],"B":[5.4,4],"C":[0,0],"D":[5.4,0],"E":[2.261,1.305],"F":[0,1.305],"G":[5.4,1.305]},"lab":{"A":"w","B":"e","C":"w","D":"e","E":"se","F":"w","G":"e"},"seg":[["A","B"],["C","D"],["F","G","mu dash"],["A","E","ac"],["C","E","ac"]],"par":[["A","B",1],["C","D",1]],"ang":[["B","A","E","50°","gn",18],["E","C","D","30°","or",24]],"dots":["E"]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Corresp", "alt" and "co-int" are only valid reasons when the lines are parallel: always mention the parallel lines.</span></div>
           <div class="g8-sim" data-sim="1201"></div>
         `

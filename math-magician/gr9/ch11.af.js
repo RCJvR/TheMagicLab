@@ -37,6 +37,15 @@ MathMagician.registerChapter(11, {
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In enige driehoek is die buitehoek gelyk aan die som van die twee nie-aangrensende binnehoeke.</span></div>
 
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeke in 'n verhouding, en hoeke met x</div>
+            <div class="example-step"><span class="step-num">1</span><span>Een hoeklyn verdeel 'n vierhoek in twee driehoeke, so sy hoeke tel altyd op tot <span class="math">2 × 180° = 360°</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die hoeke van 'n vierhoek is in die verhouding 1 : 2 : 3 : 4. Dit is <span class="math">1 + 2 + 3 + 4 = 10</span> dele.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>1 deel is <span class="math">360° ÷ 10 = 36°</span>, so die hoeke is 36°, 72°, 108° en 144°.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die hoeke van 'n driehoek is x°, (2x + 10)° en 50°: <span class="math">x + 2x + 10 + 50 = 180</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">3x + 60 = 180</span>, so <span class="math">3x = 120</span> en <span class="math">x = 40</span></span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":230,"h":150,"pts":{"A":[0,0],"B":[6,0.4],"C":[4.8,3.6],"D":[1,3]},"nolab":["A","B","C","D"],"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C","ac dash"]],"txt":[[3.9,1.15,"180°","gn"],[1.8,2.2,"180°","or"]]}'></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Driehoek- en Vierhoekhoek-oplosser</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer bekende hoeke in. Die onbekende hoek word met hoeksomreëls bereken.</p>
@@ -124,6 +133,23 @@ MathMagician.registerChapter(11, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>By gelykvormigheidsprobleme, pas altyd ooreenstemmende hoekpunte in dieselfde volgorde by. △ABC ||| △DEF beteken A→D, B→E, C→F.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Van oppervlaktes terug na lengtes</div>
+            <div class="example-step"><span class="step-num">1</span><span>Twee gelykvormige driehoeke het oppervlaktes van 16 cm² en 36 cm². Een sy van die kleiner driehoek is 10 cm. Vind die ooreenstemmende sy van die groter een.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die oppervlaktes is in die verhouding k²: <span class="math">k² = 36/16</span>, so <span class="math">k = 6/4 = 3/2</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Lengtes word met k vermenigvuldig: <span class="math">10 × 3/2 = 15</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>'n Omtrek is ook 'n lengte. As die kleiner omtrek 28 cm is, is die groter een <span class="math">28 × 3/2 = 42</span> cm.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Skryf 'n bewys</div>
+            <div class="example-step"><span class="step-num">1</span><span>AB en CD kruis by M, met AM = MB en CM = MD. Bewys dat <span class="math">△AMC ≡ △BMD</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">AM = BM</span> (gegee)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">CM = DM</span> (gegee)</span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">∠AMC = ∠BMD</span> (regoorstaande hoeke)</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>So <span class="math">△AMC ≡ △BMD</span> (SHS: die hoek is tussen die twee sye)</span></div>
+            <div class="example-step"><span class="step-num">6</span><span>Nou mag jy ook sê dat <span class="math">AC = BD</span>, want die driehoeke is kongruent.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":160,"pts":{"A":[0,3],"C":[0,0],"B":[6,0],"D":[6,3],"M":[3,1.5]},"lab":{"A":"w","C":"w","B":"e","D":"e","M":"n"},"seg":[["A","B"],["C","D"],["A","C","ac"],["B","D","ac"]],"tick":[["A","M",1],["M","B",1],["C","M",2],["M","D",2]]}'></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Gelykvormige Driehoeke-sakrekenaar</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer die sye van △ABC en △DEF in (in ooreenstemmende volgorde). Laat een sy van △DEF oop om dit te vind.</p>
@@ -197,6 +223,13 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">1</span><span>Die hoeke van 'n veelhoek tel op tot 1 440°. Hoeveel sye het dit?</span></div>
   <div class="example-step"><span class="step-num">2</span><span>(n − 2) × 180 = 1 440, so n − 2 = 8 en <strong>n = 10</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Binnehoek en buitehoek saam</div>
+            <div class="example-step"><span class="step-num">1</span><span>Elke binnehoek van 'n reëlmatige veelhoek is 3 keer so groot as sy buitehoek. Hoeveel sye het dit?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Noem die buitehoek e. Die binnehoek is 3e, en saam vorm hulle 'n reguit lyn: <span class="math">e + 3e = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">4e = 180°</span>, so <span class="math">e = 45°</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die buitehoeke tel op tot 360°: <span class="math">360° ÷ 45° = 8</span> sye.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Die buitehoeke van enige konvekse veelhoek, een by elke hoekpunt, tel altyd op tot 360°.</span></div>
           <div class="g8-sim" data-sim="1101"></div>
         `

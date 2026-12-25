@@ -30,7 +30,8 @@ MathMagician.registerChapter(18, {
             <p>
               <strong>Mean:</strong> <span class="math">x̄ = Σx ÷ n</span> &nbsp; <strong>Median:</strong> middle value of sorted data &nbsp; <strong>Mode:</strong> most frequent value<br>
               <strong>Range:</strong> max − min<br><br>
-              <strong>Grouped data mean (estimate):</strong> use the <em>midpoint</em> of each class interval, multiply by frequency, sum, then divide by total frequency.
+              <strong>Grouped data mean (estimate):</strong> use the <em>midpoint</em> of each class interval, multiply by frequency, sum, then divide by total frequency.<br>
+              <strong>Modal class:</strong> the class interval with the highest frequency.
             </p>
           </div>
           <div class="example-box">
@@ -39,6 +40,14 @@ MathMagician.registerChapter(18, {
             <div class="example-step"><span class="step-num">2</span><span>Σ(f × midpoint) = 4(5) + 6(15) + 10(25) = 20 + 90 + 250 = 360</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Total frequency = 4+6+10 = 20</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Estimated mean = <span class="math">360 ÷ 20 = 18</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Use the mean to find a number</div>
+            <div class="example-step"><span class="step-num">1</span><span><span class="math">total = mean × how many numbers there are</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The mean of 6 numbers is 10, so their total is <span class="math">6 × 10 = 60</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>A 7th number is added and the mean becomes 12. The new total is <span class="math">7 × 12 = 84</span>, so the 7th number is <span class="math">84 − 60 = 24</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>A wrong number: 4 marks have a mean of 50, so the total is 200. A mark of 70 should have been 50. The right total is <span class="math">200 − 70 + 50 = 180</span> and the right mean is <span class="math">180 ÷ 4 = 45</span>.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>If the median or the mode is given, first write the numbers in order with open places: _ ; _ ; 5 ; _ ; _</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Grouped Data Mean Estimator</div>
@@ -289,7 +298,7 @@ MathMagician.registerChapter(18, {
 <p>Each kind of graph suits a different kind of data. Choose the graph that answers the question most clearly.</p>
 <div class="def-box">
   <div class="def-box-title">📖 Which graph when?</div>
-<p><strong>Bar graph:</strong> counts in separate categories.<br><strong>Double bar graph:</strong> to compare two groups across the same categories.<br><strong>Pie chart:</strong> the parts of one whole; sector angle = fraction × 360°.<br><strong>Broken-line graph:</strong> how something changes over time.<br><strong>Histogram:</strong> numerical data grouped in intervals; the bars touch.<br><strong>Scatter plot:</strong> whether two quantities are related.</p>
+<p><strong>Bar graph:</strong> counts in separate categories.<br><strong>Double bar graph:</strong> to compare two groups across the same categories.<br><strong>Pie chart:</strong> the parts of one whole; sector angle = fraction × 360°. To go back from an angle to a number: angle ÷ 360° × total. In a group of 80, a sector of 45° is 45 ÷ 360 × 80 = 10 people.<br><strong>Broken-line graph:</strong> how something changes over time.<br><strong>Histogram:</strong> numerical data grouped in intervals; the bars touch.<br><strong>Scatter plot:</strong> whether two quantities are related.</p>
 </div>
 <div class="mf-fig" data-fig='{"t":"bar","xs":["soccer","netball","cricket","rugby"],"series":[["boys",[14,2,8,10]],["girls",[9,12,5,3]]],"ylab":"learners","h":200}'></div>
 <div class="example-box">
@@ -421,7 +430,7 @@ MathMagician.registerChapter(18, {
         name: "Grouped data and representations",
         answers: [
           { num: "Q1a", ans: "Midpoints: 15, 25, 35, 45", note: "Average of each interval's endpoints" },
-          { num: "Q1b", ans: "Estimated mean ≈ 27.3", note: "(6×15+12×25+8×35+4×45)÷30 = 820÷30 ≈ 27.33" },
+          { num: "Q1b", ans: "Estimated mean ≈ 28.3", note: "(6×15+12×25+8×35+4×45)÷30 = 850÷30 ≈ 28.33" },
           { num: "Q1c", ans: "Histogram with 4 touching bars of heights 6, 12, 8, 4 over the given intervals", note: "No gaps between bars — continuous data" },
           { num: "Q2a", ans: "Scatter plot with 6 points plotted as described", note: "x = hours exercise, y = heart rate" },
           { num: "Q2b", ans: "Negative correlation — as exercise hours increase, heart rate decreases", note: "" },

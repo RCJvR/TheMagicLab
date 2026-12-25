@@ -20,7 +20,7 @@ MathMagician.registerChapter(15, {
               OV = 2(lw + lh + wh)<br><br>
               <strong>Kubus:</strong> OV = 6s²<br><br>
               <strong>Driehoekige prisma:</strong><br>
-              OV = 2 × (oppervlakte van driehoek) + 3 × (oppervlakte van reghoeke)<br><br>
+              OV = 2 × (oppervlakte van driehoek) + die oppervlaktes van die 3 reghoeke<br><br>
               <strong>Silinder:</strong><br>
               OV = 2πr² + 2πrh = 2πr(r + h)<br><br>
               <strong>Keël:</strong> OV = πr² + πrl (l = skuinshoogte)<br><br>
@@ -31,6 +31,14 @@ MathMagician.registerChapter(15, {
             <div class="example-box-title">✏️ Silinder-voorbeeld</div>
             <div class="example-step"><span class="step-num">1</span><span>r = 4 cm, h = 10 cm</span></div>
             <div class="example-step"><span class="step-num">2</span><span>OV = 2π(4)² + 2π(4)(10) = 32π + 80π = 112π ≈ 351,86 cm²</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die hoogte uit die buite-oppervlakte</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Silinder het 'n radius van 3 cm en 'n buite-oppervlakte van 207,24 cm². Gebruik π ≈ 3,14 om sy hoogte te vind.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die twee sirkels: <span class="math">2 × 3,14 × 3² = 56,52</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die geboë deel: <span class="math">2 × 3,14 × 3 × h = 18,84h</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">56,52 + 18,84h = 207,24</span>, so <span class="math">18,84h = 150,72</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">h = 150,72 ÷ 18,84 = 8</span> cm</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Oppervlak is die totale oppervlakte van al die vlakke van 'n 3D-vorm — dink daaraan as die hoeveelheid toedraaipapier wat nodig is om dit te bedek.</span></div>
 
@@ -127,6 +135,13 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">2</span><span>Keël r = 6, h = 8: V = ⅓π(36)(8) = 96π ≈ 301,59 cm³</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Sfeer r = 3: V = 4/3π(27) = 36π ≈ 113,10 cm³</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Werk terug van die volume</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Silinder het 'n volume van 502,4 cm³ en 'n hoogte van 10 cm. Gebruik π ≈ 3,14 om sy radius te vind.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Vervang wat jy weet: <span class="math">502,4 = 3,14 × r² × 10</span>, so <span class="math">502,4 = 31,4 × r²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">r² = 502,4 ÷ 31,4 = 16</span>, so <span class="math">r = √16 = 4</span> cm</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die hoogte van 'n prisma: deel die volume deur die oppervlakte van die basis. 'n Volume van 90 cm³ op 'n basis van 5 cm by 3 cm gee <span class="math">90 ÷ 15 = 6</span> cm.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Piramide-/keëlvolume = ⅓ × ( volume van die ooreenstemmende prisma/silinder). 'n Nuttige toets!</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; 3D-Volume en -Oppervlak</div>
@@ -203,6 +218,13 @@ MathMagician.registerChapter(15, {
   <div class="example-step"><span class="step-num">1</span><span>r = 0,5 m en h = 1,2 m: V = πr²h = π × 0,25 × 1,2 = 0,942 m³</span></div>
   <div class="example-step"><span class="step-num">2</span><span>0,942 m³ × 1 000 = <strong>942 liter</strong> (afgerond)</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Gooi water in 'n ander houer</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Vol silinder met radius 4 cm en hoogte 5 cm word in 'n leë boks met 'n basis van 8 cm by 5 cm leeggegooi. Hoe diep is die water? Gebruik π = 3,14.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die volume van die water bly dieselfde: <span class="math">3,14 × 4² × 5 = 251,2</span> cm³</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>In die boks: <span class="math">8 × 5 × diepte = 251,2</span>, so <span class="math">40 × diepte = 251,2</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die water is <span class="math">251,2 ÷ 40 = 6,28</span> cm diep.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Werk in een eenheid: as die lengtes in cm is, is die volume in cm³ = ml. Herlei eers aan die einde na liter.</span></div>
           <div class="g8-sim" data-sim="1501"></div>
         `

@@ -28,6 +28,14 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">2</span><span>Grouping: 3ax + 3ay + bx + by = 3a(x + y) + b(x + y) = (3a + b)(x + y)</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Always check for HCF first before applying other methods.</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Brackets with opposite signs</div>
+            <div class="example-step"><span class="step-num">1</span><span>Factorise <span class="math">3a(y − 4) + 7(4 − y)</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The brackets look different, but <span class="math">4 − y = −(y − 4)</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>So the expression is <span class="math">3a(y − 4) − 7(y − 4)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Take out the common bracket: <span class="math">(y − 4)(3a − 7)</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>When a pair starts with a minus sign, take out a negative factor: <span class="math">−2x − 2y = −2(x + y)</span></span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always take out the HCF first before applying any other factorisation method.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -104,6 +112,20 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>x² - 5x - 14: need pq = -14, p+q = -5 → p = -7, q = 2 → (x - 7)(x + 2)</span></div>
             <div class="example-step"><span class="step-num">4</span><span>2x² - 8 = 2(x² - 4) = 2(x + 2)(x - 2) (HCF first!)</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Two methods, one after the other</div>
+            <div class="example-step"><span class="step-num">1</span><span>Factorise fully: <span class="math">x² − 9 + 2x(x − 3)</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The first two terms are a difference of squares: <span class="math">(x + 3)(x − 3) + 2x(x − 3)</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Now <span class="math">(x − 3)</span> is a common bracket: <span class="math">(x − 3)(x + 3 + 2x) = (x − 3)(3x + 3)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>3 is still a common factor: <span class="math">3(x − 3)(x + 1)</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Difference of squares with numbers</div>
+            <div class="example-step"><span class="step-num">1</span><span>Work out <span class="math">53² − 47²</span> without a calculator: <span class="math">(53 + 47)(53 − 47) = 100 × 6 = 600</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>If <span class="math">x² − y² = 45</span> and <span class="math">x + y = 9</span>, find x.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">(x + y)(x − y) = 45</span>, so <span class="math">9(x − y) = 45</span> and <span class="math">x − y = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Add <span class="math">x + y = 9</span> and <span class="math">x − y = 5</span>. The y disappears: <span class="math">2x = 14</span>, so <span class="math">x = 7</span>.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For trinomials, always check: p + q = b (middle term coefficient) AND p × q = c (constant). Both conditions must hold.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Quadratic Factoriser</div>
@@ -148,7 +170,7 @@ MathMagician.registerChapter(8, {
         { type: "input", text: "Factorise: 3x² - 48. What is the constant in one of the linear factors? (give positive value)", answer: "4", topic: "Factorisation" },
         { type: "mc", text: "Factorise completely: 2x² - 2x - 24", options: ["2(x - 4)(x + 3)", "2(x + 4)(x - 3)", "(2x - 6)(x + 4)", "2(x - 4)(x - 3)"], answer: 0, topic: "Factorisation" },
         { type: "input", text: "Factorise fully: 5x² - 5x - 60. Give the constant term in the linear factor with the smaller absolute value (give a positive number).", answer: "3", topic: "Factorisation" },
-        { type: "mc", text: "Factorise fully: x² - 25 + x(x + 5)", options: ["(x + 5)(2x - 5)", "(x - 5)(2x + 5)", "2(x + 5)(x - 5)", "(2x + 5)(x - 5)"], answer: 0, topic: "Factorisation" },
+        { type: "mc", text: "Factorise fully: x² - 25 + x(x + 5)", options: ["(x + 5)(2x - 5)", "(x - 5)(2x + 5)", "2(x + 5)(x - 5)", "(x + 5)(2x + 5)"], answer: 0, topic: "Factorisation" },
         { type: "input", text: "x² − y² = 48 and x + y = 12. Find x.", answer: "8", topic: "Factorisation" }
       ]
     },
@@ -186,7 +208,7 @@ MathMagician.registerChapter(8, {
         `
       },
       questions: [
-        {"type": "mc", "text": "Factorise 2x² + 14x + 24:", "options": ["2(x + 3)(x + 4)", "2(x + 2)(x + 6)", "(2x + 6)(x + 4)", "2(x + 12)(x + 2)"], "answer": 0, "topic": "Trinomials with a common factor"},
+        {"type": "mc", "text": "Factorise fully: 2x² + 14x + 24", "options": ["2(x + 3)(x + 4)", "2(x + 2)(x + 6)", "(2x + 6)(x + 4)", "2(x + 12)(x + 2)"], "answer": 0, "topic": "Trinomials with a common factor"},
         {"type": "mc", "text": "Factorise 5x² − 45:", "options": ["5(x − 9)(x + 9)", "(5x − 9)(x + 5)", "5(x − 3)(x + 3)", "5(x − 3)²"], "answer": 2, "topic": "Trinomials with a common factor"},
         {"type": "mc", "text": "Factorise 3x² − 3x − 18:", "options": ["3(x + 3)(x − 2)", "3(x − 3)(x + 2)", "3(x − 6)(x + 1)", "(3x − 6)(x + 3)"], "answer": 1, "topic": "Trinomials with a common factor"},
         {"type": "mc", "text": "Factorise −x² − 2x + 15:", "options": ["(x + 5)(x − 3)", "−(x − 5)(x + 3)", "(x − 5)(x + 3)", "−(x + 5)(x − 3)"], "answer": 3, "topic": "Trinomials with a common factor"},
@@ -244,7 +266,7 @@ MathMagician.registerChapter(8, {
         {"type": "mc", "text": "Factorise x² − 10x + 21:", "options": ["(x − 7)(x + 3)", "(x + 7)(x + 3)", "(x − 7)(x − 3)", "(x − 21)(x + 1)"], "answer": 2, "topic": "Ch 8 Exam focus"},
         {"type": "mc", "text": "Factorise 49 − 4y²:", "options": ["(7 − 4y)(7 + 4y)", "(7 − 2y)(7 + 2y)", "(2y − 7)(2y + 7)", "(7 − 2y)²"], "answer": 1, "topic": "Ch 8 Exam focus"},
         {"type": "mc", "text": "Factorise ax + ay − 3x − 3y:", "options": ["(x + y)(a − 3)", "(x − y)(a + 3)", "a(x + y) − 3", "(a + 3)(x + y)"], "answer": 0, "topic": "Ch 8 Exam focus"},
-        {"type": "mc", "text": "Factorise 6x²y − 9xy²:", "options": ["3(2x²y − 3xy²)", "xy(6x − 9y)", "3x(2xy − 3y²)", "3xy(2x − 3y)"], "answer": 3, "topic": "Ch 8 Exam focus"},
+        {"type": "mc", "text": "Factorise fully: 6x²y − 9xy²", "options": ["3(2x²y − 3xy²)", "xy(6x − 9y)", "3x(2xy − 3y²)", "3xy(2x − 3y)"], "answer": 3, "topic": "Ch 8 Exam focus"},
         {"type": "mc", "text": "Factorise x² + 4x − 32:", "options": ["(x − 8)(x + 4)", "(x + 8)(x − 4)", "(x + 16)(x − 2)", "(x − 4)²"], "answer": 1, "topic": "Ch 8 Exam focus"},
         { type: "input", text: "Without a calculator, find the value of 1 003² − 997².", answer: "12000", topic: "Ch 8 Exam focus" }
       ]

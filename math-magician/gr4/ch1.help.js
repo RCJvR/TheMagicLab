@@ -4,40 +4,40 @@ MMHelp.add(4, 1, {
  "101": [
   [
    "K",
-   "i:37",
+   "i:63",
    "Add 2 each time.",
    "Tel elke keer 2 by.",
    [
-    "35 + 2 = 37"
+    "61 + 2 = 63"
    ],
    [
-    "35 + 2 = 37"
+    "61 + 2 = 63"
    ]
   ],
   [
    "K",
-   "i:119",
+   "i:213",
    "Add 3 each time.",
    "Tel elke keer 3 by.",
    [
-    "116 + 3 = 119"
+    "210 + 3 = 213"
    ],
    [
-    "116 + 3 = 119"
+    "210 + 3 = 213"
    ]
   ],
   [
    "R",
-   "i:294",
+   "i:369",
    "Add 10, then take away 1.",
    "Tel 10 by en trek dan 1 af.",
    [
-    "285 + 10 = 295",
-    "295 − 1 = 294"
+    "360 + 10 = 370",
+    "370 − 1 = 369"
    ],
    [
-    "285 + 10 = 295",
-    "295 − 1 = 294"
+    "360 + 10 = 370",
+    "370 − 1 = 369"
    ]
   ],
   [
@@ -54,14 +54,14 @@ MMHelp.add(4, 1, {
   ],
   [
    "K",
-   "i:609",
+   "i:817",
    "Take away 5 each time.",
    "Trek elke keer 5 af.",
    [
-    "614 − 5 = 609"
+    "822 − 5 = 817"
    ],
    [
-    "614 − 5 = 609"
+    "822 − 5 = 817"
    ]
   ],
   [
@@ -80,16 +80,16 @@ MMHelp.add(4, 1, {
   ],
   [
    "R",
-   "i:619",
+   "i:775",
    "How much does it go down each time?",
    "Met hoeveel gaan dit elke keer af?",
    [
-    "769 − 719 = 50, so it goes down by 50.",
-    "669 − 50 = 619"
+    "865 − 835 = 30, so it goes down by 30.",
+    "805 − 30 = 775"
    ],
    [
-    "769 − 719 = 50, so dit gaan 50 af.",
-    "669 − 50 = 619"
+    "865 − 835 = 30, so dit gaan 30 af.",
+    "805 − 30 = 775"
    ]
   ],
   [
@@ -109,15 +109,15 @@ MMHelp.add(4, 1, {
   [
    "K",
    "m4:3",
-   "Which place is the 3 in?",
-   "In watter plek is die 3?",
+   "Which place is the 7 in?",
+   "In watter plek is die 7?",
    [
-    "The 3 is in the hundreds place.",
-    "Its value is 300."
+    "The 7 is in the hundreds place.",
+    "Its value is 700."
    ],
    [
-    "Die 3 is in die honderde-plek.",
-    "Sy waarde is 300."
+    "Die 7 is in die honderde-plek.",
+    "Sy waarde is 700."
    ]
   ],
   [
@@ -334,44 +334,44 @@ MMHelp.add(4, 1, {
  "104": [
   [
    "K",
-   "i:2180",
+   "i:5380",
    "Look at the units digit.",
    "Kyk na die ene-syfer.",
    [
-    "The units digit is 6, which is 5 or more.",
-    "Round up: 2 180"
+    "The units digit is 4, which is 4 or less.",
+    "Round down: 5 380"
    ],
    [
-    "Die ene-syfer is 6, wat 5 of meer is.",
-    "Rond op af: 2 180"
+    "Die ene-syfer is 4, wat 4 of minder is.",
+    "Rond af af: 5 380"
    ]
   ],
   [
    "K",
-   "i:2200",
+   "i:5400",
    "Look at the tens digit.",
    "Kyk na die tiene-syfer.",
    [
-    "The tens digit is 7, which is 5 or more.",
-    "Round up: 2 200"
+    "The tens digit is 8, which is 5 or more.",
+    "Round up: 5 400"
    ],
    [
-    "Die tiene-syfer is 7, wat 5 of meer is.",
-    "Rond op af: 2 200"
+    "Die tiene-syfer is 8, wat 5 of meer is.",
+    "Rond op af: 5 400"
    ]
   ],
   [
    "K",
-   "i:2000",
+   "i:5000",
    "Look at the hundreds digit.",
    "Kyk na die honderde-syfer.",
    [
-    "The hundreds digit is 1, which is 4 or less.",
-    "Round down: 2 000"
+    "The hundreds digit is 3, which is 4 or less.",
+    "Round down: 5 000"
    ],
    [
-    "Die honderde-syfer is 1, wat 4 of minder is.",
-    "Rond af af: 2 000"
+    "Die honderde-syfer is 3, wat 4 of minder is.",
+    "Rond af af: 5 000"
    ]
   ],
   [
@@ -436,42 +436,42 @@ MMHelp.add(4, 1, {
    "Round each number first, then add.",
    "Rond eers elke getal af en tel dan bymekaar.",
    [
-    "397 ≈ 400 and 504 ≈ 500",
-    "400 + 500 = 900"
+    "304 ≈ 300 and 598 ≈ 600",
+    "300 + 600 = 900"
    ],
    [
-    "397 ≈ 400 en 504 ≈ 500",
-    "400 + 500 = 900"
+    "304 ≈ 300 en 598 ≈ 600",
+    "300 + 600 = 900"
    ]
   ]
  ],
  "105": [
   [
    "R",
-   "i:6848",
+   "i:7787",
    "Add the thousands, hundreds, tens and units separately.",
    "Tel die duisende, honderde, tiene en ene apart op.",
    [
-    "6 000 + 700 + 140 + 8",
-    "= 6 848"
+    "7 000 + 700 + 80 + 7",
+    "= 7 787"
    ],
    [
-    "6 000 + 700 + 140 + 8",
-    "= 6 848"
+    "7 000 + 700 + 80 + 7",
+    "= 7 787"
    ]
   ],
   [
    "K",
-   "i:144",
-   "Fill up 96 to 100 first.",
-   "Maak eers 96 vol tot 100.",
+   "i:153",
+   "Fill up 97 to 100 first.",
+   "Maak eers 97 vol tot 100.",
    [
-    "96 + 4 = 100",
-    "100 + 44 = 144"
+    "97 + 3 = 100",
+    "100 + 53 = 153"
    ],
    [
-    "96 + 4 = 100",
-    "100 + 44 = 144"
+    "97 + 3 = 100",
+    "100 + 53 = 153"
    ]
   ],
   [
@@ -481,11 +481,11 @@ MMHelp.add(4, 1, {
    "Ons kan in enige volgorde optel.",
    [
     "Swapping the order does not change the answer.",
-    "26 + 19 = 19 + 26"
+    "34 + 27 = 27 + 34"
    ],
    [
     "As ons die volgorde omruil, verander die antwoord nie.",
-    "26 + 19 = 19 + 26"
+    "34 + 27 = 27 + 34"
    ]
   ],
   [
@@ -568,36 +568,36 @@ MMHelp.add(4, 1, {
  "106": [
   [
    "R",
-   "i:2544",
+   "i:2444",
    "Subtract thousands, hundreds, tens and units separately.",
    "Trek die duisende, honderde, tiene en ene apart af.",
    [
-    "2 000 + 500 + 40 + 4",
-    "= 2 544"
+    "2 000 + 400 + 40 + 4",
+    "= 2 444"
    ],
    [
-    "2 000 + 500 + 40 + 4",
-    "= 2 544"
+    "2 000 + 400 + 40 + 4",
+    "= 2 444"
    ]
   ],
   [
    "C",
-   "i:1415",
+   "i:2535",
    "You will need to break up a ten and a thousand.",
    "Jy sal 'n tien en 'n duisend moet opbreek.",
    [
-    "Units: 11 − 6 = 5",
-    "Tens: 5 − 4 = 1",
-    "Hundreds: 12 − 8 = 4",
-    "Thousands: 2 − 1 = 1",
-    "= 1 415"
+    "Units: 12 − 7 = 5",
+    "Tens: 6 − 3 = 3",
+    "Hundreds: 13 − 8 = 5",
+    "Thousands: 3 − 1 = 2",
+    "= 2 535"
    ],
    [
-    "Ene: 11 − 6 = 5",
-    "Tiene: 5 − 4 = 1",
-    "Honderde: 12 − 8 = 4",
-    "Duisende: 2 − 1 = 1",
-    "= 1 415"
+    "Ene: 12 − 7 = 5",
+    "Tiene: 6 − 3 = 3",
+    "Honderde: 13 − 8 = 5",
+    "Duisende: 3 − 1 = 2",
+    "= 2 535"
    ]
   ],
   [
@@ -606,12 +606,12 @@ MMHelp.add(4, 1, {
    "Subtraction undoes addition.",
    "Aftrek maak optel ongedaan.",
    [
-    "Start with the total 27 and take away one part.",
-    "27 − 19 = 8"
+    "Start with the total 53 and take away one part.",
+    "53 − 36 = 17"
    ],
    [
-    "Begin met die totaal 27 en trek een deel af.",
-    "27 − 19 = 8"
+    "Begin met die totaal 53 en trek een deel af.",
+    "53 − 36 = 17"
    ]
   ],
   [
@@ -664,28 +664,28 @@ MMHelp.add(4, 1, {
   ],
   [
    "C",
-   "i:1159",
+   "i:1355",
    "Use subtraction to undo the addition.",
    "Gebruik aftrek om die optel ongedaan te maak.",
    [
-    "1 396 − 237 = 1 159",
-    "Check: 1 159 + 237 = 1 396"
+    "1 820 − 465 = 1 355",
+    "Check: 1 355 + 465 = 1 820"
    ],
    [
-    "1 396 − 237 = 1 159",
-    "Toets: 1 159 + 237 = 1 396"
+    "1 820 − 465 = 1 355",
+    "Toets: 1 355 + 465 = 1 820"
    ]
   ],
   [
    "R",
-   "i:588",
+   "i:507",
    "Take away 10 and add 1, four times.",
    "Trek 10 af en tel 1 by, vier keer.",
    [
-    "624 → 615 → 606 → 597 → 588"
+    "543; 534; 525; 516; 507"
    ],
    [
-    "624 → 615 → 606 → 597 → 588"
+    "543; 534; 525; 516; 507"
    ]
   ]
  ],
@@ -706,16 +706,16 @@ MMHelp.add(4, 1, {
   ],
   [
    "P",
-   "i:1309",
-   "Two steps: subtract the sold sheep, then add the new ones.",
-   "Twee stappe: trek die verkoopte skape af en tel dan die nuwes by.",
+   "i:2475",
+   "Two steps: subtract the old books, then add the new ones.",
+   "Twee stappe: trek die ou boeke af en tel dan die nuwes by.",
    [
-    "1 108 − 359 = 749",
-    "749 + 560 = 1 309"
+    "2 340 − 485 = 1 855",
+    "1 855 + 620 = 2 475"
    ],
    [
-    "1 108 − 359 = 749",
-    "749 + 560 = 1 309"
+    "2 340 − 485 = 1 855",
+    "1 855 + 620 = 2 475"
    ]
   ],
   [

@@ -22,6 +22,7 @@ MathMagician.registerChapter(17, {
               <strong>Euler's formula:</strong> F + V - E = 2<br>
               (faces + vertices - edges = 2 for any convex polyhedron)<br><br>
               <strong>Platonic solids:</strong> all faces are identical regular polygons<br>
+              <strong>Pyramids:</strong> if the base has n sides, there are n + 1 faces, n + 1 vertices and 2n edges<br>
               • Tetrahedron: 4 triangular faces (F=4, V=4, E=6)<br>
               • Cube: 6 square faces (F=6, V=8, E=12)<br>
               • Octahedron: 8 triangular faces (F=8, V=6, E=12)<br>

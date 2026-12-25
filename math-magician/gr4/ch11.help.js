@@ -318,14 +318,14 @@ MMHelp.add(4, 11, {
  "1104": [
   [
    "K",
-   "i:4",
+   "i:2",
    "Column letter first, then row number.",
    "Kolomletter eerste, dan rygetal.",
    [
-    "Column C, row 4: C4"
+    "Column B, row 2: B2"
    ],
    [
-    "Kolom C, ry 4: C4"
+    "Kolom B, ry 2: B2"
    ]
   ],
   [
@@ -357,15 +357,15 @@ MMHelp.add(4, 11, {
   [
    "R",
    "m4:1",
-   "The zebra is in A1 and the kraal is in E4.",
-   "Die sebra is in A1 en die kraal is in E4.",
+   "The rock is in E2 and the elephant is in F5.",
+   "Die rots is in E2 en die olifant is in F5.",
    [
-    "A to E is 4 columns right.",
-    "1 to 4 is 3 rows up."
+    "E to F is 1 column right.",
+    "2 to 5 is 3 rows up."
    ],
    [
-    "A na E is 4 kolomme regs.",
-    "1 na 4 is 3 rye op."
+    "E na F is 1 kolom regs.",
+    "2 na 5 is 3 rye op."
    ]
   ],
   [

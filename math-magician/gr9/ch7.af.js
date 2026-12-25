@@ -30,6 +30,27 @@ MathMagician.registerChapter(7, {
             <div class="example-step"><span class="step-num">4</span><span>(5x - 2)(5x + 2) = 25x² - 4</span></div>
             <div class="example-step"><span class="step-num">5</span><span>Vereenvoudig: (x + 2)² - (x - 1)(x + 3) = x² + 4x + 4 - (x² + 2x - 3) = 2x + 7</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vereenvoudig 'n algebraïese breuk</div>
+            <div class="example-step"><span class="step-num">1</span><span><span class="math">10a³b/(5ab²)</span>: deel die getalle en trek die eksponente af. <span class="math">10 ÷ 5 = 2</span>, <span class="math">a³ ÷ a = a²</span> en <span class="math">b ÷ b² = 1/b</span>. Die antwoord is <span class="math">2a²/b</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">(x² − 36)/(x − 6)</span>: faktoriseer eers die teller. <span class="math">(x + 6)(x − 6)/(x − 6) = x + 6</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Jy mag net faktore kanselleer wat vermenigvuldig word, nooit terme wat opgetel word nie.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die noemer mag nie 0 wees nie. Hier is <span class="math">x − 6 ≠ 0</span>, so <span class="math">x ≠ 6</span>.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Tel algebraïese breuke op</div>
+            <div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">4/(3x) + 1/(2x)</span>. Die KGN van 3x en 2x is 6x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf albei oor 6x: <span class="math">4/(3x) = 8/(6x)</span> en <span class="math">1/(2x) = 3/(6x)</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Tel die tellers op en hou die noemer: <span class="math">8/(6x) + 3/(6x) = 11/(6x)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Trek op dieselfde manier af.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Vergelyking uit twee oppervlaktes</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Vierkant het sye van x cm. 'n Reghoek is (x + 4) cm lank en (x − 2) cm breed. Die reghoek se oppervlakte is 6 cm² meer as die vierkant s'n. Vind x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Vierkant: <span class="math">x²</span>. Reghoek: <span class="math">(x + 4)(x − 2) = x² + 2x − 8</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">x² + 2x − 8 = x² + 6</span>. Trek x² aan albei kante af: <span class="math">2x − 8 = 6</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">2x = 14</span>, so <span class="math">x = 7</span>. Toets: <span class="math">11 × 5 = 55</span> en <span class="math">7 × 7 = 49</span>, en 55 is 6 meer as 49 ✓</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Gee altyd beperkings (waardes van x wat die noemer nul maak) wanneer jy algebraïese breuke vereenvoudig — breuke vereenvoudig — waardes van x wat die noemer nul maak, word van die domein uitgesluit.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Binoom-uitbreider</div>
@@ -132,7 +153,7 @@ MathMagician.registerChapter(7, {
         { type: "mc", text: "Vereenvoudig: (x² - 4)/(x - 2) vir x ≠ 2", options: ["x + 2", "x - 2", "x² + 2", "2"], answer: 0, topic: "Algebra" },
         { type: "mc", text: "Vereenvoudig: (x + 5)² - (x - 3)(x + 3)", options: ["10x + 34", "10x + 16", "8x + 34", "10x - 34"], answer: 0, topic: "Algebra" },
         { type: "input", text: "Vereenvoudig: 5/(3x) - 1/(4x) + 1/(6x), en skryf die antwoord as 'n enkele breuk oor 'n noemer van 12x. Gee die teller.", answer: "19", topic: "Algebra" },
-        { type: "input", text: "'n Vierkant met sye van (x + 3) cm word uit 'n reghoek gesny wat (x + 5) cm lank en (x + 2) cm breed is. Die oppervlakte wat oorbly, is 9 cm². Vind x.", answer: "8", topic: "Algebra" }
+        { type: "input", text: "'n Vierkant het sye van (x + 3) cm. 'n Reghoek is (x + 5) cm lank en (x + 2) cm breed. Die reghoek se oppervlakte is 9 cm² meer as die vierkant s'n. Vind x.", answer: "8", topic: "Algebra" }
       ]
     },
     {
@@ -194,6 +215,13 @@ MathMagician.registerChapter(7, {
   <div class="example-step"><span class="step-num">2</span><span><span class="math">∛(−8a⁶) = −2a²</span> want (−2a²)³ = −8a⁶.</span></div>
   <div class="example-step"><span class="step-num">3</span><span><span class="math">(3y³)² = 9y⁶</span></span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Gebruik die kwadraat van 'n som</div>
+            <div class="example-step"><span class="step-num">1</span><span><span class="math">a + b = 9</span> en <span class="math">ab = 14</span>. Vind <span class="math">a² + b²</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Jy weet dat <span class="math">(a + b)² = a² + 2ab + b²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>So <span class="math">a² + b² = (a + b)² − 2ab</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">9² − 2(14) = 81 − 28 = 53</span></span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Hakies maak saak wanneer jy negatiewe getalle vervang: as x = −3, dan x² = (−3)² = 9, maar −x² = −9.</span></div>
           <div class="g8-sim" data-sim="702"></div>
         `
@@ -260,7 +288,7 @@ MathMagician.registerChapter(7, {
               { label: "a)", text: "15x³y² / (5x²y⁴)", marks: 3 },
               { label: "b)", text: "(x² - 25) / (x - 5)", marks: 3 },
               { label: "c)", text: "4/(3x) - 2/(5x)", marks: 4 },
-              { label: "d)", text: "(2x² - 8) / (x² + x - 6)", marks: 5 },
+              { label: "d)", text: "(2x² - 8) / (x + 2)", marks: 5 },
             ]
           },
         ]
@@ -312,7 +340,7 @@ MathMagician.registerChapter(7, {
           { num: "Q2a", ans: "3x/y², x ≠ 0, y ≠ 0", note: "15/5 = 3; x³/x² = x; y²/y⁴ = 1/y²" },
           { num: "Q2b", ans: "x + 5, x ≠ 5", note: "(x+5)(x-5)/(x-5) = x+5" },
           { num: "Q2c", ans: "14/(15x), x ≠ 0", note: "KGN=15x: 20/(15x) - 6/(15x) = 14/(15x)" },
-          { num: "Q2d", ans: "2(x+2)/(x+3), x ≠ 2, x ≠ -3", note: "2(x+2)(x-2)/(x+3)(x-2) = 2(x+2)/(x+3)" },
+          { num: "Q2d", ans: "2(x-2), x ≠ -2", note: "2(x² - 4)/(x+2) = 2(x+2)(x-2)/(x+2) = 2(x-2)" },
         ]
       },
       {

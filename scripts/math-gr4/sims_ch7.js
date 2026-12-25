@@ -112,7 +112,7 @@ exports.s702 = function (L, root) {
   fresh();
 };
 
-/* 703 Fill it up: guess how many 250 ml cups fill a container, then pour and see. */
+/* 703 Fill it up: guess how many 250 mℓ cups fill a container, then pour and see. */
 exports.s703 = function (L, root) {
   const { q, rnd, num, fmt } = window.G4;
   const svg = q(root, 'svg'), out = q(root, 'out'), inp = q(root, 'guess'), nameEl = q(root, 'name');
@@ -121,7 +121,7 @@ exports.s703 = function (L, root) {
   function draw() {
     const n = c.cap / CUP, top = 16, bot = 286, hgt = bot - top, x = 168, w = 150, lvl = Math.min(1, cups / n);
     let h = '<image href="/assets/stickers/' + c.s + '.webp" x="-6" y="70" width="176" height="176"/>';
-    h += '<image href="/assets/stickers/ceramic-mug.webp" x="322" y="150" width="128" height="128"/><text x="386" y="292" text-anchor="middle" fill="#cbd5e1" font-size="22" font-weight="800">250 ml</text>';
+    h += '<image href="/assets/stickers/ceramic-mug.webp" x="322" y="150" width="128" height="128"/><text x="386" y="292" text-anchor="middle" fill="#cbd5e1" font-size="22" font-weight="800">250 mℓ</text>';
     h += '<rect x="' + x + '" y="' + (bot - hgt * lvl) + '" width="' + w + '" height="' + (hgt * lvl) + '" fill="rgba(56,189,248,.55)"/>';
     for (let i = 1; i < n; i++) { const y = bot - hgt * i / n; h += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 18) + '" y2="' + y + '" stroke="rgba(255,255,255,.45)" stroke-width="2"/>'; }
     h += '<path d="M' + x + ' ' + top + ' V' + bot + ' H' + (x + w) + ' V' + top + '" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linejoin="round"/>';

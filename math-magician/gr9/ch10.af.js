@@ -29,9 +29,19 @@ MathMagician.registerChapter(10, {
           <div class="example-box">
             <div class="example-box-title">✏️ Sleutelfeite</div>
             <div class="example-step"><span class="step-num">1</span><span>'n Middelloodlyn sny 'n lynstuk teen 90° deur sy middelpunt.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>'n Hoekhalveerder verdeel 'n hoek in twee gelyke dele.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>'n Hoekhalveerder verdeel 'n hoek in twee gelyke dele. Elke punt daarop is ewe ver van albei bene van die hoek.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Die middelloodlyne van die sye van 'n driehoek ontmoet by die omsentrum.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Die hoekhalveerders van 'n driehoek ontmoet by die insentrum.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Om 'n driehoek te konstrueer, kan jy SSS (drie sye), SHS (twee sye en die hoek tussen hulle) of HSH (twee hoeke en die sy tussen hulle) gebruik.</span></div>
+            <div class="example-step"><span class="step-num">6</span><span>Trek twee middellyne van 'n sirkel teen 90° met mekaar en verbind hulle eindpunte. Jy kry 'n vierkant binne die sirkel.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeke in 'n reëlmatige veelhoek</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Reëlmatige vyfhoek word binne 'n sirkel geteken. Die 5 hoeke by die middelpunt tel op tot 360°, so elkeen is <span class="math">360° ÷ 5 = 72°</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die binnehoeke tel op tot <span class="math">(5 − 2) × 180° = 540°</span>, so elkeen is <span class="math">540° ÷ 5 = 108°</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Werk terug: elke binnehoek van 'n reëlmatige veelhoek is 140°. Die buitehoek is <span class="math">180° − 140° = 40°</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die buitehoeke tel op tot 360°, so daar is <span class="math">360° ÷ 40° = 9</span> sye.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":230,"h":220,"view":[-3,-3,3,3],"pts":{"O":[0,0],"A":[0,3],"B":[-2.853,0.927],"C":[-1.763,-2.427],"D":[1.763,-2.427],"E":[2.853,0.927]},"lab":{"O":"e"},"nolab":["O"],"circ":[["O",3,"mu"]],"seg":[["A","B"],["B","C"],["C","D"],["D","E"],["E","A"],["O","A","mu dash"],["O","B","mu dash"],["O","C","mu dash"],["O","D","mu dash"],["O","E","mu dash"]],"ang":[["C","O","D","72°","gn",16],["A","E","D","","or",16]],"txt":[[1.35,1,"108°","or"]],"dots":["O"]}'></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Middelloodlyn- en Halveerlynverkenner</div>
@@ -281,7 +291,7 @@ MathMagician.registerChapter(10, {
 <div class="mf-fig" data-fig='{"t":"geo","w":300,"h":180,"view":[-0.5,-2.2,13,5.5],"pts":{"P":[0,0],"Q":[5,0],"R":[5,4],"S":[0,4],"K":[9.5,0],"L":[11.5,2.5],"M":[9.5,5],"N":[7.5,2.5]},"lab":{"P":"sw","Q":"se","R":"ne","S":"nw","K":"s","L":"e","M":"n","N":"w"},"poly":[["P","Q","R","S","fl"],["K","L","M","N","fl2"]],"seg":[["P","Q"],["Q","R"],["R","S"],["S","P"],["P","R","ac"],["Q","S","ac"],["K","L"],["L","M"],["M","N"],["N","K"],["K","M","hl"],["L","N","hl"]],"ra":[["L",[9.5,2.5],"M"]],"txt":[[2.5,-1.8,"reghoek","mu"],[9.5,-1.8,"ruit","mu"]]}'></div>
 <div class="def-box">
   <div class="def-box-title">📖 Wat die hoeklyne doen</div>
-<p><strong>Parallelogram:</strong> hulle halveer mekaar.<br><strong>Reghoek:</strong> hulle halveer mekaar en is ewe lank.<br><strong>Ruit:</strong> hulle halveer mekaar teen 90° en halveer die hoeke.<br><strong>Vierkant:</strong> al die bogenoemde: ewe lank, halveer mekaar teen 90°.<br><strong>Vlieër:</strong> hulle ontmoet teen 90°; die lang hoeklyn halveer die kort een.</p>
+<p><strong>Parallelogram:</strong> hulle halveer mekaar.<br><strong>Reghoek:</strong> hulle halveer mekaar en is ewe lank.<br><strong>Ruit:</strong> hulle halveer mekaar teen 90° en halveer die hoeke.<br><strong>Vierkant:</strong> al die bogenoemde: ewe lank, halveer mekaar teen 90°.<br><strong>Vlieër:</strong> hulle ontmoet teen 90°; die lang hoeklyn halveer die kort een. Die oppervlakte van 'n vlieër is die helfte van een hoeklyn × die ander: ½ × d₁ × d₂.</p>
 </div>
 <div class="example-box">
   <div class="example-box-title">✏️ Voorbeeld: 'n parallelogram konstrueer</div>
@@ -289,6 +299,14 @@ MathMagician.registerChapter(10, {
   <div class="example-step"><span class="step-num">2</span><span>Trek vanaf D 'n boog van 6 cm; vanaf B 'n boog van 4 cm. Hulle kruis by C.</span></div>
   <div class="example-step"><span class="step-num">3</span><span>Verbind DC en BC. Albei pare oorstaande sye is gelyk, so ABCD is 'n parallelogram.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Die sy van 'n ruit uit sy hoeklyne</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die hoeklyne van 'n ruit is 10 cm en 24 cm. Hoe lank is elke sy?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Hulle halveer mekaar teen 90°, so hulle maak vier reghoekige driehoeke.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die twee kort sye van elke driehoek is <span class="math">10 ÷ 2 = 5</span> cm en <span class="math">24 ÷ 2 = 12</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Gebruik Pythagoras: <span class="math">5² + 12² = 25 + 144 = 169</span>, so elke sy is <span class="math">√169 = 13</span> cm.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":290,"h":160,"pts":{"A":[-12,0],"B":[0,5],"C":[12,0],"D":[0,-5],"O":[0,0]},"nolab":["A","B","C","D","O"],"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C","hl"],["B","D","hl"]],"ra":[["B","O","C"]],"txt":[[5.4,-1.7,"12 cm","hl"],[-2.2,2,"5 cm","hl"],[8.2,3.1,"?","ac"]]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>'n Vierkant is 'n spesiale reghoek EN 'n spesiale ruit, so sy hoeklyne het albei stelle eienskappe.</span></div>
           <div class="g8-sim" data-sim="1003"></div>
         `
@@ -397,7 +415,7 @@ MathMagician.registerChapter(10, {
         name: "Konstrueer Driehoeke",
         answers: [
           { num: "Q2", ans: "Ken punte toe vir: basis AB = 7 cm, boog van 5 cm vanaf B, boog van 6 cm vanaf A, C by die snypunt, driehoek voltooi. Hoek ABC ≈ 57° (aanvaar 55°–59°).", note: "Gebruik die cosinusreël om te verifieer: cos B = (49+25-36)/70 = 38/70; B ≈ 57°" },
-          { num: "Q3", ans: "Ken punte toe vir: PQ = 6 cm, 50°-hoek by P gekonstrueer, PR = 5 cm gemerk, QR getrek. QR ≈ 4,6 cm (aanvaar 4,4–4,8 cm).", note: "Cosinusreël: QR² = 36+25-60cos50 ≈ 22,4; QR ≈ 4,73" },
+          { num: "Q3", ans: "Ken punte toe vir: PQ = 6 cm, 50°-hoek by P gekonstrueer, PR = 5 cm gemerk, QR getrek. QR ≈ 4,7 cm (aanvaar 4,5–4,9 cm).", note: "Cosinusreël: QR² = 36+25-60cos50 ≈ 22,43; QR ≈ 4,74" },
         ]
       },
       {

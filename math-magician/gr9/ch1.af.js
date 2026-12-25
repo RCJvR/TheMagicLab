@@ -31,6 +31,12 @@ MathMagician.registerChapter(1, {
             <div class="example-step"><span class="step-num">3</span><span>Klassifiseer <span class="math">√7</span>: irrasionaal ✓, reëel ✓ (nie rasionaal nie)</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Herhalende desimaal omskep: laat x = 0,<span style="text-decoration:overline">36</span> → 100x = 36,<span style="text-decoration:overline">36</span> → 99x = 36 → x = 36/99 = 4/11</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vermenigvuldig twee wortels</div>
+            <div class="example-step"><span class="step-num">1</span><span><span class="math">√a × √b = √(a × b)</span>: skryf albei getalle onder een wortelteken.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">√3 × √12 = √36 = 6</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>√3 en √12 is albei irrasionaal, maar hulle produk is 6, en dit is rasionaal.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Elke geheelgetal is rasionaal (bv. -5 = -5/1). Nie elke rasionale getal is 'n geheelgetal nie.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Getalklassifiseerder</div>
@@ -146,6 +152,21 @@ MathMagician.registerChapter(1, {
             <div class="example-step"><span class="step-num">2</span><span>As 5 werkers 12 dae neem (indirekte eweredigheid), hoe lank vir 4 werkers? → 5 × 12 = 4 × d → d = 15 dae</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Eenheidstempo: 252 km op 18 L → 252 ÷ 18 = 14 km/L</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die ander dele uit een deel</div>
+            <div class="example-step"><span class="step-num">1</span><span>Rooi, blou en wit verf word in die verhouding 4 : 1 : 3 gemeng. Jy gebruik 600 ml rooi. Hoeveel wit het jy nodig?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Rooi is 4 dele, so 1 deel is <span class="math">600 ÷ 4 = 150</span> ml.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Wit is 3 dele: <span class="math">3 × 150 = 450</span> ml.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>As jy reeds 200 ml wit het, het jy nog <span class="math">450 − 200 = 250</span> ml nodig.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Werkers gaan weg voordat die werk klaar is</div>
+            <div class="example-step"><span class="step-num">1</span><span>10 werkers kan 'n werk in 12 dae klaarmaak. Ná 3 dae gaan 4 werkers weg. Hoe lank duur die hele werk?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die hele werk is <span class="math">10 × 12 = 120</span> werker-dae.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>In die eerste 3 dae doen hulle <span class="math">10 × 3 = 30</span> werker-dae. Dan bly <span class="math">120 − 30 = 90</span> oor.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>6 werkers doen die res: <span class="math">90 ÷ 6 = 15</span> dae.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Die hele werk duur <span class="math">3 + 15 = 18</span> dae. As werkers bykom, doen jy dieselfde met die groter getal werkers.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir indirekte eweredigheid bly die produk konstant: <span class="math"> x1y1 = x2y2</span>.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Verhouding- en Eweredigheid-sakrekenaar</div>
@@ -249,6 +270,14 @@ MathMagician.registerChapter(1, {
             <div class="example-step"><span class="step-num">1</span><span>R 5 000 teen 8% p.j. enkelvoudige rente vir 3 jaar: I = 5000 × 0,08 × 3 = R 1 200; Totaal = R 6 200</span></div>
             <div class="example-step"><span class="step-num">2</span><span>R 10 000 teen 9% p.j. saamgesteld vir 2 jaar: A = 10 000(1,09)² = 10 000 × 1,1881 = R 11 881</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Wisselkoers: 1 USD = R 18,50. Skakel $250 om: 250 × 18,50 = R 4 625</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die BTW in 'n prys wat BTW insluit</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Prys van R460 sluit 15% BTW in. Hoeveel daarvan is BTW?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die prys voor BTW is 100 dele en die BTW is 15 dele, so R460 is 115 dele.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>1 deel is <span class="math">460 ÷ 115 = 4</span>, so R4.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die BTW is <span class="math">15 × 4 = 60</span>, so R60. Die prys voor BTW was R400.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Moenie 15% van R460 bereken nie. Die 15% is op die prys voor BTW bereken.</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Saamgestelde rente groei vinniger as enkelvoudige rente. Die verskil word oor baie jare merkbaar.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">

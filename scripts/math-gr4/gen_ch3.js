@@ -24,13 +24,13 @@ T.push({
       sim('s301', S.s301, L, m) + tip('Op \'n getallelyn is <span class="math">3 × 5</span> <strong>3 spronge van 5</strong>: 5, 10, 15.');
   },
   qs: [
-    { en: '4 × 2 = ?', af: '4 × 2 = ?', a: '8', lv: 'K', h: ['4 groups of 2.', '4 groepe van 2.'], s: same('2 + 2 + 2 + 2 = 8') },
+    { en: '6 × 2 = ?', af: '6 × 2 = ?', a: '12', lv: 'K', h: ['6 groups of 2.', '6 groepe van 2.'], s: same('2 + 2 + 2 + 2 + 2 + 2 = 12') },
     { en: '2 + 2 + 2 + 2 + 2 is the same as…', af: '2 + 2 + 2 + 2 + 2 is dieselfde as…', o: [['2 × 5', '5 + 2', '2 × 2', '10 × 2'], ['2 × 5', '5 + 2', '2 × 2', '10 × 2']], a: 0, lv: 'K', h: ['Count how many 2s there are.', 'Tel hoeveel 2\'e daar is.'], s: [['There are five 2s: 5 × 2 = 2 × 5 = 10.'], ['Daar is vyf 2\'e: 5 × 2 = 2 × 5 = 10.']] },
-    { en: '7 × 8 = ?', af: '7 × 8 = ?', a: '56', lv: 'K', h: ['Double 7 × 4.', 'Verdubbel 7 × 4.'], s: same('7 × 4 = 28; 28 + 28 = 56') },
-    { en: '60 × 76 = 76 × ___', af: '60 × 76 = 76 × ___', o: [['76', '60', '136', '16'], ['76', '60', '136', '16']], a: 1, lv: 'K', h: ['We can multiply in any order.', 'Ons kan in enige volgorde vermenigvuldig.'], s: [['Swapping the numbers does not change the product.'], ['As ons die getalle omruil, verander die produk nie.']] },
-    { en: '9 × 6 = ?', af: '9 × 6 = ?', a: '54', lv: 'K', h: ['10 × 6, then take away one 6.', '10 × 6, trek dan een 6 af.'], s: same('10 × 6 = 60; 60 − 6 = 54') },
+    { en: '6 × 8 = ?', af: '6 × 8 = ?', a: '48', lv: 'K', h: ['Double 6 × 4.', 'Verdubbel 6 × 4.'], s: same('6 × 4 = 24; 24 + 24 = 48') },
+    { en: '40 × 35 = 35 × ___', af: '40 × 35 = 35 × ___', o: [['35', '40', '75', '5'], ['35', '40', '75', '5']], a: 1, lv: 'K', h: ['We can multiply in any order.', 'Ons kan in enige volgorde vermenigvuldig.'], s: [['Swapping the numbers does not change the product.'], ['As ons die getalle omruil, verander die produk nie.']] },
+    { en: '9 × 8 = ?', af: '9 × 8 = ?', a: '72', lv: 'K', h: ['10 × 8, then take away one 8.', '10 × 8, trek dan een 8 af.'], s: same('10 × 8 = 80; 80 − 8 = 72') },
     { en: 'A hall has 6 rows of chairs with 7 chairs in each row. How many chairs are there?', af: '\'n Saal het 6 rye stoele met 7 stoele in elke ry. Hoeveel stoele is daar?', a: '42', lv: 'R', h: ['6 groups of 7.', '6 groepe van 7.'], s: same('6 × 7 = 42') },
-    { en: 'Which shows 3 × 5 on a number line?', af: 'Watter een wys 3 × 5 op \'n getallelyn?', o: [['3 jumps of 5', '5 jumps of 5', '3 jumps of 3', '8 jumps of 1'], ['3 spronge van 5', '5 spronge van 5', '3 spronge van 3', '8 spronge van 1']], a: 0, lv: 'R', h: ['3 groups of 5.', '3 groepe van 5.'], s: [['3 jumps of 5 land on 5, 10, 15.'], ['3 spronge van 5 land op 5, 10, 15.']] },
+    { en: 'Which shows 4 × 6 on a number line?', af: 'Watter een wys 4 × 6 op \'n getallelyn?', o: [['4 jumps of 6', '6 jumps of 6', '4 jumps of 4', '10 jumps of 1'], ['4 spronge van 6', '6 spronge van 6', '4 spronge van 4', '10 spronge van 1']], a: 0, lv: 'R', h: ['4 groups of 6.', '4 groepe van 6.'], s: [['4 jumps of 6 land on 6, 12, 18, 24.'], ['4 spronge van 6 land op 6, 12, 18, 24.']] },
     { en: '10 × 10 = ?', af: '10 × 10 = ?', a: '100', lv: 'K', h: ['10 groups of 10.', '10 groepe van 10.'], s: same('10 × 10 = 100') }
   ],
   wb: { en: [{ t: 'Write each as a multiplication and work out the answer:', p: ['3 + 3 + 3 + 3 + 3', '8 + 8 + 8', '6 rows of 9 desks'], m: [2, 2, 2] }], af: [{ t: 'Skryf elkeen as \'n vermenigvuldiging en werk die antwoord uit:', p: ['3 + 3 + 3 + 3 + 3', '8 + 8 + 8', '6 rye van 9 banke'], m: [2, 2, 2] }],
@@ -48,14 +48,16 @@ T.push({
     return en ? hero('bee', 'The <strong>multiples</strong> of a number are the answers in its times table. The multiples of 3 are 3, 6, 9, 12, 15 … They go on and on!') +
       ex('Multiples of 8 between 30 and 60', ['Count in 8s: 8, 16, 24, <strong>32, 40, 48, 56</strong>, 64 …', 'The ones between 30 and 60 are <span class="math">32; 40; 48; 56</span>.']) +
       def('Spot a multiple', 'Multiples of <strong>2</strong> are even. Multiples of <strong>5</strong> end in 0 or 5. Multiples of <strong>10</strong> end in 0.') +
+      ex('The smallest number that is a multiple of both 6 and 8', ['Multiples of 6: 6, 12, 18, <strong>24</strong>, 30 …', 'Multiples of 8: 8, 16, <strong>24</strong>, 32 …', 'The first number in both lists is <strong>24</strong>.']) +
       sim('s302', S.s302, L, m) + tip('A number can be a multiple of more than one number: 12 is a multiple of 2, 3, 4 and 6.')
       : hero('bee', 'Die <strong>veelvoude</strong> van \'n getal is die antwoorde in sy tafel. Die veelvoude van 3 is 3, 6, 9, 12, 15 … Hulle gaan aan en aan!') +
       ex('Veelvoude van 8 tussen 30 en 60', ['Tel in 8\'e: 8, 16, 24, <strong>32, 40, 48, 56</strong>, 64 …', 'Die tussen 30 en 60 is <span class="math">32; 40; 48; 56</span>.']) +
       def('Herken \'n veelvoud', 'Veelvoude van <strong>2</strong> is ewe. Veelvoude van <strong>5</strong> eindig op 0 of 5. Veelvoude van <strong>10</strong> eindig op 0.') +
+      ex('Die kleinste getal wat \'n veelvoud van 6 en van 8 is', ['Veelvoude van 6: 6, 12, 18, <strong>24</strong>, 30 …', 'Veelvoude van 8: 8, 16, <strong>24</strong>, 32 …', 'Die eerste getal in albei lyste is <strong>24</strong>.']) +
       sim('s302', S.s302, L, m) + tip('\'n Getal kan \'n veelvoud van meer as een getal wees: 12 is \'n veelvoud van 2, 3, 4 en 6.');
   },
   qs: [
-    { en: 'Which are the multiples of 8 between 30 and 60?', af: 'Watter is die veelvoude van 8 tussen 30 en 60?', o: [['32; 40; 48; 56', '30; 40; 50; 60', '38; 46; 54', '33; 41; 49; 57'], ['32; 40; 48; 56', '30; 40; 50; 60', '38; 46; 54', '33; 41; 49; 57']], a: 0, lv: 'R', h: ['Count in 8s.', 'Tel in 8\'e.'], s: same('8; 16; 24; 32; 40; 48; 56; 64') },
+    { en: 'Which are the multiples of 9 between 30 and 70?', af: 'Watter is die veelvoude van 9 tussen 30 en 70?', o: [['36; 45; 54; 63', '40; 50; 60', '39; 48; 57; 66', '33; 42; 51; 60'], ['36; 45; 54; 63', '40; 50; 60', '39; 48; 57; 66', '33; 42; 51; 60']], a: 0, lv: 'R', h: ['Count in 9s.', 'Tel in 9\'e.'], s: same('9; 18; 27; 36; 45; 54; 63; 72') },
     { en: 'What is the 5th multiple of 7?', af: 'Wat is die 5de veelvoud van 7?', a: '35', lv: 'K', h: ['7 × 5', '7 × 5'], s: same('7; 14; 21; 28; 35') },
     { en: 'Which number is a multiple of 6?', af: 'Watter getal is \'n veelvoud van 6?', o: [['26', '36', '44', '50'], ['26', '36', '44', '50']], a: 1, lv: 'R', h: ['Which one is in the 6 times table?', 'Watter een is in die 6-tafel?'], s: same('6 × 6 = 36') },
     { en: 'How many multiples of 9 are there from 1 to 100?', af: 'Hoeveel veelvoude van 9 is daar van 1 tot 100?', a: '11', lv: 'C', h: ['9 × 11 = 99, and 9 × 12 is more than 100.', '9 × 11 = 99, en 9 × 12 is meer as 100.'], s: same('9; 18; 27; 36; 45; 54; 63; 72; 81; 90; 99 → 11') },
@@ -86,11 +88,11 @@ T.push({
       sim('s303', S.s303, L, m) + tip('Ons "sit nie net \'n nul by nie". Die syfers <strong>skuif</strong> na groter plekke, en die 0 hou die leë plek oop.');
   },
   qs: [
-    { en: 'Double 16 = ?', af: 'Dubbel 16 = ?', a: '32', lv: 'K', h: ['16 + 16', '16 + 16'], s: same('16 + 16 = 32') },
-    { en: 'Double 132 = ?', af: 'Dubbel 132 = ?', a: '264', lv: 'R', h: ['Double the hundreds, tens and units.', 'Verdubbel die honderde, tiene en ene.'], s: same('200 + 60 + 4 = 264') },
-    { en: '73 × 10 = ?', af: '73 × 10 = ?', a: '730', lv: 'K', h: ['Each digit moves 1 place to the left.', 'Elke syfer skuif 1 plek na links.'], s: same('73 × 10 = 730') },
-    { en: '73 × 100 = ?', af: '73 × 100 = ?', a: '7300', lv: 'K', h: ['Each digit moves 2 places to the left.', 'Elke syfer skuif 2 plekke na links.'], s: same('73 × 100 = 7 300') },
-    { en: '73 × 1 000 = ?', af: '73 × 1 000 = ?', a: '73000', lv: 'R', h: ['Each digit moves 3 places to the left.', 'Elke syfer skuif 3 plekke na links.'], s: same('73 × 1 000 = 73 000') },
+    { en: 'Double 19 = ?', af: 'Dubbel 19 = ?', a: '38', lv: 'K', h: ['19 + 19', '19 + 19'], s: same('19 + 19 = 38') },
+    { en: 'Double 243 = ?', af: 'Dubbel 243 = ?', a: '486', lv: 'R', h: ['Double the hundreds, tens and units.', 'Verdubbel die honderde, tiene en ene.'], s: same('400 + 80 + 6 = 486') },
+    { en: '64 × 10 = ?', af: '64 × 10 = ?', a: '640', lv: 'K', h: ['Each digit moves 1 place to the left.', 'Elke syfer skuif 1 plek na links.'], s: same('64 × 10 = 640') },
+    { en: '64 × 100 = ?', af: '64 × 100 = ?', a: '6400', lv: 'K', h: ['Each digit moves 2 places to the left.', 'Elke syfer skuif 2 plekke na links.'], s: same('64 × 100 = 6 400') },
+    { en: '64 × 1 000 = ?', af: '64 × 1 000 = ?', a: '64000', lv: 'R', h: ['Each digit moves 3 places to the left.', 'Elke syfer skuif 3 plekke na links.'], s: same('64 × 1 000 = 64 000') },
     { en: 'When you multiply by 10, each digit moves…', af: 'As jy met 10 vermenigvuldig, skuif elke syfer…', o: [['one place to the left', 'one place to the right', 'two places to the left', 'nowhere'], ['een plek na links', 'een plek na regs', 'twee plekke na links', 'nêrens nie']], a: 0, lv: 'K', h: ['The number gets 10 times bigger.', 'Die getal word 10 keer groter.'], s: [['Units become tens, tens become hundreds: one place to the left.'], ['Ene word tiene, tiene word honderde: een plek na links.']] },
     { en: 'Double 48 = ?', af: 'Dubbel 48 = ?', a: '96', lv: 'R', h: ['Double 40, then double 8.', 'Verdubbel 40, dan verdubbel 8.'], s: same('80 + 16 = 96') },
     { en: '25 × 100 = ?', af: '25 × 100 = ?', a: '2500', lv: 'R', h: ['Each digit moves 2 places to the left.', 'Elke syfer skuif 2 plekke na links.'], s: same('25 × 100 = 2 500') }
@@ -117,11 +119,11 @@ T.push({
       sim('s304', S.s304, L, m) + tip('Breek op in tiene en ene: <span class="math">6 × 13 = (6 × 10) + (6 × 3) = 60 + 18 = 78</span>.');
   },
   qs: [
-    { en: 'What are the factors of 6?', af: 'Wat is die faktore van 6?', o: [['1, 2, 3, 6', '1, 6', '2, 3', '6, 12, 18'], ['1, 2, 3, 6', '1, 6', '2, 3', '6, 12, 18']], a: 0, lv: 'K', h: ['Which numbers divide into 6 exactly?', 'Watter getalle deel presies in 6 in?'], s: same('6 = 1 × 6 = 2 × 3') },
-    { en: 'How many factors does 18 have?', af: 'Hoeveel faktore het 18?', a: '6', lv: 'R', h: ['Find the pairs: 1 × 18, 2 × 9, …', 'Kry die pare: 1 × 18, 2 × 9, …'], s: [['1, 2, 3, 6, 9, 18 → 6 factors'], ['1, 2, 3, 6, 9, 18 → 6 faktore']] },
+    { en: 'What are the factors of 10?', af: 'Wat is die faktore van 10?', o: [['1, 2, 5, 10', '1, 10', '2, 5', '10, 20, 30'], ['1, 2, 5, 10', '1, 10', '2, 5', '10, 20, 30']], a: 0, lv: 'K', h: ['Which numbers divide into 10 exactly?', 'Watter getalle deel presies in 10 in?'], s: same('10 = 1 × 10 = 2 × 5') },
+    { en: 'How many factors does 28 have?', af: 'Hoeveel faktore het 28?', a: '6', lv: 'R', h: ['Find the pairs: 1 × 28, 2 × 14, …', 'Kry die pare: 1 × 28, 2 × 14, …'], s: [['1, 2, 4, 7, 14, 28: 6 factors'], ['1, 2, 4, 7, 14, 28: 6 faktore']] },
     { en: 'Which number is NOT a factor of 24?', af: 'Watter getal is NIE \'n faktor van 24 nie?', o: [['3', '4', '5', '6'], ['3', '4', '5', '6']], a: 2, lv: 'R', h: ['Check each: does it divide 24 with nothing left over?', 'Toets elkeen: deel dit 24 met niks oor nie?'], s: [['3 × 8, 4 × 6 and 6 × 4 make 24.', '24 ends in 4, so 5 does not divide it exactly.'], ['3 × 8, 4 × 6 en 6 × 4 maak 24.', '24 eindig op 4, so 5 deel dit nie presies nie.']] },
-    { en: '5 × 7 = (5 × 4) + (5 × ___)', af: '5 × 7 = (5 × 4) + (5 × ___)', a: '3', lv: 'R', h: ['4 + ? = 7', '4 + ? = 7'], s: same('7 = 4 + 3') },
-    { en: '6 × 13 = (6 × 10) + (6 × 3) = ?', af: '6 × 13 = (6 × 10) + (6 × 3) = ?', a: '78', lv: 'R', h: ['Work out each bracket, then add.', 'Werk elke hakie uit en tel dan bymekaar.'], s: same('60 + 18 = 78') },
+    { en: '6 × 8 = (6 × 3) + (6 × ___)', af: '6 × 8 = (6 × 3) + (6 × ___)', a: '5', lv: 'R', h: ['3 + ? = 8', '3 + ? = 8'], s: same('8 = 3 + 5') },
+    { en: '5 × 16 = (5 × 10) + (5 × 6) = ?', af: '5 × 16 = (5 × 10) + (5 × 6) = ?', a: '80', lv: 'R', h: ['Work out each bracket, then add.', 'Werk elke hakie uit en tel dan bymekaar.'], s: same('50 + 30 = 80') },
     { en: 'Which is the same as 8 × 9?', af: 'Watter een is dieselfde as 8 × 9?', o: [['8 × (5 + 4)', '8 + 5 + 4', '(8 × 5) + 4', '8 × 5 × 4'], ['8 × (5 + 4)', '8 + 5 + 4', '(8 × 5) + 4', '8 × 5 × 4']], a: 0, lv: 'C', h: ['Split the 9 into two parts, and multiply both parts by 8.', 'Breek die 9 in twee dele op en vermenigvuldig albei dele met 8.'], s: [['9 = 5 + 4, so 8 × 9 = 8 × (5 + 4) = 40 + 32 = 72.'], ['9 = 5 + 4, so 8 × 9 = 8 × (5 + 4) = 40 + 32 = 72.']] },
     { en: 'What is the biggest factor of 36, other than 36 itself?', af: 'Wat is die grootste faktor van 36, behalwe 36 self?', a: '18', lv: 'C', h: ['Pair it with the smallest factor bigger than 1.', 'Paar dit met die kleinste faktor groter as 1.'], s: same('36 = 2 × 18, so 18') },
     { en: 'Work out 7 × 12 by splitting 12 into 10 + 2.', af: 'Werk 7 × 12 uit deur 12 op te breek in 10 + 2.', a: '84', lv: 'R', h: ['(7 × 10) + (7 × 2)', '(7 × 10) + (7 × 2)'], s: same('70 + 14 = 84') }
@@ -161,8 +163,8 @@ T.push({
       sim('s305', S.s305, L, m) + tip('Teken vinnig \'n prentjie van die groepe as jy nie seker is wat om te doen nie.');
   },
   qs: [
-    { en: 'Which number is 38 less than the product of 17 and 4?', af: 'Watter getal is 38 minder as die produk van 17 en 4?', a: '30', lv: 'C', h: ['First multiply 17 × 4.', 'Vermenigvuldig eers 17 × 4.'], s: [['17 × 4 = 68', '68 − 38 = 30'], ['17 × 4 = 68', '68 − 38 = 30']] },
-    { en: 'A school has 30 desks in each of 9 classrooms and 25 desks in each of 8 classrooms. How many desks are there altogether?', af: '\'n Skool het 30 banke in elk van 9 klaskamers en 25 banke in elk van 8 klaskamers. Hoeveel banke is daar altesaam?', a: '470', lv: 'P', h: ['Work out each group of classrooms, then add.', 'Werk elke groep klaskamers uit en tel dan bymekaar.'], s: same('9 × 30 = 270; 8 × 25 = 200; 270 + 200 = 470') },
+    { en: 'Which number is 45 less than the product of 16 and 5?', af: 'Watter getal is 45 minder as die produk van 16 en 5?', a: '35', lv: 'C', h: ['First multiply 16 × 5.', 'Vermenigvuldig eers 16 × 5.'], s: [['16 × 5 = 80', '80 − 45 = 35'], ['16 × 5 = 80', '80 − 45 = 35']] },
+    { en: 'A hall has 20 chairs in each of 7 rows and 15 chairs in each of 6 rows. How many chairs are there altogether?', af: '\'n Saal het 20 stoele in elk van 7 rye en 15 stoele in elk van 6 rye. Hoeveel stoele is daar altesaam?', a: '230', lv: 'P', h: ['Work out each group of rows, then add.', 'Werk elke groep rye uit en tel dan bymekaar.'], s: same('7 × 20 = 140; 6 × 15 = 90; 140 + 90 = 230') },
     { en: 'An egg box holds 6 eggs. How many eggs are in 8 boxes?', af: '\'n Eierdoos hou 6 eiers. Hoeveel eiers is in 8 dose?', a: '48', lv: 'R', h: ['8 groups of 6.', '8 groepe van 6.'], s: same('8 × 6 = 48') },
     { en: 'Tickets cost R15 each. How much do 6 tickets cost? (Rand)', af: 'Kaartjies kos R15 elk. Hoeveel kos 6 kaartjies? (Rand)', a: '90', lv: 'R', h: ['(10 × 6) + (5 × 6)', '(10 × 6) + (5 × 6)'], s: same('60 + 30 = R90') },
     { en: 'Which word tells you to multiply?', af: 'Watter woord sê vir jou om te vermenigvuldig?', o: [['difference', 'product', 'left', 'less'], ['verskil', 'produk', 'oor', 'minder']], a: 1, lv: 'K', h: ['Which word means the answer of a multiplication?', 'Watter woord beteken die antwoord van \'n vermenigvuldiging?'], s: [['The product is the answer when you multiply.'], ['Die produk is die antwoord as jy vermenigvuldig.']] },

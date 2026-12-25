@@ -30,6 +30,14 @@ MathMagician.registerChapter(5, {
             <div class="example-step"><span class="step-num">4</span><span>Is 50 a term? 3n + 2 = 50 → n = 16. Yes, T16 = 50.</span></div>
             <div class="example-step"><span class="step-num">5</span><span>Is 51 a term? 3n + 2 = 51 → n = 16,33. No (not a natural number).</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A rule with n²</div>
+            <div class="example-step"><span class="step-num">1</span><span>Find the rule for 3 ; 6 ; 11 ; 18 ; 27 ; …</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The differences are 3, 5, 7 and 9. They are not the same, so the rule is not linear.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Compare with the square numbers 1 ; 4 ; 9 ; 16 ; 25. Each term is 2 more, so <span class="math">Tₙ = n² + 2</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Which term is 102? <span class="math">n² + 2 = 102</span>, so <span class="math">n² = 100</span> and <span class="math">n = 10</span>.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>If there is a number in front of n², divide by it first: <span class="math">2n² = 50</span> gives <span class="math">n² = 25</span> and <span class="math">n = 5</span>.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In many matchstick patterns, each new shape adds d matches. Look for what is added each time, not just the total.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Linear Sequence Explorer</div>

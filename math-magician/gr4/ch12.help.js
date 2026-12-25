@@ -4,28 +4,28 @@ MMHelp.add(4, 12, {
  "1201": [
   [
    "K",
-   "i:13",
+   "i:17",
    "How much bigger is each number?",
    "Hoeveel groter is elke getal?",
    [
-    "The rule is add 3: 10 + 3 = 13"
+    "The rule is add 4: 13 + 4 = 17"
    ],
    [
-    "Die reël is tel 3 by: 10 + 3 = 13"
+    "Die reël is tel 4 by: 13 + 4 = 17"
    ]
   ],
   [
    "R",
-   "i:242016",
+   "i:433833",
    "The numbers get smaller by the same amount.",
    "Die getalle word elke keer ewe veel kleiner.",
    [
-    "Rule: subtract 4",
-    "28 − 4 = 24, 24 − 4 = 20, 20 − 4 = 16"
+    "Rule: subtract 5",
+    "48 − 5 = 43, 43 − 5 = 38, 38 − 5 = 33"
    ],
    [
-    "Reël: trek 4 af",
-    "28 − 4 = 24, 24 − 4 = 20, 20 − 4 = 16"
+    "Reël: trek 5 af",
+    "48 − 5 = 43, 43 − 5 = 38, 38 − 5 = 33"
    ]
   ],
   [
@@ -42,16 +42,16 @@ MMHelp.add(4, 12, {
   ],
   [
    "R",
-   "i:445566",
-   "These are multiples of 11.",
-   "Dit is veelvoude van 11.",
+   "i:486072",
+   "These are multiples of 12.",
+   "Dit is veelvoude van 12.",
    [
-    "Rule: add 11",
-    "33 + 11 = 44, 44 + 11 = 55, 55 + 11 = 66"
+    "Rule: add 12",
+    "36 + 12 = 48, 48 + 12 = 60, 60 + 12 = 72"
    ],
    [
-    "Reël: tel 11 by",
-    "33 + 11 = 44, 44 + 11 = 55, 55 + 11 = 66"
+    "Reël: tel 12 by",
+    "36 + 12 = 48, 48 + 12 = 60, 60 + 12 = 72"
    ]
   ],
   [
@@ -112,52 +112,52 @@ MMHelp.add(4, 12, {
  "1202": [
   [
    "R",
-   "i:16",
+   "i:80",
    "Compare each number with the one before it.",
    "Vergelyk elke getal met die een voor dit.",
    [
-    "Each number is doubled: 8 × 2 = 16"
+    "Each number is doubled: 40 × 2 = 80"
    ],
    [
-    "Elke getal word verdubbel: 8 × 2 = 16"
-   ]
-  ],
-  [
-   "C",
-   "i:8",
-   "Add the two numbers before.",
-   "Tel die twee getalle voor dit bymekaar.",
-   [
-    "3 + 5 = 8"
-   ],
-   [
-    "3 + 5 = 8"
+    "Elke getal word verdubbel: 40 × 2 = 80"
    ]
   ],
   [
    "C",
    "i:16",
+   "Add the two numbers before.",
+   "Tel die twee getalle voor dit bymekaar.",
+   [
+    "6 + 10 = 16"
+   ],
+   [
+    "6 + 10 = 16"
+   ]
+  ],
+  [
+   "C",
+   "i:20",
    "Write down the gaps: +1, +2, +3, …",
    "Skryf die gapings neer: +1, +2, +3, …",
    [
     "Gaps: 1, 2, 3, 4, so the next gap is 5",
-    "11 + 5 = 16"
+    "15 + 5 = 20"
    ],
    [
     "Gapings: 1, 2, 3, 4, so die volgende gaping is 5",
-    "11 + 5 = 16"
+    "15 + 5 = 20"
    ]
   ],
   [
    "R",
-   "i:8",
+   "i:10",
    "Each number is half of the one before.",
    "Elke getal is die helfte van die een voor dit.",
    [
-    "16 ÷ 2 = 8"
+    "20 ÷ 2 = 10"
    ],
    [
-    "16 ÷ 2 = 8"
+    "20 ÷ 2 = 10"
    ]
   ],
   [
@@ -216,14 +216,14 @@ MMHelp.add(4, 12, {
  "1203": [
   [
    "R",
-   "i:13",
+   "i:19",
    "Each new square adds 3 matchsticks.",
    "Elke nuwe vierkant voeg 3 vuurhoutjies by.",
    [
-    "4 ; 7 ; 10 ; 13"
+    "4 ; 7 ; 10 ; 13 ; 16 ; 19"
    ],
    [
-    "4 ; 7 ; 10 ; 13"
+    "4 ; 7 ; 10 ; 13 ; 16 ; 19"
    ]
   ],
   [
@@ -240,14 +240,14 @@ MMHelp.add(4, 12, {
   ],
   [
    "C",
-   "i:16",
+   "i:36",
    "Pattern 3 is 3 rows of 3 dots.",
    "Patroon 3 is 3 rye van 3 kolletjies.",
    [
-    "Pattern 4 is 4 rows of 4 dots: 4 × 4 = 16"
+    "Pattern 6 is 6 rows of 6 dots: 6 × 6 = 36"
    ],
    [
-    "Patroon 4 is 4 rye van 4 kolletjies: 4 × 4 = 16"
+    "Patroon 6 is 6 rye van 6 kolletjies: 6 × 6 = 36"
    ]
   ],
   [
@@ -320,14 +320,14 @@ MMHelp.add(4, 12, {
  "1204": [
   [
    "K",
-   "i:12",
+   "i:14",
    "Do the rule to the input.",
    "Doen die reël met die invoer.",
    [
-    "7 + 5 = 12"
+    "6 + 8 = 14"
    ],
    [
-    "7 + 5 = 12"
+    "6 + 8 = 14"
    ]
   ],
   [
@@ -344,14 +344,14 @@ MMHelp.add(4, 12, {
   ],
   [
    "R",
-   "i:11",
-   "First × 2, then + 1.",
-   "Eers × 2, dan + 1.",
+   "i:26",
+   "First × 3, then + 2.",
+   "Eers × 3, dan + 2.",
    [
-    "5 × 2 = 10, 10 + 1 = 11"
+    "8 × 3 = 24, 24 + 2 = 26"
    ],
    [
-    "5 × 2 = 10, 10 + 1 = 11"
+    "8 × 3 = 24, 24 + 2 = 26"
    ]
   ],
   [

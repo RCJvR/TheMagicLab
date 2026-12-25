@@ -41,13 +41,13 @@ MMHelp.add(4, 9, {
   [
    "R",
    "m4:3",
-   "Share 1 whole into 8 equal parts.",
-   "Deel 1 heel in 8 gelyke dele.",
+   "Share 1 whole into 6 equal parts.",
+   "Deel 1 heel in 6 gelyke dele.",
    [
-    "1 ÷ 8 = 1/8"
+    "1 ÷ 6 = 1/6"
    ],
    [
-    "1 ÷ 8 = 1/8"
+    "1 ÷ 6 = 1/6"
    ]
   ],
   [
@@ -126,14 +126,14 @@ MMHelp.add(4, 9, {
   ],
   [
    "R",
-   "i:2",
-   "2 × 2 = 4, so multiply the top by 2 as well.",
-   "2 × 2 = 4, so vermenigvuldig die boonste getal ook met 2.",
+   "i:5",
+   "2 × 5 = 10, so multiply the top by 5 as well.",
+   "2 × 5 = 10, so vermenigvuldig die boonste getal ook met 5.",
    [
-    "1/2 = (1 × 2)/(2 × 2) = 2/4"
+    "1/2 = (1 × 5)/(2 × 5) = 5/10"
    ],
    [
-    "1/2 = (1 × 2)/(2 × 2) = 2/4"
+    "1/2 = (1 × 5)/(2 × 5) = 5/10"
    ]
   ],
   [
@@ -212,14 +212,14 @@ MMHelp.add(4, 9, {
   ],
   [
    "R",
-   "i:5/7",
-   "2 sevenths + 3 sevenths",
-   "2 sewendes + 3 sewendes",
+   "i:5/8",
+   "1 eighth + 4 eighths",
+   "1 agste + 4 agstes",
    [
-    "2/7 + 3/7 = 5/7"
+    "1/8 + 4/8 = 5/8"
    ],
    [
-    "2/7 + 3/7 = 5/7"
+    "1/8 + 4/8 = 5/8"
    ]
   ],
   [
@@ -228,10 +228,10 @@ MMHelp.add(4, 9, {
    "The parts are sevenths. How many sevenths are there?",
    "Die dele is sewendes. Hoeveel sewendes is daar?",
    [
-    "2 sevenths + 3 sevenths = 5 sevenths"
+    "1 seventh + 5 sevenths = 6 sevenths"
    ],
    [
-    "2 sewendes + 3 sewendes = 5 sewendes"
+    "1 sewende + 5 sewendes = 6 sewendes"
    ]
   ],
   [
@@ -314,22 +314,22 @@ MMHelp.add(4, 9, {
    "Divide by the denominator.",
    "Deel deur die noemer.",
    [
-    "28 m ÷ 4 = 7 m"
+    "42 m ÷ 6 = 7 m"
    ],
    [
-    "28 m ÷ 4 = 7 m"
+    "42 m ÷ 6 = 7 m"
    ]
   ],
   [
    "R",
-   "i:21",
-   "First find 1/4, then multiply by 3.",
-   "Vind eers 1/4 en vermenigvuldig dan met 3.",
+   "i:35",
+   "First find 1/6, then multiply by 5.",
+   "Vind eers 1/6 en vermenigvuldig dan met 5.",
    [
-    "28 m ÷ 4 = 7 m; 3 × 7 m = 21 m"
+    "42 m ÷ 6 = 7 m; 5 × 7 m = 35 m"
    ],
    [
-    "28 m ÷ 4 = 7 m; 3 × 7 m = 21 m"
+    "42 m ÷ 6 = 7 m; 5 × 7 m = 35 m"
    ]
   ],
   [
@@ -359,13 +359,13 @@ MMHelp.add(4, 9, {
   [
    "C",
    "m4:3",
-   "Give everyone 1 slice first. Then share the slice that is left.",
-   "Gee eers vir elkeen 1 sny. Deel dan die sny wat oorbly.",
+   "Give everyone 2 slices first. Then share the slice that is left.",
+   "Gee eers vir elkeen 2 snye. Deel dan die sny wat oorbly.",
    [
-    "Each gets 1 slice; 1 slice is left; 1 ÷ 4 = 1/4. So each gets 1 1/4 slices."
+    "Each gets 2 slices; 1 slice is left; 1 ÷ 3 = 1/3. So each gets 2 1/3 slices."
    ],
    [
-    "Elkeen kry 1 sny; 1 sny bly oor; 1 ÷ 4 = 1/4. Dus kry elkeen 1 1/4 snye."
+    "Elkeen kry 2 snye; 1 sny bly oor; 1 ÷ 3 = 1/3. So elkeen kry 2 1/3 snye."
    ]
   ],
   [
@@ -374,10 +374,10 @@ MMHelp.add(4, 9, {
    "0,5 means a half.",
    "0,5 beteken 'n half.",
    [
-    "1,5 ℓ = 1 ℓ and a half = 1½ ℓ = 1 ℓ 500 mℓ"
+    "3,5 kg = 3 kg and a half = 3½ kg = 3 kg 500 g"
    ],
    [
-    "1,5 ℓ = 1 ℓ en 'n half = 1½ ℓ = 1 ℓ 500 mℓ"
+    "3,5 kg = 3 kg en 'n half = 3½ kg = 3 kg 500 g"
    ]
   ],
   [

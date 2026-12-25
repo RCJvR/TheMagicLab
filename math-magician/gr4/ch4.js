@@ -15,26 +15,26 @@ MathMagician.registerChapter(4, {
    "questions": [
     {
      "type": "input",
-     "text": "72 ÷ 9 = ?",
-     "answer": "8",
+     "text": "54 ÷ 6 = ?",
+     "answer": "9",
      "topic": "Dividing"
     },
     {
      "type": "mc",
-     "text": "74 ÷ 9 = ?",
+     "text": "53 ÷ 8 = ?",
      "options": [
-      "8 remainder 2",
-      "8",
-      "9 remainder 2",
-      "7 remainder 11"
+      "6 remainder 5",
+      "6",
+      "7 remainder 5",
+      "5 remainder 13"
      ],
      "answer": 0,
      "topic": "Dividing"
     },
     {
      "type": "input",
-     "text": "132 ÷ 12 = ?",
-     "answer": "11",
+     "text": "108 ÷ 12 = ?",
+     "answer": "9",
      "topic": "Dividing"
     },
     {
@@ -49,8 +49,8 @@ MathMagician.registerChapter(4, {
     },
     {
      "type": "input",
-     "text": "8 − 2 − 2 − 2 − 2 = 0. So 8 ÷ 2 = ?",
-     "answer": "4",
+     "text": "15 − 5 − 5 − 5 = 0. So 15 ÷ 5 = ?",
+     "answer": "3",
      "topic": "Dividing"
     },
     {
@@ -86,32 +86,32 @@ MathMagician.registerChapter(4, {
    "questions": [
     {
      "type": "input",
-     "text": "What is half of 94?",
-     "answer": "47",
+     "text": "What is half of 76?",
+     "answer": "38",
      "topic": "Halving, even and odd"
     },
     {
      "type": "input",
-     "text": "What is half of 216?",
-     "answer": "108",
+     "text": "What is half of 318?",
+     "answer": "159",
      "topic": "Halving, even and odd"
     },
     {
      "type": "mc",
      "text": "Which number is odd?",
      "options": [
-      "380",
-      "376",
-      "377",
-      "378"
+      "468",
+      "460",
+      "463",
+      "466"
      ],
      "answer": 2,
      "topic": "Halving, even and odd"
     },
     {
      "type": "input",
-     "text": "What is half of 8?",
-     "answer": "4",
+     "text": "What is half of 14?",
+     "answer": "7",
      "topic": "Halving, even and odd"
     },
     {
@@ -165,8 +165,8 @@ MathMagician.registerChapter(4, {
    "questions": [
     {
      "type": "input",
-     "text": "192 ÷ 8 = ?",
-     "answer": "24",
+     "text": "224 ÷ 7 = ?",
+     "answer": "32",
      "topic": "Dividing bigger numbers"
     },
     {
@@ -183,12 +183,12 @@ MathMagician.registerChapter(4, {
     },
     {
      "type": "mc",
-     "text": "192 = 160 + 32. 160 ÷ 8 = 20 and 32 ÷ 8 = 4. So 192 ÷ 8 = ?",
+     "text": "104 = 80 + 24. 80 ÷ 4 = 20 and 24 ÷ 4 = 6. So 104 ÷ 4 = ?",
      "options": [
-      "24",
+      "26",
       "20",
-      "4",
-      "28"
+      "6",
+      "14"
      ],
      "answer": 0,
      "topic": "Dividing bigger numbers"
@@ -207,12 +207,12 @@ MathMagician.registerChapter(4, {
     },
     {
      "type": "mc",
-     "text": "What is the best estimate for 298 ÷ 3?",
+     "text": "What is the best estimate for 597 ÷ 3?",
      "options": [
-      "about 1 000",
-      "about 300",
-      "about 10",
-      "about 100"
+      "about 2 000",
+      "about 600",
+      "about 20",
+      "about 200"
      ],
      "answer": 3,
      "topic": "Dividing bigger numbers"
@@ -233,17 +233,17 @@ MathMagician.registerChapter(4, {
    "lesson": {
     "heading": "Multiplication and division undo each other",
     "sub": "Chapter 4 · Topic 4",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/scales.webp\" srcset=\"/assets/stickers/scales@2x.webp 2x\" alt=\"\"><p>Multiplication and division are opposites: one <strong>undoes</strong> the other.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 The converse relationship</div><p>If <span class=\"math\">47 × 9 = 423</span>, then <span class=\"math\">423 ÷ 47 = 9</span> and <span class=\"math\">423 ÷ 9 = 47</span>.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Use it to check and to find missing numbers</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Check <span class=\"math\">192 ÷ 8 = 24</span>: work out <span class=\"math\">24 × 8 = 192</span> ✓</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>The product of two numbers is 405. One number is 9. The other is <span class=\"math\">405 ÷ 9 = 45</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span><span class=\"math\">___ × 7 = 84</span>: work out <span class=\"math\">84 ÷ 7 = 12</span>.</span></div></div><div class=\"g4-sim\" id=\"s404\"><h4>🎮 Times-and-Share Triangle</h4><p class=\"how\">Change the two numbers at the bottom and see the whole family. Tap Quiz me to find a missing number.</p><div class=\"g4-row\"><input class=\"g4-input\" data-k=\"a\" value=\"9\" inputmode=\"numeric\" aria-label=\"first number\"><span class=\"g4-big\">×</span><input class=\"g4-input\" data-k=\"b\" value=\"47\" inputmode=\"numeric\" aria-label=\"second number\"><button class=\"g4-btn ghost\" data-k=\"quiz\">Quiz me</button></div><div class=\"g4-stage\"><svg viewBox=\"0 0 640 200\" data-k=\"svg\" role=\"img\" aria-label=\"fact family\"></svg></div><ul class=\"g4-steps\" data-k=\"facts\"></ul><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q, rnd } = window.G4;\r\n  const svg = q(root, 'svg'), out = q(root, 'out'), list = q(root, 'facts'), ai = q(root, 'a'), bi = q(root, 'b');\r\n  let hide = -1, F = [];\r\n  function draw() {\r\n    const a = Math.max(1, window.G4.num(ai.value) || 1), b = Math.max(1, window.G4.num(bi.value) || 1), c = a * b;\r\n    svg.innerHTML = '<path d=\"M320 20 L180 180 L460 180 Z\" fill=\"rgba(158,212,60,.08)\" stroke=\"#9ed43c\" stroke-width=\"3\"/><circle cx=\"320\" cy=\"58\" r=\"36\" fill=\"#0d1016\" stroke=\"#fde047\" stroke-width=\"3\"/><text x=\"320\" y=\"65\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"22\" font-weight=\"900\">' + c + '</text><circle cx=\"225\" cy=\"150\" r=\"34\" fill=\"#0d1016\" stroke=\"#60a5fa\" stroke-width=\"3\"/><text x=\"225\" y=\"157\" text-anchor=\"middle\" fill=\"#93c5fd\" font-size=\"22\" font-weight=\"900\">' + a + '</text><circle cx=\"415\" cy=\"150\" r=\"34\" fill=\"#0d1016\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"415\" y=\"157\" text-anchor=\"middle\" fill=\"#f9a8d4\" font-size=\"22\" font-weight=\"900\">' + b + '</text><text x=\"320\" y=\"150\" text-anchor=\"middle\" fill=\"#c3e56f\" font-size=\"26\" font-weight=\"900\">× ÷</text>';\r\n    F = [[a, '×', b, c], [b, '×', a, c], [c, '÷', a, b], [c, '÷', b, a]];\r\n    list.innerHTML = F.map((f, i) => '<li>' + (i === hide ? f[0] + ' ' + f[1] + ' ' + f[2] + ' = <input class=\"g4-input\" data-k=\"blank\" inputmode=\"numeric\" style=\"width:100px\"> <button class=\"g4-btn\" data-k=\"check\">' + L.check + '</button>' : '<b>' + f.slice(0, 3).join(' ') + ' = ' + f[3] + '</b>') + '</li>').join('');\r\n  }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.k === 'quiz') { ai.value = rnd(3, 12); bi.value = rnd(11, 49); hide = rnd(2, 3); draw(); out.className = 'g4-out'; out.innerHTML = L.fill; }\r\n    else if (t.dataset.k === 'check') { const v = window.G4.num(q(root, 'blank').value), ok = v === F[hide][3]; out.className = 'g4-out ' + (ok ? 'good' : 'bad'); out.innerHTML = ok ? L.right : L.wrong; }\r\n  });\r\n  [ai, bi].forEach(el => el.addEventListener('input', () => { hide = -1; draw(); out.className = 'g4-out'; out.innerHTML = L.explain; }));\r\n  draw(); out.innerHTML = L.explain;\r\n})(__rev({\"check\":\"Check\",\"explain\":\"Multiplication and division undo each other. One fact gives you four!\",\"fill\":\"Fill in the missing number.\",\"right\":\"Correct! Division undoes multiplication.\",\"wrong\":\"Not yet. Look at the multiplication fact at the top.\"}), document.getElementById('s404')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>If you know <span class=\"math\">25 × 4 = 100</span>, you also know <span class=\"math\">100 ÷ 4 = 25</span> and <span class=\"math\">100 ÷ 25 = 4</span>.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/scales.webp\" srcset=\"/assets/stickers/scales@2x.webp 2x\" alt=\"\"><p>Multiplication and division are opposites: one <strong>undoes</strong> the other.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 The converse relationship</div><p>If <span class=\"math\">47 × 9 = 423</span>, then <span class=\"math\">423 ÷ 47 = 9</span> and <span class=\"math\">423 ÷ 9 = 47</span>.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Use it to check and to find missing numbers</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Check <span class=\"math\">192 ÷ 8 = 24</span>: work out <span class=\"math\">24 × 8 = 192</span> ✓</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>The product of two numbers is 405. One number is 9. The other is <span class=\"math\">405 ÷ 9 = 45</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span><span class=\"math\">___ × 7 = 84</span>: work out <span class=\"math\">84 ÷ 7 = 12</span>.</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ The missing number comes after ÷: <span class=\"math\">240 ÷ □ = 30</span></div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Ask: how many 30s are in 240?</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span><span class=\"math\">240 ÷ 30 = 8</span>, because <span class=\"math\">30 × 8 = 240</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>So □ = <strong>8</strong>. Check: <span class=\"math\">240 ÷ 8 = 30</span> ✓</span></div></div><div class=\"g4-sim\" id=\"s404\"><h4>🎮 Times-and-Share Triangle</h4><p class=\"how\">Change the two numbers at the bottom and see the whole family. Tap Quiz me to find a missing number.</p><div class=\"g4-row\"><input class=\"g4-input\" data-k=\"a\" value=\"9\" inputmode=\"numeric\" aria-label=\"first number\"><span class=\"g4-big\">×</span><input class=\"g4-input\" data-k=\"b\" value=\"47\" inputmode=\"numeric\" aria-label=\"second number\"><button class=\"g4-btn ghost\" data-k=\"quiz\">Quiz me</button></div><div class=\"g4-stage\"><svg viewBox=\"0 0 640 200\" data-k=\"svg\" role=\"img\" aria-label=\"fact family\"></svg></div><ul class=\"g4-steps\" data-k=\"facts\"></ul><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\r\n  const { q, rnd } = window.G4;\r\n  const svg = q(root, 'svg'), out = q(root, 'out'), list = q(root, 'facts'), ai = q(root, 'a'), bi = q(root, 'b');\r\n  let hide = -1, F = [];\r\n  function draw() {\r\n    const a = Math.max(1, window.G4.num(ai.value) || 1), b = Math.max(1, window.G4.num(bi.value) || 1), c = a * b;\r\n    svg.innerHTML = '<path d=\"M320 20 L180 180 L460 180 Z\" fill=\"rgba(158,212,60,.08)\" stroke=\"#9ed43c\" stroke-width=\"3\"/><circle cx=\"320\" cy=\"58\" r=\"36\" fill=\"#0d1016\" stroke=\"#fde047\" stroke-width=\"3\"/><text x=\"320\" y=\"65\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"22\" font-weight=\"900\">' + c + '</text><circle cx=\"225\" cy=\"150\" r=\"34\" fill=\"#0d1016\" stroke=\"#60a5fa\" stroke-width=\"3\"/><text x=\"225\" y=\"157\" text-anchor=\"middle\" fill=\"#93c5fd\" font-size=\"22\" font-weight=\"900\">' + a + '</text><circle cx=\"415\" cy=\"150\" r=\"34\" fill=\"#0d1016\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"415\" y=\"157\" text-anchor=\"middle\" fill=\"#f9a8d4\" font-size=\"22\" font-weight=\"900\">' + b + '</text><text x=\"320\" y=\"150\" text-anchor=\"middle\" fill=\"#c3e56f\" font-size=\"26\" font-weight=\"900\">× ÷</text>';\r\n    F = [[a, '×', b, c], [b, '×', a, c], [c, '÷', a, b], [c, '÷', b, a]];\r\n    list.innerHTML = F.map((f, i) => '<li>' + (i === hide ? f[0] + ' ' + f[1] + ' ' + f[2] + ' = <input class=\"g4-input\" data-k=\"blank\" inputmode=\"numeric\" style=\"width:100px\"> <button class=\"g4-btn\" data-k=\"check\">' + L.check + '</button>' : '<b>' + f.slice(0, 3).join(' ') + ' = ' + f[3] + '</b>') + '</li>').join('');\r\n  }\r\n  root.addEventListener('click', e => {\r\n    const t = e.target.closest('button'); if (!t) return;\r\n    if (t.dataset.k === 'quiz') { ai.value = rnd(3, 12); bi.value = rnd(11, 49); hide = rnd(2, 3); draw(); out.className = 'g4-out'; out.innerHTML = L.fill; }\r\n    else if (t.dataset.k === 'check') { const v = window.G4.num(q(root, 'blank').value), ok = v === F[hide][3]; out.className = 'g4-out ' + (ok ? 'good' : 'bad'); out.innerHTML = ok ? L.right : L.wrong; }\r\n  });\r\n  [ai, bi].forEach(el => el.addEventListener('input', () => { hide = -1; draw(); out.className = 'g4-out'; out.innerHTML = L.explain; }));\r\n  draw(); out.innerHTML = L.explain;\r\n})(__rev({\"check\":\"Check\",\"explain\":\"Multiplication and division undo each other. One fact gives you four!\",\"fill\":\"Fill in the missing number.\",\"right\":\"Correct! Division undoes multiplication.\",\"wrong\":\"Not yet. Look at the multiplication fact at the top.\"}), document.getElementById('s404')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>If you know <span class=\"math\">25 × 4 = 100</span>, you also know <span class=\"math\">100 ÷ 4 = 25</span> and <span class=\"math\">100 ÷ 25 = 4</span>.</span></div>"
    },
    "questions": [
     {
      "type": "mc",
-     "text": "If 47 × 9 = 423, then 423 ÷ 9 = ?",
+     "text": "If 38 × 7 = 266, then 266 ÷ 7 = ?",
      "options": [
-      "423",
-      "432",
-      "47",
-      "9"
+      "266",
+      "273",
+      "38",
+      "7"
      ],
      "answer": 2,
      "topic": "Multiplication and division"
@@ -268,20 +268,20 @@ MathMagician.registerChapter(4, {
     },
     {
      "type": "input",
-     "text": "The product of two numbers is 405. One number is 9. What is the other number?",
-     "answer": "45",
+     "text": "The product of two numbers is 432. One number is 8. What is the other number?",
+     "answer": "54",
      "topic": "Multiplication and division"
     },
     {
      "type": "input",
-     "text": "___ × 7 = 84",
-     "answer": "12",
+     "text": "___ × 5 = 65",
+     "answer": "13",
      "topic": "Multiplication and division"
     },
     {
      "type": "input",
-     "text": "Check 192 ÷ 8 = 24 by multiplying: 24 × 8 = ?",
-     "answer": "192",
+     "text": "Check 156 ÷ 6 = 26 by multiplying: 26 × 6 = ?",
+     "answer": "156",
      "topic": "Multiplication and division"
     },
     {
@@ -292,12 +292,12 @@ MathMagician.registerChapter(4, {
     },
     {
      "type": "mc",
-     "text": "25 × 4 = 100. So 100 ÷ 25 = ?",
+     "text": "50 × 4 = 200. So 200 ÷ 50 = ?",
      "options": [
-      "75",
+      "150",
       "4",
-      "25",
-      "100"
+      "50",
+      "200"
      ],
      "answer": 1,
      "topic": "Multiplication and division"
@@ -317,14 +317,14 @@ MathMagician.registerChapter(4, {
    "questions": [
     {
      "type": "input",
-     "text": "580 apples are shared equally between 18 people. How many apples does each person get?",
-     "answer": "32",
+     "text": "470 oranges are shared equally between 14 people. How many oranges does each person get?",
+     "answer": "33",
      "topic": "Sharing problems"
     },
     {
      "type": "input",
-     "text": "580 apples are shared equally between 18 people. How many apples are left over?",
-     "answer": "4",
+     "text": "470 oranges are shared equally between 14 people. How many oranges are left over?",
+     "answer": "8",
      "topic": "Sharing problems"
     },
     {
@@ -365,8 +365,8 @@ MathMagician.registerChapter(4, {
     },
     {
      "type": "input",
-     "text": "245 eggs are packed into boxes of 6. How many boxes are completely full?",
-     "answer": "40",
+     "text": "190 eggs are packed into boxes of 6. How many boxes are completely full?",
+     "answer": "31",
      "topic": "Sharing problems"
     }
    ]

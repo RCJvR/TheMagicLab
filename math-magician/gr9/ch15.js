@@ -20,7 +20,7 @@ MathMagician.registerChapter(15, {
               SA = 2(lw + lh + wh)<br><br>
               <strong>Cube:</strong> SA = 6s²<br><br>
               <strong>Triangular prism:</strong><br>
-              SA = 2 × (area of triangle) + 3 × (area of rectangles)<br><br>
+              SA = 2 × (area of triangle) + the areas of the 3 rectangles<br><br>
               <strong>Cylinder:</strong><br>
               SA = 2πr² + 2πrh = 2πr(r + h)<br><br>
               <strong>Cone:</strong> SA = πr² + πrl (l = slant height)<br><br>
@@ -31,6 +31,14 @@ MathMagician.registerChapter(15, {
             <div class="example-box-title">✏️ Cylinder example</div>
             <div class="example-step"><span class="step-num">1</span><span>r = 4 cm, h = 10 cm</span></div>
             <div class="example-step"><span class="step-num">2</span><span>SA = 2π(4)² + 2π(4)(10) = 32π + 80π = 112π ≈ 351,86 cm²</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the height from the surface area</div>
+            <div class="example-step"><span class="step-num">1</span><span>A cylinder has a radius of 3 cm and a surface area of 207,24 cm². Use π ≈ 3,14 to find its height.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The two circles: <span class="math">2 × 3,14 × 3² = 56,52</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The curved part: <span class="math">2 × 3,14 × 3 × h = 18,84h</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">56,52 + 18,84h = 207,24</span>, so <span class="math">18,84h = 150,72</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">h = 150,72 ÷ 18,84 = 8</span> cm</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Surface area is the total area of all faces of a 3D shape — think of it as the amount of wrapping paper needed to cover it.</span></div>
 
@@ -163,6 +171,13 @@ MathMagician.registerChapter(15, {
             <div class="example-step"><span class="step-num">1</span><span>Cylinder r = 5, h = 12: V = π(25)(12) = 300π ≈ 942,48 cm³</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Cone r = 6, h = 8: V = ⅓π(36)(8) = 96π ≈ 301,59 cm³</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Sphere r = 3: V = 4/3π(27) = 36π ≈ 113,10 cm³</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Work back from the volume</div>
+            <div class="example-step"><span class="step-num">1</span><span>A cylinder has a volume of 502,4 cm³ and a height of 10 cm. Use π ≈ 3,14 to find its radius.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Put in what you know: <span class="math">502,4 = 3,14 × r² × 10</span>, so <span class="math">502,4 = 31,4 × r²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">r² = 502,4 ÷ 31,4 = 16</span>, so <span class="math">r = √16 = 4</span> cm</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The height of a prism: divide the volume by the area of the base. A volume of 90 cm³ on a base of 5 cm by 3 cm gives <span class="math">90 ÷ 15 = 6</span> cm.</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Pyramid/cone volume = ⅓ × ( volume of the corresponding prism/cylinder). A useful check!</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -298,11 +313,11 @@ MathMagician.registerChapter(15, {
               <div class="def-box" style="padding:10px 12px;margin:0 0 8px;">
                 <div class="def-box-title" style="margin-bottom:6px;">Formulas</div>
                 <div class="math-block" style="margin:0 0 5px;padding:7px 10px;font-size:13px;">SA = 4&pi;r&sup2;</div>
-                <div class="math-block" style="margin:0;padding:7px 10px;font-size:13px;">V = &#8532;&pi;r&sup3;</div>
+                <div class="math-block" style="margin:0;padding:7px 10px;font-size:13px;">V = 4/3 &pi;r&sup3;</div>
               </div>
               <div class="example-box" style="padding:9px 12px;margin:0;">
                 <div class="example-box-title" style="margin-bottom:5px;">Worked example</div>
-                <p style="margin:0;font-size:11.5px;">r=3 cm &rarr; V = &#8532;&pi;(27) = 36&pi; &asymp; 113,10 cm&sup3;</p>
+                <p style="margin:0;font-size:11.5px;">r=3 cm &rarr; V = 4/3 &pi;(27) = 36&pi; &asymp; 113,10 cm&sup3;</p>
               </div>
             </div>
 
@@ -344,6 +359,13 @@ MathMagician.registerChapter(15, {
   <div class="example-step"><span class="step-num">1</span><span>r = 0,5 m and h = 1,2 m: V = πr²h = π × 0,25 × 1,2 = 0,942 m³</span></div>
   <div class="example-step"><span class="step-num">2</span><span>0,942 m³ × 1 000 = <strong>942 litres</strong> (rounded)</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Pour water into another container</div>
+            <div class="example-step"><span class="step-num">1</span><span>A full cylinder with radius 4 cm and height 5 cm is poured into an empty box with a base of 8 cm by 5 cm. How deep is the water? Use π = 3,14.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The volume of the water stays the same: <span class="math">3,14 × 4² × 5 = 251,2</span> cm³</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>In the box: <span class="math">8 × 5 × depth = 251,2</span>, so <span class="math">40 × depth = 251,2</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The water is <span class="math">251,2 ÷ 40 = 6,28</span> cm deep.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Work in one unit: if the lengths are in cm, the volume is in cm³ = ml. Convert to litres only at the end.</span></div>
           <div class="g8-sim" data-sim="1501"></div>
         `

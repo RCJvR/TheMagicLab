@@ -20,7 +20,8 @@ MathMagician.registerChapter(13, {
               <span class="math">c² = a² + b²</span><br>
               where c is the hypotenuse (side opposite the right angle).<br><br>
               <strong>To find hypotenuse:</strong> <span class="math">c = √(a² + b²)</span><br>
-              <strong>To find a shorter side:</strong> <span class="math">a = √(c² - b²)</span>
+              <strong>To find a shorter side:</strong> <span class="math">a = √(c² - b²)</span><br>
+              <strong>To test for a right angle:</strong> if the squares of the two shorter sides add up to the square of the longest side, the triangle is right-angled.
             </p>
           </div>
           <div class="example-box">
@@ -29,6 +30,15 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">2</span><span>c = 13, b = 5: a = √(169 - 25) = √144 = 12</span></div>
             <div class="example-step"><span class="step-num">3</span><span>a = 7, b = 11: c = √(49 + 121) = √170 ≈ 13,04</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Pythagorean triples: (3,4,5), (5,12,13), (8,15,17), (7,24,25) — memorise these!</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Sides in a ratio</div>
+            <div class="example-step"><span class="step-num">1</span><span>The two short sides of a right-angled triangle are in the ratio 3 : 4. The hypotenuse is 20 cm. Find the sides.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Call the sides 3k and 4k: <span class="math">(3k)² + (4k)² = 20²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">9k² + 16k² = 400</span>, so <span class="math">25k² = 400</span> and <span class="math">k² = 16</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">k = 4</span>, so the sides are <span class="math">3 × 4 = 12</span> cm and <span class="math">4 × 4 = 16</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>k need not be a whole number. If the hypotenuse is 12 cm, <span class="math">25k² = 144</span> and <span class="math">k = √(144 ÷ 25) = 2,4</span>.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":230,"h":180,"pts":{"A":[0,0],"B":[4,0],"C":[0,3]},"nolab":["A","B","C"],"poly":[["A","B","C","fl"]],"seg":[["A","B",null,null,"4k"],["A","C",null,null,"3k"],["B","C","ac"]],"txt":[[2.25,1.75,"20 cm","ac","start"]],"ra":[["B","A","C"]]}'></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always identify the hypotenuse first — it's always opposite the right angle and always the longest side.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -95,6 +105,15 @@ MathMagician.registerChapter(13, {
             <div class="example-step"><span class="step-num">1</span><span>Diagonal of 5 cm × 12 cm rectangle: d = √(25 + 144) = √169 = 13 cm</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Isosceles triangle: base = 16 cm, equal sides = 10 cm. Height: h = √(10² - 8²) = √(100 - 64) = √36 = 6 cm</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Distance: A(1;2) to B(4;6): d = √(9+16) = √25 = 5 units</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ The side of a square from its diagonal</div>
+            <div class="example-step"><span class="step-num">1</span><span>A square has a diagonal of 6√2 cm. Find its side.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The diagonal makes a right-angled triangle with two sides of the square: <span class="math">s² + s² = (6√2)²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">(6√2)² = 6² × (√2)² = 36 × 2 = 72</span>, so <span class="math">2s² = 72</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">s² = 36</span>, so <span class="math">s = 6</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>s² is also the area of the square, so its area is 36 cm².</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":200,"h":180,"pts":{"A":[0,0],"B":[4,0],"C":[4,4],"D":[0,4]},"nolab":["A","B","C","D"],"poly":[["A","B","C","D","fl"]],"seg":[["A","B",null,null,"s"],["B","C",null,null,"s"],["C","D"],["D","A"],["A","C","ac"]],"ra":[["A","B","C"]],"txt":[[1.35,2.25,"6√2","ac"]]}'></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In isosceles triangle problems, the altitude from the apex bisects the base, creating two identical right triangles.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -164,6 +183,14 @@ MathMagician.registerChapter(13, {
   <div class="example-step"><span class="step-num">1</span><span>Sides 9, 12 and 15: 9² + 12² = 81 + 144 = 225 = 15². <strong>Yes</strong>, the angle opposite 15 is 90°.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>Sides 6, 7 and 9: 36 + 49 = 85 ≠ 81. <strong>No</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ The longest rod in a box</div>
+            <div class="example-step"><span class="step-num">1</span><span>A box is 6 cm long, 3 cm wide and 2 cm high. The longest rod goes from a bottom corner to the opposite top corner.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>First find the diagonal d of the bottom: <span class="math">d² = 6² + 3² = 36 + 9 = 45</span>. Leave it as d².</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The rod makes a right-angled triangle with d and the height: <span class="math">rod² = d² + 2² = 45 + 4 = 49</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The rod is <span class="math">√49 = 7</span> cm long.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":280,"h":170,"pts":{"A":[0,0],"B":[6,0],"C":[6,2.2],"D":[0,2.2],"P":[2,1.3],"Q":[8,1.3],"R":[8,3.5],"S":[2,3.5]},"nolab":["A","B","C","D","P","Q","R","S"],"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["B","Q"],["Q","R"],["R","C"],["R","S"],["S","D"],["A","P","mu dash"],["P","Q","mu dash"],["P","S","mu dash"],["A","Q","hl dash"],["A","R","ac"]],"txt":[[3,-0.6,"6 cm","mu"],[7.25,0.25,"3 cm","mu","start"],[-0.25,1,"2 cm","mu","end"],[5.1,0.42,"d","hl"]]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Round only at the very end. If an answer is a surd like √50, you can leave it, or round to 2 decimals (7,07) when the question asks.</span></div>
           <div class="g8-sim" data-sim="1301"></div>
         `

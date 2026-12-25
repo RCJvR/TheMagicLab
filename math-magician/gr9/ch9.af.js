@@ -116,6 +116,24 @@ MathMagician.registerChapter(9, {
             <div class="example-step"><span class="step-num">2</span><span>x² = 25 → x² - 25 = 0 → (x + 5)(x - 5) = 0 → x = ±5</span></div>
             <div class="example-step"><span class="step-num">3</span><span>2x² + 5x = 3 → 2x² + 5x - 3 = 0 → (2x - 1)(x + 3) = 0 → x = 1/2 of x = -3</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Wanneer die getal voor x² nie 'n gemeenskaplike faktor is nie</div>
+            <div class="example-step"><span class="step-num">1</span><span>Los op: <span class="math">3x² + 10x − 8 = 0</span>. Jy kan nie 3 uithaal nie, want 3 deel nie in 10 of 8 nie.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Vermenigvuldig die eerste en laaste getalle: <span class="math">3 × (−8) = −24</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vind twee getalle met 'n produk van −24 en 'n som van 10. Hulle is 12 en −2.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Gebruik hulle om die middelterm te verdeel: <span class="math">3x² + 12x − 2x − 8 = 0</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Groepeer in pare: <span class="math">3x(x + 4) − 2(x + 4) = 0</span>, so <span class="math">(x + 4)(3x − 2) = 0</span></span></div>
+            <div class="example-step"><span class="step-num">6</span><span><span class="math">x = −4</span> of <span class="math">x = 2/3</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Woordprobleem met x²</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Reghoek is 4 cm langer as wat dit breed is. Sy oppervlakte is 60 cm². Vind die breedte.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Laat die breedte x cm wees. Die lengte is <span class="math">x + 4</span>, so <span class="math">x(x + 4) = 60</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Maak een kant 0: <span class="math">x² + 4x − 60 = 0</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">(x + 10)(x − 6) = 0</span>, so <span class="math">x = −10</span> of <span class="math">x = 6</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>'n Breedte kan nie negatief wees nie, so die breedte is 6 cm.</span></div>
+            <div class="example-step"><span class="step-num">6</span><span>Vir twee opeenvolgende ewe getalle gebruik jy <span class="math">x</span> en <span class="math">x + 2</span>.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Moet NOOIT albei kante deur x deel om x² = 3x op te los nie. Jy verloor die oplossing x = 0. Stel altyd gelyk aan 0 en faktoriseer.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -227,6 +245,22 @@ MathMagician.registerChapter(9, {
   <div class="example-step"><span class="step-num">1</span><span>'n Reghoek is twee keer so lank as wat dit breed is. Sy omtrek is 54 cm. Bepaal sy lengte.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>6x = 54, x = 9. Die lengte is 2x = <strong>18 cm</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Boot en die stroom</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Boot vaar 36 km stroomaf in 2 uur en kom stroomop in 3 uur terug. Hoe vinnig is die stroom?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Stroomaf: <span class="math">36 ÷ 2 = 18</span> km/h. Die stroom help, so <span class="math">boot + stroom = 18</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Stroomop: <span class="math">36 ÷ 3 = 12</span> km/h. Die stroom hou die boot terug, so <span class="math">boot − stroom = 12</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Trek die twee van mekaar af: <span class="math">2 × stroom = 18 − 12 = 6</span>, so die stroom vloei teen 3 km/h.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Die boot se eie spoed is <span class="math">18 − 3 = 15</span> km/h.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Probeer heelgetalle</div>
+            <div class="example-step"><span class="step-num">1</span><span>Liniale kos R9 en penne kos R5. Jy gee presies R61 uit. Hoeveel van elk koop jy?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">9r + 5p = 61</span>, en r (liniale) en p (penne) moet heelgetalle wees.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Probeer r = 1, 2, 3, … Wat oorbly, moet deur 5 deelbaar wees.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>r = 1 laat 52 oor, r = 2 laat 43 oor, r = 3 laat 34 oor, r = 5 laat 16 oor en r = 6 laat 7 oor. Nie een van hulle is deur 5 deelbaar nie.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>r = 4 laat <span class="math">61 − 36 = 25</span> oor, en <span class="math">25 ÷ 5 = 5</span>. Jy koop 4 liniale en 5 penne.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Sluit af met 'n sin wat die vraag beantwoord, en toets die antwoord in die oorspronklike storie, nie net in jou vergelyking nie.</span></div>
           <div class="g8-sim" data-sim="902"></div>
         `

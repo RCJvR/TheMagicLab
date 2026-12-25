@@ -4,14 +4,14 @@ MMHelp.add(4, 3, {
  "301": [
   [
    "K",
-   "i:8",
-   "4 groups of 2.",
-   "4 groepe van 2.",
+   "i:12",
+   "6 groups of 2.",
+   "6 groepe van 2.",
    [
-    "2 + 2 + 2 + 2 = 8"
+    "2 + 2 + 2 + 2 + 2 + 2 = 12"
    ],
    [
-    "2 + 2 + 2 + 2 = 8"
+    "2 + 2 + 2 + 2 + 2 + 2 = 12"
    ]
   ],
   [
@@ -28,14 +28,14 @@ MMHelp.add(4, 3, {
   ],
   [
    "K",
-   "i:56",
-   "Double 7 × 4.",
-   "Verdubbel 7 × 4.",
+   "i:48",
+   "Double 6 × 4.",
+   "Verdubbel 6 × 4.",
    [
-    "7 × 4 = 28; 28 + 28 = 56"
+    "6 × 4 = 24; 24 + 24 = 48"
    ],
    [
-    "7 × 4 = 28; 28 + 28 = 56"
+    "6 × 4 = 24; 24 + 24 = 48"
    ]
   ],
   [
@@ -52,14 +52,14 @@ MMHelp.add(4, 3, {
   ],
   [
    "K",
-   "i:54",
-   "10 × 6, then take away one 6.",
-   "10 × 6, trek dan een 6 af.",
+   "i:72",
+   "10 × 8, then take away one 8.",
+   "10 × 8, trek dan een 8 af.",
    [
-    "10 × 6 = 60; 60 − 6 = 54"
+    "10 × 8 = 80; 80 − 8 = 72"
    ],
    [
-    "10 × 6 = 60; 60 − 6 = 54"
+    "10 × 8 = 80; 80 − 8 = 72"
    ]
   ],
   [
@@ -77,13 +77,13 @@ MMHelp.add(4, 3, {
   [
    "R",
    "m4:2",
-   "3 groups of 5.",
-   "3 groepe van 5.",
+   "4 groups of 6.",
+   "4 groepe van 6.",
    [
-    "3 jumps of 5 land on 5, 10, 15."
+    "4 jumps of 6 land on 6, 12, 18, 24."
    ],
    [
-    "3 spronge van 5 land op 5, 10, 15."
+    "4 spronge van 6 land op 6, 12, 18, 24."
    ]
   ],
   [
@@ -103,13 +103,13 @@ MMHelp.add(4, 3, {
   [
    "R",
    "m4:1",
-   "Count in 8s.",
-   "Tel in 8'e.",
+   "Count in 9s.",
+   "Tel in 9'e.",
    [
-    "8; 16; 24; 32; 40; 48; 56; 64"
+    "9; 18; 27; 36; 45; 54; 63; 72"
    ],
    [
-    "8; 16; 24; 32; 40; 48; 56; 64"
+    "9; 18; 27; 36; 45; 54; 63; 72"
    ]
   ],
   [
@@ -204,62 +204,62 @@ MMHelp.add(4, 3, {
  "303": [
   [
    "K",
-   "i:32",
-   "16 + 16",
-   "16 + 16",
+   "i:38",
+   "19 + 19",
+   "19 + 19",
    [
-    "16 + 16 = 32"
+    "19 + 19 = 38"
    ],
    [
-    "16 + 16 = 32"
+    "19 + 19 = 38"
    ]
   ],
   [
    "R",
-   "i:264",
+   "i:486",
    "Double the hundreds, tens and units.",
    "Verdubbel die honderde, tiene en ene.",
    [
-    "200 + 60 + 4 = 264"
+    "400 + 80 + 6 = 486"
    ],
    [
-    "200 + 60 + 4 = 264"
+    "400 + 80 + 6 = 486"
    ]
   ],
   [
    "K",
-   "i:730",
+   "i:640",
    "Each digit moves 1 place to the left.",
    "Elke syfer skuif 1 plek na links.",
    [
-    "73 × 10 = 730"
+    "64 × 10 = 640"
    ],
    [
-    "73 × 10 = 730"
+    "64 × 10 = 640"
    ]
   ],
   [
    "K",
-   "i:7300",
+   "i:6400",
    "Each digit moves 2 places to the left.",
    "Elke syfer skuif 2 plekke na links.",
    [
-    "73 × 100 = 7 300"
+    "64 × 100 = 6 400"
    ],
    [
-    "73 × 100 = 7 300"
+    "64 × 100 = 6 400"
    ]
   ],
   [
    "R",
-   "i:73000",
+   "i:64000",
    "Each digit moves 3 places to the left.",
    "Elke syfer skuif 3 plekke na links.",
    [
-    "73 × 1 000 = 73 000"
+    "64 × 1 000 = 64 000"
    ],
    [
-    "73 × 1 000 = 73 000"
+    "64 × 1 000 = 64 000"
    ]
   ],
   [
@@ -303,25 +303,25 @@ MMHelp.add(4, 3, {
   [
    "K",
    "m4:2",
-   "Which numbers divide into 6 exactly?",
-   "Watter getalle deel presies in 6 in?",
+   "Which numbers divide into 10 exactly?",
+   "Watter getalle deel presies in 10 in?",
    [
-    "6 = 1 × 6 = 2 × 3"
+    "10 = 1 × 10 = 2 × 5"
    ],
    [
-    "6 = 1 × 6 = 2 × 3"
+    "10 = 1 × 10 = 2 × 5"
    ]
   ],
   [
    "R",
    "i:6",
-   "Find the pairs: 1 × 18, 2 × 9, …",
-   "Kry die pare: 1 × 18, 2 × 9, …",
+   "Find the pairs: 1 × 28, 2 × 14, …",
+   "Kry die pare: 1 × 28, 2 × 14, …",
    [
-    "1, 2, 3, 6, 9, 18 → 6 factors"
+    "1, 2, 4, 7, 14, 28: 6 factors"
    ],
    [
-    "1, 2, 3, 6, 9, 18 → 6 faktore"
+    "1, 2, 4, 7, 14, 28: 6 faktore"
    ]
   ],
   [
@@ -340,26 +340,26 @@ MMHelp.add(4, 3, {
   ],
   [
    "R",
-   "i:3",
-   "4 + ? = 7",
-   "4 + ? = 7",
+   "i:5",
+   "3 + ? = 8",
+   "3 + ? = 8",
    [
-    "7 = 4 + 3"
+    "8 = 3 + 5"
    ],
    [
-    "7 = 4 + 3"
+    "8 = 3 + 5"
    ]
   ],
   [
    "R",
-   "i:78",
+   "i:80",
    "Work out each bracket, then add.",
    "Werk elke hakie uit en tel dan bymekaar.",
    [
-    "60 + 18 = 78"
+    "50 + 30 = 80"
    ],
    [
-    "60 + 18 = 78"
+    "50 + 30 = 80"
    ]
   ],
   [
@@ -402,28 +402,28 @@ MMHelp.add(4, 3, {
  "305": [
   [
    "C",
-   "i:30",
-   "First multiply 17 × 4.",
-   "Vermenigvuldig eers 17 × 4.",
+   "i:35",
+   "First multiply 16 × 5.",
+   "Vermenigvuldig eers 16 × 5.",
    [
-    "17 × 4 = 68",
-    "68 − 38 = 30"
+    "16 × 5 = 80",
+    "80 − 45 = 35"
    ],
    [
-    "17 × 4 = 68",
-    "68 − 38 = 30"
+    "16 × 5 = 80",
+    "80 − 45 = 35"
    ]
   ],
   [
    "P",
-   "i:470",
-   "Work out each group of classrooms, then add.",
-   "Werk elke groep klaskamers uit en tel dan bymekaar.",
+   "i:230",
+   "Work out each group of rows, then add.",
+   "Werk elke groep rye uit en tel dan bymekaar.",
    [
-    "9 × 30 = 270; 8 × 25 = 200; 270 + 200 = 470"
+    "7 × 20 = 140; 6 × 15 = 90; 140 + 90 = 230"
    ],
    [
-    "9 × 30 = 270; 8 × 25 = 200; 270 + 200 = 470"
+    "7 × 20 = 140; 6 × 15 = 90; 140 + 90 = 230"
    ]
   ],
   [

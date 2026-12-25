@@ -30,6 +30,14 @@ MathMagician.registerChapter(5, {
             <div class="example-step"><span class="step-num">4</span><span>Is 50 'n term? 3n + 2 = 50 → n = 16. Ja, T16 = 50.</span></div>
             <div class="example-step"><span class="step-num">5</span><span>Is 51 'n term? 3n + 2 = 51 → n = 16,33. Nee (nie 'n natuurlike getal nie).</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Reël met n²</div>
+            <div class="example-step"><span class="step-num">1</span><span>Vind die reël vir 3 ; 6 ; 11 ; 18 ; 27 ; …</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die verskille is 3, 5, 7 en 9. Hulle is nie dieselfde nie, so die reël is nie lineêr nie.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vergelyk met die kwadraatgetalle 1 ; 4 ; 9 ; 16 ; 25. Elke term is 2 meer, so <span class="math">Tₙ = n² + 2</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Watter term is 102? <span class="math">n² + 2 = 102</span>, so <span class="math">n² = 100</span> en <span class="math">n = 10</span>.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>As daar 'n getal voor n² staan, deel eers daardeur: <span class="math">2n² = 50</span> gee <span class="math">n² = 25</span> en <span class="math">n = 5</span>.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In baie vuurhoutjiepatrone voeg elke nuwe figuur d vuurhoutjies by. Kyk na wat elke keer bygevoeg word, nie net na die totaal nie.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Lineêre Ry-verkenner</div>

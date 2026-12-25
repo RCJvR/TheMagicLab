@@ -128,6 +128,15 @@ MathMagician.registerChapter(20, {
   <div class="example-step"><span class="step-num">1</span><span>'n Lyn het gradiënt 3 en gaan deur (2 ; 4). Vervang die punt in y = 3x + c:</span></div>
   <div class="example-step"><span class="step-num">2</span><span>4 = 3(2) + c, so c = −2 en die vergelyking is <strong>y = 3x − 2</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Waar twee lyne kruis</div>
+            <div class="example-step"><span class="step-num">1</span><span>Waar kruis <span class="math">y = 2x − 1</span> en <span class="math">y = −x + 8</span>?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>By daardie punt het albei lyne dieselfde y, so <span class="math">2x − 1 = −x + 8</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">3x = 9</span>, so <span class="math">x = 3</span>. Dan is <span class="math">y = 2(3) − 1 = 5</span>. Hulle kruis by (3 ; 5).</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Afstande werk op dieselfde manier. Iemand stap teen 5 km/h. Een uur later volg 'n fietsryer teen 10 km/h.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Ná t uur het die stapper 5t km afgelê en die fietsryer 10(t − 1) km. Hulle ontmoet wanneer <span class="math">5t = 10(t − 1)</span>, so <span class="math">5t = 10</span> en <span class="math">t = 2</span> uur.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":250,"view":[-1,-2,7,9],"grid":1,"axes":{"ticks":2},"fn":[{"f":"2*x-1","c":"ac","dom":[-0.4,4.8]},{"f":"8-x","c":"hl","dom":[-0.8,6.8]}],"pts":{"(3 ; 5)":[3,5]},"dots":true,"lab":{"(3 ; 5)":"e"}}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Parallelle lyne het dieselfde gradiënt: y = 2x + 1 en y = 2x − 5 ontmoet nooit.</span></div>
           <div class="g8-sim" data-sim="2004"></div>
         `

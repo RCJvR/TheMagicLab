@@ -29,6 +29,13 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">2</span><span>Gegee f(x) = 2x + 5: bepaal x as f(x) = 17 → 2x + 5 = 17 → x = 6</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Tabel van waardes vir y = x²: x: -2,-1,0,1,2 → y: 4,1,0,1,4</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die reël uit twee punte</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Lineêre funksie gaan deur (2 ; 5) en (4 ; 11). Vind die reël.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>x gaan met 2 op en y gaan met 6 op, so <span class="math">m = 6 ÷ 2 = 3</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vervang die punt (2 ; 5) in <span class="math">y = 3x + c</span>: <span class="math">5 = 3(2) + c</span>, so <span class="math">c = −1</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die reël is <span class="math">f(x) = 3x − 1</span>. Toets: <span class="math">f(4) = 3(4) − 1 = 11</span> ✓</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>f(x) is NIE f &times; x nie. Dit beteken "die funksie f geëvalueer by x".</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -107,6 +114,21 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">1</span><span>y = 2x + 3: gradiënt = 2 (styg 2 vir elke 1 regs), y-afsnit = (0;3)</span></div>
             <div class="example-step"><span class="step-num">2</span><span>y = x²: draaipunt (0;0), open opwaarts, simmetrie-as x = 0</span></div>
             <div class="example-step"><span class="step-num">3</span><span>y = 6/x: gaan deur (1;6), (2;3), (3;2), (6;1) en (-1;-6), (-2;-3)</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Gebruik 'n punt op die grafiek</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die grafiek van <span class="math">y = k/x</span> gaan deur (2 ; 10). Vervang x = 2 en y = 10: <span class="math">10 = k/2</span>, so <span class="math">k = 10 × 2 = 20</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Nou is <span class="math">y = 20/x</span>. As x = 4: <span class="math">y = 20 ÷ 4 = 5</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die grafiek van <span class="math">y = ax²</span> gaan deur (3 ; 18). Vervang x = 3 en y = 18: <span class="math">18 = a × 3² = 9a</span>, so <span class="math">a = 2</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Nou is <span class="math">y = 2x²</span>. As x = −4: <span class="math">y = 2(−4)² = 2 × 16 = 32</span>.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Wanneer word twee pryse gelyk?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Winkel A vra R40 om op te stel plus R2 per bladsy. Winkel B vra R4 per bladsy. Vir hoeveel bladsye kos hulle dieselfde?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Laat x die getal bladsye wees. A: <span class="math">y = 2x + 40</span>. B: <span class="math">y = 4x</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Stel die twee kostes gelyk: <span class="math">2x + 40 = 4x</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">40 = 2x</span>, so <span class="math">x = 20</span> bladsye. Albei winkels vra dan R80.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Op 'n grafiek is dit die punt waar die twee lyne kruis.</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Om enige funksie te skets, maak altyd eers 'n tabel van waardes. Gebruik ten minste 5 punte vir akkuraatheid.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -240,7 +262,7 @@ y │ 3   5   7   9  11</div>
             text: "Gegee f(x) = 3x² - x + 2:",
             parts: [
               { label: "a)", text: "Bereken f(0), f(1) en f(-2).", marks: 4 },
-              { label: "b)", text: "Bepaal x as f(x) = 12 (los die vergelyking op).", marks: 4 },
+              { label: "b)", text: "'n Ander funksie is g(x) = 4x − 3. Bepaal x as g(x) = 21 (los die vergelyking op).", marks: 4 },
             ]
           },
         ]
@@ -313,7 +335,7 @@ y │ 3   5   7   9  11</div>
         name: "Funksies en Notasie",
         answers: [
           { num: "Q1a", ans: "f(0)=2; f(1)=4; f(-2)=16", note: "f(0)=0-0+2=2; f(1)=3-1+2=4; f(-2)=12+2+2=16" },
-          { num: "Q1b", ans: "x = 2 of x = −5/3", note: "3x²−x−10=0; Δ=1+120=121; x=(1±11)/6; x=2 of x=−5/3" },
+          { num: "Q1b", ans: "x = 6", note: "4x − 3 = 21; 4x = 24; x = 6" },
 //REMOVED:�v37)/6 (approximately x � 1,18 or x � -0,85)", note: "3x�-x+2=12 ? 3x�-x-10=0 ? quadratic formula; TAIL_REMOVED
         ]
       },

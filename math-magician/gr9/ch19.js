@@ -32,6 +32,12 @@ MathMagician.registerChapter(19, {
             <div class="example-step"><span class="step-num">3</span><span>Rolled 300 times, a 6 appears 52 times → relative frequency = <span class="math">52/300 ≈ 0.173</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>With more trials, the relative frequency (0.173) is much closer to the theoretical value (0.167) than with only 30 trials (0.10).</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ How many can you expect?</div>
+            <div class="example-step"><span class="step-num">1</span><span>A red counter is drawn 90 times in 300 draws. The relative frequency is <span class="math">90/300 = 0,3</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>A big box holds 1 500 of these counters. How many are probably red?</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Multiply the probability by the total: <span class="math">0,3 × 1 500 = 450</span>. Expect about 450 red counters.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Dice Roll Simulator</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Simulate rolling a fair die many times and compare the relative frequency of each outcome to the theoretical 1/6.</p>
@@ -104,6 +110,14 @@ MathMagician.registerChapter(19, {
             <div class="example-step"><span class="step-num">2</span><span>P(a randomly chosen learner is a girl who walks) = <span class="math">20/50 = 2/5</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>P(learner takes the bus) = <span class="math">22/50 = 11/25</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Fill in the table yourself</div>
+            <div class="example-step"><span class="step-num">1</span><span>In a group of 50 learners there are 28 girls. 30 learners like maths, and 18 of them are girls.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write these numbers in the table and find the others by subtracting: <span class="math">30 − 18 = 12</span> boys like maths, <span class="math">28 − 18 = 10</span> girls do not, and <span class="math">22 − 12 = 10</span> boys do not.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>P(a boy who does not like maths) = <span class="math">10/50 = 1/5</span>. The learner is chosen from all 50.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>What fraction of the girls like maths? Now you look only at the 28 girls: <span class="math">18/28 = 9/14</span></span></div>
+            <table style="border-collapse:collapse;margin:10px 0;text-align:center;"><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);"></td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Maths</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">No maths</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Total</td></tr><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Girls</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">18</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">10</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">28</td></tr><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Boys</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">12</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">10</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">22</td></tr><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Total</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">30</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">20</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">50</td></tr></table>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Two-Way Table Probability Builder</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Edit the four cell counts to build your own two-way table and see the probabilities calculated live.</p>
@@ -142,7 +156,7 @@ MathMagician.registerChapter(19, {
             calc();
           })();
           </script>
-          <div class="tip-box"><span class="tip-icon">💡</span><span>Always calculate the grand total first (sum of all cells) — every probability from a two-way table is some count divided by this grand total.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Always calculate the grand total first (sum of all cells). Divide by it when the learner is chosen from everyone. When the question says "of the learners who play sport", divide by the total of that row or column.</span></div>
         `
       },
       questions: [
@@ -168,7 +182,7 @@ MathMagician.registerChapter(19, {
 <div class="mf-fig" data-fig='{"t":"tree","levels":[[["H","1/2"],["T","1/2"]],[["H","1/2"],["T","1/2"]]],"outcomes":true,"w":300}'></div>
 <div class="def-box">
   <div class="def-box-title">📖 Reading a tree diagram</div>
-<p><strong>Multiply</strong> along the branches to get the probability of one outcome: P(HH) = ½ × ½ = ¼.<br><strong>Add</strong> the outcomes you want: P(one head and one tail) = P(HT) + P(TH) = ¼ + ¼ = ½.<br>The probabilities of all the outcomes add up to 1.</p>
+<p><strong>Multiply</strong> along the branches to get the probability of one outcome: P(HH) = ½ × ½ = ¼.<br><strong>Add</strong> the outcomes you want: P(one head and one tail) = P(HT) + P(TH) = ¼ + ¼ = ½.<br>The probabilities of all the outcomes add up to 1.<br>To count the outcomes, multiply the number of choices at each stage: a coin, a coin and a die give 2 × 2 × 6 = 24 outcomes.</p>
 </div>
 <div class="example-box">
   <div class="example-box-title">✏️ Example: a bag of counters, with replacement</div>
@@ -176,6 +190,21 @@ MathMagician.registerChapter(19, {
   <div class="example-step"><span class="step-num">2</span><span>P(red, red) = 3/5 × 3/5 = <strong>9/25</strong></span></div>
   <div class="example-step"><span class="step-num">3</span><span>P(one of each colour) = P(R, B) + P(B, R) = 6/25 + 6/25 = <strong>12/25</strong></span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ The total of two dice</div>
+            <div class="example-step"><span class="step-num">1</span><span>Two dice are rolled. Each die has 6 outcomes, so there are <span class="math">6 × 6 = 36</span> outcomes. The table shows every total.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>A total of 10 appears 3 times: 4 + 6, 5 + 5 and 6 + 4.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>P(a total of 10) = <span class="math">3/36 = 1/12</span></span></div>
+            <table style="border-collapse:collapse;margin:10px 0;text-align:center;"><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>+</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>1</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>2</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>3</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>4</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>5</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>6</strong></td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>1</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">2</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">3</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">4</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>2</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">3</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">4</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>3</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">4</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>4</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong style="color:#fcd34d;">10</strong></td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>5</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong style="color:#fcd34d;">10</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">11</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>6</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong style="color:#fcd34d;">10</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">11</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">12</td></tr></table>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ How many counters were in the bag?</div>
+            <div class="example-step"><span class="step-num">1</span><span>A bag has red and blue counters, and P(red) = 1/4. When 3 more red counters are added, P(red) = 2/5. How many counters were there at first?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Let there be n counters at first. Then n/4 of them are red.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Afterwards there are <span class="math">n/4 + 3</span> red counters out of <span class="math">n + 3</span>: <span class="math">(n/4 + 3)/(n + 3) = 2/5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Multiply both sides by 5(n + 3): <span class="math">5(n/4 + 3) = 2(n + 3)</span>, so <span class="math">5n/4 + 15 = 2n + 6</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">9 = 3n/4</span>, so <span class="math">n = 12</span>. Check: 3 of the 12 are red, and then <span class="math">6/15 = 2/5</span> ✓</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"At least one" is often easiest as 1 − P(none): P(at least one head in two tosses) = 1 − P(TT) = 1 − ¼ = ¾.</span></div>
           <div class="g8-sim" data-sim="1901"></div>
         `
