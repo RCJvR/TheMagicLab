@@ -2,7 +2,7 @@
 // Run: node scripts/check-skills-seer.js (after node scripts/build-skills-seer.js).
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'assets/skills-seer');
-const bad = [], warn = [], check = [];   // check: "undefined" is also a word in maths, so a person must look
+const bad = [], check = [];   // check: "undefined" is also a word in maths, so a person must look
 const read = f => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const dash = fs.readFileSync(path.join(ROOT, 'assets/dashboard-teacher.js'), 'utf8');
 global.window = {}; eval(fs.readFileSync(path.join(ROOT, 'math-magician/answer-check.js'), 'utf8'));
@@ -27,13 +27,14 @@ for (const S of idx.subjects) for (const G of S.grades) {
       questions++;
       const w = `${at}: "${String(q.q).replace(/<[^>]+>/g, '').slice(0, 60)}"`;
       if (seen.has(q.q)) bad.push(`${w} is in the topic twice`); seen.add(q.q);
+      if (!q.e) bad.push(`${w} has no explanation`);
+      if (/previous question|(using|from) the (table|graph|diagram) above|^the same (loan|bag|graph)/i.test(q.q)) bad.push(`${w} needs another question to make sense`);
       if (/\[object|\bNaN\b|[=:>"(]\s?undefined|undefined[<")]/.test([q.q, q.e, q.in, ...(q.o || [])].join(' | '))) check.push(w);
       if (q.l !== undefined && !d.lessons[q.l]) bad.push(`${w} points to a lesson that is not there`);
       if (q.h) for (const m of [q.q, q.e, ...(q.o || [])].join(' ').matchAll(/\bsrc="([^"]+)"/g)) if (!m[1].startsWith('data:') && !(m[1].startsWith('/') && fs.existsSync(path.join(ROOT, m[1])))) bad.push(`${w}: picture ${m[1]} does not exist`);
       if (q.o) {
         if (q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length)) bad.push(`${w}: right answer is not one of the options`);
         if (new Set(q.o.map(o => String(o).trim())).size !== q.o.length) bad.push(`${w}: two options are the same`);
-        if (!q.e) warn.push(`${w} has no explanation`);
         if (!q.h && q.o.length > 2) { const L = q.o.map(o => String(o).length), x = L[q.a]; const lead = L.every((l, i) => i === q.a || l * 1.25 < x); mc++; const b = by[S.id] = by[S.id] || [0, 0]; b[1]++; if (lead) { longest++; b[0]++; } }
       } else if (q.num === undefined && !window.MMAnswer.matches(q.in, { type: 'input', text: q.q, answer: q.in, altAnswers: q.alt })) bad.push(`${w}: its own answer "${q.in}" is marked wrong`);
       else if (q.num !== undefined && !isFinite(q.num)) bad.push(`${w}: answer is not a number`);
@@ -45,7 +46,6 @@ const now = Object.fromEntries(fs.readdirSync(DIR).map(f => [f, fs.readFileSync(
 cp.execFileSync(process.execPath, [path.join(__dirname, 'build-skills-seer.js')], { stdio: 'ignore' });
 for (const f of fs.readdirSync(DIR)) if (fs.readFileSync(path.join(DIR, f), 'utf8') !== now[f]) bad.push(`${f} was out of date; it has been built again`);
 console.log(`${topics} topics, ${questions} questions. Right answer is clearly the longest: ${Math.round(100 * longest / mc)}% (${Object.entries(by).map(([k, v]) => `${k} ${Math.round(100 * v[0] / v[1])}%`).join(', ')})`);
-if (warn.length) console.log(`${warn.length} questions without an explanation, for example:\n  ${warn.slice(0, 5).join('\n  ')}`);
 if (check.length) console.log(`Look at "undefined" or NaN here: ${check.join('; ')}`);
 if (bad.length) { console.log(`${bad.length} problems:\n  ${bad.slice(0, 60).join('\n  ')}`); process.exit(1); }
 console.log('PASS');

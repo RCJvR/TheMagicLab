@@ -1,6 +1,7 @@
 /* Skills Seer teacher check (teacher-check.html): check → support → try again → growth, for every topic on the site.
    Topics, questions and support come from assets/skills-seer/*.json, written by scripts/build-skills-seer.js.
-   Results stay in this browser, under the signed-in teacher's own key; nothing is sent anywhere.
+   Results are kept in this browser under the signed-in teacher's own key, and in the teacher_checks table
+   (supabase-teacher-checks.sql), where a teacher reaches only their own rows. The page also works without the table.
    Addresses: #<subject>/<grade>/<topic id>, …/support, …/sheet, and #growth. */
 (function () {
   'use strict';
@@ -15,16 +16,56 @@
   const T = (q, s) => q.h ? s : esc(s);          // Math Magician questions are HTML from our own files; the rest is text
 
   /* ── this teacher's results ──
-     topics[id] = { c: [[day, confidence]…], a: [[day, right, total]…], seen: [question keys, oldest first], miss: [keys] } */
-  let KEY = 'ml_teacher_check:guest', state = { topics: {} };
-  function open() {
-    const A = window.MagicLabAuth, id = A && ((A.getProfile() || {}).id || (((A.getSession && A.getSession()) || {}).user || {}).id);
-    KEY = 'ml_teacher_check:' + (id || 'guest');
-    try { state = JSON.parse(localStorage.getItem(KEY)) || { topics: {} }; } catch (e) { state = { topics: {} }; }
-    if (!state.topics) state.topics = {};
+     topics[id] = { c: [[day, confidence]…], a: [[day, right, total]…], seen: [question keys, oldest first], miss: [keys],
+                    cn: checks done when c was last rated, u: time of the last change, s: 1 once it is in the account } */
+  const GUEST = 'ml_teacher_check:guest';
+  let KEY = GUEST, state = { topics: {} }, me = null, db = null, saved = true, synced = false;
+  const read = k => { try { const x = JSON.parse(localStorage.getItem(k)); return x && x.topics ? x : { topics: {} }; } catch (e) { return { topics: {} }; } };
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); saved = true; } catch (e) { saved = false; } };
+  // The record with more checks holds more history; with the same number, the newer one wins.
+  const count = r => (r.a || []).length;
+  const better = (x, y) => count(x) !== count(y) ? (count(x) > count(y) ? x : y) : (x.u || 0) >= (y.u || 0) ? x : y;
+  async function open() {
+    const A = window.MagicLabAuth, id = (A && ((A.getProfile() || {}).id || (((A.getSession && A.getSession()) || {}).user || {}).id)) || null;
+    // Sign-in can finish after the teacher has begun: keep what was done on this visit.
+    const early = id && !me ? state.topics : {};
+    me = id; db = id && A._supabase ? A._supabase() : null; KEY = id ? 'ml_teacher_check:' + id : GUEST; synced = false;
+    state = read(KEY);
+    for (const t in early) state.topics[t] = state.topics[t] ? better(early[t], state.topics[t]) : early[t];
+    if (Object.keys(early).length) { store(); try { localStorage.removeItem(GUEST); } catch (e) {} }
+    if (!db) return;
+    const owner = me;
+    try {
+      const { data, error } = await db.from('teacher_checks').select('topic_id, data').eq('teacher_id', owner);
+      if (error) throw error;
+      if (owner !== me) return;
+      const there = Object.fromEntries(data.map(r => [r.topic_id, r.data])), push = [];
+      for (const t of new Set([...Object.keys(there), ...Object.keys(state.topics)])) {
+        const mine = state.topics[t], theirs = there[t];
+        if (!theirs) { if (mine.s) delete state.topics[t]; else push.push(t); }     // it was in the account before, so it was deleted on another device
+        else if (!mine || better(theirs, mine) === theirs) state.topics[t] = { ...theirs, s: 1 };
+        else push.push(t);
+      }
+      synced = true; store(); await send(push);
+    } catch (e) { console.warn('[MagicLab] Skills Seer results stay on this device for now:', e.message); }
   }
-  let saved = true;
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); saved = true; } catch (e) { saved = false; } };
+  async function send(ids) {
+    if (!db || !me || !ids.length) return;
+    const owner = me, rows = ids.map(t => { const { s, ...data } = state.topics[t]; return { teacher_id: owner, topic_id: t, data }; });
+    try {
+      const { error } = await db.from('teacher_checks').upsert(rows, { onConflict: 'teacher_id,topic_id' });
+      if (error) throw error;
+      if (owner !== me) return;
+      rows.forEach(r => { const x = state.topics[r.topic_id]; if (x && x.u === r.data.u) x.s = 1; });
+    } catch (e) {
+      if (owner !== me) return;
+      synced = false;                                                              // it stays in this browser and is sent at the next visit
+      console.warn('[MagicLab] Skills Seer could not save to the account:', e.message);
+    }
+    store();
+  }
+  function save(id) { const r = own(id); r.u = Math.max(Date.now(), (r.u || 0) + 1); delete r.s; store(); send([id]); }
+  const trim = l => l.length > 30 ? [l[0], ...l.slice(-29)] : l;                    // the first one stays, to show growth
   const rec = id => state.topics[id] || {};
   const own = id => state.topics[id] = state.topics[id] || {};
   const today = () => new Date().toLocaleDateString('en-CA');
@@ -33,8 +74,8 @@
     const r = own(id); r.c = r.c || [];
     const last = r.c[r.c.length - 1];
     // Correcting a rating on the same day, before a check, is not growth.
-    if (last && last[0] === today() && r.cn === (r.a || []).length) last[1] = v; else r.c.push([today(), v]);
-    r.cn = (r.a || []).length; save();
+    if (last && last[0] === today() && r.cn === (r.a || []).length) last[1] = v; else r.c = trim([...r.c, [today(), v]]);
+    r.cn = (r.a || []).length; save(id);
   }
   const best = id => Math.max(-1, ...(rec(id).a || []).map(x => x[1] / x[2]));
   const ready = id => best(id) >= PASS;
@@ -73,6 +114,8 @@
   let first = true;
   function done() { if (window.lucide) lucide.createIcons(); if (first) { first = false; return; } window.scrollTo(0, 0); const h = $('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; } }
 
+  const where = () => (synced ? 'They are saved in your account, so you find them on your other devices too.' : 'They are saved in this browser, on this device.') + ' No learner, colleague or school can see them.';
+
   /* ── start page ── */
   function home() {
     const all = IDX.subjects.flatMap(s => s.grades.flatMap(g => topicsOf(g).map(t => ({ s, g, t }))));
@@ -89,7 +132,7 @@
         <li><b>3. Try again</b>You get other questions. ${PASS * 100}% shows as Ready.</li>
         <li><b>4. See your growth</b>Compare how sure you were with how sure you are now.</li>
       </ol>
-      <p class="small" style="margin-top:28px"><strong style="color:var(--paper)">Only you can see this.</strong> Your results are saved in this browser, on this device. Nobody is told how you did. <a class="link" href="#growth">See my growth</a></p>`;
+      <p class="small" style="margin-top:28px"><strong style="color:var(--paper)">Your results are for you.</strong> ${where()} <a class="link" href="#growth">See my growth</a></p>`;
   }
 
   /* ── topics of a grade ── */
@@ -173,10 +216,10 @@
     };
     const finish = () => {
       const r = own(t.id), right = res.filter(Boolean).length, keys = qs.map(q => hash(q.q));
-      r.a = (r.a || []).concat([[today(), right, qs.length]]).slice(-30);
+      r.a = trim([...(r.a || []), [today(), right, qs.length]]);
       r.seen = (r.seen || []).filter(k => !keys.includes(k)).concat(keys);
       r.miss = (r.miss || []).filter(k => !keys.includes(k)).concat(keys.filter((k, i) => !res[i]));
-      save();
+      save(t.id);
       const ok = right / qs.length >= PASS, sure = before >= 3;
       const msg = ok ? (sure ? 'Your confidence is well founded. You are ready to teach this.' : 'You may know more than you think. You are ready to teach this.')
         : sure ? 'You feel sure about this, and there are a few things to look at again before you teach it. The support page starts with them.' : 'You knew this one would take some work, and now you know where to start. Everyone begins somewhere.';
@@ -229,7 +272,8 @@
   /* ── one-page lesson sheet ── */
   function sheet(at) {
     const { t, d } = at, s = d.says[0];
-    const mcs = shuffle(d.q.filter(q => q.o && !(q.f && q.o.length === 2) && q.q.length < 1500)), typed = shuffle(d.q.filter(q => !q.o && q.q.length < 1500));
+    // Figures are drawn in the colours of the page, not for white paper, so the sheet leaves those questions out.
+    const fits = d.q.filter(q => q.q.length < 1500 && !q.q.includes('mf-fig')), mcs = shuffle(fits.filter(q => q.o && !(q.f && q.o.length === 2))), typed = shuffle(fits.filter(q => !q.o));
     const ex = (typed.length ? [...mcs.slice(0, 2), ...typed.slice(0, 2)] : mcs.slice(0, 4)).slice(0, 4), out = ex.pop();
     const item = q => `<li>${T(q, q.q)}${q.o ? `<br>${shuffleOnce(q).map((i, k) => `<span style="margin-right:16px">${'ABCDE'[k]}. ${T(q, q.o[i])}</span>`).join(' ')}` : ''}</li>`;
     const orders = new Map(), shuffleOnce = q => { if (!orders.has(q)) orders.set(q, q.f ? q.o.map((x, i) => i) : shuffle(q.o.map((x, i) => i))); return orders.get(q); };
@@ -260,16 +304,31 @@
       <div class="tc-wrap" style="margin-top:24px"><table class="tc-growth"><thead><tr><th>Topic</th><th>How sure (1–4)</th><th>Score</th><th>Checks</th><th></th></tr></thead><tbody>
       ${rows.map(({ s, g, t, r }) => `<tr><td><a href="#${s.id}/${g.g}/${t.id}">${esc(t.name)}</a><br><span class="small">${esc(s.name)}, ${esc(g.label)}</span></td><td>${r.c ? change(r.c[0][1], r.c[r.c.length - 1][1]) : ''}</td><td>${change(pct(r.a[0]), pct(r.a[r.a.length - 1]))}</td><td>${r.a.length}</td><td class="tc-status${ready(t.id) ? ' ready' : ''}">${ready(t.id) ? 'Ready' : 'Keep going'}</td></tr>`).join('')}</tbody></table></div>
       <div class="tc-row tc-noprint" style="margin-top:24px"><button type="button" class="sk-btn" id="print">Print or save as PDF</button><button type="button" class="sk-btn" id="clear">Delete my results</button></div>
-      <p class="small tc-noprint" style="margin-top:14px">These results are only in this browser, on this device. If you want to share them, for example in a talk with your head of department, print this page. A check has ${N} questions, so see it as an indication, not a final mark.</p>`
+      <p class="small tc-noprint" style="margin-top:14px">Your results are for you. ${where()} If you want to share them, for example in a talk with your head of department, print this page. A check has ${N} questions, so see it as an indication, not a final mark.</p>`
       : `<p class="lead">Your results will show here after your first check.</p><p style="margin-top:20px"><a class="sk-btn primary" href="#">Choose a subject</a></p>`}`;
     if (!rows.length) return;
     $('#print').onclick = () => window.print();
-    $('#clear').onclick = () => { if (confirm('Delete all your Skills Seer results on this device? You cannot undo this.')) { state = { topics: {} }; save(); growth(); } };
+    $('#clear').onclick = clearAll;
+  }
+  async function clearAll() {
+    if (!confirm('Delete all your Skills Seer results? You cannot undo this.')) return;
+    if (db && me) {
+      let error; try { ({ error } = await db.from('teacher_checks').delete().eq('teacher_id', me)); } catch (e) { error = e; }
+      if (error && Object.values(state.topics).some(t => t.s)) { alert('Your results could not be deleted from your account. Check your internet connection and try again.'); return; }
+    }
+    state = { topics: {} }; store(); growth();
   }
 
   /* ── start: wait for sign-in, so that results are kept per teacher ── */
   let started = false;
-  const go = () => { open(); if (!started) { started = true; window.addEventListener('hashchange', route); } route(); };
+  // Never draw the page again under a teacher who is in the middle of a check or a reply.
+  const busy = () => !!$('.tc-q, .tc-score') || $$('textarea').some(t => t.value);
+  const go = async () => {
+    const late = started; started = true;
+    if (!late) window.addEventListener('hashchange', route);
+    const ready = open(); await Promise.race([ready, new Promise(r => setTimeout(r, 3000))]);   // a slow connection must not hold up the page
+    if (!late || !busy()) route();
+  };
   document.addEventListener('magiclab:auth:ready', go);
   setTimeout(() => { if (!started) go(); }, 2500);
   if (window.lucide) lucide.createIcons();

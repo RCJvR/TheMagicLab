@@ -111,6 +111,7 @@ if (fs.existsSync(dir)) fs.readdirSync(dir).filter(f => /\.js$/.test(f)).sort().
   for (const [id, v] of Object.entries(require(path.join(dir, f)))) { HAND[id] = HAND[id] || {}; for (const k in v) HAND[id][k] = Array.isArray(v[k]) ? (HAND[id][k] || []).concat(v[k]) : v[k]; }
 });
 const usedHand = new Set();
+const EXPLAIN = require('./skills-seer-explanations.js');
 
 /* ── topics ───────────────────────────────────────────────────────── */
 const subjects = new Map();
@@ -190,6 +191,17 @@ const SRC = { genie, ai: aiq, 'codex-ai': codex.coding.filter(l => /Unit 11 /.te
 for (const [id, h] of Object.entries(HAND)) if (h.topic) { const t = h.topic; add(t.sid, t.subject, t.g, t.label, t.area, { id, name: t.name, q: (t.from || []).flatMap(s => SRC[s]), cards: [], lessons: t.lessons.map(([a, u]) => ({ t: a, u })) }); }
 
 const lost = Object.keys(HAND).filter(k => !usedHand.has(k)); if (lost.length) throw Error('hand-written notes for topics that do not exist: ' + lost.join(', '));
+
+/* ── explanations and clearer wording for questions that need them ── */
+{
+  const byId = new Map([...subjects.values()].flatMap(s => [...s.grades.values()].flatMap(G => [...G.areas.values()].flat())).map(t => [t.id, t]));
+  for (const [id, list] of Object.entries(EXPLAIN)) for (const [start, e, reword] of list) {
+    const t = byId.get(id), hit = t ? t.q.filter(q => plain(q.q).startsWith(start)) : [];
+    if (hit.length !== 1) throw Error(`explanations: ${hit.length} questions in ${id} start with "${start}"`);
+    if (e && hit[0].e) throw Error(`explanations: "${start}" in ${id} already has its own explanation`);
+    t.q[t.q.indexOf(hit[0])] = { ...hit[0], q: reword || hit[0].q, e: e || hit[0].e };
+  }
+}
 
 /* ── write ────────────────────────────────────────────────────────── */
 if (list) {
