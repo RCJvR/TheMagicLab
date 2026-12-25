@@ -37,6 +37,15 @@ MathMagician.registerChapter(11, {
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In any triangle, the exterior angle equals the sum of the two non-adjacent interior angles.</span></div>
 
+          <div class="example-box">
+            <div class="example-box-title">✏️ Angles in a ratio, and angles with x</div>
+            <div class="example-step"><span class="step-num">1</span><span>One diagonal cuts a quadrilateral into two triangles, so its angles always add up to <span class="math">2 × 180° = 360°</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The angles of a quadrilateral are in the ratio 1 : 2 : 3 : 4. That is <span class="math">1 + 2 + 3 + 4 = 10</span> parts.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>1 part is <span class="math">360° ÷ 10 = 36°</span>, so the angles are 36°, 72°, 108° and 144°.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The angles of a triangle are x°, (2x + 10)° and 50°: <span class="math">x + 2x + 10 + 50 = 180</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">3x + 60 = 180</span>, so <span class="math">3x = 120</span> and <span class="math">x = 40</span></span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":230,"h":150,"pts":{"A":[0,0],"B":[6,0.4],"C":[4.8,3.6],"D":[1,3]},"nolab":["A","B","C","D"],"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C","ac dash"]],"txt":[[3.9,1.15,"180°","gn"],[1.8,2.2,"180°","or"]]}'></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Triangle &amp; Quadrilateral Angle Solver</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter known angles. The unknown angle is found using angle-sum rules.</p>
@@ -124,6 +133,23 @@ MathMagician.registerChapter(11, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>In similarity problems, always match corresponding vertices in the same order. △ABC ||| △DEF means A→D, B→E, C→F.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ From areas back to lengths</div>
+            <div class="example-step"><span class="step-num">1</span><span>Two similar triangles have areas of 16 cm² and 36 cm². One side of the smaller triangle is 10 cm. Find the matching side of the bigger one.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The areas are in the ratio k²: <span class="math">k² = 36/16</span>, so <span class="math">k = 6/4 = 3/2</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Lengths are multiplied by k: <span class="math">10 × 3/2 = 15</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>A perimeter is also a length. If the smaller perimeter is 28 cm, the bigger one is <span class="math">28 × 3/2 = 42</span> cm.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Write a proof</div>
+            <div class="example-step"><span class="step-num">1</span><span>AB and CD cross at M, with AM = MB and CM = MD. Prove that <span class="math">△AMC ≡ △BMD</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">AM = BM</span> (given)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">CM = DM</span> (given)</span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">∠AMC = ∠BMD</span> (vertically opposite angles)</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>So <span class="math">△AMC ≡ △BMD</span> (SAS: the angle is between the two sides)</span></div>
+            <div class="example-step"><span class="step-num">6</span><span>Now you may also say that <span class="math">AC = BD</span>, because the triangles are congruent.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":160,"pts":{"A":[0,3],"C":[0,0],"B":[6,0],"D":[6,3],"M":[3,1.5]},"lab":{"A":"w","C":"w","B":"e","D":"e","M":"n"},"seg":[["A","B"],["C","D"],["A","C","ac"],["B","D","ac"]],"tick":[["A","M",1],["M","B",1],["C","M",2],["M","D",2]]}'></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Similar Triangles Calculator</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter the sides of △ABC and △DEF (in matching order). Leave one side of △DEF empty to find it.</p>
@@ -197,6 +223,13 @@ MathMagician.registerChapter(11, {
   <div class="example-step"><span class="step-num">1</span><span>The angles of a polygon add up to 1 440°. How many sides does it have?</span></div>
   <div class="example-step"><span class="step-num">2</span><span>(n − 2) × 180 = 1 440, so n − 2 = 8 and <strong>n = 10</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Interior and exterior angle together</div>
+            <div class="example-step"><span class="step-num">1</span><span>Each interior angle of a regular polygon is 3 times as big as its exterior angle. How many sides does it have?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Call the exterior angle e. The interior angle is 3e, and together they make a straight line: <span class="math">e + 3e = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">4e = 180°</span>, so <span class="math">e = 45°</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The exterior angles add up to 360°: <span class="math">360° ÷ 45° = 8</span> sides.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>The exterior angles of any convex polygon, one at each corner, always add up to 360°.</span></div>
           <div class="g8-sim" data-sim="1101"></div>
         `

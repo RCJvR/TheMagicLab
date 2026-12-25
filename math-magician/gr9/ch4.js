@@ -33,6 +33,13 @@ MathMagician.registerChapter(4, {
             <div class="example-step"><span class="step-num">4</span><span>3⁻² = 1/9</span></div>
             <div class="example-step"><span class="step-num">5</span><span>(5xy)⁰ = 1</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find x in an exponent</div>
+            <div class="example-step"><span class="step-num">1</span><span>Solve <span class="math">2ˣ⁺¹ = 32</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write 32 as a power of 2: <span class="math">32 = 2⁵</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Now <span class="math">2ˣ⁺¹ = 2⁵</span>. The bases are the same, so the exponents are the same: <span class="math">x + 1 = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">x = 4</span></span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>The base must be the SAME to use the product and quotient laws. You cannot simplify x³ × y⁵ using these laws.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Rational Exponent Calculator</div>
@@ -129,6 +136,13 @@ MathMagician.registerChapter(4, {
             <div class="example-step"><span class="step-num">2</span><span>(8 × 10⁵) ÷ (2 × 10²) = 4 × 10³</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Convert: 5,6 × 10⁻³ = 0,0056</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Adjust the first number</div>
+            <div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">(6 × 10⁴) × (7 × 10³)</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">6 × 7 = 42</span> and <span class="math">10⁴ × 10³ = 10⁷</span>, so the answer is <span class="math">42 × 10⁷</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>42 is bigger than 10, so this is not scientific notation yet. Write <span class="math">42 = 4,2 × 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">4,2 × 10 × 10⁷ = 4,2 × 10⁸</span></span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>After multiplying/dividing, check that the coefficient is between 1 and 10. If not, adjust the power of 10.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Scientific Notation Converter & Calculator</div>
@@ -184,7 +198,7 @@ MathMagician.registerChapter(4, {
       questions: [
         { type: "mc", text: "Write 0,000052 in scientific notation:", options: ["5,2 × 10⁴", "5,2 × 10⁻⁵", "52 × 10⁻⁶", "0,52 × 10⁻⁴"], answer: 1, topic: "Exponents" },
         { type: "input", text: "Write 7 890 000 in scientific notation. Give the exponent of 10.", answer: "6", topic: "Exponents" },
-        { type: "mc", text: "Calculate: (4 × 10⁶) × (3 × 10⁵)", options: ["12 × 10¹¹", "1,2 × 10¹²", "7 × 10⁸", "12 × 10⁻⁵"], answer: 1, topic: "Exponents" },
+        { type: "mc", text: "Calculate, and give the answer in scientific notation: (4 × 10⁶) × (3 × 10⁵)", options: ["12 × 10¹¹", "1,2 × 10¹²", "7 × 10⁸", "12 × 10⁻⁵"], answer: 1, topic: "Exponents" },
         { type: "input", text: "Write 2,04 × 10⁻³ as a decimal.", answer: "0.00204", topic: "Exponents" },
         { type: "mc", text: "Simplify: (6 × 10⁶) ÷ (2 × 10²)", options: ["3 × 10⁴", "3 × 10²", "4 × 10⁴", "3 × 10⁸"], answer: 0, topic: "Exponents" },
       ]
@@ -219,7 +233,14 @@ MathMagician.registerChapter(4, {
   <div class="example-step"><span class="step-num">1</span><span>Write both sides with the same base: 81 = 3⁴.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>3ˣ = 3⁴, so <strong>x = 4</strong>.</span></div>
 </div>
-<div class="tip-box"><span class="tip-icon">💡</span><span>−2² = −4 but (−2)² = 4. The exponent only belongs to what is directly in front of it.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Different bases, and negative answers</div>
+            <div class="example-step"><span class="step-num">1</span><span>Solve <span class="math">3ˣ × 9² = 27³</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write 9 and 27 as powers of 3: <span class="math">9² = (3²)² = 3⁴</span> and <span class="math">27³ = (3³)³ = 3⁹</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">3ˣ × 3⁴ = 3ˣ⁺⁴</span>, so <span class="math">x + 4 = 9</span> and <span class="math">x = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The answer can also be negative: <span class="math">10ˣ = 0,01 = 1/100 = 10⁻²</span>, so <span class="math">x = −2</span></span></div>
+          </div>
+<div class="tip-box"><span class="tip-icon">💡</span><span>−2² = −4 but (−2)² = 4. The exponent only belongs to what is directly in front of it. Also, −1 to an even power is 1 and to an odd power is −1: (−1)⁴ = 1 and (−1)⁵ = −1.</span></div>
           <div class="g8-sim" data-sim="401"></div>
         `
       },

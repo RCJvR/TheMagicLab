@@ -22,6 +22,7 @@ MathMagician.registerChapter(17, {
               <strong>Euler se formule:</strong> V + H - R = 2<br>
               (vlakke + hoekpunte - rande = 2 vir enige konvekse veelvlak)<br><br>
               <strong>Platoniese liggame:</strong> alle vlakke is identiese reëlmatige veelhoeke<br>
+              <strong>Piramides:</strong> as die basis n sye het, is daar n + 1 vlakke, n + 1 hoekpunte en 2n rande<br>
               • Tetraëder: 4 driehoekige vlakke (V=4, H=4, R=6)<br>
               • Kubus: 6 vierkantige vlakke (V=6, H=8, R=12)<br>
               • Oktaëder: 8 driehoekige vlakke (V=8, H=6, R=12)<br>

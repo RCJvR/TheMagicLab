@@ -9,7 +9,7 @@ MMHelp.add(9, 7, {
     ["R","m4:0","Difference of squares.","Verskil van vierkante.",["(x − 2)(x + 2)/(x − 2)","= x + 2"],["(x − 2)(x + 2)/(x − 2)","= x + 2"]],
     ["C","m4:0","Expand both parts carefully.","Brei albei dele versigtig uit.",["(x + 5)² = x² + 10x + 25","(x − 3)(x + 3) = x² − 9","x² + 10x + 25 − x² + 9 = 10x + 34"],["(x + 5)² = x² + 10x + 25","(x − 3)(x + 3) = x² − 9","x² + 10x + 25 − x² + 9 = 10x + 34"]],
     ["C","i:19","Write each fraction over 12x.","Skryf elke breuk oor 12x.",["5/(3x) = 20/(12x), 1/(4x) = 3/(12x), 1/(6x) = 2/(12x)","20 − 3 + 2 = 19 → 19/(12x)"],["5/(3x) = 20/(12x), 1/(4x) = 3/(12x), 1/(6x) = 2/(12x)","20 − 3 + 2 = 19 → 19/(12x)"]],
-    ["P","i:8","Area left = rectangle − square; expand both.","Oppervlakte oor = reghoek − vierkant; brei albei uit.",["(x + 5)(x + 2) = x² + 7x + 10 and (x + 3)² = x² + 6x + 9","Difference: x + 1 = 9 → x = 8"],["(x + 5)(x + 2) = x² + 7x + 10 en (x + 3)² = x² + 6x + 9","Verskil: x + 1 = 9 → x = 8"]]
+    ["P","i:8","Area of the rectangle − area of the square = 9. Expand both.","Oppervlakte van die reghoek − oppervlakte van die vierkant = 9. Brei albei uit.",["(x + 5)(x + 2) = x² + 7x + 10 and (x + 3)² = x² + 6x + 9","Difference: x + 1 = 9 → x = 8"],["(x + 5)(x + 2) = x² + 7x + 10 en (x + 3)² = x² + 6x + 9","Verskil: x + 1 = 9 → x = 8"]]
   ],
   "701": [
     ["K","i:-7","The coefficient includes its sign.","Die koëffisiënt sluit sy teken in.",["The x-term is −7x, so the coefficient is −7."],["Die x-term is −7x, dus is die koëffisiënt −7."]],

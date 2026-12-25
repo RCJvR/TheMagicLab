@@ -116,6 +116,24 @@ MathMagician.registerChapter(9, {
             <div class="example-step"><span class="step-num">2</span><span>x² = 25 → x² - 25 = 0 → (x + 5)(x - 5) = 0 → x = ±5</span></div>
             <div class="example-step"><span class="step-num">3</span><span>2x² + 5x = 3 → 2x² + 5x - 3 = 0 → (2x - 1)(x + 3) = 0 → x = 1/2 or x = -3</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ When the number in front of x² is not a common factor</div>
+            <div class="example-step"><span class="step-num">1</span><span>Solve <span class="math">3x² + 10x − 8 = 0</span>. You cannot take out 3, because 3 does not divide into 10 or 8.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Multiply the first and last numbers: <span class="math">3 × (−8) = −24</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Find two numbers that multiply to −24 and add up to 10. They are 12 and −2.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Use them to split the middle term: <span class="math">3x² + 12x − 2x − 8 = 0</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Group in pairs: <span class="math">3x(x + 4) − 2(x + 4) = 0</span>, so <span class="math">(x + 4)(3x − 2) = 0</span></span></div>
+            <div class="example-step"><span class="step-num">6</span><span><span class="math">x = −4</span> or <span class="math">x = 2/3</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A word problem with x²</div>
+            <div class="example-step"><span class="step-num">1</span><span>A rectangle is 4 cm longer than it is wide. Its area is 60 cm². Find the width.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Let the width be x cm. The length is <span class="math">x + 4</span>, so <span class="math">x(x + 4) = 60</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Make one side 0: <span class="math">x² + 4x − 60 = 0</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">(x + 10)(x − 6) = 0</span>, so <span class="math">x = −10</span> or <span class="math">x = 6</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>A width cannot be negative, so the width is 6 cm.</span></div>
+            <div class="example-step"><span class="step-num">6</span><span>For two consecutive even numbers, use <span class="math">x</span> and <span class="math">x + 2</span>.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>NEVER divide both sides by x to solve x² = 3x. You lose the solution x = 0. Always set equal to 0 and factorise.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -227,6 +245,22 @@ MathMagician.registerChapter(9, {
   <div class="example-step"><span class="step-num">1</span><span>A rectangle is twice as long as it is wide. Its perimeter is 54 cm. Find its length.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>6x = 54, x = 9. The length is 2x = <strong>18 cm</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ A boat and the current</div>
+            <div class="example-step"><span class="step-num">1</span><span>A boat travels 36 km downstream in 2 hours and comes back upstream in 3 hours. How fast is the current?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Downstream: <span class="math">36 ÷ 2 = 18</span> km/h. The current helps, so <span class="math">boat + current = 18</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Upstream: <span class="math">36 ÷ 3 = 12</span> km/h. The current slows the boat down, so <span class="math">boat − current = 12</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Subtract the two: <span class="math">2 × current = 18 − 12 = 6</span>, so the current flows at 3 km/h.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>The boat's own speed is <span class="math">18 − 3 = 15</span> km/h.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Try whole numbers</div>
+            <div class="example-step"><span class="step-num">1</span><span>Rulers cost R9 and pens cost R5. You spend exactly R61. How many of each do you buy?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">9r + 5p = 61</span>, and r and p must be whole numbers.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Try r = 1, 2, 3, … What is left must divide by 5.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>r = 1 leaves 52, r = 2 leaves 43, r = 3 leaves 34, r = 5 leaves 16 and r = 6 leaves 7. None of them divides by 5.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>r = 4 leaves <span class="math">61 − 36 = 25</span>, and <span class="math">25 ÷ 5 = 5</span>. You buy 4 rulers and 5 pens.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Finish with a sentence that answers the question, and check the answer in the original story, not just in your equation.</span></div>
           <div class="g8-sim" data-sim="902"></div>
         `

@@ -28,6 +28,14 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">2</span><span>Groepering: 3ax + 3ay + bx + by = 3a(x + y) + b(x + y) = (3a + b)(x + y)</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Kyk altyd eers vir 'n GGD voordat jy ander metodes toepas.</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hakies met teenoorgestelde tekens</div>
+            <div class="example-step"><span class="step-num">1</span><span>Faktoriseer <span class="math">3a(y − 4) + 7(4 − y)</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die hakies lyk verskillend, maar <span class="math">4 − y = −(y − 4)</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>So die uitdrukking is <span class="math">3a(y − 4) − 7(y − 4)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Haal die gemeenskaplike hakie uit: <span class="math">(y − 4)(3a − 7)</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>As 'n paar met 'n minusteken begin, haal 'n negatiewe faktor uit: <span class="math">−2x − 2y = −2(x + y)</span></span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Haal altyd eers die GGD uit voordat jy enige ander faktoriseringsmetode toepas.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -104,6 +112,20 @@ MathMagician.registerChapter(8, {
             <div class="example-step"><span class="step-num">3</span><span>x² - 5x - 14: benodig pq = -14, p+q = -5 → p = -7, q = 2 → (x - 7)(x + 2)</span></div>
             <div class="example-step"><span class="step-num">4</span><span>2x² - 8 = 2(x² - 4) = 2(x + 2)(x - 2) (GGD eers!)</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Twee metodes, een ná die ander</div>
+            <div class="example-step"><span class="step-num">1</span><span>Faktoriseer volledig: <span class="math">x² − 9 + 2x(x − 3)</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die eerste twee terme is 'n verskil van kwadrate: <span class="math">(x + 3)(x − 3) + 2x(x − 3)</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Nou is <span class="math">(x − 3)</span> 'n gemeenskaplike hakie: <span class="math">(x − 3)(x + 3 + 2x) = (x − 3)(3x + 3)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>3 is nog 'n gemeenskaplike faktor: <span class="math">3(x − 3)(x + 1)</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Verskil van kwadrate met getalle</div>
+            <div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">53² − 47²</span> sonder 'n sakrekenaar: <span class="math">(53 + 47)(53 − 47) = 100 × 6 = 600</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>As <span class="math">x² − y² = 45</span> en <span class="math">x + y = 9</span>, vind x.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">(x + y)(x − y) = 45</span>, so <span class="math">9(x − y) = 45</span> en <span class="math">x − y = 5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Tel <span class="math">x + y = 9</span> en <span class="math">x − y = 5</span> op. Die y val weg: <span class="math">2x = 14</span>, so <span class="math">x = 7</span>.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir trinome, kyk altyd: p + q = b (koëffisiënt van die middelterm) EN p × q = c (konstante). Albei voorwaardes moet geld.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit — Kwadratiese Faktoriseerder</div>
@@ -148,7 +170,7 @@ MathMagician.registerChapter(8, {
         { type: "input", text: "Faktoriseer: 3x² - 48. Wat is die konstante in een van die liniêre faktore? (gee 'n positiewe waarde)", answer: "4", topic: "Faktorisering" },
         { type: "mc", text: "Faktoriseer volledig: 2x² - 2x - 24", options: ["2(x - 4)(x + 3)", "2(x + 4)(x - 3)", "(2x - 6)(x + 4)", "2(x - 4)(x - 3)"], answer: 0, topic: "Faktorisering" },
         { type: "input", text: "Faktoriseer volledig: 5x² - 5x - 60. Gee die konstante term in die liniêre faktor met die kleiner absolute waarde (gee 'n positiewe getal).", answer: "3", topic: "Faktorisering" },
-        { type: "mc", text: "Faktoriseer volledig: x² - 25 + x(x + 5)", options: ["(x + 5)(2x - 5)", "(x - 5)(2x + 5)", "2(x + 5)(x - 5)", "(2x + 5)(x - 5)"], answer: 0, topic: "Faktorisering" },
+        { type: "mc", text: "Faktoriseer volledig: x² - 25 + x(x + 5)", options: ["(x + 5)(2x - 5)", "(x - 5)(2x + 5)", "2(x + 5)(x - 5)", "(x + 5)(2x + 5)"], answer: 0, topic: "Faktorisering" },
         { type: "input", text: "x² − y² = 48 en x + y = 12. Vind x.", answer: "8", topic: "Faktorisering" }
       ]
     },
@@ -186,7 +208,7 @@ MathMagician.registerChapter(8, {
         `
       },
       questions: [
-        {"type": "mc", "text": "Faktoriseer 2x² + 14x + 24:", "options": ["2(x + 3)(x + 4)", "2(x + 2)(x + 6)", "(2x + 6)(x + 4)", "2(x + 12)(x + 2)"], "answer": 0, "topic": "Drieterme met 'n gemeenskaplike faktor"},
+        {"type": "mc", "text": "Faktoriseer volledig: 2x² + 14x + 24", "options": ["2(x + 3)(x + 4)", "2(x + 2)(x + 6)", "(2x + 6)(x + 4)", "2(x + 12)(x + 2)"], "answer": 0, "topic": "Drieterme met 'n gemeenskaplike faktor"},
         {"type": "mc", "text": "Faktoriseer 5x² − 45:", "options": ["5(x − 9)(x + 9)", "(5x − 9)(x + 5)", "5(x − 3)(x + 3)", "5(x − 3)²"], "answer": 2, "topic": "Drieterme met 'n gemeenskaplike faktor"},
         {"type": "mc", "text": "Faktoriseer 3x² − 3x − 18:", "options": ["3(x + 3)(x − 2)", "3(x − 3)(x + 2)", "3(x − 6)(x + 1)", "(3x − 6)(x + 3)"], "answer": 1, "topic": "Drieterme met 'n gemeenskaplike faktor"},
         {"type": "mc", "text": "Faktoriseer −x² − 2x + 15:", "options": ["(x + 5)(x − 3)", "−(x − 5)(x + 3)", "(x − 5)(x + 3)", "−(x + 5)(x − 3)"], "answer": 3, "topic": "Drieterme met 'n gemeenskaplike faktor"},
@@ -244,7 +266,7 @@ MathMagician.registerChapter(8, {
         {"type": "mc", "text": "Faktoriseer x² − 10x + 21:", "options": ["(x − 7)(x + 3)", "(x + 7)(x + 3)", "(x − 7)(x − 3)", "(x − 21)(x + 1)"], "answer": 2, "topic": "Hfst 8 Eksamenfokus"},
         {"type": "mc", "text": "Faktoriseer 49 − 4y²:", "options": ["(7 − 4y)(7 + 4y)", "(7 − 2y)(7 + 2y)", "(2y − 7)(2y + 7)", "(7 − 2y)²"], "answer": 1, "topic": "Hfst 8 Eksamenfokus"},
         {"type": "mc", "text": "Faktoriseer ax + ay − 3x − 3y:", "options": ["(x + y)(a − 3)", "(x − y)(a + 3)", "a(x + y) − 3", "(a + 3)(x + y)"], "answer": 0, "topic": "Hfst 8 Eksamenfokus"},
-        {"type": "mc", "text": "Faktoriseer 6x²y − 9xy²:", "options": ["3(2x²y − 3xy²)", "xy(6x − 9y)", "3x(2xy − 3y²)", "3xy(2x − 3y)"], "answer": 3, "topic": "Hfst 8 Eksamenfokus"},
+        {"type": "mc", "text": "Faktoriseer volledig: 6x²y − 9xy²", "options": ["3(2x²y − 3xy²)", "xy(6x − 9y)", "3x(2xy − 3y²)", "3xy(2x − 3y)"], "answer": 3, "topic": "Hfst 8 Eksamenfokus"},
         {"type": "mc", "text": "Faktoriseer x² + 4x − 32:", "options": ["(x − 8)(x + 4)", "(x + 8)(x − 4)", "(x + 16)(x − 2)", "(x − 4)²"], "answer": 1, "topic": "Hfst 8 Eksamenfokus"},
         { type: "input", text: "Bereken sonder 'n sakrekenaar die waarde van 1 003² − 997².", answer: "12000", topic: "Hfst 8 Eksamenfokus" }
       ]

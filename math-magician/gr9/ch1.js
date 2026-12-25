@@ -31,6 +31,12 @@ MathMagician.registerChapter(1, {
             <div class="example-step"><span class="step-num">3</span><span>Classify <span class="math">√7</span>: irrational ✓, real ✓ (not rational)</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Converting recurring decimal: let x = 0,<span style="text-decoration:overline">36</span> → 100x = 36,<span style="text-decoration:overline">36</span> → 99x = 36 → x = 36/99 = 4/11</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Multiply two roots</div>
+            <div class="example-step"><span class="step-num">1</span><span><span class="math">√a × √b = √(a × b)</span>: put both numbers under one root.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">√3 × √12 = √36 = 6</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>√3 and √12 are both irrational, but their product is 6, and that is rational.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Every integer is rational (e.g. -5 = -5/1). Not every rational is an integer.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Number Classifier</div>
@@ -146,6 +152,21 @@ MathMagician.registerChapter(1, {
             <div class="example-step"><span class="step-num">2</span><span>If 5 workers take 12 days (inverse proportion), how long for 4 workers? → 5 × 12 = 4 × d → d = 15 days</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Unit rate: 252 km on 18 L → 252 ÷ 18 = 14 km/L</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the other parts from one part</div>
+            <div class="example-step"><span class="step-num">1</span><span>Red, blue and white paint are mixed in the ratio 4 : 1 : 3. You use 600 ml of red. How much white do you need?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Red is 4 parts, so 1 part is <span class="math">600 ÷ 4 = 150</span> ml.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>White is 3 parts: <span class="math">3 × 150 = 450</span> ml.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>If you already have 200 ml of white, you need <span class="math">450 − 200 = 250</span> ml more.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Workers leave before the job is done</div>
+            <div class="example-step"><span class="step-num">1</span><span>10 workers can finish a job in 12 days. After 3 days, 4 workers leave. How long does the whole job take?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The whole job is <span class="math">10 × 12 = 120</span> worker-days.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>In the first 3 days they do <span class="math">10 × 3 = 30</span> worker-days. That leaves <span class="math">120 − 30 = 90</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>6 workers do the rest: <span class="math">90 ÷ 6 = 15</span> days.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>The whole job takes <span class="math">3 + 15 = 18</span> days. If workers join, do the same with the bigger number of workers.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For inverse proportion, the product stays constant: <span class="math"> x1y1 = x2y2</span>.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Ratio & Proportion Calculator</div>
@@ -249,6 +270,14 @@ MathMagician.registerChapter(1, {
             <div class="example-step"><span class="step-num">1</span><span>R 5 000 at 8% p.a. simple interest for 3 years: I = 5000 × 0,08 × 3 = R 1 200; Total = R 6 200</span></div>
             <div class="example-step"><span class="step-num">2</span><span>R 10 000 at 9% p.a. compound for 2 years: A = 10 000(1,09)² = 10 000 × 1,1881 = R 11 881</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Exchange rate: 1 USD = R 18,50. Convert $250: 250 × 18,50 = R 4 625</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the VAT in a price that includes VAT</div>
+            <div class="example-step"><span class="step-num">1</span><span>A price of R460 includes 15% VAT. How much of it is VAT?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The price before VAT is 100 parts and the VAT is 15 parts, so R460 is 115 parts.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>1 part is <span class="math">460 ÷ 115 = 4</span>, so R4.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The VAT is <span class="math">15 × 4 = 60</span>, so R60. The price before VAT was R400.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Do not take 15% of R460. The 15% was worked out on the price before VAT.</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Compound interest grows faster than simple interest. The difference is noticeable over many years.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">

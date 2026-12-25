@@ -126,6 +126,22 @@ MathMagician.registerChapter(14, {
             <div class="example-step"><span class="step-num">3</span><span>Sirkel r = 9: A = π(81) ≈ 254,47 cm²</span></div>
             <div class="example-step"><span class="step-num">4</span><span>Saamgesteld: reghoek + halfsirkel = lw + ½πr²</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Trek die deel af wat uitgesny is</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Sirkel met radius 2 cm word uit 'n reghoek van 10 cm by 8 cm gesny. Vind die oppervlakte wat oorbly. Gebruik π ≈ 3,14.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Reghoek: <span class="math">10 × 8 = 80</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Sirkel: <span class="math">3,14 × 2² = 3,14 × 4 = 12,56</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Oor: <span class="math">80 − 12,56 = 67,44</span> cm²</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>'n Paadjie om 'n grasperk werk op dieselfde manier: die groot reghoek minus die grasperk. Die paadjie is aan albei kante, so 'n paadjie van 1 m maak elke sy 2 m langer.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":250,"h":200,"pts":{"A":[0,0],"B":[10,0],"C":[10,8],"D":[0,8],"O":[5,4],"R":[7,4]},"nolab":["A","B","C","D","O","R"],"poly":[["A","B","C","D","fl"]],"seg":[["A","B",null,null,"10 cm"],["B","C"],["C","D"],["D","A",null,null,"8 cm"],["O","R","ac"]],"circ":[["O",2,"ac"]],"txt":[[6,4.25,"2 cm","ac"]],"dots":["O"]}'></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die radius uit die oppervlakte</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Sirkel het 'n oppervlakte van 113,04 cm². Gebruik π ≈ 3,14 om sy radius te vind.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Vervang wat jy weet: <span class="math">113,04 = 3,14 × r²</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Deel deur 3,14: <span class="math">r² = 113,04 ÷ 3,14 = 36</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Neem die vierkantswortel: <span class="math">r = √36 = 6</span> cm</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die hoogte van 'n parallelogram/driehoek is LOODREG op die basis — nie die skuinssy nie.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Oppervlakte- en Omtrekberekenaar</div>
@@ -202,6 +218,15 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">1</span><span>'n Grasperk van 10 m × 6 m het 'n paadjie van 1 m breed rondom. Oppervlakte van die paadjie?</span></div>
   <div class="example-step"><span class="step-num">2</span><span>Buitereghoek: 12 × 8 = 96 m². Grasperk: 10 × 6 = 60 m². Paadjie = 96 − 60 = <strong>36 m²</strong>.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Paadjie om 'n sirkel</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Ronde dam het 'n radius van 4 m. 'n Paadjie van 2 m breed loop reg rondom. Vind die oppervlakte van die paadjie. Gebruik π = 3,14.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die groot sirkel het 'n radius van <span class="math">4 + 2 = 6</span> m. Sy oppervlakte is <span class="math">3,14 × 6² = 113,04</span> m².</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die dam het 'n oppervlakte van <span class="math">3,14 × 4² = 50,24</span> m².</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Paadjie: <span class="math">113,04 − 50,24 = 62,8</span> m²</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Trek die oppervlaktes af. As jy eers die radiusse aftrek, kry jy die verkeerde antwoord.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":210,"h":200,"pts":{"O":[0,0],"P":[4,0],"Q":[6,0]},"nolab":["O","P","Q"],"circ":[["O",6,"fl"],["O",4,"ac"]],"seg":[["O","P","ac"],["P","Q","hl"]],"txt":[[2,0.45,"4 m","ac"],[5,0.45,"2 m","hl"]],"dots":["O"]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Gebruik π van jou sakrekenaar en rond aan die einde af. Gebruik π ≈ 3,14 net as die vraag so sê.</span></div>
           <div class="g8-sim" data-sim="1401"></div>
         `
@@ -236,6 +261,13 @@ MathMagician.registerChapter(14, {
   <div class="example-step"><span class="step-num">1</span><span>'n Sirkel se radius word verdriedubbel. Sy oppervlakte word met 3² = <strong>9</strong> vermenigvuldig, sy omtrek met <strong>3</strong>.</span></div>
   <div class="example-step"><span class="step-num">2</span><span>2,5 m² = 2,5 × 10 000 = <strong>25 000 cm²</strong></span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Wanneer die twee sye verskillend verander</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die lengte van 'n reghoek word 50% groter en sy breedte word 20% kleiner. Wat gebeur met sy oppervlakte?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die lengte word met <span class="math">1 + 0,5 = 1,5</span> vermenigvuldig en die breedte met <span class="math">1 − 0,2 = 0,8</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Die oppervlakte word met <span class="math">1,5 × 0,8 = 1,2</span> vermenigvuldig, so dit word 20% groter.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>As die antwoord kleiner as 1 is, word die oppervlakte kleiner. Byvoorbeeld, <span class="math">1,5 × 0,6 = 0,9</span> is 10% kleiner.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>'n Algemene fout is 1 m² = 100 cm². Teken 'n vierkant van 1 m: dit is 100 cm by 100 cm, so dit bevat 10 000 cm².</span></div>
           <div class="g8-sim" data-sim="1402"></div>
         `

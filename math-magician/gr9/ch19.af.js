@@ -32,6 +32,12 @@ MathMagician.registerChapter(19, {
             <div class="example-step"><span class="step-num">3</span><span>300 keer gegooi, 'n 6 verskyn 52 keer → relatiewe frekwensie = <span class="math">52/300 ≈ 0.173</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Met meer pogings is die relatiewe frekwensie (0.173) baie nader aan die teoretiese waarde (0.167) as met slegs 30 pogings (0.10).</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeveel kan jy verwag?</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Rooi teller word 90 keer in 300 trekkings getrek. Die relatiewe frekwensie is <span class="math">90/300 = 0,3</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>'n Groot boks bevat 1 500 van hierdie tellers. Hoeveel is waarskynlik rooi?</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vermenigvuldig die waarskynlikheid met die totaal: <span class="math">0,3 × 1 500 = 450</span>. Verwag omtrent 450 rooi tellers.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Dobbelsteensimulator</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Simuleer die gooi van 'n regverdige dobbelsteen baie keer en vergelyk die relatiewe frekwensie van elke uitkoms met die teoretiese 1/6.</p>
@@ -104,6 +110,14 @@ MathMagician.registerChapter(19, {
             <div class="example-step"><span class="step-num">2</span><span>P('n lukraak gekose leerder is 'n meisie wat loop) = <span class="math">20/50 = 2/5</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>P(leerder neem die bus) = <span class="math">22/50 = 11/25</span></span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vul self die tabel in</div>
+            <div class="example-step"><span class="step-num">1</span><span>In 'n groep van 50 leerders is daar 28 meisies. 30 leerders hou van wiskunde, en 18 van hulle is meisies.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf hierdie getalle in die tabel en vind die ander deur af te trek: <span class="math">30 − 18 = 12</span> seuns hou van wiskunde, <span class="math">28 − 18 = 10</span> meisies hou nie daarvan nie, en <span class="math">22 − 12 = 10</span> seuns hou nie daarvan nie.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>P('n seun wat nie van wiskunde hou nie) = <span class="math">10/50 = 1/5</span>. Die leerder word uit al 50 gekies.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Watter breuk van die meisies hou van wiskunde? Nou kyk jy net na die 28 meisies: <span class="math">18/28 = 9/14</span></span></div>
+            <table style="border-collapse:collapse;margin:10px 0;text-align:center;"><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);"></td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Wiskunde</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Nie wiskunde</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Totaal</td></tr><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Meisies</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">18</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">10</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">28</td></tr><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Seuns</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">12</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">10</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">22</td></tr><tr><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">Totaal</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">30</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">20</td><td style="padding:4px 10px;border:1px solid rgba(255,255,255,0.15);">50</td></tr></table>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Waarskynlikheidsbouer vir twee-rigting-tabelle</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Wysig die vier seltellings om jou eie twee-rigting-tabel te bou en die waarskynlikhede regstreeks bereken te sien.</p>
@@ -142,7 +156,7 @@ MathMagician.registerChapter(19, {
             calc();
           })();
           </script>
-          <div class="tip-box"><span class="tip-icon">💡</span><span>Bereken altyd eers die grondtotaal (som van alle selle) — elke waarskynlikheid uit 'n twee-rigting-tabel is 'n telling gedeel deur hierdie grondtotaal.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Bereken altyd eers die grondtotaal (som van alle selle). Deel daardeur wanneer die leerder uit almal gekies word. Wanneer die vraag sê "van die leerders wat sport speel", deel jy deur die totaal van daardie ry of kolom.</span></div>
         `
       },
       questions: [
@@ -168,7 +182,7 @@ MathMagician.registerChapter(19, {
 <div class="mf-fig" data-fig='{"t":"tree","levels":[[["K","1/2"],["S","1/2"]],[["K","1/2"],["S","1/2"]]],"outcomes":true,"w":300}'></div>
 <div class="def-box">
   <div class="def-box-title">📖 'n Boomdiagram lees</div>
-<p><strong>Vermenigvuldig</strong> langs die takke om die waarskynlikheid van een uitkoms te kry: P(KK) = ½ × ½ = ¼.<br><strong>Tel</strong> die uitkomste wat jy wil hê <strong>op</strong>: P(een kop en een stert) = P(KS) + P(SK) = ¼ + ¼ = ½.<br>Die waarskynlikhede van al die uitkomste tel op tot 1.</p>
+<p><strong>Vermenigvuldig</strong> langs die takke om die waarskynlikheid van een uitkoms te kry: P(KK) = ½ × ½ = ¼.<br><strong>Tel</strong> die uitkomste wat jy wil hê <strong>op</strong>: P(een kop en een stert) = P(KS) + P(SK) = ¼ + ¼ = ½.<br>Die waarskynlikhede van al die uitkomste tel op tot 1.<br>Om die uitkomste te tel, vermenigvuldig die getal keuses by elke stadium: 'n munt, 'n munt en 'n dobbelsteen gee 2 × 2 × 6 = 24 uitkomste.</p>
 </div>
 <div class="example-box">
   <div class="example-box-title">✏️ Voorbeeld: 'n sak tellers, met terugplasing</div>
@@ -176,6 +190,21 @@ MathMagician.registerChapter(19, {
   <div class="example-step"><span class="step-num">2</span><span>P(rooi, rooi) = 3/5 × 3/5 = <strong>9/25</strong></span></div>
   <div class="example-step"><span class="step-num">3</span><span>P(een van elke kleur) = P(R, B) + P(B, R) = 6/25 + 6/25 = <strong>12/25</strong></span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Die totaal van twee dobbelstene</div>
+            <div class="example-step"><span class="step-num">1</span><span>Twee dobbelstene word gegooi. Elke dobbelsteen het 6 uitkomste, so daar is <span class="math">6 × 6 = 36</span> uitkomste. Die tabel wys elke totaal.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>'n Totaal van 10 kom 3 keer voor: 4 + 6, 5 + 5 en 6 + 4.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>P('n totaal van 10) = <span class="math">3/36 = 1/12</span></span></div>
+            <table style="border-collapse:collapse;margin:10px 0;text-align:center;"><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>+</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>1</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>2</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>3</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>4</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>5</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>6</strong></td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>1</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">2</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">3</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">4</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>2</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">3</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">4</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>3</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">4</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>4</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">5</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong style="color:#fcd34d;">10</strong></td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>5</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">6</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong style="color:#fcd34d;">10</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">11</td></tr><tr><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong>6</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">7</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">8</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">9</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);"><strong style="color:#fcd34d;">10</strong></td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">11</td><td style="padding:3px 7px;border:1px solid rgba(255,255,255,0.15);">12</td></tr></table>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeveel tellers was in die sak?</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Sak het rooi en blou tellers, en P(rooi) = 1/4. Wanneer nog 3 rooi tellers bykom, is P(rooi) = 2/5. Hoeveel tellers was daar eers?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Laat daar eers n tellers wees. Dan is n/4 van hulle rooi.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Daarna is daar <span class="math">n/4 + 3</span> rooi tellers uit <span class="math">n + 3</span>: <span class="math">(n/4 + 3)/(n + 3) = 2/5</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Vermenigvuldig albei kante met 5(n + 3): <span class="math">5(n/4 + 3) = 2(n + 3)</span>, so <span class="math">5n/4 + 15 = 2n + 6</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">9 = 3n/4</span>, so <span class="math">n = 12</span>. Toets: 3 van die 12 is rooi, en dan is <span class="math">6/15 = 2/5</span> ✓</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Ten minste een" is dikwels die maklikste as 1 − P(geen): P(ten minste een kop in twee gooie) = 1 − P(SS) = 1 − ¼ = ¾.</span></div>
           <div class="g8-sim" data-sim="1901"></div>
         `

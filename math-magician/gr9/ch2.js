@@ -31,6 +31,14 @@ MathMagician.registerChapter(2, {
             <div class="example-step"><span class="step-num">4</span><span>(-36) ÷ 4 = -9</span></div>
             <div class="example-step"><span class="step-num">5</span><span>-3² = -9 (square first, then negate) vs (-3)² = 9</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Three consecutive integers</div>
+            <div class="example-step"><span class="step-num">1</span><span>Three consecutive integers add up to −24. Find them.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Consecutive integers follow each other. Call them <span class="math">x</span>, <span class="math">x + 1</span> and <span class="math">x + 2</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">x + x + 1 + x + 2 = −24</span>, so <span class="math">3x + 3 = −24</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">3x = −27</span>, so <span class="math">x = −9</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>The integers are −9, −8 and −7. The largest is −7. Check: <span class="math">−9 + (−8) + (−7) = −24</span> ✓</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Note: -3² ≠ (-3)². The exponent applies only to 3 in the first case. This is a very common exam trap!</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">

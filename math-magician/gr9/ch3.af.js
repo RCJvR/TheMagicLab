@@ -29,6 +29,14 @@ MathMagician.registerChapter(3, {
             <div class="example-step"><span class="step-num">3</span><span>3/4 ÷ 9/8 = 3/4 × 8/9 = 24/36 = 2/3</span></div>
             <div class="example-step"><span class="step-num">4</span><span>4 - 1 3/5 = 4 - 8/5 = 20/5 - 8/5 = 12/5 = 2 2/5</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind die bedrag aan die begin</div>
+            <div class="example-step"><span class="step-num">1</span><span>Jy gee 1/4 van jou geld vir 'n kaartjie uit, en dan 1/3 van wat oorbly vir kos. Jy het R90 oor. Hoeveel het jy aan die begin gehad?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Ná die kaartjie is <span class="math">1 − 1/4 = 3/4</span> van die geld oor.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Vir kos gee jy <span class="math">1/3 × 3/4 = 1/4</span> uit van die geld waarmee jy begin het.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Nou is <span class="math">3/4 − 1/4 = 1/2</span> oor, en dit is R90.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Aan die begin het jy <span class="math">90 × 2 = 180</span> gehad, so R180.</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vereenvoudig altyd voor jy vermenigvuldig — kanselleer gemeenskaplike faktore tussen enige teller en enige noemer om die getalle klein te hou.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -183,6 +191,14 @@ MathMagician.registerChapter(3, {
   <div class="example-step"><span class="step-num">2</span><span>Verandering = 1 100 − 1 250 = −150</span></div>
   <div class="example-step"><span class="step-num">3</span><span>Persentasieverandering = −150 ÷ 1 250 × 100% = <strong>−12%</strong>, 'n afname van 12%.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Terug na die oorspronklike prys</div>
+            <div class="example-step"><span class="step-num">1</span><span>Ná 'n afslag van 25% kos 'n sak R450. Wat het dit vantevore gekos?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Jy betaal <span class="math">100% − 25% = 75%</span> van die oorspronklike prys.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Deel deur 0,75: <span class="math">450 ÷ 0,75 = 600</span>. Dit het R600 gekos.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>'n Reisgeld styg met 10% tot R55. Deel deur 1,1: <span class="math">55 ÷ 1,1 = 50</span>. Dit was R50.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>As 'n prys met 10% styg en dan met 10% daal, vermenigvuldig jy die twee veranderings: <span class="math">1,1 × 0,9 = 0,99</span>. Die finale prys is 99% van die oorspronklike prys.</span></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>Deel altyd deur die OORSPRONKLIKE bedrag, die waarde voor die verandering.</span></div>
           <div class="g8-sim" data-sim="302"></div>
         `

@@ -29,6 +29,13 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">2</span><span>Given f(x) = 2x + 5: find x if f(x) = 17 → 2x + 5 = 17 → x = 6</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Table of values for y = x²: x: -2,-1,0,1,2 → y: 4,1,0,1,4</span></div>
           </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find the rule from two points</div>
+            <div class="example-step"><span class="step-num">1</span><span>A linear function goes through (2 ; 5) and (4 ; 11). Find its rule.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>x goes up by 2 and y goes up by 6, so <span class="math">m = 6 ÷ 2 = 3</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Put the point (2 ; 5) into <span class="math">y = 3x + c</span>: <span class="math">5 = 3(2) + c</span>, so <span class="math">c = −1</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The rule is <span class="math">f(x) = 3x − 1</span>. Check: <span class="math">f(4) = 3(4) − 1 = 11</span> ✓</span></div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>f(x) is NOT f &times; x. It means "the function f evaluated at x".</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -107,6 +114,21 @@ MathMagician.registerChapter(6, {
             <div class="example-step"><span class="step-num">1</span><span>y = 2x + 3: gradient = 2 (rises 2 for every 1 right), y-intercept = (0;3)</span></div>
             <div class="example-step"><span class="step-num">2</span><span>y = x²: vertex (0;0), opens upward, axis of symmetry x = 0</span></div>
             <div class="example-step"><span class="step-num">3</span><span>y = 6/x: passes through (1;6), (2;3), (3;2), (6;1) and (-1;-6), (-2;-3)</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Use a point on the graph</div>
+            <div class="example-step"><span class="step-num">1</span><span>The graph of <span class="math">y = k/x</span> goes through (2 ; 10). Put in x = 2 and y = 10: <span class="math">10 = k/2</span>, so <span class="math">k = 10 × 2 = 20</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Now <span class="math">y = 20/x</span>. When x = 4: <span class="math">y = 20 ÷ 4 = 5</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The graph of <span class="math">y = ax²</span> goes through (3 ; 18). Put in x = 3 and y = 18: <span class="math">18 = a × 3² = 9a</span>, so <span class="math">a = 2</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Now <span class="math">y = 2x²</span>. When x = −4: <span class="math">y = 2(−4)² = 2 × 16 = 32</span>.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ When do two prices become equal?</div>
+            <div class="example-step"><span class="step-num">1</span><span>Shop A charges R40 to set up plus R2 a page. Shop B charges R4 a page. For how many pages do they cost the same?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Let x be the number of pages. A: <span class="math">y = 2x + 40</span>. B: <span class="math">y = 4x</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Set the two costs equal: <span class="math">2x + 40 = 4x</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">40 = 2x</span>, so <span class="math">x = 20</span> pages. Both shops then charge R80.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>On a graph, this is the point where the two lines cross.</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>To sketch any function, always make a table of values first. Use at least 5 points for accuracy.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -240,7 +262,7 @@ y │ 3   5   7   9  11</div>
             text: "Given f(x) = 3x² - x + 2:",
             parts: [
               { label: "a)", text: "Calculate f(0), f(1) and f(-2).", marks: 4 },
-              { label: "b)", text: "Find x if f(x) = 12 (solve the equation).", marks: 4 },
+              { label: "b)", text: "Another function is g(x) = 4x − 3. Find x if g(x) = 21 (solve the equation).", marks: 4 },
             ]
           },
         ]
@@ -313,7 +335,7 @@ y │ 3   5   7   9  11</div>
         name: "Functions and Notation",
         answers: [
           { num: "Q1a", ans: "f(0)=2; f(1)=4; f(-2)=16", note: "f(0)=0-0+2=2; f(1)=3-1+2=4; f(-2)=12+2+2=16" },
-          { num: "Q1b", ans: "x = 2 or x = −5/3", note: "3x²−x−10=0; Δ=1+120=121; x=(1±11)/6; x=2 or x=−5/3" },
+          { num: "Q1b", ans: "x = 6", note: "4x − 3 = 21; 4x = 24; x = 6" },
         ]
       },
       {

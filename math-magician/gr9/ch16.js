@@ -35,6 +35,13 @@ MathMagician.registerChapter(16, {
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>A translation does NOT change the size or shape — only the position. All points move the same distance in the same direction.</span></div>
 
+          <div class="example-box">
+            <div class="example-box-title">✏️ Two moves, forwards and backwards</div>
+            <div class="example-step"><span class="step-num">1</span><span>Point P(2 ; 4) moves 3 to the right, and the image is then reflected in the x-axis: <span class="math">(2 ; 4) → (5 ; 4) → (5 ; −4)</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>To go back from the final image, undo the last move first.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>A reflection is undone by the same reflection. Reflect (5 ; −4) in the x-axis: <span class="math">(5 ; 4)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Undo the translation: 3 to the left gives <span class="math">(2 ; 4)</span>. That is P.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Translation &amp; Reflection Explorer</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter a point, choose a transformation, and see the image coordinates. The Cartesian plane updates live.</p>
@@ -151,6 +158,13 @@ MathMagician.registerChapter(16, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>For enlargement by factor k from the origin: each point moves along its line through the origin, k times further away.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ From areas back to the scale factor</div>
+            <div class="example-step"><span class="step-num">1</span><span>A shape has an area of 5 cm² and its image has an area of 45 cm². Find the scale factor.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The area is multiplied by k²: <span class="math">k² = 45 ÷ 5 = 9</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Take the square root: <span class="math">k = √9 = 3</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>To find the original area, divide by k². With scale factor 5 and an image of 100 cm²: <span class="math">100 ÷ 5² = 100 ÷ 25 = 4</span> cm²</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Transformation Explorer</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Enter a point and pick a transformation. See the image and the rule used.</p>

@@ -29,9 +29,19 @@ MathMagician.registerChapter(10, {
           <div class="example-box">
             <div class="example-box-title">✏️ Key facts</div>
             <div class="example-step"><span class="step-num">1</span><span>A perpendicular bisector cuts a line segment at 90° through its midpoint.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>An angle bisector divides an angle into two equal parts.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>An angle bisector divides an angle into two equal parts. Every point on it is equally far from both arms of the angle.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>The perpendicular bisectors of the sides of a triangle meet at the circumcentre.</span></div>
             <div class="example-step"><span class="step-num">4</span><span>The angle bisectors of a triangle meet at the incentre.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>To construct a triangle you can use SSS (three sides), SAS (two sides and the angle between them) or ASA (two angles and the side between them).</span></div>
+            <div class="example-step"><span class="step-num">6</span><span>Draw two diameters of a circle at 90° to each other and join their ends. You get a square inside the circle.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Angles in a regular polygon</div>
+            <div class="example-step"><span class="step-num">1</span><span>A regular pentagon is drawn inside a circle. The 5 angles at the centre add up to 360°, so each one is <span class="math">360° ÷ 5 = 72°</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The interior angles add up to <span class="math">(5 − 2) × 180° = 540°</span>, so each one is <span class="math">540° ÷ 5 = 108°</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Work backwards: each interior angle of a regular polygon is 140°. The exterior angle is <span class="math">180° − 140° = 40°</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The exterior angles add up to 360°, so there are <span class="math">360° ÷ 40° = 9</span> sides.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":230,"h":220,"view":[-3,-3,3,3],"pts":{"O":[0,0],"A":[0,3],"B":[-2.853,0.927],"C":[-1.763,-2.427],"D":[1.763,-2.427],"E":[2.853,0.927]},"lab":{"O":"e"},"nolab":["O"],"circ":[["O",3,"mu"]],"seg":[["A","B"],["B","C"],["C","D"],["D","E"],["E","A"],["O","A","mu dash"],["O","B","mu dash"],["O","C","mu dash"],["O","D","mu dash"],["O","E","mu dash"]],"ang":[["C","O","D","72°","gn",16],["A","E","D","","or",16]],"txt":[[1.35,1,"108°","or"]],"dots":["O"]}'></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Bisector Construction Explorer</div>
@@ -281,7 +291,7 @@ MathMagician.registerChapter(10, {
 <div class="mf-fig" data-fig='{"t":"geo","w":300,"h":180,"view":[-0.5,-2.2,13,5.5],"pts":{"P":[0,0],"Q":[5,0],"R":[5,4],"S":[0,4],"K":[9.5,0],"L":[11.5,2.5],"M":[9.5,5],"N":[7.5,2.5]},"lab":{"P":"sw","Q":"se","R":"ne","S":"nw","K":"s","L":"e","M":"n","N":"w"},"poly":[["P","Q","R","S","fl"],["K","L","M","N","fl2"]],"seg":[["P","Q"],["Q","R"],["R","S"],["S","P"],["P","R","ac"],["Q","S","ac"],["K","L"],["L","M"],["M","N"],["N","K"],["K","M","hl"],["L","N","hl"]],"ra":[["L",[9.5,2.5],"M"]],"txt":[[2.5,-1.8,"rectangle","mu"],[9.5,-1.8,"rhombus","mu"]]}'></div>
 <div class="def-box">
   <div class="def-box-title">📖 What the diagonals do</div>
-<p><strong>Parallelogram:</strong> they bisect each other.<br><strong>Rectangle:</strong> they bisect each other and are equal.<br><strong>Rhombus:</strong> they bisect each other at 90° and bisect the angles.<br><strong>Square:</strong> all of the above: equal, bisect each other at 90°.<br><strong>Kite:</strong> they meet at 90°; the long diagonal bisects the short one.</p>
+<p><strong>Parallelogram:</strong> they bisect each other.<br><strong>Rectangle:</strong> they bisect each other and are equal.<br><strong>Rhombus:</strong> they bisect each other at 90° and bisect the angles.<br><strong>Square:</strong> all of the above: equal, bisect each other at 90°.<br><strong>Kite:</strong> they meet at 90°; the long diagonal bisects the short one. The area of a kite is half of one diagonal × the other: ½ × d₁ × d₂.</p>
 </div>
 <div class="example-box">
   <div class="example-box-title">✏️ Example: constructing a parallelogram</div>
@@ -289,6 +299,14 @@ MathMagician.registerChapter(10, {
   <div class="example-step"><span class="step-num">2</span><span>From D draw an arc of 6 cm; from B draw an arc of 4 cm. They cross at C.</span></div>
   <div class="example-step"><span class="step-num">3</span><span>Join DC and BC. Both pairs of opposite sides are equal, so ABCD is a parallelogram.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ The side of a rhombus from its diagonals</div>
+            <div class="example-step"><span class="step-num">1</span><span>The diagonals of a rhombus are 10 cm and 24 cm. How long is each side?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>They bisect each other at 90°, so they make four right-angled triangles.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>The two short sides of each triangle are <span class="math">10 ÷ 2 = 5</span> cm and <span class="math">24 ÷ 2 = 12</span> cm.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Use Pythagoras: <span class="math">5² + 12² = 25 + 144 = 169</span>, so each side is <span class="math">√169 = 13</span> cm.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":290,"h":160,"pts":{"A":[-12,0],"B":[0,5],"C":[12,0],"D":[0,-5],"O":[0,0]},"nolab":["A","B","C","D","O"],"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C","hl"],["B","D","hl"]],"ra":[["B","O","C"]],"txt":[[5.4,-1.7,"12 cm","hl"],[-2.2,2,"5 cm","hl"],[8.2,3.1,"?","ac"]]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>A square is a special rectangle AND a special rhombus, so its diagonals have both sets of properties.</span></div>
           <div class="g8-sim" data-sim="1003"></div>
         `
@@ -397,7 +415,7 @@ MathMagician.registerChapter(10, {
         name: "Constructing Triangles",
         answers: [
           { num: "Q2", ans: "Award marks for: base AB = 7 cm, arc of 5 cm from B, arc of 6 cm from A, C at intersection, triangle completed. Angle ABC ≈ 57° (accept 55°–59°).", note: "Use cosine rule to verify: cos B = (49+25-36)/70 = 38/70; B ≈ 57°" },
-          { num: "Q3", ans: "Award marks for: PQ = 6 cm, 50° angle at P constructed, PR = 5 cm marked, QR drawn. QR ≈ 4,6 cm (accept 4,4–4,8 cm).", note: "Cosine rule: QR² = 36+25-60cos50 ≈ 22,4; QR ≈ 4,73" },
+          { num: "Q3", ans: "Award marks for: PQ = 6 cm, 50° angle at P constructed, PR = 5 cm marked, QR drawn. QR ≈ 4,7 cm (accept 4,5–4,9 cm).", note: "Cosine rule: QR² = 36+25-60cos50 ≈ 22,43; QR ≈ 4,74" },
         ]
       },
       {

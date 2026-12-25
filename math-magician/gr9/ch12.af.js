@@ -33,6 +33,15 @@ MathMagician.registerChapter(12, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Gee altyd 'n rede by elke hoekberekening. "Regoorst. ∠e", "Verw. binnehoeke, AB ∥ CD", "Mede-binnehoeke, PQ ∥ RS" — redes verdien punte.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Hoeke met x, en hoeke in 'n verhouding</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die vier hoeke om 'n punt is x, 2x, x + 40° en 120°. Vind x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Hoeke om 'n punt tel op tot 360°: <span class="math">x + 2x + x + 40° + 120° = 360°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">4x + 160° = 360°</span>, so <span class="math">4x = 200°</span> en <span class="math">x = 50°</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Twee hoeke op 'n reguit lyn is in die verhouding 4 : 5. Dit is <span class="math">4 + 5 = 9</span> dele, en 1 deel is <span class="math">180° ÷ 9 = 20°</span>.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Die hoeke is <span class="math">4 × 20° = 80°</span> en <span class="math">5 × 20° = 100°</span>.</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":200,"view":[-3,-2.8,3,2.6],"pts":{"O":[0,0],"P":[3,0],"Q":[1.928,2.298],"R":[-2.598,1.5],"S":[-1.5,-2.598]},"nolab":["O","P","Q","R","S"],"seg":[["O","P"],["O","Q"],["O","R"],["O","S"]],"ang":[["P","O","Q","x","gn",18],["Q","O","R","2x","or",18],["R","O","S","","ac",18],["S","O","P","120°","hl",18]],"txt":[[-0.85,-0.45,"x + 40°","ac","end"]],"dots":["O"]}'></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Hoekverhouding-oplosser</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer bekende hoeke in, kies 'n verhouding, en vind die onbekende met 'n rede.</p>
@@ -108,6 +117,23 @@ MathMagician.registerChapter(12, {
             <div class="example-step"><span class="step-num">1</span><span>In 'n diagram: ∠1 = 70°, ∠2 = 110° (mede-binne). Tel dit op tot 180°? 70 + 110 = 180 → Ja, lyne is ewewydig.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Vind onbekende hoek: x = 180° - 55° = 125° (mede-binnehoeke, gegewe lyne ewewydig)</span></div>
             <div class="example-step"><span class="step-num">3</span><span>Los op vir veranderlike: (3x + 10)° en (x + 50)° is verwisselende hoeke → 3x + 10 = x + 50 → x = 20</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Bewys dat twee lyne ewewydig is</div>
+            <div class="example-step"><span class="step-num">1</span><span>EF sny AB by G en CD by H, en <span class="math">∠EGB + ∠DHF = 180°</span>. Bewys dat <span class="math">AB ∥ CD</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span><span class="math">∠AGH = ∠EGB</span> (regoorstaande hoeke)</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">∠CHG = ∠DHF</span> (regoorstaande hoeke)</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>So <span class="math">∠AGH + ∠CHG = 180°</span>, en hierdie twee is mede-binnehoeke.</span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">AB ∥ CD</span> (mede-binnehoeke tel op tot 180°)</span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":270,"h":210,"pts":{"A":[0,3],"B":[7.5,3],"C":[0,0],"D":[7.5,0],"G":[4.5,3],"H":[3,0],"E":[5.4,4.8],"F":[2.1,-1.8]},"lab":{"A":"w","B":"e","C":"w","D":"e","E":"n","F":"s","G":"nw","H":"nw"},"seg":[["A","B"],["C","D"],["E","F","ac"]],"ang":[["E","G","B","","gn",18],["D","H","F","","or",18]]}'></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Een hoek met die ander een beskryf</div>
+            <div class="example-step"><span class="step-num">1</span><span>Hoeke a en b is mede-binnehoeke tussen ewewydige lyne. a is 40° meer as drie keer b. Vind albei.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf a met b: <span class="math">a = 3b + 40°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Mede-binnehoeke tel op tot 180°: <span class="math">3b + 40° + b = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">4b = 140°</span>, so <span class="math">b = 35°</span> en <span class="math">a = 3 × 35° + 40° = 145°</span></span></div>
+            <div class="example-step"><span class="step-num">5</span><span>Toets: <span class="math">145° + 35° = 180°</span> ✓</span></div>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Noem watter lyne ewewydig is en gee die volledige rede in elke stap — bv. "∠3 = ∠5 (verw. binnehoeke; AB ∥ CD)".</span></div>
 
@@ -205,6 +231,15 @@ MathMagician.registerChapter(12, {
   <div class="example-step"><span class="step-num">2</span><span>2x + 10 + 3x − 5 = 180  (ko-binne ∠e; lyne ∥)</span></div>
   <div class="example-step"><span class="step-num">3</span><span>5x + 5 = 180, so <strong>x = 35</strong>; die hoeke is 80° en 100°.</span></div>
 </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ 'n Punt tussen twee ewewydige lyne</div>
+            <div class="example-step"><span class="step-num">1</span><span>AB ∥ CD, ∠BAE = 50° en ∠DCE = 30°. Vind ∠AEC.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Trek FG deur E, ewewydig aan AB en CD.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">∠AEF = 50°</span> (verwisselende hoeke, AB ∥ FG)</span></div>
+            <div class="example-step"><span class="step-num">4</span><span><span class="math">∠CEF = 30°</span> (verwisselende hoeke, CD ∥ FG)</span></div>
+            <div class="example-step"><span class="step-num">5</span><span><span class="math">∠AEC = 50° + 30° = 80°</span></span></div>
+            <div class="mf-fig" data-fig='{"t":"geo","w":270,"h":200,"pts":{"A":[0,4],"B":[5.4,4],"C":[0,0],"D":[5.4,0],"E":[2.261,1.305],"F":[0,1.305],"G":[5.4,1.305]},"lab":{"A":"w","B":"e","C":"w","D":"e","E":"se","F":"w","G":"e"},"seg":[["A","B"],["C","D"],["F","G","mu dash"],["A","E","ac"],["C","E","ac"]],"par":[["A","B",1],["C","D",1]],"ang":[["B","A","E","50°","gn",18],["E","C","D","30°","or",24]],"dots":["E"]}'></div>
+          </div>
 <div class="tip-box"><span class="tip-icon">💡</span><span>"Ooreenk", "verwiss" en "ko-binne" is net geldige redes as die lyne parallel is: noem altyd die parallelle lyne.</span></div>
           <div class="g8-sim" data-sim="1201"></div>
         `

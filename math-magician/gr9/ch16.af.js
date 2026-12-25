@@ -35,6 +35,13 @@ MathMagician.registerChapter(16, {
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>'n Translasie verander NIE die grootte of vorm nie — slegs die posisie. Alle punte skuif dieselfde afstand in dieselfde rigting.</span></div>
 
+          <div class="example-box">
+            <div class="example-box-title">✏️ Twee bewegings, vorentoe en agtertoe</div>
+            <div class="example-step"><span class="step-num">1</span><span>Punt P(2 ; 4) skuif 3 na regs, en die beeld word dan in die x-as gespieël: <span class="math">(2 ; 4) → (5 ; 4) → (5 ; −4)</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Om van die finale beeld terug te gaan, maak jy eers die laaste beweging ongedaan.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Dieselfde spieëling maak 'n spieëling ongedaan. Spieël (5 ; −4) in die x-as: <span class="math">(5 ; 4)</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Maak die translasie ongedaan: 3 na links gee <span class="math">(2 ; 4)</span>. Dit is P.</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Translasie- en spieëlingverkenner</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer 'n punt in, kies 'n transformasie, en sien die beeldkoördinate. Die Cartesiese vlak word outomaties bygewerk.</p>
@@ -151,6 +158,13 @@ MathMagician.registerChapter(16, {
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir 'n vergroting met faktor k vanaf die oorsprong: elke punt beweeg langs sy lyn deur die oorsprong, k keer verder weg.</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Van oppervlaktes terug na die skaalfaktor</div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Vorm het 'n oppervlakte van 5 cm² en sy beeld het 'n oppervlakte van 45 cm². Vind die skaalfaktor.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Die oppervlakte word met k² vermenigvuldig: <span class="math">k² = 45 ÷ 5 = 9</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Neem die vierkantswortel: <span class="math">k = √9 = 3</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Om die oorspronklike oppervlakte te vind, deel deur k². Met skaalfaktor 5 en 'n beeld van 100 cm²: <span class="math">100 ÷ 5² = 100 ÷ 25 = 4</span> cm²</span></div>
+          </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Transformasieverkenner</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Voer 'n punt in en kies 'n transformasie. Sien die beeld en die gebruikte reël.</p>
