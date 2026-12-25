@@ -45,6 +45,7 @@
   <script src="../explore-data.js"></script>
   <script src="../lesson-explore.js"></script>
   <script src="../mobile-nav.js"></script>
+  <script src="../workbook-lines.js"></script>
   <script src="../proof-practice.js"></script>
   <link rel="stylesheet" href="../figs.css">
   <script defer src="../figs.js"></script>
@@ -394,8 +395,6 @@
     .wb-part { display: flex; gap: 10px; margin-top: 7px; align-items: flex-start; font-size: 13px; color: rgba(226,232,240,0.75); line-height: 1.65; }
     .wb-part-label { font-family: "JetBrains Mono", monospace; font-size: 11px; color: rgba(158,212,60,0.70); font-weight: 700; flex-shrink: 0; min-width: 22px; }
     .wb-marks { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 9px; padding: 1px 6px; border-radius: 99px; margin-left: 6px; background: rgba(158,212,60,0.12); border: 1px solid rgba(158,212,60,0.22); color: rgba(158,212,60,0.65); vertical-align: middle; }
-    .wb-answer-lines { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .wb-line { height: 1px; background: rgba(255,255,255,0.08); border-radius: 1px; }
 
     /* ── Answer key print button ── */
     .ak-print-btn {
@@ -474,7 +473,6 @@
       .wb-question-text, .wb-part { color: #111 !important; font-size: 12px; }
       .wb-part-label { color: #76a72a !important; }
       .wb-marks { background: #f0f8dc !important; border: 1px solid #b9d94e !important; color: #46601a !important; }
-      .wb-line { background: #ccc !important; height: 1px !important; }
 
       /* Answer key print styles */
       .ak-print-title { font-size: 20px; font-weight: 800; color: #111; margin-bottom: 4px; font-family: "Cabinet Grotesk", sans-serif; }
@@ -1338,13 +1336,10 @@ function renderWorkbook() {
             html += `<div class="wb-part">
               <span class="wb-part-label">${p.label}</span>
               <span>${p.text} <span class="wb-marks">${t.markWord(p.marks)}</span></span>
-            </div>`;
+            </div>${wbLines(p.marks)}`;
           });
         }
-        const totalLines = q.parts ? Math.max(3, q.parts.length * 2) : 4;
-        html += `<div class="wb-answer-lines">`;
-        for (let i = 0; i < totalLines; i++) html += `<div class="wb-line"></div>`;
-        html += `</div></div>`;
+        html += `</div>`;
       });
       html += `</div>`;
     });
@@ -1425,10 +1420,9 @@ function _buildFilteredWB(allWB, chapterNum, topicIdx) {
         <div class="wb-question-text">${q.text}</div>`;
       if (q.parts) q.parts.forEach(p => {
         html += `<div class="wb-part"><span class="wb-part-label">${p.label}</span>
-          <span>${p.text} <span class="wb-marks">${t.markWord(p.marks)}</span></span></div>`;
+          <span>${p.text} <span class="wb-marks">${t.markWord(p.marks)}</span></span></div>${wbLines(p.marks)}`;
       });
-      const lines = q.parts ? Math.max(3, q.parts.length * 2) : 4;
-      html += `<div class="wb-answer-lines">${'<div class="wb-line"></div>'.repeat(lines)}</div></div>`;
+      html += `</div>`;
     });
     html += `</div>`;
   });

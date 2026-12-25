@@ -1,20 +1,21 @@
 /* The Magic Lab — album.html. Every sticker opens its lesson. Practice wins it: see data.js.
    In maths a sticker is a chapter, and it opens the first topic whose slice still has to be won.
-   Someone who isn't a learner sees the album full, as it looks at the end of the year. */
+   Colour always means won. Someone who isn't a learner sees the empty album, with a button that shows a full one. */
 (function () {
 'use strict';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], A = window.MLAlbum, esc = A.soft;
 const W = {
   en: { grade: 'Grade', other: 'Afrikaans', tools: 'All tools', subject: 'Subject', science: 'Science', maths: 'Maths', notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', signin: 'Sign in', h: (g, m) => `My Grade ${g} ${m ? 'maths' : 'science'} album`, h0: (g, m) => `The Grade ${g} ${m ? 'maths' : 'science'} album`,
-    count: (n, a, s) => `${n} of ${a} stickers${s ? `, ${s} shiny` : ''}.`, all: (n, m) => m ? `${n} chapters with a sticker each. Every topic wins you a slice of it.` : `${n} lessons, and a sticker to win in each one.`, slices: (n, a) => `${n} of ${a} slices won`, of: (n, a) => `${n} of ${a}`, next: 'Next sticker', first: 'Start here', full: 'Your album is full!', shine: 'Make this one shiny', hw: n => `Homework (${n})`,
+    count: (n, a, s) => `${n} of ${a} stickers${s ? `, ${s} shiny` : ''}.`, all: (n, m) => m ? `${n} chapters with a sticker each. Every topic wins you a slice of it.` : `${n} lessons, and a sticker to win in each one.`, slices: (n, a) => `${n} of ${a} slices won`, of: (n, a) => `${n} of ${a}`, next: 'Next sticker', first: 'Start here', full: 'Your album is full!', shine: 'Make this one shiny', hw: n => `Homework (${n})`, demo: ['See a full album', 'Back to the empty album'], demoOn: 'An example of a full album.',
     state: { no: 'not earned yet', yes: 'earned', shiny: 'shiny' } },
   af: { grade: 'Graad', other: 'English', tools: 'Alle hulpmiddels', subject: 'Vak', science: 'Wetenskap', maths: 'Wiskunde', notebook: 'Notaboek', cards: 'Flitskaarte', tests: 'Toetse', signin: 'Meld aan', h: (g, m) => `My Graad ${g}-${m ? 'wiskunde' : 'wetenskap'}album`, h0: (g, m) => `Die Graad ${g}-${m ? 'wiskunde' : 'wetenskap'}album`,
-    count: (n, a, s) => `${n} van ${a} plakkers${s ? `, ${s} blink` : ''}.`, all: (n, m) => m ? `${n} hoofstukke met ’n plakker elk. Elke onderwerp wen vir jou ’n skyf daarvan.` : `${n} lesse, en ’n plakker om in elkeen te wen.`, slices: (n, a) => `${n} van ${a} skywe gewen`, of: (n, a) => `${n} van ${a}`, next: 'Volgende plakker', first: 'Begin hier', full: 'Jou album is vol!', shine: 'Laat hierdie een blink', hw: n => `Huiswerk (${n})`,
+    count: (n, a, s) => `${n} van ${a} plakkers${s ? `, ${s} blink` : ''}.`, all: (n, m) => m ? `${n} hoofstukke met ’n plakker elk. Elke onderwerp wen vir jou ’n skyf daarvan.` : `${n} lesse, en ’n plakker om in elkeen te wen.`, slices: (n, a) => `${n} van ${a} skywe gewen`, of: (n, a) => `${n} van ${a}`, next: 'Volgende plakker', first: 'Begin hier', full: 'Jou album is vol!', shine: 'Laat hierdie een blink', hw: n => `Huiswerk (${n})`, demo: ['Kyk na ’n vol album', 'Terug na die leë album'], demoOn: '’n Voorbeeld van ’n vol album.',
     state: { no: 'nog nie verdien nie', yes: 'verdien', shiny: 'blink' } }
 };
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const url = new URLSearchParams(location.search), junior = g => ML_ALBUM[g] ? +g : 0;
-let lang = url.get('lang') === 'af' || (!url.get('lang') && get('ml_lang') === 'af') ? 'af' : 'en', G = junior(url.get('g')) || junior(window.MLGrade && MLGrade.get()) || 4, S = url.get('s') === 'maths' ? 'maths' : 'science', role = '';
+let lang = url.get('lang') === 'af' || (!url.get('lang') && get('ml_lang') === 'af') ? 'af' : 'en', G = junior(url.get('g')) || junior(window.MLGrade && MLGrade.get()) || 4, S = url.get('s') === 'maths' ? 'maths' : 'science', role = '', demo = 0;
+$('.n').insertAdjacentHTML('afterend', '<button class="demo" type="button" hidden></button>'); $('.demo').onclick = () => { demo = 1 - demo; draw(); };
 
 /* What the pages show, the same for both subjects: { n, st: sticker, name, href, s: state, f: how much is coloured in, sl: the slices, extra } */
 function lessons(d, af) {
@@ -34,12 +35,12 @@ function draw() {
   const s = $('.top button.ml-auth-btn'); if (s && !s.querySelector('.ml-user-chip')) s.textContent = w.signin;
   $('.tool').textContent = m ? 'Math Magician' : 'Science Sage'; $('.tool').href = m ? '/math-magician/index.html' : '/science-sage/index.html';
   $('h1').textContent = own ? w.h(G, m) : w.h0(G, m);
-  $('.n').textContent = own ? w.count(won(all), all.length, all.filter(x => x.s === 'shiny').length) : w.all(all.length, m);
+  $('.n').textContent = own ? w.count(won(all), all.length, all.filter(x => x.s === 'shiny').length) : demo ? w.demoOn : w.all(all.length, m); $('.demo').hidden = own; $('.demo').textContent = w.demo[demo];
   // The next one to win; with a full album, the first that isn't shiny yet.
-  const go = $('.go'), left = own ? all.find(x => x.s === 'no') : all[0], n = left || all.find(x => x.s !== 'shiny'); go.hidden = !n; go.classList.toggle('col', !own || !left);
+  const go = $('.go'), left = own ? all.find(x => x.s === 'no') : all[0], n = left || all.find(x => x.s !== 'shiny'); go.hidden = !n; go.classList.toggle('col', own ? !left : !!demo);
   if (n) { go.href = n.href; go.innerHTML = `<img src="${A.sticker(n.st)}" alt=""><span>${!own ? w.first : left ? w.next : w.shine}<b>${esc(n.name)}</b></span>`; }
   $('.book').innerHTML = pages.map(p => `<section class="page ${p.id}"><svg class="art" viewBox="0 330 600 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A.SCENES[p.id]}</svg><h2>${p.name[af]}<span>${own ? w.of(won(p.list), p.list.length) : p.term ? p.term[af] : ''}</span></h2><div class="st">${p.list.map((x, k) => {
-      const v = own ? x : { s: 'yes', f: 1 }, img = A.sticker(x.st);
+      const v = own ? x : demo ? { s: 'yes', f: 1 } : { s: 'no', f: 0 }, img = A.sticker(x.st);
       return `<a class="s ${v.s === 'no' ? '' : 'won'} ${v.s}" href="${x.href}" style="--r:${x.n * 47 % 13 - 6}deg;--k:${k};--f:${v.f.toFixed(2)}${v.sl ? ';--sl:' + v.sl : ''}"><span class="pic"><img class="sh" src="${img}" alt=""><img class="co" src="${img}" alt=""><i style="--m:url(${img})"></i></span><span class="t">${esc(x.name)}${own ? `<span class="vh">, ${v.s === 'no' && x.extra || w.state[v.s]}</span>` : ''}</span></a>`; }).join('')}</div></section>`).join('');
 }
 const address = () => history.replaceState(null, '', '?g=' + G + (S === 'maths' ? '&s=maths' : ''));
