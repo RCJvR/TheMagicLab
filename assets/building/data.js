@@ -357,16 +357,22 @@ window.MLRooms = (function () {
   function person() { const A = window.MagicLabAuth, s = A && A.getSession && A.getSession(), id = (s && s.user && s.user.id) || ''; if (id !== who) { who = id; put(KEY + '-who', id); } if (id) oracle(); changed(); }
   /* Once: AI Oracle lessons finished before the rooms existed light their rooms. */
   function oracle() { try { if (localStorage.getItem(KEY + '-ai')) return; const a = JSON.parse(localStorage.getItem('ml-ai-oracle-v1')) || [], d = parse(key()); ML_AI[8].flat().forEach((x, i) => { if (a[i]) (d['ao:8:' + x[0]] = d['ao:8:' + x[0]] || {}).done = true; }); if (a.some(Boolean)) put(key(), JSON.stringify(d)); put(KEY + '-ai', '1'); } catch (e) {} }
-  document.addEventListener('magiclab:auth:ready', person); document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0)); document.addEventListener('ml:results:sync', changed);
+  let raw = '', got = {}; const mm = g => { let s = ''; try { s = localStorage.getItem('mm_results_g' + g) || ''; } catch (e) {} if (s !== raw) { raw = s; try { got = JSON.parse(s) || {}; } catch (e) { got = {}; } } return got; };
+  document.addEventListener('magiclab:auth:ready', person); document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0)); ['ml:results:sync', 'mm:results:sync'].forEach(n => document.addEventListener(n, changed));
   if (window.MagicLabAuth) person(); // Computer Codex loads this file after the learner has signed in
   return {
     FLOORS, sticker, sun, sky, exhibits: {}, kit: { c, p, l, t, st, step, pick, num, big, mix, moon, table, cell, kind, INK, CREAM, SUN, RED, BLUE, GREEN, WOOD },
-    // t is the subject: 'tt' Technology, 'cc' coding and 'ao' AI (Grade 9 uses the Grade 8 lessons), otherwise science. ref: the lesson's fixed id, as in lesson-results.js and assignments.
-    map: t => t === 'tt' ? ML_TECH : t === 'cc' ? ML_CODE : t === 'ao' ? ML_AI : ML_ROOMS, tool: t => ({ tt: 'tech-tower', cc: 'computer-codex', ao: 'ai-oracle' })[t] || 'science-sage', own: (g, t) => (t === 'cc' || t === 'ao') && +g === 9 ? 8 : +g,
+    // An exhibit goes by its lesson's file; a maths topic is only a number, so its exhibit carries the grade too.
+    ex(g, x) { return this.exhibits[x[3] === 'mm' ? `m${g}-${x[0]}` : x[0]]; },
+    // t is the subject: 'mm' maths, 'tt' Technology, 'cc' coding and 'ao' AI (Grade 9 uses the Grade 8 lessons), otherwise science. ref: the lesson's fixed id, as in lesson-results.js and assignments.
+    map: t => t === 'mm' ? ML_MATHS : t === 'tt' ? ML_TECH : t === 'cc' ? ML_CODE : t === 'ao' ? ML_AI : ML_ROOMS, tool: t => ({ mm: 'math-magician', tt: 'tech-tower', cc: 'computer-codex', ao: 'ai-oracle' })[t] || 'science-sage', own: (g, t) => (t === 'cc' || t === 'ao') && +g === 9 ? 8 : +g,
     find(g, file, t) { const m = this.map(t)[g] || [], f = m.findIndex(x => x.some(r => r[0] === file)); return f < 0 ? null : { floor: f, room: m[f].find(r => r[0] === file) }; },
-    href(g, file, af, t) { return t === 'ao' ? `/ai-oracle.html?g=${g}&lesson=${file}` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(file) : `/${this.tool(t)}/gr${g}/${file}${af ? '.af' : ''}.html`; }, ref(g, x) { return `${x[3] || 'ss'}:${this.own(g, x[3])}:${x[0]}`; },
-    state(g, x, d) { d = d || this.read(); return this.done(g, x[0], d, x[3]) ? 'lit' : ((d[this.ref(g, x)] || {}).seen || []).length ? 'half' : ''; },
+    href(g, file, af, t) { return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${file}` : t === 'ao' ? `/ai-oracle.html?g=${g}&lesson=${file}` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(file) : `/${this.tool(t)}/gr${g}/${file}${af ? '.af' : ''}.html`; }, ref(g, x) { return `${x[3] || 'ss'}:${this.own(g, x[3])}:${x[0]}`; },
+    state(g, x, d) { d = d || this.read(); return this.done(g, x[0], d, x[3]) ? 'lit' : ((d[this.ref(g, x)] || {}).seen || []).length || (x[3] === 'mm' && this.right(g, x) !== null) ? 'half' : ''; },
+    // How much of a maths topic's practice is right, 0 to 1, from the results Math Magician keeps for this learner; null if none of it has been tried.
+    right(g, x) { const r = mm(g), a = (r.o || '') === who && r.q ? Object.keys(r.q).filter(k => k.startsWith(x[0] + ':')) : []; return a.length ? a.filter(k => r.q[k]).length / x[4] : null; },
     read: () => parse(key()), save: d => put(key(), JSON.stringify(d)),
-    done(g, file, d, t) { const r = parse(`ml_results_${this.tool(t)}_g${this.own(g, t)}`), x = (r.o || '') === who && r.l && r.l[file]; return !!(((d || this.read())[this.ref(g, [file, '', '', t])] || {}).done || (x && x.d)); }
+    done(g, file, d, t) { if (t === 'mm') { const at = this.find(g, file, t); return !!(((d || this.read())[`mm:${g}:${file}`] || {}).done || (at && this.right(g, at.room) >= .7)); }
+      const r = parse(`ml_results_${this.tool(t)}_g${this.own(g, t)}`), x = (r.o || '') === who && r.l && r.l[file]; return !!(((d || this.read())[this.ref(g, [file, '', '', t])] || {}).done || (x && x.d)); }
   };
 })();

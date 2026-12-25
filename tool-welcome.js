@@ -83,7 +83,7 @@
         ['See what to reteach', 'Your dashboard shows the class\'s accuracy per lesson and the wrong answers learners share.'],
         ['Assign lessons', 'Set a lesson for a class, or only for the learners who need it.']] },
     'math-magician': { name: 'Math Magician', grade: 'Grade 4–12', steps: [
-        ['Choose your grade, then a topic', 'Topics follow the CAPS order for your grade. In Grades 4–6 and 10–12, the coloured block at the top left of a lesson takes you back to your album or subject.'],
+        ['Choose your grade, then a topic', 'Topics follow the CAPS order for your grade. The coloured block at the top left of a lesson takes you back to your album, building or subject.'],
         ['Lesson, practice, workbook', 'Read the lesson with worked examples, practise with questions that mark themselves, then try the workbook.'],
         ['Watch your weak spots', 'Topics with low scores are marked, so you know what to practise next.']],
       teach: [

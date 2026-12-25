@@ -18,12 +18,14 @@ async function old(url) {
   return { header: text(doc.querySelector('.lesson-header')), panels: [...doc.querySelectorAll('.tab-panel')].map(p => ({ id: p.id, text: text(p), controls: p.querySelectorAll('button,input,select,canvas,svg,img,table').length })) };
 }
 window.checkLessons = async (list, w, h) => {
-  const bad = [];
+  const bad = []; let kept = null; // maths topics of one grade are opened one after the other in the same page, as a learner does
   for (const url of list) {
-    const maths = /math-magician/.test(url), ai = /ai-oracle/.test(url), codex = ai || /computer-codex/.test(url), conj = /code-conjurer/.test(url), druid = /drawing-druid/.test(url), app = maths || codex || conj, f = await frame(url, w, h), win = f.contentWindow, d = win.document, say = t => bad.push([url, t]);
+    const maths = /math-magician/.test(url), ai = /ai-oracle/.test(url), codex = ai || /computer-codex/.test(url), conj = /code-conjurer/.test(url), druid = /drawing-druid/.test(url), app = maths || codex || conj, at = url.split('?')[0], again = maths && kept && kept.at === at, f = again ? kept.f : await frame(url, w, h), win = f.contentWindow, d = win.document, say = t => bad.push([url, t]);
     win.onerror = e => /ResizeObserver/.test(e) || say('script error: ' + e);
+    if (again) { win.MLParts.all(false); win.eval('selectTopic(' + new URL(url, location).searchParams.get('topic') + ')'); await until(() => { const q = win.MLParts.parts; return q.some(x => x.nodes.length) && q.every(x => x.nodes.every(n => n.isConnected)); }); } else if (kept) { kept.f.remove(); kept = null; }
+    if (maths) kept = { at, f };
     const P = await until(() => win.MLParts && win.MLParts.parts && win.MLParts.parts.length && win.MLParts);
-    if (!P) { say('layout did not start'); f.remove(); continue; }
+    if (!P) { say('layout did not start'); f.remove(); kept = null; continue; }
     await wait(maths ? 260 : 160); if (maths) await until(() => d.querySelector('.ex-predict'), 24); // the opening question arrives a moment later
     await wait(40);
     if (window.SABOTAGE) SABOTAGE(d, P); // to prove that the check can fail
@@ -45,7 +47,7 @@ window.checkLessons = async (list, w, h) => {
       if (lost.length) say('lesson lost words: ' + lost.slice(0, 12).join(' '));
     } else if (maths) {
       // The lesson exactly as stored in the chapter file, against what the page shows. Figures and calculators are filled in by the page, so words may be added, never lost.
-      const t = win.eval('getTopicById(currentTopicId)'), src = new DOMParser().parseFromString('<body>' + [t.lesson.heading, t.lesson.sub, t.lesson.body].map(x => '<div>' + x + '</div>').join(' '), 'text/html').body;
+      const t = win.eval('TOPICS.find(x => x.id === currentTopicId)'), src = new DOMParser().parseFromString('<body>' + [t.lesson.heading, t.lesson.sub, t.lesson.body].map(x => '<div>' + x + '</div>').join(' '), 'text/html').body;
       const have = new Map(); norm(whole).split(' ').forEach(x => have.set(x, (have.get(x) || 0) + 1));
       const lost = text(src).split(' ').filter(x => { const n = have.get(x) || 0; have.set(x, n - 1); return x && n <= 0; });
       if (lost.length) say('lesson lost words: ' + lost.slice(0, 12).join(' '));
@@ -62,6 +64,7 @@ window.checkLessons = async (list, w, h) => {
     }
     // 3. Walk through the parts as a learner would: each shows its own pieces, and nothing sticks out sideways.
     for (let i = 0; i < parts.length; i++) {
+      if (again && /workbook|answerKey/.test(parts[i].panel.el.id)) continue; // the same for every topic of the grade
       P.show(i); await wait(20);
       const p = parts[i], el = p.panel.el, vis = n => n.getClientRects().length > 0;
       if (!vis(el)) { say(`part ${i + 1} panel hidden`); continue; }
@@ -76,11 +79,12 @@ window.checkLessons = async (list, w, h) => {
       const box = app ? el : null; if (box && box.scrollWidth > box.clientWidth + 1) say(`part ${i + 1} (${p.title}) panel is ${box.scrollWidth - box.clientWidth}px too wide`);
       if (!p.title || p.title.length > 220) say(`part ${i + 1} title: "${p.title}"`);
     }
-    const dr = d.querySelector('.mlp-dr svg'); if (!dr) say('no drawing');
+    const dr = d.querySelector('.mlp-dr svg'); if (!dr) say('no drawing'); if (maths && !again && +new URL(url, location).searchParams.get('topic') !== win.eval('currentTopicId')) say('opened another topic');
     // 4. Show all really shows the whole lesson.
     P.show(0); P.all(true); await wait(20); const gone = list1.flatMap(q => q.nodes).filter(n => n.classList.contains('mlp-off')); if (gone.length) say('Show all hides ' + gone.length);
-    f.remove();
+    if (!maths) f.remove();
   }
+  if (kept) kept.f.remove();
   return bad;
 };
 window.runCheck = async (list, n = 6, w, h) => { window.R = { done: 0, of: list.length, bad: [] }; const q = [...list]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) { const u = q.shift(); try { R.bad.push(...await checkLessons([u], w, h)); } catch (e) { R.bad.push([u, 'check failed: ' + e.message]); } R.done++; } })); R.finished = true; return R; };

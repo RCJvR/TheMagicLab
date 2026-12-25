@@ -319,7 +319,7 @@ const ASKED = +(/[?&]g=(8|9|1[0-2])(?:&|$)/.exec(location.search) || [])[1] || 0
 function where() {
   try { // the pages' own variables
     if (kind === 'science') return `${m[1] === 'tech-tower' ? 'tt' : 'ss'}:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
-    if (maths) return currentTopicId ? `mm:${grade}:${currentTopicId}` : '';
+    if (maths) return currentTopicId || ($('.lesson-heading') && TOPICS.some(t => t.id === 0)) ? `mm:${grade}:${currentTopicId}` : ''; // Grade 9 begins with topic 0
     if (codex) { const l = LESSONS[currentLesson]; if (!l) return ''; grade = String(l.grade); return `cc:${grade}:${l.key}`; }
     if (oracle) { const g = ASKED || (window.MLGrade && MLGrade.get()) || 8; grade = String(Math.max(8, g)); return 'ao:8:' + LESSONS[currentLesson].key; } // one set of lessons for every grade
     if (conj) { if (lessonOverlay.classList.contains('hidden')) return ''; grade = String(lessonGrade); return `cj:${grade}:${LESSONS[lessonGrade][lessonIndex].title}`; }

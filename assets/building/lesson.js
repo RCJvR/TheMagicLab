@@ -1,13 +1,13 @@
 /* The Magic Lab — a room of the science building beside a Grade 7–9 lesson. Loads before /assets/posters/lesson.js, which does the rest.
-   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js, exhibits-tech.js for Tech Tower, exhibits-code-7.js and -8.js for Computer Codex, and exhibits-ai.js for AI Oracle). The window shows the sky at this hour,
+   On the wall hangs an exhibit about the lesson, worked with the slider (exhibits-7.js, -8.js, -9.js, exhibits-tech.js for Tech Tower, exhibits-code-7.js and -8.js for Computer Codex, and exhibits-ai.js for AI Oracle, and exhibits-maths-7.js, -8.js, -9.js for Math Magician). The window shows the sky at this hour,
    with the real sunrise, sunset and Moon for Johannesburg. Things on the bench get their colour as the parts are opened, and once every
    practice question is answered the room stays lit. The Grade 8 circuits lesson has a room of its own: circuit.js. */
 (function () {
 'use strict';
 const R = window.MLRooms, ST = R.sticker;
 const W = {
-  en: { explore: 'Guess first, then use the simulation to find out.', practice: 'Answer all the questions and this room stays lit in the building.', done: 'Every question is answered. This room stays lit.', workbook: 'Write in your exercise book.', quiz: 'Score 70% or more and this room stays lit in the building.', passed: 'You passed the quiz. This room stays lit.', sw: 'Room light', win: 'See another time of day', slide: 'Work the exhibit' },
-  af: { explore: 'Raai eers, en gebruik dan die simulasie om uit te vind.', practice: 'Beantwoord al die vrae en hierdie kamer bly verlig in die gebou.', done: 'Elke vraag is beantwoord. Hierdie kamer bly verlig.', workbook: 'Skryf in jou oefeningboek.', quiz: 'Kry 70% of meer en hierdie kamer bly verlig in die gebou.', passed: 'Jy het die vasvra geslaag. Hierdie kamer bly verlig.', sw: 'Kamerlig', win: 'Sien ’n ander tyd van die dag', slide: 'Werk met die uitstalling' }
+  en: { explore: 'Guess first, then use the simulation to find out.', practice: 'Answer all the questions and this room stays lit in the building.', done: 'Every question is answered. This room stays lit.', workbook: 'Write in your exercise book.', quiz: 'Score 70% or more and this room stays lit in the building.', mDone: 'This room stays lit in the building.', mPractice: (a, n) => `Get ${a} out of ${n} and this room stays lit in the building.`, mGot: (x, n) => `${x} out of ${n}. This room stays lit.`, mMiss: (x, n, a) => `${x} out of ${n}. Get ${a} to light this room. Try again whenever you like.`, mTool: 'Try it out yourself.', answers: 'Do the workbook first, then check your answers here.', passed: 'You passed the quiz. This room stays lit.', sw: 'Room light', win: 'See another time of day', slide: 'Work the exhibit' },
+  af: { explore: 'Raai eers, en gebruik dan die simulasie om uit te vind.', practice: 'Beantwoord al die vrae en hierdie kamer bly verlig in die gebou.', done: 'Elke vraag is beantwoord. Hierdie kamer bly verlig.', workbook: 'Skryf in jou oefeningboek.', quiz: 'Kry 70% of meer en hierdie kamer bly verlig in die gebou.', mDone: 'Hierdie kamer bly verlig in die gebou.', mPractice: (a, n) => `Kry ${a} uit ${n} reg en hierdie kamer bly verlig in die gebou.`, mGot: (x, n) => `${x} uit ${n}. Hierdie kamer bly verlig.`, mMiss: (x, n, a) => `${x} uit ${n}. Kry ${a} reg om hierdie kamer te verlig. Probeer weer wanneer jy wil.`, mTool: 'Probeer dit self.', answers: 'Doen eers die werkboek en kyk dan hier na jou antwoorde.', passed: 'Jy het die vasvra geslaag. Hierdie kamer bly verlig.', sw: 'Kamerlig', win: 'Sien ’n ander tyd van die dag', slide: 'Werk met die uitstalling' }
 };
 function svg(w, ex) {
   return `<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
@@ -41,39 +41,60 @@ function build(host, lang, ex, strand) {
   if (size) size.disconnect(); size = new ResizeObserver(() => el.querySelector('.rm') && fit()); size.observe(el); fit(); sky(); clearInterval(timer); timer = setInterval(() => when || !el.querySelector('.rm') || sky(), 30000);
 }
 /* Every question of the lesson's own practice panel, or of its quiz in AI Oracle, has its answer marked. */
-function answered() { const a = [...document.querySelectorAll('#tab-practice .mc-options,.mlp-oracle #lessonContent .quiz-box')]; return a.length > 0 && a.every(x => x.querySelector('.correct,.chosen-correct,.wrong,.chosen-wrong')); }
+function allMarked() { const a = [...document.querySelectorAll('#tab-practice .mc-options,.mlp-oracle #lessonContent .quiz-box')]; return a.length > 0 && a.every(x => x.querySelector('.correct,.chosen-correct,.wrong,.chosen-wrong')); }
+
+/* Maths: a round of practice that ends with 70% or more lights the room. Mixed exam papers don't count for one topic. */
+let round = null, tried = null, watching = false;
+function watchMaths(g) {
+  const p = document.getElementById('practicePanel'); if (!p || watching) return; watching = true;
+  document.addEventListener('ml:answer', e => { if (round && !(window.MMExam && MMExam.active)) { round.n++; if (e.detail.ok) round.ok++; } });
+  // Opening the practice starts it from question 1, so its score starts again too.
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#practiceTabBtn,#goToPractice')) topicScores[currentTopicId] = { correct: 0, total: 0 }; }, true);
+  new MutationObserver(() => {
+    if (window.MMExam && MMExam.active) { round = null; return; }
+    if (!p.querySelector('.complete-banner')) { if (qIndex === 0 && !answered) { round = { id: currentTopicId, n: 0, ok: 0 }; if (tried) { tried = null; repaint(); } } return; }
+    if (!round || round.id !== currentTopicId || !round.n) return;
+    const n = R.find(g, String(round.id), 'mm').room[4], d = R.read(), k = `mm:${g}:${round.id}`, e = d[k] = d[k] || {};
+    tried = [round.ok, n]; if (round.ok / n >= .7) e.done = true; R.save(d); round = null; repaint();
+  }).observe(p, { childList: true });
+}
 
 window.MLLook = { name: 'room', css: '/assets/building/lesson.css', fonts: 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap' };
 /* The lesson in this room. Computer Codex changes lesson without loading a new page, so this can change too. */
 let now = null;
 const repaint = () => { if (now && info) info.repaint(); };
 document.addEventListener('ml-rooms', repaint);
-document.addEventListener('click', e => { if (!now || !e.target.closest || !e.target.closest('.mc-opt,.quiz-opt')) return; setTimeout(() => {
+document.addEventListener('click', e => { if (!now || now.maths || !e.target.closest || !e.target.closest('.mc-opt,.quiz-opt')) return; setTimeout(() => {
   if (!now) return; const { ref, g, file, tool } = now;
   if (tool === 'computer-codex') return repaint(); // that quiz has a pass mark, and reports its own result
-  if (!answered()) return; const d = R.read(), x = d[ref] = d[ref] || {}; if (!x.done) { x.done = true; R.save(d); }
+  if (!allMarked()) return; const d = R.read(), x = d[ref] = d[ref] || {}; if (!x.done) { x.done = true; R.save(d); }
   const M = window.MLResults, r = M && M.lesson(tool, +g, file); if (r && !r.done) M.finished(tool, +g, file); // some practice panels have no closing banner to report it
   repaint(); }, 60); });
 window.MLStage = ref => {
-  const [t, n, ...k] = ref.split(':'), file = k.join(':'), ai = t === 'ao', code = t === 'cc' || ai, tech = t === 'tt', at = (t === 'ss' || tech || code) && R.find(n, file, t); now = null; if (!at) return null;
-  const g = code && n === '8' && ((ai && +new URLSearchParams(location.search).get('g')) || (window.MLGrade && MLGrade.get())) === 9 ? 9 : n, map = R.map(t)[g], tool = R.tool(t), ex = R.exhibits[file], own = t === 'ss' && window.MLRoom; if (!own && !ex) return null;
-  const all = map.flat(), id = x => R.ref(g, x), strand = tech ? file.split('/')[0] : ai ? ML_AI_FLOORS[at.floor][0] : code ? ML_CODE_FLOORS[g][at.floor][0] : R.FLOORS[at.floor].id;
-  now = { ref, g, file, tool }; visit = new Set(); info = null;
+  const [t, n, ...k] = ref.split(':'), file = k.join(':'), ai = t === 'ao', code = t === 'cc' || ai, tech = t === 'tt', mm = t === 'mm', at = (t === 'ss' || tech || code || (mm && window.ML_MATHS)) && R.find(n, file, t); now = null; if (!at) return null;
+  const g = code && n === '8' && ((ai && +new URLSearchParams(location.search).get('g')) || (window.MLGrade && MLGrade.get())) === 9 ? 9 : n, map = R.map(t)[g], tool = R.tool(t), ex = R.ex(g, at.room), own = t === 'ss' && window.MLRoom; if (!own && !ex) return null;
+  const all = map.flat(), id = x => R.ref(g, x), mf = mm && ML_MATHS_FLOORS[g][at.floor], strand = mm ? mf[0] : tech ? file.split('/')[0] : ai ? ML_AI_FLOORS[at.floor][0] : code ? ML_CODE_FLOORS[g][at.floor][0] : R.FLOORS[at.floor].id;
+  if (mm && !ex.on) ex.on = mf[5]; now = { ref, g, file, tool, maths: mm }; if (mm) tried = null; visit = new Set(); info = null;
   return {
-    colour: '#ffcb45', subject: tech ? ['Tech Tower', 'Tech Tower', `/tech-tower/index.html?g=${g}`] : ai ? ['How AI works', 'Hoe KI werk', `/building.html?g=${g}&s=ai`] : code ? [`Grade ${g} coding`, `Graad ${g}-kodering`, `/building.html?g=${g}&s=code`] : [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: tech ? ['Back to the Tech Tower', 'Terug na die Tech Tower'] : ['Back to the building', 'Terug na die gebou'],
-    lessons: (tech ? all : map[at.floor]).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[1], x[2]]])), split: code ? '' : '.try-box',
+    colour: '#ffcb45', subject: mm ? [`Grade ${g} maths`, `Graad ${g}-wiskunde`, `/building.html?g=${g}&s=maths`] : tech ? ['Tech Tower', 'Tech Tower', `/tech-tower/index.html?g=${g}`] : ai ? ['How AI works', 'Hoe KI werk', `/building.html?g=${g}&s=ai`] : code ? [`Grade ${g} coding`, `Graad ${g}-kodering`, `/building.html?g=${g}&s=code`] : [`Grade ${g} building`, `Graad ${g}-gebou`, `/building.html?g=${g}`], done: tech ? ['Back to the Tech Tower', 'Terug na die Tech Tower'] : ['Back to the building', 'Terug na die gebou'],
+    lessons: (tech ? all : map[at.floor]).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[1], x[2]]])), split: mm ? '.g4-sim,.g8-sim' : code ? '' : '.try-box',
     slider: own ? own.slider : { steps: 100, label: [W.en.slide, W.af.slide] }, start: own ? own.start : (i, n) => n > 1 ? i / (n - 1) : .5,
     paint(host, o) {
       info = o; const w = W[o.lang], af = o.lang === 'af' ? 1 : 0, d = R.read(), e = d[ref] = d[ref] || {}, seen = new Set(e.seen || []), n0 = seen.size;
       if (o.parts.length > 2) visit.add(o.part); visit.forEach(x => seen.add(x)); if (seen.size !== n0) { e.seen = [...seen]; R.save(d); }
+      if (mm && typeof completed !== 'undefined') { let more = false; completed.forEach(i => { const k = `mm:${g}:${i}`, y = d[k] = d[k] || {}; if (!y.done) y.done = more = true; }); if (more) R.save(d); } // topics finished before, from the learner's account
       const done = R.done(g, file, d, t);
       if (own) return own.paint(host, o, done, o.parts.length > 2 ? seen : new Set([0]));
-      if (el !== host || host.dataset.room !== ref || !host.querySelector('.rm')) { build(host, o.lang, ex, strand); host.dataset.room = ref; drawn = null; }
+      if (el !== host || host.dataset.room !== ref || !host.querySelector('.rm')) { build(host, o.lang, ex, strand); host.dataset.room = ref; drawn = null; if (mm) watchMaths(+g); }
       const v = ex.at(o.value); if (v[0] !== drawn) { drawn = v[0]; q('.ex').innerHTML = drawn; }
       const k = done ? 5 : Math.max(1, Math.ceil(seen.size / o.parts.length * 5 - .01));
       el.querySelectorAll('.it').forEach((x, i) => x.classList.toggle('on', i < k));
       box.classList.toggle('open', !on); box.style.setProperty('--l', on ? (.2 + k * .075).toFixed(2) : 0); box.style.setProperty('--b', on ? (.3 + k * .14).toFixed(2) : 0);
       q('.switch').setAttribute('aria-pressed', on); q('.knob').setAttribute('y', on ? 289 : 307);
+      if (mm) {
+        const n = at.room[4], a = Math.ceil(n * .7); if (/practice/.test(o.id)) return tried ? (tried[0] < a ? w.mMiss(...tried, a) : w.mGot(...tried)) : done ? w.mDone : w.mPractice(a, n);
+        return /workbook/.test(o.id) ? w.workbook : /answerKey/.test(o.id) ? w.answers : ((o.parts[o.part] || {}).nodes || []).some(x => x.matches('.g4-sim,.g8-sim')) ? w.mTool : v[1 + af];
+      }
       return o.quiz ? (ai ? (done ? w.done : w.practice) : done ? w.passed : w.quiz) : /practice/.test(o.id) ? (done ? w.done : w.practice) : /explore|simulate|build/.test(o.id) ? w.explore : /workbook/.test(o.id) ? w.workbook : v[1 + af];
     }
   };

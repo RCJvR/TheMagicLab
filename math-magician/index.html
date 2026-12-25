@@ -367,7 +367,7 @@
     <div class="hero-tag"><span class="hero-tag-dot"></span><span id="lblHeroTag">Mathematics · CAPS / IEB · Gr 4–12</span></div>
     <h1 id="lblHeading">Choose your <em>grade.</em></h1>
     <p class="hero-sub" id="lblHeroSub">Interactive lessons, guided practice, and workbook exercises aligned to the South African mathematics curriculum.</p>
-    <p class="hero-sub album-line"><a href="/album.html?s=maths" id="lblAlbum">Open the sticker album for Grades 4 to 6</a></p>
+    <p class="hero-sub album-line"><a href="/album.html?s=maths" id="lblAlbum">Open the sticker album for Grades 4 to 6</a><br><a href="/building.html?s=maths" id="lblRooms">Open the maths building for Grades 7 to 9</a></p>
   </section>
 
   <div class="symbols" aria-hidden="true"><span>∑</span><span>π</span><span>√</span><span>∞</span><span>∫</span><span>±</span><span>≠</span><span>≤</span><span>≥</span><span>∝</span></div>
@@ -500,7 +500,7 @@
       en: {
         back: 'Back to Magic Lab', heroTag: 'Mathematics · CAPS / IEB · Gr 4–12',
         heading: 'Choose your <em>grade.</em>',
-        album: 'Open the sticker album for Grades 4 to 6',
+        album: 'Open the sticker album for Grades 4 to 6', rooms: 'Open the maths building for Grades 7 to 9',
         heroSub: 'Interactive lessons, guided practice, and workbook exercises aligned to the South African mathematics curriculum.',
         grid: 'Grid', quickJump: 'Quick jump', jumpToGrade: 'Jump to grade', selectGrade: 'Select a grade',
         startLearning: 'Start learning →', continueLink: 'Continue →', reviewAgain: 'Review again →',
@@ -523,7 +523,7 @@
       af: {
         back: 'Terug na Magic Lab', heroTag: 'Wiskunde · CAPS / IEB · Gr 4–12',
         heading: 'Kies jou <em>graad.</em>',
-        album: 'Maak die plakkeralbum vir Graad 4 tot 6 oop',
+        album: 'Maak die plakkeralbum vir Graad 4 tot 6 oop', rooms: 'Maak die wiskundegebou vir Graad 7 tot 9 oop',
         heroSub: 'Interaktiewe lesse, begeleide oefening, en werkboekoefeninge belyn met die Suid-Afrikaanse wiskunde-kurrikulum.',
         grid: 'Rooster', quickJump: 'Vinnige keuse', jumpToGrade: 'Spring na graad', selectGrade: 'Kies \'n graad',
         startLearning: 'Begin leer →', continueLink: 'Gaan voort →', reviewAgain: 'Hersien weer →',
@@ -586,7 +586,7 @@
       set('lblHeroTag', t.heroTag);
       const headingEl = document.getElementById('lblHeading');
       if (headingEl) headingEl.innerHTML = t.heading;
-      set('lblHeroSub', t.heroSub); set('lblAlbum', t.album);
+      set('lblHeroSub', t.heroSub); set('lblAlbum', t.album); set('lblRooms', t.rooms);
       set('lblGrid', t.grid);
       set('lblQuickJump', t.quickJump);
       set('lblResources', t.resources);
