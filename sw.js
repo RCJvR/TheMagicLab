@@ -481,6 +481,7 @@ const urlsToCache = [
   '/assets/workshop/study.css',
   '/assets/workshop/tome-teacher.js',
   '/assets/workshop/teacher.css',
+  '/assets/workshop/learner.css',
   '/assets/building/data.js',
   '/arena-host.html',
   '/arena.html',

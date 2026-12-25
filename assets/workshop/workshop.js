@@ -6,7 +6,7 @@
 (function () {
 'use strict';
 const root = document.documentElement, tool = document.currentScript.dataset.tool, fixed = document.currentScript.dataset.look;
-const MADE_FOR = { planner: 'room', exams: 'poster', cards: 'poster', tests: 'poster', arena: 'room', teacher: 'poster', cad: 'poster', shapes: 'poster', door: 'poster', circuits: 'room', robot: 'room', spike: 'room' };
+const MADE_FOR = { planner: 'room', exams: 'poster', cards: 'poster', tests: 'poster', arena: 'room', teacher: 'poster', learner: 'poster', cad: 'poster', shapes: 'poster', door: 'poster', circuits: 'room', robot: 'room', spike: 'room' };
 const FONT = { poster: 'Big+Shoulders:wght@800;900&family=Figtree:wght@400;500;700', room: 'Lilita+One&family=Atkinson+Hyperlegible+Next:wght@400;500;700', album: 'Chelsea+Market&family=Hanken+Grotesk:wght@400;500;700' };
 let look, spaces = [], made = MADE_FOR[tool];
 const lookOf = g => g < 7 ? 'album' : g < 10 ? 'room' : 'poster';
