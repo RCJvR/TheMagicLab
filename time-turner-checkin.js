@@ -14,7 +14,7 @@
 (function () {
   const TYPE_LABELS = { test: 'Test', exam: 'Exam', assignment: 'Assignment', project: 'Project', practical: 'Practical', other: 'Other' };
   let students = [];
-  let selected = null;
+  let selected = null, asked = 0;
 
   function supabase() { return window.MagicLabAuth._supabase(); }
   function esc(s) {
@@ -23,6 +23,8 @@
   function fmtDate(d) {
     return d ? new Date(d + 'T00:00:00').toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' }) : 'No date';
   }
+
+  function whoText(s) { return `Grade ${s.grade ?? '?'}, ${s.classNames.join(', ') || 'no class'}`; }
 
   async function fetchMyStudents() {
     const profile = window.MagicLabAuth.getProfile();
@@ -56,27 +58,27 @@
     if (!filtered.length) { box.innerHTML = '<div class="empty-hint">No match.</div>'; return; }
 
     box.innerHTML = filtered.map(s => `
-      <div class="entry-row clickable${selected?.id === s.id ? ' active' : ''}" data-student="${esc(s.id)}">
-        <div class="entry-emoji">🎓</div>
-        <div class="entry-body">
-          <div class="entry-title">${esc(s.display_name || 'Unnamed learner')}</div>
-          <div class="entry-meta">Grade ${esc(s.grade ?? '?')} · ${esc(s.classNames.join(', ') || 'No class')}</div>
-        </div>
-      </div>`).join('');
+      <button type="button" data-student="${esc(s.id)}" aria-pressed="${selected?.id === s.id}">
+        <b>${esc(s.display_name || 'Unnamed learner')}</b><span>${esc(whoText(s))}</span>
+      </button>`).join('');
 
     box.querySelectorAll('[data-student]').forEach(row => {
-      row.addEventListener('click', () => selectStudent(row.dataset.student));
+      row.addEventListener('click', () => {
+        selectStudent(row.dataset.student);
+        // on a phone the learner's details are below the list
+        if (matchMedia('(max-width:900px)').matches) document.getElementById('student-detail').scrollIntoView();
+      });
     });
   }
 
   async function fetchAssessmentLoad(student, days) {
     if (student.grade >= 10 && !student.elective_subjects?.length) {
-      return { count: 0, list: [], note: "This learner hasn't chosen their subjects yet, so their personal assessment load can't be filtered — check the whole-grade calendar in Manage Assessments instead." };
+      return { count: 0, list: [], note: "This learner hasn't chosen their subjects yet, so their personal assessment load can't be filtered. Check the whole-grade calendar in Manage Assessments instead." };
     }
     const sb = supabase();
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const end = new Date(today); end.setDate(end.getDate() + days);
-    const fmt = d => d.toISOString().slice(0, 10);
+    const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;   // the date here, not in UTC
 
     let q = sb.from('assessments').select('*').eq('grade', student.grade).gte('due_date', fmt(today)).lte('due_date', fmt(end));
     if (student.grade >= 10) q = q.in('subject', student.elective_subjects);
@@ -90,15 +92,10 @@
     if (result.note) { box.innerHTML = `<div class="empty-hint">${esc(result.note)}</div>`; return; }
     if (!result.count) { box.innerHTML = `<div class="empty-hint">Nothing due in the next ${days} days.</div>`; return; }
     box.innerHTML = `
-      <div class="stat-big">${result.count} <small>due in the next ${days} days</small></div>
-      ${result.list.map(a => `
-        <div class="entry-row">
-          <div class="entry-emoji">📝</div>
-          <div class="entry-body">
-            <div class="entry-title">${esc(a.subject)} — ${esc(a.title)}</div>
-            <div class="entry-meta">${esc(TYPE_LABELS[a.type] || a.type)} · ${fmtDate(a.due_date)}</div>
-          </div>
-        </div>`).join('')}`;
+      <p class="tp-due"><b>${result.count}</b> due in the next ${days} days</p>
+      <ul class="tp-load">${result.list.map(a => `
+        <li><span class="tp-date">${fmtDate(a.due_date)}</span>
+          <div><b>${esc(a.subject)}: ${esc(a.title)}</b><span>${esc(TYPE_LABELS[a.type] || a.type)}</span></div></li>`).join('')}</ul>`;
   }
 
   async function fetchWellbeing(studentId) {
@@ -113,45 +110,49 @@
   function computeFlags(m) {
     const flags = [];
     const sleepPerNight = (m.rest || 0) / 7 / 60;
-    if (!m.rest) flags.push({ icon: '😴', text: 'No sleep/rest blocks logged in their plan.' });
-    else if (sleepPerNight < 7.5) flags.push({ icon: '😴', text: `Sleep averages about ${sleepPerNight.toFixed(1)} h/night in their plan (teens need roughly 8–10h).` });
+    if (!m.rest) flags.push({ text: 'No sleep/rest blocks logged in their plan.' });
+    else if (sleepPerNight < 7.5) flags.push({ text: `Sleep averages about ${sleepPerNight.toFixed(1)} h/night in their plan (teens need roughly 8–10h).` });
 
     const freeHours = (m.free || 0) / 60;
-    if (freeHours < 3) flags.push({ icon: '🎮', text: `Very little unstructured free time logged (about ${freeHours.toFixed(1)}h/week).` });
+    if (freeHours < 3) flags.push({ text: `Very little unstructured free time logged (about ${freeHours.toFixed(1)}h/week).` });
 
-    if (!m.extracurricular) flags.push({ icon: '🏅', text: 'No extracurricular/exercise time logged.' });
-    if (!m.family) flags.push({ icon: '❤️', text: 'No family time logged.' });
-    if (!m.chores) flags.push({ icon: '🧹', text: 'No chores time logged.' });
-    if (!m.meals) flags.push({ icon: '🍽️', text: 'No meal times logged.' });
+    if (!m.extracurricular) flags.push({ text: 'No extracurricular/exercise time logged.' });
+    if (!m.family) flags.push({ text: 'No family time logged.' });
+    if (!m.chores) flags.push({ text: 'No chores time logged.' });
+    if (!m.meals) flags.push({ text: 'No meal times logged.' });
     return flags;
   }
 
   function renderWellbeing(result) {
     const box = document.getElementById('wellbeing-card');
     if (!result.available) {
-      box.innerHTML = '<div class="empty-hint">This learner hasn\'t used their personal planner yet — no data available.</div>';
+      box.innerHTML = '<div class="empty-hint">This learner hasn\'t used their personal planner yet, so there is no data.</div>';
       return;
     }
     const flags = computeFlags(result.minutes);
     const updated = new Date(result.updatedAt).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
     const flagsHtml = flags.length
-      ? flags.map(f => `<div class="tip"><span class="tip-icon">${f.icon}</span><span>${esc(f.text)}</span></div>`).join('')
-      : '<div class="tip"><span class="tip-icon">✅</span><span>Their logged plan looks balanced — no signals flagged.</span></div>';
-    box.innerHTML = `${flagsHtml}<div class="section-sub" style="margin-top:10px;">Last updated ${updated}, from their own plan.</div>`;
+      ? `<ul class="tp-signals">${flags.map(f => `<li>${esc(f.text)}</li>`).join('')}</ul>`
+      : '<p class="tp-empty">Their logged plan looks balanced. No signals flagged.</p>';
+    box.innerHTML = `${flagsHtml}<p class="tp-note tp-end">Last updated ${updated}, from their own plan.</p>`;
   }
 
   async function selectStudent(id) {
     selected = students.find(s => s.id === id);
     if (!selected) return;
 
-    document.getElementById('student-detail').classList.remove('hidden');
-    document.querySelectorAll('#student-list .entry-row').forEach(r => r.classList.toggle('active', r.dataset.student === id));
+    const detail = document.getElementById('student-detail');
+    detail.classList.remove('hidden');
+    document.getElementById('detail-empty').classList.add('hidden');
+    document.querySelectorAll('#student-list [data-student]').forEach(r => r.setAttribute('aria-pressed', String(r.dataset.student === id)));
+    document.getElementById('detail-meta').textContent = whoText(selected);
     document.getElementById('detail-name').textContent = selected.display_name || 'Unnamed learner';
     document.getElementById('assess-load-card').innerHTML = '<div class="empty-hint">Loading…</div>';
     document.getElementById('wellbeing-card').innerHTML = '<div class="empty-hint">Loading…</div>';
 
-    const days = Number(document.getElementById('assess-days').value || 14);
+    const turn = ++asked, days = Number(document.getElementById('assess-days').value || 14);
     const [load, wellbeing] = await Promise.all([fetchAssessmentLoad(selected, days), fetchWellbeing(selected.id)]);
+    if (turn !== asked) return;   // another learner or period was chosen while this one loaded
     renderAssessmentLoad(load, days);
     renderWellbeing(wellbeing);
   }
@@ -163,12 +164,12 @@
     }
     document.getElementById('teacher-tool').classList.remove('hidden');
 
+    document.getElementById('student-list').innerHTML = '<div class="empty-hint">Loading…</div>';
     students = await fetchMyStudents();
     renderStudentList('');
 
     document.getElementById('student-search').addEventListener('input', (e) => renderStudentList(e.target.value));
     document.getElementById('assess-days').addEventListener('change', () => { if (selected) selectStudent(selected.id); });
-    window.lucide?.createIcons();
   }
 
   window.TimeTurnerCheckin = { init };

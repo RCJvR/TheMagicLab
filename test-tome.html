@@ -607,6 +607,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
       <div class="tt-actions"><button class="ml-btn ml-btn--ghost tt-members" id="btnPlBack"><i data-lucide="arrow-left"></i><span data-t="allTests">All tests</span></button></div>
     </section>
     <section id="viewTeacher" class="hidden">
+      <div class="tt-top"><nav class="tt-tabs" aria-label="Teacher pages"><a class="tt-tab" href="test-tome.html?view=results" aria-current="page">Class results</a><a class="tt-tab" href="test-tome-results.html">Results by version</a><a class="tt-tab" href="test-tome-dashboard.html">Version dashboard</a><a class="tt-tab" href="test-tome-versions.html">Compare versions</a></nav></div>
       <h1 class="tt-title" data-t="classResults">Class results</h1>
       <p class="tt-sub" data-t="trIntro">Start a results session and show its code or QR code to the class. Every learner who writes with the code appears here, and only you can see the results.</p>
       <div class="tr-new">
@@ -616,7 +617,6 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
       </div>
       <p class="tt-status" id="trStatus" aria-live="polite"></p>
       <div class="tr-list" id="trSessions"></div>
-      <div class="tt-actions"><a class="ml-btn ml-btn--ghost" href="test-tome-results.html"><i data-lucide="bar-chart-3"></i><span>Results by version</span></a><a class="ml-btn ml-btn--ghost" href="test-tome-versions.html"><i data-lucide="columns-3"></i><span>Compare versions</span></a><a class="ml-btn ml-btn--ghost" href="test-tome-dashboard.html"><i data-lucide="layout-dashboard"></i><span>Version dashboard</span></a></div>
       <div class="tt-actions"><button class="ml-btn ml-btn--ghost" id="btnTrBack"><i data-lucide="arrow-left"></i><span data-t="allTests">All tests</span></button></div>
     </section>
 
@@ -955,6 +955,7 @@ dialog.tt-dialog p { margin: 0; color: var(--text-2); line-height: 1.5; }
   function relocalise() { quiz = loc(rawQuiz); items = buildItems(quiz); }
 
   // ── Questions: the leaves of the test, numbered like an exam paper ───
+  // assets/workshop/tome-teacher.js has the same rule: change both together
   function maxMarks(q) {
     var n = q.type === 'match' || q.type === 'pairs' ? q.pairs.length : q.type === 'order' ? q.steps.length : q.type === 'fill' || q.type === 'blank' ? q.blanks.length :
       q.type === 'label' ? q.labels.length : q.type === 'written' ? (q.pointMarks ? q.pointMarks.reduce(function (a, b) { return a + b; }, 0) : (q.points || []).length) || 1 : 1;
