@@ -109,7 +109,7 @@
       wrap.innerHTML = `
         <div class="mmr-head">
           <div>
-            <div class="mmr-title">${title} results</div>
+            <h2 class="mmr-title">${title} results</h2>
             <div class="mmr-sub">Lesson quiz answers by learners in this class while signed in. A lesson is weak below ${MASTERY}% over the learner's last 12 answers in it.</div>
           </div>
           <div class="mmr-grades" role="group" aria-label="Grade">
@@ -157,7 +157,7 @@
               <span class="mmr-mis-a"><b>${m.n} of ${m.of}</b> chose <q>${esc(m.a)}</q></span>
             </li>`).join('')}</ol>` : `<p class="mmr-note">No wrong answer is shared by two or more learners yet. Wrong answers are recorded from 12 November 2026.</p>`}
         </section>`}
-        <div class="mmr-table-wrap">
+        <div class="mmr-table-wrap" tabindex="0" role="region" aria-label="${title} results for each learner">
           <table class="student-table mmr-table">
             <thead><tr>
               <th>Learner <span class="mmr-th-note">weakest first</span></th>

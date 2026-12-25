@@ -131,7 +131,7 @@
       dlg.textContent = '';
       const sel = el('select', { class: 'aa-in', id: 'mlt-dlg-sel', 'aria-label': 'Choose a class to edit' });
       classes.forEach(c => sel.appendChild(el('option', { value: c.id, text: c.name })));
-      sel.appendChild(el('option', { value: '', text: '+ New class' }));
+      sel.appendChild(el('option', { value: '', text: 'New class' }));
       sel.value = getClass(editId) ? editId : '';
       sel.addEventListener('change', () => { editId = sel.value; draw(); });
       const c = getClass(editId);
@@ -199,7 +199,7 @@
         cls.learners.forEach(n => { a.appendChild(el('option', { value: n, text: n })); b.appendChild(el('option', { value: n, text: n })); });
         if (cls.learners[1]) b.value = cls.learners[1];
         const list = el('ul', { class: 'aa-pairs' });
-        r[key].forEach((p, i) => list.appendChild(el('li', {}, [el('span', { text: p[0] + '  ·  ' + p[1] }),
+        r[key].forEach((p, i) => list.appendChild(el('li', {}, [el('span', { text: p[0] + ' and ' + p[1] }),
           el('button', { class: 'aa-btn aa-btn--sm', type: 'button', text: 'Remove', 'aria-label': 'Remove ' + p[0] + ' and ' + p[1], onclick: () => { r[key].splice(i, 1); draw(); } })])));
         return el('div', { class: 'aa-pairbox' }, [
           el('h3', { class: 'aa-lbl', text: title }), el('p', { class: 'aa-hint', text: hint }),

@@ -45,7 +45,7 @@
     const pro = ['pro', 'school'].includes(p && p.package);
     return `<div class="nbs-own">
       <div>
-        <div class="nbs-own-title"><i data-lucide="notebook-pen" aria-hidden="true"></i>Your notebook</div>
+        <h2 class="nbs-own-title">Your notebook</h2>
         <p>${pro
           ? 'Your own Study Spellbook: lesson notes, planning, anything. It also opens beside any lesson from the Notebook button.'
           : 'Study Spellbook is part of the Pro and School plans.'}</p>
@@ -58,11 +58,10 @@
     const panel = document.getElementById('nb-shares-body');
     if (!panel) return;
     panel.innerHTML = ownNotebookCard() + '<p class="nbs-muted">Loading shared pages…</p>';
-    window.lucide && window.lucide.createIcons();
     const rows = await fetchShares();
     setBadge(rows);
     let html = ownNotebookCard();
-    html += '<div class="section-hdr">Shared with you</div>';
+    html += '<h2 class="section-hdr">Shared with you</h2>';
     if (rows == null) {
       html += '<p class="nbs-muted">Shared pages couldn’t load. Please refresh the page.</p>';
     } else if (!rows.length) {
@@ -74,7 +73,7 @@
       rows.forEach(r => { if (!byClass.has(r.class_id)) byClass.set(r.class_id, { name: r.class_name, items: [] }); byClass.get(r.class_id).items.push(r); });
       [...byClass.values()].sort((a, b) => a.name.localeCompare(b.name)).forEach(c => {
         const fresh = c.items.filter(r => r.unseen).length;
-        html += `<div class="nbs-class"><h3>${esc(c.name)}<span>${c.items.length} page${c.items.length === 1 ? '' : 's'}${fresh ? ` · <b>${fresh} new</b>` : ''}</span></h3>`;
+        html += `<div class="nbs-class"><h3>${esc(c.name)}<span>${c.items.length} page${c.items.length === 1 ? '' : 's'}${fresh ? `, <b>${fresh} new</b>` : ''}</span></h3>`;
         html += c.items.map(r => `
           <a class="nbs-row${r.unseen ? ' nbs-new' : ''}" href="notebook-view.html?share=${encodeURIComponent(r.share_id)}">
             <div class="nbs-row-main">
@@ -92,7 +91,6 @@
       });
     }
     panel.innerHTML = html;
-    window.lucide && window.lucide.createIcons();
   }
 
   // Badge on first load, without waiting for the tab to be opened.

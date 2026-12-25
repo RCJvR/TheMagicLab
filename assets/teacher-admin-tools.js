@@ -226,7 +226,7 @@
     const n = rubric.levels;
     const t = $('b-table'); t.textContent = '';
     const head = el('tr', {}, [el('th', { text: 'Criterion' })]);
-    for (let i = 0; i < n; i++) head.appendChild(el('th', { text: 'Level ' + levelLabel(i, n) + ' · ' + levelLabel(i, n) + ' marks' }));
+    for (let i = 0; i < n; i++) head.appendChild(el('th', { text: 'Level ' + levelLabel(i, n) + ': ' + levelLabel(i, n) + ' marks' }));
     t.appendChild(head);
     rubric.rows.forEach((r, ri) => {
       const tr = el('tr');
@@ -241,7 +241,7 @@
       }
       t.appendChild(tr);
     });
-    $('b-total').textContent = 'Total: ' + (rubric.rows.length * n) + ' marks · ' + rubric.rows.length + ' criteria';
+    $('b-total').textContent = 'Total: ' + (rubric.rows.length * n) + ' marks, ' + rubric.rows.length + (rubric.rows.length === 1 ? ' criterion' : ' criteria');
   }
   const save = () => store.set('rubric', rubric);
   $('b-title').value = rubric.title; $('b-levels').value = String(rubric.levels);
@@ -345,7 +345,7 @@
       list.textContent = '';
       if (!data.length) list.appendChild(el('div', { class: 'aa-hint', text: 'No rubrics saved to your account yet.' }));
       data.forEach(r => list.appendChild(el('button', { class: 'aa-btn aa-btn--sm', type: 'button',
-        text: r.title + ' · ' + new Date(r.updated_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' }),
+        text: r.title + ', ' + new Date(r.updated_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' }),
         onclick: async () => {
           const { data: v, error: e } = await sb().from('rubric_versions').select('definition')
             .eq('rubric_id', r.id).eq('version', r.current_version).single();
@@ -412,14 +412,14 @@
       const all = marks();
       cls.learners.forEach(l => {
         const s = score(rec(all, cls, l));
-        $('m-learner').appendChild(M.el('option', { value: l, text: l + (s.complete ? '  ✓' : s.done ? '  …' : '') }));
+        $('m-learner').appendChild(M.el('option', { value: l, text: l + (s.complete ? ' (marked)' : s.done ? ' (started)' : '') }));
       });
       if (!cls.learners.includes(learnerSel)) learnerSel = cls.learners[0];
       $('m-learner').value = learnerSel;
       const r = rec(all, cls, learnerSel), n = rubric.levels;
       const t = M.el('table', { class: 'aa-grid' });
       const head = M.el('tr', {}, [M.el('th', { text: 'Criterion' })]);
-      for (let i = 0; i < n; i++) head.appendChild(M.el('th', { text: 'Level ' + levelLabel(i, n) + ' · ' + levelLabel(i, n) + ' marks' }));
+      for (let i = 0; i < n; i++) head.appendChild(M.el('th', { text: 'Level ' + levelLabel(i, n) + ': ' + levelLabel(i, n) + ' marks' }));
       t.appendChild(head);
       rubric.rows.forEach((row, ri) => {
         const tr = M.el('tr', {}, [M.el('td', { text: row.name || '(unnamed criterion)' })]);
@@ -444,7 +444,7 @@
       const cls = M.classes.current(); if (!cls) return;
       const all = marks();
       const s = score(rec(all, cls, learnerSel));
-      $('m-score').textContent = learnerSel + ': ' + s.total + ' / ' + s.max + (s.max ? ' · ' + Math.round(s.total / s.max * 100) + '% · level ' + M.capsLevel(s.total / s.max * 100) : '') + (s.complete ? '' : '  (' + s.done + ' of ' + rubric.rows.length + ' criteria marked)');
+      $('m-score').textContent = learnerSel + ': ' + s.total + ' / ' + s.max + (s.max ? ', ' + Math.round(s.total / s.max * 100) + '%, level ' + M.capsLevel(s.total / s.max * 100) : '') + (s.complete ? '' : '  (' + s.done + ' of ' + rubric.rows.length + ' criteria marked)');
       // class results table
       const res = $('m-results'); res.textContent = '';
       res.appendChild(M.el('tr', {}, ['Learner', 'Marks', '%', 'Level', 'Marked'].map(h => M.el('th', { text: h }))));
@@ -612,7 +612,7 @@
   const curSec = () => { const v = parseInt($('q-section').value, 10); return Number.isInteger(v) ? v : undefined; };
   function fillSections(sel) {
     const s = $('q-section'); s.textContent = '';
-    paper.sections.forEach((sec, i) => s.appendChild(el('option', { value: String(i), text: 'Question ' + (i + 1) + ' · ' + (sec.title || 'Untitled') })));
+    paper.sections.forEach((sec, i) => s.appendChild(el('option', { value: String(i), text: 'Question ' + (i + 1) + ': ' + (sec.title || 'Untitled') })));
     const last = Math.max(0, paper.sections.length - 1);
     s.value = String(Math.min(Number.isInteger(sel) ? Math.max(0, sel) : last, last));
   }
@@ -710,7 +710,7 @@
     tot.className = 'aa-total ' + (sum === paper.target ? 'aa-ok' : sum > paper.target ? 'aa-bad' : 'aa-warn');
     const sp = $('p-spread'); sp.textContent = '';
     const marksAt = l => { let m = 0; paper.sections.forEach(s => s.qs.forEach(q => { if (q.type !== 'context' && l.includes(q.level)) m += q.marks; })); return m; };
-    const tile = (label, m, band) => el('div', { class: band ? 'aa-band' : '', text: label }, [el('b', { text: m + ' marks · ' + (sum ? Math.round(m / sum * 100) : 0) + '%' })]);
+    const tile = (label, m, band) => el('div', { class: band ? 'aa-band' : '', text: label }, [el('b', { text: m + ' marks, ' + (sum ? Math.round(m / sum * 100) : 0) + '%' })]);
     BANDS.forEach(b => sp.appendChild(tile(b.name, marksAt(b.levels), true)));
     LEVELS.forEach(l => sp.appendChild(tile(l, marksAt([l]), false)));
 
@@ -725,7 +725,7 @@
       const iin = el('input', { class: 'aa-in', 'aria-label': 'Section ' + (si + 1) + ' instruction', value: s.instruction || '', placeholder: 'Instruction (italic)' });
       iin.addEventListener('input', () => { s.instruction = iin.value; savePaper(); });
       card.appendChild(el('div', { class: 'aa-sec-head' }, [
-        el('div', { class: 'aa-sec-no', text: 'QUESTION ' + (si + 1) + ' · ' + mk(secMarks(s)) }),
+        el('div', { class: 'aa-sec-no', text: 'Question ' + (si + 1) + ': ' + mk(secMarks(s)) }),
         el('div', { class: 'aa-actions' }, [
           el('button', { class: 'aa-btn aa-btn--sm', type: 'button', 'aria-label': 'Move section up', text: '↑', onclick: () => moveIn(paper.sections, si, -1, () => { renderPaper(); fillSections(si - 1); }) }),
           el('button', { class: 'aa-btn aa-btn--sm', type: 'button', 'aria-label': 'Move section down', text: '↓', onclick: () => moveIn(paper.sections, si, 1, () => { renderPaper(); fillSections(si + 1); }) }),
@@ -738,7 +738,7 @@
       card.appendChild(el('div', { class: 'aa-row' }, [tin, iin]));
       if (!s.qs.length) card.appendChild(el('div', { class: 'aa-empty-hint', text: 'No questions in this section yet.' }));
       s.qs.forEach((q, qi) => {
-        const label = q.type === 'context' ? 'Context note' : nums[qi] + ' · [' + q.marks + '] · ' + TYPE_LABEL[q.type] + ' · ' + q.level;
+        const label = q.type === 'context' ? 'Context note' : nums[qi] + ' [' + q.marks + '] ' + TYPE_LABEL[q.type] + ', ' + q.level;
         const item = el('div', { class: 'aa-list-item' }, [
           el('div', { class: 'aa-who', text: label }),
           el('div', { class: 'aa-txt', text: (q.heading ? q.heading + '\n' : '') + q.text })
