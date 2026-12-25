@@ -31,7 +31,7 @@
   };
   // Tools without fixed lesson ids: "carry on" opens the tool.
   var TOOLS = { 'code-conjurer': ['Code Conjurer', '/code-conjurer.html'], 'java-genie': ['Java Genie', '/java-genie.html'], 'web-wizard': ['Web Wizard', '/web-wizard.html'],
-    'ai-oracle': ['AI Oracle', '/ai-oracle.html'], 'drawing-druid': ['Drawing Druid', '/drawing-druid.html'], 'robot-realm': ['Robot Realm', '/robot-realm/'],
+    'ai-oracle': ['AI Oracle', '/ai-oracle.html'], 'drawing-druid': ['Drawing Druid', '/drawing-druid/index.html'], 'robot-realm': ['Robot Realm', '/robot-realm/'],
     'spike-spellcaster': ['Spike Spellcaster', '/spike-spellcaster/'], 'model-mage': ['Model Mage', '/model-mage.html'] };
   var ID = { 'math-magician': 'mm', 'science-sage': 'ss', 'tech-tower': 'tt', 'computer-codex': 'cc' };
 

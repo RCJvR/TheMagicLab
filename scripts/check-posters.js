@@ -42,8 +42,10 @@ all.filter(r => !used.has(r)).forEach(r => bad.push('lesson without a poster: ' 
 const key = s => { let n = 0; return s.replace(/\d+(?:[ \u00a0]\d{3})*(?:,\d+)?/g, () => '{' + (++n) + '}'); };
 const slots = s => (s.match(/\{\d+\}/g) || []).sort().join();
 let drawings = new Set(), missing = new Set();
-for (const gr in T) for (const k in T[gr]) for (const t of T[gr][k]) {
-  if (!AF.names[t[0]]) missing.add('name: ' + t[0]);
+const front = [...fs.readFileSync('drawing-druid/index.html', 'utf8').matchAll(/<a href="([^"]+)" data-g="[\d ]+" data-n="\w+" data-d="([^"]+)" data-v="([\d.]+)" data-af="([^"]+)"/g)]; // the front page of Drawing Druid
+front.forEach(m => { if (!fs.existsSync('drawing-druid/' + m[1])) bad.push('no such chapter: ' + m[1]); }); if (!front.length) bad.push('no chapters found on drawing-druid/index.html');
+for (const t of [...Object.values(T).flatMap(g => Object.values(g).flat()), ...front.map(m => [null, m[2]])]) {
+  if (t[0] && !AF.names[t[0]]) missing.add('name: ' + t[0]);
   if (drawings.has(t[1])) continue; drawings.add(t[1]);
   const f = P.drawing(t[1]); if (!f) { bad.push('no drawing: ' + t[1]); continue; }
   for (let i = 0; i <= 200; i++) {

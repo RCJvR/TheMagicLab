@@ -359,6 +359,29 @@ Object.assign(N,{
 norm:p=>{const k=step(p,3),D=[['Aisha','Ms Naidoo'],['Bongani','Ms Naidoo'],['Chloe','Mr Botha'],['Dian','Ms Naidoo']];let s='';if(k<2)D.forEach((d,i)=>{const y=70+i*66,on=k==1&&d[1]=='Ms Naidoo';s+=rc(12,y,120,54,INK)+TX(24,y+34,d[0],20,GR,'start')+rc(136,y,152,54,on?PAPER:INK,INK,3)+TX(148,y+34,d[1],20,on?DK:GR,'start')});else{D.forEach((d,i)=>{const y=70+i*66,t=d[1]=='Mr Botha'?1:0;s+=ln(150,y+27,200,t?265:135,4)+rc(12,y,98,54,INK)+TX(22,y+34,d[0],19,GR,'start')+rc(112,y,38,54,PAPER,INK,3)+TX(131,y+35,t+1,22,DK)});[['1','Naidoo'],['2','Botha']].forEach((t,i)=>s+=rc(188,108+i*130,30,54,PAPER,INK,3)+TX(203,143+i*130,t[0],22,DK)+rc(218,108+i*130,72,54,INK)+TX(254,142+i*130,t[1],18,GR))}return[s,['One big table with learners and their teachers. It works, but look again.','Ms Naidoo is stored three times. If the name changes, you must find and fix every copy.','Two tables: each teacher is stored once, with a key. Every learner simply points to that key.'][k]]}
 });
 
+/* The front page of Drawing Druid: the PAT, the course drawings and the resources. */
+Object.assign(N,{
+pat:p=>{const k=step(p,5),st=(x,y,z,o='',c=INK,w=6)=>ph(`M${x-60*z} ${y-70*z}H${x+60*z}V${y-56*z}H${x-60*z}ZM${x-44*z} ${y-56*z}L${x-54*z} ${y+70*z}M${x+44*z} ${y-56*z}L${x+54*z} ${y+70*z}M${x-50*z} ${y+18*z}H${x+50*z}`,'none',c,w,o);let s='';
+ if(k==0)s=st(135,180,1.15,'stroke-dasharray="10 12"')+ln(228,248,272,298,16)+ci(196,212,46,PAPER,INK,9)+TX(196,232,'?',58,DK);
+ if(k==1)s=rc(14,84,84,150,'none',INK,4)+rc(108,84,84,150,PAPER,INK,4)+rc(202,84,84,150,'none',INK,4)+st(150,160,.56,'',DK,5)+ph('M28 130H84V138H28ZM56 138V198M34 206L56 190L78 206','none',INK,5)+ph('M216 118H272V126H216ZM222 126V204M266 126V204M222 150H266M222 176H266','none',INK,5);
+ if(k==2)s=st(160,180,1.1)+[[94,82,226,82,1],[60,103,60,257,0]].map(l=>ln(l[0],l[1],l[2],l[3],2.5,PAPER)+(l[4]?poly([[94,82],[108,77],[108,87]],PAPER,PAPER,1)+poly([[226,82],[212,77],[212,87]],PAPER,PAPER,1):poly([[60,103],[55,117],[65,117]],PAPER,PAPER,1)+poly([[60,257],[55,243],[65,243]],PAPER,PAPER,1))).join('')+ln(94,74,94,98,1.8)+ln(226,74,226,98,1.8)+ln(52,103,90,103,1.8)+ln(52,257,96,257,1.8);
+ if(k==3)s=st(92,180,.95)+rng(3,i=>rc(186,96+i*56,42,42,i==2?'none':PAPER,INK,4)+(i<2?ph(`M196 ${117+i*56}l8 9l15 -19`,'none',DK,6):ph('M197 219l20 20m0 -20l-20 20','none',INK,6))+ln(240,117+i*56,284,117+i*56,6)).join('');
+ if(k==4)s=[2,1,0].map(i=>rc(38+i*20,82+i*14,190,140,i?'none':PAPER,INK,5)).join('')+rc(38,82,190,140,PAPER,INK,5)+st(110,150,.62,'',DK,5)+rc(160,190,68,32,'none',DK,4)+ln(168,206,218,206,4,DK);
+ s+=ln(50,312,250,312,5)+rng(5,i=>ci(50+i*50,312,i==k?15:9,i==k?PAPER:INK,INK,5)).join('');
+ return[s,['Investigate: research products, materials, safety and cost, and name the exact problem before you design.','Design: at least three different ideas, each sketched clearly by hand.','Make: the full set of accurate instrument or CAD drawings of the best idea.','Evaluate: compare your solution with the brief, and say honestly what works and what does not.','Communicate: present everything, from the research and sketches to the drawings and your evaluation.'][k]]},
+sheet:p=>{const k=step(p,8),M=[0,12,22,32,38,44,48,50],c=i=>k==i?PAPER:INK,h='stroke-dasharray="9 7"';let s=rc(12,64,276,274,'none',INK,3)+ln(12,306,288,306,3);
+ if(k>=5)s+=[[28,170,28,200],[163,170,163,200],[166,202,196,202],[166,262,196,262],[166,292,196,292],[163,92,238,92],[163,167,198,167]].slice(0,5).map(l=>ln(...l,1.8,k==5?PAPER:INK)).join('');
+ if(k>=1)s+=ph('M28 292V202H65V262H163V292Z','none',c(1),k==7?6:5);
+ if(k>=2)s+=ph('M28 92H163V167H28ZM65 92V167','none',c(2),k==7?6:5)+ci(118,129.5,15,'none',c(2),k==7?6:5);
+ if(k>=3)s+=ph('M198 202H273V292H198ZM198 262H273','none',c(3),k==7?6:5);
+ if(k>=4)s+=ph('M103 262V292M133 262V292M220 262V292M251 262V292','none',c(4),3.5,h);
+ if(k>=6)s+=ci(226,322,10,'none',c(6),3)+ci(226,322,5,'none',c(6),3)+ph('M248 317L272 312V332L248 327Z','none',c(6),3)+ln(24,322,120,322,5,c(6));
+ s+=TX(236,140,M[k],62,k?PAPER:INK)+TX(236,170,'/ 50',26);
+ return[s,k?`${['','The front view earns 12 marks','The top view adds 10 marks','The right view adds 10 marks','Hidden detail adds 6 marks','Views that line up add 6 marks','The projection symbol and labels add 4 marks','Correct line types and neat work add the last 2 marks'][k]}. That makes ${M[k]} of the 50 in the rubric.`:'A blank sheet. This rubric, for three views of a bracket, has 50 marks, and you see it before you start.']},
+gons:p=>{const n=[3,4,5,6,8][step(p,5)],a=360/n,R=118,q=rng(n,i=>[150+R*Math.sin((i-.5)*a*Math.PI/180),204-R*Math.cos((i-.5)*a*Math.PI/180)]);let s=ci(150,204,R,'none',INK,2)+poly([[150,204],q[0],q[1]],PAPER,INK,3)+poly(q,'none',INK,8);q.forEach(v=>s+=ln(150,204,...v,2));const y=204-R*Math.cos(a*Math.PI/360)*(n==3?.42:.6);
+ return[s+dot(150,204,6)+TX(150,y+8,a+'°',n==8?20:24,DK),`A regular ${{3:'triangle',4:'square',5:'pentagon',6:'hexagon',8:'octagon'}[n]} has ${n} equal sides, so each side takes 360° ÷ ${n} = ${a}° at the centre of its circle.`]}
+});
+
 /* How AI works (AI Oracle). 'ai:0' to 'ai:8', in the order of its nine lessons. The first three are small models that really learn or count. */
 const lrn=(()=>{const f=i=>{const q=Math.sin(i*127.1+11.7)*43758.5453;return q-Math.floor(q)},D=[];for(let i=0;D.length<44;i++){const x=f(i*2)*2-1,y=f(i*2+1)*2-1,d=y-.55*x+.12;if(Math.abs(d)>.13)D.push([x,y,d>0?1:-1])}
  let w=[.1,.8,-.15];const W=[w],M=[0];D.forEach(([x,y,t])=>{const wrong=(w[0]+w[1]*x+w[2]*y)*t<=0;if(wrong)w=[w[0]+.22*t,w[1]+.62*t*x,w[2]+.62*t*y];W.push(w);M.push(M[M.length-1]+(wrong?1:0))});return{D,W,M}})();

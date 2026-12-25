@@ -224,7 +224,7 @@
           <button type="button" class="mw-tab" role="tab" data-who="teach">For teachers</button>
         </div>
         <ol aria-live="polite"></ol>
-        <div class="mw-foot"><span class="mw-note">Open this again with the ? button at the top. Questions? <a href="mailto:ruhan@themagiclab.co.za?subject=${encodeURIComponent('The Magic Lab - ' + cfg.name)}">Email us</a>.</span><button type="button" class="mw-go">Got it</button></div>
+        <div class="mw-foot"><span class="mw-note">Open this again with the ${document.getElementById('hp') ? 'Help' : '?'} button at the top. Questions? <a href="mailto:ruhan@themagiclab.co.za?subject=${encodeURIComponent('The Magic Lab - ' + cfg.name)}">Email us</a>.</span><button type="button" class="mw-go">Got it</button></div>
       </div>`;
     const list = ov.querySelector('ol');
     function paint() {
