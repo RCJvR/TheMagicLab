@@ -79,7 +79,7 @@
     wrap.innerHTML = `
       <div class="mmr-head">
         <div>
-          <div class="mmr-title">Math Magician results</div>
+          <h2 class="mmr-title">Math Magician results</h2>
           <div class="mmr-sub">Practice by learners in this class while signed in. A topic is weak below ${MASTERY}% over the learner's last 12 answers.</div>
         </div>
         <div class="mmr-grades" role="group" aria-label="Grade">
@@ -118,12 +118,12 @@
             </li>`; }).join('')}</ol>` : `<p class="mmr-note">No topic is below ${MASTERY}% for the class.</p>`}
         </section>
       </div>`}
-      <div class="mmr-table-wrap">
+      <div class="mmr-table-wrap" tabindex="0" role="region" aria-label="Math Magician results for each learner">
         <table class="student-table mmr-table">
           <thead><tr>
             <th>Learner <span class="mmr-th-note">weakest first</span></th>
             <th>Topics done</th><th>Answered</th><th>Accuracy</th><th>Time</th>
-            <th>K · R · C · P</th><th>Weak topics</th><th>Last practised</th>
+            <th class="mmr-lv" title="Percentage right at each CAPS level: knowledge, routine, complex, problem solving"><span>K</span><span>R</span><span>C</span><span>P</span></th><th>Weak topics</th><th>Last practised</th>
           </tr></thead>
           <tbody>${stats.map(x => {
             const name = x.s.display_name || x.s.email?.split('@')[0] || 'Learner';
@@ -135,7 +135,7 @@
               <td class="mmr-num">${x.n || '—'}</td>
               <td class="mmr-num">${x.acc == null ? '—' : `<span class="mmr-pill mmr-${tone(x.acc)}">${x.acc}%</span>`}</td>
               <td class="mmr-num">${window.MLTeacherDur ? MLTeacherDur(x.secs) : '—'}</td>
-              <td class="mmr-num mmr-lv">${LEVELS.map(([k, name]) => { const v = x.levels[k]; const p = v ? pct(v[0], v[1]) : null; return `<span class="mmr-${tone(p)}" title="${name}: ${v ? `${v[0]} of ${v[1]}` : 'none yet'}">${p == null ? '·' : p}</span>`; }).join('')}</td>
+              <td class="mmr-num mmr-lv">${LEVELS.map(([k, name]) => { const v = x.levels[k]; const p = v ? pct(v[0], v[1]) : null; return `<span class="mmr-${tone(p)}" title="${name}: ${v ? `${v[0]} of ${v[1]}` : 'none yet'}">${p == null ? '–' : p}</span>`; }).join('')}</td>
               <td>${x.weak.length ? `<span class="mmr-weak-list">${x.weak.slice(0, 3).map(w => `<span class="mmr-chip" title="${w.p}% over the last ${w.n} answers">${esc(topicName(g, w.tid).name)}</span>`).join('')}${x.weak.length > 3 ? `<span class="mmr-more">+${x.weak.length - 3}</span>` : ''}</span>` : (x.n ? '<span class="mmr-none">None</span>' : '—')}</td>
               <td class="mmr-when${stale ? ' stale' : ''}">${when || 'Never'}</td>
             </tr>`; }).join('')}</tbody>

@@ -482,7 +482,7 @@
       const first = S.days.map(d => d.periods[pi]).find(x => x && !x.brk);
       if (!first) continue; // a break on every day that has this period
       t.appendChild(el('tr', {}, [el('th', { text: first.label })].concat(S.days.map((_, d) => {
-        if (!usable(d, pi)) return el('td', { class: 'aa-c', text: '·' });
+        if (!usable(d, pi)) return el('td', { class: 'aa-c', text: '–' });
         const k = d + '-' + pi, c = el('input', { type: 'checkbox', 'aria-label': teacher.name + ' available ' + dayName(d) + ' period ' + periodAt(d, pi).label }); c.checked = !teacher.off.includes(k);
         c.addEventListener('change', () => { teacher.off = c.checked ? teacher.off.filter(x => x !== k) : teacher.off.concat(k); save(); });
         return el('td', { class: 'aa-c' }, [c]);
@@ -643,7 +643,7 @@
       const L = byId(S.lessons, sel.kind === 'placed' ? (u && u.lesson) : sel.lesson);
       if (!L) sel = null;
       else host.appendChild(el('div', { class: 'aa-card aa-tt-selbar' }, [
-        el('div', { text: 'Selected: ' + (byId(S.subjects, L.subject) || {}).name + ' · ' + cNames(L) + ' · ' + ((byId(S.teachers, L.teacher) || {}).name || 'no teacher') + (sel.kind === 'placed' ? '' : ' (not placed)') + '. Green cells are free for it: click one to ' + (sel.kind === 'placed' ? 'move it there.' : 'place it there.') }),
+        el('div', { text: 'Selected: ' + (byId(S.subjects, L.subject) || {}).name + ', ' + cNames(L) + ', ' + ((byId(S.teachers, L.teacher) || {}).name || 'no teacher') + (sel.kind === 'placed' ? '' : ' (not placed)') + '. Green cells are free for it: click one to ' + (sel.kind === 'placed' ? 'move it there.' : 'place it there.') }),
         el('div', { class: 'aa-actions' }, [
           sel.kind === 'placed' ? btn(u && u.locked ? 'Unlock' : 'Lock in place', () => { const p = S.placed.find(x => x.id === sel.id); if (p) { p.locked = !p.locked; save(); renderGrid(); } }, 'aa-btn--sm') : el('span'),
           sel.kind === 'placed' ? btn('Take off the timetable', () => { S.placed = S.placed.filter(x => x.id !== sel.id); sel = null; save(); renderAll(); }, 'aa-btn--sm') : el('span'),
@@ -656,7 +656,7 @@
     host.appendChild(wrap);
     if (up.length) {
       const c = el('div', { class: 'aa-card' }, [el('div', { class: 'aa-sec-no', text: 'NOT YET PLACED (' + up.length + ')' })]);
-      up.forEach(x => { const L = byId(S.lessons, x.lesson); c.appendChild(el('div', { class: 'aa-att-row' }, [el('div', { text: (byId(S.subjects, L.subject) || {}).name + ' · ' + cNames(L) + ' · ' + ((byId(S.teachers, L.teacher) || {}).name || 'no teacher') + (x.len === 2 ? ' · double' : '') }), btn('Find a slot', () => { sel = { kind: 'unplaced', lesson: x.lesson, len: x.len }; renderGrid(); }, 'aa-btn--sm')])); });
+      up.forEach(x => { const L = byId(S.lessons, x.lesson); c.appendChild(el('div', { class: 'aa-att-row' }, [el('div', { text: (byId(S.subjects, L.subject) || {}).name + ', ' + cNames(L) + ', ' + ((byId(S.teachers, L.teacher) || {}).name || 'no teacher') + (x.len === 2 ? ' · double' : '') }), btn('Find a slot', () => { sel = { kind: 'unplaced', lesson: x.lesson, len: x.len }; renderGrid(); }, 'aa-btn--sm')])); });
       host.appendChild(c);
     }
     renderIssues(host);

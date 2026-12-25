@@ -24,7 +24,7 @@
         .eq('kind', 'written').in('class_id', classes.map(c => c.id));
       if (error) { host.innerHTML = '<div class="empty-state"><h3>Could not load written tasks</h3><p>' + esc(error.message) + '</p></div>'; return; }
       if (!tasks.length) {
-        host.innerHTML = '<div class="empty-state"><h3>No written tasks yet</h3><p>Set one with "+ New written task". Learners write online or upload a PDF or photos, and you mark it here.</p></div>';
+        host.innerHTML = '<div class="empty-state"><h3>No written tasks yet</h3><p>Set one with New written task. Learners write online or upload a PDF or photos, and you mark it here.</p></div>';
         return;
       }
       const ids = tasks.map(t => t.id);
@@ -49,28 +49,28 @@
 
       const toMark = rows.reduce((n, r) => n + r.toMark, 0), unreturned = rows.reduce((n, r) => n + r.unreturned, 0);
       $('gg-tab-summary').textContent = toMark || unreturned
-        ? [toMark ? toMark + ' piece' + (toMark === 1 ? '' : 's') + ' to mark' : '', unreturned ? unreturned + ' marked but not returned' : ''].filter(Boolean).join(' · ')
+        ? [toMark ? toMark + ' piece' + (toMark === 1 ? '' : 's') + ' to mark' : '', unreturned ? unreturned + ' marked but not returned' : ''].filter(Boolean).join(', ')
         : 'Nothing waiting to be marked.';
       const now = Date.now();
       host.innerHTML = rows.map(r => {
         const t = r.t, cls = byClass[t.class_id], past = t.due_at && new Date(t.due_at).getTime() < now;
         const pct = r.learners ? Math.round(r.handed / r.learners * 100) : 0;
         const mode = t.submission_mode === 'upload' ? 'PDF or photos' : t.submission_mode === 'either' ? 'online or upload' : 'written online';
-        const status = r.toMark ? '<span class="assign-score" style="color:var(--warn,#f5b23d)">' + r.toMark + ' to mark</span>'
+        const status = r.toMark ? '<span class="assign-score" data-tone="warn">' + r.toMark + ' to mark</span>'
           : r.unreturned ? '<span class="assign-score">' + r.unreturned + ' ready to return</span>'
-          : r.handed ? '<span class="assign-score" style="color:var(--good,#4acf7f)">all marked</span>' : '';
+          : r.handed ? '<span class="assign-score" data-tone="good">all marked</span>' : '';
         return '<div class="assignment-card">' +
           '<div class="assignment-card-top"><div>' +
-            '<div class="assignment-title">' + esc(t.title) + '</div>' +
-            '<div class="assignment-meta"><span>' + esc(cls ? cls.name : 'Class') + '</span><span>· ' + esc(String(t.total_marks)) + ' marks</span><span>· ' + mode + '</span>' +
+            '<h3 class="assignment-title">' + esc(t.title) + '</h3>' +
+            '<div class="assignment-meta"><span>' + esc(cls ? cls.name : 'Class') + '</span><span>' + esc(String(t.total_marks)) + ' marks</span><span>' + mode + '</span>' +
               (t.due_at ? '<span class="assignment-due' + (past && r.handed < r.learners ? ' overdue' : '') + '">' + (past ? 'Was due ' : 'Due ') + esc(when(t.due_at)) + '</span>' : '') + '</div>' +
           '</div><div class="assignment-actions">' +
-            '<a class="assign-detail-toggle" style="text-decoration:none" href="grimoire-mark.html?a=' + encodeURIComponent(t.id) + '">Mark</a>' +
-            '<a class="assign-detail-toggle" style="text-decoration:none" href="grimoire-set.html?a=' + encodeURIComponent(t.id) + '">Edit</a>' +
+            '<a class="assign-detail-toggle" href="grimoire-mark.html?a=' + encodeURIComponent(t.id) + '">Mark</a>' +
+            '<a class="assign-detail-toggle" href="grimoire-set.html?a=' + encodeURIComponent(t.id) + '">Edit</a>' +
             '<button type="button" class="assign-detail-toggle" data-copy-link="' + esc(t.id) + '">Copy link</button>' +
           '</div></div>' +
           '<div class="assignment-progress-row"><div class="assignment-progress-bar"><div class="assignment-progress-fill" style="width:' + pct + '%"></div></div>' +
-            '<div class="assignment-progress-label">' + r.handed + '/' + r.learners + ' handed in · ' + r.marked + ' marked · ' + r.returned + ' returned' + (status ? ' · ' + status : '') + '</div></div>' +
+            '<div class="assignment-progress-label">' + r.handed + ' of ' + r.learners + ' handed in, ' + r.marked + ' marked, ' + r.returned + ' returned' + (status ? '. ' + status : '') + '</div></div>' +
         '</div>';
       }).join('');
     })().finally(() => { loading = null; });

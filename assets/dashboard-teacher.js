@@ -13,12 +13,12 @@ const TRAINING_MODULES = {
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="coffee" style="width:15px;height:15px;flex-shrink:0"></i>What is Java?</h4>
+            <h4>What is Java?</h4>
             <p>Java is a <strong>general-purpose programming language</strong> first released in 1995. It's one of the most widely-used languages in the world — powering Android apps, banking systems, and enterprise software. The South African CAPS and IEB IT curricula specify Java for Grades 10–12, and Java Genie introduces it visually for Grades 8–9.</p>
             <p>The key idea: Java code is written by humans in text form, then <strong>compiled</strong> (translated) into bytecode that a computer can run. Your learners don't need to know how that works — they just need to know that their code does something.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="compass" style="width:15px;height:15px;flex-shrink:0"></i>Why Turtle Graphics?</h4>
+            <h4>Why Turtle Graphics?</h4>
             <p>Turtle graphics is a drawing method where a "turtle" (a cursor) moves around a screen following your instructions. It's used because:</p>
             <ul>
               <li><strong>Immediate feedback</strong> — learners type code and instantly see a shape drawn</li>
@@ -29,13 +29,13 @@ const TRAINING_MODULES = {
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Start with a demo, not instructions.</strong> Open Java Genie, run the first example, and let learners watch the turtle draw. Ask: "What do you think the code is doing?" before explaining anything. Curiosity first.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the mental model.</strong> Tell learners: "The turtle starts in the middle, facing right. Every command you give it moves or turns it. You're giving it directions like a GPS."</div>
+          <div class="teaching-tip"><strong>Start with a demo, not instructions.</strong> Open Java Genie, run the first example, and let learners watch the turtle draw. Ask: "What do you think the code is doing?" before explaining anything. Curiosity first.</div>
+          <div class="teaching-tip"><strong>Teach the mental model.</strong> Tell learners: "The turtle starts in the middle, facing right. Every command you give it moves or turns it. You're giving it directions like a GPS."</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"My code doesn't do anything."</strong> They probably forgot to click Run, or have a syntax error. Java is case-sensitive — <code>Forward(100)</code> ≠ <code>forward(100)</code>. Check capitals first.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusion between degrees and distance.</strong> <code>turn(90)</code> turns 90 degrees — it doesn't move. <code>forward(100)</code> moves 100 pixels. Learners mix these up constantly in the first session.</div>
+          <div class="mistake-block"><strong>"My code doesn't do anything."</strong> They probably forgot to click Run, or have a syntax error. Java is case-sensitive — <code>Forward(100)</code> ≠ <code>forward(100)</code>. Check capitals first.</div>
+          <div class="mistake-block"><strong>Confusion between degrees and distance.</strong> <code>turn(90)</code> turns 90 degrees — it doesn't move. <code>forward(100)</code> moves 100 pixels. Learners mix these up constantly in the first session.</div>
         </div>
       `
     },
@@ -48,7 +48,7 @@ const TRAINING_MODULES = {
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="package" style="width:15px;height:15px;flex-shrink:0"></i>What is a variable?</h4>
+            <h4>What is a variable?</h4>
             <p>A variable is a <strong>named box that stores a value</strong>. In Java, every variable has a <strong>type</strong> that tells it what kind of value it can hold. The most common types learners will use:</p>
             <ul>
               <li><code>int</code> — whole numbers (e.g. <code>int sides = 4;</code>)</li>
@@ -58,7 +58,7 @@ const TRAINING_MODULES = {
             </ul>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="file-text" style="width:15px;height:15px;flex-shrink:0"></i>Declaration syntax</h4>
+            <h4>Declaration syntax</h4>
             <p>Java requires you to declare the type before the name. The format is always: <code>type name = value;</code></p>
           </div>
           <div class="code-example">
@@ -70,14 +70,14 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use a physical analogy.</strong> Hold up a box and say: "This box is called <em>size</em>. Right now it holds the number 100. I can look inside the box, I can change what's in it, but I can't change its label." The label = variable name. The contents = value.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Change variables, watch shapes change.</strong> Write a square using a variable for the side length, then ask learners to change just that one number. They'll see the square grow or shrink and instantly understand why variables are useful.</div>
+          <div class="teaching-tip"><strong>Use a physical analogy.</strong> Hold up a box and say: "This box is called <em>size</em>. Right now it holds the number 100. I can look inside the box, I can change what's in it, but I can't change its label." The label = variable name. The contents = value.</div>
+          <div class="teaching-tip"><strong>Change variables, watch shapes change.</strong> Write a square using a variable for the side length, then ask learners to change just that one number. They'll see the square grow or shrink and instantly understand why variables are useful.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting the semicolon.</strong> Java requires <code>;</code> at the end of most lines. This causes syntax errors that look confusing. Teach learners to check for missing semicolons first when they get an error.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using a variable before declaring it.</strong> <code>forward(size);</code> before <code>int size = 100;</code> will fail. Java reads top to bottom.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assigning the wrong type.</strong> <code>int name = "Java";</code> will error — text belongs in a <code>String</code>. Teach learners to match the type to what they're storing.</div>
+          <div class="mistake-block"><strong>Forgetting the semicolon.</strong> Java requires <code>;</code> at the end of most lines. This causes syntax errors that look confusing. Teach learners to check for missing semicolons first when they get an error.</div>
+          <div class="mistake-block"><strong>Using a variable before declaring it.</strong> <code>forward(size);</code> before <code>int size = 100;</code> will fail. Java reads top to bottom.</div>
+          <div class="mistake-block"><strong>Assigning the wrong type.</strong> <code>int name = "Java";</code> will error — text belongs in a <code>String</code>. Teach learners to match the type to what they're storing.</div>
         </div>
       `
     },
@@ -90,7 +90,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="repeat" style="width:15px;height:15px;flex-shrink:0"></i>Why loops?</h4>
+            <h4>Why loops?</h4>
             <p>A loop lets you <strong>repeat a block of code</strong> without writing it out multiple times. Without loops, drawing a square requires four <code>forward</code> and four <code>turn</code> calls. With a loop, it's two lines inside a repeat.</p>
           </div>
           <div class="concept-block">
@@ -119,15 +119,15 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Act it out physically.</strong> Tell a learner: "Stand up. Take 1 step forward and turn 90 degrees. Repeat that until you've done it 4 times." They just ran a for loop. Then say: "Now let's write that in code."</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Change the number, watch what happens.</strong> Ask learners to change <code>4</code> to <code>6</code> in the loop condition. A hexagon appears. Change it to <code>3</code> — triangle. This shows the power of loops immediately.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the for loop first.</strong> Most turtle graphics challenges use a known count. Introduce while loops only once learners are comfortable with for loops.</div>
+          <div class="teaching-tip"><strong>Act it out physically.</strong> Tell a learner: "Stand up. Take 1 step forward and turn 90 degrees. Repeat that until you've done it 4 times." They just ran a for loop. Then say: "Now let's write that in code."</div>
+          <div class="teaching-tip"><strong>Change the number, watch what happens.</strong> Ask learners to change <code>4</code> to <code>6</code> in the loop condition. A hexagon appears. Change it to <code>3</code> — triangle. This shows the power of loops immediately.</div>
+          <div class="teaching-tip"><strong>Teach the for loop first.</strong> Most turtle graphics challenges use a known count. Introduce while loops only once learners are comfortable with for loops.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>The infinite loop.</strong> Forgetting <code>i++</code> (or writing <code>i--</code>) means the loop condition never becomes false and the program freezes. Java Genie has a stop button for exactly this. Tell learners about it before they hit it.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Off-by-one errors.</strong> <code>i &lt; 4</code> runs 4 times (0,1,2,3). <code>i &lt;= 4</code> runs 5 times. This confuses learners. Tip: start counting from 0 and use <code>&lt;</code> not <code>&lt;=</code> as the default.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Missing curly braces.</strong> <code>{ }</code> define what's inside the loop. Without them, only the very next line repeats. Teach learners to always use braces even for a single line.</div>
+          <div class="mistake-block"><strong>The infinite loop.</strong> Forgetting <code>i++</code> (or writing <code>i--</code>) means the loop condition never becomes false and the program freezes. Java Genie has a stop button for exactly this. Tell learners about it before they hit it.</div>
+          <div class="mistake-block"><strong>Off-by-one errors.</strong> <code>i &lt; 4</code> runs 4 times (0,1,2,3). <code>i &lt;= 4</code> runs 5 times. This confuses learners. Tip: start counting from 0 and use <code>&lt;</code> not <code>&lt;=</code> as the default.</div>
+          <div class="mistake-block"><strong>Missing curly braces.</strong> <code>{ }</code> define what's inside the loop. Without them, only the very next line repeats. Teach learners to always use braces even for a single line.</div>
         </div>
       `
     },
@@ -140,7 +140,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="wrench" style="width:15px;height:15px;flex-shrink:0"></i>What is a method?</h4>
+            <h4>What is a method?</h4>
             <p>A method is a <strong>named block of code that does one specific thing</strong>. Once written, you can call it by name as many times as you like. This avoids repeating the same code and makes programs easier to read.</p>
             <p>In Java Genie, think of methods as teaching the turtle a new trick: you define it once, then call it whenever you want the trick performed.</p>
           </div>
@@ -161,14 +161,14 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the cooking analogy.</strong> A method is like a recipe. "To make toast: put bread in toaster, wait, remove bread, butter it." You don't re-explain the toast recipe every time — you just say "make toast." Methods work the same way.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Show the duplication problem first.</strong> Have learners copy-paste their square code 3 times to draw 3 squares. Then show them how one method with a parameter makes it 3 short lines instead of 12. The motivation becomes obvious.</div>
+          <div class="teaching-tip"><strong>Use the cooking analogy.</strong> A method is like a recipe. "To make toast: put bread in toaster, wait, remove bread, butter it." You don't re-explain the toast recipe every time — you just say "make toast." Methods work the same way.</div>
+          <div class="teaching-tip"><strong>Show the duplication problem first.</strong> Have learners copy-paste their square code 3 times to draw 3 squares. Then show them how one method with a parameter makes it 3 short lines instead of 12. The motivation becomes obvious.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Calling a method before defining it.</strong> Unlike variables, method order matters less in Java — but within the context of Java Genie, keep definitions at the top for clarity.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting parameters vs arguments.</strong> The <em>parameter</em> is the placeholder in the definition (<code>int size</code>). The <em>argument</em> is the actual value when calling (<code>100</code>). Learners often confuse these terms.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i><code>void</code> vs return types.</strong> At this level keep everything <code>void</code> (the method does something but gives nothing back). Return types come in Grade 10+.</div>
+          <div class="mistake-block"><strong>Calling a method before defining it.</strong> Unlike variables, method order matters less in Java — but within the context of Java Genie, keep definitions at the top for clarity.</div>
+          <div class="mistake-block"><strong>Forgetting parameters vs arguments.</strong> The <em>parameter</em> is the placeholder in the definition (<code>int size</code>). The <em>argument</em> is the actual value when calling (<code>100</code>). Learners often confuse these terms.</div>
+          <div class="mistake-block"><strong><code>void</code> vs return types.</strong> At this level keep everything <code>void</code> (the method does something but gives nothing back). Return types come in Grade 10+.</div>
         </div>
       `
     },
@@ -181,27 +181,27 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">A suggested 60-minute lesson structure</div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 0–10: Hook</h4>
+            <h4>Minutes 0–10: Hook</h4>
             <p>Open Java Genie on the projector. Run one of the examples (the spiral or star pattern works well). Ask: "Who can guess what the code does before I show them?" Take 2–3 guesses. Then reveal and run it.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 10–25: Teach the concept</h4>
+            <h4>Minutes 10–25: Teach the concept</h4>
             <p>Introduce the new concept (e.g. loops). Explain it, write a simple example on the board or live in Java Genie. Run it. Ask learners to predict what will change if you modify one number.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 25–50: Learner practice</h4>
+            <h4>Minutes 25–50: Learner practice</h4>
             <p>Give a specific challenge: "Draw a hexagon using a for loop." Walk the room. Help stuck learners with questions, not answers: "What does <code>i &lt; 4</code> control?" not "Change it to 6."</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 50–60: Share and reflect</h4>
+            <h4>Minutes 50–60: Share and reflect</h4>
             <p>Ask 2–3 learners to share their screens. Ask the class: "What did they do the same as you? What did they do differently?" Close with: "What was the hardest part today?"</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Differentiation strategies</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>For learners who finish early:</strong> "Now make it spiral outward" or "Add colour" or "Can you draw the South African flag using only turtle graphics?" Extension tasks keep fast finishers engaged without leaving others behind.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>For learners who are stuck:</strong> Pair them with a learner who's just finished, not your strongest programmer. Explaining it once is often better than having the concept explained to them.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>For learners with no home internet:</strong> The service worker caches Java Genie for offline use — learners can continue at home even without data once they've loaded it once on Wi-Fi.</div>
+          <div class="teaching-tip"><strong>For learners who finish early:</strong> "Now make it spiral outward" or "Add colour" or "Can you draw the South African flag using only turtle graphics?" Extension tasks keep fast finishers engaged without leaving others behind.</div>
+          <div class="teaching-tip"><strong>For learners who are stuck:</strong> Pair them with a learner who's just finished, not your strongest programmer. Explaining it once is often better than having the concept explained to them.</div>
+          <div class="teaching-tip"><strong>For learners with no home internet:</strong> The service worker caches Java Genie for offline use — learners can continue at home even without data once they've loaded it once on Wi-Fi.</div>
         </div>
       `
     },
@@ -214,7 +214,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">Assessment approaches for Java Genie work</div>
           <div class="concept-block">
-            <h4><i data-lucide="clipboard-list" style="width:15px;height:15px;flex-shrink:0"></i>Practical assessment — draw a shape</h4>
+            <h4>Practical assessment — draw a shape</h4>
             <p>Give learners a specification: "Draw a regular pentagon with side length 120 pixels, using a for loop and a variable for the side length." Assess on:</p>
             <ul>
               <li>Correct use of a variable (/3)</li>
@@ -223,18 +223,18 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
             </ul>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clipboard-list" style="width:15px;height:15px;flex-shrink:0"></i>Code reading assessment</h4>
+            <h4>Code reading assessment</h4>
             <p>Show learners a piece of code and ask them to predict the output, identify any errors, or describe in plain language what the code does. This tests understanding without requiring them to write from scratch — good for lower-ability learners or time-constrained assessments.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clipboard-list" style="width:15px;height:15px;flex-shrink:0"></i>Using the Magic Lab progress data</h4>
+            <h4>Using the Magic Lab progress data</h4>
             <p>The teacher dashboard shows you each learner's lesson completions, quiz scores, and code runs. You can use this as a participation grade or to identify learners who need extra support before a formal assessment.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">What NOT to assess at this level</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Don't penalise unconventional solutions.</strong> If a learner draws a square using four separate <code>forward</code>/<code>turn</code> calls instead of a loop — it works. Award marks for the output, then teach the loop approach as "a smarter way to do the same thing."</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Don't require perfect syntax under time pressure.</strong> Syntax errors happen to professional developers. A learner who understands the concept but typed <code>Forwrd</code> instead of <code>forward</code> deserves partial credit.</div>
+          <div class="mistake-block"><strong>Don't penalise unconventional solutions.</strong> If a learner draws a square using four separate <code>forward</code>/<code>turn</code> calls instead of a loop — it works. Award marks for the output, then teach the loop approach as "a smarter way to do the same thing."</div>
+          <div class="mistake-block"><strong>Don't require perfect syntax under time pressure.</strong> Syntax errors happen to professional developers. A learner who understands the concept but typed <code>Forwrd</code> instead of <code>forward</code> deserves partial credit.</div>
         </div>
       `
     },
@@ -250,12 +250,12 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="globe" style="width:15px;height:15px;flex-shrink:0"></i>What is HTML?</h4>
+            <h4>What is HTML?</h4>
             <p><strong>HTML (HyperText Markup Language)</strong> is the language that defines the <em>structure and content</em> of a web page. Every website you visit is built on HTML. It tells the browser: "here is a heading, here is a paragraph, here is an image."</p>
             <p>HTML is <strong>not</strong> a programming language — it doesn't do logic or calculations. It describes what should appear on screen using <strong>tags</strong>.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="tag" style="width:15px;height:15px;flex-shrink:0"></i>What is a tag?</h4>
+            <h4>What is a tag?</h4>
             <p>A tag is a label in angle brackets that marks up content. Most tags come in pairs — an opening tag and a closing tag (with a <code>/</code>).</p>
           </div>
           <div class="code-example">
@@ -264,7 +264,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
 &lt;<span class="kw">strong</span>&gt;This text is bold&lt;/<span class="kw">strong</span>&gt;
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="layout-template" style="width:15px;height:15px;flex-shrink:0"></i>The basic HTML structure</h4>
+            <h4>The basic HTML structure</h4>
             <p>Every valid HTML page has the same skeleton. Learners don't need to memorise this — Web Wizard provides it automatically — but they should understand what each part does.</p>
           </div>
           <div class="code-example">
@@ -281,13 +281,13 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Open a website and right-click → View Source.</strong> Show learners the raw HTML of a real website. It looks overwhelming, but finding the <code>&lt;h1&gt;</code> tag and matching it to the visible heading on screen makes it click immediately.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Live preview is the best teacher.</strong> Web Wizard's split-screen editor shows changes instantly. Tell learners: "Type something in the editor and watch the right side. That's your website."</div>
+          <div class="teaching-tip"><strong>Open a website and right-click → View Source.</strong> Show learners the raw HTML of a real website. It looks overwhelming, but finding the <code>&lt;h1&gt;</code> tag and matching it to the visible heading on screen makes it click immediately.</div>
+          <div class="teaching-tip"><strong>Live preview is the best teacher.</strong> Web Wizard's split-screen editor shows changes instantly. Tell learners: "Type something in the editor and watch the right side. That's your website."</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting to close tags.</strong> <code>&lt;p&gt;Hello</code> without <code>&lt;/p&gt;</code> often causes everything after it to be styled strangely. Teach learners to type both tags before filling in the content.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Putting content in the &lt;head&gt;.</strong> Learners write their text inside <code>&lt;head&gt;</code> and wonder why it doesn't appear. Everything visible belongs in <code>&lt;body&gt;</code>.</div>
+          <div class="mistake-block"><strong>Forgetting to close tags.</strong> <code>&lt;p&gt;Hello</code> without <code>&lt;/p&gt;</code> often causes everything after it to be styled strangely. Teach learners to type both tags before filling in the content.</div>
+          <div class="mistake-block"><strong>Putting content in the &lt;head&gt;.</strong> Learners write their text inside <code>&lt;head&gt;</code> and wonder why it doesn't appear. Everything visible belongs in <code>&lt;body&gt;</code>.</div>
         </div>
       `
     },
@@ -300,7 +300,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="palette" style="width:15px;height:15px;flex-shrink:0"></i>What is CSS?</h4>
+            <h4>What is CSS?</h4>
             <p><strong>CSS (Cascading Style Sheets)</strong> controls how HTML elements <em>look</em> — colour, size, font, spacing, position. HTML is the skeleton; CSS is the skin, clothes, and makeup.</p>
             <p>CSS rules have two parts: a <strong>selector</strong> (what to style) and <strong>declarations</strong> (how to style it).</p>
           </div>
@@ -334,13 +334,13 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Change one property at a time.</strong> Don't show a full CSS stylesheet to start. Change just <code>color</code> on a heading, watch it change in the preview, then add <code>font-size</code>. Incremental changes build understanding faster than showing the full picture.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Let them make it ugly.</strong> Give learners 5 minutes to make their page as ugly as possible using CSS. Bright green text on a yellow background. Comic Sans at 60px. This removes fear and teaches the properties through play.</div>
+          <div class="teaching-tip"><strong>Change one property at a time.</strong> Don't show a full CSS stylesheet to start. Change just <code>color</code> on a heading, watch it change in the preview, then add <code>font-size</code>. Incremental changes build understanding faster than showing the full picture.</div>
+          <div class="teaching-tip"><strong>Let them make it ugly.</strong> Give learners 5 minutes to make their page as ugly as possible using CSS. Bright green text on a yellow background. Comic Sans at 60px. This removes fear and teaches the properties through play.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Missing colons and semicolons.</strong> CSS syntax is <code>property: value;</code> — the colon is required, the semicolon ends the declaration. A missing semicolon breaks that style and the one after it. If every rule further down stops working, look for a missing <code>}</code>.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>American vs British spelling.</strong> CSS uses American English — <code>color</code> not <code>colour</code>. South African learners make this mistake constantly. Worth noting explicitly.</div>
+          <div class="mistake-block"><strong>Missing colons and semicolons.</strong> CSS syntax is <code>property: value;</code> — the colon is required, the semicolon ends the declaration. A missing semicolon breaks that style and the one after it. If every rule further down stops working, look for a missing <code>}</code>.</div>
+          <div class="mistake-block"><strong>American vs British spelling.</strong> CSS uses American English — <code>color</code> not <code>colour</code>. South African learners make this mistake constantly. Worth noting explicitly.</div>
         </div>
       `
     },
@@ -353,21 +353,21 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="link" style="width:15px;height:15px;flex-shrink:0"></i>Links</h4>
+            <h4>Links</h4>
             <p>The <code>&lt;a&gt;</code> (anchor) tag creates a clickable link. The destination goes in the <code>href</code> attribute.</p>
           </div>
           <div class="code-example">
 &lt;<span class="kw">a</span> <span class="str">href</span>=<span class="num">"https://themagiclab.co.za"</span>&gt;Visit The Magic Lab&lt;/<span class="kw">a</span>&gt;
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="image" style="width:15px;height:15px;flex-shrink:0"></i>Images</h4>
+            <h4>Images</h4>
             <p>The <code>&lt;img&gt;</code> tag embeds an image. It is <em>self-closing</em> (no closing tag). The <code>src</code> attribute is the image URL, and <code>alt</code> provides a text description for accessibility.</p>
           </div>
           <div class="code-example">
 &lt;<span class="kw">img</span> <span class="str">src</span>=<span class="num">"photo.jpg"</span> <span class="str">alt</span>=<span class="num">"A photo"</span> <span class="str">width</span>=<span class="num">"300"</span>&gt;
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="layers" style="width:15px;height:15px;flex-shrink:0"></i>Page structure with div and semantic tags</h4>
+            <h4>Page structure with div and semantic tags</h4>
             <p>Real web pages use <strong>containers</strong> to group content. <code>&lt;div&gt;</code> is the general-purpose container. Newer semantic tags describe the meaning of sections:</p>
             <ul>
               <li><code>&lt;header&gt;</code> — the top section (logo, nav)</li>
@@ -379,13 +379,13 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Build a simple personal profile page.</strong> A photo, a heading with their name, a paragraph about themselves, and a link to their favourite website. Learners engage more with content about themselves than abstract examples.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use free image URLs.</strong> Sites like <code>unsplash.com</code> provide free, direct-link images. No downloading or uploading required — learners can use a URL directly in <code>src</code>.</div>
+          <div class="teaching-tip"><strong>Build a simple personal profile page.</strong> A photo, a heading with their name, a paragraph about themselves, and a link to their favourite website. Learners engage more with content about themselves than abstract examples.</div>
+          <div class="teaching-tip"><strong>Use free image URLs.</strong> Sites like <code>unsplash.com</code> provide free, direct-link images. No downloading or uploading required — learners can use a URL directly in <code>src</code>.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Broken image paths.</strong> <code>src="myphoto.jpg"</code> only works if the image is in the same folder as the HTML file. For Web Wizard, use full URLs (https://...) to avoid this entirely.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Nesting tags incorrectly.</strong> <code>&lt;b&gt;&lt;i&gt;text&lt;/b&gt;&lt;/i&gt;</code> is wrong — you must close the most recently opened tag first: <code>&lt;b&gt;&lt;i&gt;text&lt;/i&gt;&lt;/b&gt;</code>.</div>
+          <div class="mistake-block"><strong>Broken image paths.</strong> <code>src="myphoto.jpg"</code> only works if the image is in the same folder as the HTML file. For Web Wizard, use full URLs (https://...) to avoid this entirely.</div>
+          <div class="mistake-block"><strong>Nesting tags incorrectly.</strong> <code>&lt;b&gt;&lt;i&gt;text&lt;/b&gt;&lt;/i&gt;</code> is wrong — you must close the most recently opened tag first: <code>&lt;b&gt;&lt;i&gt;text&lt;/i&gt;&lt;/b&gt;</code>.</div>
         </div>
       `
     },
@@ -398,26 +398,26 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">A suggested 60-minute lesson structure</div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 0–8: Show a real website's code</h4>
+            <h4>Minutes 0–8: Show a real website's code</h4>
             <p>Navigate to any simple website, right-click → View Page Source. Find the <code>&lt;h1&gt;</code> tag together. Ask: "Where does this text appear on the page?" This grounds the lesson in something real.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 8–20: Live demonstration in Web Wizard</h4>
+            <h4>Minutes 8–20: Live demonstration in Web Wizard</h4>
             <p>Open Web Wizard on the projector. Use the HTML tab to type a basic page structure, narrating as you go. Switch to the CSS tab and add one style at a time. Ask predictions: "What will happen if I change this number?"</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 20–50: Learner project time</h4>
+            <h4>Minutes 20–50: Learner project time</h4>
             <p>Set a clear deliverable: "By the end of the lesson your page must have: a heading with your name, a paragraph about yourself, at least 3 CSS styles, and one image or link." Specific requirements reduce "I don't know what to do."</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Minutes 50–60: Gallery walk (digital)</h4>
+            <h4>Minutes 50–60: Gallery walk (digital)</h4>
             <p>Ask 3 learners to share their screen for 90 seconds each. The class must identify: one thing the presenter did that they didn't think of. This creates peer learning without embarrassment.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Managing different skill levels</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Give extension tasks in advance.</strong> Write "If you finish early: add a navigation menu, add a second page, make the page mobile-friendly" on the board before the lesson starts. Fast finishers don't need to wait for permission.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Pair programming works well for HTML/CSS.</strong> Two learners on one computer — one types, one directs. Switch every 10 minutes. This reduces the gap between strong and weak learners faster than individual work.</div>
+          <div class="teaching-tip"><strong>Give extension tasks in advance.</strong> Write "If you finish early: add a navigation menu, add a second page, make the page mobile-friendly" on the board before the lesson starts. Fast finishers don't need to wait for permission.</div>
+          <div class="teaching-tip"><strong>Pair programming works well for HTML/CSS.</strong> Two learners on one computer — one types, one directs. Switch every 10 minutes. This reduces the gap between strong and weak learners faster than individual work.</div>
         </div>
       `
     },
@@ -430,7 +430,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">Assessment approaches for Web Wizard work</div>
           <div class="concept-block">
-            <h4><i data-lucide="clipboard-list" style="width:15px;height:15px;flex-shrink:0"></i>Practical task: build a page to spec</h4>
+            <h4>Practical task: build a page to spec</h4>
             <p>Give learners a written specification like a brief from a "client" (e.g. a school tuck shop wants a simple website). Assess the submission against specific requirements:</p>
             <ul>
               <li>Correct use of at least 5 different HTML tags (/5)</li>
@@ -441,18 +441,18 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
             </ul>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clipboard-list" style="width:15px;height:15px;flex-shrink:0"></i>Portfolio approach</h4>
+            <h4>Portfolio approach</h4>
             <p>Rather than a single assessment, ask learners to build one page per week across a term. By week 8 they have 8 progressively more complex pages. The final mark is based on the portfolio as a whole — rewarding growth, not just a single performance.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clipboard-list" style="width:15px;height:15px;flex-shrink:0"></i>Peer review</h4>
+            <h4>Peer review</h4>
             <p>Have learners review each other's code using a simple checklist: "Does it have a title? Does it use headings correctly? Is the CSS in a separate section?" Peer review builds reading comprehension of code — an undervalued skill.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Saving and submitting work</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Web Wizard has a download button.</strong> Learners can download their HTML file and submit it via email or Google Classroom. The file opens in any browser for marking — no special software needed.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Screenshots are valid evidence.</strong> For learners who lose their work, a screenshot of the rendered preview is acceptable evidence for most assessment rubrics. Encourage learners to screenshot at the end of every lesson.</div>
+          <div class="teaching-tip"><strong>Web Wizard has a download button.</strong> Learners can download their HTML file and submit it via email or Google Classroom. The file opens in any browser for marking — no special software needed.</div>
+          <div class="teaching-tip"><strong>Screenshots are valid evidence.</strong> For learners who lose their work, a screenshot of the rendered preview is acceptable evidence for most assessment rubrics. Encourage learners to screenshot at the end of every lesson.</div>
         </div>
       `
     },
@@ -468,26 +468,26 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="brain" style="width:15px;height:15px;flex-shrink:0"></i>The core mental model</h4>
+            <h4>The core mental model</h4>
             <p>AI Oracle teaches learners a three-layer model: <strong>data → pattern recognition → output</strong>. You don't need to understand backpropagation to teach this well. The key idea is that modern AI (specifically large language models like ChatGPT or Claude) learned by reading billions of text examples and adjusting billions of internal numbers called <strong>weights</strong> to minimise prediction errors.</p>
             <p>The result is a system that is extraordinarily good at producing plausible-sounding text — but that does not understand meaning, does not reason the way humans do, and does not have access to verified facts.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="zap" style="width:15px;height:15px;flex-shrink:0"></i>The weighted sum — what the interactive demo shows</h4>
+            <h4>The weighted sum — what the interactive demo shows</h4>
             <p>Unit 1 includes a neural network visualiser where learners drag sliders to adjust inputs (x₁, x₂) and weights (w₁, w₂) and watch the neuron fire or stay silent. The maths: <code>output = max(0, x₁×w₁ + x₂×w₂)</code>. The <code>max(0, …)</code> is called ReLU — it means the neuron only activates when the weighted sum is positive. This is a real operation used inside every modern AI system.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Start with the training analogy.</strong> Ask: "How did you learn to recognise a dog?" You saw thousands of examples. No one gave you a formula. AI training works the same way — patterns extracted from enormous amounts of data, not rules programmed by hand.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the visualiser as a class demo first.</strong> Project the neural network demo and ask learners to predict: "What happens if I set both weights to zero?" (Neuron stays silent — no signal gets through.) Let them discover the behaviour before you explain it.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Emphasise what AI doesn't do.</strong> The most important misconception to correct: unless it has a search tool, AI doesn't look things up. It doesn't think the way people do, and it doesn't know when it's wrong. It generates the most statistically likely continuation of the text you gave it.</div>
+          <div class="teaching-tip"><strong>Start with the training analogy.</strong> Ask: "How did you learn to recognise a dog?" You saw thousands of examples. No one gave you a formula. AI training works the same way — patterns extracted from enormous amounts of data, not rules programmed by hand.</div>
+          <div class="teaching-tip"><strong>Use the visualiser as a class demo first.</strong> Project the neural network demo and ask learners to predict: "What happens if I set both weights to zero?" (Neuron stays silent — no signal gets through.) Let them discover the behaviour before you explain it.</div>
+          <div class="teaching-tip"><strong>Emphasise what AI doesn't do.</strong> The most important misconception to correct: unless it has a search tool, AI doesn't look things up. It doesn't think the way people do, and it doesn't know when it's wrong. It generates the most statistically likely continuation of the text you gave it.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner misconceptions</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"AI searches the internet."</strong> Sometimes, but not always. Some assistants can use a search tool; without one, they generate text from training data with a knowledge cutoff date. Teach learners to ask for the source and open it. Correct this early — it's the root cause of learners trusting AI-generated "facts."</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"AI understands what I'm asking."</strong> It doesn't understand in the human sense. It identifies patterns in your input and produces statistically likely output. This is why poorly worded prompts produce poor output — the model pattern-matches on whatever you give it.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"If AI said it confidently, it must be true."</strong> Confidence and accuracy are completely independent in language models. This is the hallucination problem. The Spot the Hallucination activity in Lesson 8 is designed specifically to address this.</div>
+          <div class="mistake-block"><strong>"AI searches the internet."</strong> Sometimes, but not always. Some assistants can use a search tool; without one, they generate text from training data with a knowledge cutoff date. Teach learners to ask for the source and open it. Correct this early — it's the root cause of learners trusting AI-generated "facts."</div>
+          <div class="mistake-block"><strong>"AI understands what I'm asking."</strong> It doesn't understand in the human sense. It identifies patterns in your input and produces statistically likely output. This is why poorly worded prompts produce poor output — the model pattern-matches on whatever you give it.</div>
+          <div class="mistake-block"><strong>"If AI said it confidently, it must be true."</strong> Confidence and accuracy are completely independent in language models. This is the hallucination problem. The Spot the Hallucination activity in Lesson 8 is designed specifically to address this.</div>
         </div>
       `
     },
@@ -500,7 +500,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="pen-tool" style="width:15px;height:15px;flex-shrink:0"></i>The four-part prompt structure</h4>
+            <h4>The four-part prompt structure</h4>
             <p>AI Oracle teaches the <strong>Role → Context → Task → Format</strong> framework. Each part serves a distinct purpose:</p>
             <ul>
               <li><strong>Role:</strong> tells the AI what persona to adopt (<em>"You are a patient Maths tutor for Grade 9 learners"</em>)</li>
@@ -513,14 +513,14 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Show two prompts side by side.</strong> Bad: <em>"Explain photosynthesis."</em> Good: <em>"You are a Life Sciences teacher. I'm a Grade 10 learner who just covered the light reactions. Explain the dark reactions in 4 bullet points using simple language."</em> Ask learners which response they'd expect to be more useful.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Prompt writing as a literacy skill.</strong> Frame prompting as a form of writing — like writing a clear email or a well-structured question to a teacher. The clearer and more specific your request, the better the response. Vague questions get vague answers.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Let learners run the click-to-order game in pairs.</strong> The ordering game on Lesson 4 has learners physically sequence the four prompt components. Pairs who disagree on the order have a discussion — that argument is the learning.</div>
+          <div class="teaching-tip"><strong>Show two prompts side by side.</strong> Bad: <em>"Explain photosynthesis."</em> Good: <em>"You are a Life Sciences teacher. I'm a Grade 10 learner who just covered the light reactions. Explain the dark reactions in 4 bullet points using simple language."</em> Ask learners which response they'd expect to be more useful.</div>
+          <div class="teaching-tip"><strong>Prompt writing as a literacy skill.</strong> Frame prompting as a form of writing — like writing a clear email or a well-structured question to a teacher. The clearer and more specific your request, the better the response. Vague questions get vague answers.</div>
+          <div class="teaching-tip"><strong>Let learners run the click-to-order game in pairs.</strong> The ordering game on Lesson 4 has learners physically sequence the four prompt components. Pairs who disagree on the order have a discussion — that argument is the learning.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>One-line prompts.</strong> Most learners start with the shortest possible prompt. The prompt builder's star rating helps make the quality gap visible — a one-line prompt scores 0–1 stars, a structured prompt scores 3–4. The score creates intrinsic motivation to improve.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating the first response as final.</strong> Prompting is iterative. Teach learners to follow up: "That's too complex — simplify it for a Grade 9 level" or "Give me one more example." AI Oracle introduces this in Lesson 6 (advanced prompting).</div>
+          <div class="mistake-block"><strong>One-line prompts.</strong> Most learners start with the shortest possible prompt. The prompt builder's star rating helps make the quality gap visible — a one-line prompt scores 0–1 stars, a structured prompt scores 3–4. The score creates intrinsic motivation to improve.</div>
+          <div class="mistake-block"><strong>Treating the first response as final.</strong> Prompting is iterative. Teach learners to follow up: "That's too complex — simplify it for a Grade 9 level" or "Give me one more example." AI Oracle introduces this in Lesson 6 (advanced prompting).</div>
         </div>
       `
     },
@@ -533,28 +533,28 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="scale" style="width:15px;height:15px;flex-shrink:0"></i>Why this conversation is urgent</h4>
+            <h4>Why this conversation is urgent</h4>
             <p>Research suggests a significant proportion of secondary school learners have used AI to complete assignments. The question is no longer whether your learners are using AI — it's whether they're using it in ways that support or undermine their learning. The goal of the AI Oracle ethics unit is not to frighten learners into avoiding AI, but to help them develop <strong>principled, self-aware AI use</strong>.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="target" style="width:15px;height:15px;flex-shrink:0"></i>The spectrum approach</h4>
+            <h4>The spectrum approach</h4>
             <p>Rather than a binary "allowed / not allowed," the module teaches a spectrum: clearly fine → depends on context → academic dishonesty. This is more honest — the reality is that context determines ethics in most cases. A teacher who has said "use AI freely for this project" and a teacher who has said "no AI" create very different ethical situations for the same action.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="book-open" style="width:15px;height:15px;flex-shrink:0"></i>The Thabo scenario</h4>
+            <h4>The Thabo scenario</h4>
             <p>Lesson 7 presents a branching scenario: a learner facing an essay deadline with three choices. Each choice leads to a different consequence card — academic dishonesty, ethical tool use, or a hallucination trap. This is designed to make the ethical reasoning concrete and personal, not abstract.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Set your classroom policy before this lesson.</strong> Learners will ask "but what are OUR rules?" Have a clear answer ready. A good starting position: "Using AI to understand a concept = fine. Using AI to produce work you submit as your own = not fine. When in doubt, ask me."</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the scenario as a discussion starter, not just a clicker activity.</strong> After learners have clicked through the Thabo scenario, ask: "Has anything like this happened to you or someone you know?" The discussion that follows is where the real learning happens.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Address the "everyone does it" argument directly.</strong> Acknowledge it: "You're right that it's widespread. Here's why it still matters for you personally…" and redirect to the skills argument — exams don't have AI, jobs test what you actually know.</div>
+          <div class="teaching-tip"><strong>Set your classroom policy before this lesson.</strong> Learners will ask "but what are OUR rules?" Have a clear answer ready. A good starting position: "Using AI to understand a concept = fine. Using AI to produce work you submit as your own = not fine. When in doubt, ask me."</div>
+          <div class="teaching-tip"><strong>Use the scenario as a discussion starter, not just a clicker activity.</strong> After learners have clicked through the Thabo scenario, ask: "Has anything like this happened to you or someone you know?" The discussion that follows is where the real learning happens.</div>
+          <div class="teaching-tip"><strong>Address the "everyone does it" argument directly.</strong> Acknowledge it: "You're right that it's widespread. Here's why it still matters for you personally…" and redirect to the skills argument — exams don't have AI, jobs test what you actually know.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common classroom situations</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"The AI said it, so it must be right — I can't be blamed."</strong> Authorship of submitted work remains the learner's responsibility. Submitting a hallucinated fact is still an error on the learner's assessment, regardless of the source.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Learners who've already submitted AI work feeling defensive.</strong> Don't make this a witch-hunt. Frame the lesson as "going forward" — what we now know and how we'll use it better. Shame closes the conversation; curiosity opens it.</div>
+          <div class="mistake-block"><strong>"The AI said it, so it must be right — I can't be blamed."</strong> Authorship of submitted work remains the learner's responsibility. Submitting a hallucinated fact is still an error on the learner's assessment, regardless of the source.</div>
+          <div class="mistake-block"><strong>Learners who've already submitted AI work feeling defensive.</strong> Don't make this a witch-hunt. Frame the lesson as "going forward" — what we now know and how we'll use it better. Shame closes the conversation; curiosity opens it.</div>
         </div>
       `
     },
@@ -567,7 +567,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">What to assess</div>
           <div class="concept-block">
-            <h4><i data-lucide="clipboard-list" style="width:15px;height:15px;flex-shrink:0"></i>Observable evidence of AI literacy</h4>
+            <h4>Observable evidence of AI literacy</h4>
             <p>AI literacy is difficult to assess with a traditional test, but there are concrete observable skills you can evaluate:</p>
             <ul>
               <li><strong>Prompt quality:</strong> Can the learner write a well-structured, specific prompt? (Use the Role-Context-Task-Format framework as a rubric.)</li>
@@ -579,14 +579,14 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Assessment ideas</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Prompt portfolio.</strong> Ask learners to collect 3 prompts they've written over the term, annotate each with the Role-Context-Task-Format breakdown, and reflect on what they'd improve. This is authentic, low-cost, and hard to fake.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Hallucination hunt.</strong> Give learners an AI-generated paragraph on a topic they've studied (you write it and plant 1–2 errors). Ask them to identify what's wrong and what source they'd use to verify. Marks for process, not just the right answer.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Scenario judgement task.</strong> Present 3–4 AI use scenarios (similar to the Thabo scenario in Lesson 7). Ask learners to classify each on the spectrum (clearly fine / depends / dishonest) and justify their classification in 2–3 sentences. This tests reasoning, not recall.</div>
+          <div class="teaching-tip"><strong>Prompt portfolio.</strong> Ask learners to collect 3 prompts they've written over the term, annotate each with the Role-Context-Task-Format breakdown, and reflect on what they'd improve. This is authentic, low-cost, and hard to fake.</div>
+          <div class="teaching-tip"><strong>Hallucination hunt.</strong> Give learners an AI-generated paragraph on a topic they've studied (you write it and plant 1–2 errors). Ask them to identify what's wrong and what source they'd use to verify. Marks for process, not just the right answer.</div>
+          <div class="teaching-tip"><strong>Scenario judgement task.</strong> Present 3–4 AI use scenarios (similar to the Thabo scenario in Lesson 7). Ask learners to classify each on the spectrum (clearly fine / depends / dishonest) and justify their classification in 2–3 sentences. This tests reasoning, not recall.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Integration with other subjects</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>AI Oracle is cross-curricular.</strong> The skills it teaches — critical evaluation, structured communication, ethical reasoning — are valuable in every subject. Consider running it during Life Orientation, English, or a dedicated digital literacy period rather than treating it as an IT-only topic.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Pair with a subject-specific task.</strong> After completing AI Oracle, assign a "use AI responsibly to help you study [topic from your syllabus]" task. Learners apply the module skills immediately in a real context, which dramatically improves retention.</div>
+          <div class="teaching-tip"><strong>AI Oracle is cross-curricular.</strong> The skills it teaches — critical evaluation, structured communication, ethical reasoning — are valuable in every subject. Consider running it during Life Orientation, English, or a dedicated digital literacy period rather than treating it as an IT-only topic.</div>
+          <div class="teaching-tip"><strong>Pair with a subject-specific task.</strong> After completing AI Oracle, assign a "use AI responsibly to help you study [topic from your syllabus]" task. Learners apply the module skills immediately in a real context, which dramatically improves retention.</div>
         </div>
       `
     },
@@ -601,25 +601,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="layout-dashboard" style="width:15px;height:15px;flex-shrink:0"></i>How every topic is built</h4>
+            <h4>How every topic is built</h4>
             <p>Every topic in Math Magician (Grades 8–12, CAPS and IEB) follows the same four-part structure: a <strong>definition box</strong> (the rule/theorem, stated precisely), a <strong>worked example</strong>, an <strong>interactive calculator or explorer</strong> specific to that topic, and a short practice quiz mixing multiple-choice and typed-answer questions.</p>
             <p>The interactive tools have real names per topic — the Special Angles Explorer (Grade 10 trig), the Triangle Angle Calculator and Similarity &amp; Midpoint Calculator (Euclidean geometry), the Interest Calculator and Inflation &amp; Growth Time-Travel Calculator (financial maths), and more. Each one doesn't just give an answer — it shows the derivation, step by step, for whatever values a learner enters.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="shield-check" style="width:15px;height:15px;flex-shrink:0"></i>Why this matters if you didn't study this yourself</h4>
+            <h4>Why this matters if you didn't study this yourself</h4>
             <p>If you're teaching a topic you're not confident in, the worked example in each topic is written to the exact standard expected in CAPS/IEB assessment — reasons stated, steps shown, no leaps. You can use it as your lesson script directly. The calculator's derivation output is a second, always-available worked example for any values you or a learner chooses — treat it as your backup explanation when a learner asks "can you show me one more?"</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Work the example before touching the calculator.</strong> The calculators are for checking and exploring "what if," not for solving the first problem of a lesson. Let learners attempt the worked example by hand first, then use the calculator to verify — reversing that order teaches learners to treat maths as a black box that "gives them the answer."</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Assign specific topics, not whole chapters.</strong> The teacher dashboard's Assignments tab lets you pick individual topics by name (e.g. just "Trig ratios &amp; special angles," not all of Chapter 5) — use this to target exactly what a class is behind on, rather than assigning a whole chapter learners have partly covered already.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the explorers as live class demos.</strong> Project a calculator and change one input at a time, asking learners to predict the result before you reveal it. This turns a self-study tool into a whole-class discussion.</div>
+          <div class="teaching-tip"><strong>Work the example before touching the calculator.</strong> The calculators are for checking and exploring "what if," not for solving the first problem of a lesson. Let learners attempt the worked example by hand first, then use the calculator to verify — reversing that order teaches learners to treat maths as a black box that "gives them the answer."</div>
+          <div class="teaching-tip"><strong>Assign specific topics, not whole chapters.</strong> The teacher dashboard's Assignments tab lets you pick individual topics by name (e.g. just "Trig ratios &amp; special angles," not all of Chapter 5) — use this to target exactly what a class is behind on, rather than assigning a whole chapter learners have partly covered already.</div>
+          <div class="teaching-tip"><strong>Use the explorers as live class demos.</strong> Project a calculator and change one input at a time, asking learners to predict the result before you reveal it. This turns a self-study tool into a whole-class discussion.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Guessing values into the calculator instead of reading the derivation.</strong> A learner who just wants "the answer" will ignore the explanation text entirely. Ask learners to close the tool and re-derive the same result on paper immediately after — this is the check that the tool taught them something, not just handed them a number.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating the quiz as the whole lesson.</strong> The quiz checks recall of what was just taught — it isn't a substitute for the worked example and explorer. Learners who skip straight to the quiz tend to guess-and-check rather than reason through the problem.</div>
+          <div class="mistake-block"><strong>Guessing values into the calculator instead of reading the derivation.</strong> A learner who just wants "the answer" will ignore the explanation text entirely. Ask learners to close the tool and re-derive the same result on paper immediately after — this is the check that the tool taught them something, not just handed them a number.</div>
+          <div class="mistake-block"><strong>Treating the quiz as the whole lesson.</strong> The quiz checks recall of what was just taught — it isn't a substitute for the worked example and explorer. Learners who skip straight to the quiz tend to guess-and-check rather than reason through the problem.</div>
         </div>
       `
     },
@@ -632,25 +632,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="hash" style="width:15px;height:15px;flex-shrink:0"></i>Signed numbers (Grade 8, Ch 2)</h4>
+            <h4>Signed numbers (Grade 8, Ch 2)</h4>
             <p>Everything downstream in Maths — algebra, equations, functions — depends on learners being fluid with negative numbers first. The rule that trips up the most learners: <strong>a negative times a negative is positive</strong>. Don't just state it — it's the one rule in this whole foundation worth actually justifying, not just asserting.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="variable" style="width:15px;height:15px;flex-shrink:0"></i>Algebraic expressions (Gr 8 Ch 6, Gr 9 Ch 7)</h4>
+            <h4>Algebraic expressions (Gr 8 Ch 6, Gr 9 Ch 7)</h4>
             <p>A variable is a <strong>label for an unknown value</strong>, not a mystery to be immediately solved. An expression like <code>3x + 2</code> isn't "unfinished" — it's a complete, valid answer in its own right until an equation gives you enough information to solve for <code>x</code>. This distinction — expression vs equation — is the single most common source of confusion at this level.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Justify negative × negative with a pattern, not a rule.</strong> Show: 3×(-2)=-6, 2×(-2)=-4, 1×(-2)=-2, 0×(-2)=0. Ask "what comes next?" — the pattern (each answer goes up by 2) forces -1×(-2)=2. Learners who see this derived trust it far more than a rule handed down with no reason.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the "apples and oranges" analogy for like terms.</strong> <code>3x + 2x = 5x</code> because you're counting the same kind of thing. <code>3x + 2y</code> can't simplify further because <code>x</code> and <code>y</code> are different "kinds." This single analogy prevents most like/unlike term errors.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Say the word "expression" out loud, often.</strong> Explicitly naming when something is an expression ("this has no equals sign, so we simplify, we don't solve") versus an equation builds the distinction as a reflex rather than a rule learners have to consciously recall.</div>
+          <div class="teaching-tip"><strong>Justify negative × negative with a pattern, not a rule.</strong> Show: 3×(-2)=-6, 2×(-2)=-4, 1×(-2)=-2, 0×(-2)=0. Ask "what comes next?" — the pattern (each answer goes up by 2) forces -1×(-2)=2. Learners who see this derived trust it far more than a rule handed down with no reason.</div>
+          <div class="teaching-tip"><strong>Use the "apples and oranges" analogy for like terms.</strong> <code>3x + 2x = 5x</code> because you're counting the same kind of thing. <code>3x + 2y</code> can't simplify further because <code>x</code> and <code>y</code> are different "kinds." This single analogy prevents most like/unlike term errors.</div>
+          <div class="teaching-tip"><strong>Say the word "expression" out loud, often.</strong> Explicitly naming when something is an expression ("this has no equals sign, so we simplify, we don't solve") versus an equation builds the distinction as a reflex rather than a rule learners have to consciously recall.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Sign errors distributing a negative through brackets.</strong> <code>-(3x - 5) = -3x - 5</code> is the classic error (should be <code>-3x + 5</code>). Teach learners to rewrite <code>-(3x - 5)</code> as <code>-1 × (3x - 5)</code> first and distribute the <code>-1</code> to both terms explicitly, at least until it's automatic.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Combining unlike terms.</strong> <code>3x + 2x² = 5x²</code> or <code>5x³</code> is common — learners add coefficients without checking the variable part actually matches, including the exponent. Terms are only "like" if the variable AND its power are identical.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"Solving" an expression that has no equals sign.</strong> Given <code>2x + 3</code> with no further instruction, some learners will set it equal to zero and solve for x on their own initiative. Reinforce: no equals sign, no "solving" — only simplifying.</div>
+          <div class="mistake-block"><strong>Sign errors distributing a negative through brackets.</strong> <code>-(3x - 5) = -3x - 5</code> is the classic error (should be <code>-3x + 5</code>). Teach learners to rewrite <code>-(3x - 5)</code> as <code>-1 × (3x - 5)</code> first and distribute the <code>-1</code> to both terms explicitly, at least until it's automatic.</div>
+          <div class="mistake-block"><strong>Combining unlike terms.</strong> <code>3x + 2x² = 5x²</code> or <code>5x³</code> is common — learners add coefficients without checking the variable part actually matches, including the exponent. Terms are only "like" if the variable AND its power are identical.</div>
+          <div class="mistake-block"><strong>"Solving" an expression that has no equals sign.</strong> Given <code>2x + 3</code> with no further instruction, some learners will set it equal to zero and solve for x on their own initiative. Reinforce: no equals sign, no "solving" — only simplifying.</div>
         </div>
       `
     },
@@ -663,25 +663,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="chevrons-up" style="width:15px;height:15px;flex-shrink:0"></i>The exponent laws build cumulatively</h4>
+            <h4>The exponent laws build cumulatively</h4>
             <p>Grade 8 introduces exponential form and the basic laws (multiplying/dividing powers, power of a power). Grade 11 (Ch 1: Exponents and Surds) adds rational exponents and surd equations on top of that same foundation — a learner shaky on the Grade 8 laws will struggle disproportionately in Grade 11, since nothing new is taught to replace them, only added to them.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="radical" style="width:15px;height:15px;flex-shrink:0"></i>Surds are just exponents in disguise</h4>
+            <h4>Surds are just exponents in disguise</h4>
             <p><code>√x</code> is identical to <code>x^(1/2)</code> — this single equivalence is the key that unlocks Grade 11 surds. Once learners see a surd as a fractional exponent, every exponent law they already know (power of a power, multiplying powers) applies directly to surds too, rather than surds being "new rules to memorise."</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Derive the laws from a small example, don't just state them.</strong> For <code>a³ × a²</code>, write it out as <code>(a×a×a)×(a×a)</code> and count the total a's — five. Learners who've expanded it once believe <code>aᵐ × aⁿ = aᵐ⁺ⁿ</code> far more solidly than learners who were just handed the rule.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Introduce surds by asking "what times itself gives this?"</strong> Before any surd notation, ask: what number times itself is 9? Is 10? Is 2? The third question (no whole-number answer) is exactly why surds exist — they're the honest, irrational answer to a question that doesn't have a tidy one.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Keep a running "laws" reference on the board.</strong> Non-specialist teachers benefit from this as much as learners do — write each law up as it's introduced and never take it down for the rest of the unit, so everyone (including you) can point at it mid-explanation.</div>
+          <div class="teaching-tip"><strong>Derive the laws from a small example, don't just state them.</strong> For <code>a³ × a²</code>, write it out as <code>(a×a×a)×(a×a)</code> and count the total a's — five. Learners who've expanded it once believe <code>aᵐ × aⁿ = aᵐ⁺ⁿ</code> far more solidly than learners who were just handed the rule.</div>
+          <div class="teaching-tip"><strong>Introduce surds by asking "what times itself gives this?"</strong> Before any surd notation, ask: what number times itself is 9? Is 10? Is 2? The third question (no whole-number answer) is exactly why surds exist — they're the honest, irrational answer to a question that doesn't have a tidy one.</div>
+          <div class="teaching-tip"><strong>Keep a running "laws" reference on the board.</strong> Non-specialist teachers benefit from this as much as learners do — write each law up as it's introduced and never take it down for the rest of the unit, so everyone (including you) can point at it mid-explanation.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Adding exponents instead of multiplying for a power of a power.</strong> <code>(x²)³ = x⁵</code> is the near-universal error (correct answer: <code>x⁶</code>, since it means x² × x² × x²). Contrast explicitly against <code>x² × x³ = x⁵</code> (which DOES add) — the two rules look similar and are easily swapped.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Distributing an exponent over addition.</strong> <code>(a + b)² = a² + b²</code> is wrong (missing the middle term, <code>2ab</code>) but extremely common. An exponent only distributes over multiplication/division, never over addition or subtraction.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating a negative exponent as a negative number.</strong> <code>x⁻²</code> is not "negative x squared" — it's <code>1/x²</code>, a reciprocal, and it's positive whenever x² is positive. This confusion compounds badly once negative exponents appear inside equations.</div>
+          <div class="mistake-block"><strong>Adding exponents instead of multiplying for a power of a power.</strong> <code>(x²)³ = x⁵</code> is the near-universal error (correct answer: <code>x⁶</code>, since it means x² × x² × x²). Contrast explicitly against <code>x² × x³ = x⁵</code> (which DOES add) — the two rules look similar and are easily swapped.</div>
+          <div class="mistake-block"><strong>Distributing an exponent over addition.</strong> <code>(a + b)² = a² + b²</code> is wrong (missing the middle term, <code>2ab</code>) but extremely common. An exponent only distributes over multiplication/division, never over addition or subtraction.</div>
+          <div class="mistake-block"><strong>Treating a negative exponent as a negative number.</strong> <code>x⁻²</code> is not "negative x squared" — it's <code>1/x²</code>, a reciprocal, and it's positive whenever x² is positive. This confusion compounds badly once negative exponents appear inside equations.</div>
         </div>
       `
     },
@@ -694,25 +694,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="triangle" style="width:15px;height:15px;flex-shrink:0"></i>SOH-CAH-TOA and the two special triangles</h4>
+            <h4>SOH-CAH-TOA and the two special triangles</h4>
             <p>The "no calculator" values for 30°, 45° and 60° come from exactly two triangles: the 30-60-90 (sides 1, √3, 2) and the 45-45-90 (sides 1, 1, √2). For 0° and 90°, use the graph or the unit circle. Grade 10 Chapter 5's Special Angles Explorer lets learners pick any angle/ratio combination and see both the exact value and which of these two triangles it comes from — treat that derivation link as the actual lesson content, not the lookup value itself.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="compass" style="width:15px;height:15px;flex-shrink:0"></i>Grade 11 extends to multi-triangle and real-world problems</h4>
+            <h4>Grade 11 extends to multi-triangle and real-world problems</h4>
             <p>Grade 11 Chapter 11 (Trigonometry Part 2) builds on the same ratios to solve problems spanning multiple triangles and real bearings/navigation scenarios. Learners who never solidified which side is "opposite" vs "adjacent" in Grade 10 will struggle badly here, since the triangles are no longer drawn in a single, convenient orientation.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Have learners physically draw and label both special triangles from memory</strong> before ever showing them the value table. Being able to reconstruct 30-60-90 and 45-45-90 on demand is more durable than memorising six numbers, and it's self-checking — if a learner can't redraw the triangle, they'll know they don't actually know it yet.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always re-orient the triangle before naming sides.</strong> "Opposite" and "adjacent" are relative to whichever angle you're working with, not fixed positions on the page. Rotate the same triangle in different directions on the board and ask learners to re-identify opposite/adjacent each time.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Special Angles Explorer as a self-check, not a first resort.</strong> Ask learners to derive a value on paper first, then check it against the explorer's derivation — if their reasoning doesn't match, that's the conversation to have, not just "the calculator says you're wrong."</div>
+          <div class="teaching-tip"><strong>Have learners physically draw and label both special triangles from memory</strong> before ever showing them the value table. Being able to reconstruct 30-60-90 and 45-45-90 on demand is more durable than memorising six numbers, and it's self-checking — if a learner can't redraw the triangle, they'll know they don't actually know it yet.</div>
+          <div class="teaching-tip"><strong>Always re-orient the triangle before naming sides.</strong> "Opposite" and "adjacent" are relative to whichever angle you're working with, not fixed positions on the page. Rotate the same triangle in different directions on the board and ask learners to re-identify opposite/adjacent each time.</div>
+          <div class="teaching-tip"><strong>Use the Special Angles Explorer as a self-check, not a first resort.</strong> Ask learners to derive a value on paper first, then check it against the explorer's derivation — if their reasoning doesn't match, that's the conversation to have, not just "the calculator says you're wrong."</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Calculator in the wrong mode.</strong> Degrees vs radians is the single most common cause of a wildly wrong trig answer. Make "check your calculator says DEG, not RAD" the very first troubleshooting step whenever an answer looks wrong (e.g. sin 30° showing −0.988 instead of 0.5).</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Misidentifying opposite vs adjacent when the triangle is rotated.</strong> Learners default to "the side that looks horizontal" rather than reasoning from the actual reference angle. This is exactly why re-orientation practice (above) matters.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Rounding too early in multi-step problems.</strong> Rounding an intermediate ratio to 2 decimal places and carrying that forward through 3–4 more steps compounds error until the final answer is meaningfully wrong. Teach learners to keep full calculator precision (or exact surd form) until the very last step.</div>
+          <div class="mistake-block"><strong>Calculator in the wrong mode.</strong> Degrees vs radians is the single most common cause of a wildly wrong trig answer. Make "check your calculator says DEG, not RAD" the very first troubleshooting step whenever an answer looks wrong (e.g. sin 30° showing −0.988 instead of 0.5).</div>
+          <div class="mistake-block"><strong>Misidentifying opposite vs adjacent when the triangle is rotated.</strong> Learners default to "the side that looks horizontal" rather than reasoning from the actual reference angle. This is exactly why re-orientation practice (above) matters.</div>
+          <div class="mistake-block"><strong>Rounding too early in multi-step problems.</strong> Rounding an intermediate ratio to 2 decimal places and carrying that forward through 3–4 more steps compounds error until the final answer is meaningfully wrong. Teach learners to keep full calculator precision (or exact surd form) until the very last step.</div>
         </div>
       `
     },
@@ -725,25 +725,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="trending-up" style="width:15px;height:15px;flex-shrink:0"></i>Four families, one question each</h4>
+            <h4>Four families, one question each</h4>
             <p>Grade 10 Chapter 6 covers linear, quadratic, hyperbolic and exponential functions — and every one of them is explored through the same lens: <strong>what do parameters a and q actually do to the graph?</strong> Once a learner can answer that for one family, the same reasoning transfers directly to the other three.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="move-vertical" style="width:15px;height:15px;flex-shrink:0"></i>What a and q mean, concretely</h4>
+            <h4>What a and q mean, concretely</h4>
             <p>Across every function family in this syllabus: <strong>a</strong> controls steepness/shape (how "stretched" or "flipped" the graph is), and <strong>q</strong> shifts the whole graph vertically. This is worth stating as a general principle explicitly, rather than re-deriving it from scratch for linear, then again for quadratic, then again for exponential.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Change one parameter at a time and only look at what moves.</strong> Fix q=0 and change only a; then fix a and change only q. Isolating variables this way is what actually builds the "a = shape, q = shift" intuition — showing both changing at once from the start just produces confusion.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Give every family a real-world story.</strong> Linear = constant rate (e.g. airtime cost per minute), quadratic = a ball's height over time, exponential = population or investment growth. A concrete story makes an abstract shape memorable and gives learners something to reason from when they've forgotten the formula.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Sketch before you calculate.</strong> Ask learners to predict the rough shape of a graph from its equation before plotting a single point. Being wrong and then seeing why builds far more graph intuition than plotting points mechanically from the start.</div>
+          <div class="teaching-tip"><strong>Change one parameter at a time and only look at what moves.</strong> Fix q=0 and change only a; then fix a and change only q. Isolating variables this way is what actually builds the "a = shape, q = shift" intuition — showing both changing at once from the start just produces confusion.</div>
+          <div class="teaching-tip"><strong>Give every family a real-world story.</strong> Linear = constant rate (e.g. airtime cost per minute), quadratic = a ball's height over time, exponential = population or investment growth. A concrete story makes an abstract shape memorable and gives learners something to reason from when they've forgotten the formula.</div>
+          <div class="teaching-tip"><strong>Sketch before you calculate.</strong> Ask learners to predict the rough shape of a graph from its equation before plotting a single point. Being wrong and then seeing why builds far more graph intuition than plotting points mechanically from the start.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing what a's sign controls.</strong> Learners often think a's sign shifts the graph up/down (that's q's job) rather than flipping/reflecting it. Keep the two roles verbally distinct: "a flips or stretches, q slides up or down" — say it that way every time.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Reading "steeper" and "wider" backwards.</strong> A larger |a| makes a parabola narrower/steeper, not wider — this is routinely misremembered. Anchor it to the real-world story: a steeper cost-per-minute line rises faster, just like a "bigger a" graph.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting the asymptote entirely for hyperbolic/exponential graphs.</strong> Learners will happily sketch a curve that crosses a horizontal asymptote, because they've plotted points without understanding what the asymptote actually represents (a value the function approaches but never reaches).</div>
+          <div class="mistake-block"><strong>Confusing what a's sign controls.</strong> Learners often think a's sign shifts the graph up/down (that's q's job) rather than flipping/reflecting it. Keep the two roles verbally distinct: "a flips or stretches, q slides up or down" — say it that way every time.</div>
+          <div class="mistake-block"><strong>Reading "steeper" and "wider" backwards.</strong> A larger |a| makes a parabola narrower/steeper, not wider — this is routinely misremembered. Anchor it to the real-world story: a steeper cost-per-minute line rises faster, just like a "bigger a" graph.</div>
+          <div class="mistake-block"><strong>Forgetting the asymptote entirely for hyperbolic/exponential graphs.</strong> Learners will happily sketch a curve that crosses a horizontal asymptote, because they've plotted points without understanding what the asymptote actually represents (a value the function approaches but never reaches).</div>
         </div>
       `
     },
@@ -756,25 +756,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="shapes" style="width:15px;height:15px;flex-shrink:0"></i>Why this is the topic non-specialists dread most</h4>
+            <h4>Why this is the topic non-specialists dread most</h4>
             <p>Unlike most of the syllabus, Euclidean geometry doesn't just ask for a numeric answer — it asks learners to write a formal, line-by-line logical argument, with a stated reason for every step. That's a fundamentally different skill from computation, and it's the one most non-specialist teachers feel least equipped to mark, let alone teach. Grade 10 Chapter 7's Triangle Angle Calculator and Similarity &amp; Midpoint Calculator both show their working as exactly this kind of structured derivation — use that structure as your model.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="git-compare" style="width:15px;height:15px;flex-shrink:0"></i>Congruent vs similar — the distinction everything else depends on</h4>
+            <h4>Congruent vs similar — the distinction everything else depends on</h4>
             <p><strong>Congruent</strong> (≅) means identical in both shape and size. <strong>Similar</strong> (|||) means the same shape, scaled — angles match, sides are proportional but not necessarily equal. Nearly every geometry rider (proof question) in Grades 10–12 depends on learners correctly identifying which relationship applies before choosing which theorem to invoke.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach proofs as statement/reason pairs, not prose.</strong> Every line of a proof is "[this is true] because [named geometric reason]" — never a full sentence of explanation. Model this format explicitly from the very first proof, since learners left to write proofs in their own words almost always drift into vague, unmarkable prose.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Build a class "reasons bank."</strong> Keep a running, exact-wording list of every valid geometric reason as it's introduced (e.g. "alternate angles, AB ∥ CD," "opposite angles of a cyclic quadrilateral are supplementary"). If you're not confident of the exact accepted wording yourself, the tool's own definition boxes state each theorem precisely — copy the wording directly rather than guessing at a paraphrase.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the calculators' derivations as model proofs.</strong> Run a case through the Triangle Angle Calculator or Similarity &amp; Midpoint Calculator, then have learners reproduce that exact reasoning structure on paper for a different, unsolved case. This transfers the "shape" of a good proof without you having to construct a new model proof from scratch each lesson.</div>
+          <div class="teaching-tip"><strong>Teach proofs as statement/reason pairs, not prose.</strong> Every line of a proof is "[this is true] because [named geometric reason]" — never a full sentence of explanation. Model this format explicitly from the very first proof, since learners left to write proofs in their own words almost always drift into vague, unmarkable prose.</div>
+          <div class="teaching-tip"><strong>Build a class "reasons bank."</strong> Keep a running, exact-wording list of every valid geometric reason as it's introduced (e.g. "alternate angles, AB ∥ CD," "opposite angles of a cyclic quadrilateral are supplementary"). If you're not confident of the exact accepted wording yourself, the tool's own definition boxes state each theorem precisely — copy the wording directly rather than guessing at a paraphrase.</div>
+          <div class="teaching-tip"><strong>Use the calculators' derivations as model proofs.</strong> Run a case through the Triangle Angle Calculator or Similarity &amp; Midpoint Calculator, then have learners reproduce that exact reasoning structure on paper for a different, unsolved case. This transfers the "shape" of a good proof without you having to construct a new model proof from scratch each lesson.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Stating a conclusion with no reason given.</strong> Even a numerically correct answer loses most or all marks in CAPS/IEB marking if it isn't backed by a named reason on the same line. Drill this as non-negotiable from the first proof onward.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using "similar" and "congruent" interchangeably.</strong> A learner who says two triangles are "the same" without specifying which relationship applies will invoke the wrong theorem (e.g. using a similarity ratio where equality was required).</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming a quadrilateral property without checking it applies to that specific shape.</strong> A kite's two diagonals are <strong>not</strong> both axes of symmetry — only the one joining the vertices between the equal sides is. Properties genuinely differ across the quadrilateral family; sketching the actual shape and testing a property before citing it prevents this.</div>
+          <div class="mistake-block"><strong>Stating a conclusion with no reason given.</strong> Even a numerically correct answer loses most or all marks in CAPS/IEB marking if it isn't backed by a named reason on the same line. Drill this as non-negotiable from the first proof onward.</div>
+          <div class="mistake-block"><strong>Using "similar" and "congruent" interchangeably.</strong> A learner who says two triangles are "the same" without specifying which relationship applies will invoke the wrong theorem (e.g. using a similarity ratio where equality was required).</div>
+          <div class="mistake-block"><strong>Assuming a quadrilateral property without checking it applies to that specific shape.</strong> A kite's two diagonals are <strong>not</strong> both axes of symmetry — only the one joining the vertices between the equal sides is. Properties genuinely differ across the quadrilateral family; sketching the actual shape and testing a property before citing it prevents this.</div>
         </div>
       `
     },
@@ -787,25 +787,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="banknote" style="width:15px;height:15px;flex-shrink:0"></i>Simple vs compound interest</h4>
+            <h4>Simple vs compound interest</h4>
             <p>Simple interest is calculated once, on the original principal, every period. Compound interest recalculates on the growing balance each period — which is why, for the same principal, rate and time, <strong>compound interest always ends up higher</strong> once more than one period has passed, and the gap widens the longer the money is invested. Grade 10 Chapter 9's Interest Calculator lets learners toggle principal, rate and time and watch that gap grow directly.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="clock" style="width:15px;height:15px;flex-shrink:0"></i>Growth and decay — the same formula, both directions</h4>
+            <h4>Growth and decay — the same formula, both directions</h4>
             <p>Inflation, population growth and depreciation all use the identical growth-formula structure. The one genuinely tricky part is direction: finding a <em>future</em> value multiplies by <code>(1+i)ⁿ</code>, while finding a <em>past</em> value (e.g. "what did this cost n years ago?") divides by it instead. The Inflation &amp; Growth Time-Travel Calculator is built specifically to make that direction concrete rather than abstract.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Let learners discover the compound-beats-simple gap themselves.</strong> Set the same P, i and n in the Interest Calculator, compare both results, then extend n further and watch the gap widen. This is far more convincing than being told "compound interest is bigger" as a fact to memorise.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Flag hire purchase as a deliberate exception, upfront.</strong> Learners will assume HP works like compound interest since it's also a loan. State explicitly, before any calculation: HP interest is charged on the <strong>full original amount</strong> for the whole term, not the shrinking balance — which is precisely why it costs more than a reducing-balance loan at the same quoted rate.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Anchor "past value" problems with a plain-language question first.</strong> Before any formula, ask: "did this get more expensive or less, going backward in time?" Getting the direction right conceptually first prevents learners from guessing whether to multiply or divide.</div>
+          <div class="teaching-tip"><strong>Let learners discover the compound-beats-simple gap themselves.</strong> Set the same P, i and n in the Interest Calculator, compare both results, then extend n further and watch the gap widen. This is far more convincing than being told "compound interest is bigger" as a fact to memorise.</div>
+          <div class="teaching-tip"><strong>Flag hire purchase as a deliberate exception, upfront.</strong> Learners will assume HP works like compound interest since it's also a loan. State explicitly, before any calculation: HP interest is charged on the <strong>full original amount</strong> for the whole term, not the shrinking balance — which is precisely why it costs more than a reducing-balance loan at the same quoted rate.</div>
+          <div class="teaching-tip"><strong>Anchor "past value" problems with a plain-language question first.</strong> Before any formula, ask: "did this get more expensive or less, going backward in time?" Getting the direction right conceptually first prevents learners from guessing whether to multiply or divide.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Not converting the rate to match the compounding period.</strong> Using an annual rate directly in a formula compounding monthly (without dividing by 12) is one of the most common and highest-impact errors in this whole topic.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Applying the compound-interest formula to hire purchase.</strong> Since HP charges interest on the full original amount throughout, using the compound formula understates the true repayment — always flag HP as needing its own formula, not a variant of compound interest.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Multiplying instead of dividing by (1+i)ⁿ for "n years ago" problems.</strong> This is the single most common growth/decay direction error. "How much did it cost n years ago" always means undoing n years of growth — dividing, never multiplying.</div>
+          <div class="mistake-block"><strong>Not converting the rate to match the compounding period.</strong> Using an annual rate directly in a formula compounding monthly (without dividing by 12) is one of the most common and highest-impact errors in this whole topic.</div>
+          <div class="mistake-block"><strong>Applying the compound-interest formula to hire purchase.</strong> Since HP charges interest on the full original amount throughout, using the compound formula understates the true repayment — always flag HP as needing its own formula, not a variant of compound interest.</div>
+          <div class="mistake-block"><strong>Multiplying instead of dividing by (1+i)ⁿ for "n years ago" problems.</strong> This is the single most common growth/decay direction error. "How much did it cost n years ago" always means undoing n years of growth — dividing, never multiplying.</div>
         </div>
       `
     },
@@ -818,29 +818,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="repeat" style="width:15px;height:15px;flex-shrink:0"></i>Linear sequences run right through Gr 8–10</h4>
+            <h4>Linear sequences run right through Gr 8–10</h4>
             <p>Grade 8 Chapter 4 (Numeric and Geometric Patterns) and Grade 10 Chapter 3 (Number Patterns) both build the same core idea from opposite ends: a <strong>linear (arithmetic) sequence</strong> has a constant difference <code>d</code> between consecutive terms, and its general term is <code>Tₙ = a + (n−1)d</code>. Grade 10 sharpens this into the "zeroth term" shortcut &mdash; write <code>Tₙ = dn + (a−d)</code> directly, since the coefficient of <code>n</code> is always <code>d</code>.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="trending-up" style="width:15px;height:15px;flex-shrink:0"></i>Quadratic sequences (Gr 11) — the second-difference test</h4>
+            <h4>Quadratic sequences (Gr 11) — the second-difference test</h4>
             <p>When first differences are <em>not</em> constant but the <strong>second</strong> differences are, the sequence is quadratic: <code>Tₙ = an²+bn+c</code>, found from <code>2a = 2nd difference</code>, <code>b = 1st difference − 3a</code>, <code>c = T₁ − a − b</code>. Grade 11 Chapter 3 grounds this in real contexts &mdash; round-robin tournament matches (<code>Tₙ = n(n−1)/2</code>) and polygon diagonals (<code>D(n) = n(n−3)/2</code>) &mdash; so learners see why a quadratic pattern, not a linear one, is the right model.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="sigma" style="width:15px;height:15px;flex-shrink:0"></i>Series and sigma notation (Gr 12)</h4>
+            <h4>Series and sigma notation (Gr 12)</h4>
             <p>Grade 12 Chapter 1 moves from individual terms to their <strong>sums</strong>: arithmetic series <code>Sₙ = n/2(2a+(n−1)d)</code>, geometric series <code>Sₙ = a(rⁿ−1)/(r−1)</code>, and infinite geometric series <code>S∞ = a/(1−r)</code> (only valid for <code>|r| &lt; 1</code>). Sigma notation is taught as shorthand for these same sums &mdash; and the same infinite-series formula reappears in a genuinely surprising place: proving <code>0.999... = 1</code> by treating the recurring decimal as an infinite geometric series.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always start with differences, in order: first, then second.</strong> Before reaching for any formula, get learners into the habit of listing several terms and computing first differences, then (if those aren't constant) second differences. This single habit correctly routes a learner to "linear," "quadratic," or "investigate further" without needing to recognise the pattern by sight.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Ground quadratic sequences in a context before the algebra.</strong> Round-robin fixtures and polygon diagonals (Gr 11 Ch 3) give learners a reason the pattern is quadratic, not just a formula to memorise. Have them build the table of values from the real scenario first, then apply the 2nd-difference method to it.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Derive the series formulae, don't just hand them over.</strong> Grade 12's forwards-backwards-add trick for arithmetic series, and the multiply-by-r-and-subtract trick for geometric series, are short enough to do live on the board. Learners who've seen the derivation once are far less likely to misremember which formula uses <code>(rⁿ−1)</code> versus <code>(1−rⁿ)</code>.</div>
+          <div class="teaching-tip"><strong>Always start with differences, in order: first, then second.</strong> Before reaching for any formula, get learners into the habit of listing several terms and computing first differences, then (if those aren't constant) second differences. This single habit correctly routes a learner to "linear," "quadratic," or "investigate further" without needing to recognise the pattern by sight.</div>
+          <div class="teaching-tip"><strong>Ground quadratic sequences in a context before the algebra.</strong> Round-robin fixtures and polygon diagonals (Gr 11 Ch 3) give learners a reason the pattern is quadratic, not just a formula to memorise. Have them build the table of values from the real scenario first, then apply the 2nd-difference method to it.</div>
+          <div class="teaching-tip"><strong>Derive the series formulae, don't just hand them over.</strong> Grade 12's forwards-backwards-add trick for arithmetic series, and the multiply-by-r-and-subtract trick for geometric series, are short enough to do live on the board. Learners who've seen the derivation once are far less likely to misremember which formula uses <code>(rⁿ−1)</code> versus <code>(1−rⁿ)</code>.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Applying the linear formula to a non-linear pattern.</strong> If a learner computes one difference, sees it's not obviously matching, and forces <code>Tₙ = a+(n−1)d</code> anyway, the answer will be wrong for every term past the first two. Insist first differences are checked for ALL given terms, not just the first pair.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Not rejecting invalid roots when solving for term number.</strong> Solving a quadratic sequence's "which term is X" question via the quadratic formula can produce a negative or non-integer root &mdash; that root must be discarded, since term numbers are always positive integers.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Off-by-one errors in repeating-cycle problems.</strong> For "the 267th letter of MATHSMATHS..." style problems, when the remainder of <code>n ÷ L</code> is 0, the answer is the <em>last</em> element of the cycle, not a non-existent "0th" one &mdash; a very common slip.</div>
+          <div class="mistake-block"><strong>Applying the linear formula to a non-linear pattern.</strong> If a learner computes one difference, sees it's not obviously matching, and forces <code>Tₙ = a+(n−1)d</code> anyway, the answer will be wrong for every term past the first two. Insist first differences are checked for ALL given terms, not just the first pair.</div>
+          <div class="mistake-block"><strong>Not rejecting invalid roots when solving for term number.</strong> Solving a quadratic sequence's "which term is X" question via the quadratic formula can produce a negative or non-integer root &mdash; that root must be discarded, since term numbers are always positive integers.</div>
+          <div class="mistake-block"><strong>Off-by-one errors in repeating-cycle problems.</strong> For "the 267th letter of MATHSMATHS..." style problems, when the remainder of <code>n ÷ L</code> is 0, the answer is the <em>last</em> element of the cycle, not a non-existent "0th" one &mdash; a very common slip.</div>
         </div>
       `
     },
@@ -853,29 +853,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="bar-chart-3" style="width:15px;height:15px;flex-shrink:0"></i>The spine: centre, spread, shape</h4>
+            <h4>The spine: centre, spread, shape</h4>
             <p>Statistics content scales from Grade 10 to 12 along one consistent spine. Grade 10 Chapter 10 covers <strong>central tendency</strong> (mean, median, mode; grouped-data midpoints) and the <strong>five-number summary</strong> (min, Q1, median, Q3, max) used to draw box-and-whisker plots and read skewness. Grade 11 Chapter 11 adds <strong>standard deviation</strong> (<code>σ = √(Σ(xᵢ−x̄)²/n)</code>) as a more precise spread measure, plus histograms and ogives. Grade 12 Chapter 9 extends to <strong>bivariate data</strong> &mdash; scatter plots, the least-squares regression line, and the correlation coefficient <code>r</code>.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="square-dashed-bottom-code" style="width:15px;height:15px;flex-shrink:0"></i>Box plots and skewness</h4>
+            <h4>Box plots and skewness</h4>
             <p>The box stretches from Q1 to Q3 (the IQR, the middle 50%); whiskers run to the min and max. If the median sits closer to Q1 and the right whisker is longer, the data is <strong>positively skewed</strong>; closer to Q3 with a longer left whisker means <strong>negatively skewed</strong>. The <strong>1.5 × IQR rule</strong> (outside <code>Q1−1.5×IQR</code> or <code>Q3+1.5×IQR</code>) is the standard test for outliers at every grade from 10 up.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="line-chart" style="width:15px;height:15px;flex-shrink:0"></i>Correlation is not causation (Gr 12)</h4>
+            <h4>Correlation is not causation (Gr 12)</h4>
             <p>The regression line <code>ŷ = a+bx</code> always passes through the mean point <code>(x̄,ŷ̄)</code>; predicting inside the data range is <strong>interpolation</strong> (reliable), outside it is <strong>extrapolation</strong> (unreliable). The correlation coefficient <code>r</code> (−1 to 1) measures the strength and direction of a linear relationship &mdash; but a high <code>|r|</code>, however strong, never proves that one variable causes the other.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always sort the data first.</strong> Median, quartiles and outlier fences all depend on ordered data — make sorting the very first, non-negotiable step on any statistics question, before any other calculation is attempted.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Make "comment on the data" answers concrete, not vague.</strong> CAPS explicitly wants interpretation, not just computation: "Class A's marks (IQR = 8) are more consistent than Class B's (IQR = 22)" is a markable comment; "the data is different" is not. Model this exact sentence structure — statistic, comparison, real-world meaning — from the first lesson.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the ice-cream/drowning example for correlation vs causation.</strong> Both rise in summer and correlate strongly, but ice cream doesn't cause drowning — heat (a confounding variable) drives both. This one memorable example prevents learners from over-claiming causation whenever they see a strong <code>r</code>.</div>
+          <div class="teaching-tip"><strong>Always sort the data first.</strong> Median, quartiles and outlier fences all depend on ordered data — make sorting the very first, non-negotiable step on any statistics question, before any other calculation is attempted.</div>
+          <div class="teaching-tip"><strong>Make "comment on the data" answers concrete, not vague.</strong> CAPS explicitly wants interpretation, not just computation: "Class A's marks (IQR = 8) are more consistent than Class B's (IQR = 22)" is a markable comment; "the data is different" is not. Model this exact sentence structure — statistic, comparison, real-world meaning — from the first lesson.</div>
+          <div class="teaching-tip"><strong>Use the ice-cream/drowning example for correlation vs causation.</strong> Both rise in summer and correlate strongly, but ice cream doesn't cause drowning — heat (a confounding variable) drives both. This one memorable example prevents learners from over-claiming causation whenever they see a strong <code>r</code>.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using the mean when the median is more appropriate.</strong> With outliers present (e.g. one very high salary skewing a small dataset), the mean is misleading and the median is the fairer "typical value" — learners default to the mean out of habit even when the context calls for the median.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Reporting a prediction as reliable without checking interpolation vs extrapolation.</strong> Predicting well outside the original x-range and presenting it with the same confidence as an interpolated value is a common exam-mark loss — always state which one a prediction is.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Claiming causation from a strong r-value.</strong> "r = 0.9, so x causes y" is never an acceptable conclusion in CAPS/IEB marking — correlation only ever describes a linear association, not a cause.</div>
+          <div class="mistake-block"><strong>Using the mean when the median is more appropriate.</strong> With outliers present (e.g. one very high salary skewing a small dataset), the mean is misleading and the median is the fairer "typical value" — learners default to the mean out of habit even when the context calls for the median.</div>
+          <div class="mistake-block"><strong>Reporting a prediction as reliable without checking interpolation vs extrapolation.</strong> Predicting well outside the original x-range and presenting it with the same confidence as an interpolated value is a common exam-mark loss — always state which one a prediction is.</div>
+          <div class="mistake-block"><strong>Claiming causation from a strong r-value.</strong> "r = 0.9, so x causes y" is never an acceptable conclusion in CAPS/IEB marking — correlation only ever describes a linear association, not a cause.</div>
         </div>
       `
     },
@@ -888,29 +888,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="dices" style="width:15px;height:15px;flex-shrink:0"></i>From counting to conditional probability</h4>
+            <h4>From counting to conditional probability</h4>
             <p>Probability starts in Grade 8 (Chapter 17) with basic relative-frequency and theoretical-probability ideas, and by Grade 11 (Chapter 10) formalises into <strong>independent events</strong> (<code>P(A∩B)=P(A)×P(B)</code>) versus <strong>dependent events</strong>, where the conditional probability <code>P(A∩B)=P(A)×P(B|A)</code> applies instead. The clearest teaching model throughout is <strong>drawing without replacement</strong>: a bag of 3 red, 2 blue counters, drawn twice without replacement, gives P(RR)=3/5×2/4, since the second draw's probabilities depend on what happened first.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="git-branch" style="width:15px;height:15px;flex-shrink:0"></i>Tree diagrams as the universal tool</h4>
+            <h4>Tree diagrams as the universal tool</h4>
             <p>A probability tree makes dependence visible: branch probabilities on the second draw literally change based on the first draw's outcome, and every complete set of end-branch probabilities across the tree must sum to 1 &mdash; a quick, reliable self-check learners can apply to any tree they build.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="grid-3x3" style="width:15px;height:15px;flex-shrink:0"></i>Counting principles (Gr 12)</h4>
+            <h4>Counting principles (Gr 12)</h4>
             <p>Grade 12 Chapter 10 adds the <strong>fundamental counting principle</strong> and permutations/combinations for counting arrangements without listing every outcome &mdash; the natural extension once probability problems involve too many outcomes to enumerate by hand.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always test independence with the formula, never intuition.</strong> "Feels unrelated" is not a valid justification in CAPS marking &mdash; learners must show <code>P(A)×P(B)</code> equals (or doesn't equal) the given <code>P(A∩B)</code> explicitly, every time.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Draw the tree even when it feels unnecessary.</strong> For "with vs without replacement" problems specifically, insist learners draw out the full tree at least once per new scenario type &mdash; it's the fastest way to catch a probability that should have changed between branches but didn't.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the sum-to-1 check as a built-in habit.</strong> After completing any tree diagram, add up all end-branch probabilities. If they don't sum to 1, there's an error somewhere in the tree &mdash; teach this as the first thing to check, before hunting line by line.</div>
+          <div class="teaching-tip"><strong>Always test independence with the formula, never intuition.</strong> "Feels unrelated" is not a valid justification in CAPS marking &mdash; learners must show <code>P(A)×P(B)</code> equals (or doesn't equal) the given <code>P(A∩B)</code> explicitly, every time.</div>
+          <div class="teaching-tip"><strong>Draw the tree even when it feels unnecessary.</strong> For "with vs without replacement" problems specifically, insist learners draw out the full tree at least once per new scenario type &mdash; it's the fastest way to catch a probability that should have changed between branches but didn't.</div>
+          <div class="teaching-tip"><strong>Use the sum-to-1 check as a built-in habit.</strong> After completing any tree diagram, add up all end-branch probabilities. If they don't sum to 1, there's an error somewhere in the tree &mdash; teach this as the first thing to check, before hunting line by line.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using the same denominator for both draws in a "without replacement" problem.</strong> Writing P(second red)=3/5 again instead of 2/4 (after one red was already removed) is the single most common error in this whole topic.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing P(A|B) with P(B|A).</strong> These are generally different values (<code>P(A|B)=P(A∩B)/P(B)</code> vs <code>P(B|A)=P(A∩B)/P(A)</code>) &mdash; learners often swap them when a question is phrased less directly than "given that...".</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming independence without checking.</strong> Some learners assume two events are independent simply because the question doesn't explicitly say "without replacement" &mdash; always require the <code>P(A)×P(B)=P(A∩B)</code> test rather than an assumption either way.</div>
+          <div class="mistake-block"><strong>Using the same denominator for both draws in a "without replacement" problem.</strong> Writing P(second red)=3/5 again instead of 2/4 (after one red was already removed) is the single most common error in this whole topic.</div>
+          <div class="mistake-block"><strong>Confusing P(A|B) with P(B|A).</strong> These are generally different values (<code>P(A|B)=P(A∩B)/P(B)</code> vs <code>P(B|A)=P(A∩B)/P(A)</code>) &mdash; learners often swap them when a question is phrased less directly than "given that...".</div>
+          <div class="mistake-block"><strong>Assuming independence without checking.</strong> Some learners assume two events are independent simply because the question doesn't explicitly say "without replacement" &mdash; always require the <code>P(A)×P(B)=P(A∩B)</code> test rather than an assumption either way.</div>
         </div>
       `
     },
@@ -923,29 +923,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="move-diagonal" style="width:15px;height:15px;flex-shrink:0"></i>Vocabulary and notation come first</h4>
+            <h4>Vocabulary and notation come first</h4>
             <p>Grade 8 Chapter 9 (Geometry of Straight Lines) starts from the vocabulary every later geometry topic depends on: a <strong>line</strong> extends infinitely both ways; a <strong>line segment</strong> has two endpoints; a <strong>ray</strong> extends infinitely one way. Angles are named with the vertex as the <em>middle</em> letter (<code>∠ABC</code>, vertex B) and classified by size: acute (0°&ndash;90°), right (90°), obtuse (90°&ndash;180°), straight (180°), reflex (180°&ndash;360°), and revolution (360°).</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="shapes" style="width:15px;height:15px;flex-shrink:0"></i>2D shapes and Pythagoras (Gr 8) build on the same base</h4>
+            <h4>2D shapes and Pythagoras (Gr 8) build on the same base</h4>
             <p>Chapters 10 (Geometry of 2D Shapes) and 13 (Theorem of Pythagoras) extend straight-line and angle vocabulary into properties of polygons and right-angled triangles &mdash; the same "state the reason" discipline established in Chapter 9 carries through every one of these later chapters, all the way to full Euclidean proofs in Grade 10&ndash;12.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="ruler" style="width:15px;height:15px;flex-shrink:0"></i>Measuring with a protractor</h4>
+            <h4>Measuring with a protractor</h4>
             <p>A protractor is placed with its centre on the vertex and its base line aligned with one arm of the angle; the angle is then read from 0° along the direction of the other arm. This is a physical, hands-on skill that's easy to assume learners already have &mdash; it's worth confirming directly rather than assuming.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Drill correct angle notation before any calculation.</strong> Have learners practise naming angles from a diagram (identifying the vertex as the middle letter) as its own short exercise, separate from any numeric problem &mdash; this prevents a habit of sloppy notation that causes real confusion once diagrams get more complex in later grades.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Require a stated reason for every angle answer, starting now.</strong> Even at Gr 8&ndash;9 level, get learners writing "= 40° (angles on a straight line)" rather than just "= 40°" &mdash; this is the exact habit Euclidean geometry proofs in Gr 10–12 will demand, and it's far easier to build early than to retrofit later.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Physically check protractor use, don't assume it.</strong> A quick "measure this angle and show me your protractor placement" check catches misalignment errors (reading from the wrong 0° mark) that otherwise silently produce wrong answers for weeks.</div>
+          <div class="teaching-tip"><strong>Drill correct angle notation before any calculation.</strong> Have learners practise naming angles from a diagram (identifying the vertex as the middle letter) as its own short exercise, separate from any numeric problem &mdash; this prevents a habit of sloppy notation that causes real confusion once diagrams get more complex in later grades.</div>
+          <div class="teaching-tip"><strong>Require a stated reason for every angle answer, starting now.</strong> Even at Gr 8&ndash;9 level, get learners writing "= 40° (angles on a straight line)" rather than just "= 40°" &mdash; this is the exact habit Euclidean geometry proofs in Gr 10–12 will demand, and it's far easier to build early than to retrofit later.</div>
+          <div class="teaching-tip"><strong>Physically check protractor use, don't assume it.</strong> A quick "measure this angle and show me your protractor placement" check catches misalignment errors (reading from the wrong 0° mark) that otherwise silently produce wrong answers for weeks.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Misidentifying the vertex in angle notation.</strong> Learners sometimes read <code>∠ABC</code> as "the angle at A" instead of at B &mdash; a small notation slip that causes real confusion once diagrams have several labelled angles.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Reading a reflex angle as if it were the smaller angle at that vertex.</strong> Without a reason stated for which angle is meant, learners often default to the acute/obtuse angle even when a reflex angle (180°&ndash;360°) was actually intended by the diagram.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Giving a numeric answer with no reason.</strong> This is the exact habit that costs marks at every grade from here through matric &mdash; correct now, and it stays correct; left uncorrected, it compounds into much bigger losses once full proofs are required.</div>
+          <div class="mistake-block"><strong>Misidentifying the vertex in angle notation.</strong> Learners sometimes read <code>∠ABC</code> as "the angle at A" instead of at B &mdash; a small notation slip that causes real confusion once diagrams have several labelled angles.</div>
+          <div class="mistake-block"><strong>Reading a reflex angle as if it were the smaller angle at that vertex.</strong> Without a reason stated for which angle is meant, learners often default to the acute/obtuse angle even when a reflex angle (180°&ndash;360°) was actually intended by the diagram.</div>
+          <div class="mistake-block"><strong>Giving a numeric answer with no reason.</strong> This is the exact habit that costs marks at every grade from here through matric &mdash; correct now, and it stays correct; left uncorrected, it compounds into much bigger losses once full proofs are required.</div>
         </div>
       `
     },
@@ -958,29 +958,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="box" style="width:15px;height:15px;flex-shrink:0"></i>Area, then surface area, then volume</h4>
+            <h4>Area, then surface area, then volume</h4>
             <p>Measurement builds in a clear order across the grades: Grade 8&ndash;9 (Chapters 14&ndash;15) establish 2D area formulas (rectangle <code>A=lw</code>, triangle <code>A=½bh</code>, trapezium <code>A=½(a+b)h</code>, circle <code>A=πr²</code>) and basic surface area/volume of prisms. Grade 10 Chapter 13 extends this to the full set of 3D solids: cylinders (<code>SA=2πr²+2πrh</code>), cones (<code>SA=πr²+πrl</code>, with slant height <code>l=√(r²+h²)</code>), spheres (<code>SA=4πr²</code>), and pyramids.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="triangle" style="width:15px;height:15px;flex-shrink:0"></i>Slant height is the recurring trap</h4>
+            <h4>Slant height is the recurring trap</h4>
             <p>Cone and pyramid surface-area formulas both need a <strong>slant height</strong>, not the vertical height directly &mdash; and slant height itself is found via Pythagoras from the radius/base and the vertical height. This two-step dependency (Pythagoras first, then the surface-area formula) is the single most error-prone part of 3D measurement.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="unfold-horizontal" style="width:15px;height:15px;flex-shrink:0"></i>Nets make the formulas concrete</h4>
+            <h4>Nets make the formulas concrete</h4>
             <p>Every surface-area formula corresponds to a physical net: a cylinder's net is two circles plus one rectangle (width = circumference); a cone's net is one circle plus one sector. Building or sketching the net before applying the formula turns an abstract sum of terms into something a learner can actually see and count.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Physically unfold a net before teaching any 3D surface-area formula.</strong> Even a quick paper model of a cylinder or cone, unfolded flat, shows learners exactly which 2D shapes the formula is adding together &mdash; this single demonstration prevents formulas from feeling arbitrary.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always calculate slant height as its own explicit first step.</strong> For any cone or pyramid problem, have learners write "Step 1: find l" as a separate line before touching the surface-area formula &mdash; treating it as a required sub-step, not something to compute inline, prevents the most common error in this topic.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Keep a single reference sheet of every 2D and 3D formula, grouped by shape.</strong> With this many formulas active in Grades 8&ndash;11 simultaneously, a clearly organised reference (not a jumbled list) helps learners select the right one quickly rather than guessing from memory under exam pressure.</div>
+          <div class="teaching-tip"><strong>Physically unfold a net before teaching any 3D surface-area formula.</strong> Even a quick paper model of a cylinder or cone, unfolded flat, shows learners exactly which 2D shapes the formula is adding together &mdash; this single demonstration prevents formulas from feeling arbitrary.</div>
+          <div class="teaching-tip"><strong>Always calculate slant height as its own explicit first step.</strong> For any cone or pyramid problem, have learners write "Step 1: find l" as a separate line before touching the surface-area formula &mdash; treating it as a required sub-step, not something to compute inline, prevents the most common error in this topic.</div>
+          <div class="teaching-tip"><strong>Keep a single reference sheet of every 2D and 3D formula, grouped by shape.</strong> With this many formulas active in Grades 8&ndash;11 simultaneously, a clearly organised reference (not a jumbled list) helps learners select the right one quickly rather than guessing from memory under exam pressure.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using the vertical height instead of slant height in cone/pyramid surface area.</strong> Since both are just called "height" colloquially, learners frequently plug the vertical height directly into a formula that actually needs the slant height &mdash; always requiring the explicit Pythagoras sub-step above prevents this.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting one surface in composite/compound shapes.</strong> When a shape is built from two solids joined together (e.g. a cone on top of a cylinder), the joined faces are internal and must be excluded from the total surface area &mdash; a very common one-term omission.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Mixing units before calculating.</strong> Measurements given in a mix of cm and m must be converted to the same unit before any area/volume formula is applied &mdash; skipping this produces answers that are wrong by a large, easily-missed factor.</div>
+          <div class="mistake-block"><strong>Using the vertical height instead of slant height in cone/pyramid surface area.</strong> Since both are just called "height" colloquially, learners frequently plug the vertical height directly into a formula that actually needs the slant height &mdash; always requiring the explicit Pythagoras sub-step above prevents this.</div>
+          <div class="mistake-block"><strong>Forgetting one surface in composite/compound shapes.</strong> When a shape is built from two solids joined together (e.g. a cone on top of a cylinder), the joined faces are internal and must be excluded from the total surface area &mdash; a very common one-term omission.</div>
+          <div class="mistake-block"><strong>Mixing units before calculating.</strong> Measurements given in a mix of cm and m must be converted to the same unit before any area/volume formula is applied &mdash; skipping this produces answers that are wrong by a large, easily-missed factor.</div>
         </div>
       `
     },
@@ -993,25 +993,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="flip-horizontal" style="width:15px;height:15px;flex-shrink:0"></i>Transformation geometry starts simple, in Gr 8–9</h4>
+            <h4>Transformation geometry starts simple, in Gr 8–9</h4>
             <p>Transformation Geometry (Gr 8 Chapter 18, Gr 9 Chapter 16) covers translations, reflections and rotations as coordinate rules: reflection in the x-axis maps <code>(x,y)→(x,−y)</code>; reflection in the y-axis maps <code>(x,y)→(−x,y)</code>; a translation shifts every point by a fixed <code>(Δx,Δy)</code>. These rules are simple to state but very easy to swap by accident.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="axis-3d" style="width:15px;height:15px;flex-shrink:0"></i>Analytical geometry (Gr 10–12) puts algebra on the plane</h4>
+            <h4>Analytical geometry (Gr 10–12) puts algebra on the plane</h4>
             <p>Grade 10 Chapter 8 introduces the two foundational tools: the <strong>distance formula</strong> <code>AB=√((x₂−x₁)²+(y₂−y₁)²)</code> (Pythagoras applied to coordinates) and the <strong>midpoint formula</strong> <code>M=((x₁+x₂)/2,(y₁+y₂)/2)</code>. Both use the same two differences, <code>Δx</code> and <code>Δy</code> &mdash; distance squares and adds them; midpoint simply averages them. Grade 11 Chapter 4 and Grade 12 Chapter 7 build on this with gradient, parallel/perpendicular line conditions, and the equation of a circle.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always find Δx and Δy explicitly, as a written first step.</strong> Whether the task is distance, midpoint, or gradient, get learners into the habit of writing out <code>Δx = x₂−x₁</code> and <code>Δy = y₂−y₁</code> as its own line before touching any formula &mdash; this single habit unifies three formulas that otherwise feel unrelated, and catches sign errors early.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Physically demonstrate reflections with tracing paper or a mirror.</strong> Rather than memorising "(x,y)→(x,−y) is the x-axis," have learners fold a sheet along the x-axis and trace a point &mdash; seeing which coordinate flips makes the rule something they can reconstruct rather than only recall.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Link every analytical geometry formula back to its geometric meaning.</strong> Distance is "how far apart," midpoint is "exactly halfway," gradient is "steepness" &mdash; naming what each formula physically represents before using it symbolically helps learners catch a nonsensical answer (e.g. a negative distance) immediately.</div>
+          <div class="teaching-tip"><strong>Always find Δx and Δy explicitly, as a written first step.</strong> Whether the task is distance, midpoint, or gradient, get learners into the habit of writing out <code>Δx = x₂−x₁</code> and <code>Δy = y₂−y₁</code> as its own line before touching any formula &mdash; this single habit unifies three formulas that otherwise feel unrelated, and catches sign errors early.</div>
+          <div class="teaching-tip"><strong>Physically demonstrate reflections with tracing paper or a mirror.</strong> Rather than memorising "(x,y)→(x,−y) is the x-axis," have learners fold a sheet along the x-axis and trace a point &mdash; seeing which coordinate flips makes the rule something they can reconstruct rather than only recall.</div>
+          <div class="teaching-tip"><strong>Link every analytical geometry formula back to its geometric meaning.</strong> Distance is "how far apart," midpoint is "exactly halfway," gradient is "steepness" &mdash; naming what each formula physically represents before using it symbolically helps learners catch a nonsensical answer (e.g. a negative distance) immediately.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Swapping x-axis and y-axis reflection rules.</strong> "(x,y)→(x,−y)" (x-axis) and "(x,y)→(−x,y)" (y-axis) are frequently mixed up &mdash; the tracing-paper demonstration above is the most reliable fix.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Subtracting coordinates in the wrong order inconsistently.</strong> As long as <code>x₂−x₁</code> and <code>y₂−y₁</code> use points in the SAME order, the answer for distance is unaffected by squaring &mdash; but for gradient and for direction it is not, so consistent ordering must be drilled from the start.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Leaving a distance answer as an unsimplified surd, or as a decimal when an exact surd was required.</strong> CAPS/IEB marking frequently expects the exact simplified surd form (e.g. <code>4√2</code>) rather than a rounded decimal &mdash; always check what the question is asking for before rounding.</div>
+          <div class="mistake-block"><strong>Swapping x-axis and y-axis reflection rules.</strong> "(x,y)→(x,−y)" (x-axis) and "(x,y)→(−x,y)" (y-axis) are frequently mixed up &mdash; the tracing-paper demonstration above is the most reliable fix.</div>
+          <div class="mistake-block"><strong>Subtracting coordinates in the wrong order inconsistently.</strong> As long as <code>x₂−x₁</code> and <code>y₂−y₁</code> use points in the SAME order, the answer for distance is unaffected by squaring &mdash; but for gradient and for direction it is not, so consistent ordering must be drilled from the start.</div>
+          <div class="mistake-block"><strong>Leaving a distance answer as an unsimplified surd, or as a decimal when an exact surd was required.</strong> CAPS/IEB marking frequently expects the exact simplified surd form (e.g. <code>4√2</code>) rather than a rounded decimal &mdash; always check what the question is asking for before rounding.</div>
         </div>
       `
     },
@@ -1024,29 +1024,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="function-square" style="width:15px;height:15px;flex-shrink:0"></i>The derivative, from first principles</h4>
+            <h4>The derivative, from first principles</h4>
             <p>Grade 12 Chapter 6 defines the derivative as the limit <code>f'(x) = lim[h→0] [f(x+h)−f(x)]/h</code> &mdash; the gradient of the tangent to a curve at any point. First-principles questions require this full limit process shown explicitly (e.g. for <code>f(x)=x²</code>: expand, cancel the <code>h</code>, then let <code>h→0</code> to get <code>f'(x)=2x</code>) &mdash; not just the power-rule shortcut answer.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="chevrons-right" style="width:15px;height:15px;flex-shrink:0"></i>The rules, once first principles is established</h4>
+            <h4>The rules, once first principles is established</h4>
             <p>Once the definition is understood, the working rules take over: <strong>power rule</strong> <code>d/dx[xⁿ]=nxⁿ⁻¹</code>, constants differentiate to 0, and sums/differences/constant multiples differentiate term by term. Terms not already in <code>xⁿ</code> form &mdash; like <code>2/x</code> or <code>√x</code> &mdash; must first be rewritten as <code>2x⁻¹</code> and <code>x^(½)</code> before the power rule can be applied.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="waves" style="width:15px;height:15px;flex-shrink:0"></i>Applications: tangents, curve sketching, optimisation</h4>
+            <h4>Applications: tangents, curve sketching, optimisation</h4>
             <p>The derivative's applications &mdash; equations of tangent lines, using the second derivative and stationary points to sketch cubic curves, and optimisation problems (maximising/minimising a real quantity) &mdash; all depend entirely on being able to differentiate correctly and reliably first. Grade 12 Chapter 5 (Polynomials, remainder and factor theorems) is the algebraic prerequisite most of this curve-sketching work leans on, for factorising the cubic being analysed.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Do at least one first-principles derivation fully, on the board, before any power-rule shortcut is introduced.</strong> Learners who see the algebra of "expand, simplify, cancel h, take the limit" once understand why the power rule works, rather than experiencing it as an arbitrary shortcut that appeared from nowhere.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Insist on the rewriting step for non-polynomial-looking terms.</strong> Before differentiating anything with a root or a variable in the denominator, require learners to first rewrite it in <code>xⁿ</code> form as its own explicit line &mdash; this single habit prevents most Grade 12 differentiation errors.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Connect factor theorem work directly to curve sketching.</strong> Before sketching a cubic, its x-intercepts need to be found by factorising &mdash; explicitly link the Chapter 5 polynomial-factorising skill to the Chapter 6 curve-sketching task, since learners often treat them as unrelated chapters rather than one connected skill.</div>
+          <div class="teaching-tip"><strong>Do at least one first-principles derivation fully, on the board, before any power-rule shortcut is introduced.</strong> Learners who see the algebra of "expand, simplify, cancel h, take the limit" once understand why the power rule works, rather than experiencing it as an arbitrary shortcut that appeared from nowhere.</div>
+          <div class="teaching-tip"><strong>Insist on the rewriting step for non-polynomial-looking terms.</strong> Before differentiating anything with a root or a variable in the denominator, require learners to first rewrite it in <code>xⁿ</code> form as its own explicit line &mdash; this single habit prevents most Grade 12 differentiation errors.</div>
+          <div class="teaching-tip"><strong>Connect factor theorem work directly to curve sketching.</strong> Before sketching a cubic, its x-intercepts need to be found by factorising &mdash; explicitly link the Chapter 5 polynomial-factorising skill to the Chapter 6 curve-sketching task, since learners often treat them as unrelated chapters rather than one connected skill.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Skipping the limit process on a first-principles question.</strong> Writing only the final power-rule-derived answer, with no limit expression shown at all, earns little to no credit on a question that specifically says "from first principles."</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Differentiating 2/x or √x without first rewriting it.</strong> Applying the power rule directly to a term still in fraction or root form (rather than rewriting it as a negative/fractional exponent first) is one of the most frequent Grade 12 differentiation errors.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting to factorise before finding x-intercepts for curve sketching.</strong> Setting <code>f(x)=0</code> and attempting to solve a cubic without first factorising it (often via the factor theorem from Chapter 5) leaves learners stuck on a step that should have been routine.</div>
+          <div class="mistake-block"><strong>Skipping the limit process on a first-principles question.</strong> Writing only the final power-rule-derived answer, with no limit expression shown at all, earns little to no credit on a question that specifically says "from first principles."</div>
+          <div class="mistake-block"><strong>Differentiating 2/x or √x without first rewriting it.</strong> Applying the power rule directly to a term still in fraction or root form (rather than rewriting it as a negative/fractional exponent first) is one of the most frequent Grade 12 differentiation errors.</div>
+          <div class="mistake-block"><strong>Forgetting to factorise before finding x-intercepts for curve sketching.</strong> Setting <code>f(x)=0</code> and attempting to solve a cubic without first factorising it (often via the factor theorem from Chapter 5) leaves learners stuck on a step that should have been routine.</div>
         </div>
       `
     },
@@ -1061,26 +1061,26 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="layout-dashboard" style="width:15px;height:15px;flex-shrink:0"></i>Lessons share the same four sections</h4>
+            <h4>Lessons share the same four sections</h4>
             <p>Science Sage spans Natural Sciences (Grades 4–9) and Physical Sciences / Life Sciences (Grades 10–12), and its lessons share one structure: <strong>Lesson</strong> (the theory, with formulas and worked examples), <strong>Explore</strong> (an interactive simulation specific to that topic), <strong>Practice</strong> (multiple-choice questions with instant feedback), and <strong>Workbook</strong> (printable exam-style questions with mark allocations). A few Grade 12 lessons have no Explore.</p>
             <p>The page shows one part at a time. The button at the bottom opens the next part, and <strong>Contents</strong> at the top jumps straight to any part, including Explore, Practice and Workbook. <strong>Show all</strong> puts the whole lesson on one page, which helps when you prepare. The coloured block at the top left goes back to the album (Grades 4–6), the building (Grades 7–9) or the subject (Grades 10–12).</p>
             <p>Where CAPS and IEB genuinely diverge on a topic, lessons include a CAPS/IEB toggle near the top — switching it reveals curriculum-specific content blocks (marked clearly) instead of guessing which version applies to your class.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="shield-check" style="width:15px;height:15px;flex-shrink:0"></i>The simulations are the fastest route to your own confidence</h4>
+            <h4>The simulations are the fastest route to your own confidence</h4>
             <p>Explore gives you named, topic-specific simulations — a Circuit Simulator, a Free Body Diagram tool, an Equation Balancer, a Punnett Square Generator, and dozens more. If you're not confident in a topic yourself, spend ten minutes in Explore before the lesson — dragging sliders and watching cause and effect will teach you the topic faster than reading the theory alone.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Set the CAPS/IEB toggle correctly before you plan the lesson.</strong> Confirm which curriculum your school follows once, then treat that toggle as always-on for your classes — otherwise you risk teaching content or notation your learners aren't assessed on.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use Explore as a live demo, Practice as independent work.</strong> Project the simulation and drive it yourself for the first pass — ask learners to predict outcomes before you change a variable. Then let Practice's instant feedback do the independent-work heavy lifting.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Print the Workbook for a no-device lesson or homework.</strong> Every Workbook is exam-style with real mark allocations, and the print button strips away the navigation and simulation so it prints cleanly as a worksheet.</div>
+          <div class="teaching-tip"><strong>Set the CAPS/IEB toggle correctly before you plan the lesson.</strong> Confirm which curriculum your school follows once, then treat that toggle as always-on for your classes — otherwise you risk teaching content or notation your learners aren't assessed on.</div>
+          <div class="teaching-tip"><strong>Use Explore as a live demo, Practice as independent work.</strong> Project the simulation and drive it yourself for the first pass — ask learners to predict outcomes before you change a variable. Then let Practice's instant feedback do the independent-work heavy lifting.</div>
+          <div class="teaching-tip"><strong>Print the Workbook for a no-device lesson or homework.</strong> Every Workbook is exam-style with real mark allocations, and the print button strips away the navigation and simulation so it prints cleanly as a worksheet.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Skipping Explore because it "looks like a game."</strong> The simulations are built to isolate exactly one variable at a time — this is deliberate pedagogy, not decoration. A learner who only reads the Lesson part misses the part most likely to make an abstract concept click.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assigning Practice before the lesson has been properly covered.</strong> The quiz checks recall of what should already have been taught — used as a first introduction to a topic, it just produces guessing and frustration.</div>
+          <div class="mistake-block"><strong>Skipping Explore because it "looks like a game."</strong> The simulations are built to isolate exactly one variable at a time — this is deliberate pedagogy, not decoration. A learner who only reads the Lesson part misses the part most likely to make an abstract concept click.</div>
+          <div class="mistake-block"><strong>Assigning Practice before the lesson has been properly covered.</strong> The quiz checks recall of what should already have been taught — used as a first introduction to a topic, it just produces guessing and frustration.</div>
         </div>
       `
     },
@@ -1093,25 +1093,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="zap" style="width:15px;height:15px;flex-shrink:0"></i>Three formulas, one relationship</h4>
+            <h4>Three formulas, one relationship</h4>
             <p>Everything in this topic builds from three linked ideas: current <code>I = Q/t</code> (charge flowing per second), potential difference <code>V = W/Q</code> (energy given to each unit of charge), and resistance <code>R = V/I</code> — which combine into Ohm's Law, <code>V = I × R</code>. Once a learner can explain what each symbol physically represents (not just recite the formula), series and parallel circuits become applications of the same three ideas rather than new content.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="git-branch" style="width:15px;height:15px;flex-shrink:0"></i>Series vs parallel — what actually changes</h4>
+            <h4>Series vs parallel — what actually changes</h4>
             <p>In series, current is the same everywhere and resistances simply add. In parallel, voltage is the same across each branch, and adding more branches <em>decreases</em> total resistance while increasing total current drawn from the battery — the single most counterintuitive result in this topic, since learners expect "more resistors" to always mean "more resistance."</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Address conventional vs electron current on day one, explicitly.</strong> State plainly: conventional current (+ to −) is what every circuit diagram and formula in this course uses; electron flow is the opposite physical direction. Learners who pick this up as folklore later, rather than as a stated rule up front, stay confused for the rest of the topic.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Circuit Simulator's Series/Parallel/Mixed modes in that exact order.</strong> Build a series circuit first and watch current stay constant as you change resistor values. Only then switch to parallel and let learners discover for themselves that total resistance drops as you add branches — a predicted-then-observed surprise sticks far better than being told.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Work every numeric example with units visible at each step.</strong> <code>Ω = V/A</code> should appear explicitly the first several times you calculate resistance, so units become a self-check learners can use rather than an afterthought.</div>
+          <div class="teaching-tip"><strong>Address conventional vs electron current on day one, explicitly.</strong> State plainly: conventional current (+ to −) is what every circuit diagram and formula in this course uses; electron flow is the opposite physical direction. Learners who pick this up as folklore later, rather than as a stated rule up front, stay confused for the rest of the topic.</div>
+          <div class="teaching-tip"><strong>Use the Circuit Simulator's Series/Parallel/Mixed modes in that exact order.</strong> Build a series circuit first and watch current stay constant as you change resistor values. Only then switch to parallel and let learners discover for themselves that total resistance drops as you add branches — a predicted-then-observed surprise sticks far better than being told.</div>
+          <div class="teaching-tip"><strong>Work every numeric example with units visible at each step.</strong> <code>Ω = V/A</code> should appear explicitly the first several times you calculate resistance, so units become a self-check learners can use rather than an afterthought.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming more resistors always means more resistance.</strong> True for series, false for parallel. Anchor this directly to the Circuit Simulator: let learners add a third parallel branch and watch total resistance drop before they answer any question about it.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing which quantity stays constant in each circuit type.</strong> Current is constant in series; voltage is constant across parallel branches. Learners routinely apply the wrong "constant" quantity when solving mixed circuits.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting internal resistance in EMF problems.</strong> <code>V_terminal = ε − Ir</code> — learners who ignore the battery's own internal resistance <code>r</code> will consistently calculate a terminal voltage that's too high once a real (non-ideal) battery is involved.</div>
+          <div class="mistake-block"><strong>Assuming more resistors always means more resistance.</strong> True for series, false for parallel. Anchor this directly to the Circuit Simulator: let learners add a third parallel branch and watch total resistance drop before they answer any question about it.</div>
+          <div class="mistake-block"><strong>Confusing which quantity stays constant in each circuit type.</strong> Current is constant in series; voltage is constant across parallel branches. Learners routinely apply the wrong "constant" quantity when solving mixed circuits.</div>
+          <div class="mistake-block"><strong>Forgetting internal resistance in EMF problems.</strong> <code>V_terminal = ε − Ir</code> — learners who ignore the battery's own internal resistance <code>r</code> will consistently calculate a terminal voltage that's too high once a real (non-ideal) battery is involved.</div>
         </div>
       `
     },
@@ -1124,25 +1124,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="move" style="width:15px;height:15px;flex-shrink:0"></i>The three laws, in plain language</h4>
+            <h4>The three laws, in plain language</h4>
             <p><strong>First law (inertia):</strong> an object keeps doing whatever it's already doing unless a net force acts on it. <strong>Second law:</strong> <code>F_net = ma</code> — a vector equation, meaning acceleration always points the same direction as the net force. <strong>Third law:</strong> forces come in equal, opposite pairs acting on <em>different</em> objects — which is exactly why they never cancel each other out.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="triangle" style="width:15px;height:15px;flex-shrink:0"></i>Free body diagrams are the actual skill being tested</h4>
+            <h4>Free body diagrams are the actual skill being tested</h4>
             <p>Almost every Grade 11–12 forces problem — inclines, connected objects, lifts — is really just "draw every force acting on this one object correctly, then apply F_net = ma." Learners who can draw a correct free body diagram can usually solve the problem; learners who can't, generally can't, regardless of how well they know the formula.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the third law with a same-object check.</strong> Ask "what pushes back, and on what?" for every action-reaction pair. If both forces in a pair are drawn on the same object's free body diagram, something's wrong — action-reaction pairs always act on two different objects.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Free Body Diagram simulator's Flat Surface mode before Inclined Plane.</strong> Toggle friction on and off on a flat surface first and let learners see normal force and friction in the simplest case, before adding the complexity of resolving gravity into components on an incline.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Make "draw the FBD first, every time" non-negotiable.</strong> Even for problems that seem to need only substitution, requiring the diagram first builds the habit that pays off the moment a problem gets more complex (connected objects, lifts).</div>
+          <div class="teaching-tip"><strong>Teach the third law with a same-object check.</strong> Ask "what pushes back, and on what?" for every action-reaction pair. If both forces in a pair are drawn on the same object's free body diagram, something's wrong — action-reaction pairs always act on two different objects.</div>
+          <div class="teaching-tip"><strong>Use the Free Body Diagram simulator's Flat Surface mode before Inclined Plane.</strong> Toggle friction on and off on a flat surface first and let learners see normal force and friction in the simplest case, before adding the complexity of resolving gravity into components on an incline.</div>
+          <div class="teaching-tip"><strong>Make "draw the FBD first, every time" non-negotiable.</strong> Even for problems that seem to need only substitution, requiring the diagram first builds the habit that pays off the moment a problem gets more complex (connected objects, lifts).</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating action-reaction pairs as cancelling out.</strong> "I push the wall, the wall pushes back equally, so nothing happens" — true that the forces are equal and opposite, but they act on two different objects (me and the wall), so they never cancel within either object's own free body diagram.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting F_net = ma is a vector equation.</strong> Learners will happily add force magnitudes together regardless of direction. Direction has to be assigned (usually via a sign convention) before any forces are combined.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using the object's weight instead of the normal force on an incline.</strong> On a slope, the normal force is <code>mg cos θ</code>, not simply <code>mg</code> — a very common substitution error that then throws off the friction calculation too, since friction depends on the normal force.</div>
+          <div class="mistake-block"><strong>Treating action-reaction pairs as cancelling out.</strong> "I push the wall, the wall pushes back equally, so nothing happens" — true that the forces are equal and opposite, but they act on two different objects (me and the wall), so they never cancel within either object's own free body diagram.</div>
+          <div class="mistake-block"><strong>Forgetting F_net = ma is a vector equation.</strong> Learners will happily add force magnitudes together regardless of direction. Direction has to be assigned (usually via a sign convention) before any forces are combined.</div>
+          <div class="mistake-block"><strong>Using the object's weight instead of the normal force on an incline.</strong> On a slope, the normal force is <code>mg cos θ</code>, not simply <code>mg</code> — a very common substitution error that then throws off the friction calculation too, since friction depends on the normal force.</div>
         </div>
       `
     },
@@ -1155,25 +1155,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="flask-conical" style="width:15px;height:15px;flex-shrink:0"></i>Balancing is just conservation of mass, made visible</h4>
+            <h4>Balancing is just conservation of mass, made visible</h4>
             <p>The Law of Conservation of Mass says atoms are neither created nor destroyed in a chemical reaction — balancing an equation is simply the bookkeeping that proves this on paper. A <strong>coefficient</strong> (the number in front of a formula) multiplies the whole formula unit; a <strong>subscript</strong> (within the formula) is fixed by the actual compound and must never be changed to balance an equation.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="list-ordered" style="width:15px;height:15px;flex-shrink:0"></i>A repeatable method beats trial and error</h4>
+            <h4>A repeatable method beats trial and error</h4>
             <p>Balance one element at a time, leaving hydrogen and oxygen until last since they tend to appear in the most formulae. Worked example: <code>Fe + O₂ → Fe₂O₃</code> — balance Fe first (<code>2Fe + O₂ → Fe₂O₃</code>), then balance O by finding a common multiple (<code>4Fe + 3O₂ → 2Fe₂O₃</code>), then recheck every element on both sides.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Say "coefficient multiplies, subscript is fixed" until it's automatic.</strong> This single distinction prevents the single most common error in the whole topic — learners changing a subscript to "balance" an equation, which actually changes what compound is being described.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Equation Balancer's four preset equations in order of difficulty.</strong> Start with <code>Fe + O₂ → Fe₂O₃</code> (two elements), then work up to <code>C₃H₈ + O₂ → CO₂ + H₂O</code> (combustion, three elements) — the same one-element-at-a-time method scales cleanly once it's been practiced on the simple cases.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Anchor the five reaction types to one-word verbs.</strong> Synthesis = "join together," decomposition = "break apart," displacement = "swap partners," combustion = "burn in oxygen." A learner who can classify a reaction type this way has a genuine head start on predicting what a balanced equation should even look like.</div>
+          <div class="teaching-tip"><strong>Say "coefficient multiplies, subscript is fixed" until it's automatic.</strong> This single distinction prevents the single most common error in the whole topic — learners changing a subscript to "balance" an equation, which actually changes what compound is being described.</div>
+          <div class="teaching-tip"><strong>Use the Equation Balancer's four preset equations in order of difficulty.</strong> Start with <code>Fe + O₂ → Fe₂O₃</code> (two elements), then work up to <code>C₃H₈ + O₂ → CO₂ + H₂O</code> (combustion, three elements) — the same one-element-at-a-time method scales cleanly once it's been practiced on the simple cases.</div>
+          <div class="teaching-tip"><strong>Anchor the five reaction types to one-word verbs.</strong> Synthesis = "join together," decomposition = "break apart," displacement = "swap partners," combustion = "burn in oxygen." A learner who can classify a reaction type this way has a genuine head start on predicting what a balanced equation should even look like.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Changing a subscript instead of a coefficient.</strong> Turning <code>H₂O</code> into <code>H₂O₂</code> to "balance" an equation actually changes water into hydrogen peroxide — a completely different substance. Subscripts are never adjusted to balance; only coefficients are.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Declaring an equation balanced after checking only one element.</strong> Every single element present must be recounted on both sides — a common shortcut error is stopping as soon as the most obvious element matches.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting state symbols where CAPS/IEB requires them.</strong> (s), (l), (g), (aq) are part of a fully correct equation at this level, not an optional extra — mark allocations in the Workbook often specifically require them.</div>
+          <div class="mistake-block"><strong>Changing a subscript instead of a coefficient.</strong> Turning <code>H₂O</code> into <code>H₂O₂</code> to "balance" an equation actually changes water into hydrogen peroxide — a completely different substance. Subscripts are never adjusted to balance; only coefficients are.</div>
+          <div class="mistake-block"><strong>Declaring an equation balanced after checking only one element.</strong> Every single element present must be recounted on both sides — a common shortcut error is stopping as soon as the most obvious element matches.</div>
+          <div class="mistake-block"><strong>Forgetting state symbols where CAPS/IEB requires them.</strong> (s), (l), (g), (aq) are part of a fully correct equation at this level, not an optional extra — mark allocations in the Workbook often specifically require them.</div>
         </div>
       `
     },
@@ -1186,25 +1186,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="shuffle" style="width:15px;height:15px;flex-shrink:0"></i>Oxidation and reduction are always a pair</h4>
+            <h4>Oxidation and reduction are always a pair</h4>
             <p>A redox reaction always has both an oxidation (loss of electrons) and a reduction (gain of electrons) happening simultaneously — you cannot have one without the other, since the electrons lost by one species must be gained by another. <strong>Oxidation numbers</strong> are the tool that tracks this even when electron transfer isn't visually obvious in the equation.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="key" style="width:15px;height:15px;flex-shrink:0"></i>The rule that unlocks every redox question</h4>
+            <h4>The rule that unlocks every redox question</h4>
             <p>If a species' oxidation number <strong>increases</strong>, it has been <strong>oxidised</strong> and is acting as the <strong>reducing agent</strong> (it gives electrons away, which is why its own number rises). If a species' oxidation number <strong>decreases</strong>, it has been <strong>reduced</strong> and is the <strong>oxidising agent</strong>. Learners who can apply just this one rule correctly can answer most redox identification questions without memorising anything else.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Drill oxidation numbers as their own separate skill first.</strong> Use the Oxidation Number Trainer in isolation before attempting a single full redox equation — a learner who can't assign oxidation numbers confidently will not be able to identify what's oxidised or reduced, regardless of how well the rest of the topic is taught.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Redox Half-Reaction Visualiser to make electron transfer visible.</strong> Splitting a redox equation into its two half-reactions (oxidation half, reduction half) shows electrons explicitly moving from one species to the other — this is often the moment abstract oxidation-number bookkeeping becomes a physically real electron transfer in learners' minds.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Introduce the electrochemical series only once oxidation numbers are solid.</strong> Predicting whether a reaction will actually happen depends on relative position in the reduction potential series — layering this on before oxidation numbers are secure just compounds confusion instead of adding useful predictive power.</div>
+          <div class="teaching-tip"><strong>Drill oxidation numbers as their own separate skill first.</strong> Use the Oxidation Number Trainer in isolation before attempting a single full redox equation — a learner who can't assign oxidation numbers confidently will not be able to identify what's oxidised or reduced, regardless of how well the rest of the topic is taught.</div>
+          <div class="teaching-tip"><strong>Use the Redox Half-Reaction Visualiser to make electron transfer visible.</strong> Splitting a redox equation into its two half-reactions (oxidation half, reduction half) shows electrons explicitly moving from one species to the other — this is often the moment abstract oxidation-number bookkeeping becomes a physically real electron transfer in learners' minds.</div>
+          <div class="teaching-tip"><strong>Introduce the electrochemical series only once oxidation numbers are solid.</strong> Predicting whether a reaction will actually happen depends on relative position in the reduction potential series — layering this on before oxidation numbers are secure just compounds confusion instead of adding useful predictive power.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Mixing up which direction of oxidation-number change is which.</strong> Learners frequently swap "increase = oxidised" with "increase = reduced." Tie it to a concrete, repeated phrase: "oxidised = number goes UP, reduced = number goes DOWN" — same wording, every single time, until it's reflexive.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing the oxidising agent with the species that is oxidised.</strong> These are opposite roles: the oxidising agent is the species that gets <em>reduced</em> (it does the oxidising to something else, while itself gaining electrons). This naming reversal is one of the most persistent sources of lost marks in this topic.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating rusting as a simple, single-step reaction.</strong> Corrosion of iron is a genuine redox process with its own half-reactions, not just "iron plus oxygen" — learners who haven't connected it back to oxidation/reduction miss the point of using it as a worked example at all.</div>
+          <div class="mistake-block"><strong>Mixing up which direction of oxidation-number change is which.</strong> Learners frequently swap "increase = oxidised" with "increase = reduced." Tie it to a concrete, repeated phrase: "oxidised = number goes UP, reduced = number goes DOWN" — same wording, every single time, until it's reflexive.</div>
+          <div class="mistake-block"><strong>Confusing the oxidising agent with the species that is oxidised.</strong> These are opposite roles: the oxidising agent is the species that gets <em>reduced</em> (it does the oxidising to something else, while itself gaining electrons). This naming reversal is one of the most persistent sources of lost marks in this topic.</div>
+          <div class="mistake-block"><strong>Treating rusting as a simple, single-step reaction.</strong> Corrosion of iron is a genuine redox process with its own half-reactions, not just "iron plus oxygen" — learners who haven't connected it back to oxidation/reduction miss the point of using it as a worked example at all.</div>
         </div>
       `
     },
@@ -1217,25 +1217,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="dna" style="width:15px;height:15px;flex-shrink:0"></i>Genotype vs phenotype — the distinction everything rests on</h4>
+            <h4>Genotype vs phenotype — the distinction everything rests on</h4>
             <p><strong>Genotype</strong> is the actual allele combination (e.g. Bb); <strong>phenotype</strong> is the observable trait it produces (e.g. brown eyes). Two organisms can share a phenotype while having different genotypes (BB and Bb can both give brown eyes) — you cannot determine genotype from appearance alone, only from a cross or genetic test.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="grid-3x3" style="width:15px;height:15px;flex-shrink:0"></i>The Punnett square is a prediction tool, not a guarantee</h4>
+            <h4>The Punnett square is a prediction tool, not a guarantee</h4>
             <p>A Punnett square shows the <em>probability</em> of each genotype/phenotype in offspring, not a guaranteed outcome for any individual child. A 3:1 ratio means each individual offspring independently has a 3-in-4 chance of the dominant phenotype — not that exactly 3 out of every 4 actual children will show it.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Interactive Punnett Square Generator to separate mechanics from probability.</strong> Let learners set up several crosses and watch the grid fill in automatically, so the mechanical part (filling in the square correctly) is secure before you tackle the harder conceptual part (what the resulting ratios actually mean).</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Directly confront the "guaranteed outcome" misconception.</strong> Ask: "if a Bb × Bb cross gives a 3:1 ratio, and this couple has exactly 4 children, are 3 guaranteed to have the dominant trait?" (No.) This question surfaces the probability-vs-guarantee confusion far more effectively than stating the rule directly.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach codominance as a genuine exception, not a variant of dominance.</strong> In ordinary dominance, one allele fully masks the other. In codominance (like the I^A I^B blood type genotype), both alleles are expressed simultaneously and equally — make clear this is a different rule, not a special case of the first one.</div>
+          <div class="teaching-tip"><strong>Use the Interactive Punnett Square Generator to separate mechanics from probability.</strong> Let learners set up several crosses and watch the grid fill in automatically, so the mechanical part (filling in the square correctly) is secure before you tackle the harder conceptual part (what the resulting ratios actually mean).</div>
+          <div class="teaching-tip"><strong>Directly confront the "guaranteed outcome" misconception.</strong> Ask: "if a Bb × Bb cross gives a 3:1 ratio, and this couple has exactly 4 children, are 3 guaranteed to have the dominant trait?" (No.) This question surfaces the probability-vs-guarantee confusion far more effectively than stating the rule directly.</div>
+          <div class="teaching-tip"><strong>Teach codominance as a genuine exception, not a variant of dominance.</strong> In ordinary dominance, one allele fully masks the other. In codominance (like the I^A I^B blood type genotype), both alleles are expressed simultaneously and equally — make clear this is a different rule, not a special case of the first one.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"Two brown-eyed parents must have brown-eyed children."</strong> False if both parents are heterozygous (Bb × Bb) — a recessive phenotype can reappear in offspring even when neither parent shows it. This exact scenario appears directly in the Workbook as a "true or false, explain why" question.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Reading a Punnett square ratio as a literal head-count.</strong> A 1:2:1 genotype ratio from a single cross does not mean an exact 1:2:1 split will appear in any specific small family — it's a probability distribution, most accurate over large numbers of offspring.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing codominance with incomplete dominance.</strong> In codominance both traits show fully and separately (like AB blood type showing both A and B markers); incomplete dominance produces a blended intermediate phenotype. These are frequently and incorrectly used interchangeably.</div>
+          <div class="mistake-block"><strong>"Two brown-eyed parents must have brown-eyed children."</strong> False if both parents are heterozygous (Bb × Bb) — a recessive phenotype can reappear in offspring even when neither parent shows it. This exact scenario appears directly in the Workbook as a "true or false, explain why" question.</div>
+          <div class="mistake-block"><strong>Reading a Punnett square ratio as a literal head-count.</strong> A 1:2:1 genotype ratio from a single cross does not mean an exact 1:2:1 split will appear in any specific small family — it's a probability distribution, most accurate over large numbers of offspring.</div>
+          <div class="mistake-block"><strong>Confusing codominance with incomplete dominance.</strong> In codominance both traits show fully and separately (like AB blood type showing both A and B markers); incomplete dominance produces a blended intermediate phenotype. These are frequently and incorrectly used interchangeably.</div>
         </div>
       `
     },
@@ -1248,25 +1248,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="brain" style="width:15px;height:15px;flex-shrink:0"></i>Two control systems, two speeds</h4>
+            <h4>Two control systems, two speeds</h4>
             <p>The nervous system sends fast, short-lived electrical signals via neurons for immediate responses (e.g. the reflex arc: <strong>stimulus → receptor → sensory neuron → relay neuron → motor neuron → effector → response</strong>). The endocrine system sends slower, longer-lasting chemical signals (hormones) via the bloodstream for processes like growth or metabolic regulation. Most exam questions on this topic are really testing whether a learner can correctly identify which of the two systems is responsible for a given scenario.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="link-2" style="width:15px;height:15px;flex-shrink:0"></i>The two systems are directly linked, not separate</h4>
+            <h4>The two systems are directly linked, not separate</h4>
             <p>The pituitary gland — the body's "master gland" that controls most other endocrine glands — is itself controlled by the hypothalamus, which is part of the brain. This is the single fact that ties the whole topic together: nervous and endocrine control aren't two unrelated systems to learn separately, they're one integrated regulatory network with a shared control point.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the reflex arc as a fixed, ordered sequence, every time.</strong> Have learners recite/write the sequence (stimulus → receptor → sensory neuron → relay neuron → motor neuron → effector → response) until it's automatic — nearly every reflex-arc exam question is really just testing whether this order is secure.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the pancreas as the go-to example of endocrine vs exocrine.</strong> It's genuinely both: an endocrine gland (insulin/glucagon straight into the blood) and an exocrine gland (digestive enzymes via a duct). One organ, both categories — a concrete anchor for a distinction that's otherwise easy to state but hard to apply.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Trace the eye's light pathway as a single sentence, repeated.</strong> Cornea → pupil → lens → retina → optic nerve → brain. Like the reflex arc, this is a sequence best taught as a fixed chain learners can recite, rather than a set of parts to describe independently.</div>
+          <div class="teaching-tip"><strong>Teach the reflex arc as a fixed, ordered sequence, every time.</strong> Have learners recite/write the sequence (stimulus → receptor → sensory neuron → relay neuron → motor neuron → effector → response) until it's automatic — nearly every reflex-arc exam question is really just testing whether this order is secure.</div>
+          <div class="teaching-tip"><strong>Use the pancreas as the go-to example of endocrine vs exocrine.</strong> It's genuinely both: an endocrine gland (insulin/glucagon straight into the blood) and an exocrine gland (digestive enzymes via a duct). One organ, both categories — a concrete anchor for a distinction that's otherwise easy to state but hard to apply.</div>
+          <div class="teaching-tip"><strong>Trace the eye's light pathway as a single sentence, repeated.</strong> Cornea → pupil → lens → retina → optic nerve → brain. Like the reflex arc, this is a sequence best taught as a fixed chain learners can recite, rather than a set of parts to describe independently.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Mixing up the order of neurons in the reflex arc.</strong> Sensory and motor neurons are frequently swapped, and the relay neuron (in the spinal cord) is often omitted entirely. Insist on the full, correctly ordered chain for full marks.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating the endocrine and nervous systems as unrelated.</strong> A question about hormone release triggered by a nervous signal (or vice versa) trips up learners who've studied the two systems in isolation without grasping the hypothalamus-pituitary link between them.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Describing accommodation as the eye having one fixed focusing setting.</strong> The lens genuinely changes shape to focus on near vs far objects — both directions of adjustment end with a clear image on the retina, but the mechanism is an active, continuous adjustment, not a switch between two fixed states.</div>
+          <div class="mistake-block"><strong>Mixing up the order of neurons in the reflex arc.</strong> Sensory and motor neurons are frequently swapped, and the relay neuron (in the spinal cord) is often omitted entirely. Insist on the full, correctly ordered chain for full marks.</div>
+          <div class="mistake-block"><strong>Treating the endocrine and nervous systems as unrelated.</strong> A question about hormone release triggered by a nervous signal (or vice versa) trips up learners who've studied the two systems in isolation without grasping the hypothalamus-pituitary link between them.</div>
+          <div class="mistake-block"><strong>Describing accommodation as the eye having one fixed focusing setting.</strong> The lens genuinely changes shape to focus on near vs far objects — both directions of adjustment end with a clear image on the retina, but the mechanism is an active, continuous adjustment, not a switch between two fixed states.</div>
         </div>
       `
     },
@@ -1279,29 +1279,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="move-3d" style="width:15px;height:15px;flex-shrink:0"></i>Scalars vs vectors — the distinction everything else depends on</h4>
+            <h4>Scalars vs vectors — the distinction everything else depends on</h4>
             <p>Grade 10's Vectors &amp; Scalars lesson establishes the foundation: a <strong>scalar</strong> quantity (distance, speed, mass) has magnitude only; a <strong>vector</strong> quantity (displacement, velocity, force) has both magnitude AND direction, and both must always be stated. Vectors are drawn as arrows — length represents magnitude (to scale), direction is where the arrow points — and added using the tail-to-head method, where a closed polygon of vectors gives a resultant of zero.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="grid-2x2" style="width:15px;height:15px;flex-shrink:0"></i>Resolving into components (Gr 10–11)</h4>
+            <h4>Resolving into components (Gr 10–11)</h4>
             <p>Any vector at angle θ to the horizontal can be split into perpendicular x- and y-components. Grade 11's Vectors in 2D extends this to multiple vectors: resolve each into components, sum ΣFx and ΣFy separately, then find the resultant magnitude <code>R = √((ΣFx)²+(ΣFy)²)</code>. The <strong>equilibrant</strong> is the single force that would exactly cancel a resultant — equal in magnitude, opposite in direction.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="gauge" style="width:15px;height:15px;flex-shrink:0"></i>Motion in one dimension (Gr 10)</h4>
+            <h4>Motion in one dimension (Gr 10)</h4>
             <p>The four equations of motion (<code>v=u+at</code>, <code>s=ut+½at²</code>, <code>v²=u²+2as</code>, <code>s=½(u+v)t</code>) apply only under <strong>uniform (constant) acceleration</strong>, and every problem starts by defining a positive direction. Free fall uses <code>g=9.8 m·s⁻²</code>, with the sign of g flipping depending on which direction was chosen as positive — a discipline that must be applied consistently throughout a single calculation.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Require a stated direction on every vector answer, from the very first lesson.</strong> "15 m·s⁻¹" is an incomplete answer for a velocity; "15 m·s⁻¹ east" or "15 m·s⁻¹ upward" is complete. Mark this consistently from day one so it becomes automatic well before Grade 11's 2D work raises the stakes.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always define the positive direction as an explicit written first step.</strong> Before any equation of motion is applied, have learners write "let up = positive" (or equivalent) on paper — this single habit prevents the sign errors that dominate free-fall and projectile problems.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Sketch the quadrant before resolving any 2D vector.</strong> A quick sketch showing which quadrant the angle θ falls in prevents learners from assigning the wrong sign to a component — a very fast, very effective check before any calculation begins.</div>
+          <div class="teaching-tip"><strong>Require a stated direction on every vector answer, from the very first lesson.</strong> "15 m·s⁻¹" is an incomplete answer for a velocity; "15 m·s⁻¹ east" or "15 m·s⁻¹ upward" is complete. Mark this consistently from day one so it becomes automatic well before Grade 11's 2D work raises the stakes.</div>
+          <div class="teaching-tip"><strong>Always define the positive direction as an explicit written first step.</strong> Before any equation of motion is applied, have learners write "let up = positive" (or equivalent) on paper — this single habit prevents the sign errors that dominate free-fall and projectile problems.</div>
+          <div class="teaching-tip"><strong>Sketch the quadrant before resolving any 2D vector.</strong> A quick sketch showing which quadrant the angle θ falls in prevents learners from assigning the wrong sign to a component — a very fast, very effective check before any calculation begins.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Reporting a vector answer with no direction.</strong> A numerically correct magnitude with no stated direction is treated as an incomplete answer for any vector quantity — velocity, displacement, force, acceleration.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Choosing which equation of motion to use by trial and error.</strong> Each of the four equations of motion omits exactly one variable (e.g. <code>v²=u²+2as</code> has no <code>t</code>) — teach learners to first list what's given and what's required, then select the one equation that fits, rather than guessing.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Switching sign convention partway through a calculation.</strong> Once "up = positive" is chosen for a free-fall or projectile problem, every velocity, displacement and g value in that same calculation must use that same convention consistently — switching partway through is the single most common source of wrong answers in this topic.</div>
+          <div class="mistake-block"><strong>Reporting a vector answer with no direction.</strong> A numerically correct magnitude with no stated direction is treated as an incomplete answer for any vector quantity — velocity, displacement, force, acceleration.</div>
+          <div class="mistake-block"><strong>Choosing which equation of motion to use by trial and error.</strong> Each of the four equations of motion omits exactly one variable (e.g. <code>v²=u²+2as</code> has no <code>t</code>) — teach learners to first list what's given and what's required, then select the one equation that fits, rather than guessing.</div>
+          <div class="mistake-block"><strong>Switching sign convention partway through a calculation.</strong> Once "up = positive" is chosen for a free-fall or projectile problem, every velocity, displacement and g value in that same calculation must use that same convention consistently — switching partway through is the single most common source of wrong answers in this topic.</div>
         </div>
       `
     },
@@ -1314,29 +1314,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="zap" style="width:15px;height:15px;flex-shrink:0"></i>Work, energy and the work-energy theorem</h4>
+            <h4>Work, energy and the work-energy theorem</h4>
             <p>Grade 11's Work-Energy-Power lesson defines work as <code>W = FΔx cos θ</code> — only the force component along the displacement direction counts, so <code>W = 0</code> whenever a force is perpendicular to motion (e.g. a normal force on a horizontal surface). The <strong>work-energy theorem</strong> states that net work done on an object equals its change in kinetic energy. <strong>Conservative forces</strong> (gravity, spring/elastic force) do work independent of the path taken and have an associated potential energy; energy conservation then links kinetic energy, gravitational PE, and (where relevant) elastic PE <code>Ep = ½kx²</code>.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="shuffle" style="width:15px;height:15px;flex-shrink:0"></i>Momentum, impulse, and collisions</h4>
+            <h4>Momentum, impulse, and collisions</h4>
             <p>Momentum <code>p = mv</code> changes when a net force (impulse) acts over time: impulse equals the change in momentum. In a closed (isolated) system, total momentum is <strong>always</strong> conserved — for elastic, inelastic, AND perfectly inelastic collisions alike — but kinetic energy is only conserved in an elastic collision. In a perfectly inelastic collision, objects stick together (<code>v₁f = v₂f</code>) and kinetic energy is lost to heat, sound, and deformation.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="arrow-up-right" style="width:15px;height:15px;flex-shrink:0"></i>Vertical projectile motion (Gr 12)</h4>
+            <h4>Vertical projectile motion (Gr 12)</h4>
             <p>Grade 12's vertical projectile work applies the same equations of motion from Grade 10 to objects thrown straight up or down, tracking sign carefully across the full flight: at maximum height, velocity is momentarily zero (but acceleration is still <code>g</code>, never zero); total time of flight for an object returning to its start height is <code>2vᵢ/g</code>.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always ask "what angle is the force at, relative to the displacement?" before computing work.</strong> Making this an explicit question learners must answer first — rather than defaulting to force × distance — prevents the most common error in this topic.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach momentum conservation as universal, and kinetic energy conservation as conditional.</strong> Drill the distinction explicitly: momentum is ALWAYS conserved in a closed system regardless of collision type; kinetic energy is only conserved if the collision is elastic. Conflating the two is one of the most persistent misconceptions in this topic.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use "velocity is zero, acceleration is not" as a standing correction for projectile motion.</strong> At the peak of a vertical throw, learners very reliably (and incorrectly) assume acceleration must also be zero since velocity is zero — address this directly and repeatedly, since it undermines the entire equations-of-motion approach if left uncorrected.</div>
+          <div class="teaching-tip"><strong>Always ask "what angle is the force at, relative to the displacement?" before computing work.</strong> Making this an explicit question learners must answer first — rather than defaulting to force × distance — prevents the most common error in this topic.</div>
+          <div class="teaching-tip"><strong>Teach momentum conservation as universal, and kinetic energy conservation as conditional.</strong> Drill the distinction explicitly: momentum is ALWAYS conserved in a closed system regardless of collision type; kinetic energy is only conserved if the collision is elastic. Conflating the two is one of the most persistent misconceptions in this topic.</div>
+          <div class="teaching-tip"><strong>Use "velocity is zero, acceleration is not" as a standing correction for projectile motion.</strong> At the peak of a vertical throw, learners very reliably (and incorrectly) assume acceleration must also be zero since velocity is zero — address this directly and repeatedly, since it undermines the entire equations-of-motion approach if left uncorrected.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting the cos θ term in the work formula.</strong> Using W = F × distance directly, without checking whether the force acts at an angle to the displacement, silently overstates the work done in any problem where the force is not perfectly aligned with motion.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming kinetic energy is conserved in every collision.</strong> Only elastic collisions conserve KE — applying "KE before = KE after" to an inelastic or perfectly inelastic collision gives a wrong answer, even though momentum conservation would have worked correctly there.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing acceleration is zero at the top of a projectile's flight.</strong> Acceleration due to gravity is constant (g) throughout the entire flight, including the instant velocity passes through zero at maximum height — this is a genuinely different fact from velocity being momentarily zero, and needs to be taught as such.</div>
+          <div class="mistake-block"><strong>Forgetting the cos θ term in the work formula.</strong> Using W = F × distance directly, without checking whether the force acts at an angle to the displacement, silently overstates the work done in any problem where the force is not perfectly aligned with motion.</div>
+          <div class="mistake-block"><strong>Assuming kinetic energy is conserved in every collision.</strong> Only elastic collisions conserve KE — applying "KE before = KE after" to an inelastic or perfectly inelastic collision gives a wrong answer, even though momentum conservation would have worked correctly there.</div>
+          <div class="mistake-block"><strong>Believing acceleration is zero at the top of a projectile's flight.</strong> Acceleration due to gravity is constant (g) throughout the entire flight, including the instant velocity passes through zero at maximum height — this is a genuinely different fact from velocity being momentarily zero, and needs to be taught as such.</div>
         </div>
       `
     },
@@ -1349,29 +1349,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="audio-waveform" style="width:15px;height:15px;flex-shrink:0"></i>Wave basics and sound (Gr 10)</h4>
+            <h4>Wave basics and sound (Gr 10)</h4>
             <p>The core wave relationship <code>v = fλ</code> (and <code>T = 1/f</code>) underlies everything from sound to light. For sound specifically, <strong>pitch</strong> is determined by frequency (higher f → higher pitch); an <strong>echo</strong> is the reflection of sound off a hard surface, the principle behind sonar and medical ultrasound (typically 1–20 MHz, well above the human hearing range of 20–20,000 Hz).</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="sun" style="width:15px;height:15px;flex-shrink:0"></i>Light: reflection, refraction, and total internal reflection (Gr 10)</h4>
+            <h4>Light: reflection, refraction, and total internal reflection (Gr 10)</h4>
             <p>Light is a transverse EM wave travelling at <code>c = 3×10⁸ m/s</code> in a vacuum, needing no medium. The law of reflection (angle of incidence = angle of reflection, both from the normal) governs mirrors; refraction bends light at a boundary between media of different density. When light travels from a denser to a less dense medium at an angle exceeding the <strong>critical angle</strong>, <strong>total internal reflection</strong> occurs — no light refracts out at all, which is the principle behind optical fibres.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="radio" style="width:15px;height:15px;flex-shrink:0"></i>The Doppler effect (Gr 12)</h4>
+            <h4>The Doppler effect (Gr 12)</h4>
             <p>The <strong>Doppler effect</strong> is the apparent change in observed frequency caused by relative motion between source and observer — the source's own emitted frequency never actually changes. A source approaching compresses wavefronts (higher observed frequency/pitch); a source receding stretches them (lower observed frequency/pitch). Real applications include radar speed guns, medical Doppler ultrasound (measuring blood flow), and bat echolocation.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Anchor v = fλ with a concrete, everyday example before any calculation.</strong> Water waves, or a slinky spring, let learners physically see wavelength and frequency as independent, measurable things before the abstract formula is introduced.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the ambulance-siren example to introduce the Doppler effect, before any formula.</strong> Nearly every learner has experienced this directly — building the qualitative "approaching = higher pitch, receding = lower pitch" understanding first makes the formal formula (with its source/observer velocity signs) far easier to apply correctly.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Demonstrate total internal reflection with a real optical fibre or a laser-in-water demo if possible.</strong> This is one of the more visually striking phenomena in the syllabus, and a live demonstration cements the "no light escapes past the critical angle" idea far better than the formula alone.</div>
+          <div class="teaching-tip"><strong>Anchor v = fλ with a concrete, everyday example before any calculation.</strong> Water waves, or a slinky spring, let learners physically see wavelength and frequency as independent, measurable things before the abstract formula is introduced.</div>
+          <div class="teaching-tip"><strong>Use the ambulance-siren example to introduce the Doppler effect, before any formula.</strong> Nearly every learner has experienced this directly — building the qualitative "approaching = higher pitch, receding = lower pitch" understanding first makes the formal formula (with its source/observer velocity signs) far easier to apply correctly.</div>
+          <div class="teaching-tip"><strong>Demonstrate total internal reflection with a real optical fibre or a laser-in-water demo if possible.</strong> This is one of the more visually striking phenomena in the syllabus, and a live demonstration cements the "no light escapes past the critical angle" idea far better than the formula alone.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing the source's own frequency changes during the Doppler effect.</strong> It is the OBSERVED frequency that changes, due to relative motion — the emitting source's actual frequency never changes at all. This distinction is worth stating explicitly every time.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Mixing up which direction of motion increases vs decreases observed frequency.</strong> Approaching → compressed wavefronts → higher frequency; receding → stretched wavefronts → lower frequency. Getting the sign convention backward in the Doppler formula is the most common calculation error in this topic.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Applying total internal reflection in the wrong direction.</strong> TIR can only occur when light travels from a denser medium toward a LESS dense one — applying the concept to light entering a denser medium is a conceptual error, not just a calculation slip.</div>
+          <div class="mistake-block"><strong>Believing the source's own frequency changes during the Doppler effect.</strong> It is the OBSERVED frequency that changes, due to relative motion — the emitting source's actual frequency never changes at all. This distinction is worth stating explicitly every time.</div>
+          <div class="mistake-block"><strong>Mixing up which direction of motion increases vs decreases observed frequency.</strong> Approaching → compressed wavefronts → higher frequency; receding → stretched wavefronts → lower frequency. Getting the sign convention backward in the Doppler formula is the most common calculation error in this topic.</div>
+          <div class="mistake-block"><strong>Applying total internal reflection in the wrong direction.</strong> TIR can only occur when light travels from a denser medium toward a LESS dense one — applying the concept to light entering a denser medium is a conceptual error, not just a calculation slip.</div>
         </div>
       `
     },
@@ -1384,29 +1384,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="sparkles" style="width:15px;height:15px;flex-shrink:0"></i>Charging methods and Coulomb's Law (Gr 10–11)</h4>
+            <h4>Charging methods and Coulomb's Law (Gr 10–11)</h4>
             <p>Objects charge by three methods: <strong>friction</strong> (electrons transfer between rubbed materials), <strong>conduction</strong> (direct contact, both objects end with the same sign), and <strong>induction</strong> (no contact — the near side of a conductor develops the opposite charge; if earthed and then disconnected while the inducing charge is still near, the conductor is left with a net charge opposite to the inducing charge). Coulomb's Law, <code>F = kQ₁Q₂/r²</code> (<code>k = 9×10⁹ N·m²·C⁻²</code>), quantifies the force between point charges; Grade 11 extends this to electric fields (<code>E = F/q = kQ/r²</code>) and potential.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="circuit-board" style="width:15px;height:15px;flex-shrink:0"></i>Circuits, Ohm's Law, and EMF (Gr 10–11)</h4>
+            <h4>Circuits, Ohm's Law, and EMF (Gr 10–11)</h4>
             <p>Grade 10 establishes current, voltage and resistance, and Ohm's Law for ohmic conductors (a straight-line V-I graph through the origin; non-ohmic conductors like a light bulb filament curve instead, since resistance rises with temperature). Grade 11 adds real batteries: <code>ε = V_terminal + Ir</code>, where a battery's EMF (ε) and internal resistance (r) mean terminal voltage drops as more current is drawn — plotting V_terminal vs I gives a straight line whose y-intercept is ε and whose gradient is −r.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="magnet" style="width:15px;height:15px;flex-shrink:0"></i>Electromagnetic induction (Gr 11)</h4>
+            <h4>Electromagnetic induction (Gr 11)</h4>
             <p>An EMF is induced whenever the <strong>magnetic flux</strong> through a conductor changes (Faraday's Law, <code>|ε| = NΔΦ/Δt</code>), and <strong>Lenz's Law</strong> states the induced current always flows in a direction that opposes the change in flux causing it — a direct consequence of energy conservation, since a current that assisted the change would create energy from nothing.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the "A-O, C-R" memory aid for anode/cathode from the very first lesson on cells, and keep reusing it.</strong> Anode = Oxidation, Cathode = Reduction — both letter pairs match, and this holds true regardless of circuit type, so it's worth introducing early and referring back to consistently.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Physically demonstrate charging by induction with a simple electroscope or pith-ball setup if available.</strong> The three-step process (approach, earth, disconnect, then remove the charge) is genuinely hard to hold in the head abstractly — seeing it happen removes most of the confusion around which sign of charge is left behind.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the magnet-and-coil demonstration to make Lenz's Law concrete, not just a stated rule.</strong> Physically pushing a magnet toward a coil and feeling the resistance (or showing a galvanometer deflect) grounds "opposes the change" as an observable fact, not an arbitrary rule to memorise.</div>
+          <div class="teaching-tip"><strong>Use the "A-O, C-R" memory aid for anode/cathode from the very first lesson on cells, and keep reusing it.</strong> Anode = Oxidation, Cathode = Reduction — both letter pairs match, and this holds true regardless of circuit type, so it's worth introducing early and referring back to consistently.</div>
+          <div class="teaching-tip"><strong>Physically demonstrate charging by induction with a simple electroscope or pith-ball setup if available.</strong> The three-step process (approach, earth, disconnect, then remove the charge) is genuinely hard to hold in the head abstractly — seeing it happen removes most of the confusion around which sign of charge is left behind.</div>
+          <div class="teaching-tip"><strong>Use the magnet-and-coil demonstration to make Lenz's Law concrete, not just a stated rule.</strong> Physically pushing a magnet toward a coil and feeling the resistance (or showing a galvanometer deflect) grounds "opposes the change" as an observable fact, not an arbitrary rule to memorise.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing charging by conduction with charging by induction.</strong> Conduction requires direct contact and leaves both objects with the SAME sign of charge; induction requires no contact and (with the earth-then-disconnect sequence) leaves the conductor with the OPPOSITE sign — these are frequently mixed up.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating EMF and terminal voltage as the same thing.</strong> They are only equal when no current flows (open circuit); under load, terminal voltage is always less than EMF by the "lost volts" <code>Ir</code> — a common conceptual gap once internal resistance is introduced in Grade 11.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Getting the direction of an induced current backward.</strong> Learners often apply the right-hand rule correctly but then forget to check the result against Lenz's Law (opposing the change) — always sanity-check a derived induced-current direction against what it should be opposing.</div>
+          <div class="mistake-block"><strong>Confusing charging by conduction with charging by induction.</strong> Conduction requires direct contact and leaves both objects with the SAME sign of charge; induction requires no contact and (with the earth-then-disconnect sequence) leaves the conductor with the OPPOSITE sign — these are frequently mixed up.</div>
+          <div class="mistake-block"><strong>Treating EMF and terminal voltage as the same thing.</strong> They are only equal when no current flows (open circuit); under load, terminal voltage is always less than EMF by the "lost volts" <code>Ir</code> — a common conceptual gap once internal resistance is introduced in Grade 11.</div>
+          <div class="mistake-block"><strong>Getting the direction of an induced current backward.</strong> Learners often apply the right-hand rule correctly but then forget to check the result against Lenz's Law (opposing the change) — always sanity-check a derived induced-current direction against what it should be opposing.</div>
         </div>
       `
     },
@@ -1419,29 +1419,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="atom" style="width:15px;height:15px;flex-shrink:0"></i>Atomic structure and isotopes</h4>
+            <h4>Atomic structure and isotopes</h4>
             <p>The atom's nucleus (protons + neutrons, together called nucleons) is extremely small and dense; electrons occupy the surrounding space. <strong>Atomic number (Z)</strong> = number of protons = number of electrons in a neutral atom; <strong>mass number (A)</strong> = protons + neutrons. <strong>Isotopes</strong> are atoms of the same element (same Z) with different neutron counts (different A) — since chemical behaviour depends on electron configuration, isotopes have identical chemical properties despite differing in mass.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="table-2" style="width:15px;height:15px;flex-shrink:0"></i>The periodic table and periodicity</h4>
+            <h4>The periodic table and periodicity</h4>
             <p>The modern periodic table is arranged by increasing atomic number (Moseley, 1913, corrected Mendeleev's earlier mass-based ordering). The <strong>period number</strong> equals the number of electron shells; the <strong>group number</strong> (main-group elements) equals the number of valence electrons. Moving left to right across a period, nuclear charge increases while shielding stays roughly constant, pulling electrons in more tightly; moving down a group, each element has an extra shell, so outer electrons are further away and more shielded — these two trends explain nearly every periodicity pattern (atomic radius, ionisation energy, electronegativity) at once.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="link" style="width:15px;height:15px;flex-shrink:0"></i>Chemical bonding — driven by electronegativity difference</h4>
+            <h4>Chemical bonding — driven by electronegativity difference</h4>
             <p>Atoms bond to reach a more stable (lower-energy) electron configuration, typically a full outer shell (the octet rule). Which bond type forms depends on the electronegativity difference (ΔEN) between the atoms: <code>ΔEN &gt; 1.7 → ionic</code>; <code>0.4 ≤ ΔEN ≤ 1.7 → polar covalent</code>; <code>ΔEN &lt; 0.4 → non-polar covalent</code>. Ionic bonding (metal + non-metal) transfers electrons to form oppositely charged ions held by electrostatic attraction; covalent bonding shares electron pairs, shown in Lewis dot structures.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the two periodicity trends (across a period, down a group) as ONE underlying cause, not a list of separate facts to memorise.</strong> Every trend in this topic (radius, ionisation energy, electronegativity) follows from the same two ideas: increasing nuclear charge with constant shielding across a period, and increasing distance/shielding down a group. Anchoring every specific trend back to these two causes turns a long memorisation list into one reusable piece of reasoning.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use successive ionisation energies as direct, calculable evidence for shell structure.</strong> Sodium's dramatic jump between its 1st and 2nd ionisation energy (easy to remove the lone valence electron, much harder to break into a full inner shell) is a concrete, numeric demonstration of something otherwise abstract.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always calculate ΔEN explicitly before naming a bond type.</strong> Rather than having learners guess "ionic" or "covalent" from a compound's appearance or reputation, drill the habit of finding the actual electronegativity difference and applying the numeric cutoffs every time.</div>
+          <div class="teaching-tip"><strong>Teach the two periodicity trends (across a period, down a group) as ONE underlying cause, not a list of separate facts to memorise.</strong> Every trend in this topic (radius, ionisation energy, electronegativity) follows from the same two ideas: increasing nuclear charge with constant shielding across a period, and increasing distance/shielding down a group. Anchoring every specific trend back to these two causes turns a long memorisation list into one reusable piece of reasoning.</div>
+          <div class="teaching-tip"><strong>Use successive ionisation energies as direct, calculable evidence for shell structure.</strong> Sodium's dramatic jump between its 1st and 2nd ionisation energy (easy to remove the lone valence electron, much harder to break into a full inner shell) is a concrete, numeric demonstration of something otherwise abstract.</div>
+          <div class="teaching-tip"><strong>Always calculate ΔEN explicitly before naming a bond type.</strong> Rather than having learners guess "ionic" or "covalent" from a compound's appearance or reputation, drill the habit of finding the actual electronegativity difference and applying the numeric cutoffs every time.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing mass number with atomic number.</strong> Z (atomic number, defines the element) and A (mass number, protons + neutrons) are frequently swapped — always confirm which one a question is actually asking for.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming isotopes have different chemical properties.</strong> Since isotopes share the same electron configuration, their chemical behaviour is identical — only physical properties tied to mass (like density or reaction rate in some cases) can differ.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Naming a bond type from memory/reputation rather than calculating ΔEN.</strong> A learner who "knows" a compound is ionic without checking the actual electronegativity difference will get borderline cases wrong — always require the calculation, not a recalled label.</div>
+          <div class="mistake-block"><strong>Confusing mass number with atomic number.</strong> Z (atomic number, defines the element) and A (mass number, protons + neutrons) are frequently swapped — always confirm which one a question is actually asking for.</div>
+          <div class="mistake-block"><strong>Assuming isotopes have different chemical properties.</strong> Since isotopes share the same electron configuration, their chemical behaviour is identical — only physical properties tied to mass (like density or reaction rate in some cases) can differ.</div>
+          <div class="mistake-block"><strong>Naming a bond type from memory/reputation rather than calculating ΔEN.</strong> A learner who "knows" a compound is ionic without checking the actual electronegativity difference will get borderline cases wrong — always require the calculation, not a recalled label.</div>
         </div>
       `
     },
@@ -1454,29 +1454,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="hash" style="width:15px;height:15px;flex-shrink:0"></i>The mole — chemistry's counting unit</h4>
+            <h4>The mole — chemistry's counting unit</h4>
             <p>Atoms and molecules are far too small to count individually, so chemists use the <strong>mole</strong>: 1 mole always equals <code>6.022×10²³</code> particles (Avogadro's number, Nₐ) — just as "a dozen" always means 12. The three core mole equations connect moles (n) to mass, particle count, and gas volume: <code>n=m/M</code>, <code>n=N/Nₐ</code>, <code>n=V/Vₘ</code> (Vₘ = 22.4 L·mol⁻¹ at STP), plus <code>c=n/V</code> for concentration in solution.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="scale" style="width:15px;height:15px;flex-shrink:0"></i>Limiting reagents (Gr 10–11)</h4>
+            <h4>Limiting reagents (Gr 10–11)</h4>
             <p>In a reaction with two reactants, one is usually consumed first — the <strong>limiting reagent</strong> — which caps the amount of product that can form, regardless of how much excess of the other reactant remains. Finding it requires converting both reactants to moles, then comparing against the balanced equation's mole ratio — not simply comparing masses or volumes directly, since "more of it by mass" doesn't mean "not limiting."</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="flask-conical" style="width:15px;height:15px;flex-shrink:0"></i>Titrations, dilution and gas stoichiometry (Gr 11)</h4>
+            <h4>Titrations, dilution and gas stoichiometry (Gr 11)</h4>
             <p>Grade 11 extends stoichiometry to solutions: a <strong>titration</strong> finds an unknown concentration using a solution of known concentration; <strong>dilution</strong> keeps moles of solute constant while increasing volume, so concentration drops proportionally. For gases away from STP, the <strong>Ideal Gas Law</strong> replaces the fixed 22.4 L·mol⁻¹ molar volume.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always convert to moles FIRST, before comparing any two reactants.</strong> The instinct to compare reactants by raw mass or volume is exactly backward — insist on converting both to moles, then comparing against the balanced equation's ratio, every single time.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the "dozen" analogy explicitly when first introducing the mole.</strong> Learners already understand that a dozen always means 12 regardless of what's counted — mapping "mole" onto that same idea (always 6.022×10²³, regardless of substance) makes an abstract number concrete immediately.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Practise limiting-reagent problems where the "obvious" reactant (more mass, more volume) is actually the excess one.</strong> Deliberately including at least one such counter-intuitive example per lesson breaks the habit of guessing the limiting reagent by inspection rather than calculating it.</div>
+          <div class="teaching-tip"><strong>Always convert to moles FIRST, before comparing any two reactants.</strong> The instinct to compare reactants by raw mass or volume is exactly backward — insist on converting both to moles, then comparing against the balanced equation's ratio, every single time.</div>
+          <div class="teaching-tip"><strong>Use the "dozen" analogy explicitly when first introducing the mole.</strong> Learners already understand that a dozen always means 12 regardless of what's counted — mapping "mole" onto that same idea (always 6.022×10²³, regardless of substance) makes an abstract number concrete immediately.</div>
+          <div class="teaching-tip"><strong>Practise limiting-reagent problems where the "obvious" reactant (more mass, more volume) is actually the excess one.</strong> Deliberately including at least one such counter-intuitive example per lesson breaks the habit of guessing the limiting reagent by inspection rather than calculating it.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming the reactant with the larger mass or volume is automatically in excess.</strong> Only a mole-ratio comparison against the balanced equation reveals the true limiting reagent — mass/volume comparisons alone are frequently misleading.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting to use the balanced equation's mole ratio when converting from one substance to another.</strong> Calculating moles of a reactant correctly but then applying a 1:1 ratio to find moles of product (when the equation actually requires 1:2 or 2:1) is one of the most frequent stoichiometry errors.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using 22.4 L·mol⁻¹ for a gas NOT at STP.</strong> The molar volume of 22.4 L·mol⁻¹ only applies at standard temperature and pressure — any other condition requires the Ideal Gas Law instead, a distinction Grade 11 introduces and expects to be applied correctly.</div>
+          <div class="mistake-block"><strong>Assuming the reactant with the larger mass or volume is automatically in excess.</strong> Only a mole-ratio comparison against the balanced equation reveals the true limiting reagent — mass/volume comparisons alone are frequently misleading.</div>
+          <div class="mistake-block"><strong>Forgetting to use the balanced equation's mole ratio when converting from one substance to another.</strong> Calculating moles of a reactant correctly but then applying a 1:1 ratio to find moles of product (when the equation actually requires 1:2 or 2:1) is one of the most frequent stoichiometry errors.</div>
+          <div class="mistake-block"><strong>Using 22.4 L·mol⁻¹ for a gas NOT at STP.</strong> The molar volume of 22.4 L·mol⁻¹ only applies at standard temperature and pressure — any other condition requires the Ideal Gas Law instead, a distinction Grade 11 introduces and expects to be applied correctly.</div>
         </div>
       `
     },
@@ -1489,29 +1489,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="thermometer" style="width:15px;height:15px;flex-shrink:0"></i>Intermolecular forces determine physical properties</h4>
+            <h4>Intermolecular forces determine physical properties</h4>
             <p>Intermolecular forces (IMFs) act <em>between</em> molecules (unlike covalent bonds, which act within them), and their strength directly determines boiling point, viscosity, and solubility: <strong>stronger IMFs → higher boiling point, higher viscosity</strong>. Larger, non-polar molecules have more electrons and therefore stronger London dispersion forces, even without permanent dipoles. The classic anomaly: HF's boiling point is far higher than HCl, HBr or HI despite having the lowest molar mass, because HF forms <strong>hydrogen bonds</strong> — a much stronger IMF than the dispersion forces dominating the rest of that series.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="droplets" style="width:15px;height:15px;flex-shrink:0"></i>Acids and bases — two theories, one more general</h4>
+            <h4>Acids and bases — two theories, one more general</h4>
             <p><strong>Arrhenius theory</strong> (1884): an acid produces H⁺/H₃O⁺ in water, a base produces OH⁻ — but this only works in aqueous solution and can't explain why NH₃ (no OH⁻) behaves as a base. The <strong>Brønsted-Lowry theory</strong> generalises this: an acid is a proton (H⁺) donor, a base is a proton acceptor — covering ALL Arrhenius acids/bases plus reactions in non-aqueous solvents. NH₃ accepts H⁺ from water, correctly classifying it as basic under Brønsted-Lowry even though it releases no OH⁻ directly.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="git-fork" style="width:15px;height:15px;flex-shrink:0"></i>Acid strength and Ka</h4>
+            <h4>Acid strength and Ka</h4>
             <p>A weak acid only partially ionises in water; its equilibrium constant <strong>Ka</strong> (<code>Ka = [H₃O⁺][A⁻]/[HA]</code>) measures the extent — the larger Ka, the stronger the weak acid. Water itself is <strong>amphiprotic</strong>: it can act as either an acid (donating H⁺ to a strong base) or a base (accepting H⁺ from a strong acid), depending on what it reacts with.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the HF boiling point anomaly as the anchor example for hydrogen bonding.</strong> Its genuine surprise value ("shouldn't the heavier molecule have the higher boiling point?") makes the exception memorable in a way that a plain rule statement never is.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Introduce Brønsted-Lowry explicitly as "what Arrhenius can't explain."</strong> Leading with NH₃ as a base that has no OH⁻ to release creates a genuine gap that only the Brønsted-Lowry (proton donor/acceptor) framework fills — this motivates the more general theory rather than presenting it as an arbitrary alternative.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Have learners identify conjugate acid-base pairs directly from real reaction equations.</strong> Rather than teaching the definition in isolation, work through several real acid-base reactions and have learners label which species is the acid, the base, and each one's conjugate — this is the actual skill CAPS/IEB questions require.</div>
+          <div class="teaching-tip"><strong>Use the HF boiling point anomaly as the anchor example for hydrogen bonding.</strong> Its genuine surprise value ("shouldn't the heavier molecule have the higher boiling point?") makes the exception memorable in a way that a plain rule statement never is.</div>
+          <div class="teaching-tip"><strong>Introduce Brønsted-Lowry explicitly as "what Arrhenius can't explain."</strong> Leading with NH₃ as a base that has no OH⁻ to release creates a genuine gap that only the Brønsted-Lowry (proton donor/acceptor) framework fills — this motivates the more general theory rather than presenting it as an arbitrary alternative.</div>
+          <div class="teaching-tip"><strong>Have learners identify conjugate acid-base pairs directly from real reaction equations.</strong> Rather than teaching the definition in isolation, work through several real acid-base reactions and have learners label which species is the acid, the base, and each one's conjugate — this is the actual skill CAPS/IEB questions require.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming boiling point always increases smoothly with molar mass.</strong> The HF anomaly (and similar cases for NH₃ and H₂O among period-2 hydrides) shows that hydrogen bonding can override the general molar-mass trend — learners who apply the trend blindly miss these well-known exceptions.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Requiring OH⁻ release for something to be classified as a base.</strong> This is the Arrhenius definition only — under Brønsted-Lowry, a substance is a base if it accepts a proton, whether or not OH⁻ is ever released.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing acid STRENGTH (Ka, how much a weak acid ionises) with acid CONCENTRATION.</strong> A concentrated weak acid can still be a weak acid; strength and concentration are independent properties, and learners frequently conflate the two when discussing pH.</div>
+          <div class="mistake-block"><strong>Assuming boiling point always increases smoothly with molar mass.</strong> The HF anomaly (and similar cases for NH₃ and H₂O among period-2 hydrides) shows that hydrogen bonding can override the general molar-mass trend — learners who apply the trend blindly miss these well-known exceptions.</div>
+          <div class="mistake-block"><strong>Requiring OH⁻ release for something to be classified as a base.</strong> This is the Arrhenius definition only — under Brønsted-Lowry, a substance is a base if it accepts a proton, whether or not OH⁻ is ever released.</div>
+          <div class="mistake-block"><strong>Confusing acid STRENGTH (Ka, how much a weak acid ionises) with acid CONCENTRATION.</strong> A concentrated weak acid can still be a weak acid; strength and concentration are independent properties, and learners frequently conflate the two when discussing pH.</div>
         </div>
       `
     },
@@ -1524,29 +1524,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="timer" style="width:15px;height:15px;flex-shrink:0"></i>Collision theory and reaction rate (Gr 11)</h4>
+            <h4>Collision theory and reaction rate (Gr 11)</h4>
             <p>Only <strong>effective collisions</strong> — with sufficient energy (≥ activation energy, Ea) AND correct orientation — lead to a reaction. Rate is proportional to how often effective collisions occur. Increasing concentration or pressure raises particle density, increasing collision frequency; a <strong>catalyst</strong> increases rate by providing an alternative pathway with lower Ea, without being consumed itself.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="scale" style="width:15px;height:15px;flex-shrink:0"></i>Chemical equilibrium and Le Chatelier's Principle (Gr 11)</h4>
+            <h4>Chemical equilibrium and Le Chatelier's Principle (Gr 11)</h4>
             <p>Reversible reactions (⇌) reach <strong>dynamic equilibrium</strong> when forward and reverse rates are equal. <strong>Le Chatelier's Principle</strong>: if a stress (concentration, temperature, pressure change) is applied to a system at equilibrium, the system shifts in the direction that opposes that stress, re-establishing equilibrium. The equilibrium constant <strong>Kc</strong> is the ratio of product to reactant concentrations (each raised to its stoichiometric power) at equilibrium.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="battery" style="width:15px;height:15px;flex-shrink:0"></i>Electrochemistry (Gr 12) — built entirely on redox</h4>
+            <h4>Electrochemistry (Gr 12) — built entirely on redox</h4>
             <p>Remember <strong>OIL RIG</strong> (Oxidation Is Loss, Reduction Is Gain of electrons) and <strong>A-O, C-R</strong> (Anode-Oxidation, Cathode-Reduction — true for both cell types). A <strong>galvanic cell</strong> converts a spontaneous redox reaction into electrical energy; the <strong>salt bridge</strong> allows ion migration to maintain electrical neutrality in each half-cell, without which the reaction would stop almost immediately. Standard electrode potentials (E°, measured against the standard hydrogen electrode) allow <code>E°cell = E°cathode − E°anode</code> to predict cell voltage and spontaneity.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach "effective collision" as requiring BOTH conditions, every time.</strong> Sufficient energy alone is not enough — orientation matters too. Reinforcing both conditions together prevents learners from treating collision theory as purely about energy/speed.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Frame Le Chatelier's Principle as "the system fights back against the stress," not as an arbitrary shift rule.</strong> Once learners see every shift as the system actively opposing whatever changed, predicting the direction of a shift under any given stress becomes reasoning rather than memorisation.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Introduce A-O, C-R (anode-oxidation, cathode-reduction) before anything else in electrochemistry, and reuse it constantly.</strong> Since this single mnemonic holds true for BOTH galvanic and electrolytic cells, anchoring it first prevents a large share of the confusion that otherwise builds up across this whole topic.</div>
+          <div class="teaching-tip"><strong>Teach "effective collision" as requiring BOTH conditions, every time.</strong> Sufficient energy alone is not enough — orientation matters too. Reinforcing both conditions together prevents learners from treating collision theory as purely about energy/speed.</div>
+          <div class="teaching-tip"><strong>Frame Le Chatelier's Principle as "the system fights back against the stress," not as an arbitrary shift rule.</strong> Once learners see every shift as the system actively opposing whatever changed, predicting the direction of a shift under any given stress becomes reasoning rather than memorisation.</div>
+          <div class="teaching-tip"><strong>Introduce A-O, C-R (anode-oxidation, cathode-reduction) before anything else in electrochemistry, and reuse it constantly.</strong> Since this single mnemonic holds true for BOTH galvanic and electrolytic cells, anchoring it first prevents a large share of the confusion that otherwise builds up across this whole topic.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing a catalyst changes the position of equilibrium or the products formed.</strong> A catalyst only speeds up how quickly equilibrium is reached (by lowering Ea for both forward and reverse reactions equally) — it does NOT shift the equilibrium position or change Kc.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Predicting a Le Chatelier shift in the wrong direction.</strong> A very common error is describing the shift as reinforcing the stress rather than opposing it — always state explicitly which direction opposes the specific change applied.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Mixing up anode and cathode between galvanic and electrolytic cells.</strong> The A-O/C-R identity (anode=oxidation, cathode=reduction) holds for both cell types, but WHICH electrode is positive/negative swaps between them — this reversal is a frequent source of error unless taught as its own explicit point.</div>
+          <div class="mistake-block"><strong>Believing a catalyst changes the position of equilibrium or the products formed.</strong> A catalyst only speeds up how quickly equilibrium is reached (by lowering Ea for both forward and reverse reactions equally) — it does NOT shift the equilibrium position or change Kc.</div>
+          <div class="mistake-block"><strong>Predicting a Le Chatelier shift in the wrong direction.</strong> A very common error is describing the shift as reinforcing the stress rather than opposing it — always state explicitly which direction opposes the specific change applied.</div>
+          <div class="mistake-block"><strong>Mixing up anode and cathode between galvanic and electrolytic cells.</strong> The A-O/C-R identity (anode=oxidation, cathode=reduction) holds for both cell types, but WHICH electrode is positive/negative swaps between them — this reversal is a frequent source of error unless taught as its own explicit point.</div>
         </div>
       `
     },
@@ -1559,29 +1559,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="link-2" style="width:15px;height:15px;flex-shrink:0"></i>Why carbon is unique</h4>
+            <h4>Why carbon is unique</h4>
             <p>Carbon is <strong>tetravalent</strong> (always forms 4 covalent bonds) and forms stable C–C single, C=C double, and C≡C triple bonds — enabling long chains, branches, and rings that no other common element can match. Non-polar C–H bonds give organic compounds a generally hydrophobic character, unless a polar functional group is present to change that.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="tag" style="width:15px;height:15px;flex-shrink:0"></i>IUPAC naming — a systematic, learnable process</h4>
+            <h4>IUPAC naming — a systematic, learnable process</h4>
             <p>Naming follows three explicit steps: find the longest continuous carbon chain containing the principal functional group (giving the stem: meth-1, eth-2, prop-3, but-4, pent-5, hex-6); apply the suffix matching the functional group (alkane -ane, alkene -ene, alkyne -yne, alcohol -ol, aldehyde -al, ketone -one, carboxylic acid -oic acid, ester -oate); then number the chain to give the functional group or branch the lowest possible locant.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="shuffle" style="width:15px;height:15px;flex-shrink:0"></i>Structural isomers</h4>
+            <h4>Structural isomers</h4>
             <p><strong>Structural isomers</strong> share the same molecular formula but differ in atomic arrangement. <strong>Chain isomers</strong> differ in the carbon skeleton itself (e.g. butane vs 2-methylpropane, both C₄H₁₀) — the same formula can correspond to genuinely different compounds with different physical properties, which is why the systematic IUPAC naming process above matters so much: it uniquely identifies which specific isomer is meant.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Drill the IUPAC naming steps as a fixed, ordered procedure, not a set of rules to apply in any order.</strong> Parent chain first, then suffix, then lowest-locant numbering — learners who skip straight to numbering before correctly identifying the parent chain very reliably get the wrong name.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Build physical or drawn models of isomer pairs side by side.</strong> Seeing butane and 2-methylpropane drawn out (or built with molecular model kits) next to each other makes "same formula, different compound" a visible fact rather than an abstract claim.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Connect functional groups directly to real, familiar substances.</strong> Alcohols (ethanol), carboxylic acids (vinegar/acetic acid), and esters (fruity smells/flavourings) give learners a sensory anchor for what would otherwise be abstract suffix rules.</div>
+          <div class="teaching-tip"><strong>Drill the IUPAC naming steps as a fixed, ordered procedure, not a set of rules to apply in any order.</strong> Parent chain first, then suffix, then lowest-locant numbering — learners who skip straight to numbering before correctly identifying the parent chain very reliably get the wrong name.</div>
+          <div class="teaching-tip"><strong>Build physical or drawn models of isomer pairs side by side.</strong> Seeing butane and 2-methylpropane drawn out (or built with molecular model kits) next to each other makes "same formula, different compound" a visible fact rather than an abstract claim.</div>
+          <div class="teaching-tip"><strong>Connect functional groups directly to real, familiar substances.</strong> Alcohols (ethanol), carboxylic acids (vinegar/acetic acid), and esters (fruity smells/flavourings) give learners a sensory anchor for what would otherwise be abstract suffix rules.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Numbering the chain before identifying the correct parent chain and functional group.</strong> Numbering must always follow — and be based on — a correctly identified parent chain and its principal functional group, not be done independently first.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing structural isomers with different compounds that happen to share some properties.</strong> True structural isomers share the EXACT SAME molecular formula — if the formulas differ at all, the compounds are not isomers of each other, just different substances.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Choosing a numbering direction that doesn't give the lowest locant.</strong> When there's a choice of which end of the chain to number from, the direction giving the smaller number to the functional group (or branch) is always the correct one — picking arbitrarily produces an incorrect IUPAC name even if every other part of the name is right.</div>
+          <div class="mistake-block"><strong>Numbering the chain before identifying the correct parent chain and functional group.</strong> Numbering must always follow — and be based on — a correctly identified parent chain and its principal functional group, not be done independently first.</div>
+          <div class="mistake-block"><strong>Confusing structural isomers with different compounds that happen to share some properties.</strong> True structural isomers share the EXACT SAME molecular formula — if the formulas differ at all, the compounds are not isomers of each other, just different substances.</div>
+          <div class="mistake-block"><strong>Choosing a numbering direction that doesn't give the lowest locant.</strong> When there's a choice of which end of the chain to number from, the direction giving the smaller number to the functional group (or branch) is always the correct one — picking arbitrarily produces an incorrect IUPAC name even if every other part of the name is right.</div>
         </div>
       `
     },
@@ -1594,29 +1594,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="circle-dot" style="width:15px;height:15px;flex-shrink:0"></i>The cell membrane — a fluid mosaic</h4>
+            <h4>The cell membrane — a fluid mosaic</h4>
             <p>Grade 10 goes deeper than the basic organelle list learnt in Grade 9, describing the cell membrane via the <strong>fluid mosaic model</strong>: a flexible double layer of phospholipids with proteins floating within it like tiles in a mosaic, controlling what moves into and out of the cell. New organelles beyond the Grade 9 basics include <strong>plastids</strong> (plants only — chloroplasts and other food/pigment-related organelles) and the rigid <strong>cell wall</strong> (plants only, outside the cell membrane).</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="layers" style="width:15px;height:15px;flex-shrink:0"></i>Plant tissues: xylem and phloem have opposite jobs</h4>
+            <h4>Plant tissues: xylem and phloem have opposite jobs</h4>
             <p><strong>Xylem</strong> transports water (and dissolved minerals) from the roots upward to the leaves; <strong>phloem</strong> transports manufactured food (sugars) via <strong>translocation</strong>, generally from the leaves (where photosynthesis makes them) to other parts of the plant. <strong>Transpiration</strong> — water vapour loss through leaf stomata — is what creates the "pull" drawing water up through the xylem in the first place; temperature, light intensity, and humidity all affect its rate.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="heart-pulse" style="width:15px;height:15px;flex-shrink:0"></i>The mammalian circulatory system — double and closed</h4>
+            <h4>The mammalian circulatory system — double and closed</h4>
             <p>Mammals have a <strong>double</strong> circulatory system (blood passes through the heart twice per complete circuit: pulmonary circulation to the lungs, systemic circulation to the rest of the body) and a <strong>closed</strong> system (blood always stays inside vessels). Arteries carry blood away from the heart with thick, muscular walls for high pressure; veins carry blood back with thinner walls and valves to prevent backflow at lower pressure.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the "straw" analogy for transpiration pull.</strong> Comparing the continuous xylem water column being drawn up as water evaporates from the leaves to sucking on a straw gives learners a physical, intuitive mental model for what is otherwise an abstract, invisible process.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Contrast xylem and phloem side by side, not sequentially.</strong> Directly comparing "what moves, which direction, driven by what" for both tissues at once (in a table format) prevents the two from blurring together in learners' minds, since they're structurally adjacent in the plant and easy to conflate.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Trace one blood cell's full double-circuit journey as a story, not a diagram to memorise.</strong> "Starting at the heart, through the lungs, back to the heart, out to the body, back to the heart again" as a narrated loop is more memorable than a labelled diagram alone.</div>
+          <div class="teaching-tip"><strong>Use the "straw" analogy for transpiration pull.</strong> Comparing the continuous xylem water column being drawn up as water evaporates from the leaves to sucking on a straw gives learners a physical, intuitive mental model for what is otherwise an abstract, invisible process.</div>
+          <div class="teaching-tip"><strong>Contrast xylem and phloem side by side, not sequentially.</strong> Directly comparing "what moves, which direction, driven by what" for both tissues at once (in a table format) prevents the two from blurring together in learners' minds, since they're structurally adjacent in the plant and easy to conflate.</div>
+          <div class="teaching-tip"><strong>Trace one blood cell's full double-circuit journey as a story, not a diagram to memorise.</strong> "Starting at the heart, through the lungs, back to the heart, out to the body, back to the heart again" as a narrated loop is more memorable than a labelled diagram alone.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing xylem and phloem both carry water.</strong> Only xylem carries water (and minerals); phloem carries manufactured food (sugars) — this is a very frequent mix-up, given how similar the two tissue names sound.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Describing the human circulatory system as a single loop.</strong> It is a DOUBLE circuit (pulmonary + systemic), both passing through the heart — describing blood as flowing in one continuous circle without returning through the heart twice is a common but significant error.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing artery/vein structure with which type of blood (oxygenated/deoxygenated) each carries.</strong> Arteries carry blood AWAY from the heart and veins carry blood TOWARD it — this is a structural/directional distinction, independent of oxygen content (the pulmonary artery, for instance, carries deoxygenated blood).</div>
+          <div class="mistake-block"><strong>Believing xylem and phloem both carry water.</strong> Only xylem carries water (and minerals); phloem carries manufactured food (sugars) — this is a very frequent mix-up, given how similar the two tissue names sound.</div>
+          <div class="mistake-block"><strong>Describing the human circulatory system as a single loop.</strong> It is a DOUBLE circuit (pulmonary + systemic), both passing through the heart — describing blood as flowing in one continuous circle without returning through the heart twice is a common but significant error.</div>
+          <div class="mistake-block"><strong>Confusing artery/vein structure with which type of blood (oxygenated/deoxygenated) each carries.</strong> Arteries carry blood AWAY from the heart and veins carry blood TOWARD it — this is a structural/directional distinction, independent of oxygen content (the pulmonary artery, for instance, carries deoxygenated blood).</div>
         </div>
       `
     },
@@ -1629,29 +1629,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="sprout" style="width:15px;height:15px;flex-shrink:0"></i>Plant biodiversity: one clear evolutionary trend</h4>
+            <h4>Plant biodiversity: one clear evolutionary trend</h4>
             <p>Plants (Kingdom Plantae) are grouped into four divisions — bryophytes, pteridophytes, gymnosperms, angiosperms — showing a clear evolutionary trend: <strong>decreasing dependence on water for reproduction</strong>, alongside increasing structural complexity. Bryophytes lack vascular tissue (xylem/phloem), limiting their size and tying them to damp habitats; the other three groups all have vascular tissue. Gymnosperms and angiosperms produce seeds (a protected embryo with a food store) rather than spores — angiosperm seeds are additionally enclosed in a fruit, while gymnosperm seeds (e.g. in a pine cone) are not.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="bug" style="width:15px;height:15px;flex-shrink:0"></i>Animal biodiversity: the phylum concept, and invertebrates' real-world role</h4>
+            <h4>Animal biodiversity: the phylum concept, and invertebrates' real-world role</h4>
             <p>A <strong>phylum</strong> groups animals by shared body-plan features (symmetry, tissue layers, gut structure, coelom); of roughly 30 animal phyla, six are studied at this level (Porifera, Cnidaria, Platyhelminthes, Annelida, Arthropoda, Chordata). Invertebrates (five of these six phyla) are easy to underrate but essential — e.g. annelids like earthworms drive decomposition and soil aeration, both critical to agriculture and ecosystems.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="leaf" style="width:15px;height:15px;flex-shrink:0"></i>Photosynthesis and respiration — energy in, energy out</h4>
+            <h4>Photosynthesis and respiration — energy in, energy out</h4>
             <p>Photosynthesis (<code>CO₂ + H₂O + light energy + chlorophyll → glucose + O₂</code>) happens via a light phase and a light-independent (dark) phase, both required. Aerobic respiration (glycolysis in the cytoplasm, then the Krebs cycle/oxidative phosphorylation in the mitochondria) is far more efficient than <strong>anaerobic respiration</strong>, which the body switches to under oxygen shortage (e.g. intense exercise), producing lactic acid — faster energy release, but far less efficient, and the lactic acid build-up drives muscle fatigue.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the four plant divisions as one continuous story, not four unrelated groups.</strong> Framing bryophytes → pteridophytes → gymnosperms → angiosperms as a single trend (less water dependence, more complexity) each step of the way is far more memorable and far more defensible in an exam answer than four separate descriptions.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Ground invertebrate phyla in their practical relevance, not just their body-plan features.</strong> Earthworms improving soil for agriculture is a concrete, memorable hook that a list of "symmetry type, tissue layers, coelom" for six phyla in the abstract is not.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the exercise-intensity switch as the anchor example for aerobic vs anaerobic respiration.</strong> Nearly every learner has felt muscle fatigue from exercise — connecting that lived experience directly to lactic acid build-up under anaerobic respiration makes the biochemistry concrete rather than abstract.</div>
+          <div class="teaching-tip"><strong>Teach the four plant divisions as one continuous story, not four unrelated groups.</strong> Framing bryophytes → pteridophytes → gymnosperms → angiosperms as a single trend (less water dependence, more complexity) each step of the way is far more memorable and far more defensible in an exam answer than four separate descriptions.</div>
+          <div class="teaching-tip"><strong>Ground invertebrate phyla in their practical relevance, not just their body-plan features.</strong> Earthworms improving soil for agriculture is a concrete, memorable hook that a list of "symmetry type, tissue layers, coelom" for six phyla in the abstract is not.</div>
+          <div class="teaching-tip"><strong>Use the exercise-intensity switch as the anchor example for aerobic vs anaerobic respiration.</strong> Nearly every learner has felt muscle fatigue from exercise — connecting that lived experience directly to lactic acid build-up under anaerobic respiration makes the biochemistry concrete rather than abstract.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Describing the four plant divisions with no reference to the underlying trend.</strong> Simply listing features of each division separately, without connecting them via the water-dependence/complexity trend, misses the actual concept CAPS/IEB questions are testing.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Underestimating invertebrates as "less important" than vertebrates.</strong> Learners often treat invertebrate phyla as a lesser topic — their genuine ecological and agricultural importance (decomposition, soil aeration, pollination in other contexts) needs to be taught explicitly, not left implicit.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing anaerobic respiration only happens when oxygen is completely absent.</strong> It happens whenever oxygen SUPPLY can't keep up with DEMAND (a rate mismatch), not only in a total absence of oxygen — this distinction matters for correctly explaining the exercise example.</div>
+          <div class="mistake-block"><strong>Describing the four plant divisions with no reference to the underlying trend.</strong> Simply listing features of each division separately, without connecting them via the water-dependence/complexity trend, misses the actual concept CAPS/IEB questions are testing.</div>
+          <div class="mistake-block"><strong>Underestimating invertebrates as "less important" than vertebrates.</strong> Learners often treat invertebrate phyla as a lesser topic — their genuine ecological and agricultural importance (decomposition, soil aeration, pollination in other contexts) needs to be taught explicitly, not left implicit.</div>
+          <div class="mistake-block"><strong>Believing anaerobic respiration only happens when oxygen is completely absent.</strong> It happens whenever oxygen SUPPLY can't keep up with DEMAND (a rate mismatch), not only in a total absence of oxygen — this distinction matters for correctly explaining the exercise example.</div>
         </div>
       `
     },
@@ -1664,29 +1664,29 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="baby" style="width:15px;height:15px;flex-shrink:0"></i>Human reproduction — organs and hormones together</h4>
+            <h4>Human reproduction — organs and hormones together</h4>
             <p>The male and female reproductive systems each produce gametes and, in the female system, support a developing pregnancy. The <strong>menstrual cycle</strong> is a roughly monthly, hormonally-controlled cycle: <strong>FSH</strong> (from the pituitary) stimulates a follicle to mature, which produces <strong>oestrogen</strong>; the cycle continues through ovulation (triggered by an LH surge) and, if fertilisation doesn't occur, menstruation. Fertilisation normally occurs in the oviducts (Fallopian tubes), with the fertilised egg then travelling to the uterus for implantation.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="flower-2" style="width:15px;height:15px;flex-shrink:0"></i>Plant responses — one mechanism, several tropisms</h4>
+            <h4>Plant responses — one mechanism, several tropisms</h4>
             <p>A <strong>tropism</strong> is directional growth toward (positive) or away from (negative) a stimulus: <strong>phototropism</strong> (light — shoots positive, roots usually negative), <strong>geotropism</strong> (gravity — roots positive, shoots negative), <strong>hydrotropism</strong> (water — roots positive). All are driven by the SAME underlying mechanism: the hormone <strong>auxin</strong>, produced at growing tips, migrates unevenly toward the shaded/lower side under a directional stimulus, causing greater cell elongation there and curving the plant toward (or away from) the stimulus.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="dna" style="width:15px;height:15px;flex-shrink:0"></i>Darwin, variation, and natural selection</h4>
+            <h4>Darwin, variation, and natural selection</h4>
             <p>Darwin's observations of Galápagos finches showed real variation between individuals and populations (different beak shapes suited to different food sources). <strong>Natural selection</strong> requires: heritable <strong>variation</strong> already existing within a population (selection acts on it, doesn't create it); a struggle for survival given limited resources; individuals whose traits suit the environment surviving and reproducing more; and those favourable traits becoming more common over generations.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the menstrual cycle as a hormone feedback loop/timeline, not a list of isolated hormone facts.</strong> Walking through FSH → follicle maturation → oestrogen → LH surge → ovulation as one continuous causal chain is far more retainable than presenting each hormone's role independently.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach ALL tropisms through the single auxin mechanism, not as separate topics.</strong> Once learners understand "auxin migrates to the shaded/lower side, that side elongates more, the plant bends" for phototropism, the exact same explanation (substituting gravity for light) covers geotropism — teaching them together, explicitly pointing out the shared mechanism, halves the actual amount to learn.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Emphasise that natural selection acts on EXISTING variation, not new variation it creates.</strong> This single, precise point resolves the most common misconception in evolution teaching (that organisms "develop" traits they need) — state it explicitly and return to it whenever a new example is introduced.</div>
+          <div class="teaching-tip"><strong>Teach the menstrual cycle as a hormone feedback loop/timeline, not a list of isolated hormone facts.</strong> Walking through FSH → follicle maturation → oestrogen → LH surge → ovulation as one continuous causal chain is far more retainable than presenting each hormone's role independently.</div>
+          <div class="teaching-tip"><strong>Teach ALL tropisms through the single auxin mechanism, not as separate topics.</strong> Once learners understand "auxin migrates to the shaded/lower side, that side elongates more, the plant bends" for phototropism, the exact same explanation (substituting gravity for light) covers geotropism — teaching them together, explicitly pointing out the shared mechanism, halves the actual amount to learn.</div>
+          <div class="teaching-tip"><strong>Emphasise that natural selection acts on EXISTING variation, not new variation it creates.</strong> This single, precise point resolves the most common misconception in evolution teaching (that organisms "develop" traits they need) — state it explicitly and return to it whenever a new example is introduced.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Describing the menstrual cycle's hormones in isolation rather than as a connected sequence.</strong> Exam questions typically test the causal chain (which hormone triggers which event next) — memorising isolated facts about FSH, LH, oestrogen and progesterone without their sequence and interactions doesn't answer this kind of question.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Explaining tropisms as four unrelated phenomena rather than one shared auxin mechanism.</strong> Learners taught this way often can't transfer their phototropism explanation to a geotropism question, even though the underlying mechanism is identical.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Describing evolution as organisms actively "developing" traits they need (Lamarckian misconception).</strong> This is a persistent and serious misconception — natural selection selects among variation that ALREADY EXISTS in a population; it does not cause individual organisms to acquire new traits in response to need.</div>
+          <div class="mistake-block"><strong>Describing the menstrual cycle's hormones in isolation rather than as a connected sequence.</strong> Exam questions typically test the causal chain (which hormone triggers which event next) — memorising isolated facts about FSH, LH, oestrogen and progesterone without their sequence and interactions doesn't answer this kind of question.</div>
+          <div class="mistake-block"><strong>Explaining tropisms as four unrelated phenomena rather than one shared auxin mechanism.</strong> Learners taught this way often can't transfer their phototropism explanation to a geotropism question, even though the underlying mechanism is identical.</div>
+          <div class="mistake-block"><strong>Describing evolution as organisms actively "developing" traits they need (Lamarckian misconception).</strong> This is a persistent and serious misconception — natural selection selects among variation that ALREADY EXISTS in a population; it does not cause individual organisms to acquire new traits in response to need.</div>
         </div>
       `
     },
@@ -1701,25 +1701,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="layout-dashboard" style="width:15px;height:15px;flex-shrink:0"></i>One tool, three subjects</h4>
+            <h4>One tool, three subjects</h4>
             <p>Computer Codex covers Coding &amp; Robotics (Grade 7–9), then splits into CAT and IT for Grades 10–12, each with a CAPS and an IEB variant. The "Subject &amp; Grade" dropdown at the top of the sidebar switches between all of these in one selection — pick it once at the start of a lesson rather than hunting through a long combined list. Inside a lesson the sidebar is hidden: open <strong>Contents</strong> and choose <strong>All lessons</strong> to see it. Grade 7–9 learners can also open any lesson from the coding wing of their building.</p>
             <p>Every lesson mixes short theory sections with hands-on visual boxes — diagrams, interactive explorers, and worked mockups of things like GUI elements or a network's scale — plus an optional practice quiz at the end. The visuals are built as real, exact diagrams (not screenshots or stock images), so what you see is always technically accurate to what's being taught.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="bookmark" style="width:15px;height:15px;flex-shrink:0"></i>It remembers where you left off</h4>
+            <h4>It remembers where you left off</h4>
             <p>Reopening Computer Codex jumps you straight back to the last lesson you were viewing, in whichever subject/grade you were in — you don't need to manually navigate back to where a class left off last period.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Confirm CAPS vs IEB before you plan anything.</strong> CAT and IT content genuinely differs by curriculum, not just in wording — check your school's curriculum once, then always select the matching variant in the dropdown for that class.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the built-in diagrams as your own reference, not just the learners'.</strong> If you're not confident labelling GUI elements or explaining network scale (PAN through GAN) yourself, the lesson's own visual boxes are exact and citable — read them before class rather than sourcing your own materials.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Assign specific lessons via the Assignments tab.</strong> You can target one exact topic a class is behind on rather than an entire unit — useful given how much ground this tool covers across three subjects and multiple grades.</div>
+          <div class="teaching-tip"><strong>Confirm CAPS vs IEB before you plan anything.</strong> CAT and IT content genuinely differs by curriculum, not just in wording — check your school's curriculum once, then always select the matching variant in the dropdown for that class.</div>
+          <div class="teaching-tip"><strong>Use the built-in diagrams as your own reference, not just the learners'.</strong> If you're not confident labelling GUI elements or explaining network scale (PAN through GAN) yourself, the lesson's own visual boxes are exact and citable — read them before class rather than sourcing your own materials.</div>
+          <div class="teaching-tip"><strong>Assign specific lessons via the Assignments tab.</strong> You can target one exact topic a class is behind on rather than an entire unit — useful given how much ground this tool covers across three subjects and multiple grades.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Teaching CAPS content to an IEB class (or vice versa).</strong> The two curricula overlap heavily but aren't identical — always double-check the dropdown selection matches your actual syllabus before assigning or teaching a lesson.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Skipping the practice quiz because it's marked optional.</strong> "Optional" means learners aren't blocked from moving on without it, not that it's low-value — it's still the fastest check that a lesson actually landed.</div>
+          <div class="mistake-block"><strong>Teaching CAPS content to an IEB class (or vice versa).</strong> The two curricula overlap heavily but aren't identical — always double-check the dropdown selection matches your actual syllabus before assigning or teaching a lesson.</div>
+          <div class="mistake-block"><strong>Skipping the practice quiz because it's marked optional.</strong> "Optional" means learners aren't blocked from moving on without it, not that it's low-value — it's still the fastest check that a lesson actually landed.</div>
         </div>
       `
     },
@@ -1732,21 +1732,21 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="brain" style="width:15px;height:15px;flex-shrink:0"></i>The four pillars</h4>
+            <h4>The four pillars</h4>
             <p>Computational Thinking is a problem-solving approach, not a computer skill — it's taught before any actual code. The four pillars: <strong>Decomposition</strong> (breaking a big problem into smaller ones), <strong>Pattern Recognition</strong> (spotting similarities and repeated structure), <strong>Abstraction</strong> (focusing only on what matters, ignoring irrelevant detail), and <strong>Algorithm Design</strong> (writing a precise, ordered set of steps that reliably works every time).</p>
             <p>The lesson deliberately uses non-computing examples — engineers designing bridges, doctors diagnosing illness, chefs planning a menu — to make the point explicit: none of this requires a computer, and everything that follows in the course (pseudocode, flow diagrams, real code) builds on these four habits of thinking.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Open with a non-computing example before naming any pillar.</strong> Ask how you'd plan a school event, or pack for a trip. Learners will naturally decompose, spot patterns and abstract without being told to — then attach the vocabulary to what they just did instinctively.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the four pillars as a toolkit, not a checklist.</strong> A real problem uses all four together, repeatedly, not in a fixed order. Resist any temptation to present them as "step 1, step 2, step 3, step 4."</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Come back to these four words for the rest of the course.</strong> When you reach pseudocode, flow diagrams, or actual code later, explicitly say "this is algorithm design" or "we're abstracting away the detail here" — the vocabulary only sticks if it's reused, not taught once and dropped.</div>
+          <div class="teaching-tip"><strong>Open with a non-computing example before naming any pillar.</strong> Ask how you'd plan a school event, or pack for a trip. Learners will naturally decompose, spot patterns and abstract without being told to — then attach the vocabulary to what they just did instinctively.</div>
+          <div class="teaching-tip"><strong>Teach the four pillars as a toolkit, not a checklist.</strong> A real problem uses all four together, repeatedly, not in a fixed order. Resist any temptation to present them as "step 1, step 2, step 3, step 4."</div>
+          <div class="teaching-tip"><strong>Come back to these four words for the rest of the course.</strong> When you reach pseudocode, flow diagrams, or actual code later, explicitly say "this is algorithm design" or "we're abstracting away the detail here" — the vocabulary only sticks if it's reused, not taught once and dropped.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating the four pillars as only applying to programming.</strong> Learners (and non-specialist teachers) can come away thinking this is a coding-only lesson. Reinforce with the doctor/chef/engineer examples that it's a general problem-solving approach coding happens to use.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing decomposition with abstraction.</strong> Decomposition splits a problem into parts; abstraction decides which details matter at all. Learners often use the two words interchangeably — ask "are we splitting this up, or are we ignoring something?" to help them tell the two apart.</div>
+          <div class="mistake-block"><strong>Treating the four pillars as only applying to programming.</strong> Learners (and non-specialist teachers) can come away thinking this is a coding-only lesson. Reinforce with the doctor/chef/engineer examples that it's a general problem-solving approach coding happens to use.</div>
+          <div class="mistake-block"><strong>Confusing decomposition with abstraction.</strong> Decomposition splits a problem into parts; abstraction decides which details matter at all. Learners often use the two words interchangeably — ask "are we splitting this up, or are we ignoring something?" to help them tell the two apart.</div>
         </div>
       `
     },
@@ -1759,25 +1759,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="file-text" style="width:15px;height:15px;flex-shrink:0"></i>Pseudocode is planning, not a programming language</h4>
+            <h4>Pseudocode is planning, not a programming language</h4>
             <p>Pseudocode describes a program's logic in plain, structured English using consistent keywords — <code>INPUT</code>, <code>OUTPUT/PRINT</code>, <code>SET/ASSIGN</code>, <code>IF/ELSE/ENDIF</code>, <code>WHILE/ENDWHILE</code>, <code>FOR/ENDFOR</code>, <code>BEGIN/END</code>. It isn't tied to Java, Python or any language — the same pseudocode logic translates directly into any of them, which is exactly why CAPS/IEB require it as a planning step before real code.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="shapes" style="width:15px;height:15px;flex-shrink:0"></i>Flow diagrams — the same logic, drawn instead of written</h4>
+            <h4>Flow diagrams — the same logic, drawn instead of written</h4>
             <p>Flow diagrams use four standard shapes: a rounded oval for <strong>START/END</strong>, a rectangle for a <strong>process</strong> step, a parallelogram for <strong>input/output</strong>, and a diamond for a <strong>decision</strong> (with YES/NO exits). These are the exact standard IEB/CAPS symbols — using anything else in an exam answer costs marks even if the logic is correct.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Drill indentation from the very first example.</strong> Code inside an <code>IF</code> block or a loop should always be indented, exactly like real code — this visual habit transfers directly once learners start writing actual Java or Python and makes structure easy to spot at a glance.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Make learners translate between the two representations.</strong> Give a short pseudocode snippet and ask learners to draw it as a flow diagram, then reverse the exercise with a different example. This cross-translation is what proves they understand the logic, not just one notation.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the interactive Flow Diagram Builder for a first pass, on paper for the second.</strong> Let learners build and trace a diagram digitally first to see it update live, then require the same diagram hand-drawn with correct shapes — since that's what the exam actually requires.</div>
+          <div class="teaching-tip"><strong>Drill indentation from the very first example.</strong> Code inside an <code>IF</code> block or a loop should always be indented, exactly like real code — this visual habit transfers directly once learners start writing actual Java or Python and makes structure easy to spot at a glance.</div>
+          <div class="teaching-tip"><strong>Make learners translate between the two representations.</strong> Give a short pseudocode snippet and ask learners to draw it as a flow diagram, then reverse the exercise with a different example. This cross-translation is what proves they understand the logic, not just one notation.</div>
+          <div class="teaching-tip"><strong>Use the interactive Flow Diagram Builder for a first pass, on paper for the second.</strong> Let learners build and trace a diagram digitally first to see it update live, then require the same diagram hand-drawn with correct shapes — since that's what the exam actually requires.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using the wrong shape for a step.</strong> Input/output in a rectangle instead of a parallelogram, or a decision in a rectangle instead of a diamond, are the most common and most heavily penalised flow diagram errors.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting a decision needs two labelled exits.</strong> Every diamond must show both a YES and a NO path leading somewhere — an unlabelled or single-exit diamond is an incomplete diagram.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Writing pseudocode that's really just English prose.</strong> "Then it checks if the number is big enough" is not pseudocode — insist on the actual keywords (<code>IF ... THEN</code>, not "then it checks") from the first lesson onward.</div>
+          <div class="mistake-block"><strong>Using the wrong shape for a step.</strong> Input/output in a rectangle instead of a parallelogram, or a decision in a rectangle instead of a diamond, are the most common and most heavily penalised flow diagram errors.</div>
+          <div class="mistake-block"><strong>Forgetting a decision needs two labelled exits.</strong> Every diamond must show both a YES and a NO path leading somewhere — an unlabelled or single-exit diamond is an incomplete diagram.</div>
+          <div class="mistake-block"><strong>Writing pseudocode that's really just English prose.</strong> "Then it checks if the number is big enough" is not pseudocode — insist on the actual keywords (<code>IF ... THEN</code>, not "then it checks") from the first lesson onward.</div>
         </div>
       `
     },
@@ -1790,25 +1790,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="cpu" style="width:15px;height:15px;flex-shrink:0"></i>Everything reduces to the IPO model</h4>
+            <h4>Everything reduces to the IPO model</h4>
             <p>Input → Processing → Output → Storage, with Communication running throughout, is the model both CAT and IT build their Systems Technologies content on. Hardware is always classified by which of these roles it plays — once a learner has that model, "which category is this device?" becomes a straightforward question instead of a memorisation task.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="git-branch" style="width:15px;height:15px;flex-shrink:0"></i>Two visuals worth building a whole lesson around</h4>
+            <h4>Two visuals worth building a whole lesson around</h4>
             <p>Two lessons include exact, built-in reference diagrams rather than descriptions in prose: a <strong>GUI Elements Reference</strong> (icon, toolbar, radio button, checkbox, dialog box, combo box, each correctly labelled) and a <strong>Network Scale diagram</strong> showing PAN → HAN → LAN → MAN → WAN → GAN with size representing scale. Both exist specifically because these are commonly confused, exam-relevant distinctions.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach every hardware classification through the IPO lens, explicitly.</strong> Before naming a device's category, ask "does this bring data in, send a result out, save it, or move it elsewhere?" — the answer is the category, not something to separately memorise per device.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the GUI Elements Reference to settle radio-button-vs-checkbox confusion for good.</strong> Round = only one choice in a group; square = multiple choices allowed. Point at the actual diagram rather than re-explaining verbally each time it comes up.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Network Scale diagram to answer "which network type is this?" questions.</strong> Given a scenario, the scale (one person? one home? one building? worldwide?) tells you whether it's a PAN, HAN, LAN, MAN, WAN or GAN — teach learners to check scale first, before anything else.</div>
+          <div class="teaching-tip"><strong>Teach every hardware classification through the IPO lens, explicitly.</strong> Before naming a device's category, ask "does this bring data in, send a result out, save it, or move it elsewhere?" — the answer is the category, not something to separately memorise per device.</div>
+          <div class="teaching-tip"><strong>Use the GUI Elements Reference to settle radio-button-vs-checkbox confusion for good.</strong> Round = only one choice in a group; square = multiple choices allowed. Point at the actual diagram rather than re-explaining verbally each time it comes up.</div>
+          <div class="teaching-tip"><strong>Use the Network Scale diagram to answer "which network type is this?" questions.</strong> Given a scenario, the scale (one person? one home? one building? worldwide?) tells you whether it's a PAN, HAN, LAN, MAN, WAN or GAN — teach learners to check scale first, before anything else.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Classifying a device by what it "looks like" rather than its IPO role.</strong> A touchscreen is both input and output — learners who classify by appearance rather than function miss this kind of dual-role device.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming freeware and open source mean the same thing.</strong> Freeware is free but closed-source; open source is about the code being publicly viewable and modifiable, independent of price. These get mixed up constantly and are worth a dedicated contrast, not a single mention.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Misjudging network scale from familiarity rather than the actual definition.</strong> Learners often guess "LAN" for anything involving their own school network regardless of actual size — walk through the PAN-to-GAN scale definitions each time a classification question comes up, rather than relying on a learner's intuition.</div>
+          <div class="mistake-block"><strong>Classifying a device by what it "looks like" rather than its IPO role.</strong> A touchscreen is both input and output — learners who classify by appearance rather than function miss this kind of dual-role device.</div>
+          <div class="mistake-block"><strong>Assuming freeware and open source mean the same thing.</strong> Freeware is free but closed-source; open source is about the code being publicly viewable and modifiable, independent of price. These get mixed up constantly and are worth a dedicated contrast, not a single mention.</div>
+          <div class="mistake-block"><strong>Misjudging network scale from familiarity rather than the actual definition.</strong> Learners often guess "LAN" for anything involving their own school network regardless of actual size — walk through the PAN-to-GAN scale definitions each time a classification question comes up, rather than relying on a learner's intuition.</div>
         </div>
       `
     },
@@ -1821,25 +1821,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="box" style="width:15px;height:15px;flex-shrink:0"></i>Grade 10 teaches concepts before syntax, deliberately</h4>
+            <h4>Grade 10 teaches concepts before syntax, deliberately</h4>
             <p>Grade 10 IT introduces programming through an easy graphical tool (like Scratch) precisely so learners can master variables, conditionals and loops as <em>ideas</em> before Grade 11 adds the strict syntax of a real language. If a learner struggled with Grade 10, that's a concepts gap, not a "forgot the syntax" problem — go back to the concept, not straight to correcting code.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="type" style="width:15px;height:15px;flex-shrink:0"></i>Four data types, one naming habit</h4>
+            <h4>Four data types, one naming habit</h4>
             <p>Integer, String, Float (decimal) and Boolean (true/false) are the four core data types taught here. Meaningful variable names (<code>playerScore</code>, not <code>x</code>) are taught as a first-class skill, not a style preference — a program that's hard to read is hard to debug, for the learner and for whoever marks it.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Physically act out global vs local variables.</strong> A global variable is written on the board where the whole class can see and use it; a local variable is a sticky note only one small group can see. This concrete image outlasts a purely verbal definition.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Trace conditionals and loops by hand before trusting any tool to run them.</strong> Have learners predict the output of a short conditional or loop on paper, then check — this is the single best way to catch a logic misunderstanding before it becomes a debugging session.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use everyday formulas (area, VAT, average) to introduce built-in functions.</strong> <code>round</code>, <code>random</code> and square root are far more memorable applied to a calculation learners already understand than introduced as an abstract list of function names.</div>
+          <div class="teaching-tip"><strong>Physically act out global vs local variables.</strong> A global variable is written on the board where the whole class can see and use it; a local variable is a sticky note only one small group can see. This concrete image outlasts a purely verbal definition.</div>
+          <div class="teaching-tip"><strong>Trace conditionals and loops by hand before trusting any tool to run them.</strong> Have learners predict the output of a short conditional or loop on paper, then check — this is the single best way to catch a logic misunderstanding before it becomes a debugging session.</div>
+          <div class="teaching-tip"><strong>Use everyday formulas (area, VAT, average) to introduce built-in functions.</strong> <code>round</code>, <code>random</code> and square root are far more memorable applied to a calculation learners already understand than introduced as an abstract list of function names.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting operator precedence.</strong> Multiplication and division happen before addition and subtraction, exactly like standard maths — learners who've forgotten this will get an equation's precedence backwards and not know why the answer is wrong.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing the modulus operator with regular division.</strong> <code>10 mod 3</code> gives the remainder (1), not the quotient (3). This single operator underlies common tasks like even/odd checks and cycling through a fixed set of values, so it's worth extra practice time.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using single-letter variable names in anything beyond a trivial example.</strong> It compiles fine, but makes both marking and debugging much harder — correct this as a habit from the very first program, not after it's already ingrained.</div>
+          <div class="mistake-block"><strong>Forgetting operator precedence.</strong> Multiplication and division happen before addition and subtraction, exactly like standard maths — learners who've forgotten this will get an equation's precedence backwards and not know why the answer is wrong.</div>
+          <div class="mistake-block"><strong>Confusing the modulus operator with regular division.</strong> <code>10 mod 3</code> gives the remainder (1), not the quotient (3). This single operator underlies common tasks like even/odd checks and cycling through a fixed set of values, so it's worth extra practice time.</div>
+          <div class="mistake-block"><strong>Using single-letter variable names in anything beyond a trivial example.</strong> It compiles fine, but makes both marking and debugging much harder — correct this as a habit from the very first program, not after it's already ingrained.</div>
         </div>
       `
     },
@@ -1852,24 +1852,24 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="sparkles" style="width:15px;height:15px;flex-shrink:0"></i>AI learns patterns; it doesn't follow hand-written rules</h4>
+            <h4>AI learns patterns; it doesn't follow hand-written rules</h4>
             <p>Traditional programs execute exact instructions a programmer wrote. AI systems instead <em>learn</em> patterns from large amounts of example data, then apply those patterns to new situations. The unit's own framing is worth repeating to learners directly: "AI is not magic — it's mathematics and data working together at enormous scale."</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="layers" style="width:15px;height:15px;flex-shrink:0"></i>Narrow AI is the only AI that actually exists today</h4>
+            <h4>Narrow AI is the only AI that actually exists today</h4>
             <p>Every AI tool a learner has used — a spam filter, face unlock, a recommendation feed, ChatGPT — is <strong>Narrow AI</strong>: exceptional at one specific task, incapable of anything outside it. <strong>General AI</strong> (any intellectual task a human can do) and <strong>Superintelligence</strong> are both still hypothetical. This distinction quietly corrects a lot of science-fiction-influenced misconceptions learners bring into the room.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the built-in AI timeline as a spine for the whole lesson.</strong> Walking from the 1950s Turing Test through 1980s–90s Machine Learning, the 2012 deep-learning breakthrough, to 2022's ChatGPT gives learners a sense that this is decades of accumulated progress, not something that appeared overnight.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Ask learners to classify tools they already use as Narrow AI.</strong> Spotify recommendations, TikTok's feed, Google search — naming familiar tools as Narrow AI makes the abstract category concrete and shows them they interact with AI far more often than they'd assumed.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Separate "how AI works" from "how to use AI ethically."</strong> This unit covers the mechanics; ethical use (plagiarism, verification, academic integrity) is covered in depth in AI Oracle — cross-reference it directly rather than trying to cover both in one Computer Codex lesson.</div>
+          <div class="teaching-tip"><strong>Use the built-in AI timeline as a spine for the whole lesson.</strong> Walking from the 1950s Turing Test through 1980s–90s Machine Learning, the 2012 deep-learning breakthrough, to 2022's ChatGPT gives learners a sense that this is decades of accumulated progress, not something that appeared overnight.</div>
+          <div class="teaching-tip"><strong>Ask learners to classify tools they already use as Narrow AI.</strong> Spotify recommendations, TikTok's feed, Google search — naming familiar tools as Narrow AI makes the abstract category concrete and shows them they interact with AI far more often than they'd assumed.</div>
+          <div class="teaching-tip"><strong>Separate "how AI works" from "how to use AI ethically."</strong> This unit covers the mechanics; ethical use (plagiarism, verification, academic integrity) is covered in depth in AI Oracle — cross-reference it directly rather than trying to cover both in one Computer Codex lesson.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming today's AI is General AI.</strong> Learners frequently believe tools like ChatGPT can "do anything" the way a general intelligence could. Reinforce explicitly: even the most capable current systems are still Narrow AI, excellent at language and pattern tasks specifically, not general reasoning.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing AI "thinks" the way people do.</strong> AI systems identify statistical patterns in training data; they don't reason or understand meaning the way a human does. This distinction matters for the ethics conversation that follows in later lessons.</div>
+          <div class="mistake-block"><strong>Assuming today's AI is General AI.</strong> Learners frequently believe tools like ChatGPT can "do anything" the way a general intelligence could. Reinforce explicitly: even the most capable current systems are still Narrow AI, excellent at language and pattern tasks specifically, not general reasoning.</div>
+          <div class="mistake-block"><strong>Believing AI "thinks" the way people do.</strong> AI systems identify statistical patterns in training data; they don't reason or understand meaning the way a human does. This distinction matters for the ethics conversation that follows in later lessons.</div>
         </div>
       `
     },
@@ -1882,25 +1882,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="table" style="width:15px;height:15px;flex-shrink:0"></i>Field, record, table — in that order</h4>
+            <h4>Field, record, table — in that order</h4>
             <p>A <strong>field</strong> is one piece of data (a Surname column); a <strong>record</strong> is one complete row (all fields for one entry, e.g. one learner); a <strong>table</strong> is a collection of related records. A <strong>primary key</strong> is a field that uniquely identifies each record — no two records may share one. Teaching these three terms in this exact nested order (field inside record inside table) matches how the concepts actually build on each other.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="terminal" style="width:15px;height:15px;flex-shrink:0"></i>SQL queries follow one fixed shape</h4>
+            <h4>SQL queries follow one fixed shape</h4>
             <p>Every basic query follows the same order: <code>SELECT</code> which fields → <code>FROM</code> which table → <code>WHERE</code> a filtering condition → <code>ORDER BY</code> a sort order. Once a learner can read this shape aloud in plain English ("show me Name and Grade, from Learners, where Grade is 10, sorted by Name"), writing their own queries becomes a translation exercise rather than a memorisation task.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the built-in field/record/table mock-up as your anchor example.</strong> Point directly at the labelled grid (Surname/FirstName/Grade columns, two learner rows) whenever the three terms come up again later — a shared, consistent example beats a fresh one each time.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Read every SQL query aloud in the same fixed order.</strong> "SELECT this, FROM this table, WHERE this is true, ORDER BY this" — repeating the same spoken translation every time builds the pattern faster than varying your phrasing.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Discuss field type choices as design decisions, not just a checklist.</strong> Ask "why would a phone number field be text, not a number?" (leading zeros, no arithmetic is ever done on it) — this kind of question builds real database design judgement, not just query-writing.</div>
+          <div class="teaching-tip"><strong>Use the built-in field/record/table mock-up as your anchor example.</strong> Point directly at the labelled grid (Surname/FirstName/Grade columns, two learner rows) whenever the three terms come up again later — a shared, consistent example beats a fresh one each time.</div>
+          <div class="teaching-tip"><strong>Read every SQL query aloud in the same fixed order.</strong> "SELECT this, FROM this table, WHERE this is true, ORDER BY this" — repeating the same spoken translation every time builds the pattern faster than varying your phrasing.</div>
+          <div class="teaching-tip"><strong>Discuss field type choices as design decisions, not just a checklist.</strong> Ask "why would a phone number field be text, not a number?" (leading zeros, no arithmetic is ever done on it) — this kind of question builds real database design judgement, not just query-writing.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing a table's structure with its data.</strong> The schema (field names and types) is defined once; the actual rows of data change constantly. Learners sometimes describe adding a new record as "changing the database structure," which it isn't.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Writing SQL clauses out of order.</strong> <code>WHERE</code> before <code>FROM</code>, or <code>ORDER BY</code> before <code>WHERE</code>, are common early mistakes — the fixed SELECT/FROM/WHERE/ORDER BY order isn't stylistic, it's required syntax.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Choosing a non-unique field as the primary key.</strong> Surname is a tempting but wrong choice (two learners can share a surname) — reinforce that a primary key must be guaranteed unique for every possible record, which is why autonumber keys are so common.</div>
+          <div class="mistake-block"><strong>Confusing a table's structure with its data.</strong> The schema (field names and types) is defined once; the actual rows of data change constantly. Learners sometimes describe adding a new record as "changing the database structure," which it isn't.</div>
+          <div class="mistake-block"><strong>Writing SQL clauses out of order.</strong> <code>WHERE</code> before <code>FROM</code>, or <code>ORDER BY</code> before <code>WHERE</code>, are common early mistakes — the fixed SELECT/FROM/WHERE/ORDER BY order isn't stylistic, it's required syntax.</div>
+          <div class="mistake-block"><strong>Choosing a non-unique field as the primary key.</strong> Surname is a tempting but wrong choice (two learners can share a surname) — reinforce that a primary key must be guaranteed unique for every possible record, which is why autonumber keys are so common.</div>
         </div>
       `
     },
@@ -1915,24 +1915,24 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="terminal-square" style="width:15px;height:15px;flex-shrink:0"></i>A real Java interpreter, not a simulation</h4>
+            <h4>A real Java interpreter, not a simulation</h4>
             <p>Code Conjurer (Grade 10–12, IEB Java) runs a genuine, built-in Java interpreter in the browser — when a learner presses Run, their actual code executes, with real <strong>Console output</strong> and a <strong>Variable inspector</strong> panel showing the program's state. Errors, correct output, and runtime crashes are all real, not scripted — exactly like a professional IDE, just self-contained and safe to experiment in.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="flag" style="width:15px;height:15px;flex-shrink:0"></i>Every lesson ends with an open-ended challenge</h4>
+            <h4>Every lesson ends with an open-ended challenge</h4>
             <p>Each lesson pairs a worked example (a complete, runnable program) with a <strong>challenge</strong> — a task that extends the same code rather than starting from scratch. This mirrors exactly how IEB practical exams are structured: given working code, extend or modify it to do something new.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Run the worked example first, unedited, every lesson.</strong> Let learners see correct code produce correct output before they touch anything — this establishes what "working" looks like before they attempt the challenge that follows.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Treat the callout boxes marked "exam" as your syllabus emphasis guide.</strong> These are placed on the exact patterns IEB repeatedly tests (boundary values, fall-through, output tracing) — if you're not sure what's actually examinable in a topic, these callouts already tell you.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Variable inspector to make abstract state concrete.</strong> After running a program, show learners the actual values sitting in memory at that point — this turns "the variable holds a value" from an abstract statement into something they can literally point at.</div>
+          <div class="teaching-tip"><strong>Run the worked example first, unedited, every lesson.</strong> Let learners see correct code produce correct output before they touch anything — this establishes what "working" looks like before they attempt the challenge that follows.</div>
+          <div class="teaching-tip"><strong>Treat the callout boxes marked "exam" as your syllabus emphasis guide.</strong> These are placed on the exact patterns IEB repeatedly tests (boundary values, fall-through, output tracing) — if you're not sure what's actually examinable in a topic, these callouts already tell you.</div>
+          <div class="teaching-tip"><strong>Use the Variable inspector to make abstract state concrete.</strong> After running a program, show learners the actual values sitting in memory at that point — this turns "the variable holds a value" from an abstract statement into something they can literally point at.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Jumping straight to the challenge without running the example first.</strong> Learners who skip the working example lose the "what does correct look like" reference point and often can't tell whether their own change actually broke something.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating a runtime error as mysterious rather than informational.</strong> The console prints a real, specific error — teach learners to read it (which line, which exception) rather than guessing at random fixes.</div>
+          <div class="mistake-block"><strong>Jumping straight to the challenge without running the example first.</strong> Learners who skip the working example lose the "what does correct look like" reference point and often can't tell whether their own change actually broke something.</div>
+          <div class="mistake-block"><strong>Treating a runtime error as mysterious rather than informational.</strong> The console prints a real, specific error — teach learners to read it (which line, which exception) rather than guessing at random fixes.</div>
         </div>
       `
     },
@@ -1945,25 +1945,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="box" style="width:15px;height:15px;flex-shrink:0"></i>Every program has the same skeleton</h4>
+            <h4>Every program has the same skeleton</h4>
             <p><code>public class ClassName { public static void main(String[] args) { ... } }</code> — the class name must match the filename, <code>main</code> is always the entry point, and every statement ends with a semicolon. Java is case-sensitive (<code>System</code> ≠ <code>system</code>). IEB always requires this full structure; it's worth having learners type it from memory before anything else.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="type" style="width:15px;height:15px;flex-shrink:0"></i>The primitive types IEB actually examines</h4>
+            <h4>The primitive types IEB actually examines</h4>
             <p><code>int</code> (whole numbers), <code>double</code> (decimals), <code>boolean</code> (true/false only), <code>char</code> (a single character in single quotes). <code>String</code> is a reference type (a class), not a primitive, and uses double quotes — this distinction is worth naming explicitly since it explains several small syntax rules learners otherwise memorise without understanding.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach integer division as a rule with a fix, not just a warning.</strong> <code>7 / 2</code> truncates to <code>3</code> in Java. Show the fix side by side: <code>(double) 7 / 2</code> gives <code>3.5</code>. IEB "what is the output" questions test this constantly — run both versions live so learners see the difference rather than just being told about it.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the modulus operator on problems learners already find intuitive.</strong> Even/odd checking (<code>n % 2 == 0</code>) and "last digit of a number" (<code>n % 10</code>) are concrete, memorable applications rather than an abstract rule about remainders.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Run every example and let the console prove the point.</strong> Since Code Conjurer executes real Java, don't just explain integer division or modulus verbally — run the actual comparison and let learners read the real printed output themselves.</div>
+          <div class="teaching-tip"><strong>Teach integer division as a rule with a fix, not just a warning.</strong> <code>7 / 2</code> truncates to <code>3</code> in Java. Show the fix side by side: <code>(double) 7 / 2</code> gives <code>3.5</code>. IEB "what is the output" questions test this constantly — run both versions live so learners see the difference rather than just being told about it.</div>
+          <div class="teaching-tip"><strong>Use the modulus operator on problems learners already find intuitive.</strong> Even/odd checking (<code>n % 2 == 0</code>) and "last digit of a number" (<code>n % 10</code>) are concrete, memorable applications rather than an abstract rule about remainders.</div>
+          <div class="teaching-tip"><strong>Run every example and let the console prove the point.</strong> Since Code Conjurer executes real Java, don't just explain integer division or modulus verbally — run the actual comparison and let learners read the real printed output themselves.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Expecting integer division to round.</strong> <code>7 / 2</code> is <code>3</code>, not <code>3.5</code> and not <code>4</code> — it truncates (cuts off the decimal), it does not round to the nearest whole number. This is one of the single most common IEB output-tracing errors.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Mixing up single and double quotes for char vs String.</strong> <code>'A'</code> (single quotes) is a <code>char</code>; <code>"A"</code> (double quotes) is a one-character <code>String</code> — these are different types in Java, and using the wrong one is a compile error, not just a style issue.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting the semicolon or mismatching the class name to the filename.</strong> Both are compile errors that produce confusing messages to a beginner — make "check the skeleton first" the standard first troubleshooting step whenever code won't run at all.</div>
+          <div class="mistake-block"><strong>Expecting integer division to round.</strong> <code>7 / 2</code> is <code>3</code>, not <code>3.5</code> and not <code>4</code> — it truncates (cuts off the decimal), it does not round to the nearest whole number. This is one of the single most common IEB output-tracing errors.</div>
+          <div class="mistake-block"><strong>Mixing up single and double quotes for char vs String.</strong> <code>'A'</code> (single quotes) is a <code>char</code>; <code>"A"</code> (double quotes) is a one-character <code>String</code> — these are different types in Java, and using the wrong one is a compile error, not just a style issue.</div>
+          <div class="mistake-block"><strong>Forgetting the semicolon or mismatching the class name to the filename.</strong> Both are compile errors that produce confusing messages to a beginner — make "check the skeleton first" the standard first troubleshooting step whenever code won't run at all.</div>
         </div>
       `
     },
@@ -1976,25 +1976,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="git-branch" style="width:15px;height:15px;flex-shrink:0"></i>if / else if / else — order matters</h4>
+            <h4>if / else if / else — order matters</h4>
             <p>Conditions are checked top to bottom, and the first one that's true wins — later conditions are never even checked once one matches. A grade classifier (<code>mark >= 80 → "A"</code>, else if <code>mark >= 70 → "B"</code>, and so on) only works correctly because it checks from highest to lowest; reversing the order breaks it silently.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="list" style="width:15px;height:15px;flex-shrink:0"></i>switch — and the break that's easy to forget</h4>
+            <h4>switch — and the break that's easy to forget</h4>
             <p><code>switch</code> is cleaner than a long if/else chain when testing one variable against several exact values — but without a <code>break</code> after each case, Java "falls through" and keeps executing every case below it. This is almost always a bug in IEB context, and IEB output-tracing questions test it directly and often.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Test boundary values explicitly, every time.</strong> For a grade classifier, ask "what happens at exactly 80? Exactly 70?" and run it. IEB specifically tests these boundary cases — building the habit of checking them yourself models exactly what a good answer looks like.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Deliberately remove a break and run the fall-through.</strong> Rather than just warning learners about missing breaks, delete one live and let the console show cases executing that shouldn't. Watching the bug happen is far more convincing than being told it can happen.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Trace conditionals on paper before running them.</strong> Give a set of input values and have learners predict which branch executes, before pressing Run to check. This builds the output-tracing skill IEB exams test directly, not just the ability to write conditionals.</div>
+          <div class="teaching-tip"><strong>Test boundary values explicitly, every time.</strong> For a grade classifier, ask "what happens at exactly 80? Exactly 70?" and run it. IEB specifically tests these boundary cases — building the habit of checking them yourself models exactly what a good answer looks like.</div>
+          <div class="teaching-tip"><strong>Deliberately remove a break and run the fall-through.</strong> Rather than just warning learners about missing breaks, delete one live and let the console show cases executing that shouldn't. Watching the bug happen is far more convincing than being told it can happen.</div>
+          <div class="teaching-tip"><strong>Trace conditionals on paper before running them.</strong> Give a set of input values and have learners predict which branch executes, before pressing Run to check. This builds the output-tracing skill IEB exams test directly, not just the ability to write conditionals.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Ordering if/else if conditions from lowest to highest.</strong> Checking <code>mark >= 40</code> before <code>mark >= 80</code> means a mark of 95 incorrectly matches the first (lowest) condition it meets. Conditions must be ordered so the most specific/highest check comes first.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting break in a switch statement.</strong> The single most common switch bug — execution continues into every case below the matching one until a break is found or the switch ends.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using = instead of == in a condition.</strong> <code>=</code> assigns a value; <code>==</code> compares two values. This is a classic beginner slip that produces a compile error (or worse, silently wrong behaviour in some contexts) rather than the intended comparison.</div>
+          <div class="mistake-block"><strong>Ordering if/else if conditions from lowest to highest.</strong> Checking <code>mark >= 40</code> before <code>mark >= 80</code> means a mark of 95 incorrectly matches the first (lowest) condition it meets. Conditions must be ordered so the most specific/highest check comes first.</div>
+          <div class="mistake-block"><strong>Forgetting break in a switch statement.</strong> The single most common switch bug — execution continues into every case below the matching one until a break is found or the switch ends.</div>
+          <div class="mistake-block"><strong>Using = instead of == in a condition.</strong> <code>=</code> assigns a value; <code>==</code> compares two values. This is a classic beginner slip that produces a compile error (or worse, silently wrong behaviour in some contexts) rather than the intended comparison.</div>
         </div>
       `
     },
@@ -2007,25 +2007,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="layout-grid" style="width:15px;height:15px;flex-shrink:0"></i>Arrays of objects — a core IEB pattern</h4>
+            <h4>Arrays of objects — a core IEB pattern</h4>
             <p>Objects can be stored in arrays exactly like primitive values (<code>Student[] students = { new Student(...), new Student(...) };</code>). The classic IEB tasks built on this: find the object with the highest or lowest value of some field, count how many objects meet a condition, or sort the array by a field — all solved with a simple loop that compares each element to a running "best so far" value.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="lock" style="width:15px;height:15px;flex-shrink:0"></i>Encapsulation — hide the data, control the access</h4>
+            <h4>Encapsulation — hide the data, control the access</h4>
             <p>Marking fields <code>private</code> and exposing them only through public getters (<code>getName()</code>) and setters (<code>setName()</code>) is encapsulation. A setter that validates its input before accepting it (e.g. rejecting a negative balance) is one of the most standard exam questions in this whole topic — encapsulation is tested through validation logic, not just the getter/setter syntax itself.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the "find the highest" pattern as a template to reuse.</strong> Start a variable at the first array element, loop through the rest comparing each to it, replace it whenever you find something bigger. Once learners have this pattern solid, "find highest," "find lowest" and "count how many meet a condition" are all minor variations of the same loop.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Always pair a setter with its validation rule, from the first example.</strong> Never show a setter that just assigns blindly — even the simplest example should reject an invalid value, since that's what IEB actually expects to see.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the naming convention as a spec, not a suggestion.</strong> Getters are <code>getX()</code>, setters are <code>setX()</code>, boolean getters are <code>isX()</code> (e.g. <code>isActive()</code>) — teach these as fixed naming rules IEB expects, not stylistic choices.</div>
+          <div class="teaching-tip"><strong>Teach the "find the highest" pattern as a template to reuse.</strong> Start a variable at the first array element, loop through the rest comparing each to it, replace it whenever you find something bigger. Once learners have this pattern solid, "find highest," "find lowest" and "count how many meet a condition" are all minor variations of the same loop.</div>
+          <div class="teaching-tip"><strong>Always pair a setter with its validation rule, from the first example.</strong> Never show a setter that just assigns blindly — even the simplest example should reject an invalid value, since that's what IEB actually expects to see.</div>
+          <div class="teaching-tip"><strong>Use the naming convention as a spec, not a suggestion.</strong> Getters are <code>getX()</code>, setters are <code>setX()</code>, boolean getters are <code>isX()</code> (e.g. <code>isActive()</code>) — teach these as fixed naming rules IEB expects, not stylistic choices.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Starting the "find highest" comparison variable at zero.</strong> If all values in the array happen to be negative, starting at 0 gives a wrong answer. Always start the comparison at the array's actual first element, not an assumed default.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Writing a setter with no validation at all.</strong> A setter that just does <code>this.balance = balance;</code> with no check defeats the entire point of encapsulation — the field is still effectively unprotected, just accessed through an extra method call.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Making fields public "to make it easier."</strong> This is the single most common encapsulation exam-answer error — fields must be <code>private</code> with public accessor methods, not public directly, even when it would compile and run fine either way.</div>
+          <div class="mistake-block"><strong>Starting the "find highest" comparison variable at zero.</strong> If all values in the array happen to be negative, starting at 0 gives a wrong answer. Always start the comparison at the array's actual first element, not an assumed default.</div>
+          <div class="mistake-block"><strong>Writing a setter with no validation at all.</strong> A setter that just does <code>this.balance = balance;</code> with no check defeats the entire point of encapsulation — the field is still effectively unprotected, just accessed through an extra method call.</div>
+          <div class="mistake-block"><strong>Making fields public "to make it easier."</strong> This is the single most common encapsulation exam-answer error — fields must be <code>private</code> with public accessor methods, not public directly, even when it would compile and run fine either way.</div>
         </div>
       `
     },
@@ -2038,25 +2038,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="git-merge" style="width:15px;height:15px;flex-shrink:0"></i>Inheritance and polymorphism</h4>
+            <h4>Inheritance and polymorphism</h4>
             <p><code>extends</code> lets a child class inherit a parent's fields and methods; <code>super()</code> calls the parent's constructor and must be the first line of the child's own constructor; <code>@Override</code> replaces the parent's version of a method. <strong>Polymorphism</strong> then means a parent-type array or reference can hold child objects, and Java always calls the correctly overridden (child) version at runtime — this is called dynamic dispatch, and it's the single most-tested output-tracing concept at Grade 12 level.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="shield-alert" style="width:15px;height:15px;flex-shrink:0"></i>Exception handling — dealing with errors on purpose</h4>
+            <h4>Exception handling — dealing with errors on purpose</h4>
             <p><code>try/catch/finally</code> lets a program handle an error gracefully instead of crashing. The three IEB-relevant exception types are <code>ArithmeticException</code> (division by zero), <code>NumberFormatException</code> (parsing a non-numeric string as a number), and <code>ArrayIndexOutOfBoundsException</code> (an invalid array index). The <code>finally</code> block always runs — even after a <code>return</code> or a thrown exception — which is exactly why IEB likes to test it in output-tracing questions.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Build a parent-type array holding different child types, and run it live.</strong> A <code>Shape[]</code> array holding <code>Circle</code> and <code>Rectangle</code> objects, looped with each calling <code>getArea()</code>, is the clearest possible demonstration that Java always calls the child's overridden version — watching the correct area print for each shape is more convincing than any explanation.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use Scanner input with try/catch as the standard input-validation pattern.</strong> Wrapping <code>Integer.parseInt(input)</code> in a try/catch for <code>NumberFormatException</code> is the exact validation pattern IEB expects for reading numeric input — teach it as a fixed idiom learners reuse, not something to reconstruct from scratch each time.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Trace a try/catch/finally block line by line before running it.</strong> Ask learners to predict the exact output order (including that finally always runs) on paper, then run it to check — this rehearses precisely the kind of question IEB asks.</div>
+          <div class="teaching-tip"><strong>Build a parent-type array holding different child types, and run it live.</strong> A <code>Shape[]</code> array holding <code>Circle</code> and <code>Rectangle</code> objects, looped with each calling <code>getArea()</code>, is the clearest possible demonstration that Java always calls the child's overridden version — watching the correct area print for each shape is more convincing than any explanation.</div>
+          <div class="teaching-tip"><strong>Use Scanner input with try/catch as the standard input-validation pattern.</strong> Wrapping <code>Integer.parseInt(input)</code> in a try/catch for <code>NumberFormatException</code> is the exact validation pattern IEB expects for reading numeric input — teach it as a fixed idiom learners reuse, not something to reconstruct from scratch each time.</div>
+          <div class="teaching-tip"><strong>Trace a try/catch/finally block line by line before running it.</strong> Ask learners to predict the exact output order (including that finally always runs) on paper, then run it to check — this rehearses precisely the kind of question IEB asks.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting super() must be the first line of a child constructor.</strong> Java requires this — any code before the super() call is a compile error, not a warning.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming the parent's method runs when a parent-type reference holds a child object.</strong> It's the opposite — the child's overridden version always runs. This exact misunderstanding is what most polymorphism output-tracing questions are designed to catch.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing finally is skipped if an exception is thrown or a return happens first.</strong> finally runs in both cases, no exceptions (so to speak) — this is precisely the property IEB likes to test with a tricky trace question.</div>
+          <div class="mistake-block"><strong>Forgetting super() must be the first line of a child constructor.</strong> Java requires this — any code before the super() call is a compile error, not a warning.</div>
+          <div class="mistake-block"><strong>Assuming the parent's method runs when a parent-type reference holds a child object.</strong> It's the opposite — the child's overridden version always runs. This exact misunderstanding is what most polymorphism output-tracing questions are designed to catch.</div>
+          <div class="mistake-block"><strong>Believing finally is skipped if an exception is thrown or a return happens first.</strong> finally runs in both cases, no exceptions (so to speak) — this is precisely the property IEB likes to test with a tricky trace question.</div>
         </div>
       `
     },
@@ -2071,24 +2071,24 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="layout-grid" style="width:15px;height:15px;flex-shrink:0"></i>Four CAPS strands, Grades 8 and 9</h4>
+            <h4>Four CAPS strands, Grades 8 and 9</h4>
             <p>Tech Tower covers the CAPS Technology strands for Grades 8 and 9: <strong>Structures</strong> (frame structures, forces, technical drawing), <strong>Mechanical Systems &amp; Control</strong> (simple machines, gears, pulleys, hydraulics/pneumatics), <strong>Electrical Systems &amp; Control</strong> (circuits, Ohm's Law, electronic components, logic gates), and <strong>Processing</strong> (materials, packaging, the impact and bias of technology). Every lesson file is tagged with its strand, grade, term and lesson number in the header — for example "Grade 8 · Structures · Term 1 · Lesson 1" — so you can map a lesson directly onto your own CAPS pacing document.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="mouse-pointer-click" style="width:15px;height:15px;flex-shrink:0"></i>The same four-part lesson shape, every time</h4>
+            <h4>The same four-part lesson shape, every time</h4>
             <p>Every Tech Tower lesson follows the identical <strong>Lesson / Explore / Practice / Workbook</strong> pattern used across every other Magic Lab tool: Lesson is the readable content with callouts and key-fact boxes; Explore is a hands-on interactive simulator specific to that topic (a circuit builder, a gear train, a hydraulic press calculator); Practice is an auto-marked multiple-choice quiz with worked explanations; Workbook is a printable set of exam-style written questions with mark allocations, for offline/exercise-book work.</p>
             <p>The page shows one part at a time. The button at the bottom opens the next part, and <strong>Contents</strong> jumps straight to any part. <strong>Show all</strong> puts the whole lesson on one page. The yellow block at the top left goes back to the Tech Tower, where every lesson has a room. When a learner answers all the practice questions of a lesson, its room stays lit.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Send learners straight to the Explore part before you explain the theory.</strong> Tech Tower's simulators are built to be discovered by trial and error — the Circuit Builder lights a lamp or warns of a short circuit instantly, the Gear Train Simulator spins two meshed gears live. Let learners break something in the simulator first, then use the Lesson part to explain why it broke — this order sticks far better than lecturing first.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Workbook part as your formal written assessment.</strong> Every Workbook question carries a CAPS-style mark allocation (e.g. "Question 4 · (5 marks)") and is designed to be printed and answered in an exercise book — this is your ready-made formal task or homework, matched exactly to that lesson's content.</div>
+          <div class="teaching-tip"><strong>Send learners straight to the Explore part before you explain the theory.</strong> Tech Tower's simulators are built to be discovered by trial and error — the Circuit Builder lights a lamp or warns of a short circuit instantly, the Gear Train Simulator spins two meshed gears live. Let learners break something in the simulator first, then use the Lesson part to explain why it broke — this order sticks far better than lecturing first.</div>
+          <div class="teaching-tip"><strong>Use the Workbook part as your formal written assessment.</strong> Every Workbook question carries a CAPS-style mark allocation (e.g. "Question 4 · (5 marks)") and is designed to be printed and answered in an exercise book — this is your ready-made formal task or homework, matched exactly to that lesson's content.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assigning a Grade 9 lesson before its Grade 8 prerequisite.</strong> Tech Tower's Grade 9 lessons explicitly revise Grade 8 concepts first (e.g. the Ohm's Law lesson opens by revising series/parallel cells and switches from Grade 8's circuits lesson) — check the "Revision:" heading at the top of a Grade 9 lesson body to confirm which prior lesson it assumes.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating Practice and Workbook as interchangeable.</strong> Practice is instant, auto-marked, and meant for self-check repetition; Workbook is a fixed, printable, marked task. Assigning only Practice for a formal assessment leaves you without a paper trail or mark allocations.</div>
+          <div class="mistake-block"><strong>Assigning a Grade 9 lesson before its Grade 8 prerequisite.</strong> Tech Tower's Grade 9 lessons explicitly revise Grade 8 concepts first (e.g. the Ohm's Law lesson opens by revising series/parallel cells and switches from Grade 8's circuits lesson) — check the "Revision:" heading at the top of a Grade 9 lesson body to confirm which prior lesson it assumes.</div>
+          <div class="mistake-block"><strong>Treating Practice and Workbook as interchangeable.</strong> Practice is instant, auto-marked, and meant for self-check repetition; Workbook is a fixed, printable, marked task. Assigning only Practice for a formal assessment leaves you without a paper trail or mark allocations.</div>
         </div>
       `
     },
@@ -2101,25 +2101,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="triangle" style="width:15px;height:15px;flex-shrink:0"></i>Four forces, and why triangulation matters</h4>
+            <h4>Four forces, and why triangulation matters</h4>
             <p>Every structural member experiences <strong>tension</strong> (pulling), <strong>compression</strong> (pushing), <strong>torsion</strong> (twisting) or <strong>shear</strong> (sliding past). A king post roof truss puts the tie beam and king post in tension while the rafters and struts are in compression — the naming isn't arbitrary: "struts" are, by definition, always in compression. Pylons and bridge trusses use <strong>triangulation</strong> (diagonal cross-bracing) because a triangle is the one shape that can't change shape without a side changing length, making it far more rigid than an open square.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="alert-triangle" style="width:15px;height:15px;flex-shrink:0"></i>Three distinct ways a structure fails</h4>
+            <h4>Three distinct ways a structure fails</h4>
             <p>A structure can fail by <strong>fracture</strong> (a member snaps — not strong enough), <strong>bending/buckling</strong> (a member flexes — not stiff enough), or <strong>toppling over</strong> (the whole structure falls — not stable enough, usually too top-heavy or too narrow a base). These are three genuinely different material/design properties, and Grade 9 extends this into comparing material properties directly: density, hardness, stiffness, flexibility and corrosion resistance, none of which automatically imply each other.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Truss Force Explorer's two truss sets to contrast a roof and a bridge.</strong> Click through the king post roof truss members, then switch to the cross-braced bridge truss — the same tension/compression logic (ties pull, struts push) applies to both, but the different geometry, and different pattern of which chords are in tension vs compression, makes the underlying rule concrete rather than memorised.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Bend a ruler to teach beam bending in ten seconds.</strong> The outer curved surface of a bent ruler stretches (tension) while the inner curved surface is squeezed (compression) — this single physical demonstration is exactly why beams are shaped like an "I", with material concentrated at the top and bottom edges where those forces are greatest.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Material Properties Comparison Tool to settle "which material is best" debates.</strong> Learners often assume denser automatically means stronger, or stiffer means tougher — picking two materials in the comparison tool and reading the bar chart side by side (density vs hardness vs stiffness vs corrosion resistance) shows directly that these properties don't move together.</div>
+          <div class="teaching-tip"><strong>Use the Truss Force Explorer's two truss sets to contrast a roof and a bridge.</strong> Click through the king post roof truss members, then switch to the cross-braced bridge truss — the same tension/compression logic (ties pull, struts push) applies to both, but the different geometry, and different pattern of which chords are in tension vs compression, makes the underlying rule concrete rather than memorised.</div>
+          <div class="teaching-tip"><strong>Bend a ruler to teach beam bending in ten seconds.</strong> The outer curved surface of a bent ruler stretches (tension) while the inner curved surface is squeezed (compression) — this single physical demonstration is exactly why beams are shaped like an "I", with material concentrated at the top and bottom edges where those forces are greatest.</div>
+          <div class="teaching-tip"><strong>Use the Material Properties Comparison Tool to settle "which material is best" debates.</strong> Learners often assume denser automatically means stronger, or stiffer means tougher — picking two materials in the comparison tool and reading the bar chart side by side (density vs hardness vs stiffness vs corrosion resistance) shows directly that these properties don't move together.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Calling every diagonal member a "support" without naming its actual force.</strong> CAPS exam markers want the specific term — tension or compression — with a reason, not a vague description like "it holds it up".</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing strength, stiffness and stability as one property.</strong> A member can be strong enough not to snap yet not stiff enough to stop it visibly bending, in a structure that is still perfectly stable overall — these are three separate marking points, and mixing them costs marks in the Workbook's structure-failure questions.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming galvanising and electroplating are the same process.</strong> Both coat steel with zinc, but galvanising typically dips the object in molten zinc while electroplating uses an electric current to deposit a thinner, more even layer — this distinction shows up in both the Structures and Processing strands.</div>
+          <div class="mistake-block"><strong>Calling every diagonal member a "support" without naming its actual force.</strong> CAPS exam markers want the specific term — tension or compression — with a reason, not a vague description like "it holds it up".</div>
+          <div class="mistake-block"><strong>Confusing strength, stiffness and stability as one property.</strong> A member can be strong enough not to snap yet not stiff enough to stop it visibly bending, in a structure that is still perfectly stable overall — these are three separate marking points, and mixing them costs marks in the Workbook's structure-failure questions.</div>
+          <div class="mistake-block"><strong>Assuming galvanising and electroplating are the same process.</strong> Both coat steel with zinc, but galvanising typically dips the object in molten zinc while electroplating uses an electric current to deposit a thinner, more even layer — this distinction shows up in both the Structures and Processing strands.</div>
         </div>
       `
     },
@@ -2132,24 +2132,24 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="pencil-ruler" style="width:15px;height:15px;flex-shrink:0"></i>Line types carry meaning, not just style</h4>
+            <h4>Line types carry meaning, not just style</h4>
             <p>A technical drawing uses a fixed vocabulary of line types so anyone can read it the same way: <strong>outline</strong> lines are thick and solid (visible edges), <strong>construction/feint</strong> lines are thin and light (setting-out guides, not part of the final shape), <strong>hidden detail</strong> lines are dashed (an edge that exists but is hidden in that view), and <strong>centre/chain</strong> lines alternate long and short dashes (marking the centre of a symmetrical feature, like a hole). Drawings are also <strong>scaled</strong> (e.g. 1:20) and fully <strong>dimensioned</strong> in millimetres so nothing is left ambiguous.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="box" style="width:15px;height:15px;flex-shrink:0"></i>Isometric for speed, first-angle orthographic for building</h4>
+            <h4>Isometric for speed, first-angle orthographic for building</h4>
             <p><strong>Isometric drawing</strong> uses a grid where every line runs vertically or at 30° to the horizontal, letting you sketch an accurate-looking 3D idea quickly without instruments — used early in the design process to communicate an idea fast. <strong>First-angle orthographic projection</strong> (the system used in South Africa) breaks the same object into three flat, true-to-length views — front, top (drawn directly beneath the front view) and side — accurate and to-scale enough for someone to actually build from. The most realistic option, <strong>double vanishing point perspective</strong>, is used last, purely for an eye-catching artistic impression, with shading and shadow added for realism.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the 3-View Explorer's toggle between a stepped block and a notched (U) block.</strong> Clicking Front, Top, Side and Complete Sketch on two differently-shaped objects makes the "every corner must be traceable to at least two of the three views" rule concrete — learners can literally watch a notch appear as a dashed hidden-detail line in the view where it's out of sight.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Anchor scale and dimensioning to the stair-and-ramp worked example.</strong> A 600 mm rise split into four 150 mm risers, versus a wheelchair ramp needing a 1:12 to 1:15 gradient (so 7.2–9 m of horizontal run for the same rise), turns an abstract "what is scale" question into a real accessibility design brief with a right and wrong answer.</div>
+          <div class="teaching-tip"><strong>Use the 3-View Explorer's toggle between a stepped block and a notched (U) block.</strong> Clicking Front, Top, Side and Complete Sketch on two differently-shaped objects makes the "every corner must be traceable to at least two of the three views" rule concrete — learners can literally watch a notch appear as a dashed hidden-detail line in the view where it's out of sight.</div>
+          <div class="teaching-tip"><strong>Anchor scale and dimensioning to the stair-and-ramp worked example.</strong> A 600 mm rise split into four 150 mm risers, versus a wheelchair ramp needing a 1:12 to 1:15 gradient (so 7.2–9 m of horizontal run for the same rise), turns an abstract "what is scale" question into a real accessibility design brief with a right and wrong answer.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Drawing the top view above the front view instead of below it.</strong> First-angle projection (South Africa's standard) fixes the top view directly underneath the front view — this is the single most common orthographic-drawing marking error, since third-angle projection (used in the USA) places it the opposite way round.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using a solid line for a hidden edge, or vice versa.</strong> Mixing up outline and hidden-detail line types is graded as a technical error, not a style choice — reinforce the "thick+solid = visible, thin+dashed = hidden" rule every time a drawing is marked.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Skipping straight to orthographic projection without an isometric idea sketch first.</strong> CAPS expects the design process itself to be visible: a rough isometric sketch to settle the idea, then an accurate, to-scale orthographic plan — jumping straight to the formal plan loses marks for process, even if the final drawing is correct.</div>
+          <div class="mistake-block"><strong>Drawing the top view above the front view instead of below it.</strong> First-angle projection (South Africa's standard) fixes the top view directly underneath the front view — this is the single most common orthographic-drawing marking error, since third-angle projection (used in the USA) places it the opposite way round.</div>
+          <div class="mistake-block"><strong>Using a solid line for a hidden edge, or vice versa.</strong> Mixing up outline and hidden-detail line types is graded as a technical error, not a style choice — reinforce the "thick+solid = visible, thin+dashed = hidden" rule every time a drawing is marked.</div>
+          <div class="mistake-block"><strong>Skipping straight to orthographic projection without an isometric idea sketch first.</strong> CAPS expects the design process itself to be visible: a rough isometric sketch to settle the idea, then an accurate, to-scale orthographic plan — jumping straight to the formal plan loses marks for process, even if the final drawing is correct.</div>
         </div>
       `
     },
@@ -2162,25 +2162,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="settings" style="width:15px;height:15px;flex-shrink:0"></i>Mechanical advantage: force traded for distance, never both for free</h4>
+            <h4>Mechanical advantage: force traded for distance, never both for free</h4>
             <p>A machine never creates energy — it trades force for distance, or the reverse. Levers are classified by which of Load/Fulcrum/Effort sits in the middle: <strong>first-class</strong> (fulcrum in the middle — a see-saw) can go either way; <strong>second-class</strong> (load in the middle — a wheelbarrow) always gives MA &gt; 1; <strong>third-class</strong> (effort in the middle — tweezers) always gives MA &lt; 1. For levers, MA = Load ÷ Effort = Effort arm ÷ Load arm. For gears, MA = Driven teeth ÷ Driver teeth, while velocity ratio runs the opposite way: VR = Driver teeth ÷ Driven teeth.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="git-commit" style="width:15px;height:15px;flex-shrink:0"></i>Gear families beyond the basic spur gear</h4>
+            <h4>Gear families beyond the basic spur gear</h4>
             <p>Two meshing <strong>spur gears</strong> always counter-rotate (opposite directions); an <strong>idler gear</strong> placed between them synchronises direction without changing the overall speed or force ratio. <strong>Bevel gears</strong> (conical teeth) change the axis of rotation by 90° — the classic example is a car differential taking drive from the driveshaft to the side-to-side wheel axles. <strong>Rack-and-pinion</strong> converts rotary motion into straight-line motion (steering racks, sliding gates). A <strong>worm gear</strong> produces a huge speed reduction and force increase, and is usually self-locking (the worm wheel can't drive the worm backwards) — which is exactly why it needs no separate brake in a garage door opener.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Run the Gear Train Simulator's idler toggle live, side by side.</strong> With the idler off, the driven gear visibly spins opposite to the driver; switch it on and the direction flips to match, while the live velocity-ratio readout proves the idler changed nothing about speed or force — this single toggle answers the most commonly confused CAPS question about idler gears.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Work the wheelbarrow MA calculation on the board, then verify it in the Mechanical Advantage Calculator.</strong> Effort arm 900 mm ÷ load arm 300 mm = MA of 3 is a standard CAPS worked example — having learners predict the answer before checking the calculator's live diagram builds the habit of estimating before calculating, which pays off under exam time pressure.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Gear System Explorer to contrast all four gear families in one sitting.</strong> Clicking through spur, bevel, rack-and-pinion and worm side by side (rather than across separate lessons weeks apart) makes the "does it change the axis? does it convert rotary to linear? is it self-locking?" comparison table stick as one coherent decision tree instead of four disconnected facts.</div>
+          <div class="teaching-tip"><strong>Run the Gear Train Simulator's idler toggle live, side by side.</strong> With the idler off, the driven gear visibly spins opposite to the driver; switch it on and the direction flips to match, while the live velocity-ratio readout proves the idler changed nothing about speed or force — this single toggle answers the most commonly confused CAPS question about idler gears.</div>
+          <div class="teaching-tip"><strong>Work the wheelbarrow MA calculation on the board, then verify it in the Mechanical Advantage Calculator.</strong> Effort arm 900 mm ÷ load arm 300 mm = MA of 3 is a standard CAPS worked example — having learners predict the answer before checking the calculator's live diagram builds the habit of estimating before calculating, which pays off under exam time pressure.</div>
+          <div class="teaching-tip"><strong>Use the Gear System Explorer to contrast all four gear families in one sitting.</strong> Clicking through spur, bevel, rack-and-pinion and worm side by side (rather than across separate lessons weeks apart) makes the "does it change the axis? does it convert rotary to linear? is it self-locking?" comparison table stick as one coherent decision tree instead of four disconnected facts.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Using "moments about a point" to calculate lever MA at Grade 8 level.</strong> CAPS Grade 8 explicitly wants the simple ratio methods (Load÷Effort or Effort arm÷Load arm) — moments come later in higher grades, and using them prematurely doesn't match what's being assessed.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Believing a bigger idler gear changes the final drive ratio.</strong> An idler's size is irrelevant to the overall speed/force relationship between the first and last gear in the train — it only ever flips direction back to match the driver.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Mixing up velocity ratio and mechanical advantage as the same number the same way round.</strong> MA = Driven ÷ Driver, but VR = Driver ÷ Driven — they are reciprocals of each other, and swapping them is one of the most common calculation errors on gear-ratio questions.</div>
+          <div class="mistake-block"><strong>Using "moments about a point" to calculate lever MA at Grade 8 level.</strong> CAPS Grade 8 explicitly wants the simple ratio methods (Load÷Effort or Effort arm÷Load arm) — moments come later in higher grades, and using them prematurely doesn't match what's being assessed.</div>
+          <div class="mistake-block"><strong>Believing a bigger idler gear changes the final drive ratio.</strong> An idler's size is irrelevant to the overall speed/force relationship between the first and last gear in the train — it only ever flips direction back to match the driver.</div>
+          <div class="mistake-block"><strong>Mixing up velocity ratio and mechanical advantage as the same number the same way round.</strong> MA = Driven ÷ Driver, but VR = Driver ÷ Driven — they are reciprocals of each other, and swapping them is one of the most common calculation errors on gear-ratio questions.</div>
         </div>
       `
     },
@@ -2193,25 +2193,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="anchor" style="width:15px;height:15px;flex-shrink:0"></i>Pulleys: fixed changes direction, moveable multiplies force</h4>
+            <h4>Pulleys: fixed changes direction, moveable multiplies force</h4>
             <p>A <strong>single fixed pulley</strong> has MA = 1 — it only changes the direction of the pull (down instead of up), which is still genuinely useful (a flagpole). A <strong>single moveable pulley</strong>, attached to the load itself, is supported by two rope sections, giving MA ≈ 2 at the cost of pulling the rope twice as far. A <strong>block and tackle</strong> generalises this: MA is approximately the number of rope sections directly supporting the moveable block — more supporting ropes, more force multiplied, more rope you must pull through.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="droplet" style="width:15px;height:15px;flex-shrink:0"></i>Pascal's principle and hydraulic force multiplication</h4>
+            <h4>Pascal's principle and hydraulic force multiplication</h4>
             <p>Pascal's principle: pressure applied anywhere in an enclosed fluid transfers equally in all directions, without loss. Because liquids are <strong>incompressible</strong> (unlike compressible gases in a pneumatic system), a hydraulic system transfers a push almost instantly and precisely. Two different-sized cylinders connected by fluid trade force for distance exactly like a lever: <code>Force out = Force in × (Area out ÷ Area in)</code> — a small input piston and large output piston (a hydraulic jack) multiplies force hugely, at the cost of the small piston having to move much further than the large one.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Drag the Pulley System Builder's rope-count slider from 1 through to 6 in front of the class.</strong> Watching the effort force drop and the rope-pulled distance rise together as more supporting rope sections are added makes the trade-off (more force needs more rope pulled) self-evident, rather than a rule to memorise.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use two real syringes and a length of tube as a five-minute hydraulics demo before opening the Hydraulic Press Calculator.</strong> Filling the syringes with water and pushing one plunger to move the other is the exact device the lesson describes — doing it physically first, then tuning the calculator's input/output piston diameters to match, connects the abstract force equation to something learners just held in their hands.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Teach the input → process → output systems diagram as the default way to describe ANY integrated system.</strong> Whether it's a hydraulic jack, an electric car jack (switch → motor → worm gear → screw thread), or a pet-feeder combining electrical and mechanical parts, sketching input/process/output first is what CAPS rewards in integrated-systems questions, and it forces learners to identify which sub-system (mechanical, electrical, hydraulic, pneumatic) is doing which job.</div>
+          <div class="teaching-tip"><strong>Drag the Pulley System Builder's rope-count slider from 1 through to 6 in front of the class.</strong> Watching the effort force drop and the rope-pulled distance rise together as more supporting rope sections are added makes the trade-off (more force needs more rope pulled) self-evident, rather than a rule to memorise.</div>
+          <div class="teaching-tip"><strong>Use two real syringes and a length of tube as a five-minute hydraulics demo before opening the Hydraulic Press Calculator.</strong> Filling the syringes with water and pushing one plunger to move the other is the exact device the lesson describes — doing it physically first, then tuning the calculator's input/output piston diameters to match, connects the abstract force equation to something learners just held in their hands.</div>
+          <div class="teaching-tip"><strong>Teach the input → process → output systems diagram as the default way to describe ANY integrated system.</strong> Whether it's a hydraulic jack, an electric car jack (switch → motor → worm gear → screw thread), or a pet-feeder combining electrical and mechanical parts, sketching input/process/output first is what CAPS rewards in integrated-systems questions, and it forces learners to identify which sub-system (mechanical, electrical, hydraulic, pneumatic) is doing which job.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Saying a fixed pulley "makes lifting easier" and calling that mechanical advantage.</strong> A single fixed pulley genuinely feels easier to use (pulling down uses body weight), but its MA is exactly 1 — it changes direction only, and conflating "feels easier" with "MA &gt; 1" is a common exam misconception.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Confusing pneumatic and hydraulic as interchangeable terms.</strong> Pneumatic systems use compressible gas (a springy, spongy feel); hydraulic systems use incompressible liquid (a solid, precise feel) — this distinction is a direct exam question, not just vocabulary.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Forgetting a control device in an integrated-systems answer.</strong> A working system needs something to start, stop, or hold it in place (a switch, a ratchet and pawl, a cleat) — describing only the force-multiplying mechanism without naming a control device is an incomplete systems-diagram answer.</div>
+          <div class="mistake-block"><strong>Saying a fixed pulley "makes lifting easier" and calling that mechanical advantage.</strong> A single fixed pulley genuinely feels easier to use (pulling down uses body weight), but its MA is exactly 1 — it changes direction only, and conflating "feels easier" with "MA &gt; 1" is a common exam misconception.</div>
+          <div class="mistake-block"><strong>Confusing pneumatic and hydraulic as interchangeable terms.</strong> Pneumatic systems use compressible gas (a springy, spongy feel); hydraulic systems use incompressible liquid (a solid, precise feel) — this distinction is a direct exam question, not just vocabulary.</div>
+          <div class="mistake-block"><strong>Forgetting a control device in an integrated-systems answer.</strong> A working system needs something to start, stop, or hold it in place (a switch, a ratchet and pawl, a cleat) — describing only the force-multiplying mechanism without naming a control device is an incomplete systems-diagram answer.</div>
         </div>
       `
     },
@@ -2224,25 +2224,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="zap" style="width:15px;height:15px;flex-shrink:0"></i>From symbols to Ohm's Law</h4>
+            <h4>From symbols to Ohm's Law</h4>
             <p>Every circuit device is an input (cell, generator, solar panel), output (lamp, resistor, buzzer, motor) or control device (switch) — some devices, like a hand-cranked motor, can switch roles depending on the job they're doing. A short circuit is a low-resistance shortcut that bypasses the output device entirely — dangerous, not just "wrong". Grade 9 turns this qualitative picture quantitative with <strong>Ohm's Law</strong> (V = I × R, rearranged as needed) and <strong>resistor colour codes</strong>, where the first two bands are significant digits, the third is a multiplier, and the fourth is a tolerance rating.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="cpu" style="width:15px;height:15px;flex-shrink:0"></i>Components, sensors, and switch logic</h4>
+            <h4>Components, sensors, and switch logic</h4>
             <p>Diodes and LEDs conduct in one direction only; an NPN transistor switches or amplifies a small current into a larger one — essential because a sensor (LDR, thermistor) usually can't supply enough current to drive a buzzer directly, but can supply enough to switch a transistor that then drives it. Switches in series behave as <strong>AND logic</strong> (all must close); switches in parallel behave as <strong>OR logic</strong> (any one closing is enough) — this is the same logic used to design a panic-button alarm with buttons in every room (OR) versus a two-key vault system (AND).</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Let the Circuit Builder's short-circuit toggle do the explaining.</strong> Closing the switch lights the lamp; adding the short-circuit wire keeps the switch closed but the lamp goes dark while the status box explicitly warns about overheating wires — this single toggle communicates "a short circuit bypasses the output device" more convincingly than any diagram.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the Ohm's Law Triangle Calculator to build the "cover the unknown" habit.</strong> Typing in any two of Voltage, Current or Resistance and watching the third calculate live reinforces the three rearranged forms (R=V÷I, V=I×R, I=V÷R) without learners needing to re-derive the algebra under exam pressure — then hand-check the calculator's answer against the classic mnemonic triangle on the board.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Run the Logic Gate Truth-Table Builder in AND mode, then OR mode, on the same two switches.</strong> Toggling switch A and B while the truth table fills in live, and the lamp only lights under the correct combination, makes the AND-is-series / OR-is-parallel mapping concrete rather than a fact to memorise — pair it directly with the panic-button (OR) vs bank-vault (AND) real-world framing.</div>
+          <div class="teaching-tip"><strong>Let the Circuit Builder's short-circuit toggle do the explaining.</strong> Closing the switch lights the lamp; adding the short-circuit wire keeps the switch closed but the lamp goes dark while the status box explicitly warns about overheating wires — this single toggle communicates "a short circuit bypasses the output device" more convincingly than any diagram.</div>
+          <div class="teaching-tip"><strong>Use the Ohm's Law Triangle Calculator to build the "cover the unknown" habit.</strong> Typing in any two of Voltage, Current or Resistance and watching the third calculate live reinforces the three rearranged forms (R=V÷I, V=I×R, I=V÷R) without learners needing to re-derive the algebra under exam pressure — then hand-check the calculator's answer against the classic mnemonic triangle on the board.</div>
+          <div class="teaching-tip"><strong>Run the Logic Gate Truth-Table Builder in AND mode, then OR mode, on the same two switches.</strong> Toggling switch A and B while the truth table fills in live, and the lamp only lights under the correct combination, makes the AND-is-series / OR-is-parallel mapping concrete rather than a fact to memorise — pair it directly with the panic-button (OR) vs bank-vault (AND) real-world framing.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Drawing a lamp's short-circuit "shortcut" wire going through the lamp instead of around it.</strong> A short circuit specifically bypasses the output device — a wire drawn in series with the lamp isn't a short circuit at all, it's just another correctly connected component.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Reading resistor colour bands in the wrong direction.</strong> The tolerance band (often gold or silver) is always read last/rightmost — starting from the wrong end of the resistor gives a completely different (and wrong) resistance value.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Wiring an LED directly to a battery with no series resistor.</strong> An LED has very little resistance of its own, so without a limiting resistor in series, too much current flows and destroys it — this is a standard "explain the fault" CAPS question, not just a practical safety tip.</div>
+          <div class="mistake-block"><strong>Drawing a lamp's short-circuit "shortcut" wire going through the lamp instead of around it.</strong> A short circuit specifically bypasses the output device — a wire drawn in series with the lamp isn't a short circuit at all, it's just another correctly connected component.</div>
+          <div class="mistake-block"><strong>Reading resistor colour bands in the wrong direction.</strong> The tolerance band (often gold or silver) is always read last/rightmost — starting from the wrong end of the resistor gives a completely different (and wrong) resistance value.</div>
+          <div class="mistake-block"><strong>Wiring an LED directly to a battery with no series resistor.</strong> An LED has very little resistance of its own, so without a limiting resistor in series, too much current flows and destroys it — this is a standard "explain the fault" CAPS question, not just a practical safety tip.</div>
         </div>
       `
     },
@@ -2255,25 +2255,25 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4><i data-lucide="recycle" style="width:15px;height:15px;flex-shrink:0"></i>Preserving materials and closing the plastics loop</h4>
+            <h4>Preserving materials and closing the plastics loop</h4>
             <p>Metals are protected from corrosion by painting (a sealing coat), galvanising (a sacrificial zinc coating, usually dipped in molten zinc) or electroplating (a thinner, current-deposited metal layer). Plastics carry a 1–7 identification code (PET, HDPE, PVC, LDPE, PP, PS, other) so recyclers can sort by type before melting — mixing codes produces a weak, unreliable material. The recycling loop runs sort → clean → shred → melt → pelletise → re-mould into new products, following the reduce-reuse-recycle priority order.</p>
           </div>
           <div class="concept-block">
-            <h4><i data-lucide="scale" style="width:15px;height:15px;flex-shrink:0"></i>Weighing impact — and bias — honestly</h4>
+            <h4>Weighing impact — and bias — honestly</h4>
             <p>Almost no technology is purely good or purely bad: bio-degradable shopping bags reduce harm but still take a long time to break down in an oxygen-poor landfill; a life-saving portable ultrasound scanner has real cost and maintenance trade-offs but is still strongly positive overall. <strong>Bias in technology</strong> means asking who benefits and who is harmed unfairly by a technology — South Africa's mining industry is the CAPS case study, covering acid mine drainage, dust pollution's unequal burden on nearby poorer communities, and the historical (and still lingering) gender bias that barred women from underground work.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Run the Positive-or-Negative scenario classifier and insist learners read the verdict even when they get it right.</strong> Every scenario (illegal mining, an attention-engineered app, rooftop solar) is written to have real nuance — the verdict text, not just the correct/incorrect flag, is where the actual CAPS-level reasoning about trade-offs lives.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Anchor material selection to real shapes, not abstractions.</strong> Bring (or sketch) an I-beam, angle iron and T-bar cross-section and ask why a solid bar isn't used instead — the answer (bending stress is highest at the outer edges, so material is wasted in a solid bar's low-stress centre) links directly back to the Structures strand's beam-bending explanation.</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use the mining case study to teach "bias" as a specific technical term, not just "something bad happened".</strong> Ask learners to name who benefits and who bears the cost for each mining impact (acid mine drainage, dust pollution, historical exclusion of women) — this "who benefits, who is harmed, is that fair" framing is exactly what CAPS wants in a bias-in-technology answer, and it transfers directly to any other bias scenario in an exam.</div>
+          <div class="teaching-tip"><strong>Run the Positive-or-Negative scenario classifier and insist learners read the verdict even when they get it right.</strong> Every scenario (illegal mining, an attention-engineered app, rooftop solar) is written to have real nuance — the verdict text, not just the correct/incorrect flag, is where the actual CAPS-level reasoning about trade-offs lives.</div>
+          <div class="teaching-tip"><strong>Anchor material selection to real shapes, not abstractions.</strong> Bring (or sketch) an I-beam, angle iron and T-bar cross-section and ask why a solid bar isn't used instead — the answer (bending stress is highest at the outer edges, so material is wasted in a solid bar's low-stress centre) links directly back to the Structures strand's beam-bending explanation.</div>
+          <div class="teaching-tip"><strong>Use the mining case study to teach "bias" as a specific technical term, not just "something bad happened".</strong> Ask learners to name who benefits and who bears the cost for each mining impact (acid mine drainage, dust pollution, historical exclusion of women) — this "who benefits, who is harmed, is that fair" framing is exactly what CAPS wants in a bias-in-technology answer, and it transfers directly to any other bias scenario in an exam.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Treating a positive-impact technology as having zero downside (or vice versa).</strong> CAPS answers expect nuance — bio-degradable bags are a genuine improvement AND still an incomplete solution to littering; a good answer names both sides rather than picking one extreme.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Describing "bias in technology" as just "something unfair happened" without naming who benefits and who is harmed.</strong> A full-mark answer identifies the specific groups on each side of the imbalance, not just that an imbalance exists.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming all plastics can be recycled together.</strong> Different plastic codes melt at different temperatures and have different properties — this is precisely why the 1–7 identification code exists, and mixing codes during recycling is a named cause of poor-quality recycled product.</div>
+          <div class="mistake-block"><strong>Treating a positive-impact technology as having zero downside (or vice versa).</strong> CAPS answers expect nuance — bio-degradable bags are a genuine improvement AND still an incomplete solution to littering; a good answer names both sides rather than picking one extreme.</div>
+          <div class="mistake-block"><strong>Describing "bias in technology" as just "something unfair happened" without naming who benefits and who is harmed.</strong> A full-mark answer identifies the specific groups on each side of the imbalance, not just that an imbalance exists.</div>
+          <div class="mistake-block"><strong>Assuming all plastics can be recycled together.</strong> Different plastic codes melt at different temperatures and have different properties — this is precisely why the 1–7 identification code exists, and mixing codes during recycling is a named cause of poor-quality recycled product.</div>
         </div>
       `
     },
@@ -2286,10 +2286,10 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       quiz: [{"q":"Why does swapping the order of two lines in a robot program change where the robot ends up?","opts":["The robot returns to the start after each instruction","The simulator runs the longest instruction first","Each instruction starts from where the last one ended","Each line has a number that sets when it runs"],"ans":2,"exp":"This is the core idea of sequencing — every instruction builds on the exact state (position, heading) the previous instruction left behind, so reordering instructions changes the outcome."},{"q":"What does \"turn right 90 degrees\" actually mean for the robot?","opts":["Turn to face the right-hand side of the screen","Turn 90° from the way the robot is now facing","Move right by 90 pixels without turning","Turn right and then move forward one step"],"ans":1,"exp":"A very common learner misconception is picturing an absolute room direction — turnRight/turnLeft always rotate relative to the robot's own current heading, which is why the heading value in the status bar is worth watching closely."}],
       content: `
         <div class="lp-meta">
-          <span class="lp-meta-item"><i data-lucide="graduation-cap" style="width:12px;height:12px"></i>Gr 7–9</span>
-          <span class="lp-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i>35–40 min</span>
-          <span class="lp-meta-item"><i data-lucide="map" style="width:12px;height:12px"></i>Map: Empty Arena</span>
-          <span class="lp-meta-item"><i data-lucide="terminal" style="width:12px;height:12px"></i>API: moveForward, turnRight, turnLeft, moveBackward</span>
+          <span class="lp-meta-item">Gr 7–9</span>
+          <span class="lp-meta-item">35–40 min</span>
+          <span class="lp-meta-item">Map: Empty Arena</span>
+          <span class="lp-meta-item">API: moveForward, turnRight, turnLeft, moveBackward</span>
         </div>
         <div class="lp-objectives">
           <ul>
@@ -2323,8 +2323,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Differentiation &amp; misconceptions to watch for</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Struggling learners:</strong> switch their editor to Blocks mode (the JS/Blocks toggle above the code panel) so they snap together <code>move forward</code> and <code>turn</code> blocks visually instead of typing exact function names and punctuation — the underlying sequencing concept is identical either way.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>"Turn right 90°" means turning to face the room's right, not the robot's right.</strong> Learners very commonly picture an absolute direction rather than a rotation relative to the robot's own current heading — the Step-through in guided practice, watching the heading value in the status bar actually change, is the fastest way to correct this.</div>
+          <div class="teaching-tip"><strong>Struggling learners:</strong> switch their editor to Blocks mode (the JS/Blocks toggle above the code panel) so they snap together <code>move forward</code> and <code>turn</code> blocks visually instead of typing exact function names and punctuation — the underlying sequencing concept is identical either way.</div>
+          <div class="mistake-block"><strong>"Turn right 90°" means turning to face the room's right, not the robot's right.</strong> Learners very commonly picture an absolute direction rather than a rotation relative to the robot's own current heading — the Step-through in guided practice, watching the heading value in the status bar actually change, is the fastest way to correct this.</div>
         </div>
       `
     },
@@ -2335,10 +2335,10 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       quiz: [{"q":"Why must a distance sensor be checked repeatedly inside a loop, rather than once before the loop starts?","opts":["The distance changes as the robot moves","The sensor switches off after one reading","The first reading is always inaccurate","The robot cannot move until it has many readings"],"ans":0,"exp":"A common learner bug is reading the sensor once outside the loop — since the reading never updates, the robot's decision becomes frozen and it can't react to the world changing as it moves."},{"q":"If an obstacle-avoidance threshold is set too low (e.g. 5 px instead of 60 px), what happens?","opts":["The robot turns away long before the obstacle","The robot keeps turning in the same place","The robot stops and waits for the obstacle to move","The robot reacts too late to avoid the obstacle"],"ans":3,"exp":"A very small threshold means the robot only begins reacting when an obstacle is nearly touching it, which usually isn't in time to avoid a collision — the threshold needs enough margin for the robot to actually turn away."}],
       content: `
         <div class="lp-meta">
-          <span class="lp-meta-item"><i data-lucide="graduation-cap" style="width:12px;height:12px"></i>Gr 8–10</span>
-          <span class="lp-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i>40–45 min</span>
-          <span class="lp-meta-item"><i data-lucide="map" style="width:12px;height:12px"></i>Map: Asteroid Field / Tight Squeeze</span>
-          <span class="lp-meta-item"><i data-lucide="terminal" style="width:12px;height:12px"></i>API: getDistance(dir), if/else</span>
+          <span class="lp-meta-item">Gr 8–10</span>
+          <span class="lp-meta-item">40–45 min</span>
+          <span class="lp-meta-item">Map: Asteroid Field / Tight Squeeze</span>
+          <span class="lp-meta-item">API: getDistance(dir), if/else</span>
         </div>
         <div class="lp-objectives">
           <ul>
@@ -2372,8 +2372,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Differentiation &amp; misconceptions to watch for</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Extension:</strong> challenge fast finishers to make the turn direction depend on comparing left and right distance readings (turn toward whichever side reads a larger distance) rather than always turning the same way — this is a first taste of comparative decision-making.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Checking the sensor only once, at the start of the program.</strong> A very common learner bug is reading <code>getDistance()</code> a single time before the loop begins, so the robot's decision never updates as it actually moves closer to or further from an obstacle — the sensor must be re-read inside the loop, every cycle.</div>
+          <div class="teaching-tip"><strong>Extension:</strong> challenge fast finishers to make the turn direction depend on comparing left and right distance readings (turn toward whichever side reads a larger distance) rather than always turning the same way — this is a first taste of comparative decision-making.</div>
+          <div class="mistake-block"><strong>Checking the sensor only once, at the start of the program.</strong> A very common learner bug is reading <code>getDistance()</code> a single time before the loop begins, so the robot's decision never updates as it actually moves closer to or further from an obstacle — the sensor must be re-read inside the loop, every cycle.</div>
         </div>
       `
     },
@@ -2384,10 +2384,10 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       quiz: [{"q":"In the wall-following (right-hand rule) algorithm, why must the three distance conditions be written as if/else if/else, not as three separate if statements?","opts":["JavaScript allows only one if in each loop","Separate ifs take too long for the robot","Only one action should run in each cycle","An else is needed before a sensor can be read"],"ans":2,"exp":"With independent if statements, multiple conditions can be true at once and all their actions fire together in the same loop pass — if/else if/else guarantees exactly one decision is made each cycle."},{"q":"Would a \"keep a wall on your LEFT\" strategy also solve the same maze that a \"keep a wall on your RIGHT\" strategy solves?","opts":["Yes, but only if the maze has no dead ends","Yes, if the goal is reached along the outer wall","No, because each maze has only one correct side","No, because the robot would go round in circles"],"ans":1,"exp":"Both directions of the wall-following rule are equally valid solving strategies for a maze reachable along its boundary wall — checking this understanding confirms the learner grasped the algorithm's logic, not just a memorised program."}],
       content: `
         <div class="lp-meta">
-          <span class="lp-meta-item"><i data-lucide="graduation-cap" style="width:12px;height:12px"></i>Gr 8–10</span>
-          <span class="lp-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i>45 min</span>
-          <span class="lp-meta-item"><i data-lucide="map" style="width:12px;height:12px"></i>Map: Maze</span>
-          <span class="lp-meta-item"><i data-lucide="terminal" style="width:12px;height:12px"></i>API: getDistance('left'/'right'/'front'), while loop</span>
+          <span class="lp-meta-item">Gr 8–10</span>
+          <span class="lp-meta-item">45 min</span>
+          <span class="lp-meta-item">Map: Maze</span>
+          <span class="lp-meta-item">API: getDistance('left'/'right'/'front'), while loop</span>
         </div>
         <div class="lp-objectives">
           <ul>
@@ -2421,8 +2421,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Differentiation &amp; misconceptions to watch for</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Struggling learners:</strong> have them physically walk the wall-following rule around classroom-furniture "walls" before writing a single line of code — translating a rule they've already executed with their own feet into <code>if/else if/else</code> branches is far easier than inventing the logic from scratch on screen.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Writing the three conditions as independent <code>if</code> statements instead of <code>if/else if/else</code>.</strong> With three separate <code>if</code>s, more than one branch can fire in the same loop cycle (e.g. both "turn right" and "move forward" in one pass), producing a robot that jerks unpredictably rather than making one clear decision per cycle — this is the single most common bug in this lesson.</div>
+          <div class="teaching-tip"><strong>Struggling learners:</strong> have them physically walk the wall-following rule around classroom-furniture "walls" before writing a single line of code — translating a rule they've already executed with their own feet into <code>if/else if/else</code> branches is far easier than inventing the logic from scratch on screen.</div>
+          <div class="mistake-block"><strong>Writing the three conditions as independent <code>if</code> statements instead of <code>if/else if/else</code>.</strong> With three separate <code>if</code>s, more than one branch can fire in the same loop cycle (e.g. both "turn right" and "move forward" in one pass), producing a robot that jerks unpredictably rather than making one clear decision per cycle — this is the single most common bug in this lesson.</div>
         </div>
       `
     },
@@ -2433,10 +2433,10 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       quiz: [{"q":"What is \"closed-loop control\", using the line-following program as the example?","opts":["Sense, compare, correct, and repeat","Plan the route, follow it, then stop","Repeat the same turn a fixed number of times","Drive round the track and end at the start"],"ans":0,"exp":"Closed-loop control is the continuous sense, compare, correct cycle — the robot must keep re-sensing and re-correcting the whole way around the track, not make one single correction."},{"q":"A learner's line-following robot zig-zags wildly across the line instead of tracking it smoothly. What's the most likely cause?","opts":["The correction angle is too small","The robot checks its sensors too often","The line is too dark for the sensors","The correction angle is too large"],"ans":3,"exp":"Overly large correction angles cause the robot to swing past the line entirely, immediately triggering the opposite correction — smaller, more frequent corrections produce a smoother path than large, rare ones."}],
       content: `
         <div class="lp-meta">
-          <span class="lp-meta-item"><i data-lucide="graduation-cap" style="width:12px;height:12px"></i>Gr 9–10</span>
-          <span class="lp-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i>45 min</span>
-          <span class="lp-meta-item"><i data-lucide="map" style="width:12px;height:12px"></i>Map: Line Follow</span>
-          <span class="lp-meta-item"><i data-lucide="terminal" style="width:12px;height:12px"></i>API: getLine('left'/'centre'/'right')</span>
+          <span class="lp-meta-item">Gr 9–10</span>
+          <span class="lp-meta-item">45 min</span>
+          <span class="lp-meta-item">Map: Line Follow</span>
+          <span class="lp-meta-item">API: getLine('left'/'centre'/'right')</span>
         </div>
         <div class="lp-objectives">
           <ul>
@@ -2470,8 +2470,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Differentiation &amp; misconceptions to watch for</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Extension:</strong> challenge advanced learners to make the turn angle proportional to how far off-centre the robot appears to be (a bigger correction when only the outer sensor sees the line, a smaller one when it's a near-miss) — this is a first taste of proportional control, the same principle behind real PID line-following algorithms.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Making the correction turn angle too large.</strong> A common learner bug is overcorrecting — the robot swings so far that it crosses straight over the line and immediately needs the opposite correction, producing a zig-zag "drunk" path instead of a smooth one. Smaller, more frequent corrections almost always outperform large, rare ones.</div>
+          <div class="teaching-tip"><strong>Extension:</strong> challenge advanced learners to make the turn angle proportional to how far off-centre the robot appears to be (a bigger correction when only the outer sensor sees the line, a smaller one when it's a near-miss) — this is a first taste of proportional control, the same principle behind real PID line-following algorithms.</div>
+          <div class="mistake-block"><strong>Making the correction turn angle too large.</strong> A common learner bug is overcorrecting — the robot swings so far that it crosses straight over the line and immediately needs the opposite correction, producing a zig-zag "drunk" path instead of a smooth one. Smaller, more frequent corrections almost always outperform large, rare ones.</div>
         </div>
       `
     },
@@ -2482,10 +2482,10 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       quiz: [{"q":"What does robot.getColour() actually report?","opts":["The colour just ahead of the robot","The colour of the nearest wall or obstacle","The colour directly under the robot","Every colour zone on the map"],"ans":2,"exp":"Unlike a distance sensor that senses ahead, getColour() only reports what's directly under the robot right now — it doesn't \"see ahead\" to an upcoming zone."},{"q":"In an if/else-if chain checking five colour zones, what happens in the overlap zone where two colour regions genuinely coincide?","opts":["Only the last matching branch runs","Only the first matching branch runs","Both matching branches run, in order","Neither branch runs, because they conflict"],"ans":1,"exp":"An if/else-if chain always runs only the first condition that matches, evaluated top to bottom — this is exactly why the order branches are written in matters for an overlap case."}],
       content: `
         <div class="lp-meta">
-          <span class="lp-meta-item"><i data-lucide="graduation-cap" style="width:12px;height:12px"></i>Gr 8–10</span>
-          <span class="lp-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i>40 min</span>
-          <span class="lp-meta-item"><i data-lucide="map" style="width:12px;height:12px"></i>Map: Colour Zones</span>
-          <span class="lp-meta-item"><i data-lucide="terminal" style="width:12px;height:12px"></i>API: getColour(), switch/if-chains</span>
+          <span class="lp-meta-item">Gr 8–10</span>
+          <span class="lp-meta-item">40 min</span>
+          <span class="lp-meta-item">Map: Colour Zones</span>
+          <span class="lp-meta-item">API: getColour(), switch/if-chains</span>
         </div>
         <div class="lp-objectives">
           <ul>
@@ -2519,8 +2519,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Differentiation &amp; misconceptions to watch for</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Struggling learners:</strong> start them with just two colours and two actions (e.g. red = stop, everything else = go) before scaling up to all five — the branching logic is the same, just with fewer cases to track at once.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Assuming <code>getColour()</code> reports every colour zone the robot is anywhere near.</strong> It reports only the colour directly under the robot at that instant — learners sometimes expect it to "see ahead" to an upcoming zone the way a distance sensor does, but colour sensing is purely about what's underneath right now.</div>
+          <div class="teaching-tip"><strong>Struggling learners:</strong> start them with just two colours and two actions (e.g. red = stop, everything else = go) before scaling up to all five — the branching logic is the same, just with fewer cases to track at once.</div>
+          <div class="mistake-block"><strong>Assuming <code>getColour()</code> reports every colour zone the robot is anywhere near.</strong> It reports only the colour directly under the robot at that instant — learners sometimes expect it to "see ahead" to an upcoming zone the way a distance sensor does, but colour sensing is purely about what's underneath right now.</div>
         </div>
       `
     },
@@ -2531,10 +2531,10 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       quiz: [{"q":"Is a robot program built entirely in Blocks mode a \"real\" program, functionally speaking?","opts":["Yes, because the blocks generate the same JavaScript","Yes, but it runs more slowly than typed code","No, because blocks only show how a program would look","No, because blocks cannot include sensors or loops"],"ans":0,"exp":"Blocks and JS are two notations for the identical underlying logic — Blocks mode isn't a simplified toy version, it produces the exact same generated JavaScript and robot behaviour."},{"q":"What is the main pedagogical advantage of Blocks mode over typed code for learners anxious about syntax?","opts":["There is no need to plan the program first","There are no logic errors in the finished program","There is no need to understand loops or conditions","There are no bracket or semicolon errors to fix"],"ans":3,"exp":"Because blocks snap together in only valid ways, learners can't make a bracket or semicolon typo — this removes a whole category of frustration so they can focus purely on the underlying logic."}],
       content: `
         <div class="lp-meta">
-          <span class="lp-meta-item"><i data-lucide="graduation-cap" style="width:12px;height:12px"></i>Gr 7–9</span>
-          <span class="lp-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i>40 min</span>
-          <span class="lp-meta-item"><i data-lucide="map" style="width:12px;height:12px"></i>Map: Chicane</span>
-          <span class="lp-meta-item"><i data-lucide="terminal" style="width:12px;height:12px"></i>Mode: Blocks ⇄ JS toggle</span>
+          <span class="lp-meta-item">Gr 7–9</span>
+          <span class="lp-meta-item">40 min</span>
+          <span class="lp-meta-item">Map: Chicane</span>
+          <span class="lp-meta-item">Mode: Blocks ⇄ JS toggle</span>
         </div>
         <div class="lp-objectives">
           <ul>
@@ -2568,8 +2568,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Differentiation &amp; misconceptions to watch for</div>
-          <div class="teaching-tip"><strong><i data-lucide="lightbulb" class="tip-icon"></i>Use this lesson as a bridge, not a one-off.</strong> Learners who are anxious about typing exact JavaScript syntax often gain real confidence once they see that a Blocks program they already understand generates the "scary" text code automatically — introduce the JS toggle early and often across all six earlier lessons, not just this one.</div>
-          <div class="mistake-block"><strong><i data-lucide="x-circle" class="tip-icon"></i>Telling learners that "real" programmers only use text code.</strong> Blocks mode isn't training wheels to be discarded — it exists in Robot Realm (and in professional tools like Blockly-based robotics IDEs) because it eliminates syntax errors (missing brackets, semicolons) so learners can focus entirely on logic. Frame the Blocks/JS toggle as two equally valid views of the same program, chosen based on what's most useful for the task at hand.</div>
+          <div class="teaching-tip"><strong>Use this lesson as a bridge, not a one-off.</strong> Learners who are anxious about typing exact JavaScript syntax often gain real confidence once they see that a Blocks program they already understand generates the "scary" text code automatically — introduce the JS toggle early and often across all six earlier lessons, not just this one.</div>
+          <div class="mistake-block"><strong>Telling learners that "real" programmers only use text code.</strong> Blocks mode isn't training wheels to be discarded — it exists in Robot Realm (and in professional tools like Blockly-based robotics IDEs) because it eliminates syntax errors (missing brackets, semicolons) so learners can focus entirely on logic. Frame the Blocks/JS toggle as two equally valid views of the same program, chosen based on what's most useful for the task at hand.</div>
         </div>
       `
     },
@@ -5869,7 +5869,7 @@ async function _initDashboard() {
 
   if (role !== 'teacher') {
     if (profile?.teacher_request === 'pending') {
-      studentEl.querySelector('h2').textContent = 'Teacher access pending';
+      studentEl.querySelector('h1').textContent = 'Teacher access pending';
       studentEl.querySelector('p').textContent =
         'Your request for a teacher account has been sent. You will get access to this dashboard once it has been approved. Until then you can use the site as a student.';
       if (!document.getElementById('vcMount')) {
@@ -5911,6 +5911,10 @@ async function _loadClasses() {
   await _updateStats();
 }
 
+function _classMeta(cls) {
+  return [cls.grade ? `Grade ${cls.grade}` : '', _esc((cls.subject || '').trim())].filter(Boolean).join(', ') || 'No grade';
+}
+
 function _renderClassGrid() {
   const grid = document.getElementById('class-grid');
   grid.innerHTML = '';
@@ -5922,25 +5926,17 @@ function _renderClassGrid() {
     card.dataset.subject = _cfSubjectKey(cls);
     card.dataset.year    = _cfYearKey(cls);
     card.innerHTML = `
-      <div class="class-card-header">
-        <div class="class-icon"><i data-lucide="school" style="width:20px;height:20px;"></i></div>
-        <div class="class-invite" title="Click to copy invite code"
-          onclick="copyInvite('${cls.invite_code}', this)">
-          ${cls.invite_code}
-        </div>
-      </div>
-      <div class="class-name">${_esc(cls.name)}</div>
-      <div class="class-meta">${cls.grade ? `Grade ${cls.grade}` : ''}${cls.subject ? ` · ${_esc(cls.subject)}` : ''} · ${cls.co_teacher ? 'Co-teaching' : `Created ${_fmtDate(cls.created_at)}`}</div>
-      <div class="class-stats">
-        <div><div class="class-stat-val" id="cls-count-${cls.id}">—</div><div class="class-stat-lbl">Learners</div></div>
-        <div><div class="class-stat-val" id="cls-lessons-${cls.id}">—</div><div class="class-stat-lbl">Lessons done</div></div>
-        <div><div class="class-stat-val" id="cls-active-${cls.id}">—</div><div class="class-stat-lbl">Active this week</div></div>
-      </div>
+      <h3 class="class-name"><button type="button">${_esc(cls.name)}</button></h3>
+      <div class="class-meta">${_classMeta(cls)}${cls.co_teacher ? ', co-teaching' : `, created ${_fmtDate(cls.created_at)}`}</div>
+      <dl class="class-stats">
+        <div><dt>learners</dt><dd id="cls-count-${cls.id}">—</dd></div>
+        <div><dt>lessons done</dt><dd id="cls-lessons-${cls.id}">—</dd></div>
+        <div><dt>active this week</dt><dd id="cls-active-${cls.id}">—</dd></div>
+      </dl>
+      <button type="button" class="class-invite" title="Copy the class code">${_esc(cls.invite_code)}</button>
     `;
-    card.addEventListener('click', e => {
-      if (e.target.classList.contains('class-invite')) return;
-      openClassDetail(cls);
-    });
+    card.querySelector('.class-invite').addEventListener('click', e => { e.stopPropagation(); copyInvite(cls.invite_code, e.currentTarget); });
+    card.addEventListener('click', () => openClassDetail(cls));
     grid.appendChild(card);
     _loadClassQuickStats(cls.id);
   });
@@ -5952,14 +5948,14 @@ function _renderClassGrid() {
   grid.appendChild(empty);
 
   // Create class button
-  const btn = document.createElement('div');
+  const btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'create-class-btn';
-  btn.innerHTML = `<span style="font-size:22px;">+</span> Create new class`;
+  btn.textContent = 'Create new class';
   btn.onclick = () => openCreateModal();
   grid.appendChild(btn);
   // Join a colleague's class with their co-teacher code (assets/co-teachers.js)
   if (window.MLCoTeachers) grid.appendChild(window.MLCoTeachers.joinTile(() => _loadClasses()));
-  window.lucide?.createIcons();
   _buildClassFilter();
 }
 
@@ -6076,28 +6072,27 @@ async function _updateStats() {
 
 function _fillClassDetailHeader(cls) {
   document.getElementById('detail-class-name').textContent = cls.name;
-  document.getElementById('detail-class-meta').textContent =
-    `${cls.grade ? `Grade ${cls.grade}` : ''}${cls.subject ? ` · ${cls.subject}` : ''} · Invite: ${cls.invite_code}`;
+  document.getElementById('detail-class-meta').innerHTML = _classMeta(cls);
 }
 
 async function openClassDetail(cls) {
   _selectedClassId = cls.id;
-  document.querySelectorAll('.class-card').forEach(c => c.classList.remove('selected'));
-
+  // An open class has the page to itself; "All classes" brings the list back
   document.getElementById('class-detail-wrap').style.display = '';
+  document.getElementById('tab-classes').classList.add('is-open');
   _fillClassDetailHeader(cls);
+  window.scrollTo(0, 0);
+  document.getElementById('detail-class-name').focus({ preventScroll: true });
   // Only the teacher who created the class may edit it (co-teachers can't)
   document.getElementById('edit-class-btn').hidden = !!cls.co_teacher;
 
   const inviteEl = document.getElementById('detail-invite-display');
-  inviteEl.innerHTML = `<i data-lucide="clipboard-copy" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px"></i>${cls.invite_code}`;
+  inviteEl.textContent = cls.invite_code;
   inviteEl.onclick = () => copyInvite(cls.invite_code, inviteEl);
-  window.lucide?.createIcons();
   window.MLCoTeachers?.panel(cls, document.getElementById('class-teachers-panel'), () => { closeClassDetail(); _loadClasses(); });
 
   document.getElementById('student-table-wrap').innerHTML = `
-    <div class="empty-state"><span class="empty-state-icon" style="color:var(--muted);"><i data-lucide="loader-2" style="width:40px;height:40px;"></i></span><h3>Loading learners…</h3></div>`;
-  window.lucide?.createIcons();
+    <div class="empty-state"><h3>Loading learners…</h3></div>`;
 
   const [students, progress] = await Promise.all([
     window.MagicLabAuth.getClassStudents(cls.id),
@@ -6113,27 +6108,23 @@ async function openClassDetail(cls) {
 }
 
 const TOOL_META = {
-  'java-genie':    { icon:'code-2',    name:'Java', total:12 },
-  'web-wizard':    { icon:'globe',     name:'Web',  total:10 },
-  'code-conjurer': { icon:'wand-2',    name:'Code', total:18 },
-  'math-magician': { icon:'calculator',name:'Math', total:19 },
-  'computer-codex':{ icon:'book-open', name:'Codex',total:160 },
-  'ai-oracle':     { icon:'sparkles',  name:'AI Oracle', total:9 },
-  'robot-realm':   { icon:'cpu',       name:'Robot Realm: challenges', total:4 },
-  'model-mage':    { icon:'box',       name:'Model Mage: 7 circuit tutorials and an exported 3D model', total:8 },
-  'drawing-druid': { icon:'compass',   name:'Drawing Druid: constructions', total:408 },
-  'spike-spellcaster': { icon:'bot',   name:'Spike Spellcaster: programs run', runs:true },
+  'java-genie':    { name:'Java Genie', total:12 },
+  'web-wizard':    { name:'Web Wizard', total:10 },
+  'code-conjurer': { name:'Code Conjurer', total:18 },
+  'math-magician': { name:'Math Magician', total:19 },
+  'computer-codex':{ name:'Computer Codex', total:160 },
+  'ai-oracle':     { name:'AI Oracle', total:9 },
+  'robot-realm':   { name:'Robot Realm', what:'challenges', total:4 },
+  'model-mage':    { name:'Model Mage', what:'7 circuit tutorials and an exported 3D model', total:8 },
+  'drawing-druid': { name:'Drawing Druid', what:'constructions', total:408 },
+  'spike-spellcaster': { name:'Spike Spellcaster', what:'programs run', runs:true },
 };
-
-function icon(name, size) {
-  return `<i data-lucide="${name}" style="width:${size}px;height:${size}px"></i>`;
-}
 
 function _renderStudentTable(students, progress, classId) {
   if (!students.length) {
     document.getElementById('student-table-wrap').innerHTML = `
       <div class="empty-state">
-        <span class="empty-state-icon" style="color:var(--muted);"><i data-lucide="users" style="width:40px;height:40px;"></i></span>
+        
         <h3>No learners yet</h3>
         <p>Share the invite code with your class. Learners join from their student dashboard.</p>
       </div>`;
@@ -6150,15 +6141,15 @@ function _renderStudentTable(students, progress, classId) {
   const tools = Object.keys(TOOL_META);
 
   document.getElementById('student-table-wrap').innerHTML = `
-    <div style="overflow-x:auto;">
+    <div class="mmr-table-wrap" tabindex="0" role="region" aria-label="Learners and their progress in each tool">
     <table class="student-table">
       <thead>
         <tr>
           <th>Learner</th>
-          <th>XP / Level</th>
-          <th>Streak</th>
-          ${tools.map(t => `<th title="${TOOL_META[t].name}">${icon(TOOL_META[t].icon,15)}</th>`).join('')}
-          <th></th>
+          <th>Level</th>
+          <th>Days in a row</th>
+          ${tools.map(t => `<th${TOOL_META[t].what ? ` title="${TOOL_META[t].what}"` : ''}>${TOOL_META[t].name}</th>`).join('')}
+          <th><span class="sr-only">Remove</span></th>
         </tr>
       </thead>
       <tbody>
@@ -6168,44 +6159,37 @@ function _renderStudentTable(students, progress, classId) {
           const prog = progMap[s.id] || {};
           return `
             <tr>
-              <td>
-                <span class="student-avatar">${(s.display_name||s.email||'?')[0].toUpperCase()}</span>
-                <span class="student-name">${s.display_name || s.email?.split('@')[0] || 'Student'}</span>
-                ${s.grade ? `<span style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:6px;">Gr ${s.grade}</span>` : ''}
-              </td>
-              <td>
-                <span class="xp-pill">Lv ${lvl} · ${xp.toLocaleString()} XP</span>
-              </td>
-              <td>
-                <span class="streak-pill">${s.streak_current > 0 ? `<i data-lucide="flame" style="width:12px;height:12px;vertical-align:-2px;margin-right:2px"></i>${s.streak_current}` : '—'}</span>
-              </td>
+              <th scope="row">
+                <span class="student-name">${_esc(s.display_name || s.email?.split('@')[0] || 'Student')}</span>
+                ${s.grade ? `<small>Grade ${Number(s.grade)}</small>` : ''}
+              </th>
+              <td class="td-nw"><b>${lvl}</b><small>${xp.toLocaleString()} XP</small></td>
+              <td>${s.streak_current > 0 ? s.streak_current : '–'}</td>
               ${tools.map(toolId => {
                 const r    = prog[toolId];
                 if (TOOL_META[toolId].runs) {
                   const n = r?.code_runs || 0;
-                  return `<td>${n ? `<span style="font-family:var(--mono);font-size:10px;color:var(--muted);">${n} run${n === 1 ? '' : 's'}</span>` : `<span style="color:var(--border2);font-size:12px;">—</span>`}</td>`;
+                  return `<td class="td-nw">${n ? `${n} run${n === 1 ? '' : 's'}` : '–'}</td>`;
                 }
                 const done = r?.topics_complete || 0;
                 const tot  = TOOL_META[toolId].total;
                 const pct  = Math.min(100, Math.round((done/tot)*100));
-                return `<td>
-                  ${done > 0 ? `
-                    <div class="progress-mini"><div class="progress-mini-fill" style="width:${pct}%"></div></div>
-                    <span style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:5px;">${done}/${tot}</span>
-                  ` : `<span style="color:var(--border2);font-size:12px;">—</span>`}
-                </td>`;
+                return `<td class="td-nw">${done > 0
+                  ? `${done} of ${tot}<div class="progress-mini"><div class="progress-mini-fill" style="width:${pct}%"></div></div>`
+                  : '–'}</td>`;
               }).join('')}
               <td>
-                <button class="remove-btn" title="Remove from class"
-                  onclick="confirmRemove('${classId}','${s.id}','${(s.display_name||'').replace(/'/g,'\\\'')}')"
-                ><i data-lucide="x" style="width:13px;height:13px;"></i></button>
+                <button type="button" class="ct-link" data-remove="${_esc(s.id)}">Remove</button>
               </td>
             </tr>`;
         }).join('')}
       </tbody>
     </table>
     </div>`;
-  window.lucide?.createIcons();
+  document.querySelectorAll('#student-table-wrap [data-remove]').forEach(b => b.addEventListener('click', () => {
+    const s = students.find(x => String(x.id) === b.dataset.remove);
+    confirmRemove(classId, s.id, s.display_name);
+  }));
 }
 
 // ══════════════════════════════════════════════════════════
@@ -6230,11 +6214,10 @@ function _populateAssignmentClassPickers() {
     document.getElementById('assign-new-btn').disabled = true;
     document.getElementById('assignments-list').innerHTML = `
       <div class="empty-state">
-        <span class="empty-state-icon" style="color:var(--muted);"><i data-lucide="file-text" style="width:40px;height:40px;"></i></span>
+        
         <h3>No classes yet</h3>
         <p>Create a class on the My Classes tab before setting assignments.</p>
       </div>`;
-    window.lucide?.createIcons();
     return;
   }
 
@@ -6254,8 +6237,7 @@ function _onAssignmentClassChange() {
 async function _loadClassAssignmentsTab(classId) {
   if (!classId) return;
   const wrap = document.getElementById('assignments-list');
-  wrap.innerHTML = `<div class="empty-state"><span class="empty-state-icon" style="color:var(--muted);"><i data-lucide="loader-2" style="width:40px;height:40px;"></i></span><h3>Loading assignments…</h3></div>`;
-  window.lucide?.createIcons();
+  wrap.innerHTML = `<div class="empty-state"><h3>Loading assignments…</h3></div>`;
   const assignments = await window.MagicLabAssignments.getClassAssignments(classId);
   _renderAssignmentsList(assignments, classId);
 }
@@ -6265,15 +6247,14 @@ function _renderAssignmentsList(assignments, classId) {
   if (!assignments.length) {
     wrap.innerHTML = `
       <div class="empty-state">
-        <span class="empty-state-icon" style="color:var(--muted);"><i data-lucide="file-text" style="width:40px;height:40px;"></i></span>
+        
         <h3>No assignments yet</h3>
-        <p>Click "+ New Assignment" to set the first one for this class.</p>
+        <p>Choose New assignment to set the first one for this class.</p>
       </div>`;
-    window.lucide?.createIcons();
     return;
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString('en-CA'); // this computer's date, as 2026-11-30
 
   wrap.innerHTML = assignments.map(a => {
     const pct = a.totalCount ? Math.round((a.completedCount / a.totalCount) * 100) : 0;
@@ -6282,30 +6263,31 @@ function _renderAssignmentsList(assignments, classId) {
       <div class="assignment-card">
         <div class="assignment-card-top">
           <div>
-            <div class="assignment-title">${a.title}</div>
+            <h3 class="assignment-title">${_esc(a.title)}</h3>
             <div class="assignment-meta">
               <span>${a.kind === 'written' ? 'Written task' : _toolLabel(a.tool)}</span>
-              ${a.kind === 'written' ? `<span>· ${a.total_marks} marks</span>` : a.topics.length ? `<span>· ${a.topics.length} lesson${a.topics.length > 1 ? 's' : ''}</span>` : '<span>· whole tool</span>'}
-              ${a.student_ids?.length ? `<span>· for ${a.totalCount} learner${a.totalCount === 1 ? '' : 's'}</span>` : ''}
+              ${a.kind === 'written' ? `<span>${Number(a.total_marks)} marks</span>` : a.topics.length ? `<span>${a.topics.length} lesson${a.topics.length > 1 ? 's' : ''}</span>` : '<span>whole tool</span>'}
+              ${a.student_ids?.length ? `<span>for ${a.totalCount} learner${a.totalCount === 1 ? '' : 's'}</span>` : ''}
               ${a.due_date ? `<span class="assignment-due${overdue ? ' overdue' : ''}">Due ${_fmtDate(a.due_date)}</span>` : ''}
             </div>
           </div>
           <div class="assignment-actions">
             ${a.kind === 'written'
-              ? `<a class="assign-detail-toggle" href="grimoire-mark.html?a=${a.id}" style="text-decoration:none">Mark</a><a class="assign-detail-toggle" href="grimoire-set.html?a=${a.id}" style="text-decoration:none">Edit</a>`
-              : `<button class="assign-detail-toggle" onclick="toggleAssignmentDetail('${a.id}')">Learners</button>`}
-            <button class="remove-btn" title="Delete assignment" onclick="confirmDeleteAssignment('${a.id}','${classId}','${a.title.replace(/'/g,"\\'")}')"><i data-lucide="x" style="width:13px;height:13px;"></i></button>
+              ? `<a class="assign-detail-toggle" href="grimoire-mark.html?a=${a.id}">Mark</a><a class="assign-detail-toggle" href="grimoire-set.html?a=${a.id}">Edit</a>`
+              : `<button type="button" class="assign-detail-toggle" aria-expanded="false" aria-controls="assign-students-${a.id}" onclick="toggleAssignmentDetail('${a.id}', this)">Learners</button>`}
+            <button type="button" class="assign-detail-toggle" data-delete="${a.id}">Delete</button>
           </div>
         </div>
-        ${a.instructions ? `<div class="assignment-instructions">${a.instructions}</div>` : ''}
+        ${a.instructions ? `<div class="assignment-instructions">${_esc(a.instructions)}</div>` : ''}
         <div class="assignment-progress-row">
           <div class="assignment-progress-bar"><div class="assignment-progress-fill" style="width:${pct}%"></div></div>
-          <div class="assignment-progress-label">${a.completedCount}/${a.totalCount} ${a.kind === 'written' ? 'handed in' : 'done'}${a.classScore != null ? ` · <span class="assign-score">class score ${a.classScore}%</span>` : ''}</div>
+          <div class="assignment-progress-label">${a.completedCount} of ${a.totalCount} ${a.kind === 'written' ? 'handed in' : 'done'}${a.classScore != null ? `, <span class="assign-score">class score ${a.classScore}%</span>` : ''}</div>
         </div>
         <div class="assignment-student-list" id="assign-students-${a.id}"></div>
       </div>`;
   }).join('');
-  window.lucide?.createIcons();
+  wrap.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', () =>
+    confirmDeleteAssignment(b.dataset.delete, classId, assignments.find(a => String(a.id) === b.dataset.delete).title)));
 }
 
 function _toolLabel(tool) {
@@ -6318,25 +6300,26 @@ function _toolLabel(tool) {
   return names[tool] || tool;
 }
 
-async function toggleAssignmentDetail(assignmentId) {
+async function toggleAssignmentDetail(assignmentId, btn) {
   const el = document.getElementById(`assign-students-${assignmentId}`);
   if (!el) return;
+  btn?.setAttribute('aria-expanded', String(!el.classList.contains('open')));
   if (el.classList.contains('open')) { el.classList.remove('open'); return; }
 
-  el.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 0;">Loading…</div>';
+  el.innerHTML = '<div class="td-soft">Loading…</div>';
   el.classList.add('open');
 
   const detail = await window.MagicLabAssignments.getAssignmentCompletion(assignmentId, _assignSelectedClassId);
-  if (!detail) { el.innerHTML = '<div style="font-size:12px;color:var(--muted);">Could not load learner list.</div>'; return; }
+  if (!detail) { el.innerHTML = '<div class="td-soft">Could not load learner list.</div>'; return; }
 
   // One chip per lesson: the learner's recent score on it, ✓ once finished since the assignment was set.
   const tone = p => p == null ? '' : p >= 70 ? 'good' : p >= 50 ? 'warn' : 'crit';
   el.innerHTML = detail.students.map(s => `
     <div class="assignment-student-row">
       <span>${_esc(s.display_name || s.email?.split('@')[0] || 'Student')}</span>
-      ${(s.items || []).length ? `<span class="assign-chips">${s.items.map(i => `<span class="assign-chip ${tone(i.score)}" title="${_esc(i.topic)}${i.n ? ` · last ${i.n} answers` : ''}">${_esc(i.topic.length > 28 ? i.topic.slice(0, 27) + '…' : i.topic)} ${i.score == null ? '—' : i.score + '%'}${i.done ? ' ✓' : ''}</span>`).join('')}</span>` : ''}
-      ${s.done ? '<span class="assignment-student-done">✓ Done</span>' : `<span class="assignment-student-pending">${s.started ? 'Started' : 'Not yet'}</span>`}
-    </div>`).join('') || '<div style="font-size:12px;color:var(--muted);">No learners in this class.</div>';
+      ${(s.items || []).length ? `<span class="assign-chips">${s.items.map(i => `<span class="assign-chip ${tone(i.score)}" title="${_esc(i.topic)}${i.n ? `, last ${i.n} answers` : ''}">${_esc(i.topic.length > 28 ? i.topic.slice(0, 27) + '…' : i.topic)} ${i.score == null ? (i.done ? 'done' : '–') : i.score + '%' + (i.done ? ', done' : '')}</span>`).join('')}</span>` : ''}
+      ${s.done ? '<span class="assignment-student-done">Done</span>' : `<span class="assignment-student-pending">${s.started ? 'Started' : 'Not yet'}</span>`}
+    </div>`).join('') || '<div class="td-soft">No learners in this class.</div>';
 }
 
 function confirmDeleteAssignment(assignmentId, classId, title) {
@@ -6503,8 +6486,8 @@ async function submitCreateAssignment() {
   }
 
   msg.className = 'msg ok';
-  msg.textContent = '✓ Assignment created!';
-  btn.textContent = 'Done ✓';
+  msg.textContent = 'Assignment created.';
+  btn.textContent = 'Done';
   _assignSelectedClassId = classId;
   document.getElementById('assign-class-select').value = classId;
   await _loadClassAssignmentsTab(classId);
@@ -6614,7 +6597,7 @@ async function launchGame() {
   if (error) {
     msg.textContent = error.message;
     msg.className = 'msg err';
-    btn.disabled = false; btn.innerHTML = '<i data-lucide="trophy" style="width:15px;height:15px;vertical-align:-3px;margin-right:6px"></i>Launch Arena'; window.lucide?.createIcons();
+    btn.disabled = false; btn.textContent = 'Launch Arena';
     return;
   }
 
@@ -6628,8 +6611,7 @@ window.addEventListener('pageshow', e => {
   const btn = document.getElementById('lg-launch-btn');
   if (!btn || !btn.disabled) return;
   btn.disabled = false;
-  btn.innerHTML = '<i data-lucide="trophy" style="width:15px;height:15px;vertical-align:-3px;margin-right:6px"></i>Launch Arena';
-  window.lucide?.createIcons();
+  btn.textContent = 'Launch Arena';
 });
 
 function closeClassDetail() {
@@ -6640,7 +6622,8 @@ function closeClassDetail() {
   window.TeacherTechResults?.clear();
   window.TeacherCodexResults?.clear();
   _selectedClassId = null;
-  document.querySelectorAll('.class-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('tab-classes').classList.remove('is-open');
+  window.scrollTo(0, 0);
 }
 
 function confirmRemove(classId, studentId, name) {
@@ -6652,9 +6635,9 @@ function confirmRemove(classId, studentId, name) {
 
 function copyInvite(code, el) {
   navigator.clipboard?.writeText(code).catch(() => {});
-  const orig = el.textContent;
-  el.textContent = '✓ Copied!';
-  setTimeout(() => el.textContent = orig, 1500);
+  el.textContent = 'Copied';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.textContent = code; }, 1500);
 }
 
 // Opens the current class's invite code in a new, projector-friendly window —
@@ -6679,45 +6662,24 @@ function presentInviteCode() {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>${name} — Join Code — The Magic Lab</title>
+<title>Class code for ${name}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{height:100%;}
-  body{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-    min-height:100vh;background:#08090b;color:#e3e8ef;
-    font-family:"Cabinet Grotesk","Segoe UI",sans-serif;text-align:center;
-    background-image:
-      none;
-    cursor:pointer;
-  }
-  .brand{font-size:clamp(14px,2vw,20px);font-weight:700;letter-spacing:0.02em;color:rgba(210,218,245,0.62);}
-  .cname{font-size:clamp(22px,4vw,40px);font-weight:800;letter-spacing:-0.02em;}
-  .label{font-family:"JetBrains Mono",monospace;font-size:clamp(12px,1.6vw,16px);font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#f5a623;}
-  .code{
-    font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:0.12em;
-    font-size:clamp(64px,16vw,220px);line-height:1;
-    color:#fff;background:rgba(245,166,35,0.10);border:3px solid rgba(245,166,35,0.35);
-    border-radius:28px;padding:0.25em 0.5em;
-  }
-  .hint{font-size:clamp(13px,1.6vw,18px);color:rgba(210,218,245,0.62);max-width:32em;}
-  .fs-btn{
-    font-family:inherit;font-size:14px;font-weight:700;color:#e4e8f8;
-    background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);
-    padding:9px 20px;border-radius:99px;cursor:pointer;
-  }
-  .fs-btn:hover{background:rgba(255,255,255,0.10);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4vh 5vw;background:#ffd23f;color:#10130f;font:500 clamp(18px,2.2vw,32px)/1.35 Figtree,"Segoe UI",sans-serif;cursor:pointer}
+  h1{font:900 clamp(34px,6vw,100px)/1 "Big Shoulders",Impact,sans-serif}
+  .code{font:900 clamp(56px,16vw,320px)/.95 "Big Shoulders",Impact,sans-serif;letter-spacing:.03em;margin:.12em 0 .1em;overflow-wrap:anywhere}
+  button{align-self:flex-start;margin-top:3vh;min-height:52px;padding:0 24px;border:0;background:#10130f;color:#fbf6ea;font:700 20px/1 Figtree,sans-serif;cursor:pointer}
+  button:focus-visible{outline:4px solid #10130f;outline-offset:4px}
+  :fullscreen button{display:none}
 </style>
 </head>
 <body onclick="document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(()=>{})">
-  <div class="brand">🔮 The Magic Lab</div>
-  <div class="cname">${name}</div>
-  <div class="label">Join this class at themagiclab.co.za</div>
-  <div class="code">${code}</div>
-  <div class="hint">Click anywhere on this page for fullscreen — press Esc to exit.</div>
-  <button class="fs-btn" onclick="event.stopPropagation();document.documentElement.requestFullscreen?.().catch(()=>{})">⛶ Fullscreen</button>
+  <h1>${name}</h1>
+  <p class="code">${code}</p>
+  <p>Join this class at themagiclab.co.za with this code.</p>
+  <button type="button" onclick="event.stopPropagation();document.documentElement.requestFullscreen?.().catch(()=>{})">Full screen</button>
 </body>
 </html>`);
   win.document.close();
@@ -6734,12 +6696,12 @@ let _ccSelectedGrade = null;
 let _ccCloseTimer = null;
 let _ccEditCls = null; // set while the modal is editing an existing class
 // Every opening starts a fresh flow: cleared fields and a working button,
-// even if the last class was just created (the button said "Done ✓").
+// even if the last class was just created (the button said "Done").
 function _resetCreateClassForm() {
   clearTimeout(_ccCloseTimer); _ccCloseTimer = null;
   document.getElementById('cc-name').value = '';
   document.getElementById('cc-subject').value = '';
-  document.querySelectorAll('#cc-grade-row .grade-chip').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('#cc-grade-row .grade-chip').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
   _ccSelectedGrade = null;
   _ccEditCls = null;
   document.getElementById('cc-title').textContent = 'Create a new class';
@@ -6760,7 +6722,8 @@ function openEditClassModal() {
   document.getElementById('cc-name').value = cls.name || '';
   document.getElementById('cc-subject').value = cls.subject || '';
   _ccSelectedGrade = cls.grade ?? null; // kept even if this grade has no chip
-  document.querySelector(`#cc-grade-row .grade-chip[data-grade="${cls.grade}"]`)?.classList.add('selected');
+  const chip = document.querySelector(`#cc-grade-row .grade-chip[data-grade="${cls.grade}"]`);
+  if (chip) { chip.classList.add('selected'); chip.setAttribute('aria-pressed', 'true'); }
   document.getElementById('cc-submit').textContent = 'Save changes';
   document.getElementById('createClassModal').classList.add('open');
   document.getElementById('cc-name').focus();
@@ -6793,8 +6756,8 @@ async function _submitEditClass() {
   _populateAssignmentClassPickers();
   if (_selectedClassId === cls.id) _fillClassDetailHeader(cls);
   msg.className = 'msg ok';
-  msg.textContent = '✓ Class updated.';
-  btn.textContent = 'Saved ✓';
+  msg.textContent = 'Class updated.';
+  btn.textContent = 'Saved';
   _ccCloseTimer = setTimeout(closeCreateModal, 1000);
 }
 function openCreateModal() {
@@ -6811,8 +6774,7 @@ function closeCreateModal() {
   _ccSelectedGrade = null;
 }
 function selectGrade(btn) {
-  document.querySelectorAll('.grade-chip').forEach(c => c.classList.remove('selected'));
-  btn.classList.add('selected');
+  document.querySelectorAll('.grade-chip').forEach(c => { c.classList.toggle('selected', c === btn); c.setAttribute('aria-pressed', String(c === btn)); });
   _ccSelectedGrade = parseInt(btn.dataset.grade);
 }
 async function submitCreateClass() {
@@ -6835,8 +6797,8 @@ async function submitCreateClass() {
   }
 
   msg.className = 'msg ok';
-  msg.textContent = `✓ Class created! Invite code: ${data.invite_code}`;
-  btn.textContent = 'Done ✓';
+  msg.textContent = `Class created. Invite code: ${data.invite_code}`;
+  btn.textContent = 'Done';
   await _loadClasses();
   _ccCloseTimer = setTimeout(closeCreateModal, 1400);
 }
@@ -6874,8 +6836,7 @@ async function _loadTrainingProgress() {
 
 function switchTrainingTool(toolId, tabEl) {
   _currentTrainTool = toolId;
-  document.querySelectorAll('.training-tool-tab').forEach(t => t.classList.remove('active'));
-  tabEl.classList.add('active');
+  document.querySelectorAll('.training-tool-tab').forEach(t => { t.classList.toggle('active', t === tabEl); t.setAttribute('aria-pressed', String(t === tabEl)); });
   _renderTrainingModules();
   _updateTrainingProgress();
 }
@@ -6890,24 +6851,22 @@ function _renderTrainingModules() {
     div.className = `module-card${done ? ' done' : ''}`;
     div.id = `mod-${mod.id}`;
     div.innerHTML = `
-      <div class="module-header" onclick="toggleModule('${mod.id}')">
-        <div class="module-num">${i+1}</div>
-        <div class="module-title">${mod.title}</div>
-        <span class="module-badge module-badge-${mod.level}">${mod.level}</span>
-        <span class="module-chevron">▾</span>
-      </div>
+      <h3><button type="button" class="module-header" aria-expanded="false" onclick="toggleModule('${mod.id}')">
+        <span class="module-num">${i+1}</span>
+        <span class="module-title">${mod.title}</span>
+        <span class="module-badge">${mod.level[0].toUpperCase() + mod.level.slice(1)}</span>
+      </button></h3>
       <div class="module-body">
         ${mod.content}
         ${_renderModuleQuiz(mod)}
         <button class="module-complete-btn ${done?'done':''}" id="btn-${mod.id}"
           onclick="markModuleComplete('${mod.id}', '${_currentTrainTool}')">
-          ${done ? '✓ Completed' : '✓ Mark as complete'}
+          ${done ? 'Completed' : 'Mark as complete'}
         </button>
       </div>
     `;
     grid.appendChild(div);
   });
-  window.lucide?.createIcons();
 }
 
 // Options are shown in a new order each time a module list is drawn.
@@ -6930,7 +6889,7 @@ function _renderModuleQuiz(mod) {
       <div class="quiz-opts">
         ${_shuffledIndexes(q.opts.length).map((oi, pos) => `
           <button class="quiz-opt" data-oi="${oi}" onclick="answerQuizQuestion('${mod.id}',${qi},${oi})">
-            <span class="quiz-opt-letter">${letters[pos]}</span>${_esc(q.opts[oi])}
+            <b class="quiz-opt-letter">${letters[pos]}</b><span>${_esc(q.opts[oi])}</span>
           </button>
         `).join('')}
       </div>
@@ -6964,7 +6923,7 @@ function answerQuizQuestion(modId, qi, oi) {
   const fb = document.getElementById(`quiz-fb-${modId}-${qi}`);
   const isCorrect = oi === q.ans;
   fb.className = `quiz-feedback show ${isCorrect ? 'ok' : 'bad'}`;
-  fb.innerHTML = `${isCorrect ? '✓ Correct.' : '✗ Not quite.'} ${_esc(q.exp)}`;
+  fb.innerHTML = `${isCorrect ? 'Correct.' : 'Not quite.'} ${_esc(q.exp)}`;
 }
 
 // #training=<module id> opens that module (links from teacher-check.html).
@@ -6979,14 +6938,13 @@ function openTrainingModule(modId) {
   if (!tab) return;
   switchTrainingTool(tool, tab);
   const card = document.getElementById(`mod-${modId}`);
-  card.classList.add('open');
-  card.style.scrollMarginTop = '150px';   // clear of the fixed header
+  if (!card.classList.contains('open')) toggleModule(modId);
   card.scrollIntoView({ block: 'start' });
 }
 
 function toggleModule(modId) {
   const card = document.getElementById(`mod-${modId}`);
-  card.classList.toggle('open');
+  card.querySelector('.module-header').setAttribute('aria-expanded', String(card.classList.toggle('open')));
 }
 
 async function markModuleComplete(modId, tool) {
@@ -7011,7 +6969,7 @@ async function markModuleComplete(modId, tool) {
   const card = document.getElementById(`mod-${modId}`);
   if (card) card.classList.add('done');
   const btn = document.getElementById(`btn-${modId}`);
-  if (btn) { btn.textContent = '✓ Completed'; btn.classList.add('done'); }
+  if (btn) { btn.textContent = 'Completed'; btn.classList.add('done'); }
   _updateTrainingProgress();
 }
 
@@ -7094,7 +7052,7 @@ function _renderATPTopicCard(t, idx) {
         ${t.assessment ? `<span class="atp-topic-assessment">${t.assessment}</span>` : ''}
       </div>
       <div class="atp-topic-summary">${t.summary}</div>
-      ${href ? `<a class="atp-topic-link" href="${href}" target="_blank" rel="noopener"><i data-lucide="external-link" style="width:12px;height:12px"></i>Open: ${tl.label}</a>` : ''}
+      ${href ? `<a class="atp-topic-link" href="${href}" target="_blank" rel="noopener">Open: ${tl.label}</a>` : ''}
     </div>
   `;
 }
@@ -7114,7 +7072,6 @@ async function _renderATPView() {
   const printTitle = document.getElementById('atpPrintTitle');
   if (printTitle) printTitle.textContent = `${data.subject} — Grade ${data.grade} (${data.curriculum}) — ${viewLabels[_atpView] || ''}`;
 
-  window.lucide?.createIcons();
 }
 
 function _renderATPYearHTML(data) {
@@ -7122,7 +7079,7 @@ function _renderATPYearHTML(data) {
   for (let term = 1; term <= 4; term++) {
     const items = data.topics.filter(t => t.term === term);
     if (!items.length) continue;
-    html += `<div class="atp-term-block"><div class="atp-term-title">Term ${term}</div>`;
+    html += `<div class="atp-term-block"><h2 class="atp-term-title">Term ${term}</h2>`;
     items.forEach(t => { html += _renderATPTopicCard(t); });
     html += `</div>`;
   }
@@ -7132,7 +7089,7 @@ function _renderATPYearHTML(data) {
 function _renderATPTermHTML(data) {
   let html = `<div class="atp-term-tabs">`;
   for (let i = 1; i <= 4; i++) {
-    html += `<button class="atp-term-tab ${i === _atpTerm ? 'active' : ''}" onclick="_atpTerm=${i};_renderATPView()">Term ${i}</button>`;
+    html += `<button class="atp-term-tab ${i === _atpTerm ? 'active' : ''}" aria-pressed="${i === _atpTerm}" onclick="_atpTerm=${i};_renderATPView()">Term ${i}</button>`;
   }
   html += `</div>`;
   const items = data.topics.filter(t => t.term === _atpTerm);
@@ -7164,7 +7121,7 @@ function _renderATPCycleHTML(data) {
     </div>
     <div class="atp-form-row">
       <label for="atpCycleLength" class="atp-form-label">Cycle length (school's timetable cycle, in days)</label>
-      <select class="atp-form-select" id="atpCycleLength" onchange="_renderATPCycleDayButtons()" style="max-width:160px">
+      <select class="atp-form-select" id="atpCycleLength" onchange="_renderATPCycleDayButtons()">
         <option value="5">5-day cycle</option>
         <option value="7">7-day cycle</option>
         <option value="10">10-day cycle</option>
@@ -7176,10 +7133,10 @@ function _renderATPCycleHTML(data) {
     </div>
     <div class="atp-form-row">
       <label for="atpPeriodsPerMeeting" class="atp-form-label">Periods per meeting</label>
-      <input class="atp-form-input" id="atpPeriodsPerMeeting" type="number" min="1" max="4" value="1" style="max-width:100px">
+      <input class="atp-form-input" id="atpPeriodsPerMeeting" type="number" min="1" max="4" value="1">
     </div>
     <div>
-      <button class="atp-save-btn" onclick="_saveATPCycleConfig()"><i data-lucide="save" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px"></i>Save cycle setup</button>
+      <button class="atp-save-btn" onclick="_saveATPCycleConfig()">Save cycle setup</button>
       <span class="atp-save-status" id="atpCycleSaveStatus"></span>
     </div>
   `;
@@ -7193,7 +7150,7 @@ function _renderATPCycleDayButtons() {
   const activeDays = new Set(_atpCycleConfig?.cycle_days || []);
   let html = '';
   for (let d = 1; d <= length; d++) {
-    html += `<button type="button" class="atp-cycle-day-btn ${activeDays.has(d) ? 'active' : ''}" onclick="this.classList.toggle('active')">${d}</button>`;
+    html += `<button type="button" class="atp-cycle-day-btn ${activeDays.has(d) ? 'active' : ''}" onclick="this.setAttribute('aria-pressed', this.classList.toggle('active'))" aria-pressed="${activeDays.has(d)}" aria-label="Cycle day ${d}">${d}</button>`;
   }
   wrap.innerHTML = html;
 }
@@ -7241,7 +7198,7 @@ async function _saveATPCycleConfig() {
       cycle_length: cycleLength, cycle_days: selectedDays, periods_per_meeting: periodsPerMeeting,
       updated_at: new Date().toISOString(),
     }, { onConflict: 'teacher_id,class_id,subject_key' });
-    if (status) { status.textContent = '✓ Saved'; setTimeout(() => { if (status) status.textContent = ''; }, 2500); }
+    if (status) { status.textContent = 'Saved'; setTimeout(() => { if (status) status.textContent = ''; }, 2500); }
   } catch (e) {
     if (status) status.textContent = 'Could not save — check your connection.';
   }
@@ -7276,9 +7233,9 @@ async function _selectATPLessonTopic(idxStr) {
     <div class="atp-topic-card">
       <div class="atp-topic-head"><span class="atp-topic-pacing">${topic.pacing}</span><span class="atp-topic-name">${topic.topic}</span></div>
       <div class="atp-topic-summary">${topic.summary}</div>
-      ${href ? `<a class="atp-topic-link" href="${href}" target="_blank" rel="noopener"><i data-lucide="external-link" style="width:12px;height:12px"></i>Open: ${topic.toolLink.label}</a>` : ''}
+      ${href ? `<a class="atp-topic-link" href="${href}" target="_blank" rel="noopener">Open: ${topic.toolLink.label}</a>` : ''}
     </div>
-    ${!topic.objective ? `<div class="atp-form-hint" style="margin-bottom:14px">A drafted lesson plan isn't written for this topic yet — the fields below are blank for you to fill in.</div>` : ''}
+    ${!topic.objective ? `<div class="atp-form-hint">A drafted lesson plan isn't written for this topic yet — the fields below are blank for you to fill in.</div>` : ''}
     <div class="atp-form-row">
       <label for="atpLessonObjective" class="atp-form-label">Lesson objective</label>
       <textarea class="atp-form-textarea" id="atpLessonObjective" placeholder="By the end of this lesson, learners will be able to...">${_escapeHtml(topic.objective || '')}</textarea>
@@ -7296,7 +7253,7 @@ async function _selectATPLessonTopic(idxStr) {
       <textarea class="atp-form-textarea" id="atpLessonDifferentiation">${_escapeHtml(topic.differentiation || '')}</textarea>
     </div>
     <div class="atp-form-row atp-coverage-row">
-      <div style="flex:1;min-width:200px">
+      <div>
         <label for="atpLessonDatesTaught" class="atp-form-label">Date(s) taught</label>
         <input class="atp-form-input" type="text" id="atpLessonDatesTaught" placeholder="e.g. 12 Feb, 14 Feb, 19 Feb">
       </div>
@@ -7306,11 +7263,10 @@ async function _selectATPLessonTopic(idxStr) {
       </label>
     </div>
     <div>
-      <button class="atp-save-btn" onclick="_saveATPLessonNote()"><i data-lucide="save" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px"></i>Save lesson plan</button>
+      <button class="atp-save-btn" onclick="_saveATPLessonNote()">Save lesson plan</button>
       <span class="atp-save-status" id="atpLessonSaveStatus"></span>
     </div>
   `;
-  window.lucide?.createIcons();
   await _loadATPLessonNote();
 }
 
@@ -7364,7 +7320,7 @@ async function _saveATPLessonNote() {
       covered: document.getElementById('atpLessonCovered')?.checked || false,
       updated_at: new Date().toISOString(),
     }, { onConflict: 'teacher_id,subject_key,topic_index,class_id' });
-    if (status) { status.textContent = '✓ Saved'; setTimeout(() => { if (status) status.textContent = ''; }, 2500); }
+    if (status) { status.textContent = 'Saved'; setTimeout(() => { if (status) status.textContent = ''; }, 2500); }
   } catch (e) {
     if (status) status.textContent = 'Could not save — check your connection.';
   }
@@ -7431,12 +7387,11 @@ function _renderHelpClassGrid() {
   const grid = document.getElementById('help-class-grid');
   if (!_classes.length) {
     grid.innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1;">
-        <span class="empty-state-icon" style="color:var(--muted);"><i data-lucide="school" style="width:40px;height:40px;"></i></span>
+      <div class="empty-state">
+        
         <h3>No classes yet</h3>
         <p>Create a class on the My Classes tab first.</p>
       </div>`;
-    window.lucide?.createIcons();
     return;
   }
   grid.innerHTML = _classes.map(c => {
@@ -7445,16 +7400,12 @@ function _renderHelpClassGrid() {
     const resolved = inClass.filter(t => t.resolved);
     const unread  = asked.reduce((s, t) => s + (t.unreadCount || 0), 0);
     return `
-      <div class="class-card help-thread-card" onclick="openHelpRoster('${c.id}')">
-        <div class="class-card-header">
-          <div class="class-icon"><i data-lucide="message-circle" style="width:20px;height:20px;"></i></div>
-          ${unread > 0 ? `<span class="help-thread-unread">${unread}</span>` : ''}
-        </div>
-        <div class="class-name">${_escT(c.name)}</div>
-        <div class="class-meta">${asked.length} asked · ${resolved.length} resolved</div>
-      </div>`;
+      <button type="button" class="class-card help-thread-card" onclick="openHelpRoster('${c.id}')">
+        <span class="class-name">${_escT(c.name)}</span>
+        <span class="class-meta">${asked.length} waiting for an answer, ${resolved.length} resolved</span>
+        ${unread > 0 ? `<span class="help-thread-unread">${unread} new</span>` : ''}
+      </button>`;
   }).join('');
-  window.lucide?.createIcons();
 }
 
 async function openHelpRoster(classId) {
@@ -7463,7 +7414,7 @@ async function openHelpRoster(classId) {
   _openHelpClassId   = classId;
   _openHelpClassName = cls.name;
   _helpFilter = 'asked';
-  document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b.dataset.filter === 'asked'));
+  document.querySelectorAll('.filter-pill').forEach(b => { b.classList.toggle('active', b.dataset.filter === 'asked'); b.setAttribute('aria-pressed', String(b.dataset.filter === 'asked')); });
 
   document.getElementById('help-class-list-wrap').style.display = 'none';
   document.getElementById('help-roster-wrap').style.display = 'block';
@@ -7479,8 +7430,7 @@ async function _loadHelpRoster(classId) {
 
 function _setHelpFilter(filter, btn) {
   _helpFilter = filter;
-  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.filter-pill').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
   _renderHelpRoster();
 }
 
@@ -7497,25 +7447,23 @@ function _renderHelpRoster() {
                :                              'No learners in this class yet.';
     list.innerHTML = `
       <div class="empty-state">
-        <span class="empty-state-icon" style="color:var(--muted);"><i data-lucide="message-circle" style="width:40px;height:40px;"></i></span>
+        
         <h3>Nothing here</h3>
         <p>${hint}</p>
       </div>`;
-    window.lucide?.createIcons();
     return;
   }
 
   list.innerHTML = rows.map(r => `
-    <div class="roster-item" onclick="openHelpThreadFromRoster('${r.studentId}')">
-      <div class="roster-avatar">${_initialsT(r.studentName)}</div>
-      <div class="roster-name">${_escT(r.studentName)}</div>
-      <div class="roster-status">${
-        r.resolved ? '✓ Resolved'
+    <button type="button" class="roster-item" onclick="openHelpThreadFromRoster('${r.studentId}')">
+      <span class="roster-name">${_escT(r.studentName)}</span>
+      ${r.unreadCount > 0 ? `<span class="help-thread-unread">${r.unreadCount} new</span>` : ''}
+      <span class="roster-status">${
+        r.resolved ? 'Resolved'
         : r.hasAsked ? (r.lastMessageAt ? _fmtDate(r.lastMessageAt) : 'Asked a question')
         : 'No messages yet'
-      }</div>
-      ${r.unreadCount > 0 ? `<span class="help-thread-unread">${r.unreadCount}</span>` : ''}
-    </div>`).join('');
+      }</span>
+    </button>`).join('');
 }
 
 function closeHelpRoster() {
@@ -7548,7 +7496,7 @@ async function openHelpThreadFromRoster(studentId) {
     // hasn't reached out either. Don't create one just for browsing; that
     // only happens once a first message is actually sent (see _sendHelpReply).
     document.getElementById('help-chat-messages').innerHTML =
-      '<p style="font-size:13px;color:var(--muted);">No messages yet — send one to start the conversation.</p>';
+      '<p class="td-soft">No messages yet — send one to start the conversation.</p>';
   }
 
   await _loadHelpThreads();
@@ -7557,7 +7505,7 @@ async function openHelpThreadFromRoster(studentId) {
 function _updateResolveBtn() {
   const btn = document.getElementById('help-resolve-btn');
   if (!btn) return;
-  btn.textContent = _openHelpResolved ? '↺ Reopen' : '✓ Mark resolved';
+  btn.textContent = _openHelpResolved ? 'Reopen' : 'Mark resolved';
   btn.style.display = _openHelpThreadId ? '' : 'none';
 }
 
@@ -7602,7 +7550,7 @@ async function _refreshHelpMessages() {
           ${_escT(m.body)}
           <div class="help-msg-time">${new Date(m.created_at).toLocaleString('en-ZA', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })}</div>
         </div>`).join('')
-    : '<p style="font-size:13px;color:var(--muted);">No messages yet.</p>';
+    : '<p class="td-soft">No messages yet.</p>';
   if (wasAtBottom) box.scrollTop = box.scrollHeight;
 }
 
@@ -7649,12 +7597,30 @@ document.getElementById('help-chat-input')?.addEventListener('keydown', e => {
 // ══════════════════════════════════════════════════════════
 let _helpListPollTimer = null;
 
+// On a phone the list of pages is closed until its button is pressed
+function _toggleMenu(open) {
+  const b = document.getElementById('td-open'), was = b.getAttribute('aria-expanded') === 'true';
+  b.setAttribute('aria-expanded', String(open));
+  document.querySelector('.td-side').classList.toggle('is-open', open);
+  // choosing a page further down the list: bring that page's top into view
+  if (was && !open) window.scrollTo(0, 0);
+}
+document.getElementById('td-open').addEventListener('click', () => _toggleMenu(document.getElementById('td-open').getAttribute('aria-expanded') !== 'true'));
+
+// What a teacher printed earlier stays in #print-area and would print again instead of the plan
+function printLessonPlan() {
+  document.getElementById('print-area').textContent = '';
+  window.print();
+}
+
 function switchTab(name, btn) {
   btn = btn || document.querySelector('.tab-btn[data-tab="' + name + '"]');
   if (!btn) return;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
+  btn.classList.add('active'); btn.setAttribute('aria-current', 'page');
+  document.getElementById('td-now').textContent = btn.querySelector('.tab-label').textContent;
+  _toggleMenu(false);
   document.getElementById('tab-' + name).classList.add('active');
   try { localStorage.setItem('mlTeacherLastTab', name); } catch (e) { /* private mode etc. */ }
 
@@ -7679,7 +7645,6 @@ function _fmtDate(iso) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  window.lucide?.createIcons();
   const VALID_TABS = ['classes', 'assignments', 'marking', 'markbook', 'livegame', 'training', 'planning', 'reports', 'rubric', 'paper', 'classroom', 'log', 'tracker', 'timetable', 'help', 'notebooks'];
   let lastTab = null;
   try { lastTab = localStorage.getItem('mlTeacherLastTab'); } catch (e) { /* private mode etc. */ }

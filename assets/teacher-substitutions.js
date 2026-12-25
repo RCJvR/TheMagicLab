@@ -256,7 +256,7 @@
       const cand = candidates(it, ctx, it.key), A = cand.filter(x => x.tier === 'A'), B = cand.filter(x => x.tier === 'B');
       const sel = el('select', { class: 'aa-in', 'aria-label': 'Substitute for ' + (T.byId(s.teachers, it.abs.teacher) || {}).name + ', period ' + it.period });
       sel.appendChild(el('option', { value: '', text: '— not assigned —' })); sel.appendChild(el('option', { value: '__none', text: 'No cover needed' }));
-      const grp = (label, list) => { if (!list.length) return; const g = el('optgroup', { label }); list.forEach(x => g.appendChild(el('option', { value: x.t.id, text: x.t.name + ' · ' + x.free + ' free today · ' + x.covers + ' cover' + (x.covers === 1 ? '' : 's') + ' lately' + (x.today ? ' · covering ' + x.today + ' today' : '') }))); sel.appendChild(g); };
+      const grp = (label, list) => { if (!list.length) return; const g = el('optgroup', { label }); list.forEach(x => g.appendChild(el('option', { value: x.t.id, text: x.t.name + ', ' + x.free + ' free today, ' + x.covers + ' cover' + (x.covers === 1 ? '' : 's') + ' lately' + (x.today ? ' · covering ' + x.today + ' today' : '') }))); sel.appendChild(g); };
       const first = cand.filter(x => !x.today && x.free >= 2), sole = cand.filter(x => !x.today && x.free === 1), again = cand.filter(x => x.today);
       grp('Several free periods today, most free first (' + first.length + ')', first);
       grp('Only free period today: last resort (' + sole.length + ')', sole);
@@ -276,7 +276,7 @@
     // absences on this date, removable
     const list = el('div', { style: 'margin-top:12px' });
     abs.forEach(a => list.appendChild(el('div', { class: 'aa-att-row' }, [
-      el('div', { text: ((T.byId(s.teachers, a.teacher) || {}).name || '?') + ' · ' + a.reason + (a.note ? ' · ' + a.note : '') }),
+      el('div', { text: ((T.byId(s.teachers, a.teacher) || {}).name || '?') + ', ' + a.reason + (a.note ? ': ' + a.note : '') }),
       btn('Delete this absence', () => { if (!confirm('Delete this absence and its cover?')) return; s.absences = s.absences.filter(x => x.id !== a.id); Object.keys(s.cover).forEach(k => { if (k.startsWith(a.id + '|')) delete s.cover[k]; }); persist(); render(); }, 'aa-btn--sm')
     ])));
     card.appendChild(list);

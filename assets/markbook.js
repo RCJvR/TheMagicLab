@@ -68,7 +68,7 @@
       const src = t.source === 'assignment' ? 'Grading Grimoire' : t.source === 'tome' ? 'Test Tome' : t.source === 'practice' ? 'Practice' : '';
       h += '<th scope="col" class="mb-task' + (t.counts_to_year === false ? ' is-uncounted' : '') + '"><button type="button" class="mb-task-btn" data-task="' + esc(t.id) + '" title="Edit this task">' +
         '<span class="mb-task-title">' + esc(t.title) + '</span>' +
-        '<span class="mb-task-meta">' + (t.term ? 'T' + t.term + ' · ' : '') + '/' + num(t.total) + (t.counts_to_year === false ? ' · not counted' : ' · ' + num(t.weight) + '%') + (src ? ' · ' + src : '') + '</span></button></th>';
+        '<span class="mb-task-meta">' + (t.term ? 'Term ' + t.term + ', ' : '') + 'out of ' + num(t.total) + (t.counts_to_year === false ? ', not counted' : ', ' + num(t.weight) + '%') + (src ? ', ' + src : '') + '</span></button></th>';
     });
     terms.forEach(k => { h += '<th scope="col" class="mb-calc">Term ' + k + '</th>'; });
     h += '<th scope="col" class="mb-calc">Year</th><th scope="col" class="mb-calc">Level</th></tr></thead><tbody>';
@@ -221,7 +221,7 @@
     [...groups.entries()].forEach(([k, rs]) => {
       const s = sessions.find(x => x.id === rs[0].session_id);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'mb-pick';
-      b.textContent = s.title + ' · ' + rs[0].quiz_id + ' · ' + rs.length + ' result' + (rs.length === 1 ? '' : 's') + ' · ' + new Date(s.created_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
+      b.textContent = s.title + ', ' + rs[0].quiz_id + ', ' + rs.length + ' result' + (rs.length === 1 ? '' : 's') + ', ' + new Date(s.created_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
       b.onclick = () => { $('mb-tome-dlg').close(); importTomeGroup(s, rs); };
       list.appendChild(b);
     });

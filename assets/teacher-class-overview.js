@@ -52,7 +52,7 @@
         if (L.d) x.finished++;
         x.secs += +L.s || 0;
         const id = r.tool + '|' + r.grade + '|' + k;
-        const R = reteach[id] = reteach[id] || { name: lessonName(r.tool, r.grade, k), where: LESSON_TOOLS[r.tool][0] + ' · ' + gradeLabel(r.tool, r.grade), c: 0, n: 0, weak: 0, learners: 0 };
+        const R = reteach[id] = reteach[id] || { name: lessonName(r.tool, r.grade, k), where: LESSON_TOOLS[r.tool][0] + ', ' + gradeLabel(r.tool, r.grade), c: 0, n: 0, weak: 0, learners: 0 };
         R.c += c; R.n += res.length; R.learners++;
         if (res.length >= MIN_FOR_STATUS && pct(c, res.length) < MASTERY) {
           R.weak++;
@@ -76,7 +76,7 @@
       Object.entries(d.t || {}).forEach(([tid, arr]) => {
         if (!Array.isArray(arr) || !arr.length) return;
         const c = sum(arr), id = 'mm|' + r.grade + '|' + tid;
-        const R = reteach[id] = reteach[id] || { name: topicName(r.grade, tid), where: 'Math Magician · Gr ' + r.grade, c: 0, n: 0, weak: 0, learners: 0 };
+        const R = reteach[id] = reteach[id] || { name: topicName(r.grade, tid), where: 'Math Magician, Gr ' + r.grade, c: 0, n: 0, weak: 0, learners: 0 };
         R.c += c; R.n += arr.length; R.learners++;
         if (arr.length >= MIN_FOR_STATUS && pct(c, arr.length) < MASTERY) { R.weak++; x.weak.push({ name: R.name, p: pct(c, arr.length) }); }
       });
@@ -132,7 +132,7 @@
     wrap.innerHTML = `
       <div class="mmr-head">
         <div>
-          <div class="mmr-title">Class overview</div>
+          <h2 class="mmr-title">Class overview</h2>
           <div class="mmr-sub">Every tool together: Science Sage, Tech Tower, Computer Codex, Math Magician, Java Genie, Web Wizard, Code Conjurer, AI Oracle, Robot Realm, Model Mage, Drawing Druid and Spike Spellcaster. Time counts active use of lessons and Math Magician, and typing or running programs in Code Conjurer and Java Genie. The cards below give each tool in detail.</div>
         </div>
       </div>
@@ -150,7 +150,7 @@
           ${struggling.length ? `<ol class="mmr-topics">${struggling.slice(0, 8).map(x => `
             <li class="mmr-topic mco-need">
               <span class="mmr-topic-name">${esc(x.s.display_name || x.s.email?.split('@')[0] || 'Learner')}</span>
-              <span class="mco-why">${esc(x.reasons.join('; '))}${x.weak.length ? ' · ' + esc(x.weak.slice(0, 2).map(w => w.name).join(', ')) : ''}</span>
+              <span class="mco-why">${esc(x.reasons.join('; '))}${x.weak.length ? ': ' + esc(x.weak.slice(0, 2).map(w => w.name).join(', ')) : ''}</span>
             </li>`).join('')}</ol>` : `<p class="mmr-note">No learner is below ${STRUGGLE_ACC}% overall or weak in ${STRUGGLE_WEAK} or more lessons.</p>`}
         </section>
         <section class="mmr-block">
@@ -180,13 +180,13 @@
           <h3 class="mmr-h">Common misconceptions</h3>
           ${a.misList.length ? `<ol class="mmr-topics">${a.misList.map(m => `
             <li class="mco-mis">
-              <span class="mmr-ch">${esc(m.where)} · ${esc(m.name)}</span>
+              <span class="mmr-ch">${esc(m.where)}: ${esc(m.name)}</span>
               ${m.q ? `<span class="mmr-mis-q">${esc(m.q)}</span>` : ''}
               <span class="mmr-mis-a"><b>${m.n}</b> learners chose <q>${esc(m.a)}</q></span>
             </li>`).join('')}</ol>` : `<p class="mmr-note">No wrong answer is shared by two or more learners yet. Wrong answers are recorded in lesson quizzes from 12 November 2026.</p>`}
         </section>
       </div>`}
-      <div class="mmr-table-wrap">
+      <div class="mmr-table-wrap" tabindex="0" role="region" aria-label="Every learner in the class">
         <table class="student-table mmr-table">
           <thead><tr>
             <th>Learner <span class="mmr-th-note">struggling first</span></th>

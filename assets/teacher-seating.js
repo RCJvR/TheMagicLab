@@ -305,7 +305,7 @@
     const front = el('div', { class: 'aa-st-front', text: 'Front of the class' }), g = el('div', { class: 'aa-st-grid' });
     const wrap = el('div', { class: 'aa-st-bigwrap' }, [front, g]);
     drawGrid(L, g, front, true);
-    M.bigScreen('Seating plan — ' + cls.name + ' · ' + L.name, [wrap]);
+    M.bigScreen('Seating plan for ' + cls.name + ': ' + L.name, [wrap]);
   });
   $('st-print').addEventListener('click', () => {
     const L = current(), cls = M.classes.current(); if (!L) return;

@@ -99,7 +99,7 @@
     const out = $('gr-out'); out.textContent = '';
     if (!lastGroups.length) { out.appendChild(el('div', { class: 'aa-empty-hint', text: 'Choose how to split the class, then press Make groups.' })); return; }
     lastGroups.forEach((g, i) => out.appendChild(el('div', { class: 'aa-group' }, [
-      el('div', { class: 'aa-group-h', text: 'Group ' + (i + 1) + ' · ' + g.length }),
+      el('div', { class: 'aa-group-h', text: 'Group ' + (i + 1) + ': ' + g.length + (g.length === 1 ? ' learner' : ' learners') }),
       el('div', { text: g.join('\n'), style: 'white-space:pre-wrap' })
     ])));
   }
@@ -281,9 +281,9 @@
     const who = $('bh-filter').value;
     const rows = beh().filter(b => b.classId === cls.id && (!who || b.learner === who)).sort((a, b) => b.date.localeCompare(a.date));
     const pos = rows.filter(b => b.kind === 'positive').length;
-    $('bh-count').textContent = rows.length ? rows.length + ' entries · ' + pos + ' positive · ' + (rows.length - pos) + ' concern or incident' : 'No entries yet.';
+    $('bh-count').textContent = rows.length ? rows.length + ' entries: ' + pos + ' positive, ' + (rows.length - pos) + ' concern or incident' : 'No entries yet.';
     rows.forEach(b => host.appendChild(el('div', { class: 'aa-list-item' }, [
-      el('div', { class: 'aa-who', text: b.date + ' · ' + b.learner + ' · ' + (KINDS[b.kind] || b.kind) + (b.cat ? ' · ' + b.cat : '') }),
+      el('div', { class: 'aa-who', text: b.date + ', ' + b.learner + ': ' + (KINDS[b.kind] || b.kind) + (b.cat ? ', ' + b.cat : '') }),
       el('div', { class: 'aa-txt', text: b.note + (b.action ? '\nAction taken: ' + b.action : '') }),
       el('div', { class: 'aa-actions' }, [el('button', { class: 'aa-btn aa-btn--sm', type: 'button', text: 'Delete', onclick: () => { if (!confirm('Delete this entry?')) return; store.set('behaviour', beh().filter(x => x.id !== b.id)); renderBehaviour(); } })])
     ])));
@@ -357,11 +357,11 @@
     if (soon.length) up.appendChild(el('div', { class: 'aa-up' }, [el('b', { text: 'Coming up: ' }), document.createTextNode(soon.map(t => t.name + ' (' + t.date + ')').join('; '))]));
     [1, 2, 3, 4].forEach(term => {
       const ts = tasks.filter(t => t.term === term).sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
-      const card = el('div', { class: 'aa-card' }, [el('div', { class: 'aa-sec-no', text: 'TERM ' + term + ' · ' + ts.reduce((a, t) => a + t.weight, 0) + '% OF YEAR · ' + ts.length + ' TASK' + (ts.length === 1 ? '' : 'S') })]);
+      const card = el('div', { class: 'aa-card' }, [el('div', { class: 'aa-sec-no', text: 'Term ' + term + ': ' + ts.reduce((a, t) => a + t.weight, 0) + '% of the year, ' + ts.length + ' task' + (ts.length === 1 ? '' : 's') })]);
       if (!ts.length) card.appendChild(el('div', { class: 'aa-empty-hint', text: 'No tasks yet.' }));
       ts.forEach(t => card.appendChild(el('div', { class: 'aa-list-item' }, [
-        el('div', { class: 'aa-who', text: t.name + ' · ' + t.type }),
-        el('div', { class: 'aa-txt', text: [t.date || 'no date', 'out of ' + t.total, t.weight + '% of the year'].join(' · ') }),
+        el('div', { class: 'aa-who', text: t.name + ' (' + t.type + ')' }),
+        el('div', { class: 'aa-txt', text: [t.date || 'no date', 'out of ' + t.total, t.weight + '% of the year'].join(', ') }),
         el('div', { class: 'aa-actions' }, [
           el('button', { class: 'aa-btn aa-btn--sm', type: 'button', text: 'Edit', onclick: () => editTask(t.id) }),
           el('button', { class: 'aa-btn aa-btn--sm', type: 'button', text: 'Remove', onclick: () => {
