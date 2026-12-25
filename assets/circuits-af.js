@@ -15,18 +15,18 @@ const missing = new Set();
 
 const T = {
   // ── the page
-  'Skip to content':'Slaan oor na die inhoud', 'Circuit Simulator':'Stroombaansimuleerder', '· Circuits':'· Stroombane',
+  'Skip to content':'Slaan oor na die inhoud', 'Circuit Simulator':'Stroombaansimuleerder', 'Circuit simulator':'Stroombaansimuleerder',
   'Load an example circuit':"Laai 'n voorbeeldstroombaan", 'Examples':'Voorbeelde', 'LED blink (microcontroller)':'LED flits (mikrobeheerder)', 'LDR light alarm':'LDR-ligalarm',
   'Temperature alarm (transistor)':'Temperatuuralarm (transistor)', 'Capacitor-delayed LED':'LED met kapasitorvertraging',
   'Tutorials':'Tutoriale', 'Save':'Stoor', 'Load':'Laai', 'Load a circuit file':"Laai 'n stroombaanlêer", 'Clear':'Maak skoon', 'Code':'Kode', 'Simulation':'Simulasie', 'Run':'Begin', 'Stop':'Stop', 'Sign In':'Meld aan',
-  'Fold the step away':'Vou die stap weg', 'Show the step':'Wys die stap', 'Close the tutorial':'Maak die tutoriaal toe', 'Show finished circuit':'Wys die voltooide stroombaan', '← Back':'← Terug', 'Next →':'Volgende →', 'Done ✓':'Klaar ✓',
-  '← All tutorials':'← Alle tutoriale', 'STEP {0} OF {1}':'STAP {0} VAN {1}', '{0} steps':'{0} stappe',
+  'Fold the step away':'Vou die stap weg', 'Show the step':'Wys die stap', 'Close the tutorial':'Maak die tutoriaal toe', 'Show finished circuit':'Wys die voltooide stroombaan', 'Back':'Terug', 'Next':'Volgende', 'Done':'Klaar',
+  'All tutorials':'Alle tutoriale', 'STEP {0} OF {1}':'STAP {0} VAN {1}', '{0} steps':'{0} stappe',
   'Settings of the selected part':'Instellings van die gekose komponent', 'Close':'Maak toe', 'Close settings':'Maak instellings toe',
   'Build a circuit':"Bou 'n stroombaan", 'Follow a tutorial':"Volg 'n tutoriaal", 'Load an example':"Laai 'n voorbeeld",
   'Undo (Ctrl+Z)':'Ontdoen (Ctrl+Z)', 'Undo':'Ontdoen', 'Redo (Ctrl+Y)':'Herdoen (Ctrl+Y)', 'Redo':'Herdoen', 'Zoom out':'Zoem uit', 'Zoom in':'Zoem in', 'Fit the circuit on the screen':'Pas die stroombaan op die skerm', 'Fit':'Pas',
   'Simulation time':'Simulasietyd', 'Sound on':'Klank aan', 'Sound off':'Klank af', 'Close panel':'Maak paneel toe', 'Microcontroller code':'Kode vir die mikrobeheerder', 'Text':'Teks', 'Blocks':'Blokke',
-  'Arduino code editor':'Arduino-koderedigeerder', 'Kinds of blocks':'Soorte blokke', 'Starts the circuit and runs the latest version of your code':'Begin die stroombaan en voer die nuutste weergawe van jou kode uit', '▶ Run code':'▶ Voer kode uit',
-  'Stops the circuit and the code':'Stop die stroombaan en die kode', '■ Stop':'■ Stop', 'Serial monitor':'Seriële monitor', 'Send to the board':'Stuur na die bord', 'Text to send to the board':'Teks om na die bord te stuur', 'Send':'Stuur',
+  'Arduino code editor':'Arduino-koderedigeerder', 'Kinds of blocks':'Soorte blokke', 'Starts the circuit and runs the latest version of your code':'Begin die stroombaan en voer die nuutste weergawe van jou kode uit', 'Run code':'Voer kode uit',
+  'Stops the circuit and the code':'Stop die stroombaan en die kode', 'Serial monitor':'Seriële monitor', 'Send to the board':'Stuur na die bord', 'Text to send to the board':'Teks om na die bord te stuur', 'Send':'Stuur',
   'Parts':'Komponente', 'Search parts':'Soek komponente',
 
   // ── tips

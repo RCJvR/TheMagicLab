@@ -27,7 +27,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
   <script type="importmap">{"imports":{"three":"/assets/vendor/three-0.162.0/build/three.module.js","three/addons/":"/assets/vendor/three-0.162.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="assets/magic-lab.css">
-  <style>
+<script src="/assets/workshop/workshop.js" data-tool="cad"></script>
+  <style data-ml-no-theme>
     /* ══════════════════════════════════════════════════════════════════════
        Model Mage — CAD.
 
@@ -441,8 +442,9 @@
   </style>
 
 
-<style>.app-footer{flex-shrink:0;height:26px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-3, rgba(226,232,240,0.52));border-top:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.15);letter-spacing:0.02em;}</style>
+<style data-ml-no-theme>.app-footer{flex-shrink:0;height:26px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-3, rgba(226,232,240,0.52));border-top:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.15);letter-spacing:0.02em;}</style>
 <link rel="stylesheet" href="auth-modal.css">
+<link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
 <script defer src="auth.js"></script>
 <script defer src="require-auth.js"></script>
 <script defer src="auth-modal.js"></script>
@@ -452,13 +454,13 @@
   <a class="ml-skip" href="#ml-main">Skip to content</a>
 
 <header data-ml-bar="model-mage" data-ml-home="/model-mage.html">
-  <div class="logo" data-ml-brand><svg width="20" height="20" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;"><path d="M14 3 L24 8.5 L24 19.5 L14 25 L4 19.5 L4 8.5 Z" stroke="rgba(153,246,228,0.80)" stroke-width="1.6" stroke-linejoin="round" fill="none"/><line x1="14" y1="3" x2="14" y2="14" stroke="rgba(153,246,228,0.55)" stroke-width="1.4" stroke-linecap="round"/><line x1="14" y1="14" x2="24" y2="8.5" stroke="rgba(153,246,228,0.40)" stroke-width="1.4" stroke-linecap="round"/><line x1="14" y1="14" x2="4" y2="8.5" stroke="rgba(153,246,228,0.40)" stroke-width="1.4" stroke-linecap="round"/><circle cx="14" cy="14" r="2" fill="rgba(20,184,166,0.90)"/></svg> Model Mage <span style="opacity:.85;font-weight:600;">· CAD</span></div>
+  <div class="logo" data-ml-brand><svg width="20" height="20" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;"><path d="M14 3 L24 8.5 L24 19.5 L14 25 L4 19.5 L4 8.5 Z" stroke="rgba(153,246,228,0.80)" stroke-width="1.6" stroke-linejoin="round" fill="none"/><line x1="14" y1="3" x2="14" y2="14" stroke="rgba(153,246,228,0.55)" stroke-width="1.4" stroke-linecap="round"/><line x1="14" y1="14" x2="24" y2="8.5" stroke="rgba(153,246,228,0.40)" stroke-width="1.4" stroke-linecap="round"/><line x1="14" y1="14" x2="4" y2="8.5" stroke="rgba(153,246,228,0.40)" stroke-width="1.4" stroke-linecap="round"/><circle cx="14" cy="14" r="2" fill="rgba(20,184,166,0.90)"/></svg> Model Mage <span class="sub">3D design</span></div>
   <div class="hdr-center">
     <input aria-label="Filename" type="text" id="filename-input" value="sketch"
       style="height:26px;padding:0 8px;border-radius:5px;border:1px solid var(--border);
       background:var(--surface);color:var(--text);font-family:'JetBrains Mono',monospace;
       font-size:0.74rem;width:110px;" title="Filename (without extension)">
-    <span style="font-size:0.72rem;color:var(--text2);">.json</span>
+    <span class="nav-filename-ext">.json</span>
     <button class="tb-btn" id="btn-save" title="Save sketch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Save</button>
     <button class="tb-btn" id="btn-load" title="Load sketch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Load</button>
     <input aria-label="Load a sketch file" type="file" id="file-load" accept=".json,application/json" style="display:none">
@@ -473,10 +475,10 @@
 
 <div class="toolbar">
   <div class="wb-tabs" id="wb-tabs2d" role="tablist" aria-label="Workbench">
-    <button class="wb-tab active" id="wb-sketch" type="button" role="tab" aria-selected="true" title="Drawing tools">✎ Sketch</button>
-    <button class="wb-tab" id="wb-constraints" type="button" role="tab" aria-selected="false" title="Constraint tools and degrees of freedom">⚓ Constraints</button>
+    <button class="wb-tab active" id="wb-sketch" type="button" role="tab" aria-selected="true" title="Drawing tools">Sketch</button>
+    <button class="wb-tab" id="wb-constraints" type="button" role="tab" aria-selected="false" title="Constraint tools and degrees of freedom">Constraints</button>
   </div>
-  <div class="wb-tabs" id="wb-tabs3d" hidden><span class="wb-tab active">⬡ 3D Features</span></div>
+  <div class="wb-tabs" id="wb-tabs3d" hidden><span class="wb-tab active">3D Features</span></div>
   <div class="tb-sep wb-2d"></div>
   <!-- Select & Move tool -->
   <button class="tb-btn wb-2d" id="tool-edit" title="Select &amp; Move — drag points, edges or shapes; select to add constraints (E or V)">
@@ -538,23 +540,23 @@
   </div>
   <div class="wb-group" id="wbg-constraints" hidden></div>
   <div class="wb-group" id="wbg-3d" hidden>
-    <button class="tb-btn" id="f3-sketch" type="button" title="Start a new sketch on the chosen plane">✎ New sketch</button>
+    <button class="tb-btn" id="f3-sketch" type="button" title="Start a new sketch on the chosen plane">New sketch</button>
     <select class="snap-sel" id="f3-plane" aria-label="Plane for the new sketch" title="Plane for the new sketch"><option value="XY">XY (top)</option><option value="XZ">XZ (front)</option><option value="YZ">YZ (side)</option></select>
     <div class="tb-sep"></div>
-    <button class="tb-btn" id="f3-pad" type="button" title="Pad: extrude the sketch's closed shapes into a solid">⬆ Pad</button>
-    <button class="tb-btn" id="f3-pocket" type="button" title="Pocket: cut the sketch's closed shapes into the solid">⬇ Pocket</button>
-    <button class="tb-btn" id="f3-revolve" type="button" title="Revolve: spin the shape around an axis">◔ Revolve</button>
+    <button class="tb-btn" id="f3-pad" type="button" title="Pad: extrude the sketch's closed shapes into a solid">Pad</button>
+    <button class="tb-btn" id="f3-pocket" type="button" title="Pocket: cut the sketch's closed shapes into the solid">Pocket</button>
+    <button class="tb-btn" id="f3-revolve" type="button" title="Revolve: spin the shape around an axis">Revolve</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" id="f3-linpat" type="button" title="Linear pattern: copies of a feature in a straight line">⋮ Linear pattern</button>
-    <button class="tb-btn" id="f3-polpat" type="button" title="Polar pattern: copies of a feature around an axis">✻ Polar pattern</button>
+    <button class="tb-btn" id="f3-linpat" type="button" title="Linear pattern: copies of a feature in a straight line">Linear pattern</button>
+    <button class="tb-btn" id="f3-polpat" type="button" title="Polar pattern: copies of a feature around an axis">Polar pattern</button>
   </div>
   <div class="tb-sep"></div>
-  <button class="tb-btn" id="btn-undo" title="Undo (Ctrl+Z)">↩ Undo</button>
-  <button class="tb-btn wb-2d" id="btn-clear" title="Clear sketch">✕ Clear</button>
+  <button class="tb-btn" id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+  <button class="tb-btn wb-2d" id="btn-clear" title="Clear sketch">Clear</button>
   <div class="tb-sep"></div>
   <div style="margin-left:auto"></div>
-  <button class="tb-btn" id="btn-tutorials" type="button" title="Step-by-step guided builds">🎓 Tutorials</button>
-  <button class="tb-btn" id="btn-mode-3d" title="Switch to 3D view">⬡ View 3D</button>
+  <button class="tb-btn" id="btn-tutorials" type="button" title="Step-by-step guided builds">Tutorials</button>
+  <button class="tb-btn" id="btn-mode-3d" title="Switch to 3D view">View 3D</button>
   <div class="tb-sep"></div>
   <span id="lbl-snap-sel" class="tb-label wb-2d">Grid snap</span>
   <select aria-labelledby="lbl-snap-sel" class="snap-sel wb-2d" id="snap-sel">
@@ -578,7 +580,7 @@
   <div class="split-v" id="split-tree" role="separator" aria-orientation="vertical" aria-label="Resize the feature tree" title="Drag to resize"></div>
   <div class="sketch-panel">
     <canvas id="sk"></canvas>
-    <div class="sk-overlay">Sketch · XY Plane</div>
+    <div class="sk-overlay">Sketch, XY Plane</div>
     <div class="dof-chip" id="dof-chip" hidden></div>
 
     <!-- Asked once per profile, then remembered. Sits over the sketch rather
@@ -599,8 +601,8 @@
         </select>
       </label>
       <div class="ext-prompt-actions">
-        <button class="ext-btn ext-btn-go" id="ext-prompt-yes" title="Pad: add material — the shape grows out of the part">⬆ Pad</button>
-        <button class="ext-btn ext-btn-hole" id="ext-prompt-pocket" title="Pocket: cut a hole into the part" hidden>⬇ Hole</button>
+        <button class="ext-btn ext-btn-go" id="ext-prompt-yes" title="Pad: add material — the shape grows out of the part">Pad</button>
+        <button class="ext-btn ext-btn-hole" id="ext-prompt-pocket" title="Pocket: cut a hole into the part" hidden>Hole</button>
         <button class="ext-btn" id="ext-prompt-no" title="Leave it as a flat drawing for now">Keep flat</button>
       </div>
       <div class="ext-prompt-dof" id="ext-prompt-dof" hidden></div>
@@ -609,8 +611,8 @@
     <button class="ext-flat-chip" id="ext-flat-chip" hidden></button>
     <div class="hint-box" id="hint-box">
       <b>Line tool</b><br>
-      Click start · Click end · type length<br>
-      <b>Ctrl</b>: freeform · Click label to edit
+      Click start. Click end. Type length<br>
+      <b>Ctrl</b>: freeform. Click label to edit
     </div>
     <!-- Length popup -->
     <div id="len-popup">
@@ -626,8 +628,8 @@
     <div class="ext-panel">
       <div class="panel-title">Extrude</div>
       <div class="op-toggle" id="op-toggle">
-        <button class="op-btn add" id="btn-op-add">Add ↑</button>
-        <button class="op-btn cut active" id="btn-op-cut">Cut ↓</button>
+        <button class="op-btn add" id="btn-op-add">Add</button>
+        <button class="op-btn cut active" id="btn-op-cut">Cut</button>
       </div>
       <div class="pr">
         <div id="lbl-v-h" class="pr-lbl">
@@ -654,7 +656,7 @@
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
         <span id="rebuild-status" style="font-size:0.68rem;color:var(--text2)"></span>
-        <button id="btn-rebuild" style="background:none;border:none;color:var(--text2);font-size:0.70rem;cursor:pointer;font-family:inherit;text-decoration:underline;padding:0">↺ Rebuild</button>
+        <button id="btn-rebuild" style="background:none;border:none;color:var(--text2);font-size:0.70rem;cursor:pointer;font-family:inherit;text-decoration:underline;padding:0">Rebuild</button>
       </div>
     </div>
 
@@ -677,13 +679,13 @@
         <div class="vp-ph-icon">⬡</div>
         <div class="vp-ph-text">Draw a closed profile<br>to auto-extrude</div>
       </div>
-      <div class="vp-badge" id="vp-badge" style="display:none">replicad · OpenCascade WASM</div>
-      <div class="vp-hint">Left: rotate freely · Right: pan · Scroll: zoom · 1/3/7: views · 0: reset · F: focus</div>
+      <div class="vp-badge" id="vp-badge" style="display:none">Made with replicad and OpenCascade</div>
+      <div class="vp-hint">Left: rotate freely. Right: pan. Scroll: zoom. 1/3/7: views. 0: reset. F: focus</div>
       <div style="position:absolute;bottom:8px;right:8px;display:flex;gap:5px;">
-        <button class="btn-stl" id="btn-face-sketch" style="position:static">✏ Sketch Face</button>
-        <button class="btn-stl" id="btn-stl" style="position:static">↓ Export STL</button>
-        <button class="btn-stl" id="btn-load-stl" style="position:static">↑ Import STL</button>
-        <button class="btn-stl" id="btn-clear-stl" style="position:static;display:none">✕ Clear STL</button>
+        <button class="btn-stl" id="btn-face-sketch" style="position:static">Sketch Face</button>
+        <button class="btn-stl" id="btn-stl" style="position:static">Export STL</button>
+        <button class="btn-stl" id="btn-load-stl" style="position:static">Import STL</button>
+        <button class="btn-stl" id="btn-clear-stl" style="position:static;display:none">Clear STL</button>
       </div>
       <input aria-label="Import an STL file" type="file" id="file-load-stl" accept=".stl" style="display:none">
     </div>
@@ -920,7 +922,7 @@ worker.onmessage = ({ data }) => {
   } else if (data.type === 'mesh') {
     applyMesh(data.v, data.n, data.t);
     setRebuildStatus('done');
-    if (data.warnings && data.warnings.length) f3Msg(data.warnings.join(' · ') + '. Try changing its depth or size slightly, or double-click it in the tree to edit it.', true);
+    if (data.warnings && data.warnings.length) f3Msg(data.warnings.join(', ') + '. Try changing its depth or size slightly, or double-click it in the tree to edit it.', true);
   } else if (data.type === 'err') {
     console.warn('[ModelMage]', data.msg);
     setRebuildStatus('error', data.msg);
@@ -1517,7 +1519,7 @@ function drawSelection() {
     ctx.beginPath(); ctx.moveTo(gx-3, gy); ctx.lineTo(gx+3, gy); ctx.moveTo(gx, gy-3); ctx.lineTo(gx, gy+3); ctx.stroke();
     ctx.font = '10px JetBrains Mono,monospace';
     ctx.fillStyle = 'rgba(245,158,11,0.95)';
-    ctx.fillText(tool === 'addpt' ? 'click to add · drag to place' : 'double-click to add point', gx + 10, gy - 10);
+    ctx.fillText(tool === 'addpt' ? 'click to add. Drag to place' : 'double-click to add point', gx + 10, gy - 10);
     ctx.restore();
   }
   // hover preview in Select tool
@@ -2785,7 +2787,7 @@ function addPointAtScreen(sx, sy, opts = {}) {
   solveSketch();
   if (commit) scheduleExtrude();     // otherwise the caller saves once the drag ends
   updateConstraintPanel(); renderFeatureTree(); scheduleRender();
-  flashCstStatus(res.dropped ? `Point added · ${res.dropped} rule${res.dropped>1?'s':''} on that edge removed` : 'Point added · drag it to reshape', false);
+  flashCstStatus(res.dropped ? `Point added. ${res.dropped} rule${res.dropped>1?'s':''} on that edge removed` : 'Point added. Drag it to reshape', false);
   return { u: e.uid, index: res.index };
 }
 
@@ -3114,7 +3116,7 @@ function fmtVal(c) {
 }
 function constraintText(c) {
   const info = CST_INFO[c.type] || {icon:'?', name:c.type};
-  return `<span class="cst-ico">${info.icon}</span>${info.name}${fmtVal(c)} <span class="cst-ref">${refLabel(c.a)}${c.b?' · '+refLabel(c.b):''}</span>`;
+  return `<span class="cst-ico">${info.icon}</span>${info.name}${fmtVal(c)} <span class="cst-ref">${refLabel(c.a)}${c.b?', '+refLabel(c.b):''}</span>`;
 }
 
 function sameRef(a, b) {
@@ -3199,7 +3201,7 @@ function processNewEntities() {
 function dofStatus(d) {
   if (!d || d.empty) return { cls:'empty', text:'Empty sketch', sub:'Draw something on the Sketch workbench first.' };
   if (d.conflicting) return { cls:'bad', text:'Over-constrained', sub:'Some constraints contradict each other (shown in red). Remove one.' };
-  if (d.dof === 0) return { cls:'ok', text:'Fully constrained', sub: d.redundant ? `0 DOF · ${d.redundant} redundant constraint${d.redundant>1?'s':''}` : '0 degrees of freedom — nothing can move by accident. Ready to extrude.' };
+  if (d.dof === 0) return { cls:'ok', text:'Fully constrained', sub: d.redundant ? `0 DOF, ${d.redundant} redundant constraint${d.redundant>1?'s':''}` : '0 degrees of freedom — nothing can move by accident. Ready to extrude.' };
   return { cls:'warn', text:`${d.dof} degree${d.dof>1?'s':''} of freedom left`, sub:'Under-constrained: parts can still move. Green = fully fixed.' };
 }
 
@@ -3642,7 +3644,7 @@ function wireWorkbenchUI() {
     const n = featureTree.filter(f => f.type === 'sketch').length + 1;
     featureTree.push({ id:skId, type:'sketch', name:`Sketch ${n}`, plane, entities:[] });
     activeSketchId = skId;
-    document.querySelector('.sk-overlay').textContent = `Sketch ${n} · ${plane} Plane`;
+    document.querySelector('.sk-overlay').textContent = `Sketch ${n}, ${plane} Plane`;
     setMode3d(false); setWorkbench('sketch'); setTool('line');
     renderFeatureTree(); scheduleRender();
   });
@@ -3690,7 +3692,7 @@ const TUTORIALS = [
   steps: [
    { t: 'What you will make', x: 'A key tag, <b>60 × 30 × 5 mm</b>, with a hole for the key ring and rounded edges. You will <b>draw</b> it, <b>constrain</b> it so its size is exact, <b>pad</b> it into a solid, <b>pocket</b> a hole and <b>fillet</b> the edges.' },
    { t: 'Draw the outline', x: 'Pick <b>Rect</b> (or press R). Click once on the <b>origin</b> — where the dashed axes cross — then click again up and to the right. The size does not matter yet.', hl: '#tool-rect', ok: () => TQ.rectLike() },
-   { t: 'Open the Constraints workbench', x: 'A drawing is not finished until it is <b>constrained</b>: every size and position decided. Click the <b>⚓ Constraints</b> tab.', hl: '#wb-constraints', ok: () => TQ.wb('constraints') },
+   { t: 'Open the Constraints workbench', x: 'A drawing is not finished until it is <b>constrained</b>: every size and position decided. Click the <b>Constraints</b> tab.', hl: '#wb-constraints', ok: () => TQ.wb('constraints') },
    { t: 'Pin it to the origin', x: 'Pick <b>Coincident</b> (●). Click the rectangle\'s <b>bottom-left corner</b>, then click the <b>origin</b>.', hint: 'If the corner already sits on the origin, click the corner and then click the same spot again.', hl: '#cst-coincident', ok: () => TQ.toOrigin() },
    { t: 'Set the length', x: 'Pick <b>Distance</b> (↔). Click the <b>bottom edge</b>, type <b>60</b> and press Enter.', hl: '#cst-distance', ok: () => TQ.len(60) },
    { t: 'Set the width', x: 'Still using Distance, click a <b>side edge</b>, type <b>30</b> and press Enter.', hl: '#cst-distance', ok: () => TQ.len(30) },
@@ -3713,7 +3715,7 @@ const TUTORIALS = [
   steps: [
    { t: 'What you will make', x: 'A wheel <b>50 mm across</b> and <b>10 mm thick</b> with a <b>10 mm hole</b>. Instead of padding, you will <b>revolve</b> (spin) a rectangle around the vertical axis.' },
    { t: 'Draw the profile', x: 'Pick <b>Rect</b>. Draw a rectangle to the <b>right of the vertical axis</b>, a little away from it, sitting on the horizontal axis.', hint: 'Only the cross-section is drawn — half of a slice through the wheel.', hl: '#tool-rect', ok: () => TQ.rectLike() },
-   { t: 'Open the Constraints workbench', x: 'Click the <b>⚓ Constraints</b> tab.', hl: '#wb-constraints', ok: () => TQ.wb('constraints') },
+   { t: 'Open the Constraints workbench', x: 'Click the <b>Constraints</b> tab.', hl: '#wb-constraints', ok: () => TQ.wb('constraints') },
    { t: 'Sit it on the X axis', x: 'Pick <b>On object</b> (⋯). Click the rectangle\'s <b>bottom-left corner</b>, then click the <b>horizontal (X) axis</b> line.', hl: '#cst-pointOn', ok: () => TQ.onXAxis() },
    { t: 'Distance from the axis', x: 'Pick <b>H distance</b> (⟷). Click the <b>origin</b>, then the <b>bottom-left corner</b>, type <b>5</b>. This gap becomes the radius of the hole.', hl: '#cst-hdist', ok: () => TQ.hdist(5) },
    { t: 'Width and height', x: 'Pick <b>Distance</b>. Bottom edge → <b>20</b>. Side edge → <b>10</b>.', hl: '#cst-distance', ok: () => TQ.len(20) && TQ.len(10) },
@@ -3733,7 +3735,7 @@ const TUTORIALS = [
   steps: [
    { t: 'What you will make', x: 'A round fan cover: an <b>80 mm plate</b>, <b>6 bolt holes</b> spaced evenly around the edge (a <b>polar pattern</b>) and a <b>row of 3 small holes</b> across the middle (a <b>linear pattern</b>). You draw each hole once and the pattern makes the copies.' },
    { t: 'Draw the plate', x: 'Pick <b>Circle</b> (C). Click the <b>origin</b> for the centre, then click again for the size.', hl: '#tool-circle', ok: () => TQ.circle() },
-   { t: 'Open the Constraints workbench', x: 'Click the <b>⚓ Constraints</b> tab.', hl: '#wb-constraints', ok: () => TQ.wb('constraints') },
+   { t: 'Open the Constraints workbench', x: 'Click the <b>Constraints</b> tab.', hl: '#wb-constraints', ok: () => TQ.wb('constraints') },
    { t: 'Centre on the origin', x: 'Pick <b>Coincident</b>. Click the circle\'s <b>centre</b>, then the <b>origin</b>.', hint: 'If the centre is already on the origin, click it and then click the same spot again.', hl: '#cst-coincident', ok: () => TQ.centreToOrigin() },
    { t: 'Radius 40', x: 'Pick <b>Radius</b>. Click the circle, type <b>40</b>.', hl: '#cst-radius', ok: () => TQ.radius(40) },
    { t: 'Fully constrained', x: 'A circle has 3 degrees of freedom (centre x, centre y and radius). You fixed all three, so the chip says <b>Fully constrained</b>.', hl: '#dof-chip', ok: () => TQ.dof0() },
@@ -3797,7 +3799,7 @@ function freshModel(tool) {
   setMode3d(false);
   showWorkbench('sketch');
   setTool(tool || 'edit');
-  document.querySelector('.sk-overlay').textContent = 'Sketch 1 · XY Plane';
+  document.querySelector('.sk-overlay').textContent = 'Sketch 1, XY Plane';
   renderFeatureTree(); updateConstraintPanel(); scheduleRender(); scheduleExtrude();
   refreshExtrudePrompt();
 }
@@ -3871,7 +3873,7 @@ function renderTutorialPanel() {
   p.classList.remove('done', 'leaving');
   p.innerHTML = `
     <div class="tut-head">
-      <span class="tut-name">🎓 ${T.def.title}</span>
+      <span class="tut-name">${T.def.title}</span>
       <span class="tut-count">Step ${i + 1} of ${n}</span>
       <button type="button" class="tut-x" id="tut-close" aria-label="Leave the tutorial">×</button>
     </div>
@@ -3930,7 +3932,7 @@ function wireSplitters() {
   const load = (k, d) => { try { const v = parseFloat(localStorage.getItem(k)); return isFinite(v) ? v : d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, String(Math.round(v))); } catch (e) {} };
   const apply = () => {
-    root.style.setProperty('--tree-w', load('mm-tree-w', 200) + 'px');
+    root.style.setProperty('--tree-w', load('mm-tree-w', 226) + 'px');
     root.style.setProperty('--rp-w', load('mm-rp-w', 420) + 'px');
     const top = load('mm-rp-top', NaN);
     if (isFinite(top)) { root.style.setProperty('--rp-top', top + 'px'); root.style.setProperty('--rp-top-max', 'none'); }
@@ -4379,7 +4381,7 @@ function refreshExtrudePrompt() {
   if (chip) {
     const f = flatProfileCount();
     chip.hidden = !(f > 0) || is3d || !!tutorialActive;
-    if (f > 0) chip.textContent = f === 1 ? '1 profile kept flat · Extrude it' : `${f} profiles kept flat · Extrude them`;
+    if (f > 0) chip.textContent = f === 1 ? '1 profile kept flat, extrude it' : `${f} profiles kept flat, extrude them`;
   }
 }
 // choice: 'pad' (add material), 'pocket' (cut a hole) or 'flat'
@@ -4545,15 +4547,15 @@ window.setTool = setTool;
 
 function updateHint() {
   const hints = {
-    line:     '<b>Line tool (L)</b><br>Click start → click end → type exact length<br><b>Ctrl</b>: freeform · Click label to edit',
-    polyline: '<b>Polyline tool (P)</b><br>Click to add points · Click first point to close (≥3 pts)<br><b>Shift</b>: 15° snap · <b>Ctrl</b>: freeform<br>Double-click: end open · Right-click/Esc: cancel',
+    line:     '<b>Line tool (L)</b><br>Click start → click end → type exact length<br><b>Ctrl</b>: freeform. Click label to edit',
+    polyline: '<b>Polyline tool (P)</b><br>Click to add points. Click first point to close (≥3 pts)<br><b>Shift</b>: 15° snap. <b>Ctrl</b>: freeform<br>Double-click: end open. Right-click/Esc: cancel',
     rect:     '<b>Rectangle tool (R)</b><br>Click and drag to draw<br><b>Ctrl</b>: freeform (no snap)',
-    circle:   '<b>Circle tool (C)</b><br>Click: set centre · Click again: set radius<br><b>Ctrl</b>: freeform',
-    arc:      '<b>Arc tool (A)</b><br>Click 1: start · Click 2: through-point · Click 3: end<br>Three-point arc',
-    polygon:  '<b>Polygon tool (G)</b><br>Click 1: set centre · Click 2: set radius/rotation<br>Adjust sides in toolbar',
-    spline:   '<b>Spline tool (S)</b><br>Click to add control points<br>Double-click: end · Right-click/Esc: cancel',
-    addpt:    '<b>Add Point (I)</b><br>Click an edge to add a point · hold and drag to place it<br>Drag an existing point to move it<br><b>Ctrl</b>: no snap · Remove a point: Select tool, click it, <b>Del</b>',
-    edit:     '<b>Select &amp; Move (E / V)</b><br>Drag a point, edge or whole shape to move it<br><b>Double-click an edge</b> to add a point · select a point + <b>Del</b> to remove it<br>Click to select · <b>Shift</b>-click to add · then pick a constraint on the right<br>Drag on empty space: <b>left→right</b> selects what is fully inside · <b>right→left</b> selects what it touches and everything connected<br><b>Ctrl</b>: no snap · <b>Del</b> on an edge: delete the shape',
+    circle:   '<b>Circle tool (C)</b><br>Click: set centre. Click again: set radius<br><b>Ctrl</b>: freeform',
+    arc:      '<b>Arc tool (A)</b><br>Click 1: start. Click 2: through-point. Click 3: end<br>Three-point arc',
+    polygon:  '<b>Polygon tool (G)</b><br>Click 1: set centre. Click 2: set radius/rotation<br>Adjust sides in toolbar',
+    spline:   '<b>Spline tool (S)</b><br>Click to add control points<br>Double-click: end. Right-click/Esc: cancel',
+    addpt:    '<b>Add Point (I)</b><br>Click an edge to add a point. Hold and drag to place it<br>Drag an existing point to move it<br><b>Ctrl</b>: no snap. Remove a point: Select tool, click it, <b>Del</b>',
+    edit:     '<b>Select &amp; Move (E / V)</b><br>Drag a point, edge or whole shape to move it<br><b>Double-click an edge</b> to add a point. Select a point + <b>Del</b> to remove it<br>Click to select. <b>Shift</b>-click to add. Then pick a constraint on the right<br>Drag on empty space: <b>left→right</b> selects what is fully inside. <b>Right→left</b> selects what it touches and everything connected<br><b>Ctrl</b>: no snap. <b>Del</b> on an edge: delete the shape',
   };
   document.getElementById('hint-box').innerHTML = tool === 'cst' ? cstHintHtml() : (hints[tool]||'');
 }
@@ -4744,7 +4746,7 @@ sk.addEventListener('mousemove', e => {
   document.getElementById('st-x').textContent=sx.toFixed(1);
   document.getElementById('st-y').textContent=sy.toFixed(1);
   const snapLabel = ctrlHeld ? 'Freeform'
-    : spaceHeld ? (activeOSnap ? `OSNAP · ${activeOSnap.type}` : 'OSNAP · scanning…')
+    : spaceHeld ? (activeOSnap ? `OSNAP, ${activeOSnap.type}` : 'OSNAP, scanning…')
     : (shiftHeld&&(tool==='polyline'||tool==='line')&&linePoints.length>0
       ? 'Angle snap 15°'
       : (gridSnap>0?`Snap ${gridSnap} mm`:'Snap off'));
@@ -5579,7 +5581,7 @@ function _addSketchOnDatum(datumId, plane) {
   featureTree.push({ id:skId, type:'sketch', name:`Sketch ${n}`, plane, datumId, entities:[] });
   activeSketchId = skId;
   const pl = planeLabel(plane);
-  document.querySelector('.sk-overlay').textContent = `Sketch ${n} · ${pl}${pl==='Angled face'?'':' Plane'}`;
+  document.querySelector('.sk-overlay').textContent = `Sketch ${n}, ${pl}${pl==='Angled face'?'':' Plane'}`;
   setMode3d(false);
   renderFeatureTree();
   scheduleRender();
@@ -5594,7 +5596,7 @@ renderer.domElement.addEventListener('mousemove', e => {
     _faceHoverPlane = null;
     renderer.domElement.style.cursor = 'not-allowed';
     _clearFaceHighlight();
-    document.getElementById('st-info').textContent = 'Curved face · sketches go on flat faces only';
+    document.getElementById('st-info').textContent = 'Curved face. Sketches go on flat faces only';
     renderer.render(scene, camera);
     return;
   }
@@ -5605,7 +5607,7 @@ renderer.domElement.addEventListener('mousemove', e => {
     _faceHoverPlane = p;
     renderer.domElement.style.cursor = 'pointer';
     if (changed) _showFaceHighlight(p);
-    document.getElementById('st-info').textContent = `${p.axis === 'N' ? 'Angled' : p.axis} face · Click to sketch on it`;
+    document.getElementById('st-info').textContent = `${p.axis === 'N' ? 'Angled' : p.axis} face. Click to sketch on it`;
     renderer.render(scene, camera);
   } else {
     _faceHoverPlane = null;
@@ -5669,7 +5671,7 @@ function setMode3d(on) {
   main.classList.toggle('mode-3d', on);
   showWorkbench(wbActive);
   if (!on) { if (rollbackId) finishEdit(true); f3Msg(''); }
-  btn.textContent = on ? '✎ Edit Sketch' : '⬡ View 3D';
+  btn.textContent = on ? 'Edit Sketch' : 'View 3D';
   btn.title       = on ? 'Back to 2D sketch' : 'Switch to 3D view';
 
   if (on) {
@@ -5755,7 +5757,7 @@ function renderFeatureTree() {
       const div = document.createElement('div');
       div.className = 'feat-node datum-node';
       const pl = planeLabel(node.plane);
-      div.innerHTML = `<span style="flex-shrink:0">◇</span><span class="feat-node-name">${node.name}<span style="font-size:0.62rem;color:rgba(245,200,80,0.55);display:block">${pl} · click to add sketch</span></span>`;
+      div.innerHTML = `<span style="flex-shrink:0">◇</span><span class="feat-node-name">${node.name}<span style="font-size:0.62rem;color:rgba(245,200,80,0.55);display:block">${pl}, click to add sketch</span></span>`;
       div.addEventListener('click', () => selectFeatureNode(node));
       list.appendChild(div);
       continue;
@@ -5772,14 +5774,14 @@ function renderFeatureTree() {
     const subSpan = t => `<span style="font-size:0.62rem;color:var(--text2);display:block">${t}</span>`;
     if (node.type==='extrude') {
       const hLabel = node.operation==='cut' ? 'depth' : 'h';
-      sub=subSpan((node.thru && node.operation==='cut' ? 'through all' : node.holeMode==='wall' && node.operation==='cut' ? `through wall · ${node.height}mm` : `${hLabel}${node.height}mm`)+(node.filletR?` · f${node.filletR}`:'')+(node.chamferR?` · c${node.chamferR}`:''));
+      sub=subSpan((node.thru && node.operation==='cut' ? 'through all' : node.holeMode==='wall' && node.operation==='cut' ? `through wall, ${node.height}mm` : `${hLabel}${node.height}mm`)+(node.filletR?`, f${node.filletR}`:'')+(node.chamferR?`, c${node.chamferR}`:''));
       badge=`<span class="feat-node-op op-${node.operation}">${node.operation==='cut'?'POCKET':node.operation==='new'?'PAD':'PAD+'}</span>`;
     } else if (node.type==='revolve') {
       sub=subSpan(`${node.angle}° about sketch ${node.axis==='H'?'X':'Y'} axis`);
       badge=`<span class="feat-node-op op-${node.operation}">${node.operation==='cut'?'GROOVE':'REVOLVE'}</span>`;
     } else if (node.type==='pattern') {
       const t = featureTree.find(f=>f.id===node.targetId);
-      sub=subSpan(`${node.count}× ${node.kind==='linear' ? node.dir+' '+node.spacing+'mm' : node.angle+'° about '+node.axis} · ${t?t.name:'feature missing'}`);
+      sub=subSpan(`${node.count}× ${node.kind==='linear' ? node.dir+' '+node.spacing+'mm' : node.angle+'° about '+node.axis}, ${t?t.name:'feature missing'}`);
     } else {
       const pl=planeLabel(node.plane);
       sub=subSpan(pl);
@@ -5793,7 +5795,7 @@ function renderFeatureTree() {
     }
     const del = (node.type==='extrude'||node.type==='revolve'||node.type==='pattern') ? '<button class="feat-del" type="button" title="Delete feature" aria-label="Delete feature">×</button>' : '';
     div.innerHTML=`<span style="flex-shrink:0">${icon}</span><span class="feat-node-name">${node.name}${sub}</span>${badge}${del}`;
-    div.title = 'Click to select · double-click to edit';
+    div.title = 'Click to select. Double-click to edit';
     div.addEventListener('click',(ev)=>{
       if (ev.target.closest('.feat-del')) { ev.stopPropagation(); deleteFeature(node.id); return; }
       // The tree re-renders on every click, so a double-click is detected by
@@ -5880,7 +5882,7 @@ function selectFeatureNode(node, opts = {}) {
     activeSketchId = node.id;
     selectedFeatureId = node.id;
     const pl=planeLabel(node.plane);
-    document.querySelector('.sk-overlay').textContent=`${node.name} · ${pl}${pl==='Angled face'?'':' Plane'}`;
+    document.querySelector('.sk-overlay').textContent=`${node.name}, ${pl}${pl==='Angled face'?'':' Plane'}`;
     updateConstraintPanel(); scheduleRender(); renderFeatureTree();
     return;
   }
@@ -5891,7 +5893,7 @@ function selectFeatureNode(node, opts = {}) {
     else { _sketchFaceTris = null; _sketchFaceEdges = null; }
     setMode3d(false);
     const pl=planeLabel(node.plane);
-    document.querySelector('.sk-overlay').textContent=`${node.name} · ${pl}${pl==='Angled face'?'':' Plane'}`;
+    document.querySelector('.sk-overlay').textContent=`${node.name}, ${pl}${pl==='Angled face'?'':' Plane'}`;
     scheduleRender();
   } else if (node.type==='revolve' || node.type==='pattern') {
     renderFeatProps(node);
@@ -5939,7 +5941,7 @@ document.getElementById('btn-add-sketch').addEventListener('click', ()=>{
   const n=featureTree.filter(f=>f.type==='sketch').length+1;
   featureTree.push({id:skId,type:'sketch',name:`Sketch ${n}`,plane:'XY',entities:[]});
   activeSketchId=skId;
-  document.querySelector('.sk-overlay').textContent=`Sketch ${n} · XY Plane`;
+  document.querySelector('.sk-overlay').textContent=`Sketch ${n}, XY Plane`;
   setMode3d(false);
   renderFeatureTree();
   scheduleRender();
@@ -6028,7 +6030,7 @@ document.getElementById('file-load-stl').addEventListener('change', e => {
 
     document.getElementById('vp-ph').style.display = 'none';
     document.getElementById('vp-badge').style.display = 'block';
-    document.getElementById('vp-badge').textContent = `STL · ${file.name}`;
+    document.getElementById('vp-badge').textContent = `STL: ${file.name}`;
     document.getElementById('btn-clear-stl').style.display = '';
   };
   reader.readAsArrayBuffer(file);
@@ -6043,7 +6045,7 @@ document.getElementById('btn-clear-stl').addEventListener('click', () => {
     document.getElementById('vp-ph').style.display = '';
     document.getElementById('vp-badge').style.display = 'none';
   } else {
-    document.getElementById('vp-badge').textContent = 'replicad · OpenCascade WASM';
+    document.getElementById('vp-badge').textContent = 'Made with replicad and OpenCascade';
   }
   renderer.render(scene, camera);
 });

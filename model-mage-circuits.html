@@ -27,7 +27,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
   <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
   <link rel="stylesheet" href="assets/magic-lab.css">
-  <style>
+<script src="/assets/workshop/workshop.js" data-tool="circuits"></script>
+  <style data-ml-no-theme>
     /* ══════════════════════════════════════════════════════════════════════
        Model Mage — Circuit Simulator.
 
@@ -396,7 +397,7 @@
   <h1 class="sr-only">Circuit Simulator</h1>
 
 <header data-ml-bar="model-mage" data-ml-home="/model-mage.html">
-  <a class="logo" data-ml-brand href="model-mage.html"><svg width="18" height="18" viewBox="0 0 28 28" fill="none"><path d="M14 3 L24 8.5 L24 19.5 L14 25 L4 19.5 L4 8.5 Z" stroke="rgba(251,191,36,0.80)" stroke-width="1.6" stroke-linejoin="round" fill="none"/><circle cx="14" cy="14" r="2" fill="color-mix(in srgb, var(--accent2) 90%, transparent)"/></svg> Model Mage <span class="sub" style="opacity:.85;font-weight:600;">· Circuits</span></a>
+  <a class="logo" data-ml-brand href="model-mage.html"><svg width="18" height="18" viewBox="0 0 28 28" fill="none"><path d="M14 3 L24 8.5 L24 19.5 L14 25 L4 19.5 L4 8.5 Z" stroke="rgba(251,191,36,0.80)" stroke-width="1.6" stroke-linejoin="round" fill="none"/><circle cx="14" cy="14" r="2" fill="color-mix(in srgb, var(--accent2) 90%, transparent)"/></svg> Model Mage <span class="sub">Circuit simulator</span></a>
   <div class="hdr-right">
     <select aria-label="Load an example circuit" class="examples-sel" id="examplesSel">
       <option value="">Examples</option>
@@ -430,9 +431,9 @@
     <div class="tut-footer" id="tutorialFooter" style="display:none;">
       <button class="tut-btn" id="tutSolution">Show finished circuit</button>
       <div style="display:flex;gap:8px;">
-        <button class="tut-btn" id="tutPrev">← Back</button>
-        <button class="tut-btn primary" id="tutNext">Next →</button>
-        <button class="tut-btn primary" id="tutFinish" style="display:none;">Done ✓</button>
+        <button class="tut-btn" id="tutPrev">Back</button>
+        <button class="tut-btn primary" id="tutNext">Next</button>
+        <button class="tut-btn primary" id="tutFinish" style="display:none;">Done</button>
       </div>
     </div>
   </div>
@@ -498,8 +499,8 @@ void loop() {
         <div id="blocklyDiv" data-ml-no-theme></div>
       </div>
       <div class="btn-row">
-        <button class="mini-btn" id="btn-code-run" style="flex:1;height:34px;" title="Starts the circuit and runs the latest version of your code">▶ Run code</button>
-        <button class="mini-btn" id="btn-code-stop" style="height:34px;padding:0 16px;" title="Stops the circuit and the code" hidden>■ Stop</button>
+        <button class="mini-btn" id="btn-code-run" style="flex:1;height:34px;" title="Starts the circuit and runs the latest version of your code">Run code</button>
+        <button class="mini-btn" id="btn-code-stop" style="height:34px;padding:0 16px;" title="Stops the circuit and the code" hidden>Stop</button>
       </div>
       <div id="codeErr" class="code-err"></div>
     </div>
@@ -517,6 +518,7 @@ void loop() {
 </div>
 
 <link rel="stylesheet" href="auth-modal.css">
+<link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
 <script defer src="auth.js"></script>
 <script defer src="require-auth.js"></script>
 <script defer src="auth-modal.js"></script>
@@ -3058,7 +3060,7 @@ document.getElementById('btn-run').addEventListener('click', ()=>{
     showSimWarnings([]);
     switchPartsOff();
   }
-  document.getElementById('btn-code-stop').hidden = !running;
+  document.getElementById('btn-code-stop').hidden = !running; window.WS?.lit(running);
   if (window.lucide) lucide.createIcons();
 });
 document.getElementById('btn-code-stop').addEventListener('click', ()=>{ if (running) document.getElementById('btn-run').click(); });
@@ -3944,10 +3946,10 @@ function renderTutorialModal(){
     return;
   }
   const t = tutText(tutState.tutorial), s = t.steps[tutState.step];
-  titleEl.textContent = t.icon + ' ' + t.title;
+  titleEl.textContent = t.title;
   footer.style.display = 'flex';
   body.innerHTML = `
-    <button class="tut-back-link" id="tutBackToList">${tx('← All tutorials')}</button>
+    <button class="tut-back-link" id="tutBackToList">${tx('All tutorials')}</button>
     <div class="tut-step-progress">${tx(`STEP ${tutState.step+1} OF ${t.steps.length}`)}</div>
     <div class="tut-step-title">${s.title}</div>
     <div class="tut-step-body">${s.body}</div>

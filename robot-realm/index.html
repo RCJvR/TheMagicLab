@@ -28,7 +28,8 @@
 <script src="/assets/vendor/blockly-13.4.0/blockly.min.js"></script>
 <script src="../work-autosave.js"></script>
 <link rel="stylesheet" href="../assets/magic-lab.css">
-<style>
+<script src="/assets/workshop/workshop.js" data-tool="robot"></script>
+<style data-ml-no-theme>
 /* ══════════════════════════════════════════════════════════════════════════
    Robot Realm.
 
@@ -315,6 +316,7 @@ canvas#arena3d { position: absolute; inset: 0; margin: auto; display: none; bord
 }
 </style>
 <link rel="stylesheet" href="../auth-modal.css">
+<link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
 <script defer src="../auth.js"></script>
 <script defer src="../require-auth.js"></script>
 <script defer src="../auth-modal.js"></script>
@@ -339,7 +341,7 @@ canvas#arena3d { position: absolute; inset: 0; margin: auto; display: none; bord
     <input aria-label="Load a program file" type="file" id="loadFileInput" accept="application/json,.json" style="display:none;" onchange="loadProgramFromFile(event)">
     <div class="view-slider" id="viewSlider" role="group" aria-label="2D or 3D view">
       <div class="view-slider-thumb"></div>
-      <button class="view-slider-opt active" id="viewOpt2d" onclick="setView3D(false)">▦ 2D</button>
+      <button class="view-slider-opt active" id="viewOpt2d" onclick="setView3D(false)">2D</button>
       <button class="view-slider-opt" id="viewOpt3d" onclick="setView3D(true)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> 3D</button>
     </div>
     <a href="../index.html" class="nav-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Home</a>
@@ -384,13 +386,13 @@ async function main() {
 }
 </textarea>
     </div>
-    <div id="blocklyDiv"></div>
+    <div id="blocklyDiv" data-ml-no-theme></div>
     <div class="ctrl-bar">
-      <button class="btn btn-run" id="btnRun" onclick="runCode()" title="Run (Ctrl+R)">▶ Run</button>
-      <button class="btn btn-step" id="btnStep" onclick="stepCode()">⏭ Step</button>
-      <button class="btn btn-reset" onclick="resetSim()">↺ Reset</button>
-      <button class="btn btn-speed active" id="btnSlow" onclick="setSpeed('slow')">🐢</button>
-      <button class="btn btn-speed" id="btnFast" onclick="setSpeed('fast')">⚡</button>
+      <button class="btn btn-run" id="btnRun" onclick="runCode()" title="Run (Ctrl+R)">Run</button>
+      <button class="btn btn-step" id="btnStep" onclick="stepCode()">Step</button>
+      <button class="btn btn-reset" onclick="resetSim()">Reset</button>
+      <button class="btn btn-speed active" id="btnSlow" onclick="setSpeed('slow')" title="Normal speed">Slow</button>
+      <button class="btn btn-speed" id="btnFast" onclick="setSpeed('fast')" title="Fast forward">Fast</button>
     </div>
     <div class="log-panel" id="logPanel">
       <div class="log-line log-info">// Console output appears here</div>
@@ -404,7 +406,7 @@ async function main() {
       <canvas id="arena3d" width="560" height="560"></canvas>
       <div class="score-overlay" id="scoreOverlay" style="display:none;">
         <div class="score-card">
-          <h2>🏁 Goal Reached!</h2>
+          <h2>Goal reached!</h2>
           <div class="score-num" id="scoreNum">0</div>
           <div class="score-detail" id="scoreDetail"></div>
           <button onclick="dismissScore()">Try Again</button>
@@ -414,8 +416,8 @@ async function main() {
     <div class="status-bar">
       <div class="status-dot" id="statusDot"></div>
       <span id="statusText">Ready — press Run to start</span>
-      <span id="timerDisplay" style="display:none;color:#fdba74;font-weight:600;">⏱ 0.0s</span>
-      <span id="collisionDisplay" style="display:none;color:#f87171;">💥 0 hits</span>
+      <span id="timerDisplay" style="display:none;color:#fdba74;font-weight:600;">0.0s</span>
+      <span id="collisionDisplay" style="display:none;color:#f87171;">0 hits</span>
       <span style="margin-left:auto;">x: <span id="stX">280</span> &nbsp; y: <span id="stY">280</span> &nbsp; heading: <span id="stH">0</span>°</span>
     </div>
   </div>
@@ -960,7 +962,7 @@ async function animateMove(distPx) {
       robot_state.x = nx; robot_state.y = ny;
     } else {
       collisionCount++;
-      document.getElementById('collisionDisplay').textContent = `💥 ${collisionCount} hit${collisionCount!==1?'s':''}`;
+      document.getElementById('collisionDisplay').textContent = `${collisionCount} hit${collisionCount!==1?'s':''}`;
       addLog('⚠ Collision detected — movement stopped.', 'err');
       break;
     }
@@ -1033,7 +1035,7 @@ function clearLog() {
 
 function setStatus(state, text) {
   const dot = document.getElementById('statusDot');
-  dot.className = 'status-dot ' + state;
+  dot.className = 'status-dot ' + state; window.WS?.lit(state === 'running');
   document.getElementById('statusText').textContent = text;
   document.getElementById('statusLabel').textContent =
     state === 'running' ? 'Running' : state === 'done' ? 'Done' : state === 'error' ? 'Error' : 'Idle';
@@ -1048,17 +1050,17 @@ async function runCode() {
   stepMode = false;
   goalReached = false;
   collisionCount = 0;
-  document.getElementById('btnRun').textContent = '⏹ Stop';
+  document.getElementById('btnRun').textContent = 'Stop';
   document.getElementById('scoreOverlay').style.display = 'none';
   // Start timer for timed maps
   if (['maze','chicane','asteroids','squeeze'].includes(currentMap)) {
     timerStart = Date.now();
     document.getElementById('timerDisplay').style.display = '';
     document.getElementById('collisionDisplay').style.display = '';
-    document.getElementById('collisionDisplay').textContent = '💥 0 hits';
+    document.getElementById('collisionDisplay').textContent = '0 hits';
     timerInterval = setInterval(() => {
       const s = ((Date.now() - timerStart) / 1000).toFixed(1);
-      document.getElementById('timerDisplay').textContent = `⏱ ${s}s`;
+      document.getElementById('timerDisplay').textContent = `${s}s`;
     }, 100);
   }
   setStatus('running', 'Program running…');
@@ -1084,7 +1086,7 @@ async function runCode() {
   simRunning = false;
   simAbort = false;
   if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-  document.getElementById('btnRun').textContent = '▶ Run';
+  document.getElementById('btnRun').textContent = 'Run';
   draw(); updateSensorDisplay();
 }
 
@@ -1106,7 +1108,7 @@ function resetSim() {
     document.getElementById('collisionDisplay').style.display = 'none';
     document.getElementById('scoreOverlay').style.display = 'none';
     resetRobotPos();
-    document.getElementById('btnRun').textContent = '▶ Run';
+    document.getElementById('btnRun').textContent = 'Run';
     setStatus('', 'Ready — press Run to start');
     clearLog();
     addLog('// Console output appears here', 'info');
@@ -1513,7 +1515,7 @@ function initBlockly() {
   const toolbox = {
     kind: 'categoryToolbox',
     contents: [
-      { kind:'category', name:'🤖 Motion', colour:'#5b67a5', contents:[
+      { kind:'category', name:'Motion', colour:'#5b67a5', contents:[
         { kind:'block', type:'robot_move_forward' },
         { kind:'block', type:'robot_move_backward' },
         { kind:'block', type:'robot_turn_left' },
@@ -1521,21 +1523,21 @@ function initBlockly() {
         { kind:'block', type:'robot_set_speed' },
         { kind:'block', type:'robot_wait' },
       ]},
-      { kind:'category', name:'📡 Sensors', colour:'#9fa55b', contents:[
+      { kind:'category', name:'Sensors', colour:'#9fa55b', contents:[
         { kind:'block', type:'robot_get_distance' },
         { kind:'block', type:'robot_get_line' },
         { kind:'block', type:'robot_get_colour' },
       ]},
-      { kind:'category', name:'💬 Output', colour:'#5ba58c', contents:[
+      { kind:'category', name:'Output', colour:'#5ba58c', contents:[
         { kind:'block', type:'robot_log' },
       ]},
       { kind:'sep' },
-      { kind:'category', name:'🔁 Loops', colour:'#0fbd8c', contents:[
+      { kind:'category', name:'Loops', colour:'#0fbd8c', contents:[
         { kind:'block', type:'controls_repeat_ext', inputs:{ TIMES:{ block:{ type:'math_number', fields:{ NUM:10 } } } } },
         { kind:'block', type:'controls_whileUntil' },
         { kind:'block', type:'controls_for' },
       ]},
-      { kind:'category', name:'🔀 Logic', colour:'#4c97ff', contents:[
+      { kind:'category', name:'Logic', colour:'#4c97ff', contents:[
         { kind:'block', type:'controls_if' },
         { kind:'block', type:'controls_ifelse' },
         { kind:'block', type:'logic_compare' },
@@ -1543,14 +1545,14 @@ function initBlockly() {
         { kind:'block', type:'logic_negate' },
         { kind:'block', type:'logic_boolean' },
       ]},
-      { kind:'category', name:'🔢 Math', colour:'#59c059', contents:[
+      { kind:'category', name:'Math', colour:'#59c059', contents:[
         { kind:'block', type:'math_number' },
         { kind:'block', type:'math_arithmetic' },
         { kind:'block', type:'math_random_int' },
         { kind:'block', type:'math_single' },
       ]},
-      { kind:'category', name:'📦 Variables', colour:'#ff8c1a', custom:'VARIABLE' },
-      { kind:'category', name:'💬 Text', colour:'#ffbf00', contents:[
+      { kind:'category', name:'Variables', colour:'#ff8c1a', custom:'VARIABLE' },
+      { kind:'category', name:'Text', colour:'#ffbf00', contents:[
         { kind:'block', type:'text' },
         { kind:'block', type:'text_join' },
         { kind:'block', type:'text_length' },
@@ -1591,6 +1593,7 @@ function initBlockly() {
     renderer: 'zelos',
     media: '/assets/vendor/blockly-13.4.0/media/',
   });
+  window.WS?.blockly(blocklyWorkspace);
   blocklyWorkspace.addChangeListener(() => rrAutosave.scheduleAutosave());
 
   // Keep Blockly sized to its container

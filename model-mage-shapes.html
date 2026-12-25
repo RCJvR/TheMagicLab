@@ -22,7 +22,8 @@
   </script>
 
   <link rel="stylesheet" href="assets/magic-lab.css">
-  <style>
+<script src="/assets/workshop/workshop.js" data-tool="shapes"></script>
+  <style data-ml-no-theme>
     /* ══════════════════════════════════════════════════════════════════════
        Model Mage — 3D Shapes.
 
@@ -288,8 +289,9 @@
   </style>
 
 
-<style>.app-footer{flex-shrink:0;height:26px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--text-3);border-top:1px solid var(--line);background:var(--ink-850);letter-spacing:0.04em;}</style>
+<style data-ml-no-theme>.app-footer{flex-shrink:0;height:26px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--text-3);border-top:1px solid var(--line);background:var(--ink-850);letter-spacing:0.04em;}</style>
 <link rel="stylesheet" href="auth-modal.css">
+<link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
 <script defer src="auth.js"></script>
 <script defer src="require-auth.js"></script>
 <script defer src="auth-modal.js"></script>
@@ -419,7 +421,7 @@
 
       <!-- Footer -->
       <div class="sb-foot">
-        <button class="btn-exp" id="btn-exp" disabled onclick="exportSTL()">⬇&ensp;Export STL</button>
+        <button class="btn-exp" id="btn-exp" disabled onclick="exportSTL()">Export STL</button>
       </div>
 
     </aside>
@@ -443,8 +445,8 @@
       </div>
 
       <div id="recompute-badge"><div class="mini-spin"></div>Computing…</div>
-      <div class="vp-badge" id="vp-badge">replicad · OpenCascade</div>
-      <div class="vp-hint">Drag: orbit &nbsp;·&nbsp; Right-drag / two-finger: pan &nbsp;·&nbsp; Scroll: zoom</div>
+      <div class="vp-badge" id="vp-badge">Made with replicad and OpenCascade</div>
+      <div class="vp-hint">Drag: orbit &nbsp; Right-drag or two fingers: pan &nbsp; Scroll: zoom</div>
     </div>
 
   </div>

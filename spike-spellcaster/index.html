@@ -32,7 +32,8 @@ const BT_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" str
 <script src="/assets/vendor/blockly-13.4.0/python_compressed.js"></script>
 <script src="/assets/vendor/blockly-13.4.0/msg/en.js"></script>
 <link rel="stylesheet" href="../assets/magic-lab.css">
-<style>
+<script src="/assets/workshop/workshop.js" data-tool="spike"></script>
+<style data-ml-no-theme>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:var(--ink-900);--bg2:var(--ink-850);--surface:rgba(255,255,255,0.045);--border:rgba(255,255,255,0.08);
@@ -165,6 +166,7 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
 }
 </style>
 <link rel="stylesheet" href="../auth-modal.css">
+<link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
 <script defer src="../auth.js"></script>
 <script defer src="../require-auth.js"></script>
 <script defer src="../auth-modal.js"></script>
@@ -209,18 +211,18 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
     <div class="code-area" id="codeArea">
       <textarea aria-label="Program code editor" class="code-input" id="codeInput" spellcheck="false"></textarea>
     </div>
-    <div id="blocklyDiv"></div>
+    <div id="blocklyDiv" data-ml-no-theme></div>
     <div class="ctrl-bar">
       <div class="mode-toggle" id="targetToggle" title="Run in the simulator, or on a connected SPIKE Prime hub">
-        <button class="mode-btn active" id="tgtSim" onclick="setTarget('sim')">🖥 Simulator</button>
-        <button class="mode-btn" id="tgtHub" onclick="setTarget('hub')">🤖 Live Hub</button>
+        <button class="mode-btn active" id="tgtSim" onclick="setTarget('sim')">Simulator</button>
+        <button class="mode-btn" id="tgtHub" onclick="setTarget('hub')">Live Hub</button>
       </div>
-      <button class="btn btn-run" id="btnRun" onclick="runCode()" title="Run (Ctrl+R)">▶ Run</button>
-      <button class="btn btn-reset" id="btnSync" onclick="syncToHub()" title="Upload the latest code to the hub without running it" style="opacity:0.35;" disabled aria-disabled="true">🔁 Sync</button>
-      <button class="btn btn-reset" id="btnStop" onclick="stopHub()" title="Stop the program currently running on the hub" style="opacity:0.35;" disabled aria-disabled="true">⏹ Stop</button>
-      <button class="btn btn-reset" onclick="resetSim()">↺ Reset</button>
-      <button class="btn btn-speed active" id="btnSlow" onclick="setSpeed('slow')" title="Real-time speed">🐢 Slow</button>
-      <button class="btn btn-speed" id="btnFast" onclick="setSpeed('fast')" title="Fast forward">⚡ Fast</button>
+      <button class="btn btn-run" id="btnRun" onclick="runCode()" title="Run (Ctrl+R)">Run</button>
+      <button class="btn btn-reset" id="btnSync" onclick="syncToHub()" title="Upload the latest code to the hub without running it" style="opacity:0.35;" disabled aria-disabled="true">Sync</button>
+      <button class="btn btn-reset" id="btnStop" onclick="stopHub()" title="Stop the program currently running on the hub" style="opacity:0.35;" disabled aria-disabled="true">Stop</button>
+      <button class="btn btn-reset" onclick="resetSim()">Reset</button>
+      <button class="btn btn-speed active" id="btnSlow" onclick="setSpeed('slow')" title="Real-time speed">Slow</button>
+      <button class="btn btn-speed" id="btnFast" onclick="setSpeed('fast')" title="Fast forward">Fast</button>
     </div>
     <div class="log-panel" id="logPanel">
       <div class="log-line log-info"># Console output appears here</div>
@@ -231,7 +233,7 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
   <div class="panel-arena">
     <div class="stage">
       <div class="hub-strip">
-        <div class="hub">
+        <div class="hub" data-ml-no-theme>
           <div class="hub-top">
             <div class="matrix" id="matrix"></div>
             <div class="hub-side">
@@ -264,18 +266,18 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
     <!-- Live Hub telemetry (shown when a real hub is connected) -->
     <div class="sec" id="hubSection" style="display:none;">
       <div class="sec-title" style="display:flex;justify-content:space-between;align-items:center;">
-        <span>🤖 Hub — <span id="hubName">SPIKE</span></span>
+        <span>Hub: <span id="hubName">SPIKE</span></span>
         <span id="hubBattery" class="port-chip" style="background:rgba(74,222,128,0.14);color:#4ade80;border-color:rgba(74,222,128,0.25);">—</span>
       </div>
       <div id="hubMeta" style="font-size:10px;color:var(--muted);font-family:var(--fm);margin-bottom:8px;">firmware —</div>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
         <select aria-label="SPIKE hub example" id="hubExampleSelect" title="SPIKE 3 API examples that run on the real hub"
           style="flex:1;min-width:0;height:30px;border-radius:8px;border:1px solid var(--border);background:#14110a;color:var(--text);font-family:var(--fd);font-size:11px;font-weight:600;padding:0 6px;cursor:pointer;">
-          <option value="basic">📋 Basic drive</option>
-          <option value="gyroturn">🧭 Gyro turn</option>
-          <option value="gyrostraight">📏 Straight drive (gyro)</option>
-          <option value="linepid">🛤 PID line follower</option>
-          <option value="helpers">🛠 Gyro helpers + square demo</option>
+          <option value="basic">Basic drive</option>
+          <option value="gyroturn">Gyro turn</option>
+          <option value="gyrostraight">Straight drive (gyro)</option>
+          <option value="linepid">PID line follower</option>
+          <option value="helpers">Gyro helpers + square demo</option>
         </select>
         <button class="press-btn" style="width:auto;padding:0 12px;flex:0 0 auto;" onclick="loadHubExample()">Load</button>
       </div>
@@ -917,7 +919,7 @@ function addLog(msg, type='info'){
 }
 function clearLog(){ document.getElementById('logPanel').innerHTML=''; }
 function setStatus(state,text){
-  document.getElementById('statusDot').className = 'status-dot '+state;
+  document.getElementById('statusDot').className = 'status-dot '+state; window.WS?.lit(state==='running');
   document.getElementById('statusText').textContent = text;
   document.getElementById('statusLabel').textContent =
     state==='running'?'Running':state==='done'?'Done':state==='error'?'Error':'Idle';
@@ -931,7 +933,7 @@ async function runCode(){
   buttons={left:false,right:false,center:false}; forcePressed=false;
   document.getElementById('forceBtn').classList.remove('on');
   simAbort=false; simRunning=true;
-  document.getElementById('btnRun').textContent='⏹ Stop';
+  document.getElementById('btnRun').textContent='Stop';
   setStatus('running','Program running…');
   draw(); updateSensorDisplay();
 
@@ -956,7 +958,7 @@ async function runCode(){
     else { addLog('✗ '+e.message, 'err'); setStatus('error', e.message); }
   }
   simRunning=false; simAbort=false;
-  document.getElementById('btnRun').textContent='▶ Run';
+  document.getElementById('btnRun').textContent='Run';
   draw(); updateSensorDisplay();
 }
 
@@ -967,7 +969,7 @@ function resetSim(){
     resetBase(); matrixOff(); statusColour='white'; renderStatus();
     buttons={left:false,right:false,center:false}; forcePressed=false;
     document.getElementById('forceBtn').classList.remove('on');
-    document.getElementById('btnRun').textContent='▶ Run';
+    document.getElementById('btnRun').textContent='Run';
     setStatus('','Ready — press Run to start');
     clearLog(); addLog('# Console output appears here','info');
     draw(); updateSensorDisplay();
@@ -1034,7 +1036,7 @@ async function toggleHubConnection(){
     document.getElementById('hubName').textContent = name;
     document.getElementById('hubMeta').textContent = `firmware ${info.firmware.join('.')} · slot 0`;
     document.getElementById('hubSection').style.display = '';
-    btn.textContent = '🟢 ' + name;
+    btn.textContent = name;
     btn.style.background = 'rgba(74,222,128,0.14)'; btn.style.color = '#4ade80'; btn.style.borderColor = 'rgba(74,222,128,0.3)';
     btn.title = 'Disconnect the hub';
     addLog(`✓ Connected to ${name} — firmware ${info.firmware.join('.')}.`, 'ok');
@@ -1913,39 +1915,39 @@ function initBlockly(){
   P.forBlock['sp_gyro_yaw']    = () => onHub() ? ['yaw()', ORDER_ATOM]                                : ['hub.motion_sensor.get_yaw_angle()', ORDER_ATOM];
 
   const toolbox = { kind:'categoryToolbox', contents:[
-    { kind:'category', name:'🎬 Actions', colour:'#b45fb0', contents:[
+    { kind:'category', name:'Actions', colour:'#b45fb0', contents:[
       {kind:'block',type:'sp_on_start'} ]},
-    { kind:'category', name:'🚗 Movement', colour:'#5b80a5', contents:[
+    { kind:'category', name:'Movement', colour:'#5b80a5', contents:[
       {kind:'block',type:'sp_move'},{kind:'block',type:'sp_turn'},{kind:'block',type:'sp_steer'},
       {kind:'block',type:'sp_start'},{kind:'block',type:'sp_stop'},{kind:'block',type:'sp_motor'} ]},
-    { kind:'category', name:'🎯 Accuracy', colour:'#c08a3e', contents:[
+    { kind:'category', name:'Accuracy', colour:'#c08a3e', contents:[
       {kind:'block',type:'sp_turn_to'},{kind:'block',type:'sp_drive_cm'},
       {kind:'block',type:'sp_follow_line'},{kind:'block',type:'sp_reset_gyro'},{kind:'block',type:'sp_gyro_yaw'} ]},
-    { kind:'category', name:'🟨 Hub', colour:'#a5924b', contents:[
+    { kind:'category', name:'Hub', colour:'#a5924b', contents:[
       {kind:'block',type:'sp_show_image'},
       {kind:'block',type:'sp_write', inputs:{TEXT:{block:{type:'text',fields:{TEXT:'HI'}}}}},
       {kind:'block',type:'sp_matrix_off'},{kind:'block',type:'sp_status_light'},{kind:'block',type:'sp_beep'} ]},
-    { kind:'category', name:'📡 Sensors', colour:'#5ba55b', contents:[
+    { kind:'category', name:'Sensors', colour:'#5ba55b', contents:[
       {kind:'block',type:'sp_distance'},{kind:'block',type:'sp_colour'},{kind:'block',type:'sp_reflection'},
       {kind:'block',type:'sp_force'},{kind:'block',type:'sp_button'},{kind:'block',type:'sp_yaw'} ]},
-    { kind:'category', name:'⏱ Control', colour:'#a55ba5', contents:[
+    { kind:'category', name:'Control', colour:'#a55ba5', contents:[
       {kind:'block',type:'sp_wait'},{kind:'block',type:'sp_wait_until'} ]},
     { kind:'sep' },
-    { kind:'category', name:'🔁 Loops', colour:'#0fbd8c', contents:[
+    { kind:'category', name:'Loops', colour:'#0fbd8c', contents:[
       {kind:'block',type:'controls_repeat_ext', inputs:{TIMES:{block:{type:'math_number',fields:{NUM:10}}}}},
       {kind:'block',type:'controls_whileUntil'},
       {kind:'block',type:'controls_for'} ]},
-    { kind:'category', name:'🔀 Logic', colour:'#4c97ff', contents:[
+    { kind:'category', name:'Logic', colour:'#4c97ff', contents:[
       {kind:'block',type:'controls_if'},{kind:'block',type:'controls_ifelse'},
       {kind:'block',type:'logic_compare'},{kind:'block',type:'logic_operation'},
       {kind:'block',type:'logic_negate'},{kind:'block',type:'logic_boolean'} ]},
-    { kind:'category', name:'🔢 Math', colour:'#59c059', contents:[
+    { kind:'category', name:'Math', colour:'#59c059', contents:[
       {kind:'block',type:'math_number'},{kind:'block',type:'math_arithmetic'},
       {kind:'block',type:'math_random_int'},{kind:'block',type:'math_modulo'} ]},
-    { kind:'category', name:'📦 Variables', colour:'#ff8c1a', custom:'VARIABLE' },
-    { kind:'category', name:'💬 Text', colour:'#ffbf00', contents:[
+    { kind:'category', name:'Variables', colour:'#ff8c1a', custom:'VARIABLE' },
+    { kind:'category', name:'Text', colour:'#ffbf00', contents:[
       {kind:'block',type:'text'},{kind:'block',type:'text_join'},{kind:'block',type:'text_print'} ]},
-    { kind:'category', name:'💬 Output', colour:'#5ba58c', contents:[ {kind:'block',type:'sp_print'} ]},
+    { kind:'category', name:'Output', colour:'#5ba58c', contents:[ {kind:'block',type:'sp_print'} ]},
   ]};
 
   const theme = Blockly.Theme.defineTheme('spike-dark', {
@@ -1967,6 +1969,7 @@ function initBlockly(){
     media:'/assets/vendor/blockly-13.4.0/media/',
   });
   new ResizeObserver(()=>{ if(blocklyWorkspace) Blockly.svgResize(blocklyWorkspace); }).observe(div);
+  window.WS?.blockly(blocklyWorkspace);
   blocklyWorkspace.addChangeListener(() => ssAutosave.scheduleAutosave());
   loadStarterBlocks();
 }
