@@ -112,6 +112,7 @@ if (fs.existsSync(dir)) fs.readdirSync(dir).filter(f => /\.js$/.test(f)).sort().
 });
 const usedHand = new Set();
 const EXPLAIN = require('./skills-seer-explanations.js');
+const OPTIONS = require('./skills-seer-options.js');
 
 /* ── topics ───────────────────────────────────────────────────────── */
 const subjects = new Map();
@@ -193,6 +194,7 @@ for (const [id, h] of Object.entries(HAND)) if (h.topic) { const t = h.topic; ad
 const lost = Object.keys(HAND).filter(k => !usedHand.has(k)); if (lost.length) throw Error('hand-written notes for topics that do not exist: ' + lost.join(', '));
 
 /* ── explanations and clearer wording for questions that need them ── */
+const stale = [];   // answer lengths whose question or option has since changed in the lesson
 {
   const byId = new Map([...subjects.values()].flatMap(s => [...s.grades.values()].flatMap(G => [...G.areas.values()].flat())).map(t => [t.id, t]));
   for (const [id, list] of Object.entries(EXPLAIN)) for (const [start, e, reword] of list) {
@@ -200,6 +202,13 @@ const lost = Object.keys(HAND).filter(k => !usedHand.has(k)); if (lost.length) t
     if (hit.length !== 1) throw Error(`explanations: ${hit.length} questions in ${id} start with "${start}"`);
     if (e && hit[0].e) throw Error(`explanations: "${start}" in ${id} already has its own explanation`);
     t.q[t.q.indexOf(hit[0])] = { ...hit[0], q: reword || hit[0].q, e: e || hit[0].e };
+  }
+  /* answers of about the same length, so the longest one is not the right one */
+  for (const [id, list] of Object.entries(OPTIONS)) for (const [q, ...changes] of list) {
+    const t = byId.get(id), i = t ? t.q.findIndex(x => x.q === q && x.o) : -1;
+    if (i < 0 || changes.some(([was]) => !t.q[i].o.includes(was))) { stale.push(`${id}: "${q.slice(0, 60)}"`); continue; }
+    const now = new Map(changes);
+    t.q[i] = { ...t.q[i], o: t.q[i].o.map(o => now.get(o) || o) };
   }
 }
 
@@ -217,4 +226,5 @@ if (list) {
   fs.writeFileSync(OUT + 'index.json', JSON.stringify({ subjects: idx }));
   const all = idx.flatMap(s => s.grades.flatMap(g => g.areas.flatMap(a => a.topics)));
   console.log(all.length, 'topics,', all.reduce((n, t) => n + t.n, 0), 'questions,', idx.length, 'subjects');
+  if (stale.length) console.log(`STALE ${stale.length} entries in skills-seer-options.js no longer match: ${stale.join('; ')}`);
 }
