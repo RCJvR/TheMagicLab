@@ -43,9 +43,12 @@ for (const S of idx.subjects) for (const G of S.grades) {
 }
 // Are the generated files up to date?
 const now = Object.fromEntries(fs.readdirSync(DIR).map(f => [f, fs.readFileSync(path.join(DIR, f), 'utf8')]));
-cp.execFileSync(process.execPath, [path.join(__dirname, 'build-skills-seer.js')], { stdio: 'ignore' });
+const built = cp.execFileSync(process.execPath, [path.join(__dirname, 'build-skills-seer.js')], { encoding: 'utf8' });
 for (const f of fs.readdirSync(DIR)) if (fs.readFileSync(path.join(DIR, f), 'utf8') !== now[f]) bad.push(`${f} was out of date; it has been built again`);
 console.log(`${topics} topics, ${questions} questions. Right answer is clearly the longest: ${Math.round(100 * longest / mc)}% (${Object.entries(by).map(([k, v]) => `${k} ${Math.round(100 * v[0] / v[1])}%`).join(', ')})`);
+// A right answer that is clearly the longest gives itself away: about one in five or fewer is no better than a guess
+for (const [k, v] of Object.entries(by)) if (v[0] / v[1] > 0.2) bad.push(`${k}: the right answer is clearly the longest in ${Math.round(100 * v[0] / v[1])}% of the questions; even some out in scripts/skills-seer-options.js`);
+const stale = built.match(/^STALE (.*)$/m); if (stale) console.log(`Not used: ${stale[1]}`);
 if (check.length) console.log(`Look at "undefined" or NaN here: ${check.join('; ')}`);
 if (bad.length) { console.log(`${bad.length} problems:\n  ${bad.slice(0, 60).join('\n  ')}`); process.exit(1); }
 console.log('PASS');
