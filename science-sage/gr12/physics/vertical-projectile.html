@@ -449,7 +449,7 @@
         <div class="q-text">Ball A is thrown upward at 20 m·s⁻¹ from the ground. Ball B is dropped from rest from a height of 30 m at exactly the same instant. At what height above the ground do they meet? (g = 9.8 m·s⁻², take up as positive)</div>
         <div class="mc-options">
           <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">A</span>10.4 m</button>
-          <button class="mc-opt" onclick="answer(this,'correct','IQ1')"><span class="opt-letter">B</span>17.8 m</button>
+          <button class="mc-opt" onclick="answer(this,'correct','IQ1')"><span class="opt-letter">B</span>19.0 m</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">C</span>22.5 m</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">D</span>15.0 m</button>
         </div>
@@ -520,7 +520,7 @@
     Q4:{ok:'Correct! By symmetry of projectile motion, speed on return = initial speed (same displacement, same magnitude of acceleration throughout).',bad:'The acceleration is always 9.8 m·s⁻² downward — even at max height. Time up = time down. Speed on return = initial speed by symmetry.'},
     Q5:{ok:'Correct! Down positive: vi = +5 m·s⁻¹, a = +9.8 m·s⁻², Δy = +20 m → 20 = 5t + ½(9.8)t².',bad:'Taking down as positive: vi = +5, a = +9.8, Δy = +20 → Δy = vit + ½at² → 20 = 5t + ½(9.8)t².'},
     Q6:{ok:'Correct! At max height vf = 0: vf = vi + at → 0 = vi − 9.8×4 → vi = 39.2 m·s⁻¹.',bad:'At max height vf = 0: 0 = vi + (−9.8)(4) → vi = 39.2 m·s⁻¹.'},
-    IQ1:{ok:'Correct! Position of A: yA = 20t − 4.9t². Position of B: yB = 30 − 4.9t². Set equal: 20t = 30 → t = 1.5 s. Height = yA = 20(1.5) − 4.9(2.25) = 30 − 11.025 ≈ 17.8 m.',bad:'Set yA = yB: 20t − 4.9t² = 30 − 4.9t² → 20t = 30 → t = 1.5 s → height = 20(1.5) − 4.9(1.5²) ≈ 17.8 m.'},
+    IQ1:{ok:'Correct! Position of A: yA = 20t − 4.9t². Position of B: yB = 30 − 4.9t². Set equal: 20t = 30 → t = 1.5 s. Height = yA = 20(1.5) − 4.9(2.25) = 30 − 11.025 ≈ 19.0 m.',bad:'Set yA = yB: 20t − 4.9t² = 30 − 4.9t² → 20t = 30 → t = 1.5 s → height = 20(1.5) − 4.9(1.5²) ≈ 19.0 m.'},
     Q7:{ok:'Correct! Treat the WHOLE trip (up and back down past the launch point to the ground) in a single equation — no need to split into phases. v² = u² + 2as with u = 15, a = −9.8, s = −20 (ground is 20 m BELOW the launch point): v² = 15² + 2(−9.8)(−20) = 225 + 392 = 617, so v = −24.8 m·s⁻¹ (24.8 m·s⁻¹ downward).',bad:'You do not need to split this into "up" and "down" phases — use v² = u² + 2as for the ENTIRE displacement at once. Here s = −20 m (the ground is 20 m below the launch point, so displacement is negative even though the ball goes up first). v² = 15² + 2(−9.8)(−20) = 225 + 392 = 617 → v = 24.8 m·s⁻¹ downward. (Just returning to the launch speed of 15 m/s ignores that the ball keeps falling another 20 m below where it started.)'},
     Q8:{ok:'Correct! Time to max height: t = u/g — this is PROPORTIONAL to u, so doubling u doubles t. Maximum height: h = u²/(2g) — this depends on u SQUARED, so doubling u gives FOUR times the height, not double.',bad:'Compare the two formulas: t = u/g (linear in u, so doubling u → double t) and h = u²/(2g) (quadratic in u, so doubling u → 4× the height). These are different relationships — height grows much faster than time as launch speed increases. Ball Y (20 m/s): t ≈ 2.04 s, h ≈ 20.4 m. Ball X (10 m/s): t ≈ 1.02 s, h ≈ 5.1 m. Check: 20.4/5.1 = 4, and 2.04/1.02 = 2.'},
   };

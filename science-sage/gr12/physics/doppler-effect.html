@@ -324,7 +324,7 @@
       <div class="mc-options">
         <button class="mc-opt" onclick="answer(this,'wrong','Q1')"><span class="opt-letter">A</span>540 Hz</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q1')"><span class="opt-letter">B</span>600 Hz</button>
-        <button class="mc-opt" onclick="answer(this,'correct','Q1')"><span class="opt-letter">C</span>660 Hz</button>
+        <button class="mc-opt" onclick="answer(this,'correct','Q1')"><span class="opt-letter">C</span>667 Hz</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q1')"><span class="opt-letter">D</span>720 Hz</button>
       </div>
       <div class="feedback" id="fb-Q1"></div>
@@ -420,7 +420,7 @@
         <div class="q-num">IEB Question 1</div>
         <div class="q-text">A galaxy emits light at a wavelength of 656 nm (hydrogen-alpha line). An astronomer on Earth observes the same line at 689 nm. Using Δλ/λ ≈ v/c, the recession speed of the galaxy is approximately (c = 3×10⁸ m·s⁻¹):</div>
         <div class="mc-options">
-          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">A</span>1.5 × 10⁷ m·s⁻¹</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">A</span>1.5 × 10⁶ m·s⁻¹</button>
           <button class="mc-opt" onclick="answer(this,'correct','IQ1')"><span class="opt-letter">B</span>1.51 × 10⁷ m·s⁻¹</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">C</span>3.0 × 10⁸ m·s⁻¹</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">D</span>4.8 × 10⁶ m·s⁻¹</button>
@@ -489,7 +489,7 @@
   }
 
   const feedbacks={
-    Q1:{ok:'Correct! f_L = v/(v−v_S)×f_S = 340/(340−34)×600 = 340/306×600 = 666.7 Hz ≈ 660 Hz.',bad:'f_L = 340/(340−34) × 600 = 340/306 × 600 ≈ 666.7 Hz. Source approaching → denominator decreases → higher frequency.'},
+    Q1:{ok:'Correct! f_L = v/(v−v_S)×f_S = 340/(340−34)×600 = 340/306×600 = 666.7 Hz ≈ 667 Hz.',bad:'f_L = 340/(340−34) × 600 = 340/306 × 600 ≈ 666.7 Hz. Source approaching → denominator decreases → higher frequency.'},
     Q2:{ok:'Correct! Listener receding: f_L = (v−v_L)/v × f_S = (340−34)/340 × 500 = 306/340 × 500 = 450 Hz.',bad:'Listener moving away: f_L = (v−v_L)/v × f_S = 306/340 × 500 = 450 Hz.'},
     Q3:{ok:'Correct! As the source moves toward the listener, wavefronts pile up in front — they are compressed, giving a shorter wavelength and higher frequency.',bad:'The source frequency is unchanged. Wavefronts compress ahead of the approaching source (shorter λ → higher f) and stretch behind it (longer λ → lower f).'},
     Q4:{ok:'Correct! Step 1: Frequency hitting wall = 340/(340−10)×80000 = 340/330×80000 ≈ 82 424 Hz. Step 2: Bat (moving toward wall) now acts as moving listener receiving reflected sound from stationary "source" (wall): f = (340+10)/340 × 82424 ≈ 84 848 Hz.',bad:'Two Doppler shifts: (1) bat approaching wall as source: f_wall = 340/330×80000 ≈ 82424 Hz. (2) Bat as listener approaching the reflected sound: f_bat = (340+10)/340×82424 ≈ 84848 Hz.'},
