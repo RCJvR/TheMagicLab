@@ -1043,7 +1043,13 @@ function showLenPopup(screenX, screenY, currentLen, onApply) {
   // stay inside the drawing; on a touch screen also in the upper part, clear of the keyboard
   const maxY = H() - lenPopup.offsetHeight - 8;
   lenPopup.style.left = Math.max(8, Math.min(screenX + 10, W() - lenPopup.offsetWidth - 8)) + 'px';
-  lenPopup.style.top  = Math.max(8, Math.min(screenY - 16, touchOn ? Math.min(maxY, 116) : maxY)) + 'px';
+  let top = Math.max(8, Math.min(screenY - 16, touchOn ? Math.min(maxY, 116) : maxY));
+  const bar = document.getElementById('touch-bar');
+  if (touchOn && bar.offsetHeight) {     // Undo, Fit and Delete stay in reach
+    if (bar.offsetTop > H()/2) top = Math.min(top, bar.offsetTop - lenPopup.offsetHeight - 6);
+    else top = Math.max(top, bar.offsetTop + bar.offsetHeight + 6);
+  }
+  lenPopup.style.top = top + 'px';
   // A phone only opens its keyboard during the tap itself. After drawing a line the size is offered without the keyboard.
   if (touchOn) { if (!touchDrew) { lenInput.focus(); lenInput.select(); } }
   else requestAnimationFrame(() => { lenInput.focus(); lenInput.select(); });
@@ -4610,7 +4616,7 @@ function updateHint() {
     polygon:  'Drag from the centre outwards. Choose the sides in the toolbar.',
     spline:   'Tap points along the curve, then tap Finish.',
     addpt:    'Tap a line to add a point, or hold and drag it into place.',
-    edit:     'Tap to select. Drag a point, line or shape to move it.',
+    edit:     'Tap a shape to select it, then move it or tap Delete.',
   };
   document.getElementById('hint-box').innerHTML = tool === 'cst' ? cstHintHtml()
     : TOUCH ? `${fingers[tool]||''} Two fingers: move and zoom.` : (hints[tool]||'');
@@ -5163,6 +5169,7 @@ sk.addEventListener('wheel', e => {
     const asked = lenPopup._onApply;
     if (asked) hideLenPopup();
     if (typing) return;                  // this tap only closed the keyboard
+    if (!byHand() && tool !== 'cst' && selItems.length) clearSelection();   // drawing on: the shape picked before is let go
     const p = at(e.touches[0]);
     one = { from:p, p, moved:false, began:false };
   }, { passive:false });
@@ -5207,7 +5214,7 @@ sk.addEventListener('wheel', e => {
   sk.addEventListener('touchcancel', () => { letGo(); two = null; });
 
   const on = (id, f) => document.getElementById(id).addEventListener('click', f);
-  on('tb-undo', undoLast); on('tb-fit', fitSketch); on('tb-finish', finishOpenShape); on('tb-cancel', dropDrawing); on('tb-delete', deleteSelection);
+  on('tb-undo', undoLast); on('tb-fit', fitSketch); on('tb-finish', finishOpenShape); on('tb-cancel', dropDrawing); on('tb-delete', () => { hideLenPopup(); deleteSelection(); });
   on('btn-fit3d', () => fitView());
   if (TOUCH) document.getElementById('vp-hint').textContent = 'One finger: turn. Two fingers: move and zoom. Tap a flat face to draw on it.';
 })();
@@ -5216,8 +5223,9 @@ sk.addEventListener('wheel', e => {
 function updateTouchBar() {
   const show = (id, yes) => { document.getElementById(id).hidden = !yes; };
   show('tb-finish', (tool === 'polyline' && linePoints.length >= 2) || (tool === 'spline' && splinePts.length >= 2));
-  show('tb-cancel', !!(rectStart || circleCenter || polyCenter || linePoints.length || arcPts.length || splinePts.length));
-  show('tb-delete', tool === 'edit' && selItems.length > 0);
+  const drawing = !!(rectStart || circleCenter || polyCenter || linePoints.length || arcPts.length || splinePts.length);
+  show('tb-cancel', drawing);
+  show('tb-delete', tool !== 'cst' && !drawing && selItems.length > 0);   // also for a shape picked by tapping its size
 }
 
 // Bring the whole sketch into view
@@ -5991,6 +5999,9 @@ function renderFeatureTree() {
     });
     list.appendChild(div);
   }
+  // on a phone the tree scrolls sideways: show all of the picked feature, with its × to delete it
+  const picked = list.querySelector('.selected');
+  if (picked && list.scrollWidth > list.clientWidth) list.scrollLeft = picked.offsetLeft + picked.offsetWidth - list.offsetLeft - list.clientWidth;
 }
 
 function _syncOpToggle(node) {
