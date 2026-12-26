@@ -75,6 +75,8 @@
 .mlp :is(.def-box,.example-box,.ext-box){background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 26px!important}
 .mlp :is(.tip-box,.callout,.key-fact,.def-callout){background:var(--key)!important;color:var(--key-tx)!important;border:0!important;border-radius:0!important;padding:16px 20px!important;margin:20px 0!important;font:500 18px/1.55 var(--fig)!important}
 .mlp :is(.tip-box,.callout,.key-fact,.def-callout) *:not(svg *){color:inherit!important}
+/* Words in a box with a colour of its own take the colour of the box, not of the page */
+.mlp.mlp:not(.mlp-codex) .lesson-body :is(.tip-box,.callout,.key-fact,.def-callout,.g4-stage,.g8-stage,.try-box) :is(p,ul,ol,li,td),html.mlp.mlp-album .lesson-body .try-box :is(th,strong){color:inherit!important}
 .mlp .tip-icon{display:none}
 .mlp .example-step{font:400 18px/1.55 var(--fig)!important;color:var(--tx)!important;gap:14px;padding:5px 0;margin:0!important;align-items:baseline}
 .mlp .step-num{font:900 26px/1 var(--big)!important;color:var(--head)!important;background:none!important;border:0!important;width:22px;height:auto;justify-content:flex-start}
@@ -125,7 +127,7 @@
 .mlp :is(.lesson-next-btn,.submit-btn,#nextQBtn,.ex-go,.ex-link,.print-btn,.wb-print-btn,.ak-print-btn,.wb-chapter-print-btn,.wb-topic-print-btn):hover{background:var(--btn-h)!important}
 .mlp .ex-link{display:inline-flex}.mlp #goToPractice{display:none}
 .mlp :is(.wb-chapter-print-btn,.wb-topic-print-btn){font-size:16px!important;min-height:44px;padding:0 14px!important}
-.mlp :is(.answer-input,.ex-in){background:#fbf6ea!important;color:#10130f!important;border:0!important;border-radius:0!important;font:500 21px "STIX Two Text",serif!important;min-height:50px}
+.mlp:not(.mlp-codex) :is(input,textarea)::placeholder{color:#55544a!important;opacity:1}.mlp :is(.answer-input,.ex-in){background:#fbf6ea!important;color:#10130f!important;border:0!important;border-radius:0!important;font:500 21px "STIX Two Text",serif!important;min-height:50px}
 .mlp :is(.answer-input,.ex-in).wrong,.mlp .ex-in.no{box-shadow:inset 0 0 0 3px #d5402b}.mlp :is(.answer-input,.ex-in).correct,.mlp .ex-in.ok{box-shadow:inset 0 0 0 3px #2c8a45}
 .mlp :is(.score-pill,.q-topic-tag,.mm-level,.wb-marks){font:500 16px/1.3 var(--fig)!important;background:none!important;border:0!important;padding:0!important;color:var(--soft)!important;letter-spacing:0!important}.mlp .score-pill span{color:var(--tx)!important}
 .mlp .score-big{font:900 64px/1 var(--big)!important;color:var(--head)!important}.mlp #scoreMsg{color:var(--tx)!important}
