@@ -34,7 +34,7 @@ const ICON = {
   map: svg([[8, 8], [36, 8], [8, 36], [36, 36]].map(p => `<rect x="${p[0]}" y="${p[1]}" width="20" height="20" rx="5" fill="currentColor" stroke="none"/>`).join('')),
   say: svg('<path d="M8 25v14h11l15 12V13L19 25z" fill="currentColor" stroke-width="4"/><path d="M44 23a13 13 0 0 1 0 18M51 14a25 25 0 0 1 0 36" stroke-width="5"/>'),
   rub: svg('<path d="M23 51 9 37a4 4 0 0 1 0-6L31 9a4 4 0 0 1 6 0l17 17a4 4 0 0 1 0 6L35 51z" stroke-width="5"/><path d="m21 20 23 22L35 51H23L9 37z" fill="currentColor" stroke="none"/><path d="M20 55h36" stroke-width="5"/>'),
-  x: svg('<path d="m14 14 36 36M50 14 14 50" stroke-width="9"/>'), tick: svg('<path d="m12 34 14 14 27-31" stroke-width="11"/>'), blocks: svg('<rect x="6" y="20" width="24" height="24" rx="6" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="5" fill="currentColor" stroke="none"/><rect x="36" y="20" width="22" height="24" rx="6" fill="currentColor" stroke="none"/>'),
+  x: svg('<path d="m14 14 36 36M50 14 14 50" stroke-width="9"/>'), no: '<svg class="no" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#e0141e" stroke-width="6"><circle cx="32" cy="32" r="28"/><path d="m12.500 12.500 39 39"/></svg>', tick: svg('<path d="m12 34 14 14 27-31" stroke-width="11"/>'), blocks: svg('<rect x="6" y="20" width="24" height="24" rx="6" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="5" fill="currentColor" stroke="none"/><rect x="36" y="20" width="22" height="24" rx="6" fill="currentColor" stroke="none"/>'),
   hand: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 33V9a5 5 0 0 1 10 0v17l3-1a4.500 4.500 0 0 1 6 2 4.500 4.500 0 0 1 7 2 4.500 4.500 0 0 1 7 4v11c0 10-6 17-16 17-8 0-12-3-16-10L10 38c-2-4 3-8 7-4z" fill="#fff" stroke="#14151c" stroke-width="3.500" stroke-linejoin="round"/></svg>`,
   z: svg('<path d="M34 8h20L34 30h20M8 32h18L8 54h18" stroke-width="7"/>')
 };
@@ -51,10 +51,12 @@ const THING = { apple: ['the apple', 'die appel'], protea: ['the protea', 'die p
   leopard: ['the leopard', 'die luiperd'], springbok: ['the springbok', 'die springbok'], sweets: ['the sweets', 'die lekkers'], dolphin: ['the dolphin', 'die dolfyn'], pizza: ['the pizza', 'die pizza'], 'toy-car': ['the toy car', 'die speelgoedkar'], drum: ['the drum', 'die drom'], bell: ['the bell', 'die klok'],
   bicycle: ['the bicycle', 'die fiets'], 'juice-box': ['the juice', 'die sap'], 'birthday-cake': ['the cake', 'die koek'], guitar: ['the guitar', 'die kitaar'], baby: ['the baby', 'die baba'], budgie: ['the budgie', 'die budjie'], mouse: ['the mouse', 'die muis'], 'space-telescope': ['the telescope', 'die teleskoop'], 'moon-lander': ['the moon lander', 'die maanlander'], honeycomb: ['the honeycomb', 'die heuningkoek'], 'bread-loaf': ['the bread', 'die brood'], 'cool-drink': ['the cool drink', 'die koeldrank'],
   sun: ['the Sun', 'die Son'],
-  rock: ['a rock', '’n klip'], tree: ['a tree', '’n boom'] };
+  rock: ['a rock', '’n klip'], tree: ['a tree', '’n boom'], 'thorn-tree': ['a thorn tree', '’n doringboom'], aloe: ['an aloe', '’n aalwyn'], coconut: ['a coconut', '’n kokosneut'], house: ['a house', '’n huis'], truck: ['a truck', '’n vragmotor'], asteroid: ['a space rock', '’n ruimterots'] };
 const NAME = { f: ['Drive forward', 'Ry vorentoe'], b: ['Drive backward', 'Ry agteruit'], l: ['Turn left', 'Draai links'], r: ['Turn right', 'Draai regs'], s: ['Sing', 'Sing'], d: ['Dance', 'Dans'], R: ['Repeat', 'Herhaal'] };
 const nm = k => (NAME[k] || THING[k] || [k, k])[af ? 1 : 0];
 const list = a => { const u = [...new Set(a)].map(nm); return u.length < 2 ? u.join('') : u.slice(0, -1).join(', ') + L(' and ', ' en ') + u[u.length - 1]; };
+const wallPic = (k, w) => { const [x, y] = k.split(',').map(Number); return w === 2 ? 'tree' : own ? 'rock' : lv.block[(x * 3 + y) % 2]; };
+const inWay = () => [...new Set(Object.entries(P.setUp(lv).wall).map(([k, w]) => wallPic(k, w)))]; // what is in the way in this puzzle
 function task() {
   if (own) return L('This is your own mat. Make a program for the robot.', 'Dit is jou eie mat. Maak ’n program vir die robot.');
   const s = P.setUp(lv), get = Object.values(s.things), wake = Object.values(s.asleep), out = [];
@@ -63,6 +65,7 @@ function task() {
   if (wake.length) out.push(new Set(wake).size > 1 || wake.length > 1 ? L('They are asleep: ', 'Hulle slaap: ') + list(wake) + L('. Drive up to each one and sing.', '. Ry tot by elkeen en sing.') : list(wake).replace(/^./, c => c.toUpperCase()) + L(' is asleep. Drive up to it and sing.', ' slaap. Ry tot daar en sing.'));
   if (lv.say === 'back') out.push(L('The robot can drive backward too.', 'Die robot kan ook agteruit ry.'));
   if (lv.say === 'repeat') out.push(L('The pink block does the same thing again and again.', 'Die pienk blok doen dieselfde ding oor en oor.'));
+  const no = inWay(); if (no.length) out.push(L('Do not bump into ', 'Moenie teen ') + no.map(nm).join(L(' or ', ' of ')) + L('.', ' vasry nie.'));
   return out.join(' ');
 }
 let sayT = 0, voice = null;
@@ -130,22 +133,28 @@ function reset() {
   S = P.setUp(lv); ang = S.d; face0 = 'happy';
   mat.style.setProperty('--cols', S.cols); mat.style.setProperty('--rows', S.rows);
   const put = (k, cls, inner) => { const [x, y] = k.split(','); return `<div class="${cls}" data-k="${k}" style="--x:${x};--y:${y}">${inner}</div>`; };
-  mat.innerHTML = Object.keys(S.wall).map(k => { const [x, y] = k.split(',').map(Number); return put(k, 'wall', pic(S.wall[k] === 2 ? 'tree' : own ? 'rock' : lv.block[(x * 3 + y) % 2])); }).join('')
+  mat.innerHTML = Object.entries(S.wall).map(([k, w]) => put(k, 'wall', pic(wallPic(k, w)))).join('')
     + Object.entries(S.things).map(([k, t]) => put(k, 'thing', pic(t))).join('') + Object.entries(S.asleep).map(([k, t]) => put(k, 'thing zz', pic(t) + `<span class="z">${ICON.z}</span>`)).join('')
     + `<div class="bot still" id="bot"><span>${robot('happy')}</span></div>`;
   goals(); place(); size(); void mat.offsetWidth; $('#bot').classList.remove('still');
   mat.setAttribute('role', 'img'); mat.setAttribute('aria-label', task());
 }
-// What to fetch and whom to wake, in the order of the answer. A note means: sing. A tick means: done.
+// What to fetch and whom to wake, in the order of the answer: a note means sing, a tick means done. Then what to stay away from, in a no-entry sign.
 function goals() {
   const s = P.setUp(lv), all = Object.assign({}, s.things, s.asleep), first = [], g = $('#goals');
   const walk = l => l.forEach(b => { if (b.b) for (let i = 0; i < b.n; i++) walk(b.b); else { const r = P.step(s, b.t); if (r.got || r.woke) first.push(r.got || r.woke); } });
   if (!own) walk(P.parse(lv.sol));
-  g.innerHTML = first.map(k => { const w = lv.map[k.split(',')[1]][k.split(',')[0]] > 'v'; return `<button type="button" class="goal${w ? ' sing' : ''}" data-g="${k}" aria-label="${w ? L('Wake ', 'Maak wakker: ') : L('Fetch ', 'Gaan haal ')}${nm(all[k])}">${pic(all[k])}<span class="mark">${w ? ICON.s : ''}</span></button>`; }).join('');
+  g.innerHTML = first.map(k => { const w = lv.map[k.split(',')[1]][k.split(',')[0]] > 'v'; return `<button type="button" class="goal${w ? ' sing' : ''}" data-g="${k}" aria-label="${w ? L('Wake ', 'Maak wakker: ') : L('Fetch ', 'Gaan haal ')}${nm(all[k])}">${pic(all[k])}<span class="mark">${w ? ICON.s : ''}</span></button>`; }).join('')
+    + (own ? [] : inWay()).map(t => `<button type="button" class="avoid" data-no="${t}" aria-label="${L('Stay away from ', 'Bly weg van ')}${nm(t)}">${pic(t)}${ICON.no}</button>`).join('');
+  g.classList.toggle('many', g.children.length > 4);
 }
 function tick(k) { const g = $(`.goal[data-g="${k}"]`); if (!g) return; g.classList.add('ok'); g.querySelector('.mark').innerHTML = ICON.tick; g.setAttribute('aria-label', g.getAttribute('aria-label') + L(', done', ', klaar')); }
 // tap a picture at the top: the thing on the mat moves, to show where it is
-$('#goals').addEventListener('click', e => { const g = e.target.closest('.goal'); if (!g) return; SOUND.tap(); nod(mat.querySelector(`.thing[data-k="${g.dataset.g}"]:not(.got)`)); });
+$('#goals').addEventListener('click', e => { const g = e.target.closest('.goal'), no = e.target.closest('.avoid'); if (g || no) SOUND.tap();
+  if (no) $$('.wall', mat).filter(w => wallPic(w.dataset.k, S.wall[w.dataset.k]) === no.dataset.no).forEach(nod);
+  if (!g) return; nod(mat.querySelector(`.thing[data-k="${g.dataset.g}"]:not(.got)`)); });
+// the robot drove into something: that thing and its sign move
+function bumped(k) { if (!S.wall[k]) return; nod($(`.avoid[data-no="${wallPic(k, S.wall[k])}"]`)); nod(mat.querySelector(`.wall[data-k="${k}"]`)); }
 function nod(e) { if (!e) return; e.classList.remove('left'); void e.offsetWidth; e.classList.add('left'); }
 function place(dx = 0, dy = 0) { const b = $('#bot'); b.style.setProperty('--x', S.x + dx); b.style.setProperty('--y', S.y + dy); b.style.setProperty('--a', ang); }
 function look(f) { if (f !== face0) { face0 = f; $('#bot .face').innerHTML = face(f); } }
@@ -275,7 +284,7 @@ async function drive(l, me) {
     const r = P.step(S, b.t); if (SOUND[b.t]) SOUND[b.t]();
     if (b.t === 'l') ang--; if (b.t === 'r') ang++; if (b.t === 'd') ang += 4;
     if (r.bump) {
-      place(r.bump[0] * .28, r.bump[1] * .28); await wait(pace() * .45); if (me.off) return 'off'; SOUND.bump(); look('sad'); place(); $('#bot').classList.add('ouch');
+      place(r.bump[0] * .28, r.bump[1] * .28); await wait(pace() * .45); if (me.off) return 'off'; SOUND.bump(); look('sad'); bumped((S.x + r.bump[0]) + ',' + (S.y + r.bump[1])); place(); $('#bot').classList.add('ouch');
       $$('.on', strip).forEach(x => x.classList.remove('on')); e.classList.add('oops'); return 'bump';
     }
     place();
