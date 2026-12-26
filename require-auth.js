@@ -183,7 +183,6 @@
     '/computer-codex.html': 'computer-codex', '/web-wizard.html': 'web-wizard', '/time-turner.html': 'time-turner',
     '/robot-realm/': 'robot-realm', '/robot-realm/index.html': 'robot-realm',
     '/spike-spellcaster/': 'spike-spellcaster', '/spike-spellcaster/index.html': 'spike-spellcaster',
-    '/spike-spellcaster/pictures.html': 'spike-spellcaster',
   };
 
   function redirectToSignIn() {
