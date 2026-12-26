@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { setCatalogSection } = require('./lesson-catalog-file');
 const STRANDS = { life: 'Life & Living', matter: 'Matter & Materials', energy: 'Energy & Change', earth: 'Planet Earth & Beyond', physics: 'Physics', chemistry: 'Chemistry',
-                  structures: 'Structures', systems: 'Systems & Control', mechanical: 'Mechanical Systems', electrical: 'Electrical Systems', processing: 'Processing' };
+                  design: 'Design Skills', structures: 'Structures', systems: 'Systems & Control', mechanical: 'Mechanical Systems', electrical: 'Electrical Systems', processing: 'Processing' };
 for (const [dir, global, title, prefix] of [['science-sage', 'SS_LESSON_INDEX', 'Science Sage', 'ss'], ['tech-tower', 'TT_LESSON_INDEX', 'Tech Tower', 'tt']]) {
 const R = path.join(__dirname, '..', dir) + '/';
 const html = fs.readFileSync(R + 'index.html', 'utf8');

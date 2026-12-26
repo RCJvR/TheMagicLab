@@ -1,0 +1,34 @@
+    <div class="sim c-green" id="sim-rock">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="rk-svg" viewBox="0 0 380 280" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><label class="ctl-l" for="rk-f" id="rk-fl"></label><input class="slider" id="rk-f" type="range" min="20" max="180" step="10" value="120"></div>
+          <div class="bubble" id="rk-sum"></div>
+          <button class="btn" type="button" id="rk-go" data-t="rkGo"></button>
+        </div>
+      </div>
+      <div class="s-fb info" id="rk-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-lab">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme id="lv-box"></div>
+        <div class="controls">
+          <div class="seg" id="lv-k"></div>
+          <div><label class="ctl-l" for="lv-p" id="lv-pl"></label><input class="slider" id="lv-p" type="range" min="20" max="80" step="5" value="50"></div>
+          <div><label class="ctl-l" for="lv-l" id="lv-ll"></label><input class="slider" id="lv-l" type="range" min="20" max="120" step="10" value="60"></div>
+          <div class="bubble" id="lv-sum"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="lv-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-class">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div id="cl-box"></div>
+    </div>

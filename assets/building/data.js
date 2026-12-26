@@ -97,8 +97,18 @@ window.ML_ROOMS = {
 ],
 };
 
-/* The rooms of the Tech Tower: Technology, Grades 8 and 9. Same form, with 'tt' at the end. The first part of the file name is the strand. */
+/* The rooms of the Tech Tower: Technology, Grades 7 to 9 (Grade 7: only the terms that are finished). Same form, with 'tt' at the end. The first part of the file name is the strand. */
 window.ML_TECH = {
+7: [
+ [
+  ["design/design-process", "What Is Technology?", "Wat Is Tegnologie?", "tt"],
+  ["design/drawing-ideas", "Drawing Your Ideas", "Teken Jou Idees", "tt"],
+  ["mechanical/levers", "Levers", "Hefbome", "tt"],
+  ["mechanical/linkages", "Linked Levers", "Gekoppelde Hefbome", "tt"],
+  ["mechanical/air-and-water-power", "Air and Water Power", "Lug- en Waterkrag", "tt"],
+  ["mechanical/jaws-of-life", "Project: Jaws of Life", "Projek: Reddings\u00adkake", "tt"]
+ ]
+],
 8: [
  [["structures/frame-structures-and-forces", "Frame Structures & Forces", "Raamstrukture & Kragte", "tt"]],
  [["processing/impact-of-technology", "The Impact of Technology", "Die Impak van Tegnologie", "tt"]],

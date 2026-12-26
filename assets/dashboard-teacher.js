@@ -2071,8 +2071,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
-            <h4>Four CAPS strands, Grades 8 and 9</h4>
-            <p>Tech Tower covers the CAPS Technology strands for Grades 8 and 9: <strong>Structures</strong> (frame structures, forces, technical drawing), <strong>Mechanical Systems &amp; Control</strong> (simple machines, gears, pulleys, hydraulics/pneumatics), <strong>Electrical Systems &amp; Control</strong> (circuits, Ohm's Law, electronic components, logic gates), and <strong>Processing</strong> (materials, packaging, the impact and bias of technology). Every lesson file is tagged with its strand, grade, term and lesson number in the header — for example "Grade 8 · Structures · Term 1 · Lesson 1" — so you can map a lesson directly onto your own CAPS pacing document.</p>
+            <h4>Four CAPS strands, Grades 7 to 9</h4>
+            <p>Tech Tower covers the CAPS Technology strands for Grades 7 to 9: <strong>Structures</strong> (frame structures, forces, technical drawing), <strong>Mechanical Systems &amp; Control</strong> (simple machines, gears, pulleys, hydraulics/pneumatics), <strong>Electrical Systems &amp; Control</strong> (circuits, Ohm's Law, electronic components, logic gates), and <strong>Processing</strong> (materials, packaging, the impact and bias of technology). Every lesson file is tagged with its strand, grade, term and lesson number in the header — for example "Grade 8 · Structures · Term 1 · Lesson 1" — so you can map a lesson directly onto your own CAPS pacing document.</p>
           </div>
           <div class="concept-block">
             <h4>The same four-part lesson shape, every time</h4>

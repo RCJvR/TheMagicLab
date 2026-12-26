@@ -98,8 +98,8 @@
         ['No robot for every learner?', 'The simulator lets the whole class code while groups take turns on the real hub.'],
         ['Built for WRO RoboMission', 'The missions practise line following, obstacles and colour zones.'],
         ['Best on a computer', 'Bluetooth to the hub needs Chrome or Edge on a laptop or desktop.']] },
-    'tech-tower': { name: 'The Tech Tower', grade: 'Grade 8–9', steps: [
-        ['Choose your grade and a lesson', 'Structures, mechanical systems, electrical systems and processing, in CAPS order.'],
+    'tech-tower': { name: 'The Tech Tower', grade: 'Grade 7–9', steps: [
+        ['Choose your grade and a lesson', 'Design, structures, mechanical systems, electrical systems and processing, in CAPS order.'],
         ['Read, explore, practise', 'The lesson comes first, one part at a time, then Explore (a simulation), Practice (a quiz) and Workbook. Contents jumps to any part; the coloured block at the top left takes you back to the Tech Tower. Answer every practice question and that lesson\'s room stays lit.'],
         ['Predict, then test', 'Say what you think will happen before you move a gear, a load or a switch.']],
       teach: [

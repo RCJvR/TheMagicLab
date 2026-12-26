@@ -1,0 +1,8 @@
+[
+  {text:'Hoekom gebruik reddingspanne hidrouliese gereedskap op ’n motorwrak?',opts:['Dit is stiller as ’n radio','Dit gee vinnig ’n groot, presiese krag','Dit werk sonder enige krag','Dit maak die motor ligter'],ans:1,exp:'Die vloeistof word nie saamgepers nie, en ’n dik suier gee ’n baie groot krag.'},
+  {text:'Watter een van hierdie is ’n spesifikasie wat jy kan toets?',opts:['Die kake moet mooi wees','Ek hou van rooi hefbome','Die kake moet ten minste 80 mm oopmaak','Reddingswerkers is dapper'],ans:2,exp:'Jy kan 80 mm meet, dus kan jy dit nagaan.'},
+  {text:'Watter tekening wys die presiese groottes wat jy nodig het om die dele uit te sny?',opts:['Die werkstekening met afmetings','Die eerste vryhandskets','’n Foto van regte reddingsgereedskap','Die perspektieftekening'],ans:0,exp:'Die werkstekening is in 2D, volgens skaal, en het al die afmetings.'},
+  {text:'In die model druk die spuit tussen die draaipunte en die punte. Watter klas hefboom is dit?',opts:['Eerste klas','Tweede klas','Dit is nie ’n hefboom nie','Derde klas'],ans:3,exp:'Die inspanning is in die middel, dus is dit ’n derdeklas-hefboom.'},
+  {text:'’n Model se kake voel veerkragtig. Wat is die waarskynlikste oorsaak?',opts:['Die hefbome is te lank','Daar is lug in die pyp','Die water is te koud','Die basis is te swaar'],ans:1,exp:'Lug word saamgepers. Maak die stelsel weer onder water vol, sonder borrels.'},
+  {text:'Hoekom verander jy net een ding op ’n slag as jy ’n model verbeter?',opts:['Om gom te spaar','Dit is ’n veiligheidsreël','Om te weet watter verandering gehelp het','Die onderwyser het min tyd'],ans:2,exp:'As jy twee dinge gelyk verander, kan jy nie sê watter een die verskil gemaak het nie.'}
+]

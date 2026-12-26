@@ -108,7 +108,7 @@
     { id: 'tool_oracle',       icon: '🔮', name: "Oracle's Apprentice",desc: 'Complete all AI Oracle lessons',                 criteria: { type: 'tool_lessons',   tool: 'ai-oracle',         value: 18  } },
     { id: 'tool_drawing',      icon: '📐', name: 'Master Draughtsman', desc: 'Complete all Drawing Druid constructions',       criteria: { type: 'tool_lessons',   tool: 'drawing-druid',     value: 134 } },
     { id: 'tool_science',      icon: '🔬', name: 'Renaissance Mind',   desc: 'Finish 5 science lessons', what: 'science', levels: [5, 15, 25, 50], criteria: { type: 'tool_lessons', tool: 'science-sage', value: 5 } },
-    { id: 'tool_tech',         icon: '🔧', name: 'Tech Titan',         desc: 'Complete all Tech Tower lessons',                criteria: { type: 'tool_lessons',   tool: 'tech-tower',        value: 14  } },
+    { id: 'tool_tech',         icon: '🔧', name: 'Tech Titan',         desc: 'Finish 14 Tech Tower lessons',                   criteria: { type: 'tool_lessons',   tool: 'tech-tower',        value: 14  } },
     { id: 'tool_robot',        icon: '🤖', name: 'Realm Conqueror',    desc: 'Complete all 4 Robot Realm challenges',          criteria: { type: 'tool_lessons',   tool: 'robot-realm',       value: 4   } },
     { id: 'tool_spike',        icon: '🐝', name: 'Spike Sorcerer',     desc: 'Run 20 programs in Spike Spellcaster',           criteria: { type: 'tool_code_runs', tool: 'spike-spellcaster', value: 20  } },
     { id: 'tool_model',        icon: '🧊', name: 'Model Maker',        desc: 'Export 10 models from Model Mage',               criteria: { type: 'tool_lessons',   tool: 'model-mage',        value: 10  } },

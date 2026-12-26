@@ -1,0 +1,8 @@
+[
+  {text:'Watter vraag vra tegnologie?',opts:['Hoekom gelei metaal hitte?','Hoe kan ons ’n pot maak wat nie jou hand brand nie?','Waarvan is metaal gemaak?','Watter metaal is die swaarste?'],ans:1,exp:'Tegnologie gebruik kennis om ’n probleem op te los. Die ander drie is wetenskapvrae.'},
+  {text:'Hoekom is ’n kleipot ook tegnologie?',opts:['Dit is baie oud','Dit is van grond gemaak','Mense het dit vir ’n doel ontwerp en gemaak','Dit gebruik elektrisiteit'],ans:2,exp:'Tegnologie is enigiets wat mense ontwerp en maak om in ’n behoefte of begeerte te voorsien.'},
+  {text:'Wat sê ’n ontwerpopdrag?',opts:['Wat jy gaan ontwerp, vir wie en hoekom','Hoeveel gom oor is','Watter leerder die hardste gewerk het','Presies hoe die klaar produk lyk'],ans:0,exp:'Die opdrag beskryf die taak. Dit gee nie die antwoord nie.'},
+  {text:'“Dit mag nie meer as R40 kos nie.” Wat is dit?',opts:['’n Ontwerpopdrag','’n Skets','’n Evaluering','’n Beperking'],ans:3,exp:'Geld is ’n perk waarbinne jy moet werk.'},
+  {text:'’n Graaf se handvatsel pas in jou hand en laat jou rug nie pyn nie. Watter woord beskryf dit?',opts:['Estetika','Ergonomie','Beperking','Besoedeling'],ans:1,exp:'Ergonomie beteken dat die produk by die menslike liggaam pas en maklik is om te gebruik.'},
+  {text:'’n Flits lyk pragtig, maar gaan af as jy dit skud. Wat is die beste oordeel?',opts:['Dit is ’n goeie ontwerp, want dit is mooi','Dit is ’n goeie ontwerp, want dit is nuut','Dit is nie geskik vir sy doel nie, want dit doen nie sy werk nie','Dit is net ’n beperking'],ans:2,exp:'Estetika is belangrik, maar die produk moet eers sy werk doen.'}
+]

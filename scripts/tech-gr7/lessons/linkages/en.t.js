@@ -1,0 +1,17 @@
+{
+  intro: 'Three activities: cut a branch with two tools, sort eight pairs of linked levers, and work four linkages.',
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+  s1tag: 'Explore 1 · Linked levers', s1title: 'Cut the Branch', s1how: 'The branch needs a force of 300 N. Your hands can squeeze with 100 N at most. Choose a tool and the place where you cut.',
+  s1predict: '<strong>Predict first:</strong> Can paper scissors ever cut this branch? <strong>Then test it.</strong>', s1aria: 'A cutting tool around a branch, seen from the side',
+  cuToolL: 'Tool', cuTool: [['sc', 'Paper scissors'], ['sh', 'Hedge shears']], cuD: d => `From the pivot to the branch: ${d} cm`, cuGo: 'Cut', cuPiv: 'PIVOT', cuSum: (e, m) => `Effort needed: <b>${e} N</b><br>MA = <b>${m}</b>`, cuStart: 'Choose a tool, move the branch and cut.',
+  cuOk: e => `<b>Snap!</b> The branch is through, and you used ${e} N.`, cuNo: (e, t) => `<b>Too hard.</b> You need ${e} N. ` + (t === 'sc' ? 'Move the branch closer to the pivot, or take the tool with the longer handles.' : 'Move the branch closer to the pivot.'),
+  s2tag: 'Explore 2 · Classes', s2title: 'Sort the Tools', s2how: 'Each tool is a pair of levers. Yellow is the pivot, red is the load, green is the effort. What is in the middle?',
+  s2predict: '<strong>Predict first:</strong> Which class do you think a stapler is? <strong>Then sort the tools.</strong>',
+  prBins: [['1', 'First class', 'green'], ['2', 'Second class', 'blue'], ['3', 'Third class', 'yellow']], prAsk: 'What is in the middle: the pivot, the load or the effort?',
+  prI: [['1', 'scissors', 'Scissors', 'The pivot is between your fingers and the paper.'], ['1', 'pliers', 'Pliers', 'The pivot is in the middle. The long handles and short jaws give a very strong grip.'], ['1', 'shears', 'Hedge shears', 'The pivot is between your hands and the twig.'], ['2', 'nut', 'Nutcracker', 'The nut (the load) is between the pivot and your hand.'], ['2', 'punch', 'Office punch', 'The hole is made between the pivot and the place where you press.'], ['3', 'stapler', 'Office stapler', 'You press between the pivot at the back and the staple at the front.'], ['3', 'tweezers', 'Tweezers', 'You squeeze between the pivot and the tips.'], ['3', 'tongs', 'Braai tongs', 'You squeeze between the pivot and the food at the tips.']],
+  prEnd: (p, n) => `${p} out of ${n} tools correct!`, prTip: 'Tools that must crush or cut are first or second class. Tools that must hold gently are third class.',
+  s3tag: 'Explore 3 · Linkages', s3title: 'Work the Linkages', s3how: 'Push with the green arrow. The red arrow shows what comes out. Yellow pivots are fixed, white ones move.',
+  s3predict: '<strong>Predict first:</strong> Which linkage turns a short push into a long movement? <strong>Then test all four.</strong>', s3aria: 'A linkage of bars and pivots',
+  lkK: [['rev', 'Reverse'], ['par', 'Parallel'], ['bell', 'Bell crank'], ['lift', 'Scissor lift']], lkD: d => `You push: ${d} mm`, lkSum: (d, o, r) => `In: <b>${d} mm</b><br>Out: <b>${o} mm</b> ${r}`, lkDir: { rev: 'the other way', par: 'the same way', bell: 'down', lift: 'up' },
+  lkFb: { rev: 'One fixed pivot in the middle: the output goes the opposite way.', par: 'The direction is reversed twice, so the output goes the same way as your push.', bell: 'The L-shape turns a push to the side into a movement down.', lift: 'All the crossed pairs open together, so the platform rises further than you push. You pay for that with a bigger force.' }
+}

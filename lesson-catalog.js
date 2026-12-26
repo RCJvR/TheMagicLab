@@ -6935,6 +6935,46 @@ window.ML_LESSON_CATALOG = {
   ],
   "tech-tower": [
     {
+      "group": "Grade 7 — Design Skills",
+      "lessons": [
+        {
+          "value": "What is technology?",
+          "label": "What is technology?",
+          "ref": "tt:7:design/design-process"
+        },
+        {
+          "value": "Drawing your ideas",
+          "label": "Drawing your ideas",
+          "ref": "tt:7:design/drawing-ideas"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Mechanical Systems",
+      "lessons": [
+        {
+          "value": "Levers",
+          "label": "Levers",
+          "ref": "tt:7:mechanical/levers"
+        },
+        {
+          "value": "Linked levers",
+          "label": "Linked levers",
+          "ref": "tt:7:mechanical/linkages"
+        },
+        {
+          "value": "Air and water power",
+          "label": "Air and water power",
+          "ref": "tt:7:mechanical/air-and-water-power"
+        },
+        {
+          "value": "Project: Jaws of Life",
+          "label": "Project: Jaws of Life",
+          "ref": "tt:7:mechanical/jaws-of-life"
+        }
+      ]
+    },
+    {
       "group": "Grade 8 — Structures",
       "lessons": [
         {

@@ -1,0 +1,8 @@
+[
+  {text:'Why do rescue teams use hydraulic tools on a wrecked car?',opts:['They are quieter than a radio','They give a large, exact force quickly','They work without any force','They make the car lighter'],ans:1,exp:'The liquid does not compress, and a wide plunger gives a very large force.'},
+  {text:'Which of these is a specification that you can test?',opts:['The jaws must be nice','I like red levers','The jaws must open at least 80 mm','Rescue workers are brave'],ans:2,exp:'You can measure 80 mm, so you can check it.'},
+  {text:'Which drawing shows the exact sizes that you need to cut out the parts?',opts:['The working drawing with dimensions','The first freehand sketch','A photo of a real rescue tool','The perspective drawing'],ans:0,exp:'The working drawing is in 2D, to scale, and has all the dimensions.'},
+  {text:'In the model the syringe pushes between the pivots and the tips. Which class of lever is this?',opts:['First class','Second class','It is not a lever','Third class'],ans:3,exp:'The effort is in the middle, so it is a third-class lever.'},
+  {text:'The jaws of a model feel springy. What is the most likely cause?',opts:['The levers are too long','There is air in the tube','The water is too cold','The base is too heavy'],ans:1,exp:'Air compresses. Fill the system again under water, without bubbles.'},
+  {text:'Why do you change only one thing at a time when you improve a model?',opts:['To save glue','It is a safety rule','To know which change helped','The teacher has little time'],ans:2,exp:'If you change two things at once, you cannot tell which one made the difference.'}
+]

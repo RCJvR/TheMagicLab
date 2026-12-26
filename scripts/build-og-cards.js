@@ -27,8 +27,8 @@ const TOOLS = [
   { id:'science-sage-af', name:'Science Sage', hue:7, grades:'Gr 4–12 · KABV & IEB', line:'Natuur-, Lewens- en Fisiese Wetenskappe met simulasies, oefenvrae en ’n werkboek.', af:true },
   { id:'math-magician', name:'Math Magician', hue:8, grades:'Gr 4–12 · CAPS', line:'Interactive mathematics for every grade: lessons, hands-on activities, practice and a workbook.' },
   { id:'spike-spellcaster', name:'Spike Spellcaster', hue:9, grades:'Gr 4–9 · WRO', line:'Code a LEGO® SPIKE Prime in Python or blocks, in the simulator or on the real robot.' },
-  { id:'tech-tower', name:'The Tech Tower', hue:10, grades:'Gr 8–9 · CAPS', line:'CAPS Technology, hands-on: structures, gears, hydraulics, circuits and logic gates.' },
-  { id:'tech-tower-af', name:'The Tech Tower', hue:10, grades:'Gr 8–9 · KABV', line:'KABV-Tegnologie, prakties: strukture, ratte, hidroulika, stroombane en logiese hekke.', af:true },
+  { id:'tech-tower', name:'The Tech Tower', hue:10, grades:'Gr 7–9 · CAPS', line:'CAPS Technology, hands-on: structures, gears, hydraulics, circuits and logic gates.' },
+  { id:'tech-tower-af', name:'The Tech Tower', hue:10, grades:'Gr 7–9 · KABV', line:'KABV-Tegnologie, prakties: strukture, ratte, hidroulika, stroombane en logiese hekke.', af:true },
   { id:'robot-realm', name:'Robot Realm', hue:11, grades:'Gr 8–12', line:'Program and simulate robots: motors, sensors, obstacles and line following.' },
   { id:'time-turner', name:'Time Turner', hue:12, grades:'Planning', line:'A weekly planner that fits school, homework, activities and rest into one real week.' },
 ];

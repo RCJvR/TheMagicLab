@@ -12,7 +12,7 @@
   if (!TOOL) return;
   MLResults.use(TOOL);
   // Each grade's block of lessons on the home page.
-  const SECTIONS = TOOL === 'tech-tower' ? '#gradeSection8, #gradeSection9' : '.grade-section';
+  const SECTIONS = TOOL === 'tech-tower' ? '#gradeSection7, #gradeSection8, #gradeSection9' : '.grade-section';
   const PREFIX = TOOL === 'tech-tower' ? 'tt' : 'ss';   // lesson ids in assignments
 
   const TXT = {

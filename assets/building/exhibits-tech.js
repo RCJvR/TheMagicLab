@@ -1,4 +1,4 @@
-/* The Magic Lab — the working exhibits in the Technology rooms (Tech Tower, Grades 8 and 9). See exhibits-7.js for the form. */
+/* The Magic Lab — the working exhibits in the Technology rooms (Tech Tower, Grades 7 to 9). See exhibits-7.js for the form. */
 (function () {
 'use strict';
 const { c, p, l, t, st, step, num, big, mix, INK, CREAM, SUN, RED, BLUE, GREEN, WOOD } = MLRooms.kit, E = MLRooms.exhibits, F = v => v.toFixed(1), TAU = Math.PI * 2;
@@ -15,6 +15,49 @@ function gear(x, y, R, n, a, f, dot) {
 const lamp = (x, y, k, R = 24) => (k ? c(x, y, R * (1.25 + k * .5), `rgba(255,220,110,${(k * .4).toFixed(2)})`) : '') + c(x, y, R, mix('#4a4d57', '#fff0a0', k), CREAM, 4) + p(`M${x - R * .7} ${y - R * .7}L${x + R * .7} ${y + R * .7}M${x + R * .7} ${y - R * .7}L${x - R * .7} ${y + R * .7}`, 'none', k > .3 ? '#8a5a08' : CREAM, 4);
 /* A switch in a horizontal wire: a gap of 48 between two contacts. */
 const sw = (x, y, on, n) => p(`M${x} ${y}L${x + (on ? 48 : 42)} ${y - (on ? 0 : 24)}`, 'none', on ? SUN : CREAM, 6) + c(x, y, 6, CREAM) + c(x + 48, y, 6, CREAM) + (n ? t(x + 24, y + 32, n, 24, on ? SUN : CREAM) : '');
+
+/* ── Grade 7 ── */
+E['design/design-process'] = { bg: '#4a2f42', on: 'magnifying-glass paper tape-measure paint wooden-chair', at(v) {
+  const i = step(v, 5), book = (x, y, w, h, f, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a})">${r(-w / 2, -h, w, h, f, 'rx="2"')}${r(-w / 2 + 3, -h + 5, w - 6, 3, CREAM)}</g>`, shelf = (s, w, f) => p('M100 214V96M240 214V96M100 154H240M100 212H240', f, s, w);
+  const pile = [book(84, 236, 66, 15, RED, 8), book(140, 238, 70, 16, BLUE, -14), book(206, 238, 64, 15, GREEN, 5), book(256, 236, 60, 14, SUN, -24), book(168, 220, 66, 15, '#b06ad0', 12)].join(''), row = [RED, BLUE, GREEN, SUN].map((f, k) => r(112 + k * 24, 108, 19, 44, f, 'rx="2"')).join('') + [BLUE, '#b06ad0', RED].map((f, k) => r(124 + k * 26, 164, 20, 46, f, 'rx="2"')).join('');
+  const art = [pile + st('magnifying-glass', 120, 70, 120), r(56, 60, 228, 180, CREAM, 'rx="4"') + p('M100 214V96M240 214V96M100 154H240M100 212H240', 'none', INK, 4) + p('M78 214V96M70 96H86M70 214H86M100 76H240M100 68V84M240 68V84', 'none', '#7a8794', 2) + t(170, 72, '600', 17, INK), r(20, 236, 300, 10, '#7a5a34') + shelf(WOOD, 13, 'none') + st('tape-measure', 252, 176, 60), r(20, 236, 300, 10, '#7a5a34') + shelf(WOOD, 13, 'none') + row + arrow(170, 40, 170, 88, 12, SUN), r(20, 236, 300, 10, '#7a5a34') + shelf('#2f8f83', 15, 'none') + row + p('M284 82l12 13l26 -32', 'none', '#8fe08a', 9)][i];
+  return [art + t(170, 34, i + 1 + ' / 5', 26, SUN) + (i === 3 ? '' : ''),
+    ['Investigate: the books lie on the floor. Who uses them, and how many are there?', 'Design: sketch a shelf, choose its size and choose the material.', 'Make: measure, cut and join the wood according to the plan.', 'Evaluate: load the shelf with books. Does it stay up?', 'Communicate: the shelf is finished. Show it and explain how you solved the problem.'][i],
+    ['Ondersoek: die boeke lê op die vloer. Wie gebruik hulle, en hoeveel is daar?', 'Ontwerp: skets ’n rak, kies die grootte en kies die materiaal.', 'Maak: meet, sny en las die hout volgens die plan.', 'Evalueer: laai die rak vol boeke. Bly dit staan?', 'Kommunikeer: die rak is klaar. Wys dit en verduidelik hoe jy die probleem opgelos het.'][i]]; } };
+
+E['design/drawing-ideas'] = { bg: '#28364a', on: 'paper protractor tape-measure solid-shapes paint', at(v) {
+  const vx = 40 + v * 260, vy = 78, F = [[116, 146], [224, 146], [224, 246], [116, 246]], k = .44, B = F.map(q => [q[0] + (vx - q[0]) * k, q[1] + (vy - q[1]) * k]), R = vx > 224, L = vx < 116;
+  return [l(10, vy, 330, vy, 2, '#5d7391') + F.map((q, i) => i === 3 && !L ? '' : i === 2 && !R ? '' : l(q[0], q[1], vx, vy, 1.6, '#9fb3cc')).join('') + poly([F[0], F[1], B[1], B[0]], '#ffd98a', CREAM, 3) + (R ? poly([F[1], F[2], B[2], B[1]], '#9a5f22', CREAM, 3) : '') + (L ? poly([F[0], F[3], B[3], B[0]], '#9a5f22', CREAM, 3) : '') + poly(F, '#d99a45', CREAM, 4) + p('M170 146V246M116 180H224', 'none', '#a86c25', 4) + c(vx, vy, 9, SUN) + c(vx, vy, 16, 'none', SUN, 3),
+    R ? 'The vanishing point is on the right. You see the front, the top and the right side of the crate.' : L ? 'The vanishing point is on the left. You see the front, the top and the left side of the crate.' : 'The vanishing point is behind the crate. You see only the front and the top.',
+    R ? 'Die verdwynpunt is regs. Jy sien die voorkant, die bokant en die regterkant van die krat.' : L ? 'Die verdwynpunt is links. Jy sien die voorkant, die bokant en die linkerkant van die krat.' : 'Die verdwynpunt is agter die krat. Jy sien net die voorkant en die bokant.']; } };
+
+E['mechanical/levers'] = { bg: '#23403f', on: 'wheelbarrow spade balance-scale cutlery bicycle', at(v) {
+  const q = 6 - step(v, 9) * .5, a = q / 10, ef = 60 * a / (1 - a), X = x => 30 + 28 * x, y = 188, fx = X(q), h = 20 + ef * .75, s = ef > 61 ? 0 : ef < 59 ? 2 : 1; // the beam is 10 parts long
+  return [r(26, y - 7, 288, 14, WOOD, 'rx="4"') + poly([[fx, y + 8], [fx - 24, y + 56], [fx + 24, y + 56]], SUN) + l(16, y + 58, 324, y + 58, 4, '#6d8583') + r(24, y - 65, 58, 58, RED, 'rx="4"') + t(53, y - 28, '60 N', 21, CREAM) + arrow(300, y - 14 - h, 300, y - 11, 11, '#8fe08a') + t(286, Math.max(34, y - 28 - h), Math.round(ef) + ' N', 28, '#8fe08a') + t(170, 38, '× ' + num(60 / ef), 30, SUN),
+    `The load is 60 N and you push with ${Math.round(ef)} N. ` + ['The fulcrum is far from the load, so you must push harder than the load.', 'The fulcrum is in the middle, so the two forces are equal.', `The fulcrum is close to the load. Your force becomes ${num(60 / ef)} times bigger.`][s],
+    `Die las is 60 N en jy druk met ${Math.round(ef)} N. ` + ['Die draaipunt is ver van die las, dus moet jy harder druk as die las.', 'Die draaipunt is in die middel, dus is die twee kragte gelyk.', `Die draaipunt is naby die las. Jou krag word ${num(60 / ef)} keer groter.`][s]]; } };
+
+E['mechanical/linkages'] = { bg: '#3d2f24', on: 'cutlery spring nail toy-car robot', at(v) {
+  const a = (14 + v * 48) * Math.PI / 180, L = 100, w = L * Math.cos(a), h = L * Math.sin(a), n = 2, x = 170 - w / 2, y = 262, hh = n * h; let s = '';
+  for (let i = 0; i < n; i++) { const Y = y - i * h; s += l(x, Y, x + w, Y - h, 11, STEEL) + l(x + w, Y, x, Y - h, 11, '#7f8fa1'); }
+  for (let i = 0; i <= n; i++) s += c(x, y - i * h, 7, SUN) + c(x + w, y - i * h, 7, SUN) + (i < n ? c(170, y - i * h - h / 2, 7, SUN) : '');
+  return [r(20, y + 6, 300, 12, '#6b5138') + s + r(112, y - hh - 20, 116, 12, WOOD, 'rx="3"') + st('toy-car', 138, y - hh - 78, 64) + arrow(x - 62, y - 8, x - 14, y - 8, 9, '#8fe08a') + arrow(x + w + 62, y - 8, x + w + 14, y - 8, 9, '#8fe08a') + l(300, y, 300, y - hh, 4, SUN),
+    `One push at the bottom lifts the car. The arms stand at ${Math.round(14 + v * 48)}° and the platform is ${Math.round(hh)} mm high.`,
+    `Een stoot onderaan lig die motor op. Die arms staan teen ${Math.round(14 + v * 48)}° en die platform is ${Math.round(hh)} mm hoog.`]; } };
+
+E['mechanical/air-and-water-power'] = { bg: '#1f3a55', on: 'water measuring-jug truck tractor car', at(v) {
+  const d = v * 80, D = d / 5, y = 236, x1 = 66, x2 = 236, W = '#4db4f2'; // the wide plunger has five times the area of the narrow one
+  return [r(x1 - 15, 116 + d, 30, y - 116 - d, W) + r(x2 - 64, 190 - D, 128, y - 190 + D, W) + r(x1, y - 12, x2 - x1, 12, W) + p(`M${x1 - 17} 104V${y + 2}H${x2 + 66}V150M${x1 + 17} 104V${y - 14}H${x2 - 66}V150`, 'none', CREAM, 5) + r(x1 - 14, 108 + d, 28, 10, STEEL) + r(x1 - 5, 64 + d, 10, 46, STEEL) + r(x1 - 20, 58 + d, 40, 9, STEEL, 'rx="3"') + arrow(x1, 14 + d, x1, 54 + d, 9, '#8fe08a') + r(x2 - 62, 180 - D, 124, 12, STEEL) + st('car', x2 - 54, 86 - D, 108) + t(x1 + 24, 60 + d, '1 N', 26, '#8fe08a', 'start') + t(x2, 58, '5 N', 34, SUN) + t(x2, 282, '× 5', 24, SUN) + arrow(x2 + 74, 146, x2 + 74, 106, 12, SUN),
+    d < 1 ? 'Water links a narrow plunger to a wide one. Push the narrow one down.' : `You pushed ${Math.round(d)} mm down and the car rose ${num(D)} mm. The force is five times as big, but the distance is five times as small.`,
+    d < 1 ? 'Water koppel ’n smal suier aan ’n breë een. Druk die smal een af.' : `Jy het ${Math.round(d)} mm afgedruk en die motor het ${num(D)} mm gestyg. Die krag is vyf keer so groot, maar die afstand is vyf keer so klein.`]; } };
+
+E['mechanical/jaws-of-life'] = { bg: '#4a2320', on: 'car truck alarm stopwatch water', at(v) {
+  const a = .03 + v * .3, P = [[96, 128], [96, 172]], at = (d, k) => [96 + d * Math.cos(a), P[k][1] + (k ? 1 : -1) * d * Math.sin(a)], w = Math.round(v * 130); let s = r(2, 104, 100, 92, '#c9372a', 'rx="10"') + r(14, 118, 48, 22, '#8d1f16', 'rx="4"') + p('M4 214Q50 236 60 196', 'none', '#e8eef4', 9);
+  const m = [at(64, 0), at(64, 1)]; s += r(m[0][0] - 13, m[0][1], 26, m[1][1] - m[0][1], '#4db4f2') + p(`M${F(m[0][0] - 15)} ${F(m[0][1])}V${F(m[1][1])}M${F(m[0][0] + 15)} ${F(m[0][1])}V${F(m[1][1])}`, 'none', CREAM, 4);
+  [0, 1].forEach(k => { const b = at(140, k), e = at(200, k), z = k ? 1 : -1; s += l(96, P[k][1], b[0], b[1], 25, '#c4cdd8') + poly([[b[0], b[1] - 12], [b[0], b[1] + 12], [e[0], e[1] - z * 10], [e[0] + 6, e[1] - z * 16], [b[0] + 10, b[1] - z * 16]], '#8d99a8') + c(96, P[k][1], 9, SUN) + c(...m[k], 7, INK); });
+  return [s + l(318, at(200, 0)[1] + 6, 318, at(200, 1)[1] - 6, 4, SUN) + t(170, 40, w * 5 + ' mm', 30, SUN),
+    v < .05 ? 'The jaws are closed. Rescuers push the thin tips into the gap of a jammed car door.' : `The liquid pushes the arms apart. The tips are now ${w * 5} mm apart, and the door is forced open.`,
+    v < .05 ? 'Die kake is toe. Redders druk die dun punte in die gleuf van ’n motordeur wat vassit.' : `Die vloeistof druk die arms uitmekaar. Die punte is nou ${w * 5} mm uitmekaar, en die deur word oopgedwing.`]; } };
 
 /* ── Grade 8 ── */
 E['structures/frame-structures-and-forces'] = { bg: '#22364a', on: 'pylon bicycle house spade wooden-chair', at(v) {

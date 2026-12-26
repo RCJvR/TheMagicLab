@@ -1,0 +1,4 @@
+{ "dir": "design", "slug": "design-process", "num": 1, "term": 1, "bodyClass": "third-yellow", "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"],
+  "strand": { "en": "Design Skills", "af": "Ontwerpvaardighede" },
+  "checks": "{ 0: [0, 1], 1: [2, 3], 2: [4, 5] }"
+}

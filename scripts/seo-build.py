@@ -84,7 +84,7 @@ def og_image(rel):
     # bump a card's number after re-rendering it, so WhatsApp and Facebook fetch the new image
     v = CARD_VERSION.get(tool, 3)
     return SITE + '/assets/og/' + tool + '.png' + ('?v=' + str(v) if v else '')
-CARD_VERSION = {}  # by card id; cards not named here are at 3 (December 2026: new logo and tool drawings)
+CARD_VERSION = {'tech-tower': 4, 'tech-tower-af': 4}  # by card id; cards not named here are at 3 (December 2026: new logo and tool drawings)
 ORG = {'@type': 'Organization', 'name': 'The Magic Lab', 'url': SITE + '/',
        'logo': SITE + '/assets/logo-prism.svg'}
 CHECK = '--check' in sys.argv
@@ -120,8 +120,8 @@ PAGES = {
 HUBS = {
     'science-sage/index.html': ('Science Sage — CAPS Natural & Physical Sciences, Grades 4–12',
                                 'Interactive science lessons for Grades 4–12, aligned to CAPS (NSC) and IEB: Natural Sciences, Physics and Chemistry, each with simulations, practice questions and a workbook, in English and Afrikaans.'),
-    'tech-tower/index.html': ('The Tech Tower — CAPS Technology for Grades 8 and 9',
-                              'CAPS-aligned Technology lessons for Grades 8 and 9: structures, mechanical systems, electrical systems and processing, with simulations and practice, in English and Afrikaans.'),
+    'tech-tower/index.html': ('The Tech Tower — CAPS Technology for Grades 7 to 9',
+                              'CAPS-aligned Technology lessons for Grades 7 to 9: design, structures, mechanical systems, electrical systems and processing, with simulations and practice, in English and Afrikaans.'),
     'drawing-druid/index.html': ('Drawing Druid — Engineering Graphics & Design (EGD), Grades 10–12',
                                  'Interactive Engineering Graphics & Design for Grades 10–12: step-by-step constructions, orthographic and isometric drawing, perspective, loci, solid geometry and the civil, mechanical and electrical drawings in the CAPS curriculum.'),
     'math-magician/index.html': ('Math Magician — CAPS Mathematics, Grades 4–12',

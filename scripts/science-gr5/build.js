@@ -20,8 +20,11 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 // scripts/science-gr6/build.js reuses this file: it sets SCIENCE_GRADE=6 and keeps its lessons in its own folder
 const GRADE = process.env.SCIENCE_GRADE || '5';
-const KIT = path.join(ROOT, 'scripts', 'science-gr' + GRADE);
-const TPL = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+// scripts/tech-gr7/build.js sets LESSON_TOOL=tech-tower: the same lesson page, in Tech Tower
+const TECH = process.env.LESSON_TOOL === 'tech-tower';
+const TOOL = TECH ? { tool: 'tech-tower', brand: 'Tech Tower', navicon: 'cog' } : { tool: 'science-sage', brand: 'Science Sage', navicon: 'microscope' };
+const KIT = path.join(ROOT, 'scripts', (TECH ? 'tech-gr' : 'science-gr') + GRADE);
+const TPL = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8').replace(/\r\n/g, '\n');
 
 const UI = {
   en: {
@@ -42,6 +45,12 @@ const UI = {
   }
 };
 
+Object.assign(UI.en, TOOL); Object.assign(UI.af, TOOL);
+if (TECH) {
+  UI.en.subject = `Grade ${GRADE} Technology`; UI.af.subject = `Graad ${GRADE} Tegnologie`;
+  UI.en.scoremsg = UI.en.scoremsg.replace('Super scientist!', 'You think like an engineer!'); UI.af.scoremsg = UI.af.scoremsg.replace('Jy is ’n super wetenskaplike!', 'Jy dink soos ’n ingenieur!');
+}
+
 function read(dir, f, fallback) {
   const p = path.join(dir, f);
   if (!fs.existsSync(p)) { if (fallback !== undefined) return fallback; throw new Error('missing ' + p); }
@@ -57,7 +66,7 @@ function build(slugDir) {
     const strand = meta.strand[lang];
     const vals = {
       LANG: lang,
-      PAGETITLE: m.title.replace(/<[^>]+>/g, '') + ' — ' + ui.subject + ' | Science Sage',
+      PAGETITLE: m.title.replace(/<[^>]+>/g, '') + ' — ' + ui.subject + ' | ' + ui.brand,
       CSS: read(dir, 'style.css', meta.css || ''),
       HEAD: (meta.head || []).map(src => '\n<script src="' + src + '"></script>').join(''),
       STRAND: strand,
@@ -71,17 +80,17 @@ function build(slugDir) {
       SIMS: sims,
       QUESTIONS: read(dir, lang + '.quiz.js').replace(/;$/, ''),
       CHECKS: meta.checks || '{ 0: [0, 1], 1: [2, 3], 2: [4, 5] }', // which question stands after which section: only ask what has been taught by then
-      LAYOUT: (GRADE === '7' ? ['building/data', 'building/exhibits-7', 'building/lesson', 'posters/lesson'] : ['album/data', 'album/lesson', 'posters/lesson']).map(x => `\n<script src="/assets/${x}.js"></script>`).join('')
+      LAYOUT: (GRADE === '7' ? ['building/data', TECH ? 'building/exhibits-tech' : 'building/exhibits-7', 'building/lesson', 'posters/lesson'] : ['album/data', 'album/lesson', 'posters/lesson']).map(x => `\n<script src="/assets/${x}.js"></script>`).join('')
     };
     let html = TPL.replace(/\{\{UI\.(\w+)\}\}/g, (_, k) => { if (!(k in ui)) throw new Error('UI.' + k); return ui[k]; });
     // single pass so inserted content is never re-scanned for placeholders
     html = html.replace(/\{\{([A-Z]+)\}\}/g, (_, k) => { if (!(k in vals)) throw new Error(k); return vals[k]; });
-    const outDir = path.join(ROOT, 'science-sage', 'gr' + GRADE, meta.dir);
+    const outDir = path.join(ROOT, ui.tool, 'gr' + GRADE, meta.dir);
     fs.mkdirSync(outDir, { recursive: true });
     const out = path.join(outDir, meta.slug + (lang === 'af' ? '.af.html' : '.html'));
     // keep the seo-build.py block if the page was already processed
     if (fs.existsSync(out)) {
-      const old = fs.readFileSync(out, 'utf8');
+      const old = fs.readFileSync(out, 'utf8').replace(/\r\n/g, '\n'); // Git gives these files Windows line endings
       const seo = old.match(/<!-- ml-seo:[\s\S]*?<!-- \/ml-seo -->\n?/);
       const flag = old.match(/<script>window\.ML\w+ = true;<\/script>/);
       if (seo) html = html.replace(/(<title>.*<\/title>\n)/, (_, t) => t + seo[0]);
