@@ -80,3 +80,4 @@ html.mlp-album .mlp-ft :is(button,.mlp-go){min-height:50px;font-size:17px}
 html.mlp.mlp-album .lesson-title{font-size:42px!important}html.mlp.mlp-album .lesson-body>h2,html.mlp.mlp-album #tab-explore .sim h2{font-size:29px!important}html.mlp.mlp-album .lesson-body :is(p,ul,ol,li){font-size:19px!important}html.mlp.mlp-album .lesson-body .big-idea{font-size:22px!important}
 html.mlp-album .fact .ic{flex-basis:72px;width:72px;height:72px}html.mlp-album .fact .al-ic{flex-basis:62px;width:62px;height:62px;margin:0 5px}html.mlp-album .try-box{padding:20px}html.mlp-album .try-box h3{font-size:26px;overflow-wrap:anywhere;hyphens:auto}}
 @media(prefers-reduced-motion:reduce){.al *{transition:none!important;animation:none!important}}
+html.mlp.mlp-album .lesson-body .g4-btn[aria-pressed=true] span{color:inherit!important}

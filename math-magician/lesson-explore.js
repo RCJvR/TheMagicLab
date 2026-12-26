@@ -8,6 +8,11 @@
  * the topic (from explore-data.js) with a short predict-then-check task to do
  * there.
  *
+ * "One step at a time" (worked examples): the numbered steps of a worked example
+ * appear one by one with a "Next step" button, so the learner can work out the
+ * next line before seeing it. A switch shows every step at once; the choice is
+ * remembered (localStorage "mm-steps"). Checked by scripts/check-steps.js.
+ *
  * A grade page calls MMExplore.decorate({ grade, topic, lang, panel }) at the
  * end of renderLesson(). Uses MMHelp (levels, solutions) and MMAnswer. */
 (function () {
@@ -58,11 +63,13 @@
     en: { first: 'Have a go first', firstSub: 'Answer this before you read. A wrong guess is fine: the lesson shows you why.',
           check: 'Check', placeholder: 'Your answer…', right: 'Right! Read on to see why it works.',
           wrong: a => `The answer is <strong>${a}</strong>. Read the lesson below to see why.`, sol: 'Show the worked solution',
-          explore: 'Explore it', open: name => `Open the ${name} ↗` },
+          explore: 'Explore it', open: name => `Open the ${name} ↗`,
+          next: 'Next step', again: 'Start again', steps: 'One step at a time', of: (n, m) => `Step ${n} of ${m}` },
     af: { first: 'Probeer dit eers', firstSub: 'Beantwoord dit voor jy lees. \'n Verkeerde raaiskoot is reg so: die les wys jou hoekom.',
           check: 'Gaan na', placeholder: 'Jou antwoord…', right: 'Reg! Lees verder om te sien hoekom dit werk.',
           wrong: a => `Die antwoord is <strong>${a}</strong>. Lees die les hieronder om te sien hoekom.`, sol: 'Wys die uitgewerkte oplossing',
-          explore: 'Verken dit', open: name => `Maak die ${name} oop ↗` }
+          explore: 'Verken dit', open: name => `Maak die ${name} oop ↗`,
+          next: 'Volgende stap', again: 'Begin weer', steps: 'Een stap op \'n slag', of: (n, m) => `Stap ${n} van ${m}` }
   };
 
   // The easiest question that is quick to answer: knowledge or routine, multiple choice first.
@@ -165,11 +172,62 @@
     list.forEach(([id, opt]) => { const el = MMVis.build(id, opt || {}, o.lang); if (top) top.before(el); else body.append(el); });
   }
 
+  // ── Worked examples, one step at a time ──
+  const seen = {}; // how many steps of each example are open, kept while the page is open (also when the language changes)
+  let choice = null;
+  const stepwise = () => {
+    if (choice === null) { try { choice = localStorage.getItem('mm-steps') || 'on'; } catch (e) { choice = 'on'; } }
+    return choice !== 'off';
+  };
+
+  function stepExamples(o, body, L) {
+    const boxes = [];
+    body.querySelectorAll('.example-box').forEach((box, at) => {
+      const kids = [...box.children], first = kids.findIndex(k => k.classList.contains('example-step'));
+      if (first < 0 || (kids[first].querySelector('.step-num') || {}).textContent !== '1') return; // a list of mistakes has crosses, not numbers
+      const groups = []; // a step, with the drawing or sum that follows it
+      kids.slice(first).forEach(k => { if (k.classList.contains('example-step')) groups.push([k]); else groups[groups.length - 1].push(k); });
+      const n = groups.length, key = o.grade + ':' + o.topic.id + ':' + at;
+      if (n < 2) return;
+      const bar = document.createElement('div');
+      bar.className = 'sbs';
+      bar.innerHTML = `<button type="button" class="sbs-next"></button><span class="sbs-count" role="status"></span>
+        <button type="button" class="sbs-switch" role="switch"><i aria-hidden="true"></i><span>${L.steps}</span></button>`;
+      box.append(bar);
+      const next = bar.querySelector('.sbs-next'), count = bar.querySelector('.sbs-count'), sw = bar.querySelector('.sbs-switch');
+      const show = fresh => {
+        const on = stepwise(), open = on ? Math.min(seen[key] || 1, n) : n;
+        groups.forEach((g, i) => g.forEach(k => { k.classList.toggle('sbs-wait', i >= open); k.classList.toggle('sbs-new', !!fresh && i === open - 1); }));
+        next.hidden = count.hidden = !on;
+        next.textContent = open < n ? L.next : L.again;
+        next.classList.toggle('sbs-again', open >= n);
+        count.textContent = L.of(open, n);
+        sw.setAttribute('aria-checked', on);
+      };
+      next.addEventListener('click', () => {
+        const open = seen[key] || 1;
+        seen[key] = open < n ? open + 1 : 1;
+        show(open < n);
+        (open < n ? bar : box).scrollIntoView({ block: 'nearest' });
+      });
+      sw.addEventListener('click', () => {
+        choice = stepwise() ? 'off' : 'on';
+        try { localStorage.setItem('mm-steps', choice); } catch (e) { /* the choice still holds for this visit */ }
+        if (choice === 'on') seen[key] = 1;
+        boxes.forEach(f => f());
+        sw.scrollIntoView({ block: 'nearest' }); // the switch has moved with the steps above it
+      });
+      boxes.push(show);
+      show();
+    });
+  }
+
   window.MMExplore = {
     decorate(o) {
       const panel = o.panel, L = TXT[o.lang] || TXT.en;
       const body = panel.querySelector('.lesson-body');
       if (!body || !o.topic) return;
+      stepExamples(o, body, L);
       const ex = exploreCard(o, L);
       if (ex) body.after(ex);
       const token = panel._exToken = {};
