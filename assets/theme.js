@@ -525,7 +525,7 @@
     var btn = document.querySelector('.ml-theme-toggle');
     if (!btn || btn.classList.contains('is-floating')) return;
     var bar = btn.closest('header, nav');
-    if (!bar) return;
+    if (!bar || bar.hasAttribute('data-ml-keep-theme')) return; // a bar that has several lines anyway keeps it: the corner is full there
     var withIt = bar.getBoundingClientRect().height;
     btn.style.display = 'none';
     var without = bar.getBoundingClientRect().height;
