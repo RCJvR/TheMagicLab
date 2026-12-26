@@ -449,6 +449,10 @@ const urlsToCache = [
   '/spike-spellcaster/index.html',
   '/spike-spellcaster/spike-python.js',
   '/spike-spellcaster/spike-ble.js',
+  '/spike-spellcaster/pictures.html',
+  '/spike-spellcaster/pictures.css',
+  '/spike-spellcaster/pictures.js',
+  '/spike-spellcaster/picture-levels.js',
 
   // ── Phase 1 additions ──────────────────────────────────────
   '/auth.js',
