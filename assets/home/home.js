@@ -71,7 +71,7 @@ const need = l => Promise.all(l.map(load));
 const FILES = {
   front: () => ['/assets/building/data.js'],
   album: () => ['/assets/album/data.js', '/assets/album/maths.js', '/lesson-results.js', '/math-magician/practice-results.js'],
-  building: () => ['/assets/building/data.js', `/assets/building/exhibits-${G}.js`, ...(G > 7 ? ['/assets/building/exhibits-tech.js'] : []), '/assets/building/code-kit.js', `/assets/building/exhibits-code-${G === 7 ? 7 : 8}.js`, ...(G > 7 ? ['/assets/building/exhibits-ai.js'] : []), '/assets/building/maths.js', '/assets/building/maths-kit.js', `/assets/building/exhibits-maths-${G}.js`, '/lesson-results.js', '/math-magician/practice-results.js'],
+  building: () => ['/assets/building/data.js', `/assets/building/exhibits-${G}.js`, '/assets/building/exhibits-tech.js', '/assets/building/code-kit.js', `/assets/building/exhibits-code-${G === 7 ? 7 : 8}.js`, ...(G > 7 ? ['/assets/building/exhibits-ai.js'] : []), '/assets/building/maths.js', '/assets/building/maths-kit.js', `/assets/building/exhibits-maths-${G}.js`, '/lesson-results.js', '/math-magician/practice-results.js'],
   posters: () => ['/assets/posters/drawings.js', '/assets/posters/topics.js', ...(role === 'student' ? ['/drawing-druid/chapter-manifest.js', '/assets/posters/lessons.js'] : []), '/assets/posters/shared.js']
 };
 
