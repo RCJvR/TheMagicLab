@@ -10,6 +10,7 @@ const W = {
   en: { tools: 'All tools', about: 'About', pricing: 'Pricing', other: 'Afrikaans', upgrade: 'Upgrade to Pro', signin: 'Sign in', skip: 'Skip to the tools', grade: 'Grade', any: 'All grades', choose: 'Choose a grade',
     pitch: 'Nineteen labs.<br>One browser tab.', sub: '<b>Maths, science, coding, design and robotics for Grades 4 to 12, in line with CAPS and IEB.</b> Nothing to install. Try everything free for 30 days, no card needed. Choose your grade to start.',
     w1: 'Grades 4 to 6', w2: 'Grades 7 to 9', w3: 'Grades 10 to 12', w1t: 'Every lesson wins a sticker for your album.', w2t: 'Every science, technology and coding lesson lights up a room.', w3t: 'Every topic is a poster that moves with you.',
+    k1: 'Grades 1 to 3', k1t: '<b>Picture Robot:</b> code with pictures, no reading needed. Free, no sign-in.', k1b: 'Play',
     notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', timer: 'Timer', teacher: 'Teacher dashboard', change: 'Change subjects', yours: 'Your subjects', two: 'Choose two to four.', save: 'Save', close: 'Close', open: 'Open', preview: 'Preview',
     theme: { dark: 'Dark', light: 'Light', prism: 'Prism' }, colours: t => 'Colours: ' + t, terms: 'Terms', privacy: 'Privacy', contact: 'Contact', hw: n => `Homework (${n})`, lv: (l, x) => `Level ${l}, ${x} XP`, days: n => n + ' days in a row',
     low: (n, g) => `All ${n} Grade ${g} tools`, all: g => g ? `Every Grade ${g} tool` : 'Every tool', only: g => `Grade ${g} only`, count: (n, a) => n === a ? a + ' tools' : `${n} of ${a} tools`,
@@ -21,6 +22,7 @@ const W = {
   af: { tools: 'Alle hulpmiddels', about: 'Oor ons', pricing: 'Pryse', other: 'English', upgrade: 'Gradeer op na Pro', signin: 'Meld aan', skip: 'Gaan na die hulpmiddels', grade: 'Graad', any: 'Alle grade', choose: 'Kies ’n graad',
     pitch: 'Negentien laboratoriums.<br>Een blaaieroortjie.', sub: '<b>Wiskunde, wetenskap, kodering, ontwerp en robotika vir Graad 4 tot 12, volgens KABV en IEB.</b> Niks om te installeer nie. Probeer alles 30 dae gratis, sonder ’n kaart. Kies jou graad om te begin.',
     w1: 'Graad 4 tot 6', w2: 'Graad 7 tot 9', w3: 'Graad 10 tot 12', w1t: 'Elke les wen ’n plakker vir jou album.', w2t: 'Elke wetenskap-, tegnologie- en kodeerles verlig ’n kamer.', w3t: 'Elke onderwerp is ’n plakkaat wat saam met jou beweeg.',
+    k1: 'Graad 1 tot 3', k1t: '<b>Picture Robot:</b> kodeer met prentjies, sonder om te lees. Gratis, sonder om aan te meld.', k1b: 'Speel',
     notebook: 'Notaboek', cards: 'Flitskaarte', tests: 'Toetse', timer: 'Tydhouer', teacher: 'Onderwyserpaneel', change: 'Verander vakke', yours: 'Jou vakke', two: 'Kies twee tot vier.', save: 'Stoor', close: 'Maak toe', open: 'Maak oop', preview: 'Voorskou',
     theme: { dark: 'Donker', light: 'Lig', prism: 'Prisma' }, colours: t => 'Kleure: ' + t, terms: 'Bepalings', privacy: 'Privaatheid', contact: 'Kontak', hw: n => `Huiswerk (${n})`, lv: (l, x) => `Vlak ${l}, ${x} XP`, days: n => n + ' dae na mekaar',
     low: (n, g) => `Al ${n} hulpmiddels vir Graad ${g}`, all: g => g ? `Elke hulpmiddel vir Graad ${g}` : 'Elke hulpmiddel', only: g => `Net Graad ${g}`, count: (n, a) => n === a ? a + ' hulpmiddels' : `${n} van ${a} hulpmiddels`,
@@ -43,6 +45,7 @@ const AF = {
   'science-sage': ['Wetenskap', 'Natuurwetenskappe vir Gr 4–9, en Lewenswetenskappe en Fisiese Wetenskappe vir Gr 10–12. Eksperimente, begrippe en inhoud volgens KABV.', 'Gr 4–12, KABV en IEB'],
   'math-magician': ['Wiskunde', 'Interaktiewe wiskunde oor die hele skoolkurrikulum. Algebra, meetkunde, trigonometrie en statistiek met visuele hulpmiddels en uitgewerkte voorbeelde.', 'Gr 4–12, KABV en IEB'],
   'spike-spellcaster': ['SPIKE-robotkodering', 'Kodeer ’n LEGO® SPIKE Prime in Python of blokke. Oefen in die ingeboude simuleerder, koppel dan jou eie spilpunt oor Bluetooth en laat jou kode op die regte robot loop. Gebou vir WRO RoboMission.', 'Gr 4–9, werk die beste op ’n rekenaar'],
+  'picture-robot': ['Kodeer met prentjies', 'Las prentjieblokke aanmekaar en laat die robot na die appel ry, verby die klippe en die bome. 60 raaisels, en ’n mat om self te bou. Jy hoef nie te kan lees nie.', 'Gr 1–3, gratis, sonder om aan te meld'],
   'tech-tower': ['Tegnologie', 'KABV Tegnologie, prakties. Raamstrukture, ratte en meganiese voordeel, hidroulika, stroombane, logiese hekke, en verwerking en materiale, met ’n interaktiewe simulasie vir elke les.', 'Gr 7–9, KABV'],
   'robot-realm': ['Robotsimuleerder', 'Programmeer en simuleer robotte in ’n 2D-arena. Skryf kode om motors te beheer, sensors te lees, hindernisse te vermy en lyne te volg. Geen hardeware nodig nie.', 'Gr 8–12, werk die beste op ’n rekenaar'],
   'time-turner': ['Weekbeplanner', '’n Weeklikse tydbeplanner. Beplan skool, huiswerk, aktiwiteite, etes, takies en rus, en druk dan ’n plan wat gebou is rondom wat die week werklik kortkom.', 'Elke graad'],
@@ -188,7 +191,7 @@ function list() {
     li.querySelector('h3 a').innerHTML = x[0]; li.querySelector('p').innerHTML = x[1]; li.querySelector('small').innerHTML = t.magic + ', ' + x[2]; const b = li.querySelector('.pv'); b.textContent = w.preview; b.setAttribute('aria-label', w.preview + ': ' + x[0].replace(/&shy;/g, '')); });
   $('#lvCount').textContent = w.count(n, all); $('.none').hidden = n > 0;
 }
-$('#tools').addEventListener('click', e => { const b = e.target.closest('[data-f]'), p = e.target.closest('.pv'); if (b) { fam = b.dataset.f; list(); } if (p) shot(p.closest('.li')); });
+$('#tools').addEventListener('click', e => { const b = e.target.closest('[data-f]'), p = e.target.closest('.li .pv'); if (b) { fam = b.dataset.f; list(); } if (p) shot(p.closest('.li')); });
 $('#tools').addEventListener('change', () => { only = F.only.checked; list(); });
 $('#lvReset').onclick = () => { fam = ''; F.curr.value = ''; F.free.checked = F.teach.checked = false; list(); };
 

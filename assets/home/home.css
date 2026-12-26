@@ -39,11 +39,14 @@ img,svg{display:block}
 .low{position:relative;display:flex;align-items:stretch;gap:4px 26px;padding:4px var(--pad);background:var(--bg)}.low a,.low button{min-height:54px;display:flex;align-items:center}.low .first{margin-right:auto;font-weight:700}.low .hw{font-weight:700}
 
 /* ── No grade yet: the three worlds side by side ── */
-.pitch{display:grid;grid-template-columns:1fr minmax(0,560px);align-items:end;gap:10px 40px;padding:18px var(--pad) 24px}.pitch h1{font-size:clamp(38px,4.6vw,74px);line-height:.98}.pitch p{margin:0;font-size:19px;color:var(--q)}.pitch p b{color:var(--tx)}
-.worlds{display:grid;grid-template-columns:repeat(3,1fr);height:min(66vh,640px);min-height:460px}
+.pitch{display:grid;grid-template-columns:1fr minmax(0,560px);align-items:end;gap:10px 40px;padding:10px var(--pad) 18px}.pitch h1{font-size:clamp(38px,4.6vw,74px);line-height:.98}.pitch p{margin:0;font-size:19px;color:var(--q)}.pitch p b{color:var(--tx)}
+.worlds{display:grid;grid-template-columns:repeat(3,1fr);height:min(60vh,640px);min-height:442px}
 .world{position:relative;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;color:#fff}
 .world>.art{position:relative;overflow:hidden}.world .art>svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .world .f{position:relative;padding:14px 24px 22px}.world .f h2{letter-spacing:0}.world p{margin:4px 0 14px;font-size:18px;font-weight:500;line-height:1.3}
+.kids{--s:84px;display:flex;align-items:center;gap:14px 32px;padding:14px var(--pad);background:#12b5c9;color:#101116}.kids .t{flex:1}.kids h2{white-space:nowrap;font:400 clamp(27px,2.7vw,40px)/1.05 "Chelsea Market"!important;letter-spacing:0!important}.kids p{margin:4px 0 0;font-size:18px;font-weight:500;line-height:1.3}
+.kids .path{position:relative;flex:none;width:calc(var(--s)*5);height:var(--s);border:6px solid #1f5a34;box-sizing:content-box;border-radius:16px;background:repeating-linear-gradient(90deg,#58b05f 0 var(--s),#4ba354 0 calc(var(--s)*2))}.kids .path>*{position:absolute;top:4px;width:calc(var(--s) - 8px);height:calc(var(--s) - 8px)}.kids .path svg{left:4px;rotate:90deg;transition:translate .9s cubic-bezier(.5,0,.3,1)}.kids .path img{right:4px}
+.kids:is(:hover,:focus-visible) .path svg{translate:calc(var(--s)*3) 0}.kids .go{flex:none;min-width:120px;height:66px;padding:0 26px;display:grid;place-items:center;background:#ffd23f;border-radius:14px;font:400 26px "Chelsea Market"}.kids:hover .go{outline:4px solid currentColor;outline-offset:-8px}
 .pick{display:flex;gap:8px}.pick button{flex:1;max-width:120px;height:66px;text-align:center;font-size:34px}.pick button:hover{outline:4px solid currentColor;outline-offset:-8px}
 .w1{background:#1f5a3a}.w1 .f{background:#12351f}.w1 .f h2{font:400 clamp(27px,2.7vw,40px)/1.05 "Chelsea Market"}.w1 .pick button{font-family:"Chelsea Market";background:#ffd23f;color:#101116;border-radius:14px}
 .w1 .art img{position:absolute;filter:drop-shadow(5px 7px 0 #0005);rotate:var(--r);transition:rotate .25s cubic-bezier(.3,1.7,.5,1)}.w1:hover .art img{rotate:0deg}
@@ -132,11 +135,13 @@ dialog.shot{width:min(900px,94vw)}dialog.shot img{width:100%;height:auto;aspect-
 @media(max-width:1100px){.m-off{display:none!important}}
 @media(max-width:1120px){.floor{grid-template-columns:1fr;gap:12px}.floor h2{display:flex;justify-content:space-between;align-items:center;gap:14px}.floor h2 :is(span,a){margin:0}.rooms{display:grid;grid-template-columns:repeat(4,1fr)}}
 @media(max-width:1000px){.pitch{grid-template-columns:1fr}.book{grid-template-columns:1fr;grid-auto-rows:minmax(240px,auto)}.page{border-radius:0!important}.list{grid-template-columns:1fr}}
-@media(max-width:860px){.top{flex-wrap:wrap}.gr{order:5;flex:1 0 100%}.gr .any{margin-left:auto}}
+@media(max-width:1100px){.kids{--s:62px}}
+@media(max-width:860px){.kids{--s:48px;gap:14px 22px}.kids .go{min-width:96px;padding:0 16px}.top{flex-wrap:wrap}.gr{order:5;flex:1 0 100%}.gr .any{margin-left:auto}}
 @media(max-width:700px){
 .p-off{display:none!important}.top{gap:2px 14px;padding:6px var(--pad)}.brand{font-size:17px}
 .pitch h1{font-size:40px}.pitch p{font-size:17px}
 .worlds{grid-template-columns:1fr;height:auto}.world{grid-template-rows:170px auto}.w2{grid-template-rows:200px auto}.world .f{padding:12px 16px 18px}.pick button{max-width:none;height:58px}.w2 .hs{left:4%;right:4%}.w2 .fl+.fl{display:none}
+.kids{--s:calc((100vw - 2*var(--pad) - 12px)/5);flex-wrap:wrap;padding:16px var(--pad) 18px}.kids .t{flex:1 0 100%}.kids .path{order:-1}.kids .go{flex:1;height:58px}
 .w1 .art img{width:27%!important;top:auto!important;bottom:8px}.w1 .art img:nth-of-type(1){left:3%!important}.w1 .art img:nth-of-type(2){left:37%!important;bottom:62px}.w1 .art img:nth-of-type(3){left:70%!important}.w1 .art img:nth-of-type(n+4){display:none}
 .hd,.sign{display:grid}.ns-card{grid-template-columns:1fr;padding:14px 16px}.book{padding:0;min-height:0;grid-auto-rows:auto}.page{padding:18px 12px 20px}.st{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}.s{grid-template-rows:auto auto;font-size:15px}.s .t{min-height:0}.pic{width:min(104px,100cqw)}
 .house{width:100%}.floor{padding:16px 12px 18px}.floor:last-child{padding-bottom:44px}.rooms{grid-template-columns:repeat(2,1fr);gap:16px 12px}.r{max-width:none}
