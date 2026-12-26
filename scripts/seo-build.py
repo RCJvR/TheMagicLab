@@ -76,7 +76,7 @@ SHARE_ONLY = {
 
 
 def og_image(rel):
-    if rel == 'spike-spellcaster/pictures.html': return SITE + '/assets/og/picture-robot.png?v=1'   # a screenshot of the page
+    if rel == 'spike-spellcaster/pictures.html': return SITE + '/assets/og/picture-robot.png?v=2'   # a screenshot of the page
     base = (rel.split('/')[1] if rel.startswith('tools/') else rel.split('/')[0]).replace('.html', '')
     tool = next((t for t in OG_CARDS if base == t or base.startswith(t + '-')), None)
     if not tool: return OG_IMAGE
@@ -115,7 +115,7 @@ PAGES = {
     'math-magician/calculator.html': ('Free online scientific calculator — Math Magician',
                                       'A free scientific calculator in the browser, laid out like the ones South African learners use in class and exams.'),
     'spike-spellcaster/pictures.html': ('Picture Robot: coding with picture blocks for Grades 1 to 3 | The Magic Lab',
-                                        'Drive a robot with picture blocks. 24 free puzzles for Grades 1 to 3, no reading and no sign-in needed, in English and Afrikaans.'),
+                                        'Drive a robot with picture blocks. 60 free puzzles for Grades 1 to 3, no reading and no sign-in needed, in English and Afrikaans.'),
     'wro-mat-planner/index.html': (None, None),
     'wro-mat-planner/junior.html': (None, None),
     'wro-mat-planner/elementary.html': (None, None),

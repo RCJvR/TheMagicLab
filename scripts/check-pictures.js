@@ -23,8 +23,8 @@ P.LEVELS.forEach((l, i) => {
   if (!l.max && b && b.length < n && !l.sol.includes('[')) no(i, `there is a shorter answer: ${b}`);
   if (n > 14) no(i, 'more than 14 blocks');
   if (l.start !== undefined && run(l, P.parse(l.start)) !== 'bump' && run(l, P.parse(l.start)) !== 'not finished') no(i, 'the program with a mistake works');
-  for (const s of ['a', 'b', 'c', 'w', 'x', 'y', 'z'].map(k => l[k]).concat(l.block)) if (s && !fs.existsSync(path.join(__dirname, '../assets/stickers', s + '.webp'))) no(i, 'no sticker called ' + s);
-  l.map.join('').replace(/[a-cw-z]/g, c => { if (!l[c]) no(i, 'nothing given for ' + c); });
+  for (const s of ['a', 'b', 'c', 'd', 'w', 'x', 'y', 'z'].map(k => l[k]).concat(l.block)) if (s && !fs.existsSync(path.join(__dirname, '../assets/stickers', s + '.webp'))) no(i, 'no sticker called ' + s);
+  l.map.join('').replace(/[a-dw-z]/g, c => { if (!l[c]) no(i, 'nothing given for ' + c); });
 });
 console.log(`${P.LEVELS.length} puzzles, ${bad} problems`);
 process.exit(bad ? 1 : 0);
