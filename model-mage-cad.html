@@ -4404,7 +4404,10 @@ function refreshExtrudePrompt() {
     const h = document.getElementById('ext-prompt-height');
     const sk = activeSketch();
     if (h && document.activeElement !== h) h.value = (sk && sk.extrudeHeight != null) ? sk.extrudeHeight : extH;
+    const opening = box.hidden;
     box.hidden = false;
+    // on a phone the question makes the drawing smaller: keep the whole drawing in sight
+    if (opening && touchOn && matchMedia('(max-width:768px)').matches) requestAnimationFrame(() => { if (!sketchInView()) fitSketch(); });
   } else {
     box.hidden = true;
   }
@@ -5218,11 +5221,22 @@ function updateTouchBar() {
 }
 
 // Bring the whole sketch into view
-function fitSketch() {
+function sketchBounds() {
   const pts = allPoints();
   for (const e of ents()) if (e.type === 'circle') pts.push([e.cx-e.r, e.cy-e.r], [e.cx+e.r, e.cy+e.r]);
-  if (!pts.length) { panX = panY = 0; zoom = 4; scheduleRender(); return; }
-  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (!pts.length) return null;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  return { x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys) };
+}
+function sketchInView() {
+  const b = sketchBounds(); if (!b) return true;
+  const [l, t] = wtoc(b.x0, b.y1), [r, d] = wtoc(b.x1, b.y0);
+  return l >= 0 && t >= 0 && r <= W() && d <= H();
+}
+function fitSketch() {
+  const b = sketchBounds();
+  if (!b) { panX = panY = 0; zoom = 4; scheduleRender(); return; }
+  const { x0, x1, y0, y1 } = b;
   zoom = Math.max(0.2, Math.min(W()*0.7/Math.max(x1-x0, 1), H()*0.5/Math.max(y1-y0, 1), 20));
   panX = -(x0+x1)/2*zoom; panY = (y0+y1)/2*zoom;
   scheduleRender();
