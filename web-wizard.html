@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
   <script src="/assets/vendor/lucide-1.56.0.min.js"></script>
   <script src="work-autosave.js"></script>
+  <script src="/assets/coding/explain.js"></script>
   <link rel="stylesheet" href="assets/magic-lab.css">
   <link rel="stylesheet" href="auth-modal.css">
   <script defer src="auth.js"></script>
@@ -2169,6 +2170,7 @@ paneSplit.addEventListener('pointerdown', e => {
   });
 
   prevBtn.style.visibility = 'hidden';
+  MLExplain(document.getElementById('webTutorialBox'));   // the code in the lessons explains itself, bit by bit
 })();
 
 // ── Init ──────────────────────────────────────────────────────────────────────
