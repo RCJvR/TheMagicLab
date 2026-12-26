@@ -30,11 +30,29 @@ MMHelp.add(12, 4, {
   ],
   "403": [
     ["K","m4:1","Start from the harder side.","Begin by die moeiliker kant.",["Work from the more complex side to the other side."],["Werk van die meer komplekse kant na die ander kant."]],
-    ["R","m4:0","Use sin 2A = 2 sin A cos A and 1 + cos 2A = 2cos²A.","Gebruik sin 2A = 2 sin A cos A en 1 + cos 2A = 2cos²A.",["2 sin A cos A / 2cos²A","= sin A/cos A = tan A"],["2 sin A cos A / 2cos²A","= sin A/cos A = tan A"]],
-    ["R","m4:1","Expand the square.","Brei die kwadraat uit.",["cos²A − 2 sin A cos A + sin²A","= 1 − sin 2A"],["cos²A − 2 sin A cos A + sin²A","= 1 − sin 2A"]],
+    ["R","m4:0","Use cos 2A = 1 − 2sin²A and sin 2A = 2 sin A cos A.","Gebruik cos 2A = 1 − 2sin²A en sin 2A = 2 sin A cos A.",["2sin²A/(2 sin A cos A)","= sin A/cos A = tan A"],["2sin²A/(2 sin A cos A)","= sin A/cos A = tan A"]],
+    ["R","m4:1","Expand the square first.","Brei eers die kwadraat uit.",["1 − (sin²A − 2 sin A cos A + cos²A) = 1 − (1 − 2 sin A cos A)","= 2 sin A cos A = sin 2A"],["1 − (sin²A − 2 sin A cos A + cos²A) = 1 − (1 − 2 sin A cos A)","= 2 sin A cos A = sin 2A"]],
     ["R","i:2","Expand and use sin²A + cos²A = 1.","Brei uit en gebruik sin²A + cos²A = 1.",["1 + 2 sin A cos A − 1","= sin 2A"],["1 + 2 sin A cos A − 1","= sin 2A"]],
     ["K","m4:3","Which one is sin 2A instead?","Watter een is eerder sin 2A?",["2 cos A sin A = sin 2A, not cos 2A"],["2 cos A sin A = sin 2A, nie cos 2A nie"]],
     ["C","i:","1 − cos 2A = 2sin²A.","1 − cos 2A = 2sin²A.",["2sin²A / (2 sin A cos A)","= sin A/cos A = tan A"],["2sin²A / (2 sin A cos A)","= sin A/cos A = tan A"]],
     ["P","i:1.26","Square sin θ + cos θ.","Kwadreer sin θ + cos θ.",["(sin θ + cos θ)² = sin²θ + cos²θ + 2 sin θ cos θ = 1 + sin 2θ = 1.6","θ acute → sin θ + cos θ > 0 → √1.6 ≈ 1.26"],["(sin θ + cos θ)² = sin²θ + cos²θ + 2 sin θ cos θ = 1 + sin 2θ = 1,6","θ skerp → sin θ + cos θ > 0 → √1,6 ≈ 1,26"]]
+  ],
+  "404": [
+    ["K","m4:1","sin and cos swap for 90°.","sin en cos ruil om by 90°.",["90° − x lies in quadrant 1, where sin is positive","sin(90° − x) = cos x"],["90° − x lê in kwadrant 1, waar sin positief is","sin(90° − x) = cos x"]],
+    ["K","m4:3","90° + x lies in quadrant 2.","90° + x lê in kwadrant 2.",["cos becomes sin, and cos is negative in quadrant 2","cos(90° + x) = −sin x"],["cos word sin, en cos is negatief in kwadrant 2","cos(90° + x) = −sin x"]],
+    ["R","i:1/2","300° = 360° − 60°.","300° = 360° − 60°.",["cos(360° − 60°) = cos 60°","= 1/2"],["cos(360° − 60°) = cos 60°","= 1/2"]],
+    ["R","m4:3","Take away 360° first.","Trek eers 360° af.",["cos(540° + x) = cos(180° + x)","= −cos x"],["cos(540° + x) = cos(180° + x)","= −cos x"]],
+    ["C","i:-","Reduce every ratio to an angle of x.","Herlei elke verhouding na ’n hoek van x.",["sin(360° − x) = −sin x; sin(90° + x) = cos x; cos(−x) = cos x","−sin x · cos x ÷ cos x = −sin x"],["sin(360° − x) = −sin x; sin(90° + x) = cos x; cos(−x) = cos x","−sin x · cos x ÷ cos x = −sin x"]],
+    ["K","m4:1","180° − x lies in quadrant 2.","180° − x lê in kwadrant 2.",["tan is negative in quadrant 2","tan(180° − x) = −tan x"],["tan is negatief in kwadrant 2","tan(180° − x) = −tan x"]],
+    ["R","i:-1/2","120° = 180° − 60°.","120° = 180° − 60°.",["cos(180° − 60°) = −cos 60°","= −1/2"],["cos(180° − 60°) = −cos 60°","= −1/2"]]
+  ],
+  "405": [
+    ["K","m4:1","Divide 360° by the number in front of x.","Deel 360° deur die getal voor x.",["360° ÷ 2 = 180°","The + 3 only moves the graph up"],["360° ÷ 2 = 180°","Die + 3 skuif die grafiek net op"]],
+    ["R","m4:1","cos(90° + θ) = −sin θ.","cos(90° + θ) = −sin θ.",["Here θ = 3x","cos(3x + 90°) = −sin 3x"],["Hier is θ = 3x","cos(3x + 90°) = −sin 3x"]],
+    ["R","i:","Replace x with x + 90°.","Vervang x met x + 90°.",["y = sin(x + 90°)","= cos x"],["y = sin(x + 90°)","= cos x"]],
+    ["R","m4:1","sin x lies between −1 and 1.","sin x lê tussen −1 en 1.",["Smallest: 3(−1) − 2 = −5","Largest: 3(1) − 2 = 1"],["Kleinste: 3(−1) − 2 = −5","Grootste: 3(1) − 2 = 1"]],
+    ["R","i:","Replace x with x − 90°.","Vervang x met x − 90°.",["y = cos(x − 90°)","= sin x"],["y = cos(x − 90°)","= sin x"]],
+    ["K","m4:2","The amplitude is never negative.","Die amplitude is nooit negatief nie.",["Take the size of the number in front of cos x: 3"],["Neem die grootte van die getal voor cos x: 3"]],
+    ["R","i:","Reduce each term on its own.","Herlei elke term op sy eie.",["cos(x − 90°) = sin x","sin(x + 90°) = cos x","The sum is sin x + cos x"],["cos(x − 90°) = sin x","sin(x + 90°) = cos x","Die som is sin x + cos x"]]
   ]
 });

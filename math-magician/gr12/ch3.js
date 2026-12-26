@@ -31,7 +31,7 @@ MathMagician.registerChapter(3, {
             i = 0.09/12 = 0.0075; n = 240<br>
             <span class="math">F = 2000 · [(1.0075)²⁴⁰ − 1] / 0.0075</span><br>
             <span class="math">F = 2000 · [6.0092 − 1] / 0.0075</span><br>
-            <span class="math">F = 2000 · 667.89 ≈ R1 335 780</span></p>
+            <span class="math">F = 2000 · 667.887 ≈ R1 335 774</span></p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":320,"h":120,"view":[-0.6,-1.4,6.6,1.6],"pts":{"T0":[0,0],"T1":[1,0],"T2":[2,0],"T3":[3,0],"T4":[4.6,0],"T5":[5.8,0]},"nolab":["T0","T1","T2","T3","T4","T5"],"dots":["T0","T1","T2","T3","T4","T5"],"seg":[["T0","T3","ac"],[[3,0],[4.6,0],"ac dash"],["T4","T5","ac"]],"txt":[[0,-0.6,"0"],[1,-0.6,"1"],[2,-0.6,"2"],[3,-0.6,"3"],[4.6,-0.6,"239"],[5.8,-0.6,"240"],[1,0.5,"x","or"],[2,0.5,"x","or"],[3,0.5,"x","or"],[4.6,0.5,"x","or"],[5.8,0.5,"x","or"],[3,-1.25,"months","mu"],[5.8,1.25,"F = ?","gn"]],"cap":"Payments at the END of every month; F is the value on the day of the last payment"}'></div>
 
@@ -44,6 +44,9 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Payments at the end of each period form an ordinary annuity. When the payments are at the beginning, it is called an annuity due. The last lesson of this chapter covers those.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: How long must you save? R2 000 at the end of every month at 12% p.a. compounded monthly, to reach R150 000</div><div class="example-step"><span class="step-num">1</span><span>i = 0,12/12 = 0,01, so 150 000 = 2 000[(1,01)ⁿ − 1]/0,01.</span></div><div class="example-step"><span class="step-num">2</span><span>(1,01)ⁿ − 1 = 150 000 × 0,01 ÷ 2 000 = 0,75, so (1,01)ⁿ = 1,75.</span></div><div class="example-step"><span class="step-num">3</span><span>n = log 1,75 ÷ log 1,01 = 56,24.</span></div><div class="example-step"><span class="step-num">4</span><span>After 56 payments there is not enough yet, so 57 months are needed.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A sinking fund: a new machine will cost R240 000 in 5 years. Equal payments are made at the end of every year at 9% p.a.</div><div class="example-step"><span class="step-num">1</span><span>The payments must grow to F = 240 000, with i = 0,09 and n = 5.</span></div><div class="example-step"><span class="step-num">2</span><span>x = 240 000 × 0,09 ÷ (1,09⁵ − 1) = R40 102,19 every year.</span></div><div class="example-step"><span class="step-num">3</span><span>With a higher interest rate the money grows faster, so the payment gets smaller.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Future Value Annuity Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">F = x·[(1+i)ⁿ−1]/i — find F (accumulated savings) or x (required payment).</p>
@@ -149,6 +152,7 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: How many payments? A loan of R150 000 at 12% p.a. compounded monthly is repaid with R2 500 a month</div><div class="example-step"><span class="step-num">1</span><span>150 000 = 2 500[1 − (1,01)⁻ⁿ]/0,01.</span></div><div class="example-step"><span class="step-num">2</span><span>1 − (1,01)⁻ⁿ = 150 000 × 0,01 ÷ 2 500 = 0,6, so (1,01)⁻ⁿ = 0,4.</span></div><div class="example-step"><span class="step-num">3</span><span>−n = log 0,4 ÷ log 1,01 = −92,09, so n = 92,09.</span></div><div class="example-step"><span class="step-num">4</span><span>That is 93 payments: 92 full payments and a smaller last one.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Loan Repayment Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">P = x·[1−(1+i)⁻ⁿ]/i — find monthly payment, then outstanding balance after k payments.</p>
@@ -195,7 +199,7 @@ MathMagician.registerChapter(3, {
         { type: "mc", text: "Total interest paid on a loan = ", options: ["Principal × rate × time", "Total repayments − original loan amount", "Monthly payment × n", "Future value − present value"], answer: 1, topic: "Present value annuities & loan repayments" },
         { type: "input", text: "A loan of R450 000 is repaid with equal monthly instalments over 15 years at 12% p.a. compounded monthly. Calculate the outstanding balance immediately after the 100th payment (nearest rand).", answer: "296438", altAnswers: ["296437", "296437.82"], topic: "Present value annuities & loan repayments" },
         { type: "input", text: "A loan of R200 000 at 13% p.a. compounded monthly is repaid with monthly instalments of R3 000. Determine the minimum number of monthly payments required to settle the loan.", answer: "119", topic: "Present value annuities & loan repayments" },
-        { type: "input", text: "A car loan of R250 000 at 12% p.a. compounded monthly is repaid in equal monthly instalments over 5 years. How much interest is paid altogether, to the nearest rand?", answer: "83667", topic: "Present value annuities & loan repayments" }
+        { type: "input", text: "A car loan of R320 000 at 12% p.a. compounded monthly is repaid in equal monthly instalments over 5 years. How much interest is paid altogether, to the nearest rand?", answer: "107093", topic: "Present value annuities & loan repayments" }
       ]
     },
     {
@@ -207,7 +211,7 @@ MathMagician.registerChapter(3, {
         heading: "Simple growth, compound growth, and decay",
         sub: "Chapter 3 · Topic 3",
         body: `
-          <p>Before tackling annuities, Grade 12 revises and sharpens the distinction between <strong>simple</strong> and <strong>compound</strong> growth/decay — and clarifies how annuities differ from both (a single lump sum vs a stream of payments).</p>
+          <p>This lesson revises and sharpens the distinction between <strong>simple</strong> and <strong>compound</strong> growth/decay — and clarifies how annuities differ from both (a single lump sum vs a stream of payments).</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Simple growth/decay (linear)</div>
@@ -250,6 +254,8 @@ MathMagician.registerChapter(3, {
             <span class="math">A = 80000(1 − 0.15×4) = 80000(0.4) = R32 000</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two stages: R10 000 earns 8% p.a. simple interest for 2 years, and then 8% p.a. compound interest for 3 years</div><div class="example-step"><span class="step-num">1</span><span>Stage 1: A = 10 000(1 + 0,08 × 2) = R11 600.</span></div><div class="example-step"><span class="step-num">2</span><span>Stage 2 starts with R11 600: A = 11 600(1,08)³ = R14 612,66.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the rate of depreciation: a machine drops from R200 000 to R90 000 in 4 years on the reducing balance</div><div class="example-step"><span class="step-num">1</span><span>90 000 = 200 000(1 − i)⁴, so (1 − i)⁴ = 0,45.</span></div><div class="example-step"><span class="step-num">2</span><span>Take the fourth root: 1 − i = 0,45^(1/4) = 0,8190.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 0,1810, so the rate is 18,1% p.a.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Simple vs Compound Comparison Tool</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Compare simple and compound growth/decay on the same principal, rate, and time.</p>
@@ -386,7 +392,7 @@ MathMagician.registerChapter(3, {
       },
       questions: [
         { type: "mc", text: "The effective annual rate formula is:", options: ["i_eff = (1 + i_nom/m)^m − 1", "i_eff = i_nom × m", "i_eff = i_nom/m", "i_eff = m(1+i_nom)"], answer: 0, topic: "Comparing investment & loan options" },
-        { type: "mc", text: "9% p.a. compounded monthly gives an effective annual rate of approximately:", options: ["9%", "9.38%", "9.75%", "10.2%"], answer: 1, topic: "Comparing investment & loan options" },
+        { type: "mc", text: "15% p.a. compounded monthly gives an effective annual rate of approximately:", options: ["15%", "16.08%", "15.75%", "17.2%"], answer: 1, topic: "Comparing investment & loan options" },
         { type: "mc", text: "Before comparing two investment rates fairly, you should first:", options: ["Multiply both by the term", "Convert both to the same effective annual rate", "Always choose the higher nominal rate", "Ignore compounding frequency"], answer: 1, topic: "Comparing investment & loan options" },
         { type: "mc", text: "A pyramid scheme is unsustainable because:", options: ["It pays no interest at all", "Returns are paid from new investors' money, not real profit", "It always uses compound interest", "It is illegal to advertise"], answer: 1, topic: "Comparing investment & loan options" },
         { type: "input", text: "Find the effective annual rate for 12% p.a. compounded quarterly, to 2 decimal places (%).", answer: "12.55", altAnswers: ["12,55"], topic: "Comparing investment & loan options" },
@@ -424,14 +430,15 @@ MathMagician.registerChapter(3, {
             <div class="example-step"><span class="step-num">1</span><span>R100 000 at 1% per month, with no payments for 2 months: balance = 100 000(1,01)² = R102 010.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Repay over 12 months from the end of month 3: x = 102 010 × 0,01 ÷ (1 − 1,01⁻¹²) ≈ R9 063 per month.</span></div>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: R100 000 is borrowed at 9% p.a. compounded monthly. The first of 48 monthly payments is made 6 months after the loan is granted</div><div class="example-step"><span class="step-num">1</span><span>i = 0,09/12 = 0,0075.</span></div><div class="example-step"><span class="step-num">2</span><span>The first payment is at the end of month 6, so the annuity starts one period earlier — at the end of month 5. Grow the loan for 5 months: 100 000 × 1,0075⁵ = R103 806,72.</span></div><div class="example-step"><span class="step-num">3</span><span>103 806,72 = x[1 − 1,0075⁻⁴⁸]/0,0075 → x = R2 583,24.</span></div><div class="example-step"><span class="step-num">4</span><span>Check: without the deferral the payment would be R2 488,50 — deferring costs extra interest.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Grow the debt for one month <strong>fewer</strong> than the delay (5, not 6), because the present-value formula already assumes the first payment comes one period after its starting point.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: R100 000 is borrowed at 9% p.a. compounded monthly. The first of 48 monthly payments is made 6 months after the loan is granted</div><div class="example-step"><span class="step-num">1</span><span>i = 0,09/12 = 0,0075.</span></div><div class="example-step"><span class="step-num">2</span><span>The first payment is at the end of month 6, so the annuity starts one period earlier — at the end of month 5. Grow the loan for 5 months: 100 000 × 1,0075⁵ = R103 806,67.</span></div><div class="example-step"><span class="step-num">3</span><span>103 806,67 = x[1 − 1,0075⁻⁴⁸]/0,0075 → x = R2 583,23.</span></div><div class="example-step"><span class="step-num">4</span><span>Check: without the deferral the payment would be R2 488,50 — deferring costs extra interest.</span></div></div>          <div class="example-box"><div class="example-box-title">✏️ Example: Payments at the start: R800 at the beginning of every month for 3 years at 9% p.a. compounded monthly</div><div class="example-step"><span class="step-num">1</span><span>i = 0,09/12 = 0,0075 and n = 36.</span></div><div class="example-step"><span class="step-num">2</span><span>With payments at the end: F = 800[(1,0075)³⁶ − 1]/0,0075 = R32 922,17.</span></div><div class="example-step"><span class="step-num">3</span><span>Every payment earns one more month of interest: 32 922,17 × 1,0075 = R33 169,09.</span></div></div>
+<div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Grow the debt for one month <strong>fewer</strong> than the delay (5, not 6), because the present-value formula already assumes the first payment comes one period after its starting point.</span></div>
         `
       },
       questions: [
         { type: "mc", text: "R500 is paid at the BEGINNING of each month for 2 years at 12% p.a. compounded monthly. The future value is closest to:", options: ["R13 487", "R13 622", "R13 350", "R14 200"], answer: 1, topic: "Annuities due and deferred loans" },
         { type: "mc", text: "Other things being equal, which timing gives the larger future value?", options: ["Payments at the beginning of each period", "Payments at the end of each period", "They are the same", "It depends only on the number of payments"], answer: 0, topic: "Annuities due and deferred loans" },
-        { type: "input", text: "A loan of R100 000 at 1% per month has no payments for 2 months. What is the balance owed at the end of month 2 (to the nearest rand)?", answer: "102010", altAnswers: ["102 010", "R102010", "R102 010"], topic: "Annuities due and deferred loans" },
-        { type: "mc", text: "The same loan is repaid by 12 equal payments at the end of months 3 to 14. The monthly instalment is closest to:", options: ["R9 063", "R8 500", "R10 000", "R9 500"], answer: 0, topic: "Annuities due and deferred loans" },
+        { type: "input", text: "A loan of R150 000 at 1% per month has no payments for 3 months. What is the balance owed at the end of month 3 (to the nearest rand)?", answer: "154545", altAnswers: ["154 545", "R154545", "R154 545"], topic: "Annuities due and deferred loans" },
+        { type: "mc", text: "The same loan is repaid by 12 equal payments at the end of months 4 to 15. The monthly instalment is closest to:", options: ["R13 731", "R12 500", "R15 000", "R14 500"], answer: 0, topic: "Annuities due and deferred loans" },
         { type: "mc", text: "Why does the balance grow during a deferment period?", options: ["Interest is charged on the unpaid balance", "The loan is cancelled", "Payments reduce the loan", "Inflation reduces the debt"], answer: 0, topic: "Annuities due and deferred loans" },
         { type: "input", text: "Write the balance after k months of no payments on a loan of P at i per month, in terms of P, i and k.", answer: "P(1+i)^k", altAnswers: ["P(1 + i)^k", "P(1+i)**k"], topic: "Annuities due and deferred loans" }
       ]
@@ -473,7 +480,7 @@ MathMagician.registerChapter(3, {
       2: { a: "Loan=0.8×1800000=R1 440 000", b: "i=0.105/12=0.00875; n=300; x=1440000×0.00875/[1−(1.00875)⁻³⁰⁰]≈R13 596/month", c: "Balance=13596·[1−(1.00875)⁻²⁴⁰]/0.00875≈R1 361 800", d: "Total paid=13596×300=R4 078 800; Interest=4078800−1440000≈R2 638 800" },
       3: { a: "x=500000×0.08/[(1.08)⁶−1]=500000×0.08/0.58687≈R68 158", b: "x at 10%: 500000×0.10/[(1.10)⁶−1]=500000×0.10/0.77156≈R64 804; saves R68158−R64804=R3 354" },
       4: { a: "i = 10800/10000 − 1 = 0.08, confirmed with 11664/10800 − 1 = 0.08 → i = 8% p.a.", b: "P = R10 000 (the value at n = 0)", c: "A = 10000(1.08)ⁿ", d: "A = 10000(1.08)⁸ ≈ R18 509" },
-      5: { a: "i = 0,1125/12 = 0,009375; n = 240. 1 200 000 = x[1 − 1,009375⁻²⁴⁰]/0,009375 → x = R12 591,08", b: "Total paid = 240 × 12 591,08 = R3 021 859; interest = 3 021 859 − 1 200 000 = R1 821 859", c: "Present value of the remaining 120 payments: 12 591,08[1 − 1,009375⁻¹²⁰]/0,009375 = R904 736 (accept the future-value method)", d: "1 200 000 = 14 000[1 − 1,009375⁻ⁿ]/0,009375 → 1,009375⁻ⁿ = 0,19643 → n = 174,4, so 175 payments (174 full payments and a smaller final payment)" }
+      5: { a: "i = 0,1125/12 = 0,009375; n = 240. 1 200 000 = x[1 − 1,009375⁻²⁴⁰]/0,009375 → x = R12 591,07", b: "Total paid = 240 × 12 591,07 = R3 021 857; interest = 3 021 857 − 1 200 000 = R1 821 857", c: "Present value of the remaining 120 payments: 12 591,07[1 − 1,009375⁻¹²⁰]/0,009375 = R904 733 (accept the future-value method)", d: "1 200 000 = 14 000[1 − 1,009375⁻ⁿ]/0,009375 → 1,009375⁻ⁿ = 0,19643 → n = 174,4, so 175 payments (174 full payments and a smaller final payment)" }
     }
   }
 });

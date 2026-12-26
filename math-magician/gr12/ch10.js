@@ -49,6 +49,9 @@ MathMagician.registerChapter(10, {
             <strong>(c)</strong> ABCDE with A first: 1 × 4! = 24</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Letters that repeat: arrange the letters of LEVEL</div><div class="example-step"><span class="step-num">1</span><span>5 different letters would give 5! = 120 arrangements.</span></div><div class="example-step"><span class="step-num">2</span><span>There are two Ls and two Es. If the two Ls swap places, nothing changes, so every arrangement was counted 2! times. The same is true for the Es.</span></div><div class="example-step"><span class="step-num">3</span><span>Divide by the factorial of each repeat: 5!/(2! × 2!) = 120/4 = 30.</span></div><div class="example-step"><span class="step-num">4</span><span>With an L at both ends, only V, E and E are left for the middle: 3!/2! = 3 arrangements.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Fill the places with rules first: arrange PENCIL so that it starts with a vowel and ends with a consonant</div><div class="example-step"><span class="step-num">1</span><span>First place: E or I, so 2 choices. Last place: P, N, C or L, so 4 choices.</span></div><div class="example-step"><span class="step-num">2</span><span>The other 4 letters fill the middle in 4! = 24 ways.</span></div><div class="example-step"><span class="step-num">3</span><span>2 × 4 × 24 = 192 arrangements.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Codes that may not start with 0: 3 different digits from 0 to 9</div><div class="example-step"><span class="step-num">1</span><span>First digit: 1 to 9, so 9 choices.</span></div><div class="example-step"><span class="step-num">2</span><span>Second digit: 0 is allowed now, but the first digit is used up, so 9 choices. Third digit: 8 choices.</span></div><div class="example-step"><span class="step-num">3</span><span>9 × 9 × 8 = 648 codes.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Counting Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Compute factorials, FCP (multiply choices at each step), and permutations ₙPᵣ.</p>
@@ -177,6 +180,7 @@ MathMagician.registerChapter(10, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: (Extra, beyond CAPS) “At least”: choose 3 people from 5 boys and 4 girls</div><div class="example-step"><span class="step-num">1</span><span>There are ₉C₃ = 84 groups.</span></div><div class="example-step"><span class="step-num">2</span><span>At least 2 boys means 2 boys and 1 girl, or 3 boys: 10 × 4 + 10 = 50 groups. The probability is 50/84 = 25/42.</span></div><div class="example-step"><span class="step-num">3</span><span>At least 1 girl is the opposite of no girls: 1 − 10/84 = 74/84 = 37/42.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Combination & Probability Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Compute ₙCᵣ and optionally P(event) = favourable ÷ total (each calculated via combinations).</p>
@@ -241,7 +245,7 @@ MathMagician.registerChapter(10, {
         heading: "Revision: probability identities and Venn diagrams",
         sub: "Chapter 10 · Topic 3",
         body: `
-          <p>Before tackling counting techniques, CAPS requires a solid revision of the <strong>core probability identities</strong> from Grade 11 — these underpin every counting-based probability question.</p>
+          <p>This lesson is a solid revision of the <strong>core probability identities</strong> from Grade 11 — these underpin every counting-based probability question.</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 The addition rule</div>
@@ -286,6 +290,7 @@ MathMagician.registerChapter(10, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the overlap: of 60 people, 35 drink tea, 30 drink coffee and 8 drink neither</div><div class="mf-fig" data-fig='{"t":"venn","sets":["T","C"],"vals":{"A":22,"AB":13,"B":17,"out":8},"S":"n = 60"}'></div><div class="example-step"><span class="step-num">1</span><span>60 − 8 = 52 people drink at least one of the two.</span></div><div class="example-step"><span class="step-num">2</span><span>35 + 30 = 65 counts the people who drink both twice.</span></div><div class="example-step"><span class="step-num">3</span><span>Both = 65 − 52 = 13.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn Diagram / Addition Rule Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter P(A), P(B) and P(A and B) — compute P(A or B), P(not A), and test independence.</p>
@@ -389,6 +394,8 @@ MathMagician.registerChapter(10, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Read a two-way table: do girls and boys wear glasses equally often?</div><div class="example-step"><span class="step-num">1</span><span>100 learners: 24 of the 60 girls and 16 of the 40 boys wear glasses. That is 40 learners with glasses.</span></div><div class="example-step"><span class="step-num">2</span><span>P(glasses | girl) = 24/60 = 0,4. Look only at the girls.</span></div><div class="example-step"><span class="step-num">3</span><span>P(girl and glasses) = 24/100 = 0,24. Look at everyone.</span></div><div class="example-step"><span class="step-num">4</span><span>P(girl) × P(glasses) = 0,6 × 0,4 = 0,24. This is the same, so the events are independent.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two people next to each other: 6 people sit in a row in a random order. Find the probability that A and B sit together</div><div class="example-step"><span class="step-num">1</span><span>All arrangements: 6! = 720.</span></div><div class="example-step"><span class="step-num">2</span><span>Take A and B as one block. That leaves 5 things: 5! = 120. A and B can swap, so 2 × 120 = 240.</span></div><div class="example-step"><span class="step-num">3</span><span>P = 240/720 = 1/3.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Without-Replacement Tree Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">A bag has some red and some blue balls. Draw 2 without replacement — find P(both red), P(both blue), P(one of each).</p>
@@ -451,7 +458,7 @@ MathMagician.registerChapter(10, {
         { label: "a", text: "How many distinct arrangements of all 10 letters are there?", marks: 3 },
         { label: "b", text: "How many arrangements begin and end with S?", marks: 3 }
       ]},
-      { number: 3, text: "A committee of 5 is chosen from 8 men and 6 women.", parts: [
+      { number: 3, text: "(Extra, beyond CAPS) A committee of 5 is chosen from 8 men and 6 women.", parts: [
         { label: "a", text: "How many committees are possible?", marks: 2 },
         { label: "b", text: "How many have exactly 3 men and 2 women?", marks: 3 },
         { label: "c", text: "Find P(at least 4 women on the committee).", marks: 4 }

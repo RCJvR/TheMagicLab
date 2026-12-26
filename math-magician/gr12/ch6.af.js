@@ -51,6 +51,8 @@ MathMagician.registerChapter(6, {
             <strong>(c)</strong> g(x) = (x + 1)(x − 3) = x² − 2x − 3 → g'(x) = 2x − 2</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Eerste beginsels met x in die noemer: f(x) = 2/x</div><div class="example-step"><span class="step-num">1</span><span>f(x + h) − f(x) = 2/(x + h) − 2/x = [2x − 2(x + h)]/[x(x + h)] = −2h/[x(x + h)].</span></div><div class="example-step"><span class="step-num">2</span><span>Deel deur h: −2/[x(x + h)].</span></div><div class="example-step"><span class="step-num">3</span><span>f′(x) = lim (h → 0) −2/[x(x + h)] = −2/x².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Deel voordat jy differensieer: g(x) = (x² + 3x − 4)/x</div><div class="example-step"><span class="step-num">1</span><span>Daar is geen reël in die KABV vir so ’n breuk nie, dus deel elke term deur x: g(x) = x + 3 − 4x⁻¹.</span></div><div class="example-step"><span class="step-num">2</span><span>g′(x) = 1 + 4x⁻² = 1 + 4/x².</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Polinoom-Afgeleide-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Differensieer f(x) = ax³+bx²+cx+d en evalueer f'(x) by 'n punt.</p>
@@ -161,6 +163,9 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die vergelyking van ’n raaklyn: f(x) = x² − 2x + 4 by x = 3</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":230,"view":[-2.4,-3,6.4,14],"free":true,"axes":{},"pts":{"A":[0.6,-2.6],"B":[4.7,13.8],"P":[3,7]},"seg":[["A","B","ac"]],"fn":[{"f":"x*x-2*x+4","lab":[-1.9,13,"f"]}],"nolab":["A","B","P"],"dots":["P"],"txt":[[4.9,6.4,"(3; 7)","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>Die punt: f(3) = 9 − 6 + 4 = 7, dus (3; 7).</span></div><div class="example-step"><span class="step-num">2</span><span>Die gradiënt: f′(x) = 2x − 2, dus is f′(3) = 4.</span></div><div class="example-step"><span class="step-num">3</span><span>y − 7 = 4(x − 3), dus is y = 4x − 5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer die gradiënt gegee is: bepaal die raaklyn aan f(x) = x² + 2x − 1 met gradiënt 6</div><div class="example-step"><span class="step-num">1</span><span>f′(x) = 2x + 2 = 6, dus is x = 2.</span></div><div class="example-step"><span class="step-num">2</span><span>f(2) = 4 + 4 − 1 = 7, dus is die punt (2; 7).</span></div><div class="example-step"><span class="step-num">3</span><span>y − 7 = 6(x − 2), dus is y = 6x − 5. Die y-afsnit is −5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die grootste reghoek met ’n omtrek van 48 cm</div><div class="example-step"><span class="step-num">1</span><span>Een sy is x, dus is die ander sy 24 − x.</span></div><div class="example-step"><span class="step-num">2</span><span>A(x) = x(24 − x) = 24x − x².</span></div><div class="example-step"><span class="step-num">3</span><span>A′(x) = 24 − 2x = 0, dus is x = 12.</span></div><div class="example-step"><span class="step-num">4</span><span>A″(x) = −2 is negatief, dus is dit ’n maksimum: A = 12 × 12 = 144 cm².</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kubieke-Stilstandspunt-& Buigpunt-Vinder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer f(x) = ax³+bx²+cx+d in — vind draaipunte, hul aard, en buigpunt.</p>
@@ -206,17 +211,17 @@ MathMagician.registerChapter(6, {
             })();
             </script>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: ’n Oop doos word gemaak van ’n plaat van 30 cm × 30 cm deur gelyke vierkante met sy x uit elke hoek te sny. Bepaal die maksimum volume</div><div class="example-step"><span class="step-num">1</span><span>V(x) = x(30 − 2x)², met 0 &lt; x &lt; 15.</span></div><div class="example-step"><span class="step-num">2</span><span>V′(x) = (30 − 2x)² − 4x(30 − 2x) = (30 − 2x)(30 − 6x).</span></div><div class="example-step"><span class="step-num">3</span><span>V′(x) = 0 → x = 5 (x = 15 gee geen doos nie).</span></div><div class="example-step"><span class="step-num">4</span><span>V(5) = 5 × 20² = 2 000 cm³. V″(5) &lt; 0 (of toets waardes aan albei kante), dus is dit ’n maksimum.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Noem die beperkings op x en toon dat jou antwoord ’n maksimum is, nie net ’n draaipunt nie.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: ’n Oop doos word gemaak van ’n plaat van 30 cm × 30 cm deur gelyke vierkante met sy x uit elke hoek te sny. Bepaal die maksimum volume</div><div class="example-step"><span class="step-num">1</span><span>V(x) = x(30 − 2x)² = 4x³ − 120x² + 900x, met 0 &lt; x &lt; 15.</span></div><div class="example-step"><span class="step-num">2</span><span>V′(x) = 12x² − 240x + 900 = 12(x − 5)(x − 15).</span></div><div class="example-step"><span class="step-num">3</span><span>V′(x) = 0 → x = 5 (x = 15 gee geen doos nie).</span></div><div class="example-step"><span class="step-num">4</span><span>V(5) = 5 × 20² = 2 000 cm³. V″(x) = 24x − 240, dus is V″(5) = −120 &lt; 0 (of toets waardes aan albei kante), dus is dit ’n maksimum.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Noem die beperkings op x en toon dat jou antwoord ’n maksimum is, nie net ’n draaipunt nie.</span></div>
         `
       },
       questions: [
         { type: "mc", text: "f(x) = x³ − 3x + 2. Stilstandspunte by x =", options: ["x = 1 en x = −1", "x = 3 en x = −3", "x = 0 slegs", "x = 2 slegs"], answer: 0, topic: "Raaklyne, kurweskets & optimering" },
         { type: "mc", text: "f''(x) = −6 by 'n stilstandspunt beteken:", options: ["Minimum", "Maksimum", "Buigpunt", "Kan nie bepaal word nie"], answer: 1, topic: "Raaklyne, kurweskets & optimering" },
         { type: "input", text: "f(x) = x² − 4x + 3. Bepaal die x-koördinaat van die minimum.", answer: "2", topic: "Raaklyne, kurweskets & optimering" },
-        { type: "mc", text: "Raaklyn aan y = x² by x = 3 het gradiënt:", options: ["9", "6", "3", "12"], answer: 1, topic: "Raaklyne, kurweskets & optimering" },
+        { type: "mc", text: "Raaklyn aan y = x² by x = 3 het gradiënt:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":230,\"view\":[-4.4,-3,5,14],\"free\":true,\"axes\":{},\"pts\":{\"A\":[1,-3],\"B\":[3.7,13.2],\"P\":[3,9]},\"seg\":[[\"A\",\"B\",\"ac\"]],\"fn\":[{\"f\":\"x*x\",\"lab\":[-3.1,12.5,\"y = x²\"]}],\"nolab\":[\"A\",\"B\",\"P\"],\"dots\":[\"P\"]}'></div>", options: ["9", "6", "3", "12"], answer: 1, topic: "Raaklyne, kurweskets & optimering" },
         { type: "mc", text: "'n Houer met 'n vierkantige basis van sy x en hoogte h het volume 500 = x²h. Om die oppervlak te minimeer, is die eerste stap om:", options: ["Onmiddellik O te differensieer", "h in terme van x uit te druk deur V=500 te gebruik", "O = 0 te stel", "V te differensieer"], answer: 1, topic: "Raaklyne, kurweskets & optimering" },
         { type: "input", text: "Bepaal die y-afsnit van die raaklyn aan f(x) = x² − 6x + 5 by die punt waar die gradiënt van die raaklyn 4 is.", answer: "-20", altAnswers: ["−20"], topic: "Raaklyne, kurweskets & optimering" },
-        { type: "input", text: "'n Boer het 120 m heining om 'n reghoekige kamp langs 'n reguit rivier te maak. Langs die rivier is geen heining nodig nie. Wat is die grootste moontlike oppervlakte van die kamp? (m²)", answer: "1800", topic: "Raaklyne, kurweskets & optimering" }
+        { type: "input", text: "'n Boer het 120 m heining om 'n reghoekige kamp langs 'n reguit rivier te maak. Langs die rivier is geen heining nodig nie. Wat is die grootste moontlike oppervlakte van die kamp? (m²)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":170,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[9,4.5],\"D\":[0,4.5],\"E\":[-1,4.5],\"F\":[10,4.5]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"E\",\"F\",\"mu dash\"],[\"D\",\"A\",\"ac\",null,\"x\"],[\"A\",\"B\",\"ac\",null,null],[\"B\",\"C\",\"ac\",null,\"x\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"txt\":[[4.5,5.1,\"rivier\",\"mu\"]]}'></div>", answer: "1800", topic: "Raaklyne, kurweskets & optimering" }
       ]
     },
     {
@@ -278,6 +283,8 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Gemiddelde en oombliklike veranderingstempo van f(x) = x² + 1</div><div class="example-step"><span class="step-num">1</span><span>Gemiddeld tussen x = 2 en x = 5: [f(5) − f(2)]/(5 − 2) = (26 − 5)/3 = 7.</span></div><div class="example-step"><span class="step-num">2</span><span>Op die oomblik wanneer x = 2: f′(x) = 2x, dus is f′(2) = 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Hoe vinnig land dit? ’n Bal se hoogte is h(t) = 15t − 5t² meter ná t sekondes</div><div class="example-step"><span class="step-num">1</span><span>Dit is op die grond wanneer h(t) = 0: 5t(3 − t) = 0, dus is t = 0 (begin) of t = 3 (landing).</span></div><div class="example-step"><span class="step-num">2</span><span>v(t) = h′(t) = 15 − 10t, dus is v(3) = −15.</span></div><div class="example-step"><span class="step-num">3</span><span>Die minusteken beteken dit beweeg af. Sy spoed is 15 m/s.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Bewegingsontleder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer s(t) = at² + bt + c in — vind snelheid, versnelling, en wanneer die voorwerp stilstaande is.</p>
@@ -387,6 +394,7 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vir watter waardes van k het x³ − 12x + 1 = k drie verskillende reële wortels?</div><div class="mf-fig" data-fig='{"t":"geo","w":290,"h":250,"view":[-5,-26,5,28],"free":true,"axes":{},"pts":{"A":[-5,6],"B":[5,6],"P":[-2,17],"Q":[2,-15]},"seg":[["A","B","ac"]],"fn":[{"f":"x*x*x-12*x+1","lab":[4.4,22,"f"]}],"nolab":["A","B","P","Q"],"dots":["P","Q"],"txt":[[-2.2,21.5,"(−2; 17)"],[2.4,-21,"(2; −15)"],[-4.3,8.5,"y = k","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>Die wortels is waar die grafiek van f(x) = x³ − 12x + 1 die horisontale lyn y = k ontmoet.</span></div><div class="example-step"><span class="step-num">2</span><span>f′(x) = 3x² − 12 = 0 gee x = −2 of x = 2. Die draaipunte is (−2; 17) en (2; −15).</span></div><div class="example-step"><span class="step-num">3</span><span>Die lyn sny die grafiek net drie keer as dit tussen die draaipunte lê: −15 &lt; k &lt; 17.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Toenemend-/Afnemend-Interval-Vinder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer f(x) = ax³+bx²+cx+d in — sien die intervalle waar f toenemend of afnemend is.</p>
@@ -440,7 +448,7 @@ MathMagician.registerChapter(6, {
         { type: "input", text: "f(x) = x³ − 12x. Bepaal die x-waarde(s) waar f 'n plaaslike minimum het (gee die positiewe waarde).", answer: "2", topic: "Kubieke grafieke: volledige ontleding & interpretasie" },
         { type: "mc", text: "'n Kubieke met a &gt; 0 het draaipunte by x = −1 (maks) en x = 3 (min). f is afnemend op:", options: ["x &lt; −1", "−1 &lt; x &lt; 3", "x &gt; 3", "Alle reële x"], answer: 1, topic: "Kubieke grafieke: volledige ontleding & interpretasie" },
         { type: "input", text: "'n Kubieke funksie f het afgeleide f'(x) = 6x² − 6x − 36. Bepaal die positiewe x-koördinaat van sy stilstandspunt.", answer: "3", topic: "Kubieke grafieke: volledige ontleding & interpretasie" },
-        { type: "input", text: "'n Oop boks word van 'n 30 cm × 30 cm stuk karton gemaak deur 'n vierkant met sy x cm uit elke hoek te sny en die kante op te vou. Watter waarde van x gee die grootste volume? (cm)", answer: "5", topic: "Kubieke grafieke: volledige ontleding & interpretasie" }
+        { type: "input", text: "'n Oop boks word van 'n 42 cm × 42 cm stuk karton gemaak deur 'n vierkant met sy x cm uit elke hoek te sny en die kante op te vou. Watter waarde van x gee die grootste volume? (cm)", answer: "7", topic: "Kubieke grafieke: volledige ontleding & interpretasie" }
       ]
     }
   ],
@@ -457,13 +465,13 @@ MathMagician.registerChapter(6, {
         { label: "b", text: "g(x) = (x² − 1)/x", marks: 3 },
         { label: "c", text: "h(x) = (x + 2)²(x − 1)", marks: 4 }
       ]},
-      { number: 3, text: "f(x) = x³ − 3x² − 9x + 27", parts: [
+      { number: 3, text: "f(x) = x³ − 12x + 16", parts: [
         { label: "a", text: "Bepaal alle afsnitte.", marks: 4 },
         { label: "b", text: "Bepaal die koördinate van die draaipunte en bepaal hul aard.", marks: 5 },
         { label: "c", text: "Bepaal die buigpunt.", marks: 2 },
         { label: "d", text: "Skets die kurwe.", marks: 3 }
       ]},
-      { number: 4, text: "'n Boer het 120 m heining om 'n reghoekige area teen 'n reguit muur toe te maak (die muur vorm een kant).", parts: [
+      { number: 4, text: "'n Boer het 200 m heining om 'n reghoekige area teen 'n reguit muur toe te maak (die muur vorm een kant).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":170,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[9,4.5],\"D\":[0,4.5],\"E\":[-1,4.5],\"F\":[10,4.5]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"E\",\"F\",\"mu dash\"],[\"D\",\"A\",\"ac\",null,\"x\"],[\"A\",\"B\",\"ac\",null,null],[\"B\",\"C\",\"ac\",null,\"x\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"txt\":[[4.5,5.1,\"muur\",\"mu\"]]}'></div>", parts: [
         { label: "a", text: "Skryf die oppervlakte A in terme van x (breedte loodreg op die muur).", marks: 2 },
         { label: "b", text: "Bepaal die afmetings wat A maksimeer.", marks: 4 },
         { label: "c", text: "Bepaal die maksimum oppervlakte.", marks: 1 }
@@ -485,8 +493,8 @@ MathMagician.registerChapter(6, {
     answers: {
       1: { a: "f'(x)=lim[h→0][f(x+h)−f(x)]/h", b: "f(x+h)=2(x+h)²−3=2x²+4xh+2h²−3; verskil=4xh+2h²", c: "lim=(4x+2h)→4x; f'(x)=4x" },
       2: { a: "15x⁴−12x²+7", b: "g=x−x⁻¹→g'=1+x⁻²=1+1/x²", c: "h=(x²+4x+4)(x−1)=x³+3x²−4→h'=3x²+6x" },
-      3: { a: "y-afsnit: (0,27). x-afsnitte: f(3)=27−27−27+27=0, dus is (x−3) 'n faktor; deling gee f(x)=(x−3)(x²−9)=(x−3)²(x+3). x-afsnitte by x=3 (dubbele wortel — kurwe raak die x-as) en x=−3 (kurwe sny die x-as)", b: "f'=3x²−6x−9=3(x²−2x−3)=3(x−3)(x+1)=0→x=3,x=−1; f(3)=0(min,f''=12>0); f(−1)=32(maks,f''=−12<0)", c: "f''=6x−6=0→x=1; f(1)=16; buigpunt (1,16)", d: "Stygende kubieke, maks(−1,32), min(3,0), sny die x-as by −3 en raak dit by 3" },
-      4: { a: "2x+y=120→y=120−2x; A=x(120−2x)=120x−2x²", b: "A'=120−4x=0→x=30m; y=60m", c: "A=30×60=1800 m²" },
+      3: { a: "y-afsnit: (0,16). x-afsnitte: f(2)=8−24+16=0, dus is (x−2) 'n faktor; deling gee f(x)=(x−2)(x²+2x−8)=(x−2)²(x+4). x-afsnitte by x=2 (dubbele wortel: die kurwe raak die x-as) en x=−4 (kurwe sny die x-as)", b: "f'=3x²−12=3(x²−4)=3(x−2)(x+2)=0→x=2,x=−2; f(2)=0(min,f''=12>0); f(−2)=32(maks,f''=−12<0)", c: "f''=6x=0→x=0; f(0)=16; buigpunt (0,16)", d: "Stygende kubieke, maks(−2,32), min(2,0), sny die x-as by −4 en raak dit by 2" },
+      4: { a: "2x+y=200→y=200−2x; A=x(200−2x)=200x−2x²", b: "A'=200−4x=0→x=50m; y=100m", c: "A=50×100=5000 m²" },
       5: {
         a: "f'(x) = 0 by x = −1 en x = 3 (die tabel wys f'(x) wat by hierdie x-waardes deur nul gaan)",
         b: "f'(x) &gt; 0 vir x &lt; −1 en vir x &gt; 3, dus is f(x) toenemend op x &lt; −1 en x &gt; 3",

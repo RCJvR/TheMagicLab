@@ -24,9 +24,9 @@ MMHelp.add(12, 2, {
   "202": [
     ["K","m4:1","Do two x-values give the same y?","Gee twee x-waardes dieselfde y?",["f(2) = f(−2) = 4 → many-to-one"],["f(2) = f(−2) = 4 → many-to-one"]],
     ["K","m4:1","Keep only one half of the parabola.","Hou net een helfte van die parabool.",["x ≥ 0"],["x ≥ 0"]],
-    ["R","i:","Swap and solve, keeping y ≥ 0.","Ruil om en los op, met y ≥ 0.",["x = y² → y = ±√x","y ≥ 0 → f⁻¹(x) = √x"],["x = y² → y = ±√x","y ≥ 0 → f⁻¹(x) = √x"]],
+    ["R","i:/3","Swap and solve, keeping y ≥ 0.","Ruil om en los op, met y ≥ 0.",["x = 9y² → y² = x/9 → y = ±√x/3","y ≥ 0 → f⁻¹(x) = √x/3"],["x = 9y² → y² = x/9 → y = ±√x/3","y ≥ 0 → f⁻¹(x) = √x/3"]],
     ["K","m4:1","A horizontal line may cross a one-to-one graph only once.","'n Horisontale lyn mag 'n een-tot-een-grafiek net een keer sny.",["Horizontal line test"],["Horisontale-lyn-toets"]],
-    ["R","m4:1","The inverse's y-values must be ≤ 0.","Die inverse se y-waardes moet ≤ 0 wees.",["x = y² → y = ±√x","y ≤ 0 → f⁻¹(x) = −√x"],["x = y² → y = ±√x","y ≤ 0 → f⁻¹(x) = −√x"]],
+    ["R","m4:1","The inverse's y-values must be ≤ 0.","Die inverse se y-waardes moet ≤ 0 wees.",["x = 3y² → y = ±√(x/3)","y ≤ 0 → f⁻¹(x) = −√(x/3)"],["x = 3y² → y = ±√(x/3)","y ≤ 0 → f⁻¹(x) = −√(x/3)"]],
     ["R","i:3","Swap x and y.","Ruil x en y om.",["x = (y + 3)² → y + 3 = √x (since y ≥ −3)","f⁻¹(x) = √x − 3"],["x = (y + 3)² → y + 3 = √x (want y ≥ −3)","f⁻¹(x) = √x − 3"]],
     ["C","i:14/2","Swap x and y; the restriction picks the sign.","Ruil x en y om; die beperking kies die teken.",["x = 2(y − 1)² + 4 → (y − 1)² = (x − 4)/2","y ≤ 1 → y − 1 = −√((x − 4)/2) → g⁻¹(x) = 1 − √((x − 4)/2)"],["x = 2(y − 1)² + 4 → (y − 1)² = (x − 4)/2","y ≤ 1 → y − 1 = −√((x − 4)/2) → g⁻¹(x) = 1 − √((x − 4)/2)"]]
   ],
@@ -40,5 +40,13 @@ MMHelp.add(12, 2, {
     ["R","i:1","Swap x and y, then take log₂.","Ruil x en y om en neem dan log₂.",["x = 2^(y + 1) → y + 1 = log₂x","f⁻¹(x) = log₂(x) − 1"],["x = 2^(y + 1) → y + 1 = log₂x","f⁻¹(x) = log₂(x) − 1"]],
     ["R","i:32","Reflecting in y = x gives the inverse.","Weerkaatsing in y = x gee die inverse.",["Inverse of log₃x is 3ˣ","2 units down: h(x) = 3ˣ − 2"],["Inverse van log₃x is 3ˣ","2 eenhede af: h(x) = 3ˣ − 2"]],
     ["P","i:4","Change every log to base 10 and look for cancelling.","Verander elke log na grondtal 10 en soek wat kanselleer.",["log₂3 × log₃4 × … = (log 3/log 2) × (log 4/log 3) × … × (log 16/log 15)","Everything cancels except log 16/log 2","log₂16 = 4"],["log₂3 × log₃4 × … = (log 3/log 2) × (log 4/log 3) × … × (log 16/log 15)","Alles kanselleer behalwe log 16/log 2","log₂16 = 4"]]
+  ],
+  "204": [
+    ["K","m4:1","What value can 2^x never reach?","Watter waarde kan 2^x nooit bereik nie?",["2^x is always more than 0","So y is always more than 3: the asymptote is y = 3"],["2^x is altyd groter as 0","Dus is y altyd groter as 3: die asimptoot is y = 3"]],
+    ["K","m4:0","The part in the brackets must be more than 0.","Die deel in die hakies moet groter as 0 wees.",["x − 7 = 0","x = 7"],["x − 7 = 0","x = 7"]],
+    ["R","i:9","A shift of 2 to the left changes x to x + 2.","’n Skuif van 2 na links verander x na x + 2.",["y = 3^(x + 2)","x = 0: y = 3² = 9"],["y = 3^(x + 2)","x = 0: y = 3² = 9"]],
+    ["K","m4:1","A shift up adds to the whole function, not to x.","’n Skuif op tel by die hele funksie, nie by x nie.",["y = log₃ x + 2"],["y = log₃ x + 2"]],
+    ["R","i:8","Set y = 0.","Stel y = 0.",["log₂ x = 3","x = 2³ = 8"],["log₂ x = 3","x = 2³ = 8"]],
+    ["R","m4:0","2^x is always more than 0.","2^x is altyd groter as 0.",["2^x > 0","2^x − 8 > −8"],["2^x > 0","2^x − 8 > −8"]]
   ]
 });

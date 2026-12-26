@@ -49,6 +49,9 @@ MathMagician.registerChapter(10, {
             <strong>(c)</strong> ABCDE met A eerste: 1 × 4! = 24</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Letters wat herhaal: rangskik die letters van LEVEL</div><div class="example-step"><span class="step-num">1</span><span>5 verskillende letters sou 5! = 120 rangskikkings gee.</span></div><div class="example-step"><span class="step-num">2</span><span>Daar is twee L’e en twee E’s. As die twee L’e plekke ruil, verander niks nie, dus is elke rangskikking 2! keer getel. Dieselfde geld vir die E’s.</span></div><div class="example-step"><span class="step-num">3</span><span>Deel deur die fakulteit van elke herhaling: 5!/(2! × 2!) = 120/4 = 30.</span></div><div class="example-step"><span class="step-num">4</span><span>Met ’n L aan albei punte bly net V, E en E vir die middel oor: 3!/2! = 3 rangskikkings.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vul eers die plekke met reëls: rangskik PENCIL sodat dit met ’n klinker begin en met ’n konsonant eindig</div><div class="example-step"><span class="step-num">1</span><span>Eerste plek: E of I, dus 2 keuses. Laaste plek: P, N, C of L, dus 4 keuses.</span></div><div class="example-step"><span class="step-num">2</span><span>Die ander 4 letters vul die middel op 4! = 24 maniere.</span></div><div class="example-step"><span class="step-num">3</span><span>2 × 4 × 24 = 192 rangskikkings.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Kodes wat nie met 0 mag begin nie: 3 verskillende syfers van 0 tot 9</div><div class="example-step"><span class="step-num">1</span><span>Eerste syfer: 1 tot 9, dus 9 keuses.</span></div><div class="example-step"><span class="step-num">2</span><span>Tweede syfer: 0 mag nou, maar die eerste syfer is opgebruik, dus 9 keuses. Derde syfer: 8 keuses.</span></div><div class="example-step"><span class="step-num">3</span><span>9 × 9 × 8 = 648 kodes.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Tel-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Bereken faktoriale, FTB (vermenigvuldig keuses by elke stap), en permutasies ₙPᵣ.</p>
@@ -177,6 +180,7 @@ MathMagician.registerChapter(10, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: (Ekstra, buite KABV) “Ten minste”: kies 3 mense uit 5 seuns en 4 dogters</div><div class="example-step"><span class="step-num">1</span><span>Daar is ₉C₃ = 84 groepe.</span></div><div class="example-step"><span class="step-num">2</span><span>Ten minste 2 seuns beteken 2 seuns en 1 dogter, of 3 seuns: 10 × 4 + 10 = 50 groepe. Die waarskynlikheid is 50/84 = 25/42.</span></div><div class="example-step"><span class="step-num">3</span><span>Ten minste 1 dogter is die teenoorgestelde van geen dogters nie: 1 − 10/84 = 74/84 = 37/42.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kombinasie- & Waarskynlikheid-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Bereken ₙCᵣ en opsioneel P(gebeurtenis) = gunstig ÷ totaal (elk bereken deur middel van kombinasies).</p>
@@ -241,7 +245,7 @@ MathMagician.registerChapter(10, {
         heading: "Hersiening: waarskynlikheidsidentiteite en Venn-diagramme",
         sub: "Hoofstuk 10 · Onderwerp 3",
         body: `
-          <p>Voordat teltegnieke aangepak word, vereis CAPS 'n deeglike hersiening van die <strong>kern-waarskynlikheidsidentiteite</strong> uit Graad 11 — hierdie onderlê elke telgebaseerde waarskynlikheidsvraag.</p>
+          <p>Hierdie les is 'n deeglike hersiening van die <strong>kern-waarskynlikheidsidentiteite</strong> uit Graad 11 — hierdie onderlê elke telgebaseerde waarskynlikheidsvraag.</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Die optellingsreël</div>
@@ -286,6 +290,7 @@ MathMagician.registerChapter(10, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die oorvleueling: van 60 mense drink 35 tee, 30 drink koffie en 8 drink nie een nie</div><div class="mf-fig" data-fig='{"t":"venn","sets":["T","K"],"vals":{"A":22,"AB":13,"B":17,"out":8},"S":"n = 60"}'></div><div class="example-step"><span class="step-num">1</span><span>60 − 8 = 52 mense drink ten minste een van die twee.</span></div><div class="example-step"><span class="step-num">2</span><span>35 + 30 = 65 tel die mense wat albei drink twee keer.</span></div><div class="example-step"><span class="step-num">3</span><span>Albei = 65 − 52 = 13.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn-diagram-/Optellingsreël-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer P(A), P(B) en P(A en B) in — bereken P(A of B), P(nie A nie), en toets onafhanklikheid.</p>
@@ -389,6 +394,8 @@ MathMagician.registerChapter(10, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Lees ’n tweerigtingtabel: dra meisies en seuns ewe dikwels brille?</div><div class="example-step"><span class="step-num">1</span><span>100 leerders: 24 van die 60 meisies en 16 van die 40 seuns dra brille. Dit is 40 leerders met brille.</span></div><div class="example-step"><span class="step-num">2</span><span>P(bril | meisie) = 24/60 = 0,4. Kyk net na die meisies.</span></div><div class="example-step"><span class="step-num">3</span><span>P(meisie en bril) = 24/100 = 0,24. Kyk na almal.</span></div><div class="example-step"><span class="step-num">4</span><span>P(meisie) × P(bril) = 0,6 × 0,4 = 0,24. Dit is dieselfde, dus is die gebeurtenisse onafhanklik.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee mense langs mekaar: 6 mense sit in ’n ry in ’n lukrake volgorde. Bepaal die waarskynlikheid dat A en B langs mekaar sit</div><div class="example-step"><span class="step-num">1</span><span>Alle rangskikkings: 6! = 720.</span></div><div class="example-step"><span class="step-num">2</span><span>Neem A en B as een blok. Dan is daar 5 dinge: 5! = 120. A en B kan plekke ruil, dus 2 × 120 = 240.</span></div><div class="example-step"><span class="step-num">3</span><span>P = 240/720 = 1/3.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Sonder-Terugplasing-Boom-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">'n Sak het 'n aantal rooi en 'n aantal blou balle. Trek 2 sonder terugplasing — bepaal P(albei rooi), P(albei blou), P(een van elk).</p>
@@ -451,7 +458,7 @@ MathMagician.registerChapter(10, {
         { label: "a", text: "Hoeveel verskillende rangskikkings van al 10 letters is daar?", marks: 3 },
         { label: "b", text: "Hoeveel rangskikkings begin en eindig met S?", marks: 3 }
       ]},
-      { number: 3, text: "'n Komitee van 5 word gekies uit 8 mans en 6 vrouens.", parts: [
+      { number: 3, text: "(Ekstra, buite KABV) 'n Komitee van 5 word gekies uit 8 mans en 6 vrouens.", parts: [
         { label: "a", text: "Hoeveel komitees is moontlik?", marks: 2 },
         { label: "b", text: "Hoeveel het presies 3 mans en 2 vrouens?", marks: 3 },
         { label: "c", text: "Bepaal P(ten minste 4 vrouens op die komitee).", marks: 4 }

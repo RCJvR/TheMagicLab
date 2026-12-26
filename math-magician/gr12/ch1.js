@@ -48,6 +48,8 @@ MathMagician.registerChapter(1, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two clues about an arithmetic sequence: T₅ = 20, and T₈ is four times T₂. Find a, d and the sum of the first 15 terms</div><div class="example-step"><span class="step-num">1</span><span>Write each clue with a and d: a + 4d = 20 and a + 7d = 4(a + d).</span></div><div class="example-step"><span class="step-num">2</span><span>The second clue gives 3d = 3a, so a = d.</span></div><div class="example-step"><span class="step-num">3</span><span>Substitute: d + 4d = 20, so d = 4 and a = 4.</span></div><div class="example-step"><span class="step-num">4</span><span>The sum of an arithmetic sequence is Sₙ = n/2 · [2a + (n − 1)d]. The next lesson works with this formula.</span></div><div class="example-step"><span class="step-num">5</span><span>S₁₅ = 15/2 · [8 + 14(4)] = 7,5 × 64 = 480.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: When r has two possible values: a geometric sequence has T₃ = 20 and T₅ = 80</div><div class="example-step"><span class="step-num">1</span><span>Divide: r² = 80 ÷ 20 = 4, so r = 2 or r = −2.</span></div><div class="example-step"><span class="step-num">2</span><span>Both work: 5; 10; 20; 40; 80 and 5; −10; 20; −40; 80.</span></div><div class="example-step"><span class="step-num">3</span><span>If the question says r > 0, or that all the terms are positive, use only r = 2.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Sequence Term Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -167,6 +169,9 @@ MathMagician.registerChapter(1, {
             <p><strong>Infinite:</strong> a = 8, r = ½ → S∞ = 8/(1 − ½) = 16</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find a term when you only have the sum: Sₙ = 2n² + 5n. Find T₆</div><div class="example-step"><span class="step-num">1</span><span>T₆ is what you add to S₅ to get S₆, so T₆ = S₆ − S₅.</span></div><div class="example-step"><span class="step-num">2</span><span>S₆ = 2(36) + 30 = 102 and S₅ = 2(25) + 25 = 75.</span></div><div class="example-step"><span class="step-num">3</span><span>T₆ = 102 − 75 = 27.</span></div><div class="example-step"><span class="step-num">4</span><span>For any term: Tₙ = Sₙ − Sₙ₋₁ = 2n² + 5n − [2(n − 1)² + 5(n − 1)] = 4n + 3. The first term is T₁ = S₁ = 7.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A bouncing ball: it is dropped from 12 m and always rises to half of the height it fell from</div><div class="example-step"><span class="step-num">1</span><span>The first drop is 12 m. It happens only once.</span></div><div class="example-step"><span class="step-num">2</span><span>The heights after each bounce are 6; 3; 1,5; … with a = 6 and r = ½. Their sum is S∞ = 6/(1 − ½) = 12 m.</span></div><div class="example-step"><span class="step-num">3</span><span>The ball travels each of these heights twice: up and down again.</span></div><div class="example-step"><span class="step-num">4</span><span>Total distance = 12 + 2 × 12 = 36 m.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: How many terms are needed? For 40 + 20 + 10 + …, find the smallest n for which Sₙ > 79</div><div class="example-step"><span class="step-num">1</span><span>Sₙ = 40(1 − 0,5ⁿ)/(1 − 0,5) = 80(1 − 0,5ⁿ).</span></div><div class="example-step"><span class="step-num">2</span><span>80(1 − 0,5ⁿ) > 79 gives 0,5ⁿ &lt; 1/80 = 0,0125.</span></div><div class="example-step"><span class="step-num">3</span><span>Try values: 0,5⁶ = 0,0156 is too big. 0,5⁷ = 0,0078 is small enough. So n = 7.</span></div><div class="example-step"><span class="step-num">4</span><span>In Chapter 2 you learn how logarithms give n without trying values.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Series Sum Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -290,6 +295,9 @@ MathMagician.registerChapter(1, {
             <p>If first differences aren't constant, try <strong>second differences</strong> — if those are constant, the pattern is quadratic: Tₙ = an² + bn + c. Use three equations (from T₁, T₂, T₃) to solve for a, b, c.</p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span>The sum 1 + 2 + 3 + … + n is an arithmetic series with first term 1 and last term n, so Σᵢ₌₁ⁿ i = n/2 · (1 + n) = n(n + 1)/2.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the largest n for which 2 + 5 + 8 + … (n terms) is less than 200</div><div class="example-step"><span class="step-num">1</span><span>a = 2 and d = 3, so Sₙ = n/2 · [4 + (n − 1)3] = n(3n + 1)/2.</span></div><div class="example-step"><span class="step-num">2</span><span>n(3n + 1)/2 &lt; 200 means n(3n + 1) &lt; 400.</span></div><div class="example-step"><span class="step-num">3</span><span>n = 11: 11 × 34 = 374, which fits. n = 12: 12 × 37 = 444, which is too big.</span></div><div class="example-step"><span class="step-num">4</span><span>The largest value is n = 11.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The next term of a quadratic pattern: 5; 8; 14; 23; …</div><div class="example-step"><span class="step-num">1</span><span>First differences: 3; 6; 9. Second difference: 3 every time.</span></div><div class="example-step"><span class="step-num">2</span><span>The next first difference is 9 + 3 = 12, so T₅ = 23 + 12 = 35.</span></div><div class="example-step"><span class="step-num">3</span><span>With a formula: 2a = 3, 3a + b = 3 and a + b + c = 5 give Tₙ = 1,5n² − 1,5n + 5. Check: T₅ = 37,5 − 7,5 + 5 = 35.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Sigma Notation Evaluator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Evaluate Σ for a term formula of the form <strong>An² + Bn + C</strong> from n=start to n=end.</p>
@@ -326,7 +334,7 @@ MathMagician.registerChapter(1, {
       },
       questions: [
         { type: "input", text: "Evaluate: Σᵢ₌₁⁴ (2i + 1)", answer: "24", topic: "Sigma notation & number patterns" },
-        { type: "mc", text: "Σᵢ₌₁ⁿ (2i + 3) simplifies to:", options: ["n² + 4n", "n² + 3n", "2n² + 3", "n(n+3)"], answer: 0, topic: "Sigma notation & number patterns" },
+        { type: "mc", text: "Σᵢ₌₁ⁿ (2i + 5) simplifies to:", options: ["n² + 6n", "n² + 5n", "2n² + 5", "n(n+5)"], answer: 0, topic: "Sigma notation & number patterns" },
         { type: "mc", text: "The series 4 + 9 + 14 + … + 49 written in sigma notation (with Tₙ = 5n − 1) is:", options: ["Σₙ₌₁¹⁰ (5n − 1)", "Σₙ₌₁⁹ (5n − 1)", "Σₙ₌₀⁹ (5n − 1)", "Σₙ₌₁⁴⁹ (5n − 1)"], answer: 0, topic: "Sigma notation & number patterns" },
         { type: "input", text: "A quadratic number pattern has first differences 4, 7, 10, … Find the second difference.", answer: "3", topic: "Sigma notation & number patterns" },
         { type: "mc", text: "How many terms are in Σₖ₌₅¹² Tₖ?", options: ["7", "8", "12", "17"], answer: 1, topic: "Sigma notation & number patterns" },
@@ -386,6 +394,9 @@ MathMagician.registerChapter(1, {
             <p>"Derive" or "prove" questions expect you to show the forwards/backwards-add (arithmetic) or multiply-by-r-and-subtract (geometric) technique — simply quoting the final formula earns no marks.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two repeating digits: write 0,272727… as a fraction</div><div class="example-step"><span class="step-num">1</span><span>0,272727… = 27/100 + 27/10 000 + …, so a = 27/100 and r = 1/100.</span></div><div class="example-step"><span class="step-num">2</span><span>S∞ = (27/100) ÷ (99/100) = 27/99 = 3/11.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Work back from the sum to infinity: a = 10 and S∞ = 25. Find r</div><div class="example-step"><span class="step-num">1</span><span>10/(1 − r) = 25, so 1 − r = 10/25 = 2/5.</span></div><div class="example-step"><span class="step-num">2</span><span>r = 3/5. This lies between −1 and 1, so the series does converge.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two sums: S∞ = 32 and the first two terms add up to 30. Find a if r > 0</div><div class="example-step"><span class="step-num">1</span><span>S∞ = 32 gives a = 32(1 − r). The first two terms give a(1 + r) = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>Substitute a: 32(1 − r)(1 + r) = 30, so 1 − r² = 30/32 and r² = 1/16.</span></div><div class="example-step"><span class="step-num">3</span><span>r = 1/4, because r > 0. Then a = 32 × 3/4 = 24.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Recurring Decimal → Fraction Converter</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the repeating digit block and see it expressed as an infinite geometric series converted to a fraction.</p>
@@ -439,7 +450,7 @@ MathMagician.registerChapter(1, {
         { label: "b", text: "Find T₂₀.", marks: 2 },
         { label: "c", text: "Find S₂₀.", marks: 3 }
       ]},
-      { number: 2, text: "A geometric sequence has T₂ = 6 and T₄ = 54.", parts: [
+      { number: 2, text: "A geometric sequence has T₂ = 6 and T₄ = 54, with r > 0.", parts: [
         { label: "a", text: "Find r and a.", marks: 4 },
         { label: "b", text: "Find S₆.", marks: 3 },
         { label: "c", text: "Does the infinite series converge? Why?", marks: 2 }
@@ -467,7 +478,7 @@ MathMagician.registerChapter(1, {
     ],
     answers: {
       1: { a: "d=(44−19)/5=5; a=19−3(5)=4", b: "T₂₀=4+19(5)=99", c: "S₂₀=20/2·(8+95)=10·103=1030" },
-      2: { a: "r²=54/6=9→r=3; a=6/3=2", b: "S₆=2(3⁶−1)/2=728", c: "r=3>1 → diverges, no infinite sum" },
+      2: { a: "r²=54/6=9→r=3 (because r > 0); a=6/3=2", b: "S₆=2(3⁶−1)/2=728", c: "r=3>1 → diverges, no infinite sum" },
       3: { a: "3, 7, 11, … arithmetic series, a=3, d=4", b: "S₁₀=10/2·(6+36)=210" },
       4: { a: "6, 3.6, 2.16, … geometric r=0.6", b: "Down: 10+10(0.6)+10(0.6)²+…=10/(1−0.6)=25m; Up: same starting from 6m=6/(1−0.6)=15m; Total=10+2(15)=40m" },
       5: {

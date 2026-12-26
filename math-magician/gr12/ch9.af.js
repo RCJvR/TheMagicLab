@@ -48,6 +48,9 @@ MathMagician.registerChapter(9, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal self die lyn: die punte is (1; 3), (2; 5), (4; 8) en (5; 10)</div><div class="example-step"><span class="step-num">1</span><span>Tel op: n = 4, Σx = 12, Σy = 26, Σxy = 3 + 10 + 32 + 50 = 95 en Σx² = 1 + 4 + 16 + 25 = 46.</span></div><div class="example-step"><span class="step-num">2</span><span>b = (4 × 95 − 12 × 26)/(4 × 46 − 12²) = 68/40 = 1,7.</span></div><div class="example-step"><span class="step-num">3</span><span>x̄ = 12 ÷ 4 = 3 en ȳ = 26 ÷ 4 = 6,5, dus is a = 6,5 − 1,7 × 3 = 1,4.</span></div><div class="example-step"><span class="step-num">4</span><span>ŷ = 1,4 + 1,7x.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Dieselfde lyn met ’n sakrekenaar</div><div class="example-step"><span class="step-num">1</span><span>Kies die statistiekmodus, en dan die lyn A + BX. Op baie Casio-sakrekenaars is dit MODE, 2 (STAT), 2 (A + BX).</span></div><div class="example-step"><span class="step-num">2</span><span>Tik elke x-waarde in die X-kolom en elke y-waarde in die Y-kolom. Druk = ná elkeen, en AC aan die einde.</span></div><div class="example-step"><span class="step-num">3</span><span>Maak die regressiekieslys oop (Reg, onder SHIFT en STAT). Kies A, B of r en druk =.</span></div><div class="example-step"><span class="step-num">4</span><span>Vir die vier punte hierbo behoort jy A = 1,4, B = 1,7 en r = 0,998 te kry.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Gebruik die gemiddelde punt om a te bepaal: vir 10 pare is Σx = 40 en Σy = 300, en die lyn is ŷ = a + 5x</div><div class="example-step"><span class="step-num">1</span><span>x̄ = 40 ÷ 10 = 4 en ȳ = 300 ÷ 10 = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>Die lyn gaan deur (4; 30): 30 = a + 5(4), dus is a = 10.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Regressielyn-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer gepaarde data in (x en y kommageskei) — bereken ŷ = a + bx, r, en maak voorspellings.</p>
@@ -148,13 +151,15 @@ MathMagician.registerChapter(9, {
           </div>
 
           <div class="def-box">
-            <div class="def-box-title">📖 r² (bepalingskoëffisiënt)</div>
+            <div class="def-box-title">📖 r² (bepalingskoëffisiënt): ekstra, buite KABV</div>
             <p>
               <span class="math">r²</span> vertel ons die proporsie van variasie in y wat deur x verklaar word.<br>
               Bv. r = 0.9 → r² = 0.81 → 81% van variasie in y word verklaar deur die lineêre verwantskap met x.
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: (Ekstra, buite KABV) r sonder die sakrekenaar se modus, vir (1; 3), (2; 5), (4; 8) en (5; 10)</div><div class="example-step"><span class="step-num">1</span><span>Die formule is r = (nΣxy − ΣxΣy)/√[(nΣx² − (Σx)²)(nΣy² − (Σy)²)].</span></div><div class="example-step"><span class="step-num">2</span><span>Hier is n = 4, Σx = 12, Σy = 26, Σxy = 95, Σx² = 46 en Σy² = 9 + 25 + 64 + 100 = 198.</span></div><div class="example-step"><span class="step-num">3</span><span>Bo: 4 × 95 − 12 × 26 = 68. Onder: √(40 × 116) = 68,12.</span></div><div class="example-step"><span class="step-num">4</span><span>r = 68 ÷ 68,12 = 0,998.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>As jy al die punte ewe ver op, af, links of regs skuif, verander die patroon van die punte nie. Dus verander r ook nie.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Korrelasiekoëffisiënt-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer gepaarde x- en y-waardes in om r en r² te bereken, met interpretasie.</p>
@@ -199,11 +204,11 @@ MathMagician.registerChapter(9, {
       },
       questions: [
         { type: "mc", text: "r = −0.92 dui op:", options: ["Swak negatiewe korrelasie", "Sterk positiewe korrelasie", "Sterk negatiewe korrelasie", "Geen korrelasie nie"], answer: 2, topic: "Korrelasiekoëffisiënt" },
-        { type: "mc", text: "r = 0.6 beteken watter persentasie van variasie in y deur x verklaar word?", options: ["60%", "36%", "0.6%", "6%"], answer: 1, topic: "Korrelasiekoëffisiënt" },
+        { type: "mc", text: "(Ekstra, buite KABV) r = 0.6 beteken watter persentasie van variasie in y deur x verklaar word?", options: ["60%", "36%", "0.6%", "6%"], answer: 1, topic: "Korrelasiekoëffisiënt" },
         { type: "mc", text: "Watter r-waarde wys die swakste korrelasie?", options: ["r = 0.9", "r = −0.85", "r = 0.3", "r = −0.95"], answer: 2, topic: "Korrelasiekoëffisiënt" },
         { type: "mc", text: "'n Studie vind r = 0.88 tussen ure studeer en toetstellings. Dit beteken:", options: ["Studeer veroorsaak goeie tellings", "Sterk positiewe lineêre assosiasie tussen die veranderlikes", "Meer studeer lei altyd tot beter tellings", "Die verwantskap is presies lineêr"], answer: 1, topic: "Korrelasiekoëffisiënt" },
-        { type: "input", text: "r = 0.75. Bepaal r² as 'n persentasie (%).", answer: "56.25", altAnswers: ["56,25"], topic: "Korrelasiekoëffisiënt" },
-        { type: "input", text: "Vir 'n datastel: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Bereken die korrelasiekoëffisiënt r, tot 2 desimale plekke.", answer: "0.82", altAnswers: ["0,82"], topic: "Korrelasiekoëffisiënt" },
+        { type: "input", text: "(Ekstra, buite KABV) r = 0.75. Bepaal r² as 'n persentasie (%).", answer: "56.25", altAnswers: ["56,25"], topic: "Korrelasiekoëffisiënt" },
+        { type: "input", text: "(Ekstra, buite KABV) Vir 'n datastel: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Bereken die korrelasiekoëffisiënt r, tot 2 desimale plekke.", answer: "0.82", altAnswers: ["0,82"], topic: "Korrelasiekoëffisiënt" },
         { type: "mc", text: "As 'n konstante bedrag by elke y-waarde in 'n datastel getel word (bv. 10 punte by elke toetstelling getel), doen die korrelasiekoëffisiënt r tussen x en y die volgende:", options: ["Neem toe", "Neem af", "Bly presies dieselfde", "Word onbepaald"], answer: 2, topic: "Korrelasiekoëffisiënt" }
       ]
     },
@@ -216,7 +221,7 @@ MathMagician.registerChapter(9, {
         heading: "Simmetriese en skewe data",
         sub: "Hoofstuk 9 · Onderwerp 3",
         body: `
-          <p>Voordat bivariaat-data ontleed word, vereis CAPS dat jy hersien hoe die <strong>vorm</strong> van 'n enkelveranderlike (univariaat) verdeling beskryf word — simmetries of skeef.</p>
+          <p>Jy moet ook hersien hoe die <strong>vorm</strong> van 'n enkelveranderlike (univariaat) verdeling beskryf word — simmetries of skeef.</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Simmetriese verdelings</div>
@@ -254,6 +259,7 @@ MathMagician.registerChapter(9, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Hoe een ekstra waarde die standaardafwyking verander: 8; 8; 12; 12</div><div class="example-step"><span class="step-num">1</span><span>Die gemiddelde is 10. Elke waarde is 2 van die gemiddelde af, dus is σ = √(16/4) = 2.</span></div><div class="example-step"><span class="step-num">2</span><span>Voeg ’n waarde van 18 by, ver van die gemiddelde af: die nuwe gemiddelde is 11,6 en σ = 3,67. Die data is meer versprei.</span></div><div class="example-step"><span class="step-num">3</span><span>Voeg eerder ’n waarde naby die gemiddelde by, soos 10,5: die nuwe gemiddelde is 10,1 en σ = 1,80. Die data is minder versprei.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Skeefheidsidentifiseerder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die gemiddelde, mediaan en modus van 'n datastel in — identifiseer die tipe skeefheid.</p>

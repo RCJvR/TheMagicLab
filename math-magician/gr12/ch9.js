@@ -48,6 +48,9 @@ MathMagician.registerChapter(9, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the line yourself: the points are (1; 3), (2; 5), (4; 8) and (5; 10)</div><div class="example-step"><span class="step-num">1</span><span>Add up: n = 4, Σx = 12, Σy = 26, Σxy = 3 + 10 + 32 + 50 = 95 and Σx² = 1 + 4 + 16 + 25 = 46.</span></div><div class="example-step"><span class="step-num">2</span><span>b = (4 × 95 − 12 × 26)/(4 × 46 − 12²) = 68/40 = 1,7.</span></div><div class="example-step"><span class="step-num">3</span><span>x̄ = 12 ÷ 4 = 3 and ȳ = 26 ÷ 4 = 6,5, so a = 6,5 − 1,7 × 3 = 1,4.</span></div><div class="example-step"><span class="step-num">4</span><span>ŷ = 1,4 + 1,7x.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The same line with a calculator</div><div class="example-step"><span class="step-num">1</span><span>Choose the statistics mode, and then the line A + BX. On many Casio calculators this is MODE, 2 (STAT), 2 (A + BX).</span></div><div class="example-step"><span class="step-num">2</span><span>Type every x-value in the X column and every y-value in the Y column. Press = after each one, and AC at the end.</span></div><div class="example-step"><span class="step-num">3</span><span>Open the regression menu (Reg, under SHIFT and STAT). Choose A, B or r and press =.</span></div><div class="example-step"><span class="step-num">4</span><span>For the four points above you should get A = 1,4, B = 1,7 and r = 0,998.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Use the mean point to find a: for 10 pairs, Σx = 40 and Σy = 300, and the line is ŷ = a + 5x</div><div class="example-step"><span class="step-num">1</span><span>x̄ = 40 ÷ 10 = 4 and ȳ = 300 ÷ 10 = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>The line passes through (4; 30): 30 = a + 5(4), so a = 10.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Regression Line Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter paired data (x and y comma-separated) — compute ŷ = a + bx, r, and make predictions.</p>
@@ -148,13 +151,15 @@ MathMagician.registerChapter(9, {
           </div>
 
           <div class="def-box">
-            <div class="def-box-title">📖 r² (coefficient of determination)</div>
+            <div class="def-box-title">📖 r² (coefficient of determination): extra, beyond CAPS</div>
             <p>
               <span class="math">r²</span> tells us the proportion of variation in y that is explained by x.<br>
               E.g. r = 0.9 → r² = 0.81 → 81% of variation in y is explained by the linear relationship with x.
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: (Extra, beyond CAPS) r without the calculator mode, for (1; 3), (2; 5), (4; 8) and (5; 10)</div><div class="example-step"><span class="step-num">1</span><span>The formula is r = (nΣxy − ΣxΣy)/√[(nΣx² − (Σx)²)(nΣy² − (Σy)²)].</span></div><div class="example-step"><span class="step-num">2</span><span>Here n = 4, Σx = 12, Σy = 26, Σxy = 95, Σx² = 46 and Σy² = 9 + 25 + 64 + 100 = 198.</span></div><div class="example-step"><span class="step-num">3</span><span>Top: 4 × 95 − 12 × 26 = 68. Bottom: √(40 × 116) = 68,12.</span></div><div class="example-step"><span class="step-num">4</span><span>r = 68 ÷ 68,12 = 0,998.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>If you move all the points up, down, left or right by the same distance, the pattern of the points does not change. So r does not change either.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Correlation Coefficient Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter paired x and y values to compute r and r², with interpretation.</p>
@@ -199,11 +204,11 @@ MathMagician.registerChapter(9, {
       },
       questions: [
         { type: "mc", text: "r = −0.92 indicates:", options: ["Weak negative correlation", "Strong positive correlation", "Strong negative correlation", "No correlation"], answer: 2, topic: "Correlation coefficient" },
-        { type: "mc", text: "r = 0.6 means what percentage of variation in y is explained by x?", options: ["60%", "36%", "0.6%", "6%"], answer: 1, topic: "Correlation coefficient" },
+        { type: "mc", text: "(Extra, beyond CAPS) r = 0.6 means what percentage of variation in y is explained by x?", options: ["60%", "36%", "0.6%", "6%"], answer: 1, topic: "Correlation coefficient" },
         { type: "mc", text: "Which r-value shows the weakest correlation?", options: ["r = 0.9", "r = −0.85", "r = 0.3", "r = −0.95"], answer: 2, topic: "Correlation coefficient" },
         { type: "mc", text: "A study finds r = 0.88 between hours of study and test scores. This means:", options: ["Studying causes good scores", "Strong positive linear association between the variables", "More study always leads to better scores", "The relationship is exactly linear"], answer: 1, topic: "Correlation coefficient" },
-        { type: "input", text: "r = 0.75. Find r² as a percentage (%).", answer: "56.25", altAnswers: ["56,25"], topic: "Correlation coefficient" },
-        { type: "input", text: "For a dataset: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Calculate the correlation coefficient r, to 2 decimal places.", answer: "0.82", altAnswers: ["0,82"], topic: "Correlation coefficient" },
+        { type: "input", text: "(Extra, beyond CAPS) r = 0.75. Find r² as a percentage (%).", answer: "56.25", altAnswers: ["56,25"], topic: "Correlation coefficient" },
+        { type: "input", text: "(Extra, beyond CAPS) For a dataset: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Calculate the correlation coefficient r, to 2 decimal places.", answer: "0.82", altAnswers: ["0,82"], topic: "Correlation coefficient" },
         { type: "mc", text: "If a constant amount is added to every y-value in a dataset (e.g. 10 marks added to every test score), the correlation coefficient r between x and y:", options: ["Increases", "Decreases", "Stays exactly the same", "Becomes undefined"], answer: 2, topic: "Correlation coefficient" }
       ]
     },
@@ -216,7 +221,7 @@ MathMagician.registerChapter(9, {
         heading: "Symmetric and skewed data",
         sub: "Chapter 9 · Topic 3",
         body: `
-          <p>Before analysing bivariate data, CAPS requires you to revise how the <strong>shape</strong> of a single-variable (univariate) distribution is described — symmetric or skewed.</p>
+          <p>You also need to revise how the <strong>shape</strong> of a single-variable (univariate) distribution is described — symmetric or skewed.</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Symmetric distributions</div>
@@ -233,7 +238,7 @@ MathMagician.registerChapter(9, {
               <strong>Positively skewed (skewed right):</strong> a long tail on the right side.<br>
               <span class="math">mean &gt; median &gt; mode</span> — the mean is pulled towards the tail by extreme high values.<br><br>
               <strong>Negatively skewed (skewed left):</strong> a long tail on the left side.<br>
-              <span class="math">mean &lt; median &gt; mode</span> is wrong — correct order: <span class="math">mean &lt; median &lt; mode</span> — the mean is pulled down by extreme low values.
+              <span class="math">mean &lt; median &lt; mode</span> — the mean is pulled down by extreme low values.
             </p>
           </div>
 <div class="mf-row"><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":170,"h":120,"view":[0,-0.1,6.4,1.15],"pad":10,"axes":{"x":" ","y":" ","o":false},"fn":[{"f":"Math.exp(-(x-3.2)*(x-3.2)/1.2)","c":"ac"}],"cap":"symmetric"}'></div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":170,"h":120,"view":[0,-0.1,6.4,1.15],"pad":10,"axes":{"x":" ","y":" ","o":false},"fn":[{"f":"Math.pow(x-0.2,2)*Math.exp(-(x-0.2)*1.1)*1.2","c":"ac"}],"cap":"positively skewed (tail right)"}'></div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":170,"h":120,"view":[0,-0.1,6.4,1.15],"pad":10,"axes":{"x":" ","y":" ","o":false},"fn":[{"f":"Math.pow(6.2-x,2)*Math.exp(-(6.2-x)*1.1)*1.2","c":"ac"}],"cap":"negatively skewed (tail left)"}'></div></div>
@@ -254,6 +259,7 @@ MathMagician.registerChapter(9, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: How one more value changes the standard deviation: 8; 8; 12; 12</div><div class="example-step"><span class="step-num">1</span><span>The mean is 10. Every value is 2 away from the mean, so σ = √(16/4) = 2.</span></div><div class="example-step"><span class="step-num">2</span><span>Add a value of 18, far from the mean: the new mean is 11,6 and σ = 3,67. The data is more spread out.</span></div><div class="example-step"><span class="step-num">3</span><span>Add a value close to the mean instead, such as 10,5: the new mean is 10,1 and σ = 1,80. The data is less spread out.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Skewness Identifier</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the mean, median and mode of a dataset — identify the type of skewness.</p>

@@ -56,6 +56,9 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: The value of a logarithm: ask “which exponent?”</div><div class="example-step"><span class="step-num">1</span><span>log₃(81): 3 to which power gives 81? 3⁴ = 81, so log₃(81) = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>log₂(1/8) = −3, because 2⁻³ = 1/8.</span></div><div class="example-step"><span class="step-num">3</span><span>log(10 000) = 4. When no base is written, the base is 10.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Use f instead of finding f⁻¹: f(x) = 3x + 2 and h(x) = f⁻¹(x). Solve h(4x + 1) = 5</div><div class="example-step"><span class="step-num">1</span><span>f⁻¹(4x + 1) = 5 means that f(5) = 4x + 1.</span></div><div class="example-step"><span class="step-num">2</span><span>f(5) = 3(5) + 2 = 17.</span></div><div class="example-step"><span class="step-num">3</span><span>4x + 1 = 17, so x = 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: (Extra, beyond CAPS) Solve log₂(x) = 3log₂(4) − 2log₂(x)</div><div class="example-step"><span class="step-num">1</span><span>Bring the terms with x together: 3log₂(x) = 3log₂(4).</span></div><div class="example-step"><span class="step-num">2</span><span>Divide by 3: log₂(x) = log₂(4).</span></div><div class="example-step"><span class="step-num">3</span><span>The bases are the same, so x = 4. This is allowed, because x > 0.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Logarithm Evaluator (change of base)</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Evaluate log_b(x) = log(x)/log(b). Enter base b and argument x.</p>
@@ -94,7 +97,7 @@ MathMagician.registerChapter(2, {
         { type: "mc", text: "The graph of f⁻¹ is obtained from f by reflecting in:", options: ["The x-axis", "The y-axis", "The line y = x", "The origin"], answer: 2, topic: "Inverse functions" },
         { type: "mc", text: "log(100) + log(10) = ", options: ["2", "3", "log(1000)", "Both B and C"], answer: 3, topic: "Inverse functions" },
         { type: "input", text: "If f(x) = 4x − 3 and h(x) = f⁻¹(x), determine the value of x for which h(2x + 5) = 6.", answer: "8", topic: "Inverse functions" },
-        { type: "input", text: "Solve for x: log₃(x) = 2log₃(5) − log₃(x)", answer: "5", topic: "Inverse functions" },
+        { type: "input", text: "(Extra, beyond CAPS) Solve for x: log₃(x) = 2log₃(5) − log₃(x)", answer: "5", topic: "Inverse functions" },
         { type: "input", text: "f(x) = 3x − 4. The graphs of f and f⁻¹ intersect at P. Find the x-coordinate of P without finding f⁻¹.", answer: "2", topic: "Inverse functions" }
       ]
     },
@@ -148,6 +151,8 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A shifted logarithm: the asymptote of y = log₃(x + 5)</div><div class="example-step"><span class="step-num">1</span><span>You can only take the logarithm of a positive number, so x + 5 > 0 and x > −5.</span></div><div class="example-step"><span class="step-num">2</span><span>The vertical asymptote is where x + 5 = 0: the line x = −5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: How many full years? R8 000 grows at 9% p.a. compounded annually. When is it more than R20 000?</div><div class="example-step"><span class="step-num">1</span><span>8 000(1,09)ⁿ > 20 000, so 1,09ⁿ > 2,5.</span></div><div class="example-step"><span class="step-num">2</span><span>n > log 2,5 ÷ log 1,09 = 10,63.</span></div><div class="example-step"><span class="step-num">3</span><span>After 10 years it is not enough yet, so round up: 11 full years.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Exponential / Log Equation Solver</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -217,9 +222,9 @@ MathMagician.registerChapter(2, {
         { type: "mc", text: "Solve: log₃(x − 1) = 2", options: ["x = 10", "x = 7", "x = 9", "x = 5"], answer: 0, topic: "Logarithmic functions & equations" },
         { type: "mc", text: "The vertical asymptote of y = log(x + 2) is:", options: ["x = 0", "x = 2", "x = −2", "y = 0"], answer: 2, topic: "Logarithmic functions & equations" },
         { type: "mc", text: "log(a²b³) expressed using log a and log b:", options: ["2log a + 3log b", "5log(ab)", "6log(ab)", "log a² + log b³ only"], answer: 0, topic: "Logarithmic functions & equations" },
-        { type: "input", text: "Solve for x: log₂(x) + log₂(x + 6) = 4", answer: "2", topic: "Logarithmic functions & equations" },
+        { type: "input", text: "(Extra, beyond CAPS) Solve for x: log₂(x) + log₂(x + 6) = 4", answer: "2", topic: "Logarithmic functions & equations" },
         { type: "input", text: "An investment of R12 500 grows at 11% p.a. compounded annually. Determine the minimum number of full years for the investment to exceed R30 000.", answer: "9", topic: "Logarithmic functions & equations" },
-        { type: "input", text: "Solve log₂(x − 2) + log₂(x + 5) = 3.", answer: "3", topic: "Logarithmic functions & equations" }
+        { type: "input", text: "(Extra, beyond CAPS) Solve log₂(x − 2) + log₂(x + 5) = 3.", answer: "3", topic: "Logarithmic functions & equations" }
       ]
     },
     {
@@ -245,7 +250,7 @@ MathMagician.registerChapter(2, {
           <div class="def-box">
             <div class="def-box-title">📖 The notation caution</div>
             <p>
-              f⁻¹ is only used for the inverse of a one-to-one relation. Do not confuse f⁻¹(x) with the reciprocal 1/f(x) — for f(x) = x, the reciprocal is 1/x, while f⁻¹(x) = x also, but for f(x) = x² restricted to x ≥ 0, f⁻¹(x) = √x ≠ 1/x².
+              f⁻¹ is only used for the inverse of a one-to-one relation. Do not confuse f⁻¹(x) with the reciprocal 1/f(x). For f(x) = x² restricted to x ≥ 0, the inverse is √x, but the reciprocal is 1/x².
             </p>
           </div>
 
@@ -270,6 +275,8 @@ MathMagician.registerChapter(2, {
             <p>When asked to restrict a domain, state it explicitly (e.g. "for x ≥ 0") and check your restricted graph passes the horizontal line test before writing down f⁻¹.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: (Extra, beyond CAPS) The inverse of a shifted parabola: f(x) = (x − 4)² for x ≥ 4</div><div class="example-step"><span class="step-num">1</span><span>Swap x and y: x = (y − 4)², with y ≥ 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Take the square root. y − 4 is not negative, so y − 4 = √x.</span></div><div class="example-step"><span class="step-num">3</span><span>f⁻¹(x) = √x + 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: (Extra, beyond CAPS) The left side of a parabola: g(x) = 3(x + 2)² + 1 for x ≤ −2</div><div class="example-step"><span class="step-num">1</span><span>Swap: x = 3(y + 2)² + 1, with y ≤ −2.</span></div><div class="example-step"><span class="step-num">2</span><span>(y + 2)² = (x − 1)/3.</span></div><div class="example-step"><span class="step-num">3</span><span>y + 2 is zero or negative, so take the negative root: y + 2 = −√((x − 1)/3).</span></div><div class="example-step"><span class="step-num">4</span><span>g⁻¹(x) = −2 − √((x − 1)/3).</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 One-to-One Checker</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Pick a function type and a domain restriction — check whether it is one-to-one on that domain.</p>
@@ -323,11 +330,11 @@ MathMagician.registerChapter(2, {
       questions: [
         { type: "mc", text: "f(x) = x² fails to have an inverse function because f is:", options: ["One-to-one", "Many-to-one", "Undefined for x < 0", "Not continuous"], answer: 1, topic: "Restricting domains for inverses" },
         { type: "mc", text: "To make f(x) = x² one-to-one, a valid domain restriction is:", options: ["x ∈ ℝ", "x ≥ 0", "x ≠ 0", "x < 0 or x > 0"], answer: 1, topic: "Restricting domains for inverses" },
-        { type: "input", text: "f(x) = x² restricted to x ≥ 0. Find f⁻¹(x).", answer: "√x", altAnswers: ["sqrt(x)", "x^0.5", "x^(1/2)"], topic: "Restricting domains for inverses" },
+        { type: "input", text: "f(x) = 9x² restricted to x ≥ 0. Find f⁻¹(x).", answer: "√x/3", altAnswers: ["(√x)/3", "√(x/9)", "sqrt(x)/3", "sqrt(x/9)", "x^0.5/3", "x^(1/2)/3"], topic: "Restricting domains for inverses" },
         { type: "mc", text: "Which test determines if a graph represents a one-to-one function?", options: ["Vertical line test", "Horizontal line test", "Origin symmetry test", "Intercept test"], answer: 1, topic: "Restricting domains for inverses" },
-        { type: "mc", text: "For f(x) = x², restricted to x ≤ 0, the inverse is:", options: ["f⁻¹(x) = √x", "f⁻¹(x) = −√x", "f⁻¹(x) = x²", "No inverse exists"], answer: 1, topic: "Restricting domains for inverses" },
-        { type: "input", text: "f(x) = (x + 3)² for x ≥ −3. Determine f⁻¹(x).", answer: "√x − 3", altAnswers: ["√x-3", "sqrt(x)-3", "sqrt(x) - 3", "x^0.5 - 3", "x^0.5-3"], topic: "Restricting domains for inverses" },
-        { type: "input", text: "g(x) = 2(x − 1)² + 4 for x ≤ 1. Determine g⁻¹(x).", answer: "1 − √((x − 4)/2)", altAnswers: ["1-√((x-4)/2)", "1-sqrt((x-4)/2)", "1 - sqrt((x-4)/2)"], topic: "Restricting domains for inverses" }
+        { type: "mc", text: "For f(x) = 3x², restricted to x ≤ 0, the inverse is:", options: ["f⁻¹(x) = √(x/3)", "f⁻¹(x) = −√(x/3)", "f⁻¹(x) = 3x²", "No inverse exists"], answer: 1, topic: "Restricting domains for inverses" },
+        { type: "input", text: "(Extra, beyond CAPS) f(x) = (x + 3)² for x ≥ −3. Determine f⁻¹(x).", answer: "√x − 3", altAnswers: ["√x-3", "sqrt(x)-3", "sqrt(x) - 3", "x^0.5 - 3", "x^0.5-3"], topic: "Restricting domains for inverses" },
+        { type: "input", text: "(Extra, beyond CAPS) g(x) = 2(x − 1)² + 4 for x ≤ 1. Determine g⁻¹(x).", answer: "1 − √((x − 4)/2)", altAnswers: ["1-√((x-4)/2)", "1-sqrt((x-4)/2)", "1 - sqrt((x-4)/2)"], topic: "Restricting domains for inverses" }
       ]
     },
     {
@@ -375,6 +382,10 @@ MathMagician.registerChapter(2, {
             Shifting f(x) = aˣ two units left gives p(x) = aˣ⁺².</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: The inverse of an exponential graph that has changed</div><div class="example-step"><span class="step-num">1</span><span>f(x) = 3ˣ⁻²: swap to get x = 3ʸ⁻², so y − 2 = log₃(x) and f⁻¹(x) = log₃(x) + 2.</span></div><div class="example-step"><span class="step-num">2</span><span>g(x) = 4 · 3ˣ: swap to get x = 4 · 3ʸ. Divide by 4 first: 3ʸ = x/4, so g⁻¹(x) = log₃(x/4).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Reflect, then shift: y = log₅(x) is reflected in y = x and then moved 4 units up</div><div class="example-step"><span class="step-num">1</span><span>A reflection in y = x gives the inverse: y = 5ˣ.</span></div><div class="example-step"><span class="step-num">2</span><span>4 units up: y = 5ˣ + 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: For which values of x is log₃(x) &lt; 2?</div><div class="example-step"><span class="step-num">1</span><span>log₃(x) = 2 when x = 3² = 9.</span></div><div class="example-step"><span class="step-num">2</span><span>The graph increases, so log₃(x) &lt; 2 to the left of 9.</span></div><div class="example-step"><span class="step-num">3</span><span>A logarithm needs x > 0, so the answer is 0 &lt; x &lt; 9.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: (Extra, beyond CAPS) Multiply logarithms with different bases: log₂(5) × log₅(8)</div><div class="example-step"><span class="step-num">1</span><span>Change both to base 10: (log 5/log 2) × (log 8/log 5).</span></div><div class="example-step"><span class="step-num">2</span><span>log 5 cancels: log 8/log 2 = log₂(8) = 3.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">📈 Exponential & Logarithm Graph Plotter</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter base b — see y = bˣ and its inverse y = log_b(x) plotted together with the line y = x.</p>
@@ -452,7 +463,7 @@ MathMagician.registerChapter(2, {
         { type: "mc", text: "The graphs of y = bˣ and y = log_b(x) are reflections of each other in the line:", options: ["x = 0", "y = 0", "y = x", "y = −x"], answer: 2, topic: "Graphing exponential & logarithmic functions" },
         { type: "input", text: "Determine the inverse of f(x) = 2ˣ⁺¹.", answer: "log₂(x) − 1", altAnswers: ["log2(x)-1", "log_2(x) - 1", "log₂x − 1", "log₂(x)-1"], topic: "Graphing exponential & logarithmic functions" },
         { type: "input", text: "The graph of y = log₃(x) is reflected in the line y = x, then shifted 2 units down to form h(x). Write down h(x).", answer: "3ˣ − 2", altAnswers: ["3^x - 2", "3^x-2"], topic: "Graphing exponential & logarithmic functions" },
-        { type: "input", text: "Without a calculator, find the value of log₂3 × log₃4 × log₄5 × … × log₁₅16.", answer: "4", topic: "Graphing exponential & logarithmic functions" }
+        { type: "input", text: "(Extra, beyond CAPS) Without a calculator, find the value of log₂3 × log₃4 × log₄5 × … × log₁₅16.", answer: "4", topic: "Graphing exponential & logarithmic functions" }
       ]
     },
     {
@@ -489,26 +500,26 @@ MathMagician.registerChapter(2, {
       },
       questions: [
         { type: "mc", text: "The asymptote of y = 2^x + 3 is:", options: ["y = 0", "y = 3", "x = 3", "y = −3"], answer: 1, topic: "Transforming exponential and log graphs" },
-        { type: "mc", text: "The vertical asymptote of y = log₂(x − 4) is:", options: ["x = 4", "x = −4", "y = 4", "x = 0"], answer: 0, topic: "Transforming exponential and log graphs" },
+        { type: "mc", text: "The vertical asymptote of y = log₂(x − 7) is:", options: ["x = 7", "x = −7", "y = 7", "x = 0"], answer: 0, topic: "Transforming exponential and log graphs" },
         { type: "input", text: "The graph of y = 3^x is shifted 2 units to the left. What is its y-intercept?", answer: "9", topic: "Transforming exponential and log graphs" },
         { type: "mc", text: "y = log₃ x shifted 2 units up is:", options: ["y = log₃(x + 2)", "y = log₃ x + 2", "y = log₃(x − 2)", "y = log₃ x − 2"], answer: 1, topic: "Transforming exponential and log graphs" },
         { type: "input", text: "Find the x-intercept of y = log₂ x − 3.", answer: "8", topic: "Transforming exponential and log graphs" },
-        { type: "mc", text: "For y = 2^x − 5, the range is:", options: ["y > −5", "y > 5", "y < −5", "all real y"], answer: 0, topic: "Transforming exponential and log graphs" }
+        { type: "mc", text: "For y = 2^x − 8, the range is:", options: ["y > −8", "y > 8", "y < −8", "all real y"], answer: 0, topic: "Transforming exponential and log graphs" }
       ]
     }
   ],
   workbook: {
     title: "Chapter 2 Workbook — Functions and Logarithms",
     questions: [
-      { number: 1, text: "f(x) = x² − 4 (for x ≥ 0).", parts: [
+      { number: 1, text: "(Extra, beyond CAPS) f(x) = x² − 4 (for x ≥ 0).", parts: [
         { label: "a", text: "Find f⁻¹(x) and state its domain.", marks: 3 },
         { label: "b", text: "Sketch both f and f⁻¹ on the same axes, showing y = x.", marks: 3 },
         { label: "c", text: "Find f⁻¹(5).", marks: 1 }
       ]},
       { number: 2, text: "Solve for x (show all working):", parts: [
-        { label: "a", text: "log₂(x) + log₂(x − 2) = 3", marks: 4 },
+        { label: "a", text: "(Extra, beyond CAPS) log₂(x) + log₂(x − 2) = 3", marks: 4 },
         { label: "b", text: "3^(2x−1) = 7", marks: 4 },
-        { label: "c", text: "log(x² − 5x) = log(6)", marks: 4 }
+        { label: "c", text: "(Extra, beyond CAPS) log(x² − 5x) = log(6)", marks: 4 }
       ]},
       { number: 3, text: "How long (in years, to 1 decimal place) does it take R8 000 to double at 9.5% p.a. compound interest?", parts: [
         { label: "a", text: "Set up the equation.", marks: 2 },

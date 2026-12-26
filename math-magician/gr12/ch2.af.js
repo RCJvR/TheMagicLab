@@ -56,6 +56,9 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die waarde van ’n logaritme: vra “watter eksponent?”</div><div class="example-step"><span class="step-num">1</span><span>log₃(81): 3 tot watter mag gee 81? 3⁴ = 81, dus is log₃(81) = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>log₂(1/8) = −3, want 2⁻³ = 1/8.</span></div><div class="example-step"><span class="step-num">3</span><span>log(10 000) = 4. Wanneer geen grondtal geskryf is nie, is die grondtal 10.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Gebruik f in plaas daarvan om f⁻¹ te bepaal: f(x) = 3x + 2 en h(x) = f⁻¹(x). Los op: h(4x + 1) = 5</div><div class="example-step"><span class="step-num">1</span><span>f⁻¹(4x + 1) = 5 beteken dat f(5) = 4x + 1.</span></div><div class="example-step"><span class="step-num">2</span><span>f(5) = 3(5) + 2 = 17.</span></div><div class="example-step"><span class="step-num">3</span><span>4x + 1 = 17, dus is x = 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: (Ekstra, buite KABV) Los op: log₂(x) = 3log₂(4) − 2log₂(x)</div><div class="example-step"><span class="step-num">1</span><span>Bring die terme met x bymekaar: 3log₂(x) = 3log₂(4).</span></div><div class="example-step"><span class="step-num">2</span><span>Deel deur 3: log₂(x) = log₂(4).</span></div><div class="example-step"><span class="step-num">3</span><span>Die grondtalle is dieselfde, dus is x = 4. Dit mag, want x > 0.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Logaritme-Evalueerder (verandering van grondtal)</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Evalueer log_b(x) = log(x)/log(b). Voer grondtal b en argument x in.</p>
@@ -94,7 +97,7 @@ MathMagician.registerChapter(2, {
         { type: "mc", text: "Die grafiek van f⁻¹ word van f verkry deur te spieël in:", options: ["Die x-as", "Die y-as", "Die lyn y = x", "Die oorsprong"], answer: 2, topic: "Inverse funksies" },
         { type: "mc", text: "log(100) + log(10) = ", options: ["2", "3", "log(1000)", "Beide B en C"], answer: 3, topic: "Inverse funksies" },
         { type: "input", text: "As f(x) = 4x − 3 en h(x) = f⁻¹(x), bepaal die waarde van x waarvoor h(2x + 5) = 6.", answer: "8", topic: "Inverse funksies" },
-        { type: "input", text: "Los op vir x: log₃(x) = 2log₃(5) − log₃(x)", answer: "5", topic: "Inverse funksies" },
+        { type: "input", text: "(Ekstra, buite KABV) Los op vir x: log₃(x) = 2log₃(5) − log₃(x)", answer: "5", topic: "Inverse funksies" },
         { type: "input", text: "f(x) = 3x − 4. Die grafieke van f en f⁻¹ sny by P. Bepaal die x-koördinaat van P sonder om f⁻¹ te vind.", answer: "2", topic: "Inverse funksies" }
       ]
     },
@@ -148,6 +151,8 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Geskuifde logaritme: die asimptoot van y = log₃(x + 5)</div><div class="example-step"><span class="step-num">1</span><span>Jy kan net die logaritme van ’n positiewe getal neem, dus is x + 5 > 0 en x > −5.</span></div><div class="example-step"><span class="step-num">2</span><span>Die vertikale asimptoot is waar x + 5 = 0: die lyn x = −5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Hoeveel volle jare? R8 000 groei teen 9% p.j., jaarliks saamgestel. Wanneer is dit meer as R20 000?</div><div class="example-step"><span class="step-num">1</span><span>8 000(1,09)ⁿ > 20 000, dus is 1,09ⁿ > 2,5.</span></div><div class="example-step"><span class="step-num">2</span><span>n > log 2,5 ÷ log 1,09 = 10,63.</span></div><div class="example-step"><span class="step-num">3</span><span>Ná 10 jaar is dit nog nie genoeg nie, dus rond op: 11 volle jare.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Eksponensiële / Log-Vergelyking-Oplosser</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -217,9 +222,9 @@ MathMagician.registerChapter(2, {
         { type: "mc", text: "Los op: log₃(x − 1) = 2", options: ["x = 10", "x = 7", "x = 9", "x = 5"], answer: 0, topic: "Logaritmiese funksies & vergelykings" },
         { type: "mc", text: "Die vertikale asimptoot van y = log(x + 2) is:", options: ["x = 0", "x = 2", "x = −2", "y = 0"], answer: 2, topic: "Logaritmiese funksies & vergelykings" },
         { type: "mc", text: "log(a²b³) uitgedruk met behulp van log a en log b:", options: ["2log a + 3log b", "5log(ab)", "6log(ab)", "log a² + log b³ slegs"], answer: 0, topic: "Logaritmiese funksies & vergelykings" },
-        { type: "input", text: "Los op vir x: log₂(x) + log₂(x + 6) = 4", answer: "2", topic: "Logaritmiese funksies & vergelykings" },
+        { type: "input", text: "(Ekstra, buite KABV) Los op vir x: log₂(x) + log₂(x + 6) = 4", answer: "2", topic: "Logaritmiese funksies & vergelykings" },
         { type: "input", text: "'n Belegging van R12 500 groei teen 11% p.j. jaarliks saamgestel. Bepaal die minimum aantal volle jare vir die belegging om R30 000 te oorskry.", answer: "9", topic: "Logaritmiese funksies & vergelykings" },
-        { type: "input", text: "Los op: log₂(x − 2) + log₂(x + 5) = 3.", answer: "3", topic: "Logaritmiese funksies & vergelykings" }
+        { type: "input", text: "(Ekstra, buite KABV) Los op: log₂(x − 2) + log₂(x + 5) = 3.", answer: "3", topic: "Logaritmiese funksies & vergelykings" }
       ]
     },
     {
@@ -245,7 +250,7 @@ MathMagician.registerChapter(2, {
           <div class="def-box">
             <div class="def-box-title">📖 Waarskuwing oor notasie</div>
             <p>
-              f⁻¹ word slegs gebruik vir die inverse van 'n een-tot-een relasie. Moenie f⁻¹(x) verwar met die resiprook 1/f(x) nie — vir f(x) = x, is die resiprook 1/x, terwyl f⁻¹(x) = x ook, maar vir f(x) = x² beperk tot x ≥ 0, is f⁻¹(x) = √x ≠ 1/x².
+              f⁻¹ word slegs gebruik vir die inverse van 'n een-tot-een relasie. Moenie f⁻¹(x) verwar met die resiprook 1/f(x) nie. Vir f(x) = x² beperk tot x ≥ 0 is die inverse √x, maar die resiprook is 1/x².
             </p>
           </div>
 
@@ -270,6 +275,8 @@ MathMagician.registerChapter(2, {
             <p>Wanneer jy gevra word om 'n domein te beperk, stel dit eksplisiet (bv. "vir x ≥ 0") en kontroleer dat jou beperkte grafiek die horisontale lyntoets slaag voordat jy f⁻¹ neerskryf.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: (Ekstra, buite KABV) Die inverse van ’n geskuifde parabool: f(x) = (x − 4)² vir x ≥ 4</div><div class="example-step"><span class="step-num">1</span><span>Ruil x en y om: x = (y − 4)², met y ≥ 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Neem die vierkantswortel. y − 4 is nie negatief nie, dus is y − 4 = √x.</span></div><div class="example-step"><span class="step-num">3</span><span>f⁻¹(x) = √x + 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: (Ekstra, buite KABV) Die linkerkant van ’n parabool: g(x) = 3(x + 2)² + 1 vir x ≤ −2</div><div class="example-step"><span class="step-num">1</span><span>Ruil om: x = 3(y + 2)² + 1, met y ≤ −2.</span></div><div class="example-step"><span class="step-num">2</span><span>(y + 2)² = (x − 1)/3.</span></div><div class="example-step"><span class="step-num">3</span><span>y + 2 is nul of negatief, dus neem die negatiewe wortel: y + 2 = −√((x − 1)/3).</span></div><div class="example-step"><span class="step-num">4</span><span>g⁻¹(x) = −2 − √((x − 1)/3).</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Een-tot-Een-Toetser</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n funksietipe en 'n domeinbeperking — kyk of dit een-tot-een is op daardie domein.</p>
@@ -323,11 +330,11 @@ MathMagician.registerChapter(2, {
       questions: [
         { type: "mc", text: "f(x) = x² het nie 'n inverse funksie nie omdat f:", options: ["Een-tot-een is", "Veel-tot-een is", "Onbepaald is vir x < 0", "Nie kontinu is nie"], answer: 1, topic: "Beperking van domeine vir inverses" },
         { type: "mc", text: "Om f(x) = x² een-tot-een te maak, is 'n geldige domeinbeperking:", options: ["x ∈ ℝ", "x ≥ 0", "x ≠ 0", "x < 0 of x > 0"], answer: 1, topic: "Beperking van domeine vir inverses" },
-        { type: "input", text: "f(x) = x² beperk tot x ≥ 0. Vind f⁻¹(x).", answer: "√x", altAnswers: ["sqrt(x)", "x^0.5", "x^(1/2)"], topic: "Beperking van domeine vir inverses" },
+        { type: "input", text: "f(x) = 9x² beperk tot x ≥ 0. Vind f⁻¹(x).", answer: "√x/3", altAnswers: ["(√x)/3", "√(x/9)", "sqrt(x)/3", "sqrt(x/9)", "x^0.5/3", "x^(1/2)/3"], topic: "Beperking van domeine vir inverses" },
         { type: "mc", text: "Watter toets bepaal of 'n grafiek 'n een-tot-een funksie voorstel?", options: ["Vertikale lyntoets", "Horisontale lyntoets", "Oorsprong-simmetrietoets", "Afsnittoets"], answer: 1, topic: "Beperking van domeine vir inverses" },
-        { type: "mc", text: "Vir f(x) = x², beperk tot x ≤ 0, is die inverse:", options: ["f⁻¹(x) = √x", "f⁻¹(x) = −√x", "f⁻¹(x) = x²", "Geen inverse bestaan nie"], answer: 1, topic: "Beperking van domeine vir inverses" },
-        { type: "input", text: "f(x) = (x + 3)² vir x ≥ −3. Bepaal f⁻¹(x).", answer: "√x − 3", altAnswers: ["√x-3", "sqrt(x)-3", "sqrt(x) - 3", "x^0.5 - 3", "x^0.5-3"], topic: "Beperking van domeine vir inverses" },
-        { type: "input", text: "g(x) = 2(x − 1)² + 4 vir x ≤ 1. Bepaal g⁻¹(x).", answer: "1 − √((x − 4)/2)", altAnswers: ["1-√((x-4)/2)", "1-sqrt((x-4)/2)", "1 - sqrt((x-4)/2)"], topic: "Beperking van domeine vir inverses" }
+        { type: "mc", text: "Vir f(x) = 3x², beperk tot x ≤ 0, is die inverse:", options: ["f⁻¹(x) = √(x/3)", "f⁻¹(x) = −√(x/3)", "f⁻¹(x) = 3x²", "Geen inverse bestaan nie"], answer: 1, topic: "Beperking van domeine vir inverses" },
+        { type: "input", text: "(Ekstra, buite KABV) f(x) = (x + 3)² vir x ≥ −3. Bepaal f⁻¹(x).", answer: "√x − 3", altAnswers: ["√x-3", "sqrt(x)-3", "sqrt(x) - 3", "x^0.5 - 3", "x^0.5-3"], topic: "Beperking van domeine vir inverses" },
+        { type: "input", text: "(Ekstra, buite KABV) g(x) = 2(x − 1)² + 4 vir x ≤ 1. Bepaal g⁻¹(x).", answer: "1 − √((x − 4)/2)", altAnswers: ["1-√((x-4)/2)", "1-sqrt((x-4)/2)", "1 - sqrt((x-4)/2)"], topic: "Beperking van domeine vir inverses" }
       ]
     },
     {
@@ -375,6 +382,10 @@ MathMagician.registerChapter(2, {
             Skuif van f(x) = aˣ twee eenhede links gee p(x) = aˣ⁺².</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die inverse van ’n eksponensiële grafiek wat verander het</div><div class="example-step"><span class="step-num">1</span><span>f(x) = 3ˣ⁻²: ruil om na x = 3ʸ⁻², dus is y − 2 = log₃(x) en f⁻¹(x) = log₃(x) + 2.</span></div><div class="example-step"><span class="step-num">2</span><span>g(x) = 4 · 3ˣ: ruil om na x = 4 · 3ʸ. Deel eers deur 4: 3ʸ = x/4, dus is g⁻¹(x) = log₃(x/4).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Reflekteer, skuif dan: y = log₅(x) word in y = x gereflekteer en dan 4 eenhede op geskuif</div><div class="example-step"><span class="step-num">1</span><span>’n Refleksie in y = x gee die inverse: y = 5ˣ.</span></div><div class="example-step"><span class="step-num">2</span><span>4 eenhede op: y = 5ˣ + 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vir watter waardes van x is log₃(x) &lt; 2?</div><div class="example-step"><span class="step-num">1</span><span>log₃(x) = 2 wanneer x = 3² = 9.</span></div><div class="example-step"><span class="step-num">2</span><span>Die grafiek styg, dus is log₃(x) &lt; 2 links van 9.</span></div><div class="example-step"><span class="step-num">3</span><span>’n Logaritme het x > 0 nodig, dus is die antwoord 0 &lt; x &lt; 9.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: (Ekstra, buite KABV) Vermenigvuldig logaritmes met verskillende grondtalle: log₂(5) × log₅(8)</div><div class="example-step"><span class="step-num">1</span><span>Verander albei na grondtal 10: (log 5/log 2) × (log 8/log 5).</span></div><div class="example-step"><span class="step-num">2</span><span>log 5 kanselleer: log 8/log 2 = log₂(8) = 3.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">📈 Eksponensiële & Logaritme Grafiekplotter</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer grondtal b in — sien y = bˣ en sy inverse y = log_b(x) saam met die lyn y = x geplot.</p>
@@ -452,7 +463,7 @@ MathMagician.registerChapter(2, {
         { type: "mc", text: "Die grafieke van y = bˣ en y = log_b(x) is spieëlbeelde van mekaar in die lyn:", options: ["x = 0", "y = 0", "y = x", "y = −x"], answer: 2, topic: "Grafieke van eksponensiële & logaritmiese funksies" },
         { type: "input", text: "Bepaal die inverse van f(x) = 2ˣ⁺¹.", answer: "log₂(x) − 1", altAnswers: ["log2(x)-1", "log_2(x) - 1", "log₂x − 1", "log₂(x)-1"], topic: "Grafieke van eksponensiële & logaritmiese funksies" },
         { type: "input", text: "Die grafiek van y = log₃(x) word gespieël in die lyn y = x, en dan 2 eenhede af geskuif om h(x) te vorm. Skryf h(x) neer.", answer: "3ˣ − 2", altAnswers: ["3^x - 2", "3^x-2"], topic: "Grafieke van eksponensiële & logaritmiese funksies" },
-        { type: "input", text: "Bepaal sonder 'n sakrekenaar die waarde van log₂3 × log₃4 × log₄5 × … × log₁₅16.", answer: "4", topic: "Grafieke van eksponensiële & logaritmiese funksies" }
+        { type: "input", text: "(Ekstra, buite KABV) Bepaal sonder 'n sakrekenaar die waarde van log₂3 × log₃4 × log₄5 × … × log₁₅16.", answer: "4", topic: "Grafieke van eksponensiële & logaritmiese funksies" }
       ]
     },
     {
@@ -489,26 +500,26 @@ MathMagician.registerChapter(2, {
       },
       questions: [
         { type: "mc", text: "Die asimptoot van y = 2^x + 3 is:", options: ["y = 0", "y = 3", "x = 3", "y = −3"], answer: 1, topic: "Transformasie van eksponensiële en logaritmiese grafieke" },
-        { type: "mc", text: "Die vertikale asimptoot van y = log₂(x − 4) is:", options: ["x = 4", "x = −4", "y = 4", "x = 0"], answer: 0, topic: "Transformasie van eksponensiële en logaritmiese grafieke" },
+        { type: "mc", text: "Die vertikale asimptoot van y = log₂(x − 7) is:", options: ["x = 7", "x = −7", "y = 7", "x = 0"], answer: 0, topic: "Transformasie van eksponensiële en logaritmiese grafieke" },
         { type: "input", text: "Die grafiek van y = 3^x word 2 eenhede na links geskuif. Wat is die y-afsnit?", answer: "9", topic: "Transformasie van eksponensiële en logaritmiese grafieke" },
         { type: "mc", text: "y = log₃ x, 2 eenhede opwaarts geskuif, is:", options: ["y = log₃(x + 2)", "y = log₃ x + 2", "y = log₃(x − 2)", "y = log₃ x − 2"], answer: 1, topic: "Transformasie van eksponensiële en logaritmiese grafieke" },
         { type: "input", text: "Vind die x-afsnit van y = log₂ x − 3.", answer: "8", topic: "Transformasie van eksponensiële en logaritmiese grafieke" },
-        { type: "mc", text: "Vir y = 2^x − 5 is die waardeversameling:", options: ["y > −5", "y > 5", "y < −5", "alle reële y"], answer: 0, topic: "Transformasie van eksponensiële en logaritmiese grafieke" }
+        { type: "mc", text: "Vir y = 2^x − 8 is die waardeversameling:", options: ["y > −8", "y > 8", "y < −8", "alle reële y"], answer: 0, topic: "Transformasie van eksponensiële en logaritmiese grafieke" }
       ]
     }
   ],
   workbook: {
     title: "Hoofstuk 2 Werkboek — Funksies en Logaritmes",
     questions: [
-      { number: 1, text: "f(x) = x² − 4 (vir x ≥ 0).", parts: [
+      { number: 1, text: "(Ekstra, buite KABV) f(x) = x² − 4 (vir x ≥ 0).", parts: [
         { label: "a", text: "Vind f⁻¹(x) en gee sy domein.", marks: 3 },
         { label: "b", text: "Skets beide f en f⁻¹ op dieselfde asse, en toon y = x.", marks: 3 },
         { label: "c", text: "Vind f⁻¹(5).", marks: 1 }
       ]},
       { number: 2, text: "Los op vir x (toon alle berekeninge):", parts: [
-        { label: "a", text: "log₂(x) + log₂(x − 2) = 3", marks: 4 },
+        { label: "a", text: "(Ekstra, buite KABV) log₂(x) + log₂(x − 2) = 3", marks: 4 },
         { label: "b", text: "3^(2x−1) = 7", marks: 4 },
-        { label: "c", text: "log(x² − 5x) = log(6)", marks: 4 }
+        { label: "c", text: "(Ekstra, buite KABV) log(x² − 5x) = log(6)", marks: 4 }
       ]},
       { number: 3, text: "Hoe lank (in jare, tot 1 desimale plek) neem dit vir R8 000 om te verdubbel teen 9.5% p.j. saamgestelde rente?", parts: [
         { label: "a", text: "Stel die vergelyking op.", marks: 2 },
