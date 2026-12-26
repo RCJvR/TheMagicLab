@@ -1,0 +1,8 @@
+[
+  {text:'Wat is inheemse tegnologie?',opts:['Tegnologie uit ’n ander land','Kennis wat mense in ’n gebied self ontwikkel en oorgedra het','Enigiets wat deur ’n masjien gemaak is','’n Soort plastiek'],ans:1,exp:'Die bou van ’n iqukwane of ’n matjieshuis is ’n goeie voorbeeld.'},
+  {text:'Wat gebeur in die reën met die matte van ’n matjieshuis?',opts:['Hulle val af','Hulle word deursigtig','Die stingels swel en maak die gaatjies toe','Hulle slaan aan die brand'],ans:2,exp:'In droë weer gaan die gaatjies weer oop en laat die bries in.'},
+  {text:'Hoekom is dit op ’n somerdag warm in ’n sinkhuis?',opts:['Dun sink gee die hitte vinnig deur','Sink maak sy eie hitte','Die huis is te hoog','Sink stoor reën'],ans:0,exp:'Daar is geen dik laag wat die hitte vertraag nie.'},
+  {text:'Hoekom versprei brande so vinnig in ’n informele nedersetting?',opts:['Die strate is te breed','Sinkplate ontplof','Daar is te veel water','Die huise staan naby mekaar en baie materiale brand maklik'],ans:3,exp:'Hout, plastiek en karton brand vinnig, en daar is min ruimte tussen die huise.'},
+  {text:'Watter drie vrae gebruik ons om boumateriale te vergelyk?',opts:['Is dit nuut, blink en groot?','Is dit geskik, beskikbaar en omgewingsvriendelik?','Is dit rooi, groen of blou?','Kom dit van oorsee?'],ans:1,exp:'Goeie ontwerpers weeg al drie op.'},
+  {text:'Wanneer is dekgras ’n swak keuse?',opts:['Op ’n plaas langs grasveld','As ’n opgeleide dekker naby woon','In die middel van ’n stad, waar geen gras groei nie','In ’n warm klimaat'],ans:2,exp:'’n Materiaal moet ook beskikbaar wees. Om dit van ver af te bring, kos geld en energie.'}
+]

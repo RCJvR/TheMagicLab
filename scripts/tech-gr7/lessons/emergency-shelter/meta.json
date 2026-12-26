@@ -1,0 +1,4 @@
+{ "slug": "emergency-shelter", "dir": "processing", "num": 5, "term": 4, "bodyClass": "third-pink",
+  "strand": { "en": "Project", "af": "Projek" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

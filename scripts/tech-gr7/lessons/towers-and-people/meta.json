@@ -1,0 +1,4 @@
+{ "slug": "towers-and-people", "dir": "structures", "num": 3, "term": 2, "bodyClass": "third-yellow",
+  "strand": { "en": "Structures", "af": "Strukture" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

@@ -1,0 +1,4 @@
+{ "slug": "magnets", "dir": "electrical", "num": 1, "term": 3, "bodyClass": "third-pink",
+  "strand": { "en": "Electrical Systems", "af": "Elektriese Stelsels" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

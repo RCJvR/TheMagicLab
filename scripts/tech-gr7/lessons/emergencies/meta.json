@@ -1,0 +1,4 @@
+{ "slug": "emergencies", "dir": "processing", "num": 1, "term": 4, "bodyClass": "third-blue",
+  "strand": { "en": "Impact of Technology", "af": "Impak van Tegnologie" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

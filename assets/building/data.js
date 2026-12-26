@@ -107,6 +107,26 @@ window.ML_TECH = {
   ["mechanical/linkages", "Linked Levers", "Gekoppelde Hefbome", "tt"],
   ["mechanical/air-and-water-power", "Air and Water Power", "Lug- en Waterkrag", "tt"],
   ["mechanical/jaws-of-life", "Project: Jaws of Life", "Projek: Reddings\u00adkake", "tt"]
+ ],
+ [
+  ["structures/what-is-a-structure", "What Is a Structure?", "Wat Is ’n Struktuur?", "tt"],
+  ["structures/stiff-structures", "Make It Stiff", "Maak Dit Styf", "tt"],
+  ["structures/towers-and-people", "Cell Phone Towers and People", "Selfoontorings en Mense", "tt"],
+  ["structures/cell-phone-tower", "Project: Cell Phone Tower", "Projek: Selfoontoring", "tt"]
+ ],
+ [
+  ["electrical/magnets", "Magnets and Metals", "Magnete en Metale", "tt"],
+  ["electrical/scrap-metal", "Scrap Metal and Recycling", "Skrootmetaal en Herwinning", "tt"],
+  ["electrical/circuits-and-electromagnets", "Circuits and Electromagnets", "Stroombane en Elektro\u00admagnete", "tt"],
+  ["mechanical/cranks-and-pulleys", "Cranks and Pulleys", "Krukke en Katrolle", "tt"],
+  ["electrical/electromagnet-crane", "Project: Scrapyard Crane", "Projek: Skrootwerf\u00adkraan", "tt"]
+ ],
+ [
+  ["processing/emergencies", "When People Lose Their Homes", "Wanneer Mense Hul Huise Verloor", "tt"],
+  ["processing/emergency-food", "Food for 100 People", "Kos vir 100 Mense", "tt"],
+  ["processing/protective-textiles", "Clothes That Save Lives", "Klere Wat Lewens Red", "tt"],
+  ["processing/homes-from-what-is-near", "Building with What Is Near", "Bou met Wat Naby Is", "tt"],
+  ["processing/emergency-shelter", "Project: Emergency Shelter", "Projek: Noodskuiling", "tt"]
  ]
 ],
 8: [

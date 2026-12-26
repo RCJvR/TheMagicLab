@@ -3,6 +3,8 @@
  *   TK.lever(kind, pos, load) → { svg, effort, ma }        kind 1, 2 or 3; pos 20–80 % of the beam
  *   TK.syringe(x, y, r, len, k, fluid, flip, squeeze)      one syringe, its nozzle at the right (or left when flipped)
  *   TK.order(id, { steps: [[name, why]], ask, end, tip }, T)   tap the steps in the right order
+ *   TK.fill({ name: () => svg })                          fills every data-fig picture; a lesson can add its own
+ *   TK.seg, say, range, spec, poly, st, run               buttons, feedback line, slider, ✓/✗ list, polygon, sticker, timer
  *   TK.push(v, inA, outA, load, air)                       two linked syringes: what comes out when v cm³ is pushed in
  */
 (function () {
@@ -130,8 +132,31 @@
   }
 
   const css = document.createElement('style');
-  css.textContent = '.lesson-body .stage[data-fig]{margin:0 0 20px}.lesson-body .stage[data-fig] svg{max-width:560px}.tk-done{margin:0 0 0 26px;font-size:18px;line-height:1.6;font-weight:700}.tk-done:empty{display:none}.g7-sort .e svg{width:auto!important;height:110px!important;max-width:100%}';
+  css.textContent = '.lesson-body .stage[data-fig]{margin:0 0 20px}.lesson-body .stage[data-fig] svg{max-width:560px}.tk-done{margin:0 0 0 26px;font-size:18px;line-height:1.6;font-weight:700}.tk-done:empty{display:none}.tk-spec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px;font-size:18px;line-height:1.4}.tk-spec li{display:flex;gap:10px}.tk-spec b{flex:0 0 1.2em}.g7-sort .e svg{width:auto!important;height:110px!important;max-width:100%}';
   document.head.appendChild(css);
-  const fill = () => document.querySelectorAll('[data-fig]').forEach(e => { if (FIG[e.dataset.fig]) e.innerHTML = FIG[e.dataset.fig](); });
-  window.TK = { C, W, num, rect, text, line, path, dot, arrow, svg, lever: leverSvg, syringe, push, jaws, order, fill, box, AF };
+  const fill = own => { Object.assign(FIG, own); document.querySelectorAll('[data-fig]').forEach(e => { if (FIG[e.dataset.fig]) e.innerHTML = FIG[e.dataset.fig](); }); };
+  /* Small helpers for the sims of Terms 2 to 4 */
+  const $ = id => document.getElementById(id);
+  const seg = (id, list, get, set) => { $(id).innerHTML = list.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(get())}">${n}</button>`).join(''); segOn($(id), set); };
+  const say = (id, c, h) => { $(id).className = 's-fb ' + c; $(id).innerHTML = h; };
+  const range = (id, label, fn) => { const f = () => { const v = +$(id).value, h = label(v); $(id + 'l').textContent = h; $(id).setAttribute('aria-valuetext', h); }; f(); $(id).addEventListener('input', () => { f(); fn(); }); return () => +$(id).value; };
+  const spec = (id, names, r) => { $(id).innerHTML = names.map((q, i) => `<li><b aria-hidden="true">${r ? (r[i] ? '✓' : '✗') : '·'}</b><span>${q}${r ? `<span class="vh-t">: ${r[i] ? W('met', 'nagekom') : W('not met', 'nie nagekom nie')}</span>` : ''}</span></li>`).join(''); };
+  const poly = (a, f, s, w = 3) => path('M' + a.map(q => n1(q[0]) + ' ' + n1(q[1])).join('L') + 'Z', s || 'none', w, f);
+  const st = (n, x, y, w, h = w) => `<image href="/assets/stickers/${n}@2x.webp" x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}"/>`;
+  const run = (ms, step) => { const t = setInterval(() => { if (step() === false) clearInterval(t); }, ms); return () => clearInterval(t); };
+  /* A circuit diagram, 310 × 190. n cells at the top, a switch at the left, main ('lamp', 'buzz' or 'coil') at the right; lamp: a second path with a lamp;
+     gap: a label for the open place in the bottom wire; lit 0–1 */
+  function circuit({ n = 1, on = false, main = 'lamp', lamp = false, gap = '', lit = 0 }) {
+    const L = 34, R = lamp ? 282 : 250, T = 44, B = 170, cx = lamp ? 112 : 142, hw = (22 * n - 12) / 2, c = C.soft; let s = path(`M${L} 84V${T}H${cx - hw}M${cx + hw} ${T}H${R}V82M${R} 132V${B}` + (gap ? `H198M86 ${B}` : '') + `H${L}V132`, c, 4);
+    for (let i = 0; i < n; i++) { const x = cx - hw + 22 * i; s += line(x, T - 20, x, T + 20, 4) + line(x + 10, T - 9, x + 10, T + 9, 8) + (i < n - 1 ? line(x + 10, T, x + 22, T, 4, c) : ''); }
+    s += dot(L, 84, 5, C.ful) + dot(L, 132, 5, C.ful) + (on ? line(L, 132, L, 84, 5, C.ful) : line(L, 132, L + 28, 92, 5, C.ful));
+    if (gap) s += dot(198, B, 5, c) + dot(86, B, 5, c) + text(142, B + 6, gap, 15);
+    const bulb = x => dot(x, 107, 25, lit ? '#fde047' : C.bg, C.ink) + (lit ? `<circle cx="${x}" cy="107" r="${30 + lit * 14}" fill="#fde047" opacity="${.14 + lit * .16}"/>` : '') + path(`M${x - 17.7} 89.3l35.4 35.4M${x + 17.7} 89.3l-35.4 35.4`, lit ? '#78350f' : C.ink, 4);
+    if (main === 'lamp') s += bulb(R);
+    if (main === 'buzz') s += path(`M${R} 82V96H${R + 14}M${R} 132V118H${R + 14}`, c, 4) + path(`M${R + 14} 82A25 25 0 0 1 ${R + 14} 132Z`, C.ink, 4, lit ? '#fde047' : C.bg) + (lit ? path(`M${R + 46} 92Q${R + 54} 107 ${R + 46} 122`, C.ful, 4) : '');
+    if (main === 'coil') s += path(`M${R} 82` + 'a5 5 0 0 1 0 10'.repeat(5), C.eff, 4) + line(R - 14, 78, R - 14, 136, 4, C.steel) + line(R - 21, 78, R - 21, 136, 4, C.steel);
+    if (lamp) s += path(`M196 ${T}V82M196 132V${B}`, c, 4) + bulb(196) + dot(196, T, 5, c) + dot(196, B, 5, c);
+    return s;
+  }
+  window.TK = { circuit, $, seg, say, range, spec, poly, st, run, bg, C, W, num, rect, text, line, path, dot, arrow, svg, lever: leverSvg, syringe, push, jaws, order, fill, box, AF };
 })();

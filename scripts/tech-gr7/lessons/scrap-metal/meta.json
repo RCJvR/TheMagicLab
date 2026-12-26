@@ -1,0 +1,4 @@
+{ "slug": "scrap-metal", "dir": "electrical", "num": 2, "term": 3, "bodyClass": "third-green",
+  "strand": { "en": "Impact of Technology", "af": "Impak van Tegnologie" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

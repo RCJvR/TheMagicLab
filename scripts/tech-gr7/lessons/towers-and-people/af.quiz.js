@@ -1,0 +1,8 @@
+[
+  {text:'Wanneer val ’n toring om?',opts:['Wanneer dit ’n donker kleur geverf is','Wanneer die lyn van sy swaartepunt buite die basis val','Wanneer sy basis breed is','Wanneer sy swaar dele laag is'],ans:1,exp:'Solank die lyn binne die basis val, bly die toring staan of kantel dit terug.'},
+  {text:'Hoekom staan die swaar toerusting van ’n selfoontoring op die grond?',opts:['Sodat die sein sterker is','Omdat dit goedkoper is om te verf','Om die swaartepunt laag te hou','Om die wind te keer'],ans:2,exp:'’n Lae swaartepunt maak die toring stabieler. Dit is ook makliker om die toerusting daar te herstel.'},
+  {text:'Wat is visuele besoedeling?',opts:['Iets leliks wat die uitsig bederf','Rook in die lug','Geraas van verkeer','’n Skerm wat te helder is'],ans:0,exp:'Party mense voel dat ’n staaltoring die uitsig bederf.'},
+  {text:'Wat is ’n voordeel van selfone bo landlyne?',opts:['Hulle batterye raak nooit pap nie','Data is altyd gratis','Hulle kan nie gesteel word nie','Geen kabel na elke huis is nodig nie'],ans:3,exp:'Een toring bedien baie huise met radiogolwe.'},
+  {text:'Wat is ’n eienskap van ’n produk?',opts:['Die naam van die winkel','Iets wat die produk het of kan doen','Die dag waarop dit gekoop is','’n Fout in die opdrag'],ans:1,exp:'’n Battery, ’n rak en ronde hoeke is almal eienskappe.'},
+  {text:'’n Skoolbank het ronde hoeke. Watter spesifikasie pas by hierdie eienskap?',opts:['Dit moet blou wees','Dit moet goedkoop wees','Dit moet veilig wees vir leerders wat verbystap','Dit moet ’n rekenaar kan hou'],ans:2,exp:'Vra hoekom die eienskap daar is. Ronde hoeke maak jou nie seer nie.'}
+]

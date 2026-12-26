@@ -6971,6 +6971,91 @@ window.ML_LESSON_CATALOG = {
           "value": "Project: Jaws of Life",
           "label": "Project: Jaws of Life",
           "ref": "tt:7:mechanical/jaws-of-life"
+        },
+        {
+          "value": "Cranks and pulleys",
+          "label": "Cranks and pulleys",
+          "ref": "tt:7:mechanical/cranks-and-pulleys"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Structures",
+      "lessons": [
+        {
+          "value": "What is a structure?",
+          "label": "What is a structure?",
+          "ref": "tt:7:structures/what-is-a-structure"
+        },
+        {
+          "value": "Make it stiff",
+          "label": "Make it stiff",
+          "ref": "tt:7:structures/stiff-structures"
+        },
+        {
+          "value": "Cell phone towers and people",
+          "label": "Cell phone towers and people",
+          "ref": "tt:7:structures/towers-and-people"
+        },
+        {
+          "value": "Project: Cell phone tower",
+          "label": "Project: Cell phone tower",
+          "ref": "tt:7:structures/cell-phone-tower"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Electrical Systems",
+      "lessons": [
+        {
+          "value": "Magnets and metals",
+          "label": "Magnets and metals",
+          "ref": "tt:7:electrical/magnets"
+        },
+        {
+          "value": "Scrap metal and recycling",
+          "label": "Scrap metal and recycling",
+          "ref": "tt:7:electrical/scrap-metal"
+        },
+        {
+          "value": "Circuits and electromagnets",
+          "label": "Circuits and electromagnets",
+          "ref": "tt:7:electrical/circuits-and-electromagnets"
+        },
+        {
+          "value": "Project: Scrapyard crane",
+          "label": "Project: Scrapyard crane",
+          "ref": "tt:7:electrical/electromagnet-crane"
+        }
+      ]
+    },
+    {
+      "group": "Grade 7 — Processing",
+      "lessons": [
+        {
+          "value": "When people lose their homes",
+          "label": "When people lose their homes",
+          "ref": "tt:7:processing/emergencies"
+        },
+        {
+          "value": "Food for 100 people",
+          "label": "Food for 100 people",
+          "ref": "tt:7:processing/emergency-food"
+        },
+        {
+          "value": "Clothes that save lives",
+          "label": "Clothes that save lives",
+          "ref": "tt:7:processing/protective-textiles"
+        },
+        {
+          "value": "Building with what is near",
+          "label": "Building with what is near",
+          "ref": "tt:7:processing/homes-from-what-is-near"
+        },
+        {
+          "value": "Project: Emergency shelter",
+          "label": "Project: Emergency shelter",
+          "ref": "tt:7:processing/emergency-shelter"
         }
       ]
     },

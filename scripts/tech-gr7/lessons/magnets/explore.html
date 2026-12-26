@@ -1,0 +1,32 @@
+    <div class="sim c-green" id="sim-poles">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="po-svg" viewBox="0 0 380 210" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><label class="ctl-l" for="po-d" id="po-dl"></label><input class="slider" id="po-d" type="range" min="1" max="10" step="0.5" value="7"></div>
+          <button class="btn" type="button" id="po-flip" data-t="poFlip"></button>
+        </div>
+      </div>
+      <div class="bubble" id="po-sum"></div>
+      <div class="s-fb info" id="po-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-field">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="fi-svg" viewBox="0 0 380 280" role="img" data-ta="s2aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="fiKL"></div><div class="seg" id="fi-k"></div></div>
+          <div><label class="ctl-l" for="fi-a" id="fi-al"></label><input class="slider" id="fi-a" type="range" min="0" max="360" step="5" value="30"></div>
+        </div>
+      </div>
+      <div class="s-fb info" id="fi-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-test">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div id="ts-box"></div>
+    </div>
