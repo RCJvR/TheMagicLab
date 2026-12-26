@@ -58,24 +58,40 @@ function paint() {
   if (spaces.length) document.querySelectorAll('head style').forEach(e => { if (e.id === 'blockly-common-style' || /^\s*\.\w+-renderer/.test(e.textContent)) e.setAttribute('data-ml-no-theme', ''); });
 }
 
-/* Typing in a block on a phone or tablet. The page sets modalInputs:false, so the value is typed in the block itself and not in a pop-up.
-   This adds what a touch keyboard needs: number keys, and a block that stays in sight above the keyboard. */
+/* Typing in a block. The page sets modalInputs:false, so the value is typed in the block itself on phones too, and not in a pop-up.
+   Number boxes: the number pad types numbers with Num Lock off as well (it would only move the cursor), and 2,5 is 2.5 (Blockly drops the comma: 25).
+   A touch keyboard also gets number keys, and a block that stays in sight above the keyboard. */
 let typing = null; // the block field being typed in, and its text box
+function numberBox(box) {
+  box.addEventListener('keydown', e => {
+    const k = /^Numpad(\d|Decimal)$/.exec(e.code);
+    if (!k || e.key.length === 1 || e.ctrlKey || e.altKey || e.metaKey || e.getModifierState('NumLock')) return;
+    e.preventDefault(); e.stopPropagation();
+    box.setRangeText(k[1] === 'Decimal' ? '.' : k[1], box.selectionStart, box.selectionEnd, 'end');
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
+  box.addEventListener('input', () => { // before Blockly reads the box
+    if (!box.value.includes(',')) return;
+    const at = box.selectionStart; box.value = box.value.replace(/,/g, '.'); box.setSelectionRange(at, at);
+  }, true);
+}
 function typeInBlocks() {
-  const F = window.Blockly && Blockly.FieldTextInput, vv = window.visualViewport;
-  if (!F || F.wsTyping || !matchMedia('(any-pointer:coarse)').matches) return;
+  const F = window.Blockly && Blockly.FieldTextInput, vv = window.visualViewport, touch = matchMedia('(any-pointer:coarse)').matches;
+  if (!F || F.wsTyping) return;
   F.wsTyping = true;
-  // iPhones zoom the page in on small text boxes and do not zoom back; this stops that and leaves pinch zoom working. Android is left alone: there it would stop pinch zoom.
-  const v = document.querySelector('meta[name=viewport]');
-  if (v && /iPhone|iPod/.test(navigator.userAgent) && !/maximum-scale/.test(v.content)) v.content += ', maximum-scale=1';
   const base = Object.getPrototypeOf(F.prototype), make = base.widgetCreate_; // what text fields and number fields share
   base.widgetCreate_ = function () {
-    const box = make.call(this);
+    const box = make.call(this), number = this instanceof Blockly.FieldNumber;
+    if (number) numberBox(box);
     // the number keys have no minus sign, so a field that takes negative numbers keeps the full keyboard
-    if (this instanceof Blockly.FieldNumber && this.getMin() >= 0) box.inputMode = 'decimal';
+    if (touch && number && this.getMin() >= 0) box.inputMode = 'decimal';
     typing = { field: this, box };
     return box;
   };
+  if (!touch) return;
+  // iPhones zoom the page in on small text boxes and do not zoom back; this stops that and leaves pinch zoom working. Android is left alone: there it would stop pinch zoom.
+  const v = document.querySelector('meta[name=viewport]');
+  if (v && /iPhone|iPod/.test(navigator.userAgent) && !/maximum-scale/.test(v.content)) v.content += ', maximum-scale=1';
   if (vv) vv.addEventListener('resize', () => {
     if (!typing || !typing.box.isConnected) return;
     const w = typing.field.getSourceBlock().workspace, svg = w.getParentSvg(), b = typing.box.getBoundingClientRect();
