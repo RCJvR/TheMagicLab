@@ -1964,7 +1964,7 @@ function initBlockly(){
   blocklyWorkspace = Blockly.inject(div, {
     toolbox, theme,
     grid:{spacing:20,length:3,colour:'rgba(255,255,255,0.04)',snap:true},
-    zoom:{controls:true,wheel:true,startScale:0.85,maxScale:2,minScale:0.4,scaleSpeed:1.2},
+    zoom:{controls:WS.zoomButtons,wheel:true,pinch:true,startScale:0.85,maxScale:2,minScale:0.4,scaleSpeed:1.2},
     trashcan:true, scrollbars:true, sounds:false, renderer:'zelos',
     modalInputs:false, // type in the block itself on phones too, not in a pop-up
     media:'/assets/vendor/blockly-13.4.0/media/',

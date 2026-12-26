@@ -89,11 +89,35 @@ function typeInBlocks() {
   });
 }
 
+/* The questions Blockly asks: the name of a variable, and "are you sure". done gets the name (true when there is no text box), or null for Cancel.
+   problem(name) gives the words to show when a name can't be used. */
+function ask(title, { value, ok = 'OK', cancel = 'Cancel', problem }, done) {
+  const d = document.createElement('dialog'), typed = value != null; let answer = null; d.className = 'blk-ask';
+  d.innerHTML = `<form method="dialog"><label class="blk-ask-t" for="blkAskInput"></label>${typed ? '<input type="text" id="blkAskInput" maxlength="24" spellcheck="false" autocapitalize="none" autocomplete="off">' : ''}<p class="blk-ask-e" role="alert"></p><div class="blk-ask-b">${cancel ? '<button type="button" class="mini-btn" data-no></button>' : ''}<button type="submit" class="mini-btn active"></button></div></form>`;
+  const $ = q => d.querySelector(q), box = $('input'), no = $('[data-no]');
+  $('.blk-ask-t').textContent = title; $('[type=submit]').textContent = ok;
+  if (typed) box.value = value;
+  if (no) { no.textContent = cancel; no.addEventListener('click', () => d.close()); }
+  $('form').addEventListener('submit', e => {
+    const name = typed ? box.value.trim() : true, p = typed && problem && problem(name);
+    if (p) { e.preventDefault(); $('.blk-ask-e').textContent = p; box.focus(); } else answer = name;
+  });
+  d.addEventListener('close', () => { d.remove(); done(answer); });
+  document.body.appendChild(d); d.showModal(); if (typed) box.select();
+}
+
 window.WS = {
-  typeInBlocks,
+  typeInBlocks, ask,
+  // on a phone the zoom buttons would lie over the blocks and take their taps; two fingers zoom there
+  zoomButtons: !matchMedia('(any-pointer:coarse) and (max-width:960px)').matches,
   // a deck or a test is made for one grade: with no grade chosen by the learner, the page takes that grade's look
   madeFor(g) { made = g ? lookOf(g) : MADE_FOR[tool]; dress(); },
-  blockly(w) { typeInBlocks(); spaces.push(w); paint(); if (document.fonts) document.fonts.ready.then(paint); },
+  blockly(w) {
+    Blockly.dialog.setPrompt((msg, value, done) => ask(msg, { value: value || '' }, done));
+    Blockly.dialog.setConfirm((msg, done) => ask(msg, { ok: 'Yes' }, a => done(!!a)));
+    Blockly.dialog.setAlert((msg, done) => ask(msg, { cancel: '' }, () => done && done()));
+    typeInBlocks(); spaces.push(w); paint(); if (document.fonts) document.fonts.ready.then(paint);
+  },
   lit(on) { root.classList.toggle('ws-lit', !!on); } // the lamp in the room is on while something runs
 };
 dress();
