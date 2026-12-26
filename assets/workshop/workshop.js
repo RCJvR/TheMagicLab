@@ -58,10 +58,66 @@ function paint() {
   if (spaces.length) document.querySelectorAll('head style').forEach(e => { if (e.id === 'blockly-common-style' || /^\s*\.\w+-renderer/.test(e.textContent)) e.setAttribute('data-ml-no-theme', ''); });
 }
 
+/* Typing in a block on a phone or tablet. The page sets modalInputs:false, so the value is typed in the block itself and not in a pop-up.
+   This adds what a touch keyboard needs: number keys, and a block that stays in sight above the keyboard. */
+let typing = null; // the block field being typed in, and its text box
+function typeInBlocks() {
+  const F = window.Blockly && Blockly.FieldTextInput, vv = window.visualViewport;
+  if (!F || F.wsTyping || !matchMedia('(any-pointer:coarse)').matches) return;
+  F.wsTyping = true;
+  // iPhones zoom the page in on small text boxes and do not zoom back; this stops that and leaves pinch zoom working. Android is left alone: there it would stop pinch zoom.
+  const v = document.querySelector('meta[name=viewport]');
+  if (v && /iPhone|iPod/.test(navigator.userAgent) && !/maximum-scale/.test(v.content)) v.content += ', maximum-scale=1';
+  const base = Object.getPrototypeOf(F.prototype), make = base.widgetCreate_; // what text fields and number fields share
+  base.widgetCreate_ = function () {
+    const box = make.call(this);
+    // the number keys have no minus sign, so a field that takes negative numbers keeps the full keyboard
+    if (this instanceof Blockly.FieldNumber && this.getMin() >= 0) box.inputMode = 'decimal';
+    typing = { field: this, box };
+    return box;
+  };
+  if (vv) vv.addEventListener('resize', () => {
+    if (!typing || !typing.box.isConnected) return;
+    const w = typing.field.getSourceBlock().workspace, svg = w.getParentSvg(), b = typing.box.getBoundingClientRect();
+    const up = Math.min(b.bottom + 16 - (vv.offsetTop + vv.height), b.top - svg.getBoundingClientRect().top - 8); // clear of the keyboard, but never out past the top of the workspace
+    if (up <= 0) return;
+    const y = w.scrollY; w.scroll(w.scrollX, y - up, false);
+    // a short program can only scroll a little way; the page moves the rest
+    let rest = up - (y - w.scrollY), e = svg.parentElement;
+    while (rest > 0 && (e = e.parentElement)) if (/auto|scroll/.test(getComputedStyle(e).overflowY)) { const t = e.scrollTop; e.scrollTop += rest; rest -= e.scrollTop - t; }
+    typing.field.onLocationChange();
+  });
+}
+
+/* The questions Blockly asks: the name of a variable, and "are you sure". done gets the name (true when there is no text box), or null for Cancel.
+   problem(name) gives the words to show when a name can't be used. */
+function ask(title, { value, ok = 'OK', cancel = 'Cancel', problem }, done) {
+  const d = document.createElement('dialog'), typed = value != null; let answer = null; d.className = 'blk-ask';
+  d.innerHTML = `<form method="dialog"><label class="blk-ask-t" for="blkAskInput"></label>${typed ? '<input type="text" id="blkAskInput" maxlength="24" spellcheck="false" autocapitalize="none" autocomplete="off">' : ''}<p class="blk-ask-e" role="alert"></p><div class="blk-ask-b">${cancel ? '<button type="button" class="mini-btn" data-no></button>' : ''}<button type="submit" class="mini-btn active"></button></div></form>`;
+  const $ = q => d.querySelector(q), box = $('input'), no = $('[data-no]');
+  $('.blk-ask-t').textContent = title; $('[type=submit]').textContent = ok;
+  if (typed) box.value = value;
+  if (no) { no.textContent = cancel; no.addEventListener('click', () => d.close()); }
+  $('form').addEventListener('submit', e => {
+    const name = typed ? box.value.trim() : true, p = typed && problem && problem(name);
+    if (p) { e.preventDefault(); $('.blk-ask-e').textContent = p; box.focus(); } else answer = name;
+  });
+  d.addEventListener('close', () => { d.remove(); done(answer); });
+  document.body.appendChild(d); d.showModal(); if (typed) box.select();
+}
+
 window.WS = {
+  typeInBlocks, ask,
+  // on a phone the zoom buttons would lie over the blocks and take their taps; two fingers zoom there
+  zoomButtons: !matchMedia('(any-pointer:coarse) and (max-width:960px)').matches,
   // a deck or a test is made for one grade: with no grade chosen by the learner, the page takes that grade's look
   madeFor(g) { made = g ? lookOf(g) : MADE_FOR[tool]; dress(); },
-  blockly(w) { spaces.push(w); paint(); if (document.fonts) document.fonts.ready.then(paint); },
+  blockly(w) {
+    Blockly.dialog.setPrompt((msg, value, done) => ask(msg, { value: value || '' }, done));
+    Blockly.dialog.setConfirm((msg, done) => ask(msg, { ok: 'Yes' }, a => done(!!a)));
+    Blockly.dialog.setAlert((msg, done) => ask(msg, { cancel: '' }, () => done && done()));
+    typeInBlocks(); spaces.push(w); paint(); if (document.fonts) document.fonts.ready.then(paint);
+  },
   lit(on) { root.classList.toggle('ws-lit', !!on); } // the lamp in the room is on while something runs
 };
 dress();

@@ -162,20 +162,8 @@ function nameProblem(name){
   if (RESERVED.has(name) || /^(servo|rep|__)\d*/.test(name) && /\d$|^__/.test(name)) return `"${name}" already means something in Arduino code. Choose another name.`;
   return '';
 }
-function ask(title, { value, ok='OK', cancel=true }, done){
-  const d = document.createElement('dialog'); d.className = 'blk-ask';
-  d.innerHTML = `<form method="dialog"><label class="blk-ask-t"></label>${value!=null ? '<input type="text" maxlength="24" spellcheck="false" autocapitalize="none" autocomplete="off">' : ''}<p class="blk-ask-e" role="alert"></p><div class="blk-ask-b">${cancel ? '<button type="button" class="mini-btn" data-no>'+L.t('Cancel')+'</button>' : ''}<button type="submit" class="mini-btn active">${L.t(ok)}</button></div></form>`;
-  const t = d.querySelector('.blk-ask-t'), inp = d.querySelector('input'); t.textContent = L.t(title);
-  if (inp){ inp.id = 'blkAskInput'; t.htmlFor = inp.id; inp.value = value; }
-  let answer = null;
-  d.querySelector('form').addEventListener('submit', e => {
-    if (inp){ const p = nameProblem(inp.value.trim()); if (p){ e.preventDefault(); d.querySelector('.blk-ask-e').textContent = L.t(p); inp.focus(); return; } answer = inp.value.trim(); }
-    else answer = true;
-  });
-  const no = d.querySelector('[data-no]'); if (no) no.addEventListener('click', () => d.close());
-  d.addEventListener('close', () => { d.remove(); done(answer); });
-  document.body.appendChild(d); d.showModal(); if (inp) inp.select();
-}
+// the dialog itself is shared with Robot Realm and SPIKE: assets/workshop/workshop.js
+const ask = (title, { value, ok='OK', cancel=true }, done) => WS.ask(L.t(title), { value, ok:L.t(ok), cancel:cancel && L.t('Cancel'), problem:name => { const p = nameProblem(name); return p && L.t(p); } }, done);
 
 /* ── older saved programs: {setup, loop, vars} turned into a workspace ── */
 function fromList(p){
@@ -371,7 +359,9 @@ function mount(div, h){
     zoom:{ controls:!hooks.narrow(), wheel:false, pinch:true, startScale:0.74, maxScale:1.4, minScale:0.35, scaleSpeed:1.15 },
     move:{ scrollbars:true, drag:true, wheel:true }, maxInstances:{ ml_start:1, ml_forever:1 },
     plugins:{ flyoutsVerticalToolbox:List }, media:'/assets/vendor/blockly-13.4.0/media/',
+    modalInputs:false, // type in the block itself on phones too, not in a pop-up
   });
+  WS.typeInBlocks();
   // the blocks keep their colours in every theme
   document.querySelectorAll('style').forEach(st => { if (/^blockly/.test(st.id) || /\.blocklySvg|\.zelos-renderer/.test(st.textContent.slice(0,4000))) st.setAttribute('data-ml-no-theme',''); });
   Blockly.dialog.setPrompt((msg, value, done) => ask(msg, { value:value||'' }, done));
