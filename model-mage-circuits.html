@@ -448,7 +448,8 @@
         <h2>Build a circuit</h2>
         <ol id="emptySteps"></ol>
         <div class="acts">
-          <button class="tut-btn primary" id="emptyTutorial">Follow a tutorial</button>
+          <button class="tut-btn primary" id="emptyOwn">Start my own circuit</button>
+          <button class="tut-btn" id="emptyTutorial">Follow a tutorial</button>
           <button class="tut-btn" id="emptyExample">Load an example</button>
         </div>
       </div>
@@ -624,13 +625,15 @@ const COARSE_POINTER = window.matchMedia('(pointer:coarse)');
 /* What the next click does, in one line under the board, and a short "how to
    start" card while the board is empty. Wording follows the device: a phone
    taps, and has no Ctrl or Esc key. */
+let ownCircuit = false;   // "Start my own circuit" was pressed: a clear board, and the tip says what to do first
 function updateBoardTip(){
   const touch = MOBILE_LAYOUT_QUERY.matches, click = touch ? 'Tap' : 'Click';
   const empty = !components.length && !breadboardPresent;
-  document.getElementById('boardEmpty').hidden = !empty || !!placingType;
+  document.getElementById('boardEmpty').hidden = !empty || !!placingType || ownCircuit;
   let tip = '';
   if (placingType) tip = `${click} the board to place the ${placingDef().label}.${touch ? '' : ' Esc cancels.'}`;
   else if (wiringFrom) tip = `${wiringFrom.name ? 'From ' + wiringFrom.name + '. ' : ''}${click} another leg or hole to finish the wire, or empty board to bend it.${touch ? '' : ' Esc cancels.'}`;
+  else if (empty && ownCircuit) tip = `${click} a part ${touch ? 'above' : 'on the right'} to start.`;
   else if (components.length>1 && !wires.length && !running) tip = `Now join the parts: ${click.toLowerCase()} the end of a leg, then another.`;
   const box = document.getElementById('boardTip');
   tip = tx(tip);
@@ -2303,6 +2306,10 @@ document.getElementById('zoomOut').addEventListener('click', ()=>setZoom(zoomLev
 // the settings box follows the part it belongs to
 document.getElementById('canvasWrap').addEventListener('scroll', ()=>{ updateInspector(); renderHover(); });
 document.getElementById('zoomReset').addEventListener('click', ()=>{ if (contentBounds(true)) fitToContent(); else setZoom(1); });
+document.getElementById('emptyOwn').addEventListener('click', ()=>{
+  ownCircuit = true; updateBoardTip();
+  document.querySelector('#compScroll .comp-btn:not([hidden])')?.focus({preventScroll:true});   // the button just went away: go on to the parts
+});
 document.getElementById('emptyTutorial').addEventListener('click', ()=>openTutorials());
 document.getElementById('emptyExample').addEventListener('click', ()=>loadCircuitData(EXAMPLE_CIRCUITS.ledBlink, {builtIn:true}));
 

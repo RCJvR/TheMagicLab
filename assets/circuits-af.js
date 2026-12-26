@@ -22,7 +22,7 @@ const T = {
   'Fold the step away':'Vou die stap weg', 'Show the step':'Wys die stap', 'Close the tutorial':'Maak die tutoriaal toe', 'Show finished circuit':'Wys die voltooide stroombaan', 'Back':'Terug', 'Next':'Volgende', 'Done':'Klaar',
   'All tutorials':'Alle tutoriale', 'STEP {0} OF {1}':'STAP {0} VAN {1}', '{0} steps':'{0} stappe',
   'Settings of the selected part':'Instellings van die gekose komponent', 'Close':'Maak toe', 'Close settings':'Maak instellings toe',
-  'Build a circuit':"Bou 'n stroombaan", 'Follow a tutorial':"Volg 'n tutoriaal", 'Load an example':"Laai 'n voorbeeld",
+  'Build a circuit':"Bou 'n stroombaan", 'Start my own circuit':'Begin my eie stroombaan', 'Follow a tutorial':"Volg 'n tutoriaal", 'Load an example':"Laai 'n voorbeeld",
   'Undo (Ctrl+Z)':'Ontdoen (Ctrl+Z)', 'Undo':'Ontdoen', 'Redo (Ctrl+Y)':'Herdoen (Ctrl+Y)', 'Redo':'Herdoen', 'Zoom out':'Zoem uit', 'Zoom in':'Zoem in', 'Fit the circuit on the screen':'Pas die stroombaan op die skerm', 'Fit':'Pas',
   'Simulation time':'Simulasietyd', 'Sound on':'Klank aan', 'Sound off':'Klank af', 'Close panel':'Maak paneel toe', 'Microcontroller code':'Kode vir die mikrobeheerder', 'Text':'Teks', 'Blocks':'Blokke',
   'Arduino code editor':'Arduino-koderedigeerder', 'Kinds of blocks':'Soorte blokke', 'Starts the circuit and runs the latest version of your code':'Begin die stroombaan en voer die nuutste weergawe van jou kode uit', 'Run code':'Voer kode uit',
@@ -32,6 +32,7 @@ const T = {
   // ── tips
   '<li>Tap a part above, then tap the board to place it.</li><li>Tap the end of a leg, then another, to join them with a wire.</li><li>Press Run.</li>':"<li>Tik op 'n komponent hierbo, en dan op die bord om dit te plaas.</li><li>Tik op die punt van 'n been, dan op 'n ander, om hulle met 'n draad te verbind.</li><li>Druk Begin.</li>",
   '<li>Click a part on the right, then click the board to place it.</li><li>Click the end of a leg, then another, to join them with a wire.</li><li>Press Run.</li>':"<li>Klik op 'n komponent regs, en dan op die bord om dit te plaas.</li><li>Klik op die punt van 'n been, dan op 'n ander, om hulle met 'n draad te verbind.</li><li>Druk Begin.</li>",
+  'Tap a part above to start.':"Tik op 'n komponent hierbo om te begin.", 'Click a part on the right to start.':"Klik op 'n komponent regs om te begin.",
   'Now join the parts: tap the end of a leg, then another.':"Verbind nou die komponente: tik op die punt van 'n been, dan op 'n ander.",
   'Now join the parts: click the end of a leg, then another.':"Verbind nou die komponente: klik op die punt van 'n been, dan op 'n ander.",
   'Tap another leg or hole to finish the wire, or empty board to bend it.':"Tik op nog 'n been of gaatjie om die draad te voltooi, of op 'n leë plek om dit te buig.",
