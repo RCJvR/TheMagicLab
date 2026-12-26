@@ -29,6 +29,10 @@ svg{display:block}img{display:block;-webkit-user-drag:none;pointer-events:none}
 .tb{flex:none;width:52px;height:52px;border-radius:16px;background:var(--shelf);display:grid;place-items:center;color:#fff;text-decoration:none}
 .tb:hover{background:#0005}.tb svg{width:30px;height:30px}.tb img{width:42px;height:42px;object-fit:contain}
 #bMap{width:auto;padding:0 14px 0 10px;display:flex;align-items:center;gap:8px;font:400 26px/1 "Chelsea Market",sans-serif}
+.tb#bBot svg{width:42px;height:42px}#bBot[aria-expanded=true]{background:#fff}
+.colours{position:fixed;z-index:25;display:grid;grid-template-columns:repeat(4,68px);gap:8px;padding:12px;border-radius:24px;background:#fff;box-shadow:0 10px 30px #0006}
+.colours button{width:68px;height:68px;border-radius:18px;background:#e4e7ee;display:grid;place-items:center}.colours svg{width:54px;height:54px}
+.colours button:hover{background:#d3d8e3}.colours [aria-pressed=true]{background:#fff;box-shadow:0 0 0 5px var(--ink)}.colours :focus-visible{outline-color:#2f6be0;outline-offset:1px}
 .lang{font-weight:700}#bBuild[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 
 main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
@@ -128,15 +132,15 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
 @media(max-width:760px){
   :root{--b:58px}.top{gap:5px;padding:6px 8px 0}.tb{width:46px;height:46px;border-radius:14px}.tb svg{width:26px;height:26px}.tb img{width:36px;height:36px}#bMap{font-size:23px;padding:0 10px 0 7px}
   .room{margin:12px 14px}.make{padding:10px 8px 12px}.prog{display:grid;grid-template:auto 1fr/66px 1fr;gap:8px}.strip{grid-area:1/2/3/3}.go{width:66px;height:66px;margin-top:3px}.go svg{width:38px;height:38px}
-  .strip{min-height:126px;max-height:244px;padding:6px 4px}.rub{width:46px;height:46px;margin:4px 10px 0}.rep{padding-right:5px}.rep>.item>.blk{width:50px}.rep .list{padding:4px 4px 4px 3px}.tray{gap:8px;margin-top:10px}.tray .blk{--b:clamp(48px,14.4vw,66px)}.tray .pick{width:clamp(38px,11.6vw,60px);height:clamp(44px,14vw,60px)}.num{min-width:27px;height:27px;font-size:19px;line-height:27px}
+  .strip{min-height:126px;max-height:244px;padding:6px 4px}.rub{width:46px;height:46px;margin:4px 10px 0}.rep{padding-right:5px}.rep>.item>.blk{width:50px}.rep .list{padding:4px 4px 4px 3px}.tray{gap:6px;margin-top:10px}.tray .blk{--b:min(66px,calc((100vw - 16px)/var(--n) - 6px))}.tray .pick{width:clamp(38px,11.6vw,60px);height:clamp(44px,14vw,60px)}.num{min-width:27px;height:27px;font-size:19px;line-height:27px}
   .win .card{flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px)}.win .pics{width:100%;justify-content:center}
-  .top{flex-wrap:wrap}.top .gap{display:block;flex:1}.goals{order:9;flex:0 0 100%;padding:4px 0}.goals:empty{display:none}.goal{width:50px;height:50px;border-radius:14px}
+  .top{flex-wrap:wrap}.top .gap{display:block;flex:1}#bBot{order:10;margin:6px 0 0}.tb#bBot svg{width:38px;height:38px}.goals{order:9;flex:1 0 calc(100% - 56px);max-width:calc(100% - 51px);padding:4px 0 4px 51px}.goal{width:50px;height:50px;border-radius:14px}
   .map{grid-template-columns:1fr;grid-template-rows:none}.map .w{padding:12px;gap:8px}.map .lv{min-height:88px;border-radius:15px;padding:27px 5px 6px}.map .own{position:sticky;bottom:0;min-height:78px}}
 @media(max-width:760px) and (max-height:660px){.goal{width:42px;height:42px}.room{margin:10px 14px 12px}}
 /* a phone on its side: the mat on the left, the blocks on the right */
 @media(max-height:520px) and (min-width:560px){
   :root{--b:56px}main{flex-direction:row}.room{margin:12px 14px 14px 20px}.make{width:46%;border-radius:20px 0 0 0;display:flex;flex-direction:column;padding:8px 10px}.prog{flex:1;min-height:0;display:grid;grid-template:auto 1fr/64px 1fr;gap:8px}
   .strip{grid-area:1/2/3/3;min-height:0;max-height:none;padding:6px 4px;align-content:flex-start}.rep{padding-right:5px}.rep>.item>.blk{width:48px}.rep .list{padding:4px 4px 4px 3px}.go{width:64px;height:64px;margin:4px 0 0}.go svg{width:36px;height:36px}.rub{width:44px;height:44px;margin:4px 10px 0}.top{padding:6px 10px 0}.tb{width:44px;height:44px}
-  .tray{margin-top:8px;gap:8px}.tray .blk{--b:54px}.tray .pick{width:42px;height:46px}.building .make{justify-content:center}.building .tray{flex-wrap:wrap}
-  .goal{width:44px;height:44px;border-radius:12px}.goals{gap:9px}.map .lv{min-height:78px;border-radius:13px;padding:23px 4px 5px}.map .lv b{font-size:18px;top:5px;left:7px}.map .w{padding:10px 8px;gap:6px}.map .own{min-height:64px}}
+  .tray{margin-top:8px;gap:8px}.tray .blk{--b:min(54px,calc((46vw - 20px)/var(--n) - 8px))}.tray .pick{width:42px;height:46px}.building .make{justify-content:center}.building .tray{flex-wrap:wrap}
+  .tb#bBot svg{width:36px;height:36px}.goal{width:44px;height:44px;border-radius:12px}.goals{gap:9px}.map .lv{min-height:78px;border-radius:13px;padding:23px 4px 5px}.map .lv b{font-size:18px;top:5px;left:7px}.map .w{padding:10px 8px;gap:6px}.map .own{min-height:64px}}
 @media(prefers-reduced-motion:reduce){.hand,.thing img,.thing .z,.win .card,.bit{animation:none!important}.bit{display:none}}

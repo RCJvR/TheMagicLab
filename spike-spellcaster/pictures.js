@@ -1,6 +1,6 @@
 /* Picture Robot (pictures.html): the SPIKE robot with picture blocks, for learners who cannot read yet.
    The puzzles and the rules are in picture-levels.js. Nothing on the page has to be read: the speaker button says the task,
-   and the hand shows the next thing to tap. What is kept (localStorage "ml-pictures"): the ids of the puzzles done and of the last one, and the learner's own mat. */
+   and the hand shows the next thing to tap. What is kept (localStorage "ml-pictures"): the ids of the puzzles done and of the last one, the learner's own mat and the robot's colour. */
 (function () {
 'use strict';
 const P = window.PictureLevels, $ = q => document.querySelector(q), $$ = (q, e) => [...(e || document).querySelectorAll(q)];
@@ -10,17 +10,17 @@ const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
 /* ── Drawings ── */
 const svg = (inner, vb = '0 0 64 64') => `<svg viewBox="${vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-// The robot from above: a turquoise arrow on four wheels, so its shape shows which way it drives. Two round eyes look ahead;
+// The robot from above: an arrow on four wheels in the learner's own colour (--bot, turquoise at first), so its shape shows which way it drives. Two round eyes look ahead;
 // the smile on its little lights stays upright when it turns.
 const FACE = { happy: '01010 01010 00000 10001 01110', sad: '01010 01010 00000 01110 10001', think: '01110 10001 00010 00000 00100', love: '01010 11111 11111 01110 00100' };
 const face = f => FACE[f].split(' ').map((r, y) => [...r].map((c, x) => `<rect x="${31.8 + x * 7.4}" y="${50.8 + y * 7.4}" width="6.300" height="6.300" rx="1.600" fill="${c === '1' ? '#ffe066' : '#3a3b46'}"/>`).join('')).join('');
 const BODY = 'M50 6 82 30v56q0 7-7 7H25q-7 0-7-7V30z';
 const robot = f => `<svg viewBox="0 0 100 100" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M11 42v14M89 42v14M11 75v12M89 75v12" stroke="#22232b" stroke-width="13"/>
-  <path d="${BODY}" fill="#12b5c9" stroke="#fff" stroke-width="11"/><path d="${BODY}" fill="#12b5c9" stroke="#12b5c9" stroke-width="4"/><path d="M50 7 63 17q-13 6-26 0z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="4"/>
+  <path d="${BODY}" fill="var(--bot)" stroke="#fff" stroke-width="11"/><path d="${BODY}" fill="var(--bot)" stroke="var(--bot)" stroke-width="4"/><path d="M50 7 63 17q-13 6-26 0z" fill="var(--nose)" stroke="var(--nose)" stroke-width="4"/>
   <rect x="21" y="21" width="58" height="25" rx="12.500" fill="#fff"/><circle cx="36" cy="33" r="9" fill="#22232b"/><circle cx="64" cy="33" r="9" fill="#22232b"/><circle cx="38.500" cy="29.500" r="3" fill="#fff"/><circle cx="66.500" cy="29.500" r="3" fill="#fff"/>
   <rect x="28.500" y="47.500" width="43" height="43" rx="8" fill="#22232b"/><g class="face">${face(f)}</g></svg>`;
 // the same robot, small, on the blocks: a plain smile, because the lights would be too small to see
-const mini = (x, y) => `<g transform="translate(${x - 18} ${y - 19}) scale(.36)"><path d="M11 42v14M89 42v14M11 75v12M89 75v12" stroke="#22232b" stroke-width="14"/><path d="${BODY}" fill="#12b5c9" stroke="#fff" stroke-width="6"/><path d="M50 9 62 18q-12 5-24 0z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="4"/><rect x="21" y="22" width="58" height="27" rx="13" fill="#fff" stroke="none"/><circle cx="36" cy="35.500" r="9.500" fill="#22232b" stroke="none"/><circle cx="64" cy="35.500" r="9.500" fill="#22232b" stroke="none"/><rect x="29" y="54" width="42" height="34" rx="8" fill="#22232b" stroke="none"/><path d="M39 68q11 10 22 0" stroke="#ffe066" stroke-width="7"/></g>`;
+const mini = (x, y) => `<g transform="translate(${x - 18} ${y - 19}) scale(.36)"><path d="M11 42v14M89 42v14M11 75v12M89 75v12" stroke="#22232b" stroke-width="14"/><path d="${BODY}" fill="var(--bot)" stroke="#fff" stroke-width="6"/><path d="M50 9 62 18q-12 5-24 0z" fill="var(--nose)" stroke="var(--nose)" stroke-width="4"/><rect x="21" y="22" width="58" height="27" rx="13" fill="#fff" stroke="none"/><circle cx="36" cy="35.500" r="9.500" fill="#22232b" stroke="none"/><circle cx="64" cy="35.500" r="9.500" fill="#22232b" stroke="none"/><rect x="29" y="54" width="42" height="34" rx="8" fill="#22232b" stroke="none"/><path d="M39 68q11 10 22 0" stroke="#ffe066" stroke-width="7"/></g>`;
 const ICON = {
   f: svg(mini(32, 48) + '<path d="M32 30V8M21 18 32 7l11 11"/>'),
   b: svg(mini(32, 15) + '<path d="M32 33v23M21 46l11 11 11-11"/>'),
@@ -102,7 +102,7 @@ const SOUND = { tap: () => tone(1240, 0, .08), f: () => tone(660, 0, .2), b: () 
   s: () => [1047, 1319, 1568].forEach((f, i) => tone(f, i * .14, .26)), d: () => [1047, 1175, 1319, 1175].forEach((f, i) => tone(f, i * .1, .14)), got: () => { tone(1568, .1, .14); tone(2093, .2, .24); }, win: () => [1047, 1319, 1568, 2093, 1568, 2093].forEach((f, i) => tone(f, i * .12, .26)), hmm: () => { tone(784, 0, .22); tone(659, .2, .32); } };
 
 /* ── What is kept ── */
-let keep = { done: [], last: 0, own: null, ownProg: '' };
+let keep = { done: [], last: 0, own: null, ownProg: '', bot: 'turquoise' };
 try { keep = Object.assign(keep, JSON.parse(localStorage.getItem('ml-pictures') || '{}')); } catch (e) { /* starts new */ }
 const save = () => { try { localStorage.setItem('ml-pictures', JSON.stringify(keep)); } catch (e) { /* still works for this visit */ } };
 
@@ -163,7 +163,7 @@ function row(l) {
 function draw() {
   const full = isFull(), t = building ? '' : [...lv.tray].map(k => blk(k)).join('');
   strip.innerHTML = row(prog) + slot(prog);
-  if (building) drawTools(); else { tray.innerHTML = t; $$('.blk', tray).forEach(b => b.classList.toggle('no', full)); }
+  if (building) drawTools(); else { tray.innerHTML = t; tray.style.setProperty('--n', lv.tray.length); $$('.blk', tray).forEach(b => b.classList.toggle('no', full)); }
   $('#pegs').innerHTML = lv.max ? Array.from({ length: lv.max }, (_, i) => `<i class="${i < P.count(prog) ? 'in' : ''}"></i>`).join('') : '';
   if (own) { keep.ownProg = text(prog); save(); }
   const a = $('.slot.at'); if (a && strip.scrollHeight > strip.clientHeight) a.scrollIntoView({ block: 'nearest' });
@@ -350,6 +350,22 @@ mat.addEventListener('click', e => {
   lv.map = m.map(q => q.join('')); keep.own = { map: lv.map, a: 'apple', b: 'protea', x: 'dog', y: 'sheep' }; Object.assign(lv, keep.own); save(); reset();
 });
 
+/* ── The robot's colour: a button with the robot on it, and the same robot in each colour under it ── */
+const COLOURS = { turquoise: ['#12b5c9', '#ff8a1f', 'Turquoise', 'Turkoois'], blue: ['#2f6be0', '#ff8a1f', 'Blue', 'Blou'], purple: ['#8747d1', '#ff8a1f', 'Purple', 'Pers'], pink: ['#f268b1', '#ffd23f', 'Pink', 'Pienk'],
+  red: ['#e2333a', '#ffd23f', 'Red', 'Rooi'], orange: ['#ff8420', '#2f6be0', 'Orange', 'Oranje'], green: ['#2ca84c', '#ff8a1f', 'Green', 'Groen'], silver: ['#a9b3c1', '#ff8a1f', 'Silver', 'Silwer'] };
+const paint = (e, c) => { e.style.setProperty('--bot', c[0]); e.style.setProperty('--nose', c[1]); };
+function colour() { paint(document.documentElement, COLOURS[keep.bot] || COLOURS.turquoise); }
+function colours(show) {
+  const box = $('#colours'), b = $('#bBot'); box.hidden = !show; b.setAttribute('aria-expanded', !!show); if (!show) return; hand(null); $('#say').hidden = true;
+  box.innerHTML = Object.entries(COLOURS).map(([k, c]) => `<button type="button" data-c="${k}" aria-pressed="${k === keep.bot}" aria-label="${c[af ? 3 : 2]}" style="--bot:${c[0]};--nose:${c[1]}">${robot('happy')}</button>`).join('');
+  const r = b.getBoundingClientRect(); box.style.top = r.bottom + 8 + 'px'; box.style.left = Math.max(8, Math.min(r.left + r.width / 2 - box.offsetWidth / 2, innerWidth - box.offsetWidth - 8)) + 'px';
+}
+$('#bBot').addEventListener('click', () => { SOUND.tap(); colours($('#colours').hidden); if (!$('#colours').hidden) $('#colours [aria-pressed=true]').focus({ preventScroll: true }); });
+$('#colours').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; keep.bot = b.dataset.c; save(); colour(); SOUND.s(); colours(false); $('#bBot').focus({ preventScroll: true }); });
+document.addEventListener('pointerdown', e => { if (!$('#colours').hidden && !e.target.closest('#colours,#bBot')) colours(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#colours').hidden) { colours(false); $('#bBot').focus(); } });
+addEventListener('resize', () => colours(false));
+
 /* ── The buttons at the top ── */
 function words() {
   document.documentElement.lang = af ? 'af' : 'en';
@@ -357,15 +373,17 @@ function words() {
   set('#bBack', ICON.back, L('Back to SPIKE', 'Terug na SPIKE')); set('#bMap', ICON.map + (own ? '' : `<span>${n + 1}</span>`), L('All the puzzles', 'Al die raaisels'));
   set('#bHint', ICON.hand, L('Show me what to do', 'Wys my wat om te doen')); set('#bSay', ICON.say, L('Say the task', 'Sê die taak'));
   set('#bFast', pic(fast ? 'rabbit' : 'tortoise'), fast ? L('Fast. Tap for slow', 'Vinnig. Tik vir stadig') : L('Slow. Tap for fast', 'Stadig. Tik vir vinnig'));
+  set('#bBot', robot('happy'), L('Choose the colour of the robot', 'Kies die robot se kleur'));
   set('#bLang', af ? 'AF' : 'EN', af ? 'Afrikaans. Switch to English' : 'English. Skakel oor na Afrikaans'); set('#rub', ICON.rub, L('Rub out the last block', 'Vee die laaste blok uit'));
   const b = $('#bBuild'); b.hidden = !own; b.setAttribute('aria-pressed', building); set('#bBuild', building ? ICON.blocks : pic('spade'), building ? L('Back to the blocks', 'Terug na die blokke') : L('Build the mat', 'Bou die mat')); goLook();
 }
 $('#bSay').addEventListener('click', speak);
 $('#say').addEventListener('click', () => { $('#say').hidden = true; });
 $('#bFast').addEventListener('click', () => { fast = !fast; SOUND.tap(); words(); });
-$('#bLang').addEventListener('click', () => { af = !af; if (window.MLLang && MLLang.setLang) MLLang.setLang(af ? 'af' : 'en'); $('#say').hidden = true; words(); draw(); mat.setAttribute('aria-label', task()); if (!run) reset(); });
+$('#bLang').addEventListener('click', () => { af = !af; if (window.MLLang && MLLang.setLang) MLLang.setLang(af ? 'af' : 'en'); $('#say').hidden = true; colours(false); words(); draw(); mat.setAttribute('aria-label', task()); if (!run) reset(); });
 new ResizeObserver(() => { size(); aim(); }).observe($('#room'));
 if (window.speechSynthesis) speechSynthesis.getVoices(); // some browsers only load the voices after the first question
+colour();
 window.PictureRobot = { open, get state() { return { n, own, prog: text(prog), done: keep.done.slice(), running: !!run, next: own ? null : clue() }; } };
 open(Math.max(0, P.LEVELS.findIndex(l => l.id === keep.last)));
 })();
