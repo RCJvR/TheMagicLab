@@ -10,15 +10,17 @@ const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
 /* ── Drawings ── */
 const svg = (inner, vb = '0 0 64 64') => `<svg viewBox="${vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-// The robot from above: a turquoise arrow on four wheels, so its shape shows which way it drives. Its round face stays upright when it turns.
-const FACE = {
-  happy: '<path d="M38 53v5M62 53v5"/><path d="M38 68q12 12 24 0"/>', sad: '<path d="M38 53v5M62 53v5"/><path d="M39 73q11-10 22 0"/>',
-  think: '<path d="M36 55h6M59 51v7"/><path d="M42 71h13"/>', love: '<path d="M33 57q5-9 10 0M57 57q5-9 10 0"/><path d="M37 66q13 18 26 0z" fill="#ffe066"/>' };
-const robot = f => `<svg viewBox="0 0 100 100" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40v14M88 40v14M12 74v12M88 74v12" stroke="#22232b" stroke-width="13"/>
-  <path d="M50 8 80 32v52q0 6-6 6H26q-6 0-6-6V32z" fill="#12b5c9" stroke="#fff" stroke-width="13"/><path d="M50 8 80 32v52q0 6-6 6H26q-6 0-6-6V32z" fill="#12b5c9" stroke="#12b5c9" stroke-width="5"/><path d="M50 9 65 21q-15 7-30 0z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="5"/>
-  <circle cx="50" cy="61" r="25" fill="#17324d"/><g class="face" fill="none" stroke="#ffe066" stroke-width="5">${FACE[f]}</g></svg>`;
-// the same robot, small, on the blocks
-const mini = (x, y) => `<g transform="translate(${x - 17} ${y - 18}) scale(.34)"><path d="M12 40v14M88 40v14M12 74v12M88 74v12" stroke="#22232b" stroke-width="15"/><path d="M50 8 80 32v52q0 6-6 6H26q-6 0-6-6V32z" fill="#12b5c9" stroke="#fff" stroke-width="6"/><path d="M50 9 65 21q-15 7-30 0z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="4"/><circle cx="50" cy="60" r="25" fill="#17324d" stroke="none"/><path d="M39 52v4M61 52v4M38 67q12 11 24 0" stroke="#ffe066" stroke-width="7"/></g>`;
+// The robot from above: a turquoise arrow on four wheels, so its shape shows which way it drives. Two round eyes look ahead;
+// the smile on its little lights stays upright when it turns.
+const FACE = { happy: '01010 01010 00000 10001 01110', sad: '01010 01010 00000 01110 10001', think: '01110 10001 00010 00000 00100', love: '01010 11111 11111 01110 00100' };
+const face = f => FACE[f].split(' ').map((r, y) => [...r].map((c, x) => `<rect x="${31.8 + x * 7.4}" y="${50.8 + y * 7.4}" width="6.300" height="6.300" rx="1.600" fill="${c === '1' ? '#ffe066' : '#3a3b46'}"/>`).join('')).join('');
+const BODY = 'M50 6 82 30v56q0 7-7 7H25q-7 0-7-7V30z';
+const robot = f => `<svg viewBox="0 0 100 100" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M11 42v14M89 42v14M11 75v12M89 75v12" stroke="#22232b" stroke-width="13"/>
+  <path d="${BODY}" fill="#12b5c9" stroke="#fff" stroke-width="11"/><path d="${BODY}" fill="#12b5c9" stroke="#12b5c9" stroke-width="4"/><path d="M50 7 63 17q-13 6-26 0z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="4"/>
+  <rect x="21" y="21" width="58" height="25" rx="12.500" fill="#fff"/><circle cx="36" cy="33" r="9" fill="#22232b"/><circle cx="64" cy="33" r="9" fill="#22232b"/><circle cx="38.500" cy="29.500" r="3" fill="#fff"/><circle cx="66.500" cy="29.500" r="3" fill="#fff"/>
+  <rect x="28.500" y="47.500" width="43" height="43" rx="8" fill="#22232b"/><g class="face">${face(f)}</g></svg>`;
+// the same robot, small, on the blocks: a plain smile, because the lights would be too small to see
+const mini = (x, y) => `<g transform="translate(${x - 18} ${y - 19}) scale(.36)"><path d="M11 42v14M89 42v14M11 75v12M89 75v12" stroke="#22232b" stroke-width="14"/><path d="${BODY}" fill="#12b5c9" stroke="#fff" stroke-width="6"/><path d="M50 9 62 18q-12 5-24 0z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="4"/><rect x="21" y="22" width="58" height="27" rx="13" fill="#fff" stroke="none"/><circle cx="36" cy="35.500" r="9.500" fill="#22232b" stroke="none"/><circle cx="64" cy="35.500" r="9.500" fill="#22232b" stroke="none"/><rect x="29" y="54" width="42" height="34" rx="8" fill="#22232b" stroke="none"/><path d="M39 68q11 10 22 0" stroke="#ffe066" stroke-width="7"/></g>`;
 const ICON = {
   f: svg(mini(32, 48) + '<path d="M32 30V8M21 18 32 7l11 11"/>'),
   b: svg(mini(32, 15) + '<path d="M32 33v23M21 46l11 11 11-11"/>'),
@@ -146,7 +148,7 @@ function tick(k) { const g = $(`.goal[data-g="${k}"]`); if (!g) return; g.classL
 $('#goals').addEventListener('click', e => { const g = e.target.closest('.goal'); if (!g) return; SOUND.tap(); nod(mat.querySelector(`.thing[data-k="${g.dataset.g}"]:not(.got)`)); });
 function nod(e) { if (!e) return; e.classList.remove('left'); void e.offsetWidth; e.classList.add('left'); }
 function place(dx = 0, dy = 0) { const b = $('#bot'); b.style.setProperty('--x', S.x + dx); b.style.setProperty('--y', S.y + dy); b.style.setProperty('--a', ang); }
-function look(f) { if (f !== face0) { face0 = f; $('#bot .face').innerHTML = FACE[f]; } }
+function look(f) { if (f !== face0) { face0 = f; $('#bot .face').innerHTML = face(f); } }
 
 /* ── The row of blocks ── */
 const blk = (t, o = {}) => `<button type="button" class="blk k-${t}" data-t="${t}" aria-label="${nm(t)}${o.n ? ' ' + o.n : ''}" title="${nm(t)}">${ICON[t]}${o.n ? `<span class="num">${o.n}</span>` : ''}</button>`;

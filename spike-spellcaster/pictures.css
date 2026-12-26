@@ -50,7 +50,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
 .bot.still{transition:none}
 .bot>span{display:block;width:100%;height:100%;transform:rotate(calc(var(--a)*90deg));transition:transform var(--st) cubic-bezier(.45,.05,.4,1)}
 .bot.still>span,.bot.still .face{transition:none}
-.bot .face{transform-origin:50px 61px;transform:rotate(calc(var(--a)*-90deg));transition:transform var(--st) cubic-bezier(.45,.05,.4,1)}
+.bot .face{transform-origin:50px 69px;transform:rotate(calc(var(--a)*-90deg));transition:transform var(--st) cubic-bezier(.45,.05,.4,1)}
 .bot svg{width:92%;height:92%;margin:4%;filter:drop-shadow(0 3px 0 #0004)}
 .bot.ouch{animation:ouch .4s}
 @keyframes ouch{20%,60%{margin-left:-5px}40%,80%{margin-left:5px}}
@@ -67,7 +67,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
 .strip{flex:1;min-height:92px;max-height:204px;overflow:auto;overscroll-behavior:contain;display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px 0;padding:8px 6px;background:#0004;border-radius:22px}
 /* a block: its knob on the right pushes into the next one */
 .blk{position:relative;flex:none;width:var(--b);height:var(--b);border-radius:16px;background:var(--k);color:#fff;display:grid;place-items:center;touch-action:none;box-shadow:inset 0 -5px 0 #0003}
-.blk>svg{width:80%;height:80%}
+.blk>svg{width:80%;height:80%;overflow:visible}
 .strip .blk::after{content:"";position:absolute;z-index:2;right:-10px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--k)}
 .strip .item{position:relative;flex:none;margin-right:3px}
 .k-f,.k-b{--k:var(--drive)}.k-l,.k-r{--k:var(--turn)}.k-s,.k-d{--k:var(--sing)}.k-R{--k:var(--rep)}

@@ -76,7 +76,7 @@ SHARE_ONLY = {
 
 
 def og_image(rel):
-    if rel == 'spike-spellcaster/pictures.html': return SITE + '/assets/og/picture-robot.png?v=2'   # a screenshot of the page
+    if rel == 'spike-spellcaster/pictures.html': return SITE + '/assets/og/picture-robot.png?v=3'   # a screenshot of the page
     base = (rel.split('/')[1] if rel.startswith('tools/') else rel.split('/')[0]).replace('.html', '')
     tool = next((t for t in OG_CARDS if base == t or base.startswith(t + '-')), None)
     if not tool: return OG_IMAGE
