@@ -1,7 +1,9 @@
-/* The Magic Lab — explains the Java in a lesson's code window, bit by bit: point at it, tap it, or reach it with the keyboard.
-     MLExplain(box)         makes every .les-code inside box explain itself
-     MLExplain.parts(code)  [[text, what it does or '', number of the bracket pair or undefined]…]; the texts joined are the code
-   Used by Code Conjurer. scripts/check-explain.js checks it against every lesson. */
+/* The Magic Lab — explains the code in a lesson's code window, bit by bit: point at it, tap it, or reach it with the keyboard.
+     MLExplain(box)         makes every code window inside box explain itself: .les-code and .tut-code hold Java, .wt-code HTML or CSS.
+                            Left out: puzzles (.fill-code), error messages and wrong code, which have elements with a style of their own.
+     MLExplain.parts(code)  Java:         [[text, what it does or '', number of the pair or undefined]…]; the texts joined are the code
+     MLExplain.web(code)    HTML and CSS: the same
+   Used by Code Conjurer, Java Genie and Web Wizard. scripts/check-explain.js checks it against every window. */
 (function () {
 'use strict';
 
@@ -40,8 +42,26 @@ const TEXT = { // the methods of a String, on s = "Hello, World!"
 const an = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 const held = t => TYPES[t] ? `${an(t)}: ${TYPES[t]}` : `${an(t)} object`;
 
+// Java Genie's pen, called n or draw
+const deg = x => /^\d/.test(x) ? x + '°' : `the number of degrees in ${x}`;
+const SIDES = { UP: 'up', DOWN: 'down', LEFT: 'left', RIGHT: 'right', 0: 'right', 90: 'down', 180: 'left', 270: 'up', 45: 'down and to the right, at 45°', 315: 'up and to the right, at 315°' };
+const PEN = [
+  [/(?:n|draw)\.move\(\)/y, () => 'Moves the pen one step forward, the way it is facing. If the pen is down, it draws a line.'],
+  [/(?:n|draw)\.turnRight\((\w+)\)/y, m => `Turns the pen to its right (clockwise) by ${deg(m[1])}. The pen stays in the same place.`],
+  [/(?:n|draw)\.turnLeft\((\w+)\)/y, m => `Turns the pen to its left (anticlockwise) by ${deg(m[1])}. The pen stays in the same place.`],
+  [/(?:n|draw)\.penUp\(\)/y, () => 'Lifts the pen off the paper, so that it can move without drawing.'],
+  [/(?:n|draw)\.penDown\(\)/y, () => 'Puts the pen back on the paper, so that it draws again.'],
+  [/(?:n|draw)\.setColor\((\d+), (\d+), (\d+)\)/y, m => `Sets the colour of the line: ${m[1]} red, ${m[2]} green and ${m[3]} blue. Each number goes from 0 to 255.`],
+  [/(?:n|draw)\.setPosition\((\d+), (\d+)\)/y, m => `Puts the pen at x = ${m[1]} and y = ${m[2]}. x counts from the left, y counts from the top.`],
+  [/(?:n|draw)\.setDirection\((?:Pen\.)?(\w+)\)/y, m => `Makes the pen face ${SIDES[m[1]]}.`],
+  [/new Pen\(\)/y, () => 'Makes a new pen, ready to draw.'],
+  [/360 \/ sides/y, () => 'To go all the way around a shape, the pen turns 360° in total. This shares the 360° between the corners.'],
+  [/(draw[A-Z]\w*)(?=\(n\b)/y, m => `Calls your method ${m[1]}, so its code runs now. The values in the brackets go to its parameters, in the same order.`],
+];
 // Whole phrases first: they mean more together than word by word.
 const PHRASES = [
+  ...PEN,
+  [/(\w+)\+\+/y, m => `Adds 1 to ${m[1]}.`],
   [/System\.out\.println\b/y, () => 'Prints what is in the brackets, then goes to a new line.'],
   [/System\.out\.print\b/y, () => 'Prints what is in the brackets and stays on the same line.'],
   [/String\[\] args/y, () => 'An array of Strings that can be passed in when the program starts. You will not use it yet, but main needs it.'],
@@ -101,7 +121,7 @@ function parts(code) {
     if ((m = at(/"(?:\\.|[^"\\])*"/y))) { put(m[0], 'A String: text goes between double quotes.'); continue; }
     if ((m = at(/'(?:\\.|[^'\\])'/y))) { put(m[0], 'A char: one character goes between single quotes.'); continue; }
     // for (start; test; step)
-    if ((m = at(/for( \()([^;()]*)(; )([^;]*)(; )([^)]*)/y))) {
+    if ((m = at(/for( ?\()([^;()]*)(; )([^;]*)(; )([^)]*)/y))) {
       const v = /(\w+) = (.*)/.exec(m[2]), last = /n - i - 1/.test(m[4]);
       head = 'loop';
       put('for', 'Repeats code a set number of times. The brackets hold three things: where to start, when to go on, and what to do after each round.');
@@ -130,6 +150,7 @@ function parts(code) {
       else if (WORDS[w]) { if (w === 'methodName') head = 'method'; put(w, WORDS[w]); }
       else if (after[0] === '(' && t === 'public') { head = 'constructor'; put(w, `The constructor. It has the name of the class and no return type, and it runs when you write new ${w}(…).`); }
       else if (after[0] === '(' && t) { head = w + ' method'; put(w, w === 'toString' ? 'The method that gives the object as text. Java also uses it when you print the object.' : `Makes a method called ${w}. The code in it runs when you call it.`); }
+      else if (/^ \w+[,)]/.test(after) && /^[A-Z]/.test(w)) put(w, `The type of this parameter: ${held(w)}.`);
       else if (/^ \w+ [=:;]/.test(after) && /^[A-Z]/.test(w)) put(w, w === 'Animal' ? 'The type is the parent class, so the variable can hold any child of it, such as a Dog.' : `The type. The variable will hold ${held(w)}.`);
       else if (t && !/^(return|new|else)$/.test(t)) put(w, /^[,)]/.test(after) ? `A parameter: a value that is passed in. ${w} is ${held(t)}.` : /^class /.test((open[open.length - 1] || [])[1]) ? `Every ${open[open.length - 1][1].slice(6)} object has its own ${w}. It holds ${held(t)}.`
         : /\[\]/.test(t) ? 'The name you choose for the array.' : `The name you choose for the variable. It holds ${held(t)}.`);
@@ -153,7 +174,60 @@ function parts(code) {
   return out;
 }
 
+/* ── HTML and CSS ── */
+const TAGS = { // [name, what it is for]
+  html: ['page', 'The whole page goes inside this tag.'], head: ['head', 'Facts about the page, such as its title. They do not show on the page itself.'],
+  title: ['title', 'The name that shows on the browser tab.'], body: ['body', 'Everything you see on the page goes in here.'],
+  h1: ['heading', 'The main heading of the page, and the biggest one.'], h2: ['heading', 'A smaller heading, one level below h1.'], p: ['paragraph', 'A paragraph of text.'],
+  button: ['button', 'A button to click.'], div: ['div', 'A box that keeps things together, so that CSS can style them as one.'],
+};
+const PROPS = {
+  color: 'The colour of the text.', 'font-size': 'How big the text is.', background: 'What is behind the text, here a colour.', 'border-radius': 'How round the corners are.',
+  padding: 'The space inside the box, between its edge and what is in it.', 'box-shadow': 'A shadow around the box.', display: 'How the things inside are laid out.',
+  gap: 'The space between the things inside.', 'justify-content': 'Where the things inside go, from left to right.',
+};
+const VALUES = [
+  [/#[0-9a-f]{6}\b/y, () => 'A hex colour: two characters each for red, green and blue, from 00 (none) to ff (full).'],
+  [/rgb\((\d+), (\d+), (\d+)\)/y, m => `A colour made of ${m[1]} red, ${m[2]} green and ${m[3]} blue. Each number goes from 0 to 255.`],
+  [/rgba\(\d+, ?\d+, ?\d+, ?([\d.]+)\)/y, m => `Red, green and blue, and then how solid the colour is: 0 is see-through and 1 is solid. ${m[1]} is ${m[1] * 100}% solid.`],
+  [/0 (\d+)px (\d+)px/y, m => `The shadow moves 0 sideways and ${m[1]} pixels down, and its edge is blurred over ${m[2]} pixels.`],
+  [/1rem\b/y, () => 'The normal text size of the page.'], [/(\d+)rem\b/y, m => `${m[1]} times the normal text size of the page.`],
+  [/(\d+)px\b/y, m => `${m[1]} pixels. A pixel is one of the tiny dots on a screen.`],
+  [/flex\b/y, () => 'Puts the things inside next to each other in a row.'], [/center\b/y, () => 'In the middle.'], [/(?:red|white)\b/y, () => 'A colour that CSS knows by name.'],
+];
+function web(code) {
+  const out = [], open = []; let pos = 0, pairs = 0, inside = '';
+  const put = (text, tip, pair) => { out.push([text, tip || '', pair]); pos += text.length; };
+  const at = re => { re.lastIndex = pos; return re.exec(code); };
+  while (pos < code.length) {
+    let m = at(/\s+|<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//y);
+    if (m) { put(m[0]); continue; }
+    if ((m = at(/<!DOCTYPE html>/y))) { put(m[0], 'Tells the browser that this is a modern HTML page. It is always the first line.'); continue; }
+    if ((m = at(/<\/(\w+)>/y))) { put(m[0], `The end of the ${TAGS[m[1]][0]}. A closing tag has a slash.`, open.pop()); continue; }
+    if ((m = at(/<(\w+)( )(class="(\w+)")(>)/y))) {
+      const p = pairs++; open.push(p);
+      put('<' + m[1], TAGS[m[1]][1], p); put(' '); put(m[3], `Gives this ${TAGS[m[1]][0]} the class ${m[4]}. In CSS, .${m[4]} is how you find it.`); put('>', '', undefined);
+      continue;
+    }
+    if ((m = at(/<(\w+)>/y))) { const p = pairs++; open.push(p); put(m[0], TAGS[m[1]][1], p); continue; }
+    if (open.length && !inside && (m = at(/[^<]+/y))) { put(m[0]); continue; }
+    if ((m = at(/([.]?)([\w-]+)( )(?=\{)/y))) {
+      inside = m[1] + m[2];
+      put(inside, m[1] ? `The dot means class. These styles go to everything with class="${m[2]}".` : `The selector: these styles go to every ${m[2]} on the page.`); put(' ');
+      open.push(pairs); put('{', `The styles for ${inside} start here and go on to the matching }.`, pairs++);
+      continue;
+    }
+    if (code[pos] === '}') { put('}', `The end of the styles for ${inside}.`, open.pop()); inside = ''; continue; }
+    if ((m = at(/([a-z-]+)(?=:)/y))) { put(m[0], PROPS[m[0]]); continue; }
+    if (code[pos] === ';') { put(';', 'Ends this style, so that the next one can start.'); continue; }
+    const v = VALUES.find(([re]) => (m = at(re)));
+    if (v) put(m[0], v[1](m)); else put(code[pos]);
+  }
+  return out;
+}
+
 /* ── The page ── */
+const WINDOW = '.les-code,.tut-code,.wt-code';
 let tip, now = null, timer = 0;
 const touch = () => matchMedia('(hover:none)').matches;
 function hide() {
@@ -166,7 +240,7 @@ function show(bit) {
   clearTimeout(timer);
   if (now && now.bit === bit) return;
   hide();
-  const block = bit.closest('.les-code');
+  const block = bit.closest(WINDOW);
   if (!tip) {
     tip = document.createElement('div'); tip.id = 'ml-explain'; tip.setAttribute('role', 'tooltip'); tip.dataset.mlNoTheme = '';
     tip.addEventListener('pointerenter', () => clearTimeout(timer)); tip.addEventListener('pointerleave', later);
@@ -189,17 +263,23 @@ function show(bit) {
 function later() { clearTimeout(timer); timer = setTimeout(hide, 180); }
 
 function wire(block) {
-  const bits = [], code = block.textContent;
+  if (block.querySelector('[style],.err-line,.xp')) return false;
+  const bits = [], code = block.textContent, html = block.matches('.wt-code');
+  // the colours the page gave the code stay: which class every character has
+  const cls = [], w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) for (let i = 0; i < n.length; i++) cls.push(n.parentNode === block ? '' : n.parentNode.className);
+  let at = 0;
+  const words = (to, text) => { for (let i = 0; i < text.length;) { let j = i; while (j < text.length && cls[at + j] === cls[at + i]) j++; const x = document.createTextNode(text.slice(i, j)); if (cls[at + i]) { const s = document.createElement('span'); s.className = cls[at + i]; s.append(x); to.append(s); } else to.append(x); i = j; } at += text.length; };
   block.textContent = '';
-  parts(code).forEach(([text, say, pair]) => {
-    if (!say) { block.append(text); return; }
+  (html ? web : parts)(code).forEach(([text, say, pair]) => {
+    if (!say) { words(block, text); return; }
     const s = document.createElement('span');
-    s.className = 'xp'; s.textContent = text; s.dataset.tip = say; s.tabIndex = bits.length ? -1 : 0; s.setAttribute('role', 'button');
+    s.className = 'xp'; words(s, text); s.dataset.tip = say; s.tabIndex = bits.length ? -1 : 0; s.setAttribute('role', 'button');
     if (pair !== undefined) s.dataset.pair = pair;
     bits.push(s); block.append(s);
   });
   if (!bits.length) return false;
-  block.setAttribute('role', 'group'); block.setAttribute('aria-label', 'Java code. Use the arrow keys to hear what each part does.');
+  block.setAttribute('role', 'group'); block.setAttribute('aria-label', (html ? 'Web' : 'Java') + ' code. Use the arrow keys to hear what each part does.');
   const go = i => { const n = bits[Math.max(0, Math.min(bits.length - 1, i))]; bits.forEach(b => { b.tabIndex = b === n ? 0 : -1; }); return n; };
   block.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.xp'); if (b) { clearTimeout(timer); timer = setTimeout(show, now ? 40 : 120, b); } else later(); });
   block.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later(); });
@@ -225,16 +305,16 @@ function wire(block) {
 
 function explain(box) {
   hide();
-  const done = [...box.querySelectorAll('.les-code')].filter(wire);
+  const done = [...box.querySelectorAll(WINDOW)].filter(wire);
   if (!done.length) return;
   const p = document.createElement('p');
   p.className = 'xp-how'; p.textContent = `${touch() ? 'Tap' : 'Point at'} any underlined code to see what it does.`;
   done[0].after(p);
 }
-explain.parts = parts;
+explain.parts = parts; explain.web = web;
 if (typeof module !== 'undefined') { module.exports = explain; return; }
 window.MLExplain = explain;
-document.addEventListener('pointerdown', e => { if (now && !e.target.closest('.les-code,#ml-explain')) hide(); }, true);
+document.addEventListener('pointerdown', e => { if (now && !e.target.closest(WINDOW + ',#ml-explain')) hide(); }, true);
 document.addEventListener('scroll', e => { if (now && e.target !== tip) hide(); }, true);
 addEventListener('resize', hide);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && now) { e.stopPropagation(); hide(); } }, true); // Escape closes the explanation first, not the lesson

@@ -160,12 +160,12 @@ html.cd-room{--pg:#17150f}html.cd-room[data-theme=light]{--pg:#fdf8ea}
 @media(prefers-reduced-motion:reduce){.cd-room *{transition:none!important}}
 
 /* The lesson's code explains itself: a dotted line under every bit that has something to say (explain.js) */
-.les-code .xp{text-decoration:underline dotted 1.5px;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-underline-offset:5px;cursor:help;-webkit-tap-highlight-color:transparent}
-.les-code .xp.on{background:#ffcb45;color:#10130f;text-decoration-color:transparent;box-shadow:0 0 0 2px #ffcb45}.les-code .xp:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.xp{text-decoration:underline dotted 1.5px;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-underline-offset:5px;cursor:help;-webkit-tap-highlight-color:transparent}
+.xp.on{background:#ffcb45;color:#10130f;text-decoration-color:transparent;box-shadow:0 0 0 2px #ffcb45}.xp.on *{color:inherit!important}.xp:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .xp-how{font-size:16px;margin:0 0 14px}
 #ml-explain{position:fixed;z-index:100000;width:max-content;max-width:min(340px,calc(100vw - 16px));box-sizing:border-box;padding:11px 15px;background:#ffcb45;color:#10130f;font:500 17px/1.4 Figtree,"Atkinson Hyperlegible Next",sans-serif;text-align:left}#ml-explain[hidden]{display:none}
 @media(hover:none){#ml-explain{max-width:calc(100vw - 16px)}}
 .cd-room #ml-explain{border-radius:5px}
-@media print{.les-code .xp{text-decoration:none}.xp-how,#ml-explain{display:none!important}}
+@media print{.xp{text-decoration:none}.xp-how,#ml-explain{display:none!important}}
 /* The lesson drawings have a colour called --g; here --g is a gap, which turned their words black */
 .cd .mlp-po{--g:initial}
