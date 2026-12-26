@@ -126,7 +126,7 @@ window.ML_TECH = {
   ["processing/emergency-food", "Food for 100 People", "Kos vir 100 Mense", "tt"],
   ["processing/protective-textiles", "Clothes That Save Lives", "Klere Wat Lewens Red", "tt"],
   ["processing/homes-from-what-is-near", "Building with What Is Near", "Bou met Wat Naby Is", "tt"],
-  ["processing/emergency-shelter", "Project: Emergency Shelter", "Projek: Noodskuiling", "tt"]
+  ["processing/emergency-shelter", "Project: Emergency Shelter", "Projek: Nood\u00adskuiling", "tt"]
  ]
 ],
 8: [
