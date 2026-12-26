@@ -371,7 +371,9 @@ function mount(div, h){
     zoom:{ controls:!hooks.narrow(), wheel:false, pinch:true, startScale:0.74, maxScale:1.4, minScale:0.35, scaleSpeed:1.15 },
     move:{ scrollbars:true, drag:true, wheel:true }, maxInstances:{ ml_start:1, ml_forever:1 },
     plugins:{ flyoutsVerticalToolbox:List }, media:'/assets/vendor/blockly-13.4.0/media/',
+    modalInputs:false, // type in the block itself on phones too, not in a pop-up
   });
+  if (window.WS) WS.typeInBlocks();
   // the blocks keep their colours in every theme
   document.querySelectorAll('style').forEach(st => { if (/^blockly/.test(st.id) || /\.blocklySvg|\.zelos-renderer/.test(st.textContent.slice(0,4000))) st.setAttribute('data-ml-no-theme',''); });
   Blockly.dialog.setPrompt((msg, value, done) => ask(msg, { value:value||'' }, done));
