@@ -34,7 +34,7 @@ const ICON = {
   map: svg([[8, 8], [36, 8], [8, 36], [36, 36]].map(p => `<rect x="${p[0]}" y="${p[1]}" width="20" height="20" rx="5" fill="currentColor" stroke="none"/>`).join('')),
   say: svg('<path d="M8 25v14h11l15 12V13L19 25z" fill="currentColor" stroke-width="4"/><path d="M44 23a13 13 0 0 1 0 18M51 14a25 25 0 0 1 0 36" stroke-width="5"/>'),
   rub: svg('<path d="M23 51 9 37a4 4 0 0 1 0-6L31 9a4 4 0 0 1 6 0l17 17a4 4 0 0 1 0 6L35 51z" stroke-width="5"/><path d="m21 20 23 22L35 51H23L9 37z" fill="currentColor" stroke="none"/><path d="M20 55h36" stroke-width="5"/>'),
-  x: svg('<path d="m14 14 36 36M50 14 14 50" stroke-width="9"/>'), no: '<svg class="no" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#e0141e" stroke-width="6"><circle cx="32" cy="32" r="28"/><path d="m12.500 12.500 39 39"/></svg>', tick: svg('<path d="m12 34 14 14 27-31" stroke-width="11"/>'), blocks: svg('<rect x="6" y="20" width="24" height="24" rx="6" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="5" fill="currentColor" stroke="none"/><rect x="36" y="20" width="22" height="24" rx="6" fill="currentColor" stroke="none"/>'),
+  plus: svg('<path d="M32 12v40M12 32h40" stroke-width="11"/>'), x: svg('<path d="m14 14 36 36M50 14 14 50" stroke-width="9"/>'), no: '<svg class="no" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#e0141e" stroke-width="6"><circle cx="32" cy="32" r="28"/><path d="m12.500 12.500 39 39"/></svg>', tick: svg('<path d="m12 34 14 14 27-31" stroke-width="11"/>'), blocks: svg('<rect x="6" y="20" width="24" height="24" rx="6" fill="currentColor" stroke="none"/><circle cx="32" cy="32" r="5" fill="currentColor" stroke="none"/><rect x="36" y="20" width="22" height="24" rx="6" fill="currentColor" stroke="none"/>'),
   hand: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 33V9a5 5 0 0 1 10 0v17l3-1a4.500 4.500 0 0 1 6 2 4.500 4.500 0 0 1 7 2 4.500 4.500 0 0 1 7 4v11c0 10-6 17-16 17-8 0-12-3-16-10L10 38c-2-4 3-8 7-4z" fill="#fff" stroke="#14151c" stroke-width="3.500" stroke-linejoin="round"/></svg>`,
   z: svg('<path d="M34 8h20L34 30h20M8 32h18L8 54h18" stroke-width="7"/>')
 };
@@ -338,7 +338,7 @@ $('#bHint').addEventListener('click', hint);
 function showMap() {
   stop(); hand(null); const m = $('#map'); let i = 0;
   m.innerHTML = P.WORLDS.map(w => `<div class="w ${w.id}">${w.levels.map(l => { const k = i++; return `<button type="button" class="lv${keep.done.includes(l.id) ? ' done' : ''}${k === n && !own ? ' now' : ''}" data-i="${k}" aria-label="${L('Puzzle', 'Raaisel')} ${k + 1}${keep.done.includes(l.id) ? L(', done', ', klaar') : ''}">${pic(l.pic || l.a || l.x)}<b>${k + 1}</b></button>`; }).join('')}</div>`).join('')
-    + `<button type="button" class="own" data-i="own" aria-label="${L('Build your own mat', 'Bou jou eie mat')}">${pic('spade')}${pic('tree')}${pic('apple')}${pic('dog')}${ICON.next}</button>`;
+    + `<button type="button" class="own" data-i="own" aria-label="${L('Build your own mat', 'Bou jou eie mat')}"><span class="blank"><i>${ICON.plus}</i></span></button>`; // an empty mat with a plus: make a new one
   m.hidden = false; ($('.now', m) || $('.lv', m)).focus({ preventScroll: true }); const c = $('.now', m); if (c) c.scrollIntoView({ block: 'center' });
 }
 $('#map').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { SOUND.tap(); open(b.dataset.i === 'own' ? 'own' : +b.dataset.i); if (own && !keep.own) build(true); } });
