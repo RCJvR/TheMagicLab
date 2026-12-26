@@ -45,6 +45,8 @@ MathMagician.registerChapter(3, {
             Kontroleer: T₃ = 9 + 6 = 15 ✓</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal Tₙ uit T₁ = 2, T₂ = 9 en ’n tweede verskil van 6</div><div class="example-step"><span class="step-num">1</span><span>2a = 6, dus a = 3.</span></div><div class="example-step"><span class="step-num">2</span><span>Die eerste van die eerste verskille is T₂ − T₁ = 9 − 2 = 7. Dus 3a + b = 7, wat b = −2 gee.</span></div><div class="example-step"><span class="step-num">3</span><span>a + b + c = 2, dus 3 − 2 + c = 2 en c = 1.</span></div><div class="example-step"><span class="step-num">4</span><span>Tₙ = 3n² − 2n + 1.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Watter term van Tₙ = 2n² + n is die eerste een groter as 200?</div><div class="example-step"><span class="step-num">1</span><span>Probeer waardes van n: T₉ = 2(81) + 9 = 171. Dit is te klein.</span></div><div class="example-step"><span class="step-num">2</span><span>T₁₀ = 2(100) + 10 = 210. Dit is meer as 200, dus is dit die 10de term.</span></div><div class="example-step"><span class="step-num">3</span><span>Jy kan ook 2n² + n = 200 met die formule oplos: n = 9,75, dus rond op na 10.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kwadratiese Ry-Vinder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die eerste drie terme in — kry die tweede verskil, a, b, c, die algemene term Tₙ, en die volgende vier terme.</p>
@@ -191,6 +193,8 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Begin by die eerste verskille: T₁ = 4 en die eerste verskille is 2; 5; 8; …</div><div class="example-step"><span class="step-num">1</span><span>Volgende term: tel die verskille een vir een by. 4; 6; 11; 19. Die volgende verskil is 11, dus T₅ = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>Vir ’n ver term, bepaal Tₙ. Tweede verskil 3, dus 2a = 3 en a = 1,5.</span></div><div class="example-step"><span class="step-num">3</span><span>3a + b = 2, dus b = −2,5. a + b + c = 4, dus c = 5.</span></div><div class="example-step"><span class="step-num">4</span><span>T₁₀ = 1,5(100) − 2,5(10) + 5 = 130.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Tussen watter twee terme van Tₙ = n² + 5n is die eerste verskil 30?</div><div class="example-step"><span class="step-num">1</span><span>Die eerste verskille is T₂ − T₁ = 14 − 6 = 8, dan 10, dan 12. Hulle vorm die lineêre patroon 2n + 6.</span></div><div class="example-step"><span class="step-num">2</span><span>2n + 6 = 30, dus n = 12.</span></div><div class="example-step"><span class="step-num">3</span><span>Die verskil is 30 tussen T₁₂ en T₁₃.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Termnommer-Oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer a, b, c vir Tₙ = an² + bn + c en 'n teikenwaarde in — los op vir n.</p>
@@ -241,7 +245,7 @@ MathMagician.registerChapter(3, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>n moet 'n <strong>positiewe heelgetal</strong> wees. As die kwadratiese vergelyking n = 8 en n = −10 gee, verwerp −10 outomaties. As geeneen van die wortels 'n positiewe heelgetal is nie, is die teikenwaarde nie in die ry nie.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Die kwadratiese ry 3; 8; 15; 24; …</div><div class="example-step"><span class="step-num">1</span><span>Eerste verskille: 5; 7; 9. Tweede verskil: 2, dus 2a = 2 → a = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 5 → b = 2; a + b + c = 3 → c = 0.</span></div><div class="example-step"><span class="step-num">3</span><span>Tₙ = n² + 2n.</span></div><div class="example-step"><span class="step-num">4</span><span>Watter term is gelyk aan 168? n² + 2n − 168 = 0 → (n + 14)(n − 12) = 0 → n = 12 (n moet positief wees).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Die tweede verskil is gelyk aan 2a, nie a nie.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Die kwadratiese ry 2; 7; 14; 23; …</div><div class="example-step"><span class="step-num">1</span><span>Eerste verskille: 5; 7; 9. Tweede verskil: 2, dus 2a = 2 → a = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 5 → b = 2; a + b + c = 2 → c = −1.</span></div><div class="example-step"><span class="step-num">3</span><span>Tₙ = n² + 2n − 1.</span></div><div class="example-step"><span class="step-num">4</span><span>Watter term is gelyk aan 167? n² + 2n − 168 = 0 → (n + 14)(n − 12) = 0 → n = 12 (n moet positief wees).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Die tweede verskil is gelyk aan 2a, nie a nie.</span></div>
         `
       },
       questions: [
@@ -320,8 +324,8 @@ MathMagician.registerChapter(3, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Kompetisie waar elke span teen elke ander speel</div>
             <p>In 'n poulefase speel elke span een keer teen elke ander span. Met n spanne is die aantal wedstryde:<br>
-            n = 2: 1 wedstryd. n = 3: 3 wedstryde. n = 4: 6 wedstryde. n = 5: 10 wedstryde.<br>
-            Ry: 1, 3, 6, 10, … &nbsp; 1ste verskille: 2, 3, 4 &nbsp; 2de verskil: 1 (konstant) → kwadraties.<br>
+            n = 1: 0 wedstryde. n = 2: 1 wedstryd. n = 3: 3 wedstryde. n = 4: 6 wedstryde. n = 5: 10 wedstryde.<br>
+            Ry, vanaf n = 1: 0, 1, 3, 6, 10, … &nbsp; 1ste verskille: 1, 2, 3, 4 &nbsp; 2de verskil: 1 (konstant) → kwadraties.<br>
             <span class="math">a = 1/2</span>; verdere oplossing gee <span class="math">Tₙ = n(n−1)/2</span> — die bekende "n kies 2"-formule.<br>
             Vir 6 spanne: T₆ = 6(5)/2 = 15 wedstryde.</p>
           </div>
@@ -333,6 +337,8 @@ MathMagician.registerChapter(3, {
             Hoeveel sye het 'n veelhoek met 35 diagonale? Los <span class="math">n(n−3)/2 = 35 → n² − 3n − 70 = 0 → (n−10)(n+7) = 0 → n = 10</span> op (verwerp n = −7).</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Rye in ’n driehoek: 1 stoel in ry 1, 2 in ry 2, 3 in ry 3, ensovoorts. Hoeveel rye kan 120 stoele vul?</div><div class="example-step"><span class="step-num">1</span><span>Totale ná elke ry: 1; 3; 6; 10; … Eerste verskille 2; 3; 4. Tweede verskil 1, dus a = ½.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 2 gee b = ½, en a + b + c = 1 gee c = 0. Dus Tₙ = ½n² + ½n = n(n + 1)/2.</span></div><div class="example-step"><span class="step-num">3</span><span>n(n + 1)/2 = 120, dus n² + n − 240 = 0.</span></div><div class="example-step"><span class="step-num">4</span><span>(n + 16)(n − 15) = 0, dus is daar 15 rye.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Gebruik ’n patroon om te voorspel: 12; 16; 22; 30; … sitplekke in rye 1 tot 4. Hoeveel in ry 7?</div><div class="example-step"><span class="step-num">1</span><span>Eerste verskille 4; 6; 8. Tweede verskil 2, dus a = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 4 gee b = 1, en a + b + c = 12 gee c = 10. Dus Tₙ = n² + n + 10.</span></div><div class="example-step"><span class="step-num">3</span><span>T₇ = 49 + 7 + 10 = 66 sitplekke.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Wedstrydberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die aantal spanne in 'n groep in (elke span speel een keer teen elke ander span) — sien die kwadratiese patroon en die aantal wedstryde.</p>
@@ -368,8 +374,8 @@ MathMagician.registerChapter(3, {
       questions: [
         {
           type: "input",
-          text: "In 'n groep van 5 spanne speel elke span een keer teen elke ander span. Hoeveel wedstryde word gespeel?",
-          answer: "10",
+          text: "In 'n groep van 8 spanne speel elke span een keer teen elke ander span. Hoeveel wedstryde word gespeel?",
+          answer: "28",
           topic: "Kwadratiese patrone in konteks"
         },
         {
@@ -446,7 +452,7 @@ MathMagician.registerChapter(3, {
           { label: "c", text: "Hoeveel mense word benodig vir presies 45 handdrukke?", marks: 3 }
         ]
       },
-      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Beskou die ry 3; 8; 15; 24; …", parts: [{ label: "a", text: "Toon dat die ry kwadraties is.", marks: 2 }, { label: "b", text: "Bepaal die algemene term Tₙ.", marks: 4 }, { label: "c", text: "Bereken T₂₀.", marks: 1 }, { label: "d", text: "Watter term van die ry is gelyk aan 255?", marks: 3 }, { label: "e", text: "Tussen watter twee opeenvolgende terme is die eerste verskil gelyk aan 41?", marks: 2 }, { label: "f", text: "Is 99 ’n term van die ry? Toon jou bewerking.", marks: 2 }] }
+      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Beskou die ry 6; 11; 18; 27; …", parts: [{ label: "a", text: "Toon dat die ry kwadraties is.", marks: 2 }, { label: "b", text: "Bepaal die algemene term Tₙ.", marks: 4 }, { label: "c", text: "Bereken T₂₀.", marks: 1 }, { label: "d", text: "Watter term van die ry is gelyk aan 258?", marks: 3 }, { label: "e", text: "Tussen watter twee opeenvolgende terme is die eerste verskil gelyk aan 41?", marks: 2 }, { label: "f", text: "Is 102 ’n term van die ry? Toon jou bewerking.", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -465,7 +471,7 @@ MathMagician.registerChapter(3, {
         b: "H(12)=66",
         c: "n(n−1)/2=45→n²−n−90=0→(n−10)(n+9)=0→n=10"
       },
-      4: { a: "Eerste verskille 5; 7; 9; tweede verskil konstant op 2, dus is die ry kwadraties", b: "2a = 2 → a = 1; 3a + b = 5 → b = 2; a + b + c = 3 → c = 0; Tₙ = n² + 2n", c: "T₂₀ = 400 + 40 = 440", d: "n² + 2n − 255 = 0 → (n + 17)(n − 15) = 0 → n = 15: die 15de term", e: "Eerste verskil tussen Tₙ en Tₙ₊₁ = 2n + 3 = 41 → n = 19: tussen T₁₉ en T₂₀", f: "n² + 2n − 99 = 0 → (n + 11)(n − 9) = 0 → n = 9, ’n natuurlike getal, dus ja: T₉ = 99" }
+      4: { a: "Eerste verskille 5; 7; 9; tweede verskil konstant op 2, dus is die ry kwadraties", b: "2a = 2 → a = 1; 3a + b = 5 → b = 2; a + b + c = 6 → c = 3; Tₙ = n² + 2n + 3", c: "T₂₀ = 400 + 40 + 3 = 443", d: "n² + 2n + 3 = 258 → n² + 2n − 255 = 0 → (n + 17)(n − 15) = 0 → n = 15: die 15de term", e: "Eerste verskil tussen Tₙ en Tₙ₊₁ = 2n + 3 = 41 → n = 19: tussen T₁₉ en T₂₀", f: "n² + 2n + 3 = 102 → n² + 2n − 99 = 0 → (n + 11)(n − 9) = 0 → n = 9, ’n natuurlike getal, dus ja: T₉ = 102" }
     }
   }
 });

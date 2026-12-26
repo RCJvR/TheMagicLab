@@ -12,7 +12,7 @@ MathMagician.registerChapter(6, {
         heading: "Trig identities and reduction formulae",
         sub: "Chapter 6 · Topic 1",
         body: `
-          <p>Grade 11 introduces <strong>compound angle identities</strong> and the <strong>reduction formulae</strong> for all four quadrants.</p>
+          <p>Grade 11 introduces <strong>identities</strong> and the <strong>reduction formulae</strong> for all four quadrants. (Compound angle identities follow in Grade 12.)</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Fundamental identities</div>
@@ -51,9 +51,12 @@ MathMagician.registerChapter(6, {
             <span class="math">= cos²x</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Tan and 90° + θ: simplify cos(90° + x) · tan(180° − x) / sin(180° + x)</div><div class="example-step"><span class="step-num">1</span><span>tan(180° + x) = tan x, tan(180° − x) = −tan x, tan(360° − x) = −tan x and tan(−x) = −tan x.</span></div><div class="example-step"><span class="step-num">2</span><span>sin(90° + x) = cos x and cos(90° + x) = −sin x.</span></div><div class="example-step"><span class="step-num">3</span><span>So the expression is (−sin x)(−tan x) / (−sin x).</span></div><div class="example-step"><span class="step-num">4</span><span>= −tan x.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Prove 1/(1 − cos θ) + 1/(1 + cos θ) = 2/sin²θ</div><div class="example-step"><span class="step-num">1</span><span>Add the fractions on the left: [(1 + cos θ) + (1 − cos θ)] / [(1 − cos θ)(1 + cos θ)].</span></div><div class="example-step"><span class="step-num">2</span><span>The top is 2. The bottom is 1 − cos²θ = sin²θ.</span></div><div class="example-step"><span class="step-num">3</span><span>LHS = 2/sin²θ = RHS.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Show that tan²θ + 1 = 1/cos²θ</div><div class="example-step"><span class="step-num">1</span><span>Write tan as sin over cos: tan²θ + 1 = sin²θ/cos²θ + cos²θ/cos²θ.</span></div><div class="example-step"><span class="step-num">2</span><span>= (sin²θ + cos²θ)/cos²θ = 1/cos²θ.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Reduction Formula Reference</div>
-            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select a compound angle form — see the reduction result and the rule applied.</p>
+            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select an angle form — see the reduction result and the rule applied.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
                 <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Function</div>
@@ -134,7 +137,7 @@ MathMagician.registerChapter(6, {
             </script>
           </div>
 
-          <div class="tip-box"><span class="tip-icon">💡</span><span>Co-ratios (90° ± θ): sin↔cos swap. All other reductions (180° ± θ, 360° − θ, −θ): same ratio, sign determined by the quadrant of the original compound angle.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Co-ratios (90° ± θ): sin↔cos swap. All other reductions (180° ± θ, 360° − θ, −θ): same ratio, sign determined by the quadrant of the original angle.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: Prove (1 − cos²x)/(sin x cos x) = tan x and state where it is undefined</div><div class="example-step"><span class="step-num">1</span><span>LHS = sin²x/(sin x cos x) (since 1 − cos²x = sin²x).</span></div><div class="example-step"><span class="step-num">2</span><span>= sin x/cos x = tan x = RHS.</span></div><div class="example-step"><span class="step-num">3</span><span>Undefined where sin x cos x = 0: sin x = 0 or cos x = 0.</span></div><div class="example-step"><span class="step-num">4</span><span>For x ∈ [0°; 360°]: x = 0°, 90°, 180°, 270°, 360°.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Work on one side only; do not move terms across the equals sign as if solving an equation.</span></div>
         `
       },
@@ -231,6 +234,11 @@ MathMagician.registerChapter(6, {
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":190,"pts":{"C":[0,0],"B":[8,0],"A":[3,5.196152422706632]},"poly":[["A","B","C","fl"]],"seg":[["C","B","ln",null,"a = 8"],["C","A","ln",null,"b = 6"],["A","B","ac",null,"c = ?"]],"ang":[["B","C","A","60°","gn",20]],"lab":{"C":"sw","B":"se","A":"n"},"cap":"Two sides and the included angle: use the cosine rule"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Sine rule for a side: ∠A = 40°, ∠B = 75° and a = 12 cm. Find b</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"A":[0,0],"B":[16.92,0],"C":[13.812,11.589]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,null],["B","C","ln",null,"12"],["A","C","ln",null,"b"]],"ang":[["B","A","C","40°","gn",24],["C","B","A","75°","or",18]],"ra":[],"lab":{"A":"sw","B":"se","C":"n"},"nolab":[]}'></div><div class="example-step"><span class="step-num">1</span><span>You know a side and the angle opposite it, so use the sine rule: b/sin 75° = 12/sin 40°.</span></div><div class="example-step"><span class="step-num">2</span><span>b = 12 sin 75° ÷ sin 40° = 18,03 cm.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Sine rule for an angle: a = 9, c = 7 and ∠A = 80°. Find ∠C</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":210,"pad":30,"pts":{"A":[0,0],"B":[7,0],"C":[1.394,7.908]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"7"],["B","C","ln",null,"9"],["A","C","ln",null,null]],"ang":[["B","A","C","80°","gn",18],["A","C","B","?","or",22]],"ra":[],"lab":{"A":"sw","B":"se","C":"n"},"nolab":[]}'></div><div class="example-step"><span class="step-num">1</span><span>Put the angles on top: sin C/7 = sin 80°/9.</span></div><div class="example-step"><span class="step-num">2</span><span>sin C = 7 sin 80° ÷ 9 = 0,766, so ∠C = 50,0°.</span></div><div class="example-step"><span class="step-num">3</span><span>180° − 50° = 130° has the same sine. But 80° + 130° = 210°, which is too big for a triangle. So ∠C = 50,0°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Area rule: a = 8 cm, b = 11 cm and ∠C = 35°</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"C":[0,0],"B":[8,0],"A":[9.011,6.309]},"poly":[["C","B","A","fl"]],"seg":[["C","B","ln",null,"8"],["B","A","ln",null,null],["C","A","ln",null,"11"]],"ang":[["B","C","A","35°","gn",26]],"ra":[],"lab":{"C":"sw","B":"se","A":"n"},"nolab":[]}'></div><div class="example-step"><span class="step-num">1</span><span>∠C is between the two sides, so Area = ½ab sin C.</span></div><div class="example-step"><span class="step-num">2</span><span>Area = ½ × 8 × 11 × sin 35° = 25,24 cm².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Three sides known: 4, 5 and 6. Find the largest angle and the area</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"P":[0,0],"Q":[5,0],"R":[0.5,3.969]},"poly":[["P","Q","R","fl"]],"seg":[["P","Q","ln",null,"5"],["Q","R","ln",null,"6"],["P","R","ln",null,"4"]],"ang":[["Q","P","R","θ","gn",18]],"ra":[],"lab":{"P":"sw","Q":"se","R":"n"},"nolab":["P","Q","R"]}'></div><div class="example-step"><span class="step-num">1</span><span>The largest angle is opposite the longest side, 6. Cosine rule: cos θ = (4² + 5² − 6²)/(2 × 4 × 5) = 5/40 = 0,125.</span></div><div class="example-step"><span class="step-num">2</span><span>θ = cos⁻¹(0,125) = 82,8°.</span></div><div class="example-step"><span class="step-num">3</span><span>θ is between the sides 4 and 5, so area = ½ × 4 × 5 × sin 82,8° = 9,92 square units.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Across a river: A and B are 100 m apart, ∠A = 48° and ∠B = 65°. How wide is the river?</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"A":[0,0],"B":[100,0],"T":[65.883,73.17],"F":[65.883,0]},"poly":[["A","B","T","fl"]],"seg":[["A","B","ln",null,"100 m"],["B","T","ln",null,null],["A","T","ln",null,null],["T","F","mu dash"]],"ang":[["B","A","T","48°","gn",22],["T","B","A","65°","or",18]],"ra":[["B","F","T"]],"lab":{"A":"sw","B":"se","T":"n"},"nolab":["F"]}'></div><div class="example-step"><span class="step-num">1</span><span>The angle at the tree is 180° − 48° − 65° = 67°.</span></div><div class="example-step"><span class="step-num">2</span><span>Sine rule: AT = 100 sin 65° ÷ sin 67° = 98,46 m.</span></div><div class="example-step"><span class="step-num">3</span><span>The width is perpendicular to AB, so use the right-angled triangle: width = 98,46 × sin 48° = 73,17 m.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Triangle Rule Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select a rule, enter the known values — get the missing side/angle/area.</p>
@@ -314,28 +322,28 @@ MathMagician.registerChapter(6, {
       questions: [
         {
           type: "mc",
-          text: "Area of △ABC where a = 7, b = 5, C = 30°:",
+          text: "Area of △ABC where a = 7, b = 5, C = 30°:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":160,\"pad\":30,\"pts\":{\"C\":[0,0],\"B\":[7,0],\"A\":[4.33,2.5]},\"poly\":[[\"C\",\"B\",\"A\",\"fl\"]],\"seg\":[[\"C\",\"B\",\"ln\",null,\"7\"],[\"B\",\"A\",\"ln\",null,null],[\"C\",\"A\",\"ln\",null,\"5\"]],\"ang\":[[\"B\",\"C\",\"A\",\"30°\",\"gn\",30]],\"ra\":[],\"lab\":{\"C\":\"sw\",\"B\":\"se\",\"A\":\"n\"},\"nolab\":[]}'></div>",
           options: ["8.75", "17.5", "9.25", "15.16"],
           answer: 0,
           topic: "Sine rule, cosine rule & area rule"
         },
         {
           type: "mc",
-          text: "In △PQR, p = 10, P = 45°, Q = 60°. Find q using the sine rule:",
+          text: "In △PQR, p = 10, P = 45°, Q = 60°. Find q using the sine rule:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":30,\"pts\":{\"P\":[0,0],\"Q\":[12.25,0],\"R\":[9.659,9.659]},\"poly\":[[\"P\",\"Q\",\"R\",\"fl\"]],\"seg\":[[\"P\",\"Q\",\"ln\",null,null],[\"Q\",\"R\",\"ln\",null,\"10\"],[\"P\",\"R\",\"ln\",null,\"q\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"45°\",\"gn\",22],[\"R\",\"Q\",\"P\",\"60°\",\"or\",18]],\"ra\":[],\"lab\":{\"P\":\"sw\",\"Q\":\"se\",\"R\":\"n\"},\"nolab\":[]}'></div>",
           options: ["q = 10sin60°/sin45°", "q = sin60°/10sin45°", "q = 10sin45°/sin60°", "q = 10/(sin45°·sin60°)"],
           answer: 0,
           topic: "Sine rule, cosine rule & area rule"
         },
         {
           type: "mc",
-          text: "In △ABC, a = 5, b = 7, c = 6. cosA equals:",
+          text: "In △ABC, a = 5, b = 7, c = 6. cosA equals:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[5.001,4.898]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"6\"],[\"B\",\"C\",\"ln\",null,\"5\"],[\"A\",\"C\",\"ln\",null,\"7\"]],\"ang\":[[\"B\",\"A\",\"C\",\"?\",\"gn\",22]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"},\"nolab\":[]}'></div>",
           options: ["(49+36−25)/84", "(25+49−36)/70", "(25+36−49)/60", "(25+49+36)/84"],
           answer: 0,
           topic: "Sine rule, cosine rule & area rule"
         },
         {
           type: "input",
-          text: "Area of △ABC: sides b = 4 and c = 6, included angle A = 90°. Find area.",
+          text: "Area of △ABC: sides b = 4 and c = 6, included angle A = 90°. Find area.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[0,4]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"6\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ln\",null,\"4\"]],\"ang\":[],\"ra\":[[\"B\",\"A\",\"C\"]],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"nw\"},\"nolab\":[]}'></div>",
           answer: "12",
           topic: "Sine rule, cosine rule & area rule"
         },
@@ -348,7 +356,7 @@ MathMagician.registerChapter(6, {
         },
         {
           type: "input",
-          text: "In triangle ABC, a = 10, c = 8, and A = 75°. Use the sine rule to find angle C (to the nearest degree).",
+          text: "In triangle ABC, a = 10, c = 8, and A = 75°. Use the sine rule to find angle C (to the nearest degree).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[8,0],\"C\":[2.179,8.133]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"8\"],[\"B\",\"C\",\"ln\",null,\"10\"],[\"A\",\"C\",\"ln\",null,null]],\"ang\":[[\"B\",\"A\",\"C\",\"75°\",\"gn\",18],[\"A\",\"C\",\"B\",\"?\",\"or\",22]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"},\"nolab\":[]}'></div>",
           answer: "51",
           topic: "Sine rule, cosine rule & area rule"
         },
@@ -401,6 +409,10 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Negative values: 2 sin θ = −√3 and tan θ = −1</div><div class="example-step"><span class="step-num">1</span><span>sin θ = −√3/2. The reference angle is 60°. Sine is negative in quadrants 3 and 4.</span></div><div class="example-step"><span class="step-num">2</span><span>θ = 180° + 60° + 360°n = 240° + 360°n, or θ = 360° − 60° + 360°n = 300° + 360°n, with n ∈ ℤ.</span></div><div class="example-step"><span class="step-num">3</span><span>tan θ = −1: the reference angle is 45°, and tan is negative in quadrant 2. θ = 135° + 180°n, with n ∈ ℤ.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Finish a quadratic: solve 2cos²θ + cos θ − 1 = 0 for θ ∈ [0°; 360°]</div><div class="example-step"><span class="step-num">1</span><span>Factorise: (2cos θ − 1)(cos θ + 1) = 0.</span></div><div class="example-step"><span class="step-num">2</span><span>cos θ = ½ gives θ = 60° or θ = 300°.</span></div><div class="example-step"><span class="step-num">3</span><span>cos θ = −1 gives θ = 180°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Sine and cosine together: √3 sin x = cos x for x ∈ [0°; 360°]</div><div class="example-step"><span class="step-num">1</span><span>Divide both sides by cos x: √3 tan x = 1, so tan x = 1/√3. (If cos x were 0, sin x would also have to be 0, and that never happens.)</span></div><div class="example-step"><span class="step-num">2</span><span>x = 30°, and then add 180°: x = 210°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: An interval with negative angles: 2 cos x = 1 for x ∈ [−360°; 360°]</div><div class="example-step"><span class="step-num">1</span><span>cos x = ½, so x = 60° + 360°n or x = −60° + 360°n.</span></div><div class="example-step"><span class="step-num">2</span><span>Try n = −1, 0 and 1 and keep the angles inside the interval.</span></div><div class="example-step"><span class="step-num">3</span><span>First family: −300° and 60°. Second family: −60° and 300°. There are 4 solutions.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Trig Equation Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter sin/cos/tan θ = a value — get the reference angle, the general solution, and all solutions in [0°; 360°].</p>
@@ -528,12 +540,12 @@ MathMagician.registerChapter(6, {
         text: "Prove the following identities:",
         parts: [
           { label: "a", text: "(sinθ + cosθ)² = 1 + 2sinθ·cosθ", marks: 3 },
-          { label: "b", text: "1/(1−sinθ) − 1/(1+sinθ) = 2tanθ·secθ", marks: 5 }
+          { label: "b", text: "1/(1−sinθ) − 1/(1+sinθ) = 2tanθ/cosθ", marks: 5 }
         ]
       },
       {
         number: 3,
-        text: "In △ABC, AB = 9 cm, BC = 7 cm, and B̂ = 110°.",
+        text: "In △ABC, AB = 9 cm, BC = 7 cm, and B̂ = 110°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"B\":[0,0],\"A\":[9,0],\"C\":[-2.394,6.578]},\"poly\":[[\"B\",\"A\",\"C\",\"fl\"]],\"seg\":[[\"B\",\"A\",\"ln\",null,\"9 cm\"],[\"A\",\"C\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"7 cm\"]],\"ang\":[[\"A\",\"B\",\"C\",\"110°\",\"gn\",16]],\"ra\":[],\"lab\":{\"B\":\"sw\",\"A\":\"se\",\"C\":\"n\"},\"nolab\":[]}'></div>",
         parts: [
           { label: "a", text: "Calculate the area of △ABC.", marks: 3 },
           { label: "b", text: "Calculate AC using the cosine rule.", marks: 3 },
@@ -542,14 +554,14 @@ MathMagician.registerChapter(6, {
       },
       {
         number: 4,
-        text: "Two surveyors stand at points A and B, 120 m apart along a straight riverbank. Both sight a tree T on the opposite bank. The measured angles from the baseline AB are recorded below:<br><table style='border-collapse:collapse;font-family:monospace;font-size:12px;margin-top:6px;'><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Point</th><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Angle to T (from AB)</th></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>A</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>52°</td></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>B</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>61°</td></tr></table>",
+        text: "Two surveyors stand at points A and B, 120 m apart along a straight riverbank. Both sight a tree T on the opposite bank. The measured angles from the baseline AB are recorded below:<br><table style='border-collapse:collapse;font-family:monospace;font-size:12px;margin-top:6px;'><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Point</th><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Angle to T (from AB)</th></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>A</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>52°</td></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>B</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>61°</td></tr></table><div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[120,0],\"T\":[70.062,89.676]},\"poly\":[[\"A\",\"B\",\"T\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"120 m\"],[\"B\",\"T\",\"ln\",null,null],[\"A\",\"T\",\"ln\",null,null]],\"ang\":[[\"B\",\"A\",\"T\",\"52°\",\"gn\",22],[\"T\",\"B\",\"A\",\"61°\",\"or\",18]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"T\":\"n\"},\"nolab\":[]}'></div>",
         parts: [
           { label: "a", text: "Calculate the size of angle ATB (the angle at the tree).", marks: 2 },
           { label: "b", text: "Use the sine rule to calculate the distance AT (to 2 decimal places).", marks: 4 },
           { label: "c", text: "Hence calculate the perpendicular distance from the tree to the baseline AB — the width of the river (to 2 decimal places).", marks: 3 }
         ]
       },
-      { number: 5, text: "<strong>Exam-style question</strong> — Answer (a) to (c) without a calculator.", parts: [{ label: "a", text: "Simplify: sin(180° + x) · cos(90° − x) / tan(−x)", marks: 4 }, { label: "b", text: "Prove the identity: (1 − cos²x)/(sin x cos x) = tan x", marks: 3 }, { label: "c", text: "Determine the general solution of 2 sin x = −1.", marks: 3 }, { label: "d", text: "In △PQR, PQ = 8 cm, QR = 11 cm and ∠Q = 50°. Calculate the length of PR and the area of △PQR.", marks: 5 }] }
+      { number: 5, text: "<strong>Exam-style question</strong> — Answer (a) to (c) without a calculator.", parts: [{ label: "a", text: "Simplify: sin(180° + x) · cos(90° − x) / tan(−x)", marks: 4 }, { label: "b", text: "Prove the identity: (1 − sin²x)/(sin x cos x) = 1/tan x", marks: 3 }, { label: "c", text: "Determine the general solution of 2 sin x = −1.", marks: 3 }, { label: "d", text: "In △PQR, PQ = 8 cm, QR = 11 cm and ∠Q = 50°. Calculate the length of PR and the area of △PQR.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"Q\":[0,0],\"R\":[11,0],\"P\":[5.142,6.128]},\"poly\":[[\"Q\",\"R\",\"P\",\"fl\"]],\"seg\":[[\"Q\",\"R\",\"ln\",null,\"11 cm\"],[\"R\",\"P\",\"ln\",null,null],[\"Q\",\"P\",\"ln\",null,\"8 cm\"]],\"ang\":[[\"R\",\"Q\",\"P\",\"50°\",\"gn\",22]],\"ra\":[],\"lab\":{\"Q\":\"sw\",\"R\":\"se\",\"P\":\"n\"},\"nolab\":[]}'></div>", marks: 5 }] }
     ],
     answers: {
       1: {
@@ -559,7 +571,7 @@ MathMagician.registerChapter(6, {
       },
       2: {
         a: "LHS = sin²θ + 2sinθcosθ + cos²θ = 1 + 2sinθcosθ = RHS",
-        b: "LHS = [(1+sinθ)−(1−sinθ)]/[(1−sinθ)(1+sinθ)] = 2sinθ/(1−sin²θ) = 2sinθ/cos²θ = 2(sinθ/cosθ)(1/cosθ) = 2tanθ·secθ = RHS"
+        b: "LHS = [(1+sinθ)−(1−sinθ)]/[(1−sinθ)(1+sinθ)] = 2sinθ/(1−sin²θ) = 2sinθ/cos²θ = 2(sinθ/cosθ)(1/cosθ) = 2tanθ/cosθ = RHS"
       },
       3: {
         a: "Area = ½(9)(7)sin110° ≈ ½(63)(0.9397) ≈ 29.6 cm²",
@@ -571,7 +583,7 @@ MathMagician.registerChapter(6, {
         b: "AT/sinB = AB/sinT → AT = 120×sin61°/sin67° ≈ 120×0,8746/0,9205 ≈ 114,02 m",
         c: "width = AT×sin52° ≈ 114,02×0,7880 ≈ 89,85 m"
       },
-      5: { a: "(−sin x)(sin x)/(−tan x) = sin²x · (cos x/sin x) = sin x cos x", b: "LHS = sin²x/(sin x cos x) = sin x/cos x = tan x = RHS", c: "sin x = −½, reference angle 30°: x = 210° + k·360° or x = 330° + k·360°, k ∈ ℤ", d: "PR² = 8² + 11² − 2(8)(11) cos 50° = 71,87 → PR = 8,48 cm; area = ½(8)(11) sin 50° = 33,71 cm²" }
+      5: { a: "(−sin x)(sin x)/(−tan x) = sin²x · (cos x/sin x) = sin x cos x", b: "LHS = cos²x/(sin x cos x) = cos x/sin x = 1/tan x = RHS", c: "sin x = −½, reference angle 30°: x = 210° + k·360° or x = 330° + k·360°, k ∈ ℤ", d: "PR² = 8² + 11² − 2(8)(11) cos 50° = 71,87 → PR = 8,48 cm; area = ½(8)(11) sin 50° = 33,71 cm²" }
     }
   }
 });

@@ -47,6 +47,7 @@ MathMagician.registerChapter(12, {
             Objective: Maximise profit P = 5x + 8y</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: From a story to a maximum: x ≥ 0, y ≥ 0, x + y ≤ 50 and 3x + y ≤ 90. The profit is P = 500x + 300y</div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":280,"h":230,"view":[0,0,56,96],"pad":28,"axes":{"tx":10,"ty":20,"o":false},"pts":{"A":[0,50],"B":[50,0],"C":[0,90],"D":[30,0],"K":[20,30]},"poly":[[[0,0],[30,0],"K",[0,50]]],"seg":[["A","B","ac"],["C","D","hl"]],"txt":[[37,20,"x + y = 50","ac","start"],[7,80,"3x + y = 90","hl","start"]],"nolab":["A","B","C","D","K"],"dots":["K"]}'></div><div class="example-step"><span class="step-num">1</span><span>Where the two lines meet: subtract x + y = 50 from 3x + y = 90. 2x = 40, so x = 20 and y = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>The corners of the shaded region are (0; 0), (30; 0), (20; 30) and (0; 50).</span></div><div class="example-step"><span class="step-num">3</span><span>P at the corners: 0; 15 000; 10 000 + 9 000 = 19 000; 15 000.</span></div><div class="example-step"><span class="step-num">4</span><span>The maximum profit is R19 000, at x = 20 and y = 30.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Objective Function Evaluator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter coefficients for P = ax + by, then evaluate at up to 4 corner points.</p>
@@ -300,6 +301,8 @@ MathMagician.registerChapter(12, {
             Maximum P = 36 at (4, 4)</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: When two corners give the same maximum: P = kx + 2y at (0; 6) and (4; 4)</div><div class="example-step"><span class="step-num">1</span><span>P(0; 6) = 12 and P(4; 4) = 4k + 8.</span></div><div class="example-step"><span class="step-num">2</span><span>They are equal when 4k + 8 = 12, so k = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>The search line is then parallel to the edge between the corners, so every point on that edge gives the maximum.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Two things to watch for:</strong> if the feasible region goes on forever in one direction, there may be no maximum, because P can keep growing. If x and y count things, such as chairs, the answer must be whole numbers. If the best corner is not whole, test the whole-number points near it that are still inside the region.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 LP Optimiser — Find Max / Min</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter corner points (x;y) as pairs, set objective P = ax+by, choose maximise or minimise.</p>

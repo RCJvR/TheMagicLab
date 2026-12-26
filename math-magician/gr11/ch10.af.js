@@ -46,6 +46,8 @@ MathMagician.registerChapter(10, {
 <div class="mf-fig" data-fig='{"t":"tree","levels":[[["R","3/5"],["B","2/5"]],[["R",["2/4","3/4"]],["B",["2/4","1/4"]]]],"outcomes":["RR = 3/10","RB = 3/10","BR = 3/10","BB = 1/10"],"w":320,"cap":"Sonder terugplasing verander die tweede stadium se waarskynlikhede"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Onafhanklik of onderling uitsluitend? P(A) = 0,3 en P(B) = 0,6</div><div class="example-step"><span class="step-num">1</span><span>Die reël vir “of” is P(A of B) = P(A) + P(B) − P(A en B).</span></div><div class="example-step"><span class="step-num">2</span><span>Onafhanklik: P(A en B) = 0,3 × 0,6 = 0,18, dus P(A of B) = 0,3 + 0,6 − 0,18 = 0,72.</span></div><div class="example-step"><span class="step-num">3</span><span>Onderling uitsluitend: hulle kan nie saam gebeur nie, dus P(A en B) = 0 en P(A of B) = 0,3 + 0,6 = 0,9.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Ten minste een: ’n sak het 4 groen en 2 geel balle. Twee word sonder terugplasing getrek</div><div class="example-step"><span class="step-num">1</span><span>“Ten minste een groen” is alles behalwe “geen groen nie”.</span></div><div class="example-step"><span class="step-num">2</span><span>P(geen groen) = P(albei geel) = 2/6 × 1/5 = 2/30 = 1/15.</span></div><div class="example-step"><span class="step-num">3</span><span>P(ten minste een groen) = 1 − 1/15 = 14/15.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Onafhanklikheidstoets & Voorwaardelike Waarskynlikheid</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer P(A), P(B), en P(A∩B) in — toets onafhanklikheid en bereken voorwaardelike waarskynlikhede.</p>
@@ -178,6 +180,9 @@ MathMagician.registerChapter(10, {
 <div class="mf-fig" data-fig='{"t":"venn","sets":["Sport","Musiek"],"vals":{"A":50,"AB":30,"B":30,"out":40},"S":"n = 150","cap":"Dieselfde inligting as die tabel, in &#39;n Venndiagram"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Met terugplasing: ’n sak het 4 rooi en 6 blou balle. Een bal word getrek, teruggesit, en ’n tweede word getrek</div><div class="mf-fig" data-fig='{"t":"tree","levels":[[["R","4/10"],["B","6/10"]],[["R",["4/10","4/10"]],["B",["6/10","6/10"]]]],"outcomes":["16/100","24/100","24/100","36/100"],"w":330,"cap":"Met terugplasing bly die tweede stap se waarskynlikhede dieselfde"}'></div><div class="example-step"><span class="step-num">1</span><span>Die bal gaan terug, dus is daar albei kere 10 balle. Die waarskynlikhede verander nie.</span></div><div class="example-step"><span class="step-num">2</span><span>P(een van elke kleur) = P(RB) + P(BR) = 24/100 + 24/100 = 48/100.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal “albei” uit “ten minste een”: van 80 leerders speel 45 skaak, 38 swem en 70 doen ten minste een</div><div class="example-step"><span class="step-num">1</span><span>45 + 38 = 83, maar net 70 leerders doen ten minste een.</span></div><div class="example-step"><span class="step-num">2</span><span>Die ekstra 83 − 70 = 13 leerders is twee keer getel, dus doen 13 albei.</span></div><div class="example-step"><span class="step-num">3</span><span>P(albei) = 13/80 = 0,1625.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Ekstra, buite KABV: werk agteruit op ’n boomdiagram</div><div class="example-step"><span class="step-num">1</span><span>Masjien 1 maak 70% van die penne en 2% van hulle is foutief. Masjien 2 maak 30% en 6% van hulle is foutief. ’n Pen is foutief. Wat is die waarskynlikheid dat masjien 2 dit gemaak het?</span></div><div class="example-step"><span class="step-num">2</span><span>Vermenigvuldig langs die takke: masjien 1 en foutief = 0,7 × 0,02 = 0,014. Masjien 2 en foutief = 0,3 × 0,06 = 0,018.</span></div><div class="example-step"><span class="step-num">3</span><span>Alle foutiewe penne: 0,014 + 0,018 = 0,032.</span></div><div class="example-step"><span class="step-num">4</span><span>Masjien 2 het 0,018 uit die 0,032 gemaak: 0,018 ÷ 0,032 = 0,563.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kontingensietabel-onafhanklikheidstoetser</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die vier binneste seltellings in — die berekenaar vul die totale in en toets onafhanklikheid.</p>
@@ -433,6 +438,8 @@ MathMagician.registerChapter(10, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Die fundamentele telbeginsel is die grondslag vir faktoriaal-gebaseerde rangskikkings wat jy verder in Graad 12 (permutasies en kombinasies) sal uitbrei.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vul eers die plek met ’n reël: hoeveel 3-syfer ewe getalle kan jy uit 1, 2, 3, 4 en 5 maak as geen syfer herhaal nie?</div><div class="example-step"><span class="step-num">1</span><span>’n Ewe getal eindig op 2 of 4, dus het die laaste plek 2 keuses.</span></div><div class="example-step"><span class="step-num">2</span><span>Daar bly 4 syfers oor vir die eerste plek en dan 3 vir die tweede plek.</span></div><div class="example-step"><span class="step-num">3</span><span>4 × 3 × 2 = 24 getalle.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Kodes wat een letter moet bevat: 3-letterkodes uit A, B, C en D sonder herhaling. Hoeveel bevat A?</div><div class="example-step"><span class="step-num">1</span><span>A kan op enige van 3 plekke staan.</span></div><div class="example-step"><span class="step-num">2</span><span>Die ander twee plekke word uit B, C en D gevul: 3 × 2 = 6 maniere.</span></div><div class="example-step"><span class="step-num">3</span><span>3 × 6 = 18 kodes.</span></div><div class="example-step"><span class="step-num">4</span><span>Al die letters van ’n woord word net so gerangskik. Vir ’n woord met 4 verskillende letters is daar 4 × 3 × 2 × 1 = 24 maniere. Ons skryf dit as 4!.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Telbeginsel-berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die aantal keuses beskikbaar by elke stadium in (kommageskei) — kry die totale uitkomste, met en sonder herhaling.</p>
@@ -503,8 +510,8 @@ MathMagician.registerChapter(10, {
         },
         {
           type: "input",
-          text: "'n 4-syfer-PIN (0-9, geen herhaling) word lukraak gekies. Wat is die waarskynlikheid dat dit presies '1234' is (as 'n breuk met noemer gelyk aan die totale aantal PIN's, gee net die noemer)?",
-          answer: "5040",
+          text: "'n 5-syfer-PIN (0-9, geen herhaling) word lukraak gekies. Wat is die waarskynlikheid dat dit presies '12345' is (as 'n breuk met noemer gelyk aan die totale aantal PIN's, gee net die noemer)?",
+          answer: "30240",
           topic: "Fundamentele telbeginsel"
         },
         {
@@ -548,10 +555,10 @@ MathMagician.registerChapter(10, {
         parts: [
           { label: "a", text: "Teken 'n boomdiagram met hierdie data en bereken P(Masjien A EN defek).", marks: 3 },
           { label: "b", text: "Bereken die algehele waarskynlikheid dat 'n lukraak gekose bout defek is.", marks: 3 },
-          { label: "c", text: "Gegewe dat 'n bout defek bevind word, bereken die waarskynlikheid dat dit van Masjien B afkomstig is (tot 3 desimale plekke).", marks: 3 }
+          { label: "c", text: "(Ekstra, buite KABV) Gegewe dat 'n bout defek bevind word, bereken die waarskynlikheid dat dit van Masjien B afkomstig is (tot 3 desimale plekke).", marks: 3 }
         ]
       },
-      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Gebeurtenisse A en B het P(A) = 0,4 en P(B) = 0,5.", parts: [{ label: "a", text: "As A en B onafhanklik is, bereken P(A en B) en P(A of B).", marks: 3 }, { label: "b", text: "As A en B eerder onderling uitsluitend was, bereken P(A of B).", marks: 1 }, { label: "c", text: "’n Sak bevat 5 rooi en 3 blou krale. Twee krale word een ná die ander sonder terugplasing uitgehaal. Gebruik ’n boomdiagram om P(albei rooi) en P(een van elke kleur) te bereken.", marks: 5 }, { label: "d", text: "Hoeveel 4-syferkodes kan uit die syfers 0 tot 9 gemaak word as (i) syfers herhaal mag word, (ii) geen syfer herhaal mag word nie?", marks: 3 }, { label: "e", text: "Op hoeveel verskillende maniere kan die letters van die woord MATHS gerangskik word?", marks: 2 }] }
+      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Gebeurtenisse A en B het P(A) = 0,4 en P(B) = 0,5.", parts: [{ label: "a", text: "As A en B onafhanklik is, bereken P(A en B) en P(A of B).", marks: 3 }, { label: "b", text: "As A en B eerder onderling uitsluitend was, bereken P(A of B).", marks: 1 }, { label: "c", text: "’n Sak bevat 6 rooi en 4 blou krale. Twee krale word een ná die ander sonder terugplasing uitgehaal. Gebruik ’n boomdiagram om P(albei rooi) en P(een van elke kleur) te bereken.", marks: 5 }, { label: "d", text: "(Graad 12-voorskou) Hoeveel 5-syferkodes kan uit die syfers 0 tot 9 gemaak word as (i) syfers herhaal mag word, (ii) geen syfer herhaal mag word nie?", marks: 3 }, { label: "e", text: "(Graad 12-voorskou) Op hoeveel verskillende maniere kan die letters van die woord MATHS gerangskik word?", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -571,7 +578,7 @@ MathMagician.registerChapter(10, {
         b: "P(defek)=0,6×0,05+0,4×0,08=0,03+0,032=0,062",
         c: "P(B|defek)=P(B∩defek)/P(defek)=0,032/0,062≈0,516"
       },
-      4: { a: "P(A en B) = 0,4 × 0,5 = 0,2; P(A of B) = 0,4 + 0,5 − 0,2 = 0,7", b: "0,4 + 0,5 = 0,9", c: "P(RR) = 5/8 × 4/7 = 20/56 = 5/14; P(een van elk) = 5/8 × 3/7 + 3/8 × 5/7 = 30/56 = 15/28", d: "(i) 10⁴ = 10 000 (ii) 10 × 9 × 8 × 7 = 5 040", e: "5! = 120" }
+      4: { a: "P(A en B) = 0,4 × 0,5 = 0,2; P(A of B) = 0,4 + 0,5 − 0,2 = 0,7", b: "0,4 + 0,5 = 0,9", c: "P(RR) = 6/10 × 5/9 = 30/90 = 1/3; P(een van elk) = 6/10 × 4/9 + 4/10 × 6/9 = 48/90 = 8/15", d: "(i) 10⁵ = 100 000 (ii) 10 × 9 × 8 × 7 × 6 = 30 240", e: "5! = 120" }
     }
   }
 });

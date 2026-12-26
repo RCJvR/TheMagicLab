@@ -44,6 +44,9 @@ MathMagician.registerChapter(4, {
             Lyn y = −x + 1: m = −1, dus tan θ = −1 → verwysingshoek 45° → θ = 135°</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Van ’n hoek na ’n vergelyking: ’n lyn deur A(5; 1) het ’n hellingshoek van 45°</div><div class="mf-fig" data-fig='{"t":"geo","w":260,"h":220,"view":[-2,-5,7,3],"axes":{"ticks":1,"o":false},"pts":{"A":[5,1],"P":[4,0],"Q":[0,-4],"O":[0,0],"X":[6.5,0],"B":[7,3],"C":[-1,-5]},"poly":[["O","P","Q","fl"]],"seg":[["C","B","ac"]],"ang":[["X","P","A","45°","gn",22]],"nolab":["P","Q","O","X","B","C"],"lab":{"A":"nw"},"dots":["A","P","Q"]}'></div><div class="example-step"><span class="step-num">1</span><span>Gradiënt = tan van die hellingshoek: m = tan 45° = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>y − 1 = 1(x − 5), dus y = x − 4.</span></div><div class="example-step"><span class="step-num">3</span><span>Op die x-as is y = 0, dus x = 4. Op die y-as is x = 0, dus y = −4.</span></div><div class="example-step"><span class="step-num">4</span><span>Die driehoek met die twee asse het sye van 4 en 4 langs die asse: oppervlakte = ½ × 4 × 4 = 8 vierkante eenhede.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Stomp hellingshoeke en loodregte lyne</div><div class="example-step"><span class="step-num">1</span><span>Hellingshoek 120°: m = tan 120° = −√3. Jou sakrekenaar gee −1,732.</span></div><div class="example-step"><span class="step-num">2</span><span>’n Lyn loodreg daarop het gradiënt 1/√3, want −√3 × 1/√3 = −1.</span></div><div class="example-step"><span class="step-num">3</span><span>Deur (0; 2) is die loodregte lyn y = (1/√3)x + 2.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vanaf die algemene vorm: bepaal die gradiënt en hellingshoek van 2x + 5y − 10 = 0</div><div class="example-step"><span class="step-num">1</span><span>Kry y alleen: 5y = −2x + 10, dus y = −0,4x + 2.</span></div><div class="example-step"><span class="step-num">2</span><span>m = −0,4. Die verwysingshoek is tan⁻¹(0,4) = 21,8°.</span></div><div class="example-step"><span class="step-num">3</span><span>Die gradiënt is negatief, dus θ = 180° − 21,8° = 158,2°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Lyn- &amp; Hellingshoek-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Vind die hellingshoek vanaf 'n gradiënt, of 'n gradiënt vanaf 'n hoek. Kry dan die lynvergelyking deur 'n punt.</p>
@@ -136,7 +139,7 @@ MathMagician.registerChapter(4, {
           altAnswers: ["−1"],
           topic: "Vergelyking van 'n lyn & hellingshoek"
         },
-        { type: "input", text: "'n Lyn met 'n inklinasiehoek van 135° gaan deur (2 ; 5). Bereken die oppervlakte van die driehoek wat dit met die twee asse vorm.", answer: "24.5", altAnswers: ["24,5","49/2"], topic: "Vergelyking van 'n lyn & hellingshoek" }
+        { type: "input", text: "'n Lyn met 'n inklinasiehoek van 135° gaan deur (2 ; 5). Bereken die oppervlakte van die driehoek wat dit met die twee asse vorm.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":220,\"view\":[-2,-2,9,9],\"axes\":{\"o\":false},\"pts\":{\"A\":[2,5],\"P\":[7,0],\"Q\":[0,7],\"O\":[0,0],\"X\":[8.8,0],\"B\":[-1.5,8.5],\"C\":[8.5,-1.5]},\"seg\":[[\"B\",\"C\",\"ac\"]],\"poly\":[[\"O\",\"P\",\"Q\",\"fl\"]],\"ang\":[[\"X\",\"P\",\"A\",\"135°\",\"gn\",18]],\"lab\":{\"A\":\"ne\"},\"nolab\":[\"P\",\"Q\",\"O\",\"X\",\"B\",\"C\"],\"dots\":[\"A\"]}'></div>", answer: "24.5", altAnswers: ["24,5","49/2"], topic: "Vergelyking van 'n lyn & hellingshoek" }
       ]
     },
     {
@@ -179,6 +182,10 @@ MathMagician.registerChapter(4, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Werk terug vanaf ’n middelpunt, en bepaal ’n parallelle lyn</div><div class="example-step"><span class="step-num">1</span><span>M(5; 1) is die middelpunt van AB en A is (2; 3). Vir x: (2 + x)/2 = 5, dus x = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>Vir y: (3 + y)/2 = 1, dus y = −1. B is (8; −1).</span></div><div class="example-step"><span class="step-num">3</span><span>Parallelle lyne het gelyke gradiënte. Die lyn deur (2; 1) parallel aan y = 3x + 1 is y − 1 = 3(x − 2), dus y = 3x − 5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die middelloodlyn van AB, met A(1; 1) en B(5; 3)</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":210,"view":[-0.8,-0.8,6.6,5.4],"axes":{"ticks":1,"o":false},"pts":{"A":[1,1],"B":[5,3],"M":[3,2],"P":[1.5,5],"Q":[4.2,-0.4]},"seg":[["A","B"],["P","Q","ac"]],"ra":[["B","M","P"]],"tick":[["A","M",1],["M","B",1]],"nolab":["P","Q"],"lab":{"A":"sw","B":"e","M":"s"},"dots":["A","B","M"]}'></div><div class="example-step"><span class="step-num">1</span><span>Middelpunt: M = ((1 + 5)/2; (1 + 3)/2) = (3; 2).</span></div><div class="example-step"><span class="step-num">2</span><span>Gradiënt van AB = (3 − 1)/(5 − 1) = ½, dus is die loodregte gradiënt −2.</span></div><div class="example-step"><span class="step-num">3</span><span>Deur M: y − 2 = −2(x − 3), dus y = −2x + 8.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die hoogtelyn vanaf A(0; 7) na BC, met B(−1; 0) en C(5; 3)</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":230,"view":[-2,-0.8,6.4,8.8],"axes":{"ticks":1,"o":false},"pts":{"A":[0,7],"B":[-1,0],"C":[5,3],"D":[2.6,1.8]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C"],["C","A"],["A","D","ac"]],"ra":[["C","D","A"]],"nolab":["D"],"lab":{"A":"ne","B":"nw","C":"e"},"dots":["A","B","C"]}'></div><div class="example-step"><span class="step-num">1</span><span>Gradiënt van BC = (3 − 0)/(5 + 1) = ½.</span></div><div class="example-step"><span class="step-num">2</span><span>Die hoogtelyn is loodreg op BC, dus is sy gradiënt −2.</span></div><div class="example-step"><span class="step-num">3</span><span>Dit gaan deur A, nie deur ’n middelpunt nie: y = −2x + 7.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Regte hoeke uit gradiënte: P(1; 1), Q(3; 4) en R(k; 2). Bepaal k as ∠PQR = 90°</div><div class="example-step"><span class="step-num">1</span><span>Die regte hoek is by Q, dus gebruik QP en QR. m(QP) = (4 − 1)/(3 − 1) = 3/2.</span></div><div class="example-step"><span class="step-num">2</span><span>Die produk van die gradiënte is −1, dus m(QR) = −2/3.</span></div><div class="example-step"><span class="step-num">3</span><span>m(QR) = (2 − 4)/(k − 3) = −2/3, dus k − 3 = 3 en k = 6.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Driehoek-Lynkonstruksie-Instrument</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer twee punte in — kry die mediaan, hoogtelyn (vanaf 'n derde hoekpunt), of middelloodlyn.</p>
@@ -250,7 +257,7 @@ MathMagician.registerChapter(4, {
       questions: [
         {
           type: "mc",
-          text: "Die hoogtelyn vanaf A(0; 4) na sy BC waar B(2; 0) en C(6; 2). Gradiënt van BC:",
+          text: "Die hoogtelyn vanaf A(0; 4) na sy BC waar B(2; 0) en C(6; 2). Gradiënt van BC:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":200,\"view\":[-1,-1,7,5],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[0,4],\"B\":[2,0],\"C\":[6,2],\"D\":[2.8,0.4]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"],[\"A\",\"D\",\"ac\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"ra\":[[\"C\",\"D\",\"A\"]],\"lab\":{\"A\":\"e\",\"B\":\"s\",\"C\":\"e\"},\"nolab\":[\"D\"],\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["½", "2", "−2", "−½"],
           answer: 0,
           topic: "Parallelle, loodregte & komplekse probleme"
@@ -264,7 +271,7 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "input",
-          text: "M(3; 1) is die middelpunt van AB. A is (−1; 3). Vind die x-koördinaat van B.",
+          text: "M(3; 1) is die middelpunt van AB. A is (−1; 3). Vind die x-koördinaat van B.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"view\":[-2,-2,8,4.4],\"axes\":{\"o\":false},\"pts\":{\"A\":[-1,3],\"M\":[3,1],\"B\":[7,-1]},\"seg\":[[\"A\",\"B\"]],\"tick\":[[\"A\",\"M\",1],[\"M\",\"B\",1]],\"lab\":{\"A\":\"n\",\"M\":\"ne\",\"B\":\"ne\"},\"dots\":[\"A\",\"B\",\"M\"]}'></div>",
           answer: "7",
           topic: "Parallelle, loodregte & komplekse probleme"
         },
@@ -284,19 +291,19 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "mc",
-          text: "△ABC het A(−3; 2), B(5; −2), C(1; 6). Die vergelyking van die middelloodlyn van AB is:",
+          text: "△ABC het A(−3; 2), B(5; −2), C(1; 6). Die vergelyking van die middelloodlyn van AB is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":240,\"view\":[-4,-3,6.4,7.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[-3,2],\"B\":[5,-2],\"C\":[1,6]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"ne\"},\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["y = 2x − 2", "y = 2x + 2", "y = −½x + 2", "y = −2x + 2"],
           answer: 0,
           topic: "Parallelle, loodregte & komplekse probleme"
         },
         {
           type: "input",
-          text: "△ABC het A(−1; −2), B(3; 6), C(5; 5). Bereken die gradiënte van BA en BC, en gee dus die waarde van m_BA × m_BC (dit toon of hoek B = 90°).",
+          text: "△ABC het A(−1; −2), B(3; 6), C(5; 5). Bereken die gradiënte van BA en BC, en gee dus die waarde van m_BA × m_BC (dit toon of hoek B = 90°).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":250,\"view\":[-2.4,-3,7,7.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[-1,-2],\"B\":[3,6],\"C\":[5,5]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"lab\":{\"A\":\"w\",\"B\":\"n\",\"C\":\"e\"},\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "-1",
           altAnswers: ["−1"],
           topic: "Parallelle, loodregte & komplekse probleme"
         },
-        { type: "input", text: "A(0 ; 0), B(4 ; 2) en C(k ; 8) is gegee. Vir watter waarde van k is ∠ABC = 90°?", answer: "1", topic: "Parallelle, loodregte & komplekse probleme" }
+        { type: "input", text: "A(0 ; 0), B(4 ; 2) en C(k ; 8) is gegee. Vir watter waarde van k is ∠ABC = 90°?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":240,\"view\":[-1,-1,6.4,9],\"axes\":{\"o\":false},\"pts\":{\"A\":[0,0],\"B\":[4,2],\"C\":[1,8]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"lab\":{\"A\":\"nw\",\"B\":\"e\"},\"nolab\":[\"C\"],\"dots\":[\"A\",\"B\"]}'></div>", answer: "1", topic: "Parallelle, loodregte & komplekse probleme" }
       ]
     },
     {
@@ -315,7 +322,7 @@ MathMagician.registerChapter(4, {
             <p>
               1. Vind die gradiënt van elke lyn wat by die hoekpunt ontmoet.<br>
               2. Vind die hellingshoek van elke lyn: <span class="math">tan θ = m</span>.<br>
-              3. Die hoek tussen die lyne (binnehoek van die driehoek) is die <strong>verskil</strong> tussen die twee hellingshoeke — neem die positiewe verskil, en as dit 180° oorskry, gebruik 180° minus daardie verskil om die hoek werklik binne die driehoek te kry.<br><br>
+              3. Die hoek tussen die lyne (binnehoek van die driehoek) is die <strong>verskil</strong> tussen die twee hellingshoeke — neem die positiewe verskil. Die twee lyne maak twee hoeke: hierdie verskil, en 180° minus hierdie verskil. Gebruik ’n skets om te sien watter een binne die driehoek is.<br><br>
               Alternatiewe direkte formule vir die skerp hoek tussen twee lyne:<br>
               <span class="math">tan α = |m₁ − m₂| / |1 + m₁m₂|</span>
             </p>
@@ -336,6 +343,8 @@ MathMagician.registerChapter(4, {
             <p>Maak altyd 'n rowwe skets. Die hoek wat jy soek, is die een wat fisies <em>binne</em> die driehoek by daardie hoekpunt is — dit help jou besluit of jy die twee hellingshoeke moet optel of aftrek, en vang tekenfoute op.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer een sy horisontaal is: P(0; 0), Q(5; 0) en R(3; 4)</div><div class="mf-fig" data-fig='{"t":"geo","w":240,"h":190,"view":[-1,-1,6.4,5],"axes":{"ticks":1,"o":false},"pts":{"P":[0,0],"Q":[5,0],"R":[3,4],"X":[6.3,0]},"poly":[["P","Q","R","fl"]],"seg":[["P","Q"],["Q","R"],["R","P"]],"ang":[["Q","P","R","53,1°","gn",30],["R","Q","P","63,4°","or",18]],"nolab":["X"],"lab":{"P":"sw","Q":"se","R":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>Hoek by P: PQ het ’n hellingshoek van 0°. Vir PR is tan θ = 4/3, dus θ = 53,1°. ∠RPQ = 53,1°.</span></div><div class="example-step"><span class="step-num">2</span><span>Hoek by Q: m(QR) = (4 − 0)/(3 − 5) = −2, dus is die hellingshoek 180° − 63,4° = 116,6°.</span></div><div class="example-step"><span class="step-num">3</span><span>Daardie hoek is buite die driehoek. Binne is ∠PQR = 180° − 116,6° = 63,4°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer die hoek binne die driehoek stomp is: A(0; 0), B(4; 2) en C(−2; −4). Bepaal ∠BAC</div><div class="mf-fig" data-fig='{"t":"geo","w":240,"h":220,"view":[-3.4,-5,5.4,3.4],"axes":{"ticks":1,"o":false},"pts":{"A":[0,0],"B":[4,2],"C":[-2,-4]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C"],["C","A"]],"ang":[["C","A","B","","gn",16]],"lab":{"A":"nw","B":"ne","C":"sw"}}'></div><div class="example-step"><span class="step-num">1</span><span>m(AB) = ½, dus is sy hellingshoek 26,6°. m(AC) = 2, dus is sy hellingshoek 63,4°.</span></div><div class="example-step"><span class="step-num">2</span><span>Die verskil is 63,4° − 26,6° = 36,8°.</span></div><div class="example-step"><span class="step-num">3</span><span>Die skets toon ’n stomp hoek by A, dus ∠BAC = 180° − 36,8° = 143,2°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Hoek-Tussen-Twee-Lyne-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer twee gradiënte in — kry elke hellingshoek en die skerp hoek tussen die lyne.</p>
@@ -392,7 +401,7 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "input",
-          text: "A(0;0), B(4;0), C(2;2). Vind die grootte van hoek B (hoek ABC), tot die naaste graad. (Wenk: vind die gradiënte van BA en BC, dan hul hellingshoeke.)",
+          text: "A(0;0), B(4;0), C(2;2). Vind die grootte van hoek B (hoek ABC), tot die naaste graad. (Wenk: vind die gradiënte van BA en BC, dan hul hellingshoeke.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":180,\"view\":[-1,-1,5.4,3.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[0,0],\"B\":[4,0],\"C\":[2,2]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"ang\":[[\"C\",\"B\",\"A\",\"?\",\"or\",18]],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"}}'></div>",
           answer: "45",
           topic: "Hoek tussen twee lyne"
         },
@@ -418,7 +427,7 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "input",
-          text: "Driehoek PQR het P(0;0), Q(6;0), R(2;4). Vind die grootte van hoek QPR, tot die naaste graad.",
+          text: "Driehoek PQR het P(0;0), Q(6;0), R(2;4). Vind die grootte van hoek QPR, tot die naaste graad.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":200,\"view\":[-1,-1,7.4,5.2],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"P\":[0,0],\"Q\":[6,0],\"R\":[2,4]},\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\"],[\"R\",\"P\"]],\"poly\":[[\"P\",\"Q\",\"R\",\"fl\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"?\",\"or\",18]],\"lab\":{\"P\":\"sw\",\"Q\":\"se\",\"R\":\"n\"}}'></div>",
           answer: "63",
           topic: "Hoek tussen twee lyne"
         },
@@ -442,7 +451,7 @@ MathMagician.registerChapter(4, {
       },
       {
         number: 2,
-        text: "A(−2; 1), B(4; 5), C(6; −1) is hoekpunte van △ABC.",
+        text: "A(−2; 1), B(4; 5), C(6; −1) is hoekpunte van △ABC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":220,\"view\":[-3,-2,7.4,6.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[-2,1],\"B\":[4,5],\"C\":[6,-1]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"lab\":{\"A\":\"w\",\"B\":\"n\",\"C\":\"s\"},\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
         parts: [
           { label: "a", text: "Vind die middelpunt M van BC.", marks: 1 },
           { label: "b", text: "Vind die vergelyking van die mediaan AM.", marks: 3 },

@@ -42,6 +42,9 @@ MathMagician.registerChapter(7, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A square pyramid: base sides 10 cm and height 12 cm. Find the surface area</div><div class="mf-fig" data-fig='{"t":"solid","kind":"pyramid","w":240,"h":200,"bw":110,"hh":110,"hy":0.86,"labels":{"l":"10 cm","h":"12 cm"}}'></div><div class="example-step"><span class="step-num">1</span><span>The slant height comes from Pythagoras, with half the base side: l = √(12² + 5²) = √169 = 13 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>Base: 10² = 100 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>Four triangles: 4 × ½ × 10 × 13 = 260 cm².</span></div><div class="example-step"><span class="step-num">4</span><span>Total = 100 + 260 = 360 cm².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A cone joined to a hemisphere: r = 3 cm and the cone is 4 cm high</div><div class="mf-fig" data-fig='{"t":"geo","w":200,"h":230,"pad":28,"view":[-3.4,-3,3.4,4],"pts":{"A":[-3,0],"B":[3,0],"T":[0,4],"M":[0,0]},"seg":[["A","T"],["B","T"],["A","M","mu dash"],["M","B","mu dash",null,"3"],["T","M","mu dash",null,"4"]],"arc":[["M",3,180,360,"ln"]],"nolab":["A","B","T","M"]}'></div><div class="example-step"><span class="step-num">1</span><span>Slant height of the cone: l = √(3² + 4²) = 5 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>The circles are joined, so neither of them is outside. Use only the curved parts.</span></div><div class="example-step"><span class="step-num">3</span><span>Cone: πrl = 15π. Hemisphere: 2πr² = 18π.</span></div><div class="example-step"><span class="step-num">4</span><span>Total = 15π + 18π = 33π cm².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A hole inside: a cube with sides of 8 cm has a hollow sphere of radius 3 cm inside it</div><div class="example-step"><span class="step-num">1</span><span>The hollow does not touch the faces, so all six faces stay whole: 6 × 8² = 384 cm².</span></div><div class="example-step"><span class="step-num">2</span><span>The inside of the hollow is also a surface: 4π(3)² = 36π = 113,10 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>Add them, because the hollow makes extra surface: 384 + 113,10 = 497,10 cm².</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Combination Solid SA Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select a combination — enter dimensions — get the total external surface area.</p>
@@ -114,53 +117,53 @@ MathMagician.registerChapter(7, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>When two solids share a face, subtract that circular area <strong>twice</strong> (once from each solid's SA). The shared face is internal and not part of the external surface.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: A solid is a cylinder (r = 3 cm, h = 10 cm) with a hemisphere on top. Find its total surface area</div><div class="example-step"><span class="step-num">1</span><span>Base (circle): πr² = 9π.</span></div><div class="example-step"><span class="step-num">2</span><span>Curved side of the cylinder: 2πrh = 60π.</span></div><div class="example-step"><span class="step-num">3</span><span>Curved surface of the hemisphere: ½ × 4πr² = 18π.</span></div><div class="example-step"><span class="step-num">4</span><span>Total = 9π + 60π + 18π = 87π ≈ 273,3 cm² (the joined circle is not exposed, so it is left out).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Leave out faces where the parts are joined — they are inside the solid.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: A solid is a cylinder (r = 6 cm, h = 10 cm) with a cone on top (height 8 cm). Find its total surface area</div><div class="example-step"><span class="step-num">1</span><span>Base (circle): πr² = 36π.</span></div><div class="example-step"><span class="step-num">2</span><span>Curved side of the cylinder: 2πrh = 120π.</span></div><div class="example-step"><span class="step-num">3</span><span>Slant height of the cone: l = √(6² + 8²) = 10 cm. Curved surface of the cone: πrl = 60π.</span></div><div class="example-step"><span class="step-num">4</span><span>Total = 36π + 120π + 60π = 216π ≈ 678,6 cm² (the joined circle is not exposed, so it is left out).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Leave out faces where the parts are joined — they are inside the solid.</span></div>
         `
       },
       questions: [
         {
           type: "mc",
-          text: "A cone has r = 5 cm and h = 12 cm. Slant height l =",
+          text: "A cone has r = 5 cm and h = 12 cm. Slant height l =<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":200,\"hy\":0.8,\"labels\":{\"r\":\"5 cm\",\"h\":\"12 cm\"}}'></div>",
           options: ["13 cm", "17 cm", "7 cm", "√119 cm"],
           answer: 0,
           topic: "Surface area of complex solids"
         },
         {
           type: "input",
-          text: "Total SA of a sphere with r = 6 cm (in terms of π).",
+          text: "Total SA of a sphere with r = 6 cm (in terms of π).<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"sphere\",\"w\":200,\"h\":180,\"labels\":{\"r\":\"6 cm\"}}'></div>",
           answer: "144π",
           topic: "Surface area of complex solids"
         },
         {
           type: "mc",
-          text: "A closed cylinder has r = 3 and h = 7. SA =",
+          text: "A closed cylinder has r = 3 and h = 7. SA =<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":210,\"labels\":{\"r\":\"3\",\"h\":\"7\"}}'></div>",
           options: ["60π", "42π", "66π", "48π"],
           answer: 0,
           topic: "Surface area of complex solids"
         },
         {
           type: "mc",
-          text: "A square pyramid has base 6 cm and slant height 5 cm. SA =",
+          text: "A square pyramid has base 6 cm and slant height 5 cm. SA =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":190,\"pad\":32,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"T\":[3,5],\"M\":[3,0]},\"poly\":[[\"A\",\"B\",\"T\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"6 cm\"],[\"B\",\"T\"],[\"T\",\"A\"],[\"T\",\"M\",\"ac dash\"]],\"ra\":[[\"B\",\"M\",\"T\"]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"],\"txt\":[[3.2,1.3,\"5 cm\",\"len\",\"start\"]],\"cap\":\"One of the four side faces\"}'></div>",
           options: ["96 cm²", "60 cm²", "132 cm²", "72 cm²"],
           answer: 0,
           topic: "Surface area of complex solids"
         },
         {
           type: "mc",
-          text: "A hemisphere is placed on top of a cylinder. Which surface is excluded from the total SA?",
+          text: "A hemisphere is placed on top of a cylinder. Which surface is excluded from the total SA?<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":220,\"dome\":true,\"labels\":{\"r\":\"\",\"h\":\"\"}}'></div>",
           options: ["The curved cylinder surface", "The flat circular face shared between them", "The bottom circle", "None — all surfaces are included"],
           answer: 1,
           topic: "Surface area of complex solids"
         },
         {
           type: "input",
-          text: "A cone (r = 5 cm, h = 12 cm) is joined base-to-base with a hemisphere of the same radius. Find the total surface area of the combined solid, in terms of π.",
+          text: "A cone (r = 5 cm, h = 12 cm) is joined base-to-base with a hemisphere of the same radius. Find the total surface area of the combined solid, in terms of π.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":290,\"pad\":28,\"view\":[-5.4,-5,5.4,12],\"pts\":{\"A\":[-5,0],\"B\":[5,0],\"T\":[0,12],\"M\":[0,0]},\"seg\":[[\"A\",\"T\"],[\"B\",\"T\"],[\"A\",\"M\",\"mu dash\"],[\"M\",\"B\",\"mu dash\",null,\"5 cm\"],[\"T\",\"M\",\"mu dash\"]],\"arc\":[[\"M\",5,180,360,\"ln\"]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"],\"txt\":[[-0.4,2.6,\"12 cm\",\"len\",\"end\"]]}'></div>",
           answer: "115π",
           topic: "Surface area of complex solids"
         },
         {
           type: "input",
-          text: "A sphere of radius 5 cm is removed from the centre of a solid cube of side 10 cm, leaving a spherical cavity. Find the TOTAL exposed surface area (outer cube faces plus the inner spherical cavity), correct to 2 decimal places.",
+          text: "A sphere of radius 5 cm is removed from the centre of a solid cube of side 10 cm, leaving a spherical cavity. Find the TOTAL exposed surface area (outer cube faces plus the inner spherical cavity), correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"pad\":30,\"pts\":{\"A\":[-5,-5],\"B\":[5,-5],\"C\":[5,5],\"D\":[-5,5],\"O\":[0,0],\"E\":[5,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"10 cm\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"O\",\"E\",\"ac\",null,\"5 cm\"]],\"circ\":[[\"O\",5]],\"dots\":[\"O\"],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"O\",\"E\"]}'></div>",
           answer: "914.16",
           topic: "Surface area of complex solids"
         }
@@ -189,8 +192,10 @@ MathMagician.registerChapter(7, {
             <p>
               Multiplying <em>one</em> linear dimension by k:<br>
               Length → k × original length<br>
-              Area → k × original area (linear, not squared)<br>
-              Volume → k × original volume<br><br>
+              Area of a rectangle → k × original area<br>
+              Volume → k × original volume, if that length is in the formula once, such as h<br>
+              Volume → k² × original volume, if it is the radius of a cylinder or cone, because the formula has r²<br>
+              Total surface area → work it out again, because only some of the faces change<br><br>
               Multiplying <em>all</em> dimensions by k (similar enlargement):<br>
               Length → k<br>
               Surface area → k²<br>
@@ -214,6 +219,9 @@ MathMagician.registerChapter(7, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Equal volumes: a cylinder (r = 4 cm, h = 9 cm) is melted and made into a sphere. Find the radius of the sphere</div><div class="example-step"><span class="step-num">1</span><span>Cylinder: V = π(4)²(9) = 144π cm³.</span></div><div class="example-step"><span class="step-num">2</span><span>Sphere: (4/3)πR³ = 144π, so R³ = 144 × 3 ÷ 4 = 108.</span></div><div class="example-step"><span class="step-num">3</span><span>R = ∛108 = 4,76 cm.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A cone and a cylinder with the same radius and volume. The cylinder is 7 cm high</div><div class="example-step"><span class="step-num">1</span><span>Set the volumes equal: ⅓πr²h = πr²(7).</span></div><div class="example-step"><span class="step-num">2</span><span>πr² is on both sides, so ⅓h = 7 and h = 21 cm.</span></div><div class="example-step"><span class="step-num">3</span><span>The cone must be 3 times as high as the cylinder.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Scale factors that are not whole numbers</div><div class="example-step"><span class="step-num">1</span><span>Every length grows by 20%, so k = 1,2. Surface area: 1,2² = 1,44 times. Volume: 1,2³ = 1,728 times.</span></div><div class="example-step"><span class="step-num">2</span><span>A model has lengths 1/10 of the real ones, so its volume is (1/10)³ = 1/1 000 of the real volume.</span></div><div class="example-step"><span class="step-num">3</span><span>If the real volume is 2 m³, the model is 2 ÷ 1 000 = 0,002 m³. 1 m³ = 1 000 000 cm³, so that is 2 000 cm³.</span></div><div class="example-step"><span class="step-num">4</span><span>For a cylinder with r tripled and h halved, take each change on its own: 3² × ½ = 4,5 times the volume.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Volume & Scale Factor Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Calculate volume, then see how scale factor k affects SA and V.</p>
@@ -286,7 +294,7 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "Cone: r = 3 cm, h = 4 cm. Find volume in terms of π.",
+          text: "Cone: r = 3 cm, h = 4 cm. Find volume in terms of π.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":200,\"hy\":0.7,\"labels\":{\"r\":\"3 cm\",\"h\":\"4 cm\"}}'></div>",
           answer: "12π",
           topic: "Volume & the effect of scale factor k"
         },
@@ -306,7 +314,7 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "V of a sphere with r = 3 cm (to 2 decimal places, use π ≈ 3.14159).",
+          text: "V of a sphere with r = 3 cm (to 2 decimal places, use π ≈ 3.14159).<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"sphere\",\"w\":200,\"h\":180,\"labels\":{\"r\":\"3 cm\"}}'></div>",
           answer: "113.10",
           altAnswers: ["113.1"],
           topic: "Volume & the effect of scale factor k"
@@ -320,11 +328,11 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "A sphere and a cone have equal volumes. The cone has r = 6 cm and h = 8 cm. Find the radius of the sphere, correct to 2 decimal places.",
+          text: "A sphere and a cone have equal volumes. The cone has r = 6 cm and h = 8 cm. Find the radius of the sphere, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":200,\"hy\":0.7,\"labels\":{\"r\":\"6 cm\",\"h\":\"8 cm\"}}'></div>",
           answer: "4.16",
           topic: "Volume & the effect of scale factor k"
         },
-        { type: "input", text: "A cone and a cylinder have the same radius and the same volume. The cylinder is 5 cm high. How high is the cone? (cm)", answer: "15", topic: "Volume & the effect of scale factor k" }
+        { type: "input", text: "A cone and a cylinder have the same radius and the same volume. The cylinder is 5 cm high. How high is the cone? (cm)<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":210,\"labels\":{\"r\":\"r\",\"h\":\"5 cm\"}}'></div>", answer: "15", topic: "Volume & the effect of scale factor k" }
       ]
     },
     {
@@ -367,6 +375,8 @@ MathMagician.registerChapter(7, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always re-read the question to check whether a lid/base/top is included — "open tank" or "no lid" means you must subtract that face from the total surface area.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Water in a cone: the cone is 9 m deep with a top radius of 6 m. The water is 3 m deep</div><div class="mf-fig" data-fig='{"t":"geo","w":230,"h":230,"pad":36,"pts":{"A":[-6,9],"B":[6,9],"V":[0,0],"C":[-2,3],"D":[2,3],"M":[0,9],"N":[0,3]},"poly":[["C","D","V","fl"]],"seg":[["A","V"],["B","V"],["A","B"],["M","B","ac",null,"6 m"],["C","D","ac"],["M","V","mu dash"]],"nolab":["A","B","V","C","D","M","N"],"txt":[[-0.4,6.2,"9 m","len","end"],[2.5,1.2,"3 m","ac","start"]]}'></div><div class="example-step"><span class="step-num">1</span><span>The water makes a smaller cone with the same shape. Similar triangles: r/3 = 6/9, so r = 2 m.</span></div><div class="example-step"><span class="step-num">2</span><span>V = ⅓π(2)²(3) = 4π m³.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Round up or round down?</div><div class="example-step"><span class="step-num">1</span><span>Paint: a closed cylinder has r = 1 m and h = 3 m. SA = 2π(1)² + 2π(1)(3) = 8π = 25,13 m².</span></div><div class="example-step"><span class="step-num">2</span><span>One litre covers 7 m²: 25,13 ÷ 7 = 3,59. You must have enough paint, so round up: 4 litres.</span></div><div class="example-step"><span class="step-num">3</span><span>Pouring: a hemisphere with r = 6 cm holds ⅔π(6)³ = 144π cm³. A cup with r = 2 cm and h = 5 cm holds π(2)²(5) = 20π cm³.</span></div><div class="example-step"><span class="step-num">4</span><span>144π ÷ 20π = 7,2. Only full cups count, so round down: 7 cups.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Unit Conversion & Cost Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Convert a volume to litres, or find material cost from an area and a price per m².</p>
@@ -419,21 +429,21 @@ MathMagician.registerChapter(7, {
       questions: [
         {
           type: "mc",
-          text: "A closed rectangular box 40 cm × 30 cm × 20 cm holds water. Its capacity in litres is:",
+          text: "A closed rectangular box 40 cm × 30 cm × 20 cm holds water. Its capacity in litres is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":290,\"h\":180,\"bw\":120,\"hh\":62,\"ox\":44,\"oy\":30,\"labels\":{\"l\":\"40 cm\",\"b\":\"30 cm\",\"h\":\"20 cm\"}}'></div>",
           options: ["24 ℓ", "2.4 ℓ", "240 ℓ", "0.24 ℓ"],
           answer: 0,
           topic: "Composite shapes in context"
         },
         {
           type: "mc",
-          text: "A silo is a cylinder (r = 2 m, h = 5 m) with a cone (r = 2 m, h = 1.5 m) on top. Total volume (in terms of π):",
+          text: "A silo is a cylinder (r = 2 m, h = 5 m) with a cone (r = 2 m, h = 1.5 m) on top. Total volume (in terms of π):<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":240,\"pad\":58,\"pts\":{\"A\":[-2,0],\"B\":[2,0],\"C\":[2,5],\"D\":[-2,5],\"T\":[0,6.5],\"M\":[0,5],\"N\":[0,0],\"E\":[2.5,5],\"F\":[2.5,6.5]},\"seg\":[[\"A\",\"N\"],[\"N\",\"B\",\"or\",null,\"2 m\"],[\"B\",\"C\",\"ln\",null,\"5 m\"],[\"D\",\"A\"],[\"D\",\"C\",\"mu dash\"],[\"D\",\"T\"],[\"T\",\"C\"],[\"M\",\"T\",\"mu dash\"],[\"C\",\"E\",\"mu dash\"],[\"T\",\"F\",\"mu dash\"],[\"E\",\"F\",\"ac\",null,\"1.5 m\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"T\",\"M\",\"N\",\"E\",\"F\"]}'></div>",
           options: ["22π m³", "20π m³", "24π m³", "26π m³"],
           answer: 0,
           topic: "Composite shapes in context"
         },
         {
           type: "input",
-          text: "An open (no lid) cube tank has side 1.2 m. Sheet costs R150/m². Find the total cost (to the nearest rand). [Surface = 5 faces]",
+          text: "An open (no lid) cube tank has side 1.2 m. Sheet costs R150/m². Find the total cost (to the nearest rand). [Surface = 5 faces]<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":230,\"h\":180,\"bw\":84,\"hh\":84,\"ox\":40,\"oy\":28,\"labels\":{\"l\":\"1.2 m\",\"b\":\"1.2 m\",\"h\":\"1.2 m\"}}'></div>",
           answer: "1080",
           topic: "Composite shapes in context"
         },
@@ -446,31 +456,31 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "A cylindrical can (r = 7 cm, h = 15 cm, closed both ends) is to be re-covered in paper. Find the surface area to the nearest cm² (use π ≈ 3.142).",
+          text: "A cylindrical can (r = 7 cm, h = 15 cm, closed both ends) is to be re-covered in paper. Find the surface area to the nearest cm² (use π ≈ 3.142).<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":220,\"labels\":{\"r\":\"7 cm\",\"h\":\"15 cm\"}}'></div>",
           answer: "968",
           altAnswers: ["967", "969"],
           topic: "Composite shapes in context"
         },
         {
           type: "mc",
-          text: "A rectangular swimming pool 8 m × 4 m × 1.5 m (deep) is filled with water. The volume of water needed, in kilolitres (1 kℓ = 1 m³), is:",
+          text: "A rectangular swimming pool 8 m × 4 m × 1.5 m (deep) is filled with water. The volume of water needed, in kilolitres (1 kℓ = 1 m³), is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":310,\"h\":150,\"bw\":140,\"hh\":32,\"ox\":56,\"oy\":34,\"labels\":{\"l\":\"8 m\",\"b\":\"4 m\",\"h\":\"1.5 m\"}}'></div>",
           options: ["48 kℓ", "480 kℓ", "4.8 kℓ", "12 kℓ"],
           answer: 0,
           topic: "Composite shapes in context"
         },
         {
           type: "input",
-          text: "A closed cylindrical tank (r = 1.4 m, h = 2.5 m) must be painted on the outside (top, bottom, and curved surface). Paint covers 6 m² per litre. Using π ≈ 3.142, find the minimum whole number of litres of paint needed.",
+          text: "A closed cylindrical tank (r = 1.4 m, h = 2.5 m) must be painted on the outside (top, bottom, and curved surface). Paint covers 6 m² per litre. Using π ≈ 3.142, find the minimum whole number of litres of paint needed.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"w\":230,\"h\":210,\"labels\":{\"r\":\"1.4 m\",\"h\":\"2.5 m\"}}'></div>",
           answer: "6",
           topic: "Composite shapes in context"
         },
         {
           type: "input",
-          text: "A water reservoir is shaped like a cone with the point facing down, top radius 3 m and height 4 m. It is filled with water to a depth of 2 m (measured from the point). Find the volume of water, in terms of π (use similar triangles to find the water surface radius first).",
+          text: "A water reservoir is shaped like a cone with the point facing down, top radius 3 m and height 4 m. It is filled with water to a depth of 2 m (measured from the point). Find the volume of water, in terms of π (use similar triangles to find the water surface radius first).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":230,\"h\":230,\"pad\":36,\"pts\":{\"A\":[-3,4],\"B\":[3,4],\"V\":[0,0],\"C\":[-1.5,2],\"D\":[1.5,2],\"M\":[0,4],\"N\":[0,2]},\"poly\":[[\"C\",\"D\",\"V\",\"fl\"]],\"seg\":[[\"A\",\"V\"],[\"B\",\"V\"],[\"A\",\"B\"],[\"M\",\"B\",\"ac\",null,\"3 m\"],[\"C\",\"D\",\"ac\"],[\"M\",\"V\",\"mu dash\"]],\"nolab\":[\"A\",\"B\",\"V\",\"C\",\"D\",\"M\",\"N\"],\"txt\":[[-0.2,3,\"4 m\",\"len\",\"end\"],[1.75,0.9,\"2 m\",\"ac\",\"start\"]]}'></div>",
           answer: "1.5π",
           topic: "Composite shapes in context"
         },
-        { type: "input", text: "A hemispherical bowl with a radius of 9 cm is full of soup. The soup is poured into cylindrical mugs with a radius of 3 cm and a height of 6 cm. How many mugs can be filled completely?", answer: "9", topic: "Composite shapes in context" }
+        { type: "input", text: "A hemispherical bowl with a radius of 9 cm is full of soup. The soup is poured into cylindrical mugs with a radius of 3 cm and a height of 6 cm. How many mugs can be filled completely?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":170,\"pad\":24,\"view\":[-9.5,-9.4,19,2],\"pts\":{\"A\":[-9,0],\"B\":[9,0],\"M\":[0,0],\"P\":[12,-9],\"Q\":[18,-9],\"U\":[18,-3],\"V\":[12,-3],\"W\":[15,-3]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"ac\",null,\"9 cm\"],[\"P\",\"Q\"],[\"Q\",\"U\",\"ln\",null,\"6\"],[\"U\",\"V\"],[\"V\",\"P\"],[\"W\",\"U\",\"ac\",null,\"3\"]],\"arc\":[[\"M\",9,180,360,\"ln\"]],\"nolab\":[\"A\",\"B\",\"M\",\"P\",\"Q\",\"U\",\"V\",\"W\"]}'></div>", answer: "9", topic: "Composite shapes in context" }
       ]
     },
     {
@@ -512,6 +522,9 @@ MathMagician.registerChapter(7, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Keep full calculator accuracy for trig values through Stage 1 — only round the final answer in Stage 2, otherwise rounding errors compound.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A pyramid from the angle of its face: square base 8 cm, each face makes 60° with the base</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":230,"pad":32,"pts":{"A":[-4,0],"B":[4,0],"T":[0,6.928],"M":[0,0]},"seg":[["A","M"],["M","B","or",null,"4"],["B","T","ac",null,null],["T","A"],["T","M","mu dash",null,"h"]],"ra":[["B","M","T"]],"ang":[["T","B","A","60°","gn",22]],"nolab":["A","B","T","M"]}'></div><div class="example-step"><span class="step-num">1</span><span>Cut the pyramid through the middle. From the centre of the base to the middle of a side is half of 8 cm: 4 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>In the right-angled triangle, tan 60° = h/4.</span></div><div class="example-step"><span class="step-num">3</span><span>h = 4 tan 60° = 6,93 cm.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The curved surface of a cone: r = 2 m and the side makes 50° with the ground</div><div class="example-step"><span class="step-num">1</span><span>Slant height: cos 50° = 2/l, so l = 2 ÷ cos 50° = 3,111 m.</span></div><div class="example-step"><span class="step-num">2</span><span>Curved surface = πrl = π × 2 × 3,111 = 19,55 m².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A ball that just fits in a cube-shaped box. What part of the box does it fill?</div><div class="example-step"><span class="step-num">1</span><span>Let the ball have radius r. It touches all the sides, so every side of the box is 2r.</span></div><div class="example-step"><span class="step-num">2</span><span>Ball: (4/3)πr³. Box: (2r)³ = 8r³.</span></div><div class="example-step"><span class="step-num">3</span><span>Divide: (4/3)π ÷ 8 = 0,524. The r³ cancels, so the size of the ball does not matter. It fills 52% of the box.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Cone Height-from-Angle → Volume Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the base radius and the base angle the slant makes with the base — get height, slant height, and volume.</p>
@@ -552,21 +565,21 @@ MathMagician.registerChapter(7, {
       questions: [
         {
           type: "mc",
-          text: "A cone has base radius 5 cm. The slant makes an angle of 60° with the base. The height is:",
+          text: "A cone has base radius 5 cm. The slant makes an angle of 60° with the base. The height is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":230,\"pad\":32,\"pts\":{\"A\":[-5,0],\"B\":[5,0],\"T\":[0,8.66],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"5 cm\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,null]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"60°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
           options: ["5tan(60°) cm", "5cos(60°) cm", "5sin(60°) cm", "5/tan(60°) cm"],
           answer: 0,
           topic: "Measurement with trigonometry"
         },
         {
           type: "mc",
-          text: "A triangular prism (length 10 cm) has a cross-section with two sides 6 cm and 9 cm and an included angle of 40°. Its volume is closest to:",
+          text: "A triangular prism (length 10 cm) has a cross-section with two sides 6 cm and 9 cm and an included angle of 40°. Its volume is closest to:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":160,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[4.596,3.857]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"9 cm\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ln\",null,\"6 cm\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",26]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"},\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["173.6 cm³", "270 cm³", "347.2 cm³", "54 cm³"],
           answer: 0,
           topic: "Measurement with trigonometry"
         },
         {
           type: "input",
-          text: "A cone has radius 4 cm and the slant side makes a 70° angle with the base. Find the height (to 2 decimal places).",
+          text: "A cone has radius 4 cm and the slant side makes a 70° angle with the base. Find the height (to 2 decimal places).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":270,\"pad\":32,\"pts\":{\"A\":[-4,0],\"B\":[4,0],\"T\":[0,10.99],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"4 cm\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,null]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"70°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
           answer: "10.99",
           topic: "Measurement with trigonometry"
         },
@@ -579,24 +592,24 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "mc",
-          text: "A ladder leans against a cylindrical water tower of radius 3 m, touching the ground 8 m from the base. What must you compute first before finding any surface area involving the ladder's length?",
+          text: "A ladder leans against a cylindrical water tower of radius 3 m, touching the ground 8 m from the base. What must you compute first before finding any surface area involving the ladder's length?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":230,\"pad\":28,\"pts\":{\"A\":[-3,0],\"B\":[3,0],\"C\":[3,9],\"D\":[-3,9],\"L\":[11,0],\"T\":[3,7]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"B\",\"L\",\"ln\",null,\"8 m\"],[\"L\",\"T\",\"ac\"]],\"ra\":[[\"L\",\"B\",\"T\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"L\",\"T\"],\"txt\":[[0,1,\"r = 3 m\",\"len\"]]}'></div>",
           options: ["The ladder's length using Pythagoras/trigonometry", "The tower's volume", "The tower's surface area", "The tower's circumference"],
           answer: 0,
           topic: "Measurement with trigonometry"
         },
         {
           type: "input",
-          text: "A right pyramid has a square base of side 10 cm. Each triangular face makes an angle of 68° with the base. Find the height of the pyramid, correct to 2 decimal places. (Hint: use the apothem — half the base side.)",
+          text: "A right pyramid has a square base of side 10 cm. Each triangular face makes an angle of 68° with the base. Find the height of the pyramid, correct to 2 decimal places. (Hint: use the apothem — half the base side.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":270,\"pad\":32,\"pts\":{\"A\":[-5,0],\"B\":[5,0],\"T\":[0,12.375],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"5 cm\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,\"h\"]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"68°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
           answer: "12.38",
           topic: "Measurement with trigonometry"
         },
         {
           type: "input",
-          text: "A conical tent has base radius 3.5 m, and the canvas makes an angle of 55° with the ground. Find the area of canvas needed (curved surface area only), correct to 2 decimal places.",
+          text: "A conical tent has base radius 3.5 m, and the canvas makes an angle of 55° with the ground. Find the area of canvas needed (curved surface area only), correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":220,\"pad\":32,\"pts\":{\"A\":[-3.5,0],\"B\":[3.5,0],\"T\":[0,4.999],\"M\":[0,0]},\"seg\":[[\"A\",\"M\"],[\"M\",\"B\",\"or\",null,\"3.5 m\"],[\"B\",\"T\",\"ac\",null,null],[\"T\",\"A\"],[\"T\",\"M\",\"mu dash\",null,null]],\"ra\":[[\"B\",\"M\",\"T\"]],\"ang\":[[\"T\",\"B\",\"A\",\"55°\",\"gn\",22]],\"nolab\":[\"A\",\"B\",\"T\",\"M\"]}'></div>",
           answer: "67.10",
           topic: "Measurement with trigonometry"
         },
-        { type: "input", text: "A ball fits exactly inside a cylindrical tin, touching the top, the bottom and the curved side. What percentage of the tin's volume does the ball fill, to the nearest whole number? (%)", answer: "67", topic: "Measurement with trigonometry" }
+        { type: "input", text: "A ball fits exactly inside a cylindrical tin, touching the top, the bottom and the curved side. What percentage of the tin's volume does the ball fill, to the nearest whole number? (%)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":200,\"pad\":26,\"pts\":{\"A\":[-3,-3],\"B\":[3,-3],\"C\":[3,3],\"D\":[-3,3],\"O\":[0,0],\"E\":[3,0]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"O\",\"E\",\"ac\",null,\"r\"]],\"circ\":[[\"O\",3,\"or\"]],\"dots\":[\"O\"],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"O\",\"E\"]}'></div>", answer: "67", topic: "Measurement with trigonometry" }
       ]
     }
   ],
@@ -605,7 +618,7 @@ MathMagician.registerChapter(7, {
     questions: [
       {
         number: 1,
-        text: "A solid consists of a cylinder (r = 5 cm, h = 8 cm) with a cone on top (r = 5 cm, h = 3 cm).",
+        text: "A solid consists of a cylinder (r = 5 cm, h = 8 cm) with a cone on top (r = 5 cm, h = 3 cm).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":240,\"pad\":58,\"pts\":{\"A\":[-5,0],\"B\":[5,0],\"C\":[5,8],\"D\":[-5,8],\"T\":[0,11],\"M\":[0,8],\"N\":[0,0],\"E\":[6.25,8],\"F\":[6.25,11]},\"seg\":[[\"A\",\"N\"],[\"N\",\"B\",\"or\",null,\"5 cm\"],[\"B\",\"C\",\"ln\",null,\"8 cm\"],[\"D\",\"A\"],[\"D\",\"C\",\"mu dash\"],[\"D\",\"T\"],[\"T\",\"C\"],[\"M\",\"T\",\"mu dash\"],[\"C\",\"E\",\"mu dash\"],[\"T\",\"F\",\"mu dash\"],[\"E\",\"F\",\"ac\",null,\"3 cm\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"T\",\"M\",\"N\",\"E\",\"F\"]}'></div>",
         parts: [
           { label: "a", text: "Calculate the slant height of the cone.", marks: 2 },
           { label: "b", text: "Calculate the total surface area of the combined solid (exclude the shared base).", marks: 5 },
@@ -614,14 +627,14 @@ MathMagician.registerChapter(7, {
       },
       {
         number: 2,
-        text: "A sphere has radius 6 cm.",
+        text: "A sphere has radius 6 cm.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"sphere\",\"w\":200,\"h\":180,\"labels\":{\"r\":\"6 cm\"}}'></div>",
         parts: [
           { label: "a", text: "Find the volume (leave in terms of π).", marks: 2 },
           { label: "b", text: "The radius is increased by 50%. Find the new volume (terms of π).", marks: 3 },
           { label: "c", text: "By what factor has the volume increased?", marks: 2 }
         ]
       },
-      { number: 3, text: "<strong>Exam-style question</strong> — A grain silo is a cylinder with a hemisphere on top. The radius is 3 m and the height of the cylindrical part is 10 m. Give answers correct to two decimal places.<div style=\"display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center\"><div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":200,\"h\":250,\"labels\":{\"r\":\"3 m\",\"h\":\"10 m\"}}'></div><div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":200,\"h\":190,\"bw\":100,\"hh\":100,\"labels\":{\"l\":\"6 m\",\"h\":\"4 m\"}}'></div></div>", parts: [{ label: "a", text: "Calculate the volume of the silo.", marks: 4 }, { label: "b", text: "Calculate the outside surface area of the silo, excluding the base.", marks: 4 }, { label: "c", text: "A scale model is made in which every length is 1/50 of the real length. Calculate the volume of the model in cm³.", marks: 3 }, { label: "d", text: "A right pyramid has a square base of side 6 m and a perpendicular height of 4 m. Calculate the slant height of a face and the total surface area.", marks: 3 }] }
+      { number: 3, text: "<strong>Exam-style question</strong> — A grain silo is a cylinder with a hemisphere on top. The radius is 3 m and the height of the cylindrical part is 10 m. Give answers correct to two decimal places.<div style=\"display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center\"><div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":250,\"h\":250,\"labels\":{\"r\":\"3 m\",\"h\":\"10 m\"}}'></div><div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":200,\"h\":190,\"bw\":100,\"hh\":100,\"labels\":{\"l\":\"6 m\",\"h\":\"4 m\"}}'></div></div>", parts: [{ label: "a", text: "Calculate the volume of the silo.", marks: 4 }, { label: "b", text: "Calculate the outside surface area of the silo, excluding the base.", marks: 4 }, { label: "c", text: "A scale model is made in which every length is 1/50 of the real length. Calculate the volume of the model in cm³.", marks: 3 }, { label: "d", text: "A right pyramid has a square base of side 6 m and a perpendicular height of 4 m. Calculate the slant height of a face and the total surface area.", marks: 3 }] }
     ],
     answers: {
       1: {

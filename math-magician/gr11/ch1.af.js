@@ -48,6 +48,8 @@ MathMagician.registerChapter(1, {
             <span class="math">3√2 + 5√2 = 8√2</span> maar <span class="math">3√2 + 5√3</span> kan nie verder vereenvoudig word nie.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vermenigvuldig wortelvorme: (√6 + √2)(√6 − √2), (√6 + √2)² en ∛16 × ∛4</div><div class="example-step"><span class="step-num">1</span><span>Verskil van vierkante: (√6 + √2)(√6 − √2) = 6 − 2 = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Vierkant van ’n tweeterm: (√6 + √2)² = 6 + 2√12 + 2 = 8 + 4√3, want √12 = 2√3.</span></div><div class="example-step"><span class="step-num">3</span><span>Net so is (√6 − √2)² = 8 − 4√3, dus (√6 + √2)² − (√6 − √2)² = 8√3.</span></div><div class="example-step"><span class="step-num">4</span><span>Derdemagswortels vermenigvuldig op dieselfde manier: ∛16 × ∛4 = ∛64 = 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Tel twee breuke op: 2/(√5 − 1) + 2/(√5 + 1)</div><div class="example-step"><span class="step-num">1</span><span>Die noemers is toegevoegdes. Gemeenskaplike noemer: (√5 − 1)(√5 + 1) = 5 − 1 = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Teller: 2(√5 + 1) + 2(√5 − 1) = 2√5 + 2 + 2√5 − 2 = 4√5.</span></div><div class="example-step"><span class="step-num">3</span><span>Antwoord: 4√5 ÷ 4 = √5.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Rasionaliseer-Noemer-Sakrekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies die monoom- of konjugaatmetode — voer die breuk in om te rasionaliseer.</p>
@@ -226,6 +228,11 @@ MathMagician.registerChapter(1, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Vergelyking met twee wortelvorme: √(x + 8) − √(x − 4) = 2</div><div class="example-step"><span class="step-num">1</span><span>Kry een wortelvorm alleen: √(x + 8) = 2 + √(x − 4).</span></div><div class="example-step"><span class="step-num">2</span><span>Kwadreer albei kante: x + 8 = 4 + 4√(x − 4) + x − 4.</span></div><div class="example-step"><span class="step-num">3</span><span>Vereenvoudig: 8 = 4√(x − 4), dus √(x − 4) = 2.</span></div><div class="example-step"><span class="step-num">4</span><span>Kwadreer weer: x − 4 = 4, dus x = 8. Toets: √16 − √4 = 4 − 2 = 2 ✓.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer twee antwoorde albei reg is: √(x² − 7) = 3</div><div class="example-step"><span class="step-num">1</span><span>Kwadreer albei kante: x² − 7 = 9, dus x² = 16.</span></div><div class="example-step"><span class="step-num">2</span><span>x = 4 of x = −4.</span></div><div class="example-step"><span class="step-num">3</span><span>Toets albei: (−4)² is ook 16, en √(16 − 7) = √9 = 3 ✓. Albei antwoorde werk, dus x = ±4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal n deur te probeer: wanneer gaan 5 000, wat teen 8% per jaar groei, vir die eerste keer verby 7 000?</div><div class="example-step"><span class="step-num">1</span><span>Die model is A = 5 000(1,08)ⁿ.</span></div><div class="example-step"><span class="step-num">2</span><span>Probeer n = 4: 5 000 × 1,08⁴ = 6 802. Dit is te klein.</span></div><div class="example-step"><span class="step-num">3</span><span>Probeer n = 5: 5 000 × 1,08⁵ = 7 347. Dit is meer as 7 000.</span></div><div class="example-step"><span class="step-num">4</span><span>Dit gaan ná 5 jaar vir die eerste keer verby 7 000.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal ’n depresiasiekoers: ’n skootrekenaar se waarde daal in 3 jaar van R20 000 tot R6 860</div><div class="example-step"><span class="step-num">1</span><span>6 860 = 20 000(1 − r)³, dus (1 − r)³ = 0,343.</span></div><div class="example-step"><span class="step-num">2</span><span>Neem die derdemagswortel: 1 − r = ∛0,343 = 0,7.</span></div><div class="example-step"><span class="step-num">3</span><span>r = 1 − 0,7 = 0,3, dus is die koers 30% per jaar.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Halvering: die hoeveelheid medisyne in die bloed halveer elke 5 uur. Wanneer is daar ⅛ oor?</div><div class="example-step"><span class="step-num">1</span><span>Tel die halverings: 1 → ½ → ¼ → ⅛. Dit is 3 halverings, want (½)³ = ⅛.</span></div><div class="example-step"><span class="step-num">2</span><span>Elke halvering duur 5 uur: 3 × 5 = 15 uur.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Groei- en Verval-Sakrekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer P, r% en n in — los op vir A. Of voer P, A en n in — vind r. Kies groei of verval.</p>
@@ -354,7 +361,7 @@ MathMagician.registerChapter(1, {
         heading: "Eksponentwette en eksponensiële vergelykings",
         sub: "Hoofstuk 1 · Onderwerp 3",
         body: `
-          <p>Voordat wortelvorme aangepak word, hersien en brei Graad 11 eers die <strong>eksponentwette</strong> van Graad 10 uit na rasionale (breuk-)eksponente, en gebruik dit om eksponensiële vergelykings op te los.</p>
+          <p>Hierdie les hersien en brei die <strong>eksponentwette</strong> van Graad 10 uit na rasionale (breuk-)eksponente, en gebruik dit om eksponensiële vergelykings op te los.</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Die eksponentwette (vir x &gt; 0, tensy anders aangedui)</div>
@@ -386,10 +393,13 @@ MathMagician.registerChapter(1, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Los op vir x</div>
             <p><strong>(a)</strong> <span class="math">3^(2x−1) = 27 → 3^(2x−1) = 3³ → 2x−1 = 3 → x = 2</span></p>
-            <p><strong>(b)</strong> <span class="math">x^(2/3) = 9 → (x^(2/3))^(3/2) = 9^(3/2) → x = 27</span></p>
+            <p><strong>(b)</strong> <span class="math">x^(2/3) = 9 → (x^(2/3))^(3/2) = 9^(3/2) → x = 27</span> (x = −27 werk ook, want ∛(−27) = −3 en (−3)² = 9)</p>
             <p><strong>(c)</strong> <span class="math">2^(x+1) + 2^x = 24 → 2^x(2 + 1) = 24 → 2^x = 8 → x = 3</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Verskillende grondtalle: los op 9ˣ = 27^(x − 1)</div><div class="example-step"><span class="step-num">1</span><span>9 en 27 is albei magte van 3: 9 = 3² en 27 = 3³.</span></div><div class="example-step"><span class="step-num">2</span><span>3^(2x) = 3^(3x − 3). Die grondtalle is dieselfde, dus is die eksponente gelyk.</span></div><div class="example-step"><span class="step-num">3</span><span>2x = 3x − 3, dus x = 3.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Versteekte kwadratiese vergelyking: los op 3^(2x) − 4(3ˣ) + 3 = 0</div><div class="example-step"><span class="step-num">1</span><span>3^(2x) = (3ˣ)². Laat k = 3ˣ: k² − 4k + 3 = 0.</span></div><div class="example-step"><span class="step-num">2</span><span>(k − 1)(k − 3) = 0, dus k = 1 of k = 3.</span></div><div class="example-step"><span class="step-num">3</span><span>3ˣ = 1 gee x = 0, en 3ˣ = 3 gee x = 1.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Dieselfde groot eksponent: (√5 + 2)¹⁰ × (√5 − 2)¹⁰</div><div class="example-step"><span class="step-num">1</span><span>Gebruik xⁿ × yⁿ = (xy)ⁿ: die produk is [(√5 + 2)(√5 − 2)]¹⁰.</span></div><div class="example-step"><span class="step-num">2</span><span>Binne die hakies: 5 − 4 = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>1¹⁰ = 1.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Eksponentwet-Vereenvoudiger</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n grondtal en twee rasionale eksponente (as breuke p/q) en 'n bewerking in — sien die vereenvoudigde resultaat.</p>
@@ -540,7 +550,7 @@ MathMagician.registerChapter(1, {
           { label: "c", text: "√(x² + 12) = 2x − 1", marks: 5 }
         ]
       },
-      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Moenie ’n sakrekenaar gebruik nie. Toon alle bewerkings.", parts: [{ label: "a", text: "Vereenvoudig (√50 + √18)/√8.", marks: 3 }, { label: "b", text: "Rasionaliseer die noemer: 6/(3 − √3)", marks: 3 }, { label: "c", text: "Los op vir x: √(x + 7) = x + 1", marks: 4 }, { label: "d", text: "Los op vir x: 2x^(3/2) = 54", marks: 2 }, { label: "e", text: "Los op vir x: 5²ˣ − 26 · 5ˣ + 25 = 0", marks: 2 }] }
+      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Moenie ’n sakrekenaar gebruik nie. Toon alle bewerkings.", parts: [{ label: "a", text: "Vereenvoudig (√50 + √18)/√8.", marks: 3 }, { label: "b", text: "Rasionaliseer die noemer: 6/(3 − √3)", marks: 3 }, { label: "c", text: "Los op vir x: √(x + 10) = x − 2", marks: 4 }, { label: "d", text: "Los op vir x: 2x^(3/2) = 54", marks: 2 }, { label: "e", text: "Los op vir x: 5²ˣ − 26 · 5ˣ + 25 = 0", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -559,7 +569,7 @@ MathMagician.registerChapter(1, {
         b: "x+4=(x−2)² → x²−5x=0 → x=0 of x=5; kontroleer x=0: √4=2≠−2 ✗; x=5: √9=3=3 ✓",
         c: "x²+12=4x²−4x+1 → 3x²−4x−11=0 → x=(4±√148)/6=(2±√37)/3; x=(2+√37)/3≈2,69 ✓ (x=(2−√37)/3 word verwerp, want dan is 2x−1<0)"
       },
-      4: { a: "(5√2 + 3√2)/(2√2) = 8√2/(2√2) = 4", b: "6(3 + √3)/[(3 − √3)(3 + √3)] = 6(3 + √3)/6 = 3 + √3", c: "x + 7 = x² + 2x + 1 → x² + x − 6 = 0 → (x + 3)(x − 2) = 0; x = 2 (x = −3 word verwerp: √4 = 2 ≠ −2)", d: "x^(3/2) = 27 → x = 27^(2/3) = 9", e: "Laat k = 5ˣ: k² − 26k + 25 = 0 → (k − 1)(k − 25) = 0 → 5ˣ = 1 of 5ˣ = 25 → x = 0 of x = 2" }
+      4: { a: "(5√2 + 3√2)/(2√2) = 8√2/(2√2) = 4", b: "6(3 + √3)/[(3 − √3)(3 + √3)] = 6(3 + √3)/6 = 3 + √3", c: "x + 10 = x² − 4x + 4 → x² − 5x − 6 = 0 → (x − 6)(x + 1) = 0; x = 6 (x = −1 word verwerp: √9 = 3 ≠ −3)", d: "x^(3/2) = 27 → x = 27^(2/3) = 9", e: "Laat k = 5ˣ: k² − 26k + 25 = 0 → (k − 1)(k − 25) = 0 → 5ˣ = 1 of 5ˣ = 25 → x = 0 of x = 2" }
     }
   }
 });

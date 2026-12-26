@@ -44,6 +44,9 @@ MathMagician.registerChapter(8, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Punt op die klein boog: ∠AOB = 140° en D is op die kort boog AB. Bepaal ∠ADB</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"view":[-3.9,-3.9,3.9,3.9],"pts":{"O":[0,0],"A":[-2.819,-1.026],"B":[2.819,-1.026],"C":[0,3],"D":[0.776,-2.898]},"circ":[["O",3]],"dots":["O"],"seg":[["O","A","ac"],["O","B","ac"],["A","D"],["D","B"],["C","A","mu dash"],["C","B","mu dash"]],"ang":[["A","O","B","140°","hl",14],["B","D","A","?","or",14]],"nolab":[],"lab":{"A":"w","B":"e","C":"n","D":"s","O":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>Neem enige punt C op die lang boog. ∠ACB = ½ × 140° = 70° (∠ by middelpunt = 2 × ∠ by omtrek).</span></div><div class="example-step"><span class="step-num">2</span><span>ACBD is ’n koordevierhoek, dus ∠ADB = 180° − 70° = 110° (teenoorst ∠e van koordevierhoek).</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Gelyke koorde:</strong> in ’n sirkel onderspan gelyke koorde gelyke hoeke by die omtrek. As AB = AD, is die hoeke teenoor AB en AD by die sirkel gelyk. Die kort rede is “gelyke koorde; gelyke ∠e”.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Bewys: ABCD is ’n koordevierhoek met AB ∥ DC. Bewys dat ∠A = ∠B</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"view":[-3.9,-3.9,3.9,3.9],"pts":{"O":[0,0],"A":[-2.598,-1.5],"B":[2.598,-1.5],"C":[1.5,2.598],"D":[-1.5,2.598]},"circ":[["O",3]],"dots":[],"seg":[["A","B"],["B","C"],["C","D"],["D","A"]],"par":[["A","B"],["D","C"]],"nolab":["O"],"lab":{"A":"sw","B":"se","C":"ne","D":"nw"}}'></div><div class="example-step"><span class="step-num">1</span><span>∠A + ∠D = 180° (ko-binne ∠e; AB ∥ DC).</span></div><div class="example-step"><span class="step-num">2</span><span>∠B + ∠D = 180° (teenoorst ∠e van koordevierhoek).</span></div><div class="example-step"><span class="step-num">3</span><span>Albei somme is 180° en albei bevat ∠D, dus ∠A = ∠B.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Sirkelstelling-hoekberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n stelling, voer die bekende hoek in, en vind die onbekende.</p>
@@ -135,48 +138,48 @@ MathMagician.registerChapter(8, {
       questions: [
         {
           type: "mc",
-          text: "O is die middelpunt. Boog AB onderspan ∠AOB = 110° by die middelpunt. ∠ACB by die omtrek =",
+          text: "O is die middelpunt. Boog AB onderspan ∠AOB = 110° by die middelpunt. ∠ACB by die omtrek =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721],\"C\":[-0.261,2.989]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"O\",\"A\",\"ac\"],[\"O\",\"B\",\"ac\"],[\"C\",\"A\"],[\"C\",\"B\"]],\"ang\":[[\"A\",\"O\",\"B\",\"110°\",\"hl\",14],[\"A\",\"C\",\"B\",\"?\",\"gn\",20]],\"nolab\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\",\"O\":\"n\"}}'></div>",
           options: ["110°", "55°", "220°", "70°"],
           answer: 1,
           topic: "Sirkelstellings"
         },
         {
           type: "mc",
-          text: "ABCD is 'n koordevierhoek. ∠A = 78°. Dan is ∠C =",
+          text: "ABCD is 'n koordevierhoek. ∠A = 78°. Dan is ∠C =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.819,-1.026],\"B\":[1.5,-2.598],\"C\":[2.819,1.026],\"D\":[-1.026,2.819]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"ang\":[[\"B\",\"A\",\"D\",\"78°\",\"gn\",15],[\"D\",\"C\",\"B\",\"?\",\"or\",15]],\"nolab\":[\"O\"],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"e\",\"D\":\"n\"}}'></div>",
           options: ["78°", "102°", "156°", "282°"],
           answer: 1,
           topic: "Sirkelstellings"
         },
         {
           type: "mc",
-          text: "AB is 'n deursnee. ∠ACB waar C op die sirkel lê, is gelyk aan:",
+          text: "AB is 'n deursnee. ∠ACB waar C op die sirkel lê, is gelyk aan:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-3,0],\"B\":[3,0],\"C\":[1.721,2.457]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\"],[\"A\",\"C\"],[\"C\",\"B\"]],\"ang\":[[\"A\",\"C\",\"B\",\"?\",\"or\",16]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"ne\",\"O\":\"s\"}}'></div>",
           options: ["180°", "90°", "45°", "Hang af van die posisie van C"],
           answer: 1,
           topic: "Sirkelstellings"
         },
         {
           type: "mc",
-          text: "'n Raaklyn raak 'n sirkel by P. OP is 'n radius. Die hoek tussen OP en die raaklyn is:",
+          text: "'n Raaklyn raak 'n sirkel by P. OP is 'n radius. Die hoek tussen OP en die raaklyn is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-3],\"S\":[-3.7,-3],\"T\":[3.7,-3]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"S\",\"T\",\"ac\"],[\"O\",\"P\"]],\"ang\":[[\"T\",\"P\",\"O\",\"?\",\"or\",18]],\"nolab\":[\"S\",\"T\"],\"lab\":{\"P\":\"s\",\"O\":\"n\"}}'></div>",
           options: ["45°", "60°", "90°", "180°"],
           answer: 2,
           topic: "Sirkelstellings"
         },
         {
           type: "mc",
-          text: "Twee hoeke ingeskryf in dieselfde sirkel, wat albei boog PQ onderspan, is:",
+          text: "Twee hoeke ingeskryf in dieselfde sirkel, wat albei boog PQ onderspan, is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[-2.457,-1.721],\"Q\":[2.457,-1.721],\"A\":[1.026,2.819],\"B\":[-1.721,2.457]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"P\"],[\"A\",\"Q\"],[\"B\",\"P\"],[\"B\",\"Q\"]],\"ang\":[[\"P\",\"A\",\"Q\",\"\",\"gn\",18],[\"P\",\"B\",\"Q\",\"\",\"or\",18]],\"nolab\":[\"O\"],\"lab\":{\"P\":\"sw\",\"Q\":\"se\",\"A\":\"n\",\"B\":\"nw\"}}'></div>",
           options: ["Supplementêr", "Komplementêr", "Gelyk", "Verwant deur 'n faktor van 2"],
           answer: 2,
           topic: "Sirkelstellings"
         },
         {
           type: "input",
-          text: "AB is 'n deursnee van 'n sirkel, en C is 'n punt op die sirkel met ∠BAC = 35°. Bereken ∠ABC.",
+          text: "AB is 'n deursnee van 'n sirkel, en C is 'n punt op die sirkel met ∠BAC = 35°. Bereken ∠ABC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-3,0],\"B\":[3,0],\"C\":[1.026,2.819]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\"],[\"A\",\"C\"],[\"C\",\"B\"]],\"ang\":[[\"B\",\"A\",\"C\",\"35°\",\"gn\",26],[\"C\",\"B\",\"A\",\"?\",\"or\",18]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"n\",\"O\":\"s\"}}'></div>",
           answer: "55",
           topic: "Sirkelstellings"
         },
         {
           type: "input",
-          text: "O is die middelpunt van 'n sirkel. Koord AB onderspan ∠AOB = 100° by die middelpunt. D is 'n punt op die kleiner boog AB. Bereken ∠ADB (die hoek wat deur AB by D, op die kleiner boog, onderspan word).",
+          text: "O is die middelpunt van 'n sirkel. Koord AB onderspan ∠AOB = 100° by die middelpunt. D is 'n punt op die kleiner boog AB. Bereken ∠ADB (die hoek wat deur AB by D, op die kleiner boog, onderspan word).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.298,-1.928],\"B\":[2.298,-1.928],\"D\":[0.776,-2.898]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"O\",\"A\",\"ac\"],[\"O\",\"B\",\"ac\"],[\"A\",\"D\"],[\"D\",\"B\"]],\"ang\":[[\"A\",\"O\",\"B\",\"100°\",\"hl\",14]],\"nolab\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"D\":\"s\",\"O\":\"n\"}}'></div>",
           answer: "130",
           topic: "Sirkelstellings"
         },
@@ -216,7 +219,7 @@ MathMagician.registerChapter(8, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Tussensegmentstelling</div>
             <p>Raaklyn by A. Koord AB. Ingeskrewe hoek ACB in die tussensegment = 58°.<br>
-            Dan is die hoek tussen die raaklyn en koord AB (aan dieselfde kant as C) = 58°.</p>
+            Dan is die hoek tussen die raaklyn en koord AB (aan die ander kant van AB as C) = 58°.</p>
           </div>
 
           <div class="def-box">
@@ -229,6 +232,11 @@ MathMagician.registerChapter(8, {
             </p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Die omgekeerde van die raaklyn-koordstelling:</strong> as die hoek tussen ’n lyn en ’n koord gelyk is aan die hoek in die oorstaande segment, is die lyn ’n raaklyn aan die sirkel. Gebruik dit wanneer ’n vraag sê “bewys dat hierdie lyn ’n raaklyn is”.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Bewys met twee raaklyne: PA en PB raak die sirkel by A en B. Bewys dat OAPB ’n koordevierhoek is</div><div class="mf-fig" data-fig='{"t":"geo","w":190,"h":220,"view":[-3.9,-5.9,3.9,3.9],"pts":{"O":[0,0],"P":[0,-5.2],"A":[-2.4504,-1.7308],"B":[2.4504,-1.7308]},"circ":[["O",3]],"dots":["O"],"seg":[["P","A","ac"],["P","B","ac"],["O","A"],["O","B"]],"ra":[["O","A","P"],["O","B","P"]],"lab":{"P":"s","A":"w","B":"e","O":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>∠OAP = 90° (raaklyn ⊥ radius).</span></div><div class="example-step"><span class="step-num">2</span><span>∠OBP = 90° (raaklyn ⊥ radius).</span></div><div class="example-step"><span class="step-num">3</span><span>∠OAP + ∠OBP = 180°, en hierdie is teenoorstaande hoeke van OAPB.</span></div><div class="example-step"><span class="step-num">4</span><span>Dus is OAPB ’n koordevierhoek (teenoorst ∠e supplementêr).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Bewys met ’n parallelle lyn: TA is ’n raaklyn by A en TA ∥ BC. Bewys dat AB = AC</div><div class="mf-fig" data-fig='{"t":"geo","w":220,"h":200,"view":[-4.3,-3.6,4.3,3.9],"pts":{"O":[0,0],"A":[0,3],"B":[-2.598,-1.5],"C":[2.598,-1.5],"S":[-4,3],"T":[4,3]},"circ":[["O",3]],"nolab":["O","S"],"seg":[["S","T","ac"],["A","B"],["A","C"],["B","C"]],"par":[["A","T"],["B","C"]],"ang":[["T","A","C","","gn",18],["A","C","B","","gn",18],["C","B","A","","gn",18]],"lab":{"A":"n","T":"n","B":"sw","C":"se"}}'></div><div class="example-step"><span class="step-num">1</span><span>∠TAC = ∠ACB (verwisselende ∠e; TA ∥ BC).</span></div><div class="example-step"><span class="step-num">2</span><span>∠TAC = ∠ABC (raaklyn-koordstelling).</span></div><div class="example-step"><span class="step-num">3</span><span>Dus ∠ACB = ∠ABC, en AB = AC (sye teenoor gelyke ∠e).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Ekstra, buite KABV: ’n raaklyn en ’n sekans. PT = 6 cm en PA = 4 cm</div><div class="mf-fig" data-fig='{"t":"geo","w":270,"h":190,"view":[-0.6,-1.8,10,5],"pts":{"P":[0,0],"A":[4,0],"B":[9,0],"O":[6.5,1.658],"T":[4.536,3.927]},"circ":[["O",3]],"nolab":["O"],"seg":[["P","B"],["P","T","ac"]],"lab":{"P":"w","A":"sw","B":"se","T":"nw"},"txt":[[1.6,2.2,"6","ac","end"],[2,-0.75,"4","len"]]}'></div><div class="example-step"><span class="step-num">1</span><span>Die reël is PT² = PA × PB, met albei lengtes vanaf P gemeet.</span></div><div class="example-step"><span class="step-num">2</span><span>36 = 4 × PB, dus PB = 9 cm.</span></div><div class="example-step"><span class="step-num">3</span><span>AB = PB − PA = 9 − 4 = 5 cm.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Ekstra, buite KABV:</strong> die reëls vir snydende koorde (PA × PB = PC × PD) en vir ’n raaklyn en ’n sekans (PT² = PA × PB) is nie in die Graad 11 KABV-plan nie. Dit is goeie oefening, maar jou KABV-eksamen sal nie daarvoor vra nie.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Koord- & Raaklynberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Snydende koorde (PA × PB = PC × PD) of raaklyn-sekans (PT² = PQ × PR).</p>
@@ -289,7 +297,7 @@ MathMagician.registerChapter(8, {
       questions: [
         {
           type: "mc",
-          text: "Twee raaklyne vanaf buitepunt P raak die sirkel by A en B. As PA = 5 cm, dan is PB =",
+          text: "Twee raaklyne vanaf buitepunt P raak die sirkel by A en B. As PA = 5 cm, dan is PB =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":230,\"view\":[-3.9,-5.9303403868632945,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.23],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"},\"txt\":[[-2.9,-3.9,\"5 cm\",\"ac\",\"end\"]]}'></div>",
           options: ["5 cm", "10 cm", "2.5 cm", "Kan nie bepaal word nie"],
           answer: 0,
           topic: "Raaklynstellings & koordbewyse"
@@ -303,7 +311,7 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "mc",
-          text: "Koorde PQ en RS sny by T binne 'n sirkel. PT = 4, TQ = 9, RT = 6. Bereken TS.",
+          text: "Koorde PQ en RS sny by T binne 'n sirkel. PT = 4, TQ = 9, RT = 6. Bereken TS.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":230,\"h\":230,\"pts\":{\"O\":[0,0],\"T\":[0,-3.2],\"P\":[-2.495,-6.326],\"Q\":[5.616,3.835],\"R\":[-6,-3.2],\"S\":[6,-3.2]},\"circ\":[[\"O\",6.8]],\"nolab\":[\"O\"],\"seg\":[[\"P\",\"Q\",\"ac\"],[\"R\",\"S\",\"hl\"]],\"lab\":{\"T\":\"se\",\"P\":\"s\",\"Q\":\"n\",\"R\":\"w\",\"S\":\"e\"},\"txt\":[[-1.6475,-4.763,\"4\",\"ac\",\"end\"],[2.408,0.7175000000000004,\"9\",\"ac\",\"end\"],[-3.6,-2.8,\"6\",\"hl\"]]}'></div>",
           options: ["6", "8", "4", "12"],
           answer: 0,
           topic: "Raaklynstellings & koordbewyse"
@@ -324,17 +332,17 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "PA en PB is raaklyne vanaf buitepunt P na 'n sirkel met middelpunt O, en raak die sirkel by A en B. ∠APB = 50°. Bereken ∠AOB. (Wenk: OAPB het twee regte hoeke, by A en B.)",
-          answer: "130",
+          text: "PA en PB is raaklyne vanaf buitepunt P na 'n sirkel met middelpunt O, en raak die sirkel by A en B. ∠APB = 70°. Bereken ∠AOB. (Wenk: OAPB het twee regte hoeke, by A en B.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":240,\"view\":[-3.9,-5.9303403868632945,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.23],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"],[\"O\",\"A\",\"mu dash\"],[\"O\",\"B\",\"mu dash\"]],\"ang\":[[\"A\",\"P\",\"B\",\"70°\",\"gn\",20],[\"B\",\"O\",\"A\",\"?\",\"or\",12]],\"ra\":[[\"O\",\"A\",\"P\"],[\"O\",\"B\",\"P\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"}}'></div>",
+          answer: "110",
           topic: "Raaklynstellings & koordbewyse"
         },
         {
           type: "input",
-          text: "Vanaf buitepunt P raak raaklyn PT = 12 cm 'n sirkel by T. Sekans PAB (A nader aan P) sny die sirkel met PA = 8 cm. Gebruik PT² = PA × PB om die lengte van AB te bereken.",
+          text: "Vanaf buitepunt P raak raaklyn PT = 12 cm 'n sirkel by T. Sekans PAB (A nader aan P) sny die sirkel met PA = 8 cm. Gebruik PT² = PA × PB om die lengte van AB te bereken.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":210,\"view\":[-1.6,-4.7,18.8,8.4],\"pts\":{\"P\":[0,0],\"A\":[8,0],\"B\":[18,0],\"O\":[13,0],\"T\":[11.077,4.615]},\"circ\":[[\"O\",5]],\"nolab\":[\"O\"],\"seg\":[[\"P\",\"B\"],[\"P\",\"T\",\"ac\"]],\"lab\":{\"P\":\"s\",\"A\":\"sw\",\"B\":\"se\",\"T\":\"n\"},\"txt\":[[5,3,\"12 cm\",\"ac\",\"end\"],[4,-1.4,\"8 cm\",\"len\"]]}'></div>",
           answer: "10",
           topic: "Raaklynstellings & koordbewyse"
         },
-        { type: "input", text: "Raaklyne PA en PB word vanaf 'n buitepunt P aan 'n sirkel met middelpunt O getrek. ∠APB = 40° en C is 'n punt op die groot boog AB. Bereken ∠ACB. (°)", answer: "70", topic: "Raaklynstellings & koordbewyse" },
+        { type: "input", text: "Raaklyne PA en PB word vanaf 'n buitepunt P aan 'n sirkel met middelpunt O getrek. ∠APB = 40° en C is 'n punt op die groot boog AB. Bereken ∠ACB. (°)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":300,\"view\":[-3.9,-9.47141320048926,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-8.771],\"A\":[-2.819,-1.026],\"B\":[2.819,-1.026],\"C\":[0.785,2.895]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"],[\"A\",\"C\"],[\"B\",\"C\"]],\"ang\":[[\"A\",\"P\",\"B\",\"40°\",\"gn\",30],[\"A\",\"C\",\"B\",\"?\",\"or\",18]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"s\",\"C\":\"n\"}}'></div>", answer: "70", topic: "Raaklynstellings & koordbewyse" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":220,\"view\":[-3.9,-5.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.2],\"A\":[-2.4504,-1.7308],\"B\":[2.4504,-1.7308]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"],[\"O\",\"A\",\"mu dash\"],[\"O\",\"B\",\"mu dash\"],[\"O\",\"P\"]],\"ra\":[[\"O\",\"A\",\"P\"],[\"O\",\"B\",\"P\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"}}'></div>PA en PB is raaklyne aan die sirkel met middelpunt O, wat dit by A en B raak. Bewys dat OP ∠APB halveer.", answer: "proof", steps: [{"s":"∠OAP = ∠OBP = 90°","r":"tanrad"},{"s":"OA = OB","r":"radii"},{"s":"OP = OP","r":"common"},{"s":"△OAP ≡ △OBP","r":"RHS","d":[0,1,2]},{"s":"∠APO = ∠BPO","r":"congr","d":[3]}], extra: ["OA = AP","∠AOB = 2∠APB"], reasons: ["tanrad","radii","common","RHS","SAS","congr","tanchord","isos"], topic: "Raaklynstellings & koordbewyse" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":200,\"view\":[-4.3,-3.6,4.3,3.9],\"pts\":{\"O\":[0,0],\"A\":[0,3],\"B\":[-2.598,-1.5],\"C\":[2.598,-1.5],\"S\":[-4,3],\"T\":[4,3]},\"circ\":[[\"O\",3]],\"nolab\":[\"O\"],\"seg\":[[\"S\",\"T\",\"ac\"],[\"A\",\"B\"],[\"A\",\"C\"],[\"B\",\"C\"]],\"tick\":[[\"A\",\"B\",1],[\"A\",\"C\",1]],\"ang\":[[\"T\",\"A\",\"C\",\"\",\"gn\",18]],\"lab\":{\"A\":\"n\",\"T\":\"n\",\"S\":\"n\",\"B\":\"sw\",\"C\":\"se\"}}'></div>TA is 'n raaklyn aan die sirkel by A. B en C lê op die sirkel met AB = AC. Bewys dat TA ∥ BC.", answer: "proof", steps: [{"s":"AB = AC","r":"given"},{"s":"∠ABC = ∠ACB","r":"isos","d":[0]},{"s":"∠TAC = ∠ABC","r":"tanchord"},{"s":"∠TAC = ∠ACB","r":"above","d":[1,2]},{"s":"TA ∥ BC","r":"altconv","d":[3]}], extra: ["∠TAC = ∠BAC","∠TAC = ∠ACB = 90°"], reasons: ["given","isos","tanchord","tanrad","sameseg","alt","altconv","above"], topic: "Raaklynstellings & koordbewyse" }
       ]
@@ -377,6 +385,7 @@ MathMagician.registerChapter(8, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Enige twee van {radius, half-koord, afstand vanaf middelpunt} bepaal die derde via Pythagoras — identifiseer watter twee jy gegee is, en los dan die onbekende op.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee parallelle koorde van 24 cm en 18 cm in ’n sirkel met radius 15 cm. Hoe ver is hulle uitmekaar?</div><div class="mf-fig" data-fig='{"t":"geo","w":230,"h":230,"pts":{"O":[0,0],"A":[-12,9],"B":[12,9],"C":[-9,-12],"D":[9,-12],"M":[0,9],"N":[0,-12]},"circ":[["O",15]],"seg":[["A","B","ac"],["C","D","ac"],["M","N","mu dash"],["O","B","mu dash",null,"15"],["O","D","mu dash",null,"15"]],"ra":[["B","M","O"],["D","N","O"]],"dots":["O"],"nolab":["A","B","C","D","M","N"],"lab":{"O":"w"},"txt":[[-6,10,"24","ac"],[-4.6,-11,"18","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>Eerste koord: die helfte is 12 cm. d = √(15² − 12²) = √81 = 9 cm van die middelpunt af.</span></div><div class="example-step"><span class="step-num">2</span><span>Tweede koord: die helfte is 9 cm. d = √(15² − 9²) = √144 = 12 cm van die middelpunt af.</span></div><div class="example-step"><span class="step-num">3</span><span>Aan weerskante van die middelpunt, tel op: 9 + 12 = 21 cm.</span></div><div class="example-step"><span class="step-num">4</span><span>Aan dieselfde kant van die middelpunt, trek af: 12 − 9 = 3 cm.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Koord–Radius–Afstand-oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer enige twee van radius r, koordlengte c, afstand d vanaf die middelpunt in — los op vir die derde met r² = d² + (c/2)².</p>
@@ -425,14 +434,14 @@ MathMagician.registerChapter(8, {
       questions: [
         {
           type: "mc",
-          text: "'n Koord met lengte 30 mm is 8 mm vanaf die middelpunt. Die radius is:",
+          text: "'n Koord met lengte 30 mm is 8 mm vanaf die middelpunt. Die radius is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.647,-1.412],\"B\":[2.647,-1.412],\"M\":[0,-1.412]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"8\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-1.4,-2.3,\"30\",\"ac\"]]}'></div>",
           options: ["17 mm", "34 mm", "23 mm", "15 mm"],
           answer: 0,
           topic: "Koord-, radius- en afstandberekeninge"
         },
         {
           type: "input",
-          text: "Radius = 13 cm. 'n Koord is 5 cm vanaf die middelpunt. Bereken die lengte van die koord (cm).",
+          text: "Radius = 13 cm. 'n Koord is 5 cm vanaf die middelpunt. Bereken die lengte van die koord (cm).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.769,-1.154],\"B\":[2.769,-1.154],\"M\":[0,-1.154]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"5\"],[\"O\",\"B\",\"mu dash\",null,\"13\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"}}'></div>",
           answer: "24",
           topic: "Koord-, radius- en afstandberekeninge"
         },
@@ -445,7 +454,7 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "'n Sirkel het radius 10 cm. Bereken die afstand vanaf die middelpunt na 'n koord met lengte 12 cm (tot 1 desimale plek).",
+          text: "'n Sirkel het radius 10 cm. Bereken die afstand vanaf die middelpunt na 'n koord met lengte 12 cm (tot 1 desimale plek).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-1.8,-2.4],\"B\":[1.8,-2.4],\"M\":[0,-2.4]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"?\"],[\"O\",\"B\",\"mu dash\",null,\"10\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-1,-2.1,\"12\",\"ac\"]]}'></div>",
           answer: "8.0",
           altAnswers: ["8"],
           topic: "Koord-, radius- en afstandberekeninge"
@@ -459,13 +468,13 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "Twee parallelle koorde AB = 16 cm en CD = 12 cm lê aan dieselfde kant van middelpunt O van 'n sirkel met radius 10 cm. Bereken die afstand tussen die twee koorde.",
+          text: "Twee parallelle koorde AB = 16 cm en CD = 12 cm lê aan dieselfde kant van middelpunt O van 'n sirkel met radius 10 cm. Bereken die afstand tussen die twee koorde.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":220,\"pts\":{\"O\":[0,0],\"A\":[-8,6],\"B\":[8,6],\"C\":[-6,8],\"D\":[6,8]},\"circ\":[[\"O\",10]],\"seg\":[[\"A\",\"B\",\"ac\"],[\"C\",\"D\",\"ac\"],[\"O\",\"B\",\"mu dash\",null,\"10\"]],\"dots\":[\"O\"],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"nw\",\"D\":\"ne\",\"O\":\"w\"}}'></div>",
           answer: "2",
           topic: "Koord-, radius- en afstandberekeninge"
         },
         {
           type: "input",
-          text: "'n Sirkelvormige dam het deursnee 34 m. 'n Reguit houtbrug (a koord) kruis die dam met sy twee uiteindes 30 m uitmekaar. Bereken die loodregte afstand vanaf die middelpunt van die dam na die brug, in meter.",
+          text: "'n Sirkelvormige dam het deursnee 34 m. 'n Reguit houtbrug (a koord) kruis die dam met sy twee uiteindes 30 m uitmekaar. Bereken die loodregte afstand vanaf die middelpunt van die dam na die brug, in meter.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.647,-1.412],\"B\":[2.647,-1.412],\"M\":[0,-1.412]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"?\"],[\"O\",\"B\",\"mu dash\",null,\"17 m\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-0.9,-2.2,\"30 m\",\"ac\"]]}'></div>",
           answer: "8",
           topic: "Koord-, radius- en afstandberekeninge"
         },
@@ -515,6 +524,8 @@ MathMagician.registerChapter(8, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Gee altyd die rede in die standaard verkorte vorm wat jou onderwyser/nasiener verwag — 'n korrekte hoek sonder 'n rede verloor gewoonlik punte.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Bewys met x: O is die middelpunt en ∠OAB = x. Bewys dat ∠ACB = 90° − x</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"view":[-3.9,-3.9,3.9,3.9],"pts":{"O":[0,0],"A":[-2.598,-1.5],"B":[2.598,-1.5],"C":[-0.521,2.954]},"circ":[["O",3]],"dots":["O"],"seg":[["C","A"],["C","B"],["A","B"],["O","A","ac"],["O","B","ac"]],"ang":[["O","A","B","x","hl",24],["A","C","B","?","gn",18]],"nolab":[],"lab":{"A":"sw","B":"se","C":"n","O":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>OA = OB (radiusse), dus ∠OBA = x (∠e teenoor gelyke sye).</span></div><div class="example-step"><span class="step-num">2</span><span>∠AOB = 180° − 2x (som van ∠e van △).</span></div><div class="example-step"><span class="step-num">3</span><span>∠ACB = ½∠AOB = 90° − x (∠ by middelpunt = 2 × ∠ by omtrek).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee kort meetkundeprobleme</div><div class="example-step"><span class="step-num">1</span><span>Die hoeklyne van koordevierhoek ABCD ontmoet by E. ∠BAC = 30° en ∠ABD = 50°. In △ABE is ∠BEC = 30° + 50° = 80° (buite ∠ van △).</span></div><div class="example-step"><span class="step-num">2</span><span>ABCD is ’n koordevierhoek met ∠A = 2y + 10° en ∠C = 3y. Dan is 2y + 10° + 3y = 180° (teenoorst ∠e van koordevierhoek).</span></div><div class="example-step"><span class="step-num">3</span><span>5y = 170°, dus y = 34°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Hoekjagtery-vraagstuk-deurloop</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die middelpuntshoek Ô in (in terme van 'n veranderlike x, as 'n aantal grade per eenheid x) om 'n volledige gekettingde vraagstuk stap-vir-stap opgelos te sien.</p>
@@ -565,7 +576,7 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "ABCD is 'n koordevierhoek met ∠A = 3y en ∠C = 2y + 30°. Los op vir y.",
+          text: "ABCD is 'n koordevierhoek met ∠A = 3y en ∠C = 2y + 30°. Los op vir y.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":310,\"h\":230,\"view\":[-6.6,-3.9,6.6,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.898,-0.776],\"B\":[1.5,-2.598],\"C\":[2.898,0.776],\"D\":[-0.776,2.898]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"ang\":[[\"B\",\"A\",\"D\",\"\",\"gn\",16],[\"D\",\"C\",\"B\",\"\",\"or\",16]],\"nolab\":[\"O\"],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"e\",\"D\":\"n\"},\"txt\":[[-3.5,-1.7,\"3y\",\"gn\",\"end\"],[3.4,1.6,\"2y + 30°\",\"or\",\"start\"]]}'></div>",
           answer: "30",
           topic: "Sirkelmeetkunde-vraagstukke"
         },
@@ -578,20 +589,20 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "mc",
-          text: "PT is 'n raaklyn by T, en TA is 'n koord. As die raaklyn-koordhoek by T 48° is, is die ingeskrewe hoek in die tussensegment:",
+          text: "PT is 'n raaklyn by T, en TA is 'n koord. As die raaklyn-koordhoek by T 48° is, is die ingeskrewe hoek in die tussensegment:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"T\":[0,-3],\"A\":[2.719,1.268],\"B\":[-2.819,1.026],\"P\":[3.7,-3],\"S\":[-3.7,-3]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"S\",\"P\",\"ac\"],[\"T\",\"A\"],[\"T\",\"B\"],[\"A\",\"B\"]],\"ang\":[[\"P\",\"T\",\"A\",\"48°\",\"gn\",20],[\"T\",\"B\",\"A\",\"?\",\"or\",18]],\"nolab\":[\"O\",\"B\",\"S\"],\"lab\":{\"T\":\"s\",\"A\":\"ne\",\"B\":\"w\",\"P\":\"s\"}}'></div>",
           options: ["48°", "96°", "132°", "42°"],
           answer: 0,
           topic: "Sirkelmeetkunde-vraagstukke"
         },
         {
           type: "input",
-          text: "In 'n vraagstuk is ∠BAC = 40° (hoek by omtrek op boog BC) en ∠ACD = 25° (hoek by omtrek op boog AD, met ABCD 'n koordevierhoek en diagonale wat binne ontmoet). Gebruik die buitehoek van die driehoek wat deur die diagonale gevorm word om die hoek tussen koorde AC en BD te bereken, aan die kant wat ∠BAC en ∠ACD bevat (d.w.s. die buitehoek van die gevormde driehoek).",
+          text: "In 'n vraagstuk is ∠BAC = 40° (hoek by omtrek op boog BC) en ∠ACD = 25° (hoek by omtrek op boog AD, met ABCD 'n koordevierhoek en diagonale wat binne ontmoet). Gebruik die buitehoek van die driehoek wat deur die diagonale gevorm word om die hoek tussen koorde AC en BD te bereken, aan die kant wat ∠BAC en ∠ACD bevat (d.w.s. die buitehoek van die gevormde driehoek).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":240,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.598,1.5],\"B\":[-1.928,-2.298],\"C\":[1.928,-2.298],\"D\":[-0.521,2.954]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"hl\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",26],[\"A\",\"C\",\"D\",\"25°\",\"or\",34]],\"nolab\":[\"O\"],\"lab\":{\"A\":\"nw\",\"B\":\"sw\",\"C\":\"se\",\"D\":\"n\"}}'></div>",
           answer: "65",
           topic: "Sirkelmeetkunde-vraagstukke"
         },
         {
           type: "input",
-          text: "PQ is 'n deursnee van 'n sirkel met middelpunt O, en R is 'n punt op die sirkel sodat PR = RQ. As ∠RPQ = 2y, bepaal die waarde van y. (Wenk: kombineer die halfsirkelstelling met die gelykbenige driehoek PRQ.)",
+          text: "PQ is 'n deursnee van 'n sirkel met middelpunt O, en R is 'n punt op die sirkel sodat PR = RQ. As ∠RPQ = 2y, bepaal die waarde van y. (Wenk: kombineer die halfsirkelstelling met die gelykbenige driehoek PRQ.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[-3,0],\"Q\":[3,0],\"R\":[0,3]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"Q\",\"ac\"],[\"P\",\"R\"],[\"R\",\"Q\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"2y\",\"gn\",24]],\"tick\":[[\"P\",\"R\",1],[\"R\",\"Q\",1]],\"nolab\":[],\"lab\":{\"P\":\"w\",\"Q\":\"e\",\"R\":\"n\",\"O\":\"s\"}}'></div>",
           answer: "22.5",
           altAnswers: ["22,5"],
           topic: "Sirkelmeetkunde-vraagstukke"
@@ -629,7 +640,7 @@ MathMagician.registerChapter(8, {
     questions: [
       {
         number: 1,
-        text: "O is die middelpunt van die sirkel. A, B, C, D is punte op die sirkel. ∠AOB = 136°.",
+        text: "O is die middelpunt van die sirkel. A, B, C, D is punte op die sirkel. ∠AOB = 136°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":230,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.782,-1.124],\"B\":[2.782,-1.124],\"C\":[2.984,-0.314],\"D\":[-0.261,2.989]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"O\",\"A\",\"ac\"],[\"O\",\"B\",\"ac\"],[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"mu\"]],\"ang\":[[\"A\",\"O\",\"B\",\"\",\"hl\",13]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"e\",\"D\":\"n\",\"O\":\"n\"},\"txt\":[[0,-2.1,\"136°\",\"hl\"]]}'></div>",
         parts: [
           { label: "a", text: "Bereken ∠ACB. Gee 'n rede.", marks: 2 },
           { label: "b", text: "As ABCD 'n koordevierhoek is en ∠ABC = 104°, bereken ∠ADC.", marks: 2 },
@@ -638,7 +649,7 @@ MathMagician.registerChapter(8, {
       },
       {
         number: 2,
-        text: "Bewys dat die hoek wat deur 'n deursnee by die omtrek onderspan word, 90° is. (Gebruik die stelling dat die middelpuntshoek dubbel die omtrekshoek is.)",
+        text: "Bewys dat die hoek wat deur 'n deursnee by die omtrek onderspan word, 90° is. (Gebruik die stelling dat die middelpuntshoek dubbel die omtrekshoek is.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-3,0],\"B\":[3,0],\"C\":[1.5,2.598]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\"],[\"A\",\"C\"],[\"C\",\"B\"]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"ne\",\"O\":\"s\"}}'></div>",
         parts: [
           { label: "a", text: "Stel die gegewe inligting duidelik.", marks: 1 },
           { label: "b", text: "Skryf die volledige bewys.", marks: 5 }
@@ -646,9 +657,9 @@ MathMagician.registerChapter(8, {
       },
       {
         number: 3,
-        text: "In die figuur is PT 'n raaklyn aan die sirkel by T, en PQR is 'n sekans. PT = 8 cm en PQ = 4 cm.",
+        text: "In die figuur is PT 'n raaklyn aan die sirkel by T, en PQR is 'n sekans. PT = 8 cm en PQ = 4 cm.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":220,\"view\":[-1.6,-4.6,17.6,9.6],\"pts\":{\"P\":[0,0],\"Q\":[4,0],\"R\":[16,0],\"O\":[10,2.5],\"T\":[4.8,6.4]},\"circ\":[[\"O\",6.5]],\"nolab\":[\"O\"],\"seg\":[[\"P\",\"R\"],[\"P\",\"T\",\"ac\"]],\"lab\":{\"P\":\"w\",\"Q\":\"ne\",\"R\":\"se\",\"T\":\"nw\"},\"txt\":[[1.9,3.8000000000000003,\"8 cm\",\"ac\",\"end\"],[1.6,-1.6,\"4 cm\",\"len\"]]}'></div>",
         parts: [
-          { label: "a", text: "Gebruik die raaklyn-sekansverwantskap PT² = PQ × PR om PR te bereken.", marks: 3 },
+          { label: "a", text: "(Ekstra, buite KABV) Gebruik die raaklyn-sekansverwantskap PT² = PQ × PR om PR te bereken.", marks: 3 },
           { label: "b", text: "Bereken QR.", marks: 1 }
         ]
       },

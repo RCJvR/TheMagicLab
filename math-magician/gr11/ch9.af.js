@@ -22,7 +22,7 @@ MathMagician.registerChapter(9, {
               Die bate verloor elke jaar dieselfde randwaarde.<br><br>
               <strong>Verminderende-saldo- (saamgestelde) waardevermindering:</strong><br>
               <span class="math">A = P(1 − i)ⁿ</span><br>
-              Die bate verloor elke jaar dieselfde <em>persentasie</em> van sy huidige waarde. Altyd > reguitlyn vir dieselfde koers.
+              Die bate verloor elke jaar dieselfde <em>persentasie</em> van sy huidige waarde. Ná meer as een jaar is die waarde hoër as met reguitlyn-waardevermindering teen dieselfde koers. (Ná een jaar is hulle gelyk.)
             </p>
           </div>
 
@@ -44,6 +44,9 @@ MathMagician.registerChapter(9, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal ’n reguitlynkoers: R90 000 daal in 4 jaar tot R54 000</div><div class="example-step"><span class="step-num">1</span><span>54 000 = 90 000(1 − 4i), dus 1 − 4i = 0,6.</span></div><div class="example-step"><span class="step-num">2</span><span>4i = 0,4, dus i = 0,1. Die koers is 10% per jaar.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal ’n verminderende-saldo-koers: R80 000 daal in 3 jaar tot R40 960</div><div class="example-step"><span class="step-num">1</span><span>40 960 = 80 000(1 − i)³, dus (1 − i)³ = 0,512.</span></div><div class="example-step"><span class="step-num">2</span><span>1 − i = ∛0,512 = 0,8.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 0,2, dus is die koers 20% per jaar.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die jaar deur te probeer: R100 000 teen 20% per jaar op die verminderende saldo. Wanneer is dit vir die eerste keer onder R40 000?</div><div class="example-step"><span class="step-num">1</span><span>Probeer n = 4: 100 000 × 0,8⁴ = 40 960. Dit is nog bo R40 000.</span></div><div class="example-step"><span class="step-num">2</span><span>Probeer n = 5: 100 000 × 0,8⁵ = 32 768. Dit is onder R40 000.</span></div><div class="example-step"><span class="step-num">3</span><span>Die antwoord is ná 5 jaar.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Waardeverminderingsberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Vergelyk reguitlyn- en verminderende-saldo-waardevermindering langs mekaar.</p>
@@ -79,7 +82,7 @@ MathMagician.registerChapter(9, {
             })();
             </script>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: ’n Motor wat vir R250 000 gekoop is, depresieer teen 15% p.j.</div><div class="example-step"><span class="step-num">1</span><span>Verminderende saldo ná 5 jaar: A = 250 000(1 − 0,15)⁵ = R110 926.</span></div><div class="example-step"><span class="step-num">2</span><span>Reguitlyn ná 5 jaar: A = 250 000(1 − 0,15 × 5) = R62 500.</span></div><div class="example-step"><span class="step-num">3</span><span>Tyd vir die verminderende-saldo-waarde om te halveer: 0,85ⁿ = 0,5 → n = log 0,5 ÷ log 0,85 = 4,27 jaar.</span></div><div class="example-step"><span class="step-num">4</span><span>Die reguitlynwaarde bereik nul ná 1 ÷ 0,15 ≈ 6,7 jaar; verminderende saldo bereik nooit nul nie.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Gebruik A = P(1 − in) vir reguitlyn en A = P(1 − i)ⁿ vir verminderende saldo — lees die vraag noukeurig.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: ’n Trekker wat vir R300 000 gekoop is, depresieer teen 14% p.j.</div><div class="example-step"><span class="step-num">1</span><span>Verminderende saldo ná 5 jaar: A = 300 000(1 − 0,14)⁵ = R141 128.</span></div><div class="example-step"><span class="step-num">2</span><span>Reguitlyn ná 5 jaar: A = 300 000(1 − 0,14 × 5) = R90 000.</span></div><div class="example-step"><span class="step-num">3</span><span>Tyd vir die verminderende-saldo-waarde om te halveer: 0,86ⁿ = 0,5. Deur te probeer: 0,86⁴ = 0,547 en 0,86⁵ = 0,470, dus tussen 4 en 5 jaar. (Met logaritmes, ’n Graad 12-metode: n = log 0,5 ÷ log 0,86 = 4,60 jaar.)</span></div><div class="example-step"><span class="step-num">4</span><span>Die reguitlynwaarde bereik nul ná 1 ÷ 0,14 ≈ 7,1 jaar; verminderende saldo bereik nooit nul nie.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Gebruik A = P(1 − in) vir reguitlyn en A = P(1 − i)ⁿ vir verminderende saldo — lees die vraag noukeurig.</span></div>
         `
       },
       questions: [
@@ -92,7 +95,7 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "mc",
-          text: "Verminderende-saldo-waardevermindering gee altyd 'n _____ boekwaarde as reguitlyn vir dieselfde koers:",
+          text: "Ná meer as een jaar gee verminderende-saldo-waardevermindering 'n _____ boekwaarde as reguitlyn teen dieselfde koers:",
           options: ["Laer", "Hoër", "Gelyk", "Hang af van aantal jare"],
           answer: 1,
           topic: "Waardevermindering & tydlyne"
@@ -173,6 +176,8 @@ MathMagician.registerChapter(9, {
             <span class="math">i_eff = (1 + 0.12/12)¹² − 1 = (1.01)¹² − 1 ≈ 0.1268 = 12.68% p.j.</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Kwartaalliks saamgestel: R8 000 teen 6% p.j. vir 2 jaar</div><div class="example-step"><span class="step-num">1</span><span>Koers vir elke kwartaal: 0,06 ÷ 4 = 0,015. Aantal kwartale: 2 × 4 = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>A = 8 000 × 1,015⁸ = R9 011,94.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Watter een is beter: 10% p.j. maandeliks saamgestel, of 10,6% p.j. jaarliks saamgestel?</div><div class="example-step"><span class="step-num">1</span><span>Verander die eerste koers na ’n effektiewe koers: (1 + 0,10/12)¹² − 1 = 0,1047, dus is dit 10,47%.</span></div><div class="example-step"><span class="step-num">2</span><span>Die tweede koers is reeds effektief, want dit word een keer per jaar saamgestel: 10,6%.</span></div><div class="example-step"><span class="step-num">3</span><span>Die tweede een is beter met 10,6 − 10,47 = 0,13 persentasiepunte.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Nominale / Effektiewe Koers & Samestelling-berekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -318,6 +323,7 @@ MathMagician.registerChapter(9, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Behou ten minste 4-5 desimale plekke (of volle sakrekenaar-akkuraatheid) by elke tussenstadium — vroeë afronding veroorsaak dat die finale antwoord wegdryf.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee beleggings wat gelyk bly: watter koers, kwartaalliks saamgestel, pas by 6% p.j. maandeliks saamgestel?</div><div class="example-step"><span class="step-num">1</span><span>Vergelyk een kwartaal, wat 3 maande is. Maandeliks: (1 + 0,06/12)³ = 1,005³ = 1,015075.</span></div><div class="example-step"><span class="step-num">2</span><span>Kwartaalliks: 1 + i/4 = 1,015075, dus i/4 = 0,015075.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 4 × 0,015075 = 0,0603, dus is die koers 6,03% p.j. Die bedrag en die aantal jare maak nie saak nie.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Twee-Stadium-Tydlynberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Modelleer 'n belegging met een koersverandering (en 'n opsionele onttrekking/deposito by die veranderingspunt).</p>
@@ -417,10 +423,10 @@ MathMagician.registerChapter(9, {
         heading: "Oplos vir die tydperk n en die koers i",
         sub: "Hoofstuk 9 · Onderwerp 4",
         body: `
-          <p>Behalwe om A te bereken, vereis CAPS dat jy agteruit werk: gegewe A, P en i, vind n; of gegewe A, P en n, vind i. Dit gebruik onderskeidelik logaritmes en wortels.</p>
+          <p>Behalwe om A te bereken, moet jy agteruit kan werk: gegewe A, P en i, vind n; of gegewe A, P en n, vind i. Vir n kan jy waardes probeer, of logaritmes gebruik, wat KABV in Graad 12 leer. Vir i gebruik jy wortels.</p>
 
           <div class="def-box">
-            <div class="def-box-title">📖 Oplos vir n (met logaritmes)</div>
+            <div class="def-box-title">📖 Oplos vir n (met logaritmes: Graad 12-voorskou)</div>
             <p>
               Vanaf <span class="math">A = P(1 + i)ⁿ</span>:<br>
               <span class="math">A/P = (1 + i)ⁿ</span><br>
@@ -452,6 +458,10 @@ MathMagician.registerChapter(9, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir waardevermindering (verval), geld dieselfde log/wortel-tegnieke vir A = P(1 − i)ⁿ — vervang net (1 − i) in die plek van (1 + i).</span></div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Graad 12-voorskou:</strong> KABV leer logaritmes in Graad 12. In Graad 11 kan jy n bepaal deur te probeer, soos in die volgende voorbeeld. Gebruik logaritmes hier as ’n voorsprong, of om jou antwoord te toets.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal n deur te probeer: hoeveel volle jare vir R10 000 om R15 000 te bereik teen 8% p.j.?</div><div class="example-step"><span class="step-num">1</span><span>Ons wil hê 1,08ⁿ moet ten minste 15 000 ÷ 10 000 = 1,5 wees.</span></div><div class="example-step"><span class="step-num">2</span><span>1,08⁵ = 1,469. Dit is te klein.</span></div><div class="example-step"><span class="step-num">3</span><span>1,08⁶ = 1,587. Dit is genoeg, dus duur dit 6 volle jare.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal ’n depresiasiekoers: R400 000 daal in 5 jaar tot R250 000</div><div class="example-step"><span class="step-num">1</span><span>250 000 = 400 000(1 − i)⁵, dus (1 − i)⁵ = 0,625.</span></div><div class="example-step"><span class="step-num">2</span><span>1 − i = 0,625^(1/5) = 0,9103.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 1 − 0,9103 = 0,0897, dus is die koers 8,97% per jaar.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vergelyk twee masjiene jaar vir jaar: A kos R200 000 en verloor 20% per jaar. B kos R150 000 en verloor 10% per jaar</div><div class="example-step"><span class="step-num">1</span><span>Ná 1 jaar: A = 200 000 × 0,8 = 160 000 en B = 150 000 × 0,9 = 135 000.</span></div><div class="example-step"><span class="step-num">2</span><span>Ná 2 jaar: A = 160 000 × 0,8 = 128 000 en B = 135 000 × 0,9 = 121 500.</span></div><div class="example-step"><span class="step-num">3</span><span>Ná 3 jaar: A = 128 000 × 0,8 = 102 400 en B = 121 500 × 0,9 = 109 350. A is nou minder werd, dus is die antwoord 3 jaar.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Los op vir n of i-berekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -587,7 +597,7 @@ MathMagician.registerChapter(9, {
           { label: "b", text: "Bereken die finale waarde na die volle 5 jaar.", marks: 3 }
         ]
       },
-      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Gee geldbedrae tot die naaste sent.", parts: [{ label: "a", text: "’n Motor wat vir R250 000 gekoop is, verminder in waarde teen 15% p.j. op die verminderende saldo. Bereken sy waarde ná 4 jaar.", marks: 3 }, { label: "b", text: "Bereken die motor se waarde ná 4 jaar as dit teen 15% p.j. op ’n reguitlynbasis in waarde verminder.", marks: 2 }, { label: "c", text: "Bereken die effektiewe jaarlikse rentekoers van 9% p.j., maandeliks saamgestel.", marks: 3 }, { label: "d", text: "R20 000 word teen 8% p.j., kwartaalliks saamgestel, belê. Ná 3 jaar word ’n verdere R5 000 gedeponeer. Bereken die totale waarde van die belegging 5 jaar ná die eerste deposito.", marks: 4 }, { label: "e", text: "Hoeveel jaar sal dit neem vir R10 000 om teen 7% p.j., jaarliks saamgestel, tot R18 000 te groei?", marks: 3 }] }
+      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Gee geldbedrae tot die naaste sent.", parts: [{ label: "a", text: "’n Motor wat vir R320 000 gekoop is, verminder in waarde teen 12% p.j. op die verminderende saldo. Bereken sy waarde ná 4 jaar.", marks: 3 }, { label: "b", text: "Bereken die motor se waarde ná 4 jaar as dit teen 12% p.j. op ’n reguitlynbasis in waarde verminder.", marks: 2 }, { label: "c", text: "Bereken die effektiewe jaarlikse rentekoers van 7% p.j., maandeliks saamgestel.", marks: 3 }, { label: "d", text: "R20 000 word teen 8% p.j., kwartaalliks saamgestel, belê. Ná 3 jaar word ’n verdere R5 000 gedeponeer. Bereken die totale waarde van die belegging 5 jaar ná die eerste deposito.", marks: 4 }, { label: "e", text: "Hoeveel jaar sal dit neem vir R10 000 om teen 7% p.j., jaarliks saamgestel, tot R18 000 te groei?", marks: 3 }] }
     ],
     answers: {
       1: {
@@ -604,7 +614,7 @@ MathMagician.registerChapter(9, {
         a: "A₃=30000(1.08)³≈30000×1.2597≈R37 791",
         b: "A₅=37791(1+0.10/2)⁴=37791(1.05)⁴≈37791×1.2155≈R45 936"
       },
-      4: { a: "A = 250 000(1 − 0,15)⁴ = R130 501,56", b: "A = 250 000(1 − 0,15 × 4) = R100 000,00", c: "i_eff = (1 + 0,09/12)¹² − 1 = 0,0938 = 9,38%", d: "20 000(1,02)²⁰ + 5 000(1,02)⁸ = 29 718,95 + 5 858,30 = R35 577,25", e: "18 000 = 10 000(1,07)ⁿ → 1,07ⁿ = 1,8 → n = log 1,8 / log 1,07 = 8,69 jaar" }
+      4: { a: "A = 320 000(1 − 0,12)⁴ = R191 902,52", b: "A = 320 000(1 − 0,12 × 4) = R166 400,00", c: "i_eff = (1 + 0,07/12)¹² − 1 = 0,0723 = 7,23%", d: "20 000(1,02)²⁰ + 5 000(1,02)⁸ = 29 718,95 + 5 858,30 = R35 577,25", e: "18 000 = 10 000(1,07)ⁿ → 1,07ⁿ = 1,8 → n = log 1,8 / log 1,07 = 8,69 jaar" }
     }
   }
 });

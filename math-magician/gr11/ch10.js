@@ -46,6 +46,8 @@ MathMagician.registerChapter(10, {
 <div class="mf-fig" data-fig='{"t":"tree","levels":[[["R","3/5"],["B","2/5"]],[["R",["2/4","3/4"]],["B",["2/4","1/4"]]]],"outcomes":["RR = 3/10","RB = 3/10","BR = 3/10","BB = 1/10"],"w":320,"cap":"Without replacement the second-stage probabilities change"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Independent or mutually exclusive? P(A) = 0,3 and P(B) = 0,6</div><div class="example-step"><span class="step-num">1</span><span>The rule for “or” is P(A or B) = P(A) + P(B) − P(A and B).</span></div><div class="example-step"><span class="step-num">2</span><span>Independent: P(A and B) = 0,3 × 0,6 = 0,18, so P(A or B) = 0,3 + 0,6 − 0,18 = 0,72.</span></div><div class="example-step"><span class="step-num">3</span><span>Mutually exclusive: they cannot happen together, so P(A and B) = 0 and P(A or B) = 0,3 + 0,6 = 0,9.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: At least one: a bag has 4 green and 2 yellow balls. Two are drawn without replacement</div><div class="example-step"><span class="step-num">1</span><span>“At least one green” is everything except “no green”.</span></div><div class="example-step"><span class="step-num">2</span><span>P(no green) = P(both yellow) = 2/6 × 1/5 = 2/30 = 1/15.</span></div><div class="example-step"><span class="step-num">3</span><span>P(at least one green) = 1 − 1/15 = 14/15.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Independence Test & Conditional Probability</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter P(A), P(B), and P(A∩B) — test independence and compute conditional probabilities.</p>
@@ -178,6 +180,9 @@ MathMagician.registerChapter(10, {
 <div class="mf-fig" data-fig='{"t":"venn","sets":["Sport","Music"],"vals":{"A":50,"AB":30,"B":30,"out":40},"S":"n = 150","cap":"The same information as the table, in a Venn diagram"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: With replacement: a bag has 4 red and 6 blue balls. One ball is drawn, put back, and a second is drawn</div><div class="mf-fig" data-fig='{"t":"tree","levels":[[["R","4/10"],["B","6/10"]],[["R",["4/10","4/10"]],["B",["6/10","6/10"]]]],"outcomes":["16/100","24/100","24/100","36/100"],"w":330,"cap":"With replacement the second-stage probabilities stay the same"}'></div><div class="example-step"><span class="step-num">1</span><span>The ball goes back, so there are 10 balls both times. The probabilities do not change.</span></div><div class="example-step"><span class="step-num">2</span><span>P(one of each colour) = P(RB) + P(BR) = 24/100 + 24/100 = 48/100.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find “both” from “at least one”: of 80 learners, 45 play chess, 38 swim and 70 do at least one</div><div class="example-step"><span class="step-num">1</span><span>45 + 38 = 83, but only 70 learners do at least one.</span></div><div class="example-step"><span class="step-num">2</span><span>The extra 83 − 70 = 13 learners were counted twice, so 13 do both.</span></div><div class="example-step"><span class="step-num">3</span><span>P(both) = 13/80 = 0,1625.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Extra, beyond CAPS: work backwards on a tree diagram</div><div class="example-step"><span class="step-num">1</span><span>Machine 1 makes 70% of the pens and 2% of them are faulty. Machine 2 makes 30% and 6% of them are faulty. A pen is faulty. What is the probability that machine 2 made it?</span></div><div class="example-step"><span class="step-num">2</span><span>Multiply along the branches: machine 1 and faulty = 0,7 × 0,02 = 0,014. Machine 2 and faulty = 0,3 × 0,06 = 0,018.</span></div><div class="example-step"><span class="step-num">3</span><span>All faulty pens: 0,014 + 0,018 = 0,032.</span></div><div class="example-step"><span class="step-num">4</span><span>Machine 2 made 0,018 out of the 0,032: 0,018 ÷ 0,032 = 0,563.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Contingency Table Independence Checker</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the four inner cell counts — the calculator fills the totals and tests independence.</p>
@@ -433,6 +438,8 @@ MathMagician.registerChapter(10, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>The fundamental counting principle is the foundation for factorial-based arrangements you'll extend further in Grade 12 (permutations and combinations).</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Fill the place with a rule first: how many 3-digit even numbers can you make from 1, 2, 3, 4 and 5 with no digit repeated?</div><div class="example-step"><span class="step-num">1</span><span>An even number ends in 2 or 4, so the last place has 2 choices.</span></div><div class="example-step"><span class="step-num">2</span><span>4 digits are left for the first place and then 3 for the second place.</span></div><div class="example-step"><span class="step-num">3</span><span>4 × 3 × 2 = 24 numbers.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Codes that must contain one letter: 3-letter codes from A, B, C and D with no repeats. How many contain A?</div><div class="example-step"><span class="step-num">1</span><span>A can stand in any of 3 places.</span></div><div class="example-step"><span class="step-num">2</span><span>The other two places are filled from B, C and D: 3 × 2 = 6 ways.</span></div><div class="example-step"><span class="step-num">3</span><span>3 × 6 = 18 codes.</span></div><div class="example-step"><span class="step-num">4</span><span>Arranging all the letters of a word works the same way. For a word with 4 different letters there are 4 × 3 × 2 × 1 = 24 ways. We write this as 4!.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Counting Principle Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the number of choices available at each stage (comma-separated) — get the total outcomes, with and without repetition.</p>
@@ -503,8 +510,8 @@ MathMagician.registerChapter(10, {
         },
         {
           type: "input",
-          text: "A 4-digit PIN (0-9, no repetition) is chosen at random. What is the probability it is exactly '1234' (as a fraction with denominator equal to the total number of PINs, give just the denominator)?",
-          answer: "5040",
+          text: "A 5-digit PIN (0-9, no repetition) is chosen at random. What is the probability it is exactly '12345' (as a fraction with denominator equal to the total number of PINs, give just the denominator)?",
+          answer: "30240",
           topic: "Fundamental counting principle"
         },
         {
@@ -548,10 +555,10 @@ MathMagician.registerChapter(10, {
         parts: [
           { label: "a", text: "Draw a tree diagram using this data and find P(Machine A AND defective).", marks: 3 },
           { label: "b", text: "Find the overall probability that a randomly selected bolt is defective.", marks: 3 },
-          { label: "c", text: "Given that a bolt is found to be defective, find the probability it came from Machine B (to 3 decimal places).", marks: 3 }
+          { label: "c", text: "(Extra, beyond CAPS) Given that a bolt is found to be defective, find the probability it came from Machine B (to 3 decimal places).", marks: 3 }
         ]
       },
-      { number: 4, text: "<strong>Exam-style question</strong> — Events A and B have P(A) = 0,4 and P(B) = 0,5.", parts: [{ label: "a", text: "If A and B are independent, calculate P(A and B) and P(A or B).", marks: 3 }, { label: "b", text: "If A and B were mutually exclusive instead, calculate P(A or B).", marks: 1 }, { label: "c", text: "A bag holds 5 red and 3 blue beads. Two beads are taken out one after the other without replacement. Use a tree diagram to calculate P(both red) and P(one of each colour).", marks: 5 }, { label: "d", text: "How many 4-digit codes can be made from the digits 0 to 9 if (i) digits may be repeated, (ii) no digit may be repeated?", marks: 3 }, { label: "e", text: "In how many different ways can the letters of the word MATHS be arranged?", marks: 2 }] }
+      { number: 4, text: "<strong>Exam-style question</strong> — Events A and B have P(A) = 0,4 and P(B) = 0,5.", parts: [{ label: "a", text: "If A and B are independent, calculate P(A and B) and P(A or B).", marks: 3 }, { label: "b", text: "If A and B were mutually exclusive instead, calculate P(A or B).", marks: 1 }, { label: "c", text: "A bag holds 6 red and 4 blue beads. Two beads are taken out one after the other without replacement. Use a tree diagram to calculate P(both red) and P(one of each colour).", marks: 5 }, { label: "d", text: "(Grade 12 preview) How many 5-digit codes can be made from the digits 0 to 9 if (i) digits may be repeated, (ii) no digit may be repeated?", marks: 3 }, { label: "e", text: "(Grade 12 preview) In how many different ways can the letters of the word MATHS be arranged?", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -571,7 +578,7 @@ MathMagician.registerChapter(10, {
         b: "P(defective)=0,6×0,05+0,4×0,08=0,03+0,032=0,062",
         c: "P(B|defective)=P(B∩defective)/P(defective)=0,032/0,062≈0,516"
       },
-      4: { a: "P(A and B) = 0,4 × 0,5 = 0,2; P(A or B) = 0,4 + 0,5 − 0,2 = 0,7", b: "0,4 + 0,5 = 0,9", c: "P(RR) = 5/8 × 4/7 = 20/56 = 5/14; P(one of each) = 5/8 × 3/7 + 3/8 × 5/7 = 30/56 = 15/28", d: "(i) 10⁴ = 10 000 (ii) 10 × 9 × 8 × 7 = 5 040", e: "5! = 120" }
+      4: { a: "P(A and B) = 0,4 × 0,5 = 0,2; P(A or B) = 0,4 + 0,5 − 0,2 = 0,7", b: "0,4 + 0,5 = 0,9", c: "P(RR) = 6/10 × 5/9 = 30/90 = 1/3; P(one of each) = 6/10 × 4/9 + 4/10 × 6/9 = 48/90 = 8/15", d: "(i) 10⁵ = 100 000 (ii) 10 × 9 × 8 × 7 × 6 = 30 240", e: "5! = 120" }
     }
   }
 });

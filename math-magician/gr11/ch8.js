@@ -44,6 +44,9 @@ MathMagician.registerChapter(8, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A point on the minor arc: ∠AOB = 140° and D is on the short arc AB. Find ∠ADB</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"view":[-3.9,-3.9,3.9,3.9],"pts":{"O":[0,0],"A":[-2.819,-1.026],"B":[2.819,-1.026],"C":[0,3],"D":[0.776,-2.898]},"circ":[["O",3]],"dots":["O"],"seg":[["O","A","ac"],["O","B","ac"],["A","D"],["D","B"],["C","A","mu dash"],["C","B","mu dash"]],"ang":[["A","O","B","140°","hl",14],["B","D","A","?","or",14]],"nolab":[],"lab":{"A":"w","B":"e","C":"n","D":"s","O":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>Take any point C on the long arc. ∠ACB = ½ × 140° = 70° (∠ at centre = 2 × ∠ at circumference).</span></div><div class="example-step"><span class="step-num">2</span><span>ACBD is a cyclic quadrilateral, so ∠ADB = 180° − 70° = 110° (opp ∠s of cyclic quad).</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Equal chords:</strong> in a circle, equal chords subtend equal angles at the circumference. If AB = AD, the angles that AB and AD face at the circle are equal. The short reason is “equal chords; equal ∠s”.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A proof: ABCD is a cyclic quadrilateral with AB ∥ DC. Prove that ∠A = ∠B</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"view":[-3.9,-3.9,3.9,3.9],"pts":{"O":[0,0],"A":[-2.598,-1.5],"B":[2.598,-1.5],"C":[1.5,2.598],"D":[-1.5,2.598]},"circ":[["O",3]],"dots":[],"seg":[["A","B"],["B","C"],["C","D"],["D","A"]],"par":[["A","B"],["D","C"]],"nolab":["O"],"lab":{"A":"sw","B":"se","C":"ne","D":"nw"}}'></div><div class="example-step"><span class="step-num">1</span><span>∠A + ∠D = 180° (co-interior ∠s; AB ∥ DC).</span></div><div class="example-step"><span class="step-num">2</span><span>∠B + ∠D = 180° (opp ∠s of cyclic quad).</span></div><div class="example-step"><span class="step-num">3</span><span>Both sums are 180° and both contain ∠D, so ∠A = ∠B.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Circle Theorem Angle Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Choose a theorem, enter the known angle, and find the unknown.</p>
@@ -135,48 +138,48 @@ MathMagician.registerChapter(8, {
       questions: [
         {
           type: "mc",
-          text: "O is the centre. Arc AB subtends ∠AOB = 110° at centre. ∠ACB at circumference =",
+          text: "O is the centre. Arc AB subtends ∠AOB = 110° at centre. ∠ACB at circumference =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721],\"C\":[-0.261,2.989]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"O\",\"A\",\"ac\"],[\"O\",\"B\",\"ac\"],[\"C\",\"A\"],[\"C\",\"B\"]],\"ang\":[[\"A\",\"O\",\"B\",\"110°\",\"hl\",14],[\"A\",\"C\",\"B\",\"?\",\"gn\",20]],\"nolab\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\",\"O\":\"n\"}}'></div>",
           options: ["110°", "55°", "220°", "70°"],
           answer: 1,
           topic: "Circle theorems"
         },
         {
           type: "mc",
-          text: "ABCD is a cyclic quadrilateral. ∠A = 78°. Then ∠C =",
+          text: "ABCD is a cyclic quadrilateral. ∠A = 78°. Then ∠C =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.819,-1.026],\"B\":[1.5,-2.598],\"C\":[2.819,1.026],\"D\":[-1.026,2.819]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"ang\":[[\"B\",\"A\",\"D\",\"78°\",\"gn\",15],[\"D\",\"C\",\"B\",\"?\",\"or\",15]],\"nolab\":[\"O\"],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"e\",\"D\":\"n\"}}'></div>",
           options: ["78°", "102°", "156°", "282°"],
           answer: 1,
           topic: "Circle theorems"
         },
         {
           type: "mc",
-          text: "AB is a diameter. ∠ACB where C is on the circle equals:",
+          text: "AB is a diameter. ∠ACB where C is on the circle equals:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-3,0],\"B\":[3,0],\"C\":[1.721,2.457]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\"],[\"A\",\"C\"],[\"C\",\"B\"]],\"ang\":[[\"A\",\"C\",\"B\",\"?\",\"or\",16]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"ne\",\"O\":\"s\"}}'></div>",
           options: ["180°", "90°", "45°", "Depends on position of C"],
           answer: 1,
           topic: "Circle theorems"
         },
         {
           type: "mc",
-          text: "A tangent touches a circle at P. OP is a radius. The angle between OP and the tangent is:",
+          text: "A tangent touches a circle at P. OP is a radius. The angle between OP and the tangent is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-3],\"S\":[-3.7,-3],\"T\":[3.7,-3]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"S\",\"T\",\"ac\"],[\"O\",\"P\"]],\"ang\":[[\"T\",\"P\",\"O\",\"?\",\"or\",18]],\"nolab\":[\"S\",\"T\"],\"lab\":{\"P\":\"s\",\"O\":\"n\"}}'></div>",
           options: ["45°", "60°", "90°", "180°"],
           answer: 2,
           topic: "Circle theorems"
         },
         {
           type: "mc",
-          text: "Two angles inscribed in the same circle, both subtending arc PQ, are:",
+          text: "Two angles inscribed in the same circle, both subtending arc PQ, are:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[-2.457,-1.721],\"Q\":[2.457,-1.721],\"A\":[1.026,2.819],\"B\":[-1.721,2.457]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"P\"],[\"A\",\"Q\"],[\"B\",\"P\"],[\"B\",\"Q\"]],\"ang\":[[\"P\",\"A\",\"Q\",\"\",\"gn\",18],[\"P\",\"B\",\"Q\",\"\",\"or\",18]],\"nolab\":[\"O\"],\"lab\":{\"P\":\"sw\",\"Q\":\"se\",\"A\":\"n\",\"B\":\"nw\"}}'></div>",
           options: ["Supplementary", "Complementary", "Equal", "Related by factor of 2"],
           answer: 2,
           topic: "Circle theorems"
         },
         {
           type: "input",
-          text: "AB is a diameter of a circle, and C is a point on the circle with ∠BAC = 35°. Find ∠ABC.",
+          text: "AB is a diameter of a circle, and C is a point on the circle with ∠BAC = 35°. Find ∠ABC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-3,0],\"B\":[3,0],\"C\":[1.026,2.819]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\"],[\"A\",\"C\"],[\"C\",\"B\"]],\"ang\":[[\"B\",\"A\",\"C\",\"35°\",\"gn\",26],[\"C\",\"B\",\"A\",\"?\",\"or\",18]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"n\",\"O\":\"s\"}}'></div>",
           answer: "55",
           topic: "Circle theorems"
         },
         {
           type: "input",
-          text: "O is the centre of a circle. Chord AB subtends ∠AOB = 100° at the centre. D is a point on the minor arc AB. Find ∠ADB (the angle subtended by AB at D, on the minor arc).",
+          text: "O is the centre of a circle. Chord AB subtends ∠AOB = 100° at the centre. D is a point on the minor arc AB. Find ∠ADB (the angle subtended by AB at D, on the minor arc).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.298,-1.928],\"B\":[2.298,-1.928],\"D\":[0.776,-2.898]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"O\",\"A\",\"ac\"],[\"O\",\"B\",\"ac\"],[\"A\",\"D\"],[\"D\",\"B\"]],\"ang\":[[\"A\",\"O\",\"B\",\"100°\",\"hl\",14]],\"nolab\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"D\":\"s\",\"O\":\"n\"}}'></div>",
           answer: "130",
           topic: "Circle theorems"
         },
@@ -216,7 +219,7 @@ MathMagician.registerChapter(8, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Alternate segment theorem</div>
             <p>Tangent at A. Chord AB. Inscribed angle ACB in the alternate segment = 58°.<br>
-            Then the angle between the tangent and chord AB (on the same side as C) = 58°.</p>
+            Then the angle between the tangent and chord AB (on the other side of AB from C) = 58°.</p>
           </div>
 
           <div class="def-box">
@@ -229,6 +232,11 @@ MathMagician.registerChapter(8, {
             </p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>The converse of the tan-chord theorem:</strong> if the angle between a line and a chord equals the angle in the alternate segment, the line is a tangent to the circle. Use it when a question says “prove that this line is a tangent”.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A proof with two tangents: PA and PB touch the circle at A and B. Prove that OAPB is a cyclic quadrilateral</div><div class="mf-fig" data-fig='{"t":"geo","w":190,"h":220,"view":[-3.9,-5.9,3.9,3.9],"pts":{"O":[0,0],"P":[0,-5.2],"A":[-2.4504,-1.7308],"B":[2.4504,-1.7308]},"circ":[["O",3]],"dots":["O"],"seg":[["P","A","ac"],["P","B","ac"],["O","A"],["O","B"]],"ra":[["O","A","P"],["O","B","P"]],"lab":{"P":"s","A":"w","B":"e","O":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>∠OAP = 90° (tan ⊥ radius).</span></div><div class="example-step"><span class="step-num">2</span><span>∠OBP = 90° (tan ⊥ radius).</span></div><div class="example-step"><span class="step-num">3</span><span>∠OAP + ∠OBP = 180°, and these are opposite angles of OAPB.</span></div><div class="example-step"><span class="step-num">4</span><span>So OAPB is a cyclic quadrilateral (opp ∠s supplementary).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A proof with a parallel line: TA is a tangent at A and TA ∥ BC. Prove that AB = AC</div><div class="mf-fig" data-fig='{"t":"geo","w":220,"h":200,"view":[-4.3,-3.6,4.3,3.9],"pts":{"O":[0,0],"A":[0,3],"B":[-2.598,-1.5],"C":[2.598,-1.5],"S":[-4,3],"T":[4,3]},"circ":[["O",3]],"nolab":["O","S"],"seg":[["S","T","ac"],["A","B"],["A","C"],["B","C"]],"par":[["A","T"],["B","C"]],"ang":[["T","A","C","","gn",18],["A","C","B","","gn",18],["C","B","A","","gn",18]],"lab":{"A":"n","T":"n","B":"sw","C":"se"}}'></div><div class="example-step"><span class="step-num">1</span><span>∠TAC = ∠ACB (alternate ∠s; TA ∥ BC).</span></div><div class="example-step"><span class="step-num">2</span><span>∠TAC = ∠ABC (tan-chord theorem).</span></div><div class="example-step"><span class="step-num">3</span><span>So ∠ACB = ∠ABC, and AB = AC (sides opp equal ∠s).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Extra, beyond CAPS: a tangent and a secant. PT = 6 cm and PA = 4 cm</div><div class="mf-fig" data-fig='{"t":"geo","w":270,"h":190,"view":[-0.6,-1.8,10,5],"pts":{"P":[0,0],"A":[4,0],"B":[9,0],"O":[6.5,1.658],"T":[4.536,3.927]},"circ":[["O",3]],"nolab":["O"],"seg":[["P","B"],["P","T","ac"]],"lab":{"P":"w","A":"sw","B":"se","T":"nw"},"txt":[[1.6,2.2,"6","ac","end"],[2,-0.75,"4","len"]]}'></div><div class="example-step"><span class="step-num">1</span><span>The rule is PT² = PA × PB, with both lengths measured from P.</span></div><div class="example-step"><span class="step-num">2</span><span>36 = 4 × PB, so PB = 9 cm.</span></div><div class="example-step"><span class="step-num">3</span><span>AB = PB − PA = 9 − 4 = 5 cm.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Extra, beyond CAPS:</strong> the rules for intersecting chords (PA × PB = PC × PD) and for a tangent and a secant (PT² = PA × PB) are not in the Grade 11 CAPS plan. They are good practice, but your CAPS exam will not ask for them.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Chord & Tangent Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Intersecting chords (PA × PB = PC × PD) or tangent-secant (PT² = PQ × PR).</p>
@@ -289,7 +297,7 @@ MathMagician.registerChapter(8, {
       questions: [
         {
           type: "mc",
-          text: "Two tangents from external point P touch the circle at A and B. If PA = 5 cm, then PB =",
+          text: "Two tangents from external point P touch the circle at A and B. If PA = 5 cm, then PB =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":230,\"view\":[-3.9,-5.9303403868632945,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.23],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"},\"txt\":[[-2.9,-3.9,\"5 cm\",\"ac\",\"end\"]]}'></div>",
           options: ["5 cm", "10 cm", "2.5 cm", "Cannot determine"],
           answer: 0,
           topic: "Tangent theorems & chord proofs"
@@ -303,7 +311,7 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "mc",
-          text: "Chords PQ and RS intersect at T inside a circle. PT = 4, TQ = 9, RT = 6. Find TS.",
+          text: "Chords PQ and RS intersect at T inside a circle. PT = 4, TQ = 9, RT = 6. Find TS.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":230,\"h\":230,\"pts\":{\"O\":[0,0],\"T\":[0,-3.2],\"P\":[-2.495,-6.326],\"Q\":[5.616,3.835],\"R\":[-6,-3.2],\"S\":[6,-3.2]},\"circ\":[[\"O\",6.8]],\"nolab\":[\"O\"],\"seg\":[[\"P\",\"Q\",\"ac\"],[\"R\",\"S\",\"hl\"]],\"lab\":{\"T\":\"se\",\"P\":\"s\",\"Q\":\"n\",\"R\":\"w\",\"S\":\"e\"},\"txt\":[[-1.6475,-4.763,\"4\",\"ac\",\"end\"],[2.408,0.7175000000000004,\"9\",\"ac\",\"end\"],[-3.6,-2.8,\"6\",\"hl\"]]}'></div>",
           options: ["6", "8", "4", "12"],
           answer: 0,
           topic: "Tangent theorems & chord proofs"
@@ -324,17 +332,17 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "PA and PB are tangents from external point P to a circle with centre O, touching at A and B. ∠APB = 50°. Find ∠AOB. (Hint: OAPB has two right angles, at A and B.)",
-          answer: "130",
+          text: "PA and PB are tangents from external point P to a circle with centre O, touching at A and B. ∠APB = 70°. Find ∠AOB. (Hint: OAPB has two right angles, at A and B.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":240,\"view\":[-3.9,-5.9303403868632945,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.23],\"A\":[-2.457,-1.721],\"B\":[2.457,-1.721]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"],[\"O\",\"A\",\"mu dash\"],[\"O\",\"B\",\"mu dash\"]],\"ang\":[[\"A\",\"P\",\"B\",\"70°\",\"gn\",20],[\"B\",\"O\",\"A\",\"?\",\"or\",12]],\"ra\":[[\"O\",\"A\",\"P\"],[\"O\",\"B\",\"P\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"}}'></div>",
+          answer: "110",
           topic: "Tangent theorems & chord proofs"
         },
         {
           type: "input",
-          text: "From external point P, tangent PT = 12 cm touches a circle at T. Secant PAB (A nearer to P) cuts the circle with PA = 8 cm. Using PT² = PA × PB, find the length of AB.",
+          text: "From external point P, tangent PT = 12 cm touches a circle at T. Secant PAB (A nearer to P) cuts the circle with PA = 8 cm. Using PT² = PA × PB, find the length of AB.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":210,\"view\":[-1.6,-4.7,18.8,8.4],\"pts\":{\"P\":[0,0],\"A\":[8,0],\"B\":[18,0],\"O\":[13,0],\"T\":[11.077,4.615]},\"circ\":[[\"O\",5]],\"nolab\":[\"O\"],\"seg\":[[\"P\",\"B\"],[\"P\",\"T\",\"ac\"]],\"lab\":{\"P\":\"s\",\"A\":\"sw\",\"B\":\"se\",\"T\":\"n\"},\"txt\":[[5,3,\"12 cm\",\"ac\",\"end\"],[4,-1.4,\"8 cm\",\"len\"]]}'></div>",
           answer: "10",
           topic: "Tangent theorems & chord proofs"
         },
-        { type: "input", text: "Tangents PA and PB are drawn from an external point P to a circle with centre O. ∠APB = 40° and C is a point on the major arc AB. Find ∠ACB. (°)", answer: "70", topic: "Tangent theorems & chord proofs" },
+        { type: "input", text: "Tangents PA and PB are drawn from an external point P to a circle with centre O. ∠APB = 40° and C is a point on the major arc AB. Find ∠ACB. (°)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":300,\"view\":[-3.9,-9.47141320048926,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-8.771],\"A\":[-2.819,-1.026],\"B\":[2.819,-1.026],\"C\":[0.785,2.895]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"],[\"A\",\"C\"],[\"B\",\"C\"]],\"ang\":[[\"A\",\"P\",\"B\",\"40°\",\"gn\",30],[\"A\",\"C\",\"B\",\"?\",\"or\",18]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"s\",\"C\":\"n\"}}'></div>", answer: "70", topic: "Tangent theorems & chord proofs" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":220,\"view\":[-3.9,-5.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[0,-5.2],\"A\":[-2.4504,-1.7308],\"B\":[2.4504,-1.7308]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"A\",\"ac\"],[\"P\",\"B\",\"ac\"],[\"O\",\"A\",\"mu dash\"],[\"O\",\"B\",\"mu dash\"],[\"O\",\"P\"]],\"ra\":[[\"O\",\"A\",\"P\"],[\"O\",\"B\",\"P\"]],\"lab\":{\"P\":\"s\",\"A\":\"w\",\"B\":\"e\",\"O\":\"n\"}}'></div>PA and PB are tangents to the circle with centre O, touching it at A and B. Prove that OP bisects ∠APB.", answer: "proof", steps: [{"s":"∠OAP = ∠OBP = 90°","r":"tanrad"},{"s":"OA = OB","r":"radii"},{"s":"OP = OP","r":"common"},{"s":"△OAP ≡ △OBP","r":"RHS","d":[0,1,2]},{"s":"∠APO = ∠BPO","r":"congr","d":[3]}], extra: ["OA = AP","∠AOB = 2∠APB"], reasons: ["tanrad","radii","common","RHS","SAS","congr","tanchord","isos"], topic: "Tangent theorems & chord proofs" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":200,\"view\":[-4.3,-3.6,4.3,3.9],\"pts\":{\"O\":[0,0],\"A\":[0,3],\"B\":[-2.598,-1.5],\"C\":[2.598,-1.5],\"S\":[-4,3],\"T\":[4,3]},\"circ\":[[\"O\",3]],\"nolab\":[\"O\"],\"seg\":[[\"S\",\"T\",\"ac\"],[\"A\",\"B\"],[\"A\",\"C\"],[\"B\",\"C\"]],\"tick\":[[\"A\",\"B\",1],[\"A\",\"C\",1]],\"ang\":[[\"T\",\"A\",\"C\",\"\",\"gn\",18]],\"lab\":{\"A\":\"n\",\"T\":\"n\",\"S\":\"n\",\"B\":\"sw\",\"C\":\"se\"}}'></div>TA is a tangent to the circle at A. B and C lie on the circle with AB = AC. Prove that TA ∥ BC.", answer: "proof", steps: [{"s":"AB = AC","r":"given"},{"s":"∠ABC = ∠ACB","r":"isos","d":[0]},{"s":"∠TAC = ∠ABC","r":"tanchord"},{"s":"∠TAC = ∠ACB","r":"above","d":[1,2]},{"s":"TA ∥ BC","r":"altconv","d":[3]}], extra: ["∠TAC = ∠BAC","∠TAC = ∠ACB = 90°"], reasons: ["given","isos","tanchord","tanrad","sameseg","alt","altconv","above"], topic: "Tangent theorems & chord proofs" }
       ]
@@ -377,6 +385,7 @@ MathMagician.registerChapter(8, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Any two of {radius, half-chord, distance from centre} determine the third via Pythagoras — identify which two you're given, then solve for the unknown.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two parallel chords of 24 cm and 18 cm in a circle with radius 15 cm. How far apart are they?</div><div class="mf-fig" data-fig='{"t":"geo","w":230,"h":230,"pts":{"O":[0,0],"A":[-12,9],"B":[12,9],"C":[-9,-12],"D":[9,-12],"M":[0,9],"N":[0,-12]},"circ":[["O",15]],"seg":[["A","B","ac"],["C","D","ac"],["M","N","mu dash"],["O","B","mu dash",null,"15"],["O","D","mu dash",null,"15"]],"ra":[["B","M","O"],["D","N","O"]],"dots":["O"],"nolab":["A","B","C","D","M","N"],"lab":{"O":"w"},"txt":[[-6,10,"24","ac"],[-4.6,-11,"18","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>First chord: half is 12 cm. d = √(15² − 12²) = √81 = 9 cm from the centre.</span></div><div class="example-step"><span class="step-num">2</span><span>Second chord: half is 9 cm. d = √(15² − 9²) = √144 = 12 cm from the centre.</span></div><div class="example-step"><span class="step-num">3</span><span>On opposite sides of the centre, add: 9 + 12 = 21 cm.</span></div><div class="example-step"><span class="step-num">4</span><span>On the same side of the centre, subtract: 12 − 9 = 3 cm.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Chord–Radius–Distance Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter any two of radius r, chord length c, distance d from the centre — solve for the third using r² = d² + (c/2)².</p>
@@ -425,14 +434,14 @@ MathMagician.registerChapter(8, {
       questions: [
         {
           type: "mc",
-          text: "A chord of length 30 mm is 8 mm from the centre. The radius is:",
+          text: "A chord of length 30 mm is 8 mm from the centre. The radius is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.647,-1.412],\"B\":[2.647,-1.412],\"M\":[0,-1.412]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"8\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-1.4,-2.3,\"30\",\"ac\"]]}'></div>",
           options: ["17 mm", "34 mm", "23 mm", "15 mm"],
           answer: 0,
           topic: "Chord, radius & distance calculations"
         },
         {
           type: "input",
-          text: "Radius = 13 cm. A chord is 5 cm from the centre. Find the length of the chord (cm).",
+          text: "Radius = 13 cm. A chord is 5 cm from the centre. Find the length of the chord (cm).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.769,-1.154],\"B\":[2.769,-1.154],\"M\":[0,-1.154]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"5\"],[\"O\",\"B\",\"mu dash\",null,\"13\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"}}'></div>",
           answer: "24",
           topic: "Chord, radius & distance calculations"
         },
@@ -445,7 +454,7 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "A circle has radius 10 cm. Find the distance from the centre to a chord of length 12 cm (to 1 decimal place).",
+          text: "A circle has radius 10 cm. Find the distance from the centre to a chord of length 12 cm (to 1 decimal place).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-1.8,-2.4],\"B\":[1.8,-2.4],\"M\":[0,-2.4]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"?\"],[\"O\",\"B\",\"mu dash\",null,\"10\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-1,-2.1,\"12\",\"ac\"]]}'></div>",
           answer: "8.0",
           altAnswers: ["8"],
           topic: "Chord, radius & distance calculations"
@@ -459,13 +468,13 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "Two parallel chords AB = 16 cm and CD = 12 cm lie on the same side of the centre O of a circle with radius 10 cm. Find the distance between the two chords.",
+          text: "Two parallel chords AB = 16 cm and CD = 12 cm lie on the same side of the centre O of a circle with radius 10 cm. Find the distance between the two chords.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":220,\"pts\":{\"O\":[0,0],\"A\":[-8,6],\"B\":[8,6],\"C\":[-6,8],\"D\":[6,8]},\"circ\":[[\"O\",10]],\"seg\":[[\"A\",\"B\",\"ac\"],[\"C\",\"D\",\"ac\"],[\"O\",\"B\",\"mu dash\",null,\"10\"]],\"dots\":[\"O\"],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"nw\",\"D\":\"ne\",\"O\":\"w\"}}'></div>",
           answer: "2",
           topic: "Chord, radius & distance calculations"
         },
         {
           type: "input",
-          text: "A circular pond has diameter 34 m. A straight wooden bridge (a chord) crosses the pond with its two ends 30 m apart. Find the perpendicular distance from the centre of the pond to the bridge, in metres.",
+          text: "A circular pond has diameter 34 m. A straight wooden bridge (a chord) crosses the pond with its two ends 30 m apart. Find the perpendicular distance from the centre of the pond to the bridge, in metres.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.647,-1.412],\"B\":[2.647,-1.412],\"M\":[0,-1.412]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\",null,null],[\"O\",\"M\",\"mu dash\",null,\"?\"],[\"O\",\"B\",\"mu dash\",null,\"17 m\"]],\"ra\":[[\"O\",\"M\",\"B\"]],\"nolab\":[\"A\",\"B\",\"M\"],\"lab\":{\"O\":\"n\"},\"txt\":[[-0.9,-2.2,\"30 m\",\"ac\"]]}'></div>",
           answer: "8",
           topic: "Chord, radius & distance calculations"
         },
@@ -515,6 +524,8 @@ MathMagician.registerChapter(8, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always state the reason in the standard abbreviated form your teacher/marker expects — a correct angle without a reason usually loses marks.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A proof with x: O is the centre and ∠OAB = x. Prove that ∠ACB = 90° − x</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"view":[-3.9,-3.9,3.9,3.9],"pts":{"O":[0,0],"A":[-2.598,-1.5],"B":[2.598,-1.5],"C":[-0.521,2.954]},"circ":[["O",3]],"dots":["O"],"seg":[["C","A"],["C","B"],["A","B"],["O","A","ac"],["O","B","ac"]],"ang":[["O","A","B","x","hl",24],["A","C","B","?","gn",18]],"nolab":[],"lab":{"A":"sw","B":"se","C":"n","O":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>OA = OB (radii), so ∠OBA = x (∠s opp equal sides).</span></div><div class="example-step"><span class="step-num">2</span><span>∠AOB = 180° − 2x (sum of ∠s of △).</span></div><div class="example-step"><span class="step-num">3</span><span>∠ACB = ½∠AOB = 90° − x (∠ at centre = 2 × ∠ at circumference).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two short riders</div><div class="example-step"><span class="step-num">1</span><span>The diagonals of cyclic quadrilateral ABCD meet at E. ∠BAC = 30° and ∠ABD = 50°. In △ABE, ∠BEC = 30° + 50° = 80° (ext ∠ of △).</span></div><div class="example-step"><span class="step-num">2</span><span>ABCD is cyclic with ∠A = 2y + 10° and ∠C = 3y. Then 2y + 10° + 3y = 180° (opp ∠s of cyclic quad).</span></div><div class="example-step"><span class="step-num">3</span><span>5y = 170°, so y = 34°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Angle-Chase Rider Walkthrough</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the central angle Ô (in terms of a variable x, as a number of degrees per unit x) to see a full chained rider solved step by step.</p>
@@ -565,7 +576,7 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "input",
-          text: "ABCD is a cyclic quadrilateral with ∠A = 3y and ∠C = 2y + 30°. Solve for y.",
+          text: "ABCD is a cyclic quadrilateral with ∠A = 3y and ∠C = 2y + 30°. Solve for y.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":310,\"h\":230,\"view\":[-6.6,-3.9,6.6,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.898,-0.776],\"B\":[1.5,-2.598],\"C\":[2.898,0.776],\"D\":[-0.776,2.898]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"ang\":[[\"B\",\"A\",\"D\",\"\",\"gn\",16],[\"D\",\"C\",\"B\",\"\",\"or\",16]],\"nolab\":[\"O\"],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"e\",\"D\":\"n\"},\"txt\":[[-3.5,-1.7,\"3y\",\"gn\",\"end\"],[3.4,1.6,\"2y + 30°\",\"or\",\"start\"]]}'></div>",
           answer: "30",
           topic: "Circle geometry riders"
         },
@@ -578,20 +589,20 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "mc",
-          text: "PT is a tangent at T, and TA is a chord. If the tangent-chord angle at T is 48°, the inscribed angle in the alternate segment is:",
+          text: "PT is a tangent at T, and TA is a chord. If the tangent-chord angle at T is 48°, the inscribed angle in the alternate segment is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"T\":[0,-3],\"A\":[2.719,1.268],\"B\":[-2.819,1.026],\"P\":[3.7,-3],\"S\":[-3.7,-3]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"S\",\"P\",\"ac\"],[\"T\",\"A\"],[\"T\",\"B\"],[\"A\",\"B\"]],\"ang\":[[\"P\",\"T\",\"A\",\"48°\",\"gn\",20],[\"T\",\"B\",\"A\",\"?\",\"or\",18]],\"nolab\":[\"O\",\"B\",\"S\"],\"lab\":{\"T\":\"s\",\"A\":\"ne\",\"B\":\"w\",\"P\":\"s\"}}'></div>",
           options: ["48°", "96°", "132°", "42°"],
           answer: 0,
           topic: "Circle geometry riders"
         },
         {
           type: "input",
-          text: "In a rider, ∠BAC = 40° (angle at circumference on arc BC) and ∠ACD = 25° (angle at circumference on arc AD, with ABCD cyclic and diagonals meeting inside). Using the exterior angle of triangle formed by the diagonals, find the angle between chords AC and BD, on the side containing ∠BAC and ∠ACD (i.e. the exterior angle of the triangle formed).",
+          text: "In a rider, ∠BAC = 40° (angle at circumference on arc BC) and ∠ACD = 25° (angle at circumference on arc AD, with ABCD cyclic and diagonals meeting inside). Using the exterior angle of triangle formed by the diagonals, find the angle between chords AC and BD, on the side containing ∠BAC and ∠ACD (i.e. the exterior angle of the triangle formed).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":240,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.598,1.5],\"B\":[-1.928,-2.298],\"C\":[1.928,-2.298],\"D\":[-0.521,2.954]},\"circ\":[[\"O\",3]],\"dots\":[],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"hl\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",26],[\"A\",\"C\",\"D\",\"25°\",\"or\",34]],\"nolab\":[\"O\"],\"lab\":{\"A\":\"nw\",\"B\":\"sw\",\"C\":\"se\",\"D\":\"n\"}}'></div>",
           answer: "65",
           topic: "Circle geometry riders"
         },
         {
           type: "input",
-          text: "PQ is a diameter of a circle with centre O, and R is a point on the circle such that PR = RQ. If ∠RPQ = 2y, determine the value of y. (Hint: combine the semicircle theorem with the isosceles triangle PRQ.)",
+          text: "PQ is a diameter of a circle with centre O, and R is a point on the circle such that PR = RQ. If ∠RPQ = 2y, determine the value of y. (Hint: combine the semicircle theorem with the isosceles triangle PRQ.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"P\":[-3,0],\"Q\":[3,0],\"R\":[0,3]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"P\",\"Q\",\"ac\"],[\"P\",\"R\"],[\"R\",\"Q\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"2y\",\"gn\",24]],\"tick\":[[\"P\",\"R\",1],[\"R\",\"Q\",1]],\"nolab\":[],\"lab\":{\"P\":\"w\",\"Q\":\"e\",\"R\":\"n\",\"O\":\"s\"}}'></div>",
           answer: "22.5",
           altAnswers: ["22,5"],
           topic: "Circle geometry riders"
@@ -629,7 +640,7 @@ MathMagician.registerChapter(8, {
     questions: [
       {
         number: 1,
-        text: "O is the centre of the circle. A, B, C, D are points on the circle. ∠AOB = 136°.",
+        text: "O is the centre of the circle. A, B, C, D are points on the circle. ∠AOB = 136°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":230,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-2.782,-1.124],\"B\":[2.782,-1.124],\"C\":[2.984,-0.314],\"D\":[-0.261,2.989]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"O\",\"A\",\"ac\"],[\"O\",\"B\",\"ac\"],[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"mu\"]],\"ang\":[[\"A\",\"O\",\"B\",\"\",\"hl\",13]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"e\",\"D\":\"n\",\"O\":\"n\"},\"txt\":[[0,-2.1,\"136°\",\"hl\"]]}'></div>",
         parts: [
           { label: "a", text: "Find ∠ACB. Give a reason.", marks: 2 },
           { label: "b", text: "If ABCD is a cyclic quadrilateral and ∠ABC = 104°, find ∠ADC.", marks: 2 },
@@ -638,7 +649,7 @@ MathMagician.registerChapter(8, {
       },
       {
         number: 2,
-        text: "Prove that the angle subtended by a diameter at the circumference is 90°. (Use the theorem that the central angle is double the circumference angle.)",
+        text: "Prove that the angle subtended by a diameter at the circumference is 90°. (Use the theorem that the central angle is double the circumference angle.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":210,\"view\":[-3.9,-3.9,3.9,3.9],\"pts\":{\"O\":[0,0],\"A\":[-3,0],\"B\":[3,0],\"C\":[1.5,2.598]},\"circ\":[[\"O\",3]],\"dots\":[\"O\"],\"seg\":[[\"A\",\"B\",\"ac\"],[\"A\",\"C\"],[\"C\",\"B\"]],\"nolab\":[],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"ne\",\"O\":\"s\"}}'></div>",
         parts: [
           { label: "a", text: "State the given information clearly.", marks: 1 },
           { label: "b", text: "Write the full proof.", marks: 5 }
@@ -646,9 +657,9 @@ MathMagician.registerChapter(8, {
       },
       {
         number: 3,
-        text: "In the figure, PT is a tangent to the circle at T, and PQR is a secant. PT = 8 cm and PQ = 4 cm.",
+        text: "In the figure, PT is a tangent to the circle at T, and PQR is a secant. PT = 8 cm and PQ = 4 cm.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":220,\"view\":[-1.6,-4.6,17.6,9.6],\"pts\":{\"P\":[0,0],\"Q\":[4,0],\"R\":[16,0],\"O\":[10,2.5],\"T\":[4.8,6.4]},\"circ\":[[\"O\",6.5]],\"nolab\":[\"O\"],\"seg\":[[\"P\",\"R\"],[\"P\",\"T\",\"ac\"]],\"lab\":{\"P\":\"w\",\"Q\":\"ne\",\"R\":\"se\",\"T\":\"nw\"},\"txt\":[[1.9,3.8000000000000003,\"8 cm\",\"ac\",\"end\"],[1.6,-1.6,\"4 cm\",\"len\"]]}'></div>",
         parts: [
-          { label: "a", text: "Using the tangent-secant relationship PT² = PQ × PR, find PR.", marks: 3 },
+          { label: "a", text: "(Extra, beyond CAPS) Using the tangent-secant relationship PT² = PQ × PR, find PR.", marks: 3 },
           { label: "b", text: "Find QR.", marks: 1 }
         ]
       },

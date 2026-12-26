@@ -47,6 +47,7 @@ MathMagician.registerChapter(12, {
             Doel: Maksimeer wins P = 5x + 8y</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Van ’n storie na ’n maksimum: x ≥ 0, y ≥ 0, x + y ≤ 50 en 3x + y ≤ 90. Die wins is P = 500x + 300y</div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":280,"h":230,"view":[0,0,56,96],"pad":28,"axes":{"tx":10,"ty":20,"o":false},"pts":{"A":[0,50],"B":[50,0],"C":[0,90],"D":[30,0],"K":[20,30]},"poly":[[[0,0],[30,0],"K",[0,50]]],"seg":[["A","B","ac"],["C","D","hl"]],"txt":[[37,20,"x + y = 50","ac","start"],[7,80,"3x + y = 90","hl","start"]],"nolab":["A","B","C","D","K"],"dots":["K"]}'></div><div class="example-step"><span class="step-num">1</span><span>Waar die twee lyne ontmoet: trek x + y = 50 van 3x + y = 90 af. 2x = 40, dus x = 20 en y = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>Die hoekpunte van die gekleurde gebied is (0; 0), (30; 0), (20; 30) en (0; 50).</span></div><div class="example-step"><span class="step-num">3</span><span>P by die hoekpunte: 0; 15 000; 10 000 + 9 000 = 19 000; 15 000.</span></div><div class="example-step"><span class="step-num">4</span><span>Die maksimum wins is R19 000, by x = 20 en y = 30.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Doelfunksie-evalueerder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer koëffisiënte vir P = ax + by in, en evalueer dan by tot 4 hoekpunte.</p>
@@ -300,6 +301,8 @@ MathMagician.registerChapter(12, {
             Maksimum P = 36 by (4, 4)</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer twee hoekpunte dieselfde maksimum gee: P = kx + 2y by (0; 6) en (4; 4)</div><div class="example-step"><span class="step-num">1</span><span>P(0; 6) = 12 en P(4; 4) = 4k + 8.</span></div><div class="example-step"><span class="step-num">2</span><span>Hulle is gelyk wanneer 4k + 8 = 12, dus k = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>Die soeklyn is dan parallel aan die rand tussen die hoekpunte, dus gee elke punt op daardie rand die maksimum.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Twee dinge om voor op te let:</strong> as die uitvoerbare gebied in een rigting vir ewig aanhou, is daar dalk geen maksimum nie, want P kan aanhou groei. As x en y dinge tel, soos stoele, moet die antwoord heelgetalle wees. As die beste hoekpunt nie heelgetalle is nie, toets die heelgetalpunte naby dit wat nog binne die gebied is.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 LP-optimeerder — bepaal maks / min</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer hoekpunte (x;y) as pare in, stel doelfunksie P = ax+by, kies maksimeer of minimeer.</p>

@@ -22,7 +22,7 @@ MathMagician.registerChapter(9, {
               Asset loses the same rand value each year.<br><br>
               <strong>Reducing-balance (compound) depreciation:</strong><br>
               <span class="math">A = P(1 − i)ⁿ</span><br>
-              Asset loses the same <em>percentage</em> of its current value each year. Always > straight-line for same rate.
+              Asset loses the same <em>percentage</em> of its current value each year. After more than one year the value is higher than with straight-line depreciation at the same rate. (After one year they are equal.)
             </p>
           </div>
 
@@ -44,6 +44,9 @@ MathMagician.registerChapter(9, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find a straight-line rate: R90 000 drops to R54 000 in 4 years</div><div class="example-step"><span class="step-num">1</span><span>54 000 = 90 000(1 − 4i), so 1 − 4i = 0,6.</span></div><div class="example-step"><span class="step-num">2</span><span>4i = 0,4, so i = 0,1. The rate is 10% a year.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find a reducing-balance rate: R80 000 drops to R40 960 in 3 years</div><div class="example-step"><span class="step-num">1</span><span>40 960 = 80 000(1 − i)³, so (1 − i)³ = 0,512.</span></div><div class="example-step"><span class="step-num">2</span><span>1 − i = ∛0,512 = 0,8.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 0,2, so the rate is 20% a year.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the year by trial: R100 000 at 20% a year on the reducing balance. When is it first below R40 000?</div><div class="example-step"><span class="step-num">1</span><span>Try n = 4: 100 000 × 0,8⁴ = 40 960. This is still above R40 000.</span></div><div class="example-step"><span class="step-num">2</span><span>Try n = 5: 100 000 × 0,8⁵ = 32 768. This is below R40 000.</span></div><div class="example-step"><span class="step-num">3</span><span>The answer is after 5 years.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Depreciation Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Compare straight-line and reducing-balance depreciation side by side.</p>
@@ -79,7 +82,7 @@ MathMagician.registerChapter(9, {
             })();
             </script>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: A car bought for R250 000 depreciates at 15% p.a.</div><div class="example-step"><span class="step-num">1</span><span>Reducing balance after 5 years: A = 250 000(1 − 0,15)⁵ = R110 926.</span></div><div class="example-step"><span class="step-num">2</span><span>Straight line after 5 years: A = 250 000(1 − 0,15 × 5) = R62 500.</span></div><div class="example-step"><span class="step-num">3</span><span>Time for the reducing-balance value to halve: 0,85ⁿ = 0,5 → n = log 0,5 ÷ log 0,85 = 4,27 years.</span></div><div class="example-step"><span class="step-num">4</span><span>The straight-line value reaches zero after 1 ÷ 0,15 ≈ 6,7 years; reducing balance never reaches zero.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Use A = P(1 − in) for straight-line and A = P(1 − i)ⁿ for reducing-balance — read the question carefully.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: A tractor bought for R300 000 depreciates at 14% p.a.</div><div class="example-step"><span class="step-num">1</span><span>Reducing balance after 5 years: A = 300 000(1 − 0,14)⁵ = R141 128.</span></div><div class="example-step"><span class="step-num">2</span><span>Straight line after 5 years: A = 300 000(1 − 0,14 × 5) = R90 000.</span></div><div class="example-step"><span class="step-num">3</span><span>Time for the reducing-balance value to halve: 0,86ⁿ = 0,5. By trial: 0,86⁴ = 0,547 and 0,86⁵ = 0,470, so between 4 and 5 years. (With logarithms, a Grade 12 method: n = log 0,5 ÷ log 0,86 = 4,60 years.)</span></div><div class="example-step"><span class="step-num">4</span><span>The straight-line value reaches zero after 1 ÷ 0,14 ≈ 7,1 years; reducing balance never reaches zero.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Use A = P(1 − in) for straight-line and A = P(1 − i)ⁿ for reducing-balance — read the question carefully.</span></div>
         `
       },
       questions: [
@@ -92,7 +95,7 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "mc",
-          text: "Reducing-balance depreciation always gives _____ book value than straight-line for same rate:",
+          text: "After more than one year, reducing-balance depreciation gives a _____ book value than straight-line at the same rate:",
           options: ["Lower", "Higher", "Equal", "Depends on number of years"],
           answer: 1,
           topic: "Depreciation & timelines"
@@ -173,6 +176,8 @@ MathMagician.registerChapter(9, {
             <span class="math">i_eff = (1 + 0.12/12)¹² − 1 = (1.01)¹² − 1 ≈ 0.1268 = 12.68% p.a.</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Compounded quarterly: R8 000 at 6% p.a. for 2 years</div><div class="example-step"><span class="step-num">1</span><span>Rate for each quarter: 0,06 ÷ 4 = 0,015. Number of quarters: 2 × 4 = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>A = 8 000 × 1,015⁸ = R9 011,94.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Which is better: 10% p.a. compounded monthly, or 10,6% p.a. compounded annually?</div><div class="example-step"><span class="step-num">1</span><span>Change the first rate to an effective rate: (1 + 0,10/12)¹² − 1 = 0,1047, so it is 10,47%.</span></div><div class="example-step"><span class="step-num">2</span><span>The second rate is already effective, because it is compounded once a year: 10,6%.</span></div><div class="example-step"><span class="step-num">3</span><span>The second one is better by 10,6 − 10,47 = 0,13 percentage points.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Nominal / Effective Rate & Compounding Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -318,6 +323,7 @@ MathMagician.registerChapter(9, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Keep at least 4-5 decimal places (or full calculator accuracy) at each intermediate stage — rounding early causes the final answer to drift.</span></div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two investments that stay equal: which rate, compounded quarterly, matches 6% p.a. compounded monthly?</div><div class="example-step"><span class="step-num">1</span><span>Compare one quarter, which is 3 months. Monthly: (1 + 0,06/12)³ = 1,005³ = 1,015075.</span></div><div class="example-step"><span class="step-num">2</span><span>Quarterly: 1 + i/4 = 1,015075, so i/4 = 0,015075.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 4 × 0,015075 = 0,0603, so the rate is 6,03% p.a. The amount and the number of years do not matter.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Two-Stage Timeline Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Model an investment with one rate change (and optional withdrawal/deposit at the change point).</p>
@@ -417,10 +423,10 @@ MathMagician.registerChapter(9, {
         heading: "Solving for the time period n and the rate i",
         sub: "Chapter 9 · Topic 4",
         body: `
-          <p>Besides finding A, CAPS requires you to work backwards: given A, P and i, find n; or given A, P and n, find i. These use logarithms and roots respectively.</p>
+          <p>Besides finding A, you must be able to work backwards: given A, P and i, find n; or given A, P and n, find i. For n you can try values, or use logarithms, which CAPS teaches in Grade 12. For i you use roots.</p>
 
           <div class="def-box">
-            <div class="def-box-title">📖 Solving for n (using logarithms)</div>
+            <div class="def-box-title">📖 Solving for n (using logarithms: Grade 12 preview)</div>
             <p>
               From <span class="math">A = P(1 + i)ⁿ</span>:<br>
               <span class="math">A/P = (1 + i)ⁿ</span><br>
@@ -452,6 +458,10 @@ MathMagician.registerChapter(9, {
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>For depreciation (decay), the same log/root techniques apply to A = P(1 − i)ⁿ — just substitute (1 − i) in place of (1 + i).</span></div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Grade 12 preview:</strong> CAPS teaches logarithms in Grade 12. In Grade 11 you can find n by trial, as in the next example. Use logarithms here as a head start, or to check your answer.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find n by trial: how many whole years for R10 000 to reach R15 000 at 8% p.a.?</div><div class="example-step"><span class="step-num">1</span><span>We need 1,08ⁿ to be at least 15 000 ÷ 10 000 = 1,5.</span></div><div class="example-step"><span class="step-num">2</span><span>1,08⁵ = 1,469. This is too small.</span></div><div class="example-step"><span class="step-num">3</span><span>1,08⁶ = 1,587. This is enough, so it takes 6 full years.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find a rate of depreciation: R400 000 drops to R250 000 in 5 years</div><div class="example-step"><span class="step-num">1</span><span>250 000 = 400 000(1 − i)⁵, so (1 − i)⁵ = 0,625.</span></div><div class="example-step"><span class="step-num">2</span><span>1 − i = 0,625^(1/5) = 0,9103.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 1 − 0,9103 = 0,0897, so the rate is 8,97% a year.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Compare two machines year by year: A costs R200 000 and loses 20% a year. B costs R150 000 and loses 10% a year</div><div class="example-step"><span class="step-num">1</span><span>After 1 year: A = 200 000 × 0,8 = 160 000 and B = 150 000 × 0,9 = 135 000.</span></div><div class="example-step"><span class="step-num">2</span><span>After 2 years: A = 160 000 × 0,8 = 128 000 and B = 135 000 × 0,9 = 121 500.</span></div><div class="example-step"><span class="step-num">3</span><span>After 3 years: A = 128 000 × 0,8 = 102 400 and B = 121 500 × 0,9 = 109 350. A is now worth less, so the answer is 3 years.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Solve for n or i Calculator</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -587,7 +597,7 @@ MathMagician.registerChapter(9, {
           { label: "b", text: "Find the final value after the full 5 years.", marks: 3 }
         ]
       },
-      { number: 4, text: "<strong>Exam-style question</strong> — Give money answers to the nearest cent.", parts: [{ label: "a", text: "A car bought for R250 000 depreciates at 15% p.a. on the reducing balance. Calculate its value after 4 years.", marks: 3 }, { label: "b", text: "Calculate the car’s value after 4 years if it depreciates at 15% p.a. on a straight-line basis.", marks: 2 }, { label: "c", text: "Calculate the effective annual interest rate of 9% p.a. compounded monthly.", marks: 3 }, { label: "d", text: "R20 000 is invested at 8% p.a. compounded quarterly. After 3 years a further R5 000 is deposited. Calculate the total value of the investment 5 years after the first deposit.", marks: 4 }, { label: "e", text: "How many years will it take R10 000 to grow to R18 000 at 7% p.a. compounded annually?", marks: 3 }] }
+      { number: 4, text: "<strong>Exam-style question</strong> — Give money answers to the nearest cent.", parts: [{ label: "a", text: "A car bought for R320 000 depreciates at 12% p.a. on the reducing balance. Calculate its value after 4 years.", marks: 3 }, { label: "b", text: "Calculate the car’s value after 4 years if it depreciates at 12% p.a. on a straight-line basis.", marks: 2 }, { label: "c", text: "Calculate the effective annual interest rate of 7% p.a. compounded monthly.", marks: 3 }, { label: "d", text: "R20 000 is invested at 8% p.a. compounded quarterly. After 3 years a further R5 000 is deposited. Calculate the total value of the investment 5 years after the first deposit.", marks: 4 }, { label: "e", text: "How many years will it take R10 000 to grow to R18 000 at 7% p.a. compounded annually?", marks: 3 }] }
     ],
     answers: {
       1: {
@@ -604,7 +614,7 @@ MathMagician.registerChapter(9, {
         a: "A₃=30000(1.08)³≈30000×1.2597≈R37 791",
         b: "A₅=37791(1+0.10/2)⁴=37791(1.05)⁴≈37791×1.2155≈R45 936"
       },
-      4: { a: "A = 250 000(1 − 0,15)⁴ = R130 501,56", b: "A = 250 000(1 − 0,15 × 4) = R100 000,00", c: "i_eff = (1 + 0,09/12)¹² − 1 = 0,0938 = 9,38%", d: "20 000(1,02)²⁰ + 5 000(1,02)⁸ = 29 718,95 + 5 858,30 = R35 577,25", e: "18 000 = 10 000(1,07)ⁿ → 1,07ⁿ = 1,8 → n = log 1,8 / log 1,07 = 8,69 years" }
+      4: { a: "A = 320 000(1 − 0,12)⁴ = R191 902,52", b: "A = 320 000(1 − 0,12 × 4) = R166 400,00", c: "i_eff = (1 + 0,07/12)¹² − 1 = 0,0723 = 7,23%", d: "20 000(1,02)²⁰ + 5 000(1,02)⁸ = 29 718,95 + 5 858,30 = R35 577,25", e: "18 000 = 10 000(1,07)ⁿ → 1,07ⁿ = 1,8 → n = log 1,8 / log 1,07 = 8,69 years" }
     }
   }
 });

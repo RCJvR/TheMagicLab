@@ -44,6 +44,9 @@ MathMagician.registerChapter(4, {
             Line y = −x + 1: m = −1, so tan θ = −1 → reference angle 45° → θ = 135°</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: From an angle to an equation: a line through A(5; 1) has an inclination of 45°</div><div class="mf-fig" data-fig='{"t":"geo","w":260,"h":220,"view":[-2,-5,7,3],"axes":{"ticks":1,"o":false},"pts":{"A":[5,1],"P":[4,0],"Q":[0,-4],"O":[0,0],"X":[6.5,0],"B":[7,3],"C":[-1,-5]},"poly":[["O","P","Q","fl"]],"seg":[["C","B","ac"]],"ang":[["X","P","A","45°","gn",22]],"nolab":["P","Q","O","X","B","C"],"lab":{"A":"nw"},"dots":["A","P","Q"]}'></div><div class="example-step"><span class="step-num">1</span><span>Gradient = tan of the inclination: m = tan 45° = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>y − 1 = 1(x − 5), so y = x − 4.</span></div><div class="example-step"><span class="step-num">3</span><span>On the x-axis y = 0, so x = 4. On the y-axis x = 0, so y = −4.</span></div><div class="example-step"><span class="step-num">4</span><span>The triangle with the two axes has sides of 4 and 4 along the axes: area = ½ × 4 × 4 = 8 square units.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Obtuse inclinations and perpendicular lines</div><div class="example-step"><span class="step-num">1</span><span>Inclination 120°: m = tan 120° = −√3. Your calculator gives −1,732.</span></div><div class="example-step"><span class="step-num">2</span><span>A line perpendicular to it has gradient 1/√3, because −√3 × 1/√3 = −1.</span></div><div class="example-step"><span class="step-num">3</span><span>Through (0; 2) the perpendicular line is y = (1/√3)x + 2.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: From general form: find the gradient and inclination of 2x + 5y − 10 = 0</div><div class="example-step"><span class="step-num">1</span><span>Get y alone: 5y = −2x + 10, so y = −0,4x + 2.</span></div><div class="example-step"><span class="step-num">2</span><span>m = −0,4. The reference angle is tan⁻¹(0,4) = 21,8°.</span></div><div class="example-step"><span class="step-num">3</span><span>The gradient is negative, so θ = 180° − 21,8° = 158,2°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Line &amp; Inclination Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Find the angle of inclination from a gradient, or a gradient from an angle. Then get the line equation through a point.</p>
@@ -136,7 +139,7 @@ MathMagician.registerChapter(4, {
           altAnswers: ["−1"],
           topic: "Equation of a line & inclination"
         },
-        { type: "input", text: "A line with an angle of inclination of 135° passes through (2 ; 5). Find the area of the triangle it forms with the two axes.", answer: "24.5", altAnswers: ["24,5","49/2"], topic: "Equation of a line & inclination" }
+        { type: "input", text: "A line with an angle of inclination of 135° passes through (2 ; 5). Find the area of the triangle it forms with the two axes.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":220,\"view\":[-2,-2,9,9],\"axes\":{\"o\":false},\"pts\":{\"A\":[2,5],\"P\":[7,0],\"Q\":[0,7],\"O\":[0,0],\"X\":[8.8,0],\"B\":[-1.5,8.5],\"C\":[8.5,-1.5]},\"seg\":[[\"B\",\"C\",\"ac\"]],\"poly\":[[\"O\",\"P\",\"Q\",\"fl\"]],\"ang\":[[\"X\",\"P\",\"A\",\"135°\",\"gn\",18]],\"lab\":{\"A\":\"ne\"},\"nolab\":[\"P\",\"Q\",\"O\",\"X\",\"B\",\"C\"],\"dots\":[\"A\"]}'></div>", answer: "24.5", altAnswers: ["24,5","49/2"], topic: "Equation of a line & inclination" }
       ]
     },
     {
@@ -179,6 +182,10 @@ MathMagician.registerChapter(4, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Work back from a midpoint, and find a parallel line</div><div class="example-step"><span class="step-num">1</span><span>M(5; 1) is the midpoint of AB and A is (2; 3). For x: (2 + x)/2 = 5, so x = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>For y: (3 + y)/2 = 1, so y = −1. B is (8; −1).</span></div><div class="example-step"><span class="step-num">3</span><span>Parallel lines have equal gradients. The line through (2; 1) parallel to y = 3x + 1 is y − 1 = 3(x − 2), so y = 3x − 5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The perpendicular bisector of AB, with A(1; 1) and B(5; 3)</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":210,"view":[-0.8,-0.8,6.6,5.4],"axes":{"ticks":1,"o":false},"pts":{"A":[1,1],"B":[5,3],"M":[3,2],"P":[1.5,5],"Q":[4.2,-0.4]},"seg":[["A","B"],["P","Q","ac"]],"ra":[["B","M","P"]],"tick":[["A","M",1],["M","B",1]],"nolab":["P","Q"],"lab":{"A":"sw","B":"e","M":"s"},"dots":["A","B","M"]}'></div><div class="example-step"><span class="step-num">1</span><span>Midpoint: M = ((1 + 5)/2; (1 + 3)/2) = (3; 2).</span></div><div class="example-step"><span class="step-num">2</span><span>Gradient of AB = (3 − 1)/(5 − 1) = ½, so the perpendicular gradient is −2.</span></div><div class="example-step"><span class="step-num">3</span><span>Through M: y − 2 = −2(x − 3), so y = −2x + 8.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The altitude from A(0; 7) to BC, with B(−1; 0) and C(5; 3)</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":230,"view":[-2,-0.8,6.4,8.8],"axes":{"ticks":1,"o":false},"pts":{"A":[0,7],"B":[-1,0],"C":[5,3],"D":[2.6,1.8]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C"],["C","A"],["A","D","ac"]],"ra":[["C","D","A"]],"nolab":["D"],"lab":{"A":"ne","B":"nw","C":"e"},"dots":["A","B","C"]}'></div><div class="example-step"><span class="step-num">1</span><span>Gradient of BC = (3 − 0)/(5 + 1) = ½.</span></div><div class="example-step"><span class="step-num">2</span><span>The altitude is perpendicular to BC, so its gradient is −2.</span></div><div class="example-step"><span class="step-num">3</span><span>It goes through A, not through a midpoint: y = −2x + 7.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Right angles from gradients: P(1; 1), Q(3; 4) and R(k; 2). Find k if ∠PQR = 90°</div><div class="example-step"><span class="step-num">1</span><span>The right angle is at Q, so use QP and QR. m(QP) = (4 − 1)/(3 − 1) = 3/2.</span></div><div class="example-step"><span class="step-num">2</span><span>The product of the gradients is −1, so m(QR) = −2/3.</span></div><div class="example-step"><span class="step-num">3</span><span>m(QR) = (2 − 4)/(k − 3) = −2/3, so k − 3 = 3 and k = 6.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Triangle Line Construction Tool</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter two points — get the median, altitude (from a third vertex), or perpendicular bisector.</p>
@@ -250,7 +257,7 @@ MathMagician.registerChapter(4, {
       questions: [
         {
           type: "mc",
-          text: "The altitude from A(0; 4) to side BC where B(2; 0) and C(6; 2). Gradient of BC:",
+          text: "The altitude from A(0; 4) to side BC where B(2; 0) and C(6; 2). Gradient of BC:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":200,\"view\":[-1,-1,7,5],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[0,4],\"B\":[2,0],\"C\":[6,2],\"D\":[2.8,0.4]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"],[\"A\",\"D\",\"ac\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"ra\":[[\"C\",\"D\",\"A\"]],\"lab\":{\"A\":\"e\",\"B\":\"s\",\"C\":\"e\"},\"nolab\":[\"D\"],\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["½", "2", "−2", "−½"],
           answer: 0,
           topic: "Parallel, perpendicular & complex problems"
@@ -264,7 +271,7 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "input",
-          text: "M(3; 1) is the midpoint of AB. A is (−1; 3). Find the x-coordinate of B.",
+          text: "M(3; 1) is the midpoint of AB. A is (−1; 3). Find the x-coordinate of B.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"view\":[-2,-2,8,4.4],\"axes\":{\"o\":false},\"pts\":{\"A\":[-1,3],\"M\":[3,1],\"B\":[7,-1]},\"seg\":[[\"A\",\"B\"]],\"tick\":[[\"A\",\"M\",1],[\"M\",\"B\",1]],\"lab\":{\"A\":\"n\",\"M\":\"ne\",\"B\":\"ne\"},\"dots\":[\"A\",\"B\",\"M\"]}'></div>",
           answer: "7",
           topic: "Parallel, perpendicular & complex problems"
         },
@@ -284,19 +291,19 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "mc",
-          text: "△ABC has A(−3; 2), B(5; −2), C(1; 6). The equation of the perpendicular bisector of AB is:",
+          text: "△ABC has A(−3; 2), B(5; −2), C(1; 6). The equation of the perpendicular bisector of AB is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":240,\"view\":[-4,-3,6.4,7.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[-3,2],\"B\":[5,-2],\"C\":[1,6]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"lab\":{\"A\":\"w\",\"B\":\"se\",\"C\":\"ne\"},\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["y = 2x − 2", "y = 2x + 2", "y = −½x + 2", "y = −2x + 2"],
           answer: 0,
           topic: "Parallel, perpendicular & complex problems"
         },
         {
           type: "input",
-          text: "△ABC has A(−1; −2), B(3; 6), C(5; 5). Calculate the gradients of BA and BC, and hence state the value of m_BA × m_BC (this shows whether angle B = 90°).",
+          text: "△ABC has A(−1; −2), B(3; 6), C(5; 5). Calculate the gradients of BA and BC, and hence state the value of m_BA × m_BC (this shows whether angle B = 90°).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":250,\"view\":[-2.4,-3,7,7.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[-1,-2],\"B\":[3,6],\"C\":[5,5]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"lab\":{\"A\":\"w\",\"B\":\"n\",\"C\":\"e\"},\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "-1",
           altAnswers: ["−1"],
           topic: "Parallel, perpendicular & complex problems"
         },
-        { type: "input", text: "A(0 ; 0), B(4 ; 2) and C(k ; 8) are given. For which value of k is ∠ABC = 90°?", answer: "1", topic: "Parallel, perpendicular & complex problems" }
+        { type: "input", text: "A(0 ; 0), B(4 ; 2) and C(k ; 8) are given. For which value of k is ∠ABC = 90°?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":240,\"view\":[-1,-1,6.4,9],\"axes\":{\"o\":false},\"pts\":{\"A\":[0,0],\"B\":[4,2],\"C\":[1,8]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"lab\":{\"A\":\"nw\",\"B\":\"e\"},\"nolab\":[\"C\"],\"dots\":[\"A\",\"B\"]}'></div>", answer: "1", topic: "Parallel, perpendicular & complex problems" }
       ]
     },
     {
@@ -315,7 +322,7 @@ MathMagician.registerChapter(4, {
             <p>
               1. Find the gradient of each line meeting at the vertex.<br>
               2. Find the angle of inclination of each line: <span class="math">tan θ = m</span>.<br>
-              3. The angle between the lines (interior angle of the triangle) is the <strong>difference</strong> between the two inclinations — take the positive difference, and if it exceeds 180°, use 180° minus that difference to get the angle actually inside the triangle.<br><br>
+              3. The angle between the lines (interior angle of the triangle) is the <strong>difference</strong> between the two inclinations — take the positive difference. The two lines make two angles: this difference, and 180° minus this difference. Use a sketch to see which one is inside the triangle.<br><br>
               Alternative direct formula for the acute angle between two lines:<br>
               <span class="math">tan α = |m₁ − m₂| / |1 + m₁m₂|</span>
             </p>
@@ -336,6 +343,8 @@ MathMagician.registerChapter(4, {
             <p>Always draw a rough sketch. The angle you want is the one physically <em>inside</em> the triangle at that vertex — this helps you decide whether to add or subtract the two inclination angles, and catches sign errors.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: When one side is horizontal: P(0; 0), Q(5; 0) and R(3; 4)</div><div class="mf-fig" data-fig='{"t":"geo","w":240,"h":190,"view":[-1,-1,6.4,5],"axes":{"ticks":1,"o":false},"pts":{"P":[0,0],"Q":[5,0],"R":[3,4],"X":[6.3,0]},"poly":[["P","Q","R","fl"]],"seg":[["P","Q"],["Q","R"],["R","P"]],"ang":[["Q","P","R","53,1°","gn",30],["R","Q","P","63,4°","or",18]],"nolab":["X"],"lab":{"P":"sw","Q":"se","R":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>Angle at P: PQ has inclination 0°. For PR, tan θ = 4/3, so θ = 53,1°. ∠RPQ = 53,1°.</span></div><div class="example-step"><span class="step-num">2</span><span>Angle at Q: m(QR) = (4 − 0)/(3 − 5) = −2, so the inclination is 180° − 63,4° = 116,6°.</span></div><div class="example-step"><span class="step-num">3</span><span>That angle is outside the triangle. Inside, ∠PQR = 180° − 116,6° = 63,4°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: When the angle inside the triangle is obtuse: A(0; 0), B(4; 2) and C(−2; −4). Find ∠BAC</div><div class="mf-fig" data-fig='{"t":"geo","w":240,"h":220,"view":[-3.4,-5,5.4,3.4],"axes":{"ticks":1,"o":false},"pts":{"A":[0,0],"B":[4,2],"C":[-2,-4]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C"],["C","A"]],"ang":[["C","A","B","","gn",16]],"lab":{"A":"nw","B":"ne","C":"sw"}}'></div><div class="example-step"><span class="step-num">1</span><span>m(AB) = ½, so its inclination is 26,6°. m(AC) = 2, so its inclination is 63,4°.</span></div><div class="example-step"><span class="step-num">2</span><span>The difference is 63,4° − 26,6° = 36,8°.</span></div><div class="example-step"><span class="step-num">3</span><span>The sketch shows an obtuse angle at A, so ∠BAC = 180° − 36,8° = 143,2°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Angle Between Two Lines Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter two gradients — get each angle of inclination and the acute angle between the lines.</p>
@@ -392,7 +401,7 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "input",
-          text: "A(0;0), B(4;0), C(2;2). Find the size of angle B (angle ABC), to the nearest degree. (Hint: find gradients of BA and BC, then their inclinations.)",
+          text: "A(0;0), B(4;0), C(2;2). Find the size of angle B (angle ABC), to the nearest degree. (Hint: find gradients of BA and BC, then their inclinations.)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":180,\"view\":[-1,-1,5.4,3.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[0,0],\"B\":[4,0],\"C\":[2,2]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"ang\":[[\"C\",\"B\",\"A\",\"?\",\"or\",18]],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"}}'></div>",
           answer: "45",
           topic: "Angle between two lines"
         },
@@ -418,7 +427,7 @@ MathMagician.registerChapter(4, {
         },
         {
           type: "input",
-          text: "Triangle PQR has P(0;0), Q(6;0), R(2;4). Find the size of angle QPR, to the nearest degree.",
+          text: "Triangle PQR has P(0;0), Q(6;0), R(2;4). Find the size of angle QPR, to the nearest degree.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":200,\"view\":[-1,-1,7.4,5.2],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"P\":[0,0],\"Q\":[6,0],\"R\":[2,4]},\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\"],[\"R\",\"P\"]],\"poly\":[[\"P\",\"Q\",\"R\",\"fl\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"?\",\"or\",18]],\"lab\":{\"P\":\"sw\",\"Q\":\"se\",\"R\":\"n\"}}'></div>",
           answer: "63",
           topic: "Angle between two lines"
         },
@@ -442,7 +451,7 @@ MathMagician.registerChapter(4, {
       },
       {
         number: 2,
-        text: "A(−2; 1), B(4; 5), C(6; −1) are vertices of △ABC.",
+        text: "A(−2; 1), B(4; 5), C(6; −1) are vertices of △ABC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":220,\"view\":[-3,-2,7.4,6.4],\"axes\":{\"ticks\":1,\"o\":false},\"pts\":{\"A\":[-2,1],\"B\":[4,5],\"C\":[6,-1]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"lab\":{\"A\":\"w\",\"B\":\"n\",\"C\":\"s\"},\"dots\":[\"A\",\"B\",\"C\"]}'></div>",
         parts: [
           { label: "a", text: "Find the midpoint M of BC.", marks: 1 },
           { label: "b", text: "Find the equation of the median AM.", marks: 3 },

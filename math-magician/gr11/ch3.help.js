@@ -22,7 +22,7 @@ MMHelp.add(11, 3, {
     ["P","i:173","Second difference 4 gives a; the first difference 3 gives b.","Tweede verskil 4 gee a; die eerste verskil 3 gee b.",["a = 2; 3a + b = 3 → b = −3; a + b + c = 2 → c = 3","Tₙ = 2n² − 3n + 3 → T₁₀ = 200 − 30 + 3 = 173"],["a = 2; 3a + b = 3 → b = −3; a + b + c = 2 → c = 3","Tₙ = 2n² − 3n + 3 → T₁₀ = 200 − 30 + 3 = 173"]]
   ],
   "302": [
-    ["R","i:10","Each match is a pair of teams.","Elke wedstryd is 'n paar spanne.",["5 × 4 ÷ 2","= 10"],["5 × 4 ÷ 2","= 10"]],
+    ["R","i:28","Each match is a pair of teams.","Elke wedstryd is 'n paar spanne.",["8 × 7 ÷ 2","= 28"],["8 × 7 ÷ 2","= 28"]],
     ["R","m4:0","Solve n(n − 3)/2 = 20.","Los op: n(n − 3)/2 = 20.",["n² − 3n − 40 = 0 → (n − 8)(n + 5) = 0","n = 8"],["n² − 3n − 40 = 0 → (n − 8)(n + 5) = 0","n = 8"]],
     ["K","m4:1","H(n) = n(n − 1)/2 contains n².","H(n) = n(n − 1)/2 bevat n².",["So it is quadratic."],["Dus is dit kwadraties."]],
     ["R","i:36","Substitute n = 9.","Vervang n met 9.",["9 × 8 ÷ 2","= 36"],["9 × 8 ÷ 2","= 36"]],

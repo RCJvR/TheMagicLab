@@ -12,7 +12,7 @@ MathMagician.registerChapter(6, {
         heading: "Trig-identiteite en reduksieformules",
         sub: "Hoofstuk 6 · Onderwerp 1",
         body: `
-          <p>Graad 11 stel <strong>saamgestelde-hoek-identiteite</strong> en die <strong>reduksieformules</strong> vir al vier kwadrante bekend.</p>
+          <p>Graad 11 stel <strong>identiteite</strong> en die <strong>reduksieformules</strong> vir al vier kwadrante bekend. (Saamgestelde-hoek-identiteite volg in Graad 12.)</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Fundamentele identiteite</div>
@@ -51,9 +51,12 @@ MathMagician.registerChapter(6, {
             <span class="math">= cos²x</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Tan en 90° + θ: vereenvoudig cos(90° + x) · tan(180° − x) / sin(180° + x)</div><div class="example-step"><span class="step-num">1</span><span>tan(180° + x) = tan x, tan(180° − x) = −tan x, tan(360° − x) = −tan x en tan(−x) = −tan x.</span></div><div class="example-step"><span class="step-num">2</span><span>sin(90° + x) = cos x en cos(90° + x) = −sin x.</span></div><div class="example-step"><span class="step-num">3</span><span>Dus is die uitdrukking (−sin x)(−tan x) / (−sin x).</span></div><div class="example-step"><span class="step-num">4</span><span>= −tan x.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bewys 1/(1 − cos θ) + 1/(1 + cos θ) = 2/sin²θ</div><div class="example-step"><span class="step-num">1</span><span>Tel die breuke aan die linkerkant op: [(1 + cos θ) + (1 − cos θ)] / [(1 − cos θ)(1 + cos θ)].</span></div><div class="example-step"><span class="step-num">2</span><span>Die teller is 2. Die noemer is 1 − cos²θ = sin²θ.</span></div><div class="example-step"><span class="step-num">3</span><span>LK = 2/sin²θ = RK.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Toon dat tan²θ + 1 = 1/cos²θ</div><div class="example-step"><span class="step-num">1</span><span>Skryf tan as sin oor cos: tan²θ + 1 = sin²θ/cos²θ + cos²θ/cos²θ.</span></div><div class="example-step"><span class="step-num">2</span><span>= (sin²θ + cos²θ)/cos²θ = 1/cos²θ.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Reduksieformule-verwysing</div>
-            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n saamgestelde-hoekvorm — sien die reduksieresultaat en die reël wat toegepas word.</p>
+            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n hoekvorm — sien die reduksieresultaat en die reël wat toegepas word.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div>
                 <div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Funksie</div>
@@ -134,7 +137,7 @@ MathMagician.registerChapter(6, {
             </script>
           </div>
 
-          <div class="tip-box"><span class="tip-icon">💡</span><span>Ko-verhoudings (90° ± θ): sin↔cos ruil om. Alle ander reduksies (180° ± θ, 360° − θ, −θ): dieselfde verhouding, teken bepaal deur die kwadrant van die oorspronklike saamgestelde hoek.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Ko-verhoudings (90° ± θ): sin↔cos ruil om. Alle ander reduksies (180° ± θ, 360° − θ, −θ): dieselfde verhouding, teken bepaal deur die kwadrant van die oorspronklike hoek.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Bewys (1 − cos²x)/(sin x cos x) = tan x en noem waar dit ongedefinieerd is</div><div class="example-step"><span class="step-num">1</span><span>LK = sin²x/(sin x cos x) (aangesien 1 − cos²x = sin²x).</span></div><div class="example-step"><span class="step-num">2</span><span>= sin x/cos x = tan x = RK.</span></div><div class="example-step"><span class="step-num">3</span><span>Ongedefinieerd waar sin x cos x = 0: sin x = 0 of cos x = 0.</span></div><div class="example-step"><span class="step-num">4</span><span>Vir x ∈ [0°; 360°]: x = 0°, 90°, 180°, 270°, 360°.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Werk net aan een kant; moenie terme oor die gelykaanteken skuif asof jy ’n vergelyking oplos nie.</span></div>
         `
       },
@@ -231,6 +234,11 @@ MathMagician.registerChapter(6, {
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":190,"pts":{"C":[0,0],"B":[8,0],"A":[3,5.196152422706632]},"poly":[["A","B","C","fl"]],"seg":[["C","B","ln",null,"a = 8"],["C","A","ln",null,"b = 6"],["A","B","ac",null,"c = ?"]],"ang":[["B","C","A","60°","gn",20]],"lab":{"C":"sw","B":"se","A":"n"},"cap":"Twee sye en die ingeslote hoek: gebruik die cosinusreël"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Sinusreël vir ’n sy: ∠A = 40°, ∠B = 75° en a = 12 cm. Bepaal b</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"A":[0,0],"B":[16.92,0],"C":[13.812,11.589]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,null],["B","C","ln",null,"12"],["A","C","ln",null,"b"]],"ang":[["B","A","C","40°","gn",24],["C","B","A","75°","or",18]],"ra":[],"lab":{"A":"sw","B":"se","C":"n"},"nolab":[]}'></div><div class="example-step"><span class="step-num">1</span><span>Jy ken ’n sy en die hoek teenoor dit, dus gebruik die sinusreël: b/sin 75° = 12/sin 40°.</span></div><div class="example-step"><span class="step-num">2</span><span>b = 12 sin 75° ÷ sin 40° = 18,03 cm.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Sinusreël vir ’n hoek: a = 9, c = 7 en ∠A = 80°. Bepaal ∠C</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":210,"pad":30,"pts":{"A":[0,0],"B":[7,0],"C":[1.394,7.908]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"7"],["B","C","ln",null,"9"],["A","C","ln",null,null]],"ang":[["B","A","C","80°","gn",18],["A","C","B","?","or",22]],"ra":[],"lab":{"A":"sw","B":"se","C":"n"},"nolab":[]}'></div><div class="example-step"><span class="step-num">1</span><span>Sit die hoeke bo: sin C/7 = sin 80°/9.</span></div><div class="example-step"><span class="step-num">2</span><span>sin C = 7 sin 80° ÷ 9 = 0,766, dus ∠C = 50,0°.</span></div><div class="example-step"><span class="step-num">3</span><span>180° − 50° = 130° het dieselfde sinus. Maar 80° + 130° = 210°, wat te groot is vir ’n driehoek. Dus ∠C = 50,0°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Oppervlaktereël: a = 8 cm, b = 11 cm en ∠C = 35°</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"C":[0,0],"B":[8,0],"A":[9.011,6.309]},"poly":[["C","B","A","fl"]],"seg":[["C","B","ln",null,"8"],["B","A","ln",null,null],["C","A","ln",null,"11"]],"ang":[["B","C","A","35°","gn",26]],"ra":[],"lab":{"C":"sw","B":"se","A":"n"},"nolab":[]}'></div><div class="example-step"><span class="step-num">1</span><span>∠C is tussen die twee sye, dus Oppervlakte = ½ab sin C.</span></div><div class="example-step"><span class="step-num">2</span><span>Oppervlakte = ½ × 8 × 11 × sin 35° = 25,24 cm².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Drie sye bekend: 4, 5 en 6. Bepaal die grootste hoek en die oppervlakte</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"P":[0,0],"Q":[5,0],"R":[0.5,3.969]},"poly":[["P","Q","R","fl"]],"seg":[["P","Q","ln",null,"5"],["Q","R","ln",null,"6"],["P","R","ln",null,"4"]],"ang":[["Q","P","R","θ","gn",18]],"ra":[],"lab":{"P":"sw","Q":"se","R":"n"},"nolab":["P","Q","R"]}'></div><div class="example-step"><span class="step-num">1</span><span>Die grootste hoek is teenoor die langste sy, 6. Kosinusreël: cos θ = (4² + 5² − 6²)/(2 × 4 × 5) = 5/40 = 0,125.</span></div><div class="example-step"><span class="step-num">2</span><span>θ = cos⁻¹(0,125) = 82,8°.</span></div><div class="example-step"><span class="step-num">3</span><span>θ is tussen die sye 4 en 5, dus oppervlakte = ½ × 4 × 5 × sin 82,8° = 9,92 vierkante eenhede.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Oor ’n rivier: A en B is 100 m uitmekaar, ∠A = 48° en ∠B = 65°. Hoe breed is die rivier?</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":190,"pad":30,"pts":{"A":[0,0],"B":[100,0],"T":[65.883,73.17],"F":[65.883,0]},"poly":[["A","B","T","fl"]],"seg":[["A","B","ln",null,"100 m"],["B","T","ln",null,null],["A","T","ln",null,null],["T","F","mu dash"]],"ang":[["B","A","T","48°","gn",22],["T","B","A","65°","or",18]],"ra":[["B","F","T"]],"lab":{"A":"sw","B":"se","T":"n"},"nolab":["F"]}'></div><div class="example-step"><span class="step-num">1</span><span>Die hoek by die boom is 180° − 48° − 65° = 67°.</span></div><div class="example-step"><span class="step-num">2</span><span>Sinusreël: AT = 100 sin 65° ÷ sin 67° = 98,46 m.</span></div><div class="example-step"><span class="step-num">3</span><span>Die breedte is loodreg op AB, dus gebruik die reghoekige driehoek: breedte = 98,46 × sin 48° = 73,17 m.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Driehoekreël-berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n reël, voer die bekende waardes in — kry die ontbrekende sy/hoek/oppervlakte.</p>
@@ -314,28 +322,28 @@ MathMagician.registerChapter(6, {
       questions: [
         {
           type: "mc",
-          text: "Oppervlakte van △ABC waar a = 7, b = 5, C = 30°:",
+          text: "Oppervlakte van △ABC waar a = 7, b = 5, C = 30°:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":160,\"pad\":30,\"pts\":{\"C\":[0,0],\"B\":[7,0],\"A\":[4.33,2.5]},\"poly\":[[\"C\",\"B\",\"A\",\"fl\"]],\"seg\":[[\"C\",\"B\",\"ln\",null,\"7\"],[\"B\",\"A\",\"ln\",null,null],[\"C\",\"A\",\"ln\",null,\"5\"]],\"ang\":[[\"B\",\"C\",\"A\",\"30°\",\"gn\",30]],\"ra\":[],\"lab\":{\"C\":\"sw\",\"B\":\"se\",\"A\":\"n\"},\"nolab\":[]}'></div>",
           options: ["8.75", "17.5", "9.25", "15.16"],
           answer: 0,
           topic: "Sinusreël, kosinusreël en oppervlakte-reël"
         },
         {
           type: "mc",
-          text: "In △PQR is p = 10, P = 45°, Q = 60°. Vind q met behulp van die sinusreël:",
+          text: "In △PQR is p = 10, P = 45°, Q = 60°. Vind q met behulp van die sinusreël:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":30,\"pts\":{\"P\":[0,0],\"Q\":[12.25,0],\"R\":[9.659,9.659]},\"poly\":[[\"P\",\"Q\",\"R\",\"fl\"]],\"seg\":[[\"P\",\"Q\",\"ln\",null,null],[\"Q\",\"R\",\"ln\",null,\"10\"],[\"P\",\"R\",\"ln\",null,\"q\"]],\"ang\":[[\"Q\",\"P\",\"R\",\"45°\",\"gn\",22],[\"R\",\"Q\",\"P\",\"60°\",\"or\",18]],\"ra\":[],\"lab\":{\"P\":\"sw\",\"Q\":\"se\",\"R\":\"n\"},\"nolab\":[]}'></div>",
           options: ["q = 10sin60°/sin45°", "q = sin60°/10sin45°", "q = 10sin45°/sin60°", "q = 10/(sin45°·sin60°)"],
           answer: 0,
           topic: "Sinusreël, kosinusreël en oppervlakte-reël"
         },
         {
           type: "mc",
-          text: "In △ABC is a = 5, b = 7, c = 6. cosA is gelyk aan:",
+          text: "In △ABC is a = 5, b = 7, c = 6. cosA is gelyk aan:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[5.001,4.898]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"6\"],[\"B\",\"C\",\"ln\",null,\"5\"],[\"A\",\"C\",\"ln\",null,\"7\"]],\"ang\":[[\"B\",\"A\",\"C\",\"?\",\"gn\",22]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"},\"nolab\":[]}'></div>",
           options: ["(49+36−25)/84", "(25+49−36)/70", "(25+36−49)/60", "(25+49+36)/84"],
           answer: 0,
           topic: "Sinusreël, kosinusreël en oppervlakte-reël"
         },
         {
           type: "input",
-          text: "Oppervlakte van △ABC: sye b = 4 en c = 6, ingeslote hoek A = 90°. Vind die oppervlakte.",
+          text: "Oppervlakte van △ABC: sye b = 4 en c = 6, ingeslote hoek A = 90°. Vind die oppervlakte.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[0,4]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"6\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ln\",null,\"4\"]],\"ang\":[],\"ra\":[[\"B\",\"A\",\"C\"]],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"nw\"},\"nolab\":[]}'></div>",
           answer: "12",
           topic: "Sinusreël, kosinusreël en oppervlakte-reël"
         },
@@ -348,7 +356,7 @@ MathMagician.registerChapter(6, {
         },
         {
           type: "input",
-          text: "In driehoek ABC is a = 10, c = 8, en A = 75°. Gebruik die sinusreël om hoek C te vind (tot die naaste graad).",
+          text: "In driehoek ABC is a = 10, c = 8, en A = 75°. Gebruik die sinusreël om hoek C te vind (tot die naaste graad).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[8,0],\"C\":[2.179,8.133]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"8\"],[\"B\",\"C\",\"ln\",null,\"10\"],[\"A\",\"C\",\"ln\",null,null]],\"ang\":[[\"B\",\"A\",\"C\",\"75°\",\"gn\",18],[\"A\",\"C\",\"B\",\"?\",\"or\",22]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"},\"nolab\":[]}'></div>",
           answer: "51",
           topic: "Sinusreël, kosinusreël en oppervlakte-reël"
         },
@@ -401,6 +409,10 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Negatiewe waardes: 2 sin θ = −√3 en tan θ = −1</div><div class="example-step"><span class="step-num">1</span><span>sin θ = −√3/2. Die verwysingshoek is 60°. Sinus is negatief in kwadrante 3 en 4.</span></div><div class="example-step"><span class="step-num">2</span><span>θ = 180° + 60° + 360°n = 240° + 360°n, of θ = 360° − 60° + 360°n = 300° + 360°n, met n ∈ ℤ.</span></div><div class="example-step"><span class="step-num">3</span><span>tan θ = −1: die verwysingshoek is 45°, en tan is negatief in kwadrant 2. θ = 135° + 180°n, met n ∈ ℤ.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Voltooi ’n kwadratiese vergelyking: los op 2cos²θ + cos θ − 1 = 0 vir θ ∈ [0°; 360°]</div><div class="example-step"><span class="step-num">1</span><span>Faktoriseer: (2cos θ − 1)(cos θ + 1) = 0.</span></div><div class="example-step"><span class="step-num">2</span><span>cos θ = ½ gee θ = 60° of θ = 300°.</span></div><div class="example-step"><span class="step-num">3</span><span>cos θ = −1 gee θ = 180°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Sinus en kosinus saam: √3 sin x = cos x vir x ∈ [0°; 360°]</div><div class="example-step"><span class="step-num">1</span><span>Deel albei kante deur cos x: √3 tan x = 1, dus tan x = 1/√3. (As cos x 0 was, moes sin x ook 0 wees, en dit gebeur nooit nie.)</span></div><div class="example-step"><span class="step-num">2</span><span>x = 30°, en tel dan 180° by: x = 210°.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Interval met negatiewe hoeke: 2 cos x = 1 vir x ∈ [−360°; 360°]</div><div class="example-step"><span class="step-num">1</span><span>cos x = ½, dus x = 60° + 360°n of x = −60° + 360°n.</span></div><div class="example-step"><span class="step-num">2</span><span>Probeer n = −1, 0 en 1 en hou die hoeke binne die interval.</span></div><div class="example-step"><span class="step-num">3</span><span>Eerste familie: −300° en 60°. Tweede familie: −60° en 300°. Daar is 4 oplossings.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Trig-vergelykingsoplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer sin/cos/tan θ = 'n waarde in — kry die verwysingshoek, die algemene oplossing, en alle oplossings in [0°; 360°].</p>
@@ -528,12 +540,12 @@ MathMagician.registerChapter(6, {
         text: "Bewys die volgende identiteite:",
         parts: [
           { label: "a", text: "(sinθ + cosθ)² = 1 + 2sinθ·cosθ", marks: 3 },
-          { label: "b", text: "1/(1−sinθ) − 1/(1+sinθ) = 2tanθ·secθ", marks: 5 }
+          { label: "b", text: "1/(1−sinθ) − 1/(1+sinθ) = 2tanθ/cosθ", marks: 5 }
         ]
       },
       {
         number: 3,
-        text: "In △ABC, AB = 9 cm, BC = 7 cm, en B̂ = 110°.",
+        text: "In △ABC, AB = 9 cm, BC = 7 cm, en B̂ = 110°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"B\":[0,0],\"A\":[9,0],\"C\":[-2.394,6.578]},\"poly\":[[\"B\",\"A\",\"C\",\"fl\"]],\"seg\":[[\"B\",\"A\",\"ln\",null,\"9 cm\"],[\"A\",\"C\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"7 cm\"]],\"ang\":[[\"A\",\"B\",\"C\",\"110°\",\"gn\",16]],\"ra\":[],\"lab\":{\"B\":\"sw\",\"A\":\"se\",\"C\":\"n\"},\"nolab\":[]}'></div>",
         parts: [
           { label: "a", text: "Bereken die oppervlakte van △ABC.", marks: 3 },
           { label: "b", text: "Bereken AC met behulp van die kosinusreël.", marks: 3 },
@@ -542,14 +554,14 @@ MathMagician.registerChapter(6, {
       },
       {
         number: 4,
-        text: "Twee landmeters staan by punte A en B, 120 m uitmekaar langs 'n reguit rivieroewer. Altwee sien 'n boom T op die teenoorgestelde oewer. Die gemete hoeke vanaf die basislyn AB word hieronder aangeteken:<br><table style='border-collapse:collapse;font-family:monospace;font-size:12px;margin-top:6px;'><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Punt</th><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Hoek na T (vanaf AB)</th></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>A</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>52°</td></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>B</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>61°</td></tr></table>",
+        text: "Twee landmeters staan by punte A en B, 120 m uitmekaar langs 'n reguit rivieroewer. Altwee sien 'n boom T op die teenoorgestelde oewer. Die gemete hoeke vanaf die basislyn AB word hieronder aangeteken:<br><table style='border-collapse:collapse;font-family:monospace;font-size:12px;margin-top:6px;'><tr><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Punt</th><th style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>Hoek na T (vanaf AB)</th></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>A</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>52°</td></tr><tr><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>B</td><td style='padding:4px 10px;border:1px solid rgba(255,255,255,0.15);'>61°</td></tr></table><div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[120,0],\"T\":[70.062,89.676]},\"poly\":[[\"A\",\"B\",\"T\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"120 m\"],[\"B\",\"T\",\"ln\",null,null],[\"A\",\"T\",\"ln\",null,null]],\"ang\":[[\"B\",\"A\",\"T\",\"52°\",\"gn\",22],[\"T\",\"B\",\"A\",\"61°\",\"or\",18]],\"ra\":[],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"T\":\"n\"},\"nolab\":[]}'></div>",
         parts: [
           { label: "a", text: "Bereken die grootte van hoek ATB (die hoek by die boom).", marks: 2 },
           { label: "b", text: "Gebruik die sinusreël om die afstand AT te bereken (tot 2 desimale plekke).", marks: 4 },
           { label: "c", text: "Bereken dus die loodregte afstand vanaf die boom tot die basislyn AB — die breedte van die rivier (tot 2 desimale plekke).", marks: 3 }
         ]
       },
-      { number: 5, text: "<strong>Eksamenstyl-vraag</strong> — Beantwoord (a) tot (c) sonder ’n sakrekenaar.", parts: [{ label: "a", text: "Vereenvoudig: sin(180° + x) · cos(90° − x) / tan(−x)", marks: 4 }, { label: "b", text: "Bewys die identiteit: (1 − cos²x)/(sin x cos x) = tan x", marks: 3 }, { label: "c", text: "Bepaal die algemene oplossing van 2 sin x = −1.", marks: 3 }, { label: "d", text: "In △PQR is PQ = 8 cm, QR = 11 cm en ∠Q = 50°. Bereken die lengte van PR en die oppervlakte van △PQR.", marks: 5 }] }
+      { number: 5, text: "<strong>Eksamenstyl-vraag</strong> — Beantwoord (a) tot (c) sonder ’n sakrekenaar.", parts: [{ label: "a", text: "Vereenvoudig: sin(180° + x) · cos(90° − x) / tan(−x)", marks: 4 }, { label: "b", text: "Bewys die identiteit: (1 − sin²x)/(sin x cos x) = 1/tan x", marks: 3 }, { label: "c", text: "Bepaal die algemene oplossing van 2 sin x = −1.", marks: 3 }, { label: "d", text: "In △PQR is PQ = 8 cm, QR = 11 cm en ∠Q = 50°. Bereken die lengte van PR en die oppervlakte van △PQR.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":190,\"pad\":30,\"pts\":{\"Q\":[0,0],\"R\":[11,0],\"P\":[5.142,6.128]},\"poly\":[[\"Q\",\"R\",\"P\",\"fl\"]],\"seg\":[[\"Q\",\"R\",\"ln\",null,\"11 cm\"],[\"R\",\"P\",\"ln\",null,null],[\"Q\",\"P\",\"ln\",null,\"8 cm\"]],\"ang\":[[\"R\",\"Q\",\"P\",\"50°\",\"gn\",22]],\"ra\":[],\"lab\":{\"Q\":\"sw\",\"R\":\"se\",\"P\":\"n\"},\"nolab\":[]}'></div>", marks: 5 }] }
     ],
     answers: {
       1: {
@@ -559,7 +571,7 @@ MathMagician.registerChapter(6, {
       },
       2: {
         a: "LHS = sin²θ + 2sinθcosθ + cos²θ = 1 + 2sinθcosθ = RHS",
-        b: "LHS = [(1+sinθ)−(1−sinθ)]/[(1−sinθ)(1+sinθ)] = 2sinθ/(1−sin²θ) = 2sinθ/cos²θ = 2(sinθ/cosθ)(1/cosθ) = 2tanθ·secθ = RHS"
+        b: "LHS = [(1+sinθ)−(1−sinθ)]/[(1−sinθ)(1+sinθ)] = 2sinθ/(1−sin²θ) = 2sinθ/cos²θ = 2(sinθ/cosθ)(1/cosθ) = 2tanθ/cosθ = RHS"
       },
       3: {
         a: "Area = ½(9)(7)sin110° ≈ ½(63)(0.9397) ≈ 29.6 cm²",
@@ -571,7 +583,7 @@ MathMagician.registerChapter(6, {
         b: "AT/sinB = AB/sinT → AT = 120×sin61°/sin67° ≈ 120×0,8746/0,9205 ≈ 114,02 m",
         c: "breedte = AT×sin52° ≈ 114,02×0,7880 ≈ 89,85 m"
       },
-      5: { a: "(−sin x)(sin x)/(−tan x) = sin²x · (cos x/sin x) = sin x cos x", b: "LK = sin²x/(sin x cos x) = sin x/cos x = tan x = RK", c: "sin x = −½, verwysingshoek 30°: x = 210° + k·360° of x = 330° + k·360°, k ∈ ℤ", d: "PR² = 8² + 11² − 2(8)(11) cos 50° = 71,87 → PR = 8,48 cm; oppervlakte = ½(8)(11) sin 50° = 33,71 cm²" }
+      5: { a: "(−sin x)(sin x)/(−tan x) = sin²x · (cos x/sin x) = sin x cos x", b: "LK = cos²x/(sin x cos x) = cos x/sin x = 1/tan x = RK", c: "sin x = −½, verwysingshoek 30°: x = 210° + k·360° of x = 330° + k·360°, k ∈ ℤ", d: "PR² = 8² + 11² − 2(8)(11) cos 50° = 71,87 → PR = 8,48 cm; oppervlakte = ½(8)(11) sin 50° = 33,71 cm²" }
     }
   }
 });

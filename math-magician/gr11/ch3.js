@@ -45,6 +45,8 @@ MathMagician.registerChapter(3, {
             Check: T₃ = 9 + 6 = 15 ✓</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find Tₙ from T₁ = 2, T₂ = 9 and a second difference of 6</div><div class="example-step"><span class="step-num">1</span><span>2a = 6, so a = 3.</span></div><div class="example-step"><span class="step-num">2</span><span>The first of the first differences is T₂ − T₁ = 9 − 2 = 7. So 3a + b = 7, which gives b = −2.</span></div><div class="example-step"><span class="step-num">3</span><span>a + b + c = 2, so 3 − 2 + c = 2 and c = 1.</span></div><div class="example-step"><span class="step-num">4</span><span>Tₙ = 3n² − 2n + 1.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Which term of Tₙ = 2n² + n is the first one greater than 200?</div><div class="example-step"><span class="step-num">1</span><span>Try values of n: T₉ = 2(81) + 9 = 171. This is too small.</span></div><div class="example-step"><span class="step-num">2</span><span>T₁₀ = 2(100) + 10 = 210. This is more than 200, so it is the 10th term.</span></div><div class="example-step"><span class="step-num">3</span><span>You can also solve 2n² + n = 200 with the formula: n = 9,75, so round up to 10.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Quadratic Sequence Finder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the first three terms — get the second difference, a, b, c, the general term Tₙ, and the next four terms.</p>
@@ -191,6 +193,8 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Start from the first differences: T₁ = 4 and the first differences are 2; 5; 8; …</div><div class="example-step"><span class="step-num">1</span><span>Next term: add the differences one at a time. 4; 6; 11; 19. The next difference is 11, so T₅ = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>For a far term, find Tₙ. Second difference 3, so 2a = 3 and a = 1,5.</span></div><div class="example-step"><span class="step-num">3</span><span>3a + b = 2, so b = −2,5. a + b + c = 4, so c = 5.</span></div><div class="example-step"><span class="step-num">4</span><span>T₁₀ = 1,5(100) − 2,5(10) + 5 = 130.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Between which two terms of Tₙ = n² + 5n is the first difference 30?</div><div class="example-step"><span class="step-num">1</span><span>The first differences are T₂ − T₁ = 14 − 6 = 8, then 10, then 12. They form the linear pattern 2n + 6.</span></div><div class="example-step"><span class="step-num">2</span><span>2n + 6 = 30, so n = 12.</span></div><div class="example-step"><span class="step-num">3</span><span>The difference is 30 between T₁₂ and T₁₃.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Term Number Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a, b, c for Tₙ = an² + bn + c and a target value — solve for n.</p>
@@ -241,7 +245,7 @@ MathMagician.registerChapter(3, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>n must be a <strong>positive integer</strong>. If the quadratic gives n = 8 and n = −10, automatically reject −10. If neither root is a positive integer, the target value is not in the sequence.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: The quadratic sequence 3; 8; 15; 24; …</div><div class="example-step"><span class="step-num">1</span><span>First differences: 5; 7; 9. Second difference: 2, so 2a = 2 → a = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 5 → b = 2; a + b + c = 3 → c = 0.</span></div><div class="example-step"><span class="step-num">3</span><span>Tₙ = n² + 2n.</span></div><div class="example-step"><span class="step-num">4</span><span>Which term equals 168? n² + 2n − 168 = 0 → (n + 14)(n − 12) = 0 → n = 12 (n must be positive).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> The second difference equals 2a, not a.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: The quadratic sequence 2; 7; 14; 23; …</div><div class="example-step"><span class="step-num">1</span><span>First differences: 5; 7; 9. Second difference: 2, so 2a = 2 → a = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 5 → b = 2; a + b + c = 2 → c = −1.</span></div><div class="example-step"><span class="step-num">3</span><span>Tₙ = n² + 2n − 1.</span></div><div class="example-step"><span class="step-num">4</span><span>Which term equals 167? n² + 2n − 168 = 0 → (n + 14)(n − 12) = 0 → n = 12 (n must be positive).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> The second difference equals 2a, not a.</span></div>
         `
       },
       questions: [
@@ -320,8 +324,8 @@ MathMagician.registerChapter(3, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Round-robin tournament</div>
             <p>In a group stage, every team plays every other team once. With n teams, the number of matches is:<br>
-            n = 2: 1 match. n = 3: 3 matches. n = 4: 6 matches. n = 5: 10 matches.<br>
-            Sequence: 1, 3, 6, 10, … &nbsp; 1st differences: 2, 3, 4 &nbsp; 2nd difference: 1 (constant) → quadratic.<br>
+            n = 1: 0 matches. n = 2: 1 match. n = 3: 3 matches. n = 4: 6 matches. n = 5: 10 matches.<br>
+            Sequence, starting at n = 1: 0, 1, 3, 6, 10, … &nbsp; 1st differences: 1, 2, 3, 4 &nbsp; 2nd difference: 1 (constant) → quadratic.<br>
             <span class="math">a = 1/2</span>; solving further gives <span class="math">Tₙ = n(n−1)/2</span> — the familiar "n choose 2" formula.<br>
             For 6 teams: T₆ = 6(5)/2 = 15 matches.</p>
           </div>
@@ -333,6 +337,8 @@ MathMagician.registerChapter(3, {
             How many sides has a polygon with 35 diagonals? Solve <span class="math">n(n−3)/2 = 35 → n² − 3n − 70 = 0 → (n−10)(n+7) = 0 → n = 10</span> (reject n = −7).</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Rows in a triangle: 1 chair in row 1, 2 in row 2, 3 in row 3, and so on. How many rows can 120 chairs fill?</div><div class="example-step"><span class="step-num">1</span><span>Totals after each row: 1; 3; 6; 10; … First differences 2; 3; 4. Second difference 1, so a = ½.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 2 gives b = ½, and a + b + c = 1 gives c = 0. So Tₙ = ½n² + ½n = n(n + 1)/2.</span></div><div class="example-step"><span class="step-num">3</span><span>n(n + 1)/2 = 120, so n² + n − 240 = 0.</span></div><div class="example-step"><span class="step-num">4</span><span>(n + 16)(n − 15) = 0, so there are 15 rows.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Use a pattern to predict: 12; 16; 22; 30; … seats in rows 1 to 4. How many in row 7?</div><div class="example-step"><span class="step-num">1</span><span>First differences 4; 6; 8. Second difference 2, so a = 1.</span></div><div class="example-step"><span class="step-num">2</span><span>3a + b = 4 gives b = 1, and a + b + c = 12 gives c = 10. So Tₙ = n² + n + 10.</span></div><div class="example-step"><span class="step-num">3</span><span>T₇ = 49 + 7 + 10 = 66 seats.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Round-Robin Matches Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the number of teams in a group (every team plays every other team once) — see the quadratic pattern and the number of matches.</p>
@@ -368,8 +374,8 @@ MathMagician.registerChapter(3, {
       questions: [
         {
           type: "input",
-          text: "In a group of 5 teams, every team plays every other team once. How many matches are played?",
-          answer: "10",
+          text: "In a group of 8 teams, every team plays every other team once. How many matches are played?",
+          answer: "28",
           topic: "Quadratic patterns in context"
         },
         {
@@ -446,7 +452,7 @@ MathMagician.registerChapter(3, {
           { label: "c", text: "How many people are needed for exactly 45 handshakes?", marks: 3 }
         ]
       },
-      { number: 4, text: "<strong>Exam-style question</strong> — Consider the sequence 3; 8; 15; 24; …", parts: [{ label: "a", text: "Show that the sequence is quadratic.", marks: 2 }, { label: "b", text: "Determine the general term Tₙ.", marks: 4 }, { label: "c", text: "Calculate T₂₀.", marks: 1 }, { label: "d", text: "Which term of the sequence is equal to 255?", marks: 3 }, { label: "e", text: "Between which two consecutive terms is the first difference equal to 41?", marks: 2 }, { label: "f", text: "Is 99 a term of the sequence? Show your working.", marks: 2 }] }
+      { number: 4, text: "<strong>Exam-style question</strong> — Consider the sequence 6; 11; 18; 27; …", parts: [{ label: "a", text: "Show that the sequence is quadratic.", marks: 2 }, { label: "b", text: "Determine the general term Tₙ.", marks: 4 }, { label: "c", text: "Calculate T₂₀.", marks: 1 }, { label: "d", text: "Which term of the sequence is equal to 258?", marks: 3 }, { label: "e", text: "Between which two consecutive terms is the first difference equal to 41?", marks: 2 }, { label: "f", text: "Is 102 a term of the sequence? Show your working.", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -465,7 +471,7 @@ MathMagician.registerChapter(3, {
         b: "H(12)=66",
         c: "n(n−1)/2=45→n²−n−90=0→(n−10)(n+9)=0→n=10"
       },
-      4: { a: "First differences 5; 7; 9; second difference constant at 2, so the sequence is quadratic", b: "2a = 2 → a = 1; 3a + b = 5 → b = 2; a + b + c = 3 → c = 0; Tₙ = n² + 2n", c: "T₂₀ = 400 + 40 = 440", d: "n² + 2n − 255 = 0 → (n + 17)(n − 15) = 0 → n = 15: the 15th term", e: "First difference between Tₙ and Tₙ₊₁ = 2n + 3 = 41 → n = 19: between T₁₉ and T₂₀", f: "n² + 2n − 99 = 0 → (n + 11)(n − 9) = 0 → n = 9, a natural number, so yes: T₉ = 99" }
+      4: { a: "First differences 5; 7; 9; second difference constant at 2, so the sequence is quadratic", b: "2a = 2 → a = 1; 3a + b = 5 → b = 2; a + b + c = 6 → c = 3; Tₙ = n² + 2n + 3", c: "T₂₀ = 400 + 40 + 3 = 443", d: "n² + 2n + 3 = 258 → n² + 2n − 255 = 0 → (n + 17)(n − 15) = 0 → n = 15: the 15th term", e: "First difference between Tₙ and Tₙ₊₁ = 2n + 3 = 41 → n = 19: between T₁₉ and T₂₀", f: "n² + 2n + 3 = 102 → n² + 2n − 99 = 0 → (n + 11)(n − 9) = 0 → n = 9, a natural number, so yes: T₉ = 102" }
     }
   }
 });

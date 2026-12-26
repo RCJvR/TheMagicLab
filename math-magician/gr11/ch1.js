@@ -48,6 +48,8 @@ MathMagician.registerChapter(1, {
             <span class="math">3√2 + 5√2 = 8√2</span> but <span class="math">3√2 + 5√3</span> cannot be simplified further.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Multiply surds: (√6 + √2)(√6 − √2), (√6 + √2)² and ∛16 × ∛4</div><div class="example-step"><span class="step-num">1</span><span>Difference of squares: (√6 + √2)(√6 − √2) = 6 − 2 = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Square of a binomial: (√6 + √2)² = 6 + 2√12 + 2 = 8 + 4√3, because √12 = 2√3.</span></div><div class="example-step"><span class="step-num">3</span><span>In the same way (√6 − √2)² = 8 − 4√3, so (√6 + √2)² − (√6 − √2)² = 8√3.</span></div><div class="example-step"><span class="step-num">4</span><span>Cube roots multiply in the same way: ∛16 × ∛4 = ∛64 = 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Add two fractions: 2/(√5 − 1) + 2/(√5 + 1)</div><div class="example-step"><span class="step-num">1</span><span>The denominators are conjugates. Common denominator: (√5 − 1)(√5 + 1) = 5 − 1 = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Numerator: 2(√5 + 1) + 2(√5 − 1) = 2√5 + 2 + 2√5 − 2 = 4√5.</span></div><div class="example-step"><span class="step-num">3</span><span>Answer: 4√5 ÷ 4 = √5.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Rationalise Denominator Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Choose monomial or conjugate method — enter the fraction to rationalise.</p>
@@ -226,6 +228,11 @@ MathMagician.registerChapter(1, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: An equation with two surds: √(x + 8) − √(x − 4) = 2</div><div class="example-step"><span class="step-num">1</span><span>Get one surd alone: √(x + 8) = 2 + √(x − 4).</span></div><div class="example-step"><span class="step-num">2</span><span>Square both sides: x + 8 = 4 + 4√(x − 4) + x − 4.</span></div><div class="example-step"><span class="step-num">3</span><span>Simplify: 8 = 4√(x − 4), so √(x − 4) = 2.</span></div><div class="example-step"><span class="step-num">4</span><span>Square again: x − 4 = 4, so x = 8. Check: √16 − √4 = 4 − 2 = 2 ✓.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: When two answers are both correct: √(x² − 7) = 3</div><div class="example-step"><span class="step-num">1</span><span>Square both sides: x² − 7 = 9, so x² = 16.</span></div><div class="example-step"><span class="step-num">2</span><span>x = 4 or x = −4.</span></div><div class="example-step"><span class="step-num">3</span><span>Check both: (−4)² is also 16, and √(16 − 7) = √9 = 3 ✓. Both answers work, so x = ±4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find n by trial: when does 5 000, growing at 8% a year, first pass 7 000?</div><div class="example-step"><span class="step-num">1</span><span>The model is A = 5 000(1,08)ⁿ.</span></div><div class="example-step"><span class="step-num">2</span><span>Try n = 4: 5 000 × 1,08⁴ = 6 802. This is too small.</span></div><div class="example-step"><span class="step-num">3</span><span>Try n = 5: 5 000 × 1,08⁵ = 7 347. This is more than 7 000.</span></div><div class="example-step"><span class="step-num">4</span><span>It first passes 7 000 after 5 years.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find a rate of depreciation: a laptop drops from R20 000 to R6 860 in 3 years</div><div class="example-step"><span class="step-num">1</span><span>6 860 = 20 000(1 − r)³, so (1 − r)³ = 0,343.</span></div><div class="example-step"><span class="step-num">2</span><span>Take the cube root: 1 − r = ∛0,343 = 0,7.</span></div><div class="example-step"><span class="step-num">3</span><span>r = 1 − 0,7 = 0,3, so the rate is 30% a year.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Halving: the amount of a medicine in the blood halves every 5 hours. When is ⅛ left?</div><div class="example-step"><span class="step-num">1</span><span>Count the halvings: 1 → ½ → ¼ → ⅛. That is 3 halvings, because (½)³ = ⅛.</span></div><div class="example-step"><span class="step-num">2</span><span>Each halving takes 5 hours: 3 × 5 = 15 hours.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Growth &amp; Decay Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter P, r%, and n — solve for A. Or enter P, A, and n — find r. Select growth or decay.</p>
@@ -354,7 +361,7 @@ MathMagician.registerChapter(1, {
         heading: "Laws of exponents and exponential equations",
         sub: "Chapter 1 · Topic 3",
         body: `
-          <p>Before tackling surds, Grade 11 first revises and extends the <strong>laws of exponents</strong> from Grade 10 to rational (fractional) exponents, and uses them to solve exponential equations.</p>
+          <p>This lesson revises and extends the <strong>laws of exponents</strong> from Grade 10 to rational (fractional) exponents, and uses them to solve exponential equations.</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 The laws of exponents (for x &gt; 0, unless stated)</div>
@@ -386,10 +393,13 @@ MathMagician.registerChapter(1, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Solve for x</div>
             <p><strong>(a)</strong> <span class="math">3^(2x−1) = 27 → 3^(2x−1) = 3³ → 2x−1 = 3 → x = 2</span></p>
-            <p><strong>(b)</strong> <span class="math">x^(2/3) = 9 → (x^(2/3))^(3/2) = 9^(3/2) → x = 27</span></p>
+            <p><strong>(b)</strong> <span class="math">x^(2/3) = 9 → (x^(2/3))^(3/2) = 9^(3/2) → x = 27</span> (x = −27 also works, because ∛(−27) = −3 and (−3)² = 9)</p>
             <p><strong>(c)</strong> <span class="math">2^(x+1) + 2^x = 24 → 2^x(2 + 1) = 24 → 2^x = 8 → x = 3</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Different bases: solve 9ˣ = 27^(x − 1)</div><div class="example-step"><span class="step-num">1</span><span>9 and 27 are both powers of 3: 9 = 3² and 27 = 3³.</span></div><div class="example-step"><span class="step-num">2</span><span>3^(2x) = 3^(3x − 3). The bases are the same, so the exponents are equal.</span></div><div class="example-step"><span class="step-num">3</span><span>2x = 3x − 3, so x = 3.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A hidden quadratic: solve 3^(2x) − 4(3ˣ) + 3 = 0</div><div class="example-step"><span class="step-num">1</span><span>3^(2x) = (3ˣ)². Let k = 3ˣ: k² − 4k + 3 = 0.</span></div><div class="example-step"><span class="step-num">2</span><span>(k − 1)(k − 3) = 0, so k = 1 or k = 3.</span></div><div class="example-step"><span class="step-num">3</span><span>3ˣ = 1 gives x = 0, and 3ˣ = 3 gives x = 1.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The same large exponent: (√5 + 2)¹⁰ × (√5 − 2)¹⁰</div><div class="example-step"><span class="step-num">1</span><span>Use xⁿ × yⁿ = (xy)ⁿ: the product is [(√5 + 2)(√5 − 2)]¹⁰.</span></div><div class="example-step"><span class="step-num">2</span><span>Inside the brackets: 5 − 4 = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>1¹⁰ = 1.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Exponent Law Simplifier</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a base and two rational exponents (as fractions p/q) and an operation — see the simplified result.</p>
@@ -540,7 +550,7 @@ MathMagician.registerChapter(1, {
           { label: "c", text: "√(x² + 12) = 2x − 1", marks: 5 }
         ]
       },
-      { number: 4, text: "<strong>Exam-style question</strong> — Do not use a calculator. Show all working.", parts: [{ label: "a", text: "Simplify (√50 + √18)/√8.", marks: 3 }, { label: "b", text: "Rationalise the denominator: 6/(3 − √3)", marks: 3 }, { label: "c", text: "Solve for x: √(x + 7) = x + 1", marks: 4 }, { label: "d", text: "Solve for x: 2x^(3/2) = 54", marks: 2 }, { label: "e", text: "Solve for x: 5²ˣ − 26 · 5ˣ + 25 = 0", marks: 2 }] }
+      { number: 4, text: "<strong>Exam-style question</strong> — Do not use a calculator. Show all working.", parts: [{ label: "a", text: "Simplify (√50 + √18)/√8.", marks: 3 }, { label: "b", text: "Rationalise the denominator: 6/(3 − √3)", marks: 3 }, { label: "c", text: "Solve for x: √(x + 10) = x − 2", marks: 4 }, { label: "d", text: "Solve for x: 2x^(3/2) = 54", marks: 2 }, { label: "e", text: "Solve for x: 5²ˣ − 26 · 5ˣ + 25 = 0", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -559,7 +569,7 @@ MathMagician.registerChapter(1, {
         b: "x+4=(x−2)² → x²−5x=0 → x=0 or x=5; check x=0: √4=2≠−2 ✗; x=5: √9=3=3 ✓",
         c: "x²+12=4x²−4x+1 → 3x²−4x−11=0 → x=(4±√148)/6=(2±√37)/3; x=(2+√37)/3≈2,69 ✓ (x=(2−√37)/3 is rejected because then 2x−1<0)"
       },
-      4: { a: "(5√2 + 3√2)/(2√2) = 8√2/(2√2) = 4", b: "6(3 + √3)/[(3 − √3)(3 + √3)] = 6(3 + √3)/6 = 3 + √3", c: "x + 7 = x² + 2x + 1 → x² + x − 6 = 0 → (x + 3)(x − 2) = 0; x = 2 (x = −3 is rejected: √4 = 2 ≠ −2)", d: "x^(3/2) = 27 → x = 27^(2/3) = 9", e: "Let k = 5ˣ: k² − 26k + 25 = 0 → (k − 1)(k − 25) = 0 → 5ˣ = 1 or 5ˣ = 25 → x = 0 or x = 2" }
+      4: { a: "(5√2 + 3√2)/(2√2) = 8√2/(2√2) = 4", b: "6(3 + √3)/[(3 − √3)(3 + √3)] = 6(3 + √3)/6 = 3 + √3", c: "x + 10 = x² − 4x + 4 → x² − 5x − 6 = 0 → (x − 6)(x + 1) = 0; x = 6 (x = −1 is rejected: √9 = 3 ≠ −3)", d: "x^(3/2) = 27 → x = 27^(2/3) = 9", e: "Let k = 5ˣ: k² − 26k + 25 = 0 → (k − 1)(k − 25) = 0 → 5ˣ = 1 or 5ˣ = 25 → x = 0 or x = 2" }
     }
   }
 });
