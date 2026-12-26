@@ -815,6 +815,7 @@ public class HelloWorld {
 // ═══════════════════════════════════════════════════════════════════════════
 </script>
 <script src="conjurer_interpreter.js"></script>
+<script src="/assets/coding/explain.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
 // CODE CONJURER UI
@@ -2044,6 +2045,8 @@ function renderLesson() {
     </div>
     <button class="les-load-btn ${grCls}" id="lesLoadBtn">📥 Load example into editor</button>
   `;
+
+  if (window.MLExplain) MLExplain(lessonInner);   // the code in the lesson explains itself, bit by bit
 
   document.getElementById('lesLoadBtn').addEventListener('click', () => {
     codeEditor.value = les.code;
