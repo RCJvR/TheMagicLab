@@ -1,0 +1,36 @@
+    <div class="sim c-green" id="sim-circuit">
+      <div class="sim-head"><span class="sim-tag" data-t="s1tag"></span><h2 data-t="s1title"></h2><p class="how" data-t="s1how"></p></div>
+      <div class="ml-predict" data-t="s1predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="cb-svg" viewBox="0 0 380 270" role="img" data-ta="s1aria"></svg></div>
+        <div class="controls">
+          <div><div class="ctl-l" data-t="cbVL"></div><div class="seg" id="cb-v"></div></div>
+          <div><div class="ctl-l" data-t="cbGL"></div><div class="seg" id="cb-g"></div></div>
+          <div><div class="ctl-l" data-t="cbNL"></div><div class="seg" id="cb-n"></div></div>
+          <button class="btn" type="button" id="cb-sw" data-t="cbSw"></button>
+        </div>
+      </div>
+      <div class="s-fb info" id="cb-fb" aria-live="polite"></div>
+    </div>
+
+    <div class="sim c-blue" id="sim-read">
+      <div class="sim-head"><span class="sim-tag" data-t="s2tag"></span><h2 data-t="s2title"></h2><p class="how" data-t="s2how"></p></div>
+      <div class="ml-predict" data-t="s2predict"></div>
+      <div id="rd-box"></div>
+    </div>
+
+    <div class="sim c-yellow" id="sim-magnet">
+      <div class="sim-head"><span class="sim-tag" data-t="s3tag"></span><h2 data-t="s3title"></h2><p class="how" data-t="s3how"></p></div>
+      <div class="ml-predict" data-t="s3predict"></div>
+      <div class="lab">
+        <div class="stage" data-ml-no-theme><svg id="em-svg" viewBox="0 0 380 330" role="img" data-ta="s3aria"></svg></div>
+        <div class="controls">
+          <div><label class="ctl-l" for="em-t" id="em-tl"></label><input class="slider" id="em-t" type="range" min="20" max="200" step="20" value="60"></div>
+          <div><div class="ctl-l" data-t="emNL"></div><div class="seg" id="em-n"></div></div>
+          <div><div class="ctl-l" data-t="emCL"></div><div class="seg" id="em-c"></div></div>
+          <button class="btn" type="button" id="em-sw" data-t="emSw"></button>
+        </div>
+      </div>
+      <div class="bubble" id="em-sum"></div>
+      <div class="s-fb info" id="em-fb" aria-live="polite"></div>
+    </div>

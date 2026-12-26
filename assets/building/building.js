@@ -48,7 +48,7 @@ function draw() {
   const six = l => { const i = own ? Math.max(0, l.findIndex(x => at.get(x) !== 'lit')) : 0, a = Math.max(0, Math.min(i - 2, l.length - 6)); return l.slice(a, a + 6); }; // six rooms of a wing, around the next one
   // Term 4 is on the top floor, nearest the sky; Term 1 is above the Technology workshop, which is at ground level.
   $('.floors').innerHTML = R.FLOORS.map((f, i) => floor(f.id, 4 - i, f.name[af], f.term[af], ML_ROOMS[G][i])).join('') + floor('sums', 5, `<a href="/building.html?g=${G}&s=maths">${w.maths}</a>`, w.allc(sums.length), six(sums), sums) +
-    (tech.length ? floor('tech', 6, `<a href="/tech-tower/index.html?g=${G}" title="${w.open}">${w.tech}</a>`, tech.length < 4 ? R.FLOORS[0].term[af] : w.all4, tech.flat()) : '') +
+    (tech.length ? floor('tech', 6, `<a href="/tech-tower/index.html?g=${G}" title="${w.open}">${w.tech}</a>`, tech.length < 4 ? R.FLOORS[0].term[af] : tech.flat().length > 8 ? w.allc(tech.flat().length) : w.all4, tech.flat().length > 8 ? six(tech.flat()) : tech.flat(), tech.flat()) : '') +
     floor('code', 7, `<a href="/building.html?g=${G}&s=code">${w.code}</a>`, w.allc(code.length), six(code), code) +
     (think.length ? floor('ai', 8, `<a href="/building.html?g=${G}&s=ai">${w.ai}</a>`, w.allc(think.length), six(think), think) : '');
 }

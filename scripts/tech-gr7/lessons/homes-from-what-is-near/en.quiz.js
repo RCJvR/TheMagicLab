@@ -1,0 +1,8 @@
+[
+  {text:'What is indigenous technology?',opts:['Technology from another country','Knowledge that people in an area developed themselves and passed on','Anything that is made by a machine','A kind of plastic'],ans:1,exp:'Building an iqukwane or a matjieshuis is a good example.'},
+  {text:'What happens to the mats of a matjieshuis in the rain?',opts:['They fall off','They become transparent','The stems swell and close the gaps','They catch fire'],ans:2,exp:'In dry weather the gaps open again and let the breeze in.'},
+  {text:'Why is it hot in a corrugated-iron house on a summer day?',opts:['Thin iron passes the heat on quickly','Iron makes its own heat','The house is too high','Iron stores rain'],ans:0,exp:'There is no thick layer that slows the heat down.'},
+  {text:'Why do fires spread so quickly in an informal settlement?',opts:['The streets are too wide','Corrugated iron explodes','There is too much water','The homes stand close together and many materials burn easily'],ans:3,exp:'Wood, plastic and cardboard burn quickly, and there are few gaps between the homes.'},
+  {text:'Which three questions do we use to compare building materials?',opts:['Is it new, shiny and big?','Is it suitable, available and friendly to the environment?','Is it red, green or blue?','Is it from overseas?'],ans:1,exp:'Good designers weigh up all three.'},
+  {text:'When is thatching grass a poor choice?',opts:['On a farm next to grassland','When a trained thatcher lives nearby','In the middle of a city, where no grass grows','In a hot climate'],ans:2,exp:'A material must also be available. To bring it from far away costs money and energy.'}
+]

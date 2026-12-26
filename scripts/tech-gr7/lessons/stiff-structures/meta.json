@@ -1,0 +1,4 @@
+{ "slug": "stiff-structures", "dir": "structures", "num": 2, "term": 2, "bodyClass": "third-green",
+  "strand": { "en": "Structures", "af": "Strukture" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

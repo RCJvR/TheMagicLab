@@ -7,7 +7,21 @@ window.TT_LESSON_INDEX = {
     "mechanical/levers": "Levers",
     "mechanical/linkages": "Linked levers",
     "mechanical/air-and-water-power": "Air and water power",
-    "mechanical/jaws-of-life": "Project: Jaws of Life"
+    "mechanical/jaws-of-life": "Project: Jaws of Life",
+    "structures/what-is-a-structure": "What is a structure?",
+    "structures/stiff-structures": "Make it stiff",
+    "structures/towers-and-people": "Cell phone towers and people",
+    "structures/cell-phone-tower": "Project: Cell phone tower",
+    "electrical/magnets": "Magnets and metals",
+    "electrical/scrap-metal": "Scrap metal and recycling",
+    "electrical/circuits-and-electromagnets": "Circuits and electromagnets",
+    "mechanical/cranks-and-pulleys": "Cranks and pulleys",
+    "electrical/electromagnet-crane": "Project: Scrapyard crane",
+    "processing/emergencies": "When people lose their homes",
+    "processing/emergency-food": "Food for 100 people",
+    "processing/protective-textiles": "Clothes that save lives",
+    "processing/homes-from-what-is-near": "Building with what is near",
+    "processing/emergency-shelter": "Project: Emergency shelter"
   },
   8: {
     "structures/frame-structures-and-forces": "Frame structures & forces",

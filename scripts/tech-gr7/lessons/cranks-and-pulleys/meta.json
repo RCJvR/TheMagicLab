@@ -1,0 +1,4 @@
+{ "slug": "cranks-and-pulleys", "dir": "mechanical", "num": 4, "term": 3, "bodyClass": "third-blue",
+  "strand": { "en": "Mechanical Systems", "af": "Meganiese Stelsels" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

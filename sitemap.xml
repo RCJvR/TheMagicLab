@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://themagiclab.co.za/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://themagiclab.co.za/album.html</loc>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://themagiclab.co.za/pitch.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://themagiclab.co.za/pomodoro-timer.html</loc>
@@ -3318,275 +3318,455 @@
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/design/design-process.af.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/design-process.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/design-process.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/design/design-process.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/design/design-process.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/design-process.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/design-process.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/design/design-process.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.af.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/design/drawing-ideas.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/circuits-and-electromagnets.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/electromagnet-crane.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/magnets.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/electrical/scrap-metal.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.af.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/air-and-water-power.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/cranks-and-pulleys.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.af.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/jaws-of-life.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.af.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/levers.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.af.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/mechanical/linkages.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergencies.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-food.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/emergency-shelter.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/homes-from-what-is-near.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/processing/protective-textiles.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/cell-phone-tower.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/stiff-structures.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/towers-and-people.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr7/structures/what-is-a-structure.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/electrical/circuits-and-cells.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/electrical/generating-electricity-and-logic-gates.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/mechanical-advantage-calculations.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/mechanical/simple-machines-and-gears.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/processing/impact-of-technology.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr8/structures/frame-structures-and-forces.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/electrical/electronic-components-and-sensors.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/electrical/ohms-law-and-resistors.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/advanced-gear-systems.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/hydraulics-and-pneumatics.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/mechanical/pulleys-and-control-systems.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/processing/preserving-materials-and-plastics.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/structures/forces-and-materials.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.af.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/tech-tower/gr9/structures/orthographic-projection.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/tech-tower/index.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://themagiclab.co.za/terms.html</loc>

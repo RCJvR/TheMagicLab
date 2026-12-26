@@ -59,6 +59,101 @@ E['mechanical/jaws-of-life'] = { bg: '#4a2320', on: 'car truck alarm stopwatch w
     v < .05 ? 'The jaws are closed. Rescuers push the thin tips into the gap of a jammed car door.' : `The liquid pushes the arms apart. The tips are now ${w * 5} mm apart, and the door is forced open.`,
     v < .05 ? 'Die kake is toe. Redders druk die dun punte in die gleuf van ’n motordeur wat vassit.' : `Die vloeistof druk die arms uitmekaar. Die punte is nou ${w * 5} mm uitmekaar, en die deur word oopgedwing.`]; } };
 
+E['structures/what-is-a-structure'] = { bg: '#2b3a55', on: 'house pylon boiled-egg glass-jar pram', at(v) {
+  const i = step(v, 3), g = l(20, 250, 320, 250, 5, '#6b7c9c');
+  const art = [p('M90 200A80 104 0 0 1 250 200A80 52 0 0 1 90 200Z', CREAM, INK, 5) + p('M114 176Q122 122 158 106', 'none', '#cdbf9f', 6),
+    [[110, 250, 158, 84], [230, 250, 182, 84], [158, 84, 182, 84], [122, 208, 218, 208], [134, 166, 206, 166], [146, 124, 194, 124], [110, 250, 218, 208], [122, 208, 206, 166], [134, 166, 194, 124], [146, 124, 182, 84]].map(q => l(...q, 7, SUN)).join(''),
+    poly([[84, 250], [140, 92], [200, 92], [256, 250]], '#8d97a6', INK, 5) + p('M124 140H216M106 194H234M170 92V140M146 140V194M196 140V194M170 194V250', 'none', '#6a7482', 4)][i];
+  return [g + art + arrow(170, 26, 170, i === 0 ? 88 : 76, 12, RED),
+    ['A shell structure, such as an egg or a tin, spreads the load over its curved skin.', 'A frame structure, such as a tower or a bicycle, carries the load along its members.', 'A solid structure, such as a dam wall, resists the load with its own mass.'][i],
+    ['’n Dopstruktuur, soos ’n eier of ’n blik, versprei die las oor sy geboë vel.', '’n Raamstruktuur, soos ’n toring of ’n fiets, dra die las langs sy lede.', '’n Soliede struktuur, soos ’n damwal, weerstaan die las met sy eie massa.'][i]]; } };
+
+E['structures/stiff-structures'] = { bg: '#3a2a4a', on: 'paper nail pylon bicycle tape-measure', at(v) {
+  const F = Math.round(v * 10), d = F * 5.4, y = 236, sq = (x, s, k) => poly([[x, y], [x + s, y - 104], [x + 100 + s, y - 104], [x + 100, y]], 'none', k ? '#8fe08a' : SUN, 9) + (k ? l(x, y, x + 100 + s, y - 104, 9, '#8fe08a') : '') + [[x, y], [x + s, y - 104], [x + 100 + s, y - 104], [x + 100, y]].map(q => c(q[0], q[1], 8, CREAM)).join('');
+  return [l(16, y + 12, 324, y + 12, 5, '#76638c') + sq(38, d, 0) + sq(214, 0, 1) + (F ? arrow(Math.max(4, 28 + d - F * 4 - 26), y - 104, 28 + d, y - 104, 9, RED) + arrow(204 - Math.min(40, F * 4) - 14, y - 128, 204, y - 112, 9, RED) : '') + t(170, 52, F * 2 + ' N', 32, CREAM),
+    F ? `You push both frames with ${F * 2} N. The square folds over, but the frame with a diagonal keeps its shape.` : 'Two frames of the same material. One has a diagonal member. Push them!',
+    F ? `Jy druk albei rame met ${F * 2} N. Die vierkant vou om, maar die raam met ’n diagonale lid hou sy vorm.` : 'Twee rame van dieselfde materiaal. Een het ’n diagonale lid. Druk hulle!']; } };
+
+E['structures/towers-and-people'] = { bg: '#23443a', on: 'radio-dish house thorn-tree school sun', at(v) {
+  const h = 10 + Math.round(v * 6) * 5, R = 40 + h * 3.1, H = [[-34, 6], [30, -22], [-62, -30], [58, 26], [10, 52], [-90, 22], [84, -40], [-20, -66], [-104, -46], [104, 44], [40, -78], [-60, 66], [132, -6], [-134, 4], [70, 78]], cx = 170, cy = 158, on = H.filter(q => Math.hypot(...q) < R).length;
+  return [c(cx, cy, R, 'rgba(255,220,110,.16)', SUN, 3) + H.map(q => { const k = Math.hypot(...q) < R, x = cx + q[0], y = cy + q[1]; return poly([[x - 11, y + 9], [x - 11, y - 3], [x, y - 13], [x + 11, y - 3], [x + 11, y + 9]], k ? SUN : '#567468', INK, 2); }).join('') + poly([[cx - 9, cy + 12], [cx, cy - 26], [cx + 9, cy + 12]], 'none', CREAM, 5) + c(cx, cy - 28, 6, RED) + t(48, 288, h + ' m', 32, CREAM),
+    `The tower is ${h} m high and gives a signal to ${on} of the 15 homes. ` + (h > 30 ? 'But more people can see it from far away.' : 'A higher tower would reach more homes.'),
+    `Die toring is ${h} m hoog en gee sein aan ${on} van die 15 huise. ` + (h > 30 ? 'Maar meer mense kan dit van ver af sien.' : '’n Hoër toring sou meer huise bereik.')]; } };
+
+E['structures/cell-phone-tower'] = { bg: '#26405c', on: 'paper tape-measure pylon radio-dish thorn-tree', at(v) {
+  const n = 1 + step(v, 5), k = Math.min(n, 4), X = (s, i) => 170 + s * (62 - i * 12), Y = i => 262 - i * 48; let s = l(20, 266, 320, 266, 6, '#5d7391');
+  for (let i = 0; i < k; i++) s += l(X(-1, i), Y(i), X(-1, i + 1), Y(i + 1), 9, CREAM) + l(X(1, i), Y(i), X(1, i + 1), Y(i + 1), 9, CREAM) + l(X(i % 2 ? 1 : -1, i), Y(i), X(i % 2 ? -1 : 1, i + 1), Y(i + 1), 6, '#8fe08a') + l(X(-1, i + 1), Y(i + 1), X(1, i + 1), Y(i + 1), 7, CREAM);
+  if (n === 5) s += l(170, 70, 170, 40, 5, RED) + [0, 1, 2].map(i => poly([[170 - 34 - i * 18, 98 + i * 40], [170, 44 + i * 36], [170 + 34 + i * 18, 98 + i * 40]], 'rgba(63,143,90,.72)', '#2f6b45', 3)).join('');
+  return [s + (n < 5 ? t(170, 40, n * 15 + ' cm', 28, SUN) : ''),
+    n < 5 ? `Your paper tower has ${n} ${n === 1 ? 'storey' : 'storeys'} and is ${n * 15} cm tall. Every face gets a diagonal, so it stays stiff.` : 'The tower is finished and disguised as a pine tree, so that it blends in with its surroundings.',
+    n < 5 ? `Jou papiertoring het ${n} ${n === 1 ? 'verdieping' : 'verdiepings'} en is ${n * 15} cm hoog. Elke kant kry ’n diagonale lid, dus bly dit styf.` : 'Die toring is klaar en as ’n denneboom vermom, sodat dit by sy omgewing inpas.']; } };
+
+E['electrical/magnets'] = { bg: '#2a2f52', on: 'magnet paper-clip nail copper-wire coins', at(v) {
+  const x = 60 + v * 200, y = 62, near = q => Math.abs(x + 10 - q) < 46, it = (n, q, m) => { const k = m && near(q); return st(n, (k ? x + 10 : q) - 30, k ? y + 66 : 206, 60); };
+  const k = near(82) ? 1 : near(170) ? 2 : near(258) ? 3 : 0;
+  return [r(20, 262, 300, 12, WOOD) + it('nail', 82, 1) + it('copper-wire', 170, 0) + it('paper-clip', 258, 1) + r(x - 10, y - 26, 40, 48, RED) + r(x - 10, y + 22, 40, 48, BLUE) + t(x + 10, y + 7, 'N', 26, CREAM) + t(x + 10, y + 55, 'S', 26, CREAM),
+    ['Move the magnet over the three metals. Which ones jump up?', 'The steel nail jumps up: steel contains iron.', 'The copper wire does not move. Copper is a metal, but a magnet does not attract it.', 'The paper clip is made of steel, so it sticks.'][k],
+    ['Skuif die magneet oor die drie metale. Watter een spring op?', 'Die staalspyker spring op: staal bevat yster.', 'Die koperdraad beweeg nie. Koper is ’n metaal, maar ’n magneet trek dit nie aan nie.', 'Die skuifspeld is van staal gemaak, dus kleef dit.'][k]]; } };
+
+E['electrical/scrap-metal'] = { bg: '#3f3426', on: 'aluminium-can rusty-nail copper-wire oil-drum rubbish-bin', at(v) {
+  const n = step(v, 7), I = [['rusty-nail', 0], ['aluminium-can', 1], ['oil-drum', 0], ['copper-wire', 1], ['nail', 0], ['aluminium-foil', 1]], P = [0, 0]; let s = r(24, 150, 130, 110, '#5a4a36', 'rx="6"') + r(186, 150, 130, 110, '#5a4a36', 'rx="6"') + st('magnet', 66, 92, 46);
+  I.forEach((q, i) => { if (i < n) { const k = P[q[1]]++; s += st(q[0], (q[1] ? 190 : 28) + k % 2 * 58, 152 + Math.floor(k / 2) * 52, 58); } else s += st(q[0], 14 + (i - n) * 52, 20, 50); });
+  return [s + t(251, 138, '✕', 34, RED),
+    n === 0 ? 'A mixed pile is worth little. Sort it with a magnet.' : n < 6 ? `${n} of 6 pieces sorted. Iron and steel go left; aluminium and copper go right.` : 'Sorted! Left are the ferrous metals and right the non-ferrous metals. Now the scrap is worth more.',
+    n === 0 ? '’n Gemengde hoop is min werd. Sorteer dit met ’n magneet.' : n < 6 ? `${n} van 6 stukke gesorteer. Yster en staal gaan links; aluminium en koper gaan regs.` : 'Gesorteer! Links is die ysterhoudende metale en regs die nie-ysterhoudende metale. Nou is die skroot meer werd.']; } };
+
+E['electrical/circuits-and-electromagnets'] = { bg: '#1f3350', on: 'battery copper-wire nail paper-clip simple-circuit', at(v) {
+  const n = step(v, 9) * 5, k = Math.round(n * .3); let s = r(158, 40, 24, 150, '#9aa3b0') + r(146, 30, 48, 14, '#b9c0ca', 'rx="4"') + p('M148 62H60V120M60 158V180H148', 'none', RED, 6) + r(40, 112, 40, 54, SUN, 'rx="5"') + r(51, 103, 18, 10, CREAM);
+  for (let i = 0; i < n / 2.5; i++) { const y = 58 + 118 * (i + .5) / Math.max(1, n / 2.5); s += l(146, y + 3, 194, y - 3, 6, i % 2 ? '#d97a22' : '#f2a13a'); }
+  for (let i = 0; i < k; i++) { const x = 170 + (i % 5 - 2) * 20, y = 206 + Math.floor(i / 5) * 30; s += p(`M${x - 6} ${y - 12}V${y + 10}a6 6 0 0 0 12 0V${y - 10}a4 4 0 0 0 -8 0V${y + 7}`, 'none', CREAM, 3); }
+  return [s + t(258, 112, n, 44, '#f2a13a') + t(258, 200, k, 44, CREAM) + st('copper-wire', 292, 76, 42) + st('paper-clip', 292, 164, 42),
+    n ? `${n} turns of wire around the nail pick up ${k} paper clips. More turns make the electromagnet stronger.` : 'There is no coil yet, so the nail is not a magnet. Wind the wire around it.',
+    n ? `${n} windings om die spyker tel ${k} skuifspelde op. Meer windings maak die elektromagneet sterker.` : 'Daar is nog geen spoel nie, dus is die spyker nie ’n magneet nie. Draai die draad daarom.']; } };
+
+E['mechanical/cranks-and-pulleys'] = { bg: '#234238', on: 'water bicycle sa-flag wheelbarrow cement-bag', at(v) {
+  const a = v * TAU * 2, x = 116, y = 176, R = 24, by = 232 - v * 118, hx = x + 66 * Math.cos(a), hy = y - 66 * Math.sin(a);
+  return [l(40, 268, 320, 268, 6, '#5d7d70') + poly([[x - 48, 264], [x, y], [x + 48, 264]], 'none', WOOD, 11) + l(x, y, 236, 48, 9, WOOD) + l(236, 48, 236, 40, 9, WOOD) + p(`M${x - 8} ${y - R + 2}L222 40`, 'none', CREAM, 4) + c(236, 52, 22, '#6f7c86', CREAM, 4) + c(236, 52, 5, SUN) + l(258, 52, 258, by, 4, CREAM) + poly([[236, by], [280, by], [274, by + 34], [242, by + 34]], BLUE, INK, 4) + c(x, y, R, '#8a5a2b', WOOD, 5) + l(x, y, hx, hy, 11, STEEL) + c(x, y, 7, SUN) + c(hx, hy, 11, SUN, INK, 3),
+    `${num(v * 2)} turns of the crank: the bucket rises ${Math.round(v * 60)} cm. The crank makes your force bigger, and the pulley changes its direction.`,
+    `${num(v * 2)} draaie van die kruk: die emmer styg ${Math.round(v * 60)} cm. Die kruk maak jou krag groter, en die katrol verander die rigting.`]; } };
+
+E['electrical/electromagnet-crane'] = { bg: '#4a3524', on: 'magnet battery light-switch rusty-nail truck', at(v) {
+  const i = step(v, 5), x = [236, 236, 236, 118, 118][i], y = [96, 176, 106, 106, 106][i], on = i > 0 && i < 4, held = on;
+  return [l(16, 266, 324, 266, 6, '#8a6a48') + l(40, 262, 40, 50, 10, SUN) + l(40, 50, 306, 50, 10, SUN) + l(40, 110, 100, 50, 8, SUN) + r(78, 206, 84, 58, '#2f6d8f', 'rx="4"') + l(x, 52, x, y, 4, CREAM) + r(x - 13, y, 26, 40, '#9aa3b0') + [0, 1, 2, 3].map(k => l(x - 19, y + 8 + k * 8, x + 19, y + 5 + k * 8, 6, '#f2a13a')).join('') + st('nail', (held ? x : i === 4 ? 118 : 236) - 24, held ? y + 36 : i === 4 ? 210 : 216, 48) + st('copper-wire', 266, 212, 50) + lamp(306, 88, on ? 1 : 0, 15),
+    ['The crane hangs above the scrap. The current is off.', 'Lower the magnet and switch it on. The lamp shines and the steel nail sticks.', 'Raise the magnet. The copper stays behind.', 'Swing the arm to the bin.', 'Switch off: the magnetism fades away and the nail drops into the bin.'][i],
+    ['Die hyskraan hang bo die skroot. Die stroom is af.', 'Laat sak die magneet en skakel dit aan. Die lamp skyn en die staalspyker kleef.', 'Lig die magneet. Die koper bly agter.', 'Swaai die arm na die houer.', 'Skakel af: die magnetisme verdwyn en die spyker val in die houer.'][i]]; } };
+
+E['processing/emergencies'] = { bg: '#2f3f4f', on: 'water baby adults child water-tap', at(v) {
+  const n = 20 + step(v, 13) * 20, m = n / 20; let s = '';
+  for (let i = 0; i < m; i++) { const x = 40 + i % 7 * 44, y = 52 + Math.floor(i / 7) * 62; s += c(x, y, 9, CREAM) + p(`M${x - 13} ${y + 30}a13 18 0 0 1 26 0Z`, CREAM); }
+  return [s + t(82, 210, n, 40, CREAM) + p('M156 176C142 196 138 204 138 212A18 18 0 0 0 174 212C174 204 170 196 156 176Z', PULL) + t(156, 262, big(n * 15) + ' l', 28, PULL) + r(236, 180, 44, 56, WOOD, 'rx="4"') + r(246, 192, 24, 44, '#6b4520') + t(258, 264, m, 30, SUN),
+    `${n} people need ${big(n * 15)} litres of water every day and ${m} ${m === 1 ? 'toilet' : 'toilets'}. (Each figure stands for 20 people.)`,
+    `${n} mense het elke dag ${big(n * 15)} liter water en ${m} ${m === 1 ? 'toilet' : 'toilette'} nodig. (Elke figuur staan vir 20 mense.)`]; } };
+
+E['processing/emergency-food'] = { bg: '#4a3a1f', on: 'beans mealie rice cooking-oil cooking-pot', at(v) {
+  const n = 10 + step(v, 10) * 10, k = [['mealie', .43], ['beans', .08], ['cooking-oil', .035]];
+  return [t(170, 48, '× ' + n, 40, SUN) + k.map((q, i) => { const x = 66 + i * 104, kg = q[1] * n, h = Math.min(112, kg * 2.6); return r(x - 34, 206 - h, 68, h, [SUN, '#c2703d', '#fde68a'][i], 'rx="4"') + st(q[0], x - 30, 206, 60) + t(x, 198 - h, num(kg) + ' kg', 22, CREAM); }).join('') + l(20, 206, 320, 206, 4, '#8a6f3f'),
+    `Food for ${n} people for one day: ${num(.43 * n)} kg maize meal, ${num(.08 * n)} kg beans and ${num(.035 * n)} kg oil.`,
+    `Kos vir ${n} mense vir een dag: ${num(.43 * n)} kg mieliemeel, ${num(.08 * n)} kg bone en ${num(.035 * n)} kg olie.`]; } };
+
+E['processing/protective-textiles'] = { bg: '#3c2430', on: 'cotton-tshirt wool-jersey fire water cotton-plant', at(v) {
+  const i = step(v, 4), f = ['#e8edf3', '#d6b98c', '#7dc7ee', '#c2a05c'][i], h = [54, 118, 92, 150][i], y = 50 + h, fl = (x, k) => p(`M${x} ${y + 12}C${x - 20 * k} ${y} ${x - 10 * k} ${y - 26 * k} ${x} ${y - 46 * k}C${x + 10 * k} ${y - 26 * k} ${x + 20 * k} ${y} ${x} ${y + 12}Z`, '#ff9d3c') + p(`M${x} ${y + 10}C${x - 9 * k} ${y + 4} ${x - 5 * k} ${y - 10 * k} ${x} ${y - 20 * k}C${x + 5 * k} ${y - 10 * k} ${x + 9 * k} ${y + 4} ${x} ${y + 10}Z`, SUN);
+  return [l(90, 44, 250, 44, 10, STEEL) + r(134, 48, 72, h, f) + r(134, y - 12, 72, 12, '#231a17') + [fl(154, 1.3) + fl(186, 1.5), '', [150, 172, 192].map((x, k) => c(x, y + 22 + k * 24, 7, '#7dc7ee')).join('') + fl(170, .8), ''][i] + r(94, 262, 152, 16, '#b5813f', 'rx="4"') + (i === 0 ? p('M118 262Q170 238 222 262Z', '#a4a9b1') : i === 1 ? c(150, 256, 6, '#231a17') + c(180, 256, 8, '#231a17') : ''),
+    ['Cotton burns like paper until only soft ash is left.', 'Wool goes out by itself. It leaves crumbly black ash.', 'Polyester melts, and the hot drops stick to skin.', 'Aramid turns black but does not burn on. Firefighters wear it.'][i],
+    ['Katoen brand soos papier totdat net sagte as oorbly.', 'Wol gaan vanself dood. Dit laat bros swart as agter.', 'Poliëster smelt, en die warm druppels kleef aan vel.', 'Aramied word swart maar brand nie verder nie. Brandweerlede dra dit.'][i]]; } };
+
+E['processing/homes-from-what-is-near'] = { bg: '#33506b', on: 'reeds grass clay thorn-tree woven-nest', at(v) {
+  const h = Math.round(v * 24), wave = k => Math.cos((h - k) / 24 * TAU), sun = h > 6 && h < 18 ? Math.sin((h - 6) / 12 * Math.PI) : 0, A = Math.round(25 + 8 * wave(15) + 9 * sun), B = Math.round(25 + 2.4 * wave(20) + .5 * sun), th = (x, T, f) => r(x - 8, 60, 16, 84, CREAM, 'rx="8"') + r(x - 4, 140 - (T - 10) * 2.2, 8, (T - 10) * 2.2 + 8, f) + c(x, 150, 13, f, CREAM, 3) + t(x, 48, T + ' °C', 24, f === RED ? '#ffb4a2' : '#bfe6a8');
+  return [r(0, 0, 340, 300, `rgba(${sun ? '255,205,110' : '8,12,40'},${sun ? (sun * .22).toFixed(2) : '.4'})`) + (sun ? c(30 + (h - 6) / 12 * 280, 40 - sun * 14, 15, SUN) : c(114, 34, 12, CREAM)) + r(0, 244, 340, 56, '#5a6b3a') + r(42, 176, 92, 70, '#9fb0c0') + Array.from({ length: 10 }, (_, i) => l(48 + i * 9, 178, 48 + i * 9, 244, 2, '#6d7e90')).join('') + poly([[34, 178], [40, 162], [142, 170], [138, 182]], '#a3572f', INK, 3) + r(76, 206, 24, 40, INK) + r(208, 194, 92, 52, '#b5744a') + poly([[194, 200], [254, 142], [314, 200]], '#d6a94f', '#a8792f', 4) + r(242, 210, 24, 36, INK) + `<g transform="translate(0 4)">${th(44, A, RED) + th(186, B, '#63b04f')}</g>` + t(170, 286, String(h % 24).padStart(2, '0') + ':00', 28, CREAM),
+    `At ${String(h % 24).padStart(2, '0')}:00 it is ${A} °C in the iron house and ${B} °C in the house of clay and thatch.`,
+    `Om ${String(h % 24).padStart(2, '0')}:00 is dit ${A} °C in die sinkhuis en ${B} °C in die huis van klei en dekgras.`]; } };
+
+E['processing/emergency-shelter'] = { bg: '#24463f', on: 'adults child water torch wind', at(v) {
+  const i = step(v, 5), g = r(0, 236, 340, 64, '#3d5a36'), F = [[88, 240], [150, 112], [212, 240]], d = [92, -26], B = F.map(q => [q[0] + d[0], q[1] + d[1]]), pole = l(150, 238, 150, 112, 8, WOOD) + l(242, 212, 242, 86, 8, WOOD) + l(150, 112, 242, 86, 8, WOOD);
+  const cloth = poly([F[1], B[1], B[2], F[2]], '#e3d6b2', INK, 4) + poly(F, '#c9b78f', INK, 4) + poly([[134, 240], [150, 150], [166, 240]], INK), rope = l(150, 112, 44, 252, 3, CREAM) + l(242, 86, 322, 226, 3, CREAM) + l(38, 246, 50, 260, 7, STEEL) + l(316, 232, 328, 218, 7, STEEL);
+  return [(i === 4 ? Array.from({ length: 22 }, (_, k) => l(k * 47 % 340, k * 61 % 200, k * 47 % 340 - 7, k * 61 % 200 + 16, 3, PULL)).join('') : '') + g + (i === 0 ? r(120, 206, 110, 34, '#c9b78f', 'rx="12"') + l(148, 206, 148, 240, 5, INK) + l(202, 206, 202, 240, 5, INK) : i === 1 ? poly([[80, 244], [212, 244], [304, 216], [180, 216]], '#7c5a36') + pole : poly([[80, 244], [212, 244], [304, 216], [180, 216]], '#7c5a36') + pole + cloth + (i > 2 ? rope : '')) + (i === 4 ? st('adults', 20, 170, 74) : ''),
+    ['The shelter is folded into one bag that two people can carry.', 'Spread the groundsheet and put up the poles.', 'Stretch the waterproof canvas over the ridge.', 'Tie the guy ropes to the pegs, so that the wind cannot blow it over.', 'It rains, and the family stays dry.'][i],
+    ['Die skuiling is opgevou in een sak wat twee mense kan dra.', 'Sprei die grondseil oop en rig die pale op.', 'Span die waterdigte seildoek oor die nok.', 'Bind die ankertoue aan die penne vas, sodat die wind dit nie kan omwaai nie.', 'Dit reën, en die gesin bly droog.'][i]]; } };
+
 /* ── Grade 8 ── */
 E['structures/frame-structures-and-forces'] = { bg: '#22364a', on: 'pylon bicycle house spade wooden-chair', at(v) {
   // King post truss with the roof load on the middle of each rafter: every force follows from the load and the slope.

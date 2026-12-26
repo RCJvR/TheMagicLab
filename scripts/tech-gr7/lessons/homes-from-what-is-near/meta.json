@@ -1,0 +1,4 @@
+{ "slug": "homes-from-what-is-near", "dir": "processing", "num": 4, "term": 4, "bodyClass": "third-yellow",
+  "strand": { "en": "Indigenous Technology", "af": "Inheemse Tegnologie" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}

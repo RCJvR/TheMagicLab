@@ -1,0 +1,4 @@
+{ "slug": "cell-phone-tower", "dir": "structures", "num": 4, "term": 2, "bodyClass": "third-pink",
+  "strand": { "en": "Project", "af": "Projek" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js"]
+}
