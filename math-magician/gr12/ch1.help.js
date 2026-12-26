@@ -21,7 +21,7 @@ MMHelp.add(12, 1, {
   ],
   "102": [
     ["R","i:24","Substitute i = 1, 2, 3, 4.","Vervang i = 1, 2, 3, 4.",["3 + 5 + 7 + 9","= 24"],["3 + 5 + 7 + 9","= 24"]],
-    ["C","m4:0","Split the sum.","Verdeel die som.",["2Σi + Σ3 = 2 × n(n + 1)/2 + 3n","= n² + n + 3n = n² + 4n"],["2Σi + Σ3 = 2 × n(n + 1)/2 + 3n","= n² + n + 3n = n² + 4n"]],
+    ["C","m4:0","Split the sum.","Verdeel die som.",["2Σi + Σ5 = 2 × n(n + 1)/2 + 5n","= n² + n + 5n = n² + 6n"],["2Σi + Σ5 = 2 × n(n + 1)/2 + 5n","= n² + n + 5n = n² + 6n"]],
     ["R","m4:0","Find the number of terms.","Vind die aantal terme.",["5n − 1 = 49 → n = 10","Σₙ₌₁¹⁰ (5n − 1)"],["5n − 1 = 49 → n = 10","Σₙ₌₁¹⁰ (5n − 1)"]],
     ["K","i:3","Subtract consecutive first differences.","Trek opeenvolgende eerste verskille af.",["7 − 4 = 10 − 7 = 3"],["7 − 4 = 10 − 7 = 3"]],
     ["K","m4:1","Count from 5 to 12 inclusive.","Tel van 5 tot 12 ingesluit.",["12 − 5 + 1 = 8"],["12 − 5 + 1 = 8"]],

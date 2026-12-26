@@ -51,6 +51,8 @@ MathMagician.registerChapter(6, {
             <strong>(c)</strong> g(x) = (x + 1)(x − 3) = x² − 2x − 3 → g'(x) = 2x − 2</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: First principles with x in the denominator: f(x) = 2/x</div><div class="example-step"><span class="step-num">1</span><span>f(x + h) − f(x) = 2/(x + h) − 2/x = [2x − 2(x + h)]/[x(x + h)] = −2h/[x(x + h)].</span></div><div class="example-step"><span class="step-num">2</span><span>Divide by h: −2/[x(x + h)].</span></div><div class="example-step"><span class="step-num">3</span><span>f′(x) = lim (h → 0) −2/[x(x + h)] = −2/x².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Divide before you differentiate: g(x) = (x² + 3x − 4)/x</div><div class="example-step"><span class="step-num">1</span><span>There is no rule in the CAPS syllabus for a fraction like this, so divide every term by x: g(x) = x + 3 − 4x⁻¹.</span></div><div class="example-step"><span class="step-num">2</span><span>g′(x) = 1 + 4x⁻² = 1 + 4/x².</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Polynomial Derivative Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Differentiate f(x) = ax³+bx²+cx+d and evaluate f'(x) at a point.</p>
@@ -161,6 +163,9 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: The equation of a tangent: f(x) = x² − 2x + 4 at x = 3</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":230,"view":[-2.4,-3,6.4,14],"free":true,"axes":{},"pts":{"A":[0.6,-2.6],"B":[4.7,13.8],"P":[3,7]},"seg":[["A","B","ac"]],"fn":[{"f":"x*x-2*x+4","lab":[-1.9,13,"f"]}],"nolab":["A","B","P"],"dots":["P"],"txt":[[4.9,6.4,"(3; 7)","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>The point: f(3) = 9 − 6 + 4 = 7, so (3; 7).</span></div><div class="example-step"><span class="step-num">2</span><span>The gradient: f′(x) = 2x − 2, so f′(3) = 4.</span></div><div class="example-step"><span class="step-num">3</span><span>y − 7 = 4(x − 3), so y = 4x − 5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: When the gradient is given: find the tangent to f(x) = x² + 2x − 1 with gradient 6</div><div class="example-step"><span class="step-num">1</span><span>f′(x) = 2x + 2 = 6, so x = 2.</span></div><div class="example-step"><span class="step-num">2</span><span>f(2) = 4 + 4 − 1 = 7, so the point is (2; 7).</span></div><div class="example-step"><span class="step-num">3</span><span>y − 7 = 6(x − 2), so y = 6x − 5. Its y-intercept is −5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The largest rectangle with a perimeter of 48 cm</div><div class="example-step"><span class="step-num">1</span><span>One side is x, so the other side is 24 − x.</span></div><div class="example-step"><span class="step-num">2</span><span>A(x) = x(24 − x) = 24x − x².</span></div><div class="example-step"><span class="step-num">3</span><span>A′(x) = 24 − 2x = 0, so x = 12.</span></div><div class="example-step"><span class="step-num">4</span><span>A″(x) = −2 is negative, so this is a maximum: A = 12 × 12 = 144 cm².</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Cubic Stationary Points & Inflection Finder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter f(x) = ax³+bx²+cx+d — find turning points, their nature, and point of inflection.</p>
@@ -206,17 +211,17 @@ MathMagician.registerChapter(6, {
             })();
             </script>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: An open box is made from a 30 cm × 30 cm sheet by cutting equal squares of side x from each corner. Find the maximum volume</div><div class="example-step"><span class="step-num">1</span><span>V(x) = x(30 − 2x)², with 0 &lt; x &lt; 15.</span></div><div class="example-step"><span class="step-num">2</span><span>V′(x) = (30 − 2x)² − 4x(30 − 2x) = (30 − 2x)(30 − 6x).</span></div><div class="example-step"><span class="step-num">3</span><span>V′(x) = 0 → x = 5 (x = 15 gives no box).</span></div><div class="example-step"><span class="step-num">4</span><span>V(5) = 5 × 20² = 2 000 cm³. V″(5) &lt; 0 (or test values on either side), so this is a maximum.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> State the restrictions on x and show that your answer is a maximum, not just a turning point.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: An open box is made from a 30 cm × 30 cm sheet by cutting equal squares of side x from each corner. Find the maximum volume</div><div class="example-step"><span class="step-num">1</span><span>V(x) = x(30 − 2x)² = 4x³ − 120x² + 900x, with 0 &lt; x &lt; 15.</span></div><div class="example-step"><span class="step-num">2</span><span>V′(x) = 12x² − 240x + 900 = 12(x − 5)(x − 15).</span></div><div class="example-step"><span class="step-num">3</span><span>V′(x) = 0 → x = 5 (x = 15 gives no box).</span></div><div class="example-step"><span class="step-num">4</span><span>V(5) = 5 × 20² = 2 000 cm³. V″(x) = 24x − 240, so V″(5) = −120 &lt; 0 (or test values on either side), so this is a maximum.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> State the restrictions on x and show that your answer is a maximum, not just a turning point.</span></div>
         `
       },
       questions: [
         { type: "mc", text: "f(x) = x³ − 3x + 2. Stationary points at x =", options: ["x = 1 and x = −1", "x = 3 and x = −3", "x = 0 only", "x = 2 only"], answer: 0, topic: "Tangents, curve sketching & optimisation" },
         { type: "mc", text: "f''(x) = −6 at a stationary point means:", options: ["Minimum", "Maximum", "Point of inflection", "Cannot determine"], answer: 1, topic: "Tangents, curve sketching & optimisation" },
         { type: "input", text: "f(x) = x² − 4x + 3. Find the x-coordinate of the minimum.", answer: "2", topic: "Tangents, curve sketching & optimisation" },
-        { type: "mc", text: "Tangent to y = x² at x = 3 has gradient:", options: ["9", "6", "3", "12"], answer: 1, topic: "Tangents, curve sketching & optimisation" },
+        { type: "mc", text: "Tangent to y = x² at x = 3 has gradient:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":230,\"view\":[-4.4,-3,5,14],\"free\":true,\"axes\":{},\"pts\":{\"A\":[1,-3],\"B\":[3.7,13.2],\"P\":[3,9]},\"seg\":[[\"A\",\"B\",\"ac\"]],\"fn\":[{\"f\":\"x*x\",\"lab\":[-3.1,12.5,\"y = x²\"]}],\"nolab\":[\"A\",\"B\",\"P\"],\"dots\":[\"P\"]}'></div>", options: ["9", "6", "3", "12"], answer: 1, topic: "Tangents, curve sketching & optimisation" },
         { type: "mc", text: "A box with square base of side x and height h has volume 500 = x²h. To minimise surface area, the first step is to:", options: ["Differentiate SA immediately", "Express h in terms of x using V=500", "Set SA = 0", "Differentiate V"], answer: 1, topic: "Tangents, curve sketching & optimisation" },
         { type: "input", text: "Find the y-intercept of the tangent to f(x) = x² − 6x + 5 at the point where the gradient of the tangent is 4.", answer: "-20", altAnswers: ["−20"], topic: "Tangents, curve sketching & optimisation" },
-        { type: "input", text: "A farmer has 120 m of fencing to make a rectangular camp next to a straight river. No fence is needed along the river. What is the largest possible area of the camp? (m²)", answer: "1800", topic: "Tangents, curve sketching & optimisation" }
+        { type: "input", text: "A farmer has 120 m of fencing to make a rectangular camp next to a straight river. No fence is needed along the river. What is the largest possible area of the camp? (m²)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":170,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[9,4.5],\"D\":[0,4.5],\"E\":[-1,4.5],\"F\":[10,4.5]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"E\",\"F\",\"mu dash\"],[\"D\",\"A\",\"ac\",null,\"x\"],[\"A\",\"B\",\"ac\",null,null],[\"B\",\"C\",\"ac\",null,\"x\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"txt\":[[4.5,5.1,\"river\",\"mu\"]]}'></div>", answer: "1800", topic: "Tangents, curve sketching & optimisation" }
       ]
     },
     {
@@ -278,6 +283,8 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Average and instantaneous rate of change of f(x) = x² + 1</div><div class="example-step"><span class="step-num">1</span><span>Average between x = 2 and x = 5: [f(5) − f(2)]/(5 − 2) = (26 − 5)/3 = 7.</span></div><div class="example-step"><span class="step-num">2</span><span>At the moment when x = 2: f′(x) = 2x, so f′(2) = 4.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: How fast does it land? A ball has height h(t) = 15t − 5t² metres after t seconds</div><div class="example-step"><span class="step-num">1</span><span>It is on the ground when h(t) = 0: 5t(3 − t) = 0, so t = 0 (start) or t = 3 (landing).</span></div><div class="example-step"><span class="step-num">2</span><span>v(t) = h′(t) = 15 − 10t, so v(3) = −15.</span></div><div class="example-step"><span class="step-num">3</span><span>The minus sign means it moves down. Its speed is 15 m/s.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Motion Analyser</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter s(t) = at² + bt + c — find velocity, acceleration, and when the object is stationary.</p>
@@ -387,6 +394,7 @@ MathMagician.registerChapter(6, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: For which values of k does x³ − 12x + 1 = k have three different real roots?</div><div class="mf-fig" data-fig='{"t":"geo","w":290,"h":250,"view":[-5,-26,5,28],"free":true,"axes":{},"pts":{"A":[-5,6],"B":[5,6],"P":[-2,17],"Q":[2,-15]},"seg":[["A","B","ac"]],"fn":[{"f":"x*x*x-12*x+1","lab":[4.4,22,"f"]}],"nolab":["A","B","P","Q"],"dots":["P","Q"],"txt":[[-2.2,21.5,"(−2; 17)"],[2.4,-21,"(2; −15)"],[-4.3,8.5,"y = k","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>The roots are where the graph of f(x) = x³ − 12x + 1 meets the horizontal line y = k.</span></div><div class="example-step"><span class="step-num">2</span><span>f′(x) = 3x² − 12 = 0 gives x = −2 or x = 2. The turning points are (−2; 17) and (2; −15).</span></div><div class="example-step"><span class="step-num">3</span><span>The line cuts the graph three times only if it lies between the turning points: −15 &lt; k &lt; 17.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Increasing/Decreasing Interval Finder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter f(x) = ax³+bx²+cx+d — see the intervals where f is increasing or decreasing.</p>
@@ -440,7 +448,7 @@ MathMagician.registerChapter(6, {
         { type: "input", text: "f(x) = x³ − 12x. Find the x-value(s) where f is at a local minimum (give the positive value).", answer: "2", topic: "Cubic graphs: full analysis & interpretation" },
         { type: "mc", text: "A cubic with a &gt; 0 has turning points at x = −1 (max) and x = 3 (min). f is decreasing on:", options: ["x &lt; −1", "−1 &lt; x &lt; 3", "x &gt; 3", "All real x"], answer: 1, topic: "Cubic graphs: full analysis & interpretation" },
         { type: "input", text: "A cubic function f has derivative f'(x) = 6x² − 6x − 36. Find the positive x-coordinate of its stationary point.", answer: "3", topic: "Cubic graphs: full analysis & interpretation" },
-        { type: "input", text: "An open box is made from a 30 cm × 30 cm sheet of cardboard by cutting a square of side x cm from each corner and folding up the sides. Which value of x gives the largest volume? (cm)", answer: "5", topic: "Cubic graphs: full analysis & interpretation" }
+        { type: "input", text: "An open box is made from a 42 cm × 42 cm sheet of cardboard by cutting a square of side x cm from each corner and folding up the sides. Which value of x gives the largest volume? (cm)", answer: "7", topic: "Cubic graphs: full analysis & interpretation" }
       ]
     }
   ],
@@ -457,13 +465,13 @@ MathMagician.registerChapter(6, {
         { label: "b", text: "g(x) = (x² − 1)/x", marks: 3 },
         { label: "c", text: "h(x) = (x + 2)²(x − 1)", marks: 4 }
       ]},
-      { number: 3, text: "f(x) = x³ − 3x² − 9x + 27", parts: [
+      { number: 3, text: "f(x) = x³ − 12x + 16", parts: [
         { label: "a", text: "Find all intercepts.", marks: 4 },
         { label: "b", text: "Find the coordinates of the turning points and determine their nature.", marks: 5 },
         { label: "c", text: "Find the point of inflection.", marks: 2 },
         { label: "d", text: "Sketch the curve.", marks: 3 }
       ]},
-      { number: 4, text: "A farmer has 120 m of fencing to enclose a rectangular area against a straight wall (wall forms one side).", parts: [
+      { number: 4, text: "A farmer has 200 m of fencing to enclose a rectangular area against a straight wall (wall forms one side).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":170,\"pad\":30,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[9,4.5],\"D\":[0,4.5],\"E\":[-1,4.5],\"F\":[10,4.5]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"E\",\"F\",\"mu dash\"],[\"D\",\"A\",\"ac\",null,\"x\"],[\"A\",\"B\",\"ac\",null,null],[\"B\",\"C\",\"ac\",null,\"x\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],\"txt\":[[4.5,5.1,\"wall\",\"mu\"]]}'></div>", parts: [
         { label: "a", text: "Write the area A in terms of x (width perpendicular to wall).", marks: 2 },
         { label: "b", text: "Find the dimensions that maximise A.", marks: 4 },
         { label: "c", text: "Find the maximum area.", marks: 1 }
@@ -485,8 +493,8 @@ MathMagician.registerChapter(6, {
     answers: {
       1: { a: "f'(x)=lim[h→0][f(x+h)−f(x)]/h", b: "f(x+h)=2(x+h)²−3=2x²+4xh+2h²−3; diff=4xh+2h²", c: "lim=(4x+2h)→4x; f'(x)=4x" },
       2: { a: "15x⁴−12x²+7", b: "g=x−x⁻¹→g'=1+x⁻²=1+1/x²", c: "h=(x²+4x+4)(x−1)=x³+3x²−4→h'=3x²+6x" },
-      3: { a: "y-int: (0,27). x-ints: f(3)=27−27−27+27=0, so (x−3) is a factor; dividing gives f(x)=(x−3)(x²−9)=(x−3)²(x+3). x-ints at x=3 (double root — curve touches the x-axis) and x=−3 (curve crosses the x-axis)", b: "f'=3x²−6x−9=3(x²−2x−3)=3(x−3)(x+1)=0→x=3,x=−1; f(3)=0(min,f''=12>0); f(−1)=32(max,f''=−12<0)", c: "f''=6x−6=0→x=1; f(1)=16; inflection (1,16)", d: "Rising cubic, max(−1,32), min(3,0), cuts x at −3 and touches at 3" },
-      4: { a: "2x+y=120→y=120−2x; A=x(120−2x)=120x−2x²", b: "A'=120−4x=0→x=30m; y=60m", c: "A=30×60=1800 m²" },
+      3: { a: "y-int: (0,16). x-ints: f(2)=8−24+16=0, so (x−2) is a factor; dividing gives f(x)=(x−2)(x²+2x−8)=(x−2)²(x+4). x-ints at x=2 (double root: the curve touches the x-axis) and x=−4 (curve crosses the x-axis)", b: "f'=3x²−12=3(x²−4)=3(x−2)(x+2)=0→x=2,x=−2; f(2)=0(min,f''=12>0); f(−2)=32(max,f''=−12<0)", c: "f''=6x=0→x=0; f(0)=16; inflection (0,16)", d: "Rising cubic, max(−2,32), min(2,0), cuts x at −4 and touches at 2" },
+      4: { a: "2x+y=200→y=200−2x; A=x(200−2x)=200x−2x²", b: "A'=200−4x=0→x=50m; y=100m", c: "A=50×100=5000 m²" },
       5: {
         a: "f'(x) = 0 at x = −1 and x = 3 (the table shows f'(x) crossing zero at these x-values)",
         b: "f'(x) &gt; 0 for x &lt; −1 and for x &gt; 3, so f(x) is increasing on x &lt; −1 and x &gt; 3",

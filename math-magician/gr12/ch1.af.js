@@ -48,6 +48,8 @@ MathMagician.registerChapter(1, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee leidrade oor ’n rekenkundige ry: T₅ = 20, en T₈ is vier keer T₂. Bepaal a, d en die som van die eerste 15 terme</div><div class="example-step"><span class="step-num">1</span><span>Skryf elke leidraad met a en d: a + 4d = 20 en a + 7d = 4(a + d).</span></div><div class="example-step"><span class="step-num">2</span><span>Die tweede leidraad gee 3d = 3a, dus is a = d.</span></div><div class="example-step"><span class="step-num">3</span><span>Vervang: d + 4d = 20, dus is d = 4 en a = 4.</span></div><div class="example-step"><span class="step-num">4</span><span>Die som van ’n rekenkundige ry is Sₙ = n/2 · [2a + (n − 1)d]. Die volgende les werk met hierdie formule.</span></div><div class="example-step"><span class="step-num">5</span><span>S₁₅ = 15/2 · [8 + 14(4)] = 7,5 × 64 = 480.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer r twee moontlike waardes het: ’n meetkundige ry het T₃ = 20 en T₅ = 80</div><div class="example-step"><span class="step-num">1</span><span>Deel: r² = 80 ÷ 20 = 4, dus is r = 2 of r = −2.</span></div><div class="example-step"><span class="step-num">2</span><span>Albei werk: 5; 10; 20; 40; 80 en 5; −10; 20; −40; 80.</span></div><div class="example-step"><span class="step-num">3</span><span>As die vraag sê r > 0, of dat al die terme positief is, gebruik net r = 2.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Ry-Term-Sakrekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -167,6 +169,9 @@ MathMagician.registerChapter(1, {
             <p><strong>Oneindig:</strong> a = 8, r = ½ → S∞ = 8/(1 − ½) = 16</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal ’n term wanneer jy net die som het: Sₙ = 2n² + 5n. Bepaal T₆</div><div class="example-step"><span class="step-num">1</span><span>T₆ is wat jy by S₅ tel om S₆ te kry, dus is T₆ = S₆ − S₅.</span></div><div class="example-step"><span class="step-num">2</span><span>S₆ = 2(36) + 30 = 102 en S₅ = 2(25) + 25 = 75.</span></div><div class="example-step"><span class="step-num">3</span><span>T₆ = 102 − 75 = 27.</span></div><div class="example-step"><span class="step-num">4</span><span>Vir enige term: Tₙ = Sₙ − Sₙ₋₁ = 2n² + 5n − [2(n − 1)² + 5(n − 1)] = 4n + 3. Die eerste term is T₁ = S₁ = 7.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Bal wat bons: dit val van 12 m en styg altyd tot die helfte van die hoogte waarvan dit geval het</div><div class="example-step"><span class="step-num">1</span><span>Die eerste val is 12 m. Dit gebeur net een keer.</span></div><div class="example-step"><span class="step-num">2</span><span>Die hoogtes ná elke bons is 6; 3; 1,5; … met a = 6 en r = ½. Hulle som is S∞ = 6/(1 − ½) = 12 m.</span></div><div class="example-step"><span class="step-num">3</span><span>Die bal beweeg elkeen van hierdie hoogtes twee keer: op en weer af.</span></div><div class="example-step"><span class="step-num">4</span><span>Totale afstand = 12 + 2 × 12 = 36 m.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Hoeveel terme is nodig? Vir 40 + 20 + 10 + …, bepaal die kleinste n waarvoor Sₙ > 79</div><div class="example-step"><span class="step-num">1</span><span>Sₙ = 40(1 − 0,5ⁿ)/(1 − 0,5) = 80(1 − 0,5ⁿ).</span></div><div class="example-step"><span class="step-num">2</span><span>80(1 − 0,5ⁿ) > 79 gee 0,5ⁿ &lt; 1/80 = 0,0125.</span></div><div class="example-step"><span class="step-num">3</span><span>Probeer waardes: 0,5⁶ = 0,0156 is te groot. 0,5⁷ = 0,0078 is klein genoeg. Dus is n = 7.</span></div><div class="example-step"><span class="step-num">4</span><span>In Hoofstuk 2 leer jy hoe logaritmes n gee sonder om waardes te probeer.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Reeks-Som-Sakrekenaar</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -290,6 +295,9 @@ MathMagician.registerChapter(1, {
             <p>As eerste verskille nie konstant is nie, probeer <strong>tweede verskille</strong> — as dié konstant is, is die patroon kwadraties: Tₙ = an² + bn + c. Gebruik drie vergelykings (uit T₁, T₂, T₃) om a, b, c op te los.</p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Die som 1 + 2 + 3 + … + n is ’n rekenkundige reeks met eerste term 1 en laaste term n, dus is Σᵢ₌₁ⁿ i = n/2 · (1 + n) = n(n + 1)/2.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die grootste n waarvoor 2 + 5 + 8 + … (n terme) kleiner as 200 is</div><div class="example-step"><span class="step-num">1</span><span>a = 2 en d = 3, dus is Sₙ = n/2 · [4 + (n − 1)3] = n(3n + 1)/2.</span></div><div class="example-step"><span class="step-num">2</span><span>n(3n + 1)/2 &lt; 200 beteken n(3n + 1) &lt; 400.</span></div><div class="example-step"><span class="step-num">3</span><span>n = 11: 11 × 34 = 374, wat pas. n = 12: 12 × 37 = 444, wat te groot is.</span></div><div class="example-step"><span class="step-num">4</span><span>Die grootste waarde is n = 11.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die volgende term van ’n kwadratiese patroon: 5; 8; 14; 23; …</div><div class="example-step"><span class="step-num">1</span><span>Eerste verskille: 3; 6; 9. Tweede verskil: elke keer 3.</span></div><div class="example-step"><span class="step-num">2</span><span>Die volgende eerste verskil is 9 + 3 = 12, dus is T₅ = 23 + 12 = 35.</span></div><div class="example-step"><span class="step-num">3</span><span>Met ’n formule: 2a = 3, 3a + b = 3 en a + b + c = 5 gee Tₙ = 1,5n² − 1,5n + 5. Toets: T₅ = 37,5 − 7,5 + 5 = 35.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Sigma-Notasie-Evalueerder</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Evalueer Σ vir 'n termformule van die vorm <strong>An² + Bn + C</strong> vanaf n=begin tot n=einde.</p>
@@ -326,7 +334,7 @@ MathMagician.registerChapter(1, {
       },
       questions: [
         { type: "input", text: "Evalueer: Σᵢ₌₁⁴ (2i + 1)", answer: "24", topic: "Sigma-notasie & getalpatrone" },
-        { type: "mc", text: "Σᵢ₌₁ⁿ (2i + 3) vereenvoudig tot:", options: ["n² + 4n", "n² + 3n", "2n² + 3", "n(n+3)"], answer: 0, topic: "Sigma-notasie & getalpatrone" },
+        { type: "mc", text: "Σᵢ₌₁ⁿ (2i + 5) vereenvoudig tot:", options: ["n² + 6n", "n² + 5n", "2n² + 5", "n(n+5)"], answer: 0, topic: "Sigma-notasie & getalpatrone" },
         { type: "mc", text: "Die reeks 4 + 9 + 14 + … + 49 in sigma-notasie geskryf (met Tₙ = 5n − 1) is:", options: ["Σₙ₌₁¹⁰ (5n − 1)", "Σₙ₌₁⁹ (5n − 1)", "Σₙ₌₀⁹ (5n − 1)", "Σₙ₌₁⁴⁹ (5n − 1)"], answer: 0, topic: "Sigma-notasie & getalpatrone" },
         { type: "input", text: "'n Kwadratiese getalpatroon het eerste verskille 4, 7, 10, … Vind die tweede verskil.", answer: "3", topic: "Sigma-notasie & getalpatrone" },
         { type: "mc", text: "Hoeveel terme is daar in Σₖ₌₅¹² Tₖ?", options: ["7", "8", "12", "17"], answer: 1, topic: "Sigma-notasie & getalpatrone" },
@@ -386,6 +394,9 @@ MathMagician.registerChapter(1, {
             <p>"Lei af"- of "bewys"-vrae verwag dat jy die voorwaarts/agterwaarts-optel-tegniek (rekenkundig) of vermenigvuldig-met-r-en-aftrek-tegniek (meetkundig) toon — om net die finale formule aan te haal, verdien geen punte nie.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee syfers wat herhaal: skryf 0,272727… as ’n breuk</div><div class="example-step"><span class="step-num">1</span><span>0,272727… = 27/100 + 27/10 000 + …, dus is a = 27/100 en r = 1/100.</span></div><div class="example-step"><span class="step-num">2</span><span>S∞ = (27/100) ÷ (99/100) = 27/99 = 3/11.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Werk terug van die som tot oneindigheid: a = 10 en S∞ = 25. Bepaal r</div><div class="example-step"><span class="step-num">1</span><span>10/(1 − r) = 25, dus is 1 − r = 10/25 = 2/5.</span></div><div class="example-step"><span class="step-num">2</span><span>r = 3/5. Dit lê tussen −1 en 1, dus konvergeer die reeks wel.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee somme: S∞ = 32 en die eerste twee terme tel op tot 30. Bepaal a as r > 0</div><div class="example-step"><span class="step-num">1</span><span>S∞ = 32 gee a = 32(1 − r). Die eerste twee terme gee a(1 + r) = 30.</span></div><div class="example-step"><span class="step-num">2</span><span>Vervang a: 32(1 − r)(1 + r) = 30, dus is 1 − r² = 30/32 en r² = 1/16.</span></div><div class="example-step"><span class="step-num">3</span><span>r = 1/4, want r > 0. Dan is a = 32 × 3/4 = 24.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Herhalende Desimaal → Breuk Omskakelaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die herhalende syferblok in en sien dit uitgedruk as 'n oneindige meetkundige reeks wat omgeskakel is na 'n breuk.</p>
@@ -439,7 +450,7 @@ MathMagician.registerChapter(1, {
         { label: "b", text: "Vind T₂₀.", marks: 2 },
         { label: "c", text: "Vind S₂₀.", marks: 3 }
       ]},
-      { number: 2, text: "'n Meetkundige ry het T₂ = 6 en T₄ = 54.", parts: [
+      { number: 2, text: "'n Meetkundige ry het T₂ = 6 en T₄ = 54, met r > 0.", parts: [
         { label: "a", text: "Vind r en a.", marks: 4 },
         { label: "b", text: "Vind S₆.", marks: 3 },
         { label: "c", text: "Konvergeer die oneindige reeks? Waarom?", marks: 2 }
@@ -467,7 +478,7 @@ MathMagician.registerChapter(1, {
     ],
     answers: {
       1: { a: "d=(44−19)/5=5; a=19−3(5)=4", b: "T₂₀=4+19(5)=99", c: "S₂₀=20/2·(8+95)=10·103=1030" },
-      2: { a: "r²=54/6=9→r=3; a=6/3=2", b: "S₆=2(3⁶−1)/2=728", c: "r=3>1 → divergeer, geen oneindige som nie" },
+      2: { a: "r²=54/6=9→r=3 (want r > 0); a=6/3=2", b: "S₆=2(3⁶−1)/2=728", c: "r=3>1 → divergeer, geen oneindige som nie" },
       3: { a: "3, 7, 11, … rekenkundige reeks, a=3, d=4", b: "S₁₀=10/2·(6+36)=210" },
       4: { a: "6, 3.6, 2.16, … meetkundig r=0.6", b: "Af: 10+10(0.6)+10(0.6)²+…=10/(1−0.6)=25m; Op: dieselfde vanaf 6m=6/(1−0.6)=15m; Totaal=10+2(15)=40m" },
       5: {

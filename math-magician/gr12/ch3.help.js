@@ -19,7 +19,7 @@ MMHelp.add(12, 3, {
     ["K","m4:1","What did you pay in total?","Wat het jy altesaam betaal?",["Total repayments − amount borrowed"],["Totale terugbetalings − bedrag geleen"]],
     ["P","i:296438","Find x, then the PV of the remaining 80 payments.","Vind x en dan die HW van die oorblywende 80 betalings.",["i = 0.01, n = 180 → x = 450 000 × 0.01 ÷ [1 − 1.01⁻¹⁸⁰] ≈ R5 400.76","Balance = x[1 − 1.01⁻⁸⁰] ÷ 0.01","≈ R296 438"],["i = 0,01, n = 180 → x = 450 000 × 0,01 ÷ [1 − 1,01⁻¹⁸⁰] ≈ R5 400,76","Balance = x[1 − 1,01⁻⁸⁰] ÷ 0,01","≈ R296 438"]],
     ["C","i:119","Solve PV = 200 000 for n with logs.","Los PV = 200 000 op vir n met logs.",["200 000 = 3 000[1 − (1 + 0.13/12)⁻ⁿ] ÷ (0.13/12)","(1.010833)⁻ⁿ = 1 − 0.7222 → n ≈ 118.9 → 119 payments"],["200 000 = 3 000[1 − (1 + 0,13/12)⁻ⁿ] ÷ (0,13/12)","(1,010833)⁻ⁿ = 1 − 0,7222 → n ≈ 118,9 → 119 betalings"]],
-    ["P","i:83667","Find the instalment, then compare the total paid with the loan.","Vind die paaiement en vergelyk dan die totaal betaal met die lening.",["x = 250 000 × 0.01 ÷ [1 − 1.01⁻⁶⁰] ≈ R5 561.11","Total paid: 60 × 5 561.11 ≈ R333 667","Interest ≈ 333 667 − 250 000 = R83 667"],["x = 250 000 × 0,01 ÷ [1 − 1,01⁻⁶⁰] ≈ R5 561,11","Totaal betaal: 60 × 5 561,11 ≈ R333 667","Rente ≈ 333 667 − 250 000 = R83 667"]]
+    ["P","i:107093","Find the instalment, then compare the total paid with the loan.","Vind die paaiement en vergelyk dan die totaal betaal met die lening.",["x = 320 000 × 0.01 ÷ [1 − 1.01⁻⁶⁰] ≈ R7 118.22","Total paid: 60 × 7 118.22 ≈ R427 093","Interest ≈ 427 093 − 320 000 = R107 093"],["x = 320 000 × 0,01 ÷ [1 − 1,01⁻⁶⁰] ≈ R7 118,22","Totaal betaal: 60 × 7 118,22 ≈ R427 093","Rente ≈ 427 093 − 320 000 = R107 093"]]
   ],
   "302": [
     ["K","m4:1","\"Simple\" = on the original only.","\"Enkelvoudig\" = net op die oorspronklike.",["The original principal only"],["Net die oorspronklike hoofsom"]],
@@ -33,12 +33,20 @@ MMHelp.add(12, 3, {
   ],
   "303": [
     ["K","m4:0","Compound the period rate m times.","Stel die periodekoers m keer saam.",["i_eff = (1 + i_nom/m)^m − 1"],["i_eff = (1 + i_nom/m)^m − 1"]],
-    ["R","m4:1","(1 + 0.09/12)¹² − 1.","(1 + 0,09/12)¹² − 1.",["1.0075¹² ≈ 1.0938","≈ 9.38%"],["1,0075¹² ≈ 1,0938","≈ 9,38%"]],
+    ["R","m4:1","(1 + 0.15/12)¹² − 1.","(1 + 0,15/12)¹² − 1.",["1.0125¹² ≈ 1.1608","≈ 16.08%"],["1,0125¹² ≈ 1,1608","≈ 16,08%"]],
     ["K","m4:1","Compare like with like.","Vergelyk soortgelyke dinge.",["Convert both to effective annual rates first."],["Herlei albei eers na effektiewe jaarkoerse."]],
     ["K","m4:1","Where does the money come from?","Waar kom die geld vandaan?",["Returns are paid from new investors' money, not real profit."],["Opbrengste word uit nuwe beleggers se geld betaal, nie uit werklike wins nie."]],
     ["R","i:12.55","(1 + 0.12/4)⁴ − 1.","(1 + 0,12/4)⁴ − 1.",["1.03⁴ ≈ 1.1255","≈ 12.55%"],["1,03⁴ ≈ 1,1255","≈ 12,55%"]],
     ["C","m4:0","Work out both effective rates.","Bereken albei effektiewe koerse.",["A: (1 + 0.104/4)⁴ − 1 ≈ 10.81%","B: (1 + 0.103/12)¹² − 1 ≈ 10.80% → Bank A"],["A: (1 + 0,104/4)⁴ − 1 ≈ 10,81%","B: (1 + 0,103/12)¹² − 1 ≈ 10,80% → Bank A"]],
     ["R","i:10.81","(1 + 0.104/4)⁴ − 1.","(1 + 0,104/4)⁴ − 1.",["1.026⁴ ≈ 1.1081","≈ 10.81%"],["1,026⁴ ≈ 1,1081","≈ 10,81%"]],
     ["P","i:145","Solve the present-value formula for n with logs.","Los die huidige-waarde-formule op vir n met logs.",["800 000 = 10 000[1 − (1 + 0.11/12)⁻ⁿ] ÷ (0.11/12)","(1.009167)⁻ⁿ = 1 − 0.7333 = 0.2667 → n = −log 0.2667 ÷ log 1.009167 ≈ 144.85","So 145 payments (about 12 years instead of 20)"],["800 000 = 10 000[1 − (1 + 0,11/12)⁻ⁿ] ÷ (0,11/12)","(1,009167)⁻ⁿ = 1 − 0,7333 = 0,2667 → n = −log 0,2667 ÷ log 1,009167 ≈ 144,85","Dus 145 betalings (sowat 12 jaar in plaas van 20)"]]
+  ],
+  "304": [
+    ["R","m4:1","Find the value for payments at the end, then multiply by (1 + i).","Bepaal die waarde vir betalings aan die einde, en vermenigvuldig dan met (1 + i).",["500[(1.01)²⁴ − 1]/0.01 ≈ R13 487","13 487 × 1.01 ≈ R13 622"],["500[(1,01)²⁴ − 1]/0,01 ≈ R13 487","13 487 × 1,01 ≈ R13 622"]],
+    ["K","m4:0","Which payments earn interest for longer?","Watter betalings verdien langer rente?",["Payments at the beginning each earn interest for one extra period."],["Betalings aan die begin verdien elkeen vir een ekstra tydperk rente."]],
+    ["R","i:154545","Interest is added every month: P(1 + i)^k.","Rente word elke maand bygevoeg: P(1 + i)^k.",["150 000 × 1.01³","= R154 545.15 ≈ R154 545"],["150 000 × 1,01³","= R154 545,15 ≈ R154 545"]],
+    ["C","m4:0","Use the balance at the end of month 3 as the present value.","Gebruik die saldo aan die einde van maand 3 as die huidige waarde.",["154 545.15 = x[1 − 1.01⁻¹²]/0.01","x ≈ R13 731"],["154 545,15 = x[1 − 1,01⁻¹²]/0,01","x ≈ R13 731"]],
+    ["K","m4:0","No payment does not mean no interest.","Geen betaling beteken nie geen rente nie.",["Interest is added to the balance every month, even when nothing is paid."],["Rente word elke maand by die saldo gevoeg, selfs wanneer niks betaal word nie."]],
+    ["R","i:1","Every month the balance is multiplied by (1 + i).","Elke maand word die saldo met (1 + i) vermenigvuldig.",["After 1 month: P(1 + i)","After k months: P(1 + i)^k"],["Ná 1 maand: P(1 + i)","Ná k maande: P(1 + i)^k"]]
   ]
 });

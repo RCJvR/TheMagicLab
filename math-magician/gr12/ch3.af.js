@@ -31,7 +31,7 @@ MathMagician.registerChapter(3, {
             i = 0.09/12 = 0.0075; n = 240<br>
             <span class="math">F = 2000 · [(1.0075)²⁴⁰ − 1] / 0.0075</span><br>
             <span class="math">F = 2000 · [6.0092 − 1] / 0.0075</span><br>
-            <span class="math">F = 2000 · 667.89 ≈ R1 335 780</span></p>
+            <span class="math">F = 2000 · 667.887 ≈ R1 335 774</span></p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":320,"h":120,"view":[-0.6,-1.4,6.6,1.6],"pts":{"T0":[0,0],"T1":[1,0],"T2":[2,0],"T3":[3,0],"T4":[4.6,0],"T5":[5.8,0]},"nolab":["T0","T1","T2","T3","T4","T5"],"dots":["T0","T1","T2","T3","T4","T5"],"seg":[["T0","T3","ac"],[[3,0],[4.6,0],"ac dash"],["T4","T5","ac"]],"txt":[[0,-0.6,"0"],[1,-0.6,"1"],[2,-0.6,"2"],[3,-0.6,"3"],[4.6,-0.6,"239"],[5.8,-0.6,"240"],[1,0.5,"x","or"],[2,0.5,"x","or"],[3,0.5,"x","or"],[4.6,0.5,"x","or"],[5.8,0.5,"x","or"],[3,-1.25,"maande","mu"],[5.8,1.25,"F = ?","gn"]],"cap":"Betalings aan die EINDE van elke maand; F is die waarde op die dag van die laaste betaling"}'></div>
 
@@ -44,6 +44,9 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Betalings aan die einde van elke tydperk vorm ’n gewone annuïteit. Wanneer die betalings aan die begin is, word dit ’n vooruitbetaalde annuïteit genoem. Die laaste les van hierdie hoofstuk behandel dit.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Hoe lank moet jy spaar? R2 000 aan die einde van elke maand teen 12% p.j., maandeliks saamgestel, om R150 000 te bereik</div><div class="example-step"><span class="step-num">1</span><span>i = 0,12/12 = 0,01, dus is 150 000 = 2 000[(1,01)ⁿ − 1]/0,01.</span></div><div class="example-step"><span class="step-num">2</span><span>(1,01)ⁿ − 1 = 150 000 × 0,01 ÷ 2 000 = 0,75, dus is (1,01)ⁿ = 1,75.</span></div><div class="example-step"><span class="step-num">3</span><span>n = log 1,75 ÷ log 1,01 = 56,24.</span></div><div class="example-step"><span class="step-num">4</span><span>Ná 56 betalings is daar nog nie genoeg nie, dus is 57 maande nodig.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Delgingsfonds: ’n nuwe masjien gaan oor 5 jaar R240 000 kos. Gelyke betalings word aan die einde van elke jaar teen 9% p.j. gemaak</div><div class="example-step"><span class="step-num">1</span><span>Die betalings moet tot F = 240 000 groei, met i = 0,09 en n = 5.</span></div><div class="example-step"><span class="step-num">2</span><span>x = 240 000 × 0,09 ÷ (1,09⁵ − 1) = R40 102,19 elke jaar.</span></div><div class="example-step"><span class="step-num">3</span><span>Met ’n hoër rentekoers groei die geld vinniger, dus word die betaling kleiner.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Toekomswaarde-annuïteit-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">F = x·[(1+i)ⁿ−1]/i — bepaal F (opgehoopte spaargeld) of x (vereiste betaling).</p>
@@ -149,6 +152,7 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Hoeveel betalings? ’n Lening van R150 000 teen 12% p.j., maandeliks saamgestel, word met R2 500 per maand terugbetaal</div><div class="example-step"><span class="step-num">1</span><span>150 000 = 2 500[1 − (1,01)⁻ⁿ]/0,01.</span></div><div class="example-step"><span class="step-num">2</span><span>1 − (1,01)⁻ⁿ = 150 000 × 0,01 ÷ 2 500 = 0,6, dus is (1,01)⁻ⁿ = 0,4.</span></div><div class="example-step"><span class="step-num">3</span><span>−n = log 0,4 ÷ log 1,01 = −92,09, dus is n = 92,09.</span></div><div class="example-step"><span class="step-num">4</span><span>Dit is 93 betalings: 92 volle betalings en ’n kleiner laaste een.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Leningsterugbetaling-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">P = x·[1−(1+i)⁻ⁿ]/i — bepaal maandelikse betaling, dan uitstaande saldo na k betalings.</p>
@@ -195,7 +199,7 @@ MathMagician.registerChapter(3, {
         { type: "mc", text: "Totale rente betaal op 'n lening = ", options: ["Hoofsom × koers × tyd", "Totale terugbetalings − oorspronklike leningsbedrag", "Maandelikse betaling × n", "Toekomswaarde − huidige waarde"], answer: 1, topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
         { type: "input", text: "'n Lening van R450 000 word terugbetaal met gelyke maandelikse paaiemente oor 15 jaar teen 12% p.j. maandeliks saamgestel. Bereken die uitstaande saldo onmiddellik na die 100ste betaling (naaste rand).", answer: "296438", altAnswers: ["296437", "296437.82"], topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
         { type: "input", text: "'n Lening van R200 000 teen 13% p.j. maandeliks saamgestel word terugbetaal met maandelikse paaiemente van R3 000. Bepaal die minimum aantal maandelikse betalings benodig om die lening te delg.", answer: "119", topic: "Huidige waarde-annuïteite & leningsterugbetalings" },
-        { type: "input", text: "'n Motorlening van R250 000 teen 12% p.j. maandeliks saamgestel word in gelyke maandelikse paaiemente oor 5 jaar terugbetaal. Hoeveel rente word altesaam betaal, tot die naaste rand?", answer: "83667", topic: "Huidige waarde-annuïteite & leningsterugbetalings" }
+        { type: "input", text: "'n Motorlening van R320 000 teen 12% p.j. maandeliks saamgestel word in gelyke maandelikse paaiemente oor 5 jaar terugbetaal. Hoeveel rente word altesaam betaal, tot die naaste rand?", answer: "107093", topic: "Huidige waarde-annuïteite & leningsterugbetalings" }
       ]
     },
     {
@@ -207,7 +211,7 @@ MathMagician.registerChapter(3, {
         heading: "Enkelvoudige groei, saamgestelde groei, en verval",
         sub: "Hoofstuk 3 · Onderwerp 3",
         body: `
-          <p>Voordat annuïteite aangepak word, hersien en verskerp Graad 12 die onderskeid tussen <strong>enkelvoudige</strong> en <strong>saamgestelde</strong> groei/verval — en verduidelik hoe annuïteite van albei verskil ('n enkele eenmalige bedrag teenoor 'n stroom betalings).</p>
+          <p>Hierdie les hersien en verskerp die onderskeid tussen <strong>enkelvoudige</strong> en <strong>saamgestelde</strong> groei/verval — en verduidelik hoe annuïteite van albei verskil ('n enkele eenmalige bedrag teenoor 'n stroom betalings).</p>
 
           <div class="def-box">
             <div class="def-box-title">📖 Enkelvoudige groei/verval (lineêr)</div>
@@ -250,6 +254,8 @@ MathMagician.registerChapter(3, {
             <span class="math">A = 80000(1 − 0.15×4) = 80000(0.4) = R32 000</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee fases: R10 000 verdien 2 jaar lank 8% p.j. enkelvoudige rente, en dan 3 jaar lank 8% p.j. saamgestelde rente</div><div class="example-step"><span class="step-num">1</span><span>Fase 1: A = 10 000(1 + 0,08 × 2) = R11 600.</span></div><div class="example-step"><span class="step-num">2</span><span>Fase 2 begin met R11 600: A = 11 600(1,08)³ = R14 612,66.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die waardeverminderingskoers: ’n masjien se waarde daal in 4 jaar op die verminderende saldo van R200 000 tot R90 000</div><div class="example-step"><span class="step-num">1</span><span>90 000 = 200 000(1 − i)⁴, dus is (1 − i)⁴ = 0,45.</span></div><div class="example-step"><span class="step-num">2</span><span>Neem die vierdemagswortel: 1 − i = 0,45^(1/4) = 0,8190.</span></div><div class="example-step"><span class="step-num">3</span><span>i = 0,1810, dus is die koers 18,1% p.j.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Enkelvoudig-vs-Saamgestel-Vergelykingsinstrument</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Vergelyk enkelvoudige en saamgestelde groei/verval op dieselfde hoofsom, koers, en tyd.</p>
@@ -387,7 +393,7 @@ MathMagician.registerChapter(3, {
       },
       questions: [
         { type: "mc", text: "Die effektiewe jaarlikse koers-formule is:", options: ["i_eff = (1 + i_nom/m)^m − 1", "i_eff = i_nom × m", "i_eff = i_nom/m", "i_eff = m(1+i_nom)"], answer: 0, topic: "Vergelyking van belegging- & leningsopsies" },
-        { type: "mc", text: "9% p.j. maandeliks saamgestel gee 'n effektiewe jaarlikse koers van ongeveer:", options: ["9%", "9.38%", "9.75%", "10.2%"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
+        { type: "mc", text: "15% p.j. maandeliks saamgestel gee 'n effektiewe jaarlikse koers van ongeveer:", options: ["15%", "16.08%", "15.75%", "17.2%"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
         { type: "mc", text: "Voordat jy twee beleggingskoerse regverdig vergelyk, moet jy eers:", options: ["Albei met die termyn vermenigvuldig", "Albei omskakel na dieselfde effektiewe jaarlikse koers", "Altyd die hoër nominale koers kies", "Samestellingsfrekwensie ignoreer"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
         { type: "mc", text: "'n Piramideskema is onvolhoubaar omdat:", options: ["Dit hoegenaamd geen rente betaal nie", "Opbrengste uit nuwe beleggers se geld betaal word, nie werklike wins nie", "Dit altyd saamgestelde rente gebruik", "Dit onwettig is om te adverteer"], answer: 1, topic: "Vergelyking van belegging- & leningsopsies" },
         { type: "input", text: "Bepaal die effektiewe jaarlikse koers vir 12% p.j. kwartaalliks saamgestel, tot 2 desimale plekke (%).", answer: "12.55", altAnswers: ["12,55"], topic: "Vergelyking van belegging- & leningsopsies" },
@@ -425,14 +431,15 @@ MathMagician.registerChapter(3, {
             <div class="example-step"><span class="step-num">1</span><span>R100 000 teen 1% per maand, met geen betalings vir 2 maande nie: saldo = 100 000(1,01)² = R102 010.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Terugbetaal oor 12 maande vanaf die einde van maand 3: x = 102 010 × 0,01 ÷ (1 − 1,01⁻¹²) ≈ R9 063 per maand.</span></div>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: R100 000 word teen 9% p.j. maandeliks saamgestel geleen. Die eerste van 48 maandelikse paaiemente word 6 maande nadat die lening toegestaan is, gemaak</div><div class="example-step"><span class="step-num">1</span><span>i = 0,09/12 = 0,0075.</span></div><div class="example-step"><span class="step-num">2</span><span>Die eerste paaiement is aan die einde van maand 6, dus begin die annuïteit een periode vroeër — aan die einde van maand 5. Laat die lening vir 5 maande groei: 100 000 × 1,0075⁵ = R103 806,72.</span></div><div class="example-step"><span class="step-num">3</span><span>103 806,72 = x[1 − 1,0075⁻⁴⁸]/0,0075 → x = R2 583,24.</span></div><div class="example-step"><span class="step-num">4</span><span>Kontrole: sonder die uitstel sou die paaiement R2 488,50 wees — uitstel kos ekstra rente.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Laat die skuld vir een maand <strong>minder</strong> as die vertraging groei (5, nie 6 nie), omdat die huidige-waarde-formule reeds aanneem dat die eerste paaiement een periode ná sy beginpunt kom.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: R100 000 word teen 9% p.j. maandeliks saamgestel geleen. Die eerste van 48 maandelikse paaiemente word 6 maande nadat die lening toegestaan is, gemaak</div><div class="example-step"><span class="step-num">1</span><span>i = 0,09/12 = 0,0075.</span></div><div class="example-step"><span class="step-num">2</span><span>Die eerste paaiement is aan die einde van maand 6, dus begin die annuïteit een periode vroeër — aan die einde van maand 5. Laat die lening vir 5 maande groei: 100 000 × 1,0075⁵ = R103 806,67.</span></div><div class="example-step"><span class="step-num">3</span><span>103 806,67 = x[1 − 1,0075⁻⁴⁸]/0,0075 → x = R2 583,23.</span></div><div class="example-step"><span class="step-num">4</span><span>Kontrole: sonder die uitstel sou die paaiement R2 488,50 wees — uitstel kos ekstra rente.</span></div></div>          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Betalings aan die begin: R800 aan die begin van elke maand vir 3 jaar teen 9% p.j., maandeliks saamgestel</div><div class="example-step"><span class="step-num">1</span><span>i = 0,09/12 = 0,0075 en n = 36.</span></div><div class="example-step"><span class="step-num">2</span><span>Met betalings aan die einde: F = 800[(1,0075)³⁶ − 1]/0,0075 = R32 922,17.</span></div><div class="example-step"><span class="step-num">3</span><span>Elke betaling verdien nog een maand se rente: 32 922,17 × 1,0075 = R33 169,09.</span></div></div>
+<div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Laat die skuld vir een maand <strong>minder</strong> as die vertraging groei (5, nie 6 nie), omdat die huidige-waarde-formule reeds aanneem dat die eerste paaiement een periode ná sy beginpunt kom.</span></div>
         `
       },
       questions: [
         { type: "mc", text: "R500 word aan die BEGIN van elke maand vir 2 jaar betaal teen 12% p.j., maandeliks saamgestel. Die toekomstige waarde is die naaste aan:", options: ["R13 487", "R13 622", "R13 350", "R14 200"], answer: 1, topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" },
         { type: "mc", text: "Watter tydsberekening gee, al die ander dinge gelyk, die groter toekomstige waarde?", options: ["Betalings aan die begin van elke tydperk", "Betalings aan die einde van elke tydperk", "Hulle is dieselfde", "Dit hang slegs af van die aantal betalings"], answer: 0, topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" },
-        { type: "input", text: "’n Lening van R100 000 teen 1% per maand het geen betalings vir 2 maande nie. Wat is die saldo aan die einde van maand 2 (tot die naaste rand)?", answer: "102010", altAnswers: ["102 010", "R102010", "R102 010"], topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" },
-        { type: "mc", text: "Dieselfde lening word terugbetaal deur 12 gelyke betalings aan die einde van maande 3 tot 14. Die maandelikse paaiement is die naaste aan:", options: ["R9 063", "R8 500", "R10 000", "R9 500"], answer: 0, topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" },
+        { type: "input", text: "’n Lening van R150 000 teen 1% per maand het geen betalings vir 3 maande nie. Wat is die saldo aan die einde van maand 3 (tot die naaste rand)?", answer: "154545", altAnswers: ["154 545", "R154545", "R154 545"], topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" },
+        { type: "mc", text: "Dieselfde lening word terugbetaal deur 12 gelyke betalings aan die einde van maande 4 tot 15. Die maandelikse paaiement is die naaste aan:", options: ["R13 731", "R12 500", "R15 000", "R14 500"], answer: 0, topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" },
         { type: "mc", text: "Waarom groei die saldo gedurende ’n uitstelperiode?", options: ["Rente word gehef op die onbetaalde saldo", "Die lening word gekanselleer", "Betalings verminder die lening", "Inflasie verminder die skuld"], answer: 0, topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" },
         { type: "input", text: "Skryf die saldo na k maande sonder betalings op ’n lening van P teen i per maand, in terme van P, i en k.", answer: "P(1+i)^k", altAnswers: ["P(1 + i)^k", "P(1+i)**k"], topic: "Annuïteite betaalbaar aan die begin en uitgestelde lenings" }
       ]
@@ -474,7 +481,7 @@ MathMagician.registerChapter(3, {
       2: { a: "Lening=0.8×1800000=R1 440 000", b: "i=0.105/12=0.00875; n=300; x=1440000×0.00875/[1−(1.00875)⁻³⁰⁰]≈R13 596/maand", c: "Saldo=13596·[1−(1.00875)⁻²⁴⁰]/0.00875≈R1 361 800", d: "Totaal betaal=13596×300=R4 078 800; Rente=4078800−1440000≈R2 638 800" },
       3: { a: "x=500000×0.08/[(1.08)⁶−1]=500000×0.08/0.58687≈R68 158", b: "x teen 10%: 500000×0.10/[(1.10)⁶−1]=500000×0.10/0.77156≈R64 804; bespaar R68158−R64804=R3 354" },
       4: { a: "i = 10800/10000 − 1 = 0.08, bevestig met 11664/10800 − 1 = 0.08 → i = 8% p.j.", b: "P = R10 000 (die waarde by n = 0)", c: "A = 10000(1.08)ⁿ", d: "A = 10000(1.08)⁸ ≈ R18 509" },
-      5: { a: "i = 0,1125/12 = 0,009375; n = 240. 1 200 000 = x[1 − 1,009375⁻²⁴⁰]/0,009375 → x = R12 591,08", b: "Totaal betaal = 240 × 12 591,08 = R3 021 859; rente = 3 021 859 − 1 200 000 = R1 821 859", c: "Huidige waarde van die oorblywende 120 paaiemente: 12 591,08[1 − 1,009375⁻¹²⁰]/0,009375 = R904 736 (aanvaar die toekomstige-waarde-metode)", d: "1 200 000 = 14 000[1 − 1,009375⁻ⁿ]/0,009375 → 1,009375⁻ⁿ = 0,19643 → n = 174,4, dus 175 paaiemente (174 volle paaiemente en ’n kleiner laaste paaiement)" }
+      5: { a: "i = 0,1125/12 = 0,009375; n = 240. 1 200 000 = x[1 − 1,009375⁻²⁴⁰]/0,009375 → x = R12 591,07", b: "Totaal betaal = 240 × 12 591,07 = R3 021 857; rente = 3 021 857 − 1 200 000 = R1 821 857", c: "Huidige waarde van die oorblywende 120 paaiemente: 12 591,07[1 − 1,009375⁻¹²⁰]/0,009375 = R904 733 (aanvaar die toekomstige-waarde-metode)", d: "1 200 000 = 14 000[1 − 1,009375⁻ⁿ]/0,009375 → 1,009375⁻ⁿ = 0,19643 → n = 174,4, dus 175 paaiemente (174 volle paaiemente en ’n kleiner laaste paaiement)" }
     }
   }
 });
