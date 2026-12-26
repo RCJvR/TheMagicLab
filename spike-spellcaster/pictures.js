@@ -56,26 +56,41 @@ function task() {
   if (lv.say === 'repeat') out.push(L('The pink block does the same thing again and again.', 'Die pienk blok doen dieselfde ding oor en oor.'));
   return out.join(' ');
 }
-let sayT = 0;
+let sayT = 0, voice = null;
 function speak() {
   const t = task(), box = $('#say'); box.textContent = t; box.hidden = false; clearTimeout(sayT); sayT = setTimeout(() => { box.hidden = true; }, 3000 + t.length * 70);
   const S = window.speechSynthesis; if (!S || !window.SpeechSynthesisUtterance) return;
-  S.cancel(); const v = S.getVoices(), want = af ? /^af/i : /^en/i, mine = v.find(x => /ZA/i.test(x.lang) && want.test(x.lang)) || v.find(x => /GB/i.test(x.lang) && want.test(x.lang)) || v.find(x => want.test(x.lang));
+  const busy = S.speaking || S.pending; if (busy) S.cancel(); const v = S.getVoices(), want = af ? /^af/i : /^en/i, mine = v.find(x => /ZA/i.test(x.lang) && want.test(x.lang)) || v.find(x => /GB/i.test(x.lang) && want.test(x.lang)) || v.find(x => want.test(x.lang));
   if (af && !mine) return; // no Afrikaans voice on this device: the words are on the screen
-  const u = new SpeechSynthesisUtterance(t); u.lang = af ? 'af-ZA' : 'en-ZA'; if (mine) u.voice = mine; u.rate = .85; S.speak(u);
+  // The language has to be one the phone has, or it says nothing. The voice also stays in a variable: some browsers drop it halfway otherwise.
+  voice = new SpeechSynthesisUtterance(t); voice.lang = mine ? mine.lang.replace('_', '-') : 'en-US'; if (mine) voice.voice = mine; voice.rate = .85; voice.volume = 1;
+  const say = () => { S.resume(); S.speak(voice); };
+  if (busy) setTimeout(say, 120); else say(); // straight after a cancel some phones swallow the next sentence; otherwise it has to start in the touch itself
 }
 
 /* ── Sounds ── */
+// High and fairly loud: the small speaker of a phone hardly plays anything under 500 Hz.
 let ac = null;
-function tone(f, at = 0, len = .14, type = 'triangle', vol = .16) {
+function wake() {
   try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.value = f;
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+    if (!ac) {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone and iPad: also with the silent switch on
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (ac.state !== 'running') { const p = ac.resume(); if (p) p.catch(() => {}); } // also after a call or another app
   } catch (e) { /* no sound on this device */ }
 }
-const SOUND = { tap: () => tone(620, 0, .07), f: () => tone(330, 0, .16), b: () => tone(262, 0, .16), l: () => tone(440, 0, .12), r: () => tone(494, 0, .12), bump: () => { tone(150, 0, .2, 'square', .1); tone(110, .13, .25, 'square', .1); },
-  s: () => [523, 659, 784].forEach((f, i) => tone(f, i * .14, .22)), d: () => [523, 587, 659, 587].forEach((f, i) => tone(f, i * .1, .12)), got: () => { tone(784, .1, .12); tone(1047, .2, .2); }, win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .12, .22)), hmm: () => { tone(392, 0, .2); tone(330, .2, .3); } };
+// phones only let a page make sound after a touch, so every touch opens the sound again when it is off
+for (const t of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(t, wake, { capture: true, passive: true });
+function tone(f, at = 0, len = .14, type = 'triangle', vol = .55) {
+  wake(); if (!ac) return;
+  try {
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at + .01; o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .02);
+  } catch (e) { /* no sound on this device */ }
+}
+const SOUND = { tap: () => tone(1240, 0, .08), f: () => tone(660, 0, .2), b: () => tone(523, 0, .2), l: () => tone(880, 0, .16), r: () => tone(988, 0, .16), bump: () => { tone(330, 0, .2, 'square', .3); tone(247, .13, .28, 'square', .3); },
+  s: () => [1047, 1319, 1568].forEach((f, i) => tone(f, i * .14, .26)), d: () => [1047, 1175, 1319, 1175].forEach((f, i) => tone(f, i * .1, .14)), got: () => { tone(1568, .1, .14); tone(2093, .2, .24); }, win: () => [1047, 1319, 1568, 2093, 1568, 2093].forEach((f, i) => tone(f, i * .12, .26)), hmm: () => { tone(784, 0, .22); tone(659, .2, .32); } };
 
 /* ── What is kept ── */
 let keep = { done: [], last: 0, own: null, ownProg: '' };
