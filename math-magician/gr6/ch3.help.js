@@ -302,10 +302,10 @@ MMHelp.add(6, 3, {
    "You know the total and one part.",
    "Jy weet die totaal en een deel.",
    [
-    "463 500 − 287 250 = 176 250"
+    "528 400 − 316 750 = 211 650"
    ],
    [
-    "463 500 − 287 250 = 176 250"
+    "528 400 − 316 750 = 211 650"
    ]
   ],
   [

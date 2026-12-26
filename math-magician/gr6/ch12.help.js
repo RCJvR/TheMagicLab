@@ -213,13 +213,13 @@ MMHelp.add(6, 12, {
   [
    "K",
    "m4:2",
-   "10 hundredths = 1 tenth",
-   "10 honderdstes = 1 tiende",
+   "29 hundredths + 1 hundredth = 30 hundredths",
+   "29 honderdstes + 1 honderdste = 30 honderdstes",
    [
-    "0,09 + 0,01 = 0,10 = 0,1"
+    "0,29 + 0,01 = 0,30 = 0,3"
    ],
    [
-    "0,09 + 0,01 = 0,10 = 0,1"
+    "0,29 + 0,01 = 0,30 = 0,3"
    ]
   ],
   [
@@ -236,14 +236,14 @@ MMHelp.add(6, 12, {
   ],
   [
    "R",
-   "i:1.02",
-   "The step is 2 hundredths.",
-   "Die stap is 2 honderdstes.",
+   "i:5.03",
+   "The step is 3 hundredths.",
+   "Die stap is 3 honderdstes.",
    [
-    "1 + 0,02 = 1,02"
+    "5 + 0,03 = 5,03"
    ],
    [
-    "1 + 0,02 = 1,02"
+    "5 + 0,03 = 5,03"
    ]
   ],
   [
@@ -346,14 +346,14 @@ MMHelp.add(6, 12, {
   ],
   [
    "R",
-   "i:6.53",
-   "10 = 10,00",
-   "10 = 10,00",
+   "i:6.27",
+   "12 = 12,00",
+   "12 = 12,00",
    [
-    "10,00 − 3,47 = 6,53"
+    "12,00 − 5,73 = 6,27"
    ],
    [
-    "10,00 − 3,47 = 6,53"
+    "12,00 − 5,73 = 6,27"
    ]
   ],
   [
@@ -382,14 +382,14 @@ MMHelp.add(6, 12, {
   ],
   [
    "P",
-   "i:9.51",
+   "i:8.56",
    "First add the two prices.",
    "Tel eers die twee pryse op.",
    [
-    "R18,99 + R21,50 = R40,49; R50 − R40,49 = R9,51"
+    "R17,49 + R23,95 = R41,44; R50 − R41,44 = R8,56"
    ],
    [
-    "R18,99 + R21,50 = R40,49; R50 − R40,49 = R9,51"
+    "R17,49 + R23,95 = R41,44; R50 − R41,44 = R8,56"
    ]
   ]
  ],
@@ -469,13 +469,13 @@ MMHelp.add(6, 12, {
   [
    "C",
    "m4:2",
-   "Is 2,30 ten times bigger than 2,3?",
-   "Is 2,30 tien keer groter as 2,3?",
+   "Is 4,60 ten times bigger than 4,6?",
+   "Is 4,60 tien keer groter as 4,6?",
    [
-    "2,30 = 2,3, so nothing has changed. The right answer is 23."
+    "4,60 = 4,6, so nothing has changed. The right answer is 46."
    ],
    [
-    "2,30 = 2,3, so niks het verander nie. Die regte antwoord is 23."
+    "4,60 = 4,6, so niks het verander nie. Die regte antwoord is 46."
    ]
   ],
   [

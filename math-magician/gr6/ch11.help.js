@@ -102,14 +102,14 @@ MMHelp.add(6, 11, {
  "1102": [
   [
    "K",
-   "i:2640",
-   "Double 1 320.",
-   "Verdubbel 1 320.",
+   "i:2900",
+   "Double 1 450.",
+   "Verdubbel 1 450.",
    [
-    "2 × 1 320 = 2 640"
+    "2 × 1 450 = 2 900"
    ],
    [
-    "2 × 1 320 = 2 640"
+    "2 × 1 450 = 2 900"
    ]
   ],
   [
@@ -298,26 +298,26 @@ MMHelp.add(6, 11, {
  "1104": [
   [
    "K",
-   "i:9",
-   "130 ÷ 15 = 8 remainder 10",
-   "130 ÷ 15 = 8 res 10",
+   "i:12",
+   "170 ÷ 15 = 11 remainder 5",
+   "170 ÷ 15 = 11 res 5",
    [
-    "8 taxis take 120 people. 10 people still need a seat: 8 + 1 = 9"
+    "11 taxis take 165 people. 5 people still need a seat: 11 + 1 = 12"
    ],
    [
-    "8 taxi's neem 120 mense. 10 mense het nog 'n sitplek nodig: 8 + 1 = 9"
+    "11 taxi's neem 165 mense. 5 mense het nog 'n sitplek nodig: 11 + 1 = 12"
    ]
   ],
   [
    "K",
-   "i:20",
+   "i:22",
    "Only full boxes count.",
    "Net vol bokse tel.",
    [
-    "20 × 24 = 480. The 20 apples that are left do not fill a box."
+    "22 × 36 = 792. The 8 apples that are left do not fill a box."
    ],
    [
-    "20 × 24 = 480. Die 20 appels wat oorbly, maak nie 'n boks vol nie."
+    "22 × 36 = 792. Die 8 appels wat oorbly, maak nie 'n boks vol nie."
    ]
   ],
   [

@@ -334,14 +334,14 @@ MMHelp.add(6, 7, {
   ],
   [
    "R",
-   "i:3",
-   "2 of the 5 angles are right angles.",
-   "2 van die 5 hoeke is regte hoeke.",
+   "i:2",
+   "3 of the 5 angles are right angles.",
+   "3 van die 5 hoeke is regte hoeke.",
    [
-    "The 3 angles at the roof are bigger than right angles."
+    "The 2 angles at the slanted side are bigger than right angles."
    ],
    [
-    "Die 3 hoeke by die dak is groter as regte hoeke."
+    "Die 2 hoeke by die skuins sy is groter as regte hoeke."
    ]
   ],
   [
@@ -444,14 +444,14 @@ MMHelp.add(6, 7, {
   ],
   [
    "R",
-   "i:6",
-   "Count the dots on the circle.",
-   "Tel die kolletjies op die sirkel.",
+   "i:2",
+   "How many marks fit around the circle?",
+   "Hoeveel merke pas om die sirkel?",
    [
-    "There are exactly 6 marks."
+    "There are exactly 6 marks: 6 − 4 = 2"
    ],
    [
-    "Daar is presies 6 merke."
+    "Daar is presies 6 merke: 6 − 4 = 2"
    ]
   ],
   [

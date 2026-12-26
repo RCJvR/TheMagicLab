@@ -40,13 +40,13 @@ T.push(topic({
   fn: S.same,
   tip: ['Never add the denominators. 1/4 + 1/2 is not 2/6. Check with a picture: 2/6 is even smaller than 1/2!', 'Moet nooit die noemers optel nie. 1/4 + 1/2 is nie 2/6 nie. Toets met \'n prent: 2/6 is selfs kleiner as 1/2!'],
   qs: [
-    sum(F(1, 4) + ' + ' + F(3, 8) + bar(4, 1) + bar(8, 3), '5/8', 'K', ['Change 1/4 to eighths.', 'Verander 1/4 na agtstes.'], '1/4 = 2/8; 2/8 + 3/8 = 5/8'),
+    Q(`Work out: ${F(1, 2)} + ${F(3, 8)}.${like[0]}` + bar(2, 1) + bar(8, 3), `Werk uit: ${F(1, 2)} + ${F(3, 8)}.${like[1]}` + bar(2, 1) + bar(8, 3), '7/8', 'K', ['Change 1/2 to eighths.', 'Verander 1/2 na agtstes.'], '1/2 = 4/8; 4/8 + 3/8 = 7/8'),
     Q('You want to add 1/3 and 1/6. To which denominator do you change 1/3?', 'Jy wil 1/3 en 1/6 bymekaartel. Na watter noemer verander jy 1/3?', 1, 'K', ['One denominator is a multiple of the other.', 'Een noemer is \'n veelvoud van die ander.'], ['6 is a multiple of 3: 1/3 = 2/6', '6 is \'n veelvoud van 3: 1/3 = 2/6'], ['3', '6', '9', '36']),
     sum(F(2, 5) + ' + ' + F(3, 10), '7/10', 'R', ['5 × 2 = 10', '5 × 2 = 10'], '2/5 = 4/10; 4/10 + 3/10 = 7/10'),
     sum(F(1, 2) + ' + ' + F(5, 12), '11/12', 'R', ['2 × 6 = 12', '2 × 6 = 12'], '1/2 = 6/12; 6/12 + 5/12 = 11/12'),
     sum(F(7, 10) + ' + ' + F(23, 100), '93/100', 'R', ['Change 7/10 to hundredths.', 'Verander 7/10 na honderdstes.'], '7/10 = 70/100; 70/100 + 23/100 = 93/100'),
     sum(F(3, 4) + ' + ' + F(5, 8), '1 3/8', 'C', ['The answer is bigger than 1. 8/8 make one whole.', 'Die antwoord is groter as 1. 8/8 maak een hele.'], '3/4 = 6/8; 6/8 + 5/8 = 11/8 = 1 3/8', ['11/8'], 1),
-    Q('Lebo says 1/4 + 1/2 = 2/6. What is the right answer?', 'Lebo sê 1/4 + 1/2 = 2/6. Wat is die regte antwoord?', 2, 'C', ['Change 1/2 to quarters.', 'Verander 1/2 na kwarte.'], '1/2 = 2/4; 1/4 + 2/4 = 3/4', ['2/4', '1/8', '3/4', '2/8']),
+    Q('Lebo says 1/3 + 1/6 = 2/9. What is the right answer?', 'Lebo sê 1/3 + 1/6 = 2/9. Wat is die regte antwoord?', 2, 'C', ['Change 1/3 to sixths.', 'Verander 1/3 na sesdes.'], '1/3 = 2/6; 2/6 + 1/6 = 3/6', ['2/6', '1/18', '3/6', '2/18']),
     Q('Zanele walks 2/5 km to the shop, 3/10 km to the library and 1/10 km home. How far does Zanele walk altogether, in km?' + like[0], 'Zanele loop 2/5 km winkel toe, 3/10 km biblioteek toe en 1/10 km huis toe. Hoe ver loop Zanele altesaam, in km?' + like[1], '8/10', 'P', ['Change 2/5 to tenths. Then add all three.', 'Verander 2/5 na tiendes. Tel dan al drie op.'], '2/5 = 4/10; 4/10 + 3/10 + 1/10 = 8/10', undefined, ['4/5', '8/10 km', '4/5 km'])
   ],
   wb: [
@@ -65,7 +65,9 @@ T.push(topic({
   def: [[['Same denominator, then take away', `Change the fractions to the same denominator. Then subtract the numerators.<br>${F(7, 8)} − ${F(1, 4)} = ${F(7, 8)} − ${F(2, 8)} = ${F(5, 8)}.` + bar(8, 7) + bar(8, 5)],
     ['Dieselfde noemer, neem dan weg', `Verander die breuke na dieselfde noemer. Trek dan die tellers af.<br>${F(7, 8)} − ${F(1, 4)} = ${F(7, 8)} − ${F(2, 8)} = ${F(5, 8)}.` + bar(8, 7) + bar(8, 5)]]],
   ex: [[['Subtract from one whole', [`Work out 1 − 3/10 − 1/5.`, `One whole is ${F(10, 10)} and ${F(1, 5)} = ${F(2, 10)}`, `${F(10, 10)} − ${F(3, 10)} − ${F(2, 10)} = ${F(5, 10)}`, `${F(5, 10)} is the same as ${F(1, 2)}.`]],
-    ['Trek van een hele af', [`Werk 1 − 3/10 − 1/5 uit.`, `Een hele is ${F(10, 10)} en ${F(1, 5)} = ${F(2, 10)}`, `${F(10, 10)} − ${F(3, 10)} − ${F(2, 10)} = ${F(5, 10)}`, `${F(5, 10)} is dieselfde as ${F(1, 2)}.`]]]],
+    ['Trek van een hele af', [`Werk 1 − 3/10 − 1/5 uit.`, `Een hele is ${F(10, 10)} en ${F(1, 5)} = ${F(2, 10)}`, `${F(10, 10)} − ${F(3, 10)} − ${F(2, 10)} = ${F(5, 10)}`, `${F(5, 10)} is dieselfde as ${F(1, 2)}.`]]],
+    [['Find the missing fraction', [`${F(7, 10)} − □ = ${F(1, 5)}. Write both fractions in tenths: ${F(1, 5)} = ${F(2, 10)}.`, 'What must you take away from 7 tenths to leave 2 tenths? <span class="math">7 − 2 = 5</span> tenths.', `□ = ${F(5, 10)} = ${F(1, 2)}. Check: ${F(7, 10)} − ${F(5, 10)} = ${F(2, 10)} ✓`]],
+    ['Vind die ontbrekende breuk', [`${F(7, 10)} − □ = ${F(1, 5)}. Skryf albei breuke in tiendes: ${F(1, 5)} = ${F(2, 10)}.`, 'Wat moet jy van 7 tiendes wegneem sodat 2 tiendes oorbly? <span class="math">7 − 2 = 5</span> tiendes.', `□ = ${F(5, 10)} = ${F(1, 2)}. Toets: ${F(7, 10)} − ${F(5, 10)} = ${F(2, 10)} ✓`]]]],
   title: ['Take It Away', 'Neem dit weg'],
   how: ['Line 1: change the fraction to the other denominator. Line 2: subtract. Crossed-out parts are taken away.', 'Reël 1: verander die breuk na die ander noemer. Reël 2: trek af. Dele met \'n rooi streep is weggeneem.'],
   mk: mk(false),
@@ -83,7 +85,7 @@ T.push(topic({
     sum(F(83, 100) + ' − ' + F(3, 10), '53/100', 'R', ['Change 3/10 to hundredths.', 'Verander 3/10 na honderdstes.'], '3/10 = 30/100; 83/100 − 30/100 = 53/100'),
     sum(F(3, 4) + ' − ' + F(5, 12), '4/12', 'C', ['Change 3/4 to twelfths.', 'Verander 3/4 na twaalfdes.'], '3/4 = 9/12; 9/12 − 5/12 = 4/12', ['1/3', '2/6']),
     Q(`Which fraction belongs in the box? ${F(11, 12)} − □ = ${F(2, 3)}.` + like[0], `Watter breuk hoort in die blokkie? ${F(11, 12)} − □ = ${F(2, 3)}.` + like[1], '3/12', 'C', ['Change 2/3 to twelfths. How much must go away from 11/12?', 'Verander 2/3 na twaalfdes. Hoeveel moet van 11/12 weggaan?'], '2/3 = 8/12; 11/12 − 8/12 = 3/12', undefined, ['1/4']),
-    Q('A tank is 7/8 full. On Monday 1/4 of a tank is used and on Tuesday 3/8 of a tank. What part of the tank is still full?' + like[0], '\'n Tenk is 7/8 vol. Op Maandag word 1/4 van \'n tenk gebruik en op Dinsdag 3/8 van \'n tenk. Watter deel van die tenk is nog vol?' + like[1], '2/8', 'P', ['Work in eighths and subtract twice.', 'Werk in agtstes en trek twee keer af.'], '1/4 = 2/8; 7/8 − 2/8 − 3/8 = 2/8', undefined, ['1/4'])
+    Q('A tank is 9/10 full. On Monday 1/5 of a tank is used and on Tuesday 3/10 of a tank. What part of the tank is still full?' + like[0], '\'n Tenk is 9/10 vol. Op Maandag word 1/5 van \'n tenk gebruik en op Dinsdag 3/10 van \'n tenk. Watter deel van die tenk is nog vol?' + like[1], '4/10', 'P', ['Work in tenths and subtract twice.', 'Werk in tiendes en trek twee keer af.'], '1/5 = 2/10; 9/10 − 2/10 − 3/10 = 4/10', undefined, ['2/5'])
   ],
   wb: [
     ['Subtract.', 'Trek af.', [['7/10 − 1/2', null, 2, '2/10 = 1/5', '7/10 − 5/10 = 2/10'], ['8/9 − 2/3', null, 2, '2/9', '8/9 − 6/9 = 2/9'], ['1 − 5/8', null, 1, '3/8', '8/8 − 5/8 = 3/8'], ['9/10 − 47/100', null, 2, '43/100', '90/100 − 47/100 = 43/100']]],
@@ -119,7 +121,7 @@ T.push(topic({
     sum(F(3, 3, 10) + ' + ' + F(2, 41, 100), '5 71/100', 'R', ['3/10 = ?/100', '3/10 = ?/100'], '3/10 = 30/100; 3 + 2 = 5; 30/100 + 41/100 = 71/100; 5 + 71/100 = 5 71/100', undefined, 1),
     sum(F(1, 2, 3) + ' + ' + F(2, 5, 6), '4 3/6', 'C', ['Work in sixths. The sixths make more than one whole.', 'Werk in sesdes. Die sesdes maak meer as een hele.'], '2/3 = 4/6; 4/6 + 5/6 = 9/6 = 1 3/6; 1 + 2 + 1 3/6 = 4 3/6', ['4 1/2', '27/6', '9/2', '3 9/6'], 1),
     sum(F(4, 1, 2) + ' + ' + F(1, 7, 10), '6 2/10', 'C', ['Work in tenths.', 'Werk in tiendes.'], '1/2 = 5/10; 5/10 + 7/10 = 12/10 = 1 2/10; 4 + 1 + 1 2/10 = 6 2/10', ['6 1/5', '62/10', '31/5', '5 12/10'], 1),
-    Q('Three parcels weigh 1 3/4 kg, 2 5/8 kg and 1/2 kg. What is the total mass in kg?' + likeM[0], 'Drie pakkies weeg 1 3/4 kg, 2 5/8 kg en 1/2 kg. Wat is die totale massa in kg?' + likeM[1], '4 7/8', 'P', ['Change all the parts to eighths.', 'Verander al die dele na agtstes.'], '3/4 = 6/8; 1/2 = 4/8; 6/8 + 5/8 + 4/8 = 15/8 = 1 7/8; 1 + 2 + 1 7/8 = 4 7/8', undefined, ['39/8', '4 7/8 kg'])
+    Q('Three parcels weigh 1 1/2 kg, 2 3/8 kg and 1 3/4 kg. What is the total mass in kg?' + likeM[0], 'Drie pakkies weeg 1 1/2 kg, 2 3/8 kg en 1 3/4 kg. Wat is die totale massa in kg?' + likeM[1], '5 5/8', 'P', ['Change all the parts to eighths.', 'Verander al die dele na agtstes.'], '1/2 = 4/8; 3/4 = 6/8; 4/8 + 3/8 + 6/8 = 13/8 = 1 5/8; 1 + 2 + 1 + 1 5/8 = 5 5/8', undefined, ['45/8', '5 5/8 kg'])
   ],
   wb: [
     ['Write as a mixed number.', 'Skryf as \'n gemengde getal.', [['11/5', null, 1, '2 1/5', '10/5 + 1/5 = 2 1/5'], ['17/6', null, 1, '2 5/6', '12/6 + 5/6 = 2 5/6']]],
@@ -137,7 +139,9 @@ T.push(topic({
   def: [[['Break a whole', `Make the denominators the same. If the first fraction is too small, take 1 whole and break it into parts.<br>${F(5, 2, 8)} = ${F(4, 10, 8)}, because 1 whole = ${F(8, 8)} and ${F(8, 8)} + ${F(2, 8)} = ${F(10, 8)}.`],
     ['Breek \'n hele op', `Maak die noemers dieselfde. As die eerste breuk te klein is, neem 1 hele en breek dit op in dele.<br>${F(5, 2, 8)} = ${F(4, 10, 8)}, want 1 hele = ${F(8, 8)} en ${F(8, 8)} + ${F(2, 8)} = ${F(10, 8)}.`]]],
   ex: [[['Work out 5 1/4 − 2 5/8', [`${F(5, 1, 4)} = ${F(5, 2, 8)}`, `${F(2, 8)} is smaller than ${F(5, 8)}. Break a whole: ${F(5, 2, 8)} = ${F(4, 10, 8)}`, `<span class="math">4 − 2 = 2</span> and ${F(10, 8)} − ${F(5, 8)} = ${F(5, 8)}`, `The answer is ${F(2, 5, 8)} m.`]],
-    ['Werk 5 1/4 − 2 5/8 uit', [`${F(5, 1, 4)} = ${F(5, 2, 8)}`, `${F(2, 8)} is kleiner as ${F(5, 8)}. Breek \'n hele op: ${F(5, 2, 8)} = ${F(4, 10, 8)}`, `<span class="math">4 − 2 = 2</span> en ${F(10, 8)} − ${F(5, 8)} = ${F(5, 8)}`, `Die antwoord is ${F(2, 5, 8)} m.`]]]],
+    ['Werk 5 1/4 − 2 5/8 uit', [`${F(5, 1, 4)} = ${F(5, 2, 8)}`, `${F(2, 8)} is kleiner as ${F(5, 8)}. Breek \'n hele op: ${F(5, 2, 8)} = ${F(4, 10, 8)}`, `<span class="math">4 − 2 = 2</span> en ${F(10, 8)} − ${F(5, 8)} = ${F(5, 8)}`, `Die antwoord is ${F(2, 5, 8)} m.`]]],
+    [['Subtract from a whole number: 4 − 1 3/8', [`The 4 has no eighths, so break one whole into eighths: 4 = 3${F(8, 8)}.`, `Wholes: <span class="math">3 − 1 = 2</span>. Parts: ${F(8, 8)} − ${F(3, 8)} = ${F(5, 8)}.`, `The answer is 2${F(5, 8)}.`]],
+    ['Trek van \'n heelgetal af: 4 − 1 3/8', [`Die 4 het geen agtstes nie, so breek een hele in agtstes: 4 = 3${F(8, 8)}.`, `Heles: <span class="math">3 − 1 = 2</span>. Dele: ${F(8, 8)} − ${F(3, 8)} = ${F(5, 8)}.`, `Die antwoord is 2${F(5, 8)}.`]]]],
   title: ['Break a Whole', 'Breek \'n hele op'],
   how: ['Line 1: make the denominators the same. Line 2: type the wholes and the parts that are left.', 'Reël 1: maak die noemers dieselfde. Reël 2: tik die heles en die dele wat oorbly.'],
   mk: mk(true),

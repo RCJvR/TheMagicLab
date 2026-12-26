@@ -52,14 +52,14 @@ MMHelp.add(6, 4, {
   ],
   [
    "C",
-   "i:4",
-   "18 ÷ ? = 3. Divide the 24 by the same number.",
-   "18 ÷ ? = 3. Deel die 24 deur dieselfde getal.",
+   "i:7",
+   "20 ÷ ? = 5. Divide the 28 by the same number.",
+   "20 ÷ ? = 5. Deel die 28 deur dieselfde getal.",
    [
-    "18 ÷ 6 = 3; 24 ÷ 6 = 4"
+    "20 ÷ 4 = 5; 28 ÷ 4 = 7"
    ],
    [
-    "18 ÷ 6 = 3; 24 ÷ 6 = 4"
+    "20 ÷ 4 = 5; 28 ÷ 4 = 7"
    ]
   ],
   [
@@ -103,25 +103,25 @@ MMHelp.add(6, 4, {
   [
    "K",
    "m3:0",
-   "The parts have the same size. Compare 5 parts and 7 parts.",
-   "Die dele is ewe groot. Vergelyk 5 dele en 7 dele.",
+   "The parts have the same size. Compare 4 parts and 7 parts.",
+   "Die dele is ewe groot. Vergelyk 4 dele en 7 dele.",
    [
-    "5/8 &lt; 7/8"
+    "4/9 &lt; 7/9"
    ],
    [
-    "5/8 &lt; 7/8"
+    "4/9 &lt; 7/9"
    ]
   ],
   [
    "R",
    "m3:1",
-   "Change 2/3 to twelfths.",
-   "Verander 2/3 na twaalfdes.",
+   "Change 5/6 to twelfths.",
+   "Verander 5/6 na twaalfdes.",
    [
-    "2/3 = 8/12; 8/12 &gt; 7/12"
+    "5/6 = 10/12; 10/12 &gt; 7/12"
    ],
    [
-    "2/3 = 8/12; 8/12 &gt; 7/12"
+    "5/6 = 10/12; 10/12 &gt; 7/12"
    ]
   ],
   [
@@ -276,10 +276,10 @@ MMHelp.add(6, 4, {
    "Change them all to hundredths.",
    "Verander almal na honderdstes.",
    [
-    "8/10 = 80/100; 3/4 = 75/100; 80/100 &gt; 79/100 &gt; 78/100 &gt; 75/100"
+    "7/10 = 70/100; 3/5 = 60/100; 70/100 &gt; 69/100 &gt; 68/100 &gt; 60/100"
    ],
    [
-    "8/10 = 80/100; 3/4 = 75/100; 80/100 &gt; 79/100 &gt; 78/100 &gt; 75/100"
+    "7/10 = 70/100; 3/5 = 60/100; 70/100 &gt; 69/100 &gt; 68/100 &gt; 60/100"
    ]
   ],
   [
@@ -298,14 +298,14 @@ MMHelp.add(6, 4, {
  "404": [
   [
    "K",
-   "i:5",
-   "Divide 20 into 4 equal rows.",
-   "Verdeel 20 in 4 gelyke rye.",
+   "i:6",
+   "Divide 24 into 4 equal rows.",
+   "Verdeel 24 in 4 gelyke rye.",
    [
-    "20 ÷ 4 = 5"
+    "24 ÷ 4 = 6"
    ],
    [
-    "20 ÷ 4 = 5"
+    "24 ÷ 4 = 6"
    ]
   ],
   [
@@ -346,14 +346,14 @@ MMHelp.add(6, 4, {
   ],
   [
    "C",
-   "i:131/2",
-   "1/4 of 18 is 4 1/2. Take three of these.",
-   "1/4 van 18 is 4 1/2. Neem drie hiervan.",
+   "i:161/2",
+   "1/4 of 22 is 5 1/2. Take three of these.",
+   "1/4 van 22 is 5 1/2. Neem drie hiervan.",
    [
-    "3 × 18 = 54; 54 ÷ 4 = 13 2/4 = 13 1/2"
+    "3 × 22 = 66; 66 ÷ 4 = 16 2/4 = 16 1/2"
    ],
    [
-    "3 × 18 = 54; 54 ÷ 4 = 13 2/4 = 13 1/2"
+    "3 × 22 = 66; 66 ÷ 4 = 16 2/4 = 16 1/2"
    ]
   ],
   [

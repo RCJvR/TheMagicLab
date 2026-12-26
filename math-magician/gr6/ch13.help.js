@@ -5,25 +5,25 @@ MMHelp.add(6, 13, {
   [
    "K",
    "m4:0",
-   "Count the sides of the base.",
-   "Tel die sye van die basis.",
+   "Count the sides of the base. Do the other faces meet in one point?",
+   "Tel die sye van die basis. Kom die ander vlakke in een punt bymekaar?",
    [
-    "The two equal bases have 6 sides, and the other faces are rectangles."
+    "The base has 6 sides, and the other faces are triangles that meet in one point."
    ],
    [
-    "Die twee gelyke basisse het 6 sye, en die ander vlakke is reghoeke."
+    "Die basis het 6 sye, en die ander vlakke is driehoeke wat in een punt bymekaarkom."
    ]
   ],
   [
    "K",
-   "i:2",
-   "Look at the top and the bottom.",
-   "Kyk na die bokant en die onderkant.",
+   "i:6",
+   "Look at the top, the bottom and all the sides.",
+   "Kyk na die bokant, die onderkant en al die kante.",
    [
-    "The top circle and the bottom circle: 2"
+    "Top and bottom, front and back, left and right: 2 + 2 + 2 = 6"
    ],
    [
-    "Die boonste sirkel en die onderste sirkel: 2"
+    "Bo en onder, voor en agter, links en regs: 2 + 2 + 2 = 6"
    ]
   ],
   [
@@ -41,13 +41,13 @@ MMHelp.add(6, 13, {
   [
    "R",
    "m4:2",
-   "The base is a triangle too.",
-   "Die basis is ook 'n driehoek.",
+   "The base has 5 sides. What shape are the other faces?",
+   "Die basis het 5 sye. Watter vorm is die ander vlakke?",
    [
-    "All 4 faces are triangles, so it is a tetrahedron."
+    "The two equal bases are pentagons and the other faces are rectangles, so it is a pentagonal prism."
    ],
    [
-    "Al 4 vlakke is driehoeke, so dit is 'n tetraëder."
+    "Die twee gelyke basisse is vyfhoeke en die ander vlakke is reghoeke, so dit is 'n vyfhoekige prisma."
    ]
   ],
   [
@@ -272,14 +272,14 @@ MMHelp.add(6, 13, {
   ],
   [
    "C",
-   "i:5",
+   "i:6",
    "In a row of squares, the face that is two places away is the opposite face.",
    "In 'n ry vierkante is die vlak wat twee plekke verder is, die teenoorgestelde vlak.",
    [
-    "Row: 6; 5; 1; 4. From 4, go two squares back: 1, then 5."
+    "Row: 3; 6; 2; 5. From 5, go two squares back: 2, then 6."
    ],
    [
-    "Ry: 6; 5; 1; 4. Van 4 af gaan jy twee vierkante terug: 1, dan 5."
+    "Ry: 3; 6; 2; 5. Van 5 af gaan jy twee vierkante terug: 2, dan 6."
    ]
   ],
   [
@@ -299,37 +299,37 @@ MMHelp.add(6, 13, {
   [
    "K",
    "m4:3",
-   "Imagine that you look down on a tin.",
-   "Verbeel jou jy kyk van bo af op 'n blik.",
+   "Imagine that you look straight down on the box.",
+   "Verbeel jou jy kyk reguit van bo af op die boks.",
    [
-    "From the top you see only the flat circle."
+    "From the top you see only the top face, and that is a rectangle."
    ],
    [
-    "Van bo af sien jy net die plat sirkel."
+    "Van bo af sien jy net die boonste vlak, en dit is 'n reghoek."
    ]
   ],
   [
    "K",
    "m4:3",
-   "From the front you do not see that it is round.",
-   "Van voor af sien jy nie dat dit rond is nie.",
+   "From the top you see only the base.",
+   "Van bo af sien jy net die basis.",
    [
-    "The sides slope up to one point, so you see a triangle."
+    "The top face is a hexagon."
    ],
    [
-    "Die kante loop skuins op na een punt, so jy sien 'n driehoek."
+    "Die boonste vlak is 'n seshoek."
    ]
   ],
   [
    "R",
-   "m4:1",
+   "m4:2",
    "Look at the orange faces, from left to right.",
    "Kyk na die oranje vlakke, van links na regs.",
    [
-    "From left to right the piles are 3, 2 and 1 cubes high."
+    "From left to right the piles are 3, 3 and 2 cubes high."
    ],
    [
-    "Van links na regs is die stapels 3, 2 en 1 kubusse hoog."
+    "Van links na regs is die stapels 3, 3 en 2 kubusse hoog."
    ]
   ],
   [

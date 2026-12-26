@@ -237,20 +237,20 @@ MMHelp.add(6, 15, {
   [
    "R",
    "m4:2",
-   "One small space is 500 ÷ 5 = 100 ml.",
-   "Een klein spasie is 500 ÷ 5 = 100 ml.",
+   "One small space is 500 ÷ 5 = 100 mℓ.",
+   "Een klein spasie is 500 ÷ 5 = 100 mℓ.",
    [
-    "1 500 + 100 = 1 600 ml = 1,6 ℓ"
+    "1 500 + 100 = 1 600 mℓ = 1,6 ℓ"
    ],
    [
-    "1 500 + 100 = 1 600 ml = 1,6 ℓ"
+    "1 500 + 100 = 1 600 mℓ = 1,6 ℓ"
    ]
   ],
   [
    "R",
    "i:2750",
-   "2 000 ml and 750 ml",
-   "2 000 ml en 750 ml",
+   "2 000 mℓ and 750 mℓ",
+   "2 000 mℓ en 750 mℓ",
    [
     "2,75 × 1 000 = 2 750"
    ],
@@ -264,17 +264,17 @@ MMHelp.add(6, 15, {
    "Capacity: how much it can hold. Volume: how much is in it.",
    "Inhoudsmaat: hoeveel dit kan hou. Volume: hoeveel daarin is.",
    [
-    "It can hold 2 ℓ. In it there is 3/4 of 2 000 ml = 1 500 ml = 1,5 ℓ."
+    "It can hold 2 ℓ. In it there is 3/4 of 2 000 mℓ = 1 500 mℓ = 1,5 ℓ."
    ],
    [
-    "Dit kan 2 ℓ hou. Daarin is 3/4 van 2 000 ml = 1 500 ml = 1,5 ℓ."
+    "Dit kan 2 ℓ hou. Daarin is 3/4 van 2 000 mℓ = 1 500 mℓ = 1,5 ℓ."
    ]
   ],
   [
    "C",
    "i:20",
-   "5 ℓ = 5 000 ml",
-   "5 ℓ = 5 000 ml",
+   "5 ℓ = 5 000 mℓ",
+   "5 ℓ = 5 000 mℓ",
    [
     "5 000 ÷ 250 = 20"
    ],
@@ -288,10 +288,10 @@ MMHelp.add(6, 15, {
    "There are 24 × 60 minutes in a day.",
    "Daar is 24 × 60 minute in 'n dag.",
    [
-    "24 × 60 = 1 440; 1 440 × 15 = 21 600 ml = 21,6 ℓ"
+    "24 × 60 = 1 440; 1 440 × 15 = 21 600 mℓ = 21,6 ℓ"
    ],
    [
-    "24 × 60 = 1 440; 1 440 × 15 = 21 600 ml = 21,6 ℓ"
+    "24 × 60 = 1 440; 1 440 × 15 = 21 600 mℓ = 21,6 ℓ"
    ]
   ]
  ],
@@ -374,10 +374,10 @@ MMHelp.add(6, 15, {
    "Change everything to millilitres first.",
    "Verander alles eers na milliliter.",
    [
-    "1 500 + 750 + 250 = 2 500 ml = 2,5 ℓ"
+    "1 500 + 750 + 250 = 2 500 mℓ = 2,5 ℓ"
    ],
    [
-    "1 500 + 750 + 250 = 2 500 ml = 2,5 ℓ"
+    "1 500 + 750 + 250 = 2 500 mℓ = 2,5 ℓ"
    ]
   ],
   [

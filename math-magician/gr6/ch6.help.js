@@ -5,13 +5,13 @@ MMHelp.add(6, 6, {
   [
    "K",
    "m4:0",
-   "17 − 12 = 5",
-   "17 − 12 = 5",
+   "19 − 12 = 7",
+   "19 − 12 = 7",
    [
-    "17 − 12 = 5, and it is after noon: 5:25 p.m."
+    "19 − 12 = 7, and it is after noon: 7:25 p.m."
    ],
    [
-    "17 − 12 = 5, en dit is na die middag: 5:25 nm."
+    "19 − 12 = 7, en dit is na die middag: 7:25 nm."
    ]
   ],
   [
@@ -359,13 +359,13 @@ MMHelp.add(6, 6, {
   [
    "C",
    "m4:0",
-   "4 hours take you to midnight.",
-   "4 uur neem jou tot by middernag.",
+   "3 hours take you to midnight.",
+   "3 uur neem jou tot by middernag.",
    [
-    "20:00 + 4 h is midnight. 8 − 4 = 4 more hours: Tuesday 04:00"
+    "21:00 + 3 h is midnight. 6 − 3 = 3 more hours: Tuesday 03:00"
    ],
    [
-    "20:00 + 4 h is middernag. 8 − 4 = 4 uur meer: Dinsdag 04:00"
+    "21:00 + 3 h is middernag. 6 − 3 = 3 uur meer: Dinsdag 03:00"
    ]
   ],
   [

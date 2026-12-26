@@ -40,14 +40,14 @@ MMHelp.add(6, 8, {
   ],
   [
    "R",
-   "i:20",
+   "i:28",
    "Add the second column.",
    "Tel die tweede kolom op.",
    [
-    "3 + 7 + 6 + 3 + 1 = 20"
+    "5 + 8 + 9 + 4 + 2 = 28"
    ],
    [
-    "3 + 7 + 6 + 3 + 1 = 20"
+    "5 + 8 + 9 + 4 + 2 = 28"
    ]
   ],
   [
@@ -200,14 +200,14 @@ MMHelp.add(6, 8, {
  "803": [
   [
    "K",
-   "i:55",
+   "i:15",
    "The bar ends halfway between two lines.",
    "Die staaf eindig halfpad tussen twee lyne.",
    [
-    "The bar ends halfway between 50 and 60: 55 kg"
+    "The bar ends halfway between 10 and 20: 15 kg"
    ],
    [
-    "Die staaf eindig halfpad tussen 50 en 60: 55 kg"
+    "Die staaf eindig halfpad tussen 10 en 20: 15 kg"
    ]
   ],
   [

@@ -4,13 +4,13 @@ exports.clock = require('./sims_ch6.js').clock;
 
 /* Static polygon figure. pts in grid units. o: u px per unit, ra right-angle corners, sides labels, mark a corner with a letter, max width. */
 exports.fig = (pts, o = {}) => {
-  const u = o.u || 30, pad = o.sides ? 40 : 18, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), mx = Math.min(...xs), my = Math.min(...ys), n = pts.length;
+  const u = o.u || 30, pad = o.sides ? 54 : 18, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), mx = Math.min(...xs), my = Math.min(...ys), n = pts.length;
   const W = (Math.max(...xs) - mx) * u + pad * 2, H = (Math.max(...ys) - my) * u + pad * 2, P = pts.map(p => [(p[0] - mx) * u + pad, (p[1] - my) * u + pad]), f = v => v.toFixed(1);
   let area = 0; P.forEach((p, i) => { const b = P[(i + 1) % n]; area += p[0] * b[1] - b[0] * p[1]; });
   let s = `<polygon points="${P.map(p => p.map(f).join(',')).join(' ')}" fill="rgba(158,212,60,.18)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`;
   const un = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
   (o.ra || []).forEach(i => { const c = P[i], a = un(c, P[(i + n - 1) % n]), b = un(c, P[(i + 1) % n]), k = 11; s += `<polyline points="${f(c[0] + a[0] * k)},${f(c[1] + a[1] * k)} ${f(c[0] + (a[0] + b[0]) * k)},${f(c[1] + (a[1] + b[1]) * k)} ${f(c[0] + b[0] * k)},${f(c[1] + b[1] * k)}" fill="none" stroke="currentColor" stroke-width="2"/>`; });
-  (o.sides || []).forEach((t, i) => { if (!t) return; const a = P[i], b = P[(i + 1) % n], d = un(a, b), sg = area > 0 ? 1 : -1; s += `<text x="${f((a[0] + b[0]) / 2 + d[1] * 22 * sg)}" y="${f((a[1] + b[1]) / 2 - d[0] * 20 * sg + 6)}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${t}</text>`; });
+  (o.sides || []).forEach((t, i) => { if (!t) return; const a = P[i], b = P[(i + 1) % n], d = un(a, b), sg = area > 0 ? 1 : -1; s += `<text x="${f((a[0] + b[0]) / 2 + d[1] * 31 * sg)}" y="${f((a[1] + b[1]) / 2 - d[0] * 20 * sg + 6)}" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${t}</text>`; });
   if (o.mark !== undefined) { const c = P[o.mark]; s += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="8" fill="#f59e0b" stroke="currentColor" stroke-width="2"/>`; }
   return `<svg viewBox="0 0 ${f(W)} ${f(H)}" style="width:${Math.min(W, o.max || 260)}px;max-width:100%;display:inline-block;margin:6px 10px 6px 0;vertical-align:middle" role="img" aria-label="${o.label || 'shape'}">${s}</svg>`;
 };

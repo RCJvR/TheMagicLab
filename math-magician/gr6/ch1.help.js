@@ -16,14 +16,14 @@ MMHelp.add(6, 1, {
   ],
   [
    "R",
-   "i:45006080",
-   "Use three digits for the thousands (006) and three digits for the units (080).",
-   "Gebruik drie syfers vir die duisende (006) en drie syfers vir die ene (080).",
+   "i:36009050",
+   "Use three digits for the thousands (009) and three digits for the units (050).",
+   "Gebruik drie syfers vir die duisende (009) en drie syfers vir die ene (050).",
    [
-    "45 million → 45; 6 thousand → 006; 80 → 080. The number is 45 006 080."
+    "36 million → 36; 9 thousand → 009; 50 → 050. The number is 36 009 050."
    ],
    [
-    "45 miljoen → 45; 6 duisend → 006; 80 → 080. Die getal is 45 006 080."
+    "36 miljoen → 36; 9 duisend → 009; 50 → 050. Die getal is 36 009 050."
    ]
   ],
   [
@@ -284,14 +284,14 @@ MMHelp.add(6, 1, {
   ],
   [
    "P",
-   "i:79000",
-   "47 862 → 48 000 and 31 245 → 31 000",
-   "47 862 → 48 000 en 31 245 → 31 000",
+   "i:89000",
+   "52 780 → 53 000 and 36 415 → 36 000",
+   "52 780 → 53 000 en 36 415 → 36 000",
    [
-    "48 000 + 31 000 = 79 000"
+    "53 000 + 36 000 = 89 000"
    ],
    [
-    "48 000 + 31 000 = 79 000"
+    "53 000 + 36 000 = 89 000"
    ]
   ]
  ],
@@ -302,10 +302,10 @@ MMHelp.add(6, 1, {
    "Count the rows. Then count the tiles in one row.",
    "Tel die rye. Tel dan die teëls in een ry.",
    [
-    "4 rows of 6: 4 × 6 = 24"
+    "4 rows of 7: 4 × 7 = 28"
    ],
    [
-    "4 rye van 6: 4 × 6 = 24"
+    "4 rye van 7: 4 × 7 = 28"
    ]
   ],
   [

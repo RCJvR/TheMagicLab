@@ -4,14 +4,14 @@ MMHelp.add(6, 14, {
  "1401": [
   [
    "K",
-   "i:4",
-   "Do not forget the slanted lines.",
-   "Moenie die skuins lyne vergeet nie.",
+   "i:2",
+   "Try to fold it from corner to corner.",
+   "Probeer dit van hoek tot hoek vou.",
    [
-    "1 upright, 1 flat and 2 slanted: 1 + 1 + 2 = 4"
+    "1 upright and 1 flat, both from corner to corner: 1 + 1 = 2"
    ],
    [
-    "1 regop, 1 plat en 2 skuins: 1 + 1 + 2 = 4"
+    "1 regop en 1 plat, albei van hoek tot hoek: 1 + 1 = 2"
    ]
   ],
   [
@@ -28,26 +28,26 @@ MMHelp.add(6, 14, {
   ],
   [
    "R",
-   "i:2",
-   "The diagonals do not work.",
-   "Die diagonale werk nie.",
+   "i:1",
+   "Try an upright line, a flat line and slanted lines.",
+   "Probeer 'n regop lyn, 'n plat lyn en skuins lyne.",
    [
-    "1 upright and 1 flat: 1 + 1 = 2"
+    "Only the upright line through the top point works, so there is 1."
    ],
    [
-    "1 regop en 1 plat: 1 + 1 = 2"
+    "Net die regop lyn deur die boonste punt werk, so daar is 1."
    ]
   ],
   [
    "R",
-   "i:6",
-   "Through corners and through the middle of sides",
-   "Deur hoeke en deur die middel van sye",
+   "i:9",
+   "It is a regular polygon.",
+   "Dit is 'n reëlmatige veelhoek.",
    [
-    "3 lines through corners and 3 through the middle of sides: 3 + 3 = 6"
+    "A regular polygon has as many lines of symmetry as sides: 9"
    ],
    [
-    "3 lyne deur hoeke en 3 deur die middel van sye: 3 + 3 = 6"
+    "'n Reëlmatige veelhoek het net soveel simmetrielyne as sye: 9"
    ]
   ],
   [
@@ -56,10 +56,10 @@ MMHelp.add(6, 14, {
    "Try to fold each shape in half.",
    "Probeer elke vorm in die helfte vou.",
    [
-    "You cannot fold D, the parallelogram, so that the halves fit."
+    "All the sides of triangle D are different, so the halves never fit."
    ],
    [
-    "Jy kan nie D, die parallelogram, so vou dat die helftes pas nie."
+    "Al die sye van driehoek D verskil, so die helftes pas nooit nie."
    ]
   ],
   [
@@ -150,14 +150,14 @@ MMHelp.add(6, 14, {
   ],
   [
    "R",
-   "i:2",
+   "i:4",
    "Try upright, flat and slanted lines.",
    "Probeer regop, plat en skuins lyne.",
    [
-    "1 upright and 1 flat: 1 + 1 = 2"
+    "1 upright, 1 flat and 2 slanted: 1 + 1 + 2 = 4"
    ],
    [
-    "1 regop en 1 plat: 1 + 1 = 2"
+    "1 regop, 1 plat en 2 skuins: 1 + 1 + 2 = 4"
    ]
   ],
   [
@@ -299,25 +299,25 @@ MMHelp.add(6, 14, {
   [
    "K",
    "m4:2",
-   "Find column C, then go up to row 5.",
-   "Vind kolom C, en gaan dan op na ry 5.",
+   "Find column B, then go up to row 5.",
+   "Vind kolom B, en gaan dan op na ry 5.",
    [
-    "Column C and row 5 meet at the shop."
+    "Column B and row 5 meet at the school."
    ],
    [
-    "Kolom C en ry 5 ontmoet by die winkel."
+    "Kolom B en ry 5 ontmoet by die skool."
    ]
   ],
   [
    "K",
-   "i:1",
+   "i:4",
    "Letter first, then the number",
    "Eers die letter, dan die nommer",
    [
-    "Column E, row 1 → E1"
+    "Column G, row 4 → G4"
    ],
    [
-    "Kolom E, ry 1 → E1"
+    "Kolom G, ry 4 → G4"
    ]
   ],
   [

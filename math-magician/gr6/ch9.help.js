@@ -298,14 +298,14 @@ MMHelp.add(6, 9, {
  "904": [
   [
    "K",
-   "i:13",
-   "Stage 3 has 10 sticks.",
-   "Stadium 3 het 10 houtjies.",
+   "i:19",
+   "From stage 4 to stage 6 you add 2 squares.",
+   "Van stadium 4 tot stadium 6 voeg jy 2 vierkante by.",
    [
-    "10 + 3 = 13"
+    "13 + 3 + 3 = 19"
    ],
    [
-    "10 + 3 = 13"
+    "13 + 3 + 3 = 19"
    ]
   ],
   [

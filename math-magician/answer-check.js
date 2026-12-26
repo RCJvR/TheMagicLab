@@ -34,7 +34,7 @@
   // One string → its plain written form (no spaces, ASCII signs).
   function plain(s) {
     s = String(s == null ? '' : s).normalize('NFC').toLowerCase().trim();
-    s = s.replace(/[−–—‒]/g, '-').replace(/[‘’′]/g, "'");
+    s = s.replace(/[−–—‒]/g, '-').replace(/[‘’′]/g, "'").replace(/ℓ/g, 'l');   // 20 mℓ = 20 ml
     s = s.replace(/^(?:between|tussen)\s+/, '');                      // between 6 and 7
     // superscripts → ^n (a run of them is one exponent), subscripts → digits
     s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣⁿ]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));

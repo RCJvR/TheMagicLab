@@ -236,14 +236,14 @@ MMHelp.add(6, 2, {
   ],
   [
    "R",
-   "i:35",
-   "Multiply the 5 next to the part by the 7 above it.",
-   "Vermenigvuldig die 5 langs die deel met die 7 daarbo.",
+   "i:18",
+   "Multiply the 3 next to the part by the 6 above it.",
+   "Vermenigvuldig die 3 langs die deel met die 6 daarbo.",
    [
-    "5 × 7 = 35"
+    "3 × 6 = 18"
    ],
    [
-    "5 × 7 = 35"
+    "3 × 6 = 18"
    ]
   ],
   [
