@@ -38,7 +38,7 @@ svg{display:block}img{display:block;-webkit-user-drag:none;pointer-events:none}
 .colours{position:fixed;z-index:25;display:grid;grid-template-columns:repeat(4,68px);gap:8px;padding:12px;border-radius:24px;background:#fff;box-shadow:0 10px 30px #0006}
 .colours button{width:68px;height:68px;border-radius:18px;background:#e4e7ee;display:grid;place-items:center}.colours svg{width:54px;height:54px}
 .colours button:hover{background:#d3d8e3}.colours [aria-pressed=true]{background:#fff;box-shadow:0 0 0 5px var(--ink)}.colours :focus-visible{outline-color:#2f6be0;outline-offset:1px}
-.lang{font-weight:700}#bBuild[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.lang{font-weight:700}#bBuild.play{background:var(--sun);color:var(--ink)}
 
 main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
 .room{flex:1;min-height:120px;display:grid;place-items:center;margin:16px 22px}
@@ -142,7 +142,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
   .room{margin:12px 14px}.make{padding:10px 8px 12px}.prog{display:grid;grid-template:auto 1fr/66px 1fr;gap:8px}.strip{grid-area:1/2/3/3}.go{width:66px;height:66px;margin-top:3px}.go svg{width:38px;height:38px}
   .strip{min-height:126px;max-height:244px;padding:6px 4px}.rub{width:46px;height:46px;margin:4px 10px 0}.rep{padding-right:5px}.rep>.item>.blk{width:50px}.rep .list{padding:4px 4px 4px 3px}.tray{gap:6px;margin-top:10px}.tray .blk{--b:min(66px,calc((100vw - 16px)/var(--n) - 6px))}.tray .pick{width:clamp(38px,11.6vw,60px);height:clamp(44px,14vw,60px)}.num{min-width:27px;height:27px;font-size:19px;line-height:27px}
   .win .card{flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px)}.win .pics{width:100%;justify-content:center}
-  .top{flex-wrap:wrap}.top .gap{display:block;flex:1}#bBot{order:10;margin:6px 0 0}.tb#bBot svg{width:38px;height:38px}.goals{order:9;flex:1 0 calc(100% - 56px);max-width:calc(100% - 51px);padding:4px 0 4px 51px}.goals.many{padding-left:0;gap:7px}.goal,.avoid{flex-basis:50px}.goal{border-radius:14px}.avoid img{padding:7px}.goal+.avoid{margin-left:8px}
+  .top{flex-wrap:wrap}.top .gap{display:block;flex:1}#bBot,#bBuild{order:10;margin:6px 0 0}.tb#bBot svg{width:38px;height:38px}.goals{order:9;flex:1 0 calc(100% - 56px);max-width:calc(100% - 51px);padding:4px 0 4px 51px}.goals:empty{flex-basis:calc(100% - 107px);max-width:calc(100% - 102px)}.goals.many{padding-left:0;gap:7px}.goal,.avoid{flex-basis:50px}.goal{border-radius:14px}.avoid img{padding:7px}.goal+.avoid{margin-left:8px}
   .map{grid-template-columns:1fr;grid-template-rows:none}.map .w{padding:12px;gap:8px}.map .lv{min-height:88px;border-radius:15px;padding:27px 5px 6px}.map .own{position:sticky;bottom:0;min-height:92px}.blank{--q:34px}}
 @media(max-width:760px) and (max-height:660px){.goal,.avoid{flex-basis:42px}.avoid img{padding:6px}.room{margin:10px 14px 12px}}
 /* a phone on its side: the mat on the left, the blocks on the right */
