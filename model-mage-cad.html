@@ -375,6 +375,12 @@
                font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text2);}
     .statusbar .sep{width:1px;height:12px;background:var(--border);}
 
+    .touch-only{display:none!important;}
+    @media (pointer:coarse){ .touch-only:not([hidden]){display:inline-flex!important;} }
+    .touch-bar{position:absolute;top:58px;left:8px;z-index:4;gap:4px;pointer-events:none;}
+    .touch-bar .tb-btn{pointer-events:auto;}
+    .touch-bar [hidden]{display:none!important;}
+
     /* ── Mobile layout ── */
     @media (max-width: 768px) {
       body { height: 100dvh; }
@@ -618,6 +624,15 @@
     <div id="len-popup">
       <input aria-label="Length in millimetres" type="number" id="len-input" step="0.1" min="0.1">
       <span class="lp-unit">mm</span>
+      <button type="button" class="ext-btn ext-btn-go touch-only" id="len-ok">OK</button>
+    </div>
+    <!-- On a touch screen: what the keyboard and the mouse wheel do on a computer -->
+    <div class="touch-bar touch-only" id="touch-bar">
+      <button type="button" class="tb-btn" id="tb-undo">Undo</button>
+      <button type="button" class="tb-btn" id="tb-fit">Fit</button>
+      <button type="button" class="tb-btn" id="tb-finish" hidden>Finish</button>
+      <button type="button" class="tb-btn" id="tb-cancel" hidden>Cancel</button>
+      <button type="button" class="tb-btn" id="tb-delete" hidden>Delete</button>
     </div>
   </div>
 
@@ -680,8 +695,9 @@
         <div class="vp-ph-text">Draw a closed profile<br>to auto-extrude</div>
       </div>
       <div class="vp-badge" id="vp-badge" style="display:none">Made with replicad and OpenCascade</div>
-      <div class="vp-hint">Left: rotate freely. Right: pan. Scroll: zoom. 1/3/7: views. 0: reset. F: focus</div>
+      <div class="vp-hint" id="vp-hint">Left: rotate freely. Right: pan. Scroll: zoom. 1/3/7: views. 0: reset. F: focus</div>
       <div style="position:absolute;bottom:8px;right:8px;display:flex;gap:5px;">
+        <button class="btn-stl show touch-only" id="btn-fit3d" style="position:static">Fit</button>
         <button class="btn-stl" id="btn-face-sketch" style="position:static">Sketch Face</button>
         <button class="btn-stl" id="btn-stl" style="position:static">Export STL</button>
         <button class="btn-stl" id="btn-load-stl" style="position:static">Import STL</button>
@@ -1014,16 +1030,28 @@ function setRebuildStatus(state, msg) {
 // LEN POPUP
 // ════════════════════════════════════════════════════════════════════
 
+const TOUCH = matchMedia('(pointer:coarse)').matches;   // a phone or tablet: words and buttons for fingers
+var touchOn = false;      // the drawing was last touched with a finger, not a mouse
+var touchDrew = false;    // the finger is drawing, so size labels under it are ignored
 const lenPopup  = document.getElementById('len-popup');
 const lenInput  = document.getElementById('len-input');
 
 function showLenPopup(screenX, screenY, currentLen, onApply) {
   lenPopup._onApply = onApply;
   lenInput.value = currentLen.toFixed(currentLen < 10 ? 2 : 1);
-  lenPopup.style.left = (screenX + 10) + 'px';
-  lenPopup.style.top  = (screenY - 16) + 'px';
   lenPopup.style.display = 'flex';
-  requestAnimationFrame(() => { lenInput.focus(); lenInput.select(); });
+  // stay inside the drawing; on a touch screen also in the upper part, clear of the keyboard
+  const maxY = H() - lenPopup.offsetHeight - 8;
+  lenPopup.style.left = Math.max(8, Math.min(screenX + 10, W() - lenPopup.offsetWidth - 8)) + 'px';
+  lenPopup.style.top  = Math.max(8, Math.min(screenY - 16, touchOn ? Math.min(maxY, 116) : maxY)) + 'px';
+  // A phone only opens its keyboard during the tap itself. After drawing a line the size is offered without the keyboard.
+  if (touchOn) { if (!touchDrew) { lenInput.focus(); lenInput.select(); } }
+  else requestAnimationFrame(() => { lenInput.focus(); lenInput.select(); });
+}
+function applyLenPopup() {
+  const v = parseFloat(lenInput.value);
+  if (isFinite(v) && lenPopup._onApply) lenPopup._onApply(v);
+  hideLenPopup();
 }
 
 function hideLenPopup() {
@@ -1036,9 +1064,7 @@ function hideLenPopup() {
 lenInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') {
     e.preventDefault();
-    const v = parseFloat(lenInput.value);
-    if (isFinite(v) && lenPopup._onApply) lenPopup._onApply(v);
-    hideLenPopup();
+    applyLenPopup();
   } else if (e.key === 'Escape') {
     e.preventDefault();
     hideLenPopup();
@@ -1047,6 +1073,9 @@ lenInput.addEventListener('keydown', e => {
 });
 
 lenInput.addEventListener('click', e => e.stopPropagation());
+document.getElementById('len-ok').addEventListener('click', applyLenPopup);
+// Closing a phone's keyboard, or tapping the drawing, keeps a size that was typed
+lenInput.addEventListener('change', () => { if (touchOn && lenPopup._onApply) applyLenPopup(); });
 
 // ════════════════════════════════════════════════════════════════════
 // CANVAS
@@ -1245,7 +1274,7 @@ function drawSpline(pts, isPreview) {
 
 let rafId = null;
 function scheduleRender() {
-  if (!rafId) rafId = requestAnimationFrame(()=>{ rafId=null; render(); });
+  if (!rafId) rafId = requestAnimationFrame(()=>{ rafId=null; render(); updateTouchBar(); });
   scheduleAutosave();
 }
 
@@ -1596,7 +1625,8 @@ function dimLabel(p1, p2, entityIdx, segIdx) {
 }
 
 function hitLabel(sx, sy) {
-  const LABEL_R = 14;
+  if (touchDrew) return -1;
+  const LABEL_R = touchOn ? 20 : 14;
   for (let i=0; i<labelHits.length; i++) {
     const h = labelHits[i];
     if (Math.hypot(sx-h.lx, sy-h.ly) < LABEL_R) return i;
@@ -2035,15 +2065,18 @@ function pointInPoly(px, py, pts) {
 // What is under the cursor? Points beat edges, edges beat shape interiors,
 // and shapes drawn later (on top) win.
 function hitTestSketch(sx, sy, opts = {}) {
-  const PT_R = 9, EDGE_R = 7;
+  const PT_R = touchOn ? 16 : 9, EDGE_R = touchOn ? 13 : 7;
   const list = ents();
+  let near = null, nearD = PT_R;
   for (let ei=list.length-1; ei>=0; ei--) {
     const e = list[ei]; ensureUid(e);
     for (const p of entityPointList(e)) {
       const [px,py] = wtoc(p.x, p.y);
-      if (Math.hypot(sx-px, sy-py) < PT_R) return {kind:'pt', u:e.uid, k:p.k};
+      const d = Math.hypot(sx-px, sy-py);
+      if (d < nearD) { nearD = d; near = {kind:'pt', u:e.uid, k:p.k}; }
     }
   }
+  if (near) return near;
   if (opts.refs) { const [ox, oy] = wtoc(0, 0); if (Math.hypot(sx-ox, sy-oy) < PT_R) return {kind:'pt', u:REF_O, k:0}; }
   const [wx, wy] = ctow(sx, sy);
   for (let ei=list.length-1; ei>=0; ei--) {
@@ -2888,6 +2921,7 @@ const CST_TOOLS = [
   { id:'radius', dim:true, hint:'Click a circle or arc, then type the radius.' },
   { id:'angle', dim:true, hint:'Click one line (angle to horizontal) or two lines (angle between them), then type the angle.' },
 ];
+if (TOUCH) CST_TOOLS.forEach(t => { t.hint = t.hint.replace(/^Click/, 'Tap').replace('Click it again', 'Tap it again'); });
 const cstToolById = id => CST_TOOLS.find(t => t.id === id);
 var cstTool = null;          // active constraint tool id, when tool === 'cst'
 var showDof = true;          // draw DOF badges on the sketch
@@ -3065,7 +3099,7 @@ function applyToolIfReady(sx, sy, fromButton) {
   } else if (res.status === 'readyOrMore') {
     // e.g. one point picked for a horizontal distance: wait briefly for a second
     // click; pressing Enter (or clicking empty space) uses the origin.
-    flashCstStatus('Click a second point, or press Enter to measure from the origin', false);
+    flashCstStatus(TOUCH ? 'Tap a second point, or tap the origin to measure from there' : 'Click a second point, or press Enter to measure from the origin', false);
   } else if (res.status === 'bad') {
     // Start again from the last click alone: it may be the right pick on its own
     if (!fromButton && selItems.length > 1) {
@@ -3225,7 +3259,7 @@ function updateConstraintPanel() {
   if (tool === 'cst' && cstTool) {
     const t = cstToolById(cstTool);
     label.textContent = (t.label || CST_INFO[t.id]?.name || t.id) + ' tool';
-    body.innerHTML = `<div class="cst-help">${escHtml(t.hint)}<br><span class="cst-sub">Esc: back to Select</span></div>`;
+    body.innerHTML = `<div class="cst-help">${escHtml(t.hint)}<br><span class="cst-sub">${TOUCH ? 'Tap Select when you are done' : 'Esc: back to Select'}</span></div>`;
   } else if (wbActive === 'constraints') {
     label.textContent = 'pick a tool';
     body.innerHTML = `<div class="cst-help">Choose a constraint tool in the toolbar, then click the geometry. You can also select first (Shift-click for more) and then click the tool.</div>`;
@@ -3245,8 +3279,9 @@ function updateConstraintPanel() {
     row.innerHTML = `<span class="cst-item-txt">${constraintText(c)}</span><button class="cst-del" title="Remove constraint" aria-label="Remove constraint">×</button>`;
     row.querySelector('.cst-del').addEventListener('click', () => removeConstraint(c));
     if (['length','distance','radius','angle','hdist','vdist'].includes(c.type)) {
-      row.querySelector('.cst-item-txt').title = 'Double-click to change the value';
-      row.addEventListener('dblclick', () => {
+      row.querySelector('.cst-item-txt').title = (TOUCH ? 'Tap' : 'Double-click') + ' to change the value';
+      row.addEventListener(TOUCH ? 'click' : 'dblclick', e => {
+        if (e.target.closest('.cst-del')) return;
         const cur = (c.type==='hdist'||c.type==='vdist') ? Math.abs(c.value) : c.value;
         const nv = prompt(`New ${CST_INFO[c.type].name.toLowerCase()} value`, (+cur).toFixed(2));
         const v = parseFloat(nv);
@@ -3435,6 +3470,7 @@ function setCstTool(id) {
 }
 function cstHintHtml() {
   const t = cstToolById(cstTool); if (!t) return '';
+  if (TOUCH) return `<b>${escHtml(CST_SHORT[t.id] || t.id)}:</b> ${escHtml(t.hint)}`;
   return `<b>${escHtml(CST_SHORT[t.id] || t.id)} constraint</b><br>${escHtml(t.hint)}<br>Esc: back to Select`;
 }
 
@@ -3863,6 +3899,9 @@ function setTutGlow(el) {
   if (_tutGlowEl) _tutGlowEl.classList.remove('tut-glow');
   _tutGlowEl = el;
   if (el) el.classList.add('tut-glow');
+  // on a phone the toolbar scrolls sideways: bring the button into sight
+  const bar = el && el.closest('.toolbar');
+  if (bar && bar.scrollWidth > bar.clientWidth && el.id !== 'btn-mode-3d') { const a = el.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollLeft += a.left + a.width/2 - b.left - b.width/2; }
 }
 
 function renderTutorialPanel() {
@@ -4040,7 +4079,7 @@ function isNearFirst(wx, wy) {
   if (linePoints.length<3) return false;
   const [sx1,sy1]=wtoc(linePoints[0][0],linePoints[0][1]);
   const [sx2,sy2]=wtoc(wx,wy);
-  return Math.hypot(sx1-sx2,sy1-sy2)<14;
+  return Math.hypot(sx1-sx2,sy1-sy2)<(touchOn?22:14);
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -4374,7 +4413,7 @@ function refreshExtrudePrompt() {
     const d = dofInfo;
     let t = '';
     if (d && !d.empty && d.conflicting) t = '⚠ This sketch is over-constrained. Fix it on the Constraints workbench first.';
-    else if (d && !d.empty && d.dof > 0) t = `⚠ This sketch still has ${d.dof} degree${d.dof>1?'s':''} of freedom, so it could change by accident. For a reliable part, fully constrain it first (Constraints workbench).`;
+    else if (d && !d.empty && d.dof > 0) t = matchMedia('(max-width:768px)').matches ? `⚠ ${d.dof} degree${d.dof>1?'s':''} of freedom left, so it can still change by accident.` : `⚠ This sketch still has ${d.dof} degree${d.dof>1?'s':''} of freedom, so it could change by accident. For a reliable part, fully constrain it first (Constraints workbench).`;
     else if (d && !d.empty) t = '✓ Fully constrained — safe to extrude.';
     dn.textContent = t; dn.hidden = !t; dn.classList.toggle('ok', !!d && !d.empty && !d.conflicting && d.dof === 0);
   }
@@ -4495,6 +4534,7 @@ document.getElementById('poly-sides').addEventListener('input', function() {
 document.getElementById('rect-submode').addEventListener('change', function() {
   rectSubMode = this.value;
   rectStart = null; // reset anchor on mode change
+  updateHint();
   const showRR = (rectSubMode === 'rounded');
   document.getElementById('rect-radius-lbl').style.display  = showRR ? '' : 'none';
   document.getElementById('rect-radius').style.display      = showRR ? '' : 'none';
@@ -4551,13 +4591,26 @@ function updateHint() {
     polyline: '<b>Polyline tool (P)</b><br>Click to add points. Click first point to close (≥3 pts)<br><b>Shift</b>: 15° snap. <b>Ctrl</b>: freeform<br>Double-click: end open. Right-click/Esc: cancel',
     rect:     '<b>Rectangle tool (R)</b><br>Click and drag to draw<br><b>Ctrl</b>: freeform (no snap)',
     circle:   '<b>Circle tool (C)</b><br>Click: set centre. Click again: set radius<br><b>Ctrl</b>: freeform',
-    arc:      '<b>Arc tool (A)</b><br>Click 1: start. Click 2: through-point. Click 3: end<br>Three-point arc',
+    arc:      '<b>Arc tool (A)</b><br>Click 1: start. Click 2: end. Click 3: where it bends<br>Three-point arc',
     polygon:  '<b>Polygon tool (G)</b><br>Click 1: set centre. Click 2: set radius/rotation<br>Adjust sides in toolbar',
     spline:   '<b>Spline tool (S)</b><br>Click to add control points<br>Double-click: end. Right-click/Esc: cancel',
     addpt:    '<b>Add Point (I)</b><br>Click an edge to add a point. Hold and drag to place it<br>Drag an existing point to move it<br><b>Ctrl</b>: no snap. Remove a point: Select tool, click it, <b>Del</b>',
     edit:     '<b>Select &amp; Move (E / V)</b><br>Drag a point, edge or whole shape to move it<br><b>Double-click an edge</b> to add a point. Select a point + <b>Del</b> to remove it<br>Click to select. <b>Shift</b>-click to add. Then pick a constraint on the right<br>Drag on empty space: <b>left→right</b> selects what is fully inside. <b>Right→left</b> selects what it touches and everything connected<br><b>Ctrl</b>: no snap. <b>Del</b> on an edge: delete the shape',
   };
-  document.getElementById('hint-box').innerHTML = tool === 'cst' ? cstHintHtml() : (hints[tool]||'');
+  // Short, and about fingers, on a phone or tablet
+  const fingers = {
+    line:     'Drag from one end to the other. Tap a size to change it.',
+    polyline: 'Tap each corner. Tap the first corner to close the shape.',
+    rect:     rectSubMode === 'center' ? 'Drag from the centre outwards.' : 'Drag from corner to corner.',
+    circle:   'Drag from the centre outwards. Tap a size to change it.',
+    arc:      'Drag from start to end, then tap where it bends.',
+    polygon:  'Drag from the centre outwards. Choose the sides in the toolbar.',
+    spline:   'Tap points along the curve, then tap Finish.',
+    addpt:    'Tap a line to add a point, or hold and drag it into place.',
+    edit:     'Tap to select. Drag a point, line or shape to move it.',
+  };
+  document.getElementById('hint-box').innerHTML = tool === 'cst' ? cstHintHtml()
+    : TOUCH ? `${fingers[tool]||''} Two fingers: move and zoom.` : (hints[tool]||'');
 }
 
 function undoLast() {
@@ -5014,18 +5067,34 @@ sk.addEventListener('dblclick', e => {
   if (tool==='spline' && splinePts.length>=2) {
     // Remove the duplicate point added by the second click of dblclick
     if (splinePts.length > 2) splinePts.pop();
-    activeSketch().entities.push({type:'spline', points:[...splinePts], construction:constructionMode});
-    splinePts = [];
-    scheduleExtrude();
-    scheduleRender();
+    finishOpenShape();
     return;
   }
   if (tool==='polyline'&&linePoints.length>=2) {
     linePoints.pop();
-    activeSketch().entities.push({type:'polyline',points:[...linePoints],closed:false,construction:constructionMode});
-    linePoints=[]; scheduleRender();
+    finishOpenShape();
   }
 });
+
+// End a spline or polyline without closing it
+function finishOpenShape() {
+  if (tool==='spline' && splinePts.length>=2) activeSketch().entities.push({type:'spline', points:[...splinePts], construction:constructionMode});
+  else if (tool==='polyline' && linePoints.length>=2) activeSketch().entities.push({type:'polyline',points:[...linePoints],closed:false,construction:constructionMode});
+  else return;
+  splinePts=[]; linePoints=[];
+  scheduleExtrude(); scheduleRender();
+}
+function dropDrawing() {
+  linePoints=[]; rectStart=null; circleCenter=null;
+  arcPts=[]; polyCenter=null; splinePts=[];
+  scheduleRender();
+}
+function deleteSelection() {
+  if (deleteSelectedPoints()) return;   // only corner points were selected: they were removed, the shape stays
+  const gone = new Set(selItems.map(s => s.u));
+  activeSketch().entities = ents().filter(en => !gone.has(en.uid));
+  selItems = []; solveSketch(); scheduleExtrude(); updateConstraintPanel(); renderFeatureTree(); scheduleRender();
+}
 
 sk.addEventListener('contextmenu', e => {
   e.preventDefault();
@@ -5054,6 +5123,110 @@ sk.addEventListener('wheel', e => {
   zoom=Math.max(0.2,Math.min(zoom*factor,80));
   scheduleRender();
 }, {passive:false});
+
+// ════════════════════════════════════════════════════════════════════
+// TOUCH — one finger draws, selects and moves; two fingers move and zoom the view
+// ════════════════════════════════════════════════════════════════════
+// The finger is passed on as the mouse events above, so every tool has one set
+// of rules. A shape made from two points can be dragged in one go or tapped.
+(function wireTouch() {
+  const MOVED = 8;                       // px a finger may wander and still count as a tap
+  let one = null, two = null, lastTap = null;
+  const at = t => ({ x:t.clientX, y:t.clientY });
+  const far = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
+  const say = (type, p) => sk.dispatchEvent(new MouseEvent(type, { clientX:p.x, clientY:p.y, button:0, bubbles:true, cancelable:true, view:window }));
+  const byHand = () => tool === 'edit' || tool === 'addpt';
+  const started = () => !!(rectStart || circleCenter || polyCenter || linePoints.length || arcPts.length || splinePts.length);
+  const pair = ts => { const a = at(ts[0]), b = at(ts[1]), r = sk.getBoundingClientRect(); return { d:Math.max(1, far(a, b)), x:(a.x+b.x)/2 - r.left - W()/2, y:(a.y+b.y)/2 - r.top - H()/2 }; };
+
+  // a second finger came down, or the phone took the touch away: leave nothing half done
+  function letGo() {
+    if (one && one.moved) {
+      if (one.began) dropDrawing();
+      if (dragState) endDrag();
+      else if (pendingDrag && pendingDrag.added) { scheduleExtrude(); updateConstraintPanel(); }
+      pendingDrag = null; boxSel = null; dragStarted = false;
+    }
+    one = null; touchDrew = false; scheduleRender();
+  }
+
+  sk.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') touchOn = false; });
+  sk.addEventListener('touchstart', e => {
+    e.preventDefault();
+    touchOn = true;
+    if (e.touches.length > 1) { letGo(); two = e.touches.length === 2 ? pair(e.touches) : null; return; }
+    const box = document.activeElement, typing = box && /^(INPUT|SELECT)$/.test(box.tagName);
+    if (typing) box.blur();              // keeps a typed size and puts the keyboard away
+    const asked = lenPopup._onApply;
+    if (asked) hideLenPopup();
+    if (typing) return;                  // this tap only closed the keyboard
+    const p = at(e.touches[0]);
+    one = { from:p, p, moved:false, began:false };
+  }, { passive:false });
+
+  sk.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (two && e.touches.length === 2) {
+      const n = pair(e.touches), z = Math.max(0.2, Math.min(zoom * n.d / two.d, 80)), f = z / zoom;
+      panX = n.x + (panX - two.x) * f; panY = n.y + (panY - two.y) * f; zoom = z;
+      two = n; scheduleRender(); return;
+    }
+    if (!one) return;
+    one.p = at(e.touches[0]);
+    if (!one.moved) {
+      if (far(one.from, one.p) < MOVED) return;
+      one.moved = true;
+      if (byHand()) { say('mousemove', one.from); say('mousedown', one.from); }
+      else if (tool !== 'cst') {
+        touchDrew = true;
+        if (!started() && tool !== 'polyline' && tool !== 'spline') { say('mousemove', one.from); say('click', one.from); one.began = true; }
+      }
+    }
+    say('mousemove', one.p);
+  }, { passive:false });
+
+  sk.addEventListener('touchend', e => {
+    e.preventDefault();
+    if (!e.touches.length) two = null;
+    if (!one) return;
+    const { from, moved } = one, p = moved ? one.p : from;
+    if (!moved) say('mousemove', p);
+    if (tool === 'cst') { say('mousedown', p); say('click', p); }
+    else if (byHand()) { if (!moved) say('mousedown', p); say('mouseup', p); say('click', p); }
+    else { touchDrew = touchDrew || started(); say('click', p); }
+    one = null; touchDrew = false;
+    // two quick taps on one spot are a double-click
+    const now = Date.now(), again = !moved && lastTap && lastTap.tool === tool && now - lastTap.t < 350 && far(lastTap.p, p) < 24;
+    if (again && (tool === 'edit' || tool === 'polyline' || tool === 'spline')) { say('dblclick', p); lastTap = null; }
+    else lastTap = moved ? null : { t:now, p, tool };
+    hoverHit = null; hoverAddPt = null; scheduleRender();   // a finger does not hover
+  }, { passive:false });
+  sk.addEventListener('touchcancel', () => { letGo(); two = null; });
+
+  const on = (id, f) => document.getElementById(id).addEventListener('click', f);
+  on('tb-undo', undoLast); on('tb-fit', fitSketch); on('tb-finish', finishOpenShape); on('tb-cancel', dropDrawing); on('tb-delete', deleteSelection);
+  on('btn-fit3d', () => fitView());
+  if (TOUCH) document.getElementById('vp-hint').textContent = 'One finger: turn. Two fingers: move and zoom. Tap a flat face to draw on it.';
+})();
+
+// Show which touch buttons make sense now (called after each render)
+function updateTouchBar() {
+  const show = (id, yes) => { document.getElementById(id).hidden = !yes; };
+  show('tb-finish', (tool === 'polyline' && linePoints.length >= 2) || (tool === 'spline' && splinePts.length >= 2));
+  show('tb-cancel', !!(rectStart || circleCenter || polyCenter || linePoints.length || arcPts.length || splinePts.length));
+  show('tb-delete', tool === 'edit' && selItems.length > 0);
+}
+
+// Bring the whole sketch into view
+function fitSketch() {
+  const pts = allPoints();
+  for (const e of ents()) if (e.type === 'circle') pts.push([e.cx-e.r, e.cy-e.r], [e.cx+e.r, e.cy+e.r]);
+  if (!pts.length) { panX = panY = 0; zoom = 4; scheduleRender(); return; }
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  zoom = Math.max(0.2, Math.min(W()*0.7/Math.max(x1-x0, 1), H()*0.5/Math.max(y1-y0, 1), 20));
+  panX = -(x0+x1)/2*zoom; panY = (y0+y1)/2*zoom;
+  scheduleRender();
+}
 
 // ════════════════════════════════════════════════════════════════════
 // KEYBOARD
@@ -5086,9 +5259,7 @@ window.addEventListener('keydown', e => {
     if (e.key==='Escape') {
       if (selItems.length) clearSelection();
       hideLenPopup();
-      linePoints=[]; rectStart=null; circleCenter=null;
-      arcPts=[]; polyCenter=null; splinePts=[];
-      scheduleRender();
+      dropDrawing();
     }
     if (e.key==='l'||e.key==='L') setTool('line');
     if (e.key==='p'||e.key==='P') setTool('polyline');
@@ -5101,13 +5272,8 @@ window.addEventListener('keydown', e => {
     if (e.key==='i'||e.key==='I') setTool('addpt');
     if (e.key==='x'||e.key==='X') toggleConstructionMode();
     if (e.key==='Delete' || e.key==='Backspace') {
-      if (selItems.length && deleteSelectedPoints()) {
-        // only corner points were selected: they were removed, the shape stays
-      } else if (selItems.length) {
-        const gone = new Set(selItems.map(s => s.u));
-        activeSketch().entities = ents().filter(en => !gone.has(en.uid));
-        selItems = []; solveSketch(); scheduleExtrude(); updateConstraintPanel(); renderFeatureTree(); scheduleRender();
-      } else if (e.key==='Delete' && ents().length>0) { ents().pop(); solveSketch(); scheduleExtrude(); updateConstraintPanel(); scheduleRender(); }
+      if (selItems.length) deleteSelection();
+      else if (e.key==='Delete' && ents().length>0) { ents().pop(); solveSketch(); scheduleExtrude(); updateConstraintPanel(); scheduleRender(); }
       e.preventDefault();
     }
 
