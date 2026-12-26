@@ -271,3 +271,23 @@ html.mlp.mlp-oracle #lessonContent .prompt-anatomy :is(.pa-role,.pa-context,.pa-
 @media(max-width:820px){.mlp .lesson-body :is(.tip-box,.def-box,.example-box,.ext-box,.warn-box) :is(p,li){overflow-wrap:anywhere}}
 @supports (width:round(1vw,1px)){@media(min-width:821px){.mlp{--w:round(41vw,1px)}.mlp.mlp-wide{--w:round(24vw,1px)}}} /* whole pixels, or a hairline of the picture shows at its edge */
 @media(min-width:821px){.mlp:has(.ml-theme-toggle.is-floating) .mlp-ct{padding-bottom:66px}} /* the light/dark button floats there when the bar is full */
+/* Worked examples, one step at a time (math-magician/lesson-explore.js). Here and not in figs.css, because theme.js would change the colours there in light mode */
+.sbs-wait{display:none!important}
+.sbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;scroll-margin:0 0 calc(var(--ft,0px) + 14px)}
+.sbs [hidden]{display:none!important}
+.sbs button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:0;cursor:pointer;font:700 17px/1.2 "DM Sans",system-ui,sans-serif}
+.sbs-count{font:500 17px/1.3 var(--fig,system-ui);color:var(--soft,inherit)}
+.sbs .sbs-switch{scroll-margin:80px 0 calc(var(--ft,0px) + 14px)}
+.mlp .lesson-body .example-box .sbs button.sbs-next{min-width:148px;background:var(--c,#9ed43c)!important;color:#10130f!important}
+.mlp-room .lesson-body .example-box .sbs button.sbs-next{background:#ffcb45!important;color:#14202c!important}
+.mlp-album .lesson-body .example-box .sbs button.sbs-next{background:#ffd23f!important;color:#101116!important}
+.mlp .lesson-body .example-box .sbs button.sbs-next.sbs-again{background:var(--btn)!important;color:var(--tx)!important}
+.mlp .lesson-body .example-box .sbs button.sbs-switch{gap:12px;padding:0!important;background:none!important;color:var(--tx)!important;font-weight:500!important;text-align:left}
+.sbs button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sbs-switch i{flex:none;box-sizing:border-box;width:46px;height:26px;padding:3px;border:2px solid currentColor;border-radius:13px}
+.sbs-switch i::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:currentColor}
+.sbs-switch[aria-checked=true] i{background:#ffcb45;border-color:#ffcb45;color:#10130f}
+html[data-theme=light] .sbs-switch[aria-checked=true] i{border-color:#10130f}
+.sbs-switch[aria-checked=true] i::before{margin-left:20px}
+@media(prefers-reduced-motion:no-preference){.sbs-new{animation:sbs-in .28s ease-out}}
+@keyframes sbs-in{from{opacity:0;transform:translateY(-6px)}}
