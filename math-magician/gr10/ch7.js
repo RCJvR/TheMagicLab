@@ -23,7 +23,7 @@ MathMagician.registerChapter(7, {
           </div>
 
           <div class="def-box">
-            <div class="def-box-title">📖 Congruent triangles (≅)</div>
+            <div class="def-box-title">📖 Congruent triangles (≡)</div>
             <p>Two triangles are congruent if corresponding sides and angles are equal. Conditions:<br>
             <strong>SSS</strong> — three sides<br>
             <strong>SAS</strong> — two sides and included angle<br>
@@ -50,6 +50,9 @@ MathMagician.registerChapter(7, {
             ∴ △PQR ||| △PST (AA)</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Sides and areas of similar triangles: △ABC ||| △DEF</div><div class="example-step"><span class="step-num">1</span><span>The order of the letters shows which sides correspond: AB/DE = BC/EF = AC/DF.</span></div><div class="example-step"><span class="step-num">2</span><span>AB = 4, DE = 10 and AC = 6. 4/10 = 6/DF, so DF = 15.</span></div><div class="example-step"><span class="step-num">3</span><span>If the areas are in the ratio 16 : 49, take the square root for the sides: 4 : 7. If BC = 20, then EF = 20 × 7/4 = 35.</span></div><div class="example-step"><span class="step-num">4</span><span>If D lies on AB, compare AD with the whole side AB, not with DB.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>In an isosceles triangle the angles opposite the equal sides are equal. If the angle between the equal sides is 40°, the other two are (180° − 40°)/2 = 70° each.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Two angles on a straight line add up to 180°. If they are also equal, each one is 90°.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Triangle Angle Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter any two angles — find the third. Or enter an exterior angle and one non-adjacent interior angle.</p>
@@ -122,7 +125,7 @@ MathMagician.registerChapter(7, {
       questions: [
         {
           type: "mc",
-          text: "An exterior angle of a triangle measures 110°. One non-adjacent interior angle is 45°. Find the other non-adjacent interior angle.",
+          text: "An exterior angle of a triangle measures 110°. One non-adjacent interior angle is 45°. Find the other non-adjacent interior angle.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":180,\"pts\":{\"A\":[1.6,3.6],\"B\":[0,0],\"C\":[4.4,0],\"D\":[6.6,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"C\"],[\"B\",\"D\"]],\"ang\":[[\"A\",\"C\",\"D\",\"110°\",\"gn\",18],[\"C\",\"B\",\"A\",\"45°\",\"or\",22]],\"nolab\":[\"A\",\"B\",\"C\",\"D\"]}'></div>",
           options: ["65°", "70°", "55°", "45°"],
           answer: 0,
           topic: "Triangles"
@@ -143,13 +146,13 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "In △ABC ||| △DEF, AB = 6, DE = 9, and BC = 8. Find EF.",
+          text: "In △ABC ||| △DEF, AB = 6, DE = 9, and BC = 8. Find EF.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":320,\"h\":170,\"pts\":{\"A\":[1.2,3.2],\"B\":[0,0],\"C\":[4,0],\"D\":[8,4.8],\"E\":[6.2,0],\"F\":[12.2,0]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"],[\"D\",\"E\",\"F\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"6\"],[\"B\",\"C\",\"ln\",null,\"8\"],[\"C\",\"A\"],[\"D\",\"E\",\"ln\",null,\"9\"],[\"E\",\"F\",\"ln\",null,\"?\"],[\"F\",\"D\"]],\"lab\":{\"A\":\"n\",\"B\":\"sw\",\"C\":\"se\",\"D\":\"n\",\"E\":\"sw\",\"F\":\"se\"}}'></div>",
           answer: "12",
           topic: "Triangles"
         },
         {
           type: "mc",
-          text: "In an isosceles triangle with two equal angles of 52°, the third angle is:",
+          text: "In an isosceles triangle with two equal angles of 52°, the third angle is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":180,\"pts\":{\"A\":[3,3.84],\"B\":[0,0],\"C\":[6,0]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"A\"]],\"tick\":[[\"A\",\"B\"],[\"A\",\"C\"]],\"ang\":[[\"C\",\"B\",\"A\",\"52°\",\"gn\",18],[\"A\",\"C\",\"B\",\"52°\",\"gn\",18]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["76°", "128°", "52°", "104°"],
           answer: 0,
           topic: "Triangles"
@@ -162,7 +165,7 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "In isosceles △ABC with AB = AC, the exterior angle at C is 130°. Find the size of ∠A.",
+          text: "In isosceles △ABC with AB = AC, the exterior angle at C is 130°. Find the size of ∠A.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":190,\"pts\":{\"A\":[3,3.58],\"B\":[0,0],\"C\":[6,0],\"D\":[8.4,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"C\"],[\"B\",\"D\"]],\"tick\":[[\"A\",\"B\"],[\"A\",\"C\"]],\"ang\":[[\"D\",\"C\",\"A\",\"130°\",\"gn\",18]],\"nolab\":[\"D\"],\"lab\":{\"A\":\"n\",\"B\":\"sw\",\"C\":\"s\"}}'></div>",
           answer: "80",
           altAnswers: ["80°"],
           topic: "Triangles"
@@ -211,6 +214,8 @@ MathMagician.registerChapter(7, {
             Also, MN ∥ BC.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Midpoint theorem with x: DE = x + 3 and BC = 3x − 1</div><div class="example-step"><span class="step-num">1</span><span>D and E are the midpoints of AB and AC, so BC = 2 × DE.</span></div><div class="example-step"><span class="step-num">2</span><span>3x − 1 = 2(x + 3) = 2x + 6, so x = 7.</span></div><div class="example-step"><span class="step-num">3</span><span>DE = 10 and BC = 20. Check: 10 is half of 20 ✓</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Two angles next to each other in a parallelogram are co-interior angles, so they add up to 180°. If one is 65°, the one next to it is 115°.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Similarity & Midpoint Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Work with the midpoint theorem or similar triangle ratios.</p>
@@ -283,13 +288,13 @@ MathMagician.registerChapter(7, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>In similar triangles, sides scale by factor k but areas scale by k². If sides double, the area quadruples.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: D and E are the midpoints of AB and AC in △ABC, and BC = 14 cm</div><div class="example-step"><span class="step-num">1</span><span>Midpoint theorem: DE ∥ BC and DE = ½BC = 7 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>If F is the midpoint of BC, the triangle DEF has sides equal to half the sides of △ABC.</span></div><div class="example-step"><span class="step-num">3</span><span>So the perimeter of △DEF is half the perimeter of △ABC.</span></div><div class="example-step"><span class="step-num">4</span><span>Converse: a line through the midpoint of one side, parallel to a second side, bisects the third side.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> The midpoint theorem needs both points to be midpoints; state “midpoint theorem” as the reason for both DE ∥ BC and DE = ½BC.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: In △ABC, AB = 20 cm, AC = 22 cm and BC = 26 cm. D, E and F are the midpoints of AB, AC and BC</div><div class="example-step"><span class="step-num">1</span><span>Midpoint theorem: DE ∥ BC and DE = ½BC = 13 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>In the same way EF = ½AB = 10 cm and DF = ½AC = 11 cm. Each side of △DEF is half a side of △ABC.</span></div><div class="example-step"><span class="step-num">3</span><span>So the perimeter of △DEF is half the perimeter of △ABC: 13 + 10 + 11 = 34 cm, and half of 68 cm is 34 cm.</span></div><div class="example-step"><span class="step-num">4</span><span>Converse: a line through the midpoint of one side, parallel to a second side, bisects the third side.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> The midpoint theorem needs both points to be midpoints; state “midpoint theorem” as the reason for both DE ∥ BC and DE = ½BC.</span></div>
         `
       },
       questions: [
         {
           type: "mc",
-          text: "In a parallelogram, one angle is 70°. An adjacent angle is:",
+          text: "In a parallelogram, one angle is 70°. An adjacent angle is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[7.6,3.2],\"D\":[1.6,3.2]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\",\"ln\",null,null],[\"D\",\"A\",\"ln\",null,null]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]],\"ang\":[[\"B\",\"A\",\"D\",\"70°\",\"gn\",18]]}'></div>",
           options: ["70°", "110°", "140°", "35°"],
           answer: 1,
           topic: "Quadrilaterals & midpoint theorem"
@@ -303,33 +308,33 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "In △PQR, M is the midpoint of PQ and N is the midpoint of PR. If QR = 18, find MN.",
+          text: "In △PQR, M is the midpoint of PQ and N is the midpoint of PR. If QR = 18, find MN.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":190,\"pts\":{\"Q\":[0,0],\"R\":[7,0],\"P\":[2.5,5],\"M\":[1.25,2.5],\"N\":[4.75,2.5]},\"poly\":[[\"P\",\"Q\",\"R\",\"fl\"]],\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\",\"ln\",null,\"18\"],[\"R\",\"P\"],[\"M\",\"N\",\"ac\"]],\"tick\":[[\"P\",\"M\",1],[\"M\",\"Q\",1],[\"P\",\"N\",2],[\"N\",\"R\",2]],\"lab\":{\"M\":\"w\",\"N\":\"e\",\"P\":\"n\"}}'></div>",
           answer: "9",
           topic: "Quadrilaterals & midpoint theorem"
         },
         {
           type: "mc",
-          text: "The diagonals of a rectangle are 10 cm. One side is 6 cm. The other side is:",
+          text: "The diagonals of a rectangle are 10 cm. One side is 6 cm. The other side is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":320,\"h\":180,\"pts\":{\"A\":[0,0],\"B\":[8,0],\"C\":[8,6],\"D\":[0,6]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\",\"ln\",null,\"6 cm\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"txt\":[[3.4,3.4,\"10 cm\",\"ac\"]]}'></div>",
           options: ["4 cm", "8 cm", "√136 cm", "16 cm"],
           answer: 1,
           topic: "Quadrilaterals & midpoint theorem"
         },
         {
           type: "mc",
-          text: "ABCD is a parallelogram. If AC = 20, the diagonals bisect each other, so AO =",
+          text: "ABCD is a parallelogram. If AC = 20, the diagonals bisect each other, so AO =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[7.6,3.2],\"D\":[1.6,3.2],\"O\":[3.8,1.6]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\",\"ln\",null,null],[\"D\",\"A\",\"ln\",null,null],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"mu dash\"]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]],\"lab\":{\"O\":\"n\"}}'></div>",
           options: ["20", "10", "5", "Cannot determine"],
           answer: 1,
           topic: "Quadrilaterals & midpoint theorem"
         },
         {
           type: "input",
-          text: "In △XYZ, D and E are the midpoints of XY and XZ. DE = 2x + 1 and YZ = 5x − 4. Find YZ.",
+          text: "In △XYZ, D and E are the midpoints of XY and XZ. DE = 2x + 1 and YZ = 5x − 4. Find YZ.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":190,\"pts\":{\"Y\":[0,0],\"Z\":[7,0],\"X\":[2.5,5],\"D\":[1.25,2.5],\"E\":[4.75,2.5]},\"poly\":[[\"X\",\"Y\",\"Z\",\"fl\"]],\"seg\":[[\"X\",\"Y\"],[\"Y\",\"Z\",\"ln\",null,\"5x − 4\"],[\"Z\",\"X\"],[\"D\",\"E\",\"ac\"]],\"tick\":[[\"X\",\"D\",1],[\"D\",\"Y\",1],[\"X\",\"E\",2],[\"E\",\"Z\",2]],\"lab\":{\"D\":\"w\",\"E\":\"e\",\"X\":\"n\"},\"txt\":[[3,2.75,\"2x + 1\",\"ac\"]]}'></div>",
           answer: "26",
           topic: "Quadrilaterals & midpoint theorem"
         },
         {
           type: "input",
-          text: "Rectangle ABCD has diagonals AC = 3x − 2 and BD = x + 10. Using the fact that a rectangle's diagonals are equal, find AC.",
+          text: "Rectangle ABCD has diagonals AC = 3x − 2 and BD = x + 10. Using the fact that a rectangle's diagonals are equal, find AC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":180,\"pts\":{\"A\":[0,0],\"B\":[7,0],\"C\":[7,4],\"D\":[0,4]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"hl\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"txt\":[[5.1,3.45,\"3x − 2\",\"ac\",\"end\"],[4.75,0.55,\"x + 10\",\"hl\",\"end\"]]}'></div>",
           answer: "16",
           topic: "Quadrilaterals & midpoint theorem"
         },
@@ -387,6 +392,8 @@ MathMagician.registerChapter(7, {
             <p>If you're asked to investigate a property, one clear counter-example is enough to show a conjecture is false — but proving a conjecture true requires a general argument (using congruency or known theorems), not just checking several examples.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: The diagonals of a kite: AB = AD = 13, CB = CD = 15 and BD = 24</div><div class="mf-fig" data-fig='{"t":"geo","w":260,"h":190,"pts":{"A":[0,5],"B":[-12,0],"C":[0,-9],"D":[12,0],"O":[0,0]},"poly":[["A","B","C","D","fl"]],"seg":[["A","B","ln",null,"13"],["B","C","ln",null,"15"],["C","D"],["D","A"],["A","C","ac"],["B","D","mu dash"]],"ra":[["A","O","D"]],"lab":{"O":"se"}}'></div><div class="example-step"><span class="step-num">1</span><span>AC bisects BD at 90°, so BO = 12 and there are right angles at O.</span></div><div class="example-step"><span class="step-num">2</span><span>In △ABO: AO² = 13² − 12² = 25, so AO = 5.</span></div><div class="example-step"><span class="step-num">3</span><span>In △CBO: OC² = 15² − 12² = 81, so OC = 9.</span></div><div class="example-step"><span class="step-num">4</span><span>AC = 5 + 9 = 14.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>The four angles of any quadrilateral add up to 360°, because a diagonal divides it into two triangles: 2 × 180° = 360°.</span></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>A kite's two diagonals are <strong>not both</strong> axes of symmetry — only the diagonal joining the vertices between the equal sides is. Sketch a kite and test this yourself.</span></div>
         `
       },
@@ -407,7 +414,7 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "In trapezium ABCD with AB ∥ DC, angle A = 110°. Find angle D (co-interior with A).",
+          text: "In trapezium ABCD with AB ∥ DC, angle A = 110°. Find angle D (co-interior with A).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":160,\"pts\":{\"A\":[1.3,3.4],\"B\":[5.6,3.4],\"C\":[7,0],\"D\":[0,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"par\":[[\"A\",\"B\"],[\"D\",\"C\"]],\"ang\":[[\"D\",\"A\",\"B\",\"110°\",\"gn\",16],[\"C\",\"D\",\"A\",\"?\",\"or\",18]]}'></div>",
           answer: "70",
           topic: "Special quadrilaterals — kite & trapezium"
         },
@@ -427,19 +434,19 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "In kite ABCD (AB = AD, CB = CD), ∠A = 70° and ∠B = ∠D = 115°. Find ∠C (using the angle sum of a quadrilateral).",
+          text: "In kite ABCD (AB = AD, CB = CD), ∠A = 70° and ∠B = ∠D = 115°. Find ∠C (using the angle sum of a quadrilateral).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":230,\"pts\":{\"A\":[0,5],\"B\":[-3.5,0],\"C\":[0,-2.2],\"D\":[3.5,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\"],[\"D\",\"A\"]],\"tick\":[[\"A\",\"B\",1],[\"A\",\"D\",1],[\"C\",\"B\",2],[\"C\",\"D\",2]],\"ang\":[[\"B\",\"A\",\"D\",\"70°\",\"gn\",20],[\"A\",\"B\",\"C\",\"115°\",\"or\",13],[\"C\",\"D\",\"A\",\"115°\",\"or\",13]]}'></div>",
           answer: "60",
           altAnswers: ["60°"],
           topic: "Special quadrilaterals — kite & trapezium"
         },
         {
           type: "input",
-          text: "In trapezium PQRS, PQ ∥ SR. ∠P = (2x + 10)° and ∠S = (3x − 5)° are co-interior angles. Find ∠P.",
+          text: "In trapezium PQRS, PQ ∥ SR. ∠P = (2x + 10)° and ∠S = (3x − 5)° are co-interior angles. Find ∠P.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":170,\"pts\":{\"P\":[1,3.4],\"Q\":[5.4,3.4],\"R\":[7,0],\"S\":[0,0]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\"],[\"R\",\"S\"],[\"S\",\"P\"]],\"par\":[[\"P\",\"Q\"],[\"S\",\"R\"]],\"ang\":[[\"S\",\"P\",\"Q\",\"\",\"gn\",16],[\"R\",\"S\",\"P\",\"\",\"or\",16]],\"txt\":[[1.55,2.75,\"2x + 10°\",\"gn\",\"start\"],[0.85,0.35,\"3x − 5°\",\"or\",\"start\"]]}'></div>",
           answer: "80",
           altAnswers: ["80°"],
           topic: "Special quadrilaterals — kite & trapezium"
         },
-        { type: "input", text: "In kite ABCD, AB = AD = 10, CB = CD = 17 and the short diagonal BD = 16. Find the length of the long diagonal AC.", answer: "21", topic: "Special quadrilaterals — kite & trapezium" }
+        { type: "input", text: "In kite ABCD, AB = AD = 10, CB = CD = 17 and the short diagonal BD = 16. Find the length of the long diagonal AC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":230,\"pts\":{\"A\":[0,6],\"B\":[-8,0],\"C\":[0,-15],\"D\":[8,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"10\"],[\"B\",\"C\",\"ln\",null,\"17\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"B\",\"D\",\"ac\"],[\"A\",\"C\",\"mu dash\"]],\"tick\":[[\"A\",\"B\",1],[\"A\",\"D\",1],[\"C\",\"B\",2],[\"C\",\"D\",2]],\"txt\":[[-3.4,0.7,\"16\",\"ac\"]]}'></div>", answer: "21", topic: "Special quadrilaterals — kite & trapezium" }
       ]
     },
     {
@@ -494,6 +501,8 @@ MathMagician.registerChapter(7, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: The side of a rhombus with diagonals 10 cm and 24 cm</div><div class="mf-fig" data-fig='{"t":"geo","w":270,"h":150,"pts":{"A":[-12,0],"B":[0,-5],"C":[12,0],"D":[0,5],"O":[0,0]},"nolab":["A","B","C","D","O"],"poly":[["A","B","C","D","fl"]],"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C","mu dash"],["B","D","mu dash"]],"ra":[["C","O","D"]],"txt":[[6,-1.7,"12","len"],[-1.3,2,"5","len"],[7.6,3.4,"?","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>The diagonals bisect each other at 90°, so they make four right-angled triangles with short sides 5 cm and 12 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>Side² = 5² + 12² = 169, so each side is 13 cm.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A bisector in a parallelogram: AB = 9, AD = 4, and BF bisects ∠ABC</div><div class="mf-fig" data-fig='{"t":"geo","w":290,"h":140,"pts":{"A":[0,0],"B":[9,0],"C":[10.5,3.708],"D":[1.5,3.708],"F":[6.5,3.708]},"poly":[["A","B","C","D","fl"]],"seg":[["A","B","ln",null,"9"],["B","C"],["C","D"],["D","A","ln",null,"4"],["B","F","ac"]],"ang":[["F","B","A","","gn",20],["C","B","F","","gn",25],["C","F","B","","or",16]],"lab":{"F":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>∠ABF = ∠CFB (alt ∠s, AB ∥ DC).</span></div><div class="example-step"><span class="step-num">2</span><span>∠ABF = ∠CBF (BF bisects ∠ABC), so ∠CFB = ∠CBF.</span></div><div class="example-step"><span class="step-num">3</span><span>△CBF is isosceles, so CF = CB = 4.</span></div><div class="example-step"><span class="step-num">4</span><span>DC = AB = 9, so DF = 9 − 4 = 5.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>To prove a quadrilateral is a <em>specific</em> type, you must show it satisfies that shape's <em>definition</em> first — proving "diagonals bisect each other" alone only proves it's a parallelogram, not automatically a rectangle or rhombus.</span></div>
         `
       },
@@ -507,7 +516,7 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "In rectangle ABCD, diagonal AC = 26 cm. Find diagonal BD.",
+          text: "In rectangle ABCD, diagonal AC = 26 cm. Find diagonal BD.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":180,\"pts\":{\"A\":[0,0],\"B\":[7,0],\"C\":[7,4],\"D\":[0,4]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"mu dash\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"txt\":[[4.9,3.4,\"26 cm\",\"ac\",\"end\"]]}'></div>",
           answer: "26",
           topic: "Special quadrilaterals — parallelogram family"
         },
@@ -527,25 +536,25 @@ MathMagician.registerChapter(7, {
         },
         {
           type: "input",
-          text: "In rhombus PQRS, diagonal PR = 16 and diagonal QS = 12. The diagonals intersect at O. Find PO (half of PR).",
+          text: "In rhombus PQRS, diagonal PR = 16 and diagonal QS = 12. The diagonals intersect at O. Find PO (half of PR).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":190,\"pts\":{\"P\":[-8,0],\"Q\":[0,-6],\"R\":[8,0],\"S\":[0,6],\"O\":[0,0]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\"],[\"R\",\"S\"],[\"S\",\"P\"],[\"P\",\"R\",\"ac\"],[\"Q\",\"S\",\"mu dash\"]],\"ra\":[[\"R\",\"O\",\"S\"]],\"tick\":[[\"P\",\"Q\"],[\"Q\",\"R\"],[\"R\",\"S\"],[\"S\",\"P\"]],\"lab\":{\"O\":\"sw\"},\"nolab\":[]}'></div>",
           answer: "8",
           topic: "Special quadrilaterals — parallelogram family"
         },
         {
           type: "input",
-          text: "A rhombus has diagonals of length 16 cm and 12 cm. Find the length of one side of the rhombus.",
+          text: "A rhombus has diagonals of length 16 cm and 12 cm. Find the length of one side of the rhombus.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":190,\"pts\":{\"A\":[-8,0],\"B\":[0,-6],\"C\":[8,0],\"D\":[0,6],\"O\":[0,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"mu dash\"]],\"ra\":[[\"C\",\"O\",\"D\"]],\"tick\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"lab\":{\"O\":\"sw\"},\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"O\"]}'></div>",
           answer: "10",
           altAnswers: ["10 cm"],
           topic: "Special quadrilaterals — parallelogram family"
         },
         {
           type: "input",
-          text: "Rectangle PQRS has diagonals PR = 5x − 3 and QS = 2x + 12. Find PR.",
+          text: "Rectangle PQRS has diagonals PR = 5x − 3 and QS = 2x + 12. Find PR.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":180,\"pts\":{\"P\":[0,0],\"Q\":[7,0],\"R\":[7,4],\"S\":[0,4]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\",\"ln\",null,null],[\"R\",\"S\"],[\"S\",\"P\"],[\"P\",\"R\",\"ac\"],[\"Q\",\"S\",\"hl\"]],\"ra\":[[\"P\",\"Q\",\"R\"]],\"txt\":[[5.1,3.45,\"5x − 3\",\"ac\",\"end\"],[4.75,0.55,\"2x + 12\",\"hl\",\"end\"]]}'></div>",
           answer: "22",
           topic: "Special quadrilaterals — parallelogram family"
         },
         { type: "input", text: "ABCD is a parallelogram with AB = 10 and AD = 6. The bisector of ∠DAB meets DC at E.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[10,0],\"C\":[13,5.2],\"D\":[3,5.2],\"E\":[9,5.2]},\"poly\":[[\"A\",\"B\",\"C\",\"D\"]],\"seg\":[[\"A\",\"E\",\"ac\"],[\"A\",\"B\",null,null,\"10\"],[\"A\",\"D\",null,null,\"6\"],[\"D\",\"C\"],[\"C\",\"B\"]],\"ang\":[[\"B\",\"A\",\"E\",null,null,22],[\"E\",\"A\",\"D\",null,null,26]]}'></div>Find the length of EC.", answer: "4", topic: "Special quadrilaterals — parallelogram family" },
-        { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":150,\"pts\":{\"A\":[0,0],\"B\":[5,0],\"C\":[6.5,3],\"D\":[1.5,3]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"B\",\"D\",\"ac\"]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]]}'></div>ABCD is a parallelogram. Use the diagonal BD to prove that ∠A = ∠C.", answer: "proof", steps: [{"s":"AB = CD","r":"oppsides"},{"s":"AD = CB","r":"oppsides"},{"s":"BD = BD","r":"common"},{"s":"△ABD ≡ △CDB","r":"SSS","d":[0,1,2]},{"s":"∠A = ∠C","r":"congr","d":[3]}], extra: ["AB = AD","BD = AC"], reasons: ["oppsides","common","SSS","SAS","congr","alt","diagbis","given"], topic: "Special quadrilaterals — parallelogram family" }
+        { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":150,\"pts\":{\"A\":[0,0],\"B\":[5,0],\"C\":[6.5,3],\"D\":[1.5,3]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]]}'></div>ABCD is a parallelogram. Use the diagonal AC to prove that ∠B = ∠D.", answer: "proof", steps: [{"s":"AB = CD","r":"oppsides"},{"s":"BC = DA","r":"oppsides"},{"s":"AC = CA","r":"common"},{"s":"△ABC ≡ △CDA","r":"SSS","d":[0,1,2]},{"s":"∠B = ∠D","r":"congr","d":[3]}], extra: ["AB = BC","AC = BD"], reasons: ["oppsides","common","SSS","SAS","congr","alt","diagbis","given"], topic: "Special quadrilaterals — parallelogram family" }
       ]
     }
   ],
@@ -579,7 +588,7 @@ MathMagician.registerChapter(7, {
           { label: "c", text: "Find BC.", marks: 1 }
         ]
       },
-      { number: 4, text: "<strong>Exam-style question</strong> — In △ABC, D is the midpoint of AB and E is the midpoint of AC. BC = 14 cm and ∠ABC = 62°. Separately, PQRS is a parallelogram with ∠P = 3x + 10° and ∠Q = 2x − 5°.<div style=\"display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center\"><div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":190,\"pts\":{\"B\":[0,0],\"C\":[7,0],\"A\":[2.5,5],\"D\":[1.25,2.5],\"E\":[4.75,2.5]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\",\"ln\",null,\"14 cm\"],[\"C\",\"A\"],[\"D\",\"E\",\"ac\"]],\"tick\":[[\"A\",\"D\",1],[\"D\",\"B\",1],[\"A\",\"E\",2],[\"E\",\"C\",2]],\"ang\":[[\"C\",\"B\",\"A\",\"62°\",\"gn\",18]],\"lab\":{\"D\":\"w\",\"E\":\"e\"},\"dots\":[\"D\",\"E\"]}'></div><div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":150,\"pts\":{\"P\":[0,0],\"Q\":[7,0],\"R\":[8.5,3],\"S\":[1.5,3]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\"],[\"R\",\"S\"],[\"S\",\"P\"]],\"par\":[[\"P\",\"Q\",1],[\"S\",\"R\",1],[\"P\",\"S\",2],[\"Q\",\"R\",2]],\"ang\":[[\"Q\",\"P\",\"S\",\"\",\"gn\",18],[\"R\",\"Q\",\"P\",\"\",\"or\",16]],\"txt\":[[1.0,0.35,\"3x + 10°\",\"gn\",\"start\"],[6.3,0.35,\"2x − 5°\",\"or\",\"end\"]]}'></div></div>", parts: [{ label: "a", text: "State the midpoint theorem.", marks: 2 }, { label: "b", text: "Calculate the length of DE.", marks: 1 }, { label: "c", text: "Calculate ∠ADE. Give a reason.", marks: 2 }, { label: "d", text: "Calculate x, and hence the sizes of ∠P and ∠R.", marks: 4 }, { label: "e", text: "State TWO properties of a rhombus that are not true of every parallelogram.", marks: 2 }, { label: "f", text: "Name the quadrilateral that has (i) exactly one pair of opposite sides parallel, (ii) two pairs of adjacent sides equal.", marks: 2 }] }
+      { number: 4, text: "<strong>Exam-style question</strong> — In △ABC, D is the midpoint of AB and E is the midpoint of AC. BC = 22 cm and ∠ABC = 62°. Separately, PQRS is a parallelogram with ∠P = 3x + 10° and ∠Q = 2x − 5°.<div style=\"display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center\"><div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":190,\"pts\":{\"B\":[0,0],\"C\":[7,0],\"A\":[2.5,5],\"D\":[1.25,2.5],\"E\":[4.75,2.5]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\",\"ln\",null,\"22 cm\"],[\"C\",\"A\"],[\"D\",\"E\",\"ac\"]],\"tick\":[[\"A\",\"D\",1],[\"D\",\"B\",1],[\"A\",\"E\",2],[\"E\",\"C\",2]],\"ang\":[[\"C\",\"B\",\"A\",\"62°\",\"gn\",18]],\"lab\":{\"D\":\"w\",\"E\":\"e\"},\"dots\":[\"D\",\"E\"]}'></div><div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":150,\"pts\":{\"P\":[0,0],\"Q\":[7,0],\"R\":[8.5,3],\"S\":[1.5,3]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\"],[\"Q\",\"R\"],[\"R\",\"S\"],[\"S\",\"P\"]],\"par\":[[\"P\",\"Q\",1],[\"S\",\"R\",1],[\"P\",\"S\",2],[\"Q\",\"R\",2]],\"ang\":[[\"Q\",\"P\",\"S\",\"\",\"gn\",18],[\"R\",\"Q\",\"P\",\"\",\"or\",16]],\"txt\":[[1.0,0.35,\"3x + 10°\",\"gn\",\"start\"],[6.3,0.35,\"2x − 5°\",\"or\",\"end\"]]}'></div></div>", parts: [{ label: "a", text: "State the midpoint theorem.", marks: 2 }, { label: "b", text: "Calculate the length of DE.", marks: 1 }, { label: "c", text: "Calculate ∠ADE. Give a reason.", marks: 2 }, { label: "d", text: "Calculate x, and hence the sizes of ∠P and ∠R.", marks: 4 }, { label: "e", text: "State TWO properties of a rhombus that are not true of every parallelogram.", marks: 2 }, { label: "f", text: "Name the quadrilateral that has (i) exactly one pair of opposite sides parallel, (ii) two pairs of adjacent sides equal.", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -597,7 +606,7 @@ MathMagician.registerChapter(7, {
         b: "3x−2=2x+3 → x=5",
         c: "BC = 26"
       },
-      4: { a: "The line joining the midpoints of two sides of a triangle is parallel to the third side and equal to half of it", b: "DE = ½BC = 7 cm", c: "∠ADE = 62° (corresponding angles, DE ∥ BC)", d: "Co-interior angles of a parallelogram: 3x + 10 + 2x − 5 = 180 → 5x = 175 → x = 35; ∠P = 115° and ∠R = ∠P = 115° (opposite angles of a parallelogram)", e: "Any two: all four sides are equal; the diagonals bisect each other at right angles; the diagonals bisect the angles", f: "(i) trapezium (ii) kite" }
+      4: { a: "The line joining the midpoints of two sides of a triangle is parallel to the third side and equal to half of it", b: "DE = ½BC = 11 cm", c: "∠ADE = 62° (corresponding angles, DE ∥ BC)", d: "Co-interior angles of a parallelogram: 3x + 10 + 2x − 5 = 180 → 5x = 175 → x = 35; ∠P = 115° and ∠R = ∠P = 115° (opposite angles of a parallelogram)", e: "Any two: all four sides are equal; the diagonals bisect each other at right angles; the diagonals bisect the angles", f: "(i) trapezium (ii) kite" }
     }
   }
 });

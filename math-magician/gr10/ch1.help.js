@@ -2,7 +2,7 @@
    Entry: [level, fingerprint, hint EN, hint AF, steps EN, steps AF]. Levels: K knowledge, R routine, C complex, P problem solving. */
 MMHelp.add(10, 1, {
   "100": [
-    ["K","m4:2","Irrational numbers cannot be written as a fraction of integers.","Irrasionale getalle kan nie as 'n breuk van heelgetalle geskryf word nie.",["0.375 = 3/8, √16 = 4 and −⅔ are rational","7 is not a perfect square, so √7 is irrational"],["0,375 = 3/8, √16 = 4 en −⅔ is rasionaal","7 is nie 'n volkome vierkant nie, dus is √7 irrasionaal"]],
+    ["K","m4:2","Irrational numbers cannot be written as a fraction of integers.","Irrasionale getalle kan nie as 'n breuk van heelgetalle geskryf word nie.",["0.625 = 5/8, √36 = 6 and −¾ are rational","11 is not a perfect square, so √11 is irrational"],["0,625 = 5/8, √36 = 6 en −¾ is rasionaal","11 is nie 'n volkome vierkant nie, dus is √11 irrasionaal"]],
     ["R","m4:1","Find the largest perfect square factor of 72.","Vind die grootste volkome-vierkant-faktor van 72.",["72 = 36 × 2","√72 = √36 × √2 = 6√2"],["72 = 36 × 2","√72 = √36 × √2 = 6√2"]],
     ["R","i:5/2","Root the numerator and denominator separately.","Neem die wortel van teller en noemer apart.",["√25 = 5 and √4 = 2","√(25/4) = 5/2"],["√25 = 5 en √4 = 2","√(25/4) = 5/2"]],
     ["K","m4:1","Which perfect squares are on either side of 30?","Watter volkome vierkante lê aan weerskante van 30?",["25 < 30 < 36","so 5 < √30 < 6"],["25 < 30 < 36","dus 5 < √30 < 6"]],
@@ -33,7 +33,7 @@ MMHelp.add(10, 1, {
     ["R","m4:0","a³ + b³ = (a + b)(a² − ab + b²)","a³ + b³ = (a + b)(a² − ab + b²)",["x³ + 2³","= (x + 2)(x² − 2x + 4)"],["x³ + 2³","= (x + 2)(x² − 2x + 4)"]],
     ["R","m4:0","a³ − b³ = (a − b)(a² + ab + b²)","a³ − b³ = (a − b)(a² + ab + b²)",["x³ − 4³","= (x − 4)(x² + 4x + 16)"],["x³ − 4³","= (x − 4)(x² + 4x + 16)"]],
     ["R","i:1","27x³ = (3x)³ and 1 = 1³.","27x³ = (3x)³ en 1 = 1³.",["(3x + 1)(9x² − 3x + 1)","constant term 1"],["(3x + 1)(9x² − 3x + 1)","konstante term 1"]],
-    ["R","m4:0","8x³ = (2x)³ and 125 = 5³.","8x³ = (2x)³ en 125 = 5³.",["(2x − 5)((2x)² + (2x)(5) + 5²)","= (2x − 5)(4x² + 10x + 25)"],["(2x − 5)((2x)² + (2x)(5) + 5²)","= (2x − 5)(4x² + 10x + 25)"]],
+    ["R","m4:0","27x³ = (3x)³ and 64 = 4³.","27x³ = (3x)³ en 64 = 4³.",["(3x − 4)((3x)² + (3x)(4) + 4²)","= (3x − 4)(9x² + 12x + 16)"],["(3x − 4)((3x)² + (3x)(4) + 4²)","= (3x − 4)(9x² + 12x + 16)"]],
     ["K","m4:0","Are both terms perfect cubes?","Is albei terme volkome derdemagte?",["64 = 4³ and x³y³ = (xy)³ → sum of cubes"],["64 = 4³ en x³y³ = (xy)³ → som van derdemagte"]],
     ["R","m4:0","Common factor 3 first.","Gemeenskaplike faktor 3 eerste.",["3(x³ − 1)","= 3(x − 1)(x² + x + 1)"],["3(x³ − 1)","= 3(x − 1)(x² + x + 1)"]]
   ],

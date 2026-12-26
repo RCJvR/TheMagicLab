@@ -15,7 +15,7 @@ MMHelp.add(10, 13, {
     ["R","m4:0","V = πr²h: r is squared.","V = πr²h: r word gekwadreer.",["(2r)² = 4r²","the volume is 4 times as big"],["(2r)² = 4r²","die volume is 4 keer so groot"]],
     ["K","m4:2","Area scales by k².","Oppervlakte skaal met k².",["3² = 9"],["3² = 9"]],
     ["R","m4:2","Volume scales by k³.","Volume skaal met k³.",["(½)³ = ⅛","120 × ⅛ = 15 cm³"],["(½)³ = ⅛","120 × ⅛ = 15 cm³"]],
-    ["K","i:60","V = l × b × h","V = l × b × h",["4 × 3 × 5 = 60 cm³"],["4 × 3 × 5 = 60 cm³"]],
+    ["K","i:84","V = l × b × h","V = l × b × h",["7 × 3 × 4 = 84 cm³"],["7 × 3 × 4 = 84 cm³"]],
     ["C","i:5","V = ⅓πr²h","V = ⅓πr²h",["⅓πr² × 12 = 100π → 4r² = 100","r² = 25 → r = 5 cm"],["⅓πr² × 12 = 100π → 4r² = 100","r² = 25 → r = 5 cm"]],
     ["C","i:35","Length ratio = cube root of the volume ratio.","Lengteverhouding = derdemagswortel van die volumeverhouding.",["∛27 = 3 and ∛125 = 5","3 : 5"],["∛27 = 3 en ∛125 = 5","3 : 5"]],
     ["P","i:24","Areas scale by the square of 20.","Oppervlaktes skaal met die kwadraat van 20.",["600 × 20² = 240 000 cm²","1 m² = 10 000 cm² → 24 m²"],["600 × 20² = 240 000 cm²","1 m² = 10 000 cm² → 24 m²"]]
@@ -35,7 +35,7 @@ MMHelp.add(10, 13, {
     ["R","i:13","Half the base, the height and the slant height form a right triangle.","Die halwe basis, die hoogte en die skuinshoogte vorm 'n reghoekige driehoek.",["s² = 5² + 12² = 169","s = 13 cm"],["s² = 5² + 12² = 169","s = 13 cm"]],
     ["C","m4:0","Find the slant height first.","Vind eers die skuinshoogte.",["s = √(25 + 144) = 13","πrs + πr² = 65π + 25π = 90π cm²"],["s = √(25 + 144) = 13","πrs + πr² = 65π + 25π = 90π cm²"]],
     ["R","m4:0","Area = (√3/4) × side².","Oppervlakte = (√3/4) × sy².",["(√3/4) × 36","= 9√3 cm²"],["(√3/4) × 36","= 9√3 cm²"]],
-    ["R","i:60","Total − base.","Totaal − basis.",["96 − 36","= 60 cm²"],["96 − 36","= 60 cm²"]],
+    ["R","i:80","Total − base.","Totaal − basis.",["144 − 64","= 80 cm²"],["144 − 64","= 80 cm²"]],
     ["C","i:92.38","Base area first, then V = ⅓Ah.","Eers basisoppervlakte, dan V = ⅓Ah.",["A = (√3/4) × 64 ≈ 27.71 cm²","V = ⅓ × 27.71 × 10 ≈ 92.38 cm³"],["A = (√3/4) × 64 ≈ 27,71 cm²","V = ⅓ × 27,71 × 10 ≈ 92,38 cm³"]],
     ["R","i:18","V = ⅓πr²h","V = ⅓πr²h",["⅓π × 25 × h = 150π","h = 450 ÷ 25 = 18 cm"],["⅓π × 25 × h = 150π","h = 450 ÷ 25 = 18 cm"]],
     ["P","i:9","The volume of metal stays the same.","Die volume metaal bly dieselfde.",["Cone: ⅓π × 36 × 8 = 96π cm³","Sphere: (4/3)π × 2³ = 32π/3 cm³","96π ÷ (32π/3) = 9 spheres"],["Keël: ⅓π × 36 × 8 = 96π cm³","Sfeer: (4/3)π × 2³ = 32π/3 cm³","96π ÷ (32π/3) = 9 sfere"]]

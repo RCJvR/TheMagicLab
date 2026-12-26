@@ -46,6 +46,9 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two terms are given: T₄ = 19 and T₉ = 44</div><div class="example-step"><span class="step-num">1</span><span>From T₄ to T₉ there are 9 − 4 = 5 steps: d = (44 − 19)/5 = 5.</span></div><div class="example-step"><span class="step-num">2</span><span>T₄ = a + 3d, so a = 19 − 15 = 4.</span></div><div class="example-step"><span class="step-num">3</span><span>Tₙ = 4 + (n − 1)(5) = 5n − 1. Check: T₉ = 45 − 1 = 44 ✓</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A link between terms: T₆ is twice T₃, and T₉ = 45</div><div class="example-step"><span class="step-num">1</span><span>Write each term with a and d: a + 5d = 2(a + 2d).</span></div><div class="example-step"><span class="step-num">2</span><span>a + 5d = 2a + 4d, so a = d.</span></div><div class="example-step"><span class="step-num">3</span><span>T₉ = a + 8d = 9d = 45, so d = 5 and a = 5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Bigger than a number, or not a term at all: Tₙ = 4n − 1</div><div class="example-step"><span class="step-num">1</span><span>First term bigger than 250: 4n − 1 &gt; 250, so n &gt; 62,75. The first whole number is n = 63, and T₆₃ = 251.</span></div><div class="example-step"><span class="step-num">2</span><span>Is 120 a term? 4n − 1 = 120 gives n = 30,25.</span></div><div class="example-step"><span class="step-num">3</span><span>n must be a natural number, so 120 is not a term.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Arithmetic Sequence Explorer</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the first term and common difference — explore the sequence and its general term.</p>
@@ -367,6 +370,8 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: When does one sequence pass another?</div><div class="example-step"><span class="step-num">1</span><span>Sequence A: 5; 9; 13; … has Aₙ = 4n + 1. Sequence B: 80; 77; 74; … has Bₙ = 83 − 3n.</span></div><div class="example-step"><span class="step-num">2</span><span>A is bigger than B when 4n + 1 &gt; 83 − 3n, so 7n &gt; 82 and n &gt; 11,7.</span></div><div class="example-step"><span class="step-num">3</span><span>The first whole number is n = 12. Check: A₁₂ = 49 and B₁₂ = 47 ✓</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>If the first differences are not equal but they change by the same amount each time, the sequence is quadratic. For 3; 6; 11; 18; … the first differences are 3; 5; 7, and each one is 2 more than the one before.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Cycle Position Finder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a repeating word/sequence and a position number — find which letter/element lands there.</p>
@@ -482,7 +487,7 @@ MathMagician.registerChapter(3, {
           { label: "c", text: "How many sticks are needed for 15 pentagons?", marks: 2 }
         ]
       },
-      { number: 4, text: "<strong>Exam-style question</strong> — A linear pattern is 7; 11; 15; 19; … A second pattern is made of matchsticks: 1 square uses 4 matches, 2 squares in a row use 7 matches and 3 squares use 10 matches.", parts: [{ label: "a", text: "Determine the general term Tₙ of 7; 11; 15; 19; …", marks: 2 }, { label: "b", text: "Calculate T₅₀.", marks: 2 }, { label: "c", text: "Which term of the pattern is equal to 143?", marks: 2 }, { label: "d", text: "Write down a formula for the number of matches needed for n squares.", marks: 2 }, { label: "e", text: "How many squares can be made in a row with 301 matches?", marks: 2 }, { label: "f", text: "Show that 500 cannot be a term of 7; 11; 15; 19; …", marks: 3 }] }
+      { number: 4, text: "<strong>Exam-style question</strong> — A linear pattern is 9; 14; 19; 24; … A second pattern is made of matchsticks: 1 octagon uses 8 matches, 2 octagons in a row use 15 matches and 3 octagons use 22 matches.", parts: [{ label: "a", text: "Determine the general term Tₙ of 9; 14; 19; 24; …", marks: 2 }, { label: "b", text: "Calculate T₅₀.", marks: 2 }, { label: "c", text: "Which term of the pattern is equal to 174?", marks: 2 }, { label: "d", text: "Write down a formula for the number of matches needed for n octagons.", marks: 2 }, { label: "e", text: "How many octagons can be made in a row with 351 matches?", marks: 2 }, { label: "f", text: "Show that 500 cannot be a term of 9; 14; 19; 24; …", marks: 3 }] }
     ],
     answers: {
       1: {
@@ -501,7 +506,7 @@ MathMagician.registerChapter(3, {
         b: "Tₙ = 4n + 1",
         c: "T₁₅ = 61 sticks"
       },
-      4: { a: "d = 4: Tₙ = 4n + 3", b: "T₅₀ = 4(50) + 3 = 203", c: "4n + 3 = 143 → 4n = 140 → n = 35: the 35th term", d: "Matches = 3n + 1", e: "3n + 1 = 301 → n = 100 squares", f: "4n + 3 = 500 → n = 124,25; n must be a natural number, so 500 is not a term" }
+      4: { a: "d = 5: Tₙ = 5n + 4", b: "T₅₀ = 5(50) + 4 = 254", c: "5n + 4 = 174 → 5n = 170 → n = 34: the 34th term", d: "Matches = 7n + 1", e: "7n + 1 = 351 → n = 50 octagons", f: "5n + 4 = 500 → n = 99,2; n must be a natural number, so 500 is not a term" }
     }
   }
 });

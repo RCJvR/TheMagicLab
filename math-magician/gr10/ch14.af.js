@@ -51,6 +51,8 @@ MathMagician.registerChapter(14, {
 <div class="mf-fig" data-fig='{"t":"venn","sets":["S","T"],"vals":{"A":13,"AB":5,"B":7,"out":5},"S":"n = 30","cap":"n(net S) = 13, n(albei) = 5, n(net T) = 7, nie een nie = 5"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die oorvleueling: 50 leerders, 30 doen kuns, 24 doen musiek en 8 doen nie een nie</div><div class="mf-fig" data-fig='{"t":"venn","sets":["K","M"],"vals":{"A":18,"AB":12,"B":12,"out":8},"S":"n = 50"}'></div><div class="example-step"><span class="step-num">1</span><span>50 − 8 = 42 leerders doen ten minste een van die twee.</span></div><div class="example-step"><span class="step-num">2</span><span>30 + 24 = 54. Dit is 12 te veel, want die leerders wat albei doen, is twee keer getel. Dus doen 12 leerders albei.</span></div><div class="example-step"><span class="step-num">3</span><span>Net musiek: 24 − 12 = 12, dus P(musiek maar nie kuns nie) = 12/50 = 6/25.</span></div><div class="example-step"><span class="step-num">4</span><span>Dieselfde met waarskynlikhede: P(A en B) = P(A) + P(B) − P(A of B).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Venn-diagram met x: 45 leerders, x net in A, 3x net in B, 5 in albei en 8 in nie een nie</div><div class="mf-fig" data-fig='{"t":"venn","sets":["A","B"],"vals":{"A":"x","AB":5,"B":"3x","out":8},"S":"n = 45"}'></div><div class="example-step"><span class="step-num">1</span><span>Al die dele tel op tot die totaal: x + 3x + 5 + 8 = 45.</span></div><div class="example-step"><span class="step-num">2</span><span>4x = 32, dus x = 8. Daar is 8 net in A en 24 net in B.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn-diagramberekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die totale uitkomsruimte en gebeurtenistellings in — kry al die streke en sleutelwaarskynlikhede.</p>
@@ -96,7 +98,7 @@ MathMagician.registerChapter(14, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vul altyd die Venn-diagram van binne na buite in — begin met die deursnee, trek dan af om elke "slegs"-streek te kry, en vind "geeneen" laaste.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: 30 leerders: 18 hou van wiskunde, 12 van wetenskap en 5 van albei</div><div class="example-step"><span class="step-num">1</span><span>Venn-diagram: albei = 5; net wiskunde = 13; net wetenskap = 7.</span></div><div class="example-step"><span class="step-num">2</span><span>Geeneen = 30 − (13 + 5 + 7) = 5.</span></div><div class="example-step"><span class="step-num">3</span><span>P(wiskunde of wetenskap) = 25/30 = 5/6.</span></div><div class="example-step"><span class="step-num">4</span><span>P(net wetenskap) = 7/30.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Begin by die oorvleueling; anders word die 5 leerders wat van albei hou twee keer getel.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: 40 leerders: 22 hou van wiskunde, 17 van wetenskap en 9 van albei</div><div class="example-step"><span class="step-num">1</span><span>Venn-diagram: albei = 9; net wiskunde = 13; net wetenskap = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>Geeneen = 40 − (13 + 9 + 8) = 10.</span></div><div class="example-step"><span class="step-num">3</span><span>P(wiskunde of wetenskap) = 30/40 = 3/4.</span></div><div class="example-step"><span class="step-num">4</span><span>P(net wetenskap) = 8/40 = 1/5.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Begin by die oorvleueling; anders word die 9 leerders wat van albei hou twee keer getel.</span></div>
         `
       },
       questions: [
@@ -195,6 +197,9 @@ MathMagician.registerChapter(14, {
             </p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span>“Nie A nie en nie B nie” beteken geeneen van die twee gebeur nie: P(geeneen) = 1 − P(A of B). As P(A of B) = 0,65, dan is P(geeneen) = 0,35.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>’n Pak kaarte het 52 kaarte in 4 stelle van 13: harte en ruite (rooi), klawers en skoppens (swart). Elke stel het 3 prentkaarte: boer, vrou en heer.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>As een gebeurtenis nie die ander beïnvloed nie, soos om ’n muntstuk twee keer te gooi of die weer op twee afsonderlike dae, vermenigvuldig hulle waarskynlikhede om die waarskynlikheid te kry dat albei gebeur. P(twee koppe) = ½ × ½ = ¼.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Waarskynlikheidsidentiteit-berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer bekende waarskynlikhede in — los die ontbrekende een op met die optelreël of komplement.</p>
@@ -374,6 +379,7 @@ MathMagician.registerChapter(14, {
             Dieselfde muntstuk, 1 000 keer gegooi, gee 508 koppe. Relatiewe frekwensie = 508/1000 = 0.508 — baie nader aan 0.5, soos verwag uit die wet van groot getalle.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Dobbelsteen wat nie regverdig is nie: ’n 6 is drie keer so waarskynlik as elke ander getal</div><div class="example-step"><span class="step-num">1</span><span>Laat P(1) = P(2) = P(3) = P(4) = P(5) = x. Dan is P(6) = 3x.</span></div><div class="example-step"><span class="step-num">2</span><span>Al die waarskynlikhede tel op tot 1: 5x + 3x = 1, dus x = 1/8.</span></div><div class="example-step"><span class="step-num">3</span><span>P(6) = 3/8.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Muntgooi-simulator — Relatiewe frekwensie teenoor teoreties</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simuleer die gooi van 'n regverdige muntstuk baie keer — kyk hoe die relatiewe frekwensie van koppe naby 0.5 vestig soos pogings toeneem.</p>
@@ -494,6 +500,7 @@ MathMagician.registerChapter(14, {
             <p>P(het albei) = 32/100 = 0.32. P(het 'n selfoon) = 72/100 = 0.72. P(het 'n tablet OF selfoon) = (72+40−32)/100 = 80/100 = 0.8</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Presies een van twee: 60 leerders, 38 het ’n fiets, 27 het ’n skaatsplank en 9 het nie een nie</div><div class="example-step"><span class="step-num">1</span><span>Ten minste een: 60 − 9 = 51. Albei: 38 + 27 − 51 = 14.</span></div><div class="example-step"><span class="step-num">2</span><span>Net ’n fiets: 38 − 14 = 24. Net ’n skaatsplank: 27 − 14 = 13.</span></div><div class="example-step"><span class="step-num">3</span><span>Presies een beteken die een of die ander, maar nie albei nie: 24 + 13 = 37. P(presies een) = 37/60.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Twee-rigting-tabelbouer</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die twee "albei/geeneen/slegs"-tellings in — die tabel voltooi homself met totale en sleutelwaarskynlikhede.</p>
@@ -637,7 +644,7 @@ MathMagician.registerChapter(14, {
           { label: "e", text: "Bepaal P(speel geeneen nie).", marks: 1 }
         ]
       },
-      { number: 5, text: "<strong>Eksamenstyl-vraag</strong> — In ’n opname onder 80 leerders speel 45 sokker (S), 30 netbal (N) en 10 albei.", parts: [{ label: "a", text: "Teken ’n Venn-diagram om hierdie inligting te toon.", marks: 4 }, { label: "b", text: "Bereken P(S of N).", marks: 2 }, { label: "c", text: "Bereken die waarskynlikheid dat ’n leerder geen van die twee sportsoorte speel nie.", marks: 1 }, { label: "d", text: "Is S en N onderling uitsluitend? Gee ’n rede.", marks: 2 }, { label: "e", text: "Toon dat P(S of N) = P(S) + P(N) − P(S en N).", marks: 2 }, { label: "f", text: "’n Dobbelsteen word 60 keer gegooi en ’n 6 kom 14 keer op. Vergelyk die relatiewe frekwensie met die teoretiese waarskynlikheid, en sê wat jy verwag as die dobbelsteen baie meer kere gegooi word.", marks: 3 }] }
+      { number: 5, text: "<strong>Eksamenstyl-vraag</strong> — In ’n opname onder 80 leerders speel 45 sokker (S), 30 netbal (N) en 10 albei.", parts: [{ label: "a", text: "Teken ’n Venn-diagram om hierdie inligting te toon.", marks: 4 }, { label: "b", text: "Bereken P(S of N).", marks: 2 }, { label: "c", text: "Bereken die waarskynlikheid dat ’n leerder geen van die twee sportsoorte speel nie.", marks: 1 }, { label: "d", text: "Is S en N onderling uitsluitend? Gee ’n rede.", marks: 2 }, { label: "e", text: "Toon dat P(S of N) = P(S) + P(N) − P(S en N).", marks: 2 }, { label: "f", text: "’n Dobbelsteen word 120 keer gegooi en ’n 6 kom 26 keer op. Vergelyk die relatiewe frekwensie met die teoretiese waarskynlikheid, en sê wat jy verwag as die dobbelsteen baie meer kere gegooi word.", marks: 3 }] }
     ],
     answers: {
       1: {
@@ -664,7 +671,7 @@ MathMagician.registerChapter(14, {
         d: "P(Instrument) = 30/120 = 0.25; P(Instrument ∪ Sport) = P(Instrument)+P(Sport)−P(Instrument∩Sport) = 0.25+0.6−0.15 = 0.7",
         e: "P(geeneen) = 36/120 = 0.3"
       },
-      5: { a: "Net S: 35; albei: 10; net N: 20; geeneen: 15 (totaal 80)", b: "(35 + 10 + 20)/80 = 65/80 = 13/16", c: "15/80 = 3/16", d: "Nee: P(S en N) = 10/80 ≠ 0 (sommige leerders speel albei)", e: "45/80 + 30/80 − 10/80 = 65/80 = P(S of N)", f: "Relatiewe frekwensie 14/60 = 0,23; teoretiese waarskynlikheid 1/6 = 0,17; met baie meer gooie behoort die relatiewe frekwensie nader aan 1/6 te kom" }
+      5: { a: "Net S: 35; albei: 10; net N: 20; geeneen: 15 (totaal 80)", b: "(35 + 10 + 20)/80 = 65/80 = 13/16", c: "15/80 = 3/16", d: "Nee: P(S en N) = 10/80 ≠ 0 (sommige leerders speel albei)", e: "45/80 + 30/80 − 10/80 = 65/80 = P(S of N)", f: "Relatiewe frekwensie 26/120 = 0,22; teoretiese waarskynlikheid 1/6 = 0,17; met baie meer gooie behoort die relatiewe frekwensie nader aan 1/6 te kom" }
     }
   }
 });

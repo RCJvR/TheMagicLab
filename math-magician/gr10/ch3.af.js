@@ -46,6 +46,9 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee terme word gegee: T₄ = 19 en T₉ = 44</div><div class="example-step"><span class="step-num">1</span><span>Van T₄ tot T₉ is daar 9 − 4 = 5 stappe: d = (44 − 19)/5 = 5.</span></div><div class="example-step"><span class="step-num">2</span><span>T₄ = a + 3d, dus a = 19 − 15 = 4.</span></div><div class="example-step"><span class="step-num">3</span><span>Tₙ = 4 + (n − 1)(5) = 5n − 1. Toets: T₉ = 45 − 1 = 44 ✓</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Verband tussen terme: T₆ is twee keer T₃, en T₉ = 45</div><div class="example-step"><span class="step-num">1</span><span>Skryf elke term met a en d: a + 5d = 2(a + 2d).</span></div><div class="example-step"><span class="step-num">2</span><span>a + 5d = 2a + 4d, dus a = d.</span></div><div class="example-step"><span class="step-num">3</span><span>T₉ = a + 8d = 9d = 45, dus d = 5 en a = 5.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Groter as ’n getal, of glad nie ’n term nie: Tₙ = 4n − 1</div><div class="example-step"><span class="step-num">1</span><span>Eerste term groter as 250: 4n − 1 &gt; 250, dus n &gt; 62,75. Die eerste heelgetal is n = 63, en T₆₃ = 251.</span></div><div class="example-step"><span class="step-num">2</span><span>Is 120 ’n term? 4n − 1 = 120 gee n = 30,25.</span></div><div class="example-step"><span class="step-num">3</span><span>n moet ’n natuurlike getal wees, dus is 120 nie ’n term nie.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Rekenkundige Ry-Verkenner</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die eerste term en gemeenskaplike verskil in — verken die ry en sy algemene term.</p>
@@ -367,6 +370,8 @@ MathMagician.registerChapter(3, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer steek een ry ’n ander verby?</div><div class="example-step"><span class="step-num">1</span><span>Ry A: 5; 9; 13; … het Aₙ = 4n + 1. Ry B: 80; 77; 74; … het Bₙ = 83 − 3n.</span></div><div class="example-step"><span class="step-num">2</span><span>A is groter as B wanneer 4n + 1 &gt; 83 − 3n, dus 7n &gt; 82 en n &gt; 11,7.</span></div><div class="example-step"><span class="step-num">3</span><span>Die eerste heelgetal is n = 12. Toets: A₁₂ = 49 en B₁₂ = 47 ✓</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>As die eerste verskille nie gelyk is nie, maar elke keer met dieselfde hoeveelheid verander, is die ry kwadraties. Vir 3; 6; 11; 18; … is die eerste verskille 3; 5; 7, en elkeen is 2 meer as die vorige een.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Siklusposisie-Vinder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n herhalende woord/ry en 'n posisienommer in — vind watter letter/element daar beland.</p>
@@ -482,7 +487,7 @@ MathMagician.registerChapter(3, {
           { label: "c", text: "Hoeveel vuurhoutjies word benodig vir 15 vyfhoeke?", marks: 2 }
         ]
       },
-      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — ’n Lineêre patroon is 7; 11; 15; 19; … ’n Tweede patroon word met vuurhoutjies gemaak: 1 vierkant gebruik 4 vuurhoutjies, 2 vierkante in ’n ry gebruik 7 en 3 vierkante gebruik 10.", parts: [{ label: "a", text: "Bepaal die algemene term Tₙ van 7; 11; 15; 19; …", marks: 2 }, { label: "b", text: "Bereken T₅₀.", marks: 2 }, { label: "c", text: "Watter term van die patroon is gelyk aan 143?", marks: 2 }, { label: "d", text: "Skryf ’n formule neer vir die aantal vuurhoutjies wat vir n vierkante nodig is.", marks: 2 }, { label: "e", text: "Hoeveel vierkante kan met 301 vuurhoutjies in ’n ry gemaak word?", marks: 2 }, { label: "f", text: "Toon dat 500 nie ’n term van 7; 11; 15; 19; … kan wees nie.", marks: 3 }] }
+      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — ’n Lineêre patroon is 9; 14; 19; 24; … ’n Tweede patroon word met vuurhoutjies gemaak: 1 agthoek gebruik 8 vuurhoutjies, 2 agthoeke in ’n ry gebruik 15 en 3 agthoeke gebruik 22.", parts: [{ label: "a", text: "Bepaal die algemene term Tₙ van 9; 14; 19; 24; …", marks: 2 }, { label: "b", text: "Bereken T₅₀.", marks: 2 }, { label: "c", text: "Watter term van die patroon is gelyk aan 174?", marks: 2 }, { label: "d", text: "Skryf ’n formule neer vir die aantal vuurhoutjies wat vir n agthoeke nodig is.", marks: 2 }, { label: "e", text: "Hoeveel agthoeke kan met 351 vuurhoutjies in ’n ry gemaak word?", marks: 2 }, { label: "f", text: "Toon dat 500 nie ’n term van 9; 14; 19; 24; … kan wees nie.", marks: 3 }] }
     ],
     answers: {
       1: {
@@ -501,7 +506,7 @@ MathMagician.registerChapter(3, {
         b: "Tₙ = 4n + 1",
         c: "T₁₅ = 61 vuurhoutjies"
       },
-      4: { a: "d = 4: Tₙ = 4n + 3", b: "T₅₀ = 4(50) + 3 = 203", c: "4n + 3 = 143 → 4n = 140 → n = 35: die 35ste term", d: "Vuurhoutjies = 3n + 1", e: "3n + 1 = 301 → n = 100 vierkante", f: "4n + 3 = 500 → n = 124,25; n moet ’n natuurlike getal wees, dus is 500 nie ’n term nie" }
+      4: { a: "d = 5: Tₙ = 5n + 4", b: "T₅₀ = 5(50) + 4 = 254", c: "5n + 4 = 174 → 5n = 170 → n = 34: die 34ste term", d: "Vuurhoutjies = 7n + 1", e: "7n + 1 = 351 → n = 50 agthoeke", f: "5n + 4 = 500 → n = 99,2; n moet ’n natuurlike getal wees, dus is 500 nie ’n term nie" }
     }
   }
 });

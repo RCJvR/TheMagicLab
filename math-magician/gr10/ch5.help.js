@@ -15,7 +15,7 @@ MMHelp.add(10, 5, {
     ["R","m4:0","r = √(x² + y²) and sin θ = y/r.","r = √(x² + y²) en sin θ = y/r.",["r = √(9 + 16) = 5","sin θ = 4/5"],["r = √(9 + 16) = 5","sin θ = 4/5"]],
     ["R","i:45","tan is positive in Q1 and Q3.","tan is positief in K1 en K3.",["Reference angle 45°","θ = 45° or 225° → smaller 45°"],["Verwysingshoek 45°","θ = 45° of 225° → kleinste 45°"]],
     ["R","m4:2","Reduce to an acute angle.","Herlei na 'n skerp hoek.",["sin 150° = sin(180° − 30°) = sin 30°","= ½"],["sin 150° = sin(180° − 30°) = sin 30°","= ½"]],
-    ["C","i:210","Isolate sin θ first.","Isoleer eers sin θ.",["sin θ = −½ → reference angle 30°","sin negative in Q3 and Q4: 210° and 330° → smaller 210°"],["sin θ = −½ → verwysingshoek 30°","sin negatief in K3 en K4: 210° en 330° → kleinste 210°"]],
+    ["C","i:240","Isolate sin θ first.","Isoleer eers sin θ.",["sin θ = −√3/2 → reference angle 60°","sin negative in Q3 and Q4: 240° and 300° → smaller 240°"],["sin θ = −√3/2 → verwysingshoek 60°","sin negatief in K3 en K4: 240° en 300° → kleinste 240°"]],
     ["P","i:7","Draw θ in the fourth quadrant: x is positive, y is negative.","Teken θ in die vierde kwadrant: x is positief, y is negatief.",["x = 12, y = −5 → r = 13","sin θ = −5/13 and cos θ = 12/13","13(−5/13) + 13(12/13) = −5 + 12 = 7"],["x = 12, y = −5 → r = 13","sin θ = −5/13 en cos θ = 12/13","13(−5/13) + 13(12/13) = −5 + 12 = 7"]]
   ],
   "502": [

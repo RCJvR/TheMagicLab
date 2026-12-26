@@ -33,7 +33,7 @@ MMHelp.add(10, 2, {
   "203": [
     ["R","i:2","Take out 2^x.","Haal 2^x uit.",["2^x(4 − 1) = 12 → 2^x = 4","x = 2"],["2^x(4 − 1) = 12 → 2^x = 4","x = 2"]],
     ["R","m4:0","Raise both sides to the power 2/3.","Verhef albei kante tot die mag 2/3.",["x = 27^(2/3)","= 3² = 9"],["x = 27^(2/3)","= 3² = 9"]],
-    ["C","m4:0","Let k = 3^x and factorise.","Laat k = 3^x en faktoriseer.",["(k − 1)(k − 3) = 0 → 3^x = 1 or 3^x = 3","x = 0 or x = 1"],["(k − 1)(k − 3) = 0 → 3^x = 1 of 3^x = 3","x = 0 of x = 1"]],
+    ["C","m4:0","Let k = 2^x and factorise.","Laat k = 2^x en faktoriseer.",["(k − 2)(k − 4) = 0 → 2^x = 2 or 2^x = 4","x = 1 or x = 2"],["(k − 2)(k − 4) = 0 → 2^x = 2 of 2^x = 4","x = 1 of x = 2"]],
     ["R","i:1","Take out 5^x.","Haal 5^x uit.",["5^x(5 + 1) = 30 → 5^x = 5","x = 1"],["5^x(5 + 1) = 30 → 5^x = 5","x = 1"]],
     ["R","m4:0","Raise both sides to the power 3/2.","Verhef albei kante tot die mag 3/2.",["x = 9^(3/2)","= 3³ = 27"],["x = 9^(3/2)","= 3³ = 27"]],
     ["C","i:3","Let k = 2^x; note 2^(x + 2) = 4k.","Laat k = 2^x; let op 2^(x + 2) = 4k.",["k² − 4k − 32 = 0 → (k − 8)(k + 4) = 0","2^x = 8 → x = 3 (2^x = −4 has no solution)"],["k² − 4k − 32 = 0 → (k − 8)(k + 4) = 0","2^x = 8 → x = 3 (2^x = −4 het geen oplossing nie)"]],

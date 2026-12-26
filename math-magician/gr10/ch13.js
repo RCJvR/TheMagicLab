@@ -43,6 +43,9 @@ MathMagician.registerChapter(13, {
             = 32π + 80π = 112π ≈ 351.86 cm²</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A triangular prism: the base is a right-angled triangle with short sides 3 cm and 4 cm, and the prism is 12 cm long</div><div class="mf-fig" data-fig='{"t":"solid","kind":"triprism","w":260,"h":170,"bw":88,"hh":66,"ox":76,"oy":34,"apex":0,"labels":{"l":"4 cm","b":"12 cm","h":"3 cm"}}'></div><div class="example-step"><span class="step-num">1</span><span>Find the third side of the triangle first: √(3² + 4²) = 5 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>The three side faces are the lateral surface area: perimeter × length = (3 + 4 + 5) × 12 = 144 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>Add the two triangles for the total: 144 + 2 × (½ × 3 × 4) = 156 cm².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the height from the surface area: a cylinder with r = 3 cm and SA = 84π cm²</div><div class="example-step"><span class="step-num">1</span><span>Substitute: 84π = 2π(3)² + 2π(3)h = 18π + 6πh.</span></div><div class="example-step"><span class="step-num">2</span><span>Divide every term by π: 84 = 18 + 6h, so 6h = 66.</span></div><div class="example-step"><span class="step-num">3</span><span>h = 11 cm.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>The distance around a circle (its circumference) is 2πr, and around a semicircle it is πr. For a combined shape, add only the edges on the outside.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Surface Area Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select a 3D shape and enter its dimensions — get the full surface area calculation.</p>
@@ -125,7 +128,7 @@ MathMagician.registerChapter(13, {
       questions: [
         {
           type: "mc",
-          text: "A cone has base radius 3 cm and slant height 5 cm. Its curved surface area is:",
+          text: "A cone has base radius 3 cm and slant height 5 cm. Its curved surface area is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":190,\"labels\":{\"r\":\"3 cm\",\"s\":\"5 cm\"}}'></div>",
           options: ["15π cm²", "9π cm²", "24π cm²", "45π cm²"],
           answer: 0,
           topic: "Area & surface area"
@@ -145,7 +148,7 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "mc",
-          text: "A right prism has a right-angled triangular base with legs 6 cm and 4 cm, and height 10 cm. Its lateral surface area is closest to:",
+          text: "A right prism has a right-angled triangular base with legs 6 cm and 4 cm, and height 10 cm. Its lateral surface area is closest to:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"triprism\",\"w\":250,\"h\":170,\"bw\":96,\"hh\":64,\"ox\":70,\"oy\":34,\"apex\":0,\"labels\":{\"l\":\"6 cm\",\"b\":\"10 cm\",\"h\":\"4 cm\"}}'></div>",
           options: ["172 cm²", "200 cm²", "240 cm²", "150 cm²"],
           answer: 0,
           topic: "Area & surface area"
@@ -164,7 +167,7 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "A trapezium-shaped garden has parallel sides 8 m and 14 m, and height 6 m. A circular fountain of radius 2 m is built inside it. Find the remaining area of the garden, correct to 2 decimal places.",
+          text: "A trapezium-shaped garden has parallel sides 8 m and 14 m, and height 6 m. A circular fountain of radius 2 m is built inside it. Find the remaining area of the garden, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":170,\"pts\":{\"A\":[0,0],\"B\":[14,0],\"C\":[11,6],\"D\":[3,6],\"M\":[7,3],\"R\":[9,3],\"P\":[3,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"14 m\"],[\"B\",\"C\"],[\"C\",\"D\",\"ln\",null,\"8 m\"],[\"D\",\"A\"],[\"D\",\"P\",\"mu dash\"],[\"M\",\"R\",\"ac\"]],\"circ\":[[\"M\",2]],\"ra\":[[\"B\",\"P\",\"D\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"M\",\"R\",\"P\"],\"txt\":[[3.4,1.6,\"6 m\",\"len\",\"start\"],[8,3.3,\"2 m\",\"ac\"]]}'></div>",
           answer: "53.43",
           altAnswers: ["53,43"],
           topic: "Area & surface area"
@@ -210,6 +213,9 @@ MathMagician.registerChapter(13, {
             SA increases by factor 4 (2²); Volume by factor 8 (2³).</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the radius from the volume: a cone with V = 48π cm³ and h = 9 cm</div><div class="example-step"><span class="step-num">1</span><span>48π = ⅓πr² × 9 = 3πr².</span></div><div class="example-step"><span class="step-num">2</span><span>Divide by 3π: r² = 16, so r = 4 cm.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: From volume back to length, and real areas from a model</div><div class="example-step"><span class="step-num">1</span><span>Lengths in the ratio k give areas in the ratio k² and volumes in the ratio k³.</span></div><div class="example-step"><span class="step-num">2</span><span>Two similar solids have volumes 8 cm³ and 343 cm³. Take cube roots: the lengths are in the ratio 2 : 7.</span></div><div class="example-step"><span class="step-num">3</span><span>A model has a scale of 1 : 50 and a wall of 800 cm². The real wall is 800 × 50² = 2 000 000 cm².</span></div><div class="example-step"><span class="step-num">4</span><span>1 m² = 100 cm × 100 cm = 10 000 cm², so the wall is 200 m². In the same way, 1 m³ = 1 000 000 cm³.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>If only the radius of a cylinder or cone is tripled, the volume becomes 3² = 9 times as big, because r is squared in the formula. If only the height is tripled, the volume becomes 3 times as big.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Volume &amp; Scale Factor Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select a shape, enter dimensions and a scale factor — compare original and scaled volumes.</p>
@@ -304,8 +310,8 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "A rectangular box is 4×3×5 cm. Find its volume.",
-          answer: "60",
+          text: "A rectangular box is 7×3×4 cm. Find its volume.",
+          answer: "84",
           topic: "Volume & scale factor"
         },
         {
@@ -362,6 +368,7 @@ MathMagician.registerChapter(13, {
             <p>Never include the flat circular face(s) where two solids are joined in the surface area — only the OUTER, visible surfaces count.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A ball sinks in water: the glass is a cylinder with r = 4 cm and the ball has r = 3 cm</div><div class="mf-fig" data-fig='{"t":"geo","w":200,"h":190,"pts":{"P":[0,0],"Q":[8,0],"R":[8,10],"S":[0,10]},"nolab":["P","Q","R","S"],"poly":[[[0,0],[8,0],[8,8],[0,8],"fl"]],"seg":[["P","Q"],["Q","R"],["S","P"],[[0,8],[8,8],"ac"],[[0,5.75],[8,5.75],"mu dash"]],"circ":[[[4,3],3]],"txt":[[9.7,6.6,"x","ac"]],"view":[-1,-0.5,11,10.5]}'></div><div class="example-step"><span class="step-num">1</span><span>The water rises by the volume of the ball: V = 4/3 × π × 3³ = 36π cm³.</span></div><div class="example-step"><span class="step-num">2</span><span>The extra water is a cylinder with r = 4 cm and height x: π × 4² × x = 16πx.</span></div><div class="example-step"><span class="step-num">3</span><span>16πx = 36π, so x = 2,25 cm.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Composite Solid Calculator — Cylinder with Cone/Hemisphere Cap</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Build a cylinder with an optional cone or hemisphere on top — get the combined volume and surface area.</p>
@@ -432,7 +439,7 @@ MathMagician.registerChapter(13, {
       questions: [
         {
           type: "mc",
-          text: "A composite solid is a cylinder (r=3, h=8) with a hemisphere (r=3) on top. Its total volume is closest to:",
+          text: "A composite solid is a cylinder (r=3, h=8) with a hemisphere (r=3) on top. Its total volume is closest to:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":230,\"h\":220,\"labels\":{\"r\":\"3 cm\",\"h\":\"8 cm\"}}'></div>",
           options: ["282.7 cm³", "226.2 cm³", "339.3 cm³", "254.5 cm³"],
           answer: 0,
           topic: "Composite solids"
@@ -446,13 +453,13 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "A cone (r=3, h=4) sits on a cylinder (r=3, h=6). Find the total volume in terms of π.",
+          text: "A cone (r=3, h=4) sits on a cylinder (r=3, h=6). Find the total volume in terms of π.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"tip\":true,\"w\":230,\"h\":220,\"labels\":{\"r\":\"3\",\"h\":\"6\",\"k\":\"4\"}}'></div>",
           answer: "66π",
           topic: "Composite solids"
         },
         {
           type: "mc",
-          text: "A composite solid = cube (side 4 cm) with a square pyramid (base 4×4, height 3 cm) on top. Total volume is:",
+          text: "A composite solid = cube (side 4 cm) with a square pyramid (base 4×4, height 3 cm) on top. Total volume is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":220,\"h\":220,\"bw\":92,\"hh\":84,\"ox\":40,\"oy\":26,\"roof\":66,\"labels\":{\"l\":\"4 cm\",\"h\":\"4 cm\",\"k\":\"3 cm\"}}'></div>",
           options: ["80 cm³", "64 cm³", "16 cm³", "112 cm³"],
           answer: 0,
           topic: "Composite solids"
@@ -466,13 +473,13 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "A composite solid is a cylinder (r=4, h=9) with a cone (r=4, height=3) on top. Find the total volume in terms of π.",
+          text: "A composite solid is a cylinder (r=4, h=9) with a cone (r=4, height=3) on top. Find the total volume in terms of π.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"tip\":true,\"w\":230,\"h\":230,\"labels\":{\"r\":\"4\",\"h\":\"9\",\"k\":\"3\"}}'></div>",
           answer: "160π",
           topic: "Composite solids"
         },
         {
           type: "input",
-          text: "A composite solid is a cylinder (r=3, h=10) with a hemisphere (r=3) on top. Find the total surface area (curved cylinder + flat bottom base + curved hemisphere, excluding the internal join), correct to 2 decimal places.",
+          text: "A composite solid is a cylinder (r=3, h=10) with a hemisphere (r=3) on top. Find the total surface area (curved cylinder + flat bottom base + curved hemisphere, excluding the internal join), correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":230,\"h\":230,\"labels\":{\"r\":\"3\",\"h\":\"10\"}}'></div>",
           answer: "273.32",
           altAnswers: ["273,32"],
           topic: "Composite solids"
@@ -529,6 +536,8 @@ MathMagician.registerChapter(13, {
             SA = 6² + 4(½×6×5) = 36 + 60 = 96 cm²</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A triangular pyramid: equilateral base with side 10 cm and height 12 cm</div><div class="example-step"><span class="step-num">1</span><span>Base area = (√3/4) × 10² = 25√3 = 43,30 cm².</span></div><div class="example-step"><span class="step-num">2</span><span>V = ⅓ × 25√3 × 12 = 100√3 = 173,21 cm³.</span></div><div class="example-step"><span class="step-num">3</span><span>Round only at the end.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Work back to a height, and melt one solid to make others</div><div class="example-step"><span class="step-num">1</span><span>A cone has V = 84π cm³ and r = 6 cm: 84π = ⅓π × 36 × h = 12πh, so h = 7 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>A metal cylinder (r = 6 cm, h = 10 cm) is melted to make cones (r = 3 cm, h = 4 cm). The volume of the metal stays the same.</span></div><div class="example-step"><span class="step-num">3</span><span>Cylinder: π × 36 × 10 = 360π. One cone: ⅓π × 9 × 4 = 12π.</span></div><div class="example-step"><span class="step-num">4</span><span>Number of cones = 360π ÷ 12π = 30. If the answer is not whole, round down.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Square Pyramid Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the base side and the perpendicular height — get the slant height, volume, and total surface area.</p>
@@ -562,26 +571,26 @@ MathMagician.registerChapter(13, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Don't confuse the pyramid's perpendicular height (used in the volume formula) with the slant height of a triangular face (used in the surface area formula) — they are different lengths found using different right triangles.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: A square pyramid has base 6 cm and perpendicular height 4 cm</div><div class="example-step"><span class="step-num">1</span><span>Slant height of a face: √(4² + 3²) = 5 cm (3 is half the base).</span></div><div class="example-step"><span class="step-num">2</span><span>SA = base + 4 triangles = 36 + 4 × ½ × 6 × 5 = 36 + 60 = 96 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>V = ⅓ × base area × height = ⅓ × 36 × 4 = 48 cm³.</span></div><div class="example-step"><span class="step-num">4</span><span>A prism with the same base and height would have three times this volume.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Use the slant height for the surface area of the faces and the perpendicular height for the volume.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: A square pyramid has base 16 cm and perpendicular height 6 cm</div><div class="example-step"><span class="step-num">1</span><span>Slant height of a face: √(6² + 8²) = 10 cm (8 is half the base).</span></div><div class="example-step"><span class="step-num">2</span><span>SA = base + 4 triangles = 256 + 4 × ½ × 16 × 10 = 256 + 320 = 576 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>V = ⅓ × base area × height = ⅓ × 256 × 6 = 512 cm³.</span></div><div class="example-step"><span class="step-num">4</span><span>A prism with the same base and height would have three times this volume.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Use the slant height for the surface area of the faces and the perpendicular height for the volume.</span></div>
         `
       },
       questions: [
         {
           type: "mc",
-          text: "A square pyramid has base 8 cm and perpendicular height 3 cm. Its volume is:",
+          text: "A square pyramid has base 8 cm and perpendicular height 3 cm. Its volume is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":250,\"h\":180,\"bw\":124,\"hh\":76,\"hy\":0.72,\"labels\":{\"l\":\"8 cm\",\"h\":\"3 cm\"}}'></div>",
           options: ["64 cm³", "192 cm³", "24 cm³", "96 cm³"],
           answer: 0,
           topic: "Pyramids and cones in depth"
         },
         {
           type: "input",
-          text: "A square pyramid has base 10 cm and perpendicular height 12 cm. Find the slant height of a triangular face.",
+          text: "A square pyramid has base 10 cm and perpendicular height 12 cm. Find the slant height of a triangular face.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":240,\"h\":200,\"bw\":110,\"hh\":110,\"hy\":0.7,\"slant\":\"?\",\"labels\":{\"l\":\"10 cm\",\"h\":\"12 cm\"}}'></div>",
           answer: "13",
           topic: "Pyramids and cones in depth"
         },
         {
           type: "mc",
-          text: "A cone has radius 5 cm and height 12 cm. Its total surface area (in terms of π) is:",
+          text: "A cone has radius 5 cm and height 12 cm. Its total surface area (in terms of π) is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":200,\"hy\":0.72,\"labels\":{\"r\":\"5 cm\",\"h\":\"12 cm\"}}'></div>",
           options: ["90π cm²", "60π cm²", "25π cm²", "156π cm²"],
           answer: 0,
           topic: "Pyramids and cones in depth"
@@ -595,13 +604,13 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "A square pyramid has base 6 cm and total surface area 96 cm². Given the base area is 36 cm², find the total lateral (triangular faces) area.",
-          answer: "60",
+          text: "A square pyramid has base 8 cm and total surface area 144 cm². Given the base area is 64 cm², find the total lateral (triangular faces) area.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":240,\"h\":180,\"bw\":110,\"hh\":80,\"labels\":{\"l\":\"8 cm\"}}'></div>",
+          answer: "80",
           topic: "Pyramids and cones in depth"
         },
         {
           type: "input",
-          text: "A triangular pyramid has an equilateral triangle base with side 8 cm, and perpendicular height 10 cm. Find its volume, correct to 2 decimal places.",
+          text: "A triangular pyramid has an equilateral triangle base with side 8 cm, and perpendicular height 10 cm. Find its volume, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":220,\"pts\":{\"A\":[0,0],\"B\":[6,-1.4],\"C\":[8,1.4],\"T\":[4.67,8],\"G\":[4.67,0]},\"seg\":[[\"A\",\"B\",\"ln\",null,\"8 cm\"],[\"B\",\"C\"],[\"A\",\"C\",\"mu dash\"],[\"A\",\"T\"],[\"B\",\"T\"],[\"C\",\"T\"],[\"T\",\"G\",\"ac dash\"]],\"nolab\":[\"A\",\"B\",\"C\",\"T\",\"G\"],\"txt\":[[4.4,2.8,\"10 cm\",\"ac\",\"end\"]]}'></div>",
           answer: "92.38",
           altAnswers: ["92,38"],
           topic: "Pyramids and cones in depth"
@@ -638,7 +647,7 @@ MathMagician.registerChapter(13, {
       },
       {
         number: 3,
-        text: "A model of a building has a rectangular prism base (6×4×3 cm) with a square pyramid on top (base 6×4 cm, height 2 cm).",
+        text: "A model of a building has a rectangular prism base (6×4×3 cm) with a rectangular pyramid on top (base 6×4 cm, height 2 cm).",
         parts: [
           { label: "a", text: "Calculate the total volume of the model.", marks: 4 },
           { label: "b", text: "The actual building is 50 times larger in each dimension. What is its actual volume?", marks: 2 }

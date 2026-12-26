@@ -51,6 +51,8 @@ MathMagician.registerChapter(14, {
 <div class="mf-fig" data-fig='{"t":"venn","sets":["S","T"],"vals":{"A":13,"AB":5,"B":7,"out":5},"S":"n = 30","cap":"n(S only) = 13, n(both) = 5, n(T only) = 7, neither = 5"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the overlap: 50 learners, 30 do art, 24 do music and 8 do neither</div><div class="mf-fig" data-fig='{"t":"venn","sets":["A","M"],"vals":{"A":18,"AB":12,"B":12,"out":8},"S":"n = 50"}'></div><div class="example-step"><span class="step-num">1</span><span>50 − 8 = 42 learners do at least one of the two.</span></div><div class="example-step"><span class="step-num">2</span><span>30 + 24 = 54. That is 12 too many, because the learners who do both were counted twice. So 12 learners do both.</span></div><div class="example-step"><span class="step-num">3</span><span>Music only: 24 − 12 = 12, so P(music but not art) = 12/50 = 6/25.</span></div><div class="example-step"><span class="step-num">4</span><span>The same with probabilities: P(A and B) = P(A) + P(B) − P(A or B).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: A Venn diagram with x: 45 learners, x in A only, 3x in B only, 5 in both and 8 in neither</div><div class="mf-fig" data-fig='{"t":"venn","sets":["A","B"],"vals":{"A":"x","AB":5,"B":"3x","out":8},"S":"n = 45"}'></div><div class="example-step"><span class="step-num">1</span><span>All the parts add up to the total: x + 3x + 5 + 8 = 45.</span></div><div class="example-step"><span class="step-num">2</span><span>4x = 32, so x = 8. There are 8 in A only and 24 in B only.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn Diagram Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the total sample space and event counts — get all regions and key probabilities.</p>
@@ -96,7 +98,7 @@ MathMagician.registerChapter(14, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always fill in the Venn diagram from the <strong>inside out</strong> — start with the intersection, then subtract to get each "only" region, then find "neither" last.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: 30 learners: 18 like maths, 12 like science and 5 like both</div><div class="example-step"><span class="step-num">1</span><span>Venn diagram: both = 5; maths only = 13; science only = 7.</span></div><div class="example-step"><span class="step-num">2</span><span>Neither = 30 − (13 + 5 + 7) = 5.</span></div><div class="example-step"><span class="step-num">3</span><span>P(maths or science) = 25/30 = 5/6.</span></div><div class="example-step"><span class="step-num">4</span><span>P(science only) = 7/30.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Start with the overlap; otherwise the 5 learners who like both are counted twice.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: 40 learners: 22 like maths, 17 like science and 9 like both</div><div class="example-step"><span class="step-num">1</span><span>Venn diagram: both = 9; maths only = 13; science only = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>Neither = 40 − (13 + 9 + 8) = 10.</span></div><div class="example-step"><span class="step-num">3</span><span>P(maths or science) = 30/40 = 3/4.</span></div><div class="example-step"><span class="step-num">4</span><span>P(science only) = 8/40 = 1/5.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Start with the overlap; otherwise the 9 learners who like both are counted twice.</span></div>
         `
       },
       questions: [
@@ -195,6 +197,9 @@ MathMagician.registerChapter(14, {
             </p>
           </div>
 
+          <div class="tip-box"><span class="tip-icon">💡</span><span>“Not A and not B” means neither of them happens: P(neither) = 1 − P(A or B). If P(A or B) = 0,65, then P(neither) = 0,35.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>A pack of cards has 52 cards in 4 suits of 13: hearts and diamonds (red), clubs and spades (black). Each suit has 3 picture cards: jack, queen and king.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>If one event does not affect the other, such as throwing a coin twice or the weather on two separate days, multiply their probabilities to find the probability that both happen. P(two heads) = ½ × ½ = ¼.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Probability Identity Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter known probabilities — solve for the missing one using the addition rule or complement.</p>
@@ -374,6 +379,7 @@ MathMagician.registerChapter(14, {
             The same coin tossed 1 000 times gives 508 heads. Relative frequency = 508/1000 = 0.508 — much closer to 0.5, as expected from the law of large numbers.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A die that is not fair: a 6 is three times as likely as each other number</div><div class="example-step"><span class="step-num">1</span><span>Let P(1) = P(2) = P(3) = P(4) = P(5) = x. Then P(6) = 3x.</span></div><div class="example-step"><span class="step-num">2</span><span>All the probabilities add up to 1: 5x + 3x = 1, so x = 1/8.</span></div><div class="example-step"><span class="step-num">3</span><span>P(6) = 3/8.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Coin Toss Simulator — Relative Frequency vs Theoretical</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simulate tossing a fair coin many times — watch how the relative frequency of heads settles near 0.5 as trials increase.</p>
@@ -494,6 +500,7 @@ MathMagician.registerChapter(14, {
             <p>P(has both) = 32/100 = 0.32. P(has cellphone) = 72/100 = 0.72. P(has tablet OR cellphone) = (72+40−32)/100 = 80/100 = 0.8</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Exactly one of two: 60 learners, 38 have a bicycle, 27 have a skateboard and 9 have neither</div><div class="example-step"><span class="step-num">1</span><span>At least one: 60 − 9 = 51. Both: 38 + 27 − 51 = 14.</span></div><div class="example-step"><span class="step-num">2</span><span>Bicycle only: 38 − 14 = 24. Skateboard only: 27 − 14 = 13.</span></div><div class="example-step"><span class="step-num">3</span><span>Exactly one means one or the other, but not both: 24 + 13 = 37. P(exactly one) = 37/60.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Two-Way Table Builder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the two "both/neither/only" counts — the table completes itself with totals and key probabilities.</p>
@@ -637,7 +644,7 @@ MathMagician.registerChapter(14, {
           { label: "e", text: "Find P(plays neither).", marks: 1 }
         ]
       },
-      { number: 5, text: "<strong>Exam-style question</strong> — In a survey of 80 learners, 45 play soccer (S), 30 play netball (N) and 10 play both.", parts: [{ label: "a", text: "Draw a Venn diagram to show this information.", marks: 4 }, { label: "b", text: "Calculate P(S or N).", marks: 2 }, { label: "c", text: "Calculate the probability that a learner plays neither sport.", marks: 1 }, { label: "d", text: "Are S and N mutually exclusive? Give a reason.", marks: 2 }, { label: "e", text: "Show that P(S or N) = P(S) + P(N) − P(S and N).", marks: 2 }, { label: "f", text: "A die is rolled 60 times and a 6 comes up 14 times. Compare the relative frequency with the theoretical probability, and say what you expect if the die is rolled many more times.", marks: 3 }] }
+      { number: 5, text: "<strong>Exam-style question</strong> — In a survey of 80 learners, 45 play soccer (S), 30 play netball (N) and 10 play both.", parts: [{ label: "a", text: "Draw a Venn diagram to show this information.", marks: 4 }, { label: "b", text: "Calculate P(S or N).", marks: 2 }, { label: "c", text: "Calculate the probability that a learner plays neither sport.", marks: 1 }, { label: "d", text: "Are S and N mutually exclusive? Give a reason.", marks: 2 }, { label: "e", text: "Show that P(S or N) = P(S) + P(N) − P(S and N).", marks: 2 }, { label: "f", text: "A die is rolled 120 times and a 6 comes up 26 times. Compare the relative frequency with the theoretical probability, and say what you expect if the die is rolled many more times.", marks: 3 }] }
     ],
     answers: {
       1: {
@@ -664,7 +671,7 @@ MathMagician.registerChapter(14, {
         d: "P(Instrument) = 30/120 = 0.25; P(Instrument ∪ Sport) = P(Instrument)+P(Sport)−P(Instrument∩Sport) = 0.25+0.6−0.15 = 0.7",
         e: "P(neither) = 36/120 = 0.3"
       },
-      5: { a: "S only: 35; both: 10; N only: 20; neither: 15 (total 80)", b: "(35 + 10 + 20)/80 = 65/80 = 13/16", c: "15/80 = 3/16", d: "No: P(S and N) = 10/80 ≠ 0 (some learners play both)", e: "45/80 + 30/80 − 10/80 = 65/80 = P(S or N)", f: "Relative frequency 14/60 = 0,23; theoretical probability 1/6 = 0,17; with many more rolls the relative frequency should get closer to 1/6" }
+      5: { a: "S only: 35; both: 10; N only: 20; neither: 15 (total 80)", b: "(35 + 10 + 20)/80 = 65/80 = 13/16", c: "15/80 = 3/16", d: "No: P(S and N) = 10/80 ≠ 0 (some learners play both)", e: "45/80 + 30/80 − 10/80 = 65/80 = P(S or N)", f: "Relative frequency 26/120 = 0,22; theoretical probability 1/6 = 0,17; with many more rolls the relative frequency should get closer to 1/6" }
     }
   }
 });

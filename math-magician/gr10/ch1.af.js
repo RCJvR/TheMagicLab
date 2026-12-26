@@ -45,9 +45,12 @@ MathMagician.registerChapter(1, {
 
           <div class="def-box">
             <div class="def-box-title">💡 Skat wortelvorme</div>
-            <p>Om <span class="math">√20</span> te skat: let daarop dat <span class="math">4² = 16</span> en <span class="math">5² = 25</span>, so <span class="math">4 &lt; √20 &lt; 5</span>. Aangesien 20 nader aan 16+4=20 is... probeer <span class="math">4.4² = 19.36</span> en <span class="math">4.5² = 20.25</span>, so <span class="math">√20 ≈ 4.47</span>.</p>
+            <p>Om <span class="math">√20</span> te skat: let daarop dat <span class="math">4² = 16</span> en <span class="math">5² = 25</span>, so <span class="math">4 &lt; √20 &lt; 5</span>. 20 lê omtrent halfpad tussen 16 en 25, dus probeer <span class="math">4,4² = 19,36</span> en <span class="math">4,5² = 20,25</span>, so <span class="math">√20 ≈ 4,47</span>.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Tel wortelvorme op en trek hulle af: √20 + √45 − √80</div><div class="example-step"><span class="step-num">1</span><span>Vereenvoudig eers elke wortelvorm: √20 = 2√5, √45 = 3√5 en √80 = 4√5.</span></div><div class="example-step"><span class="step-num">2</span><span>Wortelvorme met dieselfde getal onder die wortelteken is gelyksoortige terme: 2√5 + 3√5 − 4√5 = √5.</span></div><div class="example-step"><span class="step-num">3</span><span>Verskillende wortelvorme, soos √5 + √3, kan nie opgetel word nie.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Vermenigvuldig wortelvorme</div><div class="example-step"><span class="step-num">1</span><span>√a × √b = √(ab), dus √6 × √6 = 6 en √2 × √10 = √20 = 2√5.</span></div><div class="example-step"><span class="step-num">2</span><span>Verskil van vierkante: (4 + √3)(4 − √3) = 4² − (√3)² = 16 − 3 = 13.</span></div><div class="example-step"><span class="step-num">3</span><span>Vierkant van ’n tweeterm: (√5 + √2)² = 5 + 2√10 + 2 = 7 + 2√10.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Skryf 0,454545… as ’n breuk</div><div class="example-step"><span class="step-num">1</span><span>Laat x = 0,454545… Twee syfers herhaal, dus vermenigvuldig met 100: 100x = 45,454545…</span></div><div class="example-step"><span class="step-num">2</span><span>Trek af, en die herhalende deel verdwyn: 100x − x = 45, dus 99x = 45.</span></div><div class="example-step"><span class="step-num">3</span><span>x = 45/99 = 5/11. (As een syfer herhaal, vermenigvuldig met 10.)</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Wortelvorm-Vereenvoudiger</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n positiewe heelgetal in — klassifiseer en vereenvoudig sy vierkantswortel.</p>
@@ -103,7 +106,7 @@ MathMagician.registerChapter(1, {
         {
           type: "mc",
           text: "Watter een van die volgende is 'n irrasionale getal?",
-          options: ["0.375", "√16", "√7", "−⅔"],
+          options: ["0.625", "√36", "√11", "−¾"],
           answer: 2,
           topic: "Reële getalle & wortelvorme"
         },
@@ -202,6 +205,8 @@ MathMagician.registerChapter(1, {
             Voorbeeld: <span class="math">(x² − 9)/(x + 3) = (x+3)(x−3)/(x+3) = x − 3</span>, waar <span class="math">x ≠ −3</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Faktoriseer deur groepering</div><div class="example-step"><span class="step-num">1</span><span>x³ + 2x² − 9x − 18: groepeer in pare. x²(x + 2) − 9(x + 2) = (x + 2)(x² − 9).</span></div><div class="example-step"><span class="step-num">2</span><span>Kyk weer: x² − 9 is ’n verskil van vierkante. Die antwoord is (x + 2)(x − 3)(x + 3).</span></div><div class="example-step"><span class="step-num">3</span><span>a² − b² + 6b − 9: pare werk nie hier nie. Groepeer die laaste drie terme: a² − (b² − 6b + 9) = a² − (b − 3)².</span></div><div class="example-step"><span class="step-num">4</span><span>Verskil van vierkante: (a − (b − 3))(a + (b − 3)) = (a − b + 3)(a + b − 3).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Tel algebraïese breuke op en deel hulle</div><div class="example-step"><span class="step-num">1</span><span>2/(x + 3) + 5/(x − 2): die gemeenskaplike noemer is (x + 3)(x − 2).</span></div><div class="example-step"><span class="step-num">2</span><span>Teller: 2(x − 2) + 5(x + 3) = 2x − 4 + 5x + 15 = 7x + 11.</span></div><div class="example-step"><span class="step-num">3</span><span>Die antwoord is (7x + 11)/((x + 3)(x − 2)), waar x ≠ −3 en x ≠ 2.</span></div><div class="example-step"><span class="step-num">4</span><span>Om deur ’n breuk te deel, vermenigvuldig met sy omgekeerde. Die teller van daardie breuk skuif dan na onder, dus mag dit ook nie 0 wees nie.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Kwadratiese Faktoriseerder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer heelgetalwaardes in vir <strong>a</strong>, <strong>b</strong>, <strong>c</strong> in ax² + bx + c.</p>
@@ -578,8 +583,8 @@ MathMagician.registerChapter(1, {
         },
         {
           type: "mc",
-          text: "Faktoriseer: 8x³ − 125",
-          options: ["(2x − 5)(4x² + 10x + 25)", "(2x − 5)(4x² − 10x + 25)", "(2x + 5)(4x² − 10x + 25)", "(2x − 5)(2x² + 5x + 25)"],
+          text: "Faktoriseer: 27x³ − 64",
+          options: ["(3x − 4)(9x² + 12x + 16)", "(3x − 4)(9x² − 12x + 16)", "(3x + 4)(9x² − 12x + 16)", "(3x − 4)(3x² + 12x + 16)"],
           answer: 0,
           topic: "Som en verskil van kubusse"
         },
@@ -641,6 +646,7 @@ MathMagician.registerChapter(1, {
             <p>Beperkings kom van die <strong>oorspronklike, onvereenvoudigde noemer</strong> — stel dit gelyk aan nul en los op. Selfs na kansellasie kan daardie waarde steeds nie ingevervang word nie.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: As x + 1/x = 4, bepaal x³ + 1/x³ sonder om vir x op te los</div><div class="example-step"><span class="step-num">1</span><span>Kwadreer albei kante: x² + 2 + 1/x² = 16, dus x² + 1/x² = 14. (Die middelterm is 2 · x · 1/x = 2.)</span></div><div class="example-step"><span class="step-num">2</span><span>Som van derdemagte: x³ + 1/x³ = (x + 1/x)(x² − 1 + 1/x²).</span></div><div class="example-step"><span class="step-num">3</span><span>Vervang: 4 × (14 − 1) = 52.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Kontroleer voor kansellasie altyd dubbeld dat die trinoom wat oorbly (soos <span class="math">x² + 2x + 4</span>) regtig geen verdere gemeenskaplike faktore met die ander kant het nie — kubus-trinome faktoriseer nooit verder nie, maar verifieer altyd met die spesifieke getalle.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Vereenvoudig (x³ − 8)/(x² − 4) × (x + 2)/(x² + 2x + 4)</div><div class="example-step"><span class="step-num">1</span><span>Faktoriseer elke deel: x³ − 8 = (x − 2)(x² + 2x + 4); x² − 4 = (x − 2)(x + 2).</span></div><div class="example-step"><span class="step-num">2</span><span>Uitdrukking = (x − 2)(x² + 2x + 4)/((x − 2)(x + 2)) × (x + 2)/(x² + 2x + 4).</span></div><div class="example-step"><span class="step-num">3</span><span>Kanselleer die gemeenskaplike faktore (x − 2), (x + 2) en (x² + 2x + 4).</span></div><div class="example-step"><span class="step-num">4</span><span>Antwoord: 1, vir x ≠ 2 en x ≠ −2.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Kanselleer net faktore, nooit terme nie: (x + 2)/(x + 5) kan nie vereenvoudig word deur die x’e deur te trek nie.</span></div>
         `
@@ -728,7 +734,7 @@ MathMagician.registerChapter(1, {
           { label: "a", text: "5x² − 20", marks: 3 },
           { label: "b", text: "x² + 2x − 15", marks: 2 },
           { label: "c", text: "2x² − 7x + 3", marks: 3 },
-          { label: "d", text: "x³ + 27", marks: 3 },
+          { label: "d", text: "x³ + 125", marks: 3 },
           { label: "e", text: "ax − ay + bx − by", marks: 3 }
         ]
       },
@@ -741,7 +747,7 @@ MathMagician.registerChapter(1, {
           { label: "c", text: "3/(x−1) + 2/(x+1)", marks: 4 }
         ]
       },
-      { number: 6, text: "<strong>Eksamenstyl-vraag</strong> — Toon alle bewerkings.", parts: [{ label: "a", text: "Brei uit en vereenvoudig (2x − 3)(x² + 4x − 1).", marks: 3 }, { label: "b", text: "Faktoriseer volledig: 3x³ − 24", marks: 3 }, { label: "c", text: "Faktoriseer volledig: x² − y² + 2y − 1", marks: 3 }, { label: "d", text: "Vereenvoudig (x² − 9)/(x² + x − 6) ÷ (x − 3)/(x − 2) en noem die beperkings op x.", marks: 3 }, { label: "e", text: "Tussen watter twee opeenvolgende heelgetalle lê √50? Toon hoe jy weet.", marks: 2 }] }
+      { number: 6, text: "<strong>Eksamenstyl-vraag</strong> — Toon alle bewerkings.", parts: [{ label: "a", text: "Brei uit en vereenvoudig (2x − 3)(x² + 4x − 1).", marks: 3 }, { label: "b", text: "Faktoriseer volledig: 3x³ − 24", marks: 3 }, { label: "c", text: "Faktoriseer volledig: x² − y² + 2y − 1", marks: 3 }, { label: "d", text: "Vereenvoudig (x² − 9)/(x² + x − 6) ÷ (x − 3)/(x − 2) en noem die beperkings op x.", marks: 3 }, { label: "e", text: "Tussen watter twee opeenvolgende heelgetalle lê √70? Toon hoe jy weet.", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -764,7 +770,7 @@ MathMagician.registerChapter(1, {
         a: "5(x−2)(x+2)",
         b: "(x+5)(x−3)",
         c: "(2x−1)(x−3)",
-        d: "(x+3)(x²−3x+9)",
+        d: "(x+5)(x²−5x+25)",
         e: "(a+b)(x−y)"
       },
       5: {
@@ -772,7 +778,7 @@ MathMagician.registerChapter(1, {
         b: "(x−1), x≠−3/2",
         c: "(5x+1)/((x−1)(x+1))"
       },
-      6: { a: "2x³ + 8x² − 2x − 3x² − 12x + 3 = 2x³ + 5x² − 14x + 3", b: "3(x³ − 8) = 3(x − 2)(x² + 2x + 4)", c: "x² − (y² − 2y + 1) = x² − (y − 1)² = (x − y + 1)(x + y − 1)", d: "(x − 3)(x + 3)/[(x + 3)(x − 2)] × (x − 2)/(x − 3) = 1; x ≠ −3; 2; 3", e: "49 &lt; 50 &lt; 64, dus √49 &lt; √50 &lt; √64: tussen 7 en 8" }
+      6: { a: "2x³ + 8x² − 2x − 3x² − 12x + 3 = 2x³ + 5x² − 14x + 3", b: "3(x³ − 8) = 3(x − 2)(x² + 2x + 4)", c: "x² − (y² − 2y + 1) = x² − (y − 1)² = (x − y + 1)(x + y − 1)", d: "(x − 3)(x + 3)/[(x + 3)(x − 2)] × (x − 2)/(x − 3) = 1; x ≠ −3; 2; 3", e: "64 &lt; 70 &lt; 81, dus √64 &lt; √70 &lt; √81: tussen 8 en 9" }
     }
   }
 });

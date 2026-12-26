@@ -7,7 +7,7 @@ MathMagician.registerChapter(12, {
       id: 1200,
       chapter: 12,
       name: "Proofs & conjectures",
-      fullName: "Formal proofs in Euclidean geometry — circle geometry introduction",
+      fullName: "Formal proofs in Euclidean geometry",
       lesson: {
         heading: "Formal proofs and geometric conjectures",
         sub: "Chapter 12 · Topic 1",
@@ -51,6 +51,7 @@ MathMagician.registerChapter(12, {
 <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":170,"pts":{"B":[2,4],"A":[8,4],"C":[0.55,0],"D":[8,0],"E":[3.4,2],"F":[8,2]},"seg":[["B","A","ac"],["C","D","ac"],["B","E"],["E","C"],["E","F","mu dash"]],"par":[["B","A",1],["C","D",1],["E","F",1]],"ang":[["A","B","E","55°","gn",18],["D","C","E","35°","or",22]],"ra":[["B","E","C"]],"lab":{"E":"w","F":"e"},"cap":"Draw EF ∥ AB ∥ CD through E"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Angles with x: AB ∥ CD</div><div class="mf-fig" data-fig='{"t":"geo","w":260,"h":190,"pts":{"A":[0,4],"B":[8,4],"C":[0,1],"D":[8,1],"G":[4.53,4],"H":[4,1],"E":[4.88,6],"F":[3.65,-1]},"seg":[["A","B"],["C","D"],["E","F","ac"]],"par":[["A","G",1],["C","H",1]],"ang":[["B","G","E","p","gn",16],["D","H","G","q","or",16]],"nolab":[],"lab":{"A":"w","B":"e","C":"w","D":"e","G":"nw","H":"nw","E":"n","F":"s"}}'></div><div class="example-step"><span class="step-num">1</span><span>Decide first whether the angles are equal or add up to 180°.</span></div><div class="example-step"><span class="step-num">2</span><span>Corresponding angles are equal. If p = 4x − 15° and q = 2x + 25°, then 4x − 15° = 2x + 25°, so x = 20° and both angles are 65°.</span></div><div class="example-step"><span class="step-num">3</span><span>Co-interior angles add up to 180°. If they are 2x + 20° and 3x + 10°, then 5x + 30° = 180°, so x = 30° and the angles are 80° and 100°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Angle Relationship Explorer</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a known angle and select its relationship — find the related angle with the correct geometric reason.</p>
@@ -120,14 +121,14 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "mc",
-          text: "AB ∥ CD. A transversal cuts them, making ∠1 = 70° (co-interior with ∠2). Then ∠2 =",
+          text: "AB ∥ CD. A transversal cuts them, making ∠1 = 70° (co-interior with ∠2). Then ∠2 =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":200,\"pts\":{\"A\":[0,4],\"B\":[8,4],\"C\":[0,1],\"D\":[8,1],\"G\":[4.53,4],\"H\":[4,1],\"E\":[4.88,6],\"F\":[3.65,-1]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\",\"ac\"]],\"par\":[[\"A\",\"G\",1],[\"C\",\"H\",1]],\"ang\":[[\"A\",\"G\",\"H\",\"1\",\"gn\",16],[\"C\",\"H\",\"G\",\"2\",\"or\",16]],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"w\",\"D\":\"e\",\"G\":\"se\",\"H\":\"se\",\"E\":\"n\",\"F\":\"s\"},\"nolab\":[\"E\",\"F\",\"G\",\"H\"]}'></div>",
           options: ["70°", "110°", "90°", "35°"],
           answer: 1,
           topic: "Proofs & conjectures"
         },
         {
           type: "mc",
-          text: "Two lines intersect. One angle is 43°. The vertically opposite angle is:",
+          text: "Two lines intersect. One angle is 43°. The vertically opposite angle is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":140,\"pts\":{\"A\":[0,0.4],\"B\":[8,3.6],\"C\":[0,3.6],\"D\":[8,0.4],\"O\":[4,2]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"]],\"ang\":[[\"D\",\"O\",\"B\",\"43°\",\"gn\",26],[\"C\",\"O\",\"A\",\"?\",\"or\",26]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"O\"]}'></div>",
           options: ["137°", "47°", "43°", "90°"],
           answer: 2,
           topic: "Proofs & conjectures"
@@ -141,21 +142,21 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "mc",
-          text: "In △ABC, ∠A = 50°, ∠B = 70°. The exterior angle at C is:",
+          text: "In △ABC, ∠A = 50°, ∠B = 70°. The exterior angle at C is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":180,\"pts\":{\"A\":[2.2,3.8],\"B\":[0.82,0],\"C\":[6.73,0],\"D\":[9,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"C\"],[\"B\",\"D\"]],\"ang\":[[\"B\",\"A\",\"C\",\"50°\",\"gn\",16],[\"C\",\"B\",\"A\",\"70°\",\"or\",16],[\"A\",\"C\",\"D\",\"?\",\"ac\",16]],\"nolab\":[\"D\"],\"lab\":{\"A\":\"n\",\"B\":\"sw\",\"C\":\"s\"}}'></div>",
           options: ["60°", "120°", "180°", "110°"],
           answer: 1,
           topic: "Proofs & conjectures"
         },
         {
           type: "input",
-          text: "AB ∥ CD. Transversal EF cuts AB at G and CD at H, with ∠AGE = 128°. Find ∠GHD.",
+          text: "AB ∥ CD. Transversal EF cuts AB at G and CD at H, with ∠AGE = 128°. Find ∠GHD.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":200,\"pts\":{\"A\":[0,4],\"B\":[8,4],\"C\":[0,1],\"D\":[8,1],\"G\":[4.53,4],\"H\":[4,1],\"E\":[4.88,6],\"F\":[3.65,-1]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\",\"ac\"]],\"par\":[[\"A\",\"G\",1],[\"C\",\"H\",1]],\"ang\":[[\"A\",\"G\",\"E\",\"128°\",\"gn\",13],[\"G\",\"H\",\"D\",\"?\",\"or\",14]],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"w\",\"D\":\"e\",\"G\":\"se\",\"H\":\"se\",\"E\":\"n\",\"F\":\"s\"},\"nolab\":[]}'></div>",
           answer: "52",
           altAnswers: ["52°"],
           topic: "Proofs & conjectures"
         },
         {
           type: "input",
-          text: "AB ∥ CD. Transversal EF cuts AB at G and CD at H, so that ∠AGH = (3x + 10)° and ∠GHC = (2x + 30)° are co-interior angles. Find x.",
+          text: "AB ∥ CD. Transversal EF cuts AB at G and CD at H, so that ∠AGH = (3x + 10)° and ∠GHC = (2x + 30)° are co-interior angles. Find x.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":200,\"pts\":{\"A\":[0,4],\"B\":[8,4],\"C\":[0,1],\"D\":[8,1],\"G\":[4.53,4],\"H\":[4,1],\"E\":[4.88,6],\"F\":[3.65,-1]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\",\"ac\"]],\"par\":[[\"A\",\"G\",1],[\"C\",\"H\",1]],\"ang\":[[\"A\",\"G\",\"H\",\"\",\"gn\",16],[\"C\",\"H\",\"G\",\"\",\"or\",16]],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"w\",\"D\":\"e\",\"G\":\"se\",\"H\":\"se\",\"E\":\"n\",\"F\":\"s\"},\"nolab\":[],\"txt\":[[3.75,3.05,\"3x + 10°\",\"gn\",\"end\"],[3.35,1.5,\"2x + 30°\",\"or\",\"end\"]]}'></div>",
           answer: "28",
           topic: "Proofs & conjectures"
         }
@@ -199,13 +200,15 @@ MathMagician.registerChapter(12, {
             PQ = SR (given)<br>
             ∠PQS = ∠RSQ (alternate angles, PQ ∥ SR)<br>
             QS = SQ (common side)<br>
-            ∴ △PQS ≅ △RSQ (SAS)<br>
+            ∴ △PQS ≡ △RSQ (SAS)<br>
             ∴ PS = QR and PS ∥ QR (from congruent triangles)<br>
             ∴ PQRS is a parallelogram (both pairs of opposite sides equal and parallel)</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":150,"pts":{"P":[0,0],"Q":[5,0],"R":[6.5,3],"S":[1.5,3]},"poly":[["P","Q","R","S","fl"]],"seg":[["P","Q"],["Q","R"],["R","S"],["S","P"],["Q","S","ac"]],"par":[["P","Q",1],["S","R",1]],"tick":[["P","Q",1],["S","R",1]],"ang":[["P","Q","S","","gn",18],["R","S","Q","","gn",18]],"cap":"PQ = SR and PQ ∥ SR; diagonal QS makes two congruent triangles"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Use a property to find x: ABCD is a parallelogram</div><div class="example-step"><span class="step-num">1</span><span>Opposite sides are equal. If AB = 4x − 1 and DC = 2x + 9, then 4x − 1 = 2x + 9, so x = 5 and AB = DC = 19.</span></div><div class="example-step"><span class="step-num">2</span><span>Angles next to each other are co-interior. If ∠A = 3x + 20° and ∠B = 2x + 10°, then 5x + 30° = 180°, so x = 30°. ∠A = 110° and ∠B = 70°.</span></div><div class="example-step"><span class="step-num">3</span><span>In the same way, congruent triangles have equal sides, and the diagonals of a parallelogram are cut into equal halves.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two angle bisectors: in △ABC, ∠A = 64°, and the bisectors of ∠B and ∠C meet at I</div><div class="mf-fig" data-fig='{"t":"geo","w":240,"h":180,"pts":{"B":[0,0],"C":[8,0],"A":[3.4,5.6],"I":[3.62,2.05]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C"],["C","A"],["B","I","ac"],["C","I","ac"]],"ang":[["B","A","C","64°","gn",16]],"lab":{"A":"n","B":"sw","C":"se","I":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>You do not need ∠B and ∠C separately. Together they are 180° − 64° = 116°.</span></div><div class="example-step"><span class="step-num">2</span><span>The bisectors halve both angles, so ∠IBC + ∠ICB = 116° ÷ 2 = 58°.</span></div><div class="example-step"><span class="step-num">3</span><span>In △BIC: ∠BIC = 180° − 58° = 122°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Parallelogram Angle Finder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter one angle in a parallelogram — find all four angles and state the reasons.</p>
@@ -254,7 +257,7 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "mc",
-          text: "In parallelogram ABCD, the diagonals AC and BD intersect at E. Which of these is NOT necessarily true?",
+          text: "In parallelogram ABCD, the diagonals AC and BD intersect at E. Which of these is NOT necessarily true?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[7.6,3.2],\"D\":[1.6,3.2],\"E\":[3.8,1.6]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\",\"ln\",null,null],[\"D\",\"A\",\"ln\",null,null],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"ac\"]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]],\"lab\":{\"E\":\"n\"}}'></div>",
           options: ["AE = CE", "BE = DE", "AC = BD", "∠AEB = ∠CED"],
           answer: 2,
           topic: "Proving parallelogram properties"
@@ -282,17 +285,17 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "input",
-          text: "In parallelogram ABCD, ∠A = (2x + 15)° and ∠B = (3x − 5)° are co-interior (consecutive) angles. Find x.",
+          text: "In parallelogram ABCD, ∠A = (2x + 15)° and ∠B = (3x − 5)° are co-interior (consecutive) angles. Find x.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[7.6,3.2],\"D\":[1.6,3.2]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\",\"ln\",null,null],[\"D\",\"A\",\"ln\",null,null]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]],\"ang\":[[\"B\",\"A\",\"D\",\"\",\"gn\",16],[\"C\",\"B\",\"A\",\"\",\"or\",14]],\"txt\":[[1.05,0.4,\"2x + 15°\",\"gn\",\"start\"],[5.4,0.65,\"3x − 5°\",\"or\",\"end\"]]}'></div>",
           answer: "34",
           topic: "Proving parallelogram properties"
         },
         {
           type: "input",
-          text: "Quadrilateral PQRS has PQ = 3x − 2, QR = 2x + 6, RS = x + 14, SP = 4x − 10. Given that PQRS is a parallelogram (so PQ = RS and QR = SP), find x.",
+          text: "Quadrilateral PQRS has PQ = 3x − 2, QR = 2x + 6, RS = x + 14, SP = 4x − 10. Given that PQRS is a parallelogram (so PQ = RS and QR = SP), find x.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":350,\"h\":200,\"pad\":56,\"pts\":{\"P\":[0,0],\"Q\":[6,0],\"R\":[7.6,3.2],\"S\":[1.6,3.2]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\",\"ln\",null,\"3x − 2\"],[\"Q\",\"R\",\"ln\",null,\"2x + 6\"],[\"R\",\"S\",\"ln\",null,\"x + 14\"],[\"S\",\"P\",\"ln\",null,\"4x − 10\"]],\"par\":[]}'></div>",
           answer: "8",
           topic: "Proving parallelogram properties"
         },
-        { type: "input", text: "ABCD is a parallelogram. The bisectors of ∠A and ∠B meet at P. Find ∠APB. (°)", answer: "90", topic: "Proving parallelogram properties" },
+        { type: "input", text: "ABCD is a parallelogram. The bisectors of ∠A and ∠B meet at P. Find ∠APB. (°)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":180,\"pts\":{\"A\":[0,0],\"B\":[7,0],\"C\":[8.69,3.63],\"D\":[1.69,3.63],\"P\":[4.98,3.17]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"P\",\"ac\"],[\"B\",\"P\",\"hl\"]],\"ang\":[[\"B\",\"A\",\"P\",\"\",\"gn\",22],[\"P\",\"A\",\"D\",\"\",\"gn\",26],[\"P\",\"B\",\"A\",\"\",\"or\",14],[\"C\",\"B\",\"P\",\"\",\"or\",18]],\"lab\":{\"P\":\"s\"}}'></div>", answer: "90", topic: "Proving parallelogram properties" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":150,\"pts\":{\"A\":[0,0],\"B\":[5,0],\"C\":[6.5,3],\"D\":[1.5,3],\"O\":[3.25,1.5]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"ac\"]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1]],\"lab\":{\"O\":\"s\"}}'></div>ABCD is a parallelogram with diagonals meeting at O. Prove that the diagonals bisect each other (AO = OC and BO = OD).", answer: "proof", steps: [{"s":"AB = DC","r":"oppsides"},{"s":"∠BAO = ∠DCO","r":"alt"},{"s":"∠ABO = ∠CDO","r":"alt"},{"s":"△AOB ≡ △COD","r":"AAS","d":[0,1,2]},{"s":"AO = OC and BO = OD","r":"congr","d":[3]}], extra: ["AO = BO","∠AOB = 90°"], reasons: ["oppsides","alt","corr","vertopp","AAS","SAS","SSS","congr","given"], topic: "Proving parallelogram properties" }
       ]
     },
@@ -425,11 +428,11 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "input",
-          text: "Right triangles ABC and DEF are congruent by RHS (right angles at B and E). The hypotenuses AC = DF = 13, and AB = 5. Use the Theorem of Pythagoras in △ABC to find BC, and hence state EF.",
+          text: "Right triangles ABC and DEF are congruent by RHS (right angles at B and E). The hypotenuses AC = DF = 13, and AB = 5. Use the Theorem of Pythagoras in △ABC to find BC, and hence state EF.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":310,\"h\":170,\"pts\":{\"A\":[0,5],\"B\":[0,0],\"C\":[12,0],\"D\":[16,5],\"E\":[16,0],\"F\":[28,0]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"],[\"D\",\"E\",\"F\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"5\"],[\"B\",\"C\"],[\"A\",\"C\",\"ln\",null,\"13\"],[\"D\",\"E\"],[\"E\",\"F\"],[\"D\",\"F\",\"ln\",null,\"13\"]],\"ra\":[[\"A\",\"B\",\"C\"],[\"D\",\"E\",\"F\"]],\"lab\":{\"A\":\"n\",\"B\":\"sw\",\"C\":\"s\",\"D\":\"n\",\"E\":\"s\",\"F\":\"se\"}}'></div>",
           answer: "12",
           topic: "Congruency proofs"
         },
-        { type: "input", text: "ABCD is a rhombus with ∠ABC = 70°. Find ∠BAC. (°)", answer: "55", topic: "Congruency proofs" },
+        { type: "input", text: "ABCD is a rhombus with ∠ABC = 70°. Find ∠BAC. (°)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":200,\"pts\":{\"A\":[1.37,3.76],\"B\":[0,0],\"C\":[4,0],\"D\":[5.37,3.76]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"]],\"tick\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"ang\":[[\"C\",\"B\",\"A\",\"70°\",\"gn\",16],[\"B\",\"A\",\"C\",\"?\",\"or\",20]]}'></div>", answer: "55", topic: "Congruency proofs" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":180,\"pts\":{\"O\":[0,0],\"A\":[-3,1.5],\"B\":[3,-1.5],\"C\":[-2,-1.8],\"D\":[2,1.8]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"A\",\"C\",\"ac\"],[\"D\",\"B\",\"ac\"]],\"tick\":[[\"A\",\"O\",1],[\"O\",\"B\",1],[\"C\",\"O\",2],[\"O\",\"D\",2]],\"lab\":{\"O\":\"n\"}}'></div>AB and CD bisect each other at O. Prove that △AOC ≡ △BOD and that AC ∥ DB.", answer: "proof", steps: [{"s":"AO = OB","r":"given"},{"s":"CO = OD","r":"given"},{"s":"∠AOC = ∠BOD","r":"vertopp"},{"s":"△AOC ≡ △BOD","r":"SAS","d":[0,1,2]},{"s":"∠CAO = ∠DBO","r":"congr","d":[3]},{"s":"AC ∥ DB","r":"altconv","d":[4]}], extra: ["AC = AO","∠AOC = ∠AOD"], reasons: ["given","vertopp","SAS","SSS","AAS","congr","alt","altconv","strline"], topic: "Congruency proofs" }
       ]
     },
@@ -515,13 +518,13 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "input",
-          text: "EFGH is a parallelogram with EF = 24. M is on EF and N is on GH such that EM = GN = 9. Find MF (the remaining part of EF).",
+          text: "EFGH is a parallelogram with EF = 24. M is on EF and N is on GH such that EM = GN = 9. Find MF (the remaining part of EF).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":160,\"pts\":{\"E\":[0,0],\"F\":[6,0],\"G\":[7.6,3.2],\"H\":[1.6,3.2],\"M\":[2.25,0],\"N\":[5.35,3.2]},\"poly\":[[\"E\",\"F\",\"G\",\"H\",\"fl\"]],\"seg\":[[\"E\",\"F\",\"ln\",null,null],[\"F\",\"G\",\"ln\",null,null],[\"G\",\"H\",\"ln\",null,null],[\"H\",\"E\",\"ln\",null,null],[\"M\",\"H\",\"ac\"],[\"F\",\"N\",\"ac\"]],\"par\":[[\"E\",\"F\",1],[\"H\",\"G\",1],[\"E\",\"H\",2],[\"F\",\"G\",2]],\"lab\":{\"M\":\"s\",\"N\":\"n\"},\"tick\":[[\"E\",\"M\"],[\"G\",\"N\"]]}'></div>",
           answer: "15",
           topic: "Mixed riders with quadrilaterals"
         },
         {
           type: "input",
-          text: "PQRS is a parallelogram with diagonals intersecting at O, so PO = OR. If PO = 2x + 3 and OR = 5x − 9, find the length of the full diagonal PR.",
+          text: "PQRS is a parallelogram with diagonals intersecting at O, so PO = OR. If PO = 2x + 3 and OR = 5x − 9, find the length of the full diagonal PR.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":180,\"pts\":{\"P\":[0,0],\"Q\":[6,0],\"R\":[7.6,3.2],\"S\":[1.6,3.2],\"O\":[3.8,1.6]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\",\"ln\",null,null],[\"Q\",\"R\",\"ln\",null,null],[\"R\",\"S\",\"ln\",null,null],[\"S\",\"P\",\"ln\",null,null],[\"P\",\"R\",\"ac\"],[\"Q\",\"S\",\"mu dash\"]],\"par\":[[\"P\",\"Q\",1],[\"S\",\"R\",1],[\"P\",\"S\",2],[\"Q\",\"R\",2]],\"lab\":{\"O\":\"s\"},\"txt\":[[3,0.7,\"2x + 3\",\"ac\"],[4.6,2.55,\"5x − 9\",\"ac\"]]}'></div>",
           answer: "22",
           topic: "Mixed riders with quadrilaterals"
         },
@@ -571,8 +574,8 @@ MathMagician.registerChapter(12, {
       },
       2: {
         a: "AO=CO (given bisect); BO=DO (given bisect); ∠AOB=∠COD (vert opp angles)",
-        b: "SAS → △AOB≅△COD → AB=CD and AB∥CD",
-        c: "Similarly △AOD≅△COB (SAS) → AD=BC"
+        b: "SAS → △AOB≡△COD → AB=CD and AB∥CD",
+        c: "Similarly △AOD≡△COB (SAS) → AD=BC"
       },
       3: {
         a: "PT = ½PQ; SU = ½SR",

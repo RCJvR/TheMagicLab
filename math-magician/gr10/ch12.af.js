@@ -7,7 +7,7 @@ MathMagician.registerChapter(12, {
       id: 1200,
       chapter: 12,
       name: "Bewyse & vermoedens",
-      fullName: "Formele bewyse in Euklidiese meetkunde — inleiding tot sirkelmeetkunde",
+      fullName: "Formele bewyse in Euklidiese meetkunde",
       lesson: {
         heading: "Formele bewyse en meetkundige vermoedens",
         sub: "Hoofstuk 12 · Onderwerp 1",
@@ -51,6 +51,7 @@ MathMagician.registerChapter(12, {
 <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":170,"pts":{"B":[2,4],"A":[8,4],"C":[0.55,0],"D":[8,0],"E":[3.4,2],"F":[8,2]},"seg":[["B","A","ac"],["C","D","ac"],["B","E"],["E","C"],["E","F","mu dash"]],"par":[["B","A",1],["C","D",1],["E","F",1]],"ang":[["A","B","E","55°","gn",18],["D","C","E","35°","or",22]],"ra":[["B","E","C"]],"lab":{"E":"w","F":"e"},"cap":"Trek EF ∥ AB ∥ CD deur E"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Hoeke met x: AB ∥ CD</div><div class="mf-fig" data-fig='{"t":"geo","w":260,"h":190,"pts":{"A":[0,4],"B":[8,4],"C":[0,1],"D":[8,1],"G":[4.53,4],"H":[4,1],"E":[4.88,6],"F":[3.65,-1]},"seg":[["A","B"],["C","D"],["E","F","ac"]],"par":[["A","G",1],["C","H",1]],"ang":[["B","G","E","p","gn",16],["D","H","G","q","or",16]],"nolab":[],"lab":{"A":"w","B":"e","C":"w","D":"e","G":"nw","H":"nw","E":"n","F":"s"}}'></div><div class="example-step"><span class="step-num">1</span><span>Besluit eers of die hoeke gelyk is en of hulle optel tot 180°.</span></div><div class="example-step"><span class="step-num">2</span><span>Ooreenkomstige hoeke is gelyk. As p = 4x − 15° en q = 2x + 25°, dan is 4x − 15° = 2x + 25°, dus x = 20° en albei hoeke is 65°.</span></div><div class="example-step"><span class="step-num">3</span><span>Ko-binnehoeke tel op tot 180°. As hulle 2x + 20° en 3x + 10° is, dan is 5x + 30° = 180°, dus x = 30° en die hoeke is 80° en 100°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Hoekverwantskap-Verkenner</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n bekende hoek in en kies sy verwantskap — vind die verwante hoek met die korrekte meetkundige rede.</p>
@@ -120,14 +121,14 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "mc",
-          text: "AB ∥ CD. 'n Transversaal sny hulle, met ∠1 = 70° (ko-intern met ∠2). Dan is ∠2 =",
+          text: "AB ∥ CD. 'n Transversaal sny hulle, met ∠1 = 70° (ko-intern met ∠2). Dan is ∠2 =<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":200,\"pts\":{\"A\":[0,4],\"B\":[8,4],\"C\":[0,1],\"D\":[8,1],\"G\":[4.53,4],\"H\":[4,1],\"E\":[4.88,6],\"F\":[3.65,-1]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\",\"ac\"]],\"par\":[[\"A\",\"G\",1],[\"C\",\"H\",1]],\"ang\":[[\"A\",\"G\",\"H\",\"1\",\"gn\",16],[\"C\",\"H\",\"G\",\"2\",\"or\",16]],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"w\",\"D\":\"e\",\"G\":\"se\",\"H\":\"se\",\"E\":\"n\",\"F\":\"s\"},\"nolab\":[\"E\",\"F\",\"G\",\"H\"]}'></div>",
           options: ["70°", "110°", "90°", "35°"],
           answer: 1,
           topic: "Bewyse & vermoedens"
         },
         {
           type: "mc",
-          text: "Twee lyne sny mekaar. Een hoek is 43°. Die vertikaal oorstaande hoek is:",
+          text: "Twee lyne sny mekaar. Een hoek is 43°. Die vertikaal oorstaande hoek is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":140,\"pts\":{\"A\":[0,0.4],\"B\":[8,3.6],\"C\":[0,3.6],\"D\":[8,0.4],\"O\":[4,2]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"]],\"ang\":[[\"D\",\"O\",\"B\",\"43°\",\"gn\",26],[\"C\",\"O\",\"A\",\"?\",\"or\",26]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"O\"]}'></div>",
           options: ["137°", "47°", "43°", "90°"],
           answer: 2,
           topic: "Bewyse & vermoedens"
@@ -141,21 +142,21 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "mc",
-          text: "In △ABC, ∠A = 50°, ∠B = 70°. Die buitehoek by C is:",
+          text: "In △ABC, ∠A = 50°, ∠B = 70°. Die buitehoek by C is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":180,\"pts\":{\"A\":[2.2,3.8],\"B\":[0.82,0],\"C\":[6.73,0],\"D\":[9,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"C\"],[\"B\",\"D\"]],\"ang\":[[\"B\",\"A\",\"C\",\"50°\",\"gn\",16],[\"C\",\"B\",\"A\",\"70°\",\"or\",16],[\"A\",\"C\",\"D\",\"?\",\"ac\",16]],\"nolab\":[\"D\"],\"lab\":{\"A\":\"n\",\"B\":\"sw\",\"C\":\"s\"}}'></div>",
           options: ["60°", "120°", "180°", "110°"],
           answer: 1,
           topic: "Bewyse & vermoedens"
         },
         {
           type: "input",
-          text: "AB ∥ CD. Transversaal EF sny AB by G en CD by H, met ∠AGE = 128°. Bepaal ∠GHD.",
+          text: "AB ∥ CD. Transversaal EF sny AB by G en CD by H, met ∠AGE = 128°. Bepaal ∠GHD.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":200,\"pts\":{\"A\":[0,4],\"B\":[8,4],\"C\":[0,1],\"D\":[8,1],\"G\":[4.53,4],\"H\":[4,1],\"E\":[4.88,6],\"F\":[3.65,-1]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\",\"ac\"]],\"par\":[[\"A\",\"G\",1],[\"C\",\"H\",1]],\"ang\":[[\"A\",\"G\",\"E\",\"128°\",\"gn\",13],[\"G\",\"H\",\"D\",\"?\",\"or\",14]],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"w\",\"D\":\"e\",\"G\":\"se\",\"H\":\"se\",\"E\":\"n\",\"F\":\"s\"},\"nolab\":[]}'></div>",
           answer: "52",
           altAnswers: ["52°"],
           topic: "Bewyse & vermoedens"
         },
         {
           type: "input",
-          text: "AB ∥ CD. Transversaal EF sny AB by G en CD by H, sodat ∠AGH = (3x + 10)° en ∠GHC = (2x + 30)° ko-interne hoeke is. Bepaal x.",
+          text: "AB ∥ CD. Transversaal EF sny AB by G en CD by H, sodat ∠AGH = (3x + 10)° en ∠GHC = (2x + 30)° ko-interne hoeke is. Bepaal x.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":260,\"h\":200,\"pts\":{\"A\":[0,4],\"B\":[8,4],\"C\":[0,1],\"D\":[8,1],\"G\":[4.53,4],\"H\":[4,1],\"E\":[4.88,6],\"F\":[3.65,-1]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\",\"ac\"]],\"par\":[[\"A\",\"G\",1],[\"C\",\"H\",1]],\"ang\":[[\"A\",\"G\",\"H\",\"\",\"gn\",16],[\"C\",\"H\",\"G\",\"\",\"or\",16]],\"lab\":{\"A\":\"w\",\"B\":\"e\",\"C\":\"w\",\"D\":\"e\",\"G\":\"se\",\"H\":\"se\",\"E\":\"n\",\"F\":\"s\"},\"nolab\":[],\"txt\":[[3.75,3.05,\"3x + 10°\",\"gn\",\"end\"],[3.35,1.5,\"2x + 30°\",\"or\",\"end\"]]}'></div>",
           answer: "28",
           topic: "Bewyse & vermoedens"
         }
@@ -199,13 +200,15 @@ MathMagician.registerChapter(12, {
             PQ = SR (gegee)<br>
             ∠PQS = ∠RSQ (verwisselende hoeke, PQ ∥ SR)<br>
             QS = SQ (gemeenskaplike sy)<br>
-            ∴ △PQS ≅ △RSQ (SHS)<br>
+            ∴ △PQS ≡ △RSQ (SHS)<br>
             ∴ PS = QR en PS ∥ QR (uit kongruente driehoeke)<br>
             ∴ PQRS is 'n parallelogram (albei pare oorstaande sye gelyk en ewewydig)</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":150,"pts":{"P":[0,0],"Q":[5,0],"R":[6.5,3],"S":[1.5,3]},"poly":[["P","Q","R","S","fl"]],"seg":[["P","Q"],["Q","R"],["R","S"],["S","P"],["Q","S","ac"]],"par":[["P","Q",1],["S","R",1]],"tick":[["P","Q",1],["S","R",1]],"ang":[["P","Q","S","","gn",18],["R","S","Q","","gn",18]],"cap":"PQ = SR en PQ ∥ SR; hoeklyn QS vorm twee kongruente driehoeke"}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Gebruik ’n eienskap om x te bepaal: ABCD is ’n parallelogram</div><div class="example-step"><span class="step-num">1</span><span>Teenoorstaande sye is gelyk. As AB = 4x − 1 en DC = 2x + 9, dan is 4x − 1 = 2x + 9, dus x = 5 en AB = DC = 19.</span></div><div class="example-step"><span class="step-num">2</span><span>Hoeke langs mekaar is ko-binnehoeke. As ∠A = 3x + 20° en ∠B = 2x + 10°, dan is 5x + 30° = 180°, dus x = 30°. ∠A = 110° en ∠B = 70°.</span></div><div class="example-step"><span class="step-num">3</span><span>Net so het kongruente driehoeke gelyke sye, en word die hoeklyne van ’n parallelogram in gelyke helftes gedeel.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee hoekhalveerlyne: in △ABC is ∠A = 64°, en die halveerlyne van ∠B en ∠C ontmoet by I</div><div class="mf-fig" data-fig='{"t":"geo","w":240,"h":180,"pts":{"B":[0,0],"C":[8,0],"A":[3.4,5.6],"I":[3.62,2.05]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C"],["C","A"],["B","I","ac"],["C","I","ac"]],"ang":[["B","A","C","64°","gn",16]],"lab":{"A":"n","B":"sw","C":"se","I":"n"}}'></div><div class="example-step"><span class="step-num">1</span><span>Jy het nie ∠B en ∠C afsonderlik nodig nie. Saam is hulle 180° − 64° = 116°.</span></div><div class="example-step"><span class="step-num">2</span><span>Die halveerlyne halveer albei hoeke, dus ∠IBC + ∠ICB = 116° ÷ 2 = 58°.</span></div><div class="example-step"><span class="step-num">3</span><span>In △BIC: ∠BIC = 180° − 58° = 122°.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Parallelogram-Hoekvinder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer een hoek in 'n parallelogram in — vind al vier hoeke en gee die redes.</p>
@@ -254,7 +257,7 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "mc",
-          text: "In parallelogram ABCD sny die diagonale AC en BD mekaar by E. Watter van hierdie is NIE noodwendig waar nie?",
+          text: "In parallelogram ABCD sny die diagonale AC en BD mekaar by E. Watter van hierdie is NIE noodwendig waar nie?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[7.6,3.2],\"D\":[1.6,3.2],\"E\":[3.8,1.6]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\",\"ln\",null,null],[\"D\",\"A\",\"ln\",null,null],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"ac\"]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]],\"lab\":{\"E\":\"n\"}}'></div>",
           options: ["AE = CE", "BE = DE", "AC = BD", "∠AEB = ∠CED"],
           answer: 2,
           topic: "Bewys van parallelogram-eienskappe"
@@ -282,17 +285,17 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "input",
-          text: "In parallelogram ABCD is ∠A = (2x + 15)° en ∠B = (3x − 5)° ko-interne (opeenvolgende) hoeke. Bepaal x.",
+          text: "In parallelogram ABCD is ∠A = (2x + 15)° en ∠B = (3x − 5)° ko-interne (opeenvolgende) hoeke. Bepaal x.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[6,0],\"C\":[7.6,3.2],\"D\":[1.6,3.2]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"C\",\"D\",\"ln\",null,null],[\"D\",\"A\",\"ln\",null,null]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1],[\"A\",\"D\",2],[\"B\",\"C\",2]],\"ang\":[[\"B\",\"A\",\"D\",\"\",\"gn\",16],[\"C\",\"B\",\"A\",\"\",\"or\",14]],\"txt\":[[1.05,0.4,\"2x + 15°\",\"gn\",\"start\"],[5.4,0.65,\"3x − 5°\",\"or\",\"end\"]]}'></div>",
           answer: "34",
           topic: "Bewys van parallelogram-eienskappe"
         },
         {
           type: "input",
-          text: "Vierhoek PQRS het PQ = 3x − 2, QR = 2x + 6, RS = x + 14, SP = 4x − 10. Gegee dat PQRS 'n parallelogram is (dus PQ = RS en QR = SP), bepaal x.",
+          text: "Vierhoek PQRS het PQ = 3x − 2, QR = 2x + 6, RS = x + 14, SP = 4x − 10. Gegee dat PQRS 'n parallelogram is (dus PQ = RS en QR = SP), bepaal x.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":350,\"h\":200,\"pad\":56,\"pts\":{\"P\":[0,0],\"Q\":[6,0],\"R\":[7.6,3.2],\"S\":[1.6,3.2]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\",\"ln\",null,\"3x − 2\"],[\"Q\",\"R\",\"ln\",null,\"2x + 6\"],[\"R\",\"S\",\"ln\",null,\"x + 14\"],[\"S\",\"P\",\"ln\",null,\"4x − 10\"]],\"par\":[]}'></div>",
           answer: "8",
           topic: "Bewys van parallelogram-eienskappe"
         },
-        { type: "input", text: "ABCD is 'n parallelogram. Die halveerlyne van ∠A en ∠B sny by P. Bereken ∠APB. (°)", answer: "90", topic: "Bewys van parallelogram-eienskappe" },
+        { type: "input", text: "ABCD is 'n parallelogram. Die halveerlyne van ∠A en ∠B sny by P. Bereken ∠APB. (°)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":180,\"pts\":{\"A\":[0,0],\"B\":[7,0],\"C\":[8.69,3.63],\"D\":[1.69,3.63],\"P\":[4.98,3.17]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"P\",\"ac\"],[\"B\",\"P\",\"hl\"]],\"ang\":[[\"B\",\"A\",\"P\",\"\",\"gn\",22],[\"P\",\"A\",\"D\",\"\",\"gn\",26],[\"P\",\"B\",\"A\",\"\",\"or\",14],[\"C\",\"B\",\"P\",\"\",\"or\",18]],\"lab\":{\"P\":\"s\"}}'></div>", answer: "90", topic: "Bewys van parallelogram-eienskappe" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":150,\"pts\":{\"A\":[0,0],\"B\":[5,0],\"C\":[6.5,3],\"D\":[1.5,3],\"O\":[3.25,1.5]},\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"],[\"B\",\"D\",\"ac\"]],\"par\":[[\"A\",\"B\",1],[\"D\",\"C\",1]],\"lab\":{\"O\":\"s\"}}'></div>ABCD is 'n parallelogram met hoeklyne wat by O sny. Bewys dat die hoeklyne mekaar halveer (AO = OC en BO = OD).", answer: "proof", steps: [{"s":"AB = DC","r":"oppsides"},{"s":"∠BAO = ∠DCO","r":"alt"},{"s":"∠ABO = ∠CDO","r":"alt"},{"s":"△AOB ≡ △COD","r":"AAS","d":[0,1,2]},{"s":"AO = OC en BO = OD","r":"congr","d":[3]}], extra: ["AO = BO","∠AOB = 90°"], reasons: ["oppsides","alt","corr","vertopp","AAS","SAS","SSS","congr","given"], topic: "Bewys van parallelogram-eienskappe" }
       ]
     },
@@ -425,11 +428,11 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "input",
-          text: "Regte driehoeke ABC en DEF is kongruent volgens RSS (regte hoeke by B en E). Die skuinssye AC = DF = 13, en AB = 5. Gebruik die Stelling van Pythagoras in △ABC om BC te bepaal, en gee dan EF.",
+          text: "Regte driehoeke ABC en DEF is kongruent volgens RSS (regte hoeke by B en E). Die skuinssye AC = DF = 13, en AB = 5. Gebruik die Stelling van Pythagoras in △ABC om BC te bepaal, en gee dan EF.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":310,\"h\":170,\"pts\":{\"A\":[0,5],\"B\":[0,0],\"C\":[12,0],\"D\":[16,5],\"E\":[16,0],\"F\":[28,0]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"],[\"D\",\"E\",\"F\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"5\"],[\"B\",\"C\"],[\"A\",\"C\",\"ln\",null,\"13\"],[\"D\",\"E\"],[\"E\",\"F\"],[\"D\",\"F\",\"ln\",null,\"13\"]],\"ra\":[[\"A\",\"B\",\"C\"],[\"D\",\"E\",\"F\"]],\"lab\":{\"A\":\"n\",\"B\":\"sw\",\"C\":\"s\",\"D\":\"n\",\"E\":\"s\",\"F\":\"se\"}}'></div>",
           answer: "12",
           topic: "Kongruensiebewyse"
         },
-        { type: "input", text: "ABCD is 'n ruit met ∠ABC = 70°. Bereken ∠BAC. (°)", answer: "55", topic: "Kongruensiebewyse" },
+        { type: "input", text: "ABCD is 'n ruit met ∠ABC = 70°. Bereken ∠BAC. (°)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":200,\"pts\":{\"A\":[1.37,3.76],\"B\":[0,0],\"C\":[4,0],\"D\":[5.37,3.76]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A\",\"C\",\"ac\"]],\"tick\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"]],\"ang\":[[\"C\",\"B\",\"A\",\"70°\",\"gn\",16],[\"B\",\"A\",\"C\",\"?\",\"or\",20]]}'></div>", answer: "55", topic: "Kongruensiebewyse" },
         { type: "proof", text: "<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":180,\"pts\":{\"O\":[0,0],\"A\":[-3,1.5],\"B\":[3,-1.5],\"C\":[-2,-1.8],\"D\":[2,1.8]},\"seg\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"A\",\"C\",\"ac\"],[\"D\",\"B\",\"ac\"]],\"tick\":[[\"A\",\"O\",1],[\"O\",\"B\",1],[\"C\",\"O\",2],[\"O\",\"D\",2]],\"lab\":{\"O\":\"n\"}}'></div>AB en CD halveer mekaar by O. Bewys dat △AOC ≡ △BOD en dat AC ∥ DB.", answer: "proof", steps: [{"s":"AO = OB","r":"given"},{"s":"CO = OD","r":"given"},{"s":"∠AOC = ∠BOD","r":"vertopp"},{"s":"△AOC ≡ △BOD","r":"SAS","d":[0,1,2]},{"s":"∠CAO = ∠DBO","r":"congr","d":[3]},{"s":"AC ∥ DB","r":"altconv","d":[4]}], extra: ["AC = AO","∠AOC = ∠AOD"], reasons: ["given","vertopp","SAS","SSS","AAS","congr","alt","altconv","strline"], topic: "Kongruensiebewyse" }
       ]
     },
@@ -515,13 +518,13 @@ MathMagician.registerChapter(12, {
         },
         {
           type: "input",
-          text: "EFGH is 'n parallelogram met EF = 24. M is op EF en N is op GH sodat EM = GN = 9. Bepaal MF (die oorblywende deel van EF).",
+          text: "EFGH is 'n parallelogram met EF = 24. M is op EF en N is op GH sodat EM = GN = 9. Bepaal MF (die oorblywende deel van EF).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":160,\"pts\":{\"E\":[0,0],\"F\":[6,0],\"G\":[7.6,3.2],\"H\":[1.6,3.2],\"M\":[2.25,0],\"N\":[5.35,3.2]},\"poly\":[[\"E\",\"F\",\"G\",\"H\",\"fl\"]],\"seg\":[[\"E\",\"F\",\"ln\",null,null],[\"F\",\"G\",\"ln\",null,null],[\"G\",\"H\",\"ln\",null,null],[\"H\",\"E\",\"ln\",null,null],[\"M\",\"H\",\"ac\"],[\"F\",\"N\",\"ac\"]],\"par\":[[\"E\",\"F\",1],[\"H\",\"G\",1],[\"E\",\"H\",2],[\"F\",\"G\",2]],\"lab\":{\"M\":\"s\",\"N\":\"n\"},\"tick\":[[\"E\",\"M\"],[\"G\",\"N\"]]}'></div>",
           answer: "15",
           topic: "Gemengde vraagstukke met vierhoeke"
         },
         {
           type: "input",
-          text: "PQRS is 'n parallelogram met diagonale wat mekaar by O sny, sodat PO = OR. As PO = 2x + 3 en OR = 5x − 9, bepaal die lengte van die volle diagonaal PR.",
+          text: "PQRS is 'n parallelogram met diagonale wat mekaar by O sny, sodat PO = OR. As PO = 2x + 3 en OR = 5x − 9, bepaal die lengte van die volle diagonaal PR.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":180,\"pts\":{\"P\":[0,0],\"Q\":[6,0],\"R\":[7.6,3.2],\"S\":[1.6,3.2],\"O\":[3.8,1.6]},\"poly\":[[\"P\",\"Q\",\"R\",\"S\",\"fl\"]],\"seg\":[[\"P\",\"Q\",\"ln\",null,null],[\"Q\",\"R\",\"ln\",null,null],[\"R\",\"S\",\"ln\",null,null],[\"S\",\"P\",\"ln\",null,null],[\"P\",\"R\",\"ac\"],[\"Q\",\"S\",\"mu dash\"]],\"par\":[[\"P\",\"Q\",1],[\"S\",\"R\",1],[\"P\",\"S\",2],[\"Q\",\"R\",2]],\"lab\":{\"O\":\"s\"},\"txt\":[[3,0.7,\"2x + 3\",\"ac\"],[4.6,2.55,\"5x − 9\",\"ac\"]]}'></div>",
           answer: "22",
           topic: "Gemengde vraagstukke met vierhoeke"
         },
@@ -571,8 +574,8 @@ MathMagician.registerChapter(12, {
       },
       2: {
         a: "AO=CO (gegee halveer); BO=DO (gegee halveer); ∠AOB=∠COD (vert. oorst. hoeke)",
-        b: "SHS → △AOB≅△COD → AB=CD en AB∥CD",
-        c: "Eweso △AOD≅△COB (SHS) → AD=BC"
+        b: "SHS → △AOB≡△COD → AB=CD en AB∥CD",
+        c: "Eweso △AOD≡△COB (SHS) → AD=BC"
       },
       3: {
         a: "PT = ½PQ; SU = ½SR",

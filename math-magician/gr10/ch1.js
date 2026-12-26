@@ -45,9 +45,12 @@ MathMagician.registerChapter(1, {
 
           <div class="def-box">
             <div class="def-box-title">💡 Estimating surds</div>
-            <p>To estimate <span class="math">√20</span>: note that <span class="math">4² = 16</span> and <span class="math">5² = 25</span>, so <span class="math">4 &lt; √20 &lt; 5</span>. Since 20 is closer to 16+4=20... try <span class="math">4.4² = 19.36</span> and <span class="math">4.5² = 20.25</span>, so <span class="math">√20 ≈ 4.47</span>.</p>
+            <p>To estimate <span class="math">√20</span>: note that <span class="math">4² = 16</span> and <span class="math">5² = 25</span>, so <span class="math">4 &lt; √20 &lt; 5</span>. 20 lies about halfway between 16 and 25, so try <span class="math">4,4² = 19,36</span> and <span class="math">4,5² = 20,25</span>, so <span class="math">√20 ≈ 4,47</span>.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Add and subtract surds: √20 + √45 − √80</div><div class="example-step"><span class="step-num">1</span><span>Simplify each surd first: √20 = 2√5, √45 = 3√5 and √80 = 4√5.</span></div><div class="example-step"><span class="step-num">2</span><span>Surds with the same number under the root are like terms: 2√5 + 3√5 − 4√5 = √5.</span></div><div class="example-step"><span class="step-num">3</span><span>Different surds, such as √5 + √3, cannot be added.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Multiply surds</div><div class="example-step"><span class="step-num">1</span><span>√a × √b = √(ab), so √6 × √6 = 6 and √2 × √10 = √20 = 2√5.</span></div><div class="example-step"><span class="step-num">2</span><span>Difference of squares: (4 + √3)(4 − √3) = 4² − (√3)² = 16 − 3 = 13.</span></div><div class="example-step"><span class="step-num">3</span><span>Square of a binomial: (√5 + √2)² = 5 + 2√10 + 2 = 7 + 2√10.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Write 0,454545… as a fraction</div><div class="example-step"><span class="step-num">1</span><span>Let x = 0,454545… Two digits repeat, so multiply by 100: 100x = 45,454545…</span></div><div class="example-step"><span class="step-num">2</span><span>Subtract, and the repeating part disappears: 100x − x = 45, so 99x = 45.</span></div><div class="example-step"><span class="step-num">3</span><span>x = 45/99 = 5/11. (If one digit repeats, multiply by 10.)</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Surd Simplifier</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a positive integer — classify and simplify its square root.</p>
@@ -103,7 +106,7 @@ MathMagician.registerChapter(1, {
         {
           type: "mc",
           text: "Which of the following is an irrational number?",
-          options: ["0.375", "√16", "√7", "−⅔"],
+          options: ["0.625", "√36", "√11", "−¾"],
           answer: 2,
           topic: "Real numbers & surds"
         },
@@ -202,6 +205,8 @@ MathMagician.registerChapter(1, {
             Example: <span class="math">(x² − 9)/(x + 3) = (x+3)(x−3)/(x+3) = x − 3</span>, where <span class="math">x ≠ −3</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Factorise by grouping</div><div class="example-step"><span class="step-num">1</span><span>x³ + 2x² − 9x − 18: group in pairs. x²(x + 2) − 9(x + 2) = (x + 2)(x² − 9).</span></div><div class="example-step"><span class="step-num">2</span><span>Look again: x² − 9 is a difference of squares. The answer is (x + 2)(x − 3)(x + 3).</span></div><div class="example-step"><span class="step-num">3</span><span>a² − b² + 6b − 9: pairs do not work here. Group the last three terms: a² − (b² − 6b + 9) = a² − (b − 3)².</span></div><div class="example-step"><span class="step-num">4</span><span>Difference of squares: (a − (b − 3))(a + (b − 3)) = (a − b + 3)(a + b − 3).</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Add and divide algebraic fractions</div><div class="example-step"><span class="step-num">1</span><span>2/(x + 3) + 5/(x − 2): the common denominator is (x + 3)(x − 2).</span></div><div class="example-step"><span class="step-num">2</span><span>Numerator: 2(x − 2) + 5(x + 3) = 2x − 4 + 5x + 15 = 7x + 11.</span></div><div class="example-step"><span class="step-num">3</span><span>The answer is (7x + 11)/((x + 3)(x − 2)), where x ≠ −3 and x ≠ 2.</span></div><div class="example-step"><span class="step-num">4</span><span>To divide by a fraction, multiply by its reciprocal. The numerator of that fraction then moves to the bottom, so it may not be 0 either.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Quadratic Factoriser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter integer values for <strong>a</strong>, <strong>b</strong>, <strong>c</strong> in ax² + bx + c.</p>
@@ -578,8 +583,8 @@ MathMagician.registerChapter(1, {
         },
         {
           type: "mc",
-          text: "Factorise: 8x³ − 125",
-          options: ["(2x − 5)(4x² + 10x + 25)", "(2x − 5)(4x² − 10x + 25)", "(2x + 5)(4x² − 10x + 25)", "(2x − 5)(2x² + 5x + 25)"],
+          text: "Factorise: 27x³ − 64",
+          options: ["(3x − 4)(9x² + 12x + 16)", "(3x − 4)(9x² − 12x + 16)", "(3x + 4)(9x² − 12x + 16)", "(3x − 4)(3x² + 12x + 16)"],
           answer: 0,
           topic: "Sum and difference of cubes"
         },
@@ -641,6 +646,7 @@ MathMagician.registerChapter(1, {
             <p>Restrictions come from the <strong>original, unsimplified denominator</strong> — set it equal to zero and solve. Even after cancelling, that value still cannot be substituted in.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: If x + 1/x = 4, find x³ + 1/x³ without solving for x</div><div class="example-step"><span class="step-num">1</span><span>Square both sides: x² + 2 + 1/x² = 16, so x² + 1/x² = 14. (The middle term is 2 · x · 1/x = 2.)</span></div><div class="example-step"><span class="step-num">2</span><span>Sum of cubes: x³ + 1/x³ = (x + 1/x)(x² − 1 + 1/x²).</span></div><div class="example-step"><span class="step-num">3</span><span>Substitute: 4 × (14 − 1) = 52.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Before cancelling, always double-check that the trinomial you're left with (like <span class="math">x² + 2x + 4</span>) really has no more common factors with the other side — cube trinomials never factorise further, but always verify with the specific numbers.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: Simplify (x³ − 8)/(x² − 4) × (x + 2)/(x² + 2x + 4)</div><div class="example-step"><span class="step-num">1</span><span>Factorise every part: x³ − 8 = (x − 2)(x² + 2x + 4); x² − 4 = (x − 2)(x + 2).</span></div><div class="example-step"><span class="step-num">2</span><span>Expression = (x − 2)(x² + 2x + 4)/((x − 2)(x + 2)) × (x + 2)/(x² + 2x + 4).</span></div><div class="example-step"><span class="step-num">3</span><span>Cancel the common factors (x − 2), (x + 2) and (x² + 2x + 4).</span></div><div class="example-step"><span class="step-num">4</span><span>Answer: 1, for x ≠ 2 and x ≠ −2.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> Cancel factors only, never terms: (x + 2)/(x + 5) cannot be simplified by crossing out the x’s.</span></div>
         `
@@ -728,7 +734,7 @@ MathMagician.registerChapter(1, {
           { label: "a", text: "5x² − 20", marks: 3 },
           { label: "b", text: "x² + 2x − 15", marks: 2 },
           { label: "c", text: "2x² − 7x + 3", marks: 3 },
-          { label: "d", text: "x³ + 27", marks: 3 },
+          { label: "d", text: "x³ + 125", marks: 3 },
           { label: "e", text: "ax − ay + bx − by", marks: 3 }
         ]
       },
@@ -741,7 +747,7 @@ MathMagician.registerChapter(1, {
           { label: "c", text: "3/(x−1) + 2/(x+1)", marks: 4 }
         ]
       },
-      { number: 6, text: "<strong>Exam-style question</strong> — Show all working.", parts: [{ label: "a", text: "Expand and simplify (2x − 3)(x² + 4x − 1).", marks: 3 }, { label: "b", text: "Factorise fully: 3x³ − 24", marks: 3 }, { label: "c", text: "Factorise fully: x² − y² + 2y − 1", marks: 3 }, { label: "d", text: "Simplify (x² − 9)/(x² + x − 6) ÷ (x − 3)/(x − 2) and state the restrictions on x.", marks: 3 }, { label: "e", text: "Between which two consecutive integers does √50 lie? Show how you know.", marks: 2 }] }
+      { number: 6, text: "<strong>Exam-style question</strong> — Show all working.", parts: [{ label: "a", text: "Expand and simplify (2x − 3)(x² + 4x − 1).", marks: 3 }, { label: "b", text: "Factorise fully: 3x³ − 24", marks: 3 }, { label: "c", text: "Factorise fully: x² − y² + 2y − 1", marks: 3 }, { label: "d", text: "Simplify (x² − 9)/(x² + x − 6) ÷ (x − 3)/(x − 2) and state the restrictions on x.", marks: 3 }, { label: "e", text: "Between which two consecutive integers does √70 lie? Show how you know.", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -764,7 +770,7 @@ MathMagician.registerChapter(1, {
         a: "5(x−2)(x+2)",
         b: "(x+5)(x−3)",
         c: "(2x−1)(x−3)",
-        d: "(x+3)(x²−3x+9)",
+        d: "(x+5)(x²−5x+25)",
         e: "(a+b)(x−y)"
       },
       5: {
@@ -772,7 +778,7 @@ MathMagician.registerChapter(1, {
         b: "(x−1), x≠−3/2",
         c: "(5x+1)/((x−1)(x+1))"
       },
-      6: { a: "2x³ + 8x² − 2x − 3x² − 12x + 3 = 2x³ + 5x² − 14x + 3", b: "3(x³ − 8) = 3(x − 2)(x² + 2x + 4)", c: "x² − (y² − 2y + 1) = x² − (y − 1)² = (x − y + 1)(x + y − 1)", d: "(x − 3)(x + 3)/[(x + 3)(x − 2)] × (x − 2)/(x − 3) = 1; x ≠ −3; 2; 3", e: "49 &lt; 50 &lt; 64, so √49 &lt; √50 &lt; √64: between 7 and 8" }
+      6: { a: "2x³ + 8x² − 2x − 3x² − 12x + 3 = 2x³ + 5x² − 14x + 3", b: "3(x³ − 8) = 3(x − 2)(x² + 2x + 4)", c: "x² − (y² − 2y + 1) = x² − (y − 1)² = (x − y + 1)(x + y − 1)", d: "(x − 3)(x + 3)/[(x + 3)(x − 2)] × (x − 2)/(x − 3) = 1; x ≠ −3; 2; 3", e: "64 &lt; 70 &lt; 81, so √64 &lt; √70 &lt; √81: between 8 and 9" }
     }
   }
 });

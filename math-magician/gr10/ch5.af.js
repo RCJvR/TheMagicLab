@@ -22,7 +22,7 @@ MathMagician.registerChapter(5, {
               <span class="math">tan θ = teenoorstaande / aangrensend</span>
             </p>
           </div>
-<div class="mf-fig" data-fig='{"t":"geo","w":260,"h":190,"pts":{"A":[0,0],"B":[4,0],"C":[4,3]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"aangrensend"],["B","C","ln",null,"teenoorstaande"],["A","C","ac",null,"skuinssy"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",22]],"lab":{"A":"w"},"cap":"Vir hoek θ: teenoorstaande is oorkant θ, aangrensend raak aan θ, skuinssy is oorkant die regte hoek"}'></div>
+<div class="mf-fig" data-fig='{"t":"geo","w":430,"h":200,"txt":[[1.85,1.8,"skuinssy","len","end"]],"pts":{"A":[0,0],"B":[4,0],"C":[4,3]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"aangrensend"],["B","C","ln",null,"teenoorstaande"],["A","C","ac",null,"skuinssy"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",22]],"lab":{"A":"w"},"cap":"Vir hoek θ: teenoorstaande is oorkant θ, aangrensend raak aan θ, skuinssy is oorkant die regte hoek"}'></div>
 
 
           <div class="def-box">
@@ -55,6 +55,8 @@ MathMagician.registerChapter(5, {
             <span class="math">= 3/4 + 1/4 = 1</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Een verhouding gee die ander: cos θ = 8/17 en θ is skerp</div><div class="mf-fig" data-fig='{"t":"geo","w":220,"h":230,"pts":{"A":[0,0],"B":[8,0],"C":[8,15]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"8"],["B","C","ln",null,"15"],["A","C","ac",null,"17"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",20]],"nolab":["A","B","C"]}'></div><div class="example-step"><span class="step-num">1</span><span>cos θ = aangrensend/skuinssy, dus teken ’n reghoekige driehoek met aangrensende sy 8 en skuinssy 17.</span></div><div class="example-step"><span class="step-num">2</span><span>Pythagoras: teenoorstaande² = 17² − 8² = 225, dus is die teenoorstaande sy 15.</span></div><div class="example-step"><span class="step-num">3</span><span>sin θ = 15/17 en tan θ = 15/8.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Geen wortelvorm in die noemer nie: sin 45° ÷ tan 60°</div><div class="example-step"><span class="step-num">1</span><span>sin 45° ÷ tan 60° = √2/2 ÷ √3 = √2/(2√3).</span></div><div class="example-step"><span class="step-num">2</span><span>Vermenigvuldig die teller en die noemer met √3. Dit verander nie die waarde nie, want √3/√3 = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>√2 × √3 = √6 en 2√3 × √3 = 6, dus is die antwoord √6/6.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Spesiale hoeke-verkenner</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies enige spesiale hoek en verhouding — sien die presiese waarde en hoe dit afgelei word.</p>
@@ -137,7 +139,7 @@ MathMagician.registerChapter(5, {
       questions: [
         {
           type: "mc",
-          text: "In 'n reghoekige driehoek is die sy teenoorstaande θ gelyk aan 5 en die skuinssy 13. Vind sin θ:",
+          text: "In 'n reghoekige driehoek is die sy teenoorstaande θ gelyk aan 5 en die skuinssy 13. Vind sin θ:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":140,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[12,0],\"C\":[12,5]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"5\"],[\"A\",\"C\",\"ac\",null,\"13\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"θ\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["5/13", "12/13", "5/12", "13/5"],
           answer: 0,
           topic: "Trig-verhoudings & spesiale hoeke"
@@ -151,7 +153,7 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "mc",
-          text: "As sin θ = 3/5, wat is cos θ (skerp hoek)?",
+          text: "As sin θ = 3/5, wat is cos θ (skerp hoek)?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":180,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[4,0],\"C\":[4,3]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"3\"],[\"A\",\"C\",\"ac\",null,\"5\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"θ\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["4/5", "3/4", "5/3", "5/4"],
           answer: 0,
           topic: "Trig-verhoudings & spesiale hoeke"
@@ -217,6 +219,8 @@ MathMagician.registerChapter(5, {
             <span class="math">θ = 360° − 30° = 330°</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Hoek met ’n getal by: sin(x − 20°) = 0,6 en tan(x + 15°) = 2 (skerphoeke)</div><div class="example-step"><span class="step-num">1</span><span>Hanteer die hele hakie as een hoek. x − 20° = sin⁻¹(0,6) = 36,9°.</span></div><div class="example-step"><span class="step-num">2</span><span>Los nou op vir x: x = 36,9° + 20° = 56,9°.</span></div><div class="example-step"><span class="step-num">3</span><span>x + 15° = tan⁻¹(2) = 63,4°, dus x = 63,4° − 15° = 48,4°.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>tan θ = y/x. Dit is positief waar x en y dieselfde teken het (kwadrante 1 en 3) en negatief waar die tekens verskil (kwadrante 2 en 4).</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 CAST-reël en trig-vergelykingsoplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n trig-verhoudingswaarde in — vind alle oplossings vir θ ∈ [0°; 360°] met die CAST-reël.</p>
@@ -321,8 +325,8 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "input",
-          text: "Los op vir θ ∈ [0°; 360°]: 2sinθ + 1 = 0. Gee die kleiner oplossing.",
-          answer: "210",
+          text: "Los op vir θ ∈ [0°; 360°]: 2sinθ + √3 = 0. Gee die kleiner oplossing.",
+          answer: "240",
           topic: "Trig-vergelykings & Cartesiese vlak"
         },
         { type: "input", text: "tan θ = −5/12 en θ lê in die vierde kwadrant. Bepaal die waarde van 13 sin θ + 13 cos θ sonder 'n sakrekenaar.", answer: "7", topic: "Trig-vergelykings & Cartesiese vlak" }
@@ -388,13 +392,15 @@ MathMagician.registerChapter(5, {
             <p>Tensy anders gesê, rond finale antwoorde af tot <strong>een of twee desimale plekke</strong>. Hou onafgeronde waardes tydens tussenstappe om opeenhopende afrondingsfoute te vermy.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal ’n hoek: ’n oprit styg 1,2 m oor 5 m gelyk grond</div><div class="mf-fig" data-fig='{"t":"geo","w":280,"h":120,"pts":{"A":[0,0],"B":[5,0],"C":[5,1.2]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"5 m"],["B","C","ln",null,"1,2 m"],["A","C","ac"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",40]],"nolab":["A","B","C"],"pad":44}'></div><div class="example-step"><span class="step-num">1</span><span>Jy ken die teenoorstaande en die aangrensende sy: tan θ = 1,2/5 = 0,24.</span></div><div class="example-step"><span class="step-num">2</span><span>Gebruik die tan⁻¹-sleutel van die sakrekenaar (SHIFT of 2nd, dan tan): θ = tan⁻¹(0,24) = 13,5°.</span></div><div class="example-step"><span class="step-num">3</span><span>Met die skuinssy gebruik jy sin⁻¹ of cos⁻¹ op dieselfde manier.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee hoogtehoeke: 25° vanaf A, en 40° vanaf B, wat 30 m nader is</div><div class="mf-fig" data-fig='{"t":"geo","w":300,"h":180,"pts":{"A":[0,0],"B":[30,0],"F":[67.53,0],"T":[67.53,31.49]},"seg":[["A","B","ln",null,"30 m"],["B","F","ln",null,"d"],["F","T","ln",null,"h"],["A","T","ac"],["B","T","ac"]],"ra":[["B","F","T"]],"ang":[["F","A","T","25°","gn",34],["F","B","T","40°","or",24]],"lab":{"A":"sw","B":"s","F":"se","T":"ne"}}'></div><div class="example-step"><span class="step-num">1</span><span>Die twee driehoeke deel die hoogte h. Vanaf B: d = h/tan 40° = 1,192h.</span></div><div class="example-step"><span class="step-num">2</span><span>Vanaf A: d + 30 = h/tan 25° = 2,145h.</span></div><div class="example-step"><span class="step-num">3</span><span>Trek af: 30 = 2,145h − 1,192h = 0,953h, dus h = 31,5 m.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Kyk altyd of die gegewe hoek by die bopunt is (depressie, kyk af na jou) of by jou posisie is (elevasie, kyk op) — 'n diagram teken voorkom verwarring oor watter sy teenoorstaande/aangrensend is.</span></div>
         `
       },
       questions: [
         {
           type: "input",
-          text: "Vanaf 'n punt 15 m van 'n gebou se basis, is die hoek van hoogte na die bopunt 40°. Vind die hoogte (2 d.p.).",
+          text: "Vanaf 'n punt 15 m van 'n gebou se basis, is die hoek van hoogte na die bopunt 40°. Vind die hoogte (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[15,0],\"C\":[15,12.59]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"15 m\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "12.59",
           altAnswers: ["12.6"],
           topic: "Oplos van reghoekige driehoeke"
@@ -408,33 +414,33 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "input",
-          text: "'n Leer 5 m lank leun teen 'n muur, en maak 'n hoek van 70° met die grond. Hoe hoog teen die muur bereik dit (2 d.p.)?",
+          text: "'n Leer 5 m lank leun teen 'n muur, en maak 'n hoek van 70° met die grond. Hoe hoog teen die muur bereik dit (2 d.p.)?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":180,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[1.71,0],\"C\":[1.71,4.7]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"5 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"70°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "4.70",
           altAnswers: ["4.7"],
           topic: "Oplos van reghoekige driehoeke"
         },
         {
           type: "mc",
-          text: "'n Reghoekige driehoek het skuinssy 10 en een hoek 25°. Watter verhouding gee direk die sy aangrensend aan 25°?",
+          text: "'n Reghoekige driehoek het skuinssy 10 en een hoek 25°. Watter verhouding gee direk die sy aangrensend aan 25°?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":160,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[9.06,0],\"C\":[9.06,4.23]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"10\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"25°\",\"gn\",34]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["cos 25° = aangrensend/10", "sin 25° = aangrensend/10", "tan 25° = aangrensend/10", "cos 25° = 10/aangrensend"],
           answer: 0,
           topic: "Oplos van reghoekige driehoeke"
         },
         {
           type: "input",
-          text: "'n Vlieër se tou is 30 m lank en maak 'n hoek van 50° met die horisontale grond. Vind die vlieër se hoogte bo die grond (2 d.p.).",
+          text: "'n Vlieër se tou is 30 m lank en maak 'n hoek van 50° met die horisontale grond. Vind die vlieër se hoogte bo die grond (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[19.28,0],\"C\":[19.28,22.98]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"30 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"50°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "22.98",
           altAnswers: ["22.99", "23.0", "23"],
           topic: "Oplos van reghoekige driehoeke"
         },
         {
           type: "input",
-          text: "Vanaf punt A is die hoek van hoogte na die bopunt van 'n toring 30°. Vanaf punt B, 20 m nader aan die toring op dieselfde reguit lyn, is die hoek van hoogte 50°. Vind die hoogte van die toring (2 d.p.).",
+          text: "Vanaf punt A is die hoek van hoogte na die bopunt van 'n toring 30°. Vanaf punt B, 20 m nader aan die toring op dieselfde reguit lyn, is die hoek van hoogte 50°. Vind die hoogte van die toring (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":26,\"pts\":{\"A\":[0,0],\"B\":[20,0],\"F\":[38.79,0],\"T\":[38.79,22.4]},\"seg\":[[\"A\",\"B\",\"ln\",null,\"20 m\"],[\"B\",\"F\"],[\"F\",\"T\"],[\"A\",\"T\",\"ac\"],[\"B\",\"T\",\"ac\"]],\"ra\":[[\"B\",\"F\",\"T\"]],\"ang\":[[\"F\",\"A\",\"T\",\"30°\",\"gn\",34],[\"F\",\"B\",\"T\",\"50°\",\"or\",24]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"A\":\"sw\",\"B\":\"s\"}}'></div>",
           answer: "22.40",
           altAnswers: ["22.4"],
           topic: "Oplos van reghoekige driehoeke"
         },
-        { type: "input", text: "'n Leer maak 'n hoek van 65° met die grond en reik 6 m teen 'n vertikale muur op. Hoe lank is die leer, tot 2 desimale plekke? (m)", answer: "6.62", altAnswers: ["6,62"], topic: "Oplos van reghoekige driehoeke" }
+        { type: "input", text: "'n Leer maak 'n hoek van 65° met die grond en reik 6 m teen 'n vertikale muur op. Hoe lank is die leer, tot 2 desimale plekke? (m)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.8,0],\"C\":[2.8,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"6 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"65°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>", answer: "6.62", altAnswers: ["6,62"], topic: "Oplos van reghoekige driehoeke" }
       ]
     },
     {

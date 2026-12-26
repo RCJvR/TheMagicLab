@@ -266,7 +266,7 @@ MathMagician.registerChapter(8, {
               i.e. <span class="math">m₂ = −1/m₁</span> (negative reciprocal)
             </p>
           </div>
-<div class="mf-fig" data-fig='{"t":"geo","w":260,"h":260,"view":[-4,-4,4,5],"grid":1,"axes":{"ticks":1},"fn":[{"f":"2*x+1","c":"ac","lab":[0.9,4.2,"y = 2x + 1"]},{"f":"2*x-3","c":"ac","lab":[2.6,1.2,"y = 2x − 3"]},{"f":"-x/2+2","c":"hl","lab":[-3.9,4.2,"y = −x/2 + 2"]}],"cap":"Parallel: equal gradients (2 and 2). Perpendicular: 2 × (−½) = −1"}'></div>
+<div class="mf-fig" data-fig='{"t":"geo","w":260,"h":260,"view":[-4,-4,4,5],"grid":1,"axes":{"ticks":1},"fn":[{"f":"2*x+1","c":"ac","lab":[0.9,4.2,"y = 2x + 1"]},{"f":"2*x-3","c":"ac","lab":[1.2,-2.6,"y = 2x − 3"]},{"f":"-x/2+2","c":"hl","lab":[-3.9,4.2,"y = −x/2 + 2"]}],"cap":"Parallel: equal gradients (2 and 2). Perpendicular: 2 × (−½) = −1"}'></div>
 
 
           <div class="example-box">
@@ -557,6 +557,8 @@ MathMagician.registerChapter(8, {
             <span class="math">y − (−2) = 4(x − 3) → y = 4x − 14</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A line through the point where two other lines cross</div><div class="example-step"><span class="step-num">1</span><span>Find the line through the point where y = x + 1 and y = −2x + 10 cross, parallel to y = 2x − 5.</span></div><div class="example-step"><span class="step-num">2</span><span>At the crossing point the y-values are equal: x + 1 = −2x + 10, so 3x = 9, x = 3 and y = 4.</span></div><div class="example-step"><span class="step-num">3</span><span>Parallel lines have equal gradients, so m = 2: y − 4 = 2(x − 3), and y = 2x − 2.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: The perpendicular bisector of A(−3; 1) and B(5; 5)</div><div class="mf-fig" data-fig='{"t":"geo","w":260,"h":230,"view":[-4.5,-2,6.5,7.5],"axes":{"ticks":2},"pts":{"A":[-3,1],"B":[5,5],"M":[1,3]},"dots":true,"seg":[["A","B","ac"],[[-0.6,6.2],[3.2,-1.4],"hl"]],"tick":[["A","M",1],["M","B",1]],"ra":[["B","M",[-0.6,6.2]]],"lab":{"A":"w","B":"e","M":"sw"}}'></div><div class="example-step"><span class="step-num">1</span><span>It goes through the midpoint of AB at 90°. Midpoint: M = ((−3 + 5)/2; (1 + 5)/2) = (1; 3).</span></div><div class="example-step"><span class="step-num">2</span><span>Gradient of AB = (5 − 1)/(5 + 3) = ½, so the perpendicular gradient is −2.</span></div><div class="example-step"><span class="step-num">3</span><span>y − 3 = −2(x − 1), so y = −2x + 5.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Equation of a Line Builder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter one point and either a second point or a gradient — build the equation step by step.</p>
@@ -720,6 +722,8 @@ MathMagician.registerChapter(8, {
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":240,"view":[-1,-1,7,7],"grid":1,"axes":{"ticks":1},"pts":{"A":[0,0],"B":[4,2],"C":[6,6],"D":[2,4]},"poly":[["A","B","C","D","fl"]],"seg":[["A","B","ac"],["B","C","ac"],["C","D","ac"],["D","A","ac"]],"dots":true,"lab":{"A":"sw","B":"se","C":"ne","D":"nw"}}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find the fourth vertex: A(−1; 2), B(3; 4) and C(5; 1) are three vertices of parallelogram ABCD</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":210,"view":[-2.5,-2,6.5,5.5],"axes":{"ticks":1},"pts":{"A":[-1,2],"B":[3,4],"C":[5,1],"D":[1,-1]},"poly":[["A","B","C","D","fl"]],"seg":[["A","B"],["B","C"],["C","D","mu dash"],["D","A","mu dash"]],"dots":true,"lab":{"A":"w","B":"n","C":"e","D":"s"}}'></div><div class="example-step"><span class="step-num">1</span><span>The diagonals bisect each other, so AC and BD have the same midpoint.</span></div><div class="example-step"><span class="step-num">2</span><span>Midpoint of AC = ((−1 + 5)/2; (2 + 1)/2) = (2; 1,5).</span></div><div class="example-step"><span class="step-num">3</span><span>For D(x; y): (3 + x)/2 = 2 gives x = 1, and (4 + y)/2 = 1,5 gives y = −1. D is (1; −1).</span></div><div class="example-step"><span class="step-num">4</span><span>The order of the letters matters: in ABCD the diagonals are AC and BD.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Area of an isosceles triangle: A(−4; 1), B(6; 1) and AC = BC = 13</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"pts":{"A":[-4,1],"B":[6,1],"C":[1,13],"M":[1,1]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C","ln",null,"13"],["A","C","ln",null,"13"],["C","M","mu dash"]],"ra":[["B","M","C"]],"lab":{"A":"sw","B":"se","C":"n","M":"s"}}'></div><div class="example-step"><span class="step-num">1</span><span>AB is horizontal, so AB = 6 − (−4) = 10.</span></div><div class="example-step"><span class="step-num">2</span><span>The height from C meets AB in its midpoint, so half the base is 5. Height² = 13² − 5² = 144, and the height is 12.</span></div><div class="example-step"><span class="step-num">3</span><span>Area = ½ × 10 × 12 = 60 square units.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Quadrilateral Classifier</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter four vertices A, B, C, D (in order) — the tool checks side lengths, gradients, and classifies the shape.</p>
@@ -817,12 +821,12 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "mc",
-          text: "A(1;1), B(5;3), C(7;7), D(3;5). Using gradients, determine whether ABCD is a rectangle.",
+          text: "A(0;1), B(6;3), C(8;7), D(2;5). Using gradients, determine whether ABCD is a rectangle.",
           options: ["Yes, it is a rectangle", "No — it is a parallelogram but not a rectangle", "No — it is only a trapezium", "No — it is not a special quadrilateral at all"],
           answer: 1,
           topic: "Analytical geometry of quadrilaterals"
         },
-        { type: "input", text: "A(1 ; 2) and B(7 ; 2) are given. C lies above AB so that AC = BC = 5. Find the area of triangle ABC.", answer: "12", topic: "Analytical geometry of quadrilaterals" },
+        { type: "input", text: "A(1 ; 2) and B(7 ; 2) are given. C lies above AB so that AC = BC = 5. Find the area of triangle ABC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":210,\"view\":[-1,-1,9,7],\"axes\":{\"ticks\":1},\"pts\":{\"A\":[1,2],\"B\":[7,2],\"C\":[4,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\",\"ln\",null,\"5\"],[\"A\",\"C\",\"ln\",null,\"5\"]],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"}}'></div>", answer: "12", topic: "Analytical geometry of quadrilaterals" },
         { type: "input", text: "Three vertices of parallelogram ABCD are A(1 ; 1), B(6 ; 2) and C(8 ; 6). Find D. Write (x ; y).", answer: "(3 ; 5)", topic: "Analytical geometry of quadrilaterals" }
       ]
     }
@@ -877,7 +881,7 @@ MathMagician.registerChapter(8, {
       3: {
         a: "m_AB=(2−0)/(4−0)=1/2; m_DC=(−4−(−2))/(2−6)=−2/−4=1/2 → AB∥DC",
         b: "AB=√20=2√5; DC=√20=2√5 → AB = DC = √20",
-        c: "Parallelogram — one pair of opposite sides (AB, DC) is both parallel and equal, which is sufficient to prove a parallelogram. It is in fact a square: AD = BC = √20 (all four sides equal) and AB is perpendicular to BC (AB·BC = 0), so all angles are 90°."
+        c: "Parallelogram — one pair of opposite sides (AB, DC) is both parallel and equal, which is sufficient to prove a parallelogram. It is in fact a square: AD = BC = √20 (all four sides equal) and AB is perpendicular to BC (½ × −2 = −1), so all angles are 90°."
       },
       4: { a: "AB = √[(4 + 2)² + (7 − 3)²] = √52 = 2√13", b: "M = ((−2 + 6)/2; (3 + 1)/2) = (2; 2)", c: "m = (1 − 7)/(6 − 4) = −3", d: "y = −3x + c; 3 = −3(−2) + c → c = −3; y = −3x − 3", e: "The diagonals bisect each other, so M is also the midpoint of BD: (4 + x)/2 = 2 and (7 + y)/2 = 2 → D(0; −3)", f: "y = −3(0) − 3 = −3, so D(0; −3) lies on the line (AD ∥ BC, as expected for a parallelogram)" }
     }

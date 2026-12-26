@@ -22,7 +22,7 @@ MathMagician.registerChapter(5, {
               <span class="math">tan θ = opposite / adjacent</span>
             </p>
           </div>
-<div class="mf-fig" data-fig='{"t":"geo","w":260,"h":190,"pts":{"A":[0,0],"B":[4,0],"C":[4,3]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"adjacent"],["B","C","ln",null,"opposite"],["A","C","ac",null,"hypotenuse"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",22]],"lab":{"A":"w"},"cap":"For angle θ: opposite faces θ, adjacent touches θ, hypotenuse faces the right angle"}'></div>
+<div class="mf-fig" data-fig='{"t":"geo","w":430,"h":200,"txt":[[1.85,1.8,"hypotenuse","len","end"]],"pts":{"A":[0,0],"B":[4,0],"C":[4,3]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"adjacent"],["B","C","ln",null,"opposite"],["A","C","ac",null,"hypotenuse"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",22]],"lab":{"A":"w"},"cap":"For angle θ: opposite faces θ, adjacent touches θ, hypotenuse faces the right angle"}'></div>
 
 
           <div class="def-box">
@@ -55,6 +55,8 @@ MathMagician.registerChapter(5, {
             <span class="math">= 3/4 + 1/4 = 1</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: One ratio gives the others: cos θ = 8/17 and θ is acute</div><div class="mf-fig" data-fig='{"t":"geo","w":220,"h":230,"pts":{"A":[0,0],"B":[8,0],"C":[8,15]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"8"],["B","C","ln",null,"15"],["A","C","ac",null,"17"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",20]],"nolab":["A","B","C"]}'></div><div class="example-step"><span class="step-num">1</span><span>cos θ = adjacent/hypotenuse, so draw a right-angled triangle with adjacent side 8 and hypotenuse 17.</span></div><div class="example-step"><span class="step-num">2</span><span>Pythagoras: opposite² = 17² − 8² = 225, so the opposite side is 15.</span></div><div class="example-step"><span class="step-num">3</span><span>sin θ = 15/17 and tan θ = 15/8.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: No surd in the denominator: sin 45° ÷ tan 60°</div><div class="example-step"><span class="step-num">1</span><span>sin 45° ÷ tan 60° = √2/2 ÷ √3 = √2/(2√3).</span></div><div class="example-step"><span class="step-num">2</span><span>Multiply the top and the bottom by √3. This does not change the value, because √3/√3 = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>√2 × √3 = √6 and 2√3 × √3 = 6, so the answer is √6/6.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Special Angles Explorer</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Select any special angle and ratio — see the exact value and its derivation.</p>
@@ -137,7 +139,7 @@ MathMagician.registerChapter(5, {
       questions: [
         {
           type: "mc",
-          text: "In a right triangle, the side opposite θ is 5 and the hypotenuse is 13. Find sin θ:",
+          text: "In a right triangle, the side opposite θ is 5 and the hypotenuse is 13. Find sin θ:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":140,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[12,0],\"C\":[12,5]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"5\"],[\"A\",\"C\",\"ac\",null,\"13\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"θ\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["5/13", "12/13", "5/12", "13/5"],
           answer: 0,
           topic: "Trig ratios & special angles"
@@ -151,7 +153,7 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "mc",
-          text: "If sin θ = 3/5, what is cos θ (acute angle)?",
+          text: "If sin θ = 3/5, what is cos θ (acute angle)?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":180,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[4,0],\"C\":[4,3]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"3\"],[\"A\",\"C\",\"ac\",null,\"5\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"θ\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["4/5", "3/4", "5/3", "5/4"],
           answer: 0,
           topic: "Trig ratios & special angles"
@@ -217,6 +219,8 @@ MathMagician.registerChapter(5, {
             <span class="math">θ = 360° − 30° = 330°</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: An angle with a number added: sin(x − 20°) = 0,6 and tan(x + 15°) = 2 (acute angles)</div><div class="example-step"><span class="step-num">1</span><span>Treat the whole bracket as one angle. x − 20° = sin⁻¹(0,6) = 36,9°.</span></div><div class="example-step"><span class="step-num">2</span><span>Now solve for x: x = 36,9° + 20° = 56,9°.</span></div><div class="example-step"><span class="step-num">3</span><span>x + 15° = tan⁻¹(2) = 63,4°, so x = 63,4° − 15° = 48,4°.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>tan θ = y/x. It is positive where x and y have the same sign (quadrants 1 and 3) and negative where the signs differ (quadrants 2 and 4).</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 CAST Rule & Trig Equation Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter a trig ratio value — find all solutions for θ ∈ [0°; 360°] using the CAST rule.</p>
@@ -321,8 +325,8 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "input",
-          text: "Solve for θ ∈ [0°; 360°]: 2sinθ + 1 = 0. Give the smaller solution.",
-          answer: "210",
+          text: "Solve for θ ∈ [0°; 360°]: 2sinθ + √3 = 0. Give the smaller solution.",
+          answer: "240",
           topic: "Trig equations & Cartesian plane"
         },
         { type: "input", text: "tan θ = −5/12 and θ lies in the fourth quadrant. Find the value of 13 sin θ + 13 cos θ without a calculator.", answer: "7", topic: "Trig equations & Cartesian plane" }
@@ -388,13 +392,15 @@ MathMagician.registerChapter(5, {
             <p>Unless told otherwise, round final answers to <strong>one or two decimal places</strong>. Keep unrounded values during intermediate steps to avoid compounding rounding errors.</p>
           </div>
 
-          <div class="tip-box"><span class="tip-icon">💡</span><span>Always check whether the given angle is at the top (elevation, looking down at you) or at your position (elevation, looking up) — drawing the diagram prevents mixing up which side is opposite/adjacent.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Find an angle: a ramp rises 1,2 m over 5 m of level ground</div><div class="mf-fig" data-fig='{"t":"geo","w":280,"h":120,"pts":{"A":[0,0],"B":[5,0],"C":[5,1.2]},"poly":[["A","B","C","fl"]],"seg":[["A","B","ln",null,"5 m"],["B","C","ln",null,"1,2 m"],["A","C","ac"]],"ra":[["A","B","C"]],"ang":[["B","A","C","θ","gn",40]],"nolab":["A","B","C"],"pad":44}'></div><div class="example-step"><span class="step-num">1</span><span>You know the opposite and the adjacent side: tan θ = 1,2/5 = 0,24.</span></div><div class="example-step"><span class="step-num">2</span><span>Use the tan⁻¹ key of the calculator (SHIFT or 2nd, then tan): θ = tan⁻¹(0,24) = 13,5°.</span></div><div class="example-step"><span class="step-num">3</span><span>With the hypotenuse, use sin⁻¹ or cos⁻¹ in the same way.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two angles of elevation: 25° from A, and 40° from B, which is 30 m closer</div><div class="mf-fig" data-fig='{"t":"geo","w":300,"h":180,"pts":{"A":[0,0],"B":[30,0],"F":[67.53,0],"T":[67.53,31.49]},"seg":[["A","B","ln",null,"30 m"],["B","F","ln",null,"d"],["F","T","ln",null,"h"],["A","T","ac"],["B","T","ac"]],"ra":[["B","F","T"]],"ang":[["F","A","T","25°","gn",34],["F","B","T","40°","or",24]],"lab":{"A":"sw","B":"s","F":"se","T":"ne"}}'></div><div class="example-step"><span class="step-num">1</span><span>The two triangles share the height h. From B: d = h/tan 40° = 1,192h.</span></div><div class="example-step"><span class="step-num">2</span><span>From A: d + 30 = h/tan 25° = 2,145h.</span></div><div class="example-step"><span class="step-num">3</span><span>Subtract: 30 = 2,145h − 1,192h = 0,953h, so h = 31,5 m.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Always check whether the given angle is at the top (depression, looking down) or at your position on the ground (elevation, looking up) — drawing the diagram prevents mixing up which side is opposite/adjacent.</span></div>
         `
       },
       questions: [
         {
           type: "input",
-          text: "From a point 15 m from a building's base, the angle of elevation to the top is 40°. Find the height (2 d.p.).",
+          text: "From a point 15 m from a building's base, the angle of elevation to the top is 40°. Find the height (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[15,0],\"C\":[15,12.59]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"15 m\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "12.59",
           altAnswers: ["12.6"],
           topic: "Solving right-angled triangles"
@@ -408,33 +414,33 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "input",
-          text: "A ladder 5 m long leans against a wall, making a 70° angle with the ground. How high up the wall does it reach (2 d.p.)?",
+          text: "A ladder 5 m long leans against a wall, making a 70° angle with the ground. How high up the wall does it reach (2 d.p.)?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":180,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[1.71,0],\"C\":[1.71,4.7]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"5 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"70°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "4.70",
           altAnswers: ["4.7"],
           topic: "Solving right-angled triangles"
         },
         {
           type: "mc",
-          text: "A right-angled triangle has hypotenuse 10 and one angle 25°. Which ratio directly gives the side adjacent to 25°?",
+          text: "A right-angled triangle has hypotenuse 10 and one angle 25°. Which ratio directly gives the side adjacent to 25°?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":160,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[9.06,0],\"C\":[9.06,4.23]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"10\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"25°\",\"gn\",34]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["cos 25° = adjacent/10", "sin 25° = adjacent/10", "tan 25° = adjacent/10", "cos 25° = 10/adjacent"],
           answer: 0,
           topic: "Solving right-angled triangles"
         },
         {
           type: "input",
-          text: "A kite string is 30 m long and makes an angle of 50° with the horizontal ground. Find the kite's height above the ground (2 d.p.).",
+          text: "A kite string is 30 m long and makes an angle of 50° with the horizontal ground. Find the kite's height above the ground (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[19.28,0],\"C\":[19.28,22.98]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"30 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"50°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "22.98",
           altAnswers: ["22.99", "23.0", "23"],
           topic: "Solving right-angled triangles"
         },
         {
           type: "input",
-          text: "From point A, the angle of elevation to the top of a tower is 30°. From point B, 20 m closer to the tower on the same straight line, the angle of elevation is 50°. Find the height of the tower (2 d.p.).",
+          text: "From point A, the angle of elevation to the top of a tower is 30°. From point B, 20 m closer to the tower on the same straight line, the angle of elevation is 50°. Find the height of the tower (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":26,\"pts\":{\"A\":[0,0],\"B\":[20,0],\"F\":[38.79,0],\"T\":[38.79,22.4]},\"seg\":[[\"A\",\"B\",\"ln\",null,\"20 m\"],[\"B\",\"F\"],[\"F\",\"T\"],[\"A\",\"T\",\"ac\"],[\"B\",\"T\",\"ac\"]],\"ra\":[[\"B\",\"F\",\"T\"]],\"ang\":[[\"F\",\"A\",\"T\",\"30°\",\"gn\",34],[\"F\",\"B\",\"T\",\"50°\",\"or\",24]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"A\":\"sw\",\"B\":\"s\"}}'></div>",
           answer: "22.40",
           altAnswers: ["22.4"],
           topic: "Solving right-angled triangles"
         },
-        { type: "input", text: "A ladder makes an angle of 65° with the ground and reaches 6 m up a vertical wall. How long is the ladder, to 2 decimal places? (m)", answer: "6.62", altAnswers: ["6,62"], topic: "Solving right-angled triangles" }
+        { type: "input", text: "A ladder makes an angle of 65° with the ground and reaches 6 m up a vertical wall. How long is the ladder, to 2 decimal places? (m)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.8,0],\"C\":[2.8,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"6 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"65°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>", answer: "6.62", altAnswers: ["6,62"], topic: "Solving right-angled triangles" }
       ]
     },
     {

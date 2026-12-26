@@ -48,6 +48,8 @@ MathMagician.registerChapter(2, {
             <p>Skakel altyd <strong>wortelvorme om na rasionale eksponente</strong> voordat jy eksponentwette toepas. Dit vermy foute en hou jou berekeninge stelselmatig.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Breuk met ’n negatiewe eksponent: (16/81)<sup>−3/4</sup></div><div class="example-step"><span class="step-num">1</span><span>Die minusteken keer die breuk om: (81/16)<sup>3/4</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>Neem die 4de wortel van die teller en die noemer: 3/2.</span></div><div class="example-step"><span class="step-num">3</span><span>Pas die mag 3 toe: (3/2)³ = 27/8.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Gebruik ’n wet agteruit: 3<sup>x</sup> = 4 en 3<sup>y</sup> = 28</div><div class="example-step"><span class="step-num">1</span><span>’n Minus in die eksponent kom van ’n deling: 3<sup>y − x</sup> = 3<sup>y</sup> ÷ 3<sup>x</sup> = 28 ÷ 4 = 7.</span></div><div class="example-step"><span class="step-num">2</span><span>’n Plus kom van ’n vermenigvuldiging: 3<sup>x + y</sup> = 3<sup>x</sup> × 3<sup>y</sup> = 4 × 28 = 112.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Rasionale-Eksponent-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Evalueer <strong>a^(m/n)</strong> stap vir stap — voer die grondtal en gebreekte eksponent in.</p>
@@ -206,6 +208,8 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Twee magte bymekaar: 2<sup>x + 1</sup> + 2<sup>x − 1</sup> = 40</div><div class="example-step"><span class="step-num">1</span><span>Haal die kleinste mag, 2<sup>x − 1</sup>, uit. Omdat 2<sup>x + 1</sup> = 2² · 2<sup>x − 1</sup>, is die linkerkant 2<sup>x − 1</sup>(4 + 1).</span></div><div class="example-step"><span class="step-num">2</span><span>5 · 2<sup>x − 1</sup> = 40, dus 2<sup>x − 1</sup> = 8 = 2³.</span></div><div class="example-step"><span class="step-num">3</span><span>x − 1 = 3, dus x = 4. Toets: 2⁵ + 2³ = 32 + 8 = 40 ✓</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Groei wat herhaal</div><div class="example-step"><span class="step-num">1</span><span>Los op: 7 × 3<sup>t</sup> = 567. Deel eers deur 7: 3<sup>t</sup> = 81 = 3⁴, dus t = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Bakterieë verdubbel elke 3 uur. Daar is 50 aan die begin. Wanneer is daar 1 600?</span></div><div class="example-step"><span class="step-num">3</span><span>1 600 ÷ 50 = 32 = 2⁵, dus verdubbel hulle 5 keer. Elke keer neem 3 uur: 5 × 3 = 15 uur.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Eksponensiële-Vergelyking-Oplosser</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die grondtal in en waaraan die uitdrukking gelyk is — sien hoe om na dieselfde grondtal om te skakel en op te los.</p>
@@ -362,6 +366,8 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Verskil van vierkante met magte: (9<sup>x</sup> − 4)/(3<sup>x</sup> + 2)</div><div class="example-step"><span class="step-num">1</span><span>9<sup>x</sup> = (3<sup>x</sup>)² en 4 = 2², dus is die teller ’n verskil van vierkante.</span></div><div class="example-step"><span class="step-num">2</span><span>9<sup>x</sup> − 4 = (3<sup>x</sup> − 2)(3<sup>x</sup> + 2).</span></div><div class="example-step"><span class="step-num">3</span><span>Kanselleer die faktor (3<sup>x</sup> + 2). Die antwoord is 3<sup>x</sup> − 2.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Verskillende grondtalle: (10<sup>n</sup> · 2<sup>n + 1</sup>)/(4<sup>n</sup> · 5<sup>n</sup>)</div><div class="example-step"><span class="step-num">1</span><span>Skryf elke grondtal as priemfaktore: 10<sup>n</sup> = 2<sup>n</sup> · 5<sup>n</sup> en 4<sup>n</sup> = 2<sup>2n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>Die magte van 5 kanselleer. Vir 2 gee die eksponente n + (n + 1) − 2n = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>Die antwoord is 2¹ = 2.</span></div><div class="example-step"><span class="step-num">4</span><span>’n Minus in ’n eksponent is ’n deling: 2<sup>n − 1</sup> = 2<sup>n</sup> ÷ 2 = ½ · 2<sup>n</sup>.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wanneer jy 'n som of verskil van eksponensiële terme sien (soos <span class="math">3^(x+2) − 3^x</span>), faktoriseer eers die kleinste mag uit — dit vereenvoudig byna altyd pragtig.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Vereenvoudig (2ˣ⁺² − 2ˣ) ÷ (3 · 2ˣ)</div><div class="example-step"><span class="step-num">1</span><span>2ˣ⁺² = 2ˣ · 2² = 4 · 2ˣ.</span></div><div class="example-step"><span class="step-num">2</span><span>Teller: 4 · 2ˣ − 2ˣ = 2ˣ(4 − 1) = 3 · 2ˣ.</span></div><div class="example-step"><span class="step-num">3</span><span>(3 · 2ˣ) ÷ (3 · 2ˣ) = 1.</span></div><div class="example-step"><span class="step-num">4</span><span>Eers gemeenskaplike faktor, dan kanselleer.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> 2ˣ⁺² is nie 2ˣ + 2² nie — die eksponentwet gee ’n produk: 2ˣ · 2².</span></div>
         `
@@ -439,7 +445,9 @@ MathMagician.registerChapter(2, {
             <div class="def-box-title">📖 Tipe 2: Gebreekte/rasionale-eksponent-vergelykings</div>
             <p>
               Voorbeeldvorm: <span class="math">x^(2/3) = 4</span><br>
-              Verhef albei kante tot die mag <span class="math">3/2</span>: <span class="math">x = 4^(3/2) = (√4)³ = 2³ = 8</span>
+              Verhef albei kante tot die mag <span class="math">3/2</span>: <span class="math">x = 4^(3/2) = (√4)³ = 2³ = 8</span><br>
+              Die 2 in die eksponent is ’n kwadraat, dus werk die negatiewe waarde ook: <span class="math">(−8)^(2/3) = (∛−8)² = (−2)² = 4</span>. Die oplossings is <span class="math">x = 8</span> of <span class="math">x = −8</span>.<br>
+              Vir <span class="math">x^(3/2)</span> is daar net een oplossing, want jy kan nie die vierkantswortel van ’n negatiewe getal neem nie.
             </p>
           </div>
 
@@ -457,6 +465,7 @@ MathMagician.registerChapter(2, {
             <p>Aangesien <span class="math">aˣ > 0</span> vir enige grondtal <span class="math">a > 0</span>, gee 'n substitusie-uitkoms soos <span class="math">k = −2</span> of <span class="math">k = 0</span> geen reële oplossing vir x nie en moet dit verwerp word.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Watter een is groter: 2⁶⁰ of 5²⁴?</div><div class="example-step"><span class="step-num">1</span><span>Maak die eksponente gelyk. Die grootste gemeenskaplike faktor van 60 en 24 is 12.</span></div><div class="example-step"><span class="step-num">2</span><span>2⁶⁰ = (2⁵)¹² = 32¹² en 5²⁴ = (5²)¹² = 25¹².</span></div><div class="example-step"><span class="step-num">3</span><span>32 &gt; 25, dus is 2⁶⁰ groter.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wanneer jy twee eksponensiële terme sien wat opgetel of afgetrek word (nie vermenigvuldig nie), vermoed dat om die kleinste mag uit te faktoriseer die manier in is — dit is dieselfde strategie as in die vorige onderwerp, net nou binne 'n vergelyking.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Los op 2ˣ⁺¹ + 2ˣ = 24 en 9ˣ − 4 · 3ˣ + 3 = 0</div><div class="example-step"><span class="step-num">1</span><span>2ˣ(2 + 1) = 24 → 2ˣ = 8 → x = 3.</span></div><div class="example-step"><span class="step-num">2</span><span>9ˣ = (3ˣ)². Laat k = 3ˣ: k² − 4k + 3 = 0.</span></div><div class="example-step"><span class="step-num">3</span><span>(k − 1)(k − 3) = 0 → k = 1 of k = 3.</span></div><div class="example-step"><span class="step-num">4</span><span>3ˣ = 1 → x = 0; 3ˣ = 3 → x = 1.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Wanneer ’n term soos 9ˣ saam met 3ˣ voorkom, herskryf dit as (3ˣ)² en gebruik k-vervanging — jy kan nie eksponente van verskillende terme optel nie.</span></div>
         `
@@ -477,8 +486,8 @@ MathMagician.registerChapter(2, {
         },
         {
           type: "mc",
-          text: "Los op: 3^(2x) − 4·3^x + 3 = 0. Watter is geldige oplossings?",
-          options: ["x = 0 of x = 1", "x = 1 of x = 3", "x = 0 of x = 3", "Slegs x = 1"],
+          text: "Los op: 2^(2x) − 6·2^x + 8 = 0. Watter is geldige oplossings?",
+          options: ["x = 1 of x = 2", "x = 2 of x = 4", "x = 1 of x = 4", "Slegs x = 2"],
           answer: 0,
           topic: "Gevorderde eksponensiële vergelykings"
         },
@@ -545,7 +554,7 @@ MathMagician.registerChapter(2, {
           { label: "d", text: "4^x − 3·2^x − 4 = 0", marks: 4 }
         ]
       },
-      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Moenie ’n sakrekenaar gebruik nie. Toon alle bewerkings.", parts: [{ label: "a", text: "Vereenvoudig (2ˣ⁺² − 2ˣ)/(3 · 2ˣ).", marks: 3 }, { label: "b", text: "Vereenvoudig (12ⁿ · 9ⁿ⁺¹)/(18ⁿ · 6ⁿ).", marks: 3 }, { label: "c", text: "Los op vir x: 3ˣ⁺¹ = 1/27", marks: 2 }, { label: "d", text: "Los op vir x: 2²ˣ − 5 · 2ˣ + 4 = 0", marks: 4 }, { label: "e", text: "Los op vir x: x^(3/2) = 8", marks: 2 }] }
+      { number: 4, text: "<strong>Eksamenstyl-vraag</strong> — Moenie ’n sakrekenaar gebruik nie. Toon alle bewerkings.", parts: [{ label: "a", text: "Vereenvoudig (3ˣ⁺² − 3ˣ)/(4 · 3ˣ).", marks: 3 }, { label: "b", text: "Vereenvoudig (12ⁿ · 9ⁿ⁺¹)/(18ⁿ · 6ⁿ).", marks: 3 }, { label: "c", text: "Los op vir x: 3ˣ⁺¹ = 1/27", marks: 2 }, { label: "d", text: "Los op vir x: 2²ˣ − 9 · 2ˣ + 8 = 0", marks: 4 }, { label: "e", text: "Los op vir x: x^(3/2) = 8", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -566,7 +575,7 @@ MathMagician.registerChapter(2, {
         c: "x² = 3x → x(x−3) = 0 → x = 0 of x = 3",
         d: "Laat k=2^x: k²−3k−4=0 → (k−4)(k+1)=0 → k=4 → x=2 (k=−1 ongeldig)"
       },
-      4: { a: "2ˣ(2² − 1)/(3 · 2ˣ) = 3/3 = 1", b: "(2²ⁿ · 3ⁿ · 3²ⁿ⁺²)/(2ⁿ · 3²ⁿ · 2ⁿ · 3ⁿ) = 2⁰ · 3² = 9", c: "3ˣ⁺¹ = 3⁻³, dus x + 1 = −3 en x = −4", d: "Laat k = 2ˣ: k² − 5k + 4 = 0 → (k − 1)(k − 4) = 0 → 2ˣ = 1 of 2ˣ = 4 → x = 0 of x = 2", e: "x = 8^(2/3) = (∛8)² = 4" }
+      4: { a: "3ˣ(3² − 1)/(4 · 3ˣ) = 8/4 = 2", b: "(2²ⁿ · 3ⁿ · 3²ⁿ⁺²)/(2ⁿ · 3²ⁿ · 2ⁿ · 3ⁿ) = 2⁰ · 3² = 9", c: "3ˣ⁺¹ = 3⁻³, dus x + 1 = −3 en x = −4", d: "Laat k = 2ˣ: k² − 9k + 8 = 0 → (k − 1)(k − 8) = 0 → 2ˣ = 1 of 2ˣ = 8 → x = 0 of x = 3", e: "x = 8^(2/3) = (∛8)² = 4" }
     }
   }
 });

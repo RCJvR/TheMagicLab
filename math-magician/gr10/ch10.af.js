@@ -56,6 +56,8 @@ Totaal           30                    720</div>
             Modale klas: <strong>20 ≤ t &lt; 30</strong> (hoogste frekwensie)<br>
             Mediaan: n = 30, so dit lê tussen die 15de en 16de waardes. Die kumulatiewe frekwensies is 3, 10, 22, … so albei is in die klas <strong>20 ≤ t &lt; 30</strong>.</p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Werk met die totaal: totaal = gemiddelde × aantal waardes</div><div class="example-step"><span class="step-num">1</span><span>Die gemiddelde van 4 waardes is 9, dus is hulle totaal 36. ’n Waarde van 19 word bygevoeg: die nuwe totaal is 55 en die nuwe gemiddelde is 55 ÷ 5 = 11.</span></div><div class="example-step"><span class="step-num">2</span><span>Die gemiddelde van 5 waardes is 8 en vier van hulle is 6, 11, 7 en 5. Die totaal is 40, dus is die vyfde waarde 40 − 29 = 11.</span></div><div class="example-step"><span class="step-num">3</span><span>Vyf verskillende positiewe heelgetalle het ’n gemiddelde van 9 en ’n mediaan van 7. Om die grootste een so groot as moontlik te maak, maak die ander so klein as moontlik: 1; 2; 7; 8. Die grootste is 45 − 18 = 27.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Die middelpunt van ’n klas is (onderste waarde + boonste waarde) ÷ 2. Vir die klas 0–9 is dit (0 + 9) ÷ 2 = 4,5, en vir 0 ≤ x &lt; 10 is dit 5.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Gemiddelde, Mediaan & Modus-Sakrekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer kommageskeide waardes in — kry alle maatstawwe van sentrale neiging onmiddellik.</p>
@@ -212,6 +214,7 @@ Totaal           30                    720</div>
             <div class="example-box-title">✏️ Voorbeeld: persentiele</div>
             <p>Thandi se toetspunt is by die 80ste persentiel. Dit beteken 80% van die klas het laer as sy gekry; dit beteken <em>nie</em> dat sy 80% gekry het nie.<br>Vir die data hierbo is IKV = 15 − 6 = 9, so die semi-interkwartielvariasiewydte = 9 ÷ 2 = <strong>4,5</strong>.</p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Toets vir ’n uitskieter: Q1 = 18 en Q3 = 30</div><div class="example-step"><span class="step-num">1</span><span>IKW = 30 − 18 = 12, en 1,5 × IKW = 18.</span></div><div class="example-step"><span class="step-num">2</span><span>Onderste grens = Q1 − 18 = 0. Boonste grens = Q3 + 18 = 48.</span></div><div class="example-step"><span class="step-num">3</span><span>’n Waarde van 52 is bo 48, dus is dit ’n uitskieter. ’n Waarde van 45 is nie een nie.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Vyfgetalopsomming-Sakrekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer kommageskeide waardes in — kry min, Q1, mediaan, Q3, maks, IKW, en 'n uitskieter-toets.</p>
@@ -547,6 +550,7 @@ Totaal           30                    720</div>
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer punte verander, of twee groepe saamgevoeg word</div><div class="example-step"><span class="step-num">1</span><span>As 4 punte by elke leerder se punt getel word, styg die gemiddelde ook met 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Agt leerders het ’n gemiddelde van 55, dus is die totaal 440. Een punt is as 30 geskryf maar moet 70 wees: die totaal is 440 + 40 = 480 en die gemiddelde is 60.</span></div><div class="example-step"><span class="step-num">3</span><span>Groep 1 het 12 leerders met ’n gemiddelde van 50, en groep 2 het 8 leerders met ’n gemiddelde van 65. Tel die totale op: 600 + 520 = 1 120. Die gemiddelde is 1 120 ÷ 20 = 56.</span></div><div class="example-step"><span class="step-num">4</span><span>Moenie net die gemiddelde van 50 en 65 neem nie, want die groepe is nie ewe groot nie.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Wanneer jy gevra word om "kommentaar te lewer", skakel jou statistiek altyd terug na die werklike konteks — moenie net 'n getal noem nie, verduidelik wat dit beteken vir die mense/situasie in die vraag.</span></div>
         `
       },

@@ -43,6 +43,9 @@ MathMagician.registerChapter(13, {
             = 32π + 80π = 112π ≈ 351.86 cm²</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Driehoekige prisma: die basis is ’n reghoekige driehoek met kort sye 3 cm en 4 cm, en die prisma is 12 cm lank</div><div class="mf-fig" data-fig='{"t":"solid","kind":"triprism","w":260,"h":170,"bw":88,"hh":66,"ox":76,"oy":34,"apex":0,"labels":{"l":"4 cm","b":"12 cm","h":"3 cm"}}'></div><div class="example-step"><span class="step-num">1</span><span>Bepaal eers die derde sy van die driehoek: √(3² + 4²) = 5 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>Die drie syvlakke is die laterale oppervlakte: omtrek × lengte = (3 + 4 + 5) × 12 = 144 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>Tel die twee driehoeke by vir die totaal: 144 + 2 × (½ × 3 × 4) = 156 cm².</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die hoogte uit die buite-oppervlakte: ’n silinder met r = 3 cm en SA = 84π cm²</div><div class="example-step"><span class="step-num">1</span><span>Vervang: 84π = 2π(3)² + 2π(3)h = 18π + 6πh.</span></div><div class="example-step"><span class="step-num">2</span><span>Deel elke term deur π: 84 = 18 + 6h, dus 6h = 66.</span></div><div class="example-step"><span class="step-num">3</span><span>h = 11 cm.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Die afstand om ’n sirkel (sy omtrek) is 2πr, en om ’n halfsirkel is dit πr. Vir ’n saamgestelde vorm, tel net die rande aan die buitekant op.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Oppervlak-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n 3D-vorm en voer sy afmetings in — kry die volledige oppervlak-berekening.</p>
@@ -119,13 +122,13 @@ MathMagician.registerChapter(13, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Bereken vir 'n keël altyd eers die <strong>skuinshoogte</strong> l = √(r² + h²) — die SA-formule gebruik l, nie die vertikale hoogte h nie.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Buite-oppervlakte van ’n boks van 4 × 3 × 2 cm en ’n silinder met r = 2 cm, h = 5 cm</div><div class="example-step"><span class="step-num">1</span><span>Boks: BO = 2(lb + lh + bh) = 2(12 + 8 + 6) = 52 cm².</span></div><div class="example-step"><span class="step-num">2</span><span>Silinder: twee sirkels 2πr² = 8π; geboë kant 2πrh = 20π.</span></div><div class="example-step"><span class="step-num">3</span><span>Totaal = 28π ≈ 88,0 cm².</span></div><div class="example-step"><span class="step-num">4</span><span>Oppervlakte-antwoorde is in vierkante eenhede (cm²).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Buite-oppervlakte is in vierkante eenhede en volume in kubieke eenhede — sluit die korrekte eenheid in.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Buite-oppervlakte van ’n boks van 4 × 3 × 2 cm en ’n silinder met r = 2 cm, h = 5 cm</div><div class="example-step"><span class="step-num">1</span><span>Boks: SA = 2(lb + lh + bh) = 2(12 + 8 + 6) = 52 cm².</span></div><div class="example-step"><span class="step-num">2</span><span>Silinder: twee sirkels 2πr² = 8π; geboë kant 2πrh = 20π.</span></div><div class="example-step"><span class="step-num">3</span><span>Totaal = 28π ≈ 88,0 cm².</span></div><div class="example-step"><span class="step-num">4</span><span>Oppervlakte-antwoorde is in vierkante eenhede (cm²).</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Buite-oppervlakte is in vierkante eenhede en volume in kubieke eenhede — sluit die korrekte eenheid in.</span></div>
         `
       },
       questions: [
         {
           type: "mc",
-          text: "'n Keël het basisradius 3 cm en skuinshoogte 5 cm. Sy geboë oppervlakte is:",
+          text: "'n Keël het basisradius 3 cm en skuinshoogte 5 cm. Sy geboë oppervlakte is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":190,\"labels\":{\"r\":\"3 cm\",\"s\":\"5 cm\"}}'></div>",
           options: ["15π cm²", "9π cm²", "24π cm²", "45π cm²"],
           answer: 0,
           topic: "Oppervlakte & oppervlak"
@@ -145,7 +148,7 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "mc",
-          text: "'n Regte prisma het 'n reghoekige driehoekige basis met reghoeksye 6 cm en 4 cm, en hoogte 10 cm. Sy laterale oppervlak is naaste aan:",
+          text: "'n Regte prisma het 'n reghoekige driehoekige basis met reghoeksye 6 cm en 4 cm, en hoogte 10 cm. Sy laterale oppervlak is naaste aan:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"triprism\",\"w\":250,\"h\":170,\"bw\":96,\"hh\":64,\"ox\":70,\"oy\":34,\"apex\":0,\"labels\":{\"l\":\"6 cm\",\"b\":\"10 cm\",\"h\":\"4 cm\"}}'></div>",
           options: ["172 cm²", "200 cm²", "240 cm²", "150 cm²"],
           answer: 0,
           topic: "Oppervlakte & oppervlak"
@@ -164,7 +167,7 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "'n Trapesiumvormige tuin het parallelle sye van 8 m en 14 m, en hoogte 6 m. 'n Sirkelvormige fontein met radius 2 m word binne-in gebou. Bereken die oorblywende oppervlakte van die tuin, korrek tot 2 desimale plekke.",
+          text: "'n Trapesiumvormige tuin het parallelle sye van 8 m en 14 m, en hoogte 6 m. 'n Sirkelvormige fontein met radius 2 m word binne-in gebou. Bereken die oorblywende oppervlakte van die tuin, korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":170,\"pts\":{\"A\":[0,0],\"B\":[14,0],\"C\":[11,6],\"D\":[3,6],\"M\":[7,3],\"R\":[9,3],\"P\":[3,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"14 m\"],[\"B\",\"C\"],[\"C\",\"D\",\"ln\",null,\"8 m\"],[\"D\",\"A\"],[\"D\",\"P\",\"mu dash\"],[\"M\",\"R\",\"ac\"]],\"circ\":[[\"M\",2]],\"ra\":[[\"B\",\"P\",\"D\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"M\",\"R\",\"P\"],\"txt\":[[3.4,1.6,\"6 m\",\"len\",\"start\"],[8,3.3,\"2 m\",\"ac\"]]}'></div>",
           answer: "53.43",
           altAnswers: ["53,43"],
           topic: "Oppervlakte & oppervlak"
@@ -210,6 +213,9 @@ MathMagician.registerChapter(13, {
             SA neem toe met faktor 4 (2²); Volume met faktor 8 (2³).</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die radius uit die volume: ’n keël met V = 48π cm³ en h = 9 cm</div><div class="example-step"><span class="step-num">1</span><span>48π = ⅓πr² × 9 = 3πr².</span></div><div class="example-step"><span class="step-num">2</span><span>Deel deur 3π: r² = 16, dus r = 4 cm.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Van volume terug na lengte, en werklike oppervlaktes uit ’n model</div><div class="example-step"><span class="step-num">1</span><span>Lengtes in die verhouding k gee oppervlaktes in die verhouding k² en volumes in die verhouding k³.</span></div><div class="example-step"><span class="step-num">2</span><span>Twee gelykvormige liggame het volumes van 8 cm³ en 343 cm³. Neem derdemagswortels: die lengtes is in die verhouding 2 : 7.</span></div><div class="example-step"><span class="step-num">3</span><span>’n Model het ’n skaal van 1 : 50 en ’n muur van 800 cm². Die werklike muur is 800 × 50² = 2 000 000 cm².</span></div><div class="example-step"><span class="step-num">4</span><span>1 m² = 100 cm × 100 cm = 10 000 cm², dus is die muur 200 m². Net so is 1 m³ = 1 000 000 cm³.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>As net die radius van ’n silinder of keël verdriedubbel word, word die volume 3² = 9 keer so groot, want r word in die formule gekwadreer. As net die hoogte verdriedubbel word, word die volume 3 keer so groot.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Volume- &amp; Skaalfaktor-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies 'n vorm, voer afmetings en 'n skaalfaktor in — vergelyk oorspronklike en geskaleerde volumes.</p>
@@ -304,8 +310,8 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "'n Reghoekige boks is 4×3×5 cm. Bereken sy volume.",
-          answer: "60",
+          text: "'n Reghoekige boks is 7×3×4 cm. Bereken sy volume.",
+          answer: "84",
           topic: "Volume & skaalfaktor"
         },
         {
@@ -362,6 +368,7 @@ MathMagician.registerChapter(13, {
             <p>Moet nooit die plat sirkelvormige vlak(ke) insluit waar twee voorwerpe saamgevoeg is in die oppervlak nie — slegs die BUITENSTE, sigbare oppervlaktes tel.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Bal sink in water: die glas is ’n silinder met r = 4 cm en die bal het r = 3 cm</div><div class="mf-fig" data-fig='{"t":"geo","w":200,"h":190,"pts":{"P":[0,0],"Q":[8,0],"R":[8,10],"S":[0,10]},"nolab":["P","Q","R","S"],"poly":[[[0,0],[8,0],[8,8],[0,8],"fl"]],"seg":[["P","Q"],["Q","R"],["S","P"],[[0,8],[8,8],"ac"],[[0,5.75],[8,5.75],"mu dash"]],"circ":[[[4,3],3]],"txt":[[9.7,6.6,"x","ac"]],"view":[-1,-0.5,11,10.5]}'></div><div class="example-step"><span class="step-num">1</span><span>Die water styg met die volume van die bal: V = 4/3 × π × 3³ = 36π cm³.</span></div><div class="example-step"><span class="step-num">2</span><span>Die ekstra water is ’n silinder met r = 4 cm en hoogte x: π × 4² × x = 16πx.</span></div><div class="example-step"><span class="step-num">3</span><span>16πx = 36π, dus x = 2,25 cm.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Saamgestelde Voorwerp-Berekenaar — Silinder met Keël-/Halfsfeerdop</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Bou 'n silinder met 'n opsionele keël of halfsfeer bo-op — kry die gekombineerde volume en oppervlak.</p>
@@ -432,7 +439,7 @@ MathMagician.registerChapter(13, {
       questions: [
         {
           type: "mc",
-          text: "'n Saamgestelde voorwerp is 'n silinder (r=3, h=8) met 'n halfsfeer (r=3) bo-op. Sy totale volume is naaste aan:",
+          text: "'n Saamgestelde voorwerp is 'n silinder (r=3, h=8) met 'n halfsfeer (r=3) bo-op. Sy totale volume is naaste aan:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":230,\"h\":220,\"labels\":{\"r\":\"3 cm\",\"h\":\"8 cm\"}}'></div>",
           options: ["282.7 cm³", "226.2 cm³", "339.3 cm³", "254.5 cm³"],
           answer: 0,
           topic: "Saamgestelde voorwerpe"
@@ -446,13 +453,13 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "'n Keël (r=3, h=4) sit bo-op 'n silinder (r=3, h=6). Bereken die totale volume in terme van π.",
+          text: "'n Keël (r=3, h=4) sit bo-op 'n silinder (r=3, h=6). Bereken die totale volume in terme van π.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"tip\":true,\"w\":230,\"h\":220,\"labels\":{\"r\":\"3\",\"h\":\"6\",\"k\":\"4\"}}'></div>",
           answer: "66π",
           topic: "Saamgestelde voorwerpe"
         },
         {
           type: "mc",
-          text: "'n Saamgestelde voorwerp = kubus (sy 4 cm) met 'n vierkantige piramide (basis 4×4, hoogte 3 cm) bo-op. Die totale volume is:",
+          text: "'n Saamgestelde voorwerp = kubus (sy 4 cm) met 'n vierkantige piramide (basis 4×4, hoogte 3 cm) bo-op. Die totale volume is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cuboid\",\"w\":220,\"h\":220,\"bw\":92,\"hh\":84,\"ox\":40,\"oy\":26,\"roof\":66,\"labels\":{\"l\":\"4 cm\",\"h\":\"4 cm\",\"k\":\"3 cm\"}}'></div>",
           options: ["80 cm³", "64 cm³", "16 cm³", "112 cm³"],
           answer: 0,
           topic: "Saamgestelde voorwerpe"
@@ -466,13 +473,13 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "'n Saamgestelde voorwerp is 'n silinder (r=4, h=9) met 'n keël (r=4, hoogte=3) bo-op. Bereken die totale volume in terme van π.",
+          text: "'n Saamgestelde voorwerp is 'n silinder (r=4, h=9) met 'n keël (r=4, hoogte=3) bo-op. Bereken die totale volume in terme van π.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"tip\":true,\"w\":230,\"h\":230,\"labels\":{\"r\":\"4\",\"h\":\"9\",\"k\":\"3\"}}'></div>",
           answer: "160π",
           topic: "Saamgestelde voorwerpe"
         },
         {
           type: "input",
-          text: "'n Saamgestelde voorwerp is 'n silinder (r=3, h=10) met 'n halfsfeer (r=3) bo-op. Bereken die totale oppervlak (geboë silinder + plat onderste basis + geboë halfsfeer, met uitsluiting van die interne verbinding), korrek tot 2 desimale plekke.",
+          text: "'n Saamgestelde voorwerp is 'n silinder (r=3, h=10) met 'n halfsfeer (r=3) bo-op. Bereken die totale oppervlak (geboë silinder + plat onderste basis + geboë halfsfeer, met uitsluiting van die interne verbinding), korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":230,\"h\":230,\"labels\":{\"r\":\"3\",\"h\":\"10\"}}'></div>",
           answer: "273.32",
           altAnswers: ["273,32"],
           topic: "Saamgestelde voorwerpe"
@@ -529,6 +536,8 @@ MathMagician.registerChapter(13, {
             SA = 6² + 4(½×6×5) = 36 + 60 = 96 cm²</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Driehoekige piramide: gelyksydige basis met sy 10 cm en hoogte 12 cm</div><div class="example-step"><span class="step-num">1</span><span>Basisoppervlakte = (√3/4) × 10² = 25√3 = 43,30 cm².</span></div><div class="example-step"><span class="step-num">2</span><span>V = ⅓ × 25√3 × 12 = 100√3 = 173,21 cm³.</span></div><div class="example-step"><span class="step-num">3</span><span>Rond eers aan die einde af.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Werk terug na ’n hoogte, en smelt een liggaam om ander te maak</div><div class="example-step"><span class="step-num">1</span><span>’n Keël het V = 84π cm³ en r = 6 cm: 84π = ⅓π × 36 × h = 12πh, dus h = 7 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>’n Metaalsilinder (r = 6 cm, h = 10 cm) word gesmelt om keëls (r = 3 cm, h = 4 cm) te maak. Die volume van die metaal bly dieselfde.</span></div><div class="example-step"><span class="step-num">3</span><span>Silinder: π × 36 × 10 = 360π. Een keël: ⅓π × 9 × 4 = 12π.</span></div><div class="example-step"><span class="step-num">4</span><span>Aantal keëls = 360π ÷ 12π = 30. As die antwoord nie heel is nie, rond af na onder.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Vierkantige Piramide-Berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer die basissy en die loodregte hoogte in — kry die skuinshoogte, volume, en totale oppervlak.</p>
@@ -562,26 +571,26 @@ MathMagician.registerChapter(13, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Moenie die piramide se loodregte hoogte (gebruik in die volumeformule) met die skuinshoogte van 'n driehoekige vlak (gebruik in die oppervlakformule) verwar nie — dit is verskillende lengtes wat met verskillende reghoekige driehoeke gevind word.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: ’n Vierkantige piramide het basis 6 cm en loodregte hoogte 4 cm</div><div class="example-step"><span class="step-num">1</span><span>Skuinshoogte van ’n vlak: √(4² + 3²) = 5 cm (3 is die helfte van die basis).</span></div><div class="example-step"><span class="step-num">2</span><span>BO = basis + 4 driehoeke = 36 + 4 × ½ × 6 × 5 = 36 + 60 = 96 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>V = ⅓ × basisoppervlakte × hoogte = ⅓ × 36 × 4 = 48 cm³.</span></div><div class="example-step"><span class="step-num">4</span><span>’n Prisma met dieselfde basis en hoogte sou drie keer hierdie volume hê.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Gebruik die skuinshoogte vir die oppervlakte van die vlakke en die loodregte hoogte vir die volume.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: ’n Vierkantige piramide het basis 16 cm en loodregte hoogte 6 cm</div><div class="example-step"><span class="step-num">1</span><span>Skuinshoogte van ’n vlak: √(6² + 8²) = 10 cm (8 is die helfte van die basis).</span></div><div class="example-step"><span class="step-num">2</span><span>SA = basis + 4 driehoeke = 256 + 4 × ½ × 16 × 10 = 256 + 320 = 576 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>V = ⅓ × basisoppervlakte × hoogte = ⅓ × 256 × 6 = 512 cm³.</span></div><div class="example-step"><span class="step-num">4</span><span>’n Prisma met dieselfde basis en hoogte sou drie keer hierdie volume hê.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Gebruik die skuinshoogte vir die oppervlakte van die vlakke en die loodregte hoogte vir die volume.</span></div>
         `
       },
       questions: [
         {
           type: "mc",
-          text: "'n Vierkantige piramide het basis 8 cm en loodregte hoogte 3 cm. Sy volume is:",
+          text: "'n Vierkantige piramide het basis 8 cm en loodregte hoogte 3 cm. Sy volume is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":250,\"h\":180,\"bw\":124,\"hh\":76,\"hy\":0.72,\"labels\":{\"l\":\"8 cm\",\"h\":\"3 cm\"}}'></div>",
           options: ["64 cm³", "192 cm³", "24 cm³", "96 cm³"],
           answer: 0,
           topic: "Piramides en keëls in diepte"
         },
         {
           type: "input",
-          text: "'n Vierkantige piramide het basis 10 cm en loodregte hoogte 12 cm. Bereken die skuinshoogte van 'n driehoekige vlak.",
+          text: "'n Vierkantige piramide het basis 10 cm en loodregte hoogte 12 cm. Bereken die skuinshoogte van 'n driehoekige vlak.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":240,\"h\":200,\"bw\":110,\"hh\":110,\"hy\":0.7,\"slant\":\"?\",\"labels\":{\"l\":\"10 cm\",\"h\":\"12 cm\"}}'></div>",
           answer: "13",
           topic: "Piramides en keëls in diepte"
         },
         {
           type: "mc",
-          text: "'n Keël het radius 5 cm en hoogte 12 cm. Sy totale oppervlak (in terme van π) is:",
+          text: "'n Keël het radius 5 cm en hoogte 12 cm. Sy totale oppervlak (in terme van π) is:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cone\",\"w\":220,\"h\":200,\"hy\":0.72,\"labels\":{\"r\":\"5 cm\",\"h\":\"12 cm\"}}'></div>",
           options: ["90π cm²", "60π cm²", "25π cm²", "156π cm²"],
           answer: 0,
           topic: "Piramides en keëls in diepte"
@@ -595,13 +604,13 @@ MathMagician.registerChapter(13, {
         },
         {
           type: "input",
-          text: "'n Vierkantige piramide het basis 6 cm en totale oppervlak 96 cm². Gegewe dat die basisoppervlakte 36 cm² is, bereken die totale laterale (driehoekige vlakke) oppervlakte.",
-          answer: "60",
+          text: "'n Vierkantige piramide het basis 8 cm en totale oppervlak 144 cm². Gegewe dat die basisoppervlakte 64 cm² is, bereken die totale laterale (driehoekige vlakke) oppervlakte.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"pyramid\",\"w\":240,\"h\":180,\"bw\":110,\"hh\":80,\"labels\":{\"l\":\"8 cm\"}}'></div>",
+          answer: "80",
           topic: "Piramides en keëls in diepte"
         },
         {
           type: "input",
-          text: "'n Driehoekige piramide het 'n gelyksydige driehoekbasis met sy 8 cm, en loodregte hoogte 10 cm. Bereken die volume, korrek tot 2 desimale plekke.",
+          text: "'n Driehoekige piramide het 'n gelyksydige driehoekbasis met sy 8 cm, en loodregte hoogte 10 cm. Bereken die volume, korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":220,\"pts\":{\"A\":[0,0],\"B\":[6,-1.4],\"C\":[8,1.4],\"T\":[4.67,8],\"G\":[4.67,0]},\"seg\":[[\"A\",\"B\",\"ln\",null,\"8 cm\"],[\"B\",\"C\"],[\"A\",\"C\",\"mu dash\"],[\"A\",\"T\"],[\"B\",\"T\"],[\"C\",\"T\"],[\"T\",\"G\",\"ac dash\"]],\"nolab\":[\"A\",\"B\",\"C\",\"T\",\"G\"],\"txt\":[[4.4,2.8,\"10 cm\",\"ac\",\"end\"]]}'></div>",
           answer: "92.38",
           altAnswers: ["92,38"],
           topic: "Piramides en keëls in diepte"
@@ -638,7 +647,7 @@ MathMagician.registerChapter(13, {
       },
       {
         number: 3,
-        text: "'n Model van 'n gebou het 'n reghoekige prisma-basis (6×4×3 cm) met 'n vierkantige piramide bo-op (basis 6×4 cm, hoogte 2 cm).",
+        text: "'n Model van 'n gebou het 'n reghoekige prisma-basis (6×4×3 cm) met 'n reghoekige piramide bo-op (basis 6×4 cm, hoogte 2 cm).",
         parts: [
           { label: "a", text: "Bereken die totale volume van die model.", marks: 4 },
           { label: "b", text: "Die werklike gebou is 50 keer groter in elke afmeting. Wat is sy werklike volume?", marks: 2 }
@@ -660,7 +669,7 @@ MathMagician.registerChapter(13, {
         a: "Prisma: 6×4×3=72; Piramide: ⅓×24×2=16; Totaal=88 cm³",
         b: "Skaalfaktor=50; Volume skaleer met 50³=125000; Werklik=88×125000=11 000 000 cm³=11 m³"
       },
-      4: { a: "V = πr²h = π(7)²(20) = 3 078,76 cm³", b: "BO = 2πr² + 2πrh = 98π + 280π = 378π = 1 187,52 cm²", c: "V = ⅓πr²h = 1 026,25 cm³, een derde van die silinder se volume", d: "s = √(7² + 20²) = √449 = 21,19 cm; geboë oppervlakte = πrs = π(7)(21,19) = 465,98 cm²", e: "3³ = 27 keer groter", f: "V = (4/3)π(6)³ = 288π = 904,78 cm³" }
+      4: { a: "V = πr²h = π(7)²(20) = 3 078,76 cm³", b: "SA = 2πr² + 2πrh = 98π + 280π = 378π = 1 187,52 cm²", c: "V = ⅓πr²h = 1 026,25 cm³, een derde van die silinder se volume", d: "s = √(7² + 20²) = √449 = 21,19 cm; geboë oppervlakte = πrs = π(7)(21,19) = 465,98 cm²", e: "3³ = 27 keer groter", f: "V = (4/3)π(6)³ = 288π = 904,78 cm³" }
     }
   }
 });

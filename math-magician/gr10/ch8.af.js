@@ -266,7 +266,7 @@ MathMagician.registerChapter(8, {
               d.w.s. <span class="math">m₂ = −1/m₁</span> (negatiewe omgekeerde)
             </p>
           </div>
-<div class="mf-fig" data-fig='{"t":"geo","w":260,"h":260,"view":[-4,-4,4,5],"grid":1,"axes":{"ticks":1},"fn":[{"f":"2*x+1","c":"ac","lab":[0.9,4.2,"y = 2x + 1"]},{"f":"2*x-3","c":"ac","lab":[2.6,1.2,"y = 2x − 3"]},{"f":"-x/2+2","c":"hl","lab":[-3.9,4.2,"y = −x/2 + 2"]}],"cap":"Parallel: gelyke gradiënte (2 en 2). Loodreg: 2 × (−½) = −1"}'></div>
+<div class="mf-fig" data-fig='{"t":"geo","w":260,"h":260,"view":[-4,-4,4,5],"grid":1,"axes":{"ticks":1},"fn":[{"f":"2*x+1","c":"ac","lab":[0.9,4.2,"y = 2x + 1"]},{"f":"2*x-3","c":"ac","lab":[1.2,-2.6,"y = 2x − 3"]},{"f":"-x/2+2","c":"hl","lab":[-3.9,4.2,"y = −x/2 + 2"]}],"cap":"Parallel: gelyke gradiënte (2 en 2). Loodreg: 2 × (−½) = −1"}'></div>
 
 
           <div class="example-box">
@@ -557,6 +557,8 @@ MathMagician.registerChapter(8, {
             <span class="math">y − (−2) = 4(x − 3) → y = 4x − 14</span></p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Lyn deur die punt waar twee ander lyne kruis</div><div class="example-step"><span class="step-num">1</span><span>Bepaal die lyn deur die punt waar y = x + 1 en y = −2x + 10 kruis, ewewydig aan y = 2x − 5.</span></div><div class="example-step"><span class="step-num">2</span><span>By die kruispunt is die y-waardes gelyk: x + 1 = −2x + 10, dus 3x = 9, x = 3 en y = 4.</span></div><div class="example-step"><span class="step-num">3</span><span>Ewewydige lyne het gelyke gradiënte, dus m = 2: y − 4 = 2(x − 3), en y = 2x − 2.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Die middelloodlyn van A(−3; 1) en B(5; 5)</div><div class="mf-fig" data-fig='{"t":"geo","w":260,"h":230,"view":[-4.5,-2,6.5,7.5],"axes":{"ticks":2},"pts":{"A":[-3,1],"B":[5,5],"M":[1,3]},"dots":true,"seg":[["A","B","ac"],[[-0.6,6.2],[3.2,-1.4],"hl"]],"tick":[["A","M",1],["M","B",1]],"ra":[["B","M",[-0.6,6.2]]],"lab":{"A":"w","B":"e","M":"sw"}}'></div><div class="example-step"><span class="step-num">1</span><span>Dit gaan teen 90° deur die middelpunt van AB. Middelpunt: M = ((−3 + 5)/2; (1 + 5)/2) = (1; 3).</span></div><div class="example-step"><span class="step-num">2</span><span>Gradiënt van AB = (5 − 1)/(5 + 3) = ½, dus is die loodregte gradiënt −2.</span></div><div class="example-step"><span class="step-num">3</span><span>y − 3 = −2(x − 1), dus y = −2x + 5.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Bou-'n-lynvergelyking</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer een punt en óf 'n tweede punt óf 'n gradiënt in — bou die vergelyking stap vir stap.</p>
@@ -720,6 +722,8 @@ MathMagician.registerChapter(8, {
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":240,"view":[-1,-1,7,7],"grid":1,"axes":{"ticks":1},"pts":{"A":[0,0],"B":[4,2],"C":[6,6],"D":[2,4]},"poly":[["A","B","C","D","fl"]],"seg":[["A","B","ac"],["B","C","ac"],["C","D","ac"],["D","A","ac"]],"dots":true,"lab":{"A":"sw","B":"se","C":"ne","D":"nw"}}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die vierde hoekpunt: A(−1; 2), B(3; 4) en C(5; 1) is drie hoekpunte van parallelogram ABCD</div><div class="mf-fig" data-fig='{"t":"geo","w":250,"h":210,"view":[-2.5,-2,6.5,5.5],"axes":{"ticks":1},"pts":{"A":[-1,2],"B":[3,4],"C":[5,1],"D":[1,-1]},"poly":[["A","B","C","D","fl"]],"seg":[["A","B"],["B","C"],["C","D","mu dash"],["D","A","mu dash"]],"dots":true,"lab":{"A":"w","B":"n","C":"e","D":"s"}}'></div><div class="example-step"><span class="step-num">1</span><span>Die hoeklyne halveer mekaar, dus het AC en BD dieselfde middelpunt.</span></div><div class="example-step"><span class="step-num">2</span><span>Middelpunt van AC = ((−1 + 5)/2; (2 + 1)/2) = (2; 1,5).</span></div><div class="example-step"><span class="step-num">3</span><span>Vir D(x; y): (3 + x)/2 = 2 gee x = 1, en (4 + y)/2 = 1,5 gee y = −1. D is (1; −1).</span></div><div class="example-step"><span class="step-num">4</span><span>Die volgorde van die letters maak saak: in ABCD is die hoeklyne AC en BD.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Oppervlakte van ’n gelykbenige driehoek: A(−4; 1), B(6; 1) en AC = BC = 13</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":210,"pts":{"A":[-4,1],"B":[6,1],"C":[1,13],"M":[1,1]},"poly":[["A","B","C","fl"]],"seg":[["A","B"],["B","C","ln",null,"13"],["A","C","ln",null,"13"],["C","M","mu dash"]],"ra":[["B","M","C"]],"lab":{"A":"sw","B":"se","C":"n","M":"s"}}'></div><div class="example-step"><span class="step-num">1</span><span>AB is horisontaal, dus AB = 6 − (−4) = 10.</span></div><div class="example-step"><span class="step-num">2</span><span>Die hoogte vanaf C ontmoet AB in sy middelpunt, dus is die helfte van die basis 5. Hoogte² = 13² − 5² = 144, en die hoogte is 12.</span></div><div class="example-step"><span class="step-num">3</span><span>Oppervlakte = ½ × 10 × 12 = 60 vierkante eenhede.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Vierhoek-klassifiseerder</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer vier hoekpunte A, B, C, D (in volgorde) in — die instrument kontroleer sylengtes, gradiënte, en klassifiseer die vorm.</p>
@@ -817,12 +821,12 @@ MathMagician.registerChapter(8, {
         },
         {
           type: "mc",
-          text: "A(1;1), B(5;3), C(7;7), D(3;5). Gebruik gradiënte om te bepaal of ABCD 'n reghoek is.",
+          text: "A(0;1), B(6;3), C(8;7), D(2;5). Gebruik gradiënte om te bepaal of ABCD 'n reghoek is.",
           options: ["Ja, dit is 'n reghoek", "Nee — dit is 'n parallelogram maar nie 'n reghoek nie", "Nee — dit is net 'n trapesium", "Nee — dit is geensins 'n spesiale vierhoek nie"],
           answer: 1,
           topic: "Analitiese meetkunde van vierhoeke"
         },
-        { type: "input", text: "A(1 ; 2) en B(7 ; 2) is gegee. C lê bo AB sodat AC = BC = 5. Bereken die oppervlakte van driehoek ABC.", answer: "12", topic: "Analitiese meetkunde van vierhoeke" },
+        { type: "input", text: "A(1 ; 2) en B(7 ; 2) is gegee. C lê bo AB sodat AC = BC = 5. Bereken die oppervlakte van driehoek ABC.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":210,\"view\":[-1,-1,9,7],\"axes\":{\"ticks\":1},\"pts\":{\"A\":[1,2],\"B\":[7,2],\"C\":[4,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\"],[\"B\",\"C\",\"ln\",null,\"5\"],[\"A\",\"C\",\"ln\",null,\"5\"]],\"lab\":{\"A\":\"sw\",\"B\":\"se\",\"C\":\"n\"}}'></div>", answer: "12", topic: "Analitiese meetkunde van vierhoeke" },
         { type: "input", text: "Drie hoekpunte van parallelogram ABCD is A(1 ; 1), B(6 ; 2) en C(8 ; 6). Vind D. Skryf (x ; y).", answer: "(3 ; 5)", topic: "Analitiese meetkunde van vierhoeke" }
       ]
     }
@@ -877,7 +881,7 @@ MathMagician.registerChapter(8, {
       3: {
         a: "m_AB=(2−0)/(4−0)=1/2; m_DC=(−4−(−2))/(2−6)=−2/−4=1/2 → AB∥DC",
         b: "AB=√20=2√5; DC=√20=2√5 → AB = DC = √20",
-        c: "Parallelogram — een paar opponerende sye (AB, DC) is beide ewewydig en gelyk, wat voldoende is om 'n parallelogram te bewys. Dit is trouens 'n vierkant: AD = BC = √20 (al vier sye gelyk) en AB is loodreg op BC (AB·BC = 0), so al die hoeke is 90°."
+        c: "Parallelogram — een paar opponerende sye (AB, DC) is beide ewewydig en gelyk, wat voldoende is om 'n parallelogram te bewys. Dit is trouens 'n vierkant: AD = BC = √20 (al vier sye gelyk) en AB is loodreg op BC (½ × −2 = −1), so al die hoeke is 90°."
       },
       4: { a: "AB = √[(4 + 2)² + (7 − 3)²] = √52 = 2√13", b: "M = ((−2 + 6)/2; (3 + 1)/2) = (2; 2)", c: "m = (1 − 7)/(6 − 4) = −3", d: "y = −3x + c; 3 = −3(−2) + c → c = −3; y = −3x − 3", e: "Die hoeklyne halveer mekaar, dus is M ook die middelpunt van BD: (4 + x)/2 = 2 en (7 + y)/2 = 2 → D(0; −3)", f: "y = −3(0) − 3 = −3, dus lê D(0; −3) op die lyn (AD ∥ BC, soos verwag vir ’n parallelogram)" }
     }

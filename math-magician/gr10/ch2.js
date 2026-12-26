@@ -48,6 +48,8 @@ MathMagician.registerChapter(2, {
             <p>Always <strong>convert surds to rational exponents</strong> before applying exponent laws. This avoids errors and keeps working systematic.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: A fraction with a negative exponent: (16/81)<sup>−3/4</sup></div><div class="example-step"><span class="step-num">1</span><span>The minus sign turns the fraction upside down: (81/16)<sup>3/4</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>Take the 4th root of the top and the bottom: 3/2.</span></div><div class="example-step"><span class="step-num">3</span><span>Apply the power 3: (3/2)³ = 27/8.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Use a law backwards: 3<sup>x</sup> = 4 and 3<sup>y</sup> = 28</div><div class="example-step"><span class="step-num">1</span><span>A minus in the exponent comes from a division: 3<sup>y − x</sup> = 3<sup>y</sup> ÷ 3<sup>x</sup> = 28 ÷ 4 = 7.</span></div><div class="example-step"><span class="step-num">2</span><span>A plus comes from a multiplication: 3<sup>x + y</sup> = 3<sup>x</sup> × 3<sup>y</sup> = 4 × 28 = 112.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Rational Exponent Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Evaluate <strong>a^(m/n)</strong> step by step — enter the base and fractional exponent.</p>
@@ -206,6 +208,8 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Two powers added: 2<sup>x + 1</sup> + 2<sup>x − 1</sup> = 40</div><div class="example-step"><span class="step-num">1</span><span>Take out the smallest power, 2<sup>x − 1</sup>. Because 2<sup>x + 1</sup> = 2² · 2<sup>x − 1</sup>, the left side is 2<sup>x − 1</sup>(4 + 1).</span></div><div class="example-step"><span class="step-num">2</span><span>5 · 2<sup>x − 1</sup> = 40, so 2<sup>x − 1</sup> = 8 = 2³.</span></div><div class="example-step"><span class="step-num">3</span><span>x − 1 = 3, so x = 4. Check: 2⁵ + 2³ = 32 + 8 = 40 ✓</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Growth that repeats</div><div class="example-step"><span class="step-num">1</span><span>Solve 7 × 3<sup>t</sup> = 567. Divide by 7 first: 3<sup>t</sup> = 81 = 3⁴, so t = 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Bacteria double every 3 hours. There are 50 at the start. When are there 1 600?</span></div><div class="example-step"><span class="step-num">3</span><span>1 600 ÷ 50 = 32 = 2⁵, so they double 5 times. Each time takes 3 hours: 5 × 3 = 15 hours.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Exponential Equation Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter the base and what the expression equals — see how to convert to the same base and solve.</p>
@@ -362,6 +366,8 @@ MathMagician.registerChapter(2, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Difference of squares with powers: (9<sup>x</sup> − 4)/(3<sup>x</sup> + 2)</div><div class="example-step"><span class="step-num">1</span><span>9<sup>x</sup> = (3<sup>x</sup>)² and 4 = 2², so the numerator is a difference of squares.</span></div><div class="example-step"><span class="step-num">2</span><span>9<sup>x</sup> − 4 = (3<sup>x</sup> − 2)(3<sup>x</sup> + 2).</span></div><div class="example-step"><span class="step-num">3</span><span>Cancel the factor (3<sup>x</sup> + 2). The answer is 3<sup>x</sup> − 2.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Different bases: (10<sup>n</sup> · 2<sup>n + 1</sup>)/(4<sup>n</sup> · 5<sup>n</sup>)</div><div class="example-step"><span class="step-num">1</span><span>Write every base as prime factors: 10<sup>n</sup> = 2<sup>n</sup> · 5<sup>n</sup> and 4<sup>n</sup> = 2<sup>2n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>The powers of 5 cancel. For 2 the exponents give n + (n + 1) − 2n = 1.</span></div><div class="example-step"><span class="step-num">3</span><span>The answer is 2¹ = 2.</span></div><div class="example-step"><span class="step-num">4</span><span>A minus in an exponent is a division: 2<sup>n − 1</sup> = 2<sup>n</sup> ÷ 2 = ½ · 2<sup>n</sup>.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>When you see a sum or difference of exponential terms (like <span class="math">3^(x+2) − 3^x</span>), factor out the smallest power first — it almost always simplifies beautifully.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: Simplify (2ˣ⁺² − 2ˣ) ÷ (3 · 2ˣ)</div><div class="example-step"><span class="step-num">1</span><span>2ˣ⁺² = 2ˣ · 2² = 4 · 2ˣ.</span></div><div class="example-step"><span class="step-num">2</span><span>Numerator: 4 · 2ˣ − 2ˣ = 2ˣ(4 − 1) = 3 · 2ˣ.</span></div><div class="example-step"><span class="step-num">3</span><span>(3 · 2ˣ) ÷ (3 · 2ˣ) = 1.</span></div><div class="example-step"><span class="step-num">4</span><span>Common factor first, then cancel.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> 2ˣ⁺² is not 2ˣ + 2² — the exponent law gives a product: 2ˣ · 2².</span></div>
         `
@@ -439,7 +445,9 @@ MathMagician.registerChapter(2, {
             <div class="def-box-title">📖 Type 2: Fractional/rational exponent equations</div>
             <p>
               Example form: <span class="math">x^(2/3) = 4</span><br>
-              Raise both sides to the power <span class="math">3/2</span>: <span class="math">x = 4^(3/2) = (√4)³ = 2³ = 8</span>
+              Raise both sides to the power <span class="math">3/2</span>: <span class="math">x = 4^(3/2) = (√4)³ = 2³ = 8</span><br>
+              The 2 in the exponent is a square, so the negative value works too: <span class="math">(−8)^(2/3) = (∛−8)² = (−2)² = 4</span>. The solutions are <span class="math">x = 8</span> or <span class="math">x = −8</span>.<br>
+              For <span class="math">x^(3/2)</span> there is only one solution, because you cannot take the square root of a negative number.
             </p>
           </div>
 
@@ -457,6 +465,7 @@ MathMagician.registerChapter(2, {
             <p>Since <span class="math">aˣ > 0</span> for any base <span class="math">a > 0</span>, a substitution result like <span class="math">k = −2</span> or <span class="math">k = 0</span> gives <strong>no real solution</strong> for x and must be discarded.</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: Which is larger: 2⁶⁰ or 5²⁴?</div><div class="example-step"><span class="step-num">1</span><span>Make the exponents equal. The highest common factor of 60 and 24 is 12.</span></div><div class="example-step"><span class="step-num">2</span><span>2⁶⁰ = (2⁵)¹² = 32¹² and 5²⁴ = (5²)¹² = 25¹².</span></div><div class="example-step"><span class="step-num">3</span><span>32 &gt; 25, so 2⁶⁰ is larger.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Whenever you see two exponential terms added or subtracted (not multiplied), suspect that factorising out the smallest power is the way in — it's the same strategy as the previous topic, just now inside an equation.</span></div>
           <div class="example-box"><div class="example-box-title">✏️ Exam-level worked example: Solve 2ˣ⁺¹ + 2ˣ = 24 and 9ˣ − 4 · 3ˣ + 3 = 0</div><div class="example-step"><span class="step-num">1</span><span>2ˣ(2 + 1) = 24 → 2ˣ = 8 → x = 3.</span></div><div class="example-step"><span class="step-num">2</span><span>9ˣ = (3ˣ)². Let k = 3ˣ: k² − 4k + 3 = 0.</span></div><div class="example-step"><span class="step-num">3</span><span>(k − 1)(k − 3) = 0 → k = 1 or k = 3.</span></div><div class="example-step"><span class="step-num">4</span><span>3ˣ = 1 → x = 0; 3ˣ = 3 → x = 1.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Common mistake:</strong> When a term like 9ˣ appears with 3ˣ, rewrite it as (3ˣ)² and use k-substitution — you cannot add exponents of different terms.</span></div>
         `
@@ -477,8 +486,8 @@ MathMagician.registerChapter(2, {
         },
         {
           type: "mc",
-          text: "Solve: 3^(2x) − 4·3^x + 3 = 0. Which are valid solutions?",
-          options: ["x = 0 or x = 1", "x = 1 or x = 3", "x = 0 or x = 3", "x = 1 only"],
+          text: "Solve: 2^(2x) − 6·2^x + 8 = 0. Which are valid solutions?",
+          options: ["x = 1 or x = 2", "x = 2 or x = 4", "x = 1 or x = 4", "x = 2 only"],
           answer: 0,
           topic: "Advanced exponential equations"
         },
@@ -545,7 +554,7 @@ MathMagician.registerChapter(2, {
           { label: "d", text: "4^x − 3·2^x − 4 = 0", marks: 4 }
         ]
       },
-      { number: 4, text: "<strong>Exam-style question</strong> — Do not use a calculator. Show all working.", parts: [{ label: "a", text: "Simplify (2ˣ⁺² − 2ˣ)/(3 · 2ˣ).", marks: 3 }, { label: "b", text: "Simplify (12ⁿ · 9ⁿ⁺¹)/(18ⁿ · 6ⁿ).", marks: 3 }, { label: "c", text: "Solve for x: 3ˣ⁺¹ = 1/27", marks: 2 }, { label: "d", text: "Solve for x: 2²ˣ − 5 · 2ˣ + 4 = 0", marks: 4 }, { label: "e", text: "Solve for x: x^(3/2) = 8", marks: 2 }] }
+      { number: 4, text: "<strong>Exam-style question</strong> — Do not use a calculator. Show all working.", parts: [{ label: "a", text: "Simplify (3ˣ⁺² − 3ˣ)/(4 · 3ˣ).", marks: 3 }, { label: "b", text: "Simplify (12ⁿ · 9ⁿ⁺¹)/(18ⁿ · 6ⁿ).", marks: 3 }, { label: "c", text: "Solve for x: 3ˣ⁺¹ = 1/27", marks: 2 }, { label: "d", text: "Solve for x: 2²ˣ − 9 · 2ˣ + 8 = 0", marks: 4 }, { label: "e", text: "Solve for x: x^(3/2) = 8", marks: 2 }] }
     ],
     answers: {
       1: {
@@ -566,7 +575,7 @@ MathMagician.registerChapter(2, {
         c: "x² = 3x → x(x−3) = 0 → x = 0 or x = 3",
         d: "Let k=2^x: k²−3k−4=0 → (k−4)(k+1)=0 → k=4 → x=2 (k=−1 invalid)"
       },
-      4: { a: "2ˣ(2² − 1)/(3 · 2ˣ) = 3/3 = 1", b: "(2²ⁿ · 3ⁿ · 3²ⁿ⁺²)/(2ⁿ · 3²ⁿ · 2ⁿ · 3ⁿ) = 2⁰ · 3² = 9", c: "3ˣ⁺¹ = 3⁻³, so x + 1 = −3 and x = −4", d: "Let k = 2ˣ: k² − 5k + 4 = 0 → (k − 1)(k − 4) = 0 → 2ˣ = 1 or 2ˣ = 4 → x = 0 or x = 2", e: "x = 8^(2/3) = (∛8)² = 4" }
+      4: { a: "3ˣ(3² − 1)/(4 · 3ˣ) = 8/4 = 2", b: "(2²ⁿ · 3ⁿ · 3²ⁿ⁺²)/(2ⁿ · 3²ⁿ · 2ⁿ · 3ⁿ) = 2⁰ · 3² = 9", c: "3ˣ⁺¹ = 3⁻³, so x + 1 = −3 and x = −4", d: "Let k = 2ˣ: k² − 9k + 8 = 0 → (k − 1)(k − 8) = 0 → 2ˣ = 1 or 2ˣ = 8 → x = 0 or x = 3", e: "x = 8^(2/3) = (∛8)² = 4" }
     }
   }
 });

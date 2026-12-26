@@ -342,10 +342,12 @@
       : el('ellipse', { cx, cy, rx, ry, class: c || 'mf-ln' }));
     const cx = W / 2, k = s.kind;
     if (k === 'cylinder' || k === 'cone' || k === 'hemisphere' || k === 'sphere') {
-      const rx = 60, ry = 16, top = s.dome ? rx + 24 : 40, bot = H - 40;
+      const rx = 60, ry = 16, top = s.dome ? rx + 24 : s.tip ? 84 : 40, bot = H - 40;
       if (k === 'cylinder') {
         // dome: a hemisphere sits on top (a silo), so the top rim's back half is hidden
         if (s.dome) { svg.appendChild(el('path', { d: `M${cx - rx},${top} A${rx},${rx} 0 0 1 ${cx + rx},${top}`, class: 'mf-ln' })); E(cx, top, rx, ry, 'front'); E(cx, top, rx, ry, 'back', 'mf-mu mf-dash'); }
+        // tip: a cone stands on the cylinder
+        else if (s.tip) { L(cx - rx, top, cx, 22); L(cx + rx, top, cx, 22); L(cx, 22, cx, top, 'mf-mu mf-dash'); E(cx, top, rx, ry, 'front'); E(cx, top, rx, ry, 'back', 'mf-mu mf-dash'); if (lab.k) T(cx - 6, 68, lab.k, 'end'); }
         else E(cx, top, rx, ry);
         E(cx, bot, rx, ry, 'front'); E(cx, bot, rx, ry, 'back', 'mf-mu mf-dash');
         L(cx - rx, top, cx - rx, bot); L(cx + rx, top, cx + rx, bot);
@@ -355,7 +357,7 @@
         E(cx, bot, rx, ry, 'front'); E(cx, bot, rx, ry, 'back', 'mf-mu mf-dash');
         L(cx - rx, bot, cx, top - 16); L(cx + rx, bot, cx, top - 16);
         L(cx, top - 16, cx, bot, 'mf-mu mf-dash'); L(cx, bot, cx + rx, bot, 'mf-ac');
-        if (lab.r) T(cx + rx / 2, bot - 6, lab.r); if (lab.h) T(cx - 6, (top + bot) / 2, lab.h, 'end'); if (lab.s) T(cx + rx / 2 + 14, (top + bot) / 2 - 8, lab.s, 'start');
+        if (lab.r) T(cx + rx / 2, bot - 6, lab.r); if (lab.h) T(cx - 6, s.hy ? top + (bot - top) * s.hy : (top + bot) / 2, lab.h, 'end'); if (lab.s) T(cx + rx / 2 + 14, (top + bot) / 2 - 8, lab.s, 'start');
       } else {
         const R = 64, cy = k === 'sphere' ? H / 2 : H / 2 + 26;
         if (k === 'sphere') svg.appendChild(el('circle', { cx, cy, r: R, class: 'mf-ln' }));
@@ -371,8 +373,15 @@
       if (k === 'cuboid') {
         const f = [P(0, 0), P(w, 0), P(w, h), P(0, h)], bk = f.map(p => [p[0] + ox, p[1] - oy]);
         seg(f[0], f[1]); seg(f[1], f[2]); seg(f[2], f[3]); seg(f[3], f[0]);
-        seg(bk[1], bk[2]); seg(bk[2], bk[3]); seg(bk[0], bk[1], true); seg(bk[3], bk[0], true);
-        seg(f[1], bk[1]); seg(f[2], bk[2]); seg(f[3], bk[3]); seg(f[0], bk[0], true);
+        // roof: a pyramid of this height stands on the cuboid
+        const roof = s.roof || 0;
+        seg(bk[1], bk[2]); seg(bk[2], bk[3], roof > 0); seg(bk[0], bk[1], true); seg(bk[3], bk[0], true);
+        seg(f[1], bk[1]); seg(f[2], bk[2]); seg(f[3], bk[3], roof > 0); seg(f[0], bk[0], true);
+        if (roof) {
+          const mid = [(f[3][0] + bk[2][0]) / 2, (f[3][1] + bk[2][1]) / 2], ap = [mid[0], mid[1] - roof];
+          seg(f[3], ap); seg(f[2], ap); seg(bk[2], ap); seg(bk[3], ap, true); seg(ap, mid, true);
+          if (lab.k) T(ap[0] - 5, ap[1] + roof * 0.72, lab.k, 'end');
+        }
         if (lab.l) T((f[0][0] + f[1][0]) / 2, f[0][1] + 16, lab.l);
         if (lab.b) T((f[1][0] + bk[1][0]) / 2 + 8, (f[1][1] + bk[1][1]) / 2 + 10, lab.b, 'start');
         if (lab.h) T(f[0][0] - 6, (f[0][1] + f[3][1]) / 2, lab.h, 'end');
@@ -392,7 +401,12 @@
         const foot = [apex[0], (f[0][1] + bk[1][1]) / 2];
         L(apex[0], apex[1], foot[0], foot[1], 'mf-mu mf-dash');
         if (lab.l) T((f[0][0] + f[1][0]) / 2, f[0][1] + 16, lab.l);
-        if (lab.h) T(apex[0] - 6, (apex[1] + foot[1]) / 2, lab.h, 'end');
+        if (lab.h) T(apex[0] - 6, s.hy ? apex[1] + (foot[1] - apex[1]) * s.hy : (apex[1] + foot[1]) / 2, lab.h, 'end');
+        if (s.slant) { // the slant height on the right-hand face
+          const e = [(f[1][0] + bk[1][0]) / 2, (f[1][1] + bk[1][1]) / 2];
+          L(apex[0], apex[1], e[0], e[1], 'mf-ac');
+          T(e[0] + 6, e[1] + 14, s.slant, 'start');
+        }
         if (lab.s) T((f[1][0] + bk[1][0]) / 2 / 2 + apex[0] / 2 + 10, (f[1][1] + apex[1]) / 2, lab.s, 'start');
       }
     }

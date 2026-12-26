@@ -44,6 +44,8 @@ MathMagician.registerChapter(9, {
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Enkelvoudige rente: bepaal i of n</div><div class="example-step"><span class="step-num">1</span><span>R4 000 groei tot R5 440 in 6 jaar. Die rente is R1 440, en rente = P × i × n: 1 440 = 4 000 × i × 6.</span></div><div class="example-step"><span class="step-num">2</span><span>i = 1 440/24 000 = 0,06 = 6% p.j.</span></div><div class="example-step"><span class="step-num">3</span><span>Hoe lank neem geld om te verdubbel teen 8% enkelvoudige rente? Die rente moet gelyk wees aan P, dus i × n = 1 en n = 1/0,08 = 12,5 jaar.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Saamgestelde rente: bepaal i of n</div><div class="example-step"><span class="step-num">1</span><span>R9 000 groei tot R11 025,39 in 3 jaar: (1 + i)³ = 11 025,39/9 000 = 1,225043.</span></div><div class="example-step"><span class="step-num">2</span><span>Neem die derdemagswortel: 1 + i = 1,07, dus i = 7% p.j. (Vir 4 jaar, neem die 4de wortel.)</span></div><div class="example-step"><span class="step-num">3</span><span>Wanneer is R3 000 teen 9% p.j. vir die eerste keer meer as R5 000 werd? Ons het (1,09)<sup>n</sup> &gt; 1,667 nodig. Probeer heelgetalle: (1,09)⁵ = 1,539 en (1,09)⁶ = 1,677.</span></div><div class="example-step"><span class="step-num">4</span><span>Dit neem 6 jaar.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Rente-berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Vergelyk <strong>enkelvoudige</strong> vs <strong>saamgestelde</strong> rente — voer P, koers, en jare in.</p>
@@ -170,6 +172,8 @@ MathMagician.registerChapter(9, {
             Maandeliks = R10 530 ÷ 24 = R438.75</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die rente uit die paaiemente</div><div class="example-step"><span class="step-num">1</span><span>’n Yskas kos R6 000 kontant. Op huurkoop betaal jy ’n deposito van R600 en R325 per maand vir 24 maande.</span></div><div class="example-step"><span class="step-num">2</span><span>Totaal betaal = 600 + 24 × 325 = R8 400.</span></div><div class="example-step"><span class="step-num">3</span><span>Rente = totaal betaal − kontantprys = 8 400 − 6 000 = R2 400.</span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Wisselkoers wat vir een rand gegee word: R1 = €0,05</div><div class="example-step"><span class="step-num">1</span><span>Elke rand is €0,05 werd, dus vermenigvuldig om rand na euro om te skakel: R4 000 = 4 000 × 0,05 = €200.</span></div><div class="example-step"><span class="step-num">2</span><span>Deel om euro na rand om te skakel: €85 = 85 ÷ 0,05 = R1 700.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 HK- & Geldeenheid-berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Wissel tussen <strong>Huurkoop</strong> en <strong>Geldeenheid-omskakeling</strong>.</p>
@@ -268,7 +272,7 @@ MathMagician.registerChapter(9, {
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>HK-rente word op die <strong>volle oorspronklike lening</strong> bereken — nie op die verminderende saldo nie. Dit maak HK aansienlik duurder as 'n verminderende-saldo-lening teen dieselfde koers.</span></div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Huurkoop en wisselkoerse</div><div class="example-step"><span class="step-num">1</span><span>’n TV kos R9 000 kontant. Deposito 10% = R900; balans R8 100.</span></div><div class="example-step"><span class="step-num">2</span><span>Enkelvoudige rente teen 15% p.j. oor 2 jaar: 8 100 × 0,15 × 2 = R2 430; bedrag verskuldig R10 530.</span></div><div class="example-step"><span class="step-num">3</span><span>Maandelikse paaiement = 10 530 ÷ 24 = R438,75; totale koste = 900 + 10 530 = R11 430.</span></div><div class="example-step"><span class="step-num">4</span><span>Wissel: teen $1 = R18,40 kos $250 die bedrag 250 × 18,40 = R4 600.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Huurkooprente word op die balans ná die deposito gehef, nie op die volle kontantprys nie.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Huurkoop en wisselkoerse</div><div class="example-step"><span class="step-num">1</span><span>’n Fiets kos R7 500 kontant. Deposito 10% = R750; balans R6 750.</span></div><div class="example-step"><span class="step-num">2</span><span>Enkelvoudige rente teen 14% p.j. oor 3 jaar: 6 750 × 0,14 × 3 = R2 835; bedrag verskuldig R9 585.</span></div><div class="example-step"><span class="step-num">3</span><span>Maandelikse paaiement = 9 585 ÷ 36 = R266,25; totale koste = 750 + 9 585 = R10 335.</span></div><div class="example-step"><span class="step-num">4</span><span>Wissel: teen $1 = R18,40 kos $250 die bedrag 250 × 18,40 = R4 600.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Huurkooprente word op die balans ná die deposito gehef, nie op die volle kontantprys nie.</span></div>
         `
       },
       questions: [
@@ -352,6 +356,7 @@ MathMagician.registerChapter(9, {
             <span class="math">A = 12000(1.032)⁶ ≈ 12000 × 1.20803 ≈ 14 496</span> inwoners</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Waarde wat elke jaar daal: ’n motor van R180 000 verloor elke jaar 15% van sy waarde</div><div class="example-step"><span class="step-num">1</span><span>Vir ’n afname, trek die koers af: A = P(1 − i)<sup>n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>Ná 3 jaar: A = 180 000(1 − 0,15)³ = 180 000(0,85)³.</span></div><div class="example-step"><span class="step-num">3</span><span>A = 180 000 × 0,614125 = R110 542,50.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Inflasie- & Groei-tydreis-berekenaar</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Voer 'n huidige waarde, 'n groeikoers, en 'n aantal jare in — projekteer vorentoe of terug in tyd.</p>
@@ -475,8 +480,8 @@ MathMagician.registerChapter(9, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vind i</div>
-            <p>R8 000 groei tot R10 368.30 in 3 jaar, jaarliks saamgestel. Bereken i.<br>
-            <span class="math">i = (10368.30/8000)^(1/3) − 1 = (1.29604)^(1/3) − 1 ≈ 1.09 − 1 = 0.09 = 9%</span></p>
+            <p>R8 000 groei tot R10 360.23 in 3 jaar, jaarliks saamgestel. Bereken i.<br>
+            <span class="math">i = (10360.23/8000)^(1/3) − 1 = (1.29503)^(1/3) − 1 ≈ 1.09 − 1 = 0.09 = 9%</span></p>
           </div>
 
           <div class="example-box">
@@ -486,6 +491,8 @@ MathMagician.registerChapter(9, {
             n=5: 5000(1.08)⁵ ≈ R7 346.64 (genoeg) → n = 5 jaar</p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer haal saamgestelde rente enkelvoudige rente in?</div><div class="example-step"><span class="step-num">1</span><span>R5 000 teen 12% p.j. enkelvoudige rente, of R5 000 teen 9% p.j. saamgestelde rente. P is dieselfde, dus vergelyk 1 + 0,12n met (1,09)<sup>n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>n = 7: 1,84 en 1,828. Enkelvoudige rente is nog voor.</span></div><div class="example-step"><span class="step-num">3</span><span>n = 8: 1,96 en 1,993. Saamgestelde rente is vir die eerste keer voor ná 8 jaar.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Groei is saamgesteld as elke waarde gedeel deur die vorige een altyd dieselfde antwoord gee. Daardie antwoord is 1 + i. Vir R2 000, R2 120 en R2 247,20 is die antwoord elke keer 1,06, dus i = 6%.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Los op vir Koers of Tyd</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Kies waarvoor jy wil oplos — voer die oorblywende bekende waardes in.</p>
@@ -496,7 +503,7 @@ MathMagician.registerChapter(9, {
             <div id="g10c9srRatePanel">
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
                 <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P</div><input id="g10c9srP1" type="number" value="8000" style="width:85px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A</div><input id="g10c9srA1" type="number" value="10368.30" step="0.01" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">A</div><input id="g10c9srA1" type="number" value="10360.23" step="0.01" style="width:100px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
                 <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Jare n</div><input id="g10c9srN1" type="number" value="3" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:monospace;text-align:center;"></div>
                 <button id="g10c9srBtn1" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Los op</button>
               </div>
@@ -652,7 +659,7 @@ MathMagician.registerChapter(9, {
           { label: "c", text: "In watter jaar (n) oorskry die belegging vir die eerste keer R11 000?", marks: 2 }
         ]
       },
-      { number: 6, text: "<strong>Eksamenstyl-vraag</strong> — Gee geldbedrae tot die naaste sent.", parts: [{ label: "a", text: "R12 000 word teen 8% p.j. enkelvoudige rente vir 5 jaar belê. Bereken die finale bedrag.", marks: 2 }, { label: "b", text: "Bereken die finale bedrag as die R12 000 teen 8% p.j., jaarliks saamgestel, vir 5 jaar belê word.", marks: 2 }, { label: "c", text: "Hoeveel meer rente verdien die belegging met saamgestelde rente?", marks: 1 }, { label: "d", text: "’n TV kos R9 600 op huurkoop. ’n Deposito van 10% word betaal en die balans word oor 3 jaar teen 15% p.j. enkelvoudige rente afbetaal. Bereken die maandelikse paaiement.", marks: 4 }, { label: "e", text: "’n Brood kos vandag R18. Bereken die prys oor 4 jaar as inflasie 6% p.j. is.", marks: 2 }, { label: "f", text: "Hoeveel jaar sal dit neem vir ’n belegging om teen 12% p.j. enkelvoudige rente te verdubbel?", marks: 3 }] }
+      { number: 6, text: "<strong>Eksamenstyl-vraag</strong> — Gee geldbedrae tot die naaste sent.", parts: [{ label: "a", text: "R20 000 word teen 9% p.j. enkelvoudige rente vir 4 jaar belê. Bereken die finale bedrag.", marks: 2 }, { label: "b", text: "Bereken die finale bedrag as die R20 000 teen 9% p.j., jaarliks saamgestel, vir 4 jaar belê word.", marks: 2 }, { label: "c", text: "Hoeveel meer rente verdien die belegging met saamgestelde rente?", marks: 1 }, { label: "d", text: "’n TV kos R9 600 op huurkoop. ’n Deposito van 10% word betaal en die balans word oor 3 jaar teen 15% p.j. enkelvoudige rente afbetaal. Bereken die maandelikse paaiement.", marks: 4 }, { label: "e", text: "’n Brood kos vandag R18. Bereken die prys oor 4 jaar as inflasie 6% p.j. is.", marks: 2 }, { label: "f", text: "Hoeveel jaar sal dit neem vir ’n belegging om teen 12% p.j. enkelvoudige rente te verdubbel?", marks: 3 }] }
     ],
     answers: {
       1: {
@@ -679,7 +686,7 @@ MathMagician.registerChapter(9, {
         b: "A = 8000(1,08)⁶ = R12 694,99",
         c: "Jaar 4 gee R10 883,91 (onder R11 000) en jaar 5 gee R11 754,62 (bo R11 000), so die belegging oorskry R11 000 vir die eerste keer in jaar 5"
       },
-      6: { a: "A = 12 000(1 + 0,08 × 5) = R16 800,00", b: "A = 12 000(1,08)⁵ = R17 631,94", c: "17 631,94 − 16 800 = R831,94", d: "Deposito R960; balans R8 640; A = 8 640(1 + 0,15 × 3) = R12 528; paaiement = 12 528 ÷ 36 = R348,00", e: "A = 18(1,06)⁴ = R22,72", f: "2P = P(1 + 0,12n) → 0,12n = 1 → n = 8,33 jaar" }
+      6: { a: "A = 20 000(1 + 0,09 × 4) = R27 200,00", b: "A = 20 000(1,09)⁴ = R28 231,63", c: "28 231,63 − 27 200 = R1 031,63", d: "Deposito R960; balans R8 640; A = 8 640(1 + 0,15 × 3) = R12 528; paaiement = 12 528 ÷ 36 = R348,00", e: "A = 18(1,06)⁴ = R22,72", f: "2P = P(1 + 0,12n) → 0,12n = 1 → n = 8,33 jaar" }
     }
   }
 });

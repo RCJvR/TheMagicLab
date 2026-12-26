@@ -56,6 +56,8 @@ Total           30                    720</div>
             Modal class: <strong>20 ≤ t &lt; 30</strong> (highest frequency)<br>
             Median: n = 30, so it lies between the 15th and 16th values. The cumulative frequencies are 3, 10, 22, … so both are in the class <strong>20 ≤ t &lt; 30</strong>.</p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Work with the total: total = mean × number of values</div><div class="example-step"><span class="step-num">1</span><span>The mean of 4 values is 9, so their total is 36. A value of 19 is added: the new total is 55 and the new mean is 55 ÷ 5 = 11.</span></div><div class="example-step"><span class="step-num">2</span><span>The mean of 5 values is 8 and four of them are 6, 11, 7 and 5. The total is 40, so the fifth value is 40 − 29 = 11.</span></div><div class="example-step"><span class="step-num">3</span><span>Five different positive whole numbers have a mean of 9 and a median of 7. To make the biggest one as large as possible, make the others as small as possible: 1; 2; 7; 8. The biggest is 45 − 18 = 27.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>The midpoint of a class is (lower value + upper value) ÷ 2. For the class 0–9 it is (0 + 9) ÷ 2 = 4,5, and for 0 ≤ x &lt; 10 it is 5.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Mean, Median & Mode Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter comma-separated values — get all measures of central tendency instantly.</p>
@@ -212,6 +214,7 @@ Total           30                    720</div>
             <div class="example-box-title">✏️ Example: percentiles</div>
             <p>Thandi's test mark is at the 80th percentile. This means 80% of the class scored lower than she did; it does <em>not</em> mean she scored 80%.<br>For the data above, IQR = 15 − 6 = 9, so the semi-interquartile range = 9 ÷ 2 = <strong>4.5</strong>.</p>
           </div>
+          <div class="example-box"><div class="example-box-title">✏️ Example: Test for an outlier: Q1 = 18 and Q3 = 30</div><div class="example-step"><span class="step-num">1</span><span>IQR = 30 − 18 = 12, and 1,5 × IQR = 18.</span></div><div class="example-step"><span class="step-num">2</span><span>Lower fence = Q1 − 18 = 0. Upper fence = Q3 + 18 = 48.</span></div><div class="example-step"><span class="step-num">3</span><span>A value of 52 is above 48, so it is an outlier. A value of 45 is not.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Five-Number Summary Calculator</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter comma-separated values — get min, Q1, median, Q3, max, IQR, and outlier check.</p>
@@ -547,6 +550,7 @@ Total           30                    720</div>
             </p>
           </div>
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: When marks change, or two groups are combined</div><div class="example-step"><span class="step-num">1</span><span>If 4 marks are added to every learner's mark, the mean also goes up by 4.</span></div><div class="example-step"><span class="step-num">2</span><span>Eight learners have a mean of 55, so the total is 440. One mark was written as 30 but should be 70: the total is 440 + 40 = 480 and the mean is 60.</span></div><div class="example-step"><span class="step-num">3</span><span>Group 1 has 12 learners with a mean of 50, and group 2 has 8 learners with a mean of 65. Add the totals: 600 + 520 = 1 120. The mean is 1 120 ÷ 20 = 56.</span></div><div class="example-step"><span class="step-num">4</span><span>Do not simply take the mean of 50 and 65, because the groups are not the same size.</span></div></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>When asked to "comment", always link your statistic back to the real-world context — don't just state a number, explain what it means for the people/situation in the question.</span></div>
         `
       },

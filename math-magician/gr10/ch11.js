@@ -107,49 +107,49 @@ MathMagician.registerChapter(11, {
       questions: [
         {
           type: "mc",
-          text: "From the top of a 30 m cliff, the angle of depression to a boat is 28°. The horizontal distance to the boat is:",
+          text: "From the top of a 30 m cliff, the angle of depression to a boat is 28°. The horizontal distance to the boat is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":320,\"h\":190,\"pad\":36,\"pts\":{\"F\":[0,0],\"T\":[0,30],\"C\":[56.421793960389955,0],\"H\":[42.31634547029247,30]},\"seg\":[[\"F\",\"C\",\"ln\",null,null],[\"F\",\"T\",\"ln\",null,\"30 m\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"C\",\"ac\"]],\"ra\":[[\"T\",\"F\",\"C\"]],\"ang\":[[\"H\",\"T\",\"C\",\"28°\",\"gn\",34]],\"nolab\":[\"F\",\"T\",\"C\",\"H\"]}'></div>",
           options: ["30/tan28°", "30·tan28°", "30·sin28°", "30/sin28°"],
           answer: 0,
           topic: "2D trig problems"
         },
         {
           type: "input",
-          text: "A ladder leans against a wall. The ladder is 5 m and makes a 60° angle with the ground. How high up the wall does it reach? (to 1 decimal place)",
+          text: "A ladder leans against a wall. The ladder is 5 m and makes a 60° angle with the ground. How high up the wall does it reach? (to 1 decimal place)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.5,0],\"C\":[2.5,4.33]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"5 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"60°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "4.3",
           altAnswers: ["4,3"],
           topic: "2D trig problems"
         },
         {
           type: "mc",
-          text: "The angle of elevation from A to the top of a tower is 45°. If the tower is 20 m tall, the distance from A to the base is:",
+          text: "The angle of elevation from A to the top of a tower is 45°. If the tower is 20 m tall, the distance from A to the base is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":220,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[20,0],\"C\":[20,20]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"20 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"45°\",\"gn\",24]],\"nolab\":[\"B\",\"C\"],\"lab\":{\"A\":\"sw\"}}'></div>",
           options: ["20 m", "10 m", "20√2 m", "40 m"],
           answer: 0,
           topic: "2D trig problems"
         },
         {
           type: "mc",
-          text: "From the top of a building 50 m high, the angle of depression to a car is 35°. The distance from the base of the building to the car (to nearest metre) is:",
+          text: "From the top of a building 50 m high, the angle of depression to a car is 35°. The distance from the base of the building to the car (to nearest metre) is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":36,\"pts\":{\"F\":[0,0],\"T\":[0,50],\"C\":[71.40740033710573,0],\"H\":[53.55555025282929,50]},\"seg\":[[\"F\",\"C\",\"ln\",null,null],[\"F\",\"T\",\"ln\",null,\"50 m\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"C\",\"ac\"]],\"ra\":[[\"T\",\"F\",\"C\"]],\"ang\":[[\"H\",\"T\",\"C\",\"35°\",\"gn\",34]],\"nolab\":[\"F\",\"T\",\"C\",\"H\"]}'></div>",
           options: ["35 m", "71 m", "29 m", "61 m"],
           answer: 1,
           topic: "2D trig problems"
         },
         {
           type: "mc",
-          text: "Two people stand on opposite sides of a flagpole. Person A is 8 m away and sees the top at 60°. Person B sees the top at 45°. What equation finds the height h?",
+          text: "Two people stand on opposite sides of a flagpole. Person A is 8 m away and sees the top at 60°. Person B sees the top at 45°. What equation finds the height h?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":210,\"pad\":30,\"pts\":{\"A\":[0,0],\"F\":[8,0],\"B\":[21.86,0],\"T\":[8,13.86]},\"seg\":[[\"A\",\"F\",\"ln\",null,\"8 m\"],[\"F\",\"B\"],[\"F\",\"T\",\"ln\",null,\"h\"],[\"A\",\"T\",\"ac\"],[\"B\",\"T\",\"ac\"]],\"ra\":[[\"A\",\"F\",\"T\"]],\"ang\":[[\"F\",\"A\",\"T\",\"60°\",\"gn\",20],[\"T\",\"B\",\"F\",\"45°\",\"or\",22]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"A\":\"sw\",\"B\":\"se\"}}'></div>",
           options: ["h = 8·tan60°", "h = 8·sin60°", "h = 8/tan60°", "h = 8·cos60°"],
           answer: 0,
           topic: "2D trig problems"
         },
         {
           type: "input",
-          text: "From a point 25 m from the base of a tower, the angle of elevation to the top is 38°. Find the height of the tower, correct to 2 decimal places.",
+          text: "From a point 25 m from the base of a tower, the angle of elevation to the top is 38°. Find the height of the tower, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[25,0],\"C\":[25,19.53]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"25 m\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"38°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "19.53",
           altAnswers: ["19,53"],
           topic: "2D trig problems"
         },
         {
           type: "input",
-          text: "A vertical pole 12 m tall casts a horizontal shadow of 9 m. Find the angle of elevation of the sun, correct to 1 decimal place.",
+          text: "A vertical pole 12 m tall casts a horizontal shadow of 9 m. Find the angle of elevation of the sun, correct to 1 decimal place.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[9,12]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"9 m\"],[\"B\",\"C\",\"ln\",null,\"12 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"?\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           answer: "53.1",
           altAnswers: ["53,1", "53.1°"],
           topic: "2D trig problems"
@@ -238,14 +238,14 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "mc",
-          text: "From A, the elevation to a tower top is 40°. From B (15 m further back), it is 25°. The shared side is:",
+          text: "From A, the elevation to a tower top is 40°. From B (15 m further back), it is 25°. The shared side is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":26,\"pts\":{\"B\":[0,0],\"A\":[15,0],\"F\":[33.76,0],\"T\":[33.76,15.74]},\"seg\":[[\"B\",\"A\",\"ln\",null,\"15 m\"],[\"A\",\"F\"],[\"F\",\"T\"],[\"B\",\"T\",\"ac\"],[\"A\",\"T\",\"ac\"]],\"ra\":[[\"A\",\"F\",\"T\"]],\"ang\":[[\"F\",\"B\",\"T\",\"25°\",\"gn\",34],[\"F\",\"A\",\"T\",\"40°\",\"or\",24]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"B\":\"sw\",\"A\":\"s\"}}'></div>",
           options: ["The tower height", "The base from B", "The hypotenuse", "The distance AB"],
           answer: 0,
           topic: "Multi-triangle problems"
         },
         {
           type: "mc",
-          text: "A kite string makes 50° with the ground and is 80 m long. Assuming the string is straight, the height of the kite is approximately:",
+          text: "A kite string makes 50° with the ground and is 80 m long. Assuming the string is straight, the height of the kite is approximately:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[51.4,0],\"C\":[51.4,61.3]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"80 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"50°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
           options: ["51 m", "61 m", "73 m", "80 m"],
           answer: 1,
           topic: "Multi-triangle problems"
@@ -265,12 +265,12 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "input",
-          text: "From A, the angle of elevation to the top of a tower is 50°. From B, 15 m further from the tower along the same line, the angle is 30°. Find the height of the tower, correct to 2 decimal places.",
+          text: "From A, the angle of elevation to the top of a tower is 50°. From B, 15 m further from the tower along the same line, the angle is 30°. Find the height of the tower, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":26,\"pts\":{\"B\":[0,0],\"A\":[15,0],\"F\":[29.1,0],\"T\":[29.1,16.8]},\"seg\":[[\"B\",\"A\",\"ln\",null,\"15 m\"],[\"A\",\"F\"],[\"F\",\"T\"],[\"B\",\"T\",\"ac\"],[\"A\",\"T\",\"ac\"]],\"ra\":[[\"A\",\"F\",\"T\"]],\"ang\":[[\"F\",\"B\",\"T\",\"30°\",\"gn\",34],[\"F\",\"A\",\"T\",\"50°\",\"or\",24]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"B\":\"sw\",\"A\":\"s\"}}'></div>",
           answer: "16.80",
           altAnswers: ["16.8", "16,80", "16,8"],
           topic: "Multi-triangle problems"
         },
-        { type: "input", text: "From the top of a 20 m building, the angles of depression to two cars X and Y, in a straight line on the same side of the building, are 45° and 30°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":180,\"pts\":{\"F\":[0,0],\"T\":[0,20],\"X\":[20,0],\"Y\":[34.64,0],\"H\":[16,20]},\"seg\":[[\"F\",\"Y\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"X\",\"ac dash\"],[\"T\",\"Y\",\"ac dash\"],[\"F\",\"T\",null,null,\"20 m\"]],\"ra\":[[\"T\",\"F\",\"Y\"]],\"ang\":[[\"H\",\"T\",\"X\",\"45°\",null,26],[\"H\",\"T\",\"Y\",\"30°\",\"ac\",64]],\"nolab\":[\"F\",\"T\",\"H\"],\"lab\":{\"X\":\"s\",\"Y\":\"s\"}}'></div>How far apart are the cars, to 2 decimal places? (m)", answer: "14.64", altAnswers: ["14,64"], topic: "Multi-triangle problems" }
+        { type: "input", text: "From the top of a 20 m building, the angles of depression to two cars X and Y, in a straight line on the same side of the building, are 45° and 30°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":320,\"h\":180,\"pad\":46,\"pts\":{\"F\":[0,0],\"T\":[0,20],\"X\":[20,0],\"Y\":[34.64,0],\"H\":[16,20]},\"seg\":[[\"F\",\"Y\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"X\",\"ac dash\"],[\"T\",\"Y\",\"ac dash\"],[\"F\",\"T\",null,null,\"20 m\"]],\"ra\":[[\"T\",\"F\",\"Y\"]],\"ang\":[[\"H\",\"T\",\"X\",\"45°\",null,26],[\"H\",\"T\",\"Y\",\"30°\",\"ac\",64]],\"nolab\":[\"F\",\"T\",\"H\"],\"lab\":{\"X\":\"s\",\"Y\":\"s\"}}'></div>How far apart are the cars, to 2 decimal places? (m)", answer: "14.64", altAnswers: ["14,64"], topic: "Multi-triangle problems" }
       ]
     },
     {
@@ -312,9 +312,11 @@ MathMagician.registerChapter(11, {
             <span class="math">tan(∠QPM) = 30/40 = 0.75 → ∠QPM ≈ 36.87°</span><br>
             Bearing of M from P = 090° − 36.87° ≈ 053.1°</p>
           </div>
-<div class="mf-fig" data-fig='{"t":"geo","w":280,"h":220,"pts":{"P":[0,0],"Q":[40,0],"M":[40,30],"N":[0,22]},"seg":[["P","Q","ln",null,"40 km"],["Q","M","ln",null,"30 km"],["P","M","ac"],["P","N","ln",">"]],"ra":[["P","Q","M"]],"ang":[["N","P","M","053,1°","gn",30]],"lab":{"N":"n","P":"sw","Q":"se","M":"ne"}}'></div>
+<div class="mf-fig" data-fig='{"t":"geo","w":330,"h":220,"pad":44,"pts":{"P":[0,0],"Q":[40,0],"M":[40,30],"N":[0,22]},"seg":[["P","Q","ln",null,"40 km"],["Q","M","ln",null,"30 km"],["P","M","ac"],["P","N","ln",">"]],"ra":[["P","Q","M"]],"ang":[["N","P","M","053,1°","gn",30]],"lab":{"N":"n","P":"sw","Q":"se","M":"ne"}}'></div>
 
 
+          <div class="example-box"><div class="example-box-title">✏️ Example: How far north and how far east? A ship sails 20 km on a bearing of 035°</div><div class="mf-fig" data-fig='{"t":"geo","w":210,"h":240,"pts":{"O":[0,0],"N":[0,19],"P":[11.47,16.38],"E":[0,16.38]},"seg":[["O","N","ln","&gt;"],["O","P","ac",null,"20 km"],["E","P","mu dash"]],"ra":[["O","E","P"]],"ang":[["P","O","N","35°","gn",34]],"nolab":["E","O","P"],"lab":{"N":"n"},"txt":[[5.6,17.2,"E","len"],[-1.8,8,"N","len"]]}'></div><div class="example-step"><span class="step-num">1</span><span>The bearing is measured from north, so the north part is next to the 35° angle: 20 cos 35° = 16,38 km.</span></div><div class="example-step"><span class="step-num">2</span><span>The east part is opposite the angle: 20 sin 35° = 11,47 km.</span></div></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>If two bearings differ by 90°, the path makes a right-angle turn and you can use Pythagoras. For 7 km on 040° and then 24 km on 130°, the distance from the start is √(7² + 24²) = 25 km.</span></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Right-Angle Bearing Solver</div>
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">A person travels East then North (a right-angle turn) — enter both distances to find the direct distance and the bearing back to the start.</p>
@@ -369,7 +371,7 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "input",
-          text: "A hiker walks 60 km East then 25 km North. Find the direct distance back to the start (to 1 decimal place).",
+          text: "A hiker walks 60 km East then 25 km North. Find the direct distance back to the start (to 1 decimal place).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":180,\"pad\":52,\"pts\":{\"S\":[0,0],\"P\":[60,0],\"Q\":[60,25],\"N\":[0,30],\"M\":[60,13.5]},\"seg\":[[\"S\",\"P\",\"ac\",null,\"60 km\"],[\"P\",\"Q\",\"ac\",null,\"25 km\"],[\"S\",\"Q\",\"mu dash\"],[\"S\",\"N\",\"ln\",\"&gt;\"]],\"nolab\":[\"P\",\"Q\",\"M\",\"S\"],\"lab\":{\"N\":\"n\"},\"ra\":[[\"S\",\"P\",\"Q\"]]}'></div>",
           answer: "65.0",
           altAnswers: ["65", "65,0"],
           topic: "Bearings & navigation problems"
@@ -390,19 +392,19 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "input",
-          text: "A hiker walks 18 km on a bearing of 060°, then 24 km on a bearing of 150° (a right-angle turn). Find the direct distance from the start to the final point.",
+          text: "A hiker walks 18 km on a bearing of 060°, then 24 km on a bearing of 150° (a right-angle turn). Find the direct distance from the start to the final point.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":270,\"h\":250,\"pad\":52,\"pts\":{\"S\":[0,0],\"P\":[15.59,9],\"Q\":[27.59,-11.78],\"N\":[0,12],\"M\":[15.59,17.4]},\"seg\":[[\"S\",\"P\",\"ac\",null,null],[\"P\",\"Q\",\"ac\",null,\"24 km\"],[\"S\",\"Q\",\"mu dash\"],[\"S\",\"N\",\"ln\",\"&gt;\"],[\"P\",\"M\",\"ln\",\"&gt;\"]],\"nolab\":[\"P\",\"Q\",\"M\",\"S\"],\"lab\":{\"N\":\"n\"},\"ang\":[[\"P\",\"S\",\"N\",\"60°\",\"gn\",22]],\"ra\":[[\"S\",\"P\",\"Q\"]],\"txt\":[[10.4,3.2,\"18 km\",\"len\"]]}'></div>",
           answer: "30",
           altAnswers: ["30 km", "30.0"],
           topic: "Bearings & navigation problems"
         },
         {
           type: "input",
-          text: "A ship sails 45 km on a bearing of 090°, then 28 km on a bearing of 000°. Find the bearing of the final position from the start point, to the nearest degree.",
+          text: "A ship sails 45 km on a bearing of 090°, then 28 km on a bearing of 000°. Find the bearing of the final position from the start point, to the nearest degree.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":200,\"pad\":52,\"pts\":{\"S\":[0,0],\"P\":[45,0],\"Q\":[45,28],\"N\":[0,30],\"M\":[45,13.5]},\"seg\":[[\"S\",\"P\",\"ac\",null,\"45 km\"],[\"P\",\"Q\",\"ac\",null,\"28 km\"],[\"S\",\"Q\",\"mu dash\"],[\"S\",\"N\",\"ln\",\"&gt;\"]],\"nolab\":[\"P\",\"Q\",\"M\",\"S\"],\"lab\":{\"N\":\"n\"},\"ang\":[[\"Q\",\"S\",\"N\",\"?\",\"gn\",24]],\"ra\":[[\"S\",\"P\",\"Q\"]]}'></div>",
           answer: "058",
           altAnswers: ["58", "058°", "58°"],
           topic: "Bearings & navigation problems"
         },
-        { type: "input", text: "A ship sails 10 km on a bearing of 060° and then 10 km on a bearing of 150°. How far is it from its starting point, to 2 decimal places? (km)", answer: "14.14", altAnswers: ["14,14"], topic: "Bearings & navigation problems" }
+        { type: "input", text: "A ship sails 10 km on a bearing of 060° and then 10 km on a bearing of 150°. How far is it from its starting point, to 2 decimal places? (km)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":210,\"pad\":52,\"pts\":{\"S\":[0,0],\"P\":[8.66,5],\"Q\":[13.66,-3.66],\"N\":[0,6.5],\"M\":[8.66,8.9]},\"seg\":[[\"S\",\"P\",\"ac\",null,null],[\"P\",\"Q\",\"ac\",null,\"10 km\"],[\"S\",\"Q\",\"mu dash\"],[\"S\",\"N\",\"ln\",\"&gt;\"],[\"P\",\"M\",\"ln\",\"&gt;\"]],\"nolab\":[\"P\",\"Q\",\"M\",\"S\"],\"lab\":{\"N\":\"n\"},\"ang\":[[\"P\",\"S\",\"N\",\"60°\",\"gn\",22]],\"ra\":[[\"S\",\"P\",\"Q\"]],\"txt\":[[5.9,1.7,\"10 km\",\"len\"]]}'></div>", answer: "14.14", altAnswers: ["14,14"], topic: "Bearings & navigation problems" }
       ]
     },
     {
@@ -478,7 +480,7 @@ MathMagician.registerChapter(11, {
       questions: [
         {
           type: "mc",
-          text: "Two flagpoles are 12 m and 8 m tall. Ropes connect the top of each to the foot of the other. The height where they cross is:",
+          text: "Two flagpoles are 12 m and 8 m tall. Ropes connect the top of each to the foot of the other. The height where they cross is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":220,\"pad\":46,\"pts\":{\"A\":[0,0],\"B\":[24,0],\"P\":[0,12],\"Q\":[24,8],\"X\":[14.4,4.8],\"Y\":[14.4,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"P\",\"ln\",null,\"12 m\"],[\"B\",\"Q\",\"ln\",null,\"8 m\"],[\"P\",\"B\",\"ac\"],[\"Q\",\"A\",\"ac\"],[\"X\",\"Y\",\"mu dash\"]],\"nolab\":[\"A\",\"B\",\"P\",\"Q\",\"X\",\"Y\"],\"txt\":[[15.8,2,\"h\",\"ac\"]]}'></div>",
           options: ["4.8 m", "10 m", "6 m", "20 m"],
           answer: 0,
           topic: "Mixed 2D trigonometry applications"
@@ -492,7 +494,7 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "input",
-          text: "Two flagpoles are 20 m and 30 m tall. Find the height (in m, to 1 decimal place) where the connecting ropes cross.",
+          text: "Two flagpoles are 20 m and 30 m tall. Find the height (in m, to 1 decimal place) where the connecting ropes cross.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":220,\"pad\":46,\"pts\":{\"A\":[0,0],\"B\":[24,0],\"P\":[0,20],\"Q\":[24,30],\"X\":[9.6,12],\"Y\":[9.6,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"P\",\"ln\",null,\"20 m\"],[\"B\",\"Q\",\"ln\",null,\"30 m\"],[\"P\",\"B\",\"ac\"],[\"Q\",\"A\",\"ac\"],[\"X\",\"Y\",\"mu dash\"]],\"nolab\":[\"A\",\"B\",\"P\",\"Q\",\"X\",\"Y\"],\"txt\":[[11,5.6,\"h\",\"ac\"]]}'></div>",
           answer: "12.0",
           altAnswers: ["12", "12,0"],
           topic: "Mixed 2D trigonometry applications"
@@ -506,14 +508,14 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "mc",
-          text: "From the top of a cliff, the angle of depression to a boat is 25° and to a second boat further out is 12°. To find the distance between the boats, you should:",
+          text: "From the top of a cliff, the angle of depression to a boat is 25° and to a second boat further out is 12°. To find the distance between the boats, you should:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":330,\"h\":130,\"pad\":26,\"pts\":{\"F\":[0,0],\"T\":[0,20],\"A\":[42.89,0],\"B\":[94.09,0],\"H\":[60,20]},\"seg\":[[\"F\",\"B\"],[\"F\",\"T\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"A\",\"ac\"],[\"T\",\"B\",\"ac\"]],\"ra\":[[\"T\",\"F\",\"B\"]],\"ang\":[[\"H\",\"T\",\"A\",\"\",\"gn\",36],[\"H\",\"T\",\"B\",\"12°\",\"or\",84]],\"txt\":[[11,9.4,\"25°\",\"gn\"]],\"nolab\":[\"F\",\"T\",\"A\",\"B\",\"H\"],\"dots\":[\"A\",\"B\"]}'></div>",
           options: ["Subtract the two horizontal distances found separately", "Add the two angles", "Use only the closer boat's data", "Multiply the two tangent ratios"],
           answer: 0,
           topic: "Mixed 2D trigonometry applications"
         },
         {
           type: "input",
-          text: "From the top of a 36 m tower, the angle of depression to the base of a nearby building is 32°, and the angle of elevation to the top of the same building is 18°. Find the total height of the building, correct to 2 decimal places.",
+          text: "From the top of a 36 m tower, the angle of depression to the base of a nearby building is 32°, and the angle of elevation to the top of the same building is 18°. Find the total height of the building, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":260,\"pad\":34,\"pts\":{\"F\":[0,0],\"T\":[0,36],\"B\":[57.61,0],\"C\":[57.61,54.72],\"H\":[57.61,36]},\"seg\":[[\"F\",\"B\"],[\"F\",\"T\",\"ln\",null,\"36 m\"],[\"B\",\"C\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"B\",\"ac\"],[\"T\",\"C\",\"ac\"]],\"ra\":[[\"T\",\"F\",\"B\"],[\"T\",\"H\",\"C\"]],\"ang\":[[\"H\",\"T\",\"C\",\"18°\",\"or\",44],[\"H\",\"T\",\"B\",\"32°\",\"gn\",30]],\"nolab\":[\"F\",\"T\",\"B\",\"C\",\"H\"]}'></div>",
           answer: "54.72",
           altAnswers: ["54,72"],
           topic: "Mixed 2D trigonometry applications"
