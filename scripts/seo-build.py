@@ -20,7 +20,7 @@ import html, json, os, re, subprocess, sys
 
 SITE = 'https://themagiclab.co.za'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OG_IMAGE = SITE + '/assets/og-card.png'
+OG_IMAGE = SITE + '/assets/og-card.png?v=3'
 # Per-tool social cards (rendered by scripts/build-og-cards.js into assets/og/).
 # A page uses its tool's card, the Afrikaans one on .af.html pages when it
 # exists, and the site card otherwise.
@@ -82,9 +82,9 @@ def og_image(rel):
     if rel.endswith('.af.html') and os.path.exists(os.path.join(ROOT, 'assets', 'og', tool + '-af.png')):
         tool += '-af'
     # bump a card's number after re-rendering it, so WhatsApp and Facebook fetch the new image
-    v = CARD_VERSION.get(tool)
+    v = CARD_VERSION.get(tool, 3)
     return SITE + '/assets/og/' + tool + '.png' + ('?v=' + str(v) if v else '')
-CARD_VERSION = {'science-sage': 2, 'science-sage-af': 2, 'math-magician': 2}
+CARD_VERSION = {}  # by card id; cards not named here are at 3 (December 2026: new logo and tool drawings)
 ORG = {'@type': 'Organization', 'name': 'The Magic Lab', 'url': SITE + '/',
        'logo': SITE + '/assets/logo-prism.svg'}
 CHECK = '--check' in sys.argv

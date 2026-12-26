@@ -5,7 +5,7 @@
 // Usage: <script src="auth-modal.js"></script>
 //
 // This script:
-//  1. Injects the modal HTML into the page
+//  1. Builds the modal, and puts its form in the page only while it is open
 //  2. Wires up all form interactions
 //  3. Replaces the nav auth button with a user chip when signed in
 //  4. Exports window.MagicLabModal.open() / .close()
@@ -149,8 +149,22 @@
   const forgotOk      = () => document.getElementById('ml-forgot-ok');
 
   // ── 4. Open / close ────────────────────────────────────────
+  // The card, with its email and password boxes, is only in the page while the
+  // window is open. Phones look for password boxes, even hidden ones, and offer
+  // to fill them in: with the card always there, an iPhone that has the site on
+  // its home screen asked for the password on every page, signed in or not.
+  const _card = overlay().firstElementChild;
+  let _cardTimer = 0;
+  function _mountCard() {
+    clearTimeout(_cardTimer);
+    if (_card.isConnected) return;
+    overlay().appendChild(_card);
+    void _card.offsetWidth; // so the opening animation still plays
+  }
+
   function openModal(tab = 'signin') {
     const wasOpen = overlay().classList.contains('ml-open');
+    _mountCard();
     // Re-opening while already open (a second trigger click) must not wipe the
     // tab or messages the user is looking at.
     if (!wasOpen || tab !== _activeTab) _switchTab(tab);
@@ -190,6 +204,7 @@
     overlay().classList.remove('ml-open');
     document.body.style.overflow = '';
     _clearMessages();
+    _cardTimer = setTimeout(() => _card.remove(), 350); // after the closing fade
     if (_returnFocus && document.contains(_returnFocus) && _returnFocus.focus) {
       try { _returnFocus.focus(); } catch (e) { /* element no longer focusable */ }
     }
@@ -535,8 +550,8 @@
   }
 
   // ── 12. Utility ───────────────────────────────────────────
-  function _showErr(el, msg) { el.textContent = msg; el.className = 'ml-msg ml-msg-error ml-show'; }
-  function _showOk(el, msg)  { el.textContent = msg; el.className = 'ml-msg ml-msg-success ml-show'; }
+  function _showErr(el, msg) { if (!el) return; el.textContent = msg; el.className = 'ml-msg ml-msg-error ml-show'; }
+  function _showOk(el, msg)  { if (!el) return; el.textContent = msg; el.className = 'ml-msg ml-msg-success ml-show'; }
   function _clearMessages()  {
     [signinErr(), signinOk(), signupErr(), signupOk(), forgotErr(), forgotOk()].forEach(el => {
       if (el) el.classList.remove('ml-show');
@@ -558,6 +573,9 @@
     // a click there (its edge, a menu link) must not open sign-in.
     el.addEventListener('click', () => { if (el.classList.contains('ml-user-chip-wrap')) return; openModal(); });
   }
+
+  // Everything above is wired to the card itself, so it can leave the page now.
+  _card.remove();
 
   // ── 13. Public API ────────────────────────────────────────
   window.MagicLabModal = { open: openModal, close: closeModal };

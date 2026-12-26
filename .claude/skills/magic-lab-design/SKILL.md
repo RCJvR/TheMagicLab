@@ -5,6 +5,24 @@ description: The Magic Lab's visual design language and its lesson, theme and ti
 
 # The Magic Lab design language
 
+## Logo
+
+A white beam enters a white prism and leaves as the spectrum; the two triangles
+make an M. Every version is drawn by `scripts/build-logo.py`: change it there,
+never by hand.
+
+- `assets/logo-prism.svg`: headers, footers and dialogs (about 20 to 64 px).
+- `assets/logo-tab.svg`: browser tab, no beam.
+- `assets/brand/`: large, maskable, tile, no-background, solid-colour and black.
+- On white or coloured backgrounds use a version with its black tile; the white
+  prism disappears without it.
+- Each tool's icon is its drawing from the homepage (`assets/home/objects.js`).
+  `scripts/build-subject-icons.js` turns the drawings into the browser tab icons
+  in `assets/subjects/`; run it again after changing a drawing or colour.
+  Tool headers, the pages in `tools/` and the link preview pictures use the same
+  files, not a line symbol. A page that belongs to no tool takes `logo-tab.svg`.
+  After redrawing a link preview, raise its number in `scripts/seo-build.py`.
+
 ## Principles
 
 - **Calm and legible over decorative.** Few surfaces, few borders, no glow,
