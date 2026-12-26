@@ -31,8 +31,8 @@
     <!-- Sign In form -->
     <div id="ml-form-signin">
       <div class="ml-field">
-        <label class="ml-label" for="ml-signin-email">Email</label>
-        <input class="ml-input" id="ml-signin-email" type="email" placeholder="you@school.co.za" autocomplete="email">
+        <label class="ml-label" for="ml-signin-email">Email or username</label>
+        <input class="ml-input" id="ml-signin-email" type="text" inputmode="email" placeholder="you@school.co.za" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
       </div>
       <div class="ml-field">
         <label class="ml-label" for="ml-signin-password">Password</label>
@@ -48,7 +48,7 @@
 
     <!-- Forgot password form -->
     <div id="ml-form-forgot" style="display:none;">
-      <p style="font-size:13px;color:rgba(221,225,240,0.60);line-height:1.5;margin-bottom:16px;">Enter the email you signed up with — we'll send you a link to reset your password.</p>
+      <p style="font-size:13px;color:rgba(221,225,240,0.60);line-height:1.5;margin-bottom:16px;">Enter the email you signed up with — we'll send you a link to reset your password. A team login has no email: ask your coach for a new password.</p>
       <div class="ml-field">
         <label class="ml-label" for="ml-forgot-email">Email</label>
         <input class="ml-input" id="ml-forgot-email" type="email" placeholder="you@school.co.za" autocomplete="email">
@@ -244,7 +244,7 @@
     document.getElementById('ml-modal-sub').textContent = "We'll email you a link";
     _clearMessages();
     const prefill = document.getElementById('ml-signin-email').value.trim();
-    if (prefill) document.getElementById('ml-forgot-email').value = prefill;
+    if (prefill.includes('@')) document.getElementById('ml-forgot-email').value = prefill;
   }
 
   document.getElementById('ml-forgot-link').addEventListener('click', _showForgot);
@@ -254,6 +254,7 @@
     const btn   = document.getElementById('ml-btn-forgot');
     const email = document.getElementById('ml-forgot-email').value.trim();
     if (!email) { _showErr(forgotErr(), 'Please enter your email.'); return; }
+    if (!email.includes('@')) { _showErr(forgotErr(), 'A team login has no email. Ask your coach for a new password.'); return; }
 
     _clearMessages();
     btn.disabled = true; btn.textContent = 'Sending…';
@@ -290,6 +291,16 @@
     });
   });
 
+  // Usually the change event has already fired, profile and all, by the time
+  // signIn()/signUp() returns, so there is nothing left to wait for.
+  function _alreadyIn() {
+    const profile = window.MagicLabAuth.getProfile();
+    if (!profile) return false;
+    _renderNavAuth(profile);
+    closeModal();
+    return true;
+  }
+
   // ── 8. Sign In ─────────────────────────────────────────────
   document.getElementById('ml-btn-signin').addEventListener('click', async () => {
     const btn      = document.getElementById('ml-btn-signin');
@@ -311,6 +322,7 @@
       // A fixed setTimeout races against the async profile fetch and loses.
       // signIn() triggers onAuthStateChange, which fires magiclab:auth:change
       // once the profile fetch resolves — that's the real "done" signal.
+      if (_alreadyIn()) return;
       const _onReady = (e) => {
         if (!e.detail?.profile) return; // ignore spurious fires with null profile
         document.removeEventListener('magiclab:auth:change', _onReady);
@@ -362,6 +374,7 @@
       _showOk(signupOk(), _selectedRole === 'teacher'
         ? '✓ Account created! Teacher access needs approval. You can use the site as a student until then. Signing you in…'
         : '✓ Account created! Signing you in…');
+      if (_alreadyIn()) return;
       const _onReady = (e) => {
         if (!e.detail?.profile) return;
         document.removeEventListener('magiclab:auth:change', _onReady);
@@ -560,7 +573,8 @@
 
   function _friendlyError(msg) {
     if (!msg) return 'Something went wrong. Please try again.';
-    if (msg.includes('Invalid login')) return 'Incorrect email or password.';
+    if (msg.includes('Invalid login')) return 'That email, username or password is not right.';
+    if (msg.includes('banned')) return 'This login is switched off. Ask your coach about it.';
     if (msg.includes('already registered')) return 'An account with this email already exists. Try signing in.';
     if (msg.includes('Email not confirmed')) return 'Please confirm your email address before signing in.';
     if (msg.includes('Password should')) return 'Password must be at least 8 characters.';

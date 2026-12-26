@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mat="senior">
 <head>
 <script src="/assets/theme.js"></script>
+<script>document.documentElement.classList.add('mat-locked');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WRO 2026 Mosaic Masters · Game Mat Planner</title>
@@ -26,6 +27,10 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/magic-lab.css">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="/auth-modal.css">
+<script defer src="/auth.js"></script>
+<script defer src="/auth-modal.js"></script>
+<script defer src="assets/lock.js"></script>
 </head>
 <body>
   <a class="ml-skip" href="#ml-main">Skip to content</a>
@@ -41,6 +46,7 @@
       <a href="elementary.html" class="nav-pill">Elementary mat <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a href="junior.html" class="nav-pill">Junior mat <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <a href="../index.html" class="nav-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> The Magic Lab</a>
+      <button class="nav-pill ml-auth-btn" data-ml-auth>Sign in</button>
     </div>
   </nav>
   <div id="ml-main" tabindex="-1"></div>
@@ -463,14 +469,14 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="assets/zones-senior.js"></script>
-<script src="assets/scoring-senior.js"></script>
-<script src="assets/elements-senior.js"></script>
-<script src="assets/history.js"></script>
-<script src="assets/tools.js"></script>
-<script src="assets/codegen.js"></script>
-<script src="assets/program.js"></script>
-<script src="assets/app.js"></script>
+<script type="text/plain" data-planner src="assets/zones-senior.js"></script>
+<script type="text/plain" data-planner src="assets/scoring-senior.js"></script>
+<script type="text/plain" data-planner src="assets/elements-senior.js"></script>
+<script type="text/plain" data-planner src="assets/history.js"></script>
+<script type="text/plain" data-planner src="assets/tools.js"></script>
+<script type="text/plain" data-planner src="assets/codegen.js"></script>
+<script type="text/plain" data-planner src="assets/program.js"></script>
+<script type="text/plain" data-planner src="assets/app.js"></script>
 
 </body>
 </html>

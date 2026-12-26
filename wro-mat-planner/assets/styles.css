@@ -1107,3 +1107,22 @@ footer.site {
    the table scrolls instead of the whole page. */
 section:has(> .zones-table) { overflow-x: auto; }
 .zones-table { min-width: 520px; }
+
+/* ------------------ LOCK (see lock.js) ------------------ */
+html.mat-locked .page > :not(.app-nav):not(.mat-wall):not(#ml-main) { display: none !important; }
+.mat-wall { display: grid; gap: 28px; max-width: 1000px; margin: clamp(16px, 4vw, 44px) auto 0; }
+.mat-wall h2 {
+  margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.035em; line-height: 1.08; color: var(--paper); text-wrap: balance;
+}
+.mat-wall p { margin: 12px 0 0; max-width: 58ch; font-size: 17px; line-height: 1.55; color: var(--text); }
+.mat-wall p.mat-small { font-size: 14.5px; color: var(--muted); }
+.mat-wall p a { color: var(--text); }
+.mat-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.mat-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px;
+  border: 0; border-radius: var(--radius-full); background: var(--paper); color: var(--ink-900);
+  font: 700 15.5px/1 var(--font-body); text-decoration: none; cursor: pointer;
+}
+.mat-wall img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-xs); }
+.mat-wall[data-kind="wait"] img { opacity: 0.4; }

@@ -18,6 +18,7 @@
   <script defer src="require-auth.js"></script>
   <script defer src="auth-modal.js"></script>
   <link rel="stylesheet" href="assets/magic-lab.css">
+  <link rel="stylesheet" href="assets/admin-mats.css">
   <style>
     /* ══════════════════════════════════════════════════════════════════════
        Admin.
@@ -216,6 +217,7 @@
   <div class="section-nav">
     <button class="section-btn active" data-section="cdv">CDV Verification</button>
     <button class="section-btn" data-section="teachers">Teacher Requests</button>
+    <button class="section-btn" data-section="mats">Mat planner</button>
     <button class="section-btn" data-section="trials">Trials</button>
     <button class="section-btn" data-section="funnel">Funnel</button>
   </div>
@@ -242,6 +244,43 @@
       <button class="tab-btn" data-status="rejected">Rejected</button>
     </div>
     <div id="teacherList"></div>
+  </section>
+
+  <section id="matSection" hidden>
+    <div class="page-title">Mat planner</div>
+    <div class="page-sub">Make a login for each WRO team and choose the mats it may open. Only these logins open the planner. Use team names, not learners' names.</div>
+
+    <form class="mt-form" id="mtForm">
+      <h2 class="mt-h">New logins</h2>
+      <div id="mtRows"></div>
+      <button type="button" class="btn" id="mtAdd">Add another team</button>
+      <div class="mt-two">
+        <div><label class="mt-label" for="mtSchool">School</label>
+          <input class="mt-in" id="mtSchool" type="text" value="Curro Durbanville" maxlength="80" autocomplete="off">
+          <p class="mt-note" id="mtSchoolNote"></p></div>
+        <div><label class="mt-label" for="mtEnds">Open until</label>
+          <input class="mt-in" id="mtEnds" type="date">
+          <p class="mt-note">Leave empty to keep it open until you switch it off.</p></div>
+      </div>
+      <button type="submit" class="mt-go" id="mtMake">Make login</button>
+      <p class="mt-msg" id="mtMsg" role="status"></p>
+    </form>
+
+    <div class="mt-new" id="mtNew" hidden>
+      <h2 class="mt-h">New passwords</h2>
+      <p class="fn-note">Print or copy these now. A password is shown only once; after this you can only make a new one.</p>
+      <div class="fn-actions">
+        <button type="button" class="btn" id="mtPrintBtn">Print the cards</button>
+        <button type="button" class="btn" id="mtCopy">Copy</button>
+        <button type="button" class="btn" id="mtDone">I have them, hide</button>
+        <span class="vcp-hint" id="mtCopied" role="status"></span>
+      </div>
+      <div class="mt-cards" id="mtCards"></div>
+    </div>
+
+    <h2 class="mt-h" id="mtCount">Teams</h2>
+    <input class="mt-in" id="mtFind" type="search" placeholder="Find a team" aria-label="Find a team" style="margin-bottom:12px" hidden>
+    <div id="mtList"><div class="empty-state">Loading&hellip;</div></div>
   </section>
 
   <section id="trialSection" hidden>
@@ -282,6 +321,9 @@ function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// Team logins for the mat planner have their own section, so other lists leave them out.
+const notTeam = (p) => !window.MagicLabAuth.teamName(p.email);
+
 function renderRow(p) {
   const name = p.display_name || p.email || '(no name)';
   const role = p.role === 'teacher' ? 'Teacher' : 'Student';
@@ -311,11 +353,12 @@ async function loadList() {
     listEl.innerHTML = `<div class="empty-state">Error: ${escapeHtml(error.message)}</div>`;
     return;
   }
-  if (!data || data.length === 0) {
+  const rows = (data || []).filter(notTeam);
+  if (rows.length === 0) {
     listEl.innerHTML = '<div class="empty-state">Nothing here.</div>';
     return;
   }
-  listEl.innerHTML = data.map(renderRow).join('');
+  listEl.innerHTML = rows.map(renderRow).join('');
 }
 
 document.getElementById('list').addEventListener('click', async (e) => {
@@ -549,7 +592,7 @@ async function loadTrials() {
     el.innerHTML = `<div class="empty-state">Error: ${escapeHtml(error.message)}</div>`;
     return;
   }
-  trialRows = data || [];
+  trialRows = (data || []).filter(notTeam);
   renderTrialStats();
   renderTrialList();
 }
@@ -654,10 +697,12 @@ document.querySelectorAll('.section-btn').forEach(btn => {
     const section = btn.dataset.section;
     document.getElementById('cdvSection').hidden   = section !== 'cdv';
     document.getElementById('teacherSection').hidden = section !== 'teachers';
+    document.getElementById('matSection').hidden = section !== 'mats';
     document.getElementById('trialSection').hidden = section !== 'trials';
     document.getElementById('funnelSection').hidden = section !== 'funnel';
     if (section === 'funnel' && !funnelLoaded) loadFunnel();
     if (section === 'teachers' && !teacherLoaded) loadTeacherList();
+    if (section === 'mats') loadMatTeams();
     if (section === 'trials' && trialRows === null) loadTrials();  // fetch once, then filter client-side
   });
 });
@@ -691,6 +736,7 @@ function init() {
 document.addEventListener('magiclab:auth:ready', init);
 document.addEventListener('magiclab:auth:change', init);
 </script>
+<script src="assets/admin-mats.js"></script>
 
 </body>
 </html>

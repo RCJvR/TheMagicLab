@@ -1,0 +1,68 @@
+/* Admin: team logins for the WRO mat planner (see admin-mats.js) */
+.mt-form { padding: var(--space-5); margin-bottom: var(--space-7); background: var(--ink-850); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.mt-h { margin: 0 0 var(--space-4); font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--paper); }
+.mt-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.mt-in { width: 100%; box-sizing: border-box; min-height: 44px; padding: 9px 12px; font: inherit; font-size: 15px; color: var(--text); background: var(--ink-900); border: 1px solid var(--line-hard); border-radius: 8px; }
+html:not([data-theme="light"]) .mt-in { color-scheme: dark; }
+.mt-in:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
+.mt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 42px; gap: 10px; align-items: center; margin-bottom: 10px; }
+.mt-mats { display: flex; gap: 6px; }
+.mt-mat { display: inline-flex; cursor: pointer; }
+.mt-mat input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mt-mat span { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; box-sizing: border-box; padding: 0 13px; border: 1px solid var(--line-hard); border-radius: 8px; font-size: 13.5px; font-weight: 700; color: var(--text-2); }
+.mt-mat span::before { content: ""; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 3px; box-sizing: border-box; }
+.mt-mat input:checked + span { color: var(--paper); border-color: var(--paper); }
+.mt-mat input:checked + span::before { background: var(--paper); border-color: var(--paper); box-shadow: inset 0 0 0 2px var(--ink-850); }
+.mt-mat input:focus-visible + span { outline: 2px solid var(--paper); outline-offset: 2px; }
+.mt-x { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--text-3); cursor: pointer; }
+.mt-x:hover { color: var(--paper); background: rgba(255,255,255,0.05); }
+.mt-two { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--space-4); margin: var(--space-5) 0; }
+.mt-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-3); }
+.mt-go { min-height: 46px; padding: 0 22px; border: 0; border-radius: var(--radius-full); background: var(--paper); color: var(--ink-900); font: 700 15px/1 var(--font-body); cursor: pointer; }
+.mt-go:disabled { opacity: 0.45; cursor: not-allowed; }
+.mt-msg { margin: 12px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.mt-msg:empty { display: none; }
+.mt-msg.bad { color: #f5a3a3; }
+
+.mt-new { margin-bottom: var(--space-7); scroll-margin-top: 92px; }
+.mt-new .fn-actions { margin-bottom: var(--space-4); }
+.mt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.mt-card { padding: 18px 20px; border: 1px solid var(--line-hard); border-radius: var(--radius-md); background: var(--ink-850); }
+.mt-card h4 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 800; font-size: 19px; color: var(--paper); overflow-wrap: anywhere; }
+.mt-card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 6px 12px; margin: 0; font-size: 14px; }
+.mt-card dt { color: var(--text-3); }
+.mt-card dd { margin: 0; font-size: 13.5px; color: var(--text); overflow-wrap: anywhere; }
+.mt-card dd.k { font-family: var(--font-mono); font-size: 15.5px; font-weight: 600; color: var(--paper); }
+
+.mt-team { flex-wrap: wrap; }
+.mt-team.off .card-name, .mt-team.off .card-meta { opacity: 0.55; }
+.mt-team .card-info { flex: 1 1 260px; }
+.mt-team .mt-mat span { min-height: 36px; padding: 0 10px; font-size: 13px; }
+.mt-team .mt-say { flex-basis: 100%; margin: 0; font-size: 13.5px; color: var(--text-2); }
+.mt-team .mt-say:empty { display: none; }
+
+#mtPrint { display: none; }
+
+@media (max-width: 720px) {
+  .mt-form { padding: var(--space-4); }
+  .mt-row { grid-template-columns: minmax(0, 1fr) 42px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .mt-row .mt-mats { grid-column: 1 / -1; grid-row: 2; }
+  .mt-row .mt-mat { flex: 1; }
+  .mt-row .mt-mat span { width: 100%; justify-content: center; padding: 0 6px; }
+  .mt-two { grid-template-columns: 1fr; }
+  .mt-team .mt-mats { width: 100%; }
+}
+
+/* Only the cards go on paper: black on white, two across, never cut in half. */
+@media print {
+  html:has(body.mt-printing), body.mt-printing { background: #fff !important; }
+  body.mt-printing > *:not(#mtPrint) { display: none !important; }
+  body.mt-printing #mtPrint { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6mm; }
+  #mtPrint .mt-card { break-inside: avoid; background: #fff !important; border: 1px dashed #777 !important; border-radius: 0; }
+  /* The label above, so a username or address never breaks over two lines. */
+  #mtPrint .mt-card dl { display: block; font-size: 11.5px; }
+  #mtPrint .mt-card dt { margin-top: 7px; }
+  #mtPrint .mt-card dd { font-size: 12.5px; white-space: nowrap; }
+  #mtPrint .mt-card dd.k { font-size: 14.5px; }
+  #mtPrint .mt-card *, #mtPrint .mt-card h4, #mtPrint .mt-card dd.k { color: #000 !important; }
+}

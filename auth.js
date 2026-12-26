@@ -9,6 +9,11 @@
 const SUPABASE_URL  = 'https://hrnodxqvyxzhfexkzeji.supabase.co';   // e.g. https://xyzxyz.supabase.co
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhybm9keHF2eXh6aGZleGt6ZWppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MDc3NTQsImV4cCI6MjA5NTI4Mzc1NH0.wT1QoZZITE0iMYnievwSEDhiFU1wtV2Y3lmzGDVgzWI';
 
+// Team logins for the WRO mat planner have a username, not an email. Supabase
+// needs an address, so a team's is <username>@ this domain. No mail is sent to
+// it. The same domain is in supabase/functions/mat-teams.
+const TEAM_DOMAIN = 'teams.themagiclab.co.za';
+
 // ── Load Supabase client (self-hosted) ────────────────────────────
 // This loads automatically when auth.js is included.
 // The global window.MagicLabAuth is available after DOMContentLoaded.
@@ -48,6 +53,7 @@ async function _initAuth() {
     signUp,
     signIn,
     signOut,
+    teamName,
     sendPasswordReset,
     updatePassword,
     getSession:    () => _session,
@@ -176,9 +182,18 @@ async function signUp(email, password, displayName, role = 'student', grade = nu
 }
 
 /**
- * Sign in with email + password.
+ * The username of a team login, or '' for an ordinary account.
+ */
+function teamName(email) {
+  const [name, domain] = String(email || '').split('@');
+  return domain === TEAM_DOMAIN ? name : '';
+}
+
+/**
+ * Sign in with email + password, or a team's username + password.
  */
 async function signIn(email, password) {
+  if (!email.includes('@')) email = email.trim().toLowerCase() + '@' + TEAM_DOMAIN;
   const { data, error } = await _supabase.auth.signInWithPassword({
     email,
     password
