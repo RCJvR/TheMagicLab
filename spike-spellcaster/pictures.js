@@ -273,7 +273,7 @@ function hand(q, ms) {
   handEl = document.createElement('div'); handEl.className = 'hand'; handEl.innerHTML = ICON.hand; handOn = e; body.append(handEl); aim();
   if (ms) handT = setTimeout(() => hand(null), ms);
 }
-function aim() { if (!handOn || !handOn.isConnected) return; const r = handOn.getBoundingClientRect(); handEl.style.left = r.left + r.width / 2 + 'px'; handEl.style.top = r.top + r.height * .55 + 'px'; }
+function aim() { if (!handOn || !handOn.isConnected) return; const r = handOn.getBoundingClientRect(); handEl.style.left = r.left + r.width / 2 + 'px'; const low = r.top + r.height * .55 + 80 > innerHeight; handEl.classList.toggle('low', low); handEl.style.top = r.top + r.height * (low ? .3 : .55) + 'px'; }
 // the next thing to do: compares the row with the answer, block by block
 function nextStep(l = prog, want = P.parse(lv.sol)) {
   for (let i = 0; i < Math.max(l.length, want.length); i++) {
