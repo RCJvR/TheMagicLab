@@ -3,6 +3,7 @@
                             Left out: puzzles (.fill-code), error messages and wrong code, which have elements with a style of their own.
      MLExplain.parts(code)  Java:         [[text, what it does or '', number of the pair or undefined]…]; the texts joined are the code
      MLExplain.web(code)    HTML and CSS: the same
+   A switch above the code turns it on and off for every lesson, and is remembered on this device (localStorage ml-explain).
    Used by Code Conjurer, Java Genie and Web Wizard. scripts/check-explain.js checks it against every window. */
 (function () {
 'use strict';
@@ -228,7 +229,21 @@ function web(code) {
 
 /* ── The page ── */
 const WINDOW = '.les-code,.tut-code,.wt-code';
-let tip, now = null, timer = 0;
+let tip, now = null, timer = 0, on = true;
+/* Off: plain code again, with no lines, no explanations and nothing for the keyboard to stop at. */
+function turn(v) {
+  on = v; hide();
+  document.documentElement.classList.toggle('xp-off', !on);
+  document.querySelectorAll('.xp-switch').forEach(b => b.setAttribute('aria-checked', on));
+  document.querySelectorAll(WINDOW).forEach(mark);
+}
+function mark(block) {
+  const bits = block.querySelectorAll('.xp');
+  if (!bits.length) return;
+  bits.forEach((b, i) => { if (on) { b.setAttribute('role', 'button'); b.tabIndex = i ? -1 : 0; } else { b.removeAttribute('role'); b.removeAttribute('tabindex'); } });
+  if (on) { block.setAttribute('role', 'group'); block.setAttribute('aria-label', (block.matches('.wt-code') ? 'Web' : 'Java') + ' code. Use the arrow keys to hear what each part does.'); }
+  else { block.removeAttribute('role'); block.removeAttribute('aria-label'); }
+}
 const touch = () => matchMedia('(hover:none)').matches;
 function hide() {
   clearTimeout(timer);
@@ -238,7 +253,7 @@ function hide() {
 }
 function show(bit) {
   clearTimeout(timer);
-  if (now && now.bit === bit) return;
+  if (!on || (now && now.bit === bit)) return;
   hide();
   const block = bit.closest(WINDOW);
   if (!tip) {
@@ -274,18 +289,19 @@ function wire(block) {
   (html ? web : parts)(code).forEach(([text, say, pair]) => {
     if (!say) { words(block, text); return; }
     const s = document.createElement('span');
-    s.className = 'xp'; words(s, text); s.dataset.tip = say; s.tabIndex = bits.length ? -1 : 0; s.setAttribute('role', 'button');
+    s.className = 'xp'; words(s, text); s.dataset.tip = say;
     if (pair !== undefined) s.dataset.pair = pair;
     bits.push(s); block.append(s);
   });
   if (!bits.length) return false;
-  block.setAttribute('role', 'group'); block.setAttribute('aria-label', (html ? 'Web' : 'Java') + ' code. Use the arrow keys to hear what each part does.');
+  mark(block);
   const go = i => { const n = bits[Math.max(0, Math.min(bits.length - 1, i))]; bits.forEach(b => { b.tabIndex = b === n ? 0 : -1; }); return n; };
   block.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.xp'); if (b) { clearTimeout(timer); timer = setTimeout(show, now ? 40 : 120, b); } else later(); });
   block.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later(); });
   block.addEventListener('focusin', e => { if (e.target.matches('.xp:focus-visible')) show(e.target); });
   block.addEventListener('focusout', hide);
   block.addEventListener('click', e => {
+    if (!on) return;
     let b = e.target.closest('.xp');
     if (!b) { // a finger just beside a small sign
       const d = bits.map(x => { const r = x.getBoundingClientRect(); return Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)); }), k = Math.min(...d);
@@ -305,15 +321,23 @@ function wire(block) {
 
 function explain(box) {
   hide();
-  const done = [...box.querySelectorAll(WINDOW)].filter(wire);
-  if (!done.length) return;
-  const p = document.createElement('p');
-  p.className = 'xp-how'; p.textContent = `${touch() ? 'Tap' : 'Point at'} any underlined code to see what it does.`;
-  done[0].after(p);
+  const seen = new Set();
+  [...box.querySelectorAll(WINDOW)].filter(wire).forEach(block => { // one switch in every step of a lesson, above its first window
+    const step = block.closest('.tut-slide,.wt-slide') || box;
+    if (seen.has(step)) return;
+    seen.add(step);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'xp-switch'; b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', on);
+    b.innerHTML = '<i aria-hidden="true"></i><span></span>'; b.lastChild.textContent = `Explain the code when I ${touch() ? 'tap' : 'point at'} it`;
+    b.addEventListener('click', () => { turn(!on); try { localStorage.setItem('ml-explain', on ? 'on' : 'off'); } catch (e) { /* private window: lasts until the page closes */ } });
+    block.before(b); // above, because on a phone the explanation stands below the window
+  });
 }
 explain.parts = parts; explain.web = web;
 if (typeof module !== 'undefined') { module.exports = explain; return; }
 window.MLExplain = explain;
+try { on = localStorage.getItem('ml-explain') !== 'off'; } catch (e) { /* on */ }
+document.documentElement.classList.toggle('xp-off', !on);
 document.addEventListener('pointerdown', e => { if (now && !e.target.closest(WINDOW + ',#ml-explain')) hide(); }, true);
 document.addEventListener('scroll', e => { if (now && e.target !== tip) hide(); }, true);
 addEventListener('resize', hide);
