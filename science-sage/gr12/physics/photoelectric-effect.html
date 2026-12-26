@@ -308,6 +308,12 @@
       <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px">Einstein's photon model showed that light (previously thought to be a wave) has particle-like properties. de Broglie proposed the converse: matter particles also have wave properties. The <strong style="color:#fcd34d">de Broglie wavelength</strong> of a particle is:</p>
       <div class="formula">λ = h/p = h/(mv)</div>
       <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px">This was confirmed by electron diffraction experiments. Wave-particle duality is a cornerstone of quantum mechanics. More evidence comes from <strong style="color:#fcd34d">Compton scattering</strong> — X-ray photons scatter off electrons and lose energy (increase in wavelength), confirming photons carry momentum p = h/λ = E/c.</p>
+      <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px"><strong>Finding the momentum from kinetic energy</strong><br>
+      A charge q accelerated through a potential difference V gains E<sub>k</sub> = qV. Since E<sub>k</sub> = ½mv² and p = mv, it follows that p = √(2mE<sub>k</sub>).<br>
+      <strong>Example:</strong> an electron (m = 9.11 × 10⁻³¹ kg) is accelerated through 50 V.<br>
+      E<sub>k</sub> = 1.6 × 10⁻¹⁹ × 50 = 8.0 × 10⁻¹⁸ J<br>
+      p = √(2 × 9.11 × 10⁻³¹ × 8.0 × 10⁻¹⁸) = 3.82 × 10⁻²⁴ kg·m·s⁻¹<br>
+      λ = h ÷ p = 6.63 × 10⁻³⁴ ÷ 3.82 × 10⁻²⁴ = 1.74 × 10⁻¹⁰ m</p>
       <div class="formula">Compton: Δλ = (h/m<sub>e</sub>c)(1 − cos θ) &nbsp;&nbsp; (not required for calculation but context given)</div>
     </div>
   </div>
@@ -401,11 +407,11 @@
 
     <div class="q-card">
       <div class="q-num">Question 6 of 8</div>
-      <div class="q-text">An electron in a hydrogen atom falls from n = 3 to n = 2. The energies are E₃ = −1.51 eV and E₂ = −3.40 eV. The wavelength of the emitted photon is (h = 6.63×10⁻³⁴ J·s, c = 3×10⁸ m·s⁻¹, 1 eV = 1.6×10⁻¹⁹ J):</div>
+      <div class="q-text">An electron in a hydrogen atom falls from n = 4 to n = 2. The energies are E₄ = −0.85 eV and E₂ = −3.40 eV. The wavelength of the emitted photon is (h = 6.63×10⁻³⁴ J·s, c = 3×10⁸ m·s⁻¹, 1 eV = 1.6×10⁻¹⁹ J):</div>
       <div class="mc-options">
         <button class="mc-opt" onclick="answer(this,'wrong','Q6')"><span class="opt-letter">A</span>121 nm (ultraviolet)</button>
-        <button class="mc-opt" onclick="answer(this,'correct','Q6')"><span class="opt-letter">B</span>656 nm (red visible)</button>
-        <button class="mc-opt" onclick="answer(this,'wrong','Q6')"><span class="opt-letter">C</span>486 nm (blue-green visible)</button>
+        <button class="mc-opt" onclick="answer(this,'wrong','Q6')"><span class="opt-letter">B</span>656 nm (red visible)</button>
+        <button class="mc-opt" onclick="answer(this,'correct','Q6')"><span class="opt-letter">C</span>488 nm (blue-green visible)</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q6')"><span class="opt-letter">D</span>1875 nm (infrared)</button>
       </div>
       <div class="feedback" id="fb-Q6"></div>
@@ -534,7 +540,7 @@
     Q3:{ok:'Correct! More intensity at a fixed frequency means more photons per second, so more electrons are ejected per second. But each photon still has the same energy (hf), so each ejected electron has the same maximum KE.',bad:'Intensity ∝ number of photons. More photons → more electron ejections. But E_photon = hf is unchanged → E_k(max) is unchanged.'},
     Q4:{ok:'Correct! W₀ = hf₀ = 6.63×10⁻³⁴ × 6.0×10¹⁴ = 3.978×10⁻¹⁹ ≈ 3.98×10⁻¹⁹ J.',bad:'W₀ = hf₀ = 6.63×10⁻³⁴ × 6.0×10¹⁴ = 3.98×10⁻¹⁹ J.'},
     Q5:{ok:'Correct! Electrons can only absorb a photon if its energy exactly matches the energy gap between two levels (ΔE = hf). Only those specific frequencies are absorbed, creating dark lines at exactly the emission frequencies.',bad:'Energy levels are quantised. Electrons absorb only photons whose E = hf = ΔE between levels. Same transitions → same frequencies for both emission and absorption.'},
-    Q6:{ok:'Correct! ΔE = E₃−E₂ = −1.51−(−3.40) = 1.89 eV = 1.89×1.6×10⁻¹⁹ = 3.024×10⁻¹⁹ J. λ = hc/ΔE = (6.63×10⁻³⁴×3×10⁸)/(3.024×10⁻¹⁹) = 6.57×10⁻⁷ m ≈ 657 nm. This is the red H-alpha line in the Balmer series.',bad:'ΔE = 1.89 eV = 3.024×10⁻¹⁹ J. λ = hc/ΔE = (6.63×10⁻³⁴×3×10⁸)/(3.024×10⁻¹⁹) ≈ 657 nm → red light (Balmer H-alpha).'},
+    Q6:{ok:"Correct! ΔE = −0.85 − (−3.40) = 2.55 eV = 2.55 × 1.6 × 10⁻¹⁹ = 4.08 × 10⁻¹⁹ J. λ = hc ÷ ΔE = (6.63 × 10⁻³⁴ × 3 × 10⁸) ÷ (4.08 × 10⁻¹⁹) = 4.88 × 10⁻⁷ m = 488 nm, which is blue-green light.",bad:"ΔE = −0.85 − (−3.40) = 2.55 eV = 2.55 × 1.6 × 10⁻¹⁹ = 4.08 × 10⁻¹⁹ J. λ = hc ÷ ΔE = (6.63 × 10⁻³⁴ × 3 × 10⁸) ÷ (4.08 × 10⁻¹⁹) = 4.88 × 10⁻⁷ m = 488 nm, which is blue-green light."},
     IQ2:{ok:"Correct! λ = hc/ΔE = (6.6 × 10⁻³⁴ × 3.0 × 10⁸) ÷ 4.0 × 10⁻¹⁹ = 4.95 × 10⁻⁷ m.",bad:"Not quite. λ = hc/ΔE = (6.6 × 10⁻³⁴ × 3.0 × 10⁸) ÷ 4.0 × 10⁻¹⁹ = 4.95 × 10⁻⁷ m."},
     IQ3:{ok:"Correct! The shortest wavelength belongs to the photon with the most energy, and the fall from n = 4 to n = 1 has the biggest energy gap of the four.",bad:"Not quite. The shortest wavelength belongs to the photon with the most energy, and the fall from n = 4 to n = 1 has the biggest energy gap of the four."},
     IQ1:{ok:'Correct! KE = eV = 1.6×10⁻¹⁹×100 = 1.6×10⁻¹⁷ J. KE = p²/(2m) → p = √(2mKE) = √(2×9.11×10⁻³¹×1.6×10⁻¹⁷) = √(2.92×10⁻⁴⁷) = 5.39×10⁻²⁴ kg·m·s⁻¹. λ = h/p = 6.63×10⁻³⁴/5.39×10⁻²⁴ ≈ 1.23×10⁻¹⁰ m.',bad:'KE = eV = 1.6×10⁻¹⁷ J. p = √(2mKE) = √(2×9.11×10⁻³¹×1.6×10⁻¹⁷) ≈ 5.39×10⁻²⁴. λ = h/p ≈ 6.63×10⁻³⁴/5.39×10⁻²⁴ ≈ 1.23×10⁻¹⁰ m.'},

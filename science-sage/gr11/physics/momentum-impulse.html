@@ -280,6 +280,17 @@
     24 000 = 2100×vf<br>
     vf = 24 000/2100 = 11.4 m·s⁻¹ East</div>
 
+    <h2>Worked example: A collision followed by a swing</h2>
+    <div class="callout">
+      <strong>Problem:</strong> A 0.01 kg pellet sticks in a hanging 1.99 kg block. Together they swing up to a height of 0.1 m. How fast was the pellet moving?<br>
+      <br>
+      Two different laws are needed. Work backwards from the swing.<br>
+      <strong>Swing:</strong> mechanical energy is conserved (Grade 10), so ½mv² = mgh and v = √(2gh).<br>
+      v = √(2 × 9.8 × 0.1) = 1.4 m·s⁻¹ just after the collision<br>
+      <strong>Collision:</strong> kinetic energy is lost, but momentum is conserved.<br>
+      0.01 × v<sub>i</sub> = (0.01 + 1.99) × 1.4, so v<sub>i</sub> = 280 m·s⁻¹
+    </div>
+
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — 2D Collisions</div>
       <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:8px">In a glancing (2D) collision, momentum is conserved independently in the x and y directions:</p>
@@ -423,10 +434,10 @@
       </div>
       <div class="q-card">
         <div class="q-num">IEB Question 2</div>
-        <div class="q-text">In a 2D collision, a 3 kg puck moving at 6 m·s⁻¹ North strikes a stationary 3 kg puck. After the collision, the first puck moves at 3 m·s⁻¹ West. Using conservation of momentum, the second puck's northward velocity is:</div>
+        <div class="q-text">In a 2D collision, a 3 kg puck moving at 6 m·s⁻¹ North strikes a stationary 6 kg puck. After the collision, the first puck moves at 3 m·s⁻¹ West. Using conservation of momentum, the second puck's northward velocity is:</div>
         <div class="mc-options">
-          <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">A</span>3 m·s⁻¹ North</button>
-          <button class="mc-opt" onclick="answer(this,'correct','IQ2')"><span class="opt-letter">B</span>6 m·s⁻¹ North</button>
+          <button class="mc-opt" onclick="answer(this,'correct','IQ2')"><span class="opt-letter">A</span>3 m·s⁻¹ North</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">B</span>6 m·s⁻¹ North</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">C</span>9 m·s⁻¹ North</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">D</span>0 m·s⁻¹</button>
         </div>
@@ -493,7 +504,7 @@
     Q5:{ok:'Correct! Total momentum before = 0 (system at rest). 0 = 0.01×400 + 5×v_gun → v_gun = −4/5 = −0.8 m·s⁻¹. Speed = 0.8 m·s⁻¹.',bad:'Conservation: 0 = m_bullet×v_bullet + m_gun×v_gun. 0 = 0.01×400 + 5×v → v = −0.8 m·s⁻¹.'},
     Q6:{ok:'Correct! Impulse = FΔt = Δp (fixed). A larger Δt means F is smaller — reducing the force on the passenger.',bad:'Airbags increase Δt. Since FΔt = Δp (Δp is fixed by the crash speed), increasing Δt decreases F.'},
     IQ1:{ok:'Correct! e = (v₂f−v₁f)/(v₁ᵢ−v₂ᵢ) = (3−1)/(4−0) = 2/4 = 0.5.',bad:'e = (v₂f−v₁f)/(v₁ᵢ−v₂ᵢ) = (3−1)/(4−0) = 2/4 = 0.5.'},
-    IQ2:{ok:'Correct! Northward: 3×6 = 3×0 + 3×v₂N → v₂N = 6 m·s⁻¹ North. (The first puck\'s northward momentum transfers fully.)',bad:'Apply conservation in y (North): 3×6 + 0 = 3×0 + 3×v₂N → v₂N = 6 m·s⁻¹ North.'},
+    IQ2:{ok:"Correct! North: 3 × 6 = 3 × 0 + 6 × v, so v = 3 m·s⁻¹ North. The first puck has no northward momentum left, so the second puck carries all of it.",bad:"North: 3 × 6 = 3 × 0 + 6 × v, so v = 3 m·s⁻¹ North. The first puck has no northward momentum left, so the second puck carries all of it."},
     Q7:{ok:'Correct! The change in momentum is the same in both cases: Δp = mΔv = 60×20 = 1 200 kg·m·s⁻¹. Without the crumple zone: F₁ = Δp/Δt = 1 200/0.08 = 15 000 N. With it: F₂ = 1 200/0.4 = 3 000 N. Comparing: F₁/F₂ = 15 000/3 000 = 5, so the crumple zone reduces the force to 1/5 of its original value — the same impulse spread over 5× the time means 1/5 the force.',bad:'Since J = FΔt = Δp is fixed by the crash (Δp = 60×20 = 1 200 kg·m·s⁻¹ either way), a longer collision time (0.4 s vs 0.08 s, a factor of 5) must correspond to a smaller average force — specifically 1/5 as large: F₁ = 1200/0.08 = 15 000 N, F₂ = 1200/0.4 = 3 000 N.'},
     Q8:{ok:'Correct! Work in two stages. First, the swing (energy conservation): all the KE just after impact converts to PE at the top, so ½(m₁+m₂)v² = (m₁+m₂)gh, giving v = √(2gh) = √(2×9.8×0.2) ≈ 1.98 m·s⁻¹. Second, the collision (momentum conservation, bullet embeds — perfectly inelastic): m_bullet×v_bullet = (m_bullet+m_block)×v, so v_bullet = (0.02+2)×1.98 ÷ 0.02 ≈ 200 m·s⁻¹. This "ballistic pendulum" problem combines two separate conservation laws — energy conservation cannot be used across the collision itself (KE is lost there), only across the swing that follows it.',bad:'This needs TWO steps. Step 1 — the swing obeys energy conservation (no collision losses here): v just after impact = √(2gh) = √(2×9.8×0.2) ≈ 1.98 m·s⁻¹. Step 2 — the collision itself obeys momentum conservation (energy IS lost here, so you cannot use energy conservation across the collision): m_bullet × v_bullet = (m_bullet + m_block) × 1.98, giving v_bullet = 2.02 × 1.98 ÷ 0.02 ≈ 200 m·s⁻¹.'},
   };

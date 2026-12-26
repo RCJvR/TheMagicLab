@@ -280,6 +280,17 @@
     24 000 = 2100×vf<br>
     vf = 24 000/2100 = 11,4 m·s⁻¹ Oos</div>
 
+    <h2>Uitgewerkte voorbeeld: 'n Botsing gevolg deur 'n swaai</h2>
+    <div class="callout">
+      <strong>Probleem:</strong> 'n Koeëltjie van 0,01 kg bly steek in 'n hangende blok van 1,99 kg. Saam swaai hulle op tot 'n hoogte van 0,1 m. Hoe vinnig het die koeëltjie beweeg?<br>
+      <br>
+      Twee verskillende wette is nodig. Werk terug vanaf die swaai.<br>
+      <strong>Swaai:</strong> meganiese energie bly behoue (Graad 10), dus ½mv² = mgh en v = √(2gh).<br>
+      v = √(2 × 9,8 × 0,1) = 1,4 m·s⁻¹ net na die botsing<br>
+      <strong>Botsing:</strong> kinetiese energie gaan verlore, maar momentum bly behoue.<br>
+      0,01 × v<sub>i</sub> = (0,01 + 1,99) × 1,4, dus is v<sub>i</sub> = 280 m·s⁻¹
+    </div>
+
     <div class="ieb-block">
       <div class="ieb-block-title">Verryking, buite die 2025 DBE- en IEB-vraestelle — 2D-botsings</div>
       <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:8px">In 'n skuins (2D) botsing word momentum onafhanklik behou in die x- en y-rigtings:</p>
@@ -423,10 +434,10 @@
       </div>
       <div class="q-card">
         <div class="q-num">IEB-vraag 2</div>
-        <div class="q-text">In 'n 2D-botsing tref 'n 3 kg skyf wat teen 6 m·s⁻¹ Noord beweeg 'n stilstaande 3 kg skyf. Na die botsing beweeg die eerste skyf teen 3 m·s⁻¹ Wes. Deur behoud van momentum te gebruik, is die tweede skyf se noordwaartse snelheid:</div>
+        <div class="q-text">In 'n 2D-botsing tref 'n 3 kg skyf wat teen 6 m·s⁻¹ Noord beweeg 'n stilstaande 6 kg skyf. Na die botsing beweeg die eerste skyf teen 3 m·s⁻¹ Wes. Deur behoud van momentum te gebruik, is die tweede skyf se noordwaartse snelheid:</div>
         <div class="mc-options">
-          <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">A</span>3 m·s⁻¹ Noord</button>
-          <button class="mc-opt" onclick="answer(this,'correct','IQ2')"><span class="opt-letter">B</span>6 m·s⁻¹ Noord</button>
+          <button class="mc-opt" onclick="answer(this,'correct','IQ2')"><span class="opt-letter">A</span>3 m·s⁻¹ Noord</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">B</span>6 m·s⁻¹ Noord</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">C</span>9 m·s⁻¹ Noord</button>
           <button class="mc-opt" onclick="answer(this,'wrong','IQ2')"><span class="opt-letter">D</span>0 m·s⁻¹</button>
         </div>
@@ -493,7 +504,7 @@
     Q5:{ok:'Korrek! Totale momentum voor = 0 (stelsel in rus). 0 = 0,01×400 + 5×v_geweer → v_geweer = −4/5 = −0,8 m·s⁻¹. Spoed = 0,8 m·s⁻¹.',bad:'Behoud: 0 = m_koeël×v_koeël + m_geweer×v_geweer. 0 = 0,01×400 + 5×v → v = −0,8 m·s⁻¹.'},
     Q6:{ok:'Korrek! Impuls = FΔt = Δp (vas). \'n Groter Δt beteken F is kleiner — wat die krag op die passasier verminder.',bad:'Lugsakke vermeerder Δt. Aangesien FΔt = Δp (Δp word deur die botsingspoed vasgestel), verminder \'n toename in Δt F.'},
     IQ1:{ok:'Korrek! e = (v₂f−v₁f)/(v₁ᵢ−v₂ᵢ) = (3−1)/(4−0) = 2/4 = 0.5.',bad:'e = (v₂f−v₁f)/(v₁ᵢ−v₂ᵢ) = (3−1)/(4−0) = 2/4 = 0.5.'},
-    IQ2:{ok:'Korrek! Noordwaarts: 3×6 = 3×0 + 3×v₂N → v₂N = 6 m·s⁻¹ Noord. (Die eerste skyf se noordwaartse momentum dra ten volle oor.)',bad:'Pas behoud toe in y (Noord): 3×6 + 0 = 3×0 + 3×v₂N → v₂N = 6 m·s⁻¹ Noord.'},
+    IQ2:{ok:"Korrek! Noord: 3 × 6 = 3 × 0 + 6 × v, dus is v = 3 m·s⁻¹ Noord. Die eerste skyf het geen noordwaartse momentum oor nie, dus dra die tweede skyf alles daarvan.",bad:"Noord: 3 × 6 = 3 × 0 + 6 × v, dus is v = 3 m·s⁻¹ Noord. Die eerste skyf het geen noordwaartse momentum oor nie, dus dra die tweede skyf alles daarvan."},
     Q7:{ok:'Korrek! Die verandering in momentum is dieselfde in beide gevalle: Δp = mΔv = 60×20 = 1 200 kg·m·s⁻¹. Sonder die frommelsone: F₁ = Δp/Δt = 1 200/0,08 = 15 000 N. Daarmee: F₂ = 1 200/0,4 = 3 000 N. Vergelyking: F₁/F₂ = 15 000/3 000 = 5, dus verminder die frommelsone die krag tot 1/5 van sy oorspronklike waarde — dieselfde impuls versprei oor 5× die tyd beteken 1/5 die krag.',bad:'Aangesien J = FΔt = Δp deur die botsing vasgestel word (Δp = 60×20 = 1 200 kg·m·s⁻¹ in albei gevalle), moet \'n langer botsingstyd (0,4 s teenoor 0,08 s, \'n faktor van 5) ooreenstem met \'n kleiner gemiddelde krag — spesifiek 1/5 so groot: F₁ = 1200/0,08 = 15 000 N, F₂ = 1200/0,4 = 3 000 N.'},
     Q8:{ok:'Korrek! Werk in twee stappe. Eerstens, die swaai (energiebehoud): al die KE net na impak skakel om na PE by die boonste punt, dus ½(m₁+m₂)v² = (m₁+m₂)gh, wat gee v = √(2gh) = √(2×9,8×0,2) ≈ 1,98 m·s⁻¹. Tweedens, die botsing (momentumbehoud, koeël nestel vas — volkome onelasties): m_koeël×v_koeël = (m_koeël+m_blok)×v, dus v_koeël = (0,02+2)×1,98 ÷ 0,02 ≈ 200 m·s⁻¹. Hierdie "ballistiese slinger"-probleem kombineer twee afsonderlike behoudswette — energiebehoud kan nie oor die botsing self gebruik word nie (KE word daar verloor), slegs oor die swaai wat daarna volg.',bad:'Dit vereis TWEE stappe. Stap 1 — die swaai gehoorsaam energiebehoud (geen botsingsverliese hier nie): v net na impak = √(2gh) = √(2×9,8×0,2) ≈ 1,98 m·s⁻¹. Stap 2 — die botsing self gehoorsaam momentumbehoud (energie WORD hier verloor, dus kan jy nie energiebehoud oor die botsing gebruik nie): m_koeël × v_koeël = (m_koeël + m_blok) × 1,98, wat gee v_koeël = 2,02 × 1,98 ÷ 0,02 ≈ 200 m·s⁻¹.'},
   };

@@ -264,6 +264,30 @@
       r = (ε − V<sub>terminaal</sub>)/I = (25,5 − 24)/3 = 1,5/3 = <strong>0,5 Ω</strong>
     </div>
 
+    <h2>Lees die emk en interne weerstand van 'n grafiek af</h2>
+    <p>Skryf V = ε − Ir as V = −rI + ε. Dit het die vorm y = mx + c, dus is 'n grafiek van terminale PV teenoor stroom 'n reguit lyn.</p>
+    <ul>
+      <li>Die y-afsnit is die emk, want daar vloei geen stroom nie.</li>
+      <li>Die gradiënt is −r.</li>
+    </ul>
+    <svg style="display:block;width:100%;max-width:340px;height:auto;margin:12px 0" viewBox="0 0 340 220" role="img" aria-label="Grafiek van terminale PV teenoor stroom: 'n reguit lyn vanaf 12 V by 0 A deur 10 V by 4 A"><path d="M50 15V180H325" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 45L290 105" stroke="#3b82f6" stroke-width="3"/><path d="M50 85H210V180" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 4"/><circle cx="50" cy="45" r="4" fill="#e07b1a"/><circle cx="210" cy="85" r="4" fill="#e07b1a"/><g font-family="inherit" font-size="14" fill="currentColor"><text x="22" y="50">12</text><text x="22" y="90">10</text><text x="34" y="195">0</text><text x="206" y="197">4</text><text x="8" y="14">V (V)</text><text x="285" y="197">I (A)</text><text x="62" y="38">emk</text></g></svg>
+    <div class="callout">
+      <strong>Voorbeeld:</strong> die y-afsnit is 12 V, dus is ε = 12 V.<br>
+      Gradiënt = (10 − 12) ÷ (4 − 0) = −0,5, dus is r = 0,5 Ω.<br>
+      Vir 'n terminale PV van 9 V: 9 = 12 − 0,5I, dus is I = 6 A.
+    </div>
+
+    <h2>Uitgewerkte Voorbeeld 3: Twee stelle lesings</h2>
+    <div class="callout">
+      <strong>Probleem:</strong> 'n Battery lewer 2 A deur 'n 5 Ω-weerstand en 4 A deur 'n 2 Ω-weerstand. Bepaal ε en r.<br>
+      <br>
+      Die emk en interne weerstand bly dieselfde, dus skryf ons ε = I(R + r) twee keer:<br>
+      ε = 2(5 + r) = 10 + 2r<br>
+      ε = 4(2 + r) = 8 + 4r<br>
+      Albei is gelyk aan ε, dus 10 + 2r = 8 + 4r. Dit gee r = 1 Ω.<br>
+      ε = 10 + 2(1) = 12 V. Toets: 8 + 4(1) = 12 V.
+    </div>
+
     <div class="ieb-block">
       <div class="ieb-block-title">Verryking, buite die 2025 DBE- en IEB-vraestelle — Multi-tak Kirchhoff-analise</div>
       <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px">IEB-stroombane het dikwels twee of meer lusse en veelvuldige onbekende strome. Pas KSpW toe op elke onafhanklike lus:</p>

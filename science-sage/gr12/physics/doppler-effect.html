@@ -254,6 +254,8 @@
       <strong>Memory tip:</strong> Motion that brings source and listener closer → f<sub>L</sub> increases. Motion that moves them apart → f<sub>L</sub> decreases.
     </div>
     <p>Standard value: <strong style="color:#93c5fd">speed of sound in air = 340 m·s⁻¹</strong> (at approximately 20°C).</p>
+    <p>If the source and the listener move in the same direction at the same speed, the distance between them stays the same. The listener then hears the source's own frequency. For example, when both move at 20 m·s⁻¹ with the source behind the listener:</p>
+    <div class="formula">f<sub>L</sub> = (340 − 20) ÷ (340 − 20) × f<sub>S</sub> = f<sub>S</sub></div>
 
     <h2>Moving Source Only (Listener Stationary)</h2>
     <p>If the listener is stationary (v<sub>L</sub> = 0):</p>
@@ -291,6 +293,17 @@
       <strong>Source receding:</strong> denominator uses +v<sub>S</sub><br>
       <strong>Listener moving toward source:</strong> numerator uses +v<sub>L</sub><br>
       f<sub>L</sub> = (340 + 5) / (340 + 20) × 500 = 345/360 × 500 = <strong>479.2 Hz</strong>
+    </div>
+
+    <h2>Worked Example 3: An echo</h2>
+    <div class="callout">
+      <strong>Problem:</strong> A car drives toward a cliff at 20 m·s⁻¹ and sounds its horn at 400 Hz. The speed of sound is 340 m·s⁻¹. What frequency does the driver hear in the echo?<br>
+      <br>
+      An echo needs two steps. The cliff first receives the sound, then sends it back.<br>
+      <strong>Step 1:</strong> the car is a source moving toward a stationary listener (the cliff).<br>
+      f = 340 ÷ (340 − 20) × 400 = 425 Hz<br>
+      <strong>Step 2:</strong> the cliff is now a stationary source of 425 Hz, and the driver is a listener moving toward it.<br>
+      f = (340 + 20) ÷ 340 × 425 = 450 Hz
     </div>
 
     <div class="ieb-block">
@@ -493,7 +506,7 @@
     Q2:{ok:'Correct! Listener receding: f_L = (v−v_L)/v × f_S = (340−34)/340 × 500 = 306/340 × 500 = 450 Hz.',bad:'Listener moving away: f_L = (v−v_L)/v × f_S = 306/340 × 500 = 450 Hz.'},
     Q3:{ok:'Correct! As the source moves toward the listener, wavefronts pile up in front — they are compressed, giving a shorter wavelength and higher frequency.',bad:'The source frequency is unchanged. Wavefronts compress ahead of the approaching source (shorter λ → higher f) and stretch behind it (longer λ → lower f).'},
     Q4:{ok:'Correct! Step 1: Frequency hitting wall = 340/(340−10)×80000 = 340/330×80000 ≈ 82 424 Hz. Step 2: Bat (moving toward wall) now acts as moving listener receiving reflected sound from stationary "source" (wall): f = (340+10)/340 × 82424 ≈ 84 848 Hz.',bad:'Two Doppler shifts: (1) bat approaching wall as source: f_wall = 340/330×80000 ≈ 82424 Hz. (2) Bat as listener approaching the reflected sound: f_bat = (340+10)/340×82424 ≈ 84848 Hz.'},
-    Q5:{ok:'Correct! Both cases give no relative motion (or zero net change in wavefront rate), so f_L = f_S. When both move at same speed same direction, v and v_S cancel: f_L = (v+0)/(v+0) × f_S... actually (v±v_L)/(v∓v_S) with same speed same direction gives (v−v_L)/(v−v_S) = (v−v)/(v−v) only if moving same direction same way — both stationary relative to each other too.',bad:'Both a stationary pair (v_L=v_S=0 gives f_L=f_S trivially) and both moving same direction same speed (net zero relative motion) give f_L = f_S.'},
+    Q5:{ok:"Correct! In A, the source and the listener move in the same direction at the same speed, so the distance between them stays the same. In B, neither moves. In both cases there is no relative motion, so f_L = f_S.",bad:"In A, the source and the listener move in the same direction at the same speed, so the distance between them stays the same. In B, neither moves. In both cases there is no relative motion, so f_L = f_S."},
     Q6:{ok:'Correct! Galaxy moving away → light wavefronts stretched → longer wavelength → redshift (shift toward red end of spectrum, lower frequency).',bad:'Source receding → wavelengths stretched → observed wavelength longer than emitted → redshift. Higher wavelength = lower frequency.'},
     IQ1:{ok:'Correct! Δλ = 689−656 = 33 nm. v = (Δλ/λ)×c = (33/656)×3×10⁸ = 0.0503×3×10⁸ ≈ 1.51×10⁷ m·s⁻¹.',bad:'Δλ/λ = 33/656 = 0.0503. v = 0.0503 × 3×10⁸ ≈ 1.51×10⁷ m·s⁻¹.'},
     Q7:{ok:'Correct! Both the source AND listener are moving toward each other, so BOTH effects apply together: f_L = (v+v_L)/(v−v_S) × f_S = (340+5)/(340−20) × 500 = 345/320 × 500 = 539.1 Hz ≈ 539 Hz.',bad:'This needs the GENERAL Doppler formula because both the car (source) and cyclist (listener) are moving toward each other at the same time: f_L = (v+v_L)/(v−v_S) × f_S = 345/320 × 500 ≈ 539 Hz. Using only one moving object and ignoring the other (531 Hz or 507 Hz) misses half of the effect — both motions increase the observed frequency here, since both are moving toward each other.'},

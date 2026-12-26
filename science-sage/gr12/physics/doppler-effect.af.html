@@ -254,6 +254,8 @@
       <strong>Geheue-wenk:</strong> Beweging wat die bron en luisteraar nader aan mekaar bring → f<sub>L</sub> neem toe. Beweging wat hulle verder van mekaar af beweeg → f<sub>L</sub> neem af.
     </div>
     <p>Standaardwaarde: <strong style="color:#93c5fd">spoed van klank in lug = 340 m·s⁻¹</strong> (by ongeveer 20°C).</p>
+    <p>As die bron en die luisteraar in dieselfde rigting teen dieselfde spoed beweeg, bly die afstand tussen hulle dieselfde. Die luisteraar hoor dan die bron se eie frekwensie. Byvoorbeeld, wanneer albei teen 20 m·s⁻¹ beweeg met die bron agter die luisteraar:</p>
+    <div class="formula">f<sub>L</sub> = (340 − 20) ÷ (340 − 20) × f<sub>S</sub> = f<sub>S</sub></div>
 
     <h2>Slegs Bewegende Bron (Luisteraar Stilstaande)</h2>
     <p>As die luisteraar stilstaan (v<sub>L</sub> = 0):</p>
@@ -291,6 +293,17 @@
       <strong>Bron beweeg weg:</strong> noemer gebruik +v<sub>S</sub><br>
       <strong>Luisteraar beweeg na die bron toe:</strong> teller gebruik +v<sub>L</sub><br>
       f<sub>L</sub> = (340 + 5) / (340 + 20) × 500 = 345/360 × 500 = <strong>479,2 Hz</strong>
+    </div>
+
+    <h2>Uitgewerkte Voorbeeld 3: 'n Eggo</h2>
+    <div class="callout">
+      <strong>Probleem:</strong> 'n Motor ry teen 20 m·s⁻¹ na 'n krans toe en blaas sy toeter teen 400 Hz. Die spoed van klank is 340 m·s⁻¹. Watter frekwensie hoor die bestuurder in die eggo?<br>
+      <br>
+      'n Eggo het twee stappe nodig. Die krans ontvang eers die klank en stuur dit dan terug.<br>
+      <strong>Stap 1:</strong> die motor is 'n bron wat na 'n stilstaande luisteraar (die krans) toe beweeg.<br>
+      f = 340 ÷ (340 − 20) × 400 = 425 Hz<br>
+      <strong>Stap 2:</strong> die krans is nou 'n stilstaande bron van 425 Hz, en die bestuurder is 'n luisteraar wat daarheen beweeg.<br>
+      f = (340 + 20) ÷ 340 × 425 = 450 Hz
     </div>
 
     <div class="ieb-block">
@@ -493,7 +506,7 @@
     Q2:{ok:"Reg! Luisteraar beweeg weg: f_L = (v−v_L)/v × f_S = (340−34)/340 × 500 = 306/340 × 500 = 450 Hz.",bad:"Luisteraar beweeg weg: f_L = (v−v_L)/v × f_S = 306/340 × 500 = 450 Hz."},
     Q3:{ok:"Reg! Soos die bron na die luisteraar toe beweeg, hoop golffronte voor dit op — hulle word saamgepers, wat 'n korter golflengte en hoër frekwensie gee.",bad:"Die bron se frekwensie bly onveranderd. Golffronte word voor die naderende bron saamgepers (korter λ → hoër f) en word agter dit uitgerek (langer λ → laer f)."},
     Q4:{ok:"Reg! Stap 1: Frekwensie wat die muur tref = 340/(340−10)×80000 = 340/330×80000 ≈ 82 424 Hz. Stap 2: Die vlermuis (wat na die muur toe beweeg) tree nou op as 'n bewegende luisteraar wat weerkaatste klank van die stilstaande \"bron\" (die muur) ontvang: f = (340+10)/340 × 82424 ≈ 84 848 Hz.",bad:"Twee Doppler-verskuiwings: (1) die vlermuis nader die muur as bron: f_muur = 340/330×80000 ≈ 82424 Hz. (2) Die vlermuis, as luisteraar, nader die weerkaatste klank: f_vlermuis = (340+10)/340×82424 ≈ 84848 Hz."},
-    Q5:{ok:"Reg! Albei gevalle het geen netto relatiewe beweging nie, dus f_L = f_S. Wanneer albei teen dieselfde spoed in dieselfde rigting beweeg, is dit ekwivalent aan geen relatiewe beweging nie — presies soos wanneer beide stilstaan.",bad:"Beide 'n stilstaande paar (v_L=v_S=0 gee vanselfsprekend f_L=f_S) en albei wat in dieselfde rigting teen dieselfde spoed beweeg (netto nul relatiewe beweging) gee f_L = f_S."},
+    Q5:{ok:"Korrek! In A beweeg die bron en die luisteraar in dieselfde rigting teen dieselfde spoed, dus bly die afstand tussen hulle dieselfde. In B beweeg nie een nie. In albei gevalle is daar geen relatiewe beweging nie, dus is f_L = f_S.",bad:"In A beweeg die bron en die luisteraar in dieselfde rigting teen dieselfde spoed, dus bly die afstand tussen hulle dieselfde. In B beweeg nie een nie. In albei gevalle is daar geen relatiewe beweging nie, dus is f_L = f_S."},
     Q6:{ok:"Reg! 'n Sterrestelsel wat wegbeweeg → liggolffronte word uitgerek → langer golflengte → rooiverskuiwing (verskuiwing na die rooi-kant van die spektrum, laer frekwensie).",bad:"Bron beweeg weg → golflengtes word uitgerek → waargenome golflengte langer as die uitgestraalde golflengte → rooiverskuiwing. Langer golflengte = laer frekwensie."},
     IQ1:{ok:"Reg! Δλ = 689−656 = 33 nm. v = (Δλ/λ)×c = (33/656)×3×10⁸ = 0.0503×3×10⁸ ≈ 1.51×10⁷ m·s⁻¹.",bad:"Δλ/λ = 33/656 = 0.0503. v = 0.0503 × 3×10⁸ ≈ 1.51×10⁷ m·s⁻¹."},
     Q7:{ok:"Reg! Beide die bron ÉN die luisteraar beweeg na mekaar toe, dus geld BEIDE effekte saam: f_L = (v+v_L)/(v−v_S) × f_S = (340+5)/(340−20) × 500 = 345/320 × 500 = 539,1 Hz ≈ 539 Hz.",bad:"Hiervoor is die ALGEMENE Doppler-formule nodig, aangesien beide die motor (bron) en die fietsryer (luisteraar) gelyktydig na mekaar toe beweeg: f_L = (v+v_L)/(v−v_S) × f_S = 345/320 × 500 ≈ 539 Hz. Om net een bewegende voorwerp te gebruik en die ander te ignoreer (531 Hz of 507 Hz), mis die helfte van die effek — albei bewegings verhoog hier die waargenome frekwensie, aangesien albei na mekaar toe beweeg."},

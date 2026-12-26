@@ -264,6 +264,30 @@
       r = (ε − V<sub>terminal</sub>)/I = (25.5 − 24)/3 = 1.5/3 = <strong>0.5 Ω</strong>
     </div>
 
+    <h2>Reading emf and internal resistance from a graph</h2>
+    <p>Write V = ε − Ir as V = −rI + ε. This has the form y = mx + c, so a graph of terminal PD against current is a straight line.</p>
+    <ul>
+      <li>The y-intercept is the emf, because no current flows there.</li>
+      <li>The gradient is −r.</li>
+    </ul>
+    <svg style="display:block;width:100%;max-width:340px;height:auto;margin:12px 0" viewBox="0 0 340 220" role="img" aria-label="Graph of terminal PD against current: a straight line from 12 V at 0 A through 10 V at 4 A"><path d="M50 15V180H325" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 45L290 105" stroke="#3b82f6" stroke-width="3"/><path d="M50 85H210V180" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 4"/><circle cx="50" cy="45" r="4" fill="#e07b1a"/><circle cx="210" cy="85" r="4" fill="#e07b1a"/><g font-family="inherit" font-size="14" fill="currentColor"><text x="22" y="50">12</text><text x="22" y="90">10</text><text x="34" y="195">0</text><text x="206" y="197">4</text><text x="8" y="14">V (V)</text><text x="285" y="197">I (A)</text><text x="62" y="38">emf</text></g></svg>
+    <div class="callout">
+      <strong>Example:</strong> the y-intercept is 12 V, so ε = 12 V.<br>
+      Gradient = (10 − 12) ÷ (4 − 0) = −0.5, so r = 0.5 Ω.<br>
+      For a terminal PD of 9 V: 9 = 12 − 0.5I, so I = 6 A.
+    </div>
+
+    <h2>Worked Example 3: Two sets of readings</h2>
+    <div class="callout">
+      <strong>Problem:</strong> A battery gives 2 A through a 5 Ω resistor and 4 A through a 2 Ω resistor. Find ε and r.<br>
+      <br>
+      The emf and internal resistance stay the same, so write ε = I(R + r) twice:<br>
+      ε = 2(5 + r) = 10 + 2r<br>
+      ε = 4(2 + r) = 8 + 4r<br>
+      Both equal ε, so 10 + 2r = 8 + 4r. This gives r = 1 Ω.<br>
+      ε = 10 + 2(1) = 12 V. Check: 8 + 4(1) = 12 V.
+    </div>
+
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Multi-branch Kirchhoff Analysis</div>
       <p style="font-size:13.5px;color:rgba(210,218,245,.78);line-height:1.8;margin-bottom:10px">IEB circuits often have two or more loops and multiple unknown currents. Apply KVL to each independent loop:</p>
