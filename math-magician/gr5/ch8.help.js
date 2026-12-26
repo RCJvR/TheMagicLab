@@ -4,14 +4,14 @@ MMHelp.add(5, 8, {
  "801": [
   [
    "R",
-   "i:3/8",
+   "i:5/6",
    "How many equal slices? How many are shaded?",
    "Hoeveel gelyke skywe? Hoeveel is ingekleur?",
    [
-    "8 equal slices, 3 shaded: 3/8"
+    "6 equal slices, 5 shaded: 5/6"
    ],
    [
-    "8 gelyke skywe, 3 ingekleur: 3/8"
+    "6 gelyke skywe, 5 ingekleur: 5/6"
    ]
   ],
   [
@@ -40,14 +40,14 @@ MMHelp.add(5, 8, {
   ],
   [
    "C",
-   "i:3/10",
+   "i:3/11",
    "How many parts are left?",
    "Hoeveel dele bly oor?",
    [
-    "10 − 7 = 3 → 3/10"
+    "11 − 8 = 3 → 3/11"
    ],
    [
-    "10 − 7 = 3 → 3/10"
+    "11 − 8 = 3 → 3/11"
    ]
   ],
   [
@@ -126,14 +126,14 @@ MMHelp.add(5, 8, {
   ],
   [
    "R",
-   "i:1",
-   "Take away one third from 1 1/3.",
-   "Trek een derde van 1 1/3 af.",
+   "i:3",
+   "Take away one third from 3 1/3.",
+   "Trek een derde van 3 1/3 af.",
    [
-    "1 1/3 − 1/3 = 1"
+    "3 1/3 − 1/3 = 3"
    ],
    [
-    "1 1/3 − 1/3 = 1"
+    "3 1/3 − 1/3 = 3"
    ]
   ],
   [
@@ -142,10 +142,10 @@ MMHelp.add(5, 8, {
    "5 fifths make 1 whole.",
    "5 vyfdes maak 1 heel.",
    [
-    "7/5 = 5/5 + 2/5 = 1 2/5"
+    "8/5 = 5/5 + 3/5 = 1 3/5"
    ],
    [
-    "7/5 = 5/5 + 2/5 = 1 2/5"
+    "8/5 = 5/5 + 3/5 = 1 3/5"
    ]
   ],
   [
@@ -212,26 +212,26 @@ MMHelp.add(5, 8, {
   ],
   [
    "R",
-   "i:4",
-   "Each third is cut into 2 sixths.",
-   "Elke derde word in 2 sesdes gesny.",
+   "i:8",
+   "Each fifth is cut into 2 tenths.",
+   "Elke vyfde word in 2 tiendes gesny.",
    [
-    "2 × 2 = 4 → 4/6"
+    "4 × 2 = 8 → 8/10"
    ],
    [
-    "2 × 2 = 4 → 4/6"
+    "4 × 2 = 8 → 8/10"
    ]
   ],
   [
    "R",
    "m4:2",
-   "Change the quarters to eighths.",
-   "Verander die kwarte na agstes.",
+   "Change the fifths to tenths.",
+   "Verander die vyfdes na tiendes.",
    [
-    "3/4 = 6/8 > 5/8"
+    "4/5 = 8/10 > 7/10"
    ],
    [
-    "3/4 = 6/8 > 5/8"
+    "4/5 = 8/10 > 7/10"
    ]
   ],
   [
@@ -252,10 +252,10 @@ MMHelp.add(5, 8, {
    "Change them all to twelfths.",
    "Verander hulle almal na twaalfdes.",
    [
-    "2/3 = 8/12; 5/6 = 10/12 → 7/12; 8/12; 10/12"
+    "1/2 = 6/12; 3/4 = 9/12 → 5/12; 6/12; 9/12"
    ],
    [
-    "2/3 = 8/12; 5/6 = 10/12 → 7/12; 8/12; 10/12"
+    "1/2 = 6/12; 3/4 = 9/12 → 5/12; 6/12; 9/12"
    ]
   ],
   [
@@ -298,14 +298,14 @@ MMHelp.add(5, 8, {
  "804": [
   [
    "R",
-   "i:6",
-   "Share 24 into 4 equal groups.",
-   "Deel 24 in 4 gelyke groepe.",
+   "i:7",
+   "Share 35 into 5 equal groups.",
+   "Deel 35 in 5 gelyke groepe.",
    [
-    "24 ÷ 4 = 6"
+    "35 ÷ 5 = 7"
    ],
    [
-    "24 ÷ 4 = 6"
+    "35 ÷ 5 = 7"
    ]
   ],
   [
@@ -322,14 +322,14 @@ MMHelp.add(5, 8, {
   ],
   [
    "C",
-   "i:3/4",
-   "Cut each pizza into 4 slices.",
-   "Sny elke pizza in 4 skywe.",
+   "i:5/6",
+   "Cut each pizza into 6 slices.",
+   "Sny elke pizza in 6 skywe.",
    [
-    "3 ÷ 4 = 3/4"
+    "5 ÷ 6 = 5/6"
    ],
    [
-    "3 ÷ 4 = 3/4"
+    "5 ÷ 6 = 5/6"
    ]
   ],
   [
@@ -346,14 +346,14 @@ MMHelp.add(5, 8, {
   ],
   [
    "R",
-   "i:12",
-   "There are 3 rows of 6.",
-   "Daar is 3 rye van 6.",
+   "i:15",
+   "There are 4 rows of 5.",
+   "Daar is 4 rye van 5.",
    [
-    "18 ÷ 3 = 6; 2 × 6 = 12"
+    "20 ÷ 4 = 5; 3 × 5 = 15"
    ],
    [
-    "18 ÷ 3 = 6; 2 × 6 = 12"
+    "20 ÷ 4 = 5; 3 × 5 = 15"
    ]
   ],
   [
@@ -370,14 +370,14 @@ MMHelp.add(5, 8, {
   ],
   [
    "C",
-   "i:15",
-   "1/8 of R40 is R5.",
-   "1/8 van R40 is R5.",
+   "i:35",
+   "1/6 of R42 is R7.",
+   "1/6 van R42 is R7.",
    [
-    "40 ÷ 8 = 5; 3 × 5 = 15"
+    "42 ÷ 6 = 7; 5 × 7 = 35"
    ],
    [
-    "40 ÷ 8 = 5; 3 × 5 = 15"
+    "42 ÷ 6 = 7; 5 × 7 = 35"
    ]
   ],
   [

@@ -21,14 +21,14 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "6 × 4 000 = ?",
-     "answer": "24 000",
+     "text": "9 × 3 000 = ?",
+     "answer": "27 000",
      "topic": "Vermenigvuldig met nulle"
     },
     {
      "type": "input",
-     "text": "30 × 40 = ?",
-     "answer": "1 200",
+     "text": "20 × 70 = ?",
+     "answer": "1 400",
      "topic": "Vermenigvuldig met nulle"
     },
     {
@@ -39,12 +39,12 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "mc",
-     "text": "Watter een is gelyk aan 50 × 600?",
+     "text": "Watter een is gelyk aan 40 × 500?",
      "options": [
-      "30 000",
-      "300 000",
-      "3 600",
-      "3 000"
+      "20 000",
+      "200 000",
+      "4 500",
+      "2 000"
      ],
      "answer": 0,
      "topic": "Vermenigvuldig met nulle"
@@ -57,8 +57,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "Verdubbel en halveer om 25 × 16 uit te werk.",
-     "answer": "400",
+     "text": "Verdubbel en halveer om 45 × 16 uit te werk.",
+     "answer": "720",
      "topic": "Vermenigvuldig met nulle"
     },
     {
@@ -77,7 +77,7 @@ MathMagician.registerChapter(3, {
    "lesson": {
     "heading": "Veelvoude en faktore van 2-syfergetalle",
     "sub": "Hoofstuk 3 · Onderwerp 2",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/nest-eggs.webp\" srcset=\"/assets/stickers/nest-eggs@2x.webp 2x\" alt=\"\"><p>Kan 24 eiers in gelyke rye gepak word? In rye van 6, ja: 4 rye. In rye van 5, nee: 4 eiers bly oor. Dus is 6 'n <strong>faktor</strong> van 24, en 5 nie.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Veelvoude en faktore</div><p>Die <strong>veelvoude</strong> van 12 is die antwoorde in die 12-maaltafel: 12, 24, 36, 48, 60, … 'n <strong>Faktor</strong> deel in 'n getal sonder dat iets oorbly. 6 is 'n faktor van 24, want <span class=\"math\">24 ÷ 6 = 4</span>.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Vind al die faktore van 24 in pare</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><span class=\"math\">1 × 24</span>, <span class=\"math\">2 × 12</span>, <span class=\"math\">3 × 8</span>, <span class=\"math\">4 × 6</span>. 5 werk nie, en ná 4 × 6 herhaal die pare.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Dus is die faktore van 24 <strong>1, 2, 3, 4, 6, 8, 12 en 24</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Gemeenskaplike veelvoud: 24 is 'n veelvoud van sowel 6 as 8 (en die kleinste een).</span></div></div><div class=\"g4-sim\" id=\"g5-s302\"><h4>🎮 Faktorreghoeke</h4><p class=\"how\">Pak die kolletjies in rye van dieselfde lengte. As hulle 'n volle reghoek maak sonder dat een oorbly, is die rylengte 'n faktor.</p><p class=\"g4-big\" data-k=\"task\" style=\"font-size:22px;margin:4px 0\"></p><div class=\"g4-row\"><input class=\"g4-input\" data-k=\"w\" inputmode=\"numeric\" aria-label=\"rylengte\" style=\"width:90px\"><button class=\"g4-btn\" data-k=\"try\">Probeer</button><button class=\"g4-btn ghost\" data-k=\"new\">Nog een</button></div><div class=\"g4-stage\"><svg data-k=\"svg\" viewBox=\"0 0 400 60\" role=\"img\" aria-label=\"kolletjies\"></svg></div><p data-k=\"found\" style=\"font-size:19px;margin:6px 0;min-height:26px\"></p><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num } = window.G4;\n  const svg = q(root, 'svg'), inp = q(root, 'w'), out = q(root, 'out'), found = q(root, 'found'), task = q(root, 'task');\n  const POOL = [12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 54, 60];\n  let n = 12, pairs = [], got = new Set();\n  function fresh() {\n    n = POOL[rnd(0, POOL.length - 1)];\n    pairs = []; for (let w = 1; w * w <= n; w++) if (n % w === 0) pairs.push(w);\n    got = new Set(); task.textContent = L.task(n); found.textContent = ''; svg.innerHTML = ''; inp.value = '';\n    out.className = 'g4-out'; out.innerHTML = L.ask(pairs.length);\n  }\n  function draw(w) {\n    const rows = Math.ceil(n / w), cols = w, gap = Math.min(30, 380 / Math.max(cols, 1), 200 / rows), r = Math.max(2.5, gap * 0.36);\n    let h = '';\n    for (let i = 0; i < n; i++) {\n      const x = 10 + gap / 2 + (i % cols) * gap, y = 10 + gap / 2 + Math.floor(i / cols) * gap;\n      const lone = n % w && Math.floor(i / cols) === rows - 1;\n      h += '<circle cx=\"' + x + '\" cy=\"' + y + '\" r=\"' + r + '\" fill=\"' + (lone ? '#f43f5e' : '#9ed43c') + '\"/>';\n    }\n    svg.setAttribute('viewBox', '0 0 400 ' + Math.max(60, rows * gap + 20));\n    svg.innerHTML = h;\n  }\n  function tryW() {\n    const w = num(inp.value);\n    if (w === null || w < 1 || w > n) { out.className = 'g4-out bad'; out.innerHTML = L.range(n); return; }\n    draw(w);\n    if (n % w) { out.className = 'g4-out bad'; out.innerHTML = L.no(w, Math.floor(n / w), n % w); return; }\n    const small = Math.min(w, n / w); got.add(small);\n    found.innerHTML = pairs.filter(p => got.has(p)).map(p => p + ' × ' + n / p).join('; ');\n    out.className = 'g4-out good';\n    out.innerHTML = got.size === pairs.length ? L.all(n, pairs.flatMap(p => p * p === n ? [p] : [p, n / p]).sort((x, y) => x - y).join(', ')) : L.yes(w, n / w, pairs.length - got.size);\n  }\n  root.addEventListener('click', e => {\n    const t = e.target.closest('button'); if (!t) return;\n    if (t.dataset.k === 'try') tryW(); else if (t.dataset.k === 'new') fresh();\n  });\n  root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === inp) tryW(); });\n  fresh();\n})(__rev({\"task\":{\"__fn\":\"n => 'Vind al die faktorpare van ' + n + '.'\"},\"ask\":{\"__fn\":\"c => 'Tik \\\\'n rylengte en tik op Probeer. ' + c + ' faktorpare is weggesteek.'\"},\"range\":{\"__fn\":\"n => 'Kies \\\\'n getal van 1 tot ' + n + '.'\"},\"no\":{\"__fn\":\"(w, r, left) => 'Rye van ' + w + ' laat ' + left + ' kolletjie' + (left === 1 ? '' : 's') + ' oor (rooi). ' + w + ' is nie \\\\'n faktor nie.'\"},\"yes\":{\"__fn\":\"(w, h, k) => '\\\\'n Volle reghoek: ' + w + ' × ' + h + '. ' + (k ? 'Nog ' + k + ' paar' + (k === 1 ? '' : 'e') + ' om te vind.' : '')\"},\"all\":{\"__fn\":\"(n, list) => 'Jy het hulle almal gevind! Die faktore van ' + n + ' is <b>' + list + '</b>.'\"}}), document.getElementById('g5-s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>1 is 'n faktor van elke getal, en elke getal is 'n faktor (en 'n veelvoud) van homself.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/nest-eggs.webp\" srcset=\"/assets/stickers/nest-eggs@2x.webp 2x\" alt=\"\"><p>Kan 24 eiers in gelyke rye gepak word? In rye van 6, ja: 4 rye. In rye van 5, nee: 4 eiers bly oor. Dus is 6 'n <strong>faktor</strong> van 24, en 5 nie.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Veelvoude en faktore</div><p>Die <strong>veelvoude</strong> van 12 is die antwoorde in die 12-maaltafel: 12, 24, 36, 48, 60, … 'n <strong>Faktor</strong> deel in 'n getal sonder dat iets oorbly. 6 is 'n faktor van 24, want <span class=\"math\">24 ÷ 6 = 4</span>.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Vind al die faktore van 24 in pare</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><span class=\"math\">1 × 24</span>, <span class=\"math\">2 × 12</span>, <span class=\"math\">3 × 8</span>, <span class=\"math\">4 × 6</span>. 5 werk nie, en ná 4 × 6 herhaal die pare.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Dus is die faktore van 24 <strong>1, 2, 3, 4, 6, 8, 12 en 24</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Gemeenskaplike veelvoud: 24 is 'n veelvoud van sowel 6 as 8 (en die kleinste een).</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Faktore van 16, en gemeenskaplike faktore van 16 en 24</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Die pare vir 16 is <span class=\"math\">1 × 16</span>, <span class=\"math\">2 × 8</span> en <span class=\"math\">4 × 4</span>. In 4 × 4 word die 4 twee keer gebruik, maar ons tel dit <strong>een keer</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>So 16 het 5 faktore: <strong>1, 2, 4, 8 en 16</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>'n <strong>Gemeenskaplike faktor</strong> is in albei lyste. Die faktore van 24 is 1, 2, 3, 4, 6, 8, 12 en 24, so die gemeenskaplike faktore van 16 en 24 is <strong>1, 2, 4 en 8</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s302\"><h4>🎮 Faktorreghoeke</h4><p class=\"how\">Pak die kolletjies in rye van dieselfde lengte. As hulle 'n volle reghoek maak sonder dat een oorbly, is die rylengte 'n faktor.</p><p class=\"g4-big\" data-k=\"task\" style=\"font-size:22px;margin:4px 0\"></p><div class=\"g4-row\"><input class=\"g4-input\" data-k=\"w\" inputmode=\"numeric\" aria-label=\"rylengte\" style=\"width:90px\"><button class=\"g4-btn\" data-k=\"try\">Probeer</button><button class=\"g4-btn ghost\" data-k=\"new\">Nog een</button></div><div class=\"g4-stage\"><svg data-k=\"svg\" viewBox=\"0 0 400 60\" role=\"img\" aria-label=\"kolletjies\"></svg></div><p data-k=\"found\" style=\"font-size:19px;margin:6px 0;min-height:26px\"></p><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num } = window.G4;\n  const svg = q(root, 'svg'), inp = q(root, 'w'), out = q(root, 'out'), found = q(root, 'found'), task = q(root, 'task');\n  const POOL = [12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 54, 60];\n  let n = 12, pairs = [], got = new Set();\n  function fresh() {\n    n = POOL[rnd(0, POOL.length - 1)];\n    pairs = []; for (let w = 1; w * w <= n; w++) if (n % w === 0) pairs.push(w);\n    got = new Set(); task.textContent = L.task(n); found.textContent = ''; svg.innerHTML = ''; inp.value = '';\n    out.className = 'g4-out'; out.innerHTML = L.ask(pairs.length);\n  }\n  function draw(w) {\n    const rows = Math.ceil(n / w), cols = w, gap = Math.min(30, 380 / Math.max(cols, 1), 200 / rows), r = Math.max(2.5, gap * 0.36);\n    let h = '';\n    for (let i = 0; i < n; i++) {\n      const x = 10 + gap / 2 + (i % cols) * gap, y = 10 + gap / 2 + Math.floor(i / cols) * gap;\n      const lone = n % w && Math.floor(i / cols) === rows - 1;\n      h += '<circle cx=\"' + x + '\" cy=\"' + y + '\" r=\"' + r + '\" fill=\"' + (lone ? '#f43f5e' : '#9ed43c') + '\"/>';\n    }\n    svg.setAttribute('viewBox', '0 0 400 ' + Math.max(60, rows * gap + 20));\n    svg.innerHTML = h;\n  }\n  function tryW() {\n    const w = num(inp.value);\n    if (w === null || w < 1 || w > n) { out.className = 'g4-out bad'; out.innerHTML = L.range(n); return; }\n    draw(w);\n    if (n % w) { out.className = 'g4-out bad'; out.innerHTML = L.no(w, Math.floor(n / w), n % w); return; }\n    const small = Math.min(w, n / w); got.add(small);\n    found.innerHTML = pairs.filter(p => got.has(p)).map(p => p + ' × ' + n / p).join('; ');\n    out.className = 'g4-out good';\n    out.innerHTML = got.size === pairs.length ? L.all(n, pairs.flatMap(p => p * p === n ? [p] : [p, n / p]).sort((x, y) => x - y).join(', ')) : L.yes(w, n / w, pairs.length - got.size);\n  }\n  root.addEventListener('click', e => {\n    const t = e.target.closest('button'); if (!t) return;\n    if (t.dataset.k === 'try') tryW(); else if (t.dataset.k === 'new') fresh();\n  });\n  root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === inp) tryW(); });\n  fresh();\n})(__rev({\"task\":{\"__fn\":\"n => 'Vind al die faktorpare van ' + n + '.'\"},\"ask\":{\"__fn\":\"c => 'Tik \\\\'n rylengte en tik op Probeer. ' + c + ' faktorpare is weggesteek.'\"},\"range\":{\"__fn\":\"n => 'Kies \\\\'n getal van 1 tot ' + n + '.'\"},\"no\":{\"__fn\":\"(w, r, left) => 'Rye van ' + w + ' laat ' + left + ' kolletjie' + (left === 1 ? '' : 's') + ' oor (rooi). ' + w + ' is nie \\\\'n faktor nie.'\"},\"yes\":{\"__fn\":\"(w, h, k) => '\\\\'n Volle reghoek: ' + w + ' × ' + h + '. ' + (k ? 'Nog ' + k + ' paar' + (k === 1 ? '' : 'e') + ' om te vind.' : '')\"},\"all\":{\"__fn\":\"(n, list) => 'Jy het hulle almal gevind! Die faktore van ' + n + ' is <b>' + list + '</b>.'\"}}), document.getElementById('g5-s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>1 is 'n faktor van elke getal, en elke getal is 'n faktor (en 'n veelvoud) van homself.</span></div>"
    },
    "questions": [
     {
@@ -136,8 +136,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "Wat is die kleinste getal wat 'n veelvoud van sowel 6 as 8 is?",
-     "answer": "24",
+     "text": "Wat is die kleinste getal wat 'n veelvoud van sowel 6 as 9 is?",
+     "answer": "18",
      "topic": "Veelvoude en faktore"
     },
     {
@@ -173,8 +173,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "34 × 26 = ?",
-     "answer": "884",
+     "text": "43 × 27 = ?",
+     "answer": "1 161",
      "topic": "2-syfer × 2-syfer"
     },
     {
@@ -203,8 +203,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "2 × 37 × 5 = ?",
-     "answer": "370",
+     "text": "5 × 64 × 2 = ?",
+     "answer": "640",
      "topic": "2-syfer × 2-syfer"
     },
     {
@@ -240,8 +240,8 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "648 ÷ 6 = ?",
-     "answer": "108",
+     "text": "856 ÷ 8 = ?",
+     "answer": "107",
      "topic": "Deling met res"
     },
     {
@@ -252,12 +252,12 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "mc",
-     "text": "157 ÷ 4 = ?",
+     "text": "193 ÷ 5 = ?",
      "options": [
-      "39",
-      "40 res 3",
-      "39 res 1",
-      "38 res 5"
+      "38",
+      "39 res 2",
+      "38 res 3",
+      "37 res 8"
      ],
      "answer": 2,
      "topic": "Deling met res"
@@ -313,23 +313,23 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "6 leerders deel 96 lekkers gelykop. Hoeveel lekkers kry elke leerder?",
-     "answer": "16",
+     "text": "7 leerders deel 98 lekkers gelykop. Hoeveel lekkers kry elke leerder?",
+     "answer": "14",
      "topic": "Woordprobleme"
     },
     {
      "type": "input",
-     "text": "Appels kos R4 elk. Hoeveel kos 75 appels?",
-     "answer": "R300",
+     "text": "Lemoene kos R6 elk. Hoeveel kos 45 lemoene?",
+     "answer": "R270",
      "topic": "Woordprobleme"
     },
     {
      "type": "mc",
-     "text": "50 leerders gaan op 'n uitstappie. 'n Minibus neem 12 leerders. Hoeveel minibusse is nodig?",
+     "text": "80 leerders gaan op 'n uitstappie. 'n Minibus neem 15 leerders. Hoeveel minibusse is nodig?",
      "options": [
-      "4",
       "5",
       "6",
+      "7",
       "2"
      ],
      "answer": 1,
@@ -349,8 +349,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "In 'n klas is daar 3 dogters vir elke 2 seuns. Daar is 12 seuns. Hoeveel dogters is daar?",
-     "answer": "18",
+     "text": "In 'n klas is daar 4 dogters vir elke 3 seuns. Daar is 15 seuns. Hoeveel dogters is daar?",
+     "answer": "20",
      "topic": "Woordprobleme"
     },
     {

@@ -15,8 +15,8 @@ MathMagician.registerChapter(9, {
    "questions": [
     {
      "type": "input",
-     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>8</span></span> + <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>8</span></span> = ? (Type it like 2/5.)",
-     "answer": "7/8",
+     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>7</span></span> + <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>7</span></span> = ? (Type it like 2/5.)",
+     "answer": "6/7",
      "topic": "Adding fractions"
     },
     {
@@ -27,18 +27,18 @@ MathMagician.registerChapter(9, {
     },
     {
      "type": "input",
-     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>5</span></span> + <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>5</span></span> = ? (Type it like 2 1/4.)",
-     "answer": "1 1/5",
+     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>9</span></span> + <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">7</span><span>9</span></span> = ? (Type it like 2 1/4.)",
+     "answer": "1 2/9",
      "topic": "Adding fractions"
     },
     {
      "type": "mc",
-     "text": "Lebo says <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>4</span></span> + <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>4</span></span> = <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>8</span></span>. What is wrong?",
+     "text": "Lebo says <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>5</span></span> + <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>5</span></span> = <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>10</span></span>. What is wrong?",
      "options": [
       "She added the denominators too.",
       "Nothing: she is right.",
-      "The answer should be 3/16.",
-      "The answer should be 2/4."
+      "The answer should be 3/25.",
+      "The answer should be 2/5."
      ],
      "answer": 0,
      "topic": "Adding fractions"
@@ -88,25 +88,22 @@ MathMagician.registerChapter(9, {
    "questions": [
     {
      "type": "input",
-     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">7</span><span>8</span></span> − <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>8</span></span> = ? (Type it like 2/5.)",
-     "answer": "4/8",
-     "altAnswers": [
-      "1/2"
-     ],
+     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">10</span><span>11</span></span> − <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>11</span></span> = ? (Type it like 2/5.)",
+     "answer": "6/11",
      "topic": "Subtracting fractions"
     },
     {
      "type": "input",
-     "text": "1 − <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>8</span></span> = ? (Type it like 2/5.)",
-     "answer": "5/8",
+     "text": "1 − <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>7</span></span> = ? (Type it like 2/5.)",
+     "answer": "3/7",
      "topic": "Subtracting fractions"
     },
     {
      "type": "input",
-     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">9</span><span>10</span></span> − <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>10</span></span> = ? (Type it like 2/5.)",
-     "answer": "5/10",
+     "text": "<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">7</span><span>9</span></span> − <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>9</span></span> = ? (Type it like 2/5.)",
+     "answer": "6/9",
      "altAnswers": [
-      "1/2"
+      "2/3"
      ],
      "topic": "Subtracting fractions"
     },
@@ -130,10 +127,10 @@ MathMagician.registerChapter(9, {
     },
     {
      "type": "input",
-     "text": "A bottle is <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">5</span><span>6</span></span> full. Then <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>6</span></span> of the bottle is poured out. How full is it now? (Type it like 2/5.)",
-     "answer": "3/6",
+     "text": "A water tank is <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">7</span><span>8</span></span> full. Then <span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">5</span><span>8</span></span> of the tank is used. How full is it now? (Type it like 2/5.)",
+     "answer": "2/8",
      "altAnswers": [
-      "1/2"
+      "1/4"
      ],
      "topic": "Subtracting fractions"
     },
@@ -164,8 +161,8 @@ MathMagician.registerChapter(9, {
    "questions": [
     {
      "type": "input",
-     "text": "<span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">1</span><span>5</span></span></span> + <span style=\"white-space:nowrap;font-weight:800\">1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>5</span></span></span> = ? (Type it like 2 1/4.)",
-     "answer": "3 4/5",
+     "text": "<span style=\"white-space:nowrap;font-weight:800\">4<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>7</span></span></span> + <span style=\"white-space:nowrap;font-weight:800\">1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>7</span></span></span> = ? (Type it like 2 1/4.)",
+     "answer": "5 5/7",
      "topic": "Adding mixed numbers"
     },
     {
@@ -176,8 +173,8 @@ MathMagician.registerChapter(9, {
     },
     {
      "type": "input",
-     "text": "<span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>5</span></span></span> + <span style=\"white-space:nowrap;font-weight:800\">3<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>5</span></span></span> = ? (Type it like 2 1/4.)",
-     "answer": "6 2/5",
+     "text": "<span style=\"white-space:nowrap;font-weight:800\">3<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>7</span></span></span> + <span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">5</span><span>7</span></span></span> = ? (Type it like 2 1/4.)",
+     "answer": "6 2/7",
      "topic": "Adding mixed numbers"
     },
     {
@@ -203,8 +200,8 @@ MathMagician.registerChapter(9, {
     },
     {
      "type": "input",
-     "text": "<span style=\"white-space:nowrap;font-weight:800\">1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">5</span><span>6</span></span></span> + <span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">5</span><span>6</span></span></span> = ? (Type it like 2 1/4.)",
-     "answer": "4 4/6",
+     "text": "<span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">7</span><span>9</span></span></span> + <span style=\"white-space:nowrap;font-weight:800\">1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">8</span><span>9</span></span></span> = ? (Type it like 2 1/4.)",
+     "answer": "4 6/9",
      "altAnswers": [
       "4 2/3"
      ],
@@ -246,8 +243,8 @@ MathMagician.registerChapter(9, {
    "questions": [
     {
      "type": "input",
-     "text": "<span style=\"white-space:nowrap;font-weight:800\">4<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">5</span><span>7</span></span></span> − <span style=\"white-space:nowrap;font-weight:800\">1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>7</span></span></span> = ? (Type it like 2 1/4.)",
-     "answer": "3 3/7",
+     "text": "<span style=\"white-space:nowrap;font-weight:800\">6<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">7</span><span>9</span></span></span> − <span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>9</span></span></span> = ? (Type it like 2 1/4.)",
+     "answer": "4 4/9",
      "topic": "Subtracting mixed numbers"
     },
     {
@@ -258,14 +255,14 @@ MathMagician.registerChapter(9, {
     },
     {
      "type": "input",
-     "text": "<span style=\"white-space:nowrap;font-weight:800\">6<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>5</span></span></span> − <span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">4</span><span>5</span></span></span> = ? (Type it like 2 1/4.)",
-     "answer": "3 4/5",
+     "text": "<span style=\"white-space:nowrap;font-weight:800\">5<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">2</span><span>7</span></span></span> − <span style=\"white-space:nowrap;font-weight:800\">1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">6</span><span>7</span></span></span> = ? (Type it like 2 1/4.)",
+     "answer": "3 3/7",
      "topic": "Subtracting mixed numbers"
     },
     {
      "type": "input",
-     "text": "5 − <span style=\"white-space:nowrap;font-weight:800\">1<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">3</span><span>8</span></span></span> = ? (Type it like 2 1/4.)",
-     "answer": "3 5/8",
+     "text": "6 − <span style=\"white-space:nowrap;font-weight:800\">2<span style=\"display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-weight:800;margin:0 2px\"><span style=\"border-bottom:2px solid currentColor;padding:0 3px\">5</span><span>9</span></span></span> = ? (Type it like 2 1/4.)",
+     "answer": "3 4/9",
      "topic": "Subtracting mixed numbers"
     },
     {

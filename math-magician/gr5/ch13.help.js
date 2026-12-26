@@ -142,22 +142,22 @@ MMHelp.add(5, 13, {
    "Is the blue shape a mirror image?",
    "Is die blou vorm 'n spieëlbeeld?",
    [
-    "It is flipped left to right: a reflection."
+    "It is flipped from top to bottom, over a mirror line that goes across: a reflection."
    ],
    [
-    "Dit is van links na regs omgekeer: 'n refleksie."
+    "Dit is van bo na onder omgekeer, oor 'n spieëllyn wat dwars loop: 'n refleksie."
    ]
   ],
   [
    "C",
    "m4:2",
-   "Turn the page upside down.",
-   "Draai die bladsy onderstebo.",
+   "Turn the page a quarter turn.",
+   "Draai die bladsy 'n kwartdraai.",
    [
-    "It is upside down but not a mirror image: a half turn."
+    "It lies on its side but is not a mirror image: a quarter turn."
    ],
    [
-    "Dit is onderstebo maar nie 'n spieëlbeeld nie: 'n halwe draai."
+    "Dit lê op sy sy maar is nie 'n spieëlbeeld nie: 'n kwartdraai."
    ]
   ],
   [
@@ -302,10 +302,10 @@ MMHelp.add(5, 13, {
    "Letter first, then number.",
    "Eers die letter, dan die getal.",
    [
-    "E, 4 → E4"
+    "F, 2 → F2"
    ],
    [
-    "E, 4 → E4"
+    "F, 2 → F2"
    ]
   ],
   [
@@ -322,14 +322,14 @@ MMHelp.add(5, 13, {
   ],
   [
    "R",
-   "i:2",
-   "East is to the right: C, D, …",
-   "Oos is na regs: C, D, …",
+   "i:3",
+   "West is to the left: E, D, …",
+   "Wes is na links: E, D, …",
    [
-    "B2 → C2 → D2 → E2"
+    "F3 → E3 → D3 → C3 → B3"
    ],
    [
-    "B2 → C2 → D2 → E2"
+    "F3 → E3 → D3 → C3 → B3"
    ]
   ],
   [

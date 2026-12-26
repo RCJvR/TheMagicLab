@@ -21,14 +21,14 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "6 × 4 000 = ?",
-     "answer": "24 000",
+     "text": "9 × 3 000 = ?",
+     "answer": "27 000",
      "topic": "Multiplying with zeros"
     },
     {
      "type": "input",
-     "text": "30 × 40 = ?",
-     "answer": "1 200",
+     "text": "20 × 70 = ?",
+     "answer": "1 400",
      "topic": "Multiplying with zeros"
     },
     {
@@ -39,12 +39,12 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "mc",
-     "text": "Which is equal to 50 × 600?",
+     "text": "Which is equal to 40 × 500?",
      "options": [
-      "30 000",
-      "300 000",
-      "3 600",
-      "3 000"
+      "20 000",
+      "200 000",
+      "4 500",
+      "2 000"
      ],
      "answer": 0,
      "topic": "Multiplying with zeros"
@@ -57,8 +57,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "Double and halve to work out 25 × 16.",
-     "answer": "400",
+     "text": "Double and halve to work out 45 × 16.",
+     "answer": "720",
      "topic": "Multiplying with zeros"
     },
     {
@@ -77,7 +77,7 @@ MathMagician.registerChapter(3, {
    "lesson": {
     "heading": "Multiples and factors of 2-digit numbers",
     "sub": "Chapter 3 · Topic 2",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/nest-eggs.webp\" srcset=\"/assets/stickers/nest-eggs@2x.webp 2x\" alt=\"\"><p>Can 24 eggs be packed in equal rows? In rows of 6, yes: 4 rows. In rows of 5, no: 4 eggs are left over. So 6 is a <strong>factor</strong> of 24, and 5 is not.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Multiples and factors</div><p>The <strong>multiples</strong> of 12 are the answers in the 12 times table: 12, 24, 36, 48, 60, … A <strong>factor</strong> divides into a number with nothing left over. 6 is a factor of 24 because <span class=\"math\">24 ÷ 6 = 4</span>.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Find all the factors of 24 in pairs</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><span class=\"math\">1 × 24</span>, <span class=\"math\">2 × 12</span>, <span class=\"math\">3 × 8</span>, <span class=\"math\">4 × 6</span>. 5 does not work, and after 4 × 6 the pairs repeat.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>So the factors of 24 are <strong>1, 2, 3, 4, 6, 8, 12 and 24</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Common multiple: 24 is a multiple of both 6 and 8 (and the smallest one).</span></div></div><div class=\"g4-sim\" id=\"g5-s302\"><h4>🎮 Factor Rectangles</h4><p class=\"how\">Put the dots in rows of the same length. If they make a full rectangle with none left over, the row length is a factor.</p><p class=\"g4-big\" data-k=\"task\" style=\"font-size:22px;margin:4px 0\"></p><div class=\"g4-row\"><input class=\"g4-input\" data-k=\"w\" inputmode=\"numeric\" aria-label=\"row length\" style=\"width:90px\"><button class=\"g4-btn\" data-k=\"try\">Try</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-stage\"><svg data-k=\"svg\" viewBox=\"0 0 400 60\" role=\"img\" aria-label=\"dots\"></svg></div><p data-k=\"found\" style=\"font-size:19px;margin:6px 0;min-height:26px\"></p><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num } = window.G4;\n  const svg = q(root, 'svg'), inp = q(root, 'w'), out = q(root, 'out'), found = q(root, 'found'), task = q(root, 'task');\n  const POOL = [12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 54, 60];\n  let n = 12, pairs = [], got = new Set();\n  function fresh() {\n    n = POOL[rnd(0, POOL.length - 1)];\n    pairs = []; for (let w = 1; w * w <= n; w++) if (n % w === 0) pairs.push(w);\n    got = new Set(); task.textContent = L.task(n); found.textContent = ''; svg.innerHTML = ''; inp.value = '';\n    out.className = 'g4-out'; out.innerHTML = L.ask(pairs.length);\n  }\n  function draw(w) {\n    const rows = Math.ceil(n / w), cols = w, gap = Math.min(30, 380 / Math.max(cols, 1), 200 / rows), r = Math.max(2.5, gap * 0.36);\n    let h = '';\n    for (let i = 0; i < n; i++) {\n      const x = 10 + gap / 2 + (i % cols) * gap, y = 10 + gap / 2 + Math.floor(i / cols) * gap;\n      const lone = n % w && Math.floor(i / cols) === rows - 1;\n      h += '<circle cx=\"' + x + '\" cy=\"' + y + '\" r=\"' + r + '\" fill=\"' + (lone ? '#f43f5e' : '#9ed43c') + '\"/>';\n    }\n    svg.setAttribute('viewBox', '0 0 400 ' + Math.max(60, rows * gap + 20));\n    svg.innerHTML = h;\n  }\n  function tryW() {\n    const w = num(inp.value);\n    if (w === null || w < 1 || w > n) { out.className = 'g4-out bad'; out.innerHTML = L.range(n); return; }\n    draw(w);\n    if (n % w) { out.className = 'g4-out bad'; out.innerHTML = L.no(w, Math.floor(n / w), n % w); return; }\n    const small = Math.min(w, n / w); got.add(small);\n    found.innerHTML = pairs.filter(p => got.has(p)).map(p => p + ' × ' + n / p).join('; ');\n    out.className = 'g4-out good';\n    out.innerHTML = got.size === pairs.length ? L.all(n, pairs.flatMap(p => p * p === n ? [p] : [p, n / p]).sort((x, y) => x - y).join(', ')) : L.yes(w, n / w, pairs.length - got.size);\n  }\n  root.addEventListener('click', e => {\n    const t = e.target.closest('button'); if (!t) return;\n    if (t.dataset.k === 'try') tryW(); else if (t.dataset.k === 'new') fresh();\n  });\n  root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === inp) tryW(); });\n  fresh();\n})(__rev({\"task\":{\"__fn\":\"n => 'Find all the factor pairs of ' + n + '.'\"},\"ask\":{\"__fn\":\"c => 'Type a row length and tap Try. ' + c + ' factor pairs are hiding.'\"},\"range\":{\"__fn\":\"n => 'Choose a number from 1 to ' + n + '.'\"},\"no\":{\"__fn\":\"(w, r, left) => 'Rows of ' + w + ' leave ' + left + ' dot' + (left === 1 ? '' : 's') + ' over (red). ' + w + ' is not a factor.'\"},\"yes\":{\"__fn\":\"(w, h, k) => 'A full rectangle: ' + w + ' × ' + h + '. ' + (k ? k + ' more pair' + (k === 1 ? '' : 's') + ' to find.' : '')\"},\"all\":{\"__fn\":\"(n, list) => 'You found them all! The factors of ' + n + ' are <b>' + list + '</b>.'\"}}), document.getElementById('g5-s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>1 is a factor of every number, and every number is a factor (and a multiple) of itself.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/nest-eggs.webp\" srcset=\"/assets/stickers/nest-eggs@2x.webp 2x\" alt=\"\"><p>Can 24 eggs be packed in equal rows? In rows of 6, yes: 4 rows. In rows of 5, no: 4 eggs are left over. So 6 is a <strong>factor</strong> of 24, and 5 is not.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Multiples and factors</div><p>The <strong>multiples</strong> of 12 are the answers in the 12 times table: 12, 24, 36, 48, 60, … A <strong>factor</strong> divides into a number with nothing left over. 6 is a factor of 24 because <span class=\"math\">24 ÷ 6 = 4</span>.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Find all the factors of 24 in pairs</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><span class=\"math\">1 × 24</span>, <span class=\"math\">2 × 12</span>, <span class=\"math\">3 × 8</span>, <span class=\"math\">4 × 6</span>. 5 does not work, and after 4 × 6 the pairs repeat.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>So the factors of 24 are <strong>1, 2, 3, 4, 6, 8, 12 and 24</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Common multiple: 24 is a multiple of both 6 and 8 (and the smallest one).</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Factors of 16, and common factors of 16 and 24</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>The pairs for 16 are <span class=\"math\">1 × 16</span>, <span class=\"math\">2 × 8</span> and <span class=\"math\">4 × 4</span>. In 4 × 4 the 4 is used twice, but we count it <strong>once</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>So 16 has 5 factors: <strong>1, 2, 4, 8 and 16</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>A <strong>common factor</strong> is in both lists. The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24, so the common factors of 16 and 24 are <strong>1, 2, 4 and 8</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s302\"><h4>🎮 Factor Rectangles</h4><p class=\"how\">Put the dots in rows of the same length. If they make a full rectangle with none left over, the row length is a factor.</p><p class=\"g4-big\" data-k=\"task\" style=\"font-size:22px;margin:4px 0\"></p><div class=\"g4-row\"><input class=\"g4-input\" data-k=\"w\" inputmode=\"numeric\" aria-label=\"row length\" style=\"width:90px\"><button class=\"g4-btn\" data-k=\"try\">Try</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-stage\"><svg data-k=\"svg\" viewBox=\"0 0 400 60\" role=\"img\" aria-label=\"dots\"></svg></div><p data-k=\"found\" style=\"font-size:19px;margin:6px 0;min-height:26px\"></p><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num } = window.G4;\n  const svg = q(root, 'svg'), inp = q(root, 'w'), out = q(root, 'out'), found = q(root, 'found'), task = q(root, 'task');\n  const POOL = [12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 54, 60];\n  let n = 12, pairs = [], got = new Set();\n  function fresh() {\n    n = POOL[rnd(0, POOL.length - 1)];\n    pairs = []; for (let w = 1; w * w <= n; w++) if (n % w === 0) pairs.push(w);\n    got = new Set(); task.textContent = L.task(n); found.textContent = ''; svg.innerHTML = ''; inp.value = '';\n    out.className = 'g4-out'; out.innerHTML = L.ask(pairs.length);\n  }\n  function draw(w) {\n    const rows = Math.ceil(n / w), cols = w, gap = Math.min(30, 380 / Math.max(cols, 1), 200 / rows), r = Math.max(2.5, gap * 0.36);\n    let h = '';\n    for (let i = 0; i < n; i++) {\n      const x = 10 + gap / 2 + (i % cols) * gap, y = 10 + gap / 2 + Math.floor(i / cols) * gap;\n      const lone = n % w && Math.floor(i / cols) === rows - 1;\n      h += '<circle cx=\"' + x + '\" cy=\"' + y + '\" r=\"' + r + '\" fill=\"' + (lone ? '#f43f5e' : '#9ed43c') + '\"/>';\n    }\n    svg.setAttribute('viewBox', '0 0 400 ' + Math.max(60, rows * gap + 20));\n    svg.innerHTML = h;\n  }\n  function tryW() {\n    const w = num(inp.value);\n    if (w === null || w < 1 || w > n) { out.className = 'g4-out bad'; out.innerHTML = L.range(n); return; }\n    draw(w);\n    if (n % w) { out.className = 'g4-out bad'; out.innerHTML = L.no(w, Math.floor(n / w), n % w); return; }\n    const small = Math.min(w, n / w); got.add(small);\n    found.innerHTML = pairs.filter(p => got.has(p)).map(p => p + ' × ' + n / p).join('; ');\n    out.className = 'g4-out good';\n    out.innerHTML = got.size === pairs.length ? L.all(n, pairs.flatMap(p => p * p === n ? [p] : [p, n / p]).sort((x, y) => x - y).join(', ')) : L.yes(w, n / w, pairs.length - got.size);\n  }\n  root.addEventListener('click', e => {\n    const t = e.target.closest('button'); if (!t) return;\n    if (t.dataset.k === 'try') tryW(); else if (t.dataset.k === 'new') fresh();\n  });\n  root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === inp) tryW(); });\n  fresh();\n})(__rev({\"task\":{\"__fn\":\"n => 'Find all the factor pairs of ' + n + '.'\"},\"ask\":{\"__fn\":\"c => 'Type a row length and tap Try. ' + c + ' factor pairs are hiding.'\"},\"range\":{\"__fn\":\"n => 'Choose a number from 1 to ' + n + '.'\"},\"no\":{\"__fn\":\"(w, r, left) => 'Rows of ' + w + ' leave ' + left + ' dot' + (left === 1 ? '' : 's') + ' over (red). ' + w + ' is not a factor.'\"},\"yes\":{\"__fn\":\"(w, h, k) => 'A full rectangle: ' + w + ' × ' + h + '. ' + (k ? k + ' more pair' + (k === 1 ? '' : 's') + ' to find.' : '')\"},\"all\":{\"__fn\":\"(n, list) => 'You found them all! The factors of ' + n + ' are <b>' + list + '</b>.'\"}}), document.getElementById('g5-s302')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>1 is a factor of every number, and every number is a factor (and a multiple) of itself.</span></div>"
    },
    "questions": [
     {
@@ -136,8 +136,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "What is the smallest number that is a multiple of both 6 and 8?",
-     "answer": "24",
+     "text": "What is the smallest number that is a multiple of both 6 and 9?",
+     "answer": "18",
      "topic": "Multiples and factors"
     },
     {
@@ -173,8 +173,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "34 × 26 = ?",
-     "answer": "884",
+     "text": "43 × 27 = ?",
+     "answer": "1 161",
      "topic": "2-digit × 2-digit"
     },
     {
@@ -203,8 +203,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "2 × 37 × 5 = ?",
-     "answer": "370",
+     "text": "5 × 64 × 2 = ?",
+     "answer": "640",
      "topic": "2-digit × 2-digit"
     },
     {
@@ -240,8 +240,8 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "648 ÷ 6 = ?",
-     "answer": "108",
+     "text": "856 ÷ 8 = ?",
+     "answer": "107",
      "topic": "Division with remainders"
     },
     {
@@ -252,12 +252,12 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "mc",
-     "text": "157 ÷ 4 = ?",
+     "text": "193 ÷ 5 = ?",
      "options": [
-      "39",
-      "40 remainder 3",
-      "39 remainder 1",
-      "38 remainder 5"
+      "38",
+      "39 remainder 2",
+      "38 remainder 3",
+      "37 remainder 8"
      ],
      "answer": 2,
      "topic": "Division with remainders"
@@ -313,23 +313,23 @@ MathMagician.registerChapter(3, {
    "questions": [
     {
      "type": "input",
-     "text": "6 learners share 96 sweets equally. How many sweets does each learner get?",
-     "answer": "16",
+     "text": "7 learners share 98 sweets equally. How many sweets does each learner get?",
+     "answer": "14",
      "topic": "Word problems"
     },
     {
      "type": "input",
-     "text": "Apples cost R4 each. How much do 75 apples cost?",
-     "answer": "R300",
+     "text": "Oranges cost R6 each. How much do 45 oranges cost?",
+     "answer": "R270",
      "topic": "Word problems"
     },
     {
      "type": "mc",
-     "text": "50 learners go on a trip. A minibus takes 12 learners. How many minibuses are needed?",
+     "text": "80 learners go on a trip. A minibus takes 15 learners. How many minibuses are needed?",
      "options": [
-      "4",
       "5",
       "6",
+      "7",
       "2"
      ],
      "answer": 1,
@@ -349,8 +349,8 @@ MathMagician.registerChapter(3, {
     },
     {
      "type": "input",
-     "text": "In a class there are 3 girls for every 2 boys. There are 12 boys. How many girls are there?",
-     "answer": "18",
+     "text": "In a class there are 4 girls for every 3 boys. There are 15 boys. How many girls are there?",
+     "answer": "20",
      "topic": "Word problems"
     },
     {

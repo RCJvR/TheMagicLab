@@ -298,26 +298,26 @@ MMHelp.add(5, 6, {
  "604": [
   [
    "R",
-   "i:3",
+   "i:2",
    "Test every corner, also the top one.",
    "Toets elke hoek, ook die boonste een.",
    [
-    "The 2 bottom corners and the top corner are right angles: 3."
+    "Only the 2 bottom corners are right angles. The top corner is bigger than a right angle."
    ],
    [
-    "Die 2 onderste hoeke en die boonste hoek is regte hoeke: 3."
+    "Net die 2 onderste hoeke is regte hoeke. Die boonste hoek is groter as 'n regte hoek."
    ]
   ],
   [
    "C",
-   "i:5",
-   "The corner that points inwards is bigger than a right angle.",
-   "Die hoek wat na binne wys, is groter as 'n regte hoek.",
+   "i:4",
+   "The two corners on the slanting side are bigger than a right angle.",
+   "Die twee hoeke aan die skuins sy is groter as 'n regte hoek.",
    [
-    "5 outside corners are right angles; the inside corner is bigger."
+    "4 corners are right angles; the 2 corners on the slanting side are bigger."
    ],
    [
-    "5 buitehoeke is regte hoeke; die binnehoek is groter."
+    "4 hoeke is regte hoeke; die 2 hoeke aan die skuins sy is groter."
    ]
   ],
   [

@@ -4,14 +4,14 @@ MMHelp.add(5, 11, {
  "1101": [
   [
    "R",
-   "i:1250",
+   "i:1875",
    "R1 = 100c",
    "R1 = 100c",
    [
-    "12 × 100 + 50 = 1 250"
+    "18 × 100 + 75 = 1 875"
    ],
    [
-    "12 × 100 + 50 = 1 250"
+    "18 × 100 + 75 = 1 875"
    ]
   ],
   [
@@ -20,10 +20,10 @@ MMHelp.add(5, 11, {
    "Every 100c makes R1.",
    "Elke 100c maak R1.",
    [
-    "375c = 300c + 75c = R3,75"
+    "640c = 600c + 40c = R6,40"
    ],
    [
-    "375c = 300c + 75c = R3,75"
+    "640c = 600c + 40c = R6,40"
    ]
   ],
   [
@@ -41,13 +41,13 @@ MMHelp.add(5, 11, {
   [
    "C",
    "m4:3",
-   "Change R4,05 to cents.",
-   "Skakel R4,05 na sent om.",
+   "Change R6,07 to cents.",
+   "Skakel R6,07 na sent om.",
    [
-    "R4,05 = 405c < 450c"
+    "R6,07 = 607c < 670c"
    ],
    [
-    "R4,05 = 405c < 450c"
+    "R6,07 = 607c < 670c"
    ]
   ],
   [
@@ -64,14 +64,14 @@ MMHelp.add(5, 11, {
   ],
   [
    "R",
-   "i:48",
-   "Is 60c more or less than half a rand?",
-   "Is 60c meer of minder as 'n halwe rand?",
+   "i:83",
+   "Is 20c more or less than half a rand?",
+   "Is 20c meer of minder as 'n halwe rand?",
    [
-    "60c > 50c → R48"
+    "20c < 50c → R83"
    ],
    [
-    "60c > 50c → R48"
+    "20c < 50c → R83"
    ]
   ],
   [
@@ -126,14 +126,14 @@ MMHelp.add(5, 11, {
   ],
   [
    "C",
-   "i:24",
-   "Find the money he gets for 12 apples first.",
-   "Kry eers die geld wat hy vir 12 appels kry.",
+   "i:16",
+   "Find the money he gets for 14 oranges first.",
+   "Kry eers die geld wat hy vir 14 lemoene kry.",
    [
-    "12 × 5 = 60; 60 − 36 = 24"
+    "14 × 4 = 56; 56 − 40 = 16"
    ],
    [
-    "12 × 5 = 60; 60 − 36 = 24"
+    "14 × 4 = 56; 56 − 40 = 16"
    ]
   ],
   [
@@ -186,14 +186,14 @@ MMHelp.add(5, 11, {
   ],
   [
    "P",
-   "i:8",
-   "Try R7 and R8 per juice.",
-   "Probeer R7 en R8 per sappie.",
+   "i:7",
+   "Try R6 and R7 per juice.",
+   "Probeer R6 en R7 per sappie.",
    [
-    "24 × 7 = 168 < 180; 24 × 8 = 192 ≥ 180 → R8"
+    "18 × 6 = 108 < 120; 18 × 7 = 126 ≥ 120 → R7"
    ],
    [
-    "24 × 7 = 168 < 180; 24 × 8 = 192 ≥ 180 → R8"
+    "18 × 6 = 108 < 120; 18 × 7 = 126 ≥ 120 → R7"
    ]
   ]
  ],
@@ -236,14 +236,14 @@ MMHelp.add(5, 11, {
   ],
   [
    "C",
-   "i:9",
-   "400 ÷ 45 has a remainder. Is 8 weeks enough?",
-   "400 ÷ 45 het 'n res. Is 8 weke genoeg?",
+   "i:8",
+   "500 ÷ 65 has a remainder. Is 7 weeks enough?",
+   "500 ÷ 65 het 'n res. Is 7 weke genoeg?",
    [
-    "400 ÷ 45 = 8 r 40; 8 × 45 = 360 < 400 → 9"
+    "500 ÷ 65 = 7 r 45; 7 × 65 = 455 < 500 → 8"
    ],
    [
-    "400 ÷ 45 = 8 r 40; 8 × 45 = 360 < 400 → 9"
+    "500 ÷ 65 = 7 r 45; 7 × 65 = 455 < 500 → 8"
    ]
   ],
   [
@@ -260,14 +260,14 @@ MMHelp.add(5, 11, {
   ],
   [
    "C",
-   "i:320",
+   "i:480",
    "Add the expenses first.",
    "Tel eers die uitgawes op.",
    [
-    "450 + 280 + 150 = 880; 1 200 − 880 = 320"
+    "520 + 340 + 160 = 1 020; 1 500 − 1 020 = 480"
    ],
    [
-    "450 + 280 + 150 = 880; 1 200 − 880 = 320"
+    "520 + 340 + 160 = 1 020; 1 500 − 1 020 = 480"
    ]
   ],
   [
@@ -314,34 +314,34 @@ MMHelp.add(5, 11, {
    "Find the price of one in each pack.",
    "Kry die prys van een in elke pak.",
    [
-    "24 ÷ 4 = 6; 30 ÷ 6 = 5"
+    "36 ÷ 4 = 9; 56 ÷ 7 = 8"
    ],
    [
-    "24 ÷ 4 = 6; 30 ÷ 6 = 5"
+    "36 ÷ 4 = 9; 56 ÷ 7 = 8"
    ]
   ],
   [
    "R",
-   "i:135",
+   "i:185",
    "Money off is subtracted.",
    "Afslag word afgetrek.",
    [
-    "180 − 45 = 135"
+    "260 − 75 = 185"
    ],
    [
-    "180 − 45 = 135"
+    "260 − 75 = 185"
    ]
   ],
   [
    "C",
-   "i:24",
-   "You pay for only 2 of the 3.",
-   "Jy betaal net vir 2 van die 3.",
+   "i:42",
+   "You pay for only 3 of the 4.",
+   "Jy betaal net vir 3 van die 4.",
    [
-    "2 × 12 = 24"
+    "3 × 14 = 42"
    ],
    [
-    "2 × 12 = 24"
+    "3 × 14 = 42"
    ]
   ],
   [

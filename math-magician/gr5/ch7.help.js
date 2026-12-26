@@ -56,10 +56,10 @@ MMHelp.add(5, 7, {
    "10 mm = 1 cm",
    "10 mm = 1 cm",
    [
-    "35 ÷ 10 = 3 r 5 → 3 cm 5 mm"
+    "62 ÷ 10 = 6 r 2 → 6 cm 2 mm"
    ],
    [
-    "35 ÷ 10 = 3 r 5 → 3 cm 5 mm"
+    "62 ÷ 10 = 6 r 2 → 6 cm 2 mm"
    ]
   ],
   [
@@ -118,22 +118,22 @@ MMHelp.add(5, 7, {
    "Every 1 000 g makes 1 kg.",
    "Elke 1 000 g maak 1 kg.",
    [
-    "4 250 = 4 000 + 250 → 4 kg 250 g"
+    "6 380 = 6 000 + 380 → 6 kg 380 g"
    ],
    [
-    "4 250 = 4 000 + 250 → 4 kg 250 g"
+    "6 380 = 6 000 + 380 → 6 kg 380 g"
    ]
   ],
   [
    "R",
-   "i:2750",
+   "i:3750",
    "¼ kg = 250 g, so ¾ kg = 750 g.",
    "¼ kg = 250 g, so ¾ kg = 750 g.",
    [
-    "2 000 + 750 = 2 750"
+    "3 000 + 750 = 3 750"
    ],
    [
-    "2 000 + 750 = 2 750"
+    "3 000 + 750 = 3 750"
    ]
   ],
   [
@@ -162,14 +162,14 @@ MMHelp.add(5, 7, {
   ],
   [
    "C",
-   "i:2500",
-   "2,5 kg means 2 ½ kg.",
-   "2,5 kg beteken 2 ½ kg.",
+   "i:3500",
+   "3,5 kg means 3 ½ kg.",
+   "3,5 kg beteken 3 ½ kg.",
    [
-    "2 ½ kg = 2 000 g + 500 g = 2 500 g"
+    "3 ½ kg = 3 000 g + 500 g = 3 500 g"
    ],
    [
-    "2 ½ kg = 2 000 g + 500 g = 2 500 g"
+    "3 ½ kg = 3 000 g + 500 g = 3 500 g"
    ]
   ],
   [
@@ -204,41 +204,41 @@ MMHelp.add(5, 7, {
    "Milli means a thousandth.",
    "Milli beteken 'n duisendste.",
    [
-    "1 ℓ = 1 000 ml"
+    "1 ℓ = 1 000 mℓ"
    ],
    [
-    "1 ℓ = 1 000 ml"
+    "1 ℓ = 1 000 mℓ"
    ]
   ],
   [
    "R",
    "m4:2",
-   "Every 1 000 ml makes 1 ℓ.",
-   "Elke 1 000 ml maak 1 ℓ.",
+   "Every 1 000 mℓ makes 1 ℓ.",
+   "Elke 1 000 mℓ maak 1 ℓ.",
    [
-    "3 750 = 3 000 + 750 → 3 ℓ 750 ml"
+    "2 640 = 2 000 + 640 → 2 ℓ 640 mℓ"
    ],
    [
-    "3 750 = 3 000 + 750 → 3 ℓ 750 ml"
+    "2 640 = 2 000 + 640 → 2 ℓ 640 mℓ"
    ]
   ],
   [
    "R",
-   "i:4500",
-   "½ ℓ = 500 ml",
-   "½ ℓ = 500 ml",
+   "i:6500",
+   "½ ℓ = 500 mℓ",
+   "½ ℓ = 500 mℓ",
    [
-    "4 000 + 500 = 4 500"
+    "6 000 + 500 = 6 500"
    ],
    [
-    "4 000 + 500 = 4 500"
+    "6 000 + 500 = 6 500"
    ]
   ],
   [
    "R",
    "i:600",
-   "Each small mark is 100 ml.",
-   "Elke klein merk is 100 ml.",
+   "Each small mark is 100 mℓ.",
+   "Elke klein merk is 100 mℓ.",
    [
     "500 + 100 = 600"
    ],
@@ -252,10 +252,10 @@ MMHelp.add(5, 7, {
    "Write them all in millilitres. 1,5 ℓ = 1 ½ ℓ.",
    "Skryf hulle almal in milliliter. 1,5 ℓ = 1 ½ ℓ.",
    [
-    "1 500 ml; 1 450 ml; 1 080 ml; 1 250 ml → 1,5 ℓ"
+    "1 500 mℓ; 1 450 mℓ; 1 080 mℓ; 1 250 mℓ → 1,5 ℓ"
    ],
    [
-    "1 500 ml; 1 450 ml; 1 080 ml; 1 250 ml → 1,5 ℓ"
+    "1 500 mℓ; 1 450 mℓ; 1 080 mℓ; 1 250 mℓ → 1,5 ℓ"
    ]
   ],
   [
@@ -264,10 +264,10 @@ MMHelp.add(5, 7, {
    "It fits in a teaspoon.",
    "Dit pas in 'n teelepel.",
    [
-    "A teaspoon holds about 5 ml."
+    "A teaspoon holds about 5 mℓ."
    ],
    [
-    "'n Teelepel hou omtrent 5 ml."
+    "'n Teelepel hou omtrent 5 mℓ."
    ]
   ],
   [
@@ -276,10 +276,10 @@ MMHelp.add(5, 7, {
    "Change 2 ℓ to millilitres first.",
    "Skakel eers 2 ℓ na milliliter om.",
    [
-    "2 ℓ = 2 000 ml; 2 000 ÷ 250 = 8"
+    "2 ℓ = 2 000 mℓ; 2 000 ÷ 250 = 8"
    ],
    [
-    "2 ℓ = 2 000 ml; 2 000 ÷ 250 = 8"
+    "2 ℓ = 2 000 mℓ; 2 000 ÷ 250 = 8"
    ]
   ],
   [
@@ -348,14 +348,14 @@ MMHelp.add(5, 7, {
   ],
   [
    "R",
-   "i:17",
+   "i:16",
    "Subtract the smaller temperature from the bigger one.",
    "Trek die kleiner temperatuur van die groter een af.",
    [
-    "26 − 9 = 17"
+    "23 − 7 = 16"
    ],
    [
-    "26 − 9 = 17"
+    "23 − 7 = 16"
    ]
   ],
   [

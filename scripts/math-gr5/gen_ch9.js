@@ -32,10 +32,10 @@ T.push({
       sim('g5-s901', S.s901, L, m) + tip(`Moet nooit die noemers optel nie: ${F(1, 4)} + ${F(2, 4)} is ${F(3, 4)}, nie ${F(3, 8)} nie.`);
   },
   qs: [
-    Q(wn(`${F(3, 8)} + ${F(4, 8)} = ?`, `${F(3, 8)} + ${F(4, 8)} = ?`, LIKE), { a: '7/8', lv: 'R', h: ['Add the numerators; the parts are still eighths.', 'Tel die tellers op; die dele is steeds agstes.'], s: same('3 + 4 = 7 → 7/8') }),
+    Q(wn(`${F(2, 7)} + ${F(4, 7)} = ?`, `${F(2, 7)} + ${F(4, 7)} = ?`, LIKE), { a: '6/7', lv: 'R', h: ['Add the numerators; the parts are still sevenths.', 'Tel die tellers op; die dele is steeds sewendes.'], s: same('2 + 4 = 6 → 6/7') }),
     Q(wn(`${F(2, 9)} + ${F(5, 9)} = ?`, `${F(2, 9)} + ${F(5, 9)} = ?`, LIKE), { a: '7/9', lv: 'R', h: ['2 ninths + 5 ninths', '2 negendes + 5 negendes'], s: same('2 + 5 = 7 → 7/9') }),
-    Q(wn(`${F(2, 5)} + ${F(4, 5)} = ?`, `${F(2, 5)} + ${F(4, 5)} = ?`, LIKEM), { a: '1 1/5', lv: 'R', h: ['5 fifths make a whole.', '5 vyfdes maak \'n heel.'], s: same('2/5 + 4/5 = 6/5 = 1 1/5') }),
-    { en: `Lebo says ${F(1, 4)} + ${F(2, 4)} = ${F(3, 8)}. What is wrong?`, af: `Lebo sê ${F(1, 4)} + ${F(2, 4)} = ${F(3, 8)}. Wat is verkeerd?`, o: [['She added the denominators too.', 'Nothing: she is right.', 'The answer should be 3/16.', 'The answer should be 2/4.'], ['Sy het die noemers ook opgetel.', 'Niks: sy is reg.', 'Die antwoord moet 3/16 wees.', 'Die antwoord moet 2/4 wees.']], a: 0, lv: 'C', h: ['Are the parts still quarters?', 'Is die dele steeds kwarte?'], s: same('1/4 + 2/4 = 3/4') },
+    Q(wn(`${F(4, 9)} + ${F(7, 9)} = ?`, `${F(4, 9)} + ${F(7, 9)} = ?`, LIKEM), { a: '1 2/9', lv: 'R', h: ['9 ninths make a whole.', '9 negendes maak \'n heel.'], s: same('4/9 + 7/9 = 11/9 = 1 2/9') }),
+    { en: `Lebo says ${F(2, 5)} + ${F(1, 5)} = ${F(3, 10)}. What is wrong?`, af: `Lebo sê ${F(2, 5)} + ${F(1, 5)} = ${F(3, 10)}. Wat is verkeerd?`, o: [['She added the denominators too.', 'Nothing: she is right.', 'The answer should be 3/25.', 'The answer should be 2/5.'], ['Sy het die noemers ook opgetel.', 'Niks: sy is reg.', 'Die antwoord moet 3/25 wees.', 'Die antwoord moet 2/5 wees.']], a: 0, lv: 'C', h: ['Are the parts still fifths?', 'Is die dele steeds vyfdes?'], s: same('2/5 + 1/5 = 3/5') },
     Q(wn(`${F(5, 12)} + ${F(7, 12)} = ?`, `${F(5, 12)} + ${F(7, 12)} = ?`), { a: '1', alt: ['12/12'], lv: 'C', h: ['How many twelfths make a whole?', "Hoeveel twaalfdes maak 'n heel?"], s: same('5/12 + 7/12 = 12/12 = 1') }),
     Q(wn(`${F(3, 10)} + ${F(4, 10)} + ${F(2, 10)} = ?`, `${F(3, 10)} + ${F(4, 10)} + ${F(2, 10)} = ?`, LIKE), { a: '9/10', lv: 'R', h: ['Add all three numerators.', 'Tel al drie tellers op.'], s: same('3 + 4 + 2 = 9 → 9/10') }),
     { en: `${F(3, 6)} + ${F('?', 6)} = 1. What is the missing numerator?`, af: `${F(3, 6)} + ${F('?', 6)} = 1. Wat is die ontbrekende teller?`, a: '3', lv: 'C', h: ['1 whole = 6/6', '1 heel = 6/6'], s: same('6 − 3 = 3') },
@@ -69,12 +69,12 @@ T.push({
       sim('g5-s902', S.s902, L, m) + tip('Kontroleer deur terug op te tel: 4/8 + 3/8 = 7/8.');
   },
   qs: [
-    Q(wn(`${F(7, 8)} − ${F(3, 8)} = ?`, `${F(7, 8)} − ${F(3, 8)} = ?`, LIKE), { a: '4/8', alt: ['1/2'], lv: 'R', h: ['Take 3 eighths away from 7 eighths.', 'Neem 3 agstes van 7 agstes weg.'], s: same('7 − 3 = 4 → 4/8') }),
-    Q(wn(`1 − ${F(3, 8)} = ?`, `1 − ${F(3, 8)} = ?`, LIKE), { a: '5/8', lv: 'R', h: ['1 whole = 8/8', '1 heel = 8/8'], s: same('8/8 − 3/8 = 5/8') }),
-    Q(wn(`${F(9, 10)} − ${F(4, 10)} = ?`, `${F(9, 10)} − ${F(4, 10)} = ?`, LIKE), { a: '5/10', alt: ['1/2'], lv: 'R', h: ['Subtract the numerators.', 'Trek die tellers af.'], s: same('9 − 4 = 5 → 5/10') }),
+    Q(wn(`${F(10, 11)} − ${F(4, 11)} = ?`, `${F(10, 11)} − ${F(4, 11)} = ?`, LIKE), { a: '6/11', lv: 'R', h: ['Take 4 elevenths away from 10 elevenths.', 'Neem 4 elfdes van 10 elfdes weg.'], s: same('10 − 4 = 6 → 6/11') }),
+    Q(wn(`1 − ${F(4, 7)} = ?`, `1 − ${F(4, 7)} = ?`, LIKE), { a: '3/7', lv: 'R', h: ['1 whole = 7/7', '1 heel = 7/7'], s: same('7/7 − 4/7 = 3/7') }),
+    Q(wn(`${F(7, 9)} − ${F(1, 9)} = ?`, `${F(7, 9)} − ${F(1, 9)} = ?`, LIKE), { a: '6/9', alt: ['2/3'], lv: 'R', h: ['Subtract the numerators.', 'Trek die tellers af.'], s: same('7 − 1 = 6 → 6/9') }),
     { en: `${F(11, 12)} − ${F('?', 12)} = ${F(5, 12)}. What is the missing numerator?`, af: `${F(11, 12)} − ${F('?', 12)} = ${F(5, 12)}. Wat is die ontbrekende teller?`, a: '6', lv: 'C', h: ['How many twelfths must go to leave 5?', 'Hoeveel twaalfdes moet weg om 5 te laat?'], s: same('11 − 5 = 6') },
     { en: `Which is the same as ${F(6, 7)} − ${F(2, 7)}?`, af: `Watter een is dieselfde as ${F(6, 7)} − ${F(2, 7)}?`, o: [[F(4, 7), F(4, 0), F(8, 7), F(4, 14)], [F(4, 7), F(4, 0), F(8, 7), F(4, 14)]], a: 0, lv: 'K', h: ['The parts stay sevenths.', 'Die dele bly sewendes.'], s: same('6/7 − 2/7 = 4/7') },
-    Q(wn(`A bottle is ${F(5, 6)} full. Then ${F(2, 6)} of the bottle is poured out. How full is it now?`, `'n Bottel is ${F(5, 6)} vol. Dan word ${F(2, 6)} van die bottel uitgegooi. Hoe vol is dit nou?`, LIKE), { a: '3/6', alt: ['1/2'], lv: 'R', h: ['5 sixths − 2 sixths', '5 sesdes − 2 sesdes'], s: same('5/6 − 2/6 = 3/6') }),
+    Q(wn(`A water tank is ${F(7, 8)} full. Then ${F(5, 8)} of the tank is used. How full is it now?`, `'n Watertenk is ${F(7, 8)} vol. Dan word ${F(5, 8)} van die tenk gebruik. Hoe vol is dit nou?`, LIKE), { a: '2/8', alt: ['1/4'], lv: 'R', h: ['7 eighths − 5 eighths', '7 agstes − 5 agstes'], s: same('7/8 − 5/8 = 2/8') }),
     Q(wn(`1 − ${F(5, 9)} = ?`, `1 − ${F(5, 9)} = ?`, LIKE), { a: '4/9', lv: 'R', h: ['1 = 9/9', '1 = 9/9'], s: same('9/9 − 5/9 = 4/9') }),
     Q(wn('A ribbon is 1 m long. Ayanda cuts off 3/10 m and then another 4/10 m. What fraction of a metre is left?', "'n Lint is 1 m lank. Ayanda sny 3/10 m af en dan nog 4/10 m. Watter breuk van 'n meter bly oor?", LIKE), { a: '3/10', lv: 'P', h: ['Add what she cut off, then subtract from 10/10.', 'Tel op wat sy afgesny het, en trek dit dan van 10/10 af.'], s: same('3/10 + 4/10 = 7/10; 10/10 − 7/10 = 3/10') })
   ],
@@ -106,12 +106,12 @@ T.push({
       sim('g5-s903', S.mix, L, m) + tip(`Skat eers: ${F(2, 3, 5)} + ${F(3, 4, 5)} is 'n bietjie meer as 2 + 4, so omtrent 6.`);
   },
   qs: [
-    Q(wn(`${F(2, 1, 5)} + ${F(1, 3, 5)} = ?`, `${F(2, 1, 5)} + ${F(1, 3, 5)} = ?`, LIKEM), { a: '3 4/5', lv: 'R', h: ['Add the wholes, then the fifths.', 'Tel die hele op, dan die vyfdes.'], s: same('2 + 1 = 3; 1/5 + 3/5 = 4/5 → 3 4/5') }),
+    Q(wn(`${F(4, 2, 7)} + ${F(1, 3, 7)} = ?`, `${F(4, 2, 7)} + ${F(1, 3, 7)} = ?`, LIKEM), { a: '5 5/7', lv: 'R', h: ['Add the wholes, then the sevenths.', 'Tel die hele op, dan die sewendes.'], s: same('4 + 1 = 5; 2/7 + 3/7 = 5/7 → 5 5/7') }),
     Q(wn(`${F(1, 2, 4)} + ${F(2, 1, 4)} = ?`, `${F(1, 2, 4)} + ${F(2, 1, 4)} = ?`, LIKEM), { a: '3 3/4', lv: 'R', h: ['Wholes first, then quarters.', 'Eers hele, dan kwarte.'], s: same('1 + 2 = 3; 2/4 + 1/4 = 3/4 → 3 3/4') }),
-    Q(wn(`${F(2, 3, 5)} + ${F(3, 4, 5)} = ?`, `${F(2, 3, 5)} + ${F(3, 4, 5)} = ?`, LIKEM), { a: '6 2/5', lv: 'C', h: ['7/5 is more than a whole.', "7/5 is meer as 'n heel."], s: same('5 + 7/5 = 5 + 5/5 + 2/5 = 6 2/5') }),
+    Q(wn(`${F(3, 4, 7)} + ${F(2, 5, 7)} = ?`, `${F(3, 4, 7)} + ${F(2, 5, 7)} = ?`, LIKEM), { a: '6 2/7', lv: 'C', h: ['9/7 is more than a whole.', "9/7 is meer as 'n heel."], s: same('5 + 9/7 = 5 + 7/7 + 2/7 = 6 2/7') }),
     { en: `Zola gets ${F(4, 7, 5)} for a sum. How should she write it?`, af: `Zola kry ${F(4, 7, 5)} vir 'n som. Hoe moet sy dit skryf?`, o: [[F(5, 2, 5), F(4, 2, 5), F(11, 5), F(5, 7, 5)], [F(5, 2, 5), F(4, 2, 5), F(11, 5), F(5, 7, 5)]], a: 0, lv: 'C', h: ['5 of the 7 fifths make a whole.', 'Vyf van die 7 vyfdes maak \'n heel.'], s: same('4 + 5/5 + 2/5 = 5 2/5') },
     Q(wn(`${F(3, 5, 8)} + ${F(3, 8)} = ?`, `${F(3, 5, 8)} + ${F(3, 8)} = ?`), { a: '4', alt: ['3 8/8'], lv: 'R', h: ['5 eighths + 3 eighths', '5 agstes + 3 agstes'], s: same('5/8 + 3/8 = 8/8 = 1; 3 + 1 = 4') }),
-    Q(wn(`${F(1, 5, 6)} + ${F(2, 5, 6)} = ?`, `${F(1, 5, 6)} + ${F(2, 5, 6)} = ?`, LIKEM), { a: '4 4/6', alt: ['4 2/3'], lv: 'C', h: ['10/6 = 1 4/6', '10/6 = 1 4/6'], s: same('3 + 10/6 = 3 + 1 4/6 = 4 4/6') }),
+    Q(wn(`${F(2, 7, 9)} + ${F(1, 8, 9)} = ?`, `${F(2, 7, 9)} + ${F(1, 8, 9)} = ?`, LIKEM), { a: '4 6/9', alt: ['4 2/3'], lv: 'C', h: ['15/9 = 1 6/9', '15/9 = 1 6/9'], s: same('3 + 15/9 = 3 + 1 6/9 = 4 6/9') }),
     { en: `${F(2, 7, 8)} + ${F(1, 7, 8)} is closest to …`, af: `${F(2, 7, 8)} + ${F(1, 7, 8)} is die naaste aan …`, o: [['5', '3', '4', '6'], ['5', '3', '4', '6']], a: 0, lv: 'C', h: ['Each number is almost the next whole number.', 'Elke getal is amper die volgende heelgetal.'], s: same('2 7/8 ≈ 3; 1 7/8 ≈ 2; 3 + 2 = 5') },
     Q(wn('Neo runs 2 ¾ km on Monday and 1 ¾ km on Tuesday. How far does he run altogether, in km?', 'Neo hardloop Maandag 2 ¾ km en Dinsdag 1 ¾ km. Hoe ver hardloop hy altesaam, in km?', LIKEM), { a: '4 2/4', alt: ['4 1/2'], lv: 'P', h: ['Add the wholes, then the quarters.', 'Tel die hele op, dan die kwarte.'], s: same('2 + 1 = 3; 3/4 + 3/4 = 6/4 = 1 2/4; 3 + 1 2/4 = 4 2/4') })
   ],
@@ -143,10 +143,10 @@ T.push({
       sim('g5-s904', S.mix, L, m) + tip(`Kontroleer deur op te tel: ${F(3, 4, 5)} + ${F(2, 4, 5)} = ${F(5, 8, 5)} = ${F(6, 3, 5)}. ✓`);
   },
   qs: [
-    Q(wn(`${F(4, 5, 7)} − ${F(1, 2, 7)} = ?`, `${F(4, 5, 7)} − ${F(1, 2, 7)} = ?`, LIKEM), { a: '3 3/7', lv: 'R', h: ['Wholes first, then sevenths.', 'Eers hele, dan sewendes.'], s: same('4 − 1 = 3; 5/7 − 2/7 = 3/7 → 3 3/7') }),
+    Q(wn(`${F(6, 7, 9)} − ${F(2, 3, 9)} = ?`, `${F(6, 7, 9)} − ${F(2, 3, 9)} = ?`, LIKEM), { a: '4 4/9', lv: 'R', h: ['Wholes first, then ninths.', 'Eers hele, dan negendes.'], s: same('6 − 2 = 4; 7/9 − 3/9 = 4/9 → 4 4/9') }),
     Q(wn(`${F(3, 4, 5)} − ${F(2, 1, 5)} = ?`, `${F(3, 4, 5)} − ${F(2, 1, 5)} = ?`, LIKEM), { a: '1 3/5', lv: 'R', h: ['3 − 2, then 4/5 − 1/5', '3 − 2, dan 4/5 − 1/5'], s: same('1 + 3/5 = 1 3/5') }),
-    Q(wn(`${F(6, 3, 5)} − ${F(2, 4, 5)} = ?`, `${F(6, 3, 5)} − ${F(2, 4, 5)} = ?`, LIKEM), { a: '3 4/5', lv: 'C', h: ['You cannot take 4/5 from 3/5: break a whole.', "Jy kan nie 4/5 van 3/5 wegneem nie: breek 'n heel."], s: same('3 + 8/5 − 4/5 = 3 4/5') }),
-    Q(wn(`5 − ${F(1, 3, 8)} = ?`, `5 − ${F(1, 3, 8)} = ?`, LIKEM), { a: '3 5/8', lv: 'C', h: ['5 = 4 + 8/8', '5 = 4 + 8/8'], s: same('4 + 8/8 − 1 3/8 = 3 5/8') }),
+    Q(wn(`${F(5, 2, 7)} − ${F(1, 6, 7)} = ?`, `${F(5, 2, 7)} − ${F(1, 6, 7)} = ?`, LIKEM), { a: '3 3/7', lv: 'C', h: ['You cannot take 6/7 from 2/7: break a whole.', "Jy kan nie 6/7 van 2/7 wegneem nie: breek 'n heel."], s: same('3 + 9/7 − 6/7 = 3 3/7') }),
+    Q(wn(`6 − ${F(2, 5, 9)} = ?`, `6 − ${F(2, 5, 9)} = ?`, LIKEM), { a: '3 4/9', lv: 'C', h: ['6 = 5 + 9/9', '6 = 5 + 9/9'], s: same('5 + 9/9 − 2 5/9 = 3 4/9') }),
     { en: `To work out ${F(4, 1, 4)} − ${F(1, 3, 4)}, what should you do first?`, af: `Wat moet jy eerste doen om ${F(4, 1, 4)} − ${F(1, 3, 4)} uit te werk?`, o: [['Break one whole into 4 quarters.', 'Add the denominators.', 'Swap the two fractions.', 'Take 1/4 away from 3/4.'], ['Breek een heel in 4 kwarte.', 'Tel die noemers op.', 'Ruil die twee breuke om.', 'Neem 1/4 van 3/4 weg.']], a: 0, lv: 'R', h: ['Is 1/4 enough to take 3/4 away from?', 'Is 1/4 genoeg om 3/4 van weg te neem?'], s: same('4 1/4 = 3 + 5/4; 3 5/4 − 1 3/4 = 2 2/4') },
     Q(wn(`${F(2, 7, 10)} − ${F(2, 3, 10)} = ?`, `${F(2, 7, 10)} − ${F(2, 3, 10)} = ?`, LIKE), { a: '4/10', alt: ['2/5'], lv: 'R', h: ['The wholes cancel out.', 'Die hele kanselleer mekaar uit.'], s: same('2 − 2 = 0; 7/10 − 3/10 = 4/10') }),
     Q(wn('A bag holds 5 kg of mealie meal. Ma uses 2 ¼ kg. How much is left, in kg?', "'n Sak hou 5 kg mieliemeel. Ma gebruik 2 ¼ kg. Hoeveel bly oor, in kg?", LIKEM), { a: '2 3/4', lv: 'P', h: ['5 = 4 + 4/4', '5 = 4 + 4/4'], s: same('4 4/4 − 2 1/4 = 2 3/4') }),

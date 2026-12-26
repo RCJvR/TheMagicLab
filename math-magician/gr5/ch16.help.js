@@ -4,14 +4,14 @@ MMHelp.add(5, 16, {
  "1601": [
   [
    "R",
-   "i:5",
+   "i:6",
    "Which size appears most often?",
    "Watter grootte kom die meeste voor?",
    [
-    "5 × 4; 4 × 2; 6 × 1; 7 × 1 → 5"
+    "Size 6 appears 4 times, more often than any other size."
    ],
    [
-    "5 × 4; 4 × 2; 6 × 1; 7 × 1 → 5"
+    "Grootte 6 kom 4 keer voor, meer as enige ander grootte."
    ]
   ],
   [
@@ -40,26 +40,26 @@ MMHelp.add(5, 16, {
   ],
   [
    "K",
-   "i:13",
+   "i:19",
    "Each group is 5.",
    "Elke groep is 5.",
    [
-    "5 + 5 + 3 = 13"
+    "5 + 5 + 5 + 4 = 19"
    ],
    [
-    "5 + 5 + 3 = 13"
+    "5 + 5 + 5 + 4 = 19"
    ]
   ],
   [
    "R",
    "m4:3",
-   "Start with 3.",
-   "Begin by 3.",
+   "Start with 4.",
+   "Begin by 4.",
    [
-    "3; 5; 8; 12"
+    "4; 6; 9; 14"
    ],
    [
-    "3; 5; 8; 12"
+    "4; 6; 9; 14"
    ]
   ],
   [
@@ -102,14 +102,14 @@ MMHelp.add(5, 16, {
  "1602": [
   [
    "R",
-   "i:20",
-   "4 pictures, each 5.",
-   "4 prentjies, elk 5.",
+   "i:24",
+   "6 pictures, each 4.",
+   "6 prentjies, elk 4.",
    [
-    "4 × 5 = 20"
+    "6 × 4 = 24"
    ],
    [
-    "4 × 5 = 20"
+    "6 × 4 = 24"
    ]
   ],
   [
@@ -138,38 +138,38 @@ MMHelp.add(5, 16, {
   ],
   [
    "R",
-   "i:12",
-   "Read the top of the blue bar on the scale.",
-   "Lees die bokant van die blou staaf op die skaal.",
+   "i:9",
+   "Read the top of the blue bar on the scale. It lies between two numbers.",
+   "Lees die bokant van die blou staaf op die skaal. Dit lê tussen twee getalle.",
    [
-    "12"
+    "The top is halfway between 8 and 10: 9."
    ],
    [
-    "12"
+    "Die bokant is halfpad tussen 8 en 10: 9."
    ]
   ],
   [
    "C",
-   "i:3",
+   "i:5",
    "Read both bars, then subtract.",
    "Lees albei stawe, en trek dan af.",
    [
-    "8 − 5 = 3"
+    "9 − 4 = 5"
    ],
    [
-    "8 − 5 = 3"
+    "9 − 4 = 5"
    ]
   ],
   [
    "R",
-   "i:32",
+   "i:31",
    "Add all four bars.",
    "Tel al vier stawe op.",
    [
-    "8 + 12 + 5 + 7 = 32"
+    "6 + 9 + 4 + 12 = 31"
    ],
    [
-    "8 + 12 + 5 + 7 = 32"
+    "6 + 9 + 4 + 12 = 31"
    ]
   ],
   [
@@ -178,10 +178,10 @@ MMHelp.add(5, 16, {
    "Which bar is the tallest?",
    "Watter staaf is die langste?",
    [
-    "The blue bar is the tallest."
+    "The yellow bar is the tallest."
    ],
    [
-    "Die blou staaf is die langste."
+    "Die geel staaf is die langste."
    ]
   ],
   [
@@ -201,73 +201,73 @@ MMHelp.add(5, 16, {
   [
    "R",
    "m4:0",
-   "The \"walk\" slice is half the circle.",
-   "Die \"stap\"-sny is die helfte van die sirkel.",
+   "The \"walk\" slice is a quarter of the circle.",
+   "Die \"stap\"-sny is 'n kwart van die sirkel.",
    [
-    "½"
+    "¼"
    ],
    [
-    "½"
+    "¼"
    ]
   ],
   [
    "R",
-   "i:20",
-   "½ of 40.",
-   "½ van 40.",
+   "i:18",
+   "¼ of 72.",
+   "¼ van 72.",
    [
-    "40 ÷ 2 = 20"
+    "72 ÷ 4 = 18"
    ],
    [
-    "40 ÷ 2 = 20"
+    "72 ÷ 4 = 18"
    ]
   ],
   [
    "R",
-   "i:10",
-   "¼ of 40.",
-   "¼ van 40.",
+   "i:36",
+   "½ of 72.",
+   "½ van 72.",
    [
-    "40 ÷ 4 = 10"
+    "72 ÷ 2 = 36"
    ],
    [
-    "40 ÷ 4 = 10"
+    "72 ÷ 2 = 36"
    ]
   ],
   [
    "C",
-   "i:10",
-   "⅛ + ⅛ = ¼",
-   "⅛ + ⅛ = ¼",
+   "i:18",
+   "⅛ + ⅛ = ¼.",
+   "⅛ + ⅛ = ¼.",
    [
-    "40 ÷ 8 = 5; 5 + 5 = 10"
+    "72 ÷ 8 = 9; 9 + 9 = 18"
    ],
    [
-    "40 ÷ 8 = 5; 5 + 5 = 10"
+    "72 ÷ 8 = 9; 9 + 9 = 18"
    ]
   ],
   [
    "K",
    "m4:3",
-   "Find the biggest slice.",
-   "Soek die grootste sny.",
+   "Which slice is the biggest?",
+   "Watter sny is die grootste?",
    [
-    "Walk is half the circle: the biggest slice."
+    "Half the circle is the taxi slice."
    ],
    [
-    "Stap is die helfte van die sirkel: die grootste sny."
+    "Die taxi-sny is die helfte van die sirkel."
    ]
   ],
   [
    "C",
-   "i:10",
-   "Cricket is ⅙ of the circle.",
-   "Krieket is ⅙ van die sirkel.",
+   "i:15",
+   "Chess is ⅙ of the circle.",
+   "Skaak is ⅙ van die sirkel.",
    [
-    "60 ÷ 6 = 10"
+    "90 ÷ 6 = 15"
    ],
    [
-    "60 ÷ 6 = 10"
+    "90 ÷ 6 = 15"
    ]
   ],
   [
@@ -276,10 +276,10 @@ MMHelp.add(5, 16, {
    "A fraction is part of the whole group.",
    "'n Breuk is 'n deel van die hele groep.",
    [
-    "¼ means one out of every four."
+    "⅕ means one out of every five."
    ],
    [
-    "¼ beteken een uit elke vier."
+    "⅕ beteken een uit elke vyf."
    ]
   ],
   [
@@ -370,14 +370,14 @@ MMHelp.add(5, 16, {
   ],
   [
    "C",
-   "i:10",
-   "Half of 20.",
-   "Die helfte van 20.",
+   "i:5",
+   "A quarter of 20.",
+   "'n Kwart van 20.",
    [
-    "20 ÷ 2 = 10"
+    "20 ÷ 4 = 5"
    ],
    [
-    "20 ÷ 2 = 10"
+    "20 ÷ 4 = 5"
    ]
   ],
   [

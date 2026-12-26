@@ -16,26 +16,26 @@ MMHelp.add(5, 3, {
   ],
   [
    "R",
-   "i:24000",
-   "6 × 4 = 24",
-   "6 × 4 = 24",
+   "i:27000",
+   "9 × 3 = 27",
+   "9 × 3 = 27",
    [
-    "6 × 4 = 24 → 24 000"
+    "9 × 3 = 27 → 27 000"
    ],
    [
-    "6 × 4 = 24 → 24 000"
+    "9 × 3 = 27 → 27 000"
    ]
   ],
   [
    "R",
-   "i:1200",
-   "3 × 4 = 12, then count the zeros.",
-   "3 × 4 = 12, tel dan die nulle.",
+   "i:1400",
+   "2 × 7 = 14, then count the zeros.",
+   "2 × 7 = 14, tel dan die nulle.",
    [
-    "3 × 4 = 12 → 1 200"
+    "2 × 7 = 14 → 1 400"
    ],
    [
-    "3 × 4 = 12 → 1 200"
+    "2 × 7 = 14 → 1 400"
    ]
   ],
   [
@@ -53,13 +53,13 @@ MMHelp.add(5, 3, {
   [
    "C",
    "m4:0",
-   "5 × 6 = 30, and there are three more zeros.",
-   "5 × 6 = 30, en daar is nog drie nulle.",
+   "4 × 5 = 20, and there are three more zeros.",
+   "4 × 5 = 20, en daar is nog drie nulle.",
    [
-    "5 × 6 = 30 → 30 000"
+    "4 × 5 = 20 → 20 000"
    ],
    [
-    "5 × 6 = 30 → 30 000"
+    "4 × 5 = 20 → 20 000"
    ]
   ],
   [
@@ -76,14 +76,14 @@ MMHelp.add(5, 3, {
   ],
   [
    "C",
-   "i:400",
-   "Double 25 and halve 16, then do it again.",
-   "Verdubbel 25 en halveer 16, en doen dit dan weer.",
+   "i:720",
+   "Double 45 and halve 16, then do it again.",
+   "Verdubbel 45 en halveer 16, en doen dit dan weer.",
    [
-    "25 × 16 = 50 × 8 = 100 × 4 = 400"
+    "45 × 16 = 90 × 8 = 180 × 4 = 720"
    ],
    [
-    "25 × 16 = 50 × 8 = 100 × 4 = 400"
+    "45 × 16 = 90 × 8 = 180 × 4 = 720"
    ]
   ],
   [
@@ -174,14 +174,14 @@ MMHelp.add(5, 3, {
   ],
   [
    "C",
-   "i:24",
-   "List the multiples of 8 and check which is also in the 6 times table.",
-   "Lys die veelvoude van 8 en kyk watter een ook in die 6-maaltafel is.",
+   "i:18",
+   "List the multiples of 9 and check which is also in the 6 times table.",
+   "Lys die veelvoude van 9 en kyk watter een ook in die 6-maaltafel is.",
    [
-    "8, 16, 24 → 24 = 6 × 4"
+    "9, 18 → 18 = 6 × 3"
    ],
    [
-    "8, 16, 24 → 24 = 6 × 4"
+    "9, 18 → 18 = 6 × 3"
    ]
   ],
   [
@@ -212,14 +212,14 @@ MMHelp.add(5, 3, {
   ],
   [
    "R",
-   "i:884",
-   "Split into 30 + 4 and 20 + 6.",
-   "Breek op in 30 + 4 en 20 + 6.",
+   "i:1161",
+   "Split into 40 + 3 and 20 + 7.",
+   "Breek op in 40 + 3 en 20 + 7.",
    [
-    "600 + 180 + 80 + 24 = 884"
+    "800 + 280 + 60 + 21 = 1 161"
    ],
    [
-    "600 + 180 + 80 + 24 = 884"
+    "800 + 280 + 60 + 21 = 1 161"
    ]
   ],
   [
@@ -260,14 +260,14 @@ MMHelp.add(5, 3, {
   ],
   [
    "C",
-   "i:370",
-   "Multiply 2 × 5 first.",
-   "Vermenigvuldig eers 2 × 5.",
+   "i:640",
+   "Multiply 5 × 2 first.",
+   "Vermenigvuldig eers 5 × 2.",
    [
-    "2 × 5 = 10; 37 × 10 = 370"
+    "5 × 2 = 10; 64 × 10 = 640"
    ],
    [
-    "2 × 5 = 10; 37 × 10 = 370"
+    "5 × 2 = 10; 64 × 10 = 640"
    ]
   ],
   [
@@ -298,14 +298,14 @@ MMHelp.add(5, 3, {
  "304": [
   [
    "R",
-   "i:108",
-   "600 ÷ 6 and 48 ÷ 6",
-   "600 ÷ 6 en 48 ÷ 6",
+   "i:107",
+   "800 ÷ 8 and 56 ÷ 8",
+   "800 ÷ 8 en 56 ÷ 8",
    [
-    "100 + 8 = 108"
+    "100 + 7 = 107"
    ],
    [
-    "100 + 8 = 108"
+    "100 + 7 = 107"
    ]
   ],
   [
@@ -323,13 +323,13 @@ MMHelp.add(5, 3, {
   [
    "R",
    "m4:2",
-   "4 × 39 = 156",
-   "4 × 39 = 156",
+   "5 × 38 = 190",
+   "5 × 38 = 190",
    [
-    "4 × 39 = 156 and 157 − 156 = 1. (A remainder of 5 is too big: it is more than 4.)"
+    "5 × 38 = 190 and 193 − 190 = 3. (A remainder of 8 is too big: it is more than 5.)"
    ],
    [
-    "4 × 39 = 156 en 157 − 156 = 1. ('n Res van 5 is te groot: dit is meer as 4.)"
+    "5 × 38 = 190 en 193 − 190 = 3. ('n Res van 8 is te groot: dit is meer as 5.)"
    ]
   ],
   [
@@ -396,38 +396,38 @@ MMHelp.add(5, 3, {
  "305": [
   [
    "R",
-   "i:16",
+   "i:14",
    "Sharing means divide.",
    "Deel beteken deel (÷).",
    [
-    "96 ÷ 6 = 16"
+    "98 ÷ 7 = 14"
    ],
    [
-    "96 ÷ 6 = 16"
+    "98 ÷ 7 = 14"
    ]
   ],
   [
    "R",
-   "i:300",
-   "75 × R4",
-   "75 × R4",
+   "i:270",
+   "45 × R6",
+   "45 × R6",
    [
-    "75 × 4 = 300 → R300"
+    "45 × 6 = 270 → R270"
    ],
    [
-    "75 × 4 = 300 → R300"
+    "45 × 6 = 270 → R270"
    ]
   ],
   [
    "C",
    "m4:1",
-   "50 ÷ 12 has a remainder. Do those learners stay at home?",
-   "50 ÷ 12 het 'n res. Bly daardie leerders by die huis?",
+   "80 ÷ 15 has a remainder. Do those learners stay at home?",
+   "80 ÷ 15 het 'n res. Bly daardie leerders by die huis?",
    [
-    "50 ÷ 12 = 4 remainder 2. The 2 learners need another minibus: 5."
+    "80 ÷ 15 = 5 remainder 5. The 5 learners need another minibus: 6."
    ],
    [
-    "50 ÷ 12 = 4 res 2. Die 2 leerders het nog 'n minibus nodig: 5."
+    "80 ÷ 15 = 5 res 5. Die 5 leerders het nog 'n minibus nodig: 6."
    ]
   ],
   [
@@ -456,14 +456,14 @@ MMHelp.add(5, 3, {
   ],
   [
    "C",
-   "i:18",
-   "How many groups of 2 boys are there?",
-   "Hoeveel groepe van 2 seuns is daar?",
+   "i:20",
+   "How many groups of 3 boys are there?",
+   "Hoeveel groepe van 3 seuns is daar?",
    [
-    "12 ÷ 2 = 6; 6 × 3 = 18"
+    "15 ÷ 3 = 5; 5 × 4 = 20"
    ],
    [
-    "12 ÷ 2 = 6; 6 × 3 = 18"
+    "15 ÷ 3 = 5; 5 × 4 = 20"
    ]
   ],
   [

@@ -32,9 +32,9 @@ T.push({
       sim('g5-s1001', S.s1001, L, m) + tip("Die tweede ry is altyd 'n veelvoud van 10. As dit nie op 0 eindig nie, het jy vergeet dat die syfer tiene voorstel.");
   },
   qs: [
-    { en: 'Which is the best estimate for 547 × 45?', af: 'Watter een is die beste skatting vir 547 × 45?', o: [['25 000', '2 500', '250 000', '20 000'], ['25 000', '2 500', '250 000', '20 000']], a: 0, lv: 'R', h: ['Round to 500 × 50.', 'Rond af tot 500 × 50.'], s: same('500 × 50 = 25 000') },
+    { en: 'Which is the best estimate for 682 × 38?', af: 'Watter een is die beste skatting vir 682 × 38?', o: [['28 000', '2 800', '280 000', '21 000'], ['28 000', '2 800', '280 000', '21 000']], a: 0, lv: 'R', h: ['Round to 700 × 40.', 'Rond af tot 700 × 40.'], s: same('700 × 40 = 28 000') },
     { en: '324 × 23 = ?', af: '324 × 23 = ?', a: '7 452', lv: 'R', h: ['324 × 3, then 324 × 20.', '324 × 3, dan 324 × 20.'], s: same('972 + 6 480 = 7 452') },
-    { en: '418 × 36 = ?', af: '418 × 36 = ?', a: '15 048', lv: 'R', h: ['418 × 6, then 418 × 30.', '418 × 6, dan 418 × 30.'], s: same('2 508 + 12 540 = 15 048') },
+    { en: '527 × 43 = ?', af: '527 × 43 = ?', a: '22 661', lv: 'R', h: ['527 × 3, then 527 × 40.', '527 × 3, dan 527 × 40.'], s: same('1 581 + 21 080 = 22 661') },
     { en: 'In 263 × 47, what is the part product 263 × 40?', af: 'Wat is die deelproduk 263 × 40 in 263 × 47?', a: '10 520', lv: 'R', h: ['263 × 4, then × 10.', '263 × 4, dan × 10.'], s: same('263 × 4 = 1 052; × 10 = 10 520') },
     { en: '605 × 18 = ?', af: '605 × 18 = ?', a: '10 890', lv: 'C', h: ['Watch the 0 in the tens place of 605.', 'Pas op vir die 0 in die tieneplek van 605.'], s: same('605 × 8 = 4 840; 605 × 10 = 6 050; 4 840 + 6 050 = 10 890') },
     { en: 'Thabo worked out 312 × 24 as 1 248 + 624 = 1 872. What went wrong?', af: 'Thabo het 312 × 24 uitgewerk as 1 248 + 624 = 1 872. Wat het verkeerd geloop?', o: [['He forgot that the 2 stands for 20: it should be 6 240.', 'He should have subtracted.', '312 × 4 is not 1 248.', 'Nothing: he is right.'], ['Hy het vergeet dat die 2 vir 20 staan: dit moet 6 240 wees.', 'Hy moes afgetrek het.', '312 × 4 is nie 1 248 nie.', 'Niks: hy is reg.']], a: 0, lv: 'C', h: ['What is 312 × 20?', 'Wat is 312 × 20?'], s: same('312 × 20 = 6 240; 1 248 + 6 240 = 7 488') },
@@ -72,13 +72,13 @@ T.push({
       sim('g5-s1002', S.s1002, L, m) + tip('As jy een getal verdubbel en die ander halveer, bly die antwoord dieselfde: 2 × 3 × 4 = 24 en 4 × 3 × 2 = 24.');
   },
   qs: [
-    { en: '547 × 45 = 547 × 40 + 547 × ?', af: '547 × 45 = 547 × 40 + 547 × ?', a: '5', lv: 'K', h: ['45 = 40 + ?', '45 = 40 + ?'], s: same('45 = 40 + 5') },
-    { en: 'Which is the same as 547 × 45?', af: 'Watter een is dieselfde as 547 × 45?', o: [['547 × 50 − 547 × 5', '547 × 50 + 547 × 5', '547 × 40 × 5', '500 × 45 + 47'], ['547 × 50 − 547 × 5', '547 × 50 + 547 × 5', '547 × 40 × 5', '500 × 45 + 47']], a: 0, lv: 'C', h: ['45 = 50 − 5', '45 = 50 − 5'], s: same('547 × (50 − 5) = 547 × 50 − 547 × 5') },
-    { en: '25 × 36: halve 36 and double 25. What is the answer?', af: '25 × 36: halveer 36 en verdubbel 25. Wat is die antwoord?', a: '900', lv: 'R', h: ['50 × 18, then again: 100 × 9.', '50 × 18, dan weer: 100 × 9.'], s: same('25 × 36 = 50 × 18 = 100 × 9 = 900') },
-    { en: '125 × 48 = ?', af: '125 × 48 = ?', a: '6 000', lv: 'C', h: ['Double 125 and halve 48, three times.', 'Verdubbel 125 en halveer 48, drie keer.'], s: same('250 × 24 = 500 × 12 = 1 000 × 6 = 6 000') },
-    { en: '214 × 6 = 214 × 2 × 3. What is 214 × 2?', af: '214 × 6 = 214 × 2 × 3. Wat is 214 × 2?', a: '428', lv: 'K', h: ['Double 214.', 'Verdubbel 214.'], s: same('214 + 214 = 428') },
-    { en: 'Use factors to work out 214 × 6.', af: 'Gebruik faktore om 214 × 6 uit te werk.', a: '1 284', lv: 'R', h: ['428 × 3', '428 × 3'], s: same('214 × 2 = 428; 428 × 3 = 1 284') },
-    { en: 'Work out 399 × 21. (Hint: 400 × 21 − 21)', af: 'Werk 399 × 21 uit. (Wenk: 400 × 21 − 21)', a: '8 379', lv: 'C', h: ['400 × 21 = 8 400', '400 × 21 = 8 400'], s: same('8 400 − 21 = 8 379') },
+    { en: '638 × 27 = 638 × 20 + 638 × ?', af: '638 × 27 = 638 × 20 + 638 × ?', a: '7', lv: 'K', h: ['27 = 20 + ?', '27 = 20 + ?'], s: same('27 = 20 + 7') },
+    { en: 'Which is the same as 423 × 38?', af: 'Watter een is dieselfde as 423 × 38?', o: [['423 × 40 − 423 × 2', '423 × 40 + 423 × 2', '423 × 30 × 8', '400 × 38 + 23'], ['423 × 40 − 423 × 2', '423 × 40 + 423 × 2', '423 × 30 × 8', '400 × 38 + 23']], a: 0, lv: 'C', h: ['38 = 40 − 2', '38 = 40 − 2'], s: same('423 × (40 − 2) = 423 × 40 − 423 × 2') },
+    { en: '25 × 28: halve 28 and double 25. What is the answer?', af: '25 × 28: halveer 28 en verdubbel 25. Wat is die antwoord?', a: '700', lv: 'R', h: ['50 × 14, then again: 100 × 7.', '50 × 14, dan weer: 100 × 7.'], s: same('25 × 28 = 50 × 14 = 100 × 7 = 700') },
+    { en: '125 × 56 = ?', af: '125 × 56 = ?', a: '7 000', lv: 'C', h: ['Double 125 and halve 56, three times.', 'Verdubbel 125 en halveer 56, drie keer.'], s: same('250 × 28 = 500 × 14 = 1 000 × 7 = 7 000') },
+    { en: '317 × 6 = 317 × 2 × 3. What is 317 × 2?', af: '317 × 6 = 317 × 2 × 3. Wat is 317 × 2?', a: '634', lv: 'K', h: ['Double 317.', 'Verdubbel 317.'], s: same('317 + 317 = 634') },
+    { en: 'Use factors to work out 317 × 6.', af: 'Gebruik faktore om 317 × 6 uit te werk.', a: '1 902', lv: 'R', h: ['634 × 3', '634 × 3'], s: same('317 × 2 = 634; 634 × 3 = 1 902') },
+    { en: 'Work out 299 × 34. (Hint: 300 × 34 − 34)', af: 'Werk 299 × 34 uit. (Wenk: 300 × 34 − 34)', a: '10 166', lv: 'C', h: ['300 × 34 = 10 200', '300 × 34 = 10 200'], s: same('10 200 − 34 = 10 166') },
     { en: 'A minibus taxi carries 15 passengers. It makes 48 full trips. How many passengers is that?', af: "'n Minibustaxi vervoer 15 passasiers. Dit maak 48 vol ritte. Hoeveel passasiers is dit?", a: '720', lv: 'P', h: ['Double 15 and halve 48.', 'Verdubbel 15 en halveer 48.'], s: same('15 × 48 = 30 × 24 = 60 × 12 = 720') }
   ],
   wb: {
@@ -107,16 +107,20 @@ T.push({
     return en ? hero('nest-eggs', 'You do not need to know the 17 times table to divide by 17. Make a <strong>clue board</strong> of easy multiples, then take away big groups until less than 17 is left.') +
       def('Building a clue board for 17', '10 × 17 = 170 · 20 × 17 = 340 (double) · 5 × 17 = 85 (half of 170) · 2 × 17 = 34 · 6 × 17 = 102') +
       ex('442 ÷ 17', ['Take away 20 × 17: <span class="math">442 − 340 = 102</span>.', 'Take away 6 × 17: <span class="math">102 − 102 = 0</span>.', '20 + 6 = <strong>26</strong>. Check: 26 × 17 = 260 + 182 = 442 ✓.']) +
+      ex('When something is left over: 500 ÷ 23', ['Take away 20 × 23: <span class=\"math\">500 − 460 = 40</span>.', 'Take away 1 × 23: <span class=\"math\">40 − 23 = 17</span>. 17 is less than 23, so stop.', '500 ÷ 23 = <strong>21 remainder 17</strong>.']) +
+      ex('Take away 100 groups first: 2 756 ÷ 26', ['100 × 26 = 2 600, and <span class=\"math\">2 756 − 2 600 = 156</span>.', '6 × 26 = 156, and <span class=\"math\">156 − 156 = 0</span>.', '<span class=\"math\">100 + 6 = 106</span>, so 2 756 ÷ 26 = <strong>106</strong>.']) +
       sim('g5-s1003', S.s1003, L, m) + tip('Estimate first: 442 ÷ 17 is about 400 ÷ 20 = 20, so the answer is a bit more than 20.')
       : hero('nest-eggs', "Jy hoef nie die 17-tafel te ken om deur 17 te deel nie. Maak 'n <strong>leidraadbord</strong> van maklike veelvoude, en neem dan groot groepe weg totdat minder as 17 oorbly.") +
       def("'n Leidraadbord vir 17", '10 × 17 = 170 · 20 × 17 = 340 (verdubbel) · 5 × 17 = 85 (helfte van 170) · 2 × 17 = 34 · 6 × 17 = 102') +
       ex('442 ÷ 17', ['Neem 20 × 17 weg: <span class="math">442 − 340 = 102</span>.', 'Neem 6 × 17 weg: <span class="math">102 − 102 = 0</span>.', '20 + 6 = <strong>26</strong>. Kontroleer: 26 × 17 = 260 + 182 = 442 ✓.']) +
+      ex('As daar iets oorbly: 500 ÷ 23', ['Neem 20 × 23 weg: <span class=\"math\">500 − 460 = 40</span>.', 'Neem 1 × 23 weg: <span class=\"math\">40 − 23 = 17</span>. 17 is minder as 23, so hou op.', '500 ÷ 23 = <strong>21 res 17</strong>.']) +
+      ex('Neem eers 100 groepe weg: 2 756 ÷ 26', ['100 × 26 = 2 600, en <span class=\"math\">2 756 − 2 600 = 156</span>.', '6 × 26 = 156, en <span class=\"math\">156 − 156 = 0</span>.', '<span class=\"math\">100 + 6 = 106</span>, so 2 756 ÷ 26 = <strong>106</strong>.']) +
       sim('g5-s1003', S.s1003, L, m) + tip("Skat eers: 442 ÷ 17 is omtrent 400 ÷ 20 = 20, so die antwoord is 'n bietjie meer as 20.");
   },
   qs: [
-    { en: '442 ÷ 17 = ?', af: '442 ÷ 17 = ?', a: '26', lv: 'R', h: ['20 × 17 = 340. How much is left?', '20 × 17 = 340. Hoeveel bly oor?'], s: same('442 − 340 = 102; 102 = 6 × 17; 20 + 6 = 26') },
+    { en: '322 ÷ 14 = ?', af: '322 ÷ 14 = ?', a: '23', lv: 'R', h: ['20 × 14 = 280. How much is left?', '20 × 14 = 280. Hoeveel bly oor?'], s: same('322 − 280 = 42; 42 = 3 × 14; 20 + 3 = 23') },
     { en: '10 × 23 = 230. What is 20 × 23?', af: '10 × 23 = 230. Wat is 20 × 23?', a: '460', lv: 'K', h: ['Double 230.', 'Verdubbel 230.'], s: same('2 × 230 = 460') },
-    { en: '10 × 17 = 170. What is 5 × 17?', af: '10 × 17 = 170. Wat is 5 × 17?', a: '85', lv: 'K', h: ['5 is half of 10.', '5 is die helfte van 10.'], s: same('170 ÷ 2 = 85') },
+    { en: '10 × 28 = 280. What is 5 × 28?', af: '10 × 28 = 280. Wat is 5 × 28?', a: '140', lv: 'K', h: ['5 is half of 10.', '5 is die helfte van 10.'], s: same('280 ÷ 2 = 140') },
     { en: '504 ÷ 24 = ?', af: '504 ÷ 24 = ?', a: '21', lv: 'R', h: ['20 × 24 = 480', '20 × 24 = 480'], s: same('504 − 480 = 24; 20 + 1 = 21') },
     { en: '875 ÷ 25 = ?', af: '875 ÷ 25 = ?', a: '35', lv: 'R', h: ['There are 4 groups of 25 in every 100.', 'Daar is 4 groepe van 25 in elke 100.'], s: same('800 ÷ 25 = 32; 75 ÷ 25 = 3; 32 + 3 = 35') },
     { en: 'What is the remainder when 739 is divided by 32?', af: 'Wat is die res as 739 deur 32 gedeel word?', a: '3', lv: 'C', h: ['20 × 32 = 640; how many more 32s fit?', '20 × 32 = 640; hoeveel meer 32\'s pas in?'], s: same('739 − 640 = 99; 99 − 96 = 3 (23 × 32 = 736)') },
@@ -151,11 +155,11 @@ T.push({
       sim('g5-s1004', S.s1004, L, m) + tip('Lees die vraag weer nadat jy gedeel het: vra dit vir vol groepe, vir groepe wat nodig is, of vir wat oorbly?');
   },
   qs: [
-    { en: 'A bus holds 45 people. 312 learners go on a trip. How many buses are needed?', af: "'n Bus hou 45 mense. 312 leerders gaan op 'n uitstappie. Hoeveel busse is nodig?", a: '7', lv: 'C', h: ['312 ÷ 45 has a remainder. Do those learners stay home?', '312 ÷ 45 het \'n res. Bly daardie leerders by die huis?'], s: same('312 ÷ 45 = 6 r 42 → 7') },
-    { en: 'Eggs are packed in boxes of 12. How many full boxes can be packed with 500 eggs?', af: 'Eiers word in houers van 12 verpak. Hoeveel vol houers kan met 500 eiers verpak word?', a: '41', lv: 'C', h: ['Only full boxes count.', 'Net vol houers tel.'], s: same('500 ÷ 12 = 41 r 8 → 41') },
-    { en: 'How do you check that 442 ÷ 17 = 26?', af: 'Hoe kontroleer jy dat 442 ÷ 17 = 26?', o: [['26 × 17', '442 × 17', '442 − 26', '17 ÷ 26'], ['26 × 17', '442 × 17', '442 − 26', '17 ÷ 26']], a: 0, lv: 'K', h: ['Multiplying undoes dividing.', 'Vermenigvuldig maak deel ongedaan.'], s: same('26 × 17 = 442 ✓') },
+    { en: 'A bus holds 52 people. 380 learners go on a trip. How many buses are needed?', af: "'n Bus hou 52 mense. 380 leerders gaan op 'n uitstappie. Hoeveel busse is nodig?", a: '8', lv: 'C', h: ['380 ÷ 52 has a remainder. Do those learners stay home?', '380 ÷ 52 het \'n res. Bly daardie leerders by die huis?'], s: same('380 ÷ 52 = 7 r 16 → 8') },
+    { en: 'Bread rolls are packed in bags of 15. How many full bags can be packed with 400 rolls?', af: 'Broodrolletjies word in sakke van 15 verpak. Hoeveel vol sakke kan met 400 rolletjies verpak word?', a: '26', lv: 'C', h: ['Only full bags count.', 'Net vol sakke tel.'], s: same('400 ÷ 15 = 26 r 10 → 26') },
+    { en: 'How do you check that 468 ÷ 13 = 36?', af: 'Hoe kontroleer jy dat 468 ÷ 13 = 36?', o: [['36 × 13', '468 × 13', '468 − 36', '13 ÷ 36'], ['36 × 13', '468 × 13', '468 − 36', '13 ÷ 36']], a: 0, lv: 'K', h: ['Multiplying undoes dividing.', 'Vermenigvuldig maak deel ongedaan.'], s: same('36 × 13 = 468 ✓') },
     { en: '1 248 ÷ 24 = ?', af: '1 248 ÷ 24 = ?', a: '52', lv: 'R', h: ['50 × 24 = 1 200', '50 × 24 = 1 200'], s: same('1 248 − 1 200 = 48 = 2 × 24; 50 + 2 = 52') },
-    { en: 'A car travels 14 km on 1 litre of petrol. How many litres does it need for 588 km?', af: "'n Motor ry 14 km op 1 liter petrol. Hoeveel liter het dit vir 588 km nodig?", a: '42', lv: 'R', h: ['How many 14s in 588?', "Hoeveel 14's is in 588?"], s: same('40 × 14 = 560; 588 − 560 = 28 = 2 × 14; 42') },
+    { en: 'A car travels 16 km on 1 litre of petrol. How many litres does it need for 592 km?', af: "'n Motor ry 16 km op 1 liter petrol. Hoeveel liter het dit vir 592 km nodig?", a: '37', lv: 'R', h: ['How many 16s in 592?', "Hoeveel 16's is in 592?"], s: same('30 × 16 = 480; 592 − 480 = 112 = 7 × 16; 30 + 7 = 37') },
     { en: 'R936 is shared equally among 18 learners. How many rand does each learner get?', af: 'R936 word gelykop tussen 18 leerders gedeel. Hoeveel rand kry elke leerder?', a: '52', lv: 'R', h: ['50 × 18 = 900', '50 × 18 = 900'], s: same('936 − 900 = 36 = 2 × 18; 52') },
     { en: '3 125 ÷ 25 = ?', af: '3 125 ÷ 25 = ?', a: '125', lv: 'R', h: ['100 × 25 = 2 500', '100 × 25 = 2 500'], s: same('3 125 − 2 500 = 625 = 25 × 25; 100 + 25 = 125') },
     { en: 'A farmer packs 1 000 oranges into bags of 24. He sells each full bag for R30. How much money does he get for the full bags?', af: "'n Boer pak 1 000 lemoene in sakke van 24. Hy verkoop elke vol sak vir R30. Hoeveel geld kry hy vir die vol sakke?", a: '1 230', lv: 'P', h: ['First find the number of full bags.', 'Kry eers die getal vol sakke.'], s: same('1 000 ÷ 24 = 41 r 16; 41 × R30 = R1 230') }
