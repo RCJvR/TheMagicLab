@@ -7,12 +7,12 @@ exports.thermo = function (t, label) {
   for (let v = 0; v <= 40; v++) { const yy = y(v).toFixed(1), w = v % 10 === 0 ? 18 : v % 5 === 0 ? 13 : 8; s += '<line x1="70" y1="' + yy + '" x2="' + (70 + w) + '" y2="' + yy + '" stroke="currentColor" stroke-width="' + (v % 5 ? 1.5 : 2.5) + '"/>'; if (v % 10 === 0) s += '<text x="94" y="' + (+yy + 7) + '" font-size="20" font-weight="700" fill="currentColor">' + v + '</text>'; }
   return '<svg viewBox="0 0 140 384" style="width:96px;display:inline-block;margin:6px 10px;vertical-align:middle" role="img" aria-label="' + (label || 'thermometer') + '">' + s + '<text x="94" y="372" font-size="18" fill="currentColor">°C</text></svg>';
 };
-/* Static measuring jug: fill in ml, max in ml (1 000 or 2 000), marks every 100 ml, numbers every 500 ml. */
+/* Static measuring jug: fill in mℓ, max in mℓ (1 000 or 2 000), marks every 100 mℓ, numbers every 500 mℓ. */
 exports.jug = function (fill, max, label) {
   const top = 40, bot = 300, y = v => bot - v / max * (bot - top);
   let s = '<path d="M40 24 V300 Q40 316 56 316 H164 Q180 316 180 300 V24" fill="none" stroke="currentColor" stroke-width="4"/><rect x="42" y="' + y(fill).toFixed(1) + '" width="136" height="' + (bot + 14 - y(fill)).toFixed(1) + '" fill="rgba(56,189,248,.45)"/>';
   for (let v = 100; v <= max; v += 100) { const yy = y(v).toFixed(1), big = v % 500 === 0; s += '<line x1="180" y1="' + yy + '" x2="' + (big ? 152 : 164) + '" y2="' + yy + '" stroke="currentColor" stroke-width="' + (big ? 3 : 2) + '"/>'; if (big) s += '<text x="148" y="' + (+yy + 7) + '" font-size="19" font-weight="700" text-anchor="end" fill="currentColor">' + (v >= 1000 ? (v / 1000) + ' ℓ' : v) + '</text>'; }
-  return '<svg viewBox="0 0 220 330" style="width:130px;display:inline-block;margin:6px 10px;vertical-align:middle" role="img" aria-label="' + (label || 'jug') + '">' + s + '<text x="186" y="20" font-size="16" fill="currentColor">ml</text></svg>';
+  return '<svg viewBox="0 0 220 330" style="width:130px;display:inline-block;margin:6px 10px;vertical-align:middle" role="img" aria-label="' + (label || 'jug') + '">' + s + '<text x="186" y="20" font-size="16" fill="currentColor">mℓ</text></svg>';
 };
 
 /* 701 Long tape measure: a piece of a builder's tape; read metres and centimetres, then write it in centimetres. */
@@ -101,8 +101,8 @@ exports.s703 = function (L, root) {
     if (r === 0) return l + ' ℓ';
     if (r === 500 && k === 0) return l + L.dec + '5 ℓ';
     if (FR[r] && k < 2) return (l ? l + ' ' : '') + FR[r] + ' ℓ';
-    if (l && k === 1) return l + ' ℓ ' + r + ' ml';
-    return fmt(v) + ' ml';
+    if (l && k === 1) return l + ' ℓ ' + r + ' mℓ';
+    return fmt(v) + ' mℓ';
   }
   function draw() {
     box.innerHTML = items.map((it, i) => { const n = order.indexOf(i); return '<button class="g4-btn ghost" data-i="' + i + '" aria-pressed="' + (n >= 0) + '" style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px;padding:10px 8px;position:relative">' + stk(it.s, '') + '<span style="font-size:22px;font-weight:800">' + it.f + '</span>' + (n >= 0 ? '<span style="position:absolute;top:4px;left:8px;font-size:20px;font-weight:900;color:#fbbf24">' + (n + 1) + '</span>' : '') + '</button>'; }).join('');
@@ -123,7 +123,7 @@ exports.s703 = function (L, root) {
       draw();
       if (order.length === 4) {
         const ok = order.every((i, k) => k === 0 || items[order[k - 1]].v < items[i].v);
-        const list = items.slice().sort((a, b) => a.v - b.v).map(it => /ℓ/.test(it.f) ? it.f + ' = ' + fmt(it.v) + ' ml' : it.f).join('; ');
+        const list = items.slice().sort((a, b) => a.v - b.v).map(it => /ℓ/.test(it.f) ? it.f + ' = ' + fmt(it.v) + ' mℓ' : it.f).join('; ');
         out.className = 'g4-out ' + (ok ? 'good' : 'bad'); out.innerHTML = (ok ? L.good : L.bad) + ' ' + list;
       }
       return;

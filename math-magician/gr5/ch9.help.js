@@ -4,14 +4,14 @@ MMHelp.add(5, 9, {
  "901": [
   [
    "R",
-   "i:7/8",
-   "Add the numerators; the parts are still eighths.",
-   "Tel die tellers op; die dele is steeds agstes.",
+   "i:6/7",
+   "Add the numerators; the parts are still sevenths.",
+   "Tel die tellers op; die dele is steeds sewendes.",
    [
-    "3 + 4 = 7 → 7/8"
+    "2 + 4 = 6 → 6/7"
    ],
    [
-    "3 + 4 = 7 → 7/8"
+    "2 + 4 = 6 → 6/7"
    ]
   ],
   [
@@ -28,26 +28,26 @@ MMHelp.add(5, 9, {
   ],
   [
    "R",
-   "i:11/5",
-   "5 fifths make a whole.",
-   "5 vyfdes maak 'n heel.",
+   "i:12/9",
+   "9 ninths make a whole.",
+   "9 negendes maak 'n heel.",
    [
-    "2/5 + 4/5 = 6/5 = 1 1/5"
+    "4/9 + 7/9 = 11/9 = 1 2/9"
    ],
    [
-    "2/5 + 4/5 = 6/5 = 1 1/5"
+    "4/9 + 7/9 = 11/9 = 1 2/9"
    ]
   ],
   [
    "C",
    "m4:0",
-   "Are the parts still quarters?",
-   "Is die dele steeds kwarte?",
+   "Are the parts still fifths?",
+   "Is die dele steeds vyfdes?",
    [
-    "1/4 + 2/4 = 3/4"
+    "2/5 + 1/5 = 3/5"
    ],
    [
-    "1/4 + 2/4 = 3/4"
+    "2/5 + 1/5 = 3/5"
    ]
   ],
   [
@@ -102,38 +102,38 @@ MMHelp.add(5, 9, {
  "902": [
   [
    "R",
-   "i:4/8",
-   "Take 3 eighths away from 7 eighths.",
-   "Neem 3 agstes van 7 agstes weg.",
+   "i:6/11",
+   "Take 4 elevenths away from 10 elevenths.",
+   "Neem 4 elfdes van 10 elfdes weg.",
    [
-    "7 − 3 = 4 → 4/8"
+    "10 − 4 = 6 → 6/11"
    ],
    [
-    "7 − 3 = 4 → 4/8"
+    "10 − 4 = 6 → 6/11"
    ]
   ],
   [
    "R",
-   "i:5/8",
-   "1 whole = 8/8",
-   "1 heel = 8/8",
+   "i:3/7",
+   "1 whole = 7/7",
+   "1 heel = 7/7",
    [
-    "8/8 − 3/8 = 5/8"
+    "7/7 − 4/7 = 3/7"
    ],
    [
-    "8/8 − 3/8 = 5/8"
+    "7/7 − 4/7 = 3/7"
    ]
   ],
   [
    "R",
-   "i:5/10",
+   "i:6/9",
    "Subtract the numerators.",
    "Trek die tellers af.",
    [
-    "9 − 4 = 5 → 5/10"
+    "7 − 1 = 6 → 6/9"
    ],
    [
-    "9 − 4 = 5 → 5/10"
+    "7 − 1 = 6 → 6/9"
    ]
   ],
   [
@@ -162,14 +162,14 @@ MMHelp.add(5, 9, {
   ],
   [
    "R",
-   "i:3/6",
-   "5 sixths − 2 sixths",
-   "5 sesdes − 2 sesdes",
+   "i:2/8",
+   "7 eighths − 5 eighths",
+   "7 agstes − 5 agstes",
    [
-    "5/6 − 2/6 = 3/6"
+    "7/8 − 5/8 = 2/8"
    ],
    [
-    "5/6 − 2/6 = 3/6"
+    "7/8 − 5/8 = 2/8"
    ]
   ],
   [
@@ -200,14 +200,14 @@ MMHelp.add(5, 9, {
  "903": [
   [
    "R",
-   "i:34/5",
-   "Add the wholes, then the fifths.",
-   "Tel die hele op, dan die vyfdes.",
+   "i:55/7",
+   "Add the wholes, then the sevenths.",
+   "Tel die hele op, dan die sewendes.",
    [
-    "2 + 1 = 3; 1/5 + 3/5 = 4/5 → 3 4/5"
+    "4 + 1 = 5; 2/7 + 3/7 = 5/7 → 5 5/7"
    ],
    [
-    "2 + 1 = 3; 1/5 + 3/5 = 4/5 → 3 4/5"
+    "4 + 1 = 5; 2/7 + 3/7 = 5/7 → 5 5/7"
    ]
   ],
   [
@@ -224,14 +224,14 @@ MMHelp.add(5, 9, {
   ],
   [
    "C",
-   "i:62/5",
-   "7/5 is more than a whole.",
-   "7/5 is meer as 'n heel.",
+   "i:62/7",
+   "9/7 is more than a whole.",
+   "9/7 is meer as 'n heel.",
    [
-    "5 + 7/5 = 5 + 5/5 + 2/5 = 6 2/5"
+    "5 + 9/7 = 5 + 7/7 + 2/7 = 6 2/7"
    ],
    [
-    "5 + 7/5 = 5 + 5/5 + 2/5 = 6 2/5"
+    "5 + 9/7 = 5 + 7/7 + 2/7 = 6 2/7"
    ]
   ],
   [
@@ -260,14 +260,14 @@ MMHelp.add(5, 9, {
   ],
   [
    "C",
-   "i:44/6",
-   "10/6 = 1 4/6",
-   "10/6 = 1 4/6",
+   "i:46/9",
+   "15/9 = 1 6/9",
+   "15/9 = 1 6/9",
    [
-    "3 + 10/6 = 3 + 1 4/6 = 4 4/6"
+    "3 + 15/9 = 3 + 1 6/9 = 4 6/9"
    ],
    [
-    "3 + 10/6 = 3 + 1 4/6 = 4 4/6"
+    "3 + 15/9 = 3 + 1 6/9 = 4 6/9"
    ]
   ],
   [
@@ -298,14 +298,14 @@ MMHelp.add(5, 9, {
  "904": [
   [
    "R",
-   "i:33/7",
-   "Wholes first, then sevenths.",
-   "Eers hele, dan sewendes.",
+   "i:44/9",
+   "Wholes first, then ninths.",
+   "Eers hele, dan negendes.",
    [
-    "4 − 1 = 3; 5/7 − 2/7 = 3/7 → 3 3/7"
+    "6 − 2 = 4; 7/9 − 3/9 = 4/9 → 4 4/9"
    ],
    [
-    "4 − 1 = 3; 5/7 − 2/7 = 3/7 → 3 3/7"
+    "6 − 2 = 4; 7/9 − 3/9 = 4/9 → 4 4/9"
    ]
   ],
   [
@@ -322,26 +322,26 @@ MMHelp.add(5, 9, {
   ],
   [
    "C",
-   "i:34/5",
-   "You cannot take 4/5 from 3/5: break a whole.",
-   "Jy kan nie 4/5 van 3/5 wegneem nie: breek 'n heel.",
+   "i:33/7",
+   "You cannot take 6/7 from 2/7: break a whole.",
+   "Jy kan nie 6/7 van 2/7 wegneem nie: breek 'n heel.",
    [
-    "3 + 8/5 − 4/5 = 3 4/5"
+    "3 + 9/7 − 6/7 = 3 3/7"
    ],
    [
-    "3 + 8/5 − 4/5 = 3 4/5"
+    "3 + 9/7 − 6/7 = 3 3/7"
    ]
   ],
   [
    "C",
-   "i:35/8",
-   "5 = 4 + 8/8",
-   "5 = 4 + 8/8",
+   "i:34/9",
+   "6 = 5 + 9/9",
+   "6 = 5 + 9/9",
    [
-    "4 + 8/8 − 1 3/8 = 3 5/8"
+    "5 + 9/9 − 2 5/9 = 3 4/9"
    ],
    [
-    "4 + 8/8 − 1 3/8 = 3 5/8"
+    "5 + 9/9 − 2 5/9 = 3 4/9"
    ]
   ],
   [

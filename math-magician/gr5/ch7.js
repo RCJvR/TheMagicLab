@@ -51,12 +51,12 @@ MathMagician.registerChapter(7, {
     },
     {
      "type": "mc",
-     "text": "35 mm is the same as …",
+     "text": "62 mm is the same as …",
      "options": [
-      "3 m 5 cm",
-      "30 cm 5 mm",
-      "3 cm 5 mm",
-      "35 cm"
+      "6 m 2 cm",
+      "60 cm 2 mm",
+      "6 cm 2 mm",
+      "62 cm"
      ],
      "answer": 2,
      "topic": "Length"
@@ -95,7 +95,7 @@ MathMagician.registerChapter(7, {
    "lesson": {
     "heading": "Mass: grams and kilograms",
     "sub": "Chapter 7 · Topic 2",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/scales.webp\" srcset=\"/assets/stickers/scales@2x.webp 2x\" alt=\"\"><p>Mass tells us how heavy something is. Light things are measured in <strong>grams (g)</strong>; heavier things in <strong>kilograms (kg)</strong>. <strong>1 kg = 1&nbsp;000 g</strong>.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Writing masses</div><p>We can write a mass in kilograms (5 kg), in grams (250 g), in both (3 kg 45 g) or with a fraction (2 ¾ kg = 2&nbsp;750 g). A bag that says <strong>2,5 kg</strong> holds 2 ½ kg = 2&nbsp;500 g.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Converting and solving</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>4&nbsp;250 g = 4&nbsp;000 g + 250 g = <strong>4 kg 250 g</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>1 ¼ kg = 1&nbsp;000 g + 250 g = <strong>1&nbsp;250 g</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Potatoes cost R15 per kilogram. 4 kg cost 4 × R15 = <strong>R60</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s702\"><h4>🎮 Balance the Parcel</h4><p class=\"how\">A balance scale is level when both sides have the same mass.</p><div class=\"g4-stage\"><svg data-k=\"svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"balance scale\"></svg></div><p data-k=\"pan\" style=\"font-size:17px;margin:2px 0;text-align:center\"></p><div class=\"g4-row\" data-k=\"pieces\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"undo\">↶ Take off</button></div><div class=\"g4-row\" style=\"font-size:20px;align-items:center\"><input class=\"g4-input\" data-k=\"kg\" inputmode=\"numeric\" aria-label=\"kg\" style=\"width:56px\"> kg <input class=\"g4-input\" data-k=\"g\" inputmode=\"numeric\" aria-label=\"grams\" style=\"width:72px\"> g</div><div class=\"g4-row\"><button class=\"g4-btn\" data-k=\"check\">Check</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num, fmt } = window.G4;\n  const svg = q(root, 'svg'), out = q(root, 'out'), ik = q(root, 'kg'), ig = q(root, 'g'), pan = q(root, 'pan');\n  const PIECES = [2000, 1000, 500, 200, 100, 50];\n  let X = 0, on = [];\n  const lab = v => v >= 1000 ? (v / 1000) + ' kg' : v + ' g';\n  function draw() {\n    const W = on.reduce((a, b) => a + b, 0), ang = W === X ? 0 : Math.sign(W - X) * Math.max(3, Math.min(8, Math.abs(W - X) / X * 20)), r = ang * Math.PI / 180;\n    // a hanging balance: beam turns about (200, 46); each pan hangs straight down from a beam end\n    let s = '<rect x=\"194\" y=\"46\" width=\"12\" height=\"160\" fill=\"#94a3b8\"/><rect x=\"150\" y=\"204\" width=\"100\" height=\"10\" rx=\"4\" fill=\"#94a3b8\"/>';\n    s += '<g transform=\"rotate(' + ang.toFixed(1) + ' 200 46)\"><rect x=\"50\" y=\"41\" width=\"300\" height=\"10\" rx=\"5\" fill=\"#e2e8f0\"/></g><circle cx=\"200\" cy=\"46\" r=\"7\" fill=\"#fff\"/>';\n    const hangPan = (x, inner) => { const ex = 200 + (x - 200) * Math.cos(r), ey = 46 + (x - 200) * Math.sin(r); return '<g transform=\"translate(' + (ex - x).toFixed(1) + ' ' + (ey - 46).toFixed(1) + ')\"><line x1=\"' + x + '\" y1=\"46\" x2=\"' + (x - 50) + '\" y2=\"176\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"' + x + '\" y1=\"46\" x2=\"' + (x + 50) + '\" y2=\"176\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"' + (x - 58) + '\" y=\"176\" width=\"116\" height=\"8\" rx=\"4\" fill=\"#e2e8f0\"/>' + inner + '</g>'; };\n    s += hangPan(60, '<rect x=\"30\" y=\"130\" width=\"60\" height=\"46\" rx=\"6\" fill=\"#b45309\" stroke=\"#fbbf24\" stroke-width=\"2\"/><text x=\"60\" y=\"161\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#fff\">?</text>');\n    let stack = '';\n    on.slice().sort((a, b) => b - a).forEach((v, i) => { const cx = 340 + (i % 2 ? 27 : -27), y = 176 - 19 * (Math.floor(i / 2) + 1); stack += '<rect x=\"' + (cx - 26) + '\" y=\"' + y + '\" width=\"52\" height=\"18\" rx=\"4\" fill=\"#64748b\" stroke=\"#cbd5e1\"/><text x=\"' + cx + '\" y=\"' + (y + 14) + '\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">' + lab(v) + '</text>'; });\n    s += hangPan(340, stack);\n    svg.innerHTML = s;\n    pan.textContent = L.onPan(on.length ? fmt(W) + ' g' : '0 g');\n  }\n  function fresh() {\n    X = rnd(3, 99) * 50; on = []; ik.value = ''; ig.value = ''; draw();\n    out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.p) { if (on.length < 12) on.push(+b.dataset.p); draw(); const W = on.reduce((a, c) => a + c, 0); out.className = 'g4-out'; out.innerHTML = W === X ? L.balanced : W > X ? L.heavy : L.light; return; }\n    if (b.dataset.k === 'undo') { on.pop(); draw(); return; }\n    if (b.dataset.k === 'new') return fresh();\n    if (b.dataset.k !== 'check') return;\n    const W = on.reduce((a, c) => a + c, 0);\n    if (W !== X) { out.className = 'g4-out bad'; out.innerHTML = L.notYet; return; }\n    const kg = num(ik.value) || 0, g = num(ig.value) || 0, ok = kg === Math.floor(X / 1000) && g === X % 1000;\n    out.className = 'g4-out ' + (ok ? 'good' : 'bad');\n    out.innerHTML = ok ? L.good(Math.floor(X / 1000), X % 1000, fmt(X)) : L.bad(fmt(X));\n  });\n  q(root, 'pieces').innerHTML = PIECES.map(v => '<button class=\"g4-btn ghost\" data-p=\"' + v + '\">+ ' + lab(v) + '</button>').join('');\n  fresh();\n})(__rev({\"onPan\":{\"__fn\":\"w => 'On the right pan: ' + w\"},\"ask\":\"Add mass pieces to the right pan until the scale is level.\",\"balanced\":\"Level! The pieces balance the parcel. Now write its mass in kilograms and grams.\",\"heavy\":\"The right pan goes down: too heavy. Take a piece off.\",\"light\":\"The parcel side is still lower: add more.\",\"notYet\":\"Balance the scale first: it is not level yet.\",\"good\":{\"__fn\":\"(kg, g, X) => 'Correct! The parcel is ' + kg + ' kg ' + g + ' g = ' + X + ' g.'\"},\"bad\":{\"__fn\":\"X => 'Not quite. The pieces add up to ' + X + ' g. How many whole kilograms is that, and how many grams are left?'\"}}), document.getElementById('g5-s702')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Kitchen scales show grams; bathroom scales show kilograms. Read the marks between the numbers carefully.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/scales.webp\" srcset=\"/assets/stickers/scales@2x.webp 2x\" alt=\"\"><p>Mass tells us how heavy something is. Light things are measured in <strong>grams (g)</strong>; heavier things in <strong>kilograms (kg)</strong>. <strong>1 kg = 1&nbsp;000 g</strong>.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Writing masses</div><p>We can write a mass in kilograms (5 kg), in grams (250 g), in both (3 kg 45 g) or with a fraction (2 ¾ kg = 2&nbsp;750 g). A bag that says <strong>2,5 kg</strong> holds 2 ½ kg = 2&nbsp;500 g.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Converting and solving</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>4&nbsp;250 g = 4&nbsp;000 g + 250 g = <strong>4 kg 250 g</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>1 ¼ kg = 1&nbsp;000 g + 250 g = <strong>1&nbsp;250 g</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Potatoes cost R15 per kilogram. 4 kg cost 4 × R15 = <strong>R60</strong>.</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Making a recipe bigger or smaller</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>A recipe for 5 people uses 200 g of pasta. For 20 people: <span class=\"math\">20 ÷ 5 = 4</span>, so you need 4 times as much: <span class=\"math\">4 × 200 = 800</span> <strong>g</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>For 1 person you need 5 times less: <span class=\"math\">200 ÷ 5 = 40</span> <strong>g</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s702\"><h4>🎮 Balance the Parcel</h4><p class=\"how\">A balance scale is level when both sides have the same mass.</p><div class=\"g4-stage\"><svg data-k=\"svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"balance scale\"></svg></div><p data-k=\"pan\" style=\"font-size:17px;margin:2px 0;text-align:center\"></p><div class=\"g4-row\" data-k=\"pieces\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"undo\">↶ Take off</button></div><div class=\"g4-row\" style=\"font-size:20px;align-items:center\"><input class=\"g4-input\" data-k=\"kg\" inputmode=\"numeric\" aria-label=\"kg\" style=\"width:56px\"> kg <input class=\"g4-input\" data-k=\"g\" inputmode=\"numeric\" aria-label=\"grams\" style=\"width:72px\"> g</div><div class=\"g4-row\"><button class=\"g4-btn\" data-k=\"check\">Check</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num, fmt } = window.G4;\n  const svg = q(root, 'svg'), out = q(root, 'out'), ik = q(root, 'kg'), ig = q(root, 'g'), pan = q(root, 'pan');\n  const PIECES = [2000, 1000, 500, 200, 100, 50];\n  let X = 0, on = [];\n  const lab = v => v >= 1000 ? (v / 1000) + ' kg' : v + ' g';\n  function draw() {\n    const W = on.reduce((a, b) => a + b, 0), ang = W === X ? 0 : Math.sign(W - X) * Math.max(3, Math.min(8, Math.abs(W - X) / X * 20)), r = ang * Math.PI / 180;\n    // a hanging balance: beam turns about (200, 46); each pan hangs straight down from a beam end\n    let s = '<rect x=\"194\" y=\"46\" width=\"12\" height=\"160\" fill=\"#94a3b8\"/><rect x=\"150\" y=\"204\" width=\"100\" height=\"10\" rx=\"4\" fill=\"#94a3b8\"/>';\n    s += '<g transform=\"rotate(' + ang.toFixed(1) + ' 200 46)\"><rect x=\"50\" y=\"41\" width=\"300\" height=\"10\" rx=\"5\" fill=\"#e2e8f0\"/></g><circle cx=\"200\" cy=\"46\" r=\"7\" fill=\"#fff\"/>';\n    const hangPan = (x, inner) => { const ex = 200 + (x - 200) * Math.cos(r), ey = 46 + (x - 200) * Math.sin(r); return '<g transform=\"translate(' + (ex - x).toFixed(1) + ' ' + (ey - 46).toFixed(1) + ')\"><line x1=\"' + x + '\" y1=\"46\" x2=\"' + (x - 50) + '\" y2=\"176\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"' + x + '\" y1=\"46\" x2=\"' + (x + 50) + '\" y2=\"176\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"' + (x - 58) + '\" y=\"176\" width=\"116\" height=\"8\" rx=\"4\" fill=\"#e2e8f0\"/>' + inner + '</g>'; };\n    s += hangPan(60, '<rect x=\"30\" y=\"130\" width=\"60\" height=\"46\" rx=\"6\" fill=\"#b45309\" stroke=\"#fbbf24\" stroke-width=\"2\"/><text x=\"60\" y=\"161\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#fff\">?</text>');\n    let stack = '';\n    on.slice().sort((a, b) => b - a).forEach((v, i) => { const cx = 340 + (i % 2 ? 27 : -27), y = 176 - 19 * (Math.floor(i / 2) + 1); stack += '<rect x=\"' + (cx - 26) + '\" y=\"' + y + '\" width=\"52\" height=\"18\" rx=\"4\" fill=\"#64748b\" stroke=\"#cbd5e1\"/><text x=\"' + cx + '\" y=\"' + (y + 14) + '\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">' + lab(v) + '</text>'; });\n    s += hangPan(340, stack);\n    svg.innerHTML = s;\n    pan.textContent = L.onPan(on.length ? fmt(W) + ' g' : '0 g');\n  }\n  function fresh() {\n    X = rnd(3, 99) * 50; on = []; ik.value = ''; ig.value = ''; draw();\n    out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.p) { if (on.length < 12) on.push(+b.dataset.p); draw(); const W = on.reduce((a, c) => a + c, 0); out.className = 'g4-out'; out.innerHTML = W === X ? L.balanced : W > X ? L.heavy : L.light; return; }\n    if (b.dataset.k === 'undo') { on.pop(); draw(); return; }\n    if (b.dataset.k === 'new') return fresh();\n    if (b.dataset.k !== 'check') return;\n    const W = on.reduce((a, c) => a + c, 0);\n    if (W !== X) { out.className = 'g4-out bad'; out.innerHTML = L.notYet; return; }\n    const kg = num(ik.value) || 0, g = num(ig.value) || 0, ok = kg === Math.floor(X / 1000) && g === X % 1000;\n    out.className = 'g4-out ' + (ok ? 'good' : 'bad');\n    out.innerHTML = ok ? L.good(Math.floor(X / 1000), X % 1000, fmt(X)) : L.bad(fmt(X));\n  });\n  q(root, 'pieces').innerHTML = PIECES.map(v => '<button class=\"g4-btn ghost\" data-p=\"' + v + '\">+ ' + lab(v) + '</button>').join('');\n  fresh();\n})(__rev({\"onPan\":{\"__fn\":\"w => 'On the right pan: ' + w\"},\"ask\":\"Add mass pieces to the right pan until the scale is level.\",\"balanced\":\"Level! The pieces balance the parcel. Now write its mass in kilograms and grams.\",\"heavy\":\"The right pan goes down: too heavy. Take a piece off.\",\"light\":\"The parcel side is still lower: add more.\",\"notYet\":\"Balance the scale first: it is not level yet.\",\"good\":{\"__fn\":\"(kg, g, X) => 'Correct! The parcel is ' + kg + ' kg ' + g + ' g = ' + X + ' g.'\"},\"bad\":{\"__fn\":\"X => 'Not quite. The pieces add up to ' + X + ' g. How many whole kilograms is that, and how many grams are left?'\"}}), document.getElementById('g5-s702')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Kitchen scales show grams; bathroom scales show kilograms. Read the marks between the numbers carefully.</span></div>"
    },
    "questions": [
     {
@@ -106,20 +106,20 @@ MathMagician.registerChapter(7, {
     },
     {
      "type": "mc",
-     "text": "4 250 g is the same as …",
+     "text": "6 380 g is the same as …",
      "options": [
-      "4 kg 25 g",
-      "4 kg 250 g",
-      "42 kg 50 g",
-      "425 kg"
+      "6 kg 38 g",
+      "6 kg 380 g",
+      "63 kg 80 g",
+      "638 kg"
      ],
      "answer": 1,
      "topic": "Mass"
     },
     {
      "type": "input",
-     "text": "2 ¾ kg = ? g",
-     "answer": "2 750",
+     "text": "3 ¾ kg = ? g",
+     "answer": "3 750",
      "topic": "Mass"
     },
     {
@@ -127,7 +127,7 @@ MathMagician.registerChapter(7, {
      "text": "Which unit would you use for the mass of a bag of potatoes?",
      "options": [
       "kg",
-      "ml",
+      "mℓ",
       "km",
       "g"
      ],
@@ -148,8 +148,8 @@ MathMagician.registerChapter(7, {
     },
     {
      "type": "input",
-     "text": "A bag of flour has \"2,5 kg\" printed on it. How many grams of flour is that?",
-     "answer": "2 500",
+     "text": "A bag of flour has \"3,5 kg\" printed on it. How many grams of flour is that?",
+     "answer": "3 500",
      "topic": "Mass"
     },
     {
@@ -174,36 +174,36 @@ MathMagician.registerChapter(7, {
    "lesson": {
     "heading": "Capacity: millilitres and litres",
     "sub": "Chapter 7 · Topic 3",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/kettle.webp\" srcset=\"/assets/stickers/kettle@2x.webp 2x\" alt=\"\"><p><strong>Capacity</strong> is how much a container can hold. Small amounts are measured in <strong>millilitres (ml)</strong>; bigger amounts in <strong>litres (ℓ)</strong>. <strong>1 ℓ = 1&nbsp;000 ml</strong>.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Writing capacities</div><p>We write 5 ℓ, 250 ml, 2 ℓ 80 ml or 2 ¾ ℓ. A bottle marked <strong>1,5 ℓ</strong> holds 1 ½ ℓ = 1&nbsp;500 ml. A tall container does not always hold more than a short, wide one.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Reading a jug and converting</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><svg viewBox=\"0 0 220 330\" style=\"width:130px;display:inline-block;margin:6px 10px;vertical-align:middle\" role=\"img\" aria-label=\"jug\"><path d=\"M40 24 V300 Q40 316 56 316 H164 Q180 316 180 300 V24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><rect x=\"42\" y=\"118.0\" width=\"136\" height=\"196.0\" fill=\"rgba(56,189,248,.45)\"/><line x1=\"180\" y1=\"274.0\" x2=\"164\" y2=\"274.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"248.0\" x2=\"164\" y2=\"248.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"222.0\" x2=\"164\" y2=\"222.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"196.0\" x2=\"164\" y2=\"196.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"170.0\" x2=\"152\" y2=\"170.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"177\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">500</text><line x1=\"180\" y1=\"144.0\" x2=\"164\" y2=\"144.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"118.0\" x2=\"164\" y2=\"118.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"92.0\" x2=\"164\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"66.0\" x2=\"164\" y2=\"66.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"40.0\" x2=\"152\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"47\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">1 ℓ</text><text x=\"186\" y=\"20\" font-size=\"16\" fill=\"currentColor\">ml</text></svg>Each small mark is 100 ml. The water is 2 marks above 500 ml: <strong>700 ml</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>3&nbsp;750 ml = <strong>3 ℓ 750 ml</strong>; 4 ½ ℓ = <strong>4&nbsp;500 ml</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Mix juice 1 part to 4 parts water: 200 ml juice needs 4 × 200 = <strong>800 ml</strong> water.</span></div></div><div class=\"g4-sim\" id=\"g5-s703\"><h4>🎮 Least to Most</h4><p class=\"how\">The labels use different units. The pictures do not show the size: read the labels.</p><div class=\"g4-row\" data-k=\"cards\" style=\"flex-wrap:wrap;justify-content:center\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"clear\">Start again</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, fmt, shuffle, stk } = window.G4;\n  const box = q(root, 'cards'), out = q(root, 'out');\n  let items = [], order = [];\n  const FR = { 250: '¼', 500: '½', 750: '¾' };\n  function form(v) {\n    const l = Math.floor(v / 1000), r = v % 1000, k = rnd(0, 2);\n    if (r === 0) return l + ' ℓ';\n    if (r === 500 && k === 0) return l + L.dec + '5 ℓ';\n    if (FR[r] && k < 2) return (l ? l + ' ' : '') + FR[r] + ' ℓ';\n    if (l && k === 1) return l + ' ℓ ' + r + ' ml';\n    return fmt(v) + ' ml';\n  }\n  function draw() {\n    box.innerHTML = items.map((it, i) => { const n = order.indexOf(i); return '<button class=\"g4-btn ghost\" data-i=\"' + i + '\" aria-pressed=\"' + (n >= 0) + '\" style=\"display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px;padding:10px 8px;position:relative\">' + stk(it.s, '') + '<span style=\"font-size:22px;font-weight:800\">' + it.f + '</span>' + (n >= 0 ? '<span style=\"position:absolute;top:4px;left:8px;font-size:20px;font-weight:900;color:#fbbf24\">' + (n + 1) + '</span>' : '') + '</button>'; }).join('');\n    box.querySelectorAll('.g4-stk').forEach(im => { im.style.width = '56px'; im.style.height = '56px'; });\n  }\n  function fresh() {\n    const pool = new Set();\n    while (pool.size < 4) { const v = rnd(1, 12) * 250 + (Math.random() < 0.5 ? rnd(1, 9) * 10 : 0); pool.add(v); }\n    const ST = shuffle(['plastic-bottle', 'juice-box', 'milk', 'glass-jar']);\n    items = shuffle([...pool]).map((v, i) => ({ v, f: form(v), s: ST[i] })); order = []; draw();\n    out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.i !== undefined) {\n      const i = +b.dataset.i, n = order.indexOf(i);\n      if (n >= 0) order.splice(n, 1); else order.push(i);\n      draw();\n      if (order.length === 4) {\n        const ok = order.every((i, k) => k === 0 || items[order[k - 1]].v < items[i].v);\n        const list = items.slice().sort((a, b) => a.v - b.v).map(it => /ℓ/.test(it.f) ? it.f + ' = ' + fmt(it.v) + ' ml' : it.f).join('; ');\n        out.className = 'g4-out ' + (ok ? 'good' : 'bad'); out.innerHTML = (ok ? L.good : L.bad) + ' ' + list;\n      }\n      return;\n    }\n    if (b.dataset.k === 'new') fresh(); else if (b.dataset.k === 'clear') { order = []; draw(); out.className = 'g4-out'; out.innerHTML = L.ask; }\n  });\n  fresh();\n})(__rev({\"dec\":\",\",\"ask\":\"Tap the containers in order: the one that holds the least first.\",\"good\":\"Correct order!\",\"bad\":\"Not quite. Change them all to millilitres to compare:\"}), document.getElementById('g5-s703')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>To compare, change everything to millilitres: ¾ ℓ = 750 ml, 1 ℓ 80 ml = 1&nbsp;080 ml.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/kettle.webp\" srcset=\"/assets/stickers/kettle@2x.webp 2x\" alt=\"\"><p><strong>Capacity</strong> is how much a container can hold. Small amounts are measured in <strong>millilitres (mℓ)</strong>; bigger amounts in <strong>litres (ℓ)</strong>. <strong>1 ℓ = 1&nbsp;000 mℓ</strong>.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Writing capacities</div><p>We write 5 ℓ, 250 mℓ, 2 ℓ 80 mℓ or 2 ¾ ℓ. A bottle marked <strong>1,5 ℓ</strong> holds 1 ½ ℓ = 1&nbsp;500 mℓ. A tall container does not always hold more than a short, wide one.</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Reading a jug and converting</div><div class=\"example-step\"><span class=\"step-num\">1</span><span><svg viewBox=\"0 0 220 330\" style=\"width:130px;display:inline-block;margin:6px 10px;vertical-align:middle\" role=\"img\" aria-label=\"jug\"><path d=\"M40 24 V300 Q40 316 56 316 H164 Q180 316 180 300 V24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><rect x=\"42\" y=\"118.0\" width=\"136\" height=\"196.0\" fill=\"rgba(56,189,248,.45)\"/><line x1=\"180\" y1=\"274.0\" x2=\"164\" y2=\"274.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"248.0\" x2=\"164\" y2=\"248.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"222.0\" x2=\"164\" y2=\"222.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"196.0\" x2=\"164\" y2=\"196.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"170.0\" x2=\"152\" y2=\"170.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"177\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">500</text><line x1=\"180\" y1=\"144.0\" x2=\"164\" y2=\"144.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"118.0\" x2=\"164\" y2=\"118.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"92.0\" x2=\"164\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"66.0\" x2=\"164\" y2=\"66.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"40.0\" x2=\"152\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"47\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">1 ℓ</text><text x=\"186\" y=\"20\" font-size=\"16\" fill=\"currentColor\">mℓ</text></svg>Each small mark is 100 mℓ. The water is 2 marks above 500 mℓ: <strong>700 mℓ</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>3&nbsp;750 mℓ = <strong>3 ℓ 750 mℓ</strong>; 4 ½ ℓ = <strong>4&nbsp;500 mℓ</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>Mix juice 1 part to 4 parts water: 200 mℓ juice needs 4 × 200 = <strong>800 mℓ</strong> water.</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ How many glasses can you fill?</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>You pour 3 ℓ of water into glasses of 500 mℓ. Use the same unit first: 3 ℓ = 3&nbsp;000 mℓ.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Then divide: <span class=\"math\">3&nbsp;000 ÷ 500 = 6</span>. You can fill <strong>6 glasses</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s703\"><h4>🎮 Least to Most</h4><p class=\"how\">The labels use different units. The pictures do not show the size: read the labels.</p><div class=\"g4-row\" data-k=\"cards\" style=\"flex-wrap:wrap;justify-content:center\"></div><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"clear\">Start again</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, fmt, shuffle, stk } = window.G4;\n  const box = q(root, 'cards'), out = q(root, 'out');\n  let items = [], order = [];\n  const FR = { 250: '¼', 500: '½', 750: '¾' };\n  function form(v) {\n    const l = Math.floor(v / 1000), r = v % 1000, k = rnd(0, 2);\n    if (r === 0) return l + ' ℓ';\n    if (r === 500 && k === 0) return l + L.dec + '5 ℓ';\n    if (FR[r] && k < 2) return (l ? l + ' ' : '') + FR[r] + ' ℓ';\n    if (l && k === 1) return l + ' ℓ ' + r + ' mℓ';\n    return fmt(v) + ' mℓ';\n  }\n  function draw() {\n    box.innerHTML = items.map((it, i) => { const n = order.indexOf(i); return '<button class=\"g4-btn ghost\" data-i=\"' + i + '\" aria-pressed=\"' + (n >= 0) + '\" style=\"display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px;padding:10px 8px;position:relative\">' + stk(it.s, '') + '<span style=\"font-size:22px;font-weight:800\">' + it.f + '</span>' + (n >= 0 ? '<span style=\"position:absolute;top:4px;left:8px;font-size:20px;font-weight:900;color:#fbbf24\">' + (n + 1) + '</span>' : '') + '</button>'; }).join('');\n    box.querySelectorAll('.g4-stk').forEach(im => { im.style.width = '56px'; im.style.height = '56px'; });\n  }\n  function fresh() {\n    const pool = new Set();\n    while (pool.size < 4) { const v = rnd(1, 12) * 250 + (Math.random() < 0.5 ? rnd(1, 9) * 10 : 0); pool.add(v); }\n    const ST = shuffle(['plastic-bottle', 'juice-box', 'milk', 'glass-jar']);\n    items = shuffle([...pool]).map((v, i) => ({ v, f: form(v), s: ST[i] })); order = []; draw();\n    out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.i !== undefined) {\n      const i = +b.dataset.i, n = order.indexOf(i);\n      if (n >= 0) order.splice(n, 1); else order.push(i);\n      draw();\n      if (order.length === 4) {\n        const ok = order.every((i, k) => k === 0 || items[order[k - 1]].v < items[i].v);\n        const list = items.slice().sort((a, b) => a.v - b.v).map(it => /ℓ/.test(it.f) ? it.f + ' = ' + fmt(it.v) + ' mℓ' : it.f).join('; ');\n        out.className = 'g4-out ' + (ok ? 'good' : 'bad'); out.innerHTML = (ok ? L.good : L.bad) + ' ' + list;\n      }\n      return;\n    }\n    if (b.dataset.k === 'new') fresh(); else if (b.dataset.k === 'clear') { order = []; draw(); out.className = 'g4-out'; out.innerHTML = L.ask; }\n  });\n  fresh();\n})(__rev({\"dec\":\",\",\"ask\":\"Tap the containers in order: the one that holds the least first.\",\"good\":\"Correct order!\",\"bad\":\"Not quite. Change them all to millilitres to compare:\"}), document.getElementById('g5-s703')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>To compare, change everything to millilitres: ¾ ℓ = 750 mℓ, 1 ℓ 80 mℓ = 1&nbsp;080 mℓ.</span></div>"
    },
    "questions": [
     {
      "type": "input",
-     "text": "1 ℓ = ? ml",
+     "text": "1 ℓ = ? mℓ",
      "answer": "1 000",
      "topic": "Capacity"
     },
     {
      "type": "mc",
-     "text": "3 750 ml is the same as …",
+     "text": "2 640 mℓ is the same as …",
      "options": [
-      "375 ℓ",
-      "3 ℓ 75 ml",
-      "3 ℓ 750 ml",
-      "37 ℓ 50 ml"
+      "264 ℓ",
+      "2 ℓ 64 mℓ",
+      "2 ℓ 640 mℓ",
+      "26 ℓ 40 mℓ"
      ],
      "answer": 2,
      "topic": "Capacity"
     },
     {
      "type": "input",
-     "text": "4 ½ ℓ = ? ml",
-     "answer": "4 500",
+     "text": "6 ½ ℓ = ? mℓ",
+     "answer": "6 500",
      "topic": "Capacity"
     },
     {
      "type": "input",
-     "text": "How much water is in the jug, in ml?<svg viewBox=\"0 0 220 330\" style=\"width:130px;display:inline-block;margin:6px 10px;vertical-align:middle\" role=\"img\" aria-label=\"jug\"><path d=\"M40 24 V300 Q40 316 56 316 H164 Q180 316 180 300 V24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><rect x=\"42\" y=\"144.0\" width=\"136\" height=\"170.0\" fill=\"rgba(56,189,248,.45)\"/><line x1=\"180\" y1=\"274.0\" x2=\"164\" y2=\"274.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"248.0\" x2=\"164\" y2=\"248.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"222.0\" x2=\"164\" y2=\"222.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"196.0\" x2=\"164\" y2=\"196.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"170.0\" x2=\"152\" y2=\"170.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"177\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">500</text><line x1=\"180\" y1=\"144.0\" x2=\"164\" y2=\"144.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"118.0\" x2=\"164\" y2=\"118.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"92.0\" x2=\"164\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"66.0\" x2=\"164\" y2=\"66.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"40.0\" x2=\"152\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"47\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">1 ℓ</text><text x=\"186\" y=\"20\" font-size=\"16\" fill=\"currentColor\">ml</text></svg>",
+     "text": "How much water is in the jug, in mℓ?<svg viewBox=\"0 0 220 330\" style=\"width:130px;display:inline-block;margin:6px 10px;vertical-align:middle\" role=\"img\" aria-label=\"jug\"><path d=\"M40 24 V300 Q40 316 56 316 H164 Q180 316 180 300 V24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><rect x=\"42\" y=\"144.0\" width=\"136\" height=\"170.0\" fill=\"rgba(56,189,248,.45)\"/><line x1=\"180\" y1=\"274.0\" x2=\"164\" y2=\"274.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"248.0\" x2=\"164\" y2=\"248.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"222.0\" x2=\"164\" y2=\"222.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"196.0\" x2=\"164\" y2=\"196.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"170.0\" x2=\"152\" y2=\"170.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"177\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">500</text><line x1=\"180\" y1=\"144.0\" x2=\"164\" y2=\"144.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"118.0\" x2=\"164\" y2=\"118.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"92.0\" x2=\"164\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"66.0\" x2=\"164\" y2=\"66.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"180\" y1=\"40.0\" x2=\"152\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"148\" y=\"47\" font-size=\"19\" font-weight=\"700\" text-anchor=\"end\" fill=\"currentColor\">1 ℓ</text><text x=\"186\" y=\"20\" font-size=\"16\" fill=\"currentColor\">mℓ</text></svg>",
      "answer": "600",
      "topic": "Capacity"
     },
@@ -211,10 +211,10 @@ MathMagician.registerChapter(7, {
      "type": "mc",
      "text": "Which bottle holds the most?",
      "options": [
-      "1 ℓ 80 ml",
+      "1 ℓ 80 mℓ",
       "1 ¼ ℓ",
       "1,5 ℓ",
-      "1 450 ml"
+      "1 450 mℓ"
      ],
      "answer": 2,
      "topic": "Capacity"
@@ -224,7 +224,7 @@ MathMagician.registerChapter(7, {
      "text": "Which unit would you use for a dose of cough medicine?",
      "options": [
       "km",
-      "ml",
+      "mℓ",
       "ℓ",
       "kg"
      ],
@@ -233,13 +233,13 @@ MathMagician.registerChapter(7, {
     },
     {
      "type": "input",
-     "text": "A 2 ℓ bottle of juice is poured into glasses that hold 250 ml each. How many glasses can be filled?",
+     "text": "A 2 ℓ bottle of juice is poured into glasses that hold 250 mℓ each. How many glasses can be filled?",
      "answer": "8",
      "topic": "Capacity"
     },
     {
      "type": "input",
-     "text": "Cool-drink syrup is mixed 1 part syrup to 4 parts water. How many ml of water are needed for 300 ml of syrup?",
+     "text": "Cool-drink syrup is mixed 1 part syrup to 4 parts water. How many mℓ of water are needed for 300 mℓ of syrup?",
      "answer": "1 200",
      "topic": "Capacity"
     }
@@ -300,8 +300,8 @@ MathMagician.registerChapter(7, {
     },
     {
      "type": "input",
-     "text": "In the morning it was 9 °C. In the afternoon it was 26 °C. How many degrees warmer was the afternoon?",
-     "answer": "17",
+     "text": "In the morning it was 7 °C. In the afternoon it was 23 °C. How many degrees warmer was the afternoon?",
+     "answer": "16",
      "topic": "Temperature"
     },
     {
@@ -502,29 +502,29 @@ MathMagician.registerChapter(7, {
       "parts": [
        {
         "label": "a)",
-        "text": "5 ℓ = ? ml",
+        "text": "5 ℓ = ? mℓ",
         "marks": 1
        },
        {
         "label": "b)",
-        "text": "2 080 ml = ? ℓ ? ml",
+        "text": "2 080 mℓ = ? ℓ ? mℓ",
         "marks": 1
        },
        {
         "label": "c)",
-        "text": "¾ ℓ = ? ml",
+        "text": "¾ ℓ = ? mℓ",
         "marks": 1
        },
        {
         "label": "d)",
-        "text": "1,5 ℓ = ? ml",
+        "text": "1,5 ℓ = ? mℓ",
         "marks": 1
        }
       ]
      },
      {
       "num": "10",
-      "text": "A 1 ℓ bottle of milk is poured into cups of 200 ml. How many cups can be filled?",
+      "text": "A 1 ℓ bottle of milk is poured into cups of 200 mℓ. How many cups can be filled?",
       "parts": [
        {
         "label": "",
@@ -539,12 +539,12 @@ MathMagician.registerChapter(7, {
       "parts": [
        {
         "label": "a)",
-        "text": "How much water is needed for 250 ml concentrate?",
+        "text": "How much water is needed for 250 mℓ concentrate?",
         "marks": 1
        },
        {
         "label": "b)",
-        "text": "How much juice is that altogether? Write it in ℓ and ml.",
+        "text": "How much juice is that altogether? Write it in ℓ and mℓ.",
         "marks": 2
        }
       ]
@@ -751,22 +751,22 @@ MathMagician.registerChapter(7, {
     "answers": [
      {
       "num": "Q9a",
-      "ans": "5 000 ml",
+      "ans": "5 000 mℓ",
       "note": ""
      },
      {
       "num": "Q9b",
-      "ans": "2 ℓ 80 ml",
+      "ans": "2 ℓ 80 mℓ",
       "note": ""
      },
      {
       "num": "Q9c",
-      "ans": "750 ml",
+      "ans": "750 mℓ",
       "note": ""
      },
      {
       "num": "Q9d",
-      "ans": "1 500 ml",
+      "ans": "1 500 mℓ",
       "note": "1,5 ℓ = 1 ½ ℓ"
      },
      {
@@ -776,13 +776,13 @@ MathMagician.registerChapter(7, {
      },
      {
       "num": "Q11a",
-      "ans": "1 000 ml",
+      "ans": "1 000 mℓ",
       "note": "4 × 250"
      },
      {
       "num": "Q11b",
-      "ans": "1 ℓ 250 ml",
-      "note": "250 + 1 000 = 1 250 ml"
+      "ans": "1 ℓ 250 mℓ",
+      "note": "250 + 1 000 = 1 250 mℓ"
      },
      {
       "num": "Q12",

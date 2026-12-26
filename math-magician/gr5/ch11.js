@@ -10,23 +10,23 @@ MathMagician.registerChapter(11, {
    "lesson": {
     "heading": "Rand and cents: notes, coins and converting",
     "sub": "Chapter 11 · Topic 1",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/sa-flag.webp\" srcset=\"/assets/stickers/sa-flag@2x.webp 2x\" alt=\"\"><p>South African money is counted in <strong>rand (R)</strong> and <strong>cents (c)</strong>. <strong>R1 = 100c</strong>. We write R12,50 for 12 rand and 50 cents.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Converting</div><p>Rand to cents: × 100. R12,50 = 1 200c + 50c = <strong>1 250c</strong>.<br>Cents to rand: every 100c is R1. 375c = <strong>R3,75</strong>; 1 205c = <strong>R12,05</strong> (5 cents is written ,05).</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Comparing and rounding</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Which is more, R4,05 or 450c? R4,05 = 405c, so <strong>450c</strong> is more.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>R47,60 rounded to the nearest rand is <strong>R48</strong>, because 60c is more than half a rand.</span></div></div><div class=\"g4-sim\" id=\"g5-s1101\"><h4>🎮 Fewest Notes and Coins</h4><p class=\"how\">South African notes: R200, R100, R50, R20, R10. Coins: R5, R2, R1, 50c, 20c, 10c.</p><div class=\"g4-big\" data-k=\"goal\" style=\"font-size:30px\"></div><div class=\"g4-row\" data-k=\"pieces\" style=\"flex-wrap:wrap\"></div><div data-k=\"tray\" style=\"min-height:40px;text-align:center;margin:6px 0\"></div><p data-k=\"tot\" style=\"text-align:center;font-size:17px;margin:4px 0\"></p><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"undo\">↶ Take back</button><button class=\"g4-btn\" data-k=\"check\">Check</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, fmt } = window.G4;\n  const out = q(root, 'out'), goal = q(root, 'goal'), tray = q(root, 'tray'), tot = q(root, 'tot');\n  const PIECES = [20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10];\n  const money = c => 'R' + fmt(Math.floor(c / 100)) + (c % 100 ? ',' + String(c % 100).padStart(2, '0') : '');\n  const lab = c => c >= 100 ? 'R' + c / 100 : c + 'c';\n  let want = 0, paid = [];\n  const best = v => { let n = 0; PIECES.forEach(p => { n += Math.floor(v / p); v %= p; }); return n; };\n  function draw() {\n    const s = paid.reduce((a, b) => a + b, 0);\n    tray.innerHTML = paid.length ? paid.slice().sort((a, b) => b - a).map(p => '<span style=\"display:inline-block;margin:3px;padding:4px 8px;border-radius:' + (p >= 1000 ? '4px' : '50%') + ';background:' + (p >= 1000 ? '#166534' : p >= 100 ? '#a16207' : '#78716c') + ';color:#fff;font-weight:800;font-size:15px;min-width:34px;text-align:center\">' + lab(p) + '</span>').join('') : '<span style=\"opacity:.85\">' + L.empty + '</span>';\n    tot.textContent = L.total(money(s), paid.length);\n  }\n  function fresh() {\n    want = rnd(12, 1999) * 100 + (Math.random() < 0.6 ? rnd(1, 9) * 10 : 0); paid = [];\n    goal.textContent = money(want); draw(); out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.p) { paid.push(+b.dataset.p); draw(); return; }\n    if (b.dataset.k === 'undo') { paid.pop(); draw(); return; }\n    if (b.dataset.k === 'new') return fresh();\n    if (b.dataset.k !== 'check') return;\n    const s = paid.reduce((a, c) => a + c, 0), m = best(want);\n    if (s !== want) { out.className = 'g4-out bad'; out.innerHTML = s > want ? L.over(money(s - want)) : L.under(money(want - s)); return; }\n    out.className = 'g4-out ' + (paid.length === m ? 'good' : 'bad');\n    out.innerHTML = paid.length === m ? L.good(m) : L.more(paid.length, m);\n  });\n  q(root, 'pieces').innerHTML = PIECES.map(p => '<button class=\"g4-btn ghost\" data-p=\"' + p + '\" style=\"min-width:64px\">' + lab(p) + '</button>').join('');\n  fresh();\n})(__rev({\"empty\":\"Nothing yet\",\"total\":{\"__fn\":\"(m, n) => 'You have paid ' + m + ' with ' + n + ' piece' + (n === 1 ? '' : 's') + '.'\"},\"ask\":\"Pay the exact amount with as few notes and coins as you can.\",\"over\":{\"__fn\":\"d => 'Too much: you paid ' + d + ' extra. Take something off.'\"},\"under\":{\"__fn\":\"d => 'Not enough yet: ' + d + ' still to pay.'\"},\"good\":{\"__fn\":\"m => 'Correct! ' + m + ' pieces is the fewest possible: start with the biggest note that fits.'\"},\"more\":{\"__fn\":\"(n, m) => 'The amount is right, but you used ' + n + ' pieces. It can be done with ' + m + '. Use bigger notes and coins first.'\"}}), document.getElementById('g5-s1101')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>When you work with rand and cents together, change everything to cents first.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/sa-flag.webp\" srcset=\"/assets/stickers/sa-flag@2x.webp 2x\" alt=\"\"><p>South African money is counted in <strong>rand (R)</strong> and <strong>cents (c)</strong>. <strong>R1 = 100c</strong>. We write R12,50 for 12 rand and 50 cents.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Converting</div><p>Rand to cents: × 100. R12,50 = 1 200c + 50c = <strong>1 250c</strong>.<br>Cents to rand: every 100c is R1. 375c = <strong>R3,75</strong>; 1 205c = <strong>R12,05</strong> (5 cents is written ,05).</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Comparing and rounding</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Which is more, R4,05 or 450c? R4,05 = 405c, so <strong>450c</strong> is more.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>R47,60 rounded to the nearest rand is <strong>R48</strong>, because 60c is more than half a rand.</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ The fewest notes and coins for R137</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Take the biggest note that fits: R100. R37 is left.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Then R20 (R17 left), R10 (R7 left), R5 (R2 left) and R2.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>That is R100 + R20 + R10 + R5 + R2: <strong>5 notes and coins</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s1101\"><h4>🎮 Fewest Notes and Coins</h4><p class=\"how\">South African notes: R200, R100, R50, R20, R10. Coins: R5, R2, R1, 50c, 20c, 10c.</p><div class=\"g4-big\" data-k=\"goal\" style=\"font-size:30px\"></div><div class=\"g4-row\" data-k=\"pieces\" style=\"flex-wrap:wrap\"></div><div data-k=\"tray\" style=\"min-height:40px;text-align:center;margin:6px 0\"></div><p data-k=\"tot\" style=\"text-align:center;font-size:17px;margin:4px 0\"></p><div class=\"g4-row\"><button class=\"g4-btn ghost\" data-k=\"undo\">↶ Take back</button><button class=\"g4-btn\" data-k=\"check\">Check</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, fmt } = window.G4;\n  const out = q(root, 'out'), goal = q(root, 'goal'), tray = q(root, 'tray'), tot = q(root, 'tot');\n  const PIECES = [20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10];\n  const money = c => 'R' + fmt(Math.floor(c / 100)) + (c % 100 ? ',' + String(c % 100).padStart(2, '0') : '');\n  const lab = c => c >= 100 ? 'R' + c / 100 : c + 'c';\n  let want = 0, paid = [];\n  const best = v => { let n = 0; PIECES.forEach(p => { n += Math.floor(v / p); v %= p; }); return n; };\n  function draw() {\n    const s = paid.reduce((a, b) => a + b, 0);\n    tray.innerHTML = paid.length ? paid.slice().sort((a, b) => b - a).map(p => '<span style=\"display:inline-block;margin:3px;padding:4px 8px;border-radius:' + (p >= 1000 ? '4px' : '50%') + ';background:' + (p >= 1000 ? '#166534' : p >= 100 ? '#a16207' : '#78716c') + ';color:#fff;font-weight:800;font-size:15px;min-width:34px;text-align:center\">' + lab(p) + '</span>').join('') : '<span style=\"opacity:.85\">' + L.empty + '</span>';\n    tot.textContent = L.total(money(s), paid.length);\n  }\n  function fresh() {\n    want = rnd(12, 1999) * 100 + (Math.random() < 0.6 ? rnd(1, 9) * 10 : 0); paid = [];\n    goal.textContent = money(want); draw(); out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.p) { paid.push(+b.dataset.p); draw(); return; }\n    if (b.dataset.k === 'undo') { paid.pop(); draw(); return; }\n    if (b.dataset.k === 'new') return fresh();\n    if (b.dataset.k !== 'check') return;\n    const s = paid.reduce((a, c) => a + c, 0), m = best(want);\n    if (s !== want) { out.className = 'g4-out bad'; out.innerHTML = s > want ? L.over(money(s - want)) : L.under(money(want - s)); return; }\n    out.className = 'g4-out ' + (paid.length === m ? 'good' : 'bad');\n    out.innerHTML = paid.length === m ? L.good(m) : L.more(paid.length, m);\n  });\n  q(root, 'pieces').innerHTML = PIECES.map(p => '<button class=\"g4-btn ghost\" data-p=\"' + p + '\" style=\"min-width:64px\">' + lab(p) + '</button>').join('');\n  fresh();\n})(__rev({\"empty\":\"Nothing yet\",\"total\":{\"__fn\":\"(m, n) => 'You have paid ' + m + ' with ' + n + ' piece' + (n === 1 ? '' : 's') + '.'\"},\"ask\":\"Pay the exact amount with as few notes and coins as you can.\",\"over\":{\"__fn\":\"d => 'Too much: you paid ' + d + ' extra. Take something off.'\"},\"under\":{\"__fn\":\"d => 'Not enough yet: ' + d + ' still to pay.'\"},\"good\":{\"__fn\":\"m => 'Correct! ' + m + ' pieces is the fewest possible: start with the biggest note that fits.'\"},\"more\":{\"__fn\":\"(n, m) => 'The amount is right, but you used ' + n + ' pieces. It can be done with ' + m + '. Use bigger notes and coins first.'\"}}), document.getElementById('g5-s1101')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>When you work with rand and cents together, change everything to cents first.</span></div>"
    },
    "questions": [
     {
      "type": "input",
-     "text": "R12,50 = ? cents",
-     "answer": "1 250",
+     "text": "R18,75 = ? cents",
+     "answer": "1 875",
      "topic": "Rand and cents"
     },
     {
      "type": "mc",
-     "text": "375c is the same as …",
+     "text": "640c is the same as …",
      "options": [
-      "R3,75",
-      "R37,50",
-      "R0,375",
-      "R375"
+      "R6,40",
+      "R64,00",
+      "R0,64",
+      "R640"
      ],
      "answer": 0,
      "topic": "Rand and cents"
@@ -39,12 +39,12 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "mc",
-     "text": "Which is more: R4,05 or 450c?",
+     "text": "Which is more: R6,07 or 670c?",
      "options": [
-      "R4,05",
+      "R6,07",
       "They are the same.",
       "You cannot tell.",
-      "450c"
+      "670c"
      ],
      "answer": 3,
      "topic": "Rand and cents"
@@ -57,8 +57,8 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "input",
-     "text": "Round R47,60 to the nearest rand. (Type the number of rand.)",
-     "answer": "48",
+     "text": "Round R83,20 to the nearest rand. (Type the number of rand.)",
+     "answer": "83",
      "topic": "Rand and cents"
     },
     {
@@ -83,7 +83,7 @@ MathMagician.registerChapter(11, {
    "lesson": {
     "heading": "Buying and selling: profit and loss",
     "sub": "Chapter 11 · Topic 2",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/ice-cream.webp\" srcset=\"/assets/stickers/ice-cream@2x.webp 2x\" alt=\"\"><p>Shops buy things at a <strong>cost price</strong> and sell them at a <strong>selling price</strong>. If you sell for more than it cost, you make a <strong>profit</strong>. If you sell for less, you make a <strong>loss</strong>.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Profit and loss</div><p>profit = selling price − cost price (when you sell for more)<br>loss = cost price − selling price (when you sell for less)</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ A tuck shop</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Thabo buys 12 apples for R36 and sells each one for R5. He gets 12 × R5 = R60, so his profit is R60 − R36 = <strong>R24</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>A pack of 24 juices costs R180. R7 each gives R168 (a loss). R8 each gives R192, so <strong>R8</strong> is the lowest price with no loss.</span></div></div><div class=\"g4-sim\" id=\"g5-s1102\"><h4>🎮 Tuck Shop Price</h4><p class=\"how\">You sell every item in the pack at the same price.</p><div class=\"g4-big\" data-k=\"task\" style=\"font-size:20px\"></div><div class=\"g4-row\" style=\"align-items:center\"><button class=\"g4-btn ghost\" data-d=\"-5\">−5</button><button class=\"g4-btn ghost\" data-d=\"-1\">−1</button><span data-k=\"price\" style=\"font-size:30px;font-weight:900;min-width:70px;text-align:center\"></span><button class=\"g4-btn ghost\" data-d=\"1\">+1</button><button class=\"g4-btn ghost\" data-d=\"5\">+5</button></div><p data-k=\"sum\" style=\"text-align:center;font-size:18px;margin:6px 0\"></p><div class=\"g4-row\"><button class=\"g4-btn\" data-k=\"check\">Check</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, fmt } = window.G4;\n  const task = q(root, 'task'), out = q(root, 'out'), pr = q(root, 'price'), sum = q(root, 'sum');\n  let n = 12, cost = 50, goal = 10, price = 1;\n  function show() {\n    const inc = n * price, p = inc - cost;\n    pr.textContent = 'R' + price;\n    sum.innerHTML = L.sum(n, price, fmt(inc), fmt(cost), p);\n  }\n  function fresh() {\n    n = [6, 8, 10, 12, 15, 20, 24][rnd(0, 6)]; cost = rnd(n * 2, n * 6); goal = Math.random() < 0.3 ? 0 : rnd(1, 6) * 5; price = 1;\n    task.textContent = goal ? L.task(n, cost, goal) : L.even(n, cost);\n    show(); out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.d) { price = Math.max(1, Math.min(30, price + +b.dataset.d)); show(); return; }\n    if (b.dataset.k === 'new') return fresh();\n    if (b.dataset.k !== 'check') return;\n    const best = Math.ceil((cost + goal) / n), p = n * price - cost;\n    if (price === best) { out.className = 'g4-out good'; out.innerHTML = L.good(price, p); }\n    else { out.className = 'g4-out bad'; out.innerHTML = p < goal ? L.low : L.high(price - 1, n * (price - 1) - cost); }\n  });\n  fresh();\n})(__rev({\"task\":{\"__fn\":\"(n, c, g) => 'A pack of ' + n + ' items costs R' + c + '. Find the lowest price per item that makes a profit of at least R' + g + '.'\"},\"even\":{\"__fn\":\"(n, c) => 'A pack of ' + n + ' items costs R' + c + '. Find the lowest price per item so that you do not make a loss.'\"},\"sum\":{\"__fn\":\"(n, p, inc, c, pr) => n + ' × R' + p + ' = R' + inc + ' income. Cost R' + c + '. ' + (pr > 0 ? '<strong style=\\\"color:#22c55e\\\">Profit R' + pr + '</strong>' : pr < 0 ? '<strong style=\\\"color:#f43f5e\\\">Loss R' + (-pr) + '</strong>' : '<strong>No profit, no loss</strong>')\"},\"ask\":\"Change the price with the buttons, then tap Check.\",\"good\":{\"__fn\":\"(p, pr) => 'Correct! R' + p + ' each is the lowest price that works' + (pr ? ' (profit R' + pr + ').' : '.')\"},\"low\":\"Too low: you do not make enough. Raise the price.\",\"high\":{\"__fn\":\"(p, pr) => 'That works, but you could charge less: R' + p + ' each gives ' + (pr >= 0 ? 'R' + pr : 'a loss of R' + (-pr)) + '. Find the lowest price.'\"}}), document.getElementById('g5-s1102')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Work out the total money you get (income) first, then compare it with what you paid.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/ice-cream.webp\" srcset=\"/assets/stickers/ice-cream@2x.webp 2x\" alt=\"\"><p>Shops buy things at a <strong>cost price</strong> and sell them at a <strong>selling price</strong>. If you sell for more than it cost, you make a <strong>profit</strong>. If you sell for less, you make a <strong>loss</strong>.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 Profit and loss</div><p>profit = selling price − cost price (when you sell for more)<br>loss = cost price − selling price (when you sell for less)</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ A tuck shop</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Thabo buys 12 apples for R36 and sells each one for R5. He gets 12 × R5 = R60, so his profit is R60 − R36 = <strong>R24</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>A pack of 24 juices costs R180. R7 each gives R168 (a loss). R8 each gives R192, so <strong>R8</strong> is the lowest price with no loss.</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Working back from the profit</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>It costs R60 to bake 20 muffins and you want a profit of R40. You must get <span class=\"math\">60 + 40 = 100</span> rand, so each muffin must sell for <span class=\"math\">100 ÷ 20 = 5</span>: <strong>R5</strong>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>You sell 30 pens at R5 each and make a profit of R45. You get <span class=\"math\">30 × 5 = 150</span> rand. Take away the profit to find the cost: <span class=\"math\">150 − 45 = 105</span>. The pens cost you <strong>R105</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s1102\"><h4>🎮 Tuck Shop Price</h4><p class=\"how\">You sell every item in the pack at the same price.</p><div class=\"g4-big\" data-k=\"task\" style=\"font-size:20px\"></div><div class=\"g4-row\" style=\"align-items:center\"><button class=\"g4-btn ghost\" data-d=\"-5\">−5</button><button class=\"g4-btn ghost\" data-d=\"-1\">−1</button><span data-k=\"price\" style=\"font-size:30px;font-weight:900;min-width:70px;text-align:center\"></span><button class=\"g4-btn ghost\" data-d=\"1\">+1</button><button class=\"g4-btn ghost\" data-d=\"5\">+5</button></div><p data-k=\"sum\" style=\"text-align:center;font-size:18px;margin:6px 0\"></p><div class=\"g4-row\"><button class=\"g4-btn\" data-k=\"check\">Check</button><button class=\"g4-btn ghost\" data-k=\"new\">New one</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, fmt } = window.G4;\n  const task = q(root, 'task'), out = q(root, 'out'), pr = q(root, 'price'), sum = q(root, 'sum');\n  let n = 12, cost = 50, goal = 10, price = 1;\n  function show() {\n    const inc = n * price, p = inc - cost;\n    pr.textContent = 'R' + price;\n    sum.innerHTML = L.sum(n, price, fmt(inc), fmt(cost), p);\n  }\n  function fresh() {\n    n = [6, 8, 10, 12, 15, 20, 24][rnd(0, 6)]; cost = rnd(n * 2, n * 6); goal = Math.random() < 0.3 ? 0 : rnd(1, 6) * 5; price = 1;\n    task.textContent = goal ? L.task(n, cost, goal) : L.even(n, cost);\n    show(); out.className = 'g4-out'; out.innerHTML = L.ask;\n  }\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button'); if (!b) return;\n    if (b.dataset.d) { price = Math.max(1, Math.min(30, price + +b.dataset.d)); show(); return; }\n    if (b.dataset.k === 'new') return fresh();\n    if (b.dataset.k !== 'check') return;\n    const best = Math.ceil((cost + goal) / n), p = n * price - cost;\n    if (price === best) { out.className = 'g4-out good'; out.innerHTML = L.good(price, p); }\n    else { out.className = 'g4-out bad'; out.innerHTML = p < goal ? L.low : L.high(price - 1, n * (price - 1) - cost); }\n  });\n  fresh();\n})(__rev({\"task\":{\"__fn\":\"(n, c, g) => 'A pack of ' + n + ' items costs R' + c + '. Find the lowest price per item that makes a profit of at least R' + g + '.'\"},\"even\":{\"__fn\":\"(n, c) => 'A pack of ' + n + ' items costs R' + c + '. Find the lowest price per item so that you do not make a loss.'\"},\"sum\":{\"__fn\":\"(n, p, inc, c, pr) => n + ' × R' + p + ' = R' + inc + ' income. Cost R' + c + '. ' + (pr > 0 ? '<strong style=\\\"color:#22c55e\\\">Profit R' + pr + '</strong>' : pr < 0 ? '<strong style=\\\"color:#f43f5e\\\">Loss R' + (-pr) + '</strong>' : '<strong>No profit, no loss</strong>')\"},\"ask\":\"Change the price with the buttons, then tap Check.\",\"good\":{\"__fn\":\"(p, pr) => 'Correct! R' + p + ' each is the lowest price that works' + (pr ? ' (profit R' + pr + ').' : '.')\"},\"low\":\"Too low: you do not make enough. Raise the price.\",\"high\":{\"__fn\":\"(p, pr) => 'That works, but you could charge less: R' + p + ' each gives ' + (pr >= 0 ? 'R' + pr : 'a loss of R' + (-pr)) + '. Find the lowest price.'\"}}), document.getElementById('g5-s1102')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Work out the total money you get (income) first, then compare it with what you paid.</span></div>"
    },
    "questions": [
     {
@@ -106,8 +106,8 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "input",
-     "text": "Thabo buys 12 apples for R36 and sells each apple for R5. What is his profit, in rand?",
-     "answer": "24",
+     "text": "Thabo buys 14 oranges for R40 and sells each orange for R4. What is his profit, in rand?",
+     "answer": "16",
      "topic": "Profit and loss"
     },
     {
@@ -142,8 +142,8 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "input",
-     "text": "A pack of 24 juices costs R180. What is the lowest whole-rand price for each juice so that there is no loss?",
-     "answer": "8",
+     "text": "A pack of 18 juices costs R120. What is the lowest whole-rand price for each juice so that there is no loss?",
+     "answer": "7",
      "topic": "Profit and loss"
     }
    ]
@@ -179,8 +179,8 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "input",
-     "text": "Thandi saves R45 every week for a phone that costs R400. How many weeks does she need?",
-     "answer": "9",
+     "text": "Thandi saves R65 every week for a phone that costs R500. How many weeks does she need?",
+     "answer": "8",
      "topic": "Budgets and saving"
     },
     {
@@ -197,8 +197,8 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "input",
-     "text": "A family has R1 200 a month. They spend R450 on food, R280 on transport and R150 on airtime, and save the rest. How much do they save, in rand?",
-     "answer": "320",
+     "text": "A family has R1 500 a month. They spend R520 on food, R340 on transport and R160 on airtime, and save the rest. How much do they save, in rand?",
+     "answer": "480",
      "topic": "Budgets and saving"
     },
     {
@@ -234,10 +234,10 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "mc",
-     "text": "Which is the better buy? Pack A: 4 for R24. Pack B: 6 for R30.",
+     "text": "Which is the better buy? Pack A: 4 for R36. Pack B: 7 for R56.",
      "options": [
-      "Pack B (R5 each)",
-      "Pack A (R6 each)",
+      "Pack B (R8 each)",
+      "Pack A (R9 each)",
       "They cost the same each.",
       "You cannot tell."
      ],
@@ -246,14 +246,14 @@ MathMagician.registerChapter(11, {
     },
     {
      "type": "input",
-     "text": "A shirt costs R180. There is R45 off. How much do you pay, in rand?",
-     "answer": "135",
+     "text": "A jacket costs R260. There is R75 off. How much do you pay, in rand?",
+     "answer": "185",
      "topic": "Best buys"
     },
     {
      "type": "input",
-     "text": "\"Buy 2, get 1 free.\" A juice costs R12. You take 3 juices. How much do you pay, in rand?",
-     "answer": "24",
+     "text": "\"Buy 3, get 1 free.\" A juice costs R14. You take 4 juices. How much do you pay, in rand?",
+     "answer": "42",
      "topic": "Best buys"
     },
     {

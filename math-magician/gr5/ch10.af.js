@@ -15,12 +15,12 @@ MathMagician.registerChapter(10, {
    "questions": [
     {
      "type": "mc",
-     "text": "Watter een is die beste skatting vir 547 × 45?",
+     "text": "Watter een is die beste skatting vir 682 × 38?",
      "options": [
-      "25 000",
-      "2 500",
-      "250 000",
-      "20 000"
+      "28 000",
+      "2 800",
+      "280 000",
+      "21 000"
      ],
      "answer": 0,
      "topic": "Lang vermenigvuldiging"
@@ -33,8 +33,8 @@ MathMagician.registerChapter(10, {
     },
     {
      "type": "input",
-     "text": "418 × 36 = ?",
-     "answer": "15 048",
+     "text": "527 × 43 = ?",
+     "answer": "22 661",
      "topic": "Lang vermenigvuldiging"
     },
     {
@@ -88,50 +88,50 @@ MathMagician.registerChapter(10, {
    "questions": [
     {
      "type": "input",
-     "text": "547 × 45 = 547 × 40 + 547 × ?",
-     "answer": "5",
+     "text": "638 × 27 = 638 × 20 + 638 × ?",
+     "answer": "7",
      "topic": "Slim vermenigvuldig"
     },
     {
      "type": "mc",
-     "text": "Watter een is dieselfde as 547 × 45?",
+     "text": "Watter een is dieselfde as 423 × 38?",
      "options": [
-      "547 × 40 × 5",
-      "500 × 45 + 47",
-      "547 × 50 − 547 × 5",
-      "547 × 50 + 547 × 5"
+      "423 × 30 × 8",
+      "400 × 38 + 23",
+      "423 × 40 − 423 × 2",
+      "423 × 40 + 423 × 2"
      ],
      "answer": 2,
      "topic": "Slim vermenigvuldig"
     },
     {
      "type": "input",
-     "text": "25 × 36: halveer 36 en verdubbel 25. Wat is die antwoord?",
-     "answer": "900",
+     "text": "25 × 28: halveer 28 en verdubbel 25. Wat is die antwoord?",
+     "answer": "700",
      "topic": "Slim vermenigvuldig"
     },
     {
      "type": "input",
-     "text": "125 × 48 = ?",
-     "answer": "6 000",
+     "text": "125 × 56 = ?",
+     "answer": "7 000",
      "topic": "Slim vermenigvuldig"
     },
     {
      "type": "input",
-     "text": "214 × 6 = 214 × 2 × 3. Wat is 214 × 2?",
-     "answer": "428",
+     "text": "317 × 6 = 317 × 2 × 3. Wat is 317 × 2?",
+     "answer": "634",
      "topic": "Slim vermenigvuldig"
     },
     {
      "type": "input",
-     "text": "Gebruik faktore om 214 × 6 uit te werk.",
-     "answer": "1 284",
+     "text": "Gebruik faktore om 317 × 6 uit te werk.",
+     "answer": "1 902",
      "topic": "Slim vermenigvuldig"
     },
     {
      "type": "input",
-     "text": "Werk 399 × 21 uit. (Wenk: 400 × 21 − 21)",
-     "answer": "8 379",
+     "text": "Werk 299 × 34 uit. (Wenk: 300 × 34 − 34)",
+     "answer": "10 166",
      "topic": "Slim vermenigvuldig"
     },
     {
@@ -150,13 +150,13 @@ MathMagician.registerChapter(10, {
    "lesson": {
     "heading": "Deel deur 2-syfergetalle met 'n leidraadbord",
     "sub": "Hoofstuk 10 · Onderwerp 3",
-    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/nest-eggs.webp\" srcset=\"/assets/stickers/nest-eggs@2x.webp 2x\" alt=\"\"><p>Jy hoef nie die 17-tafel te ken om deur 17 te deel nie. Maak 'n <strong>leidraadbord</strong> van maklike veelvoude, en neem dan groot groepe weg totdat minder as 17 oorbly.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 'n Leidraadbord vir 17</div><p>10 × 17 = 170 · 20 × 17 = 340 (verdubbel) · 5 × 17 = 85 (helfte van 170) · 2 × 17 = 34 · 6 × 17 = 102</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ 442 ÷ 17</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Neem 20 × 17 weg: <span class=\"math\">442 − 340 = 102</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Neem 6 × 17 weg: <span class=\"math\">102 − 102 = 0</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>20 + 6 = <strong>26</strong>. Kontroleer: 26 × 17 = 260 + 182 = 442 ✓.</span></div></div><div class=\"g4-sim\" id=\"g5-s1003\"><h4>🎮 Leidraadbord</h4><p class=\"how\">Die leidraadbord lys maklike veelvoude van die deler.</p><div class=\"g4-big\" data-k=\"task\" style=\"font-size:28px\"></div><div class=\"g4-row\" data-k=\"board\" style=\"flex-wrap:wrap\"></div><p data-k=\"left\" style=\"font-size:18px;font-weight:700;text-align:center;margin:6px 0\"></p><ol data-k=\"log\" style=\"font-size:17px;margin:4px 0 6px 18px\"></ol><div class=\"g4-row\" style=\"font-size:20px;align-items:center\"><input class=\"g4-input\" data-k=\"q\" inputmode=\"numeric\" aria-label=\"antwoord\" style=\"width:80px\"> res <input class=\"g4-input\" data-k=\"r\" inputmode=\"numeric\" aria-label=\"res\" style=\"width:64px\"></div><div class=\"g4-row\"><button class=\"g4-btn\" data-k=\"check\">Toets</button><button class=\"g4-btn ghost\" data-k=\"undo\">Begin weer</button><button class=\"g4-btn ghost\" data-k=\"new\">Nog een</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num, fmt } = window.G4;\n  const task = q(root, 'task'), board = q(root, 'board'), log = q(root, 'log'), left = q(root, 'left'), out = q(root, 'out'), iq = q(root, 'q'), ir = q(root, 'r');\n  let d = 17, N = 442, rem = 442, got = 0;\n  const MULTS = [100, 50, 20, 10, 5, 2, 1];\n  function draw() {\n    board.innerHTML = MULTS.filter(m => m * d <= N).map(m => '<button class=\"g4-btn ghost\" data-m=\"' + m + '\"' + (m * d > rem ? ' disabled' : '') + ' style=\"min-width:120px\">' + m + ' × ' + d + ' = ' + fmt(m * d) + '</button>').join('');\n    left.textContent = L.left(fmt(rem), got);\n  }\n  function fresh() {\n    d = rnd(12, 39); const qq = Math.random() < 0.5 ? rnd(11, 40) : rnd(41, 150); N = qq * d + rnd(0, d - 1); if (N < 200) N += d * 10;\n    rem = N; got = 0; log.innerHTML = ''; iq.value = ''; ir.value = '';\n    task.textContent = fmt(N) + ' ÷ ' + d + ' = ?'; draw(); out.className = 'g4-out'; out.innerHTML = L.ask(d);\n  }\n  root.addEventListener('click', e => {\n    const bt = e.target.closest('button'); if (!bt) return;\n    if (bt.dataset.m) { const m = +bt.dataset.m; if (m * d > rem) return; log.innerHTML += '<li>' + fmt(rem) + ' − ' + fmt(m * d) + ' = ' + fmt(rem - m * d) + ' &nbsp;(' + m + ' × ' + d + ')</li>'; rem -= m * d; got += m; draw(); out.className = 'g4-out'; out.innerHTML = rem < d ? L.done : L.more; return; }\n    if (bt.dataset.k === 'undo') { fresh(); return; }\n    if (bt.dataset.k === 'new') return fresh();\n    if (bt.dataset.k !== 'check') return;\n    const Q = Math.floor(N / d), R = N % d, ok = num(iq.value) === Q && (num(ir.value) || 0) === R;\n    out.className = 'g4-out ' + (ok ? 'good' : 'bad');\n    out.innerHTML = ok ? L.good(fmt(N), d, Q, R, fmt(Q * d)) : rem >= d ? L.notDone(d) : L.bad;\n  });\n  fresh();\n})(__rev({\"left\":{\"__fn\":\"(r, g) => 'Oor: ' + r + ' · groepe tot dusver: ' + g\"},\"ask\":{\"__fn\":\"d => 'Tik op \\\\'n leidraad om soveel groepe van ' + d + ' weg te neem. Gebruik eers groot leidrade.'\"},\"more\":\"Goed. Neem meer groepe weg.\",\"done\":\"Minder as die deler bly oor. Tel die groepe bymekaar, en tik dan die antwoord en die res.\",\"notDone\":{\"__fn\":\"d => 'Jy kan nog groepe van ' + d + ' wegneem. Gaan eers aan.'\"},\"good\":{\"__fn\":\"(N, d, Q, R, p) => 'Reg! ' + N + ' ÷ ' + d + ' = ' + Q + (R ? ' res ' + R : '') + '. Kontroleer: ' + Q + ' × ' + d + ' = ' + p + (R ? ', + ' + R + ' = ' + N : '') + '.'\"},\"bad\":\"Nie heeltemal nie. Tel al die groepe wat jy weggeneem het; wat oorbly, is die res.\"}), document.getElementById('g5-s1003')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Skat eers: 442 ÷ 17 is omtrent 400 ÷ 20 = 20, so die antwoord is 'n bietjie meer as 20.</span></div>"
+    "body": "<div class=\"g4-hero\"><img class=\"g4-stk \" src=\"/assets/stickers/nest-eggs.webp\" srcset=\"/assets/stickers/nest-eggs@2x.webp 2x\" alt=\"\"><p>Jy hoef nie die 17-tafel te ken om deur 17 te deel nie. Maak 'n <strong>leidraadbord</strong> van maklike veelvoude, en neem dan groot groepe weg totdat minder as 17 oorbly.</p></div><div class=\"def-box\"><div class=\"def-box-title\">📖 'n Leidraadbord vir 17</div><p>10 × 17 = 170 · 20 × 17 = 340 (verdubbel) · 5 × 17 = 85 (helfte van 170) · 2 × 17 = 34 · 6 × 17 = 102</p></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ 442 ÷ 17</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Neem 20 × 17 weg: <span class=\"math\">442 − 340 = 102</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Neem 6 × 17 weg: <span class=\"math\">102 − 102 = 0</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>20 + 6 = <strong>26</strong>. Kontroleer: 26 × 17 = 260 + 182 = 442 ✓.</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ As daar iets oorbly: 500 ÷ 23</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>Neem 20 × 23 weg: <span class=\"math\">500 − 460 = 40</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>Neem 1 × 23 weg: <span class=\"math\">40 − 23 = 17</span>. 17 is minder as 23, so hou op.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span>500 ÷ 23 = <strong>21 res 17</strong>.</span></div></div><div class=\"example-box\"><div class=\"example-box-title\">✏️ Neem eers 100 groepe weg: 2 756 ÷ 26</div><div class=\"example-step\"><span class=\"step-num\">1</span><span>100 × 26 = 2&nbsp;600, en <span class=\"math\">2&nbsp;756 − 2&nbsp;600 = 156</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">2</span><span>6 × 26 = 156, en <span class=\"math\">156 − 156 = 0</span>.</span></div><div class=\"example-step\"><span class=\"step-num\">3</span><span><span class=\"math\">100 + 6 = 106</span>, so 2&nbsp;756 ÷ 26 = <strong>106</strong>.</span></div></div><div class=\"g4-sim\" id=\"g5-s1003\"><h4>🎮 Leidraadbord</h4><p class=\"how\">Die leidraadbord lys maklike veelvoude van die deler.</p><div class=\"g4-big\" data-k=\"task\" style=\"font-size:28px\"></div><div class=\"g4-row\" data-k=\"board\" style=\"flex-wrap:wrap\"></div><p data-k=\"left\" style=\"font-size:18px;font-weight:700;text-align:center;margin:6px 0\"></p><ol data-k=\"log\" style=\"font-size:17px;margin:4px 0 6px 18px\"></ol><div class=\"g4-row\" style=\"font-size:20px;align-items:center\"><input class=\"g4-input\" data-k=\"q\" inputmode=\"numeric\" aria-label=\"antwoord\" style=\"width:80px\"> res <input class=\"g4-input\" data-k=\"r\" inputmode=\"numeric\" aria-label=\"res\" style=\"width:64px\"></div><div class=\"g4-row\"><button class=\"g4-btn\" data-k=\"check\">Toets</button><button class=\"g4-btn ghost\" data-k=\"undo\">Begin weer</button><button class=\"g4-btn ghost\" data-k=\"new\">Nog een</button></div><div class=\"g4-out\" data-k=\"out\" aria-live=\"polite\"></div></div><script>window.G4 = Object.assign(window.G4 || {}, {\n  fmt: n => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0'),\n  stk: (name, cls) => '<img class=\"g4-stk ' + (cls || '') + '\" src=\"/assets/stickers/' + name + '.webp\" srcset=\"/assets/stickers/' + name + '@2x.webp 2x\" alt=\"\">',\n  rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),\n  num: s => { const v = parseInt(String(s).replace(/[\\s\\u00a0]/g, ''), 10); return isNaN(v) ? null : v; },\n  q: (root, k) => root.querySelector('[data-k=\"' + k + '\"]'),\n  pt: (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); },\n  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }\n});\n{ const __rev = o => { for (const k in o) if (o[k] && o[k].__fn) o[k] = (0, eval)('(' + o[k].__fn + ')'); return o; };\n(function (L, root) {\n  const { q, rnd, num, fmt } = window.G4;\n  const task = q(root, 'task'), board = q(root, 'board'), log = q(root, 'log'), left = q(root, 'left'), out = q(root, 'out'), iq = q(root, 'q'), ir = q(root, 'r');\n  let d = 17, N = 442, rem = 442, got = 0;\n  const MULTS = [100, 50, 20, 10, 5, 2, 1];\n  function draw() {\n    board.innerHTML = MULTS.filter(m => m * d <= N).map(m => '<button class=\"g4-btn ghost\" data-m=\"' + m + '\"' + (m * d > rem ? ' disabled' : '') + ' style=\"min-width:120px\">' + m + ' × ' + d + ' = ' + fmt(m * d) + '</button>').join('');\n    left.textContent = L.left(fmt(rem), got);\n  }\n  function fresh() {\n    d = rnd(12, 39); const qq = Math.random() < 0.5 ? rnd(11, 40) : rnd(41, 150); N = qq * d + rnd(0, d - 1); if (N < 200) N += d * 10;\n    rem = N; got = 0; log.innerHTML = ''; iq.value = ''; ir.value = '';\n    task.textContent = fmt(N) + ' ÷ ' + d + ' = ?'; draw(); out.className = 'g4-out'; out.innerHTML = L.ask(d);\n  }\n  root.addEventListener('click', e => {\n    const bt = e.target.closest('button'); if (!bt) return;\n    if (bt.dataset.m) { const m = +bt.dataset.m; if (m * d > rem) return; log.innerHTML += '<li>' + fmt(rem) + ' − ' + fmt(m * d) + ' = ' + fmt(rem - m * d) + ' &nbsp;(' + m + ' × ' + d + ')</li>'; rem -= m * d; got += m; draw(); out.className = 'g4-out'; out.innerHTML = rem < d ? L.done : L.more; return; }\n    if (bt.dataset.k === 'undo') { fresh(); return; }\n    if (bt.dataset.k === 'new') return fresh();\n    if (bt.dataset.k !== 'check') return;\n    const Q = Math.floor(N / d), R = N % d, ok = num(iq.value) === Q && (num(ir.value) || 0) === R;\n    out.className = 'g4-out ' + (ok ? 'good' : 'bad');\n    out.innerHTML = ok ? L.good(fmt(N), d, Q, R, fmt(Q * d)) : rem >= d ? L.notDone(d) : L.bad;\n  });\n  fresh();\n})(__rev({\"left\":{\"__fn\":\"(r, g) => 'Oor: ' + r + ' · groepe tot dusver: ' + g\"},\"ask\":{\"__fn\":\"d => 'Tik op \\\\'n leidraad om soveel groepe van ' + d + ' weg te neem. Gebruik eers groot leidrade.'\"},\"more\":\"Goed. Neem meer groepe weg.\",\"done\":\"Minder as die deler bly oor. Tel die groepe bymekaar, en tik dan die antwoord en die res.\",\"notDone\":{\"__fn\":\"d => 'Jy kan nog groepe van ' + d + ' wegneem. Gaan eers aan.'\"},\"good\":{\"__fn\":\"(N, d, Q, R, p) => 'Reg! ' + N + ' ÷ ' + d + ' = ' + Q + (R ? ' res ' + R : '') + '. Kontroleer: ' + Q + ' × ' + d + ' = ' + p + (R ? ', + ' + R + ' = ' + N : '') + '.'\"},\"bad\":\"Nie heeltemal nie. Tel al die groepe wat jy weggeneem het; wat oorbly, is die res.\"}), document.getElementById('g5-s1003')); }</script><div class=\"tip-box\"><span class=\"tip-icon\">💡</span><span>Skat eers: 442 ÷ 17 is omtrent 400 ÷ 20 = 20, so die antwoord is 'n bietjie meer as 20.</span></div>"
    },
    "questions": [
     {
      "type": "input",
-     "text": "442 ÷ 17 = ?",
-     "answer": "26",
+     "text": "322 ÷ 14 = ?",
+     "answer": "23",
      "topic": "Deel deur 2-syfergetalle"
     },
     {
@@ -167,8 +167,8 @@ MathMagician.registerChapter(10, {
     },
     {
      "type": "input",
-     "text": "10 × 17 = 170. Wat is 5 × 17?",
-     "answer": "85",
+     "text": "10 × 28 = 280. Wat is 5 × 28?",
+     "answer": "140",
      "topic": "Deel deur 2-syfergetalle"
     },
     {
@@ -222,24 +222,24 @@ MathMagician.registerChapter(10, {
    "questions": [
     {
      "type": "input",
-     "text": "'n Bus hou 45 mense. 312 leerders gaan op 'n uitstappie. Hoeveel busse is nodig?",
-     "answer": "7",
+     "text": "'n Bus hou 52 mense. 380 leerders gaan op 'n uitstappie. Hoeveel busse is nodig?",
+     "answer": "8",
      "topic": "Deelprobleme"
     },
     {
      "type": "input",
-     "text": "Eiers word in houers van 12 verpak. Hoeveel vol houers kan met 500 eiers verpak word?",
-     "answer": "41",
+     "text": "Broodrolletjies word in sakke van 15 verpak. Hoeveel vol sakke kan met 400 rolletjies verpak word?",
+     "answer": "26",
      "topic": "Deelprobleme"
     },
     {
      "type": "mc",
-     "text": "Hoe kontroleer jy dat 442 ÷ 17 = 26?",
+     "text": "Hoe kontroleer jy dat 468 ÷ 13 = 36?",
      "options": [
-      "17 ÷ 26",
-      "26 × 17",
-      "442 × 17",
-      "442 − 26"
+      "13 ÷ 36",
+      "36 × 13",
+      "468 × 13",
+      "468 − 36"
      ],
      "answer": 1,
      "topic": "Deelprobleme"
@@ -252,8 +252,8 @@ MathMagician.registerChapter(10, {
     },
     {
      "type": "input",
-     "text": "'n Motor ry 14 km op 1 liter petrol. Hoeveel liter het dit vir 588 km nodig?",
-     "answer": "42",
+     "text": "'n Motor ry 16 km op 1 liter petrol. Hoeveel liter het dit vir 592 km nodig?",
+     "answer": "37",
      "topic": "Deelprobleme"
     },
     {

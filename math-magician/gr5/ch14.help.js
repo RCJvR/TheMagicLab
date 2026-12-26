@@ -40,14 +40,14 @@ MMHelp.add(5, 14, {
   ],
   [
    "R",
-   "i:24",
+   "i:20",
    "Each number doubles.",
    "Elke getal verdubbel.",
    [
-    "12 × 2 = 24; 24 × 2 = 48 ✓"
+    "10 × 2 = 20; 20 × 2 = 40 ✓"
    ],
    [
-    "12 × 2 = 24; 24 × 2 = 48 ✓"
+    "10 × 2 = 20; 20 × 2 = 40 ✓"
    ]
   ],
   [
@@ -76,14 +76,14 @@ MMHelp.add(5, 14, {
   ],
   [
    "C",
-   "i:143",
+   "i:114",
    "From the 1st to the 10th number there are 9 jumps.",
    "Van die 1ste tot die 10de getal is daar 9 spronge.",
    [
-    "8 + 9 × 15 = 8 + 135 = 143"
+    "6 + 9 × 12 = 6 + 108 = 114"
    ],
    [
-    "8 + 9 × 15 = 8 + 135 = 143"
+    "6 + 9 × 12 = 6 + 108 = 114"
    ]
   ],
   [
@@ -154,10 +154,10 @@ MMHelp.add(5, 14, {
    "Test each rule on all three inputs.",
    "Toets elke reël op al drie invoere.",
    [
-    "1 × 3 + 2 = 5; 2 × 3 + 2 = 8; 3 × 3 + 2 = 11"
+    "1 × 4 + 2 = 6; 2 × 4 + 2 = 10; 3 × 4 + 2 = 14"
    ],
    [
-    "1 × 3 + 2 = 5; 2 × 3 + 2 = 8; 3 × 3 + 2 = 11"
+    "1 × 4 + 2 = 6; 2 × 4 + 2 = 10; 3 × 4 + 2 = 14"
    ]
   ],
   [
@@ -212,26 +212,26 @@ MMHelp.add(5, 14, {
   ],
   [
    "K",
-   "i:3",
+   "i:4",
    "Compare stage 1 and stage 2.",
    "Vergelyk stadium 1 en stadium 2.",
    [
-    "7 − 4 = 3"
+    "9 − 5 = 4"
    ],
    [
-    "7 − 4 = 3"
+    "9 − 5 = 4"
    ]
   ],
   [
    "C",
-   "i:31",
+   "i:61",
    "Stage number × 3, plus 1.",
    "Stadiumnommer × 3, plus 1.",
    [
-    "10 × 3 + 1 = 31"
+    "20 × 3 + 1 = 61"
    ],
    [
-    "10 × 3 + 1 = 31"
+    "20 × 3 + 1 = 61"
    ]
   ],
   [
@@ -252,10 +252,10 @@ MMHelp.add(5, 14, {
    "Test each rule on stage 2.",
    "Toets elke reël op stadium 2.",
    [
-    "1 × 3 + 1 = 4; 2 × 3 + 1 = 7; 3 × 3 + 1 = 10"
+    "1 × 4 + 1 = 5; 2 × 4 + 1 = 9"
    ],
    [
-    "1 × 3 + 1 = 4; 2 × 3 + 1 = 7; 3 × 3 + 1 = 10"
+    "1 × 4 + 1 = 5; 2 × 4 + 1 = 9"
    ]
   ],
   [
@@ -272,14 +272,14 @@ MMHelp.add(5, 14, {
   ],
   [
    "C",
-   "i:10",
+   "i:15",
    "Work backwards: subtract 1, then divide by 3.",
    "Werk terugwaarts: trek 1 af, deel dan deur 3.",
    [
-    "31 − 1 = 30; 30 ÷ 3 = 10"
+    "46 − 1 = 45; 45 ÷ 3 = 15"
    ],
    [
-    "31 − 1 = 30; 30 ÷ 3 = 10"
+    "46 − 1 = 45; 45 ÷ 3 = 15"
    ]
   ],
   [
@@ -302,10 +302,10 @@ MMHelp.add(5, 14, {
    "Multiply first, then add.",
    "Vermenigvuldig eers, tel dan by.",
    [
-    "□ × 4 + 2 = △"
+    "□ × 6 + 3 = △"
    ],
    [
-    "□ × 4 + 2 = △"
+    "□ × 6 + 3 = △"
    ]
   ],
   [

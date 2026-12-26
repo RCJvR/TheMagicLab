@@ -5,13 +5,13 @@ MMHelp.add(5, 4, {
   [
    "R",
    "m4:0",
-   "He starts with 245 and something is added.",
-   "Hy begin met 245 en iets word bygetel.",
+   "She starts with 385 and something is added.",
+   "Sy begin met 385 en iets word bygetel.",
    [
-    "245 + □ = 400 → □ = 155"
+    "385 + □ = 620 → □ = 235"
    ],
    [
-    "245 + □ = 400 → □ = 155"
+    "385 + □ = 620 → □ = 235"
    ]
   ],
   [
@@ -20,10 +20,10 @@ MMHelp.add(5, 4, {
    "Equal groups: multiply.",
    "Gelyke groepe: vermenigvuldig.",
    [
-    "4 × 36 = 144"
+    "7 × 24 = 168"
    ],
    [
-    "4 × 36 = 144"
+    "7 × 24 = 168"
    ]
   ],
   [
@@ -32,10 +32,10 @@ MMHelp.add(5, 4, {
    "Sharing equally means divide the total.",
    "Gelykop deel beteken: deel die totaal.",
    [
-    "480 ÷ 6 = 80 → R80"
+    "350 ÷ 5 = 70 → R70"
    ],
    [
-    "480 ÷ 6 = 80 → R80"
+    "350 ÷ 5 = 70 → R70"
    ]
   ],
   [
@@ -102,14 +102,14 @@ MMHelp.add(5, 4, {
  "402": [
   [
    "K",
-   "i:0",
-   "A number minus itself …",
-   "'n Getal minus homself …",
+   "i:48",
+   "A number minus itself is 0.",
+   "'n Getal minus homself is 0.",
    [
-    "63 − 63 = 0"
+    "48 − 48 = 0"
    ],
    [
-    "63 − 63 = 0"
+    "48 − 48 = 0"
    ]
   ],
   [
@@ -118,10 +118,10 @@ MMHelp.add(5, 4, {
    "Nothing changed.",
    "Niks het verander nie.",
    [
-    "7 654 − 0 = 7 654"
+    "5 093 − 0 = 5 093"
    ],
    [
-    "7 654 − 0 = 7 654"
+    "5 093 − 0 = 5 093"
    ]
   ],
   [
@@ -150,14 +150,14 @@ MMHelp.add(5, 4, {
   ],
   [
    "C",
-   "i:14",
+   "i:13",
    "Try 10, then improve.",
    "Probeer 10 en verbeter dan.",
    [
-    "7 × 10 + 15 = 85; 7 × 15 + 15 = 120; 7 × 14 + 15 = 113 ✓"
+    "8 × 10 + 12 = 92; 8 × 15 + 12 = 132; 8 × 13 + 12 = 116 ✓"
    ],
    [
-    "7 × 10 + 15 = 85; 7 × 15 + 15 = 120; 7 × 14 + 15 = 113 ✓"
+    "8 × 10 + 12 = 92; 8 × 15 + 12 = 132; 8 × 13 + 12 = 116 ✓"
    ]
   ],
   [
@@ -200,14 +200,14 @@ MMHelp.add(5, 4, {
  "403": [
   [
    "R",
-   "i:22",
-   "The left side is 42.",
-   "Die linkerkant is 42.",
+   "i:33",
+   "The left side is 63.",
+   "Die linkerkant is 63.",
    [
-    "25 + 17 = 42; 42 − 20 = 22"
+    "36 + 27 = 63; 63 − 30 = 33"
    ],
    [
-    "25 + 17 = 42; 42 − 20 = 22"
+    "36 + 27 = 63; 63 − 30 = 33"
    ]
   ],
   [
@@ -216,10 +216,10 @@ MMHelp.add(5, 4, {
    "Work out both sides of each one.",
    "Werk albei kante van elkeen uit.",
    [
-    "9 + 8 = 17; 10 + 7 = 17"
+    "7 + 6 = 13; 8 + 5 = 13"
    ],
    [
-    "9 + 8 = 17; 10 + 7 = 17"
+    "7 + 6 = 13; 8 + 5 = 13"
    ]
   ],
   [
@@ -236,14 +236,14 @@ MMHelp.add(5, 4, {
   ],
   [
    "R",
-   "i:10",
-   "18 is half of 36.",
-   "18 is die helfte van 36.",
+   "i:8",
+   "22 is half of 44.",
+   "22 is die helfte van 44.",
    [
-    "36 × 5 = 180; 18 × 10 = 180"
+    "44 × 4 = 176; 22 × 8 = 176"
    ],
    [
-    "36 × 5 = 180; 18 × 10 = 180"
+    "44 × 4 = 176; 22 × 8 = 176"
    ]
   ],
   [
@@ -252,22 +252,22 @@ MMHelp.add(5, 4, {
    "Every = must join two things that are worth the same.",
    "Elke = moet twee dinge verbind wat ewe veel werd is.",
    [
-    "46 + 28 = 74, but 74 + 10 = 84, so the first = is false. Write two sentences."
+    "35 + 27 = 62, but 62 + 20 = 82, so the first = is false. Write two sentences."
    ],
    [
-    "46 + 28 = 74, maar 74 + 10 = 84, so die eerste = is vals. Skryf twee sinne."
+    "35 + 27 = 62, maar 62 + 20 = 82, so die eerste = is vals. Skryf twee sinne."
    ]
   ],
   [
    "K",
-   "i:125",
+   "i:340",
    "The numbers swapped places.",
    "Die getalle het plekke omgeruil.",
    [
-    "125 + 250 = 250 + 125"
+    "340 + 175 = 175 + 340"
    ],
    [
-    "125 + 250 = 250 + 125"
+    "340 + 175 = 175 + 340"
    ]
   ],
   [
@@ -311,25 +311,25 @@ MMHelp.add(5, 4, {
   [
    "C",
    "m4:2",
-   "25 × 17 has one more group of 17.",
-   "25 × 17 het een groep van 17 meer.",
+   "37 × 14 has one more group of 14.",
+   "37 × 14 het een groep van 14 meer.",
    [
-    "25 × 17 − 24 × 17 = 1 × 17 = 17"
+    "37 × 14 − 36 × 14 = 1 × 14 = 14"
    ],
    [
-    "25 × 17 − 24 × 17 = 1 × 17 = 17"
+    "37 × 14 − 36 × 14 = 1 × 14 = 14"
    ]
   ],
   [
    "C",
    "m4:1",
-   "26 groups of 39 and 1 more group of 26 …",
-   "26 groepe van 39 en nog 1 groep van 26 …",
+   "28 groups of 43 and 2 more groups of 43 …",
+   "28 groepe van 43 en nog 2 groepe van 43 …",
    [
-    "26 × 39 + 26 × 1 = 26 × (39 + 1) = 26 × 40 = 1 040"
+    "43 × 28 + 43 × 2 = 43 × (28 + 2) = 43 × 30 = 1 290"
    ],
    [
-    "26 × 39 + 26 × 1 = 26 × (39 + 1) = 26 × 40 = 1 040"
+    "43 × 28 + 43 × 2 = 43 × (28 + 2) = 43 × 30 = 1 290"
    ]
   ],
   [
@@ -338,22 +338,22 @@ MMHelp.add(5, 4, {
    "You may move the brackets in a multiplication.",
    "Jy mag die hakies in 'n vermenigvuldiging skuif.",
    [
-    "15 × (4 × 9) = (15 × 4) × 9 = 540"
+    "12 × (5 × 8) = (12 × 5) × 8 = 480"
    ],
    [
-    "15 × (4 × 9) = (15 × 4) × 9 = 540"
+    "12 × (5 × 8) = (12 × 5) × 8 = 480"
    ]
   ],
   [
    "R",
-   "i:3",
-   "43 = 40 + ?",
-   "43 = 40 + ?",
+   "i:8",
+   "58 = 50 + ?",
+   "58 = 50 + ?",
    [
-    "43 = 40 + 3, so □ = 3 (280 + 21 = 301)"
+    "58 = 50 + 8, so □ = 8 (300 + 48 = 348)"
    ],
    [
-    "43 = 40 + 3, so □ = 3 (280 + 21 = 301)"
+    "58 = 50 + 8, so □ = 8 (300 + 48 = 348)"
    ]
   ],
   [
@@ -370,26 +370,26 @@ MMHelp.add(5, 4, {
   ],
   [
    "C",
-   "i:3700",
+   "i:6300",
    "Multiply 4 × 25 first.",
    "Vermenigvuldig eers 4 × 25.",
    [
-    "4 × 25 = 100; 37 × 100 = 3 700"
+    "4 × 25 = 100; 63 × 100 = 6 300"
    ],
    [
-    "4 × 25 = 100; 37 × 100 = 3 700"
+    "4 × 25 = 100; 63 × 100 = 6 300"
    ]
   ],
   [
    "P",
-   "i:594",
-   "600 − 6",
-   "600 − 6",
+   "i:686",
+   "700 − 14",
+   "700 − 14",
    [
-    "6 × 99 = 600 − 6 = 594"
+    "7 × 98 = 700 − 14 = 686"
    ],
    [
-    "6 × 99 = 600 − 6 = 594"
+    "7 × 98 = 700 − 14 = 686"
    ]
   ]
  ]

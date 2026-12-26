@@ -4,14 +4,14 @@ MMHelp.add(5, 15, {
  "1501": [
   [
    "R",
-   "i:26",
+   "i:34",
    "Add all four sides.",
    "Tel al vier sye op.",
    [
-    "9 + 4 + 9 + 4 = 26"
+    "12 + 5 + 12 + 5 = 34"
    ],
    [
-    "9 + 4 + 9 + 4 = 26"
+    "12 + 5 + 12 + 5 = 34"
    ]
   ],
   [
@@ -40,14 +40,14 @@ MMHelp.add(5, 15, {
   ],
   [
    "C",
-   "i:12",
+   "i:14",
    "Go all the way around and count each square side once.",
    "Gaan heeltemal om en tel elke blokkiesy een keer.",
    [
-    "3 + 3 + 1 + 2 + 2 + 1 = 12"
+    "4 + 2 + 1 + 1 + 2 + 1 + 1 + 2 = 14"
    ],
    [
-    "3 + 3 + 1 + 2 + 2 + 1 = 12"
+    "4 + 2 + 1 + 1 + 2 + 1 + 1 + 2 = 14"
    ]
   ],
   [
@@ -64,14 +64,14 @@ MMHelp.add(5, 15, {
   ],
   [
    "C",
-   "i:400",
-   "1 m 20 cm = 120 cm",
-   "1 m 20 cm = 120 cm",
+   "i:450",
+   "1 m 35 cm = 135 cm",
+   "1 m 35 cm = 135 cm",
    [
-    "120 + 80 + 120 + 80 = 400"
+    "135 + 90 + 135 + 90 = 450"
    ],
    [
-    "120 + 80 + 120 + 80 = 400"
+    "135 + 90 + 135 + 90 = 450"
    ]
   ],
   [
@@ -114,14 +114,14 @@ MMHelp.add(5, 15, {
   ],
   [
    "R",
-   "i:8",
+   "i:12",
    "Two halves make one whole square.",
    "Twee helftes maak een hele blokkie.",
    [
-    "7 + 1 = 8"
+    "10 + 2 = 12"
    ],
    [
-    "7 + 1 = 8"
+    "10 + 2 = 12"
    ]
   ],
   [
@@ -138,14 +138,14 @@ MMHelp.add(5, 15, {
   ],
   [
    "R",
-   "i:24",
-   "4 rows of 6.",
-   "4 rye van 6.",
+   "i:35",
+   "5 rows of 7.",
+   "5 rye van 7.",
    [
-    "4 × 6 = 24"
+    "5 × 7 = 35"
    ],
    [
-    "4 × 6 = 24"
+    "5 × 7 = 35"
    ]
   ],
   [
@@ -212,14 +212,14 @@ MMHelp.add(5, 15, {
   ],
   [
    "R",
-   "i:36",
-   "3 × 12",
-   "3 × 12",
+   "i:56",
+   "4 × 14",
+   "4 × 14",
    [
-    "3 × 12 = 36"
+    "4 × 14 = 56"
    ],
    [
-    "3 × 12 = 36"
+    "4 × 14 = 56"
    ]
   ],
   [
@@ -276,10 +276,10 @@ MMHelp.add(5, 15, {
    "Capacity is how much it CAN hold.",
    "Inhoudsmaat is hoeveel dit KAN hou.",
    [
-    "The bottle can hold 1 ℓ; the juice in it has a volume of 250 ml."
+    "The bottle can hold 2 ℓ; the juice in it has a volume of 600 mℓ."
    ],
    [
-    "Die bottel kan 1 ℓ hou; die sap daarin het 'n volume van 250 ml."
+    "Die bottel kan 2 ℓ hou; die sap daarin het 'n volume van 600 mℓ."
    ]
   ],
   [
@@ -334,26 +334,26 @@ MMHelp.add(5, 15, {
   ],
   [
    "R",
-   "i:100",
+   "i:160",
    "Add all four sides.",
    "Tel al vier sye op.",
    [
-    "30 + 20 + 30 + 20 = 100"
+    "45 + 35 + 45 + 35 = 160"
    ],
    [
-    "30 + 20 + 30 + 20 = 100"
+    "45 + 35 + 45 + 35 = 160"
    ]
   ],
   [
    "R",
-   "i:15",
-   "3 rows of 5.",
-   "3 rye van 5.",
+   "i:32",
+   "4 rows of 8.",
+   "4 rye van 8.",
    [
-    "3 × 5 = 15"
+    "4 × 8 = 32"
    ],
    [
-    "3 × 5 = 15"
+    "4 × 8 = 32"
    ]
   ],
   [

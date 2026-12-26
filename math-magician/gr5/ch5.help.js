@@ -5,13 +5,13 @@ MMHelp.add(5, 5, {
   [
    "K",
    "m4:0",
-   "Add 12 to the hours for a p.m. time.",
-   "Tel 12 by die ure vir 'n nm.-tyd.",
+   "8:25 p.m. is in the evening, so add 12 to the hours.",
+   "8:25 nm. is in die aand, so tel 12 by die ure.",
    [
-    "3 + 12 = 15 → 15:40"
+    "8 + 12 = 20 → 20:25"
    ],
    [
-    "3 + 12 = 15 → 15:40"
+    "8 + 12 = 20 → 20:25"
    ]
   ],
   [
@@ -29,25 +29,25 @@ MMHelp.add(5, 5, {
   [
    "R",
    "m4:3",
-   "07 is before 12, so it is in the morning.",
-   "07 is voor 12, so dit is in die oggend.",
+   "06 is before 12, so it is in the morning.",
+   "06 is voor 12, so dit is in die oggend.",
    [
-    "07:05 is before noon: 7:05 a.m."
+    "06:40 is before noon: 6:40 a.m."
    ],
    [
-    "07:05 is voor middag: 7:05 vm."
+    "06:40 is voor middag: 6:40 vm."
    ]
   ],
   [
    "C",
    "m4:2",
-   "Short hand: hours. Long hand on 4 means 20 minutes.",
-   "Kort wyser: ure. Die lang wyser op 4 beteken 20 minute.",
+   "Short hand: hours. Long hand on 8 means 40 minutes.",
+   "Kort wyser: ure. Die lang wyser op 8 beteken 40 minute.",
    [
-    "4:20 + 12 h → 16:20"
+    "2:40 + 12 h → 14:40"
    ],
    [
-    "4:20 + 12 h → 16:20"
+    "2:40 + 12 h → 14:40"
    ]
   ],
   [
@@ -64,14 +64,14 @@ MMHelp.add(5, 5, {
   ],
   [
    "C",
-   "i:155",
+   "i:205",
    "1 minute = 60 seconds.",
    "1 minuut = 60 sekondes.",
    [
-    "2 × 60 + 35 = 155"
+    "3 × 60 + 25 = 205"
    ],
    [
-    "2 × 60 + 35 = 155"
+    "3 × 60 + 25 = 205"
    ]
   ],
   [
@@ -103,13 +103,13 @@ MMHelp.add(5, 5, {
   [
    "R",
    "m4:0",
-   "Find 18 and look up to its column.",
-   "Vind 18 en kyk op na sy kolom.",
+   "Find 26 and look up to its column.",
+   "Vind 26 en kyk op na sy kolom.",
    [
-    "15 March is a Monday, so 18 March is 3 days later: Thursday."
+    "22 March is a Monday, so 26 March is 4 days later: Friday."
    ],
    [
-    "15 Maart is 'n Maandag, so 18 Maart is 3 dae later: Donderdag."
+    "22 Maart is 'n Maandag, so 26 Maart is 4 dae later: Vrydag."
    ]
   ],
   [
@@ -150,14 +150,14 @@ MMHelp.add(5, 5, {
   ],
   [
    "R",
-   "i:23",
-   "2 weeks = 14 days.",
-   "2 weke = 14 dae.",
+   "i:29",
+   "3 weeks = 21 days.",
+   "3 weke = 21 dae.",
    [
-    "9 + 14 = 23"
+    "8 + 21 = 29"
    ],
    [
-    "9 + 14 = 23"
+    "8 + 21 = 29"
    ]
   ],
   [
@@ -212,14 +212,14 @@ MMHelp.add(5, 5, {
   ],
   [
    "R",
-   "i:155",
-   "Jump to 09:00 first.",
-   "Spring eers na 09:00.",
+   "i:205",
+   "Jump to 08:00 first.",
+   "Spring eers na 08:00.",
    [
-    "15 + 120 + 20 = 155"
+    "10 + 180 + 15 = 205"
    ],
    [
-    "15 + 120 + 20 = 155"
+    "10 + 180 + 15 = 205"
    ]
   ],
   [
@@ -248,26 +248,26 @@ MMHelp.add(5, 5, {
   ],
   [
    "C",
-   "i:27",
+   "i:18",
    "Change both times to seconds.",
    "Verander albei tye na sekondes.",
    [
-    "3 × 60 + 48 = 228; 4 × 60 + 15 = 255; 255 − 228 = 27"
+    "2 × 60 + 52 = 172; 3 × 60 + 10 = 190; 190 − 172 = 18"
    ],
    [
-    "3 × 60 + 48 = 228; 4 × 60 + 15 = 255; 255 − 228 = 27"
+    "2 × 60 + 52 = 172; 3 × 60 + 10 = 190; 190 − 172 = 18"
    ]
   ],
   [
    "C",
-   "i:21",
+   "i:22",
    "Count to the end of June, then add the July days.",
    "Tel tot aan die einde van Junie en tel dan die Julie-dae by.",
    [
-    "30 − 12 = 18; 18 + 3 = 21"
+    "30 − 14 = 16; 16 + 6 = 22"
    ],
    [
-    "30 − 12 = 18; 18 + 3 = 21"
+    "30 − 14 = 16; 16 + 6 = 22"
    ]
   ],
   [
@@ -322,26 +322,26 @@ MMHelp.add(5, 5, {
   ],
   [
    "R",
-   "i:38",
+   "i:58",
    "1 week = 7 days",
    "1 week = 7 dae",
    [
-    "5 × 7 + 3 = 38"
+    "8 × 7 + 2 = 58"
    ],
    [
-    "5 × 7 + 3 = 38"
+    "8 × 7 + 2 = 58"
    ]
   ],
   [
    "K",
-   "i:30",
+   "i:70",
    "1 decade = 10 years",
    "1 dekade = 10 jaar",
    [
-    "3 × 10 = 30"
+    "7 × 10 = 70"
    ],
    [
-    "3 × 10 = 30"
+    "7 × 10 = 70"
    ]
   ],
   [

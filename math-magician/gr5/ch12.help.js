@@ -201,8 +201,8 @@ MMHelp.add(5, 12, {
   [
    "R",
    "m4:1",
-   "Fold the four arms up around the middle square.",
-   "Vou die vier arms om die middelste vierkant op.",
+   "Keep the middle square of the top row flat and fold the others around it.",
+   "Hou die middelste vierkant van die boonste ry plat en vou die ander daarom.",
    [
     "Every square becomes a different face."
    ],
@@ -213,13 +213,13 @@ MMHelp.add(5, 12, {
   [
    "C",
    "m4:0",
-   "Try folding it in your mind: is there a top?",
-   "Probeer dit in jou gedagtes vou: is daar 'n bokant?",
+   "Look for a point where 4 squares meet. How many faces meet at a corner of a cube?",
+   "Soek 'n punt waar 4 vierkante bymekaarkom. Hoeveel vlakke kom by 'n hoek van 'n kubus bymekaar?",
    [
-    "Two squares overlap and no square makes the top."
+    "4 squares meet at one point, but only 3 faces meet at a corner of a cube. So two squares land on the same face."
    ],
    [
-    "Twee vierkante oorvleuel en geen vierkant maak die bokant nie."
+    "4 vierkante kom by een punt bymekaar, maar net 3 vlakke kom by 'n hoek van 'n kubus bymekaar. So twee vierkante land op dieselfde vlak."
    ]
   ],
   [

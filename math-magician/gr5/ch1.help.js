@@ -248,14 +248,14 @@ MMHelp.add(5, 1, {
   ],
   [
    "K",
-   "i:1345",
+   "i:2785",
    "The gap is 10. Half of 10 is 5.",
    "Die gaping is 10. Die helfte van 10 is 5.",
    [
-    "1 340 + 5 = 1 345"
+    "2 780 + 5 = 2 785"
    ],
    [
-    "1 340 + 5 = 1 345"
+    "2 780 + 5 = 2 785"
    ]
   ],
   [
@@ -298,26 +298,26 @@ MMHelp.add(5, 1, {
  "104": [
   [
    "R",
-   "i:6280",
-   "It lies between 6 280 and 6 290.",
-   "Dit lê tussen 6 280 en 6 290.",
+   "i:7350",
+   "It lies between 7 340 and 7 350.",
+   "Dit lê tussen 7 340 en 7 350.",
    [
-    "Units digit 4 → round down: 6 280."
+    "Units digit 8 → round up: 7 350."
    ],
    [
-    "Ene-syfer 4 → rond af: 6 280."
+    "Ene-syfer 8 → rond op: 7 350."
    ]
   ],
   [
    "R",
-   "i:4400",
-   "4 350 is exactly halfway between 4 300 and 4 400.",
-   "4 350 is presies halfpad tussen 4 300 en 4 400.",
+   "i:8700",
+   "8 650 is exactly halfway between 8 600 and 8 700.",
+   "8 650 is presies halfpad tussen 8 600 en 8 700.",
    [
-    "Halfway rounds up: 4 400."
+    "Halfway rounds up: 8 700."
    ],
    [
-    "Halfpad rond op: 4 400."
+    "Halfpad rond op: 8 700."
    ]
   ],
   [
