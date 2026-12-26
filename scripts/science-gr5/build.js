@@ -22,8 +22,10 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const GRADE = process.env.SCIENCE_GRADE || '5';
 // scripts/tech-gr7/build.js sets LESSON_TOOL=tech-tower: the same lesson page, in Tech Tower
 const TECH = process.env.LESSON_TOOL === 'tech-tower';
-const TOOL = TECH ? { tool: 'tech-tower', brand: 'Tech Tower', navicon: 'cog' } : { tool: 'science-sage', brand: 'Science Sage', navicon: 'microscope' };
-const KIT = path.join(ROOT, 'scripts', (TECH ? 'tech-gr' : 'science-gr') + GRADE);
+// scripts/coro-gr4/build.js sets LESSON_TOOL=coding-cauldron: Coding & Robotics for Grades 4–6, in the sticker album like the science lessons
+const CORO = process.env.LESSON_TOOL === 'coding-cauldron';
+const TOOL = CORO ? { tool: 'coding-cauldron', brand: 'Coding Cauldron', navicon: 'blocks' } : TECH ? { tool: 'tech-tower', brand: 'Tech Tower', navicon: 'cog' } : { tool: 'science-sage', brand: 'Science Sage', navicon: 'microscope' };
+const KIT = path.join(ROOT, 'scripts', (CORO ? 'coro-gr' : TECH ? 'tech-gr' : 'science-gr') + GRADE);
 const TPL = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8').replace(/\r\n/g, '\n');
 
 const UI = {
@@ -49,6 +51,10 @@ Object.assign(UI.en, TOOL); Object.assign(UI.af, TOOL);
 if (TECH) {
   UI.en.subject = `Grade ${GRADE} Technology`; UI.af.subject = `Graad ${GRADE} Tegnologie`;
   UI.en.scoremsg = UI.en.scoremsg.replace('Super scientist!', 'You think like an engineer!'); UI.af.scoremsg = UI.af.scoremsg.replace('Jy is ’n super wetenskaplike!', 'Jy dink soos ’n ingenieur!');
+}
+if (CORO) {
+  UI.en.subject = `Grade ${GRADE} Coding & Robotics`; UI.af.subject = `Graad ${GRADE} Kodering en Robotika`;
+  UI.en.scoremsg = UI.en.scoremsg.replace('Super scientist!', 'Super coder!'); UI.af.scoremsg = UI.af.scoremsg.replace('Jy is ’n super wetenskaplike!', 'Jy is ’n superkodeerder!');
 }
 
 function read(dir, f, fallback) {
