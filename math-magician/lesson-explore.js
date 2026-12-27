@@ -182,7 +182,7 @@
 
   // Drawings that belong to the question stand after the last step in the lesson, but are needed from the first one. "grade:topic:example".
   // (A drawing that is the answer, such as the point where two graphs cross, still waits for its step.)
-  const EARLY = new Set('4:1101:1 5:601:0 5:604:0 5:1202:0 5:1203:0 5:1301:0 5:1301:1 6:1301:0 9:21:0 9:22:1 9:23:0 9:24:3 9:25:1 9:26:1 9:28:1 9:1003:1 9:1201:2 9:1301:3 9:1401:2'.split(' '));
+  const EARLY = new Set('4:1101:1 5:601:0 5:604:0 5:1202:0 5:1203:0 5:1301:0 5:1301:1 6:1301:0 9:21:0 9:22:1 9:23:0 9:24:4 9:25:1 9:26:1 9:28:1 9:1003:1 9:1201:2 9:1301:3 9:1401:2'.split(' '));
   // Boxes called "Worked examples" hold separate sums, not the steps of one, so their button counts examples. These few do have steps.
   const STEPS = new Set('6:303:0 8:107:0 8:604:0 8:703:0 8:1109:0'.split(' '));
 

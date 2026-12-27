@@ -25,7 +25,7 @@ ${ex.on.split(' ').map((n, i) => `<image class="it" href="${ST(n)}" x="${22 + i 
 /* Beside a worked example the board belongs to that example: its own drawing, step by step (examples-maths-9.js), or its title on a clear board. */
 function board(x, own, w) {
   const M = R.kit.maths, SUN = R.kit.SUN, f = own && own[x.at], d = f && f(x.step);
-  if (d) return [R.kit.code.rr(8, 8, 30, 30, SUN, 5) + M.t(23, 30, x.step + 1, 21, R.kit.INK) + d[0], d[1], d[2]];
+  if (d) return [(typeof x.at === 'string' ? '' : R.kit.code.rr(8, 8, 30, 30, SUN, 5) + M.t(23, 30, x.step + 1, 21, R.kit.INK)) + d[0], d[1], d[2]];
   const L = ['']; x.title.split(' ').forEach(s => { const k = L.length - 1; if (L[k] && (L[k] + ' ' + s).length > 21) L.push(s); else L[k] += (L[k] ? ' ' : '') + s; });
   const z = Math.min(30, 190 / L.length), y = 162 - (L.length - 1) * z * .62;
   return [(/example|voorbeeld/i.test(x.title) ? '' : M.t(170, 60, w.example, 21, SUN)) + L.map((s, k) => M.t(170, y + k * z * 1.24, s, z)).join(''), w.follow, w.follow];

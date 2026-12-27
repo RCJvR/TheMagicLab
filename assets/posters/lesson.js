@@ -166,10 +166,10 @@ let drawnIn = '';
 /* The worked example being read: which one of the lesson, how many steps are open, and its title. The picture side then belongs to that example, not to the lesson's slider drawing. */
 let reading = -1; // with every part shown: the part that has been scrolled to
 function example() {
-  const q = maths && parts[one || reading < 0 ? cur : reading], x = q && q.nodes.map(n => n.matches('.example-box') ? n : n.querySelector('.example-box')).find(Boolean);
+  const q = maths && parts[one || reading < 0 ? cur : reading], x = q && q.nodes.map(n => n.matches('.example-box,[data-board]') ? n : n.querySelector('.example-box,[data-board]')).find(Boolean);
   if (!x) return null;
-  const h = $('.example-box-title', x);
-  return { at: $$('#lessonPanel .example-box').indexOf(x), step: Math.max(0, $$('.example-step', x).filter(n => !n.classList.contains('sbs-wait')).length - 1), title: h ? label(h) : '' };
+  const h = $('.example-box-title,.def-box-title', x);
+  return { at: x.dataset.board || $$('#lessonPanel .example-box').indexOf(x), step: Math.max(0, $$('.example-step', x).filter(n => !n.classList.contains('sbs-wait')).length - 1), title: h ? label(h) : '' };
 }
 function paint() {
   drawnIn = lang;
