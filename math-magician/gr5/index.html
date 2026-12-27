@@ -49,6 +49,7 @@
   <script src="../lesson-explore.js"></script>
   <script src="../mobile-nav.js"></script>
   <script src="../workbook-lines.js"></script>
+  <script src="../workbook-figs.js"></script>
   <link rel="stylesheet" href="../figs.css">
   <script defer src="../figs.js"></script>
   <style>
@@ -1342,13 +1343,13 @@ function renderWorkbook() {
       topic.questions.forEach(q => {
         html += `<div class="wb-question">
           <div class="wb-question-num">${t.questionLabel(q.num)}</div>
-          <div class="wb-question-text">${q.text}</div>`;
+          <div class="wb-question-text">${q.text}</div>${wbFig(chap.chapter, q.num)}`;
         if (q.parts) {
           q.parts.forEach(p => {
             html += `<div class="wb-part">
               <span class="wb-part-label">${p.label}</span>
               <span>${p.text} <span class="wb-marks">${t.markWord(p.marks)}</span></span>
-            </div>${wbLines(p.marks)}`;
+            </div>${wbFig(chap.chapter, q.num, p.label)}${wbLines(p.marks)}`;
           });
         }
         html += `</div>`;
@@ -1429,10 +1430,10 @@ function _buildFilteredWB(allWB, chapterNum, topicIdx) {
     html += `<div class="wb-topic-block"><div class="wb-topic-label">${topic.name}</div>`;
     topic.questions.forEach(q => {
       html += `<div class="wb-question"><div class="wb-question-num">${t.questionLabel(q.num)}</div>
-        <div class="wb-question-text">${q.text}</div>`;
+        <div class="wb-question-text">${q.text}</div>${wbFig(chap.chapter, q.num)}`;
       if (q.parts) q.parts.forEach(p => {
         html += `<div class="wb-part"><span class="wb-part-label">${p.label}</span>
-          <span>${p.text} <span class="wb-marks">${t.markWord(p.marks)}</span></span></div>${wbLines(p.marks)}`;
+          <span>${p.text} <span class="wb-marks">${t.markWord(p.marks)}</span></span></div>${wbFig(chap.chapter, q.num, p.label)}${wbLines(p.marks)}`;
       });
       html += `</div>`;
     });
