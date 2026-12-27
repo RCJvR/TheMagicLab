@@ -383,6 +383,27 @@
 
   <div class="view" id="view-grid">
     <div class="strands">
+      <a href="toy-room/index.html?g=1" class="strand-card" data-grade="1" data-toys data-total="0">
+        <div class="grade-num">1</div>
+        <span class="strand-tag">Foundation Phase</span>
+        <div class="strand-title">Grade 1</div>
+        <p class="strand-desc">Wooden beads for number bonds of 4 to 10.</p>
+        <span class="strand-topic">Play →</span>
+      </a>
+      <a href="toy-room/index.html?g=2" class="strand-card" data-grade="2" data-toys data-total="0">
+        <div class="grade-num">2</div>
+        <span class="strand-tag">Foundation Phase</span>
+        <div class="strand-title">Grade 2</div>
+        <p class="strand-desc">Number bonds to 20, adding tens to 200, double and half, and telling the time.</p>
+        <span class="strand-topic">Play →</span>
+      </a>
+      <a href="toy-room/index.html?g=3" class="strand-card" data-grade="3" data-toys data-total="0">
+        <div class="grade-num">3</div>
+        <span class="strand-tag">Foundation Phase</span>
+        <div class="strand-title">Grade 3</div>
+        <p class="strand-desc">Times tables and division to 12, fractions, and time on both kinds of clock.</p>
+        <span class="strand-topic">Play →</span>
+      </a>
       <a href="gr4/index.html" class="strand-card" data-grade="4" data-total="60">
         <div class="grade-num">4</div>
         <span class="strand-tag">Intermediate Phase</span>
@@ -469,6 +490,9 @@
         <i data-lucide="chevron-down" class="path-chevron" style="width:16px;height:16px"></i>
       </button>
       <div class="path-menu">
+        <a class="path-item" href="toy-room/index.html?g=1"><i data-lucide="graduation-cap" style="width:15px;height:15px"></i><div><div class="path-item-title">Grade 1</div><div class="path-item-sub">Foundation Phase</div></div></a>
+        <a class="path-item" href="toy-room/index.html?g=2"><i data-lucide="graduation-cap" style="width:15px;height:15px"></i><div><div class="path-item-title">Grade 2</div><div class="path-item-sub">Foundation Phase</div></div></a>
+        <a class="path-item" href="toy-room/index.html?g=3"><i data-lucide="graduation-cap" style="width:15px;height:15px"></i><div><div class="path-item-title">Grade 3</div><div class="path-item-sub">Foundation Phase</div></div></a>
         <a class="path-item" href="gr4/index.html"><i data-lucide="graduation-cap" style="width:15px;height:15px"></i><div><div class="path-item-title">Grade 4</div><div class="path-item-sub">Intermediate Phase</div></div></a>
         <a class="path-item" href="gr5/index.html"><i data-lucide="graduation-cap" style="width:15px;height:15px"></i><div><div class="path-item-title">Grade 5</div><div class="path-item-sub">Intermediate Phase</div></div></a>
         <a class="path-item" href="gr6/index.html"><i data-lucide="graduation-cap" style="width:15px;height:15px"></i><div><div class="path-item-title">Grade 6</div><div class="path-item-sub">Intermediate Phase</div></div></a>
@@ -503,12 +527,15 @@
         album: 'Open the sticker album for Grades 4 to 6', rooms: 'Open the maths building for Grades 7 to 9',
         heroSub: 'Interactive lessons, guided practice, and workbook exercises aligned to the South African mathematics curriculum.',
         grid: 'Grid', quickJump: 'Quick jump', jumpToGrade: 'Jump to grade', selectGrade: 'Select a grade',
-        startLearning: 'Start learning →', continueLink: 'Continue →', reviewAgain: 'Review again →',
+        startLearning: 'Start learning →', playToys: 'Play →', continueLink: 'Continue →', reviewAgain: 'Review again →',
         topicsComplete: (d,t) => `${d}/${t} topics · complete 🎉`, topicsPct: (d,t,p) => `${d}/${t} topics · ${p}%`,
         continueWhere: 'Continue where you left off', gradeWord: 'Grade', mathsWord: 'Maths',
         resources: 'Resources', toolbox: 'Teacher Toolbox',
         footer: 'Math Magician · Part of The Magic Lab · © 2026 Ruhan Janse van Rensburg',
         cards: {
+          1:  { tag: 'Foundation Phase', desc: 'Wooden beads for number bonds of 4 to 10.' },
+          2:  { tag: 'Foundation Phase', desc: 'Number bonds to 20, adding tens to 200, double and half, and telling the time.' },
+          3:  { tag: 'Foundation Phase', desc: 'Times tables and division to 12, fractions, and time on both kinds of clock.' },
           4:  { tag: 'Intermediate Phase', desc: 'Big numbers, shapes, fractions and measuring, with a hands-on sim in every lesson.' },
           5:  { tag: 'Intermediate Phase', desc: '6-digit numbers, long multiplication, adding fractions and money, with a sim in every lesson.' },
           6:  { tag: 'Intermediate Phase', desc: '9-digit numbers, fractions, decimals, percentages, long division, measurement, money, angles and graphs, with a sim in every lesson.' },
@@ -526,12 +553,15 @@
         album: 'Maak die plakkeralbum vir Graad 4 tot 6 oop', rooms: 'Maak die wiskundegebou vir Graad 7 tot 9 oop',
         heroSub: 'Interaktiewe lesse, begeleide oefening, en werkboekoefeninge belyn met die Suid-Afrikaanse wiskunde-kurrikulum.',
         grid: 'Rooster', quickJump: 'Vinnige keuse', jumpToGrade: 'Spring na graad', selectGrade: 'Kies \'n graad',
-        startLearning: 'Begin leer →', continueLink: 'Gaan voort →', reviewAgain: 'Hersien weer →',
+        startLearning: 'Begin leer →', playToys: 'Speel →', continueLink: 'Gaan voort →', reviewAgain: 'Hersien weer →',
         topicsComplete: (d,t) => `${d}/${t} onderwerpe · voltooi 🎉`, topicsPct: (d,t,p) => `${d}/${t} onderwerpe · ${p}%`,
         continueWhere: 'Gaan voort waar jy opgehou het', gradeWord: 'Graad', mathsWord: 'Wiskunde',
         resources: 'Hulpbronne', toolbox: 'Onderwyser-gereedskap',
         footer: 'Math Magician · Deel van The Magic Lab · © 2026 Ruhan Janse van Rensburg',
         cards: {
+          1:  { tag: 'Grondslagfase', desc: 'Houtkrale vir die getalbindings van 4 tot 10.' },
+          2:  { tag: 'Grondslagfase', desc: 'Getalbindings tot 20, tiene optel tot 200, dubbel en helfte, en hoe laat dit is.' },
+          3:  { tag: 'Grondslagfase', desc: 'Maaltafels en deling tot 12, breuke, en tyd op albei soorte horlosies.' },
           4:  { tag: 'Intermediêre Fase', desc: 'Groot getalle, vorms, breuke en meet, met \'n praktiese simulasie in elke les.' },
           5:  { tag: 'Intermediêre Fase', desc: '6-syfergetalle, lang vermenigvuldiging, breuke optel en geld, met \'n simulasie in elke les.' },
           6:  { tag: 'Intermediêre Fase', desc: '9-syfergetalle, breuke, desimale, persentasies, langdeling, meting, geld, hoeke en grafieke, met \'n simulasie in elke les.' },
@@ -603,15 +633,16 @@
         card.querySelector('.strand-title').textContent = `${t.gradeWord} ${g}`;
         card.querySelector('.strand-desc').textContent = c.desc;
         const cta = card.querySelector('.strand-topic');
-        if (!card.dataset.progressState) cta.textContent = t.startLearning;
+        if ('toys' in card.dataset) cta.textContent = t.playToys;
+        else if (!card.dataset.progressState) cta.textContent = t.startLearning;
         else cta.textContent = card.dataset.progressState === 'done' ? t.reviewAgain : t.continueLink;
       });
       document.querySelectorAll('.path-item-title').forEach((el, i) => {
-        const g = [4,5,6,7,8,9,10,11,12][i];
+        const g = [1,2,3,4,5,6,7,8,9,10,11,12][i];
         el.textContent = `${t.gradeWord} ${g}`;
       });
       document.querySelectorAll('.path-item-sub').forEach((el, i) => {
-        const g = [4,5,6,7,8,9,10,11,12][i];
+        const g = [1,2,3,4,5,6,7,8,9,10,11,12][i];
         if (t.cards[g]) el.textContent = t.cards[g].tag;
       });
       document.documentElement.lang = currentLang;
@@ -650,7 +681,7 @@
     async function renderGradeProgress(){
       if(!window.MagicLabProgress) return;
       const byGrade = await MagicLabProgress.getLessonHistoryByGrade('math-magician');
-      document.querySelectorAll('.strand-card[data-grade]').forEach(card=>{
+      document.querySelectorAll('.strand-card[data-grade]:not([data-toys])').forEach(card=>{
         const grade = card.dataset.grade;
         const total = parseInt(card.dataset.total,10);
         const done  = byGrade[grade] ? byGrade[grade].size : 0;
@@ -723,9 +754,8 @@
     document.addEventListener('magiclab:auth:ready', function (e) {
       var g = parseInt(e.detail && e.detail.profile && e.detail.profile.grade, 10);
       if (!(g >= 1 && g <= 12)) return;   // no grade on the profile (e.g. a teacher)
-      if (g < 4) g = 4;                   // Grade 4 is the first Math Magician grade
       try { localStorage.setItem(KEY, String(g)); } catch (err) {}
-      location.replace('gr' + g + '/index.html');
+      location.replace(g < 4 ? 'toy-room/index.html?g=' + g : 'gr' + g + '/index.html');   // Grades 1 to 3 have toys, not lessons
     });
   })();
   </script>
