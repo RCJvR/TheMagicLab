@@ -154,55 +154,46 @@ MathMagician.registerChapter(12, {
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Ewewydige-lyne Hoekverkenner</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Sleep die skuifknoppie om die transversaalhoek te verander. Al 8 hoeke word regstreeks bygewerk met hulle verhoudings.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-              <input id="parAng" type="range" min="10" max="170" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
-              <input id="parAngNum" type="number" value="65" min="10" max="170" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
+              <input id="parAng" type="range" min="25" max="155" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
+              <input id="parAngNum" type="number" value="65" min="25" max="155" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;">°</span>
             </div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
-              <svg id="parSvg" viewBox="0 0 240 220" style="width:240px;max-width:100%;flex-shrink:0;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
-              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:11.5px;line-height:2.1;flex:1;min-width:160px;"></div>
+            <div>
+              <svg id="parSvg" viewBox="0 0 480 220" role="img" aria-label="Twee ewewydige lyne wat deur 'n transversaal gesny word" style="display:block;width:100%;max-width:560px;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
+              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:11.5px;line-height:1.8;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 40px;"></div>
             </div>
           </div>
           <script>
           (function(){
+            var ang=document.getElementById('parAng'),num=document.getElementById('parAngNum'),SUN='#fbbf24',BLUE='#a5b4fc';
             function update(){
-              var deg=parseFloat(document.getElementById('parAng').value)||65;
-              document.getElementById('parAngNum').value=deg;
-              var sup=180-deg;
-              var svg=document.getElementById('parSvg');
-              var y1=80,y2=155,lx=20,rx=220,ttx=110,ttop=15,tbot=215;
-              var topX=ttx-(y1-ttop)*Math.tan((deg-90)*Math.PI/180);
-              var botX=ttx+(tbot-y1)*Math.tan((deg-90)*Math.PI/180);
-              var p1x=ttx;
-              var p2x=ttx+(y2-y1)*Math.tan((deg-90)*Math.PI/180);
-              var html='<line x1="'+lx+'" y1="'+y1+'" x2="'+rx+'" y2="'+y1+'" stroke="#6366f1" stroke-width="2" opacity="0.7"/>';
-              html+='<line x1="'+lx+'" y1="'+y2+'" x2="'+rx+'" y2="'+y2+'" stroke="#6366f1" stroke-width="2" opacity="0.7"/>';
-              html+='<line x1="'+topX.toFixed(1)+'" y1="'+ttop+'" x2="'+botX.toFixed(1)+'" y2="'+tbot+'" stroke="rgba(245,158,11,0.85)" stroke-width="2"/>';
-              var off=24;
-              html+='<text x="'+(p1x+off)+'" y="'+(y1-8)+'" font-size="9.5" fill="#fbbf24" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p1x-off-20)+'" y="'+(y1-8)+'" font-size="9.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p1x+off)+'" y="'+(y1+17)+'" font-size="9.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p1x-off-20)+'" y="'+(y1+17)+'" font-size="9.5" fill="#fbbf24" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p2x+off)+'" y="'+(y2-8)+'" font-size="9.5" fill="#6ee7b7" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p2x-off-20)+'" y="'+(y2-8)+'" font-size="9.5" fill="#fca5a5" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p2x+off)+'" y="'+(y2+17)+'" font-size="9.5" fill="#fca5a5" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p2x-off-20)+'" y="'+(y2+17)+'" font-size="9.5" fill="#6ee7b7" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              svg.innerHTML=html;
-              document.getElementById('parOut').innerHTML=[
-                '<div><span style="color:#fbbf24;">•</span> Skerp hoeke: <span style="color:#fbbf24;font-weight:700;">'+deg+'°</span></div>',
-                '<div><span style="color:#a5b4fc;">•</span> Stomp hoeke: <span style="color:#a5b4fc;font-weight:700;">'+sup+'°</span></div>',
-                '<div style="margin-top:6px;font-size:10.5px;color:rgba(221,225,240,0.62);">Ooreenkomstig (F): <strong>gelyk</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Verw. binne (Z): <strong>gelyk</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Mede-binne (C): '+deg+'°+'+sup+'° = <strong>180°</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Regoorstaande: <strong>gelyk</strong></div>',
-              ].join('');
+              var deg=parseFloat(ang.value)||65,sup=180-deg,rad=Math.PI/180,cot=1/Math.tan(deg*rad);
+              // Two parallel lines, 90 apart. The transversal crosses them at P and Q; equal angles have the same colour.
+              var y1=65,y2=155,P=[240+45*cot,y1],Q=[240-45*cot,y2],h='';
+              function at(p,a,d){return [(p[0]+Math.cos(a*rad)*d).toFixed(1),(p[1]-Math.sin(a*rad)*d).toFixed(1)];}
+              function line(a,b,c){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>';}
+              [P,Q].forEach(function(p){
+                [[0,deg,SUN,deg],[deg,180,BLUE,sup],[180,180+deg,SUN,deg],[180+deg,360,BLUE,sup]].forEach(function(s){
+                  var a=at(p,s[0],22),b=at(p,s[1],22),m=at(p,(s[0]+s[1])/2,Math.max(42,17/Math.sin(s[3]/2*rad)+12));
+                  h+='<path d="M'+p[0]+' '+p[1]+'L'+a+'A22 22 0 0 0 '+b+'Z" fill="'+s[2]+'" opacity="0.75"/>';
+                  h+='<text x="'+m[0]+'" y="'+(+m[1]+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="'+s[2]+'" font-family="JetBrains Mono,monospace">'+s[3]+'°</text>';
+                });
+              });
+              h+=line([14,y1],[466,y1],'#818cf8')+line([14,y2],[466,y2],'#818cf8')+line(at(P,deg,52),at(Q,deg+180,52),'#f1e4cb');
+              [y1,y2].forEach(function(y){h+='<path d="M442 '+(y-9)+'L452 '+y+'L442 '+(y+9)+'" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';});
+              document.getElementById('parSvg').innerHTML=h;
+              var lo=Math.min(deg,sup),hi=Math.max(deg,sup),row=function(c,n,v){return '<div><span style="color:'+c+';">•</span> '+n+': <span style="color:'+c+';font-weight:700;">'+v+'°</span></div>';};
+              document.getElementById('parOut').innerHTML='<div>'+(deg===90?row(SUN,'Regte hoeke',90):row(deg<90?SUN:BLUE,'Skerp hoeke',lo)+row(deg<90?BLUE:SUN,'Stomp hoeke',hi))+'</div><div>'+[
+                '<div>Ooreenkomstig (F): <strong>gelyk</strong></div>','<div>Verw. binne (Z): <strong>gelyk</strong></div>','<div>Mede-binne (C): '+deg+'° + '+sup+'° = <strong>180°</strong></div>','<div>Regoorstaande: <strong>gelyk</strong></div>'
+              ].join('')+'</div>';
             }
-            document.getElementById('parAng').addEventListener('input',update);
-            document.getElementById('parAngNum').addEventListener('input',function(){document.getElementById('parAng').value=this.value;update();});
+            ang.addEventListener('input',function(){num.value=ang.value;update();});
+            num.addEventListener('input',function(){if(+num.value>=25&&+num.value<=155){ang.value=num.value;update();}});
+            num.addEventListener('change',function(){num.value=ang.value=Math.min(155,Math.max(25,Math.round(+num.value)||65));update();});
             update();
           })();
           </script>
-        "Ooreenkomstige hoeke, PQ ∥ RS" is 'n volledige rede; net "ooreenkomstige hoeke" is onvolledig.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>"Ooreenkomstige hoeke, PQ ∥ RS" is 'n volledige rede; net "ooreenkomstige hoeke" is onvolledig.</span></div>
         `
       },
       questions: [
