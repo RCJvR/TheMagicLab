@@ -146,7 +146,7 @@
     'web-wizard': ['Web page builder', 'Webbladbouer'], 'drawing-druid': ['Engineering Graphics & Design', 'Ingenieursgrafika en -ontwerp'],
     'science-sage': ['Science', 'Wetenskap'], 'math-magician': ['Mathematics', 'Wiskunde'],
     'spike-spellcaster': ['SPIKE robot coding', 'SPIKE-robotkodering'], 'tech-tower': ['Technology', 'Tegnologie'],
-    'robot-realm': ['Robot simulator', 'Robotsimulator'], 'time-turner': ['Weekly planner', 'Weekbeplanner'],
+    'robot-realm': ['Robot simulator', 'Robotsimulator'], 'coding-cauldron': ['Coding with blocks', 'Kodering met blokke'], 'time-turner': ['Weekly planner', 'Weekbeplanner'],
     'timer-talisman': ['Exam & study timer', 'Eksamen- en studietydhouer'], 'exam-enchanter': ['Exam study planner', 'Eksamenstudiebeplanner'],
     'arena': ['Live class quiz', 'Lewendige klasvasvra'], 'memory-mirror': ['Flashcards', 'Flitskaarte'], 'test-tome': ['Practice tests', 'Oefentoetse']
   };

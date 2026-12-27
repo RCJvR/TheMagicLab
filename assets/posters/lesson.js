@@ -10,9 +10,9 @@
    Put this in <head>, not deferred. Checked by scripts/check-lessons.html. */
 (function () {
 'use strict';
-const path = location.pathname, m = path.match(/\/(math-magician|science-sage|tech-tower)\/gr(\d+)\/(.*)$/) || path.match(/\/(computer-codex|code-conjurer|ai-oracle)(?:\.html)?$/) || path.match(/\/(drawing-druid)\/chapters\/([\w-]+)\.html$/);
+const path = location.pathname, m = path.match(/\/(math-magician|science-sage|tech-tower|coding-cauldron)\/gr(\d+)\/(.*)$/) || path.match(/\/(computer-codex|code-conjurer|ai-oracle)(?:\.html)?$/) || path.match(/\/(drawing-druid)\/chapters\/([\w-]+)\.html$/);
 if (!m) return;
-const kind = { 'math-magician': 'maths', 'science-sage': 'science', 'tech-tower': 'science', 'computer-codex': 'codex', 'code-conjurer': 'conj', 'ai-oracle': 'oracle', 'drawing-druid': 'druid' }[m[1]], maths = kind === 'maths', codex = kind === 'codex', conj = kind === 'conj', druid = kind === 'druid', oracle = kind === 'oracle';
+const kind = { 'math-magician': 'maths', 'science-sage': 'science', 'tech-tower': 'science', 'coding-cauldron': 'science', 'computer-codex': 'codex', 'code-conjurer': 'conj', 'ai-oracle': 'oracle', 'drawing-druid': 'druid' }[m[1]], maths = kind === 'maths', codex = kind === 'codex', conj = kind === 'conj', druid = kind === 'druid', oracle = kind === 'oracle';
 const swap = codex || oracle;            // these take the look of the learner's grade once they are open: a room or a poster
 const app = maths || swap || conj;      // these change lesson without loading a new page, and scroll inside a panel
 let grade = maths || kind === 'science' ? m[2] : '12';
@@ -225,7 +225,7 @@ const NAMES = () => window.ML_POSTER_LESSONS || {};
 const name = (r, short) => { const n = (stage.names && stage.names[r]) || NAMES()[r] || [r.split(':').slice(2).join(':')]; return ((lang === 'af' && n[1]) || n[0]) + (!short && /^cc:\d+:\w+-ieb\//.test(r) ? ' (IEB)' : ''); };
 function link(r) {
   const [t, g, ...k] = r.split(':'), key = k.join(':');
-  return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${key}` : t === 'ss' || t === 'tt' ? `/${t === 'tt' ? 'tech-tower' : 'science-sage'}/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'ao' ? `/ai-oracle.html?g=${grade}&lesson=${key}` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(key)
+  return t === 'mm' ? `/math-magician/gr${g}/index.html?topic=${key}` : t === 'ss' || t === 'tt' ? `/${t === 'tt' ? 'tech-tower' : 'science-sage'}/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'ao' ? `/ai-oracle.html?g=${grade}&lesson=${key}` : t === 'cc' && g < 7 ? `/coding-cauldron/gr${g}/${key}${lang === 'af' ? '.af' : ''}.html` : t === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(key)
     : t === 'cj' ? `/code-conjurer.html?grade=${g}&lesson=${encodeURIComponent(key)}` : `/drawing-druid/chapters/${g}.html`;
 }
 /* The lesson after this one: in the page's own order where it has one, otherwise the next on this topic. */
@@ -318,7 +318,7 @@ function drawer(v) {
 const ASKED = +(/[?&]g=(8|9|1[0-2])(?:&|$)/.exec(location.search) || [])[1] || 0; // the grade in the link, before this layout writes its own
 function where() {
   try { // the pages' own variables
-    if (kind === 'science') return `${m[1] === 'tech-tower' ? 'tt' : 'ss'}:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
+    if (kind === 'science') return `${{ 'tech-tower': 'tt', 'coding-cauldron': 'cc' }[m[1]] || 'ss'}:${grade}:${m[3].replace(/(\.af)?\.html$/, '')}`;
     if (maths) return currentTopicId || ($('.lesson-heading') && TOPICS.some(t => t.id === 0)) ? `mm:${grade}:${currentTopicId}` : ''; // Grade 9 begins with topic 0
     if (codex) { const l = LESSONS[currentLesson]; if (!l) return ''; grade = String(l.grade); return `cc:${grade}:${l.key}`; }
     if (oracle) { const g = ASKED || (window.MLGrade && MLGrade.get()) || 8; grade = String(Math.max(8, g)); return 'ao:8:' + LESSONS[currentLesson].key; } // one set of lessons for every grade

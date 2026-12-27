@@ -1,0 +1,20 @@
+/* Coding Cauldron: the example projects in the menu. T(english, afrikaans). */
+(function () {
+'use strict';
+const C = window.CauldronVM, sp = (id, img, name, x, y, size, scripts, more) => Object.assign({ id, name, img, x, y, dir: 90, size, rot: 'lr', show: true, code: C.code(...scripts) }, more);
+const LEDS = [['0', 'red'], ['1', 'yellow'], ['2', 'green']], board = (name, scripts, more) => Object.assign({ v: 1, mode: 'board', vars: [], leds: LEDS, sprites: [{ id: 'board', name, code: C.code(...scripts) }] }, more);
+const led = (p, on) => ['bd_led', { PIN: p, ON: on }], wait = s => ['co_wait', { S: s }];
+const list = lang => { const T = (e, a) => lang === 'af' ? a : e, M = T('Microcontroller', 'Mikrobeheerder'); return [
+  { name: T('Say hello', 'Sê hallo'), make: () => ({ v: 1, mode: 'stage', back: 'veld', vars: C.vars(T('name', 'naam')), sprites: [
+    sp('s1', 'meerkat', T('Meerkat', 'Meerkat'), -90, -60, 130, [[['ev_flag'], ['se_ask', { T: T('What’s your name?', 'Wat is jou naam?') }], ['va_set', { VAR: T('name', 'naam'), V: ['se_answer'] }], ['lo_sayfor', { T: ['op_join', { A: T('Hello, ', 'Hallo, '), B: ['va_get', { VAR: T('name', 'naam') }] }], S: 3 }]]])] }) },
+  { name: T('Count to ten', 'Tel tot tien'), make: () => ({ v: 1, mode: 'stage', back: 'class', vars: C.vars(T('number', 'getal')), sprites: [
+    sp('s1', 'owl', T('Owl', 'Uil'), -100, -50, 130, [[['ev_flag'], ['va_set', { VAR: T('number', 'getal'), V: 0 }], ['co_repeat', { N: 10, DO: [['va_change', { VAR: T('number', 'getal'), V: 1 }], ['lo_sayfor', { T: ['va_get', { VAR: T('number', 'getal') }], S: 0.6 }]] }], ['so_play', { SND: 'win' }]]])] }) },
+  { name: T('Owl and mouse', 'Uil en muis'), make: () => { const p = T('points', 'punte'); return { v: 1, mode: 'stage', back: 'night', vars: C.vars(p), sprites: [
+    sp('s1', 'mouse', T('Mouse', 'Muis'), 140, -80, 70, [[['ev_flag'], ['co_forever', { DO: [['mo_glide', { S: 1, X: ['op_rnd', { A: -200, B: 200 }], Y: ['op_rnd', { A: -140, B: 140 }] }]] }]]]),
+    sp('s2', 'owl', T('Owl', 'Uil'), -120, 40, 100, [[['ev_flag'], ['va_set', { VAR: p, V: 0 }], ['co_forever', { DO: [['co_if', { IF: ['se_touch', { TO: 's1' }], DO: [['va_change', { VAR: p, V: 1 }], ['so_play', { SND: 'pop' }], wait(1)] }]] }]],
+      [['ev_key', { KEY: 'right' }], ['mo_dx', { N: 12 }]], [['ev_key', { KEY: 'left' }], ['mo_dx', { N: -12 }]], [['ev_key', { KEY: 'up' }], ['mo_dy', { N: 12 }]], [['ev_key', { KEY: 'down' }], ['mo_dy', { N: -12 }]]])] }; } },
+  { name: T('Blinking light', 'Flikkerlig'), make: () => board(M, [[['bd_start'], ['co_forever', { DO: [led('0', 'on'), wait(1), led('0', 'off'), wait(1)] }]]], { rgb: true, buzzer: '8' }) },
+  { name: T('Traffic light', 'Verkeerslig'), make: () => board(M, [[['bd_start'], ['co_forever', { DO: [led('0', 'on'), wait(4), led('0', 'off'), led('2', 'on'), wait(4), led('2', 'off'), led('1', 'on'), wait(1), led('1', 'off')] }]]], { look: 'traffic' }) }
+]; };
+window.CauldronExamples = { list };
+})();

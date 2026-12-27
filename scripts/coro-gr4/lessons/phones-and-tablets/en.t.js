@@ -1,0 +1,20 @@
+{
+  next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',
+intro: 'Three activities: sort the parts of a phone, follow information on its journey, and find the right part for the job.',
+s1tag: 'Explore 1 · Parts', s1title: 'Input or Output?', s1how: 'Look at the part that is lit up. Does it bring information in or out?',
+s1predict: '<strong>Guess first:</strong> Which has more: parts for input or parts for output? <strong>Then sort them.</strong>',
+phAria: 'A phone with its parts named', phL: { cam: 'camera', but: 'buttons', scr: 'touch screen', mic: 'microphone', spk: 'speaker' },
+soB: ['Input', 'Output'], soAsk: 'Does this part bring information into the phone, or out of it?',
+soD: [['Touching the screen', 'It feels where your finger is.', 'Your tap goes <b>into</b> the phone, so touching is input.', 0, 'i'], ['Microphone', 'It picks up your voice.', 'Your voice goes <b>into</b> the phone.', 1, 'i'], ['Camera', 'It picks up light.', 'The picture goes <b>into</b> the phone.', 2, 'i'], ['Volume button', 'You press it to change the volume.', 'Your press goes <b>into</b> the phone.', 3, 'i'], ['Speaker', 'It plays music.', 'The sound comes <b>out</b> of the phone.', 4, 'o'], ['Vibration motor', 'It makes the phone shake.', 'You feel it, so the message comes <b>out</b>.', 5, 'o'], ['Looking at the screen', 'It shows a photo.', 'The picture comes <b>out</b>, so you can see it.', 6, 'o']],
+soEnd: (p, n) => p === n ? 'All sorted! You know the parts of a phone.' : p + ' of ' + n + ' right.', soTip: 'The screen came up twice, because it does both jobs.',
+s2tag: 'Explore 2 · Journey', s2title: 'Input, Process, Output', s2how: 'Choose what you do with the phone. Then press the button to follow the information.',
+s2predict: '<strong>Guess first:</strong> Which part comes in the middle every time? <strong>Then follow the journey.</strong>', s2aria: 'Three pictures of a phone: the input, the processor and the output',
+ipKL: 'What do you do?', ipK: ['Tap the camera', 'Speak', 'Scan a code'], ipH: ['Input', 'Process', 'Output'], ipNext: 'Next step', ipAgain: 'Start again',
+ipC: [['Take a photo', 'You tap the camera button on the screen.', 'The processor works out which button you tapped and takes the photo.', 'The photo appears on the screen.'], ['Ask for a song', 'You say “Play my song” into the microphone.', 'The processor changes the sound into words and looks for the song.', 'The speaker plays the song.'], ['Scan a code', 'The camera looks at the squares of the code.', 'The processor works out what the pattern of squares means.', 'The screen shows the page that belongs to the code.']],
+ipGo: 'Press <b>Next step</b>.', ipEnd: 'That is the whole journey: input, process, output. Try another one.',
+s3tag: 'Explore 3 · Choose', s3title: 'The Right Part for the Job', s3how: 'Read what happens. Which part of the phone is at work?',
+s3predict: '<strong>Think first:</strong> Does information go in, or does it come out? <strong>Then choose.</strong>',
+whAsk: 'Which part is it?',
+whC: [['Your phone is on silent, but you feel a message in your pocket.', ['vibration motor', 'microphone', 'camera'], 0, 'The vibration motor shakes the phone. That is output that you can feel.', 'shake'], ['You record a bird that sings.', ['speaker', 'microphone', 'screen'], 1, 'The microphone picks up the sound. That is input.', 'mic'], ['You listen to a story.', ['camera', 'microphone', 'speaker'], 2, 'The speaker plays the sound. That is output.', 'speaker'], ['The phone works out 25 × 4.', ['touch screen', 'processor', 'speaker'], 1, 'The processor does the work in the middle.', 'chip'], ['You drag a card in a game with your finger.', ['touch screen', 'speaker', 'camera'], 0, 'The touch screen feels your finger. That is input.', 'touch']],
+whEnd: (p, n) => p === n ? 'All right! You are a phone detective.' : p + ' of ' + n + ' right.', whTip: 'Ask yourself: is it going in, or coming out?'
+}

@@ -1,4 +1,5 @@
 /* The Magic Lab — what is in the Grade 4–6 science albums. One page per term, one sticker per lesson.
+   ML_ALBUM_CODE below has the Coding & Robotics lessons (coding-cauldron/gr4), in the same form.
    Lesson: [file, number, sticker, name, name in Afrikaans, stickers for the lesson's fact blocks ('-' keeps the icon), what the page says at each section [en, af]] */
 window.ML_ALBUM = {
 4: [
@@ -141,6 +142,32 @@ window.ML_ALBUM = {
 ],
 };
 
+/* Coding & Robotics (coding-cauldron/), built by scripts/coro-gr4. A term without lessons has no page yet. */
+window.ML_ALBUM_CODE = {
+4: [
+ [
+  ["devices/phones-and-tablets", 1, "microphone", "Phones and Tablets", "Fone en Tablette", ''.split(' '),
+    [["This microphone listens. It turns your voice into input.", "Hierdie mikrofoon luister. Dit maak jou stem toevoer."], ["A speaker works the other way round. It turns information into sound.", "’n Luidspreker werk andersom. Dit maak klank van inligting."], ["A phone follows millions of instructions in one second.", "’n Foon volg miljoene instruksies in een sekonde."]]],
+  ["apps/format-your-text", 2, "paint", "Make Your Text Look Good", "Laat Jou Teks Goed Lyk", ''.split(' '),
+    [["You pick a brush before you paint. You select words before you format them.", "Jy kies ’n kwas voordat jy verf. Jy kies woorde voordat jy hulle formateer."], ["Dark letters on a light page are the easiest to read.", "Donker letters op ’n ligte bladsy is die maklikste om te lees."], ["A good heading makes you curious.", "’n Goeie opskrif maak jou nuuskierig."]]],
+  ["apps/draw-with-lines", 3, "house", "Draw with Lines", "Teken met Lyne", ''.split(' '),
+    [["Before a house is built, somebody draws it on a computer.", "Voordat ’n huis gebou word, teken iemand dit op ’n rekenaar."], ["You can draw the front of this house with straight lines only.", "Jy kan die voorkant van hierdie huis net met reguit lyne teken."], ["Save often. Then a power cut can’t take your drawing away.", "Stoor gereeld. Dan kan ’n kragonderbreking nie jou tekening wegvat nie."]]],
+  ["coding/meet-the-stage", 4, "meerkat", "Meet the Stage", "Ontmoet die Verhoog", ''.split(' '),
+    [["The meerkat only does what your blocks say.", "Die meerkat doen net wat jou blokke sê."], ["Swop two blocks and the meerkat does something else.", "Ruil twee blokke om en die meerkat doen iets anders."], ["Repeat 10 saves you a lot of blocks.", "Herhaal 10 keer spaar jou baie blokke."]]],
+  ["coding/ask-and-join", 5, "speech-bubbles", "Ask, Remember, Answer", "Vra, Onthou, Antwoord", ''.split(' '),
+    [["A question block waits for you, however long you take.", "’n Vraagblok wag vir jou, maak nie saak hoe lank jy vat nie."], ["A variable is like a lunch box with a name on it.", "’n Veranderlike is soos ’n kosblik met ’n naam op."], ["Join sticks two texts together. Remember the space!", "Voeg saam plak twee stukke teks aanmekaar. Onthou die spasie!"]]],
+  ["coding/number-variables", 6, "abacus", "Variables That Count", "Veranderlikes Wat Tel", ''.split(' '),
+    [["An abacus remembers a number for you. A variable does too.", "’n Telraam onthou ’n getal vir jou. ’n Veranderlike doen dit ook."], ["Set starts the counting. Change goes on with it.", "Stel begin die telling. Verander gaan daarmee aan."], ["Games use a number variable for your points.", "Speletjies gebruik ’n getalveranderlike vir jou punte."]]],
+  ["robotics/meet-the-microcontroller", 7, "wind-up-robot", "Meet the Microcontroller", "Ontmoet die Mikrobeheerder", ''.split(' '),
+    [["This robot has a spring. A modern robot has a microcontroller.", "Hierdie robot het ’n veer. ’n Moderne robot het ’n mikrobeheerder."], ["A microwave, a washing machine and a remote control each have one inside.", "’n Mikrogolfoond, ’n wasmasjien en ’n afstandbeheer het elkeen een binne-in."], ["The long leg of an LED goes to the pin.", "Die lang been van ’n LED gaan na die pen."]]],
+  ["robotics/lights-and-buzzers", 8, "bulb", "Lights and Buzzers", "Ligte en Gonsers", ''.split(' '),
+    [["An LED uses much less electricity than an old bulb like this one.", "’n LED gebruik baie minder elektrisiteit as ’n ou gloeilamp soos hierdie een."], ["Without a wait block, a light blinks too fast to see.", "Sonder ’n wagblok flikker ’n lig te vinnig om te sien."], ["A truck beeps when it reverses. That is a buzzer in a loop.", "’n Vragmotor biep as dit agteruit ry. Dit is ’n gonser in ’n lus."]]],
+  ["robotics/project-the-problem", 9, "traffic-light", "Project: What Is the Problem?", "Projek: Wat Is die Probleem?", ''.split(' '),
+    [["In South Africa we call a traffic light a robot!", "In Suid-Afrika noem ons ’n verkeerslig ook ’n robot!"], ["A good problem statement does not give the answer yet.", "’n Goeie probleemstelling gee nog nie die antwoord nie."], ["Ask someone who uses the road. They know the problem best.", "Vra iemand wat die pad gebruik. Hulle ken die probleem die beste."]]]
+ ]
+]
+};
+
 /* Words and colours of the pages, the printed background of each, and what this learner has won.
    The album is kept on this device, one per learner. Practice results saved with the learner's account
    (lesson-results.js) count too, so the stickers are there on another device as well. */
@@ -160,6 +187,14 @@ window.MLAlbum = (function () {
     { id: 'shape', name: ['Shapes and patterns', 'Vorms en patrone'] },
     { id: 'meas', name: ['Measuring and data', 'Meting en data'] }
   ];
+  // Coding & Robotics: one page per term
+  const CODE = [
+    { id: 'c1', name: ['First programs', 'Eerste programme'], term: ['Term 1', 'Kwartaal 1'] },
+    { id: 'c2', name: ['Sums and patterns', 'Somme en patrone'], term: ['Term 2', 'Kwartaal 2'] },
+    { id: 'c3', name: ['Make it move', 'Laat dit beweeg'], term: ['Term 3', 'Kwartaal 3'] },
+    { id: 'c4', name: ['Games and robots', 'Speletjies en robotte'], term: ['Term 4', 'Kwartaal 4'] }
+  ];
+  const ALBUM = t => (t === 'cc' ? window.ML_ALBUM_CODE : window.ML_ALBUM) || {};
   const dots = a => a.map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}"/>`).join('');
   const thorn = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0Q-2-46-4-70L-34-100M-3-60L30-104M-4-70L-2-108" fill="none" stroke="#12351f" stroke-width="9" stroke-linecap="round"/><path d="M-92-100Q-84-124-46-122Q-20-146 14-134Q46-142 62-120Q92-118 94-100Q0-88-92-100Z" fill="#12351f"/></g>`;
   const turbine = (x, y, k, a) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#f0cdbd"><path d="M-4 0L-2-130H2L4 0Z"/><g transform="translate(0 -130) rotate(${a})">${[0, 120, 240].map(r => `<path transform="rotate(${r})" d="M-3 0Q-9-26 0-76Q5-26 3 0Z"/>`).join('')}<circle r="6"/></g></g>`;
@@ -183,6 +218,10 @@ window.MLAlbum = (function () {
     shape: `<path d="M0 470H600V640H0Z" fill="#3d1f52"/>${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 60 - 30} 530L${i * 60} 470L${i * 60 + 30} 530Z" fill="${['#6d4289', '#5f367b', '#7b4f98'][i % 3]}"/>`).join('')}${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 60 - 30} 530L${i * 60} 590L${i * 60 + 30} 530Z" fill="${['#5f367b', '#7b4f98', '#6d4289'][i % 3]}"/>`).join('')}<path d="M0 598H600V640H0Z" fill="#2a1339"/>`,
     meas: `<path d="M0 476H600V560H0Z" fill="#77782f"/><path d="M0 552H600V640H0Z" fill="#33431a"/><path d="M0 552H600V562H0Z" fill="#5c5e22"/><path d="${Array.from({ length: 61 }, (_, i) => `M${i * 10} 476v${i % 10 ? i % 5 ? 14 : 24 : 38}`).join('')}" stroke="#33431a" stroke-width="2.5"/><path d="M0 598H600V640H0Z" fill="#232f10"/>`
   });
+  // Coding blocks on a table
+  const block = (x, y, w, c, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 6Q0 0 6 0H22L28 8H44L50 0H${w - 6}Q${w} 0 ${w} 6V38Q${w} 44 ${w - 6} 44H50L44 52H28L22 44H6Q0 44 0 38Z" fill="${c}"/>`;
+  SCENES.c1 = `<g class="hi">${block(24, 372, 128, '#8a6d1f')}${block(24, 416, 190, '#4a55b8')}${block(456, 330, 120, '#8a6d1f')}${block(456, 374, 150, '#2c7a6c')}${block(456, 418, 110, '#4a55b8')}</g><path d="M0 468H600V640H0Z" fill="#28245a"/><path d="M0 468H600V480H0Z" fill="#1c193f"/><path d="M0 598H600V640H0Z" fill="#1c193f"/>`;
+  SCENES.c2 = SCENES.c3 = SCENES.c4 = SCENES.c1;
   const parse = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
   const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   let who = ''; try { who = localStorage.getItem(KEY + '-who') || ''; } catch (e) {}
@@ -196,15 +235,15 @@ window.MLAlbum = (function () {
   document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0));
   document.addEventListener('ml:results:sync', changed); document.addEventListener('mm:results:sync', changed);
   return {
-    EARN, SHINE, PAGES, SCENES,
+    EARN, SHINE, PAGES, CODE, SCENES, // t is 'ss' (science, when left out) or 'cc' (coding & robotics)
     sticker: n => `/assets/stickers/${n}@2x.webp`,
-    list: (g, p) => (ML_ALBUM[g] || [])[p] || [],
-    find(g, file) { const p = (ML_ALBUM[g] || []).findIndex(l => l.some(x => x[0] === file)); return p < 0 ? null : { page: p, lesson: ML_ALBUM[g][p].find(x => x[0] === file) }; },
-    href: (g, file, af) => `/science-sage/gr${g}/${file}${af ? '.af' : ''}.html`,
+    list: (g, p, t) => (ALBUM(t)[g] || [])[p] || [],
+    find(g, file, t) { const l = ALBUM(t)[g] || [], p = l.findIndex(q => q.some(x => x[0] === file)); return p < 0 ? null : { page: p, lesson: l[p].find(x => x[0] === file) }; },
+    href: (g, file, af, t) => `/${t === 'cc' ? 'coding-cauldron' : 'science-sage'}/gr${g}/${file}${af ? '.af' : ''}.html`,
     state: b => b >= SHINE ? 'shiny' : b >= EARN ? 'yes' : 'no',
     // Long words get the places where they may break: a narrow column has no room for "Vermenigvuldiging".
     soft: t => window.MLAlbum.breaks(t.replace(/&/g, '&amp;')),
-    breaks: t => t.replace(/(subtract|vermenig|vuldigings|plek|getalle|getal|verhoudings|simmetrie|probleem|waarskyn|datahan|woord|geld|koers|deel|staaf|dubbel|sirkel|piktogram|vloei|teël|trans|tessel|honderd|meet|mathe|perma|inhouds|opper|ontbre|meer|parallelo|hoeveel|perse|percen|proba|calcu|multipli|heel|priem)(?=ing|raam|staaf|vuldig|waarde|lyne|sinne|patrone|tabelle|lyne|oplossing|likheid|tering|probleme|grafieke|diagramme|forma|lations|stes|kundige|matics|maat|vlakte|kende|voudige|grams|gramme|hede|ntasie|tages|tage|bility|lating|cation|getalle)/gi, '$1\u00ad'),
+    breaks: t => t.replace(/(micro|mikro|vermenig|vuldigings|plek|getalle|getal|verhoudings|simmetrie|probleem|waarskyn|datahan|woord|geld|koers|deel|staaf|dubbel|sirkel|piktogram|vloei|teël|trans|tessel|honderd|meet|mathe|perma|inhouds|opper|ontbre|meer|parallelo|hoeveel|perse|percen|proba|calcu|multipli|heel|priem)(?=controller|beheerder|ing|raam|staaf|vuldig|waarde|lyne|sinne|patrone|tabelle|lyne|oplossing|likheid|tering|probleme|grafieke|diagramme|forma|lations|stes|kundige|matics|maat|vlakte|kende|voudige|grams|gramme|hede|ntasie|tages|tage|bility|lating|cation|getalle)/gi, '$1\u00ad'),
     MATHS, grades: [4, 5, 6],
     chapters: (g, p) => (M()[g] || [])[p] || [],
     topic(g, id) { for (const [page, l] of (M()[g] || []).entries()) for (const chapter of l) { const at = chapter[4].findIndex(t => t[0] === id); if (at >= 0) return { page, chapter, at, topic: chapter[4][at] }; } return null; },
@@ -224,9 +263,9 @@ window.MLAlbum = (function () {
     },
     read: () => parse(key()), save: d => put(key(), JSON.stringify(d)),
     // The best share of a lesson's practice questions answered right, 0 to 1.
-    best(g, file, d) {
-      const r = parse(`ml_results_science-sage_g${g}`), l = (r.o || '') === who && r.l && r.l[file], q = l && l.d && l.q ? Object.values(l.q) : [];
-      return Math.max(((d || this.read())[`ss:${g}:${file}`] || {}).best || 0, q.length ? q.filter(Boolean).length / q.length : 0);
+    best(g, file, d, t) {
+      const r = parse(`ml_results_${t === 'cc' ? 'computer-codex' : 'science-sage'}_g${g}`), l = (r.o || '') === who && r.l && r.l[file], q = l && l.d && l.q ? Object.values(l.q) : [];
+      return Math.max(((d || this.read())[`${t || 'ss'}:${g}:${file}`] || {}).best || 0, q.length ? q.filter(Boolean).length / q.length : 0);
     }
   };
 })();

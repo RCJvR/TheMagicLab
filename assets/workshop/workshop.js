@@ -6,7 +6,7 @@
 (function () {
 'use strict';
 const root = document.documentElement, tool = document.currentScript.dataset.tool, fixed = document.currentScript.dataset.look;
-const MADE_FOR = { planner: 'room', exams: 'poster', cards: 'poster', tests: 'poster', arena: 'room', teacher: 'poster', learner: 'poster', cad: 'poster', shapes: 'poster', door: 'poster', circuits: 'room', robot: 'room', spike: 'room' };
+const MADE_FOR = { planner: 'room', exams: 'poster', cards: 'poster', tests: 'poster', arena: 'room', teacher: 'poster', learner: 'poster', cad: 'poster', shapes: 'poster', door: 'poster', circuits: 'room', robot: 'room', spike: 'room', cauldron: 'album' };
 const FONT = { poster: 'Big+Shoulders:wght@800;900&family=Figtree:wght@400;500;700', room: 'Lilita+One&family=Atkinson+Hyperlegible+Next:wght@400;500;700', album: 'Chelsea+Market&family=Hanken+Grotesk:wght@400;500;700' };
 let look, spaces = [], made = MADE_FOR[tool];
 const lookOf = g => g < 7 ? 'album' : g < 10 ? 'room' : 'poster';
@@ -136,6 +136,7 @@ window.WS = {
   },
   lit(on) { root.classList.toggle('ws-lit', !!on); } // the lamp in the room is on while something runs
 };
+if (tool === 'lesson') return; // a lesson page keeps its own look and only wants typing in blocks (Coding Cauldron)
 dress();
 document.addEventListener('ml-grade', dress);
 new MutationObserver(() => paint()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

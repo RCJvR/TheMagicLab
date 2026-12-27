@@ -139,6 +139,23 @@ TOOLS = [
          ('Which browsers can connect to the hub?', 'Connecting over Bluetooth needs a browser with Web Bluetooth, such as Chrome or Edge on a laptop or Chromebook.')],
     related=['robot-realm', 'java-genie', 'web-wizard']),
 
+  dict(id='coding-cauldron', name='Coding Cauldron', app='/coding-cauldron/index.html', hue='cauldron',
+    eyebrow='Grade 4–6 · Coding & Robotics',
+    title='Coding Cauldron — Block coding for Grade 4 to 6, with sprites and a robotics board',
+    desc='Learners click blocks together to make sprites walk, talk and count, or to switch lights and a buzzer on a microcontroller board. With Grade 4 Coding and Robotics lessons, in English and Afrikaans.',
+    h1='Click the blocks. Watch it happen.',
+    intro='Coding Cauldron is a first coding tool for the Intermediate Phase. Learners drag blocks together and press Start. On the stage, sprites move, speak, ask questions and keep score. On the board, the same kind of blocks switch LEDs and a buzzer on and off, so a class can practise robotics before the kits come out.',
+    shot='A block program with a sprite on the stage.',
+    features=[('puzzle', 'Blocks, not typing', 'Blocks only fit where they make sense, and the words on them are plain English or Afrikaans.'),
+              ('drama', 'A stage with sprites', 'Animals and children to code, with backdrops, speech bubbles, sound, questions and variables.'),
+              ('cpu', 'A microcontroller board', 'Buttons, LEDs, a colour light and a buzzer to program, with no hardware needed.'),
+              ('book-open', 'Lessons with missions', 'The Grade 4 lessons set coding missions, check the program and give a hint when it doesn’t work yet.')],
+    topics=[('Grade 4 · Term 1', ['Phones and tablets', 'Make your text look good', 'Draw with lines', 'Meet the stage', 'Ask, remember, answer', 'Variables that count', 'Meet the microcontroller', 'Lights and buzzers', 'Project: what is the problem?'])],
+    faq=[('Do we need robotics kits?', 'No. The board in the tool works on its own. If your school has microcontroller kits, learners can plan and test a program here first.'),
+         ('Is it in Afrikaans too?', 'Yes. The blocks, the tool and every lesson are in English and Afrikaans.'),
+         ('Does it work on a tablet?', 'Yes. Blocks can be dragged with a finger. A tablet or a laptop is easier than a phone, because the program needs space.')],
+    related=['spike-spellcaster', 'robot-realm', 'science-sage']),
+
   dict(id='time-turner', name='Time Turner', app='/time-turner.html', hue='turner',
     eyebrow='All grades · Time management',
     title='Time Turner — A weekly time-management planner for learners',
@@ -165,7 +182,7 @@ def page(t):
     tid = t['id']
     groups = ''.join(f'<div class="tl-group"><h3>{e(g)}</h3><ul>' + ''.join(f'<li>{e(i)}</li>' for i in items) + '</ul></div>' for g, items in t['topics'])
     feats = ''.join(f'<div class="tl-feat"><span class="tl-ficon"><i data-lucide="{ic}"></i></span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for ic, h, p in t['features'])
-    faq = list(t['faq']) + [('How much does it cost?', f'{t["name"]} is one of nineteen tools on The Magic Lab. Start with a free account; full access to every tool is one plan, and schools can get a quote for all their learners and teachers.')]
+    faq = list(t['faq']) + [('How much does it cost?', f'{t["name"]} is one of twenty tools on The Magic Lab. Start with a free account; full access to every tool is one plan, and schools can get a quote for all their learners and teachers.')]
     faqs = ''.join(f'<details class="tl-q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     rel = ''
     for r in t['related']:
@@ -260,7 +277,7 @@ def page(t):
     <div class="ml-shell ml-footer-inner">
       <div>
         <div class="ml-footer-brand"><img src="/assets/logo-prism.svg" alt="">The Magic Lab</div>
-        <p class="ml-footer-line">{e(t['name'])} is one of nineteen browser-based STEM tools for South African schools.</p>
+        <p class="ml-footer-line">{e(t['name'])} is one of twenty browser-based STEM tools for South African schools.</p>
       </div>
       <div class="ml-footer-links">
         <a href="/index.html">All tools</a><a href="/pitch.html">About</a><a href="/pricing.html">Pricing</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>

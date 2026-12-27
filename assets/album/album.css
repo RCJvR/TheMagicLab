@@ -17,9 +17,10 @@ h1,h2{font-family:"Chelsea Market",sans-serif;font-weight:400;margin:0;line-heig
 .page{position:relative;color:#fff;padding:14px 18px 12px;background:var(--p);display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;overflow:hidden}
 .page:nth-child(1){border-radius:20px 0 0 0}.page:nth-child(2){border-radius:0 20px 0 0}.page:nth-child(3){border-radius:0 0 0 20px}.page:nth-child(4){border-radius:0 0 20px 0}
 .page>*{position:relative}.page>.art{position:absolute;inset:0;width:100%;height:100%}
-.life{--p:#1f5a3a}.matter{--p:#7a4a1a}.energy{--p:#7d2b3a}.earth{--p:#27387d}.num{--p:#175058}.frac{--p:#8a3a1c}.shape{--p:#54306e}.meas{--p:#4c6126}
+.life{--p:#1f5a3a}.matter{--p:#7a4a1a}.energy{--p:#7d2b3a}.earth{--p:#27387d}.num{--p:#175058}.frac{--p:#8a3a1c}.shape{--p:#54306e}.meas{--p:#4c6126}.c1{--p:#3a3578}.c2{--p:#0f5c52}.c3{--p:#8a3a1c}.c4{--p:#6b2148}
 .page h2{font-size:25px;display:flex;justify-content:space-between;gap:14px;align-items:baseline}.page h2 span{white-space:nowrap;font:500 17px "Hanken Grotesk","Atkinson Hyperlegible Next",sans-serif}
 .st{display:flex;justify-content:space-evenly;gap:6px;align-items:stretch}
+.st.two{flex-wrap:wrap;row-gap:14px}.st.two .s{flex:0 1 calc(20% - 6px)}.st.two .t{min-height:2.4em}.page:only-child{grid-column:1/-1;border-radius:20px}
 .s{flex:1 1 0;max-width:168px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;justify-items:center;text-align:center;text-decoration:none;font-weight:500;font-size:16px;line-height:1.2;border-radius:12px;container-type:inline-size}
 .pic{position:relative;display:block;align-self:end;width:min(128px,100cqw);aspect-ratio:1;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}.pic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pic .sh{filter:brightness(0) invert(1);opacity:.24}.pic .co{-webkit-mask:var(--sl,conic-gradient(#000 calc(var(--f)*360deg),#0000 0));mask:var(--sl,conic-gradient(#000 calc(var(--f)*360deg),#0000 0))}

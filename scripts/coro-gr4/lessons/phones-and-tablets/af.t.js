@@ -1,0 +1,20 @@
+{
+  next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',
+intro: 'Drie aktiwiteite: sorteer die dele van ’n foon, volg inligting op sy reis, en kies die regte deel vir die werk.',
+s1tag: 'Verken 1 · Dele', s1title: 'Toevoer of Afvoer?', s1how: 'Kyk na die deel wat verlig is. Bring dit inligting in of uit?',
+s1predict: '<strong>Raai eers:</strong> Waarvan is daar meer: dele vir toevoer of dele vir afvoer? <strong>Sorteer hulle dan.</strong>',
+phAria: '’n Foon met die name van sy dele', phL: { cam: 'kamera', but: 'knoppies', scr: 'raakskerm', mic: 'mikrofoon', spk: 'spreker' },
+soB: ['Toevoer', 'Afvoer'], soAsk: 'Bring hierdie deel inligting in die foon in, of uit die foon uit?',
+soD: [['Aan die skerm raak', 'Dit voel waar jou vinger is.', 'Jou tik gaan <b>in</b> die foon in, so dit is toevoer.', 0, 'i'], ['Mikrofoon', 'Dit vang jou stem op.', 'Jou stem gaan <b>in</b> die foon in.', 1, 'i'], ['Kamera', 'Dit vang lig op.', 'Die prent gaan <b>in</b> die foon in.', 2, 'i'], ['Volumeknoppie', 'Jy druk dit om die volume te verander.', 'Jou druk gaan <b>in</b> die foon in.', 3, 'i'], ['Luidspreker', 'Dit speel musiek.', 'Die klank kom <b>uit</b> die foon uit.', 4, 'o'], ['Vibrasiemotor', 'Dit laat die foon bewe.', 'Jy voel dit, so die boodskap kom <b>uit</b>.', 5, 'o'], ['Na die skerm kyk', 'Dit wys ’n foto.', 'Die prent kom <b>uit</b>, sodat jy dit kan sien.', 6, 'o']],
+soEnd: (p, n) => p === n ? 'Alles gesorteer! Jy ken die dele van ’n foon.' : p + ' van ' + n + ' reg.', soTip: 'Die skerm het twee keer gekom, want dit doen albei soorte werk.',
+s2tag: 'Verken 2 · Reis', s2title: 'Toevoer, Verwerking, Afvoer', s2how: 'Kies wat jy met die foon doen. Druk dan die knoppie om die inligting te volg.',
+s2predict: '<strong>Raai eers:</strong> Watter deel kom elke keer in die middel? <strong>Volg dan die reis.</strong>', s2aria: 'Drie prente van ’n foon: die toevoer, die verwerker en die afvoer',
+ipKL: 'Wat doen jy?', ipK: ['Tik op die kamera', 'Praat', 'Skandeer ’n kode'], ipH: ['Toevoer', 'Verwerking', 'Afvoer'], ipNext: 'Volgende stap', ipAgain: 'Begin weer',
+ipC: [['Neem ’n foto', 'Jy tik op die kameraknoppie op die skerm.', 'Die verwerker werk uit op watter knoppie jy getik het en neem die foto.', 'Die foto verskyn op die skerm.'], ['Vra vir ’n liedjie', 'Jy sê “Speel my liedjie” in die mikrofoon.', 'Die verwerker verander die klank in woorde en soek die liedjie.', 'Die luidspreker speel die liedjie.'], ['Skandeer ’n kode', 'Die kamera kyk na die blokkies van die kode.', 'Die verwerker werk uit wat die patroon van blokkies beteken.', 'Die skerm wys die bladsy wat by die kode hoort.']],
+ipGo: 'Druk <b>Volgende stap</b>.', ipEnd: 'Dit is die hele reis: toevoer, verwerking, afvoer. Probeer nog een.',
+s3tag: 'Verken 3 · Kies', s3title: 'Die Regte Deel vir die Werk', s3how: 'Lees wat gebeur. Watter deel van die foon is aan die werk?',
+s3predict: '<strong>Dink eers:</strong> Gaan inligting in, of kom dit uit? <strong>Kies dan.</strong>',
+whAsk: 'Watter deel is dit?',
+whC: [['Jou foon is op stil, maar jy voel ’n boodskap in jou sak.', ['vibrasiemotor', 'mikrofoon', 'kamera'], 0, 'Die vibrasiemotor laat die foon bewe. Dit is afvoer wat jy kan voel.', 'shake'], ['Jy neem ’n voël op wat sing.', ['luidspreker', 'mikrofoon', 'skerm'], 1, 'Die mikrofoon vang die klank op. Dit is toevoer.', 'mic'], ['Jy luister na ’n storie.', ['kamera', 'mikrofoon', 'luidspreker'], 2, 'Die luidspreker speel die klank. Dit is afvoer.', 'speaker'], ['Die foon werk 25 × 4 uit.', ['raakskerm', 'verwerker', 'luidspreker'], 1, 'Die verwerker doen die werk in die middel.', 'chip'], ['Jy sleep ’n kaart in ’n speletjie met jou vinger.', ['raakskerm', 'luidspreker', 'kamera'], 0, 'Die raakskerm voel jou vinger. Dit is toevoer.', 'touch']],
+whEnd: (p, n) => p === n ? 'Alles reg! Jy is ’n foonspeurder.' : p + ' van ' + n + ' reg.', whTip: 'Vra jouself: gaan dit in, of kom dit uit?'
+}

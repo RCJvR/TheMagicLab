@@ -127,7 +127,7 @@
     ['/code-conjurer', '#9b6bff'], ['/ai-oracle', '#7a7dff'], ['/java-genie', '#5b93ff'],
     ['/computer-codex', '#35a6f0'], ['/web-wizard', '#1fb8dc'], ['/model-mage', '#17c4c0'],
     ['/drawing-druid/', '#1fc98e'], ['/science-sage/', '#4acf6b'], ['/math-magician/', '#9ed43c'],
-    ['/spike-spellcaster/', '#e8c63a'], ['/tech-tower/', '#eda13c'], ['/robot-realm/', '#ee7544'],
+    ['/spike-spellcaster/', '#e8c63a'], ['/tech-tower/', '#eda13c'], ['/coding-cauldron/', '#ffd23f'], ['/robot-realm/', '#ee7544'],
     ['/time-turner', '#ed5c86'], ['/timer-talisman', '#ed5c86'], ['/exam-enchanter', '#ed5c86']
   ];
   function accentFor(path) {

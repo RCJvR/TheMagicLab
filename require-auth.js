@@ -182,6 +182,7 @@
     '/code-conjurer.html': 'code-conjurer', '/ai-oracle.html': 'ai-oracle', '/java-genie.html': 'java-genie',
     '/computer-codex.html': 'computer-codex', '/web-wizard.html': 'web-wizard', '/time-turner.html': 'time-turner',
     '/robot-realm/': 'robot-realm', '/robot-realm/index.html': 'robot-realm',
+    '/coding-cauldron/': 'coding-cauldron', '/coding-cauldron/index.html': 'coding-cauldron',
     '/spike-spellcaster/': 'spike-spellcaster', '/spike-spellcaster/index.html': 'spike-spellcaster',
   };
 

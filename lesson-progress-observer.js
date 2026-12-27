@@ -18,6 +18,7 @@
   let tool = null;
   if (path.includes('/science-sage/'))     tool = 'science-sage';
   else if (path.includes('/tech-tower/')) tool = 'tech-tower';
+  else if (/\/coding-cauldron\/gr\d/.test(path)) tool = 'computer-codex'; // Coding & Robotics Grades 4–6
   if (!tool) return; // not one of the pages this script is meant for
 
   // Both tools also record every quiz answer (lesson-results.js).

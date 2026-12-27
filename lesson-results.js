@@ -3,7 +3,7 @@
 // What each learner gets right and wrong in lesson quizzes, per tool and
 // grade (Science Sage and Tech Tower).
 //
-// On a lesson page (…/science-sage/ or …/tech-tower/gr{N}/{strand}/{file}.html) it records
+// On a lesson page (…/science-sage/, …/tech-tower/ or …/coding-cauldron/gr{N}/{strand}/{file}.html) it records
 // every quiz answer by watching the shared .mc-opt answer buttons, so no
 // lesson file needs its own code: after a click it reads the result from
 // the classes the page's own quiz code adds (correct / wrong, or ok / bad
@@ -199,9 +199,10 @@
   };
 
   // ── On a lesson page: record answers ──────────────────────────
-  const m = location.pathname.match(/\/(science-sage|tech-tower)\/gr(\d+)\/([^/]+)\/([^/]+?)(?:\.af)?\.html$/);
+  const m = location.pathname.match(/\/(science-sage|tech-tower|coding-cauldron)\/gr(\d+)\/([^/]+)\/([^/]+?)(?:\.af)?\.html$/);
   if (!m) return;
-  const TOOL = m[1], GRADE = +m[2], LESSON = m[3] + '/' + m[4], AF = /\.af\.html$/.test(location.pathname);
+  // Coding & Robotics Grades 4–6 is kept with the rest of the subject, under Computer Codex.
+  const TOOL = m[1] === 'coding-cauldron' ? 'computer-codex' : m[1], GRADE = +m[2], LESSON = m[3] + '/' + m[4], AF = /\.af\.html$/.test(location.pathname);
   MLResults.use(TOOL);
 
   const seen = new Set();   // each question counts once per visit

@@ -50,6 +50,22 @@
         ['Theory without a computer lab', 'Lessons are short and work on a phone or a laptop.'],
         ['See the class results', 'Your dashboard shows each learner\'s quiz score, the lessons to reteach and the wrong answers the class shares.'],
         ['Assign a lesson', 'Set lessons for the whole class, or only for learners who are weak in them.']] },
+    'coding-cauldron': { name: 'Coding Cauldron', grade: 'Grade 4–6', steps: [
+        ['Choose the stage or the board', 'Examples has a stage with characters and a board with lights. Open one, or start with an empty one.'],
+        ['Click blocks together', 'Drag a block from the list and let it go under another one. A program begins with a start block.'],
+        ['Press Start', 'Watch what happens, change a block and try again. Save keeps your program as a file.']],
+      teach: [
+        ['Begin with the lessons', 'Lessons opens the Grade 4 album. The coding missions there check the program and give hints.'],
+        ['No kits needed', 'The board has buttons, LEDs and a buzzer, so the whole class can code at the same time.'],
+        ['English or Afrikaans', 'The language button changes the blocks too, also in a program that is already built.']] },
+    'coding-cauldron-lessons': { name: 'Coding and Robotics', grade: 'Grade 4', steps: [
+        ['Read one part at a time', 'The big button at the bottom right takes you to the next part. Contents jumps to any part.'],
+        ['Do the missions', 'In Explore you build programs, draw and connect parts. Press Start to test a program, and ask for a tip when you are stuck.'],
+        ['Win the sticker', 'Answer the questions in Practice. The coloured block at the top left takes you back to your album.']],
+      teach: [
+        ['One lesson, one or two periods', 'Read and talk first, then let learners do Explore on their own or in pairs. No robotics kit is needed.'],
+        ['The project runs all year', 'The last lesson of the term starts the CAPS project. Its Workbook has the steps and the marks.'],
+        ['Both languages', 'EN and AF at the top change the lesson and the blocks.']] },
     'ai-oracle': { name: 'AI Oracle', grade: 'Grade 8–12', steps: [
         ['Nine lessons in three units', 'How AI works, how to write good prompts, and how to use AI honestly at school.'],
         ['Try the interactive parts', 'Move the sliders on the neuron, sort the prompts and fill in the blanks as you read.'],
@@ -204,7 +220,7 @@
   }
 
   let open = null;
-  function show(id, audience) {
+  function show(id, audience) { if (id === 'coding-cauldron') id = toolId() || id; // on a lesson page, the lesson guide
     const cfg = TOOL_CONFIG[id];
     if (!cfg || open) return;
     if (!document.getElementById('ml-welcome-css')) {
@@ -260,6 +276,7 @@
   }
 
   function toolId() {
+    if (/\/coding-cauldron\/gr\d/.test(location.pathname)) return 'coding-cauldron-lessons'; // a lesson, not the app
     const bar = document.querySelector('[data-ml-bar]');
     if (bar && TOOL_CONFIG[bar.getAttribute('data-ml-bar')]) return bar.getAttribute('data-ml-bar');
     const b = document.body && document.body.dataset.toolId;

@@ -4,6 +4,7 @@
 html.mlp.mlp-album{--pg:#101116;--tile:#20222c;--btn:#2c2f3c;--btn-h:#3d4152;--ft:78px;--fig:"Hanken Grotesk","Atkinson Hyperlegible Next",sans-serif;--big:"Chelsea Market",sans-serif;--fd:"Hanken Grotesk","Atkinson Hyperlegible Next",sans-serif;font-synthesis:none}
 html.mlp.mlp-album[data-theme=light]{--pg:#fdf8ec;--tile:#f1e8d2;--btn:#e4d8bb;--btn-h:#d8caa7;--head:#27387d}
 .mlp-po{--page:#27387d;--ground:#643f28}.mlp-po[data-scene=life]{--page:#1f5a3a;--ground:#12351f}.mlp-po[data-scene=matter]{--page:#7a4a1a;--ground:#452709}.mlp-po[data-scene=energy]{--page:#7d2b3a;--ground:#33101f}
+.mlp-po[data-scene=c1]{--page:#3a3578;--ground:#1c193f}.mlp-po[data-scene=c2]{--page:#0f5c52;--ground:#07312c}.mlp-po[data-scene=c3]{--page:#8a3a1c;--ground:#4a1c0c}.mlp-po[data-scene=c4]{--page:#6b2148;--ground:#380f25}
 .mlp-po[data-scene=num]{--page:#175058;--ground:#0c2c31}.mlp-po[data-scene=frac]{--page:#8a3a1c;--ground:#4a1c0c}.mlp-po[data-scene=shape]{--page:#54306e;--ground:#2a1339}.mlp-po[data-scene=meas]{--page:#4c6126;--ground:#232f10}
 .mlp-album :is(.mlp-po,.mlp-ct){background:var(--page);color:#fff}
 .mlp-album .mlp-po{grid-template-rows:minmax(0,1fr) auto}.mlp-album .mlp-dr{cursor:default;touch-action:auto}.mlp-album .mlp-dr svg{overflow:hidden}
