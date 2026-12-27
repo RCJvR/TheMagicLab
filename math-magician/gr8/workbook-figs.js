@@ -32,7 +32,7 @@ add(10, {
   '5a': row([0, 1].map(() => tri(62, 48, { w: 2.6, tick: [[0, 1], [1, 2], [2, 3]] }))),
   '5b': row([0, 1].map(() => right(2.5, 1.7, [], { tick: [[1, 1], [2, 2]] }))),
   '5c': row([0, 1].map(() => tri(56, 60, { w: 2.5, tick: [[0, 1], [2, 2]], ang: { 0: '' } }))),
-  '6': row([tri(29, 47, { names: 'BCA', w: 2.6, sides: { 0: '9 cm', 1: '12 cm', 2: '6 cm' } }), tri(29, 47, { names: 'QRP', w: 3.9, sides: { 2: '10 cm' } })])
+  '6': [tri(29, 47, { names: 'BCA', w: 2.6, sides: { 0: '9 cm', 1: '12 cm', 2: '6 cm' } }), tri(29, 47, { names: 'QRP', w: 3.9, sides: { 2: '10 cm' } })]
 });
 /* Chapter 13: Pythagoras */
 add(13, {

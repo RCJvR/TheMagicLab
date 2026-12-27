@@ -60,7 +60,7 @@ add(13, {
 /* Chapter 15: Surface area and volume */
 add(15, {
   '1a': solid('cuboid', { l: '12 cm', b: '8 cm', h: '5 cm' }, { bw: 116, hh: 52, ox: 48, oy: 36, w: 280, h: 150 }), '1b': solid('cylinder', { r: '6 cm', h: '10 cm' }, { w: 250 }), '1c': solid('sphere', { r: '5 cm' }, { w: 160, h: 150 }),
-  '2a': solid('cylinder', { r: '7 cm', h: '15 cm' }, { w: 250, h: 190 }), '2b': solid('cone', { r: '9 cm', h: '12 cm' }, { h: 190, hy: 0.74 }), '2c': solid('sphere', { d: '10 cm' }, { w: 160, h: 150 }),
+  '2a': solid('cylinder', { r: '7 cm', h: '15 cm' }, { w: 250, h: 190 }), '2b': solid('cone', { r: '9 cm', h: '12 cm' }, { h: 190, hy: 0.74, rx: 82 }), '2c': solid('sphere', { d: '10 cm' }, { w: 160, h: 150 }),
   '3': solid('cylinder', { r: '1,2 m', h: '2,5 m' }, { w: 250 }), '4': solid('cylinder', { r: '0,7 m', h: '1,5 m' }, { w: 250 })
 });
 /* Chapter 16: Transformations */
@@ -70,5 +70,5 @@ add(17, { '1a': solidN(3, { turn: 30, h: 1.9 }), '1b': solidN(6), '2': solid('tr
 /* Chapter 19: Probability */
 add(19, { '1': spinner(['1', '2', '3', '4', '5']), '4': af => spinner(af ? ['groen', 'groen', 'groen', 'geel'] : ['green', 'green', 'green', 'yellow']) });
 /* Chapter 20: Straight-line graphs */
-add(20, { '2': grid({ A: [-1, -1], B: [2, 5] }, [-5, -5.5, 6, 7.5], { u: 24, seg: [[[-3, -5], [2.9, 6.8], 'ac']], lab: { A: 'w', B: 'e' } }) });
+add(20, { '2': Object.assign(grid({ A: [-1, -1], B: [2, 5] }, [-5, -5.5, 6, 7.5], { u: 24, seg: [[[-3, -5], [2.9, 6.8], 'ac']], lab: { A: 'se', B: 'e' } }), { axes: { ticks: 2, o: false } }) });
 })();
