@@ -81,14 +81,16 @@ const pol = (q, f, s = CREAM, w = 4, dash) => `<path d="M${q.map(v => F(v[0]) + 
 const at = (x, y, a, d) => [x + Math.cos(a * R) * d, y - Math.sin(a * R) * d]; // d away from (x, y), a degrees up from the right
 const ngon = (n, x, y, d, a = 90) => Array.from({ length: n }, (_, i) => at(x, y, a + i * 360 / n, d));
 /* The angle at (x, y) from a to b degrees, as a filled sector. */
-const ang = (x, y, d, a, b, f = SUN, lab, z = 20, k = 1.55) => { const A = at(x, y, a, d), B = at(x, y, b, d), m = at(x, y, (a + b) / 2, d * k); return p(`M${F(x)} ${F(y)}L${F(A[0])} ${F(A[1])}A${d} ${d} 0 ${b - a > 180 ? 1 : 0} 0 ${F(B[0])} ${F(B[1])}Z`, f) + (lab ? t(m[0], m[1] + z * .35, lab, z, f) : ''); };
+/* Blue, green and red are too dark for words on the board: words in those colours are written in a lighter one. */
+const PALE = { [BLUE]: '#8ccbf5', [GREEN]: '#9adba6', [RED]: '#ff9d8a' }, ink = f => PALE[f] || f;
+const ang = (x, y, d, a, b, f = SUN, lab, z = 20, k = 1.55) => { const A = at(x, y, a, d), B = at(x, y, b, d), m = at(x, y, (a + b) / 2, d * k); return p(`M${F(x)} ${F(y)}L${F(A[0])} ${F(A[1])}A${d} ${d} 0 ${b - a > 180 ? 1 : 0} 0 ${F(B[0])} ${F(B[1])}Z`, f) + (lab ? t(m[0], m[1] + z * .35, lab, z, ink(f)) : ''); };
 const arc = (x, y, d, a, b, s = SUN, w = 4, dash) => { const A = at(x, y, a, d), B = at(x, y, b, d); return `<path d="M${F(A[0])} ${F(A[1])}A${F(d)} ${F(d)} 0 ${b - a > 180 ? 1 : 0} 0 ${F(B[0])} ${F(B[1])}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`; };
 /* The little square of a right angle, at q, between the directions to u and v. */
 const sq = (q, u, v, d = 15, s = CREAM) => { const n = w => { const k = Math.hypot(w[0] - q[0], w[1] - q[1]); return [(w[0] - q[0]) / k * d, (w[1] - q[1]) / k * d]; }, A = n(u), B = n(v); return p(`M${F(q[0] + A[0])} ${F(q[1] + A[1])}L${F(q[0] + A[0] + B[0])} ${F(q[1] + A[1] + B[1])}L${F(q[0] + B[0])} ${F(q[1] + B[1])}`, 'none', s, 3); };
 /* n small marks across the middle of a side: sides with the same marks are equal. */
 const same = (a, b, n = 1, s = CREAM) => { const dx = b[0] - a[0], dy = b[1] - a[1], k = Math.hypot(dx, dy), u = dx / k, v = dy / k; return Array.from({ length: n }, (_, i) => { const d = (i - (n - 1) / 2) * 7, x = (a[0] + b[0]) / 2 + u * d, y = (a[1] + b[1]) / 2 + v * d; return l(x - v * 8, y + u * 8, x + v * 8, y - u * 8, 3.5, s); }).join(''); };
 /* The name of a side, just outside it; swap a and b to put it on the other side. */
-const side = (a, b, s, z = 20, f = CREAM, d = 18) => { const dx = b[0] - a[0], dy = b[1] - a[1], k = Math.hypot(dx, dy); return eq((a[0] + b[0]) / 2 + dy / k * d, (a[1] + b[1]) / 2 - dx / k * d + z * .35, s, z, f); };
+const side = (a, b, s, z = 20, f = CREAM, d = 18) => { const dx = b[0] - a[0], dy = b[1] - a[1], k = Math.hypot(dx, dy); return eq((a[0] + b[0]) / 2 + dy / k * d, (a[1] + b[1]) / 2 - dx / k * d + z * .35, s, z, ink(f)); };
 const move = (q, x, y) => q.map(v => [v[0] + x, v[1] + y]);
 
 /* ── Solids ── */
@@ -134,11 +136,11 @@ const RAD = R;
    par: the arrows that say the lines are parallel; lit: the lines light up, because that is what was found; names: AB, CD, EF, G and H. */
 function lines(a, F, o = {}) {
   const y1 = 82, y2 = 176, d = 47 / Math.tan(a * RAD), P = [170 + d, y1], Q = [170 - d, y2], hue = o.lit ? SUN : CREAM;
-  const angles = F.map(f => { const w = f[0] ? Q : P, m = at(...w, f[6] || (f[1] + f[2]) / 2, f[5] || 52); return ang(...w, 30, f[1], f[2], f[3]) + t(m[0], m[1] + 7, f[4], 21, f[3]); }).join('');
+  const angles = F.map(f => { const w = f[0] ? Q : P, m = at(...w, f[6] || (f[1] + f[2]) / 2, f[5] || 52); return ang(...w, 30, f[1], f[2], f[3]) + t(m[0], m[1] + 7, f[4], 21, ink(f[3])); }).join('');
   const names = o.names ? [['A', 12, y1 + 7], ['B', 328, y1 + 7], ['C', 12, y2 + 7], ['D', 328, y2 + 7], ['E', at(...P, a, 76)[0], at(...P, a, 76)[1] + 7], ['F', at(...Q, a + 180, 78)[0], at(...Q, a + 180, 78)[1] + 7], ['G', P[0] - 14, P[1] - 9], ['H', Q[0] + 15, Q[1] + 23]].map(n => t(n[1], n[2], n[0], 20)).join('') : '';
   return angles + l(24, y1, 316, y1, 5, hue) + l(24, y2, 316, y2, 5, hue) + l(...at(...P, a, 62), ...at(...Q, a + 180, 62), 5, CREAM) + (o.par ? p('M294 73L306 82L294 91M294 167L306 176L294 185', 'none', hue, 4) : '') + names;
 }
-const under = (s, f = SUN) => label(s, 284, f, 27);
+const under = (s, f = SUN) => label(s, 284, ink(f), 27);
 const WASH = '#3aa0e844', LIT = '#ffcb4555', LEAF = '#4fb06a66', S = L => s => L[Math.min(s, L.length - 1)];
 const seg = (a, b, w = 4, f = CREAM) => l(a[0], a[1], b[0], b[1], w, f), dash = (a, b, f = CREAM) => `<path d="M${a.join(' ')}L${b.join(' ')}" fill="none" stroke="${f}" stroke-width="3" stroke-dasharray="7 7"/>`;
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dot = (q, f = SUN, z = 6) => c(q[0], q[1], z, f, INK, 2), sum = q => q.reduce((a, v) => [a[0] + v[0] / q.length, a[1] + v[1] / q.length], [0, 0]);
@@ -147,7 +149,7 @@ const names = (q, s, d = 17, o = sum(q)) => q.map((v, i) => { const k = Math.hyp
 /* The angle inside a shape at corner i, whatever way round the shape is drawn. */
 const corner = (q, i, f, lab, d = 26, far) => {
   const n = q.length, v = q[i], dir = w => Math.atan2(v[1] - w[1], w[0] - v[0]) / RAD, a = dir(q[(i + 1) % n]), b = dir(q[(i + n - 1) % n]), w = ((b - a) % 360 + 360) % 360, from = w <= 180 ? a : b, size = w <= 180 ? w : 360 - w;
-  const m = at(...v, from + size / 2, far || d + 20); return ang(...v, d, from, from + size, f) + (lab ? t(m[0], m[1] + 7, lab, 18, f) : '');
+  const m = at(...v, from + size / 2, far || d + 20); return ang(...v, d, from, from + size, f) + (lab ? t(m[0], m[1] + 7, lab, 18, ink(f)) : '');
 };
 const rect = (x, y, w, h, f = WASH, s = CREAM) => pol([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], f, s);
 /* A right-angled triangle, legs a (up) and b (along), with the right angle at the bottom left. */
@@ -166,11 +168,11 @@ const LETTERS = { // the angle drawn, then: the two parallel lines, the line tha
 /* L: the labels of the two angles; a: the angle drawn. */
 function letter(n, L, a) {
   const q = LETTERS[n][1](a || LETTERS[n][0]), [P, Q] = [q.P, q.Q], k = Math.hypot(Q[0] - P[0], Q[1] - P[1]), u = [(Q[0] - P[0]) / k, (Q[1] - P[1]) / k], e = n === 'F' ? [40, 95] : [46, 46], hue = n === 'C' ? GREEN : BLUE, tip = q.a[1][0] === q.a[0][0] ? z => `M${z[0] - 9} ${z[1] + 12}L${z[0]} ${z[1] + 2}L${z[0] + 9} ${z[1] + 12}` : z => `M${z[0] - 12} ${z[1] - 9}L${z[0] - 2} ${z[1]}L${z[0] - 12} ${z[1] + 9}`;
-  return [P, Q].map((z, i) => { const w = q.w[i], m = at(...z, (w[0] + w[1]) / 2, w[1] - w[0] < 60 ? 78 : 62); return ang(...z, 40, ...w, i ? hue : BLUE) + (L ? t(m[0], m[1] + 8, L[i], 23, i ? hue : BLUE) : ''); }).join('')
+  return [P, Q].map((z, i) => { const w = q.w[i], m = at(...z, (w[0] + w[1]) / 2, w[1] - w[0] < 60 ? 78 : 62); return ang(...z, 40, ...w, i ? hue : BLUE) + (L ? t(m[0], m[1] + 8, L[i], 23, ink(i ? hue : BLUE)) : ''); }).join('')
     + l(...q.a[0], ...q.a[1], 3, CREAM) + l(...q.b[0], ...q.b[1], 3, CREAM) + l(P[0] - u[0] * e[0], P[1] - u[1] * e[0], Q[0] + u[0] * e[1], Q[1] + u[1] * e[1], 3, CREAM) + p(tip(q.a[1]) + tip(q.b[1]), 'none', CREAM, 3)
     + `<path d="${q.d}" fill="none" stroke="${SUN}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 /* All four letters, for the part that explains them. */
 const letters = () => [['Z', 'N', 'F', 'C'].map((n, i) => `<g transform="translate(${i % 2 * 160 + 12} ${(i / 2 | 0) * 142 + 12}) scale(.46)">${letter(n)}</g>`).join('') + [[162, 40, 'Z'], [322, 40, 'N'], [162, 182, 'F'], [322, 182, 'C']].map(q => t(q[0] - 4, q[1] - 8, q[2], 24, SUN)).join(''), 'The yellow letter joins two angles that belong together.', 'Die geel letter verbind twee hoeke wat bymekaar hoort.'];
-MLRooms.kit.ex = { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can, letter, letters };
+MLRooms.kit.ex = { t: (x, y, s, z, f = CREAM, a) => t(x, y, s, z, ink(f), a), ink, RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can, letter, letters };
 })();

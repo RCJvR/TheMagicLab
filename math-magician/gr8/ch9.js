@@ -382,14 +382,14 @@ MathMagician.registerChapter(9, {
               corr:  '#fbbf24', alt: '#a5b4fc', coint:'#6ee7b7',
               dim:   'rgba(255,255,255,0.06)'
             };
-            var ANG_REL  = {1:'given',2:'str',3:'alt',4:'str',5:'corr',6:'coint',7:'vert',8:'str'};
-            var HL_GROUPS= {all:[1,2,3,4,5,6,7,8],corr:[1,5],alt:[3,5],coint:[3,6],vert:[1,3,5,7]};
+            var ANG_REL  = {1:'given',2:'str',3:'str',4:'alt',5:'corr',6:'coint',7:'str',8:'vert'};
+            var HL_GROUPS= {all:[1,2,3,4,5,6,7,8],corr:[1,5],alt:[4,5],coint:[3,5],vert:[1,4,5,8]};
             var HL_CLR   = {all:null,corr:'#fbbf24',alt:'#a5b4fc',coint:'#6ee7b7',vert:'#f9a8d4'};
             var highlight = 'all';
             var LY1=75, LY2=195;
 
             function computeGeom(a1){
-              var svgDown=180-a1, rad=svgDown*Math.PI/180;
+              var svgDown=a1, rad=svgDown*Math.PI/180;
               var dy=LY2-LY1, tanV=Math.tan(rad);
               var dx=(Math.abs(tanV)>0.001)?dy/tanV:0, IX1=240-dx/2, IX2=240+dx/2; // the drawing stays in the middle
               var ext=65, extX=ext*Math.cos(rad), extY=ext*Math.sin(rad);
@@ -407,10 +407,10 @@ MathMagician.registerChapter(9, {
 
             function drawIntersection(cx,cy,nums,a1,a2,svgDown,hlSet){
               var sectors=[
-                {n:nums[0],start:180+svgDown,sweep:180-svgDown,val:a1}, // above-right
-                {n:nums[1],start:180,        sweep:svgDown,    val:a2}, // above-left
-                {n:nums[2],start:svgDown,    sweep:180-svgDown,val:a1}, // below-left
-                {n:nums[3],start:0,          sweep:svgDown,    val:a2}, // below-right
+                {n:nums[1],start:180+svgDown,sweep:180-svgDown,val:a2}, // above-right
+                {n:nums[0],start:180,        sweep:svgDown,    val:a1}, // above-left
+                {n:nums[2],start:svgDown,    sweep:180-svgDown,val:a2}, // below-left
+                {n:nums[3],start:0,          sweep:svgDown,    val:a1}, // below-right
               ];
               var R=32, hlGrpCol=HL_CLR[highlight]||null, out='';
               sectors.forEach(function(sec){
@@ -465,16 +465,16 @@ MathMagician.registerChapter(9, {
               function pt(x,y,deg,name){ // the letter stands in a wide angle: above for P, below for Q
                 var r=deg*Math.PI/180; return '<text x="'+(x+18*Math.cos(r)).toFixed(1)+'" y="'+(y+18*Math.sin(r)+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" fill="#fff" font-family="Syne,sans-serif" font-weight="700">'+name+'</text>';
               }
-              h+=pt(g.IX1,LY1,a1>=90?360-a1/2:180+g.svgDown/2,'P')+pt(g.IX2,LY2,a1>=90?180-a1/2:g.svgDown/2,'Q');
+              h+=pt(g.IX1,LY1,a1<=90?270+a1/2:180+a1/2,'P')+pt(g.IX2,LY2,a1<=90?90+a1/2:a1/2,'Q');
               svg.innerHTML=h;
             }
 
             function summaryLine(a1,a2){
               if(highlight==='all')    return '<span style="color:rgba(221,225,240,0.62);">Select a highlight above to see the relationship rule.</span>';
               if(highlight==='corr')  return '<span style="color:'+CLR.corr+';">∠1 = ∠5 = '+a1+'° ✓ Corresponding angles are equal (F-shape)</span>';
-              if(highlight==='alt')   return '<span style="color:'+CLR.alt+';">∠3 = ∠5 = '+a1+'° ✓ Alternate interior angles are equal (Z-shape)</span>';
-              if(highlight==='coint') return '<span style="color:'+CLR.coint+';">∠3 + ∠6 = '+a1+' + '+a2+' = 180° ✓ Co-interior angles are supplementary (C-shape)</span>';
-              if(highlight==='vert')  return '<span style="color:'+CLR.vert+';">∠1 = ∠3 = '+a1+'° ✓ Vertically opposite angles are equal</span>';
+              if(highlight==='alt')   return '<span style="color:'+CLR.alt+';">∠4 = ∠5 = '+a1+'° ✓ Alternate interior angles are equal (Z-shape)</span>';
+              if(highlight==='coint') return '<span style="color:'+CLR.coint+';">∠3 + ∠5 = '+a2+' + '+a1+' = 180° ✓ Co-interior angles are supplementary (C-shape)</span>';
+              if(highlight==='vert')  return '<span style="color:'+CLR.vert+';">∠1 = ∠4 = '+a1+'° ✓ Vertically opposite angles are equal</span>';
               return '';
             }
 
@@ -489,13 +489,13 @@ MathMagician.registerChapter(9, {
                 '<div><div style="color:#f59e0b;font-size:13px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">At P — line AB</div>'+
                 row(1,a1,CLR.given,'given')+
                 row(2,a2,CLR.str,  'str. line −∠1')+
-                row(3,a1,CLR.alt,  'vert. opp. ∠1')+
-                row(4,a2,CLR.str,  'vert. opp. ∠2')+
+                row(3,a2,CLR.str,  'vert. opp. ∠2')+
+                row(4,a1,CLR.alt,  'vert. opp. ∠1')+
                 '</div><div><div style="color:rgba(165,180,252,0.90);font-size:13px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">At Q — line CD</div>'+
-                row(5,a1,CLR.corr, 'corr. ∠1 (F) / alt. int. ∠3 (Z)')+
-                row(6,a2,CLR.coint,'corr. ∠2 / co-int. ∠3 (C)')+
-                row(7,a1,CLR.vert, 'vert. opp. ∠5')+
-                row(8,a2,CLR.str,  'vert. opp. ∠6')+
+                row(5,a1,CLR.corr, 'corr. ∠1 (F) / alt. int. ∠4 (Z)')+
+                row(6,a2,CLR.coint,'corr. ∠2 / co-int. ∠4 (C)')+
+                row(7,a2,CLR.str,  'vert. opp. ∠6')+
+                row(8,a1,CLR.vert, 'vert. opp. ∠5')+
                 '</div><div style="grid-column:1/-1;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);font-size:13px;">'+summaryLine(a1,a2)+'</div>';
             }
 

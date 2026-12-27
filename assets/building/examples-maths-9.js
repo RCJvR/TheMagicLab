@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 const K = MLRooms.kit, M = K.maths, { c, p, l, CREAM, SUN, BLUE, GREEN, RED, INK } = K, X = MLRooms.examples = MLRooms.examples || {};
-const { t, ang, at, pol, sq, same, side, ngon, arc, arrow, drum, cone, ball, prism, box, plane, shape } = M, { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can, letter, letters } = K.ex;
+const { ang, at, pol, sq, same, side, ngon, arc, arrow, drum, cone, ball, prism, box, plane, shape } = M, { t, RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can, letter, letters } = K.ex;
 
 
 /* 12.2 Proving lines are parallel */
