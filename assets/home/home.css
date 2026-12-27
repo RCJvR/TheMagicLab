@@ -120,6 +120,7 @@ img,svg{display:block}
 dialog.box{border:0;background:#fbf6ea;color:#10130f;padding:26px 28px;width:min(460px,92vw);font:400 18px/1.4 var(--bf);border-radius:var(--rad)}dialog.box::backdrop{background:#000b}dialog.box h2{font-size:34px}dialog.box p{margin:8px 0}
 dialog.box label{display:flex;gap:14px;align-items:center;min-height:50px;font-size:19px;cursor:pointer}dialog.box input{width:24px;height:24px;accent-color:#10130f}dialog.box label i{width:24px;height:24px;background:var(--c)}
 dialog.box .row{display:flex;gap:8px;margin-top:12px}dialog.box .row>*{min-height:50px;padding:0 24px;display:inline-flex;align-items:center;font-weight:700;border-radius:var(--rad);box-shadow:inset 0 0 0 3px #10130f}dialog.box .row>.y{background:#10130f;color:#fbf6ea}dialog.box button:disabled{opacity:.45}dialog.box :focus-visible{outline-color:#10130f}
+dialog.inst h2{font-size:28px;margin-top:14px}dialog.inst img{display:block;border-radius:14px}dialog.inst ol{margin:14px 0;padding-left:1.4em}dialog.inst li{padding:5px 0 5px 4px}dialog.inst .ic{display:inline-block;width:24px;height:24px;vertical-align:-5px}
 dialog.shot{width:min(900px,94vw)}dialog.shot img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;margin:12px 0 8px;background:#e8e1d0}
 
 /* ── Objects move when they are pointed at ── */

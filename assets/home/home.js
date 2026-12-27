@@ -8,7 +8,10 @@ const get = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) {
 const esc = t => String(t).replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;');
 const W = {
   en: { tools: 'All tools', about: 'About', pricing: 'Pricing', other: 'Afrikaans', upgrade: 'Upgrade to Pro', signin: 'Sign in', skip: 'Skip to the tools', grade: 'Grade', any: 'All grades', choose: 'Choose a grade',
-    pitch: 'Maths, science and coding,<br>Grades 4 to 12.', sub: 'Interactive lessons and simulations in line with CAPS and IEB, in English and Afrikaans.',
+    pitch: 'All your STEM tools,<br>right here.', sub: 'Maths, science, coding and robotics for Grades 4 to 12, in line with CAPS and IEB.',
+    inst: { link: 'Save to home screen', h: 'Keep The Magic Lab on your home screen', p: 'It opens like an app. There is nothing to download.', go: 'Save it', no: 'Not now', ok: 'Got it',
+      ios: s => [`Tap Share ${s}. If you don’t see it, tap ••• first.`, 'Scroll down and tap <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.'], iosN: 'You may need to sign in again the first time you open it.',
+      other: ['Open your browser’s menu (⋮ or ≡).', 'Tap <b>Add to Home screen</b> or <b>Install app</b>.', 'Tap <b>Add</b> or <b>Install</b>.'], inapp: 'Open themagiclab.co.za in Chrome or Safari first, then choose this again.' },
     w1: 'Grades 4 to 6', w2: 'Grades 7 to 9', w3: 'Grades 10 to 12', w1t: 'Every lesson wins a sticker for your album.', w2t: 'Every science, technology and coding lesson lights up a room.', w3t: 'Every topic is a poster that moves with you.',
     k1: 'Grades 1 to 3', k1t: '<b>Picture Robot:</b> code with pictures, no reading needed. Free, no sign-in.', k1b: 'Play',
     notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', timer: 'Timer', teacher: 'Teacher dashboard', change: 'Change subjects', yours: 'Your subjects', two: 'Choose two to four.', save: 'Save', close: 'Close', open: 'Open', preview: 'Preview',
@@ -20,7 +23,10 @@ const W = {
     state: { no: 'not earned yet', yes: 'earned', shiny: 'shiny', '': 'dark', half: 'started', lit: 'lit' }, subjects: g => `Grade ${g} subjects`,
     demo: ['See full albums', 'Back to the empty albums'], demoOn: 'An example of full albums.', demoR: ['See every room lit', 'Turn the lights off'], demoOnR: 'An example with every room lit.' },
   af: { tools: 'Alle hulpmiddels', about: 'Oor ons', pricing: 'Pryse', other: 'English', upgrade: 'Gradeer op na Pro', signin: 'Meld aan', skip: 'Gaan na die hulpmiddels', grade: 'Graad', any: 'Alle grade', choose: 'Kies ’n graad',
-    pitch: 'Wiskunde, wetenskap en kodering,<br>Graad 4 tot 12.', sub: 'Interaktiewe lesse en simulasies volgens KABV en IEB, in Afrikaans en Engels.',
+    pitch: 'Al jou STEM-hulpmiddels,<br>net hier.', sub: 'Wiskunde, wetenskap, kodering en robotika vir Graad 4 tot 12, volgens KABV en IEB.',
+    inst: { link: 'Stoor op tuisskerm', h: 'Hou The Magic Lab op jou tuisskerm', p: 'Dit maak oop soos ’n toep. Daar is niks om af te laai nie.', go: 'Stoor dit', no: 'Nie nou nie', ok: 'Reg so',
+      ios: s => [`Tik op Share ${s}. As jy dit nie sien nie, tik eers op •••.`, 'Rol af en tik op <b>Add to Home Screen</b>.', 'Tik op <b>Add</b>.'], iosN: 'Jy moet dalk weer aanmeld wanneer jy dit die eerste keer oopmaak.',
+      other: ['Maak jou blaaier se kieslys oop (⋮ of ≡).', 'Tik op <b>Add to Home screen</b> of <b>Install app</b>.', 'Tik op <b>Add</b> of <b>Install</b>.'], inapp: 'Maak themagiclab.co.za eers in Chrome of Safari oop, en kies dit dan weer.' },
     w1: 'Graad 4 tot 6', w2: 'Graad 7 tot 9', w3: 'Graad 10 tot 12', w1t: 'Elke les wen ’n plakker vir jou album.', w2t: 'Elke wetenskap-, tegnologie- en kodeerles verlig ’n kamer.', w3t: 'Elke onderwerp is ’n plakkaat wat saam met jou beweeg.',
     k1: 'Graad 1 tot 3', k1t: '<b>Picture Robot:</b> kodeer met prentjies, sonder om te lees. Gratis, sonder om aan te meld.', k1b: 'Speel',
     notebook: 'Notaboek', cards: 'Flitskaarte', tests: 'Toetse', timer: 'Tydhouer', teacher: 'Onderwyserpaneel', change: 'Verander vakke', yours: 'Jou vakke', two: 'Kies twee tot vier.', save: 'Stoor', close: 'Maak toe', open: 'Maak oop', preview: 'Voorskou',
@@ -149,7 +155,7 @@ function chrome() {
   const s = $('.top button.ml-auth-btn'); if (s && !s.querySelector('.ml-user-chip')) s.textContent = w.signin;
   $('.low .first').textContent = G ? w.low(items.filter(li => inG(T[li.dataset.id])).length, G) : w.tools;
   $('#tch').hidden = role !== 'teacher'; $('#subj').hidden = G < 10; $('#tmr').hidden = G !== 10 && G !== 11;
-  $('#theme').textContent = w.colours(w.theme[root.dataset.theme] || w.theme.dark);
+  $('#inst').textContent = w.inst.link; $('#theme').textContent = w.colours(w.theme[root.dataset.theme] || w.theme.dark);
   xp();
 }
 function xp() { const e = $('.xp'); e.hidden = !stats; if (stats) e.innerHTML = `<a href="/dashboard-student.html">${w.lv(stats.level.level, stats.xp.toLocaleString('en-ZA'))}</a>${stats.streak_current >= 2 ? `<span class="m-off">${w.days(stats.streak_current)}</span>` : ''}`; }
@@ -203,6 +209,27 @@ $('#subj').onclick = () => {
   const c = [...d.querySelectorAll('input')], save = d.querySelector('.y'), limit = () => { const n = c.filter(x => x.checked).length; c.forEach(x => { x.disabled = !x.checked && n >= 4; }); save.disabled = n < 2; };
   limit(); d.onchange = limit; save.onclick = () => { put('ml-subjects', c.filter(x => x.checked).map(x => x.value).join(',')); d.close(); draw(); };
 };
+
+/* ── Saving the site to the home screen ──
+   A phone or tablet is asked once, on a later visit; after that it is the link at the foot of the page.
+   Chrome and Edge hand over their own install question (beforeinstallprompt); iPhones have none, so they get the steps. */
+let ask = null;
+const ua = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), INAPP = /FBAN|FBAV|Instagram|; wv\)/.test(ua);
+const TOUCH = IOS || /Android/.test(ua), saved = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const SHARE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const link = () => { $('#inst').hidden = saved() || !(TOUCH || ask); };
+function install() {
+  put('ml-home-asked', 1);
+  const i = w.inst, steps = ask ? '' : INAPP ? `<p>${i.inapp}</p>` : `<ol>${(IOS ? i.ios(SHARE) : i.other).map(x => `<li>${x}</li>`).join('')}</ol>${IOS ? `<p>${i.iosN}</p>` : ''}`;
+  const d = box('inst', `<img src="/assets/icon-192.png" width="64" height="64" alt=""><h2>${i.h}</h2><p>${i.p}</p>${steps}<div class="row">${ask ? `<button type="button" class="y">${i.go}</button><button type="button" data-x>${i.no}</button>` : `<button type="button" class="y" data-x>${i.ok}</button>`}</div>`);
+  if (ask) d.querySelector('.y').onclick = () => { const a = ask; ask = null; d.close(); link(); a.prompt(); };
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; link(); });
+addEventListener('appinstalled', () => { ask = null; $('#inst').hidden = true; });
+$('#inst').onclick = install; link();
+try { if (!sessionStorage.getItem('ml-visit')) { sessionStorage.setItem('ml-visit', 1); put('ml-visits', +get('ml-visits', 0) + 1); } } catch (e) {}
+if (TOUCH && !INAPP && !saved() && +get('ml-visits', 0) > 1 && !get('ml-home-asked', '') && !/[?&]auth=/.test(location.search))
+  setTimeout(() => { if (!document.hidden && !$('dialog[open]') && !$('#ml-overlay.ml-open')) install(); }, 4000);
 
 /* ── Choosing: grade, language, colours ── */
 document.addEventListener('click', e => {
