@@ -347,7 +347,7 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title">📖 Bewys dat lyne ewewydig is</div>
             <p>
               Jy kan ook agteruit werk: as jy kan wys dat 'n paar hoeke een van die bogenoemde voorwaardes bevredig, kan jy <strong>bewys</strong> dat die lyne ewewydig is.<br><br>
-              bv. "∠3 = ∠5 → AB ∥ CD (verwiss. binnehoeke gelyk)"
+              bv. "∠4 = ∠5 → AB ∥ CD (verwiss. binnehoeke gelyk)"
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Onthou die vorms: <strong>F</strong> = ooreenkomstig (gelyk), <strong>Z</strong> = verwisselend (gelyk), <strong>C</strong> of <strong>U</strong> = mede-binnehoeke (supplementêr). Die vorm in die diagram raaksien is die vinnigste manier om die verhouding te identifiseer.</span></div>

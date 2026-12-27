@@ -347,7 +347,7 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title">📖 Proving lines are parallel</div>
             <p>
               You can also work in reverse: if you can show that a pair of angles satisfies one of the conditions above, you can <strong>prove</strong> that the lines are parallel.<br><br>
-              e.g. "∠3 = ∠5 → AB ∥ CD (alt. int. angles equal)"
+              e.g. "∠4 = ∠5 → AB ∥ CD (alt. int. angles equal)"
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Remember the shapes: <strong>F</strong> = corresponding (equal), <strong>Z</strong> = alternate (equal), <strong>C</strong> or <strong>U</strong> = co-interior (supplementary). Spotting the shape in the diagram is the fastest way to identify the relationship.</span></div>
