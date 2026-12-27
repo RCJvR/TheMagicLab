@@ -128,7 +128,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
    that ran into the page footer. Letting the rows divide the available
    height instead means the grid fits whatever it is given. */
 .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px;margin-top:26px;flex:1;min-height:0;}
-.tool-grid.four{grid-template-columns:repeat(4,1fr);}
+.tool-grid.nine{gap:12px;margin-top:20px;}.nine .tcard{padding:13px 18px;}.nine .tcard-icon{width:32px;height:32px;margin-bottom:8px;}
 .tcard{background:var(--cream);border:1px solid rgba(26,28,48,0.10);border-radius:16px;padding:15px 18px;
   display:flex;flex-direction:column;position:relative;}
 .tcard-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px;}
@@ -328,11 +328,11 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
         <h2 class="h">Every tool, one login</h2>
         <p class="lead">Each tool is purpose-built for the South African curriculum, from Grade 4 to Matric, with coding in pictures for Grades 1 to 3. Learners and teachers use one account across all of them.</p>
         <div class="proof-row">
-          <div class="proof"><div class="proof-num">20</div><div class="proof-label">Learning tools live</div></div>
+          <div class="proof"><div class="proof-num">21</div><div class="proof-label">Learning tools live</div></div>
           <div class="proof-div"></div>
           <div class="proof"><div class="proof-num">Gr 1–12</div><div class="proof-label">First coding to Matric</div></div>
           <div class="proof-div"></div>
-          <div class="proof"><div class="proof-num">260</div><div class="proof-label">Lessons with a simulation</div></div>
+          <div class="proof"><div class="proof-num">269</div><div class="proof-label">Lessons with a simulation</div></div>
           <div class="proof-div"></div>
           <div class="proof"><div class="proof-num">20+</div><div class="proof-label">Teacher tools</div></div>
         </div>
@@ -389,10 +389,13 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>The platform — 2 of 2<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:30px;">Coding, robotics &amp; AI</h2>
-        <div class="tool-grid four">
+        <div class="tool-grid nine">
           <div class="tcard"><div class="tcard-icon" style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.22);"><i data-lucide="apple" style="width:20px;height:20px;"></i></div>
             <div class="tcard-grade">Grade 1–3 · Free</div><div class="tcard-name">Picture Robot</div>
             <div class="tcard-desc">Coding before reading: 60 puzzles with picture blocks, no sign-in.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(202,138,4,0.12);border:1px solid rgba(202,138,4,0.22);"><i data-lucide="blocks" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 4–6</div><div class="tcard-name">Coding Cauldron</div>
+            <div class="tcard-desc">Block coding: characters that talk and move, and lights and a buzzer on a microcontroller.</div></div>
           <div class="tcard"><div class="tcard-icon" style="background:rgba(202,138,4,0.12);border:1px solid rgba(202,138,4,0.22);"><i data-lucide="bot" style="width:20px;height:20px;"></i></div>
             <div class="tcard-grade">Grade 4–9</div><div class="tcard-name">Spike Spellcaster</div>
             <div class="tcard-desc">Code a LEGO® SPIKE Prime in Python or blocks, in a simulator or on the real robot.</div></div>
@@ -440,7 +443,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     <section class="slide slide--ink" data-idx="7">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>Learn by doing<span class="tag-line"></span></div>
-        <h2 class="h" style="font-size:30px;">260 lessons with a simulation learners control</h2>
+        <h2 class="h" style="font-size:30px;">269 lessons with a simulation learners control</h2>
         <div class="sim-grid">
           <figure class="simcard"><img src="assets/screens/sims/sim-waves-crop.webp" alt="Waves, sound &amp; light simulation" width="768" height="480"><figcaption><b>Waves, sound &amp; light</b><span>Physical Sciences · Gr 10</span></figcaption></figure>
           <figure class="simcard"><img src="assets/screens/sims/sim-induction-crop.webp" alt="Electromagnetic induction simulation" width="768" height="480"><figcaption><b>Electromagnetic induction</b><span>Physical Sciences · Gr 11</span></figcaption></figure>
@@ -542,6 +545,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
         <div class="curr-grid">
           <div><div class="curr-col-h">Coding — C&amp;R → FET IT</div>
             <div class="curr-item done">Gr 1–3 — Picture Robot</div>
+            <div class="curr-item done">Gr 4–6 — Coding Cauldron (blocks)</div>
             <div class="curr-item done">Gr 4–12 — Spike Spellcaster, Robot Realm</div>
             <div class="curr-item done">Gr 8–9 — Java Genie</div>
             <div class="curr-item done">Gr 10–12 — Code Conjurer (full OOP)</div></div>
@@ -615,10 +619,10 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
             <div class="rdesc">Core tools, learner accounts, XP, levels and badges, streaks, progress dashboard.</div></div></div>
           <div class="rstep"><div class="rphase done">✓ Phase 4–6</div>
             <div><div class="rtitle">Every grade, and a teacher dashboard</div>
-            <div class="rdesc">Maths and Science for every grade from 4 to 12, in English and Afrikaans. Online marking, markbook, planners and the Study Spellbook notebook. A homepage that follows the learner’s grade, and Picture Robot for Grades 1 to 3.</div></div></div>
+            <div class="rdesc">Maths and Science for every grade from 4 to 12, in English and Afrikaans. Online marking, markbook, planners and the Study Spellbook notebook. A homepage that follows the learner’s grade, Picture Robot for Grades 1 to 3 and Coding Cauldron for Grades 4 to 6.</div></div></div>
           <div class="rstep"><div class="rphase active">► Now</div>
             <div><div class="rtitle">Pilot preparation</div>
-            <div class="rdesc">20 tools live, from first coding to Matric. Getting ready for the school pilot in 2027.</div></div></div>
+            <div class="rdesc">21 tools live, from first coding to Matric. Getting ready for the school pilot in 2027.</div></div></div>
           <div class="rstep"><div class="rphase next">→ 2027</div>
             <div><div class="rtitle">School pilot</div>
             <div class="rdesc">Starts in 2027 with partner schools, followed by parent progress reports and class leaderboards.</div></div></div>

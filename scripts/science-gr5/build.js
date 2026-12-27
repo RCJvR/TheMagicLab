@@ -83,7 +83,7 @@ function build(slugDir) {
       EXPLORE: explore,
       WORKBOOK: read(dir, lang + '.workbook.html'),
       T: read(dir, lang + '.t.js').replace(/;$/, ''),
-      SIMS: sims,
+      SIMS: process.env.LESSON_TOOL === 'coding-cauldron' ? '{ // (own scope: names here must not clash with the site scripts)\n' + sims.trim() + '\n}' : sims,
       QUESTIONS: read(dir, lang + '.quiz.js').replace(/;$/, ''),
       CHECKS: meta.checks || '{ 0: [0, 1], 1: [2, 3], 2: [4, 5] }', // which question stands after which section: only ask what has been taught by then
       LAYOUT: (GRADE === '7' ? ['building/data', TECH ? 'building/exhibits-tech' : 'building/exhibits-7', 'building/lesson', 'posters/lesson'] : ['album/data', 'album/lesson', 'posters/lesson']).map(x => `\n<script src="/assets/${x}.js"></script>`).join('')

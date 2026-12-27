@@ -3,6 +3,7 @@
 // for the teacher dashboard) and the "computer-codex" section of lesson-catalog.js
 // (the assignment lesson picker, with each lesson's fixed id as `ref`).
 // Lesson ids and grades come from assets/computer-codex.js itself, so they always match.
+// The Grade 4–6 lessons are pages of the Coding Cauldron; their names come from the sticker album (assets/album/data.js).
 // Run after adding, renaming or moving Computer Codex lessons:  node scripts/build-codex-index.js
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -32,6 +33,12 @@ for (const [track, t] of Object.entries(ctx.__tracks)) {
   Object.entries(byGrade).forEach(([g, lessons]) =>
     groups.push({ group: track === 'coding7' ? `${TRACK_NAMES[track]} (Gr 7)` : track === 'coding' ? `${TRACK_NAMES[track]} (Gr 8–9)` : `${TRACK_NAMES[track]} · Grade ${g}`, lessons }));
 }
+
+const alb = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets', 'album', 'data.js'), 'utf8').split('window.MLAlbum =')[0], { window: alb });
+Object.entries(alb.ML_ALBUM_CODE).reverse().forEach(([g, terms]) => {
+  index[g] = Object.fromEntries(terms.flat().map(x => [x[0], plain(x[3])]));
+  groups.unshift(...terms.map((l, i) => ({ group: `Coding & Robotics · Grade ${g}, Term ${i + 1}`, lessons: l.map(x => ({ value: plain(x[3]), label: plain(x[3]), ref: `cc:${g}:${x[0]}` })) })));
+});
 
 const body = Object.entries(index).map(([g, m]) => `  ${g}: {\n` + Object.entries(m).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n  }').join(',\n');
 fs.writeFileSync(path.join(ROOT, 'assets', 'codex-lesson-index.js'),

@@ -26,7 +26,7 @@ OG_IMAGE = SITE + '/assets/og-card.png?v=3'
 # exists, and the site card otherwise.
 OG_CARDS = ['code-conjurer', 'ai-oracle', 'java-genie', 'computer-codex', 'web-wizard', 'model-mage',
             'drawing-druid', 'science-sage', 'math-magician', 'spike-spellcaster', 'tech-tower',
-            'robot-realm', 'time-turner']
+            'robot-realm', 'time-turner', 'coding-cauldron']
 # App pages that stay behind sign-in and out of Google, but still get a
 # description and a card: link previews (WhatsApp, Facebook, Teams) read the
 # page's tags without signing in, so a shared link shows the tool properly.
@@ -39,6 +39,7 @@ SHARE_ONLY = {
     'model-mage-cad.html': 'Browser-based parametric CAD: sketch a profile, extrude it, cut holes and fillet edges, then export it for 3D printing.',
     'model-mage-circuits.html': 'Build circuits on a virtual breadboard, run a live simulation and program a microcontroller in code or blocks.',
     'spike-spellcaster/index.html': 'Code a LEGO® SPIKE Prime in Python or blocks, in the built-in simulator or on the real robot over Bluetooth. Built for WRO RoboMission.',
+    'coding-cauldron/index.html': 'Code with blocks that click together: make sprites walk, talk and count on a stage, or program lights and a buzzer on a microcontroller board. Grades 4–6, in English and Afrikaans.',
     'robot-realm/index.html': 'Program and simulate robots in a 2D arena: motors, sensors, obstacles and line following. No hardware needed.',
     'time-turner.html': 'A weekly time-management planner: school, homework, activities, meals, chores and rest, planned around what the week is missing.',
     'math-magician/gr4/index.html': 'Grade 4 Mathematics, aligned to CAPS: every chapter as an interactive lesson with hands-on activities, practice questions and a workbook, in English and Afrikaans.',
@@ -136,13 +137,13 @@ NOINDEX = ['account.html', 'admin.html', 'dashboard-student.html', 'dashboard-te
            'payment-success.html', 'payment-cancelled.html', 'reset-password.html',
            'arena.html', 'arena-host.html', 'time-turner.html', 'time-turner-checkin.html', 'pitch-deck.html', 'memory-mirror.html', 'timer-talisman-display.html', 'timer.html', 'test-tome.html']
 # interactive Drawing Druid chapters (resources and exam tasks stay members-only)
-TOOLS = {'science-sage': 'Science Sage', 'tech-tower': 'The Tech Tower', 'drawing-druid': 'Drawing Druid'}
+TOOLS = {'science-sage': 'Science Sage', 'tech-tower': 'The Tech Tower', 'drawing-druid': 'Drawing Druid', 'coding-cauldron': 'Coding Cauldron'}
 DD_SKIP = {'resources.html', 'course-drawings.html', 'practical-assessment-task.html'}
 
 
 def lesson_pages():
     out = []
-    for tool in ('science-sage', 'tech-tower'):
+    for tool in ('science-sage', 'tech-tower', 'coding-cauldron'):
         for d, _, fs in os.walk(os.path.join(ROOT, tool)):
             rel = os.path.relpath(d, ROOT).replace(os.sep, '/')
             if not re.match(r'^[a-z-]+/gr\d+', rel): continue
@@ -203,6 +204,8 @@ def lesson_meta(rel, s):
     gnum = int(re.search(r'\d+', grade).group()) if grade else 0
     if rel.startswith('tech-tower/'):
         subject = 'Tegnologie' if af else 'Technology'
+    elif rel.startswith('coding-cauldron/'):
+        subject = 'Kodering en Robotika' if af else 'Coding and Robotics'
     elif rel.startswith('drawing-druid/'):
         subject, grade = 'EGD', ('Graad 10–12' if af else 'Grade 10–12')
     elif gnum >= 10 and '/life/' in rel:
@@ -302,6 +305,7 @@ def main():
         af = rel.endswith('.af.html')
         tool = TOOLS[rel.split('/')[0]]
         hub = rel.split('/')[0] + '/index.html'
+        if rel.startswith('coding-cauldron/'): hub = 'tools/coding-cauldron.html'   # the app itself is behind sign-in
         ld = [{
             '@context': 'https://schema.org', '@type': 'LearningResource', 'name': h1, 'description': desc,
             'url': url(rel), 'inLanguage': 'af-ZA' if af else 'en-ZA', 'learningResourceType': 'Lesson',

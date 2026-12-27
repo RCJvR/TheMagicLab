@@ -303,6 +303,8 @@
 
     // Tools with lessons per grade: the lesson list says how many the learner's own grade has.
     const BY_GRADE = ['math-magician', 'science-sage', 'tech-tower'];
+    // Grades 4 to 6 have their own coding lessons. They save under computer-codex, but live in the sticker album.
+    const _coding = grade => grade && grade < 7 ? _gradeTotal('computer-codex', grade) : 0;
     // Today in the learner's own time, as YYYY-MM-DD.
     function _today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
@@ -399,8 +401,9 @@
         safe(() => window.MagicLabAssignments ? window.MagicLabAssignments.getMyAssignments() : Promise.resolve([]), []),
         safe(async () => {
           if (!grade || !window.MagicLabProgress.getLessonHistoryByGrade) return {};
-          const r = await Promise.all(BY_GRADE.map(t => window.MagicLabProgress.getLessonHistoryByGrade(t)));
-          return Object.fromEntries(BY_GRADE.map((t, i) => [t, r[i]?.[grade]?.size || 0]));
+          const by = _coding(grade) ? [...BY_GRADE, 'computer-codex'] : BY_GRADE;
+          const r = await Promise.all(by.map(t => window.MagicLabProgress.getLessonHistoryByGrade(t)));
+          return Object.fromEntries(by.map((t, i) => [t, r[i]?.[grade]?.size || 0]));
         }, {}),
       ]);
 
@@ -682,6 +685,7 @@
     function _lessonHref(ref) {
       const m = ref && ref.match(/^(mm|ss|tt|cc):(\d+):(.+)$/);
       if (!m) return null;
+      if (m[1] === 'cc' && m[2] < 7) return `coding-cauldron/gr${m[2]}/${m[3]}.html`;
       if (m[1] === 'cc') return `computer-codex.html?key=${encodeURIComponent(m[3])}`;
       if (m[1] === 'mm') return `math-magician/gr${m[2]}/index.html?topic=${encodeURIComponent(m[3])}`;
       return `${m[1] === 'ss' ? 'science-sage' : 'tech-tower'}/gr${m[2]}/${m[3]}.html`;
@@ -809,7 +813,8 @@
       const map  = Object.fromEntries(progress.map(r => [r.tool, r]));
       const n = x => x.toLocaleString('en-ZA');
       const cards = Object.keys(TOOL_META).map(toolId => {
-        const meta = TOOL_META[toolId];
+        const young = toolId === 'computer-codex' ? _coding(grade) : 0;
+        const meta = young ? { ...TOOL_META[toolId], plain: 'Coding and Robotics', name: 'Coding Cauldron', url: `album.html?g=${grade}&s=code` } : TOOL_META[toolId];
         const row  = map[toolId] || {};
         const runs = row.code_runs || 0;
 
@@ -817,7 +822,7 @@
         // track progress by programs run instead — same card, different metric.
         const isRunsBased = meta.metric === 'code_runs';
         const all  = isRunsBased ? runs : (row.topics_complete || row.lessons_complete || 0);
-        const mine = grade && BY_GRADE.includes(toolId) ? _gradeTotal(toolId, grade) : 0;
+        const mine = young || (grade && BY_GRADE.includes(toolId) ? _gradeTotal(toolId, grade) : 0);
         const total = mine || (BY_GRADE.includes(toolId) ? (window.ML_LESSON_CATALOG?.[toolId] || []).reduce((s, g) => s + g.lessons.length, 0) : 0) || meta.total;
         const done = mine ? Math.min(mine, byGrade[toolId] || 0) : all;
         const unit = meta.unit || (isRunsBased ? 'programs run' : 'lessons');

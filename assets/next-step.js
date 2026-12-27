@@ -19,7 +19,7 @@
 
   // The first lesson offered per grade; the first in each list is the main one.
   var FIRST = {
-    4: [['Science', 'ss:4:life/living-non-living', 'Living and non-living things'], ['Maths', 'mm:4:101', 'Counting in intervals']],
+    4: [['Science', 'ss:4:life/living-non-living', 'Living and non-living things'], ['Maths', 'mm:4:101', 'Counting in intervals'], ['Coding', 'cc:4:devices/phones-and-tablets', 'Phones and tablets']],
     5: [['Science', 'ss:5:life/animal-skeletons', 'Animal skeletons'], ['Maths', 'mm:5:101', 'Counting on and back']],
     6: [['Science', 'ss:6:life/photosynthesis', 'Photosynthesis'], ['Maths', 'mm:6:101', 'Place value to 9 digits']],
     7: [['Science', 'ss:7:life/biosphere', 'The biosphere'], ['Maths', 'mm:7:101', 'Ordering and comparing'], ['Coding', 'cc:7:coding7/your-first-block-programs', 'Your first block programs']],
@@ -45,7 +45,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function href(ref, first) {
     var m = String(ref).match(/^(mm|ss|tt|cc):(\d+):(.+)$/); if (!m) return null;
-    var u = m[1] === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(m[3])
+    var u = m[1] === 'cc' && m[2] < 7 ? '/coding-cauldron/gr' + m[2] + '/' + m[3] + (af() ? '.af' : '') + '.html' : m[1] === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(m[3])
       : m[1] === 'mm' ? '/math-magician/gr' + m[2] + '/index.html?topic=' + encodeURIComponent(m[3])
       : '/' + (m[1] === 'ss' ? 'science-sage' : 'tech-tower') + '/gr' + m[2] + '/' + m[3] + (af() ? '.af' : '') + '.html';
     return first ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'first=1' : u;

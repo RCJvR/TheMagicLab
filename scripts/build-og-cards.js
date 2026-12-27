@@ -14,7 +14,7 @@ const SERVER = process.env.OG_SERVER || 'http://localhost:8770/';
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 // the catalogue's own order and colours (assets/magic-lab.css --t-*)
-const HUES = ['#9b6bff','#7a7dff','#5b93ff','#35a6f0','#1fb8dc','#17c4c0','#1fc98e','#4acf6b','#9ed43c','#e8c63a','#eda13c','#ee7544','#ed5c86'];
+const HUES = ['#9b6bff','#7a7dff','#5b93ff','#35a6f0','#1fb8dc','#17c4c0','#1fc98e','#4acf6b','#9ed43c','#e8c63a','#eda13c','#ee7544','#ed5c86','#ffd23f'];
 const TOOLS = [
   { id:'code-conjurer', name:'Code Conjurer', hue:0, grades:'Gr 10–12 · IT', line:'Advanced Java for IT learners: classes, arrays, algorithms, exception handling and full OOP.' },
   { id:'ai-oracle', name:'AI Oracle', hue:1, grades:'Gr 8–12', line:'Understand how AI really works, learn to prompt well, and use AI ethically for school.' },
@@ -30,6 +30,8 @@ const TOOLS = [
   { id:'tech-tower', name:'The Tech Tower', hue:10, grades:'Gr 7–9 · CAPS', line:'CAPS Technology, hands-on: structures, gears, hydraulics, circuits and logic gates.' },
   { id:'tech-tower-af', name:'The Tech Tower', hue:10, grades:'Gr 7–9 · KABV', line:'KABV-Tegnologie, prakties: strukture, ratte, hidroulika, stroombane en logiese hekke.', af:true },
   { id:'robot-realm', name:'Robot Realm', hue:11, grades:'Gr 8–12', line:'Program and simulate robots: motors, sensors, obstacles and line following.' },
+  { id:'coding-cauldron', name:'Coding Cauldron', hue:13, grades:'Gr 4–6 · CAPS', line:'Block coding for the Intermediate Phase: sprites on a stage, and lights and a buzzer on a board.' },
+  { id:'coding-cauldron-af', name:'Coding Cauldron', hue:13, grades:'Gr 4–6 · KABV', line:'Blokkodering vir die Intermediêre Fase: karakters op ’n verhoog, en ligte en ’n gonser op ’n bord.', af:true },
   { id:'time-turner', name:'Time Turner', hue:12, grades:'Planning', line:'A weekly planner that fits school, homework, activities and rest into one real week.' },
 ];
 

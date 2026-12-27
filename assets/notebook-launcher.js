@@ -18,8 +18,8 @@
   var WIDE = 1100;               // below this the notebook is a full-screen sheet
   var MIN_W = 360, DEF_W = 520;
   var PRO_PLANS = ['pro', 'school'];
-  var ACCENT = { 'science-sage': '#4acf6b', 'math-magician': '#9ed43c', 'tech-tower': '#eda13c', 'code-conjurer': '#9b6bff', 'java-genie': '#5b93ff', 'computer-codex': '#35a6f0' };
-  var SUBJECT = { 'science-sage': 'Science', 'math-magician': 'Maths', 'tech-tower': 'Technology' };
+  var ACCENT = { 'science-sage': '#4acf6b', 'math-magician': '#9ed43c', 'tech-tower': '#eda13c', 'code-conjurer': '#9b6bff', 'java-genie': '#5b93ff', 'computer-codex': '#35a6f0', 'coding-cauldron': '#ffd23f' };
+  var SUBJECT = { 'science-sage': 'Science', 'math-magician': 'Maths', 'tech-tower': 'Technology', 'coding-cauldron': 'Coding & Robotics' };
   var ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>';
   var CLIP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
 
@@ -129,7 +129,7 @@
       var strand = parts.length > 3 ? parts[parts.length - 2] : '';
       info.title = txt('.lesson-title') || txt('h1') || document.title.split(/[—|]/)[0].trim();
       info.subject = txt('.nav-strand') || SUBJECT[t] || 'Lessons';
-      info.ref = (t === 'tech-tower' ? 'tt:' : t === 'science-sage' ? 'ss:' : (t || 'page') + ':') + grade + ':' + (strand ? strand + '/' : '') + file;
+      info.ref = (t === 'tech-tower' ? 'tt:' : t === 'science-sage' ? 'ss:' : t === 'coding-cauldron' ? 'cc:' : (t || 'page') + ':') + grade + ':' + (strand ? strand + '/' : '') + file;
       info.url = location.pathname;
     }
     // Some headers already say the grade ("Electrical Systems · Gr 8"): don't add it twice.

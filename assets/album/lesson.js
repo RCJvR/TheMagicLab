@@ -22,10 +22,11 @@ const W = {
 };
 let box, big, info, tried = null;
 const visit = new Set(); // parts opened now, before we know whose album it is
+const near = (l, me) => { const a = Math.max(0, Math.min(l.indexOf(me) - 2, l.length - 6)); return l.slice(a, a + 6).filter(x => x !== me); }; // the five nearest lessons of the page
 function build(el, g, at, lang) {
-  const af = lang === 'af' ? 1 : 0, me = at.lesson, rest = A.list(g, at.page).filter(x => x !== me);
-  page(el, A.PAGES[at.page], me[2], A.PAGES[at.page].term[af], me[1], me[3 + af], lang, rest.length > 3 ? ' many' : '',
-    rest.map(x => `<a href="${A.href(g, x[0], af)}" data-f="${x[0]}" class="al-s"><img src="${ST(x[2])}" alt=""><span>${esc(x[3 + af])}<i></i></span></a>`).join(''));
+  const af = lang === 'af' ? 1 : 0, me = at.lesson, rest = near(A.list(g, at.page, at.t), me), pg = (at.t === 'cc' ? A.CODE : A.PAGES)[at.page];
+  page(el, pg, me[2], pg.term[af], me[1], me[3 + af], lang, rest.length > 3 ? ' many' : '',
+    rest.map(x => `<a href="${A.href(g, x[0], af, at.t)}" data-f="${x[0]}" class="al-s"><img src="${ST(x[2])}" alt=""><span>${esc(x[3 + af])}<i></i></span></a>`).join(''));
 }
 function page(el, pg, sticker, right, num, name, lang, many, row) {
   const af = lang === 'af' ? 1 : 0, w = W[lang], st = ST(sticker);
@@ -107,11 +108,11 @@ function maths(ref, g, id) {
 }
 window.MLStage = ref => {
   if (/^mm:[456]:\d+$/.test(ref)) { const r = ref.split(':'); return maths(ref, +r[1], +r[2]); }
-  const [t, g, file] = ref.split(':'), at = t === 'ss' && A.find(g, file); if (!at) return null;
-  const me = at.lesson, all = ML_ALBUM[g].flat(), id = x => `ss:${g}:${x[0]}`, facts = me[5], say = me[6];
+  const [t, g, file] = ref.split(':'), at = (t === 'ss' || t === 'cc') && A.find(g, file, t); if (!at) return null; at.t = t;
+  const me = at.lesson, all = (t === 'cc' ? ML_ALBUM_CODE : ML_ALBUM)[g].flat(), id = x => `${t}:${g}:${x[0]}`, facts = me[5], say = me[6];
   return {
-    colour: '#ffd23f', subject: [`Grade ${g} album`, `Graad ${g}-album`, `/album.html?g=${g}`], done: ['Open your album', 'Maak jou album oop'],
-    lessons: A.list(g, at.page).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[3], x[4]]])), slider: false, split: '.try-box', start: () => 0,
+    colour: '#ffd23f', subject: [`Grade ${g} album`, `Graad ${g}-album`, `/album.html?g=${g}${t === 'cc' ? '&s=code' : ''}`], done: ['Open your album', 'Maak jou album oop'],
+    lessons: A.list(g, at.page, t).map(id), order: all.map(id), names: Object.fromEntries(all.map(x => [id(x), [x[3], x[4]]])), slider: false, split: '.try-box', start: () => 0,
     paint(el, o) {
       info = o; const af = o.lang === 'af' ? 1 : 0, w = W[o.lang], d = A.read(), e = d[ref] = d[ref] || {};
       if (box !== el) {
@@ -119,8 +120,8 @@ window.MLStage = ref => {
         document.querySelectorAll('.lesson-body .fact .ic').forEach((x, i) => { if (facts[i] && facts[i] !== '-') x.innerHTML = `<img src="${ST(facts[i])}" alt="">`; else x.classList.add('al-ic'); });
       }
       const seen = new Set(e.seen || []), n0 = seen.size; if (o.parts.length > 2) visit.add(o.part); visit.forEach(x => seen.add(x)); if (seen.size !== n0) { e.seen = [...seen]; A.save(d); }
-      el.querySelectorAll('.al-s').forEach(x => { const s = state(A.best(g, x.dataset.f, d)); x.className = 'al-s ' + s; x.querySelector('i').textContent = ', ' + w.label[s]; });
-      const st = state(A.best(g, file, d)), f = st !== 'no' ? 1 : o.parts.length < 3 ? .12 : Math.min(1, seen.size / o.parts.length); // the free preview is a single part
+      el.querySelectorAll('.al-s').forEach(x => { const s = state(A.best(g, x.dataset.f, d, t)); x.className = 'al-s ' + s; x.querySelector('i').textContent = ', ' + w.label[s]; });
+      const st = state(A.best(g, file, d, t)), f = st !== 'no' ? 1 : o.parts.length < 3 ? .12 : Math.min(1, seen.size / o.parts.length); // the free preview is a single part
       big.style.setProperty('--f', f.toFixed(3)); big.className = big.className.replace(/\b(no|yes|shiny)\b/g, '').trim() + ' ' + st;
       const n = (typeof QUESTIONS !== 'undefined' && QUESTIONS.length) || 6, a = Math.ceil(n * EARN), b = Math.ceil(n * SHINE);
       if (/practice/.test(o.id)) return !tried ? w.practice(a, b, n) : tried[0] / tried[1] >= SHINE ? w.shine(...tried) : tried[0] / tried[1] >= EARN ? w.got(...tried, b) : w.miss(...tried, a);

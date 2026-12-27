@@ -1,0 +1,30 @@
+    <h2><span class="num">1</span> Switch it on and off</h2>
+    <p class="big-idea">You code a microcontroller with the same kind of blocks as a sprite. Only the blocks for the <strong>board</strong> are new.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="button"></div>
+    <p>When you press button A, the program switches on the LED at pin 0. When you press button B, it switches the LED off. The button is the <strong>input</strong> and the LED is the <strong>output</strong>.</p>
+    <p>The start block “when the board switches on” works like the green flag. It runs once, as soon as the board gets electricity.</p>
+    <button class="to-sim" onclick="goSim('sim-led')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Switch on the light</button>
+
+    <h2><span class="num">2</span> Make it blink</h2>
+    <p class="big-idea">To <strong>blink</strong>, a light goes on and off again and again. It needs four blocks inside a <strong>forever</strong> loop.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="blink"></div>
+    <ol>
+      <li>Switch the LED <strong>on</strong>.</li>
+      <li><strong>Wait</strong>, so that you can see the light.</li>
+      <li>Switch the LED <strong>off</strong>.</li>
+      <li><strong>Wait</strong> again, so that you can see the dark.</li>
+    </ol>
+    <p>The microcontroller works very fast. If you leave out a “wait” block, it switches the light on again so quickly that your eyes don’t see it go off!</p>
+    <button class="to-sim" onclick="goSim('sim-led')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let it blink</button>
+
+    <h2><span class="num">3</span> A buzzer that works by itself</h2>
+    <p class="big-idea">A <strong>buzzer</strong> makes a sound. You switch it on and off with a program, just like an LED.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="beep"></div>
+    <p>Nobody presses a button here. The buzzer goes on and off <strong>automatically</strong>: the program does it by itself. A truck does this when it reverses, so that people behind it get out of the way.</p>
+    <p>Do you have a real board? Connect it with the USB cable, send your program to it, and watch the real LED. If it doesn’t work, check the wires first and then the blocks.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be a light</h3>
+      <p>Hold up a torch or a yellow paper. A friend is the program and reads: “On. Wait 1. Off. Wait 1.” Then the friend reads it without the “wait” blocks. What do the others see?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-buzz')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let it beep</button>

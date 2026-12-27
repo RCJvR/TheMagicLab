@@ -31,7 +31,8 @@ const TOOLS = {
   TECH_TOWER:        'tech-tower',
   SPIKE_SPELLCASTER: 'spike-spellcaster',
   ROBOT_REALM:       'robot-realm',
-  MODEL_MAGE:        'model-mage'
+  MODEL_MAGE:        'model-mage',
+  CODING_CAULDRON:   'coding-cauldron'
 };
 window.ML_TOOLS = TOOLS;
 

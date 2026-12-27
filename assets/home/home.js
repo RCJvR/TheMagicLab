@@ -18,7 +18,7 @@ const W = {
     theme: { dark: 'Dark', light: 'Light', prism: 'Prism' }, colours: t => 'Colours: ' + t, terms: 'Terms', privacy: 'Privacy', contact: 'Contact', hw: n => `Homework (${n})`, lv: (l, x) => `Level ${l}, ${x} XP`, days: n => n + ' days in a row',
     low: (n, g) => `All ${n} Grade ${g} tools`, all: g => g ? `Every Grade ${g} tool` : 'Every tool', only: g => `Grade ${g} only`, count: (n, a) => n === a ? a + ' tools' : `${n} of ${a} tools`,
     fam: { '': 'All', sciences: 'Science and maths', computing: 'Computing', design: 'Design', engineering: 'Robotics and technology', practice: 'Practice', planning: 'Planning' }, curr: 'Curriculum', either: 'CAPS or IEB', free: 'Free tools', teach: 'Teacher resources', none: 'No tool matches these choices.', reset: 'Show every tool',
-    album: (g, own) => own ? `My Grade ${g} albums` : `The Grade ${g} albums`, won: (n, a) => `${n} of ${a} stickers so far.`, full: 'Both albums are full!', win: (s, m) => `${s} science lessons and ${m} maths chapters, with a sticker to win in each one.`, sci: 'Science', maths: 'Maths', openAll: n => `Open all ${n}`, build: 'Build and play', plan: 'Practise and plan', next: 'Next sticker', first: 'Start here',
+    album: (g, own) => own ? `My Grade ${g} albums` : `The Grade ${g} albums`, won: (n, a) => `${n} of ${a} stickers so far.`, full: 'Every album is full!', win: (s, m, c) => `${s} science lessons${c ? ', ' : ' and '}${m} maths chapters${c ? ` and ${c} coding lessons` : ''}, with a sticker to win in each one.`, coding: 'Coding & Robotics', play: 'Play, practise and plan', sci: 'Science', maths: 'Maths', openAll: n => `Open all ${n}`, build: 'Build and play', plan: 'Practise and plan', next: 'Next sticker', first: 'Start here',
     bld: (g, own) => own ? `My Grade ${g} building` : `The Grade ${g} building`, lit: (n, a) => n ? `${n} of ${a} rooms lit.` : 'Answer the questions in a lesson to light its room.', lits: (n, t, c, i, m) => `${m} maths, ${n} science${t ? `, ${t} technology` : ''}${i ? `, ${c} coding and ${i} AI` : ` and ${c} coding`} lessons, each with its own room.`, tech: 'Technology', code: 'Coding', rooms: n => `Open all ${n} rooms`, nextR: 'Next room', on: 'Carry on', cls: 'Classrooms', clsT: 'Lessons', clsW: 'Lessons and code', wrk: 'Workshop', wrkT: 'Code and build', std: 'Study room',
     state: { no: 'not earned yet', yes: 'earned', shiny: 'shiny', '': 'dark', half: 'started', lit: 'lit' }, subjects: g => `Grade ${g} subjects`,
     demo: ['See full albums', 'Back to the empty albums'], demoOn: 'An example of full albums.', demoR: ['See every room lit', 'Turn the lights off'], demoOnR: 'An example with every room lit.' },
@@ -33,7 +33,7 @@ const W = {
     theme: { dark: 'Donker', light: 'Lig', prism: 'Prisma' }, colours: t => 'Kleure: ' + t, terms: 'Bepalings', privacy: 'Privaatheid', contact: 'Kontak', hw: n => `Huiswerk (${n})`, lv: (l, x) => `Vlak ${l}, ${x} XP`, days: n => n + ' dae na mekaar',
     low: (n, g) => `Al ${n} hulpmiddels vir Graad ${g}`, all: g => g ? `Elke hulpmiddel vir Graad ${g}` : 'Elke hulpmiddel', only: g => `Net Graad ${g}`, count: (n, a) => n === a ? a + ' hulpmiddels' : `${n} van ${a} hulpmiddels`,
     fam: { '': 'Almal', sciences: 'Wetenskap en wiskunde', computing: 'Rekenaars', design: 'Ontwerp', engineering: 'Robotika en tegnologie', practice: 'Oefening', planning: 'Beplanning' }, curr: 'Kurrikulum', either: 'KABV of IEB', free: 'Gratis hulpmiddels', teach: 'Hulpbronne vir onderwysers', none: 'Geen hulpmiddel pas by hierdie keuses nie.', reset: 'Wys elke hulpmiddel',
-    album: (g, own) => own ? `My Graad ${g}-albums` : `Die Graad ${g}-albums`, won: (n, a) => `${n} van ${a} plakkers tot dusver.`, full: 'Albei albums is vol!', win: (s, m) => `${s} wetenskaplesse en ${m} wiskundehoofstukke, met ’n plakker om in elkeen te wen.`, sci: 'Wetenskap', maths: 'Wiskunde', openAll: n => `Wys al ${n}`, build: 'Bou en speel', plan: 'Oefen en beplan', next: 'Volgende plakker', first: 'Begin hier',
+    album: (g, own) => own ? `My Graad ${g}-albums` : `Die Graad ${g}-albums`, won: (n, a) => `${n} van ${a} plakkers tot dusver.`, full: 'Al die albums is vol!', win: (s, m, c) => `${s} wetenskaplesse${c ? ', ' : ' en '}${m} wiskundehoofstukke${c ? ` en ${c} koderingslesse` : ''}, met ’n plakker om in elkeen te wen.`, coding: 'Kodering en Robotika', play: 'Speel, oefen en beplan', sci: 'Wetenskap', maths: 'Wiskunde', openAll: n => `Wys al ${n}`, build: 'Bou en speel', plan: 'Oefen en beplan', next: 'Volgende plakker', first: 'Begin hier',
     bld: (g, own) => own ? `My Graad ${g}-gebou` : `Die Graad ${g}-gebou`, lit: (n, a) => n ? `${n} van ${a} kamers verlig.` : 'Beantwoord die vrae in ’n les om sy kamer te verlig.', lits: (n, t, c, i, m) => `${m} wiskunde-, ${n} wetenskap-${t ? `, ${t} tegnologie-` : ''}${i ? `, ${c} koderings- en ${i} KI-lesse` : ` en ${c} koderingslesse`}, elkeen met sy eie kamer.`, tech: 'Tegnologie', code: 'Kodering', rooms: n => `Wys al ${n} kamers`, nextR: 'Volgende kamer', on: 'Gaan voort', cls: 'Klaskamers', clsT: 'Lesse', clsW: 'Lesse en kodering', wrk: 'Werkswinkel', wrkT: 'Kodeer en bou', std: 'Studeerkamer',
     state: { no: 'nog nie verdien nie', yes: 'verdien', shiny: 'blink', '': 'donker', half: 'begin', lit: 'verlig' }, subjects: g => `Graad ${g}-vakke`,
     demo: ['Kyk na vol albums', 'Terug na die leë albums'], demoOn: '’n Voorbeeld van vol albums.', demoR: ['Kyk hoe al die kamers verlig lyk', 'Skakel die ligte af'], demoOnR: '’n Voorbeeld met elke kamer verlig.' }
@@ -44,6 +44,7 @@ const AF = {
   'ai-oracle': ['Hoe KI werk', 'Verstaan hoe KI werklik werk, leer om goeie opdragte te skryf, en gebruik KI eties vir studie, navorsing en take.', 'Gr 8–12'],
   'java-genie': ['Java-tekeninge', 'Leer Java deur te teken, met lusse en interaktiewe lesse. Skryf van dag een af regte programme en kyk hoe hulle op die skerm teken.', 'Gr 8–9'],
   'computer-codex': ['RTT, IT en Kodering', 'Die teorie vir Kodering en Robotika (Gr 7–9), en vir RTT en IT (Gr 10–12) in aparte KABV- en IEB-bane. 229 lesse, elk met ’n vasvra.', 'Gr 7–12, KABV en IEB'],
+  'coding-cauldron': ['Blokkodering', 'Kodeer met blokke: laat karakters praat, beweeg en antwoord, en skakel ligte en ’n gonser op ’n mikrobeheerder aan. Met Kodering en Robotika-lesse vir Graad 4, die eerste kwartaal.', 'Gr 4–6, KABV'],
   'web-wizard': ['Webbladbouer', 'Ontwerp webwerwe in HTML en CSS. Elke verandering verskyn dadelik in ’n voorskou. Geen bediener en geen opstelling nodig nie.', 'Gr 8–9'],
   'model-mage-cad': ['3D-ontwerp (CAD)', 'Ontwerp 3D-onderdele in die blaaier. Skets ’n vorm, trek dit uit tot ’n soliede voorwerp, sny gate en rond kante af, en voer dit dan uit vir 3D-drukwerk.', 'Gr 9–12, werk die beste op ’n rekenaar'],
   'model-mage': ['Stroombaan&shy;simuleerder', 'Bou stroombane op ’n virtuele broodbord, skakel hulle aan en meet hulle, en programmeer dan ’n mikrobeheerder met blokke of kode.', 'Gr 8–12, werk die beste op ’n rekenaar'],
@@ -88,18 +89,19 @@ const FILES = {
 const around = (l, i) => { const a = Math.max(0, Math.min((i < 0 ? 0 : i) - 2, l.length - 6)); return l.slice(a, a + 6); };
 function album() {
   const A = window.MLAlbum, d = A.read(), a = af();
-  const sci = [0, 1, 2, 3].flatMap(i => A.list(G, i)).map(x => ({ n: x[1], st: x[2], name: x[3 + a], href: A.href(G, x[0], a), s: A.state(A.best(G, x[0], d)), f: Math.min(.92, ((d[`ss:${G}:${x[0]}`] || {}).seen || []).length / 9) }));
+  const les = t => [0, 1, 2, 3].flatMap(i => A.list(G, i, t)).map(x => ({ n: x[1], st: x[2], name: x[3 + a], href: A.href(G, x[0], a, t), s: A.state(A.best(G, x[0], d, t)), f: Math.min(.92, ((d[`${t}:${G}:${x[0]}`] || {}).seen || []).length / 9) })), sci = les('ss'), code = les('cc');
   const ma = [0, 1, 2, 3].flatMap(i => A.chapters(G, i)).sort((x, y) => x[0] - y[0]).map(c => { const t = c[4], st = x => A.state(A.bestTopic(G, x, d)), s = A.chapterState(G, c, d), go = t.find(x => st(x) === 'no') || t.find(x => st(x) !== 'shiny') || t[0];
     return { n: c[0], st: c[1], name: c[2 + a], href: A.topicHref(G, go[0], a), s, f: t.some(x => ((d[`mm:${G}:${x[0]}`] || {}).seen || []).length) || t.some(x => st(x) !== 'no') ? .01 : 0, sl: s === 'no' && A.slices(G, c, d) }; });
-  const all = [...sci, ...ma], own = role === 'student' || (!role && all.some(x => x.f || x.s !== 'no')), won = all.filter(x => x.s !== 'no').length;
+  const all = [...sci, ...ma, ...code], own = role === 'student' || (!role && all.some(x => x.f || x.s !== 'no')), won = all.filter(x => x.s !== 'no').length;
   const one = x => { const v = own ? x : demo ? { s: 'yes', f: 1 } : { s: 'no', f: 0 }, img = A.sticker(x.st); return `<a class="s ${v.s === 'no' ? '' : 'won'}" href="${x.href}" style="--r:${x.n * 47 % 13 - 6}deg;--f:${v.f.toFixed(2)}${v.sl ? ';--sl:' + v.sl : ''}"><span class="pic"><img class="sh" src="${img}" alt=""><img class="co" src="${img}" alt=""></span><span class="t">${A.soft(x.name)}${own ? `<span class="vh">, ${w.state[v.s]}</span>` : ''}</span></a>`; };
-  const show = l => around(l, own ? l.findIndex(x => x.s === 'no') : 0).map(one).join('');
+  const show = (l, n = 6) => around(l, own ? l.findIndex(x => x.s === 'no') : 0).slice(0, n).map(one).join('');
   const tools = l => l.filter(k => inG(T[k])).map((k, i) => `<a class="s" href="${T[k].href}"><span class="pic stk" style="--r:${i * 5 % 9 - 4}deg">${O.full(k, T[k].color)}</span><span class="t">${name(T[k])}</span></a>`).join('');
   const page = (id, h, link, b) => `<section class="page ${id}"><svg class="art" viewBox="0 330 600 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A.SCENES[id]}</svg><h2>${h}${link}</h2><div class="st">${b}</div></section>`;
-  const nx = own ? sci.find(x => x.s === 'no') || ma.find(x => x.s === 'no') : sci[0];
-  return `<div class="hd"><div><h1>${w.album(G, own)}</h1><p>${!own ? demo ? w.demoOn : w.win(sci.length, ma.length) : won === all.length ? w.full : w.won(won, all.length)}</p>${own ? '' : `<button class="demo" type="button">${w.demo[demo]}</button>`}</div>${nx ? `<a class="go ${!own && demo ? 'col' : ''}" href="${nx.href}"><img src="${A.sticker(nx.st)}" alt=""><span>${own && won ? w.next : w.first}<b>${A.soft(nx.name)}</b></span></a>` : ''}</div><div id="ns"></div>
+  const nx = own ? sci.find(x => x.s === 'no') || ma.find(x => x.s === 'no') || code.find(x => x.s === 'no') : sci[0];
+  return `<div class="hd"><div><h1>${w.album(G, own)}</h1><p>${!own ? demo ? w.demoOn : w.win(sci.length, ma.length, code.length) : won === all.length ? w.full : w.won(won, all.length)}</p>${own ? '' : `<button class="demo" type="button">${w.demo[demo]}</button>`}</div>${nx ? `<a class="go ${!own && demo ? 'col' : ''}" href="${nx.href}"><img src="${A.sticker(nx.st)}" alt=""><span>${own && won ? w.next : w.first}<b>${A.soft(nx.name)}</b></span></a>` : ''}</div><div id="ns"></div>
   <div class="book">${page('life', w.sci, `<a href="/album.html?g=${G}">${w.openAll(sci.length)}</a>`, show(sci))}${page('num', w.maths, `<a href="/album.html?g=${G}&s=maths">${w.openAll(ma.length)}</a>`, show(ma))}
-  ${page('energy', w.build, '', tools(['spike-spellcaster', 'arena']))}${page('earth', w.plan, '', tools(['memory-mirror', 'test-tome', 'time-turner', 'timer-talisman']))}</div>`;
+  ${code.length ? page('c1', w.coding, `<a href="/album.html?g=${G}&s=code">${w.openAll(code.length)}</a>`, show(code, 5) + tools(['coding-cauldron'])) + page('earth', w.play, '', tools(['spike-spellcaster', 'arena', 'memory-mirror', 'test-tome', 'time-turner', 'timer-talisman']))
+    : page('energy', w.build, '', tools(['coding-cauldron', 'spike-spellcaster', 'arena'])) + page('earth', w.plan, '', tools(['memory-mirror', 'test-tome', 'time-turner', 'timer-talisman']))}</div>`;
 }
 
 /* ── Grades 7–9 ── */
@@ -179,7 +181,7 @@ async function progress(X) { // the learner's own topics, once per person
 }
 const synced = {};
 function results() {
-  if (window.MLResults) { MLResults.use('science-sage'); if (G > 6) { MLResults.use('computer-codex'); if (G > 7) MLResults.use('tech-tower'); } }
+  if (window.MLResults) { MLResults.use('science-sage'); MLResults.use('computer-codex'); if (G > 7) MLResults.use('tech-tower'); }
   const M = window.MagicLabAuth; if (G < 10 && window.MMResults && !synced[G] && M && M.isLoggedIn && M.isLoggedIn()) { synced[G] = 1; MMResults.sync(G); }
 }
 ['ml-album', 'ml-rooms'].forEach(n => document.addEventListener(n, () => { const l = root.dataset.look; if (G && l === look() && (l === 'album' || l === 'building') && window.MMResults) { /* the last of their files has loaded */ $('#nsbox').append(ns); out.innerHTML = l === 'album' ? album() : building(); $('#ns').replaceWith(ns); sky(); } }));
@@ -267,6 +269,7 @@ let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(sky
 window.MLLessonAf = ref => {
   const [t, g, ...k] = ref.split(':'), key = k.join(':');
   if (t === 'ss' && window.ML_ALBUM && ML_ALBUM[g]) { const x = ML_ALBUM[g].flat().find(x => x[0] === key); return x && x[4]; }
+  if (t === 'cc' && window.ML_ALBUM_CODE && ML_ALBUM_CODE[g]) { const x = ML_ALBUM_CODE[g].flat().find(x => x[0] === key); return x && x[4]; }
   if (t === 'mm' && window.ML_ALBUM_MATHS && ML_ALBUM_MATHS[g]) { const x = MLAlbum.topic(g, +key); return x && x.topic[2]; }
   if (t === 'ss' && window.ML_ROOMS && ML_ROOMS[g]) { const x = ML_ROOMS[g].flat().find(x => x[0] === key); return x && x[2]; }
   if (t === 'tt' && window.ML_TECH && ML_TECH[g]) { const x = ML_TECH[g].flat().find(x => x[0] === key); return x && x[2]; }

@@ -27,6 +27,56 @@
 window.ML_LESSON_CATALOG = {
   "computer-codex": [
     {
+      "group": "Coding & Robotics · Grade 4, Term 1",
+      "lessons": [
+        {
+          "value": "Phones and Tablets",
+          "label": "Phones and Tablets",
+          "ref": "cc:4:devices/phones-and-tablets"
+        },
+        {
+          "value": "Make Your Text Look Good",
+          "label": "Make Your Text Look Good",
+          "ref": "cc:4:apps/format-your-text"
+        },
+        {
+          "value": "Draw with Lines",
+          "label": "Draw with Lines",
+          "ref": "cc:4:apps/draw-with-lines"
+        },
+        {
+          "value": "Meet the Stage",
+          "label": "Meet the Stage",
+          "ref": "cc:4:coding/meet-the-stage"
+        },
+        {
+          "value": "Ask, Remember, Answer",
+          "label": "Ask, Remember, Answer",
+          "ref": "cc:4:coding/ask-and-join"
+        },
+        {
+          "value": "Variables That Count",
+          "label": "Variables That Count",
+          "ref": "cc:4:coding/number-variables"
+        },
+        {
+          "value": "Meet the Microcontroller",
+          "label": "Meet the Microcontroller",
+          "ref": "cc:4:robotics/meet-the-microcontroller"
+        },
+        {
+          "value": "Lights and Buzzers",
+          "label": "Lights and Buzzers",
+          "ref": "cc:4:robotics/lights-and-buzzers"
+        },
+        {
+          "value": "Project: What Is the Problem?",
+          "label": "Project: What Is the Problem?",
+          "ref": "cc:4:robotics/project-the-problem"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {
