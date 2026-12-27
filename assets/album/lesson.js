@@ -102,7 +102,7 @@ function maths(ref, g, id) {
       big.style.setProperty('--slices', A.slices(g, c, d)); big.className = big.className.replace(/\b(no|yes|shiny)\b/g, '').trim() + ' ' + st;
       if (/practice/.test(o.id)) return !tried ? w.mPractice(state(A.bestTopic(g, t, d)), a, b, n, left) : tried[0] / n < EARN ? w.mMiss(...tried, a) : st === 'shiny' ? w.mShiny(...tried) : left ? w.mGot(...tried, left) : w.mFull(...tried);
       if (/workbook/.test(o.id)) return w.workbook; if (/answerKey/.test(o.id)) return w.answers;
-      return ((o.parts[o.part] || {}).nodes || []).some(x => x.matches('.g4-sim')) ? w.explore : t[4 + af];
+      return ((o.parts[o.part] || {}).nodes || []).some(x => x.matches('.g4-sim')) ? w.explore : o.example ? ['Follow the steps of this example.', 'Volg die stappe van hierdie voorbeeld.'][af] : t[4 + af]; // the topic's own sentence has other numbers
     }
   };
 }
