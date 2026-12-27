@@ -3,7 +3,9 @@
  *   CK.lab(id, { missions: [...] })     the coding stage with goals that check themselves (coding-cauldron/stage.js); it loads when it is first seen
  *   CK.stage({ back, vars, sprites: [[id, sticker, name, x, y, size, scripts]] }), CK.board({ leds, buzzer, rgb, look, code })   a project to start from
  *   CK.fig({ name: () => CK.prog(script, script…) })   blocks as a picture in the lesson text, in the words of the page's language
- *   CK.editor(id, o, T), CK.cad(id, o, T), CK.wires(id, o, T)   a small text editor, a line tool, and a breadboard to wire up
+ *   CK.editor(id, o, T), CK.cad(id, o, T), CK.wires(id, o, T)   a small text editor, a drawing program (line, circle, rectangle), and a breadboard to wire up
+ *   CK.sheet(id, o, T), CK.sheetPic(cells, cols, rows, marked)   a small spreadsheet with formulas and a bar chart, and a picture of one
+ *   CK.plan(shapes, cols, rows, aria), CK.match(shapes, model)   a drawing on a grid, and which parts of it the learner has drawn
  */
 (function () {
   'use strict';
@@ -16,7 +18,7 @@
 .ck-s{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:100%}.ck-b{color:#fff;font-weight:700;font-size:17px;line-height:1.25;border-radius:5px;padding:7px 12px;display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;max-width:100%}
 .ck-hat{border-radius:16px 16px 5px 5px;padding-top:11px}.ck-c{border-radius:6px;padding:0 0 12px;max-width:100%}.ck-c>.ck-b{background:none!important}.ck-c>.ck-s{margin-left:14px;min-height:16px;min-width:60px;background:var(--ck-in,#0d1016);border-radius:5px 0 0 5px;padding:2px}
 .ck-v{border-radius:99px;padding:3px 11px;color:#fff;display:inline-flex;flex-wrap:wrap;gap:3px 6px;align-items:center;border:1.5px solid rgba(255,255,255,.35)}.ck-v.q{border-radius:9px}.ck-i{background:#fff;color:#14151c;border-radius:99px;padding:2px 10px;min-width:26px;min-height:1.6em;text-align:center}.ck-m{border:1.5px solid rgba(255,255,255,.55);border-radius:6px;padding:1px 8px}
-.ck-flag{width:20px;height:20px}
+.g7-sort .e:has(>svg[data-wide]){width:100%}.g7-sort .e>svg[data-wide]{height:auto!important}.ck-prog .ck-b .ck-flag{width:20px!important;height:20px;flex:none}
 .lesson-body .stage[data-fig]:has(.ck-prog){padding:14px}
 .ck-box{display:flex;flex-direction:column;gap:14px}.ck-page{background:#fff;color:#111827;border-radius:10px;padding:22px 24px;min-height:250px;font-size:20px;line-height:1.6;cursor:text}.ck-line{min-height:1.6em}.ck-w{cursor:pointer;border-radius:3px}.ck-w:focus-visible{outline:3px solid #1d4ed8}.ck-w.on{background:#b6d4fe}
 .ck-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ck-bar button,.ck-bar select,.ck-in{font:700 17px/1 var(--fd,sans-serif);min-height:44px;min-width:44px;border:0;border-radius:10px;background:#343848;color:#f4f1e8;padding:0 12px;cursor:pointer}.ck-bar button:hover{background:#454a5e}.ck-bar button[aria-pressed=true]{background:#ffd23f;color:#14151c}.ck-bar :is(button,select):focus-visible,.ck-in:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
@@ -27,12 +29,17 @@
 [data-theme=light] .ck-bar button,[data-theme=light] .ck-bar select,[data-theme=light] .ck-in{background:#e0d6bd;color:#14151c}[data-theme=light] .ck-bar button:hover{background:#d2c6a6}[data-theme=light] .ck-bar button[aria-pressed=true]{background:#14151c;color:#fdf8ec}[data-theme=light] .ck-todo li.ok{color:#14612d}
 .ck-pick{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));font-size:18px}.ck-pick .g7-opts{margin-top:8px}.ck-pick button[aria-pressed=true]{background:#ffd23f!important;color:#14151c!important;border-color:#ffd23f!important}
 [data-theme=light] .stage:has(>svg){background:none!important;border-color:transparent!important}
+.ck-sheet{overflow-x:auto;border-radius:10px;background:#fff}.ck-sheet table{border-collapse:collapse;width:100%;color:#111827;font:500 18px/1.3 Arial,Helvetica,sans-serif;table-layout:fixed;min-width:calc(38px + var(--n)*74px)}.ck-sheet :is(th,td){border:1px solid #c9ced8;height:44px;padding:4px 8px;overflow:hidden;overflow-wrap:anywhere}.ck-sheet th{background:#e6e9ef;color:#1f2937;font-weight:700;text-align:center;padding:0}.ck-sheet tr>:first-child{width:38px}
+.ck-sheet th button{all:unset;display:grid;place-items:center;width:100%;min-height:42px;cursor:pointer}.ck-sheet th.hot{background:#ffd23f}.ck-sheet td{cursor:cell;text-align:left}.ck-sheet td.num{text-align:right}.ck-sheet td.err{color:#b3261e;font-weight:700}.ck-sheet td.bd{outline:2.5px solid #111827;outline-offset:-1px}.ck-sheet td.on{background:#dbeafe}.ck-sheet td.main{box-shadow:inset 0 0 0 3px #1d4ed8}.ck-sheet :is(td,th button):focus-visible{outline:3px solid #1d4ed8;outline-offset:-3px}
+.ck-fx{display:flex;gap:8px;align-items:center}.ck-fx b{min-width:52px;min-height:44px;display:grid;place-items:center;border-radius:10px;background:#ffd23f;color:#14151c;font-size:18px;padding:0 8px}.ck-fx .ck-in{font-size:19px}.ck-fx button{font:700 17px/1 var(--fd,sans-serif);min-height:44px;border:0;border-radius:10px;background:#343848;color:#f4f1e8;padding:0 14px;cursor:pointer}.ck-fx button:hover{background:#454a5e}[data-theme=light] .ck-fx button{background:#e0d6bd;color:#14151c}[data-theme=light] .ck-fx button:hover{background:#d2c6a6}.ck-fx button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ck-chart{background:#fff;border-radius:10px;padding:8px}.ck-chart svg{display:block;width:100%;max-width:560px;margin:0 auto}.ck-shot{max-width:460px;margin:0 auto;pointer-events:none}.ck-two{display:grid;gap:14px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}.ck-two svg{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:10px}
 .vh-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ck-wire{cursor:pointer}.ck-wire:focus-visible{outline:none}.ck-wire:focus-visible circle{stroke:#fff;stroke-width:5}`;
   document.head.appendChild(css);
 
   /* ── blocks as a picture ── */
   const VALS = /^(op_|se_(answer|touch|key|mx|my|down|timer)|mo_(x|y|dirv)$|lo_sizev|va_get)/;
+  const known = (list, v) => (Array.isArray(B.M[list]) ? B.M[list] : []).find(q => q[0] === v); // in the language of the page: the pictures are drawn before the first lab sets the language of the blocks
   function one([type, o = {}]) {
     const r = B.LIST.find(x => x[0] === type), args = r.slice(5).map(a => /^([A-Z]+)([#"?{=$!])([\s\S]*)$/.exec(a)), inner = [];
     let h = esc(r[AF ? 4 : 3]).replace(/%(\d)/g, (_, n) => {
@@ -40,7 +47,7 @@
       if (k === '!') return '<svg class="ck-flag" viewBox="0 0 24 24" role="img" aria-label="' + W('green flag', 'groen vlag') + '"><path d="M5 2v20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6 3c5-2 8 3 14 1v9c-6 2-9-3-14-1z" fill="#5ee07c" stroke="#fff" stroke-width="1.4"/></svg>';
       if (k === '{') { inner.push(v || []); return '\u0000'; }
       if (k === '$') return type === 'va_get' ? esc(v) : `<span class="ck-m">${esc(v)}</span>`;
-      if (k === '=') return `<span class="ck-m">${esc(list === 'pin' ? pin(v) : (B.M[list] && B.word(list, v) !== v) || !/^(touch|place|thing)$/.test(list) ? B.word(list, v) : B.M[v] ? B.M[v][AF ? 2 : 1] : o.name || v)}</span>`;
+      if (k === '=') return `<span class="ck-m">${esc(list === 'pin' ? pin(v) : known(list, v) ? known(list, v)[AF ? 2 : 1] : B.M[v] && /^(touch|place|thing)$/.test(list) ? B.M[v][AF ? 2 : 1] : o.name || v)}</span>`;
       return Array.isArray(v) ? one(v) : v == null ? `<span class="ck-i"></span>` : `<span class="ck-i">${esc(String(v)).replace(/ $/, '&nbsp;')}</span>`;
     });
     if (VALS.test(type)) return `<span class="ck-v${/^(op_(gt|lt|eq|and|or|not)|se_(touch|key|down))/.test(type) ? ' q' : ''}" style="background:${COL[type]}">${h}</span>`;
@@ -95,25 +102,97 @@
     function start() { lines = o.lines.map(mk); items = []; sel = null; was = false; say('info', T.edStart); draw(); } start();
   }
 
-  /* ── a line tool ── tap where the line starts, then where it ends (or drag). o: { todo, check(lines, saved) → [true…] }, lines: [[x, y, X, Y]] in blocks */
+  /* ── a drawing program ── tap where a shape starts, then where it ends (or drag). o: { tools: ['line', 'circle', 'rect'], todo, check(lines, saved, shapes) → [true…] }
+     lines: [[x, y, X, Y]] in blocks; shapes: [['line' | 'circle' | 'rect', x, y, X, Y]], a circle from its centre to its edge, a rectangle from corner to corner.
+     The words of the tools: T.cdK = { circle: [name, how to start, how to end], … } */
+  const U = 32, shape = ([k, x, y, X, Y], c, w) => { const at = `fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`; return k === 'circle' ? `<circle cx="${x * U}" cy="${y * U}" r="${Math.hypot(X - x, Y - y) * U}" ${at}/>` : k === 'rect' ? `<rect x="${Math.min(x, X) * U}" y="${Math.min(y, Y) * U}" width="${Math.abs(X - x) * U}" height="${Math.abs(Y - y) * U}" ${at}/>` : `<path d="M${x * U} ${y * U}L${X * U} ${Y * U}" ${at}/>`; };
+  const paper = (nx, ny) => { let g = ''; for (let x = 1; x < nx; x++) g += `M${x * U} 0V${ny * U}`; for (let y = 1; y < ny; y++) g += `M0 ${y * U}H${nx * U}`; return `<rect width="${nx * U}" height="${ny * U}" fill="#fbfdff"/><path d="${g}" stroke="#cfe0f2" stroke-width="1.5"/>`; };
+  const plan = (list, nx, ny, aria) => `<svg viewBox="0 0 ${nx * U} ${ny * U}" role="img" aria-label="${aria}" data-ml-no-theme>${paper(nx, ny)}${list.map(s => shape(s, '#12305c', 5)).join('')}</svg>`;
+  /* Which parts of the model are there? The drawing may stand anywhere on the grid, so the best place for the model is looked for. */
+  function match(list, model) {
+    const n = ([k, x, y, X, Y]) => k === 'circle' ? [k, x, y, Math.hypot(X - x, Y - y)] : k === 'rect' ? [k, Math.min(x, X), Math.min(y, Y), Math.abs(X - x), Math.abs(Y - y)] : (x < X || (x === X && y < Y)) ? [k, x, y, X - x, Y - y] : [k, X, Y, x - X, y - Y];
+    const A = list.map(n), M = model.map(n), size = (a, m) => a[0] === m[0] && Math.abs(a[3] - m[3]) < .3 && (a[4] == null || a[4] === m[4]); let best = M.map(() => false), top = 0;
+    A.forEach(a => M.forEach(m => { if (!size(a, m)) return; const dx = a[1] - m[1], dy = a[2] - m[2], ok = M.map(q => A.some(p => size(p, q) && p[1] - q[1] === dx && p[2] - q[2] === dy)), c = ok.filter(Boolean).length; if (c > top) { top = c; best = ok; } })); return best;
+  }
   function cad(id, o, T) {
-    const root = $(id), NX = 20, NY = 13, U = 32; let L = [], from = null, over = null, saved = '', was = false;
-    root.className = 'ck-box ck-cad'; root.innerHTML = `<div class="ck-bar" role="toolbar" aria-label="${T.cdBar}"><button type="button" data-d="new">${T.cdNew}</button><button type="button" aria-pressed="true">${T.cdLine}</button><button type="button" data-d="undo">${T.cdUndo}</button><span class="ck-gap"></span><input class="ck-in" type="text" maxlength="24" value="${T.cdName}" aria-label="${T.cdFile}"><button type="button" data-d="save">${T.cdSave}</button></div>
+    const root = $(id), NX = 20, NY = 13, tools = o.tools || ['line'], K = k => (T.cdK || {})[k] || [T.cdLine, T.cdStart, T.cdTo]; let L = [], from = null, over = null, saved = '', was = false, tool = tools[0];
+    root.className = 'ck-box ck-cad'; root.innerHTML = `<div class="ck-bar" role="toolbar" aria-label="${T.cdBar}"><button type="button" data-d="new">${T.cdNew}</button>${tools.map(k => `<button type="button" data-tool="${k}" aria-pressed="${k === tool}">${K(k)[0]}</button>`).join('')}<button type="button" data-d="undo">${T.cdUndo}</button><span class="ck-gap"></span><input class="ck-in" type="text" maxlength="24" value="${T.cdName}" aria-label="${T.cdFile}"><button type="button" data-d="save">${T.cdSave}</button></div>
       <svg viewBox="0 0 ${NX * U} ${NY * U}" tabindex="0" role="application" aria-label="${T.cdAria}" data-ml-no-theme></svg><div class="s-fb info" aria-live="polite"></div><ul class="ck-todo"></ul>`;
     const svg = root.querySelector('svg'), fb = root.querySelector('.s-fb'), name = root.querySelector('input'), say = (c, h) => { fb.className = 's-fb ' + c; fb.innerHTML = h; }; let cur = [4, 8];
-    const at = e => { const r = svg.getBoundingClientRect(), k = (v, n) => Math.max(1, Math.min(n - 1, Math.round(v))); return [k((e.clientX - r.left) / r.width * NX, NX), k((e.clientY - r.top) / r.height * NY, NY)]; }, ln = (l, c, w) => `<path d="M${l[0] * U} ${l[1] * U}L${l[2] * U} ${l[3] * U}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`, dot = (p, r, c) => `<circle cx="${p[0] * U}" cy="${p[1] * U}" r="${r}" fill="${c}"/>`;
+    const at = e => { const r = svg.getBoundingClientRect(), k = (v, n) => Math.max(1, Math.min(n - 1, Math.round(v))); return [k((e.clientX - r.left) / r.width * NX, NX), k((e.clientY - r.top) / r.height * NY, NY)]; }, dot = (p, r, c) => `<circle cx="${p[0] * U}" cy="${p[1] * U}" r="${r}" fill="${c}"/>`;
+    const size = (a, b) => tool === 'rect' ? T.cdBy(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) : T.cdLen(Math.hypot(b[0] - a[0], b[1] - a[1]));
     function draw() {
-      let g = ''; for (let x = 1; x < NX; x++) g += `M${x * U} 0V${NY * U}`; for (let y = 1; y < NY; y++) g += `M0 ${y * U}H${NX * U}`;
-      const len = from && over ? Math.hypot(over[0] - from[0], over[1] - from[1]) : 0;
-      svg.innerHTML = `<rect width="${NX * U}" height="${NY * U}" fill="#fbfdff"/><path d="${g}" stroke="#cfe0f2" stroke-width="1.5"/>` + L.map(l => ln(l, '#12305c', 5)).join('') + (from ? (over ? ln([...from, ...over], '#d97706', 4) : '') + dot(from, 8, '#d97706') : '') + (over ? dot(over, 6, '#d97706') : '') + (len ? `<g transform="translate(${Math.min(NX * U - 90, over[0] * U + 14)} ${Math.max(30, over[1] * U - 12)})"><rect x="-4" y="-22" width="${T.cdLen(len).length * 10 + 14}" height="30" rx="6" fill="#12305c"/><text x="3" y="0" font-size="18" font-weight="700" fill="#fff">${T.cdLen(len)}</text></g>` : '');
-      const ok = o.check(L, saved); todo(root.querySelector('.ck-todo'), o.todo, ok); if (ok.every(Boolean)) { if (!was) { was = true; say('good', T.cdDone); } } else was = false;
+      const some = from && over && (over[0] !== from[0] || over[1] !== from[1]), t = some ? size(from, over) : '';
+      svg.innerHTML = paper(NX, NY) + L.map(l => shape(l, '#12305c', 5)).join('') + (from ? (some ? shape([tool, ...from, ...over], '#d97706', 4) : '') + dot(from, 8, '#d97706') : '') + (over ? dot(over, 6, '#d97706') : '') + (some ? `<g transform="translate(${Math.min(NX * U - t.length * 10 - 16, over[0] * U + 14)} ${Math.max(30, over[1] * U - 12)})"><rect x="-4" y="-22" width="${t.length * 10 + 14}" height="30" rx="6" fill="#12305c"/><text x="3" y="0" font-size="18" font-weight="700" fill="#fff">${t}</text></g>` : '');
+      const ok = o.check(L.filter(l => l[0] === 'line').map(l => l.slice(1)), saved, L); todo(root.querySelector('.ck-todo'), o.todo, ok); if (ok.every(Boolean)) { if (!was) { was = true; say('good', o.done || T.cdDone); } } else was = false;
     }
-    function put(p) { if (!from) { from = p; say('info', T.cdTo); } else if (p[0] !== from[0] || p[1] !== from[1]) { const n = Math.hypot(p[0] - from[0], p[1] - from[1]); L.push([...from, ...p]); from = null; saved = ''; say('info', T.cdMade(T.cdLen(n))); } draw(); }
+    function put(p) {
+      if (!from) { from = p; say('info', K(tool)[2]); } else if (p[0] !== from[0] || p[1] !== from[1]) {
+        const r = Math.hypot(p[0] - from[0], p[1] - from[1]);
+        if (tool === 'rect' && (p[0] === from[0] || p[1] === from[1])) say('bad', T.cdFlat); else if (tool === 'circle' && (from[0] - r < 0 || from[1] - r < 0 || from[0] + r > NX || from[1] + r > NY)) say('bad', T.cdBig);
+        else { const t = size(from, p); L.push([tool, ...from, ...p]); from = null; saved = ''; say('info', T.cdMade(t, tool)); }
+      } draw(); }
     let down = null; svg.addEventListener('pointerdown', e => { e.preventDefault(); svg.focus({ preventScroll: true }); over = at(e); down = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); put(over); }); svg.addEventListener('pointermove', e => { over = at(e); draw(); });
     svg.addEventListener('pointerup', e => { over = at(e); if (down && from && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 14) put(over); down = null; if (e.pointerType !== 'mouse') over = null; draw(); }); svg.addEventListener('pointerleave', () => { if (!down) { over = null; draw(); } });
     svg.addEventListener('keydown', e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m) { e.preventDefault(); cur = [Math.max(1, Math.min(NX - 1, cur[0] + m[0])), Math.max(1, Math.min(NY - 1, cur[1] + m[1]))]; over = cur; draw(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); over = cur; put(cur); } else if (e.key === 'Escape') { from = null; draw(); } });
-    root.addEventListener('click', e => { const d = e.target.dataset && e.target.dataset.d; if (!d) return; if (d === 'new') { L = []; from = null; saved = ''; name.value = T.cdName; say('info', T.cdStart); } if (d === 'undo') { if (from) from = null; else L.pop(); say('info', T.cdUndone); } if (d === 'save') { const n = name.value.trim(); if (!L.length) say('bad', T.cdEmpty); else if (n.length < 3 || n === T.cdName) { say('bad', T.cdBad); name.focus(); } else { saved = n; say('good', T.cdSaved(esc(n))); } } draw(); });
-    say('info', T.cdStart); draw();
+    root.addEventListener('click', e => { const b = e.target.closest('button'), d = b && b.dataset.d; if (!b) return; if (b.dataset.tool) { tool = b.dataset.tool; from = null; root.querySelectorAll('[data-tool]').forEach(x => x.setAttribute('aria-pressed', x === b)); say('info', K(tool)[1]); }
+      if (d === 'new') { L = []; from = null; saved = ''; name.value = T.cdName; say('info', K(tool)[1]); } if (d === 'undo') { if (from) from = null; else L.pop(); saved = ''; say('info', T.cdUndone); } if (d === 'save') { const n = name.value.trim(); if (!L.length) say('bad', T.cdEmpty); else if (n.length < 3 || n === T.cdName) { say('bad', T.cdBad); name.focus(); } else { saved = n; say('good', T.cdSaved(esc(n))); } } draw(); });
+    say('info', K(tool)[1]); draw();
+  }
+
+  /* ── a small spreadsheet ── tap a cell, type in the bar, press Enter. A formula can add, subtract, multiply and divide cells and numbers; while a formula is being typed, a tap on a cell puts its name in.
+     o: { cols, rows, cells: { A1: 'text' }, look: true for the toolbar, chart: { names: 'A2:A5', nums: 'B2:B5', title }, todo, check(s) → [true…], tell(ref, s) → a message or nothing }
+     s: { raw(ref), val(ref), style(ref), refs('A2:B5') } */
+  const LET = 'ABCDEFGH', span = r => { const [a, b = a] = r.split(':'), out = []; for (let y = +a.slice(1); y <= +b.slice(1); y++) for (let x = LET.indexOf(a[0]); x <= LET.indexOf(b[0]); x++) out.push(LET[x] + y); return out; };
+  const plain = t => /^-?\d+([.,]\d+)?$/.test(t) ? +t.replace(',', '.') : null, show = v => typeof v === 'number' ? String(+v.toFixed(6)).replace('.', AF ? ',' : '.') : v;
+  function work(cells, ref, seen = []) {
+    const t = String((cells[ref] || {}).v == null ? '' : cells[ref].v).trim(); if (!t) return ''; if (t[0] !== '=') { const n = plain(t); return n == null ? t : n; }
+    if (seen.includes(ref)) return '#REF!'; const m = t.slice(1).toUpperCase().replace(/[−–]/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, ''); if (!/^([A-H]\d+|\d+([.,]\d+)?)([+\-*/]([A-H]\d+|\d+([.,]\d+)?))*$/.test(m)) return '#NAME?';
+    const bits = m.split(/([+\-*/])/), vals = []; for (let i = 0; i < bits.length; i += 2) { const n = plain(bits[i]), v = n == null ? work(cells, bits[i], [...seen, ref]) : n; if (typeof v === 'string' && v[0] === '#') return v; if (v !== '' && typeof v !== 'number') return '#VALUE!'; vals.push(v || 0); }
+    const ops = bits.filter((_, i) => i % 2); for (let i = 0; i < ops.length;) if (ops[i] === '*' || ops[i] === '/') { if (ops[i] === '/' && !vals[i + 1]) return '#DIV/0!'; vals.splice(i, 2, ops[i] === '*' ? vals[i] * vals[i + 1] : vals[i] / vals[i + 1]); ops.splice(i, 1); } else i++;
+    return ops.reduce((a, op, i) => op === '+' ? a + vals[i + 1] : a - vals[i + 1], vals[0]);
+  }
+  const FACE = [['Arial, Helvetica, sans-serif', 'Arial'], ['Georgia, "Times New Roman", serif', 'Georgia'], ['"Comic Sans MS", "Chelsea Market", cursive', 'Comic Sans']], INK = [['#111827', 'black', 'swart'], ['#c02626', 'red', 'rooi'], ['#1d4ed8', 'blue', 'blou'], ['#15803d', 'green', 'groen']];
+  const cellCss = (s = {}) => [s.f ? 'font-family:' + FACE[s.f][0].replace(/"/g, '&quot;') : '', s.z ? `font-size:${s.z}px` : '', s.b ? 'font-weight:700' : '', s.c ? 'color:' + s.c : '', s.al ? 'text-align:' + s.al : ''].filter(Boolean).join(';');
+  const cells0 = c => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Array.isArray(v) ? { v: v[0], s: { ...v[1] } } : { v: String(v), s: {} }]));
+  function sheetPic(given, cols, rows, hot = [], label = '') { // hot: the cells to mark; a heading is marked when its whole name is given, 'A' or '1'
+    const c = cells0(given); let h = `<table role="img" aria-label="${label}"><tr><th></th>${[...LET.slice(0, cols)].map(l => `<th class="${hot.includes(l) ? 'hot' : ''}">${l}</th>`).join('')}</tr>`;
+    for (let y = 1; y <= rows; y++) h += `<tr><th class="${hot.includes(String(y)) ? 'hot' : ''}">${y}</th>` + [...LET.slice(0, cols)].map(l => { const v = work(c, l + y), on = hot.includes(l + y); return `<td class="${typeof v === 'number' ? 'num ' : ''}${on ? 'on main' : hot.includes(l) || hot.includes(String(y)) ? 'on' : ''}${(c[l + y] || { s: {} }).s.bd ? ' bd' : ''}" style="${cellCss((c[l + y] || {}).s)}">${esc(show(v))}</td>`; }).join('') + '</tr>'; return `<div class="ck-sheet ck-shot" style="--n:${cols}" data-ml-no-theme>${h}</table></div>`;
+  }
+  function bars(names, nums, title, aria) {
+    const vals = nums.map(v => typeof v === 'number' && v > 0 ? v : 0), top = Math.max(1, ...vals), step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 5000, 1e4, 1e5, 1e6].find(s => top / s <= 5) || top, max = Math.ceil(top / step) * step, w = 400 / names.length, Y = v => 200 - v / max * 150, COLS = ['#2f6fd0', '#d97706', '#15803d', '#a8328f', '#b3262e', '#0b7566'];
+    let g = ''; for (let v = 0; v <= max; v += step) g += `<path d="M66 ${Y(v)}H480" stroke="#d5dae3" stroke-width="1.5"/><text x="58" y="${Y(v) + 6}" font-size="16" text-anchor="end" fill="#1f2937">${v}</text>`;
+    return `<svg viewBox="0 0 490 236" role="img" aria-label="${aria}" font-family="Arial,sans-serif"><text x="270" y="26" font-size="19" font-weight="700" text-anchor="middle" fill="#111827">${title}</text>${g}${vals.map((v, i) => `<rect x="${72 + i * w + w * .15}" y="${Y(v)}" width="${w * .7}" height="${200 - Y(v)}" fill="${COLS[i % 6]}"/><text x="${72 + i * w + w / 2}" y="224" font-size="17" text-anchor="middle" fill="#111827">${esc(names[i])}</text>`).join('')}<path d="M66 50V200H480" stroke="#111827" stroke-width="2.5" fill="none"/></svg>`;
+  }
+  function sheet(id, o, T) {
+    const root = $(id); let cells, sel, main, dirty = false, was = false;
+    root.className = 'ck-box'; root.innerHTML = (o.look ? `<div class="ck-bar" role="toolbar" aria-label="${T.shBar}"><select data-k="f" aria-label="${T.shFont}">${FACE.map((f, i) => `<option value="${i}">${f[1]}</option>`).join('')}</select><select data-k="z" aria-label="${T.shSize}">${[14, 18, 22, 28].map(z => `<option>${z}</option>`).join('')}</select><button type="button" data-k="b" aria-label="${T.shB}" title="${T.shB}"><b>B</b></button><button type="button" data-k="bd">${T.shBd}</button><span class="ck-gap"></span>${INK.map(c => `<button type="button" class="dot" data-c="${c[0]}" aria-label="${c[AF ? 2 : 1]}" title="${c[AF ? 2 : 1]}"><i style="background:${c[0]}"></i></button>`).join('')}<span class="ck-gap"></span>${[['left', 'M4 6h16M4 10h10M4 14h16M4 18h10', T.shL], ['center', 'M4 6h16M7 10h10M4 14h16M7 18h10', T.shC], ['right', 'M4 6h16M10 10h10M4 14h16M10 18h10', T.shR]].map(x => `<button type="button" data-a="${x[0]}" aria-label="${x[2]}" title="${x[2]}"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${x[1]}"/></svg></button>`).join('')}</div>` : '') +
+      `<form class="ck-fx"><b aria-hidden="true"></b><input class="ck-in" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${T.shType}"><button type="submit">Enter</button></form><div class="ck-sheet" style="--n:${o.cols}" data-ml-no-theme></div>${o.chart ? '<div class="ck-chart" data-ml-no-theme></div>' : ''}<ul class="ck-todo"></ul><div class="s-fb info" aria-live="polite"></div><div class="row"><button type="button" class="btn" data-new>${T.shNew}</button></div>`;
+    const q = s => root.querySelector(s), box = q('.ck-sheet'), inp = q('.ck-in'), fb = q('.s-fb'), say = (c, h) => { fb.className = 's-fb ' + c; fb.innerHTML = h; }, all = LET[0] + '1:' + LET[o.cols - 1] + o.rows;
+    const s = { raw: r => ((cells[r] || {}).v || '').trim(), val: r => work(cells, r), style: r => (cells[r] || {}).s || {}, refs: span }, cell = r => cells[r] = cells[r] || { v: '', s: {} };
+    function draw(keep) {
+      const hot = new Set(sel); let h = `<table role="grid" aria-label="${T.shAria}"><tr><th><button type="button" data-all="${all}" aria-label="${T.shAll}">◢</button></th>${[...LET.slice(0, o.cols)].map(l => `<th class="${l === main[0] ? 'hot' : ''}"><button type="button" data-all="${l}1:${l}${o.rows}" aria-label="${T.shCol(l)}">${l}</button></th>`).join('')}</tr>`;
+      for (let y = 1; y <= o.rows; y++) h += `<tr><th class="${y === +main.slice(1) ? 'hot' : ''}"><button type="button" data-all="A${y}:${LET[o.cols - 1]}${y}" aria-label="${T.shRow(y)}">${y}</button></th>` + [...LET.slice(0, o.cols)].map(l => { const r = l + y, v = s.val(r), t = s.style(r), bad = typeof v === 'string' && /^#[A-Z/0]+[?!]$/.test(v); return `<td data-r="${r}" role="gridcell" tabindex="${r === main ? 0 : -1}" aria-label="${r}: ${esc(show(v)) || T.shEmpty}" class="${typeof v === 'number' ? 'num' : ''}${bad ? ' err' : ''}${t.bd ? ' bd' : ''}${hot.has(r) ? ' on' : ''}${r === main ? ' main' : ''}" style="${cellCss(t)}">${esc(show(v))}</td>`; }).join('') + '</tr>';
+      const left = box.scrollLeft; box.innerHTML = h + '</table>'; box.scrollLeft = left; q('.ck-fx b').textContent = main; inp.setAttribute('aria-label', T.shCell(main)); if (!keep) { inp.value = (cells[main] || {}).v || ''; dirty = false; }
+      const every = f => sel.every(r => f(s.style(r))); root.querySelectorAll('[data-k]').forEach(b => { const k = b.dataset.k; if (b.tagName === 'SELECT') b.value = s.style(main)[k] || (k === 'f' ? 0 : 18); else b.setAttribute('aria-pressed', every(x => x[k])); }); root.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', every(x => (x.c || '#111827') === b.dataset.c))); root.querySelectorAll('[data-a]').forEach(b => b.setAttribute('aria-pressed', every(x => x.al === b.dataset.a)));
+      if (o.chart) { const n = span(o.chart.names).map(r => show(s.val(r))), v = span(o.chart.nums).map(s.val); q('.ck-chart').innerHTML = bars(n, v, o.chart.title, o.chart.title + '. ' + n.map((x, i) => x + ': ' + (show(v[i]) || 0)).join(', ')); }
+      const ok = o.check(s); todo(q('.ck-todo'), o.todo, ok); if (ok.every(Boolean) && !was) { was = true; say('good', o.done); } else if (!ok.every(Boolean)) was = false;
+    }
+    function commit() {
+      if (!dirty) return; dirty = false; const t = inp.value.trim(); cell(main).v = t; const v = s.val(main);
+      if (/^[A-H]\d+\s*[+\-−*/]/i.test(t)) say('bad', T.shEq); else if (v === '#REF!') say('bad', T.shSelf); else if (v === '#VALUE!') say('bad', T.shText); else if (v === '#NAME?') say('bad', T.shWhat); else { const m = o.tell && o.tell(main, s); say(m ? 'bad' : 'info', m || (t[0] === '=' && typeof v === 'number' ? T.shIs(main, esc(t), show(v)) : t ? T.shIn(main) : T.shStart)); }
+    }
+    const pick = (list, m) => { commit(); sel = list; main = m; draw(); }, step = (dx, dy) => { const x = Math.max(0, Math.min(o.cols - 1, LET.indexOf(main[0]) + dx)), y = Math.max(1, Math.min(o.rows, +main.slice(1) + dy)), r = LET[x] + y; pick([r], r); };
+    box.addEventListener('pointerdown', e => { if (e.target.closest('td') && document.activeElement === inp && /[=+\-−*/]\s*$/.test(inp.value) && inp.value.trim()[0] === '=') e.preventDefault(); }); // the bar stays open while a formula picks its cells
+    box.addEventListener('click', e => { const td = e.target.closest('td'), b = e.target.closest('[data-all]'); if (b) { const l = span(b.dataset.all); pick(l, l[0]); return; } if (!td) return; const r = td.dataset.r;
+      if (dirty && inp.value.trim()[0] === '=' && /[=+\-−*/]\s*$/.test(inp.value) && r !== main) { inp.value += r; say('info', T.shAdd(r)); return; }
+      const ty = e.pointerType || 'mouse'; pick([r], r); if (ty === 'mouse') { inp.focus({ preventScroll: true }); inp.select(); } else say('info', T.shTap(r)); });
+    box.addEventListener('keydown', e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!e.target.closest('td')) return; if (m) { e.preventDefault(); step(...m); const f = q('td.main'); if (f) f.focus({ preventScroll: true }); } else if (e.key === 'Enter' || (e.key.length === 1 && !e.ctrlKey && !e.metaKey)) { if (e.key.length === 1) { inp.value = ''; dirty = true; } else e.preventDefault(); inp.focus({ preventScroll: true }); } });
+    inp.addEventListener('input', () => { dirty = true; }); inp.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(0, e.key === 'ArrowDown' ? 1 : -1); inp.select(); } if (e.key === 'Escape') { dirty = false; draw(); } });
+    q('form').addEventListener('submit', e => { e.preventDefault(); const m = main; commit(); const y = Math.min(o.rows, +m.slice(1) + 1), r = m[0] + y; sel = [r]; main = r; draw(); if (document.activeElement === inp) inp.select(); });
+    root.addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; commit(); sel.forEach(r => { cell(r).s[k] = +e.target.value; }); draw(); });
+    root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.new != null) return start(); if (!(d.k || d.c || d.a)) return; commit(); if (d.k) { const on = !sel.every(r => s.style(r)[d.k]); sel.forEach(r => { cell(r).s[d.k] = on; }); } if (d.c) sel.forEach(r => { cell(r).s.c = d.c; }); if (d.a) sel.forEach(r => { cell(r).s.al = d.a; }); draw(); });
+    function start() { cells = cells0(o.cells); main = o.at || 'A1'; sel = [main]; was = false; dirty = false; say('info', T.shStart); draw(); } start();
   }
 
   /* ── wires ── a microcontroller, a breadboard with an LED and its resistor. Tap a pin, then a hole. */
@@ -139,5 +218,5 @@
     svg.addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (g) tap(g.dataset.k); }); svg.addEventListener('keydown', e => { const g = e.target.closest('[data-k]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(g.dataset.k); } });
     root.querySelector('.btn').addEventListener('click', () => { made = {}; from = null; was = false; say('info', T.wrStart); draw(); }); say('info', T.wrStart); draw();
   }
-  window.CK = { lab, stage, board, prog, fig, editor, cad, wires, W, $, esc, AF, todo };
+  window.CK = { lab, stage, board, prog, fig, editor, cad, plan, match, wires, sheet, sheetPic, bars, W, $, esc, AF, todo };
 })();

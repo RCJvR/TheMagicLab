@@ -10,7 +10,14 @@ window.CC_LESSON_INDEX = {
     "coding/number-variables": "Variables That Count",
     "robotics/meet-the-microcontroller": "Meet the Microcontroller",
     "robotics/lights-and-buzzers": "Lights and Buzzers",
-    "robotics/project-the-problem": "Project: What Is the Problem?"
+    "robotics/project-the-problem": "Project: What Is the Problem?",
+    "devices/inside-a-laptop": "Inside a Laptop",
+    "apps/first-spreadsheet": "Your First Spreadsheet",
+    "apps/circles-and-rectangles": "Draw Circles and Rectangles",
+    "coding/add-and-subtract": "Add and Subtract in Code",
+    "coding/multiply-and-divide": "Multiply and Divide in Code",
+    "robotics/light-patterns": "Light Patterns",
+    "robotics/project-investigate": "Project: Investigate"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",

@@ -1,0 +1,4 @@
+{ "slug": "multiply-and-divide", "dir": "coding", "num": 14, "term": 2, "bodyClass": "third-pink",
+  "strand": { "en": "Coding", "af": "Kodering" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]
+}
