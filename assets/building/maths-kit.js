@@ -156,5 +156,21 @@ const right = (a, b, la, lb, lc, o = {}) => { const k = o.k || Math.min(150 / a,
 const half = (x, y, r, f, s = CREAM) => p(`M${x} ${y - r}A${r} ${r} 0 0 1 ${x} ${y + r}Z`, f, s, 4);
 /* Solids with their sizes. */
 const can = (r, h, x = 150, a = 72, H = 140, y = 220) => drum(x, y, a, H) + seg([x, y - H], [x + a, y - H], 4, INK) + (r ? t(x, y - H - a * .3 - 10, r, 21) : '') + (h ? seg([x + a + 14, y], [x + a + 14, y - H], 3, SUN) + tx(x + a + 23, y - H / 2 + 7, h, 21, SUN) : '');
-MLRooms.kit.ex = { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can };
+/* The letter that shows which two angles belong together, traced over two parallel lines: Z and N alternate, F corresponding, C co-interior. */
+const LETTERS = { // the angle drawn, then: the two parallel lines, the line that cuts them, the letter, and its two angles as [corner, from, to]
+  Z: [48, a => { const d = 60 / Math.tan(a * RAD), P = [170 + d, 80], Q = [170 - d, 200]; return { a: [[30, 80], [310, 80]], b: [[30, 200], [310, 200]], P, Q, d: `M80 80H${P[0]}L${Q[0]} 200H260`, w: [[180, 180 + a], [0, a]] }; }],
+  N: [50, a => { const y = 90 + 120 / Math.tan(a * RAD); return { a: [[110, 250], [110, 30]], b: [[230, 250], [230, 30]], P: [110, 90], Q: [230, y], d: `M110 235V90L230 ${y}V45`, w: [[270, 270 + a], [90, 90 + a]] }; }],
+  F: [110, a => { const k = 1 / Math.tan((180 - a) * RAD), x = 160 - 80 * k; return { a: [[30, 80], [310, 80]], b: [[30, 160], [310, 160]], P: [160, 80], Q: [x, 160], d: `M270 80H160L${160 - 150 * k} 230M${x} 160H240`, w: [[360 - a, 360], [360 - a, 360]] }; }],
+  C: [75, a => { const x = 105 + 120 / Math.tan(a * RAD); return { a: [[30, 80], [310, 80]], b: [[30, 200], [310, 200]], P: [105, 80], Q: [x, 200], d: `M265 80H105L${x} 200H265`, w: [[360 - a, 360], [0, 180 - a]] }; }]
+};
+/* L: the labels of the two angles; a: the angle drawn. */
+function letter(n, L, a) {
+  const q = LETTERS[n][1](a || LETTERS[n][0]), [P, Q] = [q.P, q.Q], k = Math.hypot(Q[0] - P[0], Q[1] - P[1]), u = [(Q[0] - P[0]) / k, (Q[1] - P[1]) / k], e = n === 'F' ? [40, 95] : [46, 46], hue = n === 'C' ? GREEN : BLUE, tip = q.a[1][0] === q.a[0][0] ? z => `M${z[0] - 9} ${z[1] + 12}L${z[0]} ${z[1] + 2}L${z[0] + 9} ${z[1] + 12}` : z => `M${z[0] - 12} ${z[1] - 9}L${z[0] - 2} ${z[1]}L${z[0] - 12} ${z[1] + 9}`;
+  return [P, Q].map((z, i) => { const w = q.w[i], m = at(...z, (w[0] + w[1]) / 2, w[1] - w[0] < 60 ? 78 : 62); return ang(...z, 40, ...w, i ? hue : BLUE) + (L ? t(m[0], m[1] + 8, L[i], 23, i ? hue : BLUE) : ''); }).join('')
+    + l(...q.a[0], ...q.a[1], 3, CREAM) + l(...q.b[0], ...q.b[1], 3, CREAM) + l(P[0] - u[0] * e[0], P[1] - u[1] * e[0], Q[0] + u[0] * e[1], Q[1] + u[1] * e[1], 3, CREAM) + p(tip(q.a[1]) + tip(q.b[1]), 'none', CREAM, 3)
+    + `<path d="${q.d}" fill="none" stroke="${SUN}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+/* All four letters, for the part that explains them. */
+const letters = () => [['Z', 'N', 'F', 'C'].map((n, i) => `<g transform="translate(${i % 2 * 160 + 12} ${(i / 2 | 0) * 142 + 12}) scale(.46)">${letter(n)}</g>`).join('') + [[162, 40, 'Z'], [322, 40, 'N'], [162, 182, 'F'], [322, 182, 'C']].map(q => t(q[0] - 4, q[1] - 8, q[2], 24, SUN)).join(''), 'The yellow letter joins two angles that belong together.', 'Die geel letter verbind twee hoeke wat bymekaar hoort.'];
+MLRooms.kit.ex = { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can, letter, letters };
 })();

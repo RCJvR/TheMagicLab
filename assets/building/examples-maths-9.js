@@ -4,22 +4,8 @@
 (function () {
 'use strict';
 const K = MLRooms.kit, M = K.maths, { c, p, l, CREAM, SUN, BLUE, GREEN, RED, INK } = K, X = MLRooms.examples = MLRooms.examples || {};
-const { t, ang, at, pol, sq, same, side, ngon, arc, arrow, drum, cone, ball, prism, box, plane, shape } = M, { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can } = K.ex;
+const { t, ang, at, pol, sq, same, side, ngon, arc, arrow, drum, cone, ball, prism, box, plane, shape } = M, { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can, letter, letters } = K.ex;
 
-
-/* The letter that shows which two angles belong together, traced over two parallel lines: Z and N alternate, F corresponding, C co-interior. */
-const LETTERS = { // the two parallel lines, the line that cuts them, the letter, and its two angles as [corner, from, to]
-  Z: { a: [[30, 80], [310, 80]], b: [[30, 200], [310, 200]], P: [224, 80], Q: [116, 200], d: () => `M80 80H224L116 200H260`, w: [[180, 228], [0, 48]] },
-  N: { a: [[110, 250], [110, 30]], b: [[230, 250], [230, 30]], P: [110, 90], Q: [230, 190], d: () => `M110 235V90L230 190V45`, w: [[270, 320.2], [90, 140.2]] },
-  F: { a: [[30, 80], [310, 80]], b: [[30, 160], [310, 160]], P: [160, 80], Q: [130.9, 160], d: () => `M270 80H160L105.4 230M130.9 160H240`, w: [[250, 360], [250, 360]] },
-  C: { a: [[30, 80], [310, 80]], b: [[30, 200], [310, 200]], P: [105, 80], Q: [137.2, 200], d: () => `M265 80H105L137.2 200H265`, w: [[285, 360], [0, 105]] }
-};
-function letter(n, L) {
-  const q = LETTERS[n], [P, Q] = [q.P, q.Q], k = Math.hypot(Q[0] - P[0], Q[1] - P[1]), u = [(Q[0] - P[0]) / k, (Q[1] - P[1]) / k], e = n === 'F' ? [40, 95] : [46, 46], hue = n === 'C' ? K.GREEN : BLUE, tip = q.a[1][0] === q.a[0][0] ? z => `M${z[0] - 9} ${z[1] + 12}L${z[0]} ${z[1] + 2}L${z[0] + 9} ${z[1] + 12}` : z => `M${z[0] - 12} ${z[1] - 9}L${z[0] - 2} ${z[1]}L${z[0] - 12} ${z[1] + 9}`;
-  return [P, Q].map((z, i) => { const w = q.w[i], m = at(...z, (w[0] + w[1]) / 2, w[1] - w[0] < 60 ? 78 : 62); return ang(...z, 40, ...w, i ? hue : BLUE) + (L ? t(m[0], m[1] + 8, L[i], 23, i ? hue : BLUE) : ''); }).join('')
-    + l(...q.a[0], ...q.a[1], 3, CREAM) + l(...q.b[0], ...q.b[1], 3, CREAM) + l(P[0] - u[0] * e[0], P[1] - u[1] * e[0], Q[0] + u[0] * e[1], Q[1] + u[1] * e[1], 3, CREAM) + p(tip(q.a[1]) + tip(q.b[1]), 'none', CREAM, 3)
-    + `<path d="${q.d()}" fill="none" stroke="${SUN}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
-}
 
 /* 12.2 Proving lines are parallel */
 X['m9-24'] = [
@@ -81,9 +67,8 @@ X['m9-24'] = [
     ][s];
   }
 ];
-/* The part that explains the four letters: all of them at once. */
-X['m9-24'].letters = () => [['Z', 'N', 'F', 'C'].map((n, i) => `<g transform="translate(${i % 2 * 160 + 12} ${(i / 2 | 0) * 142 + 12}) scale(.46)">${letter(n)}</g>`).join('') + [[162, 40, 'Z'], [322, 40, 'N'], [162, 182, 'F'], [322, 182, 'C']].map(q => t(q[0] - 4, q[1] - 8, q[2], 24, SUN)).join(''), 'The yellow letter joins two angles that belong together.', 'Die geel letter verbind twee hoeke wat bymekaar hoort.'];
-MLRooms.kit.maths.letter = letter;
+/* The part that explains the four letters has all of them at once. Lesson 12.1 has it too: see the end of this file. */
+X['m9-24'].letters = letters;
 
 /* ── The other geometry and measurement lessons ── */
 /* 10.1 Bisectors and perpendicular lines */
@@ -440,4 +425,5 @@ X['m9-25'] = [S([
     [cube(1, 1, 1) + under('6 + 8 − 12 = 2'), 'Faces plus corners minus edges is 2.', 'Vlakke plus hoeke minus rande is 2.']
   ])];
 }
+X['m9-23'].letters = letters;
 })();

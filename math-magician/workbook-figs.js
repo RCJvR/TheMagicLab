@@ -13,7 +13,8 @@ const HUES = ['gn', 'or', 'ac', 'hl'];
 function inside(m, d, label, from) {
   const w = String(label).length * 0.095 + 0.1, h = 0.24;
   for (let r = from; r < 2.9; r += 0.05) { const t = at([0, 0], r, m);
-    if ([[-w, -h], [w, -h], [w, h], [-w, h]].every(([x, y]) => { const X = t[0] + x, Y = t[1] + y, off = Math.atan2(Y, X) / deg - m; return Math.hypot(X, Y) > 0.55 && Math.abs(((off + 540) % 360) - 180) < d / 2 - 3; })) return t; }
+    if (Math.hypot(Math.max(Math.abs(t[0]) - w, 0), Math.max(Math.abs(t[1]) - h, 0)) < 0.5) continue; // clear of the arc
+    if ([[-w, -h], [w, -h], [w, h], [-w, h]].every(([x, y]) => { const X = t[0] + x, Y = t[1] + y, off = Math.atan2(Y, X) / deg - m; return Math.abs(((off + 540) % 360) - 180) < d / 2 - 3; })) return t; }
   return at([0, 0], 2.7, m);
 }
 
@@ -48,10 +49,11 @@ function parallel(d, o) {
   const h = 2, x = h / Math.tan(d * deg) / 2, T = [x, h], B = [-x, 0], [l1, t, r1] = o.top, [l2, b, r2] = o.bottom, up = at(T, 1.35, d), dn = at(B, 1.35, d + 180);
   const s = { t: 'geo', pad: 6, w: 380, h: 222, view: [-4, -1.4, 4, 3.4], pts: { [l1]: [-3.6, h], [r1]: [3.6, h], [l2]: [-3.6, 0], [r2]: [3.6, 0], [t]: T, [b]: B, up, dn }, lab: { [l1]: 'w', [r1]: 'e', [l2]: 'w', [r2]: 'e', up: 'n', dn: 's' },
     names: {}, nolab: ['up', 'dn'], dots: [t, b], seg: [[l1, r1], [l2, r2], ['up', 'dn', 'ac']], par: [[[1.6, h], [3.4, h], 1], [[1.6, 0], [3.4, 0], 1]], ang: [], txt: [] };
+  if (o.plain) s.nolab.push(l1, t, r1, l2, b, r2); // a question that gives the lines no letters
   if (o.ends) { s.names = { up: o.ends[0], dn: o.ends[1] }; s.nolab = []; }
-  // the letter of a crossing goes in an empty corner
+  // the letter of a crossing goes in an empty corner, a wide one first
   const used = w => o.marks.filter(m => m[0] === w).map(m => m[1]), free = (w, order) => order.find(k => !used(w).includes(k));
-  s.lab[t] = free('t', ['nw', 'se', 'ne', 'sw']); s.lab[b] = free('b', ['se', 'nw', 'sw', 'ne']);
+  s.lab[t] = free('t', d > 90 ? ['ne', 'sw', 'nw', 'se'] : ['nw', 'se', 'ne', 'sw']); s.lab[b] = free('b', d > 90 ? ['sw', 'ne', 'se', 'nw'] : ['se', 'nw', 'sw', 'ne']);
   const C = { ne: [0, d], nw: [d, 180], sw: [180, 180 + d], se: [180 + d, 360] };
   o.marks.forEach(([w, k, label], i) => { const V = w === 't' ? T : B, [f, g] = C[k], m = (f + g) / 2, hue = HUES[i % 4], p = 'm' + i, q = 'n' + i; s.pts[p] = at(V, 0.01, f); s.pts[q] = at(V, 0.01, g); s.nolab.push(p, q);
     const pt = at(V, 0.62, m); s.ang.push([p, w === 't' ? t : b, q, '', hue, 17]);
