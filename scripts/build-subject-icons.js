@@ -30,6 +30,6 @@ module.exports = { TOOLS, svg };
 if (require.main === module) {
   const dir = path.join(ROOT, 'assets/subjects');
   fs.mkdirSync(dir, { recursive: true });
-  if (TOOLS.length !== 20) throw new Error('Expected 20 tools on the homepage, found ' + TOOLS.length);
+  if (TOOLS.length < 21) throw new Error('Expected at least 21 tools on the homepage, found ' + TOOLS.length);
   for (const [id, colour] of TOOLS) fs.writeFileSync(path.join(dir, id + '.svg'), svg(id, colour));
 }

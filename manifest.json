@@ -1,7 +1,7 @@
 {
   "name": "The Magic Lab",
   "short_name": "The Magic Lab",
-  "description": "Interactive CAPS STEM tools for South African schools, Grades 4 to 12.",
+  "description": "Maths, science, coding and robotics for Grades 4 to 12, in line with CAPS and IEB.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
