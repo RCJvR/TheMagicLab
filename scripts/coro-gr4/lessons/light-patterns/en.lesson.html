@@ -1,0 +1,37 @@
+    <h2><span class="num">1</span> One light, many colours</h2>
+    <p class="big-idea">A <strong>colour LED</strong> has three tiny lights in one: a red one, a green one and a blue one. Your program chooses the colour.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="colours"></div>
+    <p>The block “colour LED red” gives the light a new colour. You don’t have to switch the old colour off first. But you do need a “wait” block after every colour, or the colours change too fast to see.</p>
+    <p>Mix the tiny lights, and you get more colours. Red and green light together make yellow. All three together make white. That is also how the screen of a phone or a TV makes its colours.</p>
+    <button class="to-sim" onclick="goSim('sim-rgb')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Change the colour</button>
+
+    <h2><span class="num">2</span> Faster and slower</h2>
+    <p class="big-idea">The time that the program waits is called the <strong>delay</strong>. A short delay gives a fast blink and a long delay gives a slow blink.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="delays"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>On</th><th>Off</th><th>What you see</th><th></th></tr>
+      <tr><td>wait 2</td><td>wait 2</td><td>a slow, calm blink</td><td></td></tr>
+      <tr><td>wait 0.2</td><td>wait 0.2</td><td>a fast blink, such as a warning</td><td></td></tr>
+      <tr><td>wait 3</td><td>wait 1</td><td>longer on than off</td><td></td></tr>
+    </table></div>
+    <p>The number 0.5 means half a second, and 0.2 is even shorter.</p>
+    <button class="to-sim" onclick="goSim('sim-rgb')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Play with delays</button>
+
+    <h2><span class="num">3</span> Patterns with three LEDs</h2>
+    <p class="big-idea">A <strong>pattern</strong> repeats in the same order again and again. With three LEDs you can make many patterns.</p>
+    <p>Every LED has its own pin: red is on pin 0, yellow on pin 1 and green on pin 2. Your program switches each one on and off by itself.</p>
+    <p>Plan your pattern in a table <strong>before</strong> you code it. Every row is one step.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Step</th><th>red</th><th>yellow</th><th>green</th><th>wait</th><th></th></tr>
+      <tr><td>1</td><td>on</td><td>off</td><td>off</td><td>1</td><td></td></tr>
+      <tr><td>2</td><td>off</td><td>on</td><td>off</td><td>1</td><td></td></tr>
+      <tr><td>3</td><td>off</td><td>off</td><td>on</td><td>1</td><td></td></tr>
+    </table></div>
+    <div class="stage wide" data-ml-no-theme data-fig="chase"></div>
+    <p>After step 3 the program goes back to step 1. On the board, the light runs from left to right.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Human lights</h3>
+      <p>Three friends each hold up a red, a yellow or a green paper. Read the table aloud. Each friend holds the paper up when their light is “on”. Now make up your own table with four steps.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-three')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Copy the patterns</button>

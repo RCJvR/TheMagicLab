@@ -246,6 +246,35 @@
     </ul>
     <p>As the coil rotates, the angle between the coil and the magnetic field changes continuously. This causes the magnetic flux through the coil to change sinusoidally, inducing an <strong>alternating EMF</strong> that drives an alternating current. The result is a <strong>sinusoidal voltage waveform</strong>.</p>
     <div class="callout"><strong>Faster rotation</strong> → higher frequency AND higher peak voltage (more field lines cut per second). In SA power stations, turbines spin at 3 000 rpm to produce 50 Hz.</div>
+    <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 440 300" style="width:100%;height:auto;display:block" role="img" aria-label="Labelled AC generator: a coil turns between the north and south poles of two magnets, two slip rings touch two brushes, and wires lead to a lamp in the external circuit" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <rect x="100" y="40" width="48" height="90" rx="4" fill="rgba(239,68,68,.5)" stroke="currentColor" stroke-width="2"/>
+        <text x="124" y="90" text-anchor="middle">N</text>
+        <rect x="292" y="40" width="48" height="90" rx="4" fill="rgba(59,130,246,.5)" stroke="currentColor" stroke-width="2"/>
+        <text x="316" y="90" text-anchor="middle">S</text>
+        <path d="M212 168 L212 130 L172 130 L172 45 L268 45 L268 130 L228 130 L228 200" fill="none" stroke="#eab308" stroke-width="4"/>
+        <path d="M196 26 A26 9 0 1 1 236 32" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M0 0 L-9.799999999999999 -4.8999999999999995 L-9.799999999999999 4.8999999999999995 Z" fill="currentColor" transform="translate(232 35) rotate(155)"/>
+        <ellipse cx="220" cy="168" rx="26" ry="8" fill="rgba(210,218,245,.35)" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="220" cy="200" rx="26" ry="8" fill="rgba(210,218,245,.35)" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="180" y="161" width="14" height="14" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <rect x="246" y="193" width="14" height="14" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <path d="M180 168 L140 168 L140 270 L204 270 M260 200 L300 200 L300 270 L236 270" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="220" cy="270" r="16" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="209" y1="259" x2="231" y2="281" stroke="currentColor" stroke-width="2"/>
+        <line x1="231" y1="259" x2="209" y2="281" stroke="currentColor" stroke-width="2"/>
+        <text x="8" y="90">Magnet</text>
+        <line x1="68" y1="85" x2="97" y2="85" stroke="currentColor" stroke-width="1.2"/>
+        <text x="348" y="25">Coil</text>
+        <line x1="343" y1="21" x2="266" y2="42" stroke="currentColor" stroke-width="1.2"/>
+        <text x="348" y="155">Slip rings</text>
+        <line x1="343" y1="152" x2="247" y2="166" stroke="currentColor" stroke-width="1.2"/>
+        <text x="8" y="205">Brushes</text>
+        <line x1="66" y1="200" x2="181" y2="174" stroke="currentColor" stroke-width="1.2"/>
+        <text x="312" y="250">External</text>
+        <text x="312" y="268">circuit</text>
+      </svg>
+    </div>
 
     <h2>The DC Generator</h2>
     <p>A <strong>DC generator</strong> works on the same principle as an AC generator, but uses a <strong>split-ring commutator</strong> instead of slip rings. The commutator reverses the connections to the external circuit every half-turn, so the output is always in the same direction — a pulsating DC. A smooth DC output requires multiple coils offset at different angles.</p>
@@ -267,6 +296,12 @@
         <tr><td><strong>Step-down transformer</strong></td><td>Ns &lt; Np</td><td>Vs &lt; Vp (voltage decreases)</td><td>Is &gt; Ip (current increases)</td><td>Household supply — reduces high transmission voltage to safe 230 V</td></tr>
       </tbody>
     </table>
+    <p><strong>Example:</strong> a transformer has 100 turns on the primary coil and 400 turns on the secondary coil. The input is 12 V and 2 A.</p>
+    <ul>
+      <li>It has more turns on the secondary coil, so it is a step-up transformer.</li>
+      <li>Vs = Vp × Ns ÷ Np = 12 × 400 ÷ 100 = 48 V</li>
+      <li>Is = Vp × Ip ÷ Vs = 12 × 2 ÷ 48 = 0.5 A</li>
+    </ul>
 
     <h2>Why Transmit at High Voltage?</h2>
     <p>Power lines carrying electricity from power stations to homes lose energy as heat in the wires (P_loss = I² × R). By using a <strong>step-up transformer</strong> to increase voltage and decrease current, the same amount of power is transmitted with much less heating loss. A <strong>step-down transformer</strong> at the other end reduces the voltage to a safe level for homes and businesses.</p>

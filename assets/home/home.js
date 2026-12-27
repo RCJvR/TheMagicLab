@@ -8,9 +8,12 @@ const get = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) {
 const esc = t => String(t).replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;');
 const W = {
   en: { tools: 'All tools', about: 'About', pricing: 'Pricing', other: 'Afrikaans', upgrade: 'Upgrade to Pro', signin: 'Sign in', skip: 'Skip to the tools', grade: 'Grade', any: 'All grades', choose: 'Choose a grade',
-    pitch: 'Twenty labs.<br>One browser tab.', sub: '<b>Maths, science, coding, design and robotics for Grades 4 to 12, in line with CAPS and IEB.</b> Nothing to install. Try everything free for 30 days, no card needed. Choose your grade to start.',
+    pitch: 'All your STEM tools,<br>right here.', sub: 'Maths, science, coding and robotics for Grades 4 to 12, in line with CAPS and IEB.',
+    inst: { link: 'Save to home screen', h: 'Keep The Magic Lab on your home screen', p: 'It opens like an app. There is nothing to download.', go: 'Save it', no: 'Not now', ok: 'Got it',
+      ios: s => [`Tap Share ${s}. If you don’t see it, tap ••• first.`, 'Scroll down and tap <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.'], iosN: 'You may need to sign in again the first time you open it.',
+      other: ['Open your browser’s menu (⋮ or ≡).', 'Tap <b>Add to Home screen</b> or <b>Install app</b>.', 'Tap <b>Add</b> or <b>Install</b>.'], inapp: 'Open themagiclab.co.za in Chrome or Safari first, then choose this again.' },
     w1: 'Grades 4 to 6', w2: 'Grades 7 to 9', w3: 'Grades 10 to 12', w1t: 'Every lesson wins a sticker for your album.', w2t: 'Every science, technology and coding lesson lights up a room.', w3t: 'Every topic is a poster that moves with you.',
-    k1: 'Grades 1 to 3', k1t: '<b>Picture Robot:</b> code with pictures, no reading needed. Free, no sign-in.', k1b: 'Play',
+    k2: 'The toy room', k2t: '<b>Grades 1 to 3:</b> maths with wooden toys you can move. Free, no sign-in.', k1: 'Picture Robot', k1t: '<b>Grades 1 to 3:</b> code with pictures, no reading needed. Free, no sign-in.', k1b: 'Play',
     notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', timer: 'Timer', teacher: 'Teacher dashboard', change: 'Change subjects', yours: 'Your subjects', two: 'Choose two to four.', save: 'Save', close: 'Close', open: 'Open', preview: 'Preview',
     theme: { dark: 'Dark', light: 'Light', prism: 'Prism' }, colours: t => 'Colours: ' + t, terms: 'Terms', privacy: 'Privacy', contact: 'Contact', hw: n => `Homework (${n})`, lv: (l, x) => `Level ${l}, ${x} XP`, days: n => n + ' days in a row',
     low: (n, g) => `All ${n} Grade ${g} tools`, all: g => g ? `Every Grade ${g} tool` : 'Every tool', only: g => `Grade ${g} only`, count: (n, a) => n === a ? a + ' tools' : `${n} of ${a} tools`,
@@ -20,9 +23,12 @@ const W = {
     state: { no: 'not earned yet', yes: 'earned', shiny: 'shiny', '': 'dark', half: 'started', lit: 'lit' }, subjects: g => `Grade ${g} subjects`,
     demo: ['See full albums', 'Back to the empty albums'], demoOn: 'An example of full albums.', demoR: ['See every room lit', 'Turn the lights off'], demoOnR: 'An example with every room lit.' },
   af: { tools: 'Alle hulpmiddels', about: 'Oor ons', pricing: 'Pryse', other: 'English', upgrade: 'Gradeer op na Pro', signin: 'Meld aan', skip: 'Gaan na die hulpmiddels', grade: 'Graad', any: 'Alle grade', choose: 'Kies ’n graad',
-    pitch: 'Twintig laboratoriums.<br>Een blaaieroortjie.', sub: '<b>Wiskunde, wetenskap, kodering, ontwerp en robotika vir Graad 4 tot 12, volgens KABV en IEB.</b> Niks om te installeer nie. Probeer alles 30 dae gratis, sonder ’n kaart. Kies jou graad om te begin.',
+    pitch: 'Al jou STEM-hulpmiddels,<br>net hier.', sub: 'Wiskunde, wetenskap, kodering en robotika vir Graad 4 tot 12, volgens KABV en IEB.',
+    inst: { link: 'Stoor op tuisskerm', h: 'Hou The Magic Lab op jou tuisskerm', p: 'Dit maak oop soos ’n toep. Daar is niks om af te laai nie.', go: 'Stoor dit', no: 'Nie nou nie', ok: 'Reg so',
+      ios: s => [`Tik op Share ${s}. As jy dit nie sien nie, tik eers op •••.`, 'Rol af en tik op <b>Add to Home Screen</b>.', 'Tik op <b>Add</b>.'], iosN: 'Jy moet dalk weer aanmeld wanneer jy dit die eerste keer oopmaak.',
+      other: ['Maak jou blaaier se kieslys oop (⋮ of ≡).', 'Tik op <b>Add to Home screen</b> of <b>Install app</b>.', 'Tik op <b>Add</b> of <b>Install</b>.'], inapp: 'Maak themagiclab.co.za eers in Chrome of Safari oop, en kies dit dan weer.' },
     w1: 'Graad 4 tot 6', w2: 'Graad 7 tot 9', w3: 'Graad 10 tot 12', w1t: 'Elke les wen ’n plakker vir jou album.', w2t: 'Elke wetenskap-, tegnologie- en kodeerles verlig ’n kamer.', w3t: 'Elke onderwerp is ’n plakkaat wat saam met jou beweeg.',
-    k1: 'Graad 1 tot 3', k1t: '<b>Picture Robot:</b> kodeer met prentjies, sonder om te lees. Gratis, sonder om aan te meld.', k1b: 'Speel',
+    k2: 'Die speelgoedkamer', k2t: '<b>Graad 1 tot 3:</b> wiskunde met houtspeelgoed wat jy kan skuif. Gratis, sonder om aan te meld.', k1: 'Picture Robot', k1t: '<b>Graad 1 tot 3:</b> kodeer met prentjies, sonder om te lees. Gratis, sonder om aan te meld.', k1b: 'Speel',
     notebook: 'Notaboek', cards: 'Flitskaarte', tests: 'Toetse', timer: 'Tydhouer', teacher: 'Onderwyserpaneel', change: 'Verander vakke', yours: 'Jou vakke', two: 'Kies twee tot vier.', save: 'Stoor', close: 'Maak toe', open: 'Maak oop', preview: 'Voorskou',
     theme: { dark: 'Donker', light: 'Lig', prism: 'Prisma' }, colours: t => 'Kleure: ' + t, terms: 'Bepalings', privacy: 'Privaatheid', contact: 'Kontak', hw: n => `Huiswerk (${n})`, lv: (l, x) => `Vlak ${l}, ${x} XP`, days: n => n + ' dae na mekaar',
     low: (n, g) => `Al ${n} hulpmiddels vir Graad ${g}`, all: g => g ? `Elke hulpmiddel vir Graad ${g}` : 'Elke hulpmiddel', only: g => `Net Graad ${g}`, count: (n, a) => n === a ? a + ' hulpmiddels' : `${n} van ${a} hulpmiddels`,
@@ -38,7 +44,7 @@ const AF = {
   'ai-oracle': ['Hoe KI werk', 'Verstaan hoe KI werklik werk, leer om goeie opdragte te skryf, en gebruik KI eties vir studie, navorsing en take.', 'Gr 8–12'],
   'java-genie': ['Java-tekeninge', 'Leer Java deur te teken, met lusse en interaktiewe lesse. Skryf van dag een af regte programme en kyk hoe hulle op die skerm teken.', 'Gr 8–9'],
   'computer-codex': ['RTT, IT en Kodering', 'Die teorie vir Kodering en Robotika (Gr 7–9), en vir RTT en IT (Gr 10–12) in aparte KABV- en IEB-bane. 229 lesse, elk met ’n vasvra.', 'Gr 7–12, KABV en IEB'],
-  'coding-cauldron': ['Blokkodering', 'Kodeer met blokke: laat karakters praat, beweeg en antwoord, en skakel ligte en ’n gonser op ’n mikrobeheerder aan. Met Kodering en Robotika-lesse vir Graad 4, die eerste kwartaal.', 'Gr 4–6, KABV'],
+  'coding-cauldron': ['Blokkodering', 'Kodeer met blokke: laat karakters praat, beweeg en antwoord, en skakel ligte en ’n gonser op ’n mikrobeheerder aan. Met Kodering en Robotika-lesse vir Graad 4, Kwartaal 1 en 2.', 'Gr 4–6, KABV'],
   'web-wizard': ['Webbladbouer', 'Ontwerp webwerwe in HTML en CSS. Elke verandering verskyn dadelik in ’n voorskou. Geen bediener en geen opstelling nodig nie.', 'Gr 8–9'],
   'model-mage-cad': ['3D-ontwerp (CAD)', 'Ontwerp 3D-onderdele in die blaaier. Skets ’n vorm, trek dit uit tot ’n soliede voorwerp, sny gate en rond kante af, en voer dit dan uit vir 3D-drukwerk.', 'Gr 9–12, werk die beste op ’n rekenaar'],
   'model-mage': ['Stroombaan&shy;simuleerder', 'Bou stroombane op ’n virtuele broodbord, skakel hulle aan en meet hulle, en programmeer dan ’n mikrobeheerder met blokke of kode.', 'Gr 8–12, werk die beste op ’n rekenaar'],
@@ -151,7 +157,7 @@ function chrome() {
   const s = $('.top button.ml-auth-btn'); if (s && !s.querySelector('.ml-user-chip')) s.textContent = w.signin;
   $('.low .first').textContent = G ? w.low(items.filter(li => inG(T[li.dataset.id])).length, G) : w.tools;
   $('#tch').hidden = role !== 'teacher'; $('#subj').hidden = G < 10; $('#tmr').hidden = G !== 10 && G !== 11;
-  $('#theme').textContent = w.colours(w.theme[root.dataset.theme] || w.theme.dark);
+  $('#inst').textContent = w.inst.link; $('#theme').textContent = w.colours(w.theme[root.dataset.theme] || w.theme.dark);
   xp();
 }
 function xp() { const e = $('.xp'); e.hidden = !stats; if (stats) e.innerHTML = `<a href="/dashboard-student.html">${w.lv(stats.level.level, stats.xp.toLocaleString('en-ZA'))}</a>${stats.streak_current >= 2 ? `<span class="m-off">${w.days(stats.streak_current)}</span>` : ''}`; }
@@ -205,6 +211,27 @@ $('#subj').onclick = () => {
   const c = [...d.querySelectorAll('input')], save = d.querySelector('.y'), limit = () => { const n = c.filter(x => x.checked).length; c.forEach(x => { x.disabled = !x.checked && n >= 4; }); save.disabled = n < 2; };
   limit(); d.onchange = limit; save.onclick = () => { put('ml-subjects', c.filter(x => x.checked).map(x => x.value).join(',')); d.close(); draw(); };
 };
+
+/* ── Saving the site to the home screen ──
+   A phone or tablet is asked once, on a later visit; after that it is the link at the foot of the page.
+   Chrome and Edge hand over their own install question (beforeinstallprompt); iPhones have none, so they get the steps. */
+let ask = null;
+const ua = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), INAPP = /FBAN|FBAV|Instagram|; wv\)/.test(ua);
+const TOUCH = IOS || /Android/.test(ua), saved = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const SHARE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const link = () => { $('#inst').hidden = saved() || !(TOUCH || ask); };
+function install() {
+  put('ml-home-asked', 1);
+  const i = w.inst, steps = ask ? '' : INAPP ? `<p>${i.inapp}</p>` : `<ol>${(IOS ? i.ios(SHARE) : i.other).map(x => `<li>${x}</li>`).join('')}</ol>${IOS ? `<p>${i.iosN}</p>` : ''}`;
+  const d = box('inst', `<img src="/assets/icon-192.png" width="64" height="64" alt=""><h2>${i.h}</h2><p>${i.p}</p>${steps}<div class="row">${ask ? `<button type="button" class="y">${i.go}</button><button type="button" data-x>${i.no}</button>` : `<button type="button" class="y" data-x>${i.ok}</button>`}</div>`);
+  if (ask) d.querySelector('.y').onclick = () => { const a = ask; ask = null; d.close(); link(); a.prompt(); };
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; link(); });
+addEventListener('appinstalled', () => { ask = null; $('#inst').hidden = true; });
+$('#inst').onclick = install; link();
+try { if (!sessionStorage.getItem('ml-visit')) { sessionStorage.setItem('ml-visit', 1); put('ml-visits', +get('ml-visits', 0) + 1); } } catch (e) {}
+if (TOUCH && !INAPP && !saved() && +get('ml-visits', 0) > 1 && !get('ml-home-asked', '') && !/[?&]auth=/.test(location.search))
+  setTimeout(() => { if (!document.hidden && !$('dialog[open]') && !$('#ml-overlay.ml-open')) install(); }, 4000);
 
 /* ── Choosing: grade, language, colours ── */
 document.addEventListener('click', e => {

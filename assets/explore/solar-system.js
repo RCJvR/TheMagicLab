@@ -41,8 +41,8 @@ MLX.ready(function () {
     ['venus', { en: 'Venus', af: 'Venus' }, 0, 0.723, 108.2, 224.7, 12104, 0, 8.9, '#e7c27a'],
     ['earth', { en: 'Earth', af: 'Aarde' }, 0, 1, 149.6, 365.25, 12756, 1, 9.8, '#3b82f6'],
     ['mars', { en: 'Mars', af: 'Mars' }, 0, 1.524, 227.9, 687, 6792, 2, 3.7, '#dc5a32'],
-    ['jupiter', { en: 'Jupiter', af: 'Jupiter' }, 1, 5.20, 778.5, 4331, 142984, 95, 23.1, '#d4a373'],
-    ['saturn', { en: 'Saturn', af: 'Saturnus' }, 1, 9.58, 1432, 10747, 120536, 146, 9.0, '#e9c46a'],
+    ['jupiter', { en: 'Jupiter', af: 'Jupiter' }, 1, 5.20, 778.5, 4331, 142984, '100+', 23.1, '#d4a373'],
+    ['saturn', { en: 'Saturn', af: 'Saturnus' }, 1, 9.58, 1432, 10747, 120536, '290+', 9.0, '#e9c46a'],
     ['uranus', { en: 'Uranus', af: 'Uranus' }, 2, 19.2, 2867, 30589, 51118, 28, 8.7, '#7dd3fc'],
     ['neptune', { en: 'Neptune', af: 'Neptunus' }, 2, 30.1, 4515, 59800, 49528, 16, 11.0, '#4f6ff0'],
   ];

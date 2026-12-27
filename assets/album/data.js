@@ -164,6 +164,22 @@ window.ML_ALBUM_CODE = {
     [["An LED uses much less electricity than an old bulb like this one.", "’n LED gebruik baie minder elektrisiteit as ’n ou gloeilamp soos hierdie een."], ["Without a wait block, a light blinks too fast to see.", "Sonder ’n wagblok flikker ’n lig te vinnig om te sien."], ["A truck beeps when it reverses. That is a buzzer in a loop.", "’n Vragmotor biep as dit agteruit ry. Dit is ’n gonser in ’n lus."]]],
   ["robotics/project-the-problem", 9, "traffic-light", "Project: What Is the Problem?", "Projek: Wat Is die Probleem?", ''.split(' '),
     [["In South Africa we call a traffic light a robot!", "In Suid-Afrika noem ons ’n verkeerslig ook ’n robot!"], ["A good problem statement does not give the answer yet.", "’n Goeie probleemstelling gee nog nie die antwoord nie."], ["Ask someone who uses the road. They know the problem best.", "Vra iemand wat die pad gebruik. Hulle ken die probleem die beste."]]]
+ ],
+ [
+  ["devices/inside-a-laptop", 10, "headphones", "Inside a Laptop", "Binne-in ’n Skootrekenaar", ''.split(' '),
+    [["Headphones have two tiny speakers inside, one for each ear.", "Oorfone het twee klein luidsprekertjies binne-in, een vir elke oor."], ["A laptop has a battery, so it keeps working in a power cut.", "’n Skootrekenaar het ’n battery, so dit werk aan as die krag af is."], ["Storage keeps your files, even when the computer is off.", "Berging hou jou lêers, selfs as die rekenaar af is."]]],
+  ["apps/first-spreadsheet", 11, "bar-graph", "Your First Spreadsheet", "Jou Eerste Sigblad", ''.split(' '),
+    [["A spreadsheet draws a graph like this one from your numbers.", "’n Sigblad teken ’n grafiek soos hierdie een uit jou getalle."], ["Every cell has an address, such as B3.", "Elke sel het ’n adres, soos B3."], ["A formula always starts with an equals sign.", "’n Formule begin altyd met ’n gelykaanteken."]]],
+  ["apps/circles-and-rectangles", 12, "truck", "Draw Circles and Rectangles", "Teken Sirkels en Reghoeke", ''.split(' '),
+    [["Look at the truck. How many rectangles and circles can you find?", "Kyk na die vragmotor. Hoeveel reghoeke en sirkels kan jy vind?"], ["Designers draw a car on a computer long before the first one is built.", "Ontwerpers teken ’n motor op ’n rekenaar lank voordat die eerste een gebou word."], ["The centre is exactly in the middle of a circle.", "Die middelpunt is presies in die middel van ’n sirkel."]]],
+  ["coding/add-and-subtract", 13, "coins", "Add and Subtract in Code", "Tel Op en Trek Af in Kode", ''.split(' '),
+    [["A till uses − to work out your change.", "’n Kasregister gebruik − om jou kleingeld uit te werk."], ["Join 3 and 4 gives 34, but 3 + 4 gives 7.", "Voeg 3 en 4 saam gee 34, maar 3 + 4 gee 7."], ["Type 20, not R20. A computer calculates with numbers only.", "Tik 20, nie R20 nie. ’n Rekenaar reken net met getalle."]]],
+  ["coding/multiply-and-divide", 14, "shared-biscuits", "Multiply and Divide in Code", "Maal en Deel in Kode", ''.split(' '),
+    [["To share equally is to divide.", "Om gelyk te verdeel, is om te deel."], ["In a spreadsheet, * means multiply and / means divide.", "In ’n sigblad beteken * maal en / beteken deel."], ["One loop can say a whole times table.", "Een lus kan ’n hele maaltafel opsê."]]],
+  ["robotics/light-patterns", 15, "lighthouse", "Light Patterns", "Ligpatrone", ''.split(' '),
+    [["Every lighthouse has its own light pattern, so sailors know which one it is.", "Elke vuurtoring het sy eie ligpatroon, sodat seelui weet watter een dit is."], ["Red and green light together make yellow light.", "Rooi en groen lig saam maak geel lig."], ["The screen of a phone is made of tiny red, green and blue lights.", "Die skerm van ’n foon bestaan uit klein rooi, groen en blou liggies."]]],
+  ["robotics/project-investigate", 16, "stopwatch", "Project: Investigate", "Projek: Doen Ondersoek", ''.split(' '),
+    [["Measure twice. Then you know whether you can trust your answer.", "Meet twee keer. Dan weet jy of jy jou antwoord kan vertrou."], ["If a traffic light is off, it becomes a four-way stop.", "As ’n verkeerslig af is, word dit ’n vierrigtingstop."], ["You can check a fact. A guess you only think.", "’n Feit kan jy nagaan. ’n Raaiskoot dink jy net."]]]
  ]
 ]
 };

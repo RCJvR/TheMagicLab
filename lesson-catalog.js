@@ -77,6 +77,46 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 4, Term 2",
+      "lessons": [
+        {
+          "value": "Inside a Laptop",
+          "label": "Inside a Laptop",
+          "ref": "cc:4:devices/inside-a-laptop"
+        },
+        {
+          "value": "Your First Spreadsheet",
+          "label": "Your First Spreadsheet",
+          "ref": "cc:4:apps/first-spreadsheet"
+        },
+        {
+          "value": "Draw Circles and Rectangles",
+          "label": "Draw Circles and Rectangles",
+          "ref": "cc:4:apps/circles-and-rectangles"
+        },
+        {
+          "value": "Add and Subtract in Code",
+          "label": "Add and Subtract in Code",
+          "ref": "cc:4:coding/add-and-subtract"
+        },
+        {
+          "value": "Multiply and Divide in Code",
+          "label": "Multiply and Divide in Code",
+          "ref": "cc:4:coding/multiply-and-divide"
+        },
+        {
+          "value": "Light Patterns",
+          "label": "Light Patterns",
+          "ref": "cc:4:robotics/light-patterns"
+        },
+        {
+          "value": "Project: Investigate",
+          "label": "Project: Investigate",
+          "ref": "cc:4:robotics/project-investigate"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

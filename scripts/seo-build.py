@@ -78,6 +78,7 @@ SHARE_ONLY = {
 
 def og_image(rel):
     if rel == 'spike-spellcaster/pictures.html': return SITE + '/assets/og/picture-robot.png?v=5'   # a screenshot of the page
+    if rel == 'math-magician/toy-room/index.html': return SITE + '/assets/og/toy-room.png'   # a screenshot of the Grade 2 shelf
     base = (rel.split('/')[1] if rel.startswith('tools/') else rel.split('/')[0]).replace('.html', '')
     tool = next((t for t in OG_CARDS if base == t or base.startswith(t + '-')), None)
     if not tool: return OG_IMAGE
@@ -93,10 +94,10 @@ CHECK = '--check' in sys.argv
 
 # Pages written by hand: title (None keeps the page's own), description.
 PAGES = {
-    'index.html': ('The Magic Lab — Interactive CAPS STEM tools for South African schools',
-                   'Twenty browser-based STEM tools for South African classrooms, aligned to CAPS and IEB: Physical and Natural Sciences, Mathematics, Technology, EGD, coding, robotics and design. Lessons, simulations and practice in English and Afrikaans.'),
+    'index.html': ('The Magic Lab: maths, science and coding for Grades 4 to 12',
+                   'Interactive lessons, simulations and practice tests for South African learners and teachers, in line with CAPS and IEB. In English and Afrikaans.'),
     'pricing.html': ('Pricing — The Magic Lab',
-                     'One plan for all twenty Magic Lab tools, for every grade they cover. Start with a free trial; schools can request a quote for every learner and teacher.'),
+                     'R45 per learner or teacher per term for every Magic Lab tool. Start with a free 30-day trial, or ask for a quote for your whole school.'),
     'pitch.html': ('About The Magic Lab — Reimagining STEM education in South Africa',
                    'Why The Magic Lab exists: interactive, curriculum-aligned STEM tools that run in any browser, built for South African learners and the teachers who teach them.'),
     'subjects.html': (None, None),
@@ -117,13 +118,15 @@ PAGES = {
                                       'A free scientific calculator in the browser, laid out like the ones South African learners use in class and exams.'),
     'spike-spellcaster/pictures.html': ('Picture Robot: coding with picture blocks for Grades 1 to 3 | The Magic Lab',
                                         'Drive a robot with picture blocks. 60 free puzzles for Grades 1 to 3, no reading and no sign-in needed, in English and Afrikaans.'),
+    'math-magician/toy-room/index.html': ('The toy room: maths for Grades 1 to 3 | The Magic Lab',
+                                          'Wooden maths toys for Grades 1 to 3: number bonds, adding tens, double and half, times tables, division, fractions and telling the time, in English and Afrikaans.'),
     'wro-mat-planner/index.html': (None, None),
     'wro-mat-planner/junior.html': (None, None),
     'wro-mat-planner/elementary.html': (None, None),
 }
 HUBS = {
-    'science-sage/index.html': ('Science Sage — CAPS Natural & Physical Sciences, Grades 4–12',
-                                'Interactive science lessons for Grades 4–12, aligned to CAPS (NSC) and IEB: Natural Sciences, Physics and Chemistry, each with simulations, practice questions and a workbook, in English and Afrikaans.'),
+    'science-sage/index.html': ('Science Sage — CAPS Natural, Life & Physical Sciences, Grades 4–12',
+                                'Interactive science lessons for Grades 4–12, aligned to CAPS (NSC) and IEB: Natural Sciences, Life Sciences and Physical Sciences, each with simulations, practice questions and a workbook, in English and Afrikaans.'),
     'tech-tower/index.html': ('The Tech Tower — CAPS Technology for Grades 7 to 9',
                               'CAPS-aligned Technology lessons for Grades 7 to 9: design, structures, mechanical systems, electrical systems and processing, with simulations and practice, in English and Afrikaans.'),
     'drawing-druid/index.html': ('Drawing Druid — Engineering Graphics & Design (EGD), Grades 10–12',

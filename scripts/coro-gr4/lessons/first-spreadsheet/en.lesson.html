@@ -1,0 +1,40 @@
+    <h2><span class="num">1</span> Columns, rows and cells</h2>
+    <p class="big-idea">A <strong>spreadsheet</strong> is a program for tables. Every small block in the table is called a <strong>cell</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="cells"></div>
+    <div class="fact-grid">
+      <div class="fact"><div class="ic"><i data-lucide="arrow-down"></i></div><div><b>Column</b><span>Goes down. It has a <strong>letter</strong>: A, B, C.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="arrow-right"></i></div><div><b>Row</b><span>Goes across. It has a <strong>number</strong>: 1, 2, 3.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="square"></i></div><div><b>Cell reference</b><span>The name of a cell: first the letter, then the number.</span></div></div>
+    </div>
+    <p>In the picture, 7 is in column B and row 3. Its cell reference is <strong>B3</strong>. It is like finding a place on a map.</p>
+    <p>Click on a cell, type a word or a number and press <strong>Enter</strong>. Words stand on the left of a cell and numbers on the right, all by themselves.</p>
+    <button class="to-sim" onclick="goSim('sim-ref')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Find the cell</button>
+
+    <h2><span class="num">2</span> Make it easy to read</h2>
+    <p class="big-idea">You <strong>format</strong> a table in the same way as text: select first, then change how it looks.</p>
+    <ul>
+      <li>Click on a <strong>row number</strong> to select the whole row, or on a <strong>column letter</strong> to select the whole column.</li>
+      <li>Change the <strong>font</strong>, the <strong>size</strong> and the <strong>colour</strong> of the headings.</li>
+      <li>Change the <strong>alignment</strong>: left, centre or right in the cell.</li>
+      <li>Put a <strong>border</strong> around the cells. A border is a dark line, and it also shows on paper.</li>
+    </ul>
+    <p>A table can become a picture too. A <strong>bar chart</strong> draws a bar for every number. The biggest number gets the longest bar, so you see at once which one it is.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="chart"></div>
+    <button class="to-sim" onclick="goSim('sim-table')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Format a table</button>
+
+    <h2><span class="num">3</span> Let the computer do the sum</h2>
+    <p class="big-idea">A <strong>formula</strong> tells the spreadsheet what to work out. It always starts with <strong>=</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="formula"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>You type</th><th>The computer does this</th><th></th></tr>
+      <tr><td>=A2+B2</td><td>It adds the number in A2 and the number in B2</td><td></td></tr>
+      <tr><td>=A2-B2</td><td>It takes the number in B2 away from the number in A2</td><td></td></tr>
+    </table></div>
+    <p>Press Enter, and you see the <strong>answer</strong> in the cell. The formula itself stands in the bar at the top.</p>
+    <p>Why don’t you just type 57? Because a formula keeps watching. Change the number in A2, and the answer changes by itself!</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A paper spreadsheet</h3>
+      <p>Draw a table with columns A, B and C, and three rows. Write numbers in A and B, and formulas in C. A friend is the computer and works out the answers. Rub out one number and change it. Which answers must change?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-sum')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Write formulas</button>

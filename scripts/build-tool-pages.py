@@ -150,7 +150,8 @@ TOOLS = [
               ('drama', 'A stage with sprites', 'Animals and children to code, with backdrops, speech bubbles, sound, questions and variables.'),
               ('cpu', 'A microcontroller board', 'Buttons, LEDs, a colour light and a buzzer to program, with no hardware needed.'),
               ('book-open', 'Lessons with missions', 'The Grade 4 lessons set coding missions, check the program and give a hint when it doesn’t work yet.')],
-    topics=[('Grade 4 · Term 1', ['Phones and tablets', 'Make your text look good', 'Draw with lines', 'Meet the stage', 'Ask, remember, answer', 'Variables that count', 'Meet the microcontroller', 'Lights and buzzers', 'Project: what is the problem?'])],
+    topics=[('Grade 4 · Term 1', ['Phones and tablets', 'Make your text look good', 'Draw with lines', 'Meet the stage', 'Ask, remember, answer', 'Variables that count', 'Meet the microcontroller', 'Lights and buzzers', 'Project: what is the problem?']),
+            ('Grade 4 · Term 2', ['Inside a laptop', 'Your first spreadsheet', 'Draw circles and rectangles', 'Add and subtract', 'Multiply and divide', 'Light patterns', 'Project: investigate'])],
     faq=[('Do we need robotics kits?', 'No. The board in the tool works on its own. If your school has microcontroller kits, learners can plan and test a program here first.'),
          ('Is it in Afrikaans too?', 'Yes. The blocks, the tool and every lesson are in English and Afrikaans.'),
          ('Does it work on a tablet?', 'Yes. Blocks can be dragged with a finger. A tablet or a laptop is easier than a phone, because the program needs space.')],
@@ -182,7 +183,7 @@ def page(t):
     tid = t['id']
     groups = ''.join(f'<div class="tl-group"><h3>{e(g)}</h3><ul>' + ''.join(f'<li>{e(i)}</li>' for i in items) + '</ul></div>' for g, items in t['topics'])
     feats = ''.join(f'<div class="tl-feat"><span class="tl-ficon"><i data-lucide="{ic}"></i></span><h3>{e(h)}</h3><p>{e(p)}</p></div>' for ic, h, p in t['features'])
-    faq = list(t['faq']) + [('How much does it cost?', f'{t["name"]} is one of twenty tools on The Magic Lab. Start with a free account; full access to every tool is one plan, and schools can get a quote for all their learners and teachers.')]
+    faq = list(t['faq']) + [('How much does it cost?', f'{t["name"]} is part of The Magic Lab. Start with a free account; full access to every tool is one plan, and schools can get a quote for all their learners and teachers.')]
     faqs = ''.join(f'<details class="tl-q"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     rel = ''
     for r in t['related']:
@@ -277,7 +278,7 @@ def page(t):
     <div class="ml-shell ml-footer-inner">
       <div>
         <div class="ml-footer-brand"><img src="/assets/logo-prism.svg" alt="">The Magic Lab</div>
-        <p class="ml-footer-line">{e(t['name'])} is one of twenty browser-based STEM tools for South African schools.</p>
+        <p class="ml-footer-line">{e(t['name'])} is part of The Magic Lab: maths, science, technology, coding and robotics for South African schools.</p>
       </div>
       <div class="ml-footer-links">
         <a href="/index.html">All tools</a><a href="/pitch.html">About</a><a href="/pricing.html">Pricing</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>
