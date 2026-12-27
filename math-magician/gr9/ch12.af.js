@@ -113,10 +113,23 @@ MathMagician.registerChapter(12, {
             </p>
           </div>
           <div class="example-box">
-            <div class="example-box-title">✏️ Meerstap-voorbeeld</div>
-            <div class="example-step"><span class="step-num">1</span><span>In 'n diagram: ∠1 = 70°, ∠2 = 110° (mede-binne). Tel dit op tot 180°? 70 + 110 = 180 → Ja, lyne is ewewydig.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Vind onbekende hoek: x = 180° - 55° = 125° (mede-binnehoeke, gegewe lyne ewewydig)</span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Los op vir veranderlike: (3x + 10)° en (x + 50)° is verwisselende hoeke → 3x + 10 = x + 50 → x = 20</span></div>
+            <div class="example-box-title">✏️ Is die lyne ewewydig?</div>
+            <div class="example-step"><span class="step-num">1</span><span>∠1 en ∠2 is mede-binnehoeke, met <span class="math">∠1 = 70°</span> en <span class="math">∠2 = 110°</span>. Is die lyne ewewydig?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Tel die twee hoeke op: <span class="math">70° + 110° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Ja. Mede-binnehoeke wat optel tot 180° bewys dat die lyne ewewydig is.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind 'n onbekende hoek</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die lyne is ewewydig. Twee mede-binnehoeke is x en 55°. Vind x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Mede-binnehoeke tussen ewewydige lyne tel op tot 180°: <span class="math">x + 55° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">x = 180° − 55° = 125°</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Los x op met verwisselende hoeke</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die lyne is ewewydig. Twee verwisselende hoeke is <span class="math">(3x + 10)°</span> en <span class="math">(x + 50)°</span>. Vind x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Verwisselende hoeke tussen ewewydige lyne is gelyk: <span class="math">3x + 10 = x + 50</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">2x = 40</span>, dus <span class="math">x = 20</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Toets: <span class="math">3 × 20 + 10 = 70</span> en <span class="math">20 + 50 = 70</span> ✓</span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Bewys dat twee lyne ewewydig is</div>

@@ -113,10 +113,23 @@ MathMagician.registerChapter(12, {
             </p>
           </div>
           <div class="example-box">
-            <div class="example-box-title">✏️ Multi-step example</div>
-            <div class="example-step"><span class="step-num">1</span><span>In a diagram: ∠1 = 70°, ∠2 = 110° (co-interior). Do they sum to 180°? 70 + 110 = 180 → Yes, lines are parallel.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Find unknown angle: x = 180° - 55° = 125° (co-interior angles, given lines parallel)</span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Solve for variable: (3x + 10)° and (x + 50)° are alternate angles → 3x + 10 = x + 50 → x = 20</span></div>
+            <div class="example-box-title">✏️ Are the lines parallel?</div>
+            <div class="example-step"><span class="step-num">1</span><span>∠1 and ∠2 are co-interior angles, with <span class="math">∠1 = 70°</span> and <span class="math">∠2 = 110°</span>. Are the lines parallel?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Add the two angles: <span class="math">70° + 110° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Yes. Co-interior angles that add up to 180° prove that the lines are parallel.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find an unknown angle</div>
+            <div class="example-step"><span class="step-num">1</span><span>The lines are parallel. Two co-interior angles are x and 55°. Find x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Co-interior angles between parallel lines add up to 180°: <span class="math">x + 55° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">x = 180° − 55° = 125°</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Solve for x with alternate angles</div>
+            <div class="example-step"><span class="step-num">1</span><span>The lines are parallel. Two alternate angles are <span class="math">(3x + 10)°</span> and <span class="math">(x + 50)°</span>. Find x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Alternate angles between parallel lines are equal: <span class="math">3x + 10 = x + 50</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">2x = 40</span>, so <span class="math">x = 20</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Check: <span class="math">3 × 20 + 10 = 70</span> and <span class="math">20 + 50 = 70</span> ✓</span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Prove that two lines are parallel</div>

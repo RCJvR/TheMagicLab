@@ -163,9 +163,17 @@ function posterStage(r) {
   };
 }
 let drawnIn = '';
+/* The worked example being read: which one of the lesson, how many steps are open, and its title. The picture side then belongs to that example, not to the lesson's slider drawing. */
+let reading = -1; // with every part shown: the part that has been scrolled to
+function example() {
+  const q = maths && parts[one || reading < 0 ? cur : reading], x = q && q.nodes.map(n => n.matches('.example-box') ? n : n.querySelector('.example-box')).find(Boolean);
+  if (!x) return null;
+  const h = $('.example-box-title', x);
+  return { at: $$('#lessonPanel .example-box').indexOf(x), step: Math.max(0, $$('.example-step', x).filter(n => !n.classList.contains('sbs-wait')).length - 1), title: h ? label(h) : '' };
+}
 function paint() {
   drawnIn = lang;
-  if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, wide: !!p.wide, id: p.panel && p.panel.el.id, quiz: !!p.nodes && p.nodes.some(n => n.matches('.quiz-section')), repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
+  if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, example: example(), wide: !!p.wide, id: p.panel && p.panel.el.id, quiz: !!p.nodes && p.nodes.some(n => n.matches('.quiz-section')), repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
   const d = stage.draw(val, cur);
   $('.mlp-dr', po).innerHTML = d.html; $('.mlp-cap', po).textContent = d.caption; $('input', po).value = val;
 }
@@ -283,7 +291,7 @@ function frame() {
 
   $('.mlp-pv', foot).onclick = () => show(cur - 1, true);
   $('.mlp-nx', foot).onclick = () => show(cur + 1, true);
-  $('.mlp-one', top).onclick = () => { one = !one; view(); if (parts[cur].nodes.length && !one && cur) (parts[cur].nodes.find(heading) || parts[cur].nodes[0]).scrollIntoView(); else scrollTo(0, 0); };
+  $('.mlp-one', top).onclick = () => { one = !one; reading = -1; view(); if (stage.paint) paint(); if (parts[cur].nodes.length && !one && cur) (parts[cur].nodes.find(heading) || parts[cur].nodes[0]).scrollIntoView(); else scrollTo(0, 0); };
   const co = $('.mlp-co', top), shut = f => { if (menu.hidden) return; menu.hidden = true; co.setAttribute('aria-expanded', 'false'); if (f) co.focus(); };
   co.onclick = () => { menu.hidden = !menu.hidden; co.setAttribute('aria-expanded', !menu.hidden); if (!menu.hidden) ($('[aria-current]', menu) || menu).focus(); };
   menu.onclick = e => {
@@ -296,6 +304,14 @@ function frame() {
       shut(); jump(e, b.dataset.r);
     }
   };
+  if (maths) {
+    document.addEventListener('ml:step', () => { if (ready && parts.length && stage && stage.paint) paint(); });
+    document.addEventListener('scroll', () => {
+      if (one || !parts.length || !stage || !stage.paint) return;
+      let k = 0; parts.forEach((q, i) => { if (q.nodes[0] && q.nodes[0].getBoundingClientRect().top < innerHeight * .45) k = i; });
+      if (k !== reading) { reading = k; paint(); }
+    }, { capture: true, passive: true });
+  }
   document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !co.contains(e.target)) shut(); if (root.classList.contains('mlp-drawer') && !e.target.closest('#sidebar,#lessonSidebar')) drawer(false); });
   onkey = e => {
     if (e.key === 'Escape') { if (!menu.hidden || root.classList.contains('mlp-drawer')) e.stopImmediatePropagation(); shut(true); drawer(false); return; }
