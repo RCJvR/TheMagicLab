@@ -1,19 +1,11 @@
 /* The Magic Lab — the board beside a worked example in the Grade 9 maths rooms. MLRooms.examples['m9-<topic>'] has one entry for each worked example of the lesson, in order.
    An entry is step → [drawing, sentence, sentence in Afrikaans], with step counting from 0, drawn in a 340 × 300 box with the example's own letters and numbers.
-   An example without an entry gets a clear board with its title (see lesson.js), never the lesson's slider drawing: those numbers belong to something else. Helpers are in maths-kit.js. */
+   An example without an entry gets a clear board with its title (see lesson.js), never the lesson's slider drawing: those numbers belong to something else. The helpers are in maths-kit.js, the last ones (MLRooms.kit.ex) only for these drawings. */
 (function () {
 'use strict';
-const K = MLRooms.kit, { p, l, CREAM, SUN, BLUE } = K, { t, ang, at, label } = K.maths, RAD = Math.PI / 180, X = MLRooms.examples = MLRooms.examples || {};
+const K = MLRooms.kit, M = K.maths, { c, p, l, CREAM, SUN, BLUE, GREEN, RED, INK } = K, X = MLRooms.examples = MLRooms.examples || {};
+const { t, ang, at, pol, sq, same, side, ngon, arc, arrow, drum, cone, ball, prism, box, plane, shape } = M, { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can } = K.ex;
 
-/* Two lines cut by a third at an angle of a degrees. F: [0 top or 1 bottom crossing, from, to, colour, label, how far away the label is, in which direction].
-   par: the arrows that say the lines are parallel; lit: the lines light up, because that is what was found; names: AB, CD, EF, G and H. */
-function lines(a, F, o = {}) {
-  const y1 = 82, y2 = 176, d = 47 / Math.tan(a * RAD), P = [170 + d, y1], Q = [170 - d, y2], hue = o.lit ? SUN : CREAM;
-  const angles = F.map(f => { const w = f[0] ? Q : P, m = at(...w, f[6] || (f[1] + f[2]) / 2, f[5] || 52); return ang(...w, 30, f[1], f[2], f[3]) + t(m[0], m[1] + 7, f[4], 21, f[3]); }).join('');
-  const names = o.names ? [['A', 12, y1 + 7], ['B', 328, y1 + 7], ['C', 12, y2 + 7], ['D', 328, y2 + 7], ['E', at(...P, a, 76)[0], at(...P, a, 76)[1] + 7], ['F', at(...Q, a + 180, 78)[0], at(...Q, a + 180, 78)[1] + 7], ['G', P[0] - 14, P[1] - 9], ['H', Q[0] + 15, Q[1] + 23]].map(n => t(n[1], n[2], n[0], 20)).join('') : '';
-  return angles + l(24, y1, 316, y1, 5, hue) + l(24, y2, 316, y2, 5, hue) + l(...at(...P, a, 62), ...at(...Q, a + 180, 62), 5, CREAM) + (o.par ? p('M294 73L306 82L294 91M294 167L306 176L294 185', 'none', hue, 4) : '') + names;
-}
-const under = (s, f = SUN) => label(s, 284, f, 27);
 
 /* The letter that shows which two angles belong together, traced over two parallel lines: Z and N alternate, F corresponding, C co-interior. */
 const LETTERS = { // the two parallel lines, the line that cuts them, the letter, and its two angles as [corner, from, to]
@@ -94,23 +86,6 @@ X['m9-24'].letters = () => [['Z', 'N', 'F', 'C'].map((n, i) => `<g transform="tr
 MLRooms.kit.maths.letter = letter;
 
 /* ── The other geometry and measurement lessons ── */
-const M = K.maths, { c, GREEN, RED, INK } = K, { pol, sq, same, side, ngon, arc, eq, fit, arrow, drum, cone, ball, prism, box, plane, shape } = M;
-const WASH = '#3aa0e844', LIT = '#ffcb4555', LEAF = '#4fb06a66', S = L => s => L[Math.min(s, L.length - 1)];
-const seg = (a, b, w = 4, f = CREAM) => l(a[0], a[1], b[0], b[1], w, f), dash = (a, b, f = CREAM) => `<path d="M${a.join(' ')}L${b.join(' ')}" fill="none" stroke="${f}" stroke-width="3" stroke-dasharray="7 7"/>`;
-const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dot = (q, f = SUN, z = 6) => c(q[0], q[1], z, f, INK, 2), sum = q => q.reduce((a, v) => [a[0] + v[0] / q.length, a[1] + v[1] / q.length], [0, 0]);
-/* Names of corners, just outside the shape. */
-const names = (q, s, d = 17, o = sum(q)) => q.map((v, i) => { const k = Math.hypot(v[0] - o[0], v[1] - o[1]) || 1; return t(v[0] + (v[0] - o[0]) / k * d, v[1] + (v[1] - o[1]) / k * d + 7, [...s.matchAll(/[A-Z]'?/g)][i][0], 20); }).join('');
-/* The angle inside a shape at corner i, whatever way round the shape is drawn. */
-const corner = (q, i, f, lab, d = 26, far) => {
-  const n = q.length, v = q[i], dir = w => Math.atan2(v[1] - w[1], w[0] - v[0]) / RAD, a = dir(q[(i + 1) % n]), b = dir(q[(i + n - 1) % n]), w = ((b - a) % 360 + 360) % 360, from = w <= 180 ? a : b, size = w <= 180 ? w : 360 - w;
-  const m = at(...v, from + size / 2, far || d + 20); return ang(...v, d, from, from + size, f) + (lab ? t(m[0], m[1] + 7, lab, 18, f) : '');
-};
-const rect = (x, y, w, h, f = WASH, s = CREAM) => pol([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], f, s);
-/* A right-angled triangle, legs a (up) and b (along), with the right angle at the bottom left. */
-const right = (a, b, la, lb, lc, o = {}) => { const k = o.k || Math.min(150 / a, 210 / b), x = o.x || 170 - b * k / 2, y = o.y || 222, A = [x, y - a * k], C = [x, y], B = [x + b * k, y]; return pol([A, B, C], o.f || WASH) + sq(C, A, B) + side(C, A, la, 21, o.ca || SUN, 14 + String(la).length * 4) + side(B, C, lb, 21, o.cb || SUN) + side(A, B, lc, 21, o.cc || BLUE, 18 + String(lc).length * 3); };
-/* Half a circle on the right of the line x, from y − r to y + r. */
-const half = (x, y, r, f, s = CREAM) => p(`M${x} ${y - r}A${r} ${r} 0 0 1 ${x} ${y + r}Z`, f, s, 4);
-
 /* 10.1 Bisectors and perpendicular lines */
 {
   const T = [[70, 226], [284, 226], [128, 62]], cc = (() => { const [[a, b], [d, e], [f, g]] = T, D = 2 * (a * (e - g) + d * (g - b) + f * (b - e)), A = a * a + b * b, B = d * d + e * e, C = f * f + g * g; return [(A * (e - g) + B * (g - b) + C * (b - e)) / D, (A * (f - d) + B * (a - f) + C * (d - a)) / D]; })(), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -368,8 +343,6 @@ X['m9-25'] = [S([
     [R0(20, 104, 110, '1', '', WASH) + arrow(130, 150, 156, 150) + R0(166, 156, 66, '1,5', '0,6', LIT, SUN) + under('1,5 × 0,6 = 0,9'), '0,9 is less than the whole area: 10% smaller.', '0,9 is minder as die hele oppervlakte: 10% kleiner.']
   ])];
 }
-/* Solids with their sizes. */
-const can = (r, h, x = 150, a = 72, H = 140, y = 220) => drum(x, y, a, H) + seg([x, y - H], [x + a, y - H], 4, INK) + (r ? t(x, y - H - a * .3 - 10, r, 21) : '') + (h ? seg([x + a + 14, y], [x + a + 14, y - H], 3, SUN) + M.tx(x + a + 23, y - H / 2 + 7, h, 21, SUN) : '');
 /* 15.1 Surface area */
 {
   const net = i => c(170, 78, 30, i === 2 ? WASH : SUN, INK, 2) + c(170, 222, 30, i === 2 ? WASH : SUN, INK, 2) + rect(66, 110, 208, 80, i === 1 ? WASH : BLUE, INK);

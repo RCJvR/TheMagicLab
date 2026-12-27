@@ -1,5 +1,5 @@
 /* The Magic Lab — drawing helpers for the exhibits in the maths rooms (Math Magician, Grades 7 to 9): written working, fractions, number lines, grids, graphs, angles, solids, dice.
-   Used by exhibits-maths-7.js, -8.js and -9.js. Loads after data.js and code-kit.js. An exhibit is drawn in a 340 × 300 box and gives [picture, sentence, sentence in Afrikaans]. */
+   Used by exhibits-maths-7.js, -8.js and -9.js and by examples-maths-7.js, -8.js and -9.js. Loads after data.js and code-kit.js. An exhibit is drawn in a 340 × 300 box and gives [picture, sentence, sentence in Afrikaans]. */
 (function () {
 'use strict';
 const K = MLRooms.kit, { c, p, l, step, INK, CREAM, SUN, RED, BLUE, GREEN } = K, { r, rr } = K.code, R = Math.PI / 180;
@@ -126,4 +126,35 @@ function tree(A, B, on = () => 0, o = {}) {
 const label = (s, y = 34, f = CREAM, z = 24) => eq(170, y, s, fit(s, z, 312), f); // a line of words across the exhibit
 
 MLRooms.kit.maths = { N, t, tx, eq, ew, fit, work, X, C, Wk, Cards, line, hop, arrow, cells, bar, pie, tab, mach, scales, dots, axes, plane, shape, cols, pol, at, ngon, ang, arc, sq, same, side, move, prism, box, cubes, drum, cone, ball, pyr, HUE, die, coin, marble, tree, label, DIM };
+
+/* ── Worked examples ── */
+/* Used by examples-maths-7.js, -8.js and -9.js, the drawings beside the worked examples. */
+const RAD = R;
+/* Two lines cut by a third at an angle of a degrees. F: [0 top or 1 bottom crossing, from, to, colour, label, how far away the label is, in which direction].
+   par: the arrows that say the lines are parallel; lit: the lines light up, because that is what was found; names: AB, CD, EF, G and H. */
+function lines(a, F, o = {}) {
+  const y1 = 82, y2 = 176, d = 47 / Math.tan(a * RAD), P = [170 + d, y1], Q = [170 - d, y2], hue = o.lit ? SUN : CREAM;
+  const angles = F.map(f => { const w = f[0] ? Q : P, m = at(...w, f[6] || (f[1] + f[2]) / 2, f[5] || 52); return ang(...w, 30, f[1], f[2], f[3]) + t(m[0], m[1] + 7, f[4], 21, f[3]); }).join('');
+  const names = o.names ? [['A', 12, y1 + 7], ['B', 328, y1 + 7], ['C', 12, y2 + 7], ['D', 328, y2 + 7], ['E', at(...P, a, 76)[0], at(...P, a, 76)[1] + 7], ['F', at(...Q, a + 180, 78)[0], at(...Q, a + 180, 78)[1] + 7], ['G', P[0] - 14, P[1] - 9], ['H', Q[0] + 15, Q[1] + 23]].map(n => t(n[1], n[2], n[0], 20)).join('') : '';
+  return angles + l(24, y1, 316, y1, 5, hue) + l(24, y2, 316, y2, 5, hue) + l(...at(...P, a, 62), ...at(...Q, a + 180, 62), 5, CREAM) + (o.par ? p('M294 73L306 82L294 91M294 167L306 176L294 185', 'none', hue, 4) : '') + names;
+}
+const under = (s, f = SUN) => label(s, 284, f, 27);
+const WASH = '#3aa0e844', LIT = '#ffcb4555', LEAF = '#4fb06a66', S = L => s => L[Math.min(s, L.length - 1)];
+const seg = (a, b, w = 4, f = CREAM) => l(a[0], a[1], b[0], b[1], w, f), dash = (a, b, f = CREAM) => `<path d="M${a.join(' ')}L${b.join(' ')}" fill="none" stroke="${f}" stroke-width="3" stroke-dasharray="7 7"/>`;
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dot = (q, f = SUN, z = 6) => c(q[0], q[1], z, f, INK, 2), sum = q => q.reduce((a, v) => [a[0] + v[0] / q.length, a[1] + v[1] / q.length], [0, 0]);
+/* Names of corners, just outside the shape. */
+const names = (q, s, d = 17, o = sum(q)) => q.map((v, i) => { const k = Math.hypot(v[0] - o[0], v[1] - o[1]) || 1; return t(v[0] + (v[0] - o[0]) / k * d, v[1] + (v[1] - o[1]) / k * d + 7, [...s.matchAll(/[A-Z]'?/g)][i][0], 20); }).join('');
+/* The angle inside a shape at corner i, whatever way round the shape is drawn. */
+const corner = (q, i, f, lab, d = 26, far) => {
+  const n = q.length, v = q[i], dir = w => Math.atan2(v[1] - w[1], w[0] - v[0]) / RAD, a = dir(q[(i + 1) % n]), b = dir(q[(i + n - 1) % n]), w = ((b - a) % 360 + 360) % 360, from = w <= 180 ? a : b, size = w <= 180 ? w : 360 - w;
+  const m = at(...v, from + size / 2, far || d + 20); return ang(...v, d, from, from + size, f) + (lab ? t(m[0], m[1] + 7, lab, 18, f) : '');
+};
+const rect = (x, y, w, h, f = WASH, s = CREAM) => pol([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], f, s);
+/* A right-angled triangle, legs a (up) and b (along), with the right angle at the bottom left. */
+const right = (a, b, la, lb, lc, o = {}) => { const k = o.k || Math.min(150 / a, 210 / b), x = o.x || 170 - b * k / 2, y = o.y || 222, A = [x, y - a * k], C = [x, y], B = [x + b * k, y]; return pol([A, B, C], o.f || WASH) + sq(C, A, B) + side(C, A, la, 21, o.ca || SUN, 14 + String(la).length * 4) + side(B, C, lb, 21, o.cb || SUN) + side(A, B, lc, 21, o.cc || BLUE, 18 + String(lc).length * 3); };
+/* Half a circle on the right of the line x, from y − r to y + r. */
+const half = (x, y, r, f, s = CREAM) => p(`M${x} ${y - r}A${r} ${r} 0 0 1 ${x} ${y + r}Z`, f, s, 4);
+/* Solids with their sizes. */
+const can = (r, h, x = 150, a = 72, H = 140, y = 220) => drum(x, y, a, H) + seg([x, y - H], [x + a, y - H], 4, INK) + (r ? t(x, y - H - a * .3 - 10, r, 21) : '') + (h ? seg([x + a + 14, y], [x + a + 14, y - H], 3, SUN) + tx(x + a + 23, y - H / 2 + 7, h, 21, SUN) : '');
+MLRooms.kit.ex = { RAD, lines, under, WASH, LIT, LEAF, S, seg, dash, mid, dot, names, corner, rect, right, half, can };
 })();
