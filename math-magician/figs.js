@@ -352,18 +352,18 @@
         E(cx, bot, rx, ry, 'front'); E(cx, bot, rx, ry, 'back', 'mf-mu mf-dash');
         L(cx - rx, top, cx - rx, bot); L(cx + rx, top, cx + rx, bot);
         L(cx, bot, cx + rx, bot, 'mf-ac'); L(cx, top, cx, bot, 'mf-mu mf-dash');
-        if (lab.r) T(cx + rx / 2, bot - 6, lab.r); if (lab.h) T(cx + rx + 8, (top + bot) / 2, lab.h, 'start');
+        if (lab.r) T(cx + rx / 2, bot - 18, lab.r); if (lab.h) T(cx + rx + 8, (top + bot) / 2, lab.h, 'start');
       } else if (k === 'cone') {
         E(cx, bot, rx, ry, 'front'); E(cx, bot, rx, ry, 'back', 'mf-mu mf-dash');
         L(cx - rx, bot, cx, top - 16); L(cx + rx, bot, cx, top - 16);
         L(cx, top - 16, cx, bot, 'mf-mu mf-dash'); L(cx, bot, cx + rx, bot, 'mf-ac');
-        if (lab.r) T(cx + rx / 2, bot - 6, lab.r); if (lab.h) T(cx - 6, s.hy ? top + (bot - top) * s.hy : (top + bot) / 2, lab.h, 'end'); if (lab.s) T(cx + rx / 2 + 14, (top + bot) / 2 - 8, lab.s, 'start');
+        if (lab.r) T(cx + rx / 2, bot - 18, lab.r); if (lab.h) T(cx - 6, s.hy ? top + (bot - top) * s.hy : (top + bot) / 2, lab.h, 'end'); if (lab.s) T(cx + rx / 2 + 14, (top + bot) / 2 - 8, lab.s, 'start');
       } else {
         const R = 64, cy = k === 'sphere' ? H / 2 : H / 2 + 26;
         if (k === 'sphere') svg.appendChild(el('circle', { cx, cy, r: R, class: 'mf-ln' }));
         else svg.appendChild(el('path', { d: `M${cx - R},${cy} A${R},${R} 0 0 1 ${cx + R},${cy}`, class: 'mf-ln' }));
         E(cx, cy, R, 14, 'front'); E(cx, cy, R, 14, 'back', 'mf-mu mf-dash');
-        L(cx, cy, cx + R, cy, 'mf-ac'); if (lab.r) T(cx + R / 2, cy - 6, lab.r);
+        L(lab.d ? cx - R : cx, cy, cx + R, cy, 'mf-ac'); if (lab.r) T(cx + R / 2, cy - 18, lab.r); if (lab.d) T(cx, cy - 19, lab.d);
       }
     } else { // cuboid, triangular prism, square pyramid: front face, back face pushed up and to the right
       const w = s.bw || 100, h = s.hh || 80, ox = s.ox || 38, oy = s.oy || 28;

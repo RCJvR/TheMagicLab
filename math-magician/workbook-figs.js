@@ -61,14 +61,80 @@ function parallel(d, o) {
   return s;
 }
 
-window.WBFigs = { add: (ch, list) => { all[ch] = Object.assign(all[ch] || {}, list); }, all, rays, cross, parallel };
+/* ── Shapes ── One unit is 48 pixels, so labels fit the same way everywhere. */
+const U = 48, wide = s => Math.max(0, ...(s.txt || []).filter(x => x[3] === 'len').map(x => String(x[2]).length));
+/* A figure from geo parts, sized to its points (and to the circles in it). */
+function draw(s, o = {}) {
+  const c = s.circ || [], P = Object.values(s.pts).concat(...c.map(q => { const v = s.pts[q[0]] || q[0]; return [[v[0] - q[1], v[1] - q[1]], [v[0] + q[1], v[1] + q[1]]]; }), s.also || []), X = P.map(p => p[0]), Y = P.map(p => p[1]);
+  const view = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)], px = o.px || Math.max(34, 12 + 7.4 * wide(s)), py = o.py || 26;
+  // equal padding left and right, a smaller one above and below
+  view[0] -= px / U; view[2] += px / U; view[1] -= py / U; view[3] += py / U;
+  return Object.assign({ t: 'geo', pad: 0, view, w: Math.round((view[2] - view[0]) * U), h: Math.round((view[3] - view[1]) * U) }, s);
+}
+/* A polygon with corners v. names 'ABC'; sides { 0: '5 cm' } (0 runs from corner 0 to corner 1); ang { 0: '2x' };
+   ra [corner]; tick and par [[side, how many]]; pts, seg, txt, lab, dots, circ, arc, also: extra parts for figs.js. */
+function poly(v, o = {}) {
+  const n = v.length, area = v.reduce((a, p, i) => a + p[0] * v[(i + 1) % n][1] - p[1] * v[(i + 1) % n][0], 0), id = i => o.names ? o.names[i % n] : 'v' + i % n, s = { pts: {}, poly: [v.map((_, i) => id(i))], seg: [], ang: [], ra: [], txt: (o.txt || []).slice(), tick: [], par: [], nolab: (o.nolab || []).slice(), dots: o.dots || [], lab: o.lab || {}, circ: o.circ, arc: o.arc, also: o.also };
+  v.forEach((p, i) => { s.pts[id(i)] = p; if (!o.names) s.nolab.push(id(i)); s.seg.push([id(i), id(i + 1), (o.hue || {})[i]]);
+    const L = (o.sides || {})[i]; if (!L) return; // the length of a side, outside it and clear of it
+    const q = v[(i + 1) % n], dx = q[0] - p[0], dy = q[1] - p[1], z = Math.hypot(dx, dy), g = area > 0 ? 1 : -1, nx = dy / z * g, ny = -dx / z * g, r = Math.abs(nx) * (String(L).length * 3.7 + 1) / U + Math.abs(ny) * 6 / U + 0.13;
+    s.txt.push([+((p[0] + q[0]) / 2 + nx * r).toFixed(3), +((p[1] + q[1]) / 2 + ny * r - 0.09).toFixed(3), L, 'len']); });
+  Object.assign(s.pts, o.pts); (o.seg || []).forEach(x => s.seg.push(x));
+  (o.ra || []).forEach(i => s.ra.push([id(i + 1), id(i), id(i + n - 1)]));
+  (o.tick || []).forEach(([i, k]) => s.tick.push([id(i), id(i + 1), k || 1])); (o.par || []).forEach(([i, k, back]) => s.par.push([id(back ? i + 1 : i), id(back ? i : i + 1), k || 1])); // back: the arrow points the other way
+  Object.keys(o.ang || {}).forEach((i, k) => { i = +i; const V = v[i], a = Math.atan2(v[(i + 1) % n][1] - V[1], v[(i + 1) % n][0] - V[0]) / deg, b = Math.atan2(v[(i + n - 1) % n][1] - V[1], v[(i + n - 1) % n][0] - V[0]) / deg, w = ((b - a) % 360 + 360) % 360, d = w > 180 ? 360 - w : w, m = (w > 180 ? b : a) + d / 2, L = o.ang[i];
+    s.ang.push([id(i + 1), id(i), id(i + n - 1), '', HUES[k % 4], 18]);
+    if (L) { const t = inside(m, d, L, 0.7); s.txt.push([+(V[0] + t[0]).toFixed(2), +(V[1] + t[1] - 0.1).toFixed(2), L, HUES[k % 4]]); } });
+  return Object.assign(draw(s, o), o.scale ? { scale: true } : {});
+}
+/* A triangle on a level base from its angles at the left and the right; o as for poly, corners: left, right, top. */
+const tri = (a, b, o = {}) => { const w = o.w || 4.6, h = w / (1 / Math.tan(a * deg) + 1 / Math.tan(b * deg)); return poly([[0, 0], [w, 0], [+(h / Math.tan(a * deg)).toFixed(3), +h.toFixed(3)]], o); };
+/* A right-angled triangle: across and up are its legs. */
+const right = (w, h, L, o = {}) => poly([[0, 0], [w, 0], [0, h]], Object.assign({ ra: [0], sides: { 0: L[0], 1: L[2], 2: L[1] } }, o));
+const rect = (w, h, L = [], o = {}) => poly([[0, 0], [w, 0], [w, h], [0, h]], Object.assign({ ra: [0, 1, 2, 3], sides: { 0: L[0], 1: L[1] } }, o));
+/* Side by side in one figure: a list of poly figures. */
+function row(L, gap = 0.7) {
+  const out = { pts: {}, nolab: [], names: {}, lab: {}, dots: [] }; let x = 0;
+  L.forEach((s, k) => { const id = q => typeof q === 'string' && s.pts[q] ? q + '~' + k : q, mv = q => [q[0] + x - s.view[0], q[1]], pt = q => Array.isArray(q) ? mv(q) : id(q);
+    Object.keys(s.pts).forEach(q => { out.pts[id(q)] = mv(s.pts[q]); out.names[id(q)] = q; if (s.nolab.includes(q)) out.nolab.push(id(q)); if (s.lab[q]) out.lab[id(q)] = s.lab[q]; });
+    // the letters of each shape point away from that shape, not from the whole row
+    const v = s.poly[0].map(q => s.pts[q]), m = [0, 1].map(i => v.reduce((a, p) => a + p[i], 0) / v.length);
+    s.poly[0].forEach(q => { if (out.lab[id(q)] || out.nolab.includes(id(q))) return; const p = s.pts[q], dx = p[0] - m[0], dy = p[1] - m[1]; out.lab[id(q)] = (dy > 0.35 ? 'n' : dy < -0.35 ? 's' : '') + (dx > 0.5 ? 'e' : dx < -0.5 ? 'w' : '') || 'n'; });
+    ['poly', 'seg', 'tick', 'par'].forEach(t => (s[t] || []).forEach(q => (out[t] = out[t] || []).push(q.map((z, i) => t !== 'poly' && i > 1 ? z : pt(z)))));
+    ['ra', 'ang'].forEach(t => (s[t] || []).forEach(q => (out[t] = out[t] || []).push(q.map((z, i) => i < 3 ? pt(z) : z))));
+    (s.txt || []).forEach(q => (out.txt = out.txt || []).push([q[0] + x - s.view[0], ...q.slice(1)])); (s.circ || []).forEach(q => (out.circ = out.circ || []).push([pt(q[0]), ...q.slice(1)])); out.dots.push(...s.dots.map(id));
+    x += s.view[2] - s.view[0] + gap; });
+  const y = L.map(s => s.view); return Object.assign({ t: 'geo', pad: 0, view: [0, Math.min(...y.map(v => v[1])), x - gap, Math.max(...y.map(v => v[3]))], w: Math.round((x - gap) * U), h: Math.round((Math.max(...y.map(v => v[3])) - Math.min(...y.map(v => v[1]))) * U) }, out);
+}
+/* A circle with its radius r, or its diameter d. */
+const circle = (L, o = {}) => draw({ pts: { O: [0, 0] }, nolab: ['O'], dots: ['O'], circ: [['O', 1.6, 'fl'], ['O', 1.6]], seg: [[o.d ? [-1.6, 0] : 'O', [1.6, 0], 'ac']], txt: [[o.d ? 0 : 0.8, 0.14, L, 'len']] }, { px: 12, py: 12 });
+/* A circle inside a bigger one: r is the small radius, w the width of the ring. */
+const ring = (r, w) => draw({ pts: { O: [0, 0] }, nolab: ['O'], dots: ['O'], circ: [['O', 2.1, 'fl'], ['O', 2.1], ['O', 1.35]], seg: [['O', [1.35, 0], 'ac'], [[1.35, 0], [2.1, 0], 'or']], txt: [[0.68, 0.14, r, 'ac'], [1.72, 0.14, w, 'len']] }, { px: 12, py: 12 });
+/* Points on squared paper; q { A: [1, 2] }, join: the order in which they are joined. True to scale. */
+const grid = (q, view, o = {}) => ({ t: 'geo', scale: true, pad: 14, w: (view[2] - view[0]) * (o.u || 26) + 28, h: (view[3] - view[1]) * (o.u || 26) + 28, view, grid: 1, axes: { ticks: 1, o: false }, pts: q, dots: Object.keys(q), poly: o.join ? [o.join.split('')] : [], seg: (o.join ? o.join.split('').map((p, i, a) => [p, a[(i + 1) % a.length]]) : []).concat(o.seg || []), lab: o.lab || {}, nolab: o.nolab || [], txt: o.txt || [], fn: o.fn });
+/* An upright prism, or a pyramid, on a base with n corners. */
+function solidN(n, o = {}) {
+  const top = o.pyramid ? null : o.h || 2, R = o.r || 1.35, a0 = o.turn || 0, s = { pts: {}, nolab: [], seg: [] }, P = i => at([0, 0], 1, a0 + i % n * 360 / n).map((v, k) => +(v * (k ? 0.4 : 1) * R).toFixed(3)), back = i => P(i)[1] > 0.05;
+  if (!top) s.pts.T = [0, 2.3];
+  for (let i = 0; i < n; i++) { s.pts['b' + i] = P(i); if (top) s.pts['t' + i] = [P(i)[0], P(i)[1] + top]; }
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n, h = back(i) || back(j) ? 'mu dash' : null; s.seg.push(['b' + i, 'b' + j, h], top ? ['t' + i, 't' + j] : ['b' + i, 'T', back(i) ? 'mu dash' : null]); if (top) s.seg.push(['b' + i, 't' + i, back(i) ? 'mu dash' : null]); }
+  s.nolab = Object.keys(s.pts); s.scale = true; return draw(s, { px: 12, py: 12 });
+}
+const solid = (kind, labels, o = {}) => Object.assign({ t: 'solid', kind, labels, w: 230, h: 170 }, o);
+/* A spinner with equal parts. */
+const spinner = L => { const n = L.length, R = L.some(q => q.length > 2) ? 1.9 : 1.5, z = R > 1.5 ? 1.25 : 1.1; return draw({ scale: true, pts: { O: [0, 0] }, nolab: ['O'], dots: ['O'], circ: [['O', R]], seg: L.map((_, i) => ['O', at([0, 0], R, 90 + i * 360 / n)]).concat([[at([0, 0], 0.3, 200), at([0, 0], 0.68, 20), 'hl', '>']]), txt: L.map((q, i) => { const p = at([0, 0], z, 90 - (i + 0.5) * 360 / n); return [p[0], p[1] - 0.12, q]; }) }, { px: 12, py: 12 }); };
+
+window.WBFigs = { add: (ch, list) => { all[ch] = Object.assign(all[ch] || {}, list); }, all, rays, cross, parallel, draw, poly, tri, right, rect, row, circle, ring, grid, solidN, solid, spinner };
+/* Afrikaans writes a decimal comma. */
+const comma = f => JSON.parse(JSON.stringify(f, (k, v) => typeof v === 'string' ? v.replace(/(\d)\.(\d)/g, '$1,$2') : v));
 window.wbFig = (ch, num, label) => {
-  const f = (all[ch] || {})[key(num, label)]; if (!f) return '';
+  let f = (all[ch] || {})[key(num, label)]; if (!f) return '';
+  if (af()) f = comma(typeof f === 'function' ? f(true) : f); else if (typeof f === 'function') f = f(false); // a figure with words in it
   const s = Object.assign({ alt: (af() ? 'Figuur by vraag ' : 'Figure for question ') + num + (label ? ' ' + String(label).replace(/\W/g, '') : ''), cap: f.scale ? undefined : af() ? 'Nie volgens skaal geteken nie' : 'Not drawn to scale' }, f);
   return `<div class="mf-fig wb-fig" data-fig="${JSON.stringify(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></div>`;
 };
 /* On paper every line and letter is black. */
 const st = document.createElement('style');
-st.textContent = '.wb-fig{margin:6px 0 14px 32px;text-align:left;width:fit-content;max-width:calc(100% - 32px)}.wb-fig .mf-cap{text-align:center}@media screen and (min-width:900px){.wb-fig{zoom:1.3}.wb-fig .mf-cap{font-size:10.5px}}@media print{.wb-fig{break-inside:avoid;break-before:avoid;break-after:avoid;margin:2mm 0 3mm 32px}.wb-fig .mf :is(line,path,polyline,polygon,circle):not([class*=mf-arrowhead]):not(.mf-dot):not(.mf-grid){stroke:#000!important}.wb-fig .mf :is(text,.mf-dot,.mf-arrowhead){fill:#000!important}.wb-fig .mf-cap{color:#333!important}}';
+st.textContent = '.wb-fig{margin:6px 0 14px 32px;text-align:left;width:fit-content;max-width:calc(100% - 32px)}.wb-fig .mf-cap{text-align:center}@media screen and (min-width:900px){.wb-fig{zoom:1.3}.wb-fig .mf-cap{font-size:10.5px}}@media print{.wb-fig{break-inside:avoid;break-before:avoid;break-after:avoid;margin:2mm 0 3mm 32px}.wb-fig .mf :is(line,path,polyline,polygon,circle):not([class*=mf-arrowhead]):not(.mf-dot):not(.mf-grid){stroke:#000!important}.wb-fig .mf :is(text,.mf-dot,.mf-arrowhead){fill:#000!important}.wb-fig .mf-grid{stroke:#bbb!important}.wb-fig .mf-fl{fill:none!important}.wb-fig .mf-bar{fill:#bbb!important;stroke:#000!important}.wb-fig .mf-bar3{fill:#fff!important;stroke:#000!important}.wb-fig .mf-cap{color:#333!important}}';
 document.head.append(st);
 })();
