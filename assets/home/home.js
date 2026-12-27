@@ -8,7 +8,7 @@ const get = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) {
 const esc = t => String(t).replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;');
 const W = {
   en: { tools: 'All tools', about: 'About', pricing: 'Pricing', other: 'Afrikaans', upgrade: 'Upgrade to Pro', signin: 'Sign in', skip: 'Skip to the tools', grade: 'Grade', any: 'All grades', choose: 'Choose a grade',
-    pitch: 'Nineteen labs.<br>One browser tab.', sub: '<b>Maths, science, coding, design and robotics for Grades 4 to 12, in line with CAPS and IEB.</b> Nothing to install. Try everything free for 30 days, no card needed. Choose your grade to start.',
+    pitch: 'Maths, science and coding,<br>Grades 4 to 12.', sub: 'Interactive lessons and simulations in line with CAPS and IEB, in English and Afrikaans.',
     w1: 'Grades 4 to 6', w2: 'Grades 7 to 9', w3: 'Grades 10 to 12', w1t: 'Every lesson wins a sticker for your album.', w2t: 'Every science, technology and coding lesson lights up a room.', w3t: 'Every topic is a poster that moves with you.',
     k1: 'Grades 1 to 3', k1t: '<b>Picture Robot:</b> code with pictures, no reading needed. Free, no sign-in.', k1b: 'Play',
     notebook: 'Notebook', cards: 'Flashcards', tests: 'Tests', timer: 'Timer', teacher: 'Teacher dashboard', change: 'Change subjects', yours: 'Your subjects', two: 'Choose two to four.', save: 'Save', close: 'Close', open: 'Open', preview: 'Preview',
@@ -20,7 +20,7 @@ const W = {
     state: { no: 'not earned yet', yes: 'earned', shiny: 'shiny', '': 'dark', half: 'started', lit: 'lit' }, subjects: g => `Grade ${g} subjects`,
     demo: ['See full albums', 'Back to the empty albums'], demoOn: 'An example of full albums.', demoR: ['See every room lit', 'Turn the lights off'], demoOnR: 'An example with every room lit.' },
   af: { tools: 'Alle hulpmiddels', about: 'Oor ons', pricing: 'Pryse', other: 'English', upgrade: 'Gradeer op na Pro', signin: 'Meld aan', skip: 'Gaan na die hulpmiddels', grade: 'Graad', any: 'Alle grade', choose: 'Kies ’n graad',
-    pitch: 'Negentien laboratoriums.<br>Een blaaieroortjie.', sub: '<b>Wiskunde, wetenskap, kodering, ontwerp en robotika vir Graad 4 tot 12, volgens KABV en IEB.</b> Niks om te installeer nie. Probeer alles 30 dae gratis, sonder ’n kaart. Kies jou graad om te begin.',
+    pitch: 'Wiskunde, wetenskap en kodering,<br>Graad 4 tot 12.', sub: 'Interaktiewe lesse en simulasies volgens KABV en IEB, in Afrikaans en Engels.',
     w1: 'Graad 4 tot 6', w2: 'Graad 7 tot 9', w3: 'Graad 10 tot 12', w1t: 'Elke les wen ’n plakker vir jou album.', w2t: 'Elke wetenskap-, tegnologie- en kodeerles verlig ’n kamer.', w3t: 'Elke onderwerp is ’n plakkaat wat saam met jou beweeg.',
     k1: 'Graad 1 tot 3', k1t: '<b>Picture Robot:</b> kodeer met prentjies, sonder om te lees. Gratis, sonder om aan te meld.', k1b: 'Speel',
     notebook: 'Notaboek', cards: 'Flitskaarte', tests: 'Toetse', timer: 'Tydhouer', teacher: 'Onderwyserpaneel', change: 'Verander vakke', yours: 'Jou vakke', two: 'Kies twee tot vier.', save: 'Stoor', close: 'Maak toe', open: 'Maak oop', preview: 'Voorskou',

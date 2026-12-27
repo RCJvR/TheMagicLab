@@ -128,6 +128,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
    that ran into the page footer. Letting the rows divide the available
    height instead means the grid fits whatever it is given. */
 .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px;margin-top:26px;flex:1;min-height:0;}
+.tool-grid.four{grid-template-columns:repeat(4,1fr);}
 .tcard{background:var(--cream);border:1px solid rgba(26,28,48,0.10);border-radius:16px;padding:15px 18px;
   display:flex;flex-direction:column;position:relative;}
 .tcard-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px;}
@@ -151,6 +152,12 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
 .simcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(5,6,10,0.92) 45%);}
 .simcard b{display:block;font-family:var(--fd);font-size:15px;color:#fff;}
 .simcard span{font-size:11.5px;color:rgba(232,234,248,0.70);}
+.sim-grid.looks{grid-template-columns:repeat(3,1fr);grid-template-rows:auto;flex:none;margin-top:34px;}
+.looks .simcard{border:0;background:none;border-radius:0;overflow:visible;}
+.looks .simcard img{height:auto;aspect-ratio:16/10;border-radius:14px;}
+.looks .simcard figcaption{position:static;padding:14px 0 0;background:none;}
+.looks .simcard b{font-size:19px;}
+.looks .simcard span{font-size:14px;line-height:1.5;}
 .ct2-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px;}
 .ct2{display:grid;grid-template-columns:330px 1fr;gap:4px 22px;align-items:center;}
 .ct2 img{grid-row:span 2;}
@@ -276,7 +283,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
       <div class="grid-bg"></div><div class="slide-inner cover">
         <div class="cover-eyebrow"><span class="dot"></span>South African EdTech · CAPS &amp; IEB Aligned</div>
         <h1>STEM education<br>that <em class="accent">actually works</em></h1>
-        <p class="sub">Nineteen browser-based learning tools for Grade&nbsp;4–12, in English and Afrikaans, with a teacher dashboard that does the admin too. No installs. No IT tickets. Just learning.</p>
+        <p class="sub">Maths, science, technology, coding and robotics for South African schools, with lessons in English and Afrikaans and a teacher dashboard that does the admin too. Nothing to install.</p>
         <div class="cover-foot">
           <div class="cover-logo"><img src="assets/logo-prism.svg" alt="" style="width:28px;height:28px;">The Magic Lab</div>
           <div class="cover-contact">themagiclab.co.za&nbsp;&nbsp;·&nbsp;&nbsp;ruhan@themagiclab.co.za</div>
@@ -318,14 +325,14 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     <section class="slide slide--paper" data-idx="2">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>The platform<span class="tag-line"></span></div>
-        <h2 class="h">Nineteen tools. One platform. One login.</h2>
-        <p class="lead">Each tool is purpose-built for the South African curriculum, from Grade 4 to Matric. Learners and teachers use one account across all of them.</p>
+        <h2 class="h">Every tool, one login</h2>
+        <p class="lead">Each tool is purpose-built for the South African curriculum, from Grade 4 to Matric, with coding in pictures for Grades 1 to 3. Learners and teachers use one account across all of them.</p>
         <div class="proof-row">
-          <div class="proof"><div class="proof-num">15</div><div class="proof-label">Learning tools live</div></div>
+          <div class="proof"><div class="proof-num">20</div><div class="proof-label">Learning tools live</div></div>
           <div class="proof-div"></div>
-          <div class="proof"><div class="proof-num">Gr 4–12</div><div class="proof-label">Full curriculum span</div></div>
+          <div class="proof"><div class="proof-num">Gr 1–12</div><div class="proof-label">First coding to Matric</div></div>
           <div class="proof-div"></div>
-          <div class="proof"><div class="proof-num">147</div><div class="proof-label">Lessons with a simulation</div></div>
+          <div class="proof"><div class="proof-num">260</div><div class="proof-label">Lessons with a simulation</div></div>
           <div class="proof-div"></div>
           <div class="proof"><div class="proof-num">20+</div><div class="proof-label">Teacher tools</div></div>
         </div>
@@ -333,73 +340,94 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
       <div class="pagefoot">The Magic Lab · Pitch Deck</div>
     </section>
 
+    <!-- 3b · A LOOK FOR EACH PHASE -->
+    <section class="slide slide--ink" data-idx="3">
+      <div class="slide-inner">
+        <div class="tag"><span class="tag-dot"></span>For every phase<span class="tag-line"></span></div>
+        <h2 class="h">Every grade gets its own page</h2>
+        <p class="lead">Learners choose their grade once. Their page shows that grade&rsquo;s lessons and tools, in a look made for their age, and fills up as they learn.</p>
+        <div class="sim-grid looks">
+          <figure class="simcard"><img src="assets/screens/look-4-6.webp" alt="Grades 4 to 6: a sticker album" width="800" height="500"><figcaption><b>Grades 4 to 6: a sticker album</b><span>Every science lesson and maths chapter has a sticker to win.</span></figcaption></figure>
+          <figure class="simcard"><img src="assets/screens/look-7-9.webp" alt="Grades 7 to 9: a building" width="800" height="500"><figcaption><b>Grades 7 to 9: a building</b><span>Every lesson has a room, and its questions switch the light on.</span></figcaption></figure>
+          <figure class="simcard"><img src="assets/screens/look-10-12.webp" alt="Grades 10 to 12: posters" width="800" height="500"><figcaption><b>Grades 10 to 12: posters</b><span>Every topic is a poster that moves with the learner.</span></figcaption></figure>
+        </div>
+      </div>
+      <div class="pagefoot">The Magic Lab · Pitch Deck</div>
+    </section>
+
     <!-- 4 · TOOLS I -->
-    <section class="slide slide--paper" data-idx="3">
+    <section class="slide slide--paper" data-idx="4">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>The platform — 1 of 2<span class="tag-line"></span></div>
-        <h2 class="h" style="font-size:30px;">Coding, robotics &amp; mathematics</h2>
+        <h2 class="h" style="font-size:30px;">Maths, science, technology &amp; design</h2>
         <div class="tool-grid">
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.20);"><i data-lucide="wand-2" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 10–12</div><div class="tcard-name">Code Conjurer</div>
-            <div class="tcard-desc">Full Java OOP for IEB/CAPS FET IT — classes, arrays, algorithms, exceptions.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(234,88,12,0.12);border:1px solid rgba(234,88,12,0.20);"><i data-lucide="cpu" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 8–12</div><div class="tcard-name">Robot Realm</div>
-            <div class="tcard-desc">Simulate robots in a 2D arena — motors, sensors, line-following, no hardware.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(180,83,9,0.14);border:1px solid rgba(180,83,9,0.24);"><i data-lucide="wrench" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 7–9</div><div class="tcard-name">The Tech Tower</div>
-            <div class="tcard-desc">CAPS Technology hands-on — structures, mechanics, hydraulics, circuits.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(217,119,6,0.12);border:1px solid rgba(217,119,6,0.20);"><i data-lucide="calculator" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 4 · 8–12</div><div class="tcard-name">Math Magician</div>
-            <div class="tcard-desc">Grade 4 to calculus: explorations, worked examples, practice, a scientific calculator and a graph plotter.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(202,138,4,0.14);border:1px solid rgba(202,138,4,0.24);"><i data-lucide="bot" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 4–9</div><div class="tcard-name">Spike Spellcaster</div>
-            <div class="tcard-desc">Code a real LEGO® SPIKE Prime in Python or blocks, over Bluetooth.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.20);"><i data-lucide="microscope" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 4 · 7–12</div><div class="tcard-name">Science Sage</div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(217,119,6,0.12);border:1px solid rgba(217,119,6,0.22);"><i data-lucide="calculator" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 4–12</div><div class="tcard-name">Math Magician</div>
+            <div class="tcard-desc">Every grade from whole numbers to calculus: explorations, worked examples, practice, a scientific calculator and a graph plotter.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.22);"><i data-lucide="microscope" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 4–12</div><div class="tcard-name">Science Sage</div>
             <div class="tcard-desc">Natural, Life &amp; Physical Sciences, with a simulation in every lesson.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(180,83,9,0.12);border:1px solid rgba(180,83,9,0.22);"><i data-lucide="wrench" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 7–9</div><div class="tcard-name">The Tech Tower</div>
+            <div class="tcard-desc">CAPS Technology, hands-on: structures, mechanics, hydraulics and circuits.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.22);"><i data-lucide="compass" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 10–12</div><div class="tcard-name">Drawing Druid</div>
+            <div class="tcard-desc">Engineering Graphics &amp; Design: constructions, perspective, loci, civil &amp; mechanical drawing.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.22);"><i data-lucide="box" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 9–12</div><div class="tcard-name">Model Mage: 3D Design</div>
+            <div class="tcard-desc">Design 3D parts in the browser, then export them for 3D printing.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.22);"><i data-lucide="circuit-board" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 8–12</div><div class="tcard-name">Model Mage: Circuit Simulator</div>
+            <div class="tcard-desc">Build circuits on a virtual breadboard and program a microcontroller.</div></div>
         </div>
       </div>
       <div class="pagefoot">The Magic Lab · Pitch Deck</div>
     </section>
 
     <!-- 5 · TOOLS II -->
-    <section class="slide slide--paper" data-idx="4">
+    <section class="slide slide--paper" data-idx="5">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>The platform — 2 of 2<span class="tag-line"></span></div>
-        <h2 class="h" style="font-size:30px;">Design, literacy &amp; AI</h2>
-        <div class="tool-grid">
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.20);"><i data-lucide="box" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 9–12</div><div class="tcard-name">Model Mage</div>
-            <div class="tcard-desc">Parametric CAD in the browser, powered by OpenCascade.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(8,145,178,0.12);border:1px solid rgba(8,145,178,0.20);"><i data-lucide="globe" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 8–9</div><div class="tcard-name">Web Wizard</div>
-            <div class="tcard-desc">Live HTML &amp; CSS editor with instant preview.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(14,165,233,0.14);border:1px solid rgba(14,165,233,0.24);"><i data-lucide="compass" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 10–12</div><div class="tcard-name">Drawing Druid</div>
-            <div class="tcard-desc">Engineering Graphics &amp; Design — constructions, perspective, loci, civil &amp; mechanical drawing.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.20);"><i data-lucide="book-open" style="width:20px;height:20px;"></i></div>
-            <div class="tcard-grade">Grade 8–12</div><div class="tcard-name">Computer Codex</div>
-            <div class="tcard-desc">229 lessons: Coding &amp; Robotics, CAT and IT (CAPS &amp; IEB).</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(67,56,202,0.12);border:1px solid rgba(67,56,202,0.20);"><i data-lucide="code-2" style="width:20px;height:20px;"></i></div>
+        <h2 class="h" style="font-size:30px;">Coding, robotics &amp; AI</h2>
+        <div class="tool-grid four">
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.22);"><i data-lucide="apple" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 1–3 · Free</div><div class="tcard-name">Picture Robot</div>
+            <div class="tcard-desc">Coding before reading: 60 puzzles with picture blocks, no sign-in.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(202,138,4,0.12);border:1px solid rgba(202,138,4,0.22);"><i data-lucide="bot" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 4–9</div><div class="tcard-name">Spike Spellcaster</div>
+            <div class="tcard-desc">Code a LEGO® SPIKE Prime in Python or blocks, in a simulator or on the real robot.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(234,88,12,0.12);border:1px solid rgba(234,88,12,0.22);"><i data-lucide="cpu" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 8–12</div><div class="tcard-name">Robot Realm</div>
+            <div class="tcard-desc">Program a simulated robot: motors, sensors and line-following, no hardware.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.22);"><i data-lucide="book-open" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 7–12</div><div class="tcard-name">Computer Codex</div>
+            <div class="tcard-desc">229 lessons: Coding &amp; Robotics, CAT and IT, for CAPS and IEB.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(67,56,202,0.12);border:1px solid rgba(67,56,202,0.22);"><i data-lucide="code-2" style="width:20px;height:20px;"></i></div>
             <div class="tcard-grade">Grade 8–9</div><div class="tcard-name">Java Genie</div>
-            <div class="tcard-desc">Turtle graphics and loops — real Java from lesson one.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(126,34,206,0.12);border:1px solid rgba(126,34,206,0.20);"><i data-lucide="sparkles" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-desc">Turtle graphics and loops: real Java from lesson one.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(8,145,178,0.12);border:1px solid rgba(8,145,178,0.22);"><i data-lucide="globe" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 8–9</div><div class="tcard-name">Web Wizard</div>
+            <div class="tcard-desc">A live HTML &amp; CSS editor with instant preview.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(190,18,60,0.12);border:1px solid rgba(190,18,60,0.22);"><i data-lucide="wand-2" style="width:20px;height:20px;"></i></div>
+            <div class="tcard-grade">Grade 10–12</div><div class="tcard-name">Code Conjurer</div>
+            <div class="tcard-desc">Java for IT learners: classes, arrays, algorithms and full OOP.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(126,34,206,0.12);border:1px solid rgba(126,34,206,0.22);"><i data-lucide="sparkles" style="width:20px;height:20px;"></i></div>
             <div class="tcard-grade">Grade 8–12</div><div class="tcard-name">AI Oracle</div>
-            <div class="tcard-desc">How AI works, prompt craft, and ethical AI use — for every learner.</div></div>
+            <div class="tcard-desc">How AI works, how to prompt, and how to use it honestly.</div></div>
         </div>
       </div>
       <div class="pagefoot">The Magic Lab · Pitch Deck</div>
     </section>
 
     <!-- 5b · STUDY & PLANNING -->
-    <section class="slide slide--paper" data-idx="5">
+    <section class="slide slide--paper" data-idx="6">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>For learners<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:30px;">Study, revision &amp; planning</h2>
         <div class="tool-grid">
           <div class="tcard"><div class="tcard-icon" style="background:rgba(110,168,255,0.12);border:1px solid rgba(110,168,255,0.22);"><i data-lucide="notebook-pen" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Every lesson · Pro</div><div class="tcard-name">Study Spellbook</div><div class="tcard-desc">A notebook beside every lesson: clip, type, highlight, sort by subject, print, share with a teacher.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(237,92,134,0.12);border:1px solid rgba(237,92,134,0.22);"><i data-lucide="book-open-check" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Grade 8–12</div><div class="tcard-name">Test Tome</div><div class="tcard-desc">Exam-style practice tests and mock exams that mark themselves, with an explanation for every answer.</div></div>
-          <div class="tcard"><div class="tcard-icon" style="background:rgba(237,92,134,0.12);border:1px solid rgba(237,92,134,0.22);"><i data-lucide="layers" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Grade 8–12</div><div class="tcard-name">Memory Mirror</div><div class="tcard-desc">Flashcards written from the lessons, with spaced repetition, or printed as cut-out cards.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(237,92,134,0.12);border:1px solid rgba(237,92,134,0.22);"><i data-lucide="book-open-check" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Grade 4–12</div><div class="tcard-name">Test Tome</div><div class="tcard-desc">Exam-style practice tests that mark themselves, with an explanation for every answer, and Grade 12 mock exams.</div></div>
+          <div class="tcard"><div class="tcard-icon" style="background:rgba(237,92,134,0.12);border:1px solid rgba(237,92,134,0.22);"><i data-lucide="layers" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Grade 4–12</div><div class="tcard-name">Memory Mirror</div><div class="tcard-desc">Flashcards written from the lessons, with spaced repetition, or printed as cut-out cards.</div></div>
           <div class="tcard"><div class="tcard-icon" style="background:rgba(237,92,134,0.12);border:1px solid rgba(237,92,134,0.22);"><i data-lucide="calendar-check" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Grade 8–11</div><div class="tcard-name">Exam Enchanter</div><div class="tcard-desc">An exam study planner: exams on a calendar, study sessions dragged into place, saved as a wallpaper.</div></div>
           <div class="tcard"><div class="tcard-icon" style="background:rgba(237,92,134,0.12);border:1px solid rgba(237,92,134,0.22);"><i data-lucide="hourglass" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Every grade · Free</div><div class="tcard-name">Time Turner</div><div class="tcard-desc">A weekly time-management planner built around what the week is missing.</div></div>
           <div class="tcard"><div class="tcard-icon" style="background:rgba(237,92,134,0.12);border:1px solid rgba(237,92,134,0.22);"><i data-lucide="timer" style="width:20px;height:20px;"></i></div><div class="tcard-grade">Every grade · Free</div><div class="tcard-name">Timer Talisman</div><div class="tcard-desc">Exam, Pomodoro, countdown and clock timers for the board or projector.</div></div>
@@ -409,10 +437,10 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 5c · SIMULATIONS -->
-    <section class="slide slide--ink" data-idx="6">
+    <section class="slide slide--ink" data-idx="7">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>Learn by doing<span class="tag-line"></span></div>
-        <h2 class="h" style="font-size:30px;">147 lessons with a simulation learners control</h2>
+        <h2 class="h" style="font-size:30px;">260 lessons with a simulation learners control</h2>
         <div class="sim-grid">
           <figure class="simcard"><img src="assets/screens/sims/sim-waves-crop.webp" alt="Waves, sound &amp; light simulation" width="768" height="480"><figcaption><b>Waves, sound &amp; light</b><span>Physical Sciences · Gr 10</span></figcaption></figure>
           <figure class="simcard"><img src="assets/screens/sims/sim-induction-crop.webp" alt="Electromagnetic induction simulation" width="768" height="480"><figcaption><b>Electromagnetic induction</b><span>Physical Sciences · Gr 11</span></figcaption></figure>
@@ -426,7 +454,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 5d · CALCULATOR & TIMERS -->
-    <section class="slide slide--paper2" data-idx="7">
+    <section class="slide slide--paper2" data-idx="8">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>Everyday tools<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:30px;">A scientific calculator, timers and a maths toolbox</h2>
@@ -445,7 +473,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
 
 
     <!-- 6 · FEATURES -->
-    <section class="slide slide--ink" data-idx="8">
+    <section class="slide slide--ink" data-idx="9">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>Platform features<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:34px;">Not just content — a complete learning system</h2>
@@ -468,7 +496,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 6b · FOR TEACHERS -->
-    <section class="slide slide--paper" data-idx="9">
+    <section class="slide slide--paper" data-idx="10">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>For teachers<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:30px;">A teacher dashboard that does the admin too</h2>
@@ -507,27 +535,28 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
 
 
     <!-- 7 · CURRICULUM -->
-    <section class="slide slide--paper2" data-idx="10">
+    <section class="slide slide--paper2" data-idx="11">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>Curriculum coverage<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:32px;">Built for CAPS and IEB — not retrofitted</h2>
         <div class="curr-grid">
           <div><div class="curr-col-h">Coding — C&amp;R → FET IT</div>
-            <div class="curr-item done">Gr 4–9 — Spike Spellcaster, Robot Realm</div>
+            <div class="curr-item done">Gr 1–3 — Picture Robot</div>
+            <div class="curr-item done">Gr 4–12 — Spike Spellcaster, Robot Realm</div>
             <div class="curr-item done">Gr 8–9 — Java Genie</div>
             <div class="curr-item done">Gr 10–12 — Code Conjurer (full OOP)</div></div>
           <div><div class="curr-col-h">Web &amp; Digital Literacy</div>
             <div class="curr-item done">Gr 8–9 — Web Wizard (HTML/CSS)</div>
             <div class="curr-item done">Windows, Word &amp; Excel</div>
-            <div class="curr-item done">Gr 11–12 CAT/IT — Computer Codex</div></div>
+            <div class="curr-item done">Gr 7–12 C&amp;R, CAT, IT — Computer Codex</div></div>
           <div><div class="curr-col-h">Mathematics</div>
-            <div class="curr-item done">Gr 4 — Numbers, shapes, fractions &amp; finance</div>
-            <div class="curr-item done">Gr 10 — Functions &amp; Finance</div>
-            <div class="curr-item done">Gr 11–12 — Calculus &amp; Statistics</div></div>
+            <div class="curr-item done">Gr 4–6 — Numbers, shapes, fractions</div>
+            <div class="curr-item done">Gr 7–9 — Algebra, geometry, data</div>
+            <div class="curr-item done">Gr 10–12 — Functions to calculus</div></div>
           <div><div class="curr-col-h">Science &amp; Technology</div>
-            <div class="curr-item done">Gr 4, 7–9 — Natural Sciences (&amp; Gr 4 Technology)</div>
-            <div class="curr-item done">Gr 10–12 — Life &amp; Physical Sciences</div>
-            <div class="curr-item done">Gr 7–9 — The Tech Tower</div></div>
+            <div class="curr-item done">Gr 4–9 — Natural Sciences (&amp; Technology)</div>
+            <div class="curr-item done">Gr 7–9 — The Tech Tower</div>
+            <div class="curr-item done">Gr 10–12 — Life &amp; Physical Sciences</div></div>
           <div><div class="curr-col-h">AI &amp; 3D / Platform</div>
             <div class="curr-item done">AI Oracle — AI literacy &amp; ethics unit</div>
             <div class="curr-item done">Model Mage — parametric CAD</div>
@@ -542,7 +571,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 8 · GAMIFICATION -->
-    <section class="slide slide--ink" data-idx="11">
+    <section class="slide slide--ink" data-idx="12">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>Why students come back<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:34px;">A 5-year progression system</h2>
@@ -568,7 +597,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 9 · VISION -->
-    <section class="slide slide--ink2" data-idx="12">
+    <section class="slide slide--ink2" data-idx="13">
       <div class="slide-inner vision">
         <div class="vision-q">"Every South African student, regardless of school fees or geography, should have access to <strong>world-class STEM education</strong> that meets them exactly where they are."</div>
         <div class="vision-a">— Ruhan Janse van Rensburg, Founder</div>
@@ -576,20 +605,20 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 10 · ROADMAP -->
-    <section class="slide slide--cream" data-idx="13">
+    <section class="slide slide--cream" data-idx="14">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>What's been built &amp; what's next<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:34px;">Roadmap</h2>
         <div class="road">
           <div class="rstep"><div class="rphase done">✓ Phase 1–3</div>
             <div><div class="rtitle">Platform, AI layer &amp; gamification engine</div>
-            <div class="rdesc">Core tools, Supabase auth, premium redesign, XP/levels/badges, streaks, player dashboard.</div></div></div>
-          <div class="rstep"><div class="rphase done">✓ Phase 4</div>
-            <div><div class="rtitle">Curriculum breadth &amp; teacher dashboard</div>
-            <div class="rdesc">Math Gr 8–12, Science Sage, Robot Realm, AI Oracle. Teacher dashboard with class management shipped.</div></div></div>
+            <div class="rdesc">Core tools, learner accounts, XP, levels and badges, streaks, progress dashboard.</div></div></div>
+          <div class="rstep"><div class="rphase done">✓ Phase 4–6</div>
+            <div><div class="rtitle">Every grade, and a teacher dashboard</div>
+            <div class="rdesc">Maths and Science for every grade from 4 to 12, in English and Afrikaans. Online marking, markbook, planners and the Study Spellbook notebook. A homepage that follows the learner’s grade, and Picture Robot for Grades 1 to 3.</div></div></div>
           <div class="rstep"><div class="rphase active">► Now</div>
-            <div><div class="rtitle">Teacher tools, notebooks &amp; pilot preparation</div>
-            <div class="rdesc">19 tools live from Grade 4 to Matric, lessons in English and Afrikaans. Online marking, markbook, planners and the Study Spellbook notebook shipped. Preparing for the school pilot.</div></div></div>
+            <div><div class="rtitle">Pilot preparation</div>
+            <div class="rdesc">20 tools live, from first coding to Matric. Preparing for the school pilot.</div></div></div>
           <div class="rstep"><div class="rphase next">→ Next</div>
             <div><div class="rtitle">School pilot</div>
             <div class="rdesc">Pilot with partner schools. Parent progress reports, class leaderboards.</div></div></div>
@@ -602,7 +631,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 11 · PRICING -->
-    <section class="slide slide--paper2" data-idx="14">
+    <section class="slide slide--paper2" data-idx="15">
       <div class="slide-inner">
         <div class="tag"><span class="tag-dot"></span>Pricing<span class="tag-line"></span></div>
         <h2 class="h" style="font-size:34px;">Accessible at every level</h2>
@@ -613,7 +642,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
             <div class="plan-price">R45<span class="plan-period"> / learner / term</span></div>
             <div class="plan-desc">Curriculum-aligned coverage with teacher oversight — free for the first 30 days.</div>
             <div class="plan-feats">
-              <div class="plan-feat-row"><span class="check">✓</span>All 15 learning tools</div>
+              <div class="plan-feat-row"><span class="check">✓</span>Every learning tool</div>
               <div class="plan-feat-row"><span class="check">✓</span>AI Oracle literacy course</div>
               <div class="plan-feat-row"><span class="check">✓</span>Teacher dashboard</div>
               <div class="plan-feat-row"><span class="check">✓</span>Assignments, online marking &amp; markbook</div>
@@ -626,7 +655,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
             <div class="plan-desc">For schools or districts wanting a tailored rollout.</div>
             <div class="plan-feats">
               <div class="plan-feat-row"><span class="check">✓</span>Everything in Per Learner/Teacher</div>
-              <div class="plan-feat-row"><span class="check">✓</span>District analytics</div>
+              <div class="plan-feat-row"><span class="check">✓</span>District analytics (planned for 2027)</div>
               <div class="plan-feat-row"><span class="check">✓</span>Dedicated support</div>
             </div>
           </div>
@@ -636,7 +665,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
     </section>
 
     <!-- 12 · CTA -->
-    <section class="slide slide--ink" data-idx="15">
+    <section class="slide slide--ink" data-idx="16">
       <div class="grid-bg"></div><div class="slide-inner cta">
         <h2 class="h">Ready to bring The Magic Lab to your school?</h2>
         <p class="sub2">Whether you're a teacher curious about a trial, a principal considering a pilot, or an investor looking at EdTech — let's have a conversation.</p>
@@ -657,7 +686,7 @@ em.accent{font-style:italic;font-weight:300;font-family:var(--fd);
   <button class="ctl-btn" id="prevBtn" aria-label="Previous slide">‹</button>
   <div id="dots"></div>
   <button class="ctl-btn" id="nextBtn" aria-label="Next slide">›</button>
-  <div id="counter">01 / 16</div>
+  <div id="counter">01 / 17</div>
 </div>
 
 <script>
