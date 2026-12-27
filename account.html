@@ -242,7 +242,9 @@
 
     function _fillDetails(profile) {
       const session = window.MagicLabAuth.getSession();
-      document.getElementById('acc-email').textContent = profile.email || session?.user?.email || '—';
+      const team = window.MagicLabAuth.teamName(profile.email);
+      if (team) document.getElementById('acc-email').previousElementSibling.textContent = 'Username';
+      document.getElementById('acc-email').textContent = team || profile.email || session?.user?.email || '—';
       document.getElementById('acc-role').textContent =
         profile.role === 'teacher' ? '👩‍🏫 Teacher'
         : profile.teacher_request === 'pending' ? '👩‍🏫 Teacher (awaiting approval)'
