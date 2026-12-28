@@ -21,12 +21,12 @@ const FollowSim = (() => {
   /* o.steer(error, sum, change) gives the steering, -100 to 100. o: track, speed (px a second), weak: the right motor's loss, y: start beside the edge
      change is how much the error changed in 1/20 s. Answers the path, the errors and how it went. */
   function run(o) {
-    const pts = edge(o.track || 'bends'), dt = 1 / 60, log = []; let x = 40, y = pts[20][1] + (o.y || 0), h = 0, near = 25, l = 0, r = 0, sum = 0, steer = 0, lost = false, t = 0;
+    const lo = o.black ?? 5, hi = o.white ?? 95, pts = edge(o.track || 'bends'), dt = 1 / 60, log = []; let x = 40, y = pts[20][1] + (o.y || 0), h = 0, near = 25, l = 0, r = 0, sum = 0, steer = 0, lost = false, t = 0;
     const past = [], eyes = [];
     for (; t < 30 && x < 700; t += dt) {
       eyes.push([x, y, h]); const [ex, ey, eh] = eyes[Math.max(0, eyes.length - 1 - LATE)];   // what it sees is already a moment old
       const s = offset(pts, ex + AHEAD * Math.cos(eh), ey + AHEAD * Math.sin(eh), near); near = s.at;
-      const light = reflection(s.d), e = light - TARGET; past.push(e);
+      const light = Math.round(lo + (hi - lo) * (reflection(s.d) - 5) / 90), e = light - (o.target ?? TARGET); past.push(e);
       if (Math.abs(s.d + WIDTH / 2) > 50) { lost = true; break; }
       sum += e * dt; const change = e - (past[past.length - 4] ?? e);
       steer = Math.max(-100, Math.min(100, o.steer(e, sum, change)));

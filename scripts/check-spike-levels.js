@@ -48,6 +48,18 @@ const SOLVE = {
   f2: [C + FOLLOW + "while c.get_color() != 'green':\n    follow(0.1)\nmotor_pair.stop()"],
   f3: [C + D + "while d.get_distance_cm() > 12:\n    motor_pair.start(steering=c.get_reflected_light() - 50, speed=30)\n    wait_for_seconds(0.05)\nmotor_pair.stop()"],
   f4: ['', undefined, undefined, { P: 1.2, D: 1, SPD: 60 }],   // its own blocks, with these numbers
+  g1: [`${'def off(t):\n    return t - hub.motion_sensor.get_yaw_angle()\n'}def straight(cm, t):
+    for i in range(cm):
+        motor_pair.move(1, 'cm', steering=max(-40, min(40, off(t) * 4)))
+straight(95, 0)
+for i in range(4):
+    motor_pair.move(off(90), 'degrees', steering=100)
+straight(62, 90)`],
+  g2: ["motor_pair.start(0, 50)\nwait_for_seconds(2)\nmotor_pair.stop()\nmotor_pair.move(-20)\nmotor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(88)"],
+  g3: [C + D + "w = c.get_reflected_light()\nmotor_pair.move(15)\nm = (w + c.get_reflected_light()) / 2\nwhile d.get_distance_cm() > 9:\n    motor_pair.start(steering=(c.get_reflected_light() - m) * 2, speed=30)\n    wait_for_seconds(0.05)\nmotor_pair.stop()"],
+  g4: [F + `def flip():\n    ${grab}    ${drop}for cm in [25, 30, 15, 35]:\n    motor_pair.move(cm)\n    flip()`],
+  g5: [C + D + "motor_pair.start(0, 50)\nd.wait_for_distance_closer_than(12)\nmotor_pair.stop()\nmotor_pair.move(90, 'degrees', steering=100)\nmotor_pair.start(0, 30)\nc.wait_until_color('green')\nmotor_pair.stop()"],
+  g6: [D + "motor_pair.start(0, 25)\nwait_for_seconds(0.2)\nmotor_pair.start(0, 50)\nd.wait_for_distance_closer_than(32)\nmotor_pair.start(0, 25)\nd.wait_for_distance_closer_than(16)\nmotor_pair.stop()"],
   c1: [C + "motor_pair.move(62)\nif c.get_color() == 'red':\n    motor_pair.move(90, 'degrees', steering=-100)\nelse:\n    motor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(36)"],
   a1: [F + `motor_pair.move(60)\n${grab}motor_pair.move(90, 'degrees', steering=-100)\nmotor_pair.move(56)\n${drop}`],
   a2: [F + `motor_pair.move(31)\n${grab}motor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(58)\n${drop}`],
@@ -189,7 +201,7 @@ SOLVE.m7[0] = SOLVE.m7[0].replace('face(180)\narm.run_for_degrees(-90)', 'face(0
         await runCode();
         return { res, log: document.getElementById('logPanel').innerText.split('\n').slice(-6), at: [base.x, base.y, base.heading].map(Math.round), things: RobotWorld.objs.map(o => [o.kind, o.colour, Math.round(o.x), Math.round(o.y)].join(' ')) };
       }, { id, src: top + src, build, surprise, numbers });
-      const ok = r.res && r.res.goals.every(g => g.done) && r.res.crashes === 0 && (!surprise || r.res.surprise.done);
+      const ok = r.res && r.res.goals.every(g => g.done) && r.res.second && (!surprise || r.res.surprise.done);
       if (r.res) worst = Math.max(worst, r.res.time);
       if (!ok) { bad++; console.log(id, 'run', n, JSON.stringify(r)); break; }
     }

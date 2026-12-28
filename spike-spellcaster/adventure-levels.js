@@ -41,6 +41,36 @@ motor_pair.stop()
 `,
   };
 
+  const until = (test, inner) => ['controls_whileUntil', field('MODE', 'UNTIL') + value('BOOL', test) + `<statement name="DO">${stack(inner)}</statement>`];
+  const compare = (op, a, b) => `<block type="logic_compare">${field('OP', op)}${value('A', a)}${value('B', b)}</block>`;
+  const DIST = `<block type="sp_distance">${field('PORT', 'D')}</block>`, LIGHT = `<block type="sp_reflection">${field('PORT', 'C')}</block>`;
+  const drive = cm => ['sp_move', field('DIR', 1) + field('CM', cm)], wait = test => ['sp_wait_until', value('COND', test)], startAt = n => ['sp_start', field('STEER', 0) + field('SPD', n)], halt = ['sp_stop', ''];
+  const CALIBRATE = {
+    xml: program([set('white', num(95)), drive(15), set('black', num(5)), set('middle', num(50)),
+      until(compare('LT', DIST, num(9)), [['sp_steer_by', field('SPD', 30) + value('STEER', sum('MULTIPLY', sum('MINUS', LIGHT, get('middle')), num(2)))], ['sp_wait', field('SEC', 0.05)]]), halt]),
+    py: `white = 95
+motor_pair.move(15)
+black = 5
+middle = 50
+while distance_sensor.get_distance_cm() > 9:
+    steer = (color_sensor.get_reflected_light() - middle) * 2
+    motor_pair.start(steering=max(-100, min(100, steer)), speed=30)
+    wait_for_seconds(0.05)
+motor_pair.stop()
+`,
+  };
+  const BUGS = {
+    xml: program([startAt(50), wait(compare('GT', DIST, num(12))), halt, ['sp_turn', field('DIR', -100) + field('DEG', 90)], startAt(30), wait(`<block type="sp_is_colour">${field('PORT', 'C')}${field('COL', 'red')}</block>`), halt]),
+    py: `motor_pair.start(0, 50)
+wait_until(lambda: distance_sensor.get_distance_cm() > 12)
+motor_pair.stop()
+motor_pair.move(90, 'degrees', steering=-100)
+motor_pair.start(0, 30)
+wait_until(lambda: color_sensor.get_color() == 'red')
+motor_pair.stop()
+`,
+  };
+
   const TASKS = [
     { id: 'd1', set: 'Drive', title: 'Stop in the box', brief: 'Drive forward and stop inside the blue box.', hint: 'Each square on the mat is 10 cm. Drag over the mat to measure.', par: { blocks: 1, time: 4 },
       build: robot(), mat: () => ({ start: [60, 220], marks: [box('box', 370, 180, 80, 80, { fill: 'rgba(59,130,246,.25)', label: '' })] }),
@@ -90,6 +120,25 @@ motor_pair.stop()
     { id: 'a3', set: 'Attachments', title: 'Flip the switches', brief: 'Switch on both lights with the swing arm on port F.', hint: 'The arm is on the right side of the robot. Stop next to a switch, swing the arm out, and swing it back before the next one.', par: { blocks: 6, time: 6 },
       build: robot('arm'), mat: () => ({ start: [80, 200], objs: [{ kind: 'switch', x: 240, y: 240, name: 'light 1' }, { kind: 'switch', x: 420, y: 240, name: 'light 2' }] }),
       goals: [{ text: 'Switch on light 1', score: v => v.objs[0].lit }, { text: 'Switch on light 2', score: v => v.objs[1].lit }] },
+
+    { id: 'g1', set: 'Skills', title: 'Straight with the gyro', brief: 'The right wheel of this robot is a little weak, so it drifts. Reach the box at the end of the road all the same.', hint: 'The blocks "drive straight" and "turn to heading" under Accuracy use the gyro. They correct the robot while it drives.', par: { blocks: 3, time: 10 },
+      build: robot(), lesson: 'drive', weak: 0.03, mat: () => ({ start: [60, 100], marks: [{ name: 'road', label: '', x: 30, y: 70, w: 440, h: 60 }, box('box', 410, 310, 60, 70, { label: '', fill: 'rgba(59,130,246,.25)' })] }),
+      goals: [stop({ score: v => v.robotIn('box') })] },
+    { id: 'g2', set: 'Skills', title: 'Square up', brief: 'The robot starts crooked, at a different angle every time. Use the wall at the top to make it straight, and then drive into the box.', hint: 'Keep driving against the wall for a moment and the robot turns straight. Then back up 20 cm, turn right and drive about 88 cm.', par: { blocks: 6, time: 11 },
+      build: robot(null, { E: 'force' }), lesson: 'place', square: 1, second: { text: 'Stand straight against a wall once', score: v => v.ev.squared },
+      mat: (s, n) => ({ start: [90, 190, -90 + s([-1, 1])[0] * n(7, 14)], marks: [box('box', 378, 82, 130, 64)] }), goals: [stop({ score: v => v.robotIn('box') })] },
+    { id: 'g3', set: 'Skills', title: 'Calibrate first', brief: 'The light in this room is different every time, so 50 is not the middle any more. Measure white and black yourself, then follow the line to the finish.', hint: 'Set white to the reflected light before the robot drives, and black after the 15 cm, on the black block. The middle is white plus black, divided by 2.', par: { time: 12 },
+      build: robot(), lesson: 'light', program: CALIBRATE, mat: (s, n) => ({ start: [60, 260], light: { black: n(4, 14), white: n(38, 60) }, lines: [{ path: [{ x: 142, y: 260 }, { x: 150, y: 260 }], width: 52 }, { path: [{ x: 150, y: 260 }, { x: 230, y: 260 }, { x: 300, y: 220 }, { x: 370, y: 180 }, { x: 546, y: 180 }], width: 24 }], marks: [box('finish', 440, 125, 106, 100)] }),
+      goals: [{ text: 'Stop in the finish', end: 1, score: v => v.robotIn('finish') }] },
+    { id: 'g4', set: 'Skills', title: 'One block, four switches', brief: 'Flip all four switches with the swing arm on port F. Make your own block for the part that repeats.', hint: 'Open "My blocks" and make a block called "flip": swing the arm out, swing it back. Then your program is only: drive, flip, drive, flip…', par: { blocks: 10, time: 10 },
+      build: robot('arm'), lesson: 'mine', mat: () => ({ start: [60, 200], objs: [160, 280, 340, 480].map((x, i) => ({ kind: 'switch', x, y: 240, name: 'light ' + (i + 1) })) }),
+      goals: [{ text: 'Switch on all four lights', score: v => v.objs.every(o => o.lit) }] },
+    { id: 'g5', set: 'Skills', title: 'Find the three mistakes', brief: 'This program should drive to the wall, turn right and stop on the green strip. It has three mistakes. Find them.', hint: 'Run it and look at the first thing that goes wrong. Fix only that, and run it again.', par: { blocks: 7, time: 9 },
+      build: robot(), lesson: 'bugs', program: BUGS, mat: (s, n) => ({ start: [70, 90], colours: [{ x: 400, y: n(230, 340), w: 146, h: 36, colour: 'green' }] }),
+      goals: [{ text: 'Stop on the green strip', end: 1, score: v => v.colourUnder() === 'green' }] },
+    { id: 'g6', set: 'Skills', title: 'Do not drop the tower', brief: 'The robot carries a tower of blocks. It falls over when the speed jumps by more than 25 at once, and that includes stopping. Bring it to the box.', hint: 'Speed up in steps: 25, a short wait, then 50. Slow down in steps too, before you stop.', par: { time: 5 },
+      build: robot(), lesson: 'smooth', tower: 1, mat: () => ({ start: [60, 220], marks: [box('box', 420, 175, 90, 90, { label: '', fill: 'rgba(59,130,246,.25)' })] }),
+      goals: [stop({ score: v => v.robotIn('box'), end: 1 }), { text: 'The tower is still standing', end: 1, score: v => !v.ev.fell }] },
   ];
 
   const START = { ports: { A: 'wheelL', B: 'wheelR' } };

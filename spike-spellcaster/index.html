@@ -565,7 +565,7 @@ function sensedReflection(){
   const c = getColourAt(p.x,p.y).name, floor = c && c!=='black' && c!=='white' ? 55 : c==='black' && !onLine(p.x,p.y) ? 8 : 95;
   let out = Infinity;                                  // how far outside the nearest line, less than 0 is on it
   for (const l of lines) for (let i=1;i<l.path.length;i++) out = Math.min(out, distToSeg(p.x,p.y,l.path[i-1],l.path[i]) - l.width/2);
-  return Math.round(8 + (floor-8)*Math.max(0, Math.min(1, 0.5 + out/(2*SPOT))));
+  return RobotWorld.lit(Math.round(8 + (floor-8)*Math.max(0, Math.min(1, 0.5 + out/(2*SPOT)))));
 }
 const readDistanceCm = () => castRay(base.x,base.y,rad(base.heading))/PX_PER_CM;
 const readForce = () => forcePressed || RobotWorld.touching();
@@ -623,12 +623,13 @@ function checkAbort(){ if (simAbort) throw new SpikePython.PyError('stopped'); }
 
 // integrate one differential step of wheel travel (px)
 function stepBase(dL, dR){
+  if (RobotWorld.on) dR *= 1 - (RobotWorld.level.weak || 0);   // a task may have a weak right wheel
   const dc = (dL + dR)/2;
   const dTheta = (dL - dR)/WHEEL_BASE;            // radians, +ve = clockwise (right)
   const midH = rad(base.heading) + dTheta/2;
   const nx = base.x + dc*Math.cos(midH);
   const ny = base.y + dc*Math.sin(midH);
-  if (robotHitsWall(nx,ny)) return false;         // blocked
+  if (robotHitsWall(nx,ny)){ RobotWorld.square(dc); return false; }   // blocked
   const nh = (base.heading + dTheta*180/Math.PI) % 360;
   if (RobotWorld.on && !RobotWorld.push(nx,ny,nh)) return false;   // something is stuck against the wall
   base.x = nx; base.y = ny; base.heading = nh;
@@ -647,7 +648,7 @@ async function driveWheels(dLtot, dRtot){
   const sL = dLtot/steps, sR = dRtot/steps;
   for (let i=0;i<steps;i++){
     checkAbort();
-    if (!stepBase(sL, sR)){ addLog('⚠ Bumped a wall — base stopped.', 'err'); RobotWorld.crash(); break; }
+    if (!stepBase(sL, sR)){ if (RobotWorld.maySquare()){ await tick(); continue; } addLog('⚠ Bumped a wall — base stopped.', 'err'); RobotWorld.crash(); break; }
     await tick();
   }
 }
@@ -1600,16 +1601,28 @@ motor_pair = MotorPair('${left}', '${right}')
 ${parts}`+ SIM_HELPERS;
 }
 const SIM_HELPERS = `
-# ── Accuracy helpers (idealised in the simulator) ──
-def turn_to(target):
+# ── Accuracy helpers: they check the gyro while the robot drives ──
+def off_by(target):
     err = target - hub.motion_sensor.get_yaw_angle()
-    if err > 0:
-        motor_pair.move(err, 'degrees', steering=100)
-    elif err < 0:
-        motor_pair.move(-err, 'degrees', steering=-100)
+    while err > 180:
+        err = err - 360
+    while err < -180:
+        err = err + 360
+    return err
+
+def turn_to(target):
+    for _i in range(5):
+        err = off_by(target)
+        if err > 0:
+            motor_pair.move(err, 'degrees', steering=100)
+        elif err < 0:
+            motor_pair.move(-err, 'degrees', steering=-100)
 
 def drive_straight_cm(cm):
-    motor_pair.move(cm)
+    target = hub.motion_sensor.get_yaw_angle()
+    for _i in range(int(cm)):
+        motor_pair.move(1, 'cm', steering=max(-40, min(40, off_by(target) * 4)))
+    motor_pair.move(cm - int(cm))
 
 def follow_line(seconds, sensor):
     steps = int(seconds * 20)
@@ -2050,6 +2063,7 @@ function initBlockly(){
       {kind:'block',type:'math_number'},{kind:'block',type:'math_arithmetic'},
       {kind:'block',type:'math_random_int'},{kind:'block',type:'math_modulo'} ]},
     { kind:'category', name:'Variables', colour:'#ff8c1a', custom:'VARIABLE' },
+    { kind:'category', name:'My blocks', colour:'#ff6680', custom:'PROCEDURE' },
     { kind:'category', name:'Text', colour:'#ffbf00', contents:[
       {kind:'block',type:'text'},{kind:'block',type:'text_join'},{kind:'block',type:'text_print'} ]},
     { kind:'category', name:'Output', colour:'#5ba58c', contents:[ {kind:'block',type:'sp_print'} ]},
@@ -2086,6 +2100,15 @@ function loadStarterBlocks(){
   catch(e){ blocklyWorkspace.clear(); }
 }
 
+// The learner's own blocks on the hub: they wait for motors too, so they are async, and they share their variables with main()
+function hubFunctions(body){
+  const names = [...body.matchAll(/^def (\w+)\(/gm)].map(m => m[1]);
+  if (!names.length) return body;
+  const shared = [...body.matchAll(/^(\w+) = None$/gm)].map(m => m[1]);
+  names.forEach(n => { body = body.replace(new RegExp(`(^def )?\\b${n}\\(`, 'gm'), (all, def) => def ? `async def ${n}(` : `await ${n}(`); });
+  return (shared.length ? `global ${shared.join(', ')}\n` : '') + body;
+}
+
 function getCodeFromBlocks(){
   const hub = (runTarget === 'hub');
   if (!blocklyWorkspace) return hub ? hubBlockPreamble('A','B','') : simBlockPreamble('A','B','');
@@ -2096,7 +2119,7 @@ function getCodeFromBlocks(){
   if (hat){ left = hat.getFieldValue('LEFT') || 'A'; right = hat.getFieldValue('RIGHT') || 'B'; }
   if (hub){
     // Wrap the generated statements inside `async def main():` (SPIKE 3 is async)
-    const indented = body.split('\n').map(l => l.length ? '    ' + l : l).join('\n');
+    const indented = hubFunctions(body).split('\n').map(l => l.length ? '    ' + l : l).join('\n');
     const mainBody = body.trim().length ? indented : '    pass';
     return hubBlockPreamble(left, right, body) + '\nasync def main():\n' + mainBody + '\nrunloop.run(main())\n';
   }

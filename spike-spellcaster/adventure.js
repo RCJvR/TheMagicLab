@@ -26,7 +26,7 @@
   const TYPE = { colour: ['color_sensor', 'ColorSensor'], distance: ['distance_sensor', 'DistanceSensor'], force: ['force_sensor', 'ForceSensor'], gripper: ['gripper', 'Motor'], forklift: ['forklift', 'Motor'], arm: ['arm', 'Motor'] };
   const byBlocks = l => currentMode === 'blocks' && !!l.par?.blocks;   // the third star: few blocks, or a quick robot
   function starterPython(l) {
-    const top = "from spike import PrimeHub, Motor, MotorPair, ColorSensor, DistanceSensor, ForceSensor\nfrom spike.control import wait_for_seconds\nimport math, random\n\nhub = PrimeHub()\nmotor_pair = MotorPair('A', 'B')\n";
+    const top = "from spike import PrimeHub, Motor, MotorPair, ColorSensor, DistanceSensor, ForceSensor\nfrom spike.control import wait_for_seconds, wait_until\nimport math, random\n\nhub = PrimeHub()\nmotor_pair = MotorPair('A', 'B')\n";
     if (l.kind === 'task') return top + Object.entries(l.build.ports).filter(([, p]) => TYPE[p]).map(([port, p]) => `${TYPE[p][0]} = ${TYPE[p][1]}('${port}')\n`).join('') + `\n# ${l.title}\n` + (l.program ? l.program.py : '');
     return top + `# Name your own parts and their ports here, for example:\n# ${l.parts.includes('colour') ? "color_sensor = ColorSensor('?')" : "gripper = Motor('?')"}\n\n# ${l.title}\n`;
   }
@@ -64,7 +64,7 @@
     let html = `<section class="sec adv-now"><div class="sec-title">${esc(l.title)}</div>${stars(starsOf(l.id))}<p>${esc(l.brief)}</p><ul class="adv-goals">${goals}</ul>`;
     if (task) {
       const all = TASKS.findIndex(t => t.id === l.id), next = TASKS[all + 1];
-      html += `<details><summary>How to earn the stars</summary><ol><li>Reach the goal</li><li>Do not bump into anything</li><li id="advPar">${par}</li></ol></details><details><summary>Show a hint</summary><p>${esc(l.hint)}</p></details>${l.lesson ? `<button class="btn" data-lesson="${l.lesson}">Open the lesson</button>` : ''}${next ? `<button class="btn" data-open="${next.id}">Next task: ${esc(next.title)}</button>` : '<button class="btn" data-do="map">Go to Adventure</button>'}`;
+      html += `<details><summary>How to earn the stars</summary><ol><li>Reach the goal</li><li>${esc(l.second ? l.second.text : 'Do not bump into anything')}</li><li id="advPar">${par}</li></ol></details><details><summary>Show a hint</summary><p>${esc(l.hint)}</p></details>${l.lesson ? `<button class="btn" data-lesson="${l.lesson}">Open the lesson</button>` : ''}${next ? `<button class="btn" data-open="${next.id}">Next task: ${esc(next.title)}</button>` : '<button class="btn" data-do="map">Go to Adventure</button>'}`;
     } else {
       html += `<div class="adv-btns"><button class="btn adv-main" data-do="build">Build your robot</button><button class="btn" data-do="brief">Brief</button><button class="btn" data-do="map">All missions</button></div>`;
       if (starsOf(l.id)) html += `<label class="adv-sur"><input type="checkbox" id="advSur" ${R.surprise ? 'checked' : ''}><span><b>Surprise rule${keep.surprise[l.id] ? ', done' : ''}</b><span id="advSurText">${R.surprise ? esc(l.surprise.text) : 'Add an extra rule to this mission, as on the day of a real WRO.'}</span></span></label>`;
@@ -167,8 +167,8 @@
     let got, list, line;
     if (task) {
       const third = blocks ? n <= l.par.blocks : res.time <= l.par.time;
-      got = all ? 1 + (res.crashes === 0) + third : 0;
-      list = res.goals.map(g => [g.text, g.done]).concat([['Do not bump into anything', all && res.crashes === 0], [blocks ? `Use ${l.par.blocks} ${l.par.blocks === 1 ? 'block' : 'blocks'} or fewer (you used ${n})` : `Finish within ${l.par.time} seconds (you took ${res.time.toFixed(1)})`, all && third]]);
+      got = all ? 1 + res.second + third : 0;
+      list = res.goals.map(g => [g.text, g.done]).concat([[l.second ? l.second.text : 'Do not bump into anything', all && res.second], [blocks ? `Use ${l.par.blocks} ${l.par.blocks === 1 ? 'block' : 'blocks'} or fewer (you used ${n})` : `Finish within ${l.par.time} seconds (you took ${res.time.toFixed(1)})`, all && third]]);
       line = all ? (got === 3 ? 'All three stars. Well done!' : 'You reached the goal. Can you earn another star?') : 'Not there yet. Look at what is still open, change your program and run it again.';
     } else {
       const pts = Math.round(res.goals.reduce((s, g) => s + g.got, 0)); got = pts >= 100 ? 3 : pts >= 75 ? 2 : pts >= 50 ? 1 : 0;

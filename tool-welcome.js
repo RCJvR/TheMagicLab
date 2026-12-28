@@ -108,7 +108,7 @@
         ['Assign a topic', 'Set a topic for the learners who are weak in it, straight from the results.']] },
     'spike-spellcaster': { name: 'Spike Spellcaster', grade: 'Grade 4–9', steps: [
         ['Choose blocks or Python', 'Snap blocks together, or type Python. Both drive the same robot.'],
-        ['Learn, do Tasks, go on an Adventure', 'Learn explains line following and PID. Tasks practise one skill at a time. In Adventure you build your own robot, choose its ports and complete missions for points.'],
+        ['Learn, do Tasks, go on an Adventure', 'Learn has nine short lessons, from driving accurately to PID. Tasks practise one skill at a time. In Adventure you build your own robot, choose its ports and complete missions for points.'],
         ['Then use a real robot', 'Connect Hub links a LEGO SPIKE Prime over Bluetooth to run your program on it.']],
       teach: [
         ['No robot for every learner?', 'The simulator lets the whole class code while groups take turns on the real hub.'],

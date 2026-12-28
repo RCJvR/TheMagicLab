@@ -18,7 +18,7 @@ const RobotWorld = (() => {
   const PORTS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const WANT = { colour: 'a colour sensor', distance: 'a distance sensor', force: 'a force sensor', motor: 'an attachment motor' };
   const REACH = 32, HOLD = 30, LIMIT = 120;
-  let motors = {}, objs = [], marks = [], ev = {}, level = null, shapes = [], pics = {};
+  let light = null, last = null, motors = {}, objs = [], marks = [], ev = {}, level = null, shapes = [], pics = {};
 
   const W_ = {
     PARTS, PORTS, LIMIT, on: false, build: { ports: {}, front: null }, floor: '#f3efe4', timeUp: false, cancelled: false,
@@ -151,11 +151,26 @@ const RobotWorld = (() => {
   W_.note = (what, v) => { if (W_.on) ev[what] = v; };
   W_.beeped = () => { if (W_.on) ev.beeps++; };
   W_.crash = () => { if (W_.on) ev.crashes++; };
-  W_.leaning = () => { if (W_.on && !W_.has('force')) ev.leant = (ev.leant || 0) + 1; if (W_.on && ev.leant === 30) { ev.crashes++; addLog('⚠ The robot is driving against something.', 'err'); } };
+  // A robot that drives against a wall at a small angle turns until it stands straight: teams use this to be sure where they are.
+  W_.square = by => {
+    if (!W_.on || !by) return;
+    const h = base.heading, straight = Math.round(h / 90) * 90, d = straight - h;
+    if (Math.abs(d) > 25) return;
+    base.heading = Math.abs(d) <= 1 ? straight : h + Math.sign(d); if (Math.abs(d) <= 1) ev.squared = true;
+  };
+  W_.maySquare = () => W_.on && !!level.square;
+  // In a room with other light the sensor reads other numbers for black and white
+  W_.lit = n => W_.on && light ? Math.round(light.black + (light.white - light.black) * (n - 8) / 87) : n;
+  W_.leaning = () => { if (W_.on && !level.square && !W_.has('force')) ev.leant = (ev.leant || 0) + 1; if (W_.on && ev.leant === 30) { ev.crashes++; addLog('⚠ The robot is driving against something.', 'err'); } };
   W_.step = t => {
     ev.time = t;
     for (const p in motors) if (motors[p].vel) W_.turnMotor(motors[p], motors[p].vel);
     for (const m of marks) if (m.pad && Math.hypot(base.x - m.x - m.w / 2, base.y - m.y - m.h / 2) < 22) ev.pads.add(m.name);
+    if (level.tower) { // it falls if the speed jumps by more than 26 at once
+      const v = last ? Math.hypot(base.x - last.x, base.y - last.y) / 0.045 : 0;
+      if (Math.abs(v - (last ? last.v : 0)) > 26 && !ev.fell) { ev.fell = true; addLog('The tower fell over: the speed changed too suddenly.', 'err'); }
+      last = { x: base.x, y: base.y, v };
+    }
     if (t >= LIMIT) { W_.timeUp = true; fail('Time is up'); }
   };
 
@@ -177,7 +192,7 @@ const RobotWorld = (() => {
     if (!W_.on || W_.cancelled) return;
     base.continuous = null;
     const goals = W_.score(), s = level.surprise && W_.surprise ? { text: level.surprise.text, done: +level.surprise.score(view()) >= 1 } : null;
-    W_.onFinish?.({ why, goals, surprise: s, crashes: ev.crashes, time: ev.time });
+    W_.onFinish?.({ why, goals, surprise: s, crashes: ev.crashes, second: level.second ? !!level.second.score(view()) : ev.crashes === 0, time: ev.time });
   };
 
   /* ── Setting out the mat ── */
@@ -186,9 +201,10 @@ const RobotWorld = (() => {
     if (!W_.on) return;
     ev = { crashes: 0, beeps: 0, time: 0, pads: new Set() };
     const edge = 14, m = level.mat(shuffled, (a, b) => a + Math.floor(Math.random() * (b - a + 1)));
+    last = { x: m.start[0], y: m.start[1], v: 0 };
     walls = [{ x: 0, y: 0, w: W, h: edge }, { x: 0, y: H - edge, w: W, h: edge }, { x: 0, y: 0, w: edge, h: H }, { x: W - edge, y: 0, w: edge, h: H }].concat(m.walls || []);
     lines = m.lines || []; colourZones = (m.colours || []).map(z => ({ quiet: true, fill: COLOUR_CSS[z.colour], ...z }));
-    marks = m.marks || []; W_.floor = level.floor || '#f3efe4';
+    light = m.light || null; marks = m.marks || []; W_.floor = level.floor || '#f3efe4';
     objs = (m.objs || []).map(o => ({ r: 8, ...KIND[o.kind], ...o, x0: o.x, y0: o.y }));
     startPose = { x: m.start[0], y: m.start[1], heading: m.start[2] || 0 };
     Object.assign(base, { x: startPose.x, y: startPose.y, heading: startPose.heading, startHeading: startPose.heading });
@@ -266,7 +282,10 @@ const RobotWorld = (() => {
     if (has('force')) { c.fillStyle = '#111827'; c.fillRect(18, -3, 4, 6); }
     c.restore();
   };
-  W_.drawHeld = c => { const o = held(); if (o) { const p = world(HOLD, 0); drawThing(c, o, p.x, p.y, portOf('forklift') ? 1.2 : 1); } };
+  W_.drawHeld = c => {
+    if (level.tower) { c.save(); c.translate(base.x, base.y); c.rotate(rad(base.heading)); c.strokeStyle = '#14202c'; c.lineWidth = 1.5;
+      (ev.fell ? [[-34, 4], [-50, -8], [-64, 6]] : [[-9, 0], [-7, -2], [-5, -4]]).forEach(([x, y], i) => { c.fillStyle = ['#ef4444', '#3b82f6', '#22c55e'][i]; c.fillRect(x - 6, y - 6, 13, 13); c.strokeRect(x - 6, y - 6, 13, 13); }); c.restore(); }
+    const o = held(); if (o) { const p = world(HOLD, 0); drawThing(c, o, p.x, p.y, portOf('forklift') ? 1.2 : 1); } };
   // A small picture of a mission's mat, for the list of missions
   W_.thumb = (c, l) => {
     const m = l.mat(a => a.slice(), a => a);
