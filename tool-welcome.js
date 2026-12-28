@@ -108,11 +108,11 @@
         ['Assign a topic', 'Set a topic for the learners who are weak in it, straight from the results.']] },
     'spike-spellcaster': { name: 'Spike Spellcaster', grade: 'Grade 4–9', steps: [
         ['Choose blocks or Python', 'Snap blocks together, or type Python. Both drive the same robot.'],
-        ['Try a mission in the simulator', 'Pick a mission on the right and press Run to watch the robot drive.'],
+        ['Start with Tasks, then go on an Adventure', 'Tasks teach one skill at a time. In Adventure you build your own robot, choose its ports and complete missions for points.'],
         ['Then use a real robot', 'Connect Hub links a LEGO SPIKE Prime over Bluetooth to run your program on it.']],
       teach: [
         ['No robot for every learner?', 'The simulator lets the whole class code while groups take turns on the real hub.'],
-        ['Built for WRO RoboMission', 'The missions practise line following, obstacles and colour zones.'],
+        ['Built for WRO RoboMission', 'Adventure is a small WRO: jobs with points, two minutes, and mats that change. Tick Open all missions on the list to skip ahead.'],
         ['Best on a computer', 'Bluetooth to the hub needs Chrome or Edge on a laptop or desktop.']] },
     'tech-tower': { name: 'The Tech Tower', grade: 'Grade 7–9', steps: [
         ['Choose your grade and a lesson', 'Design, structures, mechanical systems, electrical systems and processing, in CAPS order.'],
