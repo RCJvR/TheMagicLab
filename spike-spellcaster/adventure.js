@@ -24,9 +24,10 @@
   /* ── Opening a level. Each level, and the free-play mats together, has its own program. ── */
   const HAT = '<xml><block type="sp_on_start" x="24" y="24"><field name="LEFT">A</field><field name="RIGHT">B</field></block></xml>';
   const TYPE = { colour: ['color_sensor', 'ColorSensor'], distance: ['distance_sensor', 'DistanceSensor'], force: ['force_sensor', 'ForceSensor'], gripper: ['gripper', 'Motor'], forklift: ['forklift', 'Motor'], arm: ['arm', 'Motor'] };
+  const byBlocks = l => currentMode === 'blocks' && !!l.par?.blocks;   // the third star: few blocks, or a quick robot
   function starterPython(l) {
     const top = "from spike import PrimeHub, Motor, MotorPair, ColorSensor, DistanceSensor, ForceSensor\nfrom spike.control import wait_for_seconds\nimport math, random\n\nhub = PrimeHub()\nmotor_pair = MotorPair('A', 'B')\n";
-    if (l.kind === 'task') return top + Object.entries(l.build.ports).filter(([, p]) => TYPE[p]).map(([port, p]) => `${TYPE[p][0]} = ${TYPE[p][1]}('${port}')\n`).join('') + `\n# ${l.title}\n`;
+    if (l.kind === 'task') return top + Object.entries(l.build.ports).filter(([, p]) => TYPE[p]).map(([port, p]) => `${TYPE[p][0]} = ${TYPE[p][1]}('${port}')\n`).join('') + `\n# ${l.title}\n` + (l.program ? l.program.py : '');
     return top + `# Name your own parts and their ports here, for example:\n# ${l.parts.includes('colour') ? "color_sensor = ColorSensor('?')" : "gripper = Motor('?')"}\n\n# ${l.title}\n`;
   }
   const slot = () => R.on ? R.level.id : 'free';
@@ -44,7 +45,7 @@
     const l = byId[id]; stash(); if (runTarget === 'hub') setTarget('sim');
     R.surprise = false; keep.last[l.kind] = id; save();
     loadMission(id, keep.builds[id]);
-    setProgram(keep.programs[id] || { mode: currentMode, py: starterPython(l), xml: HAT });
+    setProgram(keep.programs[id] || { mode: currentMode, py: starterPython(l), xml: l.program ? l.program.xml : HAT });
   }
   function openFree() {
     if (!R.on) return; stash();
@@ -58,12 +59,12 @@
     document.querySelectorAll('[data-free-only]').forEach(e => e.hidden = on);
     document.querySelectorAll('#playTabs button').forEach(b => { const a = b.dataset.play === (on ? l.kind : 'free'); b.classList.toggle('active', a); b.setAttribute('aria-pressed', a); });
     $('advPanel').hidden = !on; $('advClock').hidden = !on; if (!on) return;
-    const task = l.kind === 'task', par = currentMode === 'blocks' ? `Use ${l.par?.blocks} ${l.par?.blocks === 1 ? 'block' : 'blocks'} or fewer` : `Finish within ${l.par?.time} seconds`;
+    const task = l.kind === 'task', par = byBlocks(l) ? `Use ${l.par?.blocks} ${l.par?.blocks === 1 ? 'block' : 'blocks'} or fewer` : `Finish within ${l.par?.time} seconds`;
     const goals = l.goals.map((g, i) => `<li data-goal="${i}"><i aria-hidden="true"></i><span>${esc(g.text)}</span>${g.pts ? `<b>${g.pts}</b>` : ''}</li>`).join('');
     let html = `<section class="sec adv-now"><div class="sec-title">${esc(l.title)}</div>${stars(starsOf(l.id))}<p>${esc(l.brief)}</p><ul class="adv-goals">${goals}</ul>`;
     if (task) {
       const all = TASKS.findIndex(t => t.id === l.id), next = TASKS[all + 1];
-      html += `<details><summary>How to earn the stars</summary><ol><li>Reach the goal</li><li>Do not bump into anything</li><li id="advPar">${par}</li></ol></details><details><summary>Show a hint</summary><p>${esc(l.hint)}</p></details>${next ? `<button class="btn" data-open="${next.id}">Next task: ${esc(next.title)}</button>` : '<button class="btn" data-do="map">Go to Adventure</button>'}`;
+      html += `<details><summary>How to earn the stars</summary><ol><li>Reach the goal</li><li>Do not bump into anything</li><li id="advPar">${par}</li></ol></details><details><summary>Show a hint</summary><p>${esc(l.hint)}</p></details>${l.lesson ? `<button class="btn" data-lesson="${l.lesson}">Open the lesson</button>` : ''}${next ? `<button class="btn" data-open="${next.id}">Next task: ${esc(next.title)}</button>` : '<button class="btn" data-do="map">Go to Adventure</button>'}`;
     } else {
       html += `<div class="adv-btns"><button class="btn adv-main" data-do="build">Build your robot</button><button class="btn" data-do="brief">Brief</button><button class="btn" data-do="map">All missions</button></div>`;
       if (starsOf(l.id)) html += `<label class="adv-sur"><input type="checkbox" id="advSur" ${R.surprise ? 'checked' : ''}><span><b>Surprise rule${keep.surprise[l.id] ? ', done' : ''}</b><span id="advSurText">${R.surprise ? esc(l.surprise.text) : 'Add an extra rule to this mission, as on the day of a real WRO.'}</span></span></label>`;
@@ -162,7 +163,7 @@
 
   /* ── After a run ── */
   R.onFinish = res => {
-    const l = R.level, task = l.kind === 'task', all = res.goals.every(g => g.done), blocks = currentMode === 'blocks', n = doneBlocks();
+    const l = R.level, task = l.kind === 'task', all = res.goals.every(g => g.done), blocks = byBlocks(l), n = doneBlocks();
     let got, list, line;
     if (task) {
       const third = blocks ? n <= l.par.blocks : res.time <= l.par.time;
@@ -220,5 +221,6 @@
 
   R.onLoad = () => { panel(); document.querySelector('.panel-right').scrollTop = 0; }; R.onChange = live;
   window.addEventListener('beforeunload', stash);
+  window.SpikeAdventure = { show, dlg, esc, keep, save, openLevel };   // for lessons.js
   panel();
 })();

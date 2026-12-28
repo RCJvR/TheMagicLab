@@ -134,7 +134,7 @@ TOOLS = [
               ('bluetooth', 'Then the real hub', 'Connect a SPIKE Prime hub over Bluetooth and run the same program on the robot.'),
               ('flag', 'Tasks and Adventure', 'Short tasks teach one skill at a time. In Adventure, learners choose attachments and ports, then complete WRO-style missions for points.')],
     topics=[('Programming', ['Driving straight and pivoting the drive base', 'Motors and accuracy', 'Distance, colour, reflection and force sensors', 'The light matrix and the speaker', 'Loops, logic, maths and variables']),
-            ('Tasks and missions', ['Tasks: drive, sense, follow, decide and use attachments', 'Seven Adventure missions with a robot workshop', 'Four free-play mats'])],
+            ('Tasks and missions', ['Interactive lessons on line following and PID', 'Tasks: drive, sense, follow, decide and use attachments', 'Seven Adventure missions with a robot workshop', 'Four free-play mats'])],
     faq=[('Do we need a SPIKE Prime to use it?', 'No. The simulator works on its own; a real hub is only needed to run the program on the robot.'),
          ('Which browsers can connect to the hub?', 'Connecting over Bluetooth needs a browser with Web Bluetooth, such as Chrome or Edge on a laptop or Chromebook.')],
     related=['robot-realm', 'java-genie', 'web-wizard']),

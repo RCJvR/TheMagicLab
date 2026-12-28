@@ -236,6 +236,7 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
     <div class="adv-bar">
       <div class="mode-toggle" id="playTabs" role="group" aria-label="What to do">
         <button class="mode-btn active" data-play="free" aria-pressed="true">Free play</button>
+        <button class="mode-btn" data-play="learn" aria-haspopup="dialog">Learn</button>
         <button class="mode-btn" data-play="task" aria-pressed="false">Tasks</button>
         <button class="mode-btn" data-play="mission" aria-pressed="false">Adventure</button>
       </div>
@@ -557,10 +558,14 @@ function sensedColour(){
   const o = RobotWorld.inFront(); if (o && o.colour) return { name:o.colour, css:COLOUR_CSS[o.colour]||'#888' };
   const p = frontSensorPoint(); return getColourAt(p.x,p.y);
 }
+// The sensor lights up a spot of about 4 cm. On the edge of a line it covers some black and some white, so the light is in between.
+const SPOT = 9;
 function sensedReflection(){
-  const p = frontSensorPoint(); if (RobotWorld.on && onLine(p.x,p.y)) return 8;   // the line runs on through a coloured patch, so following it still works there
-  const c = sensedColour().name;
-  return c==='black' ? 8 : (c===null || c==='white' ? 95 : 55);
+  const p = frontSensorPoint(), o = RobotWorld.inFront(); if (o && o.colour) return 55;
+  const c = getColourAt(p.x,p.y).name, floor = c && c!=='black' && c!=='white' ? 55 : c==='black' && !onLine(p.x,p.y) ? 8 : 95;
+  let out = Infinity;                                  // how far outside the nearest line, less than 0 is on it
+  for (const l of lines) for (let i=1;i<l.path.length;i++) out = Math.min(out, distToSeg(p.x,p.y,l.path[i-1],l.path[i]) - l.width/2);
+  return Math.round(8 + (floor-8)*Math.max(0, Math.min(1, 0.5 + out/(2*SPOT))));
 }
 const readDistanceCm = () => castRay(base.x,base.y,rad(base.heading))/PX_PER_CM;
 const readForce = () => forcePressed || RobotWorld.touching();
@@ -578,8 +583,7 @@ function updateSensorDisplay() {
   const fp = frontSensorPoint(); const col = getColourAt(fp.x,fp.y);
   document.getElementById('sColour').textContent = col.name || 'none';
   document.getElementById('sColour').style.color = col.name ? 'var(--tx)' : 'var(--muted)';
-  const refl = onLine(fp.x,fp.y) || col.name==='black' ? 8 : (col.name===null || col.name==='white' ? 95 : 55);
-  document.getElementById('sReflect').textContent = refl;
+  document.getElementById('sReflect').textContent = sensedReflection();
   document.getElementById('sForce').textContent = forcePressed ? 'pressed' : 'released';
   document.getElementById('sForce').style.color = forcePressed ? 'var(--tx)' : 'var(--muted)';
   document.getElementById('sMotorF').textContent = Math.round(RobotWorld.motor('F').pos)+'°';
@@ -1827,6 +1831,9 @@ function initBlockly(){
         {type:'field_number',name:'STEER',value:0,min:-100,max:100},
         {type:'field_number',name:'SPD',value:50,min:1,max:100}],
       previousStatement:null,nextStatement:null, colour:210, tooltip:'Drive continuously until stopped.' },
+    { type:'sp_steer_by', message0:'start driving, steer by %1 at speed %2', args0:[
+        {type:'input_value',name:'STEER',check:'Number'},{type:'field_number',name:'SPD',value:30,min:1,max:100}],
+      inputsInline:true, previousStatement:null,nextStatement:null, colour:210, tooltip:'Drive and steer by a number that you work out: less than 0 is left, more than 0 is right.' },
     { type:'sp_stop', message0:'stop driving',
       previousStatement:null,nextStatement:null, colour:210, tooltip:'Stop the driving base.' },
     { type:'sp_motor', message0:'run motor %1 for %2 degrees at speed %3', args0:[
@@ -1931,6 +1938,12 @@ function initBlockly(){
       ? `motor_pair.move(motor_pair.PAIR_1, ${steer}, velocity=${spd}*10)\n`
       : `motor_pair.start(steering=${steer}, speed=${spd})\n`;
   };
+  P.forBlock['sp_steer_by'] = b => {
+    const by = P.valueToCode(b,'STEER',P.ORDER_NONE)||'0', spd = b.getFieldValue('SPD');
+    return onHub()
+      ? `motor_pair.move(motor_pair.PAIR_1, max(-100, min(100, int(${by}))), velocity=${spd}*10)\n`
+      : `motor_pair.start(steering=max(-100, min(100, ${by})), speed=${spd})\n`;
+  };
   P.forBlock['sp_stop'] = () => onHub() ? `motor_pair.stop(motor_pair.PAIR_1)\n` : `motor_pair.stop()\n`;
   P.forBlock['sp_on_start'] = () => '';   // entry point; the stack below it is the program
   P.forBlock['sp_motor'] = b => {
@@ -2011,7 +2024,7 @@ function initBlockly(){
       {kind:'block',type:'sp_on_start'} ]},
     { kind:'category', name:'Movement', colour:'#5b80a5', contents:[
       {kind:'block',type:'sp_move'},{kind:'block',type:'sp_turn'},{kind:'block',type:'sp_steer'},
-      {kind:'block',type:'sp_start'},{kind:'block',type:'sp_stop'},{kind:'block',type:'sp_tool'},{kind:'block',type:'sp_motor'} ]},
+      {kind:'block',type:'sp_start'},{kind:'block',type:'sp_steer_by',inputs:{STEER:{shadow:{type:'math_number',fields:{NUM:0}}}}},{kind:'block',type:'sp_stop'},{kind:'block',type:'sp_tool'},{kind:'block',type:'sp_motor'} ]},
     { kind:'category', name:'Accuracy', colour:'#c08a3e', contents:[
       {kind:'block',type:'sp_turn_to'},{kind:'block',type:'sp_drive_cm'},
       {kind:'block',type:'sp_follow_line'},{kind:'block',type:'sp_reset_gyro'},{kind:'block',type:'sp_gyro_yaw'} ]},
@@ -2181,6 +2194,8 @@ if (ssAutosave.tryRestore()) {
 try { window.lucide && window.lucide.createIcons(); } catch(_) {}
 </script>
   <script src="adventure.js"></script>
+<script src="follow-sim.js"></script>
+<script src="lessons.js"></script>
   <script src="/contact-button.js" defer></script>
 <script src="/assets/ml-bar.js" defer></script>
 </body>

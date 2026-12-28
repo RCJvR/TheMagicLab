@@ -11,6 +11,36 @@ const ADVENTURE = (() => {
   const box = (name, x, y, w, h, more) => ({ name, x, y, w, h, label: name.toUpperCase(), ...more });
   const stop = o => ({ text: 'Stop inside the box', ...o });
 
+  // Blocks as text, for a task that starts with a program
+  const field = (n, v) => `<field name="${n}">${v}</field>`, value = (n, b) => `<value name="${n}">${b}</value>`;
+  const num = n => `<block type="math_number">${field('NUM', n)}</block>`, get = v => `<block type="variables_get">${field('VAR', v)}</block>`;
+  const sum = (op, a, b) => `<block type="math_arithmetic">${field('OP', op)}${value('A', a)}${value('B', b)}</block>`;
+  const set = (v, b) => ['variables_set', field('VAR', v) + value('VALUE', b)];
+  const stack = list => list.reduceRight((next, [type, inner]) => `<block type="${type}">${inner}${next ? `<next>${next}</next>` : ''}</block>`, '');
+  const program = list => `<xml>${stack([['sp_on_start', field('LEFT', 'A') + field('RIGHT', 'B')], ...list]).replace('<block', '<block x="24" y="24"')}</xml>`;
+  const PID = {
+    xml: program([set('P', num(0.3)), set('I', num(0)), set('D', num(0)), set('total', num(0)), set('last', num(0)),
+      ['controls_whileUntil', field('MODE', 'UNTIL') + value('BOOL', `<block type="logic_compare">${field('OP', 'LT')}${value('A', `<block type="sp_distance">${field('PORT', 'D')}</block>`)}${value('B', num(9))}</block>`) + `<statement name="DO">${stack([
+        set('error', sum('MINUS', `<block type="sp_reflection">${field('PORT', 'C')}</block>`, num(50))),
+        set('total', sum('ADD', get('total'), sum('MULTIPLY', get('error'), num(0.05)))),
+        ['sp_steer_by', field('SPD', 40) + value('STEER', sum('ADD', sum('ADD', sum('MULTIPLY', get('P'), get('error')), sum('MULTIPLY', get('I'), get('total'))), sum('MULTIPLY', get('D'), sum('MINUS', get('error'), get('last')))))],
+        set('last', get('error')), ['sp_wait', field('SEC', 0.05)]])}</statement>`], ['sp_stop', '']]),
+    py: `P = 0.3
+I = 0
+D = 0
+total = 0
+last = 0
+while distance_sensor.get_distance_cm() > 9:
+    error = color_sensor.get_reflected_light() - 50
+    total = total + error * 0.05
+    steer = P * error + I * total + D * (error - last)
+    motor_pair.start(steering=max(-100, min(100, steer)), speed=40)
+    last = error
+    wait_for_seconds(0.05)
+motor_pair.stop()
+`,
+  };
+
   const TASKS = [
     { id: 'd1', set: 'Drive', title: 'Stop in the box', brief: 'Drive forward and stop inside the blue box.', hint: 'Each square on the mat is 10 cm. Drag over the mat to measure.', par: { blocks: 1, time: 4 },
       build: robot(), mat: () => ({ start: [60, 220], marks: [box('box', 370, 180, 80, 80, { fill: 'rgba(59,130,246,.25)', label: '' })] }),
@@ -37,8 +67,15 @@ const ADVENTURE = (() => {
         marks: [{ name: 'half', pad: 1, x: 310, y: 200, w: 40, h: 40, label: '', fill: 'rgba(59,130,246,.2)' }, box('finish', 430, 45, 105, 90)] }),
       goals: [{ text: 'Follow the line past the blue square', score: v => v.ev.pads.has('half') }, { text: 'Stop in the finish', end: 1, score: v => v.robotIn('finish') }] },
     { id: 'f2', set: 'Follow', title: 'Follow, then stop at green', brief: 'Follow the line and stop on the green patch. The patch moves every time.', hint: 'Follow the line for 0.1 seconds at a time, and repeat that until the colour is green.', par: { blocks: 2, time: 14 },
-      build: robot(), mat: (s, n) => { const x = n(200, 440); return { start: [80, 330], lines: [{ path: [{ x: 80, y: 330 }, { x: 160, y: 330 }, { x: 200, y: 200 }, { x: 510, y: 200 }], width: 20 }], colours: [{ x: x + 20, y: 170, w: 48, h: 60, colour: 'green' }] }; },
+      build: robot(), mat: (s, n) => { const x = n(290, 440); return { start: [80, 330], lines: [{ path: [{ x: 80, y: 330 }, { x: 150, y: 330 }, { x: 240, y: 230 }, { x: 290, y: 200 }, { x: 510, y: 200 }], width: 20 }], colours: [{ x: x + 20, y: 170, w: 48, h: 60, colour: 'green' }] }; },
       goals: [{ text: 'Stop on the green patch', end: 1, score: v => v.colourUnder() === 'green' }] },
+
+    { id: 'f3', set: 'Follow', title: 'Your own line follower', brief: 'Reach the finish with a line follower that you build yourself, without the "follow line" block.', hint: 'In a loop: steer by the reflected light minus 50, then wait 0.05 seconds. Stop when the wall is near. The lesson "Line following" under Learn shows how.', par: { blocks: 4, time: 16 },
+      build: robot(), lesson: 'line', mat: () => ({ start: [70, 330], lines: [{ path: [{ x: 70, y: 340 }, { x: 160, y: 340 }, { x: 250, y: 250 }, { x: 250, y: 200 }, { x: 330, y: 120 }, { x: 546, y: 120 }], width: 24 }], marks: [box('finish', 440, 65, 106, 100)] }),
+      goals: [{ text: 'Stop in the finish', end: 1, score: v => v.robotIn('finish') }, { text: 'Do not use the "follow line" block', end: 1, score: v => !v.uses('sp_follow_line') }] },
+    { id: 'f4', set: 'Follow', title: 'Tune the PID', brief: 'This program already has P, I and D, but the robot loses the line. Change the numbers until it reaches the finish. For the third star, raise the speed and tune again.', hint: 'Leave I and D at 0 and raise P in small steps. If the robot shakes, lower P or try a little D, up to 1. The speed is in the block "start driving, steer by".', par: { time: 4.6 },
+      build: robot(), lesson: 'pid', program: PID, mat: () => ({ start: [60, 220], lines: [{ path: Array.from({ length: 62 }, (_, i) => ({ x: 60 + i * 8, y: 232 + 85 * Math.sin(i / 9.5) * Math.min(1, i / 12) * (i > 52 ? 1 - (i - 52) / 40 : 1) })), width: 24 }], marks: [box('finish', 452, 150, 94, 130, { label: '' })] }),
+      goals: [{ text: 'Stop in the finish', end: 1, score: v => v.robotIn('finish') }] },
 
     { id: 'c1', set: 'Decide', title: 'Which way?', brief: 'Drive to the coloured square. Red means go to the left garage. Blue means go to the right garage.', hint: 'Use one if-else block. The left garage is at the top of the mat.', par: { blocks: 6, time: 6 },
       build: robot(), mat: s => { const c = s(['red', 'blue'])[0]; return { start: [80, 220], colours: [{ x: 290, y: 180, w: 80, h: 80, colour: c }], marks: [box('left', 280, 30, 100, 90, { fill: 'rgba(239,68,68,.25)' }), box('right', 280, 320, 100, 90, { fill: 'rgba(59,130,246,.25)', under: 1 })] }; },

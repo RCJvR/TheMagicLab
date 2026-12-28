@@ -44,8 +44,10 @@ const SOLVE = {
   s1: [D + 'motor_pair.start(0, 50)\nd.wait_for_distance_closer_than(12)\nmotor_pair.stop()'],
   s2: [C + "motor_pair.start(0, 50)\nwhile c.get_color() != 'red':\n    pass\nmotor_pair.stop()"],
   s3: [C + D + "n = 0\nmotor_pair.start(0, 40)\nwhile d.get_distance_cm() > 10:\n    if c.get_color() == 'black':\n        n += 1\n        while c.get_color() == 'black':\n            pass\nmotor_pair.stop()\nprint(n)"],
-  f1: [C + FOLLOW + 'follow(12.5)\nmotor_pair.stop()'],
+  f1: [C + FOLLOW + 'follow(8.5)\nmotor_pair.stop()'],
   f2: [C + FOLLOW + "while c.get_color() != 'green':\n    follow(0.1)\nmotor_pair.stop()"],
+  f3: [C + D + "while d.get_distance_cm() > 12:\n    motor_pair.start(steering=c.get_reflected_light() - 50, speed=30)\n    wait_for_seconds(0.05)\nmotor_pair.stop()"],
+  f4: ['', undefined, undefined, { P: 1.2, D: 1, SPD: 60 }],   // its own blocks, with these numbers
   c1: [C + "motor_pair.move(62)\nif c.get_color() == 'red':\n    motor_pair.move(90, 'degrees', steering=-100)\nelse:\n    motor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(36)"],
   a1: [F + `motor_pair.move(60)\n${grab}motor_pair.move(90, 'degrees', steering=-100)\nmotor_pair.move(56)\n${drop}`],
   a2: [F + `motor_pair.move(31)\n${grab}motor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(58)\n${drop}`],
@@ -171,17 +173,22 @@ SOLVE.m7[0] = SOLVE.m7[0].replace('face(180)\narm.run_for_degrees(-90)', 'face(0
   for (const id of ids.filter((_, i) => i % TABS === tab)) {
     if (only.length && !only.includes(id)) continue;
     if (!SOLVE[id]) { bad++; console.log(id, 'has no program here'); continue; }
-    const [code, build, extra] = SOLVE[id], times = new Set(); let worst = 0;
+    const [code, build, extra, numbers] = SOLVE[id], times = new Set(); let worst = 0;
     for (let n = 0; n < RUNS; n++) {
       const surprise = extra !== undefined && n % 2 === 1;
       const top = "from spike import *\nfrom spike.control import wait_for_seconds\nimport math\nhub = PrimeHub()\nmotor_pair = MotorPair('A', 'B')\n";
       let src = code.replace('BEEP', surprise ? 'hub.speaker.beep()' : 'pass');
       if (surprise && extra !== 'BEEP') src += '\n' + extra;
-      const r = await p.evaluate(async ({ id, src, build, surprise }) => {
+      const r = await p.evaluate(async ({ id, src, build, surprise, numbers }) => {
         RobotWorld.onLoad = null; loadMission(id, build); await new Promise(r => setTimeout(r, 90)); RobotWorld.surprise = surprise; setMode('py'); setSpeed('fast');
-        let res = null; RobotWorld.onFinish = x => res = x; document.getElementById('codeInput').value = src; await runCode();
+        let res = null; RobotWorld.onFinish = x => res = x; document.getElementById('codeInput').value = src;
+        if (numbers) {
+          let x = ADVENTURE.byId[id].program.xml; x = x.replace(/(<field name="SPD">)\d+/, '$1' + numbers.SPD); for (const k in numbers) x = x.replace(new RegExp(`(<field name="VAR">${k}</field><value name="VALUE"><block type="math_number"><field name="NUM">)[^<]*`), '$1' + numbers[k]);
+          setMode('blocks'); Blockly.Xml.clearWorkspaceAndLoadFromXml(Blockly.utils.xml.textToDom(x), blocklyWorkspace);
+        }
+        await runCode();
         return { res, log: document.getElementById('logPanel').innerText.split('\n').slice(-6), at: [base.x, base.y, base.heading].map(Math.round), things: RobotWorld.objs.map(o => [o.kind, o.colour, Math.round(o.x), Math.round(o.y)].join(' ')) };
-      }, { id, src: top + src, build, surprise });
+      }, { id, src: top + src, build, surprise, numbers });
       const ok = r.res && r.res.goals.every(g => g.done) && r.res.crashes === 0 && (!surprise || r.res.surprise.done);
       if (r.res) worst = Math.max(worst, r.res.time);
       if (!ok) { bad++; console.log(id, 'run', n, JSON.stringify(r)); break; }

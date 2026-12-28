@@ -166,6 +166,7 @@ const RobotWorld = (() => {
     distance: () => readDistanceCm(), mark: n => marks.find(m => m.name === n), heading: () => ((base.heading % 360) + 540) % 360 - 180,
     inMark: (o, n) => !o.held && inside(o, marks.find(m => m.name === n)), of: k => objs.filter(o => o.kind === k),
     robotIn: n => inside({ x: base.x, y: base.y }, marks.find(m => m.name === n), 17),
+    uses: type => currentMode === 'blocks' && !!blocklyWorkspace && blocklyWorkspace.getBlocksByType(type, false).length > 0,
     still: o => !o.held && Math.hypot(o.x - o.x0, o.y - o.y0) < 13,
   });
   W_.score = () => {
