@@ -32,6 +32,15 @@ MathMagician.registerChapter(12, {
               <em>These relationships also work in REVERSE: if any pair satisfies the condition, the lines are parallel.</em>
             </p>
           </div>
+          <div class="def-box" data-board="letters">
+            <div class="def-box-title">📖 The letters: Z, N, F and C</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px 18px;margin:12px 0 4px;">
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="Z: alternate angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M224 80L184 80A40 40 0 0 0 197.2 109.7Z" fill="#3aa0e8"/><text x="152.7" y="119.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M116 200L156 200A40 40 0 0 0 142.8 170.3Z" fill="#3aa0e8"/><text x="187.3" y="176.3" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M254.8 45.8L85.2 234.2" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 80H224L116 200H260" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>Z: alternate angles</strong><br>Equal</p></div>
+              <div><svg viewBox="-5 23 350 233" role="img" aria-label="N: alternate angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M110 90L110 130A40 40 0 0 0 140.7 115.6Z" fill="#3aa0e8"/><text x="143.1" y="168.6" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M230 190L230 150A40 40 0 0 0 199.3 164.4Z" fill="#3aa0e8"/><text x="196.9" y="127.4" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M110 250L110 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M230 250L230 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M74.7 60.6L265.3 219.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M101 42L110 32L119 42M221 42L230 32L239 42" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 235V90L230 190V45" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>N: alternate angles</strong><br>Equal</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="F: corresponding angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M160 80L146.3 117.6A40 40 0 0 0 200 80Z" fill="#3aa0e8"/><text x="195.6" y="138.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M130.9 160L117.2 197.6A40 40 0 0 0 170.9 160Z" fill="#3aa0e8"/><text x="166.5" y="218.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 160L310 160" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M173.7 42.4L98.4 249.3" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 151L308 160L298 169" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 80H160L105.4 230M130.9 160H240" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>F: corresponding angles</strong><br>Equal</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="C: co-interior angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M105 80L115.4 118.6A40 40 0 0 0 145 80Z" fill="#3aa0e8"/><text x="154.2" y="125.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M137.2 200L177.2 200A40 40 0 0 0 126.8 161.4Z" fill="#4fb06a"/><text x="174.9" y="158.8" style="font-size:23px;fill:#4fb06a;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M93.1 35.6L149.1 244.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 80H105L137.2 200H265" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>C: co-interior angles</strong><br>Add up to 180°</p></div>
+            </div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Always give a reason with every angle calculation. "Vert. opp. ∠s", "Alt. ∠s, AB ∥ CD", "Co-interior ∠s, PQ ∥ RS" — reasons earn marks.</span></div>
           <div class="example-box">
             <div class="example-box-title">✏️ Angles with x, and angles in a ratio</div>
@@ -112,11 +121,43 @@ MathMagician.registerChapter(12, {
               • <strong>Co-interior angles are supplementary</strong> → lines are parallel
             </p>
           </div>
+          <div class="def-box" data-board="letters">
+            <div class="def-box-title">📖 Look for the letter: Z, N, F or C</div>
+            <p>The letter shows you which two angles belong together. It may also be upside down or a mirror image.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 24px;margin:14px 0;">
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="Z: alternate angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M224 80L184 80A40 40 0 0 0 197.2 109.7Z" fill="#3aa0e8"/><text x="152.7" y="119.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M116 200L156 200A40 40 0 0 0 142.8 170.3Z" fill="#3aa0e8"/><text x="187.3" y="176.3" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M254.8 45.8L85.2 234.2" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 80H224L116 200H260" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>Z: alternate angles</strong><br>The two angles inside the Z are equal.</p></div>
+              <div><svg viewBox="-5 23 350 233" role="img" aria-label="N: alternate angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M110 90L110 130A40 40 0 0 0 140.7 115.6Z" fill="#3aa0e8"/><text x="143.1" y="168.6" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M230 190L230 150A40 40 0 0 0 199.3 164.4Z" fill="#3aa0e8"/><text x="196.9" y="127.4" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M110 250L110 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M230 250L230 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M74.7 60.6L265.3 219.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M101 42L110 32L119 42M221 42L230 32L239 42" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 235V90L230 190V45" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>N: alternate angles</strong><br>An N is a Z on its side. The two angles inside it are equal.</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="F: corresponding angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M160 80L146.3 117.6A40 40 0 0 0 200 80Z" fill="#3aa0e8"/><text x="195.6" y="138.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M130.9 160L117.2 197.6A40 40 0 0 0 170.9 160Z" fill="#3aa0e8"/><text x="166.5" y="218.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 160L310 160" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M173.7 42.4L98.4 249.3" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 151L308 160L298 169" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 80H160L105.4 230M130.9 160H240" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>F: corresponding angles</strong><br>The two angles under the arms of the F are equal.</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="C: co-interior angles" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M105 80L115.4 118.6A40 40 0 0 0 145 80Z" fill="#3aa0e8"/><text x="154.2" y="125.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M137.2 200L177.2 200A40 40 0 0 0 126.8 161.4Z" fill="#4fb06a"/><text x="174.9" y="158.8" style="font-size:23px;fill:#4fb06a;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M93.1 35.6L149.1 244.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 80H105L137.2 200H265" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>C: co-interior angles</strong><br>The two angles inside the C add up to 180°.</p></div>
+            </div>
+            <p>It also works the other way around: if the angles fit the rule, the lines are parallel.</p>
+          </div>
           <div class="example-box">
-            <div class="example-box-title">✏️ Multi-step example</div>
-            <div class="example-step"><span class="step-num">1</span><span>In a diagram: ∠1 = 70°, ∠2 = 110° (co-interior). Do they sum to 180°? 70 + 110 = 180 → Yes, lines are parallel.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Find unknown angle: x = 180° - 55° = 125° (co-interior angles, given lines parallel)</span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Solve for variable: (3x + 10)° and (x + 50)° are alternate angles → 3x + 10 = x + 50 → x = 20</span></div>
+            <div class="example-box-title">✏️ Examples with Z, N, F and C</div>
+            <div class="example-step"><span class="step-num">1</span><span>The lines are parallel in all four examples. Z: <span class="math">∠1 = 48°</span>. Alternate angles are equal, so <span class="math">∠2 = 48°</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>N: <span class="math">∠1 = 50°</span>. Alternate angles are equal, so <span class="math">∠2 = 50°</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>F: <span class="math">∠1 = 110°</span>. Corresponding angles are equal, so <span class="math">∠2 = 110°</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>C: <span class="math">∠1 = 75°</span>. Co-interior angles add up to 180°, so <span class="math">∠2 = 180° − 75° = 105°</span>.</span></div>
+          </div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>The letter only helps you to find the angles. In your answer, write the name of the angles and the parallel lines, e.g. "alternate angles, AB ∥ CD".</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Are the lines parallel?</div>
+            <div class="example-step"><span class="step-num">1</span><span>∠1 and ∠2 are co-interior angles, with <span class="math">∠1 = 70°</span> and <span class="math">∠2 = 110°</span>. Are the lines parallel?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Add the two angles: <span class="math">70° + 110° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Yes. Co-interior angles that add up to 180° prove that the lines are parallel.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Find an unknown angle</div>
+            <div class="example-step"><span class="step-num">1</span><span>The lines are parallel. Two co-interior angles are x and 55°. Find x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Co-interior angles between parallel lines add up to 180°: <span class="math">x + 55° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">x = 180° − 55° = 125°</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Solve for x with alternate angles</div>
+            <div class="example-step"><span class="step-num">1</span><span>The lines are parallel. Two alternate angles are <span class="math">(3x + 10)°</span> and <span class="math">(x + 50)°</span>. Find x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Alternate angles between parallel lines are equal: <span class="math">3x + 10 = x + 50</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">2x = 40</span>, so <span class="math">x = 20</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Check: <span class="math">3 × 20 + 10 = 70</span> and <span class="math">20 + 50 = 70</span> ✓</span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Prove that two lines are parallel</div>
@@ -141,55 +182,46 @@ MathMagician.registerChapter(12, {
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Try it &#8212; Parallel Lines Angle Explorer</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Drag the slider to change the transversal angle. All 8 angles update live with their relationships.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-              <input id="parAng" type="range" min="10" max="170" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
-              <input id="parAngNum" type="number" value="65" min="10" max="170" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
+              <input id="parAng" type="range" min="25" max="155" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
+              <input id="parAngNum" type="number" value="65" min="25" max="155" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;">°</span>
             </div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
-              <svg id="parSvg" viewBox="0 0 240 220" style="width:240px;max-width:100%;flex-shrink:0;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
-              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:11.5px;line-height:2.1;flex:1;min-width:160px;"></div>
+            <div>
+              <svg id="parSvg" viewBox="0 0 480 220" role="img" aria-label="Two parallel lines cut by a transversal" style="display:block;width:100%;max-width:560px;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
+              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:11.5px;line-height:1.8;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 40px;"></div>
             </div>
           </div>
           <script>
           (function(){
+            var ang=document.getElementById('parAng'),num=document.getElementById('parAngNum'),SUN='#fbbf24',BLUE='#a5b4fc';
             function update(){
-              var deg=parseFloat(document.getElementById('parAng').value)||65;
-              document.getElementById('parAngNum').value=deg;
-              var sup=180-deg;
-              var svg=document.getElementById('parSvg');
-              var y1=80,y2=155,lx=20,rx=220,ttx=110,ttop=15,tbot=215;
-              var topX=ttx-(y1-ttop)*Math.tan((deg-90)*Math.PI/180);
-              var botX=ttx+(tbot-y1)*Math.tan((deg-90)*Math.PI/180);
-              var p1x=ttx;
-              var p2x=ttx+(y2-y1)*Math.tan((deg-90)*Math.PI/180);
-              var html='<line x1="'+lx+'" y1="'+y1+'" x2="'+rx+'" y2="'+y1+'" stroke="#6366f1" stroke-width="2" opacity="0.7"/>';
-              html+='<line x1="'+lx+'" y1="'+y2+'" x2="'+rx+'" y2="'+y2+'" stroke="#6366f1" stroke-width="2" opacity="0.7"/>';
-              html+='<line x1="'+topX.toFixed(1)+'" y1="'+ttop+'" x2="'+botX.toFixed(1)+'" y2="'+tbot+'" stroke="rgba(245,158,11,0.85)" stroke-width="2"/>';
-              var off=24;
-              html+='<text x="'+(p1x+off)+'" y="'+(y1-8)+'" font-size="9.5" fill="#fbbf24" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p1x-off-20)+'" y="'+(y1-8)+'" font-size="9.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p1x+off)+'" y="'+(y1+17)+'" font-size="9.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p1x-off-20)+'" y="'+(y1+17)+'" font-size="9.5" fill="#fbbf24" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p2x+off)+'" y="'+(y2-8)+'" font-size="9.5" fill="#6ee7b7" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p2x-off-20)+'" y="'+(y2-8)+'" font-size="9.5" fill="#fca5a5" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p2x+off)+'" y="'+(y2+17)+'" font-size="9.5" fill="#fca5a5" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p2x-off-20)+'" y="'+(y2+17)+'" font-size="9.5" fill="#6ee7b7" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              svg.innerHTML=html;
-              document.getElementById('parOut').innerHTML=[
-                '<div><span style="color:#fbbf24;">•</span> Acute angles: <span style="color:#fbbf24;font-weight:700;">'+deg+'°</span></div>',
-                '<div><span style="color:#a5b4fc;">•</span> Obtuse angles: <span style="color:#a5b4fc;font-weight:700;">'+sup+'°</span></div>',
-                '<div style="margin-top:6px;font-size:10.5px;color:rgba(221,225,240,0.62);">Corresponding (F): <strong>equal</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Alt. interior (Z): <strong>equal</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Co-interior (C): '+deg+'°+'+sup+'° = <strong>180°</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Vert. opposite: <strong>equal</strong></div>',
-              ].join('');
+              var deg=parseFloat(ang.value)||65,sup=180-deg,rad=Math.PI/180,cot=1/Math.tan(deg*rad);
+              // Two parallel lines, 90 apart. The transversal crosses them at P and Q; equal angles have the same colour.
+              var y1=65,y2=155,P=[240+45*cot,y1],Q=[240-45*cot,y2],h='';
+              function at(p,a,d){return [(p[0]+Math.cos(a*rad)*d).toFixed(1),(p[1]-Math.sin(a*rad)*d).toFixed(1)];}
+              function line(a,b,c){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>';}
+              [P,Q].forEach(function(p){
+                [[0,deg,SUN,deg],[deg,180,BLUE,sup],[180,180+deg,SUN,deg],[180+deg,360,BLUE,sup]].forEach(function(s){
+                  var a=at(p,s[0],22),b=at(p,s[1],22),m=at(p,(s[0]+s[1])/2,Math.max(42,17/Math.sin(s[3]/2*rad)+12));
+                  h+='<path d="M'+p[0]+' '+p[1]+'L'+a+'A22 22 0 0 0 '+b+'Z" fill="'+s[2]+'" opacity="0.75"/>';
+                  h+='<text x="'+m[0]+'" y="'+(+m[1]+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="'+s[2]+'" font-family="JetBrains Mono,monospace">'+s[3]+'°</text>';
+                });
+              });
+              h+=line([14,y1],[466,y1],'#818cf8')+line([14,y2],[466,y2],'#818cf8')+line(at(P,deg,52),at(Q,deg+180,52),'#f1e4cb');
+              [y1,y2].forEach(function(y){h+='<path d="M442 '+(y-9)+'L452 '+y+'L442 '+(y+9)+'" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';});
+              document.getElementById('parSvg').innerHTML=h;
+              var lo=Math.min(deg,sup),hi=Math.max(deg,sup),row=function(c,n,v){return '<div><span style="color:'+c+';">•</span> '+n+': <span style="color:'+c+';font-weight:700;">'+v+'°</span></div>';};
+              document.getElementById('parOut').innerHTML='<div>'+(deg===90?row(SUN,'Right angles',90):row(deg<90?SUN:BLUE,'Acute angles',lo)+row(deg<90?BLUE:SUN,'Obtuse angles',hi))+'</div><div>'+[
+                '<div>Corresponding (F): <strong>equal</strong></div>','<div>Alt. interior (Z): <strong>equal</strong></div>','<div>Co-interior (C): '+deg+'° + '+sup+'° = <strong>180°</strong></div>','<div>Vert. opposite: <strong>equal</strong></div>'
+              ].join('')+'</div>';
             }
-            document.getElementById('parAng').addEventListener('input',update);
-            document.getElementById('parAngNum').addEventListener('input',function(){document.getElementById('parAng').value=this.value;update();});
+            ang.addEventListener('input',function(){num.value=ang.value;update();});
+            num.addEventListener('input',function(){if(+num.value>=25&&+num.value<=155){ang.value=num.value;update();}});
+            num.addEventListener('change',function(){num.value=ang.value=Math.min(155,Math.max(25,Math.round(+num.value)||65));update();});
             update();
           })();
           </script>
-        "Corresponding ∠s, PQ ∥ RS" is a complete reason; just "corresponding ∠s" is incomplete.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>"Corresponding ∠s, PQ ∥ RS" is a complete reason; just "corresponding ∠s" is incomplete.</span></div>
         `
       },
       questions: [

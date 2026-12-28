@@ -16,6 +16,9 @@ never by hand.
 - `assets/brand/`: large, maskable, tile, no-background, solid-colour and black.
 - On white or coloured backgrounds use a version with its black tile; the white
   prism disappears without it.
+- Google Search reads its icon from the homepage: `favicon.ico` (16, 32, 48) and
+  `favicon.png` (192) in the root are screenshots of `logo-tab.svg`. Redo both if
+  the logo changes, and keep their addresses the same.
 - Each tool's icon is its drawing from the homepage (`assets/home/objects.js`).
   `scripts/build-subject-icons.js` turns the drawings into the browser tab icons
   in `assets/subjects/`; run it again after changing a drawing or colour.

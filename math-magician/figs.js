@@ -342,7 +342,7 @@
       : el('ellipse', { cx, cy, rx, ry, class: c || 'mf-ln' }));
     const cx = W / 2, k = s.kind;
     if (k === 'cylinder' || k === 'cone' || k === 'hemisphere' || k === 'sphere') {
-      const rx = 60, ry = 16, top = s.dome ? rx + 24 : s.tip ? 84 : 40, bot = H - 40;
+      const rx = s.rx || 60, ry = 16, top = s.dome ? rx + 24 : s.tip ? 84 : 40, bot = H - 40;
       if (k === 'cylinder') {
         // dome: a hemisphere sits on top (a silo), so the top rim's back half is hidden
         if (s.dome) { svg.appendChild(el('path', { d: `M${cx - rx},${top} A${rx},${rx} 0 0 1 ${cx + rx},${top}`, class: 'mf-ln' })); E(cx, top, rx, ry, 'front'); E(cx, top, rx, ry, 'back', 'mf-mu mf-dash'); }
@@ -352,18 +352,18 @@
         E(cx, bot, rx, ry, 'front'); E(cx, bot, rx, ry, 'back', 'mf-mu mf-dash');
         L(cx - rx, top, cx - rx, bot); L(cx + rx, top, cx + rx, bot);
         L(cx, bot, cx + rx, bot, 'mf-ac'); L(cx, top, cx, bot, 'mf-mu mf-dash');
-        if (lab.r) T(cx + rx / 2, bot - 6, lab.r); if (lab.h) T(cx + rx + 8, (top + bot) / 2, lab.h, 'start');
+        if (lab.r) T(cx + rx / 2, bot - 18, lab.r); if (lab.h) T(cx + rx + 8, (top + bot) / 2, lab.h, 'start');
       } else if (k === 'cone') {
         E(cx, bot, rx, ry, 'front'); E(cx, bot, rx, ry, 'back', 'mf-mu mf-dash');
         L(cx - rx, bot, cx, top - 16); L(cx + rx, bot, cx, top - 16);
         L(cx, top - 16, cx, bot, 'mf-mu mf-dash'); L(cx, bot, cx + rx, bot, 'mf-ac');
-        if (lab.r) T(cx + rx / 2, bot - 6, lab.r); if (lab.h) T(cx - 6, s.hy ? top + (bot - top) * s.hy : (top + bot) / 2, lab.h, 'end'); if (lab.s) T(cx + rx / 2 + 14, (top + bot) / 2 - 8, lab.s, 'start');
+        if (lab.r) T(cx + rx / 2, bot - 18, lab.r); if (lab.h) T(cx - 6, s.hy ? top + (bot - top) * s.hy : (top + bot) / 2, lab.h, 'end'); if (lab.s) T(cx + rx / 2 + 14, (top + bot) / 2 - 8, lab.s, 'start'); if (lab.d) { L(cx - rx, bot, cx, bot, 'mf-ac'); T(cx, bot + ry + 14, lab.d); }
       } else {
         const R = 64, cy = k === 'sphere' ? H / 2 : H / 2 + 26;
         if (k === 'sphere') svg.appendChild(el('circle', { cx, cy, r: R, class: 'mf-ln' }));
         else svg.appendChild(el('path', { d: `M${cx - R},${cy} A${R},${R} 0 0 1 ${cx + R},${cy}`, class: 'mf-ln' }));
         E(cx, cy, R, 14, 'front'); E(cx, cy, R, 14, 'back', 'mf-mu mf-dash');
-        L(cx, cy, cx + R, cy, 'mf-ac'); if (lab.r) T(cx + R / 2, cy - 6, lab.r);
+        L(lab.d ? cx - R : cx, cy, cx + R, cy, 'mf-ac'); if (lab.r) T(cx + R / 2, cy - 18, lab.r); if (lab.d) T(cx, cy - 19, lab.d);
       }
     } else { // cuboid, triangular prism, square pyramid: front face, back face pushed up and to the right
       const w = s.bw || 100, h = s.hh || 80, ox = s.ox || 38, oy = s.oy || 28;
@@ -380,7 +380,8 @@
         if (roof) {
           const mid = [(f[3][0] + bk[2][0]) / 2, (f[3][1] + bk[2][1]) / 2], ap = [mid[0], mid[1] - roof];
           seg(f[3], ap); seg(f[2], ap); seg(bk[2], ap); seg(bk[3], ap, true); seg(ap, mid, true);
-          if (lab.k) T(ap[0] - 5, ap[1] + roof * 0.72, lab.k, 'end');
+          if (s.kOut) { const kx = bk[2][0] + 14; L(kx, ap[1], kx, mid[1], 'mf-ac'); [ap[1], mid[1]].forEach(y => L(kx - 4, y, kx + 4, y, 'mf-ac')); T(kx + 8, (ap[1] + mid[1]) / 2 + 4, lab.k, 'start'); } // the height of the roof, beside it
+          else if (lab.k) T(ap[0] - 5, ap[1] + roof * 0.72, lab.k, 'end');
         }
         if (lab.l) T((f[0][0] + f[1][0]) / 2, f[0][1] + 16, lab.l);
         if (lab.b) T((f[1][0] + bk[1][0]) / 2 + 8, (f[1][1] + bk[1][1]) / 2 + 10, lab.b, 'start');

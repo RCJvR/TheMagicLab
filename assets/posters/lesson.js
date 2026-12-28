@@ -44,8 +44,8 @@ let wait = '', opening = false; // the grade on its way, and whether the page is
 
 const SUB = { maths: ['Mathematics', 'Wiskunde', '#9ed43c'], phys: ['Physical Sciences', 'Fisiese Wetenskappe', '#ee7544'], life: ['Life Sciences', 'Lewens\u00adwetenskappe', '#4acf6b'],
   it: ['Information Technology', 'Inligtings\u00adtegnologie', '#a98bff'], cat: ['Computer Applications', 'Rekenaar\u00adtoepassings', '#45b0f5'], egd: ['Engineering Graphics', 'Ingenieurs\u00adgrafika', '#17c4c0'], ai: ['How AI works', 'Hoe KI werk', '#7a7dff'] };
-const W = { en: { back: 'Back', all: 'Show all', one: 'One part at a time', contents: 'Contents', here: 'This lesson', others: 'More on this topic', cards: 'Flashcards', chapters: 'All chapters and exam practice', of: (a, b) => `${a} of ${b}`, slide: 'Change the drawing', parts: 'Lesson parts', close: 'Close', start: 'Introduction', next: 'Next lesson: ', done: s => `All ${s} topics`, quiz: 'Lesson quiz', finish: 'Finish the course', editor: 'Back to the code editor', list: 'All lessons' },
-            af: { back: 'Terug', all: 'Wys alles', one: 'Een deel op ’n slag', contents: 'Inhoud', here: 'Hierdie les', others: 'Meer oor hierdie onderwerp', cards: 'Flitskaarte', chapters: 'Alle hoofstukke en eksamenoefening', of: (a, b) => `${a} van ${b}`, slide: 'Verander die tekening', parts: 'Lesdele', close: 'Maak toe', start: 'Inleiding', next: 'Volgende les: ', done: s => `Alle ${s}-onderwerpe`, quiz: 'Lesvasvra', finish: 'Voltooi die kursus', editor: 'Terug na die kodeskerm', list: 'Alle lesse' } };
+const W = { en: { example: 'Worked example', follow: 'Follow the steps of this example.', back: 'Back', all: 'Show all', one: 'One part at a time', contents: 'Contents', here: 'This lesson', others: 'More on this topic', cards: 'Flashcards', chapters: 'All chapters and exam practice', of: (a, b) => `${a} of ${b}`, slide: 'Change the drawing', parts: 'Lesson parts', close: 'Close', start: 'Introduction', next: 'Next lesson: ', done: s => `All ${s} topics`, quiz: 'Lesson quiz', finish: 'Finish the course', editor: 'Back to the code editor', list: 'All lessons' },
+            af: { example: 'Uitgewerkte voorbeeld', follow: 'Volg die stappe van hierdie voorbeeld.', back: 'Terug', all: 'Wys alles', one: 'Een deel op ’n slag', contents: 'Inhoud', here: 'Hierdie les', others: 'Meer oor hierdie onderwerp', cards: 'Flitskaarte', chapters: 'Alle hoofstukke en eksamenoefening', of: (a, b) => `${a} van ${b}`, slide: 'Verander die tekening', parts: 'Lesdele', close: 'Maak toe', start: 'Inleiding', next: 'Volgende les: ', done: s => `Alle ${s}-onderwerpe`, quiz: 'Lesvasvra', finish: 'Voltooi die kursus', editor: 'Terug na die kodeskerm', list: 'Alle lesse' } };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = t => String(t).replace(/&(?!shy;)/g, '&amp;').replace(/</g, '&lt;');
 const plain = t => String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3\u2726]/gu, '').replace(/\s+/g, ' ').trim();
@@ -163,9 +163,22 @@ function posterStage(r) {
   };
 }
 let drawnIn = '';
+/* The worked example being read: which one of the lesson, how many steps are open, and its title. The picture side then belongs to that example, not to the lesson's slider drawing. */
+let reading = -1; // with every part shown: the part that has been scrolled to
+function example() {
+  const q = maths && parts[one || reading < 0 ? cur : reading], x = q && q.nodes.map(n => n.matches('.example-box,[data-board]') ? n : n.querySelector('.example-box,[data-board]')).find(Boolean);
+  if (!x) return null;
+  const h = $('.example-box-title,.def-box-title', x);
+  return { at: x.dataset.board || $$('#lessonPanel .example-box').indexOf(x), step: Math.max(0, $$('.example-step', x).filter(n => !n.classList.contains('sbs-wait')).length - 1), title: h ? label(h) : '' };
+}
 function paint() {
   drawnIn = lang;
-  if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, wide: !!p.wide, id: p.panel && p.panel.el.id, quiz: !!p.nodes && p.nodes.some(n => n.matches('.quiz-section')), repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
+  if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, example: example(), wide: !!p.wide, id: p.panel && p.panel.el.id, quiz: !!p.nodes && p.nodes.some(n => n.matches('.quiz-section')), repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
+  const x = example(); po.classList.toggle('ex-on', !!x);
+  if (x) { // beside a worked example: its title on a clear poster, because the drawing has other numbers
+    const L = W[lang], s = x.title.replace(/^(exam-level worked example|worked example|example|eksamenvlak-voorbeeld|eksamenvlak uitgewerkte voorbeeld|uitgewerkte voorbeeld|voorbeeld)\s*[:—–-]\s*/i, ''), t = s.charAt(0).toUpperCase() + s.slice(1);
+    $('.mlp-dr', po).innerHTML = `<div class="mlp-ex${t.length > 60 ? ' long' : ''}"><span>${L.example}</span><b>${esc(t)}</b></div>`; $('.mlp-cap', po).textContent = L.follow; return;
+  }
   const d = stage.draw(val, cur);
   $('.mlp-dr', po).innerHTML = d.html; $('.mlp-cap', po).textContent = d.caption; $('input', po).value = val;
 }
@@ -283,7 +296,7 @@ function frame() {
 
   $('.mlp-pv', foot).onclick = () => show(cur - 1, true);
   $('.mlp-nx', foot).onclick = () => show(cur + 1, true);
-  $('.mlp-one', top).onclick = () => { one = !one; view(); if (parts[cur].nodes.length && !one && cur) (parts[cur].nodes.find(heading) || parts[cur].nodes[0]).scrollIntoView(); else scrollTo(0, 0); };
+  $('.mlp-one', top).onclick = () => { one = !one; reading = -1; view(); paint(); if (parts[cur].nodes.length && !one && cur) (parts[cur].nodes.find(heading) || parts[cur].nodes[0]).scrollIntoView(); else scrollTo(0, 0); };
   const co = $('.mlp-co', top), shut = f => { if (menu.hidden) return; menu.hidden = true; co.setAttribute('aria-expanded', 'false'); if (f) co.focus(); };
   co.onclick = () => { menu.hidden = !menu.hidden; co.setAttribute('aria-expanded', !menu.hidden); if (!menu.hidden) ($('[aria-current]', menu) || menu).focus(); };
   menu.onclick = e => {
@@ -296,6 +309,14 @@ function frame() {
       shut(); jump(e, b.dataset.r);
     }
   };
+  if (maths) {
+    document.addEventListener('ml:step', () => { if (ready && parts.length && stage) paint(); });
+    document.addEventListener('scroll', () => {
+      if (one || !parts.length || !stage) return;
+      let k = 0; parts.forEach((q, i) => { if (q.nodes[0] && q.nodes[0].getBoundingClientRect().top < innerHeight * .45) k = i; });
+      if (k !== reading) { reading = k; paint(); }
+    }, { capture: true, passive: true });
+  }
   document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !co.contains(e.target)) shut(); if (root.classList.contains('mlp-drawer') && !e.target.closest('#sidebar,#lessonSidebar')) drawer(false); });
   onkey = e => {
     if (e.key === 'Escape') { if (!menu.hidden || root.classList.contains('mlp-drawer')) e.stopImmediatePropagation(); shut(true); drawer(false); return; }

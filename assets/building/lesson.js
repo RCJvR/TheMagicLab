@@ -6,8 +6,8 @@
 'use strict';
 const R = window.MLRooms, ST = R.sticker;
 const W = {
-  en: { explore: 'Guess first, then use the simulation to find out.', practice: 'Answer all the questions and this room stays lit in the building.', done: 'Every question is answered. This room stays lit.', workbook: 'Write in your exercise book.', quiz: 'Score 70% or more and this room stays lit in the building.', mDone: 'This room stays lit in the building.', mPractice: (a, n) => `Get ${a} out of ${n} and this room stays lit in the building.`, mGot: (x, n) => `${x} out of ${n}. This room stays lit.`, mMiss: (x, n, a) => `${x} out of ${n}. Get ${a} to light this room. Try again whenever you like.`, mTool: 'Try it out yourself.', answers: 'Do the workbook first, then check your answers here.', passed: 'You passed the quiz. This room stays lit.', sw: 'Room light', win: 'See another time of day', slide: 'Work the exhibit' },
-  af: { explore: 'Raai eers, en gebruik dan die simulasie om uit te vind.', practice: 'Beantwoord al die vrae en hierdie kamer bly verlig in die gebou.', done: 'Elke vraag is beantwoord. Hierdie kamer bly verlig.', workbook: 'Skryf in jou oefeningboek.', quiz: 'Kry 70% of meer en hierdie kamer bly verlig in die gebou.', mDone: 'Hierdie kamer bly verlig in die gebou.', mPractice: (a, n) => `Kry ${a} uit ${n} reg en hierdie kamer bly verlig in die gebou.`, mGot: (x, n) => `${x} uit ${n}. Hierdie kamer bly verlig.`, mMiss: (x, n, a) => `${x} uit ${n}. Kry ${a} reg om hierdie kamer te verlig. Probeer weer wanneer jy wil.`, mTool: 'Probeer dit self.', answers: 'Doen eers die werkboek en kyk dan hier na jou antwoorde.', passed: 'Jy het die vasvra geslaag. Hierdie kamer bly verlig.', sw: 'Kamerlig', win: 'Sien ’n ander tyd van die dag', slide: 'Werk met die uitstalling' }
+  en: { explore: 'Guess first, then use the simulation to find out.', practice: 'Answer all the questions and this room stays lit in the building.', done: 'Every question is answered. This room stays lit.', workbook: 'Write in your exercise book.', quiz: 'Score 70% or more and this room stays lit in the building.', mDone: 'This room stays lit in the building.', mPractice: (a, n) => `Get ${a} out of ${n} and this room stays lit in the building.`, mGot: (x, n) => `${x} out of ${n}. This room stays lit.`, mMiss: (x, n, a) => `${x} out of ${n}. Get ${a} to light this room. Try again whenever you like.`, mTool: 'Try it out yourself.', answers: 'Do the workbook first, then check your answers here.', passed: 'You passed the quiz. This room stays lit.', sw: 'Room light', win: 'See another time of day', slide: 'Work the exhibit', example: 'Worked example', follow: 'Follow the steps of this example.' },
+  af: { explore: 'Raai eers, en gebruik dan die simulasie om uit te vind.', practice: 'Beantwoord al die vrae en hierdie kamer bly verlig in die gebou.', done: 'Elke vraag is beantwoord. Hierdie kamer bly verlig.', workbook: 'Skryf in jou oefeningboek.', quiz: 'Kry 70% of meer en hierdie kamer bly verlig in die gebou.', mDone: 'Hierdie kamer bly verlig in die gebou.', mPractice: (a, n) => `Kry ${a} uit ${n} reg en hierdie kamer bly verlig in die gebou.`, mGot: (x, n) => `${x} uit ${n}. Hierdie kamer bly verlig.`, mMiss: (x, n, a) => `${x} uit ${n}. Kry ${a} reg om hierdie kamer te verlig. Probeer weer wanneer jy wil.`, mTool: 'Probeer dit self.', answers: 'Doen eers die werkboek en kyk dan hier na jou antwoorde.', passed: 'Jy het die vasvra geslaag. Hierdie kamer bly verlig.', sw: 'Kamerlig', win: 'Sien ’n ander tyd van die dag', slide: 'Werk met die uitstalling', example: 'Uitgewerkte voorbeeld', follow: 'Volg die stappe van hierdie voorbeeld.' }
 };
 function svg(w, ex) {
   return `<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
@@ -21,6 +21,14 @@ function svg(w, ex) {
 <path class="cone" d="M334 26H494L640 440H188Z"/><path class="tube" d="M330 14H498V26H330Z"/>
 <path class="bench" d="M-400 440H1000V458H-400Z"/><path class="under" d="M-400 458H1000V1400H-400Z"/><path class="seam" d="M40 476H190V584H40ZM206 476H394V584H206ZM410 476H560V584H410ZM102 494H128M286 494H314M472 494H498"/>
 ${ex.on.split(' ').map((n, i) => `<image class="it" href="${ST(n)}" x="${22 + i * 116}" y="${i > 1 ? 366 : 360}" width="${i > 1 ? 80 : 86}" height="${i > 1 ? 80 : 86}"/>`).join('')}</svg>`;
+}
+/* Beside a worked example the board belongs to that example: its own drawing, step by step (examples-maths-9.js), or its title on a clear board. */
+function board(x, own, w) {
+  const M = R.kit.maths, SUN = R.kit.SUN, f = own && own[x.at], d = f && f(x.step);
+  if (d) return [(typeof x.at === 'string' ? '' : R.kit.code.rr(8, 8, 30, 30, SUN, 5) + M.t(23, 30, x.step + 1, 21, R.kit.INK)) + d[0], d[1], d[2]];
+  const L = ['']; x.title.split(' ').forEach(s => { const k = L.length - 1; if (L[k] && (L[k] + ' ' + s).length > 21) L.push(s); else L[k] += (L[k] ? ' ' : '') + s; });
+  const z = Math.min(30, 190 / L.length), y = 162 - (L.length - 1) * z * .62;
+  return [(/example|voorbeeld/i.test(x.title) ? '' : M.t(170, 60, w.example, 21, SUN)) + L.map((s, k) => M.t(170, y + k * z * 1.24, s, z)).join(''), w.follow, w.follow];
 }
 let el = null, box, info = null, size, on = true, when = 0, timer, drawn = null, visit = new Set();
 const q = s => el.querySelector(s), press = (n, f) => { n.onclick = f; n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(e); } }; };
@@ -86,7 +94,7 @@ window.MLStage = ref => {
       const done = R.done(g, file, d, t);
       if (own) return own.paint(host, o, done, o.parts.length > 2 ? seen : new Set([0]));
       if (el !== host || host.dataset.room !== ref || !host.querySelector('.rm')) { build(host, o.lang, ex, strand); host.dataset.room = ref; drawn = null; if (mm) watchMaths(+g); }
-      const v = ex.at(o.value); if (v[0] !== drawn) { drawn = v[0]; q('.ex').innerHTML = drawn; }
+      const v = o.example ? board(o.example, (R.examples || {})[`m${g}-${file}`], w) : ex.at(o.value); if (mm) box.closest('.mlp-po').classList.toggle('ex-on', !!o.example); if (v[0] !== drawn) { drawn = v[0]; q('.ex').innerHTML = drawn; }
       const k = done ? 5 : Math.max(1, Math.ceil(seen.size / o.parts.length * 5 - .01));
       el.querySelectorAll('.it').forEach((x, i) => x.classList.toggle('on', i < k));
       box.classList.toggle('open', !on); box.style.setProperty('--l', on ? (.2 + k * .075).toFixed(2) : 0); box.style.setProperty('--b', on ? (.3 + k * .14).toFixed(2) : 0);

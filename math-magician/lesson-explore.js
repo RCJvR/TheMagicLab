@@ -64,12 +64,12 @@
           check: 'Check', placeholder: 'Your answer…', right: 'Right! Read on to see why it works.',
           wrong: a => `The answer is <strong>${a}</strong>. Read the lesson below to see why.`, sol: 'Show the worked solution',
           explore: 'Explore it', open: name => `Open the ${name} ↗`,
-          next: 'Next step', again: 'Start again', steps: 'One step at a time', of: (n, m) => `Step ${n} of ${m}` },
+          next: 'Next step', again: 'Start again', steps: 'One step at a time', of: (n, m) => `Step ${n} of ${m}`, nextX: 'Next example', stepsX: 'One example at a time', ofX: (n, m) => `Example ${n} of ${m}` },
     af: { first: 'Probeer dit eers', firstSub: 'Beantwoord dit voor jy lees. \'n Verkeerde raaiskoot is reg so: die les wys jou hoekom.',
           check: 'Gaan na', placeholder: 'Jou antwoord…', right: 'Reg! Lees verder om te sien hoekom dit werk.',
           wrong: a => `Die antwoord is <strong>${a}</strong>. Lees die les hieronder om te sien hoekom.`, sol: 'Wys die uitgewerkte oplossing',
           explore: 'Verken dit', open: name => `Maak die ${name} oop ↗`,
-          next: 'Volgende stap', again: 'Begin weer', steps: 'Een stap op \'n slag', of: (n, m) => `Stap ${n} van ${m}` }
+          next: 'Volgende stap', again: 'Begin weer', steps: 'Een stap op \'n slag', of: (n, m) => `Stap ${n} van ${m}`, nextX: 'Volgende voorbeeld', stepsX: 'Een voorbeeld op \'n slag', ofX: (n, m) => `Voorbeeld ${n} van ${m}` }
   };
 
   // The easiest question that is quick to answer: knowledge or routine, multiple choice first.
@@ -180,6 +180,12 @@
     return choice !== 'off';
   };
 
+  // Drawings that belong to the question stand after the last step in the lesson, but are needed from the first one. "grade:topic:example".
+  // (A drawing that is the answer, such as the point where two graphs cross, still waits for its step.)
+  const EARLY = new Set('4:1101:1 5:601:0 5:604:0 5:1202:0 5:1203:0 5:1301:0 5:1301:1 6:1301:0 9:21:0 9:22:1 9:23:0 9:24:4 9:25:1 9:26:1 9:28:1 9:1003:1 9:1201:2 9:1301:3 9:1401:2'.split(' '));
+  // Boxes called "Worked examples" hold separate sums, not the steps of one, so their button counts examples. These few do have steps.
+  const STEPS = new Set('6:303:0 8:107:0 8:604:0 8:703:0 8:1109:0'.split(' '));
+
   function stepExamples(o, body, L) {
     const boxes = [];
     body.querySelectorAll('.example-box').forEach((box, at) => {
@@ -189,20 +195,23 @@
       kids.slice(first).forEach(k => { if (k.classList.contains('example-step')) groups.push([k]); else groups[groups.length - 1].push(k); });
       const n = groups.length, key = o.grade + ':' + o.topic.id + ':' + at;
       if (n < 2) return;
+      if (EARLY.has(key)) groups.forEach((g, i) => { if (i) for (const k of g.slice(1)) if (k.matches('.mf-fig,svg') || k.querySelector('.mf-fig,svg')) { groups[0].push(k); g.splice(g.indexOf(k), 1); } });
+      const T = box.querySelector('.example-box-title'), many = T && /(^|\s)(examples|voorbeelde)\b|voorbeelde\s*$/i.test(T.textContent) && !STEPS.has(key);
       const bar = document.createElement('div');
       bar.className = 'sbs';
       bar.innerHTML = `<button type="button" class="sbs-next"></button><span class="sbs-count" role="status"></span>
-        <button type="button" class="sbs-switch" role="switch"><i aria-hidden="true"></i><span>${L.steps}</span></button>`;
+        <button type="button" class="sbs-switch" role="switch"><i aria-hidden="true"></i><span>${many ? L.stepsX : L.steps}</span></button>`;
       box.append(bar);
       const next = bar.querySelector('.sbs-next'), count = bar.querySelector('.sbs-count'), sw = bar.querySelector('.sbs-switch');
       const show = fresh => {
         const on = stepwise(), open = on ? Math.min(seen[key] || 1, n) : n;
         groups.forEach((g, i) => g.forEach(k => { k.classList.toggle('sbs-wait', i >= open); k.classList.toggle('sbs-new', !!fresh && i === open - 1); }));
         next.hidden = count.hidden = !on;
-        next.textContent = open < n ? L.next : L.again;
+        next.textContent = open < n ? (many ? L.nextX : L.next) : L.again;
         next.classList.toggle('sbs-again', open >= n);
-        count.textContent = L.of(open, n);
+        count.textContent = (many ? L.ofX : L.of)(open, n);
         sw.setAttribute('aria-checked', on);
+        if (box.isConnected) document.dispatchEvent(new CustomEvent('ml:step')); // the picture beside the lesson follows the steps
       };
       next.addEventListener('click', () => {
         const open = seen[key] || 1;

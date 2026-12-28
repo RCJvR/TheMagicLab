@@ -88,3 +88,5 @@ html.mlp.mlp-room .wb-topic-label{font-size:21px!important;color:var(--tx)!impor
 @media(prefers-reduced-motion:reduce){.rm *{transition:none!important;animation:none!important}.rm .radio.on .wave path{opacity:1}}
 /* Boxes to type in and menus: cream with dark words in the dark, a shade darker than the page in the light */
 html.mlp.mlp-room.mlp-maths[data-theme=light] .lesson-body :is(input:not([type=range],[type=checkbox],[type=radio],.ex-in),select){background:var(--btn)!important}
+/* Beside a worked example the board shows that example, so there is nothing to slide. */
+.mlp-room .mlp-po.ex-on .mlp-ct input{visibility:hidden}@media(max-width:820px){.mlp-room .mlp-po.ex-on .mlp-ct{grid-template-columns:1fr}.mlp-room .mlp-po.ex-on .mlp-ct input{display:none}}

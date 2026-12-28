@@ -309,6 +309,25 @@ MathMagician.registerChapter(9, {
               &nbsp;&nbsp;• <strong>Regoorstaande hoeke</strong> — steeds gelyk (soos altyd wanneer twee lyne sny).
             </p>
           </div>
+          <div class="def-box" data-board="letters">
+            <div class="def-box-title">📖 Soek die letter: Z, N, F of C</div>
+            <p>Die letter wys jou watter twee hoeke bymekaar hoort. Dit kan ook onderstebo of 'n spieëlbeeld wees.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 24px;margin:14px 0;">
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="Z: verwisselende hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M224 80L184 80A40 40 0 0 0 197.2 109.7Z" fill="#3aa0e8"/><text x="152.7" y="119.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M116 200L156 200A40 40 0 0 0 142.8 170.3Z" fill="#3aa0e8"/><text x="187.3" y="176.3" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M254.8 45.8L85.2 234.2" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 80H224L116 200H260" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>Z: verwisselende hoeke</strong><br>Die twee hoeke binne die Z is gelyk.</p></div>
+              <div><svg viewBox="-5 23 350 233" role="img" aria-label="N: verwisselende hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M110 90L110 130A40 40 0 0 0 140.7 115.6Z" fill="#3aa0e8"/><text x="143.1" y="168.6" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M230 190L230 150A40 40 0 0 0 199.3 164.4Z" fill="#3aa0e8"/><text x="196.9" y="127.4" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M110 250L110 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M230 250L230 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M74.7 60.6L265.3 219.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M101 42L110 32L119 42M221 42L230 32L239 42" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 235V90L230 190V45" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>N: verwisselende hoeke</strong><br>'n N is 'n Z op sy sy. Die twee hoeke daarbinne is gelyk.</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="F: ooreenkomstige hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M160 80L146.3 117.6A40 40 0 0 0 200 80Z" fill="#3aa0e8"/><text x="195.6" y="138.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M130.9 160L117.2 197.6A40 40 0 0 0 170.9 160Z" fill="#3aa0e8"/><text x="166.5" y="218.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 160L310 160" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M173.7 42.4L98.4 249.3" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 151L308 160L298 169" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 80H160L105.4 230M130.9 160H240" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>F: ooreenkomstige hoeke</strong><br>Die twee hoeke onder die arms van die F is gelyk.</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="C: mede-binnehoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M105 80L115.4 118.6A40 40 0 0 0 145 80Z" fill="#3aa0e8"/><text x="154.2" y="125.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M137.2 200L177.2 200A40 40 0 0 0 126.8 161.4Z" fill="#4fb06a"/><text x="174.9" y="158.8" style="font-size:23px;fill:#4fb06a;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M93.1 35.6L149.1 244.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 80H105L137.2 200H265" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>C: mede-binnehoeke</strong><br>Die twee hoeke binne die C tel op tot 180°.</p></div>
+            </div>
+            <p>Dit werk ook andersom: as die hoeke by die reël pas, is die lyne ewewydig.</p>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Voorbeelde met Z, N, F en C</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die lyne is ewewydig in al vier voorbeelde. Z: <span class="math">∠1 = 60°</span>. Verwisselende hoeke is gelyk, so <span class="math">∠2 = 60°</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>N: <span class="math">∠1 = 55°</span>. Verwisselende hoeke is gelyk, so <span class="math">∠2 = 55°</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>F: <span class="math">∠1 = 120°</span>. Ooreenkomstige hoeke is gelyk, so <span class="math">∠2 = 120°</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>C: <span class="math">∠1 = 70°</span>. Mede-binnehoeke tel op tot 180°, so <span class="math">∠2 = 180° − 70° = 110°</span>.</span></div>
+          </div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Die letter help jou net om die hoeke te vind. Skryf in jou antwoord die naam van die hoeke en die ewewydige lyne, bv. "verwisselende hoeke, AB ∥ CD".</span></div>
           <div class="example-box">
             <div class="example-box-title">✏️ Identifisering van hoekpare</div>
             <div class="example-step"><span class="step-num">1</span><span>'n Transversaal sny ewewydige lyne AB en CD by punte P en Q.</span></div>
@@ -328,30 +347,30 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title">📖 Bewys dat lyne ewewydig is</div>
             <p>
               Jy kan ook agteruit werk: as jy kan wys dat 'n paar hoeke een van die bogenoemde voorwaardes bevredig, kan jy <strong>bewys</strong> dat die lyne ewewydig is.<br><br>
-              bv. "∠3 = ∠5 → AB ∥ CD (verwiss. binnehoeke gelyk)"
+              bv. "∠4 = ∠5 → AB ∥ CD (verwiss. binnehoeke gelyk)"
             </p>
           </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Onthou die vorms: <strong>F</strong> = ooreenkomstig (gelyk), <strong>Z</strong> = verwisselend (gelyk), <strong>C</strong> of <strong>U</strong> = mede-binnehoeke (supplementêr). Die vorm in die diagram raaksien is die vinnigste manier om die verhouding te identifiseer.</span></div>
 
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Probeer dit — Ewewydige Lyne Hoekdiagram</div>
-            <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Sleep die skuifknop of tik ∠1 in om al 8 hoeke intyds op die diagram te sien verander.</p>
+            <p style="font-size:14px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Sleep die skuifknop of tik ∠1 in om al 8 hoeke intyds op die diagram te sien verander.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-              <input id="parAng" type="range" min="10" max="170" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
-              <input id="parAngNum" type="number" value="65" min="10" max="170" style="width:64px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
+              <input id="parAng" type="range" min="30" max="150" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
+              <input id="parAngNum" type="number" value="65" min="30" max="150" style="width:64px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;font-size:14px;">°</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
-              <span style="font-size:10px;color:rgba(221,225,240,0.62);align-self:center;">Verlig:</span>
-              <button class="par-hl" data-hl="all"   style="padding:3px 9px;border-radius:5px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:rgba(221,225,240,0.62);font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">Alles</button>
-              <button class="par-hl" data-hl="corr"  style="padding:3px 9px;border-radius:5px;border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.08);color:#fbbf24;font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">F — Ooreenkomstig</button>
-              <button class="par-hl" data-hl="alt"   style="padding:3px 9px;border-radius:5px;border:1px solid rgba(99,102,241,0.35);background:rgba(99,102,241,0.08);color:#a5b4fc;font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">Z — Verwisselend</button>
-              <button class="par-hl" data-hl="coint" style="padding:3px 9px;border-radius:5px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);color:#6ee7b7;font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">C — Mede-binne</button>
-              <button class="par-hl" data-hl="vert"  style="padding:3px 9px;border-radius:5px;border:1px solid rgba(236,72,153,0.35);background:rgba(236,72,153,0.08);color:#f9a8d4;font-size:10px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">X — Regoorst.</button>
+              <span style="font-size:13px;color:rgba(221,225,240,0.62);align-self:center;">Verlig:</span>
+              <button class="par-hl" data-hl="all"   style="padding:7px 12px;border-radius:5px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:rgba(221,225,240,0.62);font-size:13px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">Alles</button>
+              <button class="par-hl" data-hl="corr"  style="padding:7px 12px;border-radius:5px;border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.08);color:#fbbf24;font-size:13px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">F — Ooreenkomstig</button>
+              <button class="par-hl" data-hl="alt"   style="padding:7px 12px;border-radius:5px;border:1px solid rgba(99,102,241,0.35);background:rgba(99,102,241,0.08);color:#a5b4fc;font-size:13px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">Z — Verwisselend</button>
+              <button class="par-hl" data-hl="coint" style="padding:7px 12px;border-radius:5px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);color:#6ee7b7;font-size:13px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">C — Mede-binne</button>
+              <button class="par-hl" data-hl="vert"  style="padding:7px 12px;border-radius:5px;border:1px solid rgba(236,72,153,0.35);background:rgba(236,72,153,0.08);color:#f9a8d4;font-size:13px;font-family:DM Sans,sans-serif;cursor:pointer;font-weight:700;">X — Regoorst.</button>
             </div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;">
-              <svg id="parSvg" viewBox="0 0 280 260" style="width:280px;max-width:100%;flex-shrink:0;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
-              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:11.5px;line-height:2.1;flex:1;min-width:180px;"></div>
+              <svg id="parSvg" viewBox="0 0 480 270" style="width:100%;max-width:560px;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
+              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:14px;line-height:2;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px 24px;"></div>
             </div>
           </div>
           <script>
@@ -363,16 +382,16 @@ MathMagician.registerChapter(9, {
               corr:  '#fbbf24', alt: '#a5b4fc', coint:'#6ee7b7',
               dim:   'rgba(255,255,255,0.06)'
             };
-            var ANG_REL  = {1:'given',2:'str',3:'alt',4:'str',5:'corr',6:'coint',7:'vert',8:'str'};
-            var HL_GROUPS= {all:[1,2,3,4,5,6,7,8],corr:[1,5],alt:[3,5],coint:[3,6],vert:[1,3,5,7]};
+            var ANG_REL  = {1:'given',2:'str',3:'str',4:'alt',5:'corr',6:'coint',7:'str',8:'vert'};
+            var HL_GROUPS= {all:[1,2,3,4,5,6,7,8],corr:[1,5],alt:[4,5],coint:[3,5],vert:[1,4,5,8]};
             var HL_CLR   = {all:null,corr:'#fbbf24',alt:'#a5b4fc',coint:'#6ee7b7',vert:'#f9a8d4'};
             var highlight = 'all';
-            var LY1=80, LY2=180;
+            var LY1=75, LY2=195;
 
             function computeGeom(a1){
-              var IX1=130, svgDown=180-a1, rad=svgDown*Math.PI/180;
+              var svgDown=a1, rad=svgDown*Math.PI/180;
               var dy=LY2-LY1, tanV=Math.tan(rad);
-              var dx=(Math.abs(tanV)>0.001)?dy/tanV:0, IX2=IX1+dx;
+              var dx=(Math.abs(tanV)>0.001)?dy/tanV:0, IX1=240-dx/2, IX2=240+dx/2; // the drawing stays in the middle
               var ext=65, extX=ext*Math.cos(rad), extY=ext*Math.sin(rad);
               return {IX1:IX1,IX2:IX2,svgDown:svgDown,
                       TXa:IX1-extX,TYa:LY1-extY,TXb:IX2+extX,TYb:LY2+extY};
@@ -388,34 +407,29 @@ MathMagician.registerChapter(9, {
 
             function drawIntersection(cx,cy,nums,a1,a2,svgDown,hlSet){
               var sectors=[
-                {n:nums[0],start:180+svgDown,sweep:180-svgDown,val:a1}, // above-right
-                {n:nums[1],start:180,        sweep:svgDown,    val:a2}, // above-left
-                {n:nums[2],start:svgDown,    sweep:180-svgDown,val:a1}, // below-left
-                {n:nums[3],start:0,          sweep:svgDown,    val:a2}, // below-right
+                {n:nums[1],start:180+svgDown,sweep:180-svgDown,val:a2}, // above-right
+                {n:nums[0],start:180,        sweep:svgDown,    val:a1}, // above-left
+                {n:nums[2],start:svgDown,    sweep:180-svgDown,val:a2}, // below-left
+                {n:nums[3],start:0,          sweep:svgDown,    val:a1}, // below-right
               ];
-              var R=24, hlGrpCol=HL_CLR[highlight]||null, out='';
+              var R=32, hlGrpCol=HL_CLR[highlight]||null, out='';
               sectors.forEach(function(sec){
                 var n=sec.n, active=hlSet.has(n);
                 // In 'all' mode: each angle gets its own ANG_REL colour
                 // In highlight mode: active angles get the group colour, inactive get dim
                 var col, textCol;
                 if(highlight==='all'){
-                  col     = 'rgba(255,255,255,0.07)';   // no fill in All mode
-                  textCol = 'rgba(221,225,240,0.65)';   // labels still visible
+                  col     = 'rgba(255,255,255,0.12)';   // no fill in All mode
+                  textCol = 'rgba(236,240,250,0.92)';   // labels still visible
                 } else {
                   col      = active ? hlGrpCol  : CLR.dim;
-                  textCol  = active ? hlGrpCol  : 'rgba(255,255,255,0.18)';
+                  textCol  = active ? hlGrpCol  : 'rgba(255,255,255,0.45)';
                 }
                 var norm=((sec.start%360)+360)%360;
                 out+='<path d="'+arcPath(cx,cy,R,norm,sec.sweep)+'" fill="'+col+'" opacity="1" stroke="rgba(0,0,0,0.25)" stroke-width="0.5"/>';
-                var midDeg=norm+sec.sweep/2;
-                var lx=cx+(R+13)*Math.cos(midDeg*Math.PI/180);
-                var ly=cy+(R+13)*Math.sin(midDeg*Math.PI/180);
-                out+='<text x="'+lx.toFixed(1)+'" y="'+(ly+3.5).toFixed(1)+'" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="'+textCol+'" font-weight="700">∠'+n+'</text>';
-                var vx=cx+(R*0.52)*Math.cos(midDeg*Math.PI/180);
-                var vy=cy+(R*0.52)*Math.sin(midDeg*Math.PI/180);
-                var valOpacity=highlight==='all'?'rgba(221,225,240,0.55)':(active?'rgba(255,255,255,0.80)':'rgba(255,255,255,0.22)');
-                out+='<text x="'+vx.toFixed(1)+'" y="'+(vy+3).toFixed(1)+'" text-anchor="middle" font-size="7" font-family="JetBrains Mono,monospace" fill="'+valOpacity+'">'+sec.val+'°</text>';
+                // the size of the angle stands just outside its wedge
+                var mid=(norm+sec.sweep/2)*Math.PI/180, cx2=Math.cos(mid), sideways=Math.abs(cx2)>0.35;
+                out+='<text x="'+(cx+(sideways?46:54)*cx2).toFixed(1)+'" y="'+(cy+(sideways?46:50)*Math.sin(mid)+4.5).toFixed(1)+'" text-anchor="'+(!sideways?'middle':cx2>0?'start':'end')+'" font-size="13" font-family="JetBrains Mono,monospace" fill="'+textCol+'" font-weight="700">∠'+n+' '+sec.val+'°</text>';
               });
               return out;
             }
@@ -424,23 +438,22 @@ MathMagician.registerChapter(9, {
               var g=computeGeom(a1), a2=180-a1;
               var svg=document.getElementById('parSvg');
               var hlSet=new Set(HL_GROUPS[highlight]||[1,2,3,4,5,6,7,8]);
-              var W=280, h='';
+              var W=480, h='';
 
               // Parallel lines
               h+='<line x1="10" y1="'+LY1+'" x2="'+(W-10)+'" y2="'+LY1+'" stroke="#f59e0b" stroke-width="2"/>';
               h+='<line x1="10" y1="'+LY2+'" x2="'+(W-10)+'" y2="'+LY2+'" stroke="#f59e0b" stroke-width="2"/>';
-              // Parallel tick marks
-              var mx=W-55;
+              // The arrows that say the lines are parallel
+              var mx=W-60;
               function ptick(x,y){
-                return '<line x1="'+(x-3)+'" y1="'+(y-7)+'" x2="'+(x+3)+'" y2="'+(y+7)+'" stroke="#f59e0b" stroke-width="1.5"/>'+
-                       '<line x1="'+(x+3)+'" y1="'+(y-7)+'" x2="'+(x+9)+'" y2="'+(y+7)+'" stroke="#f59e0b" stroke-width="1.5"/>';
+                return '<path d="M'+(x-9)+' '+(y-7)+'L'+x+' '+y+'L'+(x-9)+' '+(y+7)+'" fill="none" stroke="#f59e0b" stroke-width="2"/>';
               }
               h+=ptick(mx,LY1)+ptick(mx,LY2);
               // Labels
-              h+='<text x="14" y="'+(LY1-6)+'" font-size="11" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">A</text>';
-              h+='<text x="'+(W-16)+'" y="'+(LY1-6)+'" font-size="11" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">B</text>';
-              h+='<text x="14" y="'+(LY2-6)+'" font-size="11" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">C</text>';
-              h+='<text x="'+(W-16)+'" y="'+(LY2-6)+'" font-size="11" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">D</text>';
+              h+='<text x="14" y="'+(LY1-8)+'" font-size="15" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">A</text>';
+              h+='<text x="'+(W-16)+'" y="'+(LY1-8)+'" font-size="15" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">B</text>';
+              h+='<text x="14" y="'+(LY2-8)+'" font-size="15" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">C</text>';
+              h+='<text x="'+(W-16)+'" y="'+(LY2-8)+'" font-size="15" fill="#f59e0b" font-family="Syne,sans-serif" font-weight="700">D</text>';
               // Transversal
               h+='<line x1="'+g.TXa.toFixed(1)+'" y1="'+g.TYa.toFixed(1)+'" x2="'+g.TXb.toFixed(1)+'" y2="'+g.TYb.toFixed(1)+'" stroke="rgba(165,180,252,0.80)" stroke-width="2"/>';
               // Intersections
@@ -449,39 +462,41 @@ MathMagician.registerChapter(9, {
               // Dots and labels
               h+='<circle cx="'+g.IX1.toFixed(1)+'" cy="'+LY1+'" r="3.5" fill="white" opacity="0.85"/>';
               h+='<circle cx="'+g.IX2.toFixed(1)+'" cy="'+LY2+'" r="3.5" fill="white" opacity="0.85"/>';
-              h+='<text x="'+(g.IX1-16).toFixed(1)+'" y="'+(LY1+4)+'" font-size="10" fill="rgba(165,180,252,0.90)" font-family="Syne,sans-serif" font-weight="700">P</text>';
-              h+='<text x="'+(g.IX2-16).toFixed(1)+'" y="'+(LY2+4)+'" font-size="10" fill="rgba(165,180,252,0.90)" font-family="Syne,sans-serif" font-weight="700">Q</text>';
+              function pt(x,y,deg,name){ // the letter stands in a wide angle: above for P, below for Q
+                var r=deg*Math.PI/180; return '<text x="'+(x+18*Math.cos(r)).toFixed(1)+'" y="'+(y+18*Math.sin(r)+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" fill="#fff" font-family="Syne,sans-serif" font-weight="700">'+name+'</text>';
+              }
+              h+=pt(g.IX1,LY1,a1<=90?270+a1/2:180+a1/2,'P')+pt(g.IX2,LY2,a1<=90?90+a1/2:a1/2,'Q');
               svg.innerHTML=h;
             }
 
             function summaryLine(a1,a2){
               if(highlight==='all')    return '<span style="color:rgba(221,225,240,0.62);">Kies ’n verligting hierbo om die verhoudingsreël te sien.</span>';
               if(highlight==='corr')  return '<span style="color:'+CLR.corr+';">∠1 = ∠5 = '+a1+'° ✓ Ooreenkomstige hoeke is gelyk (F-vorm)</span>';
-              if(highlight==='alt')   return '<span style="color:'+CLR.alt+';">∠3 = ∠5 = '+a1+'° ✓ Verwisselende binnehoeke is gelyk (Z-vorm)</span>';
-              if(highlight==='coint') return '<span style="color:'+CLR.coint+';">∠3 + ∠6 = '+a1+' + '+a2+' = 180° ✓ Mede-binnehoeke is supplementêr (C-vorm)</span>';
-              if(highlight==='vert')  return '<span style="color:'+CLR.vert+';">∠1 = ∠3 = '+a1+'° ✓ Regoorstaande hoeke is gelyk</span>';
+              if(highlight==='alt')   return '<span style="color:'+CLR.alt+';">∠4 = ∠5 = '+a1+'° ✓ Verwisselende binnehoeke is gelyk (Z-vorm)</span>';
+              if(highlight==='coint') return '<span style="color:'+CLR.coint+';">∠3 + ∠5 = '+a2+' + '+a1+' = 180° ✓ Mede-binnehoeke is supplementêr (C-vorm)</span>';
+              if(highlight==='vert')  return '<span style="color:'+CLR.vert+';">∠1 = ∠4 = '+a1+'° ✓ Regoorstaande hoeke is gelyk</span>';
               return '';
             }
 
             function updateText(a1){
               var a2=180-a1, el=document.getElementById('parOut');
               function row(n,val,col,rule){
-                return '<div><span style="color:rgba(221,225,240,0.62);width:30px;display:inline-block;">∠'+n+':</span>'+
+                return '<div><span style="color:rgba(221,225,240,0.62);width:38px;display:inline-block;">∠'+n+':</span>'+
                   '<span style="color:'+col+';font-weight:700;margin-right:6px;">'+val+'°</span>'+
-                  '<span style="color:rgba(221,225,240,0.62);font-size:10px;">'+rule+'</span></div>';
+                  '<span style="color:rgba(221,225,240,0.62);font-size:13px;">'+rule+'</span></div>';
               }
               el.innerHTML=
-                '<div style="color:#f59e0b;font-size:9px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">By P — lyn AB</div>'+
+                '<div><div style="color:#f59e0b;font-size:13px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">By P — lyn AB</div>'+
                 row(1,a1,CLR.given,'gegee')+
                 row(2,a2,CLR.str,  'reguit lyn −∠1')+
-                row(3,a1,CLR.alt,  'regoorst. ∠1')+
-                row(4,a2,CLR.str,  'regoorst. ∠2')+
-                '<div style="color:rgba(165,180,252,0.70);font-size:9px;text-transform:uppercase;letter-spacing:0.07em;margin:7px 0 4px;">By Q — lyn CD</div>'+
-                row(5,a1,CLR.corr, 'ooreenk. ∠1 (F) / verwiss. binne ∠3 (Z)')+
-                row(6,a2,CLR.coint,'ooreenk. ∠2 / mede-binne ∠3 (C)')+
-                row(7,a1,CLR.vert, 'regoorst. ∠5')+
-                row(8,a2,CLR.str,  'regoorst. ∠6')+
-                '<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);font-size:10px;">'+summaryLine(a1,a2)+'</div>';
+                row(3,a2,CLR.str,  'regoorst. ∠2')+
+                row(4,a1,CLR.alt,  'regoorst. ∠1')+
+                '</div><div><div style="color:rgba(165,180,252,0.90);font-size:13px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">By Q — lyn CD</div>'+
+                row(5,a1,CLR.corr, 'ooreenk. ∠1 (F) / verwiss. binne ∠4 (Z)')+
+                row(6,a2,CLR.coint,'ooreenk. ∠2 / mede-binne ∠4 (C)')+
+                row(7,a2,CLR.str,  'regoorst. ∠6')+
+                row(8,a1,CLR.vert, 'regoorst. ∠5')+
+                '</div><div style="grid-column:1/-1;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);font-size:13px;">'+summaryLine(a1,a2)+'</div>';
             }
 
             // Button styles stored per-mode for active/inactive
@@ -506,7 +521,7 @@ MathMagician.registerChapter(9, {
               if(!box) return;
               box.querySelectorAll('.par-hl').forEach(function(btn){
                 var hl=btn.dataset.hl;
-                btn.style.cssText=(hl===highlight?BTN_ACTIVE:BTN_INACTIVE)[hl]||'';
+                btn.style.cssText='padding:7px 12px;border-radius:5px;font-size:13px;font-family:DM Sans,sans-serif;cursor:pointer;'+(hl===highlight?BTN_ACTIVE:BTN_INACTIVE)[hl]||'';
                 btn.style.fontWeight=hl===highlight?'800':'700';
                 btn.style.boxShadow=hl===highlight?'0 0 10px -2px '+HL_CLR[hl]||'rgba(255,255,255,0.20)':'none';
               });
@@ -524,9 +539,11 @@ MathMagician.registerChapter(9, {
               update();
             });
             document.getElementById('parAngNum').addEventListener('input',function(){
-              var v=parseInt(this.value)||65;
-              v=Math.max(10,Math.min(170,v));
-              document.getElementById('parAng').value=v;
+              var v=parseInt(this.value);
+              if(v>=30&&v<=150){ document.getElementById('parAng').value=v; update(); } // while typing, wait for a size that fits
+            });
+            document.getElementById('parAngNum').addEventListener('change',function(){
+              document.getElementById('parAng').value=Math.max(30,Math.min(150,parseInt(this.value)||65));
               update();
             });
             document.getElementById('parAngNum').addEventListener('keydown',function(e){

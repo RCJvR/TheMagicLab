@@ -32,6 +32,15 @@ MathMagician.registerChapter(12, {
               <em>Hierdie verhoudings werk ook in OMGEKEERDE rigting: as enige paar aan die voorwaarde voldoen, is die lyne ewewydig.</em>
             </p>
           </div>
+          <div class="def-box" data-board="letters">
+            <div class="def-box-title">📖 Die letters: Z, N, F en C</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px 18px;margin:12px 0 4px;">
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="Z: verwisselende hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M224 80L184 80A40 40 0 0 0 197.2 109.7Z" fill="#3aa0e8"/><text x="152.7" y="119.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M116 200L156 200A40 40 0 0 0 142.8 170.3Z" fill="#3aa0e8"/><text x="187.3" y="176.3" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M254.8 45.8L85.2 234.2" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 80H224L116 200H260" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>Z: verwisselende hoeke</strong><br>Gelyk</p></div>
+              <div><svg viewBox="-5 23 350 233" role="img" aria-label="N: verwisselende hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M110 90L110 130A40 40 0 0 0 140.7 115.6Z" fill="#3aa0e8"/><text x="143.1" y="168.6" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M230 190L230 150A40 40 0 0 0 199.3 164.4Z" fill="#3aa0e8"/><text x="196.9" y="127.4" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M110 250L110 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M230 250L230 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M74.7 60.6L265.3 219.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M101 42L110 32L119 42M221 42L230 32L239 42" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 235V90L230 190V45" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>N: verwisselende hoeke</strong><br>Gelyk</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="F: ooreenkomstige hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M160 80L146.3 117.6A40 40 0 0 0 200 80Z" fill="#3aa0e8"/><text x="195.6" y="138.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M130.9 160L117.2 197.6A40 40 0 0 0 170.9 160Z" fill="#3aa0e8"/><text x="166.5" y="218.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 160L310 160" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M173.7 42.4L98.4 249.3" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 151L308 160L298 169" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 80H160L105.4 230M130.9 160H240" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>F: ooreenkomstige hoeke</strong><br>Gelyk</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="C: mede-binnehoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M105 80L115.4 118.6A40 40 0 0 0 145 80Z" fill="#3aa0e8"/><text x="154.2" y="125.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M137.2 200L177.2 200A40 40 0 0 0 126.8 161.4Z" fill="#4fb06a"/><text x="174.9" y="158.8" style="font-size:23px;fill:#4fb06a;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M93.1 35.6L149.1 244.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 80H105L137.2 200H265" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>C: mede-binnehoeke</strong><br>Tel op tot 180°</p></div>
+            </div>
+          </div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>Gee altyd 'n rede by elke hoekberekening. "Regoorst. ∠e", "Verw. binnehoeke, AB ∥ CD", "Mede-binnehoeke, PQ ∥ RS" — redes verdien punte.</span></div>
           <div class="example-box">
             <div class="example-box-title">✏️ Hoeke met x, en hoeke in 'n verhouding</div>
@@ -112,11 +121,43 @@ MathMagician.registerChapter(12, {
               • <strong>Mede-binnehoeke is supplementêr</strong> → lyne is ewewydig
             </p>
           </div>
+          <div class="def-box" data-board="letters">
+            <div class="def-box-title">📖 Soek die letter: Z, N, F of C</div>
+            <p>Die letter wys jou watter twee hoeke bymekaar hoort. Dit kan ook onderstebo of 'n spieëlbeeld wees.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 24px;margin:14px 0;">
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="Z: verwisselende hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M224 80L184 80A40 40 0 0 0 197.2 109.7Z" fill="#3aa0e8"/><text x="152.7" y="119.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M116 200L156 200A40 40 0 0 0 142.8 170.3Z" fill="#3aa0e8"/><text x="187.3" y="176.3" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M254.8 45.8L85.2 234.2" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 80H224L116 200H260" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>Z: verwisselende hoeke</strong><br>Die twee hoeke binne die Z is gelyk.</p></div>
+              <div><svg viewBox="-5 23 350 233" role="img" aria-label="N: verwisselende hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M110 90L110 130A40 40 0 0 0 140.7 115.6Z" fill="#3aa0e8"/><text x="143.1" y="168.6" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M230 190L230 150A40 40 0 0 0 199.3 164.4Z" fill="#3aa0e8"/><text x="196.9" y="127.4" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M110 250L110 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M230 250L230 30" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M74.7 60.6L265.3 219.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M101 42L110 32L119 42M221 42L230 32L239 42" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 235V90L230 190V45" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>N: verwisselende hoeke</strong><br>'n N is 'n Z op sy sy. Die twee hoeke daarbinne is gelyk.</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="F: ooreenkomstige hoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M160 80L146.3 117.6A40 40 0 0 0 200 80Z" fill="#3aa0e8"/><text x="195.6" y="138.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M130.9 160L117.2 197.6A40 40 0 0 0 170.9 160Z" fill="#3aa0e8"/><text x="166.5" y="218.8" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 160L310 160" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M173.7 42.4L98.4 249.3" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 151L308 160L298 169" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 80H160L105.4 230M130.9 160H240" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>F: ooreenkomstige hoeke</strong><br>Die twee hoeke onder die arms van die F is gelyk.</p></div>
+              <div><svg viewBox="20 40 300 200" role="img" aria-label="C: mede-binnehoeke" style="display:block;width:100%;border-radius:10px;background:rgba(10,15,30,0.60);"><path d="M105 80L115.4 118.6A40 40 0 0 0 145 80Z" fill="#3aa0e8"/><text x="154.2" y="125.7" style="font-size:23px;fill:#3aa0e8;text-anchor:middle;white-space:pre;">1</text><path d="M137.2 200L177.2 200A40 40 0 0 0 126.8 161.4Z" fill="#4fb06a"/><text x="174.9" y="158.8" style="font-size:23px;fill:#4fb06a;text-anchor:middle;white-space:pre;">2</text><path d="M30 80L310 80" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M30 200L310 200" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M93.1 35.6L149.1 244.4" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M298 71L308 80L298 89M298 191L308 200L298 209" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 80H105L137.2 200H265" fill="none" stroke="#ffcb45" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:8px 0 0;"><strong>C: mede-binnehoeke</strong><br>Die twee hoeke binne die C tel op tot 180°.</p></div>
+            </div>
+            <p>Dit werk ook andersom: as die hoeke by die reël pas, is die lyne ewewydig.</p>
+          </div>
           <div class="example-box">
-            <div class="example-box-title">✏️ Meerstap-voorbeeld</div>
-            <div class="example-step"><span class="step-num">1</span><span>In 'n diagram: ∠1 = 70°, ∠2 = 110° (mede-binne). Tel dit op tot 180°? 70 + 110 = 180 → Ja, lyne is ewewydig.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Vind onbekende hoek: x = 180° - 55° = 125° (mede-binnehoeke, gegewe lyne ewewydig)</span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Los op vir veranderlike: (3x + 10)° en (x + 50)° is verwisselende hoeke → 3x + 10 = x + 50 → x = 20</span></div>
+            <div class="example-box-title">✏️ Voorbeelde met Z, N, F en C</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die lyne is ewewydig in al vier voorbeelde. Z: <span class="math">∠1 = 48°</span>. Verwisselende hoeke is gelyk, so <span class="math">∠2 = 48°</span>.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>N: <span class="math">∠1 = 50°</span>. Verwisselende hoeke is gelyk, so <span class="math">∠2 = 50°</span>.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>F: <span class="math">∠1 = 110°</span>. Ooreenkomstige hoeke is gelyk, so <span class="math">∠2 = 110°</span>.</span></div>
+            <div class="example-step"><span class="step-num">4</span><span>C: <span class="math">∠1 = 75°</span>. Mede-binnehoeke tel op tot 180°, so <span class="math">∠2 = 180° − 75° = 105°</span>.</span></div>
+          </div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>Die letter help jou net om die hoeke te vind. Skryf in jou antwoord die naam van die hoeke en die ewewydige lyne, bv. "verwisselende hoeke, AB ∥ CD".</span></div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Is die lyne ewewydig?</div>
+            <div class="example-step"><span class="step-num">1</span><span>∠1 en ∠2 is mede-binnehoeke, met <span class="math">∠1 = 70°</span> en <span class="math">∠2 = 110°</span>. Is die lyne ewewydig?</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Tel die twee hoeke op: <span class="math">70° + 110° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Ja. Mede-binnehoeke wat optel tot 180° bewys dat die lyne ewewydig is.</span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Vind 'n onbekende hoek</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die lyne is ewewydig. Twee mede-binnehoeke is x en 55°. Vind x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Mede-binnehoeke tussen ewewydige lyne tel op tot 180°: <span class="math">x + 55° = 180°</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">x = 180° − 55° = 125°</span></span></div>
+          </div>
+          <div class="example-box">
+            <div class="example-box-title">✏️ Los x op met verwisselende hoeke</div>
+            <div class="example-step"><span class="step-num">1</span><span>Die lyne is ewewydig. Twee verwisselende hoeke is <span class="math">(3x + 10)°</span> en <span class="math">(x + 50)°</span>. Vind x.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Verwisselende hoeke tussen ewewydige lyne is gelyk: <span class="math">3x + 10 = x + 50</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">2x = 40</span>, dus <span class="math">x = 20</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Toets: <span class="math">3 × 20 + 10 = 70</span> en <span class="math">20 + 50 = 70</span> ✓</span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Bewys dat twee lyne ewewydig is</div>
@@ -141,55 +182,46 @@ MathMagician.registerChapter(12, {
             <div class="def-box-title" style="color:#a5b4fc;">&#127918; Probeer dit &#8212; Ewewydige-lyne Hoekverkenner</div>
             <p style="font-size:11px;color:rgba(221,225,240,0.62);margin-bottom:10px;">Sleep die skuifknoppie om die transversaalhoek te verander. Al 8 hoeke word regstreeks bygewerk met hulle verhoudings.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-              <input id="parAng" type="range" min="10" max="170" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
-              <input id="parAngNum" type="number" value="65" min="10" max="170" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
+              <input id="parAng" type="range" min="25" max="155" value="65" style="flex:1;min-width:140px;accent-color:#6366f1;">
+              <input id="parAngNum" type="number" value="65" min="25" max="155" style="width:60px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:6px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;">°</span>
             </div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
-              <svg id="parSvg" viewBox="0 0 240 220" style="width:240px;max-width:100%;flex-shrink:0;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
-              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:11.5px;line-height:2.1;flex:1;min-width:160px;"></div>
+            <div>
+              <svg id="parSvg" viewBox="0 0 480 220" role="img" aria-label="Twee ewewydige lyne wat deur 'n transversaal gesny word" style="display:block;width:100%;max-width:560px;border-radius:10px;background:rgba(10,15,30,0.60);"></svg>
+              <div id="parOut" style="font-family:JetBrains Mono,monospace;font-size:11.5px;line-height:1.8;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 40px;"></div>
             </div>
           </div>
           <script>
           (function(){
+            var ang=document.getElementById('parAng'),num=document.getElementById('parAngNum'),SUN='#fbbf24',BLUE='#a5b4fc';
             function update(){
-              var deg=parseFloat(document.getElementById('parAng').value)||65;
-              document.getElementById('parAngNum').value=deg;
-              var sup=180-deg;
-              var svg=document.getElementById('parSvg');
-              var y1=80,y2=155,lx=20,rx=220,ttx=110,ttop=15,tbot=215;
-              var topX=ttx-(y1-ttop)*Math.tan((deg-90)*Math.PI/180);
-              var botX=ttx+(tbot-y1)*Math.tan((deg-90)*Math.PI/180);
-              var p1x=ttx;
-              var p2x=ttx+(y2-y1)*Math.tan((deg-90)*Math.PI/180);
-              var html='<line x1="'+lx+'" y1="'+y1+'" x2="'+rx+'" y2="'+y1+'" stroke="#6366f1" stroke-width="2" opacity="0.7"/>';
-              html+='<line x1="'+lx+'" y1="'+y2+'" x2="'+rx+'" y2="'+y2+'" stroke="#6366f1" stroke-width="2" opacity="0.7"/>';
-              html+='<line x1="'+topX.toFixed(1)+'" y1="'+ttop+'" x2="'+botX.toFixed(1)+'" y2="'+tbot+'" stroke="rgba(245,158,11,0.85)" stroke-width="2"/>';
-              var off=24;
-              html+='<text x="'+(p1x+off)+'" y="'+(y1-8)+'" font-size="9.5" fill="#fbbf24" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p1x-off-20)+'" y="'+(y1-8)+'" font-size="9.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p1x+off)+'" y="'+(y1+17)+'" font-size="9.5" fill="#a5b4fc" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p1x-off-20)+'" y="'+(y1+17)+'" font-size="9.5" fill="#fbbf24" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p2x+off)+'" y="'+(y2-8)+'" font-size="9.5" fill="#6ee7b7" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              html+='<text x="'+(p2x-off-20)+'" y="'+(y2-8)+'" font-size="9.5" fill="#fca5a5" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p2x+off)+'" y="'+(y2+17)+'" font-size="9.5" fill="#fca5a5" font-family="JetBrains Mono,monospace">'+sup+'°</text>';
-              html+='<text x="'+(p2x-off-20)+'" y="'+(y2+17)+'" font-size="9.5" fill="#6ee7b7" font-family="JetBrains Mono,monospace">'+deg+'°</text>';
-              svg.innerHTML=html;
-              document.getElementById('parOut').innerHTML=[
-                '<div><span style="color:#fbbf24;">•</span> Skerp hoeke: <span style="color:#fbbf24;font-weight:700;">'+deg+'°</span></div>',
-                '<div><span style="color:#a5b4fc;">•</span> Stomp hoeke: <span style="color:#a5b4fc;font-weight:700;">'+sup+'°</span></div>',
-                '<div style="margin-top:6px;font-size:10.5px;color:rgba(221,225,240,0.62);">Ooreenkomstig (F): <strong>gelyk</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Verw. binne (Z): <strong>gelyk</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Mede-binne (C): '+deg+'°+'+sup+'° = <strong>180°</strong></div>',
-                '<div style="font-size:10.5px;color:rgba(221,225,240,0.62);">Regoorstaande: <strong>gelyk</strong></div>',
-              ].join('');
+              var deg=parseFloat(ang.value)||65,sup=180-deg,rad=Math.PI/180,cot=1/Math.tan(deg*rad);
+              // Two parallel lines, 90 apart. The transversal crosses them at P and Q; equal angles have the same colour.
+              var y1=65,y2=155,P=[240+45*cot,y1],Q=[240-45*cot,y2],h='';
+              function at(p,a,d){return [(p[0]+Math.cos(a*rad)*d).toFixed(1),(p[1]-Math.sin(a*rad)*d).toFixed(1)];}
+              function line(a,b,c){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>';}
+              [P,Q].forEach(function(p){
+                [[0,deg,SUN,deg],[deg,180,BLUE,sup],[180,180+deg,SUN,deg],[180+deg,360,BLUE,sup]].forEach(function(s){
+                  var a=at(p,s[0],22),b=at(p,s[1],22),m=at(p,(s[0]+s[1])/2,Math.max(42,17/Math.sin(s[3]/2*rad)+12));
+                  h+='<path d="M'+p[0]+' '+p[1]+'L'+a+'A22 22 0 0 0 '+b+'Z" fill="'+s[2]+'" opacity="0.75"/>';
+                  h+='<text x="'+m[0]+'" y="'+(+m[1]+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="'+s[2]+'" font-family="JetBrains Mono,monospace">'+s[3]+'°</text>';
+                });
+              });
+              h+=line([14,y1],[466,y1],'#818cf8')+line([14,y2],[466,y2],'#818cf8')+line(at(P,deg,52),at(Q,deg+180,52),'#f1e4cb');
+              [y1,y2].forEach(function(y){h+='<path d="M442 '+(y-9)+'L452 '+y+'L442 '+(y+9)+'" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';});
+              document.getElementById('parSvg').innerHTML=h;
+              var lo=Math.min(deg,sup),hi=Math.max(deg,sup),row=function(c,n,v){return '<div><span style="color:'+c+';">•</span> '+n+': <span style="color:'+c+';font-weight:700;">'+v+'°</span></div>';};
+              document.getElementById('parOut').innerHTML='<div>'+(deg===90?row(SUN,'Regte hoeke',90):row(deg<90?SUN:BLUE,'Skerp hoeke',lo)+row(deg<90?BLUE:SUN,'Stomp hoeke',hi))+'</div><div>'+[
+                '<div>Ooreenkomstig (F): <strong>gelyk</strong></div>','<div>Verw. binne (Z): <strong>gelyk</strong></div>','<div>Mede-binne (C): '+deg+'° + '+sup+'° = <strong>180°</strong></div>','<div>Regoorstaande: <strong>gelyk</strong></div>'
+              ].join('')+'</div>';
             }
-            document.getElementById('parAng').addEventListener('input',update);
-            document.getElementById('parAngNum').addEventListener('input',function(){document.getElementById('parAng').value=this.value;update();});
+            ang.addEventListener('input',function(){num.value=ang.value;update();});
+            num.addEventListener('input',function(){if(+num.value>=25&&+num.value<=155){ang.value=num.value;update();}});
+            num.addEventListener('change',function(){num.value=ang.value=Math.min(155,Math.max(25,Math.round(+num.value)||65));update();});
             update();
           })();
           </script>
-        "Ooreenkomstige hoeke, PQ ∥ RS" is 'n volledige rede; net "ooreenkomstige hoeke" is onvolledig.</span></div>
+          <div class="tip-box"><span class="tip-icon">💡</span><span>"Ooreenkomstige hoeke, PQ ∥ RS" is 'n volledige rede; net "ooreenkomstige hoeke" is onvolledig.</span></div>
         `
       },
       questions: [
