@@ -11,15 +11,15 @@
   const starsOf = id => keep.stars[id] || 0, total = () => Object.keys(keep.stars).filter(id => byId[id]).reduce((n, id) => n + starsOf(id), 0);
   const isOpen = m => keep.openAll || total() >= m.stars || starsOf(m.id) > 0;
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>';
-  const stars = (n, cls = '') => `<span class="adv-stars ${cls}" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">${STAR}</i>`).join('')}</span>`;
+  const stars = (n, cls = '') => `<span class="quest-stars ${cls}" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">${STAR}</i>`).join('')}</span>`;
 
-  const dlg = document.createElement('dialog'); dlg.className = 'adv-dlg'; dlg.setAttribute('data-ml-no-theme', ''); document.body.append(dlg);
+  const dlg = document.createElement('dialog'); dlg.className = 'quest-dlg'; dlg.setAttribute('data-ml-no-theme', ''); document.body.append(dlg);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   function show(kind, title, html) {
     dlg.dataset.kind = kind; dlg.setAttribute('aria-label', title);
-    dlg.innerHTML = `<div class="adv-in"><button class="btn adv-x" data-do="close" aria-label="Close">✕</button><h2>${esc(title)}</h2>${html}</div>`;
+    dlg.innerHTML = `<div class="quest-in"><button class="btn quest-x" data-do="close" aria-label="Close">✕</button><h2>${esc(title)}</h2>${html}</div>`;
     if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
-    (dlg.querySelector('[data-first]') || dlg.querySelector('.adv-x')).focus();
+    (dlg.querySelector('[data-first]') || dlg.querySelector('.quest-x')).focus();
   }
 
   /* ── Opening a level. Each level, and the free-play mats together, has its own program. ── */
@@ -69,27 +69,27 @@
     const l = R.level, on = R.on;
     document.querySelectorAll('[data-free-only]').forEach(e => e.hidden = on);
     document.querySelectorAll('#playTabs button').forEach(b => { const a = b.dataset.play === (on ? l.kind : 'free'); b.classList.toggle('active', a); b.setAttribute('aria-pressed', a); });
-    $('advPanel').hidden = !on; $('advClock').hidden = !on; if (!on) return;
+    $('questPanel').hidden = !on; $('questClock').hidden = !on; if (!on) return;
     const task = l.kind === 'task', custom = R.custom(l), own = custom && started(mine()), par = byBlocks(l) ? `Use ${l.par?.blocks} ${l.par?.blocks === 1 ? 'block' : 'blocks'} or fewer` : `Finish within ${l.par?.time} seconds`;
     const goals = l.goals.map((g, i) => `<li data-goal="${i}"><i aria-hidden="true"></i><span>${esc(g.text)}</span>${g.pts ? `<b>${g.pts}</b>` : ''}</li>`).join('');
-    let html = `<section class="sec adv-now"><div class="sec-title">${esc(l.title)}</div>${stars(starsOf(l.id))}<p>${esc(l.brief)}</p><ul class="adv-goals">${goals}</ul>`;
+    let html = `<section class="sec quest-now"><div class="sec-title">${esc(l.title)}</div>${stars(starsOf(l.id))}<p>${esc(l.brief)}</p><ul class="quest-goals">${goals}</ul>`;
     if (task) {
       const all = TASKS.findIndex(t => t.id === l.id), next = TASKS[all + 1];
-      html += `<details><summary>How to earn the stars</summary><ol><li>Reach the goal</li><li>${esc(l.second ? l.second.text : 'Do not bump into anything')}</li><li id="advPar">${par}</li></ol></details><details><summary>Show a hint</summary><p>${esc(l.hint)}</p></details>${custom ? `<button class="btn adv-main" data-do="build">${own ? 'Change my robot' : 'Build my robot'}</button>` : ''}${l.lesson ? `<button class="btn" data-lesson="${l.lesson}">Open the lesson</button>` : ''}${next ? `<button class="btn" data-open="${next.id}">Next task: ${esc(next.title)}</button>` : '<button class="btn" data-do="map">Go to Adventure</button>'}`;
+      html += `<details><summary>How to earn the stars</summary><ol><li>Reach the goal</li><li>${esc(l.second ? l.second.text : 'Do not bump into anything')}</li><li id="questPar">${par}</li></ol></details><details><summary>Show a hint</summary><p>${esc(l.hint)}</p></details>${custom ? `<button class="btn quest-main" data-do="build">${own ? 'Change my robot' : 'Build my robot'}</button>` : ''}${l.lesson ? `<button class="btn" data-lesson="${l.lesson}">Open the lesson</button>` : ''}${next ? `<button class="btn" data-open="${next.id}">Next task: ${esc(next.title)}</button>` : '<button class="btn" data-do="map">Go to Adventure</button>'}`;
     } else {
-      html += `<div class="adv-btns"><button class="btn adv-main" data-do="build">${own ? 'Change my robot' : 'Build my robot'}</button><button class="btn" data-do="brief">Brief</button><button class="btn" data-do="map">All missions</button></div>`;
-      if (starsOf(l.id)) html += `<label class="adv-sur"><input type="checkbox" id="advSur" ${R.surprise ? 'checked' : ''}><span><b>Surprise rule${keep.surprise[l.id] ? ', done' : ''}</b><span id="advSurText">${R.surprise ? esc(l.surprise.text) : 'Add an extra rule to this mission, as on the day of a real WRO.'}</span></span></label>`;
+      html += `<div class="quest-btns"><button class="btn quest-main" data-do="build">${own ? 'Change my robot' : 'Build my robot'}</button><button class="btn" data-do="brief">Brief</button><button class="btn" data-do="map">All missions</button></div>`;
+      if (starsOf(l.id)) html += `<label class="quest-sur"><input type="checkbox" id="questSur" ${R.surprise ? 'checked' : ''}><span><b>Surprise rule${keep.surprise[l.id] ? ', done' : ''}</b><span id="questSurText">${R.surprise ? esc(l.surprise.text) : 'Add an extra rule to this mission, as on the day of a real WRO.'}</span></span></label>`;
     }
-    html += `</section><section class="sec"><div class="sec-title">Your robot</div>${custom ? `<div class="adv-which" role="group" aria-label="Which robot">${[['own', 'My own'], ['ready', 'Ready-made']].map(([k, t]) => `<button class="btn" data-robot="${k}" aria-pressed="${(k === 'ready') === !!R.build.ready}">${t}</button>`).join('')}</div><p class="adv-why">${R.build.ready ? `We tested this robot here. ${esc(l.why)}` : 'Stuck? The ready-made robot is tested. Your own robot stays saved.'}</p>` : ''}${robotRows()}</section>`;
+    html += `</section><section class="sec"><div class="sec-title">Your robot</div>${custom ? `<div class="quest-which" role="group" aria-label="Which robot">${[['own', 'My own'], ['ready', 'Ready-made']].map(([k, t]) => `<button class="btn" data-robot="${k}" aria-pressed="${(k === 'ready') === !!R.build.ready}">${t}</button>`).join('')}</div><p class="quest-why">${R.build.ready ? `We tested this robot here. ${esc(l.why)}` : 'Stuck? The ready-made robot is tested. Your own robot stays saved.'}</p>` : ''}${robotRows()}</section>`;
     if (task) {
       const sets = [...new Set(TASKS.map(t => t.set))];
-      html += `<section class="sec"><div class="sec-title">All tasks</div>${sets.map(s => `<h3 class="adv-set">${s}</h3>${TASKS.filter(t => t.set === s).map(t => `<button class="mission-btn adv-task${t.id === l.id ? ' active' : ''}" data-open="${t.id}"${t.id === l.id ? ' aria-current="true"' : ''}><span>${esc(t.title)}</span>${stars(starsOf(t.id))}</button>`).join('')}`).join('')}</section>`;
+      html += `<section class="sec"><div class="sec-title">All tasks</div>${sets.map(s => `<h3 class="quest-set">${s}</h3>${TASKS.filter(t => t.set === s).map(t => `<button class="mission-btn quest-task${t.id === l.id ? ' active' : ''}" data-open="${t.id}"${t.id === l.id ? ' aria-current="true"' : ''}><span>${esc(t.title)}</span>${stars(starsOf(t.id))}</button>`).join('')}`).join('')}</section>`;
     }
-    $('advPanel').innerHTML = html; live(true);
+    $('questPanel').innerHTML = html; live(true);
   }
   function robotRows() {
     const rows = R.PORTS.map(p => { const d = R.PARTS[R.build.ports[p]]; return `<div class="row"><span class="row-label"><span class="port-chip">${p}</span> <span>${d ? esc(d.title) + (d.at && R.custom(R.level) ? `<small>${R.PLACE[R.placeOf(R.build.ports[p])]}</small>` : '') : '<em>empty</em>'}</span></span><span class="row-val" data-port="${p}"></span></div>`; }).join('');
-    return rows + (R.build.front === 'plough' ? `<div class="row"><span class="row-label"><span class="port-chip">–</span> <span>Plough<small>${R.PLACE[R.placeOf('plough')]}</small></span></span></div>` : '') + (R.has('force') ? '<button class="press-btn" id="advForce">Hold to press the force sensor</button>' : '');
+    return rows + (R.build.front === 'plough' ? `<div class="row"><span class="row-label"><span class="port-chip">–</span> <span>Plough<small>${R.PLACE[R.placeOf('plough')]}</small></span></span></div>` : '') + (R.has('force') ? '<button class="press-btn" id="questForce">Hold to press the force sensor</button>' : '');
   }
   let lastLive = 0;
   function live(now) {
@@ -102,7 +102,7 @@
     });
     if (simRunning) mark(R.score(), false);
     const left = Math.max(0, R.LIMIT - (R.ev.time || 0)), s = Math.ceil(left);
-    $('advClock').textContent = R.level.kind === 'mission' ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} left` : `${(R.ev.time || 0).toFixed(1)} s`;
+    $('questClock').textContent = R.level.kind === 'mission' ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} left` : `${(R.ev.time || 0).toFixed(1)} s`;
   }
   function mark(goals, ended) { goals.forEach((g, i) => { const e = document.querySelector(`[data-goal="${i}"]`); if (e) e.classList.toggle('done', g.done && (ended || !g.end)); }); }
 
@@ -110,19 +110,19 @@
   function map() {
     const next = MISSIONS.find(m => isOpen(m) && !starsOf(m.id)) || MISSIONS[0];
     show('map', 'Adventure', `<p>Build a robot, plug in its parts and complete the jobs in two minutes. You have <b>${total()}</b> ${total() === 1 ? 'star' : 'stars'}. Stars from the tasks count too.</p>
-      <div class="adv-map">${MISSIONS.map((m, i) => { const open = isOpen(m); return `<button class="adv-card" data-mission="${m.id}" ${open ? '' : 'disabled'} ${m === next ? 'data-first' : ''}><canvas width="280" height="220" data-mat="${m.id}" aria-hidden="true"></canvas><span class="adv-card-t"><b>${i + 1}. ${esc(m.title)}</b>${open ? stars(starsOf(m.id)) : `<span>Opens at ${m.stars} stars</span>`}</span></button>`; }).join('')}</div>
-      <label class="adv-sur"><input type="checkbox" id="advAll" ${keep.openAll ? 'checked' : ''}><span>Open all missions (for teachers and clubs)</span></label>`);
+      <div class="quest-map">${MISSIONS.map((m, i) => { const open = isOpen(m); return `<button class="quest-card" data-mission="${m.id}" ${open ? '' : 'disabled'} ${m === next ? 'data-first' : ''}><canvas width="280" height="220" data-mat="${m.id}" aria-hidden="true"></canvas><span class="quest-card-t"><b>${i + 1}. ${esc(m.title)}</b>${open ? stars(starsOf(m.id)) : `<span>Opens at ${m.stars} stars</span>`}</span></button>`; }).join('')}</div>
+      <label class="quest-sur"><input type="checkbox" id="questAll" ${keep.openAll ? 'checked' : ''}><span>Open all missions (for teachers and clubs)</span></label>`);
     thumbs();
   }
   function thumbs() { dlg.querySelectorAll('canvas[data-mat]').forEach(c => { const x = c.getContext('2d'); x.save(); x.scale(c.width / 560, c.height / 440); R.thumb(x, byId[c.dataset.mat]); x.restore(); }); }
   R.onPicture = () => { if (dlg.open) thumbs(); };
   function brief() {
     const l = R.level;
-    show('brief', l.title, `<div class="adv-brief"><canvas width="700" height="550" data-mat="${l.id}" aria-hidden="true"></canvas><div><p>${esc(l.brief)}</p>${l.changes ? '<p><b>The mat changes before every run.</b> The robot must use its sensors.</p>' : ''}
+    show('brief', l.title, `<div class="quest-brief"><canvas width="700" height="550" data-mat="${l.id}" aria-hidden="true"></canvas><div><p>${esc(l.brief)}</p>${l.changes ? '<p><b>The mat changes before every run.</b> The robot must use its sensors.</p>' : ''}
       <table><caption>Jobs</caption>${l.goals.map(g => `<tr><td>${esc(g.text)}</td><td>${g.pts}</td></tr>`).join('')}<tr><th>Total</th><th>100</th></tr></table>
       <p>1 star from 50 points, 2 stars from 75, and 3 stars for all 100.</p><p><b>Useful parts:</b> ${l.parts.map(p => R.PARTS[p].name).join(', ')}.</p><details><summary>Show a tip</summary><p>${esc(l.tip)}</p></details></div></div>
       <p>Build your own robot, or start with one that we tested on this mission. You can switch at any time.</p>
-      <div class="adv-btns"><button class="btn adv-main" data-do="build" data-first>${started(mine()) ? 'Change my robot' : 'Build my own robot'}</button><button class="btn" data-robot="ready">Use the ready-made robot</button><button class="btn" data-do="map">All missions</button></div>`);
+      <div class="quest-btns"><button class="btn quest-main" data-do="build" data-first>${started(mine()) ? 'Change my robot' : 'Build my own robot'}</button><button class="btn" data-robot="ready">Use the ready-made robot</button><button class="btn" data-do="map">All missions</button></div>`);
     thumbs();
   }
 
@@ -135,19 +135,19 @@
     force: '<rect x="16" y="10" width="26" height="28" rx="5"/><path d="M5 17h11v14H5z" class="r"/>' }[p]}</svg>`;
   function build() {
     plan = R.cleanBuild(mine()); picked = null; said = 'Choose a part, then choose a port. You can also drag it there.';
-    show('build', 'Robot workshop', '<div id="advShop"></div>'); shop();
+    show('build', 'Robot workshop', '<div id="questShop"></div>'); shop();
   }
   const where = p => plan.front === p ? 'none' : R.PORTS.find(q => plan.ports[q] === p);
   function shop(focus) {
-    const parts = Object.keys(R.PARTS), socket = q => { const p = plan.ports[q]; return `<button class="adv-port${p ? ' full' : ''}" data-socket="${q}" aria-label="Port ${q}: ${p ? R.PARTS[p].title : 'empty'}"><b>${q}</b><span>${p ? icon(p) + esc(R.PARTS[p].title) : 'empty'}</span></button>`; };
+    const parts = Object.keys(R.PARTS), socket = q => { const p = plan.ports[q]; return `<button class="quest-port${p ? ' full' : ''}" data-socket="${q}" aria-label="Port ${q}: ${p ? R.PARTS[p].title : 'empty'}"><b>${q}</b><span>${p ? icon(p) + esc(R.PARTS[p].title) : 'empty'}</span></button>`; };
     const wheels = where('wheelL') && where('wheelR');
-    $('advShop').innerHTML = `<div class="adv-shop"><div><h3>Parts</h3><div class="adv-parts">${parts.map(p => { const w = where(p); return `<button class="adv-part${picked === p ? ' on' : ''}" draggable="true" data-part="${p}" aria-pressed="${picked === p}">${icon(p)}<span><b>${R.PARTS[p].title}</b>${w ? (w === 'none' ? 'on the robot' : 'on port ' + w) : p === 'plough' ? 'needs no port' : 'not used'}</span></button>`; }).join('')}</div></div>
-      <div class="adv-bench"><canvas id="advRobot" width="520" height="340" role="img" aria-label="Your robot from above"></canvas><div class="adv-hub"><div>${['A', 'C', 'E'].map(socket).join('')}</div><div class="adv-hubmid" aria-hidden="true">HUB</div><div>${['B', 'D', 'F'].map(socket).join('')}</div></div>
-      <button class="adv-port adv-front${plan.front ? ' full' : ''}" data-socket="none" aria-label="No port: ${plan.front ? 'plough' : 'empty'}"><b>No port</b><span>${plan.front ? icon('plough') + 'Plough' : 'for the plough'}</span></button></div></div>
+    $('questShop').innerHTML = `<div class="quest-shop"><div><h3>Parts</h3><div class="quest-parts">${parts.map(p => { const w = where(p); return `<button class="quest-part${picked === p ? ' on' : ''}" draggable="true" data-part="${p}" aria-pressed="${picked === p}">${icon(p)}<span><b>${R.PARTS[p].title}</b>${w ? (w === 'none' ? 'on the robot' : 'on port ' + w) : p === 'plough' ? 'needs no port' : 'not used'}</span></button>`; }).join('')}</div></div>
+      <div class="quest-bench"><canvas id="questRobot" width="520" height="340" role="img" aria-label="Your robot from above"></canvas><div class="quest-hub"><div>${['A', 'C', 'E'].map(socket).join('')}</div><div class="quest-hubmid" aria-hidden="true">HUB</div><div>${['B', 'D', 'F'].map(socket).join('')}</div></div>
+      <button class="quest-port quest-front${plan.front ? ' full' : ''}" data-socket="none" aria-label="No port: ${plan.front ? 'plough' : 'empty'}"><b>No port</b><span>${plan.front ? icon('plough') + 'Plough' : 'for the plough'}</span></button></div></div>
       ${spots()}
-      <div class="adv-btns"><button class="btn" data-do="copy">Start from the ready-made robot</button><button class="btn" data-do="clear">Take everything off</button>${R.level.kind === 'mission' ? '<button class="btn" data-do="brief">Read the brief</button>' : ''}</div>
-      <div class="adv-foot"><p class="adv-say" role="status">${esc(said)}</p><button class="btn adv-main" data-do="built" ${wheels ? '' : 'disabled'}>Start coding</button></div>`;
-    const c = $('advRobot').getContext('2d'); c.fillStyle = '#f3efe4'; c.fillRect(0, 0, 520, 340); c.translate(230, 170); c.scale(5, 5); R.body(c); R.drawTools(c, plan, p => p === 'arm' ? 60 : 0, () => '#ef4444');
+      <div class="quest-btns"><button class="btn" data-do="copy">Start from the ready-made robot</button><button class="btn" data-do="clear">Take everything off</button>${R.level.kind === 'mission' ? '<button class="btn" data-do="brief">Read the brief</button>' : ''}</div>
+      <div class="quest-foot"><p class="quest-say" role="status">${esc(said)}</p><button class="btn quest-main" data-do="built" ${wheels ? '' : 'disabled'}>Start coding</button></div>`;
+    const c = $('questRobot').getContext('2d'); c.fillStyle = '#f3efe4'; c.fillRect(0, 0, 520, 340); c.translate(230, 170); c.scale(5, 5); R.body(c); R.drawTools(c, plan, p => p === 'arm' ? 60 : 0, () => '#ef4444');
     c.fillStyle = '#14202c'; c.font = '700 5.2px "Atkinson Hyperlegible Next","Cabinet Grotesk",sans-serif'; c.textAlign = 'right'; c.fillText('front ›', 56, -27); c.textAlign = 'left'; c.fillText('‹ back', -44, -27);
     if (focus) dlg.querySelector(focus)?.focus();
   }
@@ -155,7 +155,7 @@
   const placed = () => Object.keys(R.PARTS).filter(p => R.PARTS[p].at && where(p));
   function spots() {
     const list = placed(); if (!list.length) return '';
-    return `<div class="adv-spots"><h3>Where on the robot?</h3>${list.map(p => `<div role="group" aria-label="${R.PARTS[p].title}"><b>${R.PARTS[p].title}</b><span>${R.PARTS[p].at.map(s => `<button class="btn" data-at="${p} ${s}" aria-pressed="${plan.at[p] === s}">${R.PLACE[s]}</button>`).join('')}</span></div>`).join('')}</div>`;
+    return `<div class="quest-spots"><h3>Where on the robot?</h3>${list.map(p => `<div role="group" aria-label="${R.PARTS[p].title}"><b>${R.PARTS[p].title}</b><span>${R.PARTS[p].at.map(s => `<button class="btn" data-at="${p} ${s}" aria-pressed="${plan.at[p] === s}">${R.PLACE[s]}</button>`).join('')}</span></div>`).join('')}</div>`;
   }
   function move(p, s) {
     const d = R.PARTS[p], other = d.group && placed().find(q => q !== p && R.PARTS[q].group === d.group && plan.at[q] === s);
@@ -203,7 +203,7 @@
       const pts = Math.round(res.goals.reduce((s, g) => s + g.got, 0)); got = pts >= 100 ? 3 : pts >= 75 ? 2 : pts >= 50 ? 1 : 0;
       list = res.goals.map(g => [g.text, g.done, `${Math.round(g.got)} / ${g.pts}`]);
       if (res.surprise) list.push(['Surprise rule: ' + res.surprise.text, res.surprise.done]);
-      line = `<strong class="adv-pts">${pts} points</strong> ${got === 3 ? 'Every job done. Well done!' : got ? 'Good run. Which job can still earn you points?' : 'You need 50 points for the first star. Start with one job and get that right.'}`;
+      line = `<strong class="quest-pts">${pts} points</strong> ${got === 3 ? 'Every job done. Well done!' : got ? 'Good run. Which job can still earn you points?' : 'You need 50 points for the first star. Start with one job and get that right.'}`;
       if (res.surprise?.done && got) keep.surprise[l.id] = 1;
     }
     const custom = R.custom(l), stuck = custom && !R.build.ready && got < 2;
@@ -214,22 +214,22 @@
     panel(); mark(res.goals, true);
     const next = task ? TASKS[TASKS.indexOf(l) + 1] : MISSIONS.slice(MISSIONS.indexOf(l) + 1).find(isOpen);
     show('result', res.why === 'time' ? 'Time is up' : got ? (task ? 'Task complete' : 'Mission complete') : 'Try again', `${stars(got, 'big')}<p>${line}</p>
-      <ul class="adv-goals">${list.map(([t, ok, p]) => `<li class="${ok ? 'done' : ''}"><i aria-hidden="true"></i><span>${esc(t)}<span class="adv-sr">${ok ? ', done' : ', not done'}</span></span>${p ? `<b>${p}</b>` : ''}</li>`).join('')}</ul>
+      <ul class="quest-goals">${list.map(([t, ok, p]) => `<li class="${ok ? 'done' : ''}"><i aria-hidden="true"></i><span>${esc(t)}<span class="quest-sr">${ok ? ', done' : ', not done'}</span></span>${p ? `<b>${p}</b>` : ''}</li>`).join('')}</ul>
       ${opened.length ? `<p><b>New mission open:</b> ${opened.map(m => esc(m.title)).join(', ')}</p>` : ''}
-      <div class="adv-btns"><button class="btn ${got === 3 ? '' : 'adv-main'}" data-do="close" ${got === 3 ? '' : 'data-first'}>${got === 3 ? 'Stay here' : 'Improve my program'}</button>${stuck ? '<button class="btn" data-robot="ready">Try the ready-made robot</button>' : ''}${next && got ? `<button class="btn ${got === 3 ? 'adv-main' : ''}" ${got === 3 ? 'data-first' : ''} ${task ? 'data-open' : 'data-mission'}="${next.id}">Next: ${esc(next.title)}</button>` : ''}${task ? '' : '<button class="btn" data-do="map">All missions</button>'}</div>`);
+      <div class="quest-btns"><button class="btn ${got === 3 ? '' : 'quest-main'}" data-do="close" ${got === 3 ? '' : 'data-first'}>${got === 3 ? 'Stay here' : 'Improve my program'}</button>${stuck ? '<button class="btn" data-robot="ready">Try the ready-made robot</button>' : ''}${next && got ? `<button class="btn ${got === 3 ? 'quest-main' : ''}" ${got === 3 ? 'data-first' : ''} ${task ? 'data-open' : 'data-mission'}="${next.id}">Next: ${esc(next.title)}</button>` : ''}${task ? '' : '<button class="btn" data-do="map">All missions</button>'}</div>`);
   };
 
   /* ── Clicks ── */
   document.addEventListener('click', e => {
-    const b = e.target.closest?.('[data-open],[data-mission],[data-do],[data-part],[data-socket],[data-play],[data-robot],[data-at]'); if (!b || b.disabled || !(dlg.contains(b) || $('advPanel').contains(b) || $('playTabs').contains(b))) return;
+    const b = e.target.closest?.('[data-open],[data-mission],[data-do],[data-part],[data-socket],[data-play],[data-robot],[data-at]'); if (!b || b.disabled || !(dlg.contains(b) || $('questPanel').contains(b) || $('playTabs').contains(b))) return;
     const d = b.dataset;
     if (d.open) { dlg.close(); openLevel(d.open); }
     else if (d.mission) { openLevel(d.mission); brief(); }
     else if (d.part) { picked = picked === d.part ? null : d.part; const p = R.PARTS[d.part]; said = picked ? `${p.title}. ${p.use || 'The robot needs both wheels to drive.'} Now choose ${d.part === 'plough' ? '"No port"' : 'a port'}.` : 'Choose a part, then choose a port.'; shop(`[data-part="${d.part}"]`); }
     else if (d.socket) socket(d.socket);
     else if (d.at) move(...d.at.split(' '));
-    else if (d.robot === 'ready') { dlg.close(); if (!R.build.ready) useReady(); $('advPanel').querySelector('[data-robot=ready]')?.focus(); }
-    else if (d.robot) { if (R.build.ready) setBuild(R.cleanBuild({ ...mine(), ready: false })); if (!started(R.build)) build(); else $('advPanel').querySelector('[data-robot=own]')?.focus(); }
+    else if (d.robot === 'ready') { dlg.close(); if (!R.build.ready) useReady(); $('questPanel').querySelector('[data-robot=ready]')?.focus(); }
+    else if (d.robot) { if (R.build.ready) setBuild(R.cleanBuild({ ...mine(), ready: false })); if (!started(R.build)) build(); else $('questPanel').querySelector('[data-robot=own]')?.focus(); }
     else if (d.do === 'copy') { plan = R.ready(R.level, plan); delete plan.ready; picked = null; said = 'This is a copy of the ready-made robot. Change it as you like.'; shop('[data-part]'); }
     else if (d.play === 'free') openFree();
     else if (d.play === 'task') { if (R.level?.kind !== 'task') openLevel(byId[keep.last.task] ? keep.last.task : 'd1'); }
@@ -242,10 +242,10 @@
     else if (d.do === 'built') { dlg.close(); setBuild(R.cleanBuild(plan)); }
   });
   document.addEventListener('change', e => {
-    if (e.target.id === 'advSur') { R.surprise = e.target.checked; $('advSurText').textContent = R.surprise ? R.level.surprise.text : 'Add an extra rule to this mission, as on the day of a real WRO.'; }
-    if (e.target.id === 'advAll') { keep.openAll = e.target.checked; save(); map(); dlg.querySelector('#advAll').focus(); }
+    if (e.target.id === 'questSur') { R.surprise = e.target.checked; $('questSurText').textContent = R.surprise ? R.level.surprise.text : 'Add an extra rule to this mission, as on the day of a real WRO.'; }
+    if (e.target.id === 'questAll') { keep.openAll = e.target.checked; save(); map(); dlg.querySelector('#questAll').focus(); }
   });
-  for (const [ev, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) document.addEventListener(ev, e => { if (v ? e.target.id === 'advForce' : forcePressed && $('advForce')) { setForce(v); $('advForce').classList.toggle('on', v); live(true); } });
+  for (const [ev, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) document.addEventListener(ev, e => { if (v ? e.target.id === 'questForce' : forcePressed && $('questForce')) { setForce(v); $('questForce').classList.toggle('on', v); live(true); } });
   ['modePy', 'modeBlocks'].forEach(id => $(id).addEventListener('click', () => { if (R.level?.kind === 'task') panel(); }));
 
   // Measuring on the mat
