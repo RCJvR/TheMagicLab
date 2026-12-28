@@ -101,7 +101,7 @@ textarea.code-input::placeholder{color:var(--text-3);}
 /* ── Centre: hub + arena ── */
 .panel-arena{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;position:relative;padding:14px;gap:14px;}
-canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b06;max-width:100%;max-height:60vh;}
+canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b06;max-width:min(100%,760px);max-height:60vh;}
 .hub-strip{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;}
 
 /* ── Hub graphic ── */
@@ -167,6 +167,7 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
 </style>
 <link rel="stylesheet" href="../auth-modal.css">
 <link rel="stylesheet" href="/assets/workshop/workshop.css" data-ml-no-theme>
+<link rel="stylesheet" href="adventure.css" data-ml-no-theme>
 <script defer src="../auth.js"></script>
 <script defer src="../require-auth.js"></script>
 <script defer src="../auth-modal.js"></script>
@@ -232,6 +233,15 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
 
   <!-- ── Centre: Hub + Arena ── -->
   <div class="panel-arena">
+    <div class="adv-bar">
+      <div class="mode-toggle" id="playTabs" role="group" aria-label="What to do">
+        <button class="mode-btn active" data-play="free" aria-pressed="true">Free play</button>
+        <button class="mode-btn" data-play="learn" aria-haspopup="dialog">Learn</button>
+        <button class="mode-btn" data-play="task" aria-pressed="false">Tasks</button>
+        <button class="mode-btn" data-play="mission" aria-pressed="false">Adventure</button>
+      </div>
+      <span class="adv-clock" id="advClock" hidden></span>
+    </div>
     <div class="stage">
       <div class="hub-strip">
         <div class="hub" data-ml-no-theme>
@@ -264,6 +274,9 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
   <!-- ── Right: Ports / Sensors / Missions / API ── -->
   <div class="panel-right">
 
+    <!-- Tasks and Adventure (adventure.js) -->
+    <div id="advPanel" hidden></div>
+
     <!-- Live Hub telemetry (shown when a real hub is connected) -->
     <div class="sec" id="hubSection" style="display:none;">
       <div class="sec-title" style="display:flex;justify-content:space-between;align-items:center;">
@@ -288,7 +301,7 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
       </div>
     </div>
 
-    <div class="sec" id="simSensorSection">
+    <div class="sec" id="simSensorSection" data-free-only>
       <div class="sec-title">Live Sensors</div>
       <div class="row">
         <span class="row-label"><span class="port-chip">D</span> Distance</span>
@@ -313,14 +326,14 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
         onmousedown="setForce(true)" onmouseup="setForce(false)" onmouseleave="setForce(false)">Hold to press Force sensor</button>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-free-only>
       <div class="sec-title">Ports</div>
       <div class="row"><span class="row-label">Drive base</span><span class="row-val" style="font-size:10px;">A ↔ B</span></div>
       <div class="row"><span class="row-label"><span class="port-chip">F</span> Motor</span><span class="row-val" id="sMotorF">0°</span></div>
     </div>
 
-    <div class="sec">
-      <div class="sec-title">Missions</div>
+    <div class="sec" data-free-only>
+      <div class="sec-title">Practice mats</div>
       <button class="mission-btn active" id="mission-free" onclick="loadMission('free')">
         <span class="mission-dot" style="background:#a3a3a3"></span>Free Play Table</button>
       <button class="mission-btn" id="mission-line" onclick="loadMission('line')">
@@ -349,6 +362,8 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
 
 <script src="spike-python.js"></script>
 <script src="spike-ble.js"></script>
+<script src="robot-world.js"></script>
+<script src="adventure-levels.js"></script>
 <script src="../work-autosave.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
@@ -360,6 +375,7 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
 const canvas = document.getElementById('arena');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
+canvas.width = W*2; canvas.height = H*2; ctx.scale(2,2);   // drawn at twice the size, so that it stays sharp
 
 const PX_PER_CM = 4;            // arena scale
 const WHEEL_BASE = 44;          // px between the two drive wheels (~11 cm)
@@ -368,7 +384,6 @@ const ROBOT_R = 20;             // robot body radius (px)
 
 /* ── World state ── */
 let base = null;                // driving base state (see resetBase)
-let motorF = { pos: 0 };        // an attachment motor on port F
 let walls = [], lines = [], colourZones = [], startPose = null;
 let currentMission = 'free';
 
@@ -428,7 +443,7 @@ function resetBase() {
   const p = startPose || { x: W/2, y: H/2, heading: 0 };
   base = { x: p.x, y: p.y, heading: p.heading, startHeading: p.heading, speed: 50,
            continuous: null /* {vL,vR} normalised -1..1 */ };
-  motorF.pos = 0;
+  RobotWorld.reset();
 }
 
 // heading stored in degrees, 0 = facing +x (right). Positive = clockwise on screen.
@@ -439,17 +454,19 @@ function rad(d){ return d*Math.PI/180; }
 ══════════════════════════════════════════════════════════════════ */
 function draw() {
   ctx.clearRect(0,0,W,H);
-  ctx.fillStyle = '#f3efe4'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = RobotWorld.on ? RobotWorld.floor : '#f3efe4'; ctx.fillRect(0,0,W,H);
 
   // grid
   ctx.fillStyle = 'rgba(40,34,16,0.2)';
   for (let gx=40; gx<W; gx+=40) for (let gy=40; gy<H; gy+=40){ ctx.beginPath(); ctx.arc(gx,gy,1,0,7); ctx.fill(); }
 
+  if (RobotWorld.on) RobotWorld.drawMarks(ctx);
+
   // colour zones
   colourZones.forEach(z => {
     ctx.fillStyle = z.fill; ctx.fillRect(z.x,z.y,z.w,z.h);
     ctx.strokeStyle = z.fill.replace(/0\.\d+/,'0.95'); ctx.lineWidth=1.5; ctx.strokeRect(z.x,z.y,z.w,z.h);
-    ctx.fillStyle='#23262e'; ctx.font='bold 14px "JetBrains Mono"'; ctx.fillText(z.colour, z.x+9, z.y+20);
+    ctx.fillStyle='#23262e'; ctx.font='bold 14px "JetBrains Mono"'; if (!z.quiet) ctx.fillText(z.colour, z.x+9, z.y+20);
   });
 
   // lines
@@ -461,12 +478,15 @@ function draw() {
 
   // walls
   walls.forEach(w => {
+    if (w.rock) return;               // drawn with the other things
     ctx.fillStyle='#e0b92f'; ctx.fillRect(w.x,w.y,w.w,w.h);
     ctx.strokeStyle='#8a6d0c'; ctx.lineWidth=1; ctx.strokeRect(w.x,w.y,w.w,w.h);
   });
 
-  drawSensorRay();
+  if (RobotWorld.on) RobotWorld.drawThings(ctx);
+  if (RobotWorld.has('distance')) drawSensorRay();
   drawRobot();
+  RobotWorld.drawRuler(ctx);
 }
 function strokePath(path){ ctx.beginPath(); path.forEach((p,i)=> i? ctx.lineTo(p.x,p.y): ctx.moveTo(p.x,p.y)); ctx.stroke(); }
 
@@ -484,17 +504,21 @@ function drawRobot() {
   ctx.beginPath(); ctx.moveTo(4,0); ctx.lineTo(ROBOT_R-2,0);
   ctx.strokeStyle='#3d3208'; ctx.lineWidth=2; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(ROBOT_R-2,0); ctx.lineTo(ROBOT_R-8,-4); ctx.moveTo(ROBOT_R-2,0); ctx.lineTo(ROBOT_R-8,4); ctx.stroke();
+  if (RobotWorld.on) RobotWorld.drawTools(ctx);
   // colour sensor dot (front)
+  if (!RobotWorld.on) {
   ctx.beginPath(); ctx.arc(ROBOT_R-3,0,3,0,7);
   ctx.fillStyle = getColourAt(x+Math.cos(rad(heading))*(ROBOT_R-3), y+Math.sin(rad(heading))*(ROBOT_R-3)).css;
   ctx.fill();
+  }
   ctx.restore();
+  if (RobotWorld.on) RobotWorld.drawHeld(ctx);
 }
 
 function drawSensorRay() {
   const {x,y,heading} = base;
-  const d = castRay(x,y,rad(heading));
-  const ex = x+Math.cos(rad(heading))*d, ey = y+Math.sin(rad(heading))*d;
+  const way = rad(RobotWorld.angle('distance')), d = castRay(x,y,way);
+  const ex = x+Math.cos(way)*d, ey = y+Math.sin(way)*d;
   ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(ex,ey);
   ctx.strokeStyle='rgba(10,100,130,0.75)'; ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
   ctx.beginPath(); ctx.arc(ex,ey,3,0,7); ctx.fillStyle='#0a6482'; ctx.fill();
@@ -505,7 +529,7 @@ function drawSensorRay() {
 ══════════════════════════════════════════════════════════════════ */
 function castRay(ox,oy,angle,maxDist=W){
   const dx=Math.cos(angle), dy=Math.sin(angle);
-  for (let t=ROBOT_R; t<maxDist; t+=2){ if (hitsWall(ox+dx*t, oy+dy*t)) return t-ROBOT_R; }
+  for (let t=ROBOT_R; t<maxDist; t+=2){ if (hitsWall(ox+dx*t, oy+dy*t) || RobotWorld.hits(ox+dx*t, oy+dy*t)) return t-ROBOT_R; }
   return maxDist-ROBOT_R;
 }
 function hitsWall(px,py){ return walls.some(w=> px>=w.x&&px<=w.x+w.w&&py>=w.y&&py<=w.y+w.h); }
@@ -530,24 +554,36 @@ function getColourAt(px,py){
   if (onLine(px,py)) return { name:'black', css:'#111827' };
   return { name:null, css:'#c8c2a8' };
 }
-function frontSensorPoint(){
-  const {x,y,heading}=base; const r=ROBOT_R-2;
-  return { x:x+Math.cos(rad(heading))*r, y:y+Math.sin(rad(heading))*r };
+// part: 'colour' or 'colour2'. Where they sit is chosen in the workshop; on the free-play mats there is one, at the front.
+function sensedColour(part){
+  const o = RobotWorld.inFront(part); if (o && o.colour) return { name:o.colour, css:COLOUR_CSS[o.colour]||'#888' };
+  const p = RobotWorld.eyeAt(part); return getColourAt(p.x,p.y);
 }
+// The sensor lights up a spot of about 4 cm. On the edge of a line it covers some black and some white, so the light is in between.
+const SPOT = 9;
+function sensedReflection(part){
+  const p = RobotWorld.eyeAt(part), o = RobotWorld.inFront(part); if (o && o.colour) return 55;
+  const c = getColourAt(p.x,p.y).name, floor = c && c!=='black' && c!=='white' ? 55 : c==='black' && !onLine(p.x,p.y) ? 8 : 95;
+  let out = Infinity;                                  // how far outside the nearest line, less than 0 is on it
+  for (const l of lines) for (let i=1;i<l.path.length;i++) out = Math.min(out, distToSeg(p.x,p.y,l.path[i-1],l.path[i]) - l.width/2);
+  return RobotWorld.lit(Math.round(8 + (floor-8)*Math.max(0, Math.min(1, 0.5 + out/(2*SPOT)))));
+}
+const readDistanceCm = () => castRay(base.x,base.y,rad(RobotWorld.angle('distance')))/PX_PER_CM;
+const readForce = () => forcePressed || RobotWorld.touching();
 
 function updateSensorDisplay() {
   const {x,y,heading}=base;
-  const distCm = Math.round(castRay(x,y,rad(heading))/PX_PER_CM);
+  const distCm = Math.round(readDistanceCm());
+  if (RobotWorld.on) RobotWorld.onChange?.();
   document.getElementById('sDist').textContent = distCm + ' cm';
   document.getElementById('sDistBar').style.width = Math.min(100, distCm/1.4) + '%';
-  const fp = frontSensorPoint(); const col = getColourAt(fp.x,fp.y);
+  const fp = RobotWorld.eyeAt(), col = getColourAt(fp.x,fp.y);
   document.getElementById('sColour').textContent = col.name || 'none';
   document.getElementById('sColour').style.color = col.name ? 'var(--tx)' : 'var(--muted)';
-  const refl = onLine(fp.x,fp.y) || col.name==='black' ? 8 : (col.name===null || col.name==='white' ? 95 : 55);
-  document.getElementById('sReflect').textContent = refl;
+  document.getElementById('sReflect').textContent = sensedReflection();
   document.getElementById('sForce').textContent = forcePressed ? 'pressed' : 'released';
   document.getElementById('sForce').style.color = forcePressed ? 'var(--tx)' : 'var(--muted)';
-  document.getElementById('sMotorF').textContent = Math.round(motorF.pos)+'°';
+  document.getElementById('sMotorF').textContent = Math.round(RobotWorld.motor('F').pos)+'°';
   let yaw = Math.round(((heading - base.startHeading) % 360 + 540) % 360 - 180);
   document.getElementById('stYaw').textContent = yaw;
   document.getElementById('stX').textContent = Math.round((x-startPose.x)/PX_PER_CM);
@@ -557,42 +593,68 @@ function updateSensorDisplay() {
 /* ══════════════════════════════════════════════════════════════════
    ANIMATION HELPERS
 ══════════════════════════════════════════════════════════════════ */
-function frameDelay(){ return simSpeed==='fast' ? new Promise(r=>setTimeout(r,0)) : new Promise(r=>requestAnimationFrame(r)); }
+// Every step of the simulator is 1/60 s of robot time, on every screen and at both speeds, so a program does the same at Slow and Fast.
+let simT = 0, paceT = 0, paceNow = 0, lastRead = -1, sleepLeft = 0;
+const nextFrame = () => new Promise(r=>requestAnimationFrame(r));
+async function tick(){
+  checkAbort();
+  simT += 1/60;
+  if (RobotWorld.on) RobotWorld.step(simT);
+  if (simSpeed==='fast'){
+    if (Math.round(simT*60)%12===0){ draw(); updateSensorDisplay(); await new Promise(r=>setTimeout(r,0)); }
+    paceT = 0; return;
+  }
+  const now = performance.now();
+  if (!paceT || Math.abs((simT-paceT)*1000 - (now-paceNow)) > 200){ paceT = simT; paceNow = now; }   // the tab was away: start again from here
+  if ((simT-paceT)*1000 < now-paceNow) return;
+  draw(); updateSensorDisplay();
+  do { await nextFrame(); checkAbort(); } while ((simT-paceT)*1000 > performance.now()-paceNow);
+}
+// While the robot drives, reading a sensor takes a moment too. Without it "repeat until red" would never let the robot move.
+async function sense(read){
+  if (base.continuous && lastRead===simT){ integrateContinuous(); await tick(); }
+  lastRead = simT;
+  return read();
+}
 function checkAbort(){ if (simAbort) throw new SpikePython.PyError('stopped'); }
 
 // integrate one differential step of wheel travel (px)
 function stepBase(dL, dR){
+  if (RobotWorld.on) dR *= 1 - (RobotWorld.level.weak || 0);   // a task may have a weak right wheel
   const dc = (dL + dR)/2;
   const dTheta = (dL - dR)/WHEEL_BASE;            // radians, +ve = clockwise (right)
   const midH = rad(base.heading) + dTheta/2;
   const nx = base.x + dc*Math.cos(midH);
   const ny = base.y + dc*Math.sin(midH);
-  if (robotHitsWall(nx,ny)) return false;         // blocked
-  base.x = nx; base.y = ny;
-  base.heading = (base.heading + dTheta*180/Math.PI) % 360;
+  if (robotHitsWall(nx,ny)){ RobotWorld.square(dc); return false; }   // blocked
+  const nh = (base.heading + dTheta*180/Math.PI) % 360;
+  if (RobotWorld.on && !RobotWorld.push(nx,ny,nh)) return false;   // something is stuck against the wall
+  base.x = nx; base.y = ny; base.heading = nh;
   return true;
 }
+
+// px of the faster wheel in one step. Tasks and missions drive at the speed of a real SPIKE; the free-play mats at double that.
+const stepSize = () => RobotWorld.on ? Math.max(0.5, base.speed*0.045) : Math.max(1.2, base.speed*0.09);
 
 // Blocking move: wheels travel dLtot / dRtot px, animated
 async function driveWheels(dLtot, dRtot){
   const maxTravel = Math.max(Math.abs(dLtot), Math.abs(dRtot));
   if (maxTravel < 0.01) return;
-  const perFrame = Math.max(1.2, base.speed * 0.09);      // px of the faster wheel per frame
+  const perFrame = stepSize();
   const steps = Math.max(1, Math.ceil(maxTravel / perFrame));
   const sL = dLtot/steps, sR = dRtot/steps;
   for (let i=0;i<steps;i++){
     checkAbort();
-    if (!stepBase(sL, sR)){ addLog('⚠ Bumped a wall — base stopped.', 'err'); break; }
-    draw(); updateSensorDisplay();
-    await frameDelay();
+    if (!stepBase(sL, sR)){ if (RobotWorld.maySquare()){ await tick(); continue; } addLog('⚠ Bumped a wall — base stopped.', 'err'); RobotWorld.crash(); break; }
+    await tick();
   }
 }
 
 // Continuous driving integrated during any wait
 function integrateContinuous(){
   if (!base.continuous) return;
-  const per = Math.max(1.2, base.speed*0.09);
-  stepBase(base.continuous.vL*per, base.continuous.vR*per);
+  const per = stepSize();
+  if (!stepBase(base.continuous.vL*per, base.continuous.vR*per)) RobotWorld.leaning(Math.sign(base.continuous.vL + base.continuous.vR));
 }
 
 function amountToPx(amount, unit){
@@ -697,14 +759,8 @@ function colOf(rows,c){ return rows.map(r=> r[c]==='1'?1:0); }
    TIMING
 ══════════════════════════════════════════════════════════════════ */
 async function sleepMs(ms){
-  const factor = simSpeed==='fast' ? 0.06 : 1;
-  const end = performance.now() + ms*factor;
-  while (performance.now() < end){
-    checkAbort();
-    integrateContinuous();
-    draw(); updateSensorDisplay();
-    await frameDelay();
-  }
+  sleepLeft += ms*60/1000;
+  while (sleepLeft >= 1){ sleepLeft--; integrateContinuous(); await tick(); }
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -724,9 +780,9 @@ function noteToFreq(n){ return 440 * Math.pow(2, (n-69)/12); }
 
 function makeLightMatrix(){
   return {
-    show_image: (name)=>{ const img = MATRIX_IMAGES[name] || MATRIX_IMAGES.SQUARE; setImage(img); },
+    show_image: (name)=>{ const img = MATRIX_IMAGES[name] || MATRIX_IMAGES.SQUARE; RobotWorld.note('image',name); setImage(img); },
     show: (name)=>{ const img = MATRIX_IMAGES[name] || MATRIX_IMAGES.SQUARE; setImage(img); },
-    write: async (text)=>{ await scrollText(text); },
+    write: async (text)=>{ RobotWorld.note('text',String(text)); await scrollText(text); },
     set_pixel: (x,y,brightness)=>{ if(x>=0&&x<5&&y>=0&&y<5){ matrixBrightness[y*5+x]=Math.max(0,Math.min(9, brightness===undefined?9:brightness)); renderMatrix(); } },
     off: ()=> matrixOff(),
   };
@@ -745,14 +801,14 @@ function makePrimeHub(){
     left_button: makeButton('left'),
     right_button: makeButton('right'),
     speaker: {
-      beep: async (note, seconds)=>{ beep(noteToFreq(note===undefined?60:note), seconds===undefined?0.5:seconds); await sleepMs((seconds===undefined?0.5:seconds)*1000); },
+      beep: async (note, seconds)=>{ RobotWorld.beeped(); beep(noteToFreq(note===undefined?60:note), seconds===undefined?0.5:seconds); await sleepMs((seconds===undefined?0.5:seconds)*1000); },
       start_beep: (note)=> beep(noteToFreq(note===undefined?60:note), 2),
       stop: ()=>{},
       play_sound: async (name)=>{ beep(600,0.25); await sleepMs(250); },
       set_volume: ()=>{},
     },
     status_light: {
-      on: (colour)=>{ statusColour = colour || 'white'; renderStatus(); },
+      on: (colour)=>{ statusColour = colour || 'white'; RobotWorld.note('light',statusColour); renderStatus(); },
       off: ()=>{ statusColour = 'black'; renderStatus(); },
     },
     motion_sensor: {
@@ -766,6 +822,7 @@ function makePrimeHub(){
   };
 }
 function makeMotorPair(left, right){
+  RobotWorld.needWheels(left, right);
   const api = {
     move: async (amount, unit='cm', steering=0, kw)=>{
       if (kw===undefined && typeof steering==='object'){ kw=steering; steering=0; }
@@ -809,58 +866,63 @@ function makeMotorPair(left, right){
   };
   return api;
 }
+const until = async (test)=>{ while (!test()) await sleepMs(30); };
 function makeColorSensor(port){
+  RobotWorld.need(port, 'colour');
+  const part = RobotWorld.on ? RobotWorld.build.ports[String(port).toUpperCase()] : 'colour', colour = ()=> sensedColour(part).name;
   return {
-    get_color: ()=>{ const c=getColourAt(...ptArr(frontSensorPoint())); return c.name; },
-    get_reflected_light: ()=>{ const fp=frontSensorPoint(); return onLine(fp.x,fp.y)||getColourAt(fp.x,fp.y).name==='black'?8:(getColourAt(fp.x,fp.y).name?55:95); },
+    get_color: ()=> sense(colour),
+    get_reflected_light: ()=> sense(()=> sensedReflection(part)),
     get_ambient_light: ()=> 0,
     get_rgb_intensity: ()=> [0,0,0,0],
-    wait_until_color: async (colour)=>{ while(getColourAt(...ptArr(frontSensorPoint())).name!==colour){ await sleepMs(30); } },
-    wait_for_new_color: async ()=>{ const start=getColourAt(...ptArr(frontSensorPoint())).name; while(getColourAt(...ptArr(frontSensorPoint())).name===start){ await sleepMs(30);} return getColourAt(...ptArr(frontSensorPoint())).name; },
+    wait_until_color: (c)=> until(()=> colour()===c),
+    wait_for_new_color: async ()=>{ const start = colour(); await until(()=> colour()!==start); return colour(); },
   };
 }
-function ptArr(p){ return [p.x, p.y]; }
 function makeDistanceSensor(port){
+  RobotWorld.need(port, 'distance');
   return {
-    get_distance_cm: (short_range)=>{ const d=Math.round(castRay(base.x,base.y,rad(base.heading))/PX_PER_CM); return d>=200?null:d; },
-    get_distance_percentage: ()=>{ const d=castRay(base.x,base.y,rad(base.heading))/PX_PER_CM; return Math.min(100, Math.round(d/2)); },
-    wait_for_distance_closer_than: async (cm)=>{ while(true){ const d=castRay(base.x,base.y,rad(base.heading))/PX_PER_CM; if (d<cm) break; await sleepMs(30);} },
-    wait_for_distance_farther_than: async (cm)=>{ while(true){ const d=castRay(base.x,base.y,rad(base.heading))/PX_PER_CM; if (d>cm) break; await sleepMs(30);} },
+    get_distance_cm: ()=> sense(()=>{ const d = Math.round(readDistanceCm()); return d>=200?null:d; }),
+    get_distance_percentage: ()=> sense(()=> Math.min(100, Math.round(readDistanceCm()/2))),
+    wait_for_distance_closer_than: (cm)=> until(()=> readDistanceCm()<cm),
+    wait_for_distance_farther_than: (cm)=> until(()=> readDistanceCm()>cm),
     light_up: ()=>{}, light_up_all: ()=>{},
   };
 }
 function makeForceSensor(port){
+  RobotWorld.need(port, 'force');
   return {
-    is_pressed: ()=> forcePressed,
-    get_force_newton: ()=> forcePressed ? 10 : 0,
-    get_force_percentage: ()=> forcePressed ? 100 : 0,
-    wait_until_pressed: async ()=>{ while(!forcePressed){ await sleepMs(30); } },
-    wait_until_released: async ()=>{ while(forcePressed){ await sleepMs(30); } },
+    is_pressed: ()=> sense(readForce),
+    get_force_newton: ()=> sense(()=> readForce() ? 10 : 0),
+    get_force_percentage: ()=> sense(()=> readForce() ? 100 : 0),
+    wait_until_pressed: ()=> until(readForce),
+    wait_until_released: ()=> until(()=> !readForce()),
   };
 }
 function makeMotor(port){
+  RobotWorld.need(port, 'motor');
+  const m = RobotWorld.motor(port);
+  const rate = (speed)=> Math.max(-20, Math.min(20, speed*0.16));       // degrees in one step
+  const turn = async (degrees, speed)=>{
+    const steps = Math.max(1, Math.ceil(Math.abs(degrees)/Math.max(0.5, Math.abs(rate(speed)))));
+    m.vel = 0;
+    const by = degrees/steps*(speed<0?-1:1);
+    for (let i=0;i<steps;i++){ RobotWorld.turnMotor(m, by); integrateContinuous(); await tick(); }
+  };
+  let usual = 50;
   return {
-    run_for_degrees: async (degrees, speed=50)=>{ await spinMotor(degrees, speed); },
-    run_for_rotations: async (rot, speed=50)=>{ await spinMotor(rot*360, speed); },
-    run_for_seconds: async (sec, speed=50)=>{ await spinMotorTime(sec, speed); },
-    run_to_position: async (deg, direction, speed=50)=>{ const delta = deg - (motorF.pos%360); await spinMotor(delta, speed); },
-    start: (speed=50)=>{},
-    stop: ()=>{},
-    set_default_speed: ()=>{},
-    get_position: ()=> Math.round(motorF.pos%360),
-    get_degrees_counted: ()=> Math.round(motorF.pos),
-    reset_degrees_counted: ()=>{ motorF.pos=0; },
+    run_for_degrees: (degrees, speed=usual)=> turn(degrees, speed),
+    run_for_rotations: (rot, speed=usual)=> turn(rot*360, speed),
+    run_for_seconds: (sec, speed=usual)=> turn(sec*60*Math.abs(rate(speed)), speed),
+    run_to_position: (deg, direction, speed=usual)=> turn(deg - (m.pos%360), Math.abs(speed)),
+    start: (speed=usual)=>{ m.vel = rate(speed); },
+    stop: ()=>{ m.vel = 0; },
+    set_default_speed: (speed)=>{ usual = speed; },
+    get_position: ()=> Math.round(m.pos%360),
+    get_degrees_counted: ()=> Math.round(m.pos),
+    reset_degrees_counted: ()=>{ m.pos = 0; },
     set_stop_action: ()=>{},
   };
-}
-async function spinMotor(degrees, speed){
-  const steps = Math.max(1, Math.round(Math.abs(degrees)/ (simSpeed==='fast'?90:8)));
-  const per = degrees/steps;
-  for (let i=0;i<steps;i++){ checkAbort(); motorF.pos += per; integrateContinuous(); draw(); updateSensorDisplay(); await frameDelay(); }
-}
-async function spinMotorTime(sec, speed){
-  const end = performance.now() + sec*1000*(simSpeed==='fast'?0.06:1);
-  while (performance.now()<end){ checkAbort(); motorF.pos += speed*0.1; integrateContinuous(); draw(); updateSensorDisplay(); await frameDelay(); }
 }
 
 // spike.control helpers
@@ -874,8 +936,8 @@ async function wait_until(fn){
   }
 }
 function makeTimer(){
-  let start = performance.now();
-  return { reset: ()=>{ start = performance.now(); }, now: ()=> (performance.now()-start)/1000 };
+  let start = simT;
+  return { reset: ()=>{ start = simT; }, now: ()=> sense(()=> simT-start) };
 }
 
 function buildModules(){
@@ -933,7 +995,7 @@ async function runCode(){
   resetBase(); matrixOff(); statusColour='white'; renderStatus();
   buttons={left:false,right:false,center:false}; forcePressed=false;
   document.getElementById('forceBtn').classList.remove('on');
-  simAbort=false; simRunning=true;
+  simAbort=false; simRunning=true; simT=0; paceT=0; sleepLeft=0; lastRead=-1;
   document.getElementById('btnRun').textContent='Stop';
   setStatus('running','Program running…');
   draw(); updateSensorDisplay();
@@ -942,12 +1004,13 @@ async function runCode(){
   try {
     const res = await SpikePython.run(source, {
       modules: buildModules(),
-      onOutput: (t)=> addLog(t, 'out'),
+      onOutput: (t)=>{ RobotWorld.note('text',String(t)); addLog(t, 'out'); },
       shouldStop: ()=> simAbort,
     });
     base.continuous=null;
-    if (res && res.stopped || simAbort){ addLog('⏹ Stopped.', 'info'); setStatus('','Stopped'); }
+    if (res && res.stopped || simAbort){ addLog('⏹ Stopped.', 'info'); setStatus('','Stopped'); RobotWorld.finish('stopped'); }
     else {
+      RobotWorld.finish('done');
       addLog('✓ Program finished.', 'ok'); setStatus('done','Program finished');
       window.MagicLabProgress?.track(window.ML_TOOLS?.SPIKE_SPELLCASTER || 'spike-spellcaster', 'code_run', {
         metadata: { mission: currentMission, mode: currentMode }
@@ -955,7 +1018,8 @@ async function runCode(){
     }
   } catch(e){
     base.continuous=null;
-    if (simAbort){ addLog('⏹ Stopped.', 'info'); setStatus('','Stopped'); }
+    if (RobotWorld.timeUp){ addLog('⏹ Time is up.', 'info'); setStatus('done','Time is up'); RobotWorld.finish('time'); }
+    else if (simAbort){ addLog('⏹ Stopped.', 'info'); setStatus('','Stopped'); RobotWorld.finish('stopped'); }
     else { addLog('✗ '+e.message, 'err'); setStatus('error', e.message); }
   }
   simRunning=false; simAbort=false;
@@ -964,7 +1028,7 @@ async function runCode(){
 }
 
 function resetSim(){
-  simAbort = true;
+  simAbort = true; RobotWorld.cancelled = true;
   setTimeout(()=>{
     simRunning=false; simAbort=false;
     resetBase(); matrixOff(); statusColour='white'; renderStatus();
@@ -1473,7 +1537,7 @@ function showHubUnsupported(){
 function saveProgram(){
   const name = (document.getElementById('filenameInput')?.value||'spike-program').trim()||'spike-program';
   const data = {
-    type:'spike-spellcaster-program', version:1, filename:name, mode:currentMode, mission:currentMission,
+    type:'spike-spellcaster-program', version:1, filename:name, mode:currentMode, mission:currentMission, build:RobotWorld.on?RobotWorld.build:undefined,
     python: document.getElementById('codeInput').value,
     blocksXml: blocklyWorkspace ? Blockly.Xml.domToText(Blockly.Xml.workspaceToDom(blocklyWorkspace)) : null,
   };
@@ -1493,7 +1557,7 @@ function loadProgramFromFile(ev){
       // Accept files saved under the tool's former name too.
       if (data.type!=='spike-spellcaster-program' && data.type!=='spike-sorcerer-program')
         throw new Error('not a Spike Spellcaster file');
-      if (data.mission && data.mission!==currentMission) loadMission(data.mission);
+      if (data.mission && (data.mission!==currentMission || data.build)) loadMission(data.mission, data.build);
       if (typeof data.python==='string') document.getElementById('codeInput').value = data.python;
       if (data.blocksXml){ initBlockly(); Blockly.Xml.clearWorkspaceAndLoadFromXml(Blockly.utils.xml.textToDom(data.blocksXml), blocklyWorkspace); }
       setMode(data.mode==='py'?'py':'blocks');
@@ -1521,22 +1585,46 @@ arm = Motor('F')
 `;
 
 // Blocks in the SIMULATOR use the classic `spike` API plus these helpers.
-const SIM_BLOCK_PREAMBLE = PREAMBLE + `
-# ── Accuracy helpers (idealised in the simulator) ──
-def turn_to(target):
+function simBlockPreamble(left, right, body){
+  const used = [...new Set((body||'').match(/\b(?:color|distance|force|motor)_[A-F]\b/g) || [])].sort();
+  const make = { color:'ColorSensor', distance:'DistanceSensor', force:'ForceSensor', motor:'Motor' };
+  const parts = used.map(n => `${n} = ${make[n.slice(0,-2)]}('${n.slice(-1)}')\n`).join('');
+  return `from spike import PrimeHub, Motor, MotorPair, ColorSensor, DistanceSensor, ForceSensor
+from spike.control import wait_for_seconds, wait_until
+import math, random
+
+hub = PrimeHub()
+motor_pair = MotorPair('${left}', '${right}')
+${parts}`+ SIM_HELPERS;
+}
+const SIM_HELPERS = `
+# ── Accuracy helpers: they check the gyro while the robot drives ──
+def off_by(target):
     err = target - hub.motion_sensor.get_yaw_angle()
-    if err > 0:
-        motor_pair.move(err, 'degrees', steering=100)
-    elif err < 0:
-        motor_pair.move(-err, 'degrees', steering=-100)
+    while err > 180:
+        err = err - 360
+    while err < -180:
+        err = err + 360
+    return err
+
+def turn_to(target):
+    for _i in range(5):
+        err = off_by(target)
+        if err > 0:
+            motor_pair.move(err, 'degrees', steering=100)
+        elif err < 0:
+            motor_pair.move(-err, 'degrees', steering=-100)
 
 def drive_straight_cm(cm):
-    motor_pair.move(cm)
+    target = hub.motion_sensor.get_yaw_angle()
+    for _i in range(int(cm)):
+        motor_pair.move(1, 'cm', steering=max(-40, min(40, off_by(target) * 4)))
+    motor_pair.move(cm - int(cm))
 
-def follow_line(seconds):
+def follow_line(seconds, sensor):
     steps = int(seconds * 20)
     for _i in range(steps):
-        error = color_sensor.get_reflected_light() - 50
+        error = sensor.get_reflected_light() - 50
         motor_pair.start(steering=int(error), speed=30)
         wait_for_seconds(0.05)
     motor_pair.stop()
@@ -1551,6 +1639,7 @@ function hubBlockPreamble(leftPort, rightPort, body){
     'from hub import port, motion_sensor, light_matrix',
     'import runloop, utime, motor, motor_pair, color_sensor, distance_sensor, force_sensor',
   ];
+  if (/== color\./.test(body)) imports.push('import color');
   if (/\bbutton\./.test(body)) imports.splice(1, 0, 'from hub import button');
   return `# Auto-generated from blocks for a real SPIKE Prime hub (firmware v3 · SPIKE 3 API).
 ${imports.join('\n')}
@@ -1693,7 +1782,7 @@ const ssAutosave = WorkAutosave.init({
   key: 'spike-spellcaster',
   getState: () => ({
     mode: currentMode,
-    mission: currentMission,
+    mission: currentMission, build: RobotWorld.on ? RobotWorld.build : undefined,
     python: document.getElementById('codeInput').value,
     blocksXml: blocklyWorkspace ? Blockly.Xml.domToText(Blockly.Xml.workspaceToDom(blocklyWorkspace)) : null,
   }),
@@ -1704,7 +1793,7 @@ const ssAutosave = WorkAutosave.init({
   },
   restore: (data) => {
     // Always load the mission: at page load nothing has been drawn yet, even for the default one.
-    loadMission(data.mission || currentMission);
+    loadMission(data.mission || currentMission, data.build);
     if (typeof data.python === 'string') document.getElementById('codeInput').value = data.python;
     if (data.blocksXml) {
       initBlockly();
@@ -1752,6 +1841,9 @@ function initBlockly(){
         {type:'field_number',name:'STEER',value:0,min:-100,max:100},
         {type:'field_number',name:'SPD',value:50,min:1,max:100}],
       previousStatement:null,nextStatement:null, colour:210, tooltip:'Drive continuously until stopped.' },
+    { type:'sp_steer_by', message0:'start driving, steer by %1 at speed %2', args0:[
+        {type:'input_value',name:'STEER',check:'Number'},{type:'field_number',name:'SPD',value:30,min:1,max:100}],
+      inputsInline:true, previousStatement:null,nextStatement:null, colour:210, tooltip:'Drive and steer by a number that you work out: less than 0 is left, more than 0 is right.' },
     { type:'sp_stop', message0:'stop driving',
       previousStatement:null,nextStatement:null, colour:210, tooltip:'Stop the driving base.' },
     { type:'sp_motor', message0:'run motor %1 for %2 degrees at speed %3', args0:[
@@ -1780,6 +1872,14 @@ function initBlockly(){
     { type:'sp_distance', message0:'distance %1 (cm)',
       args0:[{type:'field_dropdown',name:'PORT',options:[['D','D'],['A','A'],['B','B'],['C','C'],['E','E'],['F','F']]}],
       output:'Number', colour:120, tooltip:'Distance ahead in cm.' },
+    { type:'sp_tool', message0:'attachment %1 %2', args0:[
+        {type:'field_dropdown',name:'PORT',options:[['F','F'],['A','A'],['B','B'],['C','C'],['D','D'],['E','E']]},
+        {type:'field_dropdown',name:'DO',options:[['close gripper','90 1'],['open gripper','-90 1'],['raise forks','90 2'],['lower forks','-90 2'],['swing arm out','90 3'],['swing arm back','-90 3']]}],
+      previousStatement:null,nextStatement:null, colour:210, tooltip:'Move an attachment a quarter turn. Choose the port its motor is plugged into.' },
+    { type:'sp_is_colour', message0:'colour %1 is %2 ?', args0:[
+        {type:'field_dropdown',name:'PORT',options:[['C','C'],['A','A'],['B','B'],['D','D'],['E','E'],['F','F']]},
+        {type:'field_dropdown',name:'COL',options:[['red','red'],['blue','blue'],['green','green'],['yellow','yellow'],['black','black']]}],
+      output:'Boolean', colour:120, tooltip:'Does the colour sensor see this colour?' },
     { type:'sp_colour', message0:'colour %1',
       args0:[{type:'field_dropdown',name:'PORT',options:[['C','C'],['A','A'],['B','B'],['D','D'],['E','E'],['F','F']]}],
       output:'String', colour:120, tooltip:'Colour under the sensor.' },
@@ -1840,7 +1940,7 @@ function initBlockly(){
     const steer=b.getFieldValue('STEER'), cm=b.getFieldValue('CM'), spd=b.getFieldValue('SPD');
     return onHub()
       ? `await motor_pair.move_for_degrees(motor_pair.PAIR_1, int(${cm}/WHEEL_CIRC_CM*360), ${steer}, velocity=${spd}*10)\n`
-      : `motor_pair.move(${cm}, 'cm', steering=${steer})\n`;
+      : `motor_pair.move(${cm}, 'cm', steering=${steer}, speed=${spd})\n`;
   };
   P.forBlock['sp_start'] = b => {
     const steer=b.getFieldValue('STEER'), spd=b.getFieldValue('SPD');
@@ -1848,13 +1948,27 @@ function initBlockly(){
       ? `motor_pair.move(motor_pair.PAIR_1, ${steer}, velocity=${spd}*10)\n`
       : `motor_pair.start(steering=${steer}, speed=${spd})\n`;
   };
+  P.forBlock['sp_steer_by'] = b => {
+    const by = P.valueToCode(b,'STEER',P.ORDER_NONE)||'0', spd = b.getFieldValue('SPD');
+    return onHub()
+      ? `motor_pair.move(motor_pair.PAIR_1, max(-100, min(100, int(${by}))), velocity=${spd}*10)\n`
+      : `motor_pair.start(steering=max(-100, min(100, ${by})), speed=${spd})\n`;
+  };
   P.forBlock['sp_stop'] = () => onHub() ? `motor_pair.stop(motor_pair.PAIR_1)\n` : `motor_pair.stop()\n`;
   P.forBlock['sp_on_start'] = () => '';   // entry point; the stack below it is the program
   P.forBlock['sp_motor'] = b => {
     const pt=b.getFieldValue('PORT'), deg=b.getFieldValue('DEG'), spd=b.getFieldValue('SPD');
     return onHub()
       ? `await motor.run_for_degrees(port.${pt}, ${deg}, ${spd}*10)\n`
-      : `arm.run_for_degrees(${deg}, ${spd})\n`;
+      : `motor_${pt}.run_for_degrees(${deg}, ${spd})\n`;
+  };
+  P.forBlock['sp_tool'] = b => {
+    const pt=b.getFieldValue('PORT'), deg=b.getFieldValue('DO').split(' ')[0];
+    return onHub() ? `await motor.run_for_degrees(port.${pt}, ${deg}, 500)\n` : `motor_${pt}.run_for_degrees(${deg})\n`;
+  };
+  P.forBlock['sp_is_colour'] = b => {
+    const pt=b.getFieldValue('PORT'), c=b.getFieldValue('COL');
+    return onHub() ? [`(color_sensor.color(port.${pt}) == color.${c.toUpperCase()})`, ORDER_ATOM] : [`(color_${pt}.get_color() == '${c}')`, ORDER_ATOM];
   };
   P.forBlock['sp_show_image'] = b => {
     const img=b.getFieldValue('IMG');
@@ -1875,16 +1989,16 @@ function initBlockly(){
     : `hub.speaker.beep(${b.getFieldValue('NOTE')}, ${b.getFieldValue('SEC')})\n`;
   P.forBlock['sp_distance']   = b => onHub()
     ? [`distance_sensor.distance(port.${b.getFieldValue('PORT')})`, ORDER_ATOM]   // hub: mm, -1 = none
-    : ['distance_sensor.get_distance_cm()', ORDER_ATOM];
+    : [`distance_${b.getFieldValue('PORT')}.get_distance_cm()`, ORDER_ATOM];
   P.forBlock['sp_colour']     = b => onHub()
     ? [`color_sensor.color(port.${b.getFieldValue('PORT')})`, ORDER_ATOM]          // hub: colour constant (int)
-    : ['color_sensor.get_color()', ORDER_ATOM];
+    : [`color_${b.getFieldValue('PORT')}.get_color()`, ORDER_ATOM];
   P.forBlock['sp_reflection'] = b => onHub()
     ? [`color_sensor.reflection(port.${b.getFieldValue('PORT')})`, ORDER_ATOM]
-    : ['color_sensor.get_reflected_light()', ORDER_ATOM];
+    : [`color_${b.getFieldValue('PORT')}.get_reflected_light()`, ORDER_ATOM];
   P.forBlock['sp_force']      = b => onHub()
     ? [`force_sensor.pressed(port.${b.getFieldValue('PORT')})`, ORDER_ATOM]
-    : ['force_sensor.is_pressed()', ORDER_ATOM];
+    : [`force_${b.getFieldValue('PORT')}.is_pressed()`, ORDER_ATOM];
   P.forBlock['sp_button']     = b => {
     const btn = b.getFieldValue('BTN');
     return onHub()
@@ -1911,7 +2025,7 @@ function initBlockly(){
   P.forBlock['sp_drive_cm']    = b => onHub() ? `await drive_straight_cm(${b.getFieldValue('CM')})\n` : `drive_straight_cm(${b.getFieldValue('CM')})\n`;
   P.forBlock['sp_follow_line'] = b => onHub()
     ? `await follow_line(${b.getFieldValue('SEC')}, port.${b.getFieldValue('PORT')})\n`
-    : `follow_line(${b.getFieldValue('SEC')})\n`;
+    : `follow_line(${b.getFieldValue('SEC')}, color_${b.getFieldValue('PORT')})\n`;
   P.forBlock['sp_reset_gyro']  = () => onHub() ? `motion_sensor.reset_yaw(0)\n`                       : `hub.motion_sensor.reset_yaw_angle()\n`;
   P.forBlock['sp_gyro_yaw']    = () => onHub() ? ['yaw()', ORDER_ATOM]                                : ['hub.motion_sensor.get_yaw_angle()', ORDER_ATOM];
 
@@ -1920,7 +2034,7 @@ function initBlockly(){
       {kind:'block',type:'sp_on_start'} ]},
     { kind:'category', name:'Movement', colour:'#5b80a5', contents:[
       {kind:'block',type:'sp_move'},{kind:'block',type:'sp_turn'},{kind:'block',type:'sp_steer'},
-      {kind:'block',type:'sp_start'},{kind:'block',type:'sp_stop'},{kind:'block',type:'sp_motor'} ]},
+      {kind:'block',type:'sp_start'},{kind:'block',type:'sp_steer_by',inputs:{STEER:{shadow:{type:'math_number',fields:{NUM:0}}}}},{kind:'block',type:'sp_stop'},{kind:'block',type:'sp_tool'},{kind:'block',type:'sp_motor'} ]},
     { kind:'category', name:'Accuracy', colour:'#c08a3e', contents:[
       {kind:'block',type:'sp_turn_to'},{kind:'block',type:'sp_drive_cm'},
       {kind:'block',type:'sp_follow_line'},{kind:'block',type:'sp_reset_gyro'},{kind:'block',type:'sp_gyro_yaw'} ]},
@@ -1929,7 +2043,7 @@ function initBlockly(){
       {kind:'block',type:'sp_write', inputs:{TEXT:{block:{type:'text',fields:{TEXT:'HI'}}}}},
       {kind:'block',type:'sp_matrix_off'},{kind:'block',type:'sp_status_light'},{kind:'block',type:'sp_beep'} ]},
     { kind:'category', name:'Sensors', colour:'#5ba55b', contents:[
-      {kind:'block',type:'sp_distance'},{kind:'block',type:'sp_colour'},{kind:'block',type:'sp_reflection'},
+      {kind:'block',type:'sp_distance'},{kind:'block',type:'sp_is_colour'},{kind:'block',type:'sp_colour'},{kind:'block',type:'sp_reflection'},
       {kind:'block',type:'sp_force'},{kind:'block',type:'sp_button'},{kind:'block',type:'sp_yaw'} ]},
     { kind:'category', name:'Control', colour:'#a55ba5', contents:[
       {kind:'block',type:'sp_wait'},{kind:'block',type:'sp_wait_until'} ]},
@@ -1946,6 +2060,7 @@ function initBlockly(){
       {kind:'block',type:'math_number'},{kind:'block',type:'math_arithmetic'},
       {kind:'block',type:'math_random_int'},{kind:'block',type:'math_modulo'} ]},
     { kind:'category', name:'Variables', colour:'#ff8c1a', custom:'VARIABLE' },
+    { kind:'category', name:'My blocks', colour:'#ff6680', custom:'PROCEDURE' },
     { kind:'category', name:'Text', colour:'#ffbf00', contents:[
       {kind:'block',type:'text'},{kind:'block',type:'text_join'},{kind:'block',type:'text_print'} ]},
     { kind:'category', name:'Output', colour:'#5ba58c', contents:[ {kind:'block',type:'sp_print'} ]},
@@ -1982,9 +2097,18 @@ function loadStarterBlocks(){
   catch(e){ blocklyWorkspace.clear(); }
 }
 
+// The learner's own blocks on the hub: they wait for motors too, so they are async, and they share their variables with main()
+function hubFunctions(body){
+  const names = [...body.matchAll(/^def (\w+)\(/gm)].map(m => m[1]);
+  if (!names.length) return body;
+  const shared = [...body.matchAll(/^(\w+) = None$/gm)].map(m => m[1]);
+  names.forEach(n => { body = body.replace(new RegExp(`(^def )?\\b${n}\\(`, 'gm'), (all, def) => def ? `async def ${n}(` : `await ${n}(`); });
+  return (shared.length ? `global ${shared.join(', ')}\n` : '') + body;
+}
+
 function getCodeFromBlocks(){
   const hub = (runTarget === 'hub');
-  if (!blocklyWorkspace) return hub ? hubBlockPreamble('A','B','') : SIM_BLOCK_PREAMBLE;
+  if (!blocklyWorkspace) return hub ? hubBlockPreamble('A','B','') : simBlockPreamble('A','B','');
   const body = Blockly.Python.workspaceToCode(blocklyWorkspace);
   // Drive ports from the "when program starts" block, if the student added one
   let left = 'A', right = 'B';
@@ -1992,11 +2116,11 @@ function getCodeFromBlocks(){
   if (hat){ left = hat.getFieldValue('LEFT') || 'A'; right = hat.getFieldValue('RIGHT') || 'B'; }
   if (hub){
     // Wrap the generated statements inside `async def main():` (SPIKE 3 is async)
-    const indented = body.split('\n').map(l => l.length ? '    ' + l : l).join('\n');
+    const indented = hubFunctions(body).split('\n').map(l => l.length ? '    ' + l : l).join('\n');
     const mainBody = body.trim().length ? indented : '    pass';
     return hubBlockPreamble(left, right, body) + '\nasync def main():\n' + mainBody + '\nrunloop.run(main())\n';
   }
-  return SIM_BLOCK_PREAMBLE + '\n' + body;
+  return simBlockPreamble(left, right, body) + '\n' + body;
 }
 
 function setMode(mode){
@@ -2049,7 +2173,9 @@ const STARTER_BLOCKS = `<xml>
 
 // wrap loadMission to also refresh starter Python
 const _origLoadMission = loadMission;
-window.loadMission = function(id){
+window.loadMission = function(id, build){
+  if (ADVENTURE.byId[id]) return RobotWorld.load(ADVENTURE.byId[id], build);
+  RobotWorld.leave();
   _origLoadMission(id);
   document.getElementById('codeInput').value = STARTERS[id] || STARTERS.free;
 };
@@ -2087,6 +2213,9 @@ if (ssAutosave.tryRestore()) {
 
 try { window.lucide && window.lucide.createIcons(); } catch(_) {}
 </script>
+  <script src="adventure.js"></script>
+<script src="follow-sim.js"></script>
+<script src="lessons.js"></script>
   <script src="/contact-button.js" defer></script>
 <script src="/assets/ml-bar.js" defer></script>
 </body>
