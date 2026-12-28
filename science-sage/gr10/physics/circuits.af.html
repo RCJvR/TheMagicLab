@@ -247,10 +247,24 @@
     <p>Eenheid: Ohm (Ω). 'n Ammeter word in <strong>serie</strong> gekoppel om stroom te meet. 'n Weerstand se weerstandswaarde hang af van: materiaal, lengte (langer → meer R), deursnee-oppervlakte (dikker → minder R), en temperatuur.</p>
 
     <h2>Wet van Ohm</h2>
+    <p><strong>Dit is Graad 11-werk in KABV.</strong> Dit is hier as 'n voorskou.</p>
     <p>Vir 'n <strong>ohmiese geleier</strong> by konstante temperatuur is die stroom daardeur direk eweredig aan die spanning daaroor:</p>
     <div class="formula">V = I × R</div>
     <p>Die V–I-grafiek van 'n ohmiese geleier is 'n reguit lyn deur die oorsprong. Die gradiënt is gelyk aan die weerstand.</p>
     <p><strong>Nie-ohmiese geleiers</strong> (bv. gloeilamp-filament) lewer nie 'n reguit V–I-lyn nie, want soos temperatuur toeneem, neem weerstand toe — die grafiek krom.</p>
+    <div style="max-width:440px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 260" style="width:100%;height:auto;display:block" role="img" aria-label="Grafiek van spanning teen stroom: 'n reguit lyn deur die oorsprong vir 'n vaste resistor en 'n kurwe wat steiler word vir 'n gloeilamp" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="50" y1="210" x2="377.8" y2="210.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(385 210) rotate(0)"/>
+        <line x1="50" y1="210" x2="50.0" y2="47.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(50 40) rotate(-90)"/>
+        <text x="385" y="232" text-anchor="end">I (A)</text>
+        <text x="46" y="32">V (V)</text>
+        <text x="40" y="224" text-anchor="end">0</text>
+        <line x1="50" y1="210" x2="300.0" y2="60.0" stroke="#22c55e" stroke-width="3"/>
+        <path d="M50 210 C130 195 190 160 215 55" fill="none" stroke="#fb923c" stroke-width="3"/>
+        <text x="306" y="66">Vaste resistor</text>
+        <text x="203" y="62" text-anchor="end">Gloeilamp</text>
+      </svg>
+    </div>
 
     <h2>Stroombaansimbole</h2>
     <p>Sleutelsimbole wat in stroombaandiagramme gebruik word:</p>
@@ -282,16 +296,57 @@
       <li>Resiproke weerstand: 1/R<sub>totaal</sub> = 1/R₁ + 1/R₂ + ...</li>
     </ul>
     <div class="callout"><strong>Let wel:</strong> Die byvoeging van meer parallelle takke verminder die totale weerstand en verhoog die totale stroom wat van die battery getrek word.</div>
+    <p><strong>Serie en parallel saam:</strong> bereken eers die parallelle deel en tel dan die seriedeel by.</p>
+    <div style="max-width:440px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 220" style="width:100%;height:auto;display:block" role="img" aria-label="Stroombaan: 'n 16 V-battery, 'n ammeter en 'n 5 ohm-resistor in serie met 'n 12 ohm- en 'n 4 ohm-resistor in parallel" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="60" y1="45" x2="60" y2="105" stroke="currentColor" stroke-width="2"/>
+        <line x1="45" y1="105" x2="75" y2="105" stroke="currentColor" stroke-width="2"/>
+        <line x1="53" y1="115" x2="67" y2="115" stroke="currentColor" stroke-width="5"/>
+        <line x1="60" y1="115" x2="60" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="60" y1="45" x2="360" y2="45" stroke="currentColor" stroke-width="2"/>
+        <line x1="60" y1="205" x2="250" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="360" y1="205" x2="250" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="360" y1="45" x2="360" y2="70" stroke="currentColor" stroke-width="2"/>
+        <line x1="360" y1="180" x2="360" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="320" y1="70" x2="400" y2="70" stroke="currentColor" stroke-width="2"/>
+        <line x1="320" y1="180" x2="400" y2="180" stroke="currentColor" stroke-width="2"/>
+        <line x1="320" y1="70" x2="320" y2="180" stroke="currentColor" stroke-width="2"/>
+        <line x1="400" y1="70" x2="400" y2="180" stroke="currentColor" stroke-width="2"/>
+        <rect x="150" y="33" width="70" height="24" rx="3" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <rect x="308" y="95" width="24" height="60" rx="3" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <rect x="388" y="95" width="24" height="60" rx="3" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="185" y="26" text-anchor="middle">5 Ω</text>
+        <text x="301" y="130" text-anchor="end">12 Ω</text>
+        <text x="381" y="130" text-anchor="end">4 Ω</text>
+        <text x="82" y="115">16 V</text>
+        <circle cx="270" cy="45" r="14" fill="#334155" stroke="currentColor" stroke-width="2"/>
+        <text x="270" y="50" text-anchor="middle" fill="#fff">A</text>
+        <text x="270" y="80" text-anchor="middle">2 A</text>
+        <line x1="100" y1="45" x2="116.4" y2="45.0" stroke="#eab308" stroke-width="3"/><path d="M0 0 L-11.2 -5.6 L-11.2 5.6 Z" fill="#eab308" transform="translate(126 45) rotate(0)"/>
+      </svg>
+    </div>
+    <ul>
+      <li>Parallelle deel: 1/R<sub>p</sub> = 1/12 + 1/4 = 4/12, dus R<sub>p</sub> = 3 Ω</li>
+      <li>Totale weerstand: 5 + 3 = 8 Ω</li>
+      <li>Stroom uit die battery: I = V/R = 16/8 = 2 A</li>
+      <li>Spanning oor die parallelle deel: V = IR<sub>p</sub> = 2 × 3 = 6 V</li>
+      <li>Stroom deur die 12 Ω-resistor: I = 6/12 = 0,5 A</li>
+    </ul>
 
     <h2>Drywing en Energie</h2>
+    <p><strong>Dit is Graad 11-werk in KABV.</strong> Dit is hier as 'n voorskou.</p>
     <div class="formula">P = V × I = I²R = V²/R &nbsp;&nbsp;&nbsp; (eenheid: Watt, W)</div>
     <div class="formula">E = P × t = V × I × t &nbsp;&nbsp;&nbsp; (eenheid: Joule, J)</div>
     <p>Elektrisiteitsrekeninge gebruik <strong>kilowattuur (kWh)</strong>: 1 kWh = 3,6 × 10⁶ J. 'n 2 kW-verwarmer wat 3 uur lank loop, gebruik 6 kWh energie.</p>
+    <p><strong>Koste van elektrisiteit:</strong> verander watt na kilowatt en minute na ure. 'n Verwarmer van 1 200 W wat 45 minute lank loop, gebruik 1,2 kW × 0,75 h = 0,9 kWh. Teen R3,00 per kWh kos dit R2,70.</p>
+    <p>Omdat P = V²/R, gee 'n spanning wat 3 keer groter is 'n drywing wat 3² = 9 keer groter is, as R dieselfde bly.</p>
 
     <h2>EMK en Interne Weerstand</h2>
+    <p><strong>Dit is Graad 12-werk in KABV.</strong> Dit is hier as 'n voorskou.</p>
     <p>'n Werklike battery het <strong>interne weerstand (r)</strong> wat 'n spanningsval veroorsaak wanneer stroom vloei. Die <strong>EMK (ε)</strong> is die totale energie wat per eenheid lading deur die battery verskaf word:</p>
     <div class="formula">V<sub>terminaal</sub> = ε − Ir</div>
     <p>Wanneer 'n hoë stroom getrek word (bv. van 'n pap battery), is die interne-weerstandval (Ir) groot, en die terminaalspanning val merkbaar.</p>
+    <p><strong>Verlore volts</strong> = Ir. <strong>Voorbeeld:</strong> 'n battery met 'n EMK van 9 V gee 8 V oor 'n 4 Ω-resistor. Die stroom is 8/4 = 2 A. Die verlore volts is 9 − 8 = 1 V, dus is r = 1/2 = 0,5 Ω.</p>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Verryking, buite die 2025 DBE- en IEB-vraestelle — Wette van Kirchhoff</div>
@@ -478,7 +533,7 @@
 
     <div class="wb-q">
       <div class="wb-qnum">Vraag 3 — Energie en Koste</div>
-      <div class="wb-qtext">'n Huishouding gebruik die volgende toestelle vir die tye getoon: 'n 2 kW-ketel vir 30 min, 'n 150 W-televisie vir 5 uur, en 'n 60 W-lamp vir 8 uur.<br>(a) Bereken die energie wat deur elke toestel verbruik word in kWh.<br>(b) Bereken die totale energie gebruik in joule.<br>(c) As elektrisiteit R2.50 per kWh kos, wat is die totale koste vir hierdie toestelle?</div>
+      <div class="wb-qtext">'n Huishouding gebruik die volgende toestelle vir die tye getoon: 'n 2 kW-ketel vir 30 min, 'n 150 W-televisie vir 5 uur, en 'n 60 W-lamp vir 8 uur.<br>(a) Bereken die energie wat deur elke toestel verbruik word in kWh.<br>(b) Bereken die totale energie gebruik in joule.<br>(c) As elektrisiteit R2,50 per kWh kos, wat is die totale koste vir hierdie toestelle?</div>
     <details class="wb-memo"><summary>Wys memorandum</summary><div class="wb-memo-body">(a) Ketel: 2 × 0,5 = 1,00 kWh; TV: 0,15 × 5 = 0,75 kWh; lamp: 0,06 × 8 = 0,48 kWh<br>(b) Totaal = 2,23 kWh × 3,6 × 10⁶ = 8,03 × 10⁶ J<br>(c) 2,23 × R2,50 = R5,58</div></details></div>
 
     <div class="wb-q">
@@ -497,10 +552,10 @@
       <table class="symbols-table" style="margin:12px 0 14px">
         <thead><tr><th>Spanning (V)</th><th>Stroom deur A (A)</th><th>Stroom deur B (A)</th></tr></thead>
         <tbody>
-          <tr><td>2</td><td>0.40</td><td>0.50</td></tr>
-          <tr><td>4</td><td>0.80</td><td>0.72</td></tr>
-          <tr><td>6</td><td>1.20</td><td>0.86</td></tr>
-          <tr><td>8</td><td>1.60</td><td>0.96</td></tr>
+          <tr><td>2</td><td>0,40</td><td>0,50</td></tr>
+          <tr><td>4</td><td>0,80</td><td>0,72</td></tr>
+          <tr><td>6</td><td>1,20</td><td>0,86</td></tr>
+          <tr><td>8</td><td>1,60</td><td>0,96</td></tr>
         </tbody>
       </table>
       (a) Bereken die weerstand van Geleier A by elk van die vier spanningslesings. Wys jou berekeninge.<br>

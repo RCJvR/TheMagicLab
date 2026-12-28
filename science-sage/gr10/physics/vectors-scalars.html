@@ -220,6 +220,7 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       </tbody>
     </table>
     <div class="callout"><strong>Notation:</strong> Vectors are written in <strong>bold</strong> (e.g. <strong>F</strong>) or with an arrow above the symbol (→F). The magnitude of a vector is written as |<strong>F</strong>| or simply F (not bold).</div>
+    <p><strong>Speed and velocity:</strong> a learner walks 30 m north and then 50 m south in 40 s. The distance is 80 m, so the average speed is 80 ÷ 40 = 2 m·s⁻¹. The displacement is 20 m south, so the average velocity is 20 ÷ 40 = 0.5 m·s⁻¹ south.</p>
 
     <h2>Vector Diagrams</h2>
     <p>A vector is represented by an arrow. The <strong>length</strong> of the arrow represents its magnitude (drawn to scale) and the <strong>direction</strong> the arrow points represents the vector's direction.</p>
@@ -234,16 +235,45 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
     </div>
     <p>The <strong>tail-to-head method</strong> is a graphical technique: draw the second vector starting exactly at the tip (head) of the first. The resultant goes from the tail of the first vector to the head of the last.</p>
     <div class="key-fact">If vectors form a closed polygon (the head of the last meets the tail of the first), the resultant = 0. This is called a closed vector diagram.</div>
+    <div style="max-width:460px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 160" style="width:100%;height:auto;display:block" role="img" aria-label="Tail-to-head addition: an arrow of 6 m east, then an arrow of 4 m west from its head. The resultant is 2 m east" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="40" y1="50" x2="329.2" y2="50.0" stroke="#38bdf8" stroke-width="4"/><path d="M0 0 L-12.6 -6.3 L-12.6 6.3 Z" fill="#38bdf8" transform="translate(340 50) rotate(0)"/>
+        <text x="190" y="38" text-anchor="middle">6 m east</text>
+        <line x1="340" y1="75" x2="150.8" y2="75.0" stroke="#fb923c" stroke-width="4"/><path d="M0 0 L-12.6 -6.3 L-12.6 6.3 Z" fill="#fb923c" transform="translate(140 75) rotate(180)"/>
+        <text x="250" y="96" text-anchor="middle">4 m west</text>
+        <line x1="340" y1="45" x2="340.0" y2="82.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="40" y1="45" x2="40.0" y2="130.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="140" y1="75" x2="140.0" y2="130.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="40" y1="122" x2="129.2" y2="122.0" stroke="#22c55e" stroke-width="5"/><path d="M0 0 L-12.6 -6.3 L-12.6 6.3 Z" fill="#22c55e" transform="translate(140 122) rotate(0)"/>
+        <text x="150" y="127">R = 2 m east</text>
+      </svg>
+    </div>
 
     <h2>Resolving Vectors into Components (2D)</h2>
+    <p><strong>This is Grade 11 work in CAPS.</strong> It is here as a preview.</p>
     <p>Any 2D vector <strong>F</strong> at angle θ to the horizontal can be split into two perpendicular components:</p>
     <div class="formula">
       Fₓ = F cos θ &nbsp;&nbsp;&nbsp; (horizontal component)<br>
       Fᵧ = F sin θ &nbsp;&nbsp;&nbsp; (vertical component)
     </div>
     <p>where θ is measured from the positive x-axis (horizontal).</p>
+    <div style="max-width:420px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 400 240" style="width:100%;height:auto;display:block" role="img" aria-label="A force F at angle theta to the horizontal, with its horizontal component F cos theta and its vertical component F sin theta" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="60" y1="190" x2="309.6" y2="46.0" stroke="#38bdf8" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#38bdf8" transform="translate(320 40) rotate(-30)"/>
+        <line x1="60" y1="190" x2="308.0" y2="190.0" stroke="#22c55e" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#22c55e" transform="translate(320 190) rotate(0)"/>
+        <line x1="320" y1="190" x2="320.0" y2="64.0" stroke="#fb923c" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#fb923c" transform="translate(320 52) rotate(-90)"/>
+        <path d="M320 176 L306 176 L306 190" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M112 190 A52 52 0 0 0 105 164" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="120" y="180">θ</text>
+        <text x="180" y="100" text-anchor="middle">F</text>
+        <text x="190" y="215" text-anchor="middle">Fₓ = F cos θ</text>
+        <text x="330" y="120">Fᵧ =</text>
+        <text x="330" y="140">F sin θ</text>
+      </svg>
+    </div>
 
     <h2>Adding 2D Vectors Using Components</h2>
+    <p><strong>This is Grade 11 work in CAPS.</strong> It is here as a preview.</p>
     <p>To find the resultant of multiple 2D vectors:</p>
     <ul>
       <li>Resolve each vector into its x- and y-components.</li>
@@ -264,6 +294,15 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       R = √(5² + 4²) = √41 ≈ <strong>6.40 N</strong><br>
       θ = arctan(4/5) ≈ <strong>38.7° North of East</strong>
     </div>
+    <p><strong>Example with an angle bigger than 90°:</strong> 5 N at 0° and 8 N at 150°, measured from the positive x-axis.</p>
+    <ul>
+      <li>ΣFₓ = 5 + 8 cos 150° = 5 − 6.93 = −1.93 N</li>
+      <li>ΣFᵧ = 0 + 8 sin 150° = 4.00 N</li>
+      <li>R = √(1.93² + 4.00²) = 4.44 N</li>
+      <li>x is negative and y is positive, so R lies in the second quadrant.</li>
+      <li>arctan(4.00/1.93) = 64.3°, so the direction is 180° − 64.3° = 115.7° from the positive x-axis.</li>
+    </ul>
+    <p><strong>Quadrants:</strong> first (x +, y +), second (x −, y +), third (x −, y −), fourth (x +, y −).</p>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Unit Vectors &amp; Vector Subtraction</div>

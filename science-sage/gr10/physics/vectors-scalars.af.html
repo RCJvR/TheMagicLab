@@ -220,6 +220,7 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       </tbody>
     </table>
     <div class="callout"><strong>Notasie:</strong> Vektore word in <strong>vetdruk</strong> geskryf (bv. <strong>F</strong>) of met 'n pyltjie bo die simbool (→F). Die grootte van 'n vektor word geskryf as |<strong>F</strong>| of eenvoudig F (nie vetdruk nie).</div>
+    <p><strong>Spoed en snelheid:</strong> 'n leerder stap 30 m noord en dan 50 m suid in 40 s. Die afstand is 80 m, dus is die gemiddelde spoed 80 ÷ 40 = 2 m·s⁻¹. Die verplasing is 20 m suid, dus is die gemiddelde snelheid 20 ÷ 40 = 0,5 m·s⁻¹ suid.</p>
 
     <h2>Vektordiagramme</h2>
     <p>'n Vektor word deur 'n pyl voorgestel. Die <strong>lengte</strong> van die pyl stel sy grootte voor (op skaal geteken) en die <strong>rigting</strong> waarin die pyl wys, stel die vektor se rigting voor.</p>
@@ -234,16 +235,45 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
     </div>
     <p>Die <strong>stert-tot-kop-metode</strong> is 'n grafiese tegniek: teken die tweede vektor sodat dit presies by die punt (kop) van die eerste begin. Die resultant strek van die stert van die eerste vektor na die kop van die laaste.</p>
     <div class="key-fact">As vektore 'n geslote veelhoek vorm (die kop van die laaste ontmoet die stert van die eerste), is die resultant = 0. Dit word 'n geslote vektordiagram genoem.</div>
+    <div style="max-width:460px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 160" style="width:100%;height:auto;display:block" role="img" aria-label="Kop-aan-stert-optelling: 'n pyl van 6 m oos, dan 'n pyl van 4 m wes vanaf sy kop. Die resultant is 2 m oos" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="40" y1="50" x2="329.2" y2="50.0" stroke="#38bdf8" stroke-width="4"/><path d="M0 0 L-12.6 -6.3 L-12.6 6.3 Z" fill="#38bdf8" transform="translate(340 50) rotate(0)"/>
+        <text x="190" y="38" text-anchor="middle">6 m oos</text>
+        <line x1="340" y1="75" x2="150.8" y2="75.0" stroke="#fb923c" stroke-width="4"/><path d="M0 0 L-12.6 -6.3 L-12.6 6.3 Z" fill="#fb923c" transform="translate(140 75) rotate(180)"/>
+        <text x="250" y="96" text-anchor="middle">4 m wes</text>
+        <line x1="340" y1="45" x2="340.0" y2="82.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="40" y1="45" x2="40.0" y2="130.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="140" y1="75" x2="140.0" y2="130.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="40" y1="122" x2="129.2" y2="122.0" stroke="#22c55e" stroke-width="5"/><path d="M0 0 L-12.6 -6.3 L-12.6 6.3 Z" fill="#22c55e" transform="translate(140 122) rotate(0)"/>
+        <text x="150" y="127">R = 2 m oos</text>
+      </svg>
+    </div>
 
     <h2>Vektore in Komponente Ontbind (2D)</h2>
+    <p><strong>Dit is Graad 11-werk in KABV.</strong> Dit is hier as 'n voorskou.</p>
     <p>Enige 2D-vektor <strong>F</strong> teen hoek θ met die horisontaal kan in twee loodregte komponente verdeel word:</p>
     <div class="formula">
       Fₓ = F cos θ &nbsp;&nbsp;&nbsp; (horisontale komponent)<br>
       Fᵧ = F sin θ &nbsp;&nbsp;&nbsp; (vertikale komponent)
     </div>
     <p>waar θ vanaf die positiewe x-as (horisontaal) gemeet word.</p>
+    <div style="max-width:420px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 400 240" style="width:100%;height:auto;display:block" role="img" aria-label="'n Krag F teen hoek theta met die horisontaal, met sy horisontale komponent F cos theta en sy vertikale komponent F sin theta" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="60" y1="190" x2="309.6" y2="46.0" stroke="#38bdf8" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#38bdf8" transform="translate(320 40) rotate(-30)"/>
+        <line x1="60" y1="190" x2="308.0" y2="190.0" stroke="#22c55e" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#22c55e" transform="translate(320 190) rotate(0)"/>
+        <line x1="320" y1="190" x2="320.0" y2="64.0" stroke="#fb923c" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#fb923c" transform="translate(320 52) rotate(-90)"/>
+        <path d="M320 176 L306 176 L306 190" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M112 190 A52 52 0 0 0 105 164" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="120" y="180">θ</text>
+        <text x="180" y="100" text-anchor="middle">F</text>
+        <text x="190" y="215" text-anchor="middle">Fₓ = F cos θ</text>
+        <text x="330" y="120">Fᵧ =</text>
+        <text x="330" y="140">F sin θ</text>
+      </svg>
+    </div>
 
     <h2>2D-Vektore Bymekaartel met Komponente</h2>
+    <p><strong>Dit is Graad 11-werk in KABV.</strong> Dit is hier as 'n voorskou.</p>
     <p>Om die resultant van veelvuldige 2D-vektore te vind:</p>
     <ul>
       <li>Ontbind elke vektor in sy x- en y-komponente.</li>
@@ -264,6 +294,15 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       R = √(5² + 4²) = √41 ≈ <strong>6,40 N</strong><br>
       θ = arctan(4/5) ≈ <strong>38,7° Noord van Oos</strong>
     </div>
+    <p><strong>Voorbeeld met 'n hoek groter as 90°:</strong> 5 N teen 0° en 8 N teen 150°, gemeet vanaf die positiewe x-as.</p>
+    <ul>
+      <li>ΣFₓ = 5 + 8 cos 150° = 5 − 6,93 = −1,93 N</li>
+      <li>ΣFᵧ = 0 + 8 sin 150° = 4,00 N</li>
+      <li>R = √(1,93² + 4,00²) = 4,44 N</li>
+      <li>x is negatief en y is positief, dus lê R in die tweede kwadrant.</li>
+      <li>arctan(4,00/1,93) = 64,3°, dus is die rigting 180° − 64,3° = 115,7° vanaf die positiewe x-as.</li>
+    </ul>
+    <p><strong>Kwadrante:</strong> eerste (x +, y +), tweede (x −, y +), derde (x −, y −), vierde (x +, y −).</p>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Verryking, buite die 2025 DBE- en IEB-vraestelle — Eenheidsvektore &amp; Vektoraftrekking</div>
@@ -348,15 +387,15 @@ const nscQs=[
   {q:"'n Motor ry 100 km noord en dan 60 km suid. Wat is sy resulterende verplasing?",opts:["160 km Noord","40 km Noord","40 km Suid","160 km Suid"],ans:1,exp:"Neem Noord = +. Resultaat: +100 + (−60) = +40 km. Die resultant is 40 km Noord."},
   {q:"Watter notasie stel die GROOTTE van 'n vektor F korrek voor?",opts:["F (in vetdruk)","→F","|F|","F̃"],ans:2,exp:"|F| (vertikale strepe) dui die grootte van vektor F aan. Vetdruk F of →F dui die vektor self aan."},
   {q:"Twee kragte werk op 'n voorwerp in: 6 N Oos en 8 N Noord. Wat is die grootte van die resultant?",opts:["14 N","10 N","2 N","7 N"],ans:1,exp:"Met die stelling van Pythagoras: R = √(6² + 8²) = √(36 + 64) = √100 = 10 N."},
-  {q:"'n Krag van 20 N werk teen 30° met die horisontaal in. Wat is die horisontale komponent?",opts:["10 N","17.3 N","20 N","11.5 N"],ans:1,exp:"Fₓ = F cos θ = 20 × cos 30° = 20 × 0,866 ≈ 17,3 N."},
+  {q:"'n Krag van 20 N werk teen 30° met die horisontaal in. Wat is die horisontale komponent?",opts:["10 N","17,3 N","20 N","11,5 N"],ans:1,exp:"Fₓ = F cos θ = 20 × cos 30° = 20 × 0,866 ≈ 17,3 N."},
   {q:"Drie vektore vorm 'n GESLOTE vektordiagram. Dit beteken die resultant is:",opts:["Gelyk aan die grootste vektor","Dubbel die eerste vektor","Nul","Onbepaald"],ans:2,exp:"'n Geslote vektordiagram beteken die kop van die laaste vektor ontmoet die stert van die eerste — die resultant is nul, wat beteken die vektore is in ewewig."},
-  {q:"(Analise) Drie gelyke kragte van 10 N elk werk op 'n ring in, teen hoeke van 0°, 120°, en 240° gemeet vanaf die positiewe x-as. Wat is die grootte van die resulterende krag?",opts:["30 N","10 N","0 N","17.3 N"],ans:2,exp:"Ontbind in komponente: ΣFₓ = 10cos0° + 10cos120° + 10cos240° = 10(1 − 0,5 − 0,5) = 0. ΣFᵧ = 10sin0° + 10sin120° + 10sin240° = 10(0 + 0,866 − 0,866) = 0. Aangesien albei komponentsomme nul is, is die resultant 0 N. Drie gelyke vektore wat 120° uitmekaar geplaas is, vorm altyd 'n geslote, simmetriese (gelyksydige) vektordriehoek — 'n kortpad wat die moeite werd is om te herken pleks van elke keer die volledige berekening deur te werk."},
+  {q:"(Analise) Drie gelyke kragte van 10 N elk werk op 'n ring in, teen hoeke van 0°, 120°, en 240° gemeet vanaf die positiewe x-as. Wat is die grootte van die resulterende krag?",opts:["30 N","10 N","0 N","17,3 N"],ans:2,exp:"Ontbind in komponente: ΣFₓ = 10cos0° + 10cos120° + 10cos240° = 10(1 − 0,5 − 0,5) = 0. ΣFᵧ = 10sin0° + 10sin120° + 10sin240° = 10(0 + 0,866 − 0,866) = 0. Aangesien albei komponentsomme nul is, is die resultant 0 N. Drie gelyke vektore wat 120° uitmekaar geplaas is, vorm altyd 'n geslote, simmetriese (gelyksydige) vektordriehoek — 'n kortpad wat die moeite werd is om te herken pleks van elke keer die volledige berekening deur te werk."},
   {q:"(Analise) 'n Fietsryer ry 3 km Noord, dan 4 km Oos, dan 3 km Suid, en beëindig die rit daar. Wat is die totale AFSTAND afgelê en die grootte van die resulterende VERPLASING?",opts:["Afstand = 10 km; verplasing = 4 km Oos","Afstand = 4 km; verplasing = 10 km Oos","Afstand = 10 km; verplasing = 10 km Oos","Afstand = 4 km; verplasing = 4 km Oos"],ans:0,exp:"Afstand is 'n skalaar — tel eenvoudig elke been bymekaar ongeag rigting: 3 + 4 + 3 = 10 km. Verplasing is 'n vektor — die Noord- en Suid-bene is gelyk en teenoorgesteld, sodat hulle presies ophef (netto noord-suid-verplasing = 0), en slegs die 4 km Oos-been oorbly. Resulterende verplasing = 4 km Oos. Dit wys waarom afstand en verplasing baie verskillende antwoorde vir dieselfde reis kan gee."}
 ];
 
 const iebQs=[
   {q:"'n Krag F⃗ = 3î + 4ĵ N werk op 'n voorwerp in. Wat is die grootte en rigting van F⃗? <span class='ieb-badge'>IEB</span>",opts:["5 N teen 53,1° bo die x-as","5 N teen 36,9° bo die x-as","7 N teen 45°","1 N teen 90°"],ans:0,exp:"Grootte: |F| = √(3²+4²) = 5 N. Rigting: θ = arctan(4/3) ≈ 53,1° bo die x-as (vanaf die î-rigting)."},
-  {q:"Drie kragte werk in ewewig op 'n voorwerp in: F₁ = 10 N Oos, F₂ = 6 N Noord. Wat is F₃ (grootte en rigting)? <span class='ieb-badge'>IEB</span>",opts:["11.7 N Suidwes","4 N Wes","16 N Suidwes","11.7 N Noordoos"],ans:0,exp:"Vir ewewig moet ΣF = 0 wees. F₃ moet dus F₁ en F₂ ophef. F₃ₓ = −10 N, F₃ᵧ = −6 N. |F₃| = √(100+36) ≈ 11,7 N in die Suidwes-rigting."}
+  {q:"Drie kragte werk in ewewig op 'n voorwerp in: F₁ = 10 N Oos, F₂ = 6 N Noord. Wat is F₃ (grootte en rigting)? <span class='ieb-badge'>IEB</span>",opts:["11,7 N Suidwes","4 N Wes","16 N Suidwes","11,7 N Noordoos"],ans:0,exp:"Vir ewewig moet ΣF = 0 wees. F₃ moet dus F₁ en F₂ ophef. F₃ₓ = −10 N, F₃ᵧ = −6 N. |F₃| = √(100+36) ≈ 11,7 N in die Suidwes-rigting."}
 ];
 
 let scores=0,answered=0;

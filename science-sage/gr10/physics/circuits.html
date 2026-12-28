@@ -247,10 +247,24 @@
     <p>Unit: Ohm (Ω). An ammeter is connected in <strong>series</strong> to measure current. A resistor's resistance depends on: material, length (longer → more R), cross-sectional area (thicker → less R), and temperature.</p>
 
     <h2>Ohm's Law</h2>
+    <p><strong>This is Grade 11 work in CAPS.</strong> It is here as a preview.</p>
     <p>For an <strong>ohmic conductor</strong> at constant temperature, the current through it is directly proportional to the voltage across it:</p>
     <div class="formula">V = I × R</div>
     <p>The V–I graph of an ohmic conductor is a straight line through the origin. The gradient equals resistance.</p>
     <p><strong>Non-ohmic conductors</strong> (e.g. light bulb filament) do not produce a straight V–I line, because as temperature increases, resistance increases — the graph curves.</p>
+    <div style="max-width:440px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 260" style="width:100%;height:auto;display:block" role="img" aria-label="Graph of voltage against current: a straight line through the origin for a fixed resistor and a curve that gets steeper for a filament bulb" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="50" y1="210" x2="377.8" y2="210.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(385 210) rotate(0)"/>
+        <line x1="50" y1="210" x2="50.0" y2="47.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(50 40) rotate(-90)"/>
+        <text x="385" y="232" text-anchor="end">I (A)</text>
+        <text x="46" y="32">V (V)</text>
+        <text x="40" y="224" text-anchor="end">0</text>
+        <line x1="50" y1="210" x2="300.0" y2="60.0" stroke="#22c55e" stroke-width="3"/>
+        <path d="M50 210 C130 195 190 160 215 55" fill="none" stroke="#fb923c" stroke-width="3"/>
+        <text x="306" y="66">Fixed resistor</text>
+        <text x="203" y="62" text-anchor="end">Filament bulb</text>
+      </svg>
+    </div>
 
     <h2>Circuit Symbols</h2>
     <p>Key symbols used in circuit diagrams:</p>
@@ -282,16 +296,57 @@
       <li>Reciprocal resistance: 1/R<sub>total</sub> = 1/R₁ + 1/R₂ + ...</li>
     </ul>
     <div class="callout"><strong>Note:</strong> Adding more parallel branches decreases total resistance and increases total current drawn from the battery.</div>
+    <p><strong>Series and parallel together:</strong> work out the parallel part first, then add the series part.</p>
+    <div style="max-width:440px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 220" style="width:100%;height:auto;display:block" role="img" aria-label="Circuit: a 16 V battery, an ammeter and a 5 ohm resistor in series with a 12 ohm and a 4 ohm resistor in parallel" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="60" y1="45" x2="60" y2="105" stroke="currentColor" stroke-width="2"/>
+        <line x1="45" y1="105" x2="75" y2="105" stroke="currentColor" stroke-width="2"/>
+        <line x1="53" y1="115" x2="67" y2="115" stroke="currentColor" stroke-width="5"/>
+        <line x1="60" y1="115" x2="60" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="60" y1="45" x2="360" y2="45" stroke="currentColor" stroke-width="2"/>
+        <line x1="60" y1="205" x2="250" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="360" y1="205" x2="250" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="360" y1="45" x2="360" y2="70" stroke="currentColor" stroke-width="2"/>
+        <line x1="360" y1="180" x2="360" y2="205" stroke="currentColor" stroke-width="2"/>
+        <line x1="320" y1="70" x2="400" y2="70" stroke="currentColor" stroke-width="2"/>
+        <line x1="320" y1="180" x2="400" y2="180" stroke="currentColor" stroke-width="2"/>
+        <line x1="320" y1="70" x2="320" y2="180" stroke="currentColor" stroke-width="2"/>
+        <line x1="400" y1="70" x2="400" y2="180" stroke="currentColor" stroke-width="2"/>
+        <rect x="150" y="33" width="70" height="24" rx="3" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <rect x="308" y="95" width="24" height="60" rx="3" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <rect x="388" y="95" width="24" height="60" rx="3" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="185" y="26" text-anchor="middle">5 Ω</text>
+        <text x="301" y="130" text-anchor="end">12 Ω</text>
+        <text x="381" y="130" text-anchor="end">4 Ω</text>
+        <text x="82" y="115">16 V</text>
+        <circle cx="270" cy="45" r="14" fill="#334155" stroke="currentColor" stroke-width="2"/>
+        <text x="270" y="50" text-anchor="middle" fill="#fff">A</text>
+        <text x="270" y="80" text-anchor="middle">2 A</text>
+        <line x1="100" y1="45" x2="116.4" y2="45.0" stroke="#eab308" stroke-width="3"/><path d="M0 0 L-11.2 -5.6 L-11.2 5.6 Z" fill="#eab308" transform="translate(126 45) rotate(0)"/>
+      </svg>
+    </div>
+    <ul>
+      <li>Parallel part: 1/R<sub>p</sub> = 1/12 + 1/4 = 4/12, so R<sub>p</sub> = 3 Ω</li>
+      <li>Total resistance: 5 + 3 = 8 Ω</li>
+      <li>Current from the battery: I = V/R = 16/8 = 2 A</li>
+      <li>Voltage across the parallel part: V = IR<sub>p</sub> = 2 × 3 = 6 V</li>
+      <li>Current through the 12 Ω resistor: I = 6/12 = 0.5 A</li>
+    </ul>
 
     <h2>Power and Energy</h2>
+    <p><strong>This is Grade 11 work in CAPS.</strong> It is here as a preview.</p>
     <div class="formula">P = V × I = I²R = V²/R &nbsp;&nbsp;&nbsp; (unit: Watt, W)</div>
     <div class="formula">E = P × t = V × I × t &nbsp;&nbsp;&nbsp; (unit: Joule, J)</div>
     <p>Electricity billing uses <strong>kilowatt-hours (kWh)</strong>: 1 kWh = 3.6 × 10⁶ J. A 2 kW heater running for 3 hours uses 6 kWh of energy.</p>
+    <p><strong>Cost of electricity:</strong> change watts to kilowatts and minutes to hours. A 1 200 W heater that runs for 45 minutes uses 1.2 kW × 0.75 h = 0.9 kWh. At R3.00 per kWh this costs R2.70.</p>
+    <p>Because P = V²/R, a voltage that is 3 times bigger gives a power that is 3² = 9 times bigger, if R stays the same.</p>
 
     <h2>EMF and Internal Resistance</h2>
+    <p><strong>This is Grade 12 work in CAPS.</strong> It is here as a preview.</p>
     <p>A real battery has <strong>internal resistance (r)</strong> that causes a voltage drop when current flows. The <strong>EMF (ε)</strong> is the total energy supplied per unit charge by the battery:</p>
     <div class="formula">V<sub>terminal</sub> = ε − Ir</div>
     <p>When a high current is drawn (e.g. from a flat battery), the internal resistance drop (Ir) is large, and the terminal voltage drops noticeably.</p>
+    <p><strong>Lost volts</strong> = Ir. <strong>Example:</strong> a battery with an EMF of 9 V gives 8 V across a 4 Ω resistor. The current is 8/4 = 2 A. The lost volts are 9 − 8 = 1 V, so r = 1/2 = 0.5 Ω.</p>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Kirchhoff's Laws</div>

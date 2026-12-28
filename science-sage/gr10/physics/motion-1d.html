@@ -281,6 +281,37 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       <li>Horizontal line → constant (uniform) acceleration</li>
     </ul>
     <div class="key-fact">For uniform acceleration: v-t graph is a straight line. The area of the trapezium under v-t gives displacement.</div>
+    <p><strong>Reading a v-t graph:</strong> split the area into triangles and rectangles. In this trip a car covers ½ × 4 × 12 = 24 m while it speeds up, 5 × 12 = 60 m at constant velocity and ½ × 3 × 12 = 18 m while it stops. The displacement is 24 + 60 + 18 = 102 m.</p>
+    <div style="max-width:460px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 260" style="width:100%;height:auto;display:block" role="img" aria-label="Velocity against time: the velocity rises to 12 metres per second in 4 seconds, stays constant until 9 seconds and falls to zero at 12 seconds. The three areas are 24, 60 and 18 metres" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <path d="M55 205 L155 73 L155 205 Z" fill="rgba(34,197,94,.3)" stroke="none" stroke-width="0"/>
+        <path d="M155 205 L155 73 L280 73 L280 205 Z" fill="rgba(56,189,248,.3)" stroke="none" stroke-width="0"/>
+        <path d="M280 205 L280 73 L355 205 Z" fill="rgba(251,146,60,.35)" stroke="none" stroke-width="0"/>
+        <line x1="55" y1="205" x2="392.8" y2="205.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(400 205) rotate(0)"/>
+        <line x1="55" y1="205" x2="55.0" y2="47.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(55 40) rotate(-90)"/>
+        <text x="400" y="227" text-anchor="end">t (s)</text>
+        <text x="51" y="32">v (m·s⁻¹)</text>
+        <path d="M55 205 L155 73 L280 73 L355 205" fill="none" stroke="currentColor" stroke-width="3"/>
+        <line x1="55" y1="73" x2="155.0" y2="73.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <text x="48" y="78" text-anchor="end">12</text>
+        <text x="48" y="210" text-anchor="end">0</text>
+        <text x="155" y="224" text-anchor="middle">4</text>
+        <text x="280" y="224" text-anchor="middle">9</text>
+        <text x="355" y="224" text-anchor="middle">12</text>
+        <text x="123.75" y="172" text-anchor="middle">24 m</text>
+        <text x="217.5" y="150" text-anchor="middle">60 m</text>
+        <text x="303.75" y="172" text-anchor="middle">18 m</text>
+      </svg>
+    </div>
+    <p><strong>Area below the time axis is negative.</strong> The velocity changes evenly from 12 to −6 m·s⁻¹ in 9 s, so the object stops at 6 s. The displacement is ½ × 6 × 12 − ½ × 3 × 6 = 36 − 9 = 27 m.</p>
+    <p><strong>Shapes of x-t graphs:</strong></p>
+    <div style="max-width:520px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 440 200" style="width:100%;height:auto;display:block" role="img" aria-label="Three position-time graphs: speeding up curves steeper, constant velocity is a straight line, braking curves flatter" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <g transform="translate(0 0)"><line x1="22" y1="150" x2="122.8" y2="150.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(130 150) rotate(0)"/><line x1="22" y1="150" x2="22.0" y2="35.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(22 28) rotate(-90)"/><text x="16" y="20" text-anchor="middle">x</text><text x="130" y="168" text-anchor="end">t</text><path d="M22 150 Q75 150 100 45" fill="none" stroke="#22c55e" stroke-width="3"/><text x="72" y="190" text-anchor="middle">Speeding up</text></g>
+        <g transform="translate(147 0)"><line x1="22" y1="150" x2="122.8" y2="150.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(130 150) rotate(0)"/><line x1="22" y1="150" x2="22.0" y2="35.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(22 28) rotate(-90)"/><text x="16" y="20" text-anchor="middle">x</text><text x="130" y="168" text-anchor="end">t</text><path d="M22 150 L100 45" fill="none" stroke="#38bdf8" stroke-width="3"/><text x="72" y="190" text-anchor="middle">Constant velocity</text></g>
+        <g transform="translate(294 0)"><line x1="22" y1="150" x2="122.8" y2="150.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(130 150) rotate(0)"/><line x1="22" y1="150" x2="22.0" y2="35.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(22 28) rotate(-90)"/><text x="16" y="20" text-anchor="middle">x</text><text x="130" y="168" text-anchor="end">t</text><path d="M22 150 Q47 45 100 45" fill="none" stroke="#fb923c" stroke-width="3"/><text x="72" y="190" text-anchor="middle">Braking</text></g>
+      </svg>
+    </div>
 
     <h2>Equations of Motion</h2>
     <p>These four equations apply only when acceleration is <strong>uniform (constant)</strong>. Always define your positive direction first.</p>
@@ -300,8 +331,11 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
         <tr><td>t</td><td>Time</td><td>s</td></tr>
       </tbody>
     </table>
+    <p><strong>Exam papers use other symbols</strong> for the same quantities: v<sub>i</sub> for u, v<sub>f</sub> for v, Δx (or Δy) for s and Δt for t. The equations then look like this:</p>
+    <div class="formula">v<sub>f</sub> = v<sub>i</sub> + aΔt<br>Δx = v<sub>i</sub>Δt + ½aΔt²<br>v<sub>f</sub>² = v<sub>i</sub>² + 2aΔx<br>Δx = ½(v<sub>i</sub> + v<sub>f</sub>)Δt</div>
 
     <h2>Free Fall</h2>
+    <p><strong>This is Grade 12 work in CAPS.</strong> It is here as a preview.</p>
     <p>Free fall is motion under gravity alone — no air resistance. The acceleration due to gravity near Earth's surface is <strong>g = 9.8 m·s⁻² downward</strong>.</p>
     <div class="callout">
       <strong>Sign convention for free fall:</strong> Choose upward as positive → g = −9.8 m·s⁻² (or choose downward as positive → g = +9.8 m·s⁻²). Be consistent throughout your calculation.<br><br>
@@ -310,6 +344,7 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       v² = u² + 2as → 0 = 14.7² + 2(−9.8)s → s = 216.09/19.6 ≈ <strong>11.0 m</strong>
     </div>
     <div class="key-fact">At the highest point of a projectile thrown upward: v = 0 but a = g downward (≠ 0).</div>
+    <p>An object thrown upwards takes the same time to go up as it takes to come back down to the same level. The total time is twice the time to the highest point.</p>
 
     <h2>Ticker Tape Analysis</h2>
     <p>A ticker timer makes 50 dots per second (period = 0.02 s). The spacing between dots gives information about velocity and acceleration:</p>
