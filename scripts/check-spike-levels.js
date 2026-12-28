@@ -183,6 +183,10 @@ SOLVE.m7[0] = SOLVE.m7[0].replace('face(180)\narm.run_for_degrees(-90)', 'face(0
   await p.route(/^https?:\/\/(?!localhost)/, r => r.abort());
   await p.route(/(auth|require-auth|auth-modal|progress)\.js/, r => r.fulfill({ contentType: 'text/javascript', body: '' }));
   await p.goto(`http://localhost:${server.address().port}/spike-spellcaster/index.html`); await p.waitForFunction('window.loadMission && RobotWorld.onFinish');
+  if (!tab) { // ad blockers hide parts of a page whose names look like an advert, such as "adv-bar"
+    const ad = await p.evaluate(() => { loadMission('m1'); const n = [...document.querySelectorAll('[class],[id]')].flatMap(e => [e.id, ...e.classList]).filter(x => /^(ads?|adv|advert|banner|sponsor|promo)([-_A-Z]|$)/.test(x)); return [...new Set(n)]; });
+    if (ad.length) { bad++; console.log('an ad blocker may hide:', ad.join(', ')); }
+  }
   const ids = await p.evaluate('Object.keys(ADVENTURE.byId)'); count = ids.length;
   for (const id of ids.filter((_, i) => i % TABS === tab)) {
     if (only.length && !only.includes(id)) continue;

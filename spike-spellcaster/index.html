@@ -233,14 +233,14 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
 
   <!-- ── Centre: Hub + Arena ── -->
   <div class="panel-arena">
-    <div class="adv-bar">
+    <div class="quest-bar">
       <div class="mode-toggle" id="playTabs" role="group" aria-label="What to do">
         <button class="mode-btn active" data-play="free" aria-pressed="true">Free play</button>
         <button class="mode-btn" data-play="learn" aria-haspopup="dialog">Learn</button>
         <button class="mode-btn" data-play="task" aria-pressed="false">Tasks</button>
         <button class="mode-btn" data-play="mission" aria-pressed="false">Adventure</button>
       </div>
-      <span class="adv-clock" id="advClock" hidden></span>
+      <span class="quest-clock" id="questClock" hidden></span>
     </div>
     <div class="stage">
       <div class="hub-strip">
@@ -275,7 +275,7 @@ canvas#arena{border-radius:12px;border:1px solid var(--border);background:#0d0b0
   <div class="panel-right">
 
     <!-- Tasks and Adventure (adventure.js) -->
-    <div id="advPanel" hidden></div>
+    <div id="questPanel" hidden></div>
 
     <!-- Live Hub telemetry (shown when a real hub is connected) -->
     <div class="sec" id="hubSection" style="display:none;">
