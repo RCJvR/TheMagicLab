@@ -70,6 +70,15 @@ const SPIKE_LESSONS = (() => {
         ask: { q: 'White gives 60 and black gives 10. What is the middle?', options: ['50', '35', '30'], right: 1, yes: 'Yes: 60 + 10 = 70, and 70 ÷ 2 = 35.', no: 'Add the two together first, and then divide by 2.' } },
       { title: 'Let the robot measure', text: ['You do not have to type in these numbers. The robot can measure them itself at the start of each run:'], list: ['Stand on white. Set "white" to the reflected light.', 'Drive to black. Set "black" to the reflected light.', 'Set "middle" to white plus black, divided by 2.', 'Follow the line with middle in the place of 50.'], after: 'In the next task the light is different every time you run. The program is almost finished, but it still has fixed numbers in it.' },
     ] },
+    { id: 'mount', title: 'Where should the sensor go?', sub: 'The same sensor works differently in another place', task: 'b1', steps: [
+      { title: 'Look ahead', text: ['When you ride a bicycle, you look at the road ahead, not at your front wheel. Then you see the bend in time.', 'A colour sensor close to the wheels sees the bend too late. Move it forward and look at the path.'],
+        run: { speed: 100, ahead: true, sliders: { cm: { ...P('In front of the wheels', 0, 10, 1, 1), show: n => n + ' cm' } }, steer: () => S.pid(1) }, goal: { text: 'Reach the finish with an average mistake below 13.', ok: r => !r.lost && r.off < 13 }, done: 'Only the place of the sensor changed, and the program stayed the same. But do not put it too far out on a real robot: it bumps into things and shakes.' },
+      { title: 'Look to the side', text: ['A distance sensor at the front sees the wall that you are driving towards.'],
+        ask: { q: 'You want to drive along a wall on your right and stop where it ends. Where do you put the distance sensor?', options: ['Front', 'Right', 'Back'], right: 1, yes: 'Yes. As long as the wall is there, the distance is small. Where it ends, the distance jumps up.', no: 'From there it cannot see the wall next to the robot.' } },
+      { title: 'Two eyes', text: ['With two colour sensors, one on each side of a line, the robot sees which way it drifts.', '<code>steering = left light − right light</code>', 'On a crossing both of them see black at the same time.'],
+        ask: { q: 'The left sensor sees black (8) and the right one sees white (95). What must the robot do?', options: ['Turn left', 'Turn right', 'Drive straight on'], right: 0, yes: 'Yes. The line is under the left sensor, so the robot is too far to the right. 8 − 95 is less than 0, and that means left.', no: 'Think of where the line is: under the left sensor. Which way brings it back to the middle?' } },
+      { title: 'Now build it', text: ['In the workshop you choose a port for every part, and also where it sits. Three tasks called "Build" let you try this:'], list: ['The hole in the wall: a distance sensor on the side.', 'Two eyes on the line: two colour sensors.', 'One trip, two penguins: an attachment at the front and one at the back.'], after: 'If you get stuck, switch to the ready-made robot. Your own robot stays saved.' },
+    ] },
     { id: 'pid', title: 'PID', sub: 'How WRO teams follow a line fast and smoothly', task: 'f4', steps: [
       { title: 'It starts with the error', text: ['The error is how far the robot is from where it should be. On the edge of the line the light is 50, so:', '<code>error = light − 50</code>', 'At 0 all is well. More than 0 is too far onto the white. Less than 0 is too far onto the black.'],
         spot: 'error', goal: { text: 'Move the sensor until the error is −30 or less.', ok: r => r.light - 50 <= -30 }, done: 'The robot is too far onto the black, so it must turn left.' },
@@ -174,7 +183,7 @@ if (typeof document !== 'undefined') (() => {
     cancelAnimationFrame(frame);
     const v = {}; dlg.querySelectorAll('[data-k]').forEach(i => { v[i.dataset.k] = +i.value; i.nextElementSibling.textContent = shown(s, i.dataset.k, i.value); });
     if (s.lab) return play(s, v);
-    const r = S.run({ track: s.run.track, weak: s.run.weak, white: s.run.white, black: s.run.black, target: v.target, speed: v.speed || s.run.speed, steer: s.run.steer(v) }), c = $('canvas').getContext('2d'), pts = S.edge(s.run.track || 'bends'), from = performance.now();
+    const r = S.run({ track: s.run.track, weak: s.run.weak, white: s.run.white, black: s.run.black, target: v.target, ahead: s.run.ahead ? v.cm * 4 : undefined, speed: v.speed || s.run.speed, steer: s.run.steer(v) }), c = $('canvas').getContext('2d'), pts = S.edge(s.run.track || 'bends'), from = performance.now();
     $('.les-stat').textContent = 'Driving…';
     const paint = () => {
       const n = still ? r.log.length : Math.min(r.log.length, Math.ceil((performance.now() - from) / 1000 * 60)), p = r.log[n - 1] || r.log[0];
@@ -182,7 +191,7 @@ if (typeof document !== 'undefined') (() => {
       c.fillStyle = '#15140f'; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); pts.slice().reverse().forEach(([x, y]) => c.lineTo(x, y + S.WIDTH)); c.fill();
       c.fillStyle = 'rgba(34,197,94,.35)'; c.fillRect(700, 0, 60, 220); c.fillStyle = '#14202c'; c.font = face(); c.textAlign = 'center'; c.fillText('finish', 730, 24);
       c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = '#d9480f'; c.beginPath(); for (let i = 0; i < n; i++) c.lineTo(r.log[i].sx, r.log[i].sy); c.stroke();
-      c.save(); c.translate(p.x, p.y); c.rotate(p.h); RobotWorld.body(c); c.fillStyle = '#ef4444'; c.beginPath(); c.arc(18, 0, 4, 0, 7); c.fill(); c.restore();
+      c.save(); c.translate(p.x, p.y); c.rotate(p.h); RobotWorld.body(c); c.fillStyle = '#ef4444'; c.beginPath(); c.arc(s.run.ahead ? v.cm * 4 : 18, 0, 4, 0, 7); c.fill(); if (s.run.ahead && v.cm > 5) { c.strokeStyle = '#14202c'; c.lineWidth = 3; c.beginPath(); c.moveTo(20, 0); c.lineTo(v.cm * 4 - 4, 0); c.stroke(); } c.restore();
       // the error, from the start to now
       const Y = e => 300 - e * 1.05, X = 716 / Math.max(6, r.log.length / 60); c.strokeStyle = '#9aa3ad'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(30, 300); c.lineTo(746, 300); c.stroke(); c.setLineDash([]);
       c.textAlign = 'left'; c.fillStyle = '#14202c'; c.fillText('Error: too far onto the white', 34, 241); c.fillText('too far onto the black', 34, 374); c.textAlign = 'right'; c.fillText('0', 24, 305);

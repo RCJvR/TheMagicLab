@@ -3,25 +3,28 @@
    On the free-play mats RobotWorld.on is false: there every port works, as it always did.
    Places are in the simulator's own px (4 px = 1 cm); "local" means seen from the robot: x forward, y to its right. */
 const RobotWorld = (() => {
-  // slot 'front': only one of these fits on the front of the robot
+  // at: the places where a part can sit, the usual one first. Two parts of one group (eye: colour sensors, tool: attachments) cannot share a place.
   const PARTS = {
     wheelL:   { name: 'left wheel motor',  title: 'Left wheel',      type: 'wheel' },
     wheelR:   { name: 'right wheel motor', title: 'Right wheel',     type: 'wheel' },
-    gripper:  { name: 'gripper',           title: 'Gripper',         type: 'motor', slot: 'front', use: 'Close it to hold a light object, open it to let go.' },
-    forklift: { name: 'forklift',          title: 'Forklift',        type: 'motor', slot: 'front', use: 'Lifts heavy crates and light objects. Raise the forks, drive, lower them.' },
-    arm:      { name: 'swing arm',         title: 'Swing arm',       type: 'motor', use: 'Sits on the right side. Swing it out to flip a switch next to the robot.' },
-    plough:   { name: 'plough',            title: 'Plough',          type: 'fixed', slot: 'front', use: 'Pushes many things at once. No motor, so it needs no port.' },
-    colour:   { name: 'colour sensor',     title: 'Colour sensor',   type: 'colour', use: 'Sees the colour of the mat, or of an object right in front.' },
-    distance: { name: 'distance sensor',   title: 'Distance sensor', type: 'distance', use: 'Measures how far away the next thing in front is.' },
-    force:    { name: 'force sensor',      title: 'Force sensor',    type: 'force', use: 'Knows when the front of the robot touches a wall.' },
+    gripper:  { name: 'gripper',           title: 'Gripper',         type: 'motor', group: 'tool', at: ['front', 'back'], use: 'Close it to hold a light object, open it to let go.' },
+    forklift: { name: 'forklift',          title: 'Forklift',        type: 'motor', group: 'tool', at: ['front', 'back'], use: 'Lifts heavy crates and light objects. Raise the forks, drive, lower them.' },
+    arm:      { name: 'swing arm',         title: 'Swing arm',       type: 'motor', at: ['right', 'left'], use: 'Swing it out to flip a switch next to the robot.' },
+    plough:   { name: 'plough',            title: 'Plough',          type: 'fixed', group: 'tool', at: ['front', 'back'], use: 'Pushes many things at once. No motor, so it needs no port.' },
+    colour:   { name: 'colour sensor',     title: 'Colour sensor',   type: 'colour', group: 'eye', at: ['front', 'frontLeft', 'frontRight', 'under'], use: 'Sees the colour of the mat, or of an object right in front.' },
+    colour2:  { name: 'second colour sensor', title: 'Second colour sensor', type: 'colour', group: 'eye', at: ['front', 'frontLeft', 'frontRight', 'under'], use: 'With one eye on each side of a line, the robot knows which way it drifts.' },
+    distance: { name: 'distance sensor',   title: 'Distance sensor', type: 'distance', at: ['front', 'left', 'right', 'back'], use: 'Measures how far away the next thing is, on the side where it sits.' },
+    force:    { name: 'force sensor',      title: 'Force sensor',    type: 'force', at: ['front', 'back'], use: 'Knows when its side of the robot touches a wall.' },
   };
+  const PLACE = { front: 'Front', frontLeft: 'Front left', frontRight: 'Front right', under: 'Under the middle', left: 'Left', right: 'Right', back: 'Back' };
+  const EYE = { front: [18, 0], frontLeft: [18, -15], frontRight: [18, 15], under: [0, 0] }, TURN = { front: 0, right: 90, back: 180, left: -90 };
   const PORTS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const WANT = { colour: 'a colour sensor', distance: 'a distance sensor', force: 'a force sensor', motor: 'an attachment motor' };
   const REACH = 32, HOLD = 30, LIMIT = 120;
   let light = null, last = null, motors = {}, objs = [], marks = [], ev = {}, level = null, shapes = [], pics = {};
 
   const W_ = {
-    PARTS, PORTS, LIMIT, on: false, build: { ports: {}, front: null }, floor: '#f3efe4', timeUp: false, cancelled: false,
+    PARTS, PORTS, PLACE, LIMIT, on: false, build: { ports: {}, front: null, at: {} }, floor: '#f3efe4', timeUp: false, cancelled: false,
     onChange: null, onFinish: null, onLoad: null, surprise: false,
     get level() { return level; }, get ev() { return ev; }, get objs() { return objs; },
   };
@@ -33,17 +36,38 @@ const RobotWorld = (() => {
   const portOf = part => PORTS.find(p => W_.build.ports[p] === part);
   W_.portOf = portOf;
   W_.has = part => !W_.on || !!portOf(part) || W_.build.front === part;
-  // Only known parts, each of them once, and one thing on the front
+  // Where a part sits, and 1 or -1 for the front or the back
+  const placeOf = W_.placeOf = (part, b = W_.build) => W_.on && b.at?.[part] || PARTS[part].at[0];
+  const side = part => placeOf(part) === 'back' ? -1 : 1;
+  W_.angle = part => base.heading + TURN[placeOf(part)];
+  W_.eyeAt = (part = 'colour') => { const [x, y] = EYE[placeOf(part)]; return world(x, y); };
+  W_.eyes = () => W_.on ? ['colour', 'colour2'].filter(W_.has) : ['colour'];
+  // Only known parts, each of them once, and no two of a group in one place. A part whose place is taken gets the next free one.
   W_.cleanBuild = b => {
-    const out = { ports: {}, front: b && b.front === 'plough' ? 'plough' : null }, seen = new Set();
-    let front = !!out.front;
+    const out = { ports: {}, front: b && b.front === 'plough' ? 'plough' : null, at: {} }, seen = new Set(), taken = {};
+    const seat = part => {
+      const d = PARTS[part]; if (!d.at) return true;
+      const full = d.group ? taken[d.group] = taken[d.group] || [] : [], want = b.at && typeof b.at === 'object' ? b.at[part] : null;
+      const spot = [want, ...d.at].find(s => d.at.includes(s) && !full.includes(s)); if (!spot) return false;
+      full.push(spot); out.at[part] = spot; return true;
+    };
+    if (b && b.ready) out.ready = true;
+    if (out.front) seat('plough');
     for (const p of PORTS) {
       const part = b && b.ports && b.ports[p], d = typeof part === 'string' && Object.hasOwn(PARTS, part) ? PARTS[part] : null;
-      if (!d || d.type === 'fixed' || seen.has(part) || (d.slot && front)) continue;
-      seen.add(part); if (d.slot) front = true; out.ports[p] = part;
+      if (!d || d.type === 'fixed' || seen.has(part) || !seat(part)) continue;
+      seen.add(part); out.ports[p] = part;
     }
     return out;
   };
+  // The tested robot of a level. Parts that the learner already plugged in stay on their own ports, so that the program still fits.
+  W_.ready = (l, own) => {
+    const from = own && own.ports || {}, used = {}, late = [];
+    for (const [port, part] of Object.entries(l.ready.ports)) { const p = PORTS.find(q => from[q] === part); if (p) used[p] = part; else late.push([port, part]); }
+    for (const [port, part] of late) used[used[port] ? PORTS.find(q => !used[q]) : port] = part;
+    return W_.cleanBuild({ ...l.ready, ports: used, ready: true });
+  };
+  W_.custom = l => !!l && (l.kind === 'mission' || !!l.own);
   W_.need = (port, type) => {
     if (!W_.on) return;
     const p = String(port).toUpperCase(), part = PARTS[W_.build.ports[p]];
@@ -75,26 +99,27 @@ const RobotWorld = (() => {
     }
   };
   const toolAt = part => { const p = portOf(part); return p && motors[p] ? motors[p].at : 0; };
-  const held = () => objs.find(o => o.held);
+  const held = part => objs.find(o => o.held === part), carried = () => objs.filter(o => o.held);
   const loose = () => objs.filter(o => !o.held && !o.fixed && !o.shelved);
 
   function grab(part) {
-    const near = loose().map(o => [o, local(o)]).filter(([, p]) => p.x > 16 && p.x < 47 && Math.abs(p.y) < 14).sort((a, b) => a[1].x - b[1].x)[0];
+    const s = side(part), near = held(part) ? null : loose().map(o => [o, local(o)]).map(([o, p]) => [o, { x: p.x * s, y: p.y }]).filter(([, p]) => p.x > 16 && p.x < 47 && Math.abs(p.y) < 14).sort((a, b) => a[1].x - b[1].x)[0];
     if (!near) return addLog(`The ${PARTS[part].name} found nothing to pick up.`, 'info');
     const o = near[0];
     if (o.heavy && part === 'gripper') return addLog(`The ${o.name} is too heavy for the gripper.`, 'info');
-    o.held = true; o.carried = true; addLog(`Picked up: ${o.name}.`, 'ok');
+    o.held = part; o.carried = true; addLog(`Picked up: ${o.name}.`, 'ok');
   }
   function drop(part) {
-    const o = held(); if (!o) return;
-    const p = world(HOLD, 0); o.held = false;
+    const o = held(part); if (!o) return;
+    const p = world(HOLD * side(part), 0); o.held = false;
     o.x = Math.max(15 + o.r, Math.min(W - 15 - o.r, p.x)); o.y = Math.max(15 + o.r, Math.min(H - 15 - o.r, p.y));
     if (part === 'forklift' && marks.some(m => m.shelf && inside(o, m))) o.shelved = true;
     addLog(`Put down: ${o.name}.`, 'ok');
   }
   function armLine() {
     const a = rad(160 - 140 * toolAt('arm') / 90);
-    return [world(0, 20), world(REACH * Math.cos(a), 20 + REACH * Math.sin(a))];
+    const s = placeOf('arm') === 'left' ? -1 : 1;
+    return [world(0, 20 * s), world(REACH * Math.cos(a), s * (20 + REACH * Math.sin(a)))];
   }
   function flip() {
     const [a, b] = armLine();
@@ -105,8 +130,9 @@ const RobotWorld = (() => {
   // The parts of the robot that push things, as boxes seen from the robot
   function boxes() {
     const b = [[-20, -20, 20, 20]];
-    if (W_.build.front === 'plough') b.push([20, -27, 26, 27], [26, -27, 38, -23], [26, 23, 38, 27]);
-    if (held()) b.push([22, -9, 38, 9]);
+    const put = (part, ...list) => list.forEach(([x0, y0, x1, y1]) => b.push(side(part) > 0 ? [x0, y0, x1, y1] : [-x1, y0, -x0, y1]));
+    if (W_.build.front === 'plough') put('plough', [20, -27, 26, 27], [26, -27, 38, -23], [26, 23, 38, 27]);
+    carried().forEach(o => put(o.held, [22, -9, 38, 9]));
     return b;
   }
   // Moves everything out of the way of a robot at this place. False if something is stuck against a wall: then nothing moves.
@@ -141,11 +167,12 @@ const RobotWorld = (() => {
 
   /* ── What the sensors meet ── */
   W_.hits = (x, y) => W_.on && objs.some(o => !o.held && Math.hypot(o.x - x, o.y - y) < o.r);
-  W_.inFront = () => {
-    if (!W_.on) return null;
-    return loose().find(o => { const p = local(o); return p.x > 18 && p.x < 47 && Math.abs(p.y) < 11; }) || null;
+  W_.inFront = (part = 'colour') => {
+    if (!W_.on || placeOf(part) === 'under') return null;
+    const y = EYE[placeOf(part)][1];
+    return loose().find(o => { const p = local(o); return p.x > 18 && p.x < 47 && Math.abs(p.y - y) < 11; }) || null;
   };
-  W_.touching = () => { if (!W_.on) return false; const p = world(5, 0); return robotHitsWall(p.x, p.y); };
+  W_.touching = () => { if (!W_.on) return false; const p = world(5 * side('force'), 0); return robotHitsWall(p.x, p.y); };
 
   /* ── What happened in this run ── */
   W_.note = (what, v) => { if (W_.on) ev[what] = v; };
@@ -161,7 +188,7 @@ const RobotWorld = (() => {
   W_.maySquare = () => W_.on && !!level.square;
   // In a room with other light the sensor reads other numbers for black and white
   W_.lit = n => W_.on && light ? Math.round(light.black + (light.white - light.black) * (n - 8) / 87) : n;
-  W_.leaning = () => { if (W_.on && !level.square && !W_.has('force')) ev.leant = (ev.leant || 0) + 1; if (W_.on && ev.leant === 30) { ev.crashes++; addLog('⚠ The robot is driving against something.', 'err'); } };
+  W_.leaning = way => { if (W_.on && !level.square && !(W_.has('force') && way * side('force') > 0)) ev.leant = (ev.leant || 0) + 1; if (W_.on && ev.leant === 30) { ev.crashes++; addLog('⚠ The robot is driving against something.', 'err'); } };
   W_.step = t => {
     ev.time = t;
     for (const p in motors) if (motors[p].vel) W_.turnMotor(motors[p], motors[p].vel);
@@ -177,7 +204,7 @@ const RobotWorld = (() => {
   /* ── The score. A goal gives 0 to 1 of its points. ── */
   const inside = (o, m, by = o.r * 0.6) => o.x - by >= m.x && o.x + by <= m.x + m.w && o.y - by >= m.y && o.y + by <= m.y + m.h;
   const view = () => ({
-    ev, objs, base, level, colourUnder: () => { const p = frontSensorPoint(); return getColourAt(p.x, p.y).name; },
+    ev, objs, base, level, colourUnder: () => { const p = W_.eyeAt(); return getColourAt(p.x, p.y).name; },
     distance: () => readDistanceCm(), mark: n => marks.find(m => m.name === n), heading: () => ((base.heading % 360) + 540) % 360 - 180,
     inMark: (o, n) => !o.held && inside(o, marks.find(m => m.name === n)), of: k => objs.filter(o => o.kind === k),
     robotIn: n => inside({ x: base.x, y: base.y }, marks.find(m => m.name === n), 17),
@@ -212,7 +239,7 @@ const RobotWorld = (() => {
   const shuffled = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   W_.load = (l, build) => {
     level = l; W_.on = true; currentMission = l.id;
-    W_.build = W_.cleanBuild(l.kind === 'mission' && build || l.build);
+    W_.build = W_.cleanBuild(W_.custom(l) && build || l.build);
     document.querySelectorAll('.mission-btn').forEach(b => b.classList.remove('active'));
     base = base || {}; W_.reset(); resetSim(); W_.onLoad?.();
   };
@@ -270,22 +297,24 @@ const RobotWorld = (() => {
     objs.forEach(o => { if (!o.held) drawThing(c, o); });
   };
   // Drawn while the robot's own place and direction are set on the canvas
-  W_.drawTools = (c, b = W_.build, at = toolAt) => {
+  W_.drawTools = (c, b = W_.build, at = toolAt, eye = p => { const q = W_.eyeAt(p); return getColourAt(q.x, q.y).css || '#fff'; }) => {
     const has = p => b.front === p || Object.values(b.ports).includes(p);
     c.save(); c.lineCap = 'round'; c.strokeStyle = '#14202c'; c.fillStyle = '#4b5563'; c.lineWidth = 1.5;
-    if (has('plough')) { c.fillStyle = '#c2410c'; for (const r of [[20, -27, 6, 54], [26, -27, 12, 4], [26, 23, 12, 4]]) { c.fillRect(...r); c.strokeRect(...r); } }
-    if (has('forklift')) { const up = at('forklift') >= 45; c.fillStyle = up ? '#0e7490' : '#64748b'; c.fillRect(18, -13, 5, 26); c.strokeRect(18, -13, 5, 26); for (const y of [-9, 5]) { c.fillRect(22, y, 20, 4); c.strokeRect(22, y, 20, 4); } }
-    if (has('gripper')) { const o = 15 - 6 * at('gripper') / 90; c.lineWidth = 7; for (const s of [-1, 1]) for (const [col, w] of [['#14202c', 7], ['#0e9488', 4]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(19, 9 * s); c.lineTo(28, o * s); c.lineTo(40, (o - 3) * s); c.stroke(); } }
-    if (has('arm')) { const a = rad(160 - 140 * at('arm') / 90); for (const [col, w] of [['#14202c', 8], ['#a855f7', 5]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(0, 20); c.lineTo(REACH * Math.cos(a), 20 + REACH * Math.sin(a)); c.stroke(); } }
+    const on = (part, d) => { if (!has(part)) return; const p = placeOf(part, b); c.save(); if (p === 'back') c.scale(-1, 1); if (part === 'arm' && p === 'left') c.scale(1, -1); if (part === 'distance') c.rotate(rad(TURN[p])); d(); c.restore(); };
+    on('plough', () => { c.fillStyle = '#c2410c'; for (const r of [[20, -27, 6, 54], [26, -27, 12, 4], [26, 23, 12, 4]]) { c.fillRect(...r); c.strokeRect(...r); } });
+    on('forklift', () => { const up = at('forklift') >= 45; c.fillStyle = up ? '#0e7490' : '#64748b'; c.fillRect(18, -13, 5, 26); c.strokeRect(18, -13, 5, 26); for (const y of [-9, 5]) { c.fillRect(22, y, 20, 4); c.strokeRect(22, y, 20, 4); } });
+    on('gripper', () => { const o = 15 - 6 * at('gripper') / 90; c.lineWidth = 7; for (const s of [-1, 1]) for (const [col, w] of [['#14202c', 7], ['#0e9488', 4]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(19, 9 * s); c.lineTo(28, o * s); c.lineTo(40, (o - 3) * s); c.stroke(); } });
+    on('arm', () => { const a = rad(160 - 140 * at('arm') / 90); for (const [col, w] of [['#14202c', 8], ['#a855f7', 5]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(0, 20); c.lineTo(REACH * Math.cos(a), 20 + REACH * Math.sin(a)); c.stroke(); } });
     c.lineWidth = 1.5; c.strokeStyle = '#14202c';
-    if (has('distance')) { c.fillStyle = '#fff'; for (const y of [-7, 7]) { c.beginPath(); c.arc(15, y, 3.5, 0, 7); c.fill(); c.stroke(); } }
-    if (has('force')) { c.fillStyle = '#111827'; c.fillRect(18, -3, 4, 6); }
+    on('distance', () => { c.fillStyle = '#fff'; for (const y of [-7, 7]) { c.beginPath(); c.arc(15, y, 3.5, 0, 7); c.fill(); c.stroke(); } });
+    on('force', () => { c.fillStyle = '#111827'; c.fillRect(18, -3, 4, 6); });
+    for (const part of ['colour', 'colour2']) if (has(part)) { const [x, y] = EYE[placeOf(part, b)]; c.fillStyle = eye(part); c.beginPath(); c.arc(x - 1, y, 3.2, 0, 7); c.fill(); c.stroke(); }
     c.restore();
   };
   W_.drawHeld = c => {
     if (level.tower) { c.save(); c.translate(base.x, base.y); c.rotate(rad(base.heading)); c.strokeStyle = '#14202c'; c.lineWidth = 1.5;
       (ev.fell ? [[-34, 4], [-50, -8], [-64, 6]] : [[-9, 0], [-7, -2], [-5, -4]]).forEach(([x, y], i) => { c.fillStyle = ['#ef4444', '#3b82f6', '#22c55e'][i]; c.fillRect(x - 6, y - 6, 13, 13); c.strokeRect(x - 6, y - 6, 13, 13); }); c.restore(); }
-    const o = held(); if (o) { const p = world(HOLD, 0); drawThing(c, o, p.x, p.y, portOf('forklift') ? 1.2 : 1); } };
+    carried().forEach(o => { const p = world(HOLD * side(o.held), 0); drawThing(c, o, p.x, p.y, o.held === 'forklift' ? 1.2 : 1); }); };
   // A small picture of a mission's mat, for the list of missions
   W_.thumb = (c, l) => {
     const m = l.mat(a => a.slice(), a => a);

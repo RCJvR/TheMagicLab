@@ -1,7 +1,7 @@
 /* Checks the lessons of Spike Spellcaster: every goal can be reached with the sliders, is not reached before the learner does something,
    and the numbers that the text mentions do what it says.   node scripts/check-spike-lessons.js */
 const S = global.FollowSim = require('../spike-spellcaster/follow-sim.js'), L = require('../spike-spellcaster/lessons.js'); let bad = 0;
-const no = (w, t) => { bad++; console.log(w + ': ' + t); }, run = (s, v) => s.lab ? s.lab.calc(v) : S.run({ white: s.run.white, black: s.run.black, target: v.target, track: s.run.track, weak: s.run.weak, speed: v.speed || s.run.speed, steer: s.run.steer(v) });
+const no = (w, t) => { bad++; console.log(w + ': ' + t); }, run = (s, v) => s.lab ? s.lab.calc(v) : S.run({ white: s.run.white, black: s.run.black, target: v.target, ahead: s.run.ahead ? v.cm * 4 : undefined, track: s.run.track, weak: s.run.weak, speed: v.speed || s.run.speed, steer: s.run.steer(v) });
 for (const l of L) l.steps.forEach((s, i) => {
   const w = `${l.id} ${i + 1}`; if (!s.goal) return;
   if (s.spot) { if (s.goal.ok({ light: S.reflection(30) })) no(w, 'done at the start'); if (![...Array(81)].some((_, d) => s.goal.ok({ light: S.reflection(d - 40) }))) no(w, 'cannot be done'); return; }
@@ -18,5 +18,6 @@ is('P 0.3 loses the line', run(step('pid', 2), { p: 0.3 }).lost); is('P 3 shakes
 is('without D the fast robot fails', run(step('pid', 3), { d: 0 }).lost); is('D 6 is jerky', run(step('pid', 3), { d: 6 }).jerk > 3 * run(step('pid', 3), { d: 2 }).jerk);
 is('without I the error stays', Math.abs(run(step('pid', 4), { i: 0 }).offset) > 8); is('too much I swings', run(step('pid', 4), { i: 3 }).off > 15);
 is('light: 50 fails in a dark room', run(step('light', 1), { target: 50 }).lost); is('light: 30 is best', [10, 20, 40, 50].every(t => { const r = run(step('light', 1), { target: t }), b = run(step('light', 1), { target: 30 }); return !b.lost && (r.lost || r.time > b.time); }));
+is('mount: near the wheels it loses the line', run(step('mount', 1), { cm: 1 }).lost);
 is('drift: too strong swings', run(step('drive', 2), { k: 10 }).most > 20);
 console.log(`${L.length} lessons, ${bad} problems`); process.exit(bad ? 1 : 0);

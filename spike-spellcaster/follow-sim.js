@@ -1,7 +1,7 @@
 /* A small robot that follows the left edge of a line, for the lessons in Spike Spellcaster (lessons.js). No page needed:
    scripts/check-spike-lessons.js checks that it really does what the lessons say. Places in px, 4 px is 1 cm, as on the mats. */
 const FollowSim = (() => {
-  const WIDTH = 24, SPOT = 9, AHEAD = 18, BASE = 44, TARGET = 50, LATE = 4;
+  const WIDTH = 24, SPOT = 9, FRONT = 18, BASE = 44, TARGET = 50, LATE = 4;
   const TRACKS = {
     straight: x => 100,
     bends: x => 105 + 42 * Math.sin((x - 60) / 70) * Math.min(1, Math.max(0, (x - 60) / 120)),
@@ -18,10 +18,10 @@ const FollowSim = (() => {
   // 5 on black, 95 on white, and in between on an edge, because the spot of light covers a bit of both
   const part = d => Math.max(0, Math.min(1, 0.5 + d / (2 * SPOT)));
   const reflection = d => Math.round(5 + 90 * Math.max(part(d), part(-d - WIDTH)));
-  /* o.steer(error, sum, change) gives the steering, -100 to 100. o: track, speed (px a second), weak: the right motor's loss, y: start beside the edge
+  /* o.steer(error, sum, change) gives the steering, -100 to 100. o: track, speed (px a second), ahead (how far the sensor is in front of the wheels), weak: the right motor's loss, y: start beside the edge
      change is how much the error changed in 1/20 s. Answers the path, the errors and how it went. */
   function run(o) {
-    const lo = o.black ?? 5, hi = o.white ?? 95, pts = edge(o.track || 'bends'), dt = 1 / 60, log = []; let x = 40, y = pts[20][1] + (o.y || 0), h = 0, near = 25, l = 0, r = 0, sum = 0, steer = 0, lost = false, t = 0;
+    const lo = o.black ?? 5, hi = o.white ?? 95, AHEAD = o.ahead ?? FRONT, pts = edge(o.track || 'bends'), dt = 1 / 60, log = []; let x = 40, y = pts[20][1] + (o.y || 0), h = 0, near = 25, l = 0, r = 0, sum = 0, steer = 0, lost = false, t = 0;
     const past = [], eyes = [];
     for (; t < 30 && x < 700; t += dt) {
       eyes.push([x, y, h]); const [ex, ey, eh] = eyes[Math.max(0, eyes.length - 1 - LATE)];   // what it sees is already a moment old

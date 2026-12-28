@@ -139,6 +139,19 @@ motor_pair.stop()
     { id: 'g6', set: 'Skills', title: 'Do not drop the tower', brief: 'The robot carries a tower of blocks. It falls over when the speed jumps by more than 25 at once, and that includes stopping. Bring it to the box.', hint: 'Speed up in steps: 25, a short wait, then 50. Slow down in steps too, before you stop.', par: { time: 5 },
       build: robot(), lesson: 'smooth', tower: 1, mat: () => ({ start: [60, 220], marks: [box('box', 420, 175, 90, 90, { label: '', fill: 'rgba(59,130,246,.25)' })] }),
       goals: [stop({ score: v => v.robotIn('box'), end: 1 }), { text: 'The tower is still standing', end: 1, score: v => !v.ev.fell }] },
+
+    { id: 'b1', set: 'Build', title: 'The hole in the wall', brief: 'Drive along the wall on the right, and stop next to the hole. The hole is in a new place every time. Where must the distance sensor sit?', hint: 'Put the distance sensor on the right side. Start driving, wait until the distance is more than 20, and stop.', par: { blocks: 3, time: 10 },
+      build: { ports: { A: 'wheelL', B: 'wheelR', D: 'distance' } }, own: 1, ready: { ports: { A: 'wheelL', B: 'wheelR', D: 'distance' }, at: { distance: 'right' } }, why: 'Its distance sensor looks to the right, at the wall.', lesson: 'mount',
+      mat: (s, n) => { const x = n(200, 400); return { start: [60, 200], walls: [{ x: 14, y: 250, w: x - 14, h: 26 }, { x: x + 72, y: 250, w: 546 - x - 72, h: 26 }], marks: [{ name: 'hole', label: '', x, y: 150, w: 72, h: 100, fill: 'rgba(59,130,246,.18)' }] }; },
+      goals: [{ text: 'Stop next to the hole', end: 1, score: v => Math.abs(v.base.x - v.mark('hole').x - 36) < 42 }] },
+    { id: 'b2', set: 'Build', title: 'Two eyes on the line', brief: 'Follow the line and stop on the crossing. With one colour sensor the crossing is hard to see. With two it is easy.', hint: 'Put one colour sensor at the front left and one at the front right. Steer by the left light minus the right light, until both see less than 30.', par: { time: 14 },
+      build: { ports: { A: 'wheelL', B: 'wheelR', C: 'colour' } }, own: 1, ready: { ports: { A: 'wheelL', B: 'wheelR', C: 'colour', E: 'colour2' }, at: { colour: 'frontLeft', colour2: 'frontRight' } }, why: 'It has one colour sensor on each side of the line: left on C and right on E.', lesson: 'mount',
+      mat: (s, n) => { const x = n(400, 480); return { start: [60, 300], lines: [{ path: [{ x: 50, y: 300 }, { x: 140, y: 300 }, { x: 200, y: 270 }, { x: 250, y: 210 }, { x: 310, y: 180 }, { x: 546, y: 180 }], width: 20 }, { path: [{ x, y: 90 }, { x, y: 270 }], width: 20 }], marks: [{ name: 'cross', label: '', x: x - 44, y: 140, w: 88, h: 80, fill: 'rgba(59,130,246,.18)' }] }; },
+      goals: [{ text: 'Stop on the crossing', end: 1, score: v => v.robotIn('cross') }] },
+    { id: 'b3', set: 'Build', title: 'One trip, two penguins', brief: 'Bring both penguins to the box. One stands in front of the robot and one behind it. You may use two attachments.', hint: 'Put the gripper at the front and the forklift at the back. Pick up one, drive back to the other, pick that up too, and drive to the box.', par: { time: 13 },
+      build: robot('gripper'), own: 1, ready: { ...robot('gripper', { E: 'forklift' }), at: { gripper: 'front', forklift: 'back' } }, why: 'It has a gripper at the front and a forklift at the back.', lesson: 'mount',
+      mat: () => ({ start: [280, 110], marks: [box('box', 225, 270, 110, 156, { label: '', fill: 'rgba(59,130,246,.25)' })], objs: [{ kind: 'penguin', x: 400, y: 110 }, { kind: 'penguin', x: 160, y: 110 }] }),
+      goals: [{ text: 'Both penguins in the box', end: 1, score: v => v.objs.filter(o => v.inMark(o, 'box')).length / 2 }] },
   ];
 
   const START = { ports: { A: 'wheelL', B: 'wheelR' } };
@@ -147,7 +160,7 @@ motor_pair.stop()
   const put = (list, m, v) => list.filter(o => v.inMark(o, m)).length / list.length;
 
   const MISSIONS = [
-    { id: 'm1', stars: 0, title: 'Harbour Clean-up', build: START, floor: '#d9ecf2', parts: ['plough', 'gripper'],
+    { id: 'm1', stars: 0, title: 'Harbour Clean-up', build: START, ready: { ports: { A: 'wheelL', B: 'wheelR' }, front: 'plough' }, why: 'The plough pushes a whole row at once.', floor: '#d9ecf2', parts: ['plough', 'gripper'],
       brief: 'Litter has drifted into the harbour. Push it into the recycling area before the tide comes in, and leave the buoys where they are.',
       tip: 'A plough can push a whole row at once. A gripper is more careful, but it carries one thing at a time.',
       mat: () => ({ start: [70, 220], marks: [{ ...HOME, x: 24, y: 175, w: 90, h: 90 }, box('recycling', 420, 70, 126, 300, { fill: 'rgba(34,197,94,.25)' })],
@@ -156,7 +169,7 @@ motor_pair.stop()
         { text: 'Buoys not moved, 10 points each', pts: 20, end: 1, score: v => v.of('buoy').filter(v.still).length / 2 }, parked(20)],
       surprise: { text: 'Finish with the hub light on green, to show that the harbour is open.', score: v => v.ev.light === 'green' && v.robotIn('home') } },
 
-    { id: 'm2', stars: 2, title: 'Penguin Rescue', build: START, floor: '#e6f1f8', parts: ['gripper', 'forklift'],
+    { id: 'm2', stars: 2, title: 'Penguin Rescue', build: START, ready: robot('gripper'), why: 'The gripper carries one penguin at a time.', floor: '#e6f1f8', parts: ['gripper', 'forklift'],
       brief: 'The ice is breaking up. Carry the three penguins to the safe island. Pushing a penguin over the ice counts for only half.',
       tip: 'Plan the shortest route on paper first. Which penguin comes first?',
       mat: () => ({ start: [80, 370], marks: [{ ...HOME, x: 35, y: 325, w: 90, h: 90, under: 1 }, box('island', 400, 30, 146, 130, { fill: '#ffffff' })],
@@ -165,7 +178,7 @@ motor_pair.stop()
         { text: 'Cones not moved, 10 points each', pts: 20, end: 1, score: v => v.of('cone').filter(v.still).length / 2 }, parked(20)],
       surprise: { text: 'Show a heart on the hub when all three penguins are safe.', score: v => v.ev.image === 'HEART' && v.of('penguin').every(p => v.inMark(p, 'island')) } },
 
-    { id: 'm3', stars: 4, title: 'Fruit Farm', build: START, floor: '#e9f0d8', parts: ['gripper', 'colour'], changes: 1,
+    { id: 'm3', stars: 4, title: 'Fruit Farm', build: START, ready: robot('gripper'), why: 'The colour sensor at the front sees whether an apple is red, and the gripper picks it.', floor: '#e9f0d8', parts: ['gripper', 'colour'], changes: 1,
       brief: 'Pick only the ripe, red apples and put them in the basket. The green ones must stay on their trees. Nobody knows which apples are ripe until the robot looks.',
       tip: 'Drive up to an apple until the colour sensor can see it, then let the program decide with an if block.',
       mat: s => { const c = s(['red', 'red', 'green', 'green']); return { start: [80, 330], marks: [{ ...HOME, x: 35, y: 285, w: 90, h: 90 }, box('basket', 330, 310, 216, 116, { fill: 'rgba(185,138,78,.35)', under: 1 })].concat([160, 260, 360, 460].map((x, i) => ({ name: 't' + i, x: x - 26, y: 40, w: 52, h: 64, label: 'Tree ' + (i + 1), fill: 'rgba(23,96,45,.25)', edge: '#17602d' }))), objs: [160, 260, 360, 460].map((x, i) => ({ kind: 'apple', x, y: 90, colour: c[i] })) }; },
@@ -173,7 +186,7 @@ motor_pair.stop()
         { text: 'Green apples left on the tree, 10 points each', pts: 20, end: 1, score: v => v.objs.filter(o => o.colour === 'green' && v.still(o)).length / 2 }, parked(20)],
       surprise: { text: 'Beep once for every ripe apple, so exactly two beeps.', score: v => v.ev.beeps === 2 && put(v.objs.filter(o => o.colour === 'red'), 'basket', v) === 1 } },
 
-    { id: 'm4', stars: 7, title: 'Power the Town', build: START, floor: '#ece7da', parts: ['arm', 'colour'], changes: 1,
+    { id: 'm4', stars: 7, title: 'Power the Town', build: START, ready: robot('arm'), why: 'The colour sensor follows the cable, the arm on the right flips the switches, and the distance sensor sees the wall at the end.', floor: '#ece7da', parts: ['arm', 'colour'], changes: 1,
       brief: 'The power is out. Follow the cable around the town and flip the three switches. Each switch is beside a yellow patch, and the patches move every time.',
       tip: 'Follow the line for 0.1 seconds at a time until you see yellow. After the switch, follow the line for 1 second more to get off the patch, and then look for the next one.',
       mat: (s, n) => { const a = n(200, 350), b = n(205, 260), c = n(200, 350), p = (x, y, w, h) => ({ x, y, w, h, colour: 'yellow' });
@@ -182,21 +195,21 @@ motor_pair.stop()
       goals: [...['the school', 'the clinic', 'the library'].map((t, i) => ({ text: 'Power for ' + t, pts: 25, score: v => v.objs[i].lit })), { text: 'Finish parked in the town', pts: 15, end: 1, score: v => v.robotIn('town') }, clean(10)],
       surprise: { text: 'Write how many switches you flipped on the hub: 3.', score: v => /^\s*3\s*$/.test(v.ev.text || '') && v.objs.every(o => o.lit) } },
 
-    { id: 'm5', stars: 10, title: 'Warehouse Shift', build: START, floor: '#ebe6df', parts: ['forklift', 'colour'], changes: 1,
+    { id: 'm5', stars: 10, title: 'Warehouse Shift', build: START, ready: robot('forklift'), why: 'The colour sensor reads the crate, and the forklift lifts it.', floor: '#ebe6df', parts: ['forklift', 'colour'], changes: 1,
       brief: 'Three heavy crates must go onto the shelves. Each crate belongs on the shelf with its own colour, and the crates stand in a new order every time.',
       tip: 'Look at the colour before you lift. A function or a variable for the right shelf saves many blocks.',
       mat: s => { const c = s(['red', 'blue', 'yellow']), y = [100, 220, 340]; return { start: [80, 220], marks: [{ ...HOME, x: 35, y: 175, w: 90, h: 90 }].concat(['red', 'blue', 'yellow'].map((k, i) => ({ name: k, label: k.toUpperCase(), shelf: 1, x: 460, y: y[i] - 40, w: 86, h: 80, fill: { red: '#f6b4ae', blue: '#b5cdf8', yellow: '#f4dc8a' }[k] }))), objs: y.map((yy, i) => ({ kind: 'crate', x: 200, y: yy, colour: c[i] })) }; },
       goals: [{ text: 'Crates on the right shelf, 25 points each', pts: 75, score: v => v.objs.reduce((n, o) => n + (o.shelved ? (v.inMark(o, o.colour) ? 1 : 0.4) : 0), 0) / 3 }, parked(15), clean(10)],
       surprise: { text: 'The truck leaves early: finish everything within 45 seconds.', score: v => v.ev.time <= 45 && v.objs.every(o => o.shelved && v.inMark(o, o.colour)) } },
 
-    { id: 'm6', stars: 13, title: 'Mars Base', build: START, floor: '#e9c3a4', parts: ['gripper', 'distance'], changes: 1,
+    { id: 'm6', stars: 13, title: 'Mars Base', build: START, ready: robot('gripper'), why: 'The distance sensor finds the boulder, and the gripper carries the samples.', floor: '#e9c3a4', parts: ['gripper', 'distance'], changes: 1,
       brief: 'Bring three rock samples back to the base. A dust storm drops a boulder in one of the three lanes, and it is in a new lane every time.',
       tip: 'The distance sensor tells you whether a lane is open. The sample behind the boulder can still be reached from the side.',
       mat: s => { const y = [90, 220, 350], b = s([0, 1, 2])[0]; return { start: [80, 220], walls: [{ x: 265, y: y[b] - 30, w: 60, h: 60, rock: 1 }], marks: [{ ...HOME, label: 'BASE', x: 26, y: 120, w: 110, h: 200 }], objs: y.map(yy => ({ kind: 'sample', x: 490, y: yy })) }; },
       goals: [{ text: 'Samples in the base, 25 points each', pts: 75, score: v => put(v.objs, 'home', v) }, { ...parked(15), text: 'Finish parked in the base' }, clean(10)],
       surprise: { text: 'Finish facing the samples again, ready for the next trip.', score: v => Math.abs(v.heading()) < 12 && v.robotIn('home') && put(v.objs, 'home', v) === 1 } },
 
-    { id: 'm7', stars: 16, title: 'Mini RoboMission', build: START, floor: '#efe9d9', parts: ['forklift', 'arm', 'colour'], changes: 1, boss: 1,
+    { id: 'm7', stars: 16, title: 'Mini RoboMission', build: START, ready: robot('forklift', { D: 'arm' }), why: 'The forklift takes the crate and the penguin, and the arm on the right flips the switch.', floor: '#efe9d9', parts: ['forklift', 'arm', 'colour'], changes: 1, boss: 1,
       brief: 'Everything at once, as in a real WRO round: a crate, a penguin, a switch and litter on one mat, in two minutes. The crate is red or blue, and must go to the depot with that colour.',
       tip: 'You choose the robot and the order. Do the jobs you are sure of first.',
       mat: s => ({ start: [80, 370], marks: [{ ...HOME, x: 35, y: 325, w: 90, h: 90, under: 1 }, box('red', 440, 320, 106, 100, { fill: '#f6b4ae', label: 'RED DEPOT' }), box('blue', 440, 20, 106, 100, { fill: '#b5cdf8', label: 'BLUE DEPOT' }), box('island', 210, 20, 110, 90, { fill: '#fff' }), box('bin', 18, 180, 90, 90, { fill: 'rgba(34,197,94,.25)' })],

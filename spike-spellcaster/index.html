@@ -506,7 +506,7 @@ function drawRobot() {
   ctx.beginPath(); ctx.moveTo(ROBOT_R-2,0); ctx.lineTo(ROBOT_R-8,-4); ctx.moveTo(ROBOT_R-2,0); ctx.lineTo(ROBOT_R-8,4); ctx.stroke();
   if (RobotWorld.on) RobotWorld.drawTools(ctx);
   // colour sensor dot (front)
-  if (RobotWorld.has('colour')) {
+  if (!RobotWorld.on) {
   ctx.beginPath(); ctx.arc(ROBOT_R-3,0,3,0,7);
   ctx.fillStyle = getColourAt(x+Math.cos(rad(heading))*(ROBOT_R-3), y+Math.sin(rad(heading))*(ROBOT_R-3)).css;
   ctx.fill();
@@ -517,8 +517,8 @@ function drawRobot() {
 
 function drawSensorRay() {
   const {x,y,heading} = base;
-  const d = castRay(x,y,rad(heading));
-  const ex = x+Math.cos(rad(heading))*d, ey = y+Math.sin(rad(heading))*d;
+  const way = rad(RobotWorld.angle('distance')), d = castRay(x,y,way);
+  const ex = x+Math.cos(way)*d, ey = y+Math.sin(way)*d;
   ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(ex,ey);
   ctx.strokeStyle='rgba(10,100,130,0.75)'; ctx.lineWidth=1.5; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
   ctx.beginPath(); ctx.arc(ex,ey,3,0,7); ctx.fillStyle='#0a6482'; ctx.fill();
@@ -554,33 +554,30 @@ function getColourAt(px,py){
   if (onLine(px,py)) return { name:'black', css:'#111827' };
   return { name:null, css:'#c8c2a8' };
 }
-function sensedColour(){
-  const o = RobotWorld.inFront(); if (o && o.colour) return { name:o.colour, css:COLOUR_CSS[o.colour]||'#888' };
-  const p = frontSensorPoint(); return getColourAt(p.x,p.y);
+// part: 'colour' or 'colour2'. Where they sit is chosen in the workshop; on the free-play mats there is one, at the front.
+function sensedColour(part){
+  const o = RobotWorld.inFront(part); if (o && o.colour) return { name:o.colour, css:COLOUR_CSS[o.colour]||'#888' };
+  const p = RobotWorld.eyeAt(part); return getColourAt(p.x,p.y);
 }
 // The sensor lights up a spot of about 4 cm. On the edge of a line it covers some black and some white, so the light is in between.
 const SPOT = 9;
-function sensedReflection(){
-  const p = frontSensorPoint(), o = RobotWorld.inFront(); if (o && o.colour) return 55;
+function sensedReflection(part){
+  const p = RobotWorld.eyeAt(part), o = RobotWorld.inFront(part); if (o && o.colour) return 55;
   const c = getColourAt(p.x,p.y).name, floor = c && c!=='black' && c!=='white' ? 55 : c==='black' && !onLine(p.x,p.y) ? 8 : 95;
   let out = Infinity;                                  // how far outside the nearest line, less than 0 is on it
   for (const l of lines) for (let i=1;i<l.path.length;i++) out = Math.min(out, distToSeg(p.x,p.y,l.path[i-1],l.path[i]) - l.width/2);
   return RobotWorld.lit(Math.round(8 + (floor-8)*Math.max(0, Math.min(1, 0.5 + out/(2*SPOT)))));
 }
-const readDistanceCm = () => castRay(base.x,base.y,rad(base.heading))/PX_PER_CM;
+const readDistanceCm = () => castRay(base.x,base.y,rad(RobotWorld.angle('distance')))/PX_PER_CM;
 const readForce = () => forcePressed || RobotWorld.touching();
-function frontSensorPoint(){
-  const {x,y,heading}=base; const r=ROBOT_R-2;
-  return { x:x+Math.cos(rad(heading))*r, y:y+Math.sin(rad(heading))*r };
-}
 
 function updateSensorDisplay() {
   const {x,y,heading}=base;
-  const distCm = Math.round(castRay(x,y,rad(heading))/PX_PER_CM);
+  const distCm = Math.round(readDistanceCm());
   if (RobotWorld.on) RobotWorld.onChange?.();
   document.getElementById('sDist').textContent = distCm + ' cm';
   document.getElementById('sDistBar').style.width = Math.min(100, distCm/1.4) + '%';
-  const fp = frontSensorPoint(); const col = getColourAt(fp.x,fp.y);
+  const fp = RobotWorld.eyeAt(), col = getColourAt(fp.x,fp.y);
   document.getElementById('sColour').textContent = col.name || 'none';
   document.getElementById('sColour').style.color = col.name ? 'var(--tx)' : 'var(--muted)';
   document.getElementById('sReflect').textContent = sensedReflection();
@@ -657,7 +654,7 @@ async function driveWheels(dLtot, dRtot){
 function integrateContinuous(){
   if (!base.continuous) return;
   const per = stepSize();
-  if (!stepBase(base.continuous.vL*per, base.continuous.vR*per)) RobotWorld.leaning();
+  if (!stepBase(base.continuous.vL*per, base.continuous.vR*per)) RobotWorld.leaning(Math.sign(base.continuous.vL + base.continuous.vR));
 }
 
 function amountToPx(amount, unit){
@@ -872,10 +869,10 @@ function makeMotorPair(left, right){
 const until = async (test)=>{ while (!test()) await sleepMs(30); };
 function makeColorSensor(port){
   RobotWorld.need(port, 'colour');
-  const colour = ()=> sensedColour().name;
+  const part = RobotWorld.on ? RobotWorld.build.ports[String(port).toUpperCase()] : 'colour', colour = ()=> sensedColour(part).name;
   return {
     get_color: ()=> sense(colour),
-    get_reflected_light: ()=> sense(sensedReflection),
+    get_reflected_light: ()=> sense(()=> sensedReflection(part)),
     get_ambient_light: ()=> 0,
     get_rgb_intensity: ()=> [0,0,0,0],
     wait_until_color: (c)=> until(()=> colour()===c),

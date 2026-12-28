@@ -36,7 +36,6 @@ def follow(seconds):
 `;
 const C = "c = ColorSensor('C')\n", D = "d = DistanceSensor('D')\n", F = "tool = Motor('F')\n";
 const grab = 'tool.run_for_degrees(90)\n', drop = 'tool.run_for_degrees(-90)\n';
-const rig = (tool, more) => ({ ports: { A: 'wheelL', B: 'wheelR', C: 'colour', D: 'distance', F: tool, ...more } });
 const SOLVE = {
   d1: ['motor_pair.move(87)'],
   d2: ["for i in range(4):\n    motor_pair.move(50)\n    motor_pair.move(90, 'degrees', steering=-100)"],
@@ -60,12 +59,15 @@ straight(62, 90)`],
   g4: [F + `def flip():\n    ${grab}    ${drop}for cm in [25, 30, 15, 35]:\n    motor_pair.move(cm)\n    flip()`],
   g5: [C + D + "motor_pair.start(0, 50)\nd.wait_for_distance_closer_than(12)\nmotor_pair.stop()\nmotor_pair.move(90, 'degrees', steering=100)\nmotor_pair.start(0, 30)\nc.wait_until_color('green')\nmotor_pair.stop()"],
   g6: [D + "motor_pair.start(0, 25)\nwait_for_seconds(0.2)\nmotor_pair.start(0, 50)\nd.wait_for_distance_closer_than(32)\nmotor_pair.start(0, 25)\nd.wait_for_distance_closer_than(16)\nmotor_pair.stop()"],
+  b1: [D + "motor_pair.start(0, 50)\nwhile d.get_distance_cm() < 20:\n    pass\nmotor_pair.stop()"],
+  b2: [C + "r = ColorSensor('E')\nwhile c.get_reflected_light() + r.get_reflected_light() > 60:\n    motor_pair.start(steering=c.get_reflected_light() - r.get_reflected_light(), speed=30)\n    wait_for_seconds(0.05)\nmotor_pair.stop()"],
+  b3: [F + `fork = Motor('E')\nmotor_pair.move(21.5)\n${grab}motor_pair.move(-43)\nfork.run_for_degrees(90)\nmotor_pair.move(21.5)\nmotor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(60)\n${drop}fork.run_for_degrees(-90)`],
   c1: [C + "motor_pair.move(62)\nif c.get_color() == 'red':\n    motor_pair.move(90, 'degrees', steering=-100)\nelse:\n    motor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(36)"],
   a1: [F + `motor_pair.move(60)\n${grab}motor_pair.move(90, 'degrees', steering=-100)\nmotor_pair.move(56)\n${drop}`],
   a2: [F + `motor_pair.move(31)\n${grab}motor_pair.move(90, 'degrees', steering=100)\nmotor_pair.move(58)\n${drop}`],
   a3: [F + `motor_pair.move(40)\n${grab}${drop}motor_pair.move(45)\n${grab}`],
-  m1: [GO(70, 220) + 'go(440, 220)\nback(30, -120, 0)\ngo(320, 220)\nback(40, -160, 0)\ngo(110, 120)\ngo(440, 120)\nback(85, -340, 0)\ngo(100, 320)\ngo(440, 320)\nback(85, -340, 0)\ngo(70, 220)\n', { ports: { A: 'wheelL', B: 'wheelR' }, front: 'plough' }, "hub.status_light.on('green')"],
-  m2: [F + GO(80, 370) + `go(204, 370)\n${grab}go(330, 300)\ngo(330, 60)\ngo(490, 60)\n${drop}back(20, -80, 0)\ngo(320, 130)\ngo(320, 230)\nface(180)\n${grab}go(320, 100)\ngo(440, 100)\n${drop}back(20, -80, 0)\ngo(116, 130)\n${grab}go(200, 60)\ngo(420, 60)\n${drop}back(12, -48, 0)\ngo(80, 200)\ngo(80, 370)\n`, rig('gripper'), "hub.light_matrix.show_image('HEART')"],
+  m1: [GO(70, 220) + 'go(440, 220)\nback(30, -120, 0)\ngo(320, 220)\nback(40, -160, 0)\ngo(110, 120)\ngo(440, 120)\nback(85, -340, 0)\ngo(100, 320)\ngo(440, 320)\nback(85, -340, 0)\ngo(70, 220)\n', undefined, "hub.status_light.on('green')"],
+  m2: [F + GO(80, 370) + `go(204, 370)\n${grab}go(330, 300)\ngo(330, 60)\ngo(490, 60)\n${drop}back(20, -80, 0)\ngo(320, 130)\ngo(320, 230)\nface(180)\n${grab}go(320, 100)\ngo(440, 100)\n${drop}back(20, -80, 0)\ngo(116, 130)\n${grab}go(200, 60)\ngo(420, 60)\n${drop}back(12, -48, 0)\ngo(80, 200)\ngo(80, 370)\n`, undefined, "hub.light_matrix.show_image('HEART')"],
   m3: [F + C + GO(80, 330) + `slot = 0
 for x in [160, 260, 360, 460]:
     go(x, 230)
@@ -83,7 +85,7 @@ for x in [160, 260, 360, 460]:
         back(26, 0, 104)
 go(200, 240)
 go(80, 330)
-`, rig('gripper'), 'BEEP'],
+`, undefined, 'BEEP'],
   m4: [F + C + D + FOLLOW + `for k in range(3):
     while c.get_color() != 'yellow':
         follow(0.1)
@@ -92,7 +94,7 @@ go(80, 330)
 while d.get_distance_cm() > 13:
     follow(0.1)
 motor_pair.stop()
-`, rig('arm'), 'hub.light_matrix.write("3")'],
+`, undefined, 'hub.light_matrix.write("3")'],
   m5: [F + C + GO(80, 220) + `row = {'red': 100, 'blue': 220, 'yellow': 340}
 for y in [100, 220, 340]:
     go(110, y)
@@ -107,7 +109,7 @@ for y in [100, 220, 340]:
     go(110, 280 if to > 220 else 160)
 go(110, 220)
 go(80, 220)
-`, rig('forklift'), ''],
+`, undefined, ''],
   m6: [F + D + GO(80, 220) + `blocked = -1
 spot = 0
 for y in [90, 220, 350]:
@@ -138,8 +140,8 @@ go(100, 290)
 ${drop}back(10, 40, 0)
 go(110, 220)
 face(0)
-`, rig('gripper'), ''],
-  m7: [F + "arm = Motor('E')\n" + C + GO(80, 370) + `go(214, 370)
+`, undefined, ''],
+  m7: [F + "arm = Motor('D')\n" + C + GO(80, 370) + `go(214, 370)
 red = c.get_color() == 'red'
 ${grab}if red:
     go(460, 370)
@@ -165,7 +167,7 @@ ${drop}back(10, -40, 0)
 go(150, 130)
 go(150, 330)
 go(80, 370)
-`, rig('forklift', { E: 'arm', D: undefined }), "hub.light_matrix.show_image('YES')\nhub.speaker.beep()"],
+`, undefined, "hub.light_matrix.show_image('YES')\nhub.speaker.beep()"],
 };
 // the arm hangs on the right: heading right it passes above the switch
 SOLVE.m7[0] = SOLVE.m7[0].replace('face(180)\narm.run_for_degrees(-90)', 'face(0)\narm.run_for_degrees(90)');
@@ -192,7 +194,9 @@ SOLVE.m7[0] = SOLVE.m7[0].replace('face(180)\narm.run_for_degrees(-90)', 'face(0
       let src = code.replace('BEEP', surprise ? 'hub.speaker.beep()' : 'pass');
       if (surprise && extra !== 'BEEP') src += '\n' + extra;
       const r = await p.evaluate(async ({ id, src, build, surprise, numbers }) => {
-        RobotWorld.onLoad = null; loadMission(id, build); await new Promise(r => setTimeout(r, 90)); RobotWorld.surprise = surprise; setMode('py'); setSpeed('fast');
+        RobotWorld.onLoad = null; const lv = ADVENTURE.byId[id], ready = lv.ready && RobotWorld.ready(lv, null); loadMission(id, build || ready);   // missions are played with their ready-made robot
+        if (ready && (Object.keys(lv.ready.ports).some(q => ready.ports[q] !== lv.ready.ports[q]) || (lv.ready.front || null) !== ready.front || Object.keys(lv.ready.at || {}).some(q => ready.at[q] !== lv.ready.at[q]))) throw new Error(id + ': the ready-made robot has parts that do not fit');
+        await new Promise(r => setTimeout(r, 90)); RobotWorld.surprise = surprise; setMode('py'); setSpeed('fast');
         let res = null; RobotWorld.onFinish = x => res = x; document.getElementById('codeInput').value = src;
         if (numbers) {
           let x = ADVENTURE.byId[id].program.xml; x = x.replace(/(<field name="SPD">)\d+/, '$1' + numbers.SPD); for (const k in numbers) x = x.replace(new RegExp(`(<field name="VAR">${k}</field><value name="VALUE"><block type="math_number"><field name="NUM">)[^<]*`), '$1' + numbers[k]);
