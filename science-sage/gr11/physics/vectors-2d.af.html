@@ -192,7 +192,7 @@
     <h2>Skalare vs Vektore</h2>
     <p>'n <strong style="color:#93c5fd">Skalaar</strong> het slegs grootte (bv. spoed, massa, temperatuur). 'n <strong style="color:#93c5fd">Vektor</strong> het sowel grootte as rigting (bv. krag, snelheid, verplasing, versnelling).</p>
     <p>Vektore word in vetdruk geskryf (<strong>F</strong>) of met 'n pyltjie bo die simbool (F⃗). Die grootte word geskryf as |<strong>F</strong>| of eenvoudig F (skuinsdruk).</p>
-    <div class="callout"><strong>Rigtingkonvensies wat in CAPS gebruik word:</strong> Peiling vanaf die positiewe x-as (antikloksgewys gemeet), kompaspeiling (N/S/O/W), of hoek relatief tot 'n benoemde rigting aangedui (bv. 30° N van O).</div>
+    <div class="callout"><strong>Rigtingkonvensies wat in CAPS gebruik word:</strong> Hoek vanaf die positiewe x-as (antikloksgewys gemeet), kompaspeiling (N/S/O/W), of hoek relatief tot 'n benoemde rigting aangedui (bv. 30° N van O).</div>
 
     <h2>'n Vektor in Komponente Ontbind</h2>
     <p>Enige vektor <strong>F</strong> teen hoek θ vanaf die positiewe x-as kan in loodregte komponente verdeel word:</p>
@@ -209,6 +209,7 @@
       Noord: 80 cos 30° = 69,3 N<br>
       Oos: 80 sin 30° = 40 N
     </div>
+    <p><strong>Voorbeeld:</strong> 20 N teen 25° wes van suid. Begin by suid en draai na wes: suid 20 cos 25° = 18,1 N, wes 20 sin 25° = 8,5 N.</p>
 
     <h2>Vektore Bymekaartel met Komponente</h2>
     <p>Om veelvuldige vektore algebraïes bymekaar te tel:</p>
@@ -235,17 +236,44 @@
         <tr><td>ΣFy</td><td>Som van al die y-komponente</td><td>N</td></tr>
       </tbody>
     </table>
+    <p>Die <strong>resultant</strong> is die enkele vektor wat dieselfde uitwerking het as al die vektore saam.</p>
+    <p><strong>Voorbeeld:</strong> 'n skip vaar 30 km op 'n peiling van 060° en dan 40 km op 150°. Oos: 26,0 + 20,0 = 46,0 km. Noord: 15,0 − 34,6 = −19,6 km. Dit is 50 km ver, 23° suid van oos. Die peiling is 90° + 23° = 113°.</p>
 
     <h2>Driehoek- en Parallelogramwette</h2>
     <p><strong style="color:#93c5fd">Driehoekwet:</strong> Teken vektore kop-tot-stert (een na die ander). Die resultant is die vektor wat van die stert van die eerste na die kop van die laaste geteken word, en sluit die driehoek.</p>
     <p><strong style="color:#93c5fd">Parallelogramwet:</strong> Teken albei vektore vanaf dieselfde punt. Voltooi die parallelogram. Die resultant is die diagonaal vanaf die gemeenskaplike punt.</p>
     <div class="callout"><strong>Skaaldiagramme:</strong> Kies 'n gepaste skaal (bv. 1 cm = 10 N), teken akkuraat met 'n liniaal en gradeboog, en meet die resultant. Vermeld die skaal wat gebruik is.</div>
+    <div style="max-width:440px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 240" style="width:100%;height:auto;display:block" role="img" aria-label="Skaaldiagram: 40 newton oos is 4 sentimeter en 30 newton noord is 3 sentimeter, kop aan stert geteken. Die resultant is 5 sentimeter lank, dus 50 newton teen 37 grade noord van oos" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="60" y1="32" x2="60.0" y2="190.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="110" y1="32" x2="110.0" y2="190.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="160" y1="32" x2="160.0" y2="190.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="210" y1="32" x2="210.0" y2="190.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="260" y1="32" x2="260.0" y2="190.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="60" y1="190" x2="268.0" y2="190.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="60" y1="140" x2="268.0" y2="140.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="60" y1="90" x2="268.0" y2="90.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="60" y1="40" x2="268.0" y2="40.0" stroke="currentColor" stroke-width="0.6" opacity=".35"/>
+        <line x1="60" y1="190" x2="248.0" y2="190.0" stroke="#38bdf8" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#38bdf8" transform="translate(260 190) rotate(0)"/>
+        <line x1="260" y1="190" x2="260.0" y2="52.0" stroke="#fb923c" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#fb923c" transform="translate(260 40) rotate(-90)"/>
+        <line x1="60" y1="190" x2="250.4" y2="47.2" stroke="#22c55e" stroke-width="4"/><path d="M0 0 L-14 -7 L-14 7 Z" fill="#22c55e" transform="translate(260 40) rotate(-36.9)"/>
+        <path d="M104 190 A44 44 0 0 0 95 164" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="110" y="180">37°</text>
+        <text x="160" y="212" text-anchor="middle">40 N (4 cm)</text>
+        <text x="272" y="120">30 N (3 cm)</text>
+        <text x="146" y="98" text-anchor="end">R = 50 N (5 cm)</text>
+        <text x="160" y="234" text-anchor="middle">Skaal: 1 cm = 10 N</text>
+      </svg>
+    </div>
+    <p>40 N oos en 30 N noord, kop aan stert geteken, gee 'n lyn van 5 cm. Die resultant is 50 N teen 37° noord van oos.</p>
 
     <h2>Ewewig en die Ewewigskrag</h2>
     <p>'n Voorwerp is in <strong style="color:#93c5fd">ewewig</strong> wanneer die netto krag daarop nul is. Vir 2D-probleme beteken dit:</p>
     <div class="formula">ΣFx = 0  EN  ΣFy = 0</div>
     <p>'n Geslote vektordiagram (die kop van die laaste vektor ontmoet die stert van die eerste) dui op ewewig.</p>
     <p>Die <strong style="color:#93c5fd">ewewigskrag</strong> is die enkele krag wat 'n stelsel in ewewig sou bring. Dit is gelyk in grootte maar teenoorgesteld in rigting aan die resultant.</p>
+    <p><strong>Voorbeeld:</strong> twee kabels trek elk met 100 N, teen 45° en 135°. Die sywaartse dele kanselleer. Die opwaartse dele is elk 70,7 N, dus dra hulle 'n gewig van 141 N.</p>
+    <p><strong>Voorbeeld:</strong> 'n lamp van 50 N hang aan 'n sywaartse kabel en 'n kabel teen 45°. F₂ sin 45° = 50, dus is F₂ = 70,7 N. Die sywaartse kabel trek met F₂ cos 45° = 50 N.</p>
 
     <h2>Uitgewerkte Voorbeeld — Drie Kragte in 2D</h2>
     <p>Drie kragte werk op 'n voorwerp in: F₁ = 40 N teen 0°, F₂ = 30 N teen 90°, F₃ = 50 N teen 210°. Vind die resultant.</p>

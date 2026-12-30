@@ -235,6 +235,7 @@
       <tr><td>θ</td><td>Angle between B and the normal to the surface</td><td>degrees / rad</td></tr>
     </table>
     <div class="callout"><strong>Key insight:</strong> When θ = 0° (B perpendicular to plane of loop, i.e., parallel to the normal), flux is maximum: Φ = BA. When θ = 90° (B parallel to plane of loop), flux is zero: Φ = 0.</div>
+    <p><strong>Flux linkage</strong> is NΦ. A coil of 50 turns and 0.02 m² in a 0.5 T field, with 30° between the field and the normal: Φ = 0.5 × 0.02 × cos 30° = 0.00866 Wb and NΦ = 0.433 Wb.</p>
 
     <h2>Faraday's Law of Electromagnetic Induction</h2>
     <p>An EMF is induced in a conductor whenever the <em>magnetic flux through it changes</em>. The magnitude of the induced EMF is proportional to the rate of change of flux and the number of turns:</p>
@@ -249,22 +250,57 @@
     </ul>
     <p><strong>To increase the induced EMF:</strong> increase N (more turns), increase B (stronger magnet), decrease Δt (move faster), increase A (larger coil).</p>
     <p>A straight conductor that moves through a magnetic field also has an EMF induced in it. If a rod of length L slides at speed v on rails that form a closed circuit, the area of the circuit changes by Lv every second. When the rod, its motion and the field B are all perpendicular to one another, the flux changes by BLv every second, so <strong>|ε| = BLv</strong>.</p>
+    <p><strong>Example:</strong> the flux through 100 turns drops from 0.06 Wb to 0.01 Wb in 0.05 s. The EMF is 100 × 0.05 ÷ 0.05 = 100 V.</p>
 
     <h2>Lenz's Law</h2>
     <p>The induced current flows in a direction such that its magnetic effect <strong>opposes the change in flux</strong> that caused it. This is a consequence of the law of conservation of energy.</p>
     <div class="callout"><strong>Worked example:</strong> A bar magnet's North pole is pushed toward a coil from the left. The flux through the coil increases (B points right into the coil, Φ increases). By Lenz's Law, the induced current must create a magnetic field that opposes this increase — so the induced B must point to the left (out of the left face). Using the right-hand rule, the induced current flows counter-clockwise when viewed from the left (the left face acts as a North pole to repel the incoming magnet). This means you must do work to push the magnet in — consistent with energy conservation.</div>
+    <ul>
+      <li>If the flux increases, the induced field points against the original field.</li>
+      <li>If the flux decreases, it points the same way.</li>
+      <li>If the flux stays the same, there is no EMF, however large the flux is.</li>
+    </ul>
+    <div style="max-width:520px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 480 220" style="width:100%;height:auto;display:block" role="img" aria-label="The north pole of a magnet moves towards a coil. The near face of the coil becomes a north pole and the current goes up on the side facing you" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <rect x="20" y="80" width="60" height="46" rx="3" fill="#2563eb" stroke="currentColor" stroke-width="2"/>
+        <rect x="80" y="80" width="60" height="46" rx="3" fill="#dc2626" stroke="currentColor" stroke-width="2"/>
+        <text x="50" y="109" text-anchor="middle" fill="#fff">S</text>
+        <text x="110" y="109" text-anchor="middle" fill="#fff">N</text>
+        <line x1="60" y1="58" x2="130.4" y2="58.0" stroke="#eab308" stroke-width="3"/><path d="M0 0 L-11.2 -5.6 L-11.2 5.6 Z" fill="#eab308" transform="translate(140 58) rotate(0)"/>
+        <text x="100" y="44" text-anchor="middle">moves right</text>
+        <line x1="150" y1="103" x2="440" y2="103" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <path d="M250 48 A16 55 0 0 0 250 158" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/>
+        <path d="M250 48 A16 55 0 0 1 250 158" fill="none" stroke="#fb923c" stroke-width="4"/>
+        <path d="M0 0 L-11.2 -5.6 L-11.2 5.6 Z" fill="#fb923c" transform="translate(266 96) rotate(-90)"/>
+        <path d="M282 48 A16 55 0 0 0 282 158" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/>
+        <path d="M282 48 A16 55 0 0 1 282 158" fill="none" stroke="#fb923c" stroke-width="4"/>
+        <path d="M0 0 L-11.2 -5.6 L-11.2 5.6 Z" fill="#fb923c" transform="translate(298 96) rotate(-90)"/>
+        <path d="M314 48 A16 55 0 0 0 314 158" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/>
+        <path d="M314 48 A16 55 0 0 1 314 158" fill="none" stroke="#fb923c" stroke-width="4"/>
+        <path d="M0 0 L-11.2 -5.6 L-11.2 5.6 Z" fill="#fb923c" transform="translate(330 96) rotate(-90)"/>
+        <path d="M346 48 A16 55 0 0 0 346 158" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/>
+        <path d="M346 48 A16 55 0 0 1 346 158" fill="none" stroke="#fb923c" stroke-width="4"/>
+        <path d="M0 0 L-11.2 -5.6 L-11.2 5.6 Z" fill="#fb923c" transform="translate(362 96) rotate(-90)"/>
+        <text x="212" y="96" text-anchor="middle">N</text>
+        <text x="388" y="96" text-anchor="middle">S</text>
+        <text x="298" y="184" text-anchor="middle">Current goes up on</text>
+        <text x="298" y="202" text-anchor="middle">the side facing you</text>
+      </svg>
+    </div>
 
     <h2>AC Generator</h2>
+    <p><strong>This is Grade 12 work in CAPS.</strong> It is here as a preview.</p>
     <p>A coil of N turns, area A, rotates at angular velocity ω in a uniform magnetic field B. The induced EMF varies sinusoidally:</p>
     <div class="formula">ε = NBAω sinωt<br>Peak EMF: ε_max = NBAω</div>
     <ul>
       <li>EMF is <strong>maximum</strong> when the coil is parallel to B (θ = 90°) — flux is zero but changing fastest</li>
       <li>EMF is <strong>zero</strong> when the coil is perpendicular to B (θ = 0°) — flux is maximum but not changing</li>
       <li><strong>Slip rings</strong> maintain contact as the coil rotates → AC output</li>
-      <li><strong>Split-ring commutator</strong> reverses connections every half-turn → DC output (motor)</li>
+      <li><strong>Split-ring commutator</strong> reverses connections every half-turn → DC output (DC generator)</li>
     </ul>
 
     <h2>Transformers</h2>
+    <p><strong>This is Grade 12 work in CAPS.</strong> It is here as a preview.</p>
     <p>A transformer uses electromagnetic induction to change AC voltage. An alternating current in the primary coil creates a changing flux in the iron core, which induces an EMF in the secondary coil.</p>
     <div class="formula">Vs/Vp = Ns/Np<br>VpIp = VsIs &nbsp;&nbsp;&nbsp; (ideal transformer — 100% efficient)</div>
     <ul>
@@ -274,6 +310,8 @@
       <li>Power transmission uses high voltage to reduce current → less I²R heating in cables</li>
     </ul>
     <div class="key-fact">Power loss in cables: P_loss = I²R. Doubling voltage (step-up) halves current → power loss reduces to one quarter.</div>
+    <p><strong>Example:</strong> a transformer with 1 000 and 50 turns changes 240 V to 12 V. A 6 Ω lamp on it draws 2 A and uses 24 W. The primary current is 24 ÷ 240 = 0.1 A.</p>
+    <p>High voltage also has drawbacks: it needs tall pylons, strong insulation and transformers at both ends, and it can kill.</p>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Back-EMF, Self-Inductance &amp; Three-Phase AC</div>
@@ -313,7 +351,7 @@
     <button class="print-btn" onclick="window.print()">🖨️ Print Workbook</button>
     <div class="wb-intro">Show all working. For direction questions, justify your answer using the right-hand rule or Lenz's Law explicitly.</div>
     <div class="wb-q"><div class="wb-qnum">Question 1</div><div class="wb-qtext">A rectangular coil of 40 turns has an area of 0.025 m². It is placed in a uniform magnetic field of 0.8 T with the plane of the coil at 30° to the field lines (i.e. θ = 60° between B and the normal). Calculate the magnetic flux through the coil and the total flux linkage (NΦ).</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">Φ = BA cos θ = 0,8 × 0,025 × cos 60° = 0,010 Wb; flux linkage NΦ = 40 × 0,010 = 0,40 Wb</div></details></div>
-    <div class="wb-q"><div class="wb-qnum">Question 2</div><div class="wb-qtext">A coil of 200 turns experiences a change in magnetic flux from 0.05 Wb to 0.02 Wb in 0.04 s. (a) Calculate the magnitude of the induced EMF. (b) Is flux increasing or decreasing? (c) State whether this represents energy being absorbed or released by the coil, and explain using Lenz's Law.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) ε = NΔΦ/Δt = 200 × (0,05 − 0,02)/0,04 = 150 V<br>(b) Decreasing<br>(c) By Lenz’s law the induced current sets up a field in the same direction as the original field, opposing the decrease. The energy of the induced current comes from the energy released as the magnetic field (flux) through the coil decreases — energy is conserved, not created.</div></details></div>
+    <div class="wb-q"><div class="wb-qnum">Question 2</div><div class="wb-qtext">A coil of 200 turns experiences a change in magnetic flux from 0.05 Wb to 0.02 Wb in 0.04 s. (a) Calculate the magnitude of the induced EMF. (b) Is flux increasing or decreasing? (c) Use Lenz's Law to state the direction of the induced field.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) ε = NΔΦ/Δt = 200 × (0,05 − 0,02)/0,04 = 150 V<br>(b) Decreasing<br>(c) The same direction as the original field, because the flux is decreasing.</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 3</div><div class="wb-qtext">A bar magnet is moved toward a circular coil so that the North pole enters from the right. (a) State whether the flux through the coil is increasing or decreasing. (b) Using Lenz's Law, determine the direction of the induced current in the coil (clockwise or anticlockwise when viewed from the right). (c) Draw a diagram showing the induced magnetic poles on the faces of the coil and explain why this opposes the motion of the magnet.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Increasing<br>(b) The induced current makes the right-hand face of the coil a north pole to oppose the approaching north pole; viewed from the right, the current is anticlockwise.<br>(c) Diagram: N on the right face of the coil, S on the left face. Like poles repel, so the coil pushes back against the magnet; work must be done to move the magnet in, and this work becomes electrical energy.</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 4</div><div class="wb-qtext">A step-up transformer has 500 primary turns and 2 000 secondary turns. The primary is connected to a 230 V AC supply. (a) Calculate the secondary voltage. (b) If a 40 Ω load is connected to the secondary, calculate the secondary current and primary current. (c) Verify that power is conserved (P_primary = P_secondary).</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) V<sub>s</sub> = V<sub>p</sub>N<sub>s</sub>/N<sub>p</sub> = 230 × 2 000/500 = 920 V<br>(b) I<sub>s</sub> = 920/40 = 23 A; I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub>/V<sub>p</sub> = 920 × 23/230 = 92 A<br>(c) P<sub>p</sub> = 230 × 92 = 21 160 W; P<sub>s</sub> = 920 × 23 = 21 160 W ✓ (ideal transformer)</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 5</div><div class="wb-qtext">Explain why high-voltage transmission lines are used to carry electricity over long distances. In your answer: (a) state the relationship between transmission voltage and current, (b) explain the effect on power losses in the cable using the formula P = I²R, and (c) give one disadvantage of very high voltage transmission.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) P = VI: for the same power, the current is inversely proportional to the voltage.<br>(b) Power lost as heat in the cables is P = I²R; reducing the current reduces the losses greatly (halving I quarters the loss).<br>(c) e.g. very tall pylons and good insulation are needed; danger of electrocution or arcing; transformers are needed at both ends (cost).</div></details></div>

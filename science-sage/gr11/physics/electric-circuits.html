@@ -228,8 +228,10 @@
     <div class="formula">V = IR &nbsp;&nbsp;&nbsp; P = VI = I²R = V²/R</div>
     <p>In a <strong>series</strong> circuit: same current everywhere; resistances add (R_total = R₁ + R₂ + …); voltages add up to the supply voltage.<br>
     In a <strong>parallel</strong> circuit: same voltage across each branch; currents add; 1/R_total = 1/R₁ + 1/R₂ + …</p>
+    <p><strong>Ohm's law:</strong> the potential difference across a conductor is directly proportional to the current in it, at constant temperature.</p>
 
     <h2>EMF and Internal Resistance</h2>
+    <p><strong>This is Grade 12 work in CAPS.</strong> It is here as a preview.</p>
     <p>A real battery has an <strong>electromotive force (EMF)</strong> ε — the work done per unit charge by the battery — and an internal resistance r that opposes current inside the battery itself.</p>
     <div class="formula">ε = V_terminal + Ir<br>V_terminal = ε − Ir<br>Lost volts = Ir</div>
     <table class="symbols-table">
@@ -245,8 +247,27 @@
       <li>As more current is drawn, V_terminal drops. The battery appears to "weaken" under load.</li>
     </ul>
     <div class="callout"><strong>Graph method:</strong> If you vary the external resistance R and plot V_terminal (y-axis) vs I (x-axis), you get a straight line: V = ε − Ir. The y-intercept gives ε; the gradient (slope) gives −r.</div>
+    <div style="max-width:440px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 260" style="width:100%;height:auto;display:block" role="img" aria-label="Graph of terminal voltage against current: a straight line that starts at 6 volts and falls to 4.5 volts at 3 amperes" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="60" y1="210" x2="382.8" y2="210.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(390 210) rotate(0)"/>
+        <line x1="60" y1="210" x2="60.0" y2="37.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(60 30) rotate(-90)"/>
+        <text x="390" y="232" text-anchor="end">I (A)</text>
+        <text x="56" y="22">V (V)</text>
+        <line x1="60" y1="60" x2="340.0" y2="116.0" stroke="#22c55e" stroke-width="3"/>
+        <line x1="60" y1="97.5" x2="247.5" y2="97.5" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="247.5" y1="97.5" x2="247.5" y2="210.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <text x="52" y="65" text-anchor="end">6</text>
+        <text x="52" y="102" text-anchor="end">4.5</text>
+        <text x="52" y="214" text-anchor="end">0</text>
+        <text x="247.5" y="228" text-anchor="middle">3</text>
+        <text x="80" y="48">EMF = 6 V</text>
+        <text x="268" y="88">gradient = −r</text>
+      </svg>
+    </div>
+    <p>The line cuts the voltage axis at the EMF, 6 V. At 3 A the voltage is 4.5 V. The gradient is (4.5 − 6) ÷ 3 = −0.5, so r = 0.5 Ω.</p>
 
     <h2>Kirchhoff's Laws</h2>
+    <p><strong>Beyond CAPS.</strong> This section goes further than the CAPS document asks.</p>
     <p><strong>Kirchhoff's Current Law (KCL):</strong> At any junction (node) in a circuit, the sum of currents flowing in equals the sum of currents flowing out.</p>
     <div class="formula">ΣI_in = ΣI_out</div>
     <p><strong>Kirchhoff's Voltage Law (KVL):</strong> The algebraic sum of all potential differences around any closed loop in a circuit equals zero.</p>
@@ -262,6 +283,11 @@
     <h2>Power and Energy</h2>
     <div class="formula">P = VI = I²R = V²/R &nbsp;&nbsp;&nbsp; (Watts)<br>E = Pt = VIt &nbsp;&nbsp;&nbsp; (Joules)<br>1 kWh = 3.6 × 10⁶ J</div>
     <p>The resistor with the <strong>highest resistance</strong> in a series circuit dissipates the most power (P = I²R, same I). In a parallel circuit, the resistor with the <strong>lowest resistance</strong> dissipates the most power (P = V²/R, same V).</p>
+    <ul>
+      <li>In series the current is the same, so use P = I²R: the larger resistor uses more power.</li>
+      <li>In parallel the voltage is the same, so use P = V²/R: the smaller resistor uses more power.</li>
+    </ul>
+    <p><strong>Example:</strong> a 1.5 kW geyser runs 4 hours a day for 20 days. That is 1.5 × 80 = 120 kWh. At R3.00 per kWh it costs R360.</p>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Multi-loop Circuits &amp; Special Theorems</div>
