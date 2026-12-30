@@ -173,7 +173,7 @@ function findExamples() {
   const push = (el, h) => { if (!found.some(x => x.el.contains(el) || el.contains(x.el))) found.push({ el, h }); };
   $$('.example-box', box).forEach(e => push(e, $('.example-box-title,' + HEAD + ',strong', e)));
   $$('strong,b,' + HEAD, box).forEach(h => {
-    const t = plain(h.textContent), k = t.match(EXAMPLE), H = h.matches(HEAD); if (!k || h.closest('.ml-check')) return;
+    const t = plain(h.textContent), k = t.match(EXAMPLE) || h.dataset.ex, H = h.matches(HEAD); if (!k || h.closest('.ml-check')) return;
     push(h.closest('.callout,li') || (H ? h : h.closest('p,div')), h);
   });
   found.sort((a, b) => a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1).forEach(({ el, h }, at) => {
