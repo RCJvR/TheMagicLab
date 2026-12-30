@@ -36,7 +36,7 @@ if (look) dress(look);
 const ink = add('style'); ink.setAttribute('data-ml-no-theme', ''); document.head.append(ink);
 const load = src => new Promise(ok => { const s = add('script', { src, async: false }); s.onload = s.onerror = ok; document.head.append(s); });
 
-const POSTERS = ['drawings', 'topics', 'lessons', 'af'].map(f => `/assets/posters/${f}.js`), ROOMS = g => ['data', 'code-kit', oracle ? 'exhibits-ai' : 'exhibits-code-' + g, 'lesson'].map(f => `/assets/building/${f}.js`);
+const POSTERS = ['drawings', 'topics', 'lessons', 'af', ...(m[1] === 'science-sage' ? ['examples'] : [])].map(f => `/assets/posters/${f}.js`), ROOMS = g => ['data', 'code-kit', oracle ? 'exhibits-ai' : 'exhibits-code-' + g, 'lesson'].map(f => `/assets/building/${f}.js`);
 /* Computer Codex holds Grades 7 to 12 in one page, so each grade fetches its own picture side the first time it is opened. */
 const got = {}, kit = g => +g < 10 ? g : '10';
 const bring = async g => { await Promise.all((+g < 10 ? ROOMS(g) : POSTERS).filter(f => !got[f] && (got[f] = 1)).map(load)); if (+g < 10 && window.MLLook && !got.look) { got.look = 1; await dress(MLLook); } got[kit(g)] = 1; };
@@ -162,10 +162,38 @@ function posterStage(r) {
     }
   };
 }
-let drawnIn = '';
+let drawnIn = '', shownEx = null;
 /* The worked example being read: which one of the lesson, how many steps are open, and its title. The picture side then belongs to that example, not to the lesson's slider drawing. */
 let reading = -1; // with every part shown: the part that has been scrolled to
+/* In Science a worked example is often one block among the explanation, so the picture side follows the block on the screen: from its first line to the end of its working. */
+const EXAMPLE = /^((?:worked|uitgewerkte)\s+(?:\p{L}+\s+)?(?:examples?|\p{L}*voorbeelde?)|example|voorbeeld)(\s+\d+)?(?!\p{L})/iu, HEAD = 'h1,h2,h3,h4';
+let examples = null;
+function findExamples() {
+  const box = parts[0] && parts[0].nodes.length && parts[0].panel.el, found = []; examples = []; if (!box) return;
+  const push = (el, h) => { if (!found.some(x => x.el.contains(el) || el.contains(x.el))) found.push({ el, h }); };
+  $$('.example-box', box).forEach(e => push(e, $('.example-box-title,' + HEAD + ',strong', e)));
+  $$('strong,b,' + HEAD, box).forEach(h => {
+    const t = plain(h.textContent), k = t.match(EXAMPLE), H = h.matches(HEAD); if (!k || h.closest('.ml-check')) return;
+    push(h.closest('.callout,li') || (H ? h : h.closest('p,div')), h);
+  });
+  found.sort((a, b) => a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1).forEach(({ el, h }, at) => {
+    const text = plain(el.textContent), head = h ? plain(h.textContent) : '', k = head.match(EXAMPLE), nodes = [el];
+    // Its working may stand in the blocks after it: always after a heading or a question, otherwise only a list, table, formula or figure that follows at once.
+    const more = !el.matches('.callout,.example-box,li') && (el.matches(HEAD) || /[:?)]$/.test(text) || /(^|[.?] )(Find|Calculate|Determine|Vind|Bereken|Bepaal)\s[^?]*\.$/.test(text) || (k && /^(w|u)/i.test(k[1]) && text.length < 125));
+    for (let n = el.nextElementSibling; n && !n.matches(HEAD + ',.ml-check,script,style') && !found.some(x => n === x.el || n.contains(x.el)); n = n.nextElementSibling) { if (!more && !n.matches('ol,ul,table,.formula,.table-wrap')) break; nodes.push(n); }
+    const cut = s => s.replace(/^[\s:—–.-]+|[\s:.]+$/g, ''), after = cut(text.startsWith(head) ? text.slice(head.length) : ''), ask = after.match(/^[^?]{8,88}\?/);
+    const part = parts.find(q => q.nodes.some(n => n.contains(el))), join = k && /^\s+(of|from|with|van|met|uit|vir)\s/i.test(head.slice(k[0].length)), t = join ? cut(head) : cut(k ? head.slice(k[0].length) : head).replace(/^\([^)]*\)$/, '') || (ask ? ask[0] : part ? part.title.replace(EXAMPLE, '').replace(/^[\s:—–.-]+/, '') || part.title : '');
+    examples.push({ at, nodes, key: el.dataset.ex || (h && h.dataset.ex) || '', label: join ? '' : k ? k[0].charAt(0).toUpperCase() + k[0].slice(1).toLowerCase() : W[lang].example, title: /^(pH|p,|g )/.test(t) ? t : t.replace(/^(['’]n )?(\p{L})/u, (_, n, c) => (n || '') + c.toUpperCase()), step: 0 });
+  });
+}
+function onScreen() {
+  if (!examples || root.classList.contains('mlp-wide')) return null;
+  const small = innerWidth <= 820, a = small ? po.getBoundingClientRect().bottom : po.getBoundingClientRect().top, b = foot.getBoundingClientRect().top || innerHeight, line = a + (b - a) * .45, min = Math.min(56, (b - a) / 4);
+  const seen = examples.map(x => { const r = x.nodes.map(n => n.getBoundingClientRect()).filter(r => r.height); if (!r.length) return null; const t = Math.min(...r.map(q => q.top)), e = Math.max(...r.map(q => q.bottom)); return Math.min(e, b) - Math.max(t, a) >= Math.min(min, e - t) ? { x, t } : null; }).filter(Boolean);
+  const y = seen.filter(q => q.t <= line).pop() || seen[0]; return y && y.x.key !== 'keep' ? y.x : null;
+}
 function example() {
+  if (examples) return onScreen();
   const q = maths && parts[one || reading < 0 ? cur : reading], x = q && q.nodes.map(n => n.matches('.example-box,[data-board]') ? n : n.querySelector('.example-box,[data-board]')).find(Boolean);
   if (!x) return null;
   const h = $('.example-box-title,.def-box-title', x);
@@ -173,11 +201,12 @@ function example() {
 }
 function paint() {
   drawnIn = lang;
-  if (stage.paint) { const p = parts[cur] || {}; $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, example: example(), wide: !!p.wide, id: p.panel && p.panel.el.id, quiz: !!p.nodes && p.nodes.some(n => n.matches('.quiz-section')), repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
-  const x = example(); po.classList.toggle('ex-on', !!x);
+  if (stage.paint) { const p = parts[cur] || {}, x = shownEx = example(); $('.mlp-cap', po).textContent = stage.paint($('.mlp-dr', po), { value: val, part: cur, parts, lang, example: x, wide: !!p.wide, id: p.panel && p.panel.el.id, quiz: !!p.nodes && p.nodes.some(n => n.matches('.quiz-section')), repaint: paint }); if (stage.slider !== false) $('input', po).value = val; return; }
+  const x = example(), dr = x && x.key && window.ML_EXAMPLES && ML_EXAMPLES(x.key, lang); po.classList.toggle('ex-on', !!x); shownEx = x; if (!dr) delete $('.mlp-dr', po).dataset.ex;
+  if (dr) { const b = $('.mlp-dr', po); if (b.dataset.ex !== x.key + lang) { b.innerHTML = dr.html; b.dataset.ex = x.key + lang; } $('.mlp-cap', po).textContent = dr.caption; return; } // the example's own drawing
   if (x) { // beside a worked example: its title on a clear poster, because the drawing has other numbers
-    const L = W[lang], s = x.title.replace(/^(exam-level worked example|worked example|example|eksamenvlak-voorbeeld|eksamenvlak uitgewerkte voorbeeld|uitgewerkte voorbeeld|voorbeeld)\s*[:—–-]\s*/i, ''), t = s.charAt(0).toUpperCase() + s.slice(1);
-    $('.mlp-dr', po).innerHTML = `<div class="mlp-ex${t.length > 60 ? ' long' : ''}"><span>${L.example}</span><b>${esc(t)}</b></div>`; $('.mlp-cap', po).textContent = L.follow; return;
+    const L = W[lang], s = x.title.replace(/^(exam-level worked example|worked example|example|eksamenvlak-voorbeeld|eksamenvlak uitgewerkte voorbeeld|uitgewerkte voorbeeld|voorbeeld)\s*[:—–-]\s*/i, ''), t = x.label ? s : s.charAt(0).toUpperCase() + s.slice(1), label = x.label ?? L.example;
+    $('.mlp-dr', po).innerHTML = `<div class="mlp-ex${t.length > 60 ? ' long' : ''}">${!label || label.toLowerCase() === t.toLowerCase() ? '' : `<span>${esc(label)}</span>`}<b>${esc(t)}</b></div>`; $('.mlp-cap', po).textContent = L.follow; return;
   }
   const d = stage.draw(val, cur);
   $('.mlp-dr', po).innerHTML = d.html; $('.mlp-cap', po).textContent = d.caption; $('input', po).value = val;
@@ -317,6 +346,7 @@ function frame() {
       if (k !== reading) { reading = k; paint(); }
     }, { capture: true, passive: true });
   }
+  if (m[1] === 'science-sage') { const look = () => { if (!ready || !examples || !parts.length || !stage) return; const x = onScreen(); if (x !== shownEx) paint(); }; addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); if (window.ResizeObserver) new ResizeObserver(look).observe(document.body); document.addEventListener('click', () => { setTimeout(look, 60); setTimeout(look, 450); }); } // a click can open a folded block
   document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !co.contains(e.target)) shut(); if (root.classList.contains('mlp-drawer') && !e.target.closest('#sidebar,#lessonSidebar')) drawer(false); });
   onkey = e => {
     if (e.key === 'Escape') { if (!menu.hidden || root.classList.contains('mlp-drawer')) e.stopImmediatePropagation(); shut(true); drawer(false); return; }
@@ -369,6 +399,7 @@ function sync(first) {
   $('.mlp-ti', top).textContent = title(); put($('.mlp-co', top), `<i aria-hidden="true"></i><span>${L.contents}</span>`); $('input', po).setAttribute('aria-label', stage.slider ? stage.slider.label[lang === 'af' ? 1 : 0] : L.slide); $('input', po).hidden = stage.slider === false; $('input', po).step = stage.slider ? 1 / stage.slider.steps : .005; foot.setAttribute('aria-label', L.parts);
   if (app) { const b = $('#lessonPanel .lesson-body,#lessonContent .lesson-body'); if (b) eye.observe(b, { childList: true }); }
   parts = build(); if (!parts.length) return;
+  if (m[1] === 'science-sage') findExamples();
   const active = parts.findIndex(p => shown(p.panel));
   if (fresh) {
     lastRef = mark; const h = !druid && /^#p(\d+)$/.exec(location.hash);
@@ -401,7 +432,7 @@ async function start() {
   const others = () => [...root.classList].filter(c => !c.startsWith('mlp')).join(' '); // this script's own classes must not set off another round
   let seen = others();
   new MutationObserver(() => { const now = others(); if (now !== seen) { seen = now; later(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
-  window.MLParts = { on: true, show, all: v => { one = !v; view(); }, get parts() { return parts; }, get current() { return cur; }, sync };
+  window.MLParts = { on: true, show, all: v => { one = !v; view(); }, get parts() { return parts; }, get examples() { return examples || []; }, get current() { return cur; }, sync };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
