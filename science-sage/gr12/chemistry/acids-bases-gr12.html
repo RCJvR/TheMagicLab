@@ -179,6 +179,7 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
     <p>An <strong>acid</strong> is a proton (H<sup>+</sup>) donor; a <strong>base</strong> is a proton acceptor. When an acid donates a proton, it becomes its <strong>conjugate base</strong>. When a base accepts a proton, it becomes its <strong>conjugate acid</strong>.</p>
     <div class="formula">HA + H<sub>2</sub>O &#x21CC; H<sub>3</sub>O<sup>+</sup> + A<sup>&minus;</sup><br>(acid + base &#x21CC; conjugate acid + conjugate base)</div>
     <p>Conjugate pairs differ by exactly one H<sup>+</sup>: HA / A<sup>&minus;</sup> and H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O are the two conjugate pairs in the above equilibrium.</p>
+    <p>An <strong>ampholyte</strong> can donate or accept a proton. HCO₃⁻ accepts one from an acid and becomes H₂CO₃. It donates one to a base and becomes CO₃²⁻.</p>
 
     <h2>Self-Ionisation of Water &amp; K<sub>w</sub></h2>
     <p>Water undergoes self-ionisation (autoprotolysis):</p>
@@ -217,6 +218,8 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
       x = [H<sup>+</sup>] = 1.34 &times; 10<sup>&minus;3</sup> mol&middot;dm<sup>&minus;3</sup><br>
       pH = &minus;log(1.34 &times; 10<sup>&minus;3</sup>) = <strong>2.87</strong>
     </div>
+    <p>HCl and HNO₃ give one H⁺ ion each, but each H₂SO₄ gives two. In a 0.050 mol·dm⁻³ H₂SO₄ solution, [H₃O⁺] = 0.10 mol·dm⁻³ and the pH is 1.00.</p>
+    <p>A <strong>strong base</strong>, such as KOH, also dissociates completely, so [OH⁻] = concentration of the base.</p>
 
     <h2>Acid-Base Indicators</h2>
     <p>An indicator is a weak acid (HIn) whose conjugate base (In<sup>&minus;</sup>) has a different colour:</p>
@@ -248,6 +251,7 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
       n(NaOH) = n(HCl) = 2.00 &times; 10<sup>&minus;3</sup> mol &nbsp;&nbsp; (1:1 ratio)<br>
       c(NaOH) = n / V = 2.00 &times; 10<sup>&minus;3</sup> / 0.0250 = <strong>0.0800 mol&middot;dm<sup>&minus;3</sup></strong>
     </div>
+    <p><strong>When the ratio is not 1 : 1</strong>, use the balanced equation. For H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, 0.004 mol KOH reacts with 0.002 mol H₂SO₄.</p>
 
     <h2>Titration Curves</h2>
     <p>A titration curve is a graph of pH (y-axis) against volume of titrant added (x-axis). The shape depends on the strength of the acid and base:</p>
@@ -261,6 +265,42 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
     </table>
     <div class="callout"><strong>Half-equivalence point:</strong> When exactly half the weak acid has been neutralised, [HA] = [A<sup>&minus;</sup>]. Substituting into K<sub>a</sub> = [H<sup>+</sup>][A<sup>&minus;</sup>]/[HA] gives [H<sup>+</sup>] = K<sub>a</sub>, so <strong>pH = pK<sub>a</sub></strong> at the half-equivalence point. This is the centre of the buffer region.</div>
     <p>The pH at the equivalence point depends on the salt that has formed. <strong>Hydrolysis</strong> is the reaction of an ion of the salt with water. The conjugate base of a weak acid accepts protons from water and forms OH⁻ ions, so the solution is basic. The conjugate acid of a weak base donates protons to water and forms H₃O⁺ ions, so the solution is acidic. The ions of a strong acid and a strong base do not hydrolyse, so that solution is neutral.</p>
+    <p><strong>Example:</strong> F⁻ + H₂O ⇌ HF + OH⁻. OH⁻ ions form, so a sodium fluoride solution is basic.</p>
+    <p>This is the curve for 20 cm³ of 0.10 mol·dm⁻³ methanoic acid with 0.10 mol·dm⁻³ NaOH. On a curve or in a table, the equivalence point is where the pH changes fastest.</p>
+    <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Titration curve of methanoic acid with sodium hydroxide: it starts at pH 2.4, passes pH 3.7 at 10 cubic centimetres and the steep part is at 20 cubic centimetres, with equivalence at pH 8.2" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="60" y1="219" x2="370.0" y2="219.0" stroke="currentColor" stroke-width="0.6" opacity=".3"/>
+        <text x="52" y="224" text-anchor="end">2</text>
+        <line x1="60" y1="188" x2="370.0" y2="188.0" stroke="currentColor" stroke-width="0.6" opacity=".3"/>
+        <text x="52" y="193" text-anchor="end">4</text>
+        <line x1="60" y1="157" x2="370.0" y2="157.0" stroke="currentColor" stroke-width="0.6" opacity=".3"/>
+        <text x="52" y="162" text-anchor="end">6</text>
+        <line x1="60" y1="126" x2="370.0" y2="126.0" stroke="currentColor" stroke-width="0.6" opacity=".3"/>
+        <text x="52" y="131" text-anchor="end">8</text>
+        <line x1="60" y1="95" x2="370.0" y2="95.0" stroke="currentColor" stroke-width="0.6" opacity=".3"/>
+        <text x="52" y="100" text-anchor="end">10</text>
+        <line x1="60" y1="64" x2="370.0" y2="64.0" stroke="currentColor" stroke-width="0.6" opacity=".3"/>
+        <text x="52" y="69" text-anchor="end">12</text>
+        <text x="145" y="268" text-anchor="middle">10</text>
+        <text x="230" y="268" text-anchor="middle">20</text>
+        <text x="315" y="268" text-anchor="middle">30</text>
+        <line x1="60" y1="250" x2="380.8" y2="250.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(388 250) rotate(0)"/>
+        <line x1="60" y1="250" x2="60.0" y2="49.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(60 42) rotate(-90)"/>
+        <rect x="94" y="178.7" width="102" height="27.900000000000006" rx="6" fill="rgba(234,179,8,.2)" stroke="none" stroke-width="0"/>
+        <path d="M60.0 213.1 L64.3 211.0 L68.5 209.0 L72.8 207.2 L77.0 205.7 L81.3 204.3 L85.5 203.1 L89.8 202.0 L94.0 200.9 L98.3 200.0 L102.5 199.1 L106.8 198.3 L111.0 197.5 L115.3 196.7 L119.5 196.0 L123.8 195.3 L128.0 194.6 L132.3 193.9 L136.5 193.2 L140.8 192.6 L145.0 191.9 L149.3 191.2 L153.5 190.5 L157.8 189.9 L162.0 189.2 L166.3 188.5 L170.5 187.7 L174.8 187.0 L179.0 186.2 L183.3 185.4 L187.5 184.5 L191.8 183.6 L196.0 182.6 L200.3 181.5 L204.5 180.2 L208.8 178.8 L213.0 177.1 L217.3 175.0 L221.5 172.1 L221.9 171.7 L222.4 171.4 L222.8 171.0 L223.2 170.5 L223.6 170.1 L224.1 169.6 L224.5 169.1 L224.9 168.5 L225.3 167.9 L225.8 167.3 L226.2 166.5 L226.6 165.7 L227.0 164.8 L227.5 163.8 L227.9 162.5 L228.3 161.0 L228.7 159.0 L229.2 156.3 L229.6 151.6 L230.0 122.5 L230.4 93.5 L230.9 88.8 L231.3 86.1 L231.7 84.2 L232.1 82.7 L232.6 81.5 L233.0 80.5 L233.4 79.6 L233.8 78.8 L234.3 78.1 L234.7 77.4 L235.1 76.9 L235.5 76.3 L236.0 75.8 L236.4 75.4 L236.8 75.0 L237.2 74.6 L237.7 74.2 L238.1 73.8 L238.5 73.5 L242.8 70.9 L247.0 69.0 L251.3 67.6 L255.5 66.4 L259.8 65.5 L264.0 64.6 L268.3 63.9 L272.5 63.3 L276.8 62.7 L281.0 62.2 L285.3 61.7 L289.5 61.3 L293.8 60.9 L298.0 60.6 L302.3 60.2 L306.5 59.9 L310.8 59.6 L315.0 59.3 L319.3 59.1 L323.5 58.8 L327.8 58.6 L332.0 58.4 L336.3 58.2 L340.5 58.0 L344.8 57.8 L349.0 57.6 L353.3 57.4 L357.5 57.2 L361.8 57.1" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="60" cy="213.1" r="4" fill="#fb923c" stroke="#fb923c" stroke-width="2"/>
+        <circle cx="145" cy="191.9" r="4.5" fill="#fb923c" stroke="#fb923c" stroke-width="2"/>
+        <circle cx="230" cy="122.5" r="4.5" fill="#fb923c" stroke="#fb923c" stroke-width="2"/>
+        <text x="68" y="30">pH</text>
+        <text x="225" y="296" text-anchor="middle">Volume NaOH added (cm³)</text>
+        <text x="68" y="236">start: pH 2.4</text>
+        <text x="145" y="166" text-anchor="middle">buffer region</text>
+        <line x1="145" y1="171" x2="145" y2="188" stroke="currentColor" stroke-width="1.2"/>
+        <text x="162" y="216">half-equivalence: pH 3.7</text>
+        <text x="242" y="127.9">equivalence</text>
+        <text x="242" y="144.9">point: pH 8.2</text>
+      </svg>
+    </div>
 
     <div class="ieb-block ieb-exam">
       <div class="ieb-block-title">IEB exam content: calculations with K<sub>a</sub> and K<sub>b</sub></div>
@@ -321,7 +361,7 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
     <div class="wb-intro">Show all calculations with units. For pH problems, always state your assumption (strong = complete dissociation; weak = use Ka). For titration questions, state what is in the flask and what is in the burette.</div>
 
     <div class="wb-q">
-      <div class="wb-qnum">Question 1 &mdash; pH Calculations</div>
+      <div class="wb-qnum">Question 1 &mdash; pH Calculations · (c): IEB</div>
       <div class="wb-qtext">Calculate the pH of the following solutions at 25&deg;C:<br><br>
       (a) 0.050 mol&middot;dm<sup>&minus;3</sup> HCl (strong acid)<br>
       (b) 0.20 mol&middot;dm<sup>&minus;3</sup> NaOH (strong base) &mdash; first find pOH, then pH<br>
@@ -342,13 +382,13 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) n(NaOH) = cV = 0,200 × 0,0300 = 6,00 × 10⁻³ mol<br>(b) n(H₂SO₄) = ½ × 6,00 × 10⁻³ = 3,00 × 10⁻³ mol<br>(c) c = n/V = 3,00 × 10⁻³/0,0250 = 0,120 mol·dm⁻³<br>(d) [H₃O⁺] = 2 × 0,120 = 0,240 mol·dm⁻³; pH = −log(0,240) = 0,62</div></details></div>
 
     <div class="wb-q">
-      <div class="wb-qnum">Question 3 &mdash; Titration Curves</div>
+      <div class="wb-qnum">Question 3 &mdash; Titration Curves · (d): IEB</div>
       <div class="wb-qtext">(a) Sketch (or describe) the titration curve for the titration of 25 cm<sup>3</sup> of 0.10 M CH<sub>3</sub>COOH with 0.10 M NaOH. Label: initial pH, buffer region, half-equivalence point, equivalence point pH, and the region after the equivalence point.<br><br>
       (b) Explain why the equivalence point pH is greater than 7 for this titration.<br>
       (c) Which indicator &mdash; methyl orange or phenolphthalein &mdash; would be more suitable for this titration? Justify your answer.<br>
       (d) If pK<sub>a</sub>(CH<sub>3</sub>COOH) = 4.74, what is the pH at the half-equivalence point?<br><br>
       <em>(8 marks)</em></div>
-    <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Starts at pH ≈ 2,9; rises gently through the buffer region; pH = 4,74 at the half-equivalence point (12,5 cm³); a steep rise from about pH 7 to 10 around the equivalence point at 25 cm³ (pH ≈ 8,7); then levels off near pH 12–13.<br>(b) At equivalence the solution contains CH₃COO⁻, which hydrolyses: CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻, so the solution is basic.<br>(c) Phenolphthalein — its colour change (pH 8,3–10) falls in the steep part of the curve around the equivalence point; methyl orange (3,1–4,4) would change colour long before equivalence.<br>(d) pH = pK<sub>a</sub> = 4,74</div></details></div>
+    <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Starts at pH ≈ 2,9; rises gently through the buffer region; pH = 4,74 at the half-equivalence point (12,5 cm³); a steep rise from about pH 7 to 10 around the equivalence point at 25 cm³ (pH ≈ 8,7); then levels off near pH 12–13.<br>(b) At equivalence the solution contains CH₃COO⁻, which hydrolyses: CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻, so the solution is basic.<br>(c) Phenolphthalein — its colour change (pH 8,2–10,0) falls in the steep part of the curve around the equivalence point; methyl orange (3,1–4,4) would change colour long before equivalence.<br>(d) pH = pK<sub>a</sub> = 4,74</div></details></div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 4 &mdash; Indicators &amp; Conjugate Pairs</div>
@@ -359,7 +399,7 @@ input[type=range]{flex:1;accent-color:#2dd4bf;cursor:pointer}
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) NO₃⁻; HPO₄²⁻; NH₃; OH⁻<br>(b) Water can donate a proton (becoming OH⁻) when it reacts with a base, or accept a proton (becoming H₃O⁺) when it reacts with an acid, so it is an ampholyte.<br>(c) Colourless. HIn ⇌ H⁺ + In⁻: at pH 7, well below pK<sub>a</sub> = 9,1, the [H⁺] is high enough to keep the equilibrium to the left, so the colourless HIn form dominates.</div></details></div>
 
     <div class="wb-q">
-      <div class="wb-qnum">Question 5 &mdash; Reading a Titration Data Table</div>
+      <div class="wb-qnum">Question 5 &mdash; Reading a Titration Data Table · (b): IEB</div>
       <div class="wb-qtext">A 25.0 cm<sup>3</sup> sample of a weak monoprotic acid HA of unknown concentration is titrated with 0.100 mol&middot;dm<sup>&minus;3</sup> NaOH. The pH is recorded after each addition:
       <table class="symbols-table" style="margin:10px 0">
         <thead><tr><th>V(NaOH) / cm&sup3;</th><th>0.0</th><th>5.0</th><th>10.0</th><th>15.0</th><th>20.0</th><th>25.0</th><th>30.0</th><th>35.0</th><th>40.0</th></tr></thead>

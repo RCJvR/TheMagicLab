@@ -1,0 +1,4 @@
+{ "slug": "make-a-video", "dir": "apps", "num": 26, "term": 4, "bodyClass": "third-yellow",
+  "strand": { "en": "Application Skills", "af": "Toepassingsvaardighede" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]
+}

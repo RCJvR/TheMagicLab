@@ -1,0 +1,38 @@
+    <h2><span class="num">1</span> Ask three times with one question</h2>
+    <p class="big-idea">If the same thing happens more than once, put it in a <strong>repeat</strong> block instead of building it again and again.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="total"></div>
+    <p>This program asks for three numbers and adds them up. There is only <strong>one</strong> question block, because it stands inside the loop.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Time</th><th>You type</th><th>“total” becomes</th></tr>
+      <tr><td>start</td><td></td><td>0</td></tr>
+      <tr><td>1</td><td>4</td><td>0 + 4 = 4</td></tr>
+      <tr><td>2</td><td>5</td><td>4 + 5 = 9</td></tr>
+      <tr><td>3</td><td>6</td><td>9 + 6 = 15</td></tr>
+    </table></div>
+    <p>The block “set total to 0” stands <strong>above</strong> the loop. The “say” block stands <strong>below</strong> it. If you put them inside the loop, they happen three times too.</p>
+    <button class="to-sim" onclick="goSim('sim-total')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Add up three numbers</button>
+
+    <h2><span class="num">2</span> Remember the best one so far</h2>
+    <p class="big-idea">To find the <strong>biggest</strong> of many numbers, the program remembers only one: the biggest number <strong>so far</strong>.</p>
+    <p>It works like a long-jump competition. There is one record. After each jump you ask: “Is this further than the record?” If it is, you write down a new record.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="record"></div>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>You type</th><th>answer &gt; record?</th><th>“record” becomes</th></tr>
+      <tr><td>12</td><td>12 &gt; 0 is true</td><td>12</td></tr>
+      <tr><td>30</td><td>30 &gt; 12 is true</td><td>30</td></tr>
+      <tr><td>25</td><td>25 &gt; 30 is false</td><td>it stays 30</td></tr>
+    </table></div>
+    <p>Do you want the <strong>smallest</strong> number? Use <strong>&lt;</strong>, and start with a very big record, such as 1000. If you start with 0, no ordinary number is smaller than that, and the record never changes.</p>
+    <button class="to-sim" onclick="goSim('sim-record')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Biggest and smallest</button>
+
+    <h2><span class="num">3</span> Several “if” blocks below each other</h2>
+    <p class="big-idea">Every <strong>if</strong> block asks its own question. If you put several below each other, the program can choose between many things.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="calc"></div>
+    <p>This is the beginning of a calculator. It stores two numbers and then asks what it must do with them. If you type “plus”, only the first condition is true. If you type “minus”, only the second one is true.</p>
+    <p>The block with <strong>=</strong> compares words too, not only numbers. The word that you type must be the same as the word in the block.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be the calculator</h3>
+      <p>A friend writes two numbers and the word plus, minus or times on a piece of paper. You read three cards aloud, one after the other: “If the word is plus, I add. If the word is minus, I subtract. If the word is times, I multiply.” How many of the cards do something?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-calc')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Build the calculator</button>

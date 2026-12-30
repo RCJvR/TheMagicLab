@@ -221,6 +221,7 @@
       V<sub>verlore</sub> = Ir = 2×0,5 = <strong>1 V</strong><br>
       Toets: 11 + 1 = 12 V = ε ✓
     </div>
+    <p>R en r deel die emk in die verhouding van hul weerstande. As R = 3r, is die terminale PV ¾ van die emk.</p>
 
     <h2>Kirchhoff se Stroomwet (KSW)</h2>
     <p><strong style="color:#93c5fd">KSW:</strong> Die som van alle strome wat by 'n aansluitpunt inkom, is gelyk aan die som van alle strome wat daardie aansluitpunt verlaat. (Behoud van lading.)</p>
@@ -255,6 +256,7 @@
     <p>Drywing wat deur die EMK-bron gelewer word: P<sub>totaal</sub> = εI<br>
     Drywing wat ekstern gedissipeer word: P<sub>ekstern</sub> = V<sub>terminaal</sub> × I = I²R<br>
     Drywing wat intern gedissipeer word: P<sub>int</sub> = I²r</p>
+    <p><strong>Doeltreffendheid</strong> = nuttige drywing ÷ totale drywing × 100 = V<sub>terminaal</sub> ÷ ε × 100. 'n 9 V-battery met 'n terminale PV van 7,2 V is 80% doeltreffend.</p>
 
     <h2 data-ex="circ2">Uitgewerkte Voorbeeld 2 — Interne Weerstand Bepaal vanaf Data</h2>
     <div class="callout">
@@ -276,6 +278,7 @@
       Gradiënt = (10 − 12) ÷ (4 − 0) = −0,5, dus is r = 0,5 Ω.<br>
       Vir 'n terminale PV van 9 V: 9 = 12 − 0,5I, dus is I = 6 A.
     </div>
+    <p><strong>Kortsluiting:</strong> waar die grafiek die stroom-as ontmoet, is V = 0. Dit is die kortsluitstroom, I = ε ÷ r, wanneer die pole met 'n draad met byna geen weerstand verbind word. As r klein is, is hierdie stroom baie groot. Die battery en drade word warm en kan 'n brand veroorsaak.</p>
 
     <h2 data-ex="circ4">Uitgewerkte Voorbeeld 3: Twee stelle lesings</h2>
     <div class="callout">
@@ -287,6 +290,31 @@
       Albei is gelyk aan ε, dus 10 + 2r = 8 + 4r. Dit gee r = 1 Ω.<br>
       ε = 10 + 2(1) = 12 V. Toets: 8 + 4(1) = 12 V.
     </div>
+    <p><strong>Uitgewerkte voorbeeld met 'n skakelaar:</strong> R₁ is in serie met R₂, wat parallel is met die tak met R₃ en skakelaar S.</p>
+    <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 460 290" style="width:100%;height:auto;display:block" role="img" aria-label="Stroombaan: 'n 16 volt-battery met interne weerstand 1 ohm, 'n weerstand R1 van 3 ohm in serie met R2 van 12 ohm parallel met 'n tak met R3 van 6 ohm en skakelaar S" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <path d="M206 235 L40 235 L40 60 L90 60 M150 60 L230 60 M230 60 L230 130 L262 130 M322 130 L334 130 M368 130 L400 130 L400 60 M230 60 L270 60 M330 60 L420 60 L420 235 L252 235" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="90" y="50" width="60" height="20" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="120" y="43" text-anchor="middle">R₁ = 3 Ω</text>
+        <rect x="270" y="50" width="60" height="20" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="300" y="43" text-anchor="middle">R₂ = 12 Ω</text>
+        <rect x="262" y="120" width="60" height="20" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="292" y="113" text-anchor="middle">R₃ = 6 Ω</text>
+        <circle cx="337" cy="130" r="3.5" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+        <circle cx="366" cy="130" r="3.5" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+        <line x1="337" y1="130" x2="362.0" y2="114.0" stroke="currentColor" stroke-width="2"/>
+        <text x="352" y="104" text-anchor="middle">S</text>
+        <line x1="206" y1="212" x2="206.0" y2="258.0" stroke="currentColor" stroke-width="2"/>
+        <line x1="214" y1="224" x2="214.0" y2="246.0" stroke="currentColor" stroke-width="5"/>
+        <path d="M214 235 L252 235" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="210" y="278" text-anchor="middle">ε = 16 V, r = 1 Ω</text>
+      </svg>
+    </div>
+    <ul>
+      <li><strong>S oop:</strong> I = 16 ÷ (3 + 12 + 1) = 1 A en V = 16 − 1(1) = 15 V.</li>
+      <li><strong>S gesluit:</strong> die parallelle deel is 4 Ω, dus is I = 16 ÷ (3 + 4 + 1) = 2 A en V = 16 − 2(1) = 14 V.</li>
+      <li>Die parallelle deel kry dan 2 × 4 = 8 V, dus is die drywing in R₂ 8² ÷ 12 = 5,33 W.</li>
+    </ul>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Verryking, buite die 2025 DBE- en IEB-vraestelle — Multi-tak Kirchhoff-analise</div>

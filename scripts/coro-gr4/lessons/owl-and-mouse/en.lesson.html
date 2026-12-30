@@ -1,0 +1,39 @@
+    <h2><span class="num">1</span> You fly the owl</h2>
+    <p class="big-idea">With <strong>change x</strong> a sprite moves left or right. With <strong>change y</strong> it moves up or down.</p>
+    <p>“Go to x: y:” puts a sprite at one address. “Change x by 10” moves it 10 from the place where it already is. That is just right for a game.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="keys"></div>
+    <p>Every key has its own short script with its own <strong>event</strong>: “when key pressed”.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Key</th><th>Block</th><th>Why</th></tr>
+      <tr><td>→ right</td><td>change x by 10</td><td>x gets bigger to the right</td></tr>
+      <tr><td>← left</td><td>change x by −10</td><td>x gets smaller to the left</td></tr>
+      <tr><td>↑ up</td><td>change y by 10</td><td>y gets bigger upwards</td></tr>
+      <tr><td>↓ down</td><td>change y by −10</td><td>y gets smaller downwards</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-fly')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let the owl fly</button>
+
+    <h2><span class="num">2</span> The mouse runs by itself</h2>
+    <p class="big-idea">Nobody controls the mouse. A <strong>forever</strong> loop lets it run, and <strong>random</strong> numbers make it hard to catch.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="mouse"></div>
+    <p>In every round the mouse does three things:</p>
+    <ol>
+      <li>It moves a little.</li>
+      <li>If it is at the edge, it bounces back.</li>
+      <li>It turns a little: by a random number between −20 and 20 degrees. A number with a minus sign turns it the other way.</li>
+    </ol>
+    <p>Without the third block the mouse would run in a straight line, and you would soon know where to wait for it.</p>
+    <p>Two scripts run <strong>at the same time</strong>: yours for the owl, and this one for the mouse.</p>
+    <button class="to-sim" onclick="goSim('sim-run')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let the mouse run</button>
+
+    <h2><span class="num">3</span> Catch it and count</h2>
+    <p class="big-idea">In every round of the loop the program asks: <strong>is the mouse touching the owl?</strong></p>
+    <div class="stage wide" data-ml-no-theme data-fig="catch"></div>
+    <p>If it is true, three things happen: the points go up by 1, you hear a sound, and the mouse jumps to a random place.</p>
+    <p>That last block is important. If the mouse stays where it is, it still touches the owl in the next round, and the points shoot up.</p>
+    <p>A second “if” block can end the game: if the points are greater than 4, you have won and everything stops.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Test like a coder</h3>
+      <p>Let a friend play your game without helping them. Watch and write down: What was too easy? What was too hard? Change one number, such as the 3 in “move 3 steps”, and let your friend play again.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-catch')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Count the catches</button>

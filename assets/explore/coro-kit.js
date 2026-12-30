@@ -5,6 +5,7 @@
  *   CK.fig({ name: () => CK.prog(script, script…) })   blocks as a picture in the lesson text, in the words of the page's language
  *   CK.editor(id, o, T), CK.cad(id, o, T), CK.wires(id, o, T)   a small text editor, a drawing program (line, circle, rectangle), and a breadboard to wire up
  *   CK.sheet(id, o, T), CK.sheetPic(cells, cols, rows, marked)   a small spreadsheet with formulas and a bar chart, and a picture of one
+ *   CK.slides(id, o, T), CK.slide(slide, T), CK.film(id, o, T)   a small presentation program, a picture of one slide, and a small video editor
  *   CK.plan(shapes, cols, rows, aria), CK.match(shapes, model)   a drawing on a grid, and which parts of it the learner has drawn
  */
 (function () {
@@ -27,6 +28,8 @@
 .ck-slide{position:relative;aspect-ratio:16/9;background:#fff;container-type:inline-size;overflow:hidden;border-radius:4px}.ck-sb{position:absolute;overflow:hidden;line-height:1.2;box-sizing:border-box;overflow-wrap:anywhere}.ck-now .ck-slide{box-shadow:0 0 0 2px #64748b}.ck-now .ck-sb{outline:2px dashed #8b95a7;outline-offset:-2px;cursor:pointer;padding:0 1cqw}.ck-now .ck-sb.on{outline:3px solid #1d4ed8;background:#eaf2ff}.ck-now .ck-sb.none{color:#4b5563!important;font-weight:400!important}.ck-now .ck-sb:focus-visible{outline:4px solid #d97706}
 .ck-ppmain{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:start}.ck-list{display:grid;gap:8px;align-content:start}.ck-list button{display:grid;grid-template-columns:20px 1fr;gap:4px;align-items:start;border:0;border-radius:8px;background:#343848;color:#fff;padding:7px;cursor:pointer;font:700 16px/1.2 Arial,sans-serif;text-align:left}.ck-list button[aria-pressed=true]{background:#ffd23f;color:#14151c}.ck-list button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}.ck-lab{display:grid;gap:5px;font-size:17px;font-weight:700}.ck-lab .ck-in{width:100%;box-sizing:border-box;font-size:19px}.ck-bar button:disabled{opacity:.45;cursor:default}.ck-bar .play{background:#2f8a48;color:#fff}.ck-bar .play:hover{background:#27743c}
 @media(max-width:620px){.ck-ppmain{grid-template-columns:1fr}.ck-now{order:-1}.ck-list{grid-template-columns:repeat(3,1fr)}}
+.ck-sp{position:absolute;display:grid;place-items:center;box-sizing:border-box}.ck-sp img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}.ck-sp.none{border:2px dashed #b45309;color:#4b5563;font-size:4.4cqw;text-align:center;padding:1cqw}
+.ck-film .view{max-width:640px;width:100%;margin:0 auto;background:#0b0d12;border-radius:8px;overflow:hidden}.ck-film .view svg{display:block;width:100%;height:auto}.ck-line2{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:10px;border-radius:10px;background:#1b1e2a;min-height:60px}.ck-line2 button{display:grid;gap:5px;border:0;border-radius:8px;padding:7px;background:#343848;color:#f4f1e8;font:700 16px/1.2 var(--fd,sans-serif);cursor:pointer;text-align:left;width:128px}.ck-line2 button svg{width:114px;height:64px;border-radius:4px;display:block}.ck-line2 button[aria-pressed=true]{background:#ffd23f;color:#14151c}.ck-line2 button.now{outline:4px solid #35d06a}.ck-line2 button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}.ck-film .time{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}[data-theme=light] .ck-line2{background:#e9dfc6}[data-theme=light] .ck-line2 button{background:#fff;color:#14151c}[data-theme=light] .ck-line2 button[aria-pressed=true]{background:#14151c;color:#fdf8ec}@media(max-width:620px){.ck-line2 button{width:calc(50% - 4px);box-sizing:border-box}.ck-line2 button svg{width:100%;height:auto}}
 .ck-show{border:0;padding:0;background:#0b0d12;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;box-sizing:border-box}.ck-show[open]{display:flex;flex-direction:column;justify-content:center;gap:14px}.ck-show .big{width:min(100vw,calc((100dvh - 80px)*16/9));margin:0 auto}.ck-show .ck-bar{justify-content:center}.ck-show .ck-bar button{background:#343848;color:#f4f1e8}.ck-show .ck-bar b{min-width:64px;text-align:center;font-size:18px}
 .ck-pic{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}.ck-pic img{width:92px;height:92px}
 .ck-cad svg{width:100%;max-width:640px;display:block;margin:0 auto;touch-action:none;cursor:crosshair;border-radius:10px}
@@ -109,27 +112,28 @@
   }
 
   /* A small presentation program. A slide has a layout (0 a big heading and a line under it, 1 a heading and text, 2 a heading and two texts next to each other)
-     and its boxes: { t: text, f: font, z: size, c: colour, al: alignment }. The sizes are for a slide of 640 wide; cqw makes them fit any width.
-     o: { slides: [{ lay, box: [texts] }], todo, done, check(slides, played) → [true or false, …] } */
-  const LAY = [[[6, 26, 88, 34, 44, 'center'], [10, 64, 80, 20, 28, 'center']], [[5, 5, 90, 23, 44, 'left'], [5, 32, 90, 62, 28, 'left']], [[5, 5, 90, 23, 44, 'left'], [5, 32, 43.5, 62, 28, 'left'], [51.5, 32, 43.5, 62, 28, 'left']]];
-  const layPic = k => `<svg viewBox="0 0 64 36" width="46" height="26" aria-hidden="true"><rect width="64" height="36" rx="3" fill="#fff"/>${LAY[k].map((b, i) => `<rect x="${b[0] * .64}" y="${b[1] * .36}" width="${b[2] * .64}" height="${b[3] * .36}" rx="1.5" fill="${i ? '#aeb9cc' : '#12305c'}"/>`).join('')}</svg>`;
+     (3 a heading, text and a picture, 4 a heading and a big picture) and its boxes: { t: text, f: font, z: size, c: colour, al: alignment }. The sizes are for a slide of 640 wide; cqw makes them fit any width.
+     o: { slides: [{ lay, box: [texts], pic }], pics: [[sticker, name]], todo, done, check(slides, played) → [true or false, …] } */
+  const LAY = [[[6, 26, 88, 34, 44, 'center'], [10, 64, 80, 20, 28, 'center']], [[5, 5, 90, 23, 44, 'left'], [5, 32, 90, 62, 28, 'left']], [[5, 5, 90, 23, 44, 'left'], [5, 32, 43.5, 62, 28, 'left'], [51.5, 32, 43.5, 62, 28, 'left']], [[5, 5, 90, 23, 44, 'left'], [5, 32, 45, 62, 28, 'left']], [[5, 5, 90, 23, 44, 'left']]];
+  const PLACE = { 3: [53, 30, 42, 64], 4: [16, 30, 68, 66] }; // where the picture goes in layouts 3 and 4 (only if o.pics is given)
+  const layPic = k => `<svg viewBox="0 0 64 36" width="46" height="26" aria-hidden="true"><rect width="64" height="36" rx="3" fill="#fff"/>${LAY[k].map((b, i) => `<rect x="${b[0] * .64}" y="${b[1] * .36}" width="${b[2] * .64}" height="${b[3] * .36}" rx="1.5" fill="${i ? '#aeb9cc' : '#12305c'}"/>`).join('')}${PLACE[k] ? (([x, y, w, h]) => `<rect x="${x * .64}" y="${y * .36}" width="${w * .64}" height="${h * .36}" rx="1.5" fill="#f59e0b"/>`)(PLACE[k]) : ''}</svg>`;
   const boxOf = (lay, i, t = '') => { const l = LAY[lay][i]; return { t, f: 0, z: l[4], c: '#111827', al: l[5] }; };
   function slide(s, T, on, live) { // on: the chosen box; live: the boxes can be chosen
-    return `<div class="ck-slide">${LAY[s.lay].map((l, i) => { const b = s.box[i], z = b.z / 6.4; return `<div class="ck-sb${on === i ? ' on' : ''}${b.t ? '' : ' none'}" ${live ? `role="button" tabindex="0" data-b="${i}" aria-pressed="${on === i}"` : ''} style="left:${l[0]}%;top:${l[1]}%;width:${l[2]}%;height:${l[3]}%;font-family:${FONTS[b.f][0].replace(/"/g, '&quot;')};font-size:${b.t || !live ? z : 4.4}cqw;color:${b.c};text-align:${b.al}${i ? '' : ';font-weight:700'}">${b.t ? esc(b.t) : live ? T.ppEmpty[i ? 1 : 0] : ''}</div>`; }).join('')}</div>`;
+    return `<div class="ck-slide">${LAY[s.lay].map((l, i) => { const b = s.box[i], z = b.z / 6.4; return `<div class="ck-sb${on === i ? ' on' : ''}${b.t ? '' : ' none'}" ${live ? `role="button" tabindex="0" data-b="${i}" aria-pressed="${on === i}"` : ''} style="left:${l[0]}%;top:${l[1]}%;width:${l[2]}%;height:${l[3]}%;font-family:${FONTS[b.f][0].replace(/"/g, '&quot;')};font-size:${b.t || !live ? z : 4.4}cqw;color:${b.c};text-align:${b.al}${i ? '' : ';font-weight:700'}">${b.t ? esc(b.t) : live ? T.ppEmpty[i ? 1 : 0] : ''}</div>`; }).join('')}${PLACE[s.lay] && (s.pic || live) ? (p => `<div class="ck-sp${s.pic ? '' : ' none'}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%">${s.pic ? `<img src="/assets/stickers/${s.pic}@2x.webp" alt="${esc(T.ppPics[s.pic] || '')}">` : T.ppEmpty[2]}</div>`)(PLACE[s.lay]) : ''}</div>`;
   }
   function slides(id, o, T) {
     const root = $(id), SZ = [20, 28, 36, 44, 60]; let S, at, sel, was, played, seen = 0;
     root.className = 'ck-box ck-pp'; root.innerHTML = `<div class="ck-bar" role="toolbar" aria-label="${T.ppBar}"><select data-k="f" aria-label="${T.ppFont}">${FONTS.map((f, i) => `<option value="${i}">${f[1]}</option>`).join('')}</select><select data-k="z" aria-label="${T.ppSize}">${SZ.map(z => `<option>${z}</option>`).join('')}</select><span class="ck-gap"></span>${COLS.map(c => `<button type="button" class="dot" data-c="${c[0]}" aria-label="${c[AF ? 2 : 1]}" title="${c[AF ? 2 : 1]}"><i data-ml-no-theme style="background:${c[0]}"></i></button>`).join('')}<span class="ck-gap"></span>${aligns(T.ppAl)}</div>
       <div class="ck-ppmain"><div class="ck-list" data-ml-no-theme></div><div class="ck-now" data-ml-no-theme></div></div>
       <label class="ck-lab"><span></span><input class="ck-in" type="text" maxlength="110" autocomplete="off"></label>
-      <div class="ck-bar"><button type="button" data-new>${T.ppNew}</button><span>${T.ppLay}</span>${LAY.map((l, i) => `<button type="button" data-l="${i}" aria-label="${T.ppLays[i]}" title="${T.ppLays[i]}">${layPic(i)}</button>`).join('')}<button type="button" data-del>${T.ppDel}</button><button type="button" class="play" data-play>${T.ppPlay}</button><button type="button" data-undo>${T.ppReset}</button></div>
+      <div class="ck-bar"><button type="button" data-new>${T.ppNew}</button><span>${T.ppLay}</span>${LAY.slice(0, o.pics ? 5 : 3).map((l, i) => `<button type="button" data-l="${i}" aria-label="${T.ppLays[i]}" title="${T.ppLays[i]}">${layPic(i)}</button>`).join('')}<button type="button" data-del>${T.ppDel}</button><button type="button" class="play" data-play>${T.ppPlay}</button><button type="button" data-undo>${T.ppReset}</button></div>${o.pics ? `<div class="ck-bar"><span>${T.ppPicL}</span>${o.pics.map(p => `<button type="button" data-p="${p}" aria-label="${T.ppPics[p]}" title="${T.ppPics[p]}"><img src="/assets/stickers/${p}.webp" alt=""></button>`).join('')}</div>` : ''}
       <ul class="ck-todo"></ul><div class="s-fb info" aria-live="polite"></div><dialog class="ck-show" aria-label="${T.ppShow}" data-ml-no-theme><div class="big"></div><div class="ck-bar"><button type="button" data-go="-1">${T.ppBack}</button><b></b><button type="button" data-go="1">${T.ppNext}</button><button type="button" data-go="0">${T.ppEnd}</button></div></dialog>`;
     const q = s => root.querySelector(s), now = q('.ck-now'), inp = q('.ck-in'), dlg = q('dialog'), say = (c, h) => { const f = q('.s-fb'); f.className = 's-fb ' + c; f.innerHTML = h; }, box = () => S[at].box[sel];
     const full = () => [...now.querySelectorAll('.ck-sb')].some(e => e.scrollHeight > e.clientHeight + 3 || e.scrollWidth > e.clientWidth + 3);
     function draw(typing) {
       q('.ck-list').innerHTML = S.map((s, i) => `<button type="button" data-s="${i}" aria-label="${T.ppSlide(i + 1)}" aria-pressed="${i === at}"><b>${i + 1}</b>${slide(s, T)}</button>`).join('');
       now.innerHTML = slide(S[at], T, sel, true); const b = box(); if (!typing) inp.value = b.t; q('.ck-lab span').textContent = T.ppText[sel ? 1 : 0];
-      q('[data-k=f]').value = b.f; q('[data-k=z]').value = b.z; root.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', b.c === x.dataset.c)); root.querySelectorAll('[data-a]').forEach(x => x.setAttribute('aria-pressed', b.al === x.dataset.a)); root.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', S[at].lay === +x.dataset.l));
+      q('[data-k=f]').value = b.f; q('[data-k=z]').value = b.z; root.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', b.c === x.dataset.c)); root.querySelectorAll('[data-a]').forEach(x => x.setAttribute('aria-pressed', b.al === x.dataset.a)); root.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', S[at].lay === +x.dataset.l)); root.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', !!PLACE[S[at].lay] && S[at].pic === x.dataset.p));
       q('[data-del]').disabled = S.length < 2; q('[data-new]').disabled = S.length > 5;
       const ok = o.check(S, played), over = full(); todo(q('.ck-todo'), o.todo, ok); if (over) say('bad', T.ppFull); else if (ok.every(Boolean)) { if (!was) { was = true; say('good', o.done); } } else { was = false; if (q('.s-fb').classList.contains('bad')) say('info', T.ppStart); }
     }
@@ -141,13 +145,14 @@
     root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
       if (d.undo != null) return start(); if (d.go != null) return go(+d.go); if (d.play != null) { seen = 0; frame(); return dlg.showModal(); }
       if (d.s) { at = +d.s; sel = 0; draw(); const f = q(`[data-s="${at}"]`); if (f) f.focus({ preventScroll: true }); return; }
+      if (d.p) { const s = S[at]; if (!PLACE[s.lay]) return say('bad', T.ppNoPic); s.pic = d.p; return draw(); }
       if (d.new != null) { S.splice(++at, 0, { lay: 1, box: LAY[1].map((l, i) => boxOf(1, i)) }); sel = 0; played = false; } else if (d.del != null) { S.splice(at, 1); at = Math.min(at, S.length - 1); sel = 0; }
       else if (d.l) { const s = S[at], n = +d.l, old = s.lay; s.lay = n; LAY[n].forEach((l, i) => { const b = s.box[i]; if (!b) s.box[i] = boxOf(n, i); else if (old !== n && b.al === (LAY[old][i] || l)[5]) b.al = l[5]; }); sel = Math.min(sel, LAY[n].length - 1); }
       else if (d.c) box().c = d.c; else if (d.a) box().al = d.a; draw(); });
     const frame = () => { dlg.querySelector('.big').innerHTML = slide(S[seen], T); dlg.querySelector('b').textContent = (seen + 1) + ' / ' + S.length; dlg.querySelector('[data-go="-1"]').disabled = !seen; if (seen === S.length - 1) played = true; };
     const go = n => { if (n && S[seen + n]) { seen += n; frame(); } else if (n >= 0) dlg.close(); };
     dlg.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key]; if (n) { e.preventDefault(); if (S[seen + n]) go(n); } }); dlg.addEventListener('close', () => draw());
-    function start() { S = o.slides.map(s => ({ lay: s.lay, box: LAY[s.lay].map((l, i) => boxOf(s.lay, i, (s.box || [])[i])) })); at = 0; sel = 0; was = false; played = false; say('info', T.ppStart); draw(); } start();
+    function start() { S = o.slides.map(s => ({ lay: s.lay, pic: s.pic, box: LAY[s.lay].map((l, i) => boxOf(s.lay, i, (s.box || [])[i])) })); at = 0; sel = 0; was = false; played = false; say('info', T.ppStart); draw(); } start();
   }
 
   /* ── a drawing program ── tap where a shape starts, then where it ends (or drag). o: { tools: ['line', 'circle', 'rect'], todo, check(lines, saved, shapes) → [true…] }
@@ -243,6 +248,42 @@
     function start() { cells = cells0(o.cells); main = o.at || 'A1'; sel = [main]; was = false; dirty = false; say('info', T.shStart); draw(); } start();
   }
 
+  /* A small video editor. o: { clips: { key: { s: seconds, draw: t → the inside of an svg of 320 by 180, t from 0 to 1 } }, start: [keys], todo, done, check(list, played) → [true or false, …] }
+     A clip in the film is { k, s, t }. The key 'title' is the title screen, with the text t. Playing goes 10 times faster than the real film. Words: T.vfN[key] and T.vf… */
+  function film(id, o, T) {
+    const root = $(id), MAX = 6; let L, sel, was, played, raf = 0, at = -1;
+    root.className = 'ck-box ck-film'; root.innerHTML = `<div class="view" data-ml-no-theme></div><div class="ck-bar"><button type="button" class="play" data-play></button><span class="time" aria-live="off"></span></div>
+      <b>${T.vfLine}</b><div class="ck-line2" role="group" aria-label="${T.vfLine}"></div>
+      <div class="ck-bar"><button type="button" data-mv="-1">${T.vfLeft}</button><button type="button" data-mv="1">${T.vfRight}</button><button type="button" data-cut="-10">${T.vfShort}</button><button type="button" data-cut="10">${T.vfLong}</button><button type="button" data-del>${T.vfDel}</button></div>
+      <label class="ck-lab"><span>${T.vfText}</span><input class="ck-in" type="text" maxlength="40" autocomplete="off"></label><div class="ck-bar add"></div>
+      <ul class="ck-todo"></ul><div class="s-fb info" aria-live="polite"></div>`;
+    const q = s => root.querySelector(s), say = (c, h) => { const f = q('.s-fb'); f.className = 's-fb ' + c; f.innerHTML = h; }, len = () => L.reduce((n, c) => n + c.s, 0), clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+    const title = t => { const w = (t || T.vfNo).split(' '), rows = ['']; w.forEach(x => { const r = rows[rows.length - 1]; if (r && (r + ' ' + x).length > 18) rows.push(x); else rows[rows.length - 1] = r ? r + ' ' + x : x; }); return `<rect width="320" height="180" fill="#12305c"/><rect y="150" width="320" height="8" fill="#ffd23f"/>` + rows.slice(0, 3).map((r, i) => `<text x="160" y="${(rows.length > 2 ? 50 : rows.length > 1 ? 68 : 86) + i * 36}" font-size="29" font-weight="800" text-anchor="middle" fill="${t ? '#fff' : '#b8c7e0'}" font-family="Arial">${esc(r)}</text>`).join(''); };
+    const pic = (c, t) => `<svg viewBox="0 0 320 180" role="img" aria-label="${esc(T.vfN[c.k])}">${c.k === 'title' ? title(c.t) : o.clips[c.k].draw(t)}</svg>`;
+    function draw(typing) {
+      const c = L[sel]; q('.ck-line2').innerHTML = L.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sel}">${pic(x, .5)}<span>${i + 1}. ${T.vfN[x.k]}</span><span>${clock(x.s)}</span></button>`).join(''); q('.view').innerHTML = c ? pic(c, .5) : '<svg viewBox="0 0 320 180"></svg>';
+      q('.time').textContent = T.vfAll(clock(len())); q('[data-play]').textContent = T.vfPlay; q('[data-play]').disabled = !L.length;
+      q('[data-mv="-1"]').disabled = !c || !sel; q('[data-mv="1"]').disabled = !c || sel === L.length - 1; q('[data-del]').disabled = !c; q('[data-cut="-10"]').disabled = !c || c.k === 'title' || c.s <= 10; q('[data-cut="10"]').disabled = !c || c.k === 'title' || c.s >= o.clips[c.k].s;
+      q('.ck-lab').hidden = !c || c.k !== 'title'; q('.ck-lab').style.display = c && c.k === 'title' ? '' : 'none'; if (c && c.k === 'title' && !typing) q('.ck-in').value = c.t;
+      const free = ['title', ...Object.keys(o.clips)].filter(k => !L.some(x => x.k === k)); q('.add').innerHTML = free.length ? `<span>${T.vfAdd}</span>` + free.map(k => `<button type="button" data-add="${k}">+ ${T.vfN[k]}</button>`).join('') : '';
+      const ok = o.check(L, played); todo(q('.ck-todo'), o.todo, ok); if (ok.every(Boolean)) { if (!was) { was = true; say('good', o.done); } } else was = false;
+    }
+    const halt = () => { cancelAnimationFrame(raf); raf = 0; at = -1; };
+    function play() {
+      const list = L.map(c => ({ ...c })), all = len(); let t0 = 0; at = -1; q('[data-play]').textContent = T.vfStop; root.querySelectorAll('.ck-line2 button').forEach(b => b.setAttribute('aria-pressed', false));
+      const f = now => { if (!root.isConnected) return; t0 = t0 || now; let t = (now - t0) / 100; const n = Math.min(all, t); let i = 0; while (i < list.length - 1 && t >= list[i].s) t -= list[i++].s;
+        if (n >= all) { halt(); played = true; draw(); if (!was) say('info', T.vfSeen); return; }
+        if (i !== at) { at = i; root.querySelectorAll('.ck-line2 button').forEach((b, k) => b.classList.toggle('now', k === i)); } q('.view').innerHTML = pic(list[i], Math.min(1, t / list[i].s)); q('.time').textContent = clock(n) + ' / ' + clock(all); raf = requestAnimationFrame(f); };
+      raf = requestAnimationFrame(f);
+    }
+    root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, on = raf; if (on) halt(); if (d.play != null) return on ? draw() : (say('info', T.vfFast), play());
+      const c = L[sel]; if (d.i) { sel = +d.i; draw(); const n = q(`[data-i="${sel}"]`); if (n) n.focus({ preventScroll: true }); return; }
+      if (d.add) { if (L.length < MAX) { sel = L.push({ k: d.add, s: d.add === 'title' ? 5 : o.clips[d.add].s, t: '' }) - 1; say('info', d.add === 'title' ? T.vfTip : T.vfStart); } } else if (d.mv) { const n = sel + +d.mv; L.splice(sel, 1); L.splice(n, 0, c); sel = n; } else if (d.cut) c.s = Math.max(10, Math.min(o.clips[c.k].s, c.s + +d.cut)); else if (d.del != null) { L.splice(sel, 1); sel = Math.min(sel, L.length - 1); } else return;
+      played = false; draw(); });
+    q('.ck-in').addEventListener('input', e => { if (raf) halt(); L[sel].t = e.target.value.trim(); played = false; draw(true); });
+    L = o.start.map(k => ({ k, s: o.clips[k].s, t: '' })); sel = 0; was = false; played = false; say('info', T.vfStart); draw();
+  }
+
   /* ── wires ── a microcontroller, a breadboard with an LED and its resistor. Tap a pin, then a hole. */
   function wires(id, o, T) {
     const root = $(id), P = { '0': [96, 210, '0'], '1': [150, 210, '1'], '2': [204, 210, '2'], '3V': [258, 210, '3V'], GND: [312, 210, 'GND'] }, H = { long: [150, 118], short: [226, 118] }, RIGHT = { long: '0', short: 'GND' }; let from = null, made = {}, was = false;
@@ -266,5 +307,5 @@
     svg.addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (g) tap(g.dataset.k); }); svg.addEventListener('keydown', e => { const g = e.target.closest('[data-k]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(g.dataset.k); } });
     root.querySelector('.btn').addEventListener('click', () => { made = {}; from = null; was = false; say('info', T.wrStart); draw(); }); say('info', T.wrStart); draw();
   }
-  window.CK = { lab, stage, board, prog, fig, editor, slides, slide, layPic, cad, plan, match, wires, sheet, sheetPic, bars, W, $, esc, AF, todo };
+  window.CK = { lab, stage, board, prog, fig, editor, slides, slide, layPic, film, cad, plan, match, wires, sheet, sheetPic, bars, W, $, esc, AF, todo };
 })();

@@ -242,6 +242,7 @@
       </tbody>
     </table>
     <p>Maximum EMF occurs when the coil plane is <strong>parallel</strong> to the magnetic field (rate of flux change is greatest). EMF = 0 when the coil is perpendicular to B (flux is at maximum, rate of change = 0).</p>
+    <p>Each slip ring stays connected to the same end of the coil and the same brush, so the current in the outside circuit changes direction every half-turn.</p>
 
     <h2>DC Generator</h2>
     <p>A <strong style="color:#93c5fd">DC generator</strong> uses a <strong style="color:#93c5fd">commutator</strong> (split-ring) instead of slip rings. The commutator reverses the connections to the external circuit every half-turn, so the output is always in the same direction (rectified/pulsating DC).</p>
@@ -256,6 +257,7 @@
       <li>At start-up: back-EMF = 0 → large current drawn. At full speed: back-EMF ≈ V<sub>supply</sub> → small current drawn</li>
     </ul>
     <div class="key-fact">Back-EMF increases as motor speed increases, reducing the current draw and preventing the motor from overheating at full speed.</div>
+    <p><strong>Beyond CAPS.</strong> <strong>Motor example:</strong> a 24 V motor draws 3 A at full speed and its back-emf is 18 V. Coil resistance = (24 − 18) ÷ 3 = 2 Ω. Current at start-up = 24 ÷ 2 = 12 A. Mechanical power = 18 × 3 = 54 W, input power = 24 × 3 = 72 W, so the efficiency is 75%.</p>
 
     <h2>RMS Values</h2>
     <p>AC voltage and current are continuously changing. The <strong style="color:#93c5fd">RMS (root mean square)</strong> value is the effective DC equivalent — it delivers the same power as a DC circuit.</p>
@@ -264,6 +266,34 @@
       I<sub>rms</sub> = I<sub>peak</sub> / √2 &nbsp;&nbsp; ≈ 0.707 × I<sub>peak</sub>
     </div>
     <p>South African mains supply: V<sub>rms</sub> = 230 V → V<sub>peak</sub> = 230 × √2 ≈ 325 V.</p>
+    <p><strong>Beyond CAPS.</strong> <strong>Generator example:</strong> a coil has 100 turns and an area of 0.04 m². It turns 25 times per second in a field of 0.2 T.</p>
+    <ul>
+      <li>ω = 2πf = 2π(25) = 157 rad·s⁻¹</li>
+      <li>EMF<sub>max</sub> = NBAω = 100 × 0.2 × 0.04 × 157 = 126 V</li>
+      <li>At θ = 60° the emf is 126 × sin 60° = 109 V.</li>
+      <li>V<sub>rms</sub> = 126 ÷ √2 = 89 V</li>
+      <li>One cycle lasts T = 1 ÷ f = 0.04 s.</li>
+    </ul>
+    <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 440 260" style="width:100%;height:auto;display:block" role="img" aria-label="Sine graph of emf against time with peaks at plus and minus 126 volts and a period of 0.04 seconds" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="70" y1="130" x2="402.8" y2="130.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(410 130) rotate(0)"/>
+        <line x1="70" y1="225" x2="70.0" y2="35.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(70 28) rotate(-90)"/>
+        <line x1="70" y1="50" x2="145.0" y2="50.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="70" y1="210" x2="295.0" y2="210.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <path d="M70.0 130.0 L73.8 123.7 L77.5 117.5 L81.3 111.3 L85.0 105.3 L88.8 99.4 L92.5 93.7 L96.3 88.2 L100.0 83.0 L103.8 78.0 L107.5 73.4 L111.3 69.2 L115.0 65.3 L118.8 61.8 L122.5 58.7 L126.3 56.1 L130.0 53.9 L133.8 52.2 L137.5 51.0 L141.3 50.2 L145.0 50.0 L148.8 50.2 L152.5 51.0 L156.3 52.2 L160.0 53.9 L163.8 56.1 L167.5 58.7 L171.3 61.8 L175.0 65.3 L178.8 69.2 L182.5 73.4 L186.3 78.0 L190.0 83.0 L193.8 88.2 L197.5 93.7 L201.3 99.4 L205.0 105.3 L208.8 111.3 L212.5 117.5 L216.3 123.7 L220.0 130.0 L223.8 136.3 L227.5 142.5 L231.3 148.7 L235.0 154.7 L238.8 160.6 L242.5 166.3 L246.3 171.8 L250.0 177.0 L253.8 182.0 L257.5 186.6 L261.3 190.8 L265.0 194.7 L268.8 198.2 L272.5 201.3 L276.3 203.9 L280.0 206.1 L283.8 207.8 L287.5 209.0 L291.3 209.8 L295.0 210.0 L298.8 209.8 L302.5 209.0 L306.3 207.8 L310.0 206.1 L313.8 203.9 L317.5 201.3 L321.3 198.2 L325.0 194.7 L328.8 190.8 L332.5 186.6 L336.3 182.0 L340.0 177.0 L343.8 171.8 L347.5 166.3 L351.3 160.6 L355.0 154.7 L358.8 148.7 L362.5 142.5 L366.3 136.3 L370.0 130.0" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <text x="62" y="55" text-anchor="end">+126</text>
+        <text x="62" y="215" text-anchor="end">−126</text>
+        <text x="62" y="135" text-anchor="end">0</text>
+        <text x="78" y="24">emf (V)</text>
+        <text x="410" y="120" text-anchor="end">t (s)</text>
+        <text x="198" y="149" text-anchor="middle">0.02</text>
+        <text x="376" y="149">0.04</text>
+        <line x1="370" y1="125" x2="370.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+        <line x1="230" y1="240" x2="78.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/><path d="M0 0 L-7 -3.5 L-7 3.5 Z" fill="currentColor" transform="translate(72 240) rotate(180)"/>
+        <line x1="210" y1="240" x2="362.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/><path d="M0 0 L-7 -3.5 L-7 3.5 Z" fill="currentColor" transform="translate(368 240) rotate(0)"/>
+        <text x="220" y="256" text-anchor="middle">one period, T</text>
+      </svg>
+    </div>
 
     <h2>Power in AC Circuits</h2>
     <div class="formula">
@@ -278,6 +308,7 @@
       I<sub>peak</sub> = 8 × √2 = <strong>11.3 A</strong><br>
       P = V<sub>rms</sub> × I<sub>rms</sub> = 230 × 8 = <strong>1840 W = 1.84 kW</strong>
     </div>
+    <p>Power depends on I², so it is a maximum at the positive peak and again at the negative peak. That is twice in every cycle.</p>
 
     <h2>Transformers</h2>
     <p>A <strong style="color:#93c5fd">transformer</strong> uses electromagnetic induction to change (transform) AC voltage. It consists of a primary coil and a secondary coil wound on a shared iron core.</p>
@@ -290,6 +321,8 @@
       <li><strong style="color:#93c5fd">Step-down transformer:</strong> N<sub>s</sub> &lt; N<sub>p</sub> → V<sub>s</sub> &lt; V<sub>p</sub> (voltage decreases, current increases)</li>
     </ul>
     <div class="key-fact">Transformers only work with AC — DC cannot induce an EMF in the secondary coil because DC produces no changing flux.</div>
+    <p><strong>Transformer example:</strong> an ideal transformer has 1 200 primary turns and 60 secondary turns, and a primary voltage of 240 V. V<sub>s</sub> = 240 × 60 ÷ 1 200 = 12 V. If the secondary current is 5 A, the power is 60 W, so I<sub>p</sub> = 60 ÷ 240 = 0.25 A.</p>
+    <p><strong>Beyond CAPS.</strong> Real transformers lose some energy as heat. Efficiency = P<sub>out</sub> ÷ P<sub>in</sub> × 100. If 400 W goes in and 368 W comes out, 32 W is lost and the efficiency is 92%. The heat in the coils depends on I², so it grows quickly as the current increases.</p>
 
     <h2>Why AC for Power Transmission</h2>
     <p>Power is transmitted at <strong>high voltage and low current</strong> to minimise resistive losses (P<sub>loss</sub> = I²R). Transformers step voltage up for transmission and step it back down for household use — but transformers only work with AC. This is why AC is the global standard for grid electricity.</p>
@@ -479,7 +512,7 @@
     <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Print Workbook</button>
     <div class="wb-intro">Show all formulae, substitutions, and units. For transformer problems, state whether it is a step-up or step-down transformer and justify.</div>
     <div class="wb-q">
-      <div class="wb-qnum">Question 1 — AC Generator Analysis (7 marks)</div>
+      <div class="wb-qnum">Question 1 — AC Generator Analysis (7 marks) · Beyond CAPS</div>
       <div class="wb-qtext">An AC generator has a coil of 80 turns, area 0.05 m², rotating at 50 rev·s⁻¹ in a uniform magnetic field of 0.3 T. (a) Convert the rotational speed to angular velocity ω in rad·s⁻¹. (b) Calculate the peak EMF. (c) Write the equation for EMF as a function of time. (d) Calculate the EMF when θ = 30°. (e) At what angle is the EMF zero? Explain physically why this is so. (f) Calculate V<sub>rms</sub>. (g) Sketch the EMF vs time graph for one full revolution, labelling peak values and period.</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) ω = 2πf = 2π(50) = 314 rad·s⁻¹<br>(b) ε<sub>max</sub> = NBAω = 80(0,3)(0,05)(314) = 377 V<br>(c) ε = 377 sin(314t)<br>(d) ε = 377 sin 30° = 188,5 V<br>(e) At 0° and 180°, when the plane of the coil is perpendicular to the field: the sides move parallel to the field lines, so the flux (although maximum) is not changing.<br>(f) V<sub>rms</sub> = 377/√2 = 267 V<br>(g) A sine curve with peaks at +377 V and −377 V and a period of 0,02 s.</div></details></div>
     <div class="wb-q">
@@ -491,11 +524,11 @@
       <div class="wb-qtext">A 60 W light bulb is connected to a 230 V (rms) AC supply. (a) Calculate the rms current through the bulb. (b) Calculate the resistance of the bulb filament when operating. (c) Calculate the peak current. (d) Calculate the peak voltage. (e) If the mains frequency is 50 Hz, how many times per second does the instantaneous power reach its maximum value? Explain.</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) I<sub>rms</sub> = P/V<sub>rms</sub> = 60/230 = 0,26 A<br>(b) R = V²/P = 230²/60 = 882 Ω<br>(c) I<sub>max</sub> = √2 × 0,26 = 0,37 A<br>(d) V<sub>max</sub> = √2 × 230 = 325 V<br>(e) 100 times per second: power ∝ I², which is a maximum at both the positive and the negative peak of each cycle (2 × 50).</div></details></div>
     <div class="wb-q">
-      <div class="wb-qnum">Question 4 — Motor and Back-EMF (5 marks)</div>
+      <div class="wb-qnum">Question 4 — Motor and Back-EMF (5 marks) · Beyond CAPS</div>
       <div class="wb-qtext">An electric motor is connected to a 120 V supply. At full operating speed it draws 2 A and the back-EMF is 110 V. (a) Calculate the resistance of the motor coil. (b) Calculate the current at start-up (back-EMF = 0). (c) Explain why the motor draws much more current when starting than when running at full speed. (d) Calculate the power converted to mechanical energy at full speed. (e) Calculate the efficiency of the motor at full speed (input power vs mechanical output power).</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) R = (120 − 110)/2 = 5 Ω<br>(b) I = 120/5 = 24 A<br>(c) At start-up the coil is not rotating, so there is no back-emf opposing the supply; the full 120 V drives current through the small coil resistance. As the motor speeds up, the back-emf grows and reduces the current.<br>(d) P<sub>mech</sub> = ε<sub>back</sub> × I = 110 × 2 = 220 W<br>(e) Input = 120 × 2 = 240 W; efficiency = 220/240 = 91,7%</div></details></div>
     <div class="wb-q">
-      <div class="wb-qnum">Question 5 — Transformer Efficiency from Test Data (7 marks)</div>
+      <div class="wb-qnum">Question 5 — Transformer Efficiency from Test Data (7 marks) · Beyond CAPS</div>
       <div class="wb-qtext">A transformer with a primary coil of 2000 turns is tested on the workbench. The primary voltage is held constant at 220 V and the secondary voltage remains 11 V throughout. The secondary is connected to three different loads in turn, and the currents are measured:
       <table class="symbols-table" style="margin:10px 0">
         <thead><tr><th>Trial</th><th>I<sub>p</sub> (A)</th><th>I<sub>s</sub> (A)</th></tr></thead>

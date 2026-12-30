@@ -208,6 +208,28 @@
 <div class="example-step"><span class="step-num">3</span><span>Y is more closely related to W and X than to Z, because their lineages join at node 2, which is more recent than node 3.</span></div></div>
 <div class="callout"><strong>Common mistake:</strong> the order of the tips from left to right does not matter. You can flip any node (swap two branches) without changing the relationships. Only the joining points matter.</div>
 <p>A tree does not rank species from simple to advanced. All living species trace back to the same common ancestor at the root, so all of them have been evolving for the same length of time. The number of nodes between the root and a tip does not change this.</p>
+    <p>This is the tree from the worked example.</p>
+    <div style="max-width:460px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 420 260" style="width:100%;height:auto;display:block" role="img" aria-label="Phylogenetic tree: W and X join at node 1, Y joins them at node 2 and Z joins at node 3, the root" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <path d="M210 235 L210 205" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M210 205 L350 45 M210 205 L70 45 M157 144 L243 45 M113 94 L157 45" fill="none" stroke="currentColor" stroke-width="3"/>
+        <text x="70" y="34" text-anchor="middle">W</text>
+        <text x="157" y="34" text-anchor="middle">X</text>
+        <text x="243" y="34" text-anchor="middle">Y</text>
+        <text x="350" y="34" text-anchor="middle">Z</text>
+        <circle cx="113" cy="94" r="12" fill="#2563eb" stroke="currentColor" stroke-width="2"/>
+        <text x="113" y="99" text-anchor="middle" fill="#fff">1</text>
+        <circle cx="157" cy="144" r="12" fill="#2563eb" stroke="currentColor" stroke-width="2"/>
+        <text x="157" y="149" text-anchor="middle" fill="#fff">2</text>
+        <circle cx="210" cy="205" r="12" fill="#2563eb" stroke="currentColor" stroke-width="2"/>
+        <text x="210" y="210" text-anchor="middle" fill="#fff">3</text>
+        <text x="90" y="100" text-anchor="end">node 1</text>
+        <text x="134" y="152" text-anchor="end">node 2</text>
+        <text x="236" y="212">node 3 (root)</text>
+        <line x1="395" y1="205" x2="395.0" y2="57.2" stroke="currentColor" stroke-width="1.5"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(395 50) rotate(-90)"/>
+        <text x="386" y="130" text-anchor="end">time</text>
+      </svg>
+    </div>
 
     <h2>Cladograms and derived traits</h2>
     <p>A <strong>cladogram</strong> is a tree built from <strong>shared derived traits</strong>: new characteristics that appeared in an ancestor and were passed to its descendants. Each trait is placed at the node where it first appeared. Groups that share more derived traits are more closely related.</p>
@@ -216,6 +238,7 @@
 <div class="example-step"><span class="step-num">2</span><span>The backbone appears first and is shared by B, C and D. The amniotic egg appears next and is shared by C and D. Hair is found only in D.</span></div>
 <div class="example-step"><span class="step-num">3</span><span>Place the traits at nodes: backbone at the first node, amniotic egg at the second, hair at the third. C and D are sister species.</span></div></div>
 <p>Shared <strong>homologous</strong> structures (such as the forelimbs of humans, bats and whales) support common ancestry. Shared traits that evolved separately (such as wings in birds and insects) are <strong>analogous</strong> and do not show close relationship.</p>
+    <p>An <strong>ancestral trait</strong> was already present in the older ancestor, so all the groups share it. A <strong>derived trait</strong> appeared later, so only the groups after that node have it.</p>
 
     <h2>Divergence and convergence</h2>
     <p><strong>Divergence</strong> happens when one population splits and the groups evolve in different directions; this creates the branches of a tree. <strong>Convergent evolution</strong> happens when unrelated species develop similar traits because they live in similar environments. Dolphins (mammals) and sharks (fish) both have streamlined bodies, but they are not closely related.</p>
@@ -253,8 +276,8 @@
       <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) A and B ✓<br>(b) A and B join at the node closest to the tips ✓, so they share the most recent common ancestor ✓. C and D share only older ancestors with them ✓.</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 2 · (4 marks)</div><div class="wb-qtext">Define the term clade and state whether the group formed by species B, C and D (from the tree in question 1) is a valid clade. Justify your answer.</div>
       <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">A clade is an ancestor together with all of its descendants ✓✓.<br>B, C and D is <strong>not</strong> a valid clade ✓: the ancestor of B and C also gave rise to A, so a group that leaves out A does not contain all the descendants of one ancestor ✓.</div></details></div>
-    <div class="wb-q"><div class="wb-qnum">Question 3 · (6 marks)</div><div class="wb-qtext">A cladogram shows: a backbone at the first node (shared by fish, lizards and mice); an amniotic egg at the second node (shared by lizards and mice); hair at the third node (mice only). (a) Name the sister species. (b) Which derived trait separates mice from lizards? (c) Explain why hair is a derived trait and not an ancestral one.</div>
-      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) The lizard and the mouse ✓✓ (they share the amniotic egg node).<br>(b) Hair ✓✓<br>(c) Hair appeared in the ancestor of mice only, after their lineage split from the lizards ✓, so it is not shared with the older groups (fish, lizards) ✓.</div></details></div>
+    <div class="wb-q"><div class="wb-qnum">Question 3 · (6 marks)</div><div class="wb-qtext">A cladogram shows: jaws at the first node (shared by sharks, frogs and cats); four limbs at the second node (shared by frogs and cats); fur at the third node (cats only). (a) Name the sister species. (b) Which derived trait separates cats from frogs? (c) Explain why fur is a derived trait and not an ancestral one.</div>
+      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) The frog and the cat ✓✓ (they share the four-limbs node).<br>(b) Fur ✓✓<br>(c) Fur appeared in the ancestor of cats only, after their lineage split from the frogs ✓, so it is not shared with the older groups (sharks, frogs) ✓.</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 4 · (3 marks)</div><div class="wb-qtext">Explain why the wings of bats and birds are an example of convergent evolution, and why the forelimbs of bats and humans are homologous.</div>
       <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">Bat and bird wings have the same function (flight) ✓ but evolved separately in unrelated lineages, with different structures (skin membrane vs feathers), so they show convergent evolution ✓.<br>Bat and human forelimbs share the same basic bone plan (humerus, radius and ulna, carpals, phalanges) inherited from a common ancestor, so they are homologous ✓.</div></details></div>
   </div>
