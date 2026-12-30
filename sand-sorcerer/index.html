@@ -9,7 +9,7 @@
 <title>Sand Sorcerer</title>
 <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap">
-<link rel="stylesheet" href="game.css?v=2">
+<link rel="stylesheet" href="game.css?v=3">
 </head>
 <body>
 <header>
@@ -77,8 +77,39 @@
 </dialog>
 <dialog id="gallery" aria-labelledby="galleryT">
   <div class="top"><h2 id="galleryT">Gallery</h2><span id="tally"></span><button data-do="close" class="x" aria-label="Close">&times;</button></div>
-  <button id="bBook"><span id="bookPeek" aria-hidden="true"></span><span>Sticker book</span><span id="bookCount"></span></button>
+  <div class="shelf">
+    <button id="bBook"><span id="bookPeek" aria-hidden="true"></span><span>Sticker book</span><span id="bookCount"></span></button>
+    <button id="bPhotos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.8"/><path d="M4 17.5l5.5-4.5 3.5 2.8 3.5-3.8 4 4.2"/></svg><span>My photos</span><span id="photoCount"></span></button>
+  </div>
   <div id="rooms"></div>
+</dialog>
+<dialog id="mine" aria-labelledby="mineT">
+  <div class="top"><h2 id="mineT">My photos</h2><span id="mineTally"></span><button data-do="closeMine" class="x" aria-label="Close">&times;</button></div>
+  <p>Turn your own photo into a sand level.</p>
+  <div class="row"><button class="main" id="bChoose" data-do="choosePhoto">Choose a photo</button></div>
+  <p class="hint">Photos stay on this device. Nothing is uploaded, and only the sand picture is kept.</p>
+  <p id="mineP" class="warn" role="status"></p>
+  <ul id="prints"></ul>
+</dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="make" aria-labelledby="makeT">
+  <div class="top"><h2 id="makeT">Your picture</h2><button data-do="closeMake" class="x" aria-label="Close">&times;</button></div>
+  <canvas id="crop" width="120" height="120" tabindex="0" role="img" aria-label="Your photo in sand. Drag it, or use the arrow keys, to move it."></canvas>
+  <label class="zoom"><span>Zoom</span><input type="range" id="zoom" min="1" max="5" step="0.01" value="1"></label>
+  <fieldset><legend class="sr">Difficulty</legend>
+    <label><input type="radio" name="tough" value="easy"><span>Easy</span></label>
+    <label><input type="radio" name="tough" value="medium" checked><span>Medium</span></label>
+    <label><input type="radio" name="tough" value="hard"><span>Hard</span></label>
+  </fieldset>
+  <label class="name"><span>Name</span><input type="text" id="photoName" maxlength="24" autocomplete="off"></label>
+  <p id="makeP" role="status"></p>
+  <progress id="progress" max="1" value="0" aria-label="Making the level" hidden></progress>
+  <div class="row"><button data-do="choosePhoto">Another photo</button><button class="main" id="bMake" data-do="make">Make the level</button></div>
+</dialog>
+<dialog id="drop" aria-labelledby="dropT">
+  <h2 id="dropT"></h2>
+  <p>The sand picture and its goals go from this device. Your own photo is not touched.</p>
+  <div class="row"><button data-do="keepPhoto">Keep it</button><button class="main" data-do="dropPhoto">Remove</button></div>
 </dialog>
 <dialog id="book" aria-labelledby="bookT">
   <div class="top"><h2 id="bookT">Sticker book</h2><span id="bookTally"></span><button data-do="closeBook" class="x" aria-label="Close">&times;</button></div>
@@ -91,26 +122,27 @@
   <div class="row"><button class="main" data-do="closeOne">Back to the book</button></div>
 </dialog>
 
-<script src="engine.js?v=2"></script>
-<script src="art.js?v=2"></script>
-<script src="containers.js?v=2"></script>
-<script src="rooms/01-sunsets.js?v=2"></script>
-<script src="rooms/02-garden.js?v=2"></script>
-<script src="rooms/03-market.js?v=2"></script>
-<script src="rooms/04-faces.js?v=2"></script>
-<script src="rooms/05-sea.js?v=2"></script>
-<script src="rooms/06-cities.js?v=2"></script>
-<script src="rooms/07-wheels.js?v=2"></script>
-<script src="rooms/08-sketchbook.js?v=2"></script>
-<script src="rooms/09-wild.js?v=2"></script>
-<script src="rooms/10-seasons.js?v=2"></script>
-<script src="rooms/11-space.js?v=2"></script>
-<script src="rooms/12-shapes.js?v=2"></script>
-<script src="rooms/13-tales.js?v=2"></script>
-<script src="rooms/14-cloth.js?v=2"></script>
-<script src="rooms/15-masters.js?v=2"></script>
-<script src="stickers.js?v=2"></script>
-<script src="levels.js?v=2"></script>
-<script src="game.js?v=2"></script>
+<script src="engine.js?v=3"></script>
+<script src="art.js?v=3"></script>
+<script src="containers.js?v=3"></script>
+<script src="rooms/01-sunsets.js?v=3"></script>
+<script src="rooms/02-garden.js?v=3"></script>
+<script src="rooms/03-market.js?v=3"></script>
+<script src="rooms/04-faces.js?v=3"></script>
+<script src="rooms/05-sea.js?v=3"></script>
+<script src="rooms/06-cities.js?v=3"></script>
+<script src="rooms/07-wheels.js?v=3"></script>
+<script src="rooms/08-sketchbook.js?v=3"></script>
+<script src="rooms/09-wild.js?v=3"></script>
+<script src="rooms/10-seasons.js?v=3"></script>
+<script src="rooms/11-space.js?v=3"></script>
+<script src="rooms/12-shapes.js?v=3"></script>
+<script src="rooms/13-tales.js?v=3"></script>
+<script src="rooms/14-cloth.js?v=3"></script>
+<script src="rooms/15-masters.js?v=3"></script>
+<script src="stickers.js?v=3"></script>
+<script src="photo.js?v=3"></script>
+<script src="levels.js?v=3"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>

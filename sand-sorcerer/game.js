@@ -3,6 +3,7 @@
   'use strict';
   const E = SandEngine, A = SandArt, C = SandContainers, { W, H } = E, COUNT = SandLevels.length;
   const $ = id => document.getElementById(id);
+  const VERSION = (document.currentScript.src.match(/\?.*/) || [''])[0];        // so the worker is never an older copy
   const stage = $('stage'), view = $('view'), taps = $('taps'), tip = $('tip');
   let ctx = view.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,13 +45,14 @@
   const toRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const css = c => `rgb(${c.join()})`;
+  const nameOf = c => Array.isArray(c) ? c[0] : c, hexOf = c => Array.isArray(c) ? c[1] : A.COLOURS[c];   // a photo brings its own colours: [name, hex]
   const TONE = [-0.16, -0.09, -0.04, 0, 0, 0.05, 0.11, 0.24];   // light and dark grains
   const tone = (c, t) => mix(c, t < 0 ? [20, 20, 45] : [255, 255, 255], Math.abs(t));
-  const swatch = name => { const c = toRGB(A.COLOURS[name]); return { name, base: css(c), dark: css(mix(c, [20, 24, 50], 0.3)), light: css(mix(c, [255, 255, 255], 0.38)), glass: css(c.map(v => Math.round(v * 0.78))), tile: C.tile(TONE.map(t => css(tone(c, t)))) }; };
+  const swatch = col => { const c = toRGB(hexOf(col)); return { name: nameOf(col), base: css(c), dark: css(mix(c, [20, 24, 50], 0.3)), light: css(mix(c, [255, 255, 255], 0.38)), glass: css(c.map(v => Math.round(v * 0.78))), tile: C.tile(TONE.map(t => css(tone(c, t)))) }; };
   function palette(names) {
-    return [null].concat(names.map(name => {
-      const c = toRGB(A.COLOURS[name]), grains = TONE.map(t => tone(c, t));
-      return Object.assign(swatch(name), { css: grains.map(css), n: grains.map(g => (255 << 24) | (g[2] << 16) | (g[1] << 8) | g[0]) });
+    return [null].concat(names.map(col => {
+      const c = toRGB(hexOf(col)), grains = TONE.map(t => tone(c, t));
+      return Object.assign(swatch(col), { css: grains.map(css), n: grains.map(g => (255 << 24) | (g[2] << 16) | (g[1] << 8) | g[0]) });
     }));
   }
   function paintSand(cv, g, shade, pal) {
@@ -61,9 +63,16 @@
   const anyShade = (() => { const r = E.rng(3), s = new Uint8Array(W * H); for (let i = 0; i < s.length; i++) s[i] = r() * 8; return s; })();
 
   /* ---- sound: a soft hiss while sand runs, a small note when a bucket fills ---- */
-  let ac = null, hiss = null, run = 0;
+  let ac = null, hiss = null, run = 0, heard = [0, 0], woke = 0;
+  // Called on every tap. Phones stop the sound for a call, a lock screen or another app, sometimes
+  // for good, so ask for it back each time, and start afresh if it claims to run but its clock stands still
   function wake() {
     if (!save.sound) return;
+    const now = performance.now();
+    if (ac && (ac.state === 'closed' || (now - heard[0] > 1000 && ac.currentTime === heard[1] && now - woke > 1000 && woke > heard[0]))) {
+      try { ac.close().catch(() => {}); } catch (e) { /* already closed */ }
+      ac = hiss = null;
+    }
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -75,10 +84,12 @@
       hiss = ac.createGain(); hiss.gain.value = 0;
       src.connect(f).connect(hiss).connect(ac.destination); src.start();
     }
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.currentTime !== heard[1]) heard = [now, ac.currentTime];
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    woke = now;
   }
   function note(freq, when, len, vol, type) {
-    if (!ac || !save.sound) return;
+    if (!ac || !save.sound || (ac.state !== 'running' && performance.now() - woke > 500)) return;   // no pile of notes for later
     const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when;
     o.type = type || 'triangle'; o.frequency.value = freq;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, t + len);
@@ -87,21 +98,29 @@
   const SCALE = [392, 440, 523, 587, 659, 784, 880, 1047];
 
   /* ---- the level being played ---- */
-  let level = 0, pal, pic, game, par, beltGoal, hard, usedTool;
+  let level = 0, pal, pic, game, par, beltGoal, hard, usedTool, pins = 0, photo = null;   // photo: the photo level being played, if any
   const sand = document.createElement('canvas'); sand.width = W; sand.height = H;
   const sandCtx = sand.getContext('2d'), img = sandCtx.createImageData(W, H), px32 = new Uint32Array(img.data.buffer);
   let bits = [], leaving = [], bump = [], shakeT = 0, pour = 0, fills = 0, startedAt = 0, ended = 0;
 
   function load(i) {
-    level = Math.max(0, Math.min(COUNT - 1, i));
-    const [slots, secs, belt, pins, tough, queues] = SandLevels[level];
-    pic = A.picture(level); pal = palette(pic.colours);
+    level = Math.max(0, Math.min(COUNT - 1, i)); photo = null;
+    save.level = level; keep();
+    start(A.picture(level), SandLevels[level], level + 11);
+  }
+  function loadPhoto(p) {
+    photo = p;
+    start({ name: p.name, grid: P.unpack(p.sand), colours: p.colours }, p.deal, p.id + 1000);
+  }
+  const reload = () => photo ? loadPhoto(photo) : load(level);
+  function start(picture, deal, seed) {
+    const [slots, secs, belt, pinned, tough, queues] = deal;
+    pic = picture; pal = palette(pic.colours); pins = pinned;
     const grid = pins ? E.pin(pic.grid, pins) : pic.grid;
-    game = new E.Game(grid, E.unpack(queues, grid), { seed: level + 11, slots, rate: 1 + up('pour') / 6, speed: 1 + up('motor') * 0.09, see: 1 + up('lamp') });
+    game = new E.Game(grid, E.unpack(queues, grid), { seed, slots, rate: 1 + up('pour') / 6, speed: 1 + up('motor') * 0.09, see: 1 + up('lamp') });
     par = secs; beltGoal = belt; hard = tough; usedTool = false;
     bits = []; leaving = []; bump = game.cols.map(() => 0); fills = 0; startedAt = 0; ended = 0; shakeT = 0;
     pour = calm.matches ? 0.99 : 0;
-    save.level = level; keep();
     $('title').textContent = pic.name;
     document.title = pic.name + ' | Sand Sorcerer';
     tip.hidden = true;
@@ -110,7 +129,7 @@
   const HARD = ['', 'Hard', 'Very hard'];
   function status() {
     const n = game.waiting() + game.slots.filter(Boolean).length;
-    $('status').textContent = `Level ${level + 1}: ${n} left`;
+    $('status').textContent = `${photo ? 'My photo' : 'Level ' + (level + 1)}: ${n} left`;
   }
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const elapsed = () => startedAt ? (game.t - startedAt) / 60 : 0;
@@ -211,6 +230,7 @@
   function tick() {
     if (pour < 1) {
       pour = Math.min(1, pour + 1 / 70);
+      run += (Math.sin(Math.PI * pour) * 0.75 - run) * 0.12;       // the picture can be heard pouring in
       if (pour === 1) begin();
       return;
     }
@@ -218,7 +238,7 @@
     else {
       const ice = game.cols.reduce((n, q) => n + (q[0] ? q[0].ice : 0), 0), count = game.waiting();
       game.step();
-      run += (Math.min(1, game.taken.length / 9) - run) * 0.12;
+      run += (Math.sqrt(Math.min(1, game.taken.length / 9)) - run) * 0.12;     // the root keeps a thin trickle audible
       const some = calm.matches ? 0 : 5;
       game.taken.forEach((g, k) => {
         if (k < some) bits.push({ x: g[0] + 0.5, y: H - 0.5, vx: 0, vy: 0.5, col: pal[g[1]].css[g[2]], slot: g[3], life: 26 });
@@ -247,6 +267,7 @@
 
   // the picture has poured in: hand out a new tool, explain a new obstacle, or give the first tip
   function begin() {
+    if (photo) return;
     if (level === 0 && !save.won[0]) hint('Tap a container to put it on the belt. It only collects its own colour, from the bottom of the picture.');
     const fresh = Object.keys(TOOLS).find(t => level >= TOOLS[t].from && !save.met.includes(t));
     if (fresh) {
@@ -266,25 +287,28 @@
   const line = (text, coins, miss) => { const li = el('li', miss ? 'miss' : ''); li.append(el('span', '', text)); if (coins) { const s = el('span', 'coins'); s.append(el('i', 'coin'), el('span', '', '+' + coins)); li.append(s); } else li.append(el('span', '', miss || 'Earned before')); return li; };
   function finish() {
     if (game.state !== 'won') {
-      save.fails[level] = (save.fails[level] || 0) + 1; keep();
-      $('bSkip').hidden = save.fails[level] < 3 || level >= COUNT - 1;
+      if (!photo) { save.fails[level] = (save.fails[level] || 0) + 1; keep(); }
+      $('bSkip').hidden = !!photo || save.fails[level] < 3 || level >= COUNT - 1;
       rescue(); open('stuck'); return;
     }
     // bits of save.won: 1 = collected, 2 = in time, 4 = belt or no tools. Each pays once
-    const was = save.won[level] || 0, now = 1 | (inTime() ? 2 : 0) | (second() ? 4 : 0), more = 1 + up('purse') / 10;
-    const pay = [was & 1 ? 5 : PAY[hard], was & 2 ? 0 : BONUS, was & 4 ? 0 : BONUS].map(n => Math.round(n * more));
+    const was = (photo ? photo.won : save.won[level]) || 0, bonus = photo ? 5 : BONUS, now = 1 | (inTime() ? 2 : 0) | (second() ? 4 : 0), more = 1 + up('purse') / 10;
+    const pay = [was & 1 ? 5 : photo ? 10 + 10 * hard : PAY[hard], was & 2 ? 0 : bonus, was & 4 ? 0 : bonus].map(n => Math.round(n * more));
     const list = $('wonList'); list.textContent = '';
     list.append(line(was & 1 ? 'Collected again' : 'Picture collected', pay[0]));
     list.append(now & 2 ? line(`In time: ${clock(elapsed())} of ${clock(par)}`, pay[1]) : line(`Time: ${clock(elapsed())}, bonus under ${clock(par)}`, 0, 'Missed'));
     const goal = beltGoal ? `Never more than ${beltGoal} containers on the belt` : 'No tools used';
     list.append(now & 4 ? line(goal, pay[2]) : line(goal, 0, 'Missed'));
     const sum = pay[0] + (now & 2 ? pay[1] : 0) + (now & 4 ? pay[2] : 0);
-    save.coins += sum; save.won[level] = was | now; delete save.fails[level];
-    save.open = Math.max(save.open, Math.min(COUNT - 1, level + 1)); keep(); purse();
+    save.coins += sum;
+    if (photo) { photo.won = was | now; keepPhotos(); }
+    else { save.won[level] = was | now; delete save.fails[level]; save.open = Math.max(save.open, Math.min(COUNT - 1, level + 1)); }
+    keep(); purse();
     paintSand($('won').querySelector('canvas'), pic.grid, anyShade, pal);
     $('wonT').textContent = pic.name;
     $('wonP').textContent = `${sum} coins earned. You have ${save.coins}.`;
-    $('won').querySelector('[data-do=next]').textContent = level >= COUNT - 1 ? 'Play it again' : 'Next picture';
+    $('won').querySelector('[data-do=next]').textContent = photo ? `Back to level ${level + 1}` : level >= COUNT - 1 ? 'Play it again' : 'Next picture';
+    $('won').querySelector('[data-do=gallery]').textContent = photo ? 'My photos' : 'Gallery';
     open('won');
   }
   /* ---- stickers: one for each finished room, gold once all its bonus goals are met ---- */
@@ -539,7 +563,7 @@
       ctx.restore();
     } else ctx.drawImage(sand, L.px, L.py, W, H);
 
-    E.PINS[SandLevels[level][3]].forEach(([x, y, r]) => pinHead(L.px + x + 0.5, L.py + y + 0.5, r));
+    E.PINS[pins].forEach(([x, y, r]) => pinHead(L.px + x + 0.5, L.py + y + 0.5, r));
 
     /* the belt */
     const bx = L.px + E.X0, by = L.by + 3;
@@ -598,6 +622,118 @@
     });
   }
 
+  /* ---- photo levels. The photo is read on this device and never sent anywhere; only the sand picture is kept ---- */
+  const P = SandPhoto, PHOTOS = 'sand-sorcerer-photos', MOST = 60;
+  let photos = { next: 1, list: [] };
+  try { photos = Object.assign(photos, JSON.parse(localStorage.getItem(PHOTOS) || '{}')); } catch (e) { /* private browsing */ }
+  photos.list = photos.list.filter(p => p.deal && P.unpack(p.sand));
+  function keepPhotos() { try { localStorage.setItem(PHOTOS, JSON.stringify(photos)); return true; } catch (e) { return false; } }
+  let dropping = null;
+  function showMine() {
+    const ul = $('prints'); ul.textContent = '';
+    photos.list.slice().reverse().forEach(p => {
+      const li = el('li'), b = el('button', 'print'), f = el('span', 'frame'), c = el('canvas'), x = el('button', 'bin', '×'), s = el('span', 'stars'), got = p.won || 0;
+      c.width = W; c.height = H; paintSand(c, P.unpack(p.sand), anyShade, palette(p.colours)); f.append(c);
+      [1, 2, 4].forEach(bit => s.append(el('i', got & bit ? 'f' : '')));
+      b.append(f, el('strong', '', p.name), s); b.setAttribute('aria-label', `Play ${p.name}, ${P.TOUGH[p.kind].name.toLowerCase()}, ${[1, 2, 4].filter(q => got & q).length} of 3 goals`);
+      b.onclick = () => { $('mine').close(); loadPhoto(p); };
+      x.setAttribute('aria-label', `Remove ${p.name}`); x.title = 'Remove';
+      x.onclick = () => { dropping = p; $('dropT').textContent = `Remove "${p.name}"?`; $('drop').showModal(); };
+      li.append(b, x); ul.append(li);
+    });
+    $('mineTally').textContent = photos.list.length ? `${photos.list.length} of ${MOST}` : '';
+    const full = photos.list.length >= MOST;
+    $('bChoose').disabled = full; $('mineP').textContent = full ? 'The wall is full. Remove a picture to make room for a new one.' : '';
+    open('mine');
+  }
+
+  // cropping: shot is the photo, at most 900 pixels a side; the square shows the middle (x, y) at a zoom
+  let shot = null, view2 = { x: 0, y: 0, zoom: 1 }, made = null, worker = null, sandT = 0;
+  const half = document.createElement('canvas'); half.width = half.height = W * 2;
+  const tough = () => document.querySelector('[name=tough]:checked').value;
+  function toSand(soft) {                        // the square as a sand picture, painted over the photo in it
+    const c = $('crop').getContext('2d', { willReadFrequently: true });
+    c.drawImage(half, 0, 0, W, H);
+    made = P.toSand(c.getImageData(0, 0, W, H).data, P.TOUGH[tough()].colours, soft);
+    paintSand($('crop'), made.grid, anyShade, palette(made.colours));
+  }
+  function frameShot(asSand) {
+    const c = $('crop').getContext('2d', { willReadFrequently: true }), h = half.getContext('2d'), side = Math.min(shot.width, shot.height) / view2.zoom;
+    view2.x = Math.max(side / 2, Math.min(shot.width - side / 2, view2.x)); view2.y = Math.max(side / 2, Math.min(shot.height - side / 2, view2.y));
+    [h, c].forEach(k => { k.imageSmoothingEnabled = true; k.imageSmoothingQuality = 'high'; });
+    h.fillStyle = '#fff'; h.fillRect(0, 0, W * 2, H * 2); h.drawImage(shot, view2.x - side / 2, view2.y - side / 2, side, side, 0, 0, W * 2, H * 2);
+    c.drawImage(half, 0, 0, W, H);
+    clearTimeout(sandT); made = null;
+    if (!asSand) { sandT = setTimeout(() => frameShot(true), 160); return; }
+    toSand(0);
+    const plain = made.colours.length < 2;
+    $('bMake').disabled = plain; $('makeP').textContent = plain ? 'This part is almost all one colour. Move the photo or choose another.' : '';
+  }
+  function busy(on) {
+    $('make').classList.toggle('busy', on); $('progress').hidden = !on; $('progress').value = 0;
+    $('make').querySelectorAll('input, .row button').forEach(b => { b.disabled = on; });
+  }
+  function stopMaking() { clearTimeout(sandT); if (worker) worker.terminate(); worker = null; busy(false); }
+  function pickFile(file) {
+    if (!file) return;
+    const im = new Image(), url = URL.createObjectURL(file), fail = () => { URL.revokeObjectURL(url); showMine(); $('mineP').textContent = 'That file could not be opened as a picture. Try a JPG or PNG.'; };
+    im.onerror = fail;
+    im.onload = () => {
+      if (!im.naturalWidth || !im.naturalHeight) return fail();
+      const k = Math.min(1, 900 / Math.min(im.naturalWidth, im.naturalHeight), 2400 / Math.max(im.naturalWidth, im.naturalHeight));
+      shot = document.createElement('canvas'); shot.width = Math.max(1, Math.round(im.naturalWidth * k)); shot.height = Math.max(1, Math.round(im.naturalHeight * k));
+      const c = shot.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, shot.width, shot.height); URL.revokeObjectURL(url);
+      stopMaking(); view2 = { x: shot.width / 2, y: shot.height / 2, zoom: 1 }; $('zoom').value = 1;
+      $('photoName').value = ''; $('photoName').placeholder = `Photo ${photos.next}`;
+      open('make'); frameShot(true);
+    };
+    im.src = url;
+  }
+  $('file').onchange = e => { pickFile(e.target.files[0]); e.target.value = ''; };
+  document.querySelectorAll('[name=tough]').forEach(r => { r.onchange = () => frameShot(true); });
+  $('zoom').oninput = e => { view2.zoom = +e.target.value; frameShot(); };
+  (() => {                                       // drag to move, pinch or scroll to zoom, arrow keys too
+    const c = $('crop'), at = new Map(), zoomTo = z => { view2.zoom = Math.max(1, Math.min(5, z)); $('zoom').value = view2.zoom; };
+    const locked = () => !shot || worker, grain = () => Math.min(shot.width, shot.height) / view2.zoom / c.clientWidth;
+    const span = () => { const [a, b] = [...at.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+    c.addEventListener('pointerdown', e => { if (locked()) return; c.setPointerCapture(e.pointerId); at.set(e.pointerId, [e.clientX, e.clientY]); });
+    c.addEventListener('pointermove', e => {
+      const p = at.get(e.pointerId); if (!p || locked()) return;
+      const was = at.size === 2 ? span() : 0, g = grain() / at.size;
+      view2.x -= (e.clientX - p[0]) * g; view2.y -= (e.clientY - p[1]) * g; at.set(e.pointerId, [e.clientX, e.clientY]);
+      if (was) zoomTo(view2.zoom * span() / was);
+      frameShot();
+    });
+    ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, e => at.delete(e.pointerId)));
+    c.addEventListener('wheel', e => { if (locked()) return; e.preventDefault(); zoomTo(view2.zoom * Math.exp(-e.deltaY / 600)); frameShot(); }, { passive: false });
+    c.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d || locked()) return; e.preventDefault(); view2.x += d[0] * 14 * grain(); view2.y += d[1] * 14 * grain(); frameShot(); });
+  })();
+  function makeLevel() {
+    if (!made) frameShot(true);
+    if (made.colours.length < 2) return;
+    let pic = made, soft = 0;
+    const kind = tough(), name = $('photoName').value.trim() || $('photoName').placeholder, id = photos.next;
+    busy(true); $('makeP').textContent = 'Dealing the containers…';
+    const flop = () => { stopMaking(); $('makeP').textContent = 'That did not work. Move the photo a little and try again.'; };
+    worker = new Worker('photo-worker.js' + VERSION);
+    worker.onerror = flop;
+    const deal = () => worker.postMessage({ pic: { grid: pic.grid, colours: pic.colours, name }, plan: P.plan(kind, save.met, soft === 2), seed: id * 31 + 5 });
+    worker.onmessage = e => {
+      if (e.data.part) { $('progress').value = e.data.part; return; }
+      if (e.data.error) {                        // a very busy photo: calm it a little and deal again
+        if (soft === 2) return flop();
+        toSand(++soft); pic = made; if (pic.colours.length < 2) return flop();
+        $('makeP').textContent = 'A busy picture! Calming the sand a little…'; return deal();
+      }
+      const p = { id, name, kind, sand: P.pack(pic.grid), colours: pic.colours, deal: e.data.level, won: 0 };
+      stopMaking(); shot = null; photos.next = id + 1; photos.list.push(p);
+      const kept = keepPhotos();
+      $('make').close(); loadPhoto(p);
+      if (!kept) hint('This device has no room to save the picture, so play it now', 400);
+    };
+    deal();
+  }
+
   /* ---- dialogs ---- */
   function open(id) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); $(id).showModal(); }
   let watcher = null;
@@ -625,7 +761,8 @@
           f.textContent = n + 1; b.append(f); b.disabled = n > save.open;
           b.setAttribute('aria-label', `Level ${n + 1}, ${n > save.open ? 'locked' : 'not collected yet'}`);
         }
-        if (n === level) { li.className = 'now'; b.setAttribute('aria-current', 'true'); here = wall; }
+        if (n === level && !photo) { li.className = 'now'; b.setAttribute('aria-current', 'true'); }
+        if (n === level) here = wall;
         b.onclick = () => { $('gallery').close(); load(n); };
         li.append(b); ul.append(li);
       }
@@ -637,6 +774,7 @@
     const mine = A.ROOMS.map((_, r) => r).filter(done), peek = $('bookPeek'); peek.textContent = '';
     (mine.length ? mine.slice(-3) : [0, 1, 2]).forEach(r => { const im = el('img', mine.length ? '' : 'todo'); im.src = K.src(r, golden(r)); im.alt = ''; im.width = im.height = 40; peek.append(im); });
     $('bookCount').textContent = `${mine.length} of ${K.count}`;
+    $('photoCount').textContent = photos.list.length || 'New';
     open('gallery');
     if (here) here.scrollIntoView({ block: 'start' });
   }
@@ -644,15 +782,21 @@
   const onward = next => { const p = prizeDue(); if (p) { after = () => onward(next); openChest(p); } else next(); };
   let after = null;
   const DO = {
-    gallery() { onward(showGallery); },
+    gallery() { if (photo) showMine(); else onward(showGallery); },
     close(b) { b.closest('dialog').close(); },
-    next() { const n = level; onward(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); load(n >= COUNT - 1 ? n : n + 1); }); },
+    next() { if (photo) { $('won').close(); load(level); return; } const n = level; onward(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); load(n >= COUNT - 1 ? n : n + 1); }); },
     chestDone() { $('chest').close(); const f = after; after = null; if (f) f(); },
     chestBook() { const f = after; after = null; showBook(f || showGallery); },
     closeBook() { const f = bookFrom; bookFrom = null; $('book').close(); if (f) f(); },
     closeOne() { $('one').close(); },
-    again() { $('stuck').close(); load(level); },
-    skip() { save.open = Math.max(save.open, level + 1); keep(); $('stuck').close(); load(level + 1); }
+    again() { $('stuck').close(); reload(); },
+    skip() { save.open = Math.max(save.open, level + 1); keep(); $('stuck').close(); load(level + 1); },
+    closeMine() { $('mine').close(); showGallery(); },
+    choosePhoto() { $('file').click(); },
+    closeMake() { stopMaking(); showMine(); },
+    make: () => makeLevel(),
+    keepPhoto() { $('drop').close(); },
+    dropPhoto() { photos.list = photos.list.filter(p => p !== dropping); keepPhotos(); $('drop').close(); showMine(); }
   };
   document.querySelectorAll('[data-do]').forEach(b => b.addEventListener('click', () => DO[b.dataset.do](b)));
   // Escape on an end-of-level dialog must not leave a dead board behind
@@ -662,11 +806,14 @@
   $('bBook').onclick = () => showBook(showGallery);
   $('stuck').addEventListener('cancel', e => { e.preventDefault(); DO.again(); });
   // and nor must closing the gallery, or backing out of a tool, once the level is over
-  $('gallery').addEventListener('close', () => { if (ended >= 50 && game.state === 'won' && !document.querySelector('dialog[open]')) load(level); });
+  $('gallery').addEventListener('close', () => { if (ended >= 50 && game.state === 'won' && !document.querySelector('dialog[open]')) reload(); });
   ['pick', 'shop'].forEach(id => $(id).addEventListener('close', () => { if (game.state === 'stuck' && !document.querySelector('dialog[open]')) { rescue(); open('stuck'); } }));
   $('bGallery').onclick = showGallery;
   $('bShop').onclick = () => { wake(); shop(); };
-  $('bAgain').onclick = () => load(level);
+  $('bAgain').onclick = reload;
+  $('bPhotos').onclick = showMine;
+  $('mine').addEventListener('cancel', e => { e.preventDefault(); DO.closeMine(); });
+  $('make').addEventListener('cancel', e => { e.preventDefault(); DO.closeMake(); });
   const showSound = () => $('bSound').setAttribute('aria-pressed', save.sound);
   $('bSound').onclick = () => { save.sound = !save.sound; keep(); showSound(); wake(); };
   showSound();
@@ -683,10 +830,11 @@
     draw();
     requestAnimationFrame(frame);
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden && ac) ac.suspend(); else if (ac && save.sound) ac.resume(); });
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (save.sound) ac.resume().catch(() => {}); });
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, wake, { capture: true, passive: true }));   // phones only let these start sound
   if (document.fonts) document.fonts.load('800 20px "Cabinet Grotesk"');
   const asked = +(new URLSearchParams(location.search).get('level') || 0);   // ?level=57 opens a level directly, for checking
   load(asked >= 1 && asked <= COUNT ? asked - 1 : save.level);
   requestAnimationFrame(frame);
-  self.SandSorcerer = { load, send, tick, draw, use, shop, showGallery, showBook, get save() { return save; }, get game() { return game; } };   // for testing from the console
+  self.SandSorcerer = { load, send, tick, draw, use, shop, showGallery, showBook, showMine, pickFile, loadPhoto, get photos() { return photos; }, get save() { return save; }, get game() { return game; } };   // for testing from the console
 })();

@@ -10,6 +10,7 @@
   const X0 = 8, SL = 104, R = 10;  // the belt: straight from x = 8 to 112, round ends of radius 10
   const LOOP = 2 * SL + 2 * Math.PI * R;
   const REACH = 8.5;               // a bucket takes sand this far either side of its middle
+  const TURN = 8;                  // and goes on taking it this far round each end of the belt
   const RATE = 6;                  // grains per step into one bucket
   const SPEED = 0.7;               // belt, in grains per step (60 steps a second)
   const SLOTS = 5, MOST = 8;       // places on the belt, and the most it can be stretched to
@@ -232,13 +233,14 @@
       if (b.got >= b.cap) { this.fill(i); continue; }
       if (b.fly > 0) { b.fly--; continue; }
       const s = this.slotPos(i);
-      if (s > SL) continue;                      // only the back straight runs under the sand
-      const cx = X0 + s;
-      const a = Math.max(0, Math.ceil(cx - REACH - 0.5)), z = Math.min(W - 1, Math.floor(cx + REACH - 0.5));
-      const n = z - a + 1, start = (this.rand() * n) | 0;
+      if (s > SL + TURN && s < LOOP - TURN) continue;      // only the back straight runs under the sand
+      // rounding an end, a bucket reaches right into the corner, so that no grains stay behind there
+      const cx = X0 + (s > SL + TURN ? 0 : Math.min(s, SL)), left = s > SL + TURN || cx < X0 + REACH, right = !left && cx > X0 + SL - REACH;
+      const a = left ? 0 : Math.ceil(cx - REACH - 0.5), z = right ? W - 1 : Math.floor(cx + REACH - 0.5);
+      const n = z - a + 1, hop = n % 5 ? 5 : 7, start = (this.rand() * n) | 0;
       let room = Math.min(this.rate, b.cap - b.got);
       for (let k = 0; k < n && room > 0; k++) {
-        const x = a + (start + k * 5) % n;       // 5 shares no factor with 16, 17 or 18, so every cell gets a turn
+        const x = a + (start + k * hop) % n;     // hop shares no factor with n, so every cell gets a turn
         const c = this.g[base + x];
         if (b.wild ? !c : c !== b.c) continue;
         this.taken.push([x, c, this.shade[base + x], i]);
