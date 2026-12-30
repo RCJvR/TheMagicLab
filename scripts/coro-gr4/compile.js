@@ -7,7 +7,7 @@ function lesson(t){const o=[];let mode='',n=0,ind='    ';const close=()=>{if(mod
  for(const raw of t.split('\n')){const l=raw.trim();if(!l){close();continue}let m;
   if(m=l.match(/^- (.+)/)){if(mode!=='ul'){close();o.push(ind+'<ul>');mode='ul'}o.push(ind+`  <li>${B(m[1])}</li>`);continue}
   if(m=l.match(/^\d+\. (.+)/)){if(mode!=='ol'){close();o.push(ind+'<ol>');mode='ol'}o.push(ind+`  <li>${B(m[1])}</li>`);continue}
-  if(l[0]==='|'){const c=l.slice(1).split('|').map(x=>B(x.trim()));if(mode!=='tb'){close();o.push(ind+'<div class="table-wrap"><table class="compare-table">',ind+'  <tr>'+c.map(x=>`<th>${x}</th>`).join('')+'</tr>');mode='tb'}else o.push(ind+'  <tr>'+c.map(x=>`<td>${x}</td>`).join('')+'</tr>');continue}
+  if(l[0]==='|'){const c=l.slice(1).replace(/\|\s*$/,'').split('|').map(x=>B(x.trim()));if(mode!=='tb'){close();o.push(ind+'<div class="table-wrap"><table class="compare-table">',ind+'  <tr>'+c.map(x=>`<th>${x}</th>`).join('')+'</tr>');mode='tb'}else o.push(ind+'  <tr>'+c.map(x=>`<td>${x}</td>`).join('')+'</tr>');continue}
   if(l[0]==='~'){const c=l.slice(1).split('|').map(x=>x.trim());if(mode!=='fg'){close();o.push(ind+'<div class="fact-grid">');mode='fg'}o.push(ind+`  <div class="fact"><div class="ic"><i data-lucide="${c[0]}"></i></div><div><b>${c[1]}</b><span>${B(c[2])}</span></div></div>`);continue}
   close();
   if(m=l.match(/^# (.+)/)){o.push((n?'\n':'')+`    <h2><span class="num">${++n}</span> ${m[1]}</h2>`);continue}

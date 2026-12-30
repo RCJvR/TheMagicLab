@@ -11,5 +11,5 @@ for(const s of fs.readdirSync(D)){const g=f=>p.join(D,s,f),r=f=>fs.readFileSync(
  r('en.workbook.html').split('wb-qnum').slice(1).forEach(x=>{const m=+(x.match(/\((\d+) marks/)||[])[1],k=[...x.matchAll(/\((\d+)\)/g)].reduce((a,c)=>a+ +c[1],0);if(m&&k&&m!==k)say(s,'marks add up',m,k)});
  for(const f of fs.readdirSync(p.join(D,s)))if(/^af/.test(f)&&/(^|[\s>(“"])'n\b(?!')/.test(r(f)))say(s,f,"straight 'n");
  for(const f of fs.readdirSync(p.join(D,s)))if(/CAPS|KABV/.test(r(f)))say(s,f,'CAPS');
- const used=[...r('explore.html').matchAll(/data-ta?="(\w+)"/g)].map(m=>m[1]).concat([...r('sims.js').matchAll(/\bT\.(\w+)/g)].map(m=>m[1])),t=T(g('en.t.js'));used.forEach(k=>{if(!(k in t))say(s,'missing T.'+k)});Object.keys(t).forEach(k=>{if(!used.includes(k)&&!/^(ed|cd|wr|sh)/.test(k)&&!['intro','next','again','right','notQuite'].includes(k))say(s,'unused',k)});}
+ const used=[...r('explore.html').matchAll(/data-ta?="(\w+)"/g)].map(m=>m[1]).concat([...r('sims.js').matchAll(/\bT\.(\w+)/g)].map(m=>m[1])),t=T(g('en.t.js'));used.forEach(k=>{if(!(k in t))say(s,'missing T.'+k)});Object.keys(t).forEach(k=>{if(!used.includes(k)&&!/^(ed|cd|wr|sh|pp)/.test(k)&&!['intro','next','again','right','notQuite'].includes(k))say(s,'unused',k)});}
 console.log(bad?bad+' problems':'all fine');

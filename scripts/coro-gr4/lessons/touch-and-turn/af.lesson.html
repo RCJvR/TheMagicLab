@@ -1,0 +1,36 @@
+    <h2><span class="num">1</span> Elke plek het ’n adres</h2>
+    <p class="big-idea">Twee getalle sê vir jou waar ’n karakter is: <strong>x</strong> sê hoe ver links of regs, en <strong>y</strong> sê hoe ver onder of bo.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="grid"></div>
+    <p>Die middel van die verhoog is <strong>x: 0 en y: 0</strong>. Van daar af tel jy:</p>
+    <ul>
+      <li><strong>Regs</strong> van die middel is x ’n gewone getal. <strong>Links</strong> kry dit ’n minusteken.</li>
+      <li><strong>Bo</strong> die middel is y ’n gewone getal. <strong>Onder</strong> kry dit ’n minusteken.</li>
+    </ul>
+    <p>Die son is by x: 150 en y: 100. Die skilpad is by x: −150 en y: −100. Jy sê “minus 150”.</p>
+    <p>Die blok “gaan na x: y:” sit die karakter dadelik by daardie adres. Gebruik dit aan die begin, sodat jou karakter altyd op dieselfde plek begin.</p>
+    <button class="to-sim" onclick="goSim('sim-map')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Vind die adres</button>
+
+    <h2><span class="num">2</span> Raak aan die rand en draai om</h2>
+    <p class="big-idea">Met die <strong>raak aan</strong>-blok kan ’n karakter voel of dit aan iets raak: die rand, die muiswyser of ’n ander karakter.</p>
+    <p>“Raak aan rand?” is ’n voorwaarde. Dit is waar of onwaar, so dit pas in ’n “as”-blok.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="edge"></div>
+    <ol>
+      <li>Die krap gaan na sy beginplek en kyk na regs.</li>
+      <li>Dit beweeg ’n bietjie, en kyk: “Raak ek aan die rand?”</li>
+      <li>As dit waar is, draai dit 180 grade. Dit is heeltemal om. Nou loop dit terug.</li>
+    </ol>
+    <p>Die “as”-blok staan <strong>binne-in</strong> die lus wat vir altyd herhaal. As jy dit onder of bo die lus sit, kyk die krap nie terwyl dit loop nie.</p>
+    <button class="to-sim" onclick="goSim('sim-edge')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Tot by die rand en terug</button>
+
+    <h2><span class="num">3</span> Bou ’n klikspeletjie</h2>
+    <p class="big-idea">’n Speletjie het iets nodig wat <strong>beweeg</strong>, ’n <strong>telling</strong> en ’n <strong>tydsbeperking</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="game"></div>
+    <p>Die program het twee dele. Die eerste deel begin die telling by 0 en laat die muis tien keer na ’n lukrake plek spring. Dit wag elke keer 1 sekonde, so die speletjie hou 10 sekondes aan. “Lukraak” beteken dat niemand vooraf weet waar dit gaan wees nie.</p>
+    <p>Die tweede deel wag totdat jy op die muis klik. Elke klik maak die telling 1 groter.</p>
+    <p>Aan die einde kan jy weer “as … dan” gebruik: as die telling groter as 5 is, kry die speler ’n kompliment.</p>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>Wees die krap</h3>
+      <p>Staan teen ’n muur. ’n Maat is die program en sê oor en oor: “Gee ’n tree. Raak jy aan iets?” Wanneer jy aan die muur aan die ander kant raak, draai heeltemal om. Wat gebeur as jou maat die vraag net een keer vra?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-game')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Bou die speletjie</button>

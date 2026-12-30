@@ -180,6 +180,22 @@ window.ML_ALBUM_CODE = {
     [["Every lighthouse has its own light pattern, so sailors know which one it is.", "Elke vuurtoring het sy eie ligpatroon, sodat seelui weet watter een dit is."], ["Red and green light together make yellow light.", "Rooi en groen lig saam maak geel lig."], ["The screen of a phone is made of tiny red, green and blue lights.", "Die skerm van ’n foon bestaan uit klein rooi, groen en blou liggies."]]],
   ["robotics/project-investigate", 16, "stopwatch", "Project: Investigate", "Projek: Doen Ondersoek", ''.split(' '),
     [["Measure twice. Then you know whether you can trust your answer.", "Meet twee keer. Dan weet jy of jy jou antwoord kan vertrou."], ["If a traffic light is off, it becomes a four-way stop.", "As ’n verkeerslig af is, word dit ’n vierrigtingstop."], ["You can check a fact. A guess you only think.", "’n Feit kan jy nagaan. ’n Raaiskoot dink jy net."]]]
+ ],
+ [
+  ["devices/messages-then-and-now", 17, "kudu-horn", "Messages Then and Now", "Nuus Toe en Nou", ''.split(' '),
+    [["The story goes that a sailor left a letter in an old shoe at a tree in Mossel Bay, more than 500 years ago. Today you can post a letter there.", "Die storie vertel dat ’n seeman meer as 500 jaar gelede ’n brief in ’n ou skoen by ’n boom in Mosselbaai gelos het. Vandag kan jy daar ’n brief pos."], ["Sound travels about 1 km in 3 seconds.", "Klank trek omtrent 1 km in 3 sekondes."], ["South Africans could watch TV at home only from 1976.", "Suid-Afrikaners kon eers van 1976 af by die huis TV kyk."]]],
+  ["apps/first-slide-show", 18, "loudspeaker", "Your First Slide Show", "Jou Eerste Skyfies", ''.split(' '),
+    [["Few words on a slide, many words from your mouth!", "Min woorde op ’n skyfie, baie woorde uit jou mond!"], ["Stand at the back of the class. Can you read your slide from there?", "Staan agter in die klas. Kan jy jou skyfie van daar af lees?"], ["A layout shows you where the heading and the text go.", "’n Uitleg wys vir jou waar die opskrif en die teks kom."]]],
+  ["apps/draw-a-design", 19, "solid-shapes", "Draw Your Own Design", "Teken Jou Eie Ontwerp", ''.split(' '),
+    [["Draw the biggest shape first, and the small ones last.", "Teken die grootste vorm eerste, en die kleintjies laaste."], ["Engineers draw a bridge long before anybody builds it.", "Ingenieurs teken ’n brug lank voordat iemand dit bou."], ["A good file name says what is in the file.", "’n Goeie lêernaam sê wat in die lêer is."]]],
+  ["coding/bigger-or-smaller", 20, "balance-scale", "Bigger or Smaller?", "Groter of Kleiner?", ''.split(' '),
+    [["The open side of > and < always points to the bigger number.", "Die oop kant van > en < wys altyd na die groter getal."], ["The answer to a condition is only ever true or false.", "Die antwoord op ’n voorwaarde is altyd net waar of onwaar."], ["A fridge also compares: is it warmer than 5 degrees? Then it starts to cool.", "’n Yskas vergelyk ook: is dit warmer as 5 grade? Dan begin dit verkoel."]]],
+  ["coding/touch-and-turn", 21, "mouse", "Move, Touch and Turn Back", "Beweeg, Raak en Draai Om", ''.split(' '),
+    [["To turn around completely is to turn 180 degrees.", "Om heeltemal om te draai, is om 180 grade te draai."], ["Every game checks the whole time what touches what.", "Elke speletjie kyk die heeltyd wat aan wat raak."], ["The middle of the stage is x: 0 and y: 0.", "Die middel van die verhoog is x: 0 en y: 0."]]],
+  ["robotics/build-to-stand", 22, "nail", "Build It to Stand", "Bou Dit Sodat Dit Staan", ''.split(' '),
+    [["A nail holds wood to wood.", "’n Spyker hou hout aan hout vas."], ["A bolt can come out again, but glue stays for good.", "’n Bout kan weer uitkom, maar gom bly vir altyd."], ["Put the heavy part at the bottom, and your model falls over less easily.", "Sit die swaar deel onder, en jou model val minder maklik om."]]],
+  ["robotics/project-design-and-make", 23, "robot", "Project: Design and Make", "Projek: Ontwerp en Maak", ''.split(' '),
+    [["Test the lights before you glue the box shut!", "Toets die ligte voordat jy die boks toeplak!"], ["In South Africa we also call a traffic light a robot.", "In Suid-Afrika noem ons ’n verkeerslig ook ’n robot."], ["Six LEDs are enough for two roads.", "Ses LED’s is genoeg vir twee paaie."]]]
  ]
 ]
 };

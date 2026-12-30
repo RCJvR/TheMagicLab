@@ -1,0 +1,36 @@
+    <h2><span class="num">1</span> Every place has an address</h2>
+    <p class="big-idea">Two numbers tell you where a sprite is: <strong>x</strong> says how far to the left or right, and <strong>y</strong> says how far down or up.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="grid"></div>
+    <p>The middle of the stage is <strong>x: 0 and y: 0</strong>. From there you count:</p>
+    <ul>
+      <li>To the <strong>right</strong> of the middle x is an ordinary number. To the <strong>left</strong> it gets a minus sign.</li>
+      <li><strong>Above</strong> the middle y is an ordinary number. <strong>Below</strong> it gets a minus sign.</li>
+    </ul>
+    <p>The sun is at x: 150 and y: 100. The tortoise is at x: −150 and y: −100. You say “minus 150”.</p>
+    <p>The block “go to x: y:” puts the sprite at that address at once. Use it at the start, so that your sprite always begins in the same place.</p>
+    <button class="to-sim" onclick="goSim('sim-map')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Find the address</button>
+
+    <h2><span class="num">2</span> Touch the edge and turn back</h2>
+    <p class="big-idea">With the <strong>touching</strong> block a sprite can feel whether it touches something: the edge, the mouse pointer or another sprite.</p>
+    <p>“Touching edge?” is a condition. It is true or false, so it fits into an “if” block.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="edge"></div>
+    <ol>
+      <li>The crab goes to its starting place and looks to the right.</li>
+      <li>It moves a little, and looks: “Am I touching the edge?”</li>
+      <li>If that is true, it turns 180 degrees. That is completely around. Now it walks back.</li>
+    </ol>
+    <p>The “if” block stands <strong>inside</strong> the forever loop. If you put it below or above the loop, the crab doesn’t check while it is walking.</p>
+    <button class="to-sim" onclick="goSim('sim-edge')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> To the edge and back</button>
+
+    <h2><span class="num">3</span> Build a clicking game</h2>
+    <p class="big-idea">A game needs something that <strong>moves</strong>, a <strong>score</strong> and a <strong>time limit</strong>.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="game"></div>
+    <p>The program has two parts. The first part starts the score at 0 and lets the mouse jump to a random place ten times. It waits 1 second each time, so the game lasts 10 seconds. “Random” means that nobody knows beforehand where it will be.</p>
+    <p>The second part waits until you click on the mouse. Every click makes the score 1 bigger.</p>
+    <p>At the end you can use “if … then” again: if the score is greater than 5, the player gets a compliment.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be the crab</h3>
+      <p>Stand against a wall. A friend is the program and says over and over: “Take a step. Are you touching something?” When you touch the wall on the other side, turn right around. What happens if your friend asks the question only once?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-game')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Build the game</button>

@@ -117,6 +117,46 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 4, Term 3",
+      "lessons": [
+        {
+          "value": "Messages Then and Now",
+          "label": "Messages Then and Now",
+          "ref": "cc:4:devices/messages-then-and-now"
+        },
+        {
+          "value": "Your First Slide Show",
+          "label": "Your First Slide Show",
+          "ref": "cc:4:apps/first-slide-show"
+        },
+        {
+          "value": "Draw Your Own Design",
+          "label": "Draw Your Own Design",
+          "ref": "cc:4:apps/draw-a-design"
+        },
+        {
+          "value": "Bigger or Smaller?",
+          "label": "Bigger or Smaller?",
+          "ref": "cc:4:coding/bigger-or-smaller"
+        },
+        {
+          "value": "Move, Touch and Turn Back",
+          "label": "Move, Touch and Turn Back",
+          "ref": "cc:4:coding/touch-and-turn"
+        },
+        {
+          "value": "Build It to Stand",
+          "label": "Build It to Stand",
+          "ref": "cc:4:robotics/build-to-stand"
+        },
+        {
+          "value": "Project: Design and Make",
+          "label": "Project: Design and Make",
+          "ref": "cc:4:robotics/project-design-and-make"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

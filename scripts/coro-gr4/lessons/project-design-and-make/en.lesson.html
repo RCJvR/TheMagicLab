@@ -1,0 +1,40 @@
+    <h2><span class="num">1</span> Plan before you build</h2>
+    <p class="big-idea">A <strong>design</strong> shows what you are going to make, how big it is and which parts you need.</p>
+    <p>This is step 3 of your project.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="steps"></div>
+    <p>Draw a sketch of your model, write the names of the parts next to it and show the sizes. Every road gets its own traffic light.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="sketch"></div>
+    <p>Then make a table that shows which LED goes to which pin:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Road</th><th>Red</th><th>Yellow</th><th>Green</th></tr>
+      <tr><td>A</td><td>pin 0</td><td>pin 1</td><td>pin 2</td></tr>
+      <tr><td>B</td><td>pin 3</td><td>pin 4</td><td>pin 5</td></tr>
+    </table></div>
+    <p>You also need a resistor for each LED, wires, a breadboard, a microcontroller, and cardboard and fasteners for the structure. The pins on your own board may have other names. Then you change the table.</p>
+    <p>Do you have only three LEDs? Build the traffic light of one road, and test the program for two roads on the screen.</p>
+    <button class="to-sim" onclick="goSim('sim-parts')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> What do you need?</button>
+
+    <h2><span class="num">2</span> Build in the right order</h2>
+    <p class="big-idea">Test every part <strong>before</strong> you go on. Then you know where the mistake is.</p>
+    <div class="fact-grid">
+      <div class="fact"><div class="ic"><i data-lucide="pencil-ruler"></i></div><div><b>1. Measure and cut</b><span>Cut the bases, the poles and the boxes, and make the holes for the LEDs.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="package"></i></div><div><b>2. Put it together</b><span>Join the parts with the fasteners that you chose. Put stones in the bases.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="cable"></i></div><div><b>3. Connect</b><span>Put in the LEDs and connect them to the board as your table shows.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="lightbulb"></i></div><div><b>4. Test</b><span>Switch all the LEDs on together with a test program. Only then you close the boxes.</span></div></div>
+    </div>
+    <p><strong>Stay safe:</strong> ask an adult to help you cut. Pull out the USB cable before you move wires around.</p>
+    <p>Sometimes something doesn’t work the first time. That happens to every engineer. Write down what you changed and why.</p>
+    <button class="to-sim" onclick="goSim('sim-order')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Put the steps in order</button>
+
+    <h2><span class="num">3</span> Program two roads</h2>
+    <p class="big-idea">The program goes through the same steps over and over. In every step you must know what <strong>both</strong> roads show.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="turns"></div>
+    <p>Read the picture from left to right. In steps 1 and 2 road A has its turn, and in steps 4 and 5 road B. In steps 3 and 6 both roads have red, so that the intersection can empty.</p>
+    <p>This is the order for one road: green on, wait, green off, yellow on, wait, yellow off, red on.</p>
+    <p>In real life a green light stays on for much longer. In your model you use short times, so that you can test quickly.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Check each other’s robot</h3>
+      <p>Let a friend watch your robot for one minute with the picture above next to it. Your friend ticks off every step that is right. Then you swap.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-code')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Program the robot</button>

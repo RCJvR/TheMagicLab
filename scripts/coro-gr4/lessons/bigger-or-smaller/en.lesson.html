@@ -1,0 +1,38 @@
+    <h2><span class="num">1</span> Greater than and less than</h2>
+    <p class="big-idea">The sign <strong>&gt;</strong> means “is greater than”. The sign <strong>&lt;</strong> means “is less than”.</p>
+    <p>The open side of the sign always points to the bigger number, and the sharp point to the smaller one.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>We write</th><th>We say</th><th>True or false?</th></tr>
+      <tr><td>7 &gt; 3</td><td>7 is greater than 3</td><td>true</td></tr>
+      <tr><td>2 &lt; 9</td><td>2 is less than 9</td><td>true</td></tr>
+      <tr><td>4 &gt; 10</td><td>4 is greater than 10</td><td>false</td></tr>
+      <tr><td>5 &gt; 5</td><td>5 is greater than 5</td><td>false, because they are equal</td></tr>
+    </table></div>
+    <p>Something that is either <strong>true</strong> or <strong>false</strong>, such as 7 &gt; 3, is called a <strong>condition</strong>.</p>
+    <button class="to-sim" onclick="goSim('sim-true')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> True or false?</button>
+
+    <h2><span class="num">2</span> If … then</h2>
+    <p class="big-idea">An <strong>if</strong> block looks at a condition. Only if it is <strong>true</strong>, the program does the blocks inside.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="ride"></div>
+    <p>Somebody types 135. Is 135 greater than 120? Yes, so the meerkat says “You may ride!”</p>
+    <p>Somebody else types 110. Is 110 greater than 120? No. The program <strong>skips</strong> the blocks inside and carries on below.</p>
+    <p>The green blocks with &gt; and &lt; are pointed at both ends. They fit into the pointed hole of the “if” block. Put what you want to test on the left, and the number that you compare it with on the right.</p>
+    <button class="to-sim" onclick="goSim('sim-if')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let the program decide</button>
+
+    <h2><span class="num">3</span> Find the biggest number</h2>
+    <p class="big-idea">With two <strong>if</strong> blocks your program can find the biggest of two numbers.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="biggest"></div>
+    <p>Follow the program for the numbers 8 and 5:</p>
+    <ol>
+      <li>first becomes 8 and second becomes 5.</li>
+      <li>Is 8 &gt; 5? True. The sprite says 8.</li>
+      <li>Is 5 &gt; 8? False. The program skips this block.</li>
+    </ol>
+    <p>Do you want the <strong>smallest</strong> number? Then use <strong>&lt;</strong> in the place of <strong>&gt;</strong>.</p>
+    <p>What happens if you type 6 and 6? Neither of the conditions is true, so the sprite says nothing. A good coder also tests numbers like these.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Be the computer</h3>
+      <p>Two friends each write down a secret number. You ask for both numbers and say aloud: “Is the first one greater than the second one? True or false?” Then you say the biggest number. Now play it again and find the smallest one.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-big')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Biggest and smallest</button>

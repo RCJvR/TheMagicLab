@@ -17,7 +17,14 @@ window.CC_LESSON_INDEX = {
     "coding/add-and-subtract": "Add and Subtract in Code",
     "coding/multiply-and-divide": "Multiply and Divide in Code",
     "robotics/light-patterns": "Light Patterns",
-    "robotics/project-investigate": "Project: Investigate"
+    "robotics/project-investigate": "Project: Investigate",
+    "devices/messages-then-and-now": "Messages Then and Now",
+    "apps/first-slide-show": "Your First Slide Show",
+    "apps/draw-a-design": "Draw Your Own Design",
+    "coding/bigger-or-smaller": "Bigger or Smaller?",
+    "coding/touch-and-turn": "Move, Touch and Turn Back",
+    "robotics/build-to-stand": "Build It to Stand",
+    "robotics/project-design-and-make": "Project: Design and Make"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",

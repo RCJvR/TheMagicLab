@@ -1,0 +1,4 @@
+{ "slug": "messages-then-and-now", "dir": "devices", "num": 17, "term": 3, "bodyClass": "third-pink",
+  "strand": { "en": "Internet and Communication", "af": "Internet en Kommunikasie" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]
+}
