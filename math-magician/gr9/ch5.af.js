@@ -77,7 +77,7 @@ MathMagician.registerChapter(5, {
               <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">By elke stap (d)</label><input id="gpD" type="number" value="3" min="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">Wys posisies</label><input id="gpSteps" type="number" value="5" min="1" max="8" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
             </div>
-            <svg id="gpSvg" viewBox="0 0 340 60" style="width:100%;max-width:340px;border-radius:8px;background:rgba(10,15,30,0.55);margin-bottom:10px;"></svg>
+            <svg id="gpSvg" viewBox="0 0 640 100" style="display:block;width:100%;max-width:700px;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg>
             <div id="gpOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
           </div>
           <script>
@@ -88,30 +88,13 @@ MathMagician.registerChapter(5, {
               var steps=Math.min(parseInt(document.getElementById('gpSteps').value)||5,8);
               var terms=Array.from({length:steps},function(_,i){return a+i*d;});
               var svg=document.getElementById('gpSvg');
-              var cols=steps,colW=340/cols,dotR=3,dotsPerRow=6;
-              var svgH=60;svg.setAttribute('viewBox','0 0 340 '+svgH);
-              var cells='';
-              terms.forEach(function(count,idx){
-                var cx=idx*colW+colW/2;
-                // Draw dots to represent the count (max shown = 20 visually)
-                var shown=Math.min(count,20);
-                var rows=Math.ceil(shown/dotsPerRow);
-                for(var i=0;i<shown;i++){
-                  var col=i%dotsPerRow,row=Math.floor(i/dotsPerRow);
-                  var dx=cx-(Math.min(shown,dotsPerRow)-1)*5/2+col*5;
-                  var dy=svgH-10-row*8;
-                  cells+='<circle cx="'+dx+'" cy="'+dy+'" r="'+dotR+'" fill="#6366f1" opacity="0.85"/>';
-                }
-                cells+='<text x="'+cx+'" y="12" text-anchor="middle" font-size="8" fill="rgba(245,158,11,0.80)" font-family="Syne,sans-serif" font-weight="700">n='+(idx+1)+'</text>';
-                cells+='<text x="'+cx+'" y="22" text-anchor="middle" font-size="7" fill="rgba(221,225,240,0.62)" font-family="JetBrains Mono,monospace">'+count+'</text>';
-              });
-              svg.innerHTML=cells;
+              MMDraw.pattern(svg,terms);
               var c=a-d;
               var genStr=(d===0?String(a):(d===1?'n':(d>0?d+'n':'-'+Math.abs(d)+'n')))+(c>0?' + '+c:c<0?' - '+Math.abs(c):'');
               document.getElementById('gpOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.62);min-width:140px;display:inline-block;">Ry:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);min-width:140px;display:inline-block;">Algemene term Tₙ:</span><span style="color:#fbbf24;font-weight:700;">'+genStr+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);min-width:140px;display:inline-block;">T<sub>20</sub>:</span><span style="color:#6ee7b7;font-weight:700;">'+(a+19*d)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:168px;display:inline-block;">Ry:</span><span style="color:#a5b4fc;">'+terms.join(', ')+', …</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:168px;display:inline-block;">Algemene term Tₙ:</span><span style="color:#fbbf24;font-weight:700;">'+genStr+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:168px;display:inline-block;">T<sub>20</sub>:</span><span style="color:#6ee7b7;font-weight:700;">'+(a+19*d)+'</span></div>',
               ].join('');
             }
             ['gpA','gpD','gpSteps'].forEach(function(id){document.getElementById(id).addEventListener('input',update);});

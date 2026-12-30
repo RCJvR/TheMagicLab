@@ -172,8 +172,8 @@ MathMagician.registerChapter(10, {
               <input id="polyNNum" type="number" min="3" max="12" value="6" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:16px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="color:#a5b4fc;font-family:JetBrains Mono,monospace;font-size:13px;">sides</span>
             </div>
-            <svg id="polySvg" viewBox="0 0 200 160" style="width:200px;height:160px;border-radius:8px;background:rgba(10,15,30,0.55);margin-bottom:10px;"></svg>
-            <div id="polyOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
+            <div style="display:flex;gap:8px 20px;flex-wrap:wrap;align-items:flex-start;"><div style="flex:0 1 320px;min-width:0;"><svg id="polySvg" viewBox="0 0 260 260" style="display:block;width:100%;max-width:320px;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg></div>
+            <div id="polyOut" style="flex:1 1 230px;min-width:0;font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div></div>
           </div>
           <script>
           (function(){
@@ -182,15 +182,12 @@ MathMagician.registerChapter(10, {
               var n=Math.max(3,Math.min(12,parseInt(document.getElementById('polyN').value)||6));
               document.getElementById('polyN').value=n;document.getElementById('polyNNum').value=n;
               var interior=(n-2)*180/n,exterior=360/n,sum=(n-2)*180;
-              var svg=document.getElementById('polySvg');
-              var cx=100,cy=80,r=60;
-              var pts=Array.from({length:n},function(_,i){var a=2*Math.PI*i/n-Math.PI/2;return [(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];});
-              svg.innerHTML='<polygon points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>'+pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fbbf24"/>';}).join('');
+              MMDraw.polygon(document.getElementById('polySvg'),n);
               document.getElementById('polyOut').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Shape:</span><span style="color:#fbbf24;font-weight:700;">'+(names[n]||n+'-gon')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Interior angle sum:</span><span style="color:#a5b4fc;"><strong>'+sum+'°</strong></span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Each interior angle:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+interior.toFixed(2)+'°</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);min-width:180px;display:inline-block;">Each exterior angle:</span><span style="color:#6ee7b7;">'+exterior.toFixed(2)+'°</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:215px;display:inline-block;">Shape:</span><span style="color:#fbbf24;font-weight:700;">'+(names[n]||n+'-gon')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:215px;display:inline-block;">Interior angle sum:</span><span style="color:#a5b4fc;"><strong>'+sum+'°</strong></span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:215px;display:inline-block;">Each interior angle:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+MMDraw.round(interior)+'°</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);min-width:215px;display:inline-block;">Each exterior angle:</span><span style="color:#6ee7b7;">'+MMDraw.round(exterior)+'°</span></div>',
               ].join('');
             }
             document.getElementById('polyN').addEventListener('input',update);

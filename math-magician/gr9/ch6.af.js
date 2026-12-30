@@ -139,8 +139,8 @@ MathMagician.registerChapter(6, {
               <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">p</label><input id="prp2" type="number" value="2" step="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">q</label><input id="prq2" type="number" value="4" step="1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
             </div>
-            <canvas id="parCanvas2" width="300" height="180" style="width:100%;max-width:300px;border-radius:8px;background:#0f0e1a;display:block;margin-bottom:10px;"></canvas>
-            <div id="prOut2" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:1.9;"></div>
+            <div style="display:flex;gap:8px 20px;flex-wrap:wrap;align-items:flex-start;"><div style="flex:0 1 420px;min-width:0;"><svg id="parCanvas2" viewBox="0 0 440 340" style="display:block;width:100%;max-width:440px;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg></div>
+            <div id="prOut2" style="flex:1 1 230px;min-width:0;font-family:JetBrains Mono,monospace;font-size:12px;line-height:1.9;"></div></div>
           </div>
           <script>
           (function(){
@@ -149,29 +149,17 @@ MathMagician.registerChapter(6, {
               const p=parseFloat(document.getElementById('prp2').value)||0;
               const q=parseFloat(document.getElementById('prq2').value)||0;
               var f=function(x){return a*(x-p)*(x-p)+q;};
-              var cv=document.getElementById('parCanvas2'),ctx=cv.getContext('2d');
-              var W=cv.width,H=cv.height,cx=W/2,cy=H/2,sx=25,sy=18;
-              ctx.clearRect(0,0,W,H);
-              ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.lineWidth=1;
-              ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
-              ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
-              ctx.strokeStyle='#6366f1';ctx.lineWidth=2;ctx.beginPath();
-              var first=true;
-              for(var px=0;px<W;px++){var xv=(px-cx)/sx,yv=f(xv),py=cy-yv*sy;if(py<-5||py>H+5){first=true;continue;}if(first){ctx.moveTo(px,py);}else{ctx.lineTo(px,py);}first=false;}
-              ctx.stroke();
-              var x2p=function(x){return cx+x*sx;},y2p=function(y){return cy-y*sy;};
-              ctx.fillStyle='#fcd34d';ctx.beginPath();ctx.arc(x2p(p),y2p(q),4,0,2*Math.PI);ctx.fill();
-              var yi=f(0);ctx.fillStyle='#6ee7b7';ctx.beginPath();ctx.arc(x2p(0),y2p(yi),3,0,2*Math.PI);ctx.fill();
+              var yi=f(0);
               var disc=-q/a;var xInts=[];
               if(disc>0){var sq=Math.sqrt(disc);xInts=[p+sq,p-sq];}else if(disc===0){xInts=[p];}
-              xInts.forEach(function(xi){ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(x2p(xi),y2p(0),3,0,2*Math.PI);ctx.fill();});
+              MMDraw.parabola(document.getElementById('parCanvas2'),a,p,q,xInts);
               var r=function(v){return Math.round(v*100)/100;};
               document.getElementById('prOut2').innerHTML=[
-                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">Draaipunt:</span><span style="color:#fcd34d;">('+p+', '+q+') '+(a>0?'↑ Min':'↓ Maks')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">As:</span><span style="color:#a5b4fc;">x = '+p+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">y-afsnit:</span><span style="color:#6ee7b7;">(0, '+r(yi)+')</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">x-afsnit(te):</span><span style="color:#f59e0b;">'+(xInts.length?xInts.map(r).join(', '):'Geen')+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);width:110px;display:inline-block;">Bereik:</span><span style="color:#a5b4fc;">'+(a>0?'y ≥ '+q:'y ≤ '+q)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:162px;display:inline-block;">Draaipunt:</span><span style="color:#fcd34d;">('+p+', '+q+') '+(a>0?'↑ Min':'↓ Maks')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:162px;display:inline-block;">As:</span><span style="color:#a5b4fc;">x = '+p+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:162px;display:inline-block;">y-afsnit:</span><span style="color:#6ee7b7;">(0, '+r(yi)+')</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:162px;display:inline-block;">x-afsnit(te):</span><span style="color:#f59e0b;">'+(xInts.length?xInts.map(r).join(', '):'Geen')+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:162px;display:inline-block;">Bereik:</span><span style="color:#a5b4fc;">'+(a>0?'y ≥ '+q:'y ≤ '+q)+'</span></div>',
               ].join('');
             }
             ['pra2','prp2','prq2'].forEach(function(id){document.getElementById(id).addEventListener('input',update);});

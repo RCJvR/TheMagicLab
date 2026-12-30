@@ -63,8 +63,8 @@ MathMagician.registerChapter(18, {
                 <div style="display:flex;flex-direction:column;gap:4px;"><label style="font-size:10px;color:rgba(221,225,240,0.62);">b</label><input id="g8tfB" type="number" value="2" style="width:55px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:JetBrains Mono,monospace;text-align:center;"></div>
               </div>
             </div>
-            <svg id="g8tfSvg" viewBox="0 0 240 240" style="width:240px;height:240px;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg>
-            <div id="g8tfOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
+            <div style="display:flex;gap:8px 20px;flex-wrap:wrap;align-items:flex-start;"><div style="flex:0 1 400px;min-width:0;"><svg id="g8tfSvg" viewBox="0 0 440 440" style="display:block;width:100%;max-width:400px;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg></div>
+            <div id="g8tfOut" style="flex:1 1 230px;min-width:0;font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div></div>
           </div>
           <script>
           (function(){
@@ -81,24 +81,7 @@ MathMagician.registerChapter(18, {
               else if(t==='refX'){ix=x;iy=-y;rule='(x ; y) → (x ; -y)';label='Reflection in the x-axis';}
               else if(t==='refYX'){ix=y;iy=x;rule='(x ; y) → (y ; x)';label='Reflection in the line y = x';}
               else{ix=-x;iy=y;rule='(x ; y) → (-x ; y)';label='Reflection in the y-axis';}
-              var W=240,cx=120,cy=120,scale=20;
-              var grid='';
-              for(var v=-5;v<=5;v++){
-                var gx=cx+v*scale,gy=cy-v*scale;
-                grid+='<line x1="'+gx+'" y1="0" x2="'+gx+'" y2="'+W+'" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
-                grid+='<line x1="0" y1="'+gy+'" x2="'+W+'" y2="'+gy+'" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
-              }
-              grid+='<line x1="0" y1="'+cy+'" x2="'+W+'" y2="'+cy+'" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>';
-              grid+='<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+W+'" stroke="rgba(255,255,255,0.20)" stroke-width="1.2"/>';
-              if(t==='refYX')grid+='<line x1="0" y1="'+W+'" x2="'+W+'" y2="0" stroke="rgba(244,114,182,0.65)" stroke-width="1.4" stroke-dasharray="5,4"/><text x="'+(W-34)+'" y="14" font-size="10" fill="#f472b6">y = x</text>';
-              var px=cx+x*scale,py=cy-y*scale;
-              var px2=cx+ix*scale,py2=cy-iy*scale;
-              grid+='<line x1="'+px+'" y1="'+py+'" x2="'+px2+'" y2="'+py2+'" stroke="rgba(245,158,11,0.40)" stroke-width="1" stroke-dasharray="4,3"/>';
-              grid+='<circle cx="'+px+'" cy="'+py+'" r="6" fill="#fbbf24"/>';
-              grid+='<text x="'+(px+8)+'" y="'+(py-6)+'" font-size="9" fill="#fbbf24" font-family="JetBrains Mono,monospace">P('+x+';'+y+')</text>';
-              grid+='<circle cx="'+px2+'" cy="'+py2+'" r="6" fill="#6ee7b7"/>';
-              grid+='<text x="'+(px2+8)+'" y="'+(py2-6)+'" font-size="9" fill="#6ee7b7" font-family="JetBrains Mono,monospace">P&#39;('+ix+';'+iy+')</text>';
-              document.getElementById('g8tfSvg').innerHTML=grid;
+              MMDraw.plane(document.getElementById('g8tfSvg'),[x,y],[ix,iy],{refX:'x',refY:'y',refYX:'yx'}[t]);
               document.getElementById('g8tfOut').innerHTML=[
                 '<div><span style="color:rgba(221,225,240,0.62);">Transformation: </span><span style="color:#fbbf24;">'+label+'</span></div>',
                 '<div><span style="color:rgba(221,225,240,0.62);">Rule: </span><span style="color:#a5b4fc;">'+rule+'</span></div>',

@@ -64,7 +64,7 @@ MathMagician.registerChapter(2, {
               </div>
               <button id="intCalc" style="padding:7px 14px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Calculate</button>
             </div>
-            <svg id="intNL" viewBox="0 0 320 54" style="width:100%;max-width:320px;border-radius:8px;background:rgba(10,15,30,0.50);margin-bottom:10px;"></svg>
+            <svg id="intNL" viewBox="0 0 660 73" style="display:block;width:100%;max-width:700px;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg>
             <div id="intOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
           </div>
           <script>
@@ -72,23 +72,7 @@ MathMagician.registerChapter(2, {
             function draw(a,result){
               var svg=document.getElementById('intNL');
               var lo=Math.min(a,result,-1)-2,hi=Math.max(a,result,1)+2;
-              var range=hi-lo||1;
-              var W=320,H=54,pad=20;
-              var sx=function(v){return pad+(v-lo)/(range)*(W-2*pad);};
-              var ticks='';
-              var _st=(function(r){var raw=r/8,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return Math.max(1,(m<=1?1:m<=2?2:m<=5?5:10)*p);})(range);
-              for(var v=Math.ceil(lo/_st)*_st;v<=Math.floor(hi);v+=_st){
-                var x=sx(v);
-                ticks+='<line x1="'+x+'" y1="27" x2="'+x+'" y2="34" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>';
-                if(_st>1||v%2===0||range<=8) ticks+='<text x="'+x+'" y="47" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono,monospace">'+v+'</text>';
-              }
-              var ax=sx(a),rx=sx(result);
-              var arr='<line x1="'+pad+'" y1="30" x2="'+(W-pad)+'" y2="30" stroke="rgba(255,255,255,0.20)" stroke-width="1.5"/>';
-              arr+='<circle cx="'+ax+'" cy="30" r="5" fill="#fbbf24"/>';
-              arr+='<text x="'+ax+'" y="19" text-anchor="middle" font-size="8" fill="#fbbf24" font-family="JetBrains Mono,monospace">a='+a+'</text>';
-              arr+='<circle cx="'+rx+'" cy="30" r="5" fill="#6ee7b7"/>';
-              arr+='<text x="'+rx+'" y="11" text-anchor="middle" font-size="8" fill="#6ee7b7" font-family="JetBrains Mono,monospace">= '+result+'</text>';
-              svg.innerHTML=ticks+arr;
+              MMDraw.numberLine(svg,Math.floor(lo),Math.ceil(hi),[{v:a,t:'a = '+MMDraw.round(a),c:'#fbbf24'},{v:result,t:MMDraw.equals(result),c:'#6ee7b7'}]);
             }
             function calc(){
               var a=parseFloat(document.getElementById('intA').value)||0;
@@ -101,19 +85,20 @@ MathMagician.registerChapter(2, {
                 var sa=a>=0?'+':'-',sb=b>=0?'+':'-',sr=result>=0?'+':'-';
                 rule=sa+' × '+sb+' = '+sr+(result>=0?' (same signs → positive)':' (different signs → negative)');}
               else{if(b===0){document.getElementById('intOut').innerHTML='<span style="color:#fca5a5;">Division by zero is undefined.</span>';return;}
-                result=a/b;expr='('+a+') ÷ ('+b+') = '+result;
+                result=a/b;expr='('+a+') ÷ ('+b+') '+MMDraw.equals(result);
                 var sa=a>=0?'+':'-',sb=b>=0?'+':'-',sr=result>=0?'+':'-';
                 rule=sa+' ÷ '+sb+' = '+sr+(result>=0?' (same signs → positive)':' (different signs → negative)');}
               draw(a,result);
               document.getElementById('intOut').innerHTML=[
                 '<div><span style="color:rgba(221,225,240,0.62);">Expression: </span><span style="color:#fbbf24;">'+expr+'</span></div>',
                 rule?'<div style="font-size:10px;color:rgba(221,225,240,0.62);margin-top:2px;">'+rule+'</div>':'',
-                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Result: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+result+'</span></div>',
+                '<div style="margin-top:4px;"><span style="color:rgba(221,225,240,0.62);">Result: </span><span style="color:#6ee7b7;font-size:17px;font-weight:700;">'+MMDraw.round(result)+'</span></div>',
               ].filter(Boolean).join('');
             }
             document.getElementById('intCalc').addEventListener('click',calc);
             ['intA','intB'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')calc();});});
             document.getElementById('intOp').addEventListener('change',calc);
+            calc();
 
           })();
           </script>

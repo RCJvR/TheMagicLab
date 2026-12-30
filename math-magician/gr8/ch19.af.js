@@ -151,7 +151,7 @@ MathMagician.registerChapter(19, {
               <button class="g8net-btn" data-s="square_pyr" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(16,185,129,0.30);background:rgba(16,185,129,0.08);color:#6ee7b7;font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">Vierkantige piramide</button>
             </div>
             <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
-              <svg id="g8netSvg" viewBox="0 0 260 160" style="width:260px;max-width:100%;border-radius:8px;background:rgba(10,15,30,0.60);flex-shrink:0;"></svg>
+              <svg id="g8netSvg" viewBox="0 0 260 200" style="width:430px;max-width:100%;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);flex-shrink:0;"></svg>
               <div id="g8netDesc" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:2;flex:1;min-width:160px;"></div>
             </div>
           </div>
@@ -164,7 +164,7 @@ MathMagician.registerChapter(19, {
                 pieces: '6 vierkante',
                 desc: ['6 identiese vierkante', 'Gerangskik in ’n kruispatroon', 'Vou op tot ’n kubus met 6 vlakke, 8 hoekpunte, 12 rande'],
                 draw: function(){
-                  var h='', s=30, ox=60, oy=20;
+                  var h='', s=44, ox=42, oy=34;
                   var cells=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]];
                   cells.forEach(function(c){
                     var x=ox+c[0]*s, y=oy+c[1]*s;
@@ -180,11 +180,12 @@ MathMagician.registerChapter(19, {
                 desc: ['2 driehoeke (die basisse)', '3 reghoeke (die sye)', 'Vou op tot ’n prisma met 5 vlakke, 6 hoekpunte, 9 rande'],
                 draw: function(){
                   var h='';
-                  h+='<polygon points="20,140 50,80 80,140" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
-                  h+='<rect x="80" y="90" width="50" height="50" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
-                  h+='<rect x="130" y="90" width="50" height="50" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
-                  h+='<rect x="180" y="90" width="50" height="50" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
-                  h+='<polygon points="180,140 210,80 240,140" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
+                  h+='<rect x="55" y="70" width="50" height="60" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
+                  h+='<rect x="105" y="70" width="50" height="60" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
+                  h+='<rect x="155" y="70" width="50" height="60" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
+                  // the two ends sit on opposite edges of the middle rectangle, so the net folds up
+                  h+='<polygon points="105,70 155,70 130,27" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
+                  h+='<polygon points="105,130 155,130 130,173" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.5"/>';
                   return h;
                 }
               },
