@@ -25,6 +25,7 @@ const LIST = [
   ['mo_goto', 'mo', 's', 'go to x: %1 y: %2', 'gaan na x: %1 y: %2', 'X#0', 'Y#0'],
   ['mo_to', 'mo', 's', 'go to %1', 'gaan na %1', 'TO=place'],
   ['mo_glide', 'mo', 's', 'glide %1 secs to x: %2 y: %3', 'gly %1 sek. na x: %2 y: %3', 'S#1', 'X#100', 'Y#0'],
+  ['mo_glideto', 'mo', 's', 'glide %1 secs to %2', 'gly %1 sek. na %2', 'S#1', 'TO=place'],
   ['mo_dir', 'mo', 's', 'point in direction %1', 'wys in rigting %1', 'N#90'],
   ['mo_face', 'mo', 's', 'point towards %1', 'wys na %1', 'TO=thing'],
   ['mo_dx', 'mo', 's', 'change x by %1', 'verander x met %1', 'N#10'],
@@ -51,6 +52,7 @@ const LIST = [
   ['co_until', 'co', 's', 'repeat until %1 %2', 'herhaal totdat %1 %2', 'IF?', 'DO{'],
   ['co_stop', 'co', 'e', 'stop %1', 'stop %1', 'WHAT=stop'],
   ['se_touch', 'se', 'b', 'touching %1 ?', 'raak aan %1 ?', 'TO=touch'],
+  ['se_colour', 'se', 'b', 'touching colour %1 ?', 'raak aan kleur %1 ?', 'COL=paint'],
   ['se_ask', 'se', 's', 'ask %1 and wait', 'vra %1 en wag', 'T"What’s your name?|Wat is jou naam?'],
   ['se_answer', 'se', 'v', 'answer', 'antwoord'],
   ['se_key', 'se', 'b', 'key %1 pressed?', '%1-sleutel gedruk?', 'KEY=key'],
@@ -71,11 +73,17 @@ const M = {
   msg: [['m1', 'message 1', 'boodskap 1'], ['m2', 'message 2', 'boodskap 2'], ['m3', 'message 3', 'boodskap 3'], ['go', 'go', 'begin'], ['win', 'you win', 'jy wen'], ['over', 'game over', 'spel verby']],
   btn: [['A', 'A', 'A'], ['B', 'B', 'B']], on: [['on', 'on', 'aan'], ['off', 'off', 'af']],
   col: [['red', 'red', 'rooi'], ['orange', 'orange', 'oranje'], ['yellow', 'yellow', 'geel'], ['green', 'green', 'groen'], ['blue', 'blue', 'blou'], ['purple', 'purple', 'pers'], ['white', 'white', 'wit'], ['off', 'off', 'af']],
+  paint: [['red', 'red', 'rooi'], ['orange', 'orange', 'oranje'], ['yellow', 'yellow', 'geel'], ['green', 'green', 'groen'], ['blue', 'blue', 'blou'], ['purple', 'purple', 'pers']],
   rot: [['lr', 'left-right', 'links-regs'], ['all', 'all around', 'heeltemal om'], ['no', 'don’t rotate', 'moenie draai nie']], stop: [['all', 'all', 'alles'], ['this', 'this script', 'hierdie blokke']],
-  back: [['white', 'White', 'Wit'], ['grid', 'x and y grid', 'x- en y-rooster'], ['veld', 'Veld', 'Veld'], ['beach', 'Beach', 'Strand'], ['sea', 'Under water', 'Onder water'], ['space', 'Space', 'Ruimte'], ['street', 'Street', 'Straat'], ['soccer', 'Soccer field', 'Sokkerveld'], ['class', 'Classroom', 'Klaskamer'], ['night', 'Night', 'Nag']],
+  back: [['white', 'White', 'Wit'], ['grid', 'x and y grid', 'x- en y-rooster'], ['squares', 'Squares', 'Blokkies'], ['veld', 'Veld', 'Veld'], ['beach', 'Beach', 'Strand'], ['sea', 'Under water', 'Onder water'], ['space', 'Space', 'Ruimte'], ['street', 'Street', 'Straat'], ['soccer', 'Soccer field', 'Sokkerveld'], ['class', 'Classroom', 'Klaskamer'], ['night', 'Night', 'Nag']],
   snd: [['pop', 'pop', 'plop'], ['beep', 'beep', 'biep'], ['boing', 'boing', 'boing'], ['drum', 'drum', 'trom'], ['win', 'well done', 'mooi so'], ['lose', 'oh no', 'o nee']],
   random: ['random', 'random position', 'lukrake plek'], mouse: ['mouse', 'mouse-pointer', 'muiswyser'], edge: ['edge', 'edge', 'rand'],
   led: { red: ['red', 'rooi'], yellow: ['yellow', 'geel'], green: ['green', 'groen'], blue: ['blue', 'blou'], white: ['white', 'wit'] }
+};
+/* Two sprites seen from above, with a clear front at the right: they are easy to follow when they turn. */
+const TOP = {
+  'top-plane': '<path d="M96 50C96 45 88 42 78 42H60L42 8H32L41 42H22L12 30H5L10 50L5 70H12L22 58H41L32 92H42L60 58H78C88 58 96 55 96 50Z" fill="#e8562f" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/><path d="M82 44Q90 46 90 50T82 56Z" fill="#12305c"/><path d="M24 50H74" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>',
+  'top-robot': '<g stroke="#fff" stroke-width="4" paint-order="stroke"><rect x="14" y="8" width="50" height="15" rx="5" fill="#20242d"/><rect x="14" y="77" width="50" height="15" rx="5" fill="#20242d"/><path d="M12 22H70L92 38V62L70 78H12Z" fill="#2aa198" stroke-linejoin="round"/></g><circle cx="74" cy="37" r="7" fill="#fff"/><circle cx="74" cy="63" r="7" fill="#fff"/><circle cx="76.5" cy="37" r="3.5" fill="#14151c"/><circle cx="76.5" cy="63" r="3.5" fill="#14151c"/><rect x="24" y="36" width="28" height="28" rx="5" fill="#ffd23f"/><path d="M32 43L46 50L32 57Z" fill="#14151c"/>'
 };
 const FLAG = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 2v20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6 3c5-2 8 3 14 1v9c-6 2-9-3-14-1z" fill="#5ee07c" stroke="#fff" stroke-width="1.4"/></svg>');
 let af = 0, now = null; // the language of the blocks, and the lab that is being drawn
@@ -111,5 +119,5 @@ function item(type, more) {
   r.slice(5).forEach(a => { const m = /^([A-Z]+)([#"])([\s\S]*)$/.exec(a); if (!m) return; o.inputs = o.inputs || {}; const t = m[3].split('|'); o.inputs[m[1]] = { shadow: m[2] === '#' ? { type: 'sh_num', fields: { NUM: +m[3] } } : { type: 'sh_txt', fields: { TEXT: t[af] == null ? t[0] : t[af] } } }; });
   return Object.assign(o, more);
 }
-window.CauldronBlocks = { CATS, LIST, M, define, item, set now(l) { now = l; }, name: c => CATS[c][1 + af], word: (list, v) => { const x = M[list].find(q => q[0] === v); return x ? x[1 + af] : v; } };
+window.CauldronBlocks = { CATS, LIST, M, TOP, define, item, set now(l) { now = l; }, name: c => CATS[c][1 + af], word: (list, v) => { const x = M[list].find(q => q[0] === v); return x ? x[1 + af] : v; } };
 })();

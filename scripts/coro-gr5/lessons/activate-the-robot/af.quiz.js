@@ -1,0 +1,8 @@
+[
+{ text: 'Wat is ’n algoritme?', opts: ['’n robot', '’n fout in ’n program', '’n lys duidelike stappe wat ’n probleem oplos', '’n geheime kode'], ans: 2, exp: 'Jy kan dit in gewone woorde skryf voordat jy begin kodeer.' },
+{ text: 'Watter stap is duidelik genoeg vir ’n algoritme?', opts: ['Gaan na x: 0, y: 0', 'Doen iets lekkers', 'Beweeg ’n bietjie', 'Maak dit reg as dit nodig is'], ans: 0, exp: 'Almal verstaan presies wat moet gebeur.' },
+{ text: 'Wat is die verskil tussen “gaan na lukrake plek” en “gly 1 sek. na lukrake plek”?', opts: ['Daar is geen verskil nie', 'Met “gly” sien jy hoe die karakter daarheen beweeg', '“Gaan na” is stadiger', '“Gly” gaan altyd na die middel'], ans: 1, exp: '“Gaan na” spring dadelik. “Gly” vat die tyd wat jy kies.' },
+{ text: 'Waar hou die program wat die gebruiker tik?', opts: ['in “x-posisie”', 'in die klank', 'in die groen vlag', 'in “antwoord”'], ans: 3, exp: 'Ná “vra … en wag” is die teks in die blou “antwoord”-blok.' },
+{ text: '’n Robot sê “Geaktiveer!” selfs as die kode verkeerd is. Waar is die fout waarskynlik?', opts: ['Die “sê”-blok is onder die “as”-blok en nie binne-in nie', 'Die klank is te sag', 'Die robot is te groot', 'Die agtergrond is verkeerd'], ans: 0, exp: 'Blokke onder die “as”-blok gebeur altyd.' },
+{ text: 'Hoekom toets jy ’n program ook met ’n verkeerde kode?', opts: ['Om die rekenaar te breek', 'Om te sien dat niks gebeur wanneer niks moet gebeur nie', 'Om die program vinniger te maak', 'Dit is nie nodig nie'], ans: 1, exp: 'Met net die regte kode sou jy nooit agterkom dat die robot vir almal wakker word nie.' }
+]

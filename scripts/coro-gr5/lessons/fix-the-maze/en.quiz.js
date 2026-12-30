@@ -1,0 +1,8 @@
+[
+{ text: 'You stand in B2 and the arrow there points down. Where do you go?', opts: ['A2', 'C2', 'B1', 'B3'], ans: 3, exp: 'Down is one row further: from row 2 to row 3. The column stays B.' },
+{ text: 'Two frogs come to the same pad. What happens after that?', opts: ['They follow the same path', 'One goes left and one goes right', 'They hop back to the start', 'Nobody can say'], ans: 0, exp: 'There is only one arrow on every pad, so both get the same instruction.' },
+{ text: 'A robot comes to a square where it has been before. What do you know?', opts: ['It is nearly home', 'It walks in a circle and will never stop', 'Every arrow is wrong', 'It will soon walk out of the maze'], ans: 1, exp: 'From there it reads the same arrows again, over and over.' },
+{ text: 'What does it mean to work backwards in a maze?', opts: ['to turn all the arrows', 'to walk with your eyes closed', 'to begin at the house and ask which arrows point there', 'to start over from A1'], ans: 2, exp: 'You join the part from the house to the part from the start. The wrong arrow is where they almost touch.' },
+{ text: 'One square is 60 steps. Which blocks are the same as → → →?', opts: ['point in direction 0, move 60 steps', 'point in direction 90, move 180 steps', 'point in direction 180, move 90 steps', 'point in direction −90, move 180 steps'], ans: 1, exp: 'Right is direction 90, and three squares are 3 × 60 = 180 steps.' },
+{ text: 'The arrows are ↓ ↓ →. How many “move” blocks do you need at least?', opts: ['1', '2', '3', '6'], ans: 1, exp: 'One move of 120 steps down and one move of 60 steps to the right.' }
+]

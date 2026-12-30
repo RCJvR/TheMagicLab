@@ -1,5 +1,5 @@
 // Coding Cauldron lessons: proves that every mission can be done, in English and in Afrikaans.
-// Each mission in scripts/coro-gr4/lessons/<lesson>/sims.js carries sol, an answer in blocks. This runs the answer in the real block runner
+// Each mission in scripts/coro-gr4 and coro-gr5, lessons/<lesson>/sims.js, carries sol, an answer in blocks. This runs the answer in the real block runner
 // (coding-cauldron/vm.js) and checks that the mission is passed, that the blocks the learner starts with do NOT pass,
 // and that every block in the answer is one the learner can choose.
 // What the learner does while it runs: replies: what is typed, keys: keys pressed, clicks: sprites clicked, buttons: board buttons pressed (one a second, or two a second for clicks).
@@ -34,9 +34,11 @@ function play(w, m, project) {
   if (!pass && m.hint) { const h = m.hint(r(true)); if (h !== undefined && typeof h !== 'string') late.push('hint is not text: ' + h); }
   return { pass, late, t: v.t };
 }
+/* Would Blockly open these blocks? It drops the whole program without a word if a place for a yes/no block has a number in it, or if a place is there but empty. */
+const broken = (w, list) => { const L = w.CauldronBlocks.LIST; for (const top of list) for (let b = top; b; b = b.next && b.next.block) { const r = L.find(x => x[0] === b.type); if (!r && !/^sh_/.test(b.type)) return 'no such block ' + b.type; for (const [k, i] of Object.entries(b.inputs || {})) { const a = r && r.slice(5).find(x => x.startsWith(k)); if (!a) return `${b.type} has no place ${k}`; if (!i.block && !i.shadow) return `${b.type}: ${k} is empty`; if (/[?{]/.test(a[k.length]) && i.shadow) return `${b.type}: ${k} needs a yes/no block`; const d = i.block && broken(w, [i.block]); if (d) return d; } } return ''; };
 const types = (s, out = []) => { if (Array.isArray(s)) { if (typeof s[0] === 'string') { out.push(s[0]); Object.values(s[1] || {}).forEach(x => types(x, out)); } else s.forEach(x => types(x, out)); } return out; };
 
-const D = 'scripts/coro-gr4/lessons';
+for (const D of ['scripts/coro-gr4/lessons', 'scripts/coro-gr5/lessons'])
 for (const slug of fs.readdirSync(path.join(ROOT, D)).filter(s => !process.argv[2] || s === process.argv[2])) for (const lang of ['en', 'af']) {
   let p; try { p = page(`${D}/${slug}`, lang); } catch (e) { say(slug, lang, e.message); continue; }
   p.figs.forEach(([k, h]) => { if (/undefined|NaN|\[object/.test(h)) say(slug, lang, 'picture', k, h.replace(/<[^>]+>/g, ' ').slice(0, 200)); });
@@ -46,6 +48,7 @@ for (const slug of fs.readdirSync(path.join(ROOT, D)).filter(s => !process.argv[
     const list = Array.isArray(m.tools) ? m.tools : m.tools.only, cats = !Array.isArray(m.tools) && m.tools.cats, known = p.w.CauldronBlocks.LIST.map(x => x[0]);
     types(m.sol).concat(list || []).forEach(t => { if (!known.includes(t)) say(at, 'no such block', t); });
     [...new Set(types(m.sol))].forEach(t => { const fixed = types(m.has || []).includes(t) || JSON.stringify(m.start).includes(`"${t}"`); if (!fixed && list && !list.includes(t) && !(cats && /^va_/.test(t) && cats.includes('va'))) say(at, 'the answer uses a block that the learner does not have:', t); });
+    for (const q of m.start.sprites) { const d = broken(p.w, q.code.blocks.blocks); if (d) say(at, 'the blocks at the start will not open:', d); }
     const start = JSON.parse(JSON.stringify(m.start)), s0 = play(p.w, m, start); if (s0.pass) say(at, 'the start already passes');
     const sol = JSON.parse(JSON.stringify(m.start)); if (m.vars) sol.vars = p.w.CauldronVM.vars(...m.vars); const all = Array.isArray(m.sol) ? { [sol.sprites[0].id]: m.sol } : m.sol;
     for (const [sid, code] of Object.entries(all)) sol.sprites.find(s => s.id === sid).code = JSON.parse(JSON.stringify(p.w.CauldronVM.code(...code)));

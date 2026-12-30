@@ -1,0 +1,34 @@
+    <h2><span class="num">1</span> Reëls vir ’n robot</h2>
+    <p class="big-idea">’n Robot met ’n <strong>sensor</strong> kan reageer op wat dit kry. Jy gee vir dit ’n <strong>reël</strong>: “as” jy dit kry, “dan” doen jy dat.</p>
+    <p>Nie almal het ’n robot in die klas nie. Daarom gebruik ons ’n <strong>virtuele robot</strong>: ’n robot wat net op die skerm lewe, maar reëls volg net soos ’n regte een.</p>
+    <p>Kyk na hierdie rooster. Die robot begin in A3 en ry na regs.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="grid"></div>
+    <p>Sy reëls is: <strong>as</strong> die blokkie rooi is, gaan op. <strong>As</strong> die blokkie blou is, gaan regs. <strong>As</strong> die blokkie groen is, stop.</p>
+    <p>Die robot ry dus A3, B3, C3, D3. Daar kry dit rooi en gaan op: D2, D1. Daar kry dit blou en gaan regs: E1, F1. Groen! Dit stop.</p>
+    <p>Regte robotte doen dit ook. In baie pakhuise ry robotte oor die vloer en lees tekens daarop om te weet waar hulle moet draai.</p>
+    <button class="to-sim" onclick="goSim('sim-rules')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Kies die reëls</button>
+
+    <h2><span class="num">2</span> Die reëls in kode</h2>
+    <p class="big-idea">Die blok <strong>“raak aan kleur … ?”</strong> is die robot se kleursensor. Die antwoord is net ja of nee, en daarom pas dit in ’n “as”-blok.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="code"></div>
+    <p>Lees dit soos ’n sin: “herhaal totdat jy aan groen raak: beweeg een blokkie, wag ’n bietjie, en as jy aan rooi raak, kyk op.”</p>
+    <p><strong>“Herhaal totdat”</strong> is ’n lus met ’n voorwaarde. Dit gaan aan totdat die voorwaarde waar is. Ons hoef nie vooraf te weet hoeveel blokkies die robot gaan ry nie.</p>
+    <p>Hoekom staan “wag” in die lus? Die robot sou ook daarsonder werk, maar so vinnig dat jy dit nie kan volg nie.</p>
+    <p>In die volgende aktiwiteit kort daar ’n deel van die kode. Werk so:</p>
+    <ol>
+      <li>Laat die program loop en kyk waar die robot verkeerd gaan.</li>
+      <li>Aan watter kleur raak dit daar?</li>
+      <li>Watter reël vir daardie kleur kort?</li>
+    </ol>
+    <button class="to-sim" onclick="goSim('sim-gap')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Vul die kode in wat kort</button>
+
+    <h2><span class="num">3</span> Een program, baie roosters</h2>
+    <p class="big-idea">’n Ry stappe werk net op <strong>een</strong> rooster. <strong>Reëls</strong> werk op elke rooster met dieselfde kleure.</p>
+    <p>Jy kan ook skryf: beweeg 180 treë, wys op, beweeg 120 treë, en so aan. Dit werk, totdat iemand een gekleurde blokkie skuif. Dan moet jy oor begin.</p>
+    <p>Met reëls is dit anders. Die robot kyk waar dit is, en besluit net daar. Skuif die blokkies, en dieselfde program kry steeds sy pad.</p>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>’n Robot in die klaskamer</h3>
+      <p>Sit gekleurde papier in ’n rooster op die vloer. Een leerder is die robot en volg die reëls; die ander skuif die papier. Kom die robot elke keer by groen uit? Wat gebeur as rooi en blou langs mekaar lê?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-many')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Een program vir twee roosters</button>

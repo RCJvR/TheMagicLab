@@ -70,6 +70,7 @@ const W = { en: { skip: 'Skip to content', ex: 'New or example…', stage: 'New:
   af: { skip: 'Gaan na inhoud', ex: 'Nuwe of voorbeeld…', stage: 'Nuut: verhoog', board: 'Nuut: mikrobeheerder', open: 'Maak oop', save: 'Stoor', lessons: 'Lesse', sure: 'Begin iets nuuts? Stoor eers as jy jou blokke wil hou.', bad: 'Hierdie lêer is nie ’n Coding Cauldron-projek nie.' } };
 let lang = (window.MLLang && MLLang.getLang && MLLang.getLang()) === 'af' ? 'af' : 'en', timer = 0, ran = 0;
 const good = p => p && p.v === 1 && Array.isArray(p.sprites) && p.sprites.length && p.sprites.every(s => s && typeof s === 'object') ? p : null;
+try { if (localStorage.getItem('ml-grade') === '5') $('#les').href = '/album.html?g=5&s=code'; } catch (e) {} // the lessons of the learner’s own grade
 let first = null; try { first = good(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) {}
 const lab = Cauldron.mount($('#lab'), { app: true, lang, project: first || CauldronExamples.list(lang)[0].make(), onchange: p => { clearTimeout(timer); timer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }, 500); } });
 function words() {

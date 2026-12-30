@@ -1,0 +1,51 @@
+    <h2><span class="num">1</span> Eers die algoritme</h2>
+    <p class="big-idea">’n <strong>Algoritme</strong> is ’n lys duidelike stappe wat ’n probleem oplos. Jy skryf dit in gewone woorde voordat jy begin kodeer.</p>
+    <p>Hier is die algoritme vir ons robot:</p>
+    <ol>
+      <li>Gaan na die middel van die verhoog (x: 0, y: 0).</li>
+      <li>Vra vir die aktiveringskode.</li>
+      <li>As die kode ABC123 is, speel ’n biep.</li>
+      <li>Sê “Biep biep, robot geaktiveer!” vir 2 sekondes.</li>
+      <li>Gly na ’n lukrake plek.</li>
+    </ol>
+    <p>In ’n goeie algoritme is elke stap <strong>duidelik</strong>, doen dit <strong>net een ding</strong>, en staan dit in die <strong>regte volgorde</strong>. “Doen iets met die kode” is nie duidelik genoeg nie. En as jy “robot geaktiveer” sê voordat jy vir die kode vra, is die volgorde verkeerd.</p>
+    <button class="to-sim" onclick="goSim('sim-order')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Sit die stappe in volgorde</button>
+
+    <h2><span class="num">2</span> Van algoritme na kode</h2>
+    <p class="big-idea">Vat die algoritme <strong>stap vir stap</strong>, en soek vir elke stap ’n blok.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Stap</th><th>Blok</th></tr>
+      <tr><td>Vra vir die kode</td><td>vra … en wag</td></tr>
+      <tr><td>Is dit die regte kode?</td><td>as antwoord = ABC123</td></tr>
+      <tr><td>Speel ’n biep</td><td>speel klank biep</td></tr>
+      <tr><td>Robot antwoord</td><td>sê … vir 2 sekondes</td></tr>
+      <tr><td>Beweeg</td><td>gly 1 sek. na lukrake plek</td></tr>
+    </table></div>
+    <div class="stage wide" data-ml-no-theme data-fig="robot"></div>
+    <p>Wat die gebruiker tik, gaan in die blou <strong>antwoord</strong>-blok. Die groen =-blok vergelyk dit met ABC123.</p>
+    <p><strong>Gly na lukrake plek</strong> is nuut. “Gaan na” laat ’n karakter spring. “Gly” beweeg dit glad, in die getal sekondes wat jy kies.</p>
+    <p>Stappe 3, 4 en 5 mag net gebeur as die kode reg is. Daarom is al drie <strong>binne-in</strong> die “as”-blok.</p>
+    <button class="to-sim" onclick="goSim('sim-build')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Bou die robot</button>
+
+    <h2><span class="num">3</span> Jag die fout</h2>
+    <p class="big-idea">Om ’n <strong>fout</strong> in ’n program te soek en reg te maak, noem ons <strong>ontfouting</strong>. In Engels noem kodeerders so ’n fout ’n “bug”.</p>
+    <p>Goeie toetsers probeer nie net die regte kode nie. Hulle vra ook: wat gebeur as ek iets <strong>verkeerds</strong> tik?</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Toets</th><th>Wat moet gebeur</th></tr>
+      <tr><td>Tik ABC123</td><td>Biep, boodskap, en die robot gly</td></tr>
+      <tr><td>Tik HALLO</td><td>Die robot bly waar dit is</td></tr>
+      <tr><td>Tik niks</td><td>Die robot bly waar dit is</td></tr>
+    </table></div>
+    <p>So jag jy ’n fout:</p>
+    <ol>
+      <li>Sê wat moet gebeur.</li>
+      <li>Laat die program loop en kyk wat regtig gebeur.</li>
+      <li>Lees die blokke een vir een, totdat jy die plek kry waar die twee verskil.</li>
+      <li>Verander een ding en toets weer.</li>
+    </ol>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>Jou eie robot</h3>
+      <p>Ontwerp jou eie program met ’n geheime kode: ’n skatkis, ’n skoolhek of ’n hond wat praat. Skryf eers die algoritme op papier. Bou dit dan in die Coding Cauldron, en laat ’n maat dit met regte en verkeerde kodes toets.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-debug')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Maak twee stukkende robotte reg</button>

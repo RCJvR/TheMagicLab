@@ -1,0 +1,34 @@
+    <h2><span class="num">1</span> Rules for a robot</h2>
+    <p class="big-idea">A robot with a <strong>sensor</strong> can react to what it finds. You give it a <strong>rule</strong>: “if” you find this, “then” do that.</p>
+    <p>Not everybody has a robot in class. That is why we use a <strong>virtual robot</strong>: a robot that only lives on the screen, but follows rules just like a real one.</p>
+    <p>Look at this grid. The robot begins in A3 and drives to the right.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="grid"></div>
+    <p>Its rules are: <strong>if</strong> the square is red, go up. <strong>If</strong> the square is blue, go right. <strong>If</strong> the square is green, stop.</p>
+    <p>So the robot drives A3, B3, C3, D3. There it finds red and goes up: D2, D1. There it finds blue and goes right: E1, F1. Green! It stops.</p>
+    <p>Real robots do this too. In many warehouses robots drive over the floor and read signs on it to know where they must turn.</p>
+    <button class="to-sim" onclick="goSim('sim-rules')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Choose the rules</button>
+
+    <h2><span class="num">2</span> The rules in code</h2>
+    <p class="big-idea">The block <strong>“touching colour … ?”</strong> is the robot’s colour sensor. The answer is only yes or no, so it fits into an “if” block.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="code"></div>
+    <p>Read it like a sentence: “repeat until you touch green: move one square, wait a little, and if you touch red, look up.”</p>
+    <p><strong>“Repeat until”</strong> is a loop with a condition. It goes on until the condition is true. We don’t have to know beforehand how many squares the robot will drive.</p>
+    <p>Why does “wait” stand in the loop? The robot would also work without it, but so fast that you couldn’t follow it.</p>
+    <p>In the next activity a part of the code is missing. Work like this:</p>
+    <ol>
+      <li>Run the program and see where the robot goes wrong.</li>
+      <li>Which colour does it touch there?</li>
+      <li>Which rule for that colour is missing?</li>
+    </ol>
+    <button class="to-sim" onclick="goSim('sim-gap')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Fill in the missing code</button>
+
+    <h2><span class="num">3</span> One program, many grids</h2>
+    <p class="big-idea">A row of steps works on <strong>one</strong> grid only. <strong>Rules</strong> work on every grid with the same colours.</p>
+    <p>You could also write: move 180 steps, point up, move 120 steps, and so on. That works, until somebody moves one coloured square. Then you have to start over.</p>
+    <p>With rules it is different. The robot looks where it is, and decides there and then. Move the squares, and the same program still finds its way.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A robot in the classroom</h3>
+      <p>Put coloured paper on the floor in a grid. One learner is the robot and follows the rules; the others move the paper. Does the robot get to green every time? What happens if red and blue lie next to each other?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-many')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> One program for two grids</button>

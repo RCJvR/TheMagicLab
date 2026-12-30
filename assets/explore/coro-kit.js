@@ -1,7 +1,9 @@
 /* The Magic Lab: shared pictures and sims for the Grade 4–6 Coding & Robotics lessons (scripts/coro-gr4). Loads after gr7-kit.js (G7),
  * tech7-kit.js (TK), and vm.js and blocks.js of the Coding Cauldron.
  *   CK.lab(id, { missions: [...] })     the coding stage with goals that check themselves (coding-cauldron/stage.js); it loads when it is first seen
- *   CK.stage({ back, vars, sprites: [[id, sticker, name, x, y, size, scripts]] }), CK.board({ leds, buzzer, rgb, look, code })   a project to start from
+ *   CK.stage({ back, vars, tiles, sprites: [[id, sticker, name, x, y, size, scripts]] }), CK.board({ leds, buzzer, rgb, look, code })   a project to start from
+ *   CK.trial(project, { type, secs, seed, each })   runs a project quietly, for a check: { vm, log, said, ended }
+ *   CK.grid({ cols, rows, draw, tap, over }), CK.route(vm, sprite), CK.where('C2')   a grid of squares A1 to H6, the same as the “squares” backdrop, and the way of a sprite over it
  *   CK.fig({ name: () => CK.prog(script, script…) })   blocks as a picture in the lesson text, in the words of the page's language
  *   CK.editor(id, o, T), CK.cad(id, o, T), CK.wires(id, o, T)   a small text editor, a drawing program (line, circle, rectangle), and a breadboard to wire up
  *   CK.sheet(id, o, T), CK.sheetPic(cells, cols, rows, marked)   a small spreadsheet with formulas and a bar chart, and a picture of one
@@ -41,11 +43,11 @@
 .ck-fx{display:flex;gap:8px;align-items:center}.ck-fx b{min-width:52px;min-height:44px;display:grid;place-items:center;border-radius:10px;background:#ffd23f;color:#14151c;font-size:18px;padding:0 8px}.ck-fx .ck-in{font-size:19px}.ck-fx button{font:700 17px/1 var(--fd,sans-serif);min-height:44px;border:0;border-radius:10px;background:#343848;color:#f4f1e8;padding:0 14px;cursor:pointer}.ck-fx button:hover{background:#454a5e}[data-theme=light] .ck-fx button{background:#e0d6bd;color:#14151c}[data-theme=light] .ck-fx button:hover{background:#d2c6a6}.ck-fx button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 .ck-chart{background:#fff;border-radius:10px;padding:8px}.ck-chart svg{display:block;width:100%;max-width:560px;margin:0 auto}.ck-shot{max-width:460px;margin:0 auto;pointer-events:none}.ck-two{display:grid;gap:14px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}.ck-two svg{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:10px}
 .vh-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.ck-wire{cursor:pointer}.ck-wire:focus-visible{outline:none}.ck-wire:focus-visible circle{stroke:#fff;stroke-width:5}`;
+.ck-sq{cursor:pointer}.ck-sq:focus-visible{outline:none}.ck-sq:focus-visible rect{stroke:#1d4ed8;stroke-width:5}@media(hover:hover){.ck-sq:hover rect{fill:#eaf2ff}}.ck-wire{cursor:pointer}.ck-wire:focus-visible{outline:none}.ck-wire:focus-visible circle{stroke:#fff;stroke-width:5}`;
   document.head.appendChild(css);
 
   /* ── blocks as a picture ── */
-  const VALS = /^(op_|se_(answer|touch|key|mx|my|down|timer)|mo_(x|y|dirv)$|lo_sizev|va_get)/;
+  const VALS = /^(op_|se_(answer|touch|colour|key|mx|my|down|timer)|mo_(x|y|dirv)$|lo_sizev|va_get)/;
   const known = (list, v) => (Array.isArray(B.M[list]) ? B.M[list] : []).find(q => q[0] === v); // in the language of the page: the pictures are drawn before the first lab sets the language of the blocks
   function one([type, o = {}]) {
     const r = B.LIST.find(x => x[0] === type), args = r.slice(5).map(a => /^([A-Z]+)([#"?{=$!])([\s\S]*)$/.exec(a)), inner = [];
@@ -57,7 +59,7 @@
       if (k === '=') return `<span class="ck-m">${esc(list === 'pin' ? pin(v) : known(list, v) ? known(list, v)[AF ? 2 : 1] : B.M[v] && /^(touch|place|thing)$/.test(list) ? B.M[v][AF ? 2 : 1] : o.name || v)}</span>`;
       return Array.isArray(v) ? one(v) : v == null ? `<span class="ck-i"></span>` : `<span class="ck-i">${esc(String(v)).replace(/ $/, '&nbsp;')}</span>`;
     });
-    if (VALS.test(type)) return `<span class="ck-v${/^(op_(gt|lt|eq|and|or|not)|se_(touch|key|down))/.test(type) ? ' q' : ''}" style="background:${COL[type]}">${h}</span>`;
+    if (VALS.test(type)) return `<span class="ck-v${/^(op_(gt|lt|eq|and|or|not)|se_(touch|colour|key|down))/.test(type) ? ' q' : ''}" style="background:${COL[type]}">${h}</span>`;
     if (!inner.length) return `<div class="ck-b${r[2] === 'h' ? ' ck-hat' : ''}" style="background:${COL[type]}">${wrap(h)}</div>`;
     const parts = h.split('\u0000'); return `<div class="ck-c" style="background:${COL[type]}">` + inner.map((s, i) => (parts[i].trim() ? `<div class="ck-b">${wrap(parts[i])}</div>` : '') + `<div class="ck-s">${s.map(one).join('')}</div>`).join('') + '</div>';
   }
@@ -78,8 +80,28 @@
     el.classList.add('cc-lab', 'cc-wait'); const see = new ResizeObserver(() => { if (!el.clientWidth) return; see.disconnect();
       load().then(() => window.Cauldron.mount(el, o)).catch(() => { ready = null; el.innerHTML = `<div class="s-fb bad">${W('The coding stage could not load. Check your internet connection, then', 'Die koderingsverhoog kon nie laai nie. Kyk na jou internetverbinding en')} <button type="button" class="btn">${W('try again', 'probeer weer')}</button></div>`; el.querySelector('button').onclick = () => { el.innerHTML = ''; see.observe(el); }; }); }); see.observe(el);
   }
-  const stage = o => ({ v: 1, mode: 'stage', back: o.back || 'veld', vars: V.vars(...(o.vars || [])), sprites: o.sprites.map(([sid, img, name, x, y, size, scripts, more]) => Object.assign({ id: sid, name, img, x, y, dir: 90, size: size || 120, rot: 'lr', show: true, code: V.code(...(scripts || [[['ev_flag']]])) }, more)) });
+  const stage = o => ({ v: 1, mode: 'stage', back: o.back || 'veld', tiles: o.tiles, vars: V.vars(...(o.vars || [])), sprites: o.sprites.map(([sid, img, name, x, y, size, scripts, more]) => Object.assign({ id: sid, name, img, x, y, dir: 90, size: size || 120, rot: 'lr', show: true, code: V.code(...(scripts || [[['ev_flag']]])) }, more)) });
   const board = o => ({ v: 1, mode: 'board', vars: V.vars(...(o.vars || [])), leds: o.leds || [['0', 'red']], buzzer: o.buzzer || null, rgb: !!o.rgb, look: o.look, sprites: [{ id: 'board', name: W('Microcontroller', 'Mikrobeheerder'), code: V.code(...(o.code || [[['bd_start']]])) }] });
+  /* Runs a project quietly and looks at what happens. o: { type: [answers], secs, seed: for the random numbers, keys: [keys to press, one every half a second], each(vm): called 30 times a second } */
+  const tried = new Map();
+  function trial(p, o = {}) {
+    const k = JSON.stringify([p, o]) + (o.each || ''); if (tried.has(k)) return tried.get(k); if (tried.size > 60) tried.clear(); let s = 4241 + 977 * (o.seed || 1), n = 0; const t = o.type || [''], press = o.keys || [], rnd = () => (s = s * 16807 % 2147483647) / 2147483647; rnd(); rnd();
+    const v = new V.VM(JSON.parse(JSON.stringify(p)), { on() {}, random: rnd }), mv = v.move; v.trail = v.sprites.map(q => [q.id, q.x, q.y]); v.move = function (q, x, y) { mv.call(v, q, x, y); v.trail.push([q.id, q.x, q.y]); }; v.start(); for (let i = 0; i < (o.secs || 60) * 30 && (v.threads.length || i <= press.length * 15); i++) { if (i % 15 === 14 && press[(i - 14) / 15]) { v.key(press[(i - 14) / 15], true); v.key(press[(i - 14) / 15], false); } if (v.asking) v.reply(t[Math.min(n++, t.length - 1)]); v.tick(1 / 30); if (o.each) o.each(v); }
+    const out = { vm: v, log: v.log, said: v.log.filter(x => x.k === 'say').map(x => String(x.v)), ended: !v.threads.length, asked: n }; tried.set(k, out); return out;
+  }
+  /* The squares of the “squares” backdrop. where('C2') gives its middle, squareAt(x, y) its name, and route(vm, sprite) every square on the way of that sprite, also those a long step flies over. */
+  const where = n => [-210 + 60 * 'ABCDEFGH'.indexOf(n[0]), 210 - 60 * n[1]], squareAt = (x, y) => { const c = Math.floor((x + 240) / 60), q = Math.floor((180 - y) / 60); return c < 0 || q < 0 || c > 7 || q > 5 ? '?' : 'ABCDEFGH'[c] + (q + 1); };
+  function route(vm, id) { const out = []; let a = null; vm.trail.filter(t => t[0] === id).forEach(([, x, y]) => { const n = a ? Math.max(1, Math.ceil(Math.hypot(x - a[0], y - a[1]) / 20)) : 1; for (let i = a ? 1 : n; i <= n; i++) { const q = a ? squareAt(a[0] + (x - a[0]) * i / n, a[1] + (y - a[1]) * i / n) : squareAt(x, y); if (out[out.length - 1] !== q) out.push(q); } a = [x, y]; }); return out; }
+  /* A grid of squares with letters and numbers along the sides. o: { cols, rows, aria, bg, draw(col, row, x, y): what is in the square (x, y: its middle), tap(col, row): the name of the button, or nothing, over: drawn on top } */
+  const mid = c => 26 + 60 * c + 30, sq = (c, q) => 'ABCDEFGH'[c] + (q + 1);
+  function grid(o) {
+    const w = 32 + 60 * o.cols, h = 32 + 60 * o.rows; let s = `<svg viewBox="0 0 ${w} ${h}" ${o.tap ? 'role="group"' : 'role="img"'} aria-label="${o.aria}" style="display:block;width:100%;max-width:${w * 1.15}px;height:auto;margin:0 auto"><rect width="${w}" height="${h}" rx="10" fill="${o.bg || '#e8f1f8'}"/>`; const t = (x, y, n) => `<text x="${x}" y="${y}" font-size="17" font-weight="700" text-anchor="middle" fill="#334155" font-family="Arial">${n}</text>`;
+    for (let c = 0; c < o.cols; c++) s += t(mid(c), 19, 'ABCDEFGH'[c]); for (let q = 0; q < o.rows; q++) s += t(13, mid(q) + 6, q + 1);
+    for (let q = 0; q < o.rows; q++) for (let c = 0; c < o.cols; c++) { const n = o.tap && o.tap(c, q), x = mid(c), y = mid(q); s += `<g ${n ? `class="ck-sq" role="button" tabindex="0" data-sq="${sq(c, q)}" aria-label="${n}"` : ''}><rect x="${x - 29}" y="${y - 29}" width="58" height="58" rx="5" fill="${o.cell || '#fff'}" stroke="#9fb4c9" stroke-width="1.5"/>${o.draw ? o.draw(c, q, x, y) : ''}</g>`; }
+    return s + (o.over || '') + '</svg>';
+  }
+  const TURN = { R: 0, D: 90, L: 180, U: 270 }, arrowIn = (d, x, y, col = '#12305c', k = 1) => `<path transform="translate(${x} ${y}) rotate(${TURN[d]}) scale(${k})" d="M-18 -5H3V-15L19 0L3 15V5H-18Z" fill="${col}"/>`;
+  const top = (n, x, y, dir, k = 50) => `<g transform="translate(${x} ${y}) rotate(${dir - 90}) scale(${k / 100}) translate(-50 -50)">${B.TOP[n]}</g>`;
   const todo = (el, list, ok) => { el.innerHTML = list.map((t, i) => `<li class="${ok[i] ? 'ok' : ''}"><b aria-hidden="true">${ok[i] ? '✓' : ''}</b><span>${t}<span class="vh-t">${ok[i] ? ': ' + W('done', 'klaar') : ''}</span></span></li>`).join(''); };
 
   const FONTS = [['Arial, Helvetica, sans-serif', 'Arial'], ['Georgia, "Times New Roman", serif', 'Georgia'], ['"Courier New", monospace', 'Courier New'], ['"Comic Sans MS", "Chelsea Market", cursive', 'Comic Sans']], COLS = [['#111827', 'black', 'swart'], ['#c02626', 'red', 'rooi'], ['#1d4ed8', 'blue', 'blou'], ['#15803d', 'green', 'groen'], ['#7e22ce', 'purple', 'pers']];
@@ -307,5 +329,5 @@
     svg.addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (g) tap(g.dataset.k); }); svg.addEventListener('keydown', e => { const g = e.target.closest('[data-k]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(g.dataset.k); } });
     root.querySelector('.btn').addEventListener('click', () => { made = {}; from = null; was = false; say('info', T.wrStart); draw(); }); say('info', T.wrStart); draw();
   }
-  window.CK = { lab, stage, board, prog, fig, editor, slides, slide, layPic, film, cad, plan, match, wires, sheet, sheetPic, bars, W, $, esc, AF, todo };
+  window.CK = { lab, stage, board, trial, route, where, squareAt, grid, mid, sq, arrowIn, top, prog, fig, editor, slides, slide, layPic, film, cad, plan, match, wires, sheet, sheetPic, bars, W, $, esc, AF, todo };
 })();

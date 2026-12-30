@@ -1,0 +1,35 @@
+    <h2><span class="num">1</span> Volg die pyle</h2>
+    <p class="big-idea">Elke pyl is ’n <strong>opdrag</strong>: gaan een blokkie in hierdie rigting. ’n Ry pyle is ’n program sonder woorde.</p>
+    <p>Hier is twee paddas op ’n dam. Elkeen kyk na die pyl op sy waterlelieblaar en spring een blaar in daardie rigting. Dan lees dit die volgende pyl.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="pond"></div>
+    <p>Padda 1 spring van A1 na B1. Padda 2 spring van D1 na C1, en dan na B1. <strong>B1</strong> is dus die eerste blaar waar albei kom.</p>
+    <p>En daarna? Daar is net een pyl op elke blaar. Van B1 af moet albei paddas presies dieselfde pad volg. Dieselfde opdrag doen altyd dieselfde ding, maak nie saak wie dit volg nie.</p>
+    <button class="to-sim" onclick="goSim('sim-frogs')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Waar kry die paddas mekaar?</button>
+
+    <h2><span class="num">2</span> Een verkeerde pyl</h2>
+    <p class="big-idea">Een verkeerde opdrag kan ’n hele program bederf. Om dit reg te maak, moet jy dikwels <strong>net een ding</strong> verander.</p>
+    <p>In hierdie doolhof wil die robot van A1 na die huis in C3 gaan, maar een pyl is verkeerd.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="maze"></div>
+    <p><strong>Werk vorentoe.</strong> Volg die pyle van die begin af: A1, B1, B2, A2, en terug na A1. Die robot loop in ’n kring! Êrens op hierdie pad is die verkeerde pyl.</p>
+    <p><strong>Werk agteruit.</strong> Begin by die huis. Watter pyl wys na C3? Net die een in C2. Die robot moet dus by C2 uitkom.</p>
+    <p><strong>Las die twee dele.</strong> Die robot kom wel by B2 verby, en B2 is reg langs C2. As die pyl in B2 na regs wys, werk alles: A1, B1, B2, C2, C3.</p>
+    <button class="to-sim" onclick="goSim('sim-fix')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Maak drie doolhowe reg</button>
+
+    <h2><span class="num">3</span> Van pyle na blokke</h2>
+    <p class="big-idea">Elke pyl word ’n rigting en ’n getal treë. Twee pyle na mekaar in dieselfde rigting word <strong>een langer beweging</strong>.</p>
+    <p>Een blokkie is 60 treë. So maak jy van pyle kode:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Pyle</th><th>Blokke</th></tr>
+      <tr><td>→</td><td>wys in rigting 90, beweeg 60 treë</td></tr>
+      <tr><td>→ →</td><td>wys in rigting 90, beweeg 120 treë</td></tr>
+      <tr><td>↓</td><td>wys in rigting 180, beweeg 60 treë</td></tr>
+      <tr><td>← ← ←</td><td>wys in rigting −90, beweeg 180 treë</td></tr>
+      <tr><td>↑</td><td>wys in rigting 0, beweeg 60 treë</td></tr>
+    </table></div>
+    <p>Skryf eers die pyle van die pad in ’n ry neer, byvoorbeeld → → ↓ ↓ →. Soek dan pyle wat dieselfde is, en skryf die blokke.</p>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>’n Doolhof vir ’n maat</h3>
+      <p>Teken ’n rooster van 4 by 4 blokkies. Teken eers ’n pad van die begin na die huis, en vul dan die leë blokkies met enige pyle. Draai nou een pyl op die pad verkeerd. Kan jou maat dit kry?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-code')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Kodeer die pad huis toe</button>

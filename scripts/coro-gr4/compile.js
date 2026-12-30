@@ -1,4 +1,4 @@
-// compiles a shorthand bundle into scripts/coro-gr4/lessons/<slug>/ ; node mk.js src.txt [..]
+// compiles a shorthand bundle into scripts/coro-gr4/lessons/<slug>/ ; node compile.js src.txt [..]. Another grade: CORO_GRADE=5 node …
 const fs=require('fs'),path=require('path');
 const STD={en:"next: 'Next', again: 'Play again', right: 'Correct!', notQuite: 'Not quite.',",af:"next: 'Volgende', again: 'Speel weer', right: 'Reg!', notQuite: 'Nie heeltemal nie.',"};
 const B=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<em>$1</em>');
@@ -35,7 +35,7 @@ function explore(t){let n=0;const o=[];let lab=0;const endc=()=>{if(lab===2)o.pu
   else if(c==='list')  {endc();o.push(`      <ul class="tk-spec" id="${a[1]}"></ul>`)}
   else if(raw.trim())throw Error('explore '+raw)}
  endc();o.push('    </div>');return o.join('\n')}
-for(const src of process.argv.slice(2)){const slug=path.basename(src,'.txt'),d=path.join('scripts/coro-gr4/lessons',slug);fs.mkdirSync(d,{recursive:true});
+for(const src of process.argv.slice(2)){const slug=path.basename(src,'.txt'),d=path.join(`scripts/coro-gr${process.env.CORO_GRADE||4}/lessons`,slug);fs.mkdirSync(d,{recursive:true});
  fs.readFileSync(src,'utf8').replace(/\r/g,'').split(/^##### /m).slice(1).forEach(b=>{const i=b.indexOf('\n');let f=b.slice(0,i).trim(),t=b.slice(i+1).replace(/\s+$/,'');const lang=f.slice(0,2);
   if(f==='meta.json')t=t.replace(/^\{/,'{ "slug": "'+slug+'",').replace(/\}$/,`,\n  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]\n}`);
   if(/lesson$/.test(f)){t=lesson(t);f+='.html'}else if(/workbook$/.test(f)){t=workbook(t);f+='.html'}else if(f==='explore'){t=explore(t);f+='.html'}else if(/\.t$/.test(f)){t='{\n  '+STD[lang]+'\n'+t.replace(/,\s*$/,'')+'\n}';f+='.js'}else if(/\.quiz$/.test(f)){t='[\n'+t.replace(/,\s*$/,'')+'\n]';f+='.js'}

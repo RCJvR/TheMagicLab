@@ -2,6 +2,7 @@
    It reads the blocks as Blockly saves them (JSON) and runs every script as its own thread, 30 steps a second, like Scratch does.
 
    project = { v: 1, name, mode: 'stage' | 'board', back, vars: [{ id, name }], sprites: [{ id, name, img, x, y, dir, size, rot, show, code }] }
+     tiles (may be left out): coloured squares on the backdrop, [colour, x, y, side, letter on it], for “touching colour”
      stage: 480 × 360, (0, 0) in the middle. dir 90 is right. rot: 'lr' (faces left or right), 'all' (turns round) or 'no'.
      board: a microcontroller with lights and a buzzer; its one "sprite" only holds the code.
    vm.log keeps what happened ({ k: 'say' | 'ask' | 'led' | 'buzz' | …, t: seconds }), and that is what a mission checks. */
@@ -82,18 +83,23 @@ class VM {
     if (!s.show) return false; if (what === 'mouse') return this.mouse.on && this.hits(s, this.mouse.x, this.mouse.y);
     const o = this.find(what); return !!o && o !== s && o.show && Math.hypot(o.x - s.x, o.y - s.y) < BASE * (o.size + s.size) / 130 && this.cells(s).some(p => this.hits(o, p[0], p[1]));
   }
+  onColour(s, col) { // the coloured squares of the project, or else the colours of the backdrop, which only the page can see
+    if (!s.show) return false; const t = this.project.tiles, see = this.o.colour; return this.cells(s).some(([x, y]) => t ? t.some(q => q[0] === col && Math.abs(x - q[1]) < (q[3] || 60) / 2 && Math.abs(y - q[2]) < (q[3] || 60) / 2) : !!see && see(this.back, x, y) === col);
+  }
   find(id) { return this.sprites.find(s => s.id === id); }
   place(what) { if (what === 'random') return [this.rnd(-200, 200), this.rnd(-140, 140)]; if (what === 'mouse') return [this.mouse.x, this.mouse.y]; const o = this.find(what); return o ? [o.x, o.y] : null; }
 }
 const HATS = { ev_flag: 1, ev_key: 1, ev_click: 1, ev_get: 1, bd_start: 1, bd_button: 1 };
 const once = f => function* (v, b, s) { f(v, b, s); };
+function* glide(v, s, T, x, y) { const x0 = s.x, y0 = s.y, t0 = v.t; while (v.t - t0 < T) { const k = (v.t - t0) / T; v.move(s, x0 + (x - x0) * k, y0 + (y - y0) * k); yield; } v.move(s, x, y); }
 const body = (v, b, s, n) => v.seq(v.kid(b, n || 'DO'), s);
 /* The statement blocks. */
 const DO = {
   mo_move: once((v, b, s) => { const d = num(v.val(b, 'N', s)); v.move(s, s.x + d * Math.sin(rad(s.dir)), s.y + d * Math.cos(rad(s.dir))); }),
   mo_right: once((v, b, s) => { s.dir = turn(s.dir + num(v.val(b, 'N', s))); }), mo_left: once((v, b, s) => { s.dir = turn(s.dir - num(v.val(b, 'N', s))); }),
   mo_goto: once((v, b, s) => v.move(s, num(v.val(b, 'X', s)), num(v.val(b, 'Y', s)))), mo_to: once((v, b, s) => { const p = v.place(b.fields.TO); if (p) v.move(s, p[0], p[1]); }),
-  *mo_glide(v, b, s) { const T = num(v.val(b, 'S', s)), x = num(v.val(b, 'X', s)), y = num(v.val(b, 'Y', s)), x0 = s.x, y0 = s.y, t0 = v.t; while (v.t - t0 < T) { const k = (v.t - t0) / T; v.move(s, x0 + (x - x0) * k, y0 + (y - y0) * k); yield; } v.move(s, x, y); },
+  *mo_glide(v, b, s) { yield* glide(v, s, num(v.val(b, 'S', s)), num(v.val(b, 'X', s)), num(v.val(b, 'Y', s))); },
+  *mo_glideto(v, b, s) { const p = v.place(b.fields.TO); if (p) { v.note('glide', { s: s.name, to: b.fields.TO }); yield* glide(v, s, num(v.val(b, 'S', s)), p[0], p[1]); } },
   mo_dir: once((v, b, s) => { s.dir = turn(num(v.val(b, 'N', s))); }), mo_face: once((v, b, s) => { const p = v.place(b.fields.TO); if (p && (p[0] !== s.x || p[1] !== s.y)) s.dir = turn(Math.atan2(p[0] - s.x, p[1] - s.y) * 180 / Math.PI); }),
   mo_dx: once((v, b, s) => v.move(s, s.x + num(v.val(b, 'N', s)), s.y)), mo_dy: once((v, b, s) => v.move(s, s.x, s.y + num(v.val(b, 'N', s)))), mo_setx: once((v, b, s) => v.move(s, num(v.val(b, 'N', s)), s.y)), mo_sety: once((v, b, s) => v.move(s, s.x, num(v.val(b, 'N', s)))),
   mo_bounce: once((v, b, s) => { const q = v.box(s), dx = Math.sin(rad(s.dir)), dy = Math.cos(rad(s.dir)); let x = dx, y = dy; if (q[0] < -W / 2) x = Math.max(.2, Math.abs(dx)); if (q[1] > W / 2) x = -Math.max(.2, Math.abs(dx)); if (q[2] < -H / 2) y = Math.max(.2, Math.abs(dy)); if (q[3] > H / 2) y = -Math.max(.2, Math.abs(dy)); if (x === dx && y === dy) return; s.dir = turn(Math.atan2(x, y) * 180 / Math.PI); const r = v.box(s); v.move(s, s.x + Math.max(0, -W / 2 - r[0]) - Math.max(0, r[1] - W / 2), s.y + Math.max(0, -H / 2 - r[2]) - Math.max(0, r[3] - H / 2)); }),
@@ -127,7 +133,7 @@ const clean = n => Math.abs(n) < 1e15 ? +n.toFixed(9) : n; // 0.1 + 0.2 is 0.3
 const VAL = {
   sh_num: (v, b) => num(b.fields.NUM), sh_txt: (v, b) => b.fields.TEXT,
   mo_x: (v, b, s) => Math.round(s.x), mo_y: (v, b, s) => Math.round(s.y), mo_dirv: (v, b, s) => Math.round(s.dir), lo_sizev: (v, b, s) => Math.round(s.size),
-  se_answer: v => v.answer, se_touch: (v, b, s) => v.touching(s, b.fields.TO), se_key: (v, b) => b.fields.KEY === 'any' ? v.keys.size > 0 : v.keys.has(b.fields.KEY), se_mx: v => Math.round(v.mouse.x), se_my: v => Math.round(v.mouse.y), se_down: v => !!v.mouse.down, se_timer: v => +(v.t - v.zero).toFixed(1),
+  se_answer: v => v.answer, se_touch: (v, b, s) => v.touching(s, b.fields.TO), se_colour: (v, b, s) => v.onColour(s, b.fields.COL), se_key: (v, b) => b.fields.KEY === 'any' ? v.keys.size > 0 : v.keys.has(b.fields.KEY), se_mx: v => Math.round(v.mouse.x), se_my: v => Math.round(v.mouse.y), se_down: v => !!v.mouse.down, se_timer: v => +(v.t - v.zero).toFixed(1),
   op_add: two((a, b) => clean(a + b)), op_sub: two((a, b) => clean(a - b)), op_mul: two((a, b) => clean(a * b)), op_div: two((a, b) => b === 0 ? '÷ 0 ?' : clean(a / b)), op_mod: two((a, b) => b === 0 ? '÷ 0 ?' : clean(a - b * Math.floor(a / b))),
   op_rnd: (v, b, s) => clean(v.rnd(v.val(b, 'A', s), v.val(b, 'B', s))), op_round: (v, b, s) => Math.round(num(v.val(b, 'A', s))),
   op_gt: (v, b, s) => cmp(v.val(b, 'A', s), v.val(b, 'B', s)) > 0, op_lt: (v, b, s) => cmp(v.val(b, 'A', s), v.val(b, 'B', s)) < 0, op_eq: (v, b, s) => cmp(v.val(b, 'A', s), v.val(b, 'B', s)) === 0,
@@ -149,10 +155,11 @@ function make(a) {
   Object.entries(o).forEach(([k, v]) => {
     if (k === 'VAR') { (b.fields = b.fields || {}).VAR = { id: 'v_' + v }; return; }
     if (/^(KEY|TO|BACK|SND|WHAT|MSG|PIN|ON|COL|BTN|ROT|NUM|TEXT)$/.test(k)) { (b.fields = b.fields || {})[k] = v; return; }
+    if (Array.isArray(v) && !v.length) return; // an empty loop or “if”
     b.inputs = b.inputs || {};
     if (Array.isArray(v) && Array.isArray(v[0])) b.inputs[k] = { block: chain(v) }; else {
       const sh = (NUMS.test(type) && !(type === 'lo_sayfor' && k === 'T')) || (type === 'lo_sayfor' && k === 'S') ? { type: 'sh_num', id: 'm' + (++nid), fields: { NUM: Array.isArray(v) ? 0 : v } } : { type: 'sh_txt', id: 'm' + (++nid), fields: { TEXT: Array.isArray(v) ? '' : String(v) } };
-      b.inputs[k] = Array.isArray(v) ? (/^(op_(gt|lt|eq|and|or|not)|se_(touch|key|down))$/.test(v[0]) ? { block: make(v) } : { shadow: sh, block: make(v) }) : { shadow: sh };
+      b.inputs[k] = Array.isArray(v) ? (/^(op_(gt|lt|eq|and|or|not)|se_(touch|colour|key|down))$/.test(v[0]) ? { block: make(v) } : { shadow: sh, block: make(v) }) : { shadow: sh };
     }
   });
   return b;

@@ -1,0 +1,51 @@
+    <h2><span class="num">1</span> First the algorithm</h2>
+    <p class="big-idea">An <strong>algorithm</strong> is a list of clear steps that solves a problem. You write it in ordinary words before you begin to code.</p>
+    <p>Here is the algorithm for our robot:</p>
+    <ol>
+      <li>Go to the middle of the stage (x: 0, y: 0).</li>
+      <li>Ask for the activation code.</li>
+      <li>If the code is ABC123, play a beep.</li>
+      <li>Say “Beep beep, robot activated!” for 2 seconds.</li>
+      <li>Glide to a random position.</li>
+    </ol>
+    <p>In a good algorithm every step is <strong>clear</strong>, does <strong>only one thing</strong>, and stands in the <strong>right order</strong>. “Do something with the code” isn’t clear enough. And if you say “robot activated” before you ask for the code, the order is wrong.</p>
+    <button class="to-sim" onclick="goSim('sim-order')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Put the steps in order</button>
+
+    <h2><span class="num">2</span> From algorithm to code</h2>
+    <p class="big-idea">Take the algorithm <strong>step by step</strong>, and look for a block for every step.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Step</th><th>Block</th></tr>
+      <tr><td>Ask for the code</td><td>ask … and wait</td></tr>
+      <tr><td>Is it the right code?</td><td>if answer = ABC123</td></tr>
+      <tr><td>Play a beep</td><td>play sound beep</td></tr>
+      <tr><td>Robot answers</td><td>say … for 2 seconds</td></tr>
+      <tr><td>Move</td><td>glide 1 secs to random position</td></tr>
+    </table></div>
+    <div class="stage wide" data-ml-no-theme data-fig="robot"></div>
+    <p>What the user types goes into the blue <strong>answer</strong> block. The green = block compares it with ABC123.</p>
+    <p><strong>Glide to random position</strong> is new. “Go to” makes a sprite jump. “Glide” moves it smoothly, in the number of seconds that you choose.</p>
+    <p>Steps 3, 4 and 5 may happen only if the code is right. That is why all three are <strong>inside</strong> the “if” block.</p>
+    <button class="to-sim" onclick="goSim('sim-build')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Build the robot</button>
+
+    <h2><span class="num">3</span> Hunt for the bug</h2>
+    <p class="big-idea">A mistake in a program is a <strong>bug</strong>. To find it and fix it is called <strong>debugging</strong>.</p>
+    <p>Good testers don’t only try the right code. They also ask: what happens if I type something <strong>wrong</strong>?</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Test</th><th>What should happen</th></tr>
+      <tr><td>Type ABC123</td><td>Beep, message, and the robot glides</td></tr>
+      <tr><td>Type HELLO</td><td>The robot stays where it is</td></tr>
+      <tr><td>Type nothing</td><td>The robot stays where it is</td></tr>
+    </table></div>
+    <p>This is how you hunt for a bug:</p>
+    <ol>
+      <li>Say what should happen.</li>
+      <li>Run the program and see what does happen.</li>
+      <li>Read the blocks one by one, until you find the place where the two differ.</li>
+      <li>Change one thing and test again.</li>
+    </ol>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Your own robot</h3>
+      <p>Design your own program with a secret code: a treasure chest, a school gate or a talking dog. First write the algorithm on paper. Then build it in the Coding Cauldron, and let a friend test it with right and wrong codes.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-debug')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Fix two broken robots</button>

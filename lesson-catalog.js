@@ -197,6 +197,61 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 5, Term 1",
+      "lessons": [
+        {
+          "value": "What Is a Computer?",
+          "label": "What Is a Computer?",
+          "ref": "cc:5:digital/what-is-a-computer"
+        },
+        {
+          "value": "Files and Folders",
+          "label": "Files and Folders",
+          "ref": "cc:5:digital/files-and-folders"
+        },
+        {
+          "value": "Pick a Random Number",
+          "label": "Pick a Random Number",
+          "ref": "cc:5:coding/pick-a-random-number"
+        },
+        {
+          "value": "Activate the Robot",
+          "label": "Activate the Robot",
+          "ref": "cc:5:coding/activate-the-robot"
+        },
+        {
+          "value": "Where Will It Land?",
+          "label": "Where Will It Land?",
+          "ref": "cc:5:coding/where-will-it-land"
+        },
+        {
+          "value": "Fix the Maze",
+          "label": "Fix the Maze",
+          "ref": "cc:5:coding/fix-the-maze"
+        },
+        {
+          "value": "A Good Digital Citizen",
+          "label": "A Good Digital Citizen",
+          "ref": "cc:5:digital/good-digital-citizen"
+        },
+        {
+          "value": "Kinds of Robots",
+          "label": "Kinds of Robots",
+          "ref": "cc:5:robotics/kinds-of-robots"
+        },
+        {
+          "value": "Light a Bulb",
+          "label": "Light a Bulb",
+          "ref": "cc:5:robotics/light-a-bulb"
+        },
+        {
+          "value": "A Robot on a Grid",
+          "label": "A Robot on a Grid",
+          "ref": "cc:5:robotics/robot-on-a-grid"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

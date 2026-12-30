@@ -1,5 +1,5 @@
 /* The Magic Lab — what is in the Grade 4–6 science albums. One page per term, one sticker per lesson.
-   ML_ALBUM_CODE below has the Coding & Robotics lessons (coding-cauldron/gr4), in the same form.
+   ML_ALBUM_CODE below has the Coding & Robotics lessons (coding-cauldron/gr4 and gr5), in the same form.
    Lesson: [file, number, sticker, name, name in Afrikaans, stickers for the lesson's fact blocks ('-' keeps the icon), what the page says at each section [en, af]] */
 window.ML_ALBUM = {
 4: [
@@ -142,7 +142,7 @@ window.ML_ALBUM = {
 ],
 };
 
-/* Coding & Robotics (coding-cauldron/), built by scripts/coro-gr4. A term without lessons has no page yet. */
+/* Coding & Robotics (coding-cauldron/), built by scripts/coro-gr4 and coro-gr5. A term without lessons has no page yet. */
 window.ML_ALBUM_CODE = {
 4: [
  [
@@ -213,6 +213,30 @@ window.ML_ALBUM_CODE = {
   ["robotics/project-test-and-tell", 30, "vuvuzela", "Project: Test and Tell", "Projek: Toets en Vertel", ''.split(' '),
     [["Test it three times. Then you know that it works every time.", "Toets dit drie keer. Dan weet jy dit werk elke keer."], ["Say what works, and say why.", "Sê wat werk, en sê hoekom."], ["You don’t need a vuvuzela to be heard. Speak slowly and clearly.", "Jy het nie ’n vuvuzela nodig sodat almal jou hoor nie. Praat stadig en duidelik."]]]
  ]
+],
+5: [
+ [
+  ["digital/what-is-a-computer", 1, "cooking-pot", "What Is a Computer?", "Wat Is ’n Rekenaar?", ''.split(' '),
+    [["A pot works like a computer: vegetables go in, something happens, and soup comes out.", "’n Pot werk soos ’n rekenaar: groente gaan in, iets gebeur, en sop kom uit."], ["If you put salt in instead of sugar, the pot can’t help it. Garbage in, garbage out!", "As jy sout in plaas van suiker ingooi, kan die pot dit nie help nie. Gemors in, gemors uit!"], ["A till is a computer that can add very fast.", "’n Kasregister is ’n rekenaar wat baie vinnig kan optel."]]],
+  ["digital/files-and-folders", 2, "paper-clip", "Files and Folders", "Lêers en Vouers", ''.split(' '),
+    [["A paper clip keeps pages together. A folder does that for files.", "’n Skuifspeld hou bladsye bymekaar. ’n Vouer doen dit vir lêers."], ["A folder can have another folder inside it.", "’n Vouer kan nog ’n vouer binne-in hê."], ["Will you still know next year what “document1” is?", "Sal jy volgende jaar nog weet wat “dokument1” is?"]]],
+  ["coding/pick-a-random-number", 3, "sweets", "Pick a Random Number", "Kies ’n Lukrake Getal", ''.split(' '),
+    [["Close your eyes and take a sweet. That is a random choice.", "Maak jou oë toe en vat ’n lekker. Dit is ’n lukrake keuse."], ["A dice picks a random number from 1 to 6.", "’n Dobbelsteen kies ’n lukrake getal van 1 tot 6."], ["The same number can come up twice in a row.", "Dieselfde getal kan twee keer na mekaar uitkom."]]],
+  ["coding/activate-the-robot", 4, "electric-gate", "Activate the Robot", "Aktiveer die Robot", ''.split(' '),
+    [["A gate like this one opens only for the right code.", "’n Hek soos hierdie een gaan net vir die regte kode oop."], ["A recipe is also an algorithm.", "’n Resep is ook ’n algoritme."], ["Every step of an algorithm must be clear, and in the right order.", "Elke stap van ’n algoritme moet duidelik wees, en in die regte volgorde."]]],
+  ["coding/where-will-it-land", 5, "propeller-plane", "Where Will It Land?", "Waar Land Dit?", ''.split(' '),
+    [["Direction 0 is up, 90 is right and 180 is down.", "Rigting 0 is op, 90 is regs en 180 is af."], ["Four turns of 90 degrees bring you back to where you looked first.", "Vier draaie van 90 grade bring jou terug na waar jy eerste gekyk het."], ["Pilots also use numbers for their direction.", "Vlieëniers gebruik ook getalle vir hulle rigting."]]],
+  ["coding/fix-the-maze", 6, "compass", "Fix the Maze", "Maak die Doolhof Reg", ''.split(' '),
+    [["The needle of a compass always turns towards north.", "Die naald van ’n kompas draai altyd na die noorde."], ["One wrong arrow is enough to get you lost.", "Een verkeerde pyl is genoeg om jou te laat verdwaal."], ["To look for mistakes in a program is called debugging.", "Om foute in ’n program te soek, noem ons ontfouting."]]],
+  ["digital/good-digital-citizen", 7, "sa-flag", "A Good Digital Citizen", "’n Goeie Digitale Burger", ''.split(' '),
+    [["You are a citizen of your country, and also of the digital world.", "Jy is ’n burger van jou land, en ook van die digitale wêreld."], ["Write to other people as you want them to write to you.", "Skryf vir ander soos jy wil hê hulle vir jou moet skryf."], ["Your password is like your toothbrush: you don’t share it.", "Jou wagwoord is soos jou tandeborsel: jy deel dit nie."]]],
+  ["robotics/kinds-of-robots", 8, "mars-rover", "Kinds of Robots", "Soorte Robotte", ''.split(' '),
+    [["The word “robot” is just over a hundred years old. It comes from a play.", "Die woord “robot” is net meer as honderd jaar oud. Dit kom uit ’n toneelstuk."], ["A signal from Earth can take 20 minutes to reach this rover, so it must decide a lot by itself.", "’n Sein van die Aarde kan 20 minute vat om hierdie rover te bereik, en daarom moet dit baie self besluit."], ["Most robots don’t look like people at all.", "Die meeste robotte lyk glad nie soos mense nie."]]],
+  ["robotics/light-a-bulb", 9, "torch", "Light a Bulb", "Laat ’n Gloeilamp Brand", ''.split(' '),
+    [["Inside this torch are cells, a bulb and a switch.", "Binne-in hierdie flits is selle, ’n gloeilamp en ’n skakelaar."], ["If there is a gap anywhere, the light goes out.", "As daar enige plek ’n opening is, gaan die lig dood."], ["Never experiment with a wall socket. A cell is enough.", "Moet nooit met ’n muurprop eksperimenteer nie. ’n Sel is genoeg."]]],
+  ["robotics/robot-on-a-grid", 10, "dung-beetle", "A Robot on a Grid", "’n Robot op ’n Rooster", ''.split(' '),
+    [["If a dung beetle meets a stone, it goes around it. Your robot can learn that too.", "As ’n miskruier ’n klip kry, loop dit daar om. Jou robot kan dit ook leer."], ["A dung beetle can find its way with the light of the Milky Way.", "’n Miskruier kan met die lig van die Melkweg sy pad vind."], ["A robot can use colours on the floor as signs.", "’n Robot kan kleure op die vloer as tekens gebruik."]]]
+ ]
 ]
 };
 
@@ -235,13 +259,14 @@ window.MLAlbum = (function () {
     { id: 'shape', name: ['Shapes and patterns', 'Vorms en patrone'] },
     { id: 'meas', name: ['Measuring and data', 'Meting en data'] }
   ];
-  // Coding & Robotics: one page per term
+  // Coding & Robotics: one page per term. A grade can have its own names, see codeOf.
   const CODE = [
     { id: 'c1', name: ['First programs', 'Eerste programme'], term: ['Term 1', 'Kwartaal 1'] },
     { id: 'c2', name: ['Sums and patterns', 'Somme en patrone'], term: ['Term 2', 'Kwartaal 2'] },
     { id: 'c3', name: ['Make it move', 'Laat dit beweeg'], term: ['Term 3', 'Kwartaal 3'] },
     { id: 'c4', name: ['Games and robots', 'Speletjies en robotte'], term: ['Term 4', 'Kwartaal 4'] }
   ];
+  const CODE5 = [['Computers and robots', 'Rekenaars en robotte']], codeOf = g => +g === 5 ? CODE.map((p, i) => CODE5[i] ? { ...p, name: CODE5[i] } : p) : CODE;
   const ALBUM = t => (t === 'cc' ? window.ML_ALBUM_CODE : window.ML_ALBUM) || {};
   const dots = a => a.map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}"/>`).join('');
   const thorn = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0Q-2-46-4-70L-34-100M-3-60L30-104M-4-70L-2-108" fill="none" stroke="#12351f" stroke-width="9" stroke-linecap="round"/><path d="M-92-100Q-84-124-46-122Q-20-146 14-134Q46-142 62-120Q92-118 94-100Q0-88-92-100Z" fill="#12351f"/></g>`;
@@ -283,7 +308,7 @@ window.MLAlbum = (function () {
   document.addEventListener('magiclab:auth:change', () => setTimeout(person, 0));
   document.addEventListener('ml:results:sync', changed); document.addEventListener('mm:results:sync', changed);
   return {
-    EARN, SHINE, PAGES, CODE, SCENES, // t is 'ss' (science, when left out) or 'cc' (coding & robotics)
+    EARN, SHINE, PAGES, codeOf, SCENES, // t is 'ss' (science, when left out) or 'cc' (coding & robotics)
     sticker: n => `/assets/stickers/${n}@2x.webp`,
     list: (g, p, t) => (ALBUM(t)[g] || [])[p] || [],
     find(g, file, t) { const l = ALBUM(t)[g] || [], p = l.findIndex(q => q.some(x => x[0] === file)); return p < 0 ? null : { page: p, lesson: l[p].find(x => x[0] === file) }; },

@@ -24,7 +24,7 @@ let box, big, info, tried = null;
 const visit = new Set(); // parts opened now, before we know whose album it is
 const near = (l, me) => { const a = Math.max(0, Math.min(l.indexOf(me) - 2, l.length - 6)); return l.slice(a, a + 6).filter(x => x !== me); }; // the five nearest lessons of the page
 function build(el, g, at, lang) {
-  const af = lang === 'af' ? 1 : 0, me = at.lesson, rest = near(A.list(g, at.page, at.t), me), pg = (at.t === 'cc' ? A.CODE : A.PAGES)[at.page];
+  const af = lang === 'af' ? 1 : 0, me = at.lesson, rest = near(A.list(g, at.page, at.t), me), pg = (at.t === 'cc' ? A.codeOf(g) : A.PAGES)[at.page];
   page(el, pg, me[2], pg.term[af], me[1], me[3 + af], lang, rest.length > 3 ? ' many' : '',
     rest.map(x => `<a href="${A.href(g, x[0], af, at.t)}" data-f="${x[0]}" class="al-s"><img src="${ST(x[2])}" alt=""><span>${esc(x[3 + af])}<i></i></span></a>`).join(''));
 }

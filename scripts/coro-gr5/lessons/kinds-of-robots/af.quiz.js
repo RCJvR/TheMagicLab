@@ -1,0 +1,8 @@
+[
+{ text: 'Wat maak van ’n masjien ’n robot?', opts: ['Dit lyk soos ’n mens', 'Dit kan praat', 'Dit is van metaal gemaak', 'Dit volg ’n program en doen ’n werk in die regte wêreld'], ans: 3, exp: '’n Arm in ’n fabriek het geen gesig nie, en tog is dit ’n robot.' },
+{ text: 'Hoekom noem ons ’n robot ’n kunsmatige agent?', opts: ['Dit is deur mense gemaak en doen werk in die plek van ’n mens', 'Dit is ’n geheime spioen', 'Dit is ’n rekenaarspeletjie', 'Dit verkoop huise'], ans: 0, exp: 'Kunsmatig beteken deur mense gemaak. ’n Agent doen ’n werk vir iemand anders.' },
+{ text: '’n Robotarm staan in ’n fabriek en sweis heeldag. Watter soort is dit?', opts: ['’n mobiele robot', '’n industriële robot', '’n speelding', '’n afstandbeheerde robot'], ans: 1, exp: 'Dit staan op een plek en doen dieselfde werk oor en oor.' },
+{ text: 'Wat gebruik ’n outonome robot om te weet wat om hom is?', opts: ['’n afstandbeheer', '’n mens met ’n skerm', 'sensors', '’n langer kabel'], ans: 2, exp: 'Met sensors sien of voel dit, en dan kies sy program wat om te doen.' },
+{ text: 'Watter blok hoort in die program van ’n afstandbeheerde robot?', opts: ['kies lukraak 1 tot 10', 'wanneer regs-sleutel gedruk word', 'as op rand, bons terug', 'wag 1 sekondes'], ans: 1, exp: 'Die robot wag totdat ’n mens ’n sleutel druk.' },
+{ text: '’n Robotprogram het “vir altyd” met “beweeg” en “as op rand, bons terug” daarin. Wie besluit wanneer die robot omdraai?', opts: ['die mens met die afstandbeheer', 'niemand nie, dit draai nooit', 'die onderwyser', 'die robot se eie program'], ans: 3, exp: 'Geen mens is nodig nie: die program voel die rand en reageer.' }
+]

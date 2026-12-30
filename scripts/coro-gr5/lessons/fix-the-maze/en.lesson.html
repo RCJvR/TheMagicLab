@@ -1,0 +1,35 @@
+    <h2><span class="num">1</span> Follow the arrows</h2>
+    <p class="big-idea">Every arrow is an <strong>instruction</strong>: go one square this way. A row of arrows is a program without words.</p>
+    <p>Here are two frogs on a pond. Each one looks at the arrow on its lily pad and hops one pad in that direction. Then it reads the next arrow.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="pond"></div>
+    <p>Frog 1 hops from A1 to B1. Frog 2 hops from D1 to C1, and then to B1. So <strong>B1</strong> is the first pad that both of them visit.</p>
+    <p>And after that? There is only one arrow on every pad. From B1 on, both frogs must follow exactly the same path. The same instruction always does the same thing, whoever follows it.</p>
+    <button class="to-sim" onclick="goSim('sim-frogs')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Where do the frogs meet?</button>
+
+    <h2><span class="num">2</span> One wrong arrow</h2>
+    <p class="big-idea">One wrong instruction can spoil a whole program. To repair it, you often have to change <strong>only one thing</strong>.</p>
+    <p>In this maze the robot wants to go from A1 to the house in C3, but one arrow is wrong.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="maze"></div>
+    <p><strong>Work forwards.</strong> Follow the arrows from the start: A1, B1, B2, A2, and back to A1. The robot walks in a circle! Somewhere on this path is the wrong arrow.</p>
+    <p><strong>Work backwards.</strong> Begin at the house. Which arrow points to C3? Only the one in C2. So the robot must get to C2.</p>
+    <p><strong>Join the two parts.</strong> The robot does come past B2, and B2 is right next to C2. If the arrow in B2 points to the right, everything works: A1, B1, B2, C2, C3.</p>
+    <button class="to-sim" onclick="goSim('sim-fix')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Fix three mazes</button>
+
+    <h2><span class="num">3</span> From arrows to blocks</h2>
+    <p class="big-idea">Every arrow becomes a direction and a number of steps. Two arrows the same way after each other become <strong>one longer step</strong>.</p>
+    <p>One square is 60 steps. This is how you turn arrows into code:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Arrows</th><th>Blocks</th></tr>
+      <tr><td>→</td><td>point in direction 90, move 60 steps</td></tr>
+      <tr><td>→ →</td><td>point in direction 90, move 120 steps</td></tr>
+      <tr><td>↓</td><td>point in direction 180, move 60 steps</td></tr>
+      <tr><td>← ← ←</td><td>point in direction −90, move 180 steps</td></tr>
+      <tr><td>↑</td><td>point in direction 0, move 60 steps</td></tr>
+    </table></div>
+    <p>First write down the arrows of the path in a row, for example → → ↓ ↓ →. Then look for arrows that are the same, and write the blocks.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>A maze for a friend</h3>
+      <p>Draw a grid of 4 by 4 squares. Draw a path from the start to the house first, and then fill the empty squares with any arrows. Now turn one arrow on the path the wrong way. Can your friend find it?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-code')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Code the way home</button>

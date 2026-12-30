@@ -20,7 +20,7 @@ $('.n').insertAdjacentHTML('afterend', '<button class="demo" type="button" hidde
 /* What the pages show, the same for both subjects: { n, st: sticker, name, href, s: state, f: how much is coloured in, sl: the slices, extra } */
 function lessons(d, af) {
   const t = S === 'code' ? 'cc' : 'ss';
-  if (S !== 'maths') return (S === 'code' ? A.CODE : A.PAGES).map((p, i) => ({ ...p, list: A.list(G, i, t).map(x => { const e = d[`${t}:${G}:${x[0]}`] || {};
+  if (S !== 'maths') return (S === 'code' ? A.codeOf(G) : A.PAGES).map((p, i) => ({ ...p, list: A.list(G, i, t).map(x => { const e = d[`${t}:${G}:${x[0]}`] || {};
     return { n: x[1], st: x[2], name: x[3 + af], href: A.href(G, x[0], af, t), s: A.state(A.best(G, x[0], d, t)), f: Math.min(.92, (e.seen || []).length / 9) }; }) })).filter(p => p.list.length); // a lesson has about nine parts
   return A.MATHS.map((p, i) => ({ ...p, list: A.chapters(G, i).map(c => { const t = c[4], won = t.filter(x => A.state(A.bestTopic(G, x, d)) !== 'no'), s = A.chapterState(G, c, d);
     const go = t.find(x => !won.includes(x)) || t.find(x => A.state(A.bestTopic(G, x, d)) !== 'shiny') || t[0];
@@ -40,7 +40,7 @@ function draw() {
   // The next one to win; with a full album, the first that isn't shiny yet.
   const go = $('.go'), left = own ? all.find(x => x.s === 'no') : all[0], n = left || all.find(x => x.s !== 'shiny'); go.hidden = !n; go.classList.toggle('col', own ? !left : !!demo);
   if (n) { go.href = n.href; go.innerHTML = `<img src="${A.sticker(n.st)}" alt=""><span>${!own ? w.first : left ? w.next : w.shine}<b>${esc(n.name)}</b></span>`; }
-  $('.book').innerHTML = pages.map(p => `<section class="page ${p.id}"><svg class="art" viewBox="0 330 600 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A.SCENES[p.id]}</svg><h2>${p.name[af]}<span>${own ? w.of(won(p.list), p.list.length) : p.term ? p.term[af] : ''}</span></h2><div class="st${p.list.length > 6 && pages.length > 1 ? ' two' : ''}">${p.list.map((x, k) => {
+  $('.book').innerHTML = pages.map(p => `<section class="page ${p.id}"><svg class="art" viewBox="0 330 600 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A.SCENES[p.id]}</svg><h2>${p.name[af]}<span>${own ? w.of(won(p.list), p.list.length) : p.term ? p.term[af] : ''}</span></h2><div class="st${p.list.length > (pages.length > 1 ? 6 : 8) ? ' two' : ''}">${p.list.map((x, k) => {
       const v = own ? x : demo ? { s: 'yes', f: 1 } : { s: 'no', f: 0 }, img = A.sticker(x.st);
       return `<a class="s ${v.s === 'no' ? '' : 'won'} ${v.s}" href="${x.href}" style="--r:${x.n * 47 % 13 - 6}deg;--k:${k};--f:${v.f.toFixed(2)}${v.sl ? ';--sl:' + v.sl : ''}"><span class="pic"><img class="sh" src="${img}" alt=""><img class="co" src="${img}" alt=""><i style="--m:url(${img})"></i></span><span class="t">${esc(x.name)}${own ? `<span class="vh">, ${v.s === 'no' && x.extra || w.state[v.s]}</span>` : ''}</span></a>`; }).join('')}</div></section>`).join('');
 }

@@ -1,0 +1,28 @@
+    <h2><span class="num">1</span> The computer picks</h2>
+    <p class="big-idea">“Pick random 1 to 10” gives you <strong>any whole number from 1 to 10</strong>. Every time you run the program, it picks again.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="pick"></div>
+    <p>This program says one number for 2 seconds. Run it four times and you may get 7, 2, 2 and 9. Nobody can say beforehand which number is coming, not even the person who wrote the code.</p>
+    <p>You can change the two numbers. “Pick random 1 to 6” works like a dice, and “pick random 1 to 2” works like tossing a coin.</p>
+    <p>Games are full of random numbers. They decide where a star falls, which card you get or how fast an enemy moves.</p>
+    <button class="to-sim" onclick="goSim('sim-pick')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Let the owl pick</button>
+
+    <h2><span class="num">2</span> Is there a pattern?</h2>
+    <p class="big-idea">One number tells you nothing. <strong>A hundred numbers</strong> show you a pattern.</p>
+    <p>A <strong>pattern</strong> is something that happens again and again in the same way. With a pattern you can predict what comes next.</p>
+    <p>Look at 2, 4, 6, 8. You know that 10 comes next. Now look at 7, 2, 2, 9. What comes next? You can’t know.</p>
+    <p>But if you pick a hundred times and count, you see something else: every number comes up <strong>about</strong> the same number of times. That is a pattern too. It helps you to predict what will happen over a long time, but not what the next number will be.</p>
+    <button class="to-sim" onclick="goSim('sim-tally')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Pick a hundred times</button>
+
+    <h2><span class="num">3</span> Remember the number</h2>
+    <p class="big-idea">If you want to use a random number twice, first put it in a <strong>variable</strong>.</p>
+    <p>Look at these two programs. Both must say “Greater than 5!” if the number is greater than 5.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="two"></div>
+    <p>The first one has a mistake. There are two “pick random” blocks, so the computer picks <strong>two different numbers</strong>. The owl may say 3 and then “Greater than 5!”</p>
+    <p>The second one picks once and remembers the number in the variable “number”. After that, it says and tests the same number.</p>
+    <p>Do you want it five times? Put everything inside “repeat 5”. The “pick random” block must also be inside, otherwise you get the same number five times.</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>Heads or tails</h3>
+      <p>Toss a coin 20 times and write down the result each time. Then let “pick random 1 to 2” do it 20 times: 1 is heads and 2 is tails. Compare the two lists. Can you see which one comes from the computer?</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-big')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Greater than 5?</button>

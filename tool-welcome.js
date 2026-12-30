@@ -55,7 +55,7 @@
         ['Click blocks together', 'Drag a block from the list and let it go under another one. A program begins with a start block.'],
         ['Press Start', 'Watch what happens, change a block and try again. Save keeps your program as a file.']],
       teach: [
-        ['Begin with the lessons', 'Lessons opens the Grade 4 album. The coding missions there check the program and give hints.'],
+        ['Begin with the lessons', 'Lessons opens the album with the Grade 4 and Grade 5 lessons. The coding missions there check the program and give hints.'],
         ['No kits needed', 'The board has buttons, LEDs and a buzzer, so the whole class can code at the same time.'],
         ['English or Afrikaans', 'The language button changes the blocks too, also in a program that is already built.']] },
     'coding-cauldron-lessons': { name: 'Coding and Robotics', grade: 'Grade 4', steps: [
@@ -221,7 +221,9 @@
 
   let open = null;
   function show(id, audience) { if (id === 'coding-cauldron') id = toolId() || id; // on a lesson page, the lesson guide
-    const cfg = TOOL_CONFIG[id];
+    let cfg = TOOL_CONFIG[id];
+    const g = id === 'coding-cauldron-lessons' && +(location.pathname.match(/\/gr(\d)/) || [])[1];
+    if (g > 4) cfg = { ...cfg, grade: 'Grade ' + g, teach: cfg.teach.filter(t => t[0] !== 'The project runs all year') }; // that project is in Grade 4
     if (!cfg || open) return;
     if (!document.getElementById('ml-welcome-css')) {
       const st = document.createElement('style'); st.id = 'ml-welcome-css'; st.setAttribute('data-ml-no-theme', ''); st.textContent = CSS; document.head.appendChild(st);

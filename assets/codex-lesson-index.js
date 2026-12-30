@@ -33,6 +33,18 @@ window.CC_LESSON_INDEX = {
     "robotics/put-it-together": "Put the Robot Together",
     "robotics/project-test-and-tell": "Project: Test and Tell"
   },
+  5: {
+    "digital/what-is-a-computer": "What Is a Computer?",
+    "digital/files-and-folders": "Files and Folders",
+    "coding/pick-a-random-number": "Pick a Random Number",
+    "coding/activate-the-robot": "Activate the Robot",
+    "coding/where-will-it-land": "Where Will It Land?",
+    "coding/fix-the-maze": "Fix the Maze",
+    "digital/good-digital-citizen": "A Good Digital Citizen",
+    "robotics/kinds-of-robots": "Kinds of Robots",
+    "robotics/light-a-bulb": "Light a Bulb",
+    "robotics/robot-on-a-grid": "A Robot on a Grid"
+  },
   7: {
     "coding7/computational-thinking": "Computational Thinking",
     "coding7/your-first-block-programs": "Your First Block Programs",
