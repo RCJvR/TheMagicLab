@@ -63,7 +63,7 @@
   const anyShade = (() => { const r = E.rng(3), s = new Uint8Array(W * H); for (let i = 0; i < s.length; i++) s[i] = r() * 8; return s; })();
 
   /* ---- sound: see sound.js ---- */
-  const SOUND = SandSound.player(() => save.sound), wake = SOUND.wake, play = SOUND.play;
+  const SOUND = SandSound.player(() => save.sound, () => save.style), wake = SOUND.wake, play = SOUND.play;
   let run = 0, runAt = 0, runFull = 0;           // how much sand runs, where, and how full that container is
   const across = x => Math.max(-1, Math.min(1, x / W * 2 - 1));
 
@@ -801,7 +801,7 @@
       owed += dt;
       while (owed >= 1000 / 60) { owed -= 1000 / 60; tick(); }
     } else run = 0;
-    SOUND.sand(document.querySelector('dialog[open]') ? 0 : Math.max(run, 0.035), runAt, runFull);      // never quite silent while playing
+    SOUND.sand(document.querySelector('dialog[open]') ? 0 : Math.max(run, 0.035), runAt, runFull, save.style);      // never quite silent while playing
     draw();
     requestAnimationFrame(frame);
   }
