@@ -9,111 +9,108 @@
 <title>Sand Sorcerer</title>
 <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap">
-<style>
-  :root { --table: #1d4a54; --deep: #123640; --birch: #ecd3a8; --birch-dark: #b98f5c; --ink: #1c2b31; --paper: #fdf6e8; --go: #d8433f; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
-    background: var(--table); color: var(--paper);
-    font: 500 16px/1.45 "Cabinet Grotesk", "Segoe UI", system-ui, sans-serif;
-    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
-  }
-  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-
-  header {
-    display: flex; align-items: center; gap: 8px; flex: none;
-    padding: max(8px, env(safe-area-inset-top)) 12px 8px;
-  }
-  header h1 { font-size: 20px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
-  header p { font-size: 14px; line-height: 1.25; color: #bfd6d6; font-variant-numeric: tabular-nums; }
-  header .who { flex: 1; min-width: 0; }
-  .tool {
-    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-    background: var(--deep); color: var(--birch);
-  }
-  .tool:hover { background: #0d2a32; }
-  .tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .tool[aria-pressed="false"] .on, .tool[aria-pressed="true"] .off { display: none; }
-
-  #stage { position: relative; flex: 1; min-height: 0; margin-bottom: env(safe-area-inset-bottom); }
-  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .tap { position: absolute; border-radius: 12px; touch-action: manipulation; }
-  #tip {
-    position: absolute; left: 50%; transform: translate(-50%, 0); width: max-content; max-width: min(92%, 330px);
-    padding: 9px 14px; border-radius: 12px; background: var(--paper); color: var(--ink);
-    font-weight: 700; font-size: 15px; line-height: 1.3; text-align: center; pointer-events: none;
-  }
-  #tip[hidden] { display: none; }
-
-  dialog {
-    margin: auto; border: 0; border-radius: 20px; padding: 22px; width: min(92vw, 400px); max-height: 90dvh; overflow: auto;
-    background: var(--paper); color: var(--ink);
-  }
-  dialog::backdrop { background: rgba(9, 28, 34, .62); }
-  dialog h2 { font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -.015em; margin-bottom: 6px; }
-  dialog p { margin-bottom: 16px; }
-  dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
-  dialog .row button { flex: 1 1 auto; min-height: 48px; padding: 10px 18px; border-radius: 12px; font-weight: 800; background: #ead9ba; color: var(--ink); }
-  dialog .row button:hover { background: #dfc99f; }
-  dialog .row .main { background: var(--go); color: #fff; }
-  dialog .row .main:hover { background: #b93430; }
-  dialog :focus-visible { outline-color: var(--ink); }
-  #won canvas { display: block; width: 168px; height: 168px; margin: 0 auto 16px; border: 9px solid var(--birch); border-radius: 12px; }
-  #won { text-align: center; }
-
-  #levels { width: min(94vw, 620px); }
-  #levels .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  #levels h2 { margin: 0; }
-  #levels .top button { width: 44px; height: 44px; font-size: 26px; line-height: 1; border-radius: 12px; }
-  #levels .top button:hover { background: #ead9ba; }
-  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; list-style: none; }
-  #grid button { width: 100%; text-align: left; font-weight: 700; font-size: 15px; line-height: 1.25; border-radius: 12px; }
-  #grid canvas { display: block; width: 100%; border: 5px solid var(--birch); border-radius: 10px; margin-bottom: 5px; }
-  #grid button:hover canvas { border-color: var(--birch-dark); }
-  #grid [aria-current] canvas { border-color: var(--go); }
-  #grid small { display: block; font-weight: 500; font-size: 13px; color: #56676c; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-</style>
+<link rel="stylesheet" href="game.css?v=2">
 </head>
 <body>
 <header>
+  <button class="tool" id="bGallery" aria-label="Gallery" title="Gallery"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
   <div class="who">
-    <h1>Sand Sorcerer</h1>
+    <h1 id="title">Sand Sorcerer</h1>
     <p id="status"></p>
   </div>
-  <button class="tool" id="bLevels" aria-label="Pictures" title="Pictures"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
+  <button class="coins" id="bShop" title="Workshop"><i class="coin"></i><span id="coins">0</span><span class="sr"> coins. Open the workshop</span></button>
   <button class="tool" id="bAgain" aria-label="Start this picture again" title="Start again"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button>
   <button class="tool" id="bSound" aria-label="Sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 </header>
+<ul id="goals" aria-label="Bonus goals"></ul>
 
 <main id="stage">
   <canvas id="view" aria-hidden="true"></canvas>
   <div id="taps"></div>
-  <p id="tip" hidden>Tap a bucket to put it on the belt. It only collects its own colour, from the bottom of the picture.</p>
+  <p id="tip" hidden></p>
 </main>
+<div id="tools" role="toolbar" aria-label="Tools"></div>
 <div id="say" class="sr" role="status"></div>
 
 <dialog id="won" aria-labelledby="wonT">
   <canvas width="120" height="120"></canvas>
   <h2 id="wonT"></h2>
-  <p id="wonP"></p>
-  <div class="row"><button data-do="levels">All pictures</button><button class="main" data-do="next">Next picture</button></div>
+  <ul id="wonList" class="earned"></ul>
+  <p id="wonP" class="total"></p>
+  <div class="row"><button data-do="gallery">Gallery</button><button class="main" data-do="next">Next picture</button></div>
 </dialog>
 <dialog id="stuck" aria-labelledby="stuckT">
   <h2 id="stuckT">The belt is jammed</h2>
   <p id="stuckP"></p>
-  <div class="row"><button data-do="again">Start again</button><button class="main" data-do="extra">Add a place</button></div>
+  <ul id="rescue" class="shop"></ul>
+  <div class="row"><button data-do="skip" id="bSkip" hidden>Skip this picture</button><button data-do="again">Start again</button></div>
 </dialog>
-<dialog id="levels" aria-labelledby="levelsT">
-  <div class="top"><h2 id="levelsT">Pictures</h2><button data-do="close" aria-label="Close">&times;</button></div>
-  <ul id="grid"></ul>
+<dialog id="shop" aria-labelledby="shopT">
+  <div class="top"><h2 id="shopT">Workshop</h2><span class="coins"><i class="coin"></i><span id="shopCoins"></span></span><button data-do="close" class="x" aria-label="Close">&times;</button></div>
+  <h3>Upgrades</h3>
+  <p class="hint">These work in every level from now on.</p>
+  <ul id="upgrades" class="shop"></ul>
+  <h3>Containers</h3>
+  <p class="hint">Choose your look. They all hold the same.</p>
+  <ul id="styles"></ul>
+  <h3>Tools</h3>
+  <p class="hint">Each one is used up when you use it.</p>
+  <ul id="wares" class="shop"></ul>
+</dialog>
+<dialog id="pick" aria-labelledby="pickT">
+  <div class="top"><h2 id="pickT"></h2><button data-do="close" class="x" aria-label="Close">&times;</button></div>
+  <p id="pickP"></p>
+  <ul id="choices"></ul>
+</dialog>
+<dialog id="news" aria-labelledby="newsT">
+  <canvas width="240" height="150"></canvas>
+  <h2 id="newsT"></h2>
+  <p id="newsP"></p>
+  <div class="row"><button class="main" data-do="close">Got it</button></div>
+</dialog>
+<dialog id="chest" aria-labelledby="chestT">
+  <img id="chestPic" alt="" width="190" height="190">
+  <h2 id="chestT"></h2>
+  <p id="chestP"></p>
+  <ul id="chestList" class="earned"></ul>
+  <div class="row"><button data-do="chestBook">Sticker book</button><button class="main" data-do="chestDone">Carry on</button></div>
+</dialog>
+<dialog id="gallery" aria-labelledby="galleryT">
+  <div class="top"><h2 id="galleryT">Gallery</h2><span id="tally"></span><button data-do="close" class="x" aria-label="Close">&times;</button></div>
+  <button id="bBook"><span id="bookPeek" aria-hidden="true"></span><span>Sticker book</span><span id="bookCount"></span></button>
+  <div id="rooms"></div>
+</dialog>
+<dialog id="book" aria-labelledby="bookT">
+  <div class="top"><h2 id="bookT">Sticker book</h2><span id="bookTally"></span><button data-do="closeBook" class="x" aria-label="Close">&times;</button></div>
+  <ul id="pages"></ul>
+</dialog>
+<dialog id="one" aria-labelledby="oneT">
+  <img id="onePic" alt="" width="260" height="260">
+  <h2 id="oneT"></h2>
+  <p id="oneP"></p>
+  <div class="row"><button class="main" data-do="closeOne">Back to the book</button></div>
 </dialog>
 
-<script src="engine.js"></script>
-<script src="pictures.js"></script>
-<script src="levels.js"></script>
-<script src="game.js"></script>
+<script src="engine.js?v=2"></script>
+<script src="art.js?v=2"></script>
+<script src="containers.js?v=2"></script>
+<script src="rooms/01-sunsets.js?v=2"></script>
+<script src="rooms/02-garden.js?v=2"></script>
+<script src="rooms/03-market.js?v=2"></script>
+<script src="rooms/04-faces.js?v=2"></script>
+<script src="rooms/05-sea.js?v=2"></script>
+<script src="rooms/06-cities.js?v=2"></script>
+<script src="rooms/07-wheels.js?v=2"></script>
+<script src="rooms/08-sketchbook.js?v=2"></script>
+<script src="rooms/09-wild.js?v=2"></script>
+<script src="rooms/10-seasons.js?v=2"></script>
+<script src="rooms/11-space.js?v=2"></script>
+<script src="rooms/12-shapes.js?v=2"></script>
+<script src="rooms/13-tales.js?v=2"></script>
+<script src="rooms/14-cloth.js?v=2"></script>
+<script src="rooms/15-masters.js?v=2"></script>
+<script src="stickers.js?v=2"></script>
+<script src="levels.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>

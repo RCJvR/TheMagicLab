@@ -1,33 +1,58 @@
 /* Sand Sorcerer: drawing, sound, taps and dialogs. The rules are in engine.js. */
 (function () {
   'use strict';
-  const E = SandEngine, { COLOURS, PICTURES } = SandPictures, { W, H } = E;
+  const E = SandEngine, A = SandArt, C = SandContainers, { W, H } = E, COUNT = SandLevels.length;
   const $ = id => document.getElementById(id);
-  const stage = $('stage'), view = $('view'), ctx = view.getContext('2d'), taps = $('taps'), tip = $('tip');
+  const stage = $('stage'), view = $('view'), taps = $('taps'), tip = $('tip');
+  let ctx = view.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* ---- what you can buy and win ---- */
+  // from: the level (counted from 0) where a tool is handed out, with two to try
+  const TOOLS = {
+    place:   { name: 'Extra place', price: 60, from: 3, text: 'Adds one more place to the belt for this level.' },
+    broom:   { name: 'Broom', price: 50, from: 6, text: 'Sweeps the lowest sand out of the frame and into the containers waiting for it.' },
+    hook:    { name: 'Hook', price: 30, from: 12, text: 'Lifts a container off the belt and puts it back at the front of its queue.' },
+    rainbow: { name: 'Rainbow pot', price: 70, from: 16, text: 'Goes on the belt and collects 600 grains of any colour. It needs a free place.' },
+    stir:    { name: 'Stir', price: 60, from: 25, text: 'Deals the queues again with useful colours in front, melts ice, unties ropes and uncovers every "?".' },
+    vanish:  { name: 'Vanishing spell', price: 120, from: 34, text: 'Clears one colour completely: its sand and all of its containers.' }
+  };
+  const UPGRADES = {
+    pour:  { name: 'Wider funnels', prices: [120, 240, 420, 700], text: 'Containers fill faster.' },
+    motor: { name: 'Belt motor', prices: [120, 240, 420, 700], text: 'The belt runs faster.' },
+    lamp:  { name: 'Lantern', prices: [200, 450, 800], text: 'Uncovers "?" containers one row further back.' },
+    purse: { name: 'Bigger purse', prices: [150, 300, 500, 800, 1200], text: 'Every picture pays 10% more coins.' }
+  };
+  const NEWS = {                                 // new things, at the level where they start
+    1: ['bonus', 'Bonus coins', 'Two coin goals sit above every picture. Beat the clock, and keep to the limit of containers on the belt at once (or use no tools). Each pays 15 coins, and you spend coins in the workshop at the top.'],
+    10: ['hide', 'Mystery containers', 'A container marked "?" shows its colour only when it reaches the front of its queue.'],
+    20: ['ice', 'Frozen containers', 'A frozen container cannot go yet. Once it is at the front, each container you fill melts one layer of ice.'],
+    60: ['tie', 'Tied containers', 'Two containers on one rope go together. Both must be at the front, and the belt needs two free places.'],
+    100: ['pin', 'Pins', 'Sand runs round a pin in the picture, so the colours come down in a different order.']
+  };
+  const PAY = [20, 30, 45], BONUS = 15, CHEST = 150;   // coins: normal, hard and very hard pictures; each bonus goal; a finished room
+
   /* ---- saved between visits ---- */
-  const KEY = 'sand-sorcerer';
-  let save = { done: [], level: 0, sound: true };
+  const KEY = 'sand-sorcerer-2';
+  let save = { coins: 60, level: 0, open: 0, won: {}, fails: {}, tools: {}, ups: {}, met: [], chests: [], gold: [], style: 'jar', styles: ['jar'], sound: true };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private browsing */ }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* nothing to do */ } };
+  const have = t => save.tools[t] || 0, up = u => save.ups[u] || 0;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
   /* ---- colours ---- */
   const toRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const css = c => `rgb(${c.join()})`;
   const TONE = [-0.16, -0.09, -0.04, 0, 0, 0.05, 0.11, 0.24];   // light and dark grains
-  function palette(pic) {
-    return [null].concat(pic.colours.map(name => {
-      const c = toRGB(COLOURS[name]);
-      const grains = TONE.map(t => mix(c, t < 0 ? [20, 20, 45] : [255, 255, 255], Math.abs(t)));
-      return {
-        name, base: css(c), dark: css(mix(c, [20, 24, 50], 0.3)), light: css(mix(c, [255, 255, 255], 0.38)),
-        css: grains.map(css), n: grains.map(g => (255 << 24) | (g[2] << 16) | (g[1] << 8) | g[0])
-      };
+  const tone = (c, t) => mix(c, t < 0 ? [20, 20, 45] : [255, 255, 255], Math.abs(t));
+  const swatch = name => { const c = toRGB(A.COLOURS[name]); return { name, base: css(c), dark: css(mix(c, [20, 24, 50], 0.3)), light: css(mix(c, [255, 255, 255], 0.38)), glass: css(c.map(v => Math.round(v * 0.78))), tile: C.tile(TONE.map(t => css(tone(c, t)))) }; };
+  function palette(names) {
+    return [null].concat(names.map(name => {
+      const c = toRGB(A.COLOURS[name]), grains = TONE.map(t => tone(c, t));
+      return Object.assign(swatch(name), { css: grains.map(css), n: grains.map(g => (255 << 24) | (g[2] << 16) | (g[1] << 8) | g[0]) });
     }));
   }
-  const grids = PICTURES.map(pic => { const p = E.painter(); pic.paint(p); return p.g; });
   function paintSand(cv, g, shade, pal) {
     const c = cv.getContext('2d'), im = c.createImageData(W, H), px = new Uint32Array(im.data.buffer);
     for (let i = 0; i < W * H; i++) px[i] = g[i] ? pal[g[i]].n[shade[i]] : 0;
@@ -62,27 +87,47 @@
   const SCALE = [392, 440, 523, 587, 659, 784, 880, 1047];
 
   /* ---- the level being played ---- */
-  let level = 0, pal, game, columns, sand = document.createElement('canvas'), sandCtx, img, px32;
-  sand.width = W; sand.height = H; sandCtx = sand.getContext('2d'); img = sandCtx.createImageData(W, H); px32 = new Uint32Array(img.data.buffer);
-  let bits = [], leaving = [], bump = [], shakeT = 0, pour = 0, fills = 0, extraUsed = false, startedAt = 0, ended = 0, slotLook = [];
+  let level = 0, pal, pic, game, par, beltGoal, hard, usedTool;
+  const sand = document.createElement('canvas'); sand.width = W; sand.height = H;
+  const sandCtx = sand.getContext('2d'), img = sandCtx.createImageData(W, H), px32 = new Uint32Array(img.data.buffer);
+  let bits = [], leaving = [], bump = [], shakeT = 0, pour = 0, fills = 0, startedAt = 0, ended = 0;
 
   function load(i) {
-    level = (i + PICTURES.length) % PICTURES.length;
-    const pic = PICTURES[level];
-    pal = palette(pic);
-    game = new E.Game(grids[level], SandLevels[level].map(q => q.map(b => ({ c: b[0], cap: b[1], hidden: !!b[2] }))),
-      { seed: level + 11, slots: pic.slots });
-    bits = []; leaving = []; bump = game.cols.map(() => 0); fills = 0; extraUsed = false; startedAt = 0; ended = 0; shakeT = 0;
+    level = Math.max(0, Math.min(COUNT - 1, i));
+    const [slots, secs, belt, pins, tough, queues] = SandLevels[level];
+    pic = A.picture(level); pal = palette(pic.colours);
+    const grid = pins ? E.pin(pic.grid, pins) : pic.grid;
+    game = new E.Game(grid, E.unpack(queues, grid), { seed: level + 11, slots, rate: 1 + up('pour') / 6, speed: 1 + up('motor') * 0.09, see: 1 + up('lamp') });
+    par = secs; beltGoal = belt; hard = tough; usedTool = false;
+    bits = []; leaving = []; bump = game.cols.map(() => 0); fills = 0; startedAt = 0; ended = 0; shakeT = 0;
     pour = calm.matches ? 0.99 : 0;
     save.level = level; keep();
+    $('title').textContent = pic.name;
     document.title = pic.name + ' | Sand Sorcerer';
     tip.hidden = true;
-    makeTaps(); layout(); status();
+    makeTaps(); status(); goals(true); toolbar(); purse(); layout();
   }
+  const HARD = ['', 'Hard', 'Very hard'];
   function status() {
     const n = game.waiting() + game.slots.filter(Boolean).length;
-    $('status').textContent = `${level + 1}. ${PICTURES[level].name}, ${n} ${n === 1 ? 'bucket' : 'buckets'} to fill`;
+    $('status').textContent = `Level ${level + 1}: ${n} left`;
   }
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const elapsed = () => startedAt ? (game.t - startedAt) / 60 : 0;
+  const inTime = () => elapsed() <= par;
+  const second = () => beltGoal ? game.peak <= beltGoal : !usedTool;
+  let goalText = '';
+  function goals(force) {
+    const a = inTime() ? clock(Math.ceil(par - elapsed())) : 'Time', b = beltGoal ? `${game.slots.filter(Boolean).length} on the belt, max ${beltGoal}` : 'No tools';
+    const key = a + b + inTime() + second();
+    if (!force && key === goalText) return;
+    goalText = key;
+    const ul = $('goals'); ul.textContent = '';
+    const pill = (ok, text) => { const li = el('li', ok ? 'ok' : 'no'); if (ok) li.append(el('i', 'coin')); li.append(el('span', '', text), el('span', 'sr', ok ? ', bonus still open' : ', bonus missed')); return li; };
+    if (hard) ul.append(el('li', 'hard', HARD[hard]));
+    ul.append(pill(inTime(), a), pill(second(), b));
+  }
+  function purse() { $('coins').textContent = save.coins; $('shopCoins').textContent = save.coins; }
 
   /* ---- layout, in grains: the picture is 120 wide ---- */
   let S = 1, DPR = 1, ox = 0, oy = 0, L = null;
@@ -92,7 +137,7 @@
     if (!w || !h) return;
     DPR = Math.min(3, window.devicePixelRatio || 1);
     const k = game.cols.length, colGap = 25, qw = k * colGap;
-    const tall = { w: 146, h: 233, qx: 73, qy: 184, rows: 2 };
+    const tall = { w: 146, h: 237, qx: 73, qy: 184, rows: 2 };
     const wide = { w: 146 + 14 + qw + 8, h: 178, qx: 146 + 8 + qw / 2 + 3, qy: 24, rows: 8 };
     const fit = o => Math.min(w / o.w, h / o.h);
     L = fit(wide) > fit(tall) ? wide : tall;
@@ -108,7 +153,7 @@
     L.colX = i => L.qx + (i - (k - 1) / 2) * colGap;
     L.gap = 19;
     // as many rows as fit above the "+n" line
-    L.rows = Math.max(2, Math.min(8, 1 + Math.floor((h / S - oy / S - L.qy - BH - 14) / L.gap)));
+    L.rows = Math.max(2, Math.min(8, 1 + Math.floor((h / S - oy / S - L.qy - BH - 21) / L.gap)));
     [...taps.children].forEach((b, i) => {
       b.style.left = ox + (L.colX(i) - colGap / 2 + 0.5) * S + 'px'; b.style.top = oy + (L.qy - 5) * S + 'px';
       b.style.width = (colGap - 1) * S + 'px'; b.style.height = (BH + 9) * S + 'px';
@@ -130,23 +175,32 @@
     });
     labels();
   }
+  const ICE = n => n ? `, frozen, ${n} to melt` : '';
   function labels() {
     [...taps.children].forEach((b, i) => {
       const f = game.cols[i][0];
-      b.setAttribute('aria-label', f ? `Send the ${pal[f.c].name} bucket from queue ${i + 1}` : `Queue ${i + 1} is empty`);
+      b.setAttribute('aria-label', f ? `Send the ${pal[f.c].name} container from queue ${i + 1}${ICE(f.ice)}${f.tie ? ', tied to another container' : ''}` : `Queue ${i + 1} is empty`);
       b.style.cursor = f ? 'pointer' : 'default';
     });
   }
+  const WHY = { full: 'The belt is full', ice: 'That container is still frozen', tied: 'The container tied to it is not at the front yet' };
+  let tipT = 0;
+  function hint(text, steps) { tip.textContent = text; tip.hidden = false; tipT = steps || 0; }
 
   function send(i) {
     wake();
     if (pour < 1 || game.state !== 'play' || !game.cols[i] || !game.cols[i].length) return;
-    if (game.send(i) < 0) { shakeT = 18; note(150, 0, 0.14, 0.12, 'square'); $('say').textContent = 'The belt is full'; return; }
+    const no = game.why(i);
+    if (no) {
+      shakeT = 18; note(150, 0, 0.14, 0.12, 'square'); $('say').textContent = WHY[no];
+      hint(no === 'full' && game.free() ? 'Tied containers need two free places' : WHY[no], 110);
+      return;
+    }
     if (!startedAt) startedAt = game.t;
     tip.hidden = true;
-    bump[i] = 1;
+    game.send(i).forEach(k => { bump[k] = 1; });
     note(330, 0, 0.1, 0.1);
-    labels(); status();
+    labels(); status(); goals();
   }
   addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -157,11 +211,12 @@
   function tick() {
     if (pour < 1) {
       pour = Math.min(1, pour + 1 / 70);
-      if (pour === 1) tip.hidden = !(level === 0 && !save.done.length);
+      if (pour === 1) begin();
       return;
     }
     if (ended) { ended++; if (ended === 50) finish(); }
     else {
+      const ice = game.cols.reduce((n, q) => n + (q[0] ? q[0].ice : 0), 0), count = game.waiting();
       game.step();
       run += (Math.min(1, game.taken.length / 9) - run) * 0.12;
       const some = calm.matches ? 0 : 5;
@@ -172,67 +227,292 @@
         const [x, y] = E.beltXY(game.slotPos(i));
         leaving.push({ b, x, y, t: 0 });
         note(SCALE[fills++ % SCALE.length], 0, 0.35, 0.16); note(SCALE[(fills + 1) % SCALE.length] * 2, 0.06, 0.25, 0.05);
-        status();
       });
-      if (game.state !== 'play') { ended = 1; if (game.state === 'won') [523, 659, 784, 1047].forEach((f, k) => note(f, 0.15 + k * 0.1, 0.5, 0.14)); else note(130, 0, 0.4, 0.14, 'square'); }
+      if (game.filled.length || count !== game.waiting()) { status(); labels(); }
+      if (ice !== game.cols.reduce((n, q) => n + (q[0] ? q[0].ice : 0), 0)) { note(1568, 0.05, 0.2, 0.07); labels(); }
+      if (game.t % 10 === 0) goals();
+      if (tipT && !--tipT) tip.hidden = true;
+      if (game.state !== 'play') { goals(); ended = 1; if (game.state === 'won') [523, 659, 784, 1047].forEach((f, k) => note(f, 0.15 + k * 0.1, 0.5, 0.14)); else note(130, 0, 0.4, 0.14, 'square'); }
     }
     if (ended) run *= 0.85;
     for (const p of bits) {
-      const [sx] = E.beltXY(game.slotPos(p.slot));
-      p.vy += 0.09; p.y += p.vy; p.x += (sx - p.x) * 0.12; p.life--;
+      p.vy += 0.09; p.y += p.vy; p.x += p.vx; p.life--;
+      if (p.slot >= 0) p.x += (E.beltXY(game.slotPos(p.slot))[0] - p.x) * 0.12;
     }
-    bits = bits.filter(p => p.life > 0 && p.y < H + 8);
+    bits = bits.filter(p => p.life > 0 && (p.slot < 0 || p.y < H + 8));
     leaving.forEach(l => l.t++); leaving = leaving.filter(l => l.t < 40);
     bump = bump.map(v => v < 0.02 ? 0 : v * 0.8);
     if (shakeT) shakeT--;
   }
 
-  function finish() {
-    if (game.state === 'won') {
-      if (!save.done.includes(level)) { save.done.push(level); keep(); }
-      paintSand($('won').querySelector('canvas'), grids[level], anyShade, pal);
-      const secs = Math.round((game.t - startedAt) / 60), m = Math.floor(secs / 60), all = save.done.length === PICTURES.length;
-      $('wonT').textContent = `${PICTURES[level].name} collected`;
-      $('wonP').textContent = `Every grain is in its bucket, in ${m ? m + ' min ' : ''}${secs % 60} s.` + (all ? ' That was the last picture: you have collected them all.' : '');
-      open('won');
-    } else {
-      $('stuckP').textContent = extraUsed
-        ? 'None of the buckets on the belt can reach their colour, and the extra place is already used.'
-        : 'None of the buckets on the belt can reach their colour. You can add one more place to the belt, once per picture.';
-      $('stuck').querySelector('[data-do=extra]').hidden = extraUsed;
-      $('stuck').querySelector('[data-do=again]').classList.toggle('main', extraUsed);
-      open('stuck');
+  // the picture has poured in: hand out a new tool, explain a new obstacle, or give the first tip
+  function begin() {
+    if (level === 0 && !save.won[0]) hint('Tap a container to put it on the belt. It only collects its own colour, from the bottom of the picture.');
+    const fresh = Object.keys(TOOLS).find(t => level >= TOOLS[t].from && !save.met.includes(t));
+    if (fresh) {
+      save.met.push(fresh); save.tools[fresh] = have(fresh) + 2; keep(); toolbar();
+      tell(c => icon(c, fresh, 75, 20, 110), 'New tool: ' + TOOLS[fresh].name.toLowerCase(), TOOLS[fresh].text + ' Here are two to start with.');
+    } else if (NEWS[level] && !save.met.includes(NEWS[level][0])) {
+      const [kind, title, text] = NEWS[level];
+      save.met.push(kind); keep(); tell(c => example(c, kind), title, text);
     }
+  }
+  function tell(paint, title, text) {
+    const c = $('news').querySelector('canvas').getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 240, 150); paint(c);
+    $('newsT').textContent = title; $('newsP').textContent = text; open('news');
+  }
+
+  const line = (text, coins, miss) => { const li = el('li', miss ? 'miss' : ''); li.append(el('span', '', text)); if (coins) { const s = el('span', 'coins'); s.append(el('i', 'coin'), el('span', '', '+' + coins)); li.append(s); } else li.append(el('span', '', miss || 'Earned before')); return li; };
+  function finish() {
+    if (game.state !== 'won') {
+      save.fails[level] = (save.fails[level] || 0) + 1; keep();
+      $('bSkip').hidden = save.fails[level] < 3 || level >= COUNT - 1;
+      rescue(); open('stuck'); return;
+    }
+    // bits of save.won: 1 = collected, 2 = in time, 4 = belt or no tools. Each pays once
+    const was = save.won[level] || 0, now = 1 | (inTime() ? 2 : 0) | (second() ? 4 : 0), more = 1 + up('purse') / 10;
+    const pay = [was & 1 ? 5 : PAY[hard], was & 2 ? 0 : BONUS, was & 4 ? 0 : BONUS].map(n => Math.round(n * more));
+    const list = $('wonList'); list.textContent = '';
+    list.append(line(was & 1 ? 'Collected again' : 'Picture collected', pay[0]));
+    list.append(now & 2 ? line(`In time: ${clock(elapsed())} of ${clock(par)}`, pay[1]) : line(`Time: ${clock(elapsed())}, bonus under ${clock(par)}`, 0, 'Missed'));
+    const goal = beltGoal ? `Never more than ${beltGoal} containers on the belt` : 'No tools used';
+    list.append(now & 4 ? line(goal, pay[2]) : line(goal, 0, 'Missed'));
+    const sum = pay[0] + (now & 2 ? pay[1] : 0) + (now & 4 ? pay[2] : 0);
+    save.coins += sum; save.won[level] = was | now; delete save.fails[level];
+    save.open = Math.max(save.open, Math.min(COUNT - 1, level + 1)); keep(); purse();
+    paintSand($('won').querySelector('canvas'), pic.grid, anyShade, pal);
+    $('wonT').textContent = pic.name;
+    $('wonP').textContent = `${sum} coins earned. You have ${save.coins}.`;
+    $('won').querySelector('[data-do=next]').textContent = level >= COUNT - 1 ? 'Play it again' : 'Next picture';
+    open('won');
+  }
+  /* ---- stickers: one for each finished room, gold once all its bonus goals are met ---- */
+  const K = SandStickers, inRoom = r => [...Array(A.SIZE).keys()].map(k => save.won[r * A.SIZE + k] || 0);
+  const hung = r => inRoom(r).filter(Boolean).length;
+  const goalsMet = r => inRoom(r).reduce((n, w) => n + [1, 2, 4].filter(x => w & x).length, 0);
+  const done = r => hung(r) === A.SIZE, golden = r => goalsMet(r) === A.SIZE * 3;
+  // the next prize to hand out: [room, gold], or null
+  function prizeDue() {
+    for (let r = 0; r < A.ROOMS.length; r++) {
+      if (done(r) && !save.chests.includes(r)) return [r, false];
+      if (golden(r) && !save.gold.includes(r)) return [r, true];
+    }
+    return null;
+  }
+  function openChest([r, gold]) {
+    const kinds = gold ? [] : Object.keys(TOOLS).filter(t => save.met.includes(t)), gifts = {};
+    if (kinds.length) [r, r + 3].forEach(n => { const t = kinds[n % kinds.length]; gifts[t] = (gifts[t] || 0) + 1; });
+    save[gold ? 'gold' : 'chests'].push(r); save.coins += CHEST;
+    Object.keys(gifts).forEach(t => { save.tools[t] = have(t) + gifts[t]; }); keep(); purse(); toolbar();
+    $('chestPic').src = K.src(r, gold); $('chestPic').alt = `Sticker: ${K.name(r)}`;
+    $('chestPic').style.animation = 'none'; void $('chestPic').offsetWidth; $('chestPic').style.animation = '';
+    $('chestT').textContent = gold ? `${K.name(r)} turns gold` : `You won a sticker: ${K.name(r)}`;
+    $('chestP').textContent = gold ? `Every goal in "${A.ROOMS[r].name}" is met.` : `All twenty pictures in "${A.ROOMS[r].name}" are on the wall. There is more in the chest:`;
+    const ul = $('chestList'); ul.textContent = ''; ul.append(line('Coins', CHEST));
+    Object.keys(gifts).forEach(t => { const li = line(TOOLS[t].name, 0, '+' + gifts[t]); li.className = ''; ul.append(li); });
+    [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.09, 0.5, 0.12));
+    open('chest');
+  }
+  let bookFrom = null;                           // where closing the book leads
+  function showBook(back) {
+    bookFrom = back || null;
+    const ul = $('pages'); ul.textContent = '';
+    let n = 0;
+    A.ROOMS.forEach((room, r) => {
+      const li = el('li'), b = el('button'), im = el('img'), won = done(r), gold = golden(r);
+      im.src = K.src(r, gold); im.alt = ''; im.width = im.height = 110;
+      b.append(im, el('strong', '', won ? K.name(r) : room.name), el('small', '', won ? (gold ? 'Gold' : `${goalsMet(r)} of ${A.SIZE * 3} goals`) : `${hung(r)} of ${A.SIZE} pictures`));
+      if (won) { n++; b.setAttribute('aria-label', `${K.name(r)} sticker${gold ? ', gold' : ''}. Look closer`); b.onclick = () => lookAt(r); }
+      else { li.className = 'todo'; b.disabled = true; }
+      li.append(b); ul.append(li);
+    });
+    $('bookTally').textContent = `${n} of ${K.count}`;
+    open('book');
+  }
+  function lookAt(r) {
+    const gold = golden(r);
+    $('onePic').src = K.src(r, gold); $('onePic').alt = `Sticker: ${K.name(r)}`;
+    $('oneT').textContent = K.name(r);
+    $('oneP').textContent = `Won in room ${r + 1}, "${A.ROOMS[r].name}". ` + (gold ? 'Every goal is met, so it is gold.' : `${goalsMet(r)} of ${A.SIZE * 3} goals met. Meet them all to turn it gold.`);
+    $('one').showModal();
+  }
+
+  /* ---- tools ---- */
+  const met = t => save.met.includes(t);
+  function toolbar() {
+    const bar = $('tools'); bar.textContent = '';
+    Object.keys(TOOLS).filter(met).forEach(t => {
+      const b = el('button'), c = el('canvas'), n = have(t);
+      c.width = c.height = 80; icon(c.getContext('2d'), t, 0, 0, 80);
+      b.append(c, el('b', n ? '' : 'buy', n || '+'));
+      b.title = TOOLS[t].name + '. ' + TOOLS[t].text;
+      b.setAttribute('aria-label', `${TOOLS[t].name}, ${n ? n + ' left' : 'none left, buy one for ' + TOOLS[t].price + ' coins'}`);
+      b.onclick = () => use(t);
+      bar.append(b);
+    });
+  }
+  const ready = () => pour >= 1 && !(ended && game.state === 'won') && (game.state === 'play' || game.state === 'stuck');
+  // why a tool would do nothing right now, or ''
+  function idle(t) {
+    if (t === 'place' && game.slots.length >= E.MOST) return 'The belt cannot get any longer';
+    if (t === 'rainbow' && !game.free()) return 'The belt has no free place for it';
+    if (t === 'hook' && !game.slots.some(b => b && !b.wild)) return 'There is no container on the belt to lift off';
+    if (t === 'stir' && !game.waiting()) return 'No containers are waiting';
+    return '';
+  }
+  function use(t) {
+    wake();
+    if (!ready()) return;
+    const no = idle(t);
+    if (no) { hint(no, 130); $('say').textContent = no; return; }
+    if (!have(t)) { shop(t); return; }
+    if (t === 'hook') return choose('Lift off which container?', 'It goes back to the front of its queue and keeps the sand it has.', game.slots.map((b, i) => b && !b.wild && { b, i, text: `${Math.round(b.got / b.cap * 100)}% full` }).filter(Boolean), x => apply(t, x.i));
+    if (t === 'vanish') {
+      const n = {}; game.g.forEach(c => { n[c] = (n[c] || 0) + 1; });
+      return choose('Clear which colour?', 'All of its sand and all of its containers disappear.', pal.map((c, i) => c && n[i] && { b: { c: i, got: 0, cap: 1 }, i, text: `${n[i]} grains` }).filter(Boolean), x => apply(t, x.i));
+    }
+    apply(t);
+  }
+  function choose(title, text, list, done) {
+    $('pickT').textContent = title; $('pickP').textContent = text;
+    const ul = $('choices'); ul.textContent = '';
+    list.forEach(x => {
+      const li = el('li'), b = el('button'), c = el('canvas'), name = pal[x.b.c].name;
+      c.width = 112; c.height = 120; onto(c.getContext('2d'), 5.4, 56, 108, () => bucket(0, 0, x.b, 1));
+      b.append(c, el('span', '', name[0].toUpperCase() + name.slice(1)), el('br'), el('small', '', x.text));
+      b.onclick = () => { $('pick').close(); done(x); }; li.append(b); ul.append(li);
+    });
+    open('pick');
+  }
+  function puff(grains, up) {                    // swept or vanished sand flies off
+    if (calm.matches) return;
+    const every = Math.max(1, Math.floor(grains.length / 420));
+    grains.forEach((g, k) => { if (k % every === 0) bits.push({ x: g[0] + 0.5, y: g[1], vx: up ? (Math.random() - 0.5) * 1.6 : 1.2 + Math.random() * 2.4, vy: -0.6 - Math.random() * 1.6, col: pal[g[2]].css[g[3]], slot: -1, life: 30 + Math.random() * 20 }); });
+  }
+  function apply(t, arg) {
+    const waiting = game.waiting();
+    if (t === 'place') game.addSlot();
+    if (t === 'broom') { puff(game.broom()); [0, 0.09, 0.18].forEach(d => note(900, d, 0.09, 0.05, 'sawtooth')); }
+    if (t === 'hook') { const f = game.slots[arg].from; game.hook(arg); bump[f] = -1; }
+    if (t === 'rainbow') game.rainbow();
+    if (t === 'stir') { game.stir(); bump = game.cols.map((_, i) => 1 + i * 0.3); }
+    if (t === 'vanish') { puff(game.vanish(arg), true); [784, 988, 1175].forEach((f, i) => note(f, i * 0.07, 0.4, 0.09)); }
+    if (waiting !== game.waiting() && t !== 'hook') note(660, 0.1, 0.3, 0.1);
+    save.tools[t]--; keep();
+    usedTool = true; ended = 0; if (!startedAt) startedAt = game.t;
+    note(494, 0, 0.16, 0.12);
+    $('say').textContent = TOOLS[t].name + ' used';
+    toolbar(); labels(); status(); goals(true);
+  }
+  function ware(t, buyText, onBuy) {
+    const T = TOOLS[t], li = el('li'), c = el('canvas'), d = el('div'), b = el('button');
+    c.width = c.height = 88; icon(c.getContext('2d'), t, 4, 4, 80);
+    d.append(el('strong', '', T.name + (have(t) ? ` (${have(t)})` : '')), T.text);
+    if (buyText) b.textContent = buyText; else { b.append(el('i', 'coin'), String(T.price)); b.setAttribute('aria-label', `Buy ${T.name} for ${T.price} coins`); b.disabled = save.coins < T.price; }
+    b.onclick = onBuy; li.append(c, d, b); li.dataset.t = t; return li;
+  }
+  function buy(t) {
+    if (save.coins < TOOLS[t].price) return false;
+    save.coins -= TOOLS[t].price; save.tools[t] = have(t) + 1; keep(); purse(); toolbar(); note(988, 0, 0.12, 0.1); note(1319, 0.08, 0.3, 0.1); return true;
+  }
+  function rescue() {
+    const ul = $('rescue'); ul.textContent = '';
+    const some = ['place', 'broom', 'hook', 'rainbow', 'stir', 'vanish'].filter(t => met(t) && !idle(t));
+    $('stuckP').textContent = 'None of the containers on the belt can reach their colour, and no other container can go. ' + (some.length ? 'A tool can get things moving again.' : 'Try sending the colours at the bottom of the picture first.');
+    some.forEach(t => ul.append(ware(t, have(t) ? 'Use' : '', () => {
+      if (!have(t) && !buy(t)) return;
+      $('stuck').close(); use(t);
+    })));
+  }
+  function shop(focus) {
+    const ul = $('upgrades'); ul.textContent = '';
+    Object.keys(UPGRADES).forEach(u => {
+      const U = UPGRADES[u], n = up(u), li = el('li'), c = el('canvas'), d = el('div'), b = el('button'), pips = el('span', 'pips'), h = el('strong', '', U.name), price = U.prices[n];
+      c.width = c.height = 88; icon(c.getContext('2d'), u, 4, 4, 80);
+      U.prices.forEach((_, i) => pips.append(el('i', i < n ? 'f' : ''))); pips.setAttribute('role', 'img'); pips.setAttribute('aria-label', `${n} of ${U.prices.length}`);
+      h.append(pips); d.append(h, U.text);
+      if (price === undefined) { b.textContent = 'Full'; b.disabled = true; } else { b.append(el('i', 'coin'), String(price)); b.setAttribute('aria-label', `Upgrade ${U.name} for ${price} coins`); b.disabled = save.coins < price; }
+      b.onclick = () => {
+        save.coins -= price; save.ups[u] = n + 1; keep(); purse(); note(659, 0, 0.12, 0.1); note(988, 0.08, 0.3, 0.1);
+        game.rate = Math.round(6 * (1 + up('pour') / 6)); game.speed = E.SPEED * (1 + up('motor') * 0.09); game.see = 1 + up('lamp'); game.uncover();
+        shop();
+      };
+      li.append(c, d, b); ul.append(li);
+    });
+    const st = $('styles'); st.textContent = '';
+    Object.keys(C.STYLES).forEach(s => {
+      const T = C.STYLES[s], li = el('li'), b = el('button'), c = el('canvas'), own = save.styles.includes(s), on = save.style === s;
+      c.width = 116; c.height = 124; onto(c.getContext('2d'), 5.6, 58, 112, () => bucket(0, 0, { look: swatch(['teal', 'purple', 'orange', 'red'][Object.keys(C.STYLES).indexOf(s)]), got: 0.62, cap: 1, style: s }));
+      b.append(c, el('strong', '', T.name)); const tag = el('span', 'tag', own ? (on ? 'In use' : 'Use') : ''); if (!own) tag.append(el('i', 'coin'), String(T.price)); b.append(tag);
+      b.setAttribute('aria-pressed', on); b.disabled = !own && save.coins < T.price;
+      b.onclick = () => { if (!own) { save.coins -= T.price; save.styles.push(s); note(988, 0, 0.12, 0.1); note(1319, 0.08, 0.3, 0.1); } save.style = s; keep(); purse(); shop('style'); };
+      li.append(b); st.append(li);
+    });
+    const w = $('wares'); w.textContent = '';
+    Object.keys(TOOLS).filter(met).forEach(t => w.append(ware(t, '', () => { buy(t); shop(t); })));
+    if (!w.children.length) w.append(el('li', '', `Your first tool arrives in level ${TOOLS.place.from + 1}.`));
+    if (!$('shop').open) open('shop');
+    if (focus === 'style') st.querySelector('[aria-pressed=true]').focus();
+    else if (focus) { const li = w.querySelector(`[data-t=${focus}]`); if (li) { li.scrollIntoView({ block: 'center' }); const b = li.querySelector('button'); if (!b.disabled) b.focus(); } }
   }
 
   /* ---- drawing ---- */
+  function onto(c, scale, x, y, fn) {            // draw on another canvas for a moment
+    const was = ctx; ctx = c; c.save(); c.translate(x, y); c.scale(scale, scale); fn(); c.restore(); ctx = was;
+  }
   function box(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
-  // x, y: middle of the bucket's foot
+  // x, y: middle of the container's foot
+  const HIDDEN = { base: '#a9b7b8', dark: '#75898c', light: '#cfd9d9', glass: '#8fa0a3' };
+  const WILD = { base: '#fbeed3', dark: '#b9a98c', light: '#ffffff', glass: '#8b8577', tile: C.tile(['red', 'orange', 'yellow', 'green', 'blue', 'purple'].map(n => A.COLOURS[n]), true) };
   function bucket(x, y, b, size, hidden) {
-    const z = size || 1, tw = BW / 2 * z, bw = BW * 0.37 * z, h = BH * z, c = hidden ? { base: '#a9b7b8', dark: '#75898c', light: '#cfd9d9' } : pal[b.c];
-    ctx.fillStyle = 'rgba(8,26,32,.28)'; ctx.beginPath(); ctx.ellipse(x, y, bw * 1.25, 1.7 * z, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = c.base;
-    ctx.beginPath(); ctx.moveTo(x - tw, y - h); ctx.lineTo(x + tw, y - h); ctx.lineTo(x + bw, y - 1.2 * z);
-    ctx.quadraticCurveTo(x, y + 1.2 * z, x - bw, y - 1.2 * z); ctx.closePath(); ctx.fill();
-    ctx.save(); ctx.clip();
-    ctx.fillStyle = c.dark; ctx.globalAlpha = 0.55; ctx.fillRect(x + tw * 0.42, y - h, tw, h + 2); ctx.globalAlpha = 1;
-    ctx.restore();
-    // the mouth, with sand in it once there is some
-    const f = b.got / b.cap;
-    ctx.fillStyle = c.light; ctx.beginPath(); ctx.ellipse(x, y - h, tw, 2.5 * z, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#123640'; ctx.beginPath(); ctx.ellipse(x, y - h, tw - 1.1 * z, 1.7 * z, 0, 0, 7); ctx.fill();
-    if (hidden) {
-      ctx.fillStyle = '#1c2b31'; ctx.font = `800 ${9.5 * z}px "Cabinet Grotesk", "Segoe UI", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('?', x, y - h * 0.42); return;
-    }
-    // the gauge on the front fills from the bottom
-    const gw = 5 * z, gh = 8.4 * z, gx = x - gw / 2, gy = y - h * 0.18 - gh;
-    ctx.fillStyle = '#123640'; box(gx, gy, gw, gh, 1.5 * z); ctx.fill();
-    if (f > 0) {
-      ctx.save(); box(gx + 0.6 * z, gy + 0.6 * z, gw - 1.2 * z, gh - 1.2 * z, 1 * z); ctx.clip();
-      ctx.fillStyle = c.light; ctx.fillRect(gx, gy + gh - 0.6 * z - (gh - 1.2 * z) * f, gw, gh); ctx.restore();
-    }
-    if (f >= 1) { ctx.fillStyle = c.base; ctx.beginPath(); ctx.ellipse(x, y - h - 0.6 * z, tw - 1.1 * z, 3.4 * z, 0, Math.PI, 0); ctx.ellipse(x, y - h, tw - 1.1 * z, 1.7 * z, 0, 0, Math.PI); ctx.fill(); }
+    C.draw(ctx, b.style || save.style, x, y, b.look || (hidden ? HIDDEN : b.wild ? WILD : pal[b.c]), { full: b.got / b.cap, hidden, size });
+    if (b.ice) frost(x, y, size || 1, b.ice);
+  }
+  function frost(x, y, z, n) {                   // a block of ice, with the layers left to melt
+    ctx.fillStyle = 'rgba(205,236,248,.5)'; box(x - 9 * z, y - 18.5 * z, 18 * z, 20 * z, 3 * z); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1 * z; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 6 * z, y - 9 * z); ctx.lineTo(x - 2 * z, y - 15.5 * z); ctx.moveTo(x + 3 * z, y - 2 * z); ctx.lineTo(x + 6.5 * z, y - 7 * z); ctx.stroke();
+    ctx.fillStyle = '#1c2b31'; ctx.beginPath(); ctx.arc(x, y - 7.5 * z, 5 * z, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${7.5 * z}px "Cabinet Grotesk", "Segoe UI", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n, x, y - 7.2 * z);
+  }
+  function rope(x1, y1, x2, y2) {
+    [['#123640', 3.4], ['#ecd3a8', 1.9]].forEach(([c, w]) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2, Math.max(y1, y2) + 5, x2, y2); ctx.stroke(); });
+    [[x1, y1], [x2, y2]].forEach(([x, y]) => { ctx.fillStyle = '#ecd3a8'; ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 7); ctx.fill(); }); ctx.lineCap = 'butt';
+  }
+  function pinHead(x, y, r) {
+    const d = q => { ctx.beginPath(); ctx.moveTo(x, y - q); ctx.lineTo(x + q, y); ctx.lineTo(x, y + q); ctx.lineTo(x - q, y); ctx.closePath(); ctx.fill(); };
+    ctx.fillStyle = '#b98f5c'; d(r + 0.9); ctx.fillStyle = '#ecd3a8'; d(r - 1.2); ctx.fillStyle = '#b98f5c'; ctx.beginPath(); ctx.arc(x, y, r * 0.24, 0, 7); ctx.fill();
+  }
+  const look = name => swatch(name);
+
+  /* pictures for the tools, the upgrades and the "something new" cards, drawn on a 40 x 40 square */
+  function icon(c, kind, x, y, size) {
+    onto(c, size / 40, x, y, () => {
+      const L = (w, col, ...q) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 2) ctx.lineTo(q[i], q[i + 1]); ctx.stroke(); };
+      const I = '#1c2b31', F = (col, x, y, w, h, r) => { ctx.fillStyle = col; box(x, y, w, h, r || 0); ctx.fill(); }, O = (col, x, y, r) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+      if (kind === 'place') { ctx.strokeStyle = '#41606a'; ctx.lineWidth = 6; box(5, 16, 30, 16, 8); ctx.stroke(); O('#c93a36', 28, 12, 9); L(3, '#fff', 28, 8, 28, 16); L(3, '#fff', 24, 12, 32, 12); }
+      if (kind === 'broom') { L(3.4, '#7a4a2c', 31, 5, 19, 22); ctx.fillStyle = '#d18f2c'; ctx.beginPath(); ctx.moveTo(14, 18); ctx.lineTo(24, 25); ctx.lineTo(19, 37); ctx.lineTo(3, 27); ctx.fill(); L(2.6, '#c93a36', 13, 19, 23, 26); L(1.3, '#7a4a2c', 14, 24, 8, 29); L(1.3, '#7a4a2c', 18, 27, 13, 33); }
+      if (kind === 'hook') { L(2.4, I, 20, 3, 20, 14); ctx.strokeStyle = I; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(20, 22, 8, -Math.PI / 2, Math.PI * 0.95); ctx.stroke(); O('#c93a36', 20, 13, 3.4); }
+      if (kind === 'rainbow') bucketAt({ wild: true, got: 0.7, cap: 1 }, 20, 37, 1.9);
+      if (kind === 'stir') { [[0, '#2f55ae'], [Math.PI, '#c93a36']].forEach(([a, col]) => { ctx.strokeStyle = col; ctx.lineWidth = 4.4; ctx.beginPath(); ctx.arc(20, 20, 11.5, a + 0.35, a + 2.6); ctx.stroke(); const t = a + 2.75, px = 20 + Math.cos(t) * 11.5, py = 20 + Math.sin(t) * 11.5; ctx.save(); ctx.translate(px, py); ctx.rotate(t + Math.PI / 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-3, -6); ctx.lineTo(-3, 6); ctx.fill(); ctx.restore(); }); }
+      if (kind === 'vanish') { L(3.6, I, 6, 35, 24, 17); L(3.6, '#fff', 21, 20, 24, 17); [[28, 11, 8], [12, 11, 4.4], [32, 27, 4.4]].forEach(([x, y, r]) => { ctx.fillStyle = '#8a4aa6'; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, m = i % 2 ? r * 0.44 : r; ctx.lineTo(x + Math.cos(a) * m, y + Math.sin(a) * m); } ctx.fill(); }); }
+      if (kind === 'pour') { ctx.fillStyle = '#66748f'; ctx.beginPath(); ctx.moveTo(5, 7); ctx.lineTo(35, 7); ctx.lineTo(24, 22); ctx.lineTo(24, 30); ctx.lineTo(16, 30); ctx.lineTo(16, 22); ctx.fill(); F('#d18f2c', 9, 10, 22, 3.4); [[18, 34], [22, 36], [20, 32]].forEach(([x, y]) => O('#d18f2c', x, y, 1.7)); }
+      if (kind === 'motor') { for (let i = 0; i < 8; i++) { ctx.save(); ctx.translate(20, 20); ctx.rotate(i * Math.PI / 4); F('#66748f', -3.4, -17, 6.8, 9, 1.5); ctx.restore(); } O('#66748f', 20, 20, 12); O('#ecd3a8', 20, 20, 5); }
+      if (kind === 'lamp') { L(2.4, I, 14, 11, 16, 5, 24, 5, 26, 11); F(I, 11, 10, 18, 4, 1.5); F('#f5b82e', 12, 14, 16, 18, 2); O('#fff', 20, 24, 4.4); F(I, 10, 32, 20, 4, 1.5); }
+      if (kind === 'purse') { L(3, '#7a4a2c', 14, 12, 26, 12); ctx.fillStyle = '#9a6240'; ctx.beginPath(); ctx.moveTo(15, 13); ctx.lineTo(25, 13); ctx.bezierCurveTo(42, 24, 35, 37, 20, 37); ctx.bezierCurveTo(5, 37, -2, 24, 15, 13); ctx.fill(); ctx.beginPath(); ctx.moveTo(13, 5); ctx.lineTo(27, 5); ctx.lineTo(24, 11); ctx.lineTo(16, 11); ctx.fill(); O('#c98a12', 20, 25, 7); O('#f5b82e', 20, 25, 5); }
+    });
+  }
+  const bucketAt = (b, x, y, z) => bucket(x, y, b, z);
+  function example(c, kind) {
+    onto(c, 3.2, 0, 0, () => {
+      const B = (x, name, more, z) => bucket(x, 36, Object.assign({ c: 0, got: 0, cap: 1, look: name && look(name) }, more), z || 1.3, more && more.hidden);
+      if (kind === 'bonus') [[20, 1], [37.5, 0], [55, 1]].forEach(([x, d]) => { ctx.fillStyle = '#c98a12'; ctx.beginPath(); ctx.arc(x, 22 + d * 3, 9, 0, 7); ctx.fill(); ctx.fillStyle = '#f5b82e'; ctx.beginPath(); ctx.arc(x, 22 + d * 3, 6.6, 0, 7); ctx.fill(); });
+      if (kind === 'hide') { B(24, '', { hidden: true }); B(51, 'red'); }
+      if (kind === 'ice') { B(24, 'blue', { ice: 2 }); B(51, 'blue'); }
+      if (kind === 'tie') { B(24, 'yellow'); B(51, 'green'); rope(24, 26, 51, 26); }
+      if (kind === 'pin') { [['red', 0], ['yellow', 1], ['blue', 2]].forEach(([n, i]) => { ctx.fillStyle = A.COLOURS[n]; ctx.fillRect(12 + i * 17, 4, 17.2, 39); }); pinHead(37.5, 24, 9); }
+    });
   }
   const slotXY = i => { const [x, y] = E.beltXY(game.slotPos(i)); return [L.px + x, L.by + y + 4]; };
 
@@ -247,7 +527,7 @@
     ctx.fillStyle = '#b98f5c'; box(L.px - 6, L.py - 6, W + 12, H + 8, 4); ctx.fill();
     ctx.fillStyle = '#ecd3a8'; box(L.px - 6, L.py - 6, W + 12, H + 6.6, 4); ctx.fill();
     ctx.fillStyle = '#123640'; ctx.fillRect(L.px, L.py, W, H + 2.1);
-    for (let i = 0; i < W * H; i++) px32[i] = game.g[i] ? pal[game.g[i]].n[game.shade[i]] : 0;
+    for (let i = 0; i < W * H; i++) px32[i] = game.g[i] && game.g[i] !== E.STONE ? pal[game.g[i]].n[game.shade[i]] : 0;
     sandCtx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = false;
     if (pour < 1) {                             // the picture pours in, column by column
@@ -258,6 +538,8 @@
       }
       ctx.restore();
     } else ctx.drawImage(sand, L.px, L.py, W, H);
+
+    E.PINS[SandLevels[level][3]].forEach(([x, y, r]) => pinHead(L.px + x + 0.5, L.py + y + 0.5, r));
 
     /* the belt */
     const bx = L.px + E.X0, by = L.by + 3;
@@ -292,14 +574,20 @@
       }
     });
 
+    // ropes between tied buckets
+    const ends = {};
+    game.cols.forEach((q, i) => q.forEach((b, k) => { if (b.tie && k < L.rows) (ends[b.tie] = ends[b.tie] || []).push([L.colX(i), L.qy + BH + 1 + (k + bump[i]) * L.gap + (k ? 5 : 0) - 9, i]); }));
+    Object.values(ends).forEach(e => { if (e.length === 2) rope(e[0][0] + 5, e[0][1], e[1][0] - 5, e[1][1]); });
+
     /* buckets on the belt, the back ones first */
     const on = game.slots.map((b, i) => b && { b, p: slotXY(i) }).filter(Boolean).sort((a, z) => a.p[1] - z.p[1]);
     on.filter(o => !o.b.fly).forEach(o => bucket(o.p[0] + shake, o.p[1], o.b, 0.92));
     ctx.save(); ctx.beginPath(); ctx.rect(L.px - 6, L.py + H, W + 12, 12); ctx.clip();
-    for (const p of bits) { ctx.fillStyle = p.col; ctx.fillRect(L.px + p.x - 0.5, L.py + p.y, 1.1, 1.6); }
+    for (const p of bits) if (p.slot >= 0) { ctx.fillStyle = p.col; ctx.fillRect(L.px + p.x - 0.5, L.py + p.y, 1.1, 1.6); }
     ctx.restore();
+    for (const p of bits) if (p.slot < 0) { ctx.fillStyle = p.col; ctx.fillRect(L.px + p.x - 0.7, L.py + p.y, 1.5, 1.5); }
     on.filter(o => o.b.fly).forEach(o => {
-      const t = 1 - o.b.fly / E.FLY, e = t * t * (3 - 2 * t), x0 = L.colX(o.b.from), y0 = L.qy + BH + 1;
+      const t = 1 - o.b.fly / E.FLY, e = t * t * (3 - 2 * t), x0 = o.b.from < 0 ? L.qx : L.colX(o.b.from), y0 = L.qy + BH + 1;
       bucket(x0 + (o.p[0] - x0) * e, y0 + (o.p[1] - y0) * e - Math.sin(t * Math.PI) * 12, o.b, 1 - 0.08 * e);
     });
     leaving.forEach(l => {                      // a full bucket hops off to the side
@@ -312,32 +600,72 @@
 
   /* ---- dialogs ---- */
   function open(id) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); $(id).showModal(); }
-  function showLevels() {
-    const ul = $('grid'); ul.textContent = '';
-    PICTURES.forEach((pic, i) => {
-      const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('small');
-      c.width = W; c.height = H; paintSand(c, grids[i], anyShade, palette(pic));
-      s.textContent = save.done.includes(i) ? 'Collected' : SandLevels[i].reduce((n, q) => n + q.length, 0) + ' buckets';
-      b.append(c, `${i + 1}. ${pic.name}`, s);
-      if (i === level) b.setAttribute('aria-current', 'true');
-      b.onclick = () => { $('levels').close(); load(i); };
-      li.append(b); ul.append(li);
+  let watcher = null;
+  function showGallery() {
+    const box = $('rooms'); box.textContent = '';
+    if (watcher) watcher.disconnect();
+    watcher = new IntersectionObserver(es => es.forEach(e => {      // paint each picture when it comes into view
+      if (!e.isIntersecting) return;
+      watcher.unobserve(e.target);
+      const p = A.picture(+e.target.dataset.n); paintSand(e.target, p.grid, anyShade, palette(p.colours));
+    }), { root: box, rootMargin: '300px' });
+    let here = null;
+    A.ROOMS.forEach((room, r) => {
+      const wall = el('section', 'wall'), h = el('h3'), ul = el('ul');
+      let got20 = 0;
+      wall.style.background = room.wall;
+      for (let k = 0; k < A.SIZE; k++) {
+        const n = r * A.SIZE + k, got = save.won[n] || 0, li = el('li'), b = el('button'), f = el('span', 'frame');
+        if (got) {
+          got20++;
+          const c = el('canvas'), s = el('span', 'stars'); c.width = W; c.height = H; c.dataset.n = n; watcher.observe(c);
+          [1, 2, 4].forEach(bit => s.append(el('i', got & bit ? 'f' : ''))); f.append(c); b.append(f, s);
+          b.setAttribute('aria-label', `Level ${n + 1}, ${room.pictures[k][0]}, ${[1, 2, 4].filter(x => got & x).length} of 3 goals`); b.title = room.pictures[k][0];
+        } else {
+          f.textContent = n + 1; b.append(f); b.disabled = n > save.open;
+          b.setAttribute('aria-label', `Level ${n + 1}, ${n > save.open ? 'locked' : 'not collected yet'}`);
+        }
+        if (n === level) { li.className = 'now'; b.setAttribute('aria-current', 'true'); here = wall; }
+        b.onclick = () => { $('gallery').close(); load(n); };
+        li.append(b); ul.append(li);
+      }
+      const im = el('img', done(r) ? '' : 'todo'); im.src = K.src(r, golden(r)); im.alt = ''; im.width = im.height = 46; h.append(im, el('b', '', `${r + 1}. ${room.name}`));
+      h.append(el('span', '', got20 === A.SIZE ? (golden(r) ? 'All goals met' : `${goalsMet(r)} of ${A.SIZE * 3} goals`) : `${got20} of ${A.SIZE}`));
+      wall.append(h, ul); box.append(wall);
     });
-    open('levels');
+    $('tally').textContent = `${Object.keys(save.won).length} of ${COUNT} collected`;
+    const mine = A.ROOMS.map((_, r) => r).filter(done), peek = $('bookPeek'); peek.textContent = '';
+    (mine.length ? mine.slice(-3) : [0, 1, 2]).forEach(r => { const im = el('img', mine.length ? '' : 'todo'); im.src = K.src(r, golden(r)); im.alt = ''; im.width = im.height = 40; peek.append(im); });
+    $('bookCount').textContent = `${mine.length} of ${K.count}`;
+    open('gallery');
+    if (here) here.scrollIntoView({ block: 'start' });
   }
+  // after a win: a chest if a room is complete, then the next picture
+  const onward = next => { const p = prizeDue(); if (p) { after = () => onward(next); openChest(p); } else next(); };
+  let after = null;
   const DO = {
-    levels: showLevels,
-    close() { $('levels').close(); },
-    next() { $('won').close(); load(level + 1); },
+    gallery() { onward(showGallery); },
+    close(b) { b.closest('dialog').close(); },
+    next() { const n = level; onward(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); load(n >= COUNT - 1 ? n : n + 1); }); },
+    chestDone() { $('chest').close(); const f = after; after = null; if (f) f(); },
+    chestBook() { const f = after; after = null; showBook(f || showGallery); },
+    closeBook() { const f = bookFrom; bookFrom = null; $('book').close(); if (f) f(); },
+    closeOne() { $('one').close(); },
     again() { $('stuck').close(); load(level); },
-    extra() { extraUsed = true; ended = 0; game.addSlot(); $('stuck').close(); }
+    skip() { save.open = Math.max(save.open, level + 1); keep(); $('stuck').close(); load(level + 1); }
   };
-  document.querySelectorAll('[data-do]').forEach(b => b.addEventListener('click', () => DO[b.dataset.do]()));
+  document.querySelectorAll('[data-do]').forEach(b => b.addEventListener('click', () => DO[b.dataset.do](b)));
   // Escape on an end-of-level dialog must not leave a dead board behind
   $('won').addEventListener('cancel', e => { e.preventDefault(); DO.next(); });
-  $('stuck').addEventListener('cancel', e => { e.preventDefault(); extraUsed ? DO.again() : DO.extra(); });
-  $('levels').addEventListener('close', () => { if (ended >= 50) load(level); });
-  $('bLevels').onclick = showLevels;
+  $('chest').addEventListener('cancel', e => { e.preventDefault(); DO.chestDone(); });
+  $('book').addEventListener('cancel', e => { e.preventDefault(); DO.closeBook(); });
+  $('bBook').onclick = () => showBook(showGallery);
+  $('stuck').addEventListener('cancel', e => { e.preventDefault(); DO.again(); });
+  // and nor must closing the gallery, or backing out of a tool, once the level is over
+  $('gallery').addEventListener('close', () => { if (ended >= 50 && game.state === 'won' && !document.querySelector('dialog[open]')) load(level); });
+  ['pick', 'shop'].forEach(id => $(id).addEventListener('close', () => { if (game.state === 'stuck' && !document.querySelector('dialog[open]')) { rescue(); open('stuck'); } }));
+  $('bGallery').onclick = showGallery;
+  $('bShop').onclick = () => { wake(); shop(); };
   $('bAgain').onclick = () => load(level);
   const showSound = () => $('bSound').setAttribute('aria-pressed', save.sound);
   $('bSound').onclick = () => { save.sound = !save.sound; keep(); showSound(); wake(); };
@@ -357,7 +685,8 @@
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden && ac) ac.suspend(); else if (ac && save.sound) ac.resume(); });
   if (document.fonts) document.fonts.load('800 20px "Cabinet Grotesk"');
-  load(Math.min(save.level, PICTURES.length - 1));
+  const asked = +(new URLSearchParams(location.search).get('level') || 0);   // ?level=57 opens a level directly, for checking
+  load(asked >= 1 && asked <= COUNT ? asked - 1 : save.level);
   requestAnimationFrame(frame);
-  self.SandSorcerer = { load, send, tick, draw, get game() { return game; } };   // for testing from the console
+  self.SandSorcerer = { load, send, tick, draw, use, shop, showGallery, showBook, get save() { return save; }, get game() { return game; } };   // for testing from the console
 })();
