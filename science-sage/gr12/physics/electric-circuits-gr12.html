@@ -221,6 +221,7 @@
       V<sub>lost</sub> = Ir = 2×0.5 = <strong>1 V</strong><br>
       Check: 11 + 1 = 12 V = ε ✓
     </div>
+    <p>R and r share the emf in the ratio of their resistances. If R = 3r, the terminal PD is ¾ of the emf.</p>
 
     <h2>Kirchhoff's Current Law (KCL)</h2>
     <p><strong style="color:#93c5fd">KCL:</strong> The sum of all currents entering a junction equals the sum of all currents leaving that junction. (Conservation of charge.)</p>
@@ -255,6 +256,7 @@
     <p>Power delivered by the EMF source: P<sub>total</sub> = εI<br>
     Power dissipated externally: P<sub>ext</sub> = V<sub>terminal</sub> × I = I²R<br>
     Power dissipated internally: P<sub>int</sub> = I²r</p>
+    <p><strong>Efficiency</strong> = useful power ÷ total power × 100 = V<sub>terminal</sub> ÷ ε × 100. A 9 V battery with a terminal PD of 7.2 V is 80% efficient.</p>
 
     <h2>Worked Example 2 — Finding Internal Resistance from Data</h2>
     <div class="callout">
@@ -276,6 +278,7 @@
       Gradient = (10 − 12) ÷ (4 − 0) = −0.5, so r = 0.5 Ω.<br>
       For a terminal PD of 9 V: 9 = 12 − 0.5I, so I = 6 A.
     </div>
+    <p><strong>Short circuit:</strong> where the graph meets the current axis, V = 0. This is the short-circuit current, I = ε ÷ r, when the terminals are joined by a wire with almost no resistance. If r is small, this current is very large. The battery and wires become hot and can start a fire.</p>
 
     <h2>Worked Example 3: Two sets of readings</h2>
     <div class="callout">
@@ -287,6 +290,31 @@
       Both equal ε, so 10 + 2r = 8 + 4r. This gives r = 1 Ω.<br>
       ε = 10 + 2(1) = 12 V. Check: 8 + 4(1) = 12 V.
     </div>
+    <p><strong>Worked example with a switch:</strong> R₁ is in series with R₂, which is parallel to the branch with R₃ and switch S.</p>
+    <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 460 290" style="width:100%;height:auto;display:block" role="img" aria-label="Circuit: a 16 volt battery with internal resistance 1 ohm, a 3 ohm resistor R1 in series with R2 of 12 ohm in parallel with a branch that holds R3 of 6 ohm and switch S" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <path d="M206 235 L40 235 L40 60 L90 60 M150 60 L230 60 M230 60 L230 130 L262 130 M322 130 L334 130 M368 130 L400 130 L400 60 M230 60 L270 60 M330 60 L420 60 L420 235 L252 235" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="90" y="50" width="60" height="20" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="120" y="43" text-anchor="middle">R₁ = 3 Ω</text>
+        <rect x="270" y="50" width="60" height="20" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="300" y="43" text-anchor="middle">R₂ = 12 Ω</text>
+        <rect x="262" y="120" width="60" height="20" rx="2" fill="#64748b" stroke="currentColor" stroke-width="2"/>
+        <text x="292" y="113" text-anchor="middle">R₃ = 6 Ω</text>
+        <circle cx="337" cy="130" r="3.5" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+        <circle cx="366" cy="130" r="3.5" fill="currentColor" stroke="currentColor" stroke-width="2"/>
+        <line x1="337" y1="130" x2="362.0" y2="114.0" stroke="currentColor" stroke-width="2"/>
+        <text x="352" y="104" text-anchor="middle">S</text>
+        <line x1="206" y1="212" x2="206.0" y2="258.0" stroke="currentColor" stroke-width="2"/>
+        <line x1="214" y1="224" x2="214.0" y2="246.0" stroke="currentColor" stroke-width="5"/>
+        <path d="M214 235 L252 235" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="210" y="278" text-anchor="middle">ε = 16 V, r = 1 Ω</text>
+      </svg>
+    </div>
+    <ul>
+      <li><strong>S open:</strong> I = 16 ÷ (3 + 12 + 1) = 1 A and V = 16 − 1(1) = 15 V.</li>
+      <li><strong>S closed:</strong> the parallel part is 4 Ω, so I = 16 ÷ (3 + 4 + 1) = 2 A and V = 16 − 2(1) = 14 V.</li>
+      <li>The parallel part then gets 2 × 4 = 8 V, so the power in R₂ is 8² ÷ 12 = 5.33 W.</li>
+    </ul>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Multi-branch Kirchhoff Analysis</div>

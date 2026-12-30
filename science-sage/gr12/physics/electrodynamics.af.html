@@ -242,6 +242,7 @@
       </tbody>
     </table>
     <p>Maksimum EMK vind plaas wanneer die spoelvlak <strong>parallel</strong> aan die magnetiese veld is (tempo van vloedverandering is die grootste). EMK = 0 wanneer die spoel loodreg op B is (vloed is by 'n maksimum, tempo van verandering = 0).</p>
+    <p>Elke sleepring bly met dieselfde punt van die spoel en dieselfde borsel verbind, dus verander die stroom in die eksterne stroombaan elke halwe draai van rigting.</p>
 
     <h2>Gelykstroomgenerator</h2>
     <p>'n <strong style="color:#93c5fd">Gelykstroomgenerator</strong> gebruik 'n <strong style="color:#93c5fd">kommutator</strong> (gesplete ring) in plaas van sleepringe. Die kommutator keer die verbindings na die eksterne stroombaan elke halfdraai om, sodat die uitset altyd in dieselfde rigting is (gelykgerigte/polsende gelykstroom).</p>
@@ -256,6 +257,7 @@
       <li>By aanvang: terug-EMK = 0 → groot stroom word getrek. Teen volle spoed: terug-EMK ≈ V<sub>toevoer</sub> → klein stroom word getrek</li>
     </ul>
     <div class="key-fact">Terug-EMK neem toe soos die motorspoed toeneem, wat die stroom wat getrek word verminder en voorkom dat die motor teen volle spoed oorverhit.</div>
+    <p><strong>Meer as KABV.</strong> <strong>Motorvoorbeeld:</strong> 'n 24 V-motor trek 3 A teen volle spoed en sy terug-EMK is 18 V. Spoelweerstand = (24 − 18) ÷ 3 = 2 Ω. Stroom met aanskakeling = 24 ÷ 2 = 12 A. Meganiese drywing = 18 × 3 = 54 W, insetdrywing = 24 × 3 = 72 W, dus is die doeltreffendheid 75%.</p>
 
     <h2>RMS-waardes</h2>
     <p>Wisselstroomspanning en -stroom verander voortdurend. Die <strong style="color:#93c5fd">RMS (wortel-gemiddelde-kwadraat)</strong>-waarde is die effektiewe gelykstroom-ekwivalent — dit lewer dieselfde drywing as 'n gelykstroom-stroombaan.</p>
@@ -264,6 +266,34 @@
       I<sub>rms</sub> = I<sub>piek</sub> / √2 &nbsp;&nbsp; ≈ 0,707 × I<sub>piek</sub>
     </div>
     <p>Suid-Afrikaanse kragnettoevoer: V<sub>rms</sub> = 230 V → V<sub>piek</sub> = 230 × √2 ≈ 325 V.</p>
+    <p><strong>Meer as KABV.</strong> <strong>Generatorvoorbeeld:</strong> 'n spoel het 100 windings en 'n oppervlakte van 0,04 m². Dit draai 25 keer per sekonde in 'n veld van 0,2 T.</p>
+    <ul>
+      <li>ω = 2πf = 2π(25) = 157 rad·s⁻¹</li>
+      <li>EMK<sub>maks</sub> = NBAω = 100 × 0,2 × 0,04 × 157 = 126 V</li>
+      <li>By θ = 60° is die emk 126 × sin 60° = 109 V.</li>
+      <li>V<sub>rms</sub> = 126 ÷ √2 = 89 V</li>
+      <li>Een siklus duur T = 1 ÷ f = 0,04 s.</li>
+    </ul>
+    <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
+      <svg viewBox="0 0 440 260" style="width:100%;height:auto;display:block" role="img" aria-label="Sinusgrafiek van emk teen tyd met pieke by plus en minus 126 volt en 'n periode van 0,04 sekondes" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
+        <line x1="70" y1="130" x2="402.8" y2="130.0" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(410 130) rotate(0)"/>
+        <line x1="70" y1="225" x2="70.0" y2="35.2" stroke="currentColor" stroke-width="2"/><path d="M0 0 L-8.399999999999999 -4.199999999999999 L-8.399999999999999 4.199999999999999 Z" fill="currentColor" transform="translate(70 28) rotate(-90)"/>
+        <line x1="70" y1="50" x2="145.0" y2="50.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="70" y1="210" x2="295.0" y2="210.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+        <path d="M70.0 130.0 L73.8 123.7 L77.5 117.5 L81.3 111.3 L85.0 105.3 L88.8 99.4 L92.5 93.7 L96.3 88.2 L100.0 83.0 L103.8 78.0 L107.5 73.4 L111.3 69.2 L115.0 65.3 L118.8 61.8 L122.5 58.7 L126.3 56.1 L130.0 53.9 L133.8 52.2 L137.5 51.0 L141.3 50.2 L145.0 50.0 L148.8 50.2 L152.5 51.0 L156.3 52.2 L160.0 53.9 L163.8 56.1 L167.5 58.7 L171.3 61.8 L175.0 65.3 L178.8 69.2 L182.5 73.4 L186.3 78.0 L190.0 83.0 L193.8 88.2 L197.5 93.7 L201.3 99.4 L205.0 105.3 L208.8 111.3 L212.5 117.5 L216.3 123.7 L220.0 130.0 L223.8 136.3 L227.5 142.5 L231.3 148.7 L235.0 154.7 L238.8 160.6 L242.5 166.3 L246.3 171.8 L250.0 177.0 L253.8 182.0 L257.5 186.6 L261.3 190.8 L265.0 194.7 L268.8 198.2 L272.5 201.3 L276.3 203.9 L280.0 206.1 L283.8 207.8 L287.5 209.0 L291.3 209.8 L295.0 210.0 L298.8 209.8 L302.5 209.0 L306.3 207.8 L310.0 206.1 L313.8 203.9 L317.5 201.3 L321.3 198.2 L325.0 194.7 L328.8 190.8 L332.5 186.6 L336.3 182.0 L340.0 177.0 L343.8 171.8 L347.5 166.3 L351.3 160.6 L355.0 154.7 L358.8 148.7 L362.5 142.5 L366.3 136.3 L370.0 130.0" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <text x="62" y="55" text-anchor="end">+126</text>
+        <text x="62" y="215" text-anchor="end">−126</text>
+        <text x="62" y="135" text-anchor="end">0</text>
+        <text x="78" y="24">emk (V)</text>
+        <text x="410" y="120" text-anchor="end">t (s)</text>
+        <text x="198" y="149" text-anchor="middle">0,02</text>
+        <text x="376" y="149">0,04</text>
+        <line x1="370" y1="125" x2="370.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+        <line x1="230" y1="240" x2="78.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/><path d="M0 0 L-7 -3.5 L-7 3.5 Z" fill="currentColor" transform="translate(72 240) rotate(180)"/>
+        <line x1="210" y1="240" x2="362.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/><path d="M0 0 L-7 -3.5 L-7 3.5 Z" fill="currentColor" transform="translate(368 240) rotate(0)"/>
+        <text x="220" y="256" text-anchor="middle">een periode, T</text>
+      </svg>
+    </div>
 
     <h2>Drywing in Wisselstroom-stroombane</h2>
     <div class="formula">
@@ -278,6 +308,7 @@
       I<sub>piek</sub> = 8 × √2 = <strong>11,3 A</strong><br>
       P = V<sub>rms</sub> × I<sub>rms</sub> = 230 × 8 = <strong>1840 W = 1,84 kW</strong>
     </div>
+    <p>Drywing hang van I² af, dus is dit 'n maksimum by die positiewe piek en weer by die negatiewe piek. Dit is twee keer in elke siklus.</p>
 
     <h2>Transformators</h2>
     <p>'n <strong style="color:#93c5fd">Transformator</strong> gebruik elektromagnetiese induksie om wisselstroomspanning te verander (te transformeer). Dit bestaan uit 'n primêre spoel en 'n sekondêre spoel wat op 'n gedeelde ysterkern gewikkel is.</p>
@@ -290,6 +321,8 @@
       <li><strong style="color:#93c5fd">Afgaande transformator:</strong> N<sub>s</sub> &lt; N<sub>p</sub> → V<sub>s</sub> &lt; V<sub>p</sub> (spanning neem af, stroom neem toe)</li>
     </ul>
     <div class="key-fact">Transformators werk slegs met wisselstroom — gelykstroom kan geen EMK in die sekondêre spoel induseer nie, omdat gelykstroom geen veranderende vloed produseer nie.</div>
+    <p><strong>Transformatorvoorbeeld:</strong> 'n ideale transformator het 1 200 primêre windings en 60 sekondêre windings, en 'n primêre spanning van 240 V. V<sub>s</sub> = 240 × 60 ÷ 1 200 = 12 V. As die sekondêre stroom 5 A is, is die drywing 60 W, dus is I<sub>p</sub> = 60 ÷ 240 = 0,25 A.</p>
+    <p><strong>Meer as KABV.</strong> Werklike transformators verloor 'n deel van die energie as hitte. Doeltreffendheid = P<sub>uit</sub> ÷ P<sub>in</sub> × 100. As 400 W ingaan en 368 W uitkom, gaan 32 W verlore en is die doeltreffendheid 92%. Die hitte in die spoele hang van I² af, dus neem dit vinnig toe as die stroom groter word.</p>
 
     <h2>Waarom Wisselstroom vir Kragoordrag</h2>
     <p>Drywing word oorgedra teen <strong>hoë spanning en lae stroom</strong> om weerstandsverliese te verminder (P<sub>verlies</sub> = I²R). Transformators verhoog die spanning vir oordrag en verlaag dit weer vir huishoudelike gebruik — maar transformators werk slegs met wisselstroom. Dit is waarom wisselstroom die wêreldwye standaard vir kragnetelektrisiteit is.</p>
@@ -479,7 +512,7 @@
     <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Druk Werkboek</button>
     <div class="wb-intro">Wys alle formules, vervangings en eenhede. Vir transformatorprobleme, dui aan of dit 'n opgaande of 'n afgaande transformator is en motiveer.</div>
     <div class="wb-q">
-      <div class="wb-qnum">Vraag 1 — Ontleding van Wisselstroomgenerator (7 punte)</div>
+      <div class="wb-qnum">Vraag 1 — Ontleding van Wisselstroomgenerator (7 punte) · Meer as KABV</div>
       <div class="wb-qtext">'n Wisselstroomgenerator het 'n spoel van 80 windings, oppervlakte 0,05 m², wat teen 50 omw·s⁻¹ draai in 'n uniforme magnetiese veld van 0,3 T. (a) Skakel die rotasiespoed om na hoeksnelheid ω in rad·s⁻¹. (b) Bereken die piek-EMK. (c) Skryf die vergelyking vir EMK as 'n funksie van tyd. (d) Bereken die EMK wanneer θ = 30°. (e) By watter hoek is die EMK nul? Verduidelik fisies waarom dit so is. (f) Bereken V<sub>rms</sub>. (g) Skets die EMK-teenoor-tyd-grafiek vir een volle omwenteling, en merk piekwaardes en periode.</div>
     <details class="wb-memo"><summary>Wys memorandum</summary><div class="wb-memo-body">(a) ω = 2πf = 2π(50) = 314 rad·s⁻¹<br>(b) ε<sub>maks</sub> = NBAω = 80(0,3)(0,05)(314) = 377 V<br>(c) ε = 377 sin(314t)<br>(d) ε = 377 sin 30° = 188,5 V<br>(e) By 0° en 180°, wanneer die vlak van die spoel loodreg op die veld is: die sye beweeg parallel aan die veldlyne, dus verander die vloed (hoewel maksimum) nie.<br>(f) V<sub>wgk</sub> = 377/√2 = 267 V<br>(g) ’n Sinuskurwe met pieke by +377 V en −377 V en ’n periode van 0,02 s.</div></details></div>
     <div class="wb-q">
@@ -491,18 +524,18 @@
       <div class="wb-qtext">'n 60 W-gloeilamp word aan 'n 230 V (rms) wisselstroomtoevoer gekoppel. (a) Bereken die rms-stroom deur die lamp. (b) Bereken die weerstand van die lampfilament terwyl dit werk. (c) Bereken die piekstroom. (d) Bereken die piekspanning. (e) As die kragnetfrekwensie 50 Hz is, hoeveel keer per sekonde bereik die oombliklike drywing sy maksimumwaarde? Verduidelik.</div>
     <details class="wb-memo"><summary>Wys memorandum</summary><div class="wb-memo-body">(a) I<sub>wgk</sub> = P/V<sub>wgk</sub> = 60/230 = 0,26 A<br>(b) R = V²/P = 230²/60 = 882 Ω<br>(c) I<sub>maks</sub> = √2 × 0,26 = 0,37 A<br>(d) V<sub>maks</sub> = √2 × 230 = 325 V<br>(e) 100 keer per sekonde: drywing ∝ I², wat ’n maksimum is by beide die positiewe en die negatiewe piek van elke siklus (2 × 50).</div></details></div>
     <div class="wb-q">
-      <div class="wb-qnum">Vraag 4 — Motor en Terug-EMK (5 punte)</div>
+      <div class="wb-qnum">Vraag 4 — Motor en Terug-EMK (5 punte) · Meer as KABV</div>
       <div class="wb-qtext">'n Elektriese motor word aan 'n 120 V-toevoer gekoppel. Teen volle werkspoed trek dit 2 A en die terug-EMK is 110 V. (a) Bereken die weerstand van die motorspoel. (b) Bereken die stroom by aanvang (terug-EMK = 0). (c) Verduidelik waarom die motor baie meer stroom trek wanneer dit begin as wanneer dit teen volle spoed loop. (d) Bereken die drywing wat teen volle spoed na meganiese energie omgeskakel word. (e) Bereken die doeltreffendheid van die motor teen volle spoed (toevoerdrywing teenoor meganiese uitsetdrywing).</div>
     <details class="wb-memo"><summary>Wys memorandum</summary><div class="wb-memo-body">(a) R = (120 − 110)/2 = 5 Ω<br>(b) I = 120/5 = 24 A<br>(c) By aanskakeling draai die spoel nie, dus is daar geen teen-emk wat die toevoer teenwerk nie; die volle 120 V dryf stroom deur die klein spoelweerstand. Soos die motor versnel, neem die teen-emk toe en verminder die stroom.<br>(d) P<sub>meg</sub> = ε<sub>teen</sub> × I = 110 × 2 = 220 W<br>(e) Inset = 120 × 2 = 240 W; doeltreffendheid = 220/240 = 91,7%</div></details></div>
     <div class="wb-q">
-      <div class="wb-qnum">Vraag 5 — Transformatordoeltreffendheid uit Toetsdata (7 punte)</div>
+      <div class="wb-qnum">Vraag 5 — Transformatordoeltreffendheid uit Toetsdata (7 punte) · Meer as KABV</div>
       <div class="wb-qtext">'n Transformator met 'n primêre spoel van 2000 windings word op die werkbank getoets. Die primêre spanning word konstant by 220 V gehou en die sekondêre spanning bly deurgaans 11 V. Die sekondêre word om die beurt aan drie verskillende laste gekoppel, en die strome word gemeet:
       <table class="symbols-table" style="margin:10px 0">
         <thead><tr><th>Proef</th><th>I<sub>p</sub> (A)</th><th>I<sub>s</sub> (A)</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>0.50</td><td>9.5</td></tr>
-          <tr><td>2</td><td>1.00</td><td>19.0</td></tr>
-          <tr><td>3</td><td>1.50</td><td>28.4</td></tr>
+          <tr><td>1</td><td>0,50</td><td>9,5</td></tr>
+          <tr><td>2</td><td>1,00</td><td>19,0</td></tr>
+          <tr><td>3</td><td>1,50</td><td>28,4</td></tr>
         </tbody>
       </table>
       (a) Bereken die aantal sekondêre windings N<sub>s</sub>, deur die windingsverhouding N<sub>p</sub>/N<sub>s</sub> = V<sub>p</sub>/V<sub>s</sub> te gebruik.<br>
