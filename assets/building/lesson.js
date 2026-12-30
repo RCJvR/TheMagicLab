@@ -24,7 +24,8 @@ ${ex.on.split(' ').map((n, i) => `<image class="it" href="${ST(n)}" x="${22 + i 
 }
 /* Beside a worked example the board belongs to that example: its own drawing, step by step (examples-maths-9.js), or its title on a clear board. */
 function board(x, own, w) {
-  const M = R.kit.maths || { t: (x, y, s, z = 20, f = R.kit.CREAM) => R.kit.t(x, y, String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), z, f) }, SUN = R.kit.SUN, f = own && own[x.at], d = f && f(x.step);
+  const M = R.kit.maths || { t: (x, y, s, z = 20, f = R.kit.CREAM) => R.kit.t(x, y, String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), z, f) }, SUN = R.kit.SUN, f = own && own[x.at], d = f && f(x.step), e = x.key && R.examples && R.examples[x.key];
+  if (e) return e(w === W.af); // Science: at the end of exhibits-8.js and -9.js
   if (d) return [(typeof x.at === 'string' ? '' : R.kit.code.rr(8, 8, 30, 30, SUN, 5) + M.t(23, 30, x.step + 1, 21, R.kit.INK)) + d[0], d[1], d[2]];
   const L = ['']; x.title.split(' ').forEach(s => { const k = L.length - 1; if (L[k] && (L[k] + ' ' + s).length > 21) L.push(s); else L[k] += (L[k] ? ' ' : '') + s; });
   const z = Math.min(30, 190 / L.length), y = 162 - (L.length - 1) * z * .62;

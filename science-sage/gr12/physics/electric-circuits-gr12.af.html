@@ -215,7 +215,7 @@
       V<sub>terminaal</sub> = IR = ε − Ir
     </div>
     <div class="callout">
-      <strong>Uitgewerkte Voorbeeld 1:</strong> 'n Battery het EMK = 12 V en interne weerstand r = 0,5 Ω. Dit word aan 'n eksterne weerstand R = 5,5 Ω gekoppel. Vind I, V<sub>terminaal</sub>, en V<sub>verlore</sub>.<br><br>
+      <strong data-ex="circ1">Uitgewerkte Voorbeeld 1:</strong> 'n Battery het EMK = 12 V en interne weerstand r = 0,5 Ω. Dit word aan 'n eksterne weerstand R = 5,5 Ω gekoppel. Vind I, V<sub>terminaal</sub>, en V<sub>verlore</sub>.<br><br>
       I = ε/(R+r) = 12/(5,5+0,5) = 12/6 = <strong>2 A</strong><br>
       V<sub>terminaal</sub> = IR = 2×5,5 = <strong>11 V</strong><br>
       V<sub>verlore</sub> = Ir = 2×0,5 = <strong>1 V</strong><br>
@@ -258,7 +258,7 @@
     Drywing wat intern gedissipeer word: P<sub>int</sub> = I²r</p>
     <p><strong>Doeltreffendheid</strong> = nuttige drywing ÷ totale drywing × 100 = V<sub>terminaal</sub> ÷ ε × 100. 'n 9 V-battery met 'n terminale PV van 7,2 V is 80% doeltreffend.</p>
 
-    <h2>Uitgewerkte Voorbeeld 2 — Interne Weerstand Bepaal vanaf Data</h2>
+    <h2 data-ex="circ2">Uitgewerkte Voorbeeld 2 — Interne Weerstand Bepaal vanaf Data</h2>
     <div class="callout">
       <strong>Probleem:</strong> 'n Voltmeter oor 'n battery lees 25,5 V wanneer geen stroom vloei nie. Wanneer die battery 'n stroom van 3 A deur 'n 8 Ω-weerstand dryf, is die terminale PV 24 V. Vind ε en r.<br><br>
       V<sub>terminaal</sub> = IR → 24 = 3×8 ✓ (konsekwent)<br>
@@ -274,13 +274,13 @@
     </ul>
     <svg style="display:block;width:100%;max-width:340px;height:auto;margin:12px 0" viewBox="0 0 340 220" role="img" aria-label="Grafiek van terminale PV teenoor stroom: 'n reguit lyn vanaf 12 V by 0 A deur 10 V by 4 A"><path d="M50 15V180H325" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 45L290 105" stroke="#3b82f6" stroke-width="3"/><path d="M50 85H210V180" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 4"/><circle cx="50" cy="45" r="4" fill="#e07b1a"/><circle cx="210" cy="85" r="4" fill="#e07b1a"/><g font-family="inherit" font-size="14" fill="currentColor"><text x="22" y="50">12</text><text x="22" y="90">10</text><text x="34" y="195">0</text><text x="206" y="197">4</text><text x="8" y="14">V (V)</text><text x="285" y="197">I (A)</text><text x="62" y="38">emk</text></g></svg>
     <div class="callout">
-      <strong>Voorbeeld:</strong> die y-afsnit is 12 V, dus is ε = 12 V.<br>
+      <strong data-ex="circ3">Voorbeeld:</strong> die y-afsnit is 12 V, dus is ε = 12 V.<br>
       Gradiënt = (10 − 12) ÷ (4 − 0) = −0,5, dus is r = 0,5 Ω.<br>
       Vir 'n terminale PV van 9 V: 9 = 12 − 0,5I, dus is I = 6 A.
     </div>
     <p><strong>Kortsluiting:</strong> waar die grafiek die stroom-as ontmoet, is V = 0. Dit is die kortsluitstroom, I = ε ÷ r, wanneer die pole met 'n draad met byna geen weerstand verbind word. As r klein is, is hierdie stroom baie groot. Die battery en drade word warm en kan 'n brand veroorsaak.</p>
 
-    <h2>Uitgewerkte Voorbeeld 3: Twee stelle lesings</h2>
+    <h2 data-ex="circ4">Uitgewerkte Voorbeeld 3: Twee stelle lesings</h2>
     <div class="callout">
       <strong>Probleem:</strong> 'n Battery lewer 2 A deur 'n 5 Ω-weerstand en 4 A deur 'n 2 Ω-weerstand. Bepaal ε en r.<br>
       <br>
@@ -290,7 +290,7 @@
       Albei is gelyk aan ε, dus 10 + 2r = 8 + 4r. Dit gee r = 1 Ω.<br>
       ε = 10 + 2(1) = 12 V. Toets: 8 + 4(1) = 12 V.
     </div>
-    <p><strong>Uitgewerkte voorbeeld met 'n skakelaar:</strong> R₁ is in serie met R₂, wat parallel is met die tak met R₃ en skakelaar S.</p>
+    <p><strong data-ex="switch12">Uitgewerkte voorbeeld met 'n skakelaar:</strong> R₁ is in serie met R₂, wat parallel is met die tak met R₃ en skakelaar S.</p>
     <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
       <svg viewBox="0 0 460 290" style="width:100%;height:auto;display:block" role="img" aria-label="Stroombaan: 'n 16 volt-battery met interne weerstand 1 ohm, 'n weerstand R1 van 3 ohm in serie met R2 van 12 ohm parallel met 'n tak met R3 van 6 ohm en skakelaar S" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
         <path d="M206 235 L40 235 L40 60 L90 60 M150 60 L230 60 M230 60 L230 130 L262 130 M322 130 L334 130 M368 130 L400 130 L400 60 M230 60 L270 60 M330 60 L420 60 L420 235 L252 235" fill="none" stroke="currentColor" stroke-width="2"/>

@@ -167,13 +167,13 @@ let drawnIn = '', shownEx = null;
 let reading = -1; // with every part shown: the part that has been scrolled to
 /* In Science a worked example is often one block among the explanation, so the picture side follows the block on the screen: from its first line to the end of its working. */
 const EXAMPLE = /^((?:worked|uitgewerkte)\s+(?:\p{L}+\s+)?(?:examples?|\p{L}*voorbeelde?)|example|voorbeeld)(\s+\d+)?(?!\p{L})/iu, HEAD = 'h1,h2,h3,h4';
-let examples = null;
+let examples = null, picked = null; // picked: the example pointed at or tapped, until the page scrolls
 function findExamples() {
   const box = parts[0] && parts[0].nodes.length && parts[0].panel.el, found = []; examples = []; if (!box) return;
   const push = (el, h) => { if (!found.some(x => x.el.contains(el) || el.contains(x.el))) found.push({ el, h }); };
   $$('.example-box', box).forEach(e => push(e, $('.example-box-title,' + HEAD + ',strong', e)));
   $$('strong,b,' + HEAD, box).forEach(h => {
-    const t = plain(h.textContent), k = t.match(EXAMPLE), H = h.matches(HEAD); if (!k || h.closest('.ml-check')) return;
+    const t = plain(h.textContent), k = t.match(EXAMPLE) || h.dataset.ex, H = h.matches(HEAD); if (!k || h.closest('.ml-check')) return;
     push(h.closest('.callout,li') || (H ? h : h.closest('p,div')), h);
   });
   found.sort((a, b) => a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1).forEach(({ el, h }, at) => {
@@ -188,9 +188,9 @@ function findExamples() {
 }
 function onScreen() {
   if (!examples || root.classList.contains('mlp-wide')) return null;
-  const small = innerWidth <= 820, a = small ? po.getBoundingClientRect().bottom : po.getBoundingClientRect().top, b = foot.getBoundingClientRect().top || innerHeight, line = a + (b - a) * .45, min = Math.min(56, (b - a) / 4);
+  const small = innerWidth <= 820, a = small ? po.getBoundingClientRect().bottom : po.getBoundingClientRect().top, b = foot.getBoundingClientRect().top || innerHeight, far = root.scrollHeight - innerHeight, line = a + (b - a) * (far > 8 ? .2 + .65 * Math.max(0, Math.min(1, scrollY / far)) : .45), min = Math.min(56, (b - a) / 4);
   const seen = examples.map(x => { const r = x.nodes.map(n => n.getBoundingClientRect()).filter(r => r.height); if (!r.length) return null; const t = Math.min(...r.map(q => q.top)), e = Math.max(...r.map(q => q.bottom)); return Math.min(e, b) - Math.max(t, a) >= Math.min(min, e - t) ? { x, t } : null; }).filter(Boolean);
-  const y = seen.filter(q => q.t <= line).pop() || seen[0]; return y && y.x.key !== 'keep' ? y.x : null;
+  const y = seen.find(q => q.x === picked) || seen.filter(q => q.t <= line).pop() || seen[0]; return y && y.x.key !== 'keep' ? y.x : null;
 }
 function example() {
   if (examples) return onScreen();
@@ -346,7 +346,7 @@ function frame() {
       if (k !== reading) { reading = k; paint(); }
     }, { capture: true, passive: true });
   }
-  if (m[1] === 'science-sage') { const look = () => { if (!ready || !examples || !parts.length || !stage) return; const x = onScreen(); if (x !== shownEx) paint(); }; addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); if (window.ResizeObserver) new ResizeObserver(look).observe(document.body); document.addEventListener('click', () => { setTimeout(look, 60); setTimeout(look, 450); }); } // a click can open a folded block
+  if (m[1] === 'science-sage') { const look = () => { if (!ready || !examples || !parts.length || !stage) return; const x = onScreen(); if (x !== shownEx) paint(); }; addEventListener('scroll', () => { picked = null; look(); }, { passive: true }); ['pointerover', 'pointerup'].forEach(n => document.addEventListener(n, e => { const x = (examples || []).find(x => x.nodes.some(n => n.contains(e.target))); if (x && x !== picked) { picked = x; look(); } })); addEventListener('resize', look); if (window.ResizeObserver) new ResizeObserver(look).observe(document.body); document.addEventListener('click', () => { setTimeout(look, 60); setTimeout(look, 450); }); } // a click can open a folded block
   document.addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !co.contains(e.target)) shut(); if (root.classList.contains('mlp-drawer') && !e.target.closest('#sidebar,#lessonSidebar')) drawer(false); });
   onkey = e => {
     if (e.key === 'Escape') { if (!menu.hidden || root.classList.contains('mlp-drawer')) e.stopImmediatePropagation(); shut(true); drawer(false); return; }

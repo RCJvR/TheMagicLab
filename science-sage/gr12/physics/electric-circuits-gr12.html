@@ -215,7 +215,7 @@
       V<sub>terminal</sub> = IR = ε − Ir
     </div>
     <div class="callout">
-      <strong>Worked Example 1:</strong> A battery has EMF = 12 V and internal resistance r = 0.5 Ω. It is connected to an external resistor R = 5.5 Ω. Find I, V<sub>terminal</sub>, and V<sub>lost</sub>.<br><br>
+      <strong data-ex="circ1">Worked Example 1:</strong> A battery has EMF = 12 V and internal resistance r = 0.5 Ω. It is connected to an external resistor R = 5.5 Ω. Find I, V<sub>terminal</sub>, and V<sub>lost</sub>.<br><br>
       I = ε/(R+r) = 12/(5.5+0.5) = 12/6 = <strong>2 A</strong><br>
       V<sub>terminal</sub> = IR = 2×5.5 = <strong>11 V</strong><br>
       V<sub>lost</sub> = Ir = 2×0.5 = <strong>1 V</strong><br>
@@ -258,7 +258,7 @@
     Power dissipated internally: P<sub>int</sub> = I²r</p>
     <p><strong>Efficiency</strong> = useful power ÷ total power × 100 = V<sub>terminal</sub> ÷ ε × 100. A 9 V battery with a terminal PD of 7.2 V is 80% efficient.</p>
 
-    <h2>Worked Example 2 — Finding Internal Resistance from Data</h2>
+    <h2 data-ex="circ2">Worked Example 2 — Finding Internal Resistance from Data</h2>
     <div class="callout">
       <strong>Problem:</strong> A voltmeter across a battery reads 25.5 V when no current flows. When the battery drives a current of 3 A through an 8 Ω resistor, the terminal PD is 24 V. Find ε and r.<br><br>
       V<sub>terminal</sub> = IR → 24 = 3×8 ✓ (consistent)<br>
@@ -274,13 +274,13 @@
     </ul>
     <svg style="display:block;width:100%;max-width:340px;height:auto;margin:12px 0" viewBox="0 0 340 220" role="img" aria-label="Graph of terminal PD against current: a straight line from 12 V at 0 A through 10 V at 4 A"><path d="M50 15V180H325" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 45L290 105" stroke="#3b82f6" stroke-width="3"/><path d="M50 85H210V180" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-dasharray="4 4"/><circle cx="50" cy="45" r="4" fill="#e07b1a"/><circle cx="210" cy="85" r="4" fill="#e07b1a"/><g font-family="inherit" font-size="14" fill="currentColor"><text x="22" y="50">12</text><text x="22" y="90">10</text><text x="34" y="195">0</text><text x="206" y="197">4</text><text x="8" y="14">V (V)</text><text x="285" y="197">I (A)</text><text x="62" y="38">emf</text></g></svg>
     <div class="callout">
-      <strong>Example:</strong> the y-intercept is 12 V, so ε = 12 V.<br>
+      <strong data-ex="circ3">Example:</strong> the y-intercept is 12 V, so ε = 12 V.<br>
       Gradient = (10 − 12) ÷ (4 − 0) = −0.5, so r = 0.5 Ω.<br>
       For a terminal PD of 9 V: 9 = 12 − 0.5I, so I = 6 A.
     </div>
     <p><strong>Short circuit:</strong> where the graph meets the current axis, V = 0. This is the short-circuit current, I = ε ÷ r, when the terminals are joined by a wire with almost no resistance. If r is small, this current is very large. The battery and wires become hot and can start a fire.</p>
 
-    <h2>Worked Example 3: Two sets of readings</h2>
+    <h2 data-ex="circ4">Worked Example 3: Two sets of readings</h2>
     <div class="callout">
       <strong>Problem:</strong> A battery gives 2 A through a 5 Ω resistor and 4 A through a 2 Ω resistor. Find ε and r.<br>
       <br>
@@ -290,7 +290,7 @@
       Both equal ε, so 10 + 2r = 8 + 4r. This gives r = 1 Ω.<br>
       ε = 10 + 2(1) = 12 V. Check: 8 + 4(1) = 12 V.
     </div>
-    <p><strong>Worked example with a switch:</strong> R₁ is in series with R₂, which is parallel to the branch with R₃ and switch S.</p>
+    <p><strong data-ex="switch12">Worked example with a switch:</strong> R₁ is in series with R₂, which is parallel to the branch with R₃ and switch S.</p>
     <div style="max-width:480px;margin:16px auto;color:rgba(210,218,245,.85)">
       <svg viewBox="0 0 460 290" style="width:100%;height:auto;display:block" role="img" aria-label="Circuit: a 16 volt battery with internal resistance 1 ohm, a 3 ohm resistor R1 in series with R2 of 12 ohm in parallel with a branch that holds R3 of 6 ohm and switch S" font-family="Cabinet Grotesk, sans-serif" font-size="14" fill="currentColor">
         <path d="M206 235 L40 235 L40 60 L90 60 M150 60 L230 60 M230 60 L230 130 L262 130 M322 130 L334 130 M368 130 L400 130 L400 60 M230 60 L270 60 M330 60 L420 60 L420 235 L252 235" fill="none" stroke="currentColor" stroke-width="2"/>

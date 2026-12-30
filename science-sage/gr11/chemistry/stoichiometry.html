@@ -296,7 +296,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <div class="callout">
       <strong>Unit conversion reminder:</strong> 1 L = 1 000 cm³ = 1 000 mL. Titration volumes are usually given in cm³ — divide by 1 000 to get litres before using n = cV. For example, 25.00 cm³ = 0.02500 L.
     </div>
-    <p><strong>Example:</strong> to make 500 cm³ of 0.2 mol·L⁻¹ KOH you need 0.1 mol, which is 0.1 × 56 = 5.6 g.</p>
+    <p><strong data-ex="std">Example:</strong> to make 500 cm³ of 0.2 mol·L⁻¹ KOH you need 0.1 mol, which is 0.1 × 56 = 5.6 g.</p>
 
     <!-- ─── Titration ─── -->
     <h2>Volumetric Analysis — Titration</h2>
@@ -331,13 +331,13 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     </ul>
 
     <div class="callout">
-      <strong>Worked Example — Finding concentration by titration:</strong><br><br>
+      <strong data-ex="titnaoh">Worked Example — Finding concentration by titration:</strong><br><br>
       25.00 cm³ of HCl(aq) is titrated with 0.100 mol·L⁻¹ NaOH(aq). 22.50 cm³ of NaOH was needed to reach the endpoint.<br><br>
       <strong>Step 1:</strong> n(NaOH) = c × V = 0.100 × 0.02250 = <strong>2.25 × 10⁻³ mol</strong><br>
       <strong>Step 2:</strong> HCl + NaOH → NaCl + H₂O; mole ratio 1:1 → n(HCl) = 2.25 × 10⁻³ mol<br>
       <strong>Step 3:</strong> c(HCl) = n / V = 2.25 × 10⁻³ / 0.02500 = <strong>0.0900 mol·L⁻¹</strong>
     </div>
-    <p><strong>Example:</strong> Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O. 20 cm³ of 0.25 mol·L⁻¹ HCl neutralises 25 cm³ of Ba(OH)₂. n(HCl) = 0.005 mol, so there was 0.0025 mol Ba(OH)₂. In 25 cm³ that is 0.1 mol·L⁻¹.</p>
+    <p><strong data-ex="titba">Example:</strong> Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O. 20 cm³ of 0.25 mol·L⁻¹ HCl neutralises 25 cm³ of Ba(OH)₂. n(HCl) = 0.005 mol, so there was 0.0025 mol Ba(OH)₂. In 25 cm³ that is 0.1 mol·L⁻¹.</p>
     <p>The first titration is a rough one. The acid is added quickly and usually goes past the endpoint, so leave it out of the average.</p>
 
     <!-- ─── Back Titration ─── -->
@@ -354,7 +354,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <strong>Step 4:</strong> From the equation, n(CaCO₃) = ½ × n(HCl reacted)<br><br>
       <strong>Step 5:</strong> mass(CaCO₃) = n × 100.09 g·mol⁻¹; %purity = mass(CaCO₃)/mass(sample) × 100
     </div>
-    <p><strong>Example:</strong> 2.50 g of limestone is added to 0.060 mol HCl. The leftover acid needs 0.020 mol NaOH. So 0.040 mol HCl reacted with 0.020 mol CaCO₃, which is 2.00 g. Purity = 2.00 ÷ 2.50 × 100 = 80%.</p>
+    <p><strong data-ex="back">Example:</strong> 2.50 g of limestone is added to 0.060 mol HCl. The leftover acid needs 0.020 mol NaOH. So 0.040 mol HCl reacted with 0.020 mol CaCO₃, which is 2.00 g. Purity = 2.00 ÷ 2.50 × 100 = 80%.</p>
 
     <!-- ─── Gravimetric ─── -->
     <h2>Gravimetric Analysis</h2>
@@ -367,11 +367,11 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <li>Use stoichiometry to find moles (and hence mass) of analyte</li>
     </ul>
     <div class="callout">
-      <strong>Example:</strong> To determine sulfate (SO₄²⁻) in a solution, add excess BaCl₂:<br>
+      <strong data-ex="precip">Example:</strong> To determine sulfate (SO₄²⁻) in a solution, add excess BaCl₂:<br>
       Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) ↓<br>
       Weigh the dried BaSO₄ precipitate. Since the ratio is 1:1, n(SO₄²⁻) = n(BaSO₄) = mass(BaSO₄) / 233.4 g·mol⁻¹
     </div>
-    <p><strong>Example:</strong> 0.466 g of BaSO₄ is 0.466 ÷ 233.4 = 0.0020 mol, so there was 0.0020 mol of sulfate, or 0.0020 × 96 = 0.19 g.</p>
+    <p><strong data-ex="baso4">Example:</strong> 0.466 g of BaSO₄ is 0.466 ÷ 233.4 = 0.0020 mol, so there was 0.0020 mol of sulfate, or 0.0020 × 96 = 0.19 g.</p>
 
     <!-- ─── Gas Stoichiometry ─── -->
     <h2>Gas Stoichiometry</h2>
@@ -399,7 +399,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <div class="formula">P₁V₁ / T₁ = P₂V₂ / T₂ &nbsp;&nbsp; (n constant)</div>
 
     <div class="callout">
-      <strong>Worked Example — Gas produced in a reaction:</strong><br><br>
+      <strong data-ex="gasprod">Worked Example — Gas produced in a reaction:</strong><br><br>
       2.50 g of CaCO₃ is heated: CaCO₃(s) → CaO(s) + CO₂(g)<br>
       What volume of CO₂ is produced at 25°C and 100 kPa? (M(CaCO₃) = 100.09 g·mol⁻¹)<br><br>
       <strong>Step 1:</strong> n(CaCO₃) = 2.50 / 100.09 = 0.02498 mol<br>
@@ -407,7 +407,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <strong>Step 3:</strong> Convert: T = 25 + 273 = 298 K; P = 100 000 Pa<br>
       <strong>Step 4:</strong> V = nRT / P = (0.02498 × 8.314 × 298) / 100 000 = 6.19 × 10⁻⁴ m³ = <strong>0.619 L</strong>
     </div>
-    <p><strong>Example:</strong> 0.2 mol of any gas at STP fills 0.2 × 22.4 = 4.48 L (4.48 dm³).</p>
+    <p><strong data-ex="stp">Example:</strong> 0.2 mol of any gas at STP fills 0.2 × 22.4 = 4.48 L (4.48 dm³).</p>
 
     <!-- ─── Percentage Purity ─── -->
     <h2>Percentage Purity</h2>
