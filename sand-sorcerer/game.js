@@ -62,46 +62,16 @@
   }
   const anyShade = (() => { const r = E.rng(3), s = new Uint8Array(W * H); for (let i = 0; i < s.length; i++) s[i] = r() * 8; return s; })();
 
-  /* ---- sound: a soft hiss while sand runs, a small note when a bucket fills ---- */
-  let ac = null, hiss = null, run = 0, heard = [0, 0], woke = 0;
-  // Called on every tap. Phones stop the sound for a call, a lock screen or another app, sometimes
-  // for good, so ask for it back each time, and start afresh if it claims to run but its clock stands still
-  function wake() {
-    if (!save.sound) return;
-    const now = performance.now();
-    if (ac && (ac.state === 'closed' || (now - heard[0] > 1000 && ac.currentTime === heard[1] && now - woke > 1000 && woke > heard[0]))) {
-      try { ac.close().catch(() => {}); } catch (e) { /* already closed */ }
-      ac = hiss = null;
-    }
-    if (!ac) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      ac = new AC();
-      const buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = buf.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      const src = ac.createBufferSource(), f = ac.createBiquadFilter();
-      src.buffer = buf; src.loop = true; f.type = 'bandpass'; f.frequency.value = 5200; f.Q.value = 0.7;
-      hiss = ac.createGain(); hiss.gain.value = 0;
-      src.connect(f).connect(hiss).connect(ac.destination); src.start();
-    }
-    if (ac.currentTime !== heard[1]) heard = [now, ac.currentTime];
-    if (ac.state !== 'running') ac.resume().catch(() => {});
-    woke = now;
-  }
-  function note(freq, when, len, vol, type) {
-    if (!ac || !save.sound || (ac.state !== 'running' && performance.now() - woke > 500)) return;   // no pile of notes for later
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when;
-    o.type = type || 'triangle'; o.frequency.value = freq;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, t + len);
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + 0.02);
-  }
-  const SCALE = [392, 440, 523, 587, 659, 784, 880, 1047];
+  /* ---- sound: see sound.js ---- */
+  const SOUND = SandSound.player(() => save.sound), wake = SOUND.wake, play = SOUND.play;
+  let run = 0, runAt = 0, runFull = 0;           // how much sand runs, where, and how full that container is
+  const across = x => Math.max(-1, Math.min(1, x / W * 2 - 1));
 
   /* ---- the level being played ---- */
   let level = 0, pal, pic, game, par, beltGoal, hard, usedTool, pins = 0, photo = null;   // photo: the photo level being played, if any
   const sand = document.createElement('canvas'); sand.width = W; sand.height = H;
   const sandCtx = sand.getContext('2d'), img = sandCtx.createImageData(W, H), px32 = new Uint32Array(img.data.buffer);
-  let bits = [], leaving = [], bump = [], shakeT = 0, pour = 0, fills = 0, startedAt = 0, ended = 0;
+  let bits = [], leaving = [], bump = [], shakeT = 0, pour = 0, startedAt = 0, ended = 0;
 
   function load(i) {
     level = Math.max(0, Math.min(COUNT - 1, i)); photo = null;
@@ -119,7 +89,7 @@
     const grid = pins ? E.pin(pic.grid, pins) : pic.grid;
     game = new E.Game(grid, E.unpack(queues, grid), { seed, slots, rate: 1 + up('pour') / 6, speed: 1 + up('motor') * 0.09, see: 1 + up('lamp') });
     par = secs; beltGoal = belt; hard = tough; usedTool = false;
-    bits = []; leaving = []; bump = game.cols.map(() => 0); fills = 0; startedAt = 0; ended = 0; shakeT = 0;
+    bits = []; leaving = []; bump = game.cols.map(() => 0); startedAt = 0; ended = 0; shakeT = 0;
     pour = calm.matches ? 0.99 : 0;
     $('title').textContent = pic.name;
     document.title = pic.name + ' | Sand Sorcerer';
@@ -211,14 +181,14 @@
     if (pour < 1 || game.state !== 'play' || !game.cols[i] || !game.cols[i].length) return;
     const no = game.why(i);
     if (no) {
-      shakeT = 18; note(150, 0, 0.14, 0.12, 'square'); $('say').textContent = WHY[no];
+      shakeT = 18; play('no'); $('say').textContent = WHY[no];
       hint(no === 'full' && game.free() ? 'Tied containers need two free places' : WHY[no], 110);
       return;
     }
     if (!startedAt) startedAt = game.t;
     tip.hidden = true;
     game.send(i).forEach(k => { bump[k] = 1; });
-    note(330, 0, 0.1, 0.1);
+    play('lift', save.style, (i - (game.cols.length - 1) / 2) * 0.35);
     labels(); status(); goals();
   }
   addEventListener('keydown', e => {
@@ -230,15 +200,22 @@
   function tick() {
     if (pour < 1) {
       pour = Math.min(1, pour + 1 / 70);
-      run += (Math.sin(Math.PI * pour) * 0.75 - run) * 0.12;       // the picture can be heard pouring in
+      run += (Math.sin(Math.PI * pour) * 0.8 - run) * 0.12; runAt *= 0.9; runFull = pour * 0.5;       // the picture can be heard pouring in
       if (pour === 1) begin();
       return;
     }
     if (ended) { ended++; if (ended === 50) finish(); }
     else {
       const ice = game.cols.reduce((n, q) => n + (q[0] ? q[0].ice : 0), 0), count = game.waiting();
+      const landing = game.slots.map((b, i) => b && b.fly === 1 ? i : -1).filter(i => i >= 0);
       game.step();
+      landing.forEach(i => play('land', save.style, across(E.beltXY(game.slotPos(i))[0])));
       run += (Math.sqrt(Math.min(1, game.taken.length / 9)) - run) * 0.12;     // the root keeps a thin trickle audible
+      if (game.taken.length) {                   // listen to the container that catches the most
+        const n = {}; game.taken.forEach(g => { n[g[3]] = (n[g[3]] || 0) + 1; });
+        const i = +Object.keys(n).sort((a, b) => n[b] - n[a])[0], b = game.slots[i];
+        runAt += (across(E.beltXY(game.slotPos(i))[0]) - runAt) * 0.06; if (b) runFull += (b.got / b.cap - runFull) * 0.06;
+      }
       const some = calm.matches ? 0 : 5;
       game.taken.forEach((g, k) => {
         if (k < some) bits.push({ x: g[0] + 0.5, y: H - 0.5, vx: 0, vy: 0.5, col: pal[g[1]].css[g[2]], slot: g[3], life: 26 });
@@ -246,13 +223,13 @@
       game.filled.forEach(([i, b]) => {
         const [x, y] = E.beltXY(game.slotPos(i));
         leaving.push({ b, x, y, t: 0 });
-        note(SCALE[fills++ % SCALE.length], 0, 0.35, 0.16); note(SCALE[(fills + 1) % SCALE.length] * 2, 0.06, 0.25, 0.05);
+        play('filled', save.style, across(x));
       });
       if (game.filled.length || count !== game.waiting()) { status(); labels(); }
-      if (ice !== game.cols.reduce((n, q) => n + (q[0] ? q[0].ice : 0), 0)) { note(1568, 0.05, 0.2, 0.07); labels(); }
+      if (ice !== game.cols.reduce((n, q) => n + (q[0] ? q[0].ice : 0), 0)) { play('melt'); labels(); }
       if (game.t % 10 === 0) goals();
       if (tipT && !--tipT) tip.hidden = true;
-      if (game.state !== 'play') { goals(); ended = 1; if (game.state === 'won') [523, 659, 784, 1047].forEach((f, k) => note(f, 0.15 + k * 0.1, 0.5, 0.14)); else note(130, 0, 0.4, 0.14, 'square'); }
+      if (game.state !== 'play') { goals(); ended = 1; play(game.state === 'won' ? 'won' : 'jam'); }
     }
     if (ended) run *= 0.85;
     for (const p of bits) {
@@ -335,7 +312,7 @@
     $('chestP').textContent = gold ? `Every goal in "${A.ROOMS[r].name}" is met.` : `All twenty pictures in "${A.ROOMS[r].name}" are on the wall. There is more in the chest:`;
     const ul = $('chestList'); ul.textContent = ''; ul.append(line('Coins', CHEST));
     Object.keys(gifts).forEach(t => { const li = line(TOOLS[t].name, 0, '+' + gifts[t]); li.className = ''; ul.append(li); });
-    [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.09, 0.5, 0.12));
+    play('prize');
     open('chest');
   }
   let bookFrom = null;                           // where closing the book leads
@@ -415,17 +392,15 @@
     grains.forEach((g, k) => { if (k % every === 0) bits.push({ x: g[0] + 0.5, y: g[1], vx: up ? (Math.random() - 0.5) * 1.6 : 1.2 + Math.random() * 2.4, vy: -0.6 - Math.random() * 1.6, col: pal[g[2]].css[g[3]], slot: -1, life: 30 + Math.random() * 20 }); });
   }
   function apply(t, arg) {
-    const waiting = game.waiting();
     if (t === 'place') game.addSlot();
-    if (t === 'broom') { puff(game.broom()); [0, 0.09, 0.18].forEach(d => note(900, d, 0.09, 0.05, 'sawtooth')); }
+    if (t === 'broom') { puff(game.broom()); play('sweep'); }
     if (t === 'hook') { const f = game.slots[arg].from; game.hook(arg); bump[f] = -1; }
     if (t === 'rainbow') game.rainbow();
     if (t === 'stir') { game.stir(); bump = game.cols.map((_, i) => 1 + i * 0.3); }
-    if (t === 'vanish') { puff(game.vanish(arg), true); [784, 988, 1175].forEach((f, i) => note(f, i * 0.07, 0.4, 0.09)); }
-    if (waiting !== game.waiting() && t !== 'hook') note(660, 0.1, 0.3, 0.1);
+    if (t === 'vanish') { puff(game.vanish(arg), true); play('vanish'); }
     save.tools[t]--; keep();
     usedTool = true; ended = 0; if (!startedAt) startedAt = game.t;
-    note(494, 0, 0.16, 0.12);
+    if (t !== 'broom' && t !== 'vanish') play('tool');
     $('say').textContent = TOOLS[t].name + ' used';
     toolbar(); labels(); status(); goals(true);
   }
@@ -438,7 +413,7 @@
   }
   function buy(t) {
     if (save.coins < TOOLS[t].price) return false;
-    save.coins -= TOOLS[t].price; save.tools[t] = have(t) + 1; keep(); purse(); toolbar(); note(988, 0, 0.12, 0.1); note(1319, 0.08, 0.3, 0.1); return true;
+    save.coins -= TOOLS[t].price; save.tools[t] = have(t) + 1; keep(); purse(); toolbar(); play('buy'); return true;
   }
   function rescue() {
     const ul = $('rescue'); ul.textContent = '';
@@ -458,7 +433,7 @@
       h.append(pips); d.append(h, U.text);
       if (price === undefined) { b.textContent = 'Full'; b.disabled = true; } else { b.append(el('i', 'coin'), String(price)); b.setAttribute('aria-label', `Upgrade ${U.name} for ${price} coins`); b.disabled = save.coins < price; }
       b.onclick = () => {
-        save.coins -= price; save.ups[u] = n + 1; keep(); purse(); note(659, 0, 0.12, 0.1); note(988, 0.08, 0.3, 0.1);
+        save.coins -= price; save.ups[u] = n + 1; keep(); purse(); play('buy');
         game.rate = Math.round(6 * (1 + up('pour') / 6)); game.speed = E.SPEED * (1 + up('motor') * 0.09); game.see = 1 + up('lamp'); game.uncover();
         shop();
       };
@@ -470,7 +445,7 @@
       c.width = 116; c.height = 124; onto(c.getContext('2d'), 5.6, 58, 112, () => bucket(0, 0, { look: swatch(['teal', 'purple', 'orange', 'red'][Object.keys(C.STYLES).indexOf(s)]), got: 0.62, cap: 1, style: s }));
       b.append(c, el('strong', '', T.name)); const tag = el('span', 'tag', own ? (on ? 'In use' : 'Use') : ''); if (!own) tag.append(el('i', 'coin'), String(T.price)); b.append(tag);
       b.setAttribute('aria-pressed', on); b.disabled = !own && save.coins < T.price;
-      b.onclick = () => { if (!own) { save.coins -= T.price; save.styles.push(s); note(988, 0, 0.12, 0.1); note(1319, 0.08, 0.3, 0.1); } save.style = s; keep(); purse(); shop('style'); };
+      b.onclick = () => { if (!own) { save.coins -= T.price; save.styles.push(s); play('buy'); } save.style = s; keep(); purse(); shop('style'); };
       li.append(b); st.append(li);
     });
     const w = $('wares'); w.textContent = '';
@@ -826,12 +801,10 @@
       owed += dt;
       while (owed >= 1000 / 60) { owed -= 1000 / 60; tick(); }
     } else run = 0;
-    if (hiss) hiss.gain.setTargetAtTime(save.sound ? run * 0.09 : 0, ac.currentTime, 0.04);
+    SOUND.sand(document.querySelector('dialog[open]') ? 0 : Math.max(run, 0.035), runAt, runFull);      // never quite silent while playing
     draw();
     requestAnimationFrame(frame);
   }
-  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (save.sound) ac.resume().catch(() => {}); });
-  ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, wake, { capture: true, passive: true }));   // phones only let these start sound
   if (document.fonts) document.fonts.load('800 20px "Cabinet Grotesk"');
   const asked = +(new URLSearchParams(location.search).get('level') || 0);   // ?level=57 opens a level directly, for checking
   load(asked >= 1 && asked <= COUNT ? asked - 1 : save.level);
