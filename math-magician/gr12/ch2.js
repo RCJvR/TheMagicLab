@@ -393,8 +393,8 @@ MathMagician.registerChapter(2, {
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Base b</div><input id="g12c2gB" type="number" value="2" min="0.05" step="0.1" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c2gBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Plot</button>
             </div>
-            <svg id="g12c2gSvg" viewBox="0 0 340 340" style="width:100%;max-width:360px;background:#1e1b4b;border-radius:10px;border:1px solid rgba(99,102,241,0.25);"></svg>
-            <div id="g12c2gOut" style="font-size:13px;line-height:1.8;color:rgba(221,225,240,0.85);min-height:24px;margin-top:8px;"></div>
+            <div style="display:flex;gap:8px 20px;flex-wrap:wrap;align-items:flex-start;"><div style="flex:0 1 420px;min-width:0;"><svg id="g12c2gSvg" viewBox="0 0 340 340" style="width:100%;max-width:420px;background:#1e1b4b;border-radius:10px;border:1px solid rgba(99,102,241,0.25);"></svg></div>
+            <div id="g12c2gOut" style="flex:1 1 230px;min-width:0;font-size:13px;line-height:1.8;color:rgba(221,225,240,0.85);min-height:24px;margin-top:8px;"></div></div>
             <script>
             (function(){
               const svgNS='http://www.w3.org/2000/svg';

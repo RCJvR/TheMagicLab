@@ -82,7 +82,7 @@ MathMagician.registerChapter(9, {
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
               <input id="angVal" type="number" value="65" min="0" max="360" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:22px;font-family:JetBrains Mono,monospace;text-align:center;">
               <span style="font-size:16px;color:#a5b4fc;font-family:JetBrains Mono,monospace;">°</span>
-              <svg id="angSvg" viewBox="0 0 120 80" style="width:120px;height:80px;flex-shrink:0;"></svg>
+              <svg id="angSvg" viewBox="0 0 300 240" style="width:360px;max-width:100%;height:auto;flex-shrink:0;"></svg>
             </div>
             <div id="angOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2;"></div>
           </div>
@@ -90,21 +90,7 @@ MathMagician.registerChapter(9, {
           (function(){
             function update(){
               const deg=parseFloat(document.getElementById('angVal').value)||0;
-              const rad=deg*Math.PI/180;
-              // SVG arc
-              const svg=document.getElementById('angSvg');
-              const cx=15,cy=65,r=50;
-              const ex=cx+r*Math.cos(-rad),ey=cy+r*Math.sin(-rad);
-              const large=deg>180?1:0;
-              const arcD=deg>=360?
-                'M '+cx+' '+cy+' m -'+r+' 0 a '+r+' '+r+' 0 1 1 0.001 0':
-                'M '+cx+' '+cy+' L '+(cx+r)+' '+cy+' A '+r+' '+r+' 0 '+large+' 0 '+ex.toFixed(1)+' '+ey.toFixed(1)+' Z';
-              let colour=deg<=90?'rgba(99,102,241,0.40)':deg<=180?'rgba(245,158,11,0.40)':'rgba(239,68,68,0.30)';
-              svg.innerHTML=
-                '<path d="'+arcD+'" fill="'+colour+'"/>'+
-                '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>'+
-                (deg<360?'<line x1="'+cx+'" y1="'+cy+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="rgba(255,255,255,0.40)" stroke-width="1.5"/>':'')+
-                '<text x="'+(cx+r*0.55*Math.cos(-rad/2)).toFixed(0)+'" y="'+(cy+r*0.55*Math.sin(-rad/2)-2).toFixed(0)+'" fill="#fcd34d" font-size="10" font-family="JetBrains Mono,monospace" text-anchor="middle">'+deg+'°</text>';
+              MMDraw.angle(document.getElementById('angSvg'),deg);
               let type='';
               if(deg===0)type='Nul-hoek';
               else if(deg<90)type='Skerp';

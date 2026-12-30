@@ -147,7 +147,7 @@ MathMagician.registerChapter(18, {
               <input id="dhInput" type="text" value="4,7,10,6,3" style="flex:1;min-width:200px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px 12px;border-radius:7px;font-size:13px;font-family:JetBrains Mono,monospace;">
               <button id="dhBuild" style="padding:7px 16px;border-radius:7px;border:none;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;font-family:DM Sans,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Bou</button>
             </div>
-            <svg id="dhSvg" viewBox="0 0 320 180" style="width:100%;max-width:320px;height:180px;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg>
+            <svg id="dhSvg" viewBox="0 0 600 290" style="display:block;width:100%;max-width:640px;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);margin-bottom:10px;"></svg>
             <div id="dhOut" style="font-size:12px;color:rgba(221,225,240,0.62);"></div>
           </div>
           <script>
@@ -161,30 +161,16 @@ MathMagician.registerChapter(18, {
               const svg = document.getElementById('dhSvg');
               const out = document.getElementById('dhOut');
               const raw = document.getElementById('dhInput').value.split(',').map(s=>parseFloat(s.trim())).filter(n=>!isNaN(n));
-              let html = '';
               if(mode === 'hist'){
                 if(!raw.length){ out.innerHTML='Voer kommageskeide frekwensies in.'; return; }
-                const max = Math.max(...raw);
-                const barW = 300/raw.length;
-                raw.forEach((f,i) => {
-                  const h = (f/max)*140;
-                  html += '<rect x="'+(10+i*barW)+'" y="'+(160-h)+'" width="'+(barW-2)+'" height="'+h+'" fill="#6366f1" opacity="0.8"/>';
-                  html += '<text x="'+(10+i*barW+barW/2)+'" y="172" font-size="9" fill="rgba(221,225,240,0.62)" text-anchor="middle" font-family="JetBrains Mono,monospace">'+f+'</text>';
-                });
-                svg.innerHTML = html;
+                MMDraw.histogram(svg, raw);
                 out.innerHTML = 'Histogram: '+raw.length+' aanmekaar-staande stawe, klasfrekwensies '+raw.join(', ')+'. Totaal = '+raw.reduce((a,b)=>a+b,0)+'.';
               } else {
                 if(raw.length < 4 || raw.length % 2 !== 0){ out.innerHTML='Voer x,y-pare in, bv. 1,40,2,50,3,58'; return; }
                 const pts = [];
                 for(let i=0;i<raw.length;i+=2) pts.push([raw[i],raw[i+1]]);
                 const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
-                const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
-                pts.forEach(([x,y]) => {
-                  const px = 20 + (maxX===minX?0:(x-minX)/(maxX-minX))*280;
-                  const py = 160 - (maxY===minY?0:(y-minY)/(maxY-minY))*140;
-                  html += '<circle cx="'+px+'" cy="'+py+'" r="4" fill="#fbbf24"/>';
-                });
-                svg.innerHTML = html;
+                MMDraw.scatter(svg, pts);
                 // eenvoudige kontrole vir teken van korrelasie
                 const n = pts.length;
                 const meanX = xs.reduce((a,b)=>a+b,0)/n, meanY = ys.reduce((a,b)=>a+b,0)/n;

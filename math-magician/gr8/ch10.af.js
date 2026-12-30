@@ -281,7 +281,7 @@ MathMagician.registerChapter(10, {
               <button class="cong-btn" data-c="RHS" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(236,72,153,0.30);background:rgba(236,72,153,0.08);color:#f9a8d4;font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;cursor:pointer;">RSS</button>
             </div>
             <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
-              <svg id="congSvg" viewBox="0 0 300 120" style="width:300px;max-width:100%;border-radius:8px;background:rgba(10,15,30,0.60);flex-shrink:0;"></svg>
+              <svg id="congSvg" viewBox="0 0 300 120" style="width:560px;max-width:100%;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);flex-shrink:0;"></svg>
               <div id="congDesc" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:2;flex:1;min-width:160px;"></div>
             </div>
           </div>
@@ -299,9 +299,9 @@ MathMagician.registerChapter(10, {
                   // Two triangles side by side
                   h+=tri(20,100,80,20,140,100,'rgba(99,102,241,0.20)','#6366f1');
                   h+=tri(160,100,220,20,280,100,'rgba(99,102,241,0.20)','#6366f1');
-                  // Side tick marks - double ticks on all sides
-                  h+=ticks(20,100,140,100,2,'#a5b4fc')+ticks(20,100,80,20,2,'#a5b4fc')+ticks(140,100,80,20,2,'#a5b4fc');
-                  h+=ticks(160,100,280,100,2,'#a5b4fc')+ticks(160,100,220,20,2,'#a5b4fc')+ticks(280,100,220,20,2,'#a5b4fc');
+                  // Side tick marks: one, two and three, so that only matching sides look equal
+                  h+=ticks(20,100,140,100,3,'#a5b4fc')+ticks(20,100,80,20,1,'#a5b4fc')+ticks(140,100,80,20,2,'#a5b4fc');
+                  h+=ticks(160,100,280,100,3,'#a5b4fc')+ticks(160,100,220,20,1,'#a5b4fc')+ticks(280,100,220,20,2,'#a5b4fc');
                   h+=labels(20,100,'A',80,20,'B',140,100,'C');
                   h+=labels(160,100,'D',220,20,'E',280,100,'F');
                   return h;
@@ -498,78 +498,13 @@ MathMagician.registerChapter(10, {
               </div>
             </div>
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;">
-              <svg id="simSvg" viewBox="0 0 300 140" style="width:300px;max-width:100%;border-radius:8px;background:rgba(10,15,30,0.60);flex-shrink:0;"></svg>
+              <svg id="simSvg" viewBox="0 0 440 280" style="width:440px;max-width:100%;height:auto;border-radius:8px;background:rgba(10,15,30,0.60);flex-shrink:0;"></svg>
               <div id="simOut" style="font-family:JetBrains Mono,monospace;font-size:12px;line-height:2.1;flex:1;min-width:160px;"></div>
             </div>
           </div>
           <script>
           (function(){
-            function fmt(n){ return parseFloat(n.toPrecision(4)).toString(); }
-
-            function drawSim(a,b,c,k){
-              var svg = document.getElementById('simSvg');
-              // Draw a right triangle (a,b,c where c=hyp) or approximate triangle using law of cosines
-              // Use a 3-4-5 style placement: put right angle at bottom-left
-              // Scale both triangles to fit in viewBox 300x140
-              // Small triangle: base=a, height=b (right triangle approximation)
-              var maxSide = Math.max(a,b,c);
-              var scale1 = 50 / maxSide;  // small triangle max dimension ~50px
-              var scale2 = scale1 * k;
-              // Cap scale2 so large triangle fits
-              if(b*scale2 > 100) scale2 = 100/b;
-              if(a*scale2 > 130) scale2 = 130/a;
-
-              // Small triangle coords (right-angle at bottom-left)
-              var s1x=15, s1y=125;
-              var s1 = {
-                A: [s1x, s1y],
-                B: [s1x + a*scale1, s1y],
-                C: [s1x, s1y - b*scale1]
-              };
-              // Large triangle (same shape, scaled by k)
-              var s2x=155, s2y=130;
-              var s2 = {
-                A: [s2x, s2y],
-                B: [s2x + a*scale2, s2y],
-                C: [s2x, s2y - b*scale2]
-              };
-
-              function pt(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }
-              function line(p1,p2,col,sw,dash){
-                return '<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="'+col+'" stroke-width="'+(sw||1.5)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
-              }
-              function poly(pts,fill,stroke){
-                return '<polygon points="'+pts.map(pt).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.5" stroke-linejoin="round"/>';
-              }
-              function txt2(x,y,t,col,size){
-                return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" font-size="'+(size||9)+'" fill="'+(col||'rgba(221,225,240,0.60)')+'" font-family="JetBrains Mono,monospace">'+t+'</text>';
-              }
-
-              var h = '';
-              // Small triangle
-              h += poly([s1.A,s1.B,s1.C],'rgba(99,102,241,0.15)','#6366f1');
-              h += '<rect x="'+s1.A[0]+'" y="'+(s1.A[1]-10)+'" width="10" height="10" fill="none" stroke="#6366f1" stroke-width="1"/>';
-              // Side labels small
-              h += txt2((s1.A[0]+s1.B[0])/2, s1.A[1]+12, fmt(a), '#a5b4fc', 8.5);
-              h += txt2(s1.A[0]-10, (s1.A[1]+s1.C[1])/2, fmt(b), '#a5b4fc', 8.5);
-              h += txt2((s1.B[0]+s1.C[0])/2+8, (s1.B[1]+s1.C[1])/2, fmt(c), '#a5b4fc', 8.5);
-              h += txt2((s1.A[0]+s1.B[0]+s1.C[0])/3, s1.A[1]-b*scale1*0.5, '△ABC', '#6366f1', 9);
-
-              // Large triangle
-              h += poly([s2.A,s2.B,s2.C],'rgba(245,158,11,0.12)','#fbbf24');
-              h += '<rect x="'+s2.A[0]+'" y="'+(s2.A[1]-10)+'" width="10" height="10" fill="none" stroke="#fbbf24" stroke-width="1"/>';
-              // Side labels large
-              h += txt2((s2.A[0]+s2.B[0])/2, s2.A[1]+12, fmt(a*k), '#fcd34d', 8.5);
-              h += txt2(s2.A[0]-14, (s2.A[1]+s2.C[1])/2, fmt(b*k), '#fcd34d', 8.5);
-              h += txt2((s2.B[0]+s2.C[0])/2+10, (s2.B[1]+s2.C[1])/2, fmt(c*k), '#fcd34d', 8.5);
-              h += txt2((s2.A[0]+s2.B[0]+s2.C[0])/3+5, s2.A[1]-b*scale2*0.5, '△DEF', '#fbbf24', 9);
-
-              // Scale factor arrow
-              var midY = 20;
-              h += '<text x="150" y="18" text-anchor="middle" font-size="9" fill="rgba(110,231,183,0.70)" font-family="Syne,sans-serif" font-weight="700">k = '+fmt(k)+'</text>';
-
-              svg.innerHTML = h;
-            }
+            function fmt(n){ return parseFloat(n.toPrecision(4)).toString().replace('.',','); }
 
             function update(){
               var k = parseFloat(document.getElementById('simK').value)||2;
@@ -578,16 +513,16 @@ MathMagician.registerChapter(10, {
               var c = parseFloat(document.getElementById('simC').value)||5;
               if(k<=0||a<=0||b<=0||c<=0) return;
 
-              drawSim(a,b,c,k);
+              MMDraw.similar(document.getElementById('simSvg'),a,b,c,k);
 
               var el = document.getElementById('simOut');
               var areaRatio = k*k;
               el.innerHTML = [
                 '<div style="color:#6ee7b7;font-weight:700;font-family:Syne,sans-serif;margin-bottom:4px;">Skaalfaktor k = '+fmt(k)+'</div>',
-                '<div><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">△ABC sye:</span><span style="color:#a5b4fc;">'+fmt(a)+', '+fmt(b)+', '+fmt(c)+'</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">△DEF sye:</span><span style="color:#fcd34d;">'+fmt(a*k)+', '+fmt(b*k)+', '+fmt(c*k)+'</span></div>',
-                '<div style="margin-top:6px;"><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">Omtrekverh.:</span><span style="color:#6ee7b7;">'+fmt(k)+' : 1</span></div>',
-                '<div><span style="color:rgba(221,225,240,0.62);width:100px;display:inline-block;">Oppervlakteverh.:</span><span style="color:#6ee7b7;">'+fmt(areaRatio)+' : 1 (k²)</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:158px;display:inline-block;">△ABC sye:</span><span style="color:#a5b4fc;">'+fmt(a)+', '+fmt(b)+', '+fmt(c)+'</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:158px;display:inline-block;">△DEF sye:</span><span style="color:#fcd34d;">'+fmt(a*k)+', '+fmt(b*k)+', '+fmt(c*k)+'</span></div>',
+                '<div style="margin-top:6px;"><span style="color:rgba(221,225,240,0.62);width:158px;display:inline-block;">Omtrekverh.:</span><span style="color:#6ee7b7;">'+fmt(k)+' : 1</span></div>',
+                '<div><span style="color:rgba(221,225,240,0.62);width:158px;display:inline-block;">Oppervlakteverh.:</span><span style="color:#6ee7b7;">'+fmt(areaRatio)+' : 1 (k²)</span></div>',
                 '<div style="margin-top:6px;font-size:10px;color:rgba(221,225,240,0.62);">Alle hoeke bly dieselfde in gelykvormige vorms.</div>',
               ].join('');
             }
