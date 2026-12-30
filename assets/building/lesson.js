@@ -24,11 +24,11 @@ ${ex.on.split(' ').map((n, i) => `<image class="it" href="${ST(n)}" x="${22 + i 
 }
 /* Beside a worked example the board belongs to that example: its own drawing, step by step (examples-maths-9.js), or its title on a clear board. */
 function board(x, own, w) {
-  const M = R.kit.maths, SUN = R.kit.SUN, f = own && own[x.at], d = f && f(x.step);
+  const M = R.kit.maths || { t: (x, y, s, z = 20, f = R.kit.CREAM) => R.kit.t(x, y, String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), z, f) }, SUN = R.kit.SUN, f = own && own[x.at], d = f && f(x.step);
   if (d) return [(typeof x.at === 'string' ? '' : R.kit.code.rr(8, 8, 30, 30, SUN, 5) + M.t(23, 30, x.step + 1, 21, R.kit.INK)) + d[0], d[1], d[2]];
   const L = ['']; x.title.split(' ').forEach(s => { const k = L.length - 1; if (L[k] && (L[k] + ' ' + s).length > 21) L.push(s); else L[k] += (L[k] ? ' ' : '') + s; });
   const z = Math.min(30, 190 / L.length), y = 162 - (L.length - 1) * z * .62;
-  return [(/example|voorbeeld/i.test(x.title) ? '' : M.t(170, 60, w.example, 21, SUN)) + L.map((s, k) => M.t(170, y + k * z * 1.24, s, z)).join(''), w.follow, w.follow];
+  return [(/example|voorbeeld/i.test(x.title) ? '' : M.t(170, 60, x.label || w.example, 21, SUN)) + L.map((s, k) => M.t(170, y + k * z * 1.24, s, z)).join(''), w.follow, w.follow];
 }
 let el = null, box, info = null, size, on = true, when = 0, timer, drawn = null, visit = new Set();
 const q = s => el.querySelector(s), press = (n, f) => { n.onclick = f; n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(e); } }; };
@@ -94,7 +94,7 @@ window.MLStage = ref => {
       const done = R.done(g, file, d, t);
       if (own) return own.paint(host, o, done, o.parts.length > 2 ? seen : new Set([0]));
       if (el !== host || host.dataset.room !== ref || !host.querySelector('.rm')) { build(host, o.lang, ex, strand); host.dataset.room = ref; drawn = null; if (mm) watchMaths(+g); }
-      const v = o.example ? board(o.example, (R.examples || {})[`m${g}-${file}`], w) : ex.at(o.value); if (mm) box.closest('.mlp-po').classList.toggle('ex-on', !!o.example); if (v[0] !== drawn) { drawn = v[0]; q('.ex').innerHTML = drawn; }
+      const v = o.example ? board(o.example, (R.examples || {})[`m${g}-${file}`], w) : ex.at(o.value); if (mm || t === 'ss') box.closest('.mlp-po').classList.toggle('ex-on', !!o.example); if (v[0] !== drawn) { drawn = v[0]; q('.ex').innerHTML = drawn; }
       const k = done ? 5 : Math.max(1, Math.ceil(seen.size / o.parts.length * 5 - .01));
       el.querySelectorAll('.it').forEach((x, i) => x.classList.toggle('on', i < k));
       box.classList.toggle('open', !on); box.style.setProperty('--l', on ? (.2 + k * .075).toFixed(2) : 0); box.style.setProperty('--b', on ? (.3 + k * .14).toFixed(2) : 0);
