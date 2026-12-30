@@ -1,0 +1,39 @@
+    <h2><span class="num">1</span> Jy laat vlieg die uil</h2>
+    <p class="big-idea">Met <strong>verander x</strong> beweeg ’n karakter links of regs. Met <strong>verander y</strong> beweeg dit op of af.</p>
+    <p>“Gaan na x: y:” sit ’n karakter by een adres. “Verander x met 10” skuif dit 10 van die plek af waar dit reeds is. Dit is net reg vir ’n speletjie.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="keys"></div>
+    <p>Elke sleutel het sy eie kort stel blokke met sy eie <strong>gebeurtenis</strong>: “wanneer sleutel gedruk word”.</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>Sleutel</th><th>Blok</th><th>Hoekom</th></tr>
+      <tr><td>→ regs</td><td>verander x met 10</td><td>x word groter na regs</td></tr>
+      <tr><td>← links</td><td>verander x met −10</td><td>x word kleiner na links</td></tr>
+      <tr><td>↑ op</td><td>verander y met 10</td><td>y word groter boontoe</td></tr>
+      <tr><td>↓ af</td><td>verander y met −10</td><td>y word kleiner ondertoe</td></tr>
+    </table></div>
+    <button class="to-sim" onclick="goSim('sim-fly')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Laat die uil vlieg</button>
+
+    <h2><span class="num">2</span> Die muis hardloop vanself</h2>
+    <p class="big-idea">Niemand beheer die muis nie. ’n Lus wat <strong>vir altyd</strong> herhaal, laat dit hardloop, en <strong>lukrake</strong> getalle maak dit moeilik om te vang.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="mouse"></div>
+    <p>In elke rondte doen die muis drie dinge:</p>
+    <ol>
+      <li>Dit beweeg ’n bietjie.</li>
+      <li>As dit by die rand is, bons dit terug.</li>
+      <li>Dit draai ’n bietjie: met ’n lukrake getal tussen −20 en 20 grade. ’n Getal met ’n minusteken draai dit na die ander kant.</li>
+    </ol>
+    <p>Sonder die derde blok sou die muis in ’n reguit lyn hardloop, en jy sou gou weet waar om vir dit te wag.</p>
+    <p>Twee stelle blokke loop <strong>op dieselfde tyd</strong>: joune vir die uil, en hierdie een vir die muis.</p>
+    <button class="to-sim" onclick="goSim('sim-run')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Laat die muis hardloop</button>
+
+    <h2><span class="num">3</span> Vang dit en tel</h2>
+    <p class="big-idea">In elke rondte van die lus vra die program: <strong>raak die muis aan die uil?</strong></p>
+    <div class="stage wide" data-ml-no-theme data-fig="catch"></div>
+    <p>As dit waar is, gebeur drie dinge: die punte word 1 meer, jy hoor ’n klank, en die muis spring na ’n lukrake plek.</p>
+    <p>Daardie laaste blok is belangrik. As die muis bly waar dit is, raak dit in die volgende rondte nog steeds aan die uil, en die punte skiet op.</p>
+    <p>’n Tweede “as”-blok kan die speletjie laat eindig: as die punte groter as 4 is, het jy gewen en alles stop.</p>
+    <div class="try-box">
+      <span class="try-tag">Probeer dit</span>
+      <h3>Toets soos ’n kodeerder</h3>
+      <p>Laat ’n maat jou speletjie speel sonder dat jy help. Kyk en skryf neer: Wat was te maklik? Wat was te moeilik? Verander een getal, soos die 3 in “beweeg 3 treë”, en laat jou maat weer speel.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-catch')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Tel die vangste</button>

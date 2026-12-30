@@ -97,6 +97,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/format-your-text.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/make-a-video.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/apps/pictures-on-slides.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr4/coding/add-and-subtract.af.html</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/add-and-subtract.html"/>
@@ -181,6 +205,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/number-variables.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/owl-and-mouse.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/repeat-and-choose.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr4/coding/touch-and-turn.af.html</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/coding/touch-and-turn.html"/>
@@ -207,6 +255,18 @@
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/inside-a-laptop.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/inside-a-laptop.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/inside-a-laptop.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/devices/internet-help-and-harm.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr4/devices/messages-then-and-now.af.html</loc>
@@ -321,6 +381,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-investigate.html"/>
   </url>
   <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-test-and-tell.html"/>
+  </url>
+  <url>
     <loc>https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-the-problem.af.html</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-the-problem.html"/>
@@ -333,6 +405,18 @@
     <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-the-problem.html"/>
     <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-the-problem.af.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/project-the-problem.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.af.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.html"/>
+  </url>
+  <url>
+    <loc>https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.html"/>
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.af.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themagiclab.co.za/coding-cauldron/gr4/robotics/put-it-together.html"/>
   </url>
   <url>
     <loc>https://themagiclab.co.za/countdown-timer.html</loc>

@@ -196,6 +196,22 @@ window.ML_ALBUM_CODE = {
     [["A nail holds wood to wood.", "’n Spyker hou hout aan hout vas."], ["A bolt can come out again, but glue stays for good.", "’n Bout kan weer uitkom, maar gom bly vir altyd."], ["Put the heavy part at the bottom, and your model falls over less easily.", "Sit die swaar deel onder, en jou model val minder maklik om."]]],
   ["robotics/project-design-and-make", 23, "robot", "Project: Design and Make", "Projek: Ontwerp en Maak", ''.split(' '),
     [["Test the lights before you glue the box shut!", "Toets die ligte voordat jy die boks toeplak!"], ["In South Africa we also call a traffic light a robot.", "In Suid-Afrika noem ons ’n verkeerslig ook ’n robot."], ["Six LEDs are enough for two roads.", "Ses LED’s is genoeg vir twee paaie."]]]
+ ],
+ [
+  ["devices/internet-help-and-harm", 24, "radio-dish", "The Internet: Help and Harm", "Internet: Hulp en Skade", ''.split(' '),
+    [["A dish like this one can send your message up to a satellite and back.", "’n Skottel soos hierdie een kan jou boodskap op na ’n satelliet en terug stuur."], ["Even a phone rests: put it on the charger, far from your bed.", "Selfs ’n foon rus: sit dit op die laaier, ver van jou bed af."], ["Stop, think and check. Only then do you send it on.", "Stop, dink en gaan na. Eers dan stuur jy dit aan."]]],
+  ["apps/pictures-on-slides", 25, "giraffe", "Pictures on Slides", "Prente op Skyfies", ''.split(' '),
+    [["One big giraffe says more than five tiny ones.", "Een groot kameelperd sê meer as vyf kleintjies."], ["Pull a corner, and the giraffe keeps its long neck.", "Trek aan ’n hoek, en die kameelperd hou sy lang nek."], ["The best picture for your project is a photo of your own model.", "Die beste prent vir jou projek is ’n foto van jou eie model."]]],
+  ["apps/make-a-video", 26, "tv", "Make a Video", "Maak ’n Video", ''.split(' '),
+    [["A TV screen is wide. That is why you hold the phone sideways.", "’n TV-skerm is wyd. Daarom hou jy die foon dwars."], ["A film may be made of hundreds of short clips.", "’n Film kan uit honderde kort snitte bestaan."], ["Two minutes are 120 seconds.", "Twee minute is 120 sekondes."]]],
+  ["coding/repeat-and-choose", 27, "cheetah", "Repeat and Choose", "Herhaal en Kies", ''.split(' '),
+    [["One question block in a loop can ask a hundred questions.", "Een vraagblok in ’n lus kan honderd vrae vra."], ["The cheetah holds the record: no other land animal is faster.", "Die jagluiperd hou die rekord: geen ander landdier is vinniger nie."], ["Every “if” block asks its own question.", "Elke “as”-blok vra sy eie vraag."]]],
+  ["coding/owl-and-mouse", 28, "owl", "The Owl and the Mouse", "Die Uil en die Muis", ''.split(' '),
+    [["Up is a bigger y, and down is a smaller y.", "Op is ’n groter y, en af is ’n kleiner y."], ["An owl flies so quietly that a mouse hardly hears it coming.", "’n Uil vlieg so stil dat ’n muis dit skaars hoor kom."], ["A good game is a little difficult, but not too difficult.", "’n Goeie speletjie is ’n bietjie moeilik, maar nie te moeilik nie."]]],
+  ["robotics/put-it-together", 29, "simple-circuit", "Put the Robot Together", "Sit die Robot Aanmekaar", ''.split(' '),
+    [["Electricity must be able to flow all the way around and back again.", "Elektrisiteit moet heeltemal rondom en weer terug kan vloei."], ["Check the cable first. It is the easiest test of all.", "Kyk eers na die kabel. Dit is die maklikste toets van almal."], ["Blocks above the loop happen only once.", "Blokke bo die lus gebeur net een keer."]]],
+  ["robotics/project-test-and-tell", 30, "vuvuzela", "Project: Test and Tell", "Projek: Toets en Vertel", ''.split(' '),
+    [["Test it three times. Then you know that it works every time.", "Toets dit drie keer. Dan weet jy dit werk elke keer."], ["Say what works, and say why.", "Sê wat werk, en sê hoekom."], ["You don’t need a vuvuzela to be heard. Speak slowly and clearly.", "Jy het nie ’n vuvuzela nodig sodat almal jou hoor nie. Praat stadig en duidelik."]]]
  ]
 ]
 };

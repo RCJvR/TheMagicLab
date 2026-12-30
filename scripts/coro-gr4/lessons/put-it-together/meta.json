@@ -1,0 +1,4 @@
+{ "slug": "put-it-together", "dir": "robotics", "num": 29, "term": 4, "bodyClass": "third-blue",
+  "strand": { "en": "Robotics", "af": "Robotika" },
+  "head": ["/assets/explore/gr7-kit.js", "/assets/explore/tech7-kit.js", "/coding-cauldron/vm.js", "/coding-cauldron/blocks.js", "/assets/explore/coro-kit.js"]
+}

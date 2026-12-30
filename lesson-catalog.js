@@ -157,6 +157,46 @@ window.ML_LESSON_CATALOG = {
       ]
     },
     {
+      "group": "Coding & Robotics · Grade 4, Term 4",
+      "lessons": [
+        {
+          "value": "The Internet: Help and Harm",
+          "label": "The Internet: Help and Harm",
+          "ref": "cc:4:devices/internet-help-and-harm"
+        },
+        {
+          "value": "Pictures on Slides",
+          "label": "Pictures on Slides",
+          "ref": "cc:4:apps/pictures-on-slides"
+        },
+        {
+          "value": "Make a Video",
+          "label": "Make a Video",
+          "ref": "cc:4:apps/make-a-video"
+        },
+        {
+          "value": "Repeat and Choose",
+          "label": "Repeat and Choose",
+          "ref": "cc:4:coding/repeat-and-choose"
+        },
+        {
+          "value": "The Owl and the Mouse",
+          "label": "The Owl and the Mouse",
+          "ref": "cc:4:coding/owl-and-mouse"
+        },
+        {
+          "value": "Put the Robot Together",
+          "label": "Put the Robot Together",
+          "ref": "cc:4:robotics/put-it-together"
+        },
+        {
+          "value": "Project: Test and Tell",
+          "label": "Project: Test and Tell",
+          "ref": "cc:4:robotics/project-test-and-tell"
+        }
+      ]
+    },
+    {
       "group": "Coding & Robotics (Gr 7)",
       "lessons": [
         {

@@ -1,0 +1,40 @@
+    <h2><span class="num">1</span> A path for every LED</h2>
+    <p class="big-idea">Electricity must be able to flow all the way <strong>around</strong>: out of the pin, through the resistor and the LED, and back to GND.</p>
+    <div class="stage wide" data-ml-no-theme data-fig="path"></div>
+    <p>Do the same for each of your six LEDs:</p>
+    <ol>
+      <li>A wire goes from the <strong>pin</strong> to the <strong>resistor</strong>.</li>
+      <li>The resistor goes to the <strong>long leg</strong> of the LED.</li>
+      <li>The <strong>short leg</strong> goes back to <strong>GND</strong>.</li>
+    </ol>
+    <p>Use the table that you made in Term 3, and tick off each LED as soon as it is connected. All the short legs may share the same GND.</p>
+    <p>Use one colour of wire for each LED colour: red wires for red, yellow for yellow and green for green. Then you see at once which wire belongs where.</p>
+    <p><strong>Stay safe:</strong> pull out the USB cable before you move a wire. Never connect your model to a wall plug.</p>
+    <button class="to-sim" onclick="goSim('sim-path')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Check the circuit</button>
+
+    <h2><span class="num">2</span> Find the fault</h2>
+    <p class="big-idea">Test <strong>one thing at a time</strong>. If you change three things together, you never know which one helped.</p>
+    <p>Every fault leaves a clue:</p>
+    <div class="table-wrap"><table class="compare-table">
+      <tr><th>What you see</th><th>What it may be</th></tr>
+      <tr><td>nothing lights up</td><td>no power: check the USB cable or the battery</td></tr>
+      <tr><td>one LED stays off</td><td>the LED is the wrong way round or broken</td></tr>
+      <tr><td>an LED flickers when you touch the model</td><td>a wire is loose</td></tr>
+      <tr><td>the test program works, but your own program doesn’t</td><td>a mistake in your program</td></tr>
+    </table></div>
+    <p>Begin with the easiest test. It takes one second to see whether the cable is in. Write down what you tested and what you saw.</p>
+    <button class="to-sim" onclick="goSim('sim-fault')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Be the fault finder</button>
+
+    <h2><span class="num">3</span> The last check of the program</h2>
+    <p class="big-idea">When all the lights work, load your <strong>own</strong> program and watch it from beginning to end, at least twice.</p>
+    <p>Compare it with the six steps from Term 3. Look at every light: does it go on at the right time, and does it also go <strong>off</strong> again?</p>
+    <p>A safe robot also has a safe <strong>beginning</strong>. When the electricity comes back after a power cut, nobody knows whose turn it is. So let both roads have red first:</p>
+    <div class="stage wide" data-ml-no-theme data-fig="safe"></div>
+    <p>These blocks stand <strong>above</strong> the forever loop, because they must happen only once.</p>
+    <p>Now close the boxes and the base. Tie the wires together so that nobody can pull on them, and shake the model gently. Does everything still work?</p>
+    <div class="try-box">
+      <span class="try-tag">Try this</span>
+      <h3>The secret fault</h3>
+      <p>Pull out the cable. Then make one fault in your friend’s model, such as a loose wire. How many tests does your friend need to find it? Now swap.</p>
+    </div>
+    <button class="to-sim" onclick="goSim('sim-check')"><i data-lucide="sparkles" style="width:16px;height:16px"></i> Check the program</button>

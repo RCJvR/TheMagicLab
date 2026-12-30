@@ -24,7 +24,14 @@ window.CC_LESSON_INDEX = {
     "coding/bigger-or-smaller": "Bigger or Smaller?",
     "coding/touch-and-turn": "Move, Touch and Turn Back",
     "robotics/build-to-stand": "Build It to Stand",
-    "robotics/project-design-and-make": "Project: Design and Make"
+    "robotics/project-design-and-make": "Project: Design and Make",
+    "devices/internet-help-and-harm": "The Internet: Help and Harm",
+    "apps/pictures-on-slides": "Pictures on Slides",
+    "apps/make-a-video": "Make a Video",
+    "coding/repeat-and-choose": "Repeat and Choose",
+    "coding/owl-and-mouse": "The Owl and the Mouse",
+    "robotics/put-it-together": "Put the Robot Together",
+    "robotics/project-test-and-tell": "Project: Test and Tell"
   },
   7: {
     "coding7/computational-thinking": "Computational Thinking",
