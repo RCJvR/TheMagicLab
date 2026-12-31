@@ -18,8 +18,8 @@ const literal = name => {                       // the object after "const name 
   }
   return new Function('return ' + page.slice(k, e + 1))();
 };
-const examples = literal('examples'), lessons = literal('LESSONS'), P = [];
-for (const n in examples) P.push(['example ' + n, examples[n]]);
+const examples = literal('examples'), lessons = literal('LESSONS'), exFiles = literal('exampleFiles'), P = [];
+for (const n in examples) P.push(['example ' + n, examples[n], exFiles[n]]);
 for (const g in lessons) for (const l of lessons[g]) P.push([`Gr ${g} ${l.title}`, l.code]);
 const own = P.length;
 P.push(...require('./check-java-cases.js'));

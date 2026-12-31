@@ -832,6 +832,7 @@ class JavaInterpreter {
   // files = the text files that the program may use: { 'marks.txt': 'Sam,67\n' }. Programs read, change and add files here
   constructor(outputFn, inputFn, files = {}) {
     this.files = files;
+    this.touchedFiles = false; // did the program change a file?
     this.writers = [];        // open files that the program writes to
     this.output = outputFn;   // (str, newline = true) => void
     this.inputFn = inputFn;   // (prompt) => Promise<string>
@@ -2170,7 +2171,7 @@ class JavaInterpreter {
       o.file = key;
     }
     o.auto = cls === 'PrintWriter' && !!o.to && b === true;
-    o.buf = ''; this.writers.push(o); return o;
+    o.buf = ''; this.writers.push(o); this.touchedFiles = true; return o;
   }
   flush(w, all = true) {
     const t = w.buf; w.buf = '';
@@ -2216,6 +2217,7 @@ class JavaInterpreter {
     return this.stream('Stream', async () => line() ?? END);
   }
   fileMethod(f, name, args, env) {
+    if (['delete', 'createNewFile', 'renameTo'].includes(name)) this.touchedFiles = true;
     const key = f.path.replace(/^\.\//, ''), here = typeof this.files[key] === 'string';
     switch (name + args.length) {
       case 'exists0': case 'isFile0': case 'canRead0': case 'canWrite0': return here;
