@@ -14,7 +14,7 @@ MMHelp.add(8, 13, {
     ["R","m4:0","Half of the base is 3 cm.","Die helfte van die basis is 3 cm.",["h² = 6² − 3² = 36 − 9","h = √(36 − 9)"],["h² = 6² − 3² = 36 − 9","h = √(36 − 9)"]],
     ["R","i:10","The height splits the base into two 8 cm parts.","Die hoogte verdeel die basis in twee dele van 8 cm.",["side² = 8² + 6² = 64 + 36 = 100","side = 10 cm"],["sy² = 8² + 6² = 64 + 36 = 100","sy = 10 cm"]],
     ["K","m4:3","Where does the theorem come from?","Waarvandaan kom die stelling?",["The theorem of Pythagoras only holds in right-angled triangles."],["Die stelling van Pythagoras geld net in reghoekige driehoeke."]],
-    ["R","i:6.93","Half the base is 4 cm.","Die helfte van die basis is 4 cm.",["h² = 8² − 4² = 64 − 16 = 48","h = √48 ≈ 6.93 cm"],["h² = 8² − 4² = 64 − 16 = 48","h = √48 ≈ 6,93 cm"]],
+    ["R","i:6.93","Half the base is 4 cm.","Die helfte van die basis is 4 cm.",["h² = 8² − 4² = 64 − 16 = 48","h = √48 ≈ 6,93 cm"],["h² = 8² − 4² = 64 − 16 = 48","h = √48 ≈ 6,93 cm"]],
     ["C","i:12","First find the equal sides.","Vind eers die gelyke sye.",["Equal sides: (36 − 10) ÷ 2 = 13 cm","h² = 13² − 5² = 144 → h = 12 cm"],["Gelyke sye: (36 − 10) ÷ 2 = 13 cm","h² = 13² − 5² = 144 → h = 12 cm"]]
   ],
   "1303": [

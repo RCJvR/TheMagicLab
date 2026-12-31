@@ -8,13 +8,13 @@ const TRAINING_MODULES = {
       id: 'jg-1',
       title: 'What is Java and why do we teach it?',
       level: 'beginner',
-      quiz: [{"q":"Why does Java Genie use turtle graphics rather than starting with console text output?","opts":["Learners see the effect of each command straight away","CAPS names turtle graphics as the required starting point","Drawing commands do not need correct Java syntax","Console output cannot be used to show loops or variables"],"ans":0,"exp":"Turtle graphics gives instant visual feedback and lets abstract concepts like loops and variables map onto something learners can see change on screen — that's the pedagogical point, not a CAPS requirement."},{"q":"A learner types Forward(100), clicks Run and nothing is drawn. What is the most likely cause?","opts":["100 is too far, so the turtle left the canvas","forward needs a second value for the direction","The number 100 must be stored in a variable first","Java is case-sensitive, so Forward is not forward"],"ans":3,"exp":"Java treats Forward and forward as two different names, and only forward exists. If a learner's code looks right and still does nothing, check that they clicked Run: that is the other common first-session slip."}],
+      quiz: [{"q":"Why does Java Drawing use turtle graphics rather than starting with console text output?","opts":["Learners see the effect of each command straight away","CAPS names turtle graphics as the required starting point","Drawing commands do not need correct Java syntax","Console output cannot be used to show loops or variables"],"ans":0,"exp":"Turtle graphics gives instant visual feedback and lets abstract concepts like loops and variables map onto something learners can see change on screen — that's the pedagogical point, not a CAPS requirement."},{"q":"A learner types Forward(100), clicks Run and nothing is drawn. What is the most likely cause?","opts":["100 is too far, so the turtle left the canvas","forward needs a second value for the direction","The number 100 must be stored in a variable first","Java is case-sensitive, so Forward is not forward"],"ans":3,"exp":"Java treats Forward and forward as two different names, and only forward exists. If a learner's code looks right and still does nothing, check that they clicked Run: that is the other common first-session slip."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>What is Java?</h4>
-            <p>Java is a <strong>general-purpose programming language</strong> first released in 1995. It's one of the most widely-used languages in the world — powering Android apps, banking systems, and enterprise software. The South African CAPS and IEB IT curricula specify Java for Grades 10–12, and Java Genie introduces it visually for Grades 8–9.</p>
+            <p>Java is a <strong>general-purpose programming language</strong> first released in 1995. It's one of the most widely-used languages in the world — powering Android apps, banking systems, and enterprise software. The South African CAPS and IEB IT curricula specify Java for Grades 10–12, and Java Drawing introduces it visually for Grades 8–9.</p>
             <p>The key idea: Java code is written by humans in text form, then <strong>compiled</strong> (translated) into bytecode that a computer can run. Your learners don't need to know how that works — they just need to know that their code does something.</p>
           </div>
           <div class="concept-block">
@@ -29,7 +29,7 @@ const TRAINING_MODULES = {
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong>Start with a demo, not instructions.</strong> Open Java Genie, run the first example, and let learners watch the turtle draw. Ask: "What do you think the code is doing?" before explaining anything. Curiosity first.</div>
+          <div class="teaching-tip"><strong>Start with a demo, not instructions.</strong> Open Java Drawing, run the first example, and let learners watch the turtle draw. Ask: "What do you think the code is doing?" before explaining anything. Curiosity first.</div>
           <div class="teaching-tip"><strong>Teach the mental model.</strong> Tell learners: "The turtle starts in the middle, facing right. Every command you give it moves or turns it. You're giving it directions like a GPS."</div>
         </div>
         <div class="module-section">
@@ -125,7 +125,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong>The infinite loop.</strong> Forgetting <code>i++</code> (or writing <code>i--</code>) means the loop condition never becomes false and the program freezes. Java Genie has a stop button for exactly this. Tell learners about it before they hit it.</div>
+          <div class="mistake-block"><strong>The infinite loop.</strong> Forgetting <code>i++</code> (or writing <code>i--</code>) means the loop condition never becomes false and the program freezes. Java Drawing has a stop button for exactly this. Tell learners about it before they hit it.</div>
           <div class="mistake-block"><strong>Off-by-one errors.</strong> <code>i &lt; 4</code> runs 4 times (0,1,2,3). <code>i &lt;= 4</code> runs 5 times. This confuses learners. Tip: start counting from 0 and use <code>&lt;</code> not <code>&lt;=</code> as the default.</div>
           <div class="mistake-block"><strong>Missing curly braces.</strong> <code>{ }</code> define what's inside the loop. Without them, only the very next line repeats. Teach learners to always use braces even for a single line.</div>
         </div>
@@ -142,7 +142,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="concept-block">
             <h4>What is a method?</h4>
             <p>A method is a <strong>named block of code that does one specific thing</strong>. Once written, you can call it by name as many times as you like. This avoids repeating the same code and makes programs easier to read.</p>
-            <p>In Java Genie, think of methods as teaching the turtle a new trick: you define it once, then call it whenever you want the trick performed.</p>
+            <p>In Java Drawing, think of methods as teaching the turtle a new trick: you define it once, then call it whenever you want the trick performed.</p>
           </div>
           <div class="code-example">
 <span class="cmt">// Define a method to draw a square</span>
@@ -166,7 +166,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong>Calling a method before defining it.</strong> Unlike variables, method order matters less in Java — but within the context of Java Genie, keep definitions at the top for clarity.</div>
+          <div class="mistake-block"><strong>Calling a method before defining it.</strong> Unlike variables, method order matters less in Java — but within the context of Java Drawing, keep definitions at the top for clarity.</div>
           <div class="mistake-block"><strong>Forgetting parameters vs arguments.</strong> The <em>parameter</em> is the placeholder in the definition (<code>int size</code>). The <em>argument</em> is the actual value when calling (<code>100</code>). Learners often confuse these terms.</div>
           <div class="mistake-block"><strong><code>void</code> vs return types.</strong> At this level keep everything <code>void</code> (the method does something but gives nothing back). Return types come in Grade 10+.</div>
         </div>
@@ -174,7 +174,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
     },
     {
       id: 'jg-5',
-      title: 'Structuring a lesson with Java Genie',
+      title: 'Structuring a lesson with Java Drawing',
       level: 'intermediate',
       quiz: [{"q":"In the suggested 60-minute lesson structure, what comes right after the 10-minute hook?","opts":["Teach the new idea with a live example","Learners start the practice challenge on their own","Learners share their screens and compare programs","A short test on the previous lesson's work"],"ans":0,"exp":"The structure runs Hook then Teach the concept then Learner practice then Share and reflect — direct instruction follows immediately after the hook, before independent practice begins."},{"q":"When a learner is stuck during practice time, what does the module recommend?","opts":["Show the corrected line and ask them to copy it out","Pair them with the strongest programmer in the class","Let them move on and come back to it at home","Ask a question such as \"What does i < 4 control?\""],"ans":3,"exp":"Guiding questions build understanding; handing over the fix short-circuits the learning. The module also recommends pairing stuck learners with someone who just finished, not necessarily the strongest programmer."}],
       content: `
@@ -182,11 +182,11 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="module-section-title">A suggested 60-minute lesson structure</div>
           <div class="concept-block">
             <h4>Minutes 0–10: Hook</h4>
-            <p>Open Java Genie on the projector. Run one of the examples (the spiral or star pattern works well). Ask: "Who can guess what the code does before I show them?" Take 2–3 guesses. Then reveal and run it.</p>
+            <p>Open Java Drawing on the projector. Run one of the examples (the spiral or star pattern works well). Ask: "Who can guess what the code does before I show them?" Take 2–3 guesses. Then reveal and run it.</p>
           </div>
           <div class="concept-block">
             <h4>Minutes 10–25: Teach the concept</h4>
-            <p>Introduce the new concept (e.g. loops). Explain it, write a simple example on the board or live in Java Genie. Run it. Ask learners to predict what will change if you modify one number.</p>
+            <p>Introduce the new concept (e.g. loops). Explain it, write a simple example on the board or live in Java Drawing. Run it. Ask learners to predict what will change if you modify one number.</p>
           </div>
           <div class="concept-block">
             <h4>Minutes 25–50: Learner practice</h4>
@@ -201,7 +201,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="module-section-title">Differentiation strategies</div>
           <div class="teaching-tip"><strong>For learners who finish early:</strong> "Now make it spiral outward" or "Add colour" or "Can you draw the South African flag using only turtle graphics?" Extension tasks keep fast finishers engaged without leaving others behind.</div>
           <div class="teaching-tip"><strong>For learners who are stuck:</strong> Pair them with a learner who's just finished, not your strongest programmer. Explaining it once is often better than having the concept explained to them.</div>
-          <div class="teaching-tip"><strong>For learners with no home internet:</strong> The service worker caches Java Genie for offline use — learners can continue at home even without data once they've loaded it once on Wi-Fi.</div>
+          <div class="teaching-tip"><strong>For learners with no home internet:</strong> The service worker caches Java Drawing for offline use — learners can continue at home even without data once they've loaded it once on Wi-Fi.</div>
         </div>
       `
     },
@@ -212,7 +212,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       quiz: [{"q":"A learner draws a correct square using four separate forward/turn calls instead of a for loop. How should this be marked?","opts":["Give no marks, because the task was about loops","Give half marks, because half of the skill is missing","Give marks for the correct output, then teach the loop version","Hold the mark back until the learner redoes it with a loop"],"ans":2,"exp":"The unconventional-but-working solution should be credited for its output; the loop is then taught as a smarter way to achieve the same result, not retroactively required for credit already earned."},{"q":"A learner understands the loop concept perfectly but types \"Forwrd\" instead of \"forward\" under time pressure. What's the recommended approach?","opts":["Give no marks, because the program does not run","Give partial credit, because the concept is understood","Give full marks and leave the spelling unmentioned","Give no marks now, but allow a rewrite at home"],"ans":1,"exp":"Syntax slips happen to professional developers too; a learner who clearly understands the underlying concept deserves partial credit rather than being penalised purely for a typo."}],
       content: `
         <div class="module-section">
-          <div class="module-section-title">Assessment approaches for Java Genie work</div>
+          <div class="module-section-title">Assessment approaches for Java Drawing work</div>
           <div class="concept-block">
             <h4>Practical assessment — draw a shape</h4>
             <p>Give learners a specification: "Draw a regular pentagon with side length 120 pixels, using a for loop and a variable for the side length." Assess on:</p>
@@ -265,7 +265,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           </div>
           <div class="concept-block">
             <h4>The basic HTML structure</h4>
-            <p>Every valid HTML page has the same skeleton. Learners don't need to memorise this — Web Wizard provides it automatically — but they should understand what each part does.</p>
+            <p>Every valid HTML page has the same skeleton. Learners don't need to memorise this — Web Page Builder provides it automatically — but they should understand what each part does.</p>
           </div>
           <div class="code-example">
 &lt;!<span class="kw">DOCTYPE</span> html&gt;          <span class="cmt">&lt;!-- tells the browser this is HTML5 --&gt;</span>
@@ -282,7 +282,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
           <div class="teaching-tip"><strong>Open a website and right-click → View Source.</strong> Show learners the raw HTML of a real website. It looks overwhelming, but finding the <code>&lt;h1&gt;</code> tag and matching it to the visible heading on screen makes it click immediately.</div>
-          <div class="teaching-tip"><strong>Live preview is the best teacher.</strong> Web Wizard's split-screen editor shows changes instantly. Tell learners: "Type something in the editor and watch the right side. That's your website."</div>
+          <div class="teaching-tip"><strong>Live preview is the best teacher.</strong> The Web Page Builder's split-screen editor shows changes instantly. Tell learners: "Type something in the editor and watch the right side. That's your website."</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
@@ -348,7 +348,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       id: 'ww-3',
       title: 'Links, images and page structure',
       level: 'intermediate',
-      quiz: [{"q":"A learner's <img src=\"myphoto.jpg\"> doesn't display in Web Wizard. What's the simplest fix?","opts":["Use the image's full https:// web address","Add a closing </img> tag after the image","Add alt text so the browser can find the file","Set the width so the browser knows how large it is"],"ans":0,"exp":"Relative local paths depend on file location, which Web Wizard's environment doesn't support the same way a real file system does — using a direct image URL (e.g. from Unsplash) sidesteps the whole problem."},{"q":"What's wrong with <b><i>text</b></i> ?","opts":["The tag opened first must be closed first","<b> and <i> cannot be used on the same text","Both tags must share one closing tag","The tag opened last must be closed first"],"ans":3,"exp":"HTML tags nest like brackets — the most recently opened tag must be closed first, so the correct order is <b><i>text</i></b>."}],
+      quiz: [{"q":"A learner's <img src=\"myphoto.jpg\"> doesn't display in the Web Page Builder. What's the simplest fix?","opts":["Use the image's full https:// web address","Add a closing </img> tag after the image","Add alt text so the browser can find the file","Set the width so the browser knows how large it is"],"ans":0,"exp":"Relative local paths depend on file location, which Web Page Builder's environment doesn't support the same way a real file system does — using a direct image URL (e.g. from Unsplash) sidesteps the whole problem."},{"q":"What's wrong with <b><i>text</b></i> ?","opts":["The tag opened first must be closed first","<b> and <i> cannot be used on the same text","Both tags must share one closing tag","The tag opened last must be closed first"],"ans":3,"exp":"HTML tags nest like brackets — the most recently opened tag must be closed first, so the correct order is <b><i>text</i></b>."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">The concept</div>
@@ -384,14 +384,14 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
-          <div class="mistake-block"><strong>Broken image paths.</strong> <code>src="myphoto.jpg"</code> only works if the image is in the same folder as the HTML file. For Web Wizard, use full URLs (https://...) to avoid this entirely.</div>
+          <div class="mistake-block"><strong>Broken image paths.</strong> <code>src="myphoto.jpg"</code> only works if the image is in the same folder as the HTML file. In the Web Page Builder, use full URLs (https://...) to avoid this entirely.</div>
           <div class="mistake-block"><strong>Nesting tags incorrectly.</strong> <code>&lt;b&gt;&lt;i&gt;text&lt;/b&gt;&lt;/i&gt;</code> is wrong — you must close the most recently opened tag first: <code>&lt;b&gt;&lt;i&gt;text&lt;/i&gt;&lt;/b&gt;</code>.</div>
         </div>
       `
     },
     {
       id: 'ww-4',
-      title: 'Structuring a lesson with Web Wizard',
+      title: 'Structuring a lesson with the Web Page Builder',
       level: 'intermediate',
       quiz: [{"q":"Why does the suggested lesson give a very specific deliverable (a heading, a paragraph, 3 CSS styles, one image or link) rather than an open-ended \"build a webpage\"?","opts":["Learners all finish at the same time, so no extension task is needed","Every page looks the same, so learners cannot copy each other","Learners are less likely to stall with \"I don't know what to do\"","Learners can skip the demonstration and start straight away"],"ans":2,"exp":"A vague brief often stalls learners who don't know where to start — naming concrete, checkable requirements gives them a clear target without limiting creativity in how they meet it."},{"q":"What's the recommended way to reduce the skill gap between stronger and weaker learners during HTML/CSS practice time?","opts":["Give weaker learners a shorter version of the task","Work in pairs and swap who types every 10 minutes","Seat learners of the same level together all term","Let the stronger learner type while the other watches"],"ans":1,"exp":"Pair programming with a regular switch of who's typing spreads both the typing practice and the thinking process across both partners, closing the gap faster than working alone."}],
       content: `
@@ -402,8 +402,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
             <p>Navigate to any simple website, right-click → View Page Source. Find the <code>&lt;h1&gt;</code> tag together. Ask: "Where does this text appear on the page?" This grounds the lesson in something real.</p>
           </div>
           <div class="concept-block">
-            <h4>Minutes 8–20: Live demonstration in Web Wizard</h4>
-            <p>Open Web Wizard on the projector. Use the HTML tab to type a basic page structure, narrating as you go. Switch to the CSS tab and add one style at a time. Ask predictions: "What will happen if I change this number?"</p>
+            <h4>Minutes 8–20: Live demonstration in the Web Page Builder</h4>
+            <p>Open the Web Page Builder on the projector. Use the HTML tab to type a basic page structure, narrating as you go. Switch to the CSS tab and add one style at a time. Ask predictions: "What will happen if I change this number?"</p>
           </div>
           <div class="concept-block">
             <h4>Minutes 20–50: Learner project time</h4>
@@ -425,10 +425,10 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       id: 'ww-5',
       title: 'Assessment and portfolio ideas',
       level: 'advanced',
-      quiz: [{"q":"What's the main benefit of a portfolio approach (one page built per week across a term) over a single end-of-term assessment?","opts":["It shows growth over the term, not one performance","It takes less time to mark than one final task","It removes the need to give learners a written brief","It lets learners be marked on their best page only"],"ans":0,"exp":"A portfolio captures a learner's progress over time, so one bad day doesn't define their whole mark the way a single high-stakes assessment can."},{"q":"A learner loses their Web Wizard file before submission. What's an acceptable alternative form of evidence?","opts":["A spoken description of what the page looked like","A classmate's file, if the two worked side by side","A mark estimated from the learner's earlier work","A screenshot of the rendered page from the lesson"],"ans":3,"exp":"A screenshot of the rendered page is accepted as valid evidence for most rubrics — encouraging learners to screenshot their work at the end of every lesson protects against exactly this situation."}],
+      quiz: [{"q":"What's the main benefit of a portfolio approach (one page built per week across a term) over a single end-of-term assessment?","opts":["It shows growth over the term, not one performance","It takes less time to mark than one final task","It removes the need to give learners a written brief","It lets learners be marked on their best page only"],"ans":0,"exp":"A portfolio captures a learner's progress over time, so one bad day doesn't define their whole mark the way a single high-stakes assessment can."},{"q":"A learner loses their Web Page Builder file before submission. What's an acceptable alternative form of evidence?","opts":["A spoken description of what the page looked like","A classmate's file, if the two worked side by side","A mark estimated from the learner's earlier work","A screenshot of the rendered page from the lesson"],"ans":3,"exp":"A screenshot of the rendered page is accepted as valid evidence for most rubrics — encouraging learners to screenshot their work at the end of every lesson protects against exactly this situation."}],
       content: `
         <div class="module-section">
-          <div class="module-section-title">Assessment approaches for Web Wizard work</div>
+          <div class="module-section-title">Assessment approaches for the Web Page Builder work</div>
           <div class="concept-block">
             <h4>Practical task: build a page to spec</h4>
             <p>Give learners a written specification like a brief from a "client" (e.g. a school tuck shop wants a simple website). Assess the submission against specific requirements:</p>
@@ -451,7 +451,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Saving and submitting work</div>
-          <div class="teaching-tip"><strong>Web Wizard has a download button.</strong> Learners can download their HTML file and submit it via email or Google Classroom. The file opens in any browser for marking — no special software needed.</div>
+          <div class="teaching-tip"><strong>The Web Page Builder has a download button.</strong> Learners can download their HTML file and submit it via email or Google Classroom. The file opens in any browser for marking — no special software needed.</div>
           <div class="teaching-tip"><strong>Screenshots are valid evidence.</strong> For learners who lose their work, a screenshot of the rendered preview is acceptable evidence for most assessment rubrics. Encourage learners to screenshot at the end of every lesson.</div>
         </div>
       `
@@ -469,7 +469,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>The core mental model</h4>
-            <p>AI Oracle teaches learners a three-layer model: <strong>data → pattern recognition → output</strong>. You don't need to understand backpropagation to teach this well. The key idea is that modern AI (specifically large language models like ChatGPT or Claude) learned by reading billions of text examples and adjusting billions of internal numbers called <strong>weights</strong> to minimise prediction errors.</p>
+            <p>The course teaches learners a three-layer model: <strong>data → pattern recognition → output</strong>. You don't need to understand backpropagation to teach this well. The key idea is that modern AI (specifically large language models like ChatGPT or Claude) learned by reading billions of text examples and adjusting billions of internal numbers called <strong>weights</strong> to minimise prediction errors.</p>
             <p>The result is a system that is extraordinarily good at producing plausible-sounding text — but that does not understand meaning, does not reason the way humans do, and does not have access to verified facts.</p>
           </div>
           <div class="concept-block">
@@ -501,7 +501,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>The four-part prompt structure</h4>
-            <p>AI Oracle teaches the <strong>Role → Context → Task → Format</strong> framework. Each part serves a distinct purpose:</p>
+            <p>The course teaches the <strong>Role → Context → Task → Format</strong> framework. Each part serves a distinct purpose:</p>
             <ul>
               <li><strong>Role:</strong> tells the AI what persona to adopt (<em>"You are a patient Maths tutor for Grade 9 learners"</em>)</li>
               <li><strong>Context:</strong> gives the AI the background it needs (<em>"I'm studying for my term test on algebra"</em>)</li>
@@ -520,7 +520,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
           <div class="mistake-block"><strong>One-line prompts.</strong> Most learners start with the shortest possible prompt. The prompt builder's star rating helps make the quality gap visible — a one-line prompt scores 0–1 stars, a structured prompt scores 3–4. The score creates intrinsic motivation to improve.</div>
-          <div class="mistake-block"><strong>Treating the first response as final.</strong> Prompting is iterative. Teach learners to follow up: "That's too complex — simplify it for a Grade 9 level" or "Give me one more example." AI Oracle introduces this in Lesson 6 (advanced prompting).</div>
+          <div class="mistake-block"><strong>Treating the first response as final.</strong> Prompting is iterative. Teach learners to follow up: "That's too complex — simplify it for a Grade 9 level" or "Give me one more example." The course introduces this in Lesson 6 (advanced prompting).</div>
         </div>
       `
     },
@@ -534,7 +534,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>Why this conversation is urgent</h4>
-            <p>Research suggests a significant proportion of secondary school learners have used AI to complete assignments. The question is no longer whether your learners are using AI — it's whether they're using it in ways that support or undermine their learning. The goal of the AI Oracle ethics unit is not to frighten learners into avoiding AI, but to help them develop <strong>principled, self-aware AI use</strong>.</p>
+            <p>Research suggests a significant proportion of secondary school learners have used AI to complete assignments. The question is no longer whether your learners are using AI — it's whether they're using it in ways that support or undermine their learning. The goal of the AI ethics unit is not to frighten learners into avoiding AI, but to help them develop <strong>principled, self-aware AI use</strong>.</p>
           </div>
           <div class="concept-block">
             <h4>The spectrum approach</h4>
@@ -562,7 +562,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
       id: 'ao-4',
       title: 'Assessing AI literacy — what good looks like',
       level: 'intermediate',
-      quiz: [{"q":"Why is a \"hallucination hunt\" (an AI paragraph with 1-2 planted errors) a good assessment task for AI literacy?","opts":["Learners must judge a claim and check whether it is true","Learners must remember the facts taught in the last lesson","Learners must write a prompt that produces no errors","Learners must explain how a neural network is trained"],"ans":0,"exp":"The task rewards the process of spotting and verifying a questionable claim, not just recalling a fact — this directly assesses critical evaluation, one of the four observable AI-literacy skills the module names."},{"q":"Why does the module suggest running AI Oracle content in Life Orientation or English rather than treating it as IT-only?","opts":["IT periods are needed for the practical assessment tasks","AI Oracle's lessons do not need a device in those subjects","CAPS places artificial intelligence outside the IT curriculum","Judging claims and arguing ethically matter in every subject"],"ans":3,"exp":"AI literacy skills are genuinely cross-curricular — critical evaluation and ethical reasoning matter as much in Life Orientation or English as in IT, so the module is designed to travel across subjects."}],
+      quiz: [{"q":"Why is a \"hallucination hunt\" (an AI paragraph with 1-2 planted errors) a good assessment task for AI literacy?","opts":["Learners must judge a claim and check whether it is true","Learners must remember the facts taught in the last lesson","Learners must write a prompt that produces no errors","Learners must explain how a neural network is trained"],"ans":0,"exp":"The task rewards the process of spotting and verifying a questionable claim, not just recalling a fact — this directly assesses critical evaluation, one of the four observable AI-literacy skills the module names."},{"q":"Why does the module suggest running the AI lessons in Life Orientation or English rather than treating it as IT-only?","opts":["IT periods are needed for the practical assessment tasks","the AI lessons do not need a device in those subjects","CAPS places artificial intelligence outside the IT curriculum","Judging claims and arguing ethically matter in every subject"],"ans":3,"exp":"AI literacy skills are genuinely cross-curricular — critical evaluation and ethical reasoning matter as much in Life Orientation or English as in IT, so the module is designed to travel across subjects."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">What to assess</div>
@@ -585,8 +585,8 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         </div>
         <div class="module-section">
           <div class="module-section-title">Integration with other subjects</div>
-          <div class="teaching-tip"><strong>AI Oracle is cross-curricular.</strong> The skills it teaches — critical evaluation, structured communication, ethical reasoning — are valuable in every subject. Consider running it during Life Orientation, English, or a dedicated digital literacy period rather than treating it as an IT-only topic.</div>
-          <div class="teaching-tip"><strong>Pair with a subject-specific task.</strong> After completing AI Oracle, assign a "use AI responsibly to help you study [topic from your syllabus]" task. Learners apply the module skills immediately in a real context, which dramatically improves retention.</div>
+          <div class="teaching-tip"><strong>How AI Works is cross-curricular.</strong> The skills it teaches — critical evaluation, structured communication, ethical reasoning — are valuable in every subject. Consider running it during Life Orientation, English, or a dedicated digital literacy period rather than treating it as an IT-only topic.</div>
+          <div class="teaching-tip"><strong>Pair with a subject-specific task.</strong> After completing the AI lessons, assign a "use AI responsibly to help you study [topic from your syllabus]" task. Learners apply the module skills immediately in a real context, which dramatically improves retention.</div>
         </div>
       `
     },
@@ -594,15 +594,15 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
   'math-magician': [
     {
       id: 'mm-1',
-      title: 'Getting the most out of Math Magician',
+      title: 'Getting the most out of Mathematics',
       level: 'beginner',
-      quiz: [{"q":"What's the recommended order for using a Math Magician calculator/explorer with a class?","opts":["Explore with the calculator, then work the example by hand","Do the practice quiz, then use the calculator on any errors","Work the example by hand, then check it with the calculator","Show the calculator's answer, then ask learners to explain it"],"ans":2,"exp":"The calculators are for checking and exploring \"what if,\" not for solving the first problem of a lesson — reversing that order teaches learners to treat maths as a black box that just gives them the answer."},{"q":"Why does the module recommend assigning specific named topics via the Assignments tab, rather than whole chapters?","opts":["Learners can see only one assigned topic at a time","You can target exactly what the class is behind on","Whole chapters do not record results on the dashboard","Single topics count towards the CAPS assessment mark"],"ans":1,"exp":"Picking individual topics by name lets a teacher target precisely what a class needs, instead of assigning an entire chapter learners may have partly covered already."}],
+      quiz: [{"q":"What's the recommended order for using a Mathematics calculator/explorer with a class?","opts":["Explore with the calculator, then work the example by hand","Do the practice quiz, then use the calculator on any errors","Work the example by hand, then check it with the calculator","Show the calculator's answer, then ask learners to explain it"],"ans":2,"exp":"The calculators are for checking and exploring \"what if,\" not for solving the first problem of a lesson — reversing that order teaches learners to treat maths as a black box that just gives them the answer."},{"q":"Why does the module recommend assigning specific named topics via the Assignments tab, rather than whole chapters?","opts":["Learners can see only one assigned topic at a time","You can target exactly what the class is behind on","Whole chapters do not record results on the dashboard","Single topics count towards the CAPS assessment mark"],"ans":1,"exp":"Picking individual topics by name lets a teacher target precisely what a class needs, instead of assigning an entire chapter learners may have partly covered already."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>How every topic is built</h4>
-            <p>Every topic in Math Magician (Grades 8–12, CAPS and IEB) follows the same four-part structure: a <strong>definition box</strong> (the rule/theorem, stated precisely), a <strong>worked example</strong>, an <strong>interactive calculator or explorer</strong> specific to that topic, and a short practice quiz mixing multiple-choice and typed-answer questions.</p>
+            <p>Every topic in Mathematics (Grades 8–12, CAPS and IEB) follows the same four-part structure: a <strong>definition box</strong> (the rule/theorem, stated precisely), a <strong>worked example</strong>, an <strong>interactive calculator or explorer</strong> specific to that topic, and a short practice quiz mixing multiple-choice and typed-answer questions.</p>
             <p>The interactive tools have real names per topic — the Special Angles Explorer (Grade 10 trig), the Triangle Angle Calculator and Similarity &amp; Midpoint Calculator (Euclidean geometry), the Interest Calculator and Inflation &amp; Growth Time-Travel Calculator (financial maths), and more. Each one doesn't just give an answer — it shows the derivation, step by step, for whatever values a learner enters.</p>
           </div>
           <div class="concept-block">
@@ -1054,15 +1054,15 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
   'science-sage': [
     {
       id: 'ss-1',
-      title: 'Getting the most out of Science Sage',
+      title: 'Getting the most out of Science',
       level: 'beginner',
-      quiz: [{"q":"What's the recommended way to use the Explore part of a Science Sage lesson?","opts":["Set it as extra work for learners who finish early","Let learners use it after the Workbook has been marked","Project it and ask for predictions before changing a variable","Explain every result first, then let learners confirm it"],"ans":2,"exp":"The simulations are built to isolate exactly one variable at a time — deliberate pedagogy, not decoration. Projecting it as a live demo and asking learners to predict first is the recommended approach."},{"q":"Why must the CAPS/IEB toggle be set correctly before planning a Science Sage lesson?","opts":["The toggle sets the language that the lesson is shown in","Some topics differ, so learners could study the wrong content","The toggle decides which learners can open the lesson","The Workbook marks are added up differently for each one"],"ans":1,"exp":"CAPS and IEB genuinely diverge in places, not just in wording — confirming the correct curriculum once, then always using the matching toggle setting, avoids teaching content that isn't assessed for that class."}],
+      quiz: [{"q":"What's the recommended way to use the Explore part of a Science lesson?","opts":["Set it as extra work for learners who finish early","Let learners use it after the Workbook has been marked","Project it and ask for predictions before changing a variable","Explain every result first, then let learners confirm it"],"ans":2,"exp":"The simulations are built to isolate exactly one variable at a time — deliberate pedagogy, not decoration. Projecting it as a live demo and asking learners to predict first is the recommended approach."},{"q":"Why must the CAPS/IEB toggle be set correctly before planning a Science lesson?","opts":["The toggle sets the language that the lesson is shown in","Some topics differ, so learners could study the wrong content","The toggle decides which learners can open the lesson","The Workbook marks are added up differently for each one"],"ans":1,"exp":"CAPS and IEB genuinely diverge in places, not just in wording — confirming the correct curriculum once, then always using the matching toggle setting, avoids teaching content that isn't assessed for that class."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>Lessons share the same four sections</h4>
-            <p>Science Sage spans Natural Sciences (Grades 4–9) and Physical Sciences / Life Sciences (Grades 10–12), and its lessons share one structure: <strong>Lesson</strong> (the theory, with formulas and worked examples), <strong>Explore</strong> (an interactive simulation specific to that topic), <strong>Practice</strong> (multiple-choice questions with instant feedback), and <strong>Workbook</strong> (printable exam-style questions with mark allocations). A few Grade 12 lessons have no Explore.</p>
+            <p>Science spans Natural Sciences (Grades 4–9) and Physical Sciences / Life Sciences (Grades 10–12), and its lessons share one structure: <strong>Lesson</strong> (the theory, with formulas and worked examples), <strong>Explore</strong> (an interactive simulation specific to that topic), <strong>Practice</strong> (multiple-choice questions with instant feedback), and <strong>Workbook</strong> (printable exam-style questions with mark allocations). A few Grade 12 lessons have no Explore.</p>
             <p>The page shows one part at a time. The button at the bottom opens the next part, and <strong>Contents</strong> at the top jumps straight to any part, including Explore, Practice and Workbook. <strong>Show all</strong> puts the whole lesson on one page, which helps when you prepare. The coloured block at the top left goes back to the album (Grades 4–6), the building (Grades 7–9) or the subject (Grades 10–12).</p>
             <p>Where CAPS and IEB genuinely diverge on a topic, lessons include a CAPS/IEB toggle near the top — switching it reveals curriculum-specific content blocks (marked clearly) instead of guessing which version applies to your class.</p>
           </div>
@@ -1694,20 +1694,20 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
   'computer-codex': [
     {
       id: 'cc-1',
-      title: 'Getting the most out of Computer Codex',
+      title: 'Getting the most out of CAT, IT and Coding',
       level: 'beginner',
-      quiz: [{"q":"Why does Computer Codex have a single \"Subject & Grade\" dropdown at the top of the sidebar?","opts":["To change subject, grade and curriculum in one step","To filter the lessons by how difficult they are","To choose which class will receive an assignment","To switch the lesson between theory and practical"],"ans":0,"exp":"Computer Codex covers three subjects and multiple curriculum variants — the dropdown lets a teacher pick the correct combination once at the start of a lesson rather than navigating a long combined list."},{"q":"Why shouldn't the practice quiz at the end of a lesson be skipped just because it's marked \"optional\"?","opts":["It has to be passed before the next lesson opens","It is the only part that appears on the dashboard","It covers content that the lesson leaves out","It is the quickest check that the lesson was understood"],"ans":3,"exp":"Optional only refers to not being a blocking gate — the quiz remains the fastest available check that the lesson's content actually landed with learners."}],
+      quiz: [{"q":"Why does CAT, IT and Coding have a single \"Subject & Grade\" dropdown at the top of the sidebar?","opts":["To change subject, grade and curriculum in one step","To filter the lessons by how difficult they are","To choose which class will receive an assignment","To switch the lesson between theory and practical"],"ans":0,"exp":"CAT, IT and Coding covers three subjects and multiple curriculum variants — the dropdown lets a teacher pick the correct combination once at the start of a lesson rather than navigating a long combined list."},{"q":"Why shouldn't the practice quiz at the end of a lesson be skipped just because it's marked \"optional\"?","opts":["It has to be passed before the next lesson opens","It is the only part that appears on the dashboard","It covers content that the lesson leaves out","It is the quickest check that the lesson was understood"],"ans":3,"exp":"Optional only refers to not being a blocking gate — the quiz remains the fastest available check that the lesson's content actually landed with learners."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>One tool, three subjects</h4>
-            <p>Computer Codex covers Coding &amp; Robotics (Grade 7–9), then splits into CAT and IT for Grades 10–12, each with a CAPS and an IEB variant. The "Subject &amp; Grade" dropdown at the top of the sidebar switches between all of these in one selection — pick it once at the start of a lesson rather than hunting through a long combined list. Inside a lesson the sidebar is hidden: open <strong>Contents</strong> and choose <strong>All lessons</strong> to see it. Grade 7–9 learners can also open any lesson from the coding wing of their building.</p>
+            <p>CAT, IT and Coding covers Coding &amp; Robotics (Grade 7–9), then splits into CAT and IT for Grades 10–12, each with a CAPS and an IEB variant. The "Subject &amp; Grade" dropdown at the top of the sidebar switches between all of these in one selection — pick it once at the start of a lesson rather than hunting through a long combined list. Inside a lesson the sidebar is hidden: open <strong>Contents</strong> and choose <strong>All lessons</strong> to see it. Grade 7–9 learners can also open any lesson from the coding wing of their building.</p>
             <p>Every lesson mixes short theory sections with hands-on visual boxes — diagrams, interactive explorers, and worked mockups of things like GUI elements or a network's scale — plus an optional practice quiz at the end. The visuals are built as real, exact diagrams (not screenshots or stock images), so what you see is always technically accurate to what's being taught.</p>
           </div>
           <div class="concept-block">
             <h4>It remembers where you left off</h4>
-            <p>Reopening Computer Codex jumps you straight back to the last lesson you were viewing, in whichever subject/grade you were in — you don't need to manually navigate back to where a class left off last period.</p>
+            <p>Reopening CAT, IT and Coding jumps you straight back to the last lesson you were viewing, in whichever subject/grade you were in — you don't need to manually navigate back to where a class left off last period.</p>
           </div>
         </div>
         <div class="module-section">
@@ -1864,7 +1864,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="module-section-title">How to teach it</div>
           <div class="teaching-tip"><strong>Use the built-in AI timeline as a spine for the whole lesson.</strong> Walking from the 1950s Turing Test through 1980s–90s Machine Learning, the 2012 deep-learning breakthrough, to 2022's ChatGPT gives learners a sense that this is decades of accumulated progress, not something that appeared overnight.</div>
           <div class="teaching-tip"><strong>Ask learners to classify tools they already use as Narrow AI.</strong> Spotify recommendations, TikTok's feed, Google search — naming familiar tools as Narrow AI makes the abstract category concrete and shows them they interact with AI far more often than they'd assumed.</div>
-          <div class="teaching-tip"><strong>Separate "how AI works" from "how to use AI ethically."</strong> This unit covers the mechanics; ethical use (plagiarism, verification, academic integrity) is covered in depth in AI Oracle — cross-reference it directly rather than trying to cover both in one Computer Codex lesson.</div>
+          <div class="teaching-tip"><strong>Separate "how AI works" from "how to use AI ethically."</strong> This unit covers the mechanics; ethical use (plagiarism, verification, academic integrity) is covered in depth in How AI Works — cross-reference it directly rather than trying to cover both in one lesson.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
@@ -1908,15 +1908,15 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
   'code-conjurer': [
     {
       id: 'cj-1',
-      title: 'Getting the most out of Code Conjurer',
+      title: 'Getting the most out of Java for IT',
       level: 'beginner',
-      quiz: [{"q":"Why does Code Conjurer running a real Java interpreter matter for teaching, compared to a scripted simulation?","opts":["Learners see the same output whatever they type","Learners' mistakes are corrected automatically","Learners see real output and real error messages","Learners' programs run faster than in other tools"],"ans":2,"exp":"Because the code genuinely executes, learners get authentic console output and real errors — exactly like a professional IDE, just self-contained and safe to experiment in."},{"q":"What's the recommended first step before a learner attempts a lesson's challenge task?","opts":["Write the worked example again from memory","Run the worked example without changing it","Try the challenge, then look at the example","Read the callout boxes and skip the example"],"ans":1,"exp":"Running the worked example unedited establishes what \"working\" looks like as a reference point before learners attempt to extend it in the challenge — skipping this often means they can't tell whether their own change broke something."}],
+      quiz: [{"q":"Why does running a real Java interpreter matter for teaching, compared to a scripted simulation?","opts":["Learners see the same output whatever they type","Learners' mistakes are corrected automatically","Learners see real output and real error messages","Learners' programs run faster than in other tools"],"ans":2,"exp":"Because the code genuinely executes, learners get authentic console output and real errors — exactly like a professional IDE, just self-contained and safe to experiment in."},{"q":"What's the recommended first step before a learner attempts a lesson's challenge task?","opts":["Write the worked example again from memory","Run the worked example without changing it","Try the challenge, then look at the example","Read the callout boxes and skip the example"],"ans":1,"exp":"Running the worked example unedited establishes what \"working\" looks like as a reference point before learners attempt to extend it in the challenge — skipping this often means they can't tell whether their own change broke something."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>A real Java interpreter, not a simulation</h4>
-            <p>Code Conjurer (Grade 10–12, IEB Java) runs a genuine, built-in Java interpreter in the browser — when a learner presses Run, their actual code executes, with real <strong>Console output</strong> and a <strong>Variable inspector</strong> panel showing the program's state. Errors, correct output, and runtime crashes are all real, not scripted — exactly like a professional IDE, just self-contained and safe to experiment in.</p>
+            <p>Java for IT (Grade 10–12, IEB Java) runs a genuine, built-in Java interpreter in the browser — when a learner presses Run, their actual code executes, with real <strong>Console output</strong> and a <strong>Variable inspector</strong> panel showing the program's state. Errors, correct output, and runtime crashes are all real, not scripted — exactly like a professional IDE, just self-contained and safe to experiment in.</p>
           </div>
           <div class="concept-block">
             <h4>Every lesson ends with an open-ended challenge</h4>
@@ -1957,7 +1957,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           <div class="module-section-title">How to teach it</div>
           <div class="teaching-tip"><strong>Teach integer division as a rule with a fix, not just a warning.</strong> <code>7 / 2</code> truncates to <code>3</code> in Java. Show the fix side by side: <code>(double) 7 / 2</code> gives <code>3.5</code>. IEB "what is the output" questions test this constantly — run both versions live so learners see the difference rather than just being told about it.</div>
           <div class="teaching-tip"><strong>Use the modulus operator on problems learners already find intuitive.</strong> Even/odd checking (<code>n % 2 == 0</code>) and "last digit of a number" (<code>n % 10</code>) are concrete, memorable applications rather than an abstract rule about remainders.</div>
-          <div class="teaching-tip"><strong>Run every example and let the console prove the point.</strong> Since Code Conjurer executes real Java, don't just explain integer division or modulus verbally — run the actual comparison and let learners read the real printed output themselves.</div>
+          <div class="teaching-tip"><strong>Run every example and let the console prove the point.</strong> Since the editor executes real Java, don't just explain integer division or modulus verbally — run the actual comparison and let learners read the real printed output themselves.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common learner mistakes</div>
@@ -2064,30 +2064,30 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
   'tech-tower': [
     {
       id: 'tt-1',
-      title: 'Orientation: how Tech Tower is structured',
+      title: 'Orientation: how Technology is structured',
       level: 'foundational',
-      quiz: [{"q":"Every Tech Tower lesson follows which four-part structure?","opts":["Lesson, Explore, Practice, Workbook","Theory, Explore, Test, Homework","Lesson, Practice, Project, Exam","Explore, Explain, Practice, Report"],"ans":0,"exp":"Every lesson uses the identical Lesson/Explore/Practice/Workbook pattern, matching the structure used across other Magic Lab tools."},{"q":"What's the recommended order for introducing a new Tech Tower topic to a class?","opts":["Lesson first, then use Explore to confirm the theory","Practice first, then use Lesson to correct mistakes","Workbook first, then use Explore to check the answers","Explore first, then use Lesson to explain what happened"],"ans":3,"exp":"The module recommends letting learners break something in the simulator first (e.g. short-circuit the Circuit Builder), then using the Lesson part to explain the underlying reason — this order builds stronger understanding than lecturing first."}],
+      quiz: [{"q":"Every Technology lesson follows which four-part structure?","opts":["Lesson, Explore, Practice, Workbook","Theory, Explore, Test, Homework","Lesson, Practice, Project, Exam","Explore, Explain, Practice, Report"],"ans":0,"exp":"Every lesson uses the identical Lesson/Explore/Practice/Workbook pattern, matching the structure used across other Magic Lab tools."},{"q":"What's the recommended order for introducing a new Technology topic to a class?","opts":["Lesson first, then use Explore to confirm the theory","Practice first, then use Lesson to correct mistakes","Workbook first, then use Explore to check the answers","Explore first, then use Lesson to explain what happened"],"ans":3,"exp":"The module recommends letting learners break something in the simulator first (e.g. short-circuit the Circuit Builder), then using the Lesson part to explain the underlying reason — this order builds stronger understanding than lecturing first."}],
       content: `
         <div class="module-section">
           <div class="module-section-title">The concept</div>
           <div class="concept-block">
             <h4>Four CAPS strands, Grades 7 to 9</h4>
-            <p>Tech Tower covers the CAPS Technology strands for Grades 7 to 9: <strong>Structures</strong> (frame structures, forces, technical drawing), <strong>Mechanical Systems &amp; Control</strong> (simple machines, gears, pulleys, hydraulics/pneumatics), <strong>Electrical Systems &amp; Control</strong> (circuits, Ohm's Law, electronic components, logic gates), and <strong>Processing</strong> (materials, packaging, the impact and bias of technology). Every lesson file is tagged with its strand, grade, term and lesson number in the header — for example "Grade 8 · Structures · Term 1 · Lesson 1" — so you can map a lesson directly onto your own CAPS pacing document.</p>
+            <p>Technology covers the CAPS Technology strands for Grades 7 to 9: <strong>Structures</strong> (frame structures, forces, technical drawing), <strong>Mechanical Systems &amp; Control</strong> (simple machines, gears, pulleys, hydraulics/pneumatics), <strong>Electrical Systems &amp; Control</strong> (circuits, Ohm's Law, electronic components, logic gates), and <strong>Processing</strong> (materials, packaging, the impact and bias of technology). Every lesson file is tagged with its strand, grade, term and lesson number in the header — for example "Grade 8 · Structures · Term 1 · Lesson 1" — so you can map a lesson directly onto your own CAPS pacing document.</p>
           </div>
           <div class="concept-block">
             <h4>The same four-part lesson shape, every time</h4>
-            <p>Every Tech Tower lesson follows the identical <strong>Lesson / Explore / Practice / Workbook</strong> pattern used across every other Magic Lab tool: Lesson is the readable content with callouts and key-fact boxes; Explore is a hands-on interactive simulator specific to that topic (a circuit builder, a gear train, a hydraulic press calculator); Practice is an auto-marked multiple-choice quiz with worked explanations; Workbook is a printable set of exam-style written questions with mark allocations, for offline/exercise-book work.</p>
-            <p>The page shows one part at a time. The button at the bottom opens the next part, and <strong>Contents</strong> jumps straight to any part. <strong>Show all</strong> puts the whole lesson on one page. The yellow block at the top left goes back to the Tech Tower, where every lesson has a room. When a learner answers all the practice questions of a lesson, its room stays lit.</p>
+            <p>Every Technology lesson follows the identical <strong>Lesson / Explore / Practice / Workbook</strong> pattern used across every other Magic Lab tool: Lesson is the readable content with callouts and key-fact boxes; Explore is a hands-on interactive simulator specific to that topic (a circuit builder, a gear train, a hydraulic press calculator); Practice is an auto-marked multiple-choice quiz with worked explanations; Workbook is a printable set of exam-style written questions with mark allocations, for offline/exercise-book work.</p>
+            <p>The page shows one part at a time. The button at the bottom opens the next part, and <strong>Contents</strong> jumps straight to any part. <strong>Show all</strong> puts the whole lesson on one page. The yellow block at the top left goes back to the Technology tower, where every lesson has a room. When a learner answers all the practice questions of a lesson, its room stays lit.</p>
           </div>
         </div>
         <div class="module-section">
           <div class="module-section-title">How to teach it</div>
-          <div class="teaching-tip"><strong>Send learners straight to the Explore part before you explain the theory.</strong> Tech Tower's simulators are built to be discovered by trial and error — the Circuit Builder lights a lamp or warns of a short circuit instantly, the Gear Train Simulator spins two meshed gears live. Let learners break something in the simulator first, then use the Lesson part to explain why it broke — this order sticks far better than lecturing first.</div>
+          <div class="teaching-tip"><strong>Send learners straight to the Explore part before you explain the theory.</strong> The Technology simulators are built to be discovered by trial and error — the Circuit Builder lights a lamp or warns of a short circuit instantly, the Gear Train Simulator spins two meshed gears live. Let learners break something in the simulator first, then use the Lesson part to explain why it broke — this order sticks far better than lecturing first.</div>
           <div class="teaching-tip"><strong>Use the Workbook part as your formal written assessment.</strong> Every Workbook question carries a CAPS-style mark allocation (e.g. "Question 4 · (5 marks)") and is designed to be printed and answered in an exercise book — this is your ready-made formal task or homework, matched exactly to that lesson's content.</div>
         </div>
         <div class="module-section">
           <div class="module-section-title">Common mistakes to watch for</div>
-          <div class="mistake-block"><strong>Assigning a Grade 9 lesson before its Grade 8 prerequisite.</strong> Tech Tower's Grade 9 lessons explicitly revise Grade 8 concepts first (e.g. the Ohm's Law lesson opens by revising series/parallel cells and switches from Grade 8's circuits lesson) — check the "Revision:" heading at the top of a Grade 9 lesson body to confirm which prior lesson it assumes.</div>
+          <div class="mistake-block"><strong>Assigning a Grade 9 lesson before its Grade 8 prerequisite.</strong> The Grade 9 lessons explicitly revise Grade 8 concepts first (e.g. the Ohm's Law lesson opens by revising series/parallel cells and switches from Grade 8's circuits lesson) — check the "Revision:" heading at the top of a Grade 9 lesson body to confirm which prior lesson it assumes.</div>
           <div class="mistake-block"><strong>Treating Practice and Workbook as interchangeable.</strong> Practice is instant, auto-marked, and meant for self-check repetition; Workbook is a fixed, printable, marked task. Assigning only Practice for a formal assessment leaves you without a paper trail or mark allocations.</div>
         </div>
       `
@@ -2306,7 +2306,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
           </div>
           <div class="lp-step">
             <div class="lp-step-label">Direct instruction <span class="lp-step-time">· 10 min</span></div>
-            <p>Open Robot Realm on the Empty Arena map and show the starter program on the projector. Read it aloud line by line, pointing out that <code>robot.moveForward(100)</code> then <code>robot.turnRight(90)</code>, repeated four times, draws a square — but only because each step assumes the heading left over from the step before it. Turn on the "🐢 slow" speed and Run it once uninterrupted so the class watches the square trace out.</p>
+            <p>Open the Robot Simulator on the Empty Arena map and show the starter program on the projector. Read it aloud line by line, pointing out that <code>robot.moveForward(100)</code> then <code>robot.turnRight(90)</code>, repeated four times, draws a square — but only because each step assumes the heading left over from the step before it. Turn on the "🐢 slow" speed and Run it once uninterrupted so the class watches the square trace out.</p>
           </div>
           <div class="lp-step">
             <div class="lp-step-label">Guided practice <span class="lp-step-time">· 10 min</span></div>
@@ -2569,7 +2569,7 @@ size = size + <span class="num">50</span>;      <span class="cmt">// updates the
         <div class="module-section">
           <div class="module-section-title">Differentiation &amp; misconceptions to watch for</div>
           <div class="teaching-tip"><strong>Use this lesson as a bridge, not a one-off.</strong> Learners who are anxious about typing exact JavaScript syntax often gain real confidence once they see that a Blocks program they already understand generates the "scary" text code automatically — introduce the JS toggle early and often across all six earlier lessons, not just this one.</div>
-          <div class="mistake-block"><strong>Telling learners that "real" programmers only use text code.</strong> Blocks mode isn't training wheels to be discarded — it exists in Robot Realm (and in professional tools like Blockly-based robotics IDEs) because it eliminates syntax errors (missing brackets, semicolons) so learners can focus entirely on logic. Frame the Blocks/JS toggle as two equally valid views of the same program, chosen based on what's most useful for the task at hand.</div>
+          <div class="mistake-block"><strong>Telling learners that "real" programmers only use text code.</strong> Blocks mode isn't training wheels to be discarded — it exists in the Robot Simulator (and in professional tools like Blockly-based robotics IDEs) because it eliminates syntax errors (missing brackets, semicolons) so learners can focus entirely on logic. Frame the Blocks/JS toggle as two equally valid views of the same program, chosen based on what's most useful for the task at hand.</div>
         </div>
       `
     },
@@ -2593,7 +2593,7 @@ const ATP_DATA = {
         "topic": "Whole numbers, integers, common & decimal fractions",
         "summary": "Properties of numbers, the four operations, and calculations with fractions and decimals — the arithmetic foundation everything else builds on.",
         "objective": "By the end of this topic, learners will be able to: perform the four basic operations (+, −, ×, ÷) on whole numbers, integers, and common and decimal fractions; convert between fractions, decimals and percentages; and apply the correct order of operations (BODMAS) to multi-step calculations.",
-        "activity": "Open with a quick diagnostic — 5-6 mixed mental-maths questions covering whole numbers and integers from Grade 7 — to see where the class actually is before pacing the rest. Teach integers first (number line, adding/subtracting/multiplying/dividing positive and negative numbers), then move to common fractions (equivalent fractions, the four operations, mixed numbers) and finish with decimal fractions and conversions between all three forms. Use Math Magician Grade 8, Chapter 1 (Whole Numbers, Ratios, Rates & Finance) for guided practice and immediate feedback between each sub-topic, and set worked examples on the board before learners attempt problems independently in pairs.",
+        "activity": "Open with a quick diagnostic — 5-6 mixed mental-maths questions covering whole numbers and integers from Grade 7 — to see where the class actually is before pacing the rest. Teach integers first (number line, adding/subtracting/multiplying/dividing positive and negative numbers), then move to common fractions (equivalent fractions, the four operations, mixed numbers) and finish with decimal fractions and conversions between all three forms. Use Mathematics Grade 8, Chapter 1 (Whole Numbers, Ratios, Rates & Finance) for guided practice and immediate feedback between each sub-topic, and set worked examples on the board before learners attempt problems independently in pairs.",
         "assessmentPlan": "Formative: short number-operations quiz after integers, and a fractions/decimals quiz before moving on to the next topic. Keep both quick (10-15 min) so you can adjust pacing before the bigger financial-context assessment later in the term.",
         "differentiation": "Support: provide a number line and a BODMAS reference card for learners still shaky on integer operations; work through 2-3 examples together before releasing to independent practice. Extension: pose multi-step problems mixing all three number forms in one calculation (e.g. a recipe-scaling or shopping-total problem) for learners who finish early.",
         "toolLink": {
@@ -2609,7 +2609,7 @@ const ATP_DATA = {
         "topic": "Exponents",
         "summary": "Comparing and representing numbers in exponential form, and the basic exponent laws.",
         "objective": "By the end of this lesson, learners will be able to write numbers in exponential form, identify the base and exponent, and apply the basic exponent laws (multiplying/dividing same-base powers, power of a power) to simplify expressions.",
-        "activity": "Start by revising repeated multiplication (e.g. 2×2×2 = 2³) and connect it to the exponential notation learners may have glimpsed already. Build up the laws one at a time with numeric examples before introducing algebraic ones — multiplication law first, then division, then power-of-a-power — checking understanding with a quick show-of-hands or mini-whiteboard check after each law. Use Math Magician Grade 8, Chapter 3 (Exponents) for structured practice sets that build in difficulty.",
+        "activity": "Start by revising repeated multiplication (e.g. 2×2×2 = 2³) and connect it to the exponential notation learners may have glimpsed already. Build up the laws one at a time with numeric examples before introducing algebraic ones — multiplication law first, then division, then power-of-a-power — checking understanding with a quick show-of-hands or mini-whiteboard check after each law. Use Mathematics Grade 8, Chapter 3 (Exponents) for structured practice sets that build in difficulty.",
         "assessmentPlan": "Exit ticket: 4 short simplification questions, one per law plus one mixed, collected at the end of the lesson to check who needs a follow-up.",
         "differentiation": "Support: keep a written list of the three laws with a worked example each on the board throughout the lesson for reference. Extension: introduce zero and negative exponents informally as a challenge for learners who finish the core set early (formal treatment comes in Grade 9, but capable learners can usually reason it out).",
         "toolLink": {
@@ -2626,7 +2626,7 @@ const ATP_DATA = {
         "summary": "Solving problems involving ratio, rate, percentages and simple financial contexts (VAT, hire purchase, exchange rates).",
         "assessment": "Assignment (min. 3 topics) & Test",
         "objective": "By the end of this topic, learners will be able to solve problems involving ratio and rate, calculate percentages and percentage change, and apply these skills to financial contexts including VAT, hire purchase, profit/loss, and simple exchange-rate conversions.",
-        "activity": "Sequence: (1) ratio and simplifying ratios, sharing in a given ratio; (2) rate and unit rates (speed, price-per-unit); (3) percentages and percentage increase/decrease; (4) financial applications — VAT calculations, hire purchase vs cash price, profit/loss, simple currency conversion using given exchange rates. Use real, local examples throughout (till slips, cellphone contracts, taxi fares) so the financial-literacy purpose is obvious to learners. Math Magician Grade 8, Chapter 1 covers ratio/rate/finance and is useful for the independent-practice blocks between each sub-topic.",
+        "activity": "Sequence: (1) ratio and simplifying ratios, sharing in a given ratio; (2) rate and unit rates (speed, price-per-unit); (3) percentages and percentage increase/decrease; (4) financial applications — VAT calculations, hire purchase vs cash price, profit/loss, simple currency conversion using given exchange rates. Use real, local examples throughout (till slips, cellphone contracts, taxi fares) so the financial-literacy purpose is obvious to learners. Mathematics Grade 8, Chapter 1 covers ratio/rate/finance and is useful for the independent-practice blocks between each sub-topic.",
         "assessmentPlan": "This topic carries the term's formal Assignment (minimum 3 sub-topics covered) and Test — plan the assignment to be issued once ratio, rate and percentages are covered (around week 7), due before the test in week 9, so the test can focus on application rather than reteaching.",
         "differentiation": "Support: provide a formula/steps card for VAT and hire-purchase calculations, and work the first financial problem type-by-type together as a class before independent work. Extension: multi-step problems combining two financial contexts (e.g. compare hire purchase vs a store card with interest) for early finishers.",
         "toolLink": {
@@ -2642,7 +2642,7 @@ const ATP_DATA = {
         "topic": "Algebraic expressions",
         "summary": "Conventions for writing expressions, like/unlike terms, expanding and simplifying using the four operations.",
         "objective": "By the end of this topic, learners will be able to write algebraic expressions from word descriptions, identify like and unlike terms, and expand and simplify expressions using the four operations.",
-        "activity": "Begin with translating simple word phrases into algebraic expressions (e.g. 'three more than a number' → n + 3) to build the language link before manipulation. Move to identifying like/unlike terms with a sorting activity (physical or on mini-whiteboards), then addition/subtraction of like terms, then multiplication of algebraic terms (including the distributive law/expanding brackets). Math Magician Grade 8, Chapter 6 (Algebraic Expressions) provides step-by-step practice for the expand-and-simplify stage.",
+        "activity": "Begin with translating simple word phrases into algebraic expressions (e.g. 'three more than a number' → n + 3) to build the language link before manipulation. Move to identifying like/unlike terms with a sorting activity (physical or on mini-whiteboards), then addition/subtraction of like terms, then multiplication of algebraic terms (including the distributive law/expanding brackets). Mathematics Grade 8, Chapter 6 (Algebraic Expressions) provides step-by-step practice for the expand-and-simplify stage.",
         "assessmentPlan": "Formative: a short simplification worksheet mid-topic (after like/unlike terms and addition/subtraction are covered) before introducing multiplication and expanding brackets, so struggling learners are caught before the topic gets harder.",
         "differentiation": "Support: colour-code like terms on the board/worksheets to make the grouping visually obvious. Extension: expressions involving more than one variable, or requiring two rounds of expanding-and-simplifying, for learners moving faster.",
         "toolLink": {
@@ -2658,7 +2658,7 @@ const ATP_DATA = {
         "topic": "Algebraic equations",
         "summary": "Solving equations by inspection, using additive/multiplicative inverses and laws of exponents.",
         "objective": "By the end of this lesson, learners will be able to solve linear equations by inspection and by using additive and multiplicative inverses, including equations that require applying the laws of exponents.",
-        "activity": "Start with equations solvable by inspection (e.g. x + 3 = 7) to build confidence, then formalise the 'balance' idea — whatever you do to one side, do to the other — using additive inverses first, then multiplicative. Model 3-4 worked examples on the board with learners solving alongside on mini-whiteboards for instant feedback, then move to independent practice using Math Magician Grade 8, Chapter 7 (Algebraic Equations).",
+        "activity": "Start with equations solvable by inspection (e.g. x + 3 = 7) to build confidence, then formalise the 'balance' idea — whatever you do to one side, do to the other — using additive inverses first, then multiplicative. Model 3-4 worked examples on the board with learners solving alongside on mini-whiteboards for instant feedback, then move to independent practice using Mathematics Grade 8, Chapter 7 (Algebraic Equations).",
         "assessmentPlan": "Quick check: 3 equations of increasing difficulty solved individually and shown to the teacher (or on mini-whiteboards) before the lesson ends, to confirm the balance method has landed before moving to functions.",
         "differentiation": "Support: a step-by-step 'what did I do to both sides?' checklist alongside worked examples. Extension: equations with the variable on both sides, or requiring an exponent law to simplify first.",
         "toolLink": {
@@ -2675,7 +2675,7 @@ const ATP_DATA = {
         "summary": "Input/output values and rules via flow diagrams, tables and formulae; interpreting and drawing global graphs.",
         "assessment": "Investigation & June test",
         "objective": "By the end of this topic, learners will be able to determine input/output values and the rule of a function using flow diagrams, tables and formulae, and interpret and draw global graphs describing a given relationship.",
-        "activity": "Introduce functions through flow diagrams first (concrete, visual), then formalise into input-output tables, then into a formula/rule. For graphs, start with interpreting given real-world graphs (e.g. a bath filling with water, a car's speed over a trip) before asking learners to sketch their own global graphs from a word description — focus on shape and key features rather than plotted coordinates at this stage. Math Magician Grade 8, Chapter 5 (Functions and Relationships) supports both the rule-finding and graph-interpretation practice.",
+        "activity": "Introduce functions through flow diagrams first (concrete, visual), then formalise into input-output tables, then into a formula/rule. For graphs, start with interpreting given real-world graphs (e.g. a bath filling with water, a car's speed over a trip) before asking learners to sketch their own global graphs from a word description — focus on shape and key features rather than plotted coordinates at this stage. Mathematics Grade 8, Chapter 5 (Functions and Relationships) supports both the rule-finding and graph-interpretation practice.",
         "assessmentPlan": "This topic carries the term's Investigation and the June (mid-year) test — use the investigation to have learners explore a real-world relationship (e.g. cellphone data costs, a savings pattern) and represent it as a table, rule and graph, submitted before test revision begins.",
         "differentiation": "Support: provide partially-completed input-output tables to scaffold rule-finding. Extension: relationships requiring learners to find the rule from a table alone (no flow diagram given), or to compare two graphed relationships and explain the difference in context.",
         "toolLink": {
@@ -2691,7 +2691,7 @@ const ATP_DATA = {
         "topic": "Geometry of straight lines",
         "summary": "Angle relationships formed by perpendicular, intersecting and parallel lines cut by a transversal.",
         "objective": "By the end of this lesson, learners will be able to identify and calculate angles formed by perpendicular, intersecting, and parallel lines cut by a transversal (corresponding, alternate, co-interior angles).",
-        "activity": "Use a hands-on start — learners draw two parallel lines cut by a transversal themselves and measure the angles formed with a protractor, discovering the relationships (equal/supplementary) before you name them formally. Then formalise vocabulary (corresponding, alternate, co-interior) and angles on a straight line/at a point, followed by mixed problems calculating unknown angles using the relationships. Math Magician Grade 8, Chapter 9 (Geometry of Straight Lines) is useful for the calculation-practice stage.",
+        "activity": "Use a hands-on start — learners draw two parallel lines cut by a transversal themselves and measure the angles formed with a protractor, discovering the relationships (equal/supplementary) before you name them formally. Then formalise vocabulary (corresponding, alternate, co-interior) and angles on a straight line/at a point, followed by mixed problems calculating unknown angles using the relationships. Mathematics Grade 8, Chapter 9 (Geometry of Straight Lines) is useful for the calculation-practice stage.",
         "assessmentPlan": "Formative: a set of 5-6 angle-calculation diagrams completed individually at the end of the lesson, checked before moving into 2D shapes where these angle facts get reused.",
         "differentiation": "Support: a labelled reference diagram of all angle relationships kept visible throughout independent work. Extension: multi-step diagrams requiring two or more angle relationships combined to find an unknown.",
         "toolLink": {
@@ -2707,7 +2707,7 @@ const ATP_DATA = {
         "topic": "Geometry of 2D shapes & constructions",
         "summary": "Classifying triangles and quadrilaterals by sides/angles; investigating and proving properties; similarity and congruence.",
         "objective": "By the end of this topic, learners will be able to classify triangles and quadrilaterals by their sides and angles, investigate and justify their properties, and understand similarity and congruence between shapes.",
-        "activity": "Sequence across the three weeks: (1) classify and name triangles (by sides: scalene/isosceles/equilateral; by angles: acute/right/obtuse) and quadrilaterals, investigating properties through measuring/folding activities rather than being told; (2) similarity and congruence — comparing shapes to identify what's preserved (angles) vs what changes (size) in similar figures, and what's identical in congruent ones; (3) basic geometric constructions using compass and ruler. Math Magician Grade 8, Chapter 10 (Geometry of 2D Shapes) supports the classification and properties practice throughout.",
+        "activity": "Sequence across the three weeks: (1) classify and name triangles (by sides: scalene/isosceles/equilateral; by angles: acute/right/obtuse) and quadrilaterals, investigating properties through measuring/folding activities rather than being told; (2) similarity and congruence — comparing shapes to identify what's preserved (angles) vs what changes (size) in similar figures, and what's identical in congruent ones; (3) basic geometric constructions using compass and ruler. Mathematics Grade 8, Chapter 10 (Geometry of 2D Shapes) supports the classification and properties practice throughout.",
         "assessmentPlan": "Formative check after classification (before moving to similarity/congruence), and a short practical assessment of construction skill using compass and ruler near the end of the topic.",
         "differentiation": "Support: a properties reference chart for each shape family, built up together as a class as each property is discovered. Extension: proving a given property logically rather than just stating it, or constructions involving an extra step (e.g. constructing a specific triangle from given conditions).",
         "toolLink": {
@@ -2723,7 +2723,7 @@ const ATP_DATA = {
         "topic": "Theorem of Pythagoras",
         "summary": "Deriving and applying the Theorem of Pythagoras to find a missing side and test for right angles.",
         "objective": "By the end of this lesson, learners will be able to state the Theorem of Pythagoras, use it to calculate a missing side of a right-angled triangle, and use its converse to test whether a triangle is right-angled.",
-        "activity": "Open with a hands-on derivation — the classic 3-4-5 (or squares-on-sides) demonstration — so learners see why the theorem works before applying it mechanically. Model calculating the hypotenuse, then a missing leg (rearranging), then move to the converse (given three sides, is this triangle right-angled?). Math Magician Grade 8, Chapter 13 (Theorem of Pythagoras) provides graduated practice for all three question types.",
+        "activity": "Open with a hands-on derivation — the classic 3-4-5 (or squares-on-sides) demonstration — so learners see why the theorem works before applying it mechanically. Model calculating the hypotenuse, then a missing leg (rearranging), then move to the converse (given three sides, is this triangle right-angled?). Mathematics Grade 8, Chapter 13 (Theorem of Pythagoras) provides graduated practice for all three question types.",
         "assessmentPlan": "Exit ticket: one 'find the hypotenuse', one 'find a leg', and one converse-test question, checked before this feeds into next term's area/perimeter work.",
         "differentiation": "Support: a labelled right-triangle diagram (hypotenuse always opposite the right angle) kept visible, plus a step-by-step substitute-and-solve template. Extension: word problems requiring learners to first sketch the right triangle from a real-world description (e.g. a ladder against a wall) before applying the theorem.",
         "toolLink": {
@@ -2740,7 +2740,7 @@ const ATP_DATA = {
         "summary": "Formulae for perimeter and area of polygons and circles, including the role of pi.",
         "assessment": "Project & Test",
         "objective": "By the end of this topic, learners will be able to calculate the perimeter and area of polygons and circles using the correct formulae, and understand the role of pi in circle calculations.",
-        "activity": "Build formulae from first principles where possible (e.g. derive a rectangle's area as rows×columns before giving the formula, derive circle area/circumference from measuring real circular objects and discovering the pi ratio) rather than presenting formulae as facts to memorise. Move through rectangles/squares, triangles, and parallelograms, then circles. Math Magician Grade 8, Chapter 14 (Area and Perimeter) supports mixed-shape practice once each formula is introduced.",
+        "activity": "Build formulae from first principles where possible (e.g. derive a rectangle's area as rows×columns before giving the formula, derive circle area/circumference from measuring real circular objects and discovering the pi ratio) rather than presenting formulae as facts to memorise. Move through rectangles/squares, triangles, and parallelograms, then circles. Mathematics Grade 8, Chapter 14 (Area and Perimeter) supports mixed-shape practice once each formula is introduced.",
         "assessmentPlan": "This topic carries the term's Project and Test — a natural project is a real measuring task (e.g. calculating floor area/perimeter of a room or the school field) applying multiple formulae, submitted ahead of test revision.",
         "differentiation": "Support: a formula sheet with a small diagram per shape for reference during independent work. Extension: composite shapes (combinations of two or more basic shapes) requiring learners to break the problem into parts themselves.",
         "toolLink": {
@@ -2756,7 +2756,7 @@ const ATP_DATA = {
         "topic": "Numeric and geometric patterns",
         "summary": "Investigating and extending patterns, describing and justifying the general rule in words or algebraic language.",
         "objective": "By the end of this topic, learners will be able to investigate and extend numeric and geometric patterns, and describe and justify the general rule in words and in algebraic language.",
-        "activity": "Start with visual/geometric patterns (e.g. growing tile or matchstick patterns) that learners can physically extend and count before moving to purely numeric sequences — the concrete-to-abstract progression makes finding the general term far more intuitive. Build the general rule collaboratively (table of term-number vs value, spotting the constant difference/relationship, expressing it algebraically), then apply it to both new geometric and numeric patterns independently. Math Magician Grade 8, Chapter 4 (Numeric and Geometric Patterns) supports the rule-finding and application practice.",
+        "activity": "Start with visual/geometric patterns (e.g. growing tile or matchstick patterns) that learners can physically extend and count before moving to purely numeric sequences — the concrete-to-abstract progression makes finding the general term far more intuitive. Build the general rule collaboratively (table of term-number vs value, spotting the constant difference/relationship, expressing it algebraically), then apply it to both new geometric and numeric patterns independently. Mathematics Grade 8, Chapter 4 (Numeric and Geometric Patterns) supports the rule-finding and application practice.",
         "assessmentPlan": "Formative: a mixed pattern worksheet (2 geometric, 2 numeric) requiring both the next few terms and the general rule, used to check readiness heading into final revision.",
         "differentiation": "Support: provide a partially-completed term-number/value table to scaffold spotting the pattern. Extension: patterns requiring a quadratic (not just linear) general rule, or working backwards from the general rule to find a specific term number.",
         "toolLink": {
@@ -5895,9 +5895,11 @@ async function _initDashboard() {
              || session?.user?.email?.split('@')[0] || 'Teacher';
   document.getElementById('teacher-greeting').textContent = `Welcome back, ${name}`;
 
-  await Promise.all([_loadClasses(), _loadTrainingProgress()]);
+  // these two need nothing from the server, so they do not wait for it
   _initATPPlanner();
-  _populateGameToolPicker();
+  _waitFor(() => window.ML_QUESTION_BANK, 20000).catch(() => {}).then(_populateGameToolPicker);
+  await Promise.all([_loadClasses(), _loadTrainingProgress()]);
+  if (_atpView === 'cycle') _renderATPView();   // it lists the classes
   _waitFor(() => window.MagicLabHelpChat).then(_loadHelpThreads).catch(() => {});
 }
 
@@ -6108,16 +6110,16 @@ async function openClassDetail(cls) {
 }
 
 const TOOL_META = {
-  'java-genie':    { name:'Java Genie', total:12 },
-  'web-wizard':    { name:'Web Wizard', total:10 },
-  'code-conjurer': { name:'Code Conjurer', total:18 },
-  'math-magician': { name:'Math Magician', total:19 },
-  'computer-codex':{ name:'Computer Codex', total:160 },
-  'ai-oracle':     { name:'AI Oracle', total:9 },
-  'robot-realm':   { name:'Robot Realm', what:'challenges', total:4 },
-  'model-mage':    { name:'Model Mage', what:'7 circuit tutorials and an exported 3D model', total:8 },
-  'drawing-druid': { name:'Drawing Druid', what:'constructions', total:408 },
-  'spike-spellcaster': { name:'Spike Spellcaster', what:'programs run', runs:true },
+  'java-genie':    { name:'Java Drawing', what:'tutorial', total:1 },
+  'web-wizard':    { name:'Web Page Builder', what:'tutorial', total:1 },
+  'code-conjurer': { name:'Java for IT', total:21 },
+  'math-magician': { name:'Mathematics', total:282 },
+  'computer-codex':{ name:'CAT, IT and Coding', total:229 },
+  'ai-oracle':     { name:'How AI Works', total:9 },
+  'robot-realm':   { name:'Robot Simulator', what:'challenges', total:4 },
+  'model-mage':    { name:'Circuits and 3D Design', what:'7 circuit tutorials and an exported 3D model', total:8 },
+  'drawing-druid': { name:'Engineering Graphics and Design', what:'constructions', total:134 },
+  'spike-spellcaster': { name:'SPIKE Robot Coding', what:'programs run', runs:true },
 };
 
 function _renderStudentTable(students, progress, classId) {
@@ -6171,8 +6173,8 @@ function _renderStudentTable(students, progress, classId) {
                   const n = r?.code_runs || 0;
                   return `<td class="td-nw">${n ? `${n} run${n === 1 ? '' : 's'}` : '–'}</td>`;
                 }
-                const done = r?.topics_complete || 0;
                 const tot  = TOOL_META[toolId].total;
+                const done = Math.min(tot, r?.topics_complete || 0);   // doing a lesson again does not count twice
                 const pct  = Math.min(100, Math.round((done/tot)*100));
                 return `<td class="td-nw">${done > 0
                   ? `${done} of ${tot}<div class="progress-mini"><div class="progress-mini-fill" style="width:${pct}%"></div></div>`
@@ -6292,10 +6294,10 @@ function _renderAssignmentsList(assignments, classId) {
 
 function _toolLabel(tool) {
   const names = {
-    'java-genie':'Java Genie', 'web-wizard':'Web Wizard', 'code-conjurer':'Code Conjurer',
-    'math-magician':'Math Magician', 'computer-codex':'Computer Codex',
-    'science-sage':'Science Sage', 'tech-tower':'Tech Tower',
-    'ai-oracle':'AI Oracle', 'drawing-druid':'Drawing Druid'
+    'java-genie':'Java Drawing', 'web-wizard':'Web Page Builder', 'code-conjurer':'Java for IT',
+    'math-magician':'Mathematics', 'computer-codex':'CAT, IT and Coding',
+    'science-sage':'Science', 'tech-tower':'Technology',
+    'ai-oracle':'How AI Works', 'drawing-druid':'Engineering Graphics and Design'
   };
   return names[tool] || tool;
 }
@@ -6503,7 +6505,8 @@ document.getElementById('createAssignmentModal').addEventListener('click', e => 
 // ══════════════════════════════════════════════════════════
 function _populateGameToolPicker() {
   const select = document.getElementById('lg-tool');
-  if (!select || !window.ML_QUESTION_BANK) return;
+  if (!select) return;
+  if (!window.ML_QUESTION_BANK) { document.getElementById('lg-topic-picker').innerHTML = '<div class="lesson-picker-empty">The questions could not load. Refresh the page to try again.</div>'; return; }
   select.innerHTML = Object.keys(window.ML_QUESTION_BANK)
     .map(t => `<option value="${t}">${_toolLabel(t)}</option>`).join('');
   _populateGameQuestionPicker();

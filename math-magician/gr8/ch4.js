@@ -121,7 +121,7 @@ MathMagician.registerChapter(4, {
             <strong>Common ratio (r):</strong> <span class="math">r = term₂ ÷ term₁</span><br><br>
             <strong>Examples:</strong><br>
             <span class="math">2, 6, 18, 54, …</span> → r = 3 (multiply by 3)<br>
-            <span class="math">100, 50, 25, 12.5, …</span> → r = 0.5 (divide by 2)<br>
+            <span class="math">100; 50; 25; 12,5, …</span> → r = 0,5 (divide by 2)<br>
             <span class="math">1, −2, 4, −8, …</span> → r = −2<br><br>
             <strong>Visual/toothpick patterns:</strong> count the objects in each figure to find the rule. Many of them grow by adding, not by multiplying.<br><br>
             <strong>Note:</strong> Gr 8 focuses on identifying and extending geometric sequences, not on the formal general term formula.

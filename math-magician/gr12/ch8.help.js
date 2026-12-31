@@ -12,7 +12,7 @@ MMHelp.add(12, 8, {
     ["C","p3","Use each parallel line once. Both split AC, so AE/EC links the two ratios.","Gebruik elke ewewydige lyn een keer. Albei verdeel AC, dus verbind AE/EC die twee verhoudings.",["AD/DB = AE/EC (Line ∥ one side of △)","AE/EC = BF/FC (Line ∥ one side of △)","AD/DB = BF/FC (From the statements above)"],["AD/DB = AE/EC (Lyn ∥ een sy van △)","AE/EC = BF/FC (Lyn ∥ een sy van △)","AD/DB = BF/FC (Uit bostaande)"]]
   ],
   "801": [
-    ["R","m4:0","Corresponding sides are in proportion.","Ooreenstemmende sye is eweredig.",["ST/PQ = 9/6 = 1.5","TU = 4 × 1.5 = 6"],["ST/PQ = 9/6 = 1,5","TU = 4 × 1,5 = 6"]],
+    ["R","m4:0","Corresponding sides are in proportion.","Ooreenstemmende sye is eweredig.",["ST/PQ = 9/6 = 1,5","TU = 4 × 1,5 = 6"],["ST/PQ = 9/6 = 1,5","TU = 4 × 1,5 = 6"]],
     ["K","m4:3","Triangles: equal angles or proportional sides.","Driehoeke: gelyke hoeke of eweredige sye.",["AAA and SAS-proportional both work → B and C"],["HHH en SHS-eweredig werk albei → B en C"]],
     ["K","m4:0","Match the right angles and the shared angle.","Pas die regte hoeke en die gedeelde hoek.",["∠A common; ∠ADC = ∠ACB = 90° → A↔A, D↔C, C↔B"],["∠A gemeen; ∠ADC = ∠ACB = 90° → A↔A, D↔C, C↔B"]],
     ["R","i:15","AC² = AB · AD.","AC² = AB · AD.",["AC² = 25 × 9 = 225","AC = 15"],["AC² = 25 × 9 = 225","AC = 15"]],
@@ -27,13 +27,13 @@ MMHelp.add(12, 8, {
   "802": [
     ["K","m4:2","Triangles are special.","Driehoeke is spesiaal.",["For triangles, either condition alone is enough."],["Vir driehoeke is enige een voorwaarde alleen genoeg."]],
     ["K","m4:1","Compare their side ratios.","Vergelyk hul syverhoudings.",["Equal angles but the sides aren't in proportion → not similar"],["Gelyke hoeke maar die sye is nie eweredig nie → nie gelykvormig nie"]],
-    ["R","i:2.5","Large ÷ small.","Groot ÷ klein.",["10 ÷ 4","= 2.5"],["10 ÷ 4","= 2,5"]],
+    ["R","i:2.5","Large ÷ small.","Groot ÷ klein.",["10 ÷ 4","= 2,5"],["10 ÷ 4","= 2,5"]],
     ["R","m4:1","Area × k².","Oppervlakte × k².",["12 × 3²","= 108 cm²"],["12 × 3²","= 108 cm²"]],
     ["K","m4:2","A square vs a rectangle; a square vs a rhombus.","'n Vierkant teenoor 'n reghoek; 'n vierkant teenoor 'n ruit.",["Polygons with more than 3 sides need both conditions."],["Veelhoeke met meer as 3 sye het albei voorwaardes nodig."]],
-    ["C","i:12.5","Length ratio = √(area ratio).","Lengteverhouding = √(oppervlakteverhouding).",["√(200/32) = √6.25 = 2.5","5 × 2.5 = 12.5 cm"],["√(200/32) = √6,25 = 2,5","5 × 2,5 = 12,5 cm"]],
+    ["C","i:12.5","Length ratio = √(area ratio).","Lengteverhouding = √(oppervlakteverhouding).",["√(200/32) = √6,25 = 2,5","5 × 2,5 = 12,5 cm"],["√(200/32) = √6,25 = 2,5","5 × 2,5 = 12,5 cm"]],
     ["C","i:216","Find k from the volumes, then use k² for area.","Vind k uit die volumes en gebruik dan k² vir oppervlakte.",["k³ = 216/27 = 8 → k = 2","Area × 4: 54 × 4 = 216 cm²"],["k³ = 216/27 = 8 → k = 2","Area × 4: 54 × 4 = 216 cm²"]],
     ["P","i:80","△ACD ||| △CBD, so CD² = AD × DB.","△ACD ||| △CBD, dus CD² = AD × DB.",["CD² = 4 × 16 = 64 → CD = 8","AB = 4 + 16 = 20","Area = ½ × 20 × 8 = 80"],["CD² = 4 × 16 = 64 → CD = 8","AB = 4 + 16 = 20","Oppervlakte = ½ × 20 × 8 = 80"]],
-    ["P","i:3","Convert the scale to km first: 1 cm stands for 0.5 km.","Herlei eers die skaal na km: 1 cm stel 0,5 km voor.",["1 cm² stands for 0.5 × 0.5 = 0.25 km²","12 × 0.25 = 3 km²"],["1 cm² stel 0,5 × 0,5 = 0,25 km² voor","12 × 0,25 = 3 km²"]],
+    ["P","i:3","Convert the scale to km first: 1 cm stands for 0,5 km.","Herlei eers die skaal na km: 1 cm stel 0,5 km voor.",["1 cm² stands for 0,5 × 0,5 = 0,25 km²","12 × 0,25 = 3 km²"],["1 cm² stel 0,5 × 0,5 = 0,25 km² voor","12 × 0,25 = 3 km²"]],
     ["C","p6","Look at △AOB and △COD. The parallel sides give alternate angles.","Kyk na △AOB en △COD. Die ewewydige sye gee verwisselende hoeke.",["∠OAB = ∠OCD (Alt ∠s, ∥ lines)","∠OBA = ∠ODC (Alt ∠s, ∥ lines)","∠AOB = ∠COD (Vert opp ∠s)","△AOB ||| △COD (∠∠∠ (equiangular △s))","AO/OC = BO/OD (Sides of ||| △s in prop)","AO·OD = BO·OC (From the statements above)"],["∠OAB = ∠OCD (Verw ∠e, ∥ lyne)","∠OBA = ∠ODC (Verw ∠e, ∥ lyne)","∠AOB = ∠COD (Regoorst ∠e)","△AOB ||| △COD (∠∠∠ (gelykhoekige △e))","AO/OC = BO/OD (Sye van ||| △e in verh)","AO·OD = BO·OC (Uit bostaande)"]]
   ],
   "803": [

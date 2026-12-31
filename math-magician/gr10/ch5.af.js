@@ -369,7 +369,7 @@ MathMagician.registerChapter(5, {
             <p>
               Vanaf 'n punt 20 m vanaf die basis van 'n boom, is die hoek van hoogte na die bopunt 35°. Vind die hoogte van die boom.<br>
               <span class="math">tan 35° = hoogte / 20</span><br>
-              <span class="math">hoogte = 20 × tan 35° ≈ 20 × 0.7002 ≈ 14.0 m</span>
+              <span class="math">hoogte = 20 × tan 35° ≈ 20 × 0,7002 ≈ 14,0 m</span>
             </p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":190,"pts":{"O":[0,0],"B":[20,0],"T":[20,14]},"poly":[["O","B","T","fl"]],"seg":[["O","B","ln",null,"20 m"],["B","T","ln",null,"h"],["O","T","ac"]],"ra":[["O","B","T"]],"ang":[["B","O","T","35°","gn",26]],"nolab":["O","B","T"],"cap":"h = 20 tan 35°"}'></div>
@@ -380,8 +380,8 @@ MathMagician.registerChapter(5, {
             <p>
               'n Leer leun teen 'n muur, bereik 8 m hoog, en maak 'n hoek van 60° met die grond. Hoe ver is die voet van die leer van die muur af?<br>
               <span class="math">cos 60° = afstand / lengte</span> — maar ons benodig eers die leer se lengte.<br>
-              <span class="math">sin 60° = 8/lengte → lengte = 8/sin 60° ≈ 9.24 m</span><br>
-              <span class="math">afstand = lengte × cos 60° ≈ 9.24 × 0.5 ≈ 4.62 m</span>
+              <span class="math">sin 60° = 8/lengte → lengte = 8/sin 60° ≈ 9,24 m</span><br>
+              <span class="math">afstand = lengte × cos 60° ≈ 9,24 × 0,5 ≈ 4,62 m</span>
             </p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":220,"h":220,"pts":{"F":[0,0],"W":[4.62,0],"T":[4.62,8]},"poly":[["F","W","T","fl"]],"seg":[["F","W","ln",null,"d"],["W","T","ln",null,"8 m"],["F","T","ac"]],"ra":[["F","W","T"]],"ang":[["W","F","T","60°","gn",22]],"nolab":["F","W","T"],"cap":"8 / sin 60° gee die leer; × cos 60° gee d"}'></div>
@@ -401,7 +401,7 @@ MathMagician.registerChapter(5, {
         {
           type: "input",
           text: "Vanaf 'n punt 15 m van 'n gebou se basis, is die hoek van hoogte na die bopunt 40°. Vind die hoogte (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[15,0],\"C\":[15,12.59]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"15 m\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "12.59",
+          answer: "12,59",
           altAnswers: ["12.6"],
           topic: "Oplos van reghoekige driehoeke"
         },
@@ -415,7 +415,7 @@ MathMagician.registerChapter(5, {
         {
           type: "input",
           text: "'n Leer 5 m lank leun teen 'n muur, en maak 'n hoek van 70° met die grond. Hoe hoog teen die muur bereik dit (2 d.p.)?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":180,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[1.71,0],\"C\":[1.71,4.7]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"5 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"70°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "4.70",
+          answer: "4,70",
           altAnswers: ["4.7"],
           topic: "Oplos van reghoekige driehoeke"
         },
@@ -429,18 +429,18 @@ MathMagician.registerChapter(5, {
         {
           type: "input",
           text: "'n Vlieër se tou is 30 m lank en maak 'n hoek van 50° met die horisontale grond. Vind die vlieër se hoogte bo die grond (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[19.28,0],\"C\":[19.28,22.98]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"30 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"50°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "22.98",
+          answer: "22,98",
           altAnswers: ["22.99", "23.0", "23"],
           topic: "Oplos van reghoekige driehoeke"
         },
         {
           type: "input",
           text: "Vanaf punt A is die hoek van hoogte na die bopunt van 'n toring 30°. Vanaf punt B, 20 m nader aan die toring op dieselfde reguit lyn, is die hoek van hoogte 50°. Vind die hoogte van die toring (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":26,\"pts\":{\"A\":[0,0],\"B\":[20,0],\"F\":[38.79,0],\"T\":[38.79,22.4]},\"seg\":[[\"A\",\"B\",\"ln\",null,\"20 m\"],[\"B\",\"F\"],[\"F\",\"T\"],[\"A\",\"T\",\"ac\"],[\"B\",\"T\",\"ac\"]],\"ra\":[[\"B\",\"F\",\"T\"]],\"ang\":[[\"F\",\"A\",\"T\",\"30°\",\"gn\",34],[\"F\",\"B\",\"T\",\"50°\",\"or\",24]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"A\":\"sw\",\"B\":\"s\"}}'></div>",
-          answer: "22.40",
+          answer: "22,40",
           altAnswers: ["22.4"],
           topic: "Oplos van reghoekige driehoeke"
         },
-        { type: "input", text: "'n Leer maak 'n hoek van 65° met die grond en reik 6 m teen 'n vertikale muur op. Hoe lank is die leer, tot 2 desimale plekke? (m)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.8,0],\"C\":[2.8,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"6 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"65°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>", answer: "6.62", altAnswers: ["6,62"], topic: "Oplos van reghoekige driehoeke" }
+        { type: "input", text: "'n Leer maak 'n hoek van 65° met die grond en reik 6 m teen 'n vertikale muur op. Hoe lank is die leer, tot 2 desimale plekke? (m)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.8,0],\"C\":[2.8,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"6 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"65°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>", answer: "6,62", altAnswers: ["6,62"], topic: "Oplos van reghoekige driehoeke" }
       ]
     },
     {
@@ -514,8 +514,8 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "mc",
-          text: "Deur die identiteit te gebruik, as sin θ = 0.6, dan is cos²θ =",
-          options: ["0.64", "0.36", "0.4", "0.8"],
+          text: "Deur die identiteit te gebruik, as sin θ = 0,6, dan is cos²θ =",
+          options: ["0,64", "0,36", "0,4", "0,8"],
           answer: 0,
           topic: "Wederkerige verhoudings & trig-identiteite"
         },
@@ -596,7 +596,7 @@ MathMagician.registerChapter(5, {
       1: {
         a: "AC = √(100−36) = 8",
         b: "sin A = 6/10 = 3/5; cos A = 8/10 = 4/5; tan A = 6/8 = 3/4",
-        c: "A = sin⁻¹(0.6) ≈ 37°"
+        c: "A = sin⁻¹(0,6) ≈ 37°"
       },
       2: {
         a: "(√3/2)(√3/2)−(1/2)(1/2) = 3/4−1/4 = 1/2",

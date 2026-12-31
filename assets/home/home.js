@@ -52,7 +52,7 @@ const AF = {
   'science-sage': ['Wetenskap', 'Natuurwetenskappe vir Gr 4–9, en Lewenswetenskappe en Fisiese Wetenskappe vir Gr 10–12. Eksperimente, begrippe en inhoud volgens KABV.', 'Gr 4–12, KABV en IEB'],
   'math-magician': ['Wiskunde', 'Interaktiewe wiskunde oor die hele skoolkurrikulum. Algebra, meetkunde, trigonometrie en statistiek met visuele hulpmiddels en uitgewerkte voorbeelde.', 'Gr 4–12, KABV en IEB'],
   'spike-spellcaster': ['SPIKE-robotkodering', 'Kodeer ’n LEGO® SPIKE Prime in Python of blokke. Oefen in die ingeboude simuleerder, koppel dan jou eie spilpunt oor Bluetooth en laat jou kode op die regte robot loop. Gebou vir WRO RoboMission.', 'Gr 4–9, werk die beste op ’n rekenaar'],
-  'picture-robot': ['Kodeer met prentjies', 'Las prentjieblokke aanmekaar en laat die robot na die appel ry, verby die klippe en die bome. 60 raaisels, en ’n mat om self te bou. Jy hoef nie te kan lees nie.', 'Gr 1–3, gratis, sonder om aan te meld'],
+  'picture-robot': ['Picture Robot', 'Las prentjieblokke aanmekaar en laat die robot na die appel ry, verby die klippe en die bome. 60 raaisels, en ’n mat om self te bou. Jy hoef nie te kan lees nie.', 'Kodeer met prentjies, Gr 1–3, gratis, sonder om aan te meld'],
   'tech-tower': ['Tegnologie', 'KABV Tegnologie, prakties. Raamstrukture, ratte en meganiese voordeel, hidroulika, stroombane, logiese hekke, en verwerking en materiale, met ’n interaktiewe simulasie vir elke les.', 'Gr 7–9, KABV'],
   'robot-realm': ['Robotsimuleerder', 'Programmeer en simuleer robotte in ’n 2D-arena. Skryf kode om motors te beheer, sensors te lees, hindernisse te vermy en lyne te volg. Geen hardeware nodig nie.', 'Gr 8–12, werk die beste op ’n rekenaar'],
   'time-turner': ['Weekbeplanner', '’n Weeklikse tydbeplanner. Beplan skool, huiswerk, aktiwiteite, etes, takies en rus, en druk dan ’n plan wat gebou is rondom wat die week werklik kortkom.', 'Elke graad'],
@@ -67,7 +67,7 @@ const SHORT = { en: { 'memory-mirror': 'Flash&shy;cards', 'computer-codex': 'CAT
 
 const items = $$('#tools .li'), T = {};
 items.forEach(li => { const d = li.dataset, a = li.querySelector('h3 a');
-  T[d.id] = { id: d.id, li, href: a.getAttribute('href'), color: d.color, lo: +d.gmin, hi: +d.gmax, fam: d.subject, en: [a.innerHTML, li.querySelector('p').innerHTML, li.querySelector('small').innerHTML.split(', ').slice(1).join(', ')], magic: li.querySelector('small').textContent.split(', ')[0] };
+  T[d.id] = { id: d.id, li, href: a.getAttribute('href'), color: d.color, lo: +d.gmin, hi: +d.gmax, fam: d.subject, en: [a.innerHTML, li.querySelector('p').innerHTML, li.querySelector('small').innerHTML] };
   li.style.setProperty('--c', d.color); li.querySelector('.pr').innerHTML = O.two(d.id); });
 const params = new URLSearchParams(location.search);
 let lang = params.get('lang') === 'af' || (!params.get('lang') && get('ml_lang') === 'af') ? 'af' : 'en', w = W[lang], G = 0, role = '', run = 0, demo = 0, stats = null;
@@ -196,7 +196,7 @@ function list() {
   items.forEach(li => { const t = T[li.dataset.id], d = li.dataset, x = af() ? AF[t.id] : t.en, grade = !g || (g >= t.lo && g <= t.hi);
     const ok = grade && (!fam || t.fam === fam) && (!F.curr.value || (' ' + d.curr + ' ').includes(' ' + F.curr.value + ' ')) && (!F.free.checked || d.access !== 'pro') && (!F.teach.checked || 'teacher' in d);
     li.hidden = !ok; n += ok; all += grade; li.lang = af() ? 'af' : 'en-ZA';
-    li.querySelector('h3 a').innerHTML = x[0]; li.querySelector('p').innerHTML = x[1]; li.querySelector('small').innerHTML = t.magic + ', ' + x[2]; const b = li.querySelector('.pv'); b.textContent = w.preview; b.setAttribute('aria-label', w.preview + ': ' + x[0].replace(/&shy;/g, '')); });
+    li.querySelector('h3 a').innerHTML = x[0]; li.querySelector('p').innerHTML = x[1]; li.querySelector('small').innerHTML = x[2]; const b = li.querySelector('.pv'); b.textContent = w.preview; b.setAttribute('aria-label', w.preview + ': ' + x[0].replace(/&shy;/g, '')); });
   $('#lvCount').textContent = w.count(n, all); $('.none').hidden = n > 0;
 }
 $('#tools').addEventListener('click', e => { const b = e.target.closest('[data-f]'), p = e.target.closest('.li .pv'); if (b) { fam = b.dataset.f; list(); } if (p) shot(p.closest('.li')); });

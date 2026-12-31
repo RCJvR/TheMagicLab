@@ -91,7 +91,7 @@ MathMagician.registerChapter(8, {
         { type: "input", text: "What is the complement of a 38° angle?", answer: "52", topic: "Notation" },
         { type: "mc", text: "Two angles are supplementary. One angle is 115°. What is the other?", options: ["75°", "65°", "25°", "155°"], answer: 1, topic: "Notation" },
         { type: "mc", text: "In △PQR, the side opposite vertex P is:", options: ["PR", "QR", "PQR", "PQ"], answer: 1, topic: "Notation" },
-        { type: "input", text: "An angle is 3 times its complement. Find the angle in degrees.", answer: "67.5", topic: "Notation" },
+        { type: "input", text: "An angle is 3 times its complement. Find the angle in degrees.", answer: "67,5", topic: "Notation" },
         { type: "input", text: "Two complementary angles are in the ratio 2 : 3. Find the size of the larger angle.", answer: "54", topic: "Notation" },
         { type: "input", text: "An angle's supplement is 4 times its complement. Find the angle in degrees.", answer: "60", topic: "Notation" },
       ]
@@ -144,7 +144,7 @@ MathMagician.registerChapter(8, {
       questions: [
         { type: "mc", text: "What angle does a perpendicular bisector make with the original line segment?", options: ["45°", "60°", "90°", "180°"], answer: 2, topic: "Constructions" },
         { type: "mc", text: "When constructing a perpendicular bisector, the compass is placed at point A first. What must the compass opening be?", options: ["Equal to AB", "Exactly half of AB", "Less than half of AB", "More than half of AB"], answer: 3, topic: "Constructions" },
-        { type: "input", text: "The perpendicular bisector of AB passes through the midpoint M. If AB = 8.4 cm, what is AM in cm?", answer: "4.2", topic: "Constructions" },
+        { type: "input", text: "The perpendicular bisector of AB passes through the midpoint M. If AB = 8,4 cm, what is AM in cm?", answer: "4,2", topic: "Constructions" },
         { type: "mc", text: "Which tools are used for geometric constructions?", options: ["Compass and ruler", "Compass and protractor", "Ruler and set square only", "Protractor and ruler"], answer: 0, topic: "Constructions" },
         { type: "mc", text: "After constructing a perpendicular bisector, what should you NOT do?", options: ["Erase the construction arcs", "Check that the angle is 90°", "Label the midpoint", "Draw the line through both arc intersections"], answer: 0, topic: "Constructions" },
         { type: "input", text: "M is the midpoint of AB on its perpendicular bisector. AM = (3x − 1) cm and MB = (x + 7) cm. Solve for x, then calculate the length of AB in cm.", answer: "22", topic: "Constructions" },

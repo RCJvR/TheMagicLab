@@ -25,7 +25,7 @@ MathMagician.registerChapter(17, {
               <span class="math">P(event) = number of favourable outcomes ÷ total outcomes</span><br>
               <span class="math">P(E) = n(E) ÷ n(S)</span><br><br>
               <strong>Probability scale:</strong><br>
-              &nbsp;&nbsp;• P = 0: impossible &nbsp;&nbsp; P = 0.5: equally likely &nbsp;&nbsp; P = 1: certain<br>
+              &nbsp;&nbsp;• P = 0: impossible &nbsp;&nbsp; P = 0,5: equally likely &nbsp;&nbsp; P = 1: certain<br>
               &nbsp;&nbsp;• 0 ≤ P(E) ≤ 1 always.<br><br>
               <strong>Complement:</strong> <span class="math">P(not E) = 1 − P(E)</span>
             </p>
@@ -40,7 +40,7 @@ MathMagician.registerChapter(17, {
           <div class="example-box">
             <div class="example-box-title">✏️ How many times do you expect it?</div>
             <div class="example-step"><span class="step-num">1</span><span>Multiply the probability by the number of tries.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>The probability of winning a game is 0.3. In 50 games you expect to win <span class="math">0.3 × 50 = 15</span> times.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>The probability of winning a game is 0,3. In 50 games you expect to win <span class="math">0,3 × 50 = 15</span> times.</span></div>
             <div class="example-step"><span class="step-num">3</span><span>It also works for a bag. There are 30 balls and <span class="math">P(green) = 1/6</span>. The number of green balls is <span class="math">1/6 × 30 = 5</span>.</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
@@ -97,11 +97,11 @@ MathMagician.registerChapter(17, {
       questions: [
         { type: "mc", text: "A bag has 3 red, 5 blue, 2 green balls. P(red) = ?", options: ["3/5", "3/8", "3/10", "1/3"], answer: 2, topic: "Probability" },
         { type: "input", text: "A fair die is rolled. P(rolling a number less than 3) = ? (write as a fraction e.g. 1/3)", answer: "1/3", topic: "Probability" },
-        { type: "mc", text: "P(an event) = 0.7. What is P(not the event)?", options: ["0.7", "0.3", "1.7", "0.07"], answer: 1, topic: "Probability" },
-        { type: "mc", text: "Which probability value is impossible?", options: ["0", "0.5", "1", "1.2"], answer: 3, topic: "Probability" },
+        { type: "mc", text: "P(an event) = 0,7. What is P(not the event)?", options: ["0,7", "0,3", "1,7", "0,07"], answer: 1, topic: "Probability" },
+        { type: "mc", text: "Which probability value is impossible?", options: ["0", "0,5", "1", "1,2"], answer: 3, topic: "Probability" },
         { type: "input", text: "A spinner has 8 equal sections: 3 yellow, 2 red, 3 blue. P(not yellow) = ? (fraction)", answer: "5/8", topic: "Probability" },
         { type: "input", text: "A bag contains only red, blue, and green balls (20 balls total). P(red) = 2/5 and P(blue) = 3/10. How many green balls are there?", answer: "6", topic: "Probability" },
-        { type: "input", text: "In a game, P(winning) = 0.15 and P(drawing) = 0.35. If you play 40 games, how many times would you expect to lose (neither win nor draw)?", answer: "20", topic: "Probability" },
+        { type: "input", text: "In a game, P(winning) = 0,15 and P(drawing) = 0,35. If you play 40 games, how many times would you expect to lose (neither win nor draw)?", answer: "20", topic: "Probability" },
       ]
     },
     {
@@ -207,9 +207,9 @@ MathMagician.registerChapter(17, {
           <div class="example-box">
             <div class="example-box-title">✏️ Worked example</div>
             <div class="example-step"><span class="step-num">1</span><span>A coin is flipped 100 times. Heads appears 47 times.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Experimental P(H) = <span class="math">47/100 = 0.47</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Theoretical P(H) = <span class="math">1/2 = 0.50</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>The difference (0.03) is due to chance — with more flips, results would get closer to 0.50.</span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Experimental P(H) = <span class="math">47/100 = 0,47</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Theoretical P(H) = <span class="math">1/2 = 0,50</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The difference (0,03) is due to chance — with more flips, results would get closer to 0,50.</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Relative Frequency Calculator</div>
@@ -225,7 +225,7 @@ MathMagician.registerChapter(17, {
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;">
                 <label style="font-size:10px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;">Theoretical P</label>
-                <input id="rfTheo" type="number" value="0.5" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
+                <input id="rfTheo" type="number" value="0,5" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#a5b4fc;padding:7px 10px;border-radius:7px;font-size:14px;font-family:JetBrains Mono,monospace;text-align:center;">
               </div>
             </div>
             <div id="rfOut" style="font-family:JetBrains Mono,monospace;font-size:12.5px;line-height:2.1;"></div>
@@ -254,10 +254,10 @@ MathMagician.registerChapter(17, {
       },
       questions: [
         { type: "input", text: "A die is rolled 60 times. A 6 appears 8 times. What is the experimental P(6)? (fraction)", answer: "2/15", topic: "Relative frequency" },
-        { type: "mc", text: "Theoretical P(6) on a fair die is 1/6 ≈ 0.167. Experimental P(6) = 8/60 ≈ 0.133. What can you conclude?", options: ["Experimental and theoretical must always match", "The die is definitely biased", "The die might be biased, or the difference is due to chance", "The experiment was wrong"], answer: 2, topic: "Relative frequency" },
+        { type: "mc", text: "Theoretical P(6) on a fair die is 1/6 ≈ 0,167. Experimental P(6) = 8/60 ≈ 0,133. What can you conclude?", options: ["Experimental and theoretical must always match", "The die is definitely biased", "The die might be biased, or the difference is due to chance", "The experiment was wrong"], answer: 2, topic: "Relative frequency" },
         { type: "mc", text: "As the number of trials increases, experimental probability:", options: ["Stays the same", "Becomes exactly equal immediately", "Moves further from theoretical", "Gets closer to theoretical probability"], answer: 3, topic: "Relative frequency" },
-        { type: "input", text: "A coin is flipped 200 times. Heads appears 95 times. What is the experimental P(heads) as a decimal?", answer: "0.475", topic: "Relative frequency" },
-        { type: "mc", text: "Experimental P(red) from a spinner = 0.42 after 50 spins. Theoretical P(red) = 0.40. The best explanation is:", options: ["The difference is likely due to chance with only 50 trials", "Red is more likely than theory predicts", "The spinner is biased", "The theoretical probability is wrong"], answer: 0, topic: "Relative frequency" },
+        { type: "input", text: "A coin is flipped 200 times. Heads appears 95 times. What is the experimental P(heads) as a decimal?", answer: "0,475", topic: "Relative frequency" },
+        { type: "mc", text: "Experimental P(red) from a spinner = 0,42 after 50 spins. Theoretical P(red) = 0,40. The best explanation is:", options: ["The difference is likely due to chance with only 50 trials", "Red is more likely than theory predicts", "The spinner is biased", "The theoretical probability is wrong"], answer: 0, topic: "Relative frequency" },
         { type: "input", text: "A spinner is spun 150 times. It lands on blue 54 times. Calculate the experimental probability of blue as a percentage.", answer: "36", topic: "Relative frequency" },
         { type: "input", text: "A quality-control tester checks 400 lightbulbs and finds 12 are faulty. Based on this rate, estimate how many faulty bulbs would be expected in a batch of 5 000.", answer: "150", topic: "Relative frequency" },
       ]
@@ -386,8 +386,8 @@ G ─────────┤
         { type: "input", text: "A bag has 4 red, 3 blue, 3 green balls. What is P(blue)? (fraction)", answer: "3/10", topic: "Mixed" },
         { type: "mc", text: "A fair die is rolled. P(factor of 6) = ? Factors of 6: {1,2,3,6}", options: ["4/6", "2/6", "3/6", "1/6"], answer: 0, topic: "Mixed" },
         { type: "input", text: "Two coins are flipped. What is P(both heads)? (fraction)", answer: "1/4", topic: "Mixed" },
-        { type: "mc", text: "A spinner is spun 80 times. Red appears 28 times. Experimental P(red) is closest to:", options: ["0.25", "0.30", "0.35", "0.40"], answer: 2, topic: "Mixed" },
-        { type: "input", text: "P(winning a game) = 0.35. What is P(not winning)?", answer: "0.65", topic: "Mixed" },
+        { type: "mc", text: "A spinner is spun 80 times. Red appears 28 times. Experimental P(red) is closest to:", options: ["0,25", "0,30", "0,35", "0,40"], answer: 2, topic: "Mixed" },
+        { type: "input", text: "P(winning a game) = 0,35. What is P(not winning)?", answer: "0,65", topic: "Mixed" },
         { type: "input", text: "A bag has 4 red, 6 blue, and 5 green balls. A ball is drawn at random. Calculate P(red or green) as a simplified fraction.", answer: "3/5", topic: "Mixed" },
         { type: "input", text: "Two dice are rolled together. Using the 36-outcome sample space, calculate P(the sum of the two dice is 7). (fraction)", answer: "1/6", topic: "Mixed" },
       ]
@@ -468,13 +468,13 @@ G ─────────┤
       {
         name: "Experimental probability",
         answers: [
-          { num: "Q3a", ans: "P(point-up) = 74/200 = 0.37", note: "74÷200" },
-          { num: "Q3b", ans: "P(point-down) = 126/200 = 0.63", note: "126÷200" },
-          { num: "Q3c", ans: "0.37 + 0.63 = 1.00 ✓", note: "Sum = 1 confirms no errors" },
-          { num: "Q3d", ans: "Expected: 500 × 0.37 = 185 times", note: "Use experimental probability as estimate" },
-          { num: "Q4a", ans: "Red 20/60=0.33; Blue 12/60=0.20; Green 16/60=0.27; Yellow 12/60=0.20", note: "All sum to 1.00" },
-          { num: "Q4b", ans: "Each = 1/4 = 0.25", note: "Equal sections → equal probability" },
-          { num: "Q4c", ans: "Possibly not fair — red appears more often (0.33 vs 0.25); but with only 60 spins, could be chance. More trials needed to be certain.", note: "Accept reasoned answer either way" },
+          { num: "Q3a", ans: "P(point-up) = 74/200 = 0,37", note: "74÷200" },
+          { num: "Q3b", ans: "P(point-down) = 126/200 = 0,63", note: "126÷200" },
+          { num: "Q3c", ans: "0,37 + 0,63 = 1,00 ✓", note: "Sum = 1 confirms no errors" },
+          { num: "Q3d", ans: "Expected: 500 × 0,37 = 185 times", note: "Use experimental probability as estimate" },
+          { num: "Q4a", ans: "Red 20/60=0,33; Blue 12/60=0,20; Green 16/60=0,27; Yellow 12/60=0,20", note: "All sum to 1,00" },
+          { num: "Q4b", ans: "Each = 1/4 = 0,25", note: "Equal sections → equal probability" },
+          { num: "Q4c", ans: "Possibly not fair — red appears more often (0,33 vs 0,25); but with only 60 spins, could be chance. More trials needed to be certain.", note: "Accept reasoned answer either way" },
         ]
       },
     ]

@@ -49,7 +49,7 @@ const fail = m => { $('mkMsg').hidden = false; $('mkMsg').className = 'gg-msg gg
   catch (e) { return fail('This task could not be found, or you do not teach its class.'); }
   if (A.kind !== 'written') return fail('This assignment is not a written task.');
   $('mkEdit').href = 'grimoire-set.html?a=' + AID;
-  document.title = 'Marking: ' + A.title + ' — Grading Grimoire';
+  document.title = 'Marking: ' + A.title;
   await loadClassData();
   await loadBank();
   buildTools();

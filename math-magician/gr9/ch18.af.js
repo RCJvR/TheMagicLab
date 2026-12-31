@@ -416,13 +416,13 @@ MathMagician.registerChapter(18, {
         name: "Gegroepeerde data en voorstellings",
         answers: [
           { num: "Q1a", ans: "Middelpunte: 15, 25, 35, 45", note: "Gemiddelde van elke interval se eindpunte" },
-          { num: "Q1b", ans: "Geskatte gemiddelde ≈ 28.3", note: "(6×15+12×25+8×35+4×45)÷30 = 850÷30 ≈ 28.33" },
+          { num: "Q1b", ans: "Geskatte gemiddelde ≈ 28,3", note: "(6×15+12×25+8×35+4×45)÷30 = 850÷30 ≈ 28,33" },
           { num: "Q1c", ans: "Histogram met 4 aanmekaar-staande stawe met hoogtes 6, 12, 8, 4 oor die gegewe intervalle", note: "Geen gapings tussen stawe nie — kontinue data" },
           { num: "Q2a", ans: "Spreidingsdiagram met 6 punte geteken soos beskryf", note: "x = ure oefening, y = harttempo" },
           { num: "Q2b", ans: "Negatiewe korrelasie — soos oefenure toeneem, daal die harttempo", note: "" },
           { num: "Q2c", ans: "'n Lyn wat van links na regs afwaarts skuins deur die middel van die punte loop", note: "" },
           { num: "Q3a", ans: "20–30 (die modale klas)", note: "Die hoogste frekwensie is 14, in die 20–30-klas" },
-          { num: "Q3b", ans: "Geskatte gemiddelde = 24.25 minute", note: "(5×5+9×15+14×25+8×35+4×45)÷40 = 970÷40 = 24.25" },
+          { num: "Q3b", ans: "Geskatte gemiddelde = 24,25 minute", note: "(5×5+9×15+14×25+8×35+4×45)÷40 = 970÷40 = 24,25" },
           { num: "Q3c", ans: "30%", note: "(8+4)/40 × 100 = 12/40 × 100 = 30%" },
           { num: "Q3d", ans: "5 stawe", note: "Een aanmekaar-staande staaf per klasinterval; 5 klasintervalle" },
         ]

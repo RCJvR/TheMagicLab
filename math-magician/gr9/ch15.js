@@ -375,8 +375,8 @@ MathMagician.registerChapter(15, {
         {"type": "input", "text": "Convert 3 m³ to litres.", "answer": "3000", "topic": "Capacity and units of volume"},
         {"type": "input", "text": "A box holds 8 000 cm³. How many litres is that?", "answer": "8", "topic": "Capacity and units of volume"},
         {"type": "input", "text": "A tank is 50 cm × 40 cm × 30 cm. What is its capacity in litres?", "answer": "60", "topic": "Capacity and units of volume"},
-        {"type": "input", "text": "A cylinder has r = 10 cm and h = 30 cm. What is its capacity in litres, to 2 decimal places?", "answer": "9.42", "altAnswers": ["9,42"], "topic": "Capacity and units of volume"},
-        {"type": "input", "text": "Convert 4 500 mm³ to cm³.", "answer": "4.5", "altAnswers": ["4,5"], "topic": "Capacity and units of volume"},
+        {"type": "input", "text": "A cylinder has r = 10 cm and h = 30 cm. What is its capacity in litres, to 2 decimal places?", "answer": "9,42", "altAnswers": ["9,42"], "topic": "Capacity and units of volume"},
+        {"type": "input", "text": "Convert 4 500 mm³ to cm³.", "answer": "4,5", "altAnswers": ["4,5"], "topic": "Capacity and units of volume"},
         { type: "input", text: "A rectangular fish tank is 60 cm long, 30 cm wide and 40 cm high. It is filled to 5 cm below the top. How many litres of water are in it?", answer: "63", topic: "Capacity and units of volume" }
       ]
     },
@@ -428,10 +428,10 @@ cube side 4 cm: SA = 6 × 16 = 96 cm² (× 4),  V = 64 cm³ (× 8)</div>
       questions: [
         {"type": "input", "text": "A triangular prism has a triangle with base 6 cm and height 4 cm, and length 10 cm. What is its volume? (cm³)", "answer": "120", "topic": "Ch 15 Exam focus"},
         {"type": "input", "text": "What is the surface area of a cube with sides of 5 cm? (cm²)", "answer": "150", "topic": "Ch 15 Exam focus"},
-        {"type": "input", "text": "A cylinder has r = 3 cm and h = 7 cm. What is its volume, to 2 decimal places? (cm³)", "answer": "197.92", "altAnswers": ["197,92"], "topic": "Ch 15 Exam focus"},
+        {"type": "input", "text": "A cylinder has r = 3 cm and h = 7 cm. What is its volume, to 2 decimal places? (cm³)", "answer": "197,92", "altAnswers": ["197,92"], "topic": "Ch 15 Exam focus"},
         {"type": "input", "text": "What is the surface area of an 8 cm × 5 cm × 3 cm rectangular prism? (cm²)", "answer": "158", "topic": "Ch 15 Exam focus"},
         {"type": "mc", "text": "1 kl is equal to:", "options": ["100 l", "1 000 cm³", "1 m³", "10 m³"], "answer": 2, "topic": "Ch 15 Exam focus"},
-        { type: "input", text: "A cylindrical glass (radius 3 cm, height 10 cm) is full of water. The water is poured into an empty rectangular container with a base of 10 cm × 6 cm. How deep is the water in the container, to 1 decimal place? (cm, use π = 3,14)", answer: "4.7", altAnswers: ["4,7"], topic: "Ch 15 Exam focus" }
+        { type: "input", text: "A cylindrical glass (radius 3 cm, height 10 cm) is full of water. The water is poured into an empty rectangular container with a base of 10 cm × 6 cm. How deep is the water in the container, to 1 decimal place? (cm, use π = 3,14)", answer: "4,7", altAnswers: ["4,7"], topic: "Ch 15 Exam focus" }
       ]
     },
   ],

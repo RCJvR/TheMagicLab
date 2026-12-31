@@ -307,33 +307,33 @@ MathMagician.registerChapter(3, {
             <span class="math">a × 10ⁿ</span><br>
             waar <span class="math">1 ≤ a &lt; 10</span> en n 'n heelgetal is.<br><br>
             <strong>Groot getalle:</strong> n is positief<br>
-            <span class="math">3 400 000 = 3.4 × 10⁶</span><br><br>
+            <span class="math">3 400 000 = 3,4 × 10⁶</span><br><br>
             <strong>Klein getalle:</strong> n is negatief<br>
-            <span class="math">0.000052 = 5.2 × 10⁻⁵</span>
+            <span class="math">0,000052 = 5,2 × 10⁻⁵</span>
           </p>
         </div>
         <div class="example-box">
           <div class="example-box-title">✏️ Omskakeling na wetenskaplike notasie</div>
           <div class="example-step"><span class="step-num">1</span><span>Skryf <span class="math">47 200</span> in wetenskaplike notasie.</span></div>
-          <div class="example-step"><span class="step-num">2</span><span>Skuif die desimale komma na links totdat jy 'n getal tussen 1 en 10 het: <span class="math">4.72</span></span></div>
-          <div class="example-step"><span class="step-num">3</span><span>Tel die skuiwe: 4 plekke → <span class="math">4.72 × 10⁴</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span>Skuif die desimale komma na links totdat jy 'n getal tussen 1 en 10 het: <span class="math">4,72</span></span></div>
+          <div class="example-step"><span class="step-num">3</span><span>Tel die skuiwe: 4 plekke → <span class="math">4,72 × 10⁴</span></span></div>
         </div>
         <div class="example-box">
           <div class="example-box-title">✏️ Omskakeling vanaf wetenskaplike notasie</div>
-          <div class="example-step"><span class="step-num">1</span><span>Skryf <span class="math">6.3 × 10⁵</span> as 'n gewone getal.</span></div>
+          <div class="example-step"><span class="step-num">1</span><span>Skryf <span class="math">6,3 × 10⁵</span> as 'n gewone getal.</span></div>
           <div class="example-step"><span class="step-num">2</span><span>Skuif die desimale komma 5 plekke na regs: <span class="math">630 000</span></span></div>
         </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Vermenigvuldig 'n getal in wetenskaplike notasie</div>
             <div class="example-step"><span class="step-num">1</span><span>Bereken <span class="math">(4 × 10⁶) × 3</span>.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Vermenigvuldig die getalle voor: <span class="math">4 × 3 = 12</span>, dus is die antwoord <span class="math">12 × 10⁶</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span>12 is nie kleiner as 10 nie. Skryf <span class="math">12 = 1.2 × 10</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>Die ekstra 10 maak die eksponent 1 meer: <span class="math">1.2 × 10⁷</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>12 is nie kleiner as 10 nie. Skryf <span class="math">12 = 1,2 × 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Die ekstra 10 maak die eksponent 1 meer: <span class="math">1,2 × 10⁷</span></span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Vergelyk twee klein getalle</div>
             <div class="example-step"><span class="step-num">1</span><span>Hoeveel keer groter is <span class="math">3 × 10⁻⁴</span> as <span class="math">6 × 10⁻⁶</span>?</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Skryf albei met dieselfde mag van 10. <span class="math">3 × 10⁻⁴ = 0.000300 = 300 × 10⁻⁶</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skryf albei met dieselfde mag van 10. <span class="math">3 × 10⁻⁴ = 0,000300 = 300 × 10⁻⁶</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Deel nou die getalle voor: <span class="math">300 ÷ 6 = 50</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>Dit is 50 keer groter.</span></div>
           </div>
@@ -374,12 +374,12 @@ MathMagician.registerChapter(3, {
         `
     },
     questions: [
-      { type: "mc", text: "Skryf <span class='math'>56 000</span> in wetenskaplike notasie.", options: ["5.6 × 10⁴", "0.56 × 10⁵", "5.6 × 10³", "56 × 10³"], answer: 0, topic: "Wetenskaplike notasie" },
-      { type: "input", text: "Skryf <span class='math'>3.8 × 10⁵</span> as 'n gewone getal.", answer: "380000", topic: "Wetenskaplike notasie" },
-      { type: "mc", text: "Watter een is korrekte wetenskaplike notasie vir <span class='math'>0.00042</span>?", options: ["4.2 × 10⁻³", "4.2 × 10⁻⁴", "42 × 10⁻⁵", "0.42 × 10⁻³"], answer: 1, topic: "Wetenskaplike notasie" },
-      { type: "input", text: "Skryf <span class='math'>7 250 000</span> in wetenskaplike notasie (gebruik formaat soos 7.25e6 of 7.25 × 10^6)", answer: "7.25 × 10^6", topic: "Wetenskaplike notasie" },
-      { type: "mc", text: "Die afstand vanaf die Aarde na die Son is ongeveer <span class='math'>1.5 × 10⁸</span> km. Wat is dit as 'n gewone getal?", options: ["1 500 000", "15 000 000", "150 000 000", "1 500 000 000"], answer: 2, topic: "Wetenskaplike notasie" },
-      { type: "input", text: "Lig beweeg teen <span class='math'>3 × 10⁸</span> m/s. Bereken hoe ver lig in 5 sekondes beweeg. Gee jou antwoord in wetenskaplike notasie (bv. 1.5 × 10^9)", answer: "1.5 × 10^9", topic: "Wetenskaplike notasie" },
+      { type: "mc", text: "Skryf <span class='math'>56 000</span> in wetenskaplike notasie.", options: ["5,6 × 10⁴", "0,56 × 10⁵", "5,6 × 10³", "56 × 10³"], answer: 0, topic: "Wetenskaplike notasie" },
+      { type: "input", text: "Skryf <span class='math'>3,8 × 10⁵</span> as 'n gewone getal.", answer: "380000", topic: "Wetenskaplike notasie" },
+      { type: "mc", text: "Watter een is korrekte wetenskaplike notasie vir <span class='math'>0,00042</span>?", options: ["4,2 × 10⁻³", "4,2 × 10⁻⁴", "42 × 10⁻⁵", "0,42 × 10⁻³"], answer: 1, topic: "Wetenskaplike notasie" },
+      { type: "input", text: "Skryf <span class='math'>7 250 000</span> in wetenskaplike notasie (gebruik formaat soos 7,25e6 of 7,25 × 10^6)", answer: "7,25 × 10^6", topic: "Wetenskaplike notasie" },
+      { type: "mc", text: "Die afstand vanaf die Aarde na die Son is ongeveer <span class='math'>1,5 × 10⁸</span> km. Wat is dit as 'n gewone getal?", options: ["1 500 000", "15 000 000", "150 000 000", "1 500 000 000"], answer: 2, topic: "Wetenskaplike notasie" },
+      { type: "input", text: "Lig beweeg teen <span class='math'>3 × 10⁸</span> m/s. Bereken hoe ver lig in 5 sekondes beweeg. Gee jou antwoord in wetenskaplike notasie (bv. 1,5 × 10^9)", answer: "1,5 × 10^9", topic: "Wetenskaplike notasie" },
       { type: "input", text: "'n Virus is <span class='math'>5 × 10⁻⁸</span> m breed en 'n bakterie is <span class='math'>2 × 10⁻⁶</span> m breed. Hoeveel keer breër is die bakterie as die virus?", answer: "40", topic: "Wetenskaplike notasie" },
     ]
   },
@@ -411,10 +411,10 @@ MathMagician.registerChapter(3, {
     questions: [
       { type: "mc", text: "Vereenvoudig: <span class='math'>2⁴ × 2³ ÷ (2²)²</span>", options: ["2⁵", "2¹¹", "2", "2³"], answer: 3, topic: "Gemeng" },
       { type: "input", text: "Bereken: <span class='math'>(−2)⁴ + (−3)³ + 5⁰</span>", answer: "-10", topic: "Gemeng" },
-      { type: "mc", text: "Skryf <span class='math'>0.000307</span> in korrekte wetenskaplike notasie.", options: ["3.07 × 10⁻³", "3.07 × 10⁻⁴", "30.7 × 10⁻⁵", "0.307 × 10⁻³"], answer: 1, topic: "Wetenskaplike notasie" },
+      { type: "mc", text: "Skryf <span class='math'>0,000307</span> in korrekte wetenskaplike notasie.", options: ["3,07 × 10⁻³", "3,07 × 10⁻⁴", "30,7 × 10⁻⁵", "0,307 × 10⁻³"], answer: 1, topic: "Wetenskaplike notasie" },
       { type: "input", text: "Vereenvoudig: <span class='math'>x⁶ × x² ÷ (x²)³</span> (gee as x^n)", answer: "x^2", topic: "Wette" },
       { type: "mc", text: "Watter een is die grootste: <span class='math'>2⁷</span>, <span class='math'>3⁵</span>, <span class='math'>4⁴</span>, <span class='math'>5³</span>?", options: ["4⁴ = 256", "2⁷ = 128", "5³ = 125", "3⁵ = 243"], answer: 0, topic: "Gemeng" },
-      { type: "input", text: "Die massa van 'n proton is <span class='math'>1.67 × 10⁻²⁷</span> kg. Skryf dit in sakrekenaar-e-notasie (bv. 6.02 × 10²³ is 6.02e23)", answer: "1.67e-27", topic: "Wetenskaplike notasie" },
+      { type: "input", text: "Die massa van 'n proton is <span class='math'>1,67 × 10⁻²⁷</span> kg. Skryf dit in sakrekenaar-e-notasie (bv. 6,02 × 10²³ is 6,02e23)", answer: "1,67e-27", topic: "Wetenskaplike notasie" },
       { type: "input", text: "Vereenvoudig en bereken: <span class='math'>[(3²)² ÷ 3²] × (−1)⁵ + 2⁰</span>", answer: "-8", topic: "Gemeng" },
     ]
   }

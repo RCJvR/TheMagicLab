@@ -313,7 +313,7 @@ function chapter(lang) {
 }
 for (const lang of ['en', 'af']) {
   const data = chapter(lang);
-  const head = `// Math Magician — Grade 4, Chapter 1 (${CH[lang]})${lang === 'af' ? ' — Afrikaans' : ''}\n// Generated from one bilingual source (gen_ch1.js); edit both languages together.\n`;
+  const head = `// Mathematics — Grade 4, Chapter 1 (${CH[lang]})${lang === 'af' ? ' — Afrikaans' : ''}\n// Generated from one bilingual source (gen_ch1.js); edit both languages together.\n`;
   fs.writeFileSync(path.join(OUT, lang === 'en' ? 'ch1.js' : 'ch1.af.js'), head + 'MathMagician.registerChapter(1, ' + JSON.stringify(data, null, 1) + ');\n');
 }
 const help = {};

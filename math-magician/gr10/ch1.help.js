@@ -2,7 +2,7 @@
    Entry: [level, fingerprint, hint EN, hint AF, steps EN, steps AF]. Levels: K knowledge, R routine, C complex, P problem solving. */
 MMHelp.add(10, 1, {
   "100": [
-    ["K","m4:2","Irrational numbers cannot be written as a fraction of integers.","Irrasionale getalle kan nie as 'n breuk van heelgetalle geskryf word nie.",["0.625 = 5/8, √36 = 6 and −¾ are rational","11 is not a perfect square, so √11 is irrational"],["0,625 = 5/8, √36 = 6 en −¾ is rasionaal","11 is nie 'n volkome vierkant nie, dus is √11 irrasionaal"]],
+    ["K","m4:2","Irrational numbers cannot be written as a fraction of integers.","Irrasionale getalle kan nie as 'n breuk van heelgetalle geskryf word nie.",["0,625 = 5/8, √36 = 6 and −¾ are rational","11 is not a perfect square, so √11 is irrational"],["0,625 = 5/8, √36 = 6 en −¾ is rasionaal","11 is nie 'n volkome vierkant nie, dus is √11 irrasionaal"]],
     ["R","m4:1","Find the largest perfect square factor of 72.","Vind die grootste volkome-vierkant-faktor van 72.",["72 = 36 × 2","√72 = √36 × √2 = 6√2"],["72 = 36 × 2","√72 = √36 × √2 = 6√2"]],
     ["R","i:5/2","Root the numerator and denominator separately.","Neem die wortel van teller en noemer apart.",["√25 = 5 and √4 = 2","√(25/4) = 5/2"],["√25 = 5 en √4 = 2","√(25/4) = 5/2"]],
     ["K","m4:1","Which perfect squares are on either side of 30?","Watter volkome vierkante lê aan weerskante van 30?",["25 < 30 < 36","so 5 < √30 < 6"],["25 < 30 < 36","dus 5 < √30 < 6"]],

@@ -36,7 +36,7 @@ MathMagician.registerChapter(2, {
     questions: [
       { type: "mc", text: "Which integer comes next in the sequence: <span class='math'>−10, −7, −4, −1, …</span>?", options: ["0", "2", "−2", "3"], answer: 1, topic: "Integers" },
       { type: "input", text: "Count back in 5s from 10. What is the 5th term?", answer: "-10", topic: "Integers" },
-      { type: "mc", text: "Which set contains only integers?", options: ["−3, 0, 1.5, 4", "−5, −2, 0, 7", "0, ½, 1, 2", "1, 2, 3, 3.3"], answer: 1, topic: "Integers" },
+      { type: "mc", text: "Which set contains only integers?", options: ["−3; 0; 1,5; 4", "−5, −2, 0, 7", "0, ½, 1, 2", "1; 2; 3; 3,3"], answer: 1, topic: "Integers" },
       { type: "input", text: "What integer is 6 steps to the left of 2 on the number line?", answer: "-4", topic: "Integers" },
       { type: "mc", text: "A number pattern starts at 15 and decreases by 4 each term: <span class='math'>15, 11, 7, 3, −1, …</span> Which term number is the first negative term?", options: ["6th", "3rd", "4th", "5th"], answer: 3, topic: "Integers" },
       { type: "input", text: "The temperature is 5°C and drops by 3°C every hour. After how many full hours will the temperature first be below −10°C?", answer: "6", topic: "Integers" },

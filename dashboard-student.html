@@ -139,7 +139,7 @@
       <section class="dash-tab" id="tab-notebook" role="tabpanel" aria-labelledby="tabbtn-notebook" tabindex="-1" hidden>
         <div class="sd-box">
           <div class="sd-head">
-            <div><h2>Study Spellbook</h2><p id="nb-dash-sub">Your notes from every lesson, backed up to your account.</p></div>
+            <div><h2>Notebook</h2><p id="nb-dash-sub">Your notes from every lesson, backed up to your account.</p></div>
             <a class="ml-btn ml-btn--primary" id="nb-dash-open" href="notebook.html">Open notebook</a>
           </div>
           <div id="nb-dash-body"><p class="empty-hint">Loading your notebook…</p></div>
@@ -150,7 +150,7 @@
       <section class="dash-tab sd-practice" id="tab-practice" role="tabpanel" aria-labelledby="tabbtn-practice" tabindex="-1" hidden>
         <!-- The Arena join -->
         <div class="sd-box sd-arena">
-          <h2>Enter The Arena</h2>
+          <h2>Join a Live Class Quiz</h2>
           <p>Enter the code your teacher shared to play.</p>
           <div class="sd-code">
             <input aria-label="Game code" class="inp" id="game-code-input" placeholder="ABC123" maxlength="6" autocomplete="off" spellcheck="false">
@@ -160,14 +160,14 @@
 
         <!-- Memory Mirror -->
         <div class="sd-box sd-cards">
-          <h2>Memory Mirror</h2>
+          <h2>Flashcards</h2>
           <p id="mm-due-sub">Flashcards for exam revision</p>
           <a class="ml-btn" href="memory-mirror.html">Revise<span class="sr-only"> with flashcards</span></a>
         </div>
 
         <!-- Test Tome -->
         <div class="sd-box sd-cards">
-          <h2>Test Tome</h2>
+          <h2>Practice Tests</h2>
           <p>Exam-style practice tests that mark themselves</p>
           <a class="ml-btn" href="test-tome.html">Practise<span class="sr-only"> with a test</span></a>
         </div>
@@ -287,18 +287,18 @@
 
   <script>
     const TOOL_META = {
-      'java-genie':        { plain:'Java Drawing', name:'Java Genie',        url:'java-genie.html',              color:'#5b93ff',   total:1,   unit:'tutorial' },
-      'web-wizard':        { plain:'Web Page Builder', name:'Web Wizard',        url:'web-wizard.html',              color:'#1fb8dc',   total:1,   unit:'tutorial' },
-      'code-conjurer':     { plain:'Java for IT', name:'Code Conjurer',     url:'code-conjurer.html',           color:'#9b6bff',   total:21 },
-      'math-magician':     { plain:'Mathematics', name:'Math Magician',     url:'math-magician/index.html',     color:'#9ed43c',  total:282 },
-      'computer-codex':    { plain:'CAT, IT & Coding Lessons', name:'Computer Codex',    url:'computer-codex.html',          color:'#35a6f0',   total:229 },
-      'ai-oracle':         { plain:'How AI Works', name:'AI Oracle',         url:'ai-oracle.html',               color:'#7a7dff',  total:18  },
-      'drawing-druid':     { plain:'Engineering Graphics & Design', name:'Drawing Druid',     url:'drawing-druid/index.html',     color:'#1fc98e',   total:134, unit:'constructions' },
-      'science-sage':      { plain:'Science', name:'Science Sage',      url:'science-sage/index.html',      color:'#4acf6b',   total:108 },
-      'tech-tower':        { plain:'Technology', name:'The Tech Tower',    url:'tech-tower/index.html',        color:'#eda13c',  total:34  },
-      'robot-realm':       { plain:'Robot Simulator', name:'Robot Realm',       url:'robot-realm/index.html',       color:'#ee7544',   total:4,   unit:'challenges' },
-      'spike-spellcaster': { plain:'SPIKE Robot Coding', name:'Spike Spellcaster', url:'spike-spellcaster/index.html', color:'#e8c63a',  total:20,  metric:'code_runs' },
-      'model-mage':        { plain:'Circuits & 3D Design', name:'Model Mage',        url:'model-mage.html',              color:'#17c4c0',  total:10,  unit:'models' },
+      'java-genie':        { name:'Java Drawing',        url:'java-genie.html',              color:'#5b93ff',   total:1,   unit:'tutorial' },
+      'web-wizard':        { name:'Web Page Builder',        url:'web-wizard.html',              color:'#1fb8dc',   total:1,   unit:'tutorial' },
+      'code-conjurer':     { name:'Java for IT',     url:'code-conjurer.html',           color:'#9b6bff',   total:21 },
+      'math-magician':     { name:'Mathematics',     url:'math-magician/index.html',     color:'#9ed43c',  total:282 },
+      'computer-codex':    { name:'CAT, IT and Coding',    url:'computer-codex.html',          color:'#35a6f0',   total:229 },
+      'ai-oracle':         { name:'How AI Works',         url:'ai-oracle.html',               color:'#7a7dff',  total:9  },
+      'drawing-druid':     { name:'Engineering Graphics and Design',     url:'drawing-druid/index.html',     color:'#1fc98e',   total:134, unit:'constructions' },
+      'science-sage':      { name:'Science',      url:'science-sage/index.html',      color:'#4acf6b',   total:108 },
+      'tech-tower':        { name:'Technology',    url:'tech-tower/index.html',        color:'#eda13c',  total:34  },
+      'robot-realm':       { name:'Robot Simulator',       url:'robot-realm/index.html',       color:'#ee7544',   total:4,   unit:'challenges' },
+      'spike-spellcaster': { name:'SPIKE Robot Coding', url:'spike-spellcaster/index.html', color:'#e8c63a',  total:20,  metric:'code_runs' },
+      'model-mage':        { name:'Circuits and 3D Design',        url:'model-mage.html',              color:'#17c4c0',  total:10,  unit:'models' },
     };
 
     // Tools with lessons per grade: the lesson list says how many the learner's own grade has.
@@ -536,7 +536,7 @@
         return;
       }
       if (!pro && !pages.length) {
-        sub.textContent = 'Study Spellbook is part of the Pro plan.';
+        sub.textContent = 'The Notebook is part of the Pro plan.';
         document.getElementById('nb-dash-open').style.display = 'none';
         body.innerHTML = `<div class="nb-dash-pro">
             <h3 class="sd-h3">Your own notebook, next to every lesson</h3>
@@ -814,7 +814,7 @@
       const n = x => x.toLocaleString('en-ZA');
       const cards = Object.keys(TOOL_META).map(toolId => {
         const young = toolId === 'computer-codex' ? _coding(grade) : 0;
-        const meta = young ? { ...TOOL_META[toolId], plain: 'Coding and Robotics', name: 'Coding Cauldron', url: `album.html?g=${grade}&s=code` } : TOOL_META[toolId];
+        const meta = young ? { ...TOOL_META[toolId], name: 'Coding and Robotics', url: `album.html?g=${grade}&s=code` } : TOOL_META[toolId];
         const row  = map[toolId] || {};
         const runs = row.code_runs || 0;
 
@@ -824,7 +824,7 @@
         const all  = isRunsBased ? runs : (row.topics_complete || row.lessons_complete || 0);
         const mine = young || (grade && BY_GRADE.includes(toolId) ? _gradeTotal(toolId, grade) : 0);
         const total = mine || (BY_GRADE.includes(toolId) ? (window.ML_LESSON_CATALOG?.[toolId] || []).reduce((s, g) => s + g.lessons.length, 0) : 0) || meta.total;
-        const done = mine ? Math.min(mine, byGrade[toolId] || 0) : all;
+        const done = Math.min(total, mine ? byGrade[toolId] || 0 : all);   // doing a lesson again does not count twice
         const unit = meta.unit || (isRunsBased ? 'programs run' : 'lessons');
         const pct  = Math.min(100, Math.round((done / total) * 100));
 
@@ -838,12 +838,11 @@
         const started = all > 0 || qTot > 0 || runs > 0;
         return { started, last: row.last_active || '', html: `
           <article class="tool-card">
-            <h3 class="tc-name">${_esc(meta.plain || meta.name)}</h3>
-            <p class="tc-own">${_esc(meta.name)}</p>
+            <h3 class="tc-name">${_esc(meta.name)}</h3>
             <div class="tc-bar" aria-hidden="true"><i data-ml-no-theme style="width:${pct}%;background:${meta.color}"></i></div>
             <p class="tc-count"><b>${n(done)}</b> of ${n(total)} ${mine ? `Grade ${grade} lesson${mine === 1 ? '' : 's'}` : total === 1 ? unit.replace(/s$/, '') : unit}</p>
             ${facts.length ? `<ul class="tc-facts">${facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
-            <a href="${meta.url}" class="ml-btn tc-launch">${started ? 'Continue' : 'Start'}<span class="sr-only"> ${_esc(meta.plain || meta.name)}</span></a>
+            <a href="${meta.url}" class="ml-btn tc-launch">${started ? 'Continue' : 'Start'}<span class="sr-only"> ${_esc(meta.name)}</span></a>
           </article>` };
       });
       const on = cards.filter(c => c.started).sort((a, b) => b.last.localeCompare(a.last)), off = cards.filter(c => !c.started);
@@ -954,7 +953,7 @@
           const topic = ev.topic && ev.event_type !== 'xp_earned' ? ': ' + label(ev.tool, ev.topic) : '';
           const xp = ev.score && ev.event_type === 'xp_earned' ? `<b class="feed-xp">+${+ev.score} XP</b>` : '';
           return `<li class="feed-item"><span class="feed-time">${new Date(ev.created_at).toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' })}</span>
-            <span class="feed-text">${_esc(what + topic)}<span class="feed-tool">${_esc(TOOL_META[ev.tool]?.plain || TOOL_META[ev.tool]?.name || ev.tool || '')}</span></span>${xp}</li>`;
+            <span class="feed-text">${_esc(what + topic)}<span class="feed-tool">${_esc(TOOL_META[ev.tool]?.name || ev.tool || '')}</span></span>${xp}</li>`;
         }).join('')}</ul>`).join('');
     }
 

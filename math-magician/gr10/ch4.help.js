@@ -22,7 +22,7 @@ MMHelp.add(10, 4, {
     ["R","m4:1","Solve, then write the interval.","Los op en skryf dan die interval.",["3x ≥ 12 → x ≥ 4","[4 ; ∞) (∞ always gets a round bracket)"],["3x ≥ 12 → x ≥ 4","[4 ; ∞) (∞ kry altyd 'n ronde hakie)"]],
     ["R","m4:0","Dividing by −2 flips the sign.","Deling deur −2 draai die teken om.",["−2x > 6 → x < −3","(−∞ ; −3)"],["−2x > 6 → x < −3","(−∞ ; −3)"]],
     ["K","m4:1","Open circle = not included.","Oop sirkel = nie ingesluit nie.",["Shaded to the right of an open circle at 2 → x > 2"],["Regs van 'n oop sirkel by 2 ingekleur → x > 2"]],
-    ["P","i:10","Write and solve an inequality.","Skryf en los 'n ongelykheid op.",["15 + 8k ≤ 100 → 8k ≤ 85 → k ≤ 10.6","Greatest whole number: 10 km"],["15 + 8k ≤ 100 → 8k ≤ 85 → k ≤ 10,6","Grootste heelgetal: 10 km"]]
+    ["P","i:10","Write and solve an inequality.","Skryf en los 'n ongelykheid op.",["15 + 8k ≤ 100 → 8k ≤ 85 → k ≤ 10,6","Greatest whole number: 10 km"],["15 + 8k ≤ 100 → 8k ≤ 85 → k ≤ 10,6","Grootste heelgetal: 10 km"]]
   ],
   "402": [
     ["R","i:12/5","Make x the subject of the simple equation.","Maak x die onderwerp van die eenvoudige vergelyking.",["x = y + 2 → 2(y + 2) + 3y = 16","5y = 12 → y = 12/5"],["x = y + 2 → 2(y + 2) + 3y = 16","5y = 12 → y = 12/5"]],

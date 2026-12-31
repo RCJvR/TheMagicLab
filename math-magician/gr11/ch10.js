@@ -53,7 +53,7 @@ MathMagician.registerChapter(10, {
             <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Enter P(A), P(B), and P(A∩B) — test independence and compute conditional probabilities.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g11c10pa" type="number" value="0.4" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g11c10pb" type="number" value="0.3" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g11c10pb" type="number" value="0,3" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g11c10pab" type="number" value="0.12" min="0" max="1" step="0.01" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g11c10Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Test</button>
             </div>
@@ -93,8 +93,8 @@ MathMagician.registerChapter(10, {
       questions: [
         {
           type: "mc",
-          text: "P(A) = 0.4, P(B) = 0.3, P(A∩B) = 0.12. Are A and B independent?",
-          options: ["Yes — P(A)×P(B)=0.12=P(A∩B)", "No — P(A∩B) should be 0.7", "Yes — they are mutually exclusive", "No — 0.12 ≠ 0"],
+          text: "P(A) = 0,4, P(B) = 0,3, P(A∩B) = 0,12. Are A and B independent?",
+          options: ["Yes — P(A)×P(B)=0,12=P(A∩B)", "No — P(A∩B) should be 0,7", "Yes — they are mutually exclusive", "No — 0,12 ≠ 0"],
           answer: 0,
           topic: "Independent & dependent events"
         },
@@ -107,8 +107,8 @@ MathMagician.registerChapter(10, {
         },
         {
           type: "input",
-          text: "P(A) = 0.5, P(B) = 0.6, and A and B are independent. Find P(A∩B).",
-          answer: "0.3",
+          text: "P(A) = 0,5, P(B) = 0,6, and A and B are independent. Find P(A∩B).",
+          answer: "0,3",
           altAnswers: ["0,3"],
           topic: "Independent & dependent events"
         },
@@ -175,7 +175,7 @@ MathMagician.registerChapter(10, {
             | No Sport | 30 | 40 | 70 |<br>
             | Total | 60 | 90 | 150 |<br><br>
             P(Sport) = 80/150; P(Music) = 60/150<br>
-            P(Sport)×P(Music) = 0.213 ≠ P(Sport∩Music) = 30/150 = 0.2 → NOT independent</p>
+            P(Sport)×P(Music) = 0,213 ≠ P(Sport∩Music) = 30/150 = 0,2 → NOT independent</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"venn","sets":["Sport","Music"],"vals":{"A":50,"AB":30,"B":30,"out":40},"S":"n = 150","cap":"The same information as the table, in a Venn diagram"}'></div>
 
@@ -239,14 +239,14 @@ MathMagician.registerChapter(10, {
         {
           type: "mc",
           text: "In a tree diagram, the probabilities on all branches from any node must sum to:",
-          options: ["0", "0.5", "1", "100"],
+          options: ["0", "0,5", "1", "100"],
           answer: 2,
           topic: "Venn diagrams, tree diagrams & contingency tables"
         },
         {
           type: "mc",
-          text: "A contingency table shows P(A∩B) = 0.15, P(A) = 0.5, P(B) = 0.3. Are A and B independent?",
-          options: ["Yes, since 0.5×0.3=0.15", "No, since 0.15≠0.3−0.5", "No, since P(A)+P(B)≠1", "Cannot determine"],
+          text: "A contingency table shows P(A∩B) = 0,15, P(A) = 0,5, P(B) = 0,3. Are A and B independent?",
+          options: ["Yes, since 0,5×0,3=0,15", "No, since 0,15≠0,3−0,5", "No, since P(A)+P(B)≠1", "Cannot determine"],
           answer: 0,
           topic: "Venn diagrams, tree diagrams & contingency tables"
         },
@@ -273,7 +273,7 @@ MathMagician.registerChapter(10, {
         {
           type: "input",
           text: "Of 200 students, 90 study Maths, 70 study Science, and 130 study at least one of the two subjects. Find P(a student studies both Maths and Science), as a decimal.",
-          answer: "0.15",
+          answer: "0,15",
           altAnswers: ["0,15"],
           topic: "Venn diagrams, tree diagrams & contingency tables"
         }
@@ -568,10 +568,10 @@ MathMagician.registerChapter(10, {
         d: "P(WB)+P(BW)=4/7×3/6+3/7×4/6=12/42+12/42=24/42=4/7"
       },
       2: {
-        a: "45/200=0.225",
-        b: "115/200=0.575",
-        c: "(100/200)×(115/200)=0.5×0.575=0.2875",
-        d: "0.225≠0.2875 → NOT independent (high SM use correlates with poorer results)"
+        a: "45/200=0,225",
+        b: "115/200=0,575",
+        c: "(100/200)×(115/200)=0,5×0,575=0,2875",
+        d: "0,225≠0,2875 → NOT independent (high SM use correlates with poorer results)"
       },
       3: {
         a: "P(A)=0,6 branching to defective(0,05)/not(0,95); P(B)=0,4 branching to defective(0,08)/not(0,92). P(A∩defective)=0,6×0,05=0,03",

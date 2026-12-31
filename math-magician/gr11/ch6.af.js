@@ -229,7 +229,7 @@ MathMagician.registerChapter(6, {
             <div class="example-box-title">✏️ Voorbeeld: Kosinusreël</div>
             <p>In △ABC: a = 8, b = 6, C = 60°. Vind c.<br>
             <span class="math">c² = 64 + 36 − 2(8)(6)cos60° = 100 − 96(½) = 100 − 48 = 52</span><br>
-            <span class="math">c = √52 = 2√13 ≈ 7.21</span></p>
+            <span class="math">c = √52 = 2√13 ≈ 7,21</span></p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":240,"h":190,"pts":{"C":[0,0],"B":[8,0],"A":[3,5.196152422706632]},"poly":[["A","B","C","fl"]],"seg":[["C","B","ln",null,"a = 8"],["C","A","ln",null,"b = 6"],["A","B","ac",null,"c = ?"]],"ang":[["B","C","A","60°","gn",20]],"lab":{"C":"sw","B":"se","A":"n"},"cap":"Twee sye en die ingeslote hoek: gebruik die cosinusreël"}'></div>
 
@@ -323,7 +323,7 @@ MathMagician.registerChapter(6, {
         {
           type: "mc",
           text: "Oppervlakte van △ABC waar a = 7, b = 5, C = 30°:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":160,\"pad\":30,\"pts\":{\"C\":[0,0],\"B\":[7,0],\"A\":[4.33,2.5]},\"poly\":[[\"C\",\"B\",\"A\",\"fl\"]],\"seg\":[[\"C\",\"B\",\"ln\",null,\"7\"],[\"B\",\"A\",\"ln\",null,null],[\"C\",\"A\",\"ln\",null,\"5\"]],\"ang\":[[\"B\",\"C\",\"A\",\"30°\",\"gn\",30]],\"ra\":[],\"lab\":{\"C\":\"sw\",\"B\":\"se\",\"A\":\"n\"},\"nolab\":[]}'></div>",
-          options: ["8.75", "17.5", "9.25", "15.16"],
+          options: ["8,75", "17,5", "9,25", "15,16"],
           answer: 0,
           topic: "Sinusreël, kosinusreël en oppervlakte-reël"
         },
@@ -360,7 +360,7 @@ MathMagician.registerChapter(6, {
           answer: "51",
           topic: "Sinusreël, kosinusreël en oppervlakte-reël"
         },
-        { type: "input", text: "'n Driehoek het sye 5, 7 en 8.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":190,\"pts\":{\"A\":[0,0],\"B\":[8,0],\"C\":[2.5,4.33]},\"seg\":[[\"A\",\"B\",null,null,\"8\"],[\"B\",\"C\",null,null,\"7\"],[\"C\",\"A\",null,null,\"5\"]]}'></div>Bereken sy oppervlakte, tot 2 desimale plekke.", answer: "17.32", altAnswers: ["17,32","10√3"], topic: "Sinusreël, kosinusreël en oppervlakte-reël" }
+        { type: "input", text: "'n Driehoek het sye 5, 7 en 8.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":190,\"pts\":{\"A\":[0,0],\"B\":[8,0],\"C\":[2.5,4.33]},\"seg\":[[\"A\",\"B\",null,null,\"8\"],[\"B\",\"C\",null,null,\"7\"],[\"C\",\"A\",null,null,\"5\"]]}'></div>Bereken sy oppervlakte, tot 2 desimale plekke.", answer: "17,32", altAnswers: ["17,32","10√3"], topic: "Sinusreël, kosinusreël en oppervlakte-reël" }
       ]
     },
     {
@@ -574,9 +574,9 @@ MathMagician.registerChapter(6, {
         b: "LHS = [(1+sinθ)−(1−sinθ)]/[(1−sinθ)(1+sinθ)] = 2sinθ/(1−sin²θ) = 2sinθ/cos²θ = 2(sinθ/cosθ)(1/cosθ) = 2tanθ/cosθ = RHS"
       },
       3: {
-        a: "Area = ½(9)(7)sin110° ≈ ½(63)(0.9397) ≈ 29.6 cm²",
-        b: "AC²=81+49−2(9)(7)cos110°=130−126cos110°≈130+43.1≈173.1 → AC≈13.2 cm",
-        c: "sinA/7 = sin110°/13.16 → sinA≈0.4999 → A≈30.0°"
+        a: "Area = ½(9)(7)sin110° ≈ ½(63)(0,9397) ≈ 29,6 cm²",
+        b: "AC²=81+49−2(9)(7)cos110°=130−126cos110°≈130+43,1≈173,1 → AC≈13,2 cm",
+        c: "sinA/7 = sin110°/13,16 → sinA≈0,4999 → A≈30,0°"
       },
       4: {
         a: "T̂ = 180° − 52° − 61° = 67°",

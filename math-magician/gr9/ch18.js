@@ -416,13 +416,13 @@ MathMagician.registerChapter(18, {
         name: "Grouped data and representations",
         answers: [
           { num: "Q1a", ans: "Midpoints: 15, 25, 35, 45", note: "Average of each interval's endpoints" },
-          { num: "Q1b", ans: "Estimated mean ≈ 28.3", note: "(6×15+12×25+8×35+4×45)÷30 = 850÷30 ≈ 28.33" },
+          { num: "Q1b", ans: "Estimated mean ≈ 28,3", note: "(6×15+12×25+8×35+4×45)÷30 = 850÷30 ≈ 28,33" },
           { num: "Q1c", ans: "Histogram with 4 touching bars of heights 6, 12, 8, 4 over the given intervals", note: "No gaps between bars — continuous data" },
           { num: "Q2a", ans: "Scatter plot with 6 points plotted as described", note: "x = hours exercise, y = heart rate" },
           { num: "Q2b", ans: "Negative correlation — as exercise hours increase, heart rate decreases", note: "" },
           { num: "Q2c", ans: "A line sloping downward from left to right through the middle of the points", note: "" },
           { num: "Q3a", ans: "20–30 (the modal class)", note: "Highest frequency is 14, in the 20–30 class" },
-          { num: "Q3b", ans: "Estimated mean = 24.25 minutes", note: "(5×5+9×15+14×25+8×35+4×45)÷40 = 970÷40 = 24.25" },
+          { num: "Q3b", ans: "Estimated mean = 24,25 minutes", note: "(5×5+9×15+14×25+8×35+4×45)÷40 = 970÷40 = 24,25" },
           { num: "Q3c", ans: "30%", note: "(8+4)/40 × 100 = 12/40 × 100 = 30%" },
           { num: "Q3d", ans: "5 bars", note: "One touching bar per class interval; 5 class intervals" },
         ]

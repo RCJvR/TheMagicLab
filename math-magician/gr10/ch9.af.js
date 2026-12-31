@@ -31,8 +31,8 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vergelyk enkelvoudige vs saamgestelde</div>
             <p>R5 000 belê teen 8% p.j. vir 3 jaar:<br><br>
-            <strong>Enkelvoudig:</strong> <span class="math">A = 5000(1 + 0.08 × 3) = 5000(1.24) = R6 200</span><br>
-            <strong>Saamgestel:</strong> <span class="math">A = 5000(1.08)³ = 5000 × 1.2597 ≈ R6 298.56</span></p>
+            <strong>Enkelvoudig:</strong> <span class="math">A = 5000(1 + 0,08 × 3) = 5000(1,24) = R6 200</span><br>
+            <strong>Saamgestel:</strong> <span class="math">A = 5000(1,08)³ = 5000 × 1,2597 ≈ R6 298,56</span></p>
           </div>
 
           <div class="def-box">
@@ -121,7 +121,7 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "input",
-          text: "R12 000 word belê en groei tot R16 325.87 na 4 jaar se saamgestelde rente. Bereken die jaarlikse rentekoers (as 'n %).",
+          text: "R12 000 word belê en groei tot R16 325,87 na 4 jaar se saamgestelde rente. Bereken die jaarlikse rentekoers (as 'n %).",
           answer: "8",
           topic: "Enkelvoudige & saamgestelde rente"
         },
@@ -140,7 +140,7 @@ MathMagician.registerChapter(9, {
           <div class="def-box">
             <div class="def-box-title">📖 Wisselkoerse</div>
             <p>'n <strong>Wisselkoers</strong> gee die waarde van een geldeenheid in terme van 'n ander.<br>
-            Voorbeeld: R18.50 = $1 (1 Amerikaanse dollar = 18.50 Suid-Afrikaanse rand)<br><br>
+            Voorbeeld: R18,50 = $1 (1 Amerikaanse dollar = 18,50 Suid-Afrikaanse rand)<br><br>
             Om om te skakel:<br>
             Rand → Dollar: deel deur die koers<br>
             Dollar → Rand: vermenigvuldig met die koers</p>
@@ -148,9 +148,9 @@ MathMagician.registerChapter(9, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Geldeenheid-omskakeling</div>
-            <p>Koers: £1 = R21.20<br>
-            Skakel R5 300 om na pond: <span class="math">5300 ÷ 21.20 = £250</span><br>
-            Skakel £180 om na rand: <span class="math">180 × 21.20 = R3 816</span></p>
+            <p>Koers: £1 = R21,20<br>
+            Skakel R5 300 om na pond: <span class="math">5300 ÷ 21,20 = £250</span><br>
+            Skakel £180 om na rand: <span class="math">180 × 21,20 = R3 816</span></p>
           </div>
 
           <div class="def-box">
@@ -167,9 +167,9 @@ MathMagician.registerChapter(9, {
             <div class="example-box-title">✏️ Voorbeeld: HK-berekening</div>
             <p>TV kos R9 000. Deposito = R900. HK teen 15% p.j. enkelvoudige rente oor 2 jaar.<br>
             Lening = R8 100<br>
-            Rente = 8100 × 0.15 × 2 = R2 430<br>
+            Rente = 8100 × 0,15 × 2 = R2 430<br>
             Totaal = R10 530<br>
-            Maandeliks = R10 530 ÷ 24 = R438.75</p>
+            Maandeliks = R10 530 ÷ 24 = R438,75</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Bepaal die rente uit die paaiemente</div><div class="example-step"><span class="step-num">1</span><span>’n Yskas kos R6 000 kontant. Op huurkoop betaal jy ’n deposito van R600 en R325 per maand vir 24 maande.</span></div><div class="example-step"><span class="step-num">2</span><span>Totaal betaal = 600 + 24 × 325 = R8 400.</span></div><div class="example-step"><span class="step-num">3</span><span>Rente = totaal betaal − kontantprys = 8 400 − 6 000 = R2 400.</span></div></div>
@@ -278,14 +278,14 @@ MathMagician.registerChapter(9, {
       questions: [
         {
           type: "mc",
-          text: "As $1 = R17.50, hoeveel dollar koop R3 500?",
+          text: "As $1 = R17,50, hoeveel dollar koop R3 500?",
           options: ["$200", "$61 250", "$2 000", "$20"],
           answer: 0,
           topic: "Wisselkoerse & huurkoop"
         },
         {
           type: "input",
-          text: "€1 = R19.80. Skakel €250 om na rand.",
+          text: "€1 = R19,80. Skakel €250 om na rand.",
           answer: "4950",
           topic: "Wisselkoerse & huurkoop"
         },
@@ -305,14 +305,14 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "input",
-          text: "As ¥1 = R0.12, skakel R6 000 om na jen.",
+          text: "As ¥1 = R0,12, skakel R6 000 om na jen.",
           answer: "50000",
           topic: "Wisselkoerse & huurkoop"
         },
         {
           type: "input",
-          text: "'n Handboek kos £45 in die VK. Dieselfde boek kos R950 in Suid-Afrika. Gegewe £1 = R19.50, bereken hoeveel goedkoper (in rand) dit is om die boek in die VK te koop.",
-          answer: "72.50",
+          text: "'n Handboek kos £45 in die VK. Dieselfde boek kos R950 in Suid-Afrika. Gegewe £1 = R19,50, bereken hoeveel goedkoper (in rand) dit is om die boek in die VK te koop.",
+          answer: "72,50",
           altAnswers: ["72.5", "R72.50"],
           topic: "Wisselkoerse & huurkoop"
         }
@@ -340,20 +340,20 @@ MathMagician.registerChapter(9, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Toekomstige prys</div>
-            <p>Brood kos vandag R16.50. Inflasie is 6% p.j. Bereken die prys in 4 jaar.<br>
-            <span class="math">A = 16.50(1.06)⁴ ≈ 16.50 × 1.2625 ≈ R20.83</span></p>
+            <p>Brood kos vandag R16,50. Inflasie is 6% p.j. Bereken die prys in 4 jaar.<br>
+            <span class="math">A = 16,50(1,06)⁴ ≈ 16,50 × 1,2625 ≈ R20,83</span></p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vorige prys</div>
             <p>'n Motor kos vandag R320 000. Inflasie was gemiddeld 7% p.j. oor die laaste 5 jaar. Bereken die geskatte prys 5 jaar gelede.<br>
-            <span class="math">P = 320000 ÷ (1.07)⁵ ≈ 320000 ÷ 1.40255 ≈ R228 156</span></p>
+            <span class="math">P = 320000 ÷ (1,07)⁵ ≈ 320000 ÷ 1,40255 ≈ R228 156</span></p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Bevolkingsgroei</div>
-            <p>'n Dorp het 12 000 inwoners, en groei teen 3.2% p.j. Skat die bevolking in 6 jaar.<br>
-            <span class="math">A = 12000(1.032)⁶ ≈ 12000 × 1.20803 ≈ 14 496</span> inwoners</p>
+            <p>'n Dorp het 12 000 inwoners, en groei teen 3,2% p.j. Skat die bevolking in 6 jaar.<br>
+            <span class="math">A = 12000(1,032)⁶ ≈ 12000 × 1,20803 ≈ 14 496</span> inwoners</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Waarde wat elke jaar daal: ’n motor van R180 000 verloor elke jaar 15% van sy waarde</div><div class="example-step"><span class="step-num">1</span><span>Vir ’n afname, trek die koers af: A = P(1 − i)<sup>n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>Ná 3 jaar: A = 180 000(1 − 0,15)³ = 180 000(0,85)³.</span></div><div class="example-step"><span class="step-num">3</span><span>A = 180 000 × 0,614125 = R110 542,50.</span></div></div>
@@ -411,7 +411,7 @@ MathMagician.registerChapter(9, {
         {
           type: "mc",
           text: "'n Brood kos R14. Inflasie is 5% p.j. Sy prys in 3 jaar sal die naaste wees aan:",
-          options: ["R16.21", "R21.00", "R14.75", "R15.75"],
+          options: ["R16,21", "R21,00", "R14,75", "R15,75"],
           answer: 0,
           topic: "Inflasie & bevolkingsgroei"
         },
@@ -437,7 +437,7 @@ MathMagician.registerChapter(9, {
         },
         {
           type: "input",
-          text: "'n Stad het 50 000 mense en groei teen 2.5% p.j. Bereken die bevolking na 5 jaar (naaste heelgetal).",
+          text: "'n Stad het 50 000 mense en groei teen 2,5% p.j. Bereken die bevolking na 5 jaar (naaste heelgetal).",
           answer: "56570",
           topic: "Inflasie & bevolkingsgroei"
         },
@@ -480,15 +480,15 @@ MathMagician.registerChapter(9, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vind i</div>
-            <p>R8 000 groei tot R10 360.23 in 3 jaar, jaarliks saamgestel. Bereken i.<br>
-            <span class="math">i = (10360.23/8000)^(1/3) − 1 = (1.29503)^(1/3) − 1 ≈ 1.09 − 1 = 0.09 = 9%</span></p>
+            <p>R8 000 groei tot R10 360,23 in 3 jaar, jaarliks saamgestel. Bereken i.<br>
+            <span class="math">i = (10360,23/8000)^(1/3) − 1 = (1,29503)^(1/3) − 1 ≈ 1,09 − 1 = 0,09 = 9%</span></p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vind n deur toetsing</div>
             <p>Hoeveel jaar sal dit neem vir R5 000 om te groei tot minstens R7 000 teen 8% p.j. saamgestelde rente?<br>
-            n=4: 5000(1.08)⁴ ≈ R6 802.44 (nie genoeg nie)<br>
-            n=5: 5000(1.08)⁵ ≈ R7 346.64 (genoeg) → n = 5 jaar</p>
+            n=4: 5000(1,08)⁴ ≈ R6 802,44 (nie genoeg nie)<br>
+            n=5: 5000(1,08)⁵ ≈ R7 346,64 (genoeg) → n = 5 jaar</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Wanneer haal saamgestelde rente enkelvoudige rente in?</div><div class="example-step"><span class="step-num">1</span><span>R5 000 teen 12% p.j. enkelvoudige rente, of R5 000 teen 9% p.j. saamgestelde rente. P is dieselfde, dus vergelyk 1 + 0,12n met (1,09)<sup>n</sup>.</span></div><div class="example-step"><span class="step-num">2</span><span>n = 7: 1,84 en 1,828. Enkelvoudige rente is nog voor.</span></div><div class="example-step"><span class="step-num">3</span><span>n = 8: 1,96 en 1,993. Saamgestelde rente is vir die eerste keer voor ná 8 jaar.</span></div></div>
@@ -571,7 +571,7 @@ MathMagician.registerChapter(9, {
         {
           type: "mc",
           text: "R6 000 groei tot R7 986 in 4 jaar, jaarliks saamgestel. Die koers i is die naaste aan:",
-          options: ["7.4%", "10%", "5%", "8.3%"],
+          options: ["7,4%", "10%", "5%", "8,3%"],
           answer: 0,
           topic: "Oplos vir koers of tydperk"
         },
@@ -598,7 +598,7 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "R15 000 groei tot R19 965 in 3 jaar. Bereken i (as 'n %, tot 1 desimale plek).",
-          answer: "10.0",
+          answer: "10,0",
           altAnswers: ["10", "10,0"],
           topic: "Oplos vir koers of tydperk"
         },
@@ -617,7 +617,7 @@ MathMagician.registerChapter(9, {
     questions: [
       {
         number: 1,
-        text: "Simphiwe belê R15 000 teen 7.5% per jaar.",
+        text: "Simphiwe belê R15 000 teen 7,5% per jaar.",
         parts: [
           { label: "a", text: "Bereken die bedrag na 5 jaar met enkelvoudige rente.", marks: 3 },
           { label: "b", text: "Bereken die bedrag na 5 jaar met saamgestelde rente.", marks: 3 },
@@ -644,7 +644,7 @@ MathMagician.registerChapter(9, {
       },
       {
         number: 4,
-        text: "Die wisselkoers is R1 = A$0.085 (Australiese dollar).",
+        text: "Die wisselkoers is R1 = A$0,085 (Australiese dollar).",
         parts: [
           { label: "a", text: "Skakel R25 000 om na Australiese dollar.", marks: 2 },
           { label: "b", text: "'n Produk kos A$340. Wat is die randprys?", marks: 2 }
@@ -663,23 +663,23 @@ MathMagician.registerChapter(9, {
     ],
     answers: {
       1: {
-        a: "A = 15000(1 + 0.075×5) = 15000(1.375) = R20 625",
-        b: "A = 15000(1.075)⁵ = 15000×1.4356 ≈ R21 534",
+        a: "A = 15000(1 + 0,075×5) = 15000(1,375) = R20 625",
+        b: "A = 15000(1,075)⁵ = 15000×1,4356 ≈ R21 534",
         c: "R21 534 − R20 625 = R909"
       },
       2: {
-        a: "50000 = P(1.09)⁴",
-        b: "P = 50000/1.41158 ≈ R35 421"
+        a: "50000 = P(1,09)⁴",
+        b: "P = 50000/1,41158 ≈ R35 421"
       },
       3: {
-        a: "Deposito = 0.15×8500 = R1 275",
+        a: "Deposito = 0,15×8500 = R1 275",
         b: "Lening = R7 225",
-        c: "Rente = 7225×0.20×2 = R2 890",
-        d: "Maandeliks = (7225+2890)/24 = R421.46"
+        c: "Rente = 7225×0,20×2 = R2 890",
+        d: "Maandeliks = (7225+2890)/24 = R421,46"
       },
       4: {
-        a: "25000×0.085 = A$2 125",
-        b: "340 ÷ 0.085 = R4 000"
+        a: "25000×0,085 = A$2 125",
+        b: "340 ÷ 0,085 = R4 000"
       },
       5: {
         a: "8640,00/8000,00 = 1,08 en 9331,20/8640,00 = 1,08 — 'n konstante verhouding bevestig saamgestelde groei; koers i = 8%",

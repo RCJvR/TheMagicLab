@@ -209,7 +209,7 @@ ikosaëder       driehoeke      20   12   30</div>
         {"type": "input", "text": "Hoeveel hoekpunte het 'n oktaëder?", "answer": "6", "topic": "Platoniese liggame, sfere en silinders"},
         {"type": "input", "text": "'n Veelvlak het 12 vlakke en 20 hoekpunte. Gebruik Euler se formule om die aantal rande te bepaal.", "answer": "30", "topic": "Platoniese liggame, sfere en silinders"},
         {"type": "mc", "text": "Die vlakke van 'n dodekaëder is:", "options": ["driehoeke", "vyfhoeke", "vierkante", "seshoeke"], "answer": 1, "topic": "Platoniese liggame, sfere en silinders"},
-        {"type": "input", "text": "Die net van 'n silinder met radius 7 cm het 'n reghoek. Hoe lank is die reghoek, tot 2 desimale plekke? (cm)", "answer": "43.98", "altAnswers": ["43,98"], "topic": "Platoniese liggame, sfere en silinders"},
+        {"type": "input", "text": "Die net van 'n silinder met radius 7 cm het 'n reghoek. Hoe lank is die reghoek, tot 2 desimale plekke? (cm)", "answer": "43,98", "altAnswers": ["43,98"], "topic": "Platoniese liggame, sfere en silinders"},
       ]
     },
     {

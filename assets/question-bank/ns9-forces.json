@@ -125,13 +125,13 @@
       "options": [
         "5 N",
         "50 N",
-        "0.5 N",
+        "0,5 N",
         "15 N"
       ],
       "optionsAf": [
         "5 N",
         "50 N",
-        "0.5 N",
+        "0,5 N",
         "15 N"
       ],
       "answer": 1,
@@ -143,12 +143,12 @@
       "slot": "friction",
       "skill": "application",
       "variant": "C",
-      "q": "The same object (5 kg) is taken to the Moon, where g is 1.6 m/s². What is its mass on the Moon?",
+      "q": "The same object (5 kg) is taken to the Moon, where g is 1,6 m/s². What is its mass on the Moon?",
       "qAf": "Dieselfde voorwerp (5 kg) word na die Maan geneem, waar g 1,6 m/s² is. Wat is sy massa op die Maan?",
       "options": [
         "8 kg",
         "5 kg",
-        "1.6 kg",
+        "1,6 kg",
         "0 kg"
       ],
       "optionsAf": [

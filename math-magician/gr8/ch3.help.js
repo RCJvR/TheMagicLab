@@ -32,21 +32,21 @@ MMHelp.add(8, 3, {
     ["C","i:0","Area = side²; volume = edge³.","Oppervlakte = sy²; volume = rand³.",["Square: (2³)² = 8² = 64 cm²","Cube: (2²)³ = 4³ = 64 cm³","64 − 64 = 0"],["Vierkant: (2³)² = 8² = 64 cm²","Kubus: (2²)³ = 4³ = 64 cm³","64 − 64 = 0"]]
   ],
   "304": [
-    ["R","m4:0","The first number must be between 1 and 10.","Die eerste getal moet tussen 1 en 10 wees.",["56 000 = 5.6 × 10 000","= 5.6 × 10⁴"],["56 000 = 5,6 × 10 000","= 5,6 × 10⁴"]],
-    ["R","i:380000","Move the decimal point 5 places to the right.","Skuif die desimale komma 5 plekke na regs.",["3.8 × 100 000 = 380 000"],["3,8 × 100 000 = 380 000"]],
-    ["R","m4:1","How many places must the decimal point move to get 4.2?","Hoeveel plekke moet die desimale komma skuif om 4.2 te kry?",["0.00042 → 4.2 moves the point 4 places right","So the power is 10⁻⁴: 4.2 × 10⁻⁴"],["0.00042 → 4.2 skuif die komma 4 plekke na regs","Dus is die mag 10⁻⁴: 4.2 × 10⁻⁴"]],
-    ["R","i:7.25106","Write 7 250 000 as 7.25 × a power of 10.","Skryf 7 250 000 as 7.25 × 'n mag van 10.",["7 250 000 = 7.25 × 1 000 000","= 7.25 × 10⁶"],["7 250 000 = 7,25 × 1 000 000","= 7,25 × 10⁶"]],
-    ["R","m4:2","10⁸ is 1 followed by 8 zeros.","10⁸ is 1 gevolg deur 8 nulle.",["1.5 × 100 000 000 = 150 000 000 km"],["1,5 × 100 000 000 = 150 000 000 km"]],
-    ["C","i:1.5109","Distance = speed × time.","Afstand = spoed × tyd.",["3 × 10⁸ × 5 = 15 × 10⁸","= 1.5 × 10⁹ m"],["3 × 10⁸ × 5 = 15 × 10⁸","= 1,5 × 10⁹ m"]],
-    ["C","i:40","Divide the bigger size by the smaller size.","Deel die groter grootte deur die kleiner grootte.",["(2 × 10⁻⁶) ÷ (5 × 10⁻⁸)","= (2 ÷ 5) × 10⁻⁶⁻⁽⁻⁸⁾ = 0.4 × 10² = 40"],["(2 × 10⁻⁶) ÷ (5 × 10⁻⁸)","= (2 ÷ 5) × 10⁻⁶⁻⁽⁻⁸⁾ = 0,4 × 10² = 40"]]
+    ["R","m4:0","The first number must be between 1 and 10.","Die eerste getal moet tussen 1 en 10 wees.",["56 000 = 5,6 × 10 000","= 5,6 × 10⁴"],["56 000 = 5,6 × 10 000","= 5,6 × 10⁴"]],
+    ["R","i:380000","Move the decimal comma 5 places to the right.","Skuif die desimale komma 5 plekke na regs.",["3,8 × 100 000 = 380 000"],["3,8 × 100 000 = 380 000"]],
+    ["R","m4:1","How many places must the decimal comma move to get 4,2?","Hoeveel plekke moet die desimale komma skuif om 4,2 te kry?",["0,00042 → 4,2 moves the comma 4 places right","So the power is 10⁻⁴: 4,2 × 10⁻⁴"],["0,00042 → 4,2 skuif die komma 4 plekke na regs","Dus is die mag 10⁻⁴: 4,2 × 10⁻⁴"]],
+    ["R","i:7.25106","Write 7 250 000 as 7,25 × a power of 10.","Skryf 7 250 000 as 7,25 × 'n mag van 10.",["7 250 000 = 7,25 × 1 000 000","= 7,25 × 10⁶"],["7 250 000 = 7,25 × 1 000 000","= 7,25 × 10⁶"]],
+    ["R","m4:2","10⁸ is 1 followed by 8 zeros.","10⁸ is 1 gevolg deur 8 nulle.",["1,5 × 100 000 000 = 150 000 000 km"],["1,5 × 100 000 000 = 150 000 000 km"]],
+    ["C","i:1.5109","Distance = speed × time.","Afstand = spoed × tyd.",["3 × 10⁸ × 5 = 15 × 10⁸","= 1,5 × 10⁹ m"],["3 × 10⁸ × 5 = 15 × 10⁸","= 1,5 × 10⁹ m"]],
+    ["C","i:40","Divide the bigger size by the smaller size.","Deel die groter grootte deur die kleiner grootte.",["(2 × 10⁻⁶) ÷ (5 × 10⁻⁸)","= (2 ÷ 5) × 10⁻⁶⁻⁽⁻⁸⁾ = 0,4 × 10² = 40"],["(2 × 10⁻⁶) ÷ (5 × 10⁻⁸)","= (2 ÷ 5) × 10⁻⁶⁻⁽⁻⁸⁾ = 0,4 × 10² = 40"]]
   ],
   "305": [
     ["R","m4:3","Simplify (2²)² first.","Vereenvoudig eers (2²)².",["2⁴ × 2³ = 2⁷","(2²)² = 2⁴","2⁷ ÷ 2⁴ = 2³"],["2⁴ × 2³ = 2⁷","(2²)² = 2⁴","2⁷ ÷ 2⁴ = 2³"]],
     ["R","i:-10","Watch the signs of the negative bases.","Let op die tekens van die negatiewe grondtalle.",["(−2)⁴ = 16, (−3)³ = −27, 5⁰ = 1","16 − 27 + 1 = −10"],["(−2)⁴ = 16, (−3)³ = −27, 5⁰ = 1","16 − 27 + 1 = −10"]],
-    ["R","m4:1","Move the decimal point to just after the first non-zero digit.","Skuif die desimale komma tot net na die eerste syfer wat nie nul is nie.",["0.000307 → 3.07 moves the point 4 places right","3.07 × 10⁻⁴"],["0.000307 → 3.07 skuif die komma 4 plekke na regs","3.07 × 10⁻⁴"]],
+    ["R","m4:1","Move the decimal comma to just after the first non-zero digit.","Skuif die desimale komma tot net na die eerste syfer wat nie nul is nie.",["0,000307 → 3,07 moves the comma 4 places right","3,07 × 10⁻⁴"],["0,000307 → 3,07 skuif die komma 4 plekke na regs","3,07 × 10⁻⁴"]],
     ["R","i:2","Add for ×, subtract for ÷.","Tel op vir ×, trek af vir ÷.",["x⁶ × x² = x⁸","(x²)³ = x⁶","x⁸ ÷ x⁶ = x²"],["x⁶ × x² = x⁸","(x²)³ = x⁶","x⁸ ÷ x⁶ = x²"]],
     ["C","m4:0","Work out each power.","Bereken elke mag.",["2⁷ = 128, 3⁵ = 243, 4⁴ = 256, 5³ = 125","The largest is 4⁴ = 256."],["2⁷ = 128, 3⁵ = 243, 4⁴ = 256, 5³ = 125","Die grootste is 4⁴ = 256."]],
-    ["K","i:1.67-27","In e-notation, \"× 10ⁿ\" is written \"en\".","In e-notasie word \"× 10ⁿ\" as \"en\" geskryf.",["1.67 × 10⁻²⁷ is written 1.67e-27.","As a decimal it is 0.000…000167, with 26 zeros after the decimal point."],["1.67 × 10⁻²⁷ word as 1.67e-27 geskryf.","As 'n desimale getal is dit 0.000…000167, met 26 nulle na die desimale komma."]],
+    ["K","i:1.67-27","In e-notation, \"× 10ⁿ\" is written \"en\".","In e-notasie word \"× 10ⁿ\" as \"en\" geskryf.",["1,67 × 10⁻²⁷ is written 1,67e-27.","As a decimal it is 0,000…000167, with 26 zeros after the decimal comma."],["1,67 × 10⁻²⁷ word as 1,67e-27 geskryf.","As 'n desimale getal is dit 0,000…000167, met 26 nulle na die desimale komma."]],
     ["C","i:-8","Simplify the square bracket first.","Vereenvoudig eers die vierkantige hakie.",["(3²)² = 3⁴ and 3⁴ ÷ 3² = 3² = 9","(−1)⁵ = −1 → 9 × (−1) = −9","−9 + 2⁰ = −9 + 1 = −8"],["(3²)² = 3⁴ en 3⁴ ÷ 3² = 3² = 9","(−1)⁵ = −1 → 9 × (−1) = −9","−9 + 2⁰ = −9 + 1 = −8"]]
   ]
 });

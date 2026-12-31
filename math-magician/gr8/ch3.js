@@ -307,33 +307,33 @@ MathMagician.registerChapter(3, {
             <span class="math">a × 10ⁿ</span><br>
             where <span class="math">1 ≤ a &lt; 10</span> and n is an integer.<br><br>
             <strong>Large numbers:</strong> n is positive<br>
-            <span class="math">3 400 000 = 3.4 × 10⁶</span><br><br>
+            <span class="math">3 400 000 = 3,4 × 10⁶</span><br><br>
             <strong>Small numbers:</strong> n is negative<br>
-            <span class="math">0.000052 = 5.2 × 10⁻⁵</span>
+            <span class="math">0,000052 = 5,2 × 10⁻⁵</span>
           </p>
         </div>
         <div class="example-box">
           <div class="example-box-title">✏️ Converting to scientific notation</div>
           <div class="example-step"><span class="step-num">1</span><span>Write <span class="math">47 200</span> in scientific notation.</span></div>
-          <div class="example-step"><span class="step-num">2</span><span>Move the decimal point left until you have a number between 1 and 10: <span class="math">4.72</span></span></div>
-          <div class="example-step"><span class="step-num">3</span><span>Count the moves: 4 places → <span class="math">4.72 × 10⁴</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span>Move the decimal comma left until you have a number between 1 and 10: <span class="math">4,72</span></span></div>
+          <div class="example-step"><span class="step-num">3</span><span>Count the moves: 4 places → <span class="math">4,72 × 10⁴</span></span></div>
         </div>
         <div class="example-box">
           <div class="example-box-title">✏️ Converting from scientific notation</div>
-          <div class="example-step"><span class="step-num">1</span><span>Write <span class="math">6.3 × 10⁵</span> as a normal number.</span></div>
+          <div class="example-step"><span class="step-num">1</span><span>Write <span class="math">6,3 × 10⁵</span> as a normal number.</span></div>
           <div class="example-step"><span class="step-num">2</span><span>Move decimal 5 places right: <span class="math">630 000</span></span></div>
         </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Multiply a number in scientific notation</div>
             <div class="example-step"><span class="step-num">1</span><span>Calculate <span class="math">(4 × 10⁶) × 3</span>.</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Multiply the numbers in front: <span class="math">4 × 3 = 12</span>, so the answer is <span class="math">12 × 10⁶</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span>12 is not smaller than 10. Write <span class="math">12 = 1.2 × 10</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>The extra 10 makes the exponent 1 more: <span class="math">1.2 × 10⁷</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>12 is not smaller than 10. Write <span class="math">12 = 1,2 × 10</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>The extra 10 makes the exponent 1 more: <span class="math">1,2 × 10⁷</span></span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Compare two small numbers</div>
             <div class="example-step"><span class="step-num">1</span><span>How many times bigger is <span class="math">3 × 10⁻⁴</span> than <span class="math">6 × 10⁻⁶</span>?</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Write both with the same power of 10. <span class="math">3 × 10⁻⁴ = 0.000300 = 300 × 10⁻⁶</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Write both with the same power of 10. <span class="math">3 × 10⁻⁴ = 0,000300 = 300 × 10⁻⁶</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span>Now divide the numbers in front: <span class="math">300 ÷ 6 = 50</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span>It is 50 times bigger.</span></div>
           </div>
@@ -363,7 +363,7 @@ MathMagician.registerChapter(3, {
                 '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Standard form:</span><span style="color:#fcd34d;">'+n.toLocaleString('fullwide',{maximumFractionDigits:20})+'</span></div>',
                 '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Scientific notation:</span><span style="color:#6ee7b7;font-size:15px;font-weight:700;">'+coeff+' × 10<sup>'+exp+'</sup></span></div>',
                 '<div><span style="color:rgba(221,225,240,0.62);width:160px;display:inline-block;">Type:</span><span style="color:#a5b4fc;">'+(isLarge?'Large number (positive exponent)':'Small number (negative exponent)')+'</span></div>',
-                '<div style="font-size:10px;opacity:0.45;margin-top:2px;">The decimal point moved '+Math.abs(exp)+' place'+(Math.abs(exp)!==1?'s':'')+' to the '+(isLarge?'left':'right')+'</div>',
+                '<div style="font-size:10px;opacity:0.45;margin-top:2px;">The decimal comma moved '+Math.abs(exp)+' place'+(Math.abs(exp)!==1?'s':'')+' to the '+(isLarge?'left':'right')+'</div>',
               ].join('');
             }
             document.getElementById('sciConv').addEventListener('click',convert);
@@ -374,12 +374,12 @@ MathMagician.registerChapter(3, {
         `
     },
     questions: [
-      { type: "mc", text: "Write <span class='math'>56 000</span> in scientific notation.", options: ["5.6 × 10⁴", "0.56 × 10⁵", "5.6 × 10³", "56 × 10³"], answer: 0, topic: "Scientific notation" },
-      { type: "input", text: "Write <span class='math'>3.8 × 10⁵</span> as an ordinary number.", answer: "380000", topic: "Scientific notation" },
-      { type: "mc", text: "Which is correct scientific notation for <span class='math'>0.00042</span>?", options: ["4.2 × 10⁻³", "4.2 × 10⁻⁴", "42 × 10⁻⁵", "0.42 × 10⁻³"], answer: 1, topic: "Scientific notation" },
-      { type: "input", text: "Write <span class='math'>7 250 000</span> in scientific notation (use format like 7.25e6 or 7.25 × 10^6)", answer: "7.25 × 10^6", topic: "Scientific notation" },
-      { type: "mc", text: "The distance from Earth to the Sun is about <span class='math'>1.5 × 10⁸</span> km. What is this as an ordinary number?", options: ["1 500 000", "15 000 000", "150 000 000", "1 500 000 000"], answer: 2, topic: "Scientific notation" },
-      { type: "input", text: "Light travels at <span class='math'>3 × 10⁸</span> m/s. Calculate how far light travels in 5 seconds. Give your answer in scientific notation (e.g. 1.5 × 10^9)", answer: "1.5 × 10^9", topic: "Scientific notation" },
+      { type: "mc", text: "Write <span class='math'>56 000</span> in scientific notation.", options: ["5,6 × 10⁴", "0,56 × 10⁵", "5,6 × 10³", "56 × 10³"], answer: 0, topic: "Scientific notation" },
+      { type: "input", text: "Write <span class='math'>3,8 × 10⁵</span> as an ordinary number.", answer: "380000", topic: "Scientific notation" },
+      { type: "mc", text: "Which is correct scientific notation for <span class='math'>0,00042</span>?", options: ["4,2 × 10⁻³", "4,2 × 10⁻⁴", "42 × 10⁻⁵", "0,42 × 10⁻³"], answer: 1, topic: "Scientific notation" },
+      { type: "input", text: "Write <span class='math'>7 250 000</span> in scientific notation (use format like 7,25e6 or 7,25 × 10^6)", answer: "7,25 × 10^6", topic: "Scientific notation" },
+      { type: "mc", text: "The distance from Earth to the Sun is about <span class='math'>1,5 × 10⁸</span> km. What is this as an ordinary number?", options: ["1 500 000", "15 000 000", "150 000 000", "1 500 000 000"], answer: 2, topic: "Scientific notation" },
+      { type: "input", text: "Light travels at <span class='math'>3 × 10⁸</span> m/s. Calculate how far light travels in 5 seconds. Give your answer in scientific notation (e.g. 1,5 × 10^9)", answer: "1,5 × 10^9", topic: "Scientific notation" },
       { type: "input", text: "A virus is <span class='math'>5 × 10⁻⁸</span> m wide and a bacterium is <span class='math'>2 × 10⁻⁶</span> m wide. How many times wider is the bacterium than the virus?", answer: "40", topic: "Scientific notation" },
     ]
   },
@@ -411,10 +411,10 @@ MathMagician.registerChapter(3, {
     questions: [
       { type: "mc", text: "Simplify: <span class='math'>2⁴ × 2³ ÷ (2²)²</span>", options: ["2⁵", "2¹¹", "2", "2³"], answer: 3, topic: "Mixed" },
       { type: "input", text: "Calculate: <span class='math'>(−2)⁴ + (−3)³ + 5⁰</span>", answer: "-10", topic: "Mixed" },
-      { type: "mc", text: "Write <span class='math'>0.000307</span> in correct scientific notation.", options: ["3.07 × 10⁻³", "3.07 × 10⁻⁴", "30.7 × 10⁻⁵", "0.307 × 10⁻³"], answer: 1, topic: "Scientific notation" },
+      { type: "mc", text: "Write <span class='math'>0,000307</span> in correct scientific notation.", options: ["3,07 × 10⁻³", "3,07 × 10⁻⁴", "30,7 × 10⁻⁵", "0,307 × 10⁻³"], answer: 1, topic: "Scientific notation" },
       { type: "input", text: "Simplify: <span class='math'>x⁶ × x² ÷ (x²)³</span> (give as x^n)", answer: "x^2", topic: "Laws" },
       { type: "mc", text: "Which is the largest: <span class='math'>2⁷</span>, <span class='math'>3⁵</span>, <span class='math'>4⁴</span>, <span class='math'>5³</span>?", options: ["4⁴ = 256", "2⁷ = 128", "5³ = 125", "3⁵ = 243"], answer: 0, topic: "Mixed" },
-      { type: "input", text: "The mass of a proton is <span class='math'>1.67 × 10⁻²⁷</span> kg. Write it in calculator e-notation (e.g. 6.02 × 10²³ is 6.02e23)", answer: "1.67e-27", topic: "Scientific notation" },
+      { type: "input", text: "The mass of a proton is <span class='math'>1,67 × 10⁻²⁷</span> kg. Write it in calculator e-notation (e.g. 6,02 × 10²³ is 6,02e23)", answer: "1,67e-27", topic: "Scientific notation" },
       { type: "input", text: "Simplify and evaluate: <span class='math'>[(3²)² ÷ 3²] × (−1)⁵ + 2⁰</span>", answer: "-8", topic: "Mixed" },
     ]
   }

@@ -40,7 +40,7 @@ MathMagician.registerChapter(13, {
             <div class="example-box-title">✏️ Example: Cylinder SA</div>
             <p>Cylinder: r = 4 cm, h = 10 cm<br>
             SA = 2π(4)² + 2π(4)(10)<br>
-            = 32π + 80π = 112π ≈ 351.86 cm²</p>
+            = 32π + 80π = 112π ≈ 351,86 cm²</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: A triangular prism: the base is a right-angled triangle with short sides 3 cm and 4 cm, and the prism is 12 cm long</div><div class="mf-fig" data-fig='{"t":"solid","kind":"triprism","w":260,"h":170,"bw":88,"hh":66,"ox":76,"oy":34,"apex":0,"labels":{"l":"4 cm","b":"12 cm","h":"3 cm"}}'></div><div class="example-step"><span class="step-num">1</span><span>Find the third side of the triangle first: √(3² + 4²) = 5 cm.</span></div><div class="example-step"><span class="step-num">2</span><span>The three side faces are the lateral surface area: perimeter × length = (3 + 4 + 5) × 12 = 144 cm².</span></div><div class="example-step"><span class="step-num">3</span><span>Add the two triangles for the total: 144 + 2 × (½ × 3 × 4) = 156 cm².</span></div></div>
@@ -168,7 +168,7 @@ MathMagician.registerChapter(13, {
         {
           type: "input",
           text: "A trapezium-shaped garden has parallel sides 8 m and 14 m, and height 6 m. A circular fountain of radius 2 m is built inside it. Find the remaining area of the garden, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":280,\"h\":170,\"pts\":{\"A\":[0,0],\"B\":[14,0],\"C\":[11,6],\"D\":[3,6],\"M\":[7,3],\"R\":[9,3],\"P\":[3,0]},\"poly\":[[\"A\",\"B\",\"C\",\"D\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"14 m\"],[\"B\",\"C\"],[\"C\",\"D\",\"ln\",null,\"8 m\"],[\"D\",\"A\"],[\"D\",\"P\",\"mu dash\"],[\"M\",\"R\",\"ac\"]],\"circ\":[[\"M\",2]],\"ra\":[[\"B\",\"P\",\"D\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"M\",\"R\",\"P\"],\"txt\":[[3.4,1.6,\"6 m\",\"len\",\"start\"],[8,3.3,\"2 m\",\"ac\"]]}'></div>",
-          answer: "53.43",
+          answer: "53,43",
           altAnswers: ["53,43"],
           topic: "Area & surface area"
         }
@@ -231,7 +231,7 @@ MathMagician.registerChapter(13, {
                 </select>
               </div>
               <div id="g10c13t2inputs" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Scale factor k</div><input id="g10c13t2k" type="number" value="2" step="0.5" min="0.1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Scale factor k</div><input id="g10c13t2k" type="number" value="2" step="0,5" min="0.1" style="width:65px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c13t2Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Calculate</button>
             </div>
             <div id="g10c13t2Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -355,10 +355,10 @@ MathMagician.registerChapter(13, {
             <strong>Volume</strong> = cylinder + hemisphere + cone<br>
             = πr²h + ⅔πr³ + ⅓πr²h_cone<br>
             = π(2)²(10) + ⅔π(2)³ + ⅓π(2)²(2)<br>
-            = 40π + 16π/3 + 8π/3 = 40π + 8π = 48π ≈ 150.80 cm³<br><br>
+            = 40π + 16π/3 + 8π/3 = 40π + 8π = 48π ≈ 150,80 cm³<br><br>
             <strong>Surface area</strong> = curved cylinder + curved hemisphere + curved cone (flat circular ends are internal, excluded)<br>
             = 2πrh + 2πr² + πrl<br>
-            = 2π(2)(10) + 2π(2)² + π(2)(√8) ≈ 125.66 + 25.13 + 17.77 ≈ 168.56 cm²</p>
+            = 2π(2)(10) + 2π(2)² + π(2)(√8) ≈ 125,66 + 25,13 + 17,77 ≈ 168,56 cm²</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":320,"h":120,"view":[-2.6,-2.8,12.6,2.8],"pts":{"a":[0,2],"b":[10,2],"c":[10,-2],"d":[0,-2],"e":[12,0],"o":[0,0],"r":[0,2]},"nolab":["a","b","c","d","e","o","r"],"seg":[["a","b"],["d","c","ln",null,"10"],["b","e"],["e","c"],["a","d","mu dash"],["b","c","mu dash"],["o","r","or",null,"r = 2"],[[10,0],"e","mu",null,"2"]],"arc":[["o",2,90,270,"ln"]],"cap":"Side view: hemisphere + cylinder + cone"}'></div>
 
@@ -440,7 +440,7 @@ MathMagician.registerChapter(13, {
         {
           type: "mc",
           text: "A composite solid is a cylinder (r=3, h=8) with a hemisphere (r=3) on top. Its total volume is closest to:<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":230,\"h\":220,\"labels\":{\"r\":\"3 cm\",\"h\":\"8 cm\"}}'></div>",
-          options: ["282.7 cm³", "226.2 cm³", "339.3 cm³", "254.5 cm³"],
+          options: ["282,7 cm³", "226,2 cm³", "339,3 cm³", "254,5 cm³"],
           answer: 0,
           topic: "Composite solids"
         },
@@ -480,11 +480,11 @@ MathMagician.registerChapter(13, {
         {
           type: "input",
           text: "A composite solid is a cylinder (r=3, h=10) with a hemisphere (r=3) on top. Find the total surface area (curved cylinder + flat bottom base + curved hemisphere, excluding the internal join), correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"solid\",\"kind\":\"cylinder\",\"dome\":true,\"w\":230,\"h\":230,\"labels\":{\"r\":\"3\",\"h\":\"10\"}}'></div>",
-          answer: "273.32",
+          answer: "273,32",
           altAnswers: ["273,32"],
           topic: "Composite solids"
         },
-        { type: "input", text: "A cylindrical glass with a radius of 3 cm holds water. A solid metal ball with a radius of 1,5 cm is dropped in and sinks. By how many centimetres does the water level rise?", answer: "0.5", altAnswers: ["0,5","0.50","0,50","1/2"], topic: "Composite solids" }
+        { type: "input", text: "A cylindrical glass with a radius of 3 cm holds water. A solid metal ball with a radius of 1,5 cm is dropped in and sinks. By how many centimetres does the water level rise?", answer: "0,5", altAnswers: ["0,5","0.50","0,50","1/2"], topic: "Composite solids" }
       ]
     },
     {
@@ -611,7 +611,7 @@ MathMagician.registerChapter(13, {
         {
           type: "input",
           text: "A triangular pyramid has an equilateral triangle base with side 8 cm, and perpendicular height 10 cm. Find its volume, correct to 2 decimal places.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":240,\"h\":220,\"pts\":{\"A\":[0,0],\"B\":[6,-1.4],\"C\":[8,1.4],\"T\":[4.67,8],\"G\":[4.67,0]},\"seg\":[[\"A\",\"B\",\"ln\",null,\"8 cm\"],[\"B\",\"C\"],[\"A\",\"C\",\"mu dash\"],[\"A\",\"T\"],[\"B\",\"T\"],[\"C\",\"T\"],[\"T\",\"G\",\"ac dash\"]],\"nolab\":[\"A\",\"B\",\"C\",\"T\",\"G\"],\"txt\":[[4.4,2.8,\"10 cm\",\"ac\",\"end\"]]}'></div>",
-          answer: "92.38",
+          answer: "92,38",
           altAnswers: ["92,38"],
           topic: "Pyramids and cones in depth"
         },
@@ -658,11 +658,11 @@ MathMagician.registerChapter(13, {
     answers: {
       1: {
         a: "Rectangle: 10×6=60; semicircle: ½π(3)²=4.5π≈14.14; Total≈74.14 cm²",
-        b: "2 long sides + 1 short side + semicircle circumference: 2(10)+6+π(3)=26+3π≈35.42 cm"
+        b: "2 long sides + 1 short side + semicircle circumference: 2(10)+6+π(3)=26+3π≈35,42 cm"
       },
       2: {
         a: "l = √(6²+8²) = √100 = 10 cm",
-        b: "SA = π(6²) + π(6)(10) = 36π + 60π = 96π ≈ 301.59 cm²",
+        b: "SA = π(6²) + π(6)(10) = 36π + 60π = 96π ≈ 301,59 cm²",
         c: "V = ⅓π(6²)(8) = 96π cm³"
       },
       3: {

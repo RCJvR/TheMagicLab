@@ -27,7 +27,7 @@ MathMagician.registerChapter(11, {
             <div class="example-box-title">✏️ Voorbeeld: Hoogte van 'n gebou</div>
             <p>Vanaf 'n punt 40 m van die basis van 'n gebou, is die hoek van hoogte na die bopunt 32°.<br>
             <span class="math">tan 32° = hoogte/40</span><br>
-            <span class="math">hoogte = 40 × tan 32° ≈ 40 × 0.6249 ≈ 25.0 m</span></p>
+            <span class="math">hoogte = 40 × tan 32° ≈ 40 × 0,6249 ≈ 25,0 m</span></p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":180,"pts":{"O":[0,0],"B":[40,0],"T":[40,25]},"poly":[["O","B","T","fl"]],"nolab":["O","B","T"],"seg":[["O","B","ln",null,"40 m"],["B","T","ln",null,"h"],["O","T","ac"]],"ra":[["O","B","T"]],"ang":[["B","O","T","32°","gn",28]],"cap":"h = 40 tan 32°"}'></div>
 
@@ -115,7 +115,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "'n Leer leun teen 'n muur. Die leer is 5 m en maak 'n 60°-hoek met die grond. Hoe hoog teen die muur reik dit? (tot 1 desimale plek)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":200,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.5,0],\"C\":[2.5,4.33]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"5 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"60°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "4.3",
+          answer: "4,3",
           altAnswers: ["4,3"],
           topic: "2D-trigonometrieprobleme"
         },
@@ -143,14 +143,14 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Vanaf 'n punt 25 m van die basis van 'n toring, is die hoek van hoogte na die bopunt 38°. Bereken die hoogte van die toring, korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[25,0],\"C\":[25,19.53]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"25 m\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"38°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "19.53",
+          answer: "19,53",
           altAnswers: ["19,53"],
           topic: "2D-trigonometrieprobleme"
         },
         {
           type: "input",
           text: "'n Vertikale paal 12 m hoog werp 'n horisontale skaduwee van 9 m. Bereken die hoek van hoogte van die son, korrek tot 1 desimale plek.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":210,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[9,0],\"C\":[9,12]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"9 m\"],[\"B\",\"C\",\"ln\",null,\"12 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"?\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "53.1",
+          answer: "53,1",
           altAnswers: ["53,1", "53.1°"],
           topic: "2D-trigonometrieprobleme"
         }
@@ -266,11 +266,11 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Vanaf A is die hoek van hoogte na die bopunt van 'n toring 50°. Vanaf B, 15 m verder van die toring langs dieselfde lyn, is die hoek 30°. Bereken die hoogte van die toring, korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":26,\"pts\":{\"B\":[0,0],\"A\":[15,0],\"F\":[29.1,0],\"T\":[29.1,16.8]},\"seg\":[[\"B\",\"A\",\"ln\",null,\"15 m\"],[\"A\",\"F\"],[\"F\",\"T\"],[\"B\",\"T\",\"ac\"],[\"A\",\"T\",\"ac\"]],\"ra\":[[\"A\",\"F\",\"T\"]],\"ang\":[[\"F\",\"B\",\"T\",\"30°\",\"gn\",34],[\"F\",\"A\",\"T\",\"50°\",\"or\",24]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"B\":\"sw\",\"A\":\"s\"}}'></div>",
-          answer: "16.80",
+          answer: "16,80",
           altAnswers: ["16.8", "16,80", "16,8"],
           topic: "Meervoudige-driehoek-probleme"
         },
-        { type: "input", text: "Vanaf die bopunt van 'n gebou van 20 m is die dieptehoeke na twee motors X en Y, in 'n reguit lyn aan dieselfde kant van die gebou, 45° en 30°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":320,\"h\":180,\"pad\":46,\"pts\":{\"F\":[0,0],\"T\":[0,20],\"X\":[20,0],\"Y\":[34.64,0],\"H\":[16,20]},\"seg\":[[\"F\",\"Y\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"X\",\"ac dash\"],[\"T\",\"Y\",\"ac dash\"],[\"F\",\"T\",null,null,\"20 m\"]],\"ra\":[[\"T\",\"F\",\"Y\"]],\"ang\":[[\"H\",\"T\",\"X\",\"45°\",null,26],[\"H\",\"T\",\"Y\",\"30°\",\"ac\",64]],\"nolab\":[\"F\",\"T\",\"H\"],\"lab\":{\"X\":\"s\",\"Y\":\"s\"}}'></div>Hoe ver is die motors van mekaar, tot 2 desimale plekke? (m)", answer: "14.64", altAnswers: ["14,64"], topic: "Meervoudige-driehoek-probleme" }
+        { type: "input", text: "Vanaf die bopunt van 'n gebou van 20 m is die dieptehoeke na twee motors X en Y, in 'n reguit lyn aan dieselfde kant van die gebou, 45° en 30°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":320,\"h\":180,\"pad\":46,\"pts\":{\"F\":[0,0],\"T\":[0,20],\"X\":[20,0],\"Y\":[34.64,0],\"H\":[16,20]},\"seg\":[[\"F\",\"Y\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"X\",\"ac dash\"],[\"T\",\"Y\",\"ac dash\"],[\"F\",\"T\",null,null,\"20 m\"]],\"ra\":[[\"T\",\"F\",\"Y\"]],\"ang\":[[\"H\",\"T\",\"X\",\"45°\",null,26],[\"H\",\"T\",\"Y\",\"30°\",\"ac\",64]],\"nolab\":[\"F\",\"T\",\"H\"],\"lab\":{\"X\":\"s\",\"Y\":\"s\"}}'></div>Hoe ver is die motors van mekaar, tot 2 desimale plekke? (m)", answer: "14,64", altAnswers: ["14,64"], topic: "Meervoudige-driehoek-probleme" }
       ]
     },
     {
@@ -309,8 +309,8 @@ MathMagician.registerChapter(11, {
             <p>'n Skip vaar vanaf hawe P op 'n rigting van 090° (reguit Oos) vir 40 km na punt Q. Vanaf Q is dit bekend dat die rigting terug na P 270° is.<br>
             'n Stapper by P wil die rigting van 'n berg M weet, reguit Noord van Q op 'n afstand van 30 km.<br>
             Aangesien PQ ⊥ QM (P→Q is Oos, Q→M is Noord), is △PQM reghoekig by Q.<br>
-            <span class="math">tan(∠QPM) = 30/40 = 0.75 → ∠QPM ≈ 36.87°</span><br>
-            Rigting van M vanaf P = 090° − 36.87° ≈ 053.1°</p>
+            <span class="math">tan(∠QPM) = 30/40 = 0,75 → ∠QPM ≈ 36,87°</span><br>
+            Rigting van M vanaf P = 090° − 36,87° ≈ 053,1°</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":330,"h":220,"pad":44,"pts":{"P":[0,0],"Q":[40,0],"M":[40,30],"N":[0,22]},"seg":[["P","Q","ln",null,"40 km"],["Q","M","ln",null,"30 km"],["P","M","ac"],["P","N","ln",">"]],"ra":[["P","Q","M"]],"ang":[["N","P","M","053,1°","gn",30]],"lab":{"N":"n","P":"sw","Q":"se","M":"ne"}}'></div>
 
@@ -372,7 +372,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "'n Stapper loop 60 km Oos en dan 25 km Noord. Bereken die direkte afstand terug na die beginpunt (tot 1 desimale plek).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":180,\"pad\":52,\"pts\":{\"S\":[0,0],\"P\":[60,0],\"Q\":[60,25],\"N\":[0,30],\"M\":[60,13.5]},\"seg\":[[\"S\",\"P\",\"ac\",null,\"60 km\"],[\"P\",\"Q\",\"ac\",null,\"25 km\"],[\"S\",\"Q\",\"mu dash\"],[\"S\",\"N\",\"ln\",\"&gt;\"]],\"nolab\":[\"P\",\"Q\",\"M\",\"S\"],\"lab\":{\"N\":\"n\"},\"ra\":[[\"S\",\"P\",\"Q\"]]}'></div>",
-          answer: "65.0",
+          answer: "65,0",
           altAnswers: ["65", "65,0"],
           topic: "Rigtings- & navigasieprobleme"
         },
@@ -404,7 +404,7 @@ MathMagician.registerChapter(11, {
           altAnswers: ["58", "058°", "58°"],
           topic: "Rigtings- & navigasieprobleme"
         },
-        { type: "input", text: "'n Skip vaar 10 km op 'n peiling van 060° en dan 10 km op 'n peiling van 150°. Hoe ver is dit van sy beginpunt, tot 2 desimale plekke? (km)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":210,\"pad\":52,\"pts\":{\"S\":[0,0],\"P\":[8.66,5],\"Q\":[13.66,-3.66],\"N\":[0,6.5],\"M\":[8.66,8.9]},\"seg\":[[\"S\",\"P\",\"ac\",null,null],[\"P\",\"Q\",\"ac\",null,\"10 km\"],[\"S\",\"Q\",\"mu dash\"],[\"S\",\"N\",\"ln\",\"&gt;\"],[\"P\",\"M\",\"ln\",\"&gt;\"]],\"nolab\":[\"P\",\"Q\",\"M\",\"S\"],\"lab\":{\"N\":\"n\"},\"ang\":[[\"P\",\"S\",\"N\",\"60°\",\"gn\",22]],\"ra\":[[\"S\",\"P\",\"Q\"]],\"txt\":[[5.9,1.7,\"10 km\",\"len\"]]}'></div>", answer: "14.14", altAnswers: ["14,14"], topic: "Rigtings- & navigasieprobleme" }
+        { type: "input", text: "'n Skip vaar 10 km op 'n peiling van 060° en dan 10 km op 'n peiling van 150°. Hoe ver is dit van sy beginpunt, tot 2 desimale plekke? (km)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":290,\"h\":210,\"pad\":52,\"pts\":{\"S\":[0,0],\"P\":[8.66,5],\"Q\":[13.66,-3.66],\"N\":[0,6.5],\"M\":[8.66,8.9]},\"seg\":[[\"S\",\"P\",\"ac\",null,null],[\"P\",\"Q\",\"ac\",null,\"10 km\"],[\"S\",\"Q\",\"mu dash\"],[\"S\",\"N\",\"ln\",\"&gt;\"],[\"P\",\"M\",\"ln\",\"&gt;\"]],\"nolab\":[\"P\",\"Q\",\"M\",\"S\"],\"lab\":{\"N\":\"n\"},\"ang\":[[\"P\",\"S\",\"N\",\"60°\",\"gn\",22]],\"ra\":[[\"S\",\"P\",\"Q\"]],\"txt\":[[5.9,1.7,\"10 km\",\"len\"]]}'></div>", answer: "14,14", altAnswers: ["14,14"], topic: "Rigtings- & navigasieprobleme" }
       ]
     },
     {
@@ -430,9 +430,9 @@ MathMagician.registerChapter(11, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Hoogte en depressie saam</div>
             <p>Vanaf die bopunt van 'n 45 m toring, is die hoek van hoogte na die bopunt van 'n hoër gebou 20°, en die hoek van depressie na die basis van dieselfde gebou 35°. Die geboue is op gelyke grond.<br>
-            Horisontale afstand: <span class="math">tan35° = 45/d → d = 45/tan35° ≈ 64.26 m</span><br>
-            Ekstra hoogte bo torinvlak: <span class="math">tan20° = h/d → h = 64.26 × tan20° ≈ 23.39 m</span><br>
-            Totale geboue hoogte ≈ 45 + 23.39 ≈ 68.39 m</p>
+            Horisontale afstand: <span class="math">tan35° = 45/d → d = 45/tan35° ≈ 64,26 m</span><br>
+            Ekstra hoogte bo torinvlak: <span class="math">tan20° = h/d → h = 64,26 × tan20° ≈ 23,39 m</span><br>
+            Totale geboue hoogte ≈ 45 + 23,39 ≈ 68,39 m</p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":300,"h":240,"pts":{"F":[0,0],"A":[0,45],"B":[64.26,0],"T":[64.26,68.39],"H":[64.26,45]},"seg":[["F","A","ln",null,"45 m"],["F","B","ln",null,"d"],["B","T"],["A","T","ac"],["A","B","ac"],["A","H","mu dash"]],"ang":[["H","A","T","20°","gn",28],["H","A","B","35°","hl",22]],"lab":{"F":"sw","A":"nw","B":"se","T":"ne","H":"e"},"cap":"Die horisontale lyn AH verdeel die hoeke: 20° op, 35° af"}'></div>
 
@@ -481,7 +481,7 @@ MathMagician.registerChapter(11, {
         {
           type: "mc",
           text: "Twee vlagpale is 12 m en 8 m hoog. Toue verbind die bopunt van elkeen aan die voet van die ander. Die hoogte waar hulle kruis, is:<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":220,\"pad\":46,\"pts\":{\"A\":[0,0],\"B\":[24,0],\"P\":[0,12],\"Q\":[24,8],\"X\":[14.4,4.8],\"Y\":[14.4,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"P\",\"ln\",null,\"12 m\"],[\"B\",\"Q\",\"ln\",null,\"8 m\"],[\"P\",\"B\",\"ac\"],[\"Q\",\"A\",\"ac\"],[\"X\",\"Y\",\"mu dash\"]],\"nolab\":[\"A\",\"B\",\"P\",\"Q\",\"X\",\"Y\"],\"txt\":[[15.8,2,\"h\",\"ac\"]]}'></div>",
-          options: ["4.8 m", "10 m", "6 m", "20 m"],
+          options: ["4,8 m", "10 m", "6 m", "20 m"],
           answer: 0,
           topic: "Gemengde 2D-trigonometrie-toepassings"
         },
@@ -495,7 +495,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Twee vlagpale is 20 m en 30 m hoog. Bereken die hoogte (in m, tot 1 desimale plek) waar die verbindende toue kruis.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":220,\"pad\":46,\"pts\":{\"A\":[0,0],\"B\":[24,0],\"P\":[0,20],\"Q\":[24,30],\"X\":[9.6,12],\"Y\":[9.6,0]},\"seg\":[[\"A\",\"B\"],[\"A\",\"P\",\"ln\",null,\"20 m\"],[\"B\",\"Q\",\"ln\",null,\"30 m\"],[\"P\",\"B\",\"ac\"],[\"Q\",\"A\",\"ac\"],[\"X\",\"Y\",\"mu dash\"]],\"nolab\":[\"A\",\"B\",\"P\",\"Q\",\"X\",\"Y\"],\"txt\":[[11,5.6,\"h\",\"ac\"]]}'></div>",
-          answer: "12.0",
+          answer: "12,0",
           altAnswers: ["12", "12,0"],
           topic: "Gemengde 2D-trigonometrie-toepassings"
         },
@@ -516,11 +516,11 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Vanaf die bopunt van 'n 36 m toring, is die hoek van depressie na die basis van 'n nabygeleë gebou 32°, en die hoek van hoogte na die bopunt van dieselfde gebou 18°. Bereken die totale hoogte van die gebou, korrek tot 2 desimale plekke.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":260,\"pad\":34,\"pts\":{\"F\":[0,0],\"T\":[0,36],\"B\":[57.61,0],\"C\":[57.61,54.72],\"H\":[57.61,36]},\"seg\":[[\"F\",\"B\"],[\"F\",\"T\",\"ln\",null,\"36 m\"],[\"B\",\"C\"],[\"T\",\"H\",\"mu dash\"],[\"T\",\"B\",\"ac\"],[\"T\",\"C\",\"ac\"]],\"ra\":[[\"T\",\"F\",\"B\"],[\"T\",\"H\",\"C\"]],\"ang\":[[\"H\",\"T\",\"C\",\"18°\",\"or\",44],[\"H\",\"T\",\"B\",\"32°\",\"gn\",30]],\"nolab\":[\"F\",\"T\",\"B\",\"C\",\"H\"]}'></div>",
-          answer: "54.72",
+          answer: "54,72",
           altAnswers: ["54,72"],
           topic: "Gemengde 2D-trigonometrie-toepassings"
         },
-        { type: "input", text: "'n Vlagpaal van 6 m staan bo-op 'n gebou. Vanaf punt A op die grond, 30 m van die voet van die gebou, is die hoogtehoek na die bopunt van die paal 35°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":220,\"pts\":{\"F\":[0,0],\"T\":[0,15],\"P\":[0,21],\"A\":[30,0],\"W\":[-5,0],\"V\":[-5,15]},\"poly\":[[\"W\",\"F\",\"T\",\"V\",\"fl\"]],\"seg\":[[\"A\",\"F\",null,null,\"30 m\"],[\"T\",\"P\",\"hl\",null,\"6 m\"],[\"A\",\"P\",\"ac dash\"]],\"ra\":[[\"A\",\"F\",\"T\"]],\"ang\":[[\"F\",\"A\",\"P\",\"35°\"]],\"nolab\":[\"W\",\"V\",\"F\",\"T\"],\"lab\":{\"P\":\"n\"}}'></div>Bereken die hoogte van die gebou, tot 2 desimale plekke. (m)", answer: "15.01", altAnswers: ["15,01"], topic: "Gemengde 2D-trigonometrie-toepassings" }
+        { type: "input", text: "'n Vlagpaal van 6 m staan bo-op 'n gebou. Vanaf punt A op die grond, 30 m van die voet van die gebou, is die hoogtehoek na die bopunt van die paal 35°.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":220,\"pts\":{\"F\":[0,0],\"T\":[0,15],\"P\":[0,21],\"A\":[30,0],\"W\":[-5,0],\"V\":[-5,15]},\"poly\":[[\"W\",\"F\",\"T\",\"V\",\"fl\"]],\"seg\":[[\"A\",\"F\",null,null,\"30 m\"],[\"T\",\"P\",\"hl\",null,\"6 m\"],[\"A\",\"P\",\"ac dash\"]],\"ra\":[[\"A\",\"F\",\"T\"]],\"ang\":[[\"F\",\"A\",\"P\",\"35°\"]],\"nolab\":[\"W\",\"V\",\"F\",\"T\"],\"lab\":{\"P\":\"n\"}}'></div>Bereken die hoogte van die gebou, tot 2 desimale plekke. (m)", answer: "15,01", altAnswers: ["15,01"], topic: "Gemengde 2D-trigonometrie-toepassings" }
       ]
     }
   ],
@@ -560,13 +560,13 @@ MathMagician.registerChapter(11, {
         b: "tan18° = 3500/d → d = 3500/tan18° ≈ 10 772 m"
       },
       2: {
-        a: "tan48° = BC/25 → BC = 25×tan48° ≈ 27.77 m",
-        b: "DB = 10 m, so tan θ = 27.77/10 → θ ≈ 70.2°"
+        a: "tan48° = BC/25 → BC = 25×tan48° ≈ 27,77 m",
+        b: "DB = 10 m, so tan θ = 27,77/10 → θ ≈ 70,2°"
       },
       3: {
-        a: "tan42° = 60/dA → dA = 60/tan42° ≈ 66.64 m",
-        b: "tan28° = 60/dB → dB = 60/tan28° ≈ 112.84 m",
-        c: "AB = 112.84 − 66.64 ≈ 46.20 m"
+        a: "tan42° = 60/dA → dA = 60/tan42° ≈ 66,64 m",
+        b: "tan28° = 60/dB → dB = 60/tan28° ≈ 112,84 m",
+        c: "AB = 112,84 − 66,64 ≈ 46,20 m"
       },
       4: { a: "tan 28° = 40/d → d = 40/tan 28° = 75,23 m", b: "By 45°: d = 40/tan 45° = 40 m; afstand gery = 75,23 − 40 = 35,23 m", c: "Noord: 12 cos 60° = 6 km; oos: 12 sin 60° = 10,39 km", d: "Albei word vanaf die horisontaal gemeet: ’n hoogtehoek word opwaarts gemeet na ’n voorwerp bo die waarnemer, ’n dieptehoek afwaarts na ’n voorwerp onder", e: "sin θ = 0,5/3 → θ = 9,6°" }
     }

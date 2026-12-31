@@ -18,7 +18,7 @@ MathMagician.registerChapter(1, {
             <div class="def-box-title">📖 Rasionale getalle (ℚ)</div>
             <p>'n Getal is <strong>rasionaal</strong> as dit geskryf kan word as <span class="math">p/q</span> waar p, q ∈ ℤ en q ≠ 0.<br>
             Dit sluit in: heelgetalle, breuke, eindigende desimale, en <em>herhalende</em> desimale.<br>
-            Voorbeelde: <span class="math">3, −7, ½, 0.75, 0.3̄</span></p>
+            Voorbeelde: <span class="math">3; −7; ½; 0,75; 0,3̄</span></p>
           </div>
 
           <div class="def-box">
@@ -40,7 +40,7 @@ MathMagician.registerChapter(1, {
             <p><strong>(a)</strong> <span class="math">√49</span> → 7 ✓ (rasionaal — volkome vierkant)<br>
             <strong>(b)</strong> <span class="math">√50</span> → <span class="math">√(25 × 2) = 5√2</span> (irrasionale wortelvorm)<br>
             <strong>(c)</strong> <span class="math">√(4/9)</span> → <span class="math">2/3</span> (rasionaal)<br>
-            <strong>(d)</strong> <span class="math">0.121212…</span> → rasionaal (herhalende desimaal = 12/99 = 4/33)</p>
+            <strong>(d)</strong> <span class="math">0,121212…</span> → rasionaal (herhalende desimaal = 12/99 = 4/33)</p>
           </div>
 
           <div class="def-box">
@@ -106,7 +106,7 @@ MathMagician.registerChapter(1, {
         {
           type: "mc",
           text: "Watter een van die volgende is 'n irrasionale getal?",
-          options: ["0.625", "√36", "√11", "−¾"],
+          options: ["0,625", "√36", "√11", "−¾"],
           answer: 2,
           topic: "Reële getalle & wortelvorme"
         },
@@ -704,7 +704,7 @@ MathMagician.registerChapter(1, {
         text: "Klassifiseer elkeen van die volgende as rasionaal of irrasionaal. Indien rasionaal, skryf dit as 'n breuk in eenvoudigste vorm.",
         parts: [
           { label: "a", text: "√144", marks: 1 },
-          { label: "b", text: "0.363636…", marks: 2 },
+          { label: "b", text: "0,363636…", marks: 2 },
           { label: "c", text: "π − 3", marks: 1 },
           { label: "d", text: "√(8/2)", marks: 2 }
         ]

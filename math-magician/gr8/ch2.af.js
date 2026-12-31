@@ -36,7 +36,7 @@ MathMagician.registerChapter(2, {
     questions: [
       { type: "mc", text: "Watter heelgetal volg in die ry: <span class='math'>−10, −7, −4, −1, …</span>?", options: ["0", "2", "−2", "3"], answer: 1, topic: "Heelgetalle" },
       { type: "input", text: "Tel terug in 5'e vanaf 10. Wat is die 5de term?", answer: "-10", topic: "Heelgetalle" },
-      { type: "mc", text: "Watter versameling bevat slegs heelgetalle?", options: ["−3, 0, 1.5, 4", "−5, −2, 0, 7", "0, ½, 1, 2", "1, 2, 3, 3.3"], answer: 1, topic: "Heelgetalle" },
+      { type: "mc", text: "Watter versameling bevat slegs heelgetalle?", options: ["−3; 0; 1,5; 4", "−5, −2, 0, 7", "0, ½, 1, 2", "1; 2; 3; 3,3"], answer: 1, topic: "Heelgetalle" },
       { type: "input", text: "Watter heelgetal is 6 stappe links van 2 op die getallelyn?", answer: "-4", topic: "Heelgetalle" },
       { type: "mc", text: "'n Getalpatroon begin by 15 en verminder met 4 elke term: <span class='math'>15, 11, 7, 3, −1, …</span> Watter termnommer is die eerste negatiewe term?", options: ["6de", "3de", "4de", "5de"], answer: 3, topic: "Heelgetalle" },
       { type: "input", text: "Die temperatuur is 5°C en daal met 3°C elke uur. Na hoeveel volle ure sal die temperatuur die eerste keer onder −10°C wees?", answer: "6", topic: "Heelgetalle" },

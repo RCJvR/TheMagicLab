@@ -199,7 +199,7 @@ MathMagician.registerChapter(4, {
         { type: "mc", text: "Skryf 0,000052 in wetenskaplike notasie:", options: ["5,2 × 10⁴", "5,2 × 10⁻⁵", "52 × 10⁻⁶", "0,52 × 10⁻⁴"], answer: 1, topic: "Eksponente" },
         { type: "input", text: "Skryf 7 890 000 in wetenskaplike notasie. Gee die eksponent van 10.", answer: "6", topic: "Eksponente" },
         { type: "mc", text: "Bereken, en gee die antwoord in wetenskaplike notasie: (4 × 10⁶) × (3 × 10⁵)", options: ["12 × 10¹¹", "1,2 × 10¹²", "7 × 10⁸", "12 × 10⁻⁵"], answer: 1, topic: "Eksponente" },
-        { type: "input", text: "Skryf 2,04 × 10⁻³ as 'n desimaal.", answer: "0.00204", topic: "Eksponente" },
+        { type: "input", text: "Skryf 2,04 × 10⁻³ as 'n desimaal.", answer: "0,00204", topic: "Eksponente" },
         { type: "mc", text: "Vereenvoudig: (6 × 10⁶) ÷ (2 × 10²)", options: ["3 × 10⁴", "3 × 10²", "4 × 10⁴", "3 × 10⁸"], answer: 0, topic: "Eksponente" },
       ]
     },
@@ -250,7 +250,7 @@ MathMagician.registerChapter(4, {
         {"type": "input", "text": "Bereken (2/5)⁻². Gee 'n breuk.", "answer": "25/4", "altAnswers": ["6.25", "6,25", "6 1/4"], "topic": "Vereenvoudig met verskeie wette"},
         {"type": "input", "text": "Los op vir x: 2ˣ = 64", "answer": "6", "topic": "Vereenvoudig met verskeie wette"},
         {"type": "input", "text": "Los op vir x: 5ˣ⁺¹ = 125", "answer": "2", "topic": "Vereenvoudig met verskeie wette"},
-        {"type": "input", "text": "Bereken 4⁰ + 4⁻¹ + 4¹. Gee 'n breuk of desimale breuk.", "answer": "5.25", "altAnswers": ["5,25", "21/4", "5 1/4"], "topic": "Vereenvoudig met verskeie wette"},
+        {"type": "input", "text": "Bereken 4⁰ + 4⁻¹ + 4¹. Gee 'n breuk of desimale breuk.", "answer": "5,25", "altAnswers": ["5,25", "21/4", "5 1/4"], "topic": "Vereenvoudig met verskeie wette"},
         {"type": "mc", "text": "Watter een is gelyk aan 1/x³?", "options": ["x⁻⁽¹ᐟ³⁾", "x⁻³", "−x³", "3x⁻¹"], "answer": 1, "topic": "Vereenvoudig met verskeie wette"},
         { type: "input", text: "Vind x as 2ˣ × 4³ = 8⁵.", answer: "9", topic: "Vereenvoudig met verskeie wette" }
       ]
@@ -289,7 +289,7 @@ MathMagician.registerChapter(4, {
         {"type": "input", "text": "Bereken (4 × 10⁶) × (2 × 10⁻²). Gee die antwoord as 'n gewone getal.", "answer": "80000", "altAnswers": ["8 × 10^4", "8×10^4", "8 x 10^4"], "topic": "Probleme met wetenskaplike notasie"},
         {"type": "mc", "text": "(6 × 10⁸) ÷ (3 × 10²) =", "options": ["2 × 10⁶", "2 × 10⁴", "3 × 10⁶", "2 × 10¹⁰"], "answer": 0, "topic": "Probleme met wetenskaplike notasie"},
         {"type": "mc", "text": "Suid-Afrika het ongeveer 63 000 000 mense. In wetenskaplike notasie is dit:", "options": ["63 × 10⁶", "6,3 × 10⁶", "6,3 × 10⁷", "0,63 × 10⁸"], "answer": 2, "topic": "Probleme met wetenskaplike notasie"},
-        {"type": "input", "text": "'n Virus is 1,2 × 10⁻⁷ m lank. Skryf dit as 'n gewone getal. (m)", "answer": "0.00000012", "altAnswers": ["0,00000012"], "topic": "Probleme met wetenskaplike notasie"},
+        {"type": "input", "text": "'n Virus is 1,2 × 10⁻⁷ m lank. Skryf dit as 'n gewone getal. (m)", "answer": "0,00000012", "altAnswers": ["0,00000012"], "topic": "Probleme met wetenskaplike notasie"},
         {"type": "input", "text": "Klank beweeg 3,4 × 10² m per sekonde. Hoe ver beweeg dit in 5 sekondes? Gee 'n gewone getal. (m)", "answer": "1700", "topic": "Probleme met wetenskaplike notasie"},
         { type: "input", text: "Lig beweeg teen 3 × 10⁸ m/s. Die Son is 1,5 × 10¹¹ m van die Aarde af. Hoe lank neem sonlig om die Aarde te bereik, tot die naaste minuut?", answer: "8", topic: "Probleme met wetenskaplike notasie" }
       ]

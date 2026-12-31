@@ -660,7 +660,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "'n Lyn loodreg op y = 2x − 1 gaan deur (4; 3). Vind sy gradiënt.",
-          answer: "-0.5",
+          answer: "-0,5",
           altAnswers: ["-1/2", "−0.5", "-0,5"],
           topic: "Vergelyking van 'n lyn"
         },
@@ -808,7 +808,7 @@ MathMagician.registerChapter(8, {
         {
           type: "input",
           text: "A(0;0), B(6;0), C(6;4), D(0;4). Vind die lengte van diagonaal AC.",
-          answer: "7.21",
+          answer: "7,21",
           altAnswers: ["7,21", "√52"],
           topic: "Analitiese meetkunde van vierhoeke"
         },

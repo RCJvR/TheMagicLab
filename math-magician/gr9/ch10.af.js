@@ -233,7 +233,7 @@ MathMagician.registerChapter(10, {
       questions: [
         {"type": "mc", "text": "Om 'n hoek van 30° te konstrueer:", "options": ["halveer jy 'n hoek van 90°", "halveer jy 'n hoek van 60°", "halveer jy 'n hoek van 45°", "meet jy met 'n gradeboog"], "answer": 1, "topic": "Spesiale hoeke konstrueer"},
         {"type": "mc", "text": "Hoekom is die hoek in die 60°-konstruksie presies 60°?", "options": ["Die boë is gebuig", "Die liniaal is reguit", "Die driehoek wat vorm, het drie gelyke sye", "Die passer is op 6 cm gestel"], "answer": 2, "topic": "Spesiale hoeke konstrueer"},
-        {"type": "input", "text": "Jy halveer 'n hoek van 90° en halveer dan een van die helftes. Hoe groot is die kleinste hoek? (°)", "answer": "22.5", "altAnswers": ["22,5"], "topic": "Spesiale hoeke konstrueer"},
+        {"type": "input", "text": "Jy halveer 'n hoek van 90° en halveer dan een van die helftes. Hoe groot is die kleinste hoek? (°)", "answer": "22,5", "altAnswers": ["22,5"], "topic": "Spesiale hoeke konstrueer"},
         {"type": "mc", "text": "Watter hoek kan jy uit 'n 60°-konstruksie op 'n reguit lyn kry?", "options": ["100°", "75°", "135°", "120°"], "answer": 3, "topic": "Spesiale hoeke konstrueer"},
         {"type": "mc", "text": "In 'n konstruksie word die liniaal gebruik:", "options": ["net om reguit lyne te trek", "om lengtes te meet", "om hoeke te meet", "glad nie"], "answer": 0, "topic": "Spesiale hoeke konstrueer"},
         {"type": "input", "text": "Jy konstrueer 60° en halveer dit dan twee keer. Watter hoek kry jy? (°)", "answer": "15", "topic": "Spesiale hoeke konstrueer"},

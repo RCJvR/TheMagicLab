@@ -27,10 +27,10 @@ MathMagician.registerChapter(19, {
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Uitgewerkte voorbeeld</div>
-            <div class="example-step"><span class="step-num">1</span><span>'n Regverdige dobbelsteen: teoretiese P(gooi 'n 6) = <span class="math">1/6 ≈ 0.167</span></span></div>
-            <div class="example-step"><span class="step-num">2</span><span>30 keer gegooi, 'n 6 verskyn 3 keer → relatiewe frekwensie = <span class="math">3/30 = 0.10</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span>300 keer gegooi, 'n 6 verskyn 52 keer → relatiewe frekwensie = <span class="math">52/300 ≈ 0.173</span></span></div>
-            <div class="example-step"><span class="step-num">4</span><span>Met meer pogings is die relatiewe frekwensie (0.173) baie nader aan die teoretiese waarde (0.167) as met slegs 30 pogings (0.10).</span></div>
+            <div class="example-step"><span class="step-num">1</span><span>'n Regverdige dobbelsteen: teoretiese P(gooi 'n 6) = <span class="math">1/6 ≈ 0,167</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>30 keer gegooi, 'n 6 verskyn 3 keer → relatiewe frekwensie = <span class="math">3/30 = 0,10</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span>300 keer gegooi, 'n 6 verskyn 52 keer → relatiewe frekwensie = <span class="math">52/300 ≈ 0,173</span></span></div>
+            <div class="example-step"><span class="step-num">4</span><span>Met meer pogings is die relatiewe frekwensie (0,173) baie nader aan die teoretiese waarde (0,167) as met slegs 30 pogings (0,10).</span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Hoeveel kan jy verwag?</div>
@@ -71,11 +71,11 @@ MathMagician.registerChapter(19, {
         `
       },
       questions: [
-        { type: "input", text: "'n Regverdige muntstuk word gegooi. Wat is die teoretiese P(kop)? (as 'n desimaal)", answer: "0.5", topic: "Waarskynlikheid" },
+        { type: "input", text: "'n Regverdige muntstuk word gegooi. Wat is die teoretiese P(kop)? (as 'n desimaal)", answer: "0,5", topic: "Waarskynlikheid" },
         { type: "mc", text: "'n Dobbelsteen word 40 keer gegooi; 'n 6 kom 9 keer voor. Die relatiewe frekwensie om 'n 6 te gooi is:", options: ["1/6", "9/40", "6/40", "40/9"], answer: 1, topic: "Waarskynlikheid" },
         { type: "mc", text: "Soos die aantal pogings in 'n eksperiment toeneem, doen relatiewe frekwensie oor die algemeen die volgende:", options: ["Beweeg verder van die teoretiese waarskynlikheid af", "Kom nader aan die teoretiese waarskynlikheid", "Word presies 1", "Het geen verband met teoretiese waarskynlikheid nie"], answer: 1, topic: "Waarskynlikheid" },
-        { type: "input", text: "'n Wentelskyf word 250 keer gedraai; rooi verskyn 62 keer. Wat is die relatiewe frekwensie van rooi, as 'n desimaal (rond af tot 2 desimale plekke)?", answer: "0.25", topic: "Waarskynlikheid" },
-        { type: "mc", text: "'n Muntstuk word 20 keer gegooi en gee 16 koppe. 'n Leerder maak die gevolgtrekking 'hierdie muntstuk is beslis bevooroordeeld.' Die beste reaksie is:", options: ["Stem saam — 16/20 bewys dit is bevooroordeeld", "20 pogings is 'n klein steekproef; meer pogings word benodig voordat 'n mens tot bevooroordeeldheid kan besluit", "Relatiewe frekwensie moet altyd gelyk wees aan 0.5", "Die resultaat is onmoontlik"], answer: 1, topic: "Waarskynlikheid" },
+        { type: "input", text: "'n Wentelskyf word 250 keer gedraai; rooi verskyn 62 keer. Wat is die relatiewe frekwensie van rooi, as 'n desimaal (rond af tot 2 desimale plekke)?", answer: "0,25", topic: "Waarskynlikheid" },
+        { type: "mc", text: "'n Muntstuk word 20 keer gegooi en gee 16 koppe. 'n Leerder maak die gevolgtrekking 'hierdie muntstuk is beslis bevooroordeeld.' Die beste reaksie is:", options: ["Stem saam — 16/20 bewys dit is bevooroordeeld", "20 pogings is 'n klein steekproef; meer pogings word benodig voordat 'n mens tot bevooroordeeldheid kan besluit", "Relatiewe frekwensie moet altyd gelyk wees aan 0,5", "Die resultaat is onmoontlik"], answer: 1, topic: "Waarskynlikheid" },
         { type: "input", text: "'n Sak lekkers word getoets deur 500 keer met vervanging te trek; 'n rooi lekker word 175 keer getrek. As 'n groot lot eintlik 2 000 lekkers bevat en die ware verhouding rooi ooreenstem met hierdie relatiewe frekwensie, skat hoeveel rooi lekkers in die lot is.", answer: "700", topic: "Waarskynlikheid" },
       ]
     },
@@ -164,7 +164,7 @@ MathMagician.registerChapter(19, {
         { type: "mc", text: "In 'n twee-rigting-tabel verwys die 'grondtotaal' na:", options: ["Die grootste enkele sel", "Die som van slegs een ry", "Die som van alle selle in die tabel", "Die aantal kolomme"], answer: 2, topic: "Twee-rigting-tabelle" },
         { type: "input", text: "Tabel: Ry 1 = {8, 12}, Ry 2 = {10, 20}. Wat is die grondtotaal?", answer: "50", topic: "Twee-rigting-tabelle" },
         { type: "mc", text: "Met behulp van die vervoervoorbeeld (Seuns: Bus 12, Loop 8; Meisies: Bus 10, Loop 20; totaal 50), wat is P(seun wat die bus neem)?", options: ["12/20", "12/50", "22/50", "20/50"], answer: 1, topic: "Twee-rigting-tabelle" },
-        { type: "input", text: "In 'n twee-rigting-tabel is Kolom A se totaal = 22 en die grondtotaal = 50. Wat is P(Kolom A), as 'n desimaal (2 desimale plekke)?", answer: "0.44", topic: "Twee-rigting-tabelle" },
+        { type: "input", text: "In 'n twee-rigting-tabel is Kolom A se totaal = 22 en die grondtotaal = 50. Wat is P(Kolom A), as 'n desimaal (2 desimale plekke)?", answer: "0,44", topic: "Twee-rigting-tabelle" },
         { type: "input", text: "In 'n opname onder 80 leerders: Sport & Bus = 15, Sport & Loop = 25, Geen sport & Bus = 10, Geen sport & Loop = 30. Van die leerders wat sport speel, watter breukdeel loop skool toe? (as 'n breuk, bv. 2/3)", answer: "5/8", topic: "Twee-rigting-tabelle" },
         { type: "input", text: "In 'n klas van 30 stap 18 leerders skool toe. 10 van die stappers is meisies, en daar is 14 meisies in die klas. 'n Leerder word lukraak gekies. Wat is die waarskynlikheid dat dit 'n seun is wat nie stap nie? Gee 'n breuk in eenvoudigste vorm.", answer: "4/15", topic: "Twee-rigting-tabelle" }
       ]
@@ -234,8 +234,8 @@ MathMagician.registerChapter(19, {
       },
       questions: [
         {"type": "input", "text": "'n Dobbelsteen word gegooi. Wat is P('n getal groter as 4)? Gee 'n breuk.", "answer": "1/3", "altAnswers": ["2/6"], "topic": "Hfst 19 Eksamenfokus"},
-        {"type": "input", "text": "'n Draaitol het 18 keer uit 60 draaie op rooi geland. Wat is die relatiewe frekwensie van rooi? Gee 'n desimale breuk.", "answer": "0.3", "altAnswers": ["0,3", "3/10"], "topic": "Hfst 19 Eksamenfokus"},
-        {"type": "input", "text": "P(reën) = 0,35. Wat is P(geen reën)?", "answer": "0.65", "altAnswers": ["0,65"], "topic": "Hfst 19 Eksamenfokus"},
+        {"type": "input", "text": "'n Draaitol het 18 keer uit 60 draaie op rooi geland. Wat is die relatiewe frekwensie van rooi? Gee 'n desimale breuk.", "answer": "0,3", "altAnswers": ["0,3", "3/10"], "topic": "Hfst 19 Eksamenfokus"},
+        {"type": "input", "text": "P(reën) = 0,35. Wat is P(geen reën)?", "answer": "0,65", "altAnswers": ["0,65"], "topic": "Hfst 19 Eksamenfokus"},
         {"type": "input", "text": "Twee dobbelstene word gegooi. Wat is P('n totaal van 7)? Gee 'n breuk.", "answer": "1/6", "altAnswers": ["6/36"], "topic": "Hfst 19 Eksamenfokus"},
         {"type": "mc", "text": "Wanneer die aantal proewe baie groot word, kom die relatiewe frekwensie:", "options": ["naby aan die teoretiese waarskynlikheid", "op 0 uit", "op 1 uit", "al hoe meer verander"], "answer": 0, "topic": "Hfst 19 Eksamenfokus"},
         { type: "input", text: "'n Sak bevat rooi en blou tellers, en P(rooi) = 3/8. Nadat nog 4 rooi tellers bygesit is, is P(rooi) = 1/2. Hoeveel tellers was eers in die sak?", answer: "16", topic: "Hfst 19 Eksamenfokus" }
@@ -317,11 +317,11 @@ MathMagician.registerChapter(19, {
       {
         name: "Relatiewe frekwensie teenoor teoretiese waarskynlikheid",
         answers: [
-          { num: "Q1a", ans: "P(3) = 1/5 = 0.2", note: "5 ewe waarskynlike afdelings" },
-          { num: "Q1b", ans: "Relatiewe frekwensie = 52/200 = 0.26", note: "" },
-          { num: "Q1c", ans: "0.26 is redelik naby aan 0.20; met 200 pogings word 'n mate van verskil weens toeval verwag — die wentelskyf is waarskynlik regverdig maar kan met meer pogings gekontroleer word", note: "Aanvaar geregverdigde antwoorde" },
+          { num: "Q1a", ans: "P(3) = 1/5 = 0,2", note: "5 ewe waarskynlike afdelings" },
+          { num: "Q1b", ans: "Relatiewe frekwensie = 52/200 = 0,26", note: "" },
+          { num: "Q1c", ans: "0,26 is redelik naby aan 0,20; met 200 pogings word 'n mate van verskil weens toeval verwag — die wentelskyf is waarskynlik regverdig maar kan met meer pogings gekontroleer word", note: "Aanvaar geregverdigde antwoorde" },
           { num: "Q2a", ans: "24/120 = 1/5 = 0,2", note: "Uit die tabel: die frekwensie vir kant 5 is 24" },
-          { num: "Q2b", ans: "Kant 4, die minste gegooi (17 keer); relatiewe frekwensie = 17/120 ≈ 0,142", note: "17/120 = 0.14166..." },
+          { num: "Q2b", ans: "Kant 4, die minste gegooi (17 keer); relatiewe frekwensie = 17/120 ≈ 0,142", note: "17/120 = 0,14166..." },
           { num: "Q2c", ans: "Beide 0,2 (kant 5) en 0,142 (kant 4) is redelik naby aan die teoretiese 0,167 vir 'n regverdige dobbelsteen — die klein verskille is in ooreenstemming met normale toevalsvariasie oor 120 pogings, dus lyk die dobbelsteen regverdig", note: "Aanvaar geregverdigde antwoorde wat na die Wet van Groot Getalle verwys" },
         ]
       },

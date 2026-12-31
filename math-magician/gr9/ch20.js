@@ -148,7 +148,7 @@ MathMagician.registerChapter(20, {
         {"type": "mc", "text": "What is the gradient of y = 5 − 2x?", "options": ["5", "−2", "2", "−5"], "answer": 1, "topic": "The equation of a straight line"},
         {"type": "mc", "text": "A line through (0 ; 2) and (3 ; 8) has equation:", "options": ["y = 3x + 2", "y = 2x + 3", "y = 6x + 2", "y = 2x + 2"], "answer": 3, "topic": "The equation of a straight line"},
         {"type": "mc", "text": "A line with gradient 2 passes through (3 ; 1). Its equation is:", "options": ["y = 2x + 1", "y = 2x − 1", "y = 2x − 5", "y = 2x + 5"], "answer": 2, "topic": "The equation of a straight line"},
-        { type: "input", text: "A straight line passes through (2 ; 7) and (6 ; 15). Where does it cut the x-axis? Give the x-value.", answer: "-1.5", altAnswers: ["-1,5","-3/2"], topic: "The equation of a straight line" }
+        { type: "input", text: "A straight line passes through (2 ; 7) and (6 ; 15). Where does it cut the x-axis? Give the x-value.", answer: "-1,5", altAnswers: ["-1,5","-3/2"], topic: "The equation of a straight line" }
       ]
     },
     {
@@ -170,7 +170,7 @@ MathMagician.registerChapter(20, {
         {"type": "mc", "text": "A graph decreases, reaches a lowest point and then increases. The lowest point is a:", "options": ["maximum", "minimum", "y-intercept", "gradient"], "answer": 1, "topic": "Ch 20 Exam focus"},
         {"type": "input", "text": "What is the gradient of a horizontal line?", "answer": "0", "topic": "Ch 20 Exam focus"},
         {"type": "input", "text": "y = 2x + c passes through (1 ; 7). Find c.", "answer": "5", "topic": "Ch 20 Exam focus"},
-        { type: "input", text: "Tom walks from home at 4 km/h. One hour later Sam leaves the same home on a bicycle at 12 km/h, along the same road.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"free\":true,\"w\":300,\"h\":200,\"view\":[0,0,3,12],\"pad\":28,\"axes\":{\"x\":\"h\",\"y\":\"km\",\"o\":false,\"tx\":0.5,\"ty\":2},\"fn\":[{\"f\":\"4*x\",\"dom\":[0,3],\"lab\":[2.6,9,\"Tom\"]},{\"f\":\"12*(x-1)\",\"c\":\"hl\",\"dom\":[1,2],\"lab\":[1.45,10,\"Sam\"]}]}'></div>How many hours after Tom left does Sam catch up with him?", answer: "1.5", altAnswers: ["1,5","3/2"], topic: "Ch 20 Exam focus" }
+        { type: "input", text: "Tom walks from home at 4 km/h. One hour later Sam leaves the same home on a bicycle at 12 km/h, along the same road.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"free\":true,\"w\":300,\"h\":200,\"view\":[0,0,3,12],\"pad\":28,\"axes\":{\"x\":\"h\",\"y\":\"km\",\"o\":false,\"tx\":0.5,\"ty\":2},\"fn\":[{\"f\":\"4*x\",\"dom\":[0,3],\"lab\":[2.6,9,\"Tom\"]},{\"f\":\"12*(x-1)\",\"c\":\"hl\",\"dom\":[1,2],\"lab\":[1.45,10,\"Sam\"]}]}'></div>How many hours after Tom left does Sam catch up with him?", answer: "1,5", altAnswers: ["1,5","3/2"], topic: "Ch 20 Exam focus" }
       ]
     },
   ],

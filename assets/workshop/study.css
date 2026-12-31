@@ -179,7 +179,7 @@ html.ws.ws{--k:clamp(1.14px,calc(.62px + .045vw),1.45px)}
 .ws .tr-code{font-family:var(--fig);font-weight:700}.ws :is(.tm-meta,.tm-pct small,.tm-item summary){color:var(--soft)}.ws :is(.tm-q){color:var(--tx)}
 .ws :is(.tt-figure th,.tt-figure td){border:1px solid var(--rule)}.ws .tt-chart-svg .tt-axis{fill:var(--soft);font-size:15px}.ws .tt-chart-svg .tt-grid{stroke:var(--rule)}.ws .tt-chart-svg .tt-line{stroke:var(--c);stroke-width:4}.ws .tt-chart-svg .tt-dot{fill:var(--tx)}
 html.ws dialog.tt-dialog{border:0;border-radius:var(--r);background:var(--pg);color:var(--tx);padding:26px}html.ws dialog.tt-dialog h2{font:var(--h2);color:var(--head)}html.ws dialog.tt-dialog p{color:var(--tx);font-size:18px}
-@media(max-width:560px){.ws .tt-list{grid-template-columns:1fr 1fr}.ws .tt-quiz{min-height:118px;padding:14px 14px 12px}.ws .tt-main>section:not(:has(>.st-two)){padding:18px 14px 70px}.ws .tt-bar .tt-meter{height:5px;border-radius:0}.ws .tt-row{grid-template-columns:minmax(0,1fr) 80px 60px}.ws .st-slab .tt-facts{gap:18px}}
+@media(max-width:560px){.ws .tt-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ws .tt-quiz{min-width:0;overflow-wrap:anywhere;hyphens:auto;min-height:118px;padding:14px 14px 12px}.ws .tt-main>section:not(:has(>.st-two)){padding:18px 14px 70px}.ws .tt-bar .tt-meter{height:5px;border-radius:0}.ws .tt-row{grid-template-columns:minmax(0,1fr) 80px 60px}.ws .st-slab .tt-facts{gap:18px}}
 
 /* ── Time Turner ── */
 html.ws-planner :is(html,body){height:auto}

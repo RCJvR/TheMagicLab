@@ -341,7 +341,7 @@ MathMagician.registerChapter(11, {
               e.g. 18 out of 25 = <span class="math">18/25 × 100 = 72%</span>
             </p>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>Write <span class="math">3/8</span> as a percentage: <span class="math">3/8 × 100 = 300/8 = 37.5%</span></span></div><div class="example-step"><span class="step-num">2</span><span>A learner scores 42 out of 60. Percentage: <span class="math">42/60 × 100 = 70%</span></span></div><div class="example-step"><span class="step-num">3</span><span>Write 64% as a fraction in simplest form: <span class="math">64/100 = 16/25</span></span></div></div><div class="g8-sim" data-sim="1108"></div>
+          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>Write <span class="math">3/8</span> as a percentage: <span class="math">3/8 × 100 = 300/8 = 37,5%</span></span></div><div class="example-step"><span class="step-num">2</span><span>A learner scores 42 out of 60. Percentage: <span class="math">42/60 × 100 = 70%</span></span></div><div class="example-step"><span class="step-num">3</span><span>Write 64% as a fraction in simplest form: <span class="math">64/100 = 16/25</span></span></div></div><div class="g8-sim" data-sim="1108"></div>
           <div class="tip-box"><span class="tip-icon">💡</span><span>10% of any amount = divide by 10. From there: 5% = half of 10%, 20% = double 10%, 15% = 10% + 5%. Mental maths shortcuts save time in exams.</span></div>
         `
       },
@@ -372,13 +372,13 @@ MathMagician.registerChapter(11, {
               <strong>% decrease:</strong> <span class="math">% change = (decrease / original) × 100</span><br><br>
               <strong>New value after % increase:</strong><br>
               <span class="math">new = original × (1 + %/100)</span><br>
-              e.g. R200 increased by 10%: <span class="math">200 × 1.10 = R220</span><br><br>
+              e.g. R200 increased by 10%: <span class="math">200 × 1,10 = R220</span><br><br>
               <strong>New value after % decrease:</strong><br>
               <span class="math">new = original × (1 − %/100)</span><br>
-              e.g. R200 decreased by 10%: <span class="math">200 × 0.90 = R180</span>
+              e.g. R200 decreased by 10%: <span class="math">200 × 0,90 = R180</span>
             </p>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>A jacket's price goes up from R350 to R392. Find the percentage increase.</span></div><div class="example-step"><span class="step-num">2</span><span>Increase = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — always divide by the <strong>original</strong> amount.</span></div><div class="example-step"><span class="step-num">4</span><span>A R480 phone is on sale at 15% off. Sale price: <span class="math">480 × (1 − 0.15) = 480 × 0.85 = R408</span></span></div></div>
+          <div class="example-box"><div class="example-box-title">✏️ Worked examples</div><div class="example-step"><span class="step-num">1</span><span>A jacket's price goes up from R350 to R392. Find the percentage increase.</span></div><div class="example-step"><span class="step-num">2</span><span>Increase = <span class="math">392 − 350 = R42</span></span></div><div class="example-step"><span class="step-num">3</span><span><span class="math">42/350 × 100 = 12%</span> — always divide by the <strong>original</strong> amount.</span></div><div class="example-step"><span class="step-num">4</span><span>A R480 phone is on sale at 15% off. Sale price: <span class="math">480 × (1 − 0,15) = 480 × 0,85 = R408</span></span></div></div>
           <div class="example-box">
             <div class="example-box-title">✏️ Back to the original price</div>
             <div class="example-step"><span class="step-num">1</span><span>A bag costs R510 after a 15% discount. What was the original price?</span></div>
@@ -456,9 +456,9 @@ MathMagician.registerChapter(11, {
       questions: [
         { type: "input", text: "Calculate 2⅓ ÷ 1¾. Give as a simplified fraction.", answer: "4/3", topic: "Mixed" },
         { type: "mc", text: "Calculate (3/4)² − 1/8.", options: ["1/2", "9/16", "11/16", "7/16"], answer: 3, topic: "Mixed" },
-        { type: "input", text: "A jacket is R640 after a 20% increase. What was the original price?", answer: "533.33", topic: "Mixed" },
+        { type: "input", text: "A jacket is R640 after a 20% increase. What was the original price?", answer: "533,33", topic: "Mixed" },
         { type: "mc", text: "Calculate 1½ + 2/3 × ¾.", options: ["2 1/4", "1 3/4", "2 5/12", "2"], answer: 3, topic: "Mixed" },
-        { type: "input", text: "Express 35 minutes as a percentage of 1 hour. Give as a %.", answer: "58.33", topic: "Mixed" },
+        { type: "input", text: "Express 35 minutes as a percentage of 1 hour. Give as a %.", answer: "58,33", topic: "Mixed" },
         { type: "input", text: "Calculate: 2⅗ ÷ (1½ − ¾). Give as a mixed number.", answer: "3 7/15", topic: "Mixed" },
         { type: "input", text: "A shop increases a R450 item by 20%, then later offers a 20% discount on the new price. What is the final price in Rand?", answer: "432", topic: "Mixed" },
       ]
@@ -531,7 +531,7 @@ MathMagician.registerChapter(11, {
           { num: "Q3a", ans: "R 840", note: "35/100 × 2400 = 840" },
           { num: "Q3b", ans: "24%", note: "2 litres=2000 ml; 480/2000×100=24%" },
           { num: "Q3c", ans: "20%", note: "(384−320)/320×100=64/320×100=20%" },
-          { num: "Q3d", ans: "500", note: "440=original×0.88; 440÷0.88=500" },
+          { num: "Q3d", ans: "500", note: "440=original×0,88; 440÷0,88=500" },
         ]
       },
     ]

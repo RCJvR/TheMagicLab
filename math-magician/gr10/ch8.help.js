@@ -16,14 +16,14 @@ MMHelp.add(10, 8, {
     ["R","i:-2","m = Δy ÷ Δx","m = Δy ÷ Δx",["(−4 − 4) ÷ (3 − (−1))","= −8 ÷ 4 = −2"],["(−4 − 4) ÷ (3 − (−1))","= −8 ÷ 4 = −2"]],
     ["K","m4:1","y = mx + c, with c the y-intercept.","y = mx + c, met c die y-afsnit.",["m = −2, c = 3 → y = −2x + 3"],["m = −2, c = 3 → y = −2x + 3"]],
     ["K","m4:1","Compare the gradients.","Vergelyk die gradiënte.",["Both have m = 3 and different c → parallel"],["Albei het m = 3 en verskillende c → ewewydig"]],
-    ["C","i:-4","Find the perpendicular gradient, then the equation of CD.","Vind die loodregte gradiënt en dan die vergelyking van CD.",["m_CD = −3/2 and c = 5 → y = −1.5x + 5","x = 6: y = −9 + 5 = −4"],["m_CD = −3/2 en c = 5 → y = −1,5x + 5","x = 6: y = −9 + 5 = −4"]]
+    ["C","i:-4","Find the perpendicular gradient, then the equation of CD.","Vind die loodregte gradiënt en dan die vergelyking van CD.",["m_CD = −3/2 and c = 5 → y = −1,5x + 5","x = 6: y = −9 + 5 = −4"],["m_CD = −3/2 en c = 5 → y = −1,5x + 5","x = 6: y = −9 + 5 = −4"]]
   ],
   "802": [
     ["R","m4:0","Substitute the point to find c.","Vervang die punt om c te vind.",["5 = 3(2) + c → c = −1","y = 3x − 1"],["5 = 3(2) + c → c = −1","y = 3x − 1"]],
     ["R","i:7","Substitute (3 ; 1).","Vervang (3 ; 1).",["1 = −2(3) + c","c = 7"],["1 = −2(3) + c","c = 7"]],
     ["R","m4:0","Find m; c is the y-intercept.","Vind m; c is die y-afsnit.",["m = (0 + 4) ÷ (2 − 0) = 2","c = −4 → y = 2x − 4"],["m = (0 + 4) ÷ (2 − 0) = 2","c = −4 → y = 2x − 4"]],
     ["R","m4:0","Parallel → same gradient.","Ewewydig → dieselfde gradiënt.",["y = −3x + c → 4 = −3 + c → c = 7","y = −3x + 7"],["y = −3x + c → 4 = −3 + c → c = 7","y = −3x + 7"]],
-    ["R","i:-0.5","Perpendicular gradients multiply to −1.","Loodregte gradiënte vermenigvuldig tot −1.",["2 × m = −1","m = −½ = −0.5"],["2 × m = −1","m = −½ = −0,5"]],
+    ["R","i:-0.5","Perpendicular gradients multiply to −1.","Loodregte gradiënte vermenigvuldig tot −1.",["2 × m = −1","m = −½ = −0,5"],["2 × m = −1","m = −½ = −0,5"]],
     ["K","m4:0","Substitute x = 2 into the equation.","Vervang x = 2 in die vergelyking.",["y = 3(2) + 1","= 7"],["y = 3(2) + 1","= 7"]],
     ["C","i:-3","Find the intersection point first.","Vind eers die snypunt.",["2x − 1 = −x + 5 → x = 2, y = 3","3 = 3(2) + c → c = −3"],["2x − 1 = −x + 5 → x = 2, y = 3","3 = 3(2) + c → c = −3"]]
   ],
@@ -31,10 +31,10 @@ MMHelp.add(10, 8, {
     ["K","m4:0","Sketch the points.","Skets die punte.",["Sides 4 and 3 with right-angled corners → rectangle"],["Sye 4 en 3 met regte hoeke → reghoek"]],
     ["K","m4:1","Bisect = the same midpoint.","Halveer = dieselfde middelpunt.",["If both diagonals have the same midpoint, they bisect each other."],["As albei hoeklyne dieselfde middelpunt het, halveer hulle mekaar."]],
     ["K","m4:0","Check the side lengths and the corners.","Kontroleer die sylengtes en die hoeke.",["All sides are 4 and the angles are 90° → square"],["Al die sye is 4 en die hoeke is 90° → vierkant"]],
-    ["R","i:7.21","Use the distance formula.","Gebruik die afstandsformule.",["AC = √(6² + 4²) = √52","≈ 7.21"],["AC = √(6² + 4²) = √52","≈ 7,21"]],
+    ["R","i:7.21","Use the distance formula.","Gebruik die afstandsformule.",["AC = √(6² + 4²) = √52","≈ 7,21"],["AC = √(6² + 4²) = √52","≈ 7,21"]],
     ["K","m4:2","A rhombus has equal sides.","'n Ruit het gelyke sye.",["Show all four sides are equal (or the diagonals are perpendicular)."],["Toon dat al vier sye gelyk is (of dat die hoeklyne loodreg is)."]],
     ["C","m4:1","Compare the gradients of adjacent sides.","Vergelyk die gradiënte van aangrensende sye.",["m_AB = m_DC = ⅓ and m_BC = m_AD = 2 → parallelogram","⅓ × 2 = ⅔ ≠ −1 → no right angle, so not a rectangle"],["m_AB = m_DC = ⅓ en m_BC = m_AD = 2 → parallelogram","⅓ × 2 = ⅔ ≠ −1 → geen regte hoek nie, dus nie 'n reghoek nie"]],
     ["P","i:12","C is on the perpendicular bisector of AB.","C lê op die middelloodlyn van AB.",["Midpoint of AB = (4 ; 2), so C = (4 ; k)","AC² = 3² + (k − 2)² = 25 → k − 2 = 4 → C(4 ; 6)","Area = ½ × 6 × 4 = 12"],["Middelpunt van AB = (4 ; 2), dus C = (4 ; k)","AC² = 3² + (k − 2)² = 25 → k − 2 = 4 → C(4 ; 6)","Oppervlakte = ½ × 6 × 4 = 12"]],
-    ["P","i:35","The diagonals of a parallelogram bisect each other.","Die hoeklyne van 'n parallelogram halveer mekaar.",["Midpoint of AC = (4.5 ; 3.5) = midpoint of BD","D = (2 × 4.5 − 6 ; 2 × 3.5 − 2) = (3 ; 5)"],["Middelpunt van AC = (4,5 ; 3,5) = middelpunt van BD","D = (2 × 4,5 − 6 ; 2 × 3,5 − 2) = (3 ; 5)"]]
+    ["P","i:35","The diagonals of a parallelogram bisect each other.","Die hoeklyne van 'n parallelogram halveer mekaar.",["Midpoint of AC = (4,5 ; 3,5) = midpoint of BD","D = (2 × 4,5 − 6 ; 2 × 3,5 − 2) = (3 ; 5)"],["Middelpunt van AC = (4,5 ; 3,5) = middelpunt van BD","D = (2 × 4,5 − 6 ; 2 × 3,5 − 2) = (3 ; 5)"]]
   ]
 });

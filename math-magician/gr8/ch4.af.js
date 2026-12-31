@@ -121,7 +121,7 @@ MathMagician.registerChapter(4, {
             <strong>Konstante verhouding (r):</strong> <span class="math">r = term₂ ÷ term₁</span><br><br>
             <strong>Voorbeelde:</strong><br>
             <span class="math">2, 6, 18, 54, …</span> → r = 3 (vermenigvuldig met 3)<br>
-            <span class="math">100, 50, 25, 12.5, …</span> → r = 0.5 (deel deur 2)<br>
+            <span class="math">100; 50; 25; 12,5, …</span> → r = 0,5 (deel deur 2)<br>
             <span class="math">1, −2, 4, −8, …</span> → r = −2<br><br>
             <strong>Visuele/tandestokkiepatrone:</strong> tel die voorwerpe in elke figuur om die reël te vind. Baie van hulle groei deur op te tel, nie deur te vermenigvuldig nie.<br><br>
             <strong>Let wel:</strong> Graad 8 fokus op die identifisering en uitbreiding van meetkundige rye, nie op die formele formule vir die algemene term nie.

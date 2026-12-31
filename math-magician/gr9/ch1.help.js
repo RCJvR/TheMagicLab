@@ -18,7 +18,7 @@ MMHelp.add(9, 1, {
     ["R","m4:0","y = kx. Find k first.","y = kx. Vind eers k.",["k = 18 ÷ 6 = 3","y = 3 × 10 = 30"],["k = 18 ÷ 6 = 3","y = 3 × 10 = 30"]],
     ["C","i:230","Find the size of one part from the flour.","Vind die grootte van een deel uit die meel.",["5 parts = 800 g → 1 part = 160 g","Butter = 3 × 160 = 480 g","480 − 250 = 230 g more"],["5 dele = 800 g → 1 deel = 160 g","Botter = 3 × 160 = 480 g","480 − 250 = 230 g meer"]],
     ["P","i:24","Work out how much work is left after 6 days.","Bereken hoeveel werk na 6 dae oorbly.",["Total work: 12 × 18 = 216 worker-days","After 6 days: 216 − 12 × 6 = 144 left","8 workers: 144 ÷ 8 = 18 more days → 6 + 18 = 24 days"],["Totale werk: 12 × 18 = 216 werker-dae","Na 6 dae: 216 − 12 × 6 = 144 oor","8 werkers: 144 ÷ 8 = 18 dae meer → 6 + 18 = 24 dae"]],
-    ["P","i:1264","Find the total distance first, then the litres.","Vind eers die totale afstand, dan die liters.",["Distance: 2 × 360 = 720 km","Petrol: 7.5 × 720 ÷ 100 = 54 litres","Cost: 54 × R23.40 = R1 263.60 ≈ R1 264"],["Afstand: 2 × 360 = 720 km","Petrol: 7,5 × 720 ÷ 100 = 54 liter","Koste: 54 × R23,40 = R1 263,60 ≈ R1 264"]]
+    ["P","i:1264","Find the total distance first, then the litres.","Vind eers die totale afstand, dan die liters.",["Distance: 2 × 360 = 720 km","Petrol: 7,5 × 720 ÷ 100 = 54 litres","Cost: 54 × R23,40 = R1 263,60 ≈ R1 264"],["Afstand: 2 × 360 = 720 km","Petrol: 7,5 × 720 ÷ 100 = 54 liter","Koste: 54 × R23,40 = R1 263,60 ≈ R1 264"]]
   ],
   "2": [
     ["R","i:1680","I = P × i × n","I = P × i × n",["I = 6 000 × 0,07 × 4","= R1 680"],["I = 6 000 × 0,07 × 4","= R1 680"]],

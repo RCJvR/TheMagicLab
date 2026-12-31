@@ -295,9 +295,9 @@ MathMagician.registerChapter(10, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn-diagram-/Optellingsreël-Sakrekenaar</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Voer P(A), P(B) en P(A en B) in — bereken P(A of B), P(nie A nie), en toets onafhanklikheid.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g12c10t3a" type="number" value="0.6" step="0.01" min="0" max="1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g12c10t3a" type="number" value="0,6" step="0.01" min="0" max="1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g12c10t3b" type="number" value="0.4" step="0.01" min="0" max="1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A en B)</div><input id="g12c10t3ab" type="number" value="0.2" step="0.01" min="0" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A en B)</div><input id="g12c10t3ab" type="number" value="0,2" step="0.01" min="0" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c10t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Ontleed</button>
             </div>
             <div id="g12c10t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -328,14 +328,14 @@ MathMagician.registerChapter(10, {
         `
       },
       questions: [
-        { type: "mc", text: "P(A) = 0.5, P(B) = 0.3, P(A en B) = 0.1. Bepaal P(A of B).", options: ["0.8", "0.7", "0.9", "0.6"], answer: 1, topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
-        { type: "mc", text: "Twee wedersyds uitsluitende gebeurtenisse A en B het P(A) = 0.4 en P(B) = 0.35. P(A of B) =", options: ["0.14", "0.75", "0.05", "1"], answer: 1, topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
-        { type: "input", text: "P(A) = 0.7. Bepaal P(nie A nie).", answer: "0.3", altAnswers: ["0,3"], topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
-        { type: "mc", text: "Gebeurtenisse A en B voldoen aan P(A) = 0.5, P(B) = 0.4, P(A en B) = 0.2. Is hulle onafhanklik?", options: ["Ja, aangesien P(A)×P(B) = 0.2 = P(A en B)", "Nee, aangesien P(A en B) ≠ 0", "Kan nie bepaal word nie", "Ja, alle gebeurtenisse is onafhanklik"], answer: 0, topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
+        { type: "mc", text: "P(A) = 0,5, P(B) = 0,3, P(A en B) = 0,1. Bepaal P(A of B).", options: ["0,8", "0,7", "0,9", "0,6"], answer: 1, topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
+        { type: "mc", text: "Twee wedersyds uitsluitende gebeurtenisse A en B het P(A) = 0,4 en P(B) = 0,35. P(A of B) =", options: ["0,14", "0,75", "0,05", "1"], answer: 1, topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
+        { type: "input", text: "P(A) = 0,7. Bepaal P(nie A nie).", answer: "0,3", altAnswers: ["0,3"], topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
+        { type: "mc", text: "Gebeurtenisse A en B voldoen aan P(A) = 0,5, P(B) = 0,4, P(A en B) = 0,2. Is hulle onafhanklik?", options: ["Ja, aangesien P(A)×P(B) = 0,2 = P(A en B)", "Nee, aangesien P(A en B) ≠ 0", "Kan nie bepaal word nie", "Ja, alle gebeurtenisse is onafhanklik"], answer: 0, topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
         { type: "mc", text: "In 'n Venn-diagram, 40 mense in totaal, n(S) = 22, n(T) = 20, n(S en T) = 8. Hoeveel is in NIE S NOG T NIE?", options: ["6", "10", "34", "14"], answer: 0, topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
-        { type: "input", text: "P(reën) = 0.3 op elk van 2 onafhanklike dae. Bepaal P(reën op albei dae).", answer: "0.09", altAnswers: ["0,09", "9/100"], topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
+        { type: "input", text: "P(reën) = 0,3 op elk van 2 onafhanklike dae. Bepaal P(reën op albei dae).", answer: "0,09", altAnswers: ["0,09", "9/100"], topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
         { type: "input", text: "In 'n opname onder 50 leerders, bestudeer 28 Wiskunde (M), 24 Fisiese Wetenskappe (P), en 10 bestudeer geen van die vakke nie. Hoeveel leerders bestudeer BEIDE M en P?", answer: "12", topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" },
-        { type: "input", text: "P(A) = x, P(B) = 2x, en A en B is wedersyds uitsluitend met P(A of B) = 0.6. Bepaal x.", answer: "0.2", altAnswers: ["0,2", "1/5"], topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" }
+        { type: "input", text: "P(A) = x, P(B) = 2x, en A en B is wedersyds uitsluitend met P(A of B) = 0,6. Bepaal x.", answer: "0,2", altAnswers: ["0,2", "1/5"], topic: "Hersiening: waarskynlikheidsidentiteite & Venn-diagramme" }
       ]
     },
     {
@@ -486,7 +486,7 @@ MathMagician.registerChapter(10, {
       2: { a: "STATISTICS: S×3,T×3,A×1,I×2,C×1 → 10!/(3!3!2!)=50400", b: "Die twee S'e aan die punte is identies, dus is daar 1 manier om hulle te plaas. Rangskik die ander 8 letters (S×1, T×3, A×1, I×2, C×1): 8!/(3!2!) = 3360" },
       3: { a: "₁₄C₅=2002", b: "₈C₃×₆C₂=56×15=840", c: "P(4V1M)+P(5V)=(₆C₄×₈C₁+₆C₅)/2002=(15×8+6)/2002=126/2002=9/143" },
       4: { a: "7!=5040", b: "Hanteer PR as 'n eenheid: 6! rangskikkings × 2(PR of RP)=1440", c: "Vokale:O,U=2; P(begin met vokaal)=2×6!/7!=2/7" },
-      5: { a: "P(sport) = 120/200 = 0.6", b: "P(instrument | sport) = n(sport en instrument)/n(sport) = 38/120 = 19/60 ≈ 0.3167", c: "P(sport en instrument) = 38/200 = 0.19", d: "P(sport)×P(instrument) = 0.6 × (60/200) = 0.6 × 0.3 = 0.18. Dit is NIE gelyk aan P(sport en instrument) = 0.19 NIE, dus is die gebeurtenisse NIE onafhanklik NIE (hulle is afhanklik)." },
+      5: { a: "P(sport) = 120/200 = 0,6", b: "P(instrument | sport) = n(sport en instrument)/n(sport) = 38/120 = 19/60 ≈ 0,3167", c: "P(sport en instrument) = 38/200 = 0,19", d: "P(sport)×P(instrument) = 0,6 × (60/200) = 0,6 × 0,3 = 0,18. Dit is NIE gelyk aan P(sport en instrument) = 0,19 NIE, dus is die gebeurtenisse NIE onafhanklik NIE (hulle is afhanklik)." },
       6: { a: "11 letters met M, A en T elk twee keer: 11!/(2! 2! 2!) = 4 989 600", b: "Plaas M aan albei kante; rangskik die ander 9 letters (A en T twee keer): 9!/(2! 2!) = 90 720. P = 90 720/4 989 600 = 1/55 ≈ 0,018", c: "P(A en B) = 0,4 × 0,3 = 0,12; P(A of B) = 0,4 + 0,3 − 0,12 = 0,58", d: "9 × 9 × 8 × 7 = 4 536" }
     }
   }

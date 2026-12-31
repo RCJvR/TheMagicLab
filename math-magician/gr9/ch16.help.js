@@ -15,7 +15,7 @@ MMHelp.add(9, 16, {
     ["K","m4:2","180°: (x ; y) → (−x ; −y).","180°: (x ; y) → (−x ; −y).",["(2 ; 5) → (−2 ; −5)"],["(2 ; 5) → (−2 ; −5)"]],
     ["K","m4:0","Multiply both coordinates by 2.","Vermenigvuldig albei koördinate met 2.",["(3 × 2 ; −4 × 2) = (6 ; −8)"],["(3 × 2 ; −4 × 2) = (6 ; −8)"]],
     ["R","i:81","Area grows by the square of the scale factor.","Oppervlakte groei met die kwadraat van die skaalfaktor.",["3² = 9","9 × 9 = 81 cm²"],["3² = 9","9 × 9 = 81 cm²"]],
-    ["K","m4:1","Perimeter is a length.","Omtrek is 'n lengte.",["Lengths × 0.5, so the perimeter × 0.5."],["Lengtes × 0,5, dus die omtrek × 0,5."]],
+    ["K","m4:1","Perimeter is a length.","Omtrek is 'n lengte.",["Lengths × 0,5, so the perimeter × 0,5."],["Lengtes × 0,5, dus die omtrek × 0,5."]],
     ["C","i:15","90° clockwise: (x ; y) → (y ; −x).","90° kloksgewys: (x ; y) → (y ; −x).",["(−2 ; 5) → (5 ; 2)","× 3 → (15 ; 6) → x = 15"],["(−2 ; 5) → (5 ; 2)","× 3 → (15 ; 6) → x = 15"]],
     ["C","i:20","Divide by the area factor.","Deel deur die oppervlaktefaktor.",["Area factor = 4² = 16","320 ÷ 16 = 20 cm²"],["Oppervlaktefaktor = 4² = 16","320 ÷ 16 = 20 cm²"]],
     ["P","i:-5-2","Do the steps in order.","Doen die stappe in volgorde.",["90° clockwise: (x ; y) → (y ; −x): (2 ; 5) → (5 ; −2)","Reflect in the y-axis: (5 ; −2) → (−5 ; −2)"],["90° kloksgewys: (x ; y) → (y ; −x): (2 ; 5) → (5 ; −2)","Weerkaats in die y-as: (5 ; −2) → (−5 ; −2)"]]

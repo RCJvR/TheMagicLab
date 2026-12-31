@@ -209,7 +209,7 @@ icosahedron     triangles      20   12   30</div>
         {"type": "input", "text": "How many vertices does an octahedron have?", "answer": "6", "topic": "Platonic solids, spheres and cylinders"},
         {"type": "input", "text": "A polyhedron has 12 faces and 20 vertices. Use Euler's formula to find the number of edges.", "answer": "30", "topic": "Platonic solids, spheres and cylinders"},
         {"type": "mc", "text": "The faces of a dodecahedron are:", "options": ["triangles", "pentagons", "squares", "hexagons"], "answer": 1, "topic": "Platonic solids, spheres and cylinders"},
-        {"type": "input", "text": "The net of a cylinder with radius 7 cm has a rectangle. How long is the rectangle, to 2 decimal places? (cm)", "answer": "43.98", "altAnswers": ["43,98"], "topic": "Platonic solids, spheres and cylinders"},
+        {"type": "input", "text": "The net of a cylinder with radius 7 cm has a rectangle. How long is the rectangle, to 2 decimal places? (cm)", "answer": "43,98", "altAnswers": ["43,98"], "topic": "Platonic solids, spheres and cylinders"},
       ]
     },
     {

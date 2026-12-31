@@ -224,7 +224,7 @@ MathMagician.registerChapter(1, {
               <strong>Decay:</strong> <span class="math">A = P(1 − r)ⁿ</span><br>
               <strong>Finding n:</strong> Use trial and improvement or logarithms (introduced in Grade 12).<br>
               Example: At what rate does R5 000 grow to R8 000 in 8 years (compound)?<br>
-              <span class="math">8000 = 5000(1+r)⁸ → (1+r)⁸ = 1.6 → r = 1.6^(1/8) − 1 ≈ 6.05%</span>
+              <span class="math">8000 = 5000(1+r)⁸ → (1+r)⁸ = 1,6 → r = 1,6^(1/8) − 1 ≈ 6,05%</span>
             </p>
           </div>
 

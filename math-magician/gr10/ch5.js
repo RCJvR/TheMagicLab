@@ -369,7 +369,7 @@ MathMagician.registerChapter(5, {
             <p>
               From a point 20 m from the base of a tree, the angle of elevation to the top is 35°. Find the height of the tree.<br>
               <span class="math">tan 35° = height / 20</span><br>
-              <span class="math">height = 20 × tan 35° ≈ 20 × 0.7002 ≈ 14.0 m</span>
+              <span class="math">height = 20 × tan 35° ≈ 20 × 0,7002 ≈ 14,0 m</span>
             </p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":260,"h":190,"pts":{"O":[0,0],"B":[20,0],"T":[20,14]},"poly":[["O","B","T","fl"]],"seg":[["O","B","ln",null,"20 m"],["B","T","ln",null,"h"],["O","T","ac"]],"ra":[["O","B","T"]],"ang":[["B","O","T","35°","gn",26]],"nolab":["O","B","T"],"cap":"h = 20 tan 35°"}'></div>
@@ -380,8 +380,8 @@ MathMagician.registerChapter(5, {
             <p>
               A ladder leans against a wall, reaching 8 m up, making a 60° angle with the ground. How far is the foot of the ladder from the wall?<br>
               <span class="math">cos 60° = distance / length</span> — but we need the ladder's length first.<br>
-              <span class="math">sin 60° = 8/length → length = 8/sin 60° ≈ 9.24 m</span><br>
-              <span class="math">distance = length × cos 60° ≈ 9.24 × 0.5 ≈ 4.62 m</span>
+              <span class="math">sin 60° = 8/length → length = 8/sin 60° ≈ 9,24 m</span><br>
+              <span class="math">distance = length × cos 60° ≈ 9,24 × 0,5 ≈ 4,62 m</span>
             </p>
           </div>
 <div class="mf-fig" data-fig='{"t":"geo","w":220,"h":220,"pts":{"F":[0,0],"W":[4.62,0],"T":[4.62,8]},"poly":[["F","W","T","fl"]],"seg":[["F","W","ln",null,"d"],["W","T","ln",null,"8 m"],["F","T","ac"]],"ra":[["F","W","T"]],"ang":[["W","F","T","60°","gn",22]],"nolab":["F","W","T"],"cap":"8 / sin 60° gives the ladder; × cos 60° gives d"}'></div>
@@ -401,7 +401,7 @@ MathMagician.registerChapter(5, {
         {
           type: "input",
           text: "From a point 15 m from a building's base, the angle of elevation to the top is 40°. Find the height (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":210,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[15,0],\"C\":[15,12.59]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,\"15 m\"],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"40°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "12.59",
+          answer: "12,59",
           altAnswers: ["12.6"],
           topic: "Solving right-angled triangles"
         },
@@ -415,7 +415,7 @@ MathMagician.registerChapter(5, {
         {
           type: "input",
           text: "A ladder 5 m long leans against a wall, making a 70° angle with the ground. How high up the wall does it reach (2 d.p.)?<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":180,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[1.71,0],\"C\":[1.71,4.7]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"5 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"70°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "4.70",
+          answer: "4,70",
           altAnswers: ["4.7"],
           topic: "Solving right-angled triangles"
         },
@@ -429,18 +429,18 @@ MathMagician.registerChapter(5, {
         {
           type: "input",
           text: "A kite string is 30 m long and makes an angle of 50° with the horizontal ground. Find the kite's height above the ground (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":220,\"h\":230,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[19.28,0],\"C\":[19.28,22.98]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,null],[\"A\",\"C\",\"ac\",null,\"30 m\"]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"50°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>",
-          answer: "22.98",
+          answer: "22,98",
           altAnswers: ["22.99", "23.0", "23"],
           topic: "Solving right-angled triangles"
         },
         {
           type: "input",
           text: "From point A, the angle of elevation to the top of a tower is 30°. From point B, 20 m closer to the tower on the same straight line, the angle of elevation is 50°. Find the height of the tower (2 d.p.).<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":190,\"pad\":26,\"pts\":{\"A\":[0,0],\"B\":[20,0],\"F\":[38.79,0],\"T\":[38.79,22.4]},\"seg\":[[\"A\",\"B\",\"ln\",null,\"20 m\"],[\"B\",\"F\"],[\"F\",\"T\"],[\"A\",\"T\",\"ac\"],[\"B\",\"T\",\"ac\"]],\"ra\":[[\"B\",\"F\",\"T\"]],\"ang\":[[\"F\",\"A\",\"T\",\"30°\",\"gn\",34],[\"F\",\"B\",\"T\",\"50°\",\"or\",24]],\"nolab\":[\"F\",\"T\"],\"lab\":{\"A\":\"sw\",\"B\":\"s\"}}'></div>",
-          answer: "22.40",
+          answer: "22,40",
           altAnswers: ["22.4"],
           topic: "Solving right-angled triangles"
         },
-        { type: "input", text: "A ladder makes an angle of 65° with the ground and reaches 6 m up a vertical wall. How long is the ladder, to 2 decimal places? (m)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.8,0],\"C\":[2.8,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"6 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"65°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>", answer: "6.62", altAnswers: ["6,62"], topic: "Solving right-angled triangles" }
+        { type: "input", text: "A ladder makes an angle of 65° with the ground and reaches 6 m up a vertical wall. How long is the ladder, to 2 decimal places? (m)<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":190,\"h\":240,\"pad\":34,\"pts\":{\"A\":[0,0],\"B\":[2.8,0],\"C\":[2.8,6]},\"poly\":[[\"A\",\"B\",\"C\",\"fl\"]],\"seg\":[[\"A\",\"B\",\"ln\",null,null],[\"B\",\"C\",\"ln\",null,\"6 m\"],[\"A\",\"C\",\"ac\",null,null]],\"ra\":[[\"A\",\"B\",\"C\"]],\"ang\":[[\"B\",\"A\",\"C\",\"65°\",\"gn\",24]],\"nolab\":[\"A\",\"B\",\"C\"]}'></div>", answer: "6,62", altAnswers: ["6,62"], topic: "Solving right-angled triangles" }
       ]
     },
     {
@@ -514,8 +514,8 @@ MathMagician.registerChapter(5, {
         },
         {
           type: "mc",
-          text: "Using the identity, if sin θ = 0.6, then cos²θ =",
-          options: ["0.64", "0.36", "0.4", "0.8"],
+          text: "Using the identity, if sin θ = 0,6, then cos²θ =",
+          options: ["0,64", "0,36", "0,4", "0,8"],
           answer: 0,
           topic: "Reciprocal ratios & trig identities"
         },
@@ -596,7 +596,7 @@ MathMagician.registerChapter(5, {
       1: {
         a: "AC = √(100−36) = 8",
         b: "sin A = 6/10 = 3/5; cos A = 8/10 = 4/5; tan A = 6/8 = 3/4",
-        c: "A = sin⁻¹(0.6) ≈ 37°"
+        c: "A = sin⁻¹(0,6) ≈ 37°"
       },
       2: {
         a: "(√3/2)(√3/2)−(1/2)(1/2) = 3/4−1/4 = 1/2",

@@ -62,8 +62,8 @@ function buildICS(entries: any[], anchorDateStr: string | null): string {
   const stamp = `${stampNow.getUTCFullYear()}${icsPad2(stampNow.getUTCMonth() + 1)}${icsPad2(stampNow.getUTCDate())}T${icsPad2(stampNow.getUTCHours())}${icsPad2(stampNow.getUTCMinutes())}${icsPad2(stampNow.getUTCSeconds())}Z`;
 
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Magic Lab//Time Turner//EN', 'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH', 'X-WR-CALNAME:Time Turner plan', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Magic Lab//Weekly Planner//EN', 'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH', 'X-WR-CALNAME:Weekly plan', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
   ];
 
   function pushEvent(uid: string, startDate: Date, endDate: Date, sh: number, sm: number, eh: number, em: number, title: string, catLabel: string, rrule: string | null, reminder: boolean) {

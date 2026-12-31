@@ -148,7 +148,7 @@ MathMagician.registerChapter(20, {
         {"type": "mc", "text": "Wat is die gradiënt van y = 5 − 2x?", "options": ["5", "−2", "2", "−5"], "answer": 1, "topic": "Die vergelyking van 'n reguit lyn"},
         {"type": "mc", "text": "'n Lyn deur (0 ; 2) en (3 ; 8) het vergelyking:", "options": ["y = 3x + 2", "y = 2x + 3", "y = 6x + 2", "y = 2x + 2"], "answer": 3, "topic": "Die vergelyking van 'n reguit lyn"},
         {"type": "mc", "text": "'n Lyn met gradiënt 2 gaan deur (3 ; 1). Sy vergelyking is:", "options": ["y = 2x + 1", "y = 2x − 1", "y = 2x − 5", "y = 2x + 5"], "answer": 2, "topic": "Die vergelyking van 'n reguit lyn"},
-        { type: "input", text: "'n Reguit lyn gaan deur (2 ; 7) en (6 ; 15). Waar sny dit die x-as? Gee die x-waarde.", answer: "-1.5", altAnswers: ["-1,5","-3/2"], topic: "Die vergelyking van 'n reguit lyn" }
+        { type: "input", text: "'n Reguit lyn gaan deur (2 ; 7) en (6 ; 15). Waar sny dit die x-as? Gee die x-waarde.", answer: "-1,5", altAnswers: ["-1,5","-3/2"], topic: "Die vergelyking van 'n reguit lyn" }
       ]
     },
     {
@@ -170,7 +170,7 @@ MathMagician.registerChapter(20, {
         {"type": "mc", "text": "'n Grafiek daal, bereik 'n laagste punt en styg dan. Die laagste punt is 'n:", "options": ["maksimum", "minimum", "y-afsnit", "gradiënt"], "answer": 1, "topic": "Hfst 20 Eksamenfokus"},
         {"type": "input", "text": "Wat is die gradiënt van 'n horisontale lyn?", "answer": "0", "topic": "Hfst 20 Eksamenfokus"},
         {"type": "input", "text": "y = 2x + c gaan deur (1 ; 7). Bepaal c.", "answer": "5", "topic": "Hfst 20 Eksamenfokus"},
-        { type: "input", text: "Tom stap van die huis af teen 4 km/h. Een uur later vertrek Sam van dieselfde huis af op 'n fiets teen 12 km/h, langs dieselfde pad.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"free\":true,\"w\":300,\"h\":200,\"view\":[0,0,3,12],\"pad\":28,\"axes\":{\"x\":\"h\",\"y\":\"km\",\"o\":false,\"tx\":0.5,\"ty\":2},\"fn\":[{\"f\":\"4*x\",\"dom\":[0,3],\"lab\":[2.6,9,\"Tom\"]},{\"f\":\"12*(x-1)\",\"c\":\"hl\",\"dom\":[1,2],\"lab\":[1.45,10,\"Sam\"]}]}'></div>Hoeveel uur nadat Tom vertrek het, haal Sam hom in?", answer: "1.5", altAnswers: ["1,5","3/2"], topic: "Hfst 20 Eksamenfokus" }
+        { type: "input", text: "Tom stap van die huis af teen 4 km/h. Een uur later vertrek Sam van dieselfde huis af op 'n fiets teen 12 km/h, langs dieselfde pad.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"free\":true,\"w\":300,\"h\":200,\"view\":[0,0,3,12],\"pad\":28,\"axes\":{\"x\":\"h\",\"y\":\"km\",\"o\":false,\"tx\":0.5,\"ty\":2},\"fn\":[{\"f\":\"4*x\",\"dom\":[0,3],\"lab\":[2.6,9,\"Tom\"]},{\"f\":\"12*(x-1)\",\"c\":\"hl\",\"dom\":[1,2],\"lab\":[1.45,10,\"Sam\"]}]}'></div>Hoeveel uur nadat Tom vertrek het, haal Sam hom in?", answer: "1,5", altAnswers: ["1,5","3/2"], topic: "Hfst 20 Eksamenfokus" }
       ]
     },
   ],

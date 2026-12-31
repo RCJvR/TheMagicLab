@@ -595,7 +595,7 @@ S — Subtraction }</div>
             <strong>Discount:</strong> reduction off the original price.<br>
             <span class="math">Discount amount = % × Original price</span><br><br>
             <strong>VAT (15% in SA):</strong> tax added to prices.<br>
-            <span class="math">Price incl. VAT = Price × 1.15</span><br><br>
+            <span class="math">Price incl. VAT = Price × 1,15</span><br><br>
             <strong>Simple Interest:</strong> <span class="math">I = P × r × t</span><br>
             where P = principal, r = rate (as decimal), t = time in years.
           </p>
@@ -604,12 +604,12 @@ S — Subtraction }</div>
           <div class="example-box-title">✏️ Worked example — VAT and discount</div>
           <div class="example-step"><span class="step-num">1</span><span>A jacket costs R 600. It has a 20% discount, then 15% VAT is added. Final price?</span></div>
           <div class="example-step"><span class="step-num">2</span><span>Discount: <span class="math">20% × R600 = R120</span>. Sale price: <span class="math">R600 − R120 = R480</span></span></div>
-          <div class="example-step"><span class="step-num">3</span><span>VAT: <span class="math">R480 × 1.15 = R552</span></span></div>
+          <div class="example-step"><span class="step-num">3</span><span>VAT: <span class="math">R480 × 1,15 = R552</span></span></div>
         </div>
         <div class="example-box">
           <div class="example-box-title">✏️ Simple interest</div>
           <div class="example-step"><span class="step-num">1</span><span>Invest R 2 000 at 8% p.a. simple interest for 3 years.</span></div>
-          <div class="example-step"><span class="step-num">2</span><span><span class="math">I = 2000 × 0.08 × 3 = R480</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span><span class="math">I = 2000 × 0,08 × 3 = R480</span></span></div>
           <div class="example-step"><span class="step-num">3</span><span>Total: <span class="math">R2000 + R480 = R2480</span></span></div>
         </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>In South Africa, VAT is currently 15%. Always check exam questions specify the rate — it has changed before.</span></div>
@@ -629,13 +629,13 @@ S — Subtraction }</div>
         </div>
         <div class="def-box">
           <div class="def-box-title">📖 Exchange rates</div>
-          <p>An <strong>exchange rate</strong> tells you how many rand one unit of another currency costs, e.g. <span class="math">$1 = R18.50</span>.<br>
+          <p>An <strong>exchange rate</strong> tells you how many rand one unit of another currency costs, e.g. <span class="math">$1 = R18,50</span>.<br>
           <strong>Foreign → rand:</strong> multiply by the rate. <strong>Rand → foreign:</strong> divide by the rate.</p>
         </div>
         <div class="example-box">
           <div class="example-box-title">✏️ Worked example — exchange rates</div>
-          <div class="example-step"><span class="step-num">1</span><span>$1 = R18.50. Change R2 775 into dollars: <span class="math">2 775 ÷ 18.50 = $150</span></span></div>
-          <div class="example-step"><span class="step-num">2</span><span>£1 = R23.20. A £40 ticket in rand: <span class="math">40 × 23.20 = R928</span></span></div>
+          <div class="example-step"><span class="step-num">1</span><span>$1 = R18,50. Change R2 775 into dollars: <span class="math">2 775 ÷ 18,50 = $150</span></span></div>
+          <div class="example-step"><span class="step-num">2</span><span>£1 = R23,20. A £40 ticket in rand: <span class="math">40 × 23,20 = R928</span></span></div>
         </div>
         <div class="tip-box"><span class="tip-icon">💡</span><span>Check that your answer makes sense: one dollar costs more than one rand, so you always get FEWER dollars than the rand you paid.</span></div>
       
@@ -733,8 +733,8 @@ S — Subtraction }</div>
       { type: "input", text: "You invest R 4 000 at 6% simple interest per year. How much interest after 5 years? (R)", answer: "1200", topic: "Finance" },
       { type: "input", text: "A fridge costs R 8 000 cash. On hire purchase you pay a R 800 deposit and 12 monthly instalments of R 700. What is the total hire purchase price? (R)", answer: "9200", topic: "Finance" },
       { type: "input", text: "A bicycle costs R 3 000 cash, or a R 300 deposit plus 6 instalments of R 500 on hire purchase. How much extra does hire purchase cost? (R)", answer: "300", topic: "Finance" },
-      { type: "mc", text: "The exchange rate is $1 = R18.00. How many dollars do you get for R 900?", options: ["$50", "$882", "$918", "$16 200"], answer: 0, topic: "Finance" },
-      { type: "input", text: "€1 = R20.00. A hotel room costs €85 a night. What is that in rand? (R)", answer: "1700", topic: "Finance" },
+      { type: "mc", text: "The exchange rate is $1 = R18,00. How many dollars do you get for R 900?", options: ["$50", "$882", "$918", "$16 200"], answer: 0, topic: "Finance" },
+      { type: "input", text: "€1 = R20,00. A hotel room costs €85 a night. What is that in rand? (R)", answer: "1700", topic: "Finance" },
       { type: "mc", text: "To change rand into a foreign currency, you…", options: ["multiply by the exchange rate", "divide by the exchange rate", "add the exchange rate", "subtract the exchange rate"], answer: 1, topic: "Finance" },
     ]
   },
@@ -763,7 +763,7 @@ S — Subtraction }</div>
           <div class="example-step"><span class="step-num">✗</span><span>Ignoring BODMAS and working purely left-to-right.</span></div>
           <div class="example-step"><span class="step-num">✗</span><span>Forgetting to simplify ratios or leaving them as equivalent forms.</span></div>
           <div class="example-step"><span class="step-num">✗</span><span>Applying VAT before discount instead of discount first.</span></div>
-          <div class="example-step"><span class="step-num">✗</span><span>Using percentage as a decimal incorrectly (8% = 0.08, not 8).</span></div>
+          <div class="example-step"><span class="step-num">✗</span><span>Using percentage as a decimal incorrectly (8% = 0,08, not 8).</span></div>
         </div>
       `
     },

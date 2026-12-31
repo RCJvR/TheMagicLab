@@ -228,7 +228,7 @@ MathMagician.registerChapter(19, {
         { type: "input", text: "How many separate pieces (faces) make up the net of a triangular pyramid (tetrahedron)?", answer: "4", topic: "3D Shapes" },
         { type: "mc", text: "When checking if a net is correct, what must be true about the matching edges when folded?", options: ["Edges never need to match", "They can be any length", "They must be the same length so they meet exactly", "Only some need to match"], answer: 2, topic: "3D Shapes" },
         { type: "input", text: "A pentagonal prism has 2 pentagon ends joined by 5 rectangles. Determine its number of faces (F), vertices (V), and edges (E), and verify Euler's formula. What is E?", answer: "15", topic: "3D Shapes" },
-        { type: "input", text: "A net for a hexagonal prism is made of 2 congruent regular hexagons (combined area 41.6 cm²) and 6 congruent rectangles, each 4 cm by 10 cm. Calculate the total area of the net.", answer: "281.6", topic: "3D Shapes" },
+        { type: "input", text: "A net for a hexagonal prism is made of 2 congruent regular hexagons (combined area 41,6 cm²) and 6 congruent rectangles, each 4 cm by 10 cm. Calculate the total area of the net.", answer: "281,6", topic: "3D Shapes" },
       ]
     },
   ],

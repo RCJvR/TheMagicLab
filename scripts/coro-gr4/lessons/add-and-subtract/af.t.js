@@ -14,5 +14,5 @@ s3tag: 'Verken 3 · Lees', s3title: 'Wat Gaan Dit Sê?', s3how: 'Lees die blokke
 s3predict: '<strong>Dink eers:</strong> Hou ’n vinger op die blok, en skryf neer wat in elke veranderlike is. <strong>Kies dan.</strong>',
 reAsk: 'Wat sê die karakter?',
 reC: [['Kyk na die teken.', ['11', '65', '6 + 5'], 0, 'Die rekenaar werk 6 + 5 uit en sê die antwoord.'], ['Dit is nie ’n +-blok nie.', ['11', '65', '6 5'], 1, 'Voeg saam plak net die twee aanmekaar: 6 en 5 word 65.'], ['Die punte begin by 10.', ['10', '4', '6'], 2, '10 − 4 = 6, en punte word 6.'], ['Kyk mooi watter veranderlike in elke blokkie is.', ['11', '16', '6'], 1, '“nes 1” is in albei blokkies: 8 + 8 = 16.'], ['Eers nes 1, dan nes 2.', ['7', '11', '92'], 0, '9 − 2 = 7.']],
-reEnd: (p, n) => p === n ? 'Jy reken soos ’n rekenaar!' : p + ' van ' + n + ' reg.', reTip: 'Jy kan al hierdie programme in die Coding Cauldron bou en jou antwoorde toets.'
+reEnd: (p, n) => p === n ? 'Jy reken soos ’n rekenaar!' : p + ' van ' + n + ' reg.', reTip: 'Jy kan al hierdie programme in Blokkodering bou en jou antwoorde toets.'
 }

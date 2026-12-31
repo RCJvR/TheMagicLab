@@ -232,10 +232,10 @@ MathMagician.registerChapter(14, {
         `
       },
       questions: [
-        {"type": "input", "text": "'n Vorm is 'n reghoek van 10 cm × 4 cm met 'n halfsirkel met middellyn 4 cm op een kort sy. Bepaal sy oppervlakte tot 2 desimale plekke. (cm²)", "answer": "46.28", "altAnswers": ["46,28"], "topic": "Saamgestelde vorms"},
+        {"type": "input", "text": "'n Vorm is 'n reghoek van 10 cm × 4 cm met 'n halfsirkel met middellyn 4 cm op een kort sy. Bepaal sy oppervlakte tot 2 desimale plekke. (cm²)", "answer": "46,28", "altAnswers": ["46,28"], "topic": "Saamgestelde vorms"},
         {"type": "input", "text": "'n Tuin van 12 m × 9 m het 'n paadjie van 2 m breed rondom aan die buitekant. Wat is die oppervlakte van die paadjie? (m²)", "answer": "100", "topic": "Saamgestelde vorms"},
-        {"type": "input", "text": "'n Vierkant met sy 10 cm het 'n sirkel met radius 3 cm uitgesny. Bepaal die oorblywende oppervlakte tot 2 desimale plekke. (cm²)", "answer": "71.73", "altAnswers": ["71,73"], "topic": "Saamgestelde vorms"},
-        {"type": "input", "text": "Bepaal die omtrek van 'n halfsirkel met middellyn 10 cm, tot 2 desimale plekke. (cm)", "answer": "25.71", "altAnswers": ["25,71"], "topic": "Saamgestelde vorms"},
+        {"type": "input", "text": "'n Vierkant met sy 10 cm het 'n sirkel met radius 3 cm uitgesny. Bepaal die oorblywende oppervlakte tot 2 desimale plekke. (cm²)", "answer": "71,73", "altAnswers": ["71,73"], "topic": "Saamgestelde vorms"},
+        {"type": "input", "text": "Bepaal die omtrek van 'n halfsirkel met middellyn 10 cm, tot 2 desimale plekke. (cm)", "answer": "25,71", "altAnswers": ["25,71"], "topic": "Saamgestelde vorms"},
         {"type": "input", "text": "'n L-vorm bestaan uit 'n reghoek van 6 × 2 en 'n reghoek van 2 × 4 wat sonder oorvleueling aanmekaar is. Wat is sy oppervlakte? (cm²)", "answer": "20", "topic": "Saamgestelde vorms"},
         {"type": "mc", "text": "Wanneer jy die omtrek van 'n saamgestelde vorm bepaal, sluit jy in:", "options": ["elke rand van elke deel", "net die buiterande", "net die geboë rande", "die binnerande twee keer"], "answer": 1, "topic": "Saamgestelde vorms"},
         { type: "input", text: "'n Atletiekbaan het twee reguit kante van 80 m en 'n halfsirkel met 'n middellyn van 60 m aan elke kant.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":300,\"h\":160,\"pts\":{\"A\":[0,0],\"B\":[80,0],\"C\":[80,60],\"D\":[0,60],\"M\":[0,30],\"N\":[80,30]},\"seg\":[[\"A\",\"B\",null,null,\"80 m\"],[\"D\",\"C\"],[\"B\",\"C\",\"mu dash\",null,\"60 m\"]],\"arc\":[[\"M\",30,90,270,\"ac\"],[\"N\",30,-90,90,\"ac\"]],\"nolab\":[\"A\",\"B\",\"C\",\"D\",\"M\",\"N\"]}'></div>Wat is die lengte van die binnekant van die baan, tot die naaste meter? (Gebruik π = 3,14)", answer: "348", topic: "Saamgestelde vorms" }
@@ -276,7 +276,7 @@ MathMagician.registerChapter(14, {
         {"type": "input", "text": "Die sye van 'n vierkant word verdubbel. Hoeveel keer neem sy oppervlakte toe?", "answer": "4", "topic": "Afmetings en eenhede verander"},
         {"type": "input", "text": "Die sye van 'n driehoek word verdriedubbel. Hoeveel keer neem sy omtrek toe?", "answer": "3", "topic": "Afmetings en eenhede verander"},
         {"type": "input", "text": "Herlei 3 m² na cm².", "answer": "30000", "topic": "Afmetings en eenhede verander"},
-        {"type": "input", "text": "Herlei 450 mm² na cm².", "answer": "4.5", "altAnswers": ["4,5"], "topic": "Afmetings en eenhede verander"},
+        {"type": "input", "text": "Herlei 450 mm² na cm².", "answer": "4,5", "altAnswers": ["4,5"], "topic": "Afmetings en eenhede verander"},
         {"type": "input", "text": "'n Reghoek het 'n oppervlakte van 24 cm². Elke sy word gehalveer. Wat is die nuwe oppervlakte? (cm²)", "answer": "6", "topic": "Afmetings en eenhede verander"},
         {"type": "mc", "text": "1 km² is gelyk aan:", "options": ["1 000 m²", "10 000 m²", "100 000 m²", "1 000 000 m²"], "answer": 3, "topic": "Afmetings en eenhede verander"},
         { type: "input", text: "'n Reghoek se lengte word met 20% vermeerder en sy breedte met 20% verminder. Met watter persentasie verander sy oppervlakte? (Gee 'n negatiewe getal vir 'n afname.)", answer: "-4", topic: "Afmetings en eenhede verander" }
@@ -297,7 +297,7 @@ MathMagician.registerChapter(14, {
       },
       questions: [
         {"type": "input", "text": "'n Trapesium het parallelle sye van 6 cm en 10 cm en 'n hoogte van 5 cm. Wat is sy oppervlakte? (cm²)", "answer": "40", "topic": "Hfst 14 Eksamenfokus"},
-        {"type": "input", "text": "Bepaal die oppervlakte van 'n sirkel met middellyn 14 cm, tot 2 desimale plekke. (cm²)", "answer": "153.94", "altAnswers": ["153,94"], "topic": "Hfst 14 Eksamenfokus"},
+        {"type": "input", "text": "Bepaal die oppervlakte van 'n sirkel met middellyn 14 cm, tot 2 desimale plekke. (cm²)", "answer": "153,94", "altAnswers": ["153,94"], "topic": "Hfst 14 Eksamenfokus"},
         {"type": "input", "text": "'n Reghoek het 'n omtrek van 36 cm en 'n lengte van 11 cm. Wat is sy oppervlakte? (cm²)", "answer": "77", "topic": "Hfst 14 Eksamenfokus"},
         {"type": "input", "text": "'n Sirkel het 'n omtrek van 31,4 cm. Gebruik π = 3,14 om sy radius te bepaal. (cm)", "answer": "5", "topic": "Hfst 14 Eksamenfokus"},
         {"type": "input", "text": "'n Parallelogram het basis 9 cm en loodregte hoogte 4 cm. Wat is sy oppervlakte? (cm²)", "answer": "36", "topic": "Hfst 14 Eksamenfokus"},

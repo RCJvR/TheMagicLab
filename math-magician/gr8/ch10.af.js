@@ -465,8 +465,8 @@ MathMagician.registerChapter(10, {
           <div class="example-box">
             <div class="example-box-title">✏️ Onbekende sye vind</div>
             <div class="example-step"><span class="step-num">1</span><span>△ABC ∼ △DEF. AB = 6, DE = 9, BC = 8. Vind EF.</span></div>
-            <div class="example-step"><span class="step-num">2</span><span>Skaalfaktor: <span class="math">k = 9/6 = 1.5</span></span></div>
-            <div class="example-step"><span class="step-num">3</span><span><span class="math">EF = BC × k = 8 × 1.5 = 12</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span>Skaalfaktor: <span class="math">k = 9/6 = 1,5</span></span></div>
+            <div class="example-step"><span class="step-num">3</span><span><span class="math">EF = BC × k = 8 × 1,5 = 12</span></span></div>
           </div>
           <div class="example-box">
             <div class="example-box-title">✏️ Van oppervlaktes terug na sye</div>
@@ -539,7 +539,7 @@ MathMagician.registerChapter(10, {
         `
       },
       questions: [
-        { type: "input", text: "△ABC ∼ △DEF met skaalfaktor 2.5. As AB = 4 cm, vind DE in cm.", answer: "10", topic: "Gelykvormigheid" },
+        { type: "input", text: "△ABC ∼ △DEF met skaalfaktor 2,5. As AB = 4 cm, vind DE in cm.", answer: "10", topic: "Gelykvormigheid" },
         { type: "mc", text: "Twee gelykvormige driehoeke het ooreenstemmende sye in verhouding 3:5. Wat is die verhouding van hul oppervlaktes?", options: ["3:5", "6:10", "9:25", "27:125"], answer: 2, topic: "Gelykvormigheid" },
         { type: "input", text: "△PQR ∼ △XYZ. PQ = 8, XY = 12, QR = 10. Vind YZ.", answer: "15", topic: "Gelykvormigheid" },
         { type: "mc", text: "Wat is die minimum voorwaarde om te bewys twee driehoeke is gelykvormig?", options: ["SSS", "Twee pare gelyke hoeke (HH)", "SHS", "Een paar gelyke sye"], answer: 1, topic: "Gelykvormigheid" },
@@ -660,9 +660,9 @@ MathMagician.registerChapter(10, {
           { num: "Q5a", ans: "SSS", note: "Sy-Sy-Sy" },
           { num: "Q5b", ans: "RSS", note: "Regte hoek-Skuinssy-Sy" },
           { num: "Q5c", ans: "SHS", note: "Sy-Hoek-Sy (ingeslote hoek)" },
-          { num: "Q6a", ans: "k = 5/3 ≈ 1.667", note: "PQ/AB = 10/6 = 5/3" },
+          { num: "Q6a", ans: "k = 5/3 ≈ 1,667", note: "PQ/AB = 10/6 = 5/3" },
           { num: "Q6b", ans: "QR = 15 cm; PR = 20 cm", note: "QR=9×(5/3)=15; PR=12×(5/3)=20" },
-          { num: "Q6c", ans: "Oppervlakte △PQR ≈ 66.7 cm²", note: "Oppervlakteverhouding=k²=25/9; 24×25/9≈66.7" },
+          { num: "Q6c", ans: "Oppervlakte △PQR ≈ 66,7 cm²", note: "Oppervlakteverhouding=k²=25/9; 24×25/9≈66,7" },
         ]
       },
     ]

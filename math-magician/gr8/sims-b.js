@@ -518,7 +518,7 @@
 
   /* 1202 Adding and subtracting decimals: line up the commas */
   S.add(1202, {
-    en: { title: 'Line Up the Decimal Points', how: 'Write the numbers under each other with the decimal points in one column. Fill empty places with zeros, then add or subtract as with whole numbers.', newp: 'New sum', zeros: 'Fill the empty places with zeros', calc: 'Calculate column by column' },
+    en: { title: 'Line Up the Decimal Points', how: 'Write the numbers under each other with the decimal commas in one column. Fill empty places with zeros, then add or subtract as with whole numbers.', newp: 'New sum', zeros: 'Fill the empty places with zeros', calc: 'Calculate column by column' },
     af: { title: 'Desimale kommas onder mekaar', how: 'Skryf die getalle onder mekaar met die desimale kommas in een kolom. Vul leë plekke met nulle en tel dan op of trek af soos met heelgetalle.', newp: 'Nuwe som', zeros: 'Vul die leë plekke met nulle', calc: 'Bereken kolom vir kolom' },
     build(root, L, U) {
       root.innerHTML = `<div class="g8-row"><span class="g8-val" style="font-size:20px" data-k="q"></span><button class="g8-btn ghost" data-k="new">${L.newp}</button></div>

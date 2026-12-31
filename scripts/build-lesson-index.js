@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const { setCatalogSection } = require('./lesson-catalog-file');
 const STRANDS = { life: 'Life & Living', matter: 'Matter & Materials', energy: 'Energy & Change', earth: 'Planet Earth & Beyond', physics: 'Physics', chemistry: 'Chemistry',
                   design: 'Design Skills', structures: 'Structures', systems: 'Systems & Control', mechanical: 'Mechanical Systems', electrical: 'Electrical Systems', processing: 'Processing' };
-for (const [dir, global, title, prefix] of [['science-sage', 'SS_LESSON_INDEX', 'Science Sage', 'ss'], ['tech-tower', 'TT_LESSON_INDEX', 'Tech Tower', 'tt']]) {
+for (const [dir, global, title, prefix] of [['science-sage', 'SS_LESSON_INDEX', 'Science', 'ss'], ['tech-tower', 'TT_LESSON_INDEX', 'Technology', 'tt']]) {
 const R = path.join(__dirname, '..', dir) + '/';
 const html = fs.readFileSync(R + 'index.html', 'utf8');
 const out = {};
@@ -25,7 +25,7 @@ for (const g of fs.readdirSync(R).filter(d => /^gr\d+$/.test(d))) for (const str
   if (!/\.html$/.test(f) || /\.af\.html$/.test(f)) continue;
   const k = strand + '/' + f.replace(/\.html$/, ''), gn = g.slice(2);
   out[gn] = out[gn] || {};
-  if (!out[gn][k]) { const t = fs.readFileSync(R + g + '/' + strand + '/' + f, 'utf8').match(/<title>([^<]*)<\/title>/); out[gn][k] = t ? decode(t[1]).replace(/\s*[·|—–-]\s*(Science Sage|Tech Tower|The Tech Tower|The Magic Lab).*$/i, '') : k; console.log('not on home page:', gn, k, '→', out[gn][k]); }
+  if (!out[gn][k]) { const t = fs.readFileSync(R + g + '/' + strand + '/' + f, 'utf8').match(/<title>([^<]*)<\/title>/); out[gn][k] = t ? decode(t[1]).replace(/\s*[·|—–-]\s*The Magic Lab.*$/i, '') : k; console.log('not on home page:', gn, k, '→', out[gn][k]); }
 }
 const body = Object.entries(out).map(([g, m]) => `  ${g}: {\n` + Object.entries(m).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n  }').join(',\n');
 fs.writeFileSync(R + 'lesson-index.js', `/* ${title} lesson names by grade: "strand/file" → English name.\n   Generated from the ${title} home page by scripts/build-lesson-index.js; used by the teacher dashboard. */\nwindow.${global} = {\n${body}\n};\n`);

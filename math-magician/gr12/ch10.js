@@ -295,9 +295,9 @@ MathMagician.registerChapter(10, {
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Venn Diagram / Addition Rule Calculator</div>
             <p style="margin-bottom:8px;color:rgba(221,225,240,0.70);font-size:13px;">Enter P(A), P(B) and P(A and B) — compute P(A or B), P(not A), and test independence.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g12c10t3a" type="number" value="0.6" step="0.01" min="0" max="1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g12c10t3a" type="number" value="0,6" step="0.01" min="0" max="1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g12c10t3b" type="number" value="0.4" step="0.01" min="0" max="1" style="width:75px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A and B)</div><input id="g12c10t3ab" type="number" value="0.2" step="0.01" min="0" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+              <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A and B)</div><input id="g12c10t3ab" type="number" value="0,2" step="0.01" min="0" max="1" style="width:80px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g12c10t3Btn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Analyse</button>
             </div>
             <div id="g12c10t3Out" style="font-size:14px;line-height:2.2;color:rgba(221,225,240,0.85);min-height:24px;"></div>
@@ -328,14 +328,14 @@ MathMagician.registerChapter(10, {
         `
       },
       questions: [
-        { type: "mc", text: "P(A) = 0.5, P(B) = 0.3, P(A and B) = 0.1. Find P(A or B).", options: ["0.8", "0.7", "0.9", "0.6"], answer: 1, topic: "Revision: probability identities & Venn diagrams" },
-        { type: "mc", text: "Two mutually exclusive events A and B have P(A) = 0.4 and P(B) = 0.35. P(A or B) =", options: ["0.14", "0.75", "0.05", "1"], answer: 1, topic: "Revision: probability identities & Venn diagrams" },
-        { type: "input", text: "P(A) = 0.7. Find P(not A).", answer: "0.3", altAnswers: ["0,3"], topic: "Revision: probability identities & Venn diagrams" },
-        { type: "mc", text: "Events A and B satisfy P(A) = 0.5, P(B) = 0.4, P(A and B) = 0.2. Are they independent?", options: ["Yes, since P(A)×P(B) = 0.2 = P(A and B)", "No, since P(A and B) ≠ 0", "Cannot be determined", "Yes, all events are independent"], answer: 0, topic: "Revision: probability identities & Venn diagrams" },
+        { type: "mc", text: "P(A) = 0,5, P(B) = 0,3, P(A and B) = 0,1. Find P(A or B).", options: ["0,8", "0,7", "0,9", "0,6"], answer: 1, topic: "Revision: probability identities & Venn diagrams" },
+        { type: "mc", text: "Two mutually exclusive events A and B have P(A) = 0,4 and P(B) = 0,35. P(A or B) =", options: ["0,14", "0,75", "0,05", "1"], answer: 1, topic: "Revision: probability identities & Venn diagrams" },
+        { type: "input", text: "P(A) = 0,7. Find P(not A).", answer: "0,3", altAnswers: ["0,3"], topic: "Revision: probability identities & Venn diagrams" },
+        { type: "mc", text: "Events A and B satisfy P(A) = 0,5, P(B) = 0,4, P(A and B) = 0,2. Are they independent?", options: ["Yes, since P(A)×P(B) = 0,2 = P(A and B)", "No, since P(A and B) ≠ 0", "Cannot be determined", "Yes, all events are independent"], answer: 0, topic: "Revision: probability identities & Venn diagrams" },
         { type: "mc", text: "In a Venn diagram, 40 people total, n(S) = 22, n(T) = 20, n(S and T) = 8. How many are in NEITHER S nor T?", options: ["6", "10", "34", "14"], answer: 0, topic: "Revision: probability identities & Venn diagrams" },
-        { type: "input", text: "P(rain) = 0.3 on each of 2 independent days. Find P(rain on both days).", answer: "0.09", altAnswers: ["0,09", "9/100"], topic: "Revision: probability identities & Venn diagrams" },
+        { type: "input", text: "P(rain) = 0,3 on each of 2 independent days. Find P(rain on both days).", answer: "0,09", altAnswers: ["0,09", "9/100"], topic: "Revision: probability identities & Venn diagrams" },
         { type: "input", text: "In a survey of 50 learners, 28 study Mathematics (M), 24 study Physical Sciences (P), and 10 study neither subject. How many learners study BOTH M and P?", answer: "12", topic: "Revision: probability identities & Venn diagrams" },
-        { type: "input", text: "P(A) = x, P(B) = 2x, and A and B are mutually exclusive with P(A or B) = 0.6. Determine x.", answer: "0.2", altAnswers: ["0,2", "1/5"], topic: "Revision: probability identities & Venn diagrams" }
+        { type: "input", text: "P(A) = x, P(B) = 2x, and A and B are mutually exclusive with P(A or B) = 0,6. Determine x.", answer: "0,2", altAnswers: ["0,2", "1/5"], topic: "Revision: probability identities & Venn diagrams" }
       ]
     },
     {
@@ -486,7 +486,7 @@ MathMagician.registerChapter(10, {
       2: { a: "STATISTICS: S×3,T×3,A×1,I×2,C×1 → 10!/(3!3!2!)=50400", b: "The two S's at the ends are identical, so there is 1 way to place them. Arrange the other 8 letters (S×1, T×3, A×1, I×2, C×1): 8!/(3!2!) = 3360" },
       3: { a: "₁₄C₅=2002", b: "₈C₃×₆C₂=56×15=840", c: "P(4W1M)+P(5W)=(₆C₄×₈C₁+₆C₅)/2002=(15×8+6)/2002=126/2002=9/143" },
       4: { a: "7!=5040", b: "Treat PR as unit: 6! arrangements × 2(PR or RP)=1440", c: "Vowels:O,U=2; P(starts with vowel)=2×6!/7!=2/7" },
-      5: { a: "P(sport) = 120/200 = 0.6", b: "P(instrument | sport) = n(sport and instrument)/n(sport) = 38/120 = 19/60 ≈ 0.3167", c: "P(sport and instrument) = 38/200 = 0.19", d: "P(sport)×P(instrument) = 0.6 × (60/200) = 0.6 × 0.3 = 0.18. This does NOT equal P(sport and instrument) = 0.19, so the events are NOT independent (they are dependent)." },
+      5: { a: "P(sport) = 120/200 = 0,6", b: "P(instrument | sport) = n(sport and instrument)/n(sport) = 38/120 = 19/60 ≈ 0,3167", c: "P(sport and instrument) = 38/200 = 0,19", d: "P(sport)×P(instrument) = 0,6 × (60/200) = 0,6 × 0,3 = 0,18. This does NOT equal P(sport and instrument) = 0,19, so the events are NOT independent (they are dependent)." },
       6: { a: "11 letters with M, A and T each twice: 11!/(2! 2! 2!) = 4 989 600", b: "Fix M at both ends; arrange the other 9 letters (A and T twice): 9!/(2! 2!) = 90 720. P = 90 720/4 989 600 = 1/55 ≈ 0,018", c: "P(A and B) = 0,4 × 0,3 = 0,12; P(A or B) = 0,4 + 0,3 − 0,12 = 0,58", d: "9 × 9 × 8 × 7 = 4 536" }
     }
   }

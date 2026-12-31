@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Timer Talisman</title>
+<title>Exam and Study Timer</title>
 <!-- inside another page (the timer landing pages), that page carries the way home -->
 <script>try { if (window.self !== window.top) document.documentElement.classList.add('framed'); } catch (e) { document.documentElement.classList.add('framed'); }</script>
 <link rel="icon" type="image/svg+xml" href="/assets/subjects/timer-talisman.svg">
@@ -478,8 +478,8 @@ body.sheet-side .sheet-in { width: 100%; }
       muPlay: 'Play', muStop: 'Stop and remove', muBad: 'That link isn’t one the player knows. Use a song, album or playlist link from YouTube, YouTube Music, Spotify or Apple Music.',
       muHint: 'Sign in to your music service in this browser for full songs: Spotify and Apple Music play 30-second previews otherwise, and YouTube Premium removes the ads.',
       muKeep: 'Closing this panel keeps the music playing.',
-      pinBtn: 'Install as an app or add to favourites', pinTitle: 'Keep the timer at hand', pinInstall: 'Install Timer Talisman as an app',
-      pinInstalled: 'Timer Talisman is running as an installed app.', pinNoPrompt: 'To install it as an app, open your browser’s menu (⋮ or …) and choose Install, or Apps → Install this site as an app.',
+      pinBtn: 'Install as an app or add to favourites', pinTitle: 'Keep the timer at hand', pinInstall: 'Install Exam and Study Timer as an app',
+      pinInstalled: 'The Exam and Study Timer is running as an installed app.', pinNoPrompt: 'To install it as an app, open your browser’s menu (⋮ or …) and choose Install, or Apps → Install this site as an app.',
       pinFav: 'Add this page to your favourites: press {k}.', pinBar: 'Show the favourites bar: press {k}.', pinWhy: 'Your browser lets only you add favourites, so it takes one key press.',
       stBtn: 'My stats', stTitle: 'My focus sessions', stToday: 'Today', stWeek: 'Last 7 days', stStreak: 'Streak', stAll: 'All time',
       stSessions: '{n} sessions', stSession1: '1 session', stDays: '{n} days in a row', stDay1: '1 day', stNone: 'No sessions yet. Finish a focus session and it is counted here.',
@@ -524,8 +524,8 @@ body.sheet-side .sheet-in { width: 100%; }
       muPlay: 'Speel', muStop: 'Stop en verwyder', muBad: 'Die speler ken nie daardie skakel nie. Gebruik ’n skakel na ’n liedjie, album of speellys van YouTube, YouTube Music, Spotify of Apple Music.',
       muHint: 'Teken in hierdie blaaier by jou musiekdiens aan vir volle liedjies: Spotify en Apple Music speel anders net 30 sekondes, en YouTube Premium haal die advertensies weg.',
       muKeep: 'As jy hierdie paneel toemaak, speel die musiek aan.',
-      pinBtn: 'Installeer as ’n toep of voeg by gunstelinge', pinTitle: 'Hou die tydhouer byderhand', pinInstall: 'Installeer Timer Talisman as ’n toep',
-      pinInstalled: 'Timer Talisman loop as ’n geïnstalleerde toep.', pinNoPrompt: 'Om dit as ’n toep te installeer, maak jou blaaier se kieslys oop (⋮ of …) en kies Installeer, of Toepe → Installeer hierdie werf as ’n toep.',
+      pinBtn: 'Installeer as ’n toep of voeg by gunstelinge', pinTitle: 'Hou die tydhouer byderhand', pinInstall: 'Installeer die eksamen- en studietydhouer as ’n toep',
+      pinInstalled: 'Die eksamen- en studietydhouer loop as ’n geïnstalleerde toep.', pinNoPrompt: 'Om dit as ’n toep te installeer, maak jou blaaier se kieslys oop (⋮ of …) en kies Installeer, of Toepe → Installeer hierdie werf as ’n toep.',
       pinFav: 'Voeg hierdie bladsy by jou gunstelinge: druk {k}.', pinBar: 'Wys die gunstelingebalk: druk {k}.', pinWhy: 'Jou blaaier laat net jou toe om gunstelinge by te voeg, so dit kos een knoppie.',
       stBtn: 'My statistiek', stTitle: 'My fokussessies', stToday: 'Vandag', stWeek: 'Laaste 7 dae', stStreak: 'Reeks', stAll: 'Altesaam',
       stSessions: '{n} sessies', stSession1: '1 sessie', stDays: '{n} dae aaneen', stDay1: '1 dag', stNone: 'Nog geen sessies nie. Voltooi ’n fokussessie en dit word hier getel.',
@@ -1284,7 +1284,7 @@ body.sheet-side .sheet-in { width: 100%; }
     if (relayout || force) { relayout = false; fit(); }
     var showNow = cfg.look.now && cfg.mode !== 'clock';
     setText('now', showNow ? clock(new Date(), false) : '');
-    document.title = (m.digital ? m.digital + ' · ' : '') + 'Timer Talisman';
+    document.title = (m.digital ? m.digital + ' · ' : '') + 'Exam and Study Timer';
   }
 
   // ── Several subjects: one column each ──

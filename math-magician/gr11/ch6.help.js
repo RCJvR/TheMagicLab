@@ -10,13 +10,13 @@ MMHelp.add(11, 6, {
     ["R","m4:0","Reduce each part.","Herlei elke deel.",["sin(180° − x) = sin x, cos(−x) = cos x, sin(90° + x) = cos x","sin x · cos x / cos x = sin x"],["sin(180° − x) = sin x, cos(−x) = cos x, sin(90° + x) = cos x","sin x · cos x / cos x = sin x"]]
   ],
   "601": [
-    ["R","m4:0","Area = ½ab sin C.","Oppervlakte = ½ab sin C.",["½ × 7 × 5 × sin 30°","= ½ × 35 × ½ = 8.75"],["½ × 7 × 5 × sin 30°","= ½ × 35 × ½ = 8,75"]],
+    ["R","m4:0","Area = ½ab sin C.","Oppervlakte = ½ab sin C.",["½ × 7 × 5 × sin 30°","= ½ × 35 × ½ = 8,75"],["½ × 7 × 5 × sin 30°","= ½ × 35 × ½ = 8,75"]],
     ["K","m4:0","q/sin Q = p/sin P.","q/sin Q = p/sin P.",["q = 10 sin 60°/sin 45°"],["q = 10 sin 60°/sin 45°"]],
     ["R","m4:0","cos A = (b² + c² − a²) ÷ 2bc.","cos A = (b² + c² − a²) ÷ 2bc.",["(49 + 36 − 25) ÷ (2 × 7 × 6)","= (49 + 36 − 25)/84"],["(49 + 36 − 25) ÷ (2 × 7 × 6)","= (49 + 36 − 25)/84"]],
     ["R","i:12","Area = ½bc sin A.","Oppervlakte = ½bc sin A.",["½ × 4 × 6 × sin 90°","= 12"],["½ × 4 × 6 × sin 90°","= 12"]],
     ["K","m4:1","When can the sine rule not be used?","Wanneer kan die sinusreël nie gebruik word nie?",["With SAS or SSS there is no side-angle pair, so use the cosine rule."],["Met SHS of SSS is daar geen sy-hoek-paar nie, dus gebruik die cosinusreël."]],
-    ["R","i:51","sin C/c = sin A/a.","sin C/c = sin A/a.",["sin C = 8 sin 75° ÷ 10 ≈ 0.7727","C ≈ 50.6° ≈ 51°"],["sin C = 8 sin 75° ÷ 10 ≈ 0,7727","C ≈ 50,6° ≈ 51°"]],
-    ["P","i:17.32","Find one angle with the cosine rule, then use the area rule.","Vind een hoek met die cosinusreël en gebruik dan die oppervlaktereël.",["Angle between 5 and 8: cos A = (25 + 64 − 49) ÷ 80 = ½ → A = 60°","Area = ½ × 5 × 8 × sin 60° = 10√3 ≈ 17.32"],["Hoek tussen 5 en 8: cos A = (25 + 64 − 49) ÷ 80 = ½ → A = 60°","Oppervlakte = ½ × 5 × 8 × sin 60° = 10√3 ≈ 17,32"]]
+    ["R","i:51","sin C/c = sin A/a.","sin C/c = sin A/a.",["sin C = 8 sin 75° ÷ 10 ≈ 0,7727","C ≈ 50,6° ≈ 51°"],["sin C = 8 sin 75° ÷ 10 ≈ 0,7727","C ≈ 50,6° ≈ 51°"]],
+    ["P","i:17.32","Find one angle with the cosine rule, then use the area rule.","Vind een hoek met die cosinusreël en gebruik dan die oppervlaktereël.",["Angle between 5 and 8: cos A = (25 + 64 − 49) ÷ 80 = ½ → A = 60°","Area = ½ × 5 × 8 × sin 60° = 10√3 ≈ 17,32"],["Hoek tussen 5 en 8: cos A = (25 + 64 − 49) ÷ 80 = ½ → A = 60°","Oppervlakte = ½ × 5 × 8 × sin 60° = 10√3 ≈ 17,32"]]
   ],
   "602": [
     ["K","m4:0","cos is positive in Q1 and Q4.","cos is positief in K1 en K4.",["θ = ±40° + 360°n"],["θ = ±40° + 360°n"]],

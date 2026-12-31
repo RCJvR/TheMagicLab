@@ -135,7 +135,7 @@ MathMagician.registerChapter(2, {
           <div class="example-box">
             <div class="example-box-title">✏️ Example: Solve 3ˣ = 20</div>
             <p><span class="math">x·log 3 = log 20</span><br>
-            <span class="math">x = log 20 / log 3 = 1.301/0.477 ≈ 2.727</span></p>
+            <span class="math">x = log 20 / log 3 = 1,301/0,477 ≈ 2,727</span></p>
           </div>
 
           <div class="example-box">
@@ -218,7 +218,7 @@ MathMagician.registerChapter(2, {
       },
       questions: [
         { type: "mc", text: "Solve: 5ˣ = 125", options: ["x = 2", "x = 3", "x = 25", "x = 4"], answer: 1, topic: "Logarithmic functions & equations" },
-        { type: "input", text: "Solve: 2ˣ = 50. Give x to 2 decimal places.", answer: "5.64", altAnswers: ["5,64"], topic: "Logarithmic functions & equations" },
+        { type: "input", text: "Solve: 2ˣ = 50. Give x to 2 decimal places.", answer: "5,64", altAnswers: ["5,64"], topic: "Logarithmic functions & equations" },
         { type: "mc", text: "Solve: log₃(x − 1) = 2", options: ["x = 10", "x = 7", "x = 9", "x = 5"], answer: 0, topic: "Logarithmic functions & equations" },
         { type: "mc", text: "The vertical asymptote of y = log(x + 2) is:", options: ["x = 0", "x = 2", "x = −2", "y = 0"], answer: 2, topic: "Logarithmic functions & equations" },
         { type: "mc", text: "log(a²b³) expressed using log a and log b:", options: ["2log a + 3log b", "5log(ab)", "6log(ab)", "log a² + log b³ only"], answer: 0, topic: "Logarithmic functions & equations" },
@@ -521,7 +521,7 @@ MathMagician.registerChapter(2, {
         { label: "b", text: "3^(2x−1) = 7", marks: 4 },
         { label: "c", text: "(Extra, beyond CAPS) log(x² − 5x) = log(6)", marks: 4 }
       ]},
-      { number: 3, text: "How long (in years, to 1 decimal place) does it take R8 000 to double at 9.5% p.a. compound interest?", parts: [
+      { number: 3, text: "How long (in years, to 1 decimal place) does it take R8 000 to double at 9,5% p.a. compound interest?", parts: [
         { label: "a", text: "Set up the equation.", marks: 2 },
         { label: "b", text: "Solve using logarithms.", marks: 3 }
       ]},
@@ -541,8 +541,8 @@ MathMagician.registerChapter(2, {
     ],
     answers: {
       1: { a: "x=y²−4→y²=x+4→y=√(x+4); domain x≥−4", b: "Parabola and square root reflection", c: "f⁻¹(5)=√9=3" },
-      2: { a: "log₂(x(x−2))=3→x(x−2)=8→x²−2x−8=0→(x−4)(x+2)=0→x=4 (reject x=−2)", b: "(2x−1)log3=log7→x=(log7/log3+1)/2≈1.386", c: "x²−5x=6→x²−5x−6=0→x=6 or x=−1 (check both: x=−1→log(6)✓; x=6→log(6)✓ both valid)" },
-      3: { a: "16000=8000(1.095)ⁿ→(1.095)ⁿ=2", b: "n=log2/log1.095≈7.6 years" },
+      2: { a: "log₂(x(x−2))=3→x(x−2)=8→x²−2x−8=0→(x−4)(x+2)=0→x=4 (reject x=−2)", b: "(2x−1)log3=log7→x=(log7/log3+1)/2≈1,386", c: "x²−5x=6→x²−5x−6=0→x=6 or x=−1 (check both: x=−1→log(6)✓; x=6→log(6)✓ both valid)" },
+      3: { a: "16000=8000(1,095)ⁿ→(1,095)ⁿ=2", b: "n=log2/log1,095≈7,6 years" },
       4: { a: "a = 5 (the y-value at x = 0). Ratio between consecutive y-values: 10/5 = 20/10 = 40/20 = 2, so b = 2. Thus y = 5·2ˣ.", b: "Swap x and y: x = 5·2ʸ → 2ʸ = x/5 → y = log₂(x/5). So f⁻¹(x) = log₂(x/5).", c: "y = 5·2⁵ = 5×32 = 160", d: "y = 0" },
       5: { a: "y = log₂x", b: "y = 3; h(0) = 2⁻¹ + 3 = 3,5, so (0; 3,5)", c: "2ˣ⁻¹ = 8 = 2³ → x − 1 = 3 → x = 4", d: "log₂x &lt; 3 → 0 &lt; x &lt; 8", e: "Swap x and y: x = 3y² → y = √(x/3), x ≥ 0. Without the restriction, y = 3x² is many-to-one, so its inverse would not be a function (one x would give two y-values)." }
     }

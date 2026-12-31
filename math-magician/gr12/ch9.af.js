@@ -108,10 +108,10 @@ MathMagician.registerChapter(9, {
         { type: "mc", text: "'n Spreidingsdiagram wys punte wat van links na regs val. Die korrelasie is:", options: ["Positief", "Negatief", "Nul", "Kan nie bepaal word nie"], answer: 1, topic: "Spreidingsdiagramme & regressie" },
         { type: "mc", text: "Die regressielyn gaan altyd deur:", options: ["Die oorsprong", "Die mediaanpunt", "Die gemiddelde punt (x̄, ȳ)", "Die punt (0, a)"], answer: 2, topic: "Spreidingsdiagramme & regressie" },
         { type: "mc", text: "Om y te voorspel vir x = 50 wanneer data wissel van x = 10 tot 40 is:", options: ["Interpolasie", "Ekstrapolasie", "Korrelasie", "Regressie"], answer: 1, topic: "Spreidingsdiagramme & regressie" },
-        { type: "input", text: "Regressielyn: ŷ = 3.2 + 1.5x. Voorspel y wanneer x = 4.", answer: "9.2", altAnswers: ["9,2"], topic: "Spreidingsdiagramme & regressie" },
+        { type: "input", text: "Regressielyn: ŷ = 3,2 + 1,5x. Voorspel y wanneer x = 4.", answer: "9,2", altAnswers: ["9,2"], topic: "Spreidingsdiagramme & regressie" },
         { type: "mc", text: "Die kleinste-kwadrate-lyn minimeer:", options: ["Die som van residue", "Die som van gekwadreerde residue", "Die produk van x en y", "Die variasiewydte van y"], answer: 1, topic: "Spreidingsdiagramme & regressie" },
         { type: "input", text: "'n Datastel van 5 punte het: Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, n = 5. Bereken die gradiënt b van die kleinste-kwadrate-regressielyn.", answer: "2", topic: "Spreidingsdiagramme & regressie" },
-        { type: "mc", text: "Die regressielyn vir 'n datastel is ŷ = 12 + 2.5x, gebaseer op data met x tussen 3 en 15. 'n Voorspelde waarde van 57 is van hierdie lyn afgelees. Watter x-waarde is gebruik, en is hierdie voorspelling 'n interpolasie of ekstrapolasie?", options: ["x = 18; ekstrapolasie (18 is buite die databereik)", "x = 18; interpolasie (18 is binne die databereik)", "x = 22.8; ekstrapolasie", "x = 8; interpolasie"], answer: 0, topic: "Spreidingsdiagramme & regressie" },
+        { type: "mc", text: "Die regressielyn vir 'n datastel is ŷ = 12 + 2,5x, gebaseer op data met x tussen 3 en 15. 'n Voorspelde waarde van 57 is van hierdie lyn afgelees. Watter x-waarde is gebruik, en is hierdie voorspelling 'n interpolasie of ekstrapolasie?", options: ["x = 18; ekstrapolasie (18 is buite die databereik)", "x = 18; interpolasie (18 is binne die databereik)", "x = 22,8; ekstrapolasie", "x = 8; interpolasie"], answer: 0, topic: "Spreidingsdiagramme & regressie" },
         { type: "mc", text: "Data vir studie-ure (van 0 tot 10 uur) en punte gee die regressielyn ŷ = 40 + 2,5x. 'n Leerder wil 75% hê. Wat stel die model voor, en hoe betroubaar is dit?", options: ["14 uur, en dit is betroubaar want dit kom van die regressielyn","14 uur, maar dit is ekstrapolasie buite die data, dus is dit onbetroubaar","35 uur, en dit is betroubaar","Die model kan nie 'n antwoord gee nie"], answer: 1, topic: "Spreidingsdiagramme & regressie" }
       ]
     },
@@ -133,8 +133,8 @@ MathMagician.registerChapter(9, {
               r = 1: volmaakte positiewe lineêre korrelasie<br>
               r = −1: volmaakte negatiewe lineêre korrelasie<br>
               r = 0: geen lineêre korrelasie nie<br>
-              0.8 ≤ |r| < 1: sterk korrelasie<br>
-              0.5 ≤ |r| < 0.8: matige korrelasie<br>
+              0,8 ≤ |r| < 1: sterk korrelasie<br>
+              0,5 ≤ |r| < 0.8: matige korrelasie<br>
               |r| < 0.5: swak korrelasie
             </p>
           </div>
@@ -154,7 +154,7 @@ MathMagician.registerChapter(9, {
             <div class="def-box-title">📖 r² (bepalingskoëffisiënt): ekstra, buite KABV</div>
             <p>
               <span class="math">r²</span> vertel ons die proporsie van variasie in y wat deur x verklaar word.<br>
-              Bv. r = 0.9 → r² = 0.81 → 81% van variasie in y word verklaar deur die lineêre verwantskap met x.
+              Bv. r = 0,9 → r² = 0,81 → 81% van variasie in y word verklaar deur die lineêre verwantskap met x.
             </p>
           </div>
 
@@ -203,12 +203,12 @@ MathMagician.registerChapter(9, {
         `
       },
       questions: [
-        { type: "mc", text: "r = −0.92 dui op:", options: ["Swak negatiewe korrelasie", "Sterk positiewe korrelasie", "Sterk negatiewe korrelasie", "Geen korrelasie nie"], answer: 2, topic: "Korrelasiekoëffisiënt" },
-        { type: "mc", text: "(Ekstra, buite KABV) r = 0.6 beteken watter persentasie van variasie in y deur x verklaar word?", options: ["60%", "36%", "0.6%", "6%"], answer: 1, topic: "Korrelasiekoëffisiënt" },
-        { type: "mc", text: "Watter r-waarde wys die swakste korrelasie?", options: ["r = 0.9", "r = −0.85", "r = 0.3", "r = −0.95"], answer: 2, topic: "Korrelasiekoëffisiënt" },
-        { type: "mc", text: "'n Studie vind r = 0.88 tussen ure studeer en toetstellings. Dit beteken:", options: ["Studeer veroorsaak goeie tellings", "Sterk positiewe lineêre assosiasie tussen die veranderlikes", "Meer studeer lei altyd tot beter tellings", "Die verwantskap is presies lineêr"], answer: 1, topic: "Korrelasiekoëffisiënt" },
-        { type: "input", text: "(Ekstra, buite KABV) r = 0.75. Bepaal r² as 'n persentasie (%).", answer: "56.25", altAnswers: ["56,25"], topic: "Korrelasiekoëffisiënt" },
-        { type: "input", text: "(Ekstra, buite KABV) Vir 'n datastel: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Bereken die korrelasiekoëffisiënt r, tot 2 desimale plekke.", answer: "0.82", altAnswers: ["0,82"], topic: "Korrelasiekoëffisiënt" },
+        { type: "mc", text: "r = −0,92 dui op:", options: ["Swak negatiewe korrelasie", "Sterk positiewe korrelasie", "Sterk negatiewe korrelasie", "Geen korrelasie nie"], answer: 2, topic: "Korrelasiekoëffisiënt" },
+        { type: "mc", text: "(Ekstra, buite KABV) r = 0,6 beteken watter persentasie van variasie in y deur x verklaar word?", options: ["60%", "36%", "0,6%", "6%"], answer: 1, topic: "Korrelasiekoëffisiënt" },
+        { type: "mc", text: "Watter r-waarde wys die swakste korrelasie?", options: ["r = 0,9", "r = −0,85", "r = 0,3", "r = −0,95"], answer: 2, topic: "Korrelasiekoëffisiënt" },
+        { type: "mc", text: "'n Studie vind r = 0,88 tussen ure studeer en toetstellings. Dit beteken:", options: ["Studeer veroorsaak goeie tellings", "Sterk positiewe lineêre assosiasie tussen die veranderlikes", "Meer studeer lei altyd tot beter tellings", "Die verwantskap is presies lineêr"], answer: 1, topic: "Korrelasiekoëffisiënt" },
+        { type: "input", text: "(Ekstra, buite KABV) r = 0,75. Bepaal r² as 'n persentasie (%).", answer: "56,25", altAnswers: ["56,25"], topic: "Korrelasiekoëffisiënt" },
+        { type: "input", text: "(Ekstra, buite KABV) Vir 'n datastel: n = 5, Σx = 20, Σy = 50, Σxy = 220, Σx² = 90, Σy² = 560. Bereken die korrelasiekoëffisiënt r, tot 2 desimale plekke.", answer: "0,82", altAnswers: ["0,82"], topic: "Korrelasiekoëffisiënt" },
         { type: "mc", text: "As 'n konstante bedrag by elke y-waarde in 'n datastel getel word (bv. 10 punte by elke toetstelling getel), doen die korrelasiekoëffisiënt r tussen x en y die volgende:", options: ["Neem toe", "Neem af", "Bly presies dieselfde", "Word onbepaald"], answer: 2, topic: "Korrelasiekoëffisiënt" }
       ]
     },
@@ -317,8 +317,8 @@ MathMagician.registerChapter(9, {
         { label: "d", text: "Bepaal die korrelasiekoëffisiënt r en kommentarieer op die sterkte van die verwantskap.", marks: 2 },
         { label: "e", text: "Voorspel die telling vir 'n student wat 7 ure oefen. Is dit interpolasie of ekstrapolasie?", marks: 2 }
       ]},
-      { number: 2, text: "'n Navorser beweer dat skoengrootte en IK gekorreleer is (r = 0.72 in 'n studie van kinders tussen 5 en 15 jaar oud).", parts: [
-        { label: "a", text: "Wat dui r = 0.72 aan oor die verwantskap?", marks: 2 },
+      { number: 2, text: "'n Navorser beweer dat skoengrootte en IK gekorreleer is (r = 0,72 in 'n studie van kinders tussen 5 en 15 jaar oud).", parts: [
+        { label: "a", text: "Wat dui r = 0,72 aan oor die verwantskap?", marks: 2 },
         { label: "b", text: "Stel 'n steurende veranderlike voor wat hierdie korrelasie kan verklaar.", marks: 2 },
         { label: "c", text: "Waarom is dit verkeerd om af te lei dat groter voete hoër IK veroorsaak?", marks: 2 }
       ]},
@@ -338,7 +338,7 @@ MathMagician.registerChapter(9, {
       ]}
     ],
     answers: {
-      1: { a: "Punte korrek geteken", b: "x̄=28/6≈4.67; ȳ=372/6=62", c: "Gebruik sakrekenaar: ŷ ≈ 33.4 + 6.13x", d: "r≈0.999 (baie sterk positiewe lineêre korrelasie)", e: "ŷ ≈ 33.4 + 6.13(7) ≈ 33.4 + 42.9 ≈ 76.3; interpolasie (7 is binne bereik 2–8)" },
+      1: { a: "Punte korrek geteken", b: "x̄=28/6≈4,67; ȳ=372/6=62", c: "Gebruik sakrekenaar: ŷ ≈ 33,4 + 6,13x", d: "r≈0,999 (baie sterk positiewe lineêre korrelasie)", e: "ŷ ≈ 33,4 + 6,13(7) ≈ 33,4 + 42,9 ≈ 76,3; interpolasie (7 is binne bereik 2–8)" },
       2: { a: "Matige tot sterk positiewe lineêre assosiasie", b: "Ouderdom — ouer kinders het beide groter voete en hoër IK weens ontwikkeling", c: "Korrelasie impliseer nie kousaliteit nie — 'n derde veranderlike (ouderdom) dryf albei" },
       3: { a: "Onderste snor = 45−32 = 13; Boonste snor = 65−62 = 3 — die onderste snor is baie langer", b: "Q1 tot Mediaan = 58−45 = 13; Mediaan tot Q3 = 62−58 = 4 — die onderste helfte van die boks is ook langer", c: "Beide die snor en boks is langer aan die onderste (linker-) kant, dus is die verdeling negatief skeef (links-skeef) — 'n stert van lae tellings", d: "Ja: gemiddelde (50) < mediaan (58), wat ooreenstem met die verwagte volgorde gemiddelde < mediaan vir 'n negatief skewe verdeling, wat die skeefheid bevestig" },
       4: { a: "ŷ = 37,86 + 3,98x (sakrekenaar)", b: "r = 0,997", c: "’n Baie sterk positiewe lineêre verwantskap", d: "ŷ = 37,86 + 3,98(7) = 65,7 ≈ 66%", e: "20 uur lê ver buite die data (ekstrapolasie); die lyn sou ongeveer 117% voorspel, wat onmoontlik is", f: "σ = 12,0 (gemiddeld 62,86)" }

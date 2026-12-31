@@ -65,7 +65,7 @@
     const results = new Map(roster.map(r => [r.id, C().learnerResult(tasks, t => markOf(t, r), { missingAsZero: settings.missing_as_zero })]));
     let h = '<div class="mb-scroll"><table class="mb-table"><thead><tr><th scope="col" class="mb-name">Learner</th>';
     tasks.forEach(t => {
-      const src = t.source === 'assignment' ? 'Grading Grimoire' : t.source === 'tome' ? 'Test Tome' : t.source === 'practice' ? 'Practice' : '';
+      const src = t.source === 'assignment' ? 'Marking' : t.source === 'tome' ? 'Practice test' : t.source === 'practice' ? 'Practice' : '';
       h += '<th scope="col" class="mb-task' + (t.counts_to_year === false ? ' is-uncounted' : '') + '"><button type="button" class="mb-task-btn" data-task="' + esc(t.id) + '" title="Edit this task">' +
         '<span class="mb-task-title">' + esc(t.title) + '</span>' +
         '<span class="mb-task-meta">' + (t.term ? 'Term ' + t.term + ', ' : '') + 'out of ' + num(t.total) + (t.counts_to_year === false ? ', not counted' : ', ' + num(t.weight) + '%') + (src ? ', ' + src : '') + '</span></button></th>';
@@ -79,7 +79,7 @@
         const m = markOf(t, r), locked = t.source === 'assignment';
         const over = m && m.mark != null && Number(m.mark) > Number(t.total);
         h += '<td class="mb-cell' + (over ? ' is-over' : '') + (m && m.status ? ' is-status' : '') + '">' +
-          (locked ? '<span class="mb-locked" title="From Grading Grimoire. Change it on the marking page and return the marks again.">' + esc(C().cellText(m)) + '</span>'
+          (locked ? '<span class="mb-locked" title="From the Marking tab. Change it on the marking page and return the marks again.">' + esc(C().cellText(m)) + '</span>'
                   : '<input class="mb-in" inputmode="decimal" aria-label="' + esc(r.display_name + ', ' + t.title + ' (out of ' + num(t.total) + ')') + '" data-task="' + esc(t.id) + '" data-roster="' + esc(r.id) + '" value="' + esc(C().cellText(m)) + '">') + '</td>';
       });
       terms.forEach(k => { h += '<td class="mb-calc">' + (res.terms[k] == null ? '' : Math.round(res.terms[k]) + '%') + '</td>'; });
@@ -95,7 +95,7 @@
     const ys = [...results.values()].map(x => x.year).filter(v => v != null);
     h += '<td class="mb-calc mb-year">' + (ys.length ? Math.round(ys.reduce((a, b) => a + b, 0) / ys.length) + '%' : '') + '</td><td></td></tr>';
     h += '</tbody></table></div>';
-    if (!tasks.length) h += '<p class="mb-hint">No tasks yet. Add one with "+ Task", import from the Assessment Tracker or Test Tome, or return marks in Grading Grimoire.</p>';
+    if (!tasks.length) h += '<p class="mb-hint">No tasks yet. Add one with "+ Task", import from the Assessment Tracker or a practice test, or return marks in Marking.</p>';
     host.innerHTML = h;
     if (keep) { const n = host.querySelector('.mb-in[data-task="' + CSS.escape(keep.t) + '"][data-roster="' + CSS.escape(keep.r) + '"]'); if (n) { n.focus(); n.select(); } }
   }
@@ -137,7 +137,7 @@
     $('mb-t-term').value = t && t.term ? String(t.term) : ''; $('mb-t-date').value = t && t.task_date ? t.task_date : '';
     $('mb-t-total').value = t ? t.total : 50; $('mb-t-weight').value = t ? t.weight : 0; $('mb-t-counts').checked = t ? t.counts_to_year !== false : true;
     $('mb-t-delete').hidden = !t; $('mb-t-err').textContent = '';
-    $('mb-t-src').textContent = t && t.source === 'assignment' ? 'Marks come from Grading Grimoire; change them on the marking page.' : t && t.source === 'tome' ? 'Imported from Test Tome. Import again to refresh, or change marks here.' : '';
+    $('mb-t-src').textContent = t && t.source === 'assignment' ? 'Marks come from the Marking tab; change them on the marking page.' : t && t.source === 'tome' ? 'Imported from a practice test. Import again to refresh, or change marks here.' : '';
     d.dataset.task = t ? t.id : '';
     d.showModal(); $('mb-t-title').focus();
   }
@@ -212,12 +212,12 @@
   }
   async function importTome() {
     const { data: sessions, error } = await sb().from('tome_sessions').select('id, title, quiz_set, created_at').order('created_at', { ascending: false }).limit(40);
-    if (error || !sessions || !sessions.length) return say('You have no Test Tome class sessions yet.', true);
+    if (error || !sessions || !sessions.length) return say('You have no practice test sessions yet.', true);
     const list = $('mb-tome-list'); list.textContent = '';
     const { data: results } = await sb().from('tome_results').select('session_id, quiz_id, learner_name, learner_id, score, total, created_at').in('session_id', sessions.map(s => s.id));
     const groups = new Map();
     (results || []).forEach(r => { const k = r.session_id + '|' + r.quiz_id; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
-    if (!groups.size) return say('Your Test Tome sessions have no results yet.', true);
+    if (!groups.size) return say('Your practice test sessions have no results yet.', true);
     [...groups.entries()].forEach(([k, rs]) => {
       const s = sessions.find(x => x.id === rs[0].session_id);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'mb-pick';
@@ -250,7 +250,7 @@
     });
     if (rows.length) { const { error } = await sb().from('mb_marks').upsert(rows, { onConflict: 'task_id,roster_id' }); if (error) return say('Could not save the marks: ' + error.message, true); }
     await openClass(cls.id);
-    say('Imported ' + rows.length + ' Test Tome result' + (rows.length === 1 ? '' : 's') + (unmatched.length ? '. Not matched to a learner in this class: ' + unmatched.join(', ') : '') + '.', unmatched.length > 0);
+    say('Imported ' + rows.length + ' practice test result' + (rows.length === 1 ? '' : 's') + (unmatched.length ? '. Not matched to a learner in this class: ' + unmatched.join(', ') : '') + '.', unmatched.length > 0);
   }
 
   /* ── Export ────────────────────────────────────────────────── */

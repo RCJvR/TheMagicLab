@@ -4,7 +4,7 @@ MMHelp.add(8, 2, {
   "201": [
     ["R","m4:1","What is added each time?","Wat word elke keer bygetel?",["The pattern adds 3 each time: −10 + 3 = −7, −7 + 3 = −4.","−1 + 3 = 2"],["Die patroon tel elke keer 3 by: −10 + 3 = −7, −7 + 3 = −4.","−1 + 3 = 2"]],
     ["R","i:-10","Write the terms out: 10, 5, …","Skryf die terme uit: 10, 5, …",["10, 5, 0, −5, −10","The 5th term is −10."],["10, 5, 0, −5, −10","Die 5de term is −10."]],
-    ["K","m4:1","Integers have no fraction or decimal part.","Heelgetalle het geen breuk- of desimale deel nie.",["1.5, ½ and 3.3 are not integers.","−5, −2, 0 and 7 are all integers."],["1.5, ½ en 3.3 is nie heelgetalle nie.","−5, −2, 0 en 7 is almal heelgetalle."]],
+    ["K","m4:1","Integers have no fraction or decimal part.","Heelgetalle het geen breuk- of desimale deel nie.",["1,5; ½ and 3,3 are not integers.","−5, −2, 0 and 7 are all integers."],["1,5; ½ en 3,3 is nie heelgetalle nie.","−5, −2, 0 en 7 is almal heelgetalle."]],
     ["R","i:-4","Left on the number line means subtract.","Links op die getallelyn beteken aftrek.",["2 − 6 = −4"],["2 − 6 = −4"]],
     ["R","m4:3","Keep subtracting 4.","Trek aanhoudend 4 af.",["15 (1st), 11 (2nd), 7 (3rd), 3 (4th), −1 (5th)","The 5th term is the first negative one."],["15 (1ste), 11 (2de), 7 (3de), 3 (4de), −1 (5de)","Die 5de term is die eerste negatiewe een."]],
     ["C","i:6","\"Below −10\" means less than −10, not equal to it.","\"Onder −10\" beteken minder as −10, nie gelyk daaraan nie.",["After h hours the temperature is 5 − 3h.","h = 5: 5 − 15 = −10 (not below −10 yet)","h = 6: 5 − 18 = −13, which is below −10 → 6 hours"],["Na h ure is die temperatuur 5 − 3h.","h = 5: 5 − 15 = −10 (nog nie onder −10 nie)","h = 6: 5 − 18 = −13, wat onder −10 is → 6 ure"]]

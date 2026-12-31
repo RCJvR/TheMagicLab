@@ -139,7 +139,7 @@ MathMagician.registerChapter(4, {
           altAnswers: ["−1"],
           topic: "Vergelyking van 'n lyn & hellingshoek"
         },
-        { type: "input", text: "'n Lyn met 'n inklinasiehoek van 135° gaan deur (2 ; 5). Bereken die oppervlakte van die driehoek wat dit met die twee asse vorm.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":220,\"view\":[-2,-2,9,9],\"axes\":{\"o\":false},\"pts\":{\"A\":[2,5],\"P\":[7,0],\"Q\":[0,7],\"O\":[0,0],\"X\":[8.8,0],\"B\":[-1.5,8.5],\"C\":[8.5,-1.5]},\"seg\":[[\"B\",\"C\",\"ac\"]],\"poly\":[[\"O\",\"P\",\"Q\",\"fl\"]],\"ang\":[[\"X\",\"P\",\"A\",\"135°\",\"gn\",18]],\"lab\":{\"A\":\"ne\"},\"nolab\":[\"P\",\"Q\",\"O\",\"X\",\"B\",\"C\"],\"dots\":[\"A\"]}'></div>", answer: "24.5", altAnswers: ["24,5","49/2"], topic: "Vergelyking van 'n lyn & hellingshoek" }
+        { type: "input", text: "'n Lyn met 'n inklinasiehoek van 135° gaan deur (2 ; 5). Bereken die oppervlakte van die driehoek wat dit met die twee asse vorm.<div class=\"mf-fig\" data-fig='{\"t\":\"geo\",\"w\":250,\"h\":220,\"view\":[-2,-2,9,9],\"axes\":{\"o\":false},\"pts\":{\"A\":[2,5],\"P\":[7,0],\"Q\":[0,7],\"O\":[0,0],\"X\":[8.8,0],\"B\":[-1.5,8.5],\"C\":[8.5,-1.5]},\"seg\":[[\"B\",\"C\",\"ac\"]],\"poly\":[[\"O\",\"P\",\"Q\",\"fl\"]],\"ang\":[[\"X\",\"P\",\"A\",\"135°\",\"gn\",18]],\"lab\":{\"A\":\"ne\"},\"nolab\":[\"P\",\"Q\",\"O\",\"X\",\"B\",\"C\"],\"dots\":[\"A\"]}'></div>", answer: "24,5", altAnswers: ["24,5","49/2"], topic: "Vergelyking van 'n lyn & hellingshoek" }
       ]
     },
     {
@@ -465,7 +465,7 @@ MathMagician.registerChapter(4, {
       1: {
         a: "y = (3/2)x + 3",
         b: "m = 3/2; c = 3",
-        c: "θ = tan⁻¹(1.5) ≈ 56.3°",
+        c: "θ = tan⁻¹(1,5) ≈ 56,3°",
         d: "y+1=(3/2)(x−4) → y=(3/2)x−7",
         e: "m_perp=−2/3; y=−(2/3)x"
       },

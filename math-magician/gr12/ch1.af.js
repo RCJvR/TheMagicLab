@@ -37,7 +37,7 @@ MathMagician.registerChapter(1, {
             <div class="example-box-title">✏️ Voorbeelde</div>
             <p><strong>Rekenkundig:</strong> 3, 7, 11, 15, … → a = 3, d = 4; T₁₀ = 3 + 9(4) = 39</p>
             <p><strong>Meetkundig:</strong> 2, 6, 18, 54, … → a = 2, r = 3; T₇ = 2 · 3⁶ = 1458</p>
-            <p><strong>Meetkundige verval:</strong> 80, 40, 20, 10, … → a = 80, r = ½; T₆ = 80 · (½)⁵ = 2.5</p>
+            <p><strong>Meetkundige verval:</strong> 80, 40, 20, 10, … → a = 80, r = ½; T₆ = 80 · (½)⁵ = 2,5</p>
           </div>
 
           <div class="def-box">
@@ -107,7 +107,7 @@ MathMagician.registerChapter(1, {
             })();
             </script>
           </div>
-          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Rekenkundige en meetkundige rye</div><div class="example-step"><span class="step-num">1</span><span>Watter term van 3; 7; 11; … is 403? Tₙ = 3 + (n − 1)4 = 4n − 1 = 403 → n = 101.</span></div><div class="example-step"><span class="step-num">2</span><span>’n Meetkundige ry het T₃ = 12 en T₆ = 96. Deel: ar⁵/ar² = r³ = 8 → r = 2.</span></div><div class="example-step"><span class="step-num">3</span><span>Dan is a = 12/r² = 3, dus T₁₀ = 3 × 2⁹ = 1 536.</span></div><div class="example-step"><span class="step-num">4</span><span>Som van die eerste 10 terme: S₁₀ = 3(2¹⁰ − 1)/(2 − 1) = 3 069.</span></div></div><div class="tip-box"><span class="tip-icon">⚠️</span><span><strong>Algemene fout:</strong> Om twee terme van ’n meetkundige ry te deel, elimineer a en gee r — ’n vinniger roete as vervanging.</span></div>
+          <div class="example-box"><div class="example-box-title">✏️ Uitgewerkte voorbeeld op eksamenvlak: Rekenkundige en meetkundige rye</div><div class="example-step"><span class="step-num">1</span><span>Watter term van 3; 7; 11; … is 403? Tₙ = 3 + (n − 1)4 = 4n − 1 = 403 → n = 101.</span></div><div class="example-step"><span class="step-num">2</span><span>’n Meetkundige ry het T₃ = 12 en T₆ = 96. Deel: ar⁵/ar² = r³ = 8 → r = 2.</span></div><div class="example-step"><span class="step-num">3</span><span>Dan is a = 12/r² = 3, dus T₁₀ = 3 × 2⁹ = 1 536.</span></div><div class="example-step"><span class="step-num">4</span><span>Som van die eerste 10 terme: S₁₀ = 3(2¹⁰ − 1)/(2 − 1) = 3 069.</span></div></div><div class="tip-box"><span class="tip-icon">💡</span><span><strong>Eksamenwenk:</strong> As jy twee terme van ’n meetkundige ry deel, val a weg en kry jy ’n mag van r, byvoorbeeld T₅ ÷ T₂ = r³. Dit is vinniger as vervanging.</span></div>
         `
       },
       questions: [
@@ -250,7 +250,7 @@ MathMagician.registerChapter(1, {
         { type: "input", text: "Meetkundige reeks: a = 3, r = 2, n = 5. Vind S₅.", answer: "93", topic: "Reekse — rekenkundig, meetkundig & oneindig" },
         { type: "mc", text: "Oneindige meetkundige reeks: a = 12, r = ⅓. Vind S∞.", options: ["18", "24", "36", "6"], answer: 0, topic: "Reekse — rekenkundig, meetkundig & oneindig" },
         { type: "mc", text: "Σᵢ₌₁⁴ (3i) = ", options: ["30", "24", "36", "42"], answer: 0, topic: "Reekse — rekenkundig, meetkundig & oneindig" },
-        { type: "mc", text: "Vir watter waarde van r konvergeer 'n oneindige meetkundige reeks?", options: ["r = 1", "r = −2", "r = 0.8", "r = −1.1"], answer: 2, topic: "Reekse — rekenkundig, meetkundig & oneindig" },
+        { type: "mc", text: "Vir watter waarde van r konvergeer 'n oneindige meetkundige reeks?", options: ["r = 1", "r = −2", "r = 0,8", "r = −1,1"], answer: 2, topic: "Reekse — rekenkundig, meetkundig & oneindig" },
         { type: "input", text: "Die som van die eerste n terme van 'n rekenkundige reeks is Sₙ = 4n² + 3n. Vind die 5de term (T₅).", answer: "39", topic: "Reekse — rekenkundig, meetkundig & oneindig" },
         { type: "input", text: "'n Bal word van 'n hoogte van 8 m laat val. Na elke bons styg dit tot 3/4 van die hoogte waarvan dit geval het. Watter totale vertikale afstand beweeg dit voordat dit tot rus kom? (m)", answer: "56", topic: "Reekse — rekenkundig, meetkundig & oneindig" }
       ]
@@ -434,7 +434,7 @@ MathMagician.registerChapter(1, {
         { type: "mc", text: "Om Sₙ vir 'n rekenkundige reeks af te lei, is die sleuteltegniek om:", options: ["Sₙ voorwaarts en agterwaarts te skryf, en dan op te tel", "Sₙ met r te vermenigvuldig en af te trek", "Logaritmes van albei kante te neem", "Sₙ te differensieer"], answer: 0, topic: "Aflei van reeksformules & toepassings" },
         { type: "mc", text: "Om Sₙ vir 'n meetkundige reeks af te lei, vermenigvuldig ons Sₙ met r en dan:", options: ["Tel die twee vergelykings op", "Trek die twee vergelykings af", "Deel die twee vergelykings", "Neem die vierkantswortel"], answer: 1, topic: "Aflei van reeksformules & toepassings" },
         { type: "mc", text: "Die voorwaarde vir 'n oneindige meetkundige reeks om te konvergeer, is:", options: ["r > 1", "r < 0", "−1 < r < 1", "r = 0"], answer: 2, topic: "Aflei van reeksformules & toepassings" },
-        { type: "input", text: "Druk 0,555... uit as 'n breuk deur die oneindige meetkundige reeks te gebruik (a=0.5, r=0.1).", answer: "5/9", topic: "Aflei van reeksformules & toepassings" },
+        { type: "input", text: "Druk 0,555... uit as 'n breuk deur die oneindige meetkundige reeks te gebruik (a=0,5, r=0,1).", answer: "5/9", topic: "Aflei van reeksformules & toepassings" },
         { type: "mc", text: "Soos n → ∞ met −1 < r < 1, streef rⁿ na:", options: ["1", "r", "0", "∞"], answer: 2, topic: "Aflei van reeksformules & toepassings" },
         { type: "input", text: "Druk 0,181818... uit as 'n breuk in eenvoudigste vorm.", answer: "2/11", topic: "Aflei van reeksformules & toepassings" },
         { type: "input", text: "'n Meetkundige reeks het a = 9 en S∞ = 12. Vind r.", answer: "1/4", topic: "Aflei van reeksformules & toepassings" },
@@ -480,7 +480,7 @@ MathMagician.registerChapter(1, {
       1: { a: "d=(44−19)/5=5; a=19−3(5)=4", b: "T₂₀=4+19(5)=99", c: "S₂₀=20/2·(8+95)=10·103=1030" },
       2: { a: "r²=54/6=9→r=3 (want r > 0); a=6/3=2", b: "S₆=2(3⁶−1)/2=728", c: "r=3>1 → divergeer, geen oneindige som nie" },
       3: { a: "3, 7, 11, … rekenkundige reeks, a=3, d=4", b: "S₁₀=10/2·(6+36)=210" },
-      4: { a: "6, 3.6, 2.16, … meetkundig r=0.6", b: "Af: 10+10(0.6)+10(0.6)²+…=10/(1−0.6)=25m; Op: dieselfde vanaf 6m=6/(1−0.6)=15m; Totaal=10+2(15)=40m" },
+      4: { a: "6; 3,6; 2,16, … meetkundig r=0,6", b: "Af: 10+10(0.6)+10(0.6)²+…=10/(1−0.6)=25m; Op: dieselfde vanaf 6m=6/(1−0.6)=15m; Totaal=10+2(15)=40m" },
       5: {
         a: "r = 1102,50 ÷ 1050,00 = 1,05",
         b: "a = 1000 (die deposito voor rente); Tₙ = 1000(1,05)ⁿ",

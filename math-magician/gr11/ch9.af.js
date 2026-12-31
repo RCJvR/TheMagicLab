@@ -29,8 +29,8 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vergelyk waardevermindering</div>
             <p>Motor gekoop vir R250 000. Waardeverminderingskoers 15% p.j. Waarde na 5 jaar:<br>
-            <strong>Reguitlyn:</strong> A = 250000(1 − 0.15 × 5) = 250000(0.25) = R62 500<br>
-            <strong>Verminderende-saldo:</strong> A = 250000(0.85)⁵ ≈ 250000 × 0.44371 ≈ R110 926</p>
+            <strong>Reguitlyn:</strong> A = 250000(1 − 0,15 × 5) = 250000(0,25) = R62 500<br>
+            <strong>Verminderende-saldo:</strong> A = 250000(0,85)⁵ ≈ 250000 × 0,44371 ≈ R110 926</p>
           </div>
 
           <div class="def-box">
@@ -173,7 +173,7 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Nominaal na effektief</div>
             <p>12% p.j. maandeliks saamgestel:<br>
-            <span class="math">i_eff = (1 + 0.12/12)¹² − 1 = (1.01)¹² − 1 ≈ 0.1268 = 12.68% p.j.</span></p>
+            <span class="math">i_eff = (1 + 0,12/12)¹² − 1 = (1,01)¹² − 1 ≈ 0,1268 = 12,68% p.j.</span></p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: Kwartaalliks saamgestel: R8 000 teen 6% p.j. vir 2 jaar</div><div class="example-step"><span class="step-num">1</span><span>Koers vir elke kwartaal: 0,06 ÷ 4 = 0,015. Aantal kwartale: 2 × 4 = 8.</span></div><div class="example-step"><span class="step-num">2</span><span>A = 8 000 × 1,015⁸ = R9 011,94.</span></div></div>
@@ -248,21 +248,21 @@ MathMagician.registerChapter(9, {
         {
           type: "mc",
           text: "Effektiewe jaarlikse koers ekwivalent aan 10% p.j. halfjaarliks saamgestel:",
-          options: ["10.25%", "10.50%", "10%", "10.10%"],
+          options: ["10,25%", "10,50%", "10%", "10,10%"],
           answer: 0,
           topic: "Nominale & effektiewe rentekoerse"
         },
         {
           type: "input",
-          text: "Watter een gee meer: 12% p.j. maandeliks saamgestel OF 12.5% p.j. jaarliks saamgestel? Bereken die effektiewe koers van 12% maandeliks (tot 2 desimale plekke as %).",
-          answer: "12.68",
+          text: "Watter een gee meer: 12% p.j. maandeliks saamgestel OF 12,5% p.j. jaarliks saamgestel? Bereken die effektiewe koers van 12% maandeliks (tot 2 desimale plekke as %).",
+          answer: "12,68",
           altAnswers: ["12.68%"],
           topic: "Nominale & effektiewe rentekoerse"
         },
         {
           type: "mc",
           text: "Die formule A = P(1 + i/n)^(nt). As n = 12 en die nominale jaarlikse koers 18% is, is die koers per periode:",
-          options: ["1.5%", "18%", "1.5°", "18/100"],
+          options: ["1,5%", "18%", "1,5°", "18/100"],
           answer: 0,
           topic: "Nominale & effektiewe rentekoerse"
         },
@@ -276,18 +276,18 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "Vergelyk: Opsie A betaal 9% p.j. maandeliks saamgestel. Bepaal die effektiewe jaarlikse koers van Opsie A (tot 2 desimale plekke, as 'n %).",
-          answer: "9.38",
+          answer: "9,38",
           altAnswers: ["9.38%"],
           topic: "Nominale & effektiewe rentekoerse"
         },
         {
           type: "input",
-          text: "'n Belegging wat kwartaalliks saamgestel word, het 'n effektiewe jaarlikse koers van 8.24%. Bepaal die nominale jaarlikse koers, korrek tot 2 desimale plekke (as 'n %).",
-          answer: "8.00",
+          text: "'n Belegging wat kwartaalliks saamgestel word, het 'n effektiewe jaarlikse koers van 8,24%. Bepaal die nominale jaarlikse koers, korrek tot 2 desimale plekke (as 'n %).",
+          answer: "8,00",
           altAnswers: ["8", "8%", "8.00%"],
           topic: "Nominale & effektiewe rentekoerse"
         },
-        { type: "input", text: "Bank A bied 12% p.j. maandeliks saamgestel. Bank B bied 12,5% p.j. jaarliks saamgestel. Met hoeveel persentasiepunte is die beter effektiewe koers hoër? (2 desimale plekke)", answer: "0.18", altAnswers: ["0,18"], topic: "Nominale & effektiewe rentekoerse" }
+        { type: "input", text: "Bank A bied 12% p.j. maandeliks saamgestel. Bank B bied 12,5% p.j. jaarliks saamgestel. Met hoeveel persentasiepunte is die beter effektiewe koers hoër? (2 desimale plekke)", answer: "0,18", altAnswers: ["0,18"], topic: "Nominale & effektiewe rentekoerse" }
       ]
     },
     {
@@ -315,10 +315,10 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Koersverandering plus 'n onttrekking</div>
             <p>R50 000 belê teen 8% p.j. kwartaalliks saamgestel vir 18 maande, waarna die koers verander na 6% p.j. maandeliks saamgestel. 2 jaar na die begin word R10 000 onttrek. Bereken die waarde na 4 jaar.<br>
-            Stadium 1 (0 → 1.5 jaar, 8% kwartaalliks): A₁ = 50000(1.02)⁶ ≈ R56 308.12<br>
-            Stadium 2 (1.5 → 2 jaar, 6% maandeliks, 6 maande): A₂ = 56308.12(1.005)⁶ ≈ R58 018.62<br>
-            Onttrek R10 000 by jaar 2: saldo = 48 018.62<br>
-            Stadium 3 (2 → 4 jaar, 6% maandeliks, 24 maande): A₃ = 48018.62(1.005)²⁴ ≈ R54 124.66</p>
+            Stadium 1 (0 → 1,5 jaar, 8% kwartaalliks): A₁ = 50000(1,02)⁶ ≈ R56 308,12<br>
+            Stadium 2 (1,5 → 2 jaar, 6% maandeliks, 6 maande): A₂ = 56308,12(1,005)⁶ ≈ R58 018,62<br>
+            Onttrek R10 000 by jaar 2: saldo = 48 018,62<br>
+            Stadium 3 (2 → 4 jaar, 6% maandeliks, 24 maande): A₃ = 48018,62(1,005)²⁴ ≈ R54 124,66</p>
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Behou ten minste 4-5 desimale plekke (of volle sakrekenaar-akkuraatheid) by elke tussenstadium — vroeë afronding veroorsaak dat die finale antwoord wegdryf.</span></div>
@@ -408,7 +408,7 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "Thabo belê R25 000 teen 9% p.j. maandeliks saamgestel. Naledi belê R25 000 teen 'n nominale jaarlikse koers wat kwartaalliks saamgestel word. Na 3 jaar is albei beleggings presies dieselfde bedrag werd. Bepaal Naledi se nominale jaarlikse koers, korrek tot 2 desimale plekke (as 'n %).",
-          answer: "9.07",
+          answer: "9,07",
           altAnswers: ["9.07%"],
           topic: "Multi-stadium-beleggings met tydlyne"
         }
@@ -447,13 +447,13 @@ MathMagician.registerChapter(9, {
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Los op vir n</div>
             <p>Hoeveel jaar sal dit neem vir R10 000 om te groei tot R20 000 teen 9% p.j. jaarliks saamgestel?<br>
-            2 = (1.09)ⁿ → n = log(2)/log(1.09) ≈ 8.04 jaar → na 9 volle jare (rond op)</p>
+            2 = (1,09)ⁿ → n = log(2)/log(1,09) ≈ 8,04 jaar → na 9 volle jare (rond op)</p>
           </div>
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Los op vir i</div>
             <p>R5 000 groei tot R7 000 in 4 jaar, jaarliks saamgestel. Bereken i.<br>
-            i = (7000/5000)^(1/4) − 1 = (1.4)^0.25 − 1 ≈ 0.0878 = 8.78% p.j.</p>
+            i = (7000/5000)^(1/4) − 1 = (1,4)^0,25 − 1 ≈ 0,0878 = 8,78% p.j.</p>
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Vir waardevermindering (verval), geld dieselfde log/wortel-tegnieke vir A = P(1 − i)ⁿ — vervang net (1 − i) in die plek van (1 + i).</span></div>
@@ -528,7 +528,7 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "Hoeveel jaar (tot 2 desimale plekke) sal dit neem vir R12 000 om te groei tot R18 000 teen 7% p.j. jaarliks saamgestel?",
-          answer: "5.99",
+          answer: "5,99",
           topic: "Oplos vir n en i"
         },
         {
@@ -541,26 +541,26 @@ MathMagician.registerChapter(9, {
         {
           type: "input",
           text: "R6 000 groei tot R9 000 in 3 jaar, jaarliks saamgestel. Bereken i as 'n persentasie (tot 2 desimale plekke).",
-          answer: "14.47",
+          answer: "14,47",
           topic: "Oplos vir n en i"
         },
         {
           type: "mc",
-          text: "'n Belegging moet ten minste R50 000 bereik vanaf R30 000 teen 10% p.j. As n uitwerk tot 5.36 jaar, en rente slegs by volle-jaar-intervalle gekrediteer word, is die minimum heelgetal aantal jare benodig:",
-          options: ["5", "6", "5.36", "5.5"],
+          text: "'n Belegging moet ten minste R50 000 bereik vanaf R30 000 teen 10% p.j. As n uitwerk tot 5,36 jaar, en rente slegs by volle-jaar-intervalle gekrediteer word, is die minimum heelgetal aantal jare benodig:",
+          options: ["5", "6", "5,36", "5,5"],
           answer: 1,
           topic: "Oplos vir n en i"
         },
         {
           type: "input",
-          text: "R18 000 groei tot R30 000 teen 8.5% p.j. jaarliks saamgestel. Bepaal hoeveel jaar dit neem, korrek tot 2 desimale plekke.",
-          answer: "6.26",
+          text: "R18 000 groei tot R30 000 teen 8,5% p.j. jaarliks saamgestel. Bepaal hoeveel jaar dit neem, korrek tot 2 desimale plekke.",
+          answer: "6,26",
           topic: "Oplos vir n en i"
         },
         {
           type: "input",
           text: "'n Masjien verminder in waarde volgens die verminderende-saldo-metode van R500 000 tot R230 000 in 6 jaar. Bepaal die jaarlikse waardeverminderingskoers, korrek tot 2 desimale plekke (as 'n %).",
-          answer: "12.14",
+          answer: "12,14",
           altAnswers: ["12.14%"],
           topic: "Oplos vir n en i"
         },
@@ -586,7 +586,7 @@ MathMagician.registerChapter(9, {
         parts: [
           { label: "a", text: "Bereken die gegroeide waarde teen 9% p.j. maandeliks saamgestel.", marks: 3 },
           { label: "b", text: "Bereken die effektiewe jaarlikse rentekoers vir 9% maandeliks saamgestel (tot 4 desimale plekke as %).", marks: 3 },
-          { label: "c", text: "Vergelyk: sou sy meer verdien met 9.4% p.j. jaarliks saamgestel?", marks: 2 }
+          { label: "c", text: "Vergelyk: sou sy meer verdien met 9,4% p.j. jaarliks saamgestel?", marks: 2 }
         ]
       },
       {
@@ -601,18 +601,18 @@ MathMagician.registerChapter(9, {
     ],
     answers: {
       1: {
-        a: "A=450000(1−0.12×6)=450000(0.28)=R126 000",
-        b: "A=450000(0.88)⁶≈450000×0.4644≈R208 980",
-        c: "1−0.12n=0 → n=1/0.12≈8.33 jaar (na 8⅓ jaar)"
+        a: "A=450000(1−0,12×6)=450000(0,28)=R126 000",
+        b: "A=450000(0,88)⁶≈450000×0,4644≈R208 980",
+        c: "1−0,12n=0 → n=1/0,12≈8,33 jaar (na 8⅓ jaar)"
       },
       2: {
-        a: "A=20000(1+0.09/12)^60=20000(1.0075)^60≈20000×1.5657≈R31 314",
-        b: "i_eff=(1.0075)^12−1≈0.09381=9.3807%",
-        c: "9.4%>9.3807% → 9.4% jaarliks gee effens meer"
+        a: "A=20000(1+0,09/12)^60=20000(1,0075)^60≈20000×1,5657≈R31 314",
+        b: "i_eff=(1,0075)^12−1≈0,09381=9,3807%",
+        c: "9,4%>9,3807% → 9,4% jaarliks gee effens meer"
       },
       3: {
-        a: "A₃=30000(1.08)³≈30000×1.2597≈R37 791",
-        b: "A₅=37791(1+0.10/2)⁴=37791(1.05)⁴≈37791×1.2155≈R45 936"
+        a: "A₃=30000(1,08)³≈30000×1,2597≈R37 791",
+        b: "A₅=37791(1+0,10/2)⁴=37791(1,05)⁴≈37791×1,2155≈R45 936"
       },
       4: { a: "A = 320 000(1 − 0,12)⁴ = R191 902,52", b: "A = 320 000(1 − 0,12 × 4) = R166 400,00", c: "i_eff = (1 + 0,07/12)¹² − 1 = 0,0723 = 7,23%", d: "20 000(1,02)²⁰ + 5 000(1,02)⁸ = 29 718,95 + 5 858,30 = R35 577,25", e: "18 000 = 10 000(1,07)ⁿ → 1,07ⁿ = 1,8 → n = log 1,8 / log 1,07 = 8,69 jaar" }
     }

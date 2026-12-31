@@ -39,7 +39,7 @@ MathMagician.registerChapter(11, {
             Afwykings: −4, −2, 0, 2, 4<br>
             Gekwadreer: 16, 4, 0, 4, 16 → som = 40<br>
             Variansie = 40/5 = 8<br>
-            σ = √8 = 2√2 ≈ 2.83</p>
+            σ = √8 = 2√2 ≈ 2,83</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Voorbeeld: ’n Frekwensieveelhoek</div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":280,"h":200,"view":[-8,-1.5,70,18],"axes":{"tx":10,"ty":5,"x":"punte","y":"f"},"pts":{"a":[-5,0],"b":[5,4],"c":[15,10],"d":[25,16],"e":[35,7],"g":[45,3],"h":[55,0]},"nolab":["a","b","c","d","e","g","h"],"dots":["a","b","c","d","e","g","h"],"seg":[["a","b","ac"],["b","c","ac"],["c","d","ac"],["d","e","ac"],["e","g","ac"],["g","h","ac"]]}'></div><div class="example-step"><span class="step-num">1</span><span>Gebruik dieselfde tabel as die histogram hierbo. Stip elke frekwensie bo die middel van sy klas: (5; 4), (15; 10), (25; 16), (35; 7) en (45; 3).</span></div><div class="example-step"><span class="step-num">2</span><span>Verbind die punte met reguit lyne.</span></div><div class="example-step"><span class="step-num">3</span><span>Maak die vorm toe met ’n frekwensie van 0 een klas voor die eerste en een klas ná die laaste: (−5; 0) en (55; 0).</span></div></div>
@@ -131,7 +131,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Bepaal die standaardafwyking van die datastel 5, 7, 7, 9, 12, korrek tot 2 desimale plekke.",
-          answer: "2.37",
+          answer: "2,37",
           topic: "Histogramme, ogiewe & standaardafwyking"
         },
         {
@@ -166,7 +166,7 @@ MathMagician.registerChapter(11, {
             <div class="def-box-title">📖 Uitskieteridentifikasie</div>
             <p>
               <strong>IKW-metode:</strong> 'n Waarde is 'n uitskieter as dit buite die volgende val:<br>
-              <span class="math">Q1 − 1.5 × IKW</span> (onderste grens) of <span class="math">Q3 + 1.5 × IKW</span> (boonste grens)<br><br>
+              <span class="math">Q1 − 1,5 × IKW</span> (onderste grens) of <span class="math">Q3 + 1,5 × IKW</span> (boonste grens)<br><br>
               <strong>Standaardafwykingmetode:</strong> 'n Waarde is 'n uitskieter as dit meer as 2σ (of soms 3σ) vanaf die gemiddelde is.
             </p>
           </div>
@@ -264,7 +264,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Gemiddelde = 20, σ = 4. Hoeveel standaardafwykings vanaf die gemiddelde is die waarde 30?",
-          answer: "2.5",
+          answer: "2,5",
           altAnswers: ["2,5"],
           topic: "Skeefheid, uitskieters & data-interpretasie"
         },
@@ -277,7 +277,7 @@ MathMagician.registerChapter(11, {
         },
         {
           type: "input",
-          text: "Vir die datastel 12, 15, 18, 20, 22, 24, 60: bepaal Q1, Q3, en die IKW, en sê dan of 60 'n uitskieter is volgens die 1.5×IKW-reël. Antwoord 'ja' of 'nee'.",
+          text: "Vir die datastel 12, 15, 18, 20, 22, 24, 60: bepaal Q1, Q3, en die IKW, en sê dan of 60 'n uitskieter is volgens die 1,5×IKW-reël. Antwoord 'ja' of 'nee'.",
           answer: "ja",
           topic: "Skeefheid, uitskieters & data-interpretasie"
         },
@@ -314,7 +314,7 @@ MathMagician.registerChapter(11, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Voorbeeld: Vergelyking van twee klasse</div>
-            <p>Klas A se punte: gemiddelde = 62, σ = 4.2. Klas B se punte: gemiddelde = 62, σ = 11.5.<br>
+            <p>Klas A se punte: gemiddelde = 62, σ = 4,2. Klas B se punte: gemiddelde = 62, σ = 11,5.<br>
             Albei klasse het dieselfde gemiddelde punt behaal, maar Klas A se punte was baie meer <strong>konsekwent</strong> (saamgetrek naby 62), terwyl Klas B 'n baie wyer spreiding gehad het — sommige leerders het baie goed gevaar, ander baie swak.</p>
           </div>
 <div class="mf-row"><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":200,"h":120,"view":[20,-0.005,104,0.1],"pad":12,"axes":{"x":" ","y":" ","o":false,"tx":20},"fn":[{"f":"Math.exp(-((x-62)**2)/(2*4.2*4.2))/(4.2*2.5066)","c":"ac"}],"asym":[["x",62]],"cap":"Klas A: σ = 4,2"}'></div><div class="mf-fig" data-fig='{"t":"geo","free":true,"w":200,"h":120,"view":[20,-0.005,104,0.1],"pad":12,"axes":{"x":" ","y":" ","o":false,"tx":20},"fn":[{"f":"Math.exp(-((x-62)**2)/(2*11.5*11.5))/(11.5*2.5066)","c":"ac"}],"asym":[["x",62]],"cap":"Klas B: σ = 11,5"}'></div></div>
@@ -409,10 +409,10 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Klas P se punte: 50, 52, 54, 56, 58. Klas Q se punte: 20, 40, 54, 68, 88. Albei klasse het dieselfde gemiddelde (54). Bereken σ vir elke klas en bepaal σ_Q − σ_P, korrek tot 2 desimale plekke.",
-          answer: "20.43",
+          answer: "20,43",
           topic: "Vergelyking van datastelle met standaardafwyking"
         },
-        { type: "input", text: "Vyf waardes het 'n gemiddeld van 10. Vier daarvan is 8, 9, 11 en 12. Bereken die standaardafwyking van al vyf waardes, tot 2 desimale plekke.", answer: "1.41", altAnswers: ["1,41","√2"], topic: "Vergelyking van datastelle met standaardafwyking" }
+        { type: "input", text: "Vyf waardes het 'n gemiddeld van 10. Vier daarvan is 8, 9, 11 en 12. Bereken die standaardafwyking van al vyf waardes, tot 2 desimale plekke.", answer: "1,41", altAnswers: ["1,41","√2"], topic: "Vergelyking van datastelle met standaardafwyking" }
       ]
     },
     {
@@ -440,9 +440,9 @@ MathMagician.registerChapter(11, {
             <div class="example-box-title">✏️ Voorbeeld: Frekwensietabel</div>
             <p>Punte uit 10: waarde 6 (freq 2), 7 (freq 5), 8 (freq 8), 9 (freq 3), 10 (freq 2). n = 20<br>
             Σfx = 6(2)+7(5)+8(8)+9(3)+10(2) = 12+35+64+27+20 = 158<br>
-            Gemiddelde = 158/20 = 7.9<br>
-            Σf(x−x̄)² = 2(1.9)²+5(0.9)²+8(0.1)²+3(1.1)²+2(2.1)² ≈ 7.22+4.05+0.08+3.63+8.82 = 23.8<br>
-            σ = √(23.8/20) ≈ √1.19 ≈ 1.09</p>
+            Gemiddelde = 158/20 = 7,9<br>
+            Σf(x−x̄)² = 2(1,9)²+5(0,9)²+8(0,1)²+3(1,1)²+2(2,1)² ≈ 7,22+4,05+0,08+3,63+8,82 = 23,8<br>
+            σ = √(23,8/20) ≈ √1,19 ≈ 1,09</p>
           </div>
 
           <div class="tip-box"><span class="tip-icon">💡</span><span>Op 'n sakrekenaar gee die invoer van data met frekwensies (bv. as 'n "FREQ"-kolom in STAT-modus) x̄ en σ direk — jy moet steeds weet hoe om die tabel met die hand op te bou vir volpunt-metodevrae.</span></div>
@@ -507,7 +507,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Waardes 4 (freq 3) en 8 (freq 2). Bepaal die gemiddelde.",
-          answer: "5.6",
+          answer: "5,6",
           topic: "Standaardafwyking vanaf 'n frekwensietabel"
         },
         {
@@ -520,7 +520,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Waardes: 2 (freq 1), 4 (freq 2), 6 (freq 1). Bepaal die standaardafwyking (tot 2 desimale plekke).",
-          answer: "1.41",
+          answer: "1,41",
           topic: "Standaardafwyking vanaf 'n frekwensietabel"
         },
         {
@@ -539,7 +539,7 @@ MathMagician.registerChapter(11, {
         {
           type: "input",
           text: "Frekwensietabel: waarde 4 (freq 3), waarde 10 (freq 1), waarde 13 (freq 2). Bepaal die standaardafwyking, korrek tot 2 desimale plekke.",
-          answer: "4.12",
+          answer: "4,12",
           topic: "Standaardafwyking vanaf 'n frekwensietabel"
         },
         { type: "input", text: "'n Datastel het 'n gemiddeld van 20 en 'n standaardafwyking van 3. Elke waarde word verdubbel en dan word 5 bygetel. Wat is die nuwe standaardafwyking?", answer: "6", topic: "Standaardafwyking vanaf 'n frekwensietabel" }
@@ -586,7 +586,7 @@ MathMagician.registerChapter(11, {
       1: {
         a: "Gemiddelde=(12+15+18+18+20+22+24+25+28+30+34+42)/12=288/12=24; Mediaan=(22+24)/2=23",
         b: "Min=12; Q1=18; Mediaan=23; Q3=29; Maks=42",
-        c: "IKW=11; Onderste grens=18−16.5=1.5; Boonste grens=29+16.5=45.5; 42 is NIE 'n uitskieter nie (42<45.5)",
+        c: "IKW=11; Onderste grens=18−16,5=1,5; Boonste grens=29+16,5=45,5; 42 is NIE 'n uitskieter nie (42<45,5)",
         d: "Gemiddelde(24)>Mediaan(23) → effense positiewe skeefheid (stert na regs, getrek deur 42)"
       },
       2: {
@@ -596,8 +596,8 @@ MathMagician.registerChapter(11, {
         d: "By 70 min: lees opeengehoopte freq ≈ 30; oorblywend = 40−30=10; 10/40=25%"
       },
       3: {
-        a: "n=60, mediaanposisie = 30ste waarde. 30 lê tussen (30;14) en (40;32): breukdeel=(30−14)/(32−14)=16/18; mediaan ≈ 30 + (16/18)×10 ≈ 38.9 jaar",
-        b: "Q1-posisie=15de waarde, tussen (30;14) en (40;32): breukdeel=(15−14)/18=1/18; Q1 ≈ 30 + (1/18)×10 ≈ 30.6. Q3-posisie=45ste waarde, tussen (40;32) en (50;48): breukdeel=(45−32)/16=13/16; Q3 ≈ 40 + (13/16)×10 ≈ 48.1. IKW ≈ 48.1 − 30.6 = 17.5",
+        a: "n=60, mediaanposisie = 30ste waarde. 30 lê tussen (30;14) en (40;32): breukdeel=(30−14)/(32−14)=16/18; mediaan ≈ 30 + (16/18)×10 ≈ 38,9 jaar",
+        b: "Q1-posisie=15de waarde, tussen (30;14) en (40;32): breukdeel=(15−14)/18=1/18; Q1 ≈ 30 + (1/18)×10 ≈ 30,6. Q3-posisie=45ste waarde, tussen (40;32) en (50;48): breukdeel=(45−32)/16=13/16; Q3 ≈ 40 + (13/16)×10 ≈ 48,1. IKW ≈ 48,1 − 30,6 = 17,5",
         c: "Opeengehoopte frekwensie by 50 is 48, dus hardlopers ouer as 50 = 60 − 48 = 12"
       },
       4: { a: "42 ÷ 6 = 7", b: "Afwykings −4; −2; −1; 1; 2; 4; kwadrate 16; 4; 1; 1; 4; 16 (som 42); σ² = 42/6 = 7; σ = √7 = 2,65", c: "7 ± 2,65 gee 4,35 tot 9,65: die waardes 5; 6; 8; 9, dus 4 waardes", d: "Middelpunte 5; 15; 25; 35: (4×5 + 9×15 + 12×25 + 5×35)/30 = 630/30 = 21 minute", e: "Modale klas 20 ≤ t &lt; 30; die mediaan (15de–16de waarde) lê ook in 20 ≤ t &lt; 30 (kumulatiewe frekwensies 4; 13; 25; 30)", f: "Die gemiddelde neem met 5 toe (tot 12); die standaardafwyking bly dieselfde (2,65)" }

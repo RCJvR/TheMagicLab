@@ -72,7 +72,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
         <div class="tab-group-btns">
           <button class="tab-btn active" aria-current="page" data-tab="classes" onclick="switchTab('classes', this)"><span class="tab-label">My Classes</span></button>
           <button class="tab-btn" data-tab="assignments" onclick="switchTab('assignments', this)"><span class="tab-label">Assignments</span></button>
-          <button class="tab-btn" data-tab="marking" onclick="switchTab('marking', this)"><span class="tab-label">Grading Grimoire</span></button>
+          <button class="tab-btn" data-tab="marking" onclick="switchTab('marking', this)"><span class="tab-label">Marking</span></button>
           <button class="tab-btn" data-tab="notebooks" onclick="switchTab('notebooks', this)"><span class="tab-label">Notebooks</span><span id="nb-tab-badge" class="help-tab-badge" style="display:none;"></span></button>
           <button class="tab-btn" data-tab="markbook" onclick="switchTab('markbook', this)"><span class="tab-label">Markbook</span></button>
           <button class="tab-btn" data-tab="rubric" onclick="switchTab('rubric', this)"><span class="tab-label">Rubric Builder</span></button>
@@ -82,7 +82,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
       <div class="tab-group" role="group" aria-labelledby="tab-group-1">
         <div class="tab-group-name" id="tab-group-1">In the classroom</div>
         <div class="tab-group-btns">
-          <button class="tab-btn" data-tab="livegame" onclick="switchTab('livegame', this)"><span class="tab-label">The Arena</span></button>
+          <button class="tab-btn" data-tab="livegame" onclick="switchTab('livegame', this)"><span class="tab-label">Live Class Quiz</span></button>
           <button class="tab-btn" data-tab="classroom" onclick="switchTab('classroom', this)"><span class="tab-label">Classroom Tools</span></button>
           <button class="tab-btn" data-tab="log" onclick="switchTab('log', this)"><span class="tab-label">Class Log</span></button>
           <button class="tab-btn" data-tab="help" onclick="switchTab('help', this)"><span class="tab-label">Help Requests</span><span id="help-tab-badge" class="help-tab-badge" style="display:none;"></span></button>
@@ -101,7 +101,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
         <div class="tab-group-btns">
           <button class="tab-btn" data-tab="reports" onclick="switchTab('reports', this)"><span class="tab-label">Report Comments</span></button>
           <button class="tab-btn" data-tab="training" onclick="switchTab('training', this)"><span class="tab-label">Teacher Training</span></button>
-          <a class="tab-btn" href="teacher-check.html" title="Check and grow your own subject knowledge"><span class="tab-label">Skills Seer</span></a>
+          <a class="tab-btn" href="teacher-check.html" title="Check and grow your own subject knowledge"><span class="tab-label">Teacher Skills Check</span></a>
           <a class="tab-btn" id="accRegisterLink" href="accommodations.html" style="display:none"><span class="tab-label">Accommodations</span></a>
         </div>
       </div>
@@ -154,7 +154,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
           </div>
           <div id="class-teachers-panel" class="ct-panel" hidden></div>
         </div>
-        <nav class="td-jump" aria-label="On this page"><a href="#class-overview">Overview</a><a href="#td-learners">Learners</a><a href="#mm-class-results">Math Magician</a><a href="#ss-class-results">Science Sage</a><a href="#tt-class-results">Tech Tower</a><a href="#cc-class-results">Computer Codex</a></nav>
+        <nav class="td-jump" aria-label="On this page"><a href="#class-overview">Overview</a><a href="#td-learners">Learners</a><a href="#mm-class-results">Mathematics</a><a href="#ss-class-results">Science</a><a href="#tt-class-results">Technology</a><a href="#cc-class-results">CAT, IT and Coding</a></nav>
         <div id="class-overview" class="mmr"></div>
         <section class="mmr" id="td-learners">
           <div class="mmr-head"><div><h2 class="mmr-title">Learners</h2><div class="mmr-sub">Experience points, days in a row and lessons finished in each tool.</div></div></div>
@@ -201,7 +201,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
     <!-- ═══ TAB: GRADING GRIMOIRE (written tasks: hand-in and marking) ═══ -->
     <div class="tab-panel" id="tab-marking">
       <div class="page-header">
-        <h1>Grading Grimoire</h1>
+        <h1>Marking</h1>
         <p>Set written tasks, and mark what learners hand in: typed work, PDFs or photos of their writing. Ticks add themselves up, rubrics sit beside the work, and you return the marks when you are ready.</p>
       </div>
       <div class="assign-toolbar">
@@ -218,19 +218,19 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
     <div class="tab-panel" id="tab-markbook">
       <div class="page-header">
         <h1>Markbook</h1>
-        <p>Every mark for a class in one place: tasks you add, marks returned from Grading Grimoire, and imports from the Assessment Tracker and Test Tome. Term and year marks work themselves out from each task's weight.</p>
+        <p>Every mark for a class in one place: tasks you add, marks returned from Marking, and imports from the Assessment Tracker and Practice Tests. Term and year marks work themselves out from each task's weight.</p>
       </div>
       <div class="mb-toolbar">
         <label class="mb-field">Class <select id="mb-class" class="form-input"></select></label>
         <button type="button" class="btn-primary" id="mb-add-task">Add a task</button>
         <button type="button" class="back-btn" id="mb-add-learner">Add a learner by name</button>
-        <label class="mb-field">Import <select id="mb-import" class="form-input"><option value="">Choose…</option><option value="tracker">Assessment Tracker (this browser)</option><option value="tome">Test Tome session</option></select></label>
+        <label class="mb-field">Import <select id="mb-import" class="form-input"><option value="">Choose…</option><option value="tracker">Assessment Tracker (this browser)</option><option value="tome">Practice test session</option></select></label>
         <label class="mb-field">Export <select id="mb-export" class="form-input"><option value="">Choose…</option><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV</option></select></label>
         <label class="mb-check"><input type="checkbox" id="mb-missing"> Missing counts as 0</label>
       </div>
       <div class="mb-sub"><span id="mb-weights" class="mb-weights"></span><span id="mb-status" class="mb-status" role="status" aria-live="polite"></span></div>
       <p class="mb-hint">Type a mark, or <b>a</b> absent, <b>e</b> excused, <b>x</b> exempt, <b>m</b> missing. Enter and the arrow keys move between cells. Click a task's name to edit it.</p>
-      <div id="mb-grid"></div>
+      <div id="mb-grid"><div class="empty-state"><h3>Loading the markbook…</h3></div></div>
 
       <dialog class="mb-dialog" id="mb-task-dlg" aria-labelledby="mb-task-head">
         <form id="mb-task-form" novalidate>
@@ -252,7 +252,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
         </form>
       </dialog>
       <dialog class="mb-dialog" id="mb-tome-dlg" aria-labelledby="mb-tome-head">
-        <h2 id="mb-tome-head">Import a Test Tome session</h2>
+        <h2 id="mb-tome-head">Import a practice test session</h2>
         <p class="mb-hint">Each result goes to the learner with the same account, or else the same name. A learner's latest result is used.</p>
         <div id="mb-tome-list" class="mb-picks"></div>
         <div class="mb-actions"><span style="flex:1"></span><button type="button" class="back-btn" id="mb-tome-cancel">Cancel</button></div>
@@ -264,17 +264,17 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
     <div class="tab-panel" id="tab-livegame">
 
       <div class="page-header">
-        <h1>The Arena</h1>
+        <h1>Live Class Quiz</h1>
         <p>Host a live quiz battle — pick a tool and topic, learners join with a code on their own device and compete for the top of the leaderboard.</p>
       </div>
 
       <!-- Test Tome: exam-style practice tests that mark themselves -->
       <div class="aa-card">
-        <h2 class="aa-st-title">Test Tome</h2>
+        <h2 class="aa-st-title">Practice Tests</h2>
         <p class="aa-hint">Exam-style practice tests that mark themselves, with an explanation for every answer. Start a results session to get a class code: learners' marks come to you, with the questions and topics the class got wrong most.</p>
         <div class="aa-actions">
           <a class="aa-btn aa-btn--primary" href="test-tome.html?view=results">Class results</a>
-          <a class="aa-btn" href="test-tome.html">Open Test Tome</a>
+          <a class="aa-btn" href="test-tome.html">Open Practice Tests</a>
         </div>
       </div>
 
@@ -290,7 +290,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
         <div class="form-field">
           <label for="lg-topic-search" class="form-label">Topics — pulled from each lesson's own Knowledge Check questions</label>
           <input class="form-input" id="lg-topic-search" placeholder="Filter topics…" oninput="_filterGameQuestionPicker()">
-          <div id="lg-topic-picker" class="lesson-picker"></div>
+          <div id="lg-topic-picker" class="lesson-picker"><div class="lesson-picker-empty">Loading the topics…</div></div>
           <div id="lg-question-count" class="lesson-picker-count">0 questions available from selected topics</div>
         </div>
         <div class="td-pair">
@@ -599,7 +599,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
     <div class="tab-panel" id="tab-classroom">
       <div class="page-header">
         <h1>Classroom Tools</h1>
-        <p>A random name picker, group maker, seating charts and Timer Talisman for the front of the room.</p>
+        <p>A random name picker, group maker, seating charts and the Exam and Study Timer for the front of the room.</p>
       </div>
       <div class="aa-subtabs" role="tablist" aria-label="Classroom tools">
         <button class="aa-subtab active" type="button" role="tab" data-sub="picker">Random picker</button>
@@ -738,14 +738,14 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
 
       <div class="aa-subpanel" id="tab-classroom-timer" role="tabpanel" hidden>
         <div class="aa-card">
-          <h2 class="aa-st-title">Timer Talisman</h2>
-          <p class="aa-hint">The classroom timer is now Timer Talisman: countdowns, Pomodoro, a clock, a stopwatch and an exam timer with reading time, in your own colours, that fills the screen. A quick countdown below opens it in a new tab, ready to start.</p>
+          <h2 class="aa-st-title">Exam and Study Timer</h2>
+          <p class="aa-hint">The classroom timer is now the Exam and Study Timer: countdowns, Pomodoro, a clock, a stopwatch and an exam timer with reading time, in your own colours, that fills the screen. A quick countdown below opens it in a new tab, ready to start.</p>
           <div class="aa-row">
             <div><label class="aa-lbl" for="tm-label">Heading on the screen (optional)</label><input class="aa-in" id="tm-label" maxlength="60" placeholder="e.g. Pack up"></div>
           </div>
           <div class="aa-actions" id="tm-quick"></div>
           <div class="aa-actions">
-            <a class="aa-btn aa-btn--primary" href="timer-talisman.html" target="_blank" rel="noopener">Open Timer Talisman</a>
+            <a class="aa-btn aa-btn--primary" href="timer-talisman.html" target="_blank" rel="noopener">Open the Exam and Study Timer</a>
             <span class="aa-hint">for an exam timer, Pomodoro, a clock or your own settings</span>
           </div>
         </div>
@@ -926,47 +926,47 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
         <div class="training-intro-text">
           <h2 class="training-intro-title">You don't need to be an expert. You need to be one lesson ahead.</h2>
           <div class="training-intro-body">These modules are designed for teachers who've been assigned STEM subjects without specialist training. Each module explains the concept, how to teach it, what trips learners up, and what a good lesson looks like in practice.</div>
-          <div class="training-intro-body" style="margin-top:12px"><strong>Not sure where to start?</strong> Skills Seer covers every subject on the site. Answer five questions on a topic, then get a refresher, wrong answers to practise on and a lesson plan for tomorrow. Only you see your results.</div>
-          <a href="teacher-check.html" class="aa-btn" style="margin-top:16px;text-decoration:none;background:var(--sl-btn);color:var(--sl-btn-tx)">Open Skills Seer</a>
+          <div class="training-intro-body" style="margin-top:12px"><strong>Not sure where to start?</strong> The Teacher Skills Check covers every subject on the site. Answer five questions on a topic, then get a refresher, wrong answers to practise on and a lesson plan for tomorrow. Only you see your results.</div>
+          <a href="teacher-check.html" class="aa-btn" style="margin-top:16px;text-decoration:none;background:var(--sl-btn);color:var(--sl-btn-tx)">Open the Teacher Skills Check</a>
         </div>
       </div>
 
       <!-- Tool tabs -->
       <div class="training-tool-tabs" id="training-tool-tabs">
         <button type="button" class="training-tool-tab active" aria-pressed="true" onclick="switchTrainingTool('java-genie', this)">
-                      <span class="training-tool-tab-name">Java Genie</span>
+                      <span class="training-tool-tab-name">Java Drawing</span>
             <span class="training-tool-tab-prog" data-tool="java-genie" id="jg-prog">0 / 6 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('web-wizard', this)">
-                      <span class="training-tool-tab-name">Web Wizard</span>
+                      <span class="training-tool-tab-name">Web Page Builder</span>
             <span class="training-tool-tab-prog" data-tool="web-wizard" id="ww-prog">0 / 5 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('ai-oracle', this)">
-                      <span class="training-tool-tab-name">AI Oracle</span>
+                      <span class="training-tool-tab-name">How AI Works</span>
             <span class="training-tool-tab-prog" data-tool="ai-oracle" id="ao-prog">0 / 4 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('math-magician', this)">
-                      <span class="training-tool-tab-name">Math Magician</span>
+                      <span class="training-tool-tab-name">Mathematics</span>
             <span class="training-tool-tab-prog" data-tool="math-magician" id="mm-prog">0 / 14 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('science-sage', this)">
-                      <span class="training-tool-tab-name">Science Sage</span>
+                      <span class="training-tool-tab-name">Science</span>
             <span class="training-tool-tab-prog" data-tool="science-sage" id="ss-prog">0 / 19 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('computer-codex', this)">
-                      <span class="training-tool-tab-name">Computer Codex</span>
+                      <span class="training-tool-tab-name">CAT, IT and Coding</span>
             <span class="training-tool-tab-prog" data-tool="computer-codex" id="cc-prog">0 / 7 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('code-conjurer', this)">
-                      <span class="training-tool-tab-name">Code Conjurer</span>
+                      <span class="training-tool-tab-name">Java for IT</span>
             <span class="training-tool-tab-prog" data-tool="code-conjurer" id="cj-prog">0 / 5 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('tech-tower', this)">
-                      <span class="training-tool-tab-name">Tech Tower</span>
+                      <span class="training-tool-tab-name">Technology</span>
             <span class="training-tool-tab-prog" data-tool="tech-tower" id="tt-prog">0 / 7 modules</span>
         </button>
         <button type="button" class="training-tool-tab" aria-pressed="false" onclick="switchTrainingTool('robot-realm', this)">
-                      <span class="training-tool-tab-name">Robot Realm</span>
+                      <span class="training-tool-tab-name">Robot Simulator</span>
             <span class="training-tool-tab-prog" data-tool="robot-realm" id="rr-prog">0 / 6 modules</span>
         </button>
       </div>
@@ -1006,7 +1006,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
       </div>
 
       <div class="atp-print-title" id="atpPrintTitle"></div>
-      <div id="atpViewContent"></div>
+      <div id="atpViewContent"><div class="empty-state"><h3>Loading the planner…</h3></div></div>
 
     </div><!-- /tab-planning -->
 

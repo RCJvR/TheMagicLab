@@ -34,7 +34,7 @@ MathMagician.registerChapter(16, {
             <div class="example-box-title">✏️ Building a frequency table</div>
             <div class="example-step"><span class="step-num">1</span><span>Raw data (test scores): 7, 5, 8, 7, 6, 9, 5, 7, 8, 6, 7, 10, 5, 6, 8</span></div>
             <div class="example-step"><span class="step-num">2</span><span>Tally each value: 5→3, 6→3, 7→4, 8→3, 9→1, 10→1. Total = 15.</span></div>
-            <div class="example-step"><span class="step-num">3</span><span>Relative frequency: each frequency ÷ 15. e.g. 7 → 4/15 ≈ 0.27.</span></div>
+            <div class="example-step"><span class="step-num">3</span><span>Relative frequency: each frequency ÷ 15. e.g. 7 → 4/15 ≈ 0,27.</span></div>
           </div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🎮 Try it — Frequency Table Builder</div>
@@ -108,7 +108,7 @@ MathMagician.registerChapter(16, {
           <div class="example-box">
             <div class="example-box-title">✏️ Worked example</div>
             <div class="example-step"><span class="step-num">1</span><span>Data: <span class="math">4, 7, 2, 9, 4, 6, 4, 8</span></span></div>
-            <div class="example-step"><span class="step-num">2</span><span><strong>Mean:</strong> <span class="math">44 ÷ 8 = 5.5</span></span></div>
+            <div class="example-step"><span class="step-num">2</span><span><strong>Mean:</strong> <span class="math">44 ÷ 8 = 5,5</span></span></div>
             <div class="example-step"><span class="step-num">3</span><span><strong>Median (sorted):</strong> 2,4,4,4,6,7,8,9 → <span class="math">(4+6)÷2 = 5</span></span></div>
             <div class="example-step"><span class="step-num">4</span><span><strong>Mode:</strong> 4 &nbsp;&nbsp; <strong>Range:</strong> <span class="math">9−2=7</span></span></div>
           </div>
@@ -161,12 +161,12 @@ MathMagician.registerChapter(16, {
       },
       questions: [
         { type: "input", text: "Find the mean of: 12, 15, 9, 18, 6.", answer: "12", topic: "Central tendency" },
-        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. What is the median?", options: ["9", "7.5", "7", "8"], answer: 3, topic: "Central tendency" },
+        { type: "mc", text: "Data: 3, 7, 7, 9, 11, 13. What is the median?", options: ["9", "7,5", "7", "8"], answer: 3, topic: "Central tendency" },
         { type: "input", text: "Data: 5, 8, 5, 3, 5, 9, 8. What is the mode?", answer: "5", topic: "Central tendency" },
         { type: "mc", text: "A data set has mean 14 with 5 values. A 6th value of 14 is added. What is the new mean?", options: ["Cannot determine", "14", "13", "15"], answer: 1, topic: "Central tendency" },
         { type: "input", text: "Data: 2, 6, 10, 14, 18. What is the range?", answer: "16", topic: "Central tendency" },
         { type: "input", text: "A set of 6 numbers has a mean of 15. Five of the numbers are 12, 14, 16, 18, and 10. Find the sixth number.", answer: "20", topic: "Central tendency" },
-        { type: "input", text: "The mean of 8 numbers is 22. One number, 46, is removed. What is the mean of the remaining 7 numbers, to 2 decimal places?", answer: "18.57", topic: "Central tendency" },
+        { type: "input", text: "The mean of 8 numbers is 22. One number, 46, is removed. What is the mean of the remaining 7 numbers, to 2 decimal places?", answer: "18,57", topic: "Central tendency" },
       ]
     },
     {
@@ -243,7 +243,7 @@ MathMagician.registerChapter(16, {
       questions: [
         { type: "mc", text: "Which graph is most appropriate for showing how a learner's scores changed over 6 months?", options: ["Bar graph", "Pie chart", "Line graph", "Histogram"], answer: 2, topic: "Graphs" },
         { type: "input", text: "A category has frequency 9 out of 36 total. What is the pie chart sector angle in degrees?", answer: "90", topic: "Graphs" },
-        { type: "mc", text: "In a stem-and-leaf plot, the entry 4 | 2 5 8 represents:", options: ["4, 5, 8", "42, 45, 48", "24, 54, 84", "4.2, 4.5, 4.8"], answer: 1, topic: "Graphs" },
+        { type: "mc", text: "In a stem-and-leaf plot, the entry 4 | 2 5 8 represents:", options: ["4, 5, 8", "42, 45, 48", "24, 54, 84", "4,2; 4,5; 4,8"], answer: 1, topic: "Graphs" },
         { type: "mc", text: "What distinguishes a histogram from a bar graph?", options: ["Histogram bars touch (continuous data)", "Bar graphs can't show frequencies", "They are identical", "Histograms use circles"], answer: 0, topic: "Graphs" },
         { type: "input", text: "Four categories have frequencies 6, 9, 12, 3. What is the total?", answer: "30", topic: "Graphs" },
         { type: "input", text: "A pie chart shows 4 categories with angles 144°, 90°, 72°, and x°. Find x, then state what percentage of the total this represents.", answer: "15", topic: "Graphs" },
@@ -315,10 +315,10 @@ MathMagician.registerChapter(16, {
       questions: [
         { type: "mc", text: "Data: 5, 6, 7, 7, 8, 50. Which measure is most affected by the outlier 50?", options: ["Mode", "Median", "Mean", "Range only"], answer: 2, topic: "Interpretation" },
         { type: "mc", text: "A bar chart's y-axis starts at 95 instead of 0. This:", options: ["Is required when values are close", "Only affects pie charts", "Improves clarity", "Misleads by exaggerating differences"], answer: 3, topic: "Interpretation" },
-        { type: "input", text: "Data: 3, 5, 5, 6, 7, 40. What is the median?", answer: "5.5", topic: "Interpretation" },
+        { type: "input", text: "Data: 3, 5, 5, 6, 7, 40. What is the median?", answer: "5,5", topic: "Interpretation" },
         { type: "mc", text: "Test scores over 5 weeks: 40, 55, 62, 70, 68. The general trend is:", options: ["Constant", "Decreasing", "No trend", "Increasing then slightly decreasing"], answer: 3, topic: "Interpretation" },
         { type: "mc", text: "Which would NOT make a graph misleading?", options: ["3D effects on a bar chart", "Leaving out a title", "Labelling both axes clearly", "Starting y-axis at 50"], answer: 2, topic: "Interpretation" },
-        { type: "input", text: "Data set: 4, 6, 6, 8, 9, 47. Calculate the mean (to 2 d.p.).", answer: "13.33", topic: "Interpretation" },
+        { type: "input", text: "Data set: 4, 6, 6, 8, 9, 47. Calculate the mean (to 2 d.p.).", answer: "13,33", topic: "Interpretation" },
         { type: "input", text: "A shop records daily sales (in Rand) for a week: 800, 850, 900, 820, 780, 3200, 830. Identify the outlier and calculate the mean sales WITHOUT it (round to the nearest Rand).", answer: "830", topic: "Interpretation" },
       ]
     },
@@ -431,12 +431,12 @@ MathMagician.registerChapter(16, {
         answers: [
           { num: "Q1a", ans: "11→1, 12→2, 13→1, 14→4, 15→1, 16→1, 17→3, 18→1, 19→1; Total=15", note: "All 15 values accounted for" },
           { num: "Q1b", ans: "Mode = 14", note: "Appears 4 times" },
-          { num: "Q1c", ans: "Mean ≈ 14.87", note: "Sum=223; 223÷15=14.87" },
+          { num: "Q1c", ans: "Mean ≈ 14,87", note: "Sum=223; 223÷15=14,87" },
           { num: "Q1d", ans: "Median = 14", note: "Sorted 15 values; 8th = 14" },
           { num: "Q1e", ans: "Range = 8", note: "19−11=8" },
           { num: "Q2a", ans: "Maths 108°; Science 90°; English 72°; History 54°; Art 36°", note: "(f÷40)×360 for each" },
           { num: "Q2b", ans: "Pie chart with all 5 labelled sectors; angles sum to 360°", note: "Check labelling" },
-          { num: "Q2c", ans: "30%", note: "12÷40=0.30" },
+          { num: "Q2c", ans: "30%", note: "12÷40=0,30" },
         ]
       },
       {
@@ -447,12 +447,12 @@ MathMagician.registerChapter(16, {
           { num: "Q3c", ans: "Mean = 58", note: "348÷6=58" },
           { num: "Q3d", ans: "April to May (+15 marks)", note: "55→70" },
           { num: "Q4a", ans: "Outliers: 12 and 90", note: "Both far from the 25–32 cluster" },
-          { num: "Q4b", ans: "With all 8: mean=34.6; without 12 and 90: mean=29.2", note: "277÷8=34.6; 175÷6=29.2" },
-          { num: "Q4c", ans: "Median (≈29.5) better represents the data", note: "Mean distorted by outliers 12 and 90" },
+          { num: "Q4b", ans: "With all 8: mean=34,6; without 12 and 90: mean=29,2", note: "277÷8=34,6; 175÷6=29,2" },
+          { num: "Q4c", ans: "Median (≈29,5) better represents the data", note: "Mean distorted by outliers 12 and 90" },
           { num: "Q5a", ans: "30 learners", note: "3+8+10+6+3 = 30" },
           { num: "Q5b", ans: "90–99 (3 learners in both classes)", note: "Only range where 8A and 8B match exactly" },
           { num: "Q5c", ans: "19 learners", note: "8A: 6+3=9; 8B: 7+3=10; total = 9+10 = 19" },
-          { num: "Q5d", ans: "30.0%", note: "9÷30×100 = 30%" },
+          { num: "Q5d", ans: "30,0%", note: "9÷30×100 = 30%" },
         ]
       },
     ]

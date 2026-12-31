@@ -206,7 +206,7 @@
     k.short = SHORT[k.id] || k.name;
     const c = COACH[k.id];
     k.pitfall = c ? c[0] : '';
-    k.practice = c ? c[1] : 'Work through the Computer Codex lesson and its quiz together, then plan how to teach it.';
+    k.practice = c ? c[1] : 'Work through the lesson and its quiz together, then plan how to teach it.';
   }));
   const SKILLS = FRAMEWORK.strands.flatMap(s => s.skills.map(k => Object.assign({ strand: s.id }, k)));
 

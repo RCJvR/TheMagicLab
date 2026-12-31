@@ -203,9 +203,9 @@
           "q": "What is the nearest star system to our Sun?",
           "qAf": "Wat is die naaste sterstelsel aan ons Son?",
           "options": [
-            "Alpha Centauri, about 4.3 light years away",
-            "The Andromeda Galaxy, about 2.5 million light years away",
-            "The Moon, about 1.3 light seconds away",
+            "Alpha Centauri, about 4,3 light years away",
+            "The Andromeda Galaxy, about 2,5 million light years away",
+            "The Moon, about 1,3 light seconds away",
             "Pluto, about 6 billion km away"
           ],
           "optionsAf": [
@@ -799,8 +799,8 @@
               "q": "What is the density of the cork block?",
               "qAf": "Wat is die digtheid van die kurkblok?",
               "options": [
-                "0.24 g/cm³",
-                "2.4 g/cm³",
+                "0,24 g/cm³",
+                "2,4 g/cm³",
                 "24 g/cm³",
                 "124 g/cm³"
               ],
@@ -811,12 +811,12 @@
                 "124 g/cm³"
               ],
               "answer": 0,
-              "explain": "24 g ÷ 100 cm³ = 0.24 g/cm³.",
+              "explain": "24 g ÷ 100 cm³ = 0,24 g/cm³.",
               "explainAf": "24 g ÷ 100 cm³ = 0,24 g/cm³.",
               "calc": true,
               "working": [
                 "Density = mass ÷ volume.",
-                "24 g ÷ 100 cm³ = 0.24 g/cm³."
+                "24 g ÷ 100 cm³ = 0,24 g/cm³."
               ],
               "workingAf": [
                 "Digtheid = massa ÷ volume.",
@@ -850,7 +850,7 @@
                 "Al drie"
               ],
               "answer": 0,
-              "explain": "Only cork (0.24 g/cm³) is less dense than water. Aluminium (2.7 g/cm³) and iron (7.9 g/cm³) are denser, so they sink.",
+              "explain": "Only cork (0,24 g/cm³) is less dense than water. Aluminium (2,7 g/cm³) and iron (7,9 g/cm³) are denser, so they sink.",
               "explainAf": "Net kurk (0,24 g/cm³) is minder dig as water. Aluminium (2,7 g/cm³) en yster (7,9 g/cm³) is digter, dus sink hulle."
             },
             {

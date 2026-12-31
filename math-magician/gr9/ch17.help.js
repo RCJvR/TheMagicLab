@@ -27,7 +27,7 @@ MMHelp.add(9, 17, {
     ["K","i:6","Two square pyramids base to base.","Twee vierkantige piramides basis teen basis.",["4 + 1 + 1 = 6 vertices"],["4 + 1 + 1 = 6 hoekpunte"]],
     ["R","i:30","E = F + V − 2.","E = F + V − 2.",["E = 12 + 20 − 2","= 30"],["E = 12 + 20 − 2","= 30"]],
     ["K","m4:1","\"Dodeca\" means 12.","\"Dodeka\" beteken 12.",["A dodecahedron has 12 pentagonal faces."],["'n Dodekaëder het 12 vyfhoekige vlakke."]],
-    ["R","i:43.98","Length = circumference = 2πr.","Lengte = omtrek = 2πr.",["2 × π × 7","= 43.98 cm"],["2 × π × 7","= 43,98 cm"]]
+    ["R","i:43.98","Length = circumference = 2πr.","Lengte = omtrek = 2πr.",["2 × π × 7","= 43,98 cm"],["2 × π × 7","= 43,98 cm"]]
   ],
   "1702": [
     ["R","i:9","E = 3n with n = 3.","E = 3n met n = 3.",["3 + 3 + 3 = 9 edges (top, bottom, sides)"],["3 + 3 + 3 = 9 rande (bo, onder, kante)"]],

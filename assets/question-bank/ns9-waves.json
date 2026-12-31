@@ -51,13 +51,13 @@
       "slot": "wave-speed",
       "skill": "application",
       "variant": "B",
-      "q": "A wave has frequency 20 Hz and wavelength 0.5 m. What is its speed?",
+      "q": "A wave has frequency 20 Hz and wavelength 0,5 m. What is its speed?",
       "qAf": "ŉ Golf het frekwensie 20 Hz en golflengte 0,5 m. Wat is sy spoed?",
       "options": [
         "10 m/s",
         "40 m/s",
-        "20.5 m/s",
-        "0.025 m/s"
+        "20,5 m/s",
+        "0,025 m/s"
       ],
       "optionsAf": [
         "10 m/s",
@@ -66,7 +66,7 @@
         "0,025 m/s"
       ],
       "answer": 0,
-      "explain": "v = f × λ = 20 × 0.5 = 10 m/s.",
+      "explain": "v = f × λ = 20 × 0,5 = 10 m/s.",
       "explainAf": "v = f × λ = 20 × 0,5 = 10 m/s."
     },
     {

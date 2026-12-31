@@ -111,15 +111,15 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "P(A) = 0.4, P(B) = 0.5, P(A∩B) = 0.2. Find P(A∪B).",
-          answer: "0.7",
+          text: "P(A) = 0,4, P(B) = 0,5, P(A∩B) = 0,2. Find P(A∪B).",
+          answer: "0,7",
           altAnswers: ["0,7"],
           topic: "Probability basics & Venn diagrams"
         },
         {
           type: "mc",
-          text: "If P(A) = 0.3, then P(A') =",
-          options: ["0.3", "0.7", "0.03", "1.3"],
+          text: "If P(A) = 0,3, then P(A') =",
+          options: ["0,3", "0,7", "0,03", "1,3"],
           answer: 1,
           topic: "Probability basics & Venn diagrams"
         },
@@ -132,8 +132,8 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "In a group, P(A) = 0.6, P(B) = 0.4, P(A∪B) = 0.8. Find P(A∩B).",
-          answer: "0.2",
+          text: "In a group, P(A) = 0,6, P(B) = 0,4, P(A∪B) = 0,8. Find P(A∩B).",
+          answer: "0,2",
           altAnswers: ["0,2"],
           topic: "Probability basics & Venn diagrams"
         },
@@ -212,8 +212,8 @@ MathMagician.registerChapter(14, {
               <p style="color:rgba(221,225,240,0.62);font-size:12px;margin-bottom:8px;">Enter any 3 of the 4 values — leave the unknown as blank or 0.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
                 <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A)</div><input id="g10c14t2pa" type="number" step="0.01" min="0" max="1" value="0.6" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0.4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
-                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0.2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(B)</div><input id="g10c14t2pb" type="number" step="0.01" min="0" max="1" value="0,4" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
+                <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∩B)</div><input id="g10c14t2pab" type="number" step="0.01" min="0" max="1" value="0,2" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">P(A∪B)</div><input id="g10c14t2paub" type="number" step="0.01" min="0" max="1" placeholder="?" style="width:70px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:14px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
                 <button id="g10c14t2addBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Solve</button>
               </div>
@@ -300,8 +300,8 @@ MathMagician.registerChapter(14, {
       questions: [
         {
           type: "mc",
-          text: "Events A and B are mutually exclusive. P(A) = 0.3, P(B) = 0.4. P(A∪B) =",
-          options: ["0.12", "0.7", "1.0", "0.58"],
+          text: "Events A and B are mutually exclusive. P(A) = 0,3, P(B) = 0,4. P(A∪B) =",
+          options: ["0,12", "0,7", "1,0", "0,58"],
           answer: 1,
           topic: "Mutually exclusive & complementary events"
         },
@@ -314,8 +314,8 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "P(event) = 0.35. Find P(complement).",
-          answer: "0.65",
+          text: "P(event) = 0,35. Find P(complement).",
+          answer: "0,65",
           altAnswers: ["0,65"],
           topic: "Mutually exclusive & complementary events"
         },
@@ -335,15 +335,15 @@ MathMagician.registerChapter(14, {
         },
         {
           type: "input",
-          text: "A biased coin has P(heads) = 0.3. It is tossed 3 times. Find P(at least one heads), correct to 3 decimal places.",
-          answer: "0.657",
+          text: "A biased coin has P(heads) = 0,3. It is tossed 3 times. Find P(at least one heads), correct to 3 decimal places.",
+          answer: "0,657",
           altAnswers: ["0,657"],
           topic: "Mutually exclusive & complementary events"
         },
         {
           type: "input",
-          text: "P(A) = 0.45, P(B) = 0.35, and A and B are mutually exclusive. Find P(A' ∩ B').",
-          answer: "0.2",
+          text: "P(A) = 0,45, P(B) = 0,35, and A and B are mutually exclusive. Find P(A' ∩ B').",
+          answer: "0,2",
           altAnswers: ["0,2", "0.20", "0,20"],
           topic: "Mutually exclusive & complementary events"
         }
@@ -375,14 +375,14 @@ MathMagician.registerChapter(14, {
 
           <div class="example-box">
             <div class="example-box-title">✏️ Example</div>
-            <p>A fair coin is tossed 10 times, giving 7 heads. Relative frequency of heads = 7/10 = 0.7 — quite far from the theoretical P(heads) = 0.5.<br>
-            The same coin tossed 1 000 times gives 508 heads. Relative frequency = 508/1000 = 0.508 — much closer to 0.5, as expected from the law of large numbers.</p>
+            <p>A fair coin is tossed 10 times, giving 7 heads. Relative frequency of heads = 7/10 = 0,7 — quite far from the theoretical P(heads) = 0,5.<br>
+            The same coin tossed 1 000 times gives 508 heads. Relative frequency = 508/1000 = 0,508 — much closer to 0,5, as expected from the law of large numbers.</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: A die that is not fair: a 6 is three times as likely as each other number</div><div class="example-step"><span class="step-num">1</span><span>Let P(1) = P(2) = P(3) = P(4) = P(5) = x. Then P(6) = 3x.</span></div><div class="example-step"><span class="step-num">2</span><span>All the probabilities add up to 1: 5x + 3x = 1, so x = 1/8.</span></div><div class="example-step"><span class="step-num">3</span><span>P(6) = 3/8.</span></div></div>
           <div class="def-box" style="border-color:rgba(99,102,241,0.30);background:rgba(99,102,241,0.07);">
             <div class="def-box-title" style="color:#a5b4fc;">🔢 Coin Toss Simulator — Relative Frequency vs Theoretical</div>
-            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simulate tossing a fair coin many times — watch how the relative frequency of heads settles near 0.5 as trials increase.</p>
+            <p style="margin-bottom:10px;color:rgba(221,225,240,0.70);font-size:13px;">Simulate tossing a fair coin many times — watch how the relative frequency of heads settles near 0,5 as trials increase.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
               <div><div style="font-size:11px;color:rgba(221,225,240,0.62);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Number of tosses</div><input id="g10c14rfN" type="number" value="50" min="1" max="10000" style="width:90px;background:#1e1b4b;border:1px solid rgba(99,102,241,0.40);color:#fcd34d;padding:7px;border-radius:7px;font-size:15px;font-family:'JetBrains Mono',monospace;text-align:center;"></div>
               <button id="g10c14rfBtn" style="background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:7px 16px;border-radius:7px;font-weight:700;cursor:pointer;border:none;font-size:14px;">Toss coins</button>
@@ -435,13 +435,13 @@ MathMagician.registerChapter(14, {
         {
           type: "input",
           text: "A spinner is spun 200 times and lands on red 55 times. Find the relative frequency of red (as a decimal, to 2 decimal places).",
-          answer: "0.28",
+          answer: "0,28",
           altAnswers: ["0,28"],
           topic: "Relative frequency vs theoretical probability"
         },
         {
           type: "mc",
-          text: "A coin is tossed 5 times giving 4 heads. This large deviation from 0.5 relative frequency:",
+          text: "A coin is tossed 5 times giving 4 heads. This large deviation from 0,5 relative frequency:",
           options: ["Proves the coin is unfair", "Is normal for a small number of trials", "Means the coin has no theoretical probability", "Should never happen with a fair coin"],
           answer: 1,
           topic: "Relative frequency vs theoretical probability"
@@ -456,7 +456,7 @@ MathMagician.registerChapter(14, {
         {
           type: "input",
           text: "A die is rolled 40 times in the morning, landing on 6 nine times, then rolled 60 times in the afternoon, landing on 6 eleven times. Find the overall relative frequency of rolling a 6 for the whole day, as a decimal to 2 decimal places.",
-          answer: "0.20",
+          answer: "0,20",
           altAnswers: ["0,20", "0.2", "0,2"],
           topic: "Relative frequency vs theoretical probability"
         },
@@ -497,7 +497,7 @@ MathMagician.registerChapter(14, {
               <tr><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">No cellphone</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">8</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">20</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">28</td></tr>
               <tr><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">Total</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">40</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">60</td><td style="padding:6px;border:1px solid rgba(99,102,241,0.3);">100</td></tr>
             </table>
-            <p>P(has both) = 32/100 = 0.32. P(has cellphone) = 72/100 = 0.72. P(has tablet OR cellphone) = (72+40−32)/100 = 80/100 = 0.8</p>
+            <p>P(has both) = 32/100 = 0,32. P(has cellphone) = 72/100 = 0,72. P(has tablet OR cellphone) = (72+40−32)/100 = 80/100 = 0,8</p>
           </div>
 
           <div class="example-box"><div class="example-box-title">✏️ Example: Exactly one of two: 60 learners, 38 have a bicycle, 27 have a skateboard and 9 have neither</div><div class="example-step"><span class="step-num">1</span><span>At least one: 60 − 9 = 51. Both: 38 + 27 − 51 = 14.</span></div><div class="example-step"><span class="step-num">2</span><span>Bicycle only: 38 − 14 = 24. Skateboard only: 27 − 14 = 13.</span></div><div class="example-step"><span class="step-num">3</span><span>Exactly one means one or the other, but not both: 24 + 13 = 37. P(exactly one) = 37/60.</span></div></div>
@@ -566,7 +566,7 @@ MathMagician.registerChapter(14, {
         {
           type: "input",
           text: "Using the table in the previous question (15 dog only, 10 cat only, 5 both, 20 neither), find P(owns a dog).",
-          answer: "0.4",
+          answer: "0,4",
           altAnswers: ["0,4", "2/5"],
           topic: "Two-way tables"
         },
@@ -627,7 +627,7 @@ MathMagician.registerChapter(14, {
       },
       {
         number: 3,
-        text: "The probability that it rains on any day is 0.35. For two independent days:",
+        text: "The probability that it rains on any day is 0,35. For two independent days:",
         parts: [
           { label: "a", text: "Find P(rain on both days).", marks: 2 },
           { label: "b", text: "Find P(at least one day with rain).", marks: 3 }
@@ -661,15 +661,15 @@ MathMagician.registerChapter(14, {
         d: "3/4"
       },
       3: {
-        a: "0.35×0.35=0.1225",
-        b: "1−P(no rain)²=1−(0.65)²=1−0.4225=0.5775"
+        a: "0,35×0,35=0,1225",
+        b: "1−P(no rain)²=1−(0,65)²=1−0,4225=0,5775"
       },
       4: {
         a: "18 (the Instrument-and-Sport cell)",
-        b: "P(Sport) = 72/120 = 3/5 = 0.6",
-        c: "P(Instrument ∩ Sport) = 18/120 = 3/20 = 0.15",
-        d: "P(Instrument) = 30/120 = 0.25; P(Instrument ∪ Sport) = P(Instrument)+P(Sport)−P(Instrument∩Sport) = 0.25+0.6−0.15 = 0.7",
-        e: "P(neither) = 36/120 = 0.3"
+        b: "P(Sport) = 72/120 = 3/5 = 0,6",
+        c: "P(Instrument ∩ Sport) = 18/120 = 3/20 = 0,15",
+        d: "P(Instrument) = 30/120 = 0,25; P(Instrument ∪ Sport) = P(Instrument)+P(Sport)−P(Instrument∩Sport) = 0,25+0,6−0,15 = 0,7",
+        e: "P(neither) = 36/120 = 0,3"
       },
       5: { a: "S only: 35; both: 10; N only: 20; neither: 15 (total 80)", b: "(35 + 10 + 20)/80 = 65/80 = 13/16", c: "15/80 = 3/16", d: "No: P(S and N) = 10/80 ≠ 0 (some learners play both)", e: "45/80 + 30/80 − 10/80 = 65/80 = P(S or N)", f: "Relative frequency 26/120 = 0,22; theoretical probability 1/6 = 0,17; with many more rolls the relative frequency should get closer to 1/6" }
     }
