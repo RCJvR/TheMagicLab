@@ -1,6 +1,8 @@
 /* Deals the buckets for every Sand Sorcerer level and writes sand-sorcerer/levels.js.
-     node scripts/sand-sorcerer/build-levels.js            all 300, about four minutes
+     node scripts/sand-sorcerer/build-levels.js            all 1 000, about ten minutes
      node scripts/sand-sorcerer/build-levels.js 41-60,75   only those levels (counted from 1)
+     node scripts/sand-sorcerer/build-levels.js rooms      only the list of rooms, rooms.js
+   Players have already won some of these, so after adding rooms deal only the new levels.
    How a level is dealt is in sand-sorcerer/dealer.js. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -12,7 +14,23 @@ fs.readdirSync(path.join(DIR, 'rooms')).sort().forEach(f => require(path.join(DI
 /* where each obstacle first turns up (levels from 0). The page tells the same story: see NEWS in game.js */
 const START = { hide: 10, ice: 20, tie: 60, pins: 100 };
 
+/* From level 301 every obstacle is known, so each room leans on one of them and uses the others
+   lightly; the room after it leans on another. Rooms start a little easier than the last one ended. */
+const LEAN = ['hide', 'ice', 'tie', 'pins'];
+function later(n, colours) {
+  const k = n % 20, room = (n / 20) | 0, lean = LEAN[room % 4], hard = k === 19 ? 2 : k === 9 ? 1 : 0;
+  const d = Math.min(1, 0.68 + 0.2 * (n - 300) / 700 + (k / 20) * 0.14 + hard * 0.1 - (k < 2 ? 0.12 : 0));
+  const o = { n, hard, d, cap: 820 - 440 * d, cols: hard && colours < 7 ? 3 : colours >= 7 && n % 3 ? 5 : 4, slots: colours <= 4 || (n % 7 === 3 && colours <= 6) ? 4 : 5, kind: false, need: hard === 2 ? 0.3 : 0.6, mix: 1.5 + 13 * d, hide: 0, ice: 0, tie: 0, pins: 0 };
+  const on = (what, turn) => lean === what ? k % 3 !== 1 || hard : k % 5 === turn || hard === 2;
+  if (on('hide', 0)) o.hide = 0.1 + 0.3 * d;
+  if (on('ice', 2)) o.ice = 0.08 + 0.12 * d;
+  if (on('tie', 3)) o.tie = 1 + Math.floor(3.4 * d);
+  if (on('pins', 4)) o.pins = 1 + (n * 7) % 5;
+  return o;
+}
+
 function plan(n, colours) {
+  if (n >= 300) return later(n, colours);
   const k = n % 20, hard = k === 19 ? 2 : k === 9 ? 1 : 0;
   const d = Math.min(1, (n / 300) ** 0.6 * 0.78 + (k / 20) * 0.14 + hard * 0.1);
   const first = Object.values(START).includes(n);          // a gentle level to meet something new
@@ -36,6 +54,10 @@ function build(n) {
 if (!isMainThread) {
   parentPort.on('message', n => { if (n === null) return parentPort.close(); try { parentPort.postMessage(build(n)); } catch (e) { parentPort.postMessage({ n, error: e.message }); } });
 } else {
+  const quote = s => "'" + s.replace(/'/g, "\\'") + "'", files = fs.readdirSync(path.join(DIR, 'rooms')).sort();
+  fs.writeFileSync(path.join(DIR, 'rooms.js'), '/* Made by scripts/sand-sorcerer/build-levels.js: every room with the names of its pictures. The drawings\n   themselves are in rooms/ and are fetched when a room is opened (see need in art.js). */\nSandArt.list([\n' +
+    A.ROOMS.map((r, i) => `  [${[files[i].replace('.js', ''), r.name, r.wall].map(quote).join(', ')}, [${r.names.map(quote).join(', ')}]]`).join(',\n') + "\n], (document.currentScript.src.match(/\\?.*/) || [''])[0]);\n");
+  if (process.argv[2] === 'rooms') process.exit();
   const FILE = path.join(DIR, 'levels.js'), levels = [], todo = [];
   (process.argv[2] || `1-${A.count}`).split(',').forEach(p => { const [a, b] = p.split('-').map(Number); for (let n = a; n <= (b || a); n++) todo.push(n - 1); });
   if (todo.length < A.count) { global.self = {}; require(FILE); levels.push(...self.SandLevels); }

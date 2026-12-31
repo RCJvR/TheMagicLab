@@ -8,7 +8,7 @@
   /* how far the player is, once there is something to tell */
   function progress() {
     const s = many(saved('sand-sorcerer-2').won), b = saved('bubble-bewitcher').won || {}, stars = Object.values(b).reduce((a, v) => a + v, 0), m = many(saved('merge-mage').found);
-    if (s) $('sandS').textContent = s + ' of 300 pictures collected'; if (stars) $('bubbleS').textContent = stars + ' of 900 stars won'; if (m) $('mergeS').textContent = m + ' of 118 elements made';
+    if (s) $('sandS').textContent = s + ' of 1\u00a0000 pictures collected'; if (stars) $('bubbleS').textContent = stars + ' of 900 stars won'; if (m) $('mergeS').textContent = m + ' of 118 elements made';
   }
 
   const SHOWS = {

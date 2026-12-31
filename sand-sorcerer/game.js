@@ -68,6 +68,7 @@
   const across = x => Math.max(-1, Math.min(1, x / W * 2 - 1));
 
   /* ---- the level being played ---- */
+  let asking = 0;                                // counts requests for a level, so that a slow one cannot replace a newer one
   let level = 0, pal, pic, game, par, beltGoal, hard, usedTool, pins = 0, photo = null;   // photo: the photo level being played, if any
   const sand = document.createElement('canvas'); sand.width = W; sand.height = H;
   const sandCtx = sand.getContext('2d'), img = sandCtx.createImageData(W, H), px32 = new Uint32Array(img.data.buffer);
@@ -76,10 +77,16 @@
   function load(i) {
     level = Math.max(0, Math.min(COUNT - 1, i)); photo = null;
     save.level = level; keep();
-    start(A.picture(level), SandLevels[level], level + 11);
+    const r = (level / A.SIZE) | 0, me = ++asking, begin = () => { if (me === asking) start(A.picture(level), SandLevels[level], level + 11); };
+    if (A.ROOMS[r].pictures) begin();
+    else {                                       // the room's drawings must be fetched first
+      $('status').textContent = 'Opening room ' + (r + 1);
+      A.need(r).then(begin, () => { if (me === asking) { $('status').textContent = `Level ${level + 1}`; hint('This picture could not be fetched. Check your connection, then press Start again', 0); } });
+    }
+    if (level % A.SIZE >= 10) A.need(r + 1).catch(() => {});      // have the next room ready in good time
   }
   function loadPhoto(p) {
-    photo = p;
+    photo = p; asking++;
     start({ name: p.name, grid: P.unpack(p.sand), colours: p.colours }, p.deal, p.id + 1000);
   }
   const reload = () => photo ? loadPhoto(photo) : load(level);
@@ -718,7 +725,8 @@
     watcher = new IntersectionObserver(es => es.forEach(e => {      // paint each picture when it comes into view
       if (!e.isIntersecting) return;
       watcher.unobserve(e.target);
-      const p = A.picture(+e.target.dataset.n); paintSand(e.target, p.grid, anyShade, palette(p.colours));
+      const n = +e.target.dataset.n;
+      A.need((n / A.SIZE) | 0).then(() => { if (!e.target.isConnected) return; const p = A.picture(n); paintSand(e.target, p.grid, anyShade, palette(p.colours)); }, () => {});
     }), { root: box, rootMargin: '300px' });
     let here = null;
     A.ROOMS.forEach((room, r) => {
@@ -731,7 +739,7 @@
           got20++;
           const c = el('canvas'), s = el('span', 'stars'); c.width = W; c.height = H; c.dataset.n = n; watcher.observe(c);
           [1, 2, 4].forEach(bit => s.append(el('i', got & bit ? 'f' : ''))); f.append(c); b.append(f, s);
-          b.setAttribute('aria-label', `Level ${n + 1}, ${room.pictures[k][0]}, ${[1, 2, 4].filter(x => got & x).length} of 3 goals`); b.title = room.pictures[k][0];
+          b.setAttribute('aria-label', `Level ${n + 1}, ${room.names[k]}, ${[1, 2, 4].filter(x => got & x).length} of 3 goals`); b.title = room.names[k];
         } else {
           f.textContent = n + 1; b.append(f); b.disabled = n > save.open;
           b.setAttribute('aria-label', `Level ${n + 1}, ${n > save.open ? 'locked' : 'not collected yet'}`);
@@ -782,7 +790,7 @@
   $('stuck').addEventListener('cancel', e => { e.preventDefault(); DO.again(); });
   // and nor must closing the gallery, or backing out of a tool, once the level is over
   $('gallery').addEventListener('close', () => { if (ended >= 50 && game.state === 'won' && !document.querySelector('dialog[open]')) reload(); });
-  ['pick', 'shop'].forEach(id => $(id).addEventListener('close', () => { if (game.state === 'stuck' && !document.querySelector('dialog[open]')) { rescue(); open('stuck'); } }));
+  ['pick', 'shop'].forEach(id => $(id).addEventListener('close', () => { if (game && game.state === 'stuck' && !document.querySelector('dialog[open]')) { rescue(); open('stuck'); } }));
   $('bGallery').onclick = showGallery;
   $('bShop').onclick = () => { wake(); shop(); };
   $('bAgain').onclick = reload;
@@ -796,6 +804,7 @@
   /* ---- the clock ---- */
   let last = 0, owed = 0;
   function frame(now) {
+    if (!game) { requestAnimationFrame(frame); return; }      // the first room is still on its way
     const dt = Math.min(100, now - (last || now)); last = now;
     if (!document.querySelector('dialog[open]')) {
       owed += dt;
@@ -807,6 +816,7 @@
   }
   if (document.fonts) document.fonts.load('800 20px "Cabinet Grotesk"');
   const asked = +(new URLSearchParams(location.search).get('level') || 0);   // ?level=57 opens a level directly, for checking
+  while (save.open < COUNT - 1 && save.won[save.open]) save.open++;          // levels were added after this player finished them all
   load(asked >= 1 && asked <= COUNT ? asked - 1 : save.level);
   requestAnimationFrame(frame);
   self.SandSorcerer = { load, send, tick, draw, use, shop, showGallery, showBook, showMine, pickFile, loadPhoto, get photos() { return photos; }, get save() { return save; }, get game() { return game; } };   // for testing from the console
