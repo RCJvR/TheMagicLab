@@ -221,9 +221,23 @@ def lesson_meta(rel, s):
     else:
         subject = 'Natuurwetenskappe' if af else 'Natural Sciences'
     level = f'{grade} {subject}'.strip()
-    title = f'{h1} — {level} | {tool}' if level else f'{h1} | {tool}'
-    if len(title) > 70 and level: title = f'{h1} — {level}'   # Google cuts long titles; the topic matters more than the brand
-    desc = clip(sub or h1)
+    # Google cuts long titles: the fullest one that fits, and the topic and grade always come first
+    caps = 'KABV' if af else 'CAPS'
+    site = 'The Magic Lab'
+    options = ([f'{h1} — {level} ({caps}) | {site}', f'{h1} — {level} | {site}', f'{h1} — {level} ({caps})', f'{h1} — {level}']
+               if level else [f'{h1} | {site}'])
+    title = next((t for t in options if len(t) <= 65), options[-1])
+    if not sub:   # no line under the title: the lesson's first real paragraph
+        body = s.split('class="lesson-body', 1)[-1] if 'class="lesson-body' in s else ''
+        sub = next((t for t in map(text, re.findall(r'<p(?:\s[^>]*)?>(.*?)</p>', body, re.S)[:6]) if len(t) >= 50), '')
+    # say what the page holds, when there is room for it after the lesson's own words
+    tabs = set(re.findall(r'''class="tab-btn[^"]*"[^>]*onclick="\w+\('(\w+)\'''', s))
+    extra = ''
+    if 'practice' in tabs and tabs & {'explore', 'simulate'}: extra = ' Met ’n simulasie en oefenvrae.' if af else ' With a simulation and practice questions.'
+    elif 'practice' in tabs: extra = ' Met oefenvrae en ’n werkboek.' if af else ' With practice questions and a workbook.'
+    desc = sub or h1
+    if desc[-1] not in '.!?…': desc += '.'
+    desc = desc + extra if len(desc + extra) <= 158 else clip(sub or h1)
     return h1, title, desc, level, subject, grade
 
 

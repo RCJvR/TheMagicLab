@@ -124,7 +124,7 @@ TOOLS = [
 
   dict(id='spike-spellcaster', name='SPIKE Robot Coding', app='/spike-spellcaster/index.html', hue='spike',
     eyebrow='Grade 4–9 · Robotics · WRO RoboMission',
-    title='SPIKE Robot Coding — Code LEGO SPIKE Prime in Python or blocks, with a simulator (WRO)',
+    title='SPIKE Prime simulator: code LEGO robots in Python or blocks',
     desc='Program a LEGO SPIKE Prime in Python or blocks: practise on a simulated robot with distance, colour and force sensors, then connect a real hub over Bluetooth. Built for WRO RoboMission, Grades 4–9.',
     h1='Code your SPIKE Prime. Test it before the table.',
     intro='SPIKE Robot Coding is a coding environment for the LEGO SPIKE Prime. Learners program in blocks or Python, test their code on a simulated robot with the same drive base, sensors and light matrix, and when it works, connect their real hub over Bluetooth and run it there. It was built with WRO RoboMission teams in mind.',
