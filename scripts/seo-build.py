@@ -70,6 +70,7 @@ SHARE_ONLY = {
     'science-sage/reaction-graphs.html': 'Draw energy profiles, rate graphs and equilibrium graphs for chemical reactions.',
     'science-sage/toolbox.html': 'Science tools for teachers: circuits, force diagrams, motion graphs, genetics, equations and lab graphs in one place.',
     'memory-mirror.html': 'Flashcards for exam revision, chapter by chapter: Mathematics Grades 4–12 and the sciences, in English and Afrikaans.',
+    'join.html': 'Your teacher has invited you to a class. Tap the link, make a free account or sign in, and you are in the class.',
     'test-tome.html': 'Self-marking tests and mock exams for Natural Sciences, Physical Sciences, Life Sciences, Mathematics and Coding & Robotics.',
     'question-bank.html': 'Build a sectioned, school-style practice paper from a bank of questions, then print it or save it as a PDF.',
     'mock-exams/index.html': 'Grade 12 mock examinations in Mathematics, Physical Sciences and Life Sciences, with memos.',
@@ -138,8 +139,10 @@ HUBS = {
 }
 NOINDEX = ['account.html', 'admin.html', 'dashboard-student.html', 'dashboard-teacher.html',
            'payment-success.html', 'payment-cancelled.html', 'reset-password.html', 'school-admin.html',
-           'arena.html', 'arena-host.html', 'time-turner.html', 'time-turner-checkin.html', 'pitch-deck.html', 'memory-mirror.html', 'timer-talisman-display.html', 'timer.html', 'test-tome.html']
+           'arena.html', 'arena-host.html', 'time-turner.html', 'time-turner-checkin.html', 'pitch-deck.html', 'memory-mirror.html', 'timer-talisman-display.html', 'timer.html', 'test-tome.html', 'join.html']
 # interactive Drawing Druid chapters (resources and exam tasks stay members-only)
+# one page per maths grade, one address per topic (?topic=101): open to read up to the sign-up panel
+MATHS = {f'math-magician/gr{g}/index.html': g for g in range(4, 13)}
 TOOLS = {'science-sage': 'Science', 'tech-tower': 'Technology', 'drawing-druid': 'Engineering Graphics and Design', 'coding-cauldron': 'Block Coding'}
 DD_SKIP = {'resources.html', 'course-drawings.html', 'practical-assessment-task.html'}
 
@@ -359,6 +362,22 @@ def main():
         p = os.path.join(ROOT, rel)
         if not os.path.exists(p): continue
         orig = s = open(p, encoding='utf-8').read()
+        if rel in MATHS:
+            g = MATHS[rel]
+            title = f'Grade {g} Maths: CAPS lessons, practice and worked answers | The Magic Lab'
+            s = set_title(s, title)
+            ld = {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'Grade {g} Mathematics', 'description': desc,
+                  'inLanguage': ['en-ZA', 'af-ZA'], 'learningResourceType': 'Lesson', 'educationalLevel': f'Grade {g}', 'provider': ORG,
+                  'isAccessibleForFree': False,
+                  'educationalAlignment': {'@type': 'AlignmentObject', 'alignmentType': 'educationalSubject', 'educationalFramework': 'CAPS', 'targetName': 'Mathematics'},
+                  'hasPart': {'@type': 'WebPageElement', 'isAccessibleForFree': False, 'cssSelector': '.ml-paywalled'}}
+            block = build_block(rel, s, 'page', title, desc, ld)
+            # math-magician/topic-head.js writes the canonical link, because it depends on the topic
+            s = put_block(s, re.sub(r'<link rel="canonical"[^>]*>\n', '', block))
+            s = set_flag(s, 'MLLessonPreview')
+            save(rel, s, orig)
+            indexable.append(rel)
+            continue
         title = text(first(r'<title>(.*?)</title>', s))
         s = re.sub(r'\n?\s*<meta\s+name="description"\s+content="[^"]*">', '', s, count=1) if '<!-- ml-seo' not in s else s
         s = put_block(s, build_block(rel, s, 'page', title, desc))
@@ -382,6 +401,15 @@ def main():
                           for h, u in (('en-ZA', tw[0]), ('af-ZA', tw[1]), ('x-default', tw[0])))
         lm = lastmod(rel)
         items.append(f'  <url>\n    <loc>{url(rel)}</loc>' + (f'\n    <lastmod>{lm}</lastmod>' if lm else '') + alt + '\n  </url>')
+    for rel in MATHS:
+        folder = os.path.join(ROOT, os.path.dirname(rel))
+        files = sorted((f for f in os.listdir(folder) if re.fullmatch(r'ch\d+\.js', f)), key=lambda f: int(f[2:-3]))
+        for f in files:
+            lm = lastmod(os.path.dirname(rel) + '/' + f)
+            src = open(os.path.join(folder, f), encoding='utf-8').read()
+            for t, nm in re.findall(r'(?:^|[{,])\s*"?id"?:\s*(\d+),(?:\s*"?chapter"?:\s*\d+,)?\s*"?name"?:\s*(.*)', src, re.M):
+                if 'exam focus' in nm.lower(): continue   # two lines and a set of questions: nothing to read
+                items.append(f'  <url>\n    <loc>{url(rel)}?topic={t}</loc>' + (f'\n    <lastmod>{lm}</lastmod>' if lm else '') + '\n  </url>')
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                + '\n'.join(items) + '\n</urlset>\n')

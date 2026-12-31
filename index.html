@@ -46,7 +46,7 @@
 <div class="stage">
   <svg id="sky" aria-hidden="true"></svg>
   <header class="top"><a class="brand" href="/index.html"><img src="/assets/logo-prism.svg" alt="" width="30" height="30">The Magic Lab</a>
-    <a class="f-only p-off" href="#tools" data-w="tools">All tools</a><a class="f-only p-off" href="/pitch.html" data-w="about">About</a><a class="f-only p-off" href="/pricing.html" data-w="pricing">Pricing</a>
+    <a class="f-only p-off" href="#tools" data-w="tools">All tools</a><a class="f-only p-off" href="/pitch.html" data-w="about">About</a><a class="f-only p-off" href="#teachers" data-w="forT">For teachers</a><a class="f-only p-off" href="/pricing.html" data-w="pricing">Pricing</a>
     <div class="gr g-only" role="group" aria-label="Grade"></div>
     <a class="up" href="/pricing.html" data-w="upgrade" hidden>Upgrade to Pro</a>
     <button type="button" id="lg" data-w="other" lang="af">Afrikaans</button>
@@ -65,6 +65,11 @@
     <!-- Grades 1 to 3 have a coding game and a room of maths toys but no grade page, so they are a strip and not a fourth world. The robot drives to the apple when it is pointed at. -->
     <div class="kidrow"><a class="kids" href="/spike-spellcaster/pictures.html"><div class="t"><h2 data-w="k1">Picture Robot</h2><p data-w="k1t"><b>Grades 1 to 3:</b> code with pictures, no reading needed. Free, no sign-in.</p></div><span class="path" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M11 42v14M89 42v14M11 75v12M89 75v12" stroke="#22232b" stroke-width="13"/><path d="M50 6 82 30v56q0 7-7 7H25q-7 0-7-7V30z" fill="#12b5c9" stroke="#fff" stroke-width="11"/><path d="M50 6 82 30v56q0 7-7 7H25q-7 0-7-7V30z" fill="#12b5c9" stroke="#12b5c9" stroke-width="4"/><path d="M50 7 63 17q-13 6-26 0z" fill="#ff8a1f" stroke="#ff8a1f" stroke-width="4"/><rect x="21" y="21" width="58" height="25" rx="12.5" fill="#fff"/><circle cx="36" cy="33" r="9" fill="#22232b"/><circle cx="64" cy="33" r="9" fill="#22232b"/><circle cx="38.5" cy="29.500" r="3" fill="#fff"/><circle cx="66.5" cy="29.500" r="3" fill="#fff"/><rect x="28.5" y="47.5" width="43" height="43" rx="8" fill="#22232b"/><g transform="rotate(-90 50 69)"><path d="M31.8 50.8h6.3v6.3h-6.3zM46.6 50.8h6.3v6.3h-6.3zM61.4 50.8h6.3v6.3h-6.3zM31.8 58.2h6.3v6.3h-6.3zM46.6 58.2h6.3v6.3h-6.3zM61.4 58.2h6.3v6.3h-6.3zM31.8 65.6h6.3v6.3h-6.3zM39.2 65.6h6.3v6.3h-6.3zM46.6 65.6h6.3v6.3h-6.3zM54.0 65.6h6.3v6.3h-6.3zM61.4 65.6h6.3v6.3h-6.3zM39.2 73.0h6.3v6.3h-6.3zM46.6 73.0h6.3v6.3h-6.3zM54.0 73.0h6.3v6.3h-6.3zM31.8 80.4h6.3v6.3h-6.3zM61.4 80.4h6.3v6.3h-6.3z" fill="#3a3b46"/><path d="M39.2 50.8h6.3v6.3h-6.3zM54.0 50.8h6.3v6.3h-6.3zM39.2 58.2h6.3v6.3h-6.3zM54.0 58.2h6.3v6.3h-6.3zM31.8 73.0h6.3v6.3h-6.3zM61.4 73.0h6.3v6.3h-6.3zM39.2 80.4h6.3v6.3h-6.3zM46.6 80.4h6.3v6.3h-6.3zM54.0 80.4h6.3v6.3h-6.3z" fill="#ffe066"/></g></svg><img src="/assets/stickers/apple.webp" srcset="/assets/stickers/apple@2x.webp 2x" alt="" width="96" height="96"></span><span class="go" data-w="k1b">Play</span></a>
     <a class="kids toys" href="/math-magician/toy-room/index.html"><div class="t"><h2 data-w="k2">The toy room</h2><p data-w="k2t"><b>Grades 1 to 3:</b> maths with wooden toys you can move. Free, no sign-in.</p></div><span class="pics" aria-hidden="true"><img src="/math-magician/toy-room/pics/bonds.webp" alt="" loading="lazy"><img src="/math-magician/toy-room/pics/frac.webp" alt="" loading="lazy"><img src="/math-magician/toy-room/pics/clock.webp" alt="" loading="lazy"></span><span class="go" data-w="k1b">Play</span></a></div>
+    <!-- For teachers: what it takes to get a class going, and the sign-up form with Teacher already chosen. -->
+    <section class="tch" id="teachers" aria-labelledby="tchH">
+      <div class="t"><h2 id="tchH" data-w="th">For teachers</h2><p data-w="tp">Set work your learners can do on a phone or in the computer room, and see who did it.</p><div class="b"><button type="button" class="go" data-w="tb" onclick="window.MagicLabModal?.open('signup','teacher')">Create a teacher account</button><a href="/pricing.html" data-w="tq">Prices for schools</a></div><small data-w="tn">Free for 30 days. We check every teacher account by hand before it opens, to keep learners safe.</small></div>
+      <ol><li><h3 data-w="t1">Make a class</h3><p data-w="t1t">Give it a name and a grade.</p></li><li><h3 data-w="t2">Send the link</h3><p data-w="t2t">Learners tap it in WhatsApp, make an account and are in your class.</p></li><li><h3 data-w="t3">Set work and see results</h3><p data-w="t3t">Lessons, homework and tests that mark themselves, with a mark book for the class.</p></li></ol>
+    </section>
   </div>
 
   <!-- A grade chosen: drawn by home.js. The panel (next-step.js) moves in under the heading. -->
@@ -139,9 +144,16 @@
       if (!window.MagicLabModal) { setTimeout(ask, 100); return; }
       asked = true;
       // tool pages' "Create a free account" asks for the sign-up tab
-      window.MagicLabModal.open(params.get('mode') === 'signup' ? 'signup' : 'signin');
+      const signup = params.get('mode') === 'signup';
+      window.MagicLabModal.open(signup ? 'signup' : 'signin');
+      // say which tool they were on their way to, by its name in the list of tools
+      const path = (safeNext || '').split(/[?#]/)[0].replace(/\/$/, '/index.html');
+      const row = path && document.querySelector('#tools .li h3 a[href="' + CSS.escape(path) + '"]');
+      const to = row ? row.textContent.replace(/\u00ad/g, '') : '';
       const sub = document.getElementById('ml-modal-sub');
-      if (sub && params.get('mode') !== 'signup') sub.textContent = 'Sign in to continue to that tool.';
+      if (sub) sub.textContent = signup
+        ? 'A free account opens ' + (to || 'that page') + '. No card needed. Already have one? Choose Sign In.'
+        : 'Sign in to continue to ' + (to || 'that page') + '.';
     }
     let hasSession = false;
     try { hasSession = Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch (e) { /* private mode */ }

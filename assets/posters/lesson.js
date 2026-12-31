@@ -112,7 +112,9 @@ function build() {
   pieces(lesson).forEach(n => {
     const h = heading(n);
     if (h && !n.closest('.ml-check')) {
-      clean(h); h.classList.toggle('mlp-long', h.textContent.length > 64); // a heading that is really a question
+      clean(h);
+      if (maths && locked) { if (part.fresh !== false) { part.title = label(h); part.fresh = false; } part.nodes.push(n); return; } // the preview is one part, and ends at the sign-up panel
+      h.classList.toggle('mlp-long', h.textContent.length > 64); // a heading that is really a question
       const own = h.matches('.quiz-toggle,.les-challenge h4,' + GAME), t = h.matches('.quiz-toggle') ? W[lang].quiz : label(h); // a quiz or challenge is always a part of its own
       if (own) { if (part.fresh !== false) part.title = title(); open(t); part.fresh = false; }
       else if (oracle && part.fresh !== false && part.rich) { part.title = title(); open(t); part.fresh = false; } // the prompt builder stands before the first heading
@@ -126,6 +128,7 @@ function build() {
   if (out.length === 1 && part.fresh !== false && lesson.btn) out[0].title = plain(lesson.btn.textContent); // a lesson without headings, such as an EGD drawing
   if (druid) out.forEach(p => { p.wide = p.nodes.some(n => n.matches('.lesson-main') || n.querySelector('.lesson-main,.svg-wrap')); });
   out.forEach((p, i) => p.nodes.forEach(n => { n.dataset.mlp = i; }));
+  if (maths && locked) part.nodes = part.nodes.filter(n => !n.classList.contains('ml-paywalled'));
   // In the sign-up preview only the open part is listed; the page's own invitation follows it.
   const free = locked ? out.filter(p => p.nodes.some(n => !n.classList.contains('ml-paywalled') && !n.matches('.lesson-header,.ml-wall'))).slice(0, 1) : out;
   if (locked) out.forEach(p => { if (!free.includes(p)) p.nodes.forEach(n => n.classList.add('mlp-off')); });

@@ -150,6 +150,7 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
           <div class="td-acts">
             <button class="back-btn" onclick="closeClassDetail()">All classes</button>
             <button class="back-btn" id="edit-class-btn" title="Change this class's name, grade or subject" onclick="openEditClassModal()" hidden>Edit class</button>
+            <button class="back-btn" id="share-invite-btn" title="A link that puts learners straight into this class" onclick="shareClassLink()">Send class link</button>
             <button class="back-btn" id="present-invite-btn" title="Open a large, projector-friendly view of the class code" onclick="presentInviteCode()">Project code</button>
           </div>
           <div id="class-teachers-panel" class="ct-panel" hidden></div>
@@ -1081,6 +1082,12 @@ body{background:#fff!important;color:#000;font:11pt/1.45 sans-serif}.atp-print-t
   </div><!-- /teacher-dash -->
 
   <!-- Create class modal -->
+  <dialog class="mb-dialog cl-dlg" id="class-link-dlg" aria-labelledby="cl-head">
+    <h2 id="cl-head">Class link</h2>
+    <p>Learners tap this link, make a free account or sign in, and are in the class. Send it only to this class.</p>
+    <input class="form-input" style="margin-top:14px" id="cl-url" readonly aria-label="Class link">
+    <div class="mb-actions"><button type="button" class="back-btn" id="cl-close">Close</button><span style="flex:1"></span><button type="button" class="back-btn" id="cl-copy">Copy link</button><a class="btn-primary" id="cl-wa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+  </dialog>
   <div class="modal-overlay" id="createClassModal" role="dialog" aria-modal="true" aria-labelledby="cc-title">
     <div class="modal-box">
       <h2 class="modal-title" id="cc-title">Create a new class</h2>

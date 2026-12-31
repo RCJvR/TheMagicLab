@@ -6128,7 +6128,8 @@ function _renderStudentTable(students, progress, classId) {
       <div class="empty-state">
         
         <h3>No learners yet</h3>
-        <p>Share the invite code with your class. Learners join from their student dashboard.</p>
+        <p>Send your class the link. Learners tap it, make an account or sign in, and appear here.</p>
+        <button type="button" class="btn-primary" style="margin-top:14px" onclick="shareClassLink()">Send class link</button>
       </div>`;
     return;
   }
@@ -6643,6 +6644,43 @@ function copyInvite(code, el) {
   el._t = setTimeout(() => { el.textContent = code; }, 1500);
 }
 
+// The link a teacher sends to a class: join.html signs the learner up (or in)
+// and uses the code in the address to put them in the class.
+const classLink = code => 'https://themagiclab.co.za/join.html?c=' + encodeURIComponent(code || '');
+function shareClassLink() {
+  const cls = _classes.find(c => c.id === _selectedClassId);
+  if (!cls) return;
+  const dlg = document.getElementById('class-link-dlg'), url = classLink(cls.invite_code);
+  document.getElementById('cl-head').textContent = 'Class link for ' + (cls.name || 'your class');
+  const field = document.getElementById('cl-url'), copy = document.getElementById('cl-copy');
+  field.value = url;
+  field.onfocus = () => field.select();
+  copy.textContent = 'Copy link';
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied'; }
+    catch (_) { field.focus(); field.select(); copy.textContent = 'Press Ctrl+C'; }
+  };
+  let af = false; try { af = localStorage.getItem('ml_lang') === 'af'; } catch (_) {}
+  const text = af
+    ? `Sluit aan by ons klas ${cls.name} op The Magic Lab. Tik op die skakel, skep ’n gratis rekening of meld aan, en jy is in die klas: ${url}`
+    : `Join our class ${cls.name} on The Magic Lab. Tap the link, make a free account or sign in, and you are in the class: ${url}`;
+  document.getElementById('cl-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  document.getElementById('cl-close').onclick = () => dlg.close();
+  dlg.showModal();
+}
+
+// A square code for phones, drawn on the page so nothing is sent anywhere.
+let _qrLib = null;
+function _withQr() {
+  if (window.qrcode) return Promise.resolve();
+  return _qrLib = _qrLib || new Promise(done => {
+    const s = document.createElement('script');
+    s.src = '/assets/vendor/qrcode-generator-1.4.4.js';
+    s.onload = done; s.onerror = done;
+    document.head.appendChild(s);
+  });
+}
+
 // Opens the current class's invite code in a new, projector-friendly window —
 // huge type so it reads from the back of a classroom, with a manual
 // fullscreen button since a script can't force fullscreen without a click
@@ -6672,7 +6710,8 @@ function presentInviteCode() {
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4vh 5vw;background:#ffd23f;color:#10130f;font:500 clamp(18px,2.2vw,32px)/1.35 Figtree,"Segoe UI",sans-serif;cursor:pointer}
   h1{font:900 clamp(34px,6vw,100px)/1 "Big Shoulders",Impact,sans-serif}
-  .code{font:900 clamp(56px,16vw,320px)/.95 "Big Shoulders",Impact,sans-serif;letter-spacing:.03em;margin:.12em 0 .1em;overflow-wrap:anywhere}
+  .code{font:900 clamp(56px,13vw,260px)/.95 "Big Shoulders",Impact,sans-serif;letter-spacing:.03em;margin:.12em 0 .1em;overflow-wrap:anywhere}
+  .join{display:flex;align-items:center;gap:3vw}.qr{flex:none;width:min(34vh,26vw);background:#fff;padding:14px}.qr:empty{display:none}.qr svg{display:block;width:100%;height:auto}
   button{align-self:flex-start;margin-top:3vh;min-height:52px;padding:0 24px;border:0;background:#10130f;color:#fbf6ea;font:700 20px/1 Figtree,sans-serif;cursor:pointer}
   button:focus-visible{outline:4px solid #10130f;outline-offset:4px}
   :fullscreen button{display:none}
@@ -6681,11 +6720,18 @@ function presentInviteCode() {
 <body onclick="document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(()=>{})">
   <h1>${name}</h1>
   <p class="code">${code}</p>
-  <p>Join this class at themagiclab.co.za with this code.</p>
+  <div class="join"><div class="qr" id="qr"></div><p>Point a phone camera at the square, or go to themagiclab.co.za/join and type the code.</p></div>
   <button type="button" onclick="event.stopPropagation();document.documentElement.requestFullscreen?.().catch(()=>{})">Full screen</button>
 </body>
 </html>`);
   win.document.close();
+  _withQr().then(() => {
+    const box = win.closed ? null : win.document.getElementById('qr');
+    if (!box) return;
+    if (!window.qrcode) { box.remove(); return; }
+    const q = qrcode(0, 'M'); q.addData(classLink(cls.invite_code)); q.make();
+    box.innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+  });
 }
 
 function _getLevelNum(xp) {

@@ -84,6 +84,8 @@ async function _initAuth() {
 
 async function _handleSession(session) {
   _session = session;
+  // Somebody has signed in on this device before: the gate then asks for sign-in, not sign-up.
+  if (session?.user) { try { localStorage.setItem('ml_known', '1'); } catch (e) { /* private mode */ } }
   if (session?.user) {
     try {
       const { data, error } = await _supabase
@@ -297,6 +299,7 @@ async function joinClass(inviteCode) {
   // and their codes are not readable by people outside the class.
   const { data, error } = await _supabase.rpc('join_class_by_code', { p_code: String(inviteCode || '') });
   const cls = Array.isArray(data) ? data[0] : data;
+  if (error && !/invalid invite/i.test(error.message || '')) return { error: { message: 'Could not reach the class. Please try again.' } };
   if (error || !cls) return { error: { message: 'Invalid invite code' } };
   return { data: cls };
 }

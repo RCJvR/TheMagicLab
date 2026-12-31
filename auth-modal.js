@@ -162,12 +162,14 @@
     void _card.offsetWidth; // so the opening animation still plays
   }
 
-  function openModal(tab = 'signin') {
+  // role ('teacher' or 'student') picks that button on the sign-up form.
+  function openModal(tab = 'signin', role) {
     const wasOpen = overlay().classList.contains('ml-open');
     _mountCard();
     // Re-opening while already open (a second trigger click) must not wipe the
     // tab or messages the user is looking at.
     if (!wasOpen || tab !== _activeTab) _switchTab(tab);
+    if (role) document.querySelector(`#ml-role-row [data-role="${role}"]`)?.click();
     overlay().classList.add('ml-open');
     document.body.style.overflow = 'hidden';
     if (!wasOpen) {

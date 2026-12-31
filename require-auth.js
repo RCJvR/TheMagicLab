@@ -28,6 +28,10 @@
 // sign up (or to upgrade). The rest is marked .ml-paywalled, which is
 // also what the page's structured data names as the members-only part,
 // the way Google asks paywalled content to be labelled.
+//
+// The maths grade pages (math-magician/gr*/index.html) are one page per
+// grade that draws a topic at a time. They set MLLessonPreview too: every
+// topic then shows its opening question and first section in the same way.
 // ============================================================
 
 (function () {
@@ -50,8 +54,51 @@
   }
 
   function lessonPreview() {
-    const af = (document.documentElement.lang || '').startsWith('af');
-    let marked = false, wall = null;
+    const maths = /^\/math-magician\/gr\d+\//.test(location.pathname);
+    const isAf = () => maths ? !!(window.MLLang && MLLang.getLang() === 'af') : (document.documentElement.lang || '').startsWith('af');
+    let marked = false, wall = null, kindNow = '';
+
+    // A maths topic: keep the opening question and the lesson up to its
+    // second heading (further when that is only a line or two), and put the
+    // panel there. Runs again each time the page draws another topic.
+    const TITLE = '.def-box-title,.example-box-title,.ext-box-title';
+    function markMaths() {
+      document.querySelectorAll('#tabBar, #practicePanel, #workbookPanel, #answerKeyPrintPanel, #sidebar .mx-open').forEach(e => e.classList.add('ml-paywalled'));
+      const panel = document.getElementById('lessonPanel'), body = panel && panel.querySelector('.lesson-body');
+      if (!body) return false;
+      [...panel.children].forEach(k => { if (k.compareDocumentPosition(body) & 2) k.classList.add('ml-paywalled'); });
+      if (!body.contains(wall)) {
+        const kids = [...body.children].filter(k => !/^(SCRIPT|STYLE)$/.test(k.tagName));
+        let words = 0, heads = 0, cut = kids.length;
+        for (let i = 0; i < kids.length; i++) {
+          const k = kids[i], h = !k.matches('.ex-card,.tip-box') && (k.matches(TITLE) || k.querySelector(TITLE));
+          if (h && ++heads > 1 && words >= 45) { cut = i; break; }
+          words += (k.textContent.match(/\S+/g) || []).length;
+        }
+        // a lesson of one long piece is still cut, but never before its first piece
+        cut = Math.max(1, Math.min(cut, Math.ceil(kids.length * 0.6)));
+        kids.slice(cut).forEach(k => k.classList.add('ml-paywalled'));
+        wall = document.createElement('aside');
+        wall.className = 'ml-wall';
+        wall.addEventListener('click', onWall);
+        wall.innerHTML = wallHtml(kindNow);
+        if (kids.length) kids[cut - 1].after(wall); else body.appendChild(wall);
+      }
+      return true;
+    }
+    function watchMaths() {
+      const panel = document.getElementById('lessonPanel');
+      if (!panel) { document.addEventListener('DOMContentLoaded', watchMaths, { once: true }); return; }
+      const draw = () => { if (document.documentElement.classList.contains('ml-locked') && markMaths()) reveal(); };
+      if (!watchMaths.on) { watchMaths.on = true; new MutationObserver(draw).observe(panel, { childList: true }); }
+      draw();
+      setTimeout(reveal, 5000); // never leave the page blank if a chapter fails to load
+    }
+    // the sign-in modal when the page has it, the homepage's sign-in otherwise
+    function onWall(e) {
+      const a = e.target.closest('[data-ml-wall]');
+      if (a && window.MagicLabModal) { e.preventDefault(); window.MagicLabModal.open(a.dataset.mlWall); }
+    }
 
     // Which elements are members-only. Lessons with a written lesson tab
     // keep its first section (everything before the second heading);
@@ -87,6 +134,7 @@
       st.textContent = `
         .ml-locked .ml-paywalled{display:none!important}
         .ml-locked .ml-toc{display:none!important}
+        .ml-locked #lessonPanel .ml-wall ~ *{display:none!important}
         .ml-wall{max-width:640px;margin:36px auto 72px;padding:28px 26px;text-align:center;
           border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.035);
           font-family:inherit}
@@ -106,6 +154,7 @@
     }
 
     function wallHtml(kind) {
+      const af = isAf();
       const next = encodeURIComponent(location.pathname + location.search);
       if (kind === 'upgrade') {
         return af
@@ -119,26 +168,29 @@
       return af
         ? `<p class="w-eyebrow">Hou aan lees</p><p class="w-title">Die res van hierdie les is vir lede.</p>
            <ul><li>Die volledige les, in Engels en Afrikaans</li><li>Interaktiewe simulasies</li><li>Oefenvrae en ’n werkboek</li></ul>
-           <a class="w-btn" href="/index.html?auth=required&next=${next}" data-ml-wall="signup">Skep ’n gratis rekening</a>
+           <a class="w-btn" href="/index.html?auth=required&mode=signup&next=${next}" data-ml-wall="signup">Skep ’n gratis rekening</a>
            <a class="w-alt" href="/index.html?auth=required&next=${next}" data-ml-wall="signin">Het jy reeds ’n rekening? Teken in</a>`
         : `<p class="w-eyebrow">Keep going</p><p class="w-title">The rest of this lesson is for members.</p>
            <ul><li>The full lesson, in English and Afrikaans</li><li>Interactive simulations</li><li>Practice questions and a workbook</li></ul>
-           <a class="w-btn" href="/index.html?auth=required&next=${next}" data-ml-wall="signup">Create a free account</a>
+           <a class="w-btn" href="/index.html?auth=required&mode=signup&next=${next}" data-ml-wall="signup">Create a free account</a>
            <a class="w-alt" href="/index.html?auth=required&next=${next}" data-ml-wall="signin">Already have an account? Sign in</a>`;
     }
 
     function lock(kind) {
       injectStyles();
+      kindNow = kind;
+      if (maths) {
+        document.documentElement.classList.add('ml-locked');
+        if (wall) wall.innerHTML = wallHtml(kind);
+        watchMaths();
+        return;
+      }
       const anchor = markPaywalled();
       document.documentElement.classList.add('ml-locked');
       if (!wall) {
         wall = document.createElement('aside');
         wall.className = 'ml-wall';
-        // the sign-in modal when the page has it, the homepage's sign-in otherwise
-        wall.addEventListener('click', (e) => {
-          const a = e.target.closest('[data-ml-wall]');
-          if (a && window.MagicLabModal) { e.preventDefault(); window.MagicLabModal.open(a.dataset.mlWall); }
-        });
+        wall.addEventListener('click', onWall);
         if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wall, anchor.nextSibling);
         else document.body.appendChild(wall);
       }
@@ -193,7 +245,11 @@
       return;
     }
     const next = encodeURIComponent(location.pathname + location.search);
-    location.replace('/index.html?auth=required&next=' + next);
+    // Someone who has never signed in here gets the sign-up form, not "Welcome
+    // back" (auth.js leaves the mark). Account pages always ask for sign-in.
+    let known = /^\/(account|admin|dashboard|school-admin|payment)/.test(location.pathname);
+    try { known = known || !!localStorage.getItem('ml_known'); } catch (e) { known = true; }
+    location.replace('/index.html?auth=required' + (known ? '' : '&mode=signup') + '&next=' + next);
   }
 
   function redirectToPricing() {

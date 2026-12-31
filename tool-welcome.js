@@ -293,8 +293,14 @@
     // A learner's first lesson has its own guide at the foot of the page (assets/first-lesson.js).
     if (/[?&]first=1\b/.test(location.search)) return;
     try { if (localStorage.getItem(key(id))) return; } catch (_) { return; }
+    // A visitor who is not signed in came to read: let them, the ? button still opens this.
+    if (window.MLLessonPreview || window.MLPublicPreview) {
+      let member = false;
+      try { member = Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch (_) {}
+      if (!member) return;
+    }
     // A little later, so the tool and any account check are ready first.
-    setTimeout(() => { if (!document.getElementById('ml-welcome')) show(id); }, 700);
+    setTimeout(() => { if (!document.getElementById('ml-welcome') && !document.documentElement.classList.contains('ml-locked')) show(id); }, 700);
   }
 
   window.MagicLabWelcome = {
