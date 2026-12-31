@@ -2,8 +2,9 @@
    THE MAGIC LAB — assets/next-step.js
    One panel for a signed-in learner, drawn into every [data-next-step]:
 
-   1. Nothing done yet  → "Start here": one lesson for their grade
-      (asks the grade first when the account has none).
+   1. Nothing done yet  → "Start here": choose a subject, then a topic, then
+      a lesson (asks the grade first when the account has none). The lists are
+      in assets/first-steps/, one file per grade.
    2. Work done before  → "Carry on": the lesson they were in, or the one
       after it, and a lesson they scored low on to practise.
    3. The last week of a free trial, or after it → what they have done so
@@ -44,7 +45,9 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function href(ref, first) {
-    var m = String(ref).match(/^(mm|ss|tt|cc):(\d+):(.+)$/); if (!m) return null;
+    var m = String(ref).match(/^dd:(.+)$/); if (m) return '/drawing-druid/chapters/' + m[1] + '.html';
+    m = String(ref).match(/^cj:(\d+):(.+)$/); if (m) return '/code-conjurer.html?grade=' + m[1] + '&lesson=' + encodeURIComponent(m[2]);
+    m = String(ref).match(/^(mm|ss|tt|cc):(\d+):(.+)$/); if (!m) return null;
     var u = m[1] === 'cc' && m[2] < 7 ? '/coding-cauldron/gr' + m[2] + '/' + m[3] + (af() ? '.af' : '') + '.html' : m[1] === 'cc' ? '/computer-codex.html?key=' + encodeURIComponent(m[3])
       : m[1] === 'mm' ? '/math-magician/gr' + m[2] + '/index.html?topic=' + encodeURIComponent(m[3])
       : '/' + (m[1] === 'ss' ? 'science-sage' : 'tech-tower') + '/gr' + m[2] + '/' + m[3] + (af() ? '.af' : '') + '.html';
@@ -153,12 +156,69 @@
     return '<section class="ns-card" data-ns="grade" aria-label="' + L('Choose your grade', 'Kies jou graad') + '"><div class="ns-head"><h2 class="ns-title">' + L('Which grade are you in?', 'In watter graad is jy?') + '</h2><p class="ns-text">' + L('Choose it to see your first lesson.', 'Kies dit om jou eerste les te sien.') + '</p></div><div class="ns-grades">'
       + [4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (g) { return '<button type="button" class="ns-grade" data-ns-grade="' + g + '" aria-label="' + L('Grade ', 'Graad ') + g + '">' + g + '</button>'; }).join('') + '</div></section>';
   }
+  // Only when the list of lessons could not be loaded.
   function startCard(g) {
     var f = FIRST[g], m = f[0];
     return '<section class="ns-card" data-ns="start" aria-label="' + L('Start here', 'Begin hier') + '"><div class="ns-head"><p class="ns-kicker">' + L('Start here: Grade ', 'Begin hier: Graad ') + g + ' ' + esc(subj(m[0])) + '</p><h2 class="ns-title">' + esc(nm(m[1], m[2])) + '</h2>'
       + '<p class="ns-text">' + L('Read a short lesson, then answer five questions.', 'Lees ’n kort les en beantwoord dan vyf vrae.') + '</p></div>'
       + '<div class="ns-row"><a class="ml-btn ml-btn--primary" href="' + esc(href(m[1], true)) + '">' + L('Start my first lesson', 'Begin my eerste les') + '</a></div>'
       + '<div class="ns-alt"><span>' + L('Or start with', 'Of begin met') + '</span>' + f.slice(1).map(function (x) { return '<a href="' + esc(href(x[1], true)) + '">' + esc(subj(x[0])) + ': ' + esc(nm(x[1], x[2])) + '</a>'; }).join('') + '</div></section>';
+  }
+  /* Subject → topic → lesson. "at" is where the learner is in it, kept while the panel is drawn again. */
+  var steps = {}, at = { g: 0, s: -1, t: -1, more: false };
+  function loadSteps(g) {
+    if (window.ML_FIRST && window.ML_FIRST[g]) return Promise.resolve(window.ML_FIRST[g]);
+    return steps[g] || (steps[g] = new Promise(function (res) {
+      var s = document.createElement('script'); s.src = '/assets/first-steps/gr' + g + '.js';
+      s.onload = function () { res(window.ML_FIRST && window.ML_FIRST[g]); }; s.onerror = function () { delete steps[g]; res(null); };
+      document.head.appendChild(s);
+    }));
+  }
+  function pickCard(g) {
+    var all = window.ML_FIRST[g], a = af(); if (at.g !== g) at = { g: g, s: -1, t: -1, more: false };
+    function name(x) { return esc(a ? x[2] : x[1]); }
+    function topic(x) { return esc(a ? x[1] : x[0]); }
+    function item(l, label) { return '<a class="ns-item" href="' + esc(href(l[0], true)) + '">' + (label || name(l)) + '</a>'; }
+    var s = all[at.s], t = s && s[3][at.t], grade = L('Grade ', 'Graad ') + g, kicker, title, text, list, alt = '', big = '';
+    if (!s) {
+      var f = FIRST[g][0], few = all.length > 4 && !at.more ? 3 : all.length;
+      kicker = L('Start here: ', 'Begin hier: ') + grade; title = L('Which subject do you want to start with?', 'Met watter vak wil jy begin?'); big = ' ns-big';
+      text = L('Then choose a topic and your first lesson.', 'Kies dan ’n onderwerp en jou eerste les.');
+      list = all.slice(0, few).map(function (x, i) { return '<button type="button" class="ns-item" data-ns-s="' + i + '">' + name(x) + '</button>'; }).join('')
+        + (few < all.length ? '<button type="button" class="ns-item ns-more" data-ns-more>' + L('Another subject', '’n Ander vak') + '</button>' : '');
+      alt = '<div class="ns-alt"><span>' + L('Not sure?', 'Nie seker nie?') + '</span><a href="' + esc(href(f[1], true)) + '">' + L('Start with ', 'Begin met ') + esc(subj(f[0])) + ': ' + esc(nameOf(all, f[1]) || nm(f[1], f[2])) + '</a></div>';
+    } else if (!t) {
+      kicker = grade + ' ' + name(s); title = L('Choose a topic', 'Kies ’n onderwerp');
+      text = L('Begin at the top, or choose what your class is busy with now.', 'Begin heel bo, of kies waarmee jou klas nou besig is.');
+      list = s[3].map(function (x, i) { return x[2].length === 1 ? item(x[2][0], topic(x)) : '<button type="button" class="ns-item" data-ns-t="' + i + '">' + topic(x) + '</button>'; }).join('');
+    } else {
+      kicker = grade + ' ' + name(s) + (s[3].length > 1 ? ': ' + topic(t) : ''); title = L('Choose a lesson', 'Kies ’n les');
+      text = L('Read a short lesson, then answer five questions.', 'Lees ’n kort les en beantwoord dan vyf vrae.');
+      list = t[2].map(function (x) { return item(x); }).join('');
+    }
+    return '<section class="ns-card ns-pick" data-ns="start" aria-label="' + L('Start here', 'Begin hier') + '"><div class="ns-head"><p class="ns-kicker">' + kicker + '</p><h2 class="ns-title" tabindex="-1">' + title + '</h2><p class="ns-text">' + text + '</p></div>'
+      + (s ? '<div class="ns-row"><button type="button" class="ml-btn ml-btn--ghost" data-ns-back>' + L('Back', 'Terug') + '</button></div>' : '')
+      + '<div class="ns-list' + big + '">' + list + '</div>' + alt + '</section>';
+  }
+  function nameOf(all, ref) {
+    for (var i = 0; i < all.length; i++) for (var j = 0; j < all[i][3].length; j++) for (var k = 0, l = all[i][3][j][2]; k < l.length; k++) if (l[k][0] === ref) return l[k][af() ? 2 : 1];
+  }
+  // One step further or back: only this card is drawn again, and the keyboard and screen reader go to its heading.
+  function step(card, change) {
+    change();
+    var d = document.createElement('div'); d.innerHTML = pickCard(at.g);
+    var c = d.firstChild; card.replaceWith(c); wirePick(c);
+    c.querySelector('.ns-title').focus({ preventScroll: true });
+    if (c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' });
+  }
+  function wirePick(card) {
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.nsS) step(card, function () { at.s = +b.dataset.nsS; at.t = window.ML_FIRST[at.g][at.s][3].length === 1 ? 0 : -1; });
+      else if (b.dataset.nsT) step(card, function () { at.t = +b.dataset.nsT; });
+      else if ('nsMore' in b.dataset) step(card, function () { at.more = true; });
+      else if ('nsBack' in b.dataset) step(card, function () { if (at.t >= 0 && window.ML_FIRST[at.g][at.s][3].length > 1) at.t = -1; else at.s = at.t = -1; });
+    });
   }
   function carryCard(p) {
     var go = p.go, out = '<section class="ns-card" data-ns="' + (go ? 'carry' : 'weak') + '" aria-label="' + L('What to do next', 'Wat om volgende te doen') + '">';
@@ -203,6 +263,7 @@
         render();
       });
     });
+    var pick = box.querySelector('.ns-pick'); if (pick) wirePick(pick);
     var pb = box.querySelector('[data-ns-parent]'); if (!pb) return;
     var pan = box.querySelector('.ns-parent'), ta = box.querySelector('.ns-msg');
     pb.addEventListener('click', function () { pan.hidden = !pan.hidden; pb.setAttribute('aria-expanded', String(!pan.hidden)); });
@@ -231,7 +292,7 @@
       if (mine !== run) return;
       if (full && !(t && t.days === 0)) {
         if (h.events.length || Object.keys(h.seen).length || lastHere(p.id)) { var pl = await plan(p.id, h); if (pl.go || pl.weak) card = carryCard(pl); }
-        else { var g = +(chosen || p.grade || (window.MLGrade && window.MLGrade.get()) || 0); card = FIRST[g] ? startCard(g) : gradeCard(); }
+        else { var g = +(chosen || p.grade || (window.MLGrade && window.MLGrade.get()) || 0); card = !FIRST[g] ? gradeCard() : await loadSteps(g) ? pickCard(g) : startCard(g); }
       }
       if (mine !== run) return;
       var tc = t ? trialCard(t, h) : '';

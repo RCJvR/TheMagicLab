@@ -15,6 +15,11 @@
 .ns-grades { display: flex; flex-wrap: wrap; gap: 8px; }
 .ns-grade { min-width: 48px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-hard, rgba(255,255,255,.16)); border-radius: 999px; background: transparent; color: var(--text, #e3e8ef); font: inherit; font-weight: 700; cursor: pointer; }
 .ns-grade:hover { border-color: var(--paper, #f2f5f9); }
+.ns-title:focus { outline: none; }
+.ns-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.ns-item { box-sizing: border-box; display: flex; align-items: center; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line-hard, rgba(255,255,255,.16)); border-radius: 12px; background: transparent; color: var(--text, #e3e8ef); font: inherit; font-size: 15px; font-weight: 700; line-height: 1.3; text-align: left; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; }
+.ns-item:hover { border-color: var(--paper, #f2f5f9); }
+.ns-big .ns-item { min-height: 64px; font-size: 18px; }
 .ns-weak { padding-top: 14px; border-top: 1px solid var(--line, rgba(255,255,255,.075)); }
 .ns-msg { box-sizing: border-box; width: 100%; min-height: 132px; padding: 12px 14px; border: 1px solid var(--line-hard, rgba(255,255,255,.16)); border-radius: 12px; background: var(--ink-800, #111418); color: var(--text, #e3e8ef); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
 .ns-parent { display: grid; gap: 10px; }
