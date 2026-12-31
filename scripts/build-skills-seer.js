@@ -154,7 +154,7 @@ for (let g = 4; g <= 12; g++) for (let c = 1; fs.existsSync(ROOT + `math-magicia
 }
 
 /* Sciences and Technology: one topic per lesson */
-const STR = { life: 'Life and living', matter: 'Matter and materials', energy: 'Energy and change', earth: 'Planet Earth and beyond', physics: 'Physics', chemistry: 'Chemistry', structures: 'Structures', systems: 'Systems and control', mechanical: 'Mechanical systems', electrical: 'Electrical systems', processing: 'Processing' };
+const STR = { life: 'Life and living', matter: 'Matter and materials', energy: 'Energy and change', earth: 'Planet Earth and beyond', physics: 'Physics', chemistry: 'Chemistry', structures: 'Structures', systems: 'Systems and control', mechanical: 'Mechanical systems', electrical: 'Electrical systems', processing: 'Processing', design: 'Design' };
 for (const [d, glob, pre] of [['science-sage', 'SS_LESSON_INDEX', 'sc'], ['tech-tower', 'TT_LESSON_INDEX', 'te']]) {
   const w = {}; vm.runInNewContext(read(d + '/lesson-index.js'), { window: w });
   for (const [g, m] of Object.entries(w[glob])) for (const [k, name] of Object.entries(m)) {
