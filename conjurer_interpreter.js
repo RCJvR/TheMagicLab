@@ -130,6 +130,16 @@ function parse(tokens) {
     return tokens[pos++];
   };
 
+  // the type variables that may be used here: class Box<T>, static <T> void show(T x). Inside a type they are written as 'T
+  const tvars = [], isTvar = n => tvars.some(l => l.includes(n));
+  function parseTypeParams(names) {
+    const out = [];
+    expect(TT.LT);
+    do { const name = expect(TT.IDENT).val; names.push(name); out.push({ name, bound: at(TT.KW, 'extends') ? parseType() : null }); } while (at(TT.COMMA));
+    expect(TT.GT);
+    return out;
+  }
+
   // type names
   const isType = () => {
     const v = peek().val;
@@ -162,6 +172,7 @@ function parse(tokens) {
     const line = peek().line, entry = isEntry();
     let base = tokens[pos++].val, arr = 0;
     if (entry) { pos += 2; base = 'Map.Entry'; }
+    if (isTvar(base)) base = "'" + base;
     if (check(TT.LT)) base += parseTypeArgs(line);
     while (check(TT.LBRACKET) && peek(1).type === TT.RBRACKET) { pos += 2; arr++; }
     return arr ? { base, arr } : base;
@@ -175,7 +186,7 @@ function parse(tokens) {
       if (at(TT.QUESTION)) { if (at(TT.KW, 'extends') || at(TT.KW, 'super')) parseType(); out.push('?'); continue; }
       const t = parseType();
       if (['int','double','long','float','boolean','char'].includes(t)) throw { message: `unexpected type: a class such as ${Object.keys(BOXES).find(k => BOXES[k] === t)} is needed between < and >, not ${t}`, line };
-      out.push(showType(t));
+      out.push(typeof t === 'object' ? t.base + '[]'.repeat(t.arr) : t);
     } while (at(TT.COMMA));
     expect(TT.GT);
     return `<${out.join(',')}>`;
@@ -302,6 +313,16 @@ function parse(tokens) {
 
   function parseTry() {
     expect(TT.KW, 'try');
+    const line = peek().line, resources = [];
+    if (at(TT.LPAREN)) {                                    // try (Scanner in = new Scanner(new File("x.txt"))) { ... }
+      do {
+        if (check(TT.RPAREN)) break;
+        if (check(TT.KW, 'final')) pos++;
+        if (isVarDecl()) { const type = parseType(), name = expect(TT.IDENT).val; expect(TT.EQ); resources.push({ type, name, init: parseExpr() }); }
+        else resources.push({ init: parseExpr() });
+      } while (at(TT.SEMI));
+      expect(TT.RPAREN);
+    }
     const body = parseBlock();
     const catches = [];
     while (check(TT.KW, 'catch')) {
@@ -316,7 +337,8 @@ function parse(tokens) {
     }
     let fin = null;
     if (at(TT.KW, 'finally')) fin = parseBlock();
-    return { kind: 'Try', body, catches, fin };
+    if (!catches.length && !fin && !resources.length) throw { message: "'try' without 'catch', 'finally' or resource declarations", line };
+    return { kind: 'Try', body, catches, fin, resources };
   }
 
   function parseThrow() {
@@ -403,7 +425,17 @@ function parse(tokens) {
       if ((t.type === TT.KW && ['int','double','long','float','char','boolean','String'].includes(t.val)) || (t.type === TT.IDENT && ['short','byte'].includes(t.val)) ||
           (t.type === TT.IDENT && ([TT.IDENT, TT.STR, TT.LPAREN, TT.NULL, TT.NUM, TT.CHAR, TT.BOOL].includes(n.type) || (n.type === TT.KW && ['new','this'].includes(n.val))))) {
         pos += 3;
-        return { kind:'Cast', type: t.val, expr: parseCast() };
+        return { kind:'Cast', type: isTvar(t.val) ? "'" + t.val : t.val, expr: parseCast() };
+      }
+    }
+    // (T[]) new Object[5], (List<String>) x
+    if (check(TT.LPAREN) && (peek(1).type === TT.IDENT || (peek(1).type === TT.KW && ['int','double','long','float','boolean','char','String'].includes(peek(1).val)))) {
+      let j = generics(2);
+      while (j > 0 && peek(j).type === TT.LBRACKET && peek(j + 1).type === TT.RBRACKET) j += 2;
+      const n = j > 2 && peek(j).type === TT.RPAREN && peek(j + 1);
+      if (n && ([TT.IDENT, TT.STR, TT.LPAREN, TT.NULL].includes(n.type) || (n.type === TT.KW && ['new','this'].includes(n.val)))) {
+        pos++; const type = parseType(); expect(TT.RPAREN);
+        return { kind:'Cast', type, expr: parseCast() };
       }
     }
     return parseUnary();
@@ -420,6 +452,7 @@ function parse(tokens) {
     let e = parsePrimary();
     while (true) {
       if (at(TT.DOT)) {
+        if (check(TT.LT)) parseTypeArgs(peek().line);          // Util.<Integer>max(a, b)
         const member = expect(TT.IDENT).val;
         if (check(TT.LPAREN)) e = { kind:'MethodCall', obj:e, method:member, args:parseArgs() };
         else e = { kind:'Field', obj:e, field:member };
@@ -466,6 +499,7 @@ function parse(tokens) {
   function parsePrimary() {
     const t = peek();
     if (isLambda()) return parseLambda();
+    if (isType() && peek(1).type === TT.LBRACKET && peek(2).type === TT.RBRACKET) { const type = parseType(); expect(TT.REF); expect(TT.KW, 'new'); return { kind:'MethodRef', array: type, method:'new' }; }
     if (t.type === TT.NUM)  { pos++; return { kind:'Literal', val:t.val, jtype:'number' }; }
     if (t.type === TT.STR)  { pos++; return { kind:'Literal', val:t.val, jtype:'String' }; }
     if (t.type === TT.CHAR) { pos++; return { kind:'Literal', val:t.val, jtype:'char' }; }
@@ -478,6 +512,7 @@ function parse(tokens) {
     if (t.type === TT.KW && t.val === 'new') {
       pos++;
       let typeName = tokens[pos++].val;
+      if (isTvar(typeName)) throw { message: check(TT.LBRACKET) ? `generic array creation: Java cannot make an array of ${typeName}. Use (${typeName}[]) new Object[...] or an ArrayList<${typeName}>` : `unexpected type: Java cannot make a new ${typeName}, because it does not know which class ${typeName} is`, line: t.line };
       if (check(TT.LT)) typeName += parseTypeArgs(t.line);
       // array: new int[size], new int[r][c] or new int[]{1, 2, 3}
       if (check(TT.LBRACKET)) {
@@ -509,15 +544,17 @@ function parse(tokens) {
   // ── Top-level: class definition ──────────────────────────────────────────
   const MODS = ['public','private','protected','static','final','abstract'];
   const parseMods = () => { const m = []; while (check(TT.KW) && MODS.includes(peek().val)) m.push(tokens[pos++].val); return m; };
-  const iface = () => { const n = expect(TT.IDENT).val; if (check(TT.LT)) parseTypeArgs(peek().line); return n; };   // Comparable<Learner>
-  function parseClass(outer = null) {
-    const cmods = parseMods(), isInterface = at(TT.KW, 'interface');
+  function parseClass(outer = null, before = []) {
+    const cmods = before.concat(parseMods()), isInterface = at(TT.KW, 'interface');
     if (!isInterface) expect(TT.KW, 'class');
-    const name = expect(TT.IDENT).val, ifaces = [];
+    const name = expect(TT.IDENT).val, ifaces = [], upArgs = {}, names = [];
     let superName = null;
-    const cls = { name, outer, isInterface, isAbstract: isInterface || cmods.includes('abstract'), fields: [], methods: [], constructors: [], ifaces };
-    if (at(TT.KW, 'extends')) { if (isInterface) do ifaces.push(iface()); while (at(TT.COMMA)); else superName = expect(TT.IDENT).val; }
-    if (at(TT.KW, 'implements')) do ifaces.push(iface()); while (at(TT.COMMA));
+    tvars.push(names);
+    const tparams = check(TT.LT) ? parseTypeParams(names) : [];
+    const up = () => { const n = expect(TT.IDENT).val; if (check(TT.LT)) upArgs[n] = typeArgs(n + parseTypeArgs(peek().line)); return n; };   // Comparable<Learner>
+    const cls = { name, outer, isInterface, isAbstract: isInterface || cmods.includes('abstract'), fields: [], methods: [], constructors: [], ifaces, tparams, upArgs };
+    if (at(TT.KW, 'extends')) { if (isInterface) do ifaces.push(up()); while (at(TT.COMMA)); else superName = up(); }
+    if (at(TT.KW, 'implements')) do ifaces.push(up()); while (at(TT.COMMA));
     cls.superName = superName;
     expect(TT.LBRACE);
     while (!check(TT.RBRACE) && !check(TT.EOF)) {
@@ -527,32 +564,35 @@ function parse(tokens) {
       // constructor: ClassName(
       if (peek().type === TT.IDENT && peek().val === name && peek(1).type === TT.LPAREN) {
         pos++;
-        const params = parseParams();
-        parseThrows();
-        cls.constructors.push({ params, body: parseBlock(), mods, cls: name });
+        const params = parseParams(), throws = parseThrows();
+        cls.constructors.push({ params, body: parseBlock(), mods, cls: name, throws });
         continue;
       }
       // class inside a class
-      if (check(TT.KW, 'class') || check(TT.KW, 'interface')) { classes.push(parseClass(name)); continue; }
+      if (check(TT.KW, 'class') || check(TT.KW, 'interface')) { classes.push(parseClass(name, mods)); continue; }
+      const own = []; tvars.push(own);
+      const mparams = check(TT.LT) ? parseTypeParams(own) : [];       // static <T> void show(T x)
       if (!isType()) throw { message: `Unexpected '${peek().val}' in class ${name}`, line: peek().line };
       const type = parseType();
       if (peek(1).type === TT.LPAREN) {
-        const mname = expect(TT.IDENT).val, params = parseParams();
-        parseThrows();
+        const mname = expect(TT.IDENT).val, params = parseParams(), throws = parseThrows();
         const body = check(TT.LBRACE) ? parseBlock() : null;
         if (!body) expect(TT.SEMI);
-        cls.methods.push({ name: mname, type, params, body, mods, cls: name });
+        cls.methods.push({ name: mname, type, params, body, mods, cls: name, throws, tparams: mparams });
+        tvars.pop();
         continue;
       }
+      tvars.pop();
       if (isInterface) mods.push('static', 'final');
       const decls = parseDeclarators(type);
       expect(TT.SEMI);
       cls.fields.push({ decls, mods });
     }
     expect(TT.RBRACE);
+    tvars.pop();
     return cls;
   }
-  function parseThrows() { if (at(TT.KW, 'throws')) do expect(TT.IDENT); while (at(TT.COMMA)); }
+  function parseThrows() { const out = []; if (at(TT.KW, 'throws')) do out.push(expect(TT.IDENT).val); while (at(TT.COMMA)); return out; }
 
   function parseParams() {
     expect(TT.LPAREN); const params = [];
@@ -599,7 +639,11 @@ class ClassRef { constructor(name) { this.name = name; } }
 
 const arrayOf  = t => typeof t === 'object' ? { base: t.base, arr: t.arr + 1 } : { base: t, arr: 1 };
 const elemType = t => typeof t !== 'object' ? t : t.arr === 1 ? t.base : { base: t.base, arr: t.arr - 1 };
-const showType = t => typeof t === 'object' ? t.base + '[]'.repeat(t.arr) : t;
+const showType = t => (typeof t === 'object' ? t.base + '[]'.repeat(t.arr) : t).replace(/'/g, '');
+const open     = t => typeof t === 'object' ? t.base.includes("'") : !!t && t.includes("'");      // has a type variable in it
+// put the real types in the place of the type variables: 'Box<'T>' with { T: 'Integer' } → 'Box<Integer>'
+const fill     = (t, m) => !open(t) ? t : typeof t === 'object' ? (b => typeof b === 'object' ? { base: b.base, arr: b.arr + t.arr } : { base: b, arr: t.arr })(readType(fill(t.base, m))) :
+  readType(t.replace(/'(\w+)/g, (x, n) => m && m[n] !== undefined && m[n] !== '?' ? m[n] : x));
 const makeArr  = (items, t) => { items.t = t; return items; };
 const isNum    = v => typeof v === 'number' || typeof v === 'bigint' || v instanceof Dbl || v instanceof Chr;
 const num      = v => v instanceof Dbl ? v.v : v instanceof Chr ? v.code : Number(v);
@@ -625,7 +669,7 @@ const EXC = {
   ClassCastException: ['RuntimeException', 'java.lang'], NegativeArraySizeException: ['RuntimeException', 'java.lang'], IllegalStateException: ['RuntimeException', 'java.lang'],
   UnsupportedOperationException: ['RuntimeException', 'java.lang'], IndexOutOfBoundsException: ['RuntimeException', 'java.lang'],
   ArrayIndexOutOfBoundsException: ['IndexOutOfBoundsException', 'java.lang'], StringIndexOutOfBoundsException: ['IndexOutOfBoundsException', 'java.lang'],
-  IllegalArgumentException: ['RuntimeException', 'java.lang'], NumberFormatException: ['IllegalArgumentException', 'java.lang'],
+  IllegalArgumentException: ['RuntimeException', 'java.lang'], NumberFormatException: ['IllegalArgumentException', 'java.lang'], ArrayStoreException: ['RuntimeException', 'java.lang'],
   IllegalFormatException: ['IllegalArgumentException', 'java.util'], IllegalFormatConversionException: ['IllegalFormatException', 'java.util'], MissingFormatArgumentException: ['IllegalFormatException', 'java.util'],
   ConcurrentModificationException: ['RuntimeException', 'java.util'],
   NoSuchElementException: ['RuntimeException', 'java.util'], InputMismatchException: ['NoSuchElementException', 'java.util'],
@@ -642,17 +686,35 @@ const FUNC = {
   DoublePredicate: ['test', ['double'], 'boolean'], DoubleFunction: ['apply', ['double'], 0], DoubleConsumer: ['accept', ['double'], 'void'], DoubleSupplier: ['getAsDouble', [], 'double'],
   DoubleUnaryOperator: ['applyAsDouble', ['double'], 'double'], DoubleBinaryOperator: ['applyAsDouble', ['double', 'double'], 'double'], BooleanSupplier: ['getAsBoolean', [], 'boolean']
 };
-const STATIC_CLASSES = new Set(['Comparator', 'Function', 'UnaryOperator', 'System', 'Math', 'String', 'Arrays', 'Object', 'Collections', 'List', 'Set', 'Map', ...Object.keys(BOXES)]);
+for (const P of ['Int', 'Long', 'Double']) {
+  const p = P.toLowerCase();
+  Object.assign(FUNC, { [P + 'Predicate']: ['test', [p], 'boolean'], [P + 'Function']: ['apply', [p], 0], [P + 'Consumer']: ['accept', [p], 'void'], [P + 'Supplier']: ['getAs' + P, [], p],
+    [P + 'UnaryOperator']: ['applyAs' + P, [p], p], [P + 'BinaryOperator']: ['applyAs' + P, [p, p], p] });
+  for (const Q of ['Int', 'Long', 'Double']) if (P !== Q) FUNC[`${P}To${Q}Function`] = ['applyAs' + Q, [p], Q.toLowerCase()];
+}
+// other ready-made classes → what each of them is as well
+const NATIVE = {
+  Scanner: ['Closeable', 'AutoCloseable'], Random: [], Comparable: [], Number: [], UnaryOperator: ['Function'], BinaryOperator: ['BiFunction'], PrintStream: ['Closeable', 'AutoCloseable'], InputStream: ['Closeable', 'AutoCloseable'],
+  File: ['Comparable'], Reader: ['Closeable', 'AutoCloseable'], Writer: ['Closeable', 'AutoCloseable'], Closeable: ['AutoCloseable'], AutoCloseable: [],
+  InputStreamReader: ['Reader', 'Closeable', 'AutoCloseable'], FileReader: ['InputStreamReader', 'Reader', 'Closeable', 'AutoCloseable'], BufferedReader: ['Reader', 'Closeable', 'AutoCloseable'],
+  FileWriter: ['Writer', 'Closeable', 'AutoCloseable'], BufferedWriter: ['Writer', 'Closeable', 'AutoCloseable'], PrintWriter: ['Writer', 'Closeable', 'AutoCloseable'],
+  Stream: [], IntStream: [], LongStream: [], DoubleStream: [], Collector: [], Optional: [], OptionalInt: [], OptionalLong: [], OptionalDouble: [],
+  IntSummaryStatistics: [], LongSummaryStatistics: [], DoubleSummaryStatistics: []
+};
+const FILES = new Set(['File', 'FileReader', 'InputStreamReader', 'BufferedReader', 'FileWriter', 'BufferedWriter', 'PrintWriter']);
+const END = Symbol('end of the stream');
+const STATIC_CLASSES = new Set(['Stream', 'IntStream', 'LongStream', 'DoubleStream', 'Collectors', 'Optional', 'OptionalInt', 'OptionalLong', 'OptionalDouble', 'Comparator', 'Function', 'UnaryOperator', 'System', 'Math', 'String', 'Arrays', 'Object', 'Collections', 'List', 'Set', 'Map', ...Object.keys(BOXES)]);
 // class or interface → what it is as well
 const COLL = {
   ArrayList: ['List', 'Collection', 'Iterable'], List: ['Collection', 'Iterable'], Collection: ['Iterable'], Iterable: [],
   LinkedList: ['List', 'Deque', 'Queue', 'Collection', 'Iterable'], Deque: ['Queue', 'Collection', 'Iterable'], Queue: ['Collection', 'Iterable'],
+  PriorityQueue: ['Queue', 'Collection', 'Iterable'],
   HashSet: ['Set', 'Collection', 'Iterable'], LinkedHashSet: ['HashSet', 'Set', 'Collection', 'Iterable'], TreeSet: ['Set', 'Collection', 'Iterable'], Set: ['Collection', 'Iterable'],
   HashMap: ['Map'], LinkedHashMap: ['HashMap', 'Map'], TreeMap: ['Map'], Map: [], 'Map.Entry': [], Iterator: []
 };
-const MAKES = new Set(['ArrayList', 'LinkedList', 'HashSet', 'LinkedHashSet', 'TreeSet', 'HashMap', 'LinkedHashMap', 'TreeMap']);
+const MAKES = new Set(['PriorityQueue', 'ArrayList', 'LinkedList', 'HashSet', 'LinkedHashSet', 'TreeSet', 'HashMap', 'LinkedHashMap', 'TreeMap']);
 const isMap = c => c.endsWith('Map'), isSet = c => c.endsWith('Set');
-const NATIVE_CLASSES = new Set(['Scanner', 'Random', 'Comparable', ...Object.keys(FUNC), ...Object.keys(COLL)]);
+const NATIVE_CLASSES = new Set([...Object.keys(NATIVE), ...Object.keys(FUNC), ...Object.keys(COLL)]);
 
 const compileError = message => ({ message });          // Java would refuse to compile this
 const javaError = (type, msg = null) => {               // a Java exception that a program can catch
@@ -767,7 +829,10 @@ const BREAK = { k: 'break' }, CONTINUE = { k: 'continue' };
 
 // ─── INTERPRETER ─────────────────────────────────────────────────────────────
 class JavaInterpreter {
-  constructor(outputFn, inputFn) {
+  // files = the text files that the program may use: { 'marks.txt': 'Sam,67\n' }. Programs read, change and add files here
+  constructor(outputFn, inputFn, files = {}) {
+    this.files = files;
+    this.writers = [];        // open files that the program writes to
     this.output = outputFn;   // (str, newline = true) => void
     this.inputFn = inputFn;   // (prompt) => Promise<string>
     this.classes = Object.create(null);   // class name → AST node
@@ -788,7 +853,8 @@ class JavaInterpreter {
     let main = null, mainClass = null;
     for (const c of classes) { main = c.methods.find(m => m.name === 'main' && m.mods.includes('static')); if (main) { mainClass = c; break; } }
     if (!main) throw { message: 'No public static void main(String[] args) found.' };
-    const env = this._lastEnv = new Env(null, { cls: mainClass.name, self: null });
+    const env = this._lastEnv = new Env(null, { cls: mainClass.name, self: null, throws: main.throws });
+    this.generic = classes.some(c => c.tparams.length || c.methods.some(m => m.tparams.length));
     if (main.params[0]) env.declare(main.params[0].name, main.params[0].type, makeArr([], main.params[0].type));
     try {
       for (const c of classes) await this.initStatics(c);
@@ -824,8 +890,9 @@ class JavaInterpreter {
   builtinRoot(name) { let c = this.classes[name]; while (c && this.classes[c.superName]) c = this.classes[c.superName]; return c ? c.superName : name; }
   isA(cls, t) {
     t = rawType(t);
-    if (COLL[cls]) return t === 'Object' || cls === t || COLL[cls].includes(t);
-    if (t === 'Object' || cls === t || this.chain(cls).some(c => c.name === t || c.ifaces.includes(t))) return true;
+    if (COLL[cls] && !this.classes[cls]) return t === 'Object' || cls === t || COLL[cls].includes(t);
+    if (t === 'Object' || cls === t || this.chain(cls).some(c => c.name === t || c.ifaces.includes(t) || c.ifaces.some(i => !this.classes[i] && (NATIVE[i] || []).includes(t)))) return true;
+    if (!this.classes[cls] && (NATIVE[cls] || []).includes(t)) return true;
     for (let e = this.builtinRoot(cls); EXC[e]; e = EXC[e][0]) if (e === t) return true;
     return false;
   }
@@ -858,8 +925,13 @@ class JavaInterpreter {
   // the value as it is stored in a variable of type t, or Java's own compile error
   coerce(v, t, node, env) {
     const from = kind(v);
+    if (typeof t === 'string' && t[0] === "'") {                   // a type variable of which the real type is not known here
+      if (v === undefined) throw bad('void', t);
+      if (v instanceof Fn && !v.sig) throw compileError(`incompatible types: ${showType(t)} is not a functional interface`);
+      return v;
+    }
     if (typeof t === 'object') {
-      if (v === null || (Array.isArray(v) && (showType(v.t) === showType(t) || (v.t.arr === t.arr && !this.primitive(v.t.base) && !this.primitive(t.base))))) return v;
+      if (v === null || (Array.isArray(v) && (showType(v.t) === showType(t) || ((v.t.arr === t.arr || open(t)) && !this.primitive(v.t.base) && !this.primitive(t.base))))) return v;
       throw bad(from, t);
     }
     if (v === undefined) throw bad('void', t);
@@ -879,17 +951,118 @@ class JavaInterpreter {
       default:
         if (BOXES[t]) { if (v === null || from === BOXES[t] || (typeof v === 'number' && (t === 'Short' || t === 'Byte'))) return v; throw bad(from, t); }
         if (!this.classes[rawType(t)] && !EXC[t] && !NATIVE_CLASSES.has(rawType(t))) throw noSymbol(`class ${rawType(t)}`);
-        if (v instanceof Coll && this.isA(v.cls, t)) {
+        if (rawType(t) === 'Number' && isNum(v) && !(v instanceof Chr)) return v;
+        if (rawType(t) === 'Comparable' && (typeof v === 'string' || typeof v === 'boolean' || isNum(v))) return v;
+        if (v instanceof Coll && this.isA(v.cls, t) && !this.classes[rawType(t)]) {
           const want = typeArgs(t);
-          if (want.length && !v.targs) v.targs = want;                 // new ArrayList<>() gets its type here
-          if (want.some((w, i) => w !== '?' && v.targs[i] !== undefined && v.targs[i] !== w)) throw bad(`${v.cls}<${v.targs.join(',')}>`, t);
+          if (want.length && !v.targs && !want.some(open)) {              // new ArrayList<>() gets its type here
+            const T = want.map(w => w === '?' ? null : readType(w));
+            for (const x of v.items) { if (isMap(v.cls)) { if (T[0]) this.coerce(x.k, T[0]); if (T[1]) this.coerce(x.v, T[1]); } else if (T[0]) this.coerce(v.set ? x.k : x, T[0]); }
+            v.targs = want;
+          }
+          if (v.targs && want.some((w, i) => w !== '?' && !open(w) && !open(v.targs[i]) && v.targs[i] !== undefined && v.targs[i] !== w)) throw bad(`${v.cls}<${v.targs.join(',')}>`, t);
           return v;
         }
         if (v instanceof Fn && (!v.sig || v.cls === rawType(t))) return this.typed(v, t);
-        if (v === null || ((v instanceof Obj || v instanceof Native) && this.isA(v.cls, t))) return v;
+        if (v === null || ((v instanceof Obj || v instanceof Native) && this.isA(v.cls, t))) { if (v instanceof Obj) this.generics(v, t); else if (v === null && t.includes('<') && this.classes[rawType(t)]) this.checkArgs(this.classes[rawType(t)], typeArgs(t)); return v; }
         throw bad(from, t);
     }
     throw isNum(v) ? lossy(from, t) : bad(from, t);
+  }
+
+  // ── Generic classes and methods: class Box<T>, static <T> void show(T x) ──
+  // for a class and its type arguments: class → { T: 'Integer' }, also for its parents and interfaces
+  typeMap(cls, targs = []) {
+    const out = {}, walk = (name, args) => {
+      const c = this.classes[name];
+      if (!c || out[name]) return;
+      const m = out[name] = {};
+      c.tparams.forEach((p, i) => { m[p.name] = args[i] !== undefined ? args[i] : name === cls ? "'" + p.name : undefined; });
+      for (const up of [c.superName, ...c.ifaces]) if (up) walk(up, (c.upArgs[up] || []).map(a => fill(a, m)).map(a => typeof a === 'object' ? showType(a) : a));
+    };
+    walk(cls, targs);
+    return out;
+  }
+  mapOf(o) { return o.map || (o.map = this.typeMap(o.cls, o.targs || [])); }
+  // the type t as it is in this piece of code
+  real(t, frame) {
+    if (!open(t)) return t;
+    const own = frame.self && this.classes[frame.self.cls] ? this.mapOf(frame.self)[frame.cls] : null;
+    return fill(t, { ...own, ...frame.binds });
+  }
+  declare(env, name, type, v, node, fin) {
+    const t = this.real(type, env.frame), x = env.declare(name, t, v === undefined ? v : this.coerce(v, t, node, env), fin);
+    if (typeof type === 'string' && type[0] === "'") x.tv = type.slice(1);
+    return x;
+  }
+  fits(type, bound) {
+    const b = rawType(bound), t = rawType(type);
+    if (!bound || b === 'Object' || open(type) || type === '?') return true;
+    if (b === 'Number') return ['Integer', 'Double', 'Long', 'Float', 'Short', 'Byte', 'Number'].includes(t);
+    if (b === 'Comparable' && (t === 'String' || BOXES[t])) return true;
+    return this.isA(t, b);
+  }
+  checkArgs(c, args) {
+    if (!c.tparams.length) throw compileError(`type ${c.name} does not take parameters`);
+    if (args.length !== c.tparams.length) throw compileError(`wrong number of type arguments; required ${c.tparams.length}`);
+    args.forEach((a, i) => { if (!this.fits(a, c.tparams[i].bound)) throw compileError(`type argument ${a} is not within bounds of type-variable ${c.tparams[i].name}`); });
+  }
+  // an object of a class goes into a variable of type t: do the types between < and > agree?
+  generics(o, t) {
+    const want = typeArgs(t), raw = rawType(t), c = this.classes[raw];
+    if (!want.length || !c) return;
+    this.checkArgs(c, want.map(w => w));
+    const have = this.mapOf(o)[raw] || {}, own = this.classes[o.cls].tparams;
+    let found = false;
+    want.forEach((w, i) => {
+      const h = have[c.tparams[i].name];
+      if (w === '?' || open(w) || h === undefined) return;
+      const k = own.findIndex(p => "'" + p.name === h);
+      if (k >= 0) { o.targs = o.targs || own.map(p => "'" + p.name); o.targs[k] = w; found = true; }        // new Box<>(5) gets its type here
+      else if (!open(h) && h !== w) throw bad(`${raw}<${c.tparams.map(p => showType(have[p.name] ?? '?')).join(',')}>`, t);
+    });
+    if (!found) return;
+    o.map = null;
+    for (const f of Object.values(o.fields)) if (f.open) { f.t = fill(f.open, this.mapOf(o)[f.cls]); if (f.v !== undefined) f.v = this.coerce(f.v, f.t); }
+  }
+  // which type is T in this call of static <T> T last(List<T> list)?
+  infer(m, args) {
+    if (!m.tparams.length) return null;
+    const b = {}, mine = t => typeof t === 'string' && t[0] === "'" && m.tparams.some(p => p.name === t.slice(1)) ? t.slice(1) : null;
+    const box = v => { const k = kind(v); return v === null || v instanceof Fn ? null : Object.keys(BOXES).find(x => BOXES[x] === k) || k; };
+    m.params.forEach((p, i) => {
+      const v = args[i], T = p.type;
+      if (v === null) return;
+      if (typeof T === 'object') { const n = mine(T.base); if (n && Array.isArray(v)) b[n] = showType(v.t.arr === T.arr ? v.t.base : { base: v.t.base, arr: v.t.arr - T.arr }); return; }
+      const c = this.classes[rawType(T)], have = v instanceof Coll || v instanceof Fn ? v.targs || [] : v instanceof Obj && c ? c.tparams.map(x => (this.mapOf(v)[c.name] || {})[x.name]) : [];
+      typeArgs(T).forEach((a, k) => { const n = mine(a); if (n && have[k] !== undefined && have[k] !== '?' && !open(have[k]) && b[n] === undefined) b[n] = have[k]; });
+    });
+    for (const { name } of m.tparams) if (b[name] === undefined) {
+      const kinds = new Set(args.filter((v, i) => mine(m.params[i].type) === name).map(box).filter(Boolean));
+      if (kinds.size === 1) b[name] = [...kinds][0];
+    }
+    for (const { name, bound } of m.tparams) if (b[name] !== undefined && !this.fits(b[name], bound)) throw compileError(`method ${m.name} cannot be used with ${b[name]}: ${name} must be a type that extends ${showType(bound)}`);
+    return b;
+  }
+  // the type variable of a variable such as T x, or null
+  tvar(node, env) {
+    if (!this.generic) return null;
+    while (node.kind === 'Paren') node = node.expr;
+    const v = node.kind === 'Var' ? this.lookup(node.name, env) : node.kind === 'Field' && node.obj.kind === 'This' && env.frame.self ? env.frame.self.fields[node.field] : null;
+    return v && v.tv || null;
+  }
+  checkTvar(tv, name, env) {
+    const all = [...(env.frame.tparams || []), ...this.classes[env.frame.cls].tparams], p = all.find(x => x.name === tv), b = p && p.bound ? rawType(p.bound) : null;
+    if (!p || ['equals', 'hashCode', 'toString', 'getClass'].includes(name)) return;
+    const ok = b === 'Comparable' ? name === 'compareTo' : b === 'Number' ? /^(int|double|long|float)Value$/.test(name) : this.classes[b] ? this.methodsOf(b, name).length : !!b;
+    if (!ok) throw noSymbol(`method ${name}() for a variable of type ${tv}. Java knows only that ${tv} is ${b ? 'a type that extends ' + showType(p.bound) : 'some class'}`);
+  }
+
+  // ── Exceptions that must be caught or declared, such as IOException ──────
+  mayThrow(type, env) {
+    if (['RuntimeException', 'Error'].some(t => this.isA(type, t))) return;
+    for (let e = env; e; e = e.parent) { if (e.catches && e.catches.some(t => this.isA(type, t))) return; if (e.lambda) break; if (!e.parent && (e.frame.throws || []).some(t => this.isA(type, t))) return; }
+    throw compileError(`unreported exception ${type}; must be caught or declared to be thrown`);
   }
 
   // ── Lambdas and method references ────────────────────────────────────────
@@ -897,19 +1070,20 @@ class JavaInterpreter {
   signature(t) {
     const raw = rawType(t), c = this.classes[raw];
     if (c) {
-      const open = c.isInterface ? this.methodsOf(raw).filter(m => !m.body && !m.mods.includes('static')) : [];
-      if (!open.length || open.some(m => m.name !== open[0].name)) throw compileError(`incompatible types: ${raw} is not a functional interface`);
-      return { method: open[0].name, params: open[0].params.map(p => p.type), ret: open[0].type };
+      const todo = c.isInterface ? this.methodsOf(raw).filter(m => !m.body && !m.mods.includes('static')) : [];
+      if (!todo.length || todo.some(m => m.name !== todo[0].name)) throw compileError(`incompatible types: ${raw} is not a functional interface`);
+      const m = this.typeMap(raw, typeArgs(t))[todo[0].cls] || {}, type = x => { const y = fill(x, m); return open(y) ? null : y; };
+      return { method: todo[0].name, params: todo[0].params.map(p => type(p.type)), ret: type(todo[0].type) };
     }
     if (!FUNC[raw]) throw compileError(`incompatible types: ${raw} is not a functional interface`);
     const [method, params, ret] = FUNC[raw], targs = typeArgs(t);
-    const type = x => typeof x === 'string' ? x : targs[x] === undefined || targs[x] === '?' ? null : readType(targs[x]);
+    const type = x => typeof x === 'string' ? x : targs[x] === undefined || targs[x] === '?' || open(targs[x]) ? null : readType(targs[x]);
     return { method, params: params.map(type), ret: type(ret) };
   }
   typed(f, t) {
     const targs = typeArgs(t);
-    if (targs.some((w, i) => w !== '?' && f.targs[i] !== undefined && f.targs[i] !== '?' && f.targs[i] !== w)) throw bad(`${f.cls}<${f.targs.join(',')}>`, t);
-    if (f.targs.length && targs.every(w => w === '?')) return f;
+    if (targs.some((w, i) => w !== '?' && !open(w) && f.targs[i] !== undefined && f.targs[i] !== '?' && !open(f.targs[i]) && f.targs[i] !== w)) throw bad(`${f.cls}<${f.targs.join(',')}>`, t);
+    if (f.sig && f.targs.length && targs.every(w => w === '?' || open(w))) return f;
     const sig = this.signature(t);
     if (f.params) {
       if (f.params.length !== sig.params.length) throw compileError(`incompatible types: incompatible parameter types in lambda expression: ${rawType(t)} gives ${sig.params.length}, not ${f.params.length}`);
@@ -937,12 +1111,14 @@ class JavaInterpreter {
     }
     const home = new Env(null, env.frame);                 // the variables that exist now, not those declared later
     for (let e = env; e; e = e.parent) for (const n in e.vars) if (!(n in home.vars)) home.vars[n] = e.vars[n];
-    return new Fn({ params: node.params, body: node.body, home });
+    home.lambda = true;
+    return new Fn({ params: node.params.map(p => p.type ? { name: p.name, type: this.real(p.type, env.frame) } : p), body: node.body, home });
   }
   notFinal(n) { return compileError(`local variables referenced from a lambda expression must be final or effectively final: ${n} changes`); }
 
   async makeRef(node, env) {
     const m = node.method, o = node.obj, val = v => ({ kind: 'Value', v });
+    if (node.array) return new Fn({ native: async ([n]) => this.newArray(node.array, [this.coerce(n, 'int')]) });
     let obj;
     if (o.kind === 'Super') throw compileError('super:: is not supported here: use a lambda');
     if (o.kind === 'Var' && !this.lookup(o.name, env) && (this.classes[o.name] || NATIVE_CLASSES.has(o.name) || EXC[o.name] || STATIC_CLASSES.has(o.name))) obj = new ClassRef(o.name);
@@ -1049,9 +1225,12 @@ class JavaInterpreter {
       case 'VarDecl':
         for (const d of node.decls) {
           if (env.find(d.name)) throw compileError(`variable ${d.name} is already defined`);
-          const v = d.init ? this.coerce(await this.evalExpr(d.init, env), d.type, d.init, env) : undefined;
-          if (!d.init) this.coerce(this.defaultVal(d.type), d.type);
-          env.declare(d.name, d.type === 'var' ? (Array.isArray(v) ? v.t : kind(v)) : d.type, v, !!node.final);
+          const T = this.real(d.type, env.frame), tv = d.init && this.primitive(T) && this.tvar(d.init, env);
+          if (tv) throw bad(tv, T);
+          const v = d.init ? this.coerce(await this.evalExpr(d.init, env), T, d.init, env) : undefined;
+          if (!d.init) this.coerce(this.defaultVal(T), T);
+          const x = env.declare(d.name, T === 'var' ? (Array.isArray(v) ? v.t : kind(v)) : T, v, !!node.final);
+          if (typeof d.type === 'string' && d.type[0] === "'") x.tv = d.type.slice(1);
         }
         return;
       case 'ExprStmt': await this.evalExpr(node.expr, env); return;
@@ -1078,7 +1257,19 @@ class JavaInterpreter {
           for (const next = this.walk(arr); next.more();) {
             this.step();
             const scope = new Env(env);
-            scope.declare(node.name, node.type, this.coerce(next.next(), node.type, node.iter));
+            this.declare(scope, node.name, node.type, next.next(), node.iter);
+            const r = await this.execStmt(node.body, scope);
+            if (r === BREAK) return;
+            if (r && r !== CONTINUE) return r;
+          }
+          return;
+        }
+        if (arr instanceof Obj && this.isA(arr.cls, 'Iterable')) {           // a class of the learner's own with iterator()
+          const it = await this.callOn(arr, 'iterator', [], env), ask = (o, m) => this.evalMethodCall({ kind: 'MethodCall', obj: { kind: 'Value', v: o }, method: m, args: [] }, env);
+          while (await ask(it, 'hasNext')) {
+            this.step();
+            const scope = new Env(env);
+            this.declare(scope, node.name, node.type, await ask(it, 'next'), node.iter);
             const r = await this.execStmt(node.body, scope);
             if (r === BREAK) return;
             if (r && r !== CONTINUE) return r;
@@ -1089,7 +1280,7 @@ class JavaInterpreter {
         for (let i = 0; i < arr.length; i++) {
           this.step();
           const scope = new Env(env);
-          scope.declare(node.name, node.type, this.coerce(arr[i], node.type));
+          this.declare(scope, node.name, node.type, arr[i]);
           const r = await this.execStmt(node.body, scope);
           if (r === BREAK) return;
           if (r && r !== CONTINUE) return r;
@@ -1129,6 +1320,7 @@ class JavaInterpreter {
         const v = await this.evalExpr(node.expr, env);
         if (v === null) throw javaError('NullPointerException');
         if (!(v instanceof Obj) || !this.isA(v.cls, 'Throwable')) throw bad(kind(v), 'Throwable');
+        if (node.expr.kind === 'NewObj') this.mayThrow(v.cls, env);
         const msg = await this.callOn(v, 'getMessage', [], env);
         throw { message: msg === null ? v.cls : `${v.cls}: ${msg}`, jex: v };
       }
@@ -1138,8 +1330,9 @@ class JavaInterpreter {
 
   async execTry(node, env) {
     let result, error = null;
-    const depth = this.depth;
-    try { result = await this.execBlock(node.body, new Env(env)); }
+    const depth = this.depth, body = new Env(env);
+    if (node.catches.length) body.catches = node.catches.flatMap(c => c.exTypes);
+    try { result = await (node.resources.length ? this.withResources(node, body) : this.execBlock(node.body, body)); }
     catch (raw) {
       const e = this.asJava(raw);
       error = e; this.depth = depth;
@@ -1153,6 +1346,26 @@ class JavaInterpreter {
     }
     // finally also runs after a return or an uncaught exception, but not after Stop or a mistake in the code
     if (node.fin && (!error || error.jex)) { const r = await this.execBlock(node.fin, new Env(env)); if (r) return r; }
+    if (error) throw error;
+    return result;
+  }
+
+  // try (...): whatever happens in the block, close what was opened, the last one first
+  async withResources(node, env) {
+    const opened = [];
+    let result, error = null;
+    try {
+      for (const r of node.resources) {
+        const v = await this.evalExpr(r.init, env);
+        if (v !== null && !((v instanceof Obj || v instanceof Native) && this.isA(v.cls, 'AutoCloseable'))) throw bad(kind(v), 'AutoCloseable');
+        if (r.name) this.declare(env, r.name, r.type, v, r.init, true);
+        if (v !== null) opened.push(v);
+      }
+      result = await this.execBlock(node.body, new Env(env));
+    } catch (e) { error = this.asJava(e); }
+    if (!error || error.jex) for (const v of opened.reverse()) {
+      try { await this.evalMethodCall({ kind: 'MethodCall', obj: { kind: 'Value', v }, method: 'close', args: [] }, env); } catch (e) { error = error || this.asJava(e); }
+    }
     if (error) throw error;
     return result;
   }
@@ -1315,6 +1528,8 @@ class JavaInterpreter {
     if (op === '==') return same(l, r);
     if (op === '!=') return !same(l, r, '!=');
     if (op === '+' && (typeof l === 'string' || typeof r === 'string' || (l === null && r === null))) return await this.str(l) + await this.str(r);
+    const tv = this.generic && (this.tvar(node.left, env) || this.tvar(node.right, env));
+    if (tv) throw compileError(`bad operand types for binary operator '${op}': Java does not know that ${tv} is a number${op.length < 3 && '<>='.includes(op[0]) ? '. Use compareTo()' : ''}`);
     if (['<', '>', '<=', '>='].includes(op)) {
       if (!isNum(l) || !isNum(r)) throw compileError(`bad operand types for binary operator '${op}': ${kind(l)} and ${kind(r)}`);
       const big = typeof l === 'bigint' && typeof r === 'bigint', a = big ? l : num(l), b = big ? r : num(r);
@@ -1324,13 +1539,16 @@ class JavaInterpreter {
   }
 
   evalCast(v, t) {
+    if (open(t)) return v;                                 // (T) x is not checked
+    if (v instanceof Coll) { const r = rawType(t); if (this.isA(v.cls, r)) return v; throw javaError('ClassCastException', `class ${v.cls} cannot be cast to class ${showType(r)}`); }
     if (['int', 'long', 'double', 'float', 'char', 'short', 'byte'].includes(t)) return castNum(v, t);
     if (t === 'boolean') return typeof v === 'boolean' ? v : this.coerce(v, t);
     if (v === null || t === 'Object') return v;
     if (v instanceof Obj) {
-      if (!this.classes[t] && !EXC[t]) throw noSymbol(`class ${t}`);
-      if (this.isA(v.cls, t)) return v;
-      throw javaError('ClassCastException', `class ${v.cls} cannot be cast to class ${t}`);
+      const r = rawType(t);
+      if (!this.classes[r] && !EXC[r] && !NATIVE_CLASSES.has(r)) throw noSymbol(`class ${showType(r)}`);
+      if (this.isA(v.cls, r)) return v;
+      throw javaError('ClassCastException', `class ${v.cls} cannot be cast to class ${showType(r)}`);
     }
     return this.coerce(v, t);
   }
@@ -1343,17 +1561,18 @@ class JavaInterpreter {
   }
 
   // the overload whose parameters fit the arguments best
-  pick(list, args, label) {
+  pick(list, args, label, self) {
+    const types = self && this.classes[self.cls] ? this.mapOf(self) : null, T = (m, i) => types && open(m.params[i].type) ? fill(m.params[i].type, m.tparams && m.tparams.length ? Object.fromEntries(Object.entries(types[m.cls] || {}).filter(([n]) => !m.tparams.some(p => p.name === n))) : types[m.cls]) : m.params[i].type;
     let best = null, low = Infinity;
     for (const m of list) {
       if (m.params.length !== args.length) continue;
       let score = 0;
       for (let i = 0; i < args.length && score < Infinity; i++) {
-        const t = m.params[i].type;
+        const t = T(m, i);
         try { this.coerce(args[i], t); } catch (e) { score = Infinity; break; }
         const k = kind(args[i]), order = ['char', 'int', 'long', 'float', 'double'];
         if (k === showType(t) || args[i] === null) continue;
-        score += order.includes(k) && order.includes(t) ? order.indexOf(t) - order.indexOf(k) : t === 'Object' ? 50 : args[i] instanceof Obj ? 1 + Math.max(0, this.chain(k).findIndex(c => c.name === t)) : 10;
+        score += order.includes(k) && order.includes(t) ? order.indexOf(t) - order.indexOf(k) : t === 'Object' || (typeof t === 'string' && t[0] === "'") ? 50 : args[i] instanceof Obj ? 1 + Math.max(0, this.chain(k).findIndex(c => c.name === t)) : 10;
       }
       if (score < low) { low = score; best = m; }
     }
@@ -1361,7 +1580,7 @@ class JavaInterpreter {
     const given = args.map(kind).join(',') || 'no arguments';
     if (list.length === 1) {
       const p = list[0].params;
-      if (p.length === args.length) p.forEach((x, i) => this.coerce(args[i], x.type));   // says exactly which type is wrong
+      if (p.length === args.length) p.forEach((x, i) => this.coerce(args[i], T(list[0], i)));   // says exactly which type is wrong
       throw compileError(`${label} needs (${p.map(x => showType(x.type)).join(',')}) but was given ${given}`);
     }
     throw compileError(`no suitable method found for ${label} with ${given}`);
@@ -1371,13 +1590,13 @@ class JavaInterpreter {
     if (!m.body && self instanceof Fn) return this.callFn(self, args);
     if (!m.body) throw compileError(`abstract method ${m.name}() cannot be called directly`);
     if (++this.depth > 6000) throw javaError('StackOverflowError');
-    const env = new Env(null, { cls: m.cls, self });
-    m.params.forEach((p, i) => env.declare(p.name, p.type, this.coerce(args[i], p.type)));
+    const env = new Env(null, { cls: m.cls, self, throws: m.throws, tparams: m.tparams, binds: this.infer(m, args) });
+    m.params.forEach((p, i) => this.declare(env, p.name, p.type, args[i] === undefined ? null : args[i]));
     const r = await this.execBlock(m.body, env);
     this.depth--;
     if (m.type === 'void') { if (r && r.v !== undefined) throw compileError('incompatible types: unexpected return value'); return undefined; }
     if (!r || r.v === undefined) throw compileError(`missing return statement in ${m.name}()`);
-    return this.coerce(r.v, m.type, r.node, r.env);
+    return this.coerce(r.v, this.real(m.type, env.frame), r.node, r.env);
   }
 
   // name(args) with nothing in front of it
@@ -1386,7 +1605,8 @@ class JavaInterpreter {
     for (let c = cls; c; c = this.classes[c].outer) {
       const list = this.methodsOf(c === cls && self ? self.cls : c, node.name).filter(m => !m.mods.includes('private') || m.cls === c);
       if (!list.length) continue;
-      const m = this.pick(list, args, node.name + '()');
+      const m = this.pick(list, args, node.name + '()', c === cls ? self : null);
+      for (const t of m.throws) this.mayThrow(t, env);
       if (m.mods.includes('static')) return this.invoke(m, args, null);
       if (!self || c !== cls) throw compileError(`non-static method ${node.name}() cannot be referenced from a static context`);
       return this.invoke(m, args, self);
@@ -1402,8 +1622,9 @@ class JavaInterpreter {
       const t = this.funcOf(obj); return this.fnMethod(this.ready(t, x => this.callOn(obj, FUNC[t][0], x, env)), name, args, env);
     }
     if (!list.length) return this.objectMethod(obj, name, args, env);
-    const m = this.pick(list, args, name + '()');
+    const m = this.pick(list, args, name + '()', obj);
     this.checkAccess(m, name + '()', env.frame.cls);
+    for (const t of m.throws) this.mayThrow(t, env);
     return this.invoke(m, args, m.mods.includes('static') ? null : obj);
   }
 
@@ -1420,6 +1641,12 @@ class JavaInterpreter {
     }
     if (name === 'equals' && args.length === 1) return obj === args[0];
     if (name === 'hashCode') return this.hash(obj);
+    if (name === 'forEach' && args.length === 1 && this.isA(obj.cls, 'Iterable')) {
+      const f = this.func(args[0], 'Consumer');
+      const it = await this.callOn(obj, 'iterator', [], env), ask = m => this.evalMethodCall({ kind: 'MethodCall', obj: { kind: 'Value', v: it }, method: m, args: [] }, env);
+      while (await ask('hasNext')) await this.callFn(f, [await ask('next')]);
+      return undefined;
+    }
     if (name === 'getClass') { const c = new Native('Class'); c.of = obj.cls; return c; }
     throw noSymbol(`method ${name}(${args.map(kind).join(',')}) in class ${obj.cls}`);
   }
@@ -1436,19 +1663,22 @@ class JavaInterpreter {
     }
     const obj = await this.evalExpr(node.obj, env), args = await this.evalArgs(node.args, env);
     if (obj === null) throw this.nullError(node.obj, `call ${name}() on`);
+    const tv = this.tvar(node.obj, env);
+    if (tv) this.checkTvar(tv, name, env);
     if (obj === undefined) throw compileError('void cannot be dereferenced');
     if (obj instanceof ClassRef) {
       if (!this.classes[obj.name]) return this.staticMethod(obj.name, name, args);
       const m = this.pick(this.methodsOf(obj.name, name).length ? this.methodsOf(obj.name, name) : (() => { throw noSymbol(`method ${name}() in class ${obj.name}`); })(), args, name + '()');
       this.checkAccess(m, name + '()', env.frame.cls);
       if (!m.mods.includes('static')) throw compileError(`non-static method ${name}() cannot be referenced from a static context`);
+      for (const t of m.throws) this.mayThrow(t, env);
       return this.invoke(m, args, null);
     }
     if (typeof obj === 'string') return this.stringMethod(obj, name, args);
     if (obj instanceof Obj) return this.callOn(obj, name, args, env);
     if (obj instanceof Coll) return this.collMethod(obj, name, args, node, env);
     if (obj instanceof Fn) return this.fnMethod(obj, name, args, env);
-    if (obj instanceof Native) return this.nativeMethod(obj, name, args);
+    if (obj instanceof Native) return this.nativeMethod(obj, name, args, env);
     if (Array.isArray(obj)) {
       if (name === 'clone') return makeArr(obj.slice(), obj.t);
       if (name === 'equals') return obj === args[0];
@@ -1458,6 +1688,7 @@ class JavaInterpreter {
     if (name === 'equals') return kind(obj) === kind(args[0]) && same(obj, args[0]);
     if (name === 'toString') return this.str(obj);
     if (name === 'compareTo') return Math.sign(num(obj) - num(args[0]));
+    if (name === 'hashCode') return this.hashOf(obj);
     const to = { intValue: 'int', doubleValue: 'double', longValue: 'long', floatValue: 'float', charValue: 'char', booleanValue: 'boolean' }[name];
     if (to) return this.evalCast(obj, to);
     throw compileError(`${kind(obj)} cannot be dereferenced`);
@@ -1465,18 +1696,22 @@ class JavaInterpreter {
 
   async evalNewObj(node, env) {
     const args = await this.evalArgs(node.args, env), name = rawType(node.typeName);
-    if (MAKES.has(name) && !this.classes[name]) return this.newColl(name, typeArgs(node.typeName), args);
+    if (MAKES.has(name) && !this.classes[name]) { const T = typeArgs(this.real(node.typeName, env.frame)); return this.newColl(name, T.some(open) ? [] : T, args); }
     if ((COLL[name] || FUNC[name]) && !this.classes[name]) throw compileError(`${name} is abstract; cannot be instantiated`);
     if (this.classes[name]) {
       const c = this.classes[name];
       if (c.isAbstract) throw compileError(`${name} is abstract; cannot be instantiated`);
-      const obj = new Obj(name);
+      const obj = new Obj(name), given = typeArgs(this.real(node.typeName, env.frame));
+      if (given.length) { this.checkArgs(c, given); if (!given.some(open)) obj.targs = given; }
+      else if (node.typeName.includes('<') && !c.tparams.length) throw compileError(`cannot infer type arguments for ${name}: ${name} does not take parameters`);
+      const types = this.mapOf(obj);
       for (const k of this.chain(name).reverse()) for (const f of k.fields) if (!f.mods.includes('static'))
-        for (const d of f.decls) obj.fields[d.name] = { v: this.defaultVal(d.type), t: d.type, fin: f.mods.includes('final'), unset: true, mods: f.mods, cls: k.name, name: d.name };
-      await this.construct(obj, name, args, env.frame.cls);
+        for (const d of f.decls) obj.fields[d.name] = { v: this.defaultVal(d.type), t: fill(d.type, types[k.name]), open: open(d.type) ? d.type : null, tv: typeof d.type === 'string' && d.type[0] === "'" ? d.type.slice(1) : null, fin: f.mods.includes('final'), unset: true, mods: f.mods, cls: k.name, name: d.name };
+      await this.construct(obj, name, args, env.frame.cls, env);
       return obj;
     }
     if (EXC[name]) { const o = new Obj(name); if (args.length) o.msg = typeof args[0] === 'string' || args[0] === null ? args[0] : await this.str(args[0]); return o; }
+    if (FILES.has(name) || (name === 'Scanner' && args[0] instanceof Native && args[0].cls !== 'InputStream')) return this.openFile(name, args, env);
     if (name === 'Scanner') { const s = new Native(name); s.buf = typeof args[0] === 'string' ? args[0] : ''; s.fixed = typeof args[0] === 'string'; return s; }
     if (name === 'Random') { const r = new Native(name); r.seed = ((args.length ? BigInt(num(args[0])) : BigInt(Math.floor(Math.random() * 2 ** 47))) ^ 0x5DEECE66Dn) & ((1n << 48n) - 1n); return r; }
     if (name === 'String') return args.length ? (Array.isArray(args[0]) ? args[0].join('') : this.coerce(args[0], 'String')) : '';
@@ -1484,13 +1719,14 @@ class JavaInterpreter {
     throw noSymbol(`class ${name}`);
   }
 
-  async construct(obj, name, args, from) {
+  async construct(obj, name, args, from, caller) {
     if (++this.depth > 6000) throw javaError('StackOverflowError');
-    const c = this.classes[name], ctor = c.constructors.length ? this.pick(c.constructors, args, `constructor ${name}`) : null;
+    const c = this.classes[name], ctor = c.constructors.length ? this.pick(c.constructors, args, `constructor ${name}`, obj) : null;
     if (!ctor && args.length) throw compileError(`constructor ${name} needs no arguments but was given ${args.map(kind).join(',')}`);
     if (ctor) this.checkAccess({ mods: ctor.mods, cls: name }, `${name}()`, from);
-    const env = new Env(null, { cls: name, self: obj });
-    if (ctor) ctor.params.forEach((p, i) => env.declare(p.name, p.type, this.coerce(args[i], p.type)));
+    if (ctor && caller) for (const t of ctor.throws) this.mayThrow(t, caller);
+    const env = new Env(null, { cls: name, self: obj, throws: ctor ? ctor.throws : [] });
+    if (ctor) ctor.params.forEach((p, i) => this.declare(env, p.name, p.type, args[i]));
     let stmts = ctor ? ctor.body.stmts : [], call = stmts[0] && stmts[0].kind === 'ExprStmt' && stmts[0].expr.kind === 'CtorCall' ? stmts[0].expr : null;
     const given = call ? await this.evalArgs(call.args, env) : [];
     if (call) stmts = stmts.slice(1);
@@ -1498,8 +1734,8 @@ class JavaInterpreter {
     else {
       if (this.classes[c.superName]) await this.construct(obj, c.superName, given, name);
       else if (given.length) obj.msg = await this.strOrNull(given[0]);
-      const fenv = new Env(null, { cls: name, self: obj });
-      for (const f of c.fields) if (!f.mods.includes('static')) for (const d of f.decls) if (d.init) this.write(obj.fields[d.name], this.coerce(await this.evalExpr(d.init, fenv), d.type, d.init, fenv));
+      const fenv = new Env(null, { cls: name, self: obj, throws: ctor ? ctor.throws : [] });
+      for (const f of c.fields) if (!f.mods.includes('static')) for (const d of f.decls) if (d.init) this.write(obj.fields[d.name], this.coerce(await this.evalExpr(d.init, fenv), obj.fields[d.name].t, d.init, fenv));
     }
     await this.execBlock({ stmts }, env);
     this.depth--;
@@ -1514,6 +1750,9 @@ class JavaInterpreter {
       for (const x of this.sorted(v)) out.push(isMap(v.cls) ? await self(x.k) + '=' + await self(x.v) : await self(v.set ? x.k : x));
       return isMap(v.cls) ? `{${out.join(', ')}}` : `[${out.join(', ')}]`;
     }
+    if (v instanceof Native && v.cls === 'File') return v.path;
+    if (v instanceof Native && v.cls.startsWith('Optional')) return v.has ? `${v.cls}[${await this.str(v.v)}]` : v.cls + '.empty';
+    if (v instanceof Native && v.cls.endsWith('Statistics')) { const f = x => v.cls[0] === 'D' ? '%f' : '%d'; return v.cls + this.formatNow(`{count=%d, sum=${f()}, min=${f()}, average=%f, max=${f()}}`, [v.count, v.sum, v.min, v.average, v.max]); }
     if (v instanceof Native && v.cls === 'Map.Entry') return await this.str(v.e.k) + '=' + await this.str(v.e.v);
     return this.show(v);
   }
@@ -1525,6 +1764,7 @@ class JavaInterpreter {
     if (v instanceof Native) return v.cls === 'Class' ? 'class ' + this.fullName(v.of) : v.cls;
     return String(v);
   }
+  formatNow(f, args) { return javaFormat(f, args, args.map(x => this.show(x))); }
   async format(args) {
     if (typeof args[0] !== 'string') throw bad(kind(args[0] ?? null), 'String');
     const rest = args.slice(1), strs = [];
@@ -1545,6 +1785,14 @@ class JavaInterpreter {
   async newColl(name, targs, args) {
     const c = new Coll(name, targs), from = args[0]; c.set = isSet(name);
     if (from === null) throw javaError('NullPointerException');
+    if (name === 'PriorityQueue') {
+      const by = args.length === 2 ? args[1] : from, T = targs && targs.length ? [targs[0]] : [];
+      if (args.length > 2) throw noSymbol(`constructor ${name}(${args.map(kind).join(',')})`);
+      if (args.length && typeof from === 'number') { if (from < 1) throw javaError('IllegalArgumentException'); if (args.length === 1) return c; }
+      if (by instanceof Coll) { if (isMap(by.cls)) throw bad(by.cls, name); if (!c.targs) c.targs = by.targs; c.cmp = by.cls === 'PriorityQueue' || by.cls === 'TreeSet' ? by.cmp : undefined; c.items = this.sorted(by).map(x => by.set ? x.k : x); await this.heapify(c); }
+      else if (args.length) c.cmp = this.func(by, 'Comparator', T);
+      return c;
+    }
     if (typeof from === 'number' && name !== 'LinkedList' && !/^Tree/.test(name)) { if (from < 0) throw javaError('IllegalArgumentException', `Illegal ${name === 'ArrayList' ? 'Capacity' : 'initial capacity'}: ${from}`); while (c.cap < from) c.cap *= 2; if (from <= 8 && name !== 'ArrayList') { c.cap = 1; while (c.cap < from) c.cap *= 2; } }
     else if (from instanceof Coll) {
       if (isMap(name) !== isMap(from.cls)) throw bad(from.cls, name);
@@ -1634,13 +1882,62 @@ class JavaInterpreter {
     c.items.splice(c.items.indexOf(e), 1); c.mod++;
     if (c.byHash.has(e.h)) c.byHash.set(e.h, c.byHash.get(e.h).filter(x => x !== e));
   }
+  // PriorityQueue keeps a heap in c.items: the smallest is at the front, the rest is only partly sorted
+  async heapUp(c, k, x) {
+    const L = c.items;
+    while (k > 0) { const up = (k - 1) >>> 1; if (await this.order(x, L[up], c.cmp) >= 0) break; L[k] = L[up]; k = up; }
+    L[k] = x;
+  }
+  async heapDown(c, k, x) {
+    const L = c.items, n = L.length;
+    while (k < n >>> 1) {
+      let i = 2 * k + 1;
+      if (i + 1 < n && await this.order(L[i], L[i + 1], c.cmp) > 0) i++;
+      if (await this.order(x, L[i], c.cmp) <= 0) break;
+      L[k] = L[i]; k = i;
+    }
+    L[k] = x;
+  }
+  async heapify(c) { for (let i = (c.items.length >>> 1) - 1; i >= 0; i--) await this.heapDown(c, i, c.items[i]); }
+  // gives back the item that moved to a place already passed, if any
+  async heapRemove(c, i) {
+    const L = c.items, last = L.pop(); c.mod++;
+    if (i === L.length) return null;
+    await this.heapDown(c, i, last);
+    if (L[i] !== last) return null;
+    await this.heapUp(c, i, last);
+    return L[i] !== last ? { moved: last } : null;
+  }
   async addTo(c, v) {
+    if (c.cls === 'PriorityQueue') {
+      if (v === null) throw javaError('NullPointerException');
+      if (!c.items.length) await this.order(v, v, c.cmp);
+      c.mod++; c.items.push(v); await this.heapUp(c, c.items.length - 1, v); return true;
+    }
     if (!c.set) { c.items.push(v); c.mod++; return true; }
     if (await this.entry(c, v)) return false;
     await this.put(c, v, true); return true;
   }
   // one step at a time, with Java's error when the collection changes on the way
   walk(c) {
+    if (c.cls === 'PriorityQueue') {
+      let i = 0, mod = c.mod, last = -1, held; const again = [];
+      return {
+        more: () => i < c.items.length || again.length > 0,
+        next: () => {
+          if (c.mod !== mod) throw javaError('ConcurrentModificationException');
+          if (i < c.items.length) return c.items[last = i++];
+          last = -1; if (!again.length) throw javaError('NoSuchElementException');
+          return (held = again.shift()).moved;
+        },
+        remove: async () => {
+          if (last >= 0) { const m = await this.heapRemove(c, last); last = -1; if (m) again.push(m); else i--; }
+          else if (held) { await this.heapRemove(c, c.items.indexOf(held.moved)); held = null; }
+          else throw javaError('IllegalStateException');
+          mod = c.mod;
+        }
+      };
+    }
     const src = c.of || c, list = c.set || c.of ? this.sorted(c).slice() : null;
     let i = 0, mod = src.mod, last;
     return {
@@ -1692,6 +1989,23 @@ class JavaInterpreter {
       if (c.mod !== mod) throw javaError('ConcurrentModificationException');
       return undefined;
     }
+    if (c.cls === 'PriorityQueue') {
+      const empty = () => { if (!L.length) throw javaError('NoSuchElementException'); }, take = async () => { const x = L[0], last = L.pop(); c.mod++; if (L.length) await this.heapDown(c, 0, last); return x; };
+      switch (name + n) {
+        case 'offer1': return this.addTo(c, this.elem(c, a, 0, node.args[0]));
+        case 'peek0': return L.length ? L[0] : null;
+        case 'element0': empty(); return L[0];
+        case 'poll0': return L.length ? take() : null;
+        case 'remove0': empty(); return take();
+        case 'remove1': for (let i = 0; i < L.length; i++) if (await this.equal(a, L[i])) { await this.heapRemove(c, i); return true; } return false;
+        case 'removeIf1': case 'removeAll1': case 'retainAll1': {
+          const f = name === 'removeIf' ? this.func(a, 'Predicate', [T[0]]) : null, stay = []; if (!f) coll(a);
+          for (const x of L) if (f ? !await this.callFn(f, [x]) : await this.collMethod(a, 'contains', [x], node, env) === (name === 'retainAll')) stay.push(x);
+          const any = stay.length !== L.length; if (any) { L.splice(0, L.length, ...stay); c.mod++; await this.heapify(c); } return any;
+        }
+      }
+    }
+    if ((name === 'stream' || name === 'parallelStream') && !n && !isMap(c.cls)) return this.streamOf('Stream', coll(c));
     if (name === 'removeIf' && n === 1 && !isMap(c.cls)) {
       const f = this.func(a, 'Predicate', [T[0]]); let any = false;
       if (c.fixed === 'all') throw javaError('UnsupportedOperationException');
@@ -1819,10 +2133,291 @@ class JavaInterpreter {
     throw no();
   }
 
+  // ── Text files ───────────────────────────────────────────────────────────
+  // this.files holds the text of every file by name. What a program writes waits in w.buf until flush() or close(), as in Java
+  fileName(x, param = 'String') { if (x === null) throw javaError('NullPointerException'); return x instanceof Native && x.cls === 'File' ? x.path : this.coerce(x, param); }
+  textOf(path) {
+    const f = this.files[path.replace(/^\.\//, '')];
+    if (typeof f !== 'string') throw javaError('FileNotFoundException', `${path} (No such file or directory)`);
+    return f;
+  }
+  async openFile(cls, args, env) {
+    const o = new Native(cls), [a, b] = args, no = () => noSymbol(`constructor ${cls}(${args.map(kind).join(',')})`);
+    if (cls === 'File') { if (!args.length || args.length > 2) throw no(); o.path = args.length === 2 ? `${this.fileName(a)}/${this.coerce(b, 'String')}` : this.need(a); return o; }
+    if (a === null) throw javaError('NullPointerException');
+    if (cls === 'InputStreamReader') { if (!(a instanceof Native) || a.cls !== 'InputStream') throw no(); o.live = true; return o; }
+    if (/Reader$|Scanner/.test(cls)) {
+      if (cls === 'BufferedReader' || (cls === 'Scanner' && a.cls !== 'File')) {
+        if (!(a instanceof Native) || !this.isA(a.cls, 'Reader')) throw no();
+        if (cls === 'Scanner') { o.buf = a.src ? this.rest(a) : ''; o.fixed = !a.live; o.of = a; return o; }
+        o.live = a.live; o.src = a.src || a; return o;
+      }
+      if (cls === 'FileReader' ? args.length !== 1 : false) throw no();
+      const path = this.fileName(a);
+      this.mayThrow('FileNotFoundException', env);
+      const text = this.textOf(path);
+      if (cls === 'Scanner') { o.buf = text.replace(/\r\n?/g, '\n'); o.fixed = o.file = true; return o; }
+      o.text = text; o.at = 0; o.src = o; return o;
+    }
+    // writers: a FileWriter, or one around another writer
+    if (a instanceof Native && this.isA(a.cls, 'Writer')) { if (cls === 'FileWriter' || args.length > 2) throw no(); o.to = a; }
+    else {
+      if (cls === 'BufferedWriter' || args.length > (cls === 'FileWriter' ? 2 : 1)) throw no();
+      const path = this.fileName(a), key = path.replace(/^\.\//, '');
+      this.mayThrow(cls === 'FileWriter' ? 'IOException' : 'FileNotFoundException', env);
+      if (!key || /[\\/]/.test(key)) throw javaError('FileNotFoundException', `${path} (No such file or directory)`);
+      if (b === undefined || !this.coerce(b, 'boolean') || typeof this.files[key] !== 'string') this.files[key] = '';
+      o.file = key;
+    }
+    o.auto = cls === 'PrintWriter' && !!o.to && b === true;
+    o.buf = ''; this.writers.push(o); return o;
+  }
+  flush(w, all = true) {
+    const t = w.buf; w.buf = '';
+    if (w.to) { w.to.buf += t; if (all || w.to.buf.length >= 8192) this.flush(w.to, all); } else this.files[w.file] += t;
+  }
+  // the files that still have text waiting because the program forgot close()
+  unsaved() { const at = w => w.to ? at(w.to) : w.file; return [...new Set(this.writers.filter(w => w.buf).map(at))]; }
+  rest(r) { const t = r.text.slice(r.at); r.at = r.text.length; return t; }
+
+  async writerMethod(w, name, args, env) {
+    const print = w.cls === 'PrintWriter', n = args.length, a = args[0];
+    const put = t => { if (w.closed) { if (print) return; throw javaError('IOException', 'Stream closed'); } w.buf += t; if (w.buf.length >= 8192) this.flush(w, false); };
+    const out = () => { if (!print) this.mayThrow('IOException', env); };
+    if (print && (name === 'println' || name === 'print') && n < 2) {
+      if (name === 'print' && !n) throw compileError('print() needs something to print');
+      put((n ? await this.printed(a) : '') + (name === 'println' ? '\n' : '')); if (w.auto && name === 'println') this.flush(w); return undefined;
+    }
+    if (print && (name === 'printf' || name === 'format')) { put(await this.format(args)); if (w.auto) this.flush(w); return w; }
+    if (print && name === 'checkError' && !n) return false;
+    if (name === 'write' && (n === 1 || n === 3)) {
+      out();
+      let t = typeof a === 'number' || a instanceof Chr ? String.fromCharCode(num(a)) : Array.isArray(a) ? a.join('') : this.need(a);
+      if (n === 3) t = t.slice(args[1], args[1] + args[2]);
+      put(t); return undefined;
+    }
+    if (name === 'append' && n === 1) { out(); put(await this.str(a)); return w; }
+    if (name === 'newLine' && !n && w.cls === 'BufferedWriter') { out(); put('\n'); return undefined; }
+    if (name === 'flush' && !n) { out(); if (w.closed && !print) throw javaError('IOException', 'Stream closed'); this.flush(w); return undefined; }
+    if (name === 'close' && !n) { out(); if (!w.closed) this.flush(w); for (let x = w; x; x = x.to) x.closed = true; return undefined; }
+    return this.objectMethod(w, name, args, env);
+  }
+  async readerMethod(r, name, args, env) {
+    const s = r.src || r, n = args.length;
+    if (!['readLine', 'read', 'ready', 'close', 'lines'].includes(name) || (['readLine', 'lines'].includes(name) && r.cls !== 'BufferedReader') || n) return this.objectMethod(r, name, args, env);
+    if (name !== 'lines') this.mayThrow('IOException', env);
+    if (name === 'close') { s.closed = true; return undefined; }
+    if (s.closed) throw javaError('IOException', 'Stream closed');
+    if (r.live && !(s.text && s.at < s.text.length)) { if (name === 'ready') return false; s.text = String(await this.inputFn('Input:')) + '\n'; s.at = 0; this.step(); }
+    const line = () => { if (s.at >= s.text.length) return null; const m = /\r\n|\n|\r/g; m.lastIndex = s.at; const e = m.exec(s.text), t = s.text.slice(s.at, e ? e.index : undefined); s.at = e ? m.lastIndex : s.text.length; return t; };
+    if (name === 'readLine') return line();
+    if (name === 'ready') return s.at < s.text.length;
+    if (name === 'read') return s.at < s.text.length ? s.text.charCodeAt(s.at++) : -1;
+    return this.stream('Stream', async () => line() ?? END);
+  }
+  fileMethod(f, name, args, env) {
+    const key = f.path.replace(/^\.\//, ''), here = typeof this.files[key] === 'string';
+    switch (name + args.length) {
+      case 'exists0': case 'isFile0': case 'canRead0': case 'canWrite0': return here;
+      case 'isDirectory0': return false;
+      case 'getName0': return f.path.split('/').pop();
+      case 'getPath0': case 'toString0': return f.path;
+      case 'getAbsolutePath0': return '/' + key;
+      case 'length0': return here ? BigInt(new TextEncoder().encode(this.files[key]).length) : 0n;
+      case 'delete0': if (!here) return false; delete this.files[key]; return true;
+      case 'createNewFile0': this.mayThrow('IOException', env); if (here) return false; if (/[\\/]/.test(key)) throw javaError('IOException', 'No such file or directory'); this.files[key] = ''; return true;
+      case 'renameTo1': { const to = this.fileName(args[0], 'File'); if (!here) return false; this.files[to] = this.files[key]; if (to !== key) delete this.files[key]; return true; }
+      case 'equals1': return args[0] instanceof Native && args[0].cls === 'File' && args[0].path === f.path;
+    }
+    return this.objectMethod(f, name, args, env);
+  }
+  // what println(x) and print(x) write
+  async printed(x) { return Array.isArray(x) && showType(x.t) === 'char[]' ? x.join('') : this.str(x); }
+
+  // ── Streams ──────────────────────────────────────────────────────────────
+  // a stream gives one item at a time with pull(), and END after the last one. Nothing happens until the last step asks for items
+  stream(cls, pull) { const s = new Native(cls); s.pull = pull; return s; }
+  streamOf(cls, items) { let i = 0; return this.stream(cls, async () => i < items.length ? items[i++] : END); }
+  optional(cls, v) { const o = new Native(cls); o.has = v !== undefined && v !== null; o.v = v; return o; }
+  // adds doubles exactly as Java's sum() does
+  adder(p) {
+    if (p !== 'Double') { let t = p === 'Int' ? 0 : 0n; return { add: v => { t = arith('+', t, castNum(v, p === 'Int' ? 'int' : 'long')); }, end: () => t }; }
+    let s = 0, c = 0, simple = 0;
+    return { add: v => { const x = num(v), y = x - c, z = s + y; simple += x; c = (z - s) - y; s = z; }, end: () => { const t = s - c; return new Dbl(Number.isNaN(t) && !Number.isFinite(simple) && !Number.isNaN(simple) ? simple : t); } };
+  }
+  stats(p) {
+    const s = new Native(p + 'SummaryStatistics'), t = p.toLowerCase(), sum = this.adder(p === 'Int' ? 'Long' : p);
+    const top = { Int: [2147483647, -2147483648], Long: [9223372036854775807n, -9223372036854775808n], Double: [new Dbl(Infinity), new Dbl(-Infinity)] }[p];
+    s.count = 0n; [s.min, s.max] = top; s.average = new Dbl(0); s.sum = sum.end();
+    s.add = v => { v = castNum(v, t); s.count++; sum.add(v); s.sum = sum.end(); if (num(v) < num(s.min)) s.min = v; if (num(v) > num(s.max)) s.max = v; s.average = new Dbl(num(s.sum) / Number(s.count)); };
+    return s;
+  }
+
+  async streamMethod(s, name, args, env) {
+    const P = s.cls.slice(0, -6), n = args.length, key = name + n, no = () => noSymbol(`method ${name}(${args.map(kind).join(',')}) in class ${s.cls}`);
+    if (s.used) throw javaError('IllegalStateException', 'stream has already been operated upon or closed');
+    const pull = async () => { const v = await s.pull(); if (v !== END) this.step(); return v; };
+    const fn = (type, i = 0) => this.func(args[i], type), run = (f, ...x) => this.callFn(f, x);
+    const next = (p, cls = s.cls) => { s.used = true; return this.stream(cls, p); };
+    const each = async f => { s.used = true; for (let v; (v = await pull()) !== END;) if (await f(v) === false) return; };
+    const all = async () => { const out = []; await each(v => { out.push(v); }); return out; };
+    const map = (f, cls) => next(async () => { const v = await pull(); return v === END ? END : run(f, v); }, cls);
+    const later = make => { let from; return next(async () => { if (!from) from = await make(); return from.length ? from.shift() : END; }); };      // sorted() needs all the items first
+    const rest = async () => { const out = []; for (let v; (v = await pull()) !== END;) out.push(v); return out; };
+    const flag = async (stop, answer) => { const f = fn(P + 'Predicate'); let r = !answer; await each(async v => { if (await run(f, v) === stop) { r = answer; return false; } }); return r; };
+    const best = async by => { let b; await each(async v => { if (b === undefined || await by(v, b)) b = v; }); return this.optional('Optional' + P, b); };
+    switch (key) {
+      case 'filter1': { const f = fn(P + 'Predicate'); return next(async () => { for (let v; (v = await pull()) !== END;) if (await run(f, v)) return v; return END; }); }
+      case 'map1': return map(fn(P ? P + 'UnaryOperator' : 'Function'));
+      case 'peek1': { const f = fn(P + 'Consumer'); return next(async () => { const v = await pull(); if (v !== END) await run(f, v); return v; }); }
+      case 'mapToInt1': case 'mapToLong1': case 'mapToDouble1': { const Q = name.slice(5); if (P === Q) throw no(); return map(fn(P ? `${P}To${Q}Function` : `To${Q}Function`), Q + 'Stream'); }
+      case 'mapToObj1': if (!P) throw no(); return map(fn(P + 'Function'), 'Stream');
+      case 'boxed0': if (!P) throw no(); return next(pull, 'Stream');
+      case 'asDoubleStream0': case 'asLongStream0': { const Q = name.slice(2, -6); if (!P || P === Q) throw no(); return next(async () => { const v = await pull(); return v === END ? END : castNum(v, Q.toLowerCase()); }, Q + 'Stream'); }
+      case 'flatMap1': {
+        const f = fn(P ? P + 'Function' : 'Function'); let cur = null;
+        return next(async () => { for (;;) { if (cur) { const v = await cur.pull(); if (v !== END) return v; cur = null; } const v = await pull(); if (v === END) return END; const c = await run(f, v); if (c !== null && !(c instanceof Native && c.cls === s.cls)) throw bad(kind(c), s.cls); cur = c; } });
+      }
+      case 'distinct0': { const seen = new Coll('HashSet'); seen.set = true; return next(async () => { for (let v; (v = await pull()) !== END;) if (await this.addTo(seen, v)) return v; return END; }); }
+      case 'sorted0': return later(async () => this.sortList(await rest()));
+      case 'sorted1': { if (P) throw no(); const f = fn('Comparator'); return later(async () => this.sortList(await rest(), f)); }
+      case 'limit1': case 'skip1': {
+        const max = num(this.coerce(args[0], 'long')); let i = 0;
+        if (max < 0) throw javaError('IllegalArgumentException', String(max));
+        return next(name === 'limit' ? async () => i++ < max ? pull() : END : async () => { while (i++ < max) if (await pull() === END) return END; return pull(); });
+      }
+      case 'takeWhile1': { const f = fn(P + 'Predicate'); let done = false; return next(async () => { if (done) return END; const v = await pull(); if (v !== END && await run(f, v)) return v; done = true; return END; }); }
+      case 'dropWhile1': { const f = fn(P + 'Predicate'); let on = false; return next(async () => { for (let v; (v = await pull()) !== END;) if (on || !await run(f, v)) { on = true; return v; } return END; }); }
+      case 'forEach1': case 'forEachOrdered1': { const f = fn(P + 'Consumer'); await each(async v => { await run(f, v); }); return undefined; }
+      case 'count0': { let c = 0n; await each(() => { c++; }); return c; }
+      case 'anyMatch1': return flag(true, true);
+      case 'allMatch1': return flag(false, false);
+      case 'noneMatch1': return flag(true, false);
+      case 'findFirst0': case 'findAny0': { let r; await each(v => { r = v; return false; }); if (r === null) throw javaError('NullPointerException'); return this.optional('Optional' + P, r); }
+      case 'min1': case 'max1': { if (P) throw no(); const f = fn('Comparator'); return best(async (a, b) => { const d = await run(f, a, b); return name === 'min' ? d < 0 : d >= 0; }); }
+      case 'min0': case 'max0': if (!P) throw no(); return best((a, b) => name === 'min' ? num(a) < num(b) : num(a) > num(b));
+      case 'sum0': { if (!P) throw no(); const t = this.adder(P); await each(v => { t.add(v); }); return t.end(); }
+      case 'average0': { if (!P) throw no(); const t = this.stats(P); await each(v => { t.add(v); }); return this.optional('OptionalDouble', t.count ? t.average : undefined); }
+      case 'summaryStatistics0': { if (!P) throw no(); const t = this.stats(P); await each(v => { t.add(v); }); return t; }
+      case 'reduce1': { const f = fn(P + 'BinaryOperator'); let r; await each(async v => { r = r === undefined ? v : await run(f, r, v); }); return this.optional('Optional' + P, r); }
+      case 'reduce2': case 'reduce3': { if (P && n === 3) throw no(); const f = fn(n === 3 ? 'BiFunction' : P + 'BinaryOperator', 1); let r = P ? this.coerce(args[0], P.toLowerCase()) : args[0]; await each(async v => { r = await run(f, r, v); }); return r; }
+      case 'toList0': { if (P) throw no(); const l = this.listOf(await all()); l.fixed = 'all'; return l; }
+      case 'toArray0': return makeArr(await all(), { base: P ? P.toLowerCase() : 'Object', arr: 1 });
+      case 'toArray1': { if (P) throw no(); const items = await all(), arr = await run(fn('IntFunction'), items.length); items.forEach((v, i) => { try { arr[i] = this.coerce(v, elemType(arr.t)); } catch (e) { throw javaError('ArrayStoreException', kind(v)); } }); return arr; }
+      case 'iterator0': { s.used = true; const items = await rest(), it = new Native('Iterator'); it.walk = this.walk(this.listOf(items)); return it; }
+      case 'collect1': { if (P) throw no(); const c = args[0]; if (!(c instanceof Native) || c.cls !== 'Collector') throw bad(kind(c), 'Collector'); const st = await c.make(); await each(async v => { await c.add(st, v); }); return c.end(st); }
+      case 'close0': return undefined;
+    }
+    return this.objectMethod(s, name, args, env);
+  }
+  listOf(items) { const l = new Coll('ArrayList'); l.items = items; return l; }
+
+  streamSource(cls, name, args, no) {
+    const P = cls.slice(0, -6), [a, b, c] = args, t = P ? P.toLowerCase() : null, key = name + args.length, give = v => t ? this.coerce(v, t) : v;
+    if (name === 'of') { const arr = args.length === 1 && Array.isArray(a) && (P ? showType(a.t) === t + '[]' : !this.primitive(elemType(a.t))); return this.streamOf(cls, arr ? a.slice() : args.map(give)); }
+    if (key === 'empty0') return this.streamOf(cls, []);
+    if (key === 'ofNullable1' && !P) return this.streamOf(cls, a === null ? [] : [a]);
+    if (key === 'concat2') { let first = true; for (const s of args) { if (!(s instanceof Native) || s.cls !== cls) throw bad(kind(s), cls); if (s.used) throw javaError('IllegalStateException', 'stream has already been operated upon or closed'); s.used = true; } return this.stream(cls, async () => { if (first) { const v = await a.pull(); if (v !== END) return v; first = false; } return b.pull(); }); }
+    if ((P === 'Int' || P === 'Long') && /^range(Closed)?2$/.test(key)) {
+      const one = P === 'Int' ? 1 : 1n, end = give(b); let i = P === 'Int' ? num(give(a)) : give(a);
+      return this.stream(cls, async () => { if (name === 'range' ? i >= end : i > end) return END; const v = i; i += one; return v; });
+    }
+    if (key === 'generate1') { const f = this.func(a, P + 'Supplier'); return this.stream(cls, () => this.callFn(f, [])); }
+    if (key === 'iterate2' || key === 'iterate3') {
+      const f = this.func(args[args.length - 1], P + 'UnaryOperator'), test = c === undefined ? null : this.func(b, P + 'Predicate'); let v = give(a), first = true, done = false;
+      return this.stream(cls, async () => { if (done) return END; if (first) first = false; else v = await this.callFn(f, [v]); if (test && !await this.callFn(test, [v])) { done = true; return END; } return v; });
+    }
+    throw no();
+  }
+
+  async optionalMethod(o, name, args, env) {
+    const P = o.cls.slice(8), key = name + args.length, fn = (type, i = 0) => this.func(args[i], type), none = () => javaError('NoSuchElementException', 'No value present');
+    const same = v => this.optional(o.cls, v);
+    switch (key) {
+      case 'isPresent0': return o.has;
+      case 'isEmpty0': return !o.has;
+      case 'get0': if (P) break; if (!o.has) throw none(); return o.v;
+      case 'getAsInt0': case 'getAsDouble0': case 'getAsLong0': if (name !== 'getAs' + P) break; if (!o.has) throw none(); return o.v;
+      case 'orElse1': { const v = P ? this.coerce(args[0], P.toLowerCase()) : args[0]; return o.has ? o.v : v; }
+      case 'orElseGet1': return o.has ? o.v : this.callFn(fn(P + 'Supplier'), []);
+      case 'orElseThrow0': if (!o.has) throw none(); return o.v;
+      case 'orElseThrow1': { if (o.has) return o.v; const e = await this.callFn(fn('Supplier'), []); this.mayThrow(e.cls, env); const m = await this.callOn(e, 'getMessage', [], env); throw { message: m === null ? e.cls : `${e.cls}: ${m}`, jex: e }; }
+      case 'ifPresent1': if (o.has) await this.callFn(fn(P + 'Consumer'), [o.v]); return undefined;
+      case 'ifPresentOrElse2': await (o.has ? this.callFn(fn(P + 'Consumer'), [o.v]) : this.callFn(fn('Runnable', 1), [])); return undefined;
+      case 'map1': if (P) break; return o.has ? same(await this.callFn(fn('Function'), [o.v])) : o;
+      case 'flatMap1': if (P) break; return o.has ? this.callFn(fn('Function'), [o.v]) : o;
+      case 'filter1': if (P) break; return !o.has || await this.callFn(fn('Predicate'), [o.v]) ? o : same();
+      case 'toString0': return this.str(o);
+      case 'equals1': return args[0] instanceof Native && args[0].cls === o.cls && o.has === args[0].has && (!o.has || this.equal(o.v, args[0].v));
+    }
+    return this.objectMethod(o, name, args, env);
+  }
+
+  // Collectors.toList(), groupingBy(...), joining(...) and the others
+  async collectors(name, args, no) {
+    const key = name + args.length, fn = (type, i = 0) => this.func(args[i], type), run = (f, ...x) => this.callFn(f, x);
+    const col = (make, add, end = x => x) => { const c = new Native('Collector'); c.make = make; c.add = add; c.end = end; return c; };
+    const down = (i, other) => { if (args.length <= i) return other; const c = args[i]; if (!(c instanceof Native) || c.cls !== 'Collector') throw bad(kind(c), 'Collector'); return c; };
+    const into = cls => col(() => this.newColl(cls, null, []), (l, v) => this.addTo(l, v)), fix = l => { l.fixed = 'all'; return l; };
+    const sum = P => col(() => this.stats(P), async (t, v) => t.add(await run(f, v)));
+    const num3 = /^(summing|averaging|summarizing)(Int|Long|Double)$/.exec(name), f = num3 && args.length === 1 ? fn(`To${num3[2]}Function`) : null;
+    if (f) { const c = sum(num3[2]); c.end = t => num3[1] === 'summing' ? num3[2] === 'Int' ? Number(BigInt.asIntN(32, t.sum)) : t.sum : num3[1] === 'averaging' ? t.average : t; return c; }
+    const mapped = async (c, end) => { for (const e of c.items) e.v = await end(e.v); return c; };
+    switch (key) {
+      case 'toList0': return into('ArrayList');
+      case 'toSet0': return into('HashSet');
+      case 'toUnmodifiableList0': { const c = into('ArrayList'); c.end = fix; return c; }
+      case 'toUnmodifiableSet0': { const c = into('HashSet'); c.end = fix; return c; }
+      case 'toCollection1': return col(() => run(fn('Supplier')), (l, v) => this.addTo(l, v));
+      case 'joining0': case 'joining1': case 'joining3': {
+        const [sep = '', a = '', b = ''] = args.map(x => this.need(x));
+        return col(() => [], (l, v) => { if (v !== null && typeof v !== 'string') throw bad(kind(v), 'String'); l.push(String(v)); }, l => a + l.join(sep) + b);
+      }
+      case 'counting0': return col(() => ({ n: 0n }), st => { st.n++; }, st => st.n);
+      case 'minBy1': case 'maxBy1': { const by = fn('Comparator'); return col(() => ({}), async (st, v) => { if (st.v === undefined) st.v = v; else { const d = await run(by, v, st.v); if (name === 'minBy' ? d < 0 : d > 0) st.v = v; } }, st => this.optional('Optional', st.v)); }
+      case 'mapping2': { const g = fn('Function'), d = down(1); return col(d.make, async (st, v) => d.add(st, await run(g, v)), d.end); }
+      case 'filtering2': { const g = fn('Predicate'), d = down(1); return col(d.make, async (st, v) => { if (await run(g, v)) await d.add(st, v); }, d.end); }
+      case 'collectingAndThen2': { const d = down(0), g = fn('Function', 1); return col(d.make, d.add, async st => run(g, await d.end(st))); }
+      case 'reducing2': { const g = fn('BinaryOperator', 1); return col(() => ({ v: args[0] }), async (st, v) => { st.v = await run(g, st.v, v); }, st => st.v); }
+      case 'groupingBy1': case 'groupingBy2': case 'groupingBy3': {
+        const g = fn('Function'), d = down(args.length === 3 ? 2 : 1, into('ArrayList'));
+        return col(() => args.length === 3 ? run(fn('Supplier', 1)) : this.newColl('HashMap', null, []), async (m, v) => {
+          const k = await run(g, v); if (k === null) throw javaError('NullPointerException', 'element cannot be mapped to a null key');
+          let e = await this.entry(m, k); if (!e) { await this.put(m, k, await d.make()); e = await this.entry(m, k); } await d.add(e.v, v);
+        }, m => mapped(m, d.end));
+      }
+      case 'partitioningBy1': case 'partitioningBy2': {
+        const g = fn('Predicate'), d = down(1, into('ArrayList'));
+        return col(async () => { const m = await this.newColl('LinkedHashMap', null, []); await this.put(m, false, await d.make()); await this.put(m, true, await d.make()); return m; }, async (m, v) => d.add((await this.entry(m, await run(g, v))).v, v), m => mapped(m, d.end));
+      }
+      case 'toMap2': case 'toMap3': case 'toMap4': {
+        const k = fn('Function'), w = fn('Function', 1), join = args.length > 2 ? fn('BinaryOperator', 2) : null;
+        return col(() => args.length > 3 ? run(fn('Supplier', 3)) : this.newColl('HashMap', null, []), async (m, x) => {
+          const a = await run(k, x), b = await run(w, x), e = await this.entry(m, a);
+          if (b === null) throw javaError('NullPointerException');
+          if (e && !join) throw javaError('IllegalStateException', `Duplicate key ${await this.str(a)} (attempted merging values ${await this.str(e.v)} and ${await this.str(b)})`);
+          if (e) e.v = await run(join, e.v, b); else await this.put(m, a, b);
+        });
+      }
+    }
+    throw no();
+  }
+
   // ── Built-in classes ─────────────────────────────────────────────────────
-  async nativeMethod(o, name, args) {
+  async nativeMethod(o, name, args, env = this._lastEnv) {
+    if (o.cls === 'File') return this.fileMethod(o, name, args, env);
+    if (o.pull) return this.streamMethod(o, name, args, env);
+    if (o.cls.startsWith('Optional')) return this.optionalMethod(o, name, args, env);
+    if (this.isA(o.cls, 'Writer')) return this.writerMethod(o, name, args, env);
+    if (this.isA(o.cls, 'Reader')) return this.readerMethod(o, name, args, env);
+    if (o.cls.endsWith('Statistics')) {
+      const v = { getMin: 'min', getMax: 'max', getAverage: 'average', getSum: 'sum', getCount: 'count' }[name];
+      if (v && !args.length) return o[v];
+      if (name === 'accept' && args.length === 1) { o.add(this.coerce(args[0], o.cls.startsWith('I') ? 'int' : o.cls.startsWith('L') ? 'long' : 'double')); return undefined; }
+      if (name === 'toString') return this.str(o);
+    }
     if (o.cls === 'PrintStream') {
-      const text = async () => Array.isArray(args[0]) && showType(args[0].t) === 'char[]' ? args[0].join('') : this.str(args[0]);
+      const text = () => this.printed(args[0]);
       if (name === 'println') { this.output(args.length ? await text() : ''); return undefined; }
       if (name === 'print') { if (!args.length) throw compileError('print() needs something to print'); this.output(await text(), false); return undefined; }
       if (name === 'printf' || name === 'format') { this.output(await this.format(args), false); return undefined; }
@@ -1859,6 +2454,8 @@ class JavaInterpreter {
 
   // Like Java, nextInt() leaves the Enter key waiting for the next nextLine()
   async scannerMethod(s, name, args = []) {
+    if (s.closed && name !== 'close') throw javaError('IllegalStateException', 'Scanner closed');
+    if (name === 'close' && s.fixed) s.closed = true;
     if (name === 'useDelimiter' && args.length === 1) { s.delim = this.regex(args[0]).source; return s; }
     const more = async () => { if (s.fixed) { if (s.done || !s.buf || s.delim) return false; s.done = true; s.buf += '\n'; return true; } s.buf += String(await this.inputFn('Input:')) + '\n'; this.step(); return true; };
     // after useDelimiter: skip one delimiter, then read up to the next one
@@ -1944,6 +2541,8 @@ class JavaInterpreter {
       case 'toCharArray':  return makeArr(str.split('').map(c => new Chr(c.charCodeAt(0))), { base: 'char', arr: 1 });
       case 'isEmpty':      return str.length === 0;
       case 'isBlank':      return str.trim() === '';
+      case 'chars':        return this.streamOf('IntStream', str.split('').map(c => c.charCodeAt(0)));
+      case 'lines':        return this.streamOf('Stream', str.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n').filter((x, i, l) => l.length > 1 || x));
       case 'repeat':       return str.repeat(int(0));
       case 'compareTo': case 'compareToIgnoreCase': {
         let a = str, b = this.need(args[0]); if (name !== 'compareTo') { a = a.toLowerCase(); b = b.toLowerCase(); }
@@ -1973,6 +2572,14 @@ class JavaInterpreter {
 
   async staticMethod(cls, name, args) {
     const a = args[0], b = args[1], no = () => noSymbol(`method ${name}(${args.map(kind).join(',')}) in class ${cls}`);
+    if (/^(Int|Long|Double)?Stream$/.test(cls)) return this.streamSource(cls, name, args, no);
+    if (cls === 'Collectors') return this.collectors(name, args, no);
+    if (cls.startsWith('Optional')) {
+      if (name === 'empty' && !args.length) return this.optional(cls);
+      if (name === 'of' && args.length === 1) { if (a === null) throw javaError('NullPointerException'); return this.optional(cls, cls === 'Optional' ? a : this.coerce(a, cls.slice(8).toLowerCase())); }
+      if (name === 'ofNullable' && args.length === 1 && cls === 'Optional') return this.optional(cls, a);
+      throw no();
+    }
     if (['Comparator', 'Function', 'UnaryOperator', 'Map.Entry'].includes(cls)) return this.comparators(cls, name, args, no);
     if (['Collections', 'List', 'Set', 'Map'].includes(cls) || (cls === 'Arrays' && name === 'asList')) return this.collections(cls, name, args, no);
     if (cls === 'Math') {
@@ -2064,6 +2671,7 @@ class JavaInterpreter {
       const list = async (v, deep) => { if (v === null) return 'null'; const out = []; for (const x of v) out.push(deep && Array.isArray(x) ? await list(x, true) : await this.str(x)); return '[' + out.join(', ') + ']'; };
       const range = (from, to) => { if (from < 0 || from > a.length) throw javaError('ArrayIndexOutOfBoundsException'); const r = a.slice(from, to); while (r.length < to - from) r.push(this.defaultVal(elemType(a.t))); return makeArr(r, a.t); };
       switch (name) {
+        case 'stream': { const e = showType(elemType(a.t)), S = { int: 'IntStream', long: 'LongStream', double: 'DoubleStream' }[e] || 'Stream', part = args.length > 2 ? range(args[1], args[2]) : a.slice(); if (S === 'Stream' && this.primitive(e)) throw no(); return this.streamOf(S, [...part]); }
         case 'toString': return list(a, false);
         case 'deepToString': return list(a, true);
         case 'sort': {
