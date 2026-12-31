@@ -1,6 +1,7 @@
 /* Sand Sorcerer: the sand colours, the drawing kit and the list of rooms.
    Each room in rooms/ adds twenty pictures: [name, p => ...drawing...]. A picture is
-   painted on 120 x 120 grains with colour names; y runs down. After changing one, run
+   painted on 120 x 120 grains with colour names; y runs down. The page knows the rooms from
+   the list in rooms.js and fetches a room's drawings when need() asks for them. After changing one, run
    node scripts/sand-sorcerer/build-levels.js so that its buckets still suit it. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
@@ -173,15 +174,31 @@
 
   const ROOMS = [], cache = new Map();
   // wall: the colour of the room in the gallery
-  function room(name, wall, pictures) { ROOMS.push({ name, wall, pictures }); }
+  function room(name, wall, pictures) {
+    const r = ROOMS.find(q => q.name === name && !q.pictures), names = pictures.map(q => q[0]);
+    if (r) Object.assign(r, { wall, pictures, names }); else ROOMS.push({ name, wall, pictures, names });
+  }
+  // the rooms that exist, still without their drawings: [file, name, wall, names of the pictures]
+  let tag = '';
+  function list(rows, version) { tag = version || ''; rows.forEach(([file, name, wall, names]) => ROOMS.push({ file, name, wall, names, pictures: null })); }
+  // promises room r's drawings. A failed fetch may be tried again
+  function need(i) {
+    const r = ROOMS[i];
+    if (!r || r.pictures) return Promise.resolve();
+    return r.coming || (r.coming = new Promise((ok, no) => {
+      const s = document.createElement('script'), end = () => { r.coming = null; s.remove(); if (r.pictures) ok(); else no(new Error('room ' + (i + 1) + ' did not load')); };
+      s.onload = s.onerror = end; s.src = 'rooms/' + r.file + '.js' + tag; document.head.append(s);
+    }));
+  }
   const SIZE = 20;
   function picture(n) {                          // n from 0; returns { name, room, grid, colours }
     if (!cache.has(n)) {
       const r = ROOMS[(n / SIZE) | 0], [name, draw] = r.pictures[n % SIZE], p = painter(n * 31 + 5);
       draw(p);
+      if (cache.size > 99) cache.delete(cache.keys().next().value);      // a long gallery must not fill a phone's memory
       cache.set(n, Object.assign({ name, room: r.name }, p.done()));
     }
     return cache.get(n);
   }
-  return { COLOURS, ROOMS, apart, SIZE, room, picture, painter, get count() { return ROOMS.length * SIZE; } };
+  return { COLOURS, ROOMS, apart, SIZE, room, list, need, picture, painter, get count() { return ROOMS.length * SIZE; } };
 });

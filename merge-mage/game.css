@@ -71,3 +71,5 @@ dialog p { margin-bottom: 18px; text-wrap: pretty; white-space: pre-line; }
 }
 @media (max-height: 480px) and (orientation: landscape) { #note, #note.lesson { position: absolute; right: max(12px, env(safe-area-inset-right)); top: 54%; translate: 0 -50%; width: 28%; min-height: 0; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#home footer { padding-top: 30px; text-align: center; }
+#home footer .more { padding: 10px 14px; }

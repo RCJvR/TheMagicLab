@@ -112,3 +112,5 @@ dialog p { margin-bottom: 16px; text-wrap: balance; }
 @media (max-width: 480px) { #play .chip { display: none; } }
 @media (max-height: 560px) { #powers { min-height: 58px; padding-top: 2px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+#home footer { padding-top: 30px; text-align: center; }
+#home footer .more { padding: 10px 14px; }
