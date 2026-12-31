@@ -236,7 +236,7 @@
             "Die sonwind"
           ],
           "answer": 0,
-          "explain": "Gravity is the force of attraction between objects with mass. The Sun has 99.86% of the solar system's mass, and its gravity holds everything in orbit.",
+          "explain": "Gravity is the force of attraction between objects with mass. The Sun has 99,86% of the solar system's mass, and its gravity holds everything in orbit.",
           "explainAf": "Swaartekrag is die aantrekkingskrag tussen voorwerpe met massa. Die Son het 99,86% van die sonnestelsel se massa, en sy swaartekrag hou alles in wentelbaan."
         },
         {
@@ -412,7 +412,7 @@
           "blanks": [
             [
               "365",
-              "365.25",
+              ["365,25", "365.25"],
               "365,25",
               "365 and a quarter"
             ],
@@ -424,7 +424,7 @@
             [
               "365",
               "365,25",
-              "365.25"
+              ["365,25", "365.25"]
             ],
             [
               "as"
@@ -725,7 +725,7 @@
           "answer": 1000,
           "unit": "kJ",
           "working": [
-            "10% of 10 000 kJ = 0.10 × 10 000",
+            "10% of 10 000 kJ = 0,10 × 10 000",
             "= 1 000 kJ"
           ],
           "workingAf": [
@@ -881,7 +881,7 @@
               "q": "What current flows in the circuit?",
               "qAf": "Watter stroom vloei in die stroombaan?",
               "options": [
-                "0.5 A",
+                "0,5 A",
                 "2 A",
                 "3 A",
                 "18 A"

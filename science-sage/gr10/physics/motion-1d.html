@@ -202,6 +202,7 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
 <script>window.MLPublicPreview = true;</script>
 <script defer src="../../../require-auth.js"></script>
 <script defer src="/auth-modal.js"></script>
+<script src="/assets/decimal-comma.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
@@ -336,18 +337,18 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
 
     <h2>Free Fall</h2>
     <p><strong>This is Grade 12 work in CAPS.</strong> It is here as a preview.</p>
-    <p>Free fall is motion under gravity alone — no air resistance. The acceleration due to gravity near Earth's surface is <strong>g = 9.8 m·s⁻² downward</strong>.</p>
+    <p>Free fall is motion under gravity alone — no air resistance. The acceleration due to gravity near Earth's surface is <strong>g = 9,8 m·s⁻² downward</strong>.</p>
     <div class="callout">
-      <strong>Sign convention for free fall:</strong> Choose upward as positive → g = −9.8 m·s⁻² (or choose downward as positive → g = +9.8 m·s⁻²). Be consistent throughout your calculation.<br><br>
-      <strong data-ex="throw10">Worked example:</strong> A ball is thrown upward at 14.7 m·s⁻¹. How high does it go?<br>
-      Let up = +; u = +14.7 m·s⁻¹; a = −9.8 m·s⁻²; v = 0 at highest point.<br>
-      v² = u² + 2as → 0 = 14.7² + 2(−9.8)s → s = 216.09/19.6 ≈ <strong>11.0 m</strong>
+      <strong>Sign convention for free fall:</strong> Choose upward as positive → g = −9,8 m·s⁻² (or choose downward as positive → g = +9,8 m·s⁻²). Be consistent throughout your calculation.<br><br>
+      <strong data-ex="throw10">Worked example:</strong> A ball is thrown upward at 14,7 m·s⁻¹. How high does it go?<br>
+      Let up = +; u = +14,7 m·s⁻¹; a = −9,8 m·s⁻²; v = 0 at highest point.<br>
+      v² = u² + 2as → 0 = 14,7² + 2(−9,8)s → s = 216,09/19,6 ≈ <strong>11,0 m</strong>
     </div>
     <div class="key-fact">At the highest point of a projectile thrown upward: v = 0 but a = g downward (≠ 0).</div>
     <p>An object thrown upwards takes the same time to go up as it takes to come back down to the same level. The total time is twice the time to the highest point.</p>
 
     <h2>Ticker Tape Analysis</h2>
-    <p>A ticker timer makes 50 dots per second (period = 0.02 s). The spacing between dots gives information about velocity and acceleration:</p>
+    <p>A ticker timer makes 50 dots per second (period = 0,02 s). The spacing between dots gives information about velocity and acceleration:</p>
     <ul>
       <li>Equal spacing → constant velocity</li>
       <li>Increasing spacing → acceleration (speeding up)</li>
@@ -386,12 +387,12 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
 <div class="tab-panel" id="tab-workbook">
   <div class="wb-wrap">
     <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Print Workbook</button>
-    <div class="wb-intro">Show ALL working. Define your positive direction clearly for every free-fall problem. Use g = 9.8 m·s⁻² unless stated. Include neat, labelled sketches of motion graphs where requested.</div>
+    <div class="wb-intro">Show ALL working. Define your positive direction clearly for every free-fall problem. Use g = 9,8 m·s⁻² unless stated. Include neat, labelled sketches of motion graphs where requested.</div>
 
     <div class="wb-q"><div class="wb-qnum">Question 1</div><div class="wb-qtext">A car starts from rest and accelerates uniformly at 3 m·s⁻² for 8 seconds. (a) Calculate its final velocity. (b) Calculate the distance covered. (c) Sketch the v-t graph for this motion and shade the area that represents displacement.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) v<sub>f</sub> = v<sub>i</sub> + aΔt = 0 + 3 × 8 = 24 m·s⁻¹<br>(b) Δx = v<sub>i</sub>Δt + ½aΔt² = ½ × 3 × 8² = 96 m<br>(c) A straight line from (0 s; 0) to (8 s; 24 m·s⁻¹); the shaded triangle under it has area ½ × 8 × 24 = 96 m.</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 2</div><div class="wb-qtext">A v-t graph shows a straight line from v = 20 m·s⁻¹ at t = 0 to v = −4 m·s⁻¹ at t = 6 s. (a) Calculate the acceleration. (b) At what time does the object momentarily stop? (c) Calculate the total displacement from t = 0 to t = 6 s.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) a = Δv/Δt = (−4 − 20)/6 = −4 m·s⁻²<br>(b) 0 = 20 − 4t → t = 5 s<br>(c) Area 0–5 s: ½ × 5 × 20 = 50 m; area 5–6 s: ½ × 1 × (−4) = −2 m; total displacement = 48 m (in the original direction).</div></details></div>
-    <div class="wb-q"><div class="wb-qnum">Question 3</div><div class="wb-qtext">A stone is dropped from a bridge 44.1 m above a river (take downward as positive, u = 0). Calculate: (a) the time to hit the water, (b) the velocity just before impact.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Δy = ½gΔt² → 44,1 = 4,9Δt² → Δt = 3,0 s<br>(b) v<sub>f</sub> = gΔt = 9,8 × 3,0 = 29,4 m·s⁻¹ downwards</div></details></div>
-    <div class="wb-q"><div class="wb-qnum">Question 4</div><div class="wb-qtext">A ball is thrown vertically upward at 19.6 m·s⁻¹ from ground level. Take upward as positive. Calculate: (a) the maximum height reached, (b) the time to reach maximum height, (c) the total time in the air before returning to the same level.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) 0 = 19,6² + 2(−9,8)Δy → Δy = 19,6 m<br>(b) 0 = 19,6 − 9,8Δt → Δt = 2,0 s<br>(c) 2 × 2,0 = 4,0 s</div></details></div>
+    <div class="wb-q"><div class="wb-qnum">Question 3</div><div class="wb-qtext">A stone is dropped from a bridge 44,1 m above a river (take downward as positive, u = 0). Calculate: (a) the time to hit the water, (b) the velocity just before impact.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Δy = ½gΔt² → 44,1 = 4,9Δt² → Δt = 3,0 s<br>(b) v<sub>f</sub> = gΔt = 9,8 × 3,0 = 29,4 m·s⁻¹ downwards</div></details></div>
+    <div class="wb-q"><div class="wb-qnum">Question 4</div><div class="wb-qtext">A ball is thrown vertically upward at 19,6 m·s⁻¹ from ground level. Take upward as positive. Calculate: (a) the maximum height reached, (b) the time to reach maximum height, (c) the total time in the air before returning to the same level.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) 0 = 19,6² + 2(−9,8)Δy → Δy = 19,6 m<br>(b) 0 = 19,6 − 9,8Δt → Δt = 2,0 s<br>(c) 2 × 2,0 = 4,0 s</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 5</div><div class="wb-qtext">A car travelling at 25 m·s⁻¹ brakes and decelerates at 5 m·s⁻²  until it stops. (a) How long does braking take? (b) How far does the car travel while braking? (c) Sketch a neat x-t graph for the entire braking motion.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Δt = (0 − 25)/(−5) = 5 s<br>(b) Δx = (v<sub>i</sub> + v<sub>f</sub>)/2 × Δt = 12,5 × 5 = 62,5 m<br>(c) A curve starting at the origin, steep at first and getting flatter, until it becomes horizontal at (5 s; 62,5 m).</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 6 — Position-Time Data Table</div><div class="wb-qtext">A trolley is released from rest at the top of a ramp. Its position is recorded every second:<br><br>
       <table class="symbols-table" style="margin:12px 0 14px">
@@ -402,7 +403,7 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       </table>
       (a) Calculate the trolley's average velocity between t = 1 s and t = 2 s. Show your working.<br>
       (b) Calculate the average velocity between t = 3 s and t = 4 s.<br>
-      (c) Treating your answer to (a) as the instantaneous velocity at the midpoint t = 1.5 s, and your answer to (b) as the instantaneous velocity at t = 3.5 s, calculate the trolley's acceleration using a = Δv/Δt.<br>
+      (c) Treating your answer to (a) as the instantaneous velocity at the midpoint t = 1,5 s, and your answer to (b) as the instantaneous velocity at t = 3,5 s, calculate the trolley's acceleration using a = Δv/Δt.<br>
       (d) The trolley starts from rest (u = 0). Using your acceleration from (c) in the equation s = ut + ½at², check whether it correctly predicts the displacement recorded at t = 4 s. Show your working and comment on the agreement.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) v = (8 − 2)/1 = 6 m·s⁻¹<br>(b) v = (32 − 18)/1 = 14 m·s⁻¹<br>(c) a = (14 − 6)/(3,5 − 1,5) = 4 m·s⁻²<br>(d) s = 0 + ½ × 4 × 4² = 32 m — exactly the recorded value, so the acceleration is constant at 4 m·s⁻².</div></details></div>
     <div class="wb-q ml-exam-q"><div class="wb-qnum">Exam-style question · (14 marks)</div><div class="wb-qtext">A car starts from rest and accelerates uniformly at 2,5 m·s⁻² for 8 s. It then moves at a constant velocity for 12 s, and finally brakes uniformly to rest in 5 s.<br>(a) Define <em>acceleration</em>. (2)<br>(b) Calculate the maximum velocity of the car. (3)<br>(c) Sketch the velocity–time graph for the whole 25 s. Show the velocity and times at the turning points. (3)<br>(d) Use the graph to calculate the total displacement of the car. (4)<br>(e) Calculate the acceleration of the car while it brakes. (2)</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) The rate of change of velocity ✓✓<br>(b) v<sub>f</sub> = v<sub>i</sub> + aΔt ✓ = 0 + (2,5)(8) ✓ = 20 m·s⁻¹ in the direction of motion ✓<br>(c) Straight line from (0; 0) to (8 s; 20 m·s⁻¹) ✓; horizontal line to 20 s ✓; straight line down to zero at 25 s ✓<br>(d) Δx = area under the graph: ½(8)(20) = 80 m ✓ + (12)(20) = 240 m ✓ + ½(5)(20) = 50 m ✓ = 370 m in the direction of motion ✓<br>(e) a = Δv/Δt = (0 − 20)/5 ✓ = −4 m·s⁻², i.e. 4 m·s⁻² opposite to the motion ✓</div></details></div>
   </div>

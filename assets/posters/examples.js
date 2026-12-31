@@ -310,6 +310,7 @@ const LIFE = {
   pond: af => { const V = [40, 30, 20, 10]; return [ph('M52 76V290H292', 4) + V.map((v, i) => bar(68 + i * 56, 290, 40, v * 4.6, i ? PAPER : PAPER) + tx(88 + i * 56, 280 - v * 4.6, v, 21) + tx(88 + i * 56, 314, (i + 1) * 10, 19)).join('') + tx(172, 340, af ? 'cm van die lamp' : 'cm from the lamp', 17) + tx(294, 74, af ? 'borrels per minuut' : 'bubbles per minute', 17, 'end'), af ? 'Die gemiddelde van drie proewe. Hoe nader die lamp, hoe meer borrels, dus hoe vinniger fotosintese.' : 'The averages of three trials. The closer the lamp, the more bubbles, so the faster photosynthesis is.']; }
 };
 Object.assign(D, LIFE);
-window.ML_EXAMPLES = (key, lang) => { const af = lang === 'af', d = D[key] && D[key](af, v => af ? String(v).replace('.', ',') : String(v)); return d && { html: `<svg viewBox="0 50 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${d[0]}</svg>`, caption: d[1] }; };
+const points = s => s.replace(/(\d)\.(\d)/g, '$1,$2');   // both languages write a decimal comma
+window.ML_EXAMPLES = (key, lang) => { const af = lang === 'af', d = D[key] && D[key](af, comma); return d && { html: `<svg viewBox="0 50 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${d[0].replace(/>[^<]+</g, points)}</svg>`, caption: points(d[1]) }; };
 window.ML_EXAMPLES.keys = Object.keys(D);
 })();

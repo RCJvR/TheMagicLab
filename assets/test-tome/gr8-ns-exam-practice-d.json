@@ -220,7 +220,7 @@
           "type": "mcq",
           "topic": "earth",
           "skill": "application",
-          "q": "Sunlight takes about 8.3 minutes to reach Earth. What does this mean when you look at the Sun?",
+          "q": "Sunlight takes about 8,3 minutes to reach Earth. What does this mean when you look at the Sun?",
           "qAf": "Sonlig neem ongeveer 8,3 minute om die Aarde te bereik. Wat beteken dit wanneer jy na die Son kyk?",
           "options": [
             "You see the Sun as it was about 8 minutes ago",
@@ -235,7 +235,7 @@
             "Lig van die Son beweeg teen 8 km/s"
           ],
           "answer": 0,
-          "explain": "Light takes time to travel, so you are looking into the past. Light from Alpha Centauri left it 4.3 years ago.",
+          "explain": "Light takes time to travel, so you are looking into the past. Light from Alpha Centauri left it 4,3 years ago.",
           "explainAf": "Lig neem tyd om te beweeg, dus kyk jy na die verlede. Lig van Alpha Centauri het dit 4,3 jaar gelede verlaat."
         },
         {

@@ -178,6 +178,7 @@
 <script defer src="../../../auth.js"></script>
 <script>window.MLLessonPreview = true;</script>
 <script defer src="../../../require-auth.js"></script>
+<script src="/assets/decimal-comma.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
@@ -308,16 +309,16 @@
     <div class="callout">
       <strong>Problem:</strong> An ambulance emits a siren at 800 Hz and moves toward a stationary observer at 30 m·s⁻¹. Speed of sound = 340 m·s⁻¹. Find the frequency heard by the observer.<br><br>
       <strong>Given:</strong> f<sub>S</sub> = 800 Hz, v<sub>S</sub> = 30 m·s⁻¹ (toward), v<sub>L</sub> = 0, v = 340 m·s⁻¹<br>
-      f<sub>L</sub> = v / (v − v<sub>S</sub>) × f<sub>S</sub> = 340 / (340 − 30) × 800 = 340/310 × 800 = <strong>876.9 Hz</strong>
+      f<sub>L</sub> = v / (v − v<sub>S</sub>) × f<sub>S</sub> = 340 / (340 − 30) × 800 = 340/310 × 800 = <strong>876,9 Hz</strong>
     </div>
-    <p><strong>Finding the speed:</strong> a siren of 600 Hz is heard at 640 Hz as it approaches. 640 = 340 ÷ (340 − v<sub>S</sub>) × 600, so 340 − v<sub>S</sub> = 318.75 and v<sub>S</sub> = 21.25 m·s⁻¹.</p>
+    <p><strong>Finding the speed:</strong> a siren of 600 Hz is heard at 640 Hz as it approaches. 640 = 340 ÷ (340 − v<sub>S</sub>) × 600, so 340 − v<sub>S</sub> = 318,75 and v<sub>S</sub> = 21,25 m·s⁻¹.</p>
 
     <h2 data-ex="dop2">Worked Example 2 — Both Moving</h2>
     <div class="callout">
       <strong>Problem:</strong> A train (f<sub>S</sub> = 500 Hz) moves away from an observer at 20 m·s⁻¹. The observer runs toward the train at 5 m·s⁻¹. v = 340 m·s⁻¹.<br><br>
       <strong>Source receding:</strong> denominator uses +v<sub>S</sub><br>
       <strong>Listener moving toward source:</strong> numerator uses +v<sub>L</sub><br>
-      f<sub>L</sub> = (340 + 5) / (340 + 20) × 500 = 345/360 × 500 = <strong>479.2 Hz</strong>
+      f<sub>L</sub> = (340 + 5) / (340 + 20) × 500 = 345/360 × 500 = <strong>479,2 Hz</strong>
     </div>
 
     <h2 data-ex="dop3">Worked Example 3: An echo</h2>
@@ -459,10 +460,10 @@
         <div class="q-num">IEB Question 1</div>
         <div class="q-text">A galaxy emits light at a wavelength of 656 nm (hydrogen-alpha line). An astronomer on Earth observes the same line at 689 nm. Using Δλ/λ ≈ v/c, the recession speed of the galaxy is approximately (c = 3×10⁸ m·s⁻¹):</div>
         <div class="mc-options">
-          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">A</span>1.5 × 10⁶ m·s⁻¹</button>
-          <button class="mc-opt" onclick="answer(this,'correct','IQ1')"><span class="opt-letter">B</span>1.51 × 10⁷ m·s⁻¹</button>
-          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">C</span>3.0 × 10⁸ m·s⁻¹</button>
-          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">D</span>4.8 × 10⁶ m·s⁻¹</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">A</span>1,5 × 10⁶ m·s⁻¹</button>
+          <button class="mc-opt" onclick="answer(this,'correct','IQ1')"><span class="opt-letter">B</span>1,51 × 10⁷ m·s⁻¹</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">C</span>3,0 × 10⁸ m·s⁻¹</button>
+          <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">D</span>4,8 × 10⁶ m·s⁻¹</button>
         </div>
         <div class="feedback" id="fb-IQ1"></div>
       </div>
@@ -485,11 +486,11 @@
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) f<sub>L</sub> = (340 + 8)/340 × 700 = 716,5 Hz<br>(b) f<sub>L</sub> = (340 − 8)/340 × 700 = 683,5 Hz<br>(c) The wavelength in the air does not change; the moving listener meets more (or fewer) wavefronts per second. With a moving source, the wavelength itself is compressed or stretched.<br>(d) Yes: at 16 m·s⁻¹ the frequencies are 732,9 Hz and 667,1 Hz, a difference of 65,9 Hz — double the 32,9 Hz difference at 8 m·s⁻¹ (for a moving listener the shift is proportional to v<sub>L</sub>).</div></details></div>
     <div class="wb-q">
       <div class="wb-qnum">Question 3 — Radar and Speed Measurement (6 marks) · Beyond CAPS</div>
-      <div class="wb-qtext">A traffic speed gun emits radio waves at 24 GHz (2.4 × 10¹⁰ Hz). A car moves toward the gun. The reflected signal is detected at 24.000004 GHz. (a) Is this an example of the Doppler effect? Explain. (b) Calculate the change in frequency (Δf). (c) Using Δf/f = 2v/c (for a reflector), where c = 3×10⁸ m·s⁻¹, calculate the speed of the car. (d) Convert this speed to km·h⁻¹. (e) The speed limit is 120 km·h⁻¹. Should the driver be fined?</div>
+      <div class="wb-qtext">A traffic speed gun emits radio waves at 24 GHz (2,4 × 10¹⁰ Hz). A car moves toward the gun. The reflected signal is detected at 24,000004 GHz. (a) Is this an example of the Doppler effect? Explain. (b) Calculate the change in frequency (Δf). (c) Using Δf/f = 2v/c (for a reflector), where c = 3×10⁸ m·s⁻¹, calculate the speed of the car. (d) Convert this speed to km·h⁻¹. (e) The speed limit is 120 km·h⁻¹. Should the driver be fined?</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Yes — the waves reflect off a moving car, so the frequency received differs from the frequency emitted.<br>(b) Δf = 24,000004 × 10⁹ − 24 × 10⁹ = 4 × 10³ Hz<br>(c) v = Δf·c/(2f) = (4 × 10³)(3 × 10⁸)/(2 × 2,4 × 10¹⁰) = 25 m·s⁻¹<br>(d) 25 × 3,6 = 90 km·h⁻¹<br>(e) No — 90 km·h⁻¹ is below the 120 km·h⁻¹ limit.</div></details></div>
     <div class="wb-q">
       <div class="wb-qnum">Question 4 — Medical Doppler (5 marks) · Beyond CAPS</div>
-      <div class="wb-qtext">A medical ultrasound probe emits sound at 5 × 10⁶ Hz directed toward blood flowing in an artery. The speed of sound in tissue is 1540 m·s⁻¹. Blood flows toward the probe at 0.5 m·s⁻¹. (a) Using the Doppler formula, calculate the frequency of the reflected signal detected by the probe. (b) Calculate the frequency shift (Δf). (c) Explain why the Doppler effect is useful in diagnosing blocked arteries. (d) What would a zero Doppler shift indicate about blood flow at that location?</div>
+      <div class="wb-qtext">A medical ultrasound probe emits sound at 5 × 10⁶ Hz directed toward blood flowing in an artery. The speed of sound in tissue is 1540 m·s⁻¹. Blood flows toward the probe at 0,5 m·s⁻¹. (a) Using the Doppler formula, calculate the frequency of the reflected signal detected by the probe. (b) Calculate the frequency shift (Δf). (c) Explain why the Doppler effect is useful in diagnosing blocked arteries. (d) What would a zero Doppler shift indicate about blood flow at that location?</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Blood moving towards the probe acts first as a moving listener and then as a moving source: f = 5 × 10⁶ × (1 540 + 0,5)/(1 540 − 0,5) ≈ 5,003 25 × 10⁶ Hz<br>(b) Δf ≈ 3,25 × 10³ Hz (≈ 2vf/c = 2(0,5)(5 × 10⁶)/1 540)<br>(c) The shift depends on the speed of the blood. Blood speeds up through a narrowed artery and slows or stops beyond a blockage, so abnormal shifts show where flow is restricted.<br>(d) No component of flow towards or away from the probe — the blood is not moving there (blocked), or it is moving perpendicular to the beam.</div></details></div>
     <div class="wb-q">
       <div class="wb-qnum">Question 5 — Cross-Checking Redshift with Multiple Spectral Lines (7 marks) · Beyond CAPS</div>
@@ -497,9 +498,9 @@
       <table class="symbols-table" style="margin:10px 0">
         <thead><tr><th>Spectral line</th><th>Rest wavelength &lambda;&#8320; (nm)</th><th>Observed wavelength &lambda; (nm)</th></tr></thead>
         <tbody>
-          <tr><td>Hydrogen-alpha</td><td>656.3</td><td>660.7</td></tr>
-          <tr><td>Hydrogen-beta</td><td>486.1</td><td>489.3</td></tr>
-          <tr><td>Sodium D</td><td>589.0</td><td>592.9</td></tr>
+          <tr><td>Hydrogen-alpha</td><td>656,3</td><td>660,7</td></tr>
+          <tr><td>Hydrogen-beta</td><td>486,1</td><td>489,3</td></tr>
+          <tr><td>Sodium D</td><td>589,0</td><td>592,9</td></tr>
         </tbody>
       </table>
       (a) For EACH line, calculate &Delta;&lambda; = &lambda; &minus; &lambda;&#8320;, then use v = (&Delta;&lambda;/&lambda;&#8320;) &times; c to calculate the recession speed of the galaxy implied by that line (c = 3 &times; 10&#8312; m&middot;s&minus;1).<br>

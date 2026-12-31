@@ -457,7 +457,7 @@
         {
           "type": "tf",
           "topic": "earth",
-          "q": "Earth is about 4.6 billion years old.",
+          "q": "Earth is about 4,6 billion years old.",
           "qAf": "Die Aarde is ongeveer 4,6 miljard jaar oud.",
           "answer": true,
           "explain": "True. Geologists divide this huge span into eons, eras, periods and epochs.",

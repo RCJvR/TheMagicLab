@@ -203,8 +203,8 @@
           "q": "A wave has a frequency of 50 Hz. What is its period? (T = 1 / f)",
           "qAf": "'n Golf het 'n frekwensie van 50 Hz. Wat is sy periode? (T = 1 / f)",
           "options": [
-            "0.02 s",
-            "0.2 s",
+            "0,02 s",
+            "0,2 s",
             "50 s",
             "2 s"
           ],
@@ -215,19 +215,19 @@
             "2 s"
           ],
           "answer": 0,
-          "explain": "T = 1 ÷ 50 = 0.02 s. Period and frequency are reciprocals of each other.",
+          "explain": "T = 1 ÷ 50 = 0,02 s. Period and frequency are reciprocals of each other.",
           "explainAf": "T = 1 ÷ 50 = 0,02 s. Periode en frekwensie is mekaar se omgekeerdes.",
           "calc": true,
           "working": [
             "T = 1 ÷ f.",
-            "T = 1 ÷ 50 = 0.02 s."
+            "T = 1 ÷ 50 = 0,02 s."
           ],
           "workingAf": [
             "T = 1 ÷ f.",
             "T = 1 ÷ 50 = 0,02 s."
           ],
           "whyWrong": {
-            "1": "Decimal slip: 1 ÷ 50 read as 0.2.",
+            "1": "Decimal slip: 1 ÷ 50 read as 0,2.",
             "2": "Gave the frequency (50) as the period.",
             "3": "Guessed a value that does not follow from T = 1 ÷ f."
           },
@@ -680,7 +680,7 @@
         {
           "type": "scenario",
           "topic": "energy",
-          "scenario": "Two identical bulbs are connected in parallel across a 6 V battery. Each branch carries a current of 0.5 A.",
+          "scenario": "Two identical bulbs are connected in parallel across a 6 V battery. Each branch carries a current of 0,5 A.",
           "scenarioAf": "Twee identiese gloeilampe word in parallel oor 'n 6 V-battery gekoppel. Elke tak dra 'n stroom van 0,5 A.",
           "questions": [
             {
@@ -691,7 +691,7 @@
                 "3 V",
                 "6 V",
                 "12 V",
-                "0.5 V"
+                "0,5 V"
               ],
               "optionsAf": [
                 "3 V",
@@ -727,9 +727,9 @@
               "q": "What total current leaves the battery?",
               "qAf": "Watter totale stroom verlaat die battery?",
               "options": [
-                "0.5 A",
+                "0,5 A",
                 "1 A",
-                "1.5 A",
+                "1,5 A",
                 "3 A"
               ],
               "optionsAf": [
@@ -739,12 +739,12 @@
                 "3 A"
               ],
               "answer": 1,
-              "explain": "The total current is the sum of the branch currents: 0.5 + 0.5 = 1 A.",
+              "explain": "The total current is the sum of the branch currents: 0,5 + 0,5 = 1 A.",
               "explainAf": "Die totale stroom is die som van die takstrome: 0,5 + 0,5 = 1 A.",
               "calc": true,
               "working": [
                 "In parallel the branch currents add up.",
-                "0.5 A + 0.5 A = 1 A."
+                "0,5 A + 0,5 A = 1 A."
               ],
               "workingAf": [
                 "In parallel tel die takstrome bymekaar op.",
@@ -752,7 +752,7 @@
               ],
               "whyWrong": {
                 "0": "Gave the current in one branch only.",
-                "2": "Added an extra 0.5 A, as if there were three branches.",
+                "2": "Added an extra 0,5 A, as if there were three branches.",
                 "3": "Multiplied the values instead of adding the branch currents."
               },
               "whyWrongAf": {

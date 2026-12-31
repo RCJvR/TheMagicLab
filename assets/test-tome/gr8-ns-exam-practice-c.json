@@ -476,7 +476,7 @@
           "q": "All the planets orbit the Sun in the same direction because they formed from the same rotating cloud of gas.",
           "qAf": "Al die planete wentel in dieselfde rigting om die Son omdat hulle uit dieselfde draaiende gaswolk gevorm het.",
           "answer": true,
-          "explain": "True. The solar system formed about 4.6 billion years ago from one giant rotating cloud of gas and dust.",
+          "explain": "True. The solar system formed about 4,6 billion years ago from one giant rotating cloud of gas and dust.",
           "explainAf": "Waar. Die sonnestelsel het ongeveer 4,6 miljard jaar gelede uit een reuse draaiende wolk van gas en stof gevorm."
         },
         {
@@ -855,7 +855,7 @@
         {
           "type": "scenario",
           "topic": "energy",
-          "scenario": "A ship uses SONAR to measure the depth of the sea. It sends a pulse of ultrasound down and the echo comes back 0.6 s later. Sound travels through seawater at 1 500 m/s.",
+          "scenario": "A ship uses SONAR to measure the depth of the sea. It sends a pulse of ultrasound down and the echo comes back 0,6 s later. Sound travels through seawater at 1 500 m/s.",
           "scenarioAf": "'n Skip gebruik SONAR om die diepte van die see te meet. Dit stuur 'n puls ultraklank af en die weerklank kom 0,6 s later terug. Klank beweeg teen 1 500 m/s deur seewater.",
           "questions": [
             {
@@ -875,7 +875,7 @@
                 "2 500 m"
               ],
               "answer": 1,
-              "explain": "Distance = speed × time = 1 500 × 0.6 = 900 m.",
+              "explain": "Distance = speed × time = 1 500 × 0,6 = 900 m.",
               "explainAf": "Afstand = spoed × tyd = 1 500 × 0,6 = 900 m.",
               "calc": true,
               "working": [

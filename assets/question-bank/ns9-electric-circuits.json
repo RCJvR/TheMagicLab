@@ -97,13 +97,13 @@
       "slot": "combinations",
       "skill": "knowledge",
       "variant": "A",
-      "q": "Two 1.5 V cells connected in series give a total voltage of:",
+      "q": "Two 1,5 V cells connected in series give a total voltage of:",
       "qAf": "Twee 1,5 V-selle in reeks gekoppel gee ’n totale spanning van:",
       "options": [
-        "1.5 V",
+        "1,5 V",
         "3 V",
-        "0.75 V",
-        "2.25 V"
+        "0,75 V",
+        "2,25 V"
       ],
       "optionsAf": [
         "1,5 V",
@@ -112,7 +112,7 @@
         "2,25 V"
       ],
       "answer": 1,
-      "explain": "Voltages add in series: 1.5 + 1.5 = 3 V.",
+      "explain": "Voltages add in series: 1,5 + 1,5 = 3 V.",
       "explainAf": "Spannings tel by mekaar bymekaar in reeks: 1,5 + 1,5 = 3 V."
     },
     {
@@ -149,7 +149,7 @@
         "2 Ω",
         "4 Ω",
         "8 Ω",
-        "0.25 Ω"
+        "0,25 Ω"
       ],
       "optionsAf": [
         "2 Ω",

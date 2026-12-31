@@ -148,6 +148,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 <script defer src="../../../auth.js"></script>
 <script>window.MLLessonPreview = true;</script>
 <script defer src="../../../require-auth.js"></script>
+<script src="/assets/decimal-comma.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
@@ -231,8 +232,8 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     </ul>
     <figure style="margin:16px 0"><svg viewBox="0 0 520 232" role="img" aria-label="Two graphs of the same readings: p against V is a curve, p against 1/V is a straight line through the origin" style="background:#0d1016;border-radius:12px;width:100%;max-width:520px;height:auto;display:block;margin:0 auto" font-family="Cabinet Grotesk,sans-serif"><path d="M50 24 V194 H240" fill="none" stroke="#64748b" stroke-width="1.5"/><path d="M310 24 V194 H500" fill="none" stroke="#64748b" stroke-width="1.5"/><path d="M78.8 40.2 L80.3 47.8 L81.8 54.7 L83.3 60.9 L84.8 66.7 L86.3 71.9 L87.8 76.8 L89.3 81.3 L90.8 85.4 L92.3 89.3 L93.8 92.8 L95.3 96.2 L96.8 99.3 L98.3 102.3 L99.8 105.0 L101.3 107.6 L102.8 110.1 L104.3 112.4 L105.8 114.6 L107.3 116.7 L108.8 118.6 L110.3 120.5 L111.8 122.3 L113.3 124.0 L114.8 125.6 L116.3 127.2 L117.8 128.6 L119.3 130.1 L120.8 131.4 L122.3 132.7 L123.8 134.0 L125.3 135.2 L126.8 136.3 L128.3 137.4 L129.8 138.5 L131.3 139.5 L132.8 140.5 L134.3 141.4 L135.8 142.4 L137.3 143.2 L138.8 144.1 L140.3 144.9 L141.8 145.7 L143.3 146.5 L144.8 147.3 L146.3 148.0 L147.8 148.7 L149.3 149.4 L150.8 150.0 L152.3 150.7 L153.8 151.3 L155.3 151.9 L156.8 152.5 L158.3 153.1 L159.8 153.6 L161.3 154.2 L162.8 154.7 L164.3 155.2 L165.8 155.7 L167.3 156.2 L168.8 156.7 L170.3 157.2 L171.8 157.6 L173.3 158.1 L174.8 158.5 L176.3 158.9 L177.8 159.3 L179.3 159.7 L180.8 160.1 L182.3 160.5 L183.8 160.9 L185.3 161.3 L186.8 161.6 L188.3 162.0 L189.8 162.3 L191.3 162.6 L192.8 163.0 L194.3 163.3 L195.8 163.6 L197.3 163.9 L198.8 164.2 L200.3 164.5 L201.8 164.8 L203.3 165.1 L204.8 165.4 L206.3 165.7 L207.8 165.9 L209.3 166.2 L210.8 166.4 L212.3 166.7 L213.8 167.0 L215.3 167.2 L216.8 167.4 L218.3 167.7 L219.8 167.9 L221.3 168.1 L222.8 168.4 L224.3 168.6 L225.8 168.8 L227.3 169.0 L228.8 169.2" fill="none" stroke="#c084fc" stroke-width="2.4"/><path d="M310.0 194.0 L481.4 46.3" fill="none" stroke="#c084fc" stroke-width="2.4"/><circle cx="80.0" cy="46.3" r="3.6" fill="#e2e8f0"/><circle cx="481.4" cy="46.3" r="3.6" fill="#e2e8f0"/><circle cx="86.0" cy="70.9" r="3.6" fill="#e2e8f0"/><circle cx="452.9" cy="70.9" r="3.6" fill="#e2e8f0"/><circle cx="98.0" cy="101.7" r="3.6" fill="#e2e8f0"/><circle cx="417.1" cy="101.7" r="3.6" fill="#e2e8f0"/><circle cx="122.0" cy="132.5" r="3.6" fill="#e2e8f0"/><circle cx="381.4" cy="132.5" r="3.6" fill="#e2e8f0"/><circle cx="170.0" cy="157.1" r="3.6" fill="#e2e8f0"/><circle cx="352.9" cy="157.1" r="3.6" fill="#e2e8f0"/><circle cx="215.0" cy="167.1" r="3.6" fill="#e2e8f0"/><circle cx="341.2" cy="167.1" r="3.6" fill="#e2e8f0"/><text x="145" y="218" fill="#a3afc2" font-size="13" text-anchor="middle">V (dm³)</text><text x="405" y="218" fill="#a3afc2" font-size="13" text-anchor="middle">1/V (dm⁻³)</text><text x="34" y="109" fill="#a3afc2" font-size="13" text-anchor="middle" transform="rotate(-90 34 109)">p (kPa)</text><text x="294" y="109" fill="#a3afc2" font-size="13" text-anchor="middle" transform="rotate(-90 294 109)">p (kPa)</text><text x="44" y="206" fill="#a3afc2" font-size="13" text-anchor="middle">0</text><text x="304" y="206" fill="#a3afc2" font-size="13" text-anchor="middle">0</text><text x="165" y="62" fill="#e2e8f0" font-size="13" text-anchor="middle">hyperbola</text><text x="366" y="62" fill="#e2e8f0" font-size="13" text-anchor="middle">straight line</text></svg><figcaption style="font-size:13px;color:var(--muted);text-align:center;margin-top:8px">The same readings drawn in two ways.</figcaption></figure>
     <p>The graph of p against V is a curve called a <strong>hyperbola</strong>. A curve does not prove the law. The graph of p against 1/V is a <strong>straight line through the origin</strong>, and that shows p &prop; 1/V.</p>
-    <p><strong data-ex="boyle">Example 1.</strong> A gas occupies 4 dm³ at 100 kPa. It is slowly compressed to 1.6 dm³ at constant temperature. Calculate the new pressure.</p>
-    <div class="formula">p₁V₁ = p₂V₂<br>(100)(4) = p₂(1.6)<br>p₂ = 250 kPa</div>
+    <p><strong data-ex="boyle">Example 1.</strong> A gas occupies 4 dm³ at 100 kPa. It is slowly compressed to 1,6 dm³ at constant temperature. Calculate the new pressure.</p>
+    <div class="formula">p₁V₁ = p₂V₂<br>(100)(4) = p₂(1,6)<br>p₂ = 250 kPa</div>
     <p>The units only need to be the same on both sides. Here p is in kPa and V is in dm³ on both sides.</p>
 
     <h2>Charles's law: volume and temperature</h2>
@@ -243,8 +244,8 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <p>If you draw V against temperature in °C, the line does not go through the origin. Extend it backwards and it reaches zero volume at <strong>&minus;273 °C</strong>. This is <strong>absolute zero</strong>, the lowest possible temperature, where the particles have the least possible kinetic energy. The <strong>kelvin scale</strong> starts there.</p>
     <div class="formula">T (K) = t (°C) + 273</div>
     <p>A real gas never reaches zero volume. It becomes a liquid before that.</p>
-    <p><strong data-ex="charles">Example 2.</strong> A balloon holds 2.4 dm³ of air at 27 °C. Calculate its volume at 127 °C if the pressure is constant.</p>
-    <div class="formula"><span style="display:inline-block">T₁ = 27 + 273 = 300 K</span> &nbsp;&nbsp; <span style="display:inline-block">T₂ = 127 + 273 = 400 K</span><br>V₁/T₁ = V₂/T₂<br>2.4/300 = V₂/400<br>V₂ = 3.2 dm³</div>
+    <p><strong data-ex="charles">Example 2.</strong> A balloon holds 2,4 dm³ of air at 27 °C. Calculate its volume at 127 °C if the pressure is constant.</p>
+    <div class="formula"><span style="display:inline-block">T₁ = 27 + 273 = 300 K</span> &nbsp;&nbsp; <span style="display:inline-block">T₂ = 127 + 273 = 400 K</span><br>V₁/T₁ = V₂/T₂<br>2,4/300 = V₂/400<br>V₂ = 3,2 dm³</div>
     <div class="callout"><strong>Common mistake:</strong> using °C in a gas law. A gas at 40 °C is <em>not</em> twice as hot as a gas at 20 °C. In kelvin that is only 293 K to 313 K. Change to kelvin first, every time.</div>
 
     <h2>Gay-Lussac's law: pressure and temperature</h2>
@@ -252,7 +253,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <div class="formula"><span style="display:inline-block">p &prop; T</span> &nbsp;&nbsp; <span style="display:inline-block">so</span> &nbsp;&nbsp; <span style="display:inline-block">p/T = k</span> &nbsp;&nbsp; <span style="display:inline-block">and</span> &nbsp;&nbsp; <span style="display:inline-block">p₁/T₁ = p₂/T₂</span></div>
     <p><strong>Why it happens:</strong> in a rigid container, faster particles hit the walls harder and more often. The volume cannot grow, so the pressure rises. This is why an aerosol can must never be thrown into a fire.</p>
     <p><strong data-ex="gay">Example 3.</strong> The gas in a sealed steel cylinder has a pressure of 220 kPa at 22 °C. In the sun it warms to 52 °C. Calculate the new pressure.</p>
-    <div class="formula"><span style="display:inline-block">T₁ = 22 + 273 = 295 K</span> &nbsp;&nbsp; <span style="display:inline-block">T₂ = 52 + 273 = 325 K</span><br>p₁/T₁ = p₂/T₂<br>220/295 = p₂/325<br>p₂ = 242.37 kPa</div>
+    <div class="formula"><span style="display:inline-block">T₁ = 22 + 273 = 295 K</span> &nbsp;&nbsp; <span style="display:inline-block">T₂ = 52 + 273 = 325 K</span><br>p₁/T₁ = p₂/T₂<br>220/295 = p₂/325<br>p₂ = 242,37 kPa</div>
 
     <h2>The general gas equation</h2>
     <p>Often pressure, volume and temperature all change. The three laws combine into one equation for a fixed amount of gas:</p>
@@ -263,7 +264,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 
     <h2>The ideal gas equation</h2>
     <p>The value of pV/T depends only on how much gas there is. For <em>n</em> moles it equals <em>nR</em>, where R is the <strong>universal gas constant</strong>:</p>
-    <div class="formula"><span style="display:inline-block">pV = nRT</span> &nbsp;&nbsp; <span style="display:inline-block">R = 8.31 J&middot;K⁻¹&middot;mol⁻¹</span></div>
+    <div class="formula"><span style="display:inline-block">pV = nRT</span> &nbsp;&nbsp; <span style="display:inline-block">R = 8,31 J&middot;K⁻¹&middot;mol⁻¹</span></div>
     <p>With this equation you <strong>must</strong> use SI units:</p>
     <table class="symbols-table">
       <thead><tr><th>Symbol</th><th>Quantity</th><th>SI unit</th><th>How to convert</th></tr></thead>
@@ -275,12 +276,12 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       </tbody>
     </table>
     <p><strong data-ex="idealo2">Example 5.</strong> A 20 dm³ cylinder contains oxygen (O₂) at 500 kPa and 27 °C. Calculate the mass of the oxygen.</p>
-    <div class="formula"><span style="display:inline-block">p = 500 &times; 10³ Pa</span> &nbsp;&nbsp; <span style="display:inline-block">V = 20 &times; 10⁻³ m³</span> &nbsp;&nbsp; <span style="display:inline-block">T = 300 K</span><br>pV = nRT<br>(500 &times; 10³)(20 &times; 10⁻³) = n(8.31)(300)<br>n = 4.01 mol<br>m = nM = (4.01)(32) = 128.32 g</div>
-    <p><strong data-ex="gasx">Example 6.</strong> 1.10 g of an unknown gas occupies 0.600 dm³ at 104 kPa and 27 °C. Calculate its molar mass.</p>
-    <div class="formula">(104 &times; 10³)(0.600 &times; 10⁻³) = n(8.31)(300)<br>n = 0.025 mol<br>M = m/n = 1.10/0.025 = 44 g&middot;mol⁻¹</div>
+    <div class="formula"><span style="display:inline-block">p = 500 &times; 10³ Pa</span> &nbsp;&nbsp; <span style="display:inline-block">V = 20 &times; 10⁻³ m³</span> &nbsp;&nbsp; <span style="display:inline-block">T = 300 K</span><br>pV = nRT<br>(500 &times; 10³)(20 &times; 10⁻³) = n(8,31)(300)<br>n = 4,01 mol<br>m = nM = (4,01)(32) = 128,32 g</div>
+    <p><strong data-ex="gasx">Example 6.</strong> 1,10 g of an unknown gas occupies 0,600 dm³ at 104 kPa and 27 °C. Calculate its molar mass.</p>
+    <div class="formula">(104 &times; 10³)(0,600 &times; 10⁻³) = n(8,31)(300)<br>n = 0,025 mol<br>M = m/n = 1,10/0,025 = 44 g&middot;mol⁻¹</div>
     <p>A molar mass of 44 g&middot;mol⁻¹ fits carbon dioxide (CO₂).</p>
-    <p>At STP (273 K and 101.3 kPa) the equation gives 22.4 dm³ for 1 mol of any ideal gas. That is the molar volume you used in <a href="stoichiometry.html" style="color:#c084fc">quantitative aspects of chemical change</a>.</p>
-    <p>The gradient of p against 1/V equals pV, which equals nRT. 1 kPa·dm³ = 1 J. A gradient of 500 kPa·dm³ at 300 K gives n = 500 ÷ (8.31 × 300) = 0.20 mol. A hotter gas gives a steeper line.</p>
+    <p>At STP (273 K and 101,3 kPa) the equation gives 22,4 dm³ for 1 mol of any ideal gas. That is the molar volume you used in <a href="stoichiometry.html" style="color:#c084fc">quantitative aspects of chemical change</a>.</p>
+    <p>The gradient of p against 1/V equals pV, which equals nRT. 1 kPa·dm³ = 1 J. A gradient of 500 kPa·dm³ at 300 K gives n = 500 ÷ (8,31 × 300) = 0,20 mol. A hotter gas gives a steeper line.</p>
 
     <h2>Which equation do I use?</h2>
     <table class="symbols-table">
@@ -301,9 +302,9 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the exam: temperature and the speed of particles</div>
-      <p>The average kinetic energy of one particle of an ideal gas is E<sub>k</sub> = (3/2)k<sub>B</sub>T, where k<sub>B</sub> = 1.38 &times; 10⁻²³ J&middot;K⁻¹ and T is in kelvin. Two things follow:</p>
+      <p>The average kinetic energy of one particle of an ideal gas is E<sub>k</sub> = (3/2)k<sub>B</sub>T, where k<sub>B</sub> = 1,38 &times; 10⁻²³ J&middot;K⁻¹ and T is in kelvin. Two things follow:</p>
       <ul>
-        <li>If you double the kelvin temperature, you double the average kinetic energy. The speed only increases by &radic;2, about 1.41 times, because E<sub>k</sub> = &frac12;mv².</li>
+        <li>If you double the kelvin temperature, you double the average kinetic energy. The speed only increases by &radic;2, about 1,41 times, because E<sub>k</sub> = &frac12;mv².</li>
         <li>At the same temperature all gases have the same average kinetic energy. Lighter particles therefore move faster. Helium leaks out of a balloon sooner than air does.</li>
       </ul>
     </div>
@@ -341,7 +342,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 <div id="tab-workbook" class="tab-panel">
   <div class="wb-wrap">
     <button class="print-btn" onclick="window.print()">&#x1F5A8; Print Workbook</button>
-    <div class="wb-intro">Answer all questions in your notebook. Write the equation first, change temperatures to kelvin, and show every step. R = 8.31 J·K⁻¹·mol⁻¹.</div>
+    <div class="wb-intro">Answer all questions in your notebook. Write the equation first, change temperatures to kelvin, and show every step. R = 8,31 J·K⁻¹·mol⁻¹.</div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 1 &mdash; Ideal and real gases</div>
@@ -371,14 +372,14 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <div class="wb-qnum">Question 5 &mdash; The general gas equation</div>
       <div class="wb-qtext">A diver lets go of a bubble of air with a volume of 2 cm³. The pressure there is 300 kPa and the water is at 7 °C. At the surface the pressure is 100 kPa and the temperature is 21 °C. Calculate the volume of the bubble just below the surface.<br>
       <em>(4 marks)</em></div>
-    <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">p₁V₁/T₁ = p₂V₂/T₂<br>(300)(2)/280 = (100)V₂/294<br>V₂ = 6.3 cm³</div></details></div>
+    <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">p₁V₁/T₁ = p₂V₂/T₂<br>(300)(2)/280 = (100)V₂/294<br>V₂ = 6,3 cm³</div></details></div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 6 &mdash; The ideal gas equation</div>
-      <div class="wb-qtext">(a) Calculate the volume, in dm³, of 0.5 mol of gas at 120 kPa and 27 °C.<br>(b) 0.96 g of a gas occupies 0.75 dm³ at 100 kPa and 27 °C. Calculate its molar mass.<br>(c) The gas in (b) is a diatomic element. Which gas is it?<br>
+      <div class="wb-qtext">(a) Calculate the volume, in dm³, of 0,5 mol of gas at 120 kPa and 27 °C.<br>(b) 0,96 g of a gas occupies 0,75 dm³ at 100 kPa and 27 °C. Calculate its molar mass.<br>(c) The gas in (b) is a diatomic element. Which gas is it?<br>
       <em>(9 marks)</em></div>
-    <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) (120 × 10³)V = (0.5)(8.31)(300), so V = 0.0104 m³ = 10.4 dm³.<br>(b) (100 × 10³)(0.75 × 10⁻³) = n(8.31)(300), so n = 0.030 mol. M = 0.96/0.030 = 32 g·mol⁻¹.<br>(c) Oxygen, O₂.</div></details></div>
-    <div class="wb-q ml-exam-q"><div class="wb-qnum">Exam-style question · (16 marks)</div><div class="wb-qtext">Learners investigate the relationship between the pressure and the volume of an enclosed gas at 25 °C. They draw a graph of p (in kPa) against 1/V (in dm⁻³). The graph is a straight line through the origin, and it passes through the point (0.5 ; 200).<br>(a) Write down an investigative question for this experiment. (2)<br>(b) State Boyle's law in words. (2)<br>(c) Name TWO variables that must be controlled. (2)<br>(d) Calculate the gradient of the graph. (2)<br>(e) Use the gradient to calculate the number of moles of gas. (4)<br>(f) The learners repeat the experiment at a higher temperature. How does the gradient change? Give a reason. (2)<br>(g) At very high pressures the measured volume of the gas is larger than Boyle's law predicts. Explain why. (2)</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) What is the relationship between the pressure and the volume ✓ of an enclosed gas at constant temperature? ✓<br>(b) The pressure of an enclosed gas is inversely proportional to its volume ✓ at constant temperature. ✓<br>(c) Temperature ✓ and the amount of gas. ✓<br>(d) Gradient = Δp/Δ(1/V) = 200/0.5 ✓ = 400 kPa·dm³ ✓<br>(e) Gradient = pV = nRT ✓. 400 kPa·dm³ = 400 J, so 400 = n(8.31) ✓ (298) ✓ and n = 0.16 mol ✓<br>(f) It increases (the line is steeper) ✓, because the gradient equals nRT and T is larger. ✓<br>(g) The particles are very close together ✓, so the volume of the particles themselves is no longer negligible. ✓</div></details></div>
+    <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) (120 × 10³)V = (0,5)(8,31)(300), so V = 0,0104 m³ = 10,4 dm³.<br>(b) (100 × 10³)(0,75 × 10⁻³) = n(8,31)(300), so n = 0,030 mol. M = 0,96/0,030 = 32 g·mol⁻¹.<br>(c) Oxygen, O₂.</div></details></div>
+    <div class="wb-q ml-exam-q"><div class="wb-qnum">Exam-style question · (16 marks)</div><div class="wb-qtext">Learners investigate the relationship between the pressure and the volume of an enclosed gas at 25 °C. They draw a graph of p (in kPa) against 1/V (in dm⁻³). The graph is a straight line through the origin, and it passes through the point (0,5 ; 200).<br>(a) Write down an investigative question for this experiment. (2)<br>(b) State Boyle's law in words. (2)<br>(c) Name TWO variables that must be controlled. (2)<br>(d) Calculate the gradient of the graph. (2)<br>(e) Use the gradient to calculate the number of moles of gas. (4)<br>(f) The learners repeat the experiment at a higher temperature. How does the gradient change? Give a reason. (2)<br>(g) At very high pressures the measured volume of the gas is larger than Boyle's law predicts. Explain why. (2)</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) What is the relationship between the pressure and the volume ✓ of an enclosed gas at constant temperature? ✓<br>(b) The pressure of an enclosed gas is inversely proportional to its volume ✓ at constant temperature. ✓<br>(c) Temperature ✓ and the amount of gas. ✓<br>(d) Gradient = Δp/Δ(1/V) = 200/0,5 ✓ = 400 kPa·dm³ ✓<br>(e) Gradient = pV = nRT ✓. 400 kPa·dm³ = 400 J, so 400 = n(8,31) ✓ (298) ✓ and n = 0,16 mol ✓<br>(f) It increases (the line is steeper) ✓, because the gradient equals nRT and T is larger. ✓<br>(g) The particles are very close together ✓, so the volume of the particles themselves is no longer negligible. ✓</div></details></div>
   </div>
 </div>
 

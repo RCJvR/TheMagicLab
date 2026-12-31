@@ -187,6 +187,7 @@ select.sim-select option{background:#0d1225;color:var(--text)}
 <script defer src="../../../auth.js"></script>
 <script>window.MLLessonPreview = true;</script>
 <script defer src="../../../require-auth.js"></script>
+<script src="/assets/decimal-comma.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
@@ -290,7 +291,7 @@ select.sim-select option{background:#0d1225;color:var(--text)}
         <br>Strong acids: HCl, HNO₃, H₂SO₄ (first ionisation), HBr, HI, HClO₄</li>
       <li><strong>Weak acid:</strong> partial, reversible ionisation (⇌); an equilibrium is established.
         <br>Ka = [H₃O⁺][A⁻] / [HA] — the larger Ka, the stronger the weak acid.
-        <br>Examples: CH₃COOH (Ka = 1.8 × 10⁻⁵); HF (Ka = 6.8 × 10⁻⁴); H₂CO₃ (Ka₁ = 4.3 × 10⁻⁷)</li>
+        <br>Examples: CH₃COOH (Ka = 1,8 × 10⁻⁵); HF (Ka = 6,8 × 10⁻⁴); H₂CO₃ (Ka₁ = 4,3 × 10⁻⁷)</li>
       <li><strong>Strong base:</strong> complete dissociation in water. NaOH, KOH, Ca(OH)₂, Ba(OH)₂</li>
       <li><strong>Weak base:</strong> partial reaction with water; equilibrium established.
         <br>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻; described by Kb (base dissociation constant)</li>
@@ -305,17 +306,17 @@ select.sim-select option{background:#0d1225;color:var(--text)}
       <li>pH = 7 → neutral solution (at 25°C)</li>
       <li>pH &gt; 7 → basic/alkaline solution</li>
     </ul>
-    <p>The <strong>ion product of water</strong>: Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25°C. This means pH + pOH = 14 always holds at 25°C.</p>
+    <p>The <strong>ion product of water</strong>: Kw = [H₃O⁺][OH⁻] = 1,0 × 10⁻¹⁴ at 25°C. This means pH + pOH = 14 always holds at 25°C.</p>
 
     <p><strong>pH Calculations:</strong></p>
     <ul>
       <li><strong>Strong acid:</strong> [H₃O⁺] = c(acid) (fully ionised); pH = −log(c)<br>
-        Example: 0.01 mol·L⁻¹ HCl → pH = −log(0.01) = 2.0</li>
+        Example: 0,01 mol·L⁻¹ HCl → pH = −log(0,01) = 2,0</li>
       <li><strong>Strong base:</strong> [OH⁻] = c(base); pOH = −log(c); pH = 14 − pOH<br>
-        Example: 0.01 mol·L⁻¹ NaOH → pOH = 2.0 → pH = 12.0</li>
+        Example: 0,01 mol·L⁻¹ NaOH → pOH = 2,0 → pH = 12,0</li>
       <li><strong>Weak acid approximation:</strong> [H₃O⁺] ≈ √(Ka × c) when Ka &lt;&lt; c<br>
-        Example: 0.10 mol·L⁻¹ CH₃COOH, Ka = 1.8 × 10⁻⁵<br>
-        [H⁺] = √(1.8 × 10⁻⁵ × 0.10) = √(1.8 × 10⁻⁶) = 1.34 × 10⁻³ mol·L⁻¹ → pH = 2.87</li>
+        Example: 0,10 mol·L⁻¹ CH₃COOH, Ka = 1,8 × 10⁻⁵<br>
+        [H⁺] = √(1,8 × 10⁻⁵ × 0,10) = √(1,8 × 10⁻⁶) = 1,34 × 10⁻³ mol·L⁻¹ → pH = 2,87</li>
     </ul>
 
     <h2>Neutralisation</h2>
@@ -327,7 +328,7 @@ select.sim-select option{background:#0d1225;color:var(--text)}
     </ul>
     <p>The reaction is <strong>exothermic</strong> — heat is released to the surroundings.</p>
     <p>The <strong>equivalence point</strong> is where the acid and base have reacted in exactly the ratio of the equation. The pH there depends on what is left. If a strong acid is added to a carbonate, weak carbonic acid is left, so the pH is below 7. Methyl orange changes in that range.</p>
-    <p><strong data-ex="titkoh">Example:</strong> 15 cm³ of 0.2 mol·L⁻¹ KOH neutralises 25 cm³ of HNO₃. n(KOH) = 0.003 mol = n(HNO₃), so c = 0.003 ÷ 0.025 = 0.12 mol·L⁻¹.</p>
+    <p><strong data-ex="titkoh">Example:</strong> 15 cm³ of 0,2 mol·L⁻¹ KOH neutralises 25 cm³ of HNO₃. n(KOH) = 0,003 mol = n(HNO₃), so c = 0,003 ÷ 0,025 = 0,12 mol·L⁻¹.</p>
     <p>When a base is added to a strong acid, the pH changes slowly at first because there is still plenty of acid. Near the equivalence point almost none is left, so a few drops change the pH sharply.</p>
 
     <h2>Hydrolysis of Salts</h2>
@@ -360,10 +361,10 @@ select.sim-select option{background:#0d1225;color:var(--text)}
         <tr><th>Indicator</th><th>Acid colour</th><th>pH range</th><th>Base colour</th><th>Best used for</th></tr>
       </thead>
       <tbody>
-        <tr><td>Methyl orange</td><td>Red</td><td>3.1–4.4</td><td>Yellow</td><td>Strong acid / weak base</td></tr>
-        <tr><td>Litmus</td><td>Red</td><td>4.5–8.3</td><td>Blue</td><td>Only qualitative</td></tr>
-        <tr><td>Bromothymol blue</td><td>Yellow</td><td>6.0–7.6</td><td>Blue</td><td>Strong acid / strong base</td></tr>
-        <tr><td>Phenolphthalein</td><td>Colourless</td><td>8.2–10.0</td><td>Pink/magenta</td><td>Weak acid / strong base</td></tr>
+        <tr><td>Methyl orange</td><td>Red</td><td>3,1–4,4</td><td>Yellow</td><td>Strong acid / weak base</td></tr>
+        <tr><td>Litmus</td><td>Red</td><td>4,5–8,3</td><td>Blue</td><td>Only qualitative</td></tr>
+        <tr><td>Bromothymol blue</td><td>Yellow</td><td>6,0–7,6</td><td>Blue</td><td>Strong acid / strong base</td></tr>
+        <tr><td>Phenolphthalein</td><td>Colourless</td><td>8,2–10,0</td><td>Pink/magenta</td><td>Weak acid / strong base</td></tr>
       </tbody>
     </table>
 
@@ -371,7 +372,7 @@ select.sim-select option{background:#0d1225;color:var(--text)}
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Ka, Kb, Buffers &amp; Polyprotic Acids</div>
       <p><strong>Ka and pKa:</strong> pKa = −log(Ka). A smaller pKa means a stronger weak acid. This is analogous to pH but for acid strength.</p>
-      <p><strong>Ka × Kb = Kw:</strong> For any conjugate acid-base pair at 25°C, Ka × Kb = 1.0 × 10⁻¹⁴. This allows you to calculate Kb from Ka (and vice versa) for conjugate pairs.</p>
+      <p><strong>Ka × Kb = Kw:</strong> For any conjugate acid-base pair at 25°C, Ka × Kb = 1,0 × 10⁻¹⁴. This allows you to calculate Kb from Ka (and vice versa) for conjugate pairs.</p>
       <p><strong>Buffer solutions:</strong> A buffer is a mixture of a weak acid (HA) and its conjugate base (A⁻, typically added as a sodium salt such as CH₃COONa) in similar concentrations. Buffers resist pH change when small amounts of acid or base are added:</p>
       <ul>
         <li>Add H⁺: H⁺ + A⁻ → HA (base component reacts) — pH barely changes</li>
@@ -381,8 +382,8 @@ select.sim-select option{background:#0d1225;color:var(--text)}
       <p>When [A⁻] = [HA], pH = pKa. The buffer is most effective within ±1 pH unit of pKa.</p>
       <p><strong>Polyprotic acids</strong> donate H⁺ in steps, with Ka₁ &gt;&gt; Ka₂ &gt;&gt; Ka₃:</p>
       <ul>
-        <li>H₂SO₄: Ka₁ very large (effectively strong), Ka₂ = 1.2 × 10⁻²</li>
-        <li>H₃PO₄: Ka₁ = 7.5 × 10⁻³, Ka₂ = 6.2 × 10⁻⁸, Ka₃ = 4.8 × 10⁻¹³</li>
+        <li>H₂SO₄: Ka₁ very large (effectively strong), Ka₂ = 1,2 × 10⁻²</li>
+        <li>H₃PO₄: Ka₁ = 7,5 × 10⁻³, Ka₂ = 6,2 × 10⁻⁸, Ka₃ = 4,8 × 10⁻¹³</li>
       </ul>
       <p>In practice, only the first ionisation contributes significantly to [H₃O⁺] in dilute solution.</p>
     </div>
@@ -392,7 +393,7 @@ select.sim-select option{background:#0d1225;color:var(--text)}
 
 <!-- ===================== EXPLORE TAB ===================== -->
 <div class="tab-panel" id="panel-explore">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> If you dilute 0.1 mol·dm⁻³ HCl ten times, how much does its pH change? Is it the same for the weak acid CH₃COOH? <strong style="color:#f2f5f9">Then test it:</strong> Open Strength and pH, press Dilute ten times for each acid and compare the pH and the percentage ionised. Then neutralise each acid and watch where the equivalence point lands.</div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> If you dilute 0,1 mol·dm⁻³ HCl ten times, how much does its pH change? Is it the same for the weak acid CH₃COOH? <strong style="color:#f2f5f9">Then test it:</strong> Open Strength and pH, press Dilute ten times for each acid and compare the pH and the percentage ionised. Then neutralise each acid and watch where the equivalence point lands.</div>
   <div id="mlx-root"></div>
   <script src="/assets/explore-kit.js"></script>
   <script src="/assets/explore/acids-bases-gr11.js"></script>
@@ -439,20 +440,20 @@ select.sim-select option{background:#0d1225;color:var(--text)}
     <div class="wb-q">
       <div class="wb-qnum">Question 2</div>
       <div class="wb-qtext">Calculate the pH of the following solutions at 25°C:<br><br>
-        (a) 0.050 mol·L⁻¹ HNO₃ (strong acid)<br>
-        (b) 2.00 × 10⁻³ mol·L⁻¹ NaOH (strong base)<br><br>
+        (a) 0,050 mol·L⁻¹ HNO₃ (strong acid)<br>
+        (b) 2,00 × 10⁻³ mol·L⁻¹ NaOH (strong base)<br><br>
         Show all working.<br>
         <em>[4 marks]</em>
       </div>
-      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) pH = −log(0.050) = 1.30<br>(b) pOH = −log(2.00 × 10⁻³) = 2.70, so pH = 14 − 2.70 = 11.30</div></details>
+      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) pH = −log(0,050) = 1,30<br>(b) pOH = −log(2,00 × 10⁻³) = 2,70, so pH = 14 − 2,70 = 11,30</div></details>
     </div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 3</div>
-      <div class="wb-qtext">Calculate the pH of 0.250 mol·L⁻¹ formic acid (HCOOH), given Ka = 1.77 × 10⁻⁴. Use the approximation [H₃O⁺] ≈ √(Ka × c). Show full working.<br><br>
+      <div class="wb-qtext">Calculate the pH of 0,250 mol·L⁻¹ formic acid (HCOOH), given Ka = 1,77 × 10⁻⁴. Use the approximation [H₃O⁺] ≈ √(Ka × c). Show full working.<br><br>
         <em>[4 marks]</em>
       </div>
-      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">[H₃O⁺] = √(1.77 × 10⁻⁴ × 0.250) = 6.65 × 10⁻³ mol·L⁻¹<br>pH = −log(6.65 × 10⁻³) = 2.18</div></details>
+      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">[H₃O⁺] = √(1,77 × 10⁻⁴ × 0,250) = 6,65 × 10⁻³ mol·L⁻¹<br>pH = −log(6,65 × 10⁻³) = 2,18</div></details>
     </div>
 
     <div class="wb-q">
@@ -470,15 +471,15 @@ select.sim-select option{background:#0d1225;color:var(--text)}
         (b) Which of methyl orange or phenolphthalein would be the better indicator choice, and why.<br><br>
         <em>[4 marks]</em>
       </div>
-      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Carbonic acid, a weak acid, is left at the equivalence point.<br>(b) Methyl orange, because it changes between pH 3.1 and 4.4. Phenolphthalein would change too early.</div></details>
+      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Carbonic acid, a weak acid, is left at the equivalence point.<br>(b) Methyl orange, because it changes between pH 3,1 and 4,4. Phenolphthalein would change too early.</div></details>
     </div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 6 &mdash; Titration Data Table</div>
-      <div class="wb-qtext">25.0 cm³ of HCl(aq) of unknown concentration is titrated with 0.100 mol·L⁻¹ NaOH(aq), added from a burette. The pH of the mixture is recorded after each addition:<br><br>
+      <div class="wb-qtext">25,0 cm³ of HCl(aq) of unknown concentration is titrated with 0,100 mol·L⁻¹ NaOH(aq), added from a burette. The pH of the mixture is recorded after each addition:<br><br>
         <table class="symbols-table" style="margin:10px 0">
           <thead><tr><th>Volume NaOH added (cm³)</th><th>0</th><th>5</th><th>10</th><th>15</th><th>18</th><th>20</th><th>22</th><th>25</th><th>30</th></tr></thead>
-          <tbody><tr><td>pH</td><td>1.1</td><td>1.3</td><td>1.5</td><td>1.9</td><td>2.3</td><td>7.0</td><td>11.6</td><td>12.0</td><td>12.3</td></tr></tbody>
+          <tbody><tr><td>pH</td><td>1,1</td><td>1,3</td><td>1,5</td><td>1,9</td><td>2,3</td><td>7,0</td><td>11,6</td><td>12,0</td><td>12,3</td></tr></tbody>
         </table>
         (a) Using the data table, identify the volume of NaOH at the equivalence point. Explain how you can tell from the pattern of pH values (without needing to sketch the curve).<br>
         (b) Calculate the number of moles of NaOH used at the equivalence point.<br>
@@ -486,7 +487,7 @@ select.sim-select option{background:#0d1225;color:var(--text)}
         (d) Explain why the pH changes only gradually between 0 and 15 cm³, but very sharply between 18 and 22 cm³.<br><br>
         <em>[7 marks]</em>
       </div>
-      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) 20 cm³: the pH is 7.0 and changes fastest around it.<br>(b) n = cV = 0.100 × 0.0200 = 2.00 × 10⁻³ mol<br>(c) The ratio is 1 : 1, so c = 2.00 × 10⁻³ ÷ 0.0250 = 0.0800 mol·L⁻¹<br>(d) At first there is plenty of acid left. Near 20 cm³ almost none is left, so a small volume changes the pH sharply.</div></details>
+      <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) 20 cm³: the pH is 7,0 and changes fastest around it.<br>(b) n = cV = 0,100 × 0,0200 = 2,00 × 10⁻³ mol<br>(c) The ratio is 1 : 1, so c = 2,00 × 10⁻³ ÷ 0,0250 = 0,0800 mol·L⁻¹<br>(d) At first there is plenty of acid left. Near 20 cm³ almost none is left, so a small volume changes the pH sharply.</div></details>
     </div>
     <div class="wb-q ml-exam-q"><div class="wb-qnum">Exam-style question · (15 marks)</div><div class="wb-qtext">Ammonia reacts with water: NH₃(g) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq).<br>(a) Define an acid according to the Brønsted–Lowry theory. (2)<br>(b) Identify the TWO conjugate acid–base pairs in the reaction above. (4)<br>(c) Water is amphoteric (an ampholyte). Explain this, using the reaction above and one other example. (2)<br>(d) Calculate the pH of a 0,01 mol·dm⁻³ solution of hydrochloric acid. (3)<br>(e) Sodium carbonate dissolves in water. Will the solution be acidic, basic or neutral? Explain with a balanced equation. (3)<br>(f) Name a suitable indicator for the titration of a weak acid with a strong base. (1)</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) A proton (H⁺ ion) donor ✓✓<br>(b) NH₄⁺ and NH₃ ✓✓; H₂O and OH⁻ ✓✓ (acid listed first in each pair)<br>(c) Water can act as an acid or a base ✓: here it donates a proton to NH₃ (acid), while with HCl it accepts a proton to form H₃O⁺ (base) ✓<br>(d) HCl is a strong acid and ionises completely, so [H₃O⁺] = 0,01 mol·dm⁻³ ✓; pH = −log[H₃O⁺] ✓ = −log(0,01) = 2 ✓<br>(e) Basic ✓: the carbonate ion undergoes hydrolysis, CO₃²⁻(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + OH⁻(aq) ✓✓, producing OH⁻ ions<br>(f) Phenolphthalein ✓</div></details></div>
   </div>

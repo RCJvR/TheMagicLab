@@ -150,6 +150,7 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
 <script defer src="../../../auth.js"></script>
 <script>window.MLLessonPreview = true;</script>
 <script defer src="../../../require-auth.js"></script>
+<script src="/assets/decimal-comma.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
@@ -220,7 +221,7 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       </tbody>
     </table>
     <div class="callout"><strong>Notation:</strong> Vectors are written in <strong>bold</strong> (e.g. <strong>F</strong>) or with an arrow above the symbol (→F). The magnitude of a vector is written as |<strong>F</strong>| or simply F (not bold).</div>
-    <p><strong>Speed and velocity:</strong> a learner walks 30 m north and then 50 m south in 40 s. The distance is 80 m, so the average speed is 80 ÷ 40 = 2 m·s⁻¹. The displacement is 20 m south, so the average velocity is 20 ÷ 40 = 0.5 m·s⁻¹ south.</p>
+    <p><strong>Speed and velocity:</strong> a learner walks 30 m north and then 50 m south in 40 s. The distance is 80 m, so the average speed is 80 ÷ 40 = 2 m·s⁻¹. The displacement is 20 m south, so the average velocity is 20 ÷ 40 = 0,5 m·s⁻¹ south.</p>
 
     <h2>Vector Diagrams</h2>
     <p>A vector is represented by an arrow. The <strong>length</strong> of the arrow represents its magnitude (drawn to scale) and the <strong>direction</strong> the arrow points represents the vector's direction.</p>
@@ -291,16 +292,16 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
       Aₓ = 5 cos 0° = 5 N; Aᵧ = 5 sin 0° = 0 N<br>
       Bₓ = 4 cos 90° = 0 N; Bᵧ = 4 sin 90° = 4 N<br>
       ΣFₓ = 5 N; ΣFᵧ = 4 N<br>
-      R = √(5² + 4²) = √41 ≈ <strong>6.40 N</strong><br>
-      θ = arctan(4/5) ≈ <strong>38.7° North of East</strong>
+      R = √(5² + 4²) = √41 ≈ <strong>6,40 N</strong><br>
+      θ = arctan(4/5) ≈ <strong>38,7° North of East</strong>
     </div>
     <p><strong data-ex="add150">Example with an angle bigger than 90°:</strong> 5 N at 0° and 8 N at 150°, measured from the positive x-axis.</p>
     <ul>
-      <li>ΣFₓ = 5 + 8 cos 150° = 5 − 6.93 = −1.93 N</li>
-      <li>ΣFᵧ = 0 + 8 sin 150° = 4.00 N</li>
-      <li>R = √(1.93² + 4.00²) = 4.44 N</li>
+      <li>ΣFₓ = 5 + 8 cos 150° = 5 − 6,93 = −1,93 N</li>
+      <li>ΣFᵧ = 0 + 8 sin 150° = 4,00 N</li>
+      <li>R = √(1,93² + 4,00²) = 4,44 N</li>
       <li>x is negative and y is positive, so R lies in the second quadrant.</li>
-      <li>arctan(4.00/1.93) = 64.3°, so the direction is 180° − 64.3° = 115.7° from the positive x-axis.</li>
+      <li>arctan(4,00/1,93) = 64,3°, so the direction is 180° − 64,3° = 115,7° from the positive x-axis.</li>
     </ul>
     <p><strong>Quadrants:</strong> first (x +, y +), second (x −, y +), third (x −, y −), fourth (x +, y −).</p>
 
@@ -337,9 +338,9 @@ input[type=range]{flex:1;accent-color:#60a5fa;cursor:pointer}
 <div class="tab-panel" id="tab-workbook">
   <div class="wb-wrap">
     <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Print Workbook</button>
-    <div class="wb-intro">Complete these questions in your exercise book. Show all working. Include a neat vector diagram where applicable. Use g = 9.8 m·s⁻² unless stated otherwise.</div>
+    <div class="wb-intro">Complete these questions in your exercise book. Show all working. Include a neat vector diagram where applicable. Use g = 9,8 m·s⁻² unless stated otherwise.</div>
 
-    <div class="wb-q"><div class="wb-qnum">Question 1</div><div class="wb-qtext">Classify each of the following as a scalar or a vector, and give the SI unit: (a) 50 km/h North, (b) 200 J, (c) 9.8 m·s⁻² downward, (d) 37°C, (e) 500 N to the left.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Vector — velocity; SI unit m·s⁻¹<br>(b) Scalar — energy; J<br>(c) Vector — acceleration; m·s⁻²<br>(d) Scalar — temperature; SI unit kelvin (K)<br>(e) Vector — force; N</div></details></div>
+    <div class="wb-q"><div class="wb-qnum">Question 1</div><div class="wb-qtext">Classify each of the following as a scalar or a vector, and give the SI unit: (a) 50 km/h North, (b) 200 J, (c) 9,8 m·s⁻² downward, (d) 37°C, (e) 500 N to the left.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Vector — velocity; SI unit m·s⁻¹<br>(b) Scalar — energy; J<br>(c) Vector — acceleration; m·s⁻²<br>(d) Scalar — temperature; SI unit kelvin (K)<br>(e) Vector — force; N</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 2</div><div class="wb-qtext">A cyclist travels 8 km East, then 3 km West, then 5 km East. Draw a vector diagram to scale (1 cm = 2 km). Find the total distance travelled and the resultant displacement (magnitude and direction).</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">Arrows of 4 cm East, 1,5 cm West and 2,5 cm East, head to tail; the resultant arrow from the first tail to the last head is 5 cm. Distance = 8 + 3 + 5 = 16 km; displacement = 10 km East.</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 3</div><div class="wb-qtext">A force of 12 N acts at 30° above the horizontal. Calculate its horizontal and vertical components. Round to two decimal places.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">F<sub>x</sub> = 12 cos 30° = 10,39 N; F<sub>y</sub> = 12 sin 30° = 6,00 N</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 4</div><div class="wb-qtext">Two forces act on an object: <strong>F₁</strong> = 6 N East and <strong>F₂</strong> = 8 N North. Using the component method, find the magnitude and direction of the resultant force. Draw the tail-to-head vector diagram.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">R = √(6² + 8²) = 10 N; θ = tan⁻¹(8/6) = 53,13° north of East. Diagram: 6 N arrow East, then 8 N arrow North from its head; the resultant joins the first tail to the last head.</div></details></div>

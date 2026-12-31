@@ -198,6 +198,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 <script defer src="../../../auth.js"></script>
 <script>window.MLLessonPreview = true;</script>
 <script defer src="../../../require-auth.js"></script>
+<script src="/assets/decimal-comma.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
@@ -249,7 +250,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
   <div class="lesson-body">
 
     <h2>Review: The Mole and Key Formulas</h2>
-    <p>The <strong style="color:#e9d5ff">mole (mol)</strong> is the SI unit for amount of substance. One mole contains about <strong style="color:#e9d5ff">6.022 × 10²³ particles</strong> — this is Avogadro's number (Nₐ). It links the macroscopic world (grams, litres) to the microscopic world (atoms, molecules).</p>
+    <p>The <strong style="color:#e9d5ff">mole (mol)</strong> is the SI unit for amount of substance. One mole contains about <strong style="color:#e9d5ff">6,022 × 10²³ particles</strong> — this is Avogadro's number (Nₐ). It links the macroscopic world (grams, litres) to the microscopic world (atoms, molecules).</p>
 
     <table class="symbols-table">
       <thead>
@@ -272,7 +273,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
         </tr>
         <tr>
           <td>n = V / Vm</td>
-          <td>Vm = 22.4 L·mol⁻¹ at STP (0°C, 101.3 kPa)</td>
+          <td>Vm = 22,4 L·mol⁻¹ at STP (0°C, 101,3 kPa)</td>
           <td>Gas volumes at standard temperature and pressure only</td>
         </tr>
       </tbody>
@@ -294,9 +295,9 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <p>For very low concentrations, perform a <em>serial dilution</em> — dilute a dilution — to reach the desired concentration without large errors.</p>
 
     <div class="callout">
-      <strong>Unit conversion reminder:</strong> 1 L = 1 000 cm³ = 1 000 mL. Titration volumes are usually given in cm³ — divide by 1 000 to get litres before using n = cV. For example, 25.00 cm³ = 0.02500 L.
+      <strong>Unit conversion reminder:</strong> 1 L = 1 000 cm³ = 1 000 mL. Titration volumes are usually given in cm³ — divide by 1 000 to get litres before using n = cV. For example, 25,00 cm³ = 0,02500 L.
     </div>
-    <p><strong data-ex="std">Example:</strong> to make 500 cm³ of 0.2 mol·L⁻¹ KOH you need 0.1 mol, which is 0.1 × 56 = 5.6 g.</p>
+    <p><strong data-ex="std">Example:</strong> to make 500 cm³ of 0,2 mol·L⁻¹ KOH you need 0,1 mol, which is 0,1 × 56 = 5,6 g.</p>
 
     <!-- ─── Titration ─── -->
     <h2>Volumetric Analysis — Titration</h2>
@@ -304,7 +305,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 
     <p><strong style="color:#e9d5ff">Equipment and roles:</strong></p>
     <ul>
-      <li><strong>Burette</strong> — holds the titrant; delivers precise, variable volumes; read to ±0.05 cm³</li>
+      <li><strong>Burette</strong> — holds the titrant; delivers precise, variable volumes; read to ±0,05 cm³</li>
       <li><strong>Pipette</strong> — transfers an exact fixed volume of analyte into the flask</li>
       <li><strong>Conical flask (Erlenmeyer flask)</strong> — reaction vessel; easy to swirl without spilling</li>
       <li><strong>Indicator</strong> — added in drops to detect when the reaction is complete (the endpoint)</li>
@@ -318,7 +319,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <li>4. Fill the burette with titrant and record the initial reading</li>
       <li>5. Add titrant slowly, swirling constantly; slow to a drop at a time near the endpoint</li>
       <li>6. Stop when the colour changes permanently; record the final burette reading</li>
-      <li>7. Titre volume = V<sub>final</sub> − V<sub>initial</sub>; repeat until concordant results (within 0.10 cm³)</li>
+      <li>7. Titre volume = V<sub>final</sub> − V<sub>initial</sub>; repeat until concordant results (within 0,10 cm³)</li>
     </ul>
 
     <p><strong style="color:#e9d5ff">Equivalence point</strong> — the exact stoichiometric point where moles of H⁺ = moles of OH⁻ (or more generally, where the reacting species are in exact stoichiometric ratio). <strong style="color:#e9d5ff">Endpoint</strong> — when the indicator changes colour. These should coincide as closely as possible.</p>
@@ -326,18 +327,18 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <p><strong style="color:#e9d5ff">Indicator selection:</strong></p>
     <ul>
       <li>Strong acid + strong base: equivalence pH = 7; bromothymol blue, phenolphthalein or methyl orange are all acceptable</li>
-      <li>Strong base + weak acid: equivalence pH &gt; 7; use <strong>phenolphthalein</strong> (changes pH 8.2–10.0)</li>
-      <li>Strong acid + weak base: equivalence pH &lt; 7; use <strong>methyl orange</strong> (changes pH 3.1–4.4)</li>
+      <li>Strong base + weak acid: equivalence pH &gt; 7; use <strong>phenolphthalein</strong> (changes pH 8,2–10,0)</li>
+      <li>Strong acid + weak base: equivalence pH &lt; 7; use <strong>methyl orange</strong> (changes pH 3,1–4,4)</li>
     </ul>
 
     <div class="callout">
       <strong data-ex="titnaoh">Worked Example — Finding concentration by titration:</strong><br><br>
-      25.00 cm³ of HCl(aq) is titrated with 0.100 mol·L⁻¹ NaOH(aq). 22.50 cm³ of NaOH was needed to reach the endpoint.<br><br>
-      <strong>Step 1:</strong> n(NaOH) = c × V = 0.100 × 0.02250 = <strong>2.25 × 10⁻³ mol</strong><br>
-      <strong>Step 2:</strong> HCl + NaOH → NaCl + H₂O; mole ratio 1:1 → n(HCl) = 2.25 × 10⁻³ mol<br>
-      <strong>Step 3:</strong> c(HCl) = n / V = 2.25 × 10⁻³ / 0.02500 = <strong>0.0900 mol·L⁻¹</strong>
+      25,00 cm³ of HCl(aq) is titrated with 0,100 mol·L⁻¹ NaOH(aq). 22,50 cm³ of NaOH was needed to reach the endpoint.<br><br>
+      <strong>Step 1:</strong> n(NaOH) = c × V = 0,100 × 0,02250 = <strong>2,25 × 10⁻³ mol</strong><br>
+      <strong>Step 2:</strong> HCl + NaOH → NaCl + H₂O; mole ratio 1:1 → n(HCl) = 2,25 × 10⁻³ mol<br>
+      <strong>Step 3:</strong> c(HCl) = n / V = 2,25 × 10⁻³ / 0,02500 = <strong>0,0900 mol·L⁻¹</strong>
     </div>
-    <p><strong data-ex="titba">Example:</strong> Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O. 20 cm³ of 0.25 mol·L⁻¹ HCl neutralises 25 cm³ of Ba(OH)₂. n(HCl) = 0.005 mol, so there was 0.0025 mol Ba(OH)₂. In 25 cm³ that is 0.1 mol·L⁻¹.</p>
+    <p><strong data-ex="titba">Example:</strong> Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O. 20 cm³ of 0,25 mol·L⁻¹ HCl neutralises 25 cm³ of Ba(OH)₂. n(HCl) = 0,005 mol, so there was 0,0025 mol Ba(OH)₂. In 25 cm³ that is 0,1 mol·L⁻¹.</p>
     <p>The first titration is a rough one. The acid is added quickly and usually goes past the endpoint, so leave it out of the average.</p>
 
     <!-- ─── Back Titration ─── -->
@@ -352,9 +353,9 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <strong>Step 2:</strong> Titrate the excess HCl with standardised NaOH; find n(excess HCl).<br><br>
       <strong>Step 3:</strong> n(HCl reacted with CaCO₃) = n(HCl total) − n(excess HCl)<br><br>
       <strong>Step 4:</strong> From the equation, n(CaCO₃) = ½ × n(HCl reacted)<br><br>
-      <strong>Step 5:</strong> mass(CaCO₃) = n × 100.09 g·mol⁻¹; %purity = mass(CaCO₃)/mass(sample) × 100
+      <strong>Step 5:</strong> mass(CaCO₃) = n × 100,09 g·mol⁻¹; %purity = mass(CaCO₃)/mass(sample) × 100
     </div>
-    <p><strong data-ex="back">Example:</strong> 2.50 g of limestone is added to 0.060 mol HCl. The leftover acid needs 0.020 mol NaOH. So 0.040 mol HCl reacted with 0.020 mol CaCO₃, which is 2.00 g. Purity = 2.00 ÷ 2.50 × 100 = 80%.</p>
+    <p><strong data-ex="back">Example:</strong> 2,50 g of limestone is added to 0,060 mol HCl. The leftover acid needs 0,020 mol NaOH. So 0,040 mol HCl reacted with 0,020 mol CaCO₃, which is 2,00 g. Purity = 2,00 ÷ 2,50 × 100 = 80%.</p>
 
     <!-- ─── Gravimetric ─── -->
     <h2>Gravimetric Analysis</h2>
@@ -369,15 +370,15 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <div class="callout">
       <strong data-ex="precip">Example:</strong> To determine sulfate (SO₄²⁻) in a solution, add excess BaCl₂:<br>
       Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) ↓<br>
-      Weigh the dried BaSO₄ precipitate. Since the ratio is 1:1, n(SO₄²⁻) = n(BaSO₄) = mass(BaSO₄) / 233.4 g·mol⁻¹
+      Weigh the dried BaSO₄ precipitate. Since the ratio is 1:1, n(SO₄²⁻) = n(BaSO₄) = mass(BaSO₄) / 233,4 g·mol⁻¹
     </div>
-    <p><strong data-ex="baso4">Example:</strong> 0.466 g of BaSO₄ is 0.466 ÷ 233.4 = 0.0020 mol, so there was 0.0020 mol of sulfate, or 0.0020 × 96 = 0.19 g.</p>
+    <p><strong data-ex="baso4">Example:</strong> 0,466 g of BaSO₄ is 0,466 ÷ 233,4 = 0,0020 mol, so there was 0,0020 mol of sulfate, or 0,0020 × 96 = 0,19 g.</p>
 
     <!-- ─── Gas Stoichiometry ─── -->
     <h2>Gas Stoichiometry</h2>
-    <p>At STP (0°C = 273.15 K, 101.325 kPa), one mole of any ideal gas occupies <strong style="color:#e9d5ff">22.4 L·mol⁻¹</strong> (the molar volume, V<sub>m</sub>). For non-STP conditions, use the <strong style="color:#e9d5ff">Ideal Gas Law</strong>:</p>
+    <p>At STP (0°C = 273,15 K, 101,325 kPa), one mole of any ideal gas occupies <strong style="color:#e9d5ff">22,4 L·mol⁻¹</strong> (the molar volume, V<sub>m</sub>). For non-STP conditions, use the <strong style="color:#e9d5ff">Ideal Gas Law</strong>:</p>
 
-    <div class="formula">PV = nRT &nbsp;&nbsp;&nbsp; R = 8.314 J·mol⁻¹·K⁻¹ &nbsp;&nbsp;&nbsp; T(K) = T(°C) + 273</div>
+    <div class="formula">PV = nRT &nbsp;&nbsp;&nbsp; R = 8,314 J·mol⁻¹·K⁻¹ &nbsp;&nbsp;&nbsp; T(K) = T(°C) + 273</div>
     <p>The lesson on <a href="ideal-gases.html" style="color:#e9d5ff">ideal gases</a> explains where this equation comes from.</p>
 
     <p>Rearrangements:</p>
@@ -390,9 +391,9 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <div class="callout">
       <strong>IMPORTANT unit requirements for PV = nRT:</strong><br>
       P must be in <strong>Pascal (Pa)</strong>: 1 kPa = 1 000 Pa; 1 atm = 101 325 Pa<br>
-      V must be in <strong>cubic metres (m³)</strong>: 1 L = 0.001 m³ = 1 × 10⁻³ m³<br>
+      V must be in <strong>cubic metres (m³)</strong>: 1 L = 0,001 m³ = 1 × 10⁻³ m³<br>
       T must be in <strong>Kelvin (K)</strong>: T(K) = T(°C) + 273<br>
-      n in mol, R = 8.314 J·mol⁻¹·K⁻¹ (= Pa·m³·mol⁻¹·K⁻¹)
+      n in mol, R = 8,314 J·mol⁻¹·K⁻¹ (= Pa·m³·mol⁻¹·K⁻¹)
     </div>
 
     <p>For a fixed amount of gas changing conditions, use the <strong style="color:#e9d5ff">Combined Gas Law</strong>:</p>
@@ -400,14 +401,14 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 
     <div class="callout">
       <strong data-ex="gasprod">Worked Example — Gas produced in a reaction:</strong><br><br>
-      2.50 g of CaCO₃ is heated: CaCO₃(s) → CaO(s) + CO₂(g)<br>
-      What volume of CO₂ is produced at 25°C and 100 kPa? (M(CaCO₃) = 100.09 g·mol⁻¹)<br><br>
-      <strong>Step 1:</strong> n(CaCO₃) = 2.50 / 100.09 = 0.02498 mol<br>
-      <strong>Step 2:</strong> Mole ratio 1:1 → n(CO₂) = 0.02498 mol<br>
+      2,50 g of CaCO₃ is heated: CaCO₃(s) → CaO(s) + CO₂(g)<br>
+      What volume of CO₂ is produced at 25°C and 100 kPa? (M(CaCO₃) = 100,09 g·mol⁻¹)<br><br>
+      <strong>Step 1:</strong> n(CaCO₃) = 2,50 / 100,09 = 0,02498 mol<br>
+      <strong>Step 2:</strong> Mole ratio 1:1 → n(CO₂) = 0,02498 mol<br>
       <strong>Step 3:</strong> Convert: T = 25 + 273 = 298 K; P = 100 000 Pa<br>
-      <strong>Step 4:</strong> V = nRT / P = (0.02498 × 8.314 × 298) / 100 000 = 6.19 × 10⁻⁴ m³ = <strong>0.619 L</strong>
+      <strong>Step 4:</strong> V = nRT / P = (0,02498 × 8,314 × 298) / 100 000 = 6,19 × 10⁻⁴ m³ = <strong>0,619 L</strong>
     </div>
-    <p><strong data-ex="stp">Example:</strong> 0.2 mol of any gas at STP fills 0.2 × 22.4 = 4.48 L (4.48 dm³).</p>
+    <p><strong data-ex="stp">Example:</strong> 0,2 mol of any gas at STP fills 0,2 × 22,4 = 4,48 L (4,48 dm³).</p>
 
     <!-- ─── Percentage Purity ─── -->
     <h2>Percentage Purity</h2>
@@ -436,7 +437,7 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
      EXPLORE TAB
 ════════════════════════════════════════════════════════ -->
 <div id="tab-explore" class="tab-panel">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> What volume of 0.100 mol·L⁻¹ NaOH will neutralise 25.00 cm³ of 0.0900 mol·L⁻¹ HCl? And where will the pH change fastest? <strong style="color:#f2f5f9">Then test it:</strong> Add NaOH in small amounts, watch the amounts table and the pH, and stop when the indicator turns pink.</div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> What volume of 0,100 mol·L⁻¹ NaOH will neutralise 25,00 cm³ of 0,0900 mol·L⁻¹ HCl? And where will the pH change fastest? <strong style="color:#f2f5f9">Then test it:</strong> Add NaOH in small amounts, watch the amounts table and the pH, and stop when the indicator turns pink.</div>
   <div id="mlx-root"></div>
   <script src="/assets/explore-kit.js"></script>
   <script src="/assets/explore/stoich-gr11.js"></script>
@@ -459,66 +460,66 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
     <!-- Q1 -->
     <div class="q-card" id="qcard-1">
       <div class="q-num">Question 1 — NSC</div>
-      <div class="q-text">25.00 cm³ of 0.200 mol·L⁻¹ HCl is titrated with 0.100 mol·L⁻¹ NaOH. What volume of NaOH is needed to reach the equivalence point?</div>
+      <div class="q-text">25,00 cm³ of 0,200 mol·L⁻¹ HCl is titrated with 0,100 mol·L⁻¹ NaOH. What volume of NaOH is needed to reach the equivalence point?</div>
       <div class="mc-options" id="mc-1">
-        <button class="mc-opt" onclick="answer(1,'A','C')"><span class="opt-letter">A</span>12.50 cm³</button>
-        <button class="mc-opt" onclick="answer(1,'B','C')"><span class="opt-letter">B</span>25.00 cm³</button>
-        <button class="mc-opt" onclick="answer(1,'C','C')"><span class="opt-letter">C</span>50.00 cm³</button>
-        <button class="mc-opt" onclick="answer(1,'D','C')"><span class="opt-letter">D</span>100.0 cm³</button>
+        <button class="mc-opt" onclick="answer(1,'A','C')"><span class="opt-letter">A</span>12,50 cm³</button>
+        <button class="mc-opt" onclick="answer(1,'B','C')"><span class="opt-letter">B</span>25,00 cm³</button>
+        <button class="mc-opt" onclick="answer(1,'C','C')"><span class="opt-letter">C</span>50,00 cm³</button>
+        <button class="mc-opt" onclick="answer(1,'D','C')"><span class="opt-letter">D</span>100,0 cm³</button>
       </div>
-      <div class="feedback" id="fb-1">n(HCl) = 0.200 × 0.02500 = 5.00 × 10⁻³ mol. Mole ratio 1:1. n(NaOH) needed = 5.00 × 10⁻³ mol. V = n/c = 5.00 × 10⁻³ / 0.100 = 0.0500 L = <strong>50.00 cm³</strong>.</div>
+      <div class="feedback" id="fb-1">n(HCl) = 0,200 × 0,02500 = 5,00 × 10⁻³ mol. Mole ratio 1:1. n(NaOH) needed = 5,00 × 10⁻³ mol. V = n/c = 5,00 × 10⁻³ / 0,100 = 0,0500 L = <strong>50,00 cm³</strong>.</div>
     </div>
 
     <!-- Q2 -->
     <div class="q-card" id="qcard-2">
       <div class="q-num">Question 2 — NSC</div>
-      <div class="q-text">In a back titration, excess HCl is used to dissolve a CaCO₃ sample (molar mass 100 g·mol⁻¹). The excess HCl requires 18.00 cm³ of 0.500 mol·L⁻¹ NaOH to neutralise. If 40.00 cm³ of 0.500 mol·L⁻¹ HCl was originally added, what is n(CaCO₃)?</div>
+      <div class="q-text">In a back titration, excess HCl is used to dissolve a CaCO₃ sample (molar mass 100 g·mol⁻¹). The excess HCl requires 18,00 cm³ of 0,500 mol·L⁻¹ NaOH to neutralise. If 40,00 cm³ of 0,500 mol·L⁻¹ HCl was originally added, what is n(CaCO₃)?</div>
       <div class="mc-options" id="mc-2">
-        <button class="mc-opt" onclick="answer(2,'A','B')"><span class="opt-letter">A</span>0.005 mol</button>
-        <button class="mc-opt" onclick="answer(2,'B','B')"><span class="opt-letter">B</span>0.0055 mol</button>
-        <button class="mc-opt" onclick="answer(2,'C','B')"><span class="opt-letter">C</span>0.011 mol</button>
-        <button class="mc-opt" onclick="answer(2,'D','B')"><span class="opt-letter">D</span>0.020 mol</button>
+        <button class="mc-opt" onclick="answer(2,'A','B')"><span class="opt-letter">A</span>0,005 mol</button>
+        <button class="mc-opt" onclick="answer(2,'B','B')"><span class="opt-letter">B</span>0,0055 mol</button>
+        <button class="mc-opt" onclick="answer(2,'C','B')"><span class="opt-letter">C</span>0,011 mol</button>
+        <button class="mc-opt" onclick="answer(2,'D','B')"><span class="opt-letter">D</span>0,020 mol</button>
       </div>
-      <div class="feedback" id="fb-2">n(HCl total) = 0.500 × 0.040 = 0.020 mol. n(excess HCl) = 0.500 × 0.018 = 0.009 mol. n(HCl reacted with CaCO₃) = 0.020 − 0.009 = 0.011 mol. Since CaCO₃ + 2HCl → …, n(CaCO₃) = 0.011/2 = <strong>0.0055 mol</strong>.</div>
+      <div class="feedback" id="fb-2">n(HCl total) = 0,500 × 0,040 = 0,020 mol. n(excess HCl) = 0,500 × 0,018 = 0,009 mol. n(HCl reacted with CaCO₃) = 0,020 − 0,009 = 0,011 mol. Since CaCO₃ + 2HCl → …, n(CaCO₃) = 0,011/2 = <strong>0,0055 mol</strong>.</div>
     </div>
 
     <!-- Q3 -->
     <div class="q-card" id="qcard-3">
       <div class="q-num">Question 3 — NSC</div>
-      <div class="q-text">A gas occupies 2.00 L at 300 K and 150 kPa. How many moles of gas are present? (R = 8.314 J·mol⁻¹·K⁻¹)</div>
+      <div class="q-text">A gas occupies 2,00 L at 300 K and 150 kPa. How many moles of gas are present? (R = 8,314 J·mol⁻¹·K⁻¹)</div>
       <div class="mc-options" id="mc-3">
-        <button class="mc-opt" onclick="answer(3,'A','A')"><span class="opt-letter">A</span>0.120 mol</button>
-        <button class="mc-opt" onclick="answer(3,'B','A')"><span class="opt-letter">B</span>1.20 mol</button>
-        <button class="mc-opt" onclick="answer(3,'C','A')"><span class="opt-letter">C</span>0.0120 mol</button>
-        <button class="mc-opt" onclick="answer(3,'D','A')"><span class="opt-letter">D</span>12.0 mol</button>
+        <button class="mc-opt" onclick="answer(3,'A','A')"><span class="opt-letter">A</span>0,120 mol</button>
+        <button class="mc-opt" onclick="answer(3,'B','A')"><span class="opt-letter">B</span>1,20 mol</button>
+        <button class="mc-opt" onclick="answer(3,'C','A')"><span class="opt-letter">C</span>0,0120 mol</button>
+        <button class="mc-opt" onclick="answer(3,'D','A')"><span class="opt-letter">D</span>12,0 mol</button>
       </div>
-      <div class="feedback" id="fb-3">PV = nRT → n = PV/RT = (150 000 × 0.002) / (8.314 × 300) = 300 / 2494.2 = <strong>0.120 mol</strong>. Remember: P in Pa (150 kPa = 150 000 Pa), V in m³ (2.00 L = 0.002 m³).</div>
+      <div class="feedback" id="fb-3">PV = nRT → n = PV/RT = (150 000 × 0,002) / (8,314 × 300) = 300 / 2494,2 = <strong>0,120 mol</strong>. Remember: P in Pa (150 kPa = 150 000 Pa), V in m³ (2,00 L = 0,002 m³).</div>
     </div>
 
     <!-- Q4 -->
     <div class="q-card" id="qcard-4">
       <div class="q-num">Question 4 — NSC</div>
-      <div class="q-text">A sample of impure iron ore contains 3.00 g of Fe₂O₃ in 5.00 g total. What is the percentage purity? (M(Fe₂O₃) = 160 g·mol⁻¹)</div>
+      <div class="q-text">A sample of impure iron ore contains 3,00 g of Fe₂O₃ in 5,00 g total. What is the percentage purity? (M(Fe₂O₃) = 160 g·mol⁻¹)</div>
       <div class="mc-options" id="mc-4">
-        <button class="mc-opt" onclick="answer(4,'A','A')"><span class="opt-letter">A</span>60.0%</button>
-        <button class="mc-opt" onclick="answer(4,'B','A')"><span class="opt-letter">B</span>30.0%</button>
-        <button class="mc-opt" onclick="answer(4,'C','A')"><span class="opt-letter">C</span>53.3%</button>
-        <button class="mc-opt" onclick="answer(4,'D','A')"><span class="opt-letter">D</span>6.00%</button>
+        <button class="mc-opt" onclick="answer(4,'A','A')"><span class="opt-letter">A</span>60,0%</button>
+        <button class="mc-opt" onclick="answer(4,'B','A')"><span class="opt-letter">B</span>30,0%</button>
+        <button class="mc-opt" onclick="answer(4,'C','A')"><span class="opt-letter">C</span>53,3%</button>
+        <button class="mc-opt" onclick="answer(4,'D','A')"><span class="opt-letter">D</span>6,00%</button>
       </div>
-      <div class="feedback" id="fb-4">%purity = (3.00/5.00) × 100 = <strong>60.0%</strong>. No molar mass calculation is needed here — percentage purity by mass is simply mass of pure compound ÷ total mass × 100.</div>
+      <div class="feedback" id="fb-4">%purity = (3,00/5,00) × 100 = <strong>60,0%</strong>. No molar mass calculation is needed here — percentage purity by mass is simply mass of pure compound ÷ total mass × 100.</div>
     </div>
 
     <!-- Q5 -->
     <div class="q-card" id="qcard-5">
       <div class="q-num">Question 5 — NSC</div>
-      <div class="q-text">In a gravimetric analysis, BaSO₄ precipitate (M = 233.4 g·mol⁻¹) weighing 0.4668 g is obtained. How many moles of SO₄²⁻ were in the original solution?</div>
+      <div class="q-text">In a gravimetric analysis, BaSO₄ precipitate (M = 233,4 g·mol⁻¹) weighing 0,4668 g is obtained. How many moles of SO₄²⁻ were in the original solution?</div>
       <div class="mc-options" id="mc-5">
-        <button class="mc-opt" onclick="answer(5,'A','B')"><span class="opt-letter">A</span>1.00 × 10⁻³ mol</button>
-        <button class="mc-opt" onclick="answer(5,'B','B')"><span class="opt-letter">B</span>2.00 × 10⁻³ mol</button>
-        <button class="mc-opt" onclick="answer(5,'C','B')"><span class="opt-letter">C</span>0.0100 mol</button>
-        <button class="mc-opt" onclick="answer(5,'D','B')"><span class="opt-letter">D</span>0.233 mol</button>
+        <button class="mc-opt" onclick="answer(5,'A','B')"><span class="opt-letter">A</span>1,00 × 10⁻³ mol</button>
+        <button class="mc-opt" onclick="answer(5,'B','B')"><span class="opt-letter">B</span>2,00 × 10⁻³ mol</button>
+        <button class="mc-opt" onclick="answer(5,'C','B')"><span class="opt-letter">C</span>0,0100 mol</button>
+        <button class="mc-opt" onclick="answer(5,'D','B')"><span class="opt-letter">D</span>0,233 mol</button>
       </div>
-      <div class="feedback" id="fb-5">n(BaSO₄) = 0.4668/233.4 = <strong>2.00 × 10⁻³ mol</strong>. Stoichiometry: Ba²⁺ + SO₄²⁻ → BaSO₄ (1:1 ratio), so n(SO₄²⁻) = n(BaSO₄) = 2.00 × 10⁻³ mol.</div>
+      <div class="feedback" id="fb-5">n(BaSO₄) = 0,4668/233,4 = <strong>2,00 × 10⁻³ mol</strong>. Stoichiometry: Ba²⁺ + SO₄²⁻ → BaSO₄ (1:1 ratio), so n(SO₄²⁻) = n(BaSO₄) = 2,00 × 10⁻³ mol.</div>
     </div>
 
     <!-- Q6 -->
@@ -526,38 +527,38 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <div class="q-num">Question 6 — NSC</div>
       <div class="q-text">Which indicator is most suitable for a titration between a strong acid and a weak base (where the equivalence point is at pH ≈ 5)?</div>
       <div class="mc-options" id="mc-6">
-        <button class="mc-opt" onclick="answer(6,'A','C')"><span class="opt-letter">A</span>Phenolphthalein (pH range 8.2–10.0)</button>
-        <button class="mc-opt" onclick="answer(6,'B','C')"><span class="opt-letter">B</span>Litmus (pH range 4.5–8.3)</button>
-        <button class="mc-opt" onclick="answer(6,'C','C')"><span class="opt-letter">C</span>Methyl orange (pH range 3.1–4.4)</button>
-        <button class="mc-opt" onclick="answer(6,'D','C')"><span class="opt-letter">D</span>Bromothymol blue (pH range 6.0–7.6)</button>
+        <button class="mc-opt" onclick="answer(6,'A','C')"><span class="opt-letter">A</span>Phenolphthalein (pH range 8,2–10,0)</button>
+        <button class="mc-opt" onclick="answer(6,'B','C')"><span class="opt-letter">B</span>Litmus (pH range 4,5–8,3)</button>
+        <button class="mc-opt" onclick="answer(6,'C','C')"><span class="opt-letter">C</span>Methyl orange (pH range 3,1–4,4)</button>
+        <button class="mc-opt" onclick="answer(6,'D','C')"><span class="opt-letter">D</span>Bromothymol blue (pH range 6,0–7,6)</button>
       </div>
-      <div class="feedback" id="fb-6">A strong acid and a weak base give an acidic solution at the equivalence point (pH &lt; 7). The pH drops sharply from about 7 to 3, so the indicator must change colour in that acidic region. <strong>Methyl orange (pH 3.1–4.4)</strong> does. Phenolphthalein and bromothymol blue change before the equivalence point is reached, and the range of litmus is too wide for a sharp end point.</div>
+      <div class="feedback" id="fb-6">A strong acid and a weak base give an acidic solution at the equivalence point (pH &lt; 7). The pH drops sharply from about 7 to 3, so the indicator must change colour in that acidic region. <strong>Methyl orange (pH 3,1–4,4)</strong> does. Phenolphthalein and bromothymol blue change before the equivalence point is reached, and the range of litmus is too wide for a sharp end point.</div>
     </div>
 
     <!-- Q9 -->
     <div class="q-card" id="qcard-9">
       <div class="q-num">Question 7 — NSC</div>
-      <div class="q-text">In the thermite reaction 2Al(s) + Fe₂O₃(s) → Al₂O₃(s) + 2Fe(l), 54.0 g of Al is reacted with 96.0 g of Fe₂O₃. (M(Al) = 27 g·mol⁻¹, M(Fe₂O₃) = 160 g·mol⁻¹, M(Fe) = 55.8 g·mol⁻¹) What mass of Fe is produced?</div>
+      <div class="q-text">In the thermite reaction 2Al(s) + Fe₂O₃(s) → Al₂O₃(s) + 2Fe(l), 54,0 g of Al is reacted with 96,0 g of Fe₂O₃. (M(Al) = 27 g·mol⁻¹, M(Fe₂O₃) = 160 g·mol⁻¹, M(Fe) = 55,8 g·mol⁻¹) What mass of Fe is produced?</div>
       <div class="mc-options" id="mc-9">
-        <button class="mc-opt" onclick="answer(9,'A','A')"><span class="opt-letter">A</span>67.0 g</button>
-        <button class="mc-opt" onclick="answer(9,'B','A')"><span class="opt-letter">B</span>111.6 g</button>
-        <button class="mc-opt" onclick="answer(9,'C','A')"><span class="opt-letter">C</span>33.5 g</button>
+        <button class="mc-opt" onclick="answer(9,'A','A')"><span class="opt-letter">A</span>67,0 g</button>
+        <button class="mc-opt" onclick="answer(9,'B','A')"><span class="opt-letter">B</span>111,6 g</button>
+        <button class="mc-opt" onclick="answer(9,'C','A')"><span class="opt-letter">C</span>33,5 g</button>
         <button class="mc-opt" onclick="answer(9,'D','A')"><span class="opt-letter">D</span>192 g</button>
       </div>
-      <div class="feedback" id="fb-9">n(Al) = 54.0/27 = 2.00 mol. n(Fe₂O₃) = 96.0/160 = 0.600 mol. The equation requires 2 mol Al per 1 mol Fe₂O₃, so 0.600 mol Fe₂O₃ would need only 1.200 mol Al — we have 2.00 mol Al available (excess), so <strong>Fe₂O₃ is the limiting reagent</strong>. Using the 1:2 ratio of Fe₂O₃:Fe, n(Fe) = 2 × 0.600 = 1.200 mol. Mass = 1.200 × 55.8 = <strong>67.0 g</strong>. (Wrongly assuming Al is limiting gives 111.6 g; forgetting the 1:2 ratio gives 33.5 g.)</div>
+      <div class="feedback" id="fb-9">n(Al) = 54,0/27 = 2,00 mol. n(Fe₂O₃) = 96,0/160 = 0,600 mol. The equation requires 2 mol Al per 1 mol Fe₂O₃, so 0,600 mol Fe₂O₃ would need only 1,200 mol Al — we have 2,00 mol Al available (excess), so <strong>Fe₂O₃ is the limiting reagent</strong>. Using the 1:2 ratio of Fe₂O₃:Fe, n(Fe) = 2 × 0,600 = 1,200 mol. Mass = 1,200 × 55,8 = <strong>67,0 g</strong>. (Wrongly assuming Al is limiting gives 111,6 g; forgetting the 1:2 ratio gives 33,5 g.)</div>
     </div>
 
     <!-- Q10 -->
     <div class="q-card" id="qcard-10">
       <div class="q-num">Question 8 — NSC</div>
-      <div class="q-text">In the Haber process: N₂(g) + 3H₂(g) → 2NH₃(g). 28.0 g of N₂ reacts with excess H₂. Only 28.9 g of NH₃ is actually obtained. What is the percentage yield? (M(N₂) = 28 g·mol⁻¹, M(NH₃) = 17 g·mol⁻¹)</div>
+      <div class="q-text">In the Haber process: N₂(g) + 3H₂(g) → 2NH₃(g). 28,0 g of N₂ reacts with excess H₂. Only 28,9 g of NH₃ is actually obtained. What is the percentage yield? (M(N₂) = 28 g·mol⁻¹, M(NH₃) = 17 g·mol⁻¹)</div>
       <div class="mc-options" id="mc-10">
-        <button class="mc-opt" onclick="answer(10,'A','A')"><span class="opt-letter">A</span>85.0%</button>
-        <button class="mc-opt" onclick="answer(10,'B','A')"><span class="opt-letter">B</span>56.7%</button>
+        <button class="mc-opt" onclick="answer(10,'A','A')"><span class="opt-letter">A</span>85,0%</button>
+        <button class="mc-opt" onclick="answer(10,'B','A')"><span class="opt-letter">B</span>56,7%</button>
         <button class="mc-opt" onclick="answer(10,'C','A')"><span class="opt-letter">C</span>100%</button>
-        <button class="mc-opt" onclick="answer(10,'D','A')"><span class="opt-letter">D</span>42.5%</button>
+        <button class="mc-opt" onclick="answer(10,'D','A')"><span class="opt-letter">D</span>42,5%</button>
       </div>
-      <div class="feedback" id="fb-10">n(N₂) = 28.0/28 = 1.00 mol. The mole ratio N₂:NH₃ = 1:2, so the theoretical n(NH₃) = 2.00 mol, giving a theoretical mass = 2.00 × 17 = 34.0 g. Percentage yield = (actual/theoretical) × 100 = (28.9/34.0) × 100 = <strong>85.0%</strong>. Percentage yield always compares the actual mass obtained to the theoretical maximum calculated from the limiting reagent — since H₂ is in excess here, N₂ determines the theoretical yield.</div>
+      <div class="feedback" id="fb-10">n(N₂) = 28,0/28 = 1,00 mol. The mole ratio N₂:NH₃ = 1:2, so the theoretical n(NH₃) = 2,00 mol, giving a theoretical mass = 2,00 × 17 = 34,0 g. Percentage yield = (actual/theoretical) × 100 = (28,9/34,0) × 100 = <strong>85,0%</strong>. Percentage yield always compares the actual mass obtained to the theoretical maximum calculated from the limiting reagent — since H₂ is in excess here, N₂ determines the theoretical yield.</div>
     </div>
 
     <!-- IEB Practice Section -->
@@ -567,27 +568,27 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
       <!-- Q7 -->
       <div class="q-card" id="qcard-7">
         <div class="q-num">Question 7 — IEB</div>
-        <div class="q-text">A buffer solution contains 0.10 mol·L⁻¹ acetic acid (pKa = 4.74) and 0.20 mol·L⁻¹ sodium acetate. What is the pH? (Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA]))</div>
+        <div class="q-text">A buffer solution contains 0,10 mol·L⁻¹ acetic acid (pKa = 4,74) and 0,20 mol·L⁻¹ sodium acetate. What is the pH? (Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA]))</div>
         <div class="mc-options" id="mc-7">
-          <button class="mc-opt" onclick="answer(7,'A','C')"><span class="opt-letter">A</span>4.44</button>
-          <button class="mc-opt" onclick="answer(7,'B','C')"><span class="opt-letter">B</span>4.74</button>
-          <button class="mc-opt" onclick="answer(7,'C','C')"><span class="opt-letter">C</span>5.04</button>
-          <button class="mc-opt" onclick="answer(7,'D','C')"><span class="opt-letter">D</span>5.44</button>
+          <button class="mc-opt" onclick="answer(7,'A','C')"><span class="opt-letter">A</span>4,44</button>
+          <button class="mc-opt" onclick="answer(7,'B','C')"><span class="opt-letter">B</span>4,74</button>
+          <button class="mc-opt" onclick="answer(7,'C','C')"><span class="opt-letter">C</span>5,04</button>
+          <button class="mc-opt" onclick="answer(7,'D','C')"><span class="opt-letter">D</span>5,44</button>
         </div>
-        <div class="feedback" id="fb-7">pH = 4.74 + log(0.20/0.10) = 4.74 + log(2) = 4.74 + 0.301 = <strong>5.04</strong>. When [A⁻] &gt; [HA], pH &gt; pKa — the solution is more basic than the pure acid.</div>
+        <div class="feedback" id="fb-7">pH = 4,74 + log(0,20/0,10) = 4,74 + log(2) = 4,74 + 0,301 = <strong>5,04</strong>. When [A⁻] &gt; [HA], pH &gt; pKa — the solution is more basic than the pure acid.</div>
       </div>
 
       <!-- Q8 -->
       <div class="q-card" id="qcard-8">
         <div class="q-num">Question 8 — IEB</div>
-        <div class="q-text">A potentiometric titration of a weak acid with strong base shows the half-equivalence point at pH = 4.2. This means the pKa of the weak acid is:</div>
+        <div class="q-text">A potentiometric titration of a weak acid with strong base shows the half-equivalence point at pH = 4,2. This means the pKa of the weak acid is:</div>
         <div class="mc-options" id="mc-8">
-          <button class="mc-opt" onclick="answer(8,'A','A')"><span class="opt-letter">A</span>4.2</button>
-          <button class="mc-opt" onclick="answer(8,'B','A')"><span class="opt-letter">B</span>8.4</button>
-          <button class="mc-opt" onclick="answer(8,'C','A')"><span class="opt-letter">C</span>9.8</button>
-          <button class="mc-opt" onclick="answer(8,'D','A')"><span class="opt-letter">D</span>2.1</button>
+          <button class="mc-opt" onclick="answer(8,'A','A')"><span class="opt-letter">A</span>4,2</button>
+          <button class="mc-opt" onclick="answer(8,'B','A')"><span class="opt-letter">B</span>8,4</button>
+          <button class="mc-opt" onclick="answer(8,'C','A')"><span class="opt-letter">C</span>9,8</button>
+          <button class="mc-opt" onclick="answer(8,'D','A')"><span class="opt-letter">D</span>2,1</button>
         </div>
-        <div class="feedback" id="fb-8">At the half-equivalence point, exactly half the acid has been neutralised, so [A⁻] = [HA]. Therefore pH = pKa + log(1) = pKa + 0 = <strong>pKa = 4.2</strong>.</div>
+        <div class="feedback" id="fb-8">At the half-equivalence point, exactly half the acid has been neutralised, so [A⁻] = [HA]. Therefore pH = pKa + log(1) = pKa + 0 = <strong>pKa = 4,2</strong>.</div>
       </div>
     </div>
 
@@ -600,26 +601,26 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 <div id="tab-workbook" class="tab-panel">
   <div class="wb-wrap">
     <button class="print-btn" onclick="window.print()">🖨 Print Workbook</button>
-    <div class="wb-intro">These questions require full working. Show all steps: write the formula, substitute values with units, calculate the answer, and include the unit in your final answer. Concordant titration results should agree to within 0.10 cm³.</div>
+    <div class="wb-intro">These questions require full working. Show all steps: write the formula, substitute values with units, calculate the answer, and include the unit in your final answer. Concordant titration results should agree to within 0,10 cm³.</div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 1 [4 marks]</div>
-      <div class="wb-qtext">In a titration, 20.00 cm³ of H₂SO₄ of unknown concentration reacts exactly with 32.00 cm³ of 0.150 mol·L⁻¹ NaOH solution. The equation is:<br><br>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O<br><br>Calculate the concentration of the H₂SO₄. Show all working.</div>
+      <div class="wb-qtext">In a titration, 20,00 cm³ of H₂SO₄ of unknown concentration reacts exactly with 32,00 cm³ of 0,150 mol·L⁻¹ NaOH solution. The equation is:<br><br>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O<br><br>Calculate the concentration of the H₂SO₄. Show all working.</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">n(NaOH) = cV = 0,150 × 0,03200 = 4,80 × 10⁻³ mol ✓; n(H₂SO₄) = ½ × 4,80 × 10⁻³ = 2,40 × 10⁻³ mol ✓; c(H₂SO₄) = 2,40 × 10⁻³/0,02000 ✓ = 0,120 mol·L⁻¹ ✓</div></details></div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 2 [6 marks]</div>
-      <div class="wb-qtext">A limestone sample of mass 2.000 g is treated with 50.0 cm³ of 1.00 mol·L⁻¹ HCl (excess). The excess acid requires 22.0 cm³ of 0.500 mol·L⁻¹ NaOH to neutralise.<br><br>Calculate:<br>(a) n(HCl total)<br>(b) n(excess HCl)<br>(c) n(HCl that reacted with limestone)<br>(d) n(CaCO₃) [CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂]<br>(e) Mass of CaCO₃ (M = 100.09 g·mol⁻¹)<br>(f) Percentage purity of the limestone sample</div>
+      <div class="wb-qtext">A limestone sample of mass 2,000 g is treated with 50,0 cm³ of 1,00 mol·L⁻¹ HCl (excess). The excess acid requires 22,0 cm³ of 0,500 mol·L⁻¹ NaOH to neutralise.<br><br>Calculate:<br>(a) n(HCl total)<br>(b) n(excess HCl)<br>(c) n(HCl that reacted with limestone)<br>(d) n(CaCO₃) [CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂]<br>(e) Mass of CaCO₃ (M = 100,09 g·mol⁻¹)<br>(f) Percentage purity of the limestone sample</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) 1,00 × 0,0500 = 0,0500 mol<br>(b) n(NaOH) = 0,500 × 0,0220 = 0,0110 mol = n(excess HCl)<br>(c) 0,0500 − 0,0110 = 0,0390 mol<br>(d) ½ × 0,0390 = 0,0195 mol<br>(e) 0,0195 × 100,09 = 1,95 g<br>(f) 1,95/2,000 × 100 = 97,6%</div></details></div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 3 [4 marks]</div>
-      <div class="wb-qtext">0.500 mol of nitrogen gas (N₂) is sealed in a container at 27°C and 200 kPa. (R = 8.314 J·mol⁻¹·K⁻¹)<br><br>(a) What volume does it occupy? (Express answer in litres.)<br>(b) If the gas is heated to 127°C at constant volume, what is the new pressure?</div>
+      <div class="wb-qtext">0,500 mol of nitrogen gas (N₂) is sealed in a container at 27°C and 200 kPa. (R = 8,314 J·mol⁻¹·K⁻¹)<br><br>(a) What volume does it occupy? (Express answer in litres.)<br>(b) If the gas is heated to 127°C at constant volume, what is the new pressure?</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) V = nRT/p = 0,500 × 8,314 × 300/200 000 = 6,24 × 10⁻³ m³ = 6,24 L<br>(b) p₂ = p₁T₂/T₁ = 200 × 400/300 = 267 kPa</div></details></div>
 
     <div class="wb-q">
       <div class="wb-qnum">Question 4 [3 marks]</div>
-      <div class="wb-qtext">An iron ore sample is analysed by gravimetric analysis. Fe²⁺ ions in solution are precipitated as Fe(OH)₂. The dried precipitate has a mass of 0.810 g.<br>(M(Fe(OH)₂) = 89.86 g·mol⁻¹; M(Fe) = 55.85 g·mol⁻¹)<br><br>(a) Calculate n(Fe(OH)₂)<br>(b) State n(Fe²⁺) with reasoning<br>(c) Calculate the mass of Fe in the sample</div>
+      <div class="wb-qtext">An iron ore sample is analysed by gravimetric analysis. Fe²⁺ ions in solution are precipitated as Fe(OH)₂. The dried precipitate has a mass of 0,810 g.<br>(M(Fe(OH)₂) = 89,86 g·mol⁻¹; M(Fe) = 55,85 g·mol⁻¹)<br><br>(a) Calculate n(Fe(OH)₂)<br>(b) State n(Fe²⁺) with reasoning<br>(c) Calculate the mass of Fe in the sample</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) n = 0,810/89,86 = 9,01 × 10⁻³ mol<br>(b) n(Fe²⁺) = 9,01 × 10⁻³ mol — each Fe(OH)₂ contains one Fe²⁺ ion (1 : 1).<br>(c) m = 9,01 × 10⁻³ × 55,85 = 0,503 g</div></details></div>
 
     <div class="wb-q">
@@ -629,17 +630,17 @@ input[type=range]{flex:1;accent-color:#c084fc;cursor:pointer}
 
     <div class="wb-q">
       <div class="wb-qnum">Question 6 [7 marks]</div>
-      <div class="wb-qtext">25.00 cm³ of NaOH solution of unknown concentration is titrated against 0.100 mol·L⁻¹ HCl. A rough run is done first, followed by two accurate runs. The burette readings are recorded below:<br><br>
+      <div class="wb-qtext">25,00 cm³ of NaOH solution of unknown concentration is titrated against 0,100 mol·L⁻¹ HCl. A rough run is done first, followed by two accurate runs. The burette readings are recorded below:<br><br>
       <table class="symbols-table" style="max-width:520px">
         <thead><tr><th>Run</th><th>Initial reading (cm³)</th><th>Final reading (cm³)</th><th>Titre (cm³)</th></tr></thead>
         <tbody>
-          <tr><td>1 (rough)</td><td>0.00</td><td>27.80</td><td>?</td></tr>
-          <tr><td>2</td><td>0.50</td><td>27.85</td><td>?</td></tr>
-          <tr><td>3</td><td>0.30</td><td>27.65</td><td>?</td></tr>
+          <tr><td>1 (rough)</td><td>0,00</td><td>27,80</td><td>?</td></tr>
+          <tr><td>2</td><td>0,50</td><td>27,85</td><td>?</td></tr>
+          <tr><td>3</td><td>0,30</td><td>27,65</td><td>?</td></tr>
         </tbody>
       </table><br>
       (a) Complete the table by calculating the titre (final − initial reading) for each run. (2 marks)<br>
-      (b) Two of the three titres are <em>concordant</em> (agree to within 0.10 cm³). Identify which two runs these are, and explain why the rough run (Run 1) should be excluded from the average. (2 marks)<br>
+      (b) Two of the three titres are <em>concordant</em> (agree to within 0,10 cm³). Identify which two runs these are, and explain why the rough run (Run 1) should be excluded from the average. (2 marks)<br>
       (c) Calculate the average titre using only the concordant runs. (1 mark)<br>
       (d) Using the equation HCl + NaOH → NaCl + H₂O, calculate the concentration of the NaOH solution. (2 marks)</div>
     <details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) Run 1: 27,80 cm³; run 2: 27,35 cm³; run 3: 27,35 cm³<br>(b) Runs 2 and 3. The rough run only finds the approximate endpoint — the titrant is added quickly, so the endpoint is usually overshot.<br>(c) Average = 27,35 cm³<br>(d) n(HCl) = 0,100 × 0,02735 = 2,735 × 10⁻³ mol = n(NaOH); c(NaOH) = 2,735 × 10⁻³/0,02500 = 0,109 mol·L⁻¹</div></details></div>

@@ -182,6 +182,7 @@
 <script defer src="../../../auth.js"></script>
 <script>window.MLLessonPreview = true;</script>
 <script defer src="../../../require-auth.js"></script>
+<script src="/assets/decimal-comma.js"></script>
 <script src="../../../lang-toggle.js"></script>
 <script defer src="../../../progress.js"></script>
 <script defer src="../../../lesson-progress-observer.js"></script>
@@ -289,16 +290,16 @@
     <div class="callout"><strong>Friction's effect:</strong> W_friction is negative when friction opposes the motion. It reduces the total mechanical energy — the lost ME converts to internal energy (heat). The energy is not destroyed — it changes form.</div>
 
     <h2 data-ex="slope11">Worked Example — Block on Incline with Friction</h2>
-    <div class="callout"><strong>Problem:</strong> A 5 kg block slides 8 m down a 30° incline. μk = 0.2. Find the speed at the bottom (vi = 0).<br><br>
+    <div class="callout"><strong>Problem:</strong> A 5 kg block slides 8 m down a 30° incline. μk = 0,2. Find the speed at the bottom (vi = 0).<br><br>
     Height lost: h = 8 sin30° = 4 m<br>
-    N = mg cos30° = 5×9.8×0.866 = 42.4 N<br>
-    fk = μkN = 0.2×42.4 = 8.49 N<br>
-    Wfriction = −fk×d = −8.49×8 = −67.9 J<br><br>
+    N = mg cos30° = 5×9,8×0,866 = 42,4 N<br>
+    fk = μkN = 0,2×42,4 = 8,49 N<br>
+    Wfriction = −fk×d = −8,49×8 = −67,9 J<br><br>
     Using Wnc = ΔME:<br>
-    −67.9 = (½×5×vf² + 0) − (0 + 5×9.8×4)<br>
-    −67.9 = 2.5vf² − 196<br>
-    2.5vf² = 128.1<br>
-    vf = √51.24 = 7.16 m·s⁻¹</div>
+    −67,9 = (½×5×vf² + 0) − (0 + 5×9,8×4)<br>
+    −67,9 = 2,5vf² − 196<br>
+    2,5vf² = 128,1<br>
+    vf = √51,24 = 7,16 m·s⁻¹</div>
 
     <h2>Power</h2>
     <p>Power is the rate at which work is done (or energy is transferred).</p>
@@ -308,7 +309,7 @@
     <h2>Efficiency</h2>
     <div class="formula">η = (P<sub>output</sub> / P<sub>input</sub>) × 100% = (W<sub>useful out</sub> / W<sub>total in</sub>) × 100%</div>
     <p>Efficiency is always between 0% and 100%. The remaining energy is wasted (usually as heat).</p>
-    <p><strong data-ex="pump">Example:</strong> a pump lifts 120 kg of water 10 m every minute. Work = 11 760 J, so the power is 11 760 ÷ 60 = 196 W. If it is 80% efficient, it needs 196 ÷ 0.8 = 245 W.</p>
+    <p><strong data-ex="pump">Example:</strong> a pump lifts 120 kg of water 10 m every minute. Work = 11 760 J, so the power is 11 760 ÷ 60 = 196 W. If it is 80% efficient, it needs 196 ÷ 0,8 = 245 W.</p>
 
     <div class="ieb-block">
       <div class="ieb-block-title">Enrichment, beyond the 2025 DBE and IEB papers — Variable Force and F-x Graphs</div>
@@ -326,7 +327,7 @@
 
 <!-- EXPLORE TAB -->
 <div class="tab-panel" id="tab-explore">
-  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> With friction on, will the block reach the bottom with less kinetic energy than the potential energy it started with? Where does the rest go? <strong style="color:#f2f5f9">Then test it:</strong> Choose Down a slope and release the block with μk = 0.2, then again with μk = 0, and compare Ek at the bottom with Ep at the top.</div>
+  <div class="ml-predict" style="margin:0 0 16px;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075);border-left:2px solid #74d154;font-size:15px;line-height:1.6;color:#e3e8ef"><strong style="color:#f2f5f9">Predict first:</strong> With friction on, will the block reach the bottom with less kinetic energy than the potential energy it started with? Where does the rest go? <strong style="color:#f2f5f9">Then test it:</strong> Choose Down a slope and release the block with μk = 0,2, then again with μk = 0, and compare Ek at the bottom with Ep at the top.</div>
   <div id="mlx-root"></div>
   <script src="/assets/explore-kit.js"></script>
   <script src="/assets/explore/work-energy.js"></script>
@@ -342,7 +343,7 @@
 
     <div class="q-card">
       <div class="q-num">Question 1 of 8</div>
-      <div class="q-text">A force of 50 N is applied at 60° to the horizontal to push a box 10 m along a flat floor. The work done by this force is (cos 60° = 0.5):</div>
+      <div class="q-text">A force of 50 N is applied at 60° to the horizontal to push a box 10 m along a flat floor. The work done by this force is (cos 60° = 0,5):</div>
       <div class="mc-options">
         <button class="mc-opt" onclick="answer(this,'wrong','Q1')"><span class="opt-letter">A</span>500 J</button>
         <button class="mc-opt" onclick="answer(this,'correct','Q1')"><span class="opt-letter">B</span>250 J</button>
@@ -366,11 +367,11 @@
 
     <div class="q-card">
       <div class="q-num">Question 3 of 8</div>
-      <div class="q-text">A 4 kg ball is dropped from rest at a height of 5 m. Assuming no air resistance, its speed just before hitting the ground is (g = 9.8 m·s⁻²):</div>
+      <div class="q-text">A 4 kg ball is dropped from rest at a height of 5 m. Assuming no air resistance, its speed just before hitting the ground is (g = 9,8 m·s⁻²):</div>
       <div class="mc-options">
-        <button class="mc-opt" onclick="answer(this,'wrong','Q3')"><span class="opt-letter">A</span>4.9 m·s⁻¹</button>
-        <button class="mc-opt" onclick="answer(this,'wrong','Q3')"><span class="opt-letter">B</span>7.0 m·s⁻¹</button>
-        <button class="mc-opt" onclick="answer(this,'correct','Q3')"><span class="opt-letter">C</span>9.9 m·s⁻¹</button>
+        <button class="mc-opt" onclick="answer(this,'wrong','Q3')"><span class="opt-letter">A</span>4,9 m·s⁻¹</button>
+        <button class="mc-opt" onclick="answer(this,'wrong','Q3')"><span class="opt-letter">B</span>7,0 m·s⁻¹</button>
+        <button class="mc-opt" onclick="answer(this,'correct','Q3')"><span class="opt-letter">C</span>9,9 m·s⁻¹</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q3')"><span class="opt-letter">D</span>98 m·s⁻¹</button>
       </div>
       <div class="feedback" id="fb-Q3"></div>
@@ -402,11 +403,11 @@
 
     <div class="q-card">
       <div class="q-num">Question 6 of 8</div>
-      <div class="q-text">A motor inputs 5000 J of energy to lift a 40 kg load by 10 m. The efficiency of the motor is (g = 9.8 m·s⁻²):</div>
+      <div class="q-text">A motor inputs 5000 J of energy to lift a 40 kg load by 10 m. The efficiency of the motor is (g = 9,8 m·s⁻²):</div>
       <div class="mc-options">
         <button class="mc-opt" onclick="answer(this,'wrong','Q6')"><span class="opt-letter">A</span>100%</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q6')"><span class="opt-letter">B</span>40%</button>
-        <button class="mc-opt" onclick="answer(this,'correct','Q6')"><span class="opt-letter">C</span>78.4%</button>
+        <button class="mc-opt" onclick="answer(this,'correct','Q6')"><span class="opt-letter">C</span>78,4%</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q6')"><span class="opt-letter">D</span>50%</button>
       </div>
       <div class="feedback" id="fb-Q6"></div>
@@ -414,10 +415,10 @@
 
     <div class="q-card">
       <div class="q-num">Question 7 of 8</div>
-      <div class="q-text">A 2 kg block starts from rest at the top of a 4 m high ramp. As it slides to the bottom, friction does −16 J of work on it. Using energy conservation, what is the block's speed at the bottom? (g = 9.8 m·s⁻²)</div>
+      <div class="q-text">A 2 kg block starts from rest at the top of a 4 m high ramp. As it slides to the bottom, friction does −16 J of work on it. Using energy conservation, what is the block's speed at the bottom? (g = 9,8 m·s⁻²)</div>
       <div class="mc-options">
-        <button class="mc-opt" onclick="answer(this,'correct','Q7')"><span class="opt-letter">A</span>7.9 m·s⁻¹</button>
-        <button class="mc-opt" onclick="answer(this,'wrong','Q7')"><span class="opt-letter">B</span>8.85 m·s⁻¹</button>
+        <button class="mc-opt" onclick="answer(this,'correct','Q7')"><span class="opt-letter">A</span>7,9 m·s⁻¹</button>
+        <button class="mc-opt" onclick="answer(this,'wrong','Q7')"><span class="opt-letter">B</span>8,85 m·s⁻¹</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q7')"><span class="opt-letter">C</span>6 m·s⁻¹</button>
         <button class="mc-opt" onclick="answer(this,'wrong','Q7')"><span class="opt-letter">D</span>4 m·s⁻¹</button>
       </div>
@@ -440,7 +441,7 @@
       <div style="font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:#fcd34d;margin-bottom:12px">Enrichment questions (beyond the exam)</div>
       <div class="q-card">
         <div class="q-num">IEB Question 1</div>
-        <div class="q-text">A spring (k = 400 N/m) is compressed by 0.2 m. The elastic potential energy stored is:</div>
+        <div class="q-text">A spring (k = 400 N/m) is compressed by 0,2 m. The elastic potential energy stored is:</div>
         <div class="mc-options">
           <button class="mc-opt" onclick="answer(this,'wrong','IQ1')"><span class="opt-letter">A</span>80 J</button>
           <button class="mc-opt" onclick="answer(this,'correct','IQ1')"><span class="opt-letter">B</span>8 J</button>
@@ -468,10 +469,10 @@
 <div class="tab-panel" id="tab-workbook">
   <div class="wb-wrap">
     <button class="print-btn" onclick="window.print()"><i data-lucide="printer" style="width:14px;height:14px"></i> Print Workbook</button>
-    <div class="wb-intro">Show all formulae, substitutions, and units. Take g = 9.8 m·s⁻² unless stated otherwise. Energy is a scalar — no direction required, but sign matters.</div>
-    <div class="wb-q"><div class="wb-qnum">Question 1 — Work with Angle (5 marks)</div><div class="wb-qtext">A worker pulls a 30 kg crate 12 m along a horizontal floor using a rope at 25° above the horizontal. The tension in the rope is 80 N and the coefficient of kinetic friction is 0.18. (a) Calculate the work done by the applied force. (b) Calculate the work done by the friction force. (c) Calculate the net work done on the crate. (d) Use the work-energy theorem to find the final speed if the crate started from rest.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) W = FΔx cos θ = 80 × 12 × cos 25° = 870 J<br>(b) N = mg − F sin 25° = 294 − 33,8 = 260,2 N; f = 0,18 × 260,2 = 46,8 N; W<sub>f</sub> = −46,8 × 12 = −562 J<br>(c) W<sub>net</sub> = 870 − 562 = 308 J<br>(d) W<sub>net</sub> = ΔE<sub>k</sub> → 308 = ½(30)v² → v = 4,53 m·s⁻¹</div></details></div>
+    <div class="wb-intro">Show all formulae, substitutions, and units. Take g = 9,8 m·s⁻² unless stated otherwise. Energy is a scalar — no direction required, but sign matters.</div>
+    <div class="wb-q"><div class="wb-qnum">Question 1 — Work with Angle (5 marks)</div><div class="wb-qtext">A worker pulls a 30 kg crate 12 m along a horizontal floor using a rope at 25° above the horizontal. The tension in the rope is 80 N and the coefficient of kinetic friction is 0,18. (a) Calculate the work done by the applied force. (b) Calculate the work done by the friction force. (c) Calculate the net work done on the crate. (d) Use the work-energy theorem to find the final speed if the crate started from rest.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) W = FΔx cos θ = 80 × 12 × cos 25° = 870 J<br>(b) N = mg − F sin 25° = 294 − 33,8 = 260,2 N; f = 0,18 × 260,2 = 46,8 N; W<sub>f</sub> = −46,8 × 12 = −562 J<br>(c) W<sub>net</sub> = 870 − 562 = 308 J<br>(d) W<sub>net</sub> = ΔE<sub>k</sub> → 308 = ½(30)v² → v = 4,53 m·s⁻¹</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 2 — Work-Energy Theorem (6 marks)</div><div class="wb-qtext">A 1500 kg car moving at 20 m·s⁻¹ brakes and comes to rest over 40 m. (a) Calculate the initial kinetic energy. (b) Use the work-energy theorem to find the net work done on the car. (c) Calculate the average braking force. (d) Calculate the work done by friction. (e) Where does the kinetic energy go?</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) E<sub>k</sub> = ½(1 500)(20²) = 300 000 J<br>(b) W<sub>net</sub> = ΔE<sub>k</sub> = 0 − 300 000 = −300 000 J<br>(c) F = 300 000/40 = 7 500 N (opposite to the motion)<br>(d) W<sub>friction</sub> = −300 000 J<br>(e) Into heat (brakes, tyres, road) and some sound.</div></details></div>
-    <div class="wb-q"><div class="wb-qnum">Question 3 — Conservation with Friction (7 marks)</div><div class="wb-qtext">A 3 kg block starts from rest at the top of a 6 m high ramp (length along slope = 10 m, angle = 37°, sin37°≈0.60, cos37°≈0.80). μk = 0.25. (a) Calculate the initial gravitational PE (take bottom as reference). (b) Calculate the work done by friction along the slope. (c) Use Wnc = ΔME to find the speed at the bottom. (d) Verify your answer using kinematics (Fnet = ma, then v² = u² + 2as).</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) E<sub>p</sub> = mgh = 3 × 9,8 × 6 = 176,4 J<br>(b) N = mg cos 37° = 23,52 N; f = 0,25 × 23,52 = 5,88 N; W<sub>f</sub> = −5,88 × 10 = −58,8 J<br>(c) W<sub>nc</sub> = ΔE<sub>k</sub> + ΔE<sub>p</sub>: −58,8 = ½(3)v² − 176,4 → v² = 78,4 → v = 8,85 m·s⁻¹<br>(d) F<sub>net</sub> = mg sin 37° − f = 17,64 − 5,88 = 11,76 N; a = 3,92 m·s⁻²; v² = 0 + 2(3,92)(10) = 78,4 → v = 8,85 m·s⁻¹ ✓</div></details></div>
+    <div class="wb-q"><div class="wb-qnum">Question 3 — Conservation with Friction (7 marks)</div><div class="wb-qtext">A 3 kg block starts from rest at the top of a 6 m high ramp (length along slope = 10 m, angle = 37°, sin37°≈0,60, cos37°≈0,80). μk = 0,25. (a) Calculate the initial gravitational PE (take bottom as reference). (b) Calculate the work done by friction along the slope. (c) Use Wnc = ΔME to find the speed at the bottom. (d) Verify your answer using kinematics (Fnet = ma, then v² = u² + 2as).</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) E<sub>p</sub> = mgh = 3 × 9,8 × 6 = 176,4 J<br>(b) N = mg cos 37° = 23,52 N; f = 0,25 × 23,52 = 5,88 N; W<sub>f</sub> = −5,88 × 10 = −58,8 J<br>(c) W<sub>nc</sub> = ΔE<sub>k</sub> + ΔE<sub>p</sub>: −58,8 = ½(3)v² − 176,4 → v² = 78,4 → v = 8,85 m·s⁻¹<br>(d) F<sub>net</sub> = mg sin 37° − f = 17,64 − 5,88 = 11,76 N; a = 3,92 m·s⁻²; v² = 0 + 2(3,92)(10) = 78,4 → v = 8,85 m·s⁻¹ ✓</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 4 — Power of a Motor (5 marks)</div><div class="wb-qtext">A pump lifts 200 kg of water per minute from a well 15 m deep. (a) Calculate the work done against gravity per minute. (b) Calculate the minimum power required. (c) If the pump is only 70% efficient, calculate the actual electrical power input needed.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) W = mgh = 200 × 9,8 × 15 = 29 400 J per minute<br>(b) P = W/t = 29 400/60 = 490 W<br>(c) P<sub>in</sub> = 490/0,70 = 700 W</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 5 — Efficiency Calculation (4 marks)</div><div class="wb-qtext">A car engine outputs a driving force of 3000 N at a constant speed of 25 m·s⁻¹. The engine burns fuel at a rate that releases 120 000 J of energy every second. (a) Calculate the useful power output of the engine. (b) Calculate the efficiency of the engine. (c) Calculate the power wasted as heat and sound.</div><details class="wb-memo"><summary>Show memo</summary><div class="wb-memo-body">(a) P = Fv = 3 000 × 25 = 75 000 W (75 kW)<br>(b) Efficiency = 75 000/120 000 × 100 = 62,5%<br>(c) 120 000 − 75 000 = 45 000 W</div></details></div>
     <div class="wb-q"><div class="wb-qnum">Question 6 — Work Done by a Varying Force, from Data (6 marks)</div><div class="wb-qtext">A varying force acts on a 2 kg trolley (initially at rest, frictionless track). The average force measured over each 1 m interval of displacement is given below:
