@@ -27,8 +27,8 @@
   function atom(px, q) {
     const el = document.createElement('canvas'), d = Math.ceil(px * 2) + 2; el.width = el.height = d; const k = el.getContext('2d'); k.translate(d / 2, d / 2); k.scale(px, px);
     if (q.k === 'atom') {
-      const c = colour(q.n), e = T.get(q.n), on = onto(c), big = px > 60; ball(k, c); k.textAlign = 'center'; k.textBaseline = 'middle';
-      raised(k, f => { k.fillStyle = f; k.font = '800 ' + (e.s.length > 1 ? 0.84 : 0.98) + 'px "Cabinet Grotesk", "Segoe UI", sans-serif'; k.fillText(e.s, 0, big ? -0.02 : 0.07); if (big) { k.font = '700 0.34px "Cabinet Grotesk", "Segoe UI", sans-serif'; k.fillText(q.n, 0, 0.6); } }, on);
+      const c = colour(q.n), e = T.get(q.n), on = onto(c); ball(k, c); k.textAlign = 'center'; k.textBaseline = 'middle';
+      raised(k, f => { k.fillStyle = f; k.font = '800 ' + (e.s.length > 1 ? 0.8 : 0.88) + 'px "Cabinet Grotesk", "Segoe UI", sans-serif'; k.fillText(e.s, 0, -0.14); k.font = '800 0.48px "Cabinet Grotesk", "Segoe UI", sans-serif'; k.fillText(q.n, 0, 0.51); }, on);
     } else if (q.k === 'plus') { ball(k, '#d94a2b'); raised(k, f => bar(k, f, 0.25, [-0.42, 0.04, 0.42, 0.04], [0, -0.38, 0, 0.46]), '#ffffff'); }
     else if (q.k === 'minus') { ball(k, '#2c62c9'); raised(k, f => bar(k, f, 0.25, [-0.42, 0.04, 0.42, 0.04]), '#ffffff'); }
     else if (q.k === 'dark') { ball(k, '#241a3d'); k.strokeStyle = '#d9a441'; k.lineWidth = 0.09; k.beginPath(); k.arc(0, 0, 0.8, 0, 7); k.stroke(); raised(k, f => bar(k, f, 0.24, [-0.38, 0.04, 0.38, 0.04], [0, -0.34, 0, 0.42]), '#ffffff'); }

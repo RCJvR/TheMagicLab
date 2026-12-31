@@ -212,7 +212,7 @@
 
   /* ---- drawing ---- */
   function size() {
-    if (at !== 'play') return; const d = DPR(), r = stage.getBoundingClientRect(); W = innerWidth; H = innerHeight; view.width = Math.round(W * d); view.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (at !== 'play') return; const d = DPR(), r = stage.getBoundingClientRect(); W = view.clientWidth; H = view.clientHeight; view.width = Math.round(W * d); view.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     u = Math.min(r.width / (E.WIDE + 0.9), r.height / E.TALL); ox = r.left + (r.width - E.WIDE * u) / 2; oy = r.top + u * 0.15; bank = {};
     const s = $('swap').style; s.width = s.height = 3.6 * u + 'px'; s.left = X(NEXT.x - 1.8) - r.left + 'px'; s.top = Y(NEXT.y - 1.8) - r.top + 'px'; $('tip').style.top = Y(S.y - 3.4) - r.top + 'px';
   }
@@ -313,6 +313,8 @@
   $('bBack').onclick = () => go('#' + WORLDS[world].id); $('bAgain').onclick = () => { if (!flight) load(level); }; document.querySelector('#world .home').onclick = () => go('');
   const showSound = () => all('.snd').forEach(b => b.setAttribute('aria-pressed', String(save.sound))); all('.snd').forEach(b => { b.onclick = () => { save.sound = !save.sound; keep(); showSound(); SOUND.wake(); }; }); showSound();
   addEventListener('hashchange', route); addEventListener('blur', () => { held = 0; });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (at === 'play' && (view.clientWidth !== W || view.clientHeight !== H)) size(); }).observe(view);
+  document.addEventListener('keydown', () => document.documentElement.classList.add('keys'), true); document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keys'), true);   // the outline round the board is for keyboards only
   let wait = 0; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (at === 'play') size(); else if (at === 'world') showWorld(); }, 60); });
   keep(); route(); requestAnimationFrame(frame);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { bank = {}; });

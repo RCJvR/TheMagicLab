@@ -133,7 +133,7 @@
 
   /* ---- drawing ---- */
   function size() {
-    if (at !== 'play') return; const d = DPR(), r = stage.getBoundingClientRect(); W = r.width; H = r.height; view.width = Math.round(W * d); view.height = Math.round(H * d); D = Math.max(60, Math.min(W / 2 - 7, H / 2.26, 350)); x0 = W / 2; y0 = H / 2; bank = {};
+    if (at !== 'play') return; const d = DPR(), r = stage.getBoundingClientRect(); W = r.width; H = r.height; view.width = Math.round(W * d); view.height = Math.round(H * d); if (!W || !H) return; D = Math.max(60, Math.min(W / 2 - 7, H / 2.26, 350)); x0 = W / 2; y0 = H / 2; bank = {};
     still = document.createElement('canvas'); still.width = view.width; still.height = view.height; const k = still.getContext('2d'); k.scale(d, d); A.dish(k, x0, y0, D);
   }
   const TUCK = 0.1165;
@@ -174,6 +174,9 @@
   });
   $('bBack').onclick = () => go(''); $('bAgain').onclick = () => { if (lesson) { lesson.at = 0; teach(); } else start(game.base); };
   const all = [...document.querySelectorAll('.snd')], showSound = () => all.forEach(b => b.setAttribute('aria-pressed', String(save.sound))); all.forEach(b => { b.onclick = () => { save.sound = !save.sound; keep(); showSound(); SOUND.wake(); }; }); showSound();
+  // a shorter note makes the board taller without the window changing, so watch the board itself: drawn again before it is shown, it can never look stretched
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (at !== 'play') return; const r = stage.getBoundingClientRect(); if (r.width !== W || r.height !== H) { size(); tick(0); } }).observe(stage);
+  document.addEventListener('keydown', () => document.documentElement.classList.add('keys'), true); document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keys'), true);   // the outline round the board is for keyboards only
   let later = 0; addEventListener('resize', () => { clearTimeout(later); later = setTimeout(() => { if (at === 'play') size(); else showHome(); }, 60); }); addEventListener('hashchange', route);
   route(); requestAnimationFrame(frame); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { bank = {}; if (at === 'home') showHome(); });
   self.MergeMage = { save, tick, act, cup, spotOf, get spin() { return spin; }, get game() { return game; }, get seen() { return seen; }, get busy() { return busy(); }, get lesson() { return lesson; }, get balls() { return balls; }, aim(a) { theta = a; inCup = false; }, load(g) { save.taught = true; save.game = g; game = null; begin(); size(); show(); } };
