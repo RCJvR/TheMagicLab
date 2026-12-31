@@ -1653,5 +1653,84 @@ module.exports = {
       ['Write a chain of sentences without stopping.', 'Write a long chain of sentences without stopping to check them.']]],
   'ai-ethics': [
     ['Which task is hardest to hand over to an AI?',
-      ['Summarise a well-known book', 'Summarise a well-known book in one paragraph']]]
+      ['Summarise a well-known book', 'Summarise a well-known book in one paragraph']]],
+  /* Technology Grade 7 */
+  'te-7-design-process': [
+    ['Which question does technology ask?', ['Why does metal conduct heat?', 'Why does metal conduct heat so much better than wood does?'], ['Which metal is the heaviest?', 'Which of all the metals on Earth is the heaviest?']],
+    ['Why is a clay pot also technology?', ['It is very old', 'It is very old, and all old things are technology'], ['It is made of soil', 'It is made of soil, which is found in nature']],
+    ['A torch looks beautiful but goes off when you shake it. What is the best judgement?', ['It is a good design, because it is beautiful', 'It is a good design, because people like beautiful things'], ['It is only a constraint', 'It is a constraint, because nobody may shake a torch']]],
+  'te-7-drawing-ideas': [
+    ['Why are construction lines drawn thin and feint?', ['They show the real size', 'They show the real size of the finished object'], ['They show the hidden parts', 'They show the parts that are hidden from view']]],
+  'te-7-levers': [
+    ['What is the fulcrum of a lever?', ['The force that you use', 'The force that you use to turn the bar'], ['The weight that you lift', 'The weight that you lift with the bar']],
+    ['A fishing rod is a third-class lever. What do you gain when you use it?', ['More force', 'Much more force at the end of the rod'], ['A lighter fish', 'A fish that weighs less than before']]],
+  'te-7-linkages': [
+    ['Why are tweezers made as third-class levers?', ['To crush hard things', 'To crush hard things with very little effort'], ['To save force', 'To give more force than your fingers use']],
+    ['What can you do with a bell crank?', ['Make a load lighter', 'Take away some of the load’s weight'], ['Remove the pivot', 'Make a lever without any pivot']]],
+  'te-7-air-and-water-power': [
+    ['What is inside a pneumatic system?', ['Oil', 'Oil or another liquid'], ['Water', 'Water with salt in it']],
+    ['You close the tip of a syringe full of water and push hard. Why does the plunger not move?', ['Water is too heavy', 'Water is too heavy to push along'], ['The syringe is broken', 'The syringe is broken at the closed tip']],
+    ['Why do the brakes of a car use liquid and not air?', ['Air is too heavy', 'Air is too heavy to flow through the narrow pipes'], ['Liquid makes the car lighter', 'Liquid makes the car lighter, so it stops sooner']]],
+  'te-7-jaws-of-life': [
+    ['Why do rescue teams use hydraulic tools on a wrecked car?', ['They work without any force', 'They cut metal without using any force at all'], ['They make the car lighter', 'They make the car lighter, so it can be lifted']],
+    ['Which of these is a specification that you can test?', ['The jaws must be nice', 'The jaws must be really nice to work with'], ['I like red levers', 'I like red levers more than I like blue ones']]],
+  'te-7-cranks-and-pulleys': [
+    ['What does a single fixed pulley do?', ['It halves the effort', 'It halves the effort that you must use'], ['It makes the load lighter', 'It makes the load lighter while it hangs']],
+    ['The arm of a model crane bends when it lifts a load. What is the best improvement?', ['Paint the arm', 'Paint the arm with a thick, shiny paint'], ['Remove the base', 'Remove the base so that the arm hangs free']]],
+  'te-7-what-is-a-structure': [
+    ['What is the load on a structure?', ['The person who built it', 'The people who designed and built it'], ['The space inside it', 'The empty space that there is inside it']],
+    ['A plank bridge bends too much. What helps the most?', ['Use a longer plank', 'Use a longer plank of the same wood'], ['Paint the plank', 'Paint the plank on both of its sides']]],
+  'te-7-stiff-structures': [
+    ['What does “stiff” mean?', ['It never breaks', 'It never breaks under a load'], ['It is heavy', 'It is heavy for its own size']],
+    ['What is a gusset?', ['A round hole in a frame', 'A round hole that makes a frame lighter'], ['A heavy base', 'A heavy base that stops a tower from toppling']],
+    ['What do pylons, windmills and mine headgear have in common?', ['They all make electricity', 'They all make electricity for people who live nearby'], ['They are all solid structures', 'They are all solid structures with no openings in them']]],
+  'te-7-towers-and-people': [
+    ['When does a tower topple?', ['When its base is wide', 'When its base is much wider than its top and is bolted to concrete'], ['When its heavy parts are low down', 'When its heavy parts are low down and only light antennas are at the top']],
+    ['What is visual pollution?', ['Smoke in the air', 'Smoke in the air that makes you cough'], ['Noise from traffic', 'Noise from traffic that never stops']],
+    ['What is a feature of a product?', ['The name of the shop', 'The name of the shop that sells the product'], ['The day it was bought', 'The day on which the product was bought']],
+    ['A desk has rounded corners. Which specification fits this feature?', ['It must be cheap', 'It must be cheap enough for every school to buy'], ['It must hold a computer', 'It must hold a computer and a pile of heavy books']]],
+  'te-7-cell-phone-tower': [
+    ['What is the purpose of the 27 sheets in the example?', ['It is a feature of the tower', 'It is a feature that the finished tower shows'], ['It is the scale of the drawing', 'It is the scale: 1 mm stands for 27 mm']],
+    ['Which drawing do you use to cut the parts to the right size?', ['The poster', 'The poster that shows the full-size tower'], ['The first freehand idea', 'The first freehand idea, drawn without a ruler']],
+    ['Why do teams judge models with a rubric?', ['So that the best friend wins', 'So that every team can give its best friends full marks'], ['So that nobody has to test', 'So that nobody has to test the models']],
+    ['A paper tower leans over when you push it, although the dowels do not bend. What is missing?', ['A longer antenna', 'A longer antenna at the top'], ['More paint', 'More paint on all four faces']]],
+  'te-7-magnets': [
+    ['How can you see the shape of a magnetic field?', ['Shine a torch on the magnet', 'Shine a bright torch on the magnet in a dark room'], ['Put the magnet in water', 'Put the magnet in water and wait for the bubbles']],
+    ['A copper-coloured coin sticks to a magnet. What is the best explanation?', ['All copper is magnetic', 'All copper is magnetic if the piece is small enough'], ['The coin is dirty', 'The coin is dirty, and the dirt sticks to the magnet']]],
+  'te-7-scrap-metal': [
+    ['Who is harmed when telephone cable is stolen?', ['Only the telephone company', 'Only the telephone company that owns the cable'], ['Only the thief', 'Only the thief, if the police find him or her']],
+    ['What is the first step of a good recycling scheme?', ['Spend the money', 'Decide how to spend all the money'], ['Print T-shirts', 'Print T-shirts for the whole team']]],
+  'te-7-circuits-and-electromagnets': [
+    ['What is the job of the cell in a circuit?', ['It stops the current', 'It stops the current when the lamp gets too hot'], ['It joins two wires', 'It joins two wires so that there are no gaps']],
+    ['The switch is closed, but the lamp stays off. There is a plastic ruler in the gap. Why?', ['The ruler is too long', 'The ruler is too long, so the current gets tired'], ['The switch must be open', 'The switch must be open before a lamp can shine']],
+    ['Which change makes an electromagnet much stronger?', ['A core of wood', 'More turns of wire around a wooden stick'], ['A longer switch', 'A longer switch between the coil and the cell']]],
+  'te-7-electromagnet-crane': [
+    ['Why does the dealer want an electromagnet and not a permanent magnet?', ['It works without energy', 'It works without energy, so it costs nothing to use'], ['It also picks up copper', 'It also picks up copper, brass and aluminium']],
+    ['Why does the lamp get its own path in the circuit?', ['So that the lamp is never on', 'So that the lamp stays off while the crane works'], ['To make the wires shorter', 'So that the crane can work with shorter wires']],
+    ['What does a diamond in a flow chart show?', ['The end', 'The end of the work, when everything is finished'], ['A material', 'A material that you need for the next step']],
+    ['What is the best core for the electromagnet?', ['A steel bolt', 'A thick, hard steel bolt'], ['A wooden stick', 'A smooth, dry wooden stick']],
+    ['What does the counterweight do?', ['It makes the magnet stronger', 'It makes the magnet at the end stronger'], ['It turns the drum', 'It turns the drum when you let go of the crank']]],
+  'te-7-emergencies': [
+    ['What is a refugee?', ['Someone on holiday in another country', 'Someone who goes to another country for a holiday or to study there'], ['Anyone who moves to a new house', 'Anyone who moves to a bigger house in another part of the same town']],
+    ['What is the best way to find out what people in a camp need?', ['Guess', 'Guess what you would need yourself'], ['Wait until they complain', 'Wait until enough people start to complain']]],
+  'te-7-emergency-food': [
+    ['Why do dried beans keep for months?', ['They contain sugar', 'They contain a lot of sugar, and bacteria cannot live near sugar'], ['They are very small', 'They are very small, so bacteria cannot find them in the bag']],
+    ['What does the body use protein for?', ['To stay cool', 'To stay cool on a hot day'], ['To see in the dark', 'To see better in the dark']],
+    ['What must you do with dried beans before you boil them?', ['Fry them in sugar', 'Fry them in sugar and keep the pan for later'], ['Freeze them', 'Freeze them overnight and break them into pieces']]],
+  'te-7-protective-textiles': [
+    ['Why is the outer layer of a firefighter’s suit made of aramid?', ['It is the cheapest cloth', 'It is the cheapest cloth that you can buy'], ['It is very thin', 'It is very thin and lets all the heat through']],
+    ['How does neoprene keep a sea rescuer warm?', ['It has a small heater', 'It has a small heater inside it'], ['It makes the water warm', 'It makes the sea around it warm']],
+    ['Which textile melts and drips when it burns?', ['Cotton', 'Pure cotton'], ['Wool', 'Sheep’s wool']],
+    ['Why does rain come through untreated canvas?', ['The canvas melts', 'The canvas melts a little when it gets wet'], ['Canvas is a metal', 'The threads burst open when water touches them']],
+    ['Why is silicone a better choice than wax for a tent near a cooking fire?', ['Silicone is heavier', 'Silicone is heavier, so the tent stands still'], ['Silicone lets more water through', 'Silicone lets more water through to put out the fire']]],
+  'te-7-homes-from-what-is-near': [
+    ['What is indigenous technology?', ['Technology from another country', 'Technology that is made in another country and sold in local shops'], ['Anything that is made by a machine', 'Anything that is made by a machine in a big factory']],
+    ['What happens to the mats of a matjieshuis in the rain?', ['They fall off', 'They fall off the frame of branches'], ['They become transparent', 'They become transparent like glass']],
+    ['Why is it hot in a corrugated-iron house on a summer day?', ['Iron makes its own heat', 'Iron makes its own heat on a sunny day'], ['Iron stores rain', 'Iron stores the rain of the night before']],
+    ['Why do fires spread so quickly in an informal settlement?', ['The streets are too wide', 'The streets are too wide, so the wind blows in from every side'], ['Corrugated iron explodes', 'Corrugated iron explodes as soon as a flame touches it']],
+    ['Which three questions do we use to compare building materials?', ['Is it new, shiny and big?', 'Is it new, shiny and bigger than the house next door?'], ['Is it from overseas?', 'Is it from overseas, expensive and hard to find?']]],
+  'te-7-emergency-shelter': [
+    ['Which of these is a specification for the textile?', ['The family has six members', 'The family that will live there has six members'], ['The model must be ready on Friday', 'The model must be ready to show to the class on Friday']],
+    ['What do the guy ropes do?', ['They keep the rain off', 'They keep the rain away from the door'], ['They make the floor bigger', 'They make the floor inside bigger']],
+    ['Why must there be a gap between shelters?', ['So that they look neat', 'So that they look neat from far away'], ['To save canvas', 'So that less canvas is needed for each one']]],
 };
