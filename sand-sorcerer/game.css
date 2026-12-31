@@ -202,3 +202,6 @@ img.todo, .todo img { filter: brightness(0) opacity(.3); }
 .row button:disabled { opacity: .5; cursor: default; }
 #make .row { flex-wrap: nowrap; }
 #make .row button { padding-inline: 10px; line-height: 1.15; }
+/* the way back to the site, always in view under the rooms */
+#gallery footer { flex: none; padding: 4px 20px; text-align: center; }
+#gallery footer .more { display: inline-block; margin: 0; padding: 9px 12px; }

@@ -37,3 +37,7 @@ body::after { content: ""; flex: 1; background: repeating-conic-gradient(var(--i
   header { padding-bottom: 20px; } main { grid-template-columns: minmax(0, 360px); gap: 30px; } .cab { padding: 14px 14px 0; } .deck { padding: 0 26px 8px; margin: 12px -8px 0; } .sign { font-size: 31px; } .front { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .cab { transition: none; } .cab:hover { translate: none; } }
+/* a dark step along the front of the floor, below any extra tiles */
+footer { order: 1; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); text-align: center; background: var(--ink); color: var(--tile); }
+footer .lab { padding: 10px 14px; }
+footer :focus-visible { outline-color: var(--wall); }
