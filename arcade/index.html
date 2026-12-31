@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- © 2026 Ruhan Janse van Rensburg. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3b73a">
+<title>Arcane Arcade | The Magic Lab</title>
+<link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap">
+<link rel="stylesheet" href="arcade.css?v=1">
+</head>
+<body>
+<header>
+  <a class="lab" href="/index.html">The Magic Lab</a>
+  <h1>Arcane Arcade</h1>
+  <p>Three games for when the work is done. Pick a machine.</p>
+</header>
+<main>
+  <a class="cab sand" href="../sand-sorcerer/" id="sand" aria-labelledby="sandT sandP sandS">
+    <h2 class="sign" id="sandT">Sand Sorcerer</h2>
+    <span class="screen"><canvas aria-hidden="true"></canvas></span>
+    <span class="deck" aria-hidden="true"><i class="stick"></i><i class="knob"></i><i class="knob"></i></span>
+    <span class="front"><span id="sandP">Pull pictures apart, grain by grain, into jars of the right colour.</span><b id="sandS">300 pictures</b><span class="go">Play</span></span>
+  </a>
+  <a class="cab bubble" href="../bubble-bewitcher/" id="bubble" aria-labelledby="bubbleT bubbleP bubbleS">
+    <h2 class="sign" id="bubbleT">Bubble Bewitcher</h2>
+    <span class="screen"><canvas aria-hidden="true"></canvas></span>
+    <span class="deck" aria-hidden="true"><i class="stick"></i><i class="knob"></i><i class="knob"></i></span>
+    <span class="front"><span id="bubbleP">Aim the crossbow, pop three of a colour and bring the rest down.</span><b id="bubbleS">300 levels in 12 worlds</b><span class="go">Play</span></span>
+  </a>
+  <a class="cab merge" href="../merge-mage/" id="merge" aria-labelledby="mergeT mergeP mergeS">
+    <h2 class="sign" id="mergeT">Merge Mage</h2>
+    <span class="screen"><canvas aria-hidden="true"></canvas></span>
+    <span class="deck" aria-hidden="true"><i class="stick"></i><i class="knob"></i><i class="knob"></i></span>
+    <span class="front"><span id="mergeP">Join atoms that match and work your way up the periodic table.</span><b id="mergeS">118 elements to make</b><span class="go">Play</span></span>
+  </a>
+</main>
+
+<!-- the screens are drawn with each game's own pictures; keep these version tags the same as in the games -->
+<script src="../sand-sorcerer/engine.js?v=5"></script>
+<script src="../sand-sorcerer/art.js?v=5"></script>
+<script src="../sand-sorcerer/containers.js?v=5"></script>
+<script src="../sand-sorcerer/rooms/01-sunsets.js?v=5"></script>
+<script src="../bubble-bewitcher/art.js?v=2"></script>
+<script src="../bubble-bewitcher/crossbow.js?v=2"></script>
+<script src="../merge-mage/elements.js?v=1"></script>
+<script src="../merge-mage/art.js?v=1"></script>
+<script src="arcade.js?v=1"></script>
+</body>
+</html>

@@ -21,6 +21,7 @@ h1, h2 { font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
 #home header .round { position: absolute; right: 0; top: 0; }
 #logo { flex: none; width: 200px; height: 200px; }
 h1 { font-size: clamp(40px, 7vw, 72px); }
+.more { display: inline-block; padding: 7px 0 5px; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 #homeP { margin: 8px 0 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #home h2 { font-size: 22px; margin: 26px 0 10px; }
 #rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }

@@ -1,0 +1,39 @@
+/* Arcane Arcade: three machines against a marigold wall */
+:root { --wall: #f3b73a; --ink: #1b1a33; --tile: #fdf3da; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--wall); color: var(--ink); font: 500 17px/1.4 "Cabinet Grotesk", "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 5px; border-radius: 12px; }
+header { width: min(1120px, 100%); margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 20px 26px; }
+.lab { display: inline-block; padding: 6px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+h1 { font-size: clamp(46px, 9vw, 104px); font-weight: 800; letter-spacing: -.035em; line-height: .95; margin: 4px 0 12px; }
+header p { text-wrap: balance; font-size: clamp(17px, 2vw, 21px); font-weight: 700; }
+
+/* the floor: a skirting board and a row of tiles, with the machines standing on it */
+main { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; align-items: end; gap: clamp(18px, 3vw, 44px); padding: 0 20px 46px; isolation: isolate; }
+main::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: -1px; height: 129px; border-top: 14px solid #7a3517; background: repeating-conic-gradient(var(--ink) 0 25%, var(--tile) 0 50%) 50% 0 / 76px 76px; box-shadow: inset 0 12px 14px -8px #0008; }
+
+body::after { content: ""; flex: 1; background: repeating-conic-gradient(var(--ink) 0 25%, var(--tile) 0 50%) 50% -114px / 76px 76px; }      /* more floor in a tall window */
+
+.cab { --c: #c5403b; --hi: #ee7f70; --lo: #7d1f2a; position: relative; display: flex; flex-direction: column; padding: 14px 14px 0; border-radius: 30px 30px 10px 10px; color: #fff; background: linear-gradient(90deg, var(--lo), var(--c) 2%, var(--hi) 4.5%, var(--c) 11% 86%, var(--lo)); box-shadow: inset 0 3px 1px #ffffff59, inset 0 0 0 2px #0000001f, 0 18px 14px -8px #0000006b; transition: translate .25s cubic-bezier(.2, .9, .3, 1.2); }
+.bubble { --c: #1d7d5f; --hi: #4fb892; --lo: #0c4438; } .merge { --c: #2f52b4; --hi: #7292e6; --lo: #172a6b; }
+.cab:hover { translate: 0 -6px; }
+.sign { padding: 13px 10px 15px; border-radius: 18px 18px 8px 8px; text-align: center; font-size: clamp(17px, 2.55vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; color: var(--ink); background: linear-gradient(#fffaf0, #ffe3a0 70%, #f2c566); box-shadow: inset 0 0 0 3px #a8691a, inset 0 0 0 5px #ffeab0, 0 3px 0 #0000004d; }
+.screen { position: relative; display: block; margin-top: 14px; padding: 12px; border-radius: 16px; background: linear-gradient(#0d0d1c, #2c2b45); box-shadow: inset 0 5px 9px #000000b8, inset 0 -2px 1px #ffffff40; }
+.screen::after { content: ""; position: absolute; inset: 12px; border-radius: 12px; pointer-events: none; background: linear-gradient(118deg, #ffffff2e 0 24%, #ffffff00 24.4%); box-shadow: inset 0 0 12px #0000007a; }
+.screen canvas { display: block; width: 100%; aspect-ratio: 100 / 104; border-radius: 12px; background: #1d2a55; }
+.deck { display: flex; align-items: center; justify-content: flex-end; gap: 14px; height: 62px; margin: 12px -8px 0; padding: 0 26px 8px; border-radius: 10px 10px 16px 16px; background: linear-gradient(#3e3d5c, #23223b 75%, #131326); box-shadow: inset 0 2px 0 #ffffff47, 0 6px 7px -2px #00000073; }
+.stick { position: relative; width: 34px; height: 13px; margin-right: auto; border-radius: 50%; background: #0b0b17; box-shadow: 0 1px 0 #ffffff33; }
+.stick::before { content: ""; position: absolute; left: 14px; bottom: 5px; width: 6px; height: 30px; border-radius: 3px; background: linear-gradient(90deg, #f3f7fd, #7f8da9 60%, #39435c); }
+.stick::after { content: ""; position: absolute; left: 4px; bottom: 28px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 5%, var(--hi) 28%, var(--c) 60%, var(--lo)); }
+.knob { width: 30px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 38% 26%, #fff6cf, #f3b73a 45%, #b06d10); box-shadow: 0 4px 0 #7a4308, 0 6px 4px #00000080; }
+.front { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px 24px; text-align: center; text-wrap: balance; line-height: 1.32; }
+.front b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.go { min-width: 132px; margin-top: 4px; padding: 12px 26px 14px; border-radius: 26px; font-size: 19px; font-weight: 800; line-height: 1.1; color: var(--ink); background: linear-gradient(#fffaf0, #ffdf97); box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 #0000002e, 0 3px 5px #00000059; }
+.cab:hover .go { background: linear-gradient(#fff, #ffeab9); }
+
+@media (max-width: 860px) { main { gap: 14px; } .cab { padding: 10px 10px 0; } .deck { padding: 0 16px 8px; margin: 10px -4px 0; } .front { font-size: 16px; } }
+@media (max-width: 660px) {
+  header { padding-bottom: 20px; } main { grid-template-columns: minmax(0, 360px); gap: 30px; } .cab { padding: 14px 14px 0; } .deck { padding: 0 26px 8px; margin: 12px -8px 0; } .sign { font-size: 31px; } .front { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .cab { transition: none; } .cab:hover { translate: none; } }
