@@ -4,7 +4,7 @@
 -- Now it counts each topic once per grade. 3D models exported (model-mage,
 -- topic 'Model Exported') still count one by one, as its badge asks for ten.
 -- Same columns and types, so nothing that reads the view has to change.
--- Safe to run more than once. Run in the Supabase SQL editor.
+-- Applied to the live database on 2026-12-31. Safe to run more than once.
 -- security_invoker must stay: it makes the view follow each person's own access rules.
 create or replace view public.tool_progress with (security_invoker = true) as
 select user_id,

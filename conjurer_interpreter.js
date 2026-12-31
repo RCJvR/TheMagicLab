@@ -15,7 +15,7 @@ const TT = {
   AND:'&&', OR:'||', NOT:'!',
   PLUSPLUS:'++', MINUSMINUS:'--',
   LPAREN:'(', RPAREN:')', LBRACE:'{', RBRACE:'}', LBRACKET:'[', RBRACKET:']',
-  SEMI:';', COMMA:',', DOT:'.', COLON:':', QUESTION:'?', PIPE:'|',
+  SEMI:';', COMMA:',', DOT:'.', COLON:':', QUESTION:'?', PIPE:'|', ARROW:'->', REF:'::',
   KW:'KW', EOF:'EOF'
 };
 
@@ -105,7 +105,7 @@ function tokenise(src) {
     const two = src.slice(i, i+2);
     const twoCharOps = {'++':TT.PLUSPLUS,'--':TT.MINUSMINUS,'+=':TT.PLUSEQ,'-=':TT.MINUSEQ,
       '*=':TT.STAREQ,'/=':TT.SLASHEQ,'%=':TT.PERCENTEQ,'==':TT.EQEQ,'!=':TT.NEQ,
-      '<=':TT.LTE,'>=':TT.GTE,'&&':TT.AND,'||':TT.OR};
+      '<=':TT.LTE,'>=':TT.GTE,'&&':TT.AND,'||':TT.OR,'->':TT.ARROW,'::':TT.REF};
     if (twoCharOps[two]) { tokens.push({ type: twoCharOps[two], val: two, line }); i += 2; continue; }
     // single char
     const oneCharOps = {'+':TT.PLUS,'-':TT.MINUS,'*':TT.STAR,'/':TT.SLASH,'%':TT.PERCENT,
@@ -428,6 +428,7 @@ function parse(tokens) {
         e = { kind:'Index', obj:e, idx };
       } else if (at(TT.PLUSPLUS))   { e = { kind:'PostInc', op:'++', expr:e }; }
       else if (at(TT.MINUSMINUS))   { e = { kind:'PostInc', op:'--', expr:e }; }
+      else if (at(TT.REF)) e = { kind:'MethodRef', obj:e, method: at(TT.KW, 'new') ? 'new' : expect(TT.IDENT).val };
       else break;
     }
     return e;
@@ -437,8 +438,34 @@ function parse(tokens) {
     if (!check(TT.RPAREN)) { do { args.push(parseExpr()); } while (at(TT.COMMA)); }
     expect(TT.RPAREN); return args;
   }
+  // x -> ...   () -> ...   (a, b) -> ...   (int a, int b) -> { ... }
+  const isLambda = () => {
+    if (check(TT.IDENT)) return peek(1).type === TT.ARROW;
+    if (!check(TT.LPAREN)) return false;
+    for (let j = 0, deep = 0; peek(j).type !== TT.EOF; j++) {
+      if (peek(j).type === TT.LPAREN) deep++;
+      else if (peek(j).type === TT.RPAREN && !--deep) return peek(j + 1).type === TT.ARROW;
+    }
+    return false;
+  };
+  function parseLambda() {
+    let params = [];
+    if (check(TT.IDENT)) params.push({ name: tokens[pos++].val, type: null });
+    else if (peek(1).type === TT.IDENT && [TT.COMMA, TT.RPAREN].includes(peek(2).type)) {
+      pos++;
+      do params.push({ name: expect(TT.IDENT).val, type: null }); while (at(TT.COMMA));
+      expect(TT.RPAREN);
+    } else params = parseParams();
+    expect(TT.ARROW);
+    const from = pos, body = check(TT.LBRACE) ? parseBlock() : parseExpr();
+    // every name used in the body: those that are variables around the lambda may not change
+    const names = new Set();
+    for (let j = from; j < pos; j++) if (tokens[j].type === TT.IDENT && tokens[j - 1].type !== TT.DOT && tokens[j + 1].type !== TT.LPAREN) names.add(tokens[j].val);
+    return { kind: 'Lambda', params, body, names };
+  }
   function parsePrimary() {
     const t = peek();
+    if (isLambda()) return parseLambda();
     if (t.type === TT.NUM)  { pos++; return { kind:'Literal', val:t.val, jtype:'number' }; }
     if (t.type === TT.STR)  { pos++; return { kind:'Literal', val:t.val, jtype:'String' }; }
     if (t.type === TT.CHAR) { pos++; return { kind:'Literal', val:t.val, jtype:'char' }; }
@@ -564,6 +591,10 @@ class Native { constructor(cls) { this.cls = cls; } }
 class Coll extends Native {
   constructor(cls, targs) { super(cls); this.targs = targs && targs.length ? targs : null; this.items = []; this.byHash = new Map(); this.mod = 0; this.cap = 16; this.fixed = false; }
 }
+// a lambda, a method reference or a ready-made Comparator. sig = { method, params, ret } once its type is known
+class Fn extends Native {
+  constructor(parts) { super('lambda expression'); this.fields = {}; this.sig = null; this.targs = []; Object.assign(this, parts); }
+}
 class ClassRef { constructor(name) { this.name = name; } }
 
 const arrayOf  = t => typeof t === 'object' ? { base: t.base, arr: t.arr + 1 } : { base: t, arr: 1 };
@@ -600,16 +631,28 @@ const EXC = {
   NoSuchElementException: ['RuntimeException', 'java.util'], InputMismatchException: ['NoSuchElementException', 'java.util'],
   IOException: ['Exception', 'java.io'], FileNotFoundException: ['IOException', 'java.io'], InterruptedException: ['Exception', 'java.lang'], CloneNotSupportedException: ['Exception', 'java.lang']
 };
-const STATIC_CLASSES = new Set(['System', 'Math', 'String', 'Arrays', 'Object', 'Collections', 'List', 'Set', 'Map', ...Object.keys(BOXES)]);
+// functional interface → [its method, its parameters, what it returns]; a number is the place of the type between < and >
+const FUNC = {
+  Runnable: ['run', [], 'void'], Supplier: ['get', [], 0], Consumer: ['accept', [0], 'void'], BiConsumer: ['accept', [0, 1], 'void'],
+  Function: ['apply', [0], 1], BiFunction: ['apply', [0, 1], 2], UnaryOperator: ['apply', [0], 0], BinaryOperator: ['apply', [0, 0], 0],
+  Predicate: ['test', [0], 'boolean'], BiPredicate: ['test', [0, 1], 'boolean'], Comparator: ['compare', [0, 0], 'int'],
+  ToIntFunction: ['applyAsInt', [0], 'int'], ToDoubleFunction: ['applyAsDouble', [0], 'double'], ToLongFunction: ['applyAsLong', [0], 'long'],
+  IntPredicate: ['test', ['int'], 'boolean'], IntFunction: ['apply', ['int'], 0], IntConsumer: ['accept', ['int'], 'void'], IntSupplier: ['getAsInt', [], 'int'],
+  IntUnaryOperator: ['applyAsInt', ['int'], 'int'], IntBinaryOperator: ['applyAsInt', ['int', 'int'], 'int'],
+  DoublePredicate: ['test', ['double'], 'boolean'], DoubleFunction: ['apply', ['double'], 0], DoubleConsumer: ['accept', ['double'], 'void'], DoubleSupplier: ['getAsDouble', [], 'double'],
+  DoubleUnaryOperator: ['applyAsDouble', ['double'], 'double'], DoubleBinaryOperator: ['applyAsDouble', ['double', 'double'], 'double'], BooleanSupplier: ['getAsBoolean', [], 'boolean']
+};
+const STATIC_CLASSES = new Set(['Comparator', 'Function', 'UnaryOperator', 'System', 'Math', 'String', 'Arrays', 'Object', 'Collections', 'List', 'Set', 'Map', ...Object.keys(BOXES)]);
 // class or interface → what it is as well
 const COLL = {
   ArrayList: ['List', 'Collection', 'Iterable'], List: ['Collection', 'Iterable'], Collection: ['Iterable'], Iterable: [],
+  LinkedList: ['List', 'Deque', 'Queue', 'Collection', 'Iterable'], Deque: ['Queue', 'Collection', 'Iterable'], Queue: ['Collection', 'Iterable'],
   HashSet: ['Set', 'Collection', 'Iterable'], LinkedHashSet: ['HashSet', 'Set', 'Collection', 'Iterable'], TreeSet: ['Set', 'Collection', 'Iterable'], Set: ['Collection', 'Iterable'],
   HashMap: ['Map'], LinkedHashMap: ['HashMap', 'Map'], TreeMap: ['Map'], Map: [], 'Map.Entry': [], Iterator: []
 };
-const MAKES = new Set(['ArrayList', 'HashSet', 'LinkedHashSet', 'TreeSet', 'HashMap', 'LinkedHashMap', 'TreeMap']);
+const MAKES = new Set(['ArrayList', 'LinkedList', 'HashSet', 'LinkedHashSet', 'TreeSet', 'HashMap', 'LinkedHashMap', 'TreeMap']);
 const isMap = c => c.endsWith('Map'), isSet = c => c.endsWith('Set');
-const NATIVE_CLASSES = new Set(['Scanner', 'Random', 'Comparable', ...Object.keys(COLL)]);
+const NATIVE_CLASSES = new Set(['Scanner', 'Random', 'Comparable', ...Object.keys(FUNC), ...Object.keys(COLL)]);
 
 const compileError = message => ({ message });          // Java would refuse to compile this
 const javaError = (type, msg = null) => {               // a Java exception that a program can catch
@@ -822,7 +865,9 @@ class JavaInterpreter {
     if (v === undefined) throw bad('void', t);
     if (v === null && this.primitive(t) && node && node.kind !== 'Literal') throw javaError('NullPointerException');
     switch (t) {
-      case 'var': case 'Object': return v;
+      case 'var': case 'Object':
+        if (v instanceof Fn && !v.sig) throw compileError(t === 'var' ? 'cannot infer type: a lambda expression needs a type such as Runnable or Predicate<String>, not var' : 'incompatible types: Object is not a functional interface');
+        return v;
       case 'int': if (typeof v === 'number') return v; if (v instanceof Chr) return v.code; break;
       case 'long': if (typeof v === 'bigint') return v; if (typeof v === 'number' || v instanceof Chr) return BigInt(num(v)); break;
       case 'double': if (isNum(v)) return new Dbl(num(v)); break;
@@ -840,11 +885,155 @@ class JavaInterpreter {
           if (want.some((w, i) => w !== '?' && v.targs[i] !== undefined && v.targs[i] !== w)) throw bad(`${v.cls}<${v.targs.join(',')}>`, t);
           return v;
         }
+        if (v instanceof Fn && (!v.sig || v.cls === rawType(t))) return this.typed(v, t);
         if (v === null || ((v instanceof Obj || v instanceof Native) && this.isA(v.cls, t))) return v;
         throw bad(from, t);
     }
     throw isNum(v) ? lossy(from, t) : bad(from, t);
   }
+
+  // ── Lambdas and method references ────────────────────────────────────────
+  // the one method that a lambda of type t must supply
+  signature(t) {
+    const raw = rawType(t), c = this.classes[raw];
+    if (c) {
+      const open = c.isInterface ? this.methodsOf(raw).filter(m => !m.body && !m.mods.includes('static')) : [];
+      if (!open.length || open.some(m => m.name !== open[0].name)) throw compileError(`incompatible types: ${raw} is not a functional interface`);
+      return { method: open[0].name, params: open[0].params.map(p => p.type), ret: open[0].type };
+    }
+    if (!FUNC[raw]) throw compileError(`incompatible types: ${raw} is not a functional interface`);
+    const [method, params, ret] = FUNC[raw], targs = typeArgs(t);
+    const type = x => typeof x === 'string' ? x : targs[x] === undefined || targs[x] === '?' ? null : readType(targs[x]);
+    return { method, params: params.map(type), ret: type(ret) };
+  }
+  typed(f, t) {
+    const targs = typeArgs(t);
+    if (targs.some((w, i) => w !== '?' && f.targs[i] !== undefined && f.targs[i] !== '?' && f.targs[i] !== w)) throw bad(`${f.cls}<${f.targs.join(',')}>`, t);
+    if (f.targs.length && targs.every(w => w === '?')) return f;
+    const sig = this.signature(t);
+    if (f.params) {
+      if (f.params.length !== sig.params.length) throw compileError(`incompatible types: incompatible parameter types in lambda expression: ${rawType(t)} gives ${sig.params.length}, not ${f.params.length}`);
+      f.params.forEach((p, i) => { if (p.type && p.type !== 'var' && sig.params[i] && showType(p.type) !== showType(sig.params[i])) throw compileError(`incompatible types: incompatible parameter types in lambda expression: ${showType(p.type)} where ${showType(sig.params[i])} is needed`); });
+    }
+    return new Fn({ ...f, cls: rawType(t), sig, targs, loose: false });
+  }
+  // an argument that must be a function, such as the one of forEach(). A Comparator<Animal> may also sort a list of Dogs
+  func(v, type, targs = []) {
+    if (v === null) throw javaError('NullPointerException');
+    if (v instanceof Fn && v.sig && v.cls === type) return v;
+    const known = targs.length && targs.every(x => x !== undefined && x !== null);
+    return this.coerce(v, known ? `${type}<${targs.join(',')}>` : type);
+  }
+  ready(cls, native, more) { return new Fn({ cls, native, sig: this.signature(cls), ...more }); }
+
+  makeLambda(node, env) {
+    for (const p of node.params) if (env.find(p.name)) throw compileError(`variable ${p.name} is already defined`);
+    for (const n of node.names) {
+      const v = env.find(n);
+      if (!v) continue;
+      if (v.v === undefined) throw compileError(`variable ${n} might not have been initialized`);
+      if (v.changed) throw this.notFinal(n);
+      v.captured = true;
+    }
+    const home = new Env(null, env.frame);                 // the variables that exist now, not those declared later
+    for (let e = env; e; e = e.parent) for (const n in e.vars) if (!(n in home.vars)) home.vars[n] = e.vars[n];
+    return new Fn({ params: node.params, body: node.body, home });
+  }
+  notFinal(n) { return compileError(`local variables referenced from a lambda expression must be final or effectively final: ${n} changes`); }
+
+  async makeRef(node, env) {
+    const m = node.method, o = node.obj, val = v => ({ kind: 'Value', v });
+    let obj;
+    if (o.kind === 'Super') throw compileError('super:: is not supported here: use a lambda');
+    if (o.kind === 'Var' && !this.lookup(o.name, env) && (this.classes[o.name] || NATIVE_CLASSES.has(o.name) || EXC[o.name] || STATIC_CLASSES.has(o.name))) obj = new ClassRef(o.name);
+    else obj = await this.evalExpr(o, env);
+    if (obj === null) throw this.nullError(o, `use ${m} of`);
+    const call = (x, args) => this.evalMethodCall({ kind: 'MethodCall', obj: val(x), method: m, args: args.map(val) }, env);
+    if (!(obj instanceof ClassRef)) return new Fn({ native: args => call(obj, args) });
+    const c = obj.name;
+    if (m === 'new') return new Fn({ native: args => this.evalNewObj({ typeName: c, args: args.map(val) }, env) });
+    const mine = this.classes[c];
+    if (mine && !this.methodsOf(c, m).length && !['toString', 'equals', 'hashCode', 'getClass'].includes(m) && !this.isA(c, 'Throwable')) throw compileError(`invalid method reference: cannot find symbol: method ${m}() in class ${c}`);
+    const onObject = args => mine ? !this.methodsOf(c, m).some(x => x.mods.includes('static') && x.params.length === args.length) :
+      c === 'String' ? !['valueOf', 'format', 'join', 'copyValueOf'].includes(m) : BOXES[c] ? /^(compareTo|equals|\w+Value)$/.test(m) : !['Math', 'Arrays', 'System', 'Collections'].includes(c);
+    return new Fn({ native: args => {
+      if (!onObject(args)) return call(obj, args);
+      if (!args.length) throw compileError(`invalid method reference: non-static method ${m}() cannot be referenced from a static context`);
+      if (args[0] === null) throw javaError('NullPointerException');
+      if (mine && !(args[0] instanceof Obj && this.isA(args[0].cls, c))) throw bad(kind(args[0]), c);
+      return call(args[0], args.slice(1));
+    } });
+  }
+
+  // run a function. An object of a class that implements the interface works as well
+  async callFn(f, args) {
+    if (f instanceof Obj) return this.callOn(f, FUNC[this.funcOf(f)][0], args, this._lastEnv);
+    const { method, params, ret } = f.sig;
+    this.step();
+    if (args.length !== params.length) throw compileError(`method ${method} in ${f.cls} needs ${params.length} argument${params.length === 1 ? '' : 's'} but was given ${args.length}`);
+    args = args.map((a, i) => params[i] ? this.coerce(a, params[i]) : a);
+    if (++this.depth > 6000) throw javaError('StackOverflowError');
+    let v, node, env = f.home;
+    if (f.native) v = await f.native(args);
+    else {
+      env = new Env(f.home);
+      f.params.forEach((p, i) => { const t = p.type && p.type !== 'var' ? p.type : params[i] || 'Object'; env.declare(p.name, t, this.coerce(args[i], t)); });
+      if (f.body.kind === 'Block') {
+        const r = await this.execBlock(f.body, env);
+        if (ret === 'void' && r && r.v !== undefined) throw compileError('incompatible types: bad return type in lambda expression: unexpected return value');
+        if (ret !== 'void' && (!r || r.v === undefined)) throw compileError('incompatible types: bad return type in lambda expression: missing return value');
+        if (r) { v = r.v; node = r.node; env = r.env; }
+      } else {
+        if (ret === 'void' && !['Assign', 'PreInc', 'PostInc', 'MethodCall', 'Call', 'NewObj'].includes(f.body.kind)) throw compileError('incompatible types: bad return type in lambda expression: the body must do something, such as calling a method');
+        v = await this.evalExpr(f.body, env); node = f.body;
+      }
+    }
+    this.depth--;
+    if (ret === 'void') return undefined;
+    if (v === undefined) throw compileError(`incompatible types: bad return type in lambda expression: void cannot be converted to ${ret ? showType(ret) : 'a value'}`);
+    return ret ? this.coerce(v, ret, node, env) : v;
+  }
+  funcOf(obj) { for (const c of this.chain(obj.cls)) for (const i of c.ifaces) if (FUNC[i] && !this.classes[i]) return i; return null; }
+
+  // f.apply(x), and the methods that make a new function out of f
+  async fnMethod(f, name, args, env) {
+    if (this.classes[f.cls]) return this.callOn(f, name, args, env);
+    if (name === f.sig.method) return this.callFn(f, args);
+    const t = f.targs, a = args[0], run = (g, x) => this.callFn(g, x), key = f.cls + '.' + name + args.length;
+    if (/^Comparator\.(reversed|thenComparing)/.test(key)) {
+      if (f.loose) throw compileError(`cannot find symbol: Java does not know the type of the lambda before .${name}(): write it, as in (Learner x) -> ..., or use a method reference such as Learner::getName`);
+      if (key === 'Comparator.reversed0') return this.ready('Comparator', ([x, y]) => run(f, [y, x]), { targs: t });
+      const next = name === 'thenComparing' && args.length === 1 && (a instanceof Obj || (a instanceof Fn && (a.cls === 'Comparator' || (a.params && a.params.length === 2)))) ? this.func(a, 'Comparator', [t[0]]) : this.byKey(name.replace('thenC', 'c'), args, t[0]);
+      return this.ready('Comparator', async ([x, y]) => await run(f, [x, y]) || run(next, [x, y]), { targs: t });
+    }
+    if (/^(Bi)?Consumer\.andThen1$/.test(key)) { const g = this.func(a, f.cls, t); return this.ready(f.cls, async x => { await run(f, x); await run(g, x); }, { targs: t }); }
+    if (/^((Bi)?Function|(Unary|Binary)Operator)\.andThen1$/.test(key)) { const g = this.func(a, 'Function'); return this.ready(/^B/.test(f.cls) ? 'BiFunction' : 'Function', async x => run(g, [await run(f, x)])); }
+    if (/^(Function|UnaryOperator)\.compose1$/.test(key)) { const g = this.func(a, 'Function'); return this.ready('Function', async x => run(f, [await run(g, x)])); }
+    if (/Predicate\.negate0$/.test(key)) return this.ready(f.cls, async x => !await run(f, x), { targs: t, sig: f.sig });
+    if (/Predicate\.(and|or)1$/.test(key)) { const g = this.func(a, f.cls, t); return this.ready(f.cls, async x => name === 'and' ? await run(f, x) && await run(g, x) : await run(f, x) || await run(g, x), { targs: t, sig: f.sig }); }
+    return this.objectMethod(f, name, args, env);
+  }
+  // Comparator.comparing(Learner::getName), comparingInt(...), comparingDouble(...)
+  byKey(name, args, type) {
+    const num = /^comparing(Int|Double|Long)$/.exec(name), order = args.length === 2 && !num ? this.func(args[1], 'Comparator') : null;
+    if ((!num && name !== 'comparing') || !args.length || args.length > (num ? 1 : 2)) throw noSymbol(`method ${name}(${args.map(kind).join(',')}) in class Comparator`);
+    const f = args[0], key = f instanceof Fn && f.sig ? f : this.func(f, num ? `To${num[1]}Function` : 'Function', num ? [type] : []);
+    if (!num && !(key instanceof Fn && key.sig.method === 'apply')) throw bad(kind(key), 'Function');
+    return this.ready('Comparator', async ([a, b]) => { const x = await this.callFn(key, [a]), y = await this.callFn(key, [b]); return order ? this.callFn(order, [x, y]) : Math.sign(await this.compare(x, y)); },
+      { targs: type ? [type] : [], loose: !type && f instanceof Fn && !!f.params && f.params.some(p => !p.type) });
+  }
+  comparators(cls, name, args, no) {
+    const key = name + args.length, natural = back => this.ready('Comparator', ([a, b]) => back ? this.compare(b, a) : this.compare(a, b));
+    if (cls === 'Map.Entry') {
+      const part = { comparingByKey: 'k', comparingByValue: 'v' }[name], order = args.length ? this.func(args[0], 'Comparator') : natural(false);
+      if (!part || args.length > 1) throw no();
+      return this.ready('Comparator', ([a, b]) => this.callFn(order, [a.e[part], b.e[part]]));
+    }
+    if (cls !== 'Comparator') { if (key === 'identity0') return this.ready(cls, async ([x]) => x); throw no(); }
+    if (key === 'naturalOrder0' || key === 'reverseOrder0') return natural(name === 'reverseOrder');
+    return this.byKey(name, args);
+  }
+
   primitive(t) { return ['int', 'long', 'double', 'float', 'char', 'boolean', 'short', 'byte'].includes(t); }
   bool(v) { if (typeof v !== 'boolean') throw bad(kind(v), 'boolean'); return v; }
 
@@ -1025,6 +1214,9 @@ class JavaInterpreter {
         return makeArr(items, node.type);
       }
       case 'NewObj':  return this.evalNewObj(node, env);
+      case 'Lambda':  return this.makeLambda(node, env);
+      case 'MethodRef': return this.makeRef(node, env);
+      case 'Value':   return node.v;
     }
     throw { message: `Unknown expression: ${node.kind}` };
   }
@@ -1087,7 +1279,7 @@ class JavaInterpreter {
     throw compileError('unexpected type: a variable was expected before =');
   }
   constant(cls, name) {
-    const c = { System: { out: new Native('PrintStream'), err: new Native('PrintStream'), in: new Native('InputStream') },
+    const c = { System: { out: new Native('PrintStream'), err: new Native('PrintStream'), in: new Native('InputStream') }, Map: { Entry: new ClassRef('Map.Entry') },
       Math: { PI: new Dbl(Math.PI), E: new Dbl(Math.E) },
       Integer: { MAX_VALUE: 2147483647, MIN_VALUE: -2147483648 }, Long: { MAX_VALUE: 9223372036854775807n, MIN_VALUE: -9223372036854775808n },
       Double: { MAX_VALUE: new Dbl(Number.MAX_VALUE), MIN_VALUE: new Dbl(Number.MIN_VALUE), POSITIVE_INFINITY: new Dbl(Infinity), NEGATIVE_INFINITY: new Dbl(-Infinity), NaN: new Dbl(NaN) } }[cls];
@@ -1096,6 +1288,8 @@ class JavaInterpreter {
   read(ref) { if (ref.v === undefined) throw compileError(`variable ${ref.name} might not have been initialized`); return ref.v; }
   write(ref, v) {
     if (ref.fin && !(ref.v === undefined || ref.unset)) throw compileError(`cannot assign a value to final variable ${ref.name}`);
+    if (ref.captured) throw this.notFinal(ref.name);
+    if (ref.v !== undefined) ref.changed = true;
     if (ref.unset) ref.unset = false;
     ref.v = v; return v;
   }
@@ -1114,7 +1308,9 @@ class JavaInterpreter {
     const op = node.op;
     if (op === '&&') return this.bool(await this.evalExpr(node.left, env)) && this.bool(await this.evalExpr(node.right, env));
     if (op === '||') return this.bool(await this.evalExpr(node.left, env)) || this.bool(await this.evalExpr(node.right, env));
-    const l = await this.evalExpr(node.left, env), r = await this.evalExpr(node.right, env);
+    const l = await this.evalExpr(node.left, env), early = op === '+' && (l instanceof Obj || l instanceof Coll) ? await this.str(l) : null;   // text first: the right side may change the object
+    const r = await this.evalExpr(node.right, env);
+    if (early !== null && typeof r === 'string') return early + r;
     if (l === undefined || r === undefined) throw compileError("'void' type not allowed here");
     if (op === '==') return same(l, r);
     if (op === '!=') return !same(l, r, '!=');
@@ -1172,6 +1368,7 @@ class JavaInterpreter {
   }
 
   async invoke(m, args, self) {
+    if (!m.body && self instanceof Fn) return this.callFn(self, args);
     if (!m.body) throw compileError(`abstract method ${m.name}() cannot be called directly`);
     if (++this.depth > 6000) throw javaError('StackOverflowError');
     const env = new Env(null, { cls: m.cls, self });
@@ -1201,6 +1398,9 @@ class JavaInterpreter {
   // a method on an object, using the object's own version (polymorphism)
   async callOn(obj, name, args, env, from = obj.cls) {
     const list = this.methodsOf(from, name).filter(m => !m.mods.includes('private') || m.cls === env.frame.cls || !this.methodsOf(from, name).some(x => !x.mods.includes('private')));
+    if (!list.length && obj instanceof Obj && this.funcOf(obj) && !['toString', 'equals', 'hashCode', 'getClass'].includes(name)) {      // new ByMark().reversed()
+      const t = this.funcOf(obj); return this.fnMethod(this.ready(t, x => this.callOn(obj, FUNC[t][0], x, env)), name, args, env);
+    }
     if (!list.length) return this.objectMethod(obj, name, args, env);
     const m = this.pick(list, args, name + '()');
     this.checkAccess(m, name + '()', env.frame.cls);
@@ -1247,6 +1447,7 @@ class JavaInterpreter {
     if (typeof obj === 'string') return this.stringMethod(obj, name, args);
     if (obj instanceof Obj) return this.callOn(obj, name, args, env);
     if (obj instanceof Coll) return this.collMethod(obj, name, args, node, env);
+    if (obj instanceof Fn) return this.fnMethod(obj, name, args, env);
     if (obj instanceof Native) return this.nativeMethod(obj, name, args);
     if (Array.isArray(obj)) {
       if (name === 'clone') return makeArr(obj.slice(), obj.t);
@@ -1265,7 +1466,7 @@ class JavaInterpreter {
   async evalNewObj(node, env) {
     const args = await this.evalArgs(node.args, env), name = rawType(node.typeName);
     if (MAKES.has(name) && !this.classes[name]) return this.newColl(name, typeArgs(node.typeName), args);
-    if (COLL[name] && !this.classes[name]) throw compileError(`${name} is abstract; cannot be instantiated`);
+    if ((COLL[name] || FUNC[name]) && !this.classes[name]) throw compileError(`${name} is abstract; cannot be instantiated`);
     if (this.classes[name]) {
       const c = this.classes[name];
       if (c.isAbstract) throw compileError(`${name} is abstract; cannot be instantiated`);
@@ -1344,14 +1545,15 @@ class JavaInterpreter {
   async newColl(name, targs, args) {
     const c = new Coll(name, targs), from = args[0]; c.set = isSet(name);
     if (from === null) throw javaError('NullPointerException');
-    if (typeof from === 'number') { if (from < 0) throw javaError('IllegalArgumentException', `Illegal ${name === 'ArrayList' ? 'Capacity' : 'initial capacity'}: ${from}`); while (c.cap < from) c.cap *= 2; if (from <= 8 && name !== 'ArrayList') { c.cap = 1; while (c.cap < from) c.cap *= 2; } }
+    if (typeof from === 'number' && name !== 'LinkedList' && !/^Tree/.test(name)) { if (from < 0) throw javaError('IllegalArgumentException', `Illegal ${name === 'ArrayList' ? 'Capacity' : 'initial capacity'}: ${from}`); while (c.cap < from) c.cap *= 2; if (from <= 8 && name !== 'ArrayList') { c.cap = 1; while (c.cap < from) c.cap *= 2; } }
     else if (from instanceof Coll) {
       if (isMap(name) !== isMap(from.cls)) throw bad(from.cls, name);
       if (!c.targs) c.targs = from.targs;
       const n = from.items.length, want = isMap(name) ? n / 0.75 + 1 : Math.max(Math.trunc(n / 0.75) + 1, 16);
       if (n) { c.cap = 1; while (c.cap < Math.trunc(want)) c.cap *= 2; }
       for (const x of this.sorted(from)) await (isMap(name) ? this.put(c, x.k, x.v) : this.addTo(c, from.set ? x.k : x));
-    } else if (args.length) throw noSymbol(`constructor ${name}(${args.map(kind).join(',')})`);
+    } else if (args.length === 1 && /^Tree/.test(name) && (from instanceof Fn || (from instanceof Obj && this.isA(from.cls, 'Comparator')))) c.cmp = this.func(from, 'Comparator', targs && targs.length ? [targs[0]] : []);
+    else if (args.length) throw noSymbol(`constructor ${name}(${args.map(kind).join(',')})`);
     return c;
   }
   elem(c, v, i = 0, node) { return c.targs && c.targs[i] !== undefined && c.targs[i] !== '?' ? this.coerce(v, readType(c.targs[i]), node) : v; }
@@ -1395,11 +1597,12 @@ class JavaInterpreter {
     if (typeof a === 'boolean' && typeof b === 'boolean') return a - b;
     throw compileError(`${kind(a)} has no order: let the class implement Comparable<${kind(a)}> and write compareTo()`);
   }
-  async sortList(list) {                                   // a stable merge sort, as in Java
+  order(a, b, by) { return by ? this.callFn(by, [a, b]) : this.compare(a, b); }
+  async sortList(list, by) {                                   // a stable merge sort, as in Java
     if (list.length < 2) return list;
-    const m = list.length >> 1, a = await this.sortList(list.slice(0, m)), b = await this.sortList(list.slice(m)), out = [];
+    const m = list.length >> 1, a = await this.sortList(list.slice(0, m), by), b = await this.sortList(list.slice(m), by), out = [];
     let i = 0, j = 0;
-    while (i < a.length && j < b.length) out.push(await this.compare(a[i], b[j]) <= 0 ? a[i++] : b[j++]);
+    while (i < a.length && j < b.length) out.push(await this.order(a[i], b[j], by) <= 0 ? a[i++] : b[j++]);
     return out.concat(a.slice(i), b.slice(j));
   }
   // the order in which Java walks through it: a HashMap by hash, a TreeMap is kept sorted, the others as added
@@ -1409,7 +1612,7 @@ class JavaInterpreter {
     return c.items.map((e, i) => [spot(e), i, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
   }
   async entry(c, k) {
-    if (c.cls.startsWith('Tree')) { for (const e of c.items) if (!await this.compare(k, e.k)) return e; return null; }
+    if (c.cls.startsWith('Tree')) { for (const e of c.items) if (!await this.order(k, e.k, c.cmp)) return e; return null; }
     for (const e of c.byHash.get(await this.hashOf(k)) || []) if (await this.equal(k, e.k)) return e;
     return null;
   }
@@ -1417,8 +1620,8 @@ class JavaInterpreter {
     const old = await this.entry(c, k);
     if (old) { const was = old.v; old.v = v; return was; }
     if (c.cls.startsWith('Tree')) {
-      await this.compare(k, k);
-      let i = 0; while (i < c.items.length && await this.compare(c.items[i].k, k) < 0) i++;
+      await this.order(k, k, c.cmp);
+      let i = 0; while (i < c.items.length && await this.order(c.items[i].k, k, c.cmp) < 0) i++;
       c.items.splice(i, 0, { k, v });
     } else {
       const h = await this.hashOf(k), e = { k, v, h };
@@ -1441,7 +1644,7 @@ class JavaInterpreter {
     const src = c.of || c, list = c.set || c.of ? this.sorted(c).slice() : null;
     let i = 0, mod = src.mod, last;
     return {
-      more: () => i !== (list ? list.length : c.items.length),
+      more: () => c.cls === 'LinkedList' ? i < c.items.length : i !== (list ? list.length : c.items.length),
       next: () => {
         if (src.mod !== mod) throw javaError('ConcurrentModificationException');
         if (i >= (list ? list.length : c.items.length)) throw javaError('NoSuchElementException');
@@ -1449,6 +1652,7 @@ class JavaInterpreter {
       },
       remove: async () => {
         if (last === undefined) throw javaError('IllegalStateException');
+        if (c.fixed && c.fixed !== 'view') throw javaError('UnsupportedOperationException');
         if (!list) { c.items.splice(last, 1); src.mod++; i = last; }
         else { const e = c.of ? c.entries[last] : list[last]; this.drop(src, e); }
         mod = src.mod; last = undefined;
@@ -1466,7 +1670,7 @@ class JavaInterpreter {
 
   async collMethod(c, name, args, node, env) {
     const L = c.items, n = args.length, a = args[0], no = () => noSymbol(`method ${name}(${args.map(kind).join(',')}) in class ${c.cls}`);
-    const at = (i, max = L.length - 1) => { i = this.coerce(i, 'int', node.args[0]); if (i < 0 || i > max) throw javaError('IndexOutOfBoundsException', max === L.length ? `Index: ${i}, Size: ${L.length}` : `Index ${i} out of bounds for length ${L.length}`); return i; };
+    const at = (i, max = L.length - 1) => { i = this.coerce(i, 'int', node.args[0]); if (i < 0 || i > max) throw javaError('IndexOutOfBoundsException', max === L.length || c.cls === 'LinkedList' ? `Index: ${i}, Size: ${L.length}` : `Index ${i} out of bounds for length ${L.length}`); return i; };
     const coll = v => { if (v === null) throw javaError('NullPointerException'); if (!(v instanceof Coll) || isMap(v.cls)) throw bad(kind(v), 'Collection'); return this.sorted(v).map(x => v.set ? x.k : x); };
     const list = this.isA(c.cls, 'List');
     if (name === 'size' && !n) return L.length;
@@ -1478,6 +1682,21 @@ class JavaInterpreter {
     if (c.fixed && (c.fixed !== 'sized' || !['set'].includes(name)) && ['add', 'addAll', 'remove', 'removeAll', 'retainAll', 'clear', 'set', 'put', 'putAll', 'putIfAbsent'].includes(name)) {
       if (c.fixed === 'view') throw compileError(`${name}() on the keys or values of a map does not work here: change the map itself`);
       throw javaError('UnsupportedOperationException');
+    }
+    const T = c.targs || [];
+    if (name === 'forEach' && n === 1) {
+      const f = this.func(a, isMap(c.cls) ? 'BiConsumer' : 'Consumer', isMap(c.cls) ? [T[0], T[1]] : [T[0]]);
+      if (!isMap(c.cls) && c.cls !== 'ArrayList') { for (const w = this.walk(c); w.more();) await this.callFn(f, [w.next()]); return undefined; }
+      const mod = c.mod, items = isMap(c.cls) ? this.sorted(c).slice() : L;
+      for (let i = 0; i < items.length && (c.mod === mod || /Hash/.test(c.cls)); i++) await this.callFn(f, isMap(c.cls) ? [items[i].k, items[i].v] : [items[i]]);
+      if (c.mod !== mod) throw javaError('ConcurrentModificationException');
+      return undefined;
+    }
+    if (name === 'removeIf' && n === 1 && !isMap(c.cls)) {
+      const f = this.func(a, 'Predicate', [T[0]]); let any = false;
+      if (c.fixed === 'all') throw javaError('UnsupportedOperationException');
+      for (const w = this.walk(c); w.more();) if (await this.callFn(f, [w.next()])) { await w.remove(); any = true; }
+      return any;
     }
     if (name === 'clear' && !n) { L.length = 0; c.byHash.clear(); c.mod++; return undefined; }
 
@@ -1492,6 +1711,21 @@ class JavaInterpreter {
         case 'containsKey1': return !!await key();
         case 'containsValue1': for (const e of L) if (await this.equal(a, e.v)) return true; return false;
         case 'remove1': { const e = await key(); if (!e) return null; this.drop(c, e); return e.v; }
+        case 'computeIfAbsent2': { const f = this.func(args[1], 'Function', [T[0], T[1]]), e = await key(); if (e && e.v !== null) return e.v; const v = await this.callFn(f, [a]); if (v !== null) await this.put(c, this.elem(c, a), v); return v; }
+        case 'compute2': case 'computeIfPresent2': {
+          const f = this.func(args[1], 'BiFunction', [T[0], T[1], T[1]]), e = await key(), old = e ? e.v : null;
+          if (old === null && name === 'computeIfPresent') return null;
+          const v = await this.callFn(f, [a, old]);
+          if (v !== null) await this.put(c, this.elem(c, a), v); else if (e) this.drop(c, e);
+          return v;
+        }
+        case 'merge3': {
+          const f = this.func(args[2], 'BiFunction', [T[1], T[1], T[1]]), e = await key(), now = this.elem(c, args[1], 1, node.args[1]);
+          const v = e && e.v !== null ? await this.callFn(f, [e.v, now]) : now;
+          if (v !== null) await this.put(c, this.elem(c, a), v); else this.drop(c, e);
+          return v;
+        }
+        case 'replaceAll1': { const f = this.func(a, 'BiFunction', [T[0], T[1], T[1]]); for (const e of this.sorted(c).slice()) e.v = await this.callFn(f, [e.k, e.v]); return undefined; }
         case 'keySet0': case 'values0': case 'entrySet0': return this.view(c, name);
         case 'firstKey0': case 'lastKey0': if (c.cls !== 'TreeMap') break; if (!L.length) throw javaError('NoSuchElementException'); return L[name === 'firstKey' ? 0 : L.length - 1].k;
       }
@@ -1516,7 +1750,8 @@ class JavaInterpreter {
         if (c.set) { const e = await this.entry(c, a); if (e) this.drop(c, e); return !!e; }
         if (!list) break;
         // remove(2) takes out place 2; remove("Sam") and remove(Integer.valueOf(2)) take out that item
-        const arg = node.args[0], boxed = arg.kind === 'Cast' ? !this.primitive(arg.type) : arg.kind === 'MethodCall' ? arg.method === 'valueOf' || (arg.method === 'get' && !(await this.evalExpr(arg.obj, env) instanceof Obj)) :
+        const arg = node.args[0], held = c.cls === 'LinkedList' && node.obj.kind === 'Var' ? rawType((this.lookup(node.obj.name, env) || {}).t) : '';
+        const boxed = held === 'Queue' || held === 'Deque' ? true : arg.kind === 'Cast' ? !this.primitive(arg.type) : arg.kind === 'MethodCall' ? arg.method === 'valueOf' || (arg.method === 'get' && !(await this.evalExpr(arg.obj, env) instanceof Obj)) :
           arg.kind === 'Var' ? !this.primitive((this.lookup(arg.name, env) || {}).t) : false;
         if ((typeof a === 'number' || a instanceof Chr) && !boxed) { c.mod++; return L.splice(at(a), 1)[0]; }
         for (let i = 0; i < L.length; i++) if (await this.equal(a, L[i])) { L.splice(i, 1); c.mod++; return true; }
@@ -1535,8 +1770,27 @@ class JavaInterpreter {
         if (from < 0) throw javaError('IndexOutOfBoundsException', `fromIndex = ${from}`); if (to > L.length) throw javaError('IndexOutOfBoundsException', `toIndex = ${to}`); if (from > to) throw javaError('IllegalArgumentException', `fromIndex(${from}) > toIndex(${to})`);
         const s = new Coll('ArrayList', c.targs); s.items = L.slice(from, to); return s;
       }
-      case 'sort1': if (a !== null) break; L.splice(0, L.length, ...await this.sortList(L)); c.mod++; return undefined;
+      case 'sort1': {
+        const by = a === null ? null : this.func(a, 'Comparator', [T[0]]);
+        if (c.fixed === 'all') throw javaError('UnsupportedOperationException');
+        L.splice(0, L.length, ...await this.sortList(L, by)); if (c.cls === 'ArrayList') c.mod++; return undefined;
+      }
+      case 'replaceAll1': { const f = this.func(a, 'UnaryOperator', [T[0]]); if (c.fixed === 'all') throw javaError('UnsupportedOperationException'); for (let i = 0; i < L.length; i++) L[i] = await this.callFn(f, [L[i]]); return undefined; }
     }
+    if (c.cls === 'LinkedList') {                          // also a Queue and a Deque
+      const first = () => { if (!L.length) throw javaError('NoSuchElementException'); }, item = () => this.elem(c, a, 0, node.args[0]);
+      switch (name + n) {
+        case 'getFirst0': case 'element0': first(); return L[0];
+        case 'getLast0': first(); return L[L.length - 1];
+        case 'peek0': case 'peekFirst0': return L.length ? L[0] : null;
+        case 'peekLast0': return L.length ? L[L.length - 1] : null;
+        case 'removeFirst0': case 'remove0': case 'pop0': first(); c.mod++; return L.shift();
+        case 'removeLast0': first(); c.mod++; return L.pop();
+        case 'poll0': case 'pollFirst0': if (!L.length) return null; c.mod++; return L.shift();
+        case 'pollLast0': if (!L.length) return null; c.mod++; return L.pop();
+        case 'addFirst1': case 'push1': case 'offerFirst1': L.unshift(item()); c.mod++; return name === 'offerFirst' ? true : undefined;
+        case 'addLast1': case 'offerLast1': case 'offer1': L.push(item()); c.mod++; return name === 'addLast' ? undefined : true;
+      }    }
     throw no();
   }
 
@@ -1547,14 +1801,15 @@ class JavaInterpreter {
     if (cls === 'List' && name === 'of') { if (items.includes(null)) throw javaError('NullPointerException'); return make(items, 'all'); }
     if (cls === 'List' && name === 'copyOf' && c instanceof Coll) return make(this.sorted(c).map(x => c.set ? x.k : x), 'all');
     if (cls !== 'Collections') throw no();
+    if (name === 'reverseOrder' && args.length < 2) { const by = args.length ? this.func(c, 'Comparator') : null; return this.ready('Comparator', ([a, b]) => this.order(b, a, by)); }
     if (c === null) throw javaError('NullPointerException');
     if (!(c instanceof Coll) || isMap(c.cls)) throw no();
-    const L = c.items, vals = this.sorted(c).map(x => c.set ? x.k : x), key = name + args.length;
-    if (key === 'max1' || key === 'min1') { if (!L.length) throw javaError('NoSuchElementException'); let best = vals[0]; for (const v of vals.slice(1)) { const d = await this.compare(v, best); if (name === 'max' ? d > 0 : d < 0) best = v; } return best; }
+    const L = c.items, by = args.length === 2 && ['max', 'min', 'sort'].includes(name) && args[1] !== null ? this.func(args[1], 'Comparator', c.targs || []) : null, vals = this.sorted(c).map(x => c.set ? x.k : x), key = name + args.length;
+    if (name === 'max' || name === 'min') { if (!L.length) throw javaError('NoSuchElementException'); let best = vals[0]; for (const v of vals.slice(1)) { const d = await this.order(v, best, by); if (name === 'max' ? d > 0 : d < 0) best = v; } return best; }
     if (key === 'frequency2') { let k = 0; for (const v of vals) if (await this.equal(v, args[1])) k++; return k; }
     if (!this.isA(c.cls, 'List')) throw no();
     if (c.fixed === 'all' && ['sort', 'reverse', 'shuffle', 'swap'].includes(name)) throw javaError('UnsupportedOperationException');
-    if (key === 'sort1') { L.splice(0, L.length, ...await this.sortList(L)); c.mod++; return undefined; }
+    if (name === 'sort') { L.splice(0, L.length, ...await this.sortList(L, by)); if (c.cls === 'ArrayList') c.mod++; return undefined; }
     if (key === 'reverse1') { L.reverse(); return undefined; }
     if (key === 'shuffle1' || key === 'shuffle2') {
       const rnd = args[1] || await this.evalNewObj({ typeName: 'Random', args: [] }, this._lastEnv);
@@ -1718,6 +1973,7 @@ class JavaInterpreter {
 
   async staticMethod(cls, name, args) {
     const a = args[0], b = args[1], no = () => noSymbol(`method ${name}(${args.map(kind).join(',')}) in class ${cls}`);
+    if (['Comparator', 'Function', 'UnaryOperator', 'Map.Entry'].includes(cls)) return this.comparators(cls, name, args, no);
     if (['Collections', 'List', 'Set', 'Map'].includes(cls) || (cls === 'Arrays' && name === 'asList')) return this.collections(cls, name, args, no);
     if (cls === 'Math') {
       const d = i => this.coerce(args[i], 'double').v, one = ['sqrt', 'floor', 'ceil', 'log', 'log10', 'exp', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'cbrt'];
@@ -1812,7 +2068,12 @@ class JavaInterpreter {
         case 'deepToString': return list(a, true);
         case 'sort': {
           const from = args.length > 2 ? args[1] : 0, to = args.length > 2 ? args[2] : a.length, part = a.slice(from, to);
-          if (part.some(x => x instanceof Obj)) throw compileError('Arrays.sort works on numbers, characters and Strings here');
+          if (args.length === 2) {
+            if (this.primitive(elemType(a.t))) throw compileError(`no suitable method found for sort(${kind(a)},Comparator): use an array of objects such as Integer[]`);
+            const by = b === null ? null : this.func(b, 'Comparator', [showType(elemType(a.t))]);
+            (await this.sortList(part, by)).forEach((v, i) => { a[i] = v; }); return undefined;
+          }
+          if (part.some(x => x instanceof Obj)) { (await this.sortList(part)).forEach((v, i) => { a[from + i] = v; }); return undefined; }
           if (part.some(x => x === null)) throw javaError('NullPointerException');
           part.sort((x, y) => x instanceof Dbl ? x.v - y.v : isNum(x) ? num(x) - num(y) : x < y ? -1 : x > y ? 1 : 0).forEach((v, i) => { a[from + i] = v; });
           return undefined;
