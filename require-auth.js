@@ -118,13 +118,14 @@
       }
       const header = document.querySelector('.lesson-header');
       if (!header) return null;
+      const intro = document.querySelector('.ml-open');   // an introduction written for visitors stays open
       for (let node = header; node && node !== document.body; node = node.parentElement) {
         for (let n = node.nextElementSibling; n; n = n.nextElementSibling) {
-          if (/^(SCRIPT|STYLE|NAV|FOOTER|NOSCRIPT|LINK)$/.test(n.tagName) || n.id === 'ml-main' || n.classList.contains('ml-skip')) continue;
+          if (/^(SCRIPT|STYLE|NAV|FOOTER|NOSCRIPT|LINK)$/.test(n.tagName) || n === intro || n.id === 'ml-main' || n.classList.contains('ml-skip')) continue;
           n.classList.add('ml-paywalled');
         }
       }
-      return header;
+      return intro || header;
     }
 
     function injectStyles() {
@@ -134,6 +135,12 @@
       st.textContent = `
         .ml-locked .ml-paywalled{display:none!important}
         .ml-locked .ml-toc{display:none!important}
+        .ml-locked .ml-open{display:block}
+        .ml-open{max-width:760px;margin:0 auto;padding:8px 24px 0;font-size:17px;line-height:1.6}
+        .mlp .ml-open{margin:0;padding:8px clamp(18px,3.4vw,54px) 0}.mlp .ml-wall ul{margin-left:0}
+        .ml-open h2{font-size:26px;line-height:1.15;margin:18px 0 10px}.ml-open h3{font-size:19px;line-height:1.2;margin:24px 0 8px}
+        .ml-open p{margin:0 0 12px}.ml-open ul{margin:0 0 12px;padding-left:22px}.ml-open li{margin:4px 0}
+        html:not([lang^=af]) .ml-open [lang=af],html[lang^=af] .ml-open [lang=en]{display:none}
         .ml-locked #lessonPanel .ml-wall ~ *{display:none!important}
         .ml-wall{max-width:640px;margin:36px auto 72px;padding:28px 26px;text-align:center;
           border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.035);

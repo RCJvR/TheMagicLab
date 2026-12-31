@@ -988,7 +988,7 @@
     const defaultTopic = opts.topic || '';
     quizStyle();
     let lang = 'en';
-    try { lang = localStorage.getItem('dd-quiz-lang') === 'af' ? 'af' : 'en'; } catch (e) { /* private mode */ }
+    try { lang = (localStorage.getItem('dd-quiz-lang') || localStorage.getItem('ml_lang')) === 'af' ? 'af' : 'en'; } catch (e) { /* private mode */ }
     let extra = global.DD_QUIZ || null;
     const answered = {};      // question index → the option chosen
 

@@ -26,7 +26,7 @@
     'Locked': 'Gesluit', 'Previous step ( ← )': 'Vorige stap ( ← )', 'Next step ( → )': 'Volgende stap ( → )',
   };
   const LANG = {
-    get() { try { const v = localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang'); return v === 'af' ? 'af' : 'en'; } catch (e) { return 'en'; } },
+    get() { try { const v = localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang') || localStorage.getItem('ml_lang'); return v === 'af' ? 'af' : 'en'; } catch (e) { return 'en'; } },
     set(v) { try { localStorage.setItem('dd-lang', v); localStorage.setItem('dd-quiz-lang', v); } catch (e) { /* private mode */ } },
     table: null,
     // load af-common.js and this chapter's file (once); resolves when both have been tried

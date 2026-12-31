@@ -396,7 +396,7 @@ function sync(first) {
   if (swap) root.classList.toggle('mlp-room', !!stage.paint);
   if (maths) lang = document.documentElement.lang === 'af' || (window.MLLang && MLLang.getLang() === 'af') ? 'af' : 'en';
   ink.textContent = `.mlp{--c:${stage.colour}}`; // in a sheet the light theme leaves alone, so the poster keeps its colour
-  if (druid) { try { lang = (localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang')) === 'af' ? 'af' : 'en'; } catch (e) {} }
+  if (druid) { try { lang = (localStorage.getItem('dd-lang') || localStorage.getItem('dd-quiz-lang') || localStorage.getItem('ml_lang')) === 'af' ? 'af' : 'en'; } catch (e) {} }
   const L = W[lang], bk = $('.mlp-bk', top), old = parts[cur];
   put(bk, `<i aria-hidden="true"></i><span>${stage.subject[lang === 'af' ? 1 : 0]}</span>`); bk.href = stage.subject[2];
   $('.mlp-ti', top).textContent = title(); put($('.mlp-co', top), `<i aria-hidden="true"></i><span>${L.contents}</span>`); $('input', po).setAttribute('aria-label', stage.slider ? stage.slider.label[lang === 'af' ? 1 : 0] : L.slide); $('input', po).hidden = stage.slider === false; $('input', po).step = stage.slider ? 1 / stage.slider.steps : .005; foot.setAttribute('aria-label', L.parts);
