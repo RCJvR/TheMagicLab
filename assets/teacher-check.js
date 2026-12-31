@@ -46,7 +46,7 @@
         else push.push(t);
       }
       synced = true; store(); await send(push);
-    } catch (e) { console.warn('[MagicLab] Skills Seer results stay on this device for now:', e.message); }
+    } catch (e) { console.warn('[MagicLab] Teacher Skills Check results stay on this device for now:', e.message); }
   }
   async function send(ids) {
     if (!db || !me || !ids.length) return;
@@ -59,7 +59,7 @@
     } catch (e) {
       if (owner !== me) return;
       synced = false;                                                              // it stays in this browser and is sent at the next visit
-      console.warn('[MagicLab] Skills Seer could not save to the account:', e.message);
+      console.warn('[MagicLab] Teacher Skills Check could not save to the account:', e.message);
     }
     store();
   }
@@ -312,7 +312,7 @@
     $('#clear').onclick = clearAll;
   }
   async function clearAll() {
-    if (!confirm('Delete all your Skills Seer results? You cannot undo this.')) return;
+    if (!confirm('Delete all your Teacher Skills Check results? You cannot undo this.')) return;
     if (db && me) {
       let error; try { ({ error } = await db.from('teacher_checks').delete().eq('teacher_id', me)); } catch (e) { error = e; }
       if (error && Object.values(state.topics).some(t => t.s)) { alert('Your results could not be deleted from your account. Check your internet connection and try again.'); return; }

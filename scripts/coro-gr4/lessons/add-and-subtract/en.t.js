@@ -14,5 +14,5 @@ s3tag: 'Explore 3 · Read', s3title: 'What Will It Say?', s3how: 'Read the block
 s3predict: '<strong>Think first:</strong> Keep a finger on the block, and write down what is in each variable. <strong>Then choose.</strong>',
 reAsk: 'What does the sprite say?',
 reC: [['Look at the sign.', ['11', '65', '6 + 5'], 0, 'The computer works out 6 + 5 and says the answer.'], ['This is not a + block.', ['11', '65', '6 5'], 1, 'Join only sticks the two together: 6 and 5 make 65.'], ['The points start at 10.', ['10', '4', '6'], 2, '10 − 4 = 6, and points becomes 6.'], ['Look carefully at which variable is in each box.', ['11', '16', '6'], 1, '“nest 1” is in both boxes: 8 + 8 = 16.'], ['First nest 1, then nest 2.', ['7', '11', '92'], 0, '9 − 2 = 7.']],
-reEnd: (p, n) => p === n ? 'You calculate like a computer!' : p + ' of ' + n + ' right.', reTip: 'You can build all these programs in the Coding Cauldron and test your answers.'
+reEnd: (p, n) => p === n ? 'You calculate like a computer!' : p + ' of ' + n + ' right.', reTip: 'You can build all these programs in Block Coding and test your answers.'
 }

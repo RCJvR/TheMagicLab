@@ -79,14 +79,14 @@
     wrap.innerHTML = `
       <div class="mmr-head">
         <div>
-          <h2 class="mmr-title">Math Magician results</h2>
+          <h2 class="mmr-title">Mathematics results</h2>
           <div class="mmr-sub">Practice by learners in this class while signed in. A topic is weak below ${MASTERY}% over the learner's last 12 answers.</div>
         </div>
         <div class="mmr-grades" role="group" aria-label="Grade">
           ${grades.map(x => `<button type="button" class="mmr-grade${x === g ? ' on' : ''}${has.has(x) ? '' : ' empty'}" data-g="${x}" aria-pressed="${x === g}">Gr ${x}</button>`).join('')}
         </div>
       </div>
-      ${!active.length ? `<div class="mmr-empty">No learner in this class has practised Grade ${g} Math Magician while signed in yet.${has.size ? ' Grades with results are shown in bold above.' : ''}</div>` : `
+      ${!active.length ? `<div class="mmr-empty">No learner in this class has practised Grade ${g} Mathematics while signed in yet.${has.size ? ' Grades with results are shown in bold above.' : ''}</div>` : `
       <div class="mmr-summary">
         <div class="mmr-stat"><div class="mmr-stat-v">${active.length}<span>/${state.students.length}</span></div><div class="mmr-stat-l">learners practising</div></div>
         <div class="mmr-stat"><div class="mmr-stat-v">${classN.toLocaleString()}</div><div class="mmr-stat-l">questions answered</div></div>
@@ -118,7 +118,7 @@
             </li>`; }).join('')}</ol>` : `<p class="mmr-note">No topic is below ${MASTERY}% for the class.</p>`}
         </section>
       </div>`}
-      <div class="mmr-table-wrap" tabindex="0" role="region" aria-label="Math Magician results for each learner">
+      <div class="mmr-table-wrap" tabindex="0" role="region" aria-label="Mathematics results for each learner">
         <table class="student-table mmr-table">
           <thead><tr>
             <th>Learner <span class="mmr-th-note">weakest first</span></th>
@@ -158,13 +158,13 @@
     state = null;
     wrap.innerHTML = '';
     if (!students?.length || !window.MagicLabAuth?.isLoggedIn()) return;
-    wrap.innerHTML = '<div class="mmr-empty">Loading Math Magician results…</div>';
+    wrap.innerHTML = '<div class="mmr-empty">Loading Mathematics results…</div>';
     const sb = window.MagicLabAuth._supabase(), ids = students.map(s => s.id);
     const [res, ev] = await Promise.all([
       sb.from('mm_results').select('user_id, grade, data, updated_at').in('user_id', ids),
       sb.from('progress_events').select('user_id, grade, metadata').eq('tool', 'math-magician').eq('event_type', 'lesson_complete').in('user_id', ids)
     ]);
-    if (res.error) { wrap.innerHTML = `<div class="mmr-empty">Could not load Math Magician results: ${esc(res.error.message)}</div>`; return; }
+    if (res.error) { wrap.innerHTML = `<div class="mmr-empty">Could not load Mathematics results: ${esc(res.error.message)}</div>`; return; }
     if (my !== seq) return;
     state = { cls, students, rows: res.data || [], events: ev.data || [] };
     // Start on the class's grade, else the grade with the most learners practising.

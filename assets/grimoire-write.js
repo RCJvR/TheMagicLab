@@ -34,7 +34,7 @@ function fail(msg) { $('wtMsg').hidden = false; $('wtMsg').className = 'gg-msg g
   if (A.kind !== 'written') return fail('This assignment is not a written task.');
   showHeader();
   if (!window.MagicLabAuth.isStudent()) {
-    return fail('This page is where learners write. Teachers mark the task in Grading Grimoire.');
+    return fail('This page is where learners write. Teachers mark the task on the Marking page.');
   }
   const { data, error } = await sb().rpc('start_submission', { p_assignment: AID });
   if (error) return fail(friendly(error));

@@ -1,6 +1,6 @@
 // Engineering Graphics and Design (Drawing Druid). See computing.js for the format of a new topic.
 const EGD = { sid: 'egd', subject: 'Engineering Graphics and Design', g: 'all', label: 'Grades 10–12', area: 'Topics' };
-const L = (...a) => a.map(([t, f]) => ['Drawing Druid: ' + t, '/drawing-druid/chapters/' + f + '.html']);
+const L = (...a) => a.map(([t, f]) => ['EGD: ' + t, '/drawing-druid/chapters/' + f + '.html']);
 module.exports = {
   'egd-technique': { topic: { ...EGD, name: 'Line types, lettering and dimensions', lessons: L(['Drawing Techniques', 'drawing-techniques'], ['Freehand Drawing', 'freehand-drawing']) },
     says: [['Line thickness doesn’t matter if the drawing is right.', 'Someone who has never seen the object must read it. A thick line says “outline”, dashes say “hidden”. Cover the title: can your friend still tell what is what?'], ['I measured the drawing to find the length.', 'What is the scale? And paper stretches. The number on the dimension line counts, always. Never scale from a drawing.']],

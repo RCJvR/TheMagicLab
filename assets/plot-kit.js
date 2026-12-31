@@ -290,7 +290,7 @@
     const cap = String(opts.caption || '').trim();
     const figs = Array.from({ length: copies }, () =>
       `<figure><img src="${src}" alt="">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('');
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(opts.title || 'Math Magician')}</title><style>
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(opts.title || 'Mathematics')}</title><style>
       @page { size: A4; margin: 12mm; }
       html, body { margin: 0; background: #fff; }
       body { font-family: Helvetica, Arial, sans-serif; color: #111; }

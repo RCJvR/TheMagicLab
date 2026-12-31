@@ -30,9 +30,9 @@
     12: [['Maths', 'mm:12:100', 'Arithmetic and geometric sequences'], ['Physical Sciences', 'ss:12:physics/vertical-projectile', 'Vertical projectile motion'], ['Life Sciences', 'ss:12:life/dna-code-of-life', 'DNA, the code of life']]
   };
   // Tools without fixed lesson ids: "carry on" opens the tool.
-  var TOOLS = { 'code-conjurer': ['Code Conjurer', '/code-conjurer.html'], 'java-genie': ['Java Genie', '/java-genie.html'], 'web-wizard': ['Web Wizard', '/web-wizard.html'],
-    'ai-oracle': ['AI Oracle', '/ai-oracle.html'], 'drawing-druid': ['Drawing Druid', '/drawing-druid/index.html'], 'robot-realm': ['Robot Realm', '/robot-realm/'],
-    'spike-spellcaster': ['Spike Spellcaster', '/spike-spellcaster/'], 'model-mage': ['Model Mage', '/model-mage.html'] };
+  var TOOLS = { 'code-conjurer': ['Java for IT', '/code-conjurer.html'], 'java-genie': ['Java Drawing', '/java-genie.html'], 'web-wizard': ['Web Page Builder', '/web-wizard.html'],
+    'ai-oracle': ['How AI Works', '/ai-oracle.html'], 'drawing-druid': ['Engineering Graphics and Design', '/drawing-druid/index.html'], 'robot-realm': ['Robot Simulator', '/robot-realm/'],
+    'spike-spellcaster': ['SPIKE Robot Coding', '/spike-spellcaster/'], 'model-mage': ['Circuits and 3D Design', '/model-mage.html'] };
   var ID = { 'math-magician': 'mm', 'science-sage': 'ss', 'tech-tower': 'tt', 'computer-codex': 'cc' };
 
   // The homepage and the album pages switch language without a new page, so it is asked each time.

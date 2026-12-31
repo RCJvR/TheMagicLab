@@ -34,7 +34,7 @@ function draw() {
   $$('.gr [data-g]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.g == G); b.setAttribute('aria-label', w.grade + ' ' + b.dataset.g); });
   $$('.su button').forEach(b => { b.hidden = !has(b.dataset.s); b.setAttribute('aria-pressed', b.dataset.s === S); });
   const s = $('.top button.ml-auth-btn'); if (s && !s.querySelector('.ml-user-chip')) s.textContent = w.signin;
-  $('.tool').textContent = m ? 'Math Magician' : S === 'code' ? 'Coding Cauldron' : 'Science Sage'; $('.tool').href = m ? '/math-magician/index.html' : S === 'code' ? '/coding-cauldron/index.html' : '/science-sage/index.html';
+  $('.tool').textContent = m ? 'Mathematics' : S === 'code' ? 'Block Coding' : 'Science'; $('.tool').href = m ? '/math-magician/index.html' : S === 'code' ? '/coding-cauldron/index.html' : '/science-sage/index.html';
   $('h1').textContent = own ? w.h(G, S) : w.h0(G, S);
   $('.n').textContent = own ? w.count(won(all), all.length, all.filter(x => x.s === 'shiny').length) : demo ? w.demoOn : w.all(all.length, m); $('.demo').hidden = own; $('.demo').textContent = w.demo[demo];
   // The next one to win; with a full album, the first that isn't shiny yet.

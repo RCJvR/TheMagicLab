@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0c0b">
-  <title>CAT readiness check — Skills Seer | The Magic Lab</title>
+  <title>CAT readiness check — Teacher Skills Check | The Magic Lab</title>
   <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
   <a class="ml-skip" href="#ml-main">Skip to content</a>
   <nav class="ml-nav" data-ml-bar="teacher" data-ml-home="/dashboard-teacher.html" data-ml-help="Rate your confidence on each CAT skill and answer the short check questions. Your readiness profile is at the end of the page.">
     <div class="ml-shell ml-nav-inner">
-      <a data-ml-brand href="/skills-seer-check.html">Skills Seer</a>
+      <a data-ml-brand href="/skills-seer-check.html">Teacher Skills Check</a>
       <div class="ml-nav-right">
         <a class="ml-pill" href="/dashboard-teacher.html">Teacher dashboard</a>
         <button class="ml-pill ml-auth-btn" data-ml-auth onclick="window.MagicLabModal?.open()">Sign In</button>
@@ -34,7 +34,7 @@
   <main id="ml-main" tabindex="-1" class="st-ground"><div class="st-two">
     <section class="st-slab"><div class="st-stay">
       <h1>How ready do you feel to teach each part of CAT?</h1>
-      <p>Rate your confidence on each skill, and answer the short check question where there is one. You get your own readiness profile straight away, with the Computer Codex lessons that cover anything you want to brush up on. It takes about 15 minutes, and you can stop and carry on later.</p>
+      <p>Rate your confidence on each skill, and answer the short check question where there is one. You get your own readiness profile straight away, with the CAT lessons that cover anything you want to brush up on. It takes about 15 minutes, and you can stop and carry on later.</p>
       <span class="st-h">My school follows</span>
       <div class="st-row" id="curSeg"><button type="button" data-c="CAPS" aria-pressed="true">CAPS</button><button type="button" data-c="IEB" aria-pressed="false">IEB</button></div>
       <p class="small" id="privacyNote"><strong>Who sees this?</strong> You, and the CAT curriculum lead assigned to your school. It is used to plan training and support, not to appraise performance. If you have a good reason not to take part, you can <a href="#optout">request to opt out</a>; your lead approves it.</p>
@@ -57,7 +57,7 @@
   </div>
   </main>
 
-  <footer class="ml-footer"><p>Skills Seer: teacher readiness for Computer Applications Technology. © 2026 Ruhan Janse van Rensburg. All rights reserved.</p></footer>
+  <footer class="ml-footer"><p>Teacher Skills Check: teacher readiness for Computer Applications Technology. © 2026 Ruhan Janse van Rensburg. All rights reserved.</p></footer>
 
 <script defer src="/auth.js"></script>
 <script>window.MLSkipPaywall = true;</script>
@@ -139,7 +139,7 @@
       const pref = curriculum === 'IEB' ? 'cat-ieb/' : 'cat-caps/';
       const items = todo.map(k => {
         const ls = k.lessons.filter(l => l.startsWith(pref)); const use = ls.length ? ls : k.lessons;
-        return `<li style="margin:6px 0"><strong>${esc(k.name)}</strong>: ${use.map(l => `<a href="${S.lessonUrl(l)}">Computer Codex lesson</a>`).join(', ')}</li>`;
+        return `<li style="margin:6px 0"><strong>${esc(k.name)}</strong>: ${use.map(l => `<a href="${S.lessonUrl(l)}">CAT lesson</a>`).join(', ')}</li>`;
       }).join('');
       body.insertAdjacentHTML('beforeend', `<div class="sk-note" style="margin-top:16px"><strong>Brush up next</strong><ul style="margin:8px 0 0 18px">${items}</ul></div>`);
     }

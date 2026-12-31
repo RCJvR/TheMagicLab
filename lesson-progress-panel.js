@@ -211,7 +211,7 @@
   render();
   document.addEventListener('ml:results:sync', render);
   document.addEventListener('ml:assigned', badges);
-  document.addEventListener('ml-rooms-drawn', badges);   // the Tech Tower has just redrawn its rooms (assets/building/building.js)
+  document.addEventListener('ml-rooms-drawn', badges);   // Tech Tower has just redrawn its rooms (assets/building/building.js)
   document.addEventListener('magiclab:auth:ready', panels);
   // The page rewrites the lesson links when the language changes, which removes the badges.
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

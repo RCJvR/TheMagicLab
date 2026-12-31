@@ -3216,7 +3216,7 @@ let LESSONS = [
   <pre style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text2);line-height:1.8;margin:0;white-space:pre-wrap;">&lt;p&gt;This is &lt;strong&gt;important&lt;/strong&gt;.&lt;/p&gt;   ✔
 &lt;p&gt;This is &lt;strong&gt;important.&lt;/p&gt;&lt;/strong&gt;   ✘</pre>
 </div>
-<div class="callout tip"><strong>Practise it:</strong> Web Wizard slides 1 and 2 let you type this skeleton and see the page update live.</div>
+<div class="callout tip"><strong>Practise it:</strong> Web Page Builder slides 1 and 2 let you type this skeleton and see the page update live.</div>
 
 <div class="quiz-section">
   <button class="quiz-toggle" onclick="toggleQuiz(this)">
@@ -3519,7 +3519,7 @@ let LESSONS = [
   <tr><td><code>font-weight</code></td><td><code>bold</code></td></tr>
   <tr><td><code>text-align</code></td><td><code>center</code></td></tr>
 </table>
-<div class="callout tip"><strong>Practise it:</strong> Web Wizard slides 3 and 6 cover CSS and colours with a live preview.</div>
+<div class="callout tip"><strong>Practise it:</strong> Web Page Builder slides 3 and 6 cover CSS and colours with a live preview.</div>
 
 <div class="quiz-section">
   <button class="quiz-toggle" onclick="toggleQuiz(this)">
@@ -3667,7 +3667,7 @@ let LESSONS = [
 }</pre>
 </div>
 <div class="callout tip"><strong>Padding or margin?</strong> If the background colour should fill the space, it is padding. If the space should be empty, between this box and the next, it is margin.</div>
-<p>Web Wizard slides 4 and 5 go further with classes and <strong>Flexbox</strong>, which places boxes side by side.</p>
+<p>Web Page Builder slides 4 and 5 go further with classes and <strong>Flexbox</strong>, which places boxes side by side.</p>
 
 <div class="quiz-section">
   <button class="quiz-toggle" onclick="toggleQuiz(this)">
@@ -4920,7 +4920,7 @@ END</pre>
 </div>
 
 <div class="callout warn"><strong>Common exam mistake:</strong> Forgetting ENDIF after an IF block, or ENDWHILE after a WHILE loop. Always close every structure you open.</div>
-<div class="callout tip"><strong>Tip:</strong> Each example above translates directly into Java. Try rewriting Example 1 in Java Genie or Code Conjurer after this lesson!</div>
+<div class="callout tip"><strong>Tip:</strong> Each example above translates directly into Java. Try rewriting Example 1 in Java Drawing or Java for IT after this lesson!</div>
 
 <div class="quiz-section">
   <button class="quiz-toggle" onclick="toggleQuiz(this)">
@@ -5297,7 +5297,7 @@ END</pre>
   <tr><td>How you build</td><td>Drop in boxes, cylinders and spheres; combine and cut them</td><td>Draw a 2D sketch, then extrude it into 3D</td></tr>
   <tr><td>Changing sizes</td><td>Resize shapes by hand</td><td>Change a number and the model rebuilds</td></tr>
   <tr><td>Best for</td><td>Quick, simple models</td><td>Precise parts that must fit together</td></tr>
-  <tr><td>In Magic Lab</td><td>Model Mage · 3D Shapes</td><td>Model Mage · CAD</td></tr>
+  <tr><td>In Magic Lab</td><td>3D Models</td><td>3D Design (CAD)</td></tr>
 </table>
 
 <h3><i data-lucide="move-3d" style="width:14px;height:14px;"></i> The workplane and the axes</h3>
@@ -5533,7 +5533,7 @@ END</pre>
   title: "Sketches, Dimensions and Constraints",
   subtitle: "How parametric CAD keeps a design exact",
   content: `
-<p>In parametric CAD (Model Mage · CAD, FreeCAD, Fusion), every 3D part starts as a flat <strong>sketch</strong>. Turning a sketch into a solid is called <strong>extruding</strong>.</p>
+<p>In parametric CAD (3D Design (CAD), FreeCAD, Fusion), every 3D part starts as a flat <strong>sketch</strong>. Turning a sketch into a solid is called <strong>extruding</strong>.</p>
 
 <h3><i data-lucide="pencil-ruler" style="width:14px;height:14px;"></i> From sketch to solid</h3>
 <table class="ext-table">
@@ -5547,12 +5547,12 @@ END</pre>
 <div class="callout warn"><strong>The profile must be closed.</strong> If there is a gap between the last line and the first, CAD can't tell what is inside, so it can't extrude.</div>
 
 <h3><i data-lucide="ruler" style="width:14px;height:14px;"></i> Dimensions</h3>
-<p>A <strong>dimension</strong> fixes a size: a length, a distance, a radius or an angle. In Model Mage, click a measurement label and type the exact size; it locks and turns green.</p>
+<p>A <strong>dimension</strong> fixes a size: a length, a distance, a radius or an angle. In 3D Design (CAD), click a measurement label and type the exact size; it locks and turns green.</p>
 
 <h3><i data-lucide="lock" style="width:14px;height:14px;"></i> Constraints</h3>
 <p>A <strong>constraint</strong> is a rule about the <em>shape</em> that the software keeps true, even when you drag points or change dimensions.</p>
 <table class="ext-table">
-  <tr><th>Constraint</th><th>Rule it keeps</th><th>Symbol in Model Mage</th></tr>
+  <tr><th>Constraint</th><th>Rule it keeps</th><th>Symbol in 3D Design (CAD)</th></tr>
   <tr><td>Horizontal / Vertical</td><td>A line stays flat / upright</td><td>H / V</td></tr>
   <tr><td>Coincident</td><td>Two points stay joined</td><td>● ring</td></tr>
   <tr><td>Parallel</td><td>Two lines always point the same way</td><td>∥</td></tr>
@@ -5567,9 +5567,9 @@ END</pre>
 <ul>
   <li><strong>Under-constrained:</strong> parts of the sketch can still move when dragged.</li>
   <li><strong>Fully constrained:</strong> nothing can move; every size and position is decided. Professionals aim for this.</li>
-  <li><strong>Over-constrained:</strong> two rules disagree (e.g. a right-angled triangle with three equal sides). Model Mage shows the symbols in red. Remove one rule.</li>
+  <li><strong>Over-constrained:</strong> two rules disagree (e.g. a right-angled triangle with three equal sides). 3D Design (CAD) shows the symbols in red. Remove one rule.</li>
 </ul>
-<div class="callout tip"><strong>Practise it:</strong> in Model Mage · CAD, use the Select tool (E), click two edges with Shift and add Perpendicular. Drag a corner and watch the right angle hold.</div>
+<div class="callout tip"><strong>Practise it:</strong> in 3D Design (CAD), use the Select tool (E), click two edges with Shift and add Perpendicular. Drag a corner and watch the right angle hold.</div>
 
 <div class="quiz-section">
   <button class="quiz-toggle" onclick="toggleQuiz(this)">
@@ -5713,7 +5713,7 @@ END</pre>
   <li>Each size is shown <strong>once</strong>, on the view where it is clearest.</li>
   <li>Circles show the diameter with the symbol <strong>Ø</strong> (e.g. Ø10); arcs show the radius with <strong>R</strong> (e.g. R5).</li>
 </ul>
-<div class="callout tip"><strong>In Model Mage:</strong> press <span class="key-term">1</span> for the front view, <span class="key-term">7</span> for the top and <span class="key-term">3</span> for the side.</div>
+<div class="callout tip"><strong>In 3D Design (CAD):</strong> press <span class="key-term">1</span> for the front view, <span class="key-term">7</span> for the top and <span class="key-term">3</span> for the side.</div>
 
 <div class="quiz-section">
   <button class="quiz-toggle" onclick="toggleQuiz(this)">
@@ -6490,12 +6490,12 @@ I = V ÷ R<br>I = 9 ÷ 450<br>I = 0.02 A = 20 mA</div>
 <div class="el-work"><strong>Example 3. Two 200 Ω resistors are connected to a 5 V supply. Find the total current in series and in parallel.</strong>
 Series: R = 200 + 200 = 400 Ω, so I = 5 ÷ 400 = 0.0125 A = 12.5 mA<br>Parallel: R = 200 ÷ 2 = 100 Ω, so I = 5 ÷ 100 = 0.05 A = 50 mA</div>
 
-<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in the Circuit Simulator</h3>
 <div class="el-try">
   <a href="/model-mage-circuits.html?tutorial=addingLight" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Build your first circuit</a>
   <a href="/model-mage-circuits.html?tutorial=multimeter" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Measure voltage and current</a>
 </div>
-<p>Resistors are marked with coloured bands. Tech Tower shows you how to read them in <a href="/tech-tower/gr9/electrical/ohms-law-and-resistors.html" style="color:var(--accent-1);">Ohm's Law and Resistor Colour Codes</a>.</p>
+<p>Resistors are marked with coloured bands. A Technology lesson shows you how to read them in <a href="/tech-tower/gr9/electrical/ohms-law-and-resistors.html" style="color:var(--accent-1);">Ohm's Law and Resistor Colour Codes</a>.</p>
 
 <h3><i data-lucide="pen-line" style="width:14px;height:14px;"></i> Written practice</h3>
 <p>Write your own answer first, then open the model answer and mark yourself.</p>
@@ -6610,7 +6610,7 @@ V(resistor) = 5 − 2 = 3 V<br>I = 15 mA = 0.015 A<br>R = V ÷ I = 3 ÷ 0.015 = 
 <div class="el-work"><strong>Example 2. A red LED (2 V) runs from 5 V. It is safe between 10 mA and 25 mA. You have a 100 Ω and a 180 Ω resistor. Which one can you use?</strong>
 Voltage left = 5 − 2 = 3 V<br>With 100 Ω: I = 3 ÷ 100 = 0.03 A = 30 mA, which is too much<br>With 180 Ω: I = 3 ÷ 180 = 0.0167 A = 16.7 mA, which is safe<br>Use the 180 Ω resistor.</div>
 
-<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in the Circuit Simulator</h3>
 <div class="el-try">
   <a href="/model-mage-circuits.html?tutorial=addingLight" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Light an LED safely</a>
   <a href="/model-mage-circuits.html?tutorial=rgbMixing" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Mix colours with an RGB LED</a>
@@ -6740,7 +6740,7 @@ Voltage left = 5 − 2 = 3 V<br>With 100 Ω: I = 3 ÷ 100 = 0.03 A = 30 mA, whic
 <h3><i data-lucide="star" style="width:14px;height:14px;"></i> Why not save everything in EEPROM? <span class="el-g9">Grade 9</span></h3>
 <p>EEPROM is slow to write, very small, and each location wears out after roughly 100 000 writes. A sketch that saved a sensor reading on every pass of <span class="key-term">loop()</span> could wear it out within hours. Good programs only write to EEPROM when a value that matters has changed.</p>
 
-<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in the Circuit Simulator</h3>
 <div class="el-try">
   <a href="/model-mage-circuits.html?tutorial=blinky" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Blink an LED with code</a>
   <a href="/model-mage-circuits.html?tutorial=pushButton" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Read a push button</a>
@@ -6874,7 +6874,7 @@ reading = analogRead(A0);<br>brightness = map(reading, 0, 1023, 0, 255);<br>anal
 angle = 700 × 180 ÷ 1023<br>angle = 123.1…<br>map() gives 123</div>
 <p>You can also swap the target range to reverse it. <span class="key-term">map(reading, 0, 1023, 255, 0)</span> makes an LED <em>brighter</em> as the room gets darker.</p>
 
-<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in the Circuit Simulator</h3>
 <div class="el-try">
   <a href="/model-mage-circuits.html?tutorial=dimmerBlocks" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Dimmer knob with blocks</a>
   <a href="/model-mage-circuits.html?tutorial=ldrNightLight" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Night light with an LDR</a>
@@ -7007,7 +7007,7 @@ angle = 700 × 180 ÷ 1023<br>angle = 123.1…<br>map() gives 123</div>
 </table></div>
 <p>The two inputs set the <strong>direction</strong>. PWM on the enable pin sets the <strong>speed</strong>: <span class="key-term">analogWrite(enablePin, 128)</span> runs the motor at roughly half power.</p>
 
-<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in Model Mage Circuits</h3>
+<h3><i data-lucide="cpu" style="width:14px;height:14px;"></i> Build it in the Circuit Simulator</h3>
 <div class="el-try">
   <a href="/model-mage-circuits.html?tutorial=servoSweep" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Servo sweep</a>
   <a href="/model-mage-circuits.html?tutorial=servoKnobBlocks" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Servo follows a knob</a>

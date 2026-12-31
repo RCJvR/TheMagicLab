@@ -1,6 +1,6 @@
 {
-  "name": "Math Magician \u2014 Gr 4 Mathematics",
-  "short_name": "Math Magician",
+  "name": "Grade 4 Mathematics",
+  "short_name": "Mathematics",
   "description": "Grade 4 Mathematics practice app covering all CAPS chapters.",
   "start_url": "./index.html",
   "display": "standalone",

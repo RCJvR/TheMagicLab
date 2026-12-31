@@ -41,7 +41,7 @@ function panel() {
   const o = $('.on'), a = pick || links[0], n = a.dataset.n, s = state(a)[0], num = X.drawings('dd:' + id(a)).length, art = X.art(pick ? drawing(a) : [0, 'egd:2'], pick ? +a.dataset.v : .75);
   const act = pick ? (s === 2 ? w.revise : s ? w.on : +n || n === 'first' ? w.start : w.open) : w.begin + plain(a.querySelector('b').textContent);
   const text = pick ? `<h2>${a.querySelector('b').innerHTML}</h2><p class="meta">${[+n ? w.chapter(n) : w[n], w.grades(a.dataset.g.split(' ')), num ? w.count(num) : ''].filter(Boolean).join('. ')}.</p><p class="d">${a.querySelector('span').innerHTML}</p>`
-    : `<h2>Drawing Druid</h2><p class="d">${lang === 'af' ? intro.querySelector('.d').dataset.af : intro.querySelector('.d').innerHTML}</p>`;
+    : `<h2>${lang === 'af' ? 'Ingenieursgrafika en -ontwerp' : 'Engineering Graphics and Design'}</h2><p class="d">${lang === 'af' ? intro.querySelector('.d').dataset.af : intro.querySelector('.d').innerHTML}</p>`;
   o.innerHTML = X.svg(art[0], [0, 0, 0, 0]) + `<div class="f"><input type="range" min="0" max="1" step=".005" value="${pick ? a.dataset.v : .75}" aria-label="${w.slide}"><p class="cap" aria-live="polite"></p>${text}<div class="act"><a class="go" href="${a.getAttribute('href')}">${act}</a></div></div>`;
   o.querySelector('.cap').textContent = art[1];
   o.querySelector('input').oninput = e => { const d = X.art(pick ? drawing(a) : [0, 'egd:2'], +e.target.value); o.querySelector('svg').innerHTML = d[0]; o.querySelector('.cap').textContent = d[1]; };

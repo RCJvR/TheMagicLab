@@ -437,7 +437,7 @@ export function mount(root, opts = {}) {
   root.innerHTML = `
     <div class="nb-top">
       <button type="button" class="nb-icon-btn nb-side-toggle" title="Show or hide the page list" aria-label="Show or hide the page list" aria-expanded="true">${ic('panel-left')}</button>
-      <div class="nb-brand"><i data-lucide="notebook-pen" aria-hidden="true"></i><span>Study Spellbook</span></div>
+      <div class="nb-brand"><i data-lucide="notebook-pen" aria-hidden="true"></i><span>Notebook</span></div>
       <span class="nb-status" aria-live="polite"></span>
       <div class="nb-top-actions">
         ${opts.homeHref ? `<a class="nb-text-btn nb-home" href="${esc(opts.homeHref)}" title="Back to my dashboard">${ic('layout-dashboard', 'My dashboard')}</a>` : ''}
@@ -676,7 +676,7 @@ export function mount(root, opts = {}) {
     let p = S.pages.find(x => !x.deletedAt && lesson.ref && x.lessonRef === lesson.ref);
     if (!p) {
       const divName = lesson.divider || lesson.subject || 'My notes';
-      let d = liveDividers().find(x => x.name.toLowerCase() === divName.toLowerCase());
+      let d = liveDividers().find(x => [divName, lesson.dividerWas].some(n => n && x.name.toLowerCase() === n.toLowerCase()));
       if (!d) d = await addDivider(divName, lesson.colour, true);
       p = await addPage(d.id, { title: lesson.title || 'Lesson notes', lessonRef: lesson.ref || null, lessonUrl: lesson.url || null, lessonTitle: lesson.title || null }, true);
     }
@@ -754,7 +754,7 @@ export function mount(root, opts = {}) {
             ? `<button type="button" class="nb-btn nb-btn-primary nb-signin">Sign in</button><a class="nb-btn" href="${PRICING_URL}">See Pro</a>`
             : `<a class="nb-btn nb-btn-primary" href="${PRICING_URL}">Upgrade to Pro</a>`}
         </div>
-        ${signedOut ? '<p class="nb-muted">Study Spellbook is part of the Pro plan. Sign in to open your notebook.</p>' : '<p class="nb-muted">Study Spellbook is part of the Pro plan.</p>'}
+        ${signedOut ? '<p class="nb-muted">The Notebook is part of the Pro plan. Sign in to open your notebook.</p>' : '<p class="nb-muted">The Notebook is part of the Pro plan.</p>'}
       </div>`;
     icons(g);
     g.querySelector('.nb-signin')?.addEventListener('click', () => {

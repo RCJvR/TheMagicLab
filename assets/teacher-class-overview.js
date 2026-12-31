@@ -13,8 +13,8 @@
 // ══════════════════════════════════════════════════════════
 (function () {
   const MASTERY = 70, MIN_FOR_STATUS = 3, IDLE_DAYS = 7, STRUGGLE_ACC = 50, STRUGGLE_WEAK = 3;
-  const LESSON_TOOLS = { 'science-sage': ['Science Sage', 'SS_LESSON_INDEX'], 'tech-tower': ['Tech Tower', 'TT_LESSON_INDEX'], 'computer-codex': ['Computer Codex', 'CC_LESSON_INDEX'] };
-  const OTHER_TOOLS = { 'math-magician': 'Math Magician', 'java-genie': 'Java Genie', 'web-wizard': 'Web Wizard', 'code-conjurer': 'Code Conjurer', 'ai-oracle': 'AI Oracle', 'robot-realm': 'Robot Realm', 'model-mage': 'Model Mage', 'drawing-druid': 'Drawing Druid', 'spike-spellcaster': 'Spike Spellcaster' };
+  const LESSON_TOOLS = { 'science-sage': ['Science', 'SS_LESSON_INDEX'], 'tech-tower': ['Technology', 'TT_LESSON_INDEX'], 'computer-codex': ['CAT, IT and Coding', 'CC_LESSON_INDEX'] };
+  const OTHER_TOOLS = { 'math-magician': 'Mathematics', 'java-genie': 'Java Drawing', 'web-wizard': 'Web Page Builder', 'code-conjurer': 'Java for IT', 'ai-oracle': 'How AI Works', 'robot-realm': 'Robot Simulator', 'model-mage': 'Circuits and 3D Design', 'drawing-druid': 'Engineering Graphics and Design', 'spike-spellcaster': 'SPIKE Robot Coding' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pct = (c, n) => n ? Math.round(c / n * 100) : null;
   const sum = arr => arr.reduce((a, b) => a + b, 0);
@@ -76,7 +76,7 @@
       Object.entries(d.t || {}).forEach(([tid, arr]) => {
         if (!Array.isArray(arr) || !arr.length) return;
         const c = sum(arr), id = 'mm|' + r.grade + '|' + tid;
-        const R = reteach[id] = reteach[id] || { name: topicName(r.grade, tid), where: 'Math Magician, Gr ' + r.grade, c: 0, n: 0, weak: 0, learners: 0 };
+        const R = reteach[id] = reteach[id] || { name: topicName(r.grade, tid), where: 'Mathematics, Gr ' + r.grade, c: 0, n: 0, weak: 0, learners: 0 };
         R.c += c; R.n += arr.length; R.learners++;
         if (arr.length >= MIN_FOR_STATUS && pct(c, arr.length) < MASTERY) { R.weak++; x.weak.push({ name: R.name, p: pct(c, arr.length) }); }
       });
@@ -133,7 +133,7 @@
       <div class="mmr-head">
         <div>
           <h2 class="mmr-title">Class overview</h2>
-          <div class="mmr-sub">Every tool together: Science Sage, Tech Tower, Computer Codex, Math Magician, Java Genie, Web Wizard, Code Conjurer, AI Oracle, Robot Realm, Model Mage, Drawing Druid and Spike Spellcaster. Time counts active use of lessons and Math Magician, and typing or running programs in Code Conjurer and Java Genie. The cards below give each tool in detail.</div>
+          <div class="mmr-sub">Every subject and tool together. Time counts active use of lessons and Mathematics, and typing or running programs in Java for IT and Java Drawing. The cards below give each tool in detail.</div>
         </div>
       </div>
       ${!active.length ? `<div class="mmr-empty">No learner in this class has used a tool while signed in yet.</div>` : `

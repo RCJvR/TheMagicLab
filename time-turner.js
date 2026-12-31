@@ -942,7 +942,7 @@
     const stampNow = new Date();
     const stamp = `${stampNow.getUTCFullYear()}${icsPad2(stampNow.getUTCMonth() + 1)}${icsPad2(stampNow.getUTCDate())}T${icsPad2(stampNow.getUTCHours())}${icsPad2(stampNow.getUTCMinutes())}${icsPad2(stampNow.getUTCSeconds())}Z`;
 
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Magic Lab//Time Turner//EN', 'CALSCALE:GREGORIAN'];
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Magic Lab//Weekly Planner//EN', 'CALSCALE:GREGORIAN'];
 
     function pushEvent(uid, startDate, endDate, sh, sm, eh, em, title, catLabel, rrule, reminder) {
       lines.push('BEGIN:VEVENT');

@@ -1,5 +1,5 @@
-/* Tech Tower lesson names by grade: "strand/file" → English name.
-   Generated from the Tech Tower home page by scripts/build-lesson-index.js; used by the teacher dashboard. */
+/* Technology lesson names by grade: "strand/file" → English name.
+   Generated from the Technology home page by scripts/build-lesson-index.js; used by the teacher dashboard. */
 window.TT_LESSON_INDEX = {
   7: {
     "design/design-process": "What is technology?",

@@ -100,18 +100,18 @@
     // finishes "all" of them: those three badges have levels instead. The badge
     // is earned (and saved) at bronze; silver, gold and diamond follow from the
     // number of lessons done, so they need nothing extra in the database.
-    { id: 'tool_java',         icon: '🧞', name: 'Genie Freed',        desc: 'Complete the Java Genie tutorial',               criteria: { type: 'tool_lessons',   tool: 'java-genie',        value: 1   } },
-    { id: 'tool_web',          icon: '🌐', name: 'Web Wizard',         desc: 'Complete the Web Wizard tutorial',               criteria: { type: 'tool_lessons',   tool: 'web-wizard',        value: 1   } },
-    { id: 'tool_conjurer',     icon: '📜', name: 'Fully Conjured',     desc: 'Complete all 21 Code Conjurer lessons',          criteria: { type: 'tool_lessons',   tool: 'code-conjurer',     value: 21  } },
+    { id: 'tool_java',         icon: '🧞', name: 'Genie Freed',        desc: 'Complete Java Drawing tutorial',               criteria: { type: 'tool_lessons',   tool: 'java-genie',        value: 1   } },
+    { id: 'tool_web',          icon: '🌐', name: 'Web Wizard',         desc: 'Complete the Web Page Builder tutorial',               criteria: { type: 'tool_lessons',   tool: 'web-wizard',        value: 1   } },
+    { id: 'tool_conjurer',     icon: '📜', name: 'Fully Conjured',     desc: 'Complete all 21 Java for IT lessons',          criteria: { type: 'tool_lessons',   tool: 'code-conjurer',     value: 21  } },
     { id: 'tool_math',         icon: '🔢', name: 'Mathemagician',      desc: 'Finish 10 maths lessons', what: 'maths', levels: [10, 40, 100, 200], criteria: { type: 'tool_lessons', tool: 'math-magician', value: 10 } },
-    { id: 'tool_codex',        icon: '💻', name: 'Digital Native',     desc: 'Finish 10 Computer Codex lessons', what: 'Computer Codex', levels: [10, 25, 45, 90], criteria: { type: 'tool_lessons', tool: 'computer-codex', value: 10 } },
-    { id: 'tool_oracle',       icon: '🔮', name: "Oracle's Apprentice",desc: 'Complete all AI Oracle lessons',                 criteria: { type: 'tool_lessons',   tool: 'ai-oracle',         value: 18  } },
-    { id: 'tool_drawing',      icon: '📐', name: 'Master Draughtsman', desc: 'Complete all Drawing Druid constructions',       criteria: { type: 'tool_lessons',   tool: 'drawing-druid',     value: 134 } },
+    { id: 'tool_codex',        icon: '💻', name: 'Digital Native',     desc: 'Finish 10 CAT, IT and Coding lessons', what: 'CAT, IT and Coding', levels: [10, 25, 45, 90], criteria: { type: 'tool_lessons', tool: 'computer-codex', value: 10 } },
+    { id: 'tool_oracle',       icon: '🔮', name: "Oracle's Apprentice",desc: 'Complete all How AI Works lessons',                 criteria: { type: 'tool_lessons',   tool: 'ai-oracle',         value: 18  } },
+    { id: 'tool_drawing',      icon: '📐', name: 'Master Draughtsman', desc: 'Complete all Engineering Graphics and Design constructions',       criteria: { type: 'tool_lessons',   tool: 'drawing-druid',     value: 134 } },
     { id: 'tool_science',      icon: '🔬', name: 'Renaissance Mind',   desc: 'Finish 5 science lessons', what: 'science', levels: [5, 15, 25, 50], criteria: { type: 'tool_lessons', tool: 'science-sage', value: 5 } },
-    { id: 'tool_tech',         icon: '🔧', name: 'Tech Titan',         desc: 'Finish 14 Tech Tower lessons',                   criteria: { type: 'tool_lessons',   tool: 'tech-tower',        value: 14  } },
-    { id: 'tool_robot',        icon: '🤖', name: 'Realm Conqueror',    desc: 'Complete all 4 Robot Realm challenges',          criteria: { type: 'tool_lessons',   tool: 'robot-realm',       value: 4   } },
-    { id: 'tool_spike',        icon: '🐝', name: 'Spike Sorcerer',     desc: 'Run 20 programs in Spike Spellcaster',           criteria: { type: 'tool_code_runs', tool: 'spike-spellcaster', value: 20  } },
-    { id: 'tool_model',        icon: '🧊', name: 'Model Maker',        desc: 'Export 10 models from Model Mage',               criteria: { type: 'tool_lessons',   tool: 'model-mage',        value: 10  } },
+    { id: 'tool_tech',         icon: '🔧', name: 'Tech Titan',         desc: 'Finish 14 Technology lessons',                   criteria: { type: 'tool_lessons',   tool: 'tech-tower',        value: 14  } },
+    { id: 'tool_robot',        icon: '🤖', name: 'Realm Conqueror',    desc: 'Complete all 4 Robot Simulator challenges',          criteria: { type: 'tool_lessons',   tool: 'robot-realm',       value: 4   } },
+    { id: 'tool_spike',        icon: '🐝', name: 'Spike Sorcerer',     desc: 'Run 20 programs in SPIKE Robot Coding',           criteria: { type: 'tool_code_runs', tool: 'spike-spellcaster', value: 20  } },
+    { id: 'tool_model',        icon: '🧊', name: 'Model Maker',        desc: 'Export 10 models from 3D Design',               criteria: { type: 'tool_lessons',   tool: 'model-mage',        value: 10  } },
 
     // ── Exploration — using tools_used, a count of distinct tools with
     // any recorded activity at all (12 tools now report progress) ──

@@ -47,8 +47,8 @@
       <div>
         <h2 class="nbs-own-title">Your notebook</h2>
         <p>${pro
-          ? 'Your own Study Spellbook: lesson notes, planning, anything. It also opens beside any lesson from the Notebook button.'
-          : 'Study Spellbook is part of the Pro and School plans.'}</p>
+          ? 'Your own Notebook: lesson notes, planning, anything. It also opens beside any lesson from the Notebook button.'
+          : 'The Notebook is part of the Pro and School plans.'}</p>
       </div>
       ${pro ? '<a class="btn-primary nbs-btn" href="notebook.html">Open my notebook</a>' : '<a class="btn-primary nbs-btn" href="pricing.html">See plans</a>'}
     </div>`;

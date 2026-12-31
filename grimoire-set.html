@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090b">
-<title>Set a written task — Grading Grimoire</title>
+<title>Set a written task — Marking</title>
 <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -130,7 +130,7 @@ function syncScoring() {
   if (editId) {
     const { data: a } = await sb().from('assignments').select('*').eq('id', editId).single();
     if (!a) { $('setMsg').textContent = 'That task could not be found.'; return; }
-    $('setHead').textContent = 'Edit the written task'; $('fSave').textContent = 'Save changes'; document.title = 'Edit task — Grading Grimoire';
+    $('setHead').textContent = 'Edit the written task'; $('fSave').textContent = 'Save changes'; document.title = 'Edit task — Marking';
     $('fClass').value = a.class_id; $('fClass').disabled = true;
     $('fTitle').value = a.title; $('fInstr').value = a.instructions || ''; $('fType').value = a.task_type || 'Assignment'; $('fTerm').value = a.term || '';
     $('fDue').value = localInput(a.due_at); $('fClose').value = localInput(a.close_at); $('fWords').value = a.word_limit || '';

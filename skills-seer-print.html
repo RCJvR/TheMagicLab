@@ -10,7 +10,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Skills Seer — print</title>
+  <title>Teacher Skills Check — print</title>
   <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
   <link rel="stylesheet" href="/assets/skills-seer.css">
   <style>
@@ -50,7 +50,7 @@
       var doc = document.getElementById('doc');
       document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
       if (!data || !data.html) {
-        doc.innerHTML = '<p class="empty">Nothing to print. Open the Skills Seer dashboard and use “Leadership report” or “Plan a training session”, then its print button.</p>';
+        doc.innerHTML = '<p class="empty">Nothing to print. Open the Teacher Skills Check dashboard and use “Leadership report” or “Plan a training session”, then its print button.</p>';
         return;
       }
       document.title = data.title || document.title;

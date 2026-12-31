@@ -64,7 +64,7 @@ function writeChapter(num, CH, TOPICS, OUT, grade = 4) {
     return { topics, workbook: { chapter: num, chapterName: CH[lang], topics: wbTopics }, answerKey: { chapter: num, chapterName: (lang === 'en' ? `Chapter ${num} — ` : `Hoofstuk ${num} — `) + CH[lang], topics: akTopics } };
   }
   for (const lang of ['en', 'af']) {
-    const head = `// Math Magician — Grade ${grade}, Chapter ${num} (${CH[lang]})${lang === 'af' ? ' — Afrikaans' : ''}\n// Generated from one bilingual source (scripts/math-gr${grade}/gen_ch${num}.js); edit both languages there.\n`;
+    const head = `// Mathematics — Grade ${grade}, Chapter ${num} (${CH[lang]})${lang === 'af' ? ' — Afrikaans' : ''}\n// Generated from one bilingual source (scripts/math-gr${grade}/gen_ch${num}.js); edit both languages there.\n`;
     fs.writeFileSync(path.join(OUT, lang === 'en' ? `ch${num}.js` : `ch${num}.af.js`), head + `MathMagician.registerChapter(${num}, ` + JSON.stringify(chapter(lang), null, 1) + ');\n');
   }
   const help = {};

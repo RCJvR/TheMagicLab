@@ -76,10 +76,10 @@
     'java-genie': {
       info: function () {
         var s = jgSlide();
-        if (!s) return { title: 'Java Genie notes', subject: 'Java Genie', ref: 'jg:general', url: '/java-genie.html', divider: 'Java Genie (Gr 8–9)' };
+        if (!s) return { title: 'Java Drawing notes', subject: 'Java Drawing', ref: 'jg:general', url: '/java-genie.html', divider: 'Java Drawing (Gr 8–9)', dividerWas: 'Java Genie (Gr 8–9)' };
         var h = s.slide.querySelector('h3');
-        var title = h ? h.textContent.replace(/^\s*\d+\s*/, '').replace(/\s+/g, ' ').trim() : 'Java Genie lesson';
-        return { title: title, subject: 'Java Genie', ref: 'jg:' + s.set + ':' + s.index, url: '/java-genie.html', divider: 'Java Genie (Gr 8–9)' };
+        var title = h ? h.textContent.replace(/^\s*\d+\s*/, '').replace(/\s+/g, ' ').trim() : 'Java Drawing lesson';
+        return { title: title, subject: 'Java Drawing', ref: 'jg:' + s.set + ':' + s.index, url: '/java-genie.html', divider: 'Java Drawing (Gr 8–9)', dividerWas: 'Java Genie (Gr 8–9)' };
       },
       body: function () { var s = jgSlide(); return s && s.slide; }
     },
@@ -87,8 +87,8 @@
       lesson: function () { try { return { les: LESSONS[currentLesson], track: activeTrack, grade: TRACKS[activeTrack].gradeNum }; } catch (e) { return {}; } },
       info: function () {
         var c = this.lesson(), les = c.les;
-        var divider = CODEX_TRACKS[c.track] || 'Computer Codex';
-        if (!les) return { title: 'Computer Codex notes', subject: 'Computer Codex', ref: 'cc:general', url: '/computer-codex.html', divider: divider };
+        var divider = CODEX_TRACKS[c.track] || 'CAT, IT and Coding';
+        if (!les) return { title: 'CAT, IT and Coding notes', subject: 'CAT, IT and Coding', ref: 'cc:general', url: '/computer-codex.html', divider: divider, dividerWas: 'Computer Codex' };
         return { title: les.title, subject: divider, grade: String(c.grade || ''), ref: 'cc:' + (c.grade || 0) + ':' + les.key,
           url: '/computer-codex.html?key=' + encodeURIComponent(les.key), divider: divider };
       },
@@ -206,7 +206,7 @@
       panel = document.createElement('div');
       panel.className = 'ml-nb-panel';
       panel.setAttribute('role', 'complementary');
-      panel.setAttribute('aria-label', 'Study Spellbook notebook');
+      panel.setAttribute('aria-label', 'Notebook');
       panel.setAttribute('data-ml-no-theme', '');
       var grip = document.createElement('div');
       grip.className = 'ml-nb-resize';

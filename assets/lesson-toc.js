@@ -78,7 +78,7 @@
       a.className = 'ml-toc-revise';
       a.href = '/memory-mirror.html?lesson=' + encodeURIComponent(key);
       a.innerHTML = '<span>' + (af ? 'Hersien met flitskaarte' : 'Revise with flashcards') + '</span><small>' +
-        deck.cards.length + (af ? ' kaarte · Memory Mirror' : ' cards · Memory Mirror') + '</small>';
+        deck.cards.length + (af ? ' kaarte · Flitskaarte' : ' cards · Flashcards') + '</small>';
       toc.appendChild(a);
       place();
     }).catch(function () {});

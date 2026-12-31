@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0c0b">
-  <title>Skills Seer — CAT teacher readiness | The Magic Lab</title>
+  <title>Teacher Skills Check — CAT teacher readiness | The Magic Lab</title>
   <link rel="icon" type="image/svg+xml" href="/assets/logo-tab.svg">
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
   <a class="ml-skip" href="#ml-main">Skip to content</a>
   <nav class="ml-nav" data-ml-bar="teacher" data-ml-home="/dashboard-teacher.html" data-ml-help="See how ready the CAT teachers in your schools are, find the biggest gaps and plan training. Click a school or a teacher for more.">
     <div class="ml-shell ml-nav-inner">
-      <a data-ml-brand href="/skills-seer.html">Skills Seer</a>
+      <a data-ml-brand href="/skills-seer.html">Teacher Skills Check</a>
       <div class="ml-nav-right">
         <a class="ml-pill" href="/skills-seer-check.html">Take the teacher check</a>
         <a class="ml-pill" href="/dashboard-teacher.html">Teacher dashboard</a>
@@ -101,7 +101,7 @@
 
   <aside class="drawer" id="drawer" aria-hidden="true"><button type="button" class="ml-btn x" id="drClose">Close</button><div id="drBody"></div></aside>
 
-  <footer class="ml-footer"><p>Skills Seer: teacher readiness for Computer Applications Technology. Prototype. © 2026 Ruhan Janse van Rensburg. All rights reserved.</p></footer>
+  <footer class="ml-footer"><p>Teacher Skills Check: teacher readiness for Computer Applications Technology. Prototype. © 2026 Ruhan Janse van Rensburg. All rights reserved.</p></footer>
 
 <script defer src="/auth.js"></script>
 <script>window.MLSkipPaywall = true;</script>
@@ -183,7 +183,7 @@
       openDrawer(`<h3>${esc(r.k.name)}</h3><p class="sub">${r.below} teacher${r.below === 1 ? '' : 's'} below Ready: a natural group for one training session.</p>
         <button type="button" class="ml-btn ml-btn--primary" id="planBtn">Plan a training session</button>
         ${r.who.map(w => `<div class="dr-skill"><span>${esc(w.name)}<br><small>${esc(w.school)} · ${esc(w.region)}</small></span></div>`).join('') || '<p class="sub">Nobody.</p>'}
-        <div class="st-row">${r.k.lessons.map(l => `<a class="ml-btn" href="${S.lessonUrl(l)}">${l.startsWith('cat-ieb') ? 'IEB' : 'CAPS'} lesson in Computer Codex</a>`).join('')}</div>`);
+        <div class="st-row">${r.k.lessons.map(l => `<a class="ml-btn" href="${S.lessonUrl(l)}">${l.startsWith('cat-ieb') ? 'IEB' : 'CAPS'} lesson in CAT, IT and Coding</a>`).join('')}</div>`);
       $('planBtn').addEventListener('click', () => openDrawer(planHtml(r)));
     }));
   }
@@ -204,11 +204,11 @@
     const lesson = (k.lessons.find(l => l.startsWith('cat-caps/')) || k.lessons[0]);
     const check = k.check ? k.check[0] : 'Each teacher rates their confidence again.';
     const rows = [
-      ['10 min', 'Warm-up', `The Skills Seer check question, answered cold: “${esc(check)}”`],
+      ['10 min', 'Warm-up', `The skills check question, answered cold: “${esc(check)}”`],
       ['20 min', 'Where learners lose marks', esc(k.pitfall || 'Common errors in this skill, from recent papers and our own item analysis.')],
       ['35 min', 'Hands-on', esc(k.practice)],
-      ['15 min', 'Teaching it', `Walk through the <a href="${S.lessonUrl(lesson)}">Computer Codex lesson</a> and agree how to pace it in class.`],
-      ['10 min', 'Re-check', 'Everyone retakes this skill in Skills Seer, so the dashboard shows the change straight away.'],
+      ['15 min', 'Teaching it', `Walk through the <a href="${S.lessonUrl(lesson)}">CAT lesson</a> and agree how to pace it in class.`],
+      ['10 min', 'Re-check', 'Everyone retakes this skill in the Teacher Skills Check, so the dashboard shows the change straight away.'],
     ];
     plan = { k, when, hub, away };
     return `<div id="planDoc">
@@ -297,7 +297,7 @@
         }).join('');
       });
       const todo = ks.filter(k => { const L = lvl(t, k).v; return L && L < 3; });
-      if (todo.length) body += `<div class="sk-note" style="margin-top:16px"><strong>Suggested training</strong><ul>${todo.map(k => { const ls = k.lessons.filter(l => l.startsWith(pref)); return `<li>${esc(k.short)} — <a href="${S.lessonUrl((ls[0] || k.lessons[0]))}">Computer Codex</a></li>`; }).join('')}</ul></div>`;
+      if (todo.length) body += `<div class="sk-note" style="margin-top:16px"><strong>Suggested training</strong><ul>${todo.map(k => { const ls = k.lessons.filter(l => l.startsWith(pref)); return `<li>${esc(k.short)} — <a href="${S.lessonUrl((ls[0] || k.lessons[0]))}">CAT lesson</a></li>`; }).join('')}</ul></div>`;
     }
     openDrawer(body);
   }
@@ -399,7 +399,7 @@
           </ol>
         </section>
       </div>
-      <footer class="rp-foot">How readiness is measured: each teacher rates their confidence on every CAT skill (1 to 4) and answers a short practical check. A wrong check answer caps the skill at Developing. Teachers with an approved opt-out are left out. Skills Seer · The Magic Lab.</footer>`;
+      <footer class="rp-foot">How readiness is measured: each teacher rates their confidence on every CAT skill (1 to 4) and answers a short practical check. A wrong check answer caps the skill at Developing. Teachers with an approved opt-out are left out. Teacher Skills Check · The Magic Lab.</footer>`;
     $('report').hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -433,7 +433,7 @@
     schools = [];
     note.hidden = false;
     note.innerHTML = r.reason === 'not-installed'
-      ? '<strong>Live data isn’t switched on yet.</strong> The Skills Seer database tables still have to be installed; until then, teachers’ check results are saved on their own device only. Showing no live schools.'
+      ? '<strong>Live data isn’t switched on yet.</strong> The Teacher Skills Check database tables still have to be installed; until then, teachers’ check results are saved on their own device only. Showing no live schools.'
       : r.reason === 'signed-out' ? '<strong>Sign in</strong> to see your schools.' : '<strong>You are not a curriculum lead for any school yet.</strong> Ask an admin to assign you.';
     draw();
   });

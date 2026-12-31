@@ -9,7 +9,7 @@ writes one generated block straight after <title> (description, canonical URL,
 English/Afrikaans alternates, social-card tags, structured data), between
 <!-- ml-seo --> markers, so edit this script, never the block. It also:
 
-- gives lessons a descriptive <title> ("Topic — Grade 10 Physics | Science Sage")
+- gives lessons a descriptive <title> ("Topic — Grade 10 Physics | The Magic Lab")
 - marks lessons window.MLLessonPreview (require-auth.js then shows anyone
   without access the lesson's header and first section, and a sign-up panel)
 - opens the tool hubs to everyone (window.MLPublicPreview)
@@ -60,7 +60,7 @@ SHARE_ONLY = {
     'math-magician/manipulatives.html': 'Virtual fraction strips and algebra tiles: build, compare and simplify fractions and expressions by hand.',
     'math-magician/timeline.html': 'Draw finance timelines for simple and compound interest, annuities and loans, as used in Grade 10–12 Mathematics.',
     'math-magician/worksheet.html': 'Build a maths worksheet from ready-made questions and diagrams, then print it.',
-    'math-magician/toolbox.html': 'Math Magician tools for teachers: graphs, geometry, statistics, probability, number lines and worksheets in one place.',
+    'math-magician/toolbox.html': 'Mathematics tools for teachers: graphs, geometry, statistics, probability, number lines and worksheets in one place.',
     'science-sage/chemistry.html': 'Balance chemical equations and work through mole calculations step by step, for Grade 10–12 Physical Sciences.',
     'science-sage/circuits.html': 'Build series and parallel circuits and draw clean circuit diagrams with the standard symbols.',
     'science-sage/forces.html': 'Draw force diagrams and free-body diagrams with labelled forces, for Physical Sciences.',
@@ -68,7 +68,7 @@ SHARE_ONLY = {
     'science-sage/lab-graph.html': 'Turn practical results into a proper graph: enter your data, choose the axes and draw a line of best fit.',
     'science-sage/motion.html': 'Position, velocity and acceleration graphs for motion in a straight line, drawn from your own values.',
     'science-sage/reaction-graphs.html': 'Draw energy profiles, rate graphs and equilibrium graphs for chemical reactions.',
-    'science-sage/toolbox.html': 'Science Sage tools for teachers: circuits, force diagrams, motion graphs, genetics, equations and lab graphs in one place.',
+    'science-sage/toolbox.html': 'Science tools for teachers: circuits, force diagrams, motion graphs, genetics, equations and lab graphs in one place.',
     'memory-mirror.html': 'Flashcards for exam revision, chapter by chapter: Mathematics Grades 4–12 and the sciences, in English and Afrikaans.',
     'test-tome.html': 'Self-marking tests and mock exams for Natural Sciences, Physical Sciences, Life Sciences, Mathematics and Coding & Robotics.',
     'question-bank.html': 'Build a sectioned, school-style practice paper from a bank of questions, then print it or save it as a PDF.',
@@ -85,9 +85,9 @@ def og_image(rel):
     if rel.endswith('.af.html') and os.path.exists(os.path.join(ROOT, 'assets', 'og', tool + '-af.png')):
         tool += '-af'
     # bump a card's number after re-rendering it, so WhatsApp and Facebook fetch the new image
-    v = CARD_VERSION.get(tool, 3)
+    v = CARD_VERSION.get(tool, 6)
     return SITE + '/assets/og/' + tool + '.png' + ('?v=' + str(v) if v else '')
-CARD_VERSION = {'tech-tower': 4, 'tech-tower-af': 4}  # by card id; cards not named here are at 3 (December 2026: new logo and tool drawings)
+CARD_VERSION = {'picture-robot': 5}  # by card id; cards not named here use the default in og_image (6 since December 2026: plain tool names)
 ORG = {'@type': 'Organization', 'name': 'The Magic Lab', 'url': SITE + '/',
        'logo': SITE + '/assets/logo-prism.svg'}
 CHECK = '--check' in sys.argv
@@ -107,14 +107,14 @@ PAGES = {
     'terms.html': (None, 'The terms of use for The Magic Lab’s STEM learning tools.'),
     'french-tutor.html': ('French Tutor — Listening, reading, writing and speaking practice | The Magic Lab',
                           'Practise French listening, reading, writing and speaking with real corrections, and a conversation partner whenever you need one.'),
-    'mosaic-mage.html': (None, 'Mosaic Mage: design colourful pixel mosaics and patterns in the browser.'),
+    'mosaic-mage.html': (None, 'Mosaic Planner: design colourful pixel mosaics and patterns in the browser.'),
     'timer-talisman.html': (None, None),
     # one landing page per free timer, so each can be found on its own (their own title and description)
     'pomodoro-timer.html': (None, None),
     'countdown-timer.html': (None, None),
     'exam-timer.html': (None, None),
     'exam-enchanter.html': (None, 'A free exam study planner: add your subjects, see your exams on the calendar, click to add study sessions and drag them to fit, then save the plan as a phone or computer wallpaper.'),
-    'math-magician/calculator.html': ('Free online scientific calculator — Math Magician',
+    'math-magician/calculator.html': ('Free online scientific calculator — Mathematics',
                                       'A free scientific calculator in the browser, laid out like the ones South African learners use in class and exams.'),
     'spike-spellcaster/pictures.html': ('Picture Robot: coding with picture blocks for Grades 1 to 3 | The Magic Lab',
                                         'Drive a robot with picture blocks. 60 free puzzles for Grades 1 to 3, no reading and no sign-in needed, in English and Afrikaans.'),
@@ -125,22 +125,22 @@ PAGES = {
     'wro-mat-planner/elementary.html': (None, None),
 }
 HUBS = {
-    'science-sage/index.html': ('Science Sage — CAPS Natural, Life & Physical Sciences, Grades 4–12',
+    'science-sage/index.html': ('Science — CAPS Natural, Life & Physical Sciences, Grades 4–12',
                                 'Interactive science lessons for Grades 4–12, aligned to CAPS (NSC) and IEB: Natural Sciences, Life Sciences and Physical Sciences, each with simulations, practice questions and a workbook, in English and Afrikaans.'),
-    'tech-tower/index.html': ('The Tech Tower — CAPS Technology for Grades 7 to 9',
+    'tech-tower/index.html': ('Technology — CAPS lessons for Grades 7 to 9',
                               'CAPS-aligned Technology lessons for Grades 7 to 9: design, structures, mechanical systems, electrical systems and processing, with simulations and practice, in English and Afrikaans.'),
-    'drawing-druid/index.html': ('Drawing Druid — Engineering Graphics & Design (EGD), Grades 10–12',
+    'drawing-druid/index.html': ('Engineering Graphics & Design (EGD), Grades 10–12',
                                  'Interactive Engineering Graphics & Design for Grades 10–12: step-by-step constructions, orthographic and isometric drawing, perspective, loci, solid geometry and the civil, mechanical and electrical drawings in the CAPS curriculum.'),
-    'math-magician/index.html': ('Math Magician — CAPS Mathematics, Grades 4–12',
+    'math-magician/index.html': ('Mathematics — CAPS, Grades 4–12',
                                  'Interactive mathematics lessons, guided practice and workbook exercises for Grades 4–12, aligned to the South African curriculum, plus graphing, geometry and statistics tools.'),
-    'model-mage.html': ('Model Mage — CAD workshop and circuit simulator',
+    'model-mage.html': ('Circuits and 3D Design — CAD workshop and circuit simulator',
                         'Sketch and 3D-print parts in a browser-based CAD workshop, or build working circuits and program a microcontroller in the Circuit Simulator. For Grades 8–12.'),
 }
 NOINDEX = ['account.html', 'admin.html', 'dashboard-student.html', 'dashboard-teacher.html',
            'payment-success.html', 'payment-cancelled.html', 'reset-password.html',
            'arena.html', 'arena-host.html', 'time-turner.html', 'time-turner-checkin.html', 'pitch-deck.html', 'memory-mirror.html', 'timer-talisman-display.html', 'timer.html', 'test-tome.html']
 # interactive Drawing Druid chapters (resources and exam tasks stay members-only)
-TOOLS = {'science-sage': 'Science Sage', 'tech-tower': 'The Tech Tower', 'drawing-druid': 'Drawing Druid', 'coding-cauldron': 'Coding Cauldron'}
+TOOLS = {'science-sage': 'Science', 'tech-tower': 'Technology', 'drawing-druid': 'Engineering Graphics and Design', 'coding-cauldron': 'Block Coding'}
 DD_SKIP = {'resources.html', 'course-drawings.html', 'practical-assessment-task.html'}
 
 
